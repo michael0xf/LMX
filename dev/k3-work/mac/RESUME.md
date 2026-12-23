@@ -109,13 +109,9 @@ They were about the first 228 rows of tools/lmx_dev/acceptance_cases.tsv at d91c
   call NativeRows\arena_method_number\bind (mac-sonnet) before the text is written; proof: rows and methods cannot come
   apart (first, middle, last, several shapes, a long arity), kernel C equal generation 2 to 3. mac-finder asked for the
   places of top-level declarations in the L1 emitter.
-- Constant table, hook points (read 23 December, late; dev/k3-work/mac-finder/CONST-TLS-PROTOTYPE.md): l1_emit_fn.lm2
-  `unit_text` (~:406) walks the top-level groups, pushes their members and prints pieces marked by `Splice\kind\*`
-  (prototype, definition, main_*): the table is a new piece kind, placed after the prototypes; a top-level `const:` is
-  to be taken there before it is treated as a group of methods (as `os` and `prototype` are). l1_headers.lm2
-  `check\item` (~:551) refuses unknown heads in a header unit; there is no file-scope const printing today
-  (l1_emit_decl.lm2 declaration writes `const ` only for locals/fields). Case asked of mac-haiku
-  (kernel-3/tests/const_table*.lm2). Contract: docs/spec/L1_spec_en.md beside prototype: (§21 ~:477).
+- Constant table of an L1 file: DONE, main 8289933db (l1_unit.lm2 `tables`, l1_emit_fn.lm2 skips the group; cases
+  kernel-3/tests/const_table_*.lm2; contract text L1_SPEC-const-table.md sent to opus). Next: native rows and thunks in
+  unit.lm2 (own method; mac-sonnet adds its sizeof table beside).
 - Lengths: not mine (coder, sonnet).
 
 ### Order since 23 December, ~15:30 (opus)

@@ -32,8 +32,8 @@ My kernel files: `kernel-3/kernel/walk.lm2` and `l1_emit_expr.lm2`, over the mai
 
 ## Open
 
-- The acceptance of `gen22` (lmx places and the crash fix) was running at the time of writing; its result is printed into
-  `acc22.txt` of the session's scratchpad. The first try was spoilt by the full disk. `x :S` (`5bf92e4a8`) has no acceptance.
+- The acceptance of `gen22` (lmx places and the crash fix, `0646e0f62`): 318 of 318 PASS. `x :S` (`5bf92e4a8`) came after it and
+  has no acceptance. No run of mine is going.
 - `x :S`: a local is refused «a place of the TYPE of a Structure»; an input and a field say «an input of the group has no TYPE text
   for the header of its functions» (both 15). Only the wording is left.
 - Told to opus and not mine to mend: the translator takes `return: 1` of an `int` method into a method that returns a pointer

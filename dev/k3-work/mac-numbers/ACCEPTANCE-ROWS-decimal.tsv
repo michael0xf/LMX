@@ -1,0 +1,5 @@
+decimal_local	decimal_local.lm2	NumbersDecimalLocal\check\run	0	a place of the system TYPE decimal: 16 bytes, by value as a local; a copy does not share
+decimal_input	decimal_input.lm2	NumbersDecimalInput\check\run	0	a decimal as an input by value
+decimal_result	decimal_result.lm2	NumbersDecimalResult\check\run	0	a decimal as a result, received by a declaration and by :=
+decimal_add	decimal_add.lm2	NumbersDecimalAdd\check\run	0	two decimal inputs and a decimal result: 0.10 + 0.20 is 0.30 by the library
+decimal_sum	decimal_sum.lm2	NumbersDecimalSum\check\run	refused:15	a + b on two decimals: no row for this sign and these TYPEs

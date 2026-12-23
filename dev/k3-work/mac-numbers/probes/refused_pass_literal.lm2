@@ -1,0 +1,13 @@
+include: "<stddef.h>"
+
+# numbers: a written number passed to an input of TYPE decimal; no row of the conversion table, so it is refused.
+NumbersRefusedPassLiteral:
+    return: int
+    take:
+        n :decimal
+        return: int
+        keep:
+            return: 0
+    run:
+        got :int NumbersRefusedPassLiteral\take\keep(1)
+        return: got

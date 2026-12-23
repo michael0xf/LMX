@@ -2302,7 +2302,8 @@ immutable:
                 # a number as written has no TYPE of its own yet: the place that receives it gives it one (OPEN-NUMBER-1217; contextual literal conversion; beside a pointer it is an address candidate)
                 written_number :int (cast: (int) (shown\open != 0 || shown\bare != 0 || shown\integer != 0))
                 wanted :@KernelTypeFields (cast: (@KernelTypeFields) into\storage)
-                if: written_number != 0 && (Types\item_to_ref_lmx\numeric(into) != 0 || wanted\family = Types\arena_to_ref_lmx\pointer(arena))
+                # a `decimal` place takes a written number by a row of the table only (no C number is a `decimal`), and there is no row yet
+                if: written_number != 0 && Types\arena_type_to_int\decimal_cell(arena into) = 0 && (Types\item_to_ref_lmx\numeric(into) != 0 || wanted\family = Types\arena_to_ref_lmx\pointer(arena))
                     return: 1
                 # an Array has no row into a number: the rows of an address are those of a pointer (conversion_table.lm2)
                 given :@KernelTypeFields (cast: (@KernelTypeFields) from\storage)
@@ -4740,6 +4741,9 @@ immutable:
                         return: 0
                     if: WalkText\arena_slot_array_to_int\array(arena slot) != 0
                         return: Walk\state_slot_indent_text_to_int\array_local(state slot indent text)
+                    if: Types\arena_type_to_int\decimal_cell(arena Records\value\type_of(Printer\arena_slot_to_ref_byte\recorded(arena slot))) != 0
+                        state\wanted := name
+                        return: Walk\state_form_to_int\note(state "no row of the conversion table for these TYPEs: decimal")
                     # a record of a pointer to a data Structure holds `0` and is written by the header's address
                     if: Walk\state_model_to_ref_lmx\of_cell(state 0 slot) != 0
                         LowerOut\text_count_to_int\spaces(text indent)

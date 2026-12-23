@@ -1,0 +1,12 @@
+include: "<stddef.h>"
+
+# numbers: a written number returned where the result is a decimal; no row of the conversion table, so it is refused.
+NumbersRefusedReturnLiteral:
+    return: int
+    made:
+        return: decimal
+        make:
+            return: 1
+    run:
+        a :decimal NumbersRefusedReturnLiteral\made\make()
+        return: 0

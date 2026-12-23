@@ -16,6 +16,8 @@ for f in $T/*throw*.lm2 $T/*catch*.lm2 dev/k3-work/texts/kernel-3/tests/*throws*
     printf '%s\t%s.lm2\t%s\\run\t%s\tthrows\n' "$b" "$b" "$m" "$e" >> "$F/table.tsv"; N="$N $b"
 done
 J=${JOBS:-4}; shift; [ $# -eq 0 ] || N="$*"
+# a name that is no case is told before the run waits for its places
+for c in $N; do cut -f1 "$F/table.tsv" | grep -qx "$c" || { echo "no case $c"; exit 2; }; done
 python3 dev/k3-work/texts/window/window.py run --jobs $J --minutes 2 "texts: the tests of throws" -- sh dev/k3-work/texts/texts_acceptance.sh "$F" "$O" --jobs $J --table "$F/table.tsv" $N > "$O.txt" 2>&1
 grep '|' "$O.txt" | cut -c1-200; tail -2 "$O.txt" | cut -c1-200
 for d in "$O"/*/; do grep -q PASS "$d/result.tsv" 2>/dev/null || { echo "--- $(basename "$d")"; tail -n 5 "$d/tool.out" "$d/run.out" 2>/dev/null | cut -c1-220; }; done

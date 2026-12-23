@@ -1,0 +1,52 @@
+include: "<stddef.h>"
+
+# `independent` cuts (fifth, 23 December; LMX_semantics, `independent`: a root with parent = 0, its fields and internal links kept). The graph of a small text is
+# read and built by the kernel: the block declared under `independent` has parent 0, with a modifier between them too; it holds its rows; a block with no
+# `independent` above it keeps its parent; the modifier's own block keeps its parent.
+# 0 all hold; 1 a check fails; 2 no arena or the text is not read.
+IndependentCut:
+    import: @layout
+    return: int
+    run:
+        arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+        if: arena = 0
+            return: 2
+        refusal :@P0Document 0
+        text :@char "independent:\n    signs:\n        (\"x\" 1)\nimmutable:\n    independent:\n        immutable:\n            rows:\n                (\"y\" 2)\nkept:\n    (\"z\" 3)\n"
+        root :@KernelLmx L1Graph\arena_bytes_count_refusal\read(arena text Memory\text\measure(text) @refusal)
+        if: root = 0 || length(root) != 3U
+            return: 2
+        cells :@@ (cast: (@@) root\storage)
+        first :@KernelLmx (cast: (@KernelLmx) cells[0])
+        second :@KernelLmx (cast: (@KernelLmx) cells[1])
+        third :@KernelLmx (cast: (@KernelLmx) cells[2])
+        if: first\parent != root || second\parent != root || third\parent != root
+            Platform\text\line("IndependentCut: a block of the root lost its parent")
+            return: 1
+        inside :@@ (cast: (@@) first\storage)
+        signs :@KernelLmx (cast: (@KernelLmx) inside[0])
+        if: signs\parent != 0 || length(signs) != 1U
+            Platform\text\line("IndependentCut: the block under `independent` is not cut, or lost its row")
+            return: 1
+        middle :@@ (cast: (@@) second\storage)
+        inner :@KernelLmx (cast: (@KernelLmx) middle[0])
+        deeper :@@ (cast: (@@) inner\storage)
+        nested :@KernelLmx (cast: (@KernelLmx) deeper[0])
+        below :@@ (cast: (@@) nested\storage)
+        rows :@KernelLmx (cast: (@KernelLmx) below[0])
+        if: inner\parent != second || nested\parent != inner
+            Platform\text\line("IndependentCut: a modifier's own block was cut")
+            return: 1
+        if: rows\parent != 0 || length(rows) != 1U
+            Platform\text\line("IndependentCut: the block under `independent` and `immutable` is not cut")
+            return: 1
+        row :@@ (cast: (@@) rows\storage)
+        if: ((cast: (@KernelLmx) row[0])\parent) != rows
+            Platform\text\line("IndependentCut: a link inside the cut block is broken")
+            return: 1
+        kept :@@ (cast: (@@) third\storage)
+        if: (cast: (@KernelLmx) kept[0])\parent != third
+            Platform\text\line("IndependentCut: a row that no `independent` stands over lost its parent")
+            return: 1
+        return: 0
+end: IndependentCut

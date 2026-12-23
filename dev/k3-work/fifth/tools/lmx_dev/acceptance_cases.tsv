@@ -234,3 +234,5 @@ return_of_address	return_of_address.lm2	DfltCall\run	0
 signs_table	signs_table.lm2	SignsTable\run	0	the table of the signs: each of the 48 asked by row(name) answers as it did while the table stood as calls
 address_other_layout_refused	address_other_layout_refused.lm2	DfltCall\run	refused:11
 climbed_parent	climbed_parent.lm2	ClimbedParent\run	0	a Structure climbed to by parent from a graph reference; passes with the program text, red where a binary carries only its part (not written yet)
+independent_cut	independent_cut.lm2	IndependentCut\run	0	independent cuts: parent 0, the rows held, modifiers between, others kept
+independent_outside	independent_outside.lm2	IndependentOutside\run	refused:15	a name above an independent block is not found from inside

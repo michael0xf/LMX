@@ -1,0 +1,15 @@
+include: "<stddef.h>"
+
+# A name above an `independent` block is not found from inside it (LMX_semantics, `independent`: external names reached only through the removed parent link are
+# unavailable). The tool refuses the program.
+IndependentOutside:
+    shared :int 1
+    independent:
+        Inner:
+            return: int
+            take:
+                return: shared
+    return: int
+    run:
+        return: Inner\take()
+end: IndependentOutside

@@ -577,6 +577,8 @@ immutable:
             # 1 where the Structure is the body of a Frame the colon names (`:int`): the literals written in it are read as written by the declaration
             # whose tail it is, and take their records only if that declaration does not
             declaring :int
+            # 1 where the Structure is the body of `independent`, or of a modifier under one: the Structures its blocks declare are cut from it
+            cutting :int
         # a static integer (Static): whether it is one (Static states: none, known or undefined), its sign and its magnitude, and the integer
         # or logical TYPE it is a value of
         StaticValue:

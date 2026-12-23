@@ -28,6 +28,11 @@ GraphPartCases:
             Platform\text\line("GraphPartCases: the part of a null pointer is not made")
             return: 1
         cells :@@ (cast: (@@) part\storage)
+        # a TYPE that names no Structure is carried as it was: the null pointer of the part has the TYPE of the null pointer of the graph
+        source :@@ (cast: (@@) root\storage)
+        if: Records\value\type_of((cast: (@byte) cells[0])) != Records\value\type_of((cast: (@byte) source[0]))
+            Platform\text\line("GraphPartCases: a place of the part has another TYPE than its place in the graph")
+            return: 1
         if: Records\value\type_of((cast: (@byte) cells[1])) != Types\arena_to_ref_lmx\absent_pointer(arena)
             Platform\text\line("GraphPartCases: the field nothing reads is no skipped position")
             return: 1

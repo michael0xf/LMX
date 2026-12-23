@@ -141,7 +141,11 @@ Structures each kind brought whole. Tests: `graph_part_cases` (one reference of 
 first writing, found by these runs and mended: a number literal in a whole row was refused (the part judged it by the literal family; now by the TYPE described, as the
 writer does), and a copied Array kept as parent its holder in the SOURCE, so the writer climbed out and wrote the whole program (25 MB of class for two tables of literals;
 37 KB after). **Costs, `data_rows`:** 673 → 694 commands, C 777131 → 779946 bytes (+0.4%); `pointer_field` 693 commands, 784946 bytes (it had no part before).
-**The kernel's own product has no part today** (its recipe names no imprint); not measured.
+**The kernel's own part** (its recipe does name `imprint.lm2`; an earlier line here said otherwise and was wrong): unchanged by the closure, 1288 cells and 3 descriptions
+as on main, the first method of its class (about 1000 of 1292 commands) identical line for line; the other commands were not compared.
+**A third fault, found by that comparison and not by the eight cases:** a TYPE with nothing to retype came back as its TARGET, so every null `:@char`, `:@int` of a part
+became a `char`, an `int`. Mended; `graph_part_cases` holds it (red without the mend). The cases were rerun: 7 of 8, `running` as before. **Seed:** a laid tree goes
+through the present seed and then reproduces itself byte for byte (`build_from_seed.sh`; two steps first, since the seed's translator is older than the sources').
 
 **`running` stays the one red (exit 50):** it takes the program root from its Thread (`Thread\item_to_ref_lmx\graph`) and reads under it by kernel calls, so no read is
 recorded. fable_pc: the call counts as a read of the root only where it is reached BY CALLS from R0, not through a method whose reference goes to another Thread. Facts: no

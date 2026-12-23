@@ -190,8 +190,11 @@ immutable:
                 else:
                     if: GraphTool\arena_item_type\family(state\arena Records\value\type_of((cast: (@byte) target))) = 33
                         after := GraphPart\state_lmx_to_ref_lmx\retyped(state target)
-                if: after = target || after = 0
-                    return: after
+                if: after = 0
+                    return: 0
+                # nothing under it names a Structure: the TYPE is the one it was
+                if: after = target
+                    return: type
                 return: Types\arena_family_bytes_alignment_target_shape_requirements_template_rank\intern(state\arena fields\family (fields\bytes)@ (fields\alignment)@ after (cast: (@KernelLmx) (fields\axes)@) (cast: (@KernelLmx) (fields\requirements)@) (cast: (@@) (fields\template)@) (cast: (@KernelLmx) (fields\rank)@))
         ---
         state_lmx_size_t_size_t:

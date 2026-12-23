@@ -79,3 +79,15 @@ calls it. **D**: it leaves the kernel tree with its test, and the word `interpre
 `components` and the layout until slice 1 puts a real file there; git keeps the experiment. Before it leaves, one
 look at what it holds (one occurrence evaluated once, the states pending, busy, ready, refused): that is the
 «once-only demanded effects» of the evidence table, and slice 1 may want its idea, written on the frame of point 3.
+
+## 23 Dec: fifth's count (`dev/k3-work/fifth/INTERPRETER-NEXT-20261223.md`, main 1af9eeb59) and my remarks
+
+2539 method bodies of the 256 test files run one file a graph; 313 reach `return`; each stops at its first refusal.
+1. TYPEs named by `import:` (467 bodies): the one lookup the translator has; none written anew in the interpreter. If
+   it sits inside the walk's state, it moves to where both ask.
+2. «A call into C … the interpreter cannot make it in any graph» is struck: html/LMX_semantics.en.md:491 and :1277
+   have the interpreter call a native body. It is slice 2; the way to call a native body of any signature is a half
+   page to me before code.
+3. Strings, results that are no integer, floats: one widening of `loaded` and `stored` by the TYPE's family and the
+   conversion table (a value in flight is TYPE and bits already), not three forms.
+4. The 517 «no value»: a read of a place that holds no value is a refusal at run within the limit (html :1435).

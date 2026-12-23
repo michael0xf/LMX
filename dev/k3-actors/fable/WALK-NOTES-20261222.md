@@ -867,3 +867,19 @@ canonical today; the opener's Thread comes under the same discipline.
 Not built: a copier across canonicals (one kind of interaction only). Another process is reached by toLmx and fromLmx
 (html :143, «Restoration in another context finds or creates shared canonical type descriptions»). Rows handed over
 unread cannot work: their TypeRefs point into the other canonical.
+
+## 18o. The signs' table is needed by every Thread that reads or prints (fifth's trace, 23 Dec)
+
+Fact: the built `sys\fromLmx` goes `L1Graph bytes read → Reader read` in place, in the calling Thread; the writer reads
+the table too. So not the parser's children alone need the rows.
+- Withdrawn: my D of 18i, «language reading goes one road, the parser service». Printing goes through no service.
+- Ruling: fifth's (2). `signs` alone is `independent: immutable` and reaches a Thread by reference, no copy (the
+  author, 6 Dec; html/LMX_semantics.en.md:2428-2431). The table waits for the cut. Refused: every maker copying the
+  rows in (the Executor would know `signs`); moving `sys\fromLmx` and printing to a service as a condition.
+- How a Thread comes by the reference: by the site's letter (:2862) explicitly, «when given the necessary values»;
+  the door is `eternal_roots` of `Child … create` with the shells of 18a (b). The same sentence has a child INHERIT
+  the conversion table; whether the signs' table is inherited likewise is the author's line. **Asked of the author.**
+- Stale, for Opus: layout.lm2's root field «the Thread of the context's parser service, which sys\fromLmx asks»
+  against the trace.
+
+**Lesson.** Before ruling who needs a table, list its readers. I named the Reader and forgot the writer.

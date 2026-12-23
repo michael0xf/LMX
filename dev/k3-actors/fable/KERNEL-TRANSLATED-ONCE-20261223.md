@@ -114,3 +114,21 @@ for byte the tool's». Step 0, proved alone: the three functions equal in the fi
 generations equal, nothing else changed.
 A case reaches 19 to 86 kernel functions the tool's C has not: walked as now. The kernel's text in `lmx.lmx` is the same
 up to the `Imprint` section in the four cases that carry their text.
+
+## Positions under the root (coder, 23 Dec): the unknown 2 answered
+
+A path read is written by position among the root's cells (`lm0_graph, 191U`), and every `include` and comment line of
+a file is a root cell. The tool is built with `imprint`; the substitute of carried.lm2 (tool.lm2:670) has 3 root cells
+fewer than the file, so every module after `Carried` stands 3 places earlier in the tool: `191U` against `194U` in two
+methods of Walk (walk_check). A taken method would read the wrong cell.
+Ruling (D, mine):
+1. A substitute stands in its module's place cell for cell. Coder's mend (carried.lm2 as one `immutable:` block) keeps
+   it; `kernel/imprint.lm2` against the generated `Imprint` is checked by the same rule.
+2. The driver's condition is not «the kernel's text span equal» (`Carried` and `Imprint` differ by nature in its
+   middle) but: every root cell up to the last kernel module is the tool's, same position and bytes, except the
+   product's own modules, which occupy the same number of cells at the same positions. Any shift: the whole walk, told
+   in one line. Otherwise a comment added at the root of a substituted file makes taken methods read wrong cells silently.
+3. «Kernel code reads the same cells» holds under that guard, for the part too.
+
+**Lesson.** I wrote «reads the same cells» while my own list had «how a path read is written» as unknown. A claim that
+rests on an item still marked unknown is said as conditional.

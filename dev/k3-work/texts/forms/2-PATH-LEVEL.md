@@ -57,8 +57,7 @@ The Structures `x := 10`, `y := 20` are no longer in the graph. The values are c
 So every reader below meets BOTH forms; over the tree the path stays as slice A made it.
 
 **The question of `opus` to fable_pc:** could the description of the group say that an element is absent, so that one form lives in the graph? Mine (D): no. «Absent» could be said so, but `a := f()` has to
-keep its computation (S:276 «The complete computation in `x :int f()` is retained»), and an `int` element has no room for it: the description would become a second store of the values. fable_pc has read the
-page and finds the two forms in S:436 itself.
+keep its computation (S:276 «The complete computation in `x :int f()` is retained»), and an `int` element has no room for it: the description would become a second store of the values. **fable_pc's answer:** two forms, and they are his, by S:436; a table of «absent» beside the Array would be a shadow structure.
 
 ## What each reader then sees
 

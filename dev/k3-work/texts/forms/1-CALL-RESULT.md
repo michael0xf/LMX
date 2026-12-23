@@ -9,7 +9,7 @@ Blocks 69, 70, 71, 74. `S` is `html/LMX_semantics.en.md`. **D** is mine, not his
   `p :@T`. `return: T` alone does not make it automatic». «Only the arguments that fill inputs of the type `T` determine it». «if no argument fills an input of the type `T`, the
   call names it, `T := type(x)`. The automatic input takes no position in an ordinary call.»
 - S:607, its value: «The common type is determined from available operands by the ordinary rules, including contextual literal conversion.»
-- S:229 «An argument is converted to the input type before the body executes; the result is converted separately to the receiving place's type.»
+- S:229 «An argument is converted to the input type before the body executes; the result is converted separately to the receiving place’s type.»
 - S:3381 «generated C function signatures are determined by actual calls … Different admissible argument sets may therefore have different native signatures. A known call invokes its C
   function directly». S:1123 «Native variants belong to the selected target».
 
@@ -76,6 +76,7 @@ The values are mine from his rules; the book gives none for these calls. **The p
 
 1. 71 alone: `type(name)` as a TYPE head; no variants. 2. 69 and 70: T, the pair (method, T), machine TYPEs. 3. 74: `nil`, after `required` in CODE.
 
-## Open
+## The common type where C has none
 
-The common type where one side is a type C does not have: fable_pc's question 2 to the author. Nothing above waits for it.
+Answered by the author on 23 December (`LMX_blog/2026-12-23-common-type-is-lmx-tables-are-ours.md`): it is read from a table of pairs, which is ours to write ([OPERATION-QUESTION.md](OPERATION-QUESTION.md), the table). Rule 2 above
+asks the same table; for machine TYPEs its rows are C's.

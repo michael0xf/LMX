@@ -1,9 +1,9 @@
 # The one question about an operation: sign, form, operand TYPEs → T, implementation, result TYPE (texts, 23 December 2026)
 
-Slice 1 of `dev/k3-actors/fable/OPERATOR-BY-TYPE-20261223.md`. For fable_pc to read before anything is coded. `S` is `html/LMX_semantics.en.md`, `K` is `lmx-dev/kernel-3/kernel/`. **D** is mine.
+Slice 1 of `dev/k3-actors/fable/OPERATOR-BY-TYPE-20261223.md`. **Accepted by fable_pc and `opus`** the same day. `S` is `html/LMX_semantics.en.md`, `K` is `lmx-dev/kernel-3/kernel/`. **D** is mine.
 The kernel was read, not run; the C values were asked of the C compiler of this Mac (LP64, `-fwrapv`).
 
-**What the author did not name:** the record of the answer, and a mark on an operand «typed / integer as written / fraction as written». No new table: the kind of a sign moves into the row the table has.
+**What the author did not name:** the record of the answer. The table of common TYPEs he has named: «Таблицы подобных таблице конвретации вы можете создавать сколько надо». The mark «as written» on an operand is his «автоматически присвоенный тип» as a fact about it. No new table: the kind of a sign moves into the row the table has.
 
 ## His sentences
 
@@ -49,7 +49,7 @@ nobody uses.
 3. **The conditional of two `char`** is `char` for the walk and `int` in C99 (6.5.15) and in the fold. No place receives another value; it shows where the TYPE itself is asked: `type(c ? x : y)`, and T of `1-CALL-RESULT.md`.
 
 One more, inside the walk: `1.0 / 3.0` is `ldouble` and `1 / 3.0` is `double` (`decide`, `walk.lm2:2055`); C gives `double` to both. I did not follow it into the printed text; it is the author's «самое большое и точное» for open numbers
-or a slip, and it is not for this slice.
+or a slip. A difference found, kept here so that it is not lost: `1.0 / 3.0` → `ldouble`, `1 / 3.0` → `double`. It is not for this slice.
 
 ## (b) The method
 
@@ -60,7 +60,7 @@ Operations\arena_sign_use_left_right_answer_to_int\typed
     arena  sign :@ExpressionSign  use (infix, prefix, suffix)  left right :@OperandAsked  answer :@OperationAnswer
 OperandAsked:     type      the TYPE; for a number as written, that of its ROW of the table, the radix counted
                   written   0 typed, 1 an integer as written, 2 a fraction as written
-OperationAnswer:  common    T: the TYPE both sides are converted to; for a shift the promoted left side; 0 where the sides stay as they are (a pointer moved)
+OperationAnswer:  common    T: the TYPE both sides are converted to, an `lmx` descriptor read from the table of pairs; for a shift the promoted left side; 0 where the sides stay as they are (a pointer moved)
                   method    the implementation: 0 the machine's own operation, else the Structure of the method (always 0 in this slice)
                   result    the TYPE of the result
                   rule      the rule in words, for the refusal, as `state\rule` has it today
@@ -69,7 +69,8 @@ returns           0 answered; 1 refused by a rule; 2 not written yet; 3 open: bo
 
 - It reads no graph, no slot and no value, so the three can ask it alike. «Is the left side a place» stays with the walk.
 - `common` is there because a comparison is made in one TYPE and answers another; today `static.lm2` finds it a second time (`wrapped_compared`).
-- The conditional asks the same method with the sign `?:`: its two arms are `left` and `right`.
+- The conditional asks the same method with the sign `?:`: its two arms are `left` and `right`. For two `char`, `common` is `char` and `result` is `int`: two questions, two answers. So `type(c ? x : y)` is `int`, as the compiled
+  expression is, while T of `1-CALL-RESULT.md` for two actuals `x y` of `char` stays `char`: no operation is done there.
 - `@` before and after, and the step of a path, are of places, not of values: they stay outside.
 
 ## (c) The order
@@ -83,12 +84,23 @@ Each step is one commit. The proof of 1-5: the kernel's C, generation 2, byte fo
 4. The fold's conditional and the interpreter's pointers ask it; «narrower» stays a refusal «not interpreted yet».
 5. The dead copy goes; the cases of `tests/static_rules.lm2` are asked of `applied`.
 
-Then the three places of wrong value, each a commit of its own with a case that is red before it: 1 the row's TYPE instead of `carrier`; 2 a short `&&`, `||` and a comparison of pointers are `int`; 3 the arms promoted. These may change
+Then, each a commit of its own with a case that is red before it: 1 the row's TYPE instead of `carrier` (`opus` sends it to coder at once, before the steps); 2 every comparison and logical sign gives `int`, between two open numbers,
+in a short `&&`, `||` and between pointers too; 3 the conditional of two narrow TYPEs is `int`. These may change
 a C text, so their proof is the acceptance and a fixed point. No number from 0x80000000 to 0xFFFFFFFF stands in the code of the kernel (a text search), so I expect 1 to leave its C as it is.
+
+**The table of common TYPEs.** The author, 23 December (`LMX_blog/2026-12-23-common-type-is-lmx-tables-are-ours.md`): «Общий тип это lmx -- дескриптор любого общего типа … в конкретных выражениях нам достаточно опираться на имеющиеся типы и на
+таблицу конвертации». So `common` comes from a table of pairs of TYPEs, ordinary data beside `conversion_table.lm2`, and no rule of the language decides it for a pair C does not have. Its rows: for two machine TYPEs C99's usual
+conversions; for a pair with `decimal`, `real` or `bigint` rows we write, by his hint «если нецелое то наиболее вместительный нецелый». A pair without a row is refused, «no common type in the table for A and B», and a row mends
+it. Numbers as written are unchanged.
+
+It is **a step of its own, 6, after the five** (D), not a part of step 2: until then `typed` asks `promoted` and `arithmetic`, whose answers the kernel's C is made of, so steps 1-5 stay a pure move. Step 6 puts the rows for the
+machine TYPEs in, and its test asks both, the table and the two helpers, about every ordered pair of the system TYPEs and wants one answer; then the helpers go, and the C is byte for byte as before. Two things for its writer:
+- the rows belong to a target: `long` with `uint` is `long` where a `long` has 8 bytes and `ulong` where it has 4, so the table is filled from the widths of the target, as `Types` is, and is proved for each;
+- `wchar_t` is a pair like the others, which ends its special case.
 
 **The smallest first step:** 1.
 
-## For fable_pc
+## Decided by fable_pc
 
-1. A comparison of two open numbers is open today, `(1 < 2) + 2147483647` is 2147483648, and C gives −2147483648. By S:181 I would make every comparison and logical sign `int`. It is not in the list above, because it changes the fold.
-2. Your page says that the three know the rule «by themselves»: the fold and the interpreter share it already. The slice is smaller by that.
+A comparison or a logical sign of two open numbers gives `int`: `(1 < 2) + 2147483647` is −2147483648, as in C. The result TYPE is said by the implementation (S:181); «open» is a property of a number as written, and a truth value
+is no written number. It changes the fold, so it is a commit after step 5, and it removes place 2 as well.

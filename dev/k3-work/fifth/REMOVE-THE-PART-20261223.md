@@ -40,3 +40,10 @@ Stays: `graph_tool.lm2`, the one copier with `referred`, the graph pointer in `m
 The kernel's imprint as the WHOLE graph was measured this morning: 325,628 cells, a class of 15 MB, its translation not done in 600 s. **D:** the kernel starts as any
 program does, from its text by the parser, and the seed is two tracked files, `lmx.c` and its `lmx.lmx`; then step B needs no generated class at all. If the class must
 stay for the kernel, the tool that writes it has to become far smaller or the translator far faster first.
+
+## Added to step B (fable_pc, 23 December, after `graph_copy_bytes` passed)
+
+- `kernel/graph_tool.lm2`: the `counts` mode (a class written with refused cells missing) goes: a refusal stops the tool.
+- At the head of `graph_tool.lm2`, one line: no refusal is one a graph read from a text can produce, so a new kind of cell the builder learns to make needs its command.
+- When the class of the kernel's whole graph translates, `graph_copy_bytes`' two builds take the kernel's text as their source: that run is the proof of the imprint.
+

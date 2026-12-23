@@ -25,3 +25,16 @@
 - (а) dpow в double записать как `refused:15`, как pow в int;
 - (б) оставить 6 и ждать ответа по контракту степени;
 - (в) диагностический прогон семьи double без пяти dpow-ячеек, отдельно от приёмки.
+
+## Двойные числа без степени (решение Опуса, вариант а)
+
+Корень: `/tmp/k3-root-haiku-6d6c412bb-082506`, снят из `HEAD` 6d6c412bb; инструмент 3635e48b2; одно окно WSL, по одной программе за раз.
+Журнал (scratch): `family-run/double-0825.log`.
+
+| файл | группа | перевод | прогон | расхождения |
+|---|---|---|---|---|
+| `tests/family/double_family.lm2` (105 ячеек) | DoubleFamily | exit 0, 12 с | exit 0 | нет |
+| `tests/control/double_control.lm2` | DoubleFamily | exit 0, 13 с | exit 1 | `d_dvalue_L 6` (контроль ждёт 7) |
+| `tests/single/double_dpow_L.lm2` | Cell | REFUSED-15, 9 с | не запускалась | `a form is not written yet: sign 112 in Cell\calc` (ожидалось refused:15) |
+
+Из семьи исключены пять ячеек dpow (L, V, I, F, C) как строки `DBL_REFUSED` в `gen_pointer_double.py` (ожидание `refused:15`); генератор пишет их в `excluded`. Ожидаемые значения остальных ячеек не менялись.

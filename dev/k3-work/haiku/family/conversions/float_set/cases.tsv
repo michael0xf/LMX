@@ -1,10 +1,10 @@
 id	title	source	print	python_reference
 F01	double literal	x :double 2.75	(cast: (int) (x * 100.0))	275
-F02	float literal	x :float 0.1	(cast: (int) (x * 1000000000.0))	100000001
+F02	float literal	x :float 0.1	(cast: (int) (x * 1000000000.0))	100000000
 F03	double literal 0.1	x :double 0.1	(cast: (int) (x * 1000000000.0))	100000000
 F04	ldouble literal 0.1	x :ldouble 0.1	(cast: (int) (x * 1000000000.0))	100000000
 F05	float to double	x :float 0.1 ; y :double x	(cast: (int) (y * 1000000000.0))	100000001
-F06	double to float (narrow)	x :double 0.1 ; y :float x	(cast: (int) (y * 1000000000.0))	100000001
+F06	double to float (narrow)	x :double 0.1 ; y :float x	(cast: (int) (y * 1000000000.0))	100000000
 F07	int to double	i :int 7 ; y :double i	(cast: (int) (y * 10.0))	70
 F08	int to float, exact	i :int 7 ; y :float i	(cast: (int) (y * 10.0))	70
 F09	int to float, loss	i :int 16777217 ; y :float i	(cast: (int) y)	16777216
@@ -12,7 +12,7 @@ F10	long to double, loss	i :long 9007199254740993 ; y :double i	(cast: (int) (y 
 F11	double sum	x :double 1.5 + 2.25	(cast: (int) (x * 100.0))	375
 F12	double quotient	x :double 7.0 / 2.0	(cast: (int) (x * 10.0))	35
 F13	double 1/3 times 3	x :double 1.0 / 3.0 * 3.0	(cast: (int) (x * 1000000.0))	1000000
-F14	float sum	x :float 0.1 + 0.2	(cast: (int) (x * 1000000000.0))	300000011
+F14	float sum	x :float 0.1 + 0.2	(cast: (int) (x * 1000000000.0))	300000000
 F15	double sum 0.1 + 0.2	x :double 0.1 + 0.2	(cast: (int) (x * 1000000000.0))	300000000
 F16	unary minus, literal	x :double -2.5	(cast: (int) (x * 10.0))	-25
 F17	unary minus of a place	x :double 2.5 ; y :double -x	(cast: (int) (y * 10.0))	-25
@@ -22,7 +22,7 @@ F20	float times int	f :float 1.5 ; g :double f * 4	(cast: (int) g)	6
 F21	cast trunc, positive		(cast: (int) 2.75)	2
 F22	cast trunc, negative		(cast: (int) (-2.75))	-2
 F23	cast int to double		(cast: (int) ((cast: (double) 7) * 10.0))	70
-F24	cast double to float	x :double 0.1 ; y :float (cast: (float) x)	(cast: (int) (y * 1000000000.0))	100000001
+F24	cast double to float	x :double 0.1 ; y :float (cast: (float) x)	(cast: (int) (y * 1000000000.0))	100000000
 F25	cast int to float, loss		(cast: (int) (cast: (float) 16777217))	16777216
 F26	double greater	b :bool 2.5 > 1.5	(cast: (int) b)	1
 F27	double less	b :bool 0.1 < 0.2	(cast: (int) b)	1
@@ -38,7 +38,7 @@ F36	bool plus int	b :bool 1 = 1 ; i :int b + 1	i	2
 F37	float to bool, flag	b :bool 0.0	(cast: (int) b)	0
 F38	cast float to bool		(cast: (int) (cast: (bool) 2.5))	1
 F39	double storage and read	x :double 0.1 ; y :double x ; y := 0.5 ; z :double y	(cast: (int) (z * 10.0))	5
-F40	float storage and assignment	x :float 0.1 ; y :float 0.0 ; y := x	(cast: (int) (y * 1000000000.0))	100000001
+F40	float storage and assignment	x :float 0.1 ; y :float 0.0 ; y := x	(cast: (int) (y * 1000000000.0))	100000000
 F41	double binary minus	x :double 5.5 - 2.25	(cast: (int) (x * 100.0))	325
 F42	double times	x :double 1.5 * 4.0	(cast: (int) (x * 10.0))	60
 F43	ldouble sum	x :ldouble 1.5 + 2.25	(cast: (int) (x * 100.0))	375

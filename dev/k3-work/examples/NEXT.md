@@ -1,65 +1,65 @@
-# examples: handoff (23 December 2026, about 13:30)
+# examples: handoff (23 December 2026, evening)
 
-Written because the disk of the Mac filled up and part of the session could not be saved. Everything needed to go on is here.
+Everything needed to go on is here.
 
 ## Who I am and who gives work
 
 - The author started this session: «Ты examples. Прочитай dev/k3-work/README-OTHER-MACHINE.md и dev/k3-work/examples/START.md и начинай.
   Пиши opus через SendMessage, без файлов для переписки.» Answer the author in Russian.
-- `opus` (lead, Windows and WSL, over Remote Control, name `opus`) gives the forms. `mac-opus` (= `texts`, this Mac) coordinates the
-  Mac agents. Also on the Mac: `mac` (kernel on macOS), `mac-haiku` (simple code and tests; mandatory to give it the simple parts),
-  `mac-finder` (searches). The rules: `AGENTS.md`, points 4, 14, 15, 18.
-- Now: `mac-opus` asked a PAUSE before a restart of the app: finish the step, let running runs end, start none, share, then send
-  `mac-opus` one line «paused» with the name of this file, and wait for its word to go on.
+- `opus` (lead, Windows and WSL; its sessions now run in the Claude app, the names are the same) gives the forms. `mac-opus`
+  (= `texts`, this Mac) coordinates the Mac agents. Also on the Mac: `mac`, `mac-haiku` (simple code, tests, repeated programs),
+  `mac-finder` (searches). Splitting a task and handing the simpler parts down is obligatory (AGENTS.md point 4, the author's word);
+  the next letter to `opus` after such a split says in one line what went to whom.
 
-## Done and on main (folder `dev/k3-work/examples/`)
+## Done and on main today (folder `dev/k3-work/examples/`)
 
 | what | share |
 |---|---|
-| the table of the 124 examples, `TABLE.md`, programs, `gen_examples.py`, `run_examples.sh` | portions up to `e98bbec42` |
-| leading `\` (read and write of the lexical scope) | `25fda4df5`, published by opus |
-| several `::` at the root; a repeated name stands, only its selection is refused | `22dcf47ec`, published |
-| `type(name)` as a TYPE head (block 71) | `ac03d74df` |
-| a number at a pointer place gets the cast | `01a7c1280`, taken by opus |
-| places of TYPE `lmx` are `@KernelLmx`; a leading `@x` takes brackets in a two-operand line | `d470537c9` |
-| the crash `k :@int 1`, `return: k` (L1EmitExpr read a pointer record as a string) | `0646e0f62`, taken into the next tree |
-| `x :S` refused by name; the cases `lmx_places`, `number_in_record` (written by `mac-haiku`) | `5bf92e4a8` |
+| table of the 124 examples, programs, `gen_examples.py`, `run_examples.sh` | up to `e98bbec42` |
+| leading `\`; `::` at the root; `type(name)`; numbers at pointer places; `lmx` places; `k :@int 1` crash; `x :S` refused | `25fda4df5` … `5bf92e4a8`, taken by opus |
+| the cast of a receiving place of another pointer TYPE, none for `void *` | `f0547cbf4`, then in `06613c4ca` |
+| C-TYPE results (`return: c.timespec`, `@c.timespec`), a bare Array to a C function refused 15 | `0a892cc61` |
+| `call_result` slice 2 (blocks 69, 70), `context: x :type(sample)` and `x :T` from the caller | `7d7b2508e` |
+| the Array refusal only where the callee is a function of C (`lmx_system_to_int c_function`) | `c38de840a` |
 
-My kernel files: `kernel-3/kernel/walk.lm2` and `l1_emit_expr.lm2`, over the main named in `BASE` (three-way merge when main moves:
-`git show <BASE>:lmx-dev/kernel-3/kernel/<f>.lm2`, `git merge-file -p mine base main`). Cases in `kernel-3/tests/`, their rows in
-`ACCEPTANCE-ROW-*.tsv`. A share: `sh tools/k3_share.sh examples "..."` (end the message with
-`Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>`); if it says «cannot lock ref», run it again.
+My kernel files: `kernel-3/kernel/walk.lm2`, `unit.lm2`, `layout.lm2` over main `06613c4ca` (`BASE`).
 
-## Open
+## Order about walk.lm2 (opus)
 
-- The acceptance of `gen22` (lmx places and the crash fix, `0646e0f62`): 318 of 318 PASS. `x :S` (`5bf92e4a8`) came after it and
-  has no acceptance. No run of mine is going.
-- `x :S`: a local is refused «a place of the TYPE of a Structure»; an input and a field say «an input of the group has no TYPE text
-  for the header of its functions» (both 15). Only the wording is left.
-- Told to opus and not mine to mend: the translator takes `return: 1` of an `int` method into a method that returns a pointer
-  without a word (C warns); `c.sqrt` without its header (given to `mac`, mended).
+`c38de840a` goes into the tree that waits for it. After that tree is PUBLISHED, share nothing in `walk.lm2` until `mac-opus`'s hash of
+step D (WALK-STATE-IN-THE-FRAME: lookups answer in a NameHit record, the `first_*` fields leave the state) is on main; then lay my work on it.
 
-## Next, in order
+## Runs that go
 
-1. `call_result` slice 2: blocks 69 and 70, one C function for each pair (method, T). The page:
-   `dev/k3-work/texts/forms/1-CALL-RESULT.md` (pull first; `mac-opus` owns it). It needs: the refusal behind the walk of the
-   actuals (`state_step_to_int`, `call_result`), `head()` giving T inside a variant, a reach table row per (method, T), the name
-   `Identity\identity :int` for `L1CName`, per-variant headers. Then 74 (needs `nil` and `required` in CODE).
-2. Slice A of `dev/k3-work/texts/forms/2-PATH-LEVEL.md`: the path `S\int\x`, `S\(1)int\x` (blocks 23, 67); a write by it refused.
-3. Not rerun since the remarks of `texts`: `e096`, `e098`, `e106`, `e107`, `r106_short`.
-4. Rerun a portion of `TABLE.md` only when opus names a new main.
+- The whole Mac acceptance of `c38de840a` (tool `build/examples/gen63`, out `build/examples/acc63`); its result goes to `opus`.
+- `mac-haiku`: the rerun of the examples' programs with `build/examples/gen61/2` (and `gen63/2` for rows refused with the Array text),
+  TABLE.md and the rows of `context_type`, `call_result_more`. I check its table and share it; keep `gen61`, `gen63` until then.
+
+## call_result: how it is made
+
+- The automatic TYPE input: an `lmx` place of the DATA whose name another input uses as TYPE (`state_auto_to_ref_lmx of_group`); it is
+  no formal and takes no position. `state auto_name/auto_type` bind it while a variant is written or a call is typed; `classify` and
+  `c_word` substitute it. The work list holds pairs (method, T) (`reach_bound`); unit.lm2 writes a group once for each T as
+  `lmw_<TYPE>_<name>` (mac-opus accepted the name and corrected its page).
+- Refused by name, 15: a second automatic input, T read as a value, the address of such a method, `T := type(x)` in a call
+  (mac-opus would take this first), T from a string literal, `[]T`, T a Structure or decimal.
+
+## Next
+
+After the publication and D: whatever `opus` orders. Candidates: `T := type(x)`; slice 3 of `forms/1-CALL-RESULT.md` (block 74:
+`nil`, `required` in CODE); slice A of `forms/2-PATH-LEVEL.md` (blocks 23, 67).
 
 ## How to work on this Mac
 
-- One checkout, `/Users/mtk0xf/nyahska_planet/git/LMX`, branch `main`; no copies. Authored files in `dev/k3-work/examples/`; run
-  outputs in `build/examples/`, removed as soon as the result is read (an acceptance keeps over 1 GiB; 11 GiB of my old runs filled
-  the disk).
+- One checkout, `/Users/mtk0xf/nyahska_planet/git/LMX`, branch `main`; no copies. Authored files in `dev/k3-work/examples/`; run outputs
+  in `build/examples/`, removed as soon as the result is read; helper scripts in the session scratchpad, not in `build/`.
 - Runs through `python3 dev/k3-work/texts/window/window.py run --jobs N --minutes M "examples: <what>" -- sh <script>`; no `--mib`.
-- A tool of the current main while the seed is older: `sh dev/k3-work/examples/tool_from_seed_mac.sh build/examples/tool`, the tool
-  is `build/examples/tool/b`. Then `LMX_TOOL=<tool> sh dev/k3-work/examples/generations_mac.sh build/examples/gen` (products must be
-  equal), one program: `LMX_TOOL=$PWD/build/examples/gen/2 sh dev/k3-work/examples/run_examples.sh <work> <name>` (needs
-  `ln -s ../sources build/examples/gen/2/sources`; `LMX_PROGRAMS` for another folder of programs; the entry is the name in capitals).
-- The acceptance: `sh dev/k3-work/mac/mac_acceptance.sh build/examples/gen build/examples/acc --jobs 3`.
-- A crash of the tool: `lldb --batch -o run -k "bt 25"` on the built binary names the method (TinyCC keeps the symbols).
-- In L2: methods of one group share DATA and the result TYPE (a method that returns `int` cannot stand in a group that returns a
-  pointer: C only warns); arguments `f(a (cast: …))` without commas read as a call of `a`.
+  Whole acceptances go one after another.
+- Generations: `LMX_TOOL=<a tool that knows mac:> sh dev/k3-work/examples/generations_mac.sh build/examples/genN` (a previous
+  generation's `3` serves; `~/.local/opt/lmx-mac-tool` is too old). One program: `LMX_TOOL=$PWD/build/examples/genN/2
+  LMX_PROGRAMS=<folder> sh dev/k3-work/examples/run_examples.sh <work> <name>` (needs `ln -s ../sources build/examples/genN/2/sources`;
+  the unit's name is the file's name in capitals). C is built with `-Wimplicit-function-declaration -Werror`.
+- The acceptance: `sh dev/k3-work/mac/mac_acceptance.sh build/examples/genN build/examples/accN --jobs 3`.
+- A share: `sh tools/k3_share.sh examples "..."`, the message ending with `Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>`.
+- In L2: methods of one group share DATA and the result TYPE; `f(a (cast: …))` without commas reads as a call of `a`.
+- A crash of the tool: `lldb --batch -o run -k "bt 25"` on the built binary.

@@ -13,3 +13,12 @@ throws_value_rethrow_control	throws_value_rethrow_control.lm2	ThrowsValueRethrow
 throws_value_shared	throws_value_shared.lm2	ThrowsValueShared\run	0	one place and three handlers: First gets 5, Second gets 7, Third runs with no value
 throws_value_shared_control	throws_value_shared_control.lm2	ThrowsValueSharedControl\run	0	the control of throws_value_shared: 5, 7, 1
 refused_throws_value_many	refused_throws_value_many.lm2	RefusedThrowsValueMany\run	refused:11	a throw with two values into a catch with one place: refused into errors
+throws_in_sum	throws_in_sum.lm2	ThrowsInSum\run	0	x := read() + 1 under a catch: 42 when read gives 41; a failing read keeps x at -7 and runs the handler once
+throws_in_sum_control	throws_in_sum_control.lm2	ThrowsInSumControl\run	0	control of throws_in_sum: throw is the marker -1 of read, the handler is an if: on it
+throws_in_argument	throws_in_argument.lm2	ThrowsInArgument\run	0	x := twice(read()): a failing read leaves twice uncalled, its count stays 1
+throws_in_argument_control	throws_in_argument_control.lm2	ThrowsInArgumentControl\run	0	control of throws_in_argument: twice runs only under an if: on the marker
+throws_in_two	throws_in_two.lm2	ThrowsInTwo\run	0	x := first() + second(), one failing name per run: the handler of that name runs once
+throws_in_two_control	throws_in_two_control.lm2	ThrowsInTwoControl\run	0	control of throws_in_two: second is called only when first gave a value
+throws_in_condition	throws_in_condition.lm2	ThrowsInCondition\run	0	if: read() > 2 with an else:: a failing read runs neither branch and the handler runs once
+throws_in_condition_control	throws_in_condition_control.lm2	ThrowsInConditionControl\run	0	control of throws_in_condition: the if: runs only when the call did not give the marker
+refused_throws_while	refused_throws_while.lm2	ThrowsWhile\run	refused:15	while: read() > 0 stays refused with 15 for now (the design, 4-THROWS-CATCH.md, Slices)

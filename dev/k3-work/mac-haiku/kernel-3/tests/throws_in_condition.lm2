@@ -1,24 +1,27 @@
 include: "<stddef.h>"
-# throws_in_condition (dev/k3-work/texts/forms/4-THROWS-VALUES-TESTS.md, section B, row throws_in_condition): a failing call in the condition of if:, if: read() > 2, with an else:, under a catch.
+# throws_in_condition (texts' page 4, section B, row throws_in_condition): a failing call in the condition of if:, if: read() > 2, with an else:, under a catch.
 # Rule: a failing call does not return its ordinary result (html/LMX_semantics.en.md:1694), so the if: has no condition value and a delivered failure selects only its handler (:1696); else: runs only when its if: condition was false (:1611).
+# The states, mode and level, are in ThrowsInConditionState, a Structure of its own without methods (mac-opus, 23 December 2026).
 # Expected: read gives 3, the then-branch runs once; read gives 1, the else-branch runs once; read fails, neither branch runs and the handler runs once.
 # run returns 0 when every check holds; 1 to 9 name the first check that does not.
+ThrowsInConditionState:
+    mode :int 1
+    level :int 3
+
 ThrowsInCondition:
+    return: int
     Source:
-        mode :int 1
-        level :int 3
         return: int
         read:
             throws: Unavailable
-            if: mode = 0
+            if: ThrowsInConditionState\mode = 0
                 throw: Unavailable()
-            return: level
-    return: int
+            return: ThrowsInConditionState\level
     run:
         int: taken := 0, other := 0, handled := 0
         ---
-            Source\mode := 1
-            Source\level := 3
+            ThrowsInConditionState\mode := 1
+            ThrowsInConditionState\level := 3
             if: Source\read() > 2
                 taken := taken + 1
             else:
@@ -34,7 +37,7 @@ ThrowsInCondition:
         if: handled != 0
             return: 3
         ---
-            Source\level := 1
+            ThrowsInConditionState\level := 1
             if: Source\read() > 2
                 taken := taken + 1
             else:
@@ -50,7 +53,7 @@ ThrowsInCondition:
         if: handled != 0
             return: 6
         ---
-            Source\mode := 0
+            ThrowsInConditionState\mode := 0
             if: Source\read() > 2
                 taken := taken + 1
             else:

@@ -1,0 +1,27 @@
+include: "<stddef.h>"
+# refused_throws_while (texts' page 4, section B): a failing call in the condition of while:, while: read() > 0, stays refused with 15 for now, because the condition is computed again on every round (the design, dev/k3-work/texts/forms/4-THROWS-CATCH.md, Slices). Never run.
+# The state, left, is in ThrowsWhileState, a Structure of its own without methods (mac-opus, 23 December 2026).
+# Expected: refused:15 at the while: condition. The tool may name the throws and catch lines first, which are also unwritten today.
+ThrowsWhileState:
+    left :int 3
+
+ThrowsWhile:
+    return: int
+    Source:
+        return: int
+        read:
+            throws: Unavailable
+            if: ThrowsWhileState\left = 0
+                throw: Unavailable()
+            return: ThrowsWhileState\left
+    run:
+        int: count := 0
+        ---
+            while: Source\read() > 0
+                count := count + 1
+                ThrowsWhileState\left := ThrowsWhileState\left - 1
+            catch:
+                Unavailable:
+                    count := count + 100
+        ---
+        return: count

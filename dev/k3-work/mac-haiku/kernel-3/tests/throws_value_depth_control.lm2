@@ -1,14 +1,16 @@
-# throws_value_depth_control: the control of throws_value_depth.lm2 with the throws, throw and catch lines taken out. Below stores its value in failValue and returns -1; Middle passes the marker up through its return; the outer catch is an ordinary if:.
-# Expected, the ordinary way: 9. run returns 0 when the value is 9, else 1.
 include: "<stddef.h>"
+# throws_value_depth_control: the control of throws_value_depth.lm2 with the throws, throw and catch lines taken out. Below stores its value in DepthControlSeen, a Structure of its own without methods, and returns -1; Middle passes the marker up through its return; the outer catch is an ordinary if: (mac-opus, 23 December 2026).
+# Expected, the ordinary way: 9. run returns 0 when the value is 9, else 1.
 
 BelowControl:
     value :int 9
-    failValue :int 0
     return: int
     below:
-        failValue := value
+        DepthControlSeen\failValue := value
         return: -1
+
+DepthControlSeen:
+    failValue :int 0
 
 MiddleControl:
     return: int
@@ -27,7 +29,7 @@ ThrowsValueDepthControl:
         marker :int 0
         marker := MiddleControl\middle()
         if: marker = -1
-            got := BelowControl\failValue
+            got := DepthControlSeen\failValue
         if: got != 9
             return: 1
         return: 0

@@ -1,0 +1,40 @@
+include: "<stddef.h>"
+# forms/throws_value_rethrow_nested.lm2 (mac-haiku, 23 December 2026): the form of tests/throws_value_rethrow.lm2 with RethrowRelay nested in ThrowsValueRethrow, beside its run, and nothing else changed. A find for mac-opus: the kernel refuses this form with 15 (call_method run), while the form with RethrowRelay at the root is not refused. Never run.
+
+RethrowSource:
+    return: int
+    step:
+        throws: Bad
+        throw: Bad(5)
+
+RethrowSeen:
+    innerHandled :int 0
+
+ThrowsValueRethrow:
+    RethrowRelay:
+        return: int
+        forward:
+            throws: Bad
+            ---
+                RethrowSource\step()
+                catch:
+                    badValue :int
+                    Bad:
+                        RethrowSeen\innerHandled := RethrowSeen\innerHandled + 1
+                        throw: Bad(badValue + 1)
+            ---
+    return: int
+    run:
+        got :int 0
+        ---
+            RethrowRelay\forward()
+            catch:
+                value :int
+                Bad:
+                    got := value
+        ---
+        if: RethrowSeen\innerHandled != 1
+            return: 1
+        if: got != 6
+            return: 2
+        return: 0

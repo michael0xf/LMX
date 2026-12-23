@@ -1,8 +1,9 @@
-# tests/throws_value_two.lm2: a failure with two values of different TYPEs, int and size_t, given as expressions (texts' page 4, section A, row 3).
-# The page writes the payload as `value * 2 count + 1U`; it is read here as two arguments, (value * 2) and (count + 1U), in the call form of f((1), (2)).
-# Expected from the rule: each value goes to its own place, in the order of the declarations: 10 (value 5 times 2) and 4U (count 3U plus 1U).
-# run returns 0 when both hold; 1 if the int place is not 10, 2 if the size_t place is not 4U.
 include: "<stddef.h>"
+# tests/throws_value_two.lm2: a failure with two values of different TYPEs, int and size_t, given as expressions (texts' page 4, section A, row 3).
+# The page writes the payload as `value * 2 count + 1U`; it is read here as two arguments, (value * 2) and (count + 1U), in the call form of f((1), (2)) (mac-opus confirmed this reading).
+# Expected from the rule: each value goes to its own place, in the order of the declarations: 10 (value 5 times 2) and 4U (count 3U plus 1U).
+# The caller's catch stands after its call, in the same block: a handler before a call that always fails would be reached again (S 10.3.2; mac-opus, 23 December 2026).
+# run returns 0 when both hold; 1 if the int place is not 10, 2 if the size_t place is not 4U.
 
 TwoValuesSource:
     value :int 5
@@ -19,14 +20,14 @@ ThrowsValueTwo:
         gotFirst :int 0
         gotSecond :size_t 0U
         ---
+            TwoValuesSource\fail()
             catch:
                 first :int
                 second :size_t
                 Bad:
                     gotFirst := first
                     gotSecond := second
-            ---
-            TwoValuesSource\fail()
+        ---
         if: gotFirst != 10
             return: 1
         if: gotSecond != 4U

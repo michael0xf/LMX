@@ -1,7 +1,8 @@
+include: "<stddef.h>"
 # tests/throws_value_depth.lm2: the value goes through a method that only declares the name, throws: copy(@(Below\below\throws)) (texts' page 4, section A, row 5).
 # Expected from the rule: the outermost catch gets the value of the lowest throw, 9.
+# The caller's catch stands after its call, in the same block: a handler before a call that always fails would be reached again (S 10.3.2; mac-opus, 23 December 2026).
 # run returns 0 when the outer handler gets 9, else 1.
-include: "<stddef.h>"
 
 Below:
     value :int 9
@@ -22,12 +23,12 @@ ThrowsValueDepth:
     run:
         got :int 0
         ---
+            Middle\middle()
             catch:
                 value :int
                 Bad:
                     got := value
-            ---
-            Middle\middle()
+        ---
         if: got != 9
             return: 1
         return: 0

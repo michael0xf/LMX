@@ -1,8 +1,8 @@
-# tests/throws_value_taken.lm2: throws_value.lm2 with first := -3 (texts' page 4, section A, row 2). The first call fails with SkipGreeting(-3); the outer handler stores the payload in observed, a place of the group, and the second block is not reached.
+include: "<stddef.h>"
+# tests/throws_value_taken.lm2: throws_value.lm2 with first := -3 (texts' page 4, section A, row 2). The first call fails with SkipGreeting(-3); the outer handler stores the payload in TakenSeen, and the second block is not reached.
+# The places read from outside, observed and reached, are in TakenSeen, a Structure of its own without methods: a place in the DATA beside a method is that method's input, with places of its own at each call (mac-opus, 23 December 2026).
 # Expected from the rule: observed is -3 and reached is 0.
 # run returns 0 when both hold; 1 if observed is not -3, 2 if reached is not 0.
-include: "<stddef.h>"
-
 TakenGreetingFailures:
     RetryGreeting
     SkipGreeting
@@ -18,9 +18,11 @@ TakenGreeting:
             throw: SkipGreeting(value)
         return: value
 
-TakenHello:
+TakenSeen:
     observed :int 0
     reached :int 0
+
+TakenHello:
     return: int
     run:
         int: first := -3, second := 0
@@ -35,12 +37,12 @@ TakenHello:
                 RetryGreeting:
                     second := 2
             ---
-            reached := 1
+            TakenSeen\reached := 1
             TakenGreeting\checkedGreeting(second)
         catch:
             badValue :int
             SkipGreeting:
-                observed := badValue
+                TakenSeen\observed := badValue
         return: first * 10 + second
 
 ThrowsValueTaken:
@@ -49,8 +51,8 @@ ThrowsValueTaken:
     run:
         got :int 0
         got := TakenHello\run()
-        if: TakenHello\observed != -3
+        if: TakenSeen\observed != -3
             return: 1
-        if: TakenHello\reached != 0
+        if: TakenSeen\reached != 0
             return: 2
         return: 0

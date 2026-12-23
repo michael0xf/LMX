@@ -8,7 +8,7 @@ R=$(cd "$(dirname "$0")/../../../.." && pwd) || exit 2
 cd "$R" || exit 2
 OUT=$R/build/mac-haiku/forms/work
 LOGS=$R/build/mac-haiku/forms/runs
-export LMX_TOOL=/private/tmp/claude-501/s/301900303157/scratchpad/gen22/2
+export LMX_TOOL=$R/build/mac-haiku/tool/2
 mkdir -p "$OUT" "$LOGS" || exit 2
 for spec in form_group_two_arguments:programs-B form_context_sample:programs-C formreturnxplus4:programs-A-rerun/formreturnxplus4 formyarrayextent:programs-A-rerun/formyarrayextent formassigninsum:programs-A-rerun/formassigninsum; do
     name=${spec%%:*}

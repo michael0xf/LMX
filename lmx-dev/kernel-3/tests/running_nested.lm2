@@ -1,0 +1,23 @@
+include: "<stddef.h>"
+
+# a loop in a loop: the inner one ends by itself at every turn, the outer one never; the two share the budget of the method
+Stopper:
+    import: @layout
+    return: int
+    ask:
+        fields :@ThreadFields Thread\item_to_ref_ThreadFields\fields(Thread\ref_lmx\current())
+        Memory\flag_value\store(fields\running 0)
+        return: 0
+RunningNested:
+    import: @layout
+    return: int
+    run:
+        n :size_t 0U
+        Stopper\ask()
+        while: 1 = 1
+            i :size_t 0U
+            while: i < 3U
+                n := n + i
+                i := i + 1U
+        return: 6
+end: RunningNested

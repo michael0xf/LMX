@@ -1,0 +1,18 @@
+# a single value at the right of an Array fills every element that exists; the length does not change
+ArrayFill:
+    import: @layout
+    return: int
+    run:
+        a :[3]int [1 2 3]
+        a := 7
+        if: length(a) != 3 || a[0] != 7 || a[2] != 7
+            return: 1
+        b :[]double [1.0 2.0]
+        n :int 5
+        b := n
+        if: length(b) != 2 || b[0] != 5.0 || b[1] != 5.0
+            return: 2
+        a := n + 1
+        if: a[1] != 6
+            return: 3
+        return: 0

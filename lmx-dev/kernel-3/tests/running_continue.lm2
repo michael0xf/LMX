@@ -1,0 +1,23 @@
+include: "<stddef.h>"
+
+# `continue` goes to the head of the loop, where the check stands: an endless loop of nothing else is stopped too
+Stopper:
+    import: @layout
+    return: int
+    ask:
+        fields :@ThreadFields Thread\item_to_ref_ThreadFields\fields(Thread\ref_lmx\current())
+        Memory\flag_value\store(fields\running 0)
+        return: 0
+RunningContinue:
+    import: @layout
+    return: int
+    run:
+        n :size_t 0U
+        Stopper\ask()
+        while: 1 = 1
+            n := n + 1U
+            if: n != 0U
+                continue
+            n := 1U
+        return: 6
+end: RunningContinue

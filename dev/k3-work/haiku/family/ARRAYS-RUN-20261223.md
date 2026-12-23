@@ -27,3 +27,20 @@
 | `single/arrays_list_structs.lm2` (`arr :[]Model [Model Model]`) | exit 15, 7 с | `a form is not written yet: a written list of Structures held by value n in Cell\calc` |
 
 Строки `iso/arrays_iso_m15..m20` — отдельные файлы для каждой структурной ячейки; они не переводились, потому что семья уже дала название каждой отвергнутой ячейки.
+
+## Повтор на общем инструменте c1a19fc8d (копирование в элемент)
+
+Корень: `/tmp/k3-root-haiku-b440a2abc-091004` (HEAD b440a2abc); инструмент c1a19fc8d, коммит «A COPY INTO AN ELEMENT of an Array of Structures held by value, `xs[k] := m`». Журнал (scratch): `family-run/c1-0910.log`. Порядок чтения тот же: код выхода, затем строка с названием формы.
+
+| программа | перевод | прогон | результат |
+|---|---|---|---|
+| семья (15 ячеек) | exit 0, 10 с | exit 1 | одно расхождение: `arrays_copy_int 1` (m05, ожидалось 6) |
+| контроль | exit 0, 10 с | exit 1 | `arrays_declaration_int 3` (контроль) и `arrays_copy_int 1` (m05) |
+| `single/arrays_element_copy_m19.lm2` (копирование в элемент) | exit 0, 10 с | exit 0 | зелёный: расхождений нет |
+| `single/arrays_growth_structure_m20.lm2` (рост структур) | exit 11, 9 с | не запускалась | `the sys operations are not written in this slice (section 7l)` |
+| `single/arrays_growth_int_m07.lm2` | exit 11, 10 с | не запускалась | то же |
+| `single/arrays_growth_pointer_m14.lm2` | exit 11, 9 с | не запускалась | то же |
+| `single/arrays_pointer_depth_m11.lm2` | exit 15, 8 с | не запускалась | `a form is not written yet: array_of_structure pp in Cell\calc` |
+| `single/arrays_list_structs.lm2` | exit 15, 8 с | не запускалась | `a form is not written yet: a written list of Structures held by value n in Cell\calc` |
+
+Итог: m19 зелёный на c1a19fc8d; m20 ждёт sys-операций (раздел 7l); m05 — единственное расхождение семьи.

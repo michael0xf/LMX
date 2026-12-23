@@ -1,2 +1,6 @@
-default.switches=-pthread -D_GNU_SOURCE
+default.switches=-pthread -D_GNU_SOURCE -Wimplicit-function-declaration -Werror
 default.libraries=atomic
+win.switches=-Wimplicit-function-declaration -Werror
+win.libraries=
+mac.switches=-pthread -D_GNU_SOURCE -Wimplicit-function-declaration -Werror
+mac.libraries=

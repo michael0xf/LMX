@@ -418,8 +418,9 @@ immutable:
             unit\stack_count := 0U
             unit\stack_room := 0U
             size_t: top := L1Graph\slots\count(unit_body), t := top
-            # the top group `os` is no group of the unit: it holds, under the same module, group and method names, the methods of the
-            # branches `win:`; each stands with the method of its path as one C function of two bodies
+            # the top group `os` is no group of the unit: it holds a group for each named branch, and in it, under the same module,
+            # group and method names, the methods of that branch; each stands with the method of its path as one C function of
+            # several bodies
             twins :@KernelLmx 0
             while: t != 0U
                 t := t - 1U
@@ -529,11 +530,18 @@ immutable:
                         record\release\run(unit)
                         return: 0
                     Memory\address\free(mark)
-                    other :@KernelLmx 0
-                    if: prototypes = 0 && twins != 0
-                        other := twin\find(twins, fnode)
-                    other_piece :@char 0
-                    if: other != 0
+                    # the same method of every named branch that has it, each under the condition of its row; this one under `#else`
+                    conditions :int 0
+                    branch_at :size_t 0U
+                    while: prototypes = 0 && twins != 0 && branch_at < L1Graph\slots\count(twins)
+                        branch_cell :@@ L1Graph\slot_at\address(twins branch_at)
+                        branch_at := branch_at + 1U
+                        if: branch_cell = 0 || branch_cell@ = 0
+                            continue
+                        @KernelLmx: branch_group := branch_cell@, branch_name := L1Graph\cell_name\lookup(arena branch_cell)
+                        other :@KernelLmx twin\find(branch_group, fnode)
+                        if: other = 0
+                            continue
                         @KernelLmx: other_group := other\parent
                         held_out_sign :@char out
                         size_t: held_used_sign := used, held_room_sign := room
@@ -554,7 +562,7 @@ immutable:
                         held_out_sign := out
                         held_used_sign := used
                         held_room_sign := room
-                        other_piece := method_text\text(arena := arena, data := other_group, code := other, name := text_name, exported := is_exported)
+                        other_piece :@char method_text\text(arena := arena, data := other_group, code := other, name := text_name, exported := is_exported)
                         out := held_out_sign
                         used := held_used_sign
                         room := held_room_sign
@@ -562,13 +570,22 @@ immutable:
                             refusal\refuse(0, text_name)
                             record\release\run(unit)
                             return: 0
-                        if: word\add(CDoorRecords\windows\condition()) != 0 || word\add(other_piece) != 0 || word\add("#else\n") != 0
+                        condition :@char Target\name_count\condition((cast: (@char) branch_name\storage) length(branch_name))
+                        opening :@char "#elif "
+                        if: conditions = 0
+                            opening := "#if "
+                        if: condition = 0 || word\add(opening) != 0 || word\add(condition) != 0 || word\add("\n") != 0 || word\add(other_piece) != 0
                             Memory\address\free(other_piece)
                             Memory\address\free(piece)
                             record\release\run(unit)
                             return: 0
                         Memory\address\free(other_piece)
-                    if: word\add(piece) != 0 || (other != 0 && word\add("#endif\n") != 0)
+                        conditions := 1
+                    if: conditions != 0 && word\add("#else\n") != 0
+                        Memory\address\free(piece)
+                        record\release\run(unit)
+                        return: 0
+                    if: word\add(piece) != 0 || (conditions != 0 && word\add("#endif\n") != 0)
                         Memory\address\free(piece)
                         record\release\run(unit)
                         return: 0

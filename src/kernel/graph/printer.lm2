@@ -504,7 +504,7 @@ immutable:
                     if: single != 0
                         bits := 24
                     if: longer != 0
-                        bits := 64
+                        bits := Memory\ldouble_format\digits()
                     Numbers\buffer_count_bits_value_to_int\shortest(state\digits 96U bits number)
                     ---
                 # a floating value keeps a point or an exponent, by which it stays floating when read again

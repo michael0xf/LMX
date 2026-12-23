@@ -366,11 +366,20 @@ immutable:
                     return: (cast: (int) value) - 55
                 return: -1
             ---
-        # the digits of the mantissa of ldouble: 64 in the x87 extended format, which holds a value in 10 of its bytes
+        # the digits of the mantissa of ldouble, measured and not read from float.h, which a compiler may have wrong (TinyCC on
+        # arm64 macOS says 113 where ldouble is a double): 64 in the x87 extended format, which holds a value in 10 of its
+        # bytes, 53 where ldouble is double. One is halved until one and it are one
         ldouble_format:
             return: int
             digits:
-                mantissa :int c.LDBL_MANT_DIG
+                one :ldouble (cast: (ldouble) 1)
+                step :ldouble one
+                sum :ldouble one + step
+                mantissa :int 0
+                while: sum != one
+                    step := step / (cast: (ldouble) 2)
+                    sum := one + step
+                    mantissa := mantissa + 1
                 return: mantissa
             ---
         # a floating value written into buffer with precision significant digits, or in hexadecimal

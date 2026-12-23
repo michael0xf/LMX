@@ -128,9 +128,11 @@ immutable:
                     at := at + 1U
                 return: found
         ---
-        # A PLACE OF A FRAME. A declared value that is an expression and that the call did not supply is computed in the method's frame AT THE CALL (html/LMX_semantics
-        # :865, :1167; the author, 23 December), in the order of the declarations, the inputs all declared first. Its mark in the frame: 0 the place holds its value, 1 a
-        # declared value still to be computed at this call, 3 declared with no value. found is the address of the place's slot, met among the frames from `from` upwards
+        # A PLACE OF A FRAME. A declared value that is an expression and that the call did not supply is computed in the method's frame AT THE CALL, where the method's
+        # text reads the place (the author, 23 December: «Вы при трансляции просто вставляете необходимые вызовы в началае нативного метода»), in the order of the
+        # declarations, the inputs all declared first; one the method does not read is not computed at all. Its mark in the frame: 0 the place holds its value, 1 a
+        # declared value still to be computed at this call, 3 declared with no value, 4 left out and not read. found is the address of the place's slot, met among the
+        # frames from `from` upwards
         state_from_found_to_int:
             state :@InterpreterState
             from :@InterpreterFrame
@@ -155,27 +157,8 @@ immutable:
                     return: Interpreter\flows\next
                 if: owner\unmade[position] = 3
                     return: Interpreter\state_rule_to_int\refuse(state "a read of a place that holds no value")
-                if: owner\unmade[position] = 1
+                if: owner\unmade[position] = 1 || owner\unmade[position] = 4
                     return: Interpreter\state_rule_to_int\refuse(state "a declared value is named before it is computed at the call")
-                return: Interpreter\flows\next
-            # the declared values that the call left out, computed now, in the frame of the call, which is the current one
-            at_call:
-                position :size_t 0U
-                while: position < from\used
-                    if: from\unmade[position] = 1
-                        slots :@@ (cast: (@@) from\places\storage)
-                        declaring :@@ (cast: (@@) from\declarers[position])
-                        holder :@KernelLmx (cast: (@KernelLmx) declaring@)
-                        # the expression is the last cell: after the TYPE in `name :T value`, the value of `name := value` in a block
-                        flow :int Interpreter\state_slot_to_int\computed(state (cast: (@@) holder\storage) + (length(holder) - 1U))
-                        if: flow != Interpreter\flows\next
-                            return: flow
-                        from\unmade[position] := 0
-                        put_flow :int Interpreter\state_record_value_to_int\stored(state (cast: (@byte) slots[position]) state\answer)
-                        if: put_flow != Interpreter\flows\next
-                            return: put_flow
-                        ---
-                    position := position + 1U
                 return: Interpreter\flows\next
             # the place is declared with no value: a read of it before a write is refused
             empty:
@@ -1366,10 +1349,10 @@ immutable:
                 # a group that describes no result is a procedure's
                 if: described_result = 0
                     state\frame\procedure := 1
-                    return: Interpreter\state_from_found_to_int\at_call(state state\frame 0)
+                    return: Interpreter\flows\next
                 if: state\frame\type = 0 || (Static\arena_type_to_int\scalar(arena state\frame\type) = 0 && Interpreter\state_type_to_int\pointered(state state\frame\type) = 0)
                     return: Interpreter\state_rule_to_int\refuse(state "a method whose group describes no integer result is not interpreted yet")
-                return: Interpreter\state_from_found_to_int\at_call(state state\frame 0)
+                return: Interpreter\flows\next
         ---
         # the place of an input declared in a block, of the block's TYPE
         state_slot_kind_same_position_from_count_to_int:
@@ -1515,6 +1498,168 @@ immutable:
         ---
         # ONE ACTIVATION: the frame of the method of a group, its inputs from the values [from, from + count) of the stack, its CODE walked, the frame left. The frame of
         # the group's lexical owner is carried by the call
+        # the declared values that the call left out and the method reads, computed now, in the frame of the call, which is the current one
+        state_frame_method_to_int:
+            state :@InterpreterState
+            from :@InterpreterFrame
+            method :@KernelLmx
+            return: int
+            at_call:
+                arena :@KernelArena state\arena
+                slots :@@ (cast: (@@) from\places\storage)
+                # from the last declaration to the first: a value is necessary where the method's text reads its place, or a later necessary value names it
+                left :size_t from\used
+                while: left > 0U
+                    left := left - 1U
+                    if: from\unmade[left] = 1
+                        name :@KernelLmx Names\arena_slot\lookup(arena slots + left)
+                        # the methods gone through for this name, each once
+                        seen :@AddressTableFields (cast: (@AddressTableFields) Memory\count_size\allocate(1U sizeof(AddressTableFields)))
+                        if: seen = 0 || AddressTable\table_address\put(seen (cast: (@) method)) != 0
+                            return: Interpreter\flows\memory
+                        # the method's own row of statements: before its first branch or loop, a plain write of the place that does not read it makes the value unused
+                        read :int 0
+                        written :int 0
+                        straight :int 1
+                        cells :@@ (cast: (@@) method\storage)
+                        at :size_t 0U
+                        while: read = 0 && written = 0 && at < length(method)
+                            what :int Builder\list_place_to_int\cell(state\list cells + at)
+                            if: what = Builder\cells\word_if || what = Builder\cells\word_while || what = Builder\cells\word_else
+                                straight := 0
+                            if: straight != 0 && what = Builder\cells\operation
+                                written := Interpreter\state_slot_name_seen_to_int\overwrites(state cells + at name seen)
+                            if: written = 0
+                                read := Interpreter\state_slot_name_seen_to_int\reads(state cells + at name seen)
+                            at := at + 1U
+                        later :size_t left + 1U
+                        while: read = 0 && later < from\used
+                            if: from\unmade[later] = 1
+                                declaring :@@ (cast: (@@) from\declarers[later])
+                                holder :@KernelLmx (cast: (@KernelLmx) declaring@)
+                                read := Interpreter\state_slot_name_seen_to_int\reads(state (cast: (@@) holder\storage) + (length(holder) - 1U) name seen)
+                            later := later + 1U
+                        # a place written first holds what is written before anything reads it; one the text never reads is left out
+                        if: read = 0
+                            from\unmade[left] := 4
+                            if: written != 0
+                                from\unmade[left] := 0
+                            ---
+                        Memory\address\free(seen\met)
+                        Memory\address\free(seen\table)
+                        Memory\address\free(seen)
+                    ---
+                position :size_t 0U
+                while: position < from\used
+                    if: from\unmade[position] = 1
+                        places :@@ (cast: (@@) from\places\storage)
+                        declarer_cell :@@ (cast: (@@) from\declarers[position])
+                        computing :@KernelLmx (cast: (@KernelLmx) declarer_cell@)
+                        # the expression is the last cell: after the TYPE in `name :T value`, the value of `name := value` in a block
+                        flow :int Interpreter\state_slot_to_int\computed(state (cast: (@@) computing\storage) + (length(computing) - 1U))
+                        if: flow != Interpreter\flows\next
+                            return: flow
+                        from\unmade[position] := 0
+                        put_flow :int Interpreter\state_record_value_to_int\stored(state (cast: (@byte) places[position]) state\answer)
+                        if: put_flow != Interpreter\flows\next
+                            return: put_flow
+                        ---
+                    position := position + 1U
+                return: Interpreter\flows\next
+        ---
+        # WHETHER THE TEXT READS A NAME: a bare name in any expression, an actual included, `@x`, a compound assignment, and what a method nested in the group reads
+        # that the text calls (seen holds the methods gone through). Not a read: the target of a plain `:=`, a field of a path, `sizeof`, `type`, `sys.name` and
+        # `satisfies` over it
+        state_slot_name_seen_to_int:
+            state :@InterpreterState
+            slot :@@
+            name :@KernelLmx
+            seen :@AddressTableFields
+            return: int
+            # 1 where the statement is a plain `name := v` whose v does not read the name
+            overwrites:
+                arena :@KernelArena state\arena
+                word :@KernelLmx Names\arena_slot\lookup(arena slot)
+                if: word = 0 || Printer\arena_name_word\equals(arena word ":=") = 0
+                    return: 0
+                holder :@KernelLmx (cast: (@KernelLmx) slot@)
+                if: length(holder) != 2U
+                    return: 0
+                cells :@@ (cast: (@@) holder\storage)
+                if: Printer\arena_place\field(arena cells) != Printer\field\atom || Names\arena_slot\lookup(arena cells) != name
+                    return: 0
+                return: (cast: (int) (Interpreter\state_slot_name_seen_to_int\reads(state cells + 1U name seen) = 0))
+            reads:
+                arena :@KernelArena state\arena
+                field :int Printer\arena_place\field(arena slot)
+                if: field = Printer\field\comment || field = Printer\field\skip || field = Printer\field\mark || field = Printer\field\string_mark
+                    return: 0
+                what :int Builder\list_place_to_int\cell(state\list slot)
+                if: what = Builder\cells\value
+                    held :@byte (cast: (@byte) slot@)
+                    if: Records\value\type_of(held) != Types\arena_to_ref_lmx\name(arena)
+                        return: 0
+                    return: (cast: (int) (Names\arena_slot\lookup(arena slot) = name))
+                if: field = Printer\field\atom
+                    return: 0
+                if: Interpreter\state_to_size_t\spent(state) != 0
+                    return: 1
+                holder :@KernelLmx (cast: (@KernelLmx) slot@)
+                if: holder = 0
+                    return: 0
+                word :@KernelLmx Names\arena_slot\lookup(arena slot)
+                cells :@@ (cast: (@@) holder\storage)
+                first :size_t 0U
+                last :size_t length(holder)
+                if: word != 0
+                    if: Printer\arena_name_word\equals(arena word "sizeof") != 0 || Printer\arena_name_word\equals(arena word "type") != 0
+                        return: 0
+                    if: Printer\arena_name_word\equals(arena word "sys.name") != 0 || Printer\arena_name_word\equals(arena word "satisfies") != 0
+                        return: 0
+                    if: Printer\arena_name_word\equals(arena word ":=") != 0 && length(holder) = 2U && Printer\arena_place\field(arena cells) = Printer\field\atom
+                        first := 1U
+                    if: Printer\arena_name_word\equals(arena word "\\") != 0 && length(holder) > 1U
+                        # the base of a path is read; its fields are no names of places; the actuals of a call at its end are
+                        if: Interpreter\state_slot_name_seen_to_int\reads(state cells name seen) != 0
+                            return: 1
+                        first := length(holder) - 1U
+                        if: Printer\arena_place\field(arena cells + first) != Printer\field\frame
+                            return: 0
+                        ---
+                    ---
+                callee :@KernelLmx 0
+                if: word != 0 && what = Builder\cells\call
+                    callee := Interpreter\state_name_to_ref_lmx\modeled(state word)
+                if: word != 0 && Printer\arena_name_word\equals(arena word "\\") != 0 && length(holder) > 1U
+                    base :@KernelLmx Interpreter\state_name_to_ref_lmx\modeled(state Names\arena_slot\lookup(arena cells))
+                    step :size_t 1U
+                    while: base != 0 && step < length(holder)
+                        base := Interpreter\structure_name_to_ref_lmx\field(arena base Names\arena_slot\lookup(arena cells + step))
+                        step := step + 1U
+                    callee := base
+                # a method nested in the group of the frame reads the group's inputs: it is gone through once
+                if: callee != 0 && callee\parent != 0 && AddressTable\table_address\find(seen (cast: (@) callee)) < 0
+                    over :@KernelLmx callee\parent
+                    while: over != 0 && over != state\frame\group
+                        over := over\parent
+                    if: over != 0
+                        if: AddressTable\table_address\put(seen (cast: (@) callee)) != 0
+                            return: 1
+                        inside :@@ (cast: (@@) callee\storage)
+                        in_callee :size_t 0U
+                        while: in_callee < length(callee)
+                            if: Interpreter\state_slot_name_seen_to_int\reads(state inside + in_callee name seen) != 0
+                                return: 1
+                            in_callee := in_callee + 1U
+                        ---
+                    ---
+                at :size_t first
+                while: at < last
+                    if: Interpreter\state_slot_name_seen_to_int\reads(state cells + at name seen) != 0
+                        return: 1
+                    at := at + 1U
+                return: 0
+        ---
         state_group_method_from_count_to_int:
             state :@InterpreterState
             group :@KernelLmx
@@ -1541,6 +1686,8 @@ immutable:
                 flow :int Interpreter\flows\memory
                 if: frame\places != 0 && frame\declarers != 0 && frame\unmade != 0
                     flow := Interpreter\state_group_same_from_count_to_int\described(state group same from count present)
+                    if: flow = Interpreter\flows\next
+                        flow := Interpreter\state_frame_method_to_int\at_call(state frame method)
                     if: flow = Interpreter\flows\next
                         flow := Interpreter\state_structure_to_int\walked(state method)
                         if: flow = Interpreter\flows\next && frame\procedure != 0

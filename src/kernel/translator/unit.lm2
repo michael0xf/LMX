@@ -154,7 +154,7 @@ immutable:
                             outcome := 2
                         if: included = 2
                             outcome := 1
-                            Unit\arena_refused_word_node_to_int\note(arena @(state\unwritten) "an os: branch that is neither win nor default" root)
+                            Unit\arena_refused_word_node_to_int\note(arena @(state\unwritten) "an os: branch that has no row in the table of targets" root)
                     # the signatures that the aliases of the modules name (`S :: @Shape`): the typedefs `fnptr: S (…) result` of the declarations
                     if: outcome = 0
                         aliased_answer :int Walk\state_holder_text_to_int\aliases(state root declarations 0U)
@@ -163,6 +163,11 @@ immutable:
                         if: aliased_answer = 1
                             outcome := 1
                             Unit\arena_refused_word_node_to_int\note(arena @(state\unwritten) "a signature that an alias names has an input with no TYPE text" root)
+                    if: outcome = 0
+                        neither :@KernelLmx UnitDeclarations\arena_holder_to_ref_lmx\mixed(arena root)
+                        if: neither != 0
+                            outcome := 1
+                            Unit\arena_refused_word_node_to_int\note(arena @(state\unwritten) "a registry that holds a method beside a declaration line" neither)
                     if: outcome = 0
                         registered :int UnitDeclarations\arena_module_target_out_to_int\registries(arena root target declarations)
                         if: registered = 1
@@ -529,28 +534,40 @@ immutable:
                     done := done + 1U
                     number_now := done
                     node :@KernelLmx (cast: (@KernelLmx) state\reach[number_now - 1U])
-                    # a method under `os:` is walked with the names of its own branch, and the method of the same path under the other
-                    # branch is written too: one C text for every platform, one C name of two bodies
+                    # a method under `os:` is walked with the names of its own branch, and the methods of the same path under the other
+                    # branches are written too: one C text for every platform, one C name of several bodies
                     state\target := 0
                     branch_held :@KernelLmx Unit\arena_lmx_to_ref_lmx\os_branch(arena node)
                     if: branch_held != 0
-                        # a branch of another name has no place in the one text: its code would be left out with no word
-                        if: Unit\arena_lmx_to_int\stranger(arena node) != 0
-                            Unit\arena_refused_word_node_to_int\note(state\arena @(state\unwritten) "an os: branch that is neither win nor default" node)
+                        # a branch with no row in the table has no place in the one text: its code would be left out with no word
+                        strange :@KernelLmx Unit\arena_lmx_to_ref_lmx\stranger(arena node)
+                        if: strange != 0
+                            Unit\arena_refused_word_node_to_int\note(state\arena @(state\unwritten) "an os: branch that has no row in the table of targets" strange)
                             return: 1
-                        if: Unit\arena_lmx_to_int\windows(arena node) != 0
-                            state\target := Names\arena_bytes_count\intern(arena "win" 3U)
-                        paired :@KernelLmx Unit\arena_lmx_to_ref_lmx\twin(arena node)
-                        if: paired = 0
-                            Unit\arena_refused_word_node_to_int\note(state\arena @(state\unwritten) "a method under os: has no method of its path in the other branch" node)
-                            return: 1
-                        if: Unit\state_left_right_to_int\signature(state node paired) = 0
-                            Unit\arena_refused_word_node_to_int\note(state\arena @(state\unwritten) "a method under os: whose branches declare different signatures" node)
-                            return: 1
-                        state\callee := paired
-                        if: Walk\state_to_int\reached(state) != 0
-                            return: 1
-                        state\callee := 0
+                        state\target := Unit\arena_lmx_to_ref_lmx\target(arena node)
+                        holder :@KernelLmx branch_held\parent
+                        # A method that stands only in a named branch is refused here, at its description. The rule's place is the call: such a
+                        # method may be called from its own branch (the lead, 23 December); it is not written yet
+                        if: state\target != 0
+                            rest :@KernelLmx Names\arena_bytes_count\intern(arena "default" 7U)
+                            base :@KernelLmx Unit\arena_holder_name_to_ref_lmx\cell_of(arena holder rest)
+                            if: base = 0 || Unit\arena_node_branch_to_ref_lmx\variant(arena node base) = 0
+                                Unit\arena_refused_word_node_to_int\note(state\arena @(state\unwritten) "a method under a named branch of os: that has no method of its path under default: is not written yet" node)
+                                return: 1
+                        others :@@ (cast: (@@) holder\storage)
+                        other_at :size_t 0U
+                        while: other_at < length(holder)
+                            if: Printer\arena_place\field(arena others + other_at) = Printer\field\frame && (cast: (@byte) others[other_at]) != (cast: (@byte) branch_held)
+                                paired :@KernelLmx Unit\arena_node_branch_to_ref_lmx\variant(arena node (cast: (@KernelLmx) others[other_at]))
+                                if: paired != 0
+                                    if: Unit\state_left_right_to_int\signature(state node paired) = 0
+                                        Unit\arena_refused_word_node_to_int\note(state\arena @(state\unwritten) "a method under os: whose branches declare different signatures" node)
+                                        return: 1
+                                    state\callee := paired
+                                    if: Walk\state_to_int\reached(state) != 0
+                                        return: 1
+                                    state\callee := 0
+                            other_at := other_at + 1U
                     group :@KernelLmx node\parent
                     g :size_t 0U
                     while: g < groups && (cast: (@byte) gnodes[g]) != (cast: (@byte) group)
@@ -627,55 +644,38 @@ immutable:
                 if: r0sink != 0 && Unit\state_text_head_to_int\fill(state r0sink 0 1) != 0
                     return: 1
                 Memory\address\free(entry_kind)
-                # the groups put together by module; those of the branches `win:` after all others, under the group `os:`
+                # the groups put together by module: those outside a named branch as they stand; after them, under the group `os:`,
+                # a group for every branch of the table of targets that has methods, holding its modules
                 state\unit := final
                 state\target := 0
-                platform :int 0
+                if: Unit\state_sinks_wanted_out_to_int\gathered(state gnodes gsinks groups 0 final) != 0
+                    return: 1
                 headed :int 0
-                while: platform < 2
-                    first :size_t 0U
-                    while: first < groups
-                        if: gsinks[first] != 0 && Unit\arena_lmx_to_int\windows(arena gnodes[first]) = platform
-                            module :@KernelLmx (cast: (@KernelLmx) gnodes[first])
-                            while: module != 0 && module\parent != 0 && Walk\arena_rooted_to_int\module_level(arena module) = 0
-                                module := module\parent
-                            part :@LowerText LowerOut\to_ref_text\new()
-                            if: part = 0
-                                return: 1
-                            LowerOut\text_lmx_to_int\add(part Names\arena_address\lookup(arena (cast: (@) module)))
-                            LowerOut\text_word_to_int\add(part ":\n")
-                            other :size_t first
-                            while: other < groups
-                                if: gsinks[other] != 0 && Unit\arena_lmx_to_int\windows(arena gnodes[other]) = platform
-                                    same :@KernelLmx (cast: (@KernelLmx) gnodes[other])
-                                    while: same != 0 && same\parent != 0 && Walk\arena_rooted_to_int\module_level(arena same) = 0
-                                        same := same\parent
-                                    if: (cast: (@byte) same) = (cast: (@byte) module)
-                                        text :@LowerText (cast: (@LowerText) gsinks[other])
-                                        skip :size_t 0U
-                                        while: skip < text\used && text\bytes[skip] != '\n'
-                                            skip := skip + 1U
-                                        if: skip < text\used
-                                            skip := skip + 1U
-                                        LowerOut\text_bytes_count_to_int\add(part text\bytes + skip text\used - skip)
-                                        LowerOut\text_to_int\release(text)
-                                        gsinks[other] := 0
-                                other := other + 1U
-                            if: platform = 0
-                                LowerOut\text_bytes_count_to_int\add(final part\bytes part\used)
-                            else:
-                                if: headed = 0
-                                    LowerOut\text_word_to_int\add(final "os:\n")
-                                    headed := 1
-                                at :size_t 0U
-                                while: at < part\used
-                                    if: (at = 0U || part\bytes[at - 1U] = '\n') && part\bytes[at] != '\n'
-                                        LowerOut\text_word_to_int\add(final "    ")
-                                    LowerOut\text_char_to_int\put(final part\bytes[at])
-                                    at := at + 1U
-                            LowerOut\text_to_int\release(part)
-                        first := first + 1U
-                    platform := platform + 1
+                branch_row :size_t 0U
+                branch_word :@char Target\row_column\cell(branch_row 0)
+                while: branch_word != 0
+                    part :@LowerText LowerOut\to_ref_text\new()
+                    if: part = 0
+                        return: 1
+                    wanted_name :@KernelLmx Names\arena_bytes_count\intern(arena branch_word Memory\text\measure(branch_word))
+                    if: Unit\state_sinks_wanted_out_to_int\gathered(state gnodes gsinks groups wanted_name part) != 0
+                        return: 1
+                    if: part\used != 0U
+                        if: headed = 0
+                            LowerOut\text_word_to_int\add(final "os:\n")
+                            headed := 1
+                        LowerOut\text_word_to_int\add(final "    ")
+                        LowerOut\text_word_to_int\add(final branch_word)
+                        LowerOut\text_word_to_int\add(final ":\n")
+                        within :size_t 0U
+                        while: within < part\used
+                            if: (within = 0U || part\bytes[within - 1U] = '\n') && part\bytes[within] != '\n'
+                                LowerOut\text_word_to_int\add(final "        ")
+                            LowerOut\text_char_to_int\put(final part\bytes[within])
+                            within := within + 1U
+                    LowerOut\text_to_int\release(part)
+                    branch_row := branch_row + 1U
+                    branch_word := Target\row_column\cell(branch_row 0)
                 Memory\address\free(gnodes)
                 if: r0sink != 0
                     LowerOut\text_bytes_count_to_int\add(final r0sink\bytes r0sink\used)
@@ -716,20 +716,47 @@ immutable:
                         return: at
                     at := at\parent
                 return: 0
-            # the Structure of the same path under the other of the two branches: 0 where node stands under none, or the other branch has
-            # nothing of that path
-            twin:
+            # the name of the branch that node stands under where it is a named one: 0 for `default:` and outside `os:`
+            target:
                 branch :@KernelLmx Unit\arena_lmx_to_ref_lmx\os_branch(arena node)
-                if: branch = 0 || branch\parent = 0 || node\parent = 0 || (cast: (@byte) node) = (cast: (@byte) branch)
+                if: branch = 0
+                    return: 0
+                name :@KernelLmx Names\arena_address\lookup(arena (cast: (@) branch))
+                if: name = 0 || Printer\arena_name_word\equals(arena name "default") != 0
+                    return: 0
+                return: Names\arena_bytes_count\intern(arena (cast: (@char) name\storage) length(name))
+            # a branch of the `os:` Structure that holds node which is neither `default` nor a row of the table: 0 where none is
+            stranger:
+                branch :@KernelLmx Unit\arena_lmx_to_ref_lmx\os_branch(arena node)
+                if: branch = 0 || branch\parent = 0
+                    return: 0
+                @KernelLmx: held := branch\parent
+                slots :@@ (cast: (@@) held\storage)
+                i :size_t 0U
+                while: i < length(held)
+                    if: Printer\arena_place\field(arena slots + i) = Printer\field\frame
+                        name :@KernelLmx Names\arena_slot\lookup(arena slots + i)
+                        if: name != 0 && Printer\arena_name_word\equals(arena name "default") = 0 && Target\name_count\condition((cast: (@char) name\storage) length(name)) = 0
+                            return: (cast: (@KernelLmx) slots[i])
+                    i := i + 1U
+                return: 0
+        ---
+        arena_node_branch_to_ref_lmx:
+            arena :@KernelArena
+            node :@KernelLmx
+            wanted :@KernelLmx
+            return: @KernelLmx
+            # the Structure of the path of node under the branch wanted: 0 where node stands under none, or wanted has nothing
+            # of that path
+            variant:
+                branch :@KernelLmx Unit\arena_lmx_to_ref_lmx\os_branch(arena node)
+                if: branch = 0 || branch\parent = 0 || node\parent = 0 || wanted = 0 || (cast: (@byte) node) = (cast: (@byte) branch)
                     return: 0
                 above :@KernelLmx 0
                 if: (cast: (@byte) node\parent) = (cast: (@byte) branch)
-                    wanted :@KernelLmx Names\arena_bytes_count\intern(arena "default" 7U)
-                    if: Unit\arena_lmx_to_int\windows(arena node) = 0
-                        wanted := Names\arena_bytes_count\intern(arena "win" 3U)
-                    above := Unit\arena_holder_name_to_ref_lmx\cell_of(arena branch\parent wanted)
-                if: (cast: (@byte) node\parent) != (cast: (@byte) branch)
-                    above := Unit\arena_lmx_to_ref_lmx\twin(arena node\parent)
+                    above := wanted
+                else:
+                    above := Unit\arena_node_branch_to_ref_lmx\variant(arena node\parent wanted)
                 if: above = 0
                     return: 0
                 return: Unit\arena_holder_name_to_ref_lmx\cell_of(arena above Names\arena_address\lookup(arena (cast: (@) node)))
@@ -749,31 +776,50 @@ immutable:
                     i := i + 1U
                 return: 0
         ---
-        arena_lmx_to_int:
-            arena :@KernelArena
-            node :@KernelLmx
+        state_sinks_wanted_out_to_int:
+            state :@WalkState
+            gnodes :@@
+            gsinks :@@
+            groups :size_t
+            wanted :@KernelLmx
+            final :@LowerText
             return: int
-            # 1 where the `os:` Structure that holds node has a branch that is neither `win` nor `default`
-            stranger:
-                branch :@KernelLmx Unit\arena_lmx_to_ref_lmx\os_branch(arena node)
-                if: branch = 0 || branch\parent = 0
-                    return: 0
-                @KernelLmx: held := branch\parent
-                slots :@@ (cast: (@@) held\storage)
-                i :size_t 0U
-                while: i < length(held)
-                    if: Printer\arena_place\field(arena slots + i) = Printer\field\frame
-                        name :@KernelLmx Names\arena_slot\lookup(arena slots + i)
-                        if: name != 0 && Printer\arena_name_word\equals(arena name "win") = 0 && Printer\arena_name_word\equals(arena name "default") = 0
+            # the texts of the groups of one branch (wanted; 0 for those outside a named branch), put together by module into
+            # final; a group taken is taken once. 0 done, 1 where memory is short
+            gathered:
+                arena :@KernelArena state\arena
+                first :size_t 0U
+                while: first < groups
+                    if: gsinks[first] != 0 && (cast: (@byte) Unit\arena_lmx_to_ref_lmx\target(arena gnodes[first])) = (cast: (@byte) wanted)
+                        module :@KernelLmx (cast: (@KernelLmx) gnodes[first])
+                        while: module != 0 && module\parent != 0 && Walk\arena_rooted_to_int\module_level(arena module) = 0
+                            module := module\parent
+                        part :@LowerText LowerOut\to_ref_text\new()
+                        if: part = 0
                             return: 1
-                    i := i + 1U
+                        LowerOut\text_lmx_to_int\add(part Names\arena_address\lookup(arena (cast: (@) module)))
+                        LowerOut\text_word_to_int\add(part ":\n")
+                        other :size_t first
+                        while: other < groups
+                            if: gsinks[other] != 0 && (cast: (@byte) Unit\arena_lmx_to_ref_lmx\target(arena gnodes[other])) = (cast: (@byte) wanted)
+                                same :@KernelLmx (cast: (@KernelLmx) gnodes[other])
+                                while: same != 0 && same\parent != 0 && Walk\arena_rooted_to_int\module_level(arena same) = 0
+                                    same := same\parent
+                                if: (cast: (@byte) same) = (cast: (@byte) module)
+                                    text :@LowerText (cast: (@LowerText) gsinks[other])
+                                    skip :size_t 0U
+                                    while: skip < text\used && text\bytes[skip] != '\n'
+                                        skip := skip + 1U
+                                    if: skip < text\used
+                                        skip := skip + 1U
+                                    LowerOut\text_bytes_count_to_int\add(part text\bytes + skip text\used - skip)
+                                    LowerOut\text_to_int\release(text)
+                                    gsinks[other] := 0
+                            other := other + 1U
+                        LowerOut\text_bytes_count_to_int\add(final part\bytes part\used)
+                        LowerOut\text_to_int\release(part)
+                    first := first + 1U
                 return: 0
-            # 1 where node stands under the branch `win:` of an `os:` Structure
-            windows:
-                branch :@KernelLmx Unit\arena_lmx_to_ref_lmx\os_branch(arena node)
-                if: branch = 0
-                    return: 0
-                return: Printer\arena_name_word\equals(arena Names\arena_address\lookup(arena (cast: (@) branch)) "win") != 0
         ---
         # THE POINTER TO THE GRAPH is a local of R0, passed down only where it is needed (dev/k3-actors/fable/GRAPH-POINTER-20261221.md, points 1 and 2; CORE.md:66, :71, :205-208). The facts are the
         # walk's records, never the text: a method that reads the graph, and the calls (by the numbers of the methods, their places in reach). A group needs the pointer where one of its methods reads or calls
@@ -1269,6 +1315,10 @@ immutable:
                 if: field = Printer\field\comment || field = Printer\field\skip
                     return: 0
                 name :@KernelLmx Names\arena_slot\lookup(arena slot)
+                # a block of a modifier that holds no method (`context: x :int`) is DATA of its holder: left out of it, a module of nothing else printed no DATA at all, its method was written
+                # `(void)` and the call passed the input (LMX_semantics 17.3.2)
+                if: field = Printer\field\frame && name != 0 && Modifiers\arena_name_to_int\modifier(arena name) != 0 && Unit\state_slot_to_int\holds_method(state slot) = 0
+                    return: 1
                 if: field = Printer\field\frame && name != 0 && Unit\state_slot_to_int\member(state slot) != 0
                     return: 0
                 return: 1

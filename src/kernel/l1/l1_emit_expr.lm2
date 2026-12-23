@@ -640,7 +640,7 @@ immutable:
                     longest :@ldouble (cast: (@ldouble) value)
                     number := longest@
                     suffix := "L"
-                    bits := 64
+                    bits := Memory\ldouble_format\digits()
                 else:
                     if: width = sizeof(float)
                         single :@float (cast: (@float) value)

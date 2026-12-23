@@ -1,0 +1,17 @@
+include: "<stddef.h>"
+
+# A Structure named as a registry that holds a method beside a declaration line is neither a registry nor a group: it
+# would be taken for a group and its line written nowhere, so it is refused by its name (15).
+immutable:
+    prototype:
+        lmx_declared:
+            value :int
+            return: int
+        lmx_method:
+            return: int
+            run:
+                return: 0
+    RegistryMixed:
+        return: int
+        run:
+            return: 0

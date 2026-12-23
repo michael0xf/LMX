@@ -1,3 +1,28 @@
+# WITHDRAWN, by the author's words of 17 December 2026
+
+**This page is withdrawn. Do not build from it.** The author ruled on this very thing on 17 December, after a plan
+of a separate waking mechanism inside Message had been approved
+(LMX_blog/2026-12-17-waiting-endturn-short-sleep-no-wake.md; docs/spec/CORE.md #child-end-control-cells):
+- «а какой смысл кого-то будить если все равно все выствляют родителям свои (обнуляют им кажется свой атом)? … Есть
+  ли выигрыш от таких усложнений?»
+- «По поводу ожидания  -- пока не надо лишних механизмов.Все равно ребенок должен дергать свой атом у родителя
+  периодически -- он не может долго спать. Более быстрый обмен инофрмацией все равно придется делать другими
+  способами»
+- «то есть  на endturn он засыпает но не на долго -- не так чтобы будить прямо надо было»
+- «типичный самый быстрый объект -- буфер отрисовки при анимации, все равно будет дергаться по развертке видеокарты
+  или вообще либа сишная юзаться. А спать долго нельзя так как опрос идет постоянный»
+So: no bell. A Thread looks and sleeps shortly. I wrote the page from the 16 December entry alone and did not have
+his words on waiting searched first; the page itself named «the wait of the mail» as a mechanism he had not named,
+which was the sign to look.
+**What stands of it:** the catalogue of the seven places (finder's), and the measure: on Windows a sleep of «1 ms»
+is a step of 15.6 ms, about 49 ms for each of 1958 sources. What is done for that (Opus, with speed): the short
+sleep made truly short on Windows and a few looks with a yield before the first sleep, in the one method of the
+platform. No ring, no wake.
+
+---
+
+The withdrawn text follows, kept only as a record.
+
 # Waiting for a letter (fable_pc, 23 December 2026; for Opus)
 
 Sources: the author, LMX_blog/2026-12-16-mail-only-synchronization.md; finder,

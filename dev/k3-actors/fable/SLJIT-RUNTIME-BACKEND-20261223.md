@@ -292,3 +292,21 @@ of 36. Without it nothing crashes: the library's generation of code answers null
 of executable memory failed, `sljitLir.h:110`); beneath it the map with the mark for such memory fails with
 errno 22, checked by a program of its own. So the rule above has its fact: the kernel reads that code and the
 program goes on interpreted. A Developer ID signature was not tried.
+
+## The size and offsets of a C-like record, for the interpreter and for SLJIT (23 Dec, late; on mac-sonnet's question)
+
+The fact (mac-sonnet): the interpreter needs `sizeof(S)` of a C-like Structure in 62 of the acceptance's 195
+refusals; the kernel does not count a layout; the descriptor of such a TYPE carries `sizeof(KernelLmx)` as a stub,
+and the true size is known to the C compiler alone.
+**Taken: only C counts (his way b), in this form (D):**
+- The translator writes into the product's C a constant table whose entries are C's own expressions, the `sizeof`
+  of each such record and the `offsetof` of each of its fields. C evaluates them, on each machine for that machine.
+  No second rule of layout is written in the kernel.
+- The rows are bound to the records of the graph as the native rows are: by a reference in the product's saved
+  text, with the number of the row.
+- **They fill the TYPE's own description, in place of the stub.** A size that is wrong stands in the graph today.
+  With the true one there, the interpreter reads a size and an offset where it reads them for every other TYPE, and
+  SLJIT will read the same. No second path in the interpreter.
+- A C-like Structure that was not in the product when it was compiled has no row. A use of it that needs its size
+  is refused by name. Counting a layout by C's rule inside the kernel is not written now; if it ever is, it is
+  proved against C on every platform first.

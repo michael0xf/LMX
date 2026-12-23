@@ -238,14 +238,10 @@ immutable:
             name :@KernelLmx
             text :@LowerText
             index :@LowerText
-            instead :@KernelLmx
-            in_place :@LowerText
-            replaced :@int
             return: int
             # every source of the language (.lm2, .lm3, .lmx) of the folder folder/name, in the order of their names compared as
             # bytes, each followed by a line end, appended to text; and the path of each, one by line, appended to index, so that
             # a line of the one text can be found in its file (Tool\arena_index_line_out_out_to_int\locate); index may be 0.
-            # Where instead is not 0, the file of that name is not read: the bytes of in_place stand for it, and replaced@ counts it.
             # 0; 8 where the folder or a file is unreadable; 3 where memory is short. The folder is read flat: the recipe names
             # the folders, one component after another
             sources:
@@ -313,22 +309,11 @@ immutable:
                         Memory\destination_source_count\copy(file + psize + 1U, names[at], nsize)
                         file[psize + 1U + nsize] := 0
                         size :size_t 0U
-                        bytes :@char 0
-                        taken :int 0
-                        if: instead != 0
-                            if: length(instead) = nsize
-                                if: Memory\left_right_count\compare(names[at], (cast: (@char) instead\storage), nsize) = 0
-                                    taken := 1
-                                    replaced@ := replaced@ + 1
-                        if: taken = 0
-                            bytes := Platform\path_out_count\read(file @size)
-                            if: bytes = 0
-                                outcome := 8
-                            if: outcome = 0 && (LowerOut\text_bytes_count_to_int\add(text bytes size) != 0 || LowerOut\text_char_to_int\put(text '\n') != 0)
-                                outcome := 3
-                        else:
-                            if: LowerOut\text_bytes_count_to_int\add(text in_place\bytes in_place\used) != 0 || LowerOut\text_char_to_int\put(text '\n') != 0
-                                outcome := 3
+                        bytes :@char Platform\path_out_count\read(file @size)
+                        if: bytes = 0
+                            outcome := 8
+                        if: outcome = 0 && (LowerOut\text_bytes_count_to_int\add(text bytes size) != 0 || LowerOut\text_char_to_int\put(text '\n') != 0)
+                            outcome := 3
                         # the path of the file, one line of the index, in the order of the text
                         if: outcome = 0 && index != 0 && (LowerOut\text_word_to_int\add(index file) != 0 || LowerOut\text_char_to_int\put(index '\n') != 0)
                             outcome := 3
@@ -506,13 +491,10 @@ immutable:
                 return: text\failed
             ---
         ---
-        arena_components_folder_path_instead_place_replaced_whole_index_root:
+        arena_components_folder_path_whole_index_root:
             arena :@KernelArena
             components :@KernelLmx
             @char: sources_folder program_path
-            instead :@KernelLmx
-            in_place :@LowerText
-            replaced :@int
             @LowerText: whole index
             root_out :@@
             return: int
@@ -524,7 +506,7 @@ immutable:
                 count :size_t 0U
                 at :size_t 0U
                 while: at < length(components)
-                    gathered :int Tool\folder_name_text_index\sources(sources_folder, Names\arena_slot\lookup(arena, (cast: (@@) components\storage) + at), whole, index, instead, in_place, replaced)
+                    gathered :int Tool\folder_name_text_index\sources(sources_folder, Names\arena_slot\lookup(arena, (cast: (@@) components\storage) + at), whole, index)
                     if: gathered != 0
                         return: gathered
                     at := at + 1U
@@ -761,35 +743,18 @@ immutable:
                         result := 7
                 # 2. THE SOURCES, read into one graph
                 root_read :@ 0
-                replaced :int 0
-                # the recipe's line: the part stands alone and no text is read. The binary knows it from the module `Carried` (carried.lm2), in whose file's place this one stands
-                alone :@LowerText 0
-                if: result = 0 && imprint != 0
-                    if: Records\value\type_of((cast: (@byte) imprint)) != Types\arena_to_ref_lmx\characters(arena)
-                        result := 6
-                    else:
-                        alone := LowerOut\to_ref_text\new()
-                        if: alone = 0 || LowerOut\text_word_to_int\add(alone "immutable:\n    Carried:\n        text:\n            return: int\n            alone:\n                return: 1\n") != 0
-                            result := 3
+                if: result = 0 && imprint != 0 && Records\value\type_of((cast: (@byte) imprint)) != Types\arena_to_ref_lmx\characters(arena)
+                    result := 6
                 if: result = 0
-                    held_place :@KernelLmx 0
-                    if: alone != 0
-                        held_place := Names\arena_bytes_count\intern(arena "carried.lm2" 11U)
-                        if: held_place = 0
-                            result := 3
-                    if: result = 0
-                        result := Tool\arena_components_folder_path_instead_place_replaced_whole_index_root\read(arena components sources_folder program_path held_place alone @replaced whole index @root_read)
-                if: result = 0 && imprint != 0 && replaced != 1
-                    Platform\text\line("tool: the imprint: carried.lm2 is not among the sources exactly once")
-                    result := 14
+                    result := Tool\arena_components_folder_path_whole_index_root\read(arena components sources_folder program_path whole index @root_read)
                 root :@KernelLmx (cast: (@KernelLmx) root_read)
-                # 3. THE PROGRAM COMPILED, once. EVERY PRODUCT CARRIES THE PART OF ITS GRAPH THAT ITS C READS: the stand-in of the imprint is named to the operator, which
-                # writes its methods last, when every read of the graph is noted, after the class of the part has taken its place
+                # 3. THE PROGRAM COMPILED, once. Its graph at run time is the one graph, read from its text (the stub). Only where the recipe names the stand-in of the
+                # imprint (the kernel's own binary) is it named to the operator, which writes its methods last, after the class has taken its place
                 stand_in :@KernelLmx 0
-                if: result = 0
+                if: result = 0 && imprint != 0
                     stand_in := Tool\arena_lmx_to_ref_lmx\stand_in(arena root)
                     if: stand_in = 0
-                        Platform\text\line("tool: the imprint: the sources have no module Imprint, so the product could carry no part of its graph")
+                        Platform\text\line("tool: the imprint: the recipe names one and the sources have no module Imprint")
                         result := 14
                 made_read :@ 0
                 if: result = 0

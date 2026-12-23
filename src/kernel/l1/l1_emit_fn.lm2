@@ -507,6 +507,28 @@ immutable:
                         refusal\refuse(0, text_name)
                         record\release\run(unit)
                         return: 0
+                    # the mark of the piece (kernel/splice.lm2): what it is, the name of the function, and whether it takes the pointer to the graph
+                    mark_kind :int Splice\kind\definition
+                    if: prototypes != 0
+                        mark_kind := Splice\kind\prototype
+                    if: is_exported != 0 && L1Headers\heads\same(arena text_name "main" 4U) != 0
+                        mark_kind := Splice\kind\main_body
+                        if: prototypes != 0
+                            mark_kind := Splice\kind\main_prototype
+                    held_out_mark :@char out
+                    size_t: held_used_mark := used, held_room_mark := room
+                    graph_name :@KernelLmx Names\arena_bytes_count\intern(arena "lm0_graph" 9U)
+                    takes_graph :int (graph_name != 0 && holder_wanted\named(fn_parent, graph_name) != 0)
+                    mark :@char Splice\kind_name_count_graph_to_ref_char\lined(mark_kind (cast: (@char) text_name\storage) length(text_name) takes_graph)
+                    out := held_out_mark
+                    used := held_used_mark
+                    room := held_room_mark
+                    if: mark = 0 || word\add(mark) != 0
+                        Memory\address\free(mark)
+                        Memory\address\free(piece)
+                        record\release\run(unit)
+                        return: 0
+                    Memory\address\free(mark)
                     other :@KernelLmx 0
                     if: prototypes = 0 && twins != 0
                         other := twin\find(twins, fnode)

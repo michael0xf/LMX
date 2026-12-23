@@ -3,6 +3,8 @@ include: "<stdint.h>"
 include: "<time.h>"
 immutable:
     layout:
+        # the C TYPE of a callback's entry, a method signature (CORE: a pointer to a signature is the function TYPE; in this registry the alias names it)
+        Callback_Entry :: @(Callback\arguments)
         # the C types that <time.h> defines: a receiver prints the include and never a body (CORE §0.5); timespec names its
         # fields, and time_t states its signed integer of eight bytes, which the C compiler checks
         timespec:
@@ -620,6 +622,8 @@ immutable:
             parent :@InterpreterFrame
             # at the number of a place: 0 it holds its value, 1 its initial value is not made yet, 2 it is being made
             unmade :@byte
+            # 1 where the group of the method describes no result: a procedure
+            procedure :int
         # a sign of the language: its word, its built-in syntactic uses, its priority where it takes two arguments or one
         # before it, whether it binds to the right, the priority an argument of its prefix form must have at least, and the kind it types
         # as (Operations kinds)
@@ -884,6 +888,8 @@ immutable:
             held_elements :int
             # 1 while a word is asked for as a TYPE: what only points at it declares nothing
             type_asked :int
+            # 1 where the last search of a level met a second entry of the name
+            twice :int
             # the registries of C (`layout:`), the kernel's and a program's, found once: their aliases are C function TYPEs
             registries_known :int
             registry_first :@KernelLmx

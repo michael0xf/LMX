@@ -59,9 +59,12 @@ immutable:
                 # before the chains are joined: an incoming spelling the accepting arena already names is replaced by its record, so one
                 # spelling record per text stays and a name compares by address (name_identity: attached fields)
                 Names\chain_attach\rewrite(destination into\names from\names)
+                incoming :@KernelLmx (cast: (@KernelLmx) (from\names)@)
                 destination_source\append_chains(into\names from\names)
-                # the rows of the source joined the relation behind its tables: they are made again from the rows when next used
-                Names\arena_to_int\forget(destination)
+                # the rows that joined go into the tables that are made: a table is not made again for each arena that joins (an arena that takes many letters in one
+                # turn would build it as often, each time in storage that stays until a collection). The marks of the prepared roots are dropped as before
+                Names\arena_row_to_int\joined(destination incoming)
+                (into\root_marks)@ := 0
                 destination_source\append_chains(into\native from\native)
                 destination_source\append_reserves(into\reserves from\reserves)
                 # the preflight above checked the sync packet of the source: the packet's done state only rises, so this release does not refuse
@@ -338,7 +341,8 @@ immutable:
                         (end_link\next)@ := head
                 (roots\type_rows)@ := 0
                 (roots\type_index)@ := 0
-                (into\type_index)@ := 0
+                # the rows that joined at the tail go into the made index as the oldest of their targets
+                Types\arena_type_index_older\joined(into head)
                 return: 0
         ---
         arena:

@@ -1,0 +1,43 @@
+include: "<stddef.h>"
+
+# THE COPIER CARRIES A NUMBER AS A NUMBER (graph_transfer): a pointer cell whose address neither the source arena nor one the destination may read holds is copied
+# unchanged and nothing is read through it: a written number (`q :@ 4096`, `x :@int 5`) and the address of a record of a sibling arena.
+# Exit: 0; else the number of the first check that did not hold.
+CopyAddressCheck:
+    import: @layout
+    return: int
+    run:
+        arena :@KernelArena Arena\chunk_size\create(4096U)
+        if: arena = 0 || Types\arena_to_int\start(arena) != 0
+            return: 2
+        canonical :@KernelArena Types\arena_to_ref_KernelArena\canonical(arena)
+        @KernelArena:
+            source := Message\canonical_chunk_size\open(canonical 4096U)
+            sibling := Message\canonical_chunk_size\open(canonical 4096U)
+            destination := Message\canonical_chunk_size\open(canonical 4096U)
+        if: source = 0 || sibling = 0 || destination = 0
+            return: 3
+        graph :@KernelLmx L1Graph\arena_bytes_count\read(source "q :@ 4096\nx :@int 5\nr :@ 4096\n" Memory\text\measure("q :@ 4096\nx :@int 5\nr :@ 4096\n"))
+        other :@KernelLmx L1Graph\arena_bytes_count\read(sibling "n :int 7\n" Memory\text\measure("n :int 7\n"))
+        if: graph = 0 || other = 0 || length(graph) != 3U
+            return: 4
+        @@:
+            cells := (cast: (@@) graph\storage)
+            theirs := (cast: (@@) other\storage)
+        # the third pointer is given the address of the sibling's record
+        ((cast: (@@) cells[2]))@ := theirs[0]
+        copied :@KernelLmx GraphTransfer\source_destination_graph_eternal_roots\copy(source destination graph 0)
+        if: copied = 0 || length(copied) != 3U
+            return: 5
+        into :@@ (cast: (@@) copied\storage)
+        if: into[0] = cells[0] || ((cast: (@@) into[0]))@ != ((cast: (@@) cells[0]))@
+            return: 6
+        if: into[1] = cells[1] || ((cast: (@@) into[1]))@ != ((cast: (@@) cells[1]))@
+            return: 7
+        if: ((cast: (@@) into[2]))@ != theirs[0]
+            return: 8
+        if: ((cast: (@int) theirs[0]))@ != 7
+            return: 9
+        Platform\text\line("kernel copy address: PASS")
+        return: 0
+end: CopyAddressCheck

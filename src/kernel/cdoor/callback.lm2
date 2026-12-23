@@ -5,13 +5,12 @@
 immutable:
     Callback:
         import: @layout
-        Entry :: @(Callback\arguments)
         arguments:
             argument :@
             return: int
         maker:
             arena :@KernelArena
-            entry :@Entry
+            entry :@Callback_Entry
             argument :@
             return: @KernelLmx
             make:
@@ -56,7 +55,7 @@ immutable:
                 fields :@CallbackFields packet_to_ref_CallbackFields\fields(packet)
                 if: fields = 0
                     return: 1
-                callee :@Entry (cast: (@Entry) (fields\entry)@)
+                callee :@Callback_Entry (cast: (@Callback_Entry) (fields\entry)@)
                 owner :@KernelLmx (cast: (@KernelLmx) (fields\owner)@)
                 if: callee = 0 || Thread\item_to_ref_ThreadFields\fields(owner) = 0
                     return: 1
@@ -121,7 +120,7 @@ immutable:
                 fields :@CallbackFields packet_to_ref_CallbackFields\fields(packet)
                 if: fields = 0
                     return: 1
-                callee :@Entry (cast: (@Entry) (fields\entry)@)
+                callee :@Callback_Entry (cast: (@Callback_Entry) (fields\entry)@)
                 if: callee = 0
                     return: 1
                 answer :int callee((fields\argument)@)
@@ -190,7 +189,7 @@ immutable:
         # It makes no Thread current: the entry runs where it is called. The packet stays a root of its arena until it is retired
         carrier:
             arena :@KernelArena
-            entry :@Entry
+            entry :@Callback_Entry
             argument :@
             return: @KernelLmx
             make:

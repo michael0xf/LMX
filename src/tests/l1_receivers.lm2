@@ -60,7 +60,7 @@ L1ReceiversCheck:
             if: produced = 0
                 return: 22
             layout_text :@char L1Receivers\scalar_unit_text(arena := arena, unit := produced, refused_rule := @rule, refused_node := @named_node)
-            if: layout_text = 0 || L1ReceiversCheck\same\run(layout_text "typedef char lm_check_time_t_size[(sizeof(time_t) == sizeof(long long)) ? 1 : -1];\ntypedef char lm_check_time_t_sign[((time_t)-1 < (time_t)0) ? 1 : -1];\n\n") != 0
+            if: layout_text = 0 || L1ReceiversCheck\same\run(layout_text "/*@ text*/\ntypedef char lm_check_time_t_size[(sizeof(time_t) == sizeof(long long)) ? 1 : -1];\n/*@ text*/\ntypedef char lm_check_time_t_sign[((time_t)-1 < (time_t)0) ? 1 : -1];\n\n") != 0
                 return: 21
             # an unsigned foreign scalar: its header, its size and its sign
             kinds :@KernelLmx L1Graph\read\source(arena PrinterCheck\arena_text\made(arena "layout:\n    word_t:\n        foreign: \"<x.h>\"\n        scalar: uint\n"))
@@ -73,7 +73,7 @@ L1ReceiversCheck:
             if: kinds_include = 0 || L1ReceiversCheck\same\run(kinds_include "#include <x.h>\n") != 0
                 return: 33
             kinds_text :@char L1Receivers\scalar_unit_text(arena := arena, unit := kinds_made, refused_rule := @rule, refused_node := @named_node)
-            if: kinds_text = 0 || L1ReceiversCheck\same\run(kinds_text "typedef char lm_check_word_t_size[(sizeof(word_t) == sizeof(unsigned int)) ? 1 : -1];\ntypedef char lm_check_word_t_sign[((word_t)-1 > (word_t)0) ? 1 : -1];\n\n") != 0
+            if: kinds_text = 0 || L1ReceiversCheck\same\run(kinds_text "/*@ text*/\ntypedef char lm_check_word_t_size[(sizeof(word_t) == sizeof(unsigned int)) ? 1 : -1];\n/*@ text*/\ntypedef char lm_check_word_t_sign[((word_t)-1 > (word_t)0) ? 1 : -1];\n\n") != 0
                 return: 31
             # The declarations of the places: the record, the key by the platform, the place through the running thread's block.
             tls_unit :@KernelLmx L1Graph\read\source(arena PrinterCheck\arena_text\made(arena "tls:\n    lmx_thread_current :@ 0\n    lmx_counter :size_t 0U\n"))

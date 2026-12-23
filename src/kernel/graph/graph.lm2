@@ -87,8 +87,9 @@ immutable:
                 asked\type := type
                 asked\family := family
                 asked\head := 0
-                if: type != Types\arena_to_ref_lmx\name(arena) && family = Types\arena_to_ref_lmx\structure(arena) && name != 0 && (cast: (@byte) name) != value
-                    asked\head := Builder\arena_place_named_declared_to_ref_lmx\head(arena place name 0)
+                # the declaration test is asked only where the TYPE of the value is a Structure, the TYPE the record holds: head gives 0 for any other TYPE
+                if: type = Types\arena_to_ref_lmx\structure(arena) && family = Types\arena_to_ref_lmx\structure(arena) && name != 0 && (cast: (@byte) name) != value
+                    asked\head := Builder\arena_place_named_declared_to_ref_lmx\head_known(arena place name 0)
                 asked\kind := kind()
                 return: 0
             kind:

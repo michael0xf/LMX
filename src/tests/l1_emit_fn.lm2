@@ -74,7 +74,7 @@ L1EmitFnCheck:
             two_text :@char L1EmitFn\unit_text(arena := arena, operations := operations, unit_body := two_groups, every := 1)
             if: two_text = 0
                 return: 21
-            if: same\run(two_text "static void l_Unit_refusal_refuse_1df94e0d7526bc1d(void)\n{\n    return;\n}\nstatic void l_Unit_other_refuse_482c31d9c7246d1b(void)\n{\n    return;\n}\n") != 0
+            if: same\run(two_text "/*@ definition l_Unit_refusal_refuse_1df94e0d7526bc1d*/\nstatic void l_Unit_refusal_refuse_1df94e0d7526bc1d(void)\n{\n    return;\n}\n/*@ definition l_Unit_other_refuse_482c31d9c7246d1b*/\nstatic void l_Unit_other_refuse_482c31d9c7246d1b(void)\n{\n    return;\n}\n") != 0
                 return: 22
             # an exported method keeps its written name: the former reference lm_p0_line_break_width_at, byte for byte
             unit :@KernelLmx L1Graph\read\source(arena PrinterCheck\arena_text\made(arena "line_break_width:\n    immutable: source :@char\n    length :size_t\n    index :size_t\n    return: size_t\n    lm_p0_line_break_width_at:\n        if: index >= length\n            return: 0U\n        if: source[index] = 13\n            if: index + 1U < length && source[index + 1U] = 10\n                return: 2U\n            return: 1U\n        if: source[index] = 10\n            return: 1U\n        return: 0U\n"))
@@ -134,7 +134,7 @@ L1EmitFnCheck:
             export_text :@char L1EmitFn\unit_text(arena := arena, operations := operations, unit_body := export_unit)
             if: export_text = 0
                 return: 61
-            if: same\run(export_text "void lm_exported(void)\n{\n    return;\n}\n") != 0
+            if: same\run(export_text "/*@ definition lm_exported*/\nvoid lm_exported(void)\n{\n    return;\n}\n") != 0
                 return: 62
             # two units written alternately give the text of each unit alone: no state is kept between calls
             alt_a :@char L1EmitFn\unit_text(arena := arena, operations := operations, unit_body := two_groups, every := 1)

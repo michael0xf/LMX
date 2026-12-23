@@ -583,6 +583,15 @@ immutable:
                         if: Names\name_index_row\put_spelling(arena spellings row) != 0
                             (roots\spellings_index)@ := 0
                 return: 0
+            # the rows of another arena that joined this relation at its tail, from row on: each into the tables that are made, behind what they hold, so an address or a
+            # spelling already there stays, as a walk from the newest would answer
+            joined:
+                each :@KernelLmx row
+                while: each != 0
+                    Names\arena_row_to_int\put(arena each)
+                    joined_fields :@KernelAssociationFields (cast: (@KernelAssociationFields) each\storage)
+                    each := (cast: (@KernelLmx) (joined_fields\next)@)
+                return: 0
         ---
         arena_to_int:
             arena :@KernelArena

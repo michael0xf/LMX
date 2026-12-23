@@ -1566,6 +1566,37 @@ immutable:
                 (roots\type_index)@ := (cast: (@) index)
                 return: index
         ---
+        arena_type_index_older:
+            roots :@KernelRootFields
+            row :@KernelLmx
+            return: int
+            # the rows that joined a root's list at its TAIL, from row on, into the made index, each the oldest of its slot, so the row that stood before is still the first
+            # a walk finds; an index that is full is dropped and made again when next used
+            joined:
+                index :@KernelTypeIndex (cast: (@KernelTypeIndex) (roots\type_index)@)
+                each :@KernelLmx row
+                while: index != 0 && each != 0
+                    if: index\count >= index\room
+                        (roots\type_index)@ := 0
+                        return: 0
+                    link :@KernelLinkFields (cast: (@KernelLinkFields) each\storage)
+                    item :@KernelLmx
+                    item := link\value
+                    fields :@KernelTypeFields (cast: (@KernelTypeFields) item\storage)
+                    slot :size_t Names\address_to_size_t\hash((fields\target)@) & index\mask
+                    index\rows[index\count] := (cast: (@) item)
+                    index\links[index\count] := 0U
+                    if: index\heads[slot] = 0U
+                        index\heads[slot] := index\count + 1U
+                    else:
+                        last :size_t index\heads[slot] - 1U
+                        while: index\links[last] != 0U
+                            last := index\links[last] - 1U
+                        index\links[last] := index\count + 1U
+                    index\count := index\count + 1U
+                    each := (cast: (@KernelLmx) (link\next)@)
+                return: 0
+        ---
         arena_type_index_check:
             arena :@KernelArena
             roots :@KernelRootFields

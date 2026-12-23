@@ -2,39 +2,74 @@
 #ifndef LM_H_l1src_2Fp0_2Eh_2Elm1
 #define LM_H_l1src_2Fp0_2Eh_2Elm1
 
+/*@ text*/
 #include <stddef.h>
+/*@ text*/
 typedef int LmP0NodeKind;
+/*@ text*/
+/*@ text*/
+/*@ text*/
+/*@ text*/
 typedef int LmP0StreamEventKind;
+/*@ text*/
 typedef int LmP0TrailerRole;
+/*@ text*/
 typedef int LmP0DashFenceStatus;
+/*@ text*/
+/*@ text*/
 typedef int LmP0FieldParseLoopContinuation;
+/*@ text*/
 typedef struct LmOwnPtrStack LmOwnPtrStack;
+/*@ text*/
 typedef struct LmOwnArena LmOwnArena;
+/*@ text*/
 typedef struct LmP0Text LmP0Text;
+/*@ text*/
 typedef struct LmP0Span LmP0Span;
+/*@ text*/
 typedef struct LmP0Diagnostic LmP0Diagnostic;
+/*@ text*/
 typedef struct LmP0Structure LmP0Structure;
+/*@ text*/
 typedef struct LmP0Trailer LmP0Trailer;
+/*@ text*/
 typedef struct LmP0Frame LmP0Frame;
+/*@ text*/
 typedef struct LmP0NodeAs LmP0NodeAs;
+/*@ text*/
 typedef struct LmP0Node LmP0Node;
+/*@ text*/
 typedef struct LmP0Field LmP0Field;
+/*@ text*/
 typedef struct LmP0StreamEvent LmP0StreamEvent;
+/*@ text*/
 typedef struct LmP0Document LmP0Document;
+/*@ text*/
 typedef struct LmP0PendingDelimiter LmP0PendingDelimiter;
+/*@ text*/
 typedef struct LmP0PendingMix LmP0PendingMix;
+/*@ text*/
 typedef struct LmP0IndentStack LmP0IndentStack;
+/*@ text*/
 typedef struct LmP0DisabledState LmP0DisabledState;
+/*@ text*/
 typedef struct LmP0Stack LmP0Stack;
+/*@ text*/
 typedef struct LmP0Dump LmP0Dump;
+/*@ text*/
 typedef struct LmP0DumpFrame LmP0DumpFrame;
+/*@ text*/
 typedef struct LmP0FieldParseLoopFrame LmP0FieldParseLoopFrame;
+/*@ text*/
 typedef struct LmP0PostprocessFrame LmP0PostprocessFrame;
 
+/*@ text*/
 typedef void (*LmOwnDestroyFields)(void * object);
 
+/*@ text*/
 typedef void (*LmOwnDelete)(void * object);
 
+/*@ text*/
 struct LmOwnPtrStack {
     void ** items;
     size_t count;
@@ -42,16 +77,19 @@ struct LmOwnPtrStack {
     LmOwnDelete delete_item;
 };
 
+/*@ text*/
 struct LmOwnArena {
     LmOwnPtrStack * allocations;
     int frozen;
 };
 
+/*@ text*/
 struct LmP0Text {
     const char * data;
     size_t length;
 };
 
+/*@ text*/
 struct LmP0Span {
     size_t line;
     size_t column;
@@ -59,12 +97,14 @@ struct LmP0Span {
     size_t length;
 };
 
+/*@ text*/
 struct LmP0Diagnostic {
     int code;
     size_t line;
     size_t column;
 };
 
+/*@ text*/
 struct LmP0Structure {
     LmP0Field * first_field;
     LmP0Field * last_field;
@@ -72,34 +112,40 @@ struct LmP0Structure {
     LmP0Trailer * trailer;
 };
 
+/*@ text*/
 struct LmP0Trailer {
     LmP0Text * spelling;
     LmP0Structure * body;
 };
 
+/*@ text*/
 struct LmP0Frame {
     LmP0Text * head;
     LmP0Structure * body;
     LmP0Trailer * trailer;
 };
 
+/*@ text*/
 struct LmP0NodeAs {
     LmP0Structure * structure;
     LmP0Frame * frame;
     LmP0Text * atom;
 };
 
+/*@ text*/
 struct LmP0Node {
     LmP0NodeKind kind;
     LmP0Span * span;
     LmP0NodeAs * as;
 };
 
+/*@ text*/
 struct LmP0Field {
     LmP0Node * value;
     LmP0Field * next;
 };
 
+/*@ text*/
 struct LmP0StreamEvent {
     LmP0StreamEventKind kind;
     size_t level;
@@ -110,6 +156,7 @@ struct LmP0StreamEvent {
     size_t offset;
 };
 
+/*@ text*/
 struct LmP0Document {
     char * source;
     size_t source_length;
@@ -123,23 +170,27 @@ struct LmP0Document {
     int frozen;
 };
 
+/*@ text*/
 struct LmP0PendingDelimiter {
     int active;
     LmP0StreamEvent * event;
 };
 
+/*@ text*/
 struct LmP0PendingMix {
     LmP0StreamEvent * events;
     size_t count;
     size_t capacity;
 };
 
+/*@ text*/
 struct LmP0IndentStack {
     size_t * columns;
     size_t count;
     size_t capacity;
 };
 
+/*@ text*/
 struct LmP0DisabledState {
     int body_started;
     int pending_item;
@@ -148,12 +199,14 @@ struct LmP0DisabledState {
     size_t pending_level;
 };
 
+/*@ text*/
 struct LmP0Stack {
     LmP0Structure ** parents;
     LmP0Node ** owners;
     size_t capacity;
 };
 
+/*@ text*/
 struct LmP0Dump {
     char * data;
     size_t length;
@@ -161,6 +214,7 @@ struct LmP0Dump {
     int failed;
 };
 
+/*@ text*/
 struct LmP0DumpFrame {
     int phase;
     const LmP0Node * node;
@@ -170,6 +224,7 @@ struct LmP0DumpFrame {
     size_t indent;
 };
 
+/*@ text*/
 struct LmP0FieldParseLoopFrame {
     LmP0IndentStack * indent_stack;
     LmP0Structure * structure;
@@ -192,6 +247,7 @@ struct LmP0FieldParseLoopFrame {
     size_t close_index;
 };
 
+/*@ text*/
 struct LmP0PostprocessFrame {
     int phase;
     LmP0Node * node;
@@ -200,6 +256,7 @@ struct LmP0PostprocessFrame {
     LmP0Field * field;
 };
 
+/*@ text*/
 int lm_p0_parse_string(const char * source, LmP0Document ** out_document);
 int lm_p0_parse_bytes(const char * source, size_t source_length, LmP0Document ** out_document);
 int lm_p0_parse_file(const char * path, LmP0Document ** out_document);

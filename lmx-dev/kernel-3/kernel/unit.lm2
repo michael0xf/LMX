@@ -1179,7 +1179,7 @@ immutable:
                         held[count] := slots[at]
                         count := count + 1U
                     at := at + 1U
-                return: Printer\arena_structure\text(arena temp)
+                return: Writer\arena_structure\text(arena temp)
         ---
         state_slot_to_int:
             state :@WalkState

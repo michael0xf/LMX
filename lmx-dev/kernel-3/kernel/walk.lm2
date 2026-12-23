@@ -3142,6 +3142,10 @@ immutable:
                 if: body_cells = 3U
                     declared_status :int 0
                     declared_into :@KernelLmx Walk\state_view_to_ref_lmx\classify(state head @declared_status 0 0 Walk\state_head_to_ref_lmx\base(state head))
+                    # a TYPE that the view does not give (a struct of the C layouts, `@KernelArena`): its record as written, so that the initial value asks the one
+                    # route check as the assignment of the same value does
+                    if: declared_status = 0 && declared_into = 0
+                        declared_into := Walk\state_head_to_ref_lmx\pointed(state head)
                     if: declared_status = 0 && declared_into != 0
                         declared_fields :@KernelTypeFields (cast: (@KernelTypeFields) declared_into\storage)
                         if: declared_fields\family != Types\arena_to_ref_lmx\characters(arena) && Walk\state_route_into_to_int\routed_into(state declared_into inner + 2U) = 0
@@ -5691,13 +5695,38 @@ immutable:
                 cells :@@ (cast: (@@) owner\storage)
                 # «a direct reference atom can resolve backward and upward»: the first Structure of the name that the import exposes ends the search
                 first :@KernelLmx 0
-                count :size_t 0U
-                while: count < length(owner)
-                    if: Names\arena_slot\lookup(arena cells + count) = name && Printer\arena_place\field(arena cells + count) = Printer\field\frame
-                        state\named := state\named + 1
-                        if: first = 0
-                            first := (cast: (@KernelLmx) (cells + count)@)
-                    count := count + 1U
+                # the cells of owner that are frames of the name, from the index of its names (kind 1, the same one level reads): an entry
+                # of the bucket of name is checked as the scan checks its cell (the name, a frame), each cell once, and the lowest is the first.
+                # Where the index is not there, the scan stands as it was
+                index :@ScopeIndex Walk\state_container_to_ref_index\get(state owner 1)
+                if: index = 0
+                    count :size_t 0U
+                    while: count < length(owner)
+                        if: Names\arena_slot\lookup(arena cells + count) = name && Printer\arena_place\field(arena cells + count) = Printer\field\frame
+                            state\named := state\named + 1
+                            if: first = 0
+                                first := (cast: (@KernelLmx) (cells + count)@)
+                        count := count + 1U
+                    return: first
+                lowest :size_t (cast: (size_t) -1)
+                bucket :size_t ((cast: (size_t) (cast: (uintptr_t) name)) >> 4U) & (index\buckets - 1U)
+                entry :size_t index\heads[bucket]
+                while: entry != 0U
+                    if: index\keys[entry - 1U] = (cast: (@) name)
+                        at :size_t index\cells[entry - 1U]
+                        again :int 0
+                        probe :size_t index\heads[bucket]
+                        while: probe != entry
+                            if: index\keys[probe - 1U] = (cast: (@) name) && index\cells[probe - 1U] = at
+                                again := 1
+                            probe := index\next[probe - 1U]
+                        if: again = 0 && Names\arena_slot\lookup(arena cells + at) = name && Printer\arena_place\field(arena cells + at) = Printer\field\frame
+                            state\named := state\named + 1
+                            if: at < lowest
+                                lowest := at
+                    entry := index\next[entry - 1U]
+                if: lowest != (cast: (size_t) -1)
+                    first := (cast: (@KernelLmx) (cells + lowest)@)
                 return: first
         ---
         state_frame_to_int:

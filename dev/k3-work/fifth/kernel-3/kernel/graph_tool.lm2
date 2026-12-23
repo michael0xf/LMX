@@ -48,7 +48,7 @@ immutable:
                 if: refusal = GraphTool\refusal\wide
                     return: "a record that holds other bytes than its TYPE says"
                 if: refusal = GraphTool\refusal\target
-                    return: "a TYPE points at a Structure of the graph (`:@Model`), which the class cannot name yet: it makes its TYPEs before any Structure"
+                    return: "a TYPE of the graph points at what the class cannot make before its TYPEs: it is no system TYPE, no description of the class and no Structure of the graph"
                 return: "memory is short"
             ---
         table_room:
@@ -605,6 +605,57 @@ immutable:
                         return: 1
                     i := i + 1U
                 return: 0
+            # the commands that make the targets, each a Structure in no slot after those above it, and then the call that fills the TYPEs, with the state
+            premade:
+                cells :@@ (cast: (@@) state\targets\storage)
+                i :size_t 0U
+                while: i < length(state\targets)
+                    if: GraphTool\state_lmx\chain(state (cast: (@KernelLmx) cells[i])) < 0
+                        return: 1
+                    i := i + 1U
+                if: LowerOut\text_word_to_int\add(state\body "            if: ") != 0 || LowerOut\text_word_to_int\add(state\body state\name) != 0
+                    return: 1
+                return: LowerOut\text_word_to_int\add(state\body "\\types\\fill(arena held put) != 0\n                put\\failed := put\\failed + 1\n")
+        ---
+        state_types_to_ref_lmx:
+            state :@GraphToolState
+            return: @KernelLmx
+            # the Structures of the graph being written (under its root by their parents) that the descriptions of the class name as targets, each once; 0 where there is
+            # none or memory is short. A target outside that graph is not taken: what stands above it is another graph, which the class must not write
+            targets:
+                arena :@KernelArena state\arena
+                kept :@@ (cast: (@@) Memory\count_size\allocate(state\held\met_count + 1U sizeof(@)))
+                if: kept = 0
+                    return: 0
+                count :size_t 0U
+                i :size_t 0U
+                while: i < state\held\met_count
+                    type :@KernelLmx (cast: (@KernelLmx) state\held\met[i])
+                    fields :@KernelTypeFields (cast: (@KernelTypeFields) type\storage)
+                    target :@KernelLmx (cast: (@KernelLmx) (fields\target)@)
+                    if: target != 0 && GraphTool\arena_item\kind(arena target) < 0 && GraphTool\table_address\find(state\held target) < 0
+                        if: Records\value\type_of((cast: (@byte) target)) = Types\arena_to_ref_lmx\structure(arena)
+                            above :@KernelLmx target
+                            while: above != 0 && above != state\root
+                                above := above\parent
+                            at :size_t 0U
+                            while: at < count && kept[at] != (cast: (@) target)
+                                at := at + 1U
+                            if: above != 0 && at = count
+                                kept[count] := (cast: (@) target)
+                                count := count + 1U
+                    i := i + 1U
+                made :@KernelLmx 0
+                if: count != 0U
+                    made := Graph\arena_parent_count\create(arena 0 count)
+                if: made != 0
+                    slots :@@ (cast: (@@) made\storage)
+                    j :size_t 0U
+                    while: j < count
+                        slots[j] := kept[j]
+                        j := j + 1U
+                Memory\address\free(kept)
+                return: made
         ---
         state_type_text:
             state :@GraphToolState
@@ -619,7 +670,15 @@ immutable:
                 if: number < 0
                     number := GraphTool\table_address\find(state\held type)
                     if: number < 0
-                        return: 1
+                        # a Structure of the graph, made before the TYPEs: its object by its number
+                        placed :int -1
+                        if: state\targets != 0
+                            placed := GraphTool\table_address\find(state\cells (cast: (@) type))
+                        if: placed < 0
+                            return: 1
+                        if: LowerOut\text_word_to_int\add(text "GraphPut\\put_number_to_ref_lmx\\object(put ") != 0 || LowerOut\text_number_to_int\write(text (cast: (size_t) placed)) != 0
+                            return: 1
+                        return: LowerOut\text_word_to_int\add(text "U)")
                     number := number + 100
                 if: LowerOut\text_word_to_int\add(text "GraphPut\\arena_held_index\\type(arena held ") != 0
                     return: 1
@@ -1846,6 +1905,36 @@ immutable:
             # whose own command is refused is not walked into. The class is written all the same, and the answer is the refusal met first (0
             # where there is none): the copy then lacks the cells refused
             write:
+                found :@KernelLmx 0
+                mark :size_t 0U
+                if: out != 0
+                    mark := out\used
+                answer :int GraphTool\arena_structure_name_bound_out_refused_counts_first_targets_found\emitted(arena structure name bound out refused counts first 0 @found)
+                # a TYPE whose target is a Structure of the graph cannot be named before that Structure is made: the class is written again with those Structures made
+                # first, then the TYPEs, then the commands. A graph with no such TYPE is written once, as it always was
+                if: answer = GraphTool\refusal\target && found != 0
+                    out\used := mark
+                    if: counts != 0
+                        i :size_t 0U
+                        while: i < 10U
+                            counts[i] := 0
+                            i := i + 1U
+                    answer := GraphTool\arena_structure_name_bound_out_refused_counts_first_targets_found\emitted(arena structure name bound out refused counts first found 0)
+                return: answer
+            ---
+        arena_structure_name_bound_out_refused_counts_first_targets_found:
+            arena :@KernelArena
+            structure :@KernelLmx
+            name :@char
+            bound :size_t
+            out :@LowerText
+            refused :@@
+            counts :@int
+            first :@@
+            targets :@KernelLmx
+            found :@@KernelLmx
+            return: int
+            emitted:
                 if: arena = 0 || structure = 0 || name = 0 || out = 0
                     return: GraphTool\refusal\memory
                 state :@GraphToolState (cast: (@GraphToolState) Memory\count_size\allocate(1U sizeof(GraphToolState)))
@@ -1853,6 +1942,7 @@ immutable:
                     return: GraphTool\refusal\memory
                 state\arena := arena
                 state\name := name
+                state\targets := targets
                 state\root := structure
                 state\bound := bound
                 if: state\bound = 0U
@@ -1877,6 +1967,9 @@ immutable:
                 if: state\refused = 0
                     # the root is the object of number 0
                     if: GraphTool\state_root\head(state) != 0 && state\refused = 0
+                        state\refused := GraphTool\refusal\memory
+                if: state\refused = 0 && state\targets != 0
+                    if: GraphTool\state_types\premade(state) != 0 && state\refused = 0
                         state\refused := GraphTool\refusal\memory
                 if: state\refused = 0
                     step :int GraphWalk\walk_to_int\step(state\walk)
@@ -1985,6 +2078,8 @@ immutable:
                         state\refused := GraphTool\refusal\memory
                         if: out\failed = 0 && GraphTool\state_types\pointed(state) != 0
                             state\refused := GraphTool\refusal\target
+                            if: found != 0
+                                found@ := GraphTool\state_types_to_ref_lmx\targets(state)
                 if: refused != 0
                     refused@ := (cast: (@) state\refused_at)
                 answer :int state\refused
@@ -2006,10 +2101,15 @@ immutable:
                     return: 1
                 if: LowerOut\text_number_to_int\write(out state\held\met_count + 1U) != 0
                     return: 1
-                if: LowerOut\text_word_to_int\add(out "U sizeof(@)))\n            if: held = 0\n                return: 0\n            if: ") != 0
-                    return: 1
-                if: LowerOut\text_word_to_int\add(out state\name) != 0 || LowerOut\text_word_to_int\add(out "\\types\\fill(arena held) != 0\n                return: 0\n            put :@GraphPutState GraphPut\\arena_held_cells_depth\\put(arena held ") != 0
-                    return: 1
+                if: state\targets = 0
+                    if: LowerOut\text_word_to_int\add(out "U sizeof(@)))\n            if: held = 0\n                return: 0\n            if: ") != 0
+                        return: 1
+                    if: LowerOut\text_word_to_int\add(out state\name) != 0 || LowerOut\text_word_to_int\add(out "\\types\\fill(arena held) != 0\n                return: 0\n            put :@GraphPutState GraphPut\\arena_held_cells_depth\\put(arena held ") != 0
+                        return: 1
+                else:
+                    # the TYPEs are filled by the commands, after the Structures they name
+                    if: LowerOut\text_word_to_int\add(out "U sizeof(@)))\n            if: held = 0\n                return: 0\n            put :@GraphPutState GraphPut\\arena_held_cells_depth\\put(arena held ") != 0
+                        return: 1
                 if: LowerOut\text_number_to_int\write(out state\cells\met_count) != 0
                     return: 1
                 if: LowerOut\text_word_to_int\add(out "U ") != 0 || LowerOut\text_number_to_int\write(out state\deepest) != 0
@@ -2045,7 +2145,12 @@ immutable:
                         if: LowerOut\text_word_to_int\add(out "            return: 0\n        ---\n") != 0
                             return: 1
                     at := at + 1U
-                if: LowerOut\text_word_to_int\add(out "    types:\n        arena :@KernelArena\n        held :@@\n        return: int\n        fill:\n") != 0
+                if: LowerOut\text_word_to_int\add(out "    types:\n        arena :@KernelArena\n        held :@@\n") != 0
+                    return: 1
+                if: state\targets != 0
+                    if: LowerOut\text_word_to_int\add(out "        put :@GraphPutState\n") != 0
+                        return: 1
+                if: LowerOut\text_word_to_int\add(out "        return: int\n        fill:\n") != 0
                     return: 1
                 # every description that has axes has a Structure of its own in the method, declared at its head
                 i :size_t 0U

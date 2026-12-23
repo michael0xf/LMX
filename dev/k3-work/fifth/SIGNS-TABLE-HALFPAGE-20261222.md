@@ -107,15 +107,22 @@ failed in its last step and said «memory is short»; it now says the reason (re
 before that TYPE: (a) `GraphPut` makes the empty shells of the target Structures first, then fills the TYPEs, then puts the cells into them; (b) the TYPE of such a record
 is made by a command after the Structure and set on the record. Not covered by the closure rule, which chooses the part; this is the writer of its class.
 
-## The order of the class, mend of the three «not made» (a, fable_pc's widening; Opus: mine), before the code
+## The order of the class, mend of the three «not made» (fable_pc's (a); Opus: mine)
 
-Today the class: (1) `types\fill(arena held)` interns every held description; (2) `GraphPut … put` makes the state; (3) `part_N` methods of commands, one walk, in which a
-Structure command MAKES the Structure and its cells follow; objects are numbered in the order of making.
-The new order: (1) the state; (2) walk one: one command per Structure of the part that only makes it (cell count), numbered in walk order, parents by number or set when
-made (`put_above`); (3) `fill`, which now takes the state, interns the held descriptions, and may name as a target the object of a number; (4) walk two, today's commands, in
-which a Structure command OPENS the made Structure of its number and fills it; records, Arrays and strings are numbered after all Structures. The writer runs its walk twice
-with a mode, so no class of «targets» is computed.
-**Dearer than «a sweep moved», in three places** (fable_pc asked): the writer numbers objects as it writes their commands, so the numbering must be walk one's and walk two
-must find it again; a row of words and a Structure of words only are ONE command that both makes and fills, which walk one must split (make) and walk two (fill) — one command
-more for each such Structure; and every product's C changes, so the proof by Opus is: the seed reproduces on a clean clone, generations equal, the imprint forced on every
-case. The TYPE's refusal stays for what is still not nameable, told at the place.
+Made first are only the Structures that a TYPE of the class names as its target, then the TYPEs (`types\fill`, which then takes the state), then today's commands. The set is
+computed, not named: the writer writes the class once; where its last step meets a target it cannot name and that target is a Structure of the graph, it takes the targets of
+all the held TYPEs and writes the class again with them made first. A part with no such TYPE is written once, byte for byte as before. (The widening to every Structure was
+withdrawn by fable_pc: dearer, for references nobody has shown to fail.)
+
+**fable_pc's condition 2, a VALUE that addresses a Structure later in the walk:** already served. A Structure met by a pointer, a parent or a name is made where it is met, in
+no slot (`GraphPut\put_above\met`, then `put_int_type_count_name\apart`), its number is taken, its cells are written after the walk from the queue; when the walk reaches its
+slot it is «met before» and only its copy goes into the slot. Only a TYPE could not use this route, because the TYPEs stood before the state. So it is one cause.
+
+## Found when the writer's mend met real programs: the PART does not hold the target (fifth, 23 Dec)
+
+The writer's mend works where the target is a Structure of the graph written (test `graph_tool_types`; a hand compile of its class gave a copy alike its graph). On the three
+cases it did not finish: the class is written from the PART, and `GraphPart` copies Structures and cells but keeps each record's TYPE, so `@Model` still names `Model` of the
+ORIGINAL graph. Made first, that Structure pulled every Structure above it in the original graph into the class (over 1 GB of memory, not finished in 5 minutes; stopped).
+The writer now takes only targets that stand under its root, so these cases are refused again, by name. **What mends them is in `GraphPart`:** a copied record whose TYPE
+targets a graph Structure needs that Structure in the part (whole, by the closure rule) and the TYPE interned again with the copy as its target. So the three are the first
+case of the closure rule, not the writer's alone.

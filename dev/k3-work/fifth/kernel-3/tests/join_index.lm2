@@ -9,8 +9,12 @@ JoinIndexCheck:
     import: @layout
     return: int
     run:
-        arena :@KernelArena Arena\chunk_size\create(4096U)
-        if: arena = 0 || Types\arena_to_int\start(arena) != 0 || Names\arena\own_spellings(arena) != 0
+        canonical :@KernelArena Arena\chunk_size\create(4096U)
+        if: canonical = 0 || Types\arena_to_int\start(canonical) != 0
+            return: 2
+        # the accepting arena is not the canonical one: a canonical arena takes no joined arena
+        arena :@KernelArena Message\canonical_chunk_size\open(canonical 4096U)
+        if: arena = 0 || Names\arena\own_spellings(arena) != 0
             return: 2
         roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
         first :@KernelLmx L1Graph\arena_bytes_count\read(arena "shared :int 1\nbase :[2]int [1 2]\n" Memory\text\measure("shared :int 1\nbase :[2]int [1 2]\n"))

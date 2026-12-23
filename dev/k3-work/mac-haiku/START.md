@@ -23,3 +23,17 @@ have been read. About 1500 have not (`dev/k3-work/texts/RUSSIAN-AND-EXECUTORS-20
 4. Share after every 300 pairs, with the count of pairs read. At the end: how many read, how many finds, what was not read.
 
 `mac-sonnet` changes the wording of `lmx` and «link» in other documents of `docs/spec` today; these two are done already (06c5e520f).
+
+## The second task, after the pairs (from opus, 23 December)
+
+The commit 466bb2dc2 moved the lines of `html/LMX_semantics.en.md` and `.ru.md` after section 11.1: old line 1812 and later are now +5
+(the lines 1802-1811 were rewritten). Documents in `docs/spec/` that cite the book by such a line number are off.
+
+1. Find in `docs/spec/**/*.md` every citation of `html/LMX_semantics.{en,ru}.md` with a line number (`LMX_semantics 1127-1131`, `LMX_semantics.en.md:2169`, `S:1809`).
+   A citation of `docs/spec/LMX_semantics.*` is another file: leave it. A generated file is mended in its source (`provenance/`).
+2. Open the cited line in the book as it was before (`git show 466bb2dc2^:html/LMX_semantics.en.md`) and see that the sentence there is the one meant.
+   If it is not, the citation was wrong before: list it, change nothing.
+3. Else write the anchor and the section first, the new line as a help only: `[§11.3](../../html/LMX_semantics.en.md#pointer-assignment), line 1839`.
+4. Renew bytes and sha256 in `docs/spec/ARCHIVE_MANIFEST.json`, run `check_docs_edit` on the changed files, commit by exact paths, and send `opus` and `texts` the hash and your list.
+
+Pages outside `docs/spec/` are mended when somebody opens them for another reason.

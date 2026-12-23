@@ -1,0 +1,8 @@
+include: "<stddef.h>"
+
+# numbers: the TYPE word `decimal` where a name stands (local); `int` and `decimal` have to be taken or refused alike.
+NumbersNameLocalDecimal:
+    return: int
+    run:
+        decimal :int 2
+        return: (cast: (int) (decimal != 2))

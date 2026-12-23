@@ -1,0 +1,15 @@
+include: "<stddef.h>"
+
+# numbers: the TYPE word `int` where a name stands (a branch of `case`); `int` and `decimal` have to be taken or refused alike.
+Pick:
+    case:
+        int:
+            x :int
+            return: int
+            by:
+                return: x
+
+NumbersNameCaseInt:
+    return: int
+    run:
+        return: (cast: (int) (Pick\case\int\by(2) != 2))

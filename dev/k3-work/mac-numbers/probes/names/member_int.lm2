@@ -1,0 +1,9 @@
+include: "<stddef.h>"
+
+# numbers: the TYPE word `int` where a name stands (member); `int` and `decimal` have to be taken or refused alike.
+NumbersNameMemberInt:
+    return: int
+    Rec:
+        int :int 2
+    run:
+        return: (cast: (int) (Rec\int != 2))

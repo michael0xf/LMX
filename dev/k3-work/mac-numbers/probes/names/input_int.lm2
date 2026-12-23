@@ -1,0 +1,12 @@
+include: "<stddef.h>"
+
+# numbers: the TYPE word `int` where a name stands (input); `int` and `decimal` have to be taken or refused alike.
+NumbersNameInputInt:
+    return: int
+    take:
+        int :int
+        return: int
+        go:
+            return: int
+    run:
+        return: (cast: (int) (take\go(2) != 2))

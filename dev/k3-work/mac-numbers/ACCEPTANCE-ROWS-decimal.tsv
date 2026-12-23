@@ -3,3 +3,5 @@ decimal_input	decimal_input.lm2	NumbersDecimalInput\check\run	0	a decimal as an 
 decimal_result	decimal_result.lm2	NumbersDecimalResult\check\run	0	a decimal as a result, received by a declaration and by :=
 decimal_add	decimal_add.lm2	NumbersDecimalAdd\check\run	0	two decimal inputs and a decimal result: 0.10 + 0.20 is 0.30 by the library
 decimal_sum	decimal_sum.lm2	NumbersDecimalSum\check\run	refused:15	a + b on two decimals: no row for this sign and these TYPEs
+type_word_names	type_word_names.lm2	TypeWordNames\run	0	the TYPE words int and decimal as names of members and of branches of case
+refused_local_decimal	refused_local_decimal.lm2	RefusedLocalDecimal\run	refused:15	a local named decimal: local_is_a_word, as a local named int

@@ -16,3 +16,6 @@ b5-1	mac-haiku: examples batch 5	attempt 1 (15)	1
 b5-2	mac-haiku: examples batch 5	attempt 2 (9); singles 6	7
 b6-1	mac-haiku: examples batch 6	attempt 1 (14)	1
 b6-2	mac-haiku: examples batch 6	attempt 2 (11); singles 3	4
+verify-1	mac-haiku: examples batch verify	singles 13 (re-run of the REFUSED rows)	13
+verify-2	mac-haiku: examples batch verify	singles 13 (re-run of the REFUSED rows)	13
+verify-3	mac-haiku: examples batch verify	singles 13 (re-run of the REFUSED rows)	13

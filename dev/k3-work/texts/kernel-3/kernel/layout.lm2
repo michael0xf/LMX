@@ -588,6 +588,8 @@ immutable:
             target :@byte
             # the name of the failure that is on its way to its handler
             thrown :@KernelLmx
+            # the values it carries, in their order
+            payload :@StaticValue, payload_count :size_t
         # one activation: its group, its places (an ordinary Structure, each slot a {type value} record named in the table) and how many are filled, for each the cell that
         # declared it, the TYPE of the result, and the frame of the lexical owner that the call carried
         InterpreterFrame:
@@ -748,6 +750,11 @@ immutable:
             names :@@
             count :size_t, room :size_t
             depth :int
+        # the values that the failures of a group carry: for each the name of its failure, its number among the values of that failure, from 0, and its TYPE (Walk state_group_values_to_int); each is a hidden
+        # formal lm_f_<n> of every method of the group
+        FailureValues:
+            names :@@, types :@@, numbers :@size_t
+            count :size_t, room :size_t
         CallBinding:
             names :@@
             cells :@@
@@ -902,6 +909,8 @@ immutable:
             # it has the formal lm_f, and its answer
             fault_value :@@, fault_callee :@KernelLmx
             fault_holder :@KernelLmx, fault_answer :int
+            # the serial of the locals lm_q<serial>_<n> that take the values of the failures of that call, 0 where none was made, and how deep the search for the TYPE of a value has gone
+            fault_serial :size_t, fault_depth :int
             # whether the input found by want_at stands under `required:` (want_required), and while a modifier block is being read, whether it is the one (mod_required)
             want_required :int, mod_required :int
             # the same for a `const:` block: the input is a constant, which is its own number (html LMX_semantics, const)

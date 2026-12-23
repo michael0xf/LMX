@@ -618,8 +618,26 @@ immutable:
                 if: word != 0 && Printer\arena_place\field(arena slot) = Printer\field\frame && Printer\arena_name_word\equals(arena word "throw") != 0
                     failing :@KernelLmx (cast: (@KernelLmx) slot@)
                     failure :@@ (cast: (@@) failing\storage)
-                    if: length(failing) != 1U || Printer\arena_place\field(arena failure) != Printer\field\frame || length((cast: (@KernelLmx) failure@)) != 0U
-                        return: Interpreter\state_rule_to_int\refuse(state "a failure that carries values is not interpreted yet")
+                    if: length(failing) != 1U || Printer\arena_place\field(arena failure) != Printer\field\frame
+                        return: Interpreter\state_rule_to_int\refuse(state "a throw: of this form is not interpreted yet")
+                    # its arguments are computed before the method is left, and go with it to the handler
+                    given :@KernelLmx (cast: (@KernelLmx) failure@)
+                    carried :@StaticValue 0
+                    if: length(given) != 0U
+                        carried := (cast: (@StaticValue) Memory\count_size\allocate(length(given) sizeof(StaticValue)))
+                        if: carried = 0
+                            return: Interpreter\flows\memory
+                    given_at :size_t 0U
+                    while: given_at < length(given)
+                        valued :int Interpreter\state_slot_to_int\computed(state (cast: (@@) given\storage) + given_at)
+                        if: valued != Interpreter\flows\next
+                            Memory\address\free(carried)
+                            return: valued
+                        Memory\destination_source_count\copy((cast: (@byte) (carried + given_at)) (cast: (@byte) state\answer) sizeof(StaticValue))
+                        given_at := given_at + 1U
+                    Memory\address\free(state\payload)
+                    state\payload := carried
+                    state\payload_count := length(given)
                     state\thrown := Names\arena_slot\lookup(arena failure)
                     return: Interpreter\flows\leaving
                 what :int Builder\list_place_to_int\cell(state\list slot)
@@ -1276,7 +1294,9 @@ immutable:
                         handler :@KernelLmx Interpreter\state_structure_name_at_to_ref_lmx\handler(state code failed @caught_at)
                         if: handler = 0
                             return: flow
-                        flow := Interpreter\state_structure_to_int\walked(state handler)
+                        flow := Interpreter\state_container_to_int\filled(state handler\parent)
+                        if: flow = Interpreter\flows\next
+                            flow := Interpreter\state_structure_to_int\walked(state handler)
                         if: flow = Interpreter\flows\thrown && state\thrown = failed
                             return: flow
                         at := caught_at
@@ -1284,6 +1304,44 @@ immutable:
                     if: flow != Interpreter\flows\next
                         return: flow
                     at := at + 1U
+                return: Interpreter\flows\next
+        ---
+        state_container_to_int:
+            state :@InterpreterState
+            container :@KernelLmx
+            return: int
+            # the values of the failure in the places that the DATA of its catch declares, in their order; a place it gives no value to is declared with none
+            filled:
+                arena :@KernelArena state\arena
+                cells :@@ (cast: (@@) container\storage)
+                number :size_t 0U
+                at :size_t 0U
+                while: at < length(container)
+                    field :int Printer\arena_place\field(arena cells + at)
+                    if: field = Printer\field\record
+                        return: Interpreter\state_rule_to_int\refuse(state "a place of a catch with a value of its own is not interpreted yet")
+                    if: field = Printer\field\declaration
+                        name :@KernelLmx 0
+                        head :@KernelLmx Builder\arena_place_declared_to_ref_lmx\head(arena cells + at @name)
+                        type :@KernelLmx 0
+                        if: head != 0
+                            type := Interpreter\state_word_to_ref_lmx\typed(state head)
+                        if: type = 0 || name = 0
+                            return: Interpreter\state_rule_to_int\refuse(state "a place of this TYPE is not interpreted yet")
+                        flow :int Interpreter\flows\next
+                        if: number < state\payload_count
+                            record :@byte Interpreter\state_type_value_to_ref_byte\record(state type state\payload + number)
+                            if: record = 0
+                                return: Interpreter\state_rule_to_int\refuse(state "a place of this TYPE is not interpreted yet")
+                            flow := Interpreter\state_slot_name_record_to_int\declare(state cells + at name record)
+                        else:
+                            flow := Interpreter\state_slot_type_name_to_int\bare(state cells + at type name)
+                        if: flow != Interpreter\flows\next
+                            return: flow
+                        number := number + 1U
+                    at := at + 1U
+                if: number < state\payload_count
+                    return: Interpreter\state_rule_to_int\refuse(state "a failure carries more values than its catch has places")
                 return: Interpreter\flows\next
         ---
         state_structure_name_at_to_ref_lmx:
@@ -1864,6 +1922,7 @@ immutable:
                 Memory\address\free(signs)
                 Memory\address\free(state\answer)
                 Memory\address\free(state\values)
+                Memory\address\free(state\payload)
                 Memory\address\free(state)
                 return: flow
         ---

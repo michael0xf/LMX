@@ -1162,8 +1162,13 @@ immutable:
                                 return: 1
                         up := up\parent
                     # the last hidden formal of a group that has a method with `throws:`: the place the number of its failure is written to
-                    if: Walk\state_holder_to_int_faults\any(state holder) != 0 && LowerOut\text_word_to_int\add(state\unit "        lm_f :@size_t\n") != 0
-                        return: 1
+                    if: Walk\state_holder_to_int_faults\any(state holder) != 0
+                        if: LowerOut\text_word_to_int\add(state\unit "        lm_f :@size_t\n") != 0
+                            return: 1
+                        if: Walk\state_group_text_to_int_values\formals(state holder state\unit) != 0
+                            if: state\form != 0
+                                Unit\arena_refused_word_node_to_int\note(state\arena Unit\state_to_ref_array\list(state) state\form state\wanted)
+                            return: 1
                 characters :@char 0
                 if: printed != 0
                     characters := (cast: (@char) printed\storage)

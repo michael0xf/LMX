@@ -97,6 +97,10 @@ native code has to say it here);
 
 1. `throws`, `throw` and the outward path, without values: 96. 2. `catch`: 98 without `SkipGreeting(value)`. 3. The values: 98 whole. Each native and interpreted together.
 
+**Slice 3 as written** (23 December): the formals of the values belong to the group, as `lm_f` does: `lm_f_1`, `lm_f_2`, one for each pair of a failure and the number of its value, in the order of the methods and of their lists; a call gives `0` for a failure the method called does not declare.
+The caller takes them into locals `lm_q<call>_<n>`, and on the way to the handler they are converted into `lm_p<handler>_<n>` of the TYPE of the place; a handler begins with the places of its `catch` that it names. One failure with values of different TYPEs in one group stays 15. By his sentences 11: more values than places, and a handler that reads
+a place the failure gives no value to («`required` and actual use determine the obligation», 10.3.3).
+
 **A failing call inside an expression needs nothing of slice 3** (asked by opus, 23 December: `x := read() + 1` is what people write first). It is slice 4 and comes right after 3. The call is written into a statement of its own before the statement that holds it,
 `lm_v1 :T read(@lm_c)` and its questions, and `lm_v1` stands in its place; calls inside its arguments go out before it. This covers every operand that is always computed: the right side of `:=`, of a declaration and of `return:`, an argument, the condition of an `if:`.
 Still 15 after it: the right side of `&&` and `||`, an arm of a `?:` inside a larger expression (each needs an `if` around the call), and the condition of a `while:` (it is computed again on every round).

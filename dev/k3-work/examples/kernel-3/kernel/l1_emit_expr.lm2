@@ -721,7 +721,7 @@ immutable:
                         # long double are primary descriptions)
                         if: Types\item_to_ref_lmx\numeric(kind_type) = Types\arena_to_ref_lmx\floating_class(arena)
                             return: floating_number\write(value)
-                        # the null pointer of a typed local, @T: p 0, is the number 0 and no suffix (H11). Any other number in a pointer record is an address candidate (html/LMX_semantics, 11.1), which C takes into every
+                        # the null pointer of a typed local, @T: p 0, is the number 0 and no suffix (H11). Any other number in a pointer record is an address candidate (html/LMX_semantics, 11.3), which C takes into every
                         # pointer as a `void *`
                         if: fields\family = Types\arena_to_ref_lmx\pointer(arena)
                             pointer_bytes :@byte (cast: (@byte) value)

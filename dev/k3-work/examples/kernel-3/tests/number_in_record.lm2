@@ -1,0 +1,71 @@
+include: "<stddef.h>"
+
+# tests/number_in_record.lm2 (examples, 23 December 2026): a number that a pointer place receives is an address candidate
+# (html/LMX_semantics.en.md, 11.3: «Pointer place and a number | Check the number as an address candidate for the receiving pointer type.»).
+# Each check is one of examples' probes4 cells, kept as the probe wrote it. Four cells test that a returned pointer is not null, one tests
+# that a null pointer is null, and one reads the first char of a string through k@. Only that string is dereferenced; the others compare the pointer with 0.
+# Exit: 0 when every check holds; else the number of the check that did not hold: 1 a local k :@int 1 returned, 2 a field p :@int 5 returned,
+# 3 an input p :@int 0 given 7, 4 a local k :@char 1 returned, 5 k :@char with the string ab still reads a through k@, 6 k :@int 0 is 0.
+
+LocalHolder:
+    n :int 1
+    return: @int
+    f:
+        k :@int 1
+        return: k
+
+FieldHolder:
+    p :@int 5
+    return: @int
+    f:
+        return: p
+
+InputHolder:
+    p :@int 0
+    return: @int
+    f:
+        return: p
+
+CharHolder:
+    return: @char
+    f:
+        k :@char 1
+        return: k
+
+StringHolder:
+    return: int
+    f:
+        k :@char "ab"
+        if: k@ != 'a'
+            return: 1
+        return: 0
+
+NullHolder:
+    return: @int
+    f:
+        k :@int 0
+        return: k
+
+NumberInRecord:
+    import: @layout
+    return: int
+    run:
+        q1 :@int LocalHolder\f()
+        if: q1 = 0
+            return: 1
+        q2 :@int FieldHolder\f()
+        if: q2 = 0
+            return: 2
+        q3 :@int InputHolder\f(7)
+        if: q3 = 0
+            return: 3
+        q4 :@char CharHolder\f()
+        if: q4 = 0
+            return: 4
+        r5 :int StringHolder\f()
+        if: r5 != 0
+            return: 5
+        q6 :@int NullHolder\f()
+        if: q6 != 0
+            return: 6
+        return: 0

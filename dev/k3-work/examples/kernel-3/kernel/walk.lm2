@@ -1820,7 +1820,7 @@ immutable:
                 if: outcome != 0 || from = 0 || shown\open != 0
                     return: 0
                 wanted :@KernelTypeFields (cast: (@KernelTypeFields) into\storage)
-                # a number as written is given its TYPE by the place: beside a pointer it is an address candidate (html/LMX_semantics, 11.1: «Check the number as an address candidate for the receiving pointer
+                # a number as written is given its TYPE by the place: beside a pointer it is an address candidate (html/LMX_semantics, 11.3: «Check the number as an address candidate for the receiving pointer
                 # type»), which C takes by a cast; 0 is the null pointer of C and needs none
                 if: shown\bare != 0 || shown\integer != 0
                     if: wanted\family != Types\arena_to_ref_lmx\pointer(arena) || shown\magnitude = 0ULL
@@ -4406,6 +4406,9 @@ immutable:
                 head :@KernelLmx Builder\arena_place_declared_to_ref_lmx\head(arena slot @declared_name)
                 if: head = 0 || declared_name = 0
                     return: Walk\state_form_to_int\note(state "declaration_name")
+                if: Walk\state_name_to_ref_lmx\structure_typed(state head) != 0
+                    state\wanted := declared_name
+                    return: Walk\state_form_to_int\note(state "a place of the TYPE of a Structure")
                 if: Walk\state_label_to_int\word(state declared_name) != 0
                     state\wanted := declared_name
                     return: Walk\state_form_to_int\note(state "local_is_a_word")
@@ -4750,6 +4753,10 @@ immutable:
                     typed_part := Printer\arena_record_part_to_ref_lmx\text(arena Printer\arena_slot_to_ref_byte\recorded(arena state\want_cell) Printer\part\type 0U)
                 if: typed_part = 0 || length(typed_part) = 0U
                     return: 2
+                if: Walk\state_name_to_ref_lmx\structure_typed(state typed_part) != 0
+                    state\wanted := state\want_name
+                    Walk\state_form_to_int\note(state "a place of the TYPE of a Structure")
+                    return: 2
                 if: LowerOut\text_lmx_to_int\add(text typed_part) != 0
                     return: 1
                 return: 0
@@ -4867,6 +4874,13 @@ immutable:
                                 state\origin := kept_header_origin
                             else:
                                 header_typed := Walk\state_name_to_ref_lmx\c_word(state Printer\arena_record_part_to_ref_lmx\text(arena header_value Printer\part\type 0U))
+                            state\origin := holder
+                            of_structure :@KernelLmx Walk\state_name_to_ref_lmx\structure_typed(state header_typed)
+                            state\origin := 0
+                            if: of_structure != 0
+                                state\wanted := state\want_name
+                                Walk\state_form_to_int\note(state "a place of the TYPE of a Structure")
+                                return: 1
                             if: header_head = 0 || header_typed = 0 || length(header_typed) = 0U
                                 state\wanted := state\want_name
                                 Walk\state_form_to_int\note(state "header_type")
@@ -7411,6 +7425,25 @@ immutable:
             state :@WalkState
             name :@KernelLmx
             return: @KernelLmx
+            # the declared Structure that a TYPE head names by its bare word, `x :S`: what a place of such a TYPE holds is not told yet («Variables holding structured values use `lmx` or typed pointers», html/LMX_semantics
+            # :408), so it is refused by name where it is written; 0 for a system TYPE, a name of C, a head under @ and a name that is no Structure
+            structure_typed:
+                arena :@KernelArena state\arena
+                if: name = 0 || length(name) = 0U
+                    return: 0
+                chars :@char (cast: (@char) name\storage)
+                # a TYPE that the Printer wrote may end with its line break
+                stop :size_t length(name)
+                while: stop > 0U && (chars[stop - 1U] = '\n' || chars[stop - 1U] = ' ')
+                    stop := stop - 1U
+                at :size_t 0U
+                while: at < stop
+                    if: chars[at] = '@' || chars[at] = '.' || chars[at] = '\\' || chars[at] = '['
+                        return: 0
+                    at := at + 1U
+                if: stop = 0U || Types\arena_bytes_description\get(arena chars stop) != 0
+                    return: 0
+                return: Walk\state_name_to_ref_lmx\structure(state Names\arena_bytes_count\intern(arena chars stop))
             # the head of a TYPE as C takes it: `lmx` under any number of @, a pointer to any Structure, is `@KernelLmx` under the same @ («Тип "lmx" переменная это вообще просто типизированный указатель»,
             # LMX_blog/2026-12-23-lmx-variable-is-a-pointer.md); any other word stands
             c_word:

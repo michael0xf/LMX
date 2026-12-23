@@ -745,7 +745,7 @@ places; `.:` retains its separate selected-slice broadcasting contract.
 <a id="array-lengths"></a>
 **Lengths and axes.** One check serves initialization, assignment, a group assignment and an input of a method ([the author, 23 December 2026](../../LMX_blog/2026-12-23-array-lengths-of-receiver-and-source.md)). A source is taken where it corresponds to the receiver in exactly one way. An ambiguous correspondence is refused.
 
-The elements always go in the order of memory. The source's own grouping must not contradict the extents written in the receiver. The grouping of a written list is its nested groups; the grouping of a typed Array is its axes. A flat source has no grouping, so the receiver's extents part its elements.
+The elements always go in the order of memory. The source's own grouping must not contradict the extents written in the receiver. The grouping of a written list is its nested groups; the grouping of a typed Array is its axes. A flat source has no grouping, so the receiver's extents part its elements. An extent that the source leaves open contradicts nothing; the number of elements is checked.
 
 1. The source is rectangular: groups of one level have the same number of parts.
 2. From the outermost level inward, a written extent of the receiver equals the source's number of groups. An open axis takes any number.
@@ -760,9 +760,8 @@ Nothing is cut and nothing is filled up. Examples:
 | `[2][3]int` | a flat Array of six elements | Taken. Five or seven elements are refused. |
 | `[][3]int` | a flat Array of six elements | Taken; the open extent is 2. Five elements are refused. |
 | `[][3]int` | `[2][3]int` | Taken. |
-| `[2][3]int` | `[][3]int` | Taken when the open extent is 2, checked when the program runs. |
+| `[2][3]int` | `[][3]int`, `[][]int` | Taken when the source holds six elements, checked when the program runs. |
 | `[2][3]int` | `[3][2]int` | Refused: the written extents differ. |
-| `[2][3]int`, `[][3]int` | `[][]int` | Refused: six elements may be 2 by 3 or 3 by 2. |
 
 The TYPE and the descriptor of the receiver stay the same. Where its length changes, length and backing change as `sys.resize` changes them. In a group assignment every pair is checked before the first store.
 

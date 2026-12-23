@@ -756,7 +756,7 @@ These follow from the [rules of initialization](../../html/LMX_semantics.en.md#s
 - Every written extent has to hold exactly. An unspecified extent is found by exact division: `[][3]int` takes six elements and refuses five. Nothing is cut and nothing is filled up.
 - The change of length and backing is the one `sys.resize` makes; the descriptor stays the same.
 
-The translator refuses a wrong length where it knows both. L3 and the L2 interpreter check a length that is known only when the program runs. Compiled L2 keeps this check if it costs no more than 10% of an average operation ([the author, 23 December 2026](../../LMX_blog/2026-12-23-native-check-within-ten-percent.md)).
+The translator refuses a wrong length where it knows both. L3 and the L2 interpreter check a length that is known only when the program runs. Compiled L2 makes this check too, and it has to be cheap ([the author, 23 December 2026](../../LMX_blog/2026-12-23-native-check-within-ten-percent.md)).
 
 If allocating storage for an Array copy fails, the operation raises the system failure `OutOfMemory()` with no arguments. During call preparation this happens before the argument is written to DATA. The caller handles `OutOfMemory` with an ordinary `catch` or declares it in its own `throws` to propagate it. [Failure handling](LMX_semantics.en.md#exceptions)
 

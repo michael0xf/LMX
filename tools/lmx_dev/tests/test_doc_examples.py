@@ -6,6 +6,7 @@ from pathlib import Path
 import tempfile
 import unittest
 
+from tools.lmx_dev.tests.as_windows import as_windows
 from tools.lmx_dev.tests.test_native_syntax import write
 
 from tools.lmx_dev import doc_examples, native_syntax
@@ -43,6 +44,7 @@ not an LMX fence
 
 class DocExamplesTests(unittest.TestCase):
     def setUp(self):
+        as_windows(self)
         self.temp = tempfile.TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)
         self.root = Path(self.temp.name).resolve()

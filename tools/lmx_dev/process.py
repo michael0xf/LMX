@@ -4,12 +4,40 @@ from __future__ import annotations
 import os
 import signal
 import subprocess
+import sys
 import time
 from pathlib import Path
 from threading import Event
 
 
+def _asked(*argv: str) -> str | None:
+    """The output of a program of macOS, which has no /proc; None where it did not answer."""
+    try:
+        done = subprocess.run(argv, capture_output=True, text=True, timeout=10, check=False, env=dict(os.environ, LC_ALL="C"))
+    except (OSError, subprocess.SubprocessError):
+        return None
+    return done.stdout if done.returncode == 0 else None
+
+
+def _mac_available_mb() -> int | None:
+    """The free, inactive and speculative pages of `vm_stat`: what a new process can be given without swapping."""
+    text = _asked("/usr/bin/vm_stat") or ""
+    page, counts = None, {}
+    for line in text.splitlines():
+        name, _, value = line.partition(":")
+        if "page size of" in line:
+            page = int(line.split("page size of")[1].split()[0])
+        elif value.strip().rstrip(".").isdigit():
+            counts[name.strip()] = int(value.strip().rstrip("."))
+    wanted = ("Pages free", "Pages inactive", "Pages speculative")
+    if not page or not all(name in counts for name in wanted):
+        return None
+    return page * sum(counts[name] for name in wanted) // (1024 * 1024)
+
+
 def available_memory_mb() -> int | None:
+    if sys.platform == "darwin":
+        return _mac_available_mb()
     if os.name != "nt":
         try:
             for line in Path("/proc/meminfo").read_text(encoding="ascii").splitlines():
@@ -39,7 +67,9 @@ def tree_working_set_mb(pid: int) -> int | None:
     """
     if type(pid) is not int or pid <= 0:
         return None
-    return _windows_tree_mb(pid) if os.name == "nt" else _posix_tree_mb(pid)
+    if os.name == "nt":
+        return _windows_tree_mb(pid)
+    return _mac_tree_mb(pid) if sys.platform == "darwin" else _posix_tree_mb(pid)
 
 
 def _windows_tree_mb(pid: int) -> int | None:
@@ -111,6 +141,37 @@ def _windows_tree_mb(pid: int) -> int | None:
     return total // (1024 * 1024)
 
 
+def _tree_sum(pid: int, parents: dict[int, int], resident: dict[int, int]) -> int | None:
+    """The resident bytes of a process and of every process under it, in MiB; None where the process is not listed."""
+    if pid not in resident:
+        return None
+    children: dict[int, list[int]] = {}
+    for child, parent in parents.items():
+        children.setdefault(parent, []).append(child)
+    total, waiting, seen = 0, [pid], set()
+    while waiting:
+        current = waiting.pop()
+        if current in seen or current not in resident:
+            continue
+        seen.add(current)
+        total += resident[current]
+        waiting.extend(children.get(current, ()))
+    return total // (1024 * 1024)
+
+
+def _mac_tree_mb(pid: int) -> int | None:
+    text = _asked("/bin/ps", "-axo", "pid=,ppid=,rss=")
+    if text is None:
+        return None
+    parents, resident = {}, {}
+    for line in text.splitlines():
+        fields = line.split()
+        if len(fields) == 3 and all(field.isdigit() for field in fields):
+            parents[int(fields[0])] = int(fields[1])
+            resident[int(fields[0])] = int(fields[2]) * 1024  # ps says KiB
+    return _tree_sum(pid, parents, resident)
+
+
 def _posix_tree_mb(pid: int) -> int | None:
     page = os.sysconf("SC_PAGE_SIZE")
     parents: dict[int, int] = {}
@@ -131,20 +192,7 @@ def _posix_tree_mb(pid: int) -> int | None:
             resident[int(name)] = int(fields[21]) * page
         except (OSError, ValueError, IndexError):
             continue  # ended or not readable while listed; a process of the tree that stays unreadable is missed
-    if pid not in resident:
-        return None
-    children: dict[int, list[int]] = {}
-    for child, parent in parents.items():
-        children.setdefault(parent, []).append(child)
-    total, waiting, seen = 0, [pid], set()
-    while waiting:
-        current = waiting.pop()
-        if current in seen or current not in resident:
-            continue
-        seen.add(current)
-        total += resident[current]
-        waiting.extend(children.get(current, ()))
-    return total // (1024 * 1024)
+    return _tree_sum(pid, parents, resident)
 
 
 def ended_peak_mb(process) -> int | None:
@@ -159,7 +207,9 @@ def ended_peak_mb(process) -> int | None:
             import win32process
             return int(win32process.GetProcessMemoryInfo(process)["PeakWorkingSetSize"]) // (1024 * 1024)
         import resource
-        return int(resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss) // 1024
+        # Linux says KiB, macOS says bytes
+        unit = 1024 * 1024 if sys.platform == "darwin" else 1024
+        return int(resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss) // unit
     except (OSError, KeyError, ValueError, TypeError, ImportError, AttributeError):
         return None
 

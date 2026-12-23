@@ -1,4 +1,4 @@
-"""Linux memory readings feed the process resource limit."""
+"""Linux and macOS memory readings feed the process resource limit."""
 
 import time
 import unittest
@@ -9,6 +9,11 @@ from tools.lmx_dev import process
 
 
 class ProcessMemoryTest(unittest.TestCase):
+    def setUp(self):
+        linux = patch.object(process.sys, "platform", "linux")
+        linux.start()
+        self.addCleanup(linux.stop)
+
     def test_linux_available_memory_uses_memavailable(self):
         with patch.object(process.os, "name", "posix"), patch.object(process, "Path") as path:
             path.return_value.read_text.return_value = (

@@ -11,7 +11,7 @@ import re
 import shutil
 import sys
 
-from . import slots
+from . import host, slots
 
 # The folder name of a run: UTC second, then twelve hex digits. Lexical order is chronological.
 RUN_FOLDER = re.compile(r"^\d{8}-\d{6}-[0-9a-f]{12}$")
@@ -183,7 +183,7 @@ def status(runner) -> dict:
     from . import native_syntax, tool_checks
     seed = runner.root / "seed/linux/lmx.c"
     answer = {"name": tool_checks.NAME, "automaticRoots": ["src/", "lmx-dev/"],
-              "producer": "the kernel's own tool in WSL: compiled from " + ("seed/linux/lmx.c" if seed.is_file()
+              "producer": "the kernel's own tool " + host.where() + ": compiled from " + ("seed/linux/lmx.c" if seed.is_file()
                                                                            else native_syntax.TOOL + " (the checkout has no seed)"),
               "configured": (runner.root / tool_checks.SCRIPT).is_file(),
               "executesProgram": False,

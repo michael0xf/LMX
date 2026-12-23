@@ -1,4 +1,5 @@
-"""check:static and check:translate of the sources under src/ and lmx-dev/ by the kernel's own tool, in WSL.
+"""check:static and check:translate of the sources under src/ and lmx-dev/ by the kernel's own tool, in WSL under Windows and
+on the machine itself on Linux and macOS (host.py).
 
 The one command of the tool (recipe, folder of the components, program file, folder of the product) runs on the folder
 prepare_case.sh makes; nothing of the checked source is compiled or run. Static and translate are one run, because the tool calls
@@ -13,18 +14,18 @@ from __future__ import annotations
 import os
 from pathlib import Path
 import re
-import shutil
 import time
 import uuid
 
-from . import native_syntax, new_sources
+from . import host, native_syntax, new_sources
 from .process import execute
 
 NAME = "kernel-tool"
 PHASES = {"static": "kernel tool translation (the C is not kept)", "translate": "kernel tool C translation"}
 KERNEL3 = "lmx-dev/kernel-3"
 SCRIPT = "tools/lmx_dev/tool_check_wsl.sh"
-SCRIPTS = ("tools/lmx_dev/tool_check_wsl.sh", "tools/lmx_dev/prepare_case.sh", "tools/lmx_dev/case_closure.py")
+SCRIPTS = ("tools/lmx_dev/tool_check_wsl.sh", "tools/lmx_dev/prepare_case.sh", "tools/lmx_dev/case_closure.py",
+           "tools/lmx_dev/host.sh")
 SUFFIXES = (".lm2", ".lm3", ".lmx")
 TIMEOUT = 960.0
 PLACE = re.compile(r"^(.*?):(\d+): (.*)$")
@@ -107,10 +108,13 @@ def run(runner, operation: str, file: str, cancel, entry: str, keep_runs: int | 
             watch = watched(root, source)
             before = snapshot(watch)
             write_json(run_dir / "inputs-before.json", before)
-            wsl = shutil.which(native_syntax.WSL) or native_syntax.WSL  # the process runner starts a program by its full path
-            argv = [wsl, "-d", native_syntax.DISTRO, "--exec", "sh", native_syntax.wsl_path(root / SCRIPT),
-                    native_syntax.wsl_path(root), native_syntax.wsl_path(source), native_syntax.wsl_path(run_dir),
-                    phase, entry]
+            argv = host.command("sh", host.path(root / SCRIPT), host.path(root), host.path(source), host.path(run_dir),
+                                phase, entry)
+            # the process runner starts a program by its full path
+            found = host.found(argv)
+            if found is None:
+                raise Unavailable(f"{argv[0]} is not found on this machine: the kernel's tool cannot be started")
+            argv = found
             result.update(runId=run_dir.name, runDirectory=str(run_dir), receipt=str(run_dir / "receipt.json"),
                           log=str(run_dir / "output.log"), entry=entry, slot=slot.number, workKey=key,
                           sourceFiles=[str(source)], argv=argv, cwd=str(root),

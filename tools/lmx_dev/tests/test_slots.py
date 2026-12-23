@@ -388,7 +388,7 @@ class RunSlotTests(unittest.TestCase):
         from tools.lmx_dev.runner import write_json
         with tempfile.TemporaryDirectory() as tmp:
             runs = Path(tmp) / "runs"
-            root = Path("C:/r")
+            root = Path(tmp).resolve() / "r"  # absolute on every system
             key = work_key(root, [root / "a.lm2", root / "b.lm2"], "Check\\run", "")
             with_catalogue = work_key(root, [root / "a.lm2", root / "b.lm2"], "Check\\run", "catalogue")
             self.assertEqual(work_key(root, ["a.lm2", "b.lm2"], "Check\\run"), key)  # the same work, named from the root

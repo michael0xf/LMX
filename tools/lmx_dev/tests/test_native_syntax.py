@@ -4,6 +4,7 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
+from tools.lmx_dev.tests.as_windows import as_windows
 from tools.lmx_dev import native_syntax as ns
 
 SHA_A = "a" * 64
@@ -40,6 +41,7 @@ def write(root: Path, rel: str, text: str) -> None:
 class NativeSyntaxTest(unittest.TestCase):
     def setUp(self):
         ns._VERIFIED.clear()
+        as_windows(self)
         self.tmp = tempfile.TemporaryDirectory()
         commit = mock.patch.object(ns, "source_commit", lambda root: "abc123")  # the temporary root is no checkout
         commit.start()

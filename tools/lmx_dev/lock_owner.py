@@ -16,6 +16,8 @@ from __future__ import annotations
 
 import json
 import os
+import subprocess
+import sys
 import time
 from pathlib import Path
 
@@ -60,7 +62,7 @@ def _windows_state(pid: int):
 
 
 def _posix_state(pid: int):
-    """Return (alive, start_epoch) for a pid on Linux; alive is None when it cannot be decided."""
+    """Return (alive, start_epoch) for a pid on Linux or macOS; alive is None when it cannot be decided."""
     try:
         os.kill(pid, 0)
     except ProcessLookupError:
@@ -69,6 +71,8 @@ def _posix_state(pid: int):
         return True, None
     except OSError:
         return None, None
+    if sys.platform == "darwin":
+        return _mac_state(pid)
     try:
         stat = Path(f"/proc/{pid}/stat").read_text(encoding="utf-8")
         fields = stat[stat.rindex(")") + 2:].split()
@@ -83,6 +87,20 @@ def _posix_state(pid: int):
             return True, None
         return True, boot + ticks_since_boot / os.sysconf("SC_CLK_TCK")
     except (OSError, ValueError, IndexError):
+        return True, None
+
+
+def _mac_state(pid: int):
+    """The state and the start of a living pid from `ps`: macOS has no /proc."""
+    try:
+        done = subprocess.run(["/bin/ps", "-o", "stat=,lstart=", "-p", str(pid)], capture_output=True, text=True, timeout=10,
+                              check=False, env=dict(os.environ, LC_ALL="C"))
+        fields = done.stdout.split()
+        if fields and fields[0].startswith("Z"):
+            return False, None  # zombie: finished, waiting for its parent
+        # «Wed Dec 23 10:00:00 2026», in local time
+        return True, time.mktime(time.strptime(" ".join(fields[1:6]), "%a %b %d %H:%M:%S %Y"))
+    except (OSError, ValueError, OverflowError, subprocess.SubprocessError):
         return True, None
 
 

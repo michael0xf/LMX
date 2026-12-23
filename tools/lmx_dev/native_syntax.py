@@ -2,9 +2,9 @@
 
 check:syntax for any .lm2, .lm3 or .lmx file of the repository, wherever it lies, is answered by SyntaxCheck\\run
 (lmx-dev/kernel-3/tests/syntax_check.lm2), a native program built on WSL by the pinned TinyCC 0.9.27 with the flags of the
-kernel natives (REPORT-T-20261211, lines 64-74; AGENT_RULES, #tinycc-only). The binary sits at a fixed path in the VM. The
-check runs it through `wsl.exe -d Ubuntu --exec <binary> <path in WSL> ...`: the launch values are the files, one or many, by
-their paths in the VM (/mnt/<drive>/...). One start reads each with the kernel's parser alone, in an arena of its own, and answers
+kernel natives (REPORT-T-20261211, lines 64-74; AGENT_RULES, #tinycc-only). The binary sits at a fixed path of the system it
+runs on: under Windows the WSL VM, else this machine (host.py says how it is started and how a path is written for it). The
+launch values are the files, one or many. One start reads each with the kernel's parser alone, in an arena of its own, and answers
 a line `### <number> <code>` (0 accepted, 2 refused with `line:column: message` under it, 1 cannot be checked). The LMX fences of
 Markdown documents go through the same checker, a whole page of them in one start (doc_examples.py, check_many).
 
@@ -33,6 +33,8 @@ import time
 import uuid
 from pathlib import Path, PurePosixPath
 
+from . import host
+
 ENTRY = "lmx-dev/kernel-3/tests/syntax_check.lm2"
 ENTRY_NAME = "SyntaxCheck\\run"
 PRODUCER = "kernel-3 parser (native)"
@@ -47,7 +49,7 @@ PIN_FORMAT = "lmx-syntax-pin-4"
 KERNEL_DIR = "lmx-dev/kernel-3/kernel"
 # The tool that translates them: the checkout's seed where it is there, else the shared tool of the VM.
 SEED_DIR = "seed/linux"
-TOOL = "/home/mtk/k3-tool/lmx"
+TOOL = host.toolchain()["tool"]
 WSL_BUILD_SCRIPT = "tools/lmx_dev/syntax_build_wsl.sh"
 WSL_MANY_SCRIPT = "tools/lmx_dev/syntax_many_wsl.sh"
 ROUTE_SUFFIXES = (".lm2", ".lm3", ".lmx")
@@ -55,18 +57,20 @@ DIAGNOSTIC = re.compile(r"^(\d+):(\d+): (.*)$")
 SHA256 = re.compile(r"^[0-9a-f]{64}$")
 MANY_TIMEOUT = 600.0
 
-# The WSL side: the pinned TinyCC 0.9.27 (Ubuntu 22.04, LP64) and the flags of the kernel natives (REPORT-T-20261211, lines 64-74).
-WSL = "wsl.exe"
-DISTRO = "Ubuntu"
-TCC = "/home/mtk/.local/opt/lmx-tcc-jammy/root/usr/bin/tcc"
-TCC_SHA256 = "fb07d3c3d5d2ee7fbc5821dbe870c7651aea8f41dc38c089c5dcbb266f62ba89"
-TCC_LIBDIR = "/home/mtk/.local/opt/lmx-tcc-jammy/root/usr/lib/x86_64-linux-gnu/tcc"
-LIBATOMIC = "/usr/lib/x86_64-linux-gnu/libatomic.so.1.2.0"
-LIBATOMIC_SHA256 = "d4a3c900a38ad280bb34003fbf8326fff53229d4bc4fc368bd48783b74680a36"
+# The system the checker is built and run on (host.py): the WSL VM under Windows, else this machine, with its TinyCC and the
+# flags of the kernel natives (REPORT-T-20261211, lines 64-74).
+WSL = host.WSL
+DISTRO = host.DISTRO
+_TOOLCHAIN = host.toolchain()
+TCC = _TOOLCHAIN["tcc"]
+TCC_SHA256 = _TOOLCHAIN["tcc_sha256"]
+TCC_LIBDIR = _TOOLCHAIN["tcc_libdir"]
+LIBATOMIC = _TOOLCHAIN["libatomic"]
+LIBATOMIC_SHA256 = _TOOLCHAIN["libatomic_sha256"]
 # The generated C takes the libatomic generic ABI; the kernel natives set both flags.
 CFLAGS = "-DLMX_USE_PTHREAD_TLS=1 -DLMX_USE_LIBATOMIC=1"
 LDFLAGS = "-pthread"
-BINARY = "/opt/apps/lmx-syntax/syntax_check_kernel3"
+BINARY = _TOOLCHAIN["binary"]
 
 # The binary's SHA-256 is read in the VM once per pin (one sha256sum through wsl.exe), then kept for the process.
 _VERIFIED: dict[str, bool] = {}
@@ -124,12 +128,7 @@ def fingerprint(root: Path, inputs: list[str], translator: str) -> str:
     return digest.hexdigest()
 
 
-def wsl_path(windows: Path | str) -> str:
-    """The /mnt path of a Windows path with a drive letter (the WSL build reads the request through it)."""
-    match = re.match(r"^([A-Za-z]):[/\\](.*)$", str(windows))
-    if not match:
-        raise ValueError(f"not a Windows path with a drive letter: {windows}")
-    return f"/mnt/{match.group(1).lower()}/{match.group(2).replace(chr(92), '/')}"
+wsl_path = host.wsl_path
 
 
 def source_commit(root: Path) -> str:
@@ -144,8 +143,10 @@ def _unavailable(state: str, reason: str) -> dict:
 def _binary_matches(pin: dict, runner) -> bool:
     expected = (pin.get("binarySha256", ""), pin.get("textSha256", ""))
     if expected not in _VERIFIED:
-        done = runner([WSL, "-d", DISTRO, "--exec", "sha256sum", BINARY, BINARY + ".lmx"], capture_output=True, text=True,
-                      timeout=60, check=False)
+        try:
+            done = runner(host.sha256_command(BINARY, BINARY + ".lmx"), capture_output=True, text=True, timeout=60, check=False)
+        except OSError:
+            return False  # this machine has not what starts it: nothing is verified, and the build says why
         found = [line.split()[0] for line in _text(done.stdout).splitlines() if line.split()] if done.returncode == 0 else []
         _VERIFIED[expected] = found == list(expected)
     return _VERIFIED[expected]
@@ -259,11 +260,14 @@ def check(root: Path, file: str, state: dict, runner=subprocess.run, timeout: fl
     if not source.is_relative_to(root.resolve()) or not source.is_file():
         result.update(execution="unavailable", reason="the file is not a file inside the repository")
         return result
-    argv = [WSL, "-d", DISTRO, "--exec", BINARY, wsl_path(source)]
+    argv = host.command(BINARY, host.path(source))
     try:
         done = runner(argv, capture_output=True, timeout=timeout, check=False)
     except subprocess.TimeoutExpired:
         result.update(execution="unavailable", reason=f"the native check ran over {timeout:.0f} s")
+        return result
+    except OSError as error:
+        result.update(execution="unavailable", reason=f"the native check cannot be started: {error}")
         return result
     stdout, stderr = _text(done.stdout), _text(done.stderr)
     lines = [line.rstrip("\r") for line in stdout.splitlines() if line.strip()]
@@ -304,13 +308,17 @@ def check_many(root: Path, files: list[Path], state: dict, runner=subprocess.run
         answer["execution"] = "completed"
         return answer
     listing = files[0].parent / "files.txt"
-    listing.write_text("".join(wsl_path(path) + "\n" for path in files), encoding="utf-8", newline="\n")
-    argv = [WSL, "-d", DISTRO, "--exec", "sh", wsl_path(root / WSL_MANY_SCRIPT), wsl_path(listing),
-            state["binarySha256"]]
+    listing.write_text("".join(host.path(path) + "\n" for path in files), encoding="utf-8", newline="\n")
+    argv = host.command("sh", host.path(root / WSL_MANY_SCRIPT), host.path(listing), state["binarySha256"])
+    if not host.windows():
+        argv.append(BINARY)  # in the VM the script knows it; elsewhere it is this machine's place
     try:
         done = runner(argv, capture_output=True, timeout=timeout, check=False)
     except subprocess.TimeoutExpired:
         answer["reason"] = f"the native check of {len(files)} files ran over {timeout:.0f} s"
+        return answer
+    except OSError as error:
+        answer["reason"] = f"the native check cannot be started: {error}"
         return answer
     stdout, stderr = _text(done.stdout), _text(done.stderr)
     if done.returncode != 0:
@@ -345,7 +353,7 @@ def write_request(root: Path, commit: str) -> dict:
     (directory / "result.txt").unlink(missing_ok=True)
     seed = seed_of(root)
     env = {"request_id": request_id, "source_commit": commit, "binary": BINARY,
-           "sources": wsl_path(root / "lmx-dev/kernel-3"), "seed": wsl_path(seed) if seed else "", "tool": TOOL,
+           "sources": host.path(root / "lmx-dev/kernel-3"), "seed": host.path(seed) if seed else "", "tool": TOOL,
            "tcc": TCC, "tcc_sha256": TCC_SHA256, "tcc_libdir": TCC_LIBDIR, "libatomic": LIBATOMIC,
            "libatomic_sha256": LIBATOMIC_SHA256, "cflags": CFLAGS, "ldflags": LDFLAGS}
     (directory / "request.env").write_text("".join(f"{key}={value}\n" for key, value in env.items()),
@@ -356,7 +364,7 @@ def write_request(root: Path, commit: str) -> dict:
               "created": time.strftime("%Y-%m-%dT%H:%M:%S")}
     (directory / "request.json").write_text(json.dumps(record, indent=2) + "\n", encoding="utf-8", newline="\n")
     return {"built": False, "phase": "request", "requestDirectory": str(directory), "requestId": request_id,
-            "wslCommand": [WSL, "-d", DISTRO, "--exec", "sh", wsl_path(root / WSL_BUILD_SCRIPT), wsl_path(directory)]}
+            "wslCommand": host.command("sh", host.path(root / WSL_BUILD_SCRIPT), host.path(directory))}
 
 
 def rebuild(root: Path, runner=subprocess.run, markers: list[Path] | None = None) -> dict:

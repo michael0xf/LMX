@@ -19,6 +19,8 @@ class Done:
 
 
 def windows(path_in_vm: str) -> str:
+    if path_in_vm.startswith("/mnt/stand-in/"):  # as_windows.py: a root of a system without drive letters
+        return path_in_vm[len("/mnt/stand-in"):]
     match = re.match(r"^/mnt/([a-z])/(.*)$", path_in_vm)
     if match is None:
         raise ValueError("not a path of the VM: " + path_in_vm)

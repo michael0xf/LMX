@@ -121,3 +121,10 @@ python -B -m unittest tools.lmx_dev.tests.test_services tools.lmx_dev.tests.test
 ```
 
 Проверка синтаксиса без `entry`/`closure` идёт к нативному парсеру kernel-3, а пока его pin не свеж, отвечает `native route unavailable` и ничего не запускает. Контрольные процессы сервиса не являются исполнением программ ядра.
+
+## Машины: Windows с WSL, Linux, macOS
+
+Как на этой машине запускается фаза и как для неё пишется путь, отвечает одно место: [host.py](host.py), а внутри shell-фаз — [host.sh](host.sh). На Windows фазы идут в WSL (`wsl.exe -d Ubuntu --exec`, пути `/mnt/…`), на Linux и macOS — прямо на машине. Фаза, которую машина выполнить не может, отвечает `unavailable` с причиной.
+
+На macOS нужен TinyCC в `~/.local/opt/lmx-tcc-mac/bin/tcc` (или `LMX_TCC`). Проектом не записано SHA-256 этого TinyCC: pin берёт и называет хеш того файла, что лежит. Бинарник проверяльщика синтаксиса — `~/.cache/lmx-dev/syntax/`. Ограничения адресного пространства (`ulimit -v`) macOS не даёт, поэтому на нём его нет; ограничение по времени есть. [mac_shim.h](mac_shim.h) подставляется, только пока в C нет ветки `__APPLE__`.
+

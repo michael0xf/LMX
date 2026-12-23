@@ -17,7 +17,6 @@ immutable:
             staged :int 2
         # Internal mailbox predicate. It may only inspect the mailbox-owned letter under the box guard; it must not retain
         # pointers, call user CODE, re-enter the box, or block. This is not the public receive admission.
-        OwnedMatch :: @(Post\owned_match)
         owned_match:
             home :@KernelArena
             letter :@KernelLmx
@@ -624,7 +623,7 @@ immutable:
         arena_box_model_match_result:
             arena :@KernelArena
             @KernelLmx: box model
-            match :@OwnedMatch
+            match :@Post_OwnedMatch
             result :@@
             return: int
             # Select and attach a mailbox-owned donor under one guard. Nonmatching letters remain in FIFO order. A refused

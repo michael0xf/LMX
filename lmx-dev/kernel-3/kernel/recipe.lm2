@@ -40,19 +40,6 @@ immutable:
                     return: 0
                 return: cell@
             ---
-            # the value of the optional field `imprint`, the name of the file of the stand-in whose place the built class takes; 0 where the
-            # field is absent. Whether it is a text is the caller's to see: a field that holds another thing is no absent field
-            imprint:
-                frame :@KernelLmx Recipe\arena_root_name_to_lmx\field(arena Recipe\arena_root_to_lmx\recipe(arena root) "imprint")
-                if: frame = 0
-                    return: 0
-                if: length(frame) = 0U
-                    return: frame
-                cell :@@ L1Graph\slot_at\address(frame 0U)
-                if: cell = 0 || cell@ = 0
-                    return: frame
-                return: cell@
-            ---
             # the Structure of the optional field `targets`, one row of it per platform branch; 0 where the field is absent
             targets:
                 return: Recipe\arena_root_name_to_lmx\field(arena Recipe\arena_root_to_lmx\recipe(arena root) "targets")

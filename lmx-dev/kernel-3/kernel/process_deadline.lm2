@@ -3,7 +3,6 @@ include: "<stdio.h>"
 immutable:
     ProcessDeadline:
         import: @layout
-        Entry :: @(ProcessDeadline\payload)
         arena_deadline:
             arena :@KernelArena
             deadline :size_t
@@ -27,7 +26,7 @@ immutable:
                 handle :@ Platform\ref\create()
                 if: handle = 0
                     return: 0
-                entry :@Entry @(payload\watch)
+                entry :@ProcessDeadline_Entry @(payload\watch)
                 callback :@ Callback\carrier\make(arena entry item)
                 if: callback = 0
                     Memory\address\free(handle)

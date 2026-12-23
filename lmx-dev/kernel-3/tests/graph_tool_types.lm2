@@ -56,7 +56,7 @@ GraphToolTypes:
             return: 3
         text :@LowerText LowerOut\to_ref_text\new()
         refused :@ 0
-        code :int GraphTool\arena_structure_name_bound_out_refused_counts_first\write(one holds "Aimed" 1000U text @refused 0 0)
+        code :int GraphTool\arena_structure_name_bound_out_refused\write(one holds "Aimed" 1000U text @refused)
         Platform\text_code\line("a TYPE that points at a record: the writer refuses with 10" code)
         Platform\text\line(GraphTool\refusal_to_ref_char\word(code))
         if: code != GraphTool\refusal\target
@@ -82,14 +82,14 @@ GraphToolTypes:
         if: Graph\arena_owner_index_value\put(one whole 0U (cast: (@byte) inner)) != 0 || Graph\arena_owner_index_value\put(one whole 1U (cast: (@byte) of_inner)) != 0
             return: 3
         inside :@LowerText LowerOut\to_ref_text\new()
-        code := GraphTool\arena_structure_name_bound_out_refused_counts_first\write(one whole "Held" 1000U inside @refused 0 0)
+        code := GraphTool\arena_structure_name_bound_out_refused\write(one whole "Held" 1000U inside @refused)
         Platform\text_code\line("a TYPE that points at a Structure of the graph: written, 0" code)
         if: code != 0
             failed := 1
         if: Graph\arena_owner_index_value\put(one whole 1U (cast: (@byte) of_apart)) != 0
             return: 3
         outside :@LowerText LowerOut\to_ref_text\new()
-        code := GraphTool\arena_structure_name_bound_out_refused_counts_first\write(one whole "Held" 1000U outside @refused 0 0)
+        code := GraphTool\arena_structure_name_bound_out_refused\write(one whole "Held" 1000U outside @refused)
         Platform\text_code\line("a TYPE that points at a Structure outside the graph: refused with 10" code)
         if: code != GraphTool\refusal\target
             failed := 1

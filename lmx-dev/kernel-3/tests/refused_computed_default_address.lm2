@@ -1,0 +1,22 @@
+include: "<stddef.h>"
+
+# the address of a method whose input has a computed declared value is not written yet: a reference would have to pass the mask of the inputs left out
+Lib:
+    import: @layout
+    Entry :: @(Lib\signature)
+    signature:
+        return: int
+    ---
+    rows:
+        base :int 10
+        given :int (base + 1)
+        return: int
+        total:
+            return: given
+    ---
+RefusedComputedDefaultAddress:
+    import: @layout
+    return: int
+    run:
+        target :@Lib\Entry @(Lib\rows\total)
+        return: 0

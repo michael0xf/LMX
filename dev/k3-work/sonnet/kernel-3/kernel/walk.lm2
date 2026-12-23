@@ -903,38 +903,11 @@ immutable:
                 if: LowerOut\text_char_to_int\put(text ']') != 0
                     return: 2
                 return: 0
-            # `xs[k] := m`, cell the first of the pair: -1 where the left side is no element held by value, else 0 written, a note, or 2 where memory is short. The source is a declared Structure or
-            # another element, of the same Model
+            # `xs[k] := m`, cell the first of the pair: -1 where the left side is no element held by value, else 0 written, a note, or 2 where memory is short
             copied:
-                arena :@KernelArena state\arena
                 left_model :@KernelLmx Walk\state_element_to_ref_lmx\model(state cell)
                 if: left_model = 0
                     return: -1
-                right :@@ cell + 1U
-                right_model :@KernelLmx Walk\state_element_to_ref_lmx\model(state right)
-                declared :@KernelLmx 0
-                if: right_model = 0
-                    declared := Walk\state_data_to_ref_lmx\node(state right)
-                    right_model := declared
-                    # the Model of a declared name is the one the TYPE word `@Name` gives, as a pointer place of it reads its Model (`p :@Model`): a TYPE's node is not the named node of the graph
-                    if: declared != 0 && Printer\arena_place\field(arena right) = Printer\field\atom
-                        spelled :@LowerText LowerOut\to_ref_text\new()
-                        if: spelled = 0
-                            return: 2
-                        if: LowerOut\text_char_to_int\put(spelled '@') != 0 || LowerOut\text_lmx_to_int\add(spelled Names\arena_slot\lookup(arena right)) != 0
-                            LowerOut\text_to_int\release(spelled)
-                            return: 2
-                        pointed_word :@KernelLmx Names\arena_bytes_count\intern(arena spelled\bytes spelled\used)
-                        LowerOut\text_to_int\release(spelled)
-                        read :@KernelLmx Walk\state_head_to_ref_lmx\pointed(state pointed_word)
-                        right_model := Walk\state_model_to_ref_lmx\of_type(state read 0)
-                        if: right_model = 0
-                            return: Walk\state_form_to_int\note(state "a copy into an element of an Array of Structures held by value takes a declared Structure of the elements' Model")
-                if: right_model = 0
-                    return: Walk\state_form_to_int\note(state "a copy into an element of an Array of Structures held by value takes a declared Structure or another element")
-                if: (cast: (@byte) right_model) != (cast: (@byte) left_model)
-                    state\wanted := Names\arena_address\lookup(arena (cast: (@) left_model))
-                    return: Walk\state_form_to_int\note(state "a copy into an element of an Array of Structures held by value from another Model")
                 copy_call :@KernelLmx Walk\state_text_text_to_ref_lmx\library(state "Arrays" "structure_fields_destination_source_to_int")
                 if: copy_call = 0
                     return: Walk\state_form_to_int\note(state "array_library_array")
@@ -948,23 +921,87 @@ immutable:
                     return: left_part
                 if: LowerOut\text_word_to_int\add(text ", ") != 0
                     return: 2
-                if: declared = 0
-                    right_part :int Walk\state_element_text_to_int\address(state right indent text)
-                    if: right_part != 0
-                        return: right_part
-                else:
-                    kept_callee :@KernelLmx state\bind_callee
-                    kept_name :@KernelLmx state\want_name
-                    state\bind_callee := state\method
-                    state\want_name := Names\arena_address\lookup(arena (cast: (@) declared))
-                    state\path_owner := declared
-                    node_written :int Walk\state_slot_text_to_int\graph_node(state 0 text)
-                    state\bind_callee := kept_callee
-                    state\want_name := kept_name
-                    if: node_written != 0
-                        return: node_written
+                source_part :int Walk\state_source_text_to_int\written(state (cell + 1U) left_model indent text)
+                if: source_part != 0
+                    return: source_part
                 if: LowerOut\text_word_to_int\add(text ")\n") != 0
                     return: 2
+                return: 0
+        ---
+        state_source_text_to_int:
+            state :@WalkState
+            cell :@@
+            model :@KernelLmx
+            indent :size_t
+            text :@LowerText
+            return: int
+            # the address of the source of a copy into an element of the Model: another element of an Array of Structures held by value, or a declared Structure; 0 written, a note, or 2 where
+            # memory is short
+            written:
+                arena :@KernelArena state\arena
+                source_model :@KernelLmx Walk\state_element_to_ref_lmx\model(state cell)
+                declared :@KernelLmx 0
+                if: source_model = 0
+                    declared := Walk\state_data_to_ref_lmx\node(state cell)
+                    source_model := declared
+                    # the Model of a declared name is the one the TYPE word `@Name` gives, as a pointer place of it reads its Model (`p :@Model`): a TYPE's node is not the named node of the graph
+                    if: declared != 0 && Printer\arena_place\field(arena cell) = Printer\field\atom
+                        spelled :@LowerText LowerOut\to_ref_text\new()
+                        if: spelled = 0
+                            return: 2
+                        if: LowerOut\text_char_to_int\put(spelled '@') != 0 || LowerOut\text_lmx_to_int\add(spelled Names\arena_slot\lookup(arena cell)) != 0
+                            LowerOut\text_to_int\release(spelled)
+                            return: 2
+                        pointed_word :@KernelLmx Names\arena_bytes_count\intern(arena spelled\bytes spelled\used)
+                        LowerOut\text_to_int\release(spelled)
+                        read :@KernelLmx Walk\state_head_to_ref_lmx\pointed(state pointed_word)
+                        source_model := Walk\state_model_to_ref_lmx\of_type(state read 0)
+                if: source_model = 0
+                    return: Walk\state_form_to_int\note(state "a copy into an element of an Array of Structures held by value takes a declared Structure or another element")
+                if: (cast: (@byte) source_model) != (cast: (@byte) model)
+                    state\wanted := Names\arena_address\lookup(arena (cast: (@) model))
+                    return: Walk\state_form_to_int\note(state "a copy into an element of an Array of Structures held by value from another Model")
+                if: declared = 0
+                    return: Walk\state_element_text_to_int\address(state cell indent text)
+                kept_callee :@KernelLmx state\bind_callee
+                kept_name :@KernelLmx state\want_name
+                state\bind_callee := state\method
+                state\want_name := Names\arena_address\lookup(arena (cast: (@) declared))
+                state\path_owner := declared
+                node_written :int Walk\state_slot_text_to_int\graph_node(state 0 text)
+                state\bind_callee := kept_callee
+                state\want_name := kept_name
+                return: node_written
+        ---
+        # the written list of an Array of Structures held by value (`xs :[2]Model [a b]`): after the instances are made, each listed source is copied into its element
+        state_elements_text_to_int:
+            state :@WalkState
+            cells :@@
+            count :size_t
+            name :@KernelLmx
+            model :@KernelLmx
+            indent :size_t
+            text :@LowerText
+            return: int
+            copied:
+                copy_call :@KernelLmx Walk\state_text_text_to_ref_lmx\library(state "Arrays" "structure_fields_destination_source_to_int")
+                if: copy_call = 0
+                    return: Walk\state_form_to_int\note(state "array_library_array")
+                at :size_t 0U
+                while: at < count
+                    LowerOut\text_count_to_int\spaces(text indent)
+                    state\callee := copy_call
+                    if: Walk\state_slot_text_to_int\named_path(state 0 text) != 0 || LowerOut\text_char_to_int\put(text '(') != 0
+                        return: 2
+                    state\callee := 0
+                    if: LowerOut\text_word_to_int\add(text "((cast: (@@KernelLmx) ") != 0 || LowerOut\text_lmx_to_int\add(text name) != 0 || LowerOut\text_word_to_int\add(text "\\storage))[") != 0 || LowerOut\text_number_to_int\write(text at) != 0 || LowerOut\text_word_to_int\add(text "], ") != 0
+                        return: 2
+                    source_part :int Walk\state_source_text_to_int\written(state (cast: (@@) cells[at]) model indent text)
+                    if: source_part != 0
+                        return: source_part
+                    if: LowerOut\text_word_to_int\add(text ")\n") != 0
+                        return: 2
+                    at := at + 1U
                 return: 0
         ---
         state_data_to_ref_lmx:
@@ -2961,7 +2998,7 @@ immutable:
                 # an Array of Structures held by value is not written yet: its maker gives no instances of the Structure for the elements and the program ends at the declaration
                 # an Array of Structures held by value: its elements are instances made with it (LMX_semantics 12.1); a written list of them, and an open count, are not written yet
                 by_value :int (cast: (int) (structure_base != 0 && levels = 0U))
-                if: by_value != 0 && (elements != 0U || listed != 0)
+                if: by_value != 0 && listed != 0 && element_cells = 0
                     LowerOut\text_to_int\release(element_text)
                     if: element_cells != 0
                         Memory\address\free(element_cells)
@@ -3058,6 +3095,11 @@ immutable:
                         return: 2
                     state\callee := 0
                 # a pointer to the dense storage of the element TYPE takes each element in written order
+                if: by_value != 0 && elements != 0U
+                    listed_part :int Walk\state_elements_text_to_int\copied(state element_cells elements name structure_base indent text)
+                    LowerOut\text_to_int\release(element_text)
+                    Memory\address\free(element_cells)
+                    return: listed_part
                 if: elements != 0U
                     if: LowerOut\text_count_to_int\spaces(text indent) != 0 || LowerOut\text_word_to_int\add(text "lm_e") != 0 || LowerOut\text_number_to_int\write(text serial) != 0 || LowerOut\text_word_to_int\add(text " :@") != 0 || LowerOut\text_bytes_count_to_int\add(text element_text\bytes element_text\used) != 0 || LowerOut\text_word_to_int\add(text " (cast: (@") != 0 || LowerOut\text_bytes_count_to_int\add(text element_text\bytes element_text\used) != 0 || LowerOut\text_word_to_int\add(text ") ") != 0 || LowerOut\text_lmx_to_int\add(text name) != 0 || LowerOut\text_word_to_int\add(text "\\storage)\n") != 0
                         LowerOut\text_to_int\release(element_text)

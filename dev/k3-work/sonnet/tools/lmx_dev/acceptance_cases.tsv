@@ -263,3 +263,4 @@ refused_unknown_type_pointer	refused_unknown_type_pointer.lm2	RefusedUnknownType
 splice_check	splice_check.lm2	SpliceCheck\check\run	0	the join of two marked C texts
 nested_same_name	nested_same_name.lm2	NestedSameName\run	0	a path call of an outer group's method of the caller's own name
 element_copy	element_copy.lm2	ElementCopy\run	0	a copy into an element of an Array of Structures held by value
+element_list	element_list.lm2	ElementList\run	0	a written list of an Array of Structures held by value

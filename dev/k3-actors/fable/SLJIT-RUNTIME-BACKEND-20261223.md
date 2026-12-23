@@ -150,3 +150,25 @@ A constant table of {entry, thunk} for every method adds 192 688 bytes to any pr
   and proved by cases on each system.
 - A row then holds the entry and the number of its shape.
 - Later, where SLJIT is in the kernel, a thunk can be made at need and the constant ones leave. Not now.
+
+## The classes of a thunk, WASM, and how a Structure finds its row (23 Dec; on Opus's letter; nothing run)
+
+**The classes (D).** Every pointer to data is one class; a pointer to a function is a class of its own; every other
+TYPE keeps its own C NAME, not its width: the text is one for every machine, and `long` is not `longlong` on all of
+them. A record by value is its own class.
+**WASM, looked up:** an indirect call there is checked when it runs, and a mismatch traps; the check is of the
+lowered signature, the number of values and each value's kind (i32, i64, f32, f64). On wasm32 a pointer, `int` and
+`long` are all 32 bits. So one class for all pointers to data is safe there; what traps is another number of
+arguments or another kind, and a thunk for each exact shape has neither. (Sources in my report to the author:
+Emscripten's page on function pointers; the basic C ABI of the WebAssembly tool conventions.)
+
+**How a Structure of the running graph finds its row (D): by its ADDRESS, in the arena's own native table, which the
+book names** («An arena service table maps Structure addresses to those descriptors»). Not by a chain of indices:
+a chain is a position, and an edit of the live graph moves positions, while addresses are stable (READ.ME, the
+clarification of 15 November).
+- The constant row carries ONE number beside the entry and the shape: the ordinal of its Structure in the order in
+  which the product's graph is built from its text. That order is the order the translator wrote.
+- At the start the builder counts the Structures it makes; where the count meets the next row's ordinal it puts
+  «address → row» into the arena's table. About two thousand entries, once, before any edit can happen.
+- No table of names, nothing added to the record of a Structure, no chain arrays in the binary.
+- To be measured: what those entries cost a start, in time and bytes.

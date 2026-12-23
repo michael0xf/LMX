@@ -232,3 +232,4 @@ path_into_literals	path_into_literals.lm2	DfltPath\run	0	the address by a path o
 path_group_address	path_group_address.lm2	PathGroupAddress\run	0	the address by a path of a data group, nested too
 return_of_address	return_of_address.lm2	DfltCall\run	0
 signs_table	signs_table.lm2	SignsTable\run	0	the table of the signs: each of the 48 asked by row(name) answers as it did while the table stood as calls
+address_other_layout_refused	address_other_layout_refused.lm2	DfltCall\run	refused:11

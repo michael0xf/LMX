@@ -1,0 +1,45 @@
+include: "<stdio.h>"
+include: "<stdint.h>"
+
+Counter:
+    n :int 3
+    step :double 0.5
+    word :[]char "abc"
+    inner:
+        a :int 1
+        b :long -7
+# not used here: the program is asked from within
+DoorLine:
+    import: @layout
+    out_count:
+        out :@size_t
+        return: @char
+        read:
+            return: 0
+---
+Asked:
+    import: @layout
+    source :@char
+    return: int
+    tell:
+        thread :@KernelLmx Thread\ref_lmx\current()
+        arena :@KernelArena Thread\item_to_ref_KernelArena\arena(thread)
+        said :@KernelLmx Door\arena_root_source_count\answer(arena Thread\item_to_ref_lmx\graph(thread) source Memory\text\measure(source))
+        if: said = 0
+            Platform\text\line("no answer")
+            return: 1
+        c.printf("%.*s" (cast: (int) length(said)) (cast: (@char) said\storage))
+        return: 0
+main_part:
+    return: int
+    run:
+        Asked\tell("show:\n    return: lmx\n    run:\n        return: @Counter\nend: show\n")
+        Asked\tell("change:\n    return: lmx\n    run:\n        Counter\\n := 100\n        Counter\\step := 0.25\n        return: @Counter\nend: change\n")
+        Asked\tell("inner:\n    return: lmx\n    run:\n        return: @Counter\\inner\nend: inner\n")
+        Asked\tell("half:\n    return: double\n    run:\n        return: Counter\\step\nend: half\n")
+        Asked\tell("single:\n    return: float\n    run:\n        return: 0.1\nend: single\n")
+        Asked\tell("nothing:\n    return: lmx\n    run:\n        return: 0\nend: nothing\n")
+        Asked\tell("address:\n    return: @int\n    run:\n        return: @Counter\\n\nend: address\n")
+        Asked\tell("again:\n    return: lmx\n    run:\n        return: @Counter\nend: again\n")
+        return: 0
+main_part\run()

@@ -42,6 +42,14 @@ The way: `sys.fromLmx(text)`; `sys.changeParent(graph, root)`, so that the names
 
 Not tried: Linux, Windows, a program that ends while a document is on its way.
 
+## A whole Structure as the answer (20:30): `programs/answers.lm2`
+
+Over cd3ae8d89 with mac-sonnet's 0f5c0f9f5 (the interpreter returns double, float, ldouble and `lmx`) and examples' step 2, which it needs. `return: lmx` with `return: @Counter` shows the Structure under its own name with what it holds NOW, a change of the
+same document included; an inner one by its path; `value :double 0.25`, `value :float 0.1f`. `lmx` that is 0 is refused with those words, and an address of anything else too («an address has no text; a Structure is shown by `return: lmx`»).
+The writer spells a block of one Structure as `show: Counter(n :int 3, …)` and not as nested lines: its general way, one graph by the grammar; not asked of anyone whether an agent would like it otherwise.
+
+`door.lm2` of this folder needs, to go into the kernel: the line of the input (mac), mac-sonnet's interpreter, `apply_layout.py`.
+
 ## The two questions
 
 **1. When does the owner answer?** The book says on the owner's lane, in its own turn; opus says the turn is lent. A Thread with turns can lend one (`turn_lent`). But a written program today is one turn from its first line to its last,

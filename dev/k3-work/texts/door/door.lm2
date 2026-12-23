@@ -223,9 +223,20 @@ immutable:
                             state\arena := arena
                             record :@byte Interpreter\state_type_value_to_ref_byte\record(state value\type value)
                             words :@char 0
-                            if: record = 0 || Interpreter\state_type_to_int\pointered(state value\type) != 0
+                            if: Interpreter\state_type_to_int\pointered(state value\type) != 0
+                                # a pointer to a Structure of the graph, `lmx`: the answer holds the Structure itself, under its own name and with what it holds now. An address of anything else says nothing to
+                                # who reads the answer
                                 record := 0
-                                words := "a value of this TYPE has no text yet"
+                                pointed :@KernelTypeFields (cast: (@KernelTypeFields) value\type\storage)
+                                if: (cast: (@KernelLmx) (pointed\target)@) = Types\arena_to_ref_lmx\structure(arena)
+                                    record := (cast: (@byte) (cast: (uintptr_t) value\magnitude))
+                                    if: record = 0
+                                        words := "it is 0: there is no Structure"
+                                else:
+                                    words := "an address has no text; a Structure is shown by `return: lmx`"
+                            else:
+                                if: record = 0
+                                    words := "a value of this TYPE has no text yet"
                             said := Door\arena_name_record_words_line_column\document(arena name record words 0U 0U)
                         ---
                 Memory\address\free(state)
@@ -299,7 +310,8 @@ immutable:
                 at :size_t 0U
                 if: record != 0
                     slots[at] := (cast: (@) record)
-                    if: Names\arena_slot_bytes_count\bind(arena slots + at, "value", 5U) != 0
+                    # a Structure of the program keeps the name it has
+                    if: Names\arena_address\lookup(arena (cast: (@) record)) = 0 && Names\arena_slot_bytes_count\bind(arena slots + at, "value", 5U) != 0
                         return: 0
                     at := at + 1U
                 if: words != 0

@@ -1,0 +1,42 @@
+include: "<stddef.h>"
+include: "<decContext.h>"
+include: "<decQuad.h>"
+include: "<string.h>"
+
+# The two branches fable_pc asks to see before code (23 December 2026): the implementations of a sign for a TYPE are `case` branches headed by the TYPE
+# (html/LMX_semantics.en.md :2123-2140); the result TYPE is said by the branch's `return:`. Here `+` of two decimals and `<` of two decimals.
+Add:
+    case:
+        decimal:
+            left :decimal
+            right :decimal
+            return: decimal
+            add:
+                return: Decimal\left_right_to_decimal\add(left right)
+
+Less:
+    case:
+        decimal:
+            left :decimal
+            right :decimal
+            return: int
+            less:
+                return: Decimal\left_right_to_int\less(left right)
+
+NumbersOperatorBranches:
+    return: int
+    run:
+        set :c.decContext sys.c\zero(c.decContext)
+        c.decContextDefault(@set c.DEC_INIT_DECQUAD)
+        a :decimal
+        c.decQuadFromString((cast: (@c.decQuad) @a) "0.10" @set)
+        b :decimal
+        c.decQuadFromString((cast: (@c.decQuad) @b) "0.20" @set)
+        sum :decimal Add\case\decimal\add(a b)
+        text :[64]char
+        c.decQuadToString((cast: (@c.decQuad) @sum) @text[0])
+        if: c.strcmp(@text[0] "0.30") != 0
+            return: 1
+        if: Less\case\decimal\less(a b) != 1 || Less\case\decimal\less(b a) != 0
+            return: 2
+        return: 0

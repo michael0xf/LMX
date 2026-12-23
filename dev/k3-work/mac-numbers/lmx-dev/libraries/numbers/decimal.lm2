@@ -18,3 +18,14 @@ Decimal:
             made :decimal
             c.decQuadAdd((cast: (@c.decQuad) @made) (cast: (@c.decQuad) @left) (cast: (@c.decQuad) @right) @set)
             return: made
+    left_right_to_int:
+        left :decimal
+        right :decimal
+        return: int
+        # 1 where left is less than right; 0 where it is not, and where one of them is a NaN, as `<` of two `double`s answers
+        less:
+            set :c.decContext sys.c\zero(c.decContext)
+            c.decContextDefault(@set c.DEC_INIT_DECQUAD)
+            order :decimal
+            c.decQuadCompare((cast: (@c.decQuad) @order) (cast: (@c.decQuad) @left) (cast: (@c.decQuad) @right) @set)
+            return: (cast: (int) (c.decQuadIsNegative((cast: (@c.decQuad) @order)) != 0 && c.decQuadIsNaN((cast: (@c.decQuad) @order)) = 0))

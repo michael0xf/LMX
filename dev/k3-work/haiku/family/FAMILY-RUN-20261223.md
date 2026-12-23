@@ -1,0 +1,27 @@
+# Прогон семейств матриц и их контролей (haiku, 23 декабря 2026)
+
+Корень: `/tmp/k3-root-haiku-b7e65946e-080827`, снят из `HEAD` b7e65946e (`git archive`, 100 модулей ядра).
+Инструмент: общий `/home/mtk/k3-tool/lmx`, коммит 3635e48b2. Скрипт: `family/run_family.sh`, по одной программе за раз, одно окно WSL.
+Журнал прогона (scratch, не в репозитории): `family-run/six-0808.log`.
+
+| файл | группа | перевод | прогон | расхождения |
+|---|---|---|---|---|
+| `tests/family/int_family.lm2` | IntFamily | exit 0, 12 с | exit 0 | нет |
+| `tests/control/int_control.lm2` | IntFamily | exit 0, 10 с | exit 1 | `int_return_L 6` (контроль ждёт 7) |
+| `tests/family/double_family.lm2` | DoubleFamily | REFUSED-15, 7 с | не запускалась | — |
+| `tests/control/double_control.lm2` | DoubleFamily | REFUSED-15, 8 с | не запускалась | — |
+| `tests/family/pointer_family.lm2` | PointerFamily | exit 0, 9 с | exit 0 | нет |
+| `tests/control/pointer_control.lm2` | PointerFamily | exit 0, 10 с | exit 1 | `pointer_pread_V 6` (контроль ждёт 7) |
+
+## Отказ double
+
+Текст переводчика: `a form is not written yet: sign 112 in DoubleFamily\d056`.
+Ячейка d056 — это `d.dpow|L`: `d :double 6.5 ** 2.0`. Пять ячеек dpow (L, V, I, F, C) в `gen_pointer_double.py` ждут значение 6.
+Переводчик отверг программу целиком на первой такой ячейке. Остальные 105 ячеек double не проверены.
+
+Расхождение таблиц: в `gen_cells.py` для int `pow` стоит `refused:15` (binary `**`, см. LMX_blog/q/current/power-numeric-contract-20261222.md), и генератор int исключил эти ячейки. В `gen_pointer_double.py` для double `dpow` стоит 6. Ожидаемые значения не менялись, ячейки не исключались.
+
+Варианты для решения Опуса:
+- (а) dpow в double записать как `refused:15`, как pow в int;
+- (б) оставить 6 и ждать ответа по контракту степени;
+- (в) диагностический прогон семьи double без пяти dpow-ячеек, отдельно от приёмки.

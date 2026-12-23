@@ -6,12 +6,12 @@
 # first cell (CONTROL_CELL) changed by +1: its run must print exactly one difference and return 1.
 # The forms are those of gen_cells.cell_text and gen_family_types.py: getA..getI and id are written once in the program; the I
 # cells are the methods of one calc group, whose formals are opa..opi and whose actuals are 6, 4, 3, 2; the F cells read the
-# fields of one holder, one field per operand letter that the cell uses; the V cells declare opa..opi. The condition of a
-# conditional is written in brackets, as in the families of gen_types and gen_family_types. A refusal row (its expected value
+# fields of one holder, one field per operand letter that the cell uses; the V cells declare opa..opi. A conditional is written
+# a ? b : c, as the matrix cell writes it (gen_cells.body). A refusal row (its expected value
 # is a string) is not a cell: it is listed as excluded, once for each column of this matrix that it would have a cell in, or
 # once without a column when the table marks it not allowed in every column of this matrix (the shape rows).
 #   python -I -B gen_matrix_int.py <tests folder>
-#   writes <tests folder>/int_family/family.lm2 and <tests folder>/int_control/control.lm2 and prints one line:
+#   writes <tests folder>/family/int_family.lm2 and <tests folder>/control/int_control.lm2 and prints one line:
 #   cells: N, excluded: M
 import io
 import os
@@ -65,10 +65,7 @@ def to_root(line, n):
 
 def body_of(row, col, n):
     o = G.operands(col)
-    if row == 'cond':  # the condition in brackets, as the family templates write it
-        lines = ['return: (%s) ? %s : %s' % (o['a'], o['b'], o['c'])]
-    else:
-        lines = list(G.body(row, o, col))
+    lines = list(G.body(row, o, col))  # the same text as the matrix cell: cond is written a ? b : c, as in gen_cells
     return [to_root(line, n) for line in lines]
 
 
@@ -125,8 +122,8 @@ def main():
     tests = sys.argv[1]
     cells, excluded = plan()
     assert CONTROL_CELL in ['c%03d' % n for n in range(1, len(cells) + 1)]
-    write(os.path.join(tests, KEY + '_family', 'family.lm2'), program(cells, control=False))
-    write(os.path.join(tests, KEY + '_control', 'control.lm2'), program(cells, control=True))
+    write(os.path.join(tests, 'family', KEY + '_family.lm2'), program(cells, control=False))
+    write(os.path.join(tests, 'control', KEY + '_control.lm2'), program(cells, control=True))
     print('cells: %d, excluded: %d' % (len(cells), len(excluded)))
 
 

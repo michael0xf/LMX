@@ -8,7 +8,7 @@
 # of every d.* row is the 6 that main() of gen_pointer_double.py writes. A cell with a refusal as its expected value would be
 # listed in excluded; none is. The rows of DBL_NOT are not cells and are skipped silently.
 #   python -I -B gen_matrix_double.py <tests folder>
-# writes <tests folder>/double_family/family.lm2 and <tests folder>/double_control/control.lm2, and prints one line.
+# writes <tests folder>/family/double_family.lm2 and <tests folder>/control/double_control.lm2, and prints one line.
 import io
 import os
 import sys
@@ -91,13 +91,13 @@ def main():
     assert len(names) == len(set(names)), 'the cell names must be unique'
     assert CONTROL_CELL in names
     excluded = []  # no cell of the double matrix has a refusal as its expected value
-    fam = os.path.join(tests, KEY + '_family')
-    ctl = os.path.join(tests, KEY + '_control')
+    fam = os.path.join(tests, 'family')
+    ctl = os.path.join(tests, 'control')
     os.makedirs(fam, exist_ok=True)
     os.makedirs(ctl, exist_ok=True)
-    with io.open(os.path.join(fam, 'family.lm2'), 'w', encoding='utf-8', newline='\n') as f:
+    with io.open(os.path.join(fam, KEY + '_family.lm2'), 'w', encoding='utf-8', newline='\n') as f:
         f.write(program(items, control=False))
-    with io.open(os.path.join(ctl, 'control.lm2'), 'w', encoding='utf-8', newline='\n') as f:
+    with io.open(os.path.join(ctl, KEY + '_control.lm2'), 'w', encoding='utf-8', newline='\n') as f:
         f.write(program(items, control=True))
     print('cells: %d, excluded: %d' % (len(items), len(excluded)))
 

@@ -10,7 +10,7 @@
 # A column that the table does not allow for a row (its only) is skipped silently, as no cell; a row whose exp is a refusal
 # (a string beginning with refused) is listed as excluded.
 #   python -I -B gen_matrix_pointer.py <tests folder>
-#   writes <tests folder>/pointer_family/family.lm2 and <tests folder>/pointer_control/control.lm2
+#   writes <tests folder>/family/pointer_family.lm2 and <tests folder>/control/pointer_control.lm2
 import io
 import os
 import sys
@@ -145,13 +145,13 @@ def main():
     head, fields, tag, values = holder_parts()
     holder = holder_lines(cells, head, fields, tag, values)
     ov = operand_values()
-    fam = os.path.join(tests, KEY + '_family')
-    ctl = os.path.join(tests, KEY + '_control')
+    fam = os.path.join(tests, 'family')
+    ctl = os.path.join(tests, 'control')
     os.makedirs(fam, exist_ok=True)
     os.makedirs(ctl, exist_ok=True)
-    with io.open(os.path.join(fam, 'family.lm2'), 'w', encoding='utf-8', newline='\n') as f:
+    with io.open(os.path.join(fam, KEY + '_family.lm2'), 'w', encoding='utf-8', newline='\n') as f:
         f.write(program(cells, False, holder, ov))
-    with io.open(os.path.join(ctl, 'control.lm2'), 'w', encoding='utf-8', newline='\n') as f:
+    with io.open(os.path.join(ctl, KEY + '_control.lm2'), 'w', encoding='utf-8', newline='\n') as f:
         f.write(program(cells, True, holder, ov))
     print('cells: %d, excluded: %d' % (len(cells), len(excluded)))
 

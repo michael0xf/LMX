@@ -186,6 +186,7 @@ immutable:
             context :@KernelContext
             scratch :@KernelArena
             mark :@KernelChunk
+            mark_first :@KernelChunk
             mark_used :size_t, mark_owned :size_t
             pages :@KernelPages
             # the capacity of the last chunk of the arena's own size that was taken from the heap, 0 before the first: what the next one doubles (kernel/arena.lm2). A
@@ -314,7 +315,7 @@ immutable:
         DeliverServiceFields:
             postman :@@, registry :@@
         CheckpointFields:
-            arena :@@, last :@@
+            arena :@@, last :@@, first :@@
             used :@size_t, owned :@size_t
             root :@@
             ready :@int

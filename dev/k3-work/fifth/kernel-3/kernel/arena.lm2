@@ -26,6 +26,7 @@ immutable:
                 arena\context := 0
                 arena\scratch := 0
                 arena\mark := 0
+                arena\mark_first := 0
                 arena\mark_used := 0U
                 arena\mark_owned := 0U
                 arena\pages := 0
@@ -68,10 +69,8 @@ immutable:
                 tail :@KernelChunk arena\last
                 if: arena\run != 0
                     tail := arena\eternal_last
-                if: tail != 0
-                    available :@byte 0
-                    if: large = 0
-                        available := Arena\arena_count_alignment_owner\chunk\take(tail)
+                if: tail != 0 && large = 0
+                    available :@byte Arena\arena_count_alignment_owner\chunk\take(tail)
                     if: available != 0
                         return: available
                     # the chunks a rewind left after the tail are filled again before the heap is asked
@@ -121,6 +120,18 @@ immutable:
                     return: 0
                 if: large = 0
                     arena\grown := capacity
+                # THE CHUNK OF A LARGE OBJECT STANDS BEFORE THE OTHERS, as a joined chunk does: the open chunk stays the last one and its room is not left behind.
+                # A rewind and a revert free what came to stand before the chunk that was first at their point
+                if: large != 0 && tail != 0
+                    if: arena\run != 0
+                        chunk\next := arena\eternal_first
+                        Memory\cell_value\release(@(arena\eternal_first) chunk)
+                    else:
+                        chunk\next := arena\first
+                        Memory\cell_value\release(@(arena\first) chunk)
+                    if: arena\pages != 0
+                        Arena\arena_chunk\add(arena chunk)
+                    return: result
                 if: arena\run != 0
                     if: tail = 0
                         Memory\cell_value\release(@(arena\eternal_first) chunk)
@@ -227,6 +238,7 @@ immutable:
             mark:
                 # the state a rewind returns this arena to
                 arena\mark := arena\last
+                arena\mark_first := arena\first
                 arena\mark_used := arena\last\used
                 arena\mark_owned := arena\last\owned
                 return: 0
@@ -234,6 +246,15 @@ immutable:
                 # Every record made since the mark is gone; the chunks stay and are filled again. For an arena its owner alone
                 # uses, whose root tables did not change since the mark: the scratch of a collection
                 chunk :@KernelChunk
+                # the chunks that came to stand before the first one of the mark go back to the heap
+                dropped :int (cast: (int) (arena\first != arena\mark_first))
+                while: arena\first != arena\mark_first
+                    chunk := arena\first
+                    arena\first := chunk\next
+                    Memory\address\free(chunk\bytes)
+                    Memory\address\free(chunk)
+                if: dropped != 0
+                    reindex()
                 chunk := arena\mark
                 chunk\used := arena\mark_used
                 chunk\owned := arena\mark_owned

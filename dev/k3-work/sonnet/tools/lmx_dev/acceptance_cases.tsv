@@ -352,3 +352,5 @@ array_input	array_input.lm2	ArrayInput\run	0	an Array formal receives copied ele
 refused_array_input_length	refused_array_input_length.lm2	RefusedArrayInputLength\run	refused:11	an Array of another length is no actual of a sized Array input
 refused_array_result	refused_array_result.lm2	RefusedArrayResult\run	refused:15	an Array result is not written yet
 refused_array_result_assigned	refused_array_result_assigned.lm2	RefusedArrayResultAssigned\run	refused:15	an Array result assigned to an Array is not written yet
+array_input_shorter	array_input_shorter.lm2	ArrayInputShorter\run	0	an Array of a fixed length takes a shorter one
+refused_array_assign_longer	refused_array_assign_longer.lm2	RefusedArrayAssignLonger\run	refused:11	a shorter Array does not take a longer one

@@ -1070,6 +1070,8 @@ immutable:
                 if: into = 0 || from = 0 || Walk\arena_type_to_int\array(arena into) = 0 || Walk\arena_type_to_int\array(arena from) = 0 || Walk\arena_type_to_int\pointer(arena from) != 0
                     return: -1
                 # an Array of Structures held by value copies the fields of every instance, any other one the bytes of its elements
+                if: Walk\state_array_room_to_int\lacks(state into from) != 0
+                    return: Walk\state_rule_to_int\refuse(state "the assigned Array is longer than the Array that receives it")
                 into_fields :@KernelTypeFields (cast: (@KernelTypeFields) into\storage)
                 held_one :@KernelLmx (cast: (@KernelLmx) (into_fields\target)@)
                 instances :int 0
@@ -1816,6 +1818,28 @@ immutable:
                     if: actual != 0 && Walk\lmx_text_to_int\among(label "@") != 0 && length(holder) = 1U
                         Walk\state_unset_to_int\given(state cells names count 0)
                         return: 0
+                    # the places declared in the group of a `catch:` are given by the throw (LMX_semantics 10): none is unset; each handler is a body of its own
+                    if: actual = 0 && field = Printer\field\frame && Walk\lmx_text_to_int\among(label "catch") != 0
+                        caught_count :size_t count@
+                        caught_at :size_t 0U
+                        while: caught_at < length(holder)
+                            caught_field :int Printer\arena_place\field(arena cells + caught_at)
+                            if: caught_field = Printer\field\frame
+                                handled :@KernelLmx (cast: (@KernelLmx) (cells + caught_at)@)
+                                handled_cells :@@ (cast: (@@) handled\storage)
+                                given_count :size_t count@
+                                handled_at :size_t 0U
+                                while: handled_at < length(handled)
+                                    handled_answer :int Walk\state_unset_to_int\cell(state (handled_cells + handled_at) names count 0)
+                                    if: handled_answer != 0
+                                        return: handled_answer
+                                    handled_at := handled_at + 1U
+                                count@ := given_count
+                            else:
+                                Walk\state_unset_to_int\shadowed(state (cells + caught_at) names count actual)
+                            caught_at := caught_at + 1U
+                        count@ := caught_count
+                        return: 0
                     # a declaration holds no statements of the method: its names are places of its own (the same things `statement` passes over)
                     if: actual = 0 && field = Printer\field\frame
                         if: Walk\lmx_text_to_int\among(label "include end import os layout tls prototype ::") != 0 || Modifiers\arena_name_to_int\modifier(arena label) != 0
@@ -1939,6 +1963,20 @@ immutable:
                         names[64U + at] := (cast: (@) known)
                         return: 0
                 return: 0
+        ---
+        # A receiver of a fixed length takes an Array of that length or a shorter one; a receiver without a fixed length takes any (the author, LMX_blog/2026-12-23-array-lengths-of-receiver-and-source.md)
+        state_array_room_to_int:
+            state :@WalkState
+            receiver :@KernelLmx
+            source :@KernelLmx
+            return: int
+            # 1 where both lengths are told at translation and the receiver's fixed length is under the source's
+            lacks:
+                arena :@KernelArena state\arena
+                size_t: room := 0U, room_open := 0U, taken := 0U, taken_open := 0U
+                if: receiver = 0 || source = 0 || Arrays\arena_description_product_unknown\read(arena receiver @room @room_open) != 0 || Arrays\arena_description_product_unknown\read(arena source @taken @taken_open) != 0
+                    return: 0
+                return: (cast: (int) (room_open = 0U && taken_open = 0U && room < taken))
         ---
         state_data_to_ref_lmx:
             state :@WalkState
@@ -4134,6 +4172,10 @@ immutable:
                         state\found := 0
                         if: state\wanted != 0 && Walk\state_to_int\find(state) = 1 && state\found != 0 && Walk\arena_type_to_int\array(arena state\found) != 0 && Walk\arena_type_to_int\pointer(arena state\found) = 0
                             source_cell := given_last
+                            if: Walk\state_array_room_to_int\lacks(state kind state\found) != 0
+                                LowerOut\text_to_int\release(element_text)
+                                state\wanted := name
+                                return: Walk\state_rule_to_int\refuse(state "the initial Array is longer than the declared Array")
                         state\wanted := kept_wanted
                         state\found := kept_found
                     # a value that is a call or another name is not read above: said, never the zeros in its place
@@ -11005,9 +11047,9 @@ immutable:
                                 return: Walk\state_form_to_int\note(state "array_form")
                             wanted_parts :@KernelTypeFields (cast: (@KernelTypeFields) wanted_array\storage)
                             had_parts :@KernelTypeFields (cast: (@KernelTypeFields) had_array\storage)
-                            if: (cast: (@byte) (wanted_parts\target)@) != (cast: (@byte) (had_parts\target)@) || (want_unknown = 0U && have_unknown = 0U && want_product != have_product)
+                            if: (cast: (@byte) (wanted_parts\target)@) != (cast: (@byte) (had_parts\target)@) || Walk\state_array_room_to_int\lacks(state wanted_array had_array) != 0
                                 state\wanted := formal_name
-                                return: Walk\state_rule_to_int\refuse(state "the Array of the actual does not have the element TYPE and length of the Array input")
+                                return: Walk\state_rule_to_int\refuse(state "the Array of the actual does not have the element TYPE of the Array input, or is longer than the input")
                         formal_model :@KernelLmx Walk\state_model_to_ref_lmx\of_cell(state 0 formal_cell)
                         if: formal_model != 0 && Walk\state_admission_to_int\admits(state formal_model (cast: (@@) values[at])) = 0
                             state\wanted := formal_name

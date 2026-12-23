@@ -653,20 +653,6 @@ immutable:
             ---
         returned:
             return: int
-            escape:
-                item :@KernelLmx
-                item := ref_lmx\current()
-                fields :@ThreadFields item_to_ref_ThreadFields\fields(item)
-                if: fields = 0
-                    return: 0
-                return: Memory\flag\load(fields\running) = 0
-            abort:
-                item :@KernelLmx
-                item := ref_lmx\current()
-                fields :@ThreadFields item_to_ref_ThreadFields\fields(item)
-                if: fields = 0
-                    return: 0
-                return: Memory\flag\load(fields\success) != 0
             ---
         # The activation context of a Thread: made at its first turn, entered by every turn and step of that Thread, and
         # released with its arena (Arena\arena\release_attached). The DATA of a turn lives in it, so the turns of two Threads

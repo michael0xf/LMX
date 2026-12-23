@@ -12,3 +12,7 @@ running_continue	running_continue.lm2	RunningContinue\run	0	the same with contin
 running_nested	running_nested.lm2	RunningNested\run	0	the same with a loop in the loop
 running_operation	running_operation.lm2	RunningOperation\run	0	a stop comes after an operation of the system, not in it
 running_answer	running_answer.lm2	RunningAnswer\run	0	loops that end by themselves answer as before
+mail_admit_ends	mail_admit.lm2	MailAdmit\ends	0	the method asked at a receive ends the turn, no lock is held
+mail_admit_posts	mail_admit.lm2	MailAdmit\posts	0	the method asked at a receive posts to the same box
+mail_admit_takes	mail_admit.lm2	MailAdmit\takes	0	the method asked at a receive takes a letter of the same box
+mail_admit_skips	mail_admit.lm2	MailAdmit\skips	0	the method asked at a receive takes a letter and refuses the one shown: the next is still asked about

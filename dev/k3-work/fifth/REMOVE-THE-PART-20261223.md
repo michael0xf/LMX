@@ -68,3 +68,5 @@ itself. The tool's peak went from 187 to 247 MiB with the text read at its start
 `L1Graph`); the graph stays in the program's arena with its name rows, spellings and their indexes, and so does whatever the Builder allocated there and no longer uses,
 since the stub's Thread runs no turn and is never collected.
 
+
+- After join128: `argc` and `argv` of `Stub load` leave with a later seed (the standing tool writes the call, so the change needs a seed that already writes the new one).

@@ -276,3 +276,4 @@ arrays_growth_pointer_m14	single/arrays_growth_pointer_m14.lm2	Cell\run	refused:
 arrays_growth_structure_m20	single/arrays_growth_structure_m20.lm2	Cell\run	refused:11	sys.resize is not written in native code yet
 arrays_pointer_depth_m11	single/arrays_pointer_depth_m11.lm2	Cell\run	refused:15	a pointer of depth 2 to int declared by a count, not written yet
 start_by_path	holder_field.lm2	HolderField\run	path:0	the product started through PATH from another folder finds its text beside its binary
+service_text	service_text.lm2	ServiceTextCheck\run	0	the service of text writes and reads as the place does, every source of the pair and of the printer

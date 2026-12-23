@@ -571,7 +571,7 @@ immutable:
                     if: foreign_name = 0
                         return: "foreign type missing name"
                     return: L1Headers\types\add\run(arena state (cast: (@char) foreign_name\storage) length(foreign_name) L1Headers\kinds\of(arena (cast: (@char) head\storage) length(head)))
-                if: L1Headers\heads\same(arena head "include" 7U) != 0 || L1Headers\heads\same(arena head "external" 8U) != 0 || L1Headers\heads\same(arena head "prototype" 9U) != 0
+                if: L1Headers\heads\same(arena head "include" 7U) != 0 || L1Headers\heads\same(arena head "scalar" 6U) != 0 || L1Headers\heads\same(arena head "external" 8U) != 0 || L1Headers\heads\same(arena head "prototype" 9U) != 0
                     return: 0
                 if: L1Headers\heads\same(arena head "type" 4U) != 0
                     first_part :@@ L1Headers\cells\nth(arena value 0U)

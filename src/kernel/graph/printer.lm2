@@ -86,6 +86,15 @@ immutable:
                     return: (cast: (@byte) plain)
                 return: (cast: (@byte) slot@)
         ---
+        # the parts of the text of a record or of a declaration that `arena_record_part_to_ref_lmx` gives one by one
+        part:
+            type :int 0
+            value :int 1
+            element :int 2
+            name :int 3
+            declared_type :int 4
+            declared_values :int 5
+        ---
         arena_record_part_to_ref_lmx:
             arena :@KernelArena
             value :@byte
@@ -93,8 +102,10 @@ immutable:
             part :int
             index :size_t
             return: @KernelLmx
-            # one part of the record that `record` writes, as a text by the same speller, so the same bytes: part 0 its TYPE, 1 its
-            # value (where one is written), 2 the element index of its dense Array, 3 the name and its colon
+            # one part of the record that `record` writes, or of a declaration that `declaration` writes, as a text by the same
+            # speller, so the same bytes (Printer\part): the TYPE of a record, its value where one is written, the element index
+            # of its dense Array, the name and its colon; the TYPE and the values of a declaration (`value` is then its body,
+            # and both still stand on the jobs of the second writer). Only `name` reads name, only `element` reads index
             text:
                 if: arena = 0 || value = 0
                     return: 0
@@ -105,25 +116,25 @@ immutable:
                 state\digits := (cast: (@char) Memory\count_size\allocate(96U 1U))
                 made :@KernelLmx 0
                 if: state\digits != 0
-                    if: part = 0
+                    if: part = Printer\part\type
                         Printer\state_value\type(state, (cast: (@byte) Printer\arena_value\head(arena value)))
-                    if: part = 1
+                    if: part = Printer\part\value
                         Printer\state_value\declared(state value)
-                    if: part = 2
+                    if: part = Printer\part\element
                         type :@KernelLmx Records\value\type_of(value)
                         element :@KernelLmx Arrays\arena_description\dense(arena type)
                         array :@KernelLmx (cast: (@KernelLmx) value)
                         Printer\state_place_type\scalar(state, (cast: (@byte) array\storage) + index * Types\item\bytes(element), element)
                     # the two parts of a declaration (a Frame of its head, its TYPE and its values), written as `declaration` writes them
-                    if: part = 4 && length((cast: (@KernelLmx) value)) > 1U
+                    if: part = Printer\part\declared_type && length((cast: (@KernelLmx) value)) > 1U
                         body :@KernelLmx (cast: (@KernelLmx) value)
                         Printer\state_list_at_column_flags\field(state body 1U state\column 0)
-                    if: part = 5 && length((cast: (@KernelLmx) value)) > 2U
+                    if: part = Printer\part\declared_values && length((cast: (@KernelLmx) value)) > 2U
                         declared_body :@KernelLmx (cast: (@KernelLmx) value)
                         Printer\state_kind_list_column_flags\push(state Printer\job\inline declared_body state\column Printer\flag\led)
                         if: state\failed = 0
                             state\jobs[state\count - 1U]\at := 2U
-                    if: part = 3
+                    if: part = Printer\part\name
                         Printer\state_name_column\written(state name state\column)
                         Printer\state\space(state)
                         Printer\state_word\write(state ":")

@@ -1306,3 +1306,13 @@ sorted, joined by `;`, with no `;` at the end) and the Python bootstrap, which t
   are added as it ends.
 - Not run on the folder after 7c896d5ce: the generations (the kernel's files did not change); `WalkText\...` and Lower's texts byte for
   byte.
+
+## STATE FOR THE MOVE TO THE APP (23 December, 14:22; coder, Sonnet)
+
+Done and in main or in the next tree: «translated once» (the driver), the fold mend, group assignment, the written-group pointer `S :@ (…)`, the numbered occurrences `S\(n)field` / `S\(i)field` (b712f799e, laid into the next tree), judged rows reads_ring/reads_depth.
+
+WIP, not in main: `held-arrays/` — Array places in a group assignment (group_place_type for Arrays): a duplicate of the source held before the first store. It passed its case (group_arrays 8/8 with neighbours) on the base BEFORE mac-opus's step B (06613c4ca): the two patches need re-applying by hand on current main (arrays.lm2: method duplicate_source_to_ref_lmx; walk.lm2: the group methods state_many_*). A Structure by value in a group stays refused.
+
+Next: (1) re-apply held-arrays, prove, share; (2) sys.compile(@S) — dev/k3-actors/fable/SYS-COMPILE-ONE-STRUCTURE-20261223.md (proof: the kernel's C byte for byte); (3) the builder's record {TYPE, value} for pointer declarations (`model :@Model @Model`, the second half of the path-through-pointer); (4) rename.py (one_writer/) on Opus's word. `return:` of a group (block 99) waits for mac-opus's throws/catch.
+
+WSL: nothing of mine runs. Run folders: /tmp/k3-coder-b (last cases), /tmp/k3-coder-occ (last gate, /tmp/k3-coder-g15.out), /tmp/k3-coder-arr (arrays), daily cycle page /home/mtk/lmx-daily/20261223-122626/. Scripts are in the session scratchpad (b4.sh = tree + six cases; g1.sh = one translation; g4.sh = form gate).

@@ -1436,7 +1436,9 @@ immutable:
                 base :size_t state\array_serial + 1U
                 while: at < length(holder)
                     kind :int Printer\arena_place\field(arena cells + at)
-                    if: kind = Printer\field\square || kind = Printer\field\group
+                    listed_word :@KernelLmx Names\arena_slot\lookup(arena cells + at)
+                    # a list inside the list is another row; `u[2]` is an element of an Array
+                    if: (kind = Printer\field\square && (listed_word = 0 || length(listed_word) = 1U)) || kind = Printer\field\group
                         return: Walk\state_form_to_int\note(state "array_element")
                     if: kind != Printer\field\string_mark && kind != Printer\field\comment
                         if: Walk\state_route_into_to_int\routed_into(state element cells + at) = 0
@@ -5767,6 +5769,11 @@ immutable:
                         state\wanted := place_wanted
                         # the cell is popped, and the next question takes it again: the TYPE of the place is kept by itself
                         place_type :@KernelLmx place_shown\type
+                        # a path that ends at a Structure held by value: assigned whole it takes the fields by position (LMX_semantics 11.3), which is not written yet; its text would not build
+                        place_field :int Printer\arena_place\field(state\arena inner)
+                        place_word :@KernelLmx Names\arena_slot\lookup(state\arena inner)
+                        if: (place_field = Printer\field\frame || (place_word != 0 && Printer\arena_name\composite(state\arena place_word) != 0)) && Walk\state_data_to_ref_lmx\node(state inner) != 0 && (place_type = 0 || Walk\arena_type_to_int\pointer(state\arena place_type) = 0)
+                            return: Walk\state_form_to_int\note(state "a Structure assigned whole by a path")
                         if: place_outcome = 0 && Walk\state_route_into_to_int\routed_into(state place_type inner + 1U) = 0
                             if: Walk\state_route_into_to_int\filling(state place_type inner + 1U) != 0
                                 return: Walk\state_form_to_int\note(state "a value at the right of an Array fills it")

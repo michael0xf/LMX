@@ -1,0 +1,8 @@
+include: "<stddef.h>"
+
+# numbers: written numbers as the elements of an Array of decimal; no row of the conversion table, so it is refused.
+NumbersRefusedArrayLiteral:
+    return: int
+    run:
+        xs :[2]decimal [1 2]
+        return: 0

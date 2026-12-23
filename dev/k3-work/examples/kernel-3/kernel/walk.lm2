@@ -2343,12 +2343,19 @@ immutable:
         ---
         lmx_system_to_int:
             name :@KernelLmx
+            arena :@KernelArena
             return: int
             # whether the name is an operator of the language, `sys.name` (the module sys holds the methods a program adds to the language: sys.alignof, sys.changeParent, sys.fromLmx, sys.bindNatives)
             is:
                 if: name = 0 || length(name) <= 4U
                     return: 0
                 return: (cast: (int) (Memory\left_right_count\compare((cast: (@char) name\storage) "sys." 4U) = 0))
+            # whether name is a function of C, `c.name`, whose parameters are C's. The walk types the actuals of some `sys.` operators in the same method as those of a C function: what holds of a parameter
+            # of C is asked here, not of the way the actuals are walked
+            c_function:
+                if: name = 0 || is() != 0
+                    return: 0
+                return: (cast: (int) (CDoor\arena_name_to_int\door(arena name) != 0))
         ---
         lmx_to_int:
             name :@KernelLmx
@@ -6876,6 +6883,7 @@ immutable:
                 actuals :@@ (cast: (@@) holder\storage)
                 if: Walk\state_size_to_int\grown(state length(holder)) != 0
                     return: Walk\state_form_to_int\note(state "depth")
+                callee_word :@KernelLmx Names\arena_slot\lookup(arena slot)
                 outcome :int 0
                 i :size_t 0U
                 walked :size_t 0U
@@ -6887,7 +6895,7 @@ immutable:
                     shown :@WalkType Walk\state_to_ref_type\cell(state)
                     outcome := Walk\state_slot_out_to_int\type(state actuals + i shown)
                     # an Array of the language written bare is its record in C, not its elements, and no rule says that a C function gets the elements: not written yet, `@text[0]` gives them
-                    if: outcome = 0 && Printer\arena_place\field(arena actuals + i) = Printer\field\atom
+                    if: outcome = 0 && Printer\arena_place\field(arena actuals + i) = Printer\field\atom && Walk\lmx_system_to_int\c_function(callee_word arena) != 0
                         kept_wanted :@KernelLmx state\wanted
                         state\wanted := Names\arena_slot\lookup(arena actuals + i)
                         state\found := 0

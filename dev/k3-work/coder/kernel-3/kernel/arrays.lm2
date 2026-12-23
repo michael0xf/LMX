@@ -460,7 +460,7 @@ immutable:
                     index := index + 1U
                 return: instance
         ---
-        # `u := b` of two Arrays: the elements of the source are copied into the storage of the destination, by the length of the source; `instances` != 0 = the elements are Structures held by value,
+        # `u := b` of two Arrays: the elements of the source are copied into the storage of the destination, as many as both have; `instances` != 0 = the elements are Structures held by value,
         # whose fields are copied instance by instance
         elements_destination_source_to_int:
             destination :@KernelLmx
@@ -473,18 +473,9 @@ immutable:
                     return: 1
                 if: destination = source
                     return: 0
-                count :size_t length(source)
-                if: instances != 0
-                    if: length(destination) < count
-                        count := length(destination)
-                else:
-                    # a receiver with no fixed length takes the source's length, as sys.resize makes it; into a fixed one the source's elements are copied by the source's length, and native code
-                    # checks nothing (the lengths known to the translator are refused there)
-                    size_t: product := 0U, unknown := 0U
-                    if: Arrays\arena_description_product_unknown\read(arena Records\value\type_of((cast: (@byte) destination)) @product @unknown) != 0
-                        return: 1
-                    if: unknown != 0U && count != length(destination) && Arrays\arena_item_count\resize(arena destination count) != 0
-                        return: 1
+                count :size_t length(destination)
+                if: length(source) < count
+                    count := length(source)
                 if: instances != 0
                     into :@@ (cast: (@@) destination\storage)
                     from :@@ (cast: (@@) source\storage)

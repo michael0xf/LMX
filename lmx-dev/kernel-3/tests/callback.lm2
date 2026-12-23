@@ -25,7 +25,7 @@ CallbackCheck:
         # the inner entry of a nested packet: it runs as its owner, and the owner's row is its own entry
         inner:
             owner :@KernelLmx (cast: (@KernelLmx) argument)
-            target :@Callback\Entry @(probe\inner)
+            target :@Callback_Entry @(probe\inner)
             if: Thread\ref_lmx\current() != owner || CallbackCheck\owner\bridge(owner) != (cast: (@) target)
                 return: 1
             return: 8
@@ -33,7 +33,7 @@ CallbackCheck:
         # the outer entry: it runs as its owner, enters a nested packet (the argument) synchronously, and gets its Thread back after it
         outer:
             owner :@KernelLmx Thread\ref_lmx\current()
-            target :@Callback\Entry @(probe\outer)
+            target :@Callback_Entry @(probe\outer)
             if: owner = 0 || CallbackCheck\owner\bridge(owner) != (cast: (@) target)
                 return: 1
             nested :@KernelLmx (cast: (@KernelLmx) argument)
@@ -48,7 +48,7 @@ CallbackCheck:
         @KernelLmx: owner other
         return: int
         run:
-            target :@Callback\Entry @(probe\run)
+            target :@Callback_Entry @(probe\run)
             Thread\item\make_current(other)
             if: Callback\maker\make(arena target owner) != 0
                 return: 8
@@ -123,8 +123,8 @@ CallbackCheck:
             inner_owner :@KernelLmx Thread\arena_graph_limit\create(second Graph\arena_parent_count\create(second 0 0U) 1000U)
             if: outer_owner = 0 || inner_owner = 0
                 return: 2
-            outer_target :@Callback\Entry @(probe\outer)
-            inner_target :@Callback\Entry @(probe\inner)
+            outer_target :@Callback_Entry @(probe\outer)
+            inner_target :@Callback_Entry @(probe\inner)
             if: Tables\arena_key_pointer_to_int\row(first canonical\root (cast: (@) outer_target)) != 0 || Tables\arena_key_pointer_to_int\row(second canonical\root (cast: (@) inner_target)) != 0
                 return: 4
             # the Thread that is current here (the program's own, in the product) is taken up again after the two packets are made: the places of the program are read through it
@@ -267,7 +267,7 @@ CallbackCheck:
                 return: 3
             previous :@KernelLmx Thread\ref_lmx\current()
             Thread\item\make_current(owner)
-            target :@Callback\Entry @(probe\run)
+            target :@Callback_Entry @(probe\run)
             packet :@KernelLmx Callback\carrier\make(arena target (cast: (@) owner))
             outcome :int 0
             if: packet = 0

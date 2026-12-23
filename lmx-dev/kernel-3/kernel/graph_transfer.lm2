@@ -345,9 +345,10 @@ immutable:
                     @KernelArena:
                         source := (cast: (@KernelArena) (fields\source)@)
                         owner := arena_address\find(source target)
+                    # an address that neither this arena, nor one it may read, holds is a number to the copier: carried as it is, nothing read through it (the ruling
+                    # of 23 December: nothing lists the live arenas, and a pointer carried is not a pointer read)
                     if: owner = 0
-                        (fields\error)@ := 3
-                        return: 0
+                        return: target
                     object :@ 0
                     offset :@size_t (cast: (@size_t) Memory\count_size\allocate(1U sizeof(size_t)))
                     if: offset = 0
@@ -625,7 +626,7 @@ immutable:
                             return: 1
                         ---
                     else:
-                        return: 3
+                        destination@ := old
                     return: 0
                 ---
             pointers:

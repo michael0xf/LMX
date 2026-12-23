@@ -1,0 +1,60 @@
+include: "<stddef.h>"
+include: "<stdio.h>"
+
+# A JOIN ADDS ITS ROWS TO THE MADE INDEXES (ownership.lm2 splice): one arena takes 200 others, one by one, its tables made before the first. After every join the tables
+# of the names and the index of the TYPE rows answer as a walk of the rows does, and they are the tables that stood before it, not dropped to be made again. Each joined
+# arena brings names, spellings the accepting arena has already and ones it has not, and a TYPE of its own (an Array of its own length).
+# Exit: 0; else the number of the first check that did not hold.
+JoinIndexCheck:
+    import: @layout
+    return: int
+    run:
+        canonical :@KernelArena Arena\chunk_size\create(4096U)
+        if: canonical = 0 || Types\arena_to_int\start(canonical) != 0
+            return: 2
+        # the accepting arena is not the canonical one: a canonical arena takes no joined arena
+        arena :@KernelArena Message\canonical_chunk_size\open(canonical 4096U)
+        if: arena = 0 || Names\arena\own_spellings(arena) != 0
+            return: 2
+        roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
+        first :@KernelLmx L1Graph\arena_bytes_count\read(arena "shared :int 1\nbase :[2]int [1 2]\n" Memory\text\measure("shared :int 1\nbase :[2]int [1 2]\n"))
+        if: first = 0
+            return: 3
+        # the tables are made here, before any join
+        if: Names\arena_stride_to_int\verify(arena 1U) != 0 || Types\arena_type_index\ready(arena roots) = 0
+            return: 4
+        text :@char (cast: (@char) Memory\count_size\allocate(128U 1U))
+        if: text = 0
+            return: 3
+        i :int 0
+        kept :int 0
+        while: i < 200
+            donor :@KernelArena Message\canonical_chunk_size\open(Types\arena_to_ref_KernelArena\canonical(arena), arena\chunk_size)
+            if: donor = 0 || Names\arena\own_spellings(donor) != 0
+                return: 3
+            c.snprintf(text 128U "shared :int %d\nown_%d :int %d\nlist_%d :[%d]int\np_%d :@(2)int\n" i i i i i + 3 i)
+            graph :@KernelLmx L1Graph\arena_bytes_count\read(donor text Memory\text\measure(text))
+            if: graph = 0
+                return: 5
+            before_names :@ (roots\names_index)@
+            if: Ownership\destination_source_to_int\attach(arena donor) != 0 || Ownership\arena\release(donor) != 0
+                return: 6
+            # the joined graph is read by the accepting arena, its names among its own
+            cells :@@ (cast: (@@) graph\storage)
+            if: Names\arena_slot\lookup(arena @cells[0]) != Names\arena_bytes_count\intern(arena "shared" 6U)
+                return: 7
+            if: Names\arena_slot\lookup(arena @cells[1]) = 0
+                return: 8
+            # the table was added to, or widened in place: it is the one that stood (a widening keeps the record and gives it a larger array)
+            if: before_names != 0 && (roots\names_index)@ = before_names
+                kept := kept + 1
+            if: Names\arena_stride_to_int\verify(arena 1U) != 0
+                return: 9
+            if: Types\arena_type_index_check\verify(arena roots) != 0
+                return: 10
+            i := i + 1
+        if: kept != 200
+            return: 11
+        Platform\text\line("kernel join index: PASS")
+        return: 0
+end: JoinIndexCheck

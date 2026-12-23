@@ -3,6 +3,8 @@ include: "<stdint.h>"
 include: "<time.h>"
 immutable:
     layout:
+        # the C TYPE of a callback's entry, a method signature (CORE: a pointer to a signature is the function TYPE; in this registry the alias names it)
+        Callback_Entry :: @(Callback\arguments)
         # the C types that <time.h> defines: a receiver prints the include and never a body (CORE §0.5); timespec names its
         # fields, and time_t states its signed integer of eight bytes, which the C compiler checks
         timespec:

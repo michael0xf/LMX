@@ -627,3 +627,74 @@ parent» (:869).
 4. Owed on sonnet's page: by which TYPE the walk tells an LMX callable from the kernel's entry TYPE (the alias of
    a signature is a C function pointer today, and the kernel passes `@(…serve)` to `Calls\arena_graph_body\put`
    as one), with the count of each kind in the kernel.
+
+### 18f. The part is closed under the references of its own contents (23 December, night)
+
+Fifth's three «part NOT MADE» cases. First reading: a TYPE `@Model` names a Structure the class has not made, so
+make the targets first; my widening to «every Structure first» was withdrawn at its price (three places of the
+tool, every product's C changed). Then fifth's run did not finish (more than 1 GB, stopped by him): the class is
+written from the part, GraphPart copies cells but keeps each record's TYPE, so `@Model` still targets the ORIGINAL
+Model and making it first pulled the original program in.
+
+So it is the closure rule of 18e, in its full form. **D: the part is closed under the references of its own
+contents.** The target of a TYPE of a record in the part, a value that is the address of a graph Structure, a
+cell that refers to a Structure elsewhere, a reference the reached C obtains: each takes the Structure into the
+part at its own path, whole downward, once, through one map original to copy, and the reference is directed to the
+copy (a TYPE by interning it again with the copy as target). The author's sentences: merge «directs the copied
+reference to the established copy of Model. It does not retain the original mutable Model» (`html/LMX_semantics.en.md`
+:2424); «One map preserves sharing and cycles» (:2937). Whole, because «A user Structure serves as its own type»
+(:223) and the text of the part must read back with `:@Model` resolved.
+
+The writer's refusal by name for a target not under its root stays as the check that the part is closed. Asked:
+the cost of closure in commands and bytes for three parts, and the count of Structures taken by each kind of
+reference printed at the end of the tool's run.
+
+### 20a. Sonnet's page judged (`dev/k3-work/sonnet/METHOD-REFERENCE.md`, 23 December)
+
+His count of the kernel: 9 aliases of a signature, each `@(Module\group)`, so the form of the alias cannot tell an
+LMX callable from a C entry; 8 places take a method's address (1 for `pthread_create`, 3 for
+`Calls\arena_graph_body\put`, 4 kept or handed at an alias TYPE).
+
+- **:869 supports D.** With the sentence before it: an occurrence keeps its parent «regardless of … the address
+  of a shared native function» (:867), and «Two pointers holding the same C address use the same parent» (:869).
+  A native function may be shared by occurrences, so :869 is true only if the address in the pointer identifies
+  the occurrence, the node.
+- **(i), not (ii).** An alias of a signature is an LMX callable, a node; a C address stands at a C function TYPE.
+  The representation does not follow `immutable`. The kernel's nine aliases ARE C entries (the descriptor's entry
+  TYPE, what `pthread_create` takes) and say C's TYPE; a call through one stays a C call with no lookup.
+- **`@(M)` with the method named** is known to the translator: the node at an LMX callable TYPE, M's entry at a C
+  function TYPE. `sys.native` is for a value that is a node, at run.
+- **Order:** the kernel's aliases and takes first, C of generation 2 byte for byte; then the record `{@Op node}`;
+  then the call through a node. The relation node to entry is bound by name each time a graph is stood up (:2847);
+  a node with no entry stops aloud in a native Thread (:3384).
+
+Owed on his page before the sweep: how a C function TYPE of a signature is written, from the forms the kernel has.
+
+### 18g. The table without `independent`: a copy for the children (23 December)
+
+Fifth wrote the builder's cut (parent 0 under `independent`) and held it: the translator climbs `parent` for
+HOLDING as much as for names (his count: `walk.lm2` 117 uses, `unit.lm2` 30), so with the cut no block under
+`independent` translates. He offered (A) sort every climb, (B) the tool's graph keeps `parent` and only the
+running graph is cut.
+
+**Neither now.** I had sent him into the builder for a thing the table does not need: sharing the rows by
+reference is the optimisation, the dependence is only that a child has the rows. **D:** `signs` stands under the
+module's `immutable:`, and a child is given a COPY in its own arena at its making, as the named cell of the root
+the maker gives. Nothing is read between arenas, so the author's «только неизменяемые independent: immutable» is
+kept by not reading. `html/LMX_semantics.en.md` :2431 forbids disguising a failed qualification as a copy where
+retention was asked; here it is not asked. 18c's cut, the giving's check and the collector's terminal are not
+needed for the table.
+
+**The cut, later, as its own step: A, not B.** B gives the builder a mode and makes the translated graph differ
+from the running one, and ends the day compile works on the live graph. Opus's form, confirmed: the author,
+6 December, an independent Structure has parent 0 and the walker owns its history, so the walk holds by the chain
+it came down, with no second parent field. The split to write: the few methods that resolve a name upward stop at
+parent 0 (:1587); every other climb is holding.
+
+### 19c. Marks of Mix in the Writer (Coder, 34f9251fa)
+
+Coder's case: 149 records and 14 sources (the six places of grammar 2.8.1, lines at column zero, a blank line
+inside, quoted words): 162 equal, 0 refused, 1 different. The one: a comment before the mark's `}` keeps its
+trailing blank, while at a line end the Reader drops it. Decided (A): a comment has two ends that the grammar
+treats as one (2.7), so its text ends at its last character that is not a blank at either; it is the Reader's
+line, by the trimming the line end already uses. The gate stays at 163, 0, 0.

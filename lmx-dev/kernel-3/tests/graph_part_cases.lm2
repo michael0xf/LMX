@@ -2,7 +2,8 @@ include: "<stddef.h>"
 
 # The part of a graph (kernel/graph_part.lm2), two cases that run by themselves. The graph is read from a small text into the arena of
 # the Thread; the place `p` holds a pointer. A null pointer points at nothing and is carried; a pointer that points at a cell of the
-# graph is refused, for its target is not in the part. A number is carried, and the other fields are skipped positions.
+# graph brings its target, a copy the pointer is aimed at (fable_pc, 23 December; LMX_semantics :2422 «including required references»);
+# a pointer at what the graph's arena does not hold is refused. A number is carried, and the other fields are skipped positions.
 # 0 both hold; 1 a case fails; 2 no arena or the text is not read.
 GraphPartCases:
     import: @layout
@@ -39,8 +40,20 @@ GraphPartCases:
         # the same place once p points at x
         old_cells :@@ (cast: (@@) root\storage)
         (cast: (@@) old_cells[0])@ := old_cells[1]
+        pointing :@KernelLmx GraphPart\arena_numbers_starts_lengths_count\select(arena numbers starts lengths 1U root way 1U)
+        if: pointing = 0
+            Platform\text\line("GraphPartCases: the part of a pointer to a cell is not made")
+            return: 1
+        moved :@@ (cast: (@@) pointing\storage)
+        aimed :@int (cast: (@int) (cast: (@@) moved[0])@)
+        # its own copy of x, in no field of the part: x's place is a skipped position still
+        if: aimed = 0 || (cast: (@) aimed) = old_cells[1] || aimed@ != 1 || Records\value\type_of((cast: (@byte) moved[1])) != Types\arena_to_ref_lmx\absent_pointer(arena)
+            Platform\text\line("GraphPartCases: the target of a pointer is not brought")
+            return: 1
+        # the standard stream of C stands in no arena of the graph
+        (cast: (@@) old_cells[0])@ := (cast: (@) c.stdout)
         if: GraphPart\arena_numbers_starts_lengths_count\select(arena numbers starts lengths 1U root way 1U) != 0
-            Platform\text\line("GraphPartCases: a pointer to a cell outside the part is carried")
+            Platform\text\line("GraphPartCases: a pointer at what the graph does not hold is carried")
             return: 1
         said :int GraphPartCases\arena_to_int\closed(arena)
         if: said != 0

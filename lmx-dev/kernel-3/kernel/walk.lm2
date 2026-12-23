@@ -372,6 +372,20 @@ immutable:
                     return: 1
                 return: 0
         ---
+        # whether a Structure holds code: a `test:` form is not of it, «A stored `test:` form remains data» (LMX_semantics :1468), though the path of its reference reads as a call
+        state_holder_to_int:
+            state :@WalkState
+            holder :@KernelLmx
+            return: int
+            holds_code:
+                cells :@@ (cast: (@@) holder\storage)
+                at :size_t 0U
+                while: at < length(holder)
+                    if: Walk\state_cell_check_to_int\form(state cells + at) = 0 && UnitDeclarations\arena_slot_to_int\is_method(state\arena cells + at) != 0
+                        return: 1
+                    at := at + 1U
+                return: 0
+        ---
         # A CHECK LISTED FOR THE BUILD: the Frame `test` at cell in the DATA of holder. Its one reference is the checking method, called as any call; every other field is the
         # name of a place of holder whose declared source is the argument (the candidate of the call that is compiled). 0 listed, or listed before; 1 where a part of the form
         # is not written yet; 2 where memory is short
@@ -821,7 +835,7 @@ immutable:
                 if: target = 0 || Walk\arena_type_to_int\pointer(arena target) != 0 || Walk\state_type_to_int\bare(state type) = 0
                     return: 0
                 owner :@KernelLmx (cast: (@KernelLmx) ((cast: (@KernelTypeFields) target\storage)\target)@)
-                if: UnitDeclarations\arena_holder_to_int\holds_methods(arena owner) != 0
+                if: Walk\state_holder_to_int\holds_code(state owner) != 0
                     return: 0
                 return: owner
             # the Model that the record or kept declaration at cell requires; 0 where it requires none
@@ -888,7 +902,7 @@ immutable:
                 state\wanted := name
                 state\named := 0
                 found :@KernelLmx Walk\state_name_to_ref_lmx\structure(state name)
-                if: found = 0 || state\named != 1 || found\parent = 0 || Walk\state_group_to_int\declares_result(state found) != 0 || UnitDeclarations\arena_holder_to_int\holds_methods(arena found) != 0
+                if: found = 0 || state\named != 1 || found\parent = 0 || Walk\state_group_to_int\declares_result(state found) != 0 || Walk\state_holder_to_int\holds_code(state found) != 0
                     return: 0
                 if: steps != 0U
                     held_cells :@@ (cast: (@@) found\storage)
@@ -1059,16 +1073,6 @@ immutable:
                 word :@KernelLmx Names\arena_slot\lookup(arena value)
                 if: word != 0 && length(word) = 1U && Printer\arena_name_word\equals(arena word "0") != 0 && Printer\arena_place\field(arena value) != Printer\field\frame
                     return: 1
-                # a `test:` of the requirement runs with the candidate that is admitted (LMX_semantics :1466 «`test` belongs to Consumer, or to `requirement` when Consumer
-                # is omitted»): the build lists the checks of a method's DATA only, so such an admission is told as not written, never passed over
-                needed_cells :@@ (cast: (@@) model\storage)
-                needed_at :size_t 0U
-                while: needed_at < length(model)
-                    if: Walk\state_cell_check_to_int\form(state needed_cells + needed_at) != 0
-                        state\wanted := Names\arena_address\lookup(arena (cast: (@) model))
-                        Walk\state_form_to_int\note(state "test of a requirement (a check that the build-test phase would execute)")
-                        return: 0
-                    needed_at := needed_at + 1U
                 shown :@WalkType Walk\state_to_ref_type\cell(state)
                 if: shown = 0
                     return: 0
@@ -1080,7 +1084,27 @@ immutable:
                 state\wanted := kept_wanted
                 if: outcome != 0
                     return: 0
-                return: (cast: (int) (Walk\state_model_to_ref_lmx\of_type(state shown\type 0) = model))
+                if: Walk\state_model_to_ref_lmx\of_type(state shown\type 0) != model
+                    return: 0
+                # a `test:` of the requirement runs with the candidate that is admitted (LMX_semantics :1466 «`test` belongs to Consumer, or to `requirement` when Consumer
+                # is omitted»). A value of requirement `@Model` comes from `@Model` itself or is 0, so the candidate is the Structure Model: its checks are listed for the
+                # build as a method's own are, their arguments its own places
+                needed_cells :@@ (cast: (@@) model\storage)
+                needed_at :size_t 0U
+                while: needed_at < length(model)
+                    if: Walk\state_cell_check_to_int\form(state needed_cells + needed_at) != 0
+                        listing :int 1
+                        if: state\tests_wanted != 0
+                            listing := Walk\state_holder_cell_to_int\listed(state model needed_cells + needed_at)
+                        if: listing != 0
+                            state\wanted := Names\arena_address\lookup(arena (cast: (@) model))
+                            Walk\state_form_to_int\note(state "test of a requirement (a check that the build-test phase would execute)")
+                            return: 0
+                        ---
+                    needed_at := needed_at + 1U
+                state\callee := kept_callee
+                state\wanted := kept_wanted
+                return: 1
         ---
         state_record_to_int:
             state :@WalkState

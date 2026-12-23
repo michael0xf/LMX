@@ -1,0 +1,29 @@
+include: "<stddef.h>"
+include: "<string.h>"
+
+# A POINTER IN A PART OF A GRAPH BRINGS ITS TARGET (fifth, 23 December; fable_pc): a Structure read by its path holds `name :@char "abc"` and `other :@int 0`; the binary
+# that carries only its part reads the same bytes as the run that reads its text (html/LMX_semantics :2422 «including required references»)
+PointerPart:
+    import: @layout
+    Holder:
+        name :@char "abc"
+        n :int 5
+        none :@int 0
+    ---
+    return: int
+    run:
+        held :@KernelLmx @(PointerPart\Holder)
+        if: held = 0 || length(held) != 3U
+            return: 2
+        cells :@@ (cast: (@@) held\storage)
+        name :@char (cast: (@char) (cast: (@@) cells[0])@)
+        if: name = 0
+            return: 3
+        if: c.strcmp(name "abc") != 0
+            return: 4
+        if: (cast: (@int) cells[1])@ != 5
+            return: 5
+        if: (cast: (@@) cells[2])@ != 0
+            return: 6
+        return: 0
+end: PointerPart

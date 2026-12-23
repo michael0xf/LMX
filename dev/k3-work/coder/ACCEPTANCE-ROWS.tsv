@@ -18,3 +18,4 @@ array_list_self	array_list_self.lm2	ArrayListSelf\run	0	a list reads the Array i
 nested_whole	nested_whole.lm2	NestedWhole\run	0	nested Structures assigned whole by a path
 group_fill	group_fill.lm2	GroupFill\run	0	a single value fills an Array place of a group
 nested_count	nested_count.lm2	NestedCount\run	refused:11	different numbers of fields
+mail_own_word	mail_own_word.lm2	MailOwnWord\run	0	own words of the mail names

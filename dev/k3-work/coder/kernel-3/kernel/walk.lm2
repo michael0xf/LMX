@@ -8785,6 +8785,7 @@ immutable:
                 row :@ExpressionSign Operations\list_name_to_ref_sign\row(state\ops name)
                 kind :int row\kind
                 if: kind = 0 || kind = Operations\kinds\step || kind = Operations\kinds\other || kind = Operations\kinds\address || kind = Operations\kinds\increment
+                    state\wanted := name
                     return: Walk\state_form_to_int\note(state "sign")
                 if: Walk\state_size_to_int\grown(state 2U) != 0
                     return: Walk\state_form_to_int\note(state "depth")

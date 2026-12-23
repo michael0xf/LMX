@@ -46,6 +46,18 @@ M1, cases fold_quotient and long_numerals (rows in dev/k3-work/mac-haiku/). That
   ldouble name). The names are bound, but the field gets a COPY of the record at another address, so the .lmx is printed
   from the value. mac-finder was asked where that copy is made.
 
+## Now (23 December, ~18:00)
+
+- Array routes + group mend laid on 539cefe6e, share 6e79fe0ae, generations e75012d7; the whole table runs
+  (build/mac/genD -> acc-d). When it ends: send opus the hash and the rows (ACCEPTANCE-ROW-array_to_c.tsv refused:11,
+  ACCEPTANCE-ROW-group_pointer_takes_array.tsv, mac-haiku's two refused rows). Before that: mac-haiku's count of bare
+  forms in the programs of the author's books (one goes to opus first).
+- Next: the hidden input (mac-opus): probe dev/k3-work/texts/probe/omitted_under_shadow.lm2 has to give 73. Plan: the
+  autofill in walk.lm2 (`active := (cast: (int) (declared_in = group))`): where the group's own DATA declares the name
+  and a nested local hides it, write `lm_own_<name>@`; after the body is written (unit.lm2, before `if: state\heads`),
+  insert `lm_own_<name> :@T @<name>` at its head where the word stands. No state field needed.
+- Lengths: not mine (coder, sonnet).
+
 ### Order since 23 December, ~15:30 (opus)
 (b) the code digits as a share of its own on the main that has `written_decimal` (row: dev/k3-work/mac-haiku/
 ACCEPTANCE-ROW-long_digits.tsv, on 4afea35a1; the message says a field is still rounded); then (a) the field, agreed by

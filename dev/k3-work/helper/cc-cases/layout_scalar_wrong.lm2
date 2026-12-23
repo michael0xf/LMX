@@ -1,0 +1,12 @@
+# a foreign scalar of a layout states its size and sign, and the C compiler checks them: int64_t of <stdint.h> is exactly eight bytes
+# on every system, so stating it as an int is refused by the C compiler; the C99 header fixes the width, unlike off_t
+layout:
+    int64_t:
+        foreign: "<stdint.h>"
+        scalar: int
+---
+LayoutScalarWrong:
+    import: @layout
+    return: int
+    run:
+        return: 0

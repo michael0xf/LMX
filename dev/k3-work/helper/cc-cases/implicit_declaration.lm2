@@ -1,0 +1,9 @@
+include: "<stddef.h>"
+
+# A function that no include line and no prototype declares on any system is not declared by C as answering an int: the switches of
+# every target refuse it, so the C of the product does not compile (or does not link). The name is one that no header declares.
+ImplicitDeclaration:
+    import: @layout
+    return: int
+    run:
+        return: (cast: (int) c.lmx_undeclared_probe(9)) - 3

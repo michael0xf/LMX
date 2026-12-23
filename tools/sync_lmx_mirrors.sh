@@ -92,38 +92,20 @@ for path in targets:
 PY
 }
 
-# Bitbucket mirrors keep Git LFS filters that LMX source does not ship. Sync
-# overwrites .gitattributes from LMX; append the mirror LFS block when missing.
-ensure_bitbucket_lfs_attrs() {
-    attrs=$1/.gitattributes
-    if [ -f "$attrs" ] && grep -q 'filter=lfs' "$attrs"; then
-        return 0
+# Файлы на Bitbucket хранятся в git обычным способом, без Git LFS (решение владельца, 23 декабря 2026 года).
+# Bitbucket Pages отдаёт вместо файлов LFS их указатели по 130 байт: не работали поиск, картинки и документы.
+# История не копится и без LFS: каждая публикация — один orphan-коммит с force-push.
+# Убирает правила LFS, если они остались, и кладёт в индекс сами файлы вместо указателей.
+drop_bitbucket_lfs() {
+    if [ -f .gitattributes ] && grep -q 'filter=lfs' .gitattributes; then
+        sed -e '/filter=lfs/d' -e '/^# Mirror policy: binaries live in Git LFS/d' \
+            -e '/^# old binary blobs\. These remotes stay single-commit/d' \
+            -e '/^# `git lfs prune` keep only current LFS objects/d' .gitattributes > "$work/attrs"
+        cat "$work/attrs" > .gitattributes
     fi
-    # shellcheck disable=SC2129
-    cat >> "$attrs" <<'EOF'
-
-# Mirror policy: binaries live in Git LFS so git object history does not accumulate
-# old binary blobs. These remotes stay single-commit; orphan+force-push and
-# `git lfs prune` keep only current LFS objects reachable.
-html/search-index/**/*.json.gz filter=lfs diff=lfs merge=lfs -text
-**/*.gz filter=lfs diff=lfs merge=lfs -text
-*.exe filter=lfs diff=lfs merge=lfs -text
-*.pdf filter=lfs diff=lfs merge=lfs -text
-*.png filter=lfs diff=lfs merge=lfs -text
-*.jpg filter=lfs diff=lfs merge=lfs -text
-*.jpeg filter=lfs diff=lfs merge=lfs -text
-*.webp filter=lfs diff=lfs merge=lfs -text
-*.jar filter=lfs diff=lfs merge=lfs -text
-*.xlsx filter=lfs diff=lfs merge=lfs -text
-*.zip filter=lfs diff=lfs merge=lfs -text
-*.dll filter=lfs diff=lfs merge=lfs -text
-*.dylib filter=lfs diff=lfs merge=lfs -text
-*.so filter=lfs diff=lfs merge=lfs -text
-*.wasm filter=lfs diff=lfs merge=lfs -text
-*.ico filter=lfs diff=lfs merge=lfs -text
-*.mp3 filter=lfs diff=lfs merge=lfs -text
-*.docx filter=lfs diff=lfs merge=lfs -text
-EOF
+    if git grep -q --cached -a -e '^version https://git-lfs.github.com/spec/v1$'; then
+        git add --renormalize .
+    fi
 }
 
 # Bitbucket destinations always publish as one orphan commit on main (force-push).
@@ -144,10 +126,6 @@ publish_bitbucket_orphan() {
     git reset --hard "$commit"
     if git push --force --quiet origin refs/heads/main:refs/heads/main 2>"$work/push.log"; then
         printf '%s: orphan main отправлен (force) в origin/main.\n' "$PWD"
-        # Drop unreachable local LFS objects from previous orphan generations.
-        if git lfs version >/dev/null 2>&1; then
-            git lfs prune -f >/dev/null 2>&1 || true
-        fi
         return 0
     fi
     printf '%s: не удалось force-push orphan main в origin/main.\n' "$PWD" >&2
@@ -199,9 +177,6 @@ PY
         localize_mirror "$mirror" gitlab
     else
         localize_mirror "$mirror" bitbucket
-        # rsync copies LMX .gitattributes (no LFS). Re-apply Bitbucket mirror LFS
-        # filters so orphan commits keep binaries as pointers, not git blobs.
-        ensure_bitbucket_lfs_attrs "$mirror"
     fi
     # Sitemap берёт базовый адрес из локализованного robots.txt зеркала.
     python3 "$mirror/tools/build_site_index.py"
@@ -331,8 +306,7 @@ for repo in "$bitbucket" "$gitlab" "$public_repo"; do
     if [ "$repo" = "$public_repo" ]; then
         scope=lmx/
         message='Update the public LMX site'
-        # Pages root keeps non-LMX site assets; LFS filters live in root attrs.
-        ensure_bitbucket_lfs_attrs "$repo"
+        drop_bitbucket_lfs
         add_new_files "$bitbucket" "$scope" "$work/site.files"
         # Full-tree stage: orphan commit must snapshot the whole Pages repo.
         git add -A
@@ -343,6 +317,7 @@ for repo in "$bitbucket" "$gitlab" "$public_repo"; do
     fi
     if [ "$repo" = "$bitbucket" ]; then
         message='Sync the LMX mirror'
+        drop_bitbucket_lfs
         add_new_files "$source_dir" "" "$work/bb.files"
         # Full-tree stage so orphan main always matches the working mirror.
         git add -A

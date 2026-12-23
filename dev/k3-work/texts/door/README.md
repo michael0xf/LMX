@@ -45,6 +45,18 @@ I propose A for the first slice, B as the second when written programs have turn
 **2. What ends a document?** The book's own example closes with `end: insert`. So: a document is one named block at the first column, and `end: <its name>` at the first column ends it. It is the language's word and no new sign; a text cut short has no such
 line and is never run. A line that is no such block is refused with its number.
 
+## The form of an answer
+
+A document too, which the reader reads back: `<name>:` with `value :TYPE …` (nothing where the method gives none), or with `refused` and its words, and for the reader's refusal `line` and `column`; then `end: <name>`. A text the reader refused has no name yet and is
+answered under `document`. A document and what it made stay in the program's arena until it ends: known and left, for a document may put an address of its own into the program's data.
+
+## Decided (fable_pc, 23 December)
+
+1. **A now, B when written programs have turns; C never by itself for a document that changes anything.** The program's one line must not change between A and B, so the method hides HOW a document is run: in place today, by the lent turn later.
+   Later, with the knock: a document that only LOOKS (15.15.1 parts inspection from execution) could be answered where `running` is read, in any application with no line in it. It needs a way to know that a document only looks.
+2. **The end of a document is `end: <its name>` at the first column.** The name is the block's own, so an `end:` inside the block ends nothing.
+3. The reader's refusal with its line comes first after the stream: it tells an agent how to mend its text.
+
 ## The program
 
 ```lmx
@@ -81,7 +93,7 @@ The answers are texts on the standard output, one document each: `look:`, the va
 
 ## The order
 
-1. `Door\text\answer`: a text in, a text out, on the owner's lane; every TYPE as the answer; the refusal with line and rule. Cases: the seven rows of the probe and a cut text.
+1. **Written and proved, 23 December** (`kernel-3/kernel/door.lm2`, case door_text, 13 documents byte for byte): `Door\arena_root_source_count\answer`. Answers of the integer TYPEs and characters; double and `lmx` wait for the interpreter's return (mac-sonnet). As planned: `Door\text\answer`: a text in, a text out, on the owner's lane; every TYPE as the answer; the refusal with line and rule. Cases: the seven rows of the probe and a cut text.
 2. `Platform`: a line of the standard input, on the three systems (mac; haiku for Windows).
 3. The lane that reads, the mark, `Door\answered()`. It is opened by the first call of `answered`, so a program that has no door pays nothing.
 4. The case: a program fed by a pipe, its answers compared.

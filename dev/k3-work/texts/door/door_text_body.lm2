@@ -1,0 +1,44 @@
+Counter:
+    n :int 3
+    step :double 0.5
+Twice:
+    return: int
+    of:
+        return: Counter\n * 2
+Asked:
+    import: @layout
+    source :@char
+    return: int
+    tell:
+        thread :@KernelLmx Thread\ref_lmx\current()
+        arena :@KernelArena Thread\item_to_ref_KernelArena\arena(thread)
+        said :@KernelLmx Door\arena_root_source_count\answer(arena Thread\item_to_ref_lmx\graph(thread) source Memory\text\measure(source))
+        if: said = 0
+            Platform\text\line("no answer")
+            return: 1
+        c.printf("%.*s" (cast: (int) length(said)) (cast: (@char) said\storage))
+        return: 0
+main_part:
+    return: int
+    run:
+        Asked\tell("look:\n    return: int\n    run:\n        return: Counter\\n\nend: look\n")
+        Asked\tell("change:\n    run:\n        Counter\\n := 100\nend: change\n")
+        c.printf("the program sees %d\n" Counter\n)
+        Asked\tell("half:\n    return: double\n    run:\n        return: Counter\\step\nend: half\n")
+        Asked\tell("letter:\n    return: char\n    run:\n        return: 'x'\nend: letter\n")
+        Asked\tell("call:\n    return: int\n    run:\n        return: Twice\\of()\nend: call\n")
+        Asked\tell("cut:\n    return: int\n    run:\n        Counter\\n := 7\n        return: Counter\\n\n")
+        Asked\tell("cut:\n    return: int\n    run:\n        Counter\\n := (7")
+        Asked\tell("other:\n    return: int\n    run:\n        Counter\\n := 8\n        return: 1\nend: another\n")
+        Asked\tell("wrong:\n    return: int\n    run:\n        return: Nobody\\n\nend: wrong\n")
+        Asked\tell("thrown:\n    return: int\n    run:\n        return: Counter\\n / 0\nend: thrown\n")
+        Asked\tell("Counter\\n\n")
+        Asked\tell("")
+        Asked\tell("show:\n    return: lmx\n    run:\n        return: @Counter\nend: show\n")
+        Asked\tell("show_one:\n    return: lmx\n    run:\n        return: Counter\nend: show_one\n")
+        Asked\tell("nothing:\n    return: lmx\n    run:\n        return: 0\nend: nothing\n")
+        Asked\tell("words:\n    return: @char\n    run:\n        return: \"abc\"\nend: words\n")
+        Asked\tell("local:\n    a :int 5\n    return: int\n    run:\n        b :int a + 1\n        return: b\nend: local\n")
+        c.printf("the program sees %d\n" Counter\n)
+        return: 0
+main_part\run()

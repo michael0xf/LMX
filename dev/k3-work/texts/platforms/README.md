@@ -47,6 +47,14 @@ Every case translated by two tools, long of 8 and of 4 bytes (`../l1-and-c/cases
 `fold_bases` (a `longlong` that is -1, and 4294967295). So no case mixes `long` and `longlong` where it matters, and none has to name a platform in its recipe.
 
 What the trial cannot see: a pair that is one TYPE for both tools and two for a third set. By the profiles there is none.
+4. **Written and proved over 1f423c27c with slice 3** (`apply4.py`; three generations equal, C 51d0ec2d5d29cd95; 46 of 46 cases; main's C is the same but for one line, the new one). A written program knows the platforms of its recipe: `main` says them to its arena before the
+   graph is read (`arena\platforms := 7`), the canonical arena has them from `Stub begin`, and every arena opened from it takes them; sys.translate asked by the program judges by them. Found by helper. Case platforms_asked.
+5. Open numbers (`apply5.py`), the next build: `2147483648` with no suffix is a longlong on every machine. It mends six rows of fold on Windows and the letters of sized_literals.
+
+## The test of the rule over the whole table (23 December, slice 3 over 0874be3b3)
+
+`l1-and-c/cases_by_machine.sh`, the tool with a long of 4 bytes against the plain one: 461 cases, the exits the same in all, **460 the same C byte for byte**. The one: sized_literals, `1099511627783` with no suffix, `L` by the one and `LL` by the other;
+one number of one width, the letters alone differ. It is mended with `x :long 3000000000`, below. The script runs once a day on the Mac beside the whole table (opus).
 
 ## Known and left
 

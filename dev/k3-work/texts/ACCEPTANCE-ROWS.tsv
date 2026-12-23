@@ -1,5 +1,3 @@
 # rows of the cases that are not on main yet: the columns of tools/lmx_dev/acceptance_cases.tsv
-platforms_operation	platforms_operation.lm2	PlatformsOperation\run	0	the TYPE of an operation is one on every platform of the product, or not
-refused_choose_operation	refused_choose_operation.lm2	RefusedChooseOperation\run	refused:11	a choice by the TYPE of uint + long in a product for every platform
-choose_operation	choose_operation.lm2	ChooseOperation\run	0	the operations whose TYPE is one everywhere, and a cast
-refused_automatic_operation	refused_automatic_operation.lm2	RefusedAutomaticOperation\run	refused:11	an input of the automatic TYPE given uint + long
+door_text	door_text.lm2	DoorTextCheckun	0	the text door: documents given to a running program and its answers
+platforms_asked	platforms_asked.lm2	PlatformsAskedun	0	sys.translate asked by a running program judges by the platforms of its recipe

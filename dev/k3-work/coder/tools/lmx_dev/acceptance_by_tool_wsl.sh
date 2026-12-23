@@ -15,7 +15,7 @@
 #
 # Usage: bash acceptance_by_tool_wsl.sh <the checkout in the VM> <the binary of the tool (generation 2) in the VM> <an out folder /tmp/k3-coder-…>
 #            [--jobs N] [--table FILE] [--env-launch] [<case> …]
-#        Without cases: every line of the table. --jobs N runs N cases at once (default 3; one tool run holds up to 1.2 GiB).
+#        Without cases: every line of the table. --jobs N runs N cases at once (default 8; one tool run holds about 200 MiB, and none starts while less than 1200 MiB are free).
 #        --env-launch: the tool is a generation 1 (built by the Python bootstrap), which takes the four launch values from LMX_TOOL_* and not from its arguments.
 # Output: one line for each case — `case | PASS`, `case | FAIL exit N, expected M`, `case | TCC <first line>`, `case | REFUSED <first line the tool said>`,
 #        `case | N/A <why>` — then the refusals counted by their first line, then one summary. Files: OUT/results.tsv (the lines), OUT/<case>/ (every
@@ -25,7 +25,7 @@ set -u
 CHECKOUT="${1:-}"
 TOOL="${2:-}"
 OUT="${3:-}"
-JOBS=3
+JOBS=8
 TABLE=""
 CASES=""
 ENVLAUNCH=0
@@ -48,6 +48,8 @@ case "$OUT" in
 esac
 [ -x "$TOOL" ] || { echo "no executable: $TOOL" >&2; exit 2; }
 SOURCES="$CHECKOUT/lmx-dev/kernel-3"
+# the folder of the libraries, for a case that names C files of them (`sources:`): the caller's, never a recipe's
+export LMX_LIBRARIES="${LMX_LIBRARIES:-$CHECKOUT/third_party/lmx_c99_compact/vendor}"
 # A checkout that holds only src/ (a clean clone: src/kernel/<component>/, src/tool/, src/tests/): the tests name their files under
 # lmx-dev/kernel-3/, so the run makes that view of src/ in its out folder, below, and runs in it
 LAID=
@@ -73,6 +75,7 @@ if [ -n "$LAID" ]; then
     # the modules of the tool stand in the program file of src/tool; a test that names one takes them, without the root lines
     grep -v '^[A-Za-z_][A-Za-z0-9_\\]*(' "$LAID/tool/tool-program.lm2" > "$view/lmx-dev/kernel-3/kernel/tool_modules.lm2" || exit 2
     if [ -d "$CHECKOUT/tests" ]; then ln -s "$(cd "$CHECKOUT/tests" && pwd)" "$view/tests" || exit 2; fi
+    if [ -d "$CHECKOUT/third_party" ]; then ln -s "$(cd "$CHECKOUT/third_party" && pwd)" "$view/third_party" || exit 2; fi
     CHECKOUT=$view
     SOURCES="$view/lmx-dev/kernel-3"
 fi
@@ -86,6 +89,10 @@ export ATOMIC=/usr/lib/x86_64-linux-gnu/libatomic.so.1.2.0
 # the switches and libraries: the lmx.build beside the tool, of the product that built it
 . "$HERE/target_row.sh"
 lmx_target "$(dirname "$TOOL")/lmx.build" "$ATOMIC"
+export CFLAGS LIBS LMX_CSOURCES HERE
+# a third-party library a case includes: where it stands is no fact of the target (plan 20, SLJIT)
+[ -d "$CHECKOUT/third_party/sljit/sljit_src" ] && CFLAGS="$CFLAGS -I$CHECKOUT/third_party/sljit/sljit_src"
+[ -d "$LMX_LIBRARIES/decnumber" ] && CFLAGS="$CFLAGS -I$LMX_LIBRARIES/decnumber"
 export CFLAGS LIBS
 
 # one case: arguments name file entry expected
@@ -95,7 +102,18 @@ name="$1"; file="$2"; entry="$3"; expected="$4"
 folder="$OUT/$name"
 mkdir -p "$folder/sources" "$folder/product" || exit 2
 result() { printf '%s\t%s\n' "$name" "$1" > "$folder/result.tsv"; }
+# a case whose own recipe names C files of libraries (`sources:`) takes the row of its product; the others keep the row of the tool
+own_row() {
+    grep -q '\.sources=' "$1/lmx.build" 2> /dev/null || return 0
+    . "$HERE/target_row.sh"
+    lmx_target "$1/lmx.build" "$ATOMIC"
+}
 if [ "$expected" = "n/a" ]; then result "N/A the case cannot run under the pinned TinyCC (see the table)"; exit 0; fi
+# path:<expected> - the product is started by its name through PATH from another folder, as a program found on a machine is: its text is beside it, not beside the run
+by_path=""
+case "$expected" in
+    path:*) by_path=1; expected="${expected#path:}" ;;
+esac
 if [ ! -f "$SOURCES/tests/$file" ]; then result "REFUSED no file tests/$file in the checkout"; exit 0; fi
 # the folder the tool translates: the one preparation of this table and of the service's static and translate (prepare_case.sh)
 sh "$PREPARE" "$SOURCES" "$folder/sources" "$SOURCES/tests/$file" "$entry" || exit 2
@@ -105,6 +123,12 @@ else
     ( cd "$folder" && ulimit -v $((1212 * 1024)) && exec timeout 900 "$TOOL" "$folder/sources/recipe.lm2" "$folder/sources" "$folder/sources/program.lm2" "$folder/product" > "$folder/tool.out" 2> "$folder/tool.err" )
 fi
 told=$?
+# 14: the translator wrote a unit that its own reader refuses: a fault of the translator, never an expected refusal; FAIL, counted apart
+if [ "$told" = 14 ]; then
+    said=$(grep -h -m 1 "translator wrote" "$folder/tool.out" "$folder/tool.err" 2> /dev/null | cut -c1-240)
+    result "FAIL the translator's own fault: ${said:-the tool exited 14}"
+    exit 0
+fi
 # refused:N - the source is one the translator must refuse with its exit N (15: a form this kernel does not translate, such as a check it would have to execute)
 case "$expected" in
     refused:*)
@@ -117,8 +141,15 @@ if [ "$told" != 0 ] || [ ! -f "$folder/product/lmx.c" ]; then
     result "REFUSED the tool's exit $told: $said"
     exit 0
 fi
-( ulimit -v $((1212 * 1024)) && exec timeout 300 "$TCC" -B"$TCC_LIBDIR" $CFLAGS -o "$folder/product/lmx" "$folder/product/lmx.c" $LIBS > "$folder/compile.out" 2>&1 )
-if [ "$?" != 0 ]; then
+own_row "$folder/product"
+( ulimit -v $((1212 * 1024)) && exec timeout 300 "$TCC" -B"$TCC_LIBDIR" $CFLAGS -o "$folder/product/lmx" "$folder/product/lmx.c" $LMX_CSOURCES $LIBS > "$folder/compile.out" 2>&1 )
+built=$?
+# cc:refused - the C of the product must not compile: a check the translator writes into it does not hold (a foreign scalar stated wrongly)
+if [ "$expected" = "cc:refused" ]; then
+    if [ "$built" != 0 ]; then result "PASS"; else result "FAIL the C compiles, expected the C compiler to refuse it"; fi
+    exit 0
+fi
+if [ "$built" != 0 ]; then
     result "TCC $(grep -m1 -v '^[[:space:]]*$' "$folder/compile.out" | cut -c1-200)"
     exit 0
 fi
@@ -130,11 +161,33 @@ for candidate in /opt/apps/LMX/tests /mnt/c/Nyasha_Planet/LMX/tests; do
     if [ -z "$TESTS_SRC" ] && [ -d "$candidate/parser" ]; then TESTS_SRC="$candidate"; fi
 done
 if [ ! -e "$CHECKOUT/tests" ] && [ -n "$TESTS_SRC" ]; then ln -s "$TESTS_SRC" "$CHECKOUT/tests"; fi
+# two:<file>:<entry>:<exit> — a case of two builds: the first program writes sources into the folder LMX_KERNEL_TEST_OUT and ends with 0; the second, <file> of
+# tests/ with what was written beside it, is translated by the same tool, built and run, and ends with <exit>
+mkdir -p "$folder/built"
 MODULES=$(cd "$CHECKOUT" && ls lmx-dev/kernel-3/kernel/*.lm2 lmx-dev/kernel-3/tests/*.lm2 | tr '\n' ';' | sed 's/;$//')
-( cd "$CHECKOUT" && ulimit -v $((1212 * 1024)) && exec env LMX_KERNEL_TEST_ROOT="$CHECKOUT" LMX_KERNEL_TEST_MODULES="$MODULES" LMX_KERNEL_TEST_CASE="$name" timeout 120 "$folder/product/lmx" > "$folder/run.out" 2> "$folder/run.err" )
+if [ -n "$by_path" ]; then
+    mkdir -p "$folder/elsewhere"
+    ( cd "$folder/elsewhere" && ulimit -v $((1212 * 1024)) && exec env PATH="$folder/product:$PATH" timeout 120 lmx > "$folder/run.out" 2> "$folder/run.err" )
+else
+    ( cd "$CHECKOUT" && ulimit -v $((1212 * 1024)) && exec env LMX_KERNEL_TEST_ROOT="$CHECKOUT" LMX_KERNEL_TEST_MODULES="$MODULES" LMX_KERNEL_TEST_CASE="$name" LMX_KERNEL_TEST_OUT="$folder/built" timeout 120 "$folder/product/lmx" > "$folder/run.out" 2> "$folder/run.err" )
+fi
 ran=$?
 # known:N — the exit of today is N and the rule asks 0: it is told apart, never as a pass (docs/spec/CORE.md 0.7, item 5)
 case "$expected" in
+    two:*)
+        if [ "$ran" != 0 ]; then result "FAIL the first build's program exit $ran"; exit 0; fi
+        rest=${expected#two:}; second_file=${rest%%:*}; rest=${rest#*:}; second_entry=${rest%%:*}; want=${rest##*:}
+        mkdir -p "$folder/second/product"
+        cp "$SOURCES/tests/$second_file" "$folder/built/" || exit 2
+        sh "$PREPARE" "$SOURCES" "$folder/second/sources" "$folder/built/$second_file" "$second_entry" || exit 2
+        ( cd "$folder" && ulimit -v $((1212 * 1024)) && exec timeout 900 "$TOOL" "$folder/second/sources/recipe.lm2" "$folder/second/sources" "$folder/second/sources/program.lm2" "$folder/second/product" > "$folder/second/tool.out" 2>&1 )
+        second_told=$?
+        if [ "$second_told" != 0 ]; then result "REFUSED the second build: the tool's exit $second_told: $(grep -v '^[[:space:]]*$' "$folder/second/tool.out" | head -n 1 | cut -c1-160)"; exit 0; fi
+        own_row "$folder/second/product"
+        ( ulimit -v $((1212 * 1024)) && exec timeout 300 "$TCC" -B"$TCC_LIBDIR" $CFLAGS -o "$folder/second/product/lmx" "$folder/second/product/lmx.c" $LMX_CSOURCES $LIBS > "$folder/second/compile.out" 2>&1 ) || { result "TCC the second build: $(grep -m1 -v '^[[:space:]]*$' "$folder/second/compile.out" | cut -c1-160)"; exit 0; }
+        ( cd "$CHECKOUT" && ulimit -v $((1212 * 1024)) && exec timeout 120 "$folder/second/product/lmx" > "$folder/second/run.out" 2> "$folder/second/run.err" )
+        ran=$?
+        if [ "$ran" = "$want" ]; then result "PASS"; else result "FAIL the second build's program exit $ran, expected $want"; fi ;;
     known:*)
         if [ "$ran" = 0 ]; then result "PASS (the table still calls it known: mend the table)"
         elif [ "$ran" = "${expected#known:}" ]; then result "KNOWN RED exit $ran, the rule asks 0 (see the table)"
@@ -165,7 +218,7 @@ while IFS="$TAB" read -r name file entry expected note; do
     [ -n "$name" ] || continue
     expected=$(printf '%s' "$expected" | tr -d '\r')
     entry=$(printf '%s' "$entry" | tr -d '\r')
-    while [ "$(jobs -rp | wc -l)" -ge "$JOBS" ]; do sleep 1; done
+    while [ "$(jobs -rp | wc -l)" -ge "$JOBS" ] || { [ "$(jobs -rp | wc -l)" -gt 0 ] && [ "$(awk '/^MemAvailable/ {print int($2/1024)}' /proc/meminfo)" -lt 1200 ]; }; do sleep 0.3; done
     "$OUT/one.sh" "$name" "$file" "$entry" "$expected" &
 done < "$LIST"
 wait
@@ -174,10 +227,15 @@ awk -F'\t' '{ printf "%-26s | %s\n", $1, $2 }' "$OUT/results.tsv"
 pass=$(awk -F'\t' '$2 == "PASS"' "$OUT/results.tsv" | wc -l)
 refused=$(awk -F'\t' '$2 ~ /^REFUSED/' "$OUT/results.tsv" | wc -l)
 tccfail=$(awk -F'\t' '$2 ~ /^TCC/' "$OUT/results.tsv" | wc -l)
-failed=$(awk -F'\t' '$2 ~ /^FAIL/' "$OUT/results.tsv" | wc -l)
+failed=$(awk -F'\t' '$2 ~ /^FAIL/ && $2 !~ /^FAIL the translator/' "$OUT/results.tsv" | wc -l)
+own=$(awk -F'\t' '$2 ~ /^FAIL the translator/' "$OUT/results.tsv" | wc -l)
 na=$(awk -F'\t' '$2 ~ /^N\/A/' "$OUT/results.tsv" | wc -l)
 known=$(awk -F'\t' '$2 ~ /^KNOWN RED/' "$OUT/results.tsv" | wc -l)
 echo "--- what the tool refused, every first line once with its count:"
 awk -F'\t' '$2 ~ /^REFUSED/ { sub(/^REFUSED /, "", $2); print $2 }' "$OUT/results.tsv" | sed 's/ in .*//' | sort | uniq -c | sort -rn | head -40
-echo "=== $pass of $total PASS; $failed ran with another exit; $tccfail not built by TinyCC; $refused refused by the tool; $known known red; $na not applicable"
-[ "$pass" = "$((total - na))" ] && [ "$total" != 0 ]
+# the win32 branches: the tool's own C and that of the cases that reach an `os:` branch, compiled and linked, not run
+sh "$HERE/win32_check.sh" "$OUT" "tool=$(dirname "$TOOL")/lmx.c" "callback=$OUT/callback/product/lmx.c" "executor_mail=$OUT/executor_mail/product/lmx.c" \
+    "held_bytes=$OUT/held_bytes/product/lmx.c" "deadline_expiry=$OUT/deadline_expiry/product/lmx.c"
+win32=$?
+echo "=== $pass of $total PASS; $failed ran with another exit; $tccfail not built by TinyCC; $refused refused by the tool; $known known red; $na not applicable; the translator's own fault: $own"
+[ "$pass" = "$((total - na))" ] && [ "$total" != 0 ] && [ "$win32" = 0 ]

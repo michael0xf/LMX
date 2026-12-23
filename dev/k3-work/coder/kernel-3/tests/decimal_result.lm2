@@ -1,0 +1,37 @@
+include: "<stddef.h>"
+include: "<string.h>"
+include: "<decContext.h>"
+include: "<decQuad.h>"
+include: "<lmx_decquad.c>"
+
+# decimal, 3 of 5: a decimal place BY VALUE as a RESULT, received by a declaration and by `:=`. Model: numbers' probes/place_result.lm2,
+# with decimal in place of c.timespec. The method made writes the decimal from its int input (c.decQuadFromInt32) and returns it by
+# value. A value is written and read only through the library, on the place cast to @c.decQuad.
+# exit: the number of the first check that does not hold, 0 where all hold.
+NumbersDecimalResult:
+    return: int
+    made:
+        seconds :int
+        return: decimal
+        make:
+            set :c.decContext sys.c\zero(c.decContext)
+            c.decContextDefault(@set c.DEC_INIT_DECQUAD)
+            t :decimal
+            c.decQuadFromInt32((cast: (@c.decQuad) @t) seconds)
+            return: t
+    check:
+        return: int
+        run:
+            text :[64]char
+            # 1: received by a declaration
+            a :decimal NumbersDecimalResult\made\make(7)
+            c.decQuadToString((cast: (@c.decQuad) @a) @text[0])
+            if: c.strcmp(@text[0] "7") != 0
+                return: 1
+            # 2: received by `:=`
+            b :decimal
+            b := NumbersDecimalResult\made\make(9)
+            c.decQuadToString((cast: (@c.decQuad) @b) @text[0])
+            if: c.strcmp(@text[0] "9") != 0
+                return: 2
+            return: 0

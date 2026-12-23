@@ -5,8 +5,8 @@
 CatchBeforeCall:
     import: @layout
     Checked:
-        calls :int 0
         value :int
+        calls :int 0
         return: int
         checkedValue:
             throws: RetryInput

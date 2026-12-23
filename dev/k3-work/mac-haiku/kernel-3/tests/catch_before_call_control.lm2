@@ -4,8 +4,8 @@
 CatchBeforeCallControl:
     import: @layout
     Checked:
-        calls :int 0
         value :int
+        calls :int 0
         return: int
         checkedValue:
             calls := calls + 1

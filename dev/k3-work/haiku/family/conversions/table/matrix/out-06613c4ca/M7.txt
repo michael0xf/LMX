@@ -1,0 +1,4 @@
+translation exit 11 in 7 s
+REFUSED-11: the conversion table has no route from the TYPE of the initial value to the declared TYPE y1 in M7\run 
+===RUNOUT
+===END

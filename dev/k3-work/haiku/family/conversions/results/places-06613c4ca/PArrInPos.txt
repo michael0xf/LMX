@@ -1,0 +1,10 @@
+translation exit 0 in 10 s
+build in 0 s; run exit 0 in 3 s
+--- program output (the differing cells):
+cell 33
+differs 33
+--- program errors:
+===RUNOUT
+cell 33
+differs 33
+===END

@@ -58,7 +58,7 @@ The default step is 1. Positive steps select indexes below stop; negative steps 
 
 An omitted negative-step stop differs from explicit -1: `a[::-1]` reverses all elements; `a[:-1:-1]` is empty. Empty sources, equal normalized bounds and a step directed away from stop produce an empty result. Bounds and counts use exact arithmetic; neither signed-to-unsigned wrapping nor intermediate overflow is allowed. Validate result size and allocation limits before construction.
 
-Obtain the source once, then each present start, stop and step once in written order. Read its actual length/storage after those bound effects. A backing pointer captured before a bound expression may not be reused after an intervening resize. Source identity, element requirements, read admission and lifetime follow the ordinary contracts.
+Obtain the source once, then each present start, stop and step once; the order between them is not defined, as in C. Read its actual length/storage after those bound effects. A backing pointer captured before a bound expression may not be reused after an intervening resize. Source identity, element requirements, read admission and lifetime follow the ordinary contracts.
 
 <a id="slice-values"></a>
 ## 4. Values, destinations and ranks

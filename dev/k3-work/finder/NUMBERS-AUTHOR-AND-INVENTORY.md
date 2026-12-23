@@ -68,7 +68,7 @@
 
 ### B2. Математические адаптеры
 
-- Сейчас: `docs/core_catalog/bindings/math.lm2` (41 238 строк). Это единственное место.
+- Сейчас: `docs/core_catalog/bindings/math.lm2` (41 238 строк). Это адаптер математики; адаптеры чисел — в разделе B2a ниже.
 - Нет в `lmx-dev/kernel-3/` и `src/`. В `lmx-dev/old/` найден только `bootstrap/tests/fixtures/c_math_door.lm2` (не адаптер).
 - Форма одного адаптера (`math.lm2:21–32`, дословно):
 
@@ -88,6 +88,22 @@ math:
 ```
 
 Коротко: `math` → `cephes` → `case` → группа по форме `double:` → группа DATA `a:` (поле `a :double`, `return: double`) → метод `erfc:`, чей `return:` вызывает C-функцию `c.lmx_cephes_erfc(a)`. Имена входов — именованные поля DATA; вызов передаёт их позиционно (`c.lmx_cephes_igami(a y0)`, строка 46–48).
+### B2a. Числовые адаптеры: `number.lm2` и расширения (дополнение по просьбе fable_pc)
+
+Адаптеры чисел кроме `math.lm2`: `docs/core_catalog/bindings/number.lm2` и пять файлов в `bindings/extensions/`, пример в `examples/`. Все пути в `docs/core_catalog/`.
+
+| Файл | Размер, строки | Что держит |
+|---|---|---|
+| `bindings/number.lm2` | 1 658 813 Б | Главный адаптер чисел. Группа `number:` с пятью семействами (строки верхнего уровня): `bigint:` (стр. 12; подгруппы `imath:`, `libtommath:`), `decimal:` (стр. 3612; `decnumber:`, `mpdecimal:`), `fixed:` (стр. 12327; `libfixmath:`), `float:` (стр. 12910; `fp16:`, `softfloat:`), `real:` (стр. 15789 до конца файла; `libbf:`, `libtomfloat:`). Включает девять заголовков `lmx_native/…` (строки 1–9): base_decnumber, base_libtommath, base_mpdecimal, numeric_extra_fp16, _imath, _libbf, _libfixmath, _libtomfloat, _softfloat. |
+| `bindings/extensions/base_decnumber.lm2` | 11 строк, 329 Б | Дополнения к `decnumber`: `include: "../number.lm2"`; вызов `DEC_INIT_DECIMAL64` как значение `decimal64Context`. |
+| `bindings/extensions/base_mpdecimal.lm2` | 32 строки, 925 Б | Дополнения к `mpdecimal`: режим округления `RoundHalfEvenCall` (`c.MPD_ROUND_HALF_EVEN`) и флаг `MPD_Rounded`. |
+| `bindings/extensions/base_libtommath.lm2` | 11 строк, 248 Б | Дополнения к LibTomMath: код `MP_OKAY` как вызов `okay`. |
+| `bindings/extensions/numeric_extra_libbf.lm2` | 19 строк, 646 Б | Дополнения к LibBF (`real`): режим округления `BF_RNDN` (`roundToNearest`, тип `number\real\libbf\bf_flags_t`) и вызов realloc; включает `examples/more_science_real_allocator.h`. |
+| `bindings/extensions/numeric_extra_imath.lm2` | 11 строк, 245 Б | Дополнения к IMath: код `MP_OK` как вызов `okay`. |
+| `examples/more_science_decimal_invoice.lm3` | 18 строк, 736 Б | Пример: сумма `0.10 + 0.20` в `decimal` через decNumber (`decDoubleFromString`, `decDoubleAdd`, `decDoubleToString`), проверка `"0.30"` через `Standard\assert`. Подключает `bindings/standard.lm2` и `bindings/extensions/base_decnumber.lm2`. |
+
+Заметка: `number.lm2` — адаптер; тесты его не читали. Адаптеры `signature_adapters/base_libtommath.lm2`, `base_mpdecimal.lm2`, `numeric_extra_libbf.lm2` тоже есть, но не просматривал. История: последний коммит файла `number.lm2` — `9ed9cbd2d`.
+
 ### B3. Ядро: файлы с числами (`lmx-dev/kernel-3/kernel/`)
 
 | Файл | Строк | Что держит (по первой строке комментария) | Упоминаний (термины B3) |

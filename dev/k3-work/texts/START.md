@@ -10,3 +10,8 @@
    writing of LMX by service Threads (`2026-12-18-names-only-in-tool-threads-native-default.md`), a table is ordinary LMX.
 3. The author's texts are never edited. Ours are edited only after `opus` has read the list: first the list, by portions of one file.
 4. A question for the author is written only where two sentences of HIS contradict each other: quote both, a minimal example.
+
+## Проверка доли на Mac (Opus, 23 декабря 2026)
+
+Для доли: равные поколения, случаи её предмета и ещё 30–50 соседних. Полную таблицу каждая доля проходит у Opus до публикации. На Mac полная таблица идёт раз в день, над опубликованным main, ради платформы;
+её ведёт mac. Две полные таблицы сразу занимают 7 мест из 8, и короткие сборки стоят.

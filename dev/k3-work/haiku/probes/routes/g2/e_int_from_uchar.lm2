@@ -1,0 +1,9 @@
+# route e: into int, from uchar. Both are integral, so the built-in conversion admits it (admission.lm2:617-619); no row names this pair.
+Case:
+    import: @layout
+    return: int
+    run:
+        s :uchar 200U
+        d :int 0
+        d := s
+        return: d

@@ -1,0 +1,9 @@
+# route f: into double, from uint64_t. double is not integral, so the table decides (admission.lm2:620); the row uint64_t -> double (conversion_table.lm2:197) admits it.
+Case:
+    import: @layout
+    return: int
+    run:
+        s :uint64_t 6U
+        d :double 0.0
+        d := s
+        return: (cast: (int) d)

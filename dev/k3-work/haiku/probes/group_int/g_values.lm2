@@ -1,0 +1,6 @@
+Pack:
+    int: a := 7, b := 8
+Case:
+    return: int
+    run:
+        return: Pack\int\a * 10 + Pack\int\b

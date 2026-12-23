@@ -1,0 +1,9 @@
+# probe n_int_open (haiku, 23 December 2026), route n: an open floating number 1.5 into an integer place.
+# The walk admits it (walk.lm2:1756-1759), but no record holds 1.5 in an integer place (types.lm2:1192-1197), and
+# html/LMX_semantics.en.md:209 says converting 1.5 to i32 needs an explicit numeric-profile rule. No exit value is predicted:
+# refusal is the documented outcome; if the tree reaches C, the exit would be 1.
+Case:
+    return: int
+    run:
+        x :int 1.5
+        return: x

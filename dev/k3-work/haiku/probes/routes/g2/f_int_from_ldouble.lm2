@@ -1,0 +1,9 @@
+# route f, refusal probe: into int, from ldouble. The table has no ldouble row (conversion_table.lm2:127-216), so allowed() returns 0 and admission.lm2:620 refuses. Expected: no run.
+Case:
+    import: @layout
+    return: int
+    run:
+        x :ldouble 7.0
+        n :int 0
+        n := x
+        return: n

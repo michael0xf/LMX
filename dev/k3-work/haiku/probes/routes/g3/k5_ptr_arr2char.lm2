@@ -1,0 +1,11 @@
+# k5_ptr_arr2char: into @int, from an Array of char. Expected REFUSED: admission.lm2:623-627 gives same(int, char) = 0, and the target is not a Structure, so walk.lm2:1783-1788 does not admit it. No exit code.
+Case:
+    import: @layout
+    return: int
+    run:
+        ys :[2]char [1 2]
+        p :@int 0
+        p := ys
+        if: p = 0
+            return: 1
+        return: 7

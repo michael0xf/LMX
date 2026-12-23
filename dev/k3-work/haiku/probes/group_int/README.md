@@ -1,0 +1,2 @@
+# group of int values (haiku, 23 December 2026, Opus's check)
+The author (LMX_blog 2026-12-23): the second form of `int: a := 7, b := 8` lies in memory as a fixed-length int array whose elements are named in address->name for the translator and interpreter; S\int\a and S\int\b read it. Expected exits: g_values 78, g_values_control 78, g_second_group 9, g_second_group_control 9, g_length 2, g_write 73 (b written 3).

@@ -1,0 +1,9 @@
+# route m: into [3]uint8_t, from [3]uchar. Both are Arrays whose scalar elements are uint8_t and uchar (walk.lm2:1779-1781, dense() at arrays.lm2:72-82). The copy as in array_assign.lm2:17 moves 3 to dst[2].
+Case:
+    import: @layout
+    return: int
+    run:
+        src :[3]uchar [1 2 3]
+        dst :[3]uint8_t [0 0 0]
+        dst := src
+        return: (cast: (int) dst[2])

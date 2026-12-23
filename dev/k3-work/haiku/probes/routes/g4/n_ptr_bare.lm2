@@ -1,0 +1,10 @@
+# probe n_ptr_bare (haiku, 23 December 2026), route n: a bare integer 5 into a pointer place is its address.
+# Expected exit 7 (the place holds address 5). Basis: walk.lm2:1758 (a written number into a pointer place is admitted),
+# admission.lm2:37-38 (an integer literal into a pointer is its address), walk.lm2:2620-2623 (beside a pointer the number takes the pointer's TYPE).
+Case:
+    return: int
+    run:
+        place :@int 5
+        if: place != 5
+            return: 1
+        return: 7

@@ -1,0 +1,12 @@
+# h7_uchar_ptr: into uchar, from @int. Expected REFUSED by the route check: addressed(uchar) = 0, since the table has no row bare -> uchar (tests/conversion_table.lm2:81) and uchar is neither int nor size_t (admission.lm2:646-652). No exit code.
+Case:
+    import: @layout
+    return: int
+    run:
+        v :int 7
+        p :@int @v
+        c :uchar 0
+        c := p
+        if: c = 0
+            return: 1
+        return: 7

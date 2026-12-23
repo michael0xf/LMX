@@ -1,0 +1,12 @@
+# j3_ptr_ptr: into @int, from @int (the same target). Admitted: the two are one TYPE (admission.lm2:609), and admission.lm2:630 gives 1 by same(aimed, given_aim). Expected exit code 7.
+Case:
+    import: @layout
+    return: int
+    run:
+        v :int 7
+        q :@int @v
+        p :@int 0
+        p := q
+        if: p = 0
+            return: 1
+        return: 7

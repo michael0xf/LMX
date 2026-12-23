@@ -1,0 +1,12 @@
+# probe o_cdoor_int (haiku, 23 December 2026), route o: a place declared by a C TYPE has no TYPE of its own (TYPE 0), so it admits
+# a written number (walk.lm2:1741-1742). Expected exit 5. Basis: walk.lm2:6568-6571 (a variable declared by a TYPE of C),
+# platform.lm2:462 (the form `c.timespec: reading := ...`).
+include: "<stddef.h>"
+include: "<limits.h>"
+
+Case:
+    return: int
+    run:
+        c.size_t: width := c.CHAR_BIT
+        width := 5
+        return: width

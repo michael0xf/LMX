@@ -1,0 +1,12 @@
+# h8_long_ptr: into long, from @int. Host-dependent. llp64 (Windows): long is 32 bits, so same(long, int) = 1 (admission.lm2:661-663), counted at admission.lm2:649, and the program is admitted (exit 7). lp64 (Linux/WSL): long is 64-bit signed, addressed(long) = 0 (tests/conversion_table.lm2:81), REFUSED.
+Case:
+    import: @layout
+    return: int
+    run:
+        v :int 7
+        p :@int @v
+        x :long 0
+        x := p
+        if: x = 0
+            return: 1
+        return: 7

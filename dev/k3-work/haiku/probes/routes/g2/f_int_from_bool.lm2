@@ -1,0 +1,9 @@
+# route f: into int, from bool. bool is not integral (types.lm2:984-988), so the table decides at admission.lm2:620; the row bool -> int (conversion_table.lm2:204) admits it. The bool literal 1 fills its place directly (LMX_semantics.en.md:682).
+Case:
+    import: @layout
+    return: int
+    run:
+        b :bool 1
+        n :int 0
+        n := b
+        return: n

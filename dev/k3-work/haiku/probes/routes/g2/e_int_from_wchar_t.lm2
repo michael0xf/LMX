@@ -1,0 +1,9 @@
+# route e: into int, from wchar_t. wchar_t is integral (types.lm2:428-431), so the built-in conversion admits it (admission.lm2:617-619); no row names wchar_t. L'A' is a wchar_t constant (LMX_semantics.en.md:662).
+Case:
+    import: @layout
+    return: int
+    run:
+        s :wchar_t L'A'
+        d :int 0
+        d := s
+        return: d

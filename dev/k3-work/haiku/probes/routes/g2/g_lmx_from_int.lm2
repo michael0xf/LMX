@@ -1,0 +1,11 @@
+# route g: into lmx, from int. into is not numeric, so the table is not asked (admission.lm2:617-620), and no rule at 621-634 names the pair, so the default at admission.lm2:635 returns 1. The stored value is the integer 0 and is never dereferenced; the program returns 7.
+Model:
+    a :int 7
+Case:
+    import: @layout
+    return: int
+    run:
+        ptr :lmx @Model
+        k :int 0
+        ptr := k
+        return: 7

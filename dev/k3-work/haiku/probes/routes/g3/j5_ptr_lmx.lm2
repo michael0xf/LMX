@@ -1,0 +1,13 @@
+# j5_ptr_lmx: into @int, from @KernelLmx (the lmx target). The @KernelLmx value holds the address of a Model, which walk.lm2:1773-1775 admits. Then admission.lm2:632 gives 1 since given_aim = structure(arena). Expected exit code 7.
+Case:
+    import: @layout
+    Model:
+        n :int 7
+    return: int
+    run:
+        h :@KernelLmx @Model
+        p :@int 0
+        p := h
+        if: p = 0
+            return: 1
+        return: 7

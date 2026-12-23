@@ -1,0 +1,9 @@
+# route f: into int8_t, from bool. bool is not integral, so the table decides (admission.lm2:620); the row bool -> int8_t (conversion_table.lm2:205) admits it.
+Case:
+    import: @layout
+    return: int
+    run:
+        b :bool 1
+        n :int8_t 0
+        n := b
+        return: (cast: (int) n)

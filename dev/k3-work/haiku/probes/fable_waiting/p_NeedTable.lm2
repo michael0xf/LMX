@@ -1,0 +1,11 @@
+NeedTable:
+    n :int 7
+Case:
+    Holder:
+        link :@NeedTable 0
+    ---
+    return: int
+    run:
+        Holder\link := @NeedTable
+        p :@NeedTable Holder\link
+        return: p\n

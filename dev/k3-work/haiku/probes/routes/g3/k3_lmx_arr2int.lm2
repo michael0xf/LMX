@@ -1,0 +1,11 @@
+# k3_lmx_arr2int: into @KernelLmx (the lmx target, named by import: @layout), from an Array of int. Admitted: walk.lm2:1783-1788, the headed TYPE is structure(arena). Expected exit code 7.
+Case:
+    import: @layout
+    return: int
+    run:
+        xs :[2]int [1 2]
+        p :@KernelLmx 0
+        p := xs
+        if: p = 0
+            return: 1
+        return: 7

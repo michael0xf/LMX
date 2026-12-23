@@ -1,0 +1,7 @@
+Pack:
+    a :int 7
+    c :int 9
+Case:
+    return: int
+    run:
+        return: Pack\c

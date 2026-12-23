@@ -1,0 +1,7 @@
+Pack:
+    int: a := 7, b := 8
+    int: c := 9
+Case:
+    return: int
+    run:
+        return: Pack\int(1)\c

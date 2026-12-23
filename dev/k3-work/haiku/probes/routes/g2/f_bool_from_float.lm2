@@ -1,0 +1,9 @@
+# route f, refusal probe: into bool, from float. The table names no row between bool and float (the bool rows are conversion_table.lm2:136 and 204-207, none with a float or double), so allowed() returns 0 and admission.lm2:620 refuses. Expected: no run.
+Case:
+    import: @layout
+    return: int
+    run:
+        x :float 1.0
+        b :bool 0
+        b := x
+        return: (cast: (int) b)

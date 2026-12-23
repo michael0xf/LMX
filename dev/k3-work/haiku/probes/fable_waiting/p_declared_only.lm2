@@ -1,0 +1,6 @@
+KernelLmx:
+    n :int 7
+Case:
+    return: int
+    run:
+        return: 7

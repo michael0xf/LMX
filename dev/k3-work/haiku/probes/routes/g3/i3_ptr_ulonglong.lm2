@@ -1,0 +1,11 @@
+# i3_ptr_ulonglong: into @int, from ulonglong (a number the same as size_t). Admitted: walk.lm2:1793-1795, same(ulonglong, size_t) = 1 (both 64-bit unsigned, admission.lm2:661-663) and admits(size_t, bare) = 1. Expected exit code 7 where size_t is 64 bits.
+Case:
+    import: @layout
+    return: int
+    run:
+        n :ulonglong 4096
+        p :@int 0
+        p := n
+        if: p = 0
+            return: 1
+        return: 7

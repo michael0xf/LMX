@@ -1,0 +1,14 @@
+# l4_model_retyped: into @Model, from @Retyped (the same name n, but n :longlong where Model has n :int). Expected REFUSED: walk.lm2:626-628, both slots are records whose TYPEs differ (int against longlong, compared by address), so differs = 1. Assumes a declared field is a record cell (printer.lm2:15). No exit code.
+Case:
+    import: @layout
+    Model:
+        n :int 7
+    Retyped:
+        n :longlong 7
+    return: int
+    run:
+        p :@Model 0
+        p := @Retyped
+        if: p = 0
+            return: 1
+        return: 7

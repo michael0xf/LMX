@@ -1,0 +1,14 @@
+include: "<stddef.h>"
+
+# route a, void: the bare pointer @ (a pointer to no TYPE) into the same bare pointer; the same record, admission.lm2:609-610
+Case:
+    import: @layout
+    return: int
+    run:
+        v :int 7
+        p :@ @v
+        q :@ p
+        out :int 3
+        out := (cast: (@int) q)@
+        return: out
+end: Case

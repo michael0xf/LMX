@@ -1,0 +1,12 @@
+# probe o_ptr_door (haiku, 23 December 2026), route o: a C door symbol of TYPE 0 (c.NULL) into a pointer place admits.
+# Expected exit 7 (the place holds the null address). Basis: walk.lm2:6558-6563, walk.lm2:1752-1754, admission.lm2:609-610;
+# c.NULL as an actual: lmx-dev/kernel-3/tests/float_midpoint.lm2:16.
+include: "<stddef.h>"
+
+Case:
+    return: int
+    run:
+        place :@int c.NULL
+        if: place != 0
+            return: 1
+        return: 7

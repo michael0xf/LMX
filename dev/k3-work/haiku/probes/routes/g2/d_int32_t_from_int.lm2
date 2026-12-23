@@ -1,0 +1,9 @@
+# route d: into int32_t, from int. Both are signed and 4 bytes, so they are one description (admission.lm2:609-610, same() at 664-684).
+Case:
+    import: @layout
+    return: int
+    run:
+        src :int 7
+        dst :int32_t 0
+        dst := src
+        return: (cast: (int) dst)

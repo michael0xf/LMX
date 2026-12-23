@@ -1,0 +1,9 @@
+# route d: into uint8_t, from uchar. Both are unsigned and 1 byte, and neither is plain char, so they are one description (admission.lm2:609-610, same() at 664-684).
+Case:
+    import: @layout
+    return: int
+    run:
+        src :uchar 7U
+        dst :uint8_t 0U
+        dst := src
+        return: (cast: (int) dst)

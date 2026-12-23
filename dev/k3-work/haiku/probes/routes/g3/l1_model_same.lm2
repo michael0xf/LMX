@@ -1,0 +1,14 @@
+# l1_model_same: into @Model, from @Same (equal fields: same names, count and record TYPEs). Admitted: walk.lm2:1764-1770, differs = 0, so the walk returns 1. Expected exit code 7. Conflict to check: refused_same_fields_initial.lm2 says the admission is not written yet (15).
+Case:
+    import: @layout
+    Model:
+        n :int 7
+    Same:
+        n :int 7
+    return: int
+    run:
+        p :@Model 0
+        p := @Same
+        if: p\n != 7
+            return: 1
+        return: 7

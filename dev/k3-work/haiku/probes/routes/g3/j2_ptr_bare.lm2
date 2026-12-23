@@ -1,0 +1,12 @@
+# j2_ptr_bare: into @int, from the bare pointer @ (target absent in the value). Admitted: admission.lm2:628-630, given_aim = 0 gives 1. Expected exit code 7.
+Case:
+    import: @layout
+    return: int
+    run:
+        v :int 7
+        q :@ @v
+        p :@int 0
+        p := q
+        if: p = 0
+            return: 1
+        return: 7

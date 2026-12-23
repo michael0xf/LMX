@@ -1,0 +1,7 @@
+# probe n_int_bare (haiku, 23 December 2026), route n: a written number with no TYPE of its own (bare flag) into a numeric place.
+# Expected exit 7. Basis: walk.lm2:1756-1759 (a written number into a numeric place is admitted), walk.lm2:2611-2618 (a bare integer takes the TYPE of its place).
+Case:
+    return: int
+    run:
+        x :int 7
+        return: x

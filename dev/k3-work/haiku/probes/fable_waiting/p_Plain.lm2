@@ -1,0 +1,11 @@
+Plain:
+    n :int 7
+Case:
+    Holder:
+        link :@Plain 0
+    ---
+    return: int
+    run:
+        Holder\link := @Plain
+        p :@Plain Holder\link
+        return: p\n

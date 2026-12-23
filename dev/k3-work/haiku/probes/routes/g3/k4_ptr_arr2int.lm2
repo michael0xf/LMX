@@ -1,0 +1,11 @@
+# k4_ptr_arr2int: into @int, from an Array of int (the same element TYPE). Admitted: walk.lm2:1783 finds int, which is not a Structure, so admission.lm2:623-627 gives same(int, element int) = 1. Expected exit code 7.
+Case:
+    import: @layout
+    return: int
+    run:
+        xs :[2]int [1 2]
+        p :@int 0
+        p := xs
+        if: p = 0
+            return: 1
+        return: 7

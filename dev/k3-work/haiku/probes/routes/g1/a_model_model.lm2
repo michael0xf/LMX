@@ -1,0 +1,17 @@
+include: "<stddef.h>"
+
+# route a, lmx: a Model value into a field of the same Model; the same record, admission.lm2:609-610
+Model:
+    a :int 7
+Holder:
+    f :Model
+Case:
+    import: @layout
+    return: int
+    run:
+        m :Model
+        h :Holder
+        h\f\a := 3
+        h\f := m
+        return: h\f\a
+end: Case

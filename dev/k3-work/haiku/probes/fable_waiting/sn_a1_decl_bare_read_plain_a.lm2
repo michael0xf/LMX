@@ -1,0 +1,6 @@
+Plain:
+    int: a
+Case:
+    return: int
+    run:
+        return: Plain\a

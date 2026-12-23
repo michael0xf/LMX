@@ -1,0 +1,8 @@
+# probe n_uint8_bare (haiku, 23 December 2026), route n: a bare integer 300 into a narrow integer place.
+# Expected exit 44 (the low bits of 300). Basis: html/LMX_semantics.en.md:209 (the built-in integer conversion keeps the low bits),
+# lmx-dev/kernel-3/tests/conversion_table.lm2:89-95 (`z :uint8_t 300` keeps 44), walk.lm2:1756-1759.
+Case:
+    return: int
+    run:
+        x :uint8_t 300
+        return: x

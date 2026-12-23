@@ -1,0 +1,12 @@
+# h2_size_t_ptr: into size_t, from @int. Admitted: addressed (admission.lm2:641-652) finds the row @ -> size_t (tests/conversion_table.lm2:79). Expected exit code 7.
+Case:
+    import: @layout
+    return: int
+    run:
+        v :int 7
+        p :@int @v
+        x :size_t 0U
+        x := p
+        if: x = 0U
+            return: 1
+        return: 7

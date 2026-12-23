@@ -1,0 +1,13 @@
+include: "<stddef.h>"
+
+# route b4: the result of a group with no return: (TYPE void) into a long; the table forbids the pair (conversion_table.lm2:212)
+Proc:
+    nothing:
+        v :int 0
+Case:
+    import: @layout
+    return: int
+    run:
+        x :long Proc\nothing()
+        return: 7
+end: Case

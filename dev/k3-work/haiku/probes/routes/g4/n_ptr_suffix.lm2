@@ -1,0 +1,9 @@
+# probe n_ptr_suffix (haiku, 23 December 2026), route n: a written integer with the integer flag (5U) into a pointer place.
+# Expected exit 7 (the place holds address 5). Basis: walk.lm2:1756-1758 (integer flag, pointer place), admission.lm2:37-38 (address), walk.lm2:2620-2623 (comparison with the pointer).
+Case:
+    return: int
+    run:
+        place :@int 5U
+        if: place != 5
+            return: 1
+        return: 7

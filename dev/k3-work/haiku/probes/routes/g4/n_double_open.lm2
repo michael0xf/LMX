@@ -1,0 +1,9 @@
+# probe n_double_open (haiku, 23 December 2026), route n: an open floating number (no suffix) into a floating place.
+# Expected exit 7 (the place holds 1.5). Basis: walk.lm2:6528 (open floating number), walk.lm2:1756-1759, layout.lm2:645-646 (open flag).
+Case:
+    return: int
+    run:
+        x :double 1.5
+        if: x != 1.5
+            return: 1
+        return: 7

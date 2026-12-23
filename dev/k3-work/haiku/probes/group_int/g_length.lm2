@@ -1,0 +1,6 @@
+Pack:
+    int: a := 7, b := 8
+Case:
+    return: int
+    run:
+        return: length(Pack\int)

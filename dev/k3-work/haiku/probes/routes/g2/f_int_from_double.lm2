@@ -1,0 +1,9 @@
+# route f: into int, from double. double is not integral, so the table decides (admission.lm2:620); the row double -> int (conversion_table.lm2:200, "trunc") admits it. 7.9 truncates to 7.
+Case:
+    import: @layout
+    return: int
+    run:
+        d :double 7.9
+        n :int 0
+        n := d
+        return: n

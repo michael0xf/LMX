@@ -1,0 +1,12 @@
+# j4_lmx_ptr: into @KernelLmx (the lmx target: the Structure header, named by import: @layout), from @int. Admitted: admission.lm2:628-632, aimed = structure(arena) gives 1. Expected exit code 7.
+Case:
+    import: @layout
+    return: int
+    run:
+        v :int 7
+        q :@int @v
+        h :@KernelLmx 0
+        h := q
+        if: h = 0
+            return: 1
+        return: 7

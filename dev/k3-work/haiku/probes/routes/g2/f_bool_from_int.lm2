@@ -1,0 +1,9 @@
+# route f: into bool, from int. bool is not integral, so the table decides (admission.lm2:620); the row int -> bool (conversion_table.lm2:206, "flag") admits it. The source is 1, so the flag result is 1 in any reading.
+Case:
+    import: @layout
+    return: int
+    run:
+        t :int 1
+        b :bool 0
+        b := t
+        return: (cast: (int) b)

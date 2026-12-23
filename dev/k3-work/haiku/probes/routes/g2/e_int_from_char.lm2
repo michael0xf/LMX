@@ -1,0 +1,9 @@
+# route e: into int, from char. char is integral on this host (types.lm2:424-427), so the built-in conversion admits it (admission.lm2:617-619); the row char -> int (conversion_table.lm2:152) is not consulted.
+Case:
+    import: @layout
+    return: int
+    run:
+        s :char 'A'
+        d :int 0
+        d := s
+        return: d

@@ -1,0 +1,14 @@
+include: "<stddef.h>"
+
+# route b2: a size_t into a pointer; the row of size_t into an address (conversion_table.lm2:209), checked at walk.lm2:1790-1793
+Case:
+    import: @layout
+    return: int
+    run:
+        n :size_t 4096U
+        p :@int 0
+        p := n
+        if: p = 0
+            return: 3
+        return: 7
+end: Case

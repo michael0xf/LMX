@@ -1,0 +1,13 @@
+# probe p2_lmx_lmx (haiku, 23 December 2026), route p2: two links of TYPE lmx compared by = and != (walk.lm2:2422-2423; the link
+# predicate is walk.lm2:2364-2367). The form is that of lmx-dev/kernel-3/tests/lmx_places.lm2:55-59. Expected exit 7 (both hold S).
+S:
+    a :int 1
+
+Case:
+    return: int
+    run:
+        left :lmx @S
+        right :lmx @S
+        if: left != right
+            return: 2
+        return: 7

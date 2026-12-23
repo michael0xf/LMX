@@ -1,0 +1,8 @@
+# probe n_ptr_open (haiku, 23 December 2026), route n: an open floating number 1.5 into a pointer place.
+# The walk admits it (walk.lm2:1756-1759), but the address record refuses a floating number (admission.lm2:39-42), so the declaration
+# stays a tree. No exit value is predicted: the C of `int *place = 1.5` should fail under -Werror; if it builds, the exit is 7.
+Case:
+    return: int
+    run:
+        place :@int 1.5
+        return: 7

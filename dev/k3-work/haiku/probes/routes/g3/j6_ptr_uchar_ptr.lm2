@@ -1,0 +1,12 @@
+# j6_ptr_uchar_ptr: into @int, from @uchar. Expected REFUSED: admission.lm2:628-634 gives 0, since the targets are int and uchar, neither is absent or the lmx target, and they are not one TYPE. No exit code.
+Case:
+    import: @layout
+    return: int
+    run:
+        v :uchar 7
+        q :@uchar @v
+        p :@int 0
+        p := q
+        if: p = 0
+            return: 1
+        return: 7

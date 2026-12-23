@@ -1,0 +1,9 @@
+# route e: into wchar_t, from char. Both are integral (types.lm2:424-431), so the built-in conversion admits it (admission.lm2:617-619); no row names wchar_t.
+Case:
+    import: @layout
+    return: int
+    run:
+        s :char 'C'
+        d :wchar_t 0
+        d := s
+        return: (cast: (int) d)

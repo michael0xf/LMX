@@ -1,0 +1,9 @@
+# route e: into long, from int. Both are integral, so the built-in conversion admits it (admission.lm2:617-619) before the row int -> long (conversion_table.lm2:148) is looked at.
+Case:
+    import: @layout
+    return: int
+    run:
+        s :int 7
+        d :long 0
+        d := s
+        return: (cast: (int) d)

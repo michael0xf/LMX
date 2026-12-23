@@ -1,0 +1,12 @@
+# h6_uint64_t_ptr: into uint64_t, from @int. Admitted: sized (admission.lm2:651-652): same(uint64_t, size_t) = 1, both 64-bit unsigned (admission.lm2:661-663), and the row bare -> size_t. Expected exit code 7 on a host where size_t is 64 bits.
+Case:
+    import: @layout
+    return: int
+    run:
+        v :int 7
+        p :@int @v
+        x :uint64_t 0
+        x := p
+        if: x = 0
+            return: 1
+        return: 7

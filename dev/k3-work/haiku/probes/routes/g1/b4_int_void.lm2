@@ -1,0 +1,13 @@
+include: "<stddef.h>"
+
+# route b4: an int returned from a method of a group with no return: (its result TYPE is void); the table forbids int into void (conversion_table.lm2:215)
+Proc:
+    nothing:
+        return: 5
+Case:
+    import: @layout
+    return: int
+    run:
+        Proc\nothing()
+        return: 7
+end: Case

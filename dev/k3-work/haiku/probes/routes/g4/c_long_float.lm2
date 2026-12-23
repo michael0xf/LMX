@@ -1,0 +1,13 @@
+# probe c_long_float (haiku, 23 December 2026), route c: the arithmetic rule of the haiku copy only (no row, both sides numeric, non-zero ranks).
+# On 06613c4ca this is REFUSED at translation: float -> long has no row (lmx-dev/kernel-3/kernel/conversion_table.lm2:121-123, 193-207),
+# and the assignment is routed to the table (walk.lm2:1796, admission.lm2:617-620). The haiku copy admits it
+# (dev/k3-work/haiku/kernel-3/kernel/conversion_table.lm2:121-126); expected exit there 7 (2.5 truncates to 2).
+Case:
+    return: int
+    run:
+        ratio :float 2.5
+        level :long 0
+        level := ratio
+        if: level != 2
+            return: 1
+        return: 7

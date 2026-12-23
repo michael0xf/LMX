@@ -1,0 +1,14 @@
+# route g: into lmx, from void (a method with no result). Neither side is numeric, so the table is not asked (admission.lm2:617-620), and no rule at 621-634 names the pair: the default at admission.lm2:635 returns 1. No value is defined; the program returns 7 and does not dereference ptr.
+Model:
+    a :int 7
+Quiet:
+    done :int 0
+    note:
+        Quiet\done := 1
+Case:
+    import: @layout
+    return: int
+    run:
+        ptr :lmx @Model
+        ptr := Quiet\note()
+        return: 7

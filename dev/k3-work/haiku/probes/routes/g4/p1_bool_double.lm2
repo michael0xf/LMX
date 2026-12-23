@@ -1,0 +1,13 @@
+# probe p1_bool_double (haiku, 23 December 2026), route p1: a bool and a double in a comparison, admitted with no table
+# (walk.lm2:2419-2421). The table has no bool -> double row (lmx-dev/kernel-3/kernel/conversion_table.lm2:193-207).
+# Expected exit 7 (1 > 0.5).
+include: "<stdbool.h>"
+
+Case:
+    return: int
+    run:
+        flag :bool 1
+        ratio :double 0.5
+        if: flag > ratio
+            return: 7
+        return: 1

@@ -1,0 +1,11 @@
+# i1_bare_size_t: into the bare pointer @, from size_t. Admitted: walk.lm2:1790-1792 checks admits(size_t, bare) = 1 (tests/conversion_table.lm2:79). Expected exit code 7.
+Case:
+    import: @layout
+    return: int
+    run:
+        n :size_t 4096U
+        p :@ 0
+        p := n
+        if: p = 0
+            return: 1
+        return: 7

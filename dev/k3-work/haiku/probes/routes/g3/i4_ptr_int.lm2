@@ -1,0 +1,11 @@
+# i4_ptr_int: into @int, from int. Expected REFUSED: walk.lm2:1792 gives admits(int, bare) = 0 (tests/conversion_table.lm2:81: an int into an address has no row), and walk.lm2:1795 gives same(int, size_t) = 0. No exit code.
+Case:
+    import: @layout
+    return: int
+    run:
+        n :int 4096
+        p :@int 0
+        p := n
+        if: p = 0
+            return: 1
+        return: 7

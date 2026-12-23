@@ -1,0 +1,9 @@
+# route f: into uint32_t, from double. double is not integral, so the table decides (admission.lm2:620); the row double -> uint32_t (conversion_table.lm2:203, "trunc") admits it. 6.5 truncates to 6.
+Case:
+    import: @layout
+    return: int
+    run:
+        d :double 6.5
+        u :uint32_t 0U
+        u := d
+        return: (cast: (int) u)

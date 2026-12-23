@@ -1,0 +1,12 @@
+# route g: into int, from void (a method with no result, LMX_semantics.en.md:4014 and :1578). from is not numeric, so the table is not asked (admission.lm2:617-620) and the default at admission.lm2:635 returns 1. The table forbids void -> int (conversion_table.lm2:211) and admission does not read that row here. No value is defined: the program does not read n.
+Quiet:
+    done :int 0
+    note:
+        Quiet\done := 1
+Case:
+    import: @layout
+    return: int
+    run:
+        n :int 0
+        n := Quiet\note()
+        return: 7

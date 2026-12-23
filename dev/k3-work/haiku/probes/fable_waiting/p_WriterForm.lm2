@@ -1,0 +1,11 @@
+WriterForm:
+    n :int 7
+Case:
+    Holder:
+        link :@WriterForm 0
+    ---
+    return: int
+    run:
+        Holder\link := @WriterForm
+        p :@WriterForm Holder\link
+        return: p\n

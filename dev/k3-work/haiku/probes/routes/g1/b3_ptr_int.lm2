@@ -1,0 +1,14 @@
+include: "<stddef.h>"
+
+# route b3: a pointer into an int; the row of an address into int (conversion_table.lm2:210), admitted at admission.lm2:621-622
+Case:
+    import: @layout
+    return: int
+    run:
+        p :@int 0
+        i :int 5
+        i := p
+        if: i = 0
+            return: 7
+        return: 3
+end: Case

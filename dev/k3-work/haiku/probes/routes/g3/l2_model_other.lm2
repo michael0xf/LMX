@@ -1,0 +1,15 @@
+# l2_model_other: into @Model, from @Other (one field more: extra). Expected REFUSED: walk.lm2:618-619, the lengths differ, so differs = 1 and walk.lm2:1770 returns 0. Conflict to check: pointer_other.lm2 says written, with run result 0.
+Case:
+    import: @layout
+    Model:
+        n :int 7
+    Other:
+        extra :int 1
+        n :int 7
+    return: int
+    run:
+        p :@Model 0
+        p := @Other
+        if: p = 0
+            return: 1
+        return: 7

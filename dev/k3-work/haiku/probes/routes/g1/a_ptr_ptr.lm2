@@ -1,0 +1,14 @@
+include: "<stddef.h>"
+
+# route a, pointer: @int into the same @int; the same record, admission.lm2:609-610
+Case:
+    import: @layout
+    return: int
+    run:
+        v :int 7
+        p :@int @v
+        q :@int p
+        out :int 3
+        out := q@
+        return: out
+end: Case

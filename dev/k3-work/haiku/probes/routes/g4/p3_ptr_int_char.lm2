@@ -1,0 +1,11 @@
+# probe p3_ptr_int_char (haiku, 23 December 2026), route p3: pointers to int and to char compared. Neither target is absent or the same
+# by description, so admission.lm2:628-634 refuses both ways and the comparison is refused (walk.lm2:2507-2509).
+# Expected: REFUSED at translation; no exit value.
+Case:
+    return: int
+    run:
+        left :@int 0
+        right :@char 0
+        if: left = right
+            return: 7
+        return: 1

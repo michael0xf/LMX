@@ -1,0 +1,12 @@
+# h4_size_t_bare: into size_t, from the bare pointer @ (no target). Admitted: addressed(size_t) = 1 through the row bare -> size_t (admission.lm2:646; tests/conversion_table.lm2:79). Expected exit code 7.
+Case:
+    import: @layout
+    return: int
+    run:
+        v :int 7
+        q :@ @v
+        x :size_t 0U
+        x := q
+        if: x = 0U
+            return: 1
+        return: 7

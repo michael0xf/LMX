@@ -1,0 +1,13 @@
+# probe p1_uint8_double (haiku, 23 December 2026), route p1: a uint8_t and a double in a comparison, admitted with no table
+# (walk.lm2:2419-2421). The table has no uint8_t -> double row (lmx-dev/kernel-3/kernel/conversion_table.lm2:193-207).
+# Expected exit 7 (200 < 300.5).
+include: "<stdint.h>"
+
+Case:
+    return: int
+    run:
+        small :uint8_t 200
+        ratio :double 300.5
+        if: small < ratio
+            return: 7
+        return: 1

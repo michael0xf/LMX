@@ -1,0 +1,9 @@
+# route f: into float, from int. float is not integral, so the table decides (admission.lm2:620); the row int -> float (conversion_table.lm2:193) admits it.
+Case:
+    import: @layout
+    return: int
+    run:
+        s :int 7
+        x :float 0.0
+        x := s
+        return: (cast: (int) x)

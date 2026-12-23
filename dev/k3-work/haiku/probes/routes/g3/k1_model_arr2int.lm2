@@ -1,0 +1,13 @@
+# k1_model_arr2int: into @Model (a target that is a Structure), from an Array of int. Admitted: walk.lm2:1783-1788, the target of the pointer is a Structure (headed family structure gives 1). Expected exit code 7.
+Case:
+    import: @layout
+    Model:
+        n :int 7
+    return: int
+    run:
+        xs :[2]int [1 2]
+        p :@Model 0
+        p := xs
+        if: p = 0
+            return: 1
+        return: 7

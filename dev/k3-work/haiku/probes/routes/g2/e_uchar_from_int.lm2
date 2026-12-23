@@ -1,0 +1,9 @@
+# route e: into uchar, from int. Both are integral, so the built-in conversion admits it (admission.lm2:617-619); no row names this pair. 300 keeps its low 8 bits, 44 (LMX_semantics.en.md:546).
+Case:
+    import: @layout
+    return: int
+    run:
+        s :int 300
+        d :uchar 0U
+        d := s
+        return: (cast: (int) d)

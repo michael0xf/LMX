@@ -1,0 +1,1 @@
+# fable_pc probe (haiku, 23 December): the root Structure is named like a record of the layout registry (KernelLmx, LowerText, NeedTable, WriterForm); p_Plain is the control; p_declared_only declares KernelLmx and never uses it. Entry Case\run, expected value 7.

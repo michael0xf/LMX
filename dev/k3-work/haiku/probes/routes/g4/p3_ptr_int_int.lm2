@@ -1,0 +1,10 @@
+# probe p3_ptr_int_int (haiku, 23 December 2026), route p3: two pointers to one TYPE compared (walk.lm2:2424-2425, admitted by the
+# same description first at admission.lm2:609-610). Expected exit 7 (both are null pointers of @int).
+Case:
+    return: int
+    run:
+        left :@int 0
+        right :@int 0
+        if: left = right
+            return: 7
+        return: 1

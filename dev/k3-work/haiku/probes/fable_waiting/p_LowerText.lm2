@@ -1,0 +1,11 @@
+LowerText:
+    n :int 7
+Case:
+    Holder:
+        link :@LowerText 0
+    ---
+    return: int
+    run:
+        Holder\link := @LowerText
+        p :@LowerText Holder\link
+        return: p\n

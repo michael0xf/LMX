@@ -1,0 +1,14 @@
+# l3_model_renamed: into @Model, from @Renamed (the same count, but field m where Model has n). Expected REFUSED: walk.lm2:624-625, the name at the slot differs, so differs = 1. No exit code.
+Case:
+    import: @layout
+    Model:
+        n :int 7
+    Renamed:
+        m :int 7
+    return: int
+    run:
+        p :@Model 0
+        p := @Renamed
+        if: p = 0
+            return: 1
+        return: 7

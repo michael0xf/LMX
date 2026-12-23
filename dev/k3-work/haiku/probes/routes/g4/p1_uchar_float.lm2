@@ -1,0 +1,11 @@
+# probe p1_uchar_float (haiku, 23 December 2026), route p1: two numbers of two numeric TYPEs in a comparison are admitted with no table
+# (walk.lm2:2419-2421). The table has no uchar -> float row (lmx-dev/kernel-3/kernel/conversion_table.lm2:193-207).
+# Expected exit 7 (3 < 3.5).
+Case:
+    return: int
+    run:
+        small :uchar 3
+        ratio :float 3.5
+        if: small < ratio
+            return: 7
+        return: 1

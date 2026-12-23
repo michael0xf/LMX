@@ -1,0 +1,11 @@
+# route g: into int, from lmx (a typed pointer to a Structure, LMX_semantics.en.md:161, lmx_places.lm2:55). from is not numeric, so the table is not asked (admission.lm2:620). The result is 1 by admission.lm2:621-622 (the row bare pointer -> int, conversion_table.lm2:79) or by the default at 635. The copied value is an address and is not read; the program returns 7.
+Model:
+    a :int 7
+Case:
+    import: @layout
+    return: int
+    run:
+        ptr :lmx @Model
+        n :int 0
+        n := ptr
+        return: 7

@@ -1,0 +1,9 @@
+# route f: into long, from double. double is not integral, so the table decides (admission.lm2:620); the row double -> long (conversion_table.lm2:202, "trunc") admits it. 9.5 truncates to 9.
+Case:
+    import: @layout
+    return: int
+    run:
+        d :double 9.5
+        l :long 0
+        l := d
+        return: (cast: (int) l)

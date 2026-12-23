@@ -1,0 +1,12 @@
+# h5_int32_t_ptr: into int32_t, from @int. Admitted: addressed does not name int32_t in its row, but counted: same(int32_t, int) = 1 (admission.lm2:648-650; one TYPE by fields, admission.lm2:661-663) and the row bare -> int. Expected exit code 7.
+Case:
+    import: @layout
+    return: int
+    run:
+        v :int 7
+        p :@int @v
+        x :int32_t 0
+        x := p
+        if: x = 0
+            return: 1
+        return: 7

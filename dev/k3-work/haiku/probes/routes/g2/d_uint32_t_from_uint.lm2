@@ -1,0 +1,9 @@
+# route d: into uint32_t, from uint. Both are unsigned and 4 bytes, so they are one description (admission.lm2:609-610, same() at 664-684).
+Case:
+    import: @layout
+    return: int
+    run:
+        src :uint 7U
+        dst :uint32_t 0U
+        dst := src
+        return: (cast: (int) dst)

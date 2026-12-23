@@ -1,0 +1,9 @@
+# route f: into int, from float. float is not integral, so the table decides (admission.lm2:620); the row float -> int (conversion_table.lm2:201, "trunc") admits it. 7.5 truncates to 7.
+Case:
+    import: @layout
+    return: int
+    run:
+        x :float 7.5
+        n :int 0
+        n := x
+        return: n

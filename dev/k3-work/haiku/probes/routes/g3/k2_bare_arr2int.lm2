@@ -1,0 +1,11 @@
+# k2_bare_arr2int: into the bare pointer @ (target absent), from an Array of int. Admitted: walk.lm2:1783 finds no target (headed = 0), so walk.lm2:1796 asks admission.lm2:623-627, which gives 1 for place_aim = 0. Expected exit code 7.
+Case:
+    import: @layout
+    return: int
+    run:
+        xs :[2]int [1 2]
+        p :@ 0
+        p := xs
+        if: p = 0
+            return: 1
+        return: 7

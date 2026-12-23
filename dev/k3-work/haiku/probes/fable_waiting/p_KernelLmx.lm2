@@ -1,0 +1,11 @@
+KernelLmx:
+    n :int 7
+Case:
+    Holder:
+        link :@KernelLmx 0
+    ---
+    return: int
+    run:
+        Holder\link := @KernelLmx
+        p :@KernelLmx Holder\link
+        return: p\n

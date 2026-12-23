@@ -1,0 +1,10 @@
+# probe o_int_door (haiku, 23 December 2026), route o: a side whose TYPE is not known admits. A C door symbol has TYPE 0 here.
+# Expected exit 8 (CHAR_BIT). Basis: walk.lm2:6558-6563 (a door word has no TYPE), walk.lm2:1752-1754 (from = 0 admits),
+# admission.lm2:609-610 (a TYPE of 0 admits).
+include: "<limits.h>"
+
+Case:
+    return: int
+    run:
+        x :int c.CHAR_BIT
+        return: x

@@ -1,0 +1,14 @@
+# probe c_double_bool (haiku, 23 December 2026), route c: haiku copy only. REFUSED on 06613c4ca: bool -> double has no row
+# (lmx-dev/kernel-3/kernel/conversion_table.lm2:193-207 lists bool -> int and bool -> int8_t only; admission.lm2:617-620).
+# The haiku copy admits it (dev/k3-work/haiku/kernel-3/kernel/conversion_table.lm2:121-126); expected exit there 7 (true becomes 1.0).
+include: "<stdbool.h>"
+
+Case:
+    return: int
+    run:
+        flag :bool 1
+        ratio :double 0.0
+        ratio := flag
+        if: ratio != 1.0
+            return: 1
+        return: 7

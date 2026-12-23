@@ -1,0 +1,12 @@
+# h1_int_ptr: into int, from @int. Admitted: a pointer into a number goes through addressed (admission.lm2:621-622, 641-652), and the row @ -> int is in the table (tests/conversion_table.lm2:79). Expected exit code 7.
+Case:
+    import: @layout
+    return: int
+    run:
+        v :int 7
+        p :@int @v
+        x :int 0
+        x := p
+        if: x = 0
+            return: 1
+        return: 7

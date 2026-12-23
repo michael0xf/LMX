@@ -1,0 +1,14 @@
+include: "<stddef.h>"
+
+# route b1: a pointer into a size_t; the row of an address into size_t (conversion_table.lm2:208), admitted at admission.lm2:621-622
+Case:
+    import: @layout
+    return: int
+    run:
+        p :@int 0
+        n :size_t 5U
+        n := p
+        if: n = 0U
+            return: 7
+        return: 3
+end: Case

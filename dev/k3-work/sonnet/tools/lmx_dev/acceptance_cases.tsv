@@ -241,3 +241,4 @@ prefix_address_path	prefix_address_path.lm2	PrefixAddressPath\run	0	a path that 
 refused_prefix_address_pointer	refused_prefix_address_pointer.lm2	RefusedPrefixAddressPointer\run	refused:11	that value has no route into a pointer
 refused_repeated_module	refused_repeated_module.lm2	RefusedRepeatedModule\run	refused:11	two modules of one name, each under its own immutable:, are a repeated name
 refused_unknown_type_input	refused_unknown_type_input.lm2	RefusedUnknownTypeInput\run	refused:11	an unknown TYPE of an input is refused by the name
+layout_alias	layout_alias.lm2	LayoutAlias\run	0	an alias among the items of a registry of C is its function TYPE

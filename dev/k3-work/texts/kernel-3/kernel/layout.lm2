@@ -586,6 +586,8 @@ immutable:
             names :@WalkState
             # the record that a write or a dereference found
             target :@byte
+            # the name of the failure that is on its way to its handler
+            thrown :@KernelLmx
         # one activation: its group, its places (an ordinary Structure, each slot a {type value} record named in the table) and how many are filled, for each the cell that
         # declared it, the TYPE of the result, and the frame of the lexical owner that the call carried
         InterpreterFrame:
@@ -741,6 +743,11 @@ immutable:
         # the binding of the actuals of ONE call as it is written: a local of the method that writes the call, given by address, so that a call among the actuals has its own (WALK-STATE-IN-THE-FRAME, A).
         # The names and the cells of the inputs of the actual parent of the method in the order of their declaration, the cell of the actual that each took (0 where none), whether each is `required`
         # (and 2 more where it is `context`): four buffers of count entries; the group of the call
+        # the names of the failures that a method declares, in the order of its `throws:` (Walk state_method_faults_to_int); depth is the lists that are being read
+        FailureList:
+            names :@@
+            count :size_t, room :size_t
+            depth :int
         CallBinding:
             names :@@
             cells :@@
@@ -891,6 +898,10 @@ immutable:
             want_levels :size_t
             # the method that the call being written calls
             bind_callee :@KernelLmx
+            # the value of the statement being written, in which a call that declares failures may stand, and the method it called (Walk state_from_value_type_indent_text_to_int); the group last asked whether
+            # it has the formal lm_f, and its answer
+            fault_value :@@, fault_callee :@KernelLmx
+            fault_holder :@KernelLmx, fault_answer :int
             # whether the input found by want_at stands under `required:` (want_required), and while a modifier block is being read, whether it is the one (mod_required)
             want_required :int, mod_required :int
             # the same for a `const:` block: the input is a constant, which is its own number (html LMX_semantics, const)

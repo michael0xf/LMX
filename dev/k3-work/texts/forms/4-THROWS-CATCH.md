@@ -22,7 +22,7 @@ Blocks 96 and 98. 77 and 78 stop at the same word, but they need the matrix oper
 
 ## What the method takes and gives in C (D)
 
-A method with `throws:` gets one hidden formal more, `lm_f :@size_t`: 0, or the number of the failure in the method's own list, from 1. For each value a failure carries it gets one more, the address of a place of the TYPE of that
+The header of C belongs to a group, so every method of a group that has one with `throws:` gets one hidden formal more, the last, `lm_f :@size_t`; a method that declares nothing is given `0` there. What is written into it: the number of the failure in the method's own list, from 1. For each value a failure carries it gets one more, the address of a place of the TYPE of that
 value. `throw:` writes them and returns; the C result is then 0 and nobody reads it.
 
 ```c
@@ -33,7 +33,7 @@ int l_Greeting_checkedGreeting_<hash>(int value, size_t *lm_f, int *lm_f2_0) {  
 }
 ```
 
-The caller has the places as locals, sets `lm_f` to 0 before the call and asks it after. A failure it handles is a jump to the handler; one it declares itself is written into its own `lm_f` under the number of ITS list, and it returns.
+The caller has the places as locals (`lm_c`, one for the method), sets it to 0 before the call and asks it after. A value that goes into a place or is returned is held first (`lm_v1 := f(@lm_c)`, the questions, then `x := lm_v1`): a call that fails «does not return its ordinary result», so the place keeps what it held. A failure it handles is a jump to the handler; one it declares itself is written into its own `lm_f` under the number of ITS list, and it returns.
 L1 has the label and the jump: `l1_label`, `l1_jump` (`l1_emit_stmt.lm2:751`). `Hello\run`, its first block:
 
 ```c

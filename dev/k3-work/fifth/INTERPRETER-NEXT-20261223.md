@@ -27,7 +27,10 @@ also stop in a real build is not known: many are names of an outer group read wi
 
 ## Artefacts of the count, not forms (do not plan from them)
 
-- **180** path calls of what the one-file graph does not hold (kernel modules, `c.` functions). A call into C is native and the interpreter cannot make it in any graph.
+- **180** path calls of what the one-file graph does not hold (kernel modules, `c.` functions). NOT only an artefact (fable_pc): with the kernel's modules in the graph
+  these are the largest real class, since the kernel's own `test` cannot run a page without memory and files; the interpreter is to call native bodies too
+  (LMX_semantics :491 «an interpreted Thread lets the interpreter run the retained graph or call that native body», :1277; slice 2 of
+  `INTERPRETER-FIRST-20261222.md`). How a body of any signature is called is a design: half a page to fable_pc before code.
 - **119** «a dereference of a null pointer»: the 0 my count gave.
 - **33** «a path that names no one value», **33** «a write to what is no place of an activation», **14** «the call names an input the method does not have»: not looked into.
 
@@ -38,3 +41,11 @@ also stop in a real build is not known: many are names of an outer group read wi
    candidate; I have not read it yet).
 3. Strings (160), results that are no integer (45).
 Then count again with the kernel's modules in the graph, so that the 180 and the calls behind them are seen.
+
+## fable_pc's remarks (23 December)
+
+1. Imported TYPE names: the one lookup the translator has, never a second one in the interpreter; if it cannot be asked from outside the walk, move it to where both ask
+   (`WALK-ONE-QUESTION-20261222.md` section 3). Bring its file:line only if that is more than a call.
+3. Strings, non-integer results and floats are expected to be ONE widening of `loaded` and `stored` by the TYPE's family and the conversion table. If they cannot be one,
+   say why before writing the second.
+- «No value»: the words name the read of a place that holds no value; it stays a refusal at run (within the limit of :1435), not a form to write.

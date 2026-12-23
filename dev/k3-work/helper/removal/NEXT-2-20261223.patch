@@ -1,0 +1,127 @@
+--- a/lmx-dev/kernel-3/kernel/post.lm2
++++ b/lmx-dev/kernel-3/kernel/post.lm2
+@@ -15,14 +15,6 @@
+             inbox :int 0
+             outbox :int 1
+             staged :int 2
+-        # Internal mailbox predicate. It may only inspect the mailbox-owned letter under the box guard; it must not retain
+-        # pointers, call user CODE, re-enter the box, or block. This is not the public receive admission.
+-        owned_match:
+-            home :@KernelArena
+-            letter :@KernelLmx
+-            receiver :@KernelArena
+-            model :@KernelLmx
+-            return: int
+         box_to_ref_PostFields:
+             box :@KernelLmx
+             return: @PostFields
+@@ -620,52 +612,6 @@
+                 arena_target\received(arena letter)
+                 return: letter
+             ---
+-        arena_box_model_match_result:
+-            arena :@KernelArena
+-            @KernelLmx: box model
+-            match :@Post_OwnedMatch
+-            result :@@
+-            return: int
+-            # Select and attach a mailbox-owned donor under one guard. Nonmatching letters remain in FIFO order. A refused
+-            # attach leaves the entire queue unchanged. The matcher sees a borrowed view only during this call.
+-            select_owned:
+-                if: result = 0
+-                    return: status\invalid
+-                result@ := 0
+-                if: arena = 0 || box = 0 || match = 0
+-                    return: status\invalid
+-                if: box_to_int\enter(box) != status\ok
+-                    return: status\invalid
+-                fields :@PostFields box_to_ref_PostFields\fields(box)
+-                if: fields = 0
+-                    box_to_int\leave(box)
+-                    return: status\invalid
+-                inbox :@KernelLmx (cast: (@KernelLmx) (fields\inbox)@)
+-                if: inbox = 0 || length(inbox) = 0U || inbox\storage = 0
+-                    box_to_int\leave(box)
+-                    return: status\invalid
+-                slots :@@ (cast: (@@) inbox\storage)
+-                index :size_t 0U
+-                while: index < (fields\inbox_count)@
+-                    at :size_t (((fields\inbox_head)@ + index) % length(inbox))
+-                    row :@KernelLmx (cast: (@KernelLmx) slots[at])
+-                    slot :@PostInboxSlotFields (cast: (@PostInboxSlotFields) row\storage)
+-                    @KernelArena: donor := (cast: (@KernelArena) (slot\source_arena)@), home := arena
+-                    if: donor != 0
+-                        home := donor
+-                    letter :@KernelLmx (cast: (@KernelLmx) (slot\target)@)
+-                    if: match(home letter arena model) != 0
+-                        taken :@KernelLmx Post\arena_fields_index_to_ref_lmx\take_locked(arena, fields, index)
+-                        if: taken = 0
+-                            box_to_int\leave(box)
+-                            return: status\refused
+-                        result@ := taken
+-                        box_to_int\leave(box)
+-                        return: status\ok
+-                    index += 1U
+-                box_to_int\leave(box)
+-                return: status\empty
+-            ---
+         cursor_to_int:
+             cursor :@KernelLmx
+             return: int
+--- a/lmx-dev/kernel-3/kernel/layout.lm2
++++ b/lmx-dev/kernel-3/kernel/layout.lm2
+@@ -5,7 +5,6 @@
+     layout:
+         # the C TYPE of a callback's entry, a method signature (CORE: a pointer to a signature is the function TYPE; in this registry the alias names it)
+         Callback_Entry :: @(Callback\arguments)
+-        Post_OwnedMatch :: @(Post\owned_match)
+         ProcessDeadline_Entry :: @(ProcessDeadline\payload)
+         RunningWork_Call :: @(RunningWork\arguments)
+         RunningWork_Bridge :: @(RunningWork\payload)
+--- a/lmx-dev/kernel-3/kernel/l1_emit_expr.lm2
++++ b/lmx-dev/kernel-3/kernel/l1_emit_expr.lm2
+@@ -1520,23 +1520,6 @@
+         ---
+         # the list of the element of a group that holds one element: a group of one element is that element, so the wrappers are
+         # removed until an atom, an empty or a multi-field group is reached (html/LMX_semantics.en.md:513 and :624): (((X))) is X
+-        single_element:
+-            list :@KernelLmx
+-            return: @KernelLmx
+-            unwrap:
+-                current :@KernelLmx list
+-                int: going := 1
+-                while: going != 0 && L1Graph\slots\count(current) = 1U
+-                    only :@@ L1Graph\slot_at\address(current 0U)
+-                    only_name :@KernelLmx L1Graph\cell_name\lookup(arena only)
+-                    only_value :@KernelLmx only@
+-                    if: only_name != 0 || only_value = 0 || Records\value\type_of((cast: (@byte) only_value)) != Types\arena_to_ref_lmx\structure(arena)
+-                        going := 0
+-                    else:
+-                        current := only_value
+-                return: current
+-            ---
+-        ---
+         # the text of the stream of body, without brackets around it: 0 when a form is refused or the memory is out
+         expr_text:
+             if: body = 0
+--- a/lmx-dev/kernel-3/kernel/memory.lm2
++++ b/lmx-dev/kernel-3/kernel/memory.lm2
+@@ -475,9 +475,6 @@
+                 cell:
+                     cell :@
+                     return: @
+-                    load:
+-                        held :@@ (cast: (@@) cell)
+-                        return: held@
+                     acquire:
+                         held :@@ (cast: (@@) cell)
+                         return: held@
+@@ -551,8 +548,6 @@
+                 cell:
+                     cell :@
+                     return: @
+-                    load:
+-                        return: (cast: (@) (cast: (uintptr_t) Memory\size_place_order\load(sizeof(@) cell orders\relaxed)))
+                     acquire:
+                         return: (cast: (@) (cast: (uintptr_t) Memory\size_place_order\load(sizeof(@) cell orders\acquire)))
+                     ---

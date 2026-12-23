@@ -46,6 +46,15 @@ M1, cases fold_quotient and long_numerals (rows in dev/k3-work/mac-haiku/). That
   ldouble name). The names are bound, but the field gets a COPY of the record at another address, so the .lmx is printed
   from the value. mac-finder was asked where that copy is made.
 
+## Rule for runs on the Mac (opus through mac-opus, 23 December, evening)
+
+For a share: equal generations, the cases of its own subject and thirty to fifty of its neighbourhood (not the whole
+table). The whole table runs once a day over the PUBLISHED main, for the platform's sake; that one is mac's, at an hour
+when the others need the machine least. Every share goes through the whole table at opus before publication.
+
+The hidden input's stopped table: 228 results, none failed; the list of names was not kept (the run folder was removed).
+They were about the first 228 rows of tools/lmx_dev/acceptance_cases.tsv at d91c2a732, in its order (3 at a time).
+
 ## Now (23 December, ~19:10)
 
 - Array routes: DONE, the whole of walk.lm2 is in main d91c2a732 (j155); my overlay copy is removed. Left in my folder

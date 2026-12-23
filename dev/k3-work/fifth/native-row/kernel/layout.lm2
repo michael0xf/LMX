@@ -290,13 +290,11 @@ immutable:
             launch :@@
             # the synchronous callback packet kept visible to the collector by this Thread
             callback_packet :@@
-        # a row of the constant table of native methods (kernel/calls.lm2): the chain of indices from the root, the method's real entry (SLJIT calls it by the
-        # platform's ABI) and the thunk of the one signature (the interpreter calls it)
+        # a row of the constant table of native methods (kernel/calls.lm2; fable_pc, 23 December): the method's real entry, the number of the machine shape of its C
+        # signature (one thunk for each shape) and the ordinal of its Structure in the order the product's graph is built from its text
         KernelNativeRow:
-            chain :@size_t
-            depth :size_t
             entry :@
-            thunk :@
+            shape :uint, ordinal :uint
         ScheduleFields:
             owner :@@, arena :@@
             started :@ulong, limit :@ulong

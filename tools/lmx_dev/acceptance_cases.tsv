@@ -371,7 +371,7 @@ throws_value_rethrow_nested	throws_value_rethrow_nested.lm2	NestedThrowsValueRet
 throws_value_rethrow_control_nested	throws_value_rethrow_control_nested.lm2	NestedThrowsValueRethrowControl\run	0	the control of throws_value_rethrow_nested: markers, NestedRethrowControlRelay beside run
 refused_throws_missing	refused_throws_missing.lm2	RefusedThrowsMissing\run	refused:11	a handler reads a place the failure gives no value to
 throws_values	throws_values.lm2	ThrowsValues\run	0	failures that carry values: block 98, two TYPEs, through a method that only declares
-array_to_c	array_to_c.lm2	ArrayToC\run	refused:15	an array handed bare to a C function (c.strcmp(text ...)), refused by the translator
+array_to_c	array_to_c.lm2	ArrayToC\run	refused:11	an array handed bare to a C function (c.strcmp(text ...)), refused by the translator
 c_type_result	c_type_result.lm2	CTypeResult\run	0	a C TYPE as a result, by value and as a pointer: received by a declaration, by := and as an actual
 unset_shadowed	unset_shadowed.lm2	UnsetShadowed\run	0	an inner place of the same name is its own
 refused_unset_after_block	refused_unset_after_block.lm2	RefusedUnsetAfterBlock\run	refused:11	the write of an inner place gives the outer one nothing
@@ -449,3 +449,10 @@ running_nested	running_nested.lm2	RunningNested\run	0	the same with a loop in th
 running_operation	running_operation.lm2	RunningOperation\run	0	a stop comes after an operation of the system, not in it
 running_answer	running_answer.lm2	RunningAnswer\run	0	loops that end by themselves answer as before
 array_fill	array_fill.lm2	ArrayFill\run	0	a single value fills every element, the length stays
+array_block_copy	array_block_copy.lm2	ArrayBlockCopy\run	0	a block copy
+mail_admit_ends	mail_admit.lm2	MailAdmit\ends	0	the method asked at a receive ends the turn, no lock is held
+mail_admit_posts	mail_admit.lm2	MailAdmit\posts	0	the method asked at a receive posts to the same box
+mail_admit_takes	mail_admit.lm2	MailAdmit\takes	0	the method asked at a receive takes a letter of the same box
+mail_admit_skips	mail_admit.lm2	MailAdmit\skips	0	the method asked at a receive takes a letter and refuses the one shown: the next is still asked about
+turn_lent	turn_lent.lm2	TurnLentCheck\run	0	a lent turn: the runner gets the letter, answers it and gives the turn back; the child's next turn ends the program with 0
+translate_asked	translate_asked.lm2	TranslateAsked\run	0	sys.translate asked by a running program: errors as data with their numbers

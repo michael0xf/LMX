@@ -141,7 +141,7 @@ moveField moves the Structure into the element Parent[index], changes its parent
 empties the element of the former parent. [Norm](LMX_semantics.en.md#system-change-parent).
 
 The selected Structure performs CODE and its actual parent performs DATA ([§11](#call-receivers));
-`node` is the reserved lexical operation and retains the context needed for that access.
+a leading `\` selects the lexical scope and retains the context needed for that access.
 For dynamic Arrays, sys.resize(S, n) changes length and provides storage;
 sys.reserve(S, n) ensures reserve without changing length. Fixed length cannot change
 and reserve/capacity do not apply to fixed Arrays. All auxiliary operations belong to sys and reserve no global member names.
@@ -419,7 +419,7 @@ The built-in launch forms retain their explicit inputs:
 `call`'s parameters are `args` and `code`; `call(code := @C)` supplies the
 required target explicitly. No call substitutes another DATA parent. `NewContainer: ExistingCode`
 retains a link to ExistingCode and its original parent; copying that link does
-not clone or reparent the method. `node` retains its actual lexical source.
+not clone or reparent the method. A leading `\` retains its actual lexical source.
 
 The frame already contains the DATA variable places in declaration order before
 actuals fill them. The common grouper first identifies separate Expressions,
@@ -690,7 +690,7 @@ Known native code calls the known variant directly in C with actual and hidden a
 That call needs no graph packaging, call-table lookup, or universal trampoline.
 Dynamic selection uses call tables. One code may have multiple actual signatures,
 including those caused by different modes of hidden inputs ([executors](#binding-executors)).
-Explicit paths, `node` and the necessary passing of their references remain.
+Explicit paths, those from `\` included, and the necessary passing of their references remain.
 
 Graph edits are not tracked for native. Remove automatic clearing, dependency scans, reverse
 invalidation tables and maintenance, transfers, and generation. Do not replace them with dirty,

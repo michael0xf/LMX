@@ -18,6 +18,7 @@ immutable:
                 saved :@CheckpointFields (cast: (@CheckpointFields) point\storage)
                 saved\arena := RuntimeRecords\arena_value_to_ref_ref\make(scratch arena)
                 saved\last := RuntimeRecords\arena_value_to_ref_ref\make(scratch arena\last)
+                saved\first := RuntimeRecords\arena_value_to_ref_ref\make(scratch arena\first)
                 saved\used := RuntimeRecords\arena_value_to_ref_size_t\make(scratch arena\last\used)
                 saved\owned := RuntimeRecords\arena_value_to_ref_size_t\make(scratch arena\last\owned)
                 saved\root := RuntimeRecords\arena_value_to_ref_ref\make(scratch arena\root)
@@ -48,6 +49,12 @@ immutable:
                 @KernelChunk: last := (cast: (@KernelChunk) (saved\last)@), scan := arena\first
                 while: scan != 0 && scan != last
                     scan := scan\next
+                # what came to stand before the first chunk of the point (a large object's chunk, a joined one) is after the point too
+                @KernelChunk: first := (cast: (@KernelChunk) (saved\first)@), before := arena\first
+                while: before != 0 && before != first
+                    before := before\next
+                if: before = 0
+                    return: 1
                 if: scan = 0 || (saved\used)@ > last\used || (saved\used)@ > last\capacity
                     return: 1
                 roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
@@ -58,6 +65,11 @@ immutable:
                 arena\last := last
                 last\used := (saved\used)@
                 last\owned := (saved\owned)@
+                while: arena\first != first
+                    early :@KernelChunk arena\first
+                    arena\first := early\next
+                    Memory\address\free(early\bytes)
+                    Memory\address\free(early)
                 while: chunk != 0
                     next :@KernelChunk chunk\next
                     Memory\address\free(chunk\bytes)

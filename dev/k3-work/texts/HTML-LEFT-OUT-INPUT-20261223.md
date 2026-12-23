@@ -344,6 +344,54 @@ Each old text occurs exactly once in its file (checked by script on the commit i
 + Инициализатор тоже считается источником.
 ```
 
+### Semantics 7.2.1, the path of a single declaration (S 3.5, 13.1.1)
+
+`html/LMX_semantics.en.md:887`
+
+```text
+- | `Model\(1)int\x` | Read 8 from `x` in the second occurrence of `int`. |
++ | `Model\(1)x` | Read 8 from the second occurrence of `x`. |
+```
+
+`html/LMX_semantics.ru.md:887`
+
+```text
+- | `Model\(1)int\x` | Прочитать 8 из поля `x` во втором вхождении `int`. |
++ | `Model\(1)x` | Прочитать 8 из второго вхождения `x`. |
+```
+
+### Guide 4.1, the path of a single declaration
+
+`html/LMX_semantics_guide.en.md:461`
+
+```text
+- `Model\(0)int\x` reads 5, and `Model\(1)int\x` reads 8.
++ `Model\(0)x` reads 5, and `Model\(1)x` reads 8.
+```
+
+`html/LMX_semantics_guide.ru.md:461`
+
+```text
+- `Model\(0)int\x` читает 5, а `Model\(1)int\x` — 8.
++ `Model\(0)x` читает 5, а `Model\(1)x` — 8.
+```
+
+### Guide 4.6, the example `CodeGraph`: the path of a single declaration
+
+`html/LMX_semantics_guide.en.md:598`
+
+```text
+- return: CodeGraph\run\(0)int\local
++ return: CodeGraph\run\(0)local
+```
+
+`html/LMX_semantics_guide.ru.md:598`
+
+```text
+- return: CodeGraph\run\(0)int\local
++ return: CodeGraph\run\(0)local
+```
+
 ## Left as they are, and why
 
 - S 3.5 (en:276), 7.4, 7.6.2: a description or a supplied actual; no left-out input.
@@ -354,7 +402,13 @@ Each old text occurs exactly once in its file (checked by script on the commit i
 - S 6 and 6.2.3 (en:507, 641, 661): the arguments of an operation that does not need them, not a declared value.
 - S 14.3 (en:957) sources of `import`, `copy`, `merge`.
 
-## For `opus` to decide
+## The three paths of a single declaration
+
+Added by the ruling of `opus`: S:272 has no intermediate `int` field. In `CodeGraph` the cell `local := 9` is a Structure named `:=`, so `(0)local` is the declaration `local :int 5`.
+This is by reading (`walk.lm2:1633`, `occurrence`; `tests/occurrences.lm2:17-22` has `S\(0)x` and `S\(1)x` of single declarations); no test has a declaration and an
+assignment of one name in a CODE that a path reads.
+
+## For the author, with these pairs
 
 S 15.2.2 `guard` (en:2703, ru:2704): «A predicate may demand a value, run its default, and reject the call». The predicate runs before the target is called. If the
 default runs there, the call of the target must not run it a second time, and no sentence says who hands the value over. I propose no words.

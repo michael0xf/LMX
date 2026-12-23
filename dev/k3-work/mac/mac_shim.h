@@ -17,3 +17,21 @@ static int pthread_getattr_np(pthread_t thread, pthread_attr_t * attributes)
     }
     return pthread_attr_setstack(attributes, (void *)low, (size_t)((top - low) & ~(page - 1)));
 }
+
+/* TEMPORARY, the second place of `mac:`: the kernel asks the system where its binary stands by
+   readlink("/proc/self/exe") (Platform buffer_size\binary), and macOS has no /proc. Every other path goes to the
+   system's readlink. */
+#include <string.h>
+extern int _NSGetExecutablePath(char * buffer, uint32_t * size);
+static ssize_t lmx_mac_readlink(const char * path, char * buffer, size_t size)
+{
+    uint32_t room = (uint32_t)size;
+    if (strcmp(path, "/proc/self/exe") != 0) {
+        return readlink(path, buffer, size);
+    }
+    if (_NSGetExecutablePath(buffer, &room) != 0) {
+        return -1;
+    }
+    return (ssize_t)strlen(buffer);
+}
+#define readlink lmx_mac_readlink

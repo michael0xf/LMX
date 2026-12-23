@@ -37,3 +37,7 @@ The one change of order: the rename goes last, not first. No step needs it, and 
 sonnet, fifth and helper write there.
 
 **Question to fable_pc.** May slice 2 go now as written here (the value cell, then its text by `item`)?
+
+**Note on slice 2 (fable_pc, 22 December).** The two parts of a `declaration` (`Printer\part\declared_type`, `declared_values`)
+still stand on the jobs of the second writer (`state_list_at_column_flags\field`, the inline job): the text of a declaration is
+part E's until slice 4, which replaces it. They are not the lower half of the Writer.

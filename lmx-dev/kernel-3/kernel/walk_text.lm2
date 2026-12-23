@@ -113,36 +113,6 @@ immutable:
                 fields :@KernelTypeFields (cast: (@KernelTypeFields) kind\storage)
                 return: (cast: (int) (fields\family = Types\arena_to_ref_lmx\characters(arena) && fields\target != 0))
         ---
-        # whether a group holds places each of which was WRITTEN with a value, of any kind: the constants of the program, which are what they were written with where a path names one (Static\states\known is 1:
-        # P5 section 6, constants). A written value is a literal of a record (`x :int 5`) as much as a method reference written in a declaration (`answer :@Host @(P\lexical\answer)`): the address of a method is
-        # fixed by the program as a number is, and is no state of it (the lead, 21 December: the author's rule of the graph reads the STATE of the program; the graph that gives a C function from a node of a method is the
-        # native binding by name, a later item of the plan). A group that holds a method, or a place with no written value, is none
-        arena_group_to_int:
-            arena :@KernelArena
-            group :@KernelLmx
-            return: int
-            constants:
-                if: group = 0 || length(group) = 0U
-                    return: 0
-                fields :@@ (cast: (@@) group\storage)
-                size_t: i := 0U, records := 0U
-                while: i < length(group)
-                    kind :int Printer\arena_place\field(arena fields + i)
-                    i := i + 1U
-                    if: kind = Printer\field\comment || kind = Printer\field\skip
-                        continue
-                    if: kind = Printer\field\declaration
-                        # a place declared with a TYPE and a value (`answer :@Host @(P\lexical\answer)`): the Structure named by the place holds the colon, the TYPE and then the value
-                        written_body :@KernelLmx (cast: (@KernelLmx) (fields + (i - 1U))@)
-                        if: length(written_body) < 3U
-                            return: 0
-                        records := records + 1U
-                        continue
-                    if: kind != Printer\field\record || Printer\arena_value_to_int\written(arena (cast: (@byte) fields[i - 1U])) = 0
-                        return: 0
-                    records := records + 1U
-                return: (cast: (int) (records != 0U))
-        ---
         # the text of the value a record was written with, as toLmx writes the record `name :TYPE value`: what follows the TYPE; nothing written
         # where the record has no value; 0 written, 1 where memory is short
         arena_slot_to_int:

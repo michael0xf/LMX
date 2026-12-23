@@ -46,7 +46,7 @@ are saved before the first store. If the destination has no fixed length, its le
 
 EN: «Array assignment changes the elements and, where the length is not fixed, the length.»
 
-### 4. Руководство, §6.2, строка 1024
+### 4. Руководство, §6.3, строка 1024
 
 Сейчас: «Оно проверяет точную форму и сохраняет востребованные значения справа до записи. Дескриптор, parent, TypeRef,
 length и указатель storage не меняются; изменение размера выполняется явно.»

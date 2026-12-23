@@ -1,0 +1,1 @@
+context_type	context_type.lm2	ContextType\run	0	a context: input of a generic TYPE, passed from the caller and read by a method

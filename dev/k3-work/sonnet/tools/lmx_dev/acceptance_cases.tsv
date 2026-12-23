@@ -273,3 +273,4 @@ int_pow	single/int_pow_L.lm2	Cell\run	refused:15	the power of int waits for the 
 double_pow	single/double_dpow_L.lm2	Cell\run	refused:15	the power of double waits for the author
 element_list	element_list.lm2	ElementList\run	0	a written list of an Array of Structures held by value
 index_paths	index_paths.lm2	IndexPaths\run	0	a path in the index of a path's element keeps the base, the field and the index
+array_assign	array_assign.lm2	ArrayAssign\run	0	an assignment of an Array to an Array copies the elements

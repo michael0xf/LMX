@@ -16,35 +16,25 @@ include: "<stddef.h>"
 immutable:
     Unit:
         import: @layout
-        # THE SEAM with the operator sys.compile (kernel/translator.lm2; docs/spec/CORE.md §0.7 item 7; CORE.md:844: one Array of
-        # entrypoint addresses). The state of the walk is opened in the arena and released here: the walk prints nothing (its lines
-        # are a test's) and reads no environment (the test sets its fields). An entry is a method of the tree (its Structure) or
-        # the root of the tree itself: the code of the root, R0, whose statements are all the cells of the root in their order,
-        # each written by the rule of CODE (html/LMX_semantics.en.md §17.1; the lead, 19 December).
-        # 0 the two texts are written; 1 the unit is refused and `errors` holds its diagnostics, each the rule refused and the node
-        # it refuses (a method whose form is not written, an entry that stands in no tree of the arena, a field of a registry
-        # without a spelling, a stub that is not in the tree): the two texts are not to be read; 2 the walk could not work for
-        # want of memory. Where the root is among the entries, the unit has the entry of the program too (`main` of `external:`),
-        # written by Unit\arena_state_root_to_out\entry before the walk starts and standing at the end of the methods
-        arena_entries_declarations_methods_errors_to_int:
+        # the steps before the walk by reach (`from`), in one method for `write` and for a producer that reads what the walk learns (the catalogue of the service: callers, callees): the state of a walk of the
+        # entries, opened and set, the entry of the program written where the root is among them. `lines` 1: the walk prints the lines of the shadow, `B` of the names it resolves among them. 0 where memory
+        # is short; else the state, with `key_out`, `root_out`, `main_out` and `outcome_out` filled: the caller goes on only where `outcome_out` is 0, and releases the state and the texts.
+        arena_entries_methods_tests_lines_to_ref_state:
             arena :@KernelArena
             entries :@KernelLmx
-            declarations :@LowerText
             methods :@LowerText
-            errors :@@KernelLmx
-            unwritten :@@KernelLmx
             tests :@@KernelLmx
-            taken :@@char
-            taken_size :@size_t
-            return: int
-            write:
-                taken@ := 0
-                taken_size@ := 0U
-                errors@ := 0
-                unwritten@ := 0
+            lines :int
+            key_out :@@LowerText
+            root_out :@@KernelLmx
+            main_out :@@LowerText
+            outcome_out :@int
+            return: @WalkState
+            ready:
                 state :@WalkState Walk\arena_to_ref_state\open(arena)
                 if: state = 0
-                    return: 2
+                    return: 0
+                state\lines := lines
                 state\flat := 1
                 state\holes := 1
                 # the asker that gives no place for the checks has the walk refuse them: it can execute none
@@ -62,7 +52,7 @@ immutable:
                 if: key = 0 || state\refused = 0 || state\unwritten = 0
                     LowerOut\text_to_int\release(key)
                     Walk\state_to_int\release(state)
-                    return: 2
+                    return: 0
                 outcome :int 0
                 cells :@@ (cast: (@@) entries\storage)
                 at :size_t 0U
@@ -104,6 +94,45 @@ immutable:
                             outcome := 2
                         if: outcome != 0 && length(state\refused) + length(state\unwritten) != 0U
                             outcome := 1
+                key_out@ := key
+                root_out@ := root
+                main_out@ := main_text
+                outcome_out@ := outcome
+                return: state
+        ---
+        # THE SEAM with the operator sys.compile (kernel/translator.lm2; docs/spec/CORE.md §0.7 item 7; CORE.md:844: one Array of
+        # entrypoint addresses). The state of the walk is opened in the arena and released here: the walk prints nothing (its lines
+        # are a test's) and reads no environment (the test sets its fields). An entry is a method of the tree (its Structure) or
+        # the root of the tree itself: the code of the root, R0, whose statements are all the cells of the root in their order,
+        # each written by the rule of CODE (html/LMX_semantics.en.md §17.1; the lead, 19 December).
+        # 0 the two texts are written; 1 the unit is refused and `errors` holds its diagnostics, each the rule refused and the node
+        # it refuses (a method whose form is not written, an entry that stands in no tree of the arena, a field of a registry
+        # without a spelling, a stub that is not in the tree): the two texts are not to be read; 2 the walk could not work for
+        # want of memory. Where the root is among the entries, the unit has the entry of the program too (`main` of `external:`),
+        # written by Unit\arena_state_root_to_out\entry before the walk starts and standing at the end of the methods
+        arena_entries_declarations_methods_errors_to_int:
+            arena :@KernelArena
+            entries :@KernelLmx
+            declarations :@LowerText
+            methods :@LowerText
+            errors :@@KernelLmx
+            unwritten :@@KernelLmx
+            tests :@@KernelLmx
+            taken :@@char
+            taken_size :@size_t
+            return: int
+            write:
+                taken@ := 0
+                taken_size@ := 0U
+                errors@ := 0
+                unwritten@ := 0
+                key :@LowerText 0
+                root :@KernelLmx 0
+                main_text :@LowerText 0
+                outcome :int 0
+                state :@WalkState Unit\arena_entries_methods_tests_lines_to_ref_state\ready(arena entries methods tests 0 @key @root @main_text @outcome)
+                if: state = 0
+                    return: 2
                 if: outcome = 0
                     outcome := Unit\state_root_key_to_int\from(state root key 0)
                     # the loop answers 1 where memory was short, and goes on after a refusal to collect the others: the Array of the refusals tells them apart
@@ -486,7 +515,9 @@ immutable:
                 group_room :size_t 64U
                 gnodes :@@ (cast: (@@) Memory\count_size\allocate(group_room sizeof(size_t)))
                 gsinks :@@ (cast: (@@) Memory\count_size\allocate(group_room sizeof(size_t)))
-                if: gnodes = 0 || gsinks = 0
+                # beside each group the TYPE of its automatic input, 0 for one that has none: the group is written once for each TYPE that the calls reach
+                gbound :@@ (cast: (@@) Memory\count_size\allocate(group_room sizeof(size_t)))
+                if: gnodes = 0 || gsinks = 0 || gbound = 0
                     return: 1
                 groups :size_t 0U
                 done :size_t 0U
@@ -508,6 +539,10 @@ immutable:
                         if: sinks_made = 0
                             return: 1
                         gsinks := (cast: (@@) sinks_made)
+                        bound_made :@ Walk\address_size_to_ref\wider((cast: (@) gbound) groups * sizeof(size_t) wider_room * sizeof(size_t))
+                        if: bound_made = 0
+                            return: 1
+                        gbound := (cast: (@@) bound_made)
                         kinds_made :@ Walk\address_size_to_ref\wider((cast: (@) entry_kind) groups wider_room)
                         if: kinds_made = 0
                             return: 1
@@ -526,6 +561,7 @@ immutable:
                             Unit\arena_refused_word_node_to_int\note(state\arena @(state\unwritten) "the entry of a method whose address is taken is not written" state\wanted)
                             return: 1
                         gnodes[groups] := (cast: (@) entry_method)
+                        gbound[groups] := (cast: (@) 0)
                         gsinks[groups] := (cast: (@) entry_sink)
                         entry_kind[groups] := 1
                         groups := groups + 1U
@@ -569,8 +605,13 @@ immutable:
                                     state\callee := 0
                             other_at := other_at + 1U
                     group :@KernelLmx node\parent
+                    # a method of a group with an automatic TYPE input is written for the TYPE of its place in the list: its name is bound to it while its group and its body are written
+                    bound :@KernelLmx state\reach_bound[number_now - 1U]
+                    if: bound != 0
+                        state\auto_name := Walk\state_auto_to_ref_lmx\of_group(state group)
+                        state\auto_type := bound
                     g :size_t 0U
-                    while: g < groups && (cast: (@byte) gnodes[g]) != (cast: (@byte) group)
+                    while: g < groups && ((cast: (@byte) gnodes[g]) != (cast: (@byte) group) || (cast: (@byte) gbound[g]) != (cast: (@byte) bound))
                         g := g + 1U
                     # the key of the group: its module, its own name and a bar, as the walk of the whole tree keys it
                     # the module of the group (a group that is the module itself, where its methods stand in the module, is its own module)
@@ -591,6 +632,7 @@ immutable:
                         if: sink = 0
                             return: 1
                         gnodes[groups] := (cast: (@) group)
+                        gbound[groups] := (cast: (@) bound)
                         gsinks[groups] := (cast: (@) sink)
                         groups := groups + 1U
                         state\unit := sink
@@ -618,10 +660,12 @@ immutable:
                         state\writing := 0U
                     LowerOut\text_to_int\release(made)
                     LowerOut\text_to_int\release(groupkey)
+                    state\auto_name := 0
+                    state\auto_type := 0
                     if: outcome != 0
                         return: outcome
                 # the pointer to the graph is given to the methods that need it: the closure over the records, then the holes of each text are filled (the formal is the first one)
-                if: Unit\state_sinks_to_int\needs(state gnodes entry_kind groups) != 0
+                if: Unit\state_sinks_to_int\needs(state gnodes entry_kind groups gbound) != 0
                     return: 1
                 holed :size_t 0U
                 while: holed < groups
@@ -631,7 +675,7 @@ immutable:
                             member :@KernelLmx (cast: (@KernelLmx) gnodes[holed])
                             number :size_t 1U
                             while: number < state\reads_graph_room && heading = 0
-                                if: state\reads_graph[number] != 0 && (cast: (@byte) ((cast: (@KernelLmx) state\reach[number - 1U])\parent)) = (cast: (@byte) member)
+                                if: state\reads_graph[number] != 0 && (cast: (@byte) ((cast: (@KernelLmx) state\reach[number - 1U])\parent)) = (cast: (@byte) member) && (cast: (@byte) state\reach_bound[number - 1U]) = (cast: (@byte) gbound[holed])
                                     heading := 1
                                 number := number + 1U
                         # the texts that hold the pointer: a group that needs it (its header gets the formal), and an entry, which makes it from its lexical
@@ -677,6 +721,7 @@ immutable:
                     branch_row := branch_row + 1U
                     branch_word := Target\row_column\cell(branch_row 0)
                 Memory\address\free(gnodes)
+                Memory\address\free(gbound)
                 if: r0sink != 0
                     LowerOut\text_bytes_count_to_int\add(final r0sink\bytes r0sink\used)
                     LowerOut\text_to_int\release(r0sink)
@@ -830,6 +875,7 @@ immutable:
             gnodes :@@
             entry_kind :@char
             groups :size_t
+            gbound :@@
             return: int
             needs:
                 count :size_t state\reach_count + 1U
@@ -842,7 +888,7 @@ immutable:
                 while: n < count
                     method :@KernelLmx (cast: (@KernelLmx) state\reach[n - 1U])
                     g := 0U
-                    while: g < groups && (entry_kind[g] != 0 || (cast: (@byte) gnodes[g]) != (cast: (@byte) method\parent))
+                    while: g < groups && (entry_kind[g] != 0 || (cast: (@byte) gnodes[g]) != (cast: (@byte) method\parent) || (cast: (@byte) gbound[g]) != (cast: (@byte) state\reach_bound[n - 1U]))
                         g := g + 1U
                     group_of[n] := g
                     if: g < groups && n < state\reads_graph_room && state\reads_graph[n] != 0

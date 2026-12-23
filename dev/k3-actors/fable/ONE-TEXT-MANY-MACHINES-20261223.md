@@ -55,3 +55,19 @@ methods of `Static` that type an operation then ask the profiles of the recipe's
 signs, with file:line; mac-opus's three programs as cases, each on a recipe for every platform (refused, the rule
 named) and on a recipe for one (taken).
 Not simple: `same` and the typing of an operation over several profiles.
+
+## What the rule does NOT refuse (23 Dec, on mac-opus's plan, `dev/k3-work/texts/platforms/README.md`)
+
+- **An operation by itself decides nothing** (his point, taken): `a + b` of a `uint` and a `long` is `a + b` in the
+  C on every machine, and the kernel itself adds `size_t` and `ulong`. The TYPE of an operation over the product's
+  platforms is one TYPE or several; only who takes a DECISION by it refuses: `choose(type(…))`, a place that takes
+  its TYPE from the value, `same`, a TYPE written into the C for a temporary.
+- **A value is the machine's.** `n :longlong a + b` has another value on Windows when the sum is negative: that is
+  the book's «C99 target-profile meaning», as the width of `int` is. Left.
+- **A written number at an integer place is never refused by its range.** The book, :209, the author's text: «The
+  built-in conversion between integer types keeps the low bits of the value and does not fail, as on the JVM». So
+  `x :long 3000000000` is taken for every platform; where `long` has 4 bytes it holds the low bits. The plan's «it
+  must fit on every platform» is turned. What may vary is the TYPE a bare numeral takes by its size: that is a TYPE
+  like any other, refused only where a decision is taken by it.
+- A constant the translator would count is counted only where its value is the same on every platform of the
+  product; else it is left to C, as an operation is (his point 4, taken).

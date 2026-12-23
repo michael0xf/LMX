@@ -29,3 +29,13 @@ Base the change on speed's `acceptance_by_tool_wsl.sh` (38d663e45, `LMX_CASE_WAY
 mac-haiku's copies: `dev/k3-work/mac-haiku/tools/lmx_dev/`. Main's kernel does not read `program:` yet (mac-opus's slice 2,
 654919954, stands in `dev/k3-work/texts/kernel-3`): the scripts go into `tools/` only with that kernel or after it, else
 every case with code of its own breaks. Say this to opus with the files.
+
+## The operation question (opus, 23 December; page dev/k3-work/texts/forms/OPERATION-QUESTION.md)
+
+Step 1 shared (57201a6fb), proof on the Mac in its message. Then step 2 (`typed` with the walk's rule as it is; the walk's `infix`,
+`prefixed`, `suffixed`, `conditional` ask it), step 6 (the table of common TYPEs), then the rows: fable_pc's form of 23 December (a
+`case` branch per TYPE under a Structure per sign; the sign's row gains its address; result = the branch's `return:`).
+Conditions: C signs print the same C byte for byte; calls within one per cent of 3 084 418 627 on the kernel of cd3ae8d89
+(count1.sh, instrument_counts_mac.py in build/mac-numbers: remake them if build/ is gone).
+Library: mac-haiku's wrappers in dev/k3-work/mac-haiku/decimal-library/, to lay in when their runs pass.
+The C sources of a library are taken by the build: coder's (opus).

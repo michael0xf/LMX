@@ -10,16 +10,14 @@ the `.lmx` it writes beside it (new), and compares the line of its own `.c` with
 line: the whole walk, told in one line.
 
 **When the pieces are taken.** All of: the recipe has no `imprint`; the product's kernel is the tool's own, told by the text of
-the product up to the first module that is no kernel's, byte for byte the same span of the tool's text (the text is then written
-before the unit, not after); the product is not the tool itself (whole text equal: a self-build walks everything, or the
-generations would compare a copy with itself).
+the product up to the first module that is no kernel's, byte for byte the same span of the tool's text, the `Imprint` section
+left out of both (there the tool holds its class and the sources the stand-in); the text is then written before the unit, not
+after; the product is not the tool itself (whole text equal: a self-build walks everything, or the generations would compare a
+copy with itself).
 
-**The class of the part, for methods not walked: not needed, and here is the one question.** Without `imprint` the start builds
-the part and drops it: the root of the Thread is the graph of the text, and `R0` takes its graph from the Thread. A product with
-`imprint` stands on the part, so it is walked whole, as today (9 rows of the table). For the taken products I leave the stand-in
-`kernel/imprint.lm2` as it is (`build` answers 0): no class, no walk of the reads. **Q:** may such a product carry no part? The
-stub's comment says «every product carries it, so that what reads a graph before any text is read has one»; I find no reader
-before the text. If it must carry one, the reads of the taken methods have to be kept beside the C: new machinery.
+**The class of the part.** A taken product carries the tool's own `Imprint` (`start build`, `types fill` and its parts), one
+more kernel piece verbatim; no reads are kept for the methods not walked. A product with `imprint` in the recipe stands on its
+part and is walked whole, as today (9 rows of the table).
 
 **What `R0`, `main` and the walked methods need of a taken method.** (1) Its C name: path and hash, computed as now. (2)
 Whether it takes `lm0_graph`: its prototype says it; this seeds the propagation of the hidden formal over the calls. (3) Its
@@ -27,12 +25,12 @@ entry where its address is taken: a function of the tool's C where the tool has 
 and registries come from the root, which is read and built whole as now. A method the tool's C does not have (helper met
 `GraphPut put_chars_count_name_text`) is walked as now, and so is what only it calls.
 
-**The unit.** The kernel's part of the tool's C (prototypes, functions, the platform blocks; all but `R0`, `Imprint`, `Carried`
-and the tool's program) verbatim and in the tool's order, then the walked pieces, then `main`.
+**The unit.** The kernel's part of the tool's C (prototypes, functions, the platform blocks; all but `R0`, `Carried` and
+the tool's program) verbatim and in the tool's order, then the walked pieces, then `main`.
 
 **Proof.** Over the six cases of helper: the program's functions byte for byte as today's; every kernel function byte for byte
 the tool's and today's; the acceptance unchanged; generations equal. Named differences: the kernel whole (binary about 1.07 MB
-for 0.33 MB), the tool's order, `Imprint` the stand-in.
+for 0.33 MB), the tool's order, the part is the kernel's start part and not the one computed for the case.
 
 **Measured before the code is kept:** the time of `data_rows` with the pieces taken against today's on the same machine. The
 graph is still read and built (5 of 19 s by the sampler).
@@ -53,3 +51,9 @@ modules (Imprint, GraphPut, Types, Names, Arena, Memory, Records, Graph, Tables)
 goes to fable_pc. The comment line `text <length> <hash>` changes the bytes of every product once, the seed too: named in the
 commit. A case where the whole text equals the tool's must show the whole walk. The proof adds the part, and the time of a
 product's START, not only of its translation.
+
+## Step 0, fable_pc's (23 December, from helper's section 7): temporary names start anew in every method
+
+Over five products three kernel methods differ from the tool's C by the numbers of the temporaries `lm_h…`, `lm_d…` only: a
+counter that outlives the method it names locals for. It is mended first and by itself, whatever becomes of the driver.
+Proof: the three functions the same bytes in the products and in the tool's C; generations equal; no other function changes.

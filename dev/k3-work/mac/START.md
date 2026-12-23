@@ -15,3 +15,17 @@ byte for byte (`tools/build_from_seed.sh`), and the acceptance passes there. The
    as the result.
 5. The proof: the self-build, `callback`, Threads, mail, clocks, then the whole table (`tools/lmx_dev/acceptance_cases.tsv`), its driver
    made to run on macOS in your folder.
+
+**This Mac is an Apple silicon M1 (arm64).** So this is a new processor for the kernel and not only a new system: everything so far ran on
+x86-64. Look at these first, each by a program of ten lines before the whole kernel:
+
+- does TinyCC of today make arm64 programs for macOS that start at all (Mach-O, code signing), which commit, and does it hold
+  thread-local storage or the pthread keys the kernel uses (`kernel/thread_tls.lm2`);
+- functions with `...` take their arguments another way on Apple arm64 than on x86-64: a call without the right prototype is silent
+  wrong code there (`printf`, `snprintf` of `kernel/platform.lm2`);
+- the atomics (`kernel/atomic_doors.lm2`): where TinyCC finds `__atomic_*` on macOS; arm64 orders memory more weakly than x86-64, so a
+  missing barrier that never showed may show in the mail and in the Threads: run those cases a hundred times;
+- pages are 16 KiB and not 4 KiB; the end of a Thread's stack is asked of the system by another function than on Linux.
+
+If arm64 is closed by TinyCC itself, say so with the smallest program that shows it, and try the x86-64 build under Rosetta: that at
+least answers the questions of macOS apart from those of the processor.

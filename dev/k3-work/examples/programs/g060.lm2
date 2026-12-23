@@ -1,0 +1,18 @@
+include: "<stddef.h>"
+
+# g060: example 60 (LMX_grammar.en.md:1178)
+Plain:
+    value :int 5
+
+Structured:
+    value :int other
+
+G060:
+    import: @layout
+    return: int
+    run:
+        differs :int 0
+        if: Plain\value != 5
+            Platform\text_code\line("g060 Plain value" (cast: (int) (Plain\value)))
+            differs := 1
+        return: differs

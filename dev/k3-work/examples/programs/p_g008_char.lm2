@@ -1,0 +1,13 @@
+include: "<stddef.h>"
+
+# p_g008_char: example 8 (LMX_grammar.en.md:222)
+P_G008_CHAR:
+    import: @layout
+    return: int
+    run:
+        differs :int 0
+        c :char 'a'
+        if: c != 97
+            Platform\text_code\line("g008 character a, C 97" (cast: (int) (c)))
+            differs := 1
+        return: differs

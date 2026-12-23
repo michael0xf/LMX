@@ -1,0 +1,22 @@
+include: "<stddef.h>"
+
+# g030: example 30 (LMX_grammar.en.md:565)
+D:
+    Point:
+        Inner:
+            x :int 4
+    end: Point
+    y :int 2
+
+G030:
+    import: @layout
+    return: int
+    run:
+        differs :int 0
+        if: D\y != 2
+            Platform\text_code\line("g030 y beside end" (cast: (int) (D\y)))
+            differs := 1
+        if: D\Point\Inner\x != 4
+            Platform\text_code\line("g030 Inner x" (cast: (int) (D\Point\Inner\x)))
+            differs := 1
+        return: differs

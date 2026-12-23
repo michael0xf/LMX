@@ -380,4 +380,96 @@ lines = block(122).split("\n")
 program("p_e122_given", [122], "\n".join(lines[:1]) + "\n    missing :int 9\n" + "\n".join(lines[1:]) + "\n\n"
         + check("p_e122_given", "        Worker\\work()\n"))
 
+# ---- the grammar book, blocks 1-63: programs only where the book gives a value or an outcome
+def text_cell(var, want, size, label):
+    """one string value against the bytes the book names (the terminating zero compared too)"""
+    return (f"        if: Memory\\left_right_count\\compare({var} \"{want}\" {size}U) != 0\n"
+            f"            Platform\\text\\line(\"{label}\")\n"
+            f"            differs := 1\n")
+
+
+def texts(name, numbers, literals):
+    """literals: (literal source copied from the block, expected C spelling, expected bytes without the zero, label).
+    A literal of several lines keeps its own lines; only its first line stands after the declaration."""
+    body = ""
+    for k, (literal, want, size, label) in enumerate(literals):
+        body += f"        s{k} :@char {literal}\n" + text_cell(f"s{k}", want, size + 1, label)
+    program(name, numbers, check(name, body))
+
+
+program("g001", [1], "Item:\n    length :size_t 5\n\nreserve_query:\n    arena :int\n    item :@Item\n    return: @size_t\n"
+        "    find:\n        return: 0\n\nHolder:\n    result :@size_t 0\n    return: int\n    m:\n"
+        "        arena :int 0\n        item :@Item @Item\n{e1|2}\n\n" + check("g001",
+        "        code :int Holder\\m()\n        CHECK[code][0][g001 return, book 0]\n"))
+numbers = block(7).split()
+assert len(numbers) == 17, numbers
+kinds = ["int", "int", "int", "int", "size_t", "size_t", "long", "size_t",
+         "double", "double", "double", "double", "double", "float", "ldouble", "double", "double"]
+values = ["0", "123", "83", "123", "123", "123", "123", "255", "1.0", "0.5", "1.0", "1000000000.0", "0.00125", "1.0", "1.0",
+          "6.0", "0.0625"]
+body = ""
+for k, (spelling, kind, value) in enumerate(zip(numbers, kinds, values)):
+    body += f"        v{k} :{kind} {spelling}\n        CHECK[v{k}][{value}][g007 {spelling}, C gives {value}]\n"
+program("g007", [7], check("g007", body))
+lines = block(8).split("\n")
+texts("g008", [8], [
+    (lines[0], "hello", 5, "g008 hello"),
+    (lines[1], "line one\\nline two", 17, "g008 line break escape"),
+    (lines[2], "quote: \\\" and backslash: \\\\", 25, "g008 quote and backslash"),
+    (lines[3], "octal A: A; hex A: A; lambda: \\316\\273", 32, "g008 octal hex u03BB"),
+    (lines[4], "grinning face: \\360\\237\\230\\200", 19, "g008 U0001F600")])
+program("p_g008_char", [8], check("p_g008_char", "        c :char " + lines[6] + "\n        CHECK[c][97][g008 character a, C 97]\n"))
+texts("g009", [9], [(block(9), "physicalline break", 18, "g009 spliced")])
+texts("g011", [11], [(block(11)[len("text: "):], "hello", 5, "g011 book: hello")])
+lines = block(12).split("\n")
+texts("g012", [12], [(lines[0][len("text: "):], "a\\\"\\\"\\\"\\\"b", 6, "g012 four double quotes"),
+                     (lines[1][len("text: "):], "a''''b", 6, "g012 four single quotes")])
+lines = block(13).split("\n")
+texts("g013", [13], [(lines[0], "''''text", 8, "g013 starts with single quotes"),
+                     (lines[1], "text\\\"\\\"", 6, "g013 ends with double quotes")])
+texts("g014", [14], [(block(14)[len("text: "):], "line one\\nline two # not a comment\\nline three: not a Frame", 57,
+                      "g014 three lines")])
+# block text: fences at column zero inside the brackets of the declaration's value
+texts("g015", [15], [("\n" + block(15), "line one\\nline two", 17, "g015 two lines")])
+texts("g016", [16], [("\n" + block(16), "===\\n====", 8, "g016 book: the lines === and ====")])
+program("g023", [23], "{e23}\n\n" + check("g023",
+        "        CHECK[Point\\int\\x][4][g023 x]\n        CHECK[Point\\int\\y][5][g023 y]\n"))
+program("g024", [24], "{e24}\n\n" + check("g024",
+        "        CHECK[Point\\x][4][g024 x]\n        CHECK[Point\\y][5][g024 y]\n"))
+program("g030", [30], "{e30}\n\n" + check("g030",
+        "        CHECK[D\\y][2][g030 y beside end]\n        CHECK[D\\Point\\Inner\\x][4][g030 Inner x]\n"))
+program("g031", [31], "{e31}\n\n" + check("g031",
+        "        got :int SquareData\\square(3)\n        CHECK[got][9][g031 square of 3]\n"))
+program("g032", [32], "{e32}\n\n" + check("g032",
+        "        CHECK[Root\\Child\\Leaf\\value][1][g032 first root]\n        CHECK[Next\\value][2][g032 second root]\n"))
+program("g034", [34], "{e34}\n\n" + check("g034", "        differs := 0\n"))
+program("g042", [42], "{e42}\n\n" + check("g042",
+        "        got :int Example\\run()\n        CHECK[got][420][g042 operator form, book 420]\n"))
+program("p_g042_call", [42], "{e42}\n\n" + check("p_g042_call",
+        "        got :int Percent\\addPercent(200 5)\n        CHECK[got][210][g042 ordinary call, book 210]\n"))
+program("g043", [43], "{e43}\n\n" + check("g043",
+        "        got :int Calculation\\run()\n        CHECK[got][85][g043 book 85]\n"))
+program("g044", [44], check("g044", "{e44|2}\n        CHECK[value][5][g044 value]\n        CHECK[p@][5][g044 through p]\n"))
+program("g047", [47], "Model:\n    a :int 1\n\n" + check("g047",
+        "{e47|2}\n        CHECK[values[2]][3][g047 values 2]\n        CHECK[length(values)][3][g047 length]\n"))
+program("g049", [49], check("g049",
+        "{e49|2}\n        row :int matrix[1][0]\n        CHECK[row][4][g049 row 1]\n"
+        "        last :int fixed[1][4]\n        CHECK[last][5][g049 fixed]\n"))
+program("p_g044_value", [44], check("p_g044_value", "\n".join("        " + line for line in block(44).split("\n")[:2])
+        + "\n        CHECK[value][5][g044 value]\n        CHECK[p@][5][g044 through p]\n"))
+program("p_g047_values", [47], check("p_g047_values", "        " + block(47).split("\n")[2] + "\n"
+        "        third :int values[2]\n        CHECK[third][3][g047 values 2]\n"
+        "        CHECK[length(values)][3][g047 length]\n"))
+program("g060", [60], "{e60}\n\n" + check("g060", "        CHECK[Plain\\value][5][g060 Plain value]\n"))
+program("g061", [61], 'include: "<math.h>"\n\n' + check("g061",
+        "        got :double " + block(61).split("\n")[0] + "\n        CHECK[got][3.0][g061 sqrt of 9 through C]\n"))
+lines = block(62).split("\n")
+first = "\n".join(lines[0:4])[len("f("):-len(", '''c")]
+second = "\n".join(lines[3:7])[lines[3].index("'''"):-len(", tail)")]
+assert first.startswith('"""a') and first.endswith('"""') and second.startswith("'''c") and second.endswith("'''"), (first, second)
+texts("g062", [62], [(first, "a\\n) # not syntax\\n\\\"\\\"\\\" stays data\\nb", 32, "g062 first literal"),
+                     (second, "c\\n( # not syntax\\n''' stays data\\nd", 32, "g062 second literal")])
+texts("g063", [63], [("\n" + "\n".join(block(63).split("\n")[1:-1]), "alpha\\n=== literal content\\nbeta", 30,
+                      "g063 the fenced field")])
+
 print(len(list((here / "programs").glob("*.lm2"))), "programs")

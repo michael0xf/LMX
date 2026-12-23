@@ -1,7 +1,7 @@
 # Примеры автора как исполняемые программы
 
 examples, 23 декабря 2026. Порция 1: 23 строки (24 блока; 93 и 94 — одна программа), блоки `LMX_semantics.en.md`, для которых
-книга называет значение или отказ. Порция 2: 20 блоков семантики от 64 до 90. Порция 3: остальные 17 блоков семантики (92–122). Разобран 61 блок из 124: вся семантика.
+книга называет значение или отказ. Порция 2: 20 блоков семантики от 64 до 90. Порция 3: остальные 17 блоков семантики (92–122). Порция 4: грамматика, блоки 1–63. Разобраны все 124 блока.
 
 Номер блока — порядковый номер блока ```` ```lmx ```` по обеим книгам (сначала грамматика, потом семантика), как читает
 `tests/doc_examples.lm2`. Строка — первая строка текста блока. «Целая» — в блоке есть и объявления, и вызов; «фрагмент» — одни
@@ -58,6 +58,8 @@ Mac M1, инструмент агента `mac` `~/.local/opt/lmx-mac-tool` (BAS
 
 ## Что заметил в тексте книги
 
+- Блоки 24 (:448) и 60 (:1185) пишут о `int`-уровне у одиночных объявлений («one `int` Structure», `Plain\\int\\value`) —
+  то же расхождение с :272, что и в 79. Вывод мой.
 - Блок 79: таблица называет путь `Model\(1)int\x`. `opus`: решает :272, «there is no intermediate `int` field», путь — остаток
   старого написания; замена `Model\(1)x` подготовлена и ждёт автора.
 
@@ -131,31 +133,82 @@ Mac M1, инструмент агента `mac` `~/.local/opt/lmx-mac-tool` (BAS
 | 116, :2804 | 15.3.2 | фрагмент | «The three imported root names are `PrioritiesTemplate`, `PrioritySignature`, and `Priorities`» (значения нет) | `e116` → 15 `name Priorities` |
 | 122, :3637 | 17.3.7 Declaration scope | фрагмент | «ordinary int admission rejects consumption when initializing seen»; «`missing :int 9` permits the use» | `r122` → **переводится и исполняется** (должен быть отказ); `p_e122_given` переводится и исполняется |
 
-## Отказы по словам (порции 1–3): порядок для Sonnet
+## Порция 4: грамматика, блоки 1–63
+
+Тот же инструмент (BASE `9cea97ad8`). Программы — `g*.lm2`. Значение или исход книга даёт для 26 блоков:
+
+| исход | блоков | блоки |
+|---|---|---|
+| значение книги (или правил C, на которые она ссылается) совпало | 17 | 7, 8, 9, 11, 12, 13, 14, 15, 16, 24, 30, 31, 32, 60, 61, 62, 63 |
+| книга значения не называет; переводится | 1 | 34 |
+| часть примера даёт значение, другая форма отказана | 2 | 44, 47 |
+| отказ переводчика | 6 | 1, 23, 42, 43, 49, 58 |
+
+| блок, строка | что говорит книга | программа → исход |
+|---|---|---|
+| 1, :20 | «After either branch, `return: 0` returns from the enclosing method» | `g001` (имена фрагмента объявлены в программе) → 15 `dereference place` |
+| 7, :200 | «Numeric literals use the ANSI C/C99 model» | `g007`, по объявлению на каждое из 17 написаний → значения C |
+| 8, :222 | литералы «follow C99» | `g008` (пять строк), `p_g008_char` → значения C (`L"wide text"` не проверялся) |
+| 9, :236 | «A backslash immediately followed by a physical line ending splices that ending out of the value» | `g009` → `physicalline break` |
+| 11, :258 | «the value is `hello`» | `g011` → значение |
+| 12, :264 | «The values are `a""""b` and `a''''''b`» | `g012` → значения |
+| 13, :273 | «To begin the text with quotes of the same kind, choose a different delimiter» | `g013` → значения |
+| 14, :280 | пример «with N = 3 spanning several lines» | `g014` → три строки |
+| 15, :291 | «The value is `line one`, a line break and `line two`» | `g015` → значение |
+| 16, :302 | «The value contains the lines `===` and `====`» | `g016` → значение |
+| 23, :436 | «Both forms give `Point` one `int` Structure with two fields» | `g023` (`Point\int\x`) → 15 `path_level int` |
+| 24, :443 | то же | `g024` (`Point\x`, `Point\y`) → 4 и 5 |
+| 30, :565 | «`D` has three sibling fields headed by `Point`, `end` and `int`» | `g030` → `D\y` = 2, `D\Point\Inner\x` = 4 |
+| 31, :582 | «`return: x * x` … returns the product» | `g031` → 9 от 3 |
+| 32, :601 | «`Root` and `Next` are separate root fields» | `g032` → значения 1 и 2 |
+| 34, :637 | «`Published` begins at the same level as `Draft`, outside the disabled fragment» | `g034` переводится |
+| 42, :791 | «first yields `210`, and multiplication then gives **420**» (после регистрации, которой в блоке нет) | `g042` → 11 «return: takes one value; several are written as a group 10»; `p_g042_call` (`addPercent(200 5)`) → 15 `call_result addPercent` |
+| 43, :815 | «yields **85**» | `g043` → 15 `name Area` |
+| 44, :839 | «The first declaration creates the direct field `value` of type `int`; the second creates `p` of type `@int`» | `g044` → 11 «a head that is no word … arrayPtr»; `p_g044_value` → 5 и 5 |
+| 47, :878 | «In the named Array, `arr` is followed by `:=` and a square group» | `g047` → 15 «a copy into an element of an Array of Structures held by value»; `p_g047_values` → `values[2]` = 3, длина 3 |
+| 49, :909 | «each row has three elements along the second axis» | `g049` → 15 `array_element` |
+| 58, :1100 | «`choose` … returns a pointer to the first match» | `e105` → 15 `path_noname light` |
+| 60, :1178 | «In `Plain\int\value` the value is known» | `g060` (`Plain\value`, см. замечание) → 5 |
+| 61, :1195 | «`c.*` provides access to C» | `g061` → 3 с `include: "<math.h>"`; без него перевод и прогон идут, а получается 9 (TinyCC: «implicit declaration of function 'sqrt'»). `py.math.sqrt` не проверялся |
+| 62, :1210 | «a four-quote run contributes three quotes without closing the literal» | `g062` → значения |
+| 63, :1222 | «All text between the fences forms one field of `doc`» | `g063` → значение |
+
+Литералы блоков 7–16, 62, 63 стоят не сами по себе, а значениями объявлений `s :@char …` программы; их байты взяты из
+книги. Блочный текст даётся значению так: `s :@char`, затем строки ограды с нулевой колонки (проверено и отрицательным
+контролем).
+
+**Блоки, где книга говорит только о форме дерева или о написании (значения нет, программ нет), 37:** 2, 3, 4, 5, 6, 10, 17,
+18, 19, 20, 21, 22, 25, 26, 27, 28, 29, 33, 35, 36, 37, 38, 39, 40, 41, 45, 46, 48, 50, 51, 52, 53, 54, 55, 56, 57, 59. Их
+чтение проверяет `tests/doc_examples.lm2`; здесь он не запускался.
+
+## Отказы по словам (все порции): порядок для Sonnet
 
 Число — сколько блоков книги первым отказом получают эти слова. Слово после `group_of_many` и `dereference` — это, по всему
 судя, не имя отказанного, а соседняя лексема (`dereference 0`, `group_of_many 3`).
 
 | слова отказа | блоков | какие | наименьший отклоняемый кусок (проверен отдельной пробой) |
 |---|---|---|---|
-| `dereference …` | 4 | 89, 90, 91, 123 | чтение или запись поля с ведущей `\` в вызываемом методе: `return: \reads`, `\position := 0` |
+| `dereference …` | 5 | 1, 89, 90, 91, 123 | чтение или запись поля с ведущей `\` в вызываемом методе: `return: \reads`, `\position := 0` |
 | `call_result …` | 4 | 69, 70, 71, 74 | вызов метода с `return: T`, хоть и без приёма результата: `Identity\identity(5)` |
 | `group_of_many …` | 3 | 99, 109, 110 | `(b a) := (a b)`; `return: (a a)`; в 109 — группа `S :@ (…)` (с одним полем тот же кусок даёт `declaration field`) |
 | `call_method type` | 3 | 103, 104, 107 | `t :lmx type(x)` |
-| `path_level …` | 4 | 67, 106, 112, 114 | чтение поля по пути сквозь группу `int:` или сквозь `copy`: `Object\\int\\count`, `C\\x` при `C: copy(@O)`; в 106 — мой вызов `math\\double\\sqrt` |
-| `array_element …` | 1 | 101 | `values :[][3]int [1 2 3 4 5 6]` в методе |
+| `path_level …` | 5 | 23, 67, 106, 112, 114 | чтение поля по пути сквозь группу `int:` или сквозь `copy`: `Object\\int\\count`, `C\\x` при `C: copy(@O)`; в 106 — мой вызов `math\\double\\sqrt` |
+| `array_element …` | 2 | 49, 101 | `values :[][3]int [1 2 3 4 5 6]` в методе |
 | `square …` | 1 | 102 | `m :[2][3]int`, затем `m[1][0]` |
 | `call_method catch` | 1 | 98 | `catch:` |
-| `path_noname light` | 1 | 105 | `light\\(choose(type(pixel)))\\white()` |
+| `path_noname light` | 2 | 58, 105 | `light\\(choose(type(pixel)))\\white()` |
 | `call_method throws` | 3 | 77, 78, 96 | строка `throws: E` в вызываемом методе (ещё 99 после `group_of_many`) |
 | `sign` | 3 | 82, 84, 88 | два объявления `имя :: …` в корне файла; одно переводится |
-| `name …` | 4 | 86, 111, 115, 116 | `A := B` для двух объявленных Structure; `d :@T @P` для Structure `P`; имя, пришедшее по `import:` |
+| `name …` | 5 | 43, 86, 111, 115, 116 | `A := B` для двух объявленных Structure; `d :@T @P` для Structure `P`; имя, пришедшее по `import:` |
 | 11 «the TYPE of the place names nothing …» | 2 | 85, 87 | `S :: (int: a b; return: int)`, затем `p :@S` |
 | `context_chain …` | 2 | 120, 121 | вызов `Context\Worker\work()`, `Library\Reader\fromCaller()`; свой `context:` со своим значением переводится |
 | «a pointer place takes a target of its Model's own layout» | 1 | 93 | `v :@M @S`, где `S` — другая Structure, даже с тем же одним полем `x :int` |
 | `call_method linear` | 1 | 76 | `linear(2 + 3 * 4)` |
 | `operand_field read`, «an input of the group has no TYPE text» | 1 | 79 | два `x :int` в DATA, метод читает `(1)x`, вызов `read(5, 8)` |
 | `frame_nogroup Step`, `call_method call` | 1 | 80 | `Step\add()`, когда `Step` вложен в класс программы (в корне файла проходит); `call(@(Step\add))` |
+| 11 «a head that is no word (a group or a language Array) has no C header form» | 1 | 44 | `arrayPtr :@[]int` |
+| «a copy into an element of an Array of Structures held by value» | 1 | 47 | `arr :[]Model [@Model @Model]` |
+| 11 «return: takes one value» | 1 | 42 | `return: 200 Percent\\addPercent 5 * 2` без регистрации |
 | `call_method copy` | 1 | 113 | `copied :@ (copy(@SharedValue))` |
 | `call_method required` | 1 | 124 | строка `required: a` в вызываемом методе |
 

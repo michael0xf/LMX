@@ -1,0 +1,36 @@
+include: "<stddef.h>"
+
+# g001: example 1 (LMX_grammar.en.md:20)
+Item:
+    length :size_t 5
+
+reserve_query:
+    arena :int
+    item :@Item
+    return: @size_t
+    find:
+        return: 0
+
+Holder:
+    result :@size_t 0
+    return: int
+    m:
+        arena :int 0
+        item :@Item @Item
+        place :@size_t reserve_query\find(arena item)
+        if: place = 0
+            \result := item\length
+        else:
+            \result := \place
+        return: 0
+
+G001:
+    import: @layout
+    return: int
+    run:
+        differs :int 0
+        code :int Holder\m()
+        if: code != 0
+            Platform\text_code\line("g001 return, book 0" (cast: (int) (code)))
+            differs := 1
+        return: differs

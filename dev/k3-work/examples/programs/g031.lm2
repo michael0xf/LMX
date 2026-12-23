@@ -1,0 +1,19 @@
+include: "<stddef.h>"
+
+# g031: example 31 (LMX_grammar.en.md:582)
+SquareData:
+    x :int
+    return: int
+    square:
+        return: x * x
+
+G031:
+    import: @layout
+    return: int
+    run:
+        differs :int 0
+        got :int SquareData\square(3)
+        if: got != 9
+            Platform\text_code\line("g031 square of 3" (cast: (int) (got)))
+            differs := 1
+        return: differs

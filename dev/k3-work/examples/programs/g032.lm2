@@ -1,0 +1,23 @@
+include: "<stddef.h>"
+
+# g032: example 32 (LMX_grammar.en.md:601)
+Root:
+    Child:
+        Leaf:
+            value :int 1
+
+Next:
+    value :int 2
+
+G032:
+    import: @layout
+    return: int
+    run:
+        differs :int 0
+        if: Root\Child\Leaf\value != 1
+            Platform\text_code\line("g032 first root" (cast: (int) (Root\Child\Leaf\value)))
+            differs := 1
+        if: Next\value != 2
+            Platform\text_code\line("g032 second root" (cast: (int) (Next\value)))
+            differs := 1
+        return: differs

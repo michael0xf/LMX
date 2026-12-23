@@ -1,0 +1,7 @@
+# repeat of the disturbed runs (round 2 tool C; round 3 tools A B C) of time_tools.sh; kernel /tmp/k3-cmp/kernel/lmx-dev/kernel-3; machine OAK65536; started 17:15:42; load 1.38
+repeat round 2 tool C user_elapsed_maxrss 34.28 34.64 268508 rc 0
+repeat round 3 tool A user_elapsed_maxrss 19.15 19.47 255484 rc 0
+repeat round 3 tool B user_elapsed_maxrss 31.58 32.04 393808 rc 0
+repeat round 3 tool C user_elapsed_maxrss 30.89 31.28 268516 rc 0
+# finished 17:17:39; load 1.05
+REPEAT-TOOLS-DONE

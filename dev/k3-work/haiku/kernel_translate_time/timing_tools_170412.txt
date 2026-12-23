@@ -1,0 +1,12 @@
+# kernel /tmp/k3-cmp/kernel/lmx-dev/kernel-3; A=/tmp/k3-cmp/A/lmx B=/tmp/k3-cmp/B/lmx C=/tmp/k3-cmp/C/lmx; machine OAK65536; started 17:10:18; load 1.01
+round 1 tool A user_elapsed_maxrss 17.08 17.45 255688 rc 0
+round 1 tool B user_elapsed_maxrss 29.42 29.86 393572 rc 0
+round 1 tool C user_elapsed_maxrss 26.40 26.71 268512 rc 0
+round 2 tool A user_elapsed_maxrss 17.02 17.26 255688 rc 0
+round 2 tool B user_elapsed_maxrss 28.71 29.09 393876 rc 0
+round 2 tool C user_elapsed_maxrss 33.26 33.64 268564 rc 0
+round 3 tool A user_elapsed_maxrss 21.10 21.54 255560 rc 0
+round 3 tool B user_elapsed_maxrss 35.86 36.52 393692 rc 0
+round 3 tool C user_elapsed_maxrss 33.17 33.48 268460 rc 0
+# finished 17:14:23; load 1.95
+TIME-TOOLS-DONE

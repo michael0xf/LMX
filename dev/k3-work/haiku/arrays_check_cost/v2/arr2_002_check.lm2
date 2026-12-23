@@ -1,0 +1,18 @@
+# arr2_002_check.lm2 (haiku, 23 December 2026; fable_pc's design: the same assignment in a loop inside the program, the receiver and the source
+# declared outside the loop, the result read after the loop; check of the lengths, then the assignment a := b, 2 elements, N = 50000000)
+Measure:
+    return: int
+    run:
+        a :[2]int [0 0]
+        b :[2]int [1 2]
+        i :size_t 0U
+        while: i < 50000000U
+                if: length(a) != length(b)
+                    return: 1
+                a := b
+                i += 1U
+        return: a[0]
+Case:
+    return: int
+    run:
+        return: Measure\run()

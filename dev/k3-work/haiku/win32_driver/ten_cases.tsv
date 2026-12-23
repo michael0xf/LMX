@@ -1,0 +1,11 @@
+# case	test file	entry	expected exit	note
+test_in_data	test_in_data.lm2	CheckRefused\run	3	a value: the program answers its value 3
+walk_random_s1_negative_control	walk_random_s1_negative_control.lm2	WalkRandomCheck1\run	1	a value: the program answers 1 (negative control)
+skip_read	skip_read.lm2	SkipRead\run	abort	134 on Linux: a read of a skipped position ends aloud
+watchdog_past	watchdog.lm2	WatchdogCheck\past\run	abort	134 on Linux: SIGABRT, a deadline already past
+thread	thread.lm2	ThreadCheck\run	0	a Thread
+thread_methods	thread_methods.lm2	ThreadMethodsCheck\run	0	a Thread: the methods that the translation shells call
+mail	mail.lm2	MailCheck\run	0	mail
+executor_mail	executor_mail.lm2	ExecutorMailCheck\run	0	mail of the executor
+platform_file	platform_file.lm2	PlatformFileCheck\run	0	a file: the file calls of the kernel, with test_file beside
+enter_probe	enter_probe.lm2	EnterProbe\run	0	a value 0: the Thread current in R0 answers its arena

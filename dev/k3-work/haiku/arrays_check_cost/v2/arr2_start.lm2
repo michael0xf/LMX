@@ -1,0 +1,12 @@
+# arr2_start.lm2 (haiku, 23 December 2026; fable_pc's design: the same assignment in a loop inside the program, the receiver and the source
+# declared outside the loop, the result read after the loop; no loop at all: the start of the program alone (arrays declared as in the others))
+Measure:
+    return: int
+    run:
+        a :[1]int [0]
+        b :[1]int [1]
+        return: a[0]
+Case:
+    return: int
+    run:
+        return: Measure\run()

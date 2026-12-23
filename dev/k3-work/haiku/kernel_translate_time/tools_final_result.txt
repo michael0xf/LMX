@@ -1,0 +1,5 @@
+tool  runs  user_s per round (final)  min_user_s  median_user_s  elapsed_median_s  peak_MiB_median  exit_codes
+A  3  17.08 17.02 19.15  17.02  17.08  17.45  249.7  [0]
+B  3  29.42 28.71 31.58  28.71  29.42  29.86  384.6  [0]
+C  3  26.40 34.28 30.89  26.40  30.89  31.28  262.2  [0]
+ratio of medians user time: B/A = 1.722, C/A = 1.809, C/B = 1.050

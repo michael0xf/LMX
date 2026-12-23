@@ -1,0 +1,8 @@
+start_user_s = user time of arr2_start (no loop); empty_loop = the loop alone (N = 50000000)
+per round: bare = (nocheck - start)/N - empty_per_iter ; check = (check - nocheck)/N ; all in ns per iteration
+size  N  start_s(min/med)  empty_ns_iter(min/med)  nocheck_ns_iter(min/med)  check_ns(min/med)  bare_ns(min/med)  check_pct_of_bare(min/med)  check_pct_of_iter(min/med)  rc_nocheck_check
+1  50000000  0.97/1.10  -2.40/0.00  68.80/73.00  -4.60/0.60  50.00/73.00  -5.52/0.82  -5.49/0.82  [1]/[1]
+2  50000000  0.97/1.10  -2.40/0.00  64.60/78.40  -6.80/2.40  60.60/78.40  -8.46/3.66  -8.42/3.72  [1]/[1]
+4  50000000  0.97/1.10  -2.40/0.00  69.20/75.00  -10.80/1.20  49.80/76.00  -12.71/1.58  -12.71/1.60  [1]/[1]
+16  50000000  0.97/1.10  -2.40/0.00  72.20/82.40  -9.80/1.00  73.20/82.40  -12.01/1.21  -11.95/1.21  [1]/[1]
+256  5000000  0.97/1.10  -2.40/0.00  70.00/92.00  -12.00/-2.00  71.00/91.60  -12.77/-2.55  -12.77/-2.63  [1]/[1]

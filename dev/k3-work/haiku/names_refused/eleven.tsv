@@ -1,0 +1,12 @@
+# case	test file	entry	expected exit	note
+parser_service	parser_service.lm2	ParserServiceCheck\run	0	
+places_context	places_context.lm2	PlacesContextCheck\run	0	
+running	running.lm2	RunningCheck\run	0	
+executor	executor.lm2	ExecutorCheck\R0	0	
+executor_mail	executor_mail.lm2	ExecutorMailCheck\run	0	
+executor_close_deferred	executor.lm2	ExecutorCheck\watchdog\run	0	the close deferred by the watcher, its retry and one release
+enter_probe	enter_probe.lm2	EnterProbe\run	0	the Thread current in R0 answers its arena; PASS (coder probe)
+branch_copy	branch_copy.lm2	BranchCopy\run	0	a branch copied between arenas: ancestors are links of the chain, one copy for one Structure (semantics :2422)
+thread_stack	thread_stack.lm2	ThreadStackCheck\run	0	a Thread goes as deep as the main one: the kernel asks for its stack itself
+service_text	service_text.lm2	ServiceTextCheck\run	0	the service of text writes and reads as the place does, every source of the pair and of the printer
+context_type_block	context_type_block.lm2	ContextTypeBlock\run	0	a block of a TYPE under context: takes the values of the caller

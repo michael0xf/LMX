@@ -1,0 +1,61 @@
+include: "<stdio.h>"
+
+kinds:
+    case:
+        ulong:
+            return: int
+            of:
+                return: 4
+        ---
+        long:
+            return: int
+            of:
+                return: 3
+        ---
+        uint:
+            return: int
+            of:
+                return: 2
+        ---
+        int:
+            return: int
+            of:
+                return: 1
+        ---
+    ---
+Pick:
+    return: int
+    sum:
+        a :uint 1U
+        b :long 2
+        return: kinds\(choose(type(a + b)))\of()
+    one:
+        b :long 2
+        return: kinds\(choose(type(b)))\of()
+    two:
+        a :uint 2U
+        return: kinds\(choose(type(a)))\of()
+    sign:
+        c :char -56
+        r :int 0
+        if: c < 0
+            r := 1
+        return: r
+    fold:
+        r :int 0
+        if: (cast: (char) 200) < 0
+            r := 1
+        return: r
+    shift:
+        r :int 0
+        if: ((cast: (long) 1) << 31) > 0
+            r := 1
+        return: r
+    size:
+        return: (cast: (int) sizeof(long))
+main_part:
+    return: int
+    run:
+        c.printf("%d %d %d %d %d %d %d\n" Pick\sum() Pick\one() Pick\two() Pick\sign() Pick\fold() Pick\shift() Pick\size())
+        return: 0
+main_part\run()

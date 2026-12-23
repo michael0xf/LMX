@@ -62,8 +62,9 @@ Two ways; the choice is yours:
 
 ## Where our C depends on the compiler or the machine
 
+- Tried since: [ONE-TEXT-MANY-MACHINES.md](ONE-TEXT-MANY-MACHINES.md).
 - **`char` has the sign of the machine:** signed on x86 and on Apple's arm64, unsigned on Linux ARM. The kernel asks its own C (`types.lm2:425`), so a tool that runs where its product
-  runs is right; **a tool that writes C for another machine would type by its own sign.** 154 comparisons `<`, `>` of a `char` stand in the kernel. Whether one of them has a byte above 127 I have not read.
+  runs is right; **a tool that writes C for another machine would type by its own sign.** 153 comparisons `<`, `>` of a `char` stand in the kernel. Whether one of them has a byte above 127 I have not read.
 - **The width of `long`:** 4 bytes on Windows, 8 elsewhere. The same: right on its own machine only.
 - **`int` overflow, a shift by the width or more, division by zero:** C leaves them open. By the manuals an x86 traps on a division by zero and an arm64 answers 0. `Static` refuses them
   in constants; at run time nobody looks. On three paths (C, interpreter, SLJIT) such a test has no one answer.

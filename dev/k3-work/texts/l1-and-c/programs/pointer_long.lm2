@@ -1,0 +1,14 @@
+include: "<stdio.h>"
+
+Wide:
+    return: int
+    pointed:
+        a :long 5
+        p :@longlong @a
+        return: (cast: (int) p@)
+main_part:
+    return: int
+    run:
+        c.printf("%d\n" Wide\pointed())
+        return: 0
+main_part\run()

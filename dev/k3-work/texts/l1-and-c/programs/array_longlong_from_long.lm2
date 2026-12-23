@@ -1,0 +1,15 @@
+include: "<stdio.h>"
+
+Wide:
+    return: int
+    copied:
+        a :[3]long [1 2 3]
+        b :[3]longlong [0 0 0]
+        b := a
+        return: (cast: (int) b[2])
+main_part:
+    return: int
+    run:
+        c.printf("%d\n" Wide\copied())
+        return: 0
+main_part\run()

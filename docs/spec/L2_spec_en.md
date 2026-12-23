@@ -181,9 +181,8 @@ remain in the separate backing named by Lmx.storage. The logical record size is
 nor a C union. `uninit:T` contains only its TypeRef to the absence description:
 zero payload bytes and no reserved future T cell ([§3.1](#uninit-record-control)).
 
-In `x :int 10` the `int` Structure contains a field `x`. Its leaf is the record with
-TypeRef for int and value 10. The ordinary address-to-name table identifies `x`.
-The path `S\x` includes the type step for a ready, uninitialized or computed field
+`S: x :int 10` stores the named record `{int 10}` directly under S; there is no intermediate
+`int` field. The ordinary address-to-name table identifies `x`, and the path is `S\x`
 ([semantics](LMX_semantics.en.md#primitive-declaration-is-the-element)).
 
 For a genuine initialized record, p points to its first payload byte. The prefix
@@ -219,8 +218,8 @@ record's alignment; allocator padding is not payload or future initialized stora
 Static primitive, pointer and Array descriptions are shared across the process. A computed type retains the original structural expression, including its lexical context; each evaluation creates a description in the frame’s local type descriptor. No `[n0]`/`[e0]` name substitution or automatic process-wide interning is applied to that result. Local descriptions are ordinary Structures checked by `satisfies`. A type description remains available while a live value, returned result or admitted native binding needs it. Static `[][]int` and `[](2)int` are equivalent; `[]int` values of different lengths share a static requirement; `[2][3]int` and `[3][2]int` have distinct declared shapes. Variable names, initializer rows, actual lengths and reserve do not add type requirements. Bootstrapped meta-descriptions may use ordinary graph cycles.
 
 For a primitive/pointer T that permits uninitialized state, omitted initialization retains the language place's T
-requirement while the graph record refers to `uninit:T`. Absence is `nil: T`, or
-`nil` where T is known; it is distinct from truthiness and input `required` selection.
+requirement while the graph record refers to `uninit:T`. Absence is
+`nil`; it is distinct from truthiness and input `required` selection.
 The [migration guide](../../projects/kernel-runtime.md#type-layout) identifies old int-code sources
 and integration gates.
 
@@ -490,9 +489,9 @@ occurrences require an explicit index. The target's DATA variable places and
 order are known before filling them. Two same-named declarations at one level remain separate places; a bare name is ambiguous when both are in the considered set, and explicit `(i)` selects one. Reexecuting one source
 declaration in a loop or another call is distinct from duplicate declaration.
 
-There is one common argument sequence, not W/E candidates. Type-driven `lmx`
-expansion and operator consumption adjust that sequence at the current position.
-A produced `lmx` is processed after demand obtains it; the grouper must not
+There is one common argument sequence, not W/E candidates. The contents
+of an `lmx` link are grouped within their own region, and an operator consumes its sides
+at the current position. A produced `lmx` is processed after demand obtains it; the grouper must not
 execute unused actuals to precompute its final shape. Named/positional filling
 uses the prepared DATA positions and preserves source-order effects. Required
 admission and existing implicit binding act on that selected target; they do
@@ -729,7 +728,7 @@ All three receivers consume explicit sources through the common CODE argument
 mechanism, including when written inside DATA. `import` requires one or more
 sources, `copy` exactly one and `merge` two or more after common sequence
 processing. Pass a whole source as `@Source`: `copy(@A)`, `merge(@A @B)`.
-Computed `lmx` values follow the same recursive insertion rule; there is no
+The contents of a computed `lmx` are grouped within their own region; there is no
 single-source W/E alternative or target search. Needed source computations run
 once in demand order. P0 preserves the written receiver and does not execute it.
 
@@ -745,8 +744,8 @@ records, referents or lexical ancestors. Shared targets and cycles therefore
 retain their identities and parents. A copied method still uses its original
 parent/DATA. Destination slots are distinct: replacing one via an admitted
 `[]@` view does not replace the source slot, although a write through either
-alias to a shared record is visible through both. Names remain attached to
-slot addresses. The explicit `sys.changeParent` operation changes parent;
+alias to a shared record is visible through both. A name belongs to the
+value address. The explicit `sys.changeParent` operation changes parent;
 copying or grouping does not. New independent mutable records require their
 own ordinary construction.
 
@@ -769,15 +768,14 @@ exception. All other used mutable graph material is copied. Native reuse must
 still satisfy body/ABI compatibility; merge does not compile or register code,
 capture activation locals, extend stored stack lifetimes or duplicate external
 native resources. Each merge has its own map. This graph construction does not
-change explicit link-value copying, which shares the existing target; the ordinary actual-argument stream still expands lmx-links.
+change explicit link-value copying, which shares the existing target.
 
 Within one merge, the first source fixes model order. Later compatible matching
 fields replace the admitted values of those model places, retaining their
 types; new fields append. This overlay belongs to the merge operation. The enclosing graph may contain repeated fields. The receiving namespace
 is not an implicit model/source. The output field stream and any explicit
 collector keep the ordinary receiving contracts; a result of type `lmx`
-continues common processing after it is obtained. Neither grouping nor a named
-argument creates a universal exception to type-driven expansion.
+continues common processing after it is obtained.
 
 All addresses retain their ordinary lifetime/ownership obligations. Copy does
 not extend an arena lifetime, compile a body or register a native variant.
@@ -828,7 +826,7 @@ Explicit graph paths retain their visibility/access and do not execute a selecte
 initializer merely by reading its record.
 
 A raw pointer-slot replacement uses an admitted `[]@` view; it changes the stored
-address, not the name associated with that slot. Named typed-place assignment
+address, and name lookup then reads the name of the new value address. Named typed-place assignment
 instead changes value while retaining type. Later admission reads the current
 graph under the same contract.
 

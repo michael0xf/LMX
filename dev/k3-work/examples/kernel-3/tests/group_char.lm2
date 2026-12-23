@@ -1,0 +1,26 @@
+# group_char.lm2 (examples, 23 December 2026; written by mac-haiku from LMX_semantics :274, :400 and :2179).
+# A dense group of one TYPE: `char: a := 65, b := 66` is a named char containing a dense [2]char. The second group
+# of the same TYPE is `char: c := 67`. Occurrences of one name are counted from zero, so the groups are read as (0)char and (1)char.
+# Checks in order: a and b; write b := 68; a and b again; c of the second group; the length of the first group is 2.
+# run returns the number of the first check that fails, and 0 where all hold.
+GroupTypeCharPack:
+    char: a := 65, b := 66
+    char: c := 67
+GroupTypeChar:
+    import: @layout
+    return: int
+    run:
+        if: GroupTypeCharPack\(0)char\a != 65
+            return: 1
+        if: GroupTypeCharPack\(0)char\b != 66
+            return: 2
+        GroupTypeCharPack\(0)char\b := 68
+        if: GroupTypeCharPack\(0)char\a != 65
+            return: 3
+        if: GroupTypeCharPack\(0)char\b != 68
+            return: 4
+        if: GroupTypeCharPack\(1)char\c != 67
+            return: 5
+        if: length(GroupTypeCharPack\(0)char) != 2
+            return: 6
+        return: 0

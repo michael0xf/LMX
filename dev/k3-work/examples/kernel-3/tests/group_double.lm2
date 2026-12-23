@@ -1,0 +1,26 @@
+# group_double.lm2 (examples, 23 December 2026; written by mac-haiku from LMX_semantics :274, :400 and :2179).
+# A dense group of one TYPE: `double: a := 7.25, b := 8.25` is a named double containing a dense [2]double. The second group
+# of the same TYPE is `double: c := 9.25`. Occurrences of one name are counted from zero, so the groups are read as (0)double and (1)double.
+# Checks in order: a and b; write b := 3.25; a and b again; c of the second group; the length of the first group is 2.
+# run returns the number of the first check that fails, and 0 where all hold.
+GroupTypeDoublePack:
+    double: a := 7.25, b := 8.25
+    double: c := 9.25
+GroupTypeDouble:
+    import: @layout
+    return: int
+    run:
+        if: GroupTypeDoublePack\(0)double\a != 7.25
+            return: 1
+        if: GroupTypeDoublePack\(0)double\b != 8.25
+            return: 2
+        GroupTypeDoublePack\(0)double\b := 3.25
+        if: GroupTypeDoublePack\(0)double\a != 7.25
+            return: 3
+        if: GroupTypeDoublePack\(0)double\b != 3.25
+            return: 4
+        if: GroupTypeDoublePack\(1)double\c != 9.25
+            return: 5
+        if: length(GroupTypeDoublePack\(0)double) != 2
+            return: 6
+        return: 0

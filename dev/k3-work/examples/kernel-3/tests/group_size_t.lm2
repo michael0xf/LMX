@@ -1,0 +1,28 @@
+include: "<stddef.h>"
+
+# group_size_t.lm2 (examples, 23 December 2026; written by mac-haiku from LMX_semantics :274, :400 and :2179).
+# A dense group of one TYPE: `size_t: a := 7, b := 8` is a named size_t containing a dense [2]size_t. The second group
+# of the same TYPE is `size_t: c := 9`. Occurrences of one name are counted from zero, so the groups are read as (0)size_t and (1)size_t.
+# Checks in order: a and b; write b := 3; a and b again; c of the second group; the length of the first group is 2.
+# run returns the number of the first check that fails, and 0 where all hold.
+GroupTypeSizeTPack:
+    size_t: a := 7, b := 8
+    size_t: c := 9
+GroupTypeSizeT:
+    import: @layout
+    return: int
+    run:
+        if: GroupTypeSizeTPack\(0)size_t\a != 7
+            return: 1
+        if: GroupTypeSizeTPack\(0)size_t\b != 8
+            return: 2
+        GroupTypeSizeTPack\(0)size_t\b := 3
+        if: GroupTypeSizeTPack\(0)size_t\a != 7
+            return: 3
+        if: GroupTypeSizeTPack\(0)size_t\b != 3
+            return: 4
+        if: GroupTypeSizeTPack\(1)size_t\c != 9
+            return: 5
+        if: length(GroupTypeSizeTPack\(0)size_t) != 2
+            return: 6
+        return: 0

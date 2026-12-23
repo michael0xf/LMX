@@ -1,0 +1,28 @@
+include: "<stdint.h>"
+
+# group_uint8_t.lm2 (examples, 23 December 2026; written by mac-haiku from LMX_semantics :274, :400 and :2179).
+# A dense group of one TYPE: `uint8_t: a := 200, b := 201` is a named uint8_t containing a dense [2]uint8_t. The second group
+# of the same TYPE is `uint8_t: c := 202`. Occurrences of one name are counted from zero, so the groups are read as (0)uint8_t and (1)uint8_t.
+# Checks in order: a and b; write b := 203; a and b again; c of the second group; the length of the first group is 2.
+# run returns the number of the first check that fails, and 0 where all hold.
+GroupTypeUint8TPack:
+    uint8_t: a := 200, b := 201
+    uint8_t: c := 202
+GroupTypeUint8T:
+    import: @layout
+    return: int
+    run:
+        if: GroupTypeUint8TPack\(0)uint8_t\a != 200
+            return: 1
+        if: GroupTypeUint8TPack\(0)uint8_t\b != 201
+            return: 2
+        GroupTypeUint8TPack\(0)uint8_t\b := 203
+        if: GroupTypeUint8TPack\(0)uint8_t\a != 200
+            return: 3
+        if: GroupTypeUint8TPack\(0)uint8_t\b != 203
+            return: 4
+        if: GroupTypeUint8TPack\(1)uint8_t\c != 202
+            return: 5
+        if: length(GroupTypeUint8TPack\(0)uint8_t) != 2
+            return: 6
+        return: 0

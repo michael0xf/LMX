@@ -1,0 +1,26 @@
+# group_int.lm2 (examples, 23 December 2026; written by mac-haiku from LMX_semantics :274, :400 and :2179).
+# A dense group of one TYPE: `int: a := 7, b := 8` is a named int containing a dense [2]int. The second group
+# of the same TYPE is `int: c := 9`. Occurrences of one name are counted from zero, so the groups are read as (0)int and (1)int.
+# Checks in order: a and b; write b := 3; a and b again; c of the second group; the length of the first group is 2.
+# run returns the number of the first check that fails, and 0 where all hold.
+GroupTypeIntPack:
+    int: a := 7, b := 8
+    int: c := 9
+GroupTypeInt:
+    import: @layout
+    return: int
+    run:
+        if: GroupTypeIntPack\(0)int\a != 7
+            return: 1
+        if: GroupTypeIntPack\(0)int\b != 8
+            return: 2
+        GroupTypeIntPack\(0)int\b := 3
+        if: GroupTypeIntPack\(0)int\a != 7
+            return: 3
+        if: GroupTypeIntPack\(0)int\b != 3
+            return: 4
+        if: GroupTypeIntPack\(1)int\c != 9
+            return: 5
+        if: length(GroupTypeIntPack\(0)int) != 2
+            return: 6
+        return: 0

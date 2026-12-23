@@ -1,0 +1,16 @@
+# group_computed.lm2 (examples' addition, 23 December 2026; written by mac-haiku): a dense group whose second value is the result of
+# a method, `int: a := 7, b := g()`. The kernel does not write this form yet, so the row expects refused:15; the checks give 0 once it does.
+GroupTypeComputedPack:
+    int: a := 7, b := g()
+    return: int
+    g:
+        return: 8
+GroupTypeComputed:
+    import: @layout
+    return: int
+    run:
+        if: GroupTypeComputedPack\(0)int\a != 7
+            return: 1
+        if: GroupTypeComputedPack\(0)int\b != 8
+            return: 2
+        return: 0

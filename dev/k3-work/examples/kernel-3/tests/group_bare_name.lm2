@@ -1,0 +1,9 @@
+# group_bare_name.lm2 (examples' addition, 23 December 2026; written by mac-haiku): `S\a`, where a stands in a type group.
+# An element is reached only by its TYPE path (`S\int\a`), so the bare name is refused at translation: the row expects refused:11.
+GroupTypeBareNamePack:
+    int: a := 7, b := 8
+GroupTypeBareName:
+    import: @layout
+    return: int
+    run:
+        return: GroupTypeBareNamePack\a

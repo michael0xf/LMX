@@ -1,0 +1,26 @@
+# group_float.lm2 (examples, 23 December 2026; written by mac-haiku from LMX_semantics :274, :400 and :2179).
+# A dense group of one TYPE: `float: a := 7.5, b := 8.5` is a named float containing a dense [2]float. The second group
+# of the same TYPE is `float: c := 9.5`. Occurrences of one name are counted from zero, so the groups are read as (0)float and (1)float.
+# Checks in order: a and b; write b := 3.5; a and b again; c of the second group; the length of the first group is 2.
+# run returns the number of the first check that fails, and 0 where all hold.
+GroupTypeFloatPack:
+    float: a := 7.5, b := 8.5
+    float: c := 9.5
+GroupTypeFloat:
+    import: @layout
+    return: int
+    run:
+        if: GroupTypeFloatPack\(0)float\a != 7.5
+            return: 1
+        if: GroupTypeFloatPack\(0)float\b != 8.5
+            return: 2
+        GroupTypeFloatPack\(0)float\b := 3.5
+        if: GroupTypeFloatPack\(0)float\a != 7.5
+            return: 3
+        if: GroupTypeFloatPack\(0)float\b != 3.5
+            return: 4
+        if: GroupTypeFloatPack\(1)float\c != 9.5
+            return: 5
+        if: length(GroupTypeFloatPack\(0)float) != 2
+            return: 6
+        return: 0

@@ -1,0 +1,30 @@
+include: "<stdbool.h>"
+
+# group_bool.lm2 (examples, 23 December 2026; written by mac-haiku from LMX_semantics :274, :400 and :2179).
+# A dense group of one TYPE: `bool: a := 1, b := 0` is a named bool containing a dense [2]bool. The second group
+# of the same TYPE is `bool: c := 0`. Occurrences of one name are counted from zero, so the groups are read as (0)bool and (1)bool.
+# Checks in order: a and b; write b := 1; a and b again; c of the second group; the length of the first group is 2.
+# run returns the number of the first check that fails, and 0 where all hold.
+# bool has only two values, so its controls are partial: before the write b and c are both 0, and after it b equals a (1).
+# Every other pair of members differs.
+GroupTypeBoolPack:
+    bool: a := 1, b := 0
+    bool: c := 0
+GroupTypeBool:
+    import: @layout
+    return: int
+    run:
+        if: GroupTypeBoolPack\(0)bool\a != 1
+            return: 1
+        if: GroupTypeBoolPack\(0)bool\b != 0
+            return: 2
+        GroupTypeBoolPack\(0)bool\b := 1
+        if: GroupTypeBoolPack\(0)bool\a != 1
+            return: 3
+        if: GroupTypeBoolPack\(0)bool\b != 1
+            return: 4
+        if: GroupTypeBoolPack\(1)bool\c != 0
+            return: 5
+        if: length(GroupTypeBoolPack\(0)bool) != 2
+            return: 6
+        return: 0

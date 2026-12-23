@@ -1,0 +1,1 @@
+group_uint8_t	group_uint8_t.lm2	GroupTypeUint8T\run	0	dense group of uint8_t: two members read, one written and read back, a second group of uint8_t, length 2

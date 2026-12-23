@@ -1,0 +1,1 @@
+group_bool	group_bool.lm2	GroupTypeBool\run	0	dense group of bool: two members read, one written and read back, a second group of bool, length 2

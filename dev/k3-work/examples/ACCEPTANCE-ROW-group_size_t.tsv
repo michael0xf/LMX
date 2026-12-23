@@ -1,0 +1,1 @@
+group_size_t	group_size_t.lm2	GroupTypeSizeT\run	0	dense group of size_t: two members read, one written and read back, a second group of size_t, length 2

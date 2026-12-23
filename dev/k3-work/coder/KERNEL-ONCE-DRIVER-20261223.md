@@ -67,3 +67,21 @@ is built with `imprint`, and the text `tool.lm2` puts in place of `carried.lm2` 
 comment lines, three cells of the root, so every module after `Carried` stands three places earlier in the tool's graph than in
 a product without `imprint`. A taken method would read the wrong cell. So before the driver: **`carried.lm2` and its substitute
 are to have the same cells at the root** (mend: the file is the `immutable:` block alone, its comment inside the module).
+
+## The driver as it is to be written (after fable_pc's second answer, 23 December 08:10)
+
+The unit ASKS `Splice`; `sys.compile(@S)` is unchanged; every condition lives in that one answer.
+1. `splice.lm2`: a table row holds `graph` too; `Splice\…\held(arena, root)` answers the tool's own definitions or nothing:
+   the program name is `argv[0]` of `Thread\item_to_ref_lmx\launch` (ExecutorSettingsFields\mainArgs); `<name>.c` and
+   `<name>.lmx` beside it; the first piece of the C is the line `text <length> <fnv64> <N>` (N = root items of the text that are
+   not the program file's), matched against the `.lmx` (hash by `L1CName\fnv\hash`); the product's text (`sys.toLmx(root)`) has
+   the same first N root items, `Carried` and `Imprint` apart (the same count), and is not the whole of the tool's text; an entry
+   `Imprint` (the product stands on its part) takes nothing. One line says which condition failed.
+2. `walk.lm2` `named_path` (:8240-8265): for a taken callee no `reached`, no hole; where its mark says `graph`, a hole `T` that the
+   unit's fill writes as `(lm0_graph`, and `reads_graph[writing] := 1` (grown as `note` grows it). The address form (:9160) does
+   not enqueue a taken method either.
+3. `unit.lm2`: ask `Splice` once after the entries; `fill` knows the hole `T`; the answer is given out to the translator.
+4. `translator.lm2`: after the emitter, where something was taken, `Splice\…\join(tool C, product C)`.
+5. `tool.lm2`: writes the line `text <length> <fnv64> <N>` before every product's C (the text is then made before the C is written).
+   It holds no condition.
+6. `layout.lm2`: the walk's state holds the tool's C text, its table and their count.

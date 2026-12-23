@@ -887,6 +887,8 @@ immutable:
             r0 :int
             # the Structure whose code is the code of the root: the program's root, or the parsed source sys.translate looks at (it stands in the program's graph, so it has a parent)
             code_root :@KernelLmx
+            # the prototype lines of the program's methods a selected Structure calls; 0 in the translation of a whole program
+            protos :@LowerText
             # the methods whose form the walk does not write: an Array (the seam opens it empty) that each such method is recorded in, the walk going on; 0 where none is kept
             refused :@KernelLmx
             # the branch of an `os:` Structure that the unit is built for (the interned name `win` or `linux`'s `default` where 0): the walk reads the cells of that branch as the cells of the level that holds the `os:`

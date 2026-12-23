@@ -86,6 +86,12 @@ immutable:
                     at := at + 1U
                 state\callee := 0
                 # what of this graph the running program's C holds already is not walked (kernel/splice.lm2 held)
+                # a selected Structure (sys.translate): a method of the running program it calls is compiled already and gets a prototype line, not a body
+                state\protos := 0
+                if: outcome = 0 && state\code_root != 0 && state\code_root != root
+                    state\protos := LowerOut\to_ref_text\new()
+                    if: state\protos = 0
+                        outcome := 2
                 if: outcome = 0 && root != 0 && state\code_root = root && Splice\arena_root_text_size_table_count_to_int\held(arena root @(state\taken) @(state\taken_size) @(state\taken_table) @(state\taken_count) @(state\compared_text) unchanged) != 0
                     outcome := 2
                 main_text :@LowerText 0
@@ -226,6 +232,11 @@ immutable:
                                 looked := looked + 1U
                             if: Unit\arena_refused_word_node_to_int\note(arena @(state\unwritten) "a record of the layout has a field with no spelling" registry) = 0
                                 outcome := 1
+                if: outcome = 0 && declarations != 0 && state\protos != 0 && state\protos\used != 0U
+                    if: LowerOut\text_word_to_int\add(declarations "prototype:\n") != 0 || LowerOut\text_bytes_count_to_int\add(declarations state\protos\bytes state\protos\used) != 0
+                        outcome := 2
+                LowerOut\text_to_int\release(state\protos)
+                state\protos := 0
                 if: outcome = 1
                     errors@ := state\refused
                     unwritten@ := state\unwritten
@@ -679,6 +690,20 @@ immutable:
                     LowerOut\text_lmx_to_int\add(made Names\arena_address\lookup(arena (cast: (@) node)))
                     state\method := node
                     state\group := group
+                    if: state\protos != 0 && Unit\state_node_to_int\selected(state node) = 0
+                        named :@LowerText LowerOut\to_ref_text\new()
+                        if: named = 0 || LowerOut\text_lmx_to_int\add(named Names\arena_address\lookup(arena (cast: (@) top))) != 0 || LowerOut\text_char_to_int\put(named '\\') != 0
+                            return: 1
+                        if: Walk\state_group_text_to_int\chain(state group named) != 0 || LowerOut\text_char_to_int\put(named '\\') != 0 || Walk\state_node_text_to_int\written(state node named) != 0
+                            return: 1
+                        c_name :@char L1CName\name(path := named\bytes, path_count := named\used)
+                        LowerOut\text_to_int\release(named)
+                        if: c_name = 0
+                            return: 1
+                        LowerOut\text_char_to_int\put((cast: (@LowerText) gsinks[g]) '\002')
+                        LowerOut\text_word_to_int\add((cast: (@LowerText) gsinks[g]) c_name)
+                        LowerOut\text_char_to_int\put((cast: (@LowerText) gsinks[g]) '\n')
+                        Memory\address\free(c_name)
                     outcome :int Unit\state_list_key_to_int\visit(state node made\bytes 0U)
                     if: outcome = 0
                         state\writing := number_now
@@ -713,6 +738,16 @@ immutable:
                     holed := holed + 1U
                 if: r0sink != 0 && Unit\state_text_head_to_int\fill(state r0sink 0 1) != 0
                     return: 1
+                if: state\protos != 0
+                    stood :size_t 0U
+                    while: stood < groups
+                        if: gsinks[stood] != 0 && entry_kind[stood] = 0 && Unit\state_node_to_int\selected(state (cast: (@KernelLmx) gnodes[stood])) = 0
+                            headed_by :@LowerText (cast: (@LowerText) gsinks[stood])
+                            if: Unit\text_text_to_int\prototypes(state\protos headed_by) != 0
+                                return: 1
+                            LowerOut\text_to_int\release(headed_by)
+                            gsinks[stood] := 0
+                        stood := stood + 1U
                 Memory\address\free(entry_kind)
                 # the groups put together by module: those outside a named branch as they stand; after them, under the group `os:`,
                 # a group for every branch of the table of targets that has methods, holding its modules
@@ -845,6 +880,47 @@ immutable:
                     if: Names\arena_slot\lookup(arena slots + i) = name && Printer\arena_place\field(arena slots + i) = Printer\field\frame
                         return: (cast: (@KernelLmx) slots[i])
                     i := i + 1U
+                return: 0
+        ---
+        # whether a node stands under the code of the root: a method or a group of the selected Structure itself, not of the running program
+        state_node_to_int:
+            state :@WalkState
+            node :@KernelLmx
+            return: int
+            selected:
+                above :@KernelLmx node
+                while: above != 0 && above != state\code_root
+                    above := above\parent
+                return: (cast: (int) (above != 0))
+        ---
+        # the prototype lines of one group of the program: under each C name marked in its text (the byte 2, the name, a break) the head of the group, the lines between its own
+        # name and the first mark
+        text_text_to_int:
+            protos :@LowerText
+            sink :@LowerText
+            return: int
+            prototypes:
+                bytes :@char sink\bytes
+                head :size_t 0U
+                while: head < sink\used && bytes[head] != '\n'
+                    head := head + 1U
+                head := head + 1U
+                stop :size_t head
+                while: stop < sink\used && bytes[stop] != '\002'
+                    stop := stop + 1U
+                at :size_t stop
+                while: at < sink\used
+                    if: bytes[at] = '\002'
+                        name :size_t at + 1U
+                        end_at :size_t name
+                        while: end_at < sink\used && bytes[end_at] != '\n'
+                            end_at := end_at + 1U
+                        if: LowerOut\text_word_to_int\add(protos "    ") != 0 || LowerOut\text_bytes_count_to_int\add(protos bytes + name end_at - name) != 0
+                            return: 1
+                        if: LowerOut\text_word_to_int\add(protos ":\n") != 0 || LowerOut\text_bytes_count_to_int\add(protos bytes + head stop - head) != 0
+                            return: 1
+                        at := end_at
+                    at := at + 1U
                 return: 0
         ---
         state_sinks_wanted_out_to_int:

@@ -1,6 +1,6 @@
 # mac-haiku: start (texts, 23 December 2026)
 
-You are `mac-haiku` (max ultracode), the executor of the simpler part of the main work on the author's Mac, as `haiku` and `helper` are on the other machine: code, tests, documents. Searches go to `mac-finder`. `opus` leads; `mac`, `examples`, `mac-sonnet` and
+You are `mac-haiku` (max ultracode), who writes the simple code and the simple parts of others' code tasks on the author's Mac, as `haiku` and `helper` do on the other machine: edits, tests, mechanical changes of code and documents. Searches and catalogues go to `mac-finder`. `opus` leads; `mac`, `examples`, `mac-sonnet` and
 `texts` (the session mac-opus) hand you pieces. Read `AGENTS.md`, `READ.ME`, `AGENT_RULES.md` and `dev/k3-work/README-OTHER-MACHINE.md`.
 
 - Your folder is `dev/k3-work/mac-haiku/`; share it with `sh tools/k3_share.sh mac-haiku "message"`. `main` only. Without a task that names it, nothing of others' folders,

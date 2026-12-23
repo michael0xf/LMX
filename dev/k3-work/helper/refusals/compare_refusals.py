@@ -70,18 +70,22 @@ def tool_of(case):
     p = os.path.join(G, 'j156', case, 'tool.out')
     if not os.path.exists(p):
         return None, None, 'no tool.out for the case'
-    lines = open(p, encoding='utf-8', errors='replace').read().replace('\r', '').split('\n')
+    lines = [l.strip() for l in open(p, encoding='utf-8', errors='replace').read().replace('\r', '').split('\n')]
     exit_code = None
     for l in lines:
-        m = re.match(r'^tool: exit (\d+)', l.strip())
+        m = re.match(r'^tool: exit (\d+)', l)
         if m:
             exit_code = int(m.group(1))
-    words = lines[0].strip() if lines else ''
+    # the tool's own progress lines (`tool: text: ...`, `tool: exit K`) are not words; the words of the refusal are the other lines
+    plain = [l for l in lines if l and not l.startswith('tool:') and not l.startswith('L1Unit prints')]
+    words = plain[0] if plain else None
+    tool_lines = [l for l in lines if l and not l.startswith('tool: text:') and not l.startswith('tool: exit')]
     verdict = ''
     rp = os.path.join(G, 'j156', case, 'result.tsv')
     if os.path.exists(rp):
         verdict = open(rp, encoding='utf-8', errors='replace').read().split('\t')[-1].strip()
-    return exit_code, words, verdict
+    tool_note = ' / '.join(tool_lines)[:220]
+    return exit_code, words, verdict + ' | tool: ' + tool_note
 
 
 def main():

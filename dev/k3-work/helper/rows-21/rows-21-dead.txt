@@ -1,0 +1,3 @@
+case	test file	reason
+not-compared	not-compared.lm2	no entry: the preparation wrote program.lm2 with a syntax error (missing separator), so the exit 9 is the preparation's, not the test file's
+pair-refused	pair-refused.lm2	no entry: the preparation wrote program.lm2 with a syntax error (missing separator), so the exit 9 is the preparation's, not the test file's

@@ -1,0 +1,26 @@
+rows printed by sys.translate: 121; matching the table and the tool, number and words: 100; not matching: 21
+rows with no printed line (the program did not reach them): 0 []
+rows sys.translate cannot stand for: 1
+  CANNOT refused_eq N=9: sys.translate cannot stand: no graph (the source is not read as LMX)
+not matching:
+  test_expression N=15: sys.translate: 0 errors (the source translates)
+  test_unreadable N=15: sys.translate: 0 errors (the source translates)
+  refused_eq N=9: sys.translate cannot stand: no graph (the source is not read as LMX)
+  refused_test_zero N=16: sys.translate: 0 errors (the source translates)
+  refused_test_no_input N=17: sys.translate: 0 errors (the source translates)
+  refused_test_of_requirement N=16: sys.translate: 0 errors (the source translates)
+  int_pow N=15: words differ: sys "a form is not written yet: sign item" / tool "a form is not written yet: sign 0"
+  arrays_growth_int_m07 N=11: sys.translate: 0 errors (the source translates)
+  arrays_growth_pointer_m14 N=11: sys.translate: 0 errors (the source translates)
+  arrays_growth_structure_m20 N=11: sys.translate: 0 errors (the source translates)
+  registry_mixed N=15: sys.translate: 0 errors (the source translates)
+  refused_test_in_code N=16: sys.translate: 0 errors (the source translates)
+  refused_test_throws N=16: sys.translate: 0 errors (the source translates)
+  refused_test_returns_two N=16: sys.translate: 0 errors (the source translates)
+  refused_test_returns_minus N=16: sys.translate: 0 errors (the source translates)
+  refused_test_requirement_two N=16: sys.translate: 0 errors (the source translates)
+  refused_test_requirement_minus N=16: sys.translate: 0 errors (the source translates)
+  refused_test_second N=16: sys.translate: 0 errors (the source translates)
+  refused_test_override N=16: sys.translate: 0 errors (the source translates)
+  refused_test_two_calls N=16: sys.translate: 0 errors (the source translates)
+  refused_pointer_long N=11: sys.translate: 0 errors (the source translates)

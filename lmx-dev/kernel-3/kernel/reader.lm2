@@ -1609,7 +1609,9 @@ immutable:
                     while: end_at < stop && state\text[end_at] != '}'
                         end_at := end_at + 1U
                 state\at := end_at
-                return: Reader\state_list_text_count_to_int\comment(state home state\text + (at + 1U) end_at - at - 1U)
+                # the blanks before the end of a comment are spacing, whichever end follows: the line end or the brace (the line end has dropped its own already)
+                comment_end :size_t Scan\text_end_index_start_to_size_t\trimmed_end(state\text end_at at + 1U)
+                return: Reader\state_list_text_count_to_int\comment(state home state\text + (at + 1U) comment_end - at - 1U)
             # the head of a square operation: the sign right after its [, an atom, or the head of a Frame when a colon is glued after it (`[*: 1:0]`); what follows it in the square
             # is square-level (element, piece): no word or number heads a Frame there
             square_head:
@@ -1970,7 +1972,8 @@ immutable:
                     state\column_count := 1U
                     state\column_room := 8U
                 if: comment_mark != 0
-                    if: Reader\state_list_text_count_to_int\comment(state list text + (at + 2U) comment_close - at - 2U) != 0
+                    comment_text_end :size_t Scan\text_end_index_start_to_size_t\trimmed_end(text comment_close at + 2U)
+                    if: Reader\state_list_text_count_to_int\comment(state list text + (at + 2U) comment_text_end - at - 2U) != 0
                         return: 1
                     state\at := comment_close
                     return: 0

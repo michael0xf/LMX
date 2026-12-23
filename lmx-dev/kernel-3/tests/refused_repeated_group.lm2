@@ -1,0 +1,12 @@
+# two Structures of one name at one level: a path that names it without an occurrence is refused (LMX_semantics :2118), neither the first nor the last is chosen
+RefusedRepeatedGroup:
+    import: @layout
+    Pair:
+        x :int 1
+    ---
+    Pair:
+        x :int 2
+    ---
+    return: int
+    run:
+        return: Pair\x

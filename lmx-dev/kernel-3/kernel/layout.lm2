@@ -775,6 +775,8 @@ immutable:
             # the indexes of the names that the lists of the CODE declare (Walk state_container_to_ref_index): a few, the lists the walk is in and those that hold it; scope_age says which was used last
             scopes :@ScopeIndex
             scope_age :size_t
+            # the entries of the scope cache by the hash of their container: 128 slots, each the index of an entry plus one, 0 empty
+            scope_table :@size_t
             # the lists of the places of the containers, one row for each container asked about (PlaceList), found by the address
             # of the container in a table of row addresses (open addressing; the rows never move; the table doubles when half full)
             places :@@
@@ -873,6 +875,8 @@ immutable:
             want_context :int, mod_context :int
             # the Structure whose cells hold the input found by want_at (the group, a modifier block or a block of a TYPE): where its graph path starts
             want_holder :@KernelLmx
+            # the stand-in of the imprint where the asker names it (a module among the entries): its methods are written last, after its class takes its place; 0 none
+            stand_in :@KernelLmx
             # 1 where the declaration whose TYPE the walk could not tell is declared by a TYPE of C (a door: its TYPE is the adapter's), 0 where the TYPE word is none that the walk knows: kept_door is the answer of kept, unknown_door the one that find gives with its answer 2
             kept_door :int, unknown_door :int
             # the TYPE word of that declaration, carried beside the two

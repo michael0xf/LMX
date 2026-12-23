@@ -1,4 +1,4 @@
-# the address of an element of an Array of Structures held by value is not written yet (15)
+# a copy into an element of an Array of Structures held by value is not written yet (15)
 RefusedStructureElement:
     import: @layout
     Model:
@@ -6,5 +6,5 @@ RefusedStructureElement:
     return: int
     run:
         xs :[2]Model
-        p :@Model @xs[1]
+        xs[1] := @Model
         return: 0

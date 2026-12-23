@@ -504,20 +504,47 @@ immutable:
                             return: 1
                 return: 0
         ---
+        arena_lmx_to_ref_lmx:
+            arena :@KernelArena
+            root :@KernelLmx
+            return: @KernelLmx
+            # the module `Imprint`, the stand-in of the imprint: a field of the root, or of a modifier's block there (`immutable:` holds the kernel's modules); 0 where
+            # the sources have none
+            stand_in:
+                cells :@@ (cast: (@@) root\storage)
+                i :size_t 0U
+                while: i < length(root)
+                    name :@KernelLmx Names\arena_slot\lookup(arena cells + i)
+                    if: name != 0
+                        if: Printer\arena_name_word\equals(arena name "Imprint") != 0
+                            return: (cast: (@KernelLmx) cells[i])
+                        if: Modifiers\arena_name_to_int\modifier(arena name) != 0 && Records\value\type_of((cast: (@byte) cells[i])) = Types\arena_to_ref_lmx\structure(arena)
+                            found :@KernelLmx Tool\arena_lmx_to_ref_lmx\stand_in(arena (cast: (@KernelLmx) cells[i]))
+                            if: found != 0
+                                return: found
+                    i := i + 1U
+                return: 0
+        ---
         arena_root_made:
             arena :@KernelArena
             root :@KernelLmx
+            stand_in :@KernelLmx
             made_out :@@
             return: int
             # THE PROGRAM COMPILED BY THE OPERATOR: one call, with the address of the root of the one graph in an Array of one (its code
             # is R0). The operator answers an ordinary Structure and prints nothing: a refused source is told by its `errors`, which are
             # reported here with their place, and no C is made. The answer in made_out@, 0 done; else the tool's exit
             compile:
-                entries :@KernelLmx RuntimeRecords\arena_parent_count\create_array(arena, 0, 1U)
+                count :size_t 1U
+                if: stand_in != 0
+                    count := 2U
+                entries :@KernelLmx RuntimeRecords\arena_parent_count\create_array(arena, 0, count)
                 if: entries = 0
                     return: 10
                 slots :@@ (cast: (@@) entries\storage)
                 slots[0] := root
+                if: stand_in != 0
+                    slots[1] := stand_in
                 made :@KernelLmx sys.compile(arena entries)
                 if: made = 0
                     return: 10
@@ -533,29 +560,6 @@ immutable:
                     return: 15
                 made_out@ := made
                 return: 0
-        ---
-        reads_reads_to_int:
-            first :@KernelLmx
-            second :@KernelLmx
-            return: int
-            # 1 where two records of reads are one: as many entries, and each the same numbers
-            same:
-                if: first = 0 || second = 0
-                    return: 0
-                if: length(first) != length(second)
-                    return: 0
-                first_entries :@@ (cast: (@@) first\storage)
-                second_entries :@@ (cast: (@@) second\storage)
-                at :size_t 0U
-                while: at < length(first)
-                    one :@KernelLmx (cast: (@KernelLmx) first_entries[at])
-                    two :@KernelLmx (cast: (@KernelLmx) second_entries[at])
-                    if: length(one) != length(two)
-                        return: 0
-                    if: Memory\left_right_count\compare((cast: (@char) one\storage) (cast: (@char) two\storage) length(one) * sizeof(size_t)) != 0
-                        return: 0
-                    at := at + 1U
-                return: 1
         ---
         arena_root_reads_out:
             arena :@KernelArena
@@ -656,52 +660,38 @@ immutable:
                 # 2. THE SOURCES, read into one graph
                 root_read :@ 0
                 replaced :int 0
-                if: result = 0
-                    result := Tool\arena_components_folder_path_instead_place_replaced_whole_index_root\read(arena components sources_folder program_path 0 0 @replaced whole index @root_read)
-                root :@KernelLmx (cast: (@KernelLmx) root_read)
-                # 3. THE PROGRAM COMPILED
-                made_read :@ 0
-                if: result = 0
-                    result := Tool\arena_root_made\compile(arena root @made_read)
-                # 3a. THE IMPRINT, where the recipe names the file of the stand-in: the class of the part the C reads takes its place, and
-                #     the program is read and compiled once more. The class is written from the reads of the first compilation; it must read
-                #     no place of its own, or the part it builds would not be enough: the second reads are the first ones, or the tool refuses
+                # the recipe's line: the part stands alone and no text is read. The binary knows it from the module `Carried` (carried.lm2), in whose file's place this one stands
+                alone :@LowerText 0
                 if: result = 0 && imprint != 0
                     if: Records\value\type_of((cast: (@byte) imprint)) != Types\arena_to_ref_lmx\characters(arena)
                         result := 6
-                    built :@LowerText LowerOut\to_ref_text\new()
-                    if: result = 0 && built = 0
-                        result := 3
-                    first :@SysCompileFields 0
-                    if: result = 0
-                        first_made :@KernelLmx (cast: (@KernelLmx) made_read)
-                        first := (cast: (@SysCompileFields) first_made\storage)
-                        if: Tool\arena_root_reads_out\builder(arena root first\reads built) != 0
-                            Platform\text\line("tool: the imprint: the part of the graph or its class is not made")
-                            result := 14
-                    if: result = 0
-                        LowerOut\text_to_int\release(whole)
-                        LowerOut\text_to_int\release(index)
-                        whole := LowerOut\to_ref_text\new()
-                        index := LowerOut\to_ref_text\new()
-                        if: whole = 0 || index = 0
+                    else:
+                        alone := LowerOut\to_ref_text\new()
+                        if: alone = 0 || LowerOut\text_word_to_int\add(alone "immutable:\n    Carried:\n        text:\n            return: int\n            alone:\n                return: 1\n") != 0
+                            result := 3
+                if: result = 0
+                    held_place :@KernelLmx 0
+                    if: alone != 0
+                        held_place := Names\arena_bytes_count\intern(arena "carried.lm2" 11U)
+                        if: held_place = 0
                             result := 3
                     if: result = 0
-                        result := Tool\arena_components_folder_path_instead_place_replaced_whole_index_root\read(arena components sources_folder program_path imprint built @replaced whole index @root_read)
-                    if: result = 0 && replaced != 1
-                        Platform\text\line("tool: the imprint: the file the recipe names is not among the sources exactly once")
+                        result := Tool\arena_components_folder_path_instead_place_replaced_whole_index_root\read(arena components sources_folder program_path held_place alone @replaced whole index @root_read)
+                if: result = 0 && imprint != 0 && replaced != 1
+                    Platform\text\line("tool: the imprint: carried.lm2 is not among the sources exactly once")
+                    result := 14
+                root :@KernelLmx (cast: (@KernelLmx) root_read)
+                # 3. THE PROGRAM COMPILED, once. EVERY PRODUCT CARRIES THE PART OF ITS GRAPH THAT ITS C READS: the stand-in of the imprint is named to the operator, which
+                # writes its methods last, when every read of the graph is noted, after the class of the part has taken its place
+                stand_in :@KernelLmx 0
+                if: result = 0
+                    stand_in := Tool\arena_lmx_to_ref_lmx\stand_in(arena root)
+                    if: stand_in = 0
+                        Platform\text\line("tool: the imprint: the sources have no module Imprint, so the product could carry no part of its graph")
                         result := 14
-                    if: result = 0
-                        root := (cast: (@KernelLmx) root_read)
-                        result := Tool\arena_root_made\compile(arena root @made_read)
-                    if: result = 0
-                        second_made :@KernelLmx (cast: (@KernelLmx) made_read)
-                        second :@SysCompileFields (cast: (@SysCompileFields) second_made\storage)
-                        if: Tool\reads_reads_to_int\same(first\reads second\reads) = 0
-                            Platform\text\line("tool: the imprint: its class reads the graph itself, so the part it builds would not be enough")
-                            result := 14
-                    if: built != 0
-                        LowerOut\text_to_int\release(built)
+                made_read :@ 0
+                if: result = 0
+                    result := Tool\arena_root_made\compile(arena root stand_in @made_read)
                 made :@KernelLmx (cast: (@KernelLmx) made_read)
                 answer :@SysCompileFields 0
                 if: result = 0

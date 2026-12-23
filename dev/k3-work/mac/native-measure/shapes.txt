@@ -1,4 +1,6 @@
-window: starts after 0 s
-rows 1966; signatures by TYPE 830; machine shapes 275
-without: 1421616 bytes; with rows and shape thunks: 1511008 bytes, +89392 (6.3 %)
-window: over, exit 0, peak 0 MiB
+rows 1966; signatures by TYPE 830; machine shapes 280
+without: 1421616 bytes; with rows and shape thunks: 1511136 bytes, +89520 (6.3 %)
+rows with one chain array, depth 3: 1560544 bytes, +138928 (9.8 %)
+rows with one chain array, depth 5: 1576976 bytes, +155360 (10.9 %)
+packed rows with one chain array, depth 3: 1544112 bytes, +122496 (8.6 %), beside the table without chains +32976 (2.3 %)
+packed rows with one chain array, depth 4: 1544112 bytes, +122496 (8.6 %), beside the table without chains +32976 (2.3 %)

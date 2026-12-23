@@ -70,6 +70,14 @@ M1, cases fold_quotient and long_numerals (rows in dev/k3-work/mac-haiku/). That
   prints "refused by L1Unit: a cast TYPE that is not one system TYPE name ... at the name cast"; the scalar case does
   not. The first reason and exit 11 are right. Look at it with the cast item: what of the refused method L1Unit still
   reads.
+- Native entries, state 23 December evening (replaces the chain note above): fable_pc ruled: rows {entry, number of the
+  machine shape, ORDINAL of the Structure in the order the product's graph is built from its text}, sorted by ordinal,
+  no chain; one thunk per shape (pointers to data `void *`, a function pointer its own class, other TYPEs by C name,
+  records their own): 280 shapes, +89,520 bytes (6.3 %). The thunk needs the entry as a 4th parameter; names
+  lm_native_rows, lm_native_row_count, lm_native_thunks. The product builds from <binary>.lmx, so ordinals are counted
+  on the graph of the written text. Opus: begin with the shapes' names, row order, how a method finds its row; thunks
+  after yes or an hour without a no; prove rows cannot come apart from methods (first, middle, last called, each system)
+  and the kernel's C equal from generation 2 to 3.
 - Lengths: not mine (coder, sonnet).
 
 ### Order since 23 December, ~15:30 (opus)

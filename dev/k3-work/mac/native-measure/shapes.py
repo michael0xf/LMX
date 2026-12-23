@@ -11,7 +11,10 @@ fnptr = set(re.findall(r"typedef[^;{}]*\(\s*\*\s*([A-Za-z_]\w*)\s*\)\s*\(", text
 
 def klass(t):
     t = t.strip()
-    if "(" in t or "*" in t or t in fnptr:
+    # fable_pc's exact classes: a pointer to a function is a class of its own, a pointer to data is `void *`
+    if "(" in t or t in fnptr:
+        return "lmx_fn"
+    if "*" in t:
         return "void *"
     return " ".join(w for w in t.split() if w not in ("const", "volatile"))
 
@@ -22,7 +25,7 @@ for s in data["signatures"]:
 rows = data["rows"]
 print(f"rows {len(rows)}; signatures by TYPE {len(data['signatures'])}; machine shapes {len(shapes)}")
 
-thunks = []
+thunks = ["typedef void (*lmx_fn)(void);"]
 for (ret, params), n in shapes.items():
     kinds = ", ".join(params) or "void"
     args = ", ".join(f"*({p} *)actuals[{i}]" for i, p in enumerate(params))
@@ -50,3 +53,21 @@ def size(name, block):
 base = size("without", [])
 got = size("shaped", thunks + table)
 print(f"without: {base} bytes; with rows and shape thunks: {got} bytes, +{got - base} ({100 * (got - base) / base:.1f} %)")
+# fifth's form of 23 December: rows {entry, shape, at, depth}, all chains in one uint array
+for depth in (3, 5):
+    chained = ["typedef struct { void * entry; unsigned int shape, at, depth; } lmx_row;",
+               f"static const unsigned int lmx_chains[{depth * len(rows)}] = {{ " + ", ".join(["1U"] * (depth * len(rows))) + " };",
+               f"static const lmx_row lmx_rows[{len(rows)}] = {{"]
+    chained += [f"    {{ (void *){r['name']}, {of_sig[r['sig']]}U, {i * depth}U, {depth}U }}," for i, r in enumerate(rows)]
+    chained += ["};"] + table[table.index("};") + 1:] + ["void * lmx_chains_keep(void) { return (void *)lmx_chains; }"]
+    other = size(f"chain{depth}", thunks + chained)
+    print(f"rows with one chain array, depth {depth}: {other} bytes, +{other - base} ({100 * (other - base) / base:.1f} %)")
+# the same with the row packed to 16 bytes: entry, shape and depth in 16 bits each, the start of the chain in 32
+for depth in (3, 4):
+    packed = ["typedef struct { void * entry; unsigned short shape, depth; unsigned int at; } lmx_row;",
+              f"static const unsigned int lmx_chains[{depth * len(rows)}] = {{ " + ", ".join(["1U"] * (depth * len(rows))) + " };",
+              f"static const lmx_row lmx_rows[{len(rows)}] = {{"]
+    packed += [f"    {{ (void *){r['name']}, {of_sig[r['sig']]}U, {depth}U, {i * depth}U }}," for i, r in enumerate(rows)]
+    packed += ["};"] + table[table.index("};") + 1:] + ["void * lmx_chains_keep(void) { return (void *)lmx_chains; }"]
+    other = size(f"packed{depth}", thunks + packed)
+    print(f"packed rows with one chain array, depth {depth}: {other} bytes, +{other - base} ({100 * (other - base) / base:.1f} %), beside the table without chains +{other - got} ({100 * (other - got) / base:.1f} %)")

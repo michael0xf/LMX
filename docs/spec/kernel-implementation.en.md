@@ -521,7 +521,7 @@ and [L2 representation](L2_spec_en.md#uninit-record-control). The old question's
 Stable Structure descriptors and descriptor/index Array-element references are independent
 contracts; they do not turn an absent primitive into allocated payload storage.
 
-The ordinary typed-absence value is `nil: T`, or `nil` where inferred; nil checks observe the
+The ordinary typed-absence value is `nil` where the TYPE is inferred; nil checks observe the
 place's real initialization state. `required` separately demands the current call's explicit actual. No initial zero, random value, or special blanket error is
 invented, and no nonexistent payload is read merely to inspect absence.
 An omitted input is not automatically required solely because its description has no default:

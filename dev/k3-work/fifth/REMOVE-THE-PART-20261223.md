@@ -64,3 +64,7 @@ The seed's second file, `seed/linux/lmx.lmx`, comes from step B's own self-build
 a third caller of the writer was renamed); `build_from_seed.sh` on a seed of `lmx.c` (2,655,426 bytes), `lmx.lmx` (2,883,029 bytes) and `lmx.build` reproduces
 itself. The tool's peak went from 187 to 247 MiB with the text read at its start. **Then laid on 95a739610** (`walk.lm2` changed there, in other lines): not rerun.
 
+**What of the 247 MiB stays after the start** (by reading, not measured): the file's text and the reader's document are freed (`Stub program_to_ref_lmx`,
+`L1Graph`); the graph stays in the program's arena with its name rows, spellings and their indexes, and so does whatever the Builder allocated there and no longer uses,
+since the stub's Thread runs no turn and is never collected.
+

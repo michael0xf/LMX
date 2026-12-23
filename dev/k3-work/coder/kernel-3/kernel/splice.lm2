@@ -280,8 +280,13 @@ immutable:
                         Memory\address\free(c)
                         return: 1
                     rows :size_t 0U
-                    if: Splice\text_count_table_to_int\pieces(c c_size made @rows) != 0
-                        why := "the C beside the program is not marked"
+                    # a C of the tool ends with its main: one that was cut off, or whose marks were lost, does not
+                    marked :int 0
+                    if: Splice\text_count_table_to_int\pieces(c c_size made @rows) = 0 && rows != 0U
+                        last_row :@size_t made + (rows - 1U) * (cast: (size_t) Splice\word\width)
+                        marked := (cast: (int) (last_row[Splice\word\kind] = (cast: (size_t) Splice\kind\main_body)))
+                    if: marked = 0
+                        why := "the C beside the program is not marked to its end"
                         Memory\address\free(made)
                     else:
                         text@ := c

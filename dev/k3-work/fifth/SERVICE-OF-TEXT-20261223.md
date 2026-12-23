@@ -72,10 +72,15 @@ portions of 200): **1958 sources read, 1956 give one text in place and by the se
    in the canonical one, and nothing lists the live arenas of the process; a sibling's or a child's address looks as a number does. Asked of fable_pc for the test.
 2. **D approved:** a join adds its rows to the made indexes (names by address, spellings, `TYPE` rows by target). Written: `names.lm2`, `ownership.lm2`, `types.lm2`,
    `tests/join_index.lm2`.
-3. **Why a hand-made Thread got no reply (by reading; a probe is prepared):** `awaited` leaves as soon as `Thread item_to_int running(asker)` is 0, and only `enter` sets
-   it; `make_current` does not. Such a Thread looks once and leaves. The stub enters its Thread, so a program's own Thread waits as it should.
+3. **Why a hand-made Thread gets no reply: not found yet.** What I wrote here before (only `enter` marks a Thread running, so `awaited` gives up) was wrong: the probe
+   reads `running` = 1 before `enter`, and `enter` changes nothing. The service takes the ask and answers it (the send says ok); the asker waits out its whole limit and
+   accepts no reply. A second probe prints what `awaited` sees in the mail.
 
 **fable_pc (08:29):** no test beyond `find`; an address it does not place is a number to the copier, carried as it is; «refused where another live arena holds it» cannot be
 kept and no rule asks for it (a service reference given to a child, :2862, is such an address). Decided by `find` alone, never by the cell's TYPE or the look of the
 number. Written in `graph_transfer.lm2` (the pointer's target and the relocation pass), case `tests/copy_address.lm2`.
+
+**Passed by translation (08:35, 08:38):** `join_index` (200 joins, both indexes verified after each, the table that stood is the table that stands), `copy_address` (a
+sibling's address arrives unchanged), `mail`, `memory`, `ownership`, `types_arenas`, `names_index`, `name_identity`, `pointer_part`, `parser_service`, `branch_copy`,
+`deliver_letter`, `executor_mail`. **Owed:** the time and peak of 1400 sources in one turn (waits for an empty machine; before the mend: 86 s, 1.6 GiB).
 

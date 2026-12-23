@@ -22,6 +22,17 @@ made later is GIVEN the branch at its making: the maker puts into the child's gr
 immutable branches of the maker that its entry reads»; its list is one branch today. Not the canonical arena's root: data does not enter a Thread by a common root
 (LMX_semantics: no hidden shared R0 context; R0 is not global storage), and the table is graph data that fromLmx replaces. Numerals of a row are read as written.
 
+**The child's shell and its graph pointer** (fable_pc's (b) and two points; read in the generated C, nothing run). A child is given the path only: a root and an `Operations`
+with as many fields as the maker's, `signs` at its own number as the original `independent: immutable` reference, names bound, every other slot the ABSENCE record.
+One method walks the maker's own graph along the path and builds it; the parser's service calls it.
+(1) Today a general entry computes `lm0_graph = Calls\lexical_graph\root(lexical)`, and `lexical` is the parent of the node the body is bound to
+(`Calls arena_graph_result invoke`); `ParserService start` binds `serve` to a root, so the pointer is 0. **D**: the maker makes the child's graph as a node UNDER the shell
+root and binds the body to it: `lexical` is the shell root, and so is `lm0_graph`. The stub's R0 reads its Thread's graph directly and needs nothing. The interpreter's
+Thread stands in the program's own arena and owns the whole graph: its node goes under the program's root, no shell.
+(2) A read of a place not given ends aloud with the input and the method (`Records owner_index_method_input_to_ref`: no such field, or a skipped position); a slot holding 0
+would answer null, so the shell's other slots hold the absence record, as the part of a graph does already. The completeness proof is cheap: a script over a product's C
+follows from the entry of `serve` every function that takes `lm0_graph` and lists the field-number paths it reads; the list must be `signs` alone. It runs beside the form gate.
+
 **The imprint.** A property of the product: the tool writes the class whether the recipe has the line or not. One rule: the part the C reads, the table in it, then the
 text where the recipe names none. After the text is read, Threads made from then on are given the branch of the new graph; the first part is released when no Thread made
 from it lives. Nothing is put again, and one graph stands for a Thread at any moment. A smaller part for a product that reads its text is an optimisation and waits.

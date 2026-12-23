@@ -169,7 +169,7 @@ immutable:
                     return: 0
                 if: Printer\arena_value_to_int\written(arena (cast: (@byte) slot@)) = 0
                     return: 0
-                given :@KernelLmx Printer\arena_record_part_to_ref_lmx\text(arena Printer\arena_slot_to_ref_byte\recorded(arena slot) 0 Printer\part\value 0U)
+                given :@KernelLmx Printer\arena_record_part_to_ref_lmx\text(arena Printer\arena_slot_to_ref_byte\recorded(arena slot) Printer\part\value 0U)
                 if: given = 0
                     return: 1
                 bytes :@char (cast: (@char) given\storage)

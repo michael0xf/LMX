@@ -2646,7 +2646,7 @@ immutable:
                                 LowerOut\text_to_int\release(element_text)
                                 return: Walk\state_form_to_int\note(state "array_element")
                             while: elements < length(record_array)
-                                element_item :@KernelLmx Printer\arena_record_part_to_ref_lmx\text(arena record_value 0 Printer\part\element elements)
+                                element_item :@KernelLmx Printer\arena_record_part_to_ref_lmx\text(arena record_value Printer\part\element elements)
                                 if: element_item = 0 || length(element_item) = 0U
                                     LowerOut\text_to_int\release(element_text)
                                     return: 2
@@ -2778,7 +2778,7 @@ immutable:
                         stored := stored + 1U
                         continue
                     if: by_record != 0
-                        each_item :@KernelLmx Printer\arena_record_part_to_ref_lmx\text(arena record_value 0 Printer\part\element stored)
+                        each_item :@KernelLmx Printer\arena_record_part_to_ref_lmx\text(arena record_value Printer\part\element stored)
                         if: each_item = 0
                             LowerOut\text_to_int\release(element_text)
                             return: 2
@@ -3491,7 +3491,7 @@ immutable:
                 else:
                     if: held_kind != Printer\field\record
                         return: 2
-                    typed_part := Printer\arena_record_part_to_ref_lmx\text(arena Printer\arena_slot_to_ref_byte\recorded(arena state\want_cell) 0 Printer\part\type 0U)
+                    typed_part := Printer\arena_record_part_to_ref_lmx\text(arena Printer\arena_slot_to_ref_byte\recorded(arena state\want_cell) Printer\part\type 0U)
                 if: typed_part = 0 || length(typed_part) = 0U
                     return: 2
                 if: LowerOut\text_lmx_to_int\add(text typed_part) != 0
@@ -3596,12 +3596,12 @@ immutable:
                         header_kind :int Printer\arena_place\field(arena state\want_cell)
                         if: header_kind = Printer\field\record || header_kind = Printer\field\declaration
                             header_value :@byte Printer\arena_slot_to_ref_byte\recorded(arena state\want_cell)
-                            header_head :@KernelLmx Printer\arena_record_part_to_ref_lmx\text(arena header_value Names\arena_slot\lookup(arena state\want_cell) Printer\part\name 0U)
+                            header_head :@KernelLmx Writer\arena_name_colon_to_ref_lmx\text(arena Names\arena_slot\lookup(arena state\want_cell) 1)
                             header_typed :@KernelLmx 0
                             if: header_kind = Printer\field\declaration
                                 header_typed := Walk\state_slot_at_to_ref_lmx\written(state state\want_cell 1U)
                             else:
-                                header_typed := Printer\arena_record_part_to_ref_lmx\text(arena header_value 0 Printer\part\type 0U)
+                                header_typed := Printer\arena_record_part_to_ref_lmx\text(arena header_value Printer\part\type 0U)
                             if: header_head = 0 || header_typed = 0 || length(header_typed) = 0U
                                 state\wanted := state\want_name
                                 Walk\state_form_to_int\note(state "header_type")
@@ -3630,7 +3630,7 @@ immutable:
                                 if: header_kind = Printer\field\declaration
                                     header_given := Walk\state_slot_at_to_ref_lmx\written(state state\want_cell 2U)
                                 else:
-                                    header_given := Printer\arena_record_part_to_ref_lmx\text(arena header_value 0 Printer\part\value 0U)
+                                    header_given := Printer\arena_record_part_to_ref_lmx\text(arena header_value Printer\part\value 0U)
                                 if: header_given = 0 || LowerOut\text_word_to_int\add(text " ") != 0 || LowerOut\text_lmx_to_int\add(text header_given) != 0
                                     return: 2
                         else:
@@ -8350,7 +8350,7 @@ immutable:
                 if: field = Printer\field\record
                     held_value :@byte Printer\arena_slot_to_ref_byte\recorded(arena cell)
                     if: Printer\arena_value_to_int\written(arena held_value) != 0
-                        source_text :@KernelLmx Printer\arena_record_part_to_ref_lmx\text(arena held_value 0 Printer\part\value 0U)
+                        source_text :@KernelLmx Printer\arena_record_part_to_ref_lmx\text(arena held_value Printer\part\value 0U)
                         if: source_text = 0
                             return: 2
                         if: LowerOut\text_lmx_to_int\add(text source_text) != 0

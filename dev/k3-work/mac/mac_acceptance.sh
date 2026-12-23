@@ -26,6 +26,7 @@ printf '#!/bin/sh\nexec shasum -a 256 "$@"\n' > "$WORK/bin/sha256sum"
 chmod +x "$WORK/bin/timeout" "$WORK/bin/sha256sum"
 sed -e 's/ulimit -v \$((1212 \* 1024)) && //g' \
     -e 's/ || { \[ "\$(jobs -rp | wc -l)" -gt 0 \].*; }; do sleep/; do sleep/' \
+    -e 's/| wc -l)$/| wc -l | tr -d " ")/' \
     -e "s|^HERE=.*|HERE=$ROOT/tools/lmx_dev|" \
     -e 's|\*) echo "the out folder is to stand under.*|*) ;;|' \
     -e "s|^export TCC=.*|export TCC=$TCC|" \

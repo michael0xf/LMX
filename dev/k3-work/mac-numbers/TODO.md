@@ -32,8 +32,7 @@ every case with code of its own breaks. Say this to opus with the files.
 
 ## The operation question (opus, 23 December; page dev/k3-work/texts/forms/OPERATION-QUESTION.md)
 
-Step 1 shared (57201a6fb), proof on the Mac in its message. Then step 2 (`typed` with the walk's rule as it is; the walk's `infix`,
-`prefixed`, `suffixed`, `conditional` ask it), step 6 (the table of common TYPEs), then the rows: fable_pc's form of 23 December (a
+Steps 1 and 2 shared (cb3532505), proofs on the Mac in their messages. Next step 6 (the table of common TYPEs), then the rows: fable_pc's form of 23 December (a
 `case` branch per TYPE under a Structure per sign; the sign's row gains its address; result = the branch's `return:`).
 Conditions: C signs print the same C byte for byte; calls within one per cent of 3 084 418 627 on the kernel of cd3ae8d89
 (count1.sh, instrument_counts_mac.py in build/mac-numbers: remake them if build/ is gone).

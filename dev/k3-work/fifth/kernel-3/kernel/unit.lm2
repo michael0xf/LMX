@@ -209,9 +209,9 @@ immutable:
             out :@LowerText
             return: int
             entry:
-                # the two methods of the stub under the root: the module named `Stub`; in it the groups named `start` and `finish` (the formals of
-                # a method are the DATA of its group, and the two have different formals: so each is a group of one method, kernel/stub.lm2); in
-                # each group its method (arena_state_slot_to_ref_lmx\method_of). A group itself is no entry for the walk: given for one, it writes
+                # the methods of the stub under the root: the module named `Stub`; in it the groups named `open`, `begin` and `finish` (the formals of
+                # a method are the DATA of its group, and they have different formals: so each is a group of one method, kernel/stub.lm2), and the
+                # group `start` of the module `Imprint`; in each group its method (arena_state_slot_to_ref_lmx\method_of). A group itself is no entry for the walk: given for one, it writes
                 # the header of its module and reaches what the method calls, and the method is not written (the thirteenth run, 20 December)
                 open :@KernelLmx 0
                 begin :@KernelLmx 0

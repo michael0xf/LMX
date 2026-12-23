@@ -1027,13 +1027,20 @@ immutable:
         # block, which the asker holds
         arena_member_to_ref_ref:
             arena :@KernelArena
-            member :@@
+            block :@KernelLmx
+            at :size_t
             name :@@KernelLmx
+            held :@@
             return: @@
-            # the cell member of the block: an atom declares its own name and has no value; `a := v` declares a, whose value stands in the slot returned; any other cell declares none. Through name the
-            # name declared, 0 where the cell declares none or the left of `:=` is no word; returns the slot of the value, 0 where there is none
+            # the member at of the group block: block is the Frame of a block that declares, whose cells are its members, or the dense Array record that stands for a group of literals, whose elements are
+            # its members and whose names are bound to their addresses. An atom declares its own name and has no value; `a := v` declares a, whose value stands in the slot returned; an element of the
+            # record has its name and its value, which is written into the slot held as a record of the element's TYPE (where held is 0 no record is made and 0 is returned). Through name the name
+            # declared, 0 where the cell declares none or the left of `:=` is no word
             value:
                 name@ := 0
+                if: Records\value\type_of((cast: (@byte) block)) != Types\arena_to_ref_lmx\structure(arena)
+                    return: element()
+                member :@@ (cast: (@@) block\storage) + at
                 field :int Printer\arena_place\field(arena member)
                 if: field = Printer\field\atom
                     name@ := Names\arena_slot\lookup(arena member)
@@ -1046,6 +1053,20 @@ immutable:
                             name@ := Names\arena_slot\lookup(arena (cast: (@@) operation\storage))
                         return: (cast: (@@) operation\storage) + 1U
                 return: 0
+            # the element at of a dense Array record; 0 where the record is no dense Array or memory is short
+            element:
+                target :@KernelLmx Arrays\arena_description\dense(arena Records\value\type_of((cast: (@byte) block)))
+                if: target = 0
+                    return: 0
+                place :@byte (cast: (@byte) block\storage) + at * Types\item\bytes(target)
+                name@ := Names\arena_address\lookup(arena (cast: (@) place))
+                if: held = 0
+                    return: 0
+                record :@byte Records\arena_description_source\write(arena target place)
+                if: record = 0
+                    return: 0
+                held@ := (cast: (@) record)
+                return: held
         ---
         arena_slot_to_int:
             arena :@KernelArena

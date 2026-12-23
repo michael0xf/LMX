@@ -1523,13 +1523,14 @@ immutable:
                     member :@@ (inner + at)
                     state\list := block
                     state\index := at
-                    if: Printer\arena_place\field(arena member) != Printer\field\atom
-                        member_name :@KernelLmx 0
-                        member_value :@@ Builder\arena_member_to_ref_ref\value(state\arena member @member_name)
-                        if: member_value != 0
-                            if: Unit\state_slot_key_to_int\root(state member_value key) != 0
-                                return: 1
-                        else:
+                    member_name :@KernelLmx 0
+                    member_held :@ 0
+                    member_value :@@ Builder\arena_member_to_ref_ref\value(state\arena block at @member_name @member_held)
+                    if: member_value != 0
+                        if: Unit\state_slot_key_to_int\root(state member_value key) != 0
+                            return: 1
+                    else:
+                        if: Printer\arena_place\field(arena member) != Printer\field\atom
                             if: Unit\state_list_key_at_to_int\cell(state block key at) != 0
                                 return: 1
                     at := at + 1U

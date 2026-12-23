@@ -1,0 +1,16 @@
+include: "<stddef.h>"
+
+# Program 1 of fable_pc's three (haiku, 23 December 2026): the turns of the root. Turns has a place n (0) and a method run that counts its turns.
+# By the book (17.7: a turn scheduled again begins at the ordinary entry) the answer is 3. Written as the acceptance writes a case: the entry is
+# Turns\run, which the preparation makes the root call.
+Turns:
+    import: @layout
+    return: int
+    n :int 0
+    run:
+        Turns\n := Turns\n + 1
+        Platform\text_code\line("turn, the place holds" Turns\n)
+        if: Turns\n < 3
+            sys.endturn()
+        return: Turns\n
+end: Turns

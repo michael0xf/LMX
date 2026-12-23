@@ -1,0 +1,28 @@
+include: "<stddef.h>"
+
+# Program 2 of fable_pc's three (haiku, 23 December 2026): a post block in a method's body, both Structures in the same graph. Service has value
+# and the method compute (value * 2); Sink has got (0), value and the method accept (got := value); Client's run holds a post block with an ask
+# block (Service\compute(value := 6)) and an answer block (Sink\accept), then returns Sink\got. The text is as fable_pc wrote it.
+Service:
+    value :int
+    return: int
+    compute:
+        return: value * 2
+end: Service
+Sink:
+    got :int 0
+    value :int
+    accept:
+        Sink\got := value
+end: Sink
+Client:
+    import: @layout
+    return: int
+    run:
+        post:
+            ask:
+                Service\compute(value := 6)
+            answer:
+                Sink\accept
+        return: Sink\got
+end: Client

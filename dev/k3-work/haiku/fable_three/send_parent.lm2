@@ -1,0 +1,13 @@
+include: "<stddef.h>"
+
+# Program 3 of fable_pc's three (haiku, 23 December 2026): send to the parent, the guide's own example (html/LMX_semantics_guide.en.md, section 8.1):
+# the root's method sets a :int 7, then sends exit(exit_code: a; stdout: ""; stderr: ""), then returns. The guide says the message carries exit_code 7.
+# The body is written exactly as the guide writes it (a bare return), so that a refusal of that form is the result.
+SendParent:
+    import: @layout
+    return: int
+    run:
+        a :int 7
+        send: exit(exit_code: a; stdout: ""; stderr: "")
+        return
+end: SendParent

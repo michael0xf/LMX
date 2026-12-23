@@ -1,0 +1,11 @@
+include: "<stddef.h>"
+
+# Hello of probe 2 of slice 3 (haiku, 23 December 2026, for fifth). The repository has no tests/hello, so this one-line program stands for it: the
+# generation-3 tool translates it, and its launch method prints the probe line before the translation.
+HelloProbe:
+    import: @layout
+    return: int
+    run:
+        Platform\text\line("hello from the probe")
+        return: 0
+end: HelloProbe

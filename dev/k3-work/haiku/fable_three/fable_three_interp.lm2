@@ -1,0 +1,15 @@
+include: "<stddef.h>"
+
+# The three programs of fable_pc as interpreter texts (haiku, 23 December 2026; made by make_interp_case.py from the three .lm2 files).
+# Each check expects -1, which no program gives: the check prints the value the interpreter got as "another value", or its refusal.
+FableThreeInterp:
+    import: @layout
+    return: int
+    run:
+        failed :int 0
+        failed := failed + InterpreterCheck\text_expected_rule_to_int\program("\nTurns:\n    import: @layout\n    return: int\n    n :int 0\n    run:\n        Turns\\n := Turns\\n + 1\n        if: Turns\\n < 3\n            sys.endturn()\n        return: Turns\\n\nend: Turns\nmain:\n    return: int\n    run:\n        return: Turns\\run()\n", -1, 0)
+        failed := failed + InterpreterCheck\text_expected_rule_to_int\program("\nService:\n    value :int\n    return: int\n    compute:\n        return: value * 2\nend: Service\nSink:\n    got :int 0\n    value :int\n    accept:\n        Sink\\got := value\nend: Sink\nClient:\n    import: @layout\n    return: int\n    run:\n        post:\n            ask:\n                Service\\compute(value := 6)\n            answer:\n                Sink\\accept\n        return: Sink\\got\nend: Client\nmain:\n    return: int\n    run:\n        return: Client\\run()\n", -1, 0)
+        failed := failed + InterpreterCheck\text_expected_rule_to_int\program("\nSendParent:\n    import: @layout\n    return: int\n    run:\n        a :int 7\n        send: exit(exit_code: a; stdout: \"\"; stderr: \"\")\n        return\nend: SendParent\nmain:\n    return: int\n    run:\n        return: SendParent\\run()\n", -1, 0)
+        Platform\text_code\line("fable three interpreter: failed" failed)
+        return: failed
+end: FableThreeInterp

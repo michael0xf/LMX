@@ -1,0 +1,3 @@
+thread_stack	PASS	0	0	(no output) [none]
+interpreter_check	FAIL	0	1	interpreter check: failed  2 [stdout]
+service_text	PASS	0	0	differ 0 [stdout]

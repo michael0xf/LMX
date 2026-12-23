@@ -1,0 +1,22 @@
+include: "<stddef.h>"
+
+# Probe 1b of slice 3 (haiku, 23 December 2026, for fifth): the Structure build: stands OUTSIDE immutable: as a block of its own (ProbeRecordBuild,
+# holding the place stage), and the rest of the module ProbeRecordMixed (import, set, get, run) stays under immutable:. A module cannot be
+# declared twice under one name, so the Structure takes the name of its own block. Expected value of the program's exit: 1.
+ProbeRecordBuild:
+    build:
+        stage :int 0
+immutable:
+    ProbeRecordMixed:
+        import: @layout
+        return: int
+        set:
+            ProbeRecordBuild\build\stage := 1
+            return: 0
+        get:
+            return: ProbeRecordBuild\build\stage
+        run:
+            if: ProbeRecordMixed\set() != 0
+                return: 2
+            return: ProbeRecordMixed\get()
+    end: ProbeRecordMixed

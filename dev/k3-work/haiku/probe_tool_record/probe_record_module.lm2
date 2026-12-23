@@ -1,0 +1,20 @@
+include: "<stddef.h>"
+
+# Probe 1 of slice 3 (haiku, 23 December 2026, for fifth, asked for Opus): a module NOT under immutable:, with one declared Structure build:
+# holding one place, stage. The method set writes ProbeRecordModule\build\stage := 1, the method get reads it back, and run calls both and
+# returns the value read: expected 1. The entry is ProbeRecordModule\run, so the exit of the program is the value (the expectation is 1).
+ProbeRecordModule:
+    import: @layout
+    return: int
+    build:
+        stage :int 0
+    set:
+        ProbeRecordModule\build\stage := 1
+        return: 0
+    get:
+        return: ProbeRecordModule\build\stage
+    run:
+        if: ProbeRecordModule\set() != 0
+            return: 2
+        return: ProbeRecordModule\get()
+end: ProbeRecordModule

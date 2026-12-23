@@ -1,0 +1,11 @@
+case	expected	status	last line of the compiler output (win32 build)
+physical	0	NOT-BUILT	lmx.c:64122: error: identifier expected
+graph_tool_types	0	NOT-BUILT	lmx.c:63337: error: identifier expected
+absent_places	0	NOT-BUILT	lmx.c:63206: error: identifier expected
+float_midpoint	0	NOT-BUILT	tcc: error: undefined symbol 'strtof'
+float_printer	0	NOT-BUILT	tcc: error: undefined symbol 'strtold'
+zeroed_object	0	NOT-BUILT	lmx.c:1521: error: include file 'pthread.h' not found
+layout_scalar	0	NOT-BUILT	lmx.c:1523: error: invalid array size
+layout_scalar_wrong	cc:refused	CC-COMPILED	(no compiler output: the C built)
+prototype_result	0	NOT-BUILT	tcc: error: undefined symbol '__atomic_store_1'
+implicit_declaration	cc:refused	CC-COMPILED	lmx.c:63163: warning: implicit declaration of function 'sqrt'

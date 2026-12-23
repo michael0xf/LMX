@@ -1,0 +1,20 @@
+include: "<stddef.h>"
+
+# Probe 1c of slice 3 (haiku, 23 December 2026, for fifth): the same module as probe 1, but the whole module, its Structure build: included, is
+# under immutable:. It tells whether a place of a Structure written by a method can be declared under immutable: at all. Expected exit: 1.
+immutable:
+    ProbeRecordImmutable:
+        import: @layout
+        return: int
+        build:
+            stage :int 0
+        set:
+            ProbeRecordImmutable\build\stage := 1
+            return: 0
+        get:
+            return: ProbeRecordImmutable\build\stage
+        run:
+            if: ProbeRecordImmutable\set() != 0
+                return: 2
+            return: ProbeRecordImmutable\get()
+    end: ProbeRecordImmutable

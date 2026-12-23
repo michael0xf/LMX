@@ -23,6 +23,9 @@ immutable:
             # own body, to its caller, where it is a call that failed
             thrown :int 6
             leaving :int 7
+            # the turn ends: `sys.endturn()`, or the Thread of the run is stopped. It goes back through every call, no `catch` meets it, and the run answers 0. The
+            # interpreter does not leap as the compiled program does: its frames hold memory that it gives back on the way out
+            ended :int 8
         ---
         state_rule_to_int:
             state :@InterpreterState
@@ -1448,6 +1451,8 @@ immutable:
                     return: casted()
                 if: Printer\arena_name_word\equals(arena word "sizeof") != 0
                     return: sized()
+                if: Printer\arena_name_word\equals(arena word "sys.endturn") != 0 && length(holder) = 0U
+                    return: Interpreter\flows\ended
                 if: Printer\arena_name_word\equals(arena word "length") != 0 && length(holder) = 1U
                     measured :@byte Interpreter\state_slot_to_ref_byte\arrayed(state (cast: (@@) holder\storage))
                     if: measured != 0
@@ -2120,6 +2125,9 @@ immutable:
                 taken :int -1
                 at :size_t 0U
                 while: at < length(code)
+                    # between the operations of the program the interpreter reads for itself whether its Thread still runs (html/LMX_semantics 17.7)
+                    if: Thread\item_to_int\running(Thread\ref_lmx\current()) = 0
+                        return: Interpreter\flows\ended
                     # a comment, a blank, a Mix mark and a disabled cell are no statement, as to the translator's walk
                     field :int Printer\arena_place\field(state\arena cells + at)
                     if: field = Printer\field\comment || field = Printer\field\skip || field = Printer\field\mark || field = Printer\field\string_mark || field = Printer\field\disabled_mark || field = Printer\field\disabled_group || field = Printer\field\disabled_square
@@ -2732,7 +2740,7 @@ immutable:
                         if: flow = Interpreter\flows\next && frame\procedure != 0
                             Memory\destination_value_count\fill(state\result 0 sizeof(StaticValue))
                             flow := Interpreter\flows\returned
-                        if: flow != Interpreter\flows\returned && flow != Interpreter\flows\refused && flow != Interpreter\flows\memory && flow != Interpreter\flows\thrown
+                        if: flow != Interpreter\flows\returned && flow != Interpreter\flows\refused && flow != Interpreter\flows\memory && flow != Interpreter\flows\thrown && flow != Interpreter\flows\ended
                             flow := Interpreter\state_rule_to_int\refuse(state "a method that ends without return: is not interpreted yet")
                 state\frame := caller
                 Memory\address\free(frame\declarers)
@@ -2786,6 +2794,10 @@ immutable:
                         at := at + 1U
                     if: flow = Interpreter\flows\next
                         flow := Interpreter\state_group_method_from_count_to_int\entered(state group method 0U count 0)
+                        if: flow = Interpreter\flows\ended
+                            Memory\destination_value_count\fill(result 0 sizeof(StaticValue))
+                            result\state := Static\states\known
+                            flow := Interpreter\flows\returned
                         if: flow = Interpreter\flows\thrown
                             # the name of the failure goes back in the result, for the build to say it
                             if: state\thrown != 0

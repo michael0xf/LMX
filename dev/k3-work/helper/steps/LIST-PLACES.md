@@ -76,3 +76,20 @@ before не функция одного контейнера. structure(state he
   nothing by itself.
 - **Decision (Opus, 23 December):** stop. Stage 1 is thrown away; Q5 and Q1 stay as they are; no second road for the
   re-entry. The finding is recorded here.
+
+## The chain from the builder to occurrence (walk.lm2 on HEAD d132b46da; the lines of that file)
+
+- `state_places_build\build` (2121): `classify(state head …, base(state head))` → `state_head_to_ref_lmx\base` (6771) →
+  `state_head_to_ref_lmx\structure` (6790).
+- `state_places_build\build` (2124, a head with `@` levels): `state_head_to_ref_lmx\structure` (6722).
+- `state_places_build\build` (2126, no levels): `state_head_to_ref_lmx\pointed` (6793) → `structure` (6798).
+- `state_head_to_ref_lmx\structure` (6722): `state_name_to_ref_lmx\structure(state tail)` (6734, 6762).
+- `state_name_to_ref_lmx\structure` (6041): for each holder from `state\method` (or `state\origin`) upward through the parents:
+  `state_holder_name_to_size_t\occurrence(state holder name -1 0 1 0 0)` (6062): the count of the Structures named `name` in
+  that holder (frames 1); above one, the name is ambiguous at that level. Then `state_holder_name_to_ref_lmx\level`.
+
+What the builder wants there: the TYPE that the head word of a frame names, as the walk sees it from its place (`state\method`,
+`state\origin` and their parents), and whether that name is a single Structure on each of those levels. The record that the
+builder is handed (the cell's name and kind) holds neither: both depend on the scope the walk stands in and on the other cells
+of those levels. So the making of a list needs, for each level, the count of the Structures of that name, and it can take that
+count from the cells of the level in its own pass over them (the pass it already makes), not by asking a list.

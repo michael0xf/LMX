@@ -1,0 +1,16 @@
+# a method lists Missing in throws: but throws NotChosen, which its list does not name; run catches Missing, so the call is not the fault and the translator refuses this file with 11 (S:1673, errors: a throw: of a name that is not in the method's throws)
+RefusedThrowUndeclared:
+    Failing:
+        return: int
+        fail:
+            throws: Missing
+            throw: NotChosen()
+    ---
+    return: int
+    run:
+        int: value := 0
+        catch:
+            Missing:
+                value := 1
+        Failing\fail()
+        return: 42

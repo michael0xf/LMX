@@ -1,0 +1,556 @@
+include: "<stddef.h>"
+
+# The part of a graph that a set of places needs, made a graph of its own (the author, 20 December 2026: the tool takes a ready graph; so
+# the part is first a ready graph). A place is its path, the numbers of the fields from the root. The copy keeps every Structure on a
+# path at its full length, its TYPE, its names and its parents; a cell at the end of a path is copied; every other cell is a skipped
+# position, the cell the Reader makes for `a,,c` (html/LMX_grammar.en.md:410), so that a later field keeps its position, sys.toLmx
+# prints the part and sys.fromLmx reads it back. A Structure at the end of a path has its length and only skips, unless a longer path
+# goes into it. The copy stands in the arena of the graph; the graph is not written to.
+immutable:
+    GraphPart:
+        import: @layout
+        arena_numbers_starts_lengths_count:
+            arena :@KernelArena
+            numbers :@size_t
+            starts :@size_t
+            lengths :@size_t
+            count :size_t
+            root :@KernelLmx
+            way :@size_t
+            deepest :size_t
+            return: @KernelLmx
+            # the part of the graph at root for the count places: numbers holds their numbers one after another, place p from starts[p],
+            # lengths[p] of them. way is room for the path of the Structure being copied, deepest numbers. THE PART IS CLOSED under the references
+            # of its own contents: a Structure whose reference a place of it holds, or a read of the code obtains, is held whole, at its own place
+            # under the Structures above it, once, and every reference to it is directed to its copy (html LMX_semantics :2424, :2937: one map
+            # keeps sharing and cycles). A TYPE that names such a Structure is interned again with the copy. 0 where memory is short, a place leads
+            # through a cell that is no Structure, or a reference stays outside the part
+            select:
+                if: arena = 0 || root = 0 || way = 0
+                    return: 0
+                state :@GraphPartState GraphPart\arena_lmx\open(arena root)
+                if: state = 0
+                    return: 0
+                state\numbers := numbers
+                state\starts := starts
+                state\lengths := lengths
+                state\count := count
+                state\way := way
+                state\deepest := deepest
+                made :@KernelLmx GraphPart\state_to_ref_lmx\build(state)
+                GraphPart\state\close(state)
+                return: made
+        ---
+        arena_lmx_to_ref_lmx:
+            arena :@KernelArena
+            source :@KernelLmx
+            return: @KernelLmx
+            # a copy of the Structure and of everything under it, made in arena by the same one map, with no parent: what a Thread is given at its making. 0 where
+            # memory is short or a reference of it leaves it
+            copied:
+                if: arena = 0 || source = 0
+                    return: 0
+                state :@GraphPartState GraphPart\arena_lmx\open(arena source)
+                if: state = 0
+                    return: 0
+                numbers :@size_t (cast: (@size_t) Memory\count_size\allocate(1U sizeof(size_t)))
+                starts :@size_t (cast: (@size_t) Memory\count_size\allocate(1U sizeof(size_t)))
+                lengths :@size_t (cast: (@size_t) Memory\count_size\allocate(1U sizeof(size_t)))
+                way :@size_t (cast: (@size_t) Memory\count_size\allocate(64U sizeof(size_t)))
+                made :@KernelLmx 0
+                if: numbers != 0 && starts != 0 && lengths != 0 && way != 0
+                    # one place of no number: the Structure itself, whole
+                    starts[0] := 0U
+                    lengths[0] := 0U
+                    state\numbers := numbers
+                    state\starts := starts
+                    state\lengths := lengths
+                    state\count := 1U
+                    state\way := way
+                    state\deepest := 64U
+                    state\quiet := 1
+                    made := GraphPart\state_to_ref_lmx\build(state)
+                Memory\address\free(numbers)
+                Memory\address\free(starts)
+                Memory\address\free(lengths)
+                Memory\address\free(way)
+                GraphPart\state\close(state)
+                if: made != 0
+                    made\parent := 0
+                return: made
+        ---
+        arena_lmx:
+            arena :@KernelArena
+            root :@KernelLmx
+            return: @GraphPartState
+            open:
+                state :@GraphPartState (cast: (@GraphPartState) Memory\count_size\allocate(1U sizeof(GraphPartState)))
+                if: state = 0
+                    return: 0
+                state\arena := arena
+                state\root := root
+                state\whole := (cast: (@GraphToolTable) Memory\count_size\allocate(1U sizeof(GraphToolTable)))
+                state\needed := (cast: (@GraphToolTable) Memory\count_size\allocate(1U sizeof(GraphToolTable)))
+                state\made := (cast: (@GraphToolTable) Memory\count_size\allocate(1U sizeof(GraphToolTable)))
+                state\filled := (cast: (@GraphToolTable) Memory\count_size\allocate(1U sizeof(GraphToolTable)))
+                state\by := (cast: (@size_t) Memory\count_size\allocate(5U sizeof(size_t)))
+                if: state\whole = 0 || state\needed = 0 || state\made = 0 || state\filled = 0 || state\by = 0
+                    GraphPart\state\close(state)
+                    return: 0
+                return: state
+        ---
+        table:
+            table :@GraphToolTable
+            return: int
+            release:
+                if: table = 0
+                    return: 0
+                Memory\address\free(table\met)
+                Memory\address\free(table\table)
+                Memory\address\free(table)
+                return: 0
+        ---
+        state:
+            state :@GraphPartState
+            return: int
+            close:
+                GraphPart\table\release(state\whole)
+                GraphPart\table\release(state\needed)
+                GraphPart\table\release(state\made)
+                GraphPart\table\release(state\filled)
+                GraphPart\table\release(state\seen)
+                Memory\address\free(state\copies)
+                Memory\address\free(state\by)
+                Memory\address\free(state)
+                return: 0
+            # how many Structures each kind of reference brought into the part whole, said where any did
+            told:
+                if: state\quiet = 0 && state\by[0] + state\by[1] + state\by[2] + state\by[3] + state\by[4] != 0U
+                    Platform\text_code\line("the part of a graph: Structures whole for a read that obtains one" (cast: (int) state\by[0]))
+                    Platform\text_code\line("the part of a graph: Structures whole for a TYPE that names one" (cast: (int) state\by[1]))
+                    Platform\text_code\line("the part of a graph: Structures whole for a pointer that holds one" (cast: (int) state\by[2]))
+                    Platform\text_code\line("the part of a graph: Structures whole for a cell that refers to one" (cast: (int) state\by[3]))
+                    Platform\text_code\line("the part of a graph: Structures whole for a name that is one" (cast: (int) state\by[4]))
+                return: 0
+        ---
+        state_to_ref_lmx:
+            state :@GraphPartState
+            return: @KernelLmx
+            build:
+                # a place of no number is the root itself, obtained: the part is the whole graph
+                p :size_t 0U
+                while: p < state\count
+                    if: state\lengths[p] = 0U
+                        state\why := 0
+                        if: GraphPart\state_lmx\taken(state state\root) != 0
+                            return: 0
+                    p := p + 1U
+                # 1. what the part holds, marked again while a mark brings more
+                state\changed := 1
+                while: state\changed != 0
+                    state\changed := 0
+                    GraphPart\table\release(state\seen)
+                    state\seen := (cast: (@GraphToolTable) Memory\count_size\allocate(1U sizeof(GraphToolTable)))
+                    if: state\seen = 0
+                        return: 0
+                    if: GraphPart\state_lmx_size_t\mark(state state\root 0U) != 0
+                        return: 0
+                # 2. its Structures are made
+                copy :@KernelLmx GraphPart\state_lmx_lmx_size_t\make(state state\root (cast: (@KernelLmx) state\root\parent) 0U)
+                if: copy = 0
+                    return: 0
+                # 3. their cells are filled: every copy a reference may name stands by now
+                if: GraphPart\state_lmx_size_t\fill(state state\root 0U) != 0
+                    return: 0
+                GraphPart\state\told(state)
+                return: copy
+        ---
+        state_lmx:
+            state :@GraphPartState
+            target :@KernelLmx
+            return: int
+            # the Structure is held whole, and every Structure above it holds it; 1 where memory is short
+            taken:
+                if: GraphTool\table_address\find(state\whole (cast: (@) target)) >= 0
+                    return: 0
+                if: GraphTool\table_address\put(state\whole (cast: (@) target)) != 0
+                    return: 1
+                state\changed := 1
+                state\by[state\why] := state\by[state\why] + 1U
+                over :@KernelLmx target\parent
+                while: over != 0 && over != state\root && GraphTool\table_address\find(state\needed (cast: (@) over)) < 0
+                    if: GraphTool\table_address\put(state\needed (cast: (@) over)) != 0
+                        return: 1
+                    over := over\parent
+                return: 0
+            # 1 where the Structure stands under the root of the graph by its parents
+            under:
+                over :@KernelLmx target
+                while: over != 0 && over != state\root
+                    over := over\parent
+                if: over = state\root
+                    return: 1
+                return: 0
+        ---
+        state_lmx_to_ref_lmx:
+            state :@GraphPartState
+            type :@KernelLmx
+            return: @KernelLmx
+            # the Structure of the graph the TYPE names, at the end of the chain of its targets; 0 where it names none
+            named:
+                over :@KernelLmx type
+                while: over != 0 && GraphTool\arena_item\kind(state\arena over) < 0
+                    fields :@KernelTypeFields (cast: (@KernelTypeFields) over\storage)
+                    target :@KernelLmx (cast: (@KernelLmx) (fields\target)@)
+                    if: target = 0
+                        return: 0
+                    if: Records\value\type_of((cast: (@byte) target)) = Types\arena_to_ref_lmx\structure(state\arena)
+                        if: GraphPart\state_lmx\under(state target) = 0
+                            return: 0
+                        return: target
+                    if: GraphTool\arena_item_type\family(state\arena Records\value\type_of((cast: (@byte) target))) != 33
+                        return: 0
+                    over := target
+                return: 0
+            # the TYPE with every Structure it names replaced by its copy: the same TYPE where it names none
+            retyped:
+                if: type = 0 || GraphTool\arena_item\kind(state\arena type) >= 0
+                    return: type
+                fields :@KernelTypeFields (cast: (@KernelTypeFields) type\storage)
+                target :@KernelLmx (cast: (@KernelLmx) (fields\target)@)
+                if: target = 0
+                    return: type
+                after :@KernelLmx target
+                if: Records\value\type_of((cast: (@byte) target)) = Types\arena_to_ref_lmx\structure(state\arena)
+                    at :int GraphTool\table_address\find(state\made (cast: (@) target))
+                    if: at >= 0
+                        after := (cast: (@KernelLmx) state\copies[at])
+                else:
+                    if: GraphTool\arena_item_type\family(state\arena Records\value\type_of((cast: (@byte) target))) = 33
+                        after := GraphPart\state_lmx_to_ref_lmx\retyped(state target)
+                if: after = 0
+                    return: 0
+                # nothing under it names a Structure: the TYPE is the one it was
+                if: after = target
+                    return: type
+                return: Types\arena_family_bytes_alignment_target_shape_requirements_template_rank\intern(state\arena fields\family (fields\bytes)@ (fields\alignment)@ after (cast: (@KernelLmx) (fields\axes)@) (cast: (@KernelLmx) (fields\requirements)@) (cast: (@@) (fields\template)@) (cast: (@KernelLmx) (fields\rank)@))
+        ---
+        state_lmx_size_t_size_t:
+            state :@GraphPartState
+            old :@KernelLmx
+            depth :size_t
+            index :size_t
+            return: int
+            # whether the part holds the cell of that index of the Structure old: 0 no, 1 a read ends there, 2 a read goes on through it, 3 the
+            # Structure is whole, or the cell holds a Structure that a reference brought in
+            held:
+                reach :int GraphPart\numbers_starts_lengths_count_depth\reaches(state\numbers state\starts state\lengths state\count depth state\way index)
+                if: reach != 0
+                    return: reach
+                if: GraphTool\table_address\find(state\whole (cast: (@) old)) >= 0
+                    return: 3
+                from :@@ (cast: (@@) old\storage)
+                child :@byte (cast: (@byte) from[index])
+                if: child = 0
+                    return: 0
+                if: Records\value\type_of(child) != Types\arena_to_ref_lmx\structure(state\arena)
+                    return: 0
+                sub :@KernelLmx (cast: (@KernelLmx) child)
+                if: sub\parent != old
+                    return: 0
+                if: GraphTool\table_address\find(state\whole (cast: (@) sub)) >= 0 || GraphTool\table_address\find(state\needed (cast: (@) sub)) >= 0
+                    return: 3
+                return: 0
+            # the copy of a cell that is no Structure: a TYPE, a pointer to a Structure of the part, or what points at nothing
+            cell:
+                from :@@ (cast: (@@) old\storage)
+                copy :@KernelLmx (cast: (@KernelLmx) state\copies[GraphTool\table_address\find(state\made (cast: (@) old))])
+                into :@@ (cast: (@@) copy\storage)
+                child :@byte (cast: (@byte) from[index])
+                kind :@KernelLmx Records\value\type_of(child)
+                if: kind = Types\arena_to_ref_lmx\meta(state\arena)
+                    after :@KernelLmx GraphPart\state_lmx_to_ref_lmx\retyped(state (cast: (@KernelLmx) child))
+                    if: after = 0
+                        return: 1
+                    if: after != (cast: (@KernelLmx) child)
+                        into[index] := (cast: (@) after)
+                        return: 0
+                typed :@KernelLmx GraphPart\state_lmx_to_ref_lmx\retyped(state kind)
+                if: typed = 0
+                    return: 1
+                pointee :@KernelLmx GraphPart\state_lmx_byte_to_ref_lmx\pointed(state kind child)
+                if: pointee = 0
+                    # a cell that points at another is not carried: the target may stand outside the part, and the copy would hold the address of
+                    # this build. A null pointer points at nothing
+                    if: GraphPart\arena_cell_to_int\closed(state\arena child) = 0
+                        Platform\text\line("the part of a graph: a place holds a pointer, or a record that may point, whose target is not in the part")
+                        return: 1
+                if: Types\item\bytes(typed) = 0U
+                    into[index] := Records\arena_description\fresh(state\arena typed)
+                else:
+                    into[index] := Records\arena_description_source\write(state\arena typed child)
+                if: into[index] = 0
+                    return: 1
+                # an Array is an object with a header of its own, and the copy of the header still names the holder in the graph of the source: the Array of the
+                # part belongs to the copy of its holder, or whoever climbs from it leaves the part
+                made_fields :@KernelTypeFields (cast: (@KernelTypeFields) typed\storage)
+                if: made_fields\family = Types\arena_to_ref_lmx\characters(state\arena)
+                    header :@KernelLmx (cast: (@KernelLmx) into[index])
+                    if: header\parent != 0
+                        header\parent := copy
+                if: pointee != 0
+                    at :int GraphTool\table_address\find(state\made (cast: (@) pointee))
+                    if: at < 0
+                        Platform\text\line("the part of a graph: a pointer holds a Structure that the cells above it do not hold")
+                        return: 1
+                    (cast: (@@) into[index])@ := state\copies[at]
+                return: 0
+        ---
+        state_lmx_size_t:
+            state :@GraphPartState
+            old :@KernelLmx
+            depth :size_t
+            return: int
+            # the references of the cells the part holds under the Structure old, each brought in whole; 1 where memory is short
+            mark:
+                if: GraphTool\table_address\find(state\seen (cast: (@) old)) >= 0
+                    return: 0
+                if: GraphTool\table_address\put(state\seen (cast: (@) old)) != 0
+                    return: 1
+                from :@@ (cast: (@@) old\storage)
+                index :size_t 0U
+                while: index < length(old)
+                    reach :int GraphPart\state_lmx_size_t_size_t\held(state old depth index)
+                    child :@byte 0
+                    if: reach != 0
+                        child := (cast: (@byte) from[index])
+                    if: child != 0
+                        kind :@KernelLmx Records\value\type_of(child)
+                        spelled :@KernelLmx Names\arena_slot\lookup(state\arena @from[index])
+                        if: spelled != 0
+                            if: Records\value\type_of((cast: (@byte) spelled)) = Types\arena_to_ref_lmx\structure(state\arena) && GraphPart\state_lmx\under(state spelled) != 0
+                                state\why := 4
+                                if: GraphPart\state_lmx\taken(state spelled) != 0
+                                    return: 1
+                        if: kind = Types\arena_to_ref_lmx\structure(state\arena)
+                            below :@KernelLmx (cast: (@KernelLmx) child)
+                            if: below = state\root
+                                # a cell that refers to the root: the part is the whole graph
+                                state\why := 3
+                                if: GraphPart\state_lmx\taken(state below) != 0
+                                    return: 1
+                            else:
+                                if: below\parent = old || below\parent = 0
+                                    # held here; a read that ends at it has obtained it, what is whole is whole downward, and one that no Structure holds by its
+                                    # parent may be met by more than one path, so it is taken whole
+                                    if: reach = 1 || below\parent = 0 || GraphTool\table_address\find(state\whole (cast: (@) old)) >= 0
+                                        state\why := 0
+                                        if: GraphPart\state_lmx\taken(state below) != 0
+                                            return: 1
+                                    if: depth < state\deepest
+                                        state\way[depth] := index
+                                    if: GraphPart\state_lmx_size_t\mark(state below depth + 1U) != 0
+                                        return: 1
+                                else:
+                                    if: GraphPart\state_lmx\under(state below) != 0
+                                        state\why := 3
+                                        if: GraphPart\state_lmx\taken(state below) != 0
+                                            return: 1
+                        else:
+                            typed :@KernelLmx kind
+                            if: kind = Types\arena_to_ref_lmx\meta(state\arena)
+                                typed := (cast: (@KernelLmx) child)
+                            aimed :@KernelLmx GraphPart\state_lmx_to_ref_lmx\named(state typed)
+                            if: aimed != 0
+                                state\why := 1
+                                if: GraphPart\state_lmx\taken(state aimed) != 0
+                                    return: 1
+                                if: GraphPart\state_lmx_byte_to_ref_lmx\pointed(state kind child) != 0
+                                    state\why := 2
+                                    if: GraphPart\state_lmx\taken(state GraphPart\state_lmx_byte_to_ref_lmx\pointed(state kind child)) != 0
+                                        return: 1
+                    index := index + 1U
+                return: 0
+            # the cells of the copy of the Structure old; 1 where memory is short, a path goes through what is no Structure, or a reference
+            # stays outside the part
+            fill:
+                if: GraphTool\table_address\find(state\filled (cast: (@) old)) >= 0
+                    return: 0
+                if: GraphTool\table_address\put(state\filled (cast: (@) old)) != 0
+                    return: 1
+                from :@@ (cast: (@@) old\storage)
+                copy :@KernelLmx (cast: (@KernelLmx) state\copies[GraphTool\table_address\find(state\made (cast: (@) old))])
+                into :@@ (cast: (@@) copy\storage)
+                index :size_t 0U
+                while: index < length(old)
+                    reach :int GraphPart\state_lmx_size_t_size_t\held(state old depth index)
+                    child :@byte (cast: (@byte) from[index])
+                    if: child = 0 && (reach = 1 || reach = 2)
+                        return: 1
+                    if: reach = 0 || child = 0
+                        into[index] := Records\arena_description\fresh(state\arena Types\arena_to_ref_lmx\absent_pointer(state\arena))
+                        if: into[index] = 0
+                            return: 1
+                    else:
+                        kind :@KernelLmx Records\value\type_of(child)
+                        if: kind = Types\arena_to_ref_lmx\structure(state\arena)
+                            below :@KernelLmx (cast: (@KernelLmx) child)
+                            at :int GraphTool\table_address\find(state\made (cast: (@) below))
+                            if: at < 0
+                                Platform\text\line("the part of a graph: a cell refers to a Structure that the cells above it do not hold")
+                                return: 1
+                            into[index] := state\copies[at]
+                            if: below\parent = old || below\parent = 0
+                                if: depth < state\deepest
+                                    state\way[depth] := index
+                                if: GraphPart\state_lmx_size_t\fill(state below depth + 1U) != 0
+                                    return: 1
+                        else:
+                            # a longer path goes on through a cell that is no Structure: the places and the graph are not of one unit
+                            if: reach = 2
+                                return: 1
+                            if: GraphPart\state_lmx_size_t_size_t\cell(state old depth index) != 0
+                                return: 1
+                        spelled :@KernelLmx Names\arena_slot\lookup(state\arena @from[index])
+                        if: spelled != 0
+                            number :int GraphTool\table_address\find(state\made (cast: (@) spelled))
+                            if: number >= 0
+                                spelled := (cast: (@KernelLmx) state\copies[number])
+                            if: Names\arena_slot_record\bind(state\arena @into[index] spelled) != 0
+                                return: 1
+                    index := index + 1U
+                return: 0
+        ---
+        state_lmx_byte_to_ref_lmx:
+            state :@GraphPartState
+            kind :@KernelLmx
+            child :@byte
+            return: @KernelLmx
+            # the Structure of the graph a pointer holds: a pointer whose TYPE names a Structure and that is not null; 0 else
+            pointed:
+                if: GraphTool\arena_item\kind(state\arena kind) >= 0
+                    return: 0
+                fields :@KernelTypeFields (cast: (@KernelTypeFields) kind\storage)
+                if: fields\family != Types\arena_to_ref_lmx\pointer(state\arena)
+                    return: 0
+                target :@KernelLmx (cast: (@KernelLmx) (fields\target)@)
+                if: target = 0
+                    return: 0
+                if: Records\value\type_of((cast: (@byte) target)) != Types\arena_to_ref_lmx\structure(state\arena)
+                    return: 0
+                holds :@KernelLmx (cast: (@KernelLmx) (cast: (@@) child)@)
+                if: holds = 0
+                    return: 0
+                if: GraphPart\state_lmx\under(state holds) = 0
+                    return: 0
+                return: holds
+        ---
+        state_lmx_lmx_size_t:
+            state :@GraphPartState
+            old :@KernelLmx
+            parent :@KernelLmx
+            depth :size_t
+            return: @KernelLmx
+            # the copy of the Structure old under the parent, and of every Structure it holds that the part holds; its cells are not filled yet
+            make:
+                met :int GraphTool\table_address\find(state\made (cast: (@) old))
+                if: met >= 0
+                    return: (cast: (@KernelLmx) state\copies[met])
+                description :@KernelLmx Records\value\type_of((cast: (@byte) old))
+                copy :@KernelLmx Records\arena_description_parent_count\create(state\arena description parent length(old))
+                if: copy = 0
+                    return: 0
+                copy\length := length(old)
+                number :size_t state\made\met_count
+                if: number = state\copies_room
+                    wider :size_t 2U * state\copies_room + 64U
+                    grown :@@ (cast: (@@) Memory\count_size\allocate(wider sizeof(@)))
+                    if: grown = 0
+                        return: 0
+                    if: number != 0U
+                        Memory\destination_source_count\copy(grown state\copies number * sizeof(@))
+                    Memory\address\free(state\copies)
+                    state\copies := grown
+                    state\copies_room := wider
+                if: GraphTool\table_address\put(state\made (cast: (@) old)) != 0
+                    return: 0
+                state\copies[number] := (cast: (@) copy)
+                from :@@ (cast: (@@) old\storage)
+                index :size_t 0U
+                while: index < length(old)
+                    if: GraphPart\state_lmx_size_t_size_t\held(state old depth index) != 0
+                        child :@byte (cast: (@byte) from[index])
+                        if: child != 0
+                            if: Records\value\type_of(child) = Types\arena_to_ref_lmx\structure(state\arena)
+                                below :@KernelLmx (cast: (@KernelLmx) child)
+                                if: below\parent = old || below\parent = 0
+                                    if: depth < state\deepest
+                                        state\way[depth] := index
+                                    if: GraphPart\state_lmx_lmx_size_t\make(state below copy depth + 1U) = 0
+                                        return: 0
+                    index := index + 1U
+                return: copy
+        ---
+        arena_cell_to_int:
+            arena :@KernelArena
+            cell :@byte
+            return: int
+            # 1 where a cell that is no Structure points at nothing that must be in the part: a record of no bytes, a number, a literal (judged, as the tool that
+            # writes the class judges it, by the TYPE it describes; a literal left as written holds the characters of its own), an Array of numbers, a null pointer
+            closed:
+                type :@KernelLmx Records\value\type_of(cell)
+                if: Types\item\bytes(type) = 0U
+                    return: 1
+                fields :@KernelTypeFields (cast: (@KernelTypeFields) type\storage)
+                family :int GraphTool\arena_item\kind(arena fields\family)
+                if: family = 52 || family = 53 || family = 54 || family = 55
+                    described :@KernelLmx (cast: (@KernelLmx) (fields\target)@)
+                    if: described = 0 || Types\item\bytes(described) = 0U
+                        return: 1
+                    fields := (cast: (@KernelTypeFields) described\storage)
+                    family := GraphTool\arena_item\kind(arena fields\family)
+                if: family = 56
+                    return: 1
+                if: fields\family = Types\arena_to_ref_lmx\pointer(arena)
+                    if: (cast: (@@) cell)@ = 0
+                        return: 1
+                    return: 0
+                if: fields\family = Types\arena_to_ref_lmx\characters(arena)
+                    element :@KernelLmx (cast: (@KernelLmx) (fields\target)@)
+                    element_fields :@KernelTypeFields (cast: (@KernelTypeFields) element\storage)
+                    fields := element_fields
+                    family := GraphTool\arena_item\kind(arena fields\family)
+                # a real by its bytes, a record of an exact number too
+                if: family = 13 || family = 14 || family = 15 || family = 41 || family = 52 || family = 53
+                    return: 1
+                if: GraphTool\kind\command(family) >= 0
+                    return: 1
+                return: 0
+        ---
+        numbers_starts_lengths_count_depth:
+            numbers :@size_t
+            starts :@size_t
+            lengths :@size_t
+            count :size_t
+            depth :size_t
+            way :@size_t
+            index :size_t
+            return: int
+            # whether a path goes through the field index of the Structure whose path is the depth numbers of way: 0 none, 1 one ends there,
+            # 2 one goes on
+            reaches:
+                found :int 0
+                p :size_t 0U
+                while: p < count
+                    if: lengths[p] > depth
+                        k :size_t 0U
+                        while: k < depth && numbers[starts[p] + k] = way[k]
+                            k := k + 1U
+                        if: k = depth && numbers[starts[p] + depth] = index
+                            if: lengths[p] > depth + 1U
+                                return: 2
+                            found := 1
+                    p := p + 1U
+                return: found
+        ---
+    end: GraphPart

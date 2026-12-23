@@ -112,6 +112,8 @@ immutable:
         # and the refusal, kept as a code, the place it was found at and its words (the line and the column are counted from the place once, when it is reported)
         ReadState:
             text :@char, end :size_t
+            # the rows of the signs' table the reading took its table from, for the readings it starts inside the text
+            rows :@KernelLmx
             at :size_t, line :size_t
             arena :@KernelArena, scratch :@KernelArena
             open :@ReadList
@@ -446,6 +448,8 @@ immutable:
             changed :int
             why :int
             by :@size_t
+            # 1 where the copy is a child's and nothing is said of what it brought
+            quiet :int
         # the state of the code that builds a copy of a graph (kernel/graph_put.lm2): the arena, the table of the TYPE descriptions the code
         # holds, the objects the code numbered (the copy of the object of a number stands at that number; room one more than the greatest
         # number), the Structures open (a Structure and the number of the slot its next cell takes, the deepest first) and room for them, the
@@ -775,6 +779,8 @@ immutable:
             # the indexes of the names that the lists of the CODE declare (Walk state_container_to_ref_index): a few, the lists the walk is in and those that hold it; scope_age says which was used last
             scopes :@ScopeIndex
             scope_age :size_t
+            # the entries of the scope cache by the hash of their container: 128 slots, each the index of an entry plus one, 0 empty
+            scope_table :@size_t
             # the lists of the places of the containers, one row for each container asked about (PlaceList), found by the address
             # of the container in a table of row addresses (open addressing; the rows never move; the table doubles when half full)
             places :@@

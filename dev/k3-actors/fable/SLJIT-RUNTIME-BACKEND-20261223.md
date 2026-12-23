@@ -274,3 +274,21 @@ and with their paths resolved 3.6 %.
 mutex are gone from the object (only the write-protect call for executable memory stays); the object is 349 915
 bytes against 350 779. Correction of an earlier line: the threads library is NOT needed at the link on this Mac in
 either build. Linux and Windows are not in yet.
+
+**arm64 macOS, by the library's own build (mac-haiku, reported by sonnet; not mine):** SLJIT's test built by its
+official makefile passes in both builds, with the lock and without. By the sources: executable memory is one map
+with the mark for such memory, switched by the write-protect call, with the cache flushed by the system's call
+(that branch depends on our definition too); no C11 atomics on this path; the allocator's mutex is the only lock.
+**Not checked:** the hardened runtime, with and without the entitlement that allows making code; atomics in
+generated code; several threads.
+**A rule the first of these asks for (D):** where the system refuses memory that may be executed (a hardened
+application without that entitlement; a platform that forbids it), `sys.compile` in the running application says so
+in its answer, and the program goes on interpreted. It is never a stop of the program: making code at run time is
+a speed, and the interpreter is the meaning.
+
+**The refusal of executable memory is caught by a code (mac-haiku, reported by sonnet; arm64 macOS, an ad-hoc
+signature with the hardened runtime; not mine):** with the entitlement that allows making code the probe runs, 36
+of 36. Without it nothing crashes: the library's generation of code answers null with its error 3 (the allocation
+of executable memory failed, `sljitLir.h:110`); beneath it the map with the mark for such memory fails with
+errno 22, checked by a program of its own. So the rule above has its fact: the kernel reads that code and the
+program goes on interpreted. A Developer ID signature was not tried.

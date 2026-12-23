@@ -291,8 +291,13 @@ control_calls_c22	single/control_calls_single_c22.lm2	ControlCalls\run	refused:1
 char_array_text	char_array_text.lm2	CharArrayText\run	0	a char Array declared with a written text holds its bytes
 refused_array_field_text	refused_array_field_text.lm2	RefusedArrayFieldText\run	refused:15	an Array field with a written value in a Structure held by value is not filled yet
 control_calls_c23	single/control_calls_single_c23.lm2	ControlCalls\run	0	two initial values left out, the second names the first
-control_calls_c24	single/control_calls_single_c24.lm2	ControlCalls\run	0	an initial value that the method does not read is not computed
-refused_left_out_no_value	refused_left_out_no_value.lm2	RefusedLeftOutNoValue\run	refused:11	an input left out that is read and has no value is refused by its name
-left_out_unread	left_out_unread.lm2	LeftOutUnread\run	0	an input with no value that is not read may be left out
+control_calls_c24	single/control_calls_single_c24.lm2	ControlCalls\run	0	an initial value that the method does not read is not computed (the author, 23 December)
+context_input	context_input.lm2	ContextInput\run	0	a context input takes the caller's value into its own place
+target_branches	target_branches.lm2	TargetBranches\check\main	0	a target takes of default: what its own branch lacks
+registry_mixed	registry_mixed.lm2	RegistryMixed\run	refused:15	a registry name with a method beside a declaration line is refused
+implicit_declaration	implicit_declaration.lm2	ImplicitDeclaration\run	cc:refused	a function that nothing declares is refused by the C compiler
+refused_unresolved_length	refused_unresolved_length.lm2	RefusedUnresolvedLength\run	refused:11	a name that nothing declares is refused by its name, in an operand of length
+path_through_root	path_through_root.lm2	PathThroughRoot\run	refused:15	a path through a pointer field of the graph (html/LMX_semantics 5.5.1): the read is not written yet
 unread_default	unread_default.lm2	UnreadDefault\run	0	only the initial values that the method reads are computed
-refused_left_out_pointer	refused_left_out_pointer.lm2	RefusedLeftOutPointer\run	refused:11	a pointer input left out that is read and has no value is refused
+cast_places	cast_places.lm2	CastPlaces\run	0	a number into a pointer and an address into a number carry their cast at every receiving place
+array_declared_from_array	array_declared_from_array.lm2	ArrayDeclaredFromArray\run	0	an Array declared from another Array copies its elements

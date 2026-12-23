@@ -6,3 +6,5 @@ zero_last_declared	zero_last_declared.lm2	LimZeroLast\run	0	zero extent last: ze
 zero_first_declared	zero_first_declared.lm2	LimZeroFirst\run	0	zero extent first: zero elements
 at_limit_declared	at_limit_declared.lm2	LimAtLimit\run	xlate:0	at the limit (translation only)
 over_limit_declared	over_limit_declared.lm2	LimOverLimit\run	refused:11	one over the limit refused
+zero_last_value	zero_last_value.lm2	LimZeroLastValue\run	xlate:0	value, zero last (walk of rows; form of the empty list to confirm)
+zero_first_value	zero_first_value.lm2	LimZeroFirstValue\run	xlate:0	value, zero first

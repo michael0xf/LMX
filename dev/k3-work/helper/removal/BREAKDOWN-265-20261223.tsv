@@ -1,0 +1,266 @@
+category	file	line	group	method	base88 check
+string only: a word equal to the name (WORD)	admission.lm2	563	arena_value_name	step	
+live: code or test reference	array_commit.lm2	12	arena_item_to_int	valid	
+live: code or test reference	array_commit.lm2	35	arena_item_count_to_int	storage	
+removable, held out of the 31	arrays.lm2	310	rank_to_ref_lmx	axes	
+string only: named by its spelling (CALL)	arrays.lm2	336	extent_to_ref_byte	known	
+string only: named by its spelling (CALL)	arrays.lm2	344	to_ref_byte	open	
+not found (left over)	arrays.lm2	357	structure_instances_axes_count_to_ref_lmx	array	defined in base88 at arrays.lm2:357, arrays.lm2:481, arrays.lm2:505, builder.lm2:735, builder.lm2:759, graph_put.lm2:951, l1_emit_decl.lm2:30, walk.lm2:2955, walk_text.lm2:99; group line in: arrays.lm2
+not found (left over)	arrays.lm2	400	structure_fields_destination_source_to_int	copy	defined in base88 at arrays.lm2:400, arrays.lm2:439, graph_transfer.lm2:331, graph_transfer.lm2:377, graph_transfer.lm2:686, l1_emit_fn.lm2:82, memory.lm2:18; group line in: arrays.lm2
+string only: named by its spelling (CALL)	arrays.lm2	429	elements_destination_source_to_int	copy	
+live: code or test reference	arrays.lm2	461	structure_levels_axes_count_to_ref_lmx	array	
+string only: named by its spelling (CALL)	arrays.lm2	485	offset_levels_axes_count_to_ref_lmx	array	
+removed by the 31 (proof accepted)	builder.lm2	337	arena_head_status_to_int	classify	
+string only: a word equal to the name (WORD)	builder.lm2	384	text_char_used_to_size_t	put	
+string only: a word equal to the name (WORD)	builder.lm2	395	text_word_used_to_size_t	write	
+string only: a word equal to the name (WORD)	builder.lm2	410	text_number_used_to_size_t	write	
+removed by the 31 (proof accepted)	builder.lm2	432	arena_head_status_template_to_ref_lmx	classify	
+removed by the 31 (proof accepted)	builder.lm2	820	arena_square_to_int	words	
+live: code or test reference	callback.lm2	8	Callback	arguments	
+other: waits for a slice	calls.lm2	6	Calls	body_data	
+other: waits for a slice	calls.lm2	11	Calls	host_data	
+string only: C door offered to programs	cdoor_records.lm2	12	stdout	value	
+string only: C door offered to programs	cdoor_records.lm2	16	stderr	value	
+live: code or test reference	clock.lm2	29	uint64_t	now	
+string only: a word equal to the name (WORD)	clock.lm2	32	start	read	
+live: code or test reference	collection.lm2	487	arena_address_count	find	
+string only: a word equal to the name (WORD)	collection.lm2	508	state_index	keep	
+removed by the 31 (proof accepted)	conversion_index.lm2	130	head_index	rechain	
+removed by the 31 (proof accepted)	conversion_index.lm2	148	arena_head_index_row	adopt	
+removed by the 31 (proof accepted)	conversion_index.lm2	168	head_to_size_t	room	
+live: code or test reference	deliver.lm2	186	postman	turn	
+other: mail and Thread	executor.lm2	34	parent_arena_arena	allocation	
+other: mail and Thread	executor.lm2	142	root_end	done	
+other: mail and Thread	executor.lm2	151	root_end	running	
+other: mail and Thread	executor.lm2	156	root_end	success	
+other: mail and Thread	executor.lm2	163	root_end	body	
+other: mail and Thread	executor.lm2	173	thread_to_ref_lmx	entry	
+other: mail and Thread	executor.lm2	244	fields	releasable	
+other: mail and Thread	executor.lm2	275	item_to_int	preflight	
+other: mail and Thread	executor.lm2	300	item_deadline	stages	
+other: mail and Thread	executor_mail.lm2	76	arena_sender_argc_argv_environment	create	
+other: mail and Thread	executor_mail.lm2	187	arena_item_count	structure	
+other: mail and Thread	executor_mail.lm2	211	arena_graph_sender	exit	
+other: mail and Thread	executor_mail.lm2	236	payload_out_err	write	
+live: code or test reference	graph_put.lm2	30	arena_held_cells_depth	put	
+live: code or test reference	graph_put.lm2	57	put	release	
+live: code or test reference	graph_put.lm2	66	put	close	
+live: code or test reference	graph_put.lm2	74	put	settle	
+live: code or test reference	graph_put.lm2	89	put_number_to_ref_lmx	object	
+live: code or test reference	graph_put.lm2	100	put_number	enter	
+live: code or test reference	graph_put.lm2	115	arena_held_index	type	
+live: code or test reference	graph_put.lm2	186	put_int	parent	
+live: code or test reference	graph_put.lm2	201	put_above	met	
+live: code or test reference	graph_put.lm2	207	put_above	under	
+live: code or test reference	graph_put.lm2	217	put_object	number	
+not found (left over)	graph_put.lm2	226	put_object	place	defined in base88 at collection.lm2:409, graph_put.lm2:226, graph_tool.lm2:652, interpreter.lm2:73, literal.lm2:417, numbers.lm2:1101, operations.lm2:595, reader.lm2:1205, service.lm2:191, walk.lm2:7034, walk.lm2:8365, walk.lm2:12735; group line in: graph_put.lm2
+live: code or test reference	graph_put.lm2	247	put_object	enter	
+live: code or test reference	graph_put.lm2	262	put_object_text	name	
+live: code or test reference	graph_put.lm2	277	put_object_text	cell	
+live: code or test reference	graph_put.lm2	299	put_type_count_parent	make	
+string only: named by its spelling (CALL)	graph_put.lm2	320	put_count_name	open	
+string only: named by its spelling (CALL)	graph_put.lm2	335	put_count_name	kept	
+string only: named by its spelling (CALL)	graph_put.lm2	351	put_type_count_name	shaped	
+string only: named by its spelling (CALL)	graph_put.lm2	366	put_type_count_name	kept	
+live: code or test reference	graph_put.lm2	383	put_int_type_count_name	origin	
+live: code or test reference	graph_put.lm2	397	put_int_type_count_name	apart	
+live: code or test reference	graph_put.lm2	410	put_name_text	words	
+live: code or test reference	graph_put.lm2	456	put_name	word	
+live: code or test reference	graph_put.lm2	460	put_name	words	
+string only: named by its spelling (CALL)	graph_put.lm2	482	put_name	null	
+live: code or test reference	graph_put.lm2	492	put_type_name	empty	
+string only: named by its spelling (CALL)	graph_put.lm2	495	put_type_name	null	
+string only: named by its spelling (CALL)	graph_put.lm2	506	put_type_address_name	foreign	
+string only: named by its spelling (CALL)	graph_put.lm2	517	put_type_target_offset_name	pointer	
+string only: named by its spelling (CALL)	graph_put.lm2	532	put_type_target_storage_offset_name	pointer	
+live: code or test reference	graph_put.lm2	546	put_chars_count	spelling	
+live: code or test reference	graph_put.lm2	560	put_chars_count_name	text	
+string only: named by its spelling (CALL)	graph_put.lm2	579	put_target_offset_name	pointer	
+string only: named by its spelling (CALL)	graph_put.lm2	593	put_target_storage_offset_name	pointer	
+string only: named by its spelling (CALL)	graph_put.lm2	607	put_address_name	foreign	
+live: code or test reference	graph_put.lm2	616	put_target	again	
+live: code or test reference	graph_put.lm2	630	put_cell_name	bind	
+string only: named by its spelling (CALL)	graph_put.lm2	643	put_type_schar_name	write	
+string only: named by its spelling (CALL)	graph_put.lm2	653	put_type_uchar_name	write	
+string only: named by its spelling (CALL)	graph_put.lm2	663	put_type_short_name	write	
+string only: named by its spelling (CALL)	graph_put.lm2	673	put_type_ushort_name	write	
+string only: named by its spelling (CALL)	graph_put.lm2	683	put_type_int_name	write	
+string only: named by its spelling (CALL)	graph_put.lm2	693	put_type_uint_name	write	
+string only: named by its spelling (CALL)	graph_put.lm2	703	put_type_long_name	write	
+string only: named by its spelling (CALL)	graph_put.lm2	713	put_type_ulong_name	write	
+string only: named by its spelling (CALL)	graph_put.lm2	723	put_type_longlong_name	write	
+string only: named by its spelling (CALL)	graph_put.lm2	733	put_type_ulonglong_name	write	
+string only: named by its spelling (CALL)	graph_put.lm2	743	put_type_size_t_name	write	
+string only: named by its spelling (CALL)	graph_put.lm2	753	put_type_ptrdiff_t_name	write	
+string only: named by its spelling (CALL)	graph_put.lm2	763	put_type_intptr_t_name	write	
+string only: named by its spelling (CALL)	graph_put.lm2	773	put_type_uintptr_t_name	write	
+string only: named by its spelling (CALL)	graph_put.lm2	783	put_type_wchar_t_name	write	
+string only: named by its spelling (CALL)	graph_put.lm2	793	put_type_int8_t_name	write	
+string only: named by its spelling (CALL)	graph_put.lm2	803	put_type_uint8_t_name	write	
+string only: named by its spelling (CALL)	graph_put.lm2	813	put_type_int16_t_name	write	
+string only: named by its spelling (CALL)	graph_put.lm2	823	put_type_uint16_t_name	write	
+string only: named by its spelling (CALL)	graph_put.lm2	833	put_type_int32_t_name	write	
+string only: named by its spelling (CALL)	graph_put.lm2	843	put_type_uint32_t_name	write	
+string only: named by its spelling (CALL)	graph_put.lm2	853	put_type_int64_t_name	write	
+string only: named by its spelling (CALL)	graph_put.lm2	863	put_type_uint64_t_name	write	
+string only: named by its spelling (CALL)	graph_put.lm2	873	put_type_b0_b1_b2_b3_name	real4	
+string only: named by its spelling (CALL)	graph_put.lm2	893	put_type_b0_b1_b2_b3_b4_b5_b6_b7_name	real8	
+string only: named by its spelling (CALL)	graph_put.lm2	917	put_type_b0_b1_b2_b3_b4_b5_b6_b7_b8_b9_b10_b11_b12_b13_b14_b15_name	real16	
+live: code or test reference	graph_put.lm2	951	put_type_count_capacity_reserved_name	array	
+live: code or test reference	graph_put.lm2	976	put_number_count	zero	
+live: code or test reference	graph_put.lm2	992	put_number_count_chars	piece	
+live: code or test reference	graph_put.lm2	1010	put_number_count_b0_b1_b2_b3_b4_b5_b6_b7_b8_b9_b10_b11_b12_b13_b14_b15	bytes	
+removed by the 31 (proof accepted)	graph_put.lm2	1050	put_number_index	element	
+removed by the 31 (proof accepted)	graph_put.lm2	1071	put_number_index_address	element	
+removed by the 31 (proof accepted)	graph_put.lm2	1091	put_number_index_target_offset	element	
+removed by the 31 (proof accepted)	graph_put.lm2	1116	put_number_index_target_offset_storage	element	
+not found (left over)	graph_put.lm2	1142	arena_axes_size_t_size_t_int	axis	defined in base88 at graph_put.lm2:1142; group line in: graph_put.lm2
+live: code or test reference	graph_tool.lm2	58	state_release	close	
+live: code or test reference	graph_tool.lm2	163	arena_item_type	family	
+live: code or test reference	graph_tool.lm2	174	kind	command	
+removed by the 31 (proof accepted)	graph_tool.lm2	227	command	formal	
+live: code or test reference	graph_tool.lm2	274	command	spelled	
+live: code or test reference	graph_tool.lm2	326	text_longlong	signed	
+live: code or test reference	graph_tool.lm2	341	text_address_width_int	value	
+live: code or test reference	graph_tool.lm2	365	text_bytes_count	escaped	
+live: code or test reference	graph_tool.lm2	372	text_bytes_count	shown	
+live: code or test reference	graph_tool.lm2	401	text_bytes_count	listed	
+live: code or test reference	graph_tool.lm2	418	text_int	given	
+not found (left over)	graph_tool.lm2	432	state_type	index	defined in base88 at arena.lm2:411, graph_tool.lm2:432, l1_graph.lm2:180, records.lm2:330, walk.lm2:7383, writer.lm2:1312; group line in: graph_tool.lm2
+live: code or test reference	graph_tool.lm2	529	state_types	pointed	
+live: code or test reference	graph_tool.lm2	540	state_types	premade	
+live: code or test reference	graph_tool.lm2	556	state_types_to_ref_lmx	targets	
+live: code or test reference	graph_tool.lm2	597	state_type_text	expression	
+live: code or test reference	graph_tool.lm2	624	text_end	end	
+live: code or test reference	graph_tool.lm2	636	state_text_name	written	
+live: code or test reference	graph_tool.lm2	652	state_under	place	
+live: code or test reference	graph_tool.lm2	670	state_apart	taken	
+live: code or test reference	graph_tool.lm2	686	state_number	named	
+live: code or test reference	graph_tool.lm2	703	state_number	shaped	
+live: code or test reference	graph_tool.lm2	717	state_parent	number	
+live: code or test reference	graph_tool.lm2	729	state_cell	numbered	
+live: code or test reference	graph_tool.lm2	741	state_open	open	
+live: code or test reference	graph_tool.lm2	766	state_open	close	
+live: code or test reference	graph_tool.lm2	784	state_method	next	
+live: code or test reference	graph_tool.lm2	809	state_size_t	queue	
+not found (left over)	graph_tool.lm2	825	state_size_t	elements	defined in base88 at admission.lm2:160, admission.lm2:220, graph_tool.lm2:825, l1_headers.lm2:704, printer.lm2:529, reader.lm2:1564; group line in: graph_tool.lm2
+not found (left over)	graph_tool.lm2	912	state_size_t_size_t_size_t	element	defined in base88 at graph_put.lm2:1050, graph_put.lm2:1071, graph_put.lm2:1091, graph_put.lm2:1116, graph_tool.lm2:912, reader.lm2:1725; group line in: graph_tool.lm2
+live: code or test reference	graph_tool.lm2	950	state_int_size_t	met	
+live: code or test reference	graph_tool.lm2	964	state_index_count_size_t	floating	
+live: code or test reference	graph_tool.lm2	1014	state_command_width_size_t	scalar	
+live: code or test reference	graph_tool.lm2	1065	state_size_t_int_pointed	held	
+live: code or test reference	graph_tool.lm2	1121	state_leaf	words	
+live: code or test reference	graph_tool.lm2	1150	state_leaf	taken	
+live: code or test reference	graph_tool.lm2	1200	state_word	first	
+live: code or test reference	graph_tool.lm2	1222	state_word	row	
+live: code or test reference	graph_tool.lm2	1273	structure_kind	number	
+not found (left over)	graph_tool.lm2	1283	state_text_index	head	defined in base88 at builder.lm2:1200, builder.lm2:1236, builder.lm2:1259, builder.lm2:1273, builder.lm2:1321, graph_tool.lm2:1283, graph_tool.lm2:1774, l1_headers.lm2:390, printer.lm2:255, tables.lm2:50, tables.lm2:71, walk.lm2:577, walk.lm2:9881, walk.lm2:12651; group line in: graph_tool.lm2
+live: code or test reference	graph_tool.lm2	1307	state_size_t_int	written	
+live: code or test reference	graph_tool.lm2	1316	state_size_t_int	structure	
+live: code or test reference	graph_tool.lm2	1335	state_size_t_int	kept	
+live: code or test reference	graph_tool.lm2	1349	state_size_t_int	characters	
+not found (left over)	graph_tool.lm2	1437	state_size_t_int	record	defined in base88 at admission.lm2:18, admission.lm2:118, builder.lm2:1047, graph_tool.lm2:1437, graph_tool.lm2:2367, interpreter.lm2:862, l1_emit_fn.lm2:638, l1_graph.lm2:234, literal.lm2:567, ownership.lm2:236, retention.lm2:111, runtime_records.lm2:51, runtime_records.lm2:60, runtime_records.lm2:69, runtime_records.lm2:78, static.lm2:895, types.lm2:1138, writer.lm2:547; group line in: graph_tool.lm2
+live: code or test reference	graph_tool.lm2	1496	state_int	cell	
+live: code or test reference	graph_tool.lm2	1512	state_pointed	resolve	
+live: code or test reference	graph_tool.lm2	1537	state_address	meet	
+not found (left over)	graph_tool.lm2	1564	state_lmx	chain	defined in base88 at graph_tool.lm2:1564, reader.lm2:3227, walk.lm2:2839; group line in: graph_tool.lm2
+live: code or test reference	graph_tool.lm2	1617	state_lmx	kept	
+live: code or test reference	graph_tool.lm2	1638	state_lmx_object	made	
+live: code or test reference	graph_tool.lm2	1685	state_byte	lonely	
+live: code or test reference	graph_tool.lm2	1704	state_byte_record	lonely	
+not found (left over)	graph_tool.lm2	1721	state	fill	defined in base88 at conversion_index.lm2:114, graph.lm2:80, graph_tool.lm2:1721, memory.lm2:29, types.lm2:216, unit.lm2:938, walk.lm2:3393; group line in: collection.lm2, executor.lm2, graph_tool.lm2, printer.lm2, schedule.lm2, service.lm2, thread.lm2, writer.lm2
+live: code or test reference	graph_tool.lm2	1774	state_root	head	
+not found (left over)	graph_tool.lm2	1839	arena_structure_name_bound_out_refused_targets_found	emitted	defined in base88 at graph_tool.lm2:1839, l1_headers.lm2:270; group line in: graph_tool.lm2
+not found (left over)	graph_tool.lm2	1971	state_out	tail	defined in base88 at graph_tool.lm2:1971; group line in: graph_tool.lm2
+not found (left over)	graph_tool.lm2	2064	state_held	held	defined in base88 at arena.lm2:513, arena.lm2:521, graph_tool.lm2:513, graph_tool.lm2:1065, graph_tool.lm2:2064, names.lm2:28, names.lm2:49, names.lm2:121, names.lm2:196, post.lm2:302, splice.lm2:263, types.lm2:1498, walk.lm2:774, walk.lm2:1244; group line in: graph_tool.lm2
+live: code or test reference	graph_tool.lm2	2132	arena_pairs_left_right	same	
+live: code or test reference	graph_tool.lm2	2158	arena_pairs_left_right	target	
+live: code or test reference	graph_tool.lm2	2169	arena_pairs_left_right	axes	
+live: code or test reference	graph_tool.lm2	2194	arena_pairs_left_right	pair	
+live: code or test reference	graph_tool.lm2	2218	arena_pairs_object_object	objects	
+live: code or test reference	graph_tool.lm2	2237	arena_pairs_object_object	named	
+live: code or test reference	graph_tool.lm2	2261	arena_pairs_object_object	parents	
+not found (left over)	graph_tool.lm2	2277	arena_pairs_object_object	cells	defined in base88 at builder.lm2:1093, graph_tool.lm2:2277, l1_headers.lm2:64, walk.lm2:4152; group line in: graph_tool.lm2
+live: code or test reference	graph_tool.lm2	2294	arena_pairs_object_object	storage	
+live: code or test reference	graph_tool.lm2	2328	arena_pairs_address_address	pointed	
+live: code or test reference	graph_tool.lm2	2367	arena_pairs_address_address	record	
+not found (left over)	l1_emit_expr.lm2	1502	single_element	unwrap	defined in base88 at l1_emit_expr.lm2:1526; group line in: l1_emit_expr.lm2
+string only: a word equal to the name (WORD)	l1_headers.lm2	259	reset	run	
+live: code or test reference	l1_platform.lm2	24	byte_at	value	
+live: code or test reference	l1_state.lm2	276	child	get	
+live: code or test reference	l1_text.lm2	298	char_add	add	
+live: code or test reference	l1_text.lm2	317	ident	write	
+not found (left over)	l1_text.lm2	335	c99	write	defined in base88 at builder.lm2:540, builder.lm2:555, executor_mail.lm2:236, graph_put.lm2:643, graph_put.lm2:653, graph_put.lm2:663, graph_put.lm2:673, graph_put.lm2:683, graph_put.lm2:693, graph_put.lm2:703, graph_put.lm2:713, graph_put.lm2:723, graph_put.lm2:733, graph_put.lm2:743, graph_put.lm2:753, graph_put.lm2:763, graph_put.lm2:773, graph_put.lm2:783, graph_put.lm2:793, graph_put.lm2:803, graph_put.lm2:813, graph_put.lm2:823, graph_put.lm2:833, graph_put.lm2:843, graph_put.lm2:853, graph_put.lm2:863, graph_tool.lm2:1816, l1_cname.lm2:91, l1_cname.lm2:109, l1_emit_decl.lm2:151, l1_emit_decl.lm2:170, l1_emit_decl.lm2:225, l1_emit_decl.lm2:338, l1_emit_decl.lm2:360, l1_emit_decl.lm2:376, l1_emit_decl.lm2:386, l1_emit_decl.lm2:400, l1_emit_decl.lm2:417, l1_emit_decl.lm2:453, l1_emit_decl.lm2:491, l1_emit_decl.lm2:508, l1_emit_decl.lm2:540, l1_emit_decl.lm2:634, l1_emit_decl.lm2:695, l1_emit_decl.lm2:746, l1_emit_expr.lm2:263, l1_emit_expr.lm2:368, l1_emit_expr.lm2:407, l1_emit_expr.lm2:418, l1_emit_expr.lm2:456, l1_emit_expr.lm2:468, l1_emit_expr.lm2:485, l1_emit_expr.lm2:517, l1_emit_expr.lm2:536, l1_emit_expr.lm2:587, l1_emit_expr.lm2:626, l1_emit_expr.lm2:700, l1_emit_expr.lm2:1276, l1_emit_expr.lm2:1338, l1_emit_expr.lm2:1433, l1_emit_expr.lm2:1483, l1_emit_header.lm2:25, l1_emit_stmt.lm2:277, l1_emit_stmt.lm2:436, l1_receivers.lm2:140, l1_receivers.lm2:160, l1_receivers.lm2:263, l1_text.lm2:317, l1_text.lm2:335, l1_unit.lm2:22, lower_text.lm2:125, platform.lm2:89, platform.lm2:96, platform.lm2:178, platform.lm2:358, platform.lm2:546, printer.lm2:112, printer.lm2:122, records.lm2:13, records.lm2:110, unit.lm2:127, writer.lm2:161; group line in: l1_text.lm2
+string only: named by its spelling (CALL)	layout.lm2	15	layout	timespec	
+live: code or test reference	layout.lm2	19	layout	time_t	
+removed by the 31 (proof accepted)	lower_text.lm2	152	text_text_start_bytes_indent_to_int	indented	
+live: code or test reference	manager.lm2	61	item_owner	bind	
+live: code or test reference	manager.lm2	72	item_schedule	add	
+removed by the 31 (proof accepted)	manager.lm2	81	item_schedule	remove	
+removed by the 31 (proof accepted)	memory.lm2	394	buffer_count_precision_value	hexadecimal	
+not found (left over)	memory.lm2	480	cell	load	defined in base88 at memory.lm2:426, memory.lm2:445, memory.lm2:468, memory.lm2:480, memory.lm2:502, memory.lm2:521, memory.lm2:544, memory.lm2:556, stub.lm2:101; group line in: builder.lm2, graph_put.lm2, graph_tool.lm2, memory.lm2, target.lm2, unit.lm2, walk.lm2, writer.lm2
+not found (left over)	memory.lm2	556	cell	load	defined in base88 at memory.lm2:426, memory.lm2:445, memory.lm2:468, memory.lm2:480, memory.lm2:502, memory.lm2:521, memory.lm2:544, memory.lm2:556, stub.lm2:101; group line in: builder.lm2, graph_put.lm2, graph_tool.lm2, memory.lm2, target.lm2, unit.lm2, walk.lm2, writer.lm2
+other: mail and Thread	message.lm2	78	arena_graph_view	plain	
+string only: a word equal to the name (WORD)	modifiers.lm2	57	arena_head_children	mark	
+removed by the 31 (proof accepted)	numbers.lm2	654	buffer_count_value_to_int	machine	
+removed by the 31 (proof accepted)	operand.lm2	22	arena_slot_to_lmx	descriptor	
+removed by the 31 (proof accepted)	operand.lm2	34	arena_data_name_to_int	computed	
+removed by the 31 (proof accepted)	operand.lm2	57	row_to_int	allowed	
+string only: a word equal to the name (WORD)	operand.lm2	78	left_right_allowed_to_int	usage	
+live: code or test reference	orphan.lm2	29	ledger_to_ref_OrphanFields	fields	
+other: mail and Thread	parser_service.lm2	109	arena_service_request_home	reply	
+other: mail and Thread	parser_service.lm2	150	arena_service_graph_number_home	written	
+other: mail and Thread	parser_service.lm2	176	arena_service_number_count	headed	
+other: mail and Thread	parser_service.lm2	189	payload_count	whole	
+removed by the 31 (proof accepted)	platform.lm2	67	uint	maximum	
+live: code or test reference	platform.lm2	96	stream_text	write	
+live: code or test reference	post.lm2	20	Post	owned_match	
+other: waits for a slice	post.lm2	631	arena_box_model_match_result	select_owned	
+live: code or test reference	post.lm2	698	source_destination	enter	
+live: code or test reference	post.lm2	712	source_destination	leave	
+not found (left over)	post.lm2	724	source_arena_source_destination_arena_destination_index	send	defined in base88 at deliver.lm2:55, executor_mail.lm2:153, post.lm2:724, post.lm2:771; group line in: post.lm2
+live: code or test reference	post.lm2	771	source_arena_cursor_destination_arena_destination	send	
+live: code or test reference	post.lm2	786	box_queue_to_size_t	call	
+other: waits for a slice	printer.lm2	879	arena_type	callable	
+other: waits for a slice	printer.lm2	901	arena_name	callable	
+live: code or test reference	process_deadline.lm2	74	returned	expire	
+live: code or test reference	process_deadline.lm2	78	payload	watch	
+string only: a word equal to the name (WORD)	record_words.lm2	26	RecordWord	code	
+string only: a word equal to the name (WORD)	records.lm2	171	owner_index_to_ref_ref	address	
+removed by the 31 (proof accepted)	records.lm2	258	arena_value_source	assign	
+live: code or test reference	retention.lm2	241	arena_to_ref_KernelArena	open	
+live: code or test reference	retention.lm2	255	arena_records	memory	
+live: code or test reference	running_work.lm2	8	RunningWork	arguments	
+removed by the 31 (proof accepted)	service.lm2	106	service_index	at	
+live: code or test reference	service.lm2	191	arena_service_target_target_arena	place	
+live: code or test reference	service.lm2	301	letter_arena_to_int	release	
+removed by the 31 (proof accepted)	static.lm2	435	arena_type_result_to_int	sized	
+removed by the 31 (proof accepted)	static.lm2	446	arena_type_result_to_int	aligned	
+live: code or test reference	static.lm2	635	arena_code_left_right_result_to_int	typed	
+string only: a word equal to the name (WORD)	syntax_graph.lm2	73	arena_parent_type_name_names_count_source	group	
+other: waits for a slice	sys.lm2	33	sys	translate	
+live: code or test reference	tables.lm2	53	head	lookup	
+string only: a word equal to the name (WORD)	thread.lm2	75	item_to_ref_lmx	first	
+string only: a word equal to the name (WORD)	thread.lm2	77	item_to_ref_lmx	next	
+string only: a word equal to the name (WORD)	thread.lm2	171	arena_item_graph_mail_schedule	bind	
+removed by the 31 (proof accepted)	thread.lm2	615	returned	escape	
+removed by the 31 (proof accepted)	thread.lm2	622	returned	abort	
+live: code or test reference	thread_mail.lm2	87	ThreadMail	admission	
+string only: a word equal to the name (WORD)	tool.lm2	46	path	name	
+live: code or test reference	translator.lm2	416	arena_entries_to_ref_lmx	translate	
+live: caller (leaves the list)	types.lm2	29	arena_meta_size_pointer_structure_character_integer_unsigned_integer_long_integer_real_characters_absent_size_message_thread_type_expression_size	build	
+live: code or test reference	types.lm2	687	arena_word_lmx_to_int	test	
+string only: a word equal to the name (WORD)	types.lm2	1019	arena_record_to_ref_lmx	characters	
+live: code or test reference	types.lm2	1423	arena_to_ref_lmx	message_pointer	
+removed by the 31 (proof accepted)	unit.lm2	357	state_root_to_int	reach	
+removed by the 31 (proof accepted)	unit.lm2	971	state_holder_key_to_int	bench	
+other: waits for a slice	unit.lm2	1036	state_holder_key_to_int	modules	
+live: code or test reference	unit.lm2	1105	state_holder_key_to_int	groups	
+not found (left over)	unit.lm2	1184	state_holder_key_to_int	methods	defined in base88 at l1_state.lm2:225, unit.lm2:1248; group line in: unit.lm2
+string only: a word equal to the name (WORD)	unit.lm2	1232	state_holder_to_int	depth	
+live: code or test reference	unit.lm2	1325	state_slot_to_int	nested	
+removed by the 31 (proof accepted)	unit.lm2	1732	key_to_int	bars	
+removed by the 31 (proof accepted)	unit_check.lm2	15	text_count_to_int	undefined	
+removed by the 31 (proof accepted)	unit_text.lm2	17	unit_start_to_int	formals	
+removable, held out of the 31	walk.lm2	2928	state_places_local	release	
+removed by the 31 (proof accepted)	walk_text.lm2	148	arena_slot_to_int	text_literal	

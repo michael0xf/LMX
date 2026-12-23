@@ -1,0 +1,9 @@
+include: "<stddef.h>"
+
+# expect: xlate 0 (a zero last axis with the value: zero elements; the walk of the rows must not test the product of the others first. Form question: the spelling of the empty list [])
+LimZeroLastValue:
+    import: @layout
+    return: int
+    run:
+        a :[1099511627776][1099511627776][0]int []
+        return: 0

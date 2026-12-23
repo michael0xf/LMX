@@ -17,6 +17,9 @@ which kernel-3 does not have yet.
   надо вставить чтобы не просела производительность»; «проверку running -- ее надо вставлять оптимально, однозначно
   не на каждый чих»; and the measure: «в пределах 10%  от средней операции».
 - The book, :2978: «This is lifecycle management, not a check on every native L2 operation.»
+- 23 Dec, later (through mac-opus): «принцип не более 10% штрафа на runtime проверки даже на L2 нативном … (раньше
+  было что вообще ничего не проверяется но это я сделал правило из-за того что вы проверяли слишком много, running
+  следует тому же правилу 10%)».
 
 ## What changes in П6, point by point
 

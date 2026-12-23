@@ -674,7 +674,7 @@ The leading zone ends before `.(`, which opens a [modifier](#conditional-slice-g
 | K → K − 1 | Complete the current vertical Structure before reading the next item at its own level. |
 | Increase exceeding one level | Invalid jump; inline nesting cannot replace a missing visible level on the next line. |
 | Decrease through several levels | Complete the intervening blocks and return to the indicated established level; no explicit closing form is required in DATA or CODE. |
-| Blank physical line outside shielded payload | Complete all open short/vertical forms to the current document root at virtual level −1; retain that root and create no field. |
+| Blank physical line outside shielded payload | Complete all open short/vertical forms to the current document root and reset the level to 0; retain that root and create no field. |
 
 These are universal structural actions, not special rules for `if`, `match`, calls, or declarations. An increase explicitly requests a nested Structure field; a scalar item does not become its named head merely because deeper indentation follows. An ordinary cut completes the open field without turning the following item into a special closing method. For example, a sibling declaration closes the preceding Frame by its level, not by its declaration semantics. Naming a Frame does not require `end:`.
 
@@ -1219,7 +1219,7 @@ The formal model is written `P0 = (S, E, delta, O)`: S is the current reading st
 
 The state holds the source position, reading mode, level and stack of open forms. The mode distinguishes ordinary source from a string literal, exact name, raw text and comment. The stack contains the root, short and vertical forms, bounded regions and local Mix documents.
 
-Events represent the atoms, heads, separators, level changes, blank lines and end of input that are read. A blank line uses an internal virtual level −1 above root 0; it is not written to the graph. Source ranges preserve the actual boundary without inserting a fictitious delimiter.
+Events represent the atoms, heads, separators, level changes, blank lines and end of input that are read. A blank line resets the level to 0; it is not written to the graph. Source ranges preserve the actual boundary without inserting a fictitious delimiter.
 
 The result retains structures, Frames, atoms, comments, markup and source ranges. Resumed reading follows the same rules as reading a full input. A source byte coordinate, Unicode character number within a token and displayed text position are distinct; the [Cursor and Mix contract](../com.mtk.map/p0/README.md#p0-mix-parser-contract) describes their relationship.
 

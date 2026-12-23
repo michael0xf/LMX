@@ -23,3 +23,9 @@ Add an optional expectation to a row, a few words that must stand in the FIRST r
 the rule, not the sentence); a row without it stays as today; the driver prints how many refused rows have none.
 mac-haiku fills the words from the present outputs; every filled row is read by eye, a wrong reason is a find.
 Base the change on speed's `acceptance_by_tool_wsl.sh` (38d663e45, `LMX_CASE_WAY=short`), not on my copy.
+
+## The recipes `program: test` (opus, with mac-haiku)
+
+mac-haiku's copies: `dev/k3-work/mac-haiku/tools/lmx_dev/`. Main's kernel does not read `program:` yet (mac-opus's slice 2,
+654919954, stands in `dev/k3-work/texts/kernel-3`): the scripts go into `tools/` only with that kernel or after it, else
+every case with code of its own breaks. Say this to opus with the files.

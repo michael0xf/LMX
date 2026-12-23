@@ -19,19 +19,19 @@
 
 ## B. Книга (`html/LMX_semantics.en.md`, раздел 12 «Arrays, storage and indexing», строки 1900–)
 
-- `:1903` (12.1) — «A dynamic Array may allocate extra storage: its capacity is at least its length.» (строка 3 раздела)
-- `:2008–2011`, «Storage and capacity» (строки 2005–2011):
+- `:1902` (12.1) — «A dynamic Array may allocate extra storage: its capacity is at least its length.» (строка 3 раздела)
+- `:2008–2015`, «Storage and capacity» (строки 2008–2015):
   - «When all extents are specified, including zero extents, the descriptor and fixed storage are allocated when the instance is created. The length is immutable. The instance has no capacity, so `sys.capacity` and `sys.reserve` do not apply.»
   - «When any extent is unspecified, storage is dynamic. Its reserve is proportional to the written axes without a prescribed multiplier. Capacity is at least length; `sys.capacity` returns its current value.»
   - «`sys.reserve(S,n)` changes dynamic reserve alone. An admitted `sys.resize(S,n)` separately changes dynamic length/backing while retaining descriptor identity and respecting the written extents. It does not turn fixed storage into dynamic storage. Array assignment changes only elements.»
   - «Known or uniquely derivable dimensions come from TYPE and current length; capacity is never an access bound.»
-- `:2008` (прямой текст о присваивании) — «Assignment checks the destination shape.» (строка 2005 раздела, про `@[]int` и `[2][3]int`)
+- `:2006` (о присваивании) — «Assignment checks the destination shape.» (про `@[]int` и `[2][3]int`)
 - `:1524–1526` (9.2.11 Resize): «`sys.resize` preserves the descriptor address and moves storage when necessary.» Про отказ — ничего.
-- `:1441`-ишный раздел 9.2 — «Assignment to a typed Array checks the type, shape and length and saves the required source values before writing. Resizing is a separate operation.» (таблица «Array place and Array value», строка 1848 в исходнике; отдельная строка таблицы в разделе 6.x)
+- `:1848` — «Assignment to a typed Array checks the type, shape and length and saves the required source values before writing. Resizing is a separate operation.»
 - Про отказ (неудачное `sys.resize`/`sys.reserve`): в книге имени отказа для них нет; общий механизм отказа — `:1710`: «When the interpreter detects an operation error in a correctly constructed graph, it uses the implicit failure name `interpreter`.»
 - **Индекс за концом в native L2**: `:2029` — «L3 and interpreted L2 check the final index once against `0 <= k < length(array)`. … index 6 fails with the implicit `interpreter` failure.» Про native L2 здесь нет.
 - Общие строки о native L2: `:1435` — «**The limit of automatic checks.** Native L2 checks nothing automatically.»; `:1448` — «Once compiled, L2 operates on addresses, offsets and ready values. It performs no runtime name lookup, modifier handling or automatic checks.»; `:2317` — «Native L2 uses its machine contract.»
-- Рост по политике: `:2009` — «Its reserve is proportional to the written axes without a prescribed multiplier.»
+- Рост по политике: `:2011` — «Its reserve is proportional to the written axes without a prescribed multiplier.»
 
 ## C. Код
 

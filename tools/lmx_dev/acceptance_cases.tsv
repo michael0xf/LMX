@@ -152,7 +152,7 @@ held_bytes	held_bytes.lm2	HeldBytesCheck\all\run	0	the significant bytes of a va
 float_printer	float_printer.lm2	FloatPrinterCheck\all\run	0	the integer printer gives the digits of printf that read back, on Linux
 walk_v3_hand9	walk_v3_hand9.lm2	WalkV3Hand9\run	0	nine methods by hand (version 3), compiled and run: every value holds; W10 is walk_v3_refused_p2_pointer.lm2
 walk_v3_hand9_negative_control	walk_v3_hand9_negative_control.lm2	WalkV3Hand9Control\run	1	control: W4 expects one more than its value; must fail with 1
-walk_v3_refused_p2_pointer	walk_v3_refused_p2_pointer.lm2	WalkV3RefusedP2Pointer\run	refused:15	family P2 through a pointer, p\(1)n: not written yet (a counted step of a value p)
+walk_v3_refused_p2_pointer	walk_v3_refused_p2_pointer.lm2	WalkV3RefusedP2Pointer\run	0	family P2 through a pointer, p\(1)n: written since S\(i)field: the second n takes 13, the first stays 4
 walk_v3_p5_slots	walk_v3_p5_slots.lm2	WalkV3P5Slots\run	0	family P5, slots[n] := p with the extent 2 (LMX_semantics 1421): the value of cell is read through the slot
 walk_v3_p5_slots_negative_control	walk_v3_p5_slots_negative_control.lm2	WalkV3P5SlotsControl\run	1	control: expects 6 where cell holds 5; must fail with 1
 walk_v3_s1	walk_v3_s1.lm2	WalkV3Check1\run	0	walk_random version 3, generator seed 1: ten methods, every value holds
@@ -337,8 +337,67 @@ catch_nested_blocks_control	catch_nested_blocks_control.lm2	CatchNestedBlocks\ru
 catch_rethrow	catch_rethrow.lm2	CatchRethrow\run	0	throws, throw and catch without values
 catch_rethrow_control	catch_rethrow_control.lm2	CatchRethrow\run	0	throws, throw and catch without values
 refused_throw_undeclared	refused_throw_undeclared.lm2	RefusedThrowUndeclared\run	refused:11	throws, throw and catch without values
-refused_throws_expression	refused_throws_expression.lm2	RefusedThrowsExpression\run	refused:15	throws, throw and catch without values
 refused_throws_unhandled	refused_throws_unhandled.lm2	RefusedThrowsUnhandled\run	refused:11	throws, throw and catch without values
 refused_catch_twice	refused_catch_twice.lm2	RefusedCatchTwice\run	refused:11	throws, throw and catch without values
 context_type_block	context_type_block.lm2	ContextTypeBlock\run	0	a block of a TYPE under context: takes the values of the caller
 number_in_record	number_in_record.lm2	NumberInRecord\run	0	a number held by a record of a pointer TYPE is written as a number, not read as a string
+refused_unset_local	refused_unset_local.lm2	RefusedUnsetLocal\run	refused:11	a local read before anything gives it a value is refused
+refused_unset_group	refused_unset_group.lm2	RefusedUnsetGroup\run	refused:11	a name of a type block with no value, read, is refused
+unset_then_written	unset_then_written.lm2	UnsetThenWritten\run	0	a local written before its read is left alone
+refused_unset_branch	refused_unset_branch.lm2	RefusedUnsetBranch\run	refused:11	a read in a branch of a local with no value is refused
+conversion_rule	conversion_rule.lm2	ConversionRuleCheck\run	0	one rule by class, sign and rank gives the kind of every pair of arithmetic TYPEs; the 76 rows it replaced are the proof
+group_occurrence	group_occurrence.lm2	GroupOccurrence\run	0	S\(i)field: the i-th field of that name, i of the run
+group_occurrence_written	group_occurrence_written.lm2	GroupOccurrenceWritten\run	0	a write through S\(1)field
+group_occurrence_missing	group_occurrence_missing.lm2	GroupOccurrenceMissing\run	refused:11	no such occurrence
+group_occurrence_types	group_occurrence_types.lm2	GroupOccurrenceTypes\run	refused:15	occurrences of different TYPEs with a number of the run
+fold_quotient	fold_quotient.lm2	FoldQuotient\run	0	a quotient with no exact decimal form: 1/3, 1/3 * 3 within 1e-12 of 1.0, 2/7, 1/3 + 1, -(1/3), 1/3 > 0.3 as 1, 2 + 1/3, and 1/3 assigned to a double; every value compared with a tolerance
+long_numerals	long_numerals.lm2	LongNumerals\run	0	numerals of 25 and 23 digits in sums, a :double field, a ?: condition and an if; check 8 compares within 1e-7, since 1 - N is 0.87654321098...
+throws_value	throws_value.lm2	ThrowsValue\run	0	book block 98 with Hello giving first * 10 + second: 12, each handler once, each call twice
+throws_value_control	throws_value_control.lm2	ThrowsValueControl\run	0	the control of throws_value: markers in place of throws, throw and catch; 12
+throws_value_taken	throws_value_taken.lm2	ThrowsValueTaken\run	0	first := -3: observed is -3 through the outer handler, and the second block is not reached
+throws_value_taken_control	throws_value_taken_control.lm2	ThrowsValueTakenControl\run	0	the control of throws_value_taken: observed -3, reached 0
+throws_value_two	throws_value_two.lm2	ThrowsValueTwo\run	0	an int and a size_t payload, each in its own place in the order of the declarations: 10 and 4U
+throws_value_two_control	throws_value_two_control.lm2	ThrowsValueTwoControl\run	0	the control of throws_value_two: 10 and 4U
+throws_value_before_exit	throws_value_before_exit.lm2	ThrowsValueBeforeExit\run	0	the payload is the local's value at the throw, 7: the arguments are evaluated before the activation is exited
+throws_value_before_exit_control	throws_value_before_exit_control.lm2	ThrowsValueBeforeExitControl\run	0	the control of throws_value_before_exit: 7
+throws_value_depth	throws_value_depth.lm2	ThrowsValueDepth\run	0	the value goes through a method that only declares the name; the outermost catch gets 9
+throws_value_depth_control	throws_value_depth_control.lm2	ThrowsValueDepthControl\run	0	the control of throws_value_depth: 9
+throws_value_rethrow	throws_value_rethrow.lm2	ThrowsValueRethrow\run	0	the inner handler rethrows Bad(badValue + 1); the caller gets 6; the inner handler runs once
+throws_value_rethrow_control	throws_value_rethrow_control.lm2	ThrowsValueRethrowControl\run	0	the control of throws_value_rethrow: innerHandled 1, got 6
+throws_value_shared	throws_value_shared.lm2	ThrowsValueShared\run	0	one place and three handlers: First gets 5, Second gets 7, Third runs with no value
+throws_value_shared_control	throws_value_shared_control.lm2	ThrowsValueSharedControl\run	0	the control of throws_value_shared: 5, 7, 1
+refused_throws_value_many	refused_throws_value_many.lm2	RefusedThrowsValueMany\run	refused:11	a throw with two values into a catch with one place: refused into errors
+throws_value_rethrow_nested	throws_value_rethrow_nested.lm2	NestedThrowsValueRethrow\run	0	the form of throws_value_rethrow with NestedRethrowRelay beside run in its Structure: a pair of its own
+throws_value_rethrow_control_nested	throws_value_rethrow_control_nested.lm2	NestedThrowsValueRethrowControl\run	0	the control of throws_value_rethrow_nested: markers, NestedRethrowControlRelay beside run
+refused_throws_missing	refused_throws_missing.lm2	RefusedThrowsMissing\run	refused:11	a handler reads a place the failure gives no value to
+throws_values	throws_values.lm2	ThrowsValues\run	0	failures that carry values: block 98, two TYPEs, through a method that only declares
+array_to_c	array_to_c.lm2	ArrayToC\run	refused:15	an array handed bare to a C function (c.strcmp(text ...)), refused by the translator
+c_type_result	c_type_result.lm2	CTypeResult\run	0	a C TYPE as a result, by value and as a pointer: received by a declaration, by := and as an actual
+unset_shadowed	unset_shadowed.lm2	UnsetShadowed\run	0	an inner place of the same name is its own
+refused_unset_after_block	refused_unset_after_block.lm2	RefusedUnsetAfterBlock\run	refused:11	the write of an inner place gives the outer one nothing
+builder_continue	builder_continue.lm2	BuilderContinueCheck\run	0	a root continued with a text is cell for cell the graph of the two texts read as one
+throws_in_sum	throws_in_sum.lm2	ThrowsInSum\run	0	x := read() + 1 under a catch: 42 when read gives 41; a failing read keeps x at -7 and runs the handler once
+throws_in_sum_control	throws_in_sum_control.lm2	ThrowsInSumControl\run	0	control of throws_in_sum: throw is the marker -1 of read, the handler is an if: on it
+throws_in_argument	throws_in_argument.lm2	ThrowsInArgument\run	0	x := twice(read()): a failing read leaves twice uncalled, its count stays 1
+throws_in_argument_control	throws_in_argument_control.lm2	ThrowsInArgumentControl\run	0	control of throws_in_argument: twice runs only under an if: on the marker
+throws_in_two	throws_in_two.lm2	ThrowsInTwo\run	0	x := first() + second(), one failing name per run: the handler of that name runs once
+throws_in_two_control	throws_in_two_control.lm2	ThrowsInTwoControl\run	0	control of throws_in_two: second is called only when first gave a value
+throws_in_condition	throws_in_condition.lm2	ThrowsInCondition\run	0	if: read() > 2 with an else:: a failing read runs neither branch and the handler runs once
+throws_in_condition_control	throws_in_condition_control.lm2	ThrowsInConditionControl\run	0	control of throws_in_condition: the if: runs only when the call did not give the marker
+refused_throws_while	refused_throws_while.lm2	ThrowsWhile\run	refused:15	while: read() > 0 stays refused with 15 for now (the design, 4-THROWS-CATCH.md, Slices)
+refused_throws_unsure	refused_throws_unsure.lm2	RefusedThrowsUnsure\run	refused:15	a call that can fail on the right of ||
+refused_throws_expression	refused_throws_expression.lm2	RefusedThrowsExpression\run	refused:11	the failure of a call inside an expression is neither caught nor declared
+call_result	call_result.lm2	CallResult\run	0	the call of a method with return: T: identity(5), identity(x) into a double and into an int, calculate(2, 3, 4), calculate(h, 3, 4) with a double h (1-CALL-RESULT.md, blocks 69 and 70)
+call_result_by_position	call_result_by_position.lm2	CallResultByPosition\run	refused:11	an extra argument would give T by position: refused into errors
+call_result_more	call_result_more.lm2	CallResultMore\run	0	more calls with a result of a generic TYPE: identity, a pointer, a sum and a doubled value
+call_result_no_argument	call_result_no_argument.lm2	CallResultNoArgument\run	refused:11	no argument fills the input of the TYPE T and the call does not name T: identity() is refused into errors
+context_type	context_type.lm2	ContextType\run	0	a context: input of a generic TYPE, passed from the caller and read by a method
+array_input	array_input.lm2	ArrayInput\run	0	an Array formal receives copied elements; a left-out one keeps its written elements
+refused_array_input_length	refused_array_input_length.lm2	RefusedArrayInputLength\run	refused:11	an Array of another length is no actual of a sized Array input
+refused_array_result	refused_array_result.lm2	RefusedArrayResult\run	refused:15	an Array result is not written yet
+refused_array_result_assigned	refused_array_result_assigned.lm2	RefusedArrayResultAssigned\run	refused:15	an Array result assigned to an Array is not written yet
+group_arrays	group_arrays.lm2	GroupArrays\run	0	Arrays in the assignment of a group: every source is held first, then each place takes its elements
+group_arrays_mixed	group_arrays_mixed.lm2	GroupArraysMixed\run	0	Arrays and numbers in one assignment of a group
+group_arrays_count	group_arrays_count.lm2	GroupArraysCount\run	refused:11	an assignment of a group with another number of places
+array_input_shorter	array_input_shorter.lm2	ArrayInputShorter\run	0	an Array of a fixed length takes a shorter one
+refused_array_assign_longer	refused_array_assign_longer.lm2	RefusedArrayAssignLonger\run	refused:11	a shorter Array does not take a longer one

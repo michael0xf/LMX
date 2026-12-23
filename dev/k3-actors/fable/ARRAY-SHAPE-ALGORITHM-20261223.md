@@ -22,6 +22,8 @@ kernel has in `admission.lm2`. It becomes the check of every assignment, with hi
   у [][3], принцип не более 10% штрафа на runtime проверки даже на L2 нативном я уже передал opus (раньше было что
   вообще ничего не проверяется но это я сделал правило из-за того что вы проверяли слишком много, running следует
   тому же правилу 10%)».
+- 23 Dec, on the ten per cent itself: «это средний предел , для типичной операции, то есть тут нет строгого правила,
+  одно лишь понятно: проверки должны быть дешевы».
 - 23 Dec: «присваивание это не какой-то merge. В данном случае длина меняется»; «невозможно присвоить массиву с
   фиксированной длиной массив с другой длиной (любой другой)»; «как раз плоский из шести он должен принять, из 7 --
   нет, из 5 нет»; «"запись с ;" -- это там просто способ помечать безымянные структуры».
@@ -42,8 +44,10 @@ grouping contradicts nothing: the receiver's extents part its elements, if they 
 says «three groups» to a receiver that says «two» has sizes written on both sides that differ, and is refused.
 
 The grouping of a source is: for a written list, its nested groups (rows by «;» or by `[…]`: the same thing); for a
-typed Array, what is KNOWN of its axes: an extent that is written, or the one open extent that the count gives by
-exact division. An extent that is not known says nothing. So a `[3][2]int` value is checked exactly as the list
+typed Array, its axes: an extent that is written, or the one open extent that the count gives by exact division. A
+flat source says one thing of itself, one row, and there is one way to lay it. A source with two or more open axes
+says that it HAS groups and that their number is not known: six elements may be 2 by 3 or 3 by 2, and that is the
+ambiguity; it is never guessed. So a `[3][2]int` value is checked exactly as the list
 `[1 2; 3 4; 5 6]` is. No case below is a rule of its own: all come out of these sentences.
 
 **Three answers** (his): taken by the TYPES (`[][3]` from `[2][3]`); refused by the TYPES (sizes written on both
@@ -60,13 +64,15 @@ every group of a level), and its count N.
    elements alone. Else refused («contradictory rows»). A typed Array is rectangular by its TYPE.
 2. **The count.** K is the product of all the receiver's written extents. All written: N = K, else refused. Some
    open: K > 0 and N divisible by K with no remainder, else refused; K = 0 needs N = 0.
-3. **Level by level from the outside, while both have a further level:** where the receiver's extent is written and
-   the source's number of groups at that level is known, the two must be equal, else refused («violated explicit
+3. **Level by level from the outside, while both have a further level:** where the receiver's extent is written,
+   the source's number of groups at that level must equal it, else refused («violated explicit
    extent»). An open extent of the receiver takes any.
 4. **Where either runs out of levels** (the source has elements alone, or the receiver is at its last axis; deeper
-   groups of the source then only part the stream): the elements of one group of the source at this level, where
-   known, equal the product of the receiver's written extents from here on, or divide by it exactly where an axis is
-   open.
+   groups of the source then only part the stream): the elements of one group of the source at this level equal
+   the product of the receiver's written extents from here on, or divide by it exactly where an axis is open.
+   **Where step 3 or 4 asks a number of groups that the source does not know** (two or more open axes): refused, by
+   the TYPES (:1941, «only an operation needing unknown axes diagnoses missing shape»). Where they ask nothing of it
+   (a receiver of one axis; open extents at those levels): taken.
 5. **The elements are admitted** by the two element TYPES, by the same table as a single value (the book :699
    «Ordinary Array expressions reuse scalar operations element by element … assignment `:=`», :1975 «copies admitted
    elements»). The same TYPE: a copy of the block. Another TYPE with a row in the conversion table: each element
@@ -79,8 +85,8 @@ every group of a level), and its count N.
 **When it is decided.** A comparison whose two numbers are constant: at translation, with the level and the numbers
 named. One that needs a number known only when the code runs (the count of a source with an open axis, an evaluated
 extent `[n]`): once, when the assignment runs, in the interpreter, in L3 and in compiled L2 alike. It is one
-comparison for an assignment, never one for an element: that is how it keeps within his «не более 10% штрафа»;
-haiku's measure proves it. A failure there is the implicit `interpreter`. The book's :1979 («compiled L2 does not
+comparison for an assignment, never one for an element: «проверки должны быть дешевы», and the ten per cent is his
+average for a typical operation, no strict gate. A failure there is the implicit `interpreter`. The book's :1979 («compiled L2 does not
 check») and :1436 give way to his sentence.
 
 **One method, four places.** Plain assignment, group assignment, a declaration from an Array, and an input of a call
@@ -108,7 +114,8 @@ ask the same method «taken, and with which length». Astra's twelve probes show
 | `[2][3]int` | `[][3]int` holding 6; holding 3 or 9 | taken; failure when it runs | his 23 Dec: asked when it runs |
 | `[2][3]int` | `[][2]int`, `[3][]int` | refused at translation | 2 against 3; 3 against 2: written on both sides |
 | `[][]int` | anything rectangular | taken, extents unknown | nothing is asked; none guessed |
-| `[2][3]int` | `[][]int` holding 6; holding 5 | taken; failure when it runs (D) | unknown extents say nothing; the count is asked |
+| `[2][3]int`, `[][3]int` | `[][]int` | refused by the TYPES | it may be 3 by 2: groups not known are not guessed |
+| `[6]int` | `[][]int` holding 6 | taken, asked when it runs | one axis: only the count is asked |
 | `[2][2][2]int` | `[2][4]int` | taken (D) | 2 = 2; four elements fill `[2][2]` |
 | `[2][3]int` | `[2][3][1]int` | taken (D) | 2 = 2; 3 = 3; nothing written differs |
 | `[n]int` | `[m]int`, evaluated | taken when n = m, compared when it runs | :2004 |
@@ -158,11 +165,12 @@ TYPES. Today's rule is the freer one («если есть однозначное
 - The table above as cases, one program a row, the value or the refusal known beforehand; Astra's probes are ready
   sources (`results.json`).
 - The cases of the limits: 64 axes refused and 63 taken; a product that overflows; `[2^40][2^40][0]T` in both orders.
-- The measure of the check in compiled L2, repeated inside one process (below).
+- The measure of the check in compiled L2, repeated inside one process (below): to show it cheap.
 Not simple: the one method for the four places; the conversion of elements; the limit where a description is made.
 
 ## The measure so far
 
 haiku, tree j150, five rounds, user time, with the check against without: medians 0 %, −3 %, 0 %, +14 %, +1.5 % for
-1, 2, 4, 16, 256 elements; one program varies up to twice between rounds, so the numbers decide nothing. The measure
-must loop the assignment inside the program until a run takes a second or more, and compare those.
+1, 2, 4, 16, 256 elements; one program varies up to twice between rounds, so the numbers say nothing yet. The measure
+loops the assignment inside the program until a run takes a second or more. It does not decide whether there is a
+check: it shows that the check is cheap, in nanoseconds for an assignment.

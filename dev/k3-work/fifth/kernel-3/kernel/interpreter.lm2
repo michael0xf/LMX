@@ -182,6 +182,44 @@ immutable:
                     holds := holds\parent
                 return: Interpreter\flows\next
         ---
+        # THE FIELD A PATH OF NAMES REACHES, into state\target (html/LMX_semantics :858 «an explicit path starting from an already available object can reach a later field of
+        # that object»): the first name is a Structure met from the group of the activation upwards, each further one a Structure of the one before, the last a value
+        state_holder_to_int:
+            state :@InterpreterState
+            holder :@KernelLmx
+            return: int
+            reached:
+                arena :@KernelArena state\arena
+                steps :@@ (cast: (@@) holder\storage)
+                if: length(holder) < 2U
+                    return: Interpreter\state_rule_to_int\refuse(state "a path of one step is not interpreted yet")
+                start :@KernelLmx Names\arena_slot\lookup(arena steps)
+                base :@KernelLmx 0
+                over :@KernelLmx state\frame\group
+                while: over != 0 && base = 0
+                    base := Interpreter\structure_name_to_ref_lmx\field(arena over start)
+                    over := over\parent
+                i :size_t 1U
+                while: base != 0 && i + 1U < length(holder)
+                    base := Interpreter\structure_name_to_ref_lmx\field(arena base Names\arena_slot\lookup(arena steps + i))
+                    i := i + 1U
+                if: base = 0
+                    return: Interpreter\state_rule_to_int\refuse(state "a path whose Structure is not found is not interpreted yet")
+                last :@KernelLmx Names\arena_slot\lookup(arena steps + length(holder) - 1U)
+                cells :@@ (cast: (@@) base\storage)
+                found :@@ 0
+                count :size_t 0U
+                at :size_t 0U
+                while: at < length(base)
+                    if: Printer\arena_place\field(arena cells + at) = Printer\field\record && Names\arena_slot\lookup(arena cells + at) = last
+                        found := cells + at
+                        count := count + 1U
+                    at := at + 1U
+                if: count != 1U
+                    return: Interpreter\state_rule_to_int\refuse(state "a path that names no one value is not interpreted yet")
+                state\target := (cast: (@byte) found@)
+                return: Interpreter\flows\next
+        ---
         # a new place of the activation, declared by the cell at slot: the record takes the name and a slot; the places grow as they are reached. A declaration that is
         # reached again (the body of a loop) fills its own place again, whose address stays
         state_slot_name_record_to_int:
@@ -525,8 +563,14 @@ immutable:
                 here :@KernelLmx state\frame\group
                 if: Printer\arena_name_word\equals(arena word "\\") != 0
                     steps :@@ (cast: (@@) holder\storage)
-                    if: length(holder) < 2U || Printer\arena_place\field(arena steps + length(holder) - 1U) != Printer\field\frame
-                        return: Interpreter\state_rule_to_int\refuse(state "a path that is no call is not interpreted yet")
+                    if: length(holder) < 2U
+                        return: Interpreter\state_rule_to_int\refuse(state "a path of one step is not interpreted yet")
+                    # a path that ends with a name and no arguments reads the field it reaches
+                    if: Printer\arena_place\field(arena steps + length(holder) - 1U) != Printer\field\frame
+                        met :int Interpreter\state_holder_to_int\reached(state holder)
+                        if: met != Interpreter\flows\next
+                            return: met
+                        return: Interpreter\state_record_value_to_int\loaded(state state\target state\answer)
                     start :@KernelLmx Names\arena_slot\lookup(arena steps)
                     base :@KernelLmx 0
                     while: here != 0 && base = 0
@@ -655,6 +699,8 @@ immutable:
                     return: Interpreter\flows\next
                 state\aimed_at := 0
                 holder :@KernelLmx (cast: (@KernelLmx) slot@)
+                if: Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena slot) "\\") != 0
+                    return: Interpreter\state_holder_to_int\reached(state holder)
                 if: Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena slot) "var@") = 0 || length(holder) != 1U
                     return: Interpreter\state_rule_to_int\refuse(state "a target of this form is not interpreted yet")
                 flow :int Interpreter\state_slot_to_int\computed(state (cast: (@@) holder\storage))

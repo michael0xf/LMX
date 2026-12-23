@@ -39,3 +39,7 @@ Conditions: C signs print the same C byte for byte; calls within one per cent of
 (count1.sh, instrument_counts_mac.py in build/mac-numbers: remake them if build/ is gone).
 Library: mac-haiku's wrappers in dev/k3-work/mac-haiku/decimal-library/, to lay in when their runs pass.
 The C sources of a library are taken by the build: coder's (opus).
+
+coder, 23 December (dev/k3-work/coder, fe06f132d; on main in lmx-dev by opus): decimal is one translation unit, a module writes
+`include: "<lmx_decquad.c>"` (beside the library; decContext.c and decQuad.c in it), `.sources` is not needed; -I of decnumber is the
+caller's. When it is in lmx-dev: the library and its tests take that include and drop their `.sources`.

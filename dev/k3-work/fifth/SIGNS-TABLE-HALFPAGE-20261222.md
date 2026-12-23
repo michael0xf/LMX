@@ -117,8 +117,10 @@ are used «в ядре только для запуска самого бина�
   `probe/imprint-root-20261223.patch`. One condition: a path and a file name do not share one field told apart by a guess. When: Opus's order, not before the interpreter.
 - The ROOT line is withdrawn: a test program's whole graph is the whole kernel's, 325,628 cells, a 15 MB class that did not translate in 600 s (a finding for Opus, no row's
   condition).
-- The part refuses a non-null pointer that names no Structure (`name :@char "abc"`) also inside a Structure a path reads (`graph_part` `cell` → `closed`): a hole for
-  ordinary data, seen by reading and by the whole-root run; not mended.
+- A non-null pointer that names no Structure (`name :@char "abc"`) brings its target (fable_pc's ruling B, mended 23 December): a copy of the dense Array it looks into
+  or of the record it names, the pointer aimed at the copy. What it refers to is asked in one place, `GraphTransfer arena_address_object_offset_to_int referred`, by the
+  part and by the copier. Refused still: a target the graph's arena does not hold, an Array of pointers or Structures, a pointer to a pointer. Cases
+  `pointer_part`, `pointer_part_imprint`, `graph_part`.
 
 ## `independent`: the cut is written, and the translator cannot yet live with it (fifth, 23 Dec)
 

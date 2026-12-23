@@ -1,0 +1,242 @@
+include: "<stddef.h>"
+
+# The part of a graph (kernel/graph_part.lm2), two cases that run by themselves. The graph is read from a small text into the arena of
+# the Thread; the place `p` holds a pointer. A null pointer points at nothing and is carried; a pointer that points at a cell of the
+# graph brings its target, a copy the pointer is aimed at (fable_pc, 23 December; LMX_semantics :2422 «including required references»);
+# a pointer at what the graph's arena does not hold is refused. A number is carried, and the other fields are skipped positions.
+# 0 both hold; 1 a case fails; 2 no arena or the text is not read.
+GraphPartCases:
+    import: @layout
+    return: int
+    run:
+        arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+        if: arena = 0
+            return: 2
+        refusal :@P0Document 0
+        root :@KernelLmx L1Graph\arena_bytes_count_refusal\read(arena "p :@int 0\nx :int 1\n" 19U @refusal)
+        if: root = 0 || length(root) != 2U
+            return: 2
+        numbers :@size_t (cast: (@size_t) Memory\count_size\allocate(2U sizeof(size_t)))
+        starts :@size_t (cast: (@size_t) Memory\count_size\allocate(2U sizeof(size_t)))
+        lengths :@size_t (cast: (@size_t) Memory\count_size\allocate(2U sizeof(size_t)))
+        way :@size_t (cast: (@size_t) Memory\count_size\allocate(2U sizeof(size_t)))
+        if: numbers = 0 || starts = 0 || lengths = 0 || way = 0
+            return: 2
+        # the place of p alone
+        lengths[0] := 1U
+        part :@KernelLmx GraphPart\arena_numbers_starts_lengths_count\select(arena numbers starts lengths 1U root way 1U)
+        if: part = 0 || length(part) != 2U
+            Platform\text\line("GraphPartCases: the part of a null pointer is not made")
+            return: 1
+        cells :@@ (cast: (@@) part\storage)
+        # a TYPE that names no Structure is carried as it was: the null pointer of the part has the TYPE of the null pointer of the graph
+        source :@@ (cast: (@@) root\storage)
+        if: Records\value\type_of((cast: (@byte) cells[0])) != Records\value\type_of((cast: (@byte) source[0]))
+            Platform\text\line("GraphPartCases: a place of the part has another TYPE than its place in the graph")
+            return: 1
+        if: Records\value\type_of((cast: (@byte) cells[1])) != Types\arena_to_ref_lmx\absent_pointer(arena)
+            Platform\text\line("GraphPartCases: the field nothing reads is no skipped position")
+            return: 1
+        # the same place once p points at x
+        old_cells :@@ (cast: (@@) root\storage)
+        (cast: (@@) old_cells[0])@ := old_cells[1]
+        pointing :@KernelLmx GraphPart\arena_numbers_starts_lengths_count\select(arena numbers starts lengths 1U root way 1U)
+        if: pointing = 0
+            Platform\text\line("GraphPartCases: the part of a pointer to a cell is not made")
+            return: 1
+        moved :@@ (cast: (@@) pointing\storage)
+        aimed :@int (cast: (@int) (cast: (@@) moved[0])@)
+        # its own copy of x, in no field of the part: x's place is a skipped position still
+        if: aimed = 0 || (cast: (@) aimed) = old_cells[1] || aimed@ != 1 || Records\value\type_of((cast: (@byte) moved[1])) != Types\arena_to_ref_lmx\absent_pointer(arena)
+            Platform\text\line("GraphPartCases: the target of a pointer is not brought")
+            return: 1
+        # the standard stream of C stands in no arena of the graph
+        (cast: (@@) old_cells[0])@ := (cast: (@) c.stdout)
+        if: GraphPart\arena_numbers_starts_lengths_count\select(arena numbers starts lengths 1U root way 1U) != 0
+            Platform\text\line("GraphPartCases: a pointer at what the graph does not hold is carried")
+            return: 1
+        said :int GraphPartCases\arena_to_int\closed(arena)
+        if: said != 0
+            return: said
+        return: GraphPartCases\arena_to_int\literals(arena)
+    ---
+    arena_to_int:
+        arena :@KernelArena
+        return: int
+        # THE PART IS CLOSED under the references of what it holds (fifth, 23 December). A graph made by hand, of seven cells: 0 a null pointer of the TYPE
+        # @Model; 1 Model; 2 a pointer that holds Other; 3 Other; 4 a Structure whose cell refers to Model; 5 a number nothing reads; 6 a Structure a
+        # read ends at. The places read are 0, 2, 4 0 and 6: every one of Model, Other and the last comes whole, and every reference names the copy
+        closed:
+            number :int 3
+            whole :@KernelLmx Graph\arena_parent_count\create(arena 0 7U)
+            if: whole = 0
+                return: 2
+            model :@KernelLmx Graph\arena_parent_count\create(arena whole 1U)
+            other :@KernelLmx Graph\arena_parent_count\create(arena whole 1U)
+            holder :@KernelLmx Graph\arena_parent_count\create(arena whole 1U)
+            read :@KernelLmx Graph\arena_parent_count\create(arena whole 1U)
+            if: model = 0 || other = 0 || holder = 0 || read = 0
+                return: 2
+            integer :@KernelLmx Types\arena_to_ref_lmx\integer(arena)
+            none :@ 0
+            empty :@byte (cast: (@byte) Records\arena_description_source\write(arena GraphPartCases\arena_lmx\pointer(arena model) @none))
+            aimed :@byte (cast: (@byte) Records\arena_description_source\write(arena GraphPartCases\arena_lmx\pointer(arena other) @none))
+            unread :@byte (cast: (@byte) Records\arena_description_source\write(arena integer @number))
+            if: empty = 0 || aimed = 0 || unread = 0
+                return: 2
+            (cast: (@@) aimed)@ := (cast: (@) other)
+            if: Graph\arena_owner_index_value\put(arena model 0U (cast: (@byte) Records\arena_description_source\write(arena integer @number))) != 0
+                return: 2
+            if: Graph\arena_owner_index_value\put(arena other 0U (cast: (@byte) Records\arena_description_source\write(arena integer @number))) != 0
+                return: 2
+            if: Graph\arena_owner_index_value\put(arena read 0U (cast: (@byte) Records\arena_description_source\write(arena integer @number))) != 0
+                return: 2
+            if: Graph\arena_owner_index_value\put(arena holder 0U (cast: (@byte) model)) != 0
+                return: 2
+            if: Graph\arena_owner_index_value\put(arena whole 0U empty) != 0 || Graph\arena_owner_index_value\put(arena whole 1U (cast: (@byte) model)) != 0
+                return: 2
+            if: Graph\arena_owner_index_value\put(arena whole 2U aimed) != 0 || Graph\arena_owner_index_value\put(arena whole 3U (cast: (@byte) other)) != 0
+                return: 2
+            if: Graph\arena_owner_index_value\put(arena whole 4U (cast: (@byte) holder)) != 0 || Graph\arena_owner_index_value\put(arena whole 5U unread) != 0
+                return: 2
+            if: Graph\arena_owner_index_value\put(arena whole 6U (cast: (@byte) read)) != 0
+                return: 2
+            numbers :@size_t (cast: (@size_t) Memory\count_size\allocate(5U sizeof(size_t)))
+            starts :@size_t (cast: (@size_t) Memory\count_size\allocate(4U sizeof(size_t)))
+            lengths :@size_t (cast: (@size_t) Memory\count_size\allocate(4U sizeof(size_t)))
+            way :@size_t (cast: (@size_t) Memory\count_size\allocate(3U sizeof(size_t)))
+            if: numbers = 0 || starts = 0 || lengths = 0 || way = 0
+                return: 2
+            numbers[0] := 0U
+            numbers[1] := 2U
+            numbers[2] := 4U
+            numbers[3] := 0U
+            numbers[4] := 6U
+            starts[0] := 0U
+            starts[1] := 1U
+            starts[2] := 2U
+            starts[3] := 4U
+            lengths[0] := 1U
+            lengths[1] := 1U
+            lengths[2] := 2U
+            lengths[3] := 1U
+            part :@KernelLmx GraphPart\arena_numbers_starts_lengths_count\select(arena numbers starts lengths 4U whole way 2U)
+            if: part = 0 || length(part) != 7U
+                Platform\text\line("GraphPartCases: the closed part is not made")
+                return: 1
+            cells :@@ (cast: (@@) part\storage)
+            absent :@KernelLmx Types\arena_to_ref_lmx\absent_pointer(arena)
+            copy_model :@KernelLmx (cast: (@KernelLmx) cells[1])
+            copy_other :@KernelLmx (cast: (@KernelLmx) cells[3])
+            if: GraphPartCases\arena_lmx_lmx\filled(arena copy_model absent) != 1 || GraphPartCases\arena_lmx_lmx\filled(arena copy_other absent) != 1
+                Platform\text\line("GraphPartCases: a Structure a reference brought in is not whole")
+                return: 1
+            if: GraphPartCases\arena_lmx_lmx\filled(arena (cast: (@KernelLmx) cells[6]) absent) != 1
+                Platform\text\line("GraphPartCases: a Structure a read ends at is not whole")
+                return: 1
+            if: copy_model = model || copy_other = other
+                Platform\text\line("GraphPartCases: the part holds the original")
+                return: 1
+            typed :@KernelTypeFields (cast: (@KernelTypeFields) Records\value\type_of((cast: (@byte) cells[0]))\storage)
+            if: (cast: (@KernelLmx) (typed\target)@) != copy_model
+                Platform\text\line("GraphPartCases: the TYPE of a place names the original")
+                return: 1
+            if: (cast: (@@) cells[2])@ != (cast: (@) copy_other)
+                Platform\text\line("GraphPartCases: a pointer holds the original")
+                return: 1
+            refers :@KernelLmx (cast: (@KernelLmx) cells[4])
+            inner :@@ (cast: (@@) refers\storage)
+            if: inner[0] != (cast: (@) copy_model)
+                Platform\text\line("GraphPartCases: a cell that refers to a Structure does not refer to its copy")
+                return: 1
+            if: Records\value\type_of((cast: (@byte) cells[5])) != absent
+                Platform\text\line("GraphPartCases: the number nothing reads is no skipped position")
+                return: 1
+            # a cycle: the holder's cell refers to the root. The part is then the whole graph, and it is made, each Structure once
+            if: Graph\arena_owner_index_value\put(arena holder 0U (cast: (@byte) whole)) != 0
+                return: 2
+            all :@KernelLmx GraphPart\arena_numbers_starts_lengths_count\select(arena numbers starts lengths 4U whole way 2U)
+            if: all = 0 || length(all) != 7U
+                Platform\text\line("GraphPartCases: the part of a graph with a cycle is not made")
+                return: 1
+            every :@@ (cast: (@@) all\storage)
+            back :@@ (cast: (@@) (cast: (@KernelLmx) every[4])\storage)
+            if: back[0] != (cast: (@) all) || Records\value\type_of((cast: (@byte) every[5])) = absent
+                Platform\text\line("GraphPartCases: the cycle does not close on the copy of the root")
+                return: 1
+            return: 0
+        # a row of literals, strings and numbers, taken whole (a place of no number is the root): the part is made and the tool writes its class
+        literals:
+            refusal :@P0Document 0
+            root :@KernelLmx L1Graph\arena_bytes_count_refusal\read(arena "signs:\n    (\"+\" 3 100 0 130)\n" 29U @refusal)
+            if: root = 0
+                return: 2
+            numbers :@size_t (cast: (@size_t) Memory\count_size\allocate(1U sizeof(size_t)))
+            starts :@size_t (cast: (@size_t) Memory\count_size\allocate(1U sizeof(size_t)))
+            lengths :@size_t (cast: (@size_t) Memory\count_size\allocate(1U sizeof(size_t)))
+            way :@size_t (cast: (@size_t) Memory\count_size\allocate(8U sizeof(size_t)))
+            if: numbers = 0 || starts = 0 || lengths = 0 || way = 0
+                return: 2
+            starts[0] := 0U
+            lengths[0] := 0U
+            part :@KernelLmx GraphPart\arena_numbers_starts_lengths_count\select(arena numbers starts lengths 1U root way 8U)
+            if: part = 0
+                Platform\text\line("GraphPartCases: the part of a row of literals is not made")
+                return: 1
+            # an Array of the part (a string of the row) belongs to the copy of its holder: climbing from it stays in the part
+            if: GraphPartCases\arena_lmx_size_t\owned(arena part 16U) != 1
+                Platform\text\line("GraphPartCases: an Array of the part still names a holder outside it")
+                return: 1
+            text :@LowerText LowerOut\to_ref_text\new()
+            refused :@ 0
+            if: GraphTool\arena_structure_name_bound_out_refused_counts_first\write(arena part "Rows" 1000U text @refused 0 0) != 0
+                Platform\text\line("GraphPartCases: the class of a row of literals is not written")
+                return: 1
+            return: 0
+    ---
+    arena_lmx_size_t:
+        arena :@KernelArena
+        holder :@KernelLmx
+        depth :size_t
+        return: int
+        # 1 where every Array under the Structure has as parent the Structure that holds it, or none
+        owned:
+            cells :@@ (cast: (@@) holder\storage)
+            i :size_t 0U
+            while: i < length(holder) && depth != 0U
+                cell :@byte (cast: (@byte) cells[i])
+                type :@KernelLmx Records\value\type_of(cell)
+                if: type = Types\arena_to_ref_lmx\structure(arena)
+                    if: GraphPartCases\arena_lmx_size_t\owned(arena (cast: (@KernelLmx) cell) depth - 1U) != 1
+                        return: 0
+                else:
+                    fields :@KernelTypeFields (cast: (@KernelTypeFields) type\storage)
+                    if: fields\family = Types\arena_to_ref_lmx\characters(arena)
+                        header :@KernelLmx (cast: (@KernelLmx) cell)
+                        if: header\parent != 0 && header\parent != holder
+                            return: 0
+                i := i + 1U
+            return: 1
+    ---
+    arena_lmx:
+        arena :@KernelArena
+        item :@KernelLmx
+        return: @KernelLmx
+        # the pointer TYPE to item, interned by the arena
+        pointer:
+            return: Types\arena_family_bytes_alignment_target_shape_requirements_template_rank\intern(arena Types\arena_to_ref_lmx\pointer(arena) sizeof(@) sys.alignof(@) item 0 0 0 0)
+    ---
+    arena_lmx_lmx:
+        arena :@KernelArena
+        structure :@KernelLmx
+        absent :@KernelLmx
+        return: int
+        # 1 where the first cell of the Structure is a number of the part, not a skipped position
+        filled:
+            if: structure = 0 || length(structure) != 1U
+                return: 0
+            cells :@@ (cast: (@@) structure\storage)
+            if: Records\value\type_of((cast: (@byte) cells[0])) = absent
+                return: 0
+            return: 1
+end: GraphPartCases

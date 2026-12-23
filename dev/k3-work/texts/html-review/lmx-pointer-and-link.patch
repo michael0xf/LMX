@@ -1,5 +1,5 @@
 diff --git a/html/LMX_semantics.en.md b/html/LMX_semantics.en.md
-index a7398d0b7..e7d900b14 100644
+index a7398d0b7..e12d11bf7 100644
 --- a/html/LMX_semantics.en.md
 +++ b/html/LMX_semantics.en.md
 @@ -94,7 +94,7 @@ A **primitive** is a direct value such as an integer, a floating-point number or
@@ -56,15 +56,17 @@ index a7398d0b7..e7d900b14 100644
  
  Pointer depth counts successive pointer levels; Array rank counts its axes. A pointer to a pointer has depth two. A matrix has rank two whether it is accessed directly or through a pointer. These counts describe different relationships.
  
-@@ -1831,7 +1836,7 @@ An assignment first resolves its destination and obtains the required right-hand
+@@ -1831,8 +1836,8 @@ An assignment first resolves its destination and obtains the required right-hand
  
  | Destination and right-hand side | Effect |
  | --- | --- |
 -| Ordinary pointer place and ordinary pointer value, including `@link` | Store the admitted address in the pointer place. |
-+| Ordinary pointer place and ordinary pointer value, including `@Struct` | Store the admitted address in the pointer place. |
- | Ordinary pointer place and a number | Check the number as an address candidate for the receiving pointer type. |
+-| Ordinary pointer place and a number | Check the number as an address candidate for the receiving pointer type. |
++| Pointer place and pointer value, including `@Struct` | Store the admitted address in the pointer place. |
++| Pointer place and a number | Check the number as an address candidate for the receiving pointer type. |
  | Pointer to Array and Array value | Copy elements into the target Array's existing storage. |
  | Array place and Array value | Copy elements into its existing storage. Preserve its descriptor, parent, TypeRef, length, and storage pointer. |
+ 
 @@ -1900,7 +1905,7 @@ An Array has a stable descriptor and separate element storage. Its type specifie
  
  An Array has a stable instance descriptor with `parent`, `length`, and `storage`. Its elements occupy one contiguous block. A rectangular multidimensional Array does not allocate a separate graph object for each row. For shape `[d0, …, dN−1]`, its total length is the product of the extents, with the last index varying fastest.
@@ -75,7 +77,7 @@ index a7398d0b7..e7d900b14 100644
  #### 12.1.1. Constructing an Array
  
 diff --git a/html/LMX_semantics.ru.md b/html/LMX_semantics.ru.md
-index 44e06ad20..4086da011 100644
+index 44e06ad20..6e0bb9f9f 100644
 --- a/html/LMX_semantics.ru.md
 +++ b/html/LMX_semantics.ru.md
 @@ -15,7 +15,7 @@
@@ -147,15 +149,17 @@ index 44e06ad20..4086da011 100644
  
  Глубина указателя считает последовательные уровни указателей, а ранг массива — его оси. Указатель на указатель имеет глубину два. Матрица имеет ранг два независимо от доступа напрямую или через указатель. Эти числа описывают разные отношения.
  
-@@ -1831,7 +1836,7 @@ Hello:
+@@ -1831,8 +1836,8 @@ Hello:
  
  | Назначение и правая часть | Действие |
  | --- | --- |
 -| Обычное указательное место и обычный указатель, включая `@link` | Сохранить допущенный адрес в указательном месте. |
-+| Обычное указательное место и обычный указатель, включая `@Struct` | Сохранить допущенный адрес в указательном месте. |
- | Обычное указательное место и число | Проверить число как адрес для принимающего указательного типа. |
+-| Обычное указательное место и число | Проверить число как адрес для принимающего указательного типа. |
++| Место указателя и значение указателя, включая `@Struct` | Сохранить допущенный адрес в указательном месте. |
++| Место указателя и число | Проверить число как адрес для принимающего указательного типа. |
  | Указатель на массив и значение массива | Скопировать элементы в существующее хранилище целевого массива. |
  | Место массива и значение массива | Скопировать элементы в существующее хранилище, сохранив дескриптор, parent, TypeRef, длину и указатель storage. |
+ 
 @@ -1900,7 +1905,7 @@ Half:
  
  У Массива есть стабильный дескриптор экземпляра с `parent`, `length` и `storage`. Элементы занимают один непрерывный блок. Прямоугольный многомерный Массив не выделяет отдельный графовый объект для каждой строки. Для формы `[d0, …, dN−1]` общая длина равна произведению размеров осей; быстрее всего изменяется последний индекс.
@@ -166,7 +170,7 @@ index 44e06ad20..4086da011 100644
  #### 12.1.1. Создание Массива
  
 diff --git a/html/LMX_semantics_guide.en.md b/html/LMX_semantics_guide.en.md
-index 4daf6fe41..19ffa1b8d 100644
+index 4daf6fe41..b5854e029 100644
 --- a/html/LMX_semantics_guide.en.md
 +++ b/html/LMX_semantics_guide.en.md
 @@ -89,15 +89,15 @@ The first has no initial address. The second has an explicit null address. The t
@@ -185,7 +189,7 @@ index 4daf6fe41..19ffa1b8d 100644
  ```
  
 -link stores Model's address; its parent, length and storage belong to one shared target. §6.1 explains how lmx differs from an ordinary pointer.
-+ptr stores Model's address; the parent, length and storage of Model belong to one shared target. §6.1 explains the address of a variable and the address of a Structure.
++ptr stores Model's address. The parent, length and storage it reaches are Model's own: nothing is copied. §6.1 explains the address of a variable and the address of a Structure.
  
  Ordinary Arrays store their declared elements directly:
  
@@ -227,12 +231,12 @@ index 4daf6fe41..19ffa1b8d 100644
  All five no-argument forms select the current call’s DATA, including inside control bodies. To query CODE, supply it explicitly. These queries neither compile nor invoke native code.
  
 -`D\length` selects the user field named length in D, while `length()` returns the current DATA’s element count. All lmx links to one Structure refer to its same header.
-+`D\length` selects the user field named length in D, while `length()` returns the current DATA’s element count. All pointers of type `lmx` to one Structure refer to its same header.
++`D\length` selects the user field named length in D, while `length()` returns the current DATA’s element count. All pointers of type `lmx` to one Structure point to the same header.
  
  <a id="get-descriptor"></a>
  For an Array or Structure S, `sys.descriptor(S)` returns a Structure containing the addresses of parent, length and storage, in that order. Omitting S selects current DATA. These are the actual header fields’ addresses, through which their values can be read or changed. [Full contract](LMX_semantics.en.md#get-descriptor)
 diff --git a/html/LMX_semantics_guide.ru.md b/html/LMX_semantics_guide.ru.md
-index e5dcec7e7..737090266 100644
+index e5dcec7e7..ee3441273 100644
 --- a/html/LMX_semantics_guide.ru.md
 +++ b/html/LMX_semantics_guide.ru.md
 @@ -89,15 +89,15 @@ ptr :@Model @myModel
@@ -251,7 +255,7 @@ index e5dcec7e7..737090266 100644
  ```
  
 -link хранит адрес Model; её parent, length и storage принадлежат одной общей цели. Различия между lmx и обычным указателем описаны в §6.1.
-+ptr хранит адрес Model; parent, length и storage структуры Model принадлежат одной общей цели. Адрес переменной и адрес структуры разобраны в §6.1.
++ptr хранит адрес Model. Доступные через него parent, length и storage — собственные у Model: ничего не копируется. Адрес переменной и адрес структуры разобраны в §6.1.
  
  Обычные массивы хранят объявленные элементы непосредственно:
  
@@ -293,7 +297,7 @@ index e5dcec7e7..737090266 100644
  Все пять форм без аргумента выбирают DATA текущего вызова, в том числе внутри управляющих тел. Для запроса о CODE его нужно передать явно. Эти запросы не компилируют и не вызывают нативный код.
  
 -`D\length` выбирает пользовательское поле с именем length в D, а `length()` возвращает число элементов текущего DATA. Все ссылки lmx на одну структуру обращаются к одному её заголовку.
-+`D\length` выбирает пользовательское поле с именем length в D, а `length()` возвращает число элементов текущего DATA. Все указатели типа `lmx` на одну структуру обращаются к одному её заголовку.
++`D\length` выбирает пользовательское поле с именем length в D, а `length()` возвращает число элементов текущего DATA. Все указатели типа `lmx` на одну структуру указывают на один и тот же заголовок.
  
  <a id="get-descriptor"></a>
  Для массива или структуры S метод `sys.descriptor(S)` возвращает структуру с адресами полей parent, length и storage в этом порядке. Без S выбирается текущий DATA. Это адреса настоящих полей заголовка, через которые можно читать и изменять их значения. [Полный контракт](LMX_semantics.ru.md#get-descriptor)

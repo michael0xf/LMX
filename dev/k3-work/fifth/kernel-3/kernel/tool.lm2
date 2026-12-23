@@ -508,13 +508,20 @@ immutable:
             arena :@KernelArena
             root :@KernelLmx
             return: @KernelLmx
-            # the module `Imprint` among the fields of the root, the stand-in of the imprint; 0 where the sources have none
+            # the module `Imprint`, the stand-in of the imprint: a field of the root, or of a modifier's block there (`immutable:` holds the kernel's modules); 0 where
+            # the sources have none
             stand_in:
                 cells :@@ (cast: (@@) root\storage)
                 i :size_t 0U
                 while: i < length(root)
-                    if: Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena cells + i) "Imprint") != 0
-                        return: (cast: (@KernelLmx) cells[i])
+                    name :@KernelLmx Names\arena_slot\lookup(arena cells + i)
+                    if: name != 0
+                        if: Printer\arena_name_word\equals(arena name "Imprint") != 0
+                            return: (cast: (@KernelLmx) cells[i])
+                        if: Modifiers\arena_name_to_int\modifier(arena name) != 0 && Records\value\type_of((cast: (@byte) cells[i])) = Types\arena_to_ref_lmx\structure(arena)
+                            found :@KernelLmx Tool\arena_lmx_to_ref_lmx\stand_in(arena (cast: (@KernelLmx) cells[i]))
+                            if: found != 0
+                                return: found
                     i := i + 1U
                 return: 0
         ---
@@ -679,6 +686,9 @@ immutable:
                 stand_in :@KernelLmx 0
                 if: result = 0
                     stand_in := Tool\arena_lmx_to_ref_lmx\stand_in(arena root)
+                    if: stand_in = 0
+                        Platform\text\line("tool: the imprint: the sources have no module Imprint, so the product could carry no part of its graph")
+                        result := 14
                 made_read :@ 0
                 if: result = 0
                     result := Tool\arena_root_made\compile(arena root stand_in @made_read)

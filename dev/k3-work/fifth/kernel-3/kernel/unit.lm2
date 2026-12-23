@@ -81,7 +81,7 @@ immutable:
                             # the root itself: the code of the root, R0
                             state\r0 := 1
                         else:
-                            if: entry\parent = top && Printer\arena_name_word\equals(arena Names\arena_address\lookup(arena (cast: (@) entry)) "Imprint") != 0
+                            if: Printer\arena_name_word\equals(arena Names\arena_address\lookup(arena (cast: (@) entry)) "Imprint") != 0
                                 # THE STAND-IN OF THE IMPRINT: no method of the unit; the class of the part of the graph takes its place when the rest is written
                                 state\stand_in := entry
                             else:
@@ -319,12 +319,16 @@ immutable:
                 cells :@@ (cast: (@@) class_root\storage)
                 made :@KernelLmx (cast: (@KernelLmx) cells[0])
                 stand :@KernelLmx state\stand_in
-                made\parent := root
-                top :@@ (cast: (@@) root\storage)
+                holder :@KernelLmx stand\parent
+                if: holder = 0
+                    return: 1
+                made\parent := holder
+                beside :@@ (cast: (@@) holder\storage)
                 at :size_t 0U
-                while: at < length(root) && top[at] != (cast: (@) stand)
+                while: at < length(holder) && beside[at] != (cast: (@) stand)
                     at := at + 1U
-                if: at = length(root) || Graph\arena_owner_index_value\put(arena root at (cast: (@byte) made)) != 0
+                if: at = length(holder) || Graph\arena_owner_index_value\put(arena holder at (cast: (@byte) made)) != 0
+                    Unit\arena_refused_word_node_to_int\note(arena @(state\unwritten) "the class of the imprint is not put in the place of the stand-in" stand)
                     return: 1
                 w :size_t 0U
                 while: w < waits

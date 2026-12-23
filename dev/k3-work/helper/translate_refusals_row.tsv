@@ -1,0 +1,2 @@
+case	test file	entry	expected exit	note
+translate_refusals	translate_refusals.lm2	TranslateRefusals\run	0	the first ten refused:11 rows asked of sys.translate (one error, number 11 each)

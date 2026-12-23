@@ -1,0 +1,66 @@
+include: "<stddef.h>"
+
+# the ten refusals of the acceptance table (the first ten rows that expect refused:11): each source is the whole test file,
+# its entry called at the end, asked of sys.translate by one\ask (translate_asked.lm2): one error, with the number 11.
+# The result is the bits of the sources that do not answer so: bit k (1, 2, 4, ...) for source k in the order below.
+TranslateRefusals:
+    import: @layout
+    one:
+        source :@char
+        rows :size_t
+        number :int
+        return: int
+        ask:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            text :@KernelLmx (cast: (@KernelLmx) Literal\arena_bytes_count\text(arena source Memory\text\measure(source)))
+            graph :@KernelLmx sys.fromLmx(arena text)
+            if: graph = 0
+                return: 0
+            made :@KernelLmx sys.translate(graph)
+            if: made = 0 || graph\parent != 0
+                return: 0
+            answer :@SysTranslateFields (cast: (@SysTranslateFields) made\storage)
+            if: answer\l1 != 0 || length(answer\errors) != rows
+                return: 0
+            if: rows != 0U
+                slots :@@ (cast: (@@) answer\errors\storage)
+                first :@SysDiagnosticFields (cast: (@SysDiagnosticFields) (cast: (@KernelLmx) slots[0])\storage)
+                if: first\fault != number || first\rule = 0
+                    return: 0
+            return: 1
+    ---
+    return: int
+    run:
+        bad :int 0
+        # 0: refused_two_values (refused_two_values.lm2), expected one error with the number 11
+        if: TranslateRefusals\one\ask("# a single declaration has one value (the EBNF, html/LMX_grammar :1467-1468)\nRefusedTwo:\n    import: @layout\n    return: int\n    run:\n        x :int\n            5\n            6\n        return: x\nRefusedTwo\\run()\n", 1U, 11) != 1
+            bad := bad + 1
+        # 1: refused_return_values (refused_return_values.lm2), expected one error with the number 11
+        if: TranslateRefusals\one\ask("# return: takes one value (docs/spec semantics :1444)\nRefusedReturn:\n    import: @layout\n    return: int\n    run:\n        a :int 1\n        b :int 2\n        return: a b\nRefusedReturn\\run()\n", 1U, 11) != 1
+            bad := bad + 2
+        # 2: refused_call_scalar (refused_call_scalar.lm2), expected one error with the number 11
+        if: TranslateRefusals\one\ask("# call syntax requires a callable target (html/LMX_semantics :452)\nRefusedCall:\n    import: @layout\n    counted:\n        n :int 1\n        return: int\n        take:\n            return: n(2)\n    return: int\n    run:\n        return: counted\\take()\nRefusedCall\\run()\n", 1U, 11) != 1
+            bad := bad + 4
+        # 3: refused_index_scalar (refused_index_scalar.lm2), expected one error with the number 11
+        if: TranslateRefusals\one\ask("# a Structure and an Array are indexed (docs/spec semantics :165-167)\nRefusedIndex:\n    import: @layout\n    Rec:\n        n :int 1\n    return: int\n    run:\n        return: Rec\\n[0]\nRefusedIndex\\run()\n", 1U, 11) != 1
+            bad := bad + 8
+        # 4: refused_type_names_nothing (refused_type_names_nothing.lm2), expected one error with the number 11
+        if: TranslateRefusals\one\ask("# the TYPE of a place names nothing (html/LMX_grammar :850)\nRefusedType:\n    import: @layout\n    return: int\n    run:\n        x :Foo 1\n        return: x\nRefusedType\\run()\n", 1U, 11) != 1
+            bad := bad + 16
+        # 5: refused_no_right (refused_no_right.lm2), expected one error with the number 11
+        if: TranslateRefusals\one\ask("# an operation that lacks its right operand is refused where it is compiled (html/LMX_grammar :725)\nRefusedRight:\n    import: @layout\n    return: int\n    run:\n        a :int 1\n        x :int a +\n        return: x\nRefusedRight\\run()\n", 1U, 11) != 1
+            bad := bad + 32
+        # 6: refused_no_left (refused_no_left.lm2), expected one error with the number 11
+        if: TranslateRefusals\one\ask("# an operation that lacks its left operand is refused where it is compiled (html/LMX_grammar :725)\nRefusedLeft:\n    import: @layout\n    return: int\n    run:\n        a :int 1\n        return: / a\nRefusedLeft\\run()\n", 1U, 11) != 1
+            bad := bad + 64
+        # 7: absent_store (absent_store.lm2), expected one error with the number 11
+        if: TranslateRefusals\one\ask("include: \"<stddef.h>\"\n\n# A source declaration with no value has no initialized payload to receive a graph store (LMX_semantics, frame and graph\n# assignment): the translator refuses the store by path.\nAbsentStore:\n    g:\n        n :int\n        return: int\n        read:\n            return: n\n    ---\n    return: int\n    run:\n        AbsentStore\\g\\n := 9\n        return: 0\n    ---\nend: AbsentStore\nAbsentStore\\run()\n", 1U, 11) != 1
+            bad := bad + 128
+        # 8: absent_step (absent_step.lm2), expected one error with the number 11
+        if: TranslateRefusals\one\ask("include: \"<stddef.h>\"\n\n# A source declaration with no value has no initialized payload to receive a graph store (LMX_semantics, frame and graph\n# assignment): the translator refuses the store by path.\nAbsentStep:\n    g:\n        n :int\n        return: int\n        read:\n            return: n\n    ---\n    return: int\n    run:\n        AbsentStep\\g\\n++\n        return: 0\n    ---\nend: AbsentStep\nAbsentStep\\run()\n", 1U, 11) != 1
+            bad := bad + 256
+        # 9: refused_no_left_statement (refused_no_left_statement.lm2), expected one error with the number 11
+        if: TranslateRefusals\one\ask("# a statement that lacks its left operand, the first line of a body, is refused where it is compiled (html/LMX_grammar :725)\nRefusedStatement:\n    import: @layout\n    a :int 1\n    return: int\n    run:\n        := a\n        return: 0\nRefusedStatement\\run()\n", 1U, 11) != 1
+            bad := bad + 512
+        return: bad
+end: TranslateRefusals

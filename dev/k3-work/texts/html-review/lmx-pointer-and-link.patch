@@ -1,0 +1,176 @@
+diff --git a/html/LMX_semantics.en.md b/html/LMX_semantics.en.md
+index a7398d0b7..8fcfb16d6 100644
+--- a/html/LMX_semantics.en.md
++++ b/html/LMX_semantics.en.md
+@@ -94,7 +94,7 @@ A **primitive** is a direct value such as an integer, a floating-point number or
+ 
+ A **place** is a storage cell for a value. A type description specifies the expected properties, such as an Array’s element type and dimensions or a method’s inputs and result. **`satisfies`** checks compatibility. **Consumer** is the expression using the supplied fields; those are the fields checked. The conversion table determines primitive compatibility. A **signature** specifies input and result types in order. The full algorithm is described under [`satisfies`](#admission).
+ 
+-A reference keeps the identity of its target. The special **lmx link** refers to the Array representing a Structure. In an evaluated expression, its contents are grouped within their own region; the receiving method obtains a value or reads fields under its contract. An ordinary **pointer** has separate target-passing and assignment rules. `@link` explicitly produces the ordinary target pointer. The full [link and pointer rules](#lmx-link) follow after calls.
++A reference keeps the identity of its target. The special **lmx link** refers to the Array representing a Structure. In an evaluated expression, its contents are grouped within their own region; the receiving method obtains a value or reads fields under its contract. An ordinary **pointer** has separate target-passing and assignment rules. `@link` explicitly produces the ordinary target pointer; `link` here is a mention of a Structure by its name, the atom `Struct`, and `@Struct` is the address of the Structure. A variable `ptr :lmx @Struct` is a pointer, and `@ptr` is the address of the variable ([§11.1](#lmx-link)). The full [link and pointer rules](#lmx-link) follow after calls.
+ 
+ ### 2.1. Values and type descriptions
+ 
+@@ -1461,7 +1461,7 @@ DATA comes from the parent of the selected method. A named signature maps public
+ test: op @checkIncrement
+ ```
+ 
+-Here `op` is associated with the checking Structure `checkIncrement`. After checking used fields, `satisfies` passes the candidate to that Structure. An entire Structure is passed by the pointer `@link`; the checking method receives an ordinary argument under its contract.
++Here `op` is associated with the checking Structure `checkIncrement`. After checking used fields, `satisfies` passes the candidate to that Structure. An entire Structure is passed by the pointer `@link`, that is `@Struct`, the address of the Structure; the checking method receives an ordinary argument under its contract.
+ 
+ `test` belongs to Consumer, or to `requirement` when Consumer is omitted. Multiple tests run in order. The first 0 stops the check; success requires every test to return 1. Expected failures use `catch`; an uncaught failure does not become a successful check. The checking method must also have access to the fields it uses.
+ 
+@@ -1797,20 +1797,20 @@ A value and the place holding it are different objects of an operation. Reading
+ 
+ Prefix `@` takes the selected place address of a variable of any pointer type, including `lmx`. For a directly named Structure, `@Struct` gives the Structure’s address. Adjacent postfix `@` dereferences, so `@ptr@` gives ptr’s value and `@int_value@` gives int_value’s value. Address taking binds before dereferencing, which binds before a `\` transition.
+ 
+-### 11.1. The `lmx` link
++### 11.1. A pointer of type `lmx` and a link
+ 
+-The type `lmx` is a link to the Array that represents an LMX Structure. It is distinct both from that Array and from an ordinary pointer type. In its `{type value}` record, `type` refers to the `lmx` description and `value` contains the target address. Copying an admitted link copies that address and preserves the target's parent. It creates neither another target header nor an extra level of indirection. `x :lmx @S` is checked link initialization, not a general cast from any address.
++**A link and a variable are two things.** A link is a mention of a Structure: its name, the atom `Struct`, written in the text. It has no cell of its own, so `@Struct` is the address of the Structure itself and not a pointer to a pointer. A variable of type `lmx`, `ptr :lmx @Struct`, is a typed pointer and not a link: it has its own place, `@ptr` is the address of that place, and `@ptr@` is the value stored there, the address of `Struct`. The type `lmx` means a pointer to any Structure, that is, to the Array that represents it. It is written without `@` because `@` cannot say this: `@Point` points to a `Point` only, and a single `@` is a void pointer. In its `{type value}` record, `type` refers to the `lmx` description and `value` contains the target address. Copying an admitted value copies that address and preserves the target's parent. It creates neither another target header nor an extra level of indirection. `x :lmx @S` is a checked initialization of a pointer, not a general cast from any address.
+ 
+ The distinction matters when passing a structure to an expression:
+ 
+ | Form | Meaning |
+ | --- | --- |
+-| Bare `link`, or an expression returning `lmx` | An operator follows its template; the linked Array's contents are grouped within their own region, with the ordinary simplification of single-element Expression wrappers. |
+-| `@link` | The link variable’s place address, with no special lmx exception. |
++| A link, the bare `Struct`, or an expression returning `lmx` | An operator follows its template; the linked Array's contents are grouped within their own region, with the ordinary simplification of single-element Expression wrappers. |
++| `@ptr`, where `ptr :lmx @Struct` | The address of the variable `ptr`, with no special lmx exception. |
+ | `@Struct` | The directly named Structure’s address. |
+ | `@p`, where `p` is an ordinary pointer variable | The address of `p`'s selected pointer cell. |
+ 
+-The link value and its place address are distinct. A directly supplied pointer retains its value; `@link` passes the place address, and `@link@` returns the link stored there. `p := link` consumes its right side under the ordinary contract; adding `@` does not silently replace the value’s meaning.
++The value of a variable and the address of its place are distinct. A directly supplied pointer retains its value; `@ptr` passes the place address, and `@ptr@` returns the pointer stored there. `p := ptr` consumes its right side under the ordinary contract; adding `@` does not silently replace the value’s meaning.
+ 
+ A bare visible Structure name denotes an `lmx` link; obtaining it does not invoke the Structure. In DATA, `S: Other` retains the reference to `Other` with its original parent. A whole-object consumer can follow it according to its own contract. Named and anonymous groups are LMX Arrays. During evaluation, the grouper removes single-element Expression wrappers while retaining an empty or multi-field group as one occurrence. Adjacent expressions do not join, and the link's target and source graph stay unchanged. In every evaluated expression, a bare name of a declared Structure stands for the group of its contents, and a member that is again a bare name of a declared Structure is expanded in turn.
+ 
+@@ -1831,7 +1831,7 @@ An assignment first resolves its destination and obtains the required right-hand
+ 
+ | Destination and right-hand side | Effect |
+ | --- | --- |
+-| Ordinary pointer place and ordinary pointer value, including `@link` | Store the admitted address in the pointer place. |
++| Ordinary pointer place and ordinary pointer value, including `@Struct` | Store the admitted address in the pointer place. |
+ | Ordinary pointer place and a number | Check the number as an address candidate for the receiving pointer type. |
+ | Pointer to Array and Array value | Copy elements into the target Array's existing storage. |
+ | Array place and Array value | Copy elements into its existing storage. Preserve its descriptor, parent, TypeRef, length, and storage pointer. |
+@@ -1900,7 +1900,7 @@ An Array has a stable descriptor and separate element storage. Its type specifie
+ 
+ An Array has a stable instance descriptor with `parent`, `length`, and `storage`. Its elements occupy one contiguous block. A rectangular multidimensional Array does not allocate a separate graph object for each row. For shape `[d0, …, dN−1]`, its total length is the product of the extents, with the last index varying fastest.
+ 
+-An ordinary `[]T` stores values of T directly. `[]@` instead stores raw void-pointer addresses; those addresses do not automatically designate typed graph records. An `lmx` link can be admitted to the raw structural-address view, while an arbitrary `[]@` is not implicitly narrowed to `lmx`. Copying an lmx value retains its target address and does not copy the target's header. `@link` gives the link variable’s place address.
++An ordinary `[]T` stores values of T directly. `[]@` instead stores raw void-pointer addresses; those addresses do not automatically designate typed graph records. An `lmx` pointer can be admitted to the raw structural-address view, while an arbitrary `[]@` is not implicitly narrowed to `lmx`. Copying an lmx value retains its target address and does not copy the target's header. `@ptr`, where `ptr :lmx @Struct`, gives the variable’s place address.
+ 
+ #### 12.1.1. Constructing an Array
+ 
+diff --git a/html/LMX_semantics.ru.md b/html/LMX_semantics.ru.md
+index 44e06ad20..6a0ebbd7f 100644
+--- a/html/LMX_semantics.ru.md
++++ b/html/LMX_semantics.ru.md
+@@ -94,7 +94,7 @@ L3 поддерживает структурные вызовы, изменен
+ 
+ **Place** — ячейка для значения. Описание типа задаёт ожидаемые свойства: например, тип элементов и размеры Array или входы и результат метода. Соответствие проверяет **`satisfies`**. **Consumer** — выражение, которое использует переданные поля; проверяются именно эти поля. Совместимость примитивов задаёт conversion table. **Signature** описывает типы входов и результата в заданном порядке. Подробный алгоритм приведён в [разделе `satisfies`](#admission).
+ 
+-Ссылка сохраняет идентичность своей цели. Особая **ссылка lmx** указывает на массив, представляющий Structure. В вычисляемом выражении его содержимое группируется в своей области; принимающий метод получает значение или читает поля по своему контракту. Обычный **указатель** имеет отдельные правила передачи цели и присваивания. `@link` адресует место переменной-ссылки; `@Struct` — непосредственно названную структуру. Полные [правила ссылок и указателей](#lmx-link) следуют после вызовов.
++Ссылка сохраняет идентичность своей цели. Особая **ссылка lmx** указывает на массив, представляющий Structure. В вычисляемом выражении его содержимое группируется в своей области; принимающий метод получает значение или читает поля по своему контракту. Обычный **указатель** имеет отдельные правила передачи цели и присваивания. Ссылка (link) здесь — упоминание структуры по имени, атом `Struct`, и `@Struct` — адрес структуры. Переменная `ptr :lmx @Struct` — указатель, и `@ptr` — адрес переменной ([§11.1](#lmx-link)). Полные [правила ссылок и указателей](#lmx-link) следуют после вызовов.
+ 
+ ### 2.1. Значения и описания типов
+ 
+@@ -1461,7 +1461,7 @@ DATA берётся из родителя выбранного метода. И
+ test: op @checkIncrement
+ ```
+ 
+-Здесь `op` связан с проверяющей Structure `checkIncrement`. После проверки используемых полей `satisfies` передаёт ей проверяемое значение. Целая Structure передаётся указателем `@link`; проверяющий метод получает обычный аргумент по своему контракту.
++Здесь `op` связан с проверяющей Structure `checkIncrement`. После проверки используемых полей `satisfies` передаёт ей проверяемое значение. Целая Structure передаётся указателем `@link`, то есть `@Struct`, адресом структуры; проверяющий метод получает обычный аргумент по своему контракту.
+ 
+ `test` принадлежит Consumer. Без явного Consumer он принадлежит `requirement`. Несколько `test` выполняются по порядку. Первый 0 останавливает проверку; успех требует, чтобы все вернули 1. Ожидаемый отказ обрабатывается через `catch`; необработанный отказ не становится успешной проверкой. Для самого проверяющего метода также должны быть доступны используемые им поля.
+ 
+@@ -1797,20 +1797,20 @@ Hello:
+ 
+ Префиксное `@` берёт адрес выбранного места переменной любого указательного типа, включая `lmx`. У непосредственно названной структуры `@Struct` даёт адрес самой структуры. Примыкающее постфиксное `@` разыменовывает; поэтому `@ptr@` даёт значение ptr, а `@int_value@` — значение int_value. Приоритеты: взятие адреса, затем разыменование, затем переход `\`.
+ 
+-### 11.1. Ссылка `lmx`
++### 11.1. Указатель типа `lmx` и ссылка (link)
+ 
+-Тип `lmx` — ссылка на массив, представляющий структуру LMX. Он отличается и от самого массива, и от обычного указательного типа. В его записи `{type value}` ссылка `type` указывает на описание `lmx`, а `value` содержит адрес цели. Копирование допустимого значения ссылки копирует этот адрес и сохраняет родителя цели. Новый заголовок цели и дополнительный уровень косвенности не создаются. `x :lmx @S` — проверяемая инициализация ссылки, а не универсальное приведение любого адреса.
++**Ссылка (link) и переменная — разные вещи.** Link — это упоминание структуры: её имя, атом `Struct`, написанный в тексте. Своей ячейки у него нет, поэтому `@Struct` — адрес самой структуры, а не указатель на указатель. Переменная типа `lmx`, `ptr :lmx @Struct`, — типизированный указатель, а не link: у неё есть своё место, `@ptr` — адрес этого места, а `@ptr@` — хранящееся там значение, адрес `Struct`. Тип `lmx` означает указатель на любую структуру, то есть на массив, который её представляет. Он пишется без `@`, потому что через `@` этого не записать: `@Point` указывает только на `Point`, а одиночный `@` — это void-указатель. В его записи `{type value}` ссылка `type` указывает на описание `lmx`, а `value` содержит адрес цели. Копирование допустимого значения копирует этот адрес и сохраняет родителя цели. Новый заголовок цели и дополнительный уровень косвенности не создаются. `x :lmx @S` — проверяемая инициализация указателя, а не универсальное приведение любого адреса.
+ 
+ Различие важно при передаче структуры выражению:
+ 
+ | Запись | Значение |
+ | --- | --- |
+-| Голая `link` или выражение, возвращающее `lmx` | Зарегистрированный оператор следует своей форме; содержимое связанного массива группируется в своей области, с обычным упрощением одноэлементных оболочек Expression. |
+-| `@link` | Адрес места переменной-ссылки, без особого правила для lmx. |
++| Ссылка (link), голое `Struct`, или выражение, возвращающее `lmx` | Зарегистрированный оператор следует своей форме; содержимое связанного массива группируется в своей области, с обычным упрощением одноэлементных оболочек Expression. |
++| `@ptr`, где `ptr :lmx @Struct` | Адрес переменной `ptr`, без особого правила для lmx. |
+ | `@Struct` | Адрес непосредственно названной структуры. |
+ | `@p`, где `p` — обычная указательная переменная | Адрес выбранной ячейки самого указателя `p`. |
+ 
+-Значение ссылки и адрес её места различаются. Прямо переданный указатель сохраняет своё значение; `@link` передаёт адрес места, а `@link@` возвращает хранящуюся в нём ссылку. Присваивание `p := link` потребляет правую часть по обычному договору; дополнительный `@` не используется для неявной замены смысла значения.
++Значение переменной и адрес её места различаются. Прямо переданный указатель сохраняет своё значение; `@ptr` передаёт адрес места, а `@ptr@` возвращает хранящийся в нём указатель. Присваивание `p := ptr` потребляет правую часть по обычному договору; дополнительный `@` не используется для неявной замены смысла значения.
+ 
+ Голое видимое имя структуры обозначает `lmx`-ссылку; получение ссылки структуру не вызывает. В DATA форма `S: Other` сохраняет ссылку на `Other` с исходным родителем цели. Потребитель целого объекта следует по ней согласно своему контракту. Именованные и безымянные группы являются массивами LMX. При вычислении группировщик снимает одноэлементные оболочки Expression, сохраняя пустую или многополевую группу одним вхождением. Соседние выражения не соединяются, а цель ссылки и исходный граф не меняются. В любом вычисляемом выражении голое имя объявленной структуры обозначает группу её содержимого, а член, который сам является голым именем объявленной структуры, раскрывается дальше.
+ 
+@@ -1831,7 +1831,7 @@ Hello:
+ 
+ | Назначение и правая часть | Действие |
+ | --- | --- |
+-| Обычное указательное место и обычный указатель, включая `@link` | Сохранить допущенный адрес в указательном месте. |
++| Обычное указательное место и обычный указатель, включая `@Struct` | Сохранить допущенный адрес в указательном месте. |
+ | Обычное указательное место и число | Проверить число как адрес для принимающего указательного типа. |
+ | Указатель на массив и значение массива | Скопировать элементы в существующее хранилище целевого массива. |
+ | Место массива и значение массива | Скопировать элементы в существующее хранилище, сохранив дескриптор, parent, TypeRef, длину и указатель storage. |
+@@ -1900,7 +1900,7 @@ Half:
+ 
+ У Массива есть стабильный дескриптор экземпляра с `parent`, `length` и `storage`. Элементы занимают один непрерывный блок. Прямоугольный многомерный Массив не выделяет отдельный графовый объект для каждой строки. Для формы `[d0, …, dN−1]` общая длина равна произведению размеров осей; быстрее всего изменяется последний индекс.
+ 
+-Обычный `[]T` хранит значения T непосредственно. `[]@` хранит сырые адреса void-указателей; такой адрес не обязан обозначать типизированную запись графа. Ссылка `lmx` допускается к сырому представлению структурных адресов, но произвольный `[]@` не сужается неявно до `lmx`. Копирование значения lmx сохраняет адрес цели и не копирует её заголовок. `@link` даёт адрес места переменной-ссылки.
++Обычный `[]T` хранит значения T непосредственно. `[]@` хранит сырые адреса void-указателей; такой адрес не обязан обозначать типизированную запись графа. Указатель `lmx` допускается к сырому представлению структурных адресов, но произвольный `[]@` не сужается неявно до `lmx`. Копирование значения lmx сохраняет адрес цели и не копирует её заголовок. `@ptr`, где `ptr :lmx @Struct`, даёт адрес места переменной.
+ 
+ #### 12.1.1. Создание Массива
+ 
+diff --git a/html/LMX_semantics_guide.en.md b/html/LMX_semantics_guide.en.md
+index 4daf6fe41..16c72a2ad 100644
+--- a/html/LMX_semantics_guide.en.md
++++ b/html/LMX_semantics_guide.en.md
+@@ -436,7 +436,7 @@ The first `state()` calls `closed` and the second calls `opened`. Target selecti
+ 
+ Here `state` is a CODE local. Assignment changes it in the current frame. If the parent structure publishes a single field `state :@ @closed` or `state :lmx @closed`, its explicit graph path is `\state`. A type-group head belongs on the path only for a grouped declaration. A graph write leaves the value already received by a frame variable of the same name unchanged.
+ 
+-For an ordinary pointer, `@state` addresses the pointer’s own place. For an `lmx` link, `@` addresses the target structure. Taking an address does not extend its lifetime.
++For an ordinary pointer, `@state` addresses the pointer’s own place. For a link, the mention of a Structure by its name `Struct`, `@Struct` is the address of the Structure; a variable of type `lmx` is a pointer like any other. Taking an address does not extend its lifetime.
+ 
+ <a id="argument-sequences"></a>
+ <a id="whole-arguments"></a>
+@@ -916,7 +916,7 @@ For a typed pointer, `satisfies` checks address 16384 and the type of the value
+ 
+ The right side is obtained once. If `satisfies` rejects the address, assignment fails; it does not attempt to write a value through that address. To write a scalar target, explicitly select its dereferenced place. An Array right side through a pointer-to-Array instead copies elements into that existing target's storage under the Array assignment contract.
+ 
+-Variables follow one address-taking rule: `@link` and `@p` denote their respective variable places. `@Struct` denotes a directly named Structure itself. Postfix `@` dereferences: `@link@` returns link’s value and `@p@` returns p’s value. An already prepared pointer is passed by value under the ordinary contract.
++Variables follow one address-taking rule: `@ptr`, where `ptr :lmx @Struct`, and `@p` denote their respective variable places. `@Struct` denotes a directly named Structure itself. Postfix `@` dereferences: `@ptr@` returns ptr’s value and `@p@` returns p’s value. An already prepared pointer is passed by value under the ordinary contract.
+ 
+ For a graph field `x :int 1` write `@(\x)` for its address. In a declaration `ptr :@` introduces a pointer variable. In an expression `@(expression)` can give the address of a computed result.
+ 
+diff --git a/html/LMX_semantics_guide.ru.md b/html/LMX_semantics_guide.ru.md
+index e5dcec7e7..867310324 100644
+--- a/html/LMX_semantics_guide.ru.md
++++ b/html/LMX_semantics_guide.ru.md
+@@ -436,7 +436,7 @@ state()
+ 
+ Здесь `state` — локальная переменная кода. Присваивание меняет её в текущем кадре. Если же родительская структура публикует одиночное поле `state :@ @closed` или `state :lmx @closed`, явный путь к нему имеет вид `\state`. Голова группы типа входит в путь только при групповом объявлении. Запись в граф не меняет уже полученное значение одноимённой переменной кадра.
+ 
+-У обычного указателя `@state` адресует место самого указателя. У ссылки `lmx` знак `@` адресует целевую структуру. Взятие адреса не продлевает срок жизни.
++У обычного указателя `@state` адресует место самого указателя. У ссылки (link), то есть упоминания структуры по имени `Struct`, `@Struct` — адрес структуры; переменная типа `lmx` — такой же указатель, как любой другой. Взятие адреса не продлевает срок жизни.
+ 
+ <a id="argument-sequences"></a>
+ <a id="whole-arguments"></a>
+@@ -916,7 +916,7 @@ p := 0
+ 
+ Правая часть получается один раз. Если `satisfies` отверг адрес, присваивание завершается отказом; записать значение по этому адресу оно не пытается. Для записи скалярной цели следует явно выбрать разыменованное место. Правая часть-массив через указатель на Array, напротив, копирует элементы в хранилище существующей цели по контракту присваивания массивов.
+ 
+-У переменных действует единое взятие адреса: `@link` и `@p` обозначают места соответствующих переменных. `@Struct` обозначает саму непосредственно названную структуру. Постфиксное `@` разыменовывает: `@link@` возвращает значение link, `@p@` — значение p. Передача уже готового указателя использует его значение по обычному договору.
++У переменных действует единое взятие адреса: `@ptr`, где `ptr :lmx @Struct`, и `@p` обозначают места соответствующих переменных. `@Struct` обозначает саму непосредственно названную структуру. Постфиксное `@` разыменовывает: `@ptr@` возвращает значение ptr, `@p@` — значение p. Передача уже готового указателя использует его значение по обычному договору.
+ 
+ Для поля `x :int 1` в графе адрес задаёт `@(\x)`. В позиции объявления `ptr :@` задаёт переменную-указатель. В выражении `@(expression)` можно получить адрес результата вычисления.
+ 

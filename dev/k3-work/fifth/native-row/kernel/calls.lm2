@@ -30,27 +30,16 @@ immutable:
                     top := top\parent
                 return: top
         ---
-        # THE ROW OF A NATIVE METHOD in the constant table of a unit, the rows sorted by the ordinal of the method's Structure: found by halving, nothing allocated
-        rows_count_ordinal:
+        # THE ROW OF A NATIVE METHOD in the constant table of a unit, by its number; 0 where the table holds no such number
+        rows_count_number:
             rows :@KernelNativeRow
             count :size_t
-            ordinal :uint
+            number :size_t
             return: @KernelNativeRow
             find:
-                if: rows = 0
+                if: rows = 0 || number >= count
                     return: 0
-                low :size_t 0U
-                high :size_t count
-                while: low < high
-                    middle :size_t (low + (high - low) / 2U)
-                    row :@KernelNativeRow rows + middle
-                    if: row\ordinal = ordinal
-                        return: row
-                    if: row\ordinal < ordinal
-                        low := middle + 1U
-                    else:
-                        high := middle
-                return: 0
+                return: rows + number
         ---
         # the call of a row through the thunk of its shape, which is given the method's entry: the method's status; 1 and nothing called where there is no thunk
         row_thunks_count_actuals_result_failure:

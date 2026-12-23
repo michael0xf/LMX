@@ -290,11 +290,11 @@ immutable:
             launch :@@
             # the synchronous callback packet kept visible to the collector by this Thread
             callback_packet :@@
-        # a row of the constant table of native methods (kernel/calls.lm2; fable_pc, 23 December): the method's real entry, the number of the machine shape of its C
-        # signature (one thunk for each shape) and the ordinal of its Structure in the order the product's graph is built from its text
+        # a row of the constant table of native methods (kernel/calls.lm2; fable_pc, 23 December): the method's real entry and the number of the machine shape of its C
+        # signature (one thunk for each shape). A row is named by its number in the table, which the graph's descriptor of the method holds (`row`)
         KernelNativeRow:
             entry :@
-            shape :uint, ordinal :uint
+            shape :uint
         ScheduleFields:
             owner :@@, arena :@@
             started :@ulong, limit :@ulong

@@ -30,7 +30,7 @@ ROWS = [
     ('mul',     'binary *',                                 24,   set(), 'ab'),
     ('div',     'binary /',                                 1,    set(), 'ab'),
     ('mod',     'binary %',                                 2,    set(), 'ab'),
-    ('pow',     'binary ** (compound sign)',                1296, set(), 'ab'),
+    ('pow',     'binary ** (compound sign): refused:15 until the author answers (LMX_blog/q/current/power-numeric-contract-20261222.md)', 'refused:15', set(), 'ab'),
     ('shl',     'binary <<',                                24,   set(), 'ai'),
     ('shr',     'binary >>',                                1,    set(), 'ai'),
     ('band',    'binary &',                                 4,    set(), 'ab'),
@@ -52,9 +52,16 @@ ROWS = [
     ('predec',  'prefix -- (needs a place)',                5,    {'L', 'C'}, 'a'),
     ('postinc', 'postfix ++ (needs a place)',               6,    {'L', 'C'}, 'a'),
     ('postdec', 'postfix -- (needs a place)',               6,    {'L', 'C'}, 'a'),
-    ('shape_cell', 'the declaration spelled @Cell\\holder\\fa (no parentheses): should give 6', 6,
+    # html/LMX_grammar :745: prefix @ binds before postfix @, which binds before the path \; so @holder\fa is (@holder)\fa, the value of fa
+    # (an int, 6), and an int has no route into a pointer declaration: refused:11. The path through @Cell is not yet written (15, sonnet)
+    ('shape_cell', 'the declaration spelled @Cell\\holder\\fa (no parentheses): refused:11 (the same reading of :745; today 15, name Cell)', 'refused:11',
         {'L', 'V', 'I', 'F', 'A', 'C'}, 'a'),
-    ('shape_rel',  'the declaration spelled @holder\\fa (a relative path): should give 6', 6,
+    ('shape_rel',  'the declaration spelled @holder\\fa: refused:11 (@holder\\fa is (@holder)\\fa, the value of fa: int 6, no route to a pointer)', 'refused:11',
+        {'L', 'V', 'I', 'F', 'A', 'C'}, 'a'),
+    # the right uses beside them (opus, 23 December): the value of the field, written as a use
+    ('use_rel',  'the use v :int @holder\\fa: the value of fa, 6 (html/LMX_grammar :745)', 6,
+        {'L', 'V', 'I', 'F', 'A', 'C'}, 'a'),
+    ('use_cell', 'the use v :int @Cell\\holder\\fa: 6 once the path through @Cell is written (15 until the share of sonnet)', 6,
         {'L', 'V', 'I', 'F', 'A', 'C'}, 'a'),
 ]
 # the columns: what the operand is
@@ -85,6 +92,8 @@ def operands(col):
     raise KeyError(col)
 
 def decls(col, row=None):
+    if row in ('use_rel', 'use_cell'):
+        return []  # the use rows are self-contained: their body declares the place
     if col in ('P', 'Q') and row == 'shape_cell':
         return ['pa :@int @Cell\\holder\\fa']
     if col in ('P', 'Q') and row == 'shape_rel':
@@ -135,6 +144,10 @@ def body(row, o, col):
         return ['n :int 0', 'while: n < %s' % a, '    n := n + 1', 'return: n']
     if row == 'decl':
         return ['d :int %s' % a, 'return: d']
+    if row == 'use_rel':
+        return ['v :int @holder\\fa', 'return: v']
+    if row == 'use_cell':
+        return ['v :int @Cell\\holder\\fa', 'return: v']
     raise KeyError(row)
 
 def cell_text(row, col, what):

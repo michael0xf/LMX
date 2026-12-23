@@ -29,7 +29,7 @@ def main():
     for parts in read_psv(exp_p)[1:]:
         expl[(parts[0], parts[1])] = parts[2] if len(parts) > 2 else ''
     counts = collections.Counter(v for v, _ in res.values())
-    lines = ['# The matrix of TYPEs among themselves: the page of the run (haiku, 22 December 2026)', '',
+    lines = ['# The matrix of TYPEs among themselves: the page of the run (haiku, 23 December 2026)', '',
              'The third matrix of the translator: the types char, uchar, short, uint, long, longlong, ulonglong and float in place of int, '
              'and pairs of different types in one operation, each cell by the operand columns V (locals), F (fields of the graph), L '
              '(literals, written as conversions with cast:), and ten hard cells (H). The expected value of every cell is computed by the '

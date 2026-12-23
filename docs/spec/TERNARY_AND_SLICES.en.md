@@ -65,7 +65,7 @@ Obtain the source once, then each present start, stop and step once; the order b
 
 As a VALUE, a slice is a new outer container with the source's actual storage profile. Dense elements retain their type; reference elements retain their existing targets and parents. There is no deep copying or reparenting. Slice `[]char` in its element units without implicit Unicode decoding. The result is an ordinary Array, not a new hidden view kind or persistent execution representation.
 
-In PLACE, the same index selection denotes real places in the source Array. Ordinary `:=` assigns corresponding elements: an Array RHS requires exactly the destination shape; a scalar RHS can fill the selected places. A one-element Array is not a scalar. `.:` is a separate **slice assignment with broadcasting** to the fixed destination shape, not an alias for `:=` with depth=1.
+In PLACE, the same index selection denotes real places in the source Array. Ordinary `:=` assigns corresponding elements: an Array RHS has to fit the destination by the [check of lengths and axes](ARRAY_STORAGE.en.md#array-lengths); a scalar RHS can fill the selected places. A one-element Array is not a scalar. `.:` is a separate **slice assignment with broadcasting** to the fixed destination shape, not an alias for `:=` with depth=1.
 
 ```lmx
 (a b c) := (b c a)
@@ -93,7 +93,7 @@ matrix[:][:] .: row
 matrix[:][:] .: column
 # [100 100 100; 200 200 200]
 
-matrix[:][:] := row    # error: exact shapes (2,3) and (3) differ
+matrix[:][:] := row    # error: three elements for the shape (2,3)
 matrix[:][:] .: [1 2]  # error: last extent 2 does not match 3 or 1
 values[:] .: values[0:1] # overlapping RHS is stabilized before writing
 ```

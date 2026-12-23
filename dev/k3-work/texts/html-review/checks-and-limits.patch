@@ -5,7 +5,7 @@
  
  <a id="automatic-check-limit"></a>
 -**Предел автоматических проверок.** Нативный L2 автоматически не проверяет ничего. Интерпретатор L2 и L3 проверяют не больше, чем проверяет JVM; это и есть максимум.
-+**Предел автоматических проверок.** Проверки нативного L2 при исполнении должны быть дешёвыми. Он сравнивает длины при присваивании массивов и читает признак остановки `running`. Остального он автоматически не проверяет. Интерпретатор L2 и L3 проверяют не больше, чем проверяет JVM; это и есть максимум.
++**Предел автоматических проверок.** Проверки нативного L2 при исполнении должны быть дешёвыми. Он один раз сравнивает длины, когда массив присваивается или передаётся, и время от времени, а не на каждой операции, читает [`running`](#thread-poll-native) — признак, которым Thread просят остановиться. Интерпретатор L2 и L3 проверяют не больше, чем проверяет JVM; это и есть максимум.
  
  - При выполнении операция проверяет только свои операнды и на своём месте: нулевой указатель, индекс массива, неподходящий тип при приведении или при записи элемента в массив, целочисленное деление на ноль, отрицательный размер массива, исчерпание стека или памяти.
  - Типы операндов, чтение локального места, которому ещё не дали значения, доступ и запись в константу по имени компилируемый L3 проверяет один раз, при компиляции. Интерпретатора графа в JVM нет, в этом и отличие: он проверяет это, когда доходит до операции.
@@ -23,18 +23,24 @@
  `u := b` копирует три элемента. Тип `u` остаётся `[]int`.
  
 -`b := u` не ошибка: длина 3 совпала с `[3]int`. L3 и интерпретатор L2 это пропускают. `L2 native` — скомпилированный L2 — не проверяет. Компиляция всех трёх даёт только `warning`: сообщение компилятора, после которого программа принимается.
-+`b := u` не ошибка: длина 3 совпала с `[3]int`. Длина `u` может меняться, поэтому её сравнивают во время присваивания: в L3, в интерпретаторе L2 и в скомпилированном L2. Компиляция всех трёх даёт только `warning`: сообщение компилятора, после которого программа принимается.
++`b := u` не ошибка: длина 3 совпала с `[3]int`. Длина `u` может меняться, поэтому её сравнивают во время присваивания: в L3, в интерпретаторе L2 и в скомпилированном L2. При другой длине присваивание завершается неявным отказом `interpreter`, как выход индекса за границу. Компиляция всех трёх даёт только `warning`: сообщение компилятора, после которого программа принимается.
  
  Для сохранения тождества существующего массива передайте совместимый указатель, например `@b` во вход `@[]int`. Конструирование собственного массива вызова отличается от присваивания уже созданному массиву. Последнее копирует элементы с проверкой формы.
  
-@@ -2345,7 +2345,7 @@
+@@ -2345,9 +2345,11 @@
  
  Итоговые значения: `A\x` = 7 и `A\y` = 8; `B` не меняется.
  
 -Присваивание массиву или срезу записывает значения в существующее хранилище. Размер назначения и его дескриптор сохраняются, а форма и допустимость значений проверяются до первой записи. Скалярное заполнение и присваивание одноэлементного массива — разные операции.
-+Присваивание массиву или срезу записывает значения в хранилище назначения. Его дескриптор сохраняется, а форма и допустимость значений проверяются до первой записи. Размер среза и массива с фиксированной длиной не меняется. Массив без фиксированной длины получает длину источника. Скалярное заполнение и присваивание одноэлементного массива — разные операции.
+-
+-При точном присваивании `:=` формы должны совпадать. Запись `.:` разрешает **broadcasting** — повторение значений вдоль подходящих осей. Оси правой части сопоставляются с осями назначения справа налево; каждый размер должен совпадать или равняться 1. Например, строку длины 3 можно повторить в матрице размера `(2, 3)`. [Правила срезов](../docs/spec/TERNARY_AND_SLICES.ru.md#slice-values) объясняют также отсутствующие ведущие оси и нулевые размеры.
++Присваивание массиву или срезу записывает значения в хранилище назначения. Назначение сохраняет свой дескриптор, а форма и допустимость значений проверяются до первой записи.
++
++Срез и массив с фиксированной длиной сохраняют размер. Массив без фиксированной длины получает длину источника. Скалярное заполнение и присваивание одноэлементного массива — разные операции.
++
++Точное присваивание `:=` требует источник, который подходит назначению по [требованиям к осям](#sized-array-requirements); значения не повторяются. Запись `.:` разрешает **broadcasting** — повторение значений вдоль подходящих осей. Оси правой части сопоставляются с осями назначения справа налево; каждый размер должен совпадать или равняться 1. Например, строку длины 3 можно повторить в матрице размера `(2, 3)`. [Правила срезов](../docs/spec/TERNARY_AND_SLICES.ru.md#slice-values) объясняют также отсутствующие ведущие оси и нулевые размеры.
  
- При точном присваивании `:=` формы должны совпадать. Запись `.:` разрешает **broadcasting** — повторение значений вдоль подходящих осей. Оси правой части сопоставляются с осями назначения справа налево; каждый размер должен совпадать или равняться 1. Например, строку длины 3 можно повторить в матрице размера `(2, 3)`. [Правила срезов](../docs/spec/TERNARY_AND_SLICES.ru.md#slice-values) объясняют также отсутствующие ведущие оси и нулевые размеры.
+ Эти гарантии сохраняются при оптимизации. Профиль [fuse](../docs/spec/FUSION.ru.md), объединяющий вычисления без промежуточных массивов, получает весь результат до записи. Потоковая обработка и вычисление на месте требуют собственного явно заданного контракта.
  
 --- a/html/LMX_semantics.en.md
 +++ b/html/LMX_semantics.en.md
@@ -43,7 +49,7 @@
  
  <a id="automatic-check-limit"></a>
 -**The limit of automatic checks.** Native L2 checks nothing automatically. Interpreted L2 and L3 check no more than the JVM does; this is the maximum.
-+**The limit of automatic checks.** The checks that native L2 makes while running must be cheap. It compares the lengths when Arrays are assigned and reads the stop flag `running`. It checks nothing else automatically. Interpreted L2 and L3 check no more than the JVM does; this is the maximum.
++**The limit of automatic checks.** The checks that native L2 makes while running must be cheap. It compares the lengths once when an Array is assigned or passed, and it reads [`running`](#thread-poll-native), the flag by which a Thread is asked to stop, at intervals and not at every operation. Interpreted L2 and L3 check no more than the JVM does; this is the maximum.
  
  - While running, an operation checks only its own operands, at its own place: a null pointer, an array index, a type that does not fit in a cast or in an element written to an array, integer division by zero, a negative array size, and the end of the stack or memory.
  - The types of operands, reading a local place that has no value yet, access, and writing to a constant by name are checked by compiled L3 once, when the code is compiled. The JVM has no interpreter of the graph; this is the difference. The interpreter checks them when it reaches the operation.
@@ -61,16 +67,22 @@
  `u := b` copies three elements. The type of `u` stays `[]int`.
  
 -`b := u` is not an error: length 3 matches `[3]int`. L3 and the L2 interpreter accept it. `L2 native`, compiled L2, does not check. Compilation of all three emits only a `warning`: a compiler message after which the program is still accepted.
-+`b := u` is not an error: length 3 matches `[3]int`. The length of `u` can change, so it is compared during the assignment: in L3, in the L2 interpreter and in compiled L2. Compilation of all three emits only a `warning`: a compiler message after which the program is still accepted.
++`b := u` is not an error: length 3 matches `[3]int`. The length of `u` can change, so it is compared during the assignment: in L3, in the L2 interpreter and in compiled L2. With any other length the assignment fails with the implicit `interpreter` failure, as an index out of range does. Compilation of all three emits only a `warning`: a compiler message after which the program is still accepted.
  
  To retain an existing Array’s identity, pass a compatible pointer such as `@b` to an `@[]int` input. Constructing an Array for the new call differs from assigning to an established Array. The latter copies elements after checking shape.
  
-@@ -2345,7 +2345,7 @@
+@@ -2345,9 +2345,11 @@
  
  The final values are `A\x` = 7 and `A\y` = 8; `B` is unchanged.
  
 -Assignment to an Array or slice writes values into existing storage. The destination extent and descriptor remain unchanged, and shape and value admission are checked before the first store. Filling with a scalar and assigning a one-element Array are different operations.
-+Assignment to an Array or slice writes values into the destination storage. Its descriptor remains, and shape and value admission are checked before the first store. The size of a slice and of an Array of a fixed length does not change. An Array without a fixed length gets the length of the source. Filling with a scalar and assigning a one-element Array are different operations.
+-
+-Exact assignment, `:=`, requires matching shapes. The `.:` form permits **broadcasting**: repeating values along compatible axes. Right-hand axes are matched to destination axes from the right; each extent must match or equal 1. For example, a length-3 row can be repeated across a `(2, 3)` matrix. The [slice rules](../docs/spec/TERNARY_AND_SLICES.en.md#slice-values) also explain missing leading axes and zero extents.
++Assignment to an Array or slice writes values into the destination storage. The destination keeps its descriptor, and shape and value admission are checked before the first store.
++
++A slice and an Array of a fixed length keep their size. An Array without a fixed length gets the length of the source. Filling with a scalar and assigning a one-element Array are different operations.
++
++Exact assignment, `:=`, requires a source that fits the destination under the [axis requirements](#sized-array-requirements); nothing is repeated. The `.:` form permits **broadcasting**: repeating values along compatible axes. Right-hand axes are matched to destination axes from the right; each extent must match or equal 1. For example, a length-3 row can be repeated across a `(2, 3)` matrix. The [slice rules](../docs/spec/TERNARY_AND_SLICES.en.md#slice-values) also explain missing leading axes and zero extents.
  
- Exact assignment, `:=`, requires matching shapes. The `.:` form permits **broadcasting**: repeating values along compatible axes. Right-hand axes are matched to destination axes from the right; each extent must match or equal 1. For example, a length-3 row can be repeated across a `(2, 3)` matrix. The [slice rules](../docs/spec/TERNARY_AND_SLICES.en.md#slice-values) also explain missing leading axes and zero extents.
+ Optimization preserves these guarantees. The [fuse](../docs/spec/FUSION.en.md) profile combines computations without intermediate Arrays and obtains the complete result before storing. Streaming and in-place computation require their own explicit contracts.
  

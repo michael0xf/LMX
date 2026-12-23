@@ -278,18 +278,18 @@
     },
     {
       "path": "TENSOR_EXPRESSIONS.md",
-      "bytes": 449874,
-      "sha256": "bd85d04043bbc5b5c550e0c9efb7fa96b23266c2b1d1faa1da4dc2c03178a1f3"
+      "bytes": 449924,
+      "sha256": "aeab8ed5d21de8c02cf4869ac9a69e97cdd72596fa7dea3503801eef42ff0cfe"
     },
     {
       "path": "TERNARY_AND_SLICES.en.md",
-      "bytes": 21502,
-      "sha256": "fa9fea3b6d3b179c1157de48fe1dc486a955fa20f637ba53c430837fb1b86279"
+      "bytes": 21561,
+      "sha256": "ab06334300d1e88c2b3777043d7daf93b7d8e9f9977531b39ae85dbaf9b83de6"
     },
     {
       "path": "TERNARY_AND_SLICES.ru.md",
-      "bytes": 36825,
-      "sha256": "37ea97a3a7884e424b59cd03517a0d3c3244abba25f4b7464d2a8b4fc6d61cdf"
+      "bytes": 36884,
+      "sha256": "131a73ed2077fe5b112d995a855a4b217bd478b8a6dd04ac86c15fa7817a96c9"
     },
     {
       "path": "TYPE_DECLARATION_FORMS.md",

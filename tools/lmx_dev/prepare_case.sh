@@ -9,7 +9,7 @@ KERNEL3=${1:?}
 SOURCES=${2:?}
 FILE=${3:?}
 ENTRY=${4:-}
-here=$(dirname "$0")
+here=${LMX_DEV_TOOLS:-$(dirname "$0")}
 [ -f "$FILE" ] && [ -d "$KERNEL3/kernel" ] || { echo "no such file or no kernel folder" >&2; exit 2; }
 if [ -z "$ENTRY" ] && ! grep -q '^[A-Za-z_][A-Za-z0-9_\\]*(' "$FILE"; then
     echo "no entry and no root code: there is nothing to translate (give entry, the method the root calls)"
@@ -19,18 +19,20 @@ mkdir -p "$SOURCES/kernel" || exit 2
 cp "$KERNEL3"/kernel/*.lm2 "$SOURCES/kernel/" || exit 2
 folder=$(cd "$(dirname "$FILE")" && pwd) || exit 2
 name=$(basename "$FILE")
-components=kernel
+program=
 if [ "$folder" != "$(cd "$KERNEL3/kernel" && pwd)" ]; then
     needed=$(python3 -B "$here/case_closure.py" "$folder" "$name") || exit 2
     for need in $needed; do
         # the program file itself is not also a file of the test component
         [ -z "$ENTRY" ] && [ "$need" = "$name" ] && continue
         mkdir -p "$SOURCES/test" && cp "$folder/$need" "$SOURCES/test/$need" || exit 2
-        components="kernel test"
+        program="    program: test\n"
     done
 fi
 {
-    printf 'recipe:\n    components: %s\n    product: "lmx.c"\n' "$components" &&
+    printf 'recipe:\n    components: kernel\n' &&
+    printf "$program" &&
+    printf '    product: "lmx.c"\n' &&
     printf '    checks:\n'
 } > "$SOURCES/recipe.lm2" || exit 2
 if [ -n "$ENTRY" ]; then

@@ -78,15 +78,6 @@ immutable:
                 if: parent = 0 || item_owner\bind(item parent) != status\ok || Thread\parent_child\contains(parent child) = 0
                     return: status\invalid
                 return: status\ok
-            remove:
-                fields :@ManagerFields item_to_ref_ManagerFields\fields(item)
-                slot :@ScheduleFields Schedule\item_to_ref_ScheduleFields\fields(schedule)
-                if: fields = 0 || slot = 0
-                    return: status\invalid
-                @KernelLmx: child := (cast: (@KernelLmx) (slot\owner)@), parent := (cast: (@KernelLmx) (fields\owner)@)
-                if: parent = 0 || Thread\item_to_ref_lmx\parent(child) != parent || Thread\parent_child\contains(parent child) = 0
-                    return: status\invalid
-                return: status\ok
             ---
         item_to_ref_lmx:
             item :@KernelLmx

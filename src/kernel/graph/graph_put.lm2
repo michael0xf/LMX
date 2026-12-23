@@ -1046,91 +1046,24 @@ immutable:
             put :@GraphPutState
             size_t: number index
             return: int
-            # the element of number index of the Array of pointers of number number is a null pointer
-            element:
-                item :@KernelLmx GraphPut\put_number_to_ref_lmx\object(put number)
-                description :@KernelLmx Records\value\type_of((cast: (@byte) item))
-                element :@KernelLmx Arrays\arena_description\dense(put\arena description)
-                if: item = 0 || element = 0 || index >= length(item)
-                    put\failed := put\failed + 1
-                    return: 1
-                empty :@ 0
-                kept :@ empty
-                place :@byte (cast: (@byte) ((cast: (@@) item\storage) + index))
-                if: Records\arena_value_source\assign(put\arena place @kept) != 0
-                    put\failed := put\failed + 1
-                    return: 1
-                return: 0
             ---
         put_number_index_address:
             put :@GraphPutState
             size_t: number index
             address :size_t
             return: int
-            # the element of number index of the Array of pointers of number number is a pointer whose address the copy keeps as it is
-            element:
-                item :@KernelLmx GraphPut\put_number_to_ref_lmx\object(put number)
-                description :@KernelLmx Records\value\type_of((cast: (@byte) item))
-                element :@KernelLmx Arrays\arena_description\dense(put\arena description)
-                if: item = 0 || element = 0 || index >= length(item)
-                    put\failed := put\failed + 1
-                    return: 1
-                kept :@ (cast: (@) address)
-                place :@byte (cast: (@byte) ((cast: (@@) item\storage) + index))
-                if: Records\arena_value_source\assign(put\arena place @kept) != 0
-                    put\failed := put\failed + 1
-                    return: 1
-                return: 0
             ---
         put_number_index_target_offset:
             put :@GraphPutState
             size_t: number index
             size_t: target offset
             return: int
-            # the element of number index of the Array of pointers of number number is a pointer to the byte at offset of the object of number target, made before
-            element:
-                item :@KernelLmx GraphPut\put_number_to_ref_lmx\object(put number)
-                description :@KernelLmx Records\value\type_of((cast: (@byte) item))
-                element :@KernelLmx Arrays\arena_description\dense(put\arena description)
-                if: item = 0 || element = 0 || index >= length(item)
-                    put\failed := put\failed + 1
-                    return: 1
-                if: target >= put\count
-                    put\failed := put\failed + 1
-                    return: 1
-                pointed :@ put\objects[target]
-                at :@ (cast: (@) ((cast: (@char) pointed) + offset))
-                kept :@ at
-                place :@byte (cast: (@byte) ((cast: (@@) item\storage) + index))
-                if: Records\arena_value_source\assign(put\arena place @kept) != 0
-                    put\failed := put\failed + 1
-                    return: 1
-                return: 0
             ---
         put_number_index_target_offset_storage:
             put :@GraphPutState
             size_t: number index
             size_t: target offset
             return: int
-            # the element of number index of the Array of pointers of number number is a pointer to the byte at offset of the storage of the Array of number target, made before
-            element:
-                item :@KernelLmx GraphPut\put_number_to_ref_lmx\object(put number)
-                description :@KernelLmx Records\value\type_of((cast: (@byte) item))
-                element :@KernelLmx Arrays\arena_description\dense(put\arena description)
-                if: item = 0 || element = 0 || index >= length(item)
-                    put\failed := put\failed + 1
-                    return: 1
-                if: target >= put\count
-                    put\failed := put\failed + 1
-                    return: 1
-                pointed :@KernelLmx (cast: (@KernelLmx) put\objects[target])
-                at :@ (cast: (@) ((cast: (@char) pointed\storage) + offset))
-                kept :@ at
-                place :@byte (cast: (@byte) ((cast: (@@) item\storage) + index))
-                if: Records\arena_value_source\assign(put\arena place @kept) != 0
-                    put\failed := put\failed + 1
-                    return: 1
-                return: 0
             ---
         arena_axes_size_t_size_t_int:
             arena :@KernelArena

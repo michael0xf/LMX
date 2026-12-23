@@ -501,46 +501,62 @@ immutable:
             arena :@KernelArena
             listed :@KernelArena
             components :@KernelLmx
+            folders :@KernelLmx
             @char: sources_folder program_path
             @LowerText: whole index
             onto :@KernelLmx
             settled_out :@size_t
+            before_out :@size_t
             root_out :@@
             return: int
-            # THE SOURCES: every file of every component in the order of the recipe, then the program's own file, joined into one text
-            # and read ONCE into the arena, so that the Structures of every file are the fields of one root (one graph). The index keeps
+            # THE SOURCES: every file of every component in the order of the recipe, joined into one text and read into the arena, so that
+            # the Structures of every file are the fields of one root (one graph); then the program's own file, read ONCE, continues that root
+            # (Builder\arena_root_bytes_count_refusal\continued: cell for cell as one text). The number of the root's cells between the two is
+            # told in before_out@: they are the ones not the program file's (the first line of the C says it, kernel/splice.lm2). The index keeps
             # the path of every file in the order of the text: a refusal of the reader names its file. The root in root_out@, 0 done;
             # else the tool's exit, its place said
             read:
                 count :size_t 0U
-                at :size_t 0U
-                # a request without components may name no folder at all: its program file alone
-                while: components != 0 && at < length(components)
-                    gathered :int Tool\folder_name_text_index\sources(sources_folder, Names\arena_slot\lookup(listed, (cast: (@@) components\storage) + at), whole, index)
-                    if: gathered != 0
-                        return: gathered
-                    at := at + 1U
-                program_text :@char Platform\path_out_count\read(program_path @count)
-                if: program_text = 0
-                    return: 8
-                if: LowerOut\text_bytes_count_to_int\add(whole program_text count) != 0 || LowerOut\text_char_to_int\put(whole '\n') != 0
-                    return: 3
-                if: LowerOut\text_word_to_int\add(index program_path) != 0 || LowerOut\text_char_to_int\put(index '\n') != 0
-                    return: 3
-                Memory\address\free(program_text)
-                # THE TREE IS THE BUILDER'S: the sources are read by the one method (the Reader, then the Builder). A refused text leaves
-                # the reader's document to the tool: the place is told here and the document closed
                 refusal :@P0Document 0
                 root :@KernelLmx onto
-                if: onto = 0
-                    root := L1Graph\arena_bytes_count_refusal\read(arena whole\bytes whole\used @refusal)
-                else:
-                    # the graph is there already: the text continues it, cell for cell as one text read whole (Builder\arena_root_bytes_count_refusal\continued)
-                    if: Builder\arena_root_bytes_count_refusal\continued(arena onto whole\bytes whole\used @refusal settled_out) = 1
+                # `components` is what the system of the product is made of, however many folders the kernel is laid out in, and it is read first, as one text; where the graph is there already,
+                # its cells are the system: they are this tool's own. `program` names the folders of the program, and they continue the root, cell for cell as one text read whole
+                # (Builder\arena_root_bytes_count_refusal\continued). Where the system ends is kept with the arena (KernelArena system_end): the loops of what comes after it carry the check
+                # of `running` (kernel/walk.lm2)
+                part :int 0
+                while: part < 2
+                    named :@KernelLmx components
+                    if: part = 1
+                        arena\system_end := 0U
+                        if: root != 0
+                            arena\system_end := length(root)
+                        named := folders
+                    part := part + 1
+                    started :size_t whole\used
+                    at :size_t 0U
+                    # a request without folders names its program file alone
+                    while: named != 0 && at < length(named)
+                        gathered :int Tool\folder_name_text_index\sources(sources_folder, Names\arena_slot\lookup(listed, (cast: (@@) named\storage) + at), whole, index)
+                        if: gathered != 0
+                            return: gathered
+                        at := at + 1U
+                    if: root = 0
+                        root := L1Graph\arena_bytes_count_refusal\read(arena whole\bytes + started whole\used - started @refusal)
+                    else:
+                        settled_part :size_t 0U
+                        if: whole\used != started && Builder\arena_root_bytes_count_refusal\continued(arena root whole\bytes + started whole\used - started @refusal @settled_part) = 1
+                            return: 3
+                        settled_out@ := settled_out@ + settled_part
+                    if: root = 0 && refusal = 0
                         return: 3
-                if: root = 0 && refusal = 0
-                    return: 3
-                if: refusal != 0
+                    if: refusal = 0
+                        continue
+                    # the line of the refusal is told in the one text, as the index of the files counts
+                    counted :size_t 0U
+                    while: counted < started
+                        if: whole\bytes[counted] = '\n'
+                            refusal\line := refusal\line + 1U
+                        counted := counted + 1U
                     refused :@P0Document refusal
                     # the place of the refusal: the file among the sources and the line inside it; the folder and the line of the
                     # one text where the index does not hold the line
@@ -556,6 +572,25 @@ immutable:
                         Platform\path_line_text_detail\report(sources_folder refused\line refused\message "")
                     Document\document\close(refused)
                     return: 9
+                before_out@ := length(root)
+                program_text :@char Platform\path_out_count\read(program_path @count)
+                if: program_text = 0
+                    return: 8
+                own :@LowerText LowerOut\to_ref_text\new()
+                if: own = 0 || LowerOut\text_bytes_count_to_int\add(own program_text count) != 0 || LowerOut\text_char_to_int\put(own '\n') != 0
+                    return: 3
+                Memory\address\free(program_text)
+                settled :size_t 0U
+                answered :int Builder\arena_root_bytes_count_refusal\continued(arena root own\bytes own\used @refusal @settled)
+                LowerOut\text_to_int\release(own)
+                if: answered = 1
+                    return: 3
+                if: answered != 0
+                    program_refused :@P0Document refusal
+                    Platform\path_line_text_detail\report(program_path program_refused\line program_refused\message "")
+                    Document\document\close(program_refused)
+                    return: 9
+                settled_out@ := settled_out@ + settled
                 root_out@ := root
                 return: 0
         ---
@@ -688,7 +723,7 @@ immutable:
                 root_read :@ 0
                 home :@KernelArena arena
                 onto :@KernelLmx 0
-                size_t: items := 0U, settled := 0U, unchanged := 0U
+                size_t: items := 0U, settled := 0U, unchanged := 0U, before := 0U
                 if: result = 0 && components = 0
                     thread :@KernelLmx Thread\ref_lmx\current()
                     home := Thread\item_to_ref_KernelArena\arena(thread)
@@ -701,14 +736,12 @@ immutable:
                     else:
                         onto\length := items
                 if: result = 0 && components != 0
-                    result := Tool\arena_components_folder_path_whole_index_root\read(home arena components sources_folder program_path whole index 0 @settled @root_read)
+                    result := Tool\arena_components_folder_path_whole_index_root\read(home arena components folders sources_folder program_path whole index 0 @settled @before @root_read)
                 if: result = 0 && components = 0
-                    result := Tool\arena_components_folder_path_whole_index_root\read(home arena folders sources_folder program_path whole index onto @settled @root_read)
+                    result := Tool\arena_components_folder_path_whole_index_root\read(home arena 0 folders sources_folder program_path whole index onto @settled @before @root_read)
                     # the tool's own cells keep their stored text where the new text changed none of them
                     if: result = 0 && settled = 0U
                         unchanged := items
-                    else:
-                        Platform\text\line("tool: text: 0 bytes taken as stored")
                 root :@KernelLmx (cast: (@KernelLmx) root_read)
                 # 3. THE PROGRAM COMPILED, once. Its graph at run time is the one graph, read from its text (the stub)
                 made_read :@ 0
@@ -728,21 +761,24 @@ immutable:
                     said := answer\compared_text
                     if: said = 0
                         said := sys.toLmx(home root)
-                    program_count :size_t 0U
-                    program_text :@char Platform\path_out_count\read(program_path @program_count)
-                    program_refusal :@P0Document 0
-                    program_root :@KernelLmx 0
-                    if: program_text != 0
-                        program_root := L1Graph\arena_bytes_count_refusal\read(arena program_text program_count @program_refusal)
+                    # one line by both ways, the tool's own: how much of the text is the stored one, taken for the unchanged items, and how much was written
+                    if: said != 0
+                        taken :size_t 0U
+                        if: unchanged != 0U && answer\compared_text != 0
+                            item :size_t 0U
+                            while: item < unchanged && taken < length(said)
+                                taken := Splice\text_count_start_to_size_t_item\item((cast: (@char) said\storage) length(said) taken)
+                                item := item + 1U
+                        traced :@LowerText LowerOut\to_ref_text\new()
+                        if: traced != 0
+                            if: LowerOut\text_word_to_int\add(traced "tool: text: ") = 0 && LowerOut\text_number_to_int\write(traced taken) = 0 && LowerOut\text_word_to_int\add(traced " bytes taken as stored, ") = 0 && LowerOut\text_number_to_int\write(traced length(said) - taken) = 0 && LowerOut\text_word_to_int\add(traced " written") = 0
+                                Platform\text_count\line(traced\bytes traced\used)
+                            LowerOut\text_to_int\release(traced)
                     head :@char 0
-                    program_said :@KernelLmx 0
-                    if: program_root != 0
-                        program_said := sys.toLmx(arena program_root)
-                    if: said != 0 && program_said != 0
-                        whole :size_t Splice\text_count_to_size_t\counted((cast: (@char) said\storage) length(said))
-                        last :size_t Splice\text_count_to_size_t\counted((cast: (@char) program_said\storage) length(program_said))
-                        if: whole >= last
-                            head := Splice\text_count_items_to_ref_char\headline((cast: (@char) said\storage) length(said) whole - last)
+                    if: said != 0
+                        head := Splice\text_count_items_to_ref_char\headline((cast: (@char) said\storage) length(said) before)
+                        if: head = 0
+                            result := 3
                     headed :@LowerText LowerOut\to_ref_text\new()
                     if: c = 0 || headed = 0
                         result := 12
@@ -755,7 +791,6 @@ immutable:
                     if: headed != 0
                         LowerOut\text_to_int\release(headed)
                     Memory\address\free(head)
-                    Memory\address\free(program_text)
                 # what a C compiler needs beside the C, from the rows of the recipe's `targets`: lmx.build
                 if: result = 0 && targets != 0
                     rows :@LowerText LowerOut\to_ref_text\new()
@@ -786,7 +821,15 @@ immutable:
                 # THE BUILD'S CHECKS, after everything of the product is written (a check may write the graph): the program's arena goes to the interpreter's Thread, and the
                 # tool touches nothing of it any more
                 if: result = 0 && answer\tests != 0
-                    result := Interpreter\arena_tests_to_int\checked(home answer\tests)
+                    # the checks run in a Thread of the interpreter made on the program's arena, and an arena takes one owner: without `components` the program stands
+                    # in the arena of the tool's own Thread
+                    if: components = 0
+                        Platform\text\line("tool: the checks of the build do not run for a recipe without `components`: the program stands in the arena of the tool's own Thread; name the components")
+                        result := 3
+                    else:
+                        result := Interpreter\arena_tests_to_int\checked(home answer\tests)
+                        if: result = 3
+                            Platform\text\line("tool: the checks of the build could not run: the interpreter's Thread could not be made or gave no answer")
                 # the tool says its exit code itself once: the place of a refused text was printed above, by the step that found it
                 if: result != 0
                     Platform\text_code\line("tool: exit", result)

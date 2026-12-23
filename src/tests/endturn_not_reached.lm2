@@ -1,0 +1,16 @@
+include: "<stddef.h>"
+
+# a method that holds sys.endturn and does not reach it answers as any other
+EndturnMaybe:
+    n :int
+    return: int
+    run:
+        if: n = 0
+            sys.endturn()
+        return: n + 1
+EndturnNotReached:
+    import: @layout
+    return: int
+    run:
+        return: EndturnMaybe\run(41) - 42 + 9
+end: EndturnNotReached

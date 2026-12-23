@@ -431,28 +431,6 @@ immutable:
             type :@KernelLmx
             result :@StaticValue
             return: int
-            # the size of a TYPE in bytes, a size_t; none for a TYPE that is no scalar
-            sized:
-                result\state := Static\states\none
-                result\negative := 0
-                result\magnitude := 0ULL
-                result\type := Types\arena_to_ref_lmx\size(arena)
-                if: Static\arena_type_to_int\scalar(arena type) = 0 || Types\item\bytes(type) = 0U
-                    return: result\state
-                result\magnitude := (cast: (ulonglong) Types\item\bytes(type))
-                result\state := Static\states\known
-                return: result\state
-            # the alignment of a TYPE in bytes, a size_t; none for a TYPE that is no scalar
-            aligned:
-                result\state := Static\states\none
-                result\negative := 0
-                result\magnitude := 0ULL
-                result\type := Types\arena_to_ref_lmx\size(arena)
-                if: Static\arena_type_to_int\scalar(arena type) = 0 || Types\item\alignment(type) = 0U
-                    return: result\state
-                result\magnitude := (cast: (ulonglong) Types\item\alignment(type))
-                result\state := Static\states\known
-                return: result\state
         ---
         arena_type_operand_result_to_int:
             arena :@KernelArena

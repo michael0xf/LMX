@@ -1,0 +1,19 @@
+# test_override_rev.lm2 (haiku, 23 December 2026, for fifth; the cases ruled by fable_pc, dev/k3-actors/fable/BUILD-TESTS-STAGE-3-20261223.md)
+# A `test:` checks THE CANDIDATE OF THE CALL: the actual the call gives, and the declared value only where the call leaves the input out.
+# declared 0, the call gives 3: the check of 3 passes; expected: the program answers 3 (Astra's probe testoverrev gave refused 16 by the declared value).
+CheckPositive:
+    import: @layout
+    positive:
+        x :int
+        return: int
+        run:
+            return: x > 0
+    counted:
+        value :int 0
+        test: value @CheckPositive\positive\run
+        return: int
+        take:
+            return: value
+    return: int
+    run:
+        return: counted\take(3)

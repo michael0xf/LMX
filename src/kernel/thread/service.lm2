@@ -103,15 +103,6 @@ immutable:
             service :@KernelLmx
             index :size_t
             return: @KernelLmx
-            at:
-                fields :@ServiceFields service_to_ref_ServiceFields\fields(service)
-                if: fields = 0 || index >= (fields\count)@
-                    return: 0
-                entries :@KernelLmx (cast: (@KernelLmx) (fields\entries)@)
-                slots :@@ (cast: (@@) entries\storage)
-                row :@KernelLmx (cast: (@KernelLmx) slots[index])
-                entry :@ServiceEntryFields (cast: (@ServiceEntryFields) row\storage)
-                return: (cast: (@KernelLmx) (entry\target)@)
             ---
         service_address_to_size_t:
             service :@KernelLmx

@@ -19,45 +19,15 @@ immutable:
             arena :@KernelArena
             slot :@@
             return: @KernelLmx
-            descriptor:
-                if: slot = 0 || Printer\arena_place\field(arena slot) != Printer\field\record
-                    return: 0
-                if: Printer\arena_value\head(arena (cast: (@byte) slot@)) != Types\arena_to_ref_lmx\structure(arena)
-                    return: 0
-                return: Names\arena_slot\lookup(arena slot)
         ---
         arena_data_name_to_int:
             arena :@KernelArena
             @KernelLmx: data name
             return: int
-            # A head denoting the lmx input is a type expression in DATA.
-            computed:
-                if: data = 0 || name = 0
-                    return: 0
-                slots :@@ (cast: (@@) data\storage)
-                at :size_t 0U
-                while: at < length(data)
-                    if: Operand\arena_slot_to_lmx\descriptor(arena slots + at) = name
-                        return: 1
-                    # the group lmx: K1 K2 declares each of its names as a descriptor of the lmx input, so the looked-up name is one of them: the body is looked at first, a name that none of the
-                    # groups holds needs no word of any head to be asked
-                    if: Printer\arena_place\field(arena slots + at) = Printer\field\frame
-                        body :@KernelLmx (cast: (@KernelLmx) (slots + at)@)
-                        i :size_t 0U
-                        while: i < length(body) && Names\arena_slot\lookup(arena (cast: (@@) body\storage) + i) != name
-                            i := i + 1U
-                        if: i < length(body) && Types\arena_word_lmx_to_int\test(arena Names\arena_slot\lookup(arena slots + at)) != 0
-                            return: 1
-                    at += 1U
-                return: 0
         ---
         row_to_int:
             row :@ExpressionSign
             return: int
-            allowed:
-                if: row = 0
-                    return: 0
-                return: row\uses
         ---
         arena_name_to_int:
             arena :@KernelArena

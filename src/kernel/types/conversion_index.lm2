@@ -126,53 +126,12 @@ immutable:
         ---
         head_index:
             @@: head index
-            # the buckets made again from the rows of head, after rows left it (a revert, a collection)
-            rechain:
-                buckets :@KernelLmx (cast: (@KernelLmx) index@)
-                if: buckets = 0
-                    return
-                Memory\destination_value_count\fill(buckets\storage 0 length(buckets) * sizeof(@))
-                row :@KernelLmx (cast: (@KernelLmx) head@)
-                while: row != 0
-                    ConversionIndex\buckets_row\put(buckets row)
-                    fields :@KernelIndexedAssociationFields (cast: (@KernelIndexedAssociationFields) row\storage)
-                    row := (cast: (@KernelLmx) (fields\next)@)
-                ---
         ---
         arena_head_index_row:
             arena :@KernelArena
             @@: head index
             row :@KernelLmx
-            # rows that joined head from another arena (a merge), from row on, into the buckets of this one; the index is
-            # made large enough for all its rows if there was none or a bucket grew long
-            adopt:
-                buckets :@KernelLmx (cast: (@KernelLmx) index@)
-                crowded :int (cast: (int) (buckets = 0 && head@ != 0))
-                next :@KernelLmx row
-                while: buckets != 0 && next != 0
-                    if: ConversionIndex\buckets_row\put(buckets next) > 8U
-                        crowded := 1
-                    fields :@KernelIndexedAssociationFields (cast: (@KernelIndexedAssociationFields) next\storage)
-                    next := (cast: (@KernelLmx) (fields\next)@)
-                if: crowded = 0
-                    return
-                size :size_t ConversionIndex\head_to_size_t\room(head)
-                if: buckets != 0 && size <= length(buckets)
-                    size := 2U * length(buckets)
-                ConversionIndex\arena_head_index_count\fill(arena head index size)
         ---
         head_to_size_t:
             head :@@
             return: size_t
-            # the least power of two from 64 that is no less than the rows of head
-            room:
-                rows :size_t 0U
-                row :@KernelLmx (cast: (@KernelLmx) head@)
-                while: row != 0
-                    rows := rows + 1U
-                    fields :@KernelIndexedAssociationFields (cast: (@KernelIndexedAssociationFields) row\storage)
-                    row := (cast: (@KernelLmx) (fields\next)@)
-                size :size_t 64U
-                while: size < rows
-                    size := 2U * size
-                return: size

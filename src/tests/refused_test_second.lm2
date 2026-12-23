@@ -1,0 +1,23 @@
+# a check succeeds by 1 alone (LMX_semantics :1466): the second of two checks fails
+CheckSecond:
+    import: @layout
+    positive:
+        x :int
+        return: int
+        run:
+            return: x > 0
+    second:
+        x :int
+        return: int
+        run:
+            return: x - 1
+    counted:
+        value :int 3
+        test: value @CheckSecond\positive\run
+        test: value @CheckSecond\second\run
+        return: int
+        take:
+            return: value
+    return: int
+    run:
+        return: counted\take()

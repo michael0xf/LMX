@@ -25,15 +25,17 @@ immutable:
             if: arena = 0 || operand = 0
                 return: 0
             return: Writer\arena_structure\text(arena operand)
-        # The L1 text of the unit of the entries and its diagnostics: an ordinary Structure with `l1` and `errors`
-        # (kernel-implementation.en.md:1100-1101). The operand is the Array of the addresses of the entries in a graph that is
-        # read already (docs/spec/CORE.md:844); the operator keeps no count of them. A refused source is told by `errors`, never
-        # by 0, and the operator prints nothing; 0 where no arena was given, no operand was given or memory is short. The
-        # work is the translator's (kernel/translator.lm2), as the parser's is the service's above.
+        # The end of the current turn (html/LMX_semantics 17.7): exits to the ordinary boundary of the turn through every nested call; no `catch` meets it, and the call does not return to its site.
+        endturn:
+            Thread\turn_to_int\end()
+            return: 0
+        # `sys.translate(@S)` (LMX_semantics :3778): the diagnostics of the calls of the Structure S, an ordinary Structure with `l1` and `errors`; each row of `errors` holds rule, node and
+        # its number (11 a refusal, 14 a fault of the translator, 15 not written yet). `l1` is empty in this slice. Written with S alone: the translator gives the arena of the current Thread
+        # for `arena`. A refused source is told by `errors`, never by 0, and nothing is printed or run; 0 where no operand was given or memory is short (kernel/translator.lm2)
         translate:
             if: arena = 0 || operand = 0
                 return: 0
-            return: Translator\arena_entries_to_ref_lmx\translate(arena operand)
+            return: Translator\arena_structure_to_ref_lmx\selected(arena operand)
         # The same Structure with the C text of the unit in the field `c`: compile is translate and its next phase. In the first
         # build it writes no file, runs no compiler and registers nothing.
         compile:

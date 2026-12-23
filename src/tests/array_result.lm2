@@ -1,0 +1,37 @@
+include: "<stddef.h>"
+
+# an Array as the result of a method, by value: into a declaration, by :=, as an actual, from a written list and from a local; every receiver keeps its own elements
+Make:
+    n :int 0
+    return: [2]int
+    list:
+        return: [1 2]
+    held:
+        items :[2]int [0 0]
+        items[0] := n
+        items[1] := n + 1
+        return: items
+Take:
+    a :[2]int
+    return: int
+    calc:
+        a[0] := a[0] + 10
+        return: a[0] * 100 + a[1]
+ArrayResult:
+    import: @layout
+    return: int
+    run:
+        r :[2]int Make\list()
+        if: r[0] != 1 || r[1] != 2
+            return: 1
+        first :[2]int Make\held(5)
+        second :[2]int Make\held(7)
+        if: first[0] != 5 || first[1] != 6 || second[0] != 7
+            return: 2
+        r := Make\held(3)
+        if: r[0] != 3 || r[1] != 4
+            return: 3
+        if: Take\calc(Make\held(1)) != 1102
+            return: 4
+        return: 0
+end: ArrayResult

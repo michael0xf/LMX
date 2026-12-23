@@ -12,24 +12,6 @@ immutable:
             unit :@LowerText
             start :size_t
             return: int
-            # how many names the text written from start declares at the level of the DATA of a group (eight spaces): one line `name :TYPE …` for each. The calls count the inputs of a group from the graph,
-            # the header writes them from a text: the two numbers are the same one (a group where they differ is refused, with its name)
-            formals:
-                bytes :@char unit\bytes
-                at :size_t start
-                found :int 0
-                while: at < unit\used
-                    stop :size_t at
-                    while: stop < unit\used && bytes[stop] != '\n'
-                        stop := stop + 1U
-                    if: stop - at > 8U && Memory\left_right_count\compare(bytes + at "        " 8U) = 0 && bytes[at + 8U] != ' '
-                        word :size_t at + 8U
-                        while: word < stop && bytes[word] != ' '
-                            word := word + 1U
-                        if: word + 1U < stop && bytes[word + 1U] = ':' && bytes[word - 1U] != ':'
-                            found := found + 1
-                    at := stop + 1U
-                return: found
         ---
         unit_text_to_int:
             unit :@LowerText

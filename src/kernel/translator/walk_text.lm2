@@ -143,15 +143,6 @@ immutable:
                 if: Printer\arena_place\field(arena slot) != Printer\field\record
                     return: 2
                 return: WalkText\arena_type_text_to_int\spelled(arena WalkText\arena_slot_to_lmx\recorded(arena slot) out)
-            # whether the item at slot is a text, a literal written between double quotes: the record of a typed local that holds one keeps no length of it (it
-            # holds the address of its characters), so such a value is written as a cast takes it, TYPE name cast: (TYPE) "text"; 1, or 0
-            text_literal:
-                if: Printer\arena_place\field(arena slot) != Printer\field\literal
-                    return: 0
-                spelled :@KernelLmx WalkText\arena_slot_to_lmx\item(arena slot)
-                if: spelled = 0 || length(spelled) = 0U
-                    return: 0
-                return: (cast: (int) ((cast: (@char) spelled\storage)[0] = '\"'))
             value_text:
                 # a Frame place has its value as the second field of its body, a literal
                 if: Printer\arena_place\field(arena slot) = Printer\field\frame

@@ -1,0 +1,20 @@
+# an uncaught failure does not become a successful check (LMX_semantics :1466): the build stops, the failure named
+CheckThrows:
+    import: @layout
+    positive:
+        x :int
+        throws: Halt
+        return: int
+        run:
+            if: x > 0
+                throw: Halt()
+            return: 1
+    counted:
+        value :int 3
+        test: value @CheckThrows\positive\run
+        return: int
+        take:
+            return: value
+    return: int
+    run:
+        return: counted\take()

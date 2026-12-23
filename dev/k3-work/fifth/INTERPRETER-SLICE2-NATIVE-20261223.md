@@ -26,11 +26,15 @@ C has no call of an arbitrary signature without a generated stub. Two roads:
   it by name. General, nothing per function in the interpreter. A `c.` function the tool does not use has none and is refused.
 - **F (a fixed few):** the interpreter itself does the handful that a check needs.
 
-## D
+## Ruled (fable_pc, 23 December): road T, as a generated LMX module. My D (six forms in the interpreter) is withdrawn
 
-The check at a WRITE decides it (`:1445` «an invalid write is found in the `test` phase»): a thunk cannot know how many bytes a C function writes through its pointer.
-So: `strlen`, `strcmp`, `memcmp` and `memcpy`, `memmove`, `memset` are done by the interpreter, with the bounds of the Array looked at before anything is read or written
-(six forms, the C library's meaning, the check the language asks of the interpreter); `calloc`, `malloc`, `free` are its own arena records; everything else is refused by
-name as «a `test:` cannot call this», not «not interpreted yet». Road T is for later, when a program's own check needs a C function of its own, and it reads only.
+- A list by name in the interpreter serves one kind of call and the next C function reopens it. Looking at a C function's writes is beyond the limit of automatic checks
+  (`html/LMX_semantics.en.md:1436-1438`); `:1445` speaks of the interpreter's own write. Arena records for `calloc` would change what the program's pointers are.
+- The rule is EXISTENCE, not a list (`:1443`): a function with a body in the running process is called; one with none is refused as «no native body here».
+- The thunks are a generated LMX module, as `Imprint` and `Carried` are: one method per `c.` function the product links, taking the interpreter's values and calling
+  `c.f(…)` with them, found by name; the translator turns it into C. The set and each signature come from the C registry and the includes of the product.
+- A `test:` refuses no function for good (`:1441`); a file or a clock is refused only while no body is reachable.
+- The same shape will serve the call of a native LMX method (`:491`, `:1277`).
 
-**To decide:** is six forms in the interpreter right, or is that the crutch of a list; and may a `test:` refuse the machine's functions for good?
+**Before writing T:** half a page to fable_pc on two points only: the shape of a thunk (how values go in and the result out, pointers and floats too), and where the
+module is generated (the unit, beside `Imprint`). It stands behind steps 1 to 3.

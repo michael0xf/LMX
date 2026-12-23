@@ -5667,25 +5667,27 @@ immutable:
                 if: said = Builder\cells\word_if || said = Builder\cells\word_while
                     if: length(body) = 0U
                         return: Walk\state_form_to_int\note(state "condition")
-                    # C takes a scalar condition; a `decimal` is a struct there and has no row into a truth. The condition is typed for this question alone: what the typing could not say is left as it was
-                    tested_shown :@WalkType Walk\state_to_ref_type\cell(state)
-                    if: tested_shown != 0
-                        kept_form :@char state\form
-                        kept_form_name :@KernelLmx state\form_name
-                        kept_form_statement :@@ state\form_statement
-                        kept_ruled :int state\ruled
-                        tested_callee :@KernelLmx state\callee
-                        tested_wanted :@KernelLmx state\wanted
-                        tested_outcome :int Walk\state_slot_out_to_int\type(state inner tested_shown)
-                        state\top := state\top - 1U
-                        state\form := kept_form
-                        state\form_name := kept_form_name
-                        state\form_statement := kept_form_statement
-                        state\ruled := kept_ruled
-                        state\callee := tested_callee
-                        state\wanted := tested_wanted
-                        if: tested_outcome = 0 && Types\arena_type_to_int\decimal_cell(state\arena tested_shown\type) != 0
-                            return: Walk\state_form_to_int\note(state "no row for this sign and these TYPEs: decimal")
+                    # C takes a scalar condition; a `decimal` is a struct there and has no row into a truth. The condition is typed for this question alone: what the typing could not say is left as it was Only where the word `decimal` was met: else no operand can have that TYPE, and no condition is typed twice
+                    condition_roots :@KernelRootFields (cast: (@KernelRootFields) state\arena\root\storage)
+                    if: condition_roots\decimal_written != 0
+                        tested_shown :@WalkType Walk\state_to_ref_type\cell(state)
+                        if: tested_shown != 0
+                            kept_form :@char state\form
+                            kept_form_name :@KernelLmx state\form_name
+                            kept_form_statement :@@ state\form_statement
+                            kept_ruled :int state\ruled
+                            tested_callee :@KernelLmx state\callee
+                            tested_wanted :@KernelLmx state\wanted
+                            tested_outcome :int Walk\state_slot_out_to_int\type(state inner tested_shown)
+                            state\top := state\top - 1U
+                            state\form := kept_form
+                            state\form_name := kept_form_name
+                            state\form_statement := kept_form_statement
+                            state\ruled := kept_ruled
+                            state\callee := tested_callee
+                            state\wanted := tested_wanted
+                            if: tested_outcome = 0 && Types\arena_type_to_int\decimal_cell(state\arena tested_shown\type) != 0
+                                return: Walk\state_form_to_int\note(state "no row for this sign and these TYPEs: decimal")
                     LowerOut\text_count_to_int\spaces(text indent)
                     LowerOut\text_lmx_to_int\add(text name)
                     LowerOut\text_word_to_int\add(text ": ")

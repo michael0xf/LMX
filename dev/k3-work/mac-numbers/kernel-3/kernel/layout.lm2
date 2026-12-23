@@ -89,6 +89,9 @@ immutable:
             root_marks :@@
             # the numeric class of the system TYPE `decimal`: a number that no sign of C computes and that a conversion reaches only by a row of the table
             decimal_class :@KernelLmx
+            # 0 until the name `decimal` is met, then decimal_class: a value of that TYPE cannot exist where the word was never written, so a walk asks about one only then
+            # (a pointer, as every cell of the roots is read)
+            decimal_written :@KernelLmx
         KernelLinkFields:
             value :@KernelLmx
             next :@@

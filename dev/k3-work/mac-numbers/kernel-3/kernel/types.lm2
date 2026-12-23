@@ -436,7 +436,11 @@ immutable:
                 # the conversion table is read once the spellings and classes above exist
                 if: ConversionTable\build\authored(arena) != 0
                     return: 1
-                return: Literal\arena_to_int\descriptors(arena)
+                if: Literal\arena_to_int\descriptors(arena) != 0
+                    return: 1
+                # the roots named the system TYPEs above; no source was read yet
+                roots\decimal_written := 0
+                return: 0
             # The spellings of the closed set of system TYPEs, in canonical offset order.
             spelling_at:
                 index :size_t

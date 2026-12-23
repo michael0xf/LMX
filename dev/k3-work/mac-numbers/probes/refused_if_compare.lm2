@@ -1,0 +1,11 @@
+include: "<stddef.h>"
+
+# numbers: a comparison of two decimals as a condition; no row for this sign and these TYPEs, so it is refused.
+NumbersRefusedIfCompare:
+    return: int
+    run:
+        a :decimal
+        b :decimal
+        if: a = b
+            return: 1
+        return: 0

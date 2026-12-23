@@ -1,0 +1,19 @@
+include: "<stddef.h>"
+include: "<decContext.h>"
+include: "<decQuad.h>"
+
+# numbers: the decimal result of a method written later, as a condition; no row for this sign and these TYPEs, so it is refused.
+NumbersRefusedIfCall:
+    return: int
+    run:
+        if: later\make()
+            return: 1
+        return: 0
+    later:
+        return: decimal
+        make:
+            set :c.decContext sys.c\zero(c.decContext)
+            c.decContextDefault(@set c.DEC_INIT_DECQUAD)
+            d :decimal
+            c.decQuadFromString((cast: (@c.decQuad) @d) "0.10" @set)
+            return: d

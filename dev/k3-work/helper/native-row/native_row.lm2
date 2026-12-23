@@ -61,17 +61,22 @@ NativeRowCheck:
         apply_thunk :@Thunk_Entry @(Thunks\apply)
         fail_thunk :@Thunk_Entry @(Thunks\fail)
         # the rows, by number: 0 applies doubler, 1 fails, 2 applies tripler, 3 is an empty slot, 4 is out of range for the three thunks
-        rows :[5]KernelNativeRow
-        rows[0]\entry := (cast: (@) doubler)
-        rows[0]\shape := 0U
-        rows[1]\entry := (cast: (@) tripler)
-        rows[1]\shape := 1U
-        rows[2]\entry := (cast: (@) tripler)
-        rows[2]\shape := 0U
-        rows[3]\entry := (cast: (@) doubler)
-        rows[3]\shape := 2U
-        rows[4]\entry := (cast: (@) doubler)
-        rows[4]\shape := 7U
+        rows :@KernelNativeRow (cast: (@KernelNativeRow) Memory\count_size\allocate(5U sizeof(KernelNativeRow)))
+        row_0 :@KernelNativeRow rows + 0U
+        row_0\entry := (cast: (@) doubler)
+        row_0\shape := 0U
+        row_1 :@KernelNativeRow rows + 1U
+        row_1\entry := (cast: (@) tripler)
+        row_1\shape := 1U
+        row_2 :@KernelNativeRow rows + 2U
+        row_2\entry := (cast: (@) tripler)
+        row_2\shape := 0U
+        row_3 :@KernelNativeRow rows + 3U
+        row_3\entry := (cast: (@) doubler)
+        row_3\shape := 2U
+        row_4 :@KernelNativeRow rows + 4U
+        row_4\entry := (cast: (@) doubler)
+        row_4\shape := 7U
         # the thunk of each shape: shape 0 applies, shape 1 fails, shape 2 is an empty slot
         thunks :[3]@
         thunks[0] := (cast: (@) apply_thunk)
@@ -99,10 +104,10 @@ NativeRowCheck:
         f3 :@ @failures[3]
         f4 :@ @failures[4]
         # the finds: the numbers 0, 1, 2 and 4 give their rows; 5 (the count) and 9 (beyond) give 0
-        rows_first :@KernelNativeRow @rows[0]
-        row_at_1 :@KernelNativeRow @rows[1]
-        row_at_2 :@KernelNativeRow @rows[2]
-        row_at_4 :@KernelNativeRow @rows[4]
+        rows_first :@KernelNativeRow rows + 0U
+        row_at_1 :@KernelNativeRow rows + 1U
+        row_at_2 :@KernelNativeRow rows + 2U
+        row_at_4 :@KernelNativeRow rows + 4U
         found_0 :@KernelNativeRow Calls\rows_count_number\find(rows_first 5U 0U)
         found_1 :@KernelNativeRow Calls\rows_count_number\find(rows_first 5U 1U)
         found_2 :@KernelNativeRow Calls\rows_count_number\find(rows_first 5U 2U)

@@ -1,0 +1,107 @@
+include: "<stddef.h>"
+
+# RefusedRowsC: 15 rows of the table that expect a refusal (refused:N) and that sys.translate answers the same way as the tool, its number and its
+# words. Each row is one test file as its whole source text with its entry called at the end, asked of sys.translate by first\ask: at least
+# one error, the number of the FIRST error is the table's N, and its words are the tool's own words (L1Text\words\equals). The first row that
+# differs is named on the first line printed; the result is the number of rows that differ (0 = all agree). Nothing is adjusted to a result.
+RefusedRowsC:
+    import: @layout
+    first:
+        source :@char
+        number :int
+        words :@char
+        return: int
+        ask:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            text :@KernelLmx (cast: (@KernelLmx) Literal\arena_bytes_count\text(arena source Memory\text\measure(source)))
+            graph :@KernelLmx sys.fromLmx(arena text)
+            if: graph = 0
+                return: 0
+            made :@KernelLmx sys.translate(graph)
+            if: made = 0 || graph\parent != 0
+                return: 0
+            answer :@SysTranslateFields (cast: (@SysTranslateFields) made\storage)
+            if: answer\l1 != 0
+                return: 0
+            count :size_t length(answer\errors)
+            if: count = 0U
+                return: 0
+            slots :@@ (cast: (@@) answer\errors\storage)
+            first_error :@SysDiagnosticFields (cast: (@SysDiagnosticFields) (cast: (@KernelLmx) slots[0])\storage)
+            if: first_error\fault != number
+                return: 0
+            if: first_error\rule = 0
+                return: 0
+            rule_count :size_t length(first_error\rule)
+            words_count :size_t Memory\text\measure(words)
+            if: rule_count != words_count
+                return: 0
+            if: Memory\left_right_count\compare((cast: (@char) first_error\rule\storage) words rule_count) != 0
+                return: 0
+            return: 1
+    ---
+    return: int
+    run:
+        bad :int 0
+        if: RefusedRowsC\first\ask("# the author's table (LMX_semantics :945-951), row: `D\\Inner()`: fail field selection, D has no direct physical Inner field\nModifiedRowPath:\n    import: @layout\n    D:\n        return: int\n        const:\n            Inner(return: 7)\n        Call(return: D\\Inner())\n    ---\n    return: int\n    run:\n        v :int D\\Call()\n        return: v - 7\nModifiedRowPath\\run()\n", 11, "a step of a path takes a physical field: the field stands under a modifier, which the path has to name Inner") != 1
+            if: bad = 0
+                Platform\text_code\line("the first row that differs: modified_row_path", 0)
+            bad := bad + 1
+        if: RefusedRowsC\first\ask("# the author's table (LMX_semantics :945-951), row: `D\\const\\Inner()`: find the same Inner by path, no result for the same reason\nModifiedRowNamed:\n    import: @layout\n    D:\n        return: int\n        const:\n            Inner(return: 7)\n        Call(return: D\\const\\Inner())\n    ---\n    return: int\n    run:\n        v :int D\\Call()\n        return: v - 7\nModifiedRowNamed\\run()\n", 11, "return: value in a method whose group describes no result return") != 1
+            if: bad = 0
+                Platform\text_code\line("the first row that differs: modified_row_named", 0)
+            bad := bad + 1
+        if: RefusedRowsC\first\ask("# nothing stores into a place under `immutable` (LMX_semantics :1548)\nimmutable:\n    Lib:\n        import: @layout\n        codes:\n            body :int 3\n            wide :ulonglong 40ULL\n---\nRefusedImmutableStore:\n    import: @layout\n    return: int\n    run:\n        Lib\\codes\\body := 5\n        return: 0\nRefusedImmutableStore\\run()\n", 11, "the place is immutable: nothing writes it (LMX_semantics :1548) body") != 1
+            if: bad = 0
+                Platform\text_code\line("the first row that differs: refused_immutable_store", 0)
+            bad := bad + 1
+        if: RefusedRowsC\first\ask("# nor increments it\nimmutable:\n    Lib:\n        import: @layout\n        codes:\n            body :int 3\n            wide :ulonglong 40ULL\n---\nRefusedImmutableStep:\n    import: @layout\n    return: int\n    run:\n        Lib\\codes\\body++\n        return: 0\nRefusedImmutableStep\\run()\n", 11, "the place is immutable: nothing writes it (LMX_semantics :1548) body") != 1
+            if: bad = 0
+                Platform\text_code\line("the first row that differs: refused_immutable_step", 0)
+            bad := bad + 1
+        if: RefusedRowsC\first\ask("# nor takes an address that would write it\nimmutable:\n    Lib:\n        import: @layout\n        codes:\n            body :int 3\n            wide :ulonglong 40ULL\n---\nRefusedImmutableAddress:\n    import: @layout\n    return: int\n    run:\n        p :@int @(Lib\\codes\\body)\n        return: 0\nRefusedImmutableAddress\\run()\n", 11, "the place is immutable: no address of it is taken (LMX_semantics :1548) body") != 1
+            if: bad = 0
+                Platform\text_code\line("the first row that differs: refused_immutable_address", 0)
+            bad := bad + 1
+        if: RefusedRowsC\first\ask("include: \"<stdio.h>\"\n\n# `return: x` in a method whose group declares no result. «`return: int` in DATA describes the requirement for an int result. Each activation obtains its own result when `return: value`\n# executes in CODE» (html LMX_semantics 1265) and a group with no result description gives none («No result can be obtained», :949). The method was emitted as a void function and the value was\n# dropped, the tool saying nothing. EXPECTED: the tool refuses this file, «a form is not written yet: return_no_result …  in LossesReturnNoResult\\silent\\give», exit 11; a program that runs\n# cannot hold the case, so the run is the refusal itself. Add `return: int` to the DATA of `silent` and it translates and prints «return result: PASS».\nLossesReturnNoResult:\n    silent:\n        give:\n            return: 5\n    ---\n    return: int\n    run:\n        silent\\give()\n        Platform\\text\\line(\"return result: PASS\")\n        return: 0\nLossesReturnNoResult\\run()\n", 11, "return: value in a method whose group describes no result return") != 1
+            if: bad = 0
+                Platform\text_code\line("the first row that differs: losses_return_no_result", 0)
+            bad := bad + 1
+        if: RefusedRowsC\first\ask("# a written list of elements for an Array of Structures held by value is not written yet (15)\nRefusedStructureArray:\n    import: @layout\n    Model:\n        n :int 7\n    return: int\n    run:\n        xs :[2]Model [0 0]\n        return: 0\nRefusedStructureArray\\run()\n", 15, "a form is not written yet: square [") != 1
+            if: bad = 0
+                Platform\text_code\line("the first row that differs: refused_structure_array", 0)
+            bad := bad + 1
+        if: RefusedRowsC\first\ask("# a table of method references that is not `immutable`, read by a path and called: a method reference is a value known when the program starts, so its place is owed a record like every other; not written yet\nMethodTableByPath:\n    import: @layout\n    Op :: @(MethodTableByPath\\add_one)\n    bindings:\n        first :@Op @(MethodTableByPath\\add_one)\n    add_one:\n        n :int\n        return: int\n        of:\n            return: n + 1\n    ---\n    return: int\n    run:\n        if: MethodTableByPath\\bindings\\first(1) != 2\n            return: 1\n        return: 0\nMethodTableByPath\\run()\n", 15, "a form is not written yet: call_method first") != 1
+            if: bad = 0
+                Platform\text_code\line("the first row that differs: method_table_by_path", 0)
+            bad := bad + 1
+        if: RefusedRowsC\first\ask("include: \"<stddef.h>\"\n\n# the address of a named Structure goes into a place `@KernelLmx` only: another TYPE of the C layouts takes none, at a declaration as at an assignment\nDfltCall:\n    import: @layout\n    Data:\n        rows:\n            (\"+\" 3)\n            (\"*\" 1)\n        ---\n        own:\n            return: @KernelLmx\n            table:\n                return: @(rows)\n        ---\n        kept:\n            return: @KernelLmx\n            give:\n                held :@KernelArena @(rows)\n                return: 0\n    taken:\n        given :@KernelLmx Data\\own\\table()\n        return: int\n        count:\n            return: (cast: (int) length(given))\n    return: int\n    run:\n        if: taken\\count() != 2\n            return: 1\n        if: taken\\count(Data\\own\\table()) != 2\n            return: 2\n        # the same value kept in a place and returned from it\n        if: taken\\count(Data\\kept\\give()) != 2\n            return: 3\n        return: 0\nDfltCall\\run()\n", 11, "the conversion table has no route from the TYPE of the initial value to the declared TYPE held") != 1
+            if: bad = 0
+                Platform\text_code\line("the first row that differs: address_other_layout_refused", 0)
+            bad := bad + 1
+        if: RefusedRowsC\first\ask("# a copy into an element of an Array of Structures held by value is not written yet (15)\nRefusedStructureElement:\n    import: @layout\n    Model:\n        n :int 7\n    return: int\n    run:\n        xs :[2]Model\n        xs[1] := @Model\n        return: 0\nRefusedStructureElement\\run()\n", 15, "a form is not written yet: a copy into an element of an Array of Structures held by value takes a declared Structure or another element 0") != 1
+            if: bad = 0
+                Platform\text_code\line("the first row that differs: refused_structure_element", 0)
+            bad := bad + 1
+        if: RefusedRowsC\first\ask("# the value of a path is the field's value, here an int, which has no route into `@int`\nRefusedPrefixAddressPointer:\n    import: @layout\n    Cell:\n        holder:\n            fa :int 6\n        ---\n    ---\n    return: int\n    run:\n        pa :@int @Cell\\holder\\fa\n        return: 0\nRefusedPrefixAddressPointer\\run()\n", 11, "the conversion table has no route from the TYPE of the initial value to the declared TYPE pa") != 1
+            if: bad = 0
+                Platform\text_code\line("the first row that differs: refused_prefix_address_pointer", 0)
+            bad := bad + 1
+        if: RefusedRowsC\first\ask("# two Structures of one name at one level: a path that names it without an occurrence is refused (LMX_semantics :2118), neither the first nor the last is chosen\nRefusedRepeatedGroup:\n    import: @layout\n    Pair:\n        x :int 1\n    ---\n    Pair:\n        x :int 2\n    ---\n    return: int\n    run:\n        return: Pair\\x\nRefusedRepeatedGroup\\run()\n", 11, "the name is declared more than once at this level; write (i)name Pair") != 1
+            if: bad = 0
+                Platform\text_code\line("the first row that differs: refused_repeated_group", 0)
+            bad := bad + 1
+        if: RefusedRowsC\first\ask("# two modules of one name, each under its own `immutable:`, are still a repeated name: the modifier's word is not counted, the names under it are\nimmutable:\n    Mirror:\n        x :int 1\n---\nimmutable:\n    Mirror:\n        x :int 2\n---\nRefusedRepeatedModule:\n    import: @layout\n    return: int\n    run:\n        return: Mirror\\x\nRefusedRepeatedModule\\run()\n", 11, "the name is declared more than once at this level; write (i)name Mirror") != 1
+            if: bad = 0
+                Platform\text_code\line("the first row that differs: refused_repeated_module", 0)
+            bad := bad + 1
+        if: RefusedRowsC\first\ask("# a TYPE word that names nothing is refused by the name, not left to the C compiler\nRefusedUnknownTypeInput:\n    import: @layout\n    taken:\n        given :Widget\n        return: int\n        of:\n            return: 0\n    return: int\n    run:\n        return: taken\\of(1)\nRefusedUnknownTypeInput\\run()\n", 11, "an input of the group has no TYPE text for the header of its functions") != 1
+            if: bad = 0
+                Platform\text_code\line("the first row that differs: refused_unknown_type_input", 0)
+            bad := bad + 1
+        if: RefusedRowsC\first\ask("# a TYPE word that names nothing is refused by the name where a pointer local is written, not left to the C compiler\nRefusedUnknownTypePointer:\n    import: @layout\n    return: int\n    run:\n        p :@Widget 0\n        return: 0\nRefusedUnknownTypePointer\\run()\n", 11, "the TYPE of the place names nothing Widget") != 1
+            if: bad = 0
+                Platform\text_code\line("the first row that differs: refused_unknown_type_pointer", 0)
+            bad := bad + 1
+        return: bad
+end: RefusedRowsC

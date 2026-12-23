@@ -36,3 +36,7 @@ len_dynamic_three_then_two	len_dynamic_three_then_two.lm2	LenDynamicThreeThenTwo
 len_dynamic_three_then_five	len_dynamic_three_then_five.lm2	LenDynamicThreeThenFive\run	0	simple parts: the same u, then a source of five elements: length 5
 len_open_rows_from_six	len_open_rows_from_six.lm2	LenOpenRowsFromSix\run	0	simple parts: six elements into [][3]int: extent 2 by exact division
 len_open_rows_from_five	len_open_rows_from_five.lm2	LenOpenRowsFromFive\run	refused:11	simple parts: five elements into [][3]int: nonexact division, invalid; code 11 as for the other shape refusals (the page names no code)
+gf_one_value	gf_one_value.lm2	GfOneValue\run	0	a single value fills an Array place of a group, the scalar takes the second value: (a n) := (1 6)
+gf_two_arrays	gf_two_arrays.lm2	GfTwoArrays\run	0	two Array places of a group, each filled by one value: (a b) := (n m + 1)
+gf_exchange_held	gf_exchange_held.lm2	GfExchangeHeld\run	0	values of a group held until the first store: (a n) := (n a[0])
+gf_swap_scalars	gf_swap_scalars.lm2	GfSwapScalars\run	0	two scalar places of a group swap through their held values: (n m) := (m n)

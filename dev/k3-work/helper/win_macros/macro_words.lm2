@@ -1,0 +1,32 @@
+include: "<stddef.h>"
+
+# the words that the win32 headers of TinyCC make macros of (near, far, interface), and small, each in its own role: near as a local,
+# far as an input of a method, small as a member read by a method of its group, interface as a method. A program that writes them as
+# C names must translate and run the same on Windows, Linux and Mac; the check returns 0 when the four roles hold.
+MacroWords:
+    import: @layout
+    Holder:
+        small :int 4
+        return: int
+        held:
+            return: small
+        ---
+    ---
+    Probe:
+        far :int
+        return: int
+        interface:
+            return: far * 2
+        ---
+    ---
+    return: int
+    run:
+        near :int 3
+        if: Holder\held() != 4
+            return: 1
+        if: near != 3
+            return: 2
+        if: Probe\interface(far := near) != 6
+            return: 3
+        return: 0
+end: MacroWords

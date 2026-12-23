@@ -1,0 +1,107 @@
+include: "<stddef.h>"
+
+# RefusedRowsE: 15 rows of the table that expect a refusal (refused:N) and that sys.translate answers the same way as the tool, its number and its
+# words. Each row is one test file as its whole source text with its entry called at the end, asked of sys.translate by first\ask: at least
+# one error, the number of the FIRST error is the table's N, and its words are the tool's own words (L1Text\words\equals). The first row that
+# differs is named on the first line printed; the result is the number of rows that differ (0 = all agree). Nothing is adjusted to a result.
+RefusedRowsE:
+    import: @layout
+    first:
+        source :@char
+        number :int
+        words :@char
+        return: int
+        ask:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            text :@KernelLmx (cast: (@KernelLmx) Literal\arena_bytes_count\text(arena source Memory\text\measure(source)))
+            graph :@KernelLmx sys.fromLmx(arena text)
+            if: graph = 0
+                return: 0
+            made :@KernelLmx sys.translate(graph)
+            if: made = 0 || graph\parent != 0
+                return: 0
+            answer :@SysTranslateFields (cast: (@SysTranslateFields) made\storage)
+            if: answer\l1 != 0
+                return: 0
+            count :size_t length(answer\errors)
+            if: count = 0U
+                return: 0
+            slots :@@ (cast: (@@) answer\errors\storage)
+            first_error :@SysDiagnosticFields (cast: (@SysDiagnosticFields) (cast: (@KernelLmx) slots[0])\storage)
+            if: first_error\fault != number
+                return: 0
+            if: first_error\rule = 0
+                return: 0
+            rule_count :size_t length(first_error\rule)
+            words_count :size_t Memory\text\measure(words)
+            if: rule_count != words_count
+                return: 0
+            if: Memory\left_right_count\compare((cast: (@char) first_error\rule\storage) words rule_count) != 0
+                return: 0
+            return: 1
+    ---
+    return: int
+    run:
+        bad :int 0
+        if: RefusedRowsE\first\ask("# a branch stands under its `case`, and a path names it: `math\\case\\double\\half` (LMX_grammar :1093; LMX_semantics :945-951)\nRefusedStepOverCase:\n    import: @layout\n    math:\n        case:\n            double:\n                x :double\n                return: double\n                half:\n                    return: x / 2.0\n            ---\n        ---\n    ---\n    return: int\n    run:\n        if: math\\double\\half(4.0) != 2.0\n            return: 1\n        return: 0\nRefusedStepOverCase\\run()\n", 11, "a step of a path takes a physical field: the field stands under a modifier, which the path has to name double") != 1
+            if: bad = 0
+                Platform\text_code\line("the first row that differs: refused_step_over_case", 0)
+            bad := bad + 1
+        if: RefusedRowsE\first\ask("include: \"<stddef.h>\"\n\n# an input left out that the method reads and that has no value is refused by its name, never 0; one that the method does not read is left alone (LMX_semantics :3522, :3644)\nLib:\n    import: @layout\n    rows:\n        base :int\n        given :int\n        return: int\n        total:\n            return: base\n    ---\nRefusedLeftOutNoValue:\n    import: @layout\n    return: int\n    run:\n        return: Lib\\rows\\total()\nRefusedLeftOutNoValue\\run()\n", 11, "the call leaves out an input that the method reads and that has no value base") != 1
+            if: bad = 0
+                Platform\text_code\line("the first row that differs: refused_left_out_no_value", 0)
+            bad := bad + 1
+        if: RefusedRowsE\first\ask("include: \"<stddef.h>\"\n\n# a pointer input left out that the method reads and that has no value is refused by its name, never 0\nLib:\n    import: @layout\n    rows:\n        p :@int\n        given :int\n        return: int\n        read:\n            return: p@\n    ---\nRefusedLeftOutPointer:\n    import: @layout\n    return: int\n    run:\n        return: Lib\\rows\\read()\nRefusedLeftOutPointer\\run()\n", 11, "the call leaves out an input that the method reads and that has no value p") != 1
+            if: bad = 0
+                Platform\text_code\line("the first row that differs: refused_left_out_pointer", 0)
+            bad := bad + 1
+        if: RefusedRowsE\first\ask("include: \"<stddef.h>\"\n\n# the control of group_assign: two places and three values are no group assignment; the count is checked before the first store (html #group-assign)\nGroupAssignCount:\n    import: @layout\n    return: int\n    run:\n        int:\n            a := 1\n            b := 2\n            c := 3\n        (a b) := (a b c)\n        return: 0\nGroupAssignCount\\run()\n", 11, "the two sides of a group assignment have different numbers of places (html #group-assign: count is checked before the first store) 3") != 1
+            if: bad = 0
+                Platform\text_code\line("the first row that differs: group_assign_count", 0)
+            bad := bad + 1
+        if: RefusedRowsE\first\ask("include: \"<stddef.h>\"\n\n# the control of group_structure: a Structure of two fields takes no Structure of three\nGroupStructureCount:\n    import: @layout\n    A:\n        x :int 1\n        y :int 2\n    B:\n        x :int 7\n        y :int 8\n        z :int 9\n    return: int\n    run:\n        A := B\n        return: 0\nGroupStructureCount\\run()\n", 11, "the two sides of a group assignment have different numbers of places (html #group-assign: count is checked before the first store) 0") != 1
+            if: bad = 0
+                Platform\text_code\line("the first row that differs: group_structure_count", 0)
+            bad := bad + 1
+        if: RefusedRowsE\first\ask("# a method lists Missing in throws: but throws NotChosen, which its list does not name; run catches Missing, so the call is not the fault and the translator refuses this file with 11 (S:1673, errors: a throw: of a name that is not in the method's throws)\nRefusedThrowUndeclared:\n    Failing:\n        return: int\n        fail:\n            throws: Missing\n            throw: NotChosen()\n    ---\n    return: int\n    run:\n        int: value := 0\n        catch:\n            Missing:\n                value := 1\n        Failing\\fail()\n        return: 42\nRefusedThrowUndeclared\\run()\n", 11, "throw: of a failure that the throws of the method does not declare NotChosen") != 1
+            if: bad = 0
+                Platform\text_code\line("the first row that differs: refused_throw_undeclared", 0)
+            bad := bad + 1
+        if: RefusedRowsE\first\ask("# a method declares NotChosen in throws: and throws it; run calls it and neither catches nor declares NotChosen, so the translator refuses this file with 11 (S:1673, errors)\nRefusedThrowsUnhandled:\n    Failing:\n        return: int\n        fail:\n            throws: NotChosen\n            throw: NotChosen()\n    ---\n    return: int\n    run:\n        Failing\\fail()\n        return: 42\nRefusedThrowsUnhandled\\run()\n", 11, "a failure of the method called is neither caught nor declared in the throws of the caller NotChosen") != 1
+            if: bad = 0
+                Platform\text_code\line("the first row that differs: refused_throws_unhandled", 0)
+            bad := bad + 1
+        if: RefusedRowsE\first\ask("# two catch containers, each with a handler of Missing, stand at one block level of run with no fence between them, so Missing has two handlers at that level; the translator refuses this file with 11 (S:1703, errors: two handlers of one name at one block level)\nRefusedCatchTwice:\n    Failing:\n        return: int\n        fail:\n            throws: Missing\n            throw: Missing()\n    ---\n    return: int\n    run:\n        int: value := 0\n        catch:\n            Missing:\n                value := 1\n        Failing\\fail()\n        catch:\n            Missing:\n                value := 2\n        return: value\nRefusedCatchTwice\\run()\n", 11, "a second handler of one failure at the level of one block Missing") != 1
+            if: bad = 0
+                Platform\text_code\line("the first row that differs: refused_catch_twice", 0)
+            bad := bad + 1
+        if: RefusedRowsE\first\ask("include: \"<stddef.h>\"\n\n# a local declared with no value and read before anything gives it one is refused by its name (LMX_semantics :3522, :3644)\nRefusedUnsetLocal:\n    import: @layout\n    return: int\n    run:\n        a :int\n        b :int a\n        return: b\nRefusedUnsetLocal\\run()\n", 11, "the local is read before anything gives it a value a") != 1
+            if: bad = 0
+                Platform\text_code\line("the first row that differs: refused_unset_local", 0)
+            bad := bad + 1
+        if: RefusedRowsE\first\ask("include: \"<stddef.h>\"\n\n# the author's row (LMX_semantics :3637): a name of a type block with no value, read by the next one\nRefusedUnsetGroup:\n    import: @layout\n    return: int\n    run:\n        x :int 5\n        if: x = 5\n            int: missing seen := missing\n        return: x\nRefusedUnsetGroup\\run()\n", 11, "the local is read before anything gives it a value missing") != 1
+            if: bad = 0
+                Platform\text_code\line("the first row that differs: refused_unset_group", 0)
+            bad := bad + 1
+        if: RefusedRowsE\first\ask("include: \"<stddef.h>\"\n\n# a read of a local with no value inside a branch is a read: refused\nRefusedUnsetBranch:\n    import: @layout\n    return: int\n    run:\n        a :int\n        if: 1 = 1\n            return: a\n        return: 0\nRefusedUnsetBranch\\run()\n", 11, "the local is read before anything gives it a value a") != 1
+            if: bad = 0
+                Platform\text_code\line("the first row that differs: refused_unset_branch", 0)
+            bad := bad + 1
+        if: RefusedRowsE\first\ask("include: \"<stddef.h>\"\n\n# block 109: the same S, read at occurrence 2, which S does not have. expect: refused (no such occurrence)\nGroupOccurrenceMissing:\n    import: @layout\n    return: int\n    run:\n        S :@ (\n            field :int 10\n            7\n            field :int 20\n            7\n        )\n        selected :int S\\(2)field\n        return: 0\nGroupOccurrenceMissing\\run()\n", 11, "the occurrence selects no field of that name field") != 1
+            if: bad = 0
+                Platform\text_code\line("the first row that differs: group_occurrence_missing", 0)
+            bad := bad + 1
+        if: RefusedRowsE\first\ask("include: \"<stddef.h>\"\n\n# block 109: S has two fields `field` of different TYPEs (int, char) and the occurrence is a variable, so the TYPE is not known.\n# expect: not written yet (the exit of the forms that are not written yet)\nGroupOccurrenceTypes:\n    import: @layout\n    return: int\n    run:\n        S :@ (\n            field :int 10\n            field :char 'a'\n        )\n        i :size_t 1\n        selected :int S\\(i)field\n        return: 0\nGroupOccurrenceTypes\\run()\n", 15, "a form is not written yet: a number of the run over occurrences of different TYPEs field") != 1
+            if: bad = 0
+                Platform\text_code\line("the first row that differs: group_occurrence_types", 0)
+            bad := bad + 1
+        if: RefusedRowsE\first\ask("# tests/refused_throws_value_many.lm2: a throw with two values into a catch that has one place (texts' page 4, section A, row 8). S 10.3.2 maps the payload to the container's DATA as an ordinary call maps its arguments; more values than places is refused into errors: refused:11.\ninclude: \"<stddef.h>\"\n\nManyValues:\n    return: int\n    fail:\n        throws: Bad\n        throw: Bad((1), (2))\n\nRefusedThrowsValueMany:\n    import: @layout\n    return: int\n    run:\n        got :int 0\n        ---\n            catch:\n                value :int\n                Bad:\n                    got := value\n            ---\n            ManyValues\\fail()\n        return: 0\nRefusedThrowsValueMany\\run()\n", 11, "a failure carries more values than its catch has places Bad") != 1
+            if: bad = 0
+                Platform\text_code\line("the first row that differs: refused_throws_value_many", 0)
+            bad := bad + 1
+        if: RefusedRowsE\first\ask("# a handler that reads a place of its catch the failure gives no value to is refused (html LMX_semantics, 10.3.3: «`required` and actual use determine the obligation»)\nMissingSource:\n    return: int\n    fail:\n        throws: Empty\n        throw: Empty()\n\nRefusedThrowsMissing:\n    import: @layout\n    return: int\n    run:\n        seen :int 0\n        seen := MissingSource\\fail()\n        catch:\n            shown :int\n            Empty:\n                seen := shown\n        return: seen\nRefusedThrowsMissing\\run()\n", 11, "a handler reads a place of its catch that the failure gives no value to shown") != 1
+            if: bad = 0
+                Platform\text_code\line("the first row that differs: refused_throws_missing", 0)
+            bad := bad + 1
+        return: bad
+end: RefusedRowsE

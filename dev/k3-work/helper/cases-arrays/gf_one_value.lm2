@@ -1,0 +1,11 @@
+# a single value fills an Array place of a group, the scalar place takes the second value: (a n) := (1 6)
+GfOneValue:
+    import: @layout
+    return: int
+    run:
+        a :[2]int [0 0]
+        n :int 0
+        (a n) := (1 6)
+        if: a[0] != 1 || a[1] != 1 || n != 6
+            return: 1
+        return: 0

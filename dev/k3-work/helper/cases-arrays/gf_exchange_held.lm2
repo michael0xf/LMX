@@ -1,0 +1,11 @@
+# the values of a group are held until the first store: (a n) := (n a[0]) fills a with the old n and takes the old a[0] into n
+GfExchangeHeld:
+    import: @layout
+    return: int
+    run:
+        a :[2]int [1 2]
+        n :int 7
+        (a n) := (n a[0])
+        if: a[0] != 7 || a[1] != 7 || n != 1
+            return: 1
+        return: 0

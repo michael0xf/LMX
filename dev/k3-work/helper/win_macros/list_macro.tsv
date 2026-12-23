@@ -1,0 +1,2 @@
+case	file	entry	expected
+macro_words	macro_words.lm2	MacroWords\run	0

@@ -1,0 +1,107 @@
+include: "<stddef.h>"
+
+# RefusedRowsA: 15 rows of the table that expect a refusal (refused:N) and that sys.translate answers the same way as the tool, its number and its
+# words. Each row is one test file as its whole source text with its entry called at the end, asked of sys.translate by first\ask: at least
+# one error, the number of the FIRST error is the table's N, and its words are the tool's own words (L1Text\words\equals). The first row that
+# differs is named on the first line printed; the result is the number of rows that differ (0 = all agree). Nothing is adjusted to a result.
+RefusedRowsA:
+    import: @layout
+    first:
+        source :@char
+        number :int
+        words :@char
+        return: int
+        ask:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            text :@KernelLmx (cast: (@KernelLmx) Literal\arena_bytes_count\text(arena source Memory\text\measure(source)))
+            graph :@KernelLmx sys.fromLmx(arena text)
+            if: graph = 0
+                return: 0
+            made :@KernelLmx sys.translate(graph)
+            if: made = 0 || graph\parent != 0
+                return: 0
+            answer :@SysTranslateFields (cast: (@SysTranslateFields) made\storage)
+            if: answer\l1 != 0
+                return: 0
+            count :size_t length(answer\errors)
+            if: count = 0U
+                return: 0
+            slots :@@ (cast: (@@) answer\errors\storage)
+            first_error :@SysDiagnosticFields (cast: (@SysDiagnosticFields) (cast: (@KernelLmx) slots[0])\storage)
+            if: first_error\fault != number
+                return: 0
+            if: first_error\rule = 0
+                return: 0
+            rule_count :size_t length(first_error\rule)
+            words_count :size_t Memory\text\measure(words)
+            if: rule_count != words_count
+                return: 0
+            if: Memory\left_right_count\compare((cast: (@char) first_error\rule\storage) words rule_count) != 0
+                return: 0
+            return: 1
+    ---
+    return: int
+    run:
+        bad :int 0
+        if: RefusedRowsA\first\ask("# an input whose name is a system TYPE is not written yet: the unit's text cannot tell it from the TYPE (it is told as such, not as a fault of the text)\n# written, run returns 0: the input short takes the positional actual 0 (html/LMX_semantics.en.md:1129); the grammar has no reserved names and semantics sets a name's meaning (html/LMX_grammar.en.md:188)\nWordInput:\n    import: @layout\n    taken:\n        short :int\n        return: int\n        go:\n            return: short\n    return: int\n    run:\n        return: taken\\go(0)\nWordInput\\run()\n", 15, "an input of the group has no TYPE text for the header of its functions") != 1
+            if: bad = 0
+                Platform\text_code\line("the first row that differs: type_word_input", 0)
+            bad := bad + 1
+        if: RefusedRowsA\first\ask("# a local that points to a data Structure through an alias has no C TYPE in the unit: told as not written, never left to the C compiler\n# written, run returns 0: n = 5 of ShapeLocal\\G\\g is read through the pointer a, which keeps its target's type (html/LMX_semantics.en.md:1823)\nShapeLocal:\n    import: @layout\n    Shape:\n        n :int 3\n    S :: @Shape\n    G:\n        g:\n            n :int 5\n    return: int\n    run:\n        a :@S @(ShapeLocal\\G\\g)\n        return: a\\n - 5\nShapeLocal\\run()\n", 15, "a form is not written yet: a pointer place takes a target of its Model's own layout: this one is not told to be one a") != 1
+            if: bad = 0
+                Platform\text_code\line("the first row that differs: shape_local", 0)
+            bad := bad + 1
+        if: RefusedRowsA\first\ask("# a target of another layout is not admitted by the first step: told as not written\n# written, run returns 0: n = 5 of the target Other is read through the pointer, which keeps its target's type (html/LMX_semantics.en.md:1823); a Structure with the used fields of compatible types fits the same Consumer (html/LMX_semantics.en.md:1476)\nPointerOther:\n    import: @layout\n    Model:\n        n :int 3\n    Other:\n        extra :int 1\n        n :int 5\n    return: int\n    run:\n        a :@Model @Other\n        return: a\\n - 5\nPointerOther\\run()\n", 16, "a form is not written yet: a pointer place takes a target of its Model's own layout: this one is not told to be one a") != 1
+            if: bad = 0
+                Platform\text_code\line("the first row that differs: pointer_other", 0)
+            bad := bad + 1
+        if: RefusedRowsA\first\ask("# an unindexed selection of a repeated name stays refused (LMX_semantics :2118)\nRefusedRepeated:\n    import: @layout\n    S:\n        x :int 10\n        x :int 20\n    return: int\n    run:\n        return: S\\x\nRefusedRepeated\\run()\n", 11, "the name is declared more than once at this level; write (i)name x") != 1
+            if: bad = 0
+                Platform\text_code\line("the first row that differs: refused_repeated_name", 0)
+            bad := bad + 1
+        if: RefusedRowsA\first\ask("# a call by a name that two methods of the group bear asks for `(i)name` (LMX_semantics :849, :2118)\nRefusedRepeatedCall:\n    import: @layout\n    plain:\n        return: int\n        m:\n            return: 1\n        m:\n            return: 2\n    return: int\n    run:\n        return: plain\\m()\nRefusedRepeatedCall\\run()\n", 11, "the name is declared more than once at this level; write (i)name m") != 1
+            if: bad = 0
+                Platform\text_code\line("the first row that differs: refused_repeated_call", 0)
+            bad := bad + 1
+        if: RefusedRowsA\first\ask("# a `return:` that gives a target of another layout into a result described `@Model` is not written yet\nPointerReturnOther:\n    import: @layout\n    Model:\n        n :int 3\n    Other:\n        k :int 5\n    g:\n        return: @Model\n        get:\n            return: @Other\n    return: int\n    run:\n        p :@Model g\\get()\n        return: 0\nPointerReturnOther\\run()\n", 15, "a form is not written yet: a pointer place takes a target of its Model's own layout: this one is not told to be one Other") != 1
+            if: bad = 0
+                Platform\text_code\line("the first row that differs: pointer_return_other", 0)
+            bad := bad + 1
+        if: RefusedRowsA\first\ask("# a field behind a pointer that a call returned is not written yet: the pointer is taken into a place first\nPointerReturnField:\n    import: @layout\n    Model:\n        n :int 3\n    g:\n        return: @Model\n        get:\n            return: @Model\n    return: int\n    run:\n        return: g\\get()\\n - 3\nPointerReturnField\\run()\n", 15, "a form is not written yet: a field behind a returned pointer n") != 1
+            if: bad = 0
+                Platform\text_code\line("the first row that differs: pointer_return_field", 0)
+            bad := bad + 1
+        if: RefusedRowsA\first\ask("# \"A wrong arity is rejected before the target runs.\" (html/LMX_semantics.en.md:2644); expected refused:11 by the sentence\nRefusedArity:\n    import: @layout\n    return: int\n    take:\n        x :int\n        y :int\n        return: int\n        go:\n            return: x\n    run:\n        return: take\\go(1 2 3)\nRefusedArity\\run()\n", 11, "the call gives more actuals than the method has inputs 3") != 1
+            if: bad = 0
+                Platform\text_code\line("the first row that differs: refused_wrong_arity", 0)
+            bad := bad + 1
+        if: RefusedRowsA\first\ask("# a graph place with a reference for its initial value holds no value yet: the graph's builder does not resolve a name, so its read is not written\nPointerFieldInitial:\n    import: @layout\n    Model:\n        n :int 3\n    S:\n        link :@Model @Model\n        noop:\n            return: int\n            take:\n                return: 0\n    return: int\n    run:\n        p :@Model S\\link\n        return: 0\nPointerFieldInitial\\run()\n", 15, "a form is not written yet: the field is a declaration that is not one record link") != 1
+            if: bad = 0
+                Platform\text_code\line("the first row that differs: pointer_field_initial", 0)
+            bad := bad + 1
+        if: RefusedRowsA\first\ask("# a path that reads a field whose initial value is computed reads no value: the graph keeps the declaration (LMX_semantics :928, :1167)\nComputedField:\n    import: @layout\n    g:\n        return: int\n        two:\n            return: 2\n    S:\n        j :int g\\two()\n        noop:\n            return: int\n            take:\n                return: 0\n    return: int\n    run:\n        return: S\\j\nComputedField\\run()\n", 15, "a form is not written yet: the field is a declaration that is not one record j") != 1
+            if: bad = 0
+                Platform\text_code\line("the first row that differs: computed_field", 0)
+            bad := bad + 1
+        if: RefusedRowsA\first\ask("# a view of what is neither a Structure nor an Array is not written\nViewRefused:\n    import: @layout\n    return: int\n    run:\n        x :int 4\n        p :@[]@ @x\n        return: 0\nViewRefused\\run()\n", 15, "a form is not written yet: a view is taken of a Structure or an Array x") != 1
+            if: bad = 0
+                Platform\text_code\line("the first row that differs: view_refused", 0)
+            bad := bad + 1
+        if: RefusedRowsA\first\ask("include: \"<stddef.h>\"\n\n# A method that stands only in a named branch of `os:` and is called from outside it: a target without that branch has\n# no body for it, so the translator says it is not written yet (15).\nOsBranchAbsent:\n    import: @layout\n    return: int\n    os:\n        win:\n            pick:\n                return: int\n                run:\n                    return: 0\n            ---\n    check:\n        return: int\n        main:\n            return: OsBranchAbsent\\pick\\run()\nOsBranchAbsent\\check\\main()\n", 15, "a form is not written yet: path_level pick") != 1
+            if: bad = 0
+                Platform\text_code\line("the first row that differs: os_branch_absent", 0)
+            bad := bad + 1
+        if: RefusedRowsA\first\ask("include: \"<stddef.h>\"\n\n# A method written in both branches of `os:` is one C name with two bodies; branches that declare different signatures are not\n# written yet (15).\nOsBranchSignature:\n    import: @layout\n    return: int\n    os:\n        win:\n            pick:\n                return: long\n                run:\n                    return: 0\n            ---\n        default:\n            pick:\n                return: int\n                run:\n                    return: 0\n            ---\n    check:\n        return: int\n        main:\n            return: OsBranchSignature\\pick\\run()\nOsBranchSignature\\check\\main()\n", 15, "a method under os: whose branches declare different signatures") != 1
+            if: bad = 0
+                Platform\text_code\line("the first row that differs: os_branch_signature", 0)
+            bad := bad + 1
+        if: RefusedRowsA\first\ask("include: \"<stddef.h>\"\n\n# A branch of `os:` that is neither `win:` nor `default:` has no place in the one C text of all platforms: its code would be left\n# out with no word, so the translator says it is not written yet (15).\nOsBranchOther:\n    import: @layout\n    return: int\n    os:\n        win:\n            pick:\n                return: int\n                run:\n                    return: 0\n            ---\n        default:\n            pick:\n                return: int\n                run:\n                    return: 0\n            ---\n        linux:\n            pick:\n                return: int\n                run:\n                    return: 0\n            ---\n    check:\n        return: int\n        main:\n            return: OsBranchOther\\pick\\run()\nOsBranchOther\\check\\main()\n", 15, "an os: branch that has no row in the table of targets") != 1
+            if: bad = 0
+                Platform\text_code\line("the first row that differs: os_branch_other", 0)
+            bad := bad + 1
+        if: RefusedRowsA\first\ask("# \"A statically known incompatibility in a call's data is diagnosed when that call is compiled.\" (html/LMX_semantics.en.md:1712); expected refused:11 by the sentence\nRefusedStatic:\n    import: @layout\n    return: int\n    take:\n        x :int\n        return: int\n        go:\n            return: x\n    run:\n        return: take\\go(\"text\")\nRefusedStatic\\run()\n", 11, "the conversion table has no route from the TYPE of the actual to the TYPE of the input x") != 1
+            if: bad = 0
+                Platform\text_code\line("the first row that differs: refused_static_incompatible", 0)
+            bad := bad + 1
+        return: bad
+end: RefusedRowsA

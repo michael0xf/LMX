@@ -399,7 +399,31 @@ refused_array_result_assigned	refused_array_result_assigned.lm2	RefusedArrayResu
 group_arrays	group_arrays.lm2	GroupArrays\run	0	Arrays in the assignment of a group: every source is held first, then each place takes its elements
 group_arrays_mixed	group_arrays_mixed.lm2	GroupArraysMixed\run	0	Arrays and numbers in one assignment of a group
 group_arrays_count	group_arrays_count.lm2	GroupArraysCount\run	refused:11	an assignment of a group with another number of places
-array_input_shorter	array_input_shorter.lm2	ArrayInputShorter\run	0	an Array of a fixed length takes a shorter one
 refused_array_assign_longer	refused_array_assign_longer.lm2	RefusedArrayAssignLonger\run	refused:11	a shorter Array does not take a longer one
 throws_chain	throws_chain.lm2	ThrowsChain\run	0	a failure and its value through 80 methods that only declare it
 refused_throws_ring	refused_throws_ring.lm2	RefusedThrowsRing\run	refused:15	two lists of failures that copy each other
+test_in_code	test_in_code.lm2	CheckInCode\run	3	a check among the statements is run by the build and passes
+refused_test_in_code	refused_test_in_code.lm2	CheckInCodeZero\run	refused:16	a check among the statements that returns 0 stops the build
+refused_test_throws	refused_test_throws.lm2	CheckThrows\run	refused:16	a check that throws stops the build
+test_unknown_candidate	test_unknown_candidate.lm2	CheckUnknown\run	3	a check of a value the build does not have is not run, and said
+refused_test_returns_two	refused_test_returns_two.lm2	CheckTwo\run	refused:16	a check that returns 2 stops the build
+refused_test_returns_minus	refused_test_returns_minus.lm2	CheckMinus\run	refused:16	a check that returns -1 stops the build
+refused_test_requirement_two	refused_test_requirement_two.lm2	RequirementTwo\run	refused:16	a check of a requirement that returns 2 stops the build
+refused_test_requirement_minus	refused_test_requirement_minus.lm2	RequirementMinus\run	refused:16	a check of a requirement that returns -1 stops the build
+refused_test_second	refused_test_second.lm2	CheckSecond\run	refused:16	the second of two checks fails and stops the build
+array_shorter	array_shorter.lm2	ArrayShorter\run	refused:11	a receiver of a written shape refuses a shorter source
+array_longer	array_longer.lm2	ArrayLonger\run	refused:11	a receiver of a written shape refuses a longer source
+group_arrays_longer	group_arrays_longer.lm2	GroupArraysLonger\run	refused:11	the same in a group
+array_resized	array_resized.lm2	ArrayResized\run	0	a receiver with no written extent takes the length of the source, longer or shorter
+array_flat_six	array_flat_six.lm2	ArrayFlatSix\run	0	a written [2][3] takes a flat Array of six
+array_flat_five	array_flat_five.lm2	ArrayFlatFive\run	refused:11	a written [2][3] refuses a flat five
+array_other_axes	array_other_axes.lm2	ArrayOtherAxes\run	refused:11	written axes that differ refuse
+array_run_length_same	array_run_length_same.lm2	ArrayRunLengthSame\run	0	a source of an open TYPE with the receiver's count
+array_run_length_short	array_run_length_short.lm2	ArrayRunLengthShort\run	134	a source known short only at run time: the run ends, named
+array_grown	array_grown.lm2	ArrayGrown\run	0	grown Structure elements are instances of their own
+group_elements	group_elements.lm2	GroupElements\run	0	two Structure elements exchange by a group
+array_other_type	array_other_type.lm2	ArrayOtherType\run	refused:15	elements of another TYPE are not copied raw
+array_scalar	array_scalar.lm2	ArrayScalar\run	refused:15	a value at the right of an Array fills it, not written yet
+array_shape_parted	array_shape_parted.lm2	ArrayShapeParted\run	0	an open outer axis takes a flat six, and a flat receiver takes two axes
+array_shape_contradicts	array_shape_contradicts.lm2	ArrayShapeContradicts\run	refused:11	groups of two against a written three
+group_run_length	group_run_length.lm2	GroupRunLength\run	134	a pair of a group whose count is short at run ends the run before a store

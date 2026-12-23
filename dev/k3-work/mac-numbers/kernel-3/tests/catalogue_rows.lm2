@@ -1,0 +1,333 @@
+include: "<stddef.h>"
+include: "<stdio.h>"
+
+# The producer of the catalogue (tools/lmx_dev/catalogue.py): the clean graph of each source file, printed as rows. The kernel's own Reader reads the text, the
+# Builder's pass makes the graph clean, kernel/graph_walk.lm2 gives the cells, and the Printer writes a name, a TYPE and a value as the language writes them; nothing
+# here reads LMX a second time. Each launch value is one file; a file is read in an arena of its own, so a refusal of one does not touch the next.
+#   F <file> <code>                                          0 read, 2 refused by the parser, 3 a form the Reader does not write, 1 not read
+#   D <file> <line> <column> <message>                        what the Reader refused, with its place in the TEXT (the graph keeps no line)
+#   N <file> <id> <parent> <index> <kind> <number> <ref> <name> <type> <value>
+# Fields are separated by a tab; a backslash, a tab, a line feed and a carriage return in a field are written \\ \t \n \r. id numbers the cells of a file from 1 in the
+# order of the walk, parent is 0 for a cell of the root, index is the place among the cells of the parent. kind is the word of the field (atom, record, frame, ...). number is the
+# number of the cell's address in the walk; ref is 1 where the cell is a Structure whose home is elsewhere: it is named there and not walked here.
+CatalogueRows:
+    import: @layout
+    return: int
+    launched:
+        record :@KernelLmx
+        return: int
+        run:
+            if: record = 0
+                return: 1
+            settings :@ExecutorSettingsFields (cast: (@ExecutorSettingsFields) record\storage)
+            arguments :@KernelLmx settings\mainArgs
+            if: arguments = 0 || length(arguments) < 2U
+                Platform\text\line("usage: the files to read are the launch values")
+                return: 1
+            words :@@ (cast: (@@) arguments\storage)
+            at :size_t 1U
+            while: at < length(arguments)
+                word :@KernelLmx (cast: (@KernelLmx) words[at])
+                path :@char (cast: (@char) Memory\count_size\allocate(length(word) + 1U, 1U))
+                if: path = 0
+                    return: 1
+                Memory\destination_source_count\copy(path word\storage length(word))
+                CatalogueRows\number_path\told(at path)
+                Memory\address\free(path)
+                at := at + 1U
+            return: 0
+        ---
+    number_path:
+        number :size_t
+        path :@char
+        return: int
+        told:
+            count :size_t 0U
+            text :@char CatalogueRows\file_text\read(path @count)
+            arena :@KernelArena 0
+            document :@P0Document 0
+            code :int 1
+            if: text != 0
+                arena := Arena\chunk_size\create(4096U)
+                if: arena != 0 && Types\arena_to_int\start(arena) = 0
+                    document := Reader\arena_source_count\read(arena text count)
+            if: document != 0
+                code := 0
+                if: document\code != 0
+                    code := 2
+                    if: document\code = 99
+                        code := 3
+                else:
+                    if: Builder\arena_root\graph(arena document\root) != 0
+                        code := 1
+            c.printf("F %zu %d\n" number code)
+            if: document != 0
+                if: code = 2 || code = 3
+                    CatalogueRows\arena_number_document\refusal(arena number document)
+                if: code = 0
+                    CatalogueRows\arena_number_structure\rows(arena number document\root)
+                Document\document\close(document)
+            if: text != 0
+                Memory\address\free(text)
+            if: arena != 0
+                Arena\arena\release(arena)
+            c.fflush(c.NULL)
+            return: code
+        ---
+    file_text:
+        @char: path
+        out_count :@size_t
+        return: @char
+        read:
+            stream :@ Platform\path_mode\open(path "rb")
+            if: stream = 0
+                return: 0
+            size_t: capacity := 4096U, bytes := 0U
+            buffer :@char (cast: (@char) Memory\count_size\allocate(capacity 1U))
+            if: buffer = 0
+                Platform\stream\close(stream)
+                return: 0
+            while: 1
+                got :size_t Platform\stream_bytes_count\read(stream, buffer + bytes, capacity - bytes)
+                if: got = 0U
+                    break
+                bytes := bytes + got
+                if: bytes = capacity
+                    grown :@char (cast: (@char) Memory\count_size\allocate(capacity * 2U, 1U))
+                    if: grown = 0
+                        Memory\address\free(buffer)
+                        Platform\stream\close(stream)
+                        return: 0
+                    Memory\destination_source_count\copy(grown buffer bytes)
+                    Memory\address\free(buffer)
+                    buffer := grown
+                    capacity := capacity * 2U
+            Platform\stream\close(stream)
+            out_count@ := bytes
+            return: buffer
+    page_field:
+        line :@PrinterState
+        field :@PrinterState
+        return: int
+        # the field's text goes to the line, after a tab, with its backslashes, tabs and line breaks written as two characters
+        append:
+            Printer\state_bytes_count\write(line "\t" 1U)
+            i :size_t 0U
+            while: i < field\used
+                one :char field\out[i]
+                escaped :@char 0
+                if: one = '\\'
+                    escaped := "\\\\"
+                if: one = '\t'
+                    escaped := "\\t"
+                if: one = '\n'
+                    escaped := "\\n"
+                if: one = '\r'
+                    escaped := "\\r"
+                if: escaped != 0
+                    Printer\state_bytes_count\write(line escaped 2U)
+                else:
+                    Printer\state_bytes_count\write(line field\out + i 1U)
+                i := i + 1U
+            field\used := 0U
+            return: 0
+    page_number:
+        line :@PrinterState
+        value :size_t
+        return: int
+        # a number after a tab
+        append:
+            Printer\state_bytes_count\write(line "\t" 1U)
+            Printer\state_number\base_ten(line (cast: (ulonglong) value))
+            return: 0
+    printer_int:
+        field :@PrinterState
+        value :int
+        return: int
+        # the kind of a field (Printer field) as a word; a number the table does not name is written as it is
+        kind:
+            word :@char 0
+            if: value = Printer\field\atom
+                word := "atom"
+            if: value = Printer\field\literal
+                word := "literal"
+            if: value = Printer\field\skip
+                word := "skip"
+            if: value = Printer\field\comment
+                word := "comment"
+            if: value = Printer\field\record
+                word := "record"
+            if: value = Printer\field\group
+                word := "group"
+            if: value = Printer\field\square
+                word := "square"
+            if: value = Printer\field\mark
+                word := "mark"
+            if: value = Printer\field\string_mark
+                word := "string_mark"
+            if: value = Printer\field\disabled_group
+                word := "disabled_group"
+            if: value = Printer\field\disabled_square
+                word := "disabled_square"
+            if: value = Printer\field\disabled_mark
+                word := "disabled_mark"
+            if: value = Printer\field\depth
+                word := "depth"
+            if: value = Printer\field\frame
+                word := "frame"
+            if: value = Printer\field\declaration
+                word := "declaration"
+            if: value = Printer\field\composite
+                word := "composite"
+            if: word = 0
+                Printer\state_number\base_ten(field (cast: (ulonglong) value))
+                return: 0
+            Printer\state_bytes_count\write(field word Memory\text\measure(word))
+            return: 0
+    arena_page:
+        arena :@KernelArena
+        return: @PrinterState
+        # a page of its own for text; 0 where memory is short
+        open:
+            state :@PrinterState (cast: (@PrinterState) Memory\count_size\allocate(1U sizeof(PrinterState)))
+            if: state = 0
+                return: 0
+            state\arena := arena
+            state\digits := (cast: (@char) Memory\count_size\allocate(96U 1U))
+            if: state\digits = 0
+                Memory\address\free(state)
+                return: 0
+            return: state
+    page:
+        state :@PrinterState
+        return: int
+        close:
+            Memory\address\free(state\digits)
+            if: state\out != 0
+                Memory\address\free(state\out)
+            Memory\address\free(state)
+            return: 0
+    arena_number_document:
+        arena :@KernelArena
+        number :size_t
+        @P0Document: document
+        return: int
+        refusal:
+            line :@PrinterState CatalogueRows\arena_page\open(arena)
+            field :@PrinterState CatalogueRows\arena_page\open(arena)
+            if: line = 0 || field = 0
+                return: 1
+            Printer\state_bytes_count\write(line "D" 1U)
+            CatalogueRows\page_number\append(line number)
+            CatalogueRows\page_number\append(line document\line)
+            CatalogueRows\page_number\append(line document\column)
+            message :@char document\message
+            if: message != 0
+                Printer\state_bytes_count\write(field message Memory\text\measure(message))
+            CatalogueRows\page_field\append(line field)
+            Platform\text_count\line(line\out line\used)
+            CatalogueRows\page\close(line)
+            CatalogueRows\page\close(field)
+            return: 0
+    arena_number_structure:
+        arena :@KernelArena
+        number :size_t
+        root :@KernelLmx
+        return: int
+        # one N row for every cell of the graph; a Structure whose home is elsewhere is a row with ref 1 and is not walked, so that a ring of links ends
+        rows:
+            walk :@GraphWalkState GraphWalk\arena_structure\open(arena root)
+            line :@PrinterState CatalogueRows\arena_page\open(arena)
+            field :@PrinterState CatalogueRows\arena_page\open(arena)
+            writer :@WriterState (cast: (@WriterState) Memory\count_size\allocate(1U sizeof(WriterState)))
+            capacity :size_t 64U
+            ids :@size_t (cast: (@size_t) Memory\count_size\allocate(capacity sizeof(size_t)))
+            counts :@size_t (cast: (@size_t) Memory\count_size\allocate(capacity sizeof(size_t)))
+            failed :int 0
+            # the Writer writes a name as it stands, and a composite one asks its table of signs
+            signs_count :size_t 0U
+            signs :@ExpressionSign Operations\arena_to_ref_sign\table(arena @signs_count)
+            if: walk = 0 || line = 0 || field = 0 || writer = 0 || ids = 0 || counts = 0 || signs = 0
+                return: 1
+            list :@OperationList Operations\arena_signs_count_to_ref_list\open(arena signs signs_count)
+            if: list = 0
+                return: 1
+            writer\page := field
+            writer\signs := list
+            if: GraphWalk\walk_address\met(walk root) = 0
+                return: 1
+            ids[0] := 0U
+            counts[0] := 0U
+            depth :size_t 1U
+            id :size_t 0U
+            while: depth != 0U && failed = 0
+                step :int GraphWalk\walk_to_int\step(walk)
+                if: step = GraphWalk\step\over
+                    break
+                if: step = GraphWalk\step\short
+                    failed := 1
+                    continue
+                if: step = GraphWalk\step\end
+                    depth := depth - 1U
+                    continue
+                id := id + 1U
+                parent :size_t ids[depth - 1U]
+                index :size_t counts[depth - 1U]
+                counts[depth - 1U] := index + 1U
+                reference :size_t 0U
+                if: step = GraphWalk\step\begin
+                    cell :@KernelLmx walk\place
+                    holder :@KernelLmx walk\open[walk\count - 2U]
+                    if: cell\parent != holder
+                        reference := 1U
+                        GraphWalk\walk\skip(walk)
+                Printer\state_bytes_count\write(line "N" 1U)
+                CatalogueRows\page_number\append(line number)
+                CatalogueRows\page_number\append(line id)
+                CatalogueRows\page_number\append(line parent)
+                CatalogueRows\page_number\append(line index)
+                CatalogueRows\printer_int\kind(field walk\kind)
+                CatalogueRows\page_field\append(line field)
+                CatalogueRows\page_number\append(line walk\number)
+                CatalogueRows\page_number\append(line reference)
+                name :@KernelLmx walk\name
+                if: name != 0
+                    Writer\state_name\spelled(writer name)
+                CatalogueRows\page_field\append(line field)
+                if: walk\kind = Printer\field\record && walk\type != walk\structure
+                    Printer\state_value\type(field, (cast: (@byte) Printer\arena_value\head(arena walk\value)))
+                CatalogueRows\page_field\append(line field)
+                if: walk\kind = Printer\field\record && walk\type != walk\structure && Printer\arena_value_to_int\written(arena walk\value) != 0
+                    Printer\state_value\declared(field walk\value)
+                if: walk\kind = Printer\field\literal && walk\type != walk\structure
+                    Printer\state_value\literal(field walk\value)
+                CatalogueRows\page_field\append(line field)
+                Platform\text_count\line(line\out line\used)
+                line\used := 0U
+                if: step = GraphWalk\step\begin && reference = 0U
+                    if: depth = capacity
+                        wider_ids :@size_t (cast: (@size_t) Memory\count_size\allocate(2U * capacity, sizeof(size_t)))
+                        wider_counts :@size_t (cast: (@size_t) Memory\count_size\allocate(2U * capacity, sizeof(size_t)))
+                        if: wider_ids = 0 || wider_counts = 0
+                            failed := 1
+                            continue
+                        Memory\destination_source_count\copy(wider_ids ids depth * sizeof(size_t))
+                        Memory\destination_source_count\copy(wider_counts counts depth * sizeof(size_t))
+                        Memory\address\free(ids)
+                        Memory\address\free(counts)
+                        ids := wider_ids
+                        counts := wider_counts
+                        capacity := 2U * capacity
+                    ---
+                    ids[depth] := id
+                    counts[depth] := 0U
+                    depth := depth + 1U
+            GraphWalk\walk\close(walk)
+            CatalogueRows\page\close(line)
+            CatalogueRows\page\close(field)
+            Memory\address\free(writer)
+            Operations\list_to_int\release(list)
+            Memory\address\free(signs)
+            Memory\address\free(ids)
+            Memory\address\free(counts)
+            return: failed

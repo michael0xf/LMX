@@ -71,6 +71,8 @@ immutable:
                 fields :@ThreadFields Thread\item_to_ref_ThreadFields\fields(thread)
                 if: fields = 0 || Memory\flag\load(fields\success) != 0 || Thread\item_to_int\running(thread) = 0
                     return: 0
+                # «на endturn он засыпает но не на долго» (the author, 17 December: LMX_blog/2026-12-17-waiting-endturn-short-sleep-no-wake.md): look and sleep shortly
+                Platform\ms\milliseconds(1U)
                 return: 1
         ---
         finish:

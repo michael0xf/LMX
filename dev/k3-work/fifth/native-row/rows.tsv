@@ -1,0 +1,2 @@
+case	file	entry	expected	note
+native_row	native_row.lm2	NativeRowCheck\run	0	the native row: five rows sorted by ordinal with gaps, find of present and absent ordinals, call by shape through the thunk that calls its entry, a failure, an empty slot and a shape out of range

@@ -4,17 +4,17 @@
 
 ## 1. Где инструмент берёт граф и пишет его текст в `<имя>.lmx`
 
-- **Корень собирается из исходников текстом.** `tool.lm2:406–504` (`arena_components_folder_path_whole_index_root\read`): сначала файлы всех компонентов рецепта одним текстом (`L1Graph\arena_bytes_count_refusal\read`, `tool.lm2:447–448`), затем файлы программы продолжают тот же корень (`Builder\arena_root_bytes_count_refusal\continued`, `tool.lm2:~463–466` и `tool.lm2:~478–479`). Итог — `root_out@` (`tool.lm2:503`).
+- **Корень собирается из исходников текстом.** `tool.lm2:406–504` (`arena_components_folder_path_whole_index_root\read`): сначала файлы всех компонентов рецепта одним текстом (`L1Graph\arena_bytes_count_refusal\read`, `tool.lm2:450`), затем файлы программы продолжают тот же корень (`Builder\arena_root_bytes_count_refusal\continued`, `tool.lm2:453` и `tool.lm2:490`). Итог — `root_out@` (`tool.lm2:500`).
 - **Компиляция программы** — `tool.lm2:655` (`Tool\arena_root_made\compile(home root unchanged @made_read)`); её граф — `made`, отдельно от `root`.
 - **Текст.** `tool.lm2:668–669`: `said := answer\compared_text`, а если его нет — `said := sys.toLmx(home root)`. То есть печатается **корень исходников** (`root`), не `made`. Имя файла: `tool.lm2:712–730`, `Stub\program_bytes_count\name` (`stub.lm2:55–74`) меняет окончание последней части на `.lmx` (`lmx` → `lmx.lmx`).
-- **Куда положить Structure до записи.** Два пути, оба обычный текст: (а) файл компонента, который читает `arena_components_folder_path_whole_index_root\read` (его текст попадает в корень раньше файла программы); (б) файл программы. Структуру внутрь корня из кода инструмента между `root_out@` (`tool.lm2:503`) и `toLmx` (`tool.lm2:668`) не вставлял; там корень только компилируется (`tool.lm2:655`) и печатается.
+- **Куда положить Structure до записи.** Два пути, оба обычный текст: (а) файл компонента, который читает `arena_components_folder_path_whole_index_root\read` (его текст попадает в корень раньше файла программы); (б) файл программы. Структуру внутрь корня из кода инструмента между `root_out@` (`tool.lm2:500`) и `toLmx` (`tool.lm2:668`) не вставлял; там корень только компилируется (`tool.lm2:655`) и печатается.
 - Записи текста таблиц арены в `writer.lm2` нет (`grep Tables\ writer.lm2` — 0); `writer.lm2` печатает только граф (его шапка: «the text of a graph»).
 
 ## 2. Старт: чтение `<бинарь>.lmx`, граф готов, программа ещё не начата
 
-- `stub.lm2:77–107` `program_to_ref_lmx\read`: путь бинаря → `Stub\program_bytes_count\name` (`stub.lm2:50–75`) → `Platform\path_out_count\read(name)` (`stub.lm2:88–89`) → `L1Graph\arena_bytes_count_refusal\read(arena text count)` (`stub.lm2:98`) — читалка, затем построитель, как у `sys.fromLmx`. Ответ — корень графа; при отказе `stub.lm2:99–103` печатает место отказа.
+- `stub.lm2:77–107` `program_to_ref_lmx\read`: путь бинаря → `Stub\program_bytes_count\name` (`stub.lm2:50–75`) → `Platform\path_out_count\read(name)` (`stub.lm2:90`) → `L1Graph\arena_bytes_count_refusal\read(arena text count)` (`stub.lm2:97`) — читалка, затем построитель, как у `sys.fromLmx`. Ответ — корень графа; при отказе `stub.lm2:99–103` печатает место отказа.
 - `stub.lm2:113–128` `load\graph`: вызывает `program_to_ref_lmx\read(arena path)` (`stub.lm2:127`) и возвращает корень. **Граф готов здесь**, программа ещё не начата.
-- `stub.lm2:150–`, `begin\run`: корень проверяется (`stub.lm2:~160`), создаётся Thread над корнем `Message\arena_graph\thread(arena root)` (`stub.lm2:~166`). Запуск программы — после этого.
+- `stub.lm2:150–`, `begin\run`: корень проверяется (`stub.lm2:162`), создаётся Thread над корнем `Message\arena_graph\thread(arena root)` (`stub.lm2:166`). Запуск программы — после этого.
 
 ## 3. Кто обходит ячейки корня
 

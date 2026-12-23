@@ -132,3 +132,13 @@ Ruling (D, mine):
 
 **Lesson.** I wrote «reads the same cells» while my own list had «how a path read is written» as unknown. A claim that
 rests on an item still marked unknown is said as conditional.
+
+## The splice reads marks, not C's layout (answer to coder, kernel/splice.lm2 at bb972961e)
+
+Coder's first splice found pieces by top-level chunk: what stands at column 0, indented bodies, `#if` around whole
+definitions, the first `l_…_16hex(` as the name, `int main(`. Five habits of the emitter that no rule states.
+Ruling (D, mine): names and bounds come from the writer. The emitter writes one comment line before each top-level
+piece: its kind, its C name, and the word for «takes `lm0_graph`»; the splice reads marks only, so nothing at all is
+read out of C. A mark carries identity and kind, no reads, callees or positions. A C without marks or with a gap: the
+whole walk, one line. The kinds stand in one place, written from and read by.
+Coder's count by reading: about a dozen sites in l1_emit_header.lm2 (8), l1_emit_fn.lm2 (3), l1_receivers.lm2 (3).

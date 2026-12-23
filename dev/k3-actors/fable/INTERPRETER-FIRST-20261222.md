@@ -91,3 +91,16 @@ look at what it holds (one occurrence evaluated once, the states pending, busy, 
 3. Strings, results that are no integer, floats: one widening of `loaded` and `stored` by the TYPE's family and the
    conversion table (a value in flight is TYPE and bits already), not three forms.
 4. The 517 «no value»: a read of a place that holds no value is a refusal at run within the limit (html :1435).
+
+## 23 Dec: slice 2, calls into C (`dev/k3-work/fifth/INTERPRETER-SLICE2-NATIVE-20261223.md`)
+
+Fifth proposed six libc functions done by the interpreter itself with the Array's bounds checked, `malloc`/`free` as
+arena records, the rest refused «for good». Refused:
+- a list by name is a rule for one kind of call; and its check is beyond the limit: html/LMX_semantics.en.md:1436-1438
+  («an operation checks only its own operands … There are no other automatic checks»); :1445 speaks of the
+  interpreter's own write, not of what C writes.
+- The form (D, mine): «calls native methods where they exist» (:1443), so the rule is existence. The thunks are a
+  generated LMX module, as `Imprint` and `Carried` are: one method per `c.` function the product links, over the
+  interpreter's values; the ordinary translator prints its C. The same shape serves a native LMX method later.
+- A `test:` is ordinary code (:1441); no kind of function is banned from it.
+Half a page before code: the shape of a thunk, and where the module is generated.

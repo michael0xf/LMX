@@ -1,10 +1,12 @@
 #!/bin/sh
 # each line in a program of its own, the C of its method shown, the folder removed after. From the root of the checkout:
-#   sh dev/k3-work/mac/probe/sums.sh <gen folder of mac_generations.sh>          (N and M are the long numerals)
+#   sh dev/k3-work/mac/probe/sums.sh <gen folder> [line …]      (N and M are the long numerals; "; " parts two statements)
 S=$(pwd)/build/mac
 mkdir -p "$S"
-G=$1
-for line in 'a :double 1.0 / 3.0' 'b :double 1.0 / 3.0 * 3.0' 'c :double 2.0 / 7.0' 'd :double 7.0 / 2.0' 'e :ldouble N + 1.0' 'f :ldouble 1.0 + N' 'g :ldouble N - 1.0' 'h :ldouble N + 2.5' 'i :ldouble N + 1' 'j :ldouble 1 + N' 'n :double 2.0; a :double n + N' 'k :int 2; a :ldouble k + N' 'm :ldouble N * 2' 'o :ldouble -N' 'p :int N = N' 'q :int N ? 1 : 2' 'r :ldouble M + 1.0'; do
+G=$(cd "$1" && pwd) || exit 2
+LINES_DEFAULT="'a :double 1.0 / 3.0' 'b :double 1.0 / 3.0 * 3.0' 'c :double 2.0 / 7.0' 'd :double 7.0 / 2.0' 'e :ldouble N + 1.0' 'f :ldouble 1.0 + N' 'g :ldouble N - 1.0' 'h :ldouble N + 2.5' 'i :ldouble N + 1' 'j :ldouble 1 + N' 'n :double 2.0; a :double n + N' 'k :int 2; a :ldouble k + N' 'm :ldouble N * 2' 'o :ldouble -N' 'p :int N = N' 'q :int N ? 1 : 2' 'r :ldouble M + 1.0' 's :float 1.0 / 3.0' 't :double 1.0 / 3.0 + 1.0' 'u :double 2.0; a :double u + 1.0 / 3.0' 'v :double -(1.0 / 3.0)' 'w :int 1.0 / 3.0 > 0.3' 'x :int 1; a :double x ? 1.0 / 3.0 : 2.5' 'y :double 0.0; y := 1.0 / 3.0' 'z :int 1.0 / 3.0'"
+[ $# -gt 1 ] && shift || eval "set -- $LINES_DEFAULT"
+for line in "$@"; do
     text=$(printf '%s' "$line" | sed 's/N/0.1234567890123456789012345/g; s/M/12345678901234567890123.0/g; s/; /\
         /g')
     T=$(mktemp -d "$S/s1.XXXXXX") || exit 2

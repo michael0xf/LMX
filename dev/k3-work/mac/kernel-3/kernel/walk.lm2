@@ -6322,9 +6322,11 @@ immutable:
                 held :@KernelLmx Types\arena_record_to_ref_lmx\numeric(arena (cast: (@byte) slot@))
                 if: held != 0
                     out\type := held
-                    # a floating result of the fold (a record of the decimal family over ldouble, named by its exact decimal) is an open floating number as one written without a suffix is (FLOAT-FOLD-1217): the operation
-                    # or the place that takes it gives it its precision
+                    # a floating result of the fold (a record of the exact form, named by its exact decimal) is an open floating number as one written without a suffix is (FLOAT-FOLD-1217): the operation
+                    # or the place that takes it gives it its precision, and until then it stands as the widest, ldouble. The TYPE of its record is that of the exact form, which no operation computes in
+                    # and no row of the conversion table takes
                     if: Walk\state_slot_to_int\fold_number(state slot) != 0
+                        out\type := Literal\arena_spelled\system(arena "ldouble")
                         out\open := 1
                         return: 0
                     # a result of the fold that no TYPE has chosen, and a record the reader made of a bare
@@ -8820,10 +8822,6 @@ immutable:
                         result := left\type
                     else:
                         result := right\type
-                    # the carrier of the exact form is no TYPE that an operation chose: a numeral that no exact form holds
-                    # stands beside an exact one, and both are written as the widest
-                    if: result != 0 && Types\item_to_ref_lmx\numeric(result) = Types\arena_to_ref_lmx\decimal(state\arena)
-                        result := 0
                 state\top := state\top - 2U
                 return: result
         ---
@@ -8915,10 +8913,7 @@ immutable:
                 if: first[0] = '-'
                     skip := 1U
                     negative := 1
-                # a numeral that no exact form holds is a floating number that stays written as it is: beside an operand of a TYPE that
-                # is no floating one (an int) it is the widest, as C takes the int to it (C99 6.3.1.8)
-                if: Records\value\type_of(record) = Types\arena_to_ref_lmx\literal_spelling(arena) && Types\item_to_ref_lmx\numeric(type) != Types\arena_to_ref_lmx\floating_class(arena) && Numbers\text_count_to_int\floating(first + skip length(digits) - skip) != 0
-                    type := Literal\arena_spelled\system(arena "ldouble")
+                # A floating number goes into the C from its name, with the suffix of its TYPE: nothing is read into a binary value of
                 # the machine that translates, so the C holds the written digits whatever the ldouble of that machine is
                 if: Types\item_to_ref_lmx\numeric(type) = Types\arena_to_ref_lmx\floating_class(arena) && Numbers\text_count_to_int\floating(first + skip length(digits) - skip) != 0
                     suffix :@char ""

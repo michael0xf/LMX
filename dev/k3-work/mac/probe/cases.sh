@@ -2,7 +2,7 @@
 # cases by the tool of a generations folder, built with the switches of every target:  sh cases.sh <gen folder> <file>:<Module> …
 S=$(pwd)/build/mac
 mkdir -p "$S"
-G=$1; shift
+G=$(cd "$1" && pwd) || exit 2; shift
 for c in "$@"; do
     f=${c%%:*}; m=${c#*:}
     W=$(mktemp -d "$S/case.XXXXXX") || exit 2

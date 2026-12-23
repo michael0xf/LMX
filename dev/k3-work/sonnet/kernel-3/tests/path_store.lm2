@@ -1,0 +1,26 @@
+# a path to a place that is not `immutable` is a memory read, its store and its address ordinary: what a store writes, the next read gives
+PathStore:
+    import: @layout
+    g:
+        x :int 3
+        y :long 4L
+    ---
+    return: int
+    run:
+        if: g\x != 3
+            return: 1
+        g\x := 8
+        if: g\x != 8
+            return: 2
+        g\x++
+        if: g\x != 9
+            return: 3
+        p :@int @(g\x)
+        p[0] := 20
+        v :int g\x
+        if: v != 20
+            return: 4
+        g\y := 40L
+        if: g\y != 40L
+            return: 5
+        return: 0

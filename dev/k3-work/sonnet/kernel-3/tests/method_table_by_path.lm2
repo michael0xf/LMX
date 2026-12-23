@@ -1,0 +1,17 @@
+# a table of method references that is not `immutable`, read by a path and called: a method reference is a value known when the program starts, so its place is owed a record like every other; not written yet
+MethodTableByPath:
+    import: @layout
+    Op :: @(MethodTableByPath\add_one)
+    bindings:
+        first :@Op @(MethodTableByPath\add_one)
+    add_one:
+        n :int
+        return: int
+        of:
+            return: n + 1
+    ---
+    return: int
+    run:
+        if: MethodTableByPath\bindings\first(1) != 2
+            return: 1
+        return: 0

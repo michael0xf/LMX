@@ -789,3 +789,47 @@ Conditions sent: the line names the graph given (nothing = the computed start pa
 costs the same; no detection; the root given skips the closure's second pass; one of the two cases compares the dump
 of the graph built by commands with the dump of the same graph read from text, byte for byte; the kernel's own row
 and its 1288 cells do not move; the two «gaps» of 18f are struck as gaps on fifth's page.
+
+## 21. A declared value that names another input (Sonnet's half page, 23 December)
+
+Sonnet's page `dev/k3-work/sonnet/DEFAULTS-OF-SIBLINGS.md`: a declared value that uses another input, left out at a
+call, is refused today (15 `input_source_named`); one that only calls a method or takes a path works across modules;
+the kernel has none of either. Proposal (Opus's way): one C function per such declared value, the caller puts the
+named actuals into locals, calls it, then the method. Question: may it name only inputs declared before it?
+
+The site (html/LMX_semantics.en.md):
+- :865 «If the graph holds an expression with a variable, a call or a user-defined operator, the method evaluates it
+  only when the initial value is needed.»
+- :1167 «In `j :int f()` the graph retains the call `f()`. Entering the method does not trigger it. It runs in the
+  frame if the initial value of `j` is needed.»
+- :355, :3514-3522 (the sources of an own place; «A computed initializer is an available source even before it
+  runs»), :2708 («presence and unevaluated state»).
+
+So the callee computes it, in its frame, on need. The question about order has no ground: every input is a place
+there, a declared value may name any of them, and «arguments left to right» was struck by the author on 20 December
+and is not on the site. D, mine: a call that leaves out all the inputs of a cycle is refused as ambiguity.
+
+Not to implement now. The caller-side plan is another semantics (at the caller, at every call). The faithful native
+form needs a «not yet computed» state per such input in the frame and a filling read; the kernel uses the form 0
+times. By the author's word of 20 December on heavy decisions in the documents, it is put to him first. Today's
+deviation recorded: a declared value that calls a method is written at the call in the caller's text, so it runs at
+every call. Asked of Sonnet only: the words of refusal 15 say the native translator does not do it yet. The
+interpreter meets the rule in its frame first.
+
+## 18l. The root line withdrawn; what becomes of the two red rows (23 Dec)
+
+Fifth's measurement: with the root given, a test program's graph is the whole kernel, 325,628 cells, a commands class
+of 15 MB; its translation did not finish in 600 s (559 MB), against 18-50 s for the kernel.
+
+- **B by root is withdrawn (D, mine).** The author: the commands serve «в ядре только для запуска самого бинарника
+  ядра»; «обычную программу поднимает уже работающее ядро через fromLmx». No row waits for a translator of such a class.
+- `running_imprint` (acceptance_cases.tsv:249) leaves the table. A known-red row promises a green one; none is promised.
+  Without the text its reach (the Thread's root) is outside the promise (A); with the text row :42 checks it.
+- `climbed_parent_imprint` (:250) becomes the row of the tool's general case: the line names the Structure
+  (`ClimbedParent\Outer`), it goes straight to the writer, toLmx of it is compared by bytes. Known red until merged.
+  A path and a file name do not share one field told apart by a guess (`imprint: "root"` was a magic word).
+- Open: graph_part.lm2 `arena_cell_to_int\closed` returns 0 for a non-null pointer cell. If a `@char` place with a
+  declared string inside a path-read Structure is refused, the part has a hole for ordinary data; a pointer inside the
+  part brings its target (html/LMX_semantics.en.md:2422). Asked fifth for the fact.
+
+**Lesson.** Before ruling «give it the whole», ask how large the whole is. I ruled B without the number of cells.

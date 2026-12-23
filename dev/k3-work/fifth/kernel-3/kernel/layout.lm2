@@ -805,6 +805,9 @@ immutable:
             entries :@@
             entry_count :size_t
             # the names whose address the program takes, read once when the first path asks whether a group is state (Walk state_node_to_int pointed)
+            pointed_names :@@
+            pointed_count :size_t, pointed_room :size_t
+            pointed_known :int
             entry_room :size_t
             # the last step with an index that the TYPE walk of a path walked: 1 where its element is a record by value (the next step then needs the address of it), and the member it indexed
             byvalue :int

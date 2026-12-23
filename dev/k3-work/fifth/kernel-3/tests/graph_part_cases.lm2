@@ -37,7 +37,10 @@ GraphPartCases:
         if: GraphPart\arena_numbers_starts_lengths_count\select(arena numbers starts lengths 1U root way 1U) != 0
             Platform\text\line("GraphPartCases: a pointer to a cell outside the part is carried")
             return: 1
-        return: GraphPartCases\arena_to_int\closed(arena)
+        said :int GraphPartCases\arena_to_int\closed(arena)
+        if: said != 0
+            return: said
+        return: GraphPartCases\arena_to_int\literals(arena)
     ---
     arena_to_int:
         arena :@KernelArena
@@ -144,6 +147,58 @@ GraphPartCases:
                 Platform\text\line("GraphPartCases: the cycle does not close on the copy of the root")
                 return: 1
             return: 0
+        # a row of literals, strings and numbers, taken whole (a place of no number is the root): the part is made and the tool writes its class
+        literals:
+            refusal :@P0Document 0
+            root :@KernelLmx L1Graph\arena_bytes_count_refusal\read(arena "signs:\n    (\"+\" 3 100 0 130)\n" 29U @refusal)
+            if: root = 0
+                return: 2
+            numbers :@size_t (cast: (@size_t) Memory\count_size\allocate(1U sizeof(size_t)))
+            starts :@size_t (cast: (@size_t) Memory\count_size\allocate(1U sizeof(size_t)))
+            lengths :@size_t (cast: (@size_t) Memory\count_size\allocate(1U sizeof(size_t)))
+            way :@size_t (cast: (@size_t) Memory\count_size\allocate(8U sizeof(size_t)))
+            if: numbers = 0 || starts = 0 || lengths = 0 || way = 0
+                return: 2
+            starts[0] := 0U
+            lengths[0] := 0U
+            part :@KernelLmx GraphPart\arena_numbers_starts_lengths_count\select(arena numbers starts lengths 1U root way 8U)
+            if: part = 0
+                Platform\text\line("GraphPartCases: the part of a row of literals is not made")
+                return: 1
+            # an Array of the part (a string of the row) belongs to the copy of its holder: climbing from it stays in the part
+            if: GraphPartCases\arena_lmx_size_t\owned(arena part 16U) != 1
+                Platform\text\line("GraphPartCases: an Array of the part still names a holder outside it")
+                return: 1
+            text :@LowerText LowerOut\to_ref_text\new()
+            refused :@ 0
+            if: GraphTool\arena_structure_name_bound_out_refused_counts_first\write(arena part "Rows" 1000U text @refused 0 0) != 0
+                Platform\text\line("GraphPartCases: the class of a row of literals is not written")
+                return: 1
+            return: 0
+    ---
+    arena_lmx_size_t:
+        arena :@KernelArena
+        holder :@KernelLmx
+        depth :size_t
+        return: int
+        # 1 where every Array under the Structure has as parent the Structure that holds it, or none
+        owned:
+            cells :@@ (cast: (@@) holder\storage)
+            i :size_t 0U
+            while: i < length(holder) && depth != 0U
+                cell :@byte (cast: (@byte) cells[i])
+                type :@KernelLmx Records\value\type_of(cell)
+                if: type = Types\arena_to_ref_lmx\structure(arena)
+                    if: GraphPartCases\arena_lmx_size_t\owned(arena (cast: (@KernelLmx) cell) depth - 1U) != 1
+                        return: 0
+                else:
+                    fields :@KernelTypeFields (cast: (@KernelTypeFields) type\storage)
+                    if: fields\family = Types\arena_to_ref_lmx\characters(arena)
+                        header :@KernelLmx (cast: (@KernelLmx) cell)
+                        if: header\parent != 0 && header\parent != holder
+                            return: 0
+                i := i + 1U
+            return: 1
     ---
     arena_lmx:
         arena :@KernelArena

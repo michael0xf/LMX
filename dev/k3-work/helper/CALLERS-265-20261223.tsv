@@ -1,30 +1,30 @@
 file	line	group	method	verified	catalogue_methods	callers	mark	page
-admission.lm2	563	arena_value_name	step	nobody	0	0	named only by a string literal equal to its name (stricter search: to check)	
+admission.lm2	563	arena_value_name	step	nobody	0	0	"a word equal to the name, not a call (tools/lmx_dev/tests/test_catalogue.py:272 self.assertEqual([(item[""caller""], item[""sites""]) for item in self.query(""callers"", {""name"": ""step""})): Nothing calls arena_value_name\step; the string is a test fixture or parse data."	
 array_commit.lm2	12	arena_item_to_int	valid	nobody	0	0	has live caller (stricter search: code or test reference)	
 array_commit.lm2	35	arena_item_count_to_int	storage	nobody	0	0	has live caller (stricter search: code or test reference)	
 arrays.lm2	310	rank_to_ref_lmx	axes	nobody	0	0	left over: removable by the stricter search (23 Dec, 6 proven in trial, this row in the list of 234)	
-arrays.lm2	336	extent_to_ref_byte	known	nobody	0	0	named only by a string literal equal to its name (stricter search: to check)	
-arrays.lm2	344	to_ref_byte	open	nobody	0	0	named only by a string literal equal to its name (stricter search: to check)	
+arrays.lm2	336	extent_to_ref_byte	known	nobody	0	0	"named by its spelling, kept (lmx-dev/kernel-3/kernel/walk.lm2:4271 known_call :@KernelLmx Walk\state_text_text_to_ref_lmx\library(state ""Arrays"" ""extent_to_ref_byte"")): Library returns the group's first method, known; walk emits it as callee (4499)."	
+arrays.lm2	344	to_ref_byte	open	nobody	0	0	"named by its spelling, kept (lmx-dev/kernel-3/kernel/walk.lm2:4272 open_call :@KernelLmx Walk\state_text_text_to_ref_lmx\library(state ""Arrays"" ""to_ref_byte"")): Library returns the group's first method, open; walk emits it as callee (4507)."	
 arrays.lm2	357	structure_instances_axes_count_to_ref_lmx	array	nobody	0	0	left over	
 arrays.lm2	400	structure_fields_destination_source_to_int	copy	nobody	0	0	left over	
-arrays.lm2	429	elements_destination_source_to_int	copy	nobody	0	0	named only by a string literal equal to its name (stricter search: to check)	
+arrays.lm2	429	elements_destination_source_to_int	copy	nobody	0	0	"named by its spelling, kept (lmx-dev/kernel-3/kernel/walk.lm2:1111 copy_call :@KernelLmx Walk\state_text_text_to_ref_lmx\library(state ""Arrays"" ""elements_destination_source_to_int"")): Library returns the group's first method, copy; walk emits it as callee (1115, 4579)."	
 arrays.lm2	461	structure_levels_axes_count_to_ref_lmx	array	nobody	0	0	has live caller (stricter search: code or test reference)	
-arrays.lm2	485	offset_levels_axes_count_to_ref_lmx	array	nobody	0	0	named only by a string literal equal to its name (stricter search: to check)	
+arrays.lm2	485	offset_levels_axes_count_to_ref_lmx	array	nobody	0	0	"named by its spelling, kept (lmx-dev/kernel-3/kernel/walk.lm2:4273 array_call :@KernelLmx Walk\state_text_text_to_ref_lmx\library(state ""Arrays"" ""offset_levels_axes_count_to_ref_lmx"")): Library returns the group's first method, array; walk emits it as callee (4516)."	
 builder.lm2	337	arena_head_status_to_int	classify	nobody	0	0	left over: removable by the stricter search (23 Dec, 6 proven in trial, this row in the list of 234)	
-builder.lm2	384	text_char_used_to_size_t	put	nobody	0	0	named only by a string literal equal to its name (stricter search: to check)	
-builder.lm2	395	text_word_used_to_size_t	write	nobody	0	0	named only by a string literal equal to its name (stricter search: to check)	
-builder.lm2	410	text_number_used_to_size_t	write	nobody	0	0	named only by a string literal equal to its name (stricter search: to check)	
+builder.lm2	384	text_char_used_to_size_t	put	nobody	0	0	"a word equal to the name, not a call (lmx-dev/kernel-3/kernel/builder.lm2:524 text_char_used_to_size_t:): Group is referenced nowhere; ""put"" occurs only in a synthetic test fixture."	
+builder.lm2	395	text_word_used_to_size_t	write	nobody	0	0	"a word equal to the name, not a call (kernel/graph_tool.lm2:1033: if: LowerOut\text_word_to_int\add(text ""write"") != 0 || LowerOut\text_word_to_int\add(text ""(put "")): Its string calls put_type_*_name\write; nothing else names text_word_used_to_size_t."	
+builder.lm2	410	text_number_used_to_size_t	write	nobody	0	0	"a word equal to the name, not a call (kernel/graph_tool.lm2:1033: if: LowerOut\text_word_to_int\add(text ""write"") != 0 || LowerOut\text_word_to_int\add(text ""(put "")): Its string calls put_type_*_name\write; nothing else names text_number_used_to_size_t."	
 builder.lm2	432	arena_head_status_template_to_ref_lmx	classify	nobody	0	0	left over: removable by the stricter search (23 Dec, 6 proven in trial, this row in the list of 234)	
 builder.lm2	820	arena_square_to_int	words	nobody	0	0	left over: removable by the stricter search (23 Dec, 6 proven in trial, this row in the list of 234)	
 callback.lm2	8	Callback	arguments	nobody	0	0	has live caller (stricter search: code or test reference)	
 calls.lm2	6	Calls	body_data	nobody	0	0	waits for a slice	UNIT-DECLARATIONS-20261218.md
 calls.lm2	11	Calls	host_data	nobody	0	0	waits for a slice	UNIT-DECLARATIONS-20261218.md
-cdoor_records.lm2	12	stdout	value	nobody	0	0	named only by a string literal equal to its name (stricter search: to check)	
-cdoor_records.lm2	16	stderr	value	nobody	0	0	named only by a string literal equal to its name (stricter search: to check)	
+cdoor_records.lm2	12	stdout	value	nobody	0	0	unclear, to decide (lmx-dev/kernel-3/kernel/cdoor_records.lm2:5 # never a struct. stdout and stderr are records of the pointer type `@c.FILE`; each value is read from C by its): Design comment says this method reads the door value; no caller exists in this tree.	
+cdoor_records.lm2	16	stderr	value	nobody	0	0	unclear, to decide (lmx-dev/kernel-3/kernel/cdoor_records.lm2:6 # `value` method, because a declaration without a value is uninitialized and a door value is not a DATA initializer.): Design comment says this method reads the door value; no caller exists in this tree.	
 clock.lm2	29	uint64_t	now	nobody	0	0	has live caller (stricter search: code or test reference)	
-clock.lm2	32	start	read	nobody	0	0	named only by a string literal equal to its name (stricter search: to check)	
+clock.lm2	32	start	read	nobody	0	0	"a word equal to the name, not a call (lmx-dev/kernel-3/tests/kernel_lines_check.lm2:81 Platform\text_code\line(""read"" (cast: (int) stats[1]))): Nothing calls start\read; ""read"" is a printed label in a check."	
 collection.lm2	487	arena_address_count	find	nobody	0	0	has live caller (stricter search: code or test reference)	
-collection.lm2	508	state_index	keep	nobody	0	0	named only by a string literal equal to its name (stricter search: to check)	
+collection.lm2	508	state_index	keep	nobody	0	0	"a word equal to the name, not a call (tools/lmx_dev/tests/test_machine_lock.py:84 extra.write_text(""keep"", encoding=""utf-8"")): Nothing calls state_index; ""keep"" is file content in a lock test."	
 conversion_index.lm2	130	head_index	rechain	nobody	0	0	left over: removable by the stricter search (23 Dec, 6 proven in trial, this row in the list of 234)	
 conversion_index.lm2	148	arena_head_index_row	adopt	nobody	0	0	left over: removable by the stricter search (23 Dec, 6 proven in trial, this row in the list of 234)	
 conversion_index.lm2	168	head_to_size_t	room	nobody	0	0	left over: removable by the stricter search (23 Dec, 6 proven in trial, this row in the list of 234)	
@@ -58,54 +58,54 @@ graph_put.lm2	247	put_object	enter	nobody	0	0	has live caller (stricter search: 
 graph_put.lm2	262	put_object_text	name	nobody	0	0	has live caller (stricter search: code or test reference)	
 graph_put.lm2	277	put_object_text	cell	nobody	0	0	has live caller (stricter search: code or test reference)	
 graph_put.lm2	299	put_type_count_parent	make	nobody	0	0	has live caller (stricter search: code or test reference)	
-graph_put.lm2	320	put_count_name	open	nobody	0	0	named only by a string literal equal to its name (stricter search: to check)	
-graph_put.lm2	335	put_count_name	kept	nobody	0	0	named only by a string literal equal to its name (stricter search: to check)	
-graph_put.lm2	351	put_type_count_name	shaped	nobody	0	0	named only by a string literal equal to its name (stricter search: to check)	
-graph_put.lm2	366	put_type_count_name	kept	nobody	0	0	named only by a string literal equal to its name (stricter search: to check)	
+graph_put.lm2	320	put_count_name	open	nobody	0	0	"named by its spelling, kept (lmx-dev/kernel-3/kernel/graph_tool.lm2:1286 if: LowerOut\text_word_to_int\add(text ""            GraphPut\\put_count_name\\"") != 0): state_text_index\head emits GraphPut\put_count_name\ then the spelled word open (graph_tool.lm2:1291)."	
+graph_put.lm2	335	put_count_name	kept	nobody	0	0	"named by its spelling, kept (graph_tool.lm2:1342: if: GraphTool\state_text_index\head(state state\body index ""kept"") != 0): head emits GraphPut\put_count_name\kept as the short command for that kind"	
+graph_put.lm2	351	put_type_count_name	shaped	nobody	0	0	"named by its spelling, kept (graph_tool.lm2:1325: spelled := ""shaped""): short command emits GraphPut\put_type_count_name\shaped as call text"	
+graph_put.lm2	366	put_type_count_name	kept	nobody	0	0	"named by its spelling, kept (graph_tool.lm2:1342: if: GraphTool\state_text_index\head(state state\body index ""kept"") != 0): head emits GraphPut\put_type_count_name\kept for other structure kinds"	
 graph_put.lm2	383	put_int_type_count_name	origin	nobody	0	0	has live caller (stricter search: code or test reference)	
 graph_put.lm2	397	put_int_type_count_name	apart	nobody	0	0	has live caller (stricter search: code or test reference)	
 graph_put.lm2	410	put_name_text	words	nobody	0	0	has live caller (stricter search: code or test reference)	
 graph_put.lm2	456	put_name	word	nobody	0	0	has live caller (stricter search: code or test reference)	
 graph_put.lm2	460	put_name	words	nobody	0	0	has live caller (stricter search: code or test reference)	
-graph_put.lm2	482	put_name	null	nobody	0	0	named only by a string literal equal to its name (stricter search: to check)	
+graph_put.lm2	482	put_name	null	nobody	0	0	"named by its spelling, kept (lmx-dev/kernel-3/kernel/graph_tool.lm2:1078 if: LowerOut\text_word_to_int\add(text ""name\\null(put "") != 0): Null pointer (target -2, index 35) emits GraphPut\put_name\null."	
 graph_put.lm2	492	put_type_name	empty	nobody	0	0	has live caller (stricter search: code or test reference)	
-graph_put.lm2	495	put_type_name	null	nobody	0	0	named only by a string literal equal to its name (stricter search: to check)	
-graph_put.lm2	506	put_type_address_name	foreign	nobody	0	0	named only by a string literal equal to its name (stricter search: to check)	
-graph_put.lm2	517	put_type_target_offset_name	pointer	nobody	0	0	named only by a string literal equal to its name (stricter search: to check)	
-graph_put.lm2	532	put_type_target_storage_offset_name	pointer	nobody	0	0	named only by a string literal equal to its name (stricter search: to check)	
+graph_put.lm2	495	put_type_name	null	nobody	0	0	"named by its spelling, kept (lmx-dev/kernel-3/kernel/graph_tool.lm2:1078 if: LowerOut\text_word_to_int\add(text ""name\\null(put "") != 0): Null pointer (target -2, other index) emits GraphPut\put_type_name\null."	
+graph_put.lm2	506	put_type_address_name	foreign	nobody	0	0	"named by its spelling, kept (lmx-dev/kernel-3/kernel/graph_tool.lm2:1087 if: LowerOut\text_word_to_int\add(text ""address_name\\foreign(put "") != 0): Address pointer (target -3, other index) emits put_type_address_name\foreign."	
+graph_put.lm2	517	put_type_target_offset_name	pointer	nobody	0	0	"named by its spelling, kept (lmx-dev/kernel-3/kernel/graph_tool.lm2:1103 if: LowerOut\text_word_to_int\add(text ""offset_name\\pointer(put "") != 0): Pointer into an object (other index, no storage) emits put_type_target_offset_name\pointer."	
+graph_put.lm2	532	put_type_target_storage_offset_name	pointer	nobody	0	0	"named by its spelling, kept (lmx-dev/kernel-3/kernel/graph_tool.lm2:1103 if: LowerOut\text_word_to_int\add(text ""offset_name\\pointer(put "") != 0): Pointer into an Array's storage (other index) emits put_type_target_storage_offset_name\pointer."	
 graph_put.lm2	546	put_chars_count	spelling	nobody	0	0	has live caller (stricter search: code or test reference)	
 graph_put.lm2	560	put_chars_count_name	text	nobody	0	0	has live caller (stricter search: code or test reference)	
-graph_put.lm2	579	put_target_offset_name	pointer	nobody	0	0	named only by a string literal equal to its name (stricter search: to check)	
-graph_put.lm2	593	put_target_storage_offset_name	pointer	nobody	0	0	named only by a string literal equal to its name (stricter search: to check)	
-graph_put.lm2	607	put_address_name	foreign	nobody	0	0	named only by a string literal equal to its name (stricter search: to check)	
+graph_put.lm2	579	put_target_offset_name	pointer	nobody	0	0	"named by its spelling, kept (lmx-dev/kernel-3/kernel/graph_tool.lm2:1103 if: LowerOut\text_word_to_int\add(text ""offset_name\\pointer(put "") != 0): Pointer into an object (index 35, no storage) emits put_target_offset_name\pointer."	
+graph_put.lm2	593	put_target_storage_offset_name	pointer	nobody	0	0	"named by its spelling, kept (lmx-dev/kernel-3/kernel/graph_tool.lm2:1103 if: LowerOut\text_word_to_int\add(text ""offset_name\\pointer(put "") != 0): Pointer into an Array's storage (index 35) emits put_target_storage_offset_name\pointer."	
+graph_put.lm2	607	put_address_name	foreign	nobody	0	0	"named by its spelling, kept (lmx-dev/kernel-3/kernel/graph_tool.lm2:1087 if: LowerOut\text_word_to_int\add(text ""address_name\\foreign(put "") != 0): Address pointer (target -3, index 35) emits put_address_name\foreign."	
 graph_put.lm2	616	put_target	again	nobody	0	0	has live caller (stricter search: code or test reference)	
 graph_put.lm2	630	put_cell_name	bind	nobody	0	0	has live caller (stricter search: code or test reference)	
-graph_put.lm2	643	put_type_schar_name	write	nobody	0	0	named only by a string literal equal to its name (stricter search: to check)	
-graph_put.lm2	653	put_type_uchar_name	write	nobody	0	0	named only by a string literal equal to its name (stricter search: to check)	
-graph_put.lm2	663	put_type_short_name	write	nobody	0	0	named only by a string literal equal to its name (stricter search: to check)	
-graph_put.lm2	673	put_type_ushort_name	write	nobody	0	0	named only by a string literal equal to its name (stricter search: to check)	
-graph_put.lm2	683	put_type_int_name	write	nobody	0	0	named only by a string literal equal to its name (stricter search: to check)	
-graph_put.lm2	693	put_type_uint_name	write	nobody	0	0	named only by a string literal equal to its name (stricter search: to check)	
-graph_put.lm2	703	put_type_long_name	write	nobody	0	0	named only by a string literal equal to its name (stricter search: to check)	
-graph_put.lm2	713	put_type_ulong_name	write	nobody	0	0	named only by a string literal equal to its name (stricter search: to check)	
-graph_put.lm2	723	put_type_longlong_name	write	nobody	0	0	named only by a string literal equal to its name (stricter search: to check)	
-graph_put.lm2	733	put_type_ulonglong_name	write	nobody	0	0	named only by a string literal equal to its name (stricter search: to check)	
-graph_put.lm2	743	put_type_size_t_name	write	nobody	0	0	named only by a string literal equal to its name (stricter search: to check)	
-graph_put.lm2	753	put_type_ptrdiff_t_name	write	nobody	0	0	named only by a string literal equal to its name (stricter search: to check)	
-graph_put.lm2	763	put_type_intptr_t_name	write	nobody	0	0	named only by a string literal equal to its name (stricter search: to check)	
-graph_put.lm2	773	put_type_uintptr_t_name	write	nobody	0	0	named only by a string literal equal to its name (stricter search: to check)	
-graph_put.lm2	783	put_type_wchar_t_name	write	nobody	0	0	named only by a string literal equal to its name (stricter search: to check)	
-graph_put.lm2	793	put_type_int8_t_name	write	nobody	0	0	named only by a string literal equal to its name (stricter search: to check)	
-graph_put.lm2	803	put_type_uint8_t_name	write	nobody	0	0	named only by a string literal equal to its name (stricter search: to check)	
-graph_put.lm2	813	put_type_int16_t_name	write	nobody	0	0	named only by a string literal equal to its name (stricter search: to check)	
-graph_put.lm2	823	put_type_uint16_t_name	write	nobody	0	0	named only by a string literal equal to its name (stricter search: to check)	
-graph_put.lm2	833	put_type_int32_t_name	write	nobody	0	0	named only by a string literal equal to its name (stricter search: to check)	
-graph_put.lm2	843	put_type_uint32_t_name	write	nobody	0	0	named only by a string literal equal to its name (stricter search: to check)	
-graph_put.lm2	853	put_type_int64_t_name	write	nobody	0	0	named only by a string literal equal to its name (stricter search: to check)	
-graph_put.lm2	863	put_type_uint64_t_name	write	nobody	0	0	named only by a string literal equal to its name (stricter search: to check)	
-graph_put.lm2	873	put_type_b0_b1_b2_b3_name	real4	nobody	0	0	named only by a string literal equal to its name (stricter search: to check)	
-graph_put.lm2	893	put_type_b0_b1_b2_b3_b4_b5_b6_b7_name	real8	nobody	0	0	named only by a string literal equal to its name (stricter search: to check)	
-graph_put.lm2	917	put_type_b0_b1_b2_b3_b4_b5_b6_b7_b8_b9_b10_b11_b12_b13_b14_b15_name	real16	nobody	0	0	named only by a string literal equal to its name (stricter search: to check)	
+graph_put.lm2	643	put_type_schar_name	write	nobody	0	0	"named by its spelling, kept (kernel/graph_tool.lm2:1033: if: LowerOut\text_word_to_int\add(text ""write"") != 0 || LowerOut\text_word_to_int\add(text ""(put "")): Emitted as GraphPut\put_type_schar_name\write(put at 1028-1034; a live call."	
+graph_put.lm2	653	put_type_uchar_name	write	nobody	0	0	"named by its spelling, kept (kernel/graph_tool.lm2:1033: if: LowerOut\text_word_to_int\add(text ""write"") != 0 || LowerOut\text_word_to_int\add(text ""(put "")): Emitted as GraphPut\put_type_uchar_name\write(put at 1028-1034; a live call."	
+graph_put.lm2	663	put_type_short_name	write	nobody	0	0	"named by its spelling, kept (kernel/graph_tool.lm2:1033: if: LowerOut\text_word_to_int\add(text ""write"") != 0 || LowerOut\text_word_to_int\add(text ""(put "")): Emitted as GraphPut\put_type_short_name\write(put at 1028-1034; a live call."	
+graph_put.lm2	673	put_type_ushort_name	write	nobody	0	0	"named by its spelling, kept (kernel/graph_tool.lm2:1033: if: LowerOut\text_word_to_int\add(text ""write"") != 0 || LowerOut\text_word_to_int\add(text ""(put "")): Emitted as GraphPut\put_type_ushort_name\write(put at 1028-1034; a live call."	
+graph_put.lm2	683	put_type_int_name	write	nobody	0	0	"named by its spelling, kept (kernel/graph_tool.lm2:1033: if: LowerOut\text_word_to_int\add(text ""write"") != 0 || LowerOut\text_word_to_int\add(text ""(put "")): Emitted as GraphPut\put_type_int_name\write(put at 1028-1034; a live call."	
+graph_put.lm2	693	put_type_uint_name	write	nobody	0	0	"named by its spelling, kept (kernel/graph_tool.lm2:1033: if: LowerOut\text_word_to_int\add(text ""write"") != 0 || LowerOut\text_word_to_int\add(text ""(put "")): Emitted as GraphPut\put_type_uint_name\write(put at 1028-1034; a live call."	
+graph_put.lm2	703	put_type_long_name	write	nobody	0	0	"named by its spelling, kept (kernel/graph_tool.lm2:1033: if: LowerOut\text_word_to_int\add(text ""write"") != 0 || LowerOut\text_word_to_int\add(text ""(put "")): Emitted as GraphPut\put_type_long_name\write(put at 1028-1034; a live call."	
+graph_put.lm2	713	put_type_ulong_name	write	nobody	0	0	"named by its spelling, kept (kernel/graph_tool.lm2:1033: if: LowerOut\text_word_to_int\add(text ""write"") != 0 || LowerOut\text_word_to_int\add(text ""(put "")): Emitted as GraphPut\put_type_ulong_name\write(put at 1028-1034; a live call."	
+graph_put.lm2	723	put_type_longlong_name	write	nobody	0	0	"named by its spelling, kept (kernel/graph_tool.lm2:1033: if: LowerOut\text_word_to_int\add(text ""write"") != 0 || LowerOut\text_word_to_int\add(text ""(put "")): Emitted as GraphPut\put_type_longlong_name\write(put at 1028-1034; a live call."	
+graph_put.lm2	733	put_type_ulonglong_name	write	nobody	0	0	"named by its spelling, kept (kernel/graph_tool.lm2:1033: if: LowerOut\text_word_to_int\add(text ""write"") != 0 || LowerOut\text_word_to_int\add(text ""(put "")): Emitted as GraphPut\put_type_ulonglong_name\write(put at 1028-1034; a live call."	
+graph_put.lm2	743	put_type_size_t_name	write	nobody	0	0	"named by its spelling, kept (kernel/graph_tool.lm2:1033: if: LowerOut\text_word_to_int\add(text ""write"") != 0 || LowerOut\text_word_to_int\add(text ""(put "")): Emitted as GraphPut\put_type_size_t_name\write(put at 1028-1034; a live call."	
+graph_put.lm2	753	put_type_ptrdiff_t_name	write	nobody	0	0	"named by its spelling, kept (kernel/graph_tool.lm2:1033: if: LowerOut\text_word_to_int\add(text ""write"") != 0 || LowerOut\text_word_to_int\add(text ""(put "")): Emitted as GraphPut\put_type_ptrdiff_t_name\write(put at 1028-1034; a live call."	
+graph_put.lm2	763	put_type_intptr_t_name	write	nobody	0	0	"named by its spelling, kept (kernel/graph_tool.lm2:1033: if: LowerOut\text_word_to_int\add(text ""write"") != 0 || LowerOut\text_word_to_int\add(text ""(put "")): Emitted as GraphPut\put_type_intptr_t_name\write(put at 1028-1034; a live call."	
+graph_put.lm2	773	put_type_uintptr_t_name	write	nobody	0	0	"named by its spelling, kept (kernel/graph_tool.lm2:1033: if: LowerOut\text_word_to_int\add(text ""write"") != 0 || LowerOut\text_word_to_int\add(text ""(put "")): Emitted as GraphPut\put_type_uintptr_t_name\write(put at 1028-1034; a live call."	
+graph_put.lm2	783	put_type_wchar_t_name	write	nobody	0	0	"named by its spelling, kept (kernel/graph_tool.lm2:1033: if: LowerOut\text_word_to_int\add(text ""write"") != 0 || LowerOut\text_word_to_int\add(text ""(put "")): Emitted as GraphPut\put_type_wchar_t_name\write(put at 1028-1034; a live call."	
+graph_put.lm2	793	put_type_int8_t_name	write	nobody	0	0	"named by its spelling, kept (kernel/graph_tool.lm2:1033: if: LowerOut\text_word_to_int\add(text ""write"") != 0 || LowerOut\text_word_to_int\add(text ""(put "")): Emitted as GraphPut\put_type_int8_t_name\write(put at 1028-1034; a live call."	
+graph_put.lm2	803	put_type_uint8_t_name	write	nobody	0	0	"named by its spelling, kept (graph_tool.lm2:1033: if: LowerOut\text_word_to_int\add(text ""write"") != 0 || LowerOut\text_word_to_int\add(text ""(put "") != 0): scalar command 17 emits GraphPut\put_type_uint8_t_name\write as call text"	
+graph_put.lm2	813	put_type_int16_t_name	write	nobody	0	0	"named by its spelling, kept (graph_tool.lm2:1033: if: LowerOut\text_word_to_int\add(text ""write"") != 0 || LowerOut\text_word_to_int\add(text ""(put "") != 0): scalar command 18 emits GraphPut\put_type_int16_t_name\write as call text"	
+graph_put.lm2	823	put_type_uint16_t_name	write	nobody	0	0	"named by its spelling, kept (graph_tool.lm2:1033: if: LowerOut\text_word_to_int\add(text ""write"") != 0 || LowerOut\text_word_to_int\add(text ""(put "") != 0): scalar command 19 emits GraphPut\put_type_uint16_t_name\write as call text"	
+graph_put.lm2	833	put_type_int32_t_name	write	nobody	0	0	"named by its spelling, kept (graph_tool.lm2:1033: if: LowerOut\text_word_to_int\add(text ""write"") != 0 || LowerOut\text_word_to_int\add(text ""(put "") != 0): scalar command 20 emits GraphPut\put_type_int32_t_name\write as call text"	
+graph_put.lm2	843	put_type_uint32_t_name	write	nobody	0	0	"named by its spelling, kept (graph_tool.lm2:1033: if: LowerOut\text_word_to_int\add(text ""write"") != 0 || LowerOut\text_word_to_int\add(text ""(put "") != 0): scalar command 21 emits GraphPut\put_type_uint32_t_name\write as call text"	
+graph_put.lm2	853	put_type_int64_t_name	write	nobody	0	0	"named by its spelling, kept (graph_tool.lm2:1033: if: LowerOut\text_word_to_int\add(text ""write"") != 0 || LowerOut\text_word_to_int\add(text ""(put "") != 0): scalar command 22 emits GraphPut\put_type_int64_t_name\write as call text"	
+graph_put.lm2	863	put_type_uint64_t_name	write	nobody	0	0	"named by its spelling, kept (graph_tool.lm2:1033: if: LowerOut\text_word_to_int\add(text ""write"") != 0 || LowerOut\text_word_to_int\add(text ""(put "") != 0): default command spelling uint64_t emits GraphPut\put_type_uint64_t_name\write as call text"	
+graph_put.lm2	873	put_type_b0_b1_b2_b3_name	real4	nobody	0	0	"named by its spelling, kept (kernel/graph_tool.lm2:974: real := ""real4""): Joined at 983-987 into GraphPut\put_type_b0_b1_b2_b3_name\real4(put: a call."	
+graph_put.lm2	893	put_type_b0_b1_b2_b3_b4_b5_b6_b7_name	real8	nobody	0	0	"named by its spelling, kept (kernel/graph_tool.lm2:977: real := ""real8""): Joined at 983-987 into GraphPut\put_type_b0_b1_b2_b3_b4_b5_b6_b7_name\real8(put: a call."	
+graph_put.lm2	917	put_type_b0_b1_b2_b3_b4_b5_b6_b7_b8_b9_b10_b11_b12_b13_b14_b15_name	real16	nobody	0	0	"named by its spelling, kept (kernel/graph_tool.lm2:980: real := ""real16""): Joined at 983-987 into GraphPut\put_type_b0_b1_b2_b3_b4_b5_b6_b7_b8_b9_b10_b11_b12_b13_b14_b15_name\real16(put: a call."	
 graph_put.lm2	951	put_type_count_capacity_reserved_name	array	nobody	0	0	has live caller (stricter search: code or test reference)	
 graph_put.lm2	976	put_number_count	zero	nobody	0	0	has live caller (stricter search: code or test reference)	
 graph_put.lm2	992	put_number_count_chars	piece	nobody	0	0	has live caller (stricter search: code or test reference)	
@@ -185,13 +185,13 @@ graph_tool.lm2	2294	arena_pairs_object_object	storage	nobody	0	0	has live caller
 graph_tool.lm2	2328	arena_pairs_address_address	pointed	nobody	0	0	has live caller (stricter search: code or test reference)	
 graph_tool.lm2	2367	arena_pairs_address_address	record	nobody	0	0	has live caller (stricter search: code or test reference)	
 l1_emit_expr.lm2	1502	single_element	unwrap	nobody	0	0	left over	
-l1_headers.lm2	259	reset	run	nobody	0	0	named only by a string literal equal to its name (stricter search: to check)	
+l1_headers.lm2	259	reset	run	nobody	0	0	"a word equal to the name, not a call (interpreter_check.lm2:312: method := InterpreterCheck\arena_structure_word_to_ref_lmx\named(own group ""run"")): all 23 are test-program name lookups, module group, parse dumps or Python keys"	
 l1_platform.lm2	24	byte_at	value	nobody	0	0	has live caller (stricter search: code or test reference)	
 l1_state.lm2	276	child	get	nobody	0	0	has live caller (stricter search: code or test reference)	
 l1_text.lm2	298	char_add	add	nobody	0	0	has live caller (stricter search: code or test reference)	
 l1_text.lm2	317	ident	write	nobody	0	0	has live caller (stricter search: code or test reference)	
 l1_text.lm2	335	c99	write	nobody	0	0	left over	
-layout.lm2	15	layout	timespec	nobody	0	0	named only by a string literal equal to its name (stricter search: to check)	
+layout.lm2	15	layout	timespec	nobody	0	0	named by its spelling, kept (platform.lm2:462: c.timespec: reading := sys.c\zero(c.timespec)): door c.timespec resolves to this layout record by tail name (walk.lm2:9187)	
 layout.lm2	19	layout	time_t	nobody	0	0	has live caller (stricter search: code or test reference)	
 lower_text.lm2	152	text_text_start_bytes_indent_to_int	indented	nobody	0	0	left over: removable by the stricter search (23 Dec, 6 proven in trial, this row in the list of 234)	
 manager.lm2	61	item_owner	bind	nobody	0	0	has live caller (stricter search: code or test reference)	
@@ -201,12 +201,12 @@ memory.lm2	394	buffer_count_precision_value	hexadecimal	nobody	0	0	left over: re
 memory.lm2	480	cell	load	nobody	0	0	left over	
 memory.lm2	556	cell	load	nobody	0	0	left over	
 message.lm2	78	arena_graph_view	plain	nobody	0	0	mail and Thread	
-modifiers.lm2	57	arena_head_children	mark	nobody	0	0	named only by a string literal equal to its name (stricter search: to check)	
+modifiers.lm2	57	arena_head_children	mark	nobody	0	0	"a word equal to the name, not a call (catalogue_rows.lm2:165: word := ""mark""): field-kind label; arena_head_children has no caller; other hits are MIX words"	
 numbers.lm2	654	buffer_count_value_to_int	machine	nobody	0	0	left over: removable by the stricter search (23 Dec, 6 proven in trial, this row in the list of 234)	
 operand.lm2	22	arena_slot_to_lmx	descriptor	nobody	0	0	left over: removable by the stricter search (23 Dec, 6 proven in trial, this row in the list of 234)	
 operand.lm2	34	arena_data_name_to_int	computed	nobody	0	0	left over: removable by the stricter search (23 Dec, 6 proven in trial, this row in the list of 234)	
 operand.lm2	57	row_to_int	allowed	nobody	0	0	left over: removable by the stricter search (23 Dec, 6 proven in trial, this row in the list of 234)	
-operand.lm2	78	left_right_allowed_to_int	usage	nobody	0	0	named only by a string literal equal to its name (stricter search: to check)	
+operand.lm2	78	left_right_allowed_to_int	usage	nobody	0	0	"a word equal to the name, not a call (test_native_syntax.py:200: self.assertEqual(ns.parse_line(""usage""), {""text"": ""usage""})): plain text value in a parser test; group has no caller anywhere"	
 orphan.lm2	29	ledger_to_ref_OrphanFields	fields	nobody	0	0	has live caller (stricter search: code or test reference)	
 parser_service.lm2	109	arena_service_request_home	reply	nobody	0	0	mail and Thread	
 parser_service.lm2	150	arena_service_graph_number_home	written	nobody	0	0	mail and Thread	
@@ -225,8 +225,8 @@ printer.lm2	879	arena_type	callable	nobody	0	0	waits for a slice	ONE-WRITER-2026
 printer.lm2	901	arena_name	callable	nobody	0	0	waits for a slice	ONE-WRITER-20261222.md
 process_deadline.lm2	74	returned	expire	nobody	0	0	has live caller	
 process_deadline.lm2	78	payload	watch	nobody	0	0	has live caller	
-record_words.lm2	26	RecordWord	code	nobody	0	0	named only by a string literal equal to its name (stricter search: to check)	
-records.lm2	171	owner_index_to_ref_ref	address	nobody	0	0	named only by a string literal equal to its name (stricter search: to check)	
+record_words.lm2	26	RecordWord	code	nobody	0	0	"a word equal to the name, not a call (catalogue.py:154: files[int(number) - 1] = {""code"": int(code), ""nodes"": [], ""diag"": []}): dict keys and a header comment; no code path calls RecordWord\code"	
+records.lm2	171	owner_index_to_ref_ref	address	nobody	0	0	"a word equal to the name, not a call (walk.lm2:10090: return: Walk\state_form_to_int\note(state ""address"")): form label stored as text by note for an unwritten form"	
 records.lm2	258	arena_value_source	assign	nobody	0	0	left over: removable by the stricter search (23 Dec, 6 proven in trial, this row in the list of 234)	
 retention.lm2	241	arena_to_ref_KernelArena	open	nobody	0	0	has live caller (stricter search: code or test reference)	
 retention.lm2	255	arena_records	memory	nobody	0	0	has live caller (stricter search: code or test reference)	
@@ -237,27 +237,27 @@ service.lm2	301	letter_arena_to_int	release	nobody	0	0	has live caller (stricter
 static.lm2	435	arena_type_result_to_int	sized	nobody	0	0	left over: removable by the stricter search (23 Dec, 6 proven in trial, this row in the list of 234)	
 static.lm2	446	arena_type_result_to_int	aligned	nobody	0	0	left over: removable by the stricter search (23 Dec, 6 proven in trial, this row in the list of 234)	
 static.lm2	635	arena_code_left_right_result_to_int	typed	nobody	0	0	has live caller (stricter search: code or test reference)	
-syntax_graph.lm2	73	arena_parent_type_name_names_count_source	group	nobody	0	0	named only by a string literal equal to its name (stricter search: to check)	
+syntax_graph.lm2	73	arena_parent_type_name_names_count_source	group	nobody	0	0	"a word equal to the name, not a call (walk.lm2:1397: if: Translator\arena_bytes_count_name_out_out_to_int\read(arena made\bytes made\used ""group"" @graph @detail) != 0): label printed in a refusal message; the read method only prints it"	
 sys.lm2	33	sys	translate	nobody	0	0	waits for a slice	work_plan.md
 tables.lm2	53	head	lookup	nobody	0	0	has live caller (stricter search: code or test reference)	
-thread.lm2	75	item_to_ref_lmx	first	nobody	0	0	named only by a string literal equal to its name (stricter search: to check)	
-thread.lm2	77	item_to_ref_lmx	next	nobody	0	0	named only by a string literal equal to its name (stricter search: to check)	
-thread.lm2	171	arena_item_graph_mail_schedule	bind	nobody	0	0	named only by a string literal equal to its name (stricter search: to check)	
+thread.lm2	75	item_to_ref_lmx	first	nobody	0	0	"a word equal to the name, not a call (parser-set-reference.txt:1160: frame head=""first"" body=structure fields=3): local variable declared first :int in a parser test, not the group's method"	
+thread.lm2	77	item_to_ref_lmx	next	nobody	0	0	"a word equal to the name, not a call (parser-set-reference.txt:1692: frame head=""next"" body=structure fields=0): member of numbers in a parse-only test; no kernel call reaches this group method"	
+thread.lm2	171	arena_item_graph_mail_schedule	bind	nobody	0	0	"a word equal to the name, not a call (catalogue.json:433: ""bind"",): search alias of a spec operation in catalogue.json; not an LMX call"	
 thread.lm2	615	returned	escape	nobody	0	0	left over: removable by the stricter search (23 Dec, 6 proven in trial, this row in the list of 234)	
 thread.lm2	622	returned	abort	nobody	0	0	left over: removable by the stricter search (23 Dec, 6 proven in trial, this row in the list of 234)	
 thread_mail.lm2	87	ThreadMail	admission	nobody	0	0	has live caller (stricter search: code or test reference)	
-tool.lm2	46	path	name	nobody	0	0	named only by a string literal equal to its name (stricter search: to check)	
+tool.lm2	46	path	name	nobody	0	0	"a word equal to the name, not a call (walk.lm2:7400: return: Walk\state_form_to_int\note(state ""name"")): form label, dict key, or query field in all 125; no LMX path or join"	
 translator.lm2	416	arena_entries_to_ref_lmx	translate	nobody	0	0	has live caller (stricter search: code or test reference)	
 types.lm2	29	arena_meta_size_pointer_structure_character_integer_unsigned_integer_long_integer_real_characters_absent_size_message_thread_type_expression_size	build	nobody	1	1	has caller (leaves the list)	
 types.lm2	687	arena_word_lmx_to_int	test	nobody	0	0	has live caller (stricter search: code or test reference)	
-types.lm2	1019	arena_record_to_ref_lmx	characters	nobody	0	0	named only by a string literal equal to its name (stricter search: to check)	
+types.lm2	1019	arena_record_to_ref_lmx	characters	nobody	0	0	"a word equal to the name, not a call (pair.lm2:1118: return: ""characters""): TYPE word returned as data; kernel calls to characters use another group"	
 types.lm2	1423	arena_to_ref_lmx	message_pointer	nobody	0	0	has live caller	
 unit.lm2	357	state_root_to_int	reach	nobody	0	0	left over: removable by the stricter search (23 Dec, 6 proven in trial, this row in the list of 234)	
 unit.lm2	971	state_holder_key_to_int	bench	nobody	0	0	left over: removable by the stricter search (23 Dec, 6 proven in trial, this row in the list of 234)	
 unit.lm2	1036	state_holder_key_to_int	modules	nobody	0	0	waits for a slice	BUILD-TOOL-20261218.md
 unit.lm2	1105	state_holder_key_to_int	groups	nobody	0	0	has live caller (stricter search: code or test reference)	
 unit.lm2	1184	state_holder_key_to_int	methods	nobody	0	0	left over	
-unit.lm2	1232	state_holder_to_int	depth	nobody	0	0	named only by a string literal equal to its name (stricter search: to check)	
+unit.lm2	1232	state_holder_to_int	depth	nobody	0	0	"a word equal to the name, not a call (walk.lm2:4138: return: Walk\state_form_to_int\note(state ""depth"")): all 22 are form labels, field-kind labels or word lists"	
 unit.lm2	1325	state_slot_to_int	nested	nobody	0	0	has live caller (stricter search: code or test reference)	
 unit.lm2	1732	key_to_int	bars	nobody	0	0	left over: removable by the stricter search (23 Dec, 6 proven in trial, this row in the list of 234)	
 unit_check.lm2	15	text_count_to_int	undefined	nobody	0	0	left over: removable by the stricter search (23 Dec, 6 proven in trial, this row in the list of 234)	

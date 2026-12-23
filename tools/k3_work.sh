@@ -24,7 +24,7 @@
 # Exit: 0 made; 2 a wrong call or no temporary folder; 3 the agent has no folder; 4 a folder is there that is no checkout;
 #      5 the commit or a part of the tree is not there; 6 the checkout is not made.
 set -u
-PARTS="lmx-dev/kernel-3 seed tools/lmx_dev tools/k3_work.sh html/LMX_grammar.en.md html/LMX_semantics.en.md"
+PARTS="lmx-dev/kernel-3 seed tools/lmx_dev tools/k3_work.sh html/LMX_grammar.en.md html/LMX_semantics.en.md third_party/sljit"
 BASE=
 STAGE=
 LIST=

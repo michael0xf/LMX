@@ -75,6 +75,7 @@ if [ -n "$LAID" ]; then
     # the modules of the tool stand in the program file of src/tool; a test that names one takes them, without the root lines
     grep -v '^[A-Za-z_][A-Za-z0-9_\\]*(' "$LAID/tool/tool-program.lm2" > "$view/lmx-dev/kernel-3/kernel/tool_modules.lm2" || exit 2
     if [ -d "$CHECKOUT/tests" ]; then ln -s "$(cd "$CHECKOUT/tests" && pwd)" "$view/tests" || exit 2; fi
+    if [ -d "$CHECKOUT/third_party" ]; then ln -s "$(cd "$CHECKOUT/third_party" && pwd)" "$view/third_party" || exit 2; fi
     CHECKOUT=$view
     SOURCES="$view/lmx-dev/kernel-3"
 fi
@@ -89,6 +90,9 @@ export ATOMIC=/usr/lib/x86_64-linux-gnu/libatomic.so.1.2.0
 . "$HERE/target_row.sh"
 lmx_target "$(dirname "$TOOL")/lmx.build" "$ATOMIC"
 export CFLAGS LIBS LMX_CSOURCES HERE
+# a third-party library a case includes: where it stands is no fact of the target (plan 20, SLJIT)
+[ -d "$CHECKOUT/third_party/sljit/sljit_src" ] && CFLAGS="$CFLAGS -I$CHECKOUT/third_party/sljit/sljit_src"
+export CFLAGS LIBS
 
 # one case: arguments name file entry expected
 cat > "$OUT/one.sh" <<'SH'

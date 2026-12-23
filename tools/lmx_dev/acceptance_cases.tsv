@@ -487,3 +487,8 @@ decimal_add	decimal_add.lm2	NumbersDecimalAdd\check\run	0	two decimal inputs and
 decimal_sum	decimal_sum.lm2	NumbersDecimalSum\check\run	refused:15	a + b on two decimals: no row for this sign and these TYPEs
 type_word_names	type_word_names.lm2	TypeWordNames\run	0	the TYPE words int and decimal as names of members and of branches of case
 refused_local_decimal	refused_local_decimal.lm2	RefusedLocalDecimal\run	refused:15	a local named decimal: local_is_a_word, as a local named int
+array_list_self	array_list_self.lm2	ArrayListSelf\run	0	a list reads the Array it assigns
+sljit_int	sljit_int.lm2	SljitInt\run	0	SLJIT slice 1: a method over int from the graph of its L1, three answers (C, interpreter, SLJIT)
+nested_whole	nested_whole.lm2	NestedWhole\run	0	nested Structures assigned whole by a path
+door_text	door_text.lm2	DoorTextCheck\run	0	the text door: documents given to a running program and its answers
+platforms_asked	platforms_asked.lm2	PlatformsAsked\run	0	sys.translate asked by a running program judges by the platforms of its recipe

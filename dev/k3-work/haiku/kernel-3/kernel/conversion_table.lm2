@@ -167,7 +167,9 @@ immutable:
                 if: Types\item_to_ref_lmx\numeric(type) = 0
                     return: 0
                 fields :@KernelTypeFields (cast: (@KernelTypeFields) type\storage)
-                return: fields\width_rank
+                if: fields\width_rank = 0
+                    return: 0
+                return: (fields\width_rank)@
         ---
         # the kind of a conversion from one arithmetic TYPE to another by the rule (kind_of), or -1 where the rule gives none
         arithmetic_kind:

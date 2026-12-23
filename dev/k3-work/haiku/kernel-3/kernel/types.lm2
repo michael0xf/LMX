@@ -231,6 +231,7 @@ immutable:
                         fields\axes := (cast: (@@) Records\arena_description_bytes_alignment_source\write(arena pointer sizeof(@) sys.alignof(@) @empty))
                         fields\requirements := (cast: (@@) Records\arena_description_bytes_alignment_source\write(arena pointer sizeof(@) sys.alignof(@) @empty))
                         fields\numeric := (cast: (@@) Records\arena_description_bytes_alignment_source\write(arena pointer sizeof(@) sys.alignof(@) @empty))
+                        fields\width_rank := 0
                         fill_template :@ 0
                         fields\template := (cast: (@@) Records\arena_description_bytes_alignment_source\write(arena pointer sizeof(@) sys.alignof(@) @fill_template))
                         fields\rank := (cast: (@@) Records\arena_description_bytes_alignment_source\write(arena pointer sizeof(@) sys.alignof(@) @empty))
@@ -516,7 +517,9 @@ immutable:
                         description :@KernelLmx (cast: (@KernelLmx) slot@)
                         fields :@KernelTypeFields (cast: (@KernelTypeFields) description\storage)
                         (fields\numeric)@ := numeric
-                        fields\width_rank := width_rank
+                        if: width_rank != 0
+                            int_type :@KernelLmx Types\arena_to_ref_lmx\integer(arena)
+                            fields\width_rank := (cast: (@int) Records\arena_description_source\write(arena int_type @width_rank))
             ---
             spelled_bytes_alignment:
                 spelled :@char
@@ -579,6 +582,7 @@ immutable:
                 requirements_address :@ requirements
                 fields\requirements := (cast: (@@) Records\arena_description_source\write(arena pointer_type @requirements_address))
                 fields\numeric := (cast: (@@) Records\arena_description_source\write(arena pointer_type @empty))
+                fields\width_rank := 0
                 template_address :@ template
                 fields\template := (cast: (@@) Records\arena_description_source\write(arena pointer_type @template_address))
                 # the rank of a TYPE is the number of its axes, or the marker expression_size where the rank is computed

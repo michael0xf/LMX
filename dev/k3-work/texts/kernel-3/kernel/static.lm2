@@ -341,7 +341,8 @@ immutable:
             holding:
                 if: Static\arena_type_negative_magnitude_to_int\fits(arena Types\arena_to_ref_lmx\integer(arena) negative magnitude) != 0
                     return: Types\arena_to_ref_lmx\integer(arena)
-                if: Static\arena_type_negative_magnitude_to_int\fits(arena Literal\arena_spelled\system(arena "long") negative magnitude) != 0
+                # a number that a long has no room for on one platform of the product is a longlong on each
+                if: Static\arena_type_negative_magnitude_to_int\fits(arena Literal\arena_spelled\system(arena "long") negative magnitude) != 0 && Static\arena_type_magnitude_to_int\parted(arena Literal\arena_spelled\system(arena "long") magnitude) = 0
                     return: Literal\arena_spelled\system(arena "long")
                 if: Static\arena_type_negative_magnitude_to_int\fits(arena Literal\arena_spelled\system(arena "longlong") negative magnitude) != 0
                     return: Literal\arena_spelled\system(arena "longlong")
@@ -1046,7 +1047,7 @@ immutable:
                 result\floating := 0
                 if: left\type != 0 || (right != 0 && right\type != 0)
                     return: Static\outcomes\open
-                Static\value_to_int\decimal(left)
+                Static\value_to_int\base_ten(left)
                 if: right = 0
                     if: code = Static\operators\negation
                         result\magnitude := (cast: (ulonglong) (left\magnitude = 0ULL))
@@ -1057,7 +1058,7 @@ immutable:
                         Memory\destination_source_count\copy(result left sizeof(StaticValue))
                         result\negative := 1 - left\negative
                 else:
-                    Static\value_to_int\decimal(right)
+                    Static\value_to_int\base_ten(right)
                     Static\code_left_right_result_to_int\real(code left right result)
                 if: result\state != Static\states\known
                     return: Static\outcomes\open
@@ -1075,7 +1076,7 @@ immutable:
             value :@StaticValue
             return: int
             # an integer that no TYPE has chosen, as a floating number: the same sign and magnitude, an exponent of 0, then the coefficient without its trailing zeros; a number that is floating already stays. 0
-            decimal:
+            base_ten:
                 if: value\floating != 0
                     return: 0
                 value\floating := 1

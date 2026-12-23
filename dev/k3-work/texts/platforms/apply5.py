@@ -26,3 +26,17 @@ lay('literal.lm2', [(
 '''each; an open one is a longlong
                 # everywhere, which has the room on each platform: the C is one, whatever machine wrote it
 ''')])
+lay('static.lm2', [(
+'''                if: Static\\arena_type_negative_magnitude_to_int\\fits(arena Literal\\arena_spelled\\system(arena "long") negative magnitude) != 0
+                    return: Literal\\arena_spelled\\system(arena "long")
+''',
+'''                # a number that a long has no room for on one platform of the product is a longlong on each
+                if: Static\\arena_type_negative_magnitude_to_int\\fits(arena Literal\\arena_spelled\\system(arena "long") negative magnitude) != 0 && Static\\arena_type_magnitude_to_int\\parted(arena Literal\\arena_spelled\\system(arena "long") magnitude) = 0
+                    return: Literal\\arena_spelled\\system(arena "long")
+''')])
+lay('l1_emit_expr.lm2', [(
+'''                    if: plain = 0 && number = ((cast: (ulonglong) 1) << (8U * width - 1U))
+''',
+'''                    # a long of 4 bytes has its least value at 2^31: that number is written so on every machine
+                    if: plain = 0 && (number = ((cast: (ulonglong) 1) << (8U * width - 1U)) || (number = 2147483648ULL && Static\\arena_type_to_int\\rank(arena target) = 2))
+''')])

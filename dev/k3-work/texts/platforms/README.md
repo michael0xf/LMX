@@ -49,7 +49,9 @@ Every case translated by two tools, long of 8 and of 4 bytes (`../l1-and-c/cases
 What the trial cannot see: a pair that is one TYPE for both tools and two for a third set. By the profiles there is none.
 4. **Written and proved over 1f423c27c with slice 3** (`apply4.py`; three generations equal, C 51d0ec2d5d29cd95; 46 of 46 cases; main's C is the same but for one line, the new one). A written program knows the platforms of its recipe: `main` says them to its arena before the
    graph is read (`arena\platforms := 7`), the canonical arena has them from `Stub begin`, and every arena opened from it takes them; sys.translate asked by the program judges by them. Found by helper. Case platforms_asked.
-5. Open numbers (`apply5.py`), the next build: `2147483648` with no suffix is a longlong on every machine. It mends six rows of fold on Windows and the letters of sized_literals.
+5. **Written and proved over cd3ae8d89 with slices 3 and 4** (`apply5.py`; three generations equal, C 3ea1bb1ace01ecbd; 44 of 44 cases; main's C the same but for the line of slice 4). An open number too large for a long of 4 bytes is a longlong on every machine, written by a
+   digit or counted by the reader (`Static holding`); `(-2147483647L - 1)` is written so everywhere. sized_literals, signed_numbers, fold_bases, numbers_pairs: the C of both tools byte for byte. Six rows of fold's reference say longlong; the case signed_numbers asks sizeof(long).
+   On real Windows (haiku, j156, before slice 3): the C and the text parted in the numbers alone, `dev/k3-work/haiku/win32_table/signed-fold-windows.md`.
 
 ## The test of the rule over the whole table (23 December, slice 3 over 0874be3b3)
 
@@ -58,6 +60,7 @@ one number of one width, the letters alone differ. It is mended with `x :long 30
 
 ## Known and left
 
-- A plain number in a place, `x :long 3000000000`, is held in a record of the place's width: a tool that runs on Windows writes its low bits, one on the Mac or Linux the whole number. Compiled on one and
-  the same machine both give one value; a C written on Windows and compiled elsewhere would not. No case of the table has it.
+- **A number written as the first value of a long place,** `x :long 3000000000`, `u :ulong 5000000000`. Tried by the tool with a long of 4 bytes: `long x = -1294967296L`, and the TEXT of the program loses it too (`y :long -1294967296`). An
+  assignment is right (`x = 4000000000LL`). The cause: a declared place with a plain number IS its record {type value}, and the record has the width of the place on the machine of the tool. So it is no matter of printing: on a tool where long
+  has 4 bytes such a declaration must stay a declaration with an expression, as `x :long a + b` is, and that is the Builder's. Only a tool that runs on Windows does it; no case and no line of the kernel has it. To do after the door.
 - Rows 12, 13 of the list (a wide character above 0xFFFF, the digits of a float by the width) are not touched.

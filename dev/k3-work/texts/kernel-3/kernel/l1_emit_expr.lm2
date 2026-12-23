@@ -807,7 +807,8 @@ immutable:
                 least :int 0
                 if: radix = 10U && width > 0U && width <= 8U && data[width - 1U] >= 128 && Types\item_to_ref_lmx\numeric(target) = Types\arena_to_ref_lmx\signed_class(arena)
                     number := place - number
-                    if: plain = 0 && number = ((cast: (ulonglong) 1) << (8U * width - 1U))
+                    # a long of 4 bytes has its least value at 2^31: that number is written so on every machine
+                    if: plain = 0 && (number = ((cast: (ulonglong) 1) << (8U * width - 1U)) || (number = 2147483648ULL && Static\arena_type_to_int\rank(arena target) = 2))
                         least := 1
                         number := number - 1ULL
                         if: word\add("(-") != 0

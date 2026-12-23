@@ -204,7 +204,7 @@ immutable:
                 floating :int (cast: (int) (arm\floating != 0 || unread_floating != 0))
                 if: arm\type = 0 && unread = 0
                     if: floating != 0 && taken\floating = 0
-                        Static\value_to_int\decimal(taken)
+                        Static\value_to_int\base_ten(taken)
                         taken\floating := 1
                         made :@byte Fold\arena_value_to_ref_byte\finished(arena taken)
                         if: made = 0

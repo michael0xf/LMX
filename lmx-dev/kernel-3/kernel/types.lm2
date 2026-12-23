@@ -96,6 +96,9 @@ immutable:
                     roots\type_rows := (cast: (@@) Records\arena_description_bytes_alignment_source\write(arena pointer sizeof(@) sys.alignof(@) @empty))
                     if: roots\type_rows = 0
                         return: 0
+                    roots\type_index := (cast: (@@) Records\arena_description_bytes_alignment_source\write(arena pointer sizeof(@) sys.alignof(@) @empty))
+                    if: roots\type_index = 0
+                        return: 0
                     roots\names := (cast: (@@) Records\arena_description_bytes_alignment_source\write(arena pointer sizeof(@) sys.alignof(@) @empty))
                     if: roots\names = 0
                         return: 0
@@ -203,6 +206,7 @@ immutable:
                         previous := row
                         index += 1U
                     (roots\type_rows)@ := previous
+                    (roots\type_index)@ := 0
                     return: root
                 item_family_bytes_alignment_target:
                     @KernelLmx: item family
@@ -301,8 +305,11 @@ immutable:
                 if: system() != 0
                     return: 1
                 # this arena is complete here, and the arenas that are derived from it read it (the descriptors and their names) and never write it (CORE 7 #post-between-threads: «An `independent: immutable`
-                # operator cannot change its graph, and every L3 Thread may use it at the same time»): its two indexes are made now, so that no read of it makes one
+                # operator cannot change its graph, and every L3 Thread may use it at the same time»): its two name indexes and its index of the TYPE rows by target are made now, by its own Thread,
+                # so that no read of it makes one
                 if: Names\arena_to_ref_name_index\addresses(arena) = 0 || Names\arena_to_ref_name_index\spellings(arena) = 0
+                    return: 1
+                if: Types\arena_type_index\ready(arena roots) = 0
                     return: 1
                 return: 0
             # name, the literal families and the closed set of system TYPEs (core catalogue: the machine types, the dev
@@ -589,6 +596,17 @@ immutable:
                 if: links\next = 0
                     return: 1
                 (roots\type_rows)@ := row
+                # the derived index of the rows by target: the new row is the newest of its target, so it heads the chain of its slot
+                index :@KernelTypeIndex (cast: (@KernelTypeIndex) (roots\type_index)@)
+                if: index != 0
+                    if: index\count >= index\room
+                        (roots\type_index)@ := 0
+                    else:
+                        slot :size_t Names\address_to_size_t\hash((cast: (@) target)) & index\mask
+                        index\rows[index\count] := (cast: (@) item)
+                        index\links[index\count] := index\heads[slot]
+                        index\count := index\count + 1U
+                        index\heads[slot] := index\count
                 return: 0
             ---
         # The named reference in the system TYPE namespace. Its address is the name key.
@@ -1294,6 +1312,9 @@ immutable:
                 into\type_rows := (cast: (@@) Records\arena_description_bytes_alignment_source\write(arena from\pointer sizeof(@) sys.alignof(@) @empty))
                 if: into\type_rows = 0
                     return: 1
+                into\type_index := (cast: (@@) Records\arena_description_bytes_alignment_source\write(arena from\pointer sizeof(@) sys.alignof(@) @empty))
+                if: into\type_index = 0
+                    return: 1
                 into\names := (cast: (@@) Records\arena_description_bytes_alignment_source\write(arena from\pointer sizeof(@) sys.alignof(@) @empty))
                 if: into\names = 0
                     return: 1
@@ -1496,6 +1517,95 @@ immutable:
             intern:
                 return: arena_family_bytes_alignment_target_shape_requirements_template_rank\intern(arena arena_to_ref_lmx\characters(arena) sizeof(KernelLmx) sys.alignof(KernelLmx) element axes 0 0 0)
             ---
+        arena_type_index:
+            arena :@KernelArena
+            roots :@KernelRootFields
+            return: @KernelTypeIndex
+            # the derived index of the rows of a root's list by their target: each entry is the address of one row; the chain of a target (through the entries, from its slot) lists its rows newest first, as the list does, so its first row that matches is the first row of the list that matches
+            ready:
+                index :@KernelTypeIndex (cast: (@KernelTypeIndex) (roots\type_index)@)
+                if: index != 0
+                    return: index
+                return: Types\arena_type_index\build(arena roots)
+            build:
+                count :size_t 0U
+                row :@KernelLmx (cast: (@KernelLmx) (roots\type_rows)@)
+                while: row != 0
+                    link :@KernelLinkFields (cast: (@KernelLinkFields) row\storage)
+                    count := count + 1U
+                    row := (cast: (@KernelLmx) (link\next)@)
+                room :size_t 16U
+                while: room < count * 2U
+                    room := room * 2U
+                index :@KernelTypeIndex (cast: (@KernelTypeIndex) Arena\arena_count_alignment\allocate(arena sizeof(KernelTypeIndex) sys.alignof(KernelTypeIndex)))
+                if: index = 0
+                    return: 0
+                index\heads := (cast: (@size_t) Arena\arena_count_alignment\allocate(arena, room * sizeof(size_t), sys.alignof(size_t)))
+                index\links := (cast: (@size_t) Arena\arena_count_alignment\allocate(arena, room * sizeof(size_t), sys.alignof(size_t)))
+                index\rows := (cast: (@@) Arena\arena_count_alignment\allocate(arena, room * sizeof(@), sys.alignof(@)))
+                if: index\heads = 0 || index\links = 0 || index\rows = 0
+                    return: 0
+                Memory\destination_value_count\fill(index\heads, 0, room * sizeof(size_t))
+                at :size_t 0U
+                row := (cast: (@KernelLmx) (roots\type_rows)@)
+                while: row != 0
+                    listed :@KernelLinkFields (cast: (@KernelLinkFields) row\storage)
+                    index\rows[at] := (cast: (@) listed\value)
+                    at := at + 1U
+                    row := (cast: (@KernelLmx) (listed\next)@)
+                index\count := count
+                index\room := room
+                index\mask := room - 1U
+                while: count > 0U
+                    count := count - 1U
+                    item :@KernelLmx (cast: (@KernelLmx) index\rows[count])
+                    fields :@KernelTypeFields (cast: (@KernelTypeFields) item\storage)
+                    slot :size_t Names\address_to_size_t\hash((fields\target)@) & index\mask
+                    index\links[count] := index\heads[slot]
+                    index\heads[slot] := count + 1U
+                (roots\type_index)@ := (cast: (@) index)
+                return: index
+        ---
+        arena_type_index_check:
+            arena :@KernelArena
+            roots :@KernelRootFields
+            return: int
+            # a check for the tests, beside the names': every row of the list is in the chain of its target, and the chains hold as many entries as the list has rows; 0 where the index is not made
+            verify:
+                index :@KernelTypeIndex (cast: (@KernelTypeIndex) (roots\type_index)@)
+                if: index = 0
+                    return: 0
+                wrong :int 0
+                listed :size_t 0U
+                row :@KernelLmx (cast: (@KernelLmx) (roots\type_rows)@)
+                while: row != 0
+                    link :@KernelLinkFields (cast: (@KernelLinkFields) row\storage)
+                    item :@KernelLmx
+                    item := link\value
+                    fields :@KernelTypeFields (cast: (@KernelTypeFields) item\storage)
+                    listed := listed + 1U
+                    found :int 0
+                    slot :size_t Names\address_to_size_t\hash((fields\target)@) & index\mask
+                    entry :size_t index\heads[slot]
+                    while: entry != 0U
+                        if: index\rows[entry - 1U] = (cast: (@) item)
+                            found := 1
+                        entry := index\links[entry - 1U]
+                    if: found = 0
+                        wrong := wrong + 1
+                    row := (cast: (@KernelLmx) (link\next)@)
+                counted :size_t 0U
+                slot_all :size_t 0U
+                while: slot_all <= index\mask
+                    entry_all :size_t index\heads[slot_all]
+                    while: entry_all != 0U
+                        counted := counted + 1U
+                        entry_all := index\links[entry_all - 1U]
+                    slot_all := slot_all + 1U
+                if: counted != listed || index\count != listed
+                    wrong := wrong + 1
+                return: wrong
+        ---
         arena_family_bytes_alignment_target_shape_requirements_template_rank:
             arena :@KernelArena
             family :@KernelLmx
@@ -1578,14 +1688,30 @@ immutable:
                 if: canonical = 0 || canonical\root = 0
                     return: 0
                 roots :@KernelRootFields (cast: (@KernelRootFields) canonical\root\storage)
-                row :@KernelLmx 0
-                if: roots\type_rows != 0
-                    row := (cast: (@KernelLmx) (roots\type_rows)@)
-                while: row != 0
-                    link :@KernelLinkFields (cast: (@KernelLinkFields) row\storage)
-                    if: item_to_int\matches(link\value) != 0
-                        return: link\value
-                    row := (cast: (@KernelLmx) (link\next)@)
+                # the index of the canonical rows is read here and never made by a derived arena: the canonical arena makes it at its start (system), by its own Thread;
+                # its own asks may make it again, where it was dropped by its own act. Where it is 0, the rows are walked, as before
+                index :@KernelTypeIndex 0
+                if: arena = canonical
+                    index := Types\arena_type_index\ready(canonical roots)
+                else:
+                    index := (cast: (@KernelTypeIndex) (roots\type_index)@)
+                if: index != 0
+                    entry :size_t index\heads[Names\address_to_size_t\hash((cast: (@) target)) & index\mask]
+                    while: entry != 0U
+                        item :@KernelLmx
+                        item := (cast: (@KernelLmx) index\rows[entry - 1U])
+                        if: item_to_int\matches(item) != 0
+                            return: item
+                        entry := index\links[entry - 1U]
+                else:
+                    row :@KernelLmx 0
+                    if: roots\type_rows != 0
+                        row := (cast: (@KernelLmx) (roots\type_rows)@)
+                    while: row != 0
+                        link :@KernelLinkFields (cast: (@KernelLinkFields) row\storage)
+                        if: item_to_int\matches(link\value) != 0
+                            return: link\value
+                        row := (cast: (@KernelLmx) (link\next)@)
                 if: arena != canonical
                     return: Types\arena_family_bytes_alignment_target_shape_requirements_template_rank\made_here(arena family bytes alignment target shape requirements template rank)
                 return: 0
@@ -1594,12 +1720,22 @@ immutable:
                 if: arena = 0 || arena\root = 0 || template != 0 || requirements != 0 || rank != 0
                     return: 0
                 roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
-                row :@KernelLmx (cast: (@KernelLmx) (roots\type_rows)@)
-                while: row != 0
-                    link :@KernelLinkFields (cast: (@KernelLinkFields) row\storage)
-                    if: item_to_int\matches(link\value) != 0
-                        return: link\value
-                    row := (cast: (@KernelLmx) (link\next)@)
+                index :@KernelTypeIndex Types\arena_type_index\ready(arena roots)
+                if: index != 0
+                    entry :size_t index\heads[Names\address_to_size_t\hash((cast: (@) target)) & index\mask]
+                    while: entry != 0U
+                        item :@KernelLmx
+                        item := (cast: (@KernelLmx) index\rows[entry - 1U])
+                        if: item_to_int\matches(item) != 0
+                            return: item
+                        entry := index\links[entry - 1U]
+                else:
+                    row :@KernelLmx (cast: (@KernelLmx) (roots\type_rows)@)
+                    while: row != 0
+                        link :@KernelLinkFields (cast: (@KernelLinkFields) row\storage)
+                        if: item_to_int\matches(link\value) != 0
+                            return: link\value
+                        row := (cast: (@KernelLmx) (link\next)@)
                 return: 0
             intern:
                 if: arena = 0 || arena\ready = 0
@@ -1608,80 +1744,64 @@ immutable:
                 canonical := arena_to_ref_KernelArena\canonical(arena)
                 if: canonical = 0
                     return: 0
-                if: template != 0 || requirements != 0 || rank != 0
-                    return: Types\arena_family_bytes_alignment_target_shape_requirements_template_rank\canonical\intern(arena)
                 return: Types\arena_family_bytes_alignment_target_shape_requirements_template_rank\canonical\intern(arena)
             canonical:
-                canonical :@KernelArena
+                arena :@KernelArena
                 return: @KernelLmx
                 intern:
                     # the requirements and the rank of a row are nothing, or the marker of a count that is computed when the
                     # declaration runs: the depth after @ for the pointer family, the rank after an empty square for an Array
-                    if: requirements != 0 && Records\value\type_of((cast: (@byte) requirements)) != arena_to_ref_lmx\expression_size(canonical)
+                    if: requirements != 0 && Records\value\type_of((cast: (@byte) requirements)) != arena_to_ref_lmx\expression_size(arena)
                         return: 0
-                    if: rank != 0 && (Records\value\type_of((cast: (@byte) rank)) != arena_to_ref_lmx\expression_size(canonical) || family != arena_to_ref_lmx\characters(canonical))
+                    if: rank != 0 && (Records\value\type_of((cast: (@byte) rank)) != arena_to_ref_lmx\expression_size(arena) || family != arena_to_ref_lmx\characters(arena))
                         return: 0
-                    if: requirements != 0 && family != arena_to_ref_lmx\pointer(canonical)
+                    if: requirements != 0 && family != arena_to_ref_lmx\pointer(arena)
                         return: 0
                     if: alignment = 0U || (alignment & (alignment - 1U)) != 0U
                         return: 0
-                    literal :int (family = arena_to_ref_lmx\decimal(canonical) || family = arena_to_ref_lmx\hex(canonical) || family = arena_to_ref_lmx\octal(canonical) || family = arena_to_ref_lmx\quoted(canonical))
-                    if: literal = 0 && family != arena_to_ref_lmx\pointer(canonical) && family != arena_to_ref_lmx\characters(canonical) && family != arena_to_ref_lmx\absent_size(canonical) && family != arena_to_ref_lmx\structure(canonical)
+                    literal :int (family = arena_to_ref_lmx\decimal(arena) || family = arena_to_ref_lmx\hex(arena) || family = arena_to_ref_lmx\octal(arena) || family = arena_to_ref_lmx\quoted(arena))
+                    if: literal = 0 && family != arena_to_ref_lmx\pointer(arena) && family != arena_to_ref_lmx\characters(arena) && family != arena_to_ref_lmx\absent_size(arena) && family != arena_to_ref_lmx\structure(arena)
                         return: 0
                     # the description of a Structure of the source: a row of the family of lmx whose target is the Structure (a user Structure is the description of its values, semantics), the size and the alignment of a link
-                    if: family = arena_to_ref_lmx\structure(canonical) && (target = 0 || shape != 0 || bytes != sizeof(KernelLmx) || alignment != sys.alignof(KernelLmx))
+                    if: family = arena_to_ref_lmx\structure(arena) && (target = 0 || shape != 0 || bytes != sizeof(KernelLmx) || alignment != sys.alignof(KernelLmx))
                         return: 0
                     if: literal != 0
-                        if: Types\arena_type_to_int\scalar(canonical target) = 0 || bytes != Types\item\bytes(target) || alignment != Types\item\alignment(target) || shape != 0
+                        if: Types\arena_type_to_int\scalar(arena target) = 0 || bytes != Types\item\bytes(target) || alignment != Types\item\alignment(target) || shape != 0
                             return: 0
                         ---
-                    if: family = arena_to_ref_lmx\pointer(canonical) && (bytes != sizeof(@) || alignment != sys.alignof(@) || shape != 0)
+                    if: family = arena_to_ref_lmx\pointer(arena) && (bytes != sizeof(@) || alignment != sys.alignof(@) || shape != 0)
                         return: 0
                     # the counted rank `[](n)` is a template family with no written axes: the rank is
                     # computed when the declaration runs, the marker in the rank field
-                    if: family = arena_to_ref_lmx\characters(canonical) && (target = 0 || bytes != sizeof(KernelLmx) || alignment != sys.alignof(KernelLmx) || ((shape = 0 || length(shape) = 0U) && template = 0))
+                    if: family = arena_to_ref_lmx\characters(arena) && (target = 0 || bytes != sizeof(KernelLmx) || alignment != sys.alignof(KernelLmx) || ((shape = 0 || length(shape) = 0U) && template = 0))
                         return: 0
                     # absence of a value: of a scalar, a pointer or a reference to a Structure
-                    if: family = arena_to_ref_lmx\absent_size(canonical)
+                    if: family = arena_to_ref_lmx\absent_size(arena)
                         if: target = 0 || bytes != 0U || alignment != 1U || shape != 0
                             return: 0
                         target_fields :@KernelTypeFields (cast: (@KernelTypeFields) target\storage)
-                        if: Types\arena_type_to_int\scalar(canonical target) = 0 && target_fields\family != arena_to_ref_lmx\pointer(canonical) && target_fields\family != arena_to_ref_lmx\structure(canonical)
+                        if: Types\arena_type_to_int\scalar(arena target) = 0 && target_fields\family != arena_to_ref_lmx\pointer(arena) && target_fields\family != arena_to_ref_lmx\structure(arena)
                             return: 0
                         ---
-                    roots :@KernelRootFields (cast: (@KernelRootFields) canonical\root\storage)
-                    row :@KernelLmx (cast: (@KernelLmx) (roots\type_rows)@)
                     # Computed descriptions are fresh in the supplied frame/local
                     # arena. Equal text or equal counters never identify their scope.
-                    if: template != 0 || requirements != 0 || rank != 0
-                        row := 0
-                    while: row != 0
-                        link :@KernelLinkFields (cast: (@KernelLinkFields) row\storage)
-                        item :@KernelLmx
-                        item := link\value
-                        fields :@KernelTypeFields (cast: (@KernelTypeFields) item\storage)
-                        if: fields\family = family && (fields\bytes)@ = bytes && (fields\alignment)@ = alignment && (fields\target)@ = target && (cast: (@KernelLmx) (fields\requirements)@) = requirements && (cast: (@KernelLmx) (fields\rank)@) = rank
-                            if: left_right\equal((cast: (@KernelLmx) (fields\axes)@) shape) != 0
-                                if: template = 0 && (fields\template)@ = 0
-                                    return: item
-                            ---
-                        row := (cast: (@KernelLmx) (link\next)@)
+                    # The canonical row of the key is the first of the list that matches, found by find through the index of the rows by target
+                    if: template = 0 && requirements = 0 && rank = 0
+                        existing :@KernelLmx Types\arena_family_bytes_alignment_target_shape_requirements_template_rank\find(arena family bytes alignment target shape 0 0 0)
+                        if: existing != 0
+                            return: existing
                     # a reader of a derived arena never writes into the canonical one (CORE 7 #post-between-threads): the row the canonical arena has is that TYPE, and one
                     # that it lacks is made in the rows of the derived arena
-                    if: template = 0 && requirements = 0 && rank = 0
-                        already :@KernelLmx Types\arena_family_bytes_alignment_target_shape_requirements_template_rank\find(canonical family bytes alignment target shape 0 0 0)
-                        if: already != 0
-                            return: already
                     item :@KernelLmx
-                    item := Records\arena_description_parent_count\create(canonical, arena_to_ref_lmx\meta(canonical), canonical\root, sizeof(KernelTypeFields) / sizeof(@))
+                    item := Records\arena_description_parent_count\create(arena, arena_to_ref_lmx\meta(arena), arena\root, sizeof(KernelTypeFields) / sizeof(@))
                     if: item = 0
                         return: 0
                     saved_shape :@KernelLmx 0
                     if: shape != 0
-                        saved_shape := arena_source_parent\preserve(canonical shape item)
+                        saved_shape := arena_source_parent\preserve(arena shape item)
                         if: saved_shape = 0
                             return: 0
                         ---
-                    if: Types\arena_item_family_bytes_alignment_target_axes\link(canonical item family bytes alignment target saved_shape template requirements rank) != 0
+                    if: Types\arena_item_family_bytes_alignment_target_axes\link(arena item family bytes alignment target saved_shape template requirements rank) != 0
                         return: 0
                     return: item

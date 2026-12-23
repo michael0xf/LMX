@@ -72,6 +72,8 @@ immutable:
             # address) and the spelling table (the spelling of a text). They only find a row faster and never answer what a walk of the rows from the
             # newest would not; Names makes them again after a revert, a collection or a join dropped them
             names_index :@@, spellings_index :@@
+            # the derived index of the TYPE rows of a root by their target: the cell of a KernelTypeIndex, 0 until Types makes it; a walk of the list from the newest answers the same
+            type_index :@@
             # the marks of the roots that were prepared (OperatorRegistry): the cell of the newest KernelRootMark, 0 while no root was prepared; dropped as the indexes are
             root_marks :@@
         KernelLinkFields:
@@ -205,6 +207,11 @@ immutable:
         KernelNameIndex:
             slots :@@
             count :size_t, mask :size_t
+        KernelTypeIndex:
+            heads :@size_t
+            links :@size_t
+            rows :@@
+            count :size_t, room :size_t, mask :size_t
         # The activation context of the Thread of an arena, made at its first turn: the packet that enters it, the inputs of
         # the entry now running, and the turn body found (the graph, the row of its native entry, and the table searched
         # when there was no row)
@@ -596,6 +603,8 @@ immutable:
             top :size_t
             taken :int
             margin :size_t
+            # the slot of the place the last target named, 0 where the target was reached through a pointer
+            aimed_at :@@
             # the record that a write or a dereference found
             target :@byte
         # one activation: its group, its places (an ordinary Structure, each slot a {type value} record named in the table) and how many are filled, for each the cell that
@@ -607,6 +616,8 @@ immutable:
             declarers :@@
             type :@KernelLmx
             parent :@InterpreterFrame
+            # at the number of a place: 0 it holds its value, 1 its initial value is not made yet, 2 it is being made
+            unmade :@byte
         # a sign of the language: its word, its built-in syntactic uses, its priority where it takes two arguments or one
         # before it, whether it binds to the right, the priority an argument of its prefix form must have at least, and the kind it types
         # as (Operations kinds)

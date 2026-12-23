@@ -8430,7 +8430,7 @@ immutable:
                             return: 2
                         if: names_seen != 0
                             state\wanted := Names\arena_slot\lookup(arena cell)
-                            return: Walk\state_form_to_int\note(state "input_source_named")
+                            return: Walk\state_form_to_int\note(state "a declared value that names another input, to be computed in the method's frame")
                         return: Walk\state_slot_text_to_int\node(state (cast: (@@) pair\storage) + 1U text)
                     state\wanted := Names\arena_slot\lookup(arena cell)
                     return: Walk\state_form_to_int\note(state "input_source")
@@ -8452,7 +8452,7 @@ immutable:
                             return: 2
                         if: names_seen != 0
                             state\wanted := Names\arena_slot\lookup(arena cell)
-                            return: Walk\state_form_to_int\note(state "input_source_named")
+                            return: Walk\state_form_to_int\note(state "a declared value that names another input, to be computed in the method's frame")
                         return: Walk\state_slot_text_to_int\node(state last_cell text)
                     if: counted_cells = 2U
                         if: LowerOut\text_char_to_int\put(text '0') != 0

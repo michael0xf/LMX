@@ -4,8 +4,26 @@ Numbers that C does not have: `decimal`, `real`, big integers, `**`. Task: [STAR
 [fable_pc's sheet](../../k3-actors/fable/NUMBERS-LIBRARY-20261223.md). The Windows session's notes:
 [../numbers/README.md](../numbers/README.md).
 
-**Where it stands:** slice 0 (the three probes) is done on the Mac; (a) also on Linux and win32. No library code yet.
-Slice 1 waits for one decision: the kernel does not take a C TYPE as the result of a method.
+**Where it stands (the evening of 23 December).**
+
+- Slice 0, the three probes, is done on the Mac; (a) also on Linux and win32. What follows below is its report.
+- **Slice 1 of `Decimal` waits for one thing:** a C TYPE as the result of a method, which examples writes (opus). No face
+  through `out :@c.decQuad` is written meanwhile (fable_pc).
+- `**` of `int`, `double`, `ldouble` by an integer power: [libraries/numbers/power.lm2](lmx-dev/libraries/numbers/power.lm2),
+  its test ran on the Mac, exit 0.
+- The values of `decimal` by decNumber's C functions, ten checks known beforehand:
+  [tests/decimal_values.lm2](lmx-dev/libraries/numbers/tests/decimal_values.lm2) (mac-haiku), ran on the Mac, exit 0.
+- The rows of the three tables, as content: [TABLES.md](TABLES.md). The kernel has no place for them yet.
+- **For opus to merge:** [tools/](tools/) (the scripts read `sources:`, a case names them in `<test>.sources`),
+  `lmx-dev/libraries/` and [ACCEPTANCE-ROWS-numbers.tsv](ACCEPTANCE-ROWS-numbers.tsv). Not run in WSL.
+
+A test of the library on the Mac, from the root of the checkout:
+
+```sh
+python3 -B dev/k3-work/texts/window/window.py run --jobs 1 --minutes 1 "mac-numbers: test" -- \
+    sh dev/k3-work/mac-numbers/lmx-dev/libraries/numbers/tests/run.sh \
+    dev/k3-work/mac-numbers/lmx-dev/libraries/numbers/tests/power_check.lm2 NumbersPowerCheck build/mac-numbers/power
+```
 
 ## (a) TinyCC builds the C of decNumber: yes
 
@@ -19,8 +37,8 @@ with `-Wall`, `-c`: exit 0 and no message.
 
 A new field `sources: "decContext.c" "decQuad.c"` in a row of `targets:` is written by the tool into `lmx.build`
 (`mac.sources=decContext.c decQuad.c`), with no change of the kernel. `tools/lmx_dev/target_row.sh` reads only
-`switches` and `libraries`: the scripts would have to read `sources`. The row does not say where the files stand; the
-probe adds the folder and `-I` itself.
+`switches` and `libraries`; the copy in [tools/](tools/) reads `sources` too. A recipe names the files from the folder of
+the libraries (`decnumber/decQuad.c`), which the caller gives in `LMX_LIBRARIES`.
 
 ## (c) A place of a C TYPE by value
 

@@ -1,6 +1,6 @@
 # Control of catch_break.lm2: the throws, throw and catch lines are taken out and an ordinary if: stands in their place
 # (the failure is the sentinel -1 returned by step, tested by an ordinary if: where each catch stood). 0 when every check holds.
-CatchBreak:
+CatchBreakControl:
     Probe:
         value :int
         return: int

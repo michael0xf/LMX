@@ -3,7 +3,7 @@
 # container by an ordinary if: on the code after the call. Floor's list is the lowest
 # one, so the codes are fixed. Expected: 0, the value of the ordinary way.
 # The page asks for two things a pure copy chain cannot give together, so the holders are: Floor copies Pair (First, Second), Middle copies Swap (Second, First), and Top copies Middle's throws; the different order is what the test is for.
-ThrowsDepth:
+ThrowsDepthControl:
     return: int
     Pair:
         return: int

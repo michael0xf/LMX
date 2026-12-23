@@ -3,7 +3,7 @@
 # The counters sit in the DATA of the top group, because a nested method writes the place of the frame that owns it.
 # Expected, the ordinary way (the rules of catch_rethrow.lm2): calls 1, innerHandled 1, outerHandled 1, so run returns 0.
 # run returns 0 when all hold; 1 if calls is not 1, 2 if innerHandled is not 1, 3 if outerHandled is not 1.
-CatchRethrow:
+CatchRethrowControl:
     import: @layout
     calls :int 0
     innerHandled :int 0

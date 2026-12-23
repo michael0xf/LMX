@@ -3,22 +3,22 @@
 # run returns 0 when both hold; 1 if observed is not -3, 2 if reached is not 0.
 include: "<stddef.h>"
 
-GreetingFailures:
+TakenGreetingFailures:
     RetryGreeting
     SkipGreeting
 
-Greeting:
+TakenGreeting:
     value :int
     return: int
     checkedGreeting:
-        throws: copy(@GreetingFailures)
+        throws: copy(@TakenGreetingFailures)
         if: value = 0
             throw: RetryGreeting()
         if: value < 0
             throw: SkipGreeting(value)
         return: value
 
-Hello:
+TakenHello:
     observed :int 0
     reached :int 0
     return: int
@@ -29,14 +29,14 @@ Hello:
                 RetryGreeting:
                     first := 1
             ---
-            Greeting\checkedGreeting(first)
+            TakenGreeting\checkedGreeting(first)
         ---
             catch:
                 RetryGreeting:
                     second := 2
             ---
             reached := 1
-            Greeting\checkedGreeting(second)
+            TakenGreeting\checkedGreeting(second)
         catch:
             badValue :int
             SkipGreeting:
@@ -48,9 +48,9 @@ ThrowsValueTaken:
     return: int
     run:
         got :int 0
-        got := Hello\run()
-        if: Hello\observed != -3
+        got := TakenHello\run()
+        if: TakenHello\observed != -3
             return: 1
-        if: Hello\reached != 0
+        if: TakenHello\reached != 0
             return: 2
         return: 0

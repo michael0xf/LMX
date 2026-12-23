@@ -2,7 +2,7 @@
 # taken out. The failure is a sentinel -1 returned by step, tested by an ordinary `if:` where each catch stood.
 # It must run today and give the value of the ordinary way: 1111.
 # run returns 0 when the four checks at its end hold, and 1 to 4 for the first that fails (1 + 10 + 100 = 1111).
-CatchNestedBlocks:
+CatchNestedBlocksControl:
     Checker:
         value :int
         return: int

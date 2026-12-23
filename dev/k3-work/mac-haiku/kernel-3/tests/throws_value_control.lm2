@@ -2,7 +2,7 @@
 # Expected, the ordinary way: 12, from the same four calls with each handler once. run returns 0 when Hello gives 12, else 1.
 include: "<stddef.h>"
 
-GreetingControl:
+Block98GreetingControl:
     value :int
     failValue :int 0
     return: int
@@ -14,7 +14,7 @@ GreetingControl:
             return: -2
         return: value
 
-HelloControl:
+Block98HelloControl:
     return: int
     run:
         first :int 0
@@ -22,19 +22,19 @@ HelloControl:
         skipped :int 0
         got :int 0
         ---
-            got := GreetingControl\checkedGreeting(first)
+            got := Block98GreetingControl\checkedGreeting(first)
             if: got = -1
                 first := 1
-                got := GreetingControl\checkedGreeting(first)
+                got := Block98GreetingControl\checkedGreeting(first)
             if: got = -2
                 skipped := 1
         ---
         ---
             if: skipped = 0
-                got := GreetingControl\checkedGreeting(second)
+                got := Block98GreetingControl\checkedGreeting(second)
                 if: got = -1
                     second := 2
-                    got := GreetingControl\checkedGreeting(second)
+                    got := Block98GreetingControl\checkedGreeting(second)
                 if: got = -2
                     skipped := 1
         ---
@@ -45,7 +45,7 @@ ThrowsValueControl:
     return: int
     run:
         got :int 0
-        got := HelloControl\run()
+        got := Block98HelloControl\run()
         if: got != 12
             return: 1
         return: 0

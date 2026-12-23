@@ -1,24 +1,24 @@
-# tests/throws_value.lm2: the book's S 10.3.3 example (block 98: GreetingFailures, Greeting, Hello), with Hello giving first * 10 + second (texts' page 4, section A, row 1).
+# tests/throws_value.lm2: the book's S 10.3.3 example (block 98: Block98GreetingFailures, Block98Greeting, Block98Hello), with Block98Hello giving first * 10 + second (texts' page 4, section A, row 1).
 # Expected from the rule: 12. Each call made with 0 reaches its block's RetryGreeting handler, which sets the local; the call then starts again with the new actual. So each handler runs once and each call is made twice.
-# run returns 0 when Hello gives 12, else 1.
+# run returns 0 when Block98Hello gives 12, else 1.
 include: "<stddef.h>"
 
-GreetingFailures:
+Block98GreetingFailures:
     RetryGreeting
     SkipGreeting
 
-Greeting:
+Block98Greeting:
     value :int
     return: int
     checkedGreeting:
-        throws: copy(@GreetingFailures)
+        throws: copy(@Block98GreetingFailures)
         if: value = 0
             throw: RetryGreeting()
         if: value < 0
             throw: SkipGreeting(value)
         return: value
 
-Hello:
+Block98Hello:
     return: int
     run:
         int: first := 0, second := 0
@@ -27,13 +27,13 @@ Hello:
                 RetryGreeting:
                     first := 1
             ---
-            Greeting\checkedGreeting(first)
+            Block98Greeting\checkedGreeting(first)
         ---
             catch:
                 RetryGreeting:
                     second := 2
             ---
-            Greeting\checkedGreeting(second)
+            Block98Greeting\checkedGreeting(second)
         catch:
             badValue :int
             SkipGreeting:
@@ -45,7 +45,7 @@ ThrowsValue:
     return: int
     run:
         got :int 0
-        got := Hello\run()
+        got := Block98Hello\run()
         if: got != 12
             return: 1
         return: 0

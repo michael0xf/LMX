@@ -84,7 +84,7 @@ Mac M1, инструмент агента `mac` `~/.local/opt/lmx-mac-tool` (BAS
 | 68, :403 | 5.5 | фрагмент | «the value `1` belongs only to c» | `e068` → значение |
 | 69, :414 | 5.5 Computed declaration types | фрагмент | «T's value describes the type of arg and the result» (значения нет) | `k069alone` (объявления) переводится; `e069` → 15 `call_result identity` |
 | 70, :425 | 5.5 | фрагмент | «`T:` is a `[3]T` declaration group» (значения нет) | объявления переводятся; `e070` → 15 `call_result calculate` |
-| 71, :439 | 5.5 | фрагмент | «A computed description preserves its source expressions and lexical bindings» (значения нет) | объявления переводятся; `e071` → 15 `call_result identity` |
+| 71, :439 | 5.5 | фрагмент | «A computed description preserves its source expressions and lexical bindings» (значения нет) | объявления переводятся; `e071` (`identity(0.0, 2.5)`: первый вход — `sample`) → 15 `call_result identity` |
 | 72, :455 | 5.5.1 Structures and variables | фрагмент | «`Holder\model` is a pointer variable with the `Model` requirement» | `p_e072_alone` переводится; `e072` (читает `Holder\model\a`) → **C не собирается**: «'Holder' undeclared» |
 | 73, :483 | 5.5.2 Names and retained bodies | фрагмент | «Batch retains `put: 7`; this form calls put when Batch runs as CODE» (значения нет) | `e073` переводится и исполняется |
 | 74, :593 | 6.2 User operations and grouping | фрагмент | «`` `acceleration`8 `` yields 4, `` 8`acceleration` `` yields 16» — после регистрации, которой в блоке нет | объявления переводятся; `e074` (обычный вызов `acceleration(8, 3)`; 16 — мой вывод) → 15 `call_result acceleration` |
@@ -180,6 +180,13 @@ Mac M1, инструмент агента `mac` `~/.local/opt/lmx-mac-tool` (BAS
 **Блоки, где книга говорит только о форме дерева или о написании (значения нет, программ нет), 37:** 2, 3, 4, 5, 6, 10, 17,
 18, 19, 20, 21, 22, 25, 26, 27, 28, 29, 33, 35, 36, 37, 38, 39, 40, 41, 45, 46, 48, 50, 51, 52, 53, 54, 55, 56, 57, 59. Их
 чтение проверяет `tests/doc_examples.lm2`; здесь он не запускался.
+
+## Записано мной в `kernel-3/` (ещё не в ядре на main)
+
+`\` (ведущая обратная косая черта, :2179): `walk.lm2` от `154b0aa34`, поколения на M1 равны (продукты 2 и 3), случай
+`kernel-3/tests/lexical_path.lm2`. С этим ядром: 91 и 123 дают значения книги; 89 и 90 отказаны уже следующей формой
+(`declaration iterate` — объявление фактическим аргументом); блок 1 — `path_level place` (его `\place` называет локал метода,
+которого в области над методом нет). Отказаны по имени: вызов после `\`, метод или Structure после `\`, `\\x`.
 
 ## Отказы по словам (все порции): порядок для Sonnet
 

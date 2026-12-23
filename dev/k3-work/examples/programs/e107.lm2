@@ -1,6 +1,8 @@
 include: "<stddef.h>"
 
 # e107: example 106 (LMX_semantics.en.md:2126); example 107 (LMX_semantics.en.md:2143)
+include: "<math.h>"
+
 math:
     case:
         double:
@@ -21,6 +23,12 @@ E107:
         differs :int 0
         x :double 4.0
         T :lmx type(x)
-        math\(choose(T))\sqrt(x)
-        math\(choose(type(x)))\sqrt(x)
+        a :double math\(choose(T))\sqrt(x)
+        b :double math\(choose(type(x)))\sqrt(x)
+        if: a != 2.0
+            Platform\text_code\line("e107 through T" (cast: (int) (a)))
+            differs := 1
+        if: b != 2.0
+            Platform\text_code\line("e107 through type of x" (cast: (int) (b)))
+            differs := 1
         return: differs

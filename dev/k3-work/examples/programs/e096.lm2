@@ -19,6 +19,9 @@ E096:
     run:
         differs :int 0
         got :int LazyConditional\run()
+        catch:
+            NotChosen:
+                differs := 1
         if: got != 42
             Platform\text_code\line("e096 lazy conditional, book 42" (cast: (int) (got)))
             differs := 1

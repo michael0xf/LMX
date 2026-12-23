@@ -17,6 +17,7 @@ Greeting:
         return: value
 
 Hello:
+    return: int
     run:
         int: first := 0, second := 0
         ---
@@ -35,11 +36,15 @@ Hello:
             badValue :int
             SkipGreeting:
                 observed :int badValue
+        return: first * 10 + second
 
 E098:
     import: @layout
     return: int
     run:
         differs :int 0
-        Hello\run()
+        got :int Hello\run()
+        if: got != 12
+            Platform\text_code\line("e098 each handler once, first 1 second 2" (cast: (int) (got)))
+            differs := 1
         return: differs

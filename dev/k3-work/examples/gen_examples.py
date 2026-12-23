@@ -115,6 +115,9 @@ program("e093", [93, 94], "{e93}\n\n" + check("e093",
 
 program("e096", [96], "{e96}\n\n" + check("e096",
         "        got :int LazyConditional\\run()\n"
+        "        catch:\n"
+        "            NotChosen:\n"
+        "                differs := 1\n"
         "        CHECK[got][42][e096 lazy conditional, book 42]\n"))
 
 program("e099", [99], "{e99}\n\n" + check("e099",
@@ -291,7 +294,7 @@ program("e069", [69], "{e69}\n\n" + check("e069",
 program("e070", [70], "{e70}\n\n" + check("e070",
         "        got :int Arithmetic\\calculate(2, 3, 4)\n        CHECK[got][10][e070 2 times 3 plus 4]\n"))
 program("e071", [71], "{e71}\n\n" + check("e071",
-        "        got :double LikeSample\\identity(2.5)\n        CHECK[got][2.5][e071 identity of 2.5]\n"))
+        "        got :double LikeSample\\identity(0.0, 2.5)\n        CHECK[got][2.5][e071 identity of 2.5]\n"))
 program("e072", [72], "{e72}\n\n" + check("e072",
         "        CHECK[Holder\\model\\a][1][e072 Holder model a]\n"))
 program("e073", [73], "{e73}\n\n" + check("e073", "        Context\\Batch()\n"))
@@ -344,7 +347,11 @@ program("e095", [95], "checkIncrement:\n    return: int\n    run:\n        retur
 program("e097", [97], "{e97}\n\n" + check("e097", "        differs := 0\n"))
 lines = block(98).split("\n")
 assert lines[-1].strip() == "observed :int badValue"
-program("e098", [98], "{e98}\n\n" + check("e098", "        Hello\\run()\n"))
+text = block(98)
+assert "Hello:\n    run:\n" in text
+text = text.replace("Hello:\n    run:\n", "Hello:\n    return: int\n    run:\n", 1) + "\n        return: first * 10 + second"
+program("e098", [98], text + "\n\n" + check("e098",
+        "        got :int Hello\\run()\n        CHECK[got][12][e098 each handler once, first 1 second 2]\n"))
 lines = block(101).split("\n")
 assert len(lines) == 5
 program("e101", [101], "A:\n    return: int\n    m:\n        " + lines[0] + "\n        return: values[1][0]\n"
@@ -359,9 +366,15 @@ program("e103", [103], check("e103", "{e103|2}\n        CHECK[shortType != longe
 program("e104", [104], check("e104", "{e104|2}\n"))
 program("e105", [58, 105], "{e58}\n\n" + check("e105",
         "        got :int light\\(choose(type(pixel)))\\white()\n        CHECK[got][255][e105 int branch, 255]\n"))
-program("e106", [106], "{e106}\n\n" + check("e106",
-        "        got :double math\\double\\sqrt(4.0)\n        CHECK[got][2.0][e106 sqrt of 4]\n"))
-program("e107", [106, 107], "{e106}\n\n" + check("e107", "        x :double 4.0\n{e107|2}\n"))
+program("e106", [106], 'include: "<math.h>"\n\n{e106}\n\n' + check("e106",
+        "        got :double math\\case\\double\\sqrt(4.0)\n        CHECK[got][2.0][e106 sqrt of 4]\n"))
+program("r106_short", [106], 'include: "<math.h>"\n\n{e106}\n\n' + check("r106_short",
+        "        got :double math\\double\\sqrt(4.0)\n        differs := (cast: (int) (got - got))\n"))
+lines = block(107).split("\n")
+assert len(lines) == 3 and lines[1].startswith("math") and lines[2].startswith("math")
+program("e107", [106, 107], 'include: "<math.h>"\n\n{e106}\n\n' + check("e107",
+        "        x :double 4.0\n        " + lines[0] + "\n        a :double " + lines[1] + "\n        b :double " + lines[2] + "\n"
+        "        CHECK[a][2.0][e107 through T]\n        CHECK[b][2.0][e107 through type of x]\n"))
 program("e112", [112], "{e112}\n\n" + check("e112",
         "        CHECK[Copied\\x][5][e112 copied x, 5]\n        CHECK[Copied\\y][8][e112 copied y, 8]\n"))
 program("e114", [112, 114], "{e112}\n{e114}\n\n" + check("e114",

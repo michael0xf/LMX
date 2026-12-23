@@ -4,20 +4,21 @@
 # bootstrap requires one top-level package Structure per input and Memory is already one. libatomic declares
 # the pointer arguments const volatile; a prototype states @, and the machine call is the same (volatile is a
 # difference of spelling only).
-prototype:
-    __atomic_load:
-        size :size_t
-        place :@
-        result :@
-        order :int
-    __atomic_store:
-        size :size_t
-        place :@
-        value :@
-        order :int
-    __atomic_exchange:
-        size :size_t
-        place :@
-        value :@
-        result :@
-        order :int
+immutable:
+    prototype:
+        __atomic_load:
+            size :size_t
+            place :@
+            result :@
+            order :int
+        __atomic_store:
+            size :size_t
+            place :@
+            value :@
+            order :int
+        __atomic_exchange:
+            size :size_t
+            place :@
+            value :@
+            result :@
+            order :int

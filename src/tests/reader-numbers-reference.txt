@@ -458,12 +458,10 @@ structure fields=1
 ~(-5)
 structure fields=1
   atom "4"
-== fold_a_bit_operation_on_a_negative_open_number_stays 9 89 2
+== fold_a_bit_operation_on_a_negative_open_number_is_of_its_bits 9 32 2
 -1 & 255
 structure fields=1
-  frame head="&" body=structure fields=2
-    atom "-1"
-    atom "255"
+  atom "255"
 == fold_a_sum_that_a_binary_floating_number_cannot_hold_is_exact 10 32 2
 0.1 + 0.2
 structure fields=1

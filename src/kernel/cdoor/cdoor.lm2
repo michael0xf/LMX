@@ -1,20 +1,21 @@
 # The words of a door of the language: `c.T` names a TYPE or a function of C, `py.T` one of Python (CORE.md 0.4, component cdoor). The walk and the unit ask it by the name of a head.
-CDoor:
-    import: @layout
-    arena_name_to_int:
-        arena :@KernelArena
-        name :@KernelLmx
-        return: int
-        # where the tail of a door word starts, 0 where the name is none: `c.` or `py.` after a pointer series @
-        door:
-            if: name = 0 || length(name) = 0U || Printer\arena_name\composite(arena name) != 0
+immutable:
+    CDoor:
+        import: @layout
+        arena_name_to_int:
+            arena :@KernelArena
+            name :@KernelLmx
+            return: int
+            # where the tail of a door word starts, 0 where the name is none: `c.` or `py.` after a pointer series @
+            door:
+                if: name = 0 || length(name) = 0U || Printer\arena_name\composite(arena name) != 0
+                    return: 0
+                text :@char (cast: (@char) name\storage)
+                size_t: size := length(name), from := 0U
+                while: from < size && text[from] = '@'
+                    from := from + 1U
+                if: size - from >= 2U && text[from] = 'c' && text[from + 1U] = '.'
+                    return: (cast: (int) (from + 2U))
+                if: size - from >= 3U && text[from] = 'p' && text[from + 1U] = 'y' && text[from + 2U] = '.'
+                    return: (cast: (int) (from + 3U))
                 return: 0
-            text :@char (cast: (@char) name\storage)
-            size_t: size := length(name), from := 0U
-            while: from < size && text[from] = '@'
-                from := from + 1U
-            if: size - from >= 2U && text[from] = 'c' && text[from + 1U] = '.'
-                return: (cast: (int) (from + 2U))
-            if: size - from >= 3U && text[from] = 'p' && text[from + 1U] = 'y' && text[from + 2U] = '.'
-                return: (cast: (int) (from + 3U))
-            return: 0

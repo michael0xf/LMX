@@ -5,410 +5,411 @@ include: "<stddef.h>"
 # html/LMX_grammar.en.md#operators, "3.2 Operator tokens"): names, numbers, quoted characters and the signs of the
 # data grammar. A scanner reads no byte at or past end_index and answers where its token ends; an answer at start is
 # no token.
-Scan:
-    import: @layout
-    character:
-        character :char
-        return: int
-        is_hex_digit:
-            return: Text\value\is_decimal_digit(character) || (character >= 'a' && character <= 'f') || (character >= 'A' && character <= 'F')
-        # a byte that starts a word or a path segment: a word byte that is no digit, which starts a number
-        is_word_start_byte:
-            return: Text\value\is_word_byte(character) != 0 && Text\value\is_decimal_digit(character) = 0
-        ---
-    text_end_index_start_to_size_t:
-        const: text :@char
-        size_t: end_index start
-        return: size_t
-        # one operator or punctuation sign: := :: .: ** -> and the compound assignments are read whole (html/LMX_grammar.en.md#operators, "3.2 Operator tokens");
-        # == is no composite sign, so it reads as two = atoms, which the translator refuses
-        scan_registry_compact_atom_piece:
-            if: start >= end_index
-                return: start
-            if: start + 1U >= end_index
-                return: start + 1U
-            char: first := text[start], second := text[start + 1U]
-            if: first = second && signs_sign\among("<>*" first) && start + 2U < end_index && text[start + 2U] = '='
-                return: start + 3U
-            # the signs of two bytes: a sign before =, a doubled sign, -> and []
-            if: second = '=' && signs_sign\among(":!<>+-*/%&|^" first)
-                return: start + 2U
-            if: first = second && signs_sign\among("&|+-<>:*" first)
-                return: start + 2U
-            if: (first = '-' && second = '>') || (first = '[' && second = ']')
-                return: start + 2U
-            # the depth-one .: is one sign, while .:: and .:= keep their own reading
-            if: first = '.' && second = ':' && (start + 2U >= end_index || (text[start + 2U] != ':' && text[start + 2U] != '='))
-                return: start + 2U
-            return: start + 1U
-        signs_sign:
-            signs :@char
-            sign :char
+immutable:
+    Scan:
+        import: @layout
+        character:
+            character :char
             return: int
-            # whether sign stands in signs
-            among:
-                i :size_t 0U
-                while: signs[i] != 0
-                    if: signs[i] = sign
-                        return: 1
-                    i := i + 1U
-                return: 0
+            is_hex_digit:
+                return: Text\value\is_decimal_digit(character) || (character >= 'a' && character <= 'f') || (character >= 'A' && character <= 'F')
+            # a byte that starts a word or a path segment: a word byte that is no digit, which starts a number
+            is_word_start_byte:
+                return: Text\value\is_word_byte(character) != 0 && Text\value\is_decimal_digit(character) = 0
             ---
-        scan_c_char_token:
-            if: start >= end_index || text[start] != '\''
-                return: start
-            return: Scan\text_end_index_quote_index\scan_c_quoted_token(text end_index start)
-        # L'x' and L"s"; the letter alone where the quote does not close on its line
-        scan_c_prefixed_quote_token:
-            if: Scan\text_end_index_start_to_int\starts_c_prefixed_quote(text end_index start) = 0
-                return: start
-            quoted_end :size_t Scan\text_end_index_quote_index\scan_c_quoted_token(text, end_index, start + 1U)
-            if: quoted_end > start + 2U
-                return: quoted_end
-            return: start + 1U
-        # one compact token: a run such as @Model or p\field is split into such pieces
-        scan_compact_atom_piece:
-            if: start >= end_index
-                return: start
-            if: Scan\text_end_index_start_to_int\starts_c_prefixed_quote(text end_index start)
-                return: scan_c_prefixed_quote_token()
-            if: Scan\character\is_word_start_byte(text[start])
-                i :size_t (start + 1U)
-                while: i < end_index
-                    if: Text\value\is_word_byte(text[i]) != 0 || Scan\text_end_index_start_to_int\inner_dot(text end_index i) != 0
+        text_end_index_start_to_size_t:
+            const: text :@char
+            size_t: end_index start
+            return: size_t
+            # one operator or punctuation sign: := :: .: ** -> and the compound assignments are read whole (html/LMX_grammar.en.md#operators, "3.2 Operator tokens");
+            # == is no composite sign, so it reads as two = atoms, which the translator refuses
+            scan_registry_compact_atom_piece:
+                if: start >= end_index
+                    return: start
+                if: start + 1U >= end_index
+                    return: start + 1U
+                char: first := text[start], second := text[start + 1U]
+                if: first = second && signs_sign\among("<>*" first) && start + 2U < end_index && text[start + 2U] = '='
+                    return: start + 3U
+                # the signs of two bytes: a sign before =, a doubled sign, -> and []
+                if: second = '=' && signs_sign\among(":!<>+-*/%&|^" first)
+                    return: start + 2U
+                if: first = second && signs_sign\among("&|+-<>:*" first)
+                    return: start + 2U
+                if: (first = '-' && second = '>') || (first = '[' && second = ']')
+                    return: start + 2U
+                # the depth-one .: is one sign, while .:: and .:= keep their own reading
+                if: first = '.' && second = ':' && (start + 2U >= end_index || (text[start + 2U] != ':' && text[start + 2U] != '='))
+                    return: start + 2U
+                return: start + 1U
+            signs_sign:
+                signs :@char
+                sign :char
+                return: int
+                # whether sign stands in signs
+                among:
+                    i :size_t 0U
+                    while: signs[i] != 0
+                        if: signs[i] = sign
+                            return: 1
                         i := i + 1U
-                        continue
-                    # a Mix mark glued inside the word is cut out of it
-                    past :size_t Scan\text_end_index_start_to_size_t\glued_mark_end(text end_index i)
-                    if: past = 0U
-                        break
-                    i := past
-                return: i
-            # a leading sign is an operator; only an exponent takes its own sign
-            if: Scan\text_end_index_start_to_int\number_at(text end_index start) != 0
-                number_end :size_t start
-                Scan\text_end_index_start_out_end\scan_number_token(text end_index start @number_end)
-                return: number_end
-            if: text[start] = '\'' && Text\text_byte_count_index\starts_multiline_quote(text end_index start) = 0
-                return: scan_c_char_token()
-            return: scan_registry_compact_atom_piece()
-        # the end of the physical line that holds start
-        find_physical_line_end:
-            i :size_t start
-            while: i < end_index && Text\value\is_line_break(text[i]) = 0
-                i := i + 1U
-            return: i
-        # the length of the series of the byte at start
-        quote_run:
-            run :size_t 0U
-            while: start + run < end_index && text[start + run] = text[start]
-                run := run + 1U
-            return: run
-        count_line_breaks:
-            size_t: count := 0U, i := start
-            while: i < end_index
-                width :size_t Text\source_byte_count_index\line_break_width_at(text end_index i)
-                if: width != 0U
-                    count := count + 1U
-                    i := i + width
-                    continue
-                i := i + 1U
-            return: count
-        # the end of [start, end_index) without its trailing spaces and CRs
-        trimmed_end:
-            stop :size_t end_index
-            while: stop > start && (Text\value\is_horizontal_space(text[stop - 1U]) || text[stop - 1U] = '\r')
-                stop := stop - 1U
-            return: stop
-        # past the } of the Mix mark whose { is at start, its strings, characters, names, comments, blocks and inner marks
-        # passed whole; 0 where it never closes
-        mark_end:
-            const: source :@char text
-            size_t:
-                end := end_index
-                i := start
-                depth := 0U
-            while: i < end
-                past :size_t Scan\text_end_index_start_to_size_t\protected_end(source end i)
-                if: past > i
-                    i := past
-                    continue
-                if: source[i] = '{'
-                    depth := depth + 1U
-                if: source[i] = '}' && depth != 0U
-                    depth := depth - 1U
-                    if: depth = 0U
-                        return: i + 1U
-                    ---
-                i := i + 1U
-            return: 0U
-        # past the closed Mix marks that stand together at start inside a word: a byte of a word before the first and one after the
-        # last, no space between them (the author, 10 December: `fo{# c}r` is the one word `for`, the Mix cut out of it, in no
-        # field of the graph); start where the marks stand elsewhere or one never closes
-        glued_mark_end:
-            if: start = 0U || start >= end_index || text[start] != '{' || Text\value\is_word_byte(text[start - 1U]) = 0
-                return: 0U
-            i :size_t start
-            while: i < end_index && text[i] = '{'
-                past :size_t Scan\text_end_index_start_to_size_t\mark_end(text end_index i)
-                if: past = 0U
-                    return: 0U
-                i := past
-            if: i >= end_index || Text\value\is_word_byte(text[i]) = 0
-                return: 0U
-            return: i
-        # past a token a mark passes whole: a *** or === block, a string, a character, an exact name, or a comment up to
-        # its line break or the }; start where none begins there
-        protected_end:
-            const: source :@char text
-            size_t: end := end_index, first := start
-            here :char source[first]
-            if: (here = '=' || here = '*') && Scan\text_index_to_int\index_is_line_start(source first) != 0
-                past :size_t Scan\text_end_index_start_to_size_t\fence_block_end(source end first)
-                if: past > first
-                    return: past
+                    return: 0
                 ---
-            if: Text\text_byte_count_index\starts_multiline_quote(source end first) != 0
-                after :size_t 0U
-                if: Scan\text_end_index_start_out_end\find_multiline_quote_end(source end first @after) = 0
-                    return: end
-                return: after
-            prefixed :size_t Scan\text_end_index_start_to_size_t\scan_c_prefixed_quote_token(source end first)
-            if: prefixed > first
-                return: prefixed
-            if: here = '\''
-                return: Scan\text_end_index_start_to_size_t\scan_c_char_token(source end first)
-            i :size_t first
-            # the } of the mark ends its document, and so its comment
-            if: here = '#' && (Scan\text_end_index_start_to_int\comment_at(source end first) != 0 || (first + 1U < end && source[first + 1U] = '}'))
-                while: i < end && Text\value\is_line_break(source[i]) = 0 && source[i] != '}'
+            scan_c_char_token:
+                if: start >= end_index || text[start] != '\''
+                    return: start
+                return: Scan\text_end_index_quote_index\scan_c_quoted_token(text end_index start)
+            # L'x' and L"s"; the letter alone where the quote does not close on its line
+            scan_c_prefixed_quote_token:
+                if: Scan\text_end_index_start_to_int\starts_c_prefixed_quote(text end_index start) = 0
+                    return: start
+                quoted_end :size_t Scan\text_end_index_quote_index\scan_c_quoted_token(text, end_index, start + 1U)
+                if: quoted_end > start + 2U
+                    return: quoted_end
+                return: start + 1U
+            # one compact token: a run such as @Model or p\field is split into such pieces
+            scan_compact_atom_piece:
+                if: start >= end_index
+                    return: start
+                if: Scan\text_end_index_start_to_int\starts_c_prefixed_quote(text end_index start)
+                    return: scan_c_prefixed_quote_token()
+                if: Scan\character\is_word_start_byte(text[start])
+                    i :size_t (start + 1U)
+                    while: i < end_index
+                        if: Text\value\is_word_byte(text[i]) != 0 || Scan\text_end_index_start_to_int\inner_dot(text end_index i) != 0
+                            i := i + 1U
+                            continue
+                        # a Mix mark glued inside the word is cut out of it
+                        past :size_t Scan\text_end_index_start_to_size_t\glued_mark_end(text end_index i)
+                        if: past = 0U
+                            break
+                        i := past
+                    return: i
+                # a leading sign is an operator; only an exponent takes its own sign
+                if: Scan\text_end_index_start_to_int\number_at(text end_index start) != 0
+                    number_end :size_t start
+                    Scan\text_end_index_start_out_end\scan_number_token(text end_index start @number_end)
+                    return: number_end
+                if: text[start] = '\'' && Text\text_byte_count_index\starts_multiline_quote(text end_index start) = 0
+                    return: scan_c_char_token()
+                return: scan_registry_compact_atom_piece()
+            # the end of the physical line that holds start
+            find_physical_line_end:
+                i :size_t start
+                while: i < end_index && Text\value\is_line_break(text[i]) = 0
                     i := i + 1U
                 return: i
-            if: here != '"' && here != '`'
-                return: first
-            i := first + 1U
-            while: i < end
-                if: here = '"' && source[i] = '\\'
-                    width :size_t 0U
-                    if: i + 1U < end
-                        width := Text\source_byte_count_index\line_break_width_at(source, end, i + 1U)
+            # the length of the series of the byte at start
+            quote_run:
+                run :size_t 0U
+                while: start + run < end_index && text[start + run] = text[start]
+                    run := run + 1U
+                return: run
+            count_line_breaks:
+                size_t: count := 0U, i := start
+                while: i < end_index
+                    width :size_t Text\source_byte_count_index\line_break_width_at(text end_index i)
                     if: width != 0U
-                        i := i + 1U + width
-                    else:
-                        i := i + 2U
-                    ---
-                    continue
-                if: here = '`' && source[i] = '`' && i + 1U < end && source[i + 1U] = '`'
-                    i := i + 2U
-                    continue
-                i := i + 1U
-                if: source[i - 1U] = here
-                    break
-                ---
-            if: i > end
-                i := end
-            return: i
-        # past a *** or === block whose fence line starts at start, or start where no fence line stands there; end_index
-        # where it never closes
-        fence_block_end:
-            const: source :@char text
-            size_t: end := end_index, first := start
-            sign :char source[first]
-            size_t:
-                line_end := Scan\text_end_index_start_to_size_t\find_physical_line_end(source end first)
-                count := 0U
-            while: first + count < line_end && source[first + count] = sign
-                count := count + 1U
-            opens :int 0
-            if: sign = '='
-                opens := Scan\text_start_end_index_count_to_int\match_block_string_fence_line(source first line_end count)
-            else:
-                opens := Scan\text_start_end_index_count_to_int\match_raw_comment_fence_line(source first line_end count)
-            if: opens = 0
-                return: first
-            at :size_t line_end
-            while: at < end
-                at := at + Text\source_byte_count_index\line_break_width_at(source end at)
-                current :size_t Scan\text_end_index_start_to_size_t\find_physical_line_end(source end at)
-                closes :int 0
-                if: sign = '='
-                    closes := Scan\text_start_end_index_count_to_int\match_block_string_fence_line(source at current count)
-                else:
-                    closes := Scan\text_start_end_index_count_to_int\match_raw_comment_fence_line(source at current count)
-                if: closes != 0
-                    if: current >= end
-                        return: end
-                    return: current + Text\source_byte_count_index\line_break_width_at(source end current)
-                at := current
-            return: end
-        ---
-    text_end_index_start_to_int:
-        const: text :@char
-        size_t: end_index start
-        return: int
-        starts_c_prefixed_quote:
-            return: start + 1U < end_index && text[start] = 'L' && (text[start + 1U] = '\'' || text[start + 1U] = '"')
-        line_rest_is_horizontal_space:
-            i :size_t start
-            while: i < end_index
-                if: Text\value\is_horizontal_space(text[i]) = 0
-                    return: 0
-                i := i + 1U
-            return: 1
-        # a # opens a comment where a space, a tab, a line break or the end follows it (html/LMX_grammar.en.md#comments, "2.7 Comments and disabled source")
-        comment_at:
-            if: start >= end_index || text[start] != '#'
-                return: 0
-            return: start + 1U >= end_index || Text\value\is_field_space(text[start + 1U]) != 0
-        # a dot of the word before it: any but one before (, : or a sign other than a dot, so that a.b and a..b are one
-        # word while .(E) and .: stand apart (html/LMX_grammar.en.md#foreign, "7.3 Dots inside a word"; the author, 8 December: a dot path is a check of compilation)
-        inner_dot:
-            if: start >= end_index || text[start] != '.'
-                return: 0
-            return: start + 1U >= end_index || text[start + 1U] = '.' || (text[start + 1U] != '(' && Text\value\is_sign(text[start + 1U]) = 0)
-        # a number is never a head (the author, 8 December)
-        number_at:
-            return: start < end_index && (Text\value\is_decimal_digit(text[start]) != 0 || (text[start] = '.' && start + 1U < end_index && Text\value\is_decimal_digit(text[start + 1U]) != 0))
-        ---
-    # numbers as C writes them, with their suffix letters: decimal with fraction and exponent, hexadecimal with a binary
-    # exponent
-    text_end_index_start_out_end:
-        const: text :@char
-        size_t: end_index start
-        out_end :@size_t
-        return: int
-        # past the number at start, with the answer 1; 0 with out_end at start where none stands. A number runs as a C
-        # preprocessing number: from its digit, or a dot and a digit, through the bytes of a word, a dot that ( does not
-        # follow and a sign right after e, E, p or P (html/LMX_grammar.en.md#numbers, "1.3 Numbers")
-        scan_number_token:
-            out_end@ := start
-            if: Scan\text_end_index_start_to_int\number_at(text end_index start) = 0
-                return: 0
-            i :size_t (start + 1U)
-            while: i < end_index
-                here :char text[i]
-                if: Text\value\is_word_byte(here) != 0 || (here = '.' && (i + 1U >= end_index || text[i + 1U] != '('))
-                    i := i + 1U
-                    continue
-                glued :size_t Scan\text_end_index_start_to_size_t\glued_mark_end(text end_index i)
-                if: glued != 0U
-                    i := glued
-                    continue
-                before :char text[i - 1U]
-                if: (here != '+' && here != '-') || (before != 'e' && before != 'E' && before != 'p' && before != 'P')
-                    break
-                i := i + 1U
-            out_end@ := i
-            return: 1
-        # past the closing series of the raw string at start; 0 and end_index where it does not close
-        find_multiline_quote_end:
-            length :size_t (cast: (size_t) Text\text_byte_count_index\starts_multiline_quote(text end_index start))
-            if: length = 0U
-                out_end@ := start
-                return: 0
-            i :size_t (start + length)
-            while: i < end_index
-                if: text[i] = text[start]
-                    run :size_t Scan\text_end_index_start_to_size_t\quote_run(text end_index i)
-                    if: run = length
-                        out_end@ := i + length
-                        return: 1
-                    # a series longer than the opening gives one character less and never closes
-                    if: run > length
-                        i := i + (run - 1U)
+                        count := count + 1U
+                        i := i + width
                         continue
-                    i := i + run
-                    continue
-                i := i + 1U
-            out_end@ := end_index
-            return: 0
-    ---
-    text_end_index_quote_index:
-        const: text :@char
-        size_t: end_index quote_index
-        return: size_t
-        # a character or string literal: past its closing quote; one byte where it does not close on its line
-        scan_c_quoted_token:
-            if: quote_index >= end_index || (text[quote_index] != '\'' && text[quote_index] != '"')
-                return: quote_index
-            i :size_t (quote_index + 1U)
-            while: i < end_index
-                if: text[i] = '\\' && i + 1U < end_index
-                    width :size_t Text\source_byte_count_index\line_break_width_at(text, end_index, i + 1U)
-                    if: width > 0U
-                        i := i + 1U + width
-                    else:
-                        i := i + 2U
+                    i := i + 1U
+                return: count
+            # the end of [start, end_index) without its trailing spaces and CRs
+            trimmed_end:
+                stop :size_t end_index
+                while: stop > start && (Text\value\is_horizontal_space(text[stop - 1U]) || text[stop - 1U] = '\r')
+                    stop := stop - 1U
+                return: stop
+            # past the } of the Mix mark whose { is at start, its strings, characters, names, comments, blocks and inner marks
+            # passed whole; 0 where it never closes
+            mark_end:
+                const: source :@char text
+                size_t:
+                    end := end_index
+                    i := start
+                    depth := 0U
+                while: i < end
+                    past :size_t Scan\text_end_index_start_to_size_t\protected_end(source end i)
+                    if: past > i
+                        i := past
+                        continue
+                    if: source[i] = '{'
+                        depth := depth + 1U
+                    if: source[i] = '}' && depth != 0U
+                        depth := depth - 1U
+                        if: depth = 0U
+                            return: i + 1U
+                        ---
+                    i := i + 1U
+                return: 0U
+            # past the closed Mix marks that stand together at start inside a word: a byte of a word before the first and one after the
+            # last, no space between them (the author, 10 December: `fo{# c}r` is the one word `for`, the Mix cut out of it, in no
+            # field of the graph); start where the marks stand elsewhere or one never closes
+            glued_mark_end:
+                if: start = 0U || start >= end_index || text[start] != '{' || Text\value\is_word_byte(text[start - 1U]) = 0
+                    return: 0U
+                i :size_t start
+                while: i < end_index && text[i] = '{'
+                    past :size_t Scan\text_end_index_start_to_size_t\mark_end(text end_index i)
+                    if: past = 0U
+                        return: 0U
+                    i := past
+                if: i >= end_index || Text\value\is_word_byte(text[i]) = 0
+                    return: 0U
+                return: i
+            # past a token a mark passes whole: a *** or === block, a string, a character, an exact name, or a comment up to
+            # its line break or the }; start where none begins there
+            protected_end:
+                const: source :@char text
+                size_t: end := end_index, first := start
+                here :char source[first]
+                if: (here = '=' || here = '*') && Scan\text_index_to_int\index_is_line_start(source first) != 0
+                    past :size_t Scan\text_end_index_start_to_size_t\fence_block_end(source end first)
+                    if: past > first
+                        return: past
                     ---
-                    continue
-                if: text[i] = text[quote_index]
-                    return: i + 1U
-                if: Text\value\is_line_break(text[i])
-                    return: quote_index + 1U
-                i := i + 1U
-            return: quote_index + 1U
-    ---
-    # The lines of a source (P0-SCOPE step 3): the layout line, the *** and === blocks, the dash fence. A scan whose
-    # source still arrives answers more where the next byte is needed and goes on from its record.
-    region:
-        line :int 0, mark :int 1
-    token:
-        none :int 0
-        quoted :int 1
-        multiline_quote :int 2
-        c_quoted :int 3
-        comment :int 4
-        fence :int 5
-    stage:
-        opener :int 0, search :int 1
-    kind:
-        raw_comment :int 1, block_string :int 2
-    answer:
-        none :int 0
-        done :int 1
-        refused :int 2
-        more :int 3
-    dash:
-        none :int 0
-        fence :int 1
-        too_long :int 2
-        trailing_text :int 3
-    limit:
-        fence :size_t 80U
-    column:
-        column :size_t
-        return: size_t
-        tab_stop:
-            return: ((column / 8U) + 1U) * 8U
-    ---
-    text_index_to_int:
-        const: text :@char
-        index :size_t
-        return: int
-        index_is_line_start:
-            return: index = 0U || text[index - 1U] = '\n' || text[index - 1U] = '\r'
-    ---
-    text_start_end_index_count_to_int:
-        const: text :@char
-        size_t: start end_index count
-        return: int
-        # a line that is a block text fence of count signs, or a raw comment one: only spaces and tabs after them
-        match_block_string_fence_line:
-            return: sign\fence_line('=')
-        match_raw_comment_fence_line:
-            return: sign\fence_line('*')
-        sign:
-            sign :char
+                if: Text\text_byte_count_index\starts_multiline_quote(source end first) != 0
+                    after :size_t 0U
+                    if: Scan\text_end_index_start_out_end\find_multiline_quote_end(source end first @after) = 0
+                        return: end
+                    return: after
+                prefixed :size_t Scan\text_end_index_start_to_size_t\scan_c_prefixed_quote_token(source end first)
+                if: prefixed > first
+                    return: prefixed
+                if: here = '\''
+                    return: Scan\text_end_index_start_to_size_t\scan_c_char_token(source end first)
+                i :size_t first
+                # the } of the mark ends its document, and so its comment
+                if: here = '#' && (Scan\text_end_index_start_to_int\comment_at(source end first) != 0 || (first + 1U < end && source[first + 1U] = '}'))
+                    while: i < end && Text\value\is_line_break(source[i]) = 0 && source[i] != '}'
+                        i := i + 1U
+                    return: i
+                if: here != '"' && here != '`'
+                    return: first
+                i := first + 1U
+                while: i < end
+                    if: here = '"' && source[i] = '\\'
+                        width :size_t 0U
+                        if: i + 1U < end
+                            width := Text\source_byte_count_index\line_break_width_at(source, end, i + 1U)
+                        if: width != 0U
+                            i := i + 1U + width
+                        else:
+                            i := i + 2U
+                        ---
+                        continue
+                    if: here = '`' && source[i] = '`' && i + 1U < end && source[i + 1U] = '`'
+                        i := i + 2U
+                        continue
+                    i := i + 1U
+                    if: source[i - 1U] = here
+                        break
+                    ---
+                if: i > end
+                    i := end
+                return: i
+            # past a *** or === block whose fence line starts at start, or start where no fence line stands there; end_index
+            # where it never closes
+            fence_block_end:
+                const: source :@char text
+                size_t: end := end_index, first := start
+                sign :char source[first]
+                size_t:
+                    line_end := Scan\text_end_index_start_to_size_t\find_physical_line_end(source end first)
+                    count := 0U
+                while: first + count < line_end && source[first + count] = sign
+                    count := count + 1U
+                opens :int 0
+                if: sign = '='
+                    opens := Scan\text_start_end_index_count_to_int\match_block_string_fence_line(source first line_end count)
+                else:
+                    opens := Scan\text_start_end_index_count_to_int\match_raw_comment_fence_line(source first line_end count)
+                if: opens = 0
+                    return: first
+                at :size_t line_end
+                while: at < end
+                    at := at + Text\source_byte_count_index\line_break_width_at(source end at)
+                    current :size_t Scan\text_end_index_start_to_size_t\find_physical_line_end(source end at)
+                    closes :int 0
+                    if: sign = '='
+                        closes := Scan\text_start_end_index_count_to_int\match_block_string_fence_line(source at current count)
+                    else:
+                        closes := Scan\text_start_end_index_count_to_int\match_raw_comment_fence_line(source at current count)
+                    if: closes != 0
+                        if: current >= end
+                            return: end
+                        return: current + Text\source_byte_count_index\line_break_width_at(source end current)
+                    at := current
+                return: end
+            ---
+        text_end_index_start_to_int:
+            const: text :@char
+            size_t: end_index start
             return: int
-            fence_line:
-                if: count < 3U || count > Scan\limit\fence || start + count > end_index
-                    return: 0
-                i :size_t 0U
-                while: i < count
-                    if: text[start + i] != sign
+            starts_c_prefixed_quote:
+                return: start + 1U < end_index && text[start] = 'L' && (text[start + 1U] = '\'' || text[start + 1U] = '"')
+            line_rest_is_horizontal_space:
+                i :size_t start
+                while: i < end_index
+                    if: Text\value\is_horizontal_space(text[i]) = 0
                         return: 0
                     i := i + 1U
-                if: start + count < end_index && text[start + count] = sign
+                return: 1
+            # a # opens a comment where a space, a tab, a line break or the end follows it (html/LMX_grammar.en.md#comments, "2.7 Comments and disabled source")
+            comment_at:
+                if: start >= end_index || text[start] != '#'
                     return: 0
-                return: Scan\text_end_index_start_to_int\line_rest_is_horizontal_space(text, end_index, start + count)
-    ---
+                return: start + 1U >= end_index || Text\value\is_field_space(text[start + 1U]) != 0
+            # a dot of the word before it: any but one before (, : or a sign other than a dot, so that a.b and a..b are one
+            # word while .(E) and .: stand apart (html/LMX_grammar.en.md#foreign, "7.3 Dots inside a word"; the author, 8 December: a dot path is a check of compilation)
+            inner_dot:
+                if: start >= end_index || text[start] != '.'
+                    return: 0
+                return: start + 1U >= end_index || text[start + 1U] = '.' || (text[start + 1U] != '(' && Text\value\is_sign(text[start + 1U]) = 0)
+            # a number is never a head (the author, 8 December)
+            number_at:
+                return: start < end_index && (Text\value\is_decimal_digit(text[start]) != 0 || (text[start] = '.' && start + 1U < end_index && Text\value\is_decimal_digit(text[start + 1U]) != 0))
+            ---
+        # numbers as C writes them, with their suffix letters: decimal with fraction and exponent, hexadecimal with a binary
+        # exponent
+        text_end_index_start_out_end:
+            const: text :@char
+            size_t: end_index start
+            out_end :@size_t
+            return: int
+            # past the number at start, with the answer 1; 0 with out_end at start where none stands. A number runs as a C
+            # preprocessing number: from its digit, or a dot and a digit, through the bytes of a word, a dot that ( does not
+            # follow and a sign right after e, E, p or P (html/LMX_grammar.en.md#numbers, "1.3 Numbers")
+            scan_number_token:
+                out_end@ := start
+                if: Scan\text_end_index_start_to_int\number_at(text end_index start) = 0
+                    return: 0
+                i :size_t (start + 1U)
+                while: i < end_index
+                    here :char text[i]
+                    if: Text\value\is_word_byte(here) != 0 || (here = '.' && (i + 1U >= end_index || text[i + 1U] != '('))
+                        i := i + 1U
+                        continue
+                    glued :size_t Scan\text_end_index_start_to_size_t\glued_mark_end(text end_index i)
+                    if: glued != 0U
+                        i := glued
+                        continue
+                    before :char text[i - 1U]
+                    if: (here != '+' && here != '-') || (before != 'e' && before != 'E' && before != 'p' && before != 'P')
+                        break
+                    i := i + 1U
+                out_end@ := i
+                return: 1
+            # past the closing series of the raw string at start; 0 and end_index where it does not close
+            find_multiline_quote_end:
+                length :size_t (cast: (size_t) Text\text_byte_count_index\starts_multiline_quote(text end_index start))
+                if: length = 0U
+                    out_end@ := start
+                    return: 0
+                i :size_t (start + length)
+                while: i < end_index
+                    if: text[i] = text[start]
+                        run :size_t Scan\text_end_index_start_to_size_t\quote_run(text end_index i)
+                        if: run = length
+                            out_end@ := i + length
+                            return: 1
+                        # a series longer than the opening gives one character less and never closes
+                        if: run > length
+                            i := i + (run - 1U)
+                            continue
+                        i := i + run
+                        continue
+                    i := i + 1U
+                out_end@ := end_index
+                return: 0
+        ---
+        text_end_index_quote_index:
+            const: text :@char
+            size_t: end_index quote_index
+            return: size_t
+            # a character or string literal: past its closing quote; one byte where it does not close on its line
+            scan_c_quoted_token:
+                if: quote_index >= end_index || (text[quote_index] != '\'' && text[quote_index] != '"')
+                    return: quote_index
+                i :size_t (quote_index + 1U)
+                while: i < end_index
+                    if: text[i] = '\\' && i + 1U < end_index
+                        width :size_t Text\source_byte_count_index\line_break_width_at(text, end_index, i + 1U)
+                        if: width > 0U
+                            i := i + 1U + width
+                        else:
+                            i := i + 2U
+                        ---
+                        continue
+                    if: text[i] = text[quote_index]
+                        return: i + 1U
+                    if: Text\value\is_line_break(text[i])
+                        return: quote_index + 1U
+                    i := i + 1U
+                return: quote_index + 1U
+        ---
+        # The lines of a source (P0-SCOPE step 3): the layout line, the *** and === blocks, the dash fence. A scan whose
+        # source still arrives answers more where the next byte is needed and goes on from its record.
+        region:
+            line :int 0, mark :int 1
+        token:
+            none :int 0
+            quoted :int 1
+            multiline_quote :int 2
+            c_quoted :int 3
+            comment :int 4
+            fence :int 5
+        stage:
+            opener :int 0, search :int 1
+        kind:
+            raw_comment :int 1, block_string :int 2
+        answer:
+            none :int 0
+            done :int 1
+            refused :int 2
+            more :int 3
+        dash:
+            none :int 0
+            fence :int 1
+            too_long :int 2
+            trailing_text :int 3
+        limit:
+            fence :size_t 80U
+        column:
+            column :size_t
+            return: size_t
+            tab_stop:
+                return: ((column / 8U) + 1U) * 8U
+        ---
+        text_index_to_int:
+            const: text :@char
+            index :size_t
+            return: int
+            index_is_line_start:
+                return: index = 0U || text[index - 1U] = '\n' || text[index - 1U] = '\r'
+        ---
+        text_start_end_index_count_to_int:
+            const: text :@char
+            size_t: start end_index count
+            return: int
+            # a line that is a block text fence of count signs, or a raw comment one: only spaces and tabs after them
+            match_block_string_fence_line:
+                return: sign\fence_line('=')
+            match_raw_comment_fence_line:
+                return: sign\fence_line('*')
+            sign:
+                sign :char
+                return: int
+                fence_line:
+                    if: count < 3U || count > Scan\limit\fence || start + count > end_index
+                        return: 0
+                    i :size_t 0U
+                    while: i < count
+                        if: text[start + i] != sign
+                            return: 0
+                        i := i + 1U
+                    if: start + count < end_index && text[start + count] = sign
+                        return: 0
+                    return: Scan\text_end_index_start_to_int\line_rest_is_horizontal_space(text, end_index, start + count)
+        ---

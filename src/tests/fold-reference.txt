@@ -160,9 +160,9 @@ a + 1 / 0
 == static_open_complement_five_recomputed 3 16
 ~5
 -6<decimal int>
-== static_open_bit_and_negative_is_none_recomputed 9 8
+== static_open_bit_and_negative_is_of_its_bits_recomputed 9 17
 -1 & 255
-&<none>
+255<decimal int>
 == static_open_bit_and_unsigned_wide_recomputed 15 15
 0xFFFFFFFF & 1
 1<decimal int>

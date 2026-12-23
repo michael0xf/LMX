@@ -1,226 +1,227 @@
-Orphan:
-    import: @layout
-    status:
-        ok :int 0
-        invalid :int 1
-        owner_refused :int 2
-        deferred :int 3
-    arena_owner:
-        arena :@KernelArena
-        owner :@KernelLmx
-        return: @KernelLmx
-        create:
-            if: arena = 0 || Thread\item_to_ref_lmx\children(owner) = 0
-                return: 0
-            ledger :@KernelLmx RuntimeRecords\arena_parent_count\create_shape(arena, owner, sizeof(OrphanFields) / sizeof(@))
-            if: ledger = 0
-                return: 0
-            fields :@OrphanFields (cast: (@OrphanFields) ledger\storage)
-            fields\owner := RuntimeRecords\arena_value_to_ref_ref\make(arena owner)
-            fields\reclaimed := RuntimeRecords\arena_value_to_ref_size_t\make(arena 0U)
-            if: RuntimeRecords\item\complete(ledger) = 0
-                return: 0
-            return: ledger
-        ---
-    ledger_to_ref_OrphanFields:
-        ledger :@KernelLmx
-        return: @OrphanFields
-        fields:
-            if: ledger = 0 || length(ledger) != sizeof(OrphanFields) / sizeof(@) || ledger\storage = 0
-                return: 0
-            return: (cast: (@OrphanFields) ledger\storage)
-        ---
-    ledger_to_size_t:
-        ledger :@KernelLmx
-        return: size_t
-        count:
-            fields :@OrphanFields ledger_to_ref_OrphanFields\fields(ledger)
-            if: fields = 0
-                return: 0U
+immutable:
+    Orphan:
+        import: @layout
+        status:
+            ok :int 0
+            invalid :int 1
+            owner_refused :int 2
+            deferred :int 3
+        arena_owner:
+            arena :@KernelArena
             owner :@KernelLmx
-            owner := (cast: (@KernelLmx) (fields\owner)@)
-            size_t: index := 0U, total := 0U
-            while: index < Thread\item_to_size_t\count(owner)
-                child :@KernelLmx Thread\item_index\at(owner index)
-                thread :@ThreadFields Thread\item_to_ref_ThreadFields\fields(child)
-                if: thread != 0 && (thread\orphaned)@ != 0
-                    total += 1U
-                index += 1U
-            return: total
-        reclaimed:
-            fields :@OrphanFields ledger_to_ref_OrphanFields\fields(ledger)
-            if: fields = 0
-                return: 0U
-            return: (fields\reclaimed)@
-        ---
-    ledger_child_now_limit:
-        @KernelLmx: ledger child
-        ulong: now limit
-        return: int
-        adopt:
-            fields :@OrphanFields ledger_to_ref_OrphanFields\fields(ledger)
-            thread :@ThreadFields Thread\item_to_ref_ThreadFields\fields(child)
-            if: fields = 0 || thread = 0 || limit = 0U || (thread\orphaned)@ != 0
-                return: status\invalid
-            @KernelLmx: owner previous
-            owner := (cast: (@KernelLmx) (fields\owner)@)
-            previous := Thread\item_to_ref_lmx\parent(child)
-            if: previous = 0 || previous = owner
-                return: status\invalid
-            refused :int Reparent\child_proposed\preflight(child owner)
-            if: refused = Reparent\status\owner_refused
-                return: status\owner_refused
-            if: refused != Reparent\status\ok
-                return: status\invalid
-            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(owner)
-            if: arena = 0
-                return: status\invalid
-            # the checks of every step come first and change nothing: leaving the previous parent and joining the owner (the owner's
-            # manager and the child's schedule have no refusal that the steps below do not establish: the child is a member of the
-            # owner once appended, and its schedule is valid because its arena was read from it)
-            if: Thread\parent_child\removable(previous child) = 0 || Thread\arena_parent_child\addable(arena owner child) != 0
-                return: status\invalid
-            # the state of the child in its previous parent's registry is read before the first change: the owner's registration keeps it (repair 5)
-            carried :int Service\service_target\state(Thread\item_to_ref_lmx\service(previous) child)
-            # the first change is made of what the adoption allocates: the room in the owner with the record of the registration, made
-            # whole, and the capacity row of the previous parent's Array; it changes no membership
-            row :@KernelLmx Thread\arena_parent_child_to_ref_lmx\prepare(arena owner child)
-            if: row = 0 || Thread\parent_child\keep(previous child) != Thread\status\ok
-                return: status\invalid
-            # the changes have no checks and no rollback
-            Thread\parent_child\remove(previous child)
-            Thread\arena_parent_child_row\append(arena owner child row)
-            Service\service_target_value_to_int\set_state(Thread\item_to_ref_lmx\service(owner) child carried)
-            schedule :@KernelLmx (cast: (@KernelLmx) (thread\slot)@)
-            Schedule\item_now\wait(schedule now)
-            Manager\item_schedule\add(Thread\item_to_ref_lmx\manager(owner) schedule),
-            (thread\orphaned)@ := 1,
-            (thread\orphan_started)@ := now,
-            (thread\orphan_limit)@ := limit
-            return: status\ok
-        ---
-    owner_now:
-        owner :@KernelLmx
-        now :ulong
-        return: int
-        owner_child:
-            @KernelLmx: owner child
-            ulong: now
+            return: @KernelLmx
+            create:
+                if: arena = 0 || Thread\item_to_ref_lmx\children(owner) = 0
+                    return: 0
+                ledger :@KernelLmx RuntimeRecords\arena_parent_count\create_shape(arena, owner, sizeof(OrphanFields) / sizeof(@))
+                if: ledger = 0
+                    return: 0
+                fields :@OrphanFields (cast: (@OrphanFields) ledger\storage)
+                fields\owner := RuntimeRecords\arena_value_to_ref_ref\make(arena owner)
+                fields\reclaimed := RuntimeRecords\arena_value_to_ref_size_t\make(arena 0U)
+                if: RuntimeRecords\item\complete(ledger) = 0
+                    return: 0
+                return: ledger
+            ---
+        ledger_to_ref_OrphanFields:
+            ledger :@KernelLmx
+            return: @OrphanFields
+            fields:
+                if: ledger = 0 || length(ledger) != sizeof(OrphanFields) / sizeof(@) || ledger\storage = 0
+                    return: 0
+                return: (cast: (@OrphanFields) ledger\storage)
+            ---
+        ledger_to_size_t:
+            ledger :@KernelLmx
+            return: size_t
+            count:
+                fields :@OrphanFields ledger_to_ref_OrphanFields\fields(ledger)
+                if: fields = 0
+                    return: 0U
+                owner :@KernelLmx
+                owner := (cast: (@KernelLmx) (fields\owner)@)
+                size_t: index := 0U, total := 0U
+                while: index < Thread\item_to_size_t\count(owner)
+                    child :@KernelLmx Thread\item_index\at(owner index)
+                    thread :@ThreadFields Thread\item_to_ref_ThreadFields\fields(child)
+                    if: thread != 0 && (thread\orphaned)@ != 0
+                        total += 1U
+                    index += 1U
+                return: total
+            reclaimed:
+                fields :@OrphanFields ledger_to_ref_OrphanFields\fields(ledger)
+                if: fields = 0
+                    return: 0U
+                return: (fields\reclaimed)@
+            ---
+        ledger_child_now_limit:
+            @KernelLmx: ledger child
+            ulong: now limit
             return: int
-            reclaim:
+            adopt:
+                fields :@OrphanFields ledger_to_ref_OrphanFields\fields(ledger)
                 thread :@ThreadFields Thread\item_to_ref_ThreadFields\fields(child)
-                if: thread = 0 || (thread\orphaned)@ = 0
+                if: fields = 0 || thread = 0 || limit = 0U || (thread\orphaned)@ != 0
                     return: status\invalid
-                # not yet, not refused: the lane of the orphan has not ended, or its own children are not settled; the owner tries on a later step
-                if: Thread\item_to_int\lane_ended(child) = 0
-                    return: status\deferred
-                if: Thread\item_to_size_t\count(child) != 0U
-                    # the children of the orphan settle by their closing pass, as those of any closing Thread do
-                    closed :int Settle\item_arena_now\closing_children(child Thread\item_to_ref_KernelArena\arena(child) now)
-                    if: closed = Settle\status\deferred
-                        return: status\deferred
-                    if: closed != Settle\status\ok
-                        return: status\invalid
-                ---
-                arena :@KernelArena Thread\item_to_ref_KernelArena\arena(child)
+                @KernelLmx: owner previous
+                owner := (cast: (@KernelLmx) (fields\owner)@)
+                previous := Thread\item_to_ref_lmx\parent(child)
+                if: previous = 0 || previous = owner
+                    return: status\invalid
+                refused :int Reparent\child_proposed\preflight(child owner)
+                if: refused = Reparent\status\owner_refused
+                    return: status\owner_refused
+                if: refused != Reparent\status\ok
+                    return: status\invalid
+                arena :@KernelArena Thread\item_to_ref_KernelArena\arena(owner)
                 if: arena = 0
                     return: status\invalid
-                # the checks of every step come first and change nothing: the membership and registration to remove, the release of the arena
-                if: Thread\parent_child\removable(owner child) = 0 || Ownership\arena\releasable(arena) != 0
+                # the checks of every step come first and change nothing: leaving the previous parent and joining the owner (the owner's
+                # manager and the child's schedule have no refusal that the steps below do not establish: the child is a member of the
+                # owner once appended, and its schedule is valid because its arena was read from it)
+                if: Thread\parent_child\removable(previous child) = 0 || Thread\arena_parent_child\addable(arena owner child) != 0
                     return: status\invalid
-                # the first change is the capacity row of the owner's Array, made before the lane exits; it changes no membership
-                if: Thread\parent_child\keep(owner child) != Thread\status\ok
+                # the state of the child in its previous parent's registry is read before the first change: the owner's registration keeps it (repair 5)
+                carried :int Service\service_target\state(Thread\item_to_ref_lmx\service(previous) child)
+                # the first change is made of what the adoption allocates: the room in the owner with the record of the registration, made
+                # whole, and the capacity row of the previous parent's Array; it changes no membership
+                row :@KernelLmx Thread\arena_parent_child_to_ref_lmx\prepare(arena owner child)
+                if: row = 0 || Thread\parent_child\keep(previous child) != Thread\status\ok
                     return: status\invalid
-                # the changes: the lane exits first, the mail closes next (it refuses before it changes anything), then only forms without checks
+                # the changes have no checks and no rollback
+                Thread\parent_child\remove(previous child)
+                Thread\arena_parent_child_row\append(arena owner child row)
+                Service\service_target_value_to_int\set_state(Thread\item_to_ref_lmx\service(owner) child carried)
                 schedule :@KernelLmx (cast: (@KernelLmx) (thread\slot)@)
-                join_outcome :int RunningLane\schedule\join(schedule)
-                if: join_outcome = Manager\status\deferred
-                    return: status\deferred
-                if: join_outcome != 0
-                    return: status\invalid
-                # the orphaned child's activation context is its Thread's: closed before the first change of the block,
-                # because the statements after it have no rollback (a refusal here leaves everything as it was)
-                if: Thread\arena_item\close_context(arena) != 0
-                    return: status\invalid
-                if: (thread\mail)@ != 0
-                    if: ThreadMail\arena_item\close(arena child) != 0
-                        return: status\invalid
-                    ---
-                Thread\parent_child\remove(owner child),
-                (thread\orphaned)@ := 0,
-                (thread\orphan_started)@ := 0U,
-                (thread\orphan_limit)@ := 0U
-                Arena\arena\release(arena)
+                Schedule\item_now\wait(schedule now)
+                Manager\item_schedule\add(Thread\item_to_ref_lmx\manager(owner) schedule),
+                (thread\orphaned)@ := 1,
+                (thread\orphan_started)@ := now,
+                (thread\orphan_limit)@ := limit
                 return: status\ok
             ---
-        maintain:
-            index :size_t 0U
-            while: index < Thread\item_to_size_t\count(owner)
-                child :@KernelLmx Thread\item_index\at(owner index)
-                thread :@ThreadFields Thread\item_to_ref_ThreadFields\fields(child)
-                if: thread = 0
-                    return: status\invalid
-                reclaimed :int 0
-                if: (thread\orphaned)@ != 0
-                    if: Message\item_to_ref_MessageFields\fields(child) = 0 || (thread\orphan_limit)@ = 0U
+        owner_now:
+            owner :@KernelLmx
+            now :ulong
+            return: int
+            owner_child:
+                @KernelLmx: owner child
+                ulong: now
+                return: int
+                reclaim:
+                    thread :@ThreadFields Thread\item_to_ref_ThreadFields\fields(child)
+                    if: thread = 0 || (thread\orphaned)@ = 0
                         return: status\invalid
-                    if: Settle\item\ready(child) != 0
-                        if: Memory\flag\load(thread\success) != 0 || Clock\stamp_now\read((thread\orphan_started)@ now) >= (thread\orphan_limit)@
-                            reclaim_outcome :int owner_child\reclaim(owner child now)
-                            if: reclaim_outcome != status\ok && reclaim_outcome != status\deferred
-                                return: status\invalid
-                            if: reclaim_outcome = status\ok
-                                reclaimed := 1
+                    # not yet, not refused: the lane of the orphan has not ended, or its own children are not settled; the owner tries on a later step
+                    if: Thread\item_to_int\lane_ended(child) = 0
+                        return: status\deferred
+                    if: Thread\item_to_size_t\count(child) != 0U
+                        # the children of the orphan settle by their closing pass, as those of any closing Thread do
+                        closed :int Settle\item_arena_now\closing_children(child Thread\item_to_ref_KernelArena\arena(child) now)
+                        if: closed = Settle\status\deferred
+                            return: status\deferred
+                        if: closed != Settle\status\ok
+                            return: status\invalid
+                    ---
+                    arena :@KernelArena Thread\item_to_ref_KernelArena\arena(child)
+                    if: arena = 0
+                        return: status\invalid
+                    # the checks of every step come first and change nothing: the membership and registration to remove, the release of the arena
+                    if: Thread\parent_child\removable(owner child) = 0 || Ownership\arena\releasable(arena) != 0
+                        return: status\invalid
+                    # the first change is the capacity row of the owner's Array, made before the lane exits; it changes no membership
+                    if: Thread\parent_child\keep(owner child) != Thread\status\ok
+                        return: status\invalid
+                    # the changes: the lane exits first, the mail closes next (it refuses before it changes anything), then only forms without checks
+                    schedule :@KernelLmx (cast: (@KernelLmx) (thread\slot)@)
+                    join_outcome :int RunningLane\schedule\join(schedule)
+                    if: join_outcome = Manager\status\deferred
+                        return: status\deferred
+                    if: join_outcome != 0
+                        return: status\invalid
+                    # the orphaned child's activation context is its Thread's: closed before the first change of the block,
+                    # because the statements after it have no rollback (a refusal here leaves everything as it was)
+                    if: Thread\arena_item\close_context(arena) != 0
+                        return: status\invalid
+                    if: (thread\mail)@ != 0
+                        if: ThreadMail\arena_item\close(arena child) != 0
+                            return: status\invalid
                         ---
-                    else:
-                        if: Clock\stamp_now\read((thread\orphan_started)@ now) >= (thread\orphan_limit)@
-                            if: Thread\item_now_deadline\request(child now 0U) != 0 || Thread\item_now\close(child now) != 0
-                                return: status\invalid
-                            # the orphan is given back only once its children are settled (CORE §7, child-end-control-cells): the closing pass
-                            # settles them; while one stays unsettled the orphan keeps handoff_ready 0 and is given back at a later step
-                            closed :int Settle\item_arena_now\closing_children(child Thread\item_to_ref_KernelArena\arena(child) now)
-                            if: closed != Settle\status\ok && closed != Settle\status\deferred
-                                return: status\invalid
-                            if: closed = Settle\status\ok
-                                if: Thread\item_to_int\give_back(child) != Thread\status\ok
+                    Thread\parent_child\remove(owner child),
+                    (thread\orphaned)@ := 0,
+                    (thread\orphan_started)@ := 0U,
+                    (thread\orphan_limit)@ := 0U
+                    Arena\arena\release(arena)
+                    return: status\ok
+                ---
+            maintain:
+                index :size_t 0U
+                while: index < Thread\item_to_size_t\count(owner)
+                    child :@KernelLmx Thread\item_index\at(owner index)
+                    thread :@ThreadFields Thread\item_to_ref_ThreadFields\fields(child)
+                    if: thread = 0
+                        return: status\invalid
+                    reclaimed :int 0
+                    if: (thread\orphaned)@ != 0
+                        if: Message\item_to_ref_MessageFields\fields(child) = 0 || (thread\orphan_limit)@ = 0U
+                            return: status\invalid
+                        if: Settle\item\ready(child) != 0
+                            if: Memory\flag\load(thread\success) != 0 || Clock\stamp_now\read((thread\orphan_started)@ now) >= (thread\orphan_limit)@
+                                reclaim_outcome :int owner_child\reclaim(owner child now)
+                                if: reclaim_outcome != status\ok && reclaim_outcome != status\deferred
                                     return: status\invalid
+                                if: reclaim_outcome = status\ok
+                                    reclaimed := 1
+                            ---
+                        else:
+                            if: Clock\stamp_now\read((thread\orphan_started)@ now) >= (thread\orphan_limit)@
+                                if: Thread\item_now_deadline\request(child now 0U) != 0 || Thread\item_now\close(child now) != 0
+                                    return: status\invalid
+                                # the orphan is given back only once its children are settled (CORE §7, child-end-control-cells): the closing pass
+                                # settles them; while one stays unsettled the orphan keeps handoff_ready 0 and is given back at a later step
+                                closed :int Settle\item_arena_now\closing_children(child Thread\item_to_ref_KernelArena\arena(child) now)
+                                if: closed != Settle\status\ok && closed != Settle\status\deferred
+                                    return: status\invalid
+                                if: closed = Settle\status\ok
+                                    if: Thread\item_to_int\give_back(child) != Thread\status\ok
+                                        return: status\invalid
+                                    ---
                                 ---
                             ---
                         ---
+                    if: reclaimed = 0
+                        index += 1U
                     ---
-                if: reclaimed = 0
-                    index += 1U
-                ---
-            return: status\ok
-        ---
-    ledger_now:
-        ledger :@KernelLmx
-        now :ulong
-        return: int
-        maintain:
-            # the pass of the owner, with the orphans it reclaims counted in the ledger
-            fields :@OrphanFields ledger_to_ref_OrphanFields\fields(ledger)
-            if: fields = 0
-                return: status\invalid
-            owner :@KernelLmx
-            owner := (cast: (@KernelLmx) (fields\owner)@)
-            before :size_t ledger_to_size_t\count(ledger)
-            outcome :int owner_now\maintain(owner now)
-            (fields\reclaimed)@ += before - ledger_to_size_t\count(ledger)
-            return: outcome
-        ---
-    owner:
-        owner :@KernelLmx
-        return: int
-        release:
-            index :size_t 0U
-            while: index < Thread\item_to_size_t\count(owner)
-                child :@KernelLmx Thread\item_index\at(owner index)
-                thread :@ThreadFields Thread\item_to_ref_ThreadFields\fields(child)
-                if: thread = 0
+                return: status\ok
+            ---
+        ledger_now:
+            ledger :@KernelLmx
+            now :ulong
+            return: int
+            maintain:
+                # the pass of the owner, with the orphans it reclaims counted in the ledger
+                fields :@OrphanFields ledger_to_ref_OrphanFields\fields(ledger)
+                if: fields = 0
                     return: status\invalid
-                (thread\orphaned)@ := 0,
-                (thread\orphan_started)@ := 0U,
-                (thread\orphan_limit)@ := 0U
-                index += 1U
-            return: status\ok
+                owner :@KernelLmx
+                owner := (cast: (@KernelLmx) (fields\owner)@)
+                before :size_t ledger_to_size_t\count(ledger)
+                outcome :int owner_now\maintain(owner now)
+                (fields\reclaimed)@ += before - ledger_to_size_t\count(ledger)
+                return: outcome
+            ---
+        owner:
+            owner :@KernelLmx
+            return: int
+            release:
+                index :size_t 0U
+                while: index < Thread\item_to_size_t\count(owner)
+                    child :@KernelLmx Thread\item_index\at(owner index)
+                    thread :@ThreadFields Thread\item_to_ref_ThreadFields\fields(child)
+                    if: thread = 0
+                        return: status\invalid
+                    (thread\orphaned)@ := 0,
+                    (thread\orphan_started)@ := 0U,
+                    (thread\orphan_limit)@ := 0U
+                    index += 1U
+                return: status\ok

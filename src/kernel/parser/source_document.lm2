@@ -2,129 +2,130 @@ include: "<stddef.h>"
 
 # The source document that the Reader and the scanner fill (the record P0Document): its open and close, its first diagnostic,
 # the line and column of a place, the memory of a closed node and the writing of a word and of a number.
-Document:
-    import: @layout
-    arena_source_count:
-        arena :@KernelArena
-        const: source :@char
-        source_count :size_t
-        return: @P0Document
-        open:
-            scratch :@KernelArena Arena\chunk_size\create(4096U)
-            if: scratch = 0
-                return: 0
+immutable:
+    Document:
+        import: @layout
+        arena_source_count:
+            arena :@KernelArena
+            const: source :@char
+            source_count :size_t
+            return: @P0Document
+            open:
+                scratch :@KernelArena Arena\chunk_size\create(4096U)
+                if: scratch = 0
+                    return: 0
+                document :@P0Document
+                document := (cast: (@P0Document) Arena\arena_count_alignment\allocate(scratch sizeof(P0Document) sys.alignof(P0Document)))
+                message :@char (cast: (@char) Arena\arena_count_alignment\allocate(scratch 256U 1U))
+                if: document = 0 || message = 0
+                    Arena\arena\release(scratch)
+                    return: 0
+                message[0] := 0
+                document\arena := arena
+                document\scratch := scratch
+                document\source := (cast: (@char) source)
+                document\source_length := source_count
+                document\code := 0
+                document\line := 0U
+                document\column := 0U
+                document\message := message
+                document\root := 0
+                return: document
+        ---
+        document:
             document :@P0Document
-            document := (cast: (@P0Document) Arena\arena_count_alignment\allocate(scratch sizeof(P0Document) sys.alignof(P0Document)))
-            message :@char (cast: (@char) Arena\arena_count_alignment\allocate(scratch 256U 1U))
-            if: document = 0 || message = 0
-                Arena\arena\release(scratch)
-                return: 0
-            message[0] := 0
-            document\arena := arena
-            document\scratch := scratch
-            document\source := (cast: (@char) source)
-            document\source_length := source_count
-            document\code := 0
-            document\line := 0U
-            document\column := 0U
-            document\message := message
-            document\root := 0
-            return: document
-    ---
-    document:
-        document :@P0Document
-        # the graph holds nothing of the scratch arena
-        close:
-            if: document != 0
-                Arena\arena\release(document\scratch)
-    ---
-    document_code_line_column_message:
-        document :@P0Document
-        code :int
-        size_t: line column
-        const: message :@char
-        # the first diagnostic of a parse stays
-        set_diagnostic:
-            if: document = 0 || document\code != 0
-                return
-            document\code := code
-            document\line := line
-            document\column := column
-            size :size_t 0U
-            if: message != 0
-                size := Memory\text\measure(message)
-            if: size > 255U
-                size := 255U
-            buffer :@char document\message
-            if: size != 0U
-                Memory\destination_source_count\copy(buffer message size)
-            buffer[size] := 0
-    ---
-    document_bytes_alignment:
-        document :@P0Document
-        size_t: bytes alignment
-        return: @
-        # zeroed bytes of the scratch arena
-        zeroed:
-            made :@byte Arena\arena_count_alignment\allocate(document\scratch bytes alignment)
-            if: made != 0
-                Memory\destination_value_count\fill(made 0 bytes)
-            return: made
-    ---
-    document_to_int:
-        document :@P0Document
-        return: int
-        out_of_memory:
-            Document\document_code_line_column_message\set_diagnostic(document 1 0U 0U "out of memory while building the graph")
-            return: 1
-    ---
-    document_written:
-        document :@P0Document
-        const: written :@char
-        # more text at the end of the diagnostic message
-        append:
-            size_t: used := Memory\text\measure(document\message), size := Memory\text\measure(written)
-            if: size > 255U - used
-                size := 255U - used
-            Memory\destination_source_count\copy(document\message + used, written, size)
-            document\message[used + size] := 0
-    ---
-    document_number:
-        document :@P0Document
-        number :size_t
-        # a number in decimal at the end of the diagnostic message
-        append:
-            scale :size_t 1U
-            while: number / scale >= 10U
-                scale := scale * 10U
-            used :size_t Memory\text\measure(document\message)
-            while: scale != 0U && used < 255U
-                document\message[used] := (cast: (char) (48 + (cast: (int) (number / scale % 10U))))
-                used := used + 1U
-                scale := scale / 10U
-            document\message[used] := 0
-    ---
-    text_byte_count_index_base_line_base_column_out_line_out_column:
-        const: text :@char
-        size_t: byte_count index base_line base_column
-        @size_t: out_line out_column
-        position_in_slice:
-            size_t:
-                line := base_line
-                column := base_column
-                stop := index
-            if: stop > byte_count
-                stop := byte_count
-            i :size_t 0U
-            while: i < stop
-                width :size_t Text\source_byte_count_index\line_break_width_at(text stop i)
-                if: width != 0U
-                    line := line + 1U
-                    column := 1U
-                    i := i + width
-                    continue
-                column := column + 1U
-                i := i + 1U
-            out_line@ := line,
-            out_column@ := column
-end: Document
+            # the graph holds nothing of the scratch arena
+            close:
+                if: document != 0
+                    Arena\arena\release(document\scratch)
+        ---
+        document_code_line_column_message:
+            document :@P0Document
+            code :int
+            size_t: line column
+            const: message :@char
+            # the first diagnostic of a parse stays
+            set_diagnostic:
+                if: document = 0 || document\code != 0
+                    return
+                document\code := code
+                document\line := line
+                document\column := column
+                size :size_t 0U
+                if: message != 0
+                    size := Memory\text\measure(message)
+                if: size > 255U
+                    size := 255U
+                buffer :@char document\message
+                if: size != 0U
+                    Memory\destination_source_count\copy(buffer message size)
+                buffer[size] := 0
+        ---
+        document_bytes_alignment:
+            document :@P0Document
+            size_t: bytes alignment
+            return: @
+            # zeroed bytes of the scratch arena
+            zeroed:
+                made :@byte Arena\arena_count_alignment\allocate(document\scratch bytes alignment)
+                if: made != 0
+                    Memory\destination_value_count\fill(made 0 bytes)
+                return: made
+        ---
+        document_to_int:
+            document :@P0Document
+            return: int
+            out_of_memory:
+                Document\document_code_line_column_message\set_diagnostic(document 1 0U 0U "out of memory while building the graph")
+                return: 1
+        ---
+        document_written:
+            document :@P0Document
+            const: written :@char
+            # more text at the end of the diagnostic message
+            append:
+                size_t: used := Memory\text\measure(document\message), size := Memory\text\measure(written)
+                if: size > 255U - used
+                    size := 255U - used
+                Memory\destination_source_count\copy(document\message + used, written, size)
+                document\message[used + size] := 0
+        ---
+        document_number:
+            document :@P0Document
+            number :size_t
+            # a number in decimal at the end of the diagnostic message
+            append:
+                scale :size_t 1U
+                while: number / scale >= 10U
+                    scale := scale * 10U
+                used :size_t Memory\text\measure(document\message)
+                while: scale != 0U && used < 255U
+                    document\message[used] := (cast: (char) (48 + (cast: (int) (number / scale % 10U))))
+                    used := used + 1U
+                    scale := scale / 10U
+                document\message[used] := 0
+        ---
+        text_byte_count_index_base_line_base_column_out_line_out_column:
+            const: text :@char
+            size_t: byte_count index base_line base_column
+            @size_t: out_line out_column
+            position_in_slice:
+                size_t:
+                    line := base_line
+                    column := base_column
+                    stop := index
+                if: stop > byte_count
+                    stop := byte_count
+                i :size_t 0U
+                while: i < stop
+                    width :size_t Text\source_byte_count_index\line_break_width_at(text stop i)
+                    if: width != 0U
+                        line := line + 1U
+                        column := 1U
+                        i := i + width
+                        continue
+                    column := column + 1U
+                    i := i + 1U
+                out_line@ := line,
+                out_column@ := column
+    end: Document

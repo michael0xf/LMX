@@ -288,3 +288,7 @@ control_calls_c19	single/control_calls_single_c19.lm2	ControlCalls\run	refused:1
 control_calls_c20	single/control_calls_single_c20.lm2	ControlCalls\run	refused:15	until in a named method: not written yet
 control_calls_c21	single/control_calls_single_c21.lm2	ControlCalls\run	refused:15	continue in an until loop: not written yet
 control_calls_c22	single/control_calls_single_c22.lm2	ControlCalls\run	refused:15	a named actual with an occurrence, (1)a := 9: not written yet
+char_array_text	char_array_text.lm2	CharArrayText\run	0	a char Array declared with a written text holds its bytes
+refused_array_field_text	refused_array_field_text.lm2	RefusedArrayFieldText\run	refused:15	an Array field with a written value in a Structure held by value is not filled yet
+control_calls_c23	single/control_calls_single_c23.lm2	ControlCalls\run	0	two initial values left out, the second names the first
+control_calls_c24	single/control_calls_single_c24.lm2	ControlCalls\run	known:1	an initial value that the method does not read is still computed by native code (the author, 23 December: it is not)

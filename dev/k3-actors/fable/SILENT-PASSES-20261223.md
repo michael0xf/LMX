@@ -62,3 +62,65 @@ right); `walk.lm2:3736`, `:3757` (a TYPE the view does not give: «its record as
 Order: 2 first (it is the shape behind `Holder\model\a` and the cheapest to state), then 1 at the ten places, then 3
 as the net. Each as its own commit; the proof of each is that the kernel still translates to the same C (it should
 have none of these) and that the row's program is refused with true words.
+
+## After Opus's acceptance (the same day)
+
+Rule 2 and rule 1 at the ten places go to sonnet after `context`. Haiku runs the programs (rows 1-6 and 10 sent as
+sources S1 … S10; rows 7, 8, 9 have no program I trust). Rule 3 goes to helper after the present step, since the
+visit of a cell is helper's. What «taken» is, as told to helper:
+1. Taken: at the cell's VISIT (the one place where the walk comes to a cell to write it and hands its record down),
+   when the visit ends with 0. Noted: a note or a refusal names it. Only asked about (a fill to classify, a lookup of
+   names, a scan of places): neither.
+2. The set: a temporary table of the walk for the method in hand, keyed by the slot's address, given back with the
+   method; the table of addresses fifth moves out of GraphTool.
+3. The check at the end of the method: one plain walk of the cells of its CODE; a cell neither taken nor noted refuses
+   the method with that cell.
+4. Passed over by rule, by the writers' own test: a Mix mark, a comment, a disabled Structure. A nested group or
+   method has its own count.
+5. First a report over the kernel and the cases, then the refusal; the kernel's C byte for byte.
+Reading goes on from place 11 when Haiku's results are in.
+
+## Haiku's runs (tool 4974a467b): NONE of the rows is a silent pass
+
+All eight programs are refused by the tool with true words:
+1 `return: nosuch` → 11 «the name is not declared»; 2a `strlen` with no door → 15 «call_method strlen»; 2b
+`nosuch(1)` → 15 «call_method nosuch»; 3 `p(1, 2)` → 15 «an operation whose operands only a conversion joins p»;
+4 `Maker\make()` → 15 «call_result make»; 5 `x :Nosuch 0` → 11 «the TYPE of the place names nothing Nosuch»;
+6 a layout field `a :Nosuch` → 11 «a declaration spells a type word that is no system TYPE and no type of the unit»;
+10 a method inside `layout:` → 15 «frame_nogroup layout in the root».
+**Rows 1-6 and 10 are struck.** The default branches I read are there, but each is guarded before it is reached.
+Rows 7, 8, 9 had no program and remain unproved guesses.
+
+**What this says of the audit.** Reading for the words «as it stands» and «any other» finds default branches, not
+faults: a default branch behind a guard is no fault. The three shapes still describe today's eight real faults, but
+none of my ten places is a ninth. The order «rule 1 at the ten places» for sonnet is therefore withdrawn; rule 3 (the
+count of cells taken or noted, as a REPORT first) stays, because it measures and does not guess.
+
+**The next step, in place of «reading from place 11»:** start from the eight faults that did pass. For each, the
+line where it passed (the mending commit shows it) and what guard it slipped by; then look for the siblings of THOSE
+lines. I ask Opus for the eight commits.
+
+**Lesson.** A place found by reading is a hypothesis until a program shows it; I wrote ten rows and a general mend
+before one of them was run. The programs should have gone to Haiku first and the page after.
+
+## The faults that did pass, read from their mending commits: four shapes, not one
+
+1. **A nested walk overwrites the outer one's state** — an index with two paths, b440a2abc. The mend saves and
+   restores seven fields of `WalkState` (`path_cell`, `path_owner`, `first_cell`, `first_owner`, `container`,
+   `method_ref`, `callee`) at three sites. Every cell was visited; the inner path's answer stood where the outer one's
+   was expected. General mend (D, mine): what describes ONE path or expression is a record local to the method that
+   walks it, handed down by address (the author, 14 Dec: work in the frame). Each `kept_…`/restore pair in walk.lm2
+   marks a field in the wrong place. The count of cells does not see this shape.
+2. **A classifier of cells with «any other is …»** — `context` in a module of nothing else, ed384d651; a prototype
+   with `return:`, 9cea97ad8. A cell of a known form fell into the wrong class and was never taken. Rule 3 nets it.
+3. **The TYPE decides the meaning and the general form was written** — `u := b` of two Arrays, 16fbe9cdd; a char
+   Array's text, fc314fc97. Every cell was taken, by the scalar's rule. Net: slice 1 of OPERATOR-BY-TYPE; a TYPE
+   family with no branch is refused, never given the scalar's branch.
+4. **An absent value given the machine's zero, or read as it lay** — a left-out input written `0`; `missing`. The
+   book: html :3521 «the runtime does not invent a type or an initial zero»; :3637 the place «retains the distinct
+   `uninit:int` type; ordinary int admission rejects consumption». An admission refusal at translation, told by the
+   look the author ordered today (the method's text says which inputs it reads).
+
+Siblings sent to Haiku as programs before any page, 28 in five groups, each a variation of the mended case's own
+test: A nested walks (8), B Arrays where a scalar's rule would be written (5), E no value (7), C written values of
+Arrays (5), D a modifier block as the only DATA (3).

@@ -1,0 +1,9 @@
+# decimal refusal, form `:= y (y :double)` (conversion): the translator refuses it, exit 11 with a place; no C.
+NumbersRefusedAssignFromDouble:
+    return: int
+    run:
+        a :decimal
+        b :decimal
+        y :double 1.0
+        a := y
+        return: 0

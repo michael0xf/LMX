@@ -1,0 +1,8 @@
+# decimal refusal, form `-=` (compound): the translator refuses it, exit 11 with a place; no C.
+NumbersRefusedSubAssign:
+    return: int
+    run:
+        a :decimal
+        b :decimal
+        a -= b
+        return: 0

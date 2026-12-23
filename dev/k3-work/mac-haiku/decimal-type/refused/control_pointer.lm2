@@ -1,0 +1,8 @@
+# decimal control, `@a` taken into a :@decimal: it must translate, exit 0 of the tool; no C is asked for here.
+NumbersRefusedControlPointer:
+    return: int
+    run:
+        a :decimal
+        b :decimal
+        p :@decimal @a
+        return: 0

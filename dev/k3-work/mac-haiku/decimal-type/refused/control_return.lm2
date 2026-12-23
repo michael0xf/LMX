@@ -1,0 +1,11 @@
+# decimal control, a method that returns a decimal with return: decimal: it must translate, exit 0 of the tool.
+NumbersRefusedControlReturn:
+    return: int
+    give:
+        return: decimal
+        make:
+            a :decimal
+            return: a
+    run:
+        b :decimal NumbersRefusedControlReturn\give\make()
+        return: 0

@@ -1,0 +1,7 @@
+# decimal refusal, a decimal returned where the method declares int: the translator refuses it, exit 11 with a place; no C.
+NumbersRefusedReturnAsInt:
+    return: int
+    run:
+        a :decimal
+        b :decimal
+        return: a

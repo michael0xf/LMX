@@ -1,0 +1,9 @@
+# decimal refusal, form `:= x (x :int)` (conversion): the translator refuses it, exit 11 with a place; no C.
+NumbersRefusedAssignFromInt:
+    return: int
+    run:
+        a :decimal
+        b :decimal
+        x :int 1
+        a := x
+        return: 0

@@ -1,0 +1,8 @@
+# decimal refusal, form `(cast: (int) a)` (cast): the translator refuses it, exit 11 with a place; no C.
+NumbersRefusedCastInt:
+    return: int
+    run:
+        a :decimal
+        b :decimal
+        t :int (cast: (int) a)
+        return: 0

@@ -1,0 +1,8 @@
+# decimal control, `b := a` between two decimals: it must translate, exit 0 of the tool.
+NumbersRefusedControlAssign:
+    return: int
+    run:
+        a :decimal
+        b :decimal
+        b := a
+        return: 0

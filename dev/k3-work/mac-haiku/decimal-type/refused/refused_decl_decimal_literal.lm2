@@ -1,0 +1,8 @@
+# decimal refusal, form `d :decimal 0.10` (conversion): the translator refuses it, exit 11 with a place; no C.
+NumbersRefusedDeclDecimalLiteral:
+    return: int
+    run:
+        a :decimal
+        b :decimal
+        d :decimal 0.10
+        return: 0

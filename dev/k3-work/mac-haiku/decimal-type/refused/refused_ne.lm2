@@ -1,0 +1,8 @@
+# decimal refusal, form `!=` (two operands): the translator refuses it, exit 11 with a place; no C.
+NumbersRefusedNe:
+    return: int
+    run:
+        a :decimal
+        b :decimal
+        t :int a != b
+        return: 0

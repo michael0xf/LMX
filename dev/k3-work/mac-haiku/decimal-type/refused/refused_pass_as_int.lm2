@@ -1,0 +1,13 @@
+# decimal refusal, a decimal passed to an int input: the translator refuses it, exit 11 with a place; no C.
+NumbersRefusedPassAsInt:
+    return: int
+    take:
+        n :int
+        return: int
+        keep:
+            return: n
+    run:
+        a :decimal
+        b :decimal
+        got :int NumbersRefusedPassAsInt\take\keep(a)
+        return: got

@@ -747,6 +747,15 @@ immutable:
         # the binding of the actuals of ONE call as it is written: a local of the method that writes the call, given by address, so that a call among the actuals has its own (WALK-STATE-IN-THE-FRAME, A).
         # The names and the cells of the inputs of the actual parent of the method in the order of their declaration, the cell of the actual that each took (0 where none), whether each is `required`
         # (and 2 more where it is `context`): four buffers of count entries; the group of the call
+        # THE ANSWER OF ONE LOOKUP OF A NAME, a local of the method that asks (Walk state_into_to_int find; WALK-STATE-IN-THE-FRAME, D): the first declaration met at the nearest level that has one: its TYPE (0 where
+        # the walk knows none), where it stands (1 in a list of the CODE of the method, a local; 2 in the DATA of a group), the Structure that holds it, its slot there (the slot the name denotes), and whether it is one
+        # of the names of a block that declares (`int: a b`). A lookup made while another is in use has a record of its own
+        NameHit:
+            type :@KernelLmx
+            place :int
+            owner :@KernelLmx
+            cell :@@
+            block :int
         # the names of the failures that a method declares, in the order of its `throws:` (Walk state_method_faults_to_int); depth is the lists that are being read
         FailureList:
             names :@@
@@ -773,21 +782,17 @@ immutable:
             index :size_t
             method :@KernelLmx, group :@KernelLmx
             wanted :@KernelLmx, found :@KernelLmx
-            # where the name wanted was found: 1 in a list of the CODE of the method (a local), 2 in the group that holds it (a place of its DATA)
-            place :int
-            # the level that is searched (1 a list of the CODE, 2 the DATA of the group), how many declarations of the name wanted it holds, whether the first of them has a TYPE the walk does not know,
-            # and the TYPE and the level of the first
+            # the level that is searched (1 a list of the CODE, 2 the DATA of the group), how many declarations of the name wanted it holds, whether the first of them has a TYPE the walk does not know (the
+            # first itself is told in the NameHit of the one who asks)
             level :int, hits :int, unknown :int
-            first :@KernelLmx
-            first_place :int
-            # the Structure that the declaration of the first hit stands in (the one scan read), and the text a trace of the rows of names is written into (0 where none is asked: tests/walk_shadow.lm2,
+            # the Structure that scan reads, and the text a trace of the rows of names is written into (0 where none is asked: tests/walk_shadow.lm2,
             # `R` lines, ONE-PASS-DESIGN section 13, step R)
-            scanned :@KernelLmx, first_owner :@KernelLmx
-            # the slot that the declaration of the hit stands at, and that of the first hit (the row of a name: the slot it denotes)
-            cell :@@, first_cell :@@
+            scanned :@KernelLmx
+            # the slot that the declaration of the hit stands at
+            cell :@@
             rows :@LowerText
-            # whether the declaration that is searched is one of a block that declares (an atom or the left of an assignment of `int: a b`), and whether the first one found was
-            block :int, first_block :int
+            # whether the declaration that is searched is one of a block that declares (an atom or the left of an assignment of `int: a b`)
+            block :int
             # how many Structures of the name that a TYPE head names the level last searched holds (Walk state_holder_name_to_ref_lmx level)
             named :int
             # the measure of the walk (a count of the searches of names, of the cells they read in the lists of the CODE and the DATA, of the cells the level search of a Structure reads): printed by the shadow per module

@@ -1018,7 +1018,7 @@ immutable:
                                 sink := sink + (cast: (size_t) (Names\arena_slot\lookup(arena cell) != 0))
                             if: op = 2U
                                 state\wanted := 0
-                                sink := sink + (cast: (size_t) Walk\state_slot_limit_to_int\headed(state cell (cast: (size_t) -1)))
+                                sink := sink + (cast: (size_t) Walk\state_slot_limit_into_to_int\headed(state cell (cast: (size_t) -1) 0))
                             if: op = 3U
                                 sink := sink + (cast: (size_t) Records\value\type_of((cast: (@byte) cell@)))
                             if: op = 4U

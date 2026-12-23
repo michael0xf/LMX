@@ -613,8 +613,6 @@ immutable:
                     # the tool's own cells keep their stored text where the new text changed none of them
                     if: result = 0 && settled = 0U
                         unchanged := items
-                    else:
-                        Platform\text\line("tool: text: 0 bytes taken as stored")
                 root :@KernelLmx (cast: (@KernelLmx) root_read)
                 # 3. THE PROGRAM COMPILED, once. Its graph at run time is the one graph, read from its text (the stub)
                 made_read :@ 0
@@ -634,6 +632,19 @@ immutable:
                     said := answer\compared_text
                     if: said = 0
                         said := sys.toLmx(home root)
+                    # one line by both ways, the tool's own: how much of the text is the stored one, taken for the unchanged items, and how much was written
+                    if: said != 0
+                        taken :size_t 0U
+                        if: unchanged != 0U && answer\compared_text != 0
+                            item :size_t 0U
+                            while: item < unchanged && taken < length(said)
+                                taken := Splice\text_count_start_to_size_t_item\item((cast: (@char) said\storage) length(said) taken)
+                                item := item + 1U
+                        traced :@LowerText LowerOut\to_ref_text\new()
+                        if: traced != 0
+                            if: LowerOut\text_word_to_int\add(traced "tool: text: ") = 0 && LowerOut\text_number_to_int\write(traced taken) = 0 && LowerOut\text_word_to_int\add(traced " bytes taken as stored, ") = 0 && LowerOut\text_number_to_int\write(traced length(said) - taken) = 0 && LowerOut\text_word_to_int\add(traced " written") = 0
+                                Platform\text_count\line(traced\bytes traced\used)
+                            LowerOut\text_to_int\release(traced)
                     program_count :size_t 0U
                     program_text :@char Platform\path_out_count\read(program_path @program_count)
                     program_refusal :@P0Document 0

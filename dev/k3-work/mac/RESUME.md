@@ -56,11 +56,12 @@ proof: lmx.c and lmx.lmx byte for byte the same on the Mac and on Linux (haiku r
 count of changed lines of the kernel's own C in the message. A fold that holds no exact numeral: a refusal "not written
 yet" naming the numeral, tell fable_pc if met. Cases and the line count go to mac-haiku. Then values without a route.
 
-(a) and (b) wait for opus's decision (23 December, ~16:30). fable_pc: a floating place (field or declared local) holds
-the machine value, 17 digits on a Mac and 21 on Linux are right; only the kernel's own C and text must be one for every
-platform (a standing check: no floating numeral in the kernel over 17 digits); literal printing from the spelling in the
-emitter (l1_emit_expr.lm2 ~:579) is a slice of its own, not wanted for one case. wip-digits/literal.lm2 REFUSES a field
-(field and local go through one Builder method); it is out of the overlay.
+(a) and (b) DROPPED by opus (fable_pc's ruling). Standing check: dev/k3-work/mac-haiku/check_numerals.py (one line
+fails today: types.lm2:1276, 2^64, exact). Array route mend in overlay walk.lm2 (routed_into + the declaration asks it),
+generations equal 174205df, tool build/mac/genT (before: genR; mac-haiku compares on them, do not remove until it says).
+Open: `y :@int x` / `p :@char s` from an Array write the header pointer (`int * y = x;`), main too: ask opus fix or refuse.
+decQuad: the walk cannot tell a C struct TYPE from a C scalar: ask opus. walk.lm2 share freeze: from the publication of
+opus's next tree until mac-opus's D hash is on main.
 
 ### Values without a route: found so far (23 December)
 - `y :[2]int x` (x int, double, @int) and `y :[2]int 7` are accepted and the value is LOST (the Array is filled with 0):

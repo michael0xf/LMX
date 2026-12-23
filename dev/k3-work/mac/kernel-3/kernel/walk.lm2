@@ -1779,6 +1779,18 @@ immutable:
                 if: wanted\family = Types\arena_to_ref_lmx\characters(arena) && given\family = Types\arena_to_ref_lmx\characters(arena)
                     if: Arrays\arena_description\dense(arena into) = Arrays\arena_description\dense(arena from)
                         return: 1
+                # an Array place takes an Array value and nothing else («Array place and Array value: copy elements into its existing storage», LMX_semantics 11.3): a number or an ordinary pointer
+                # has no route into it, and its value would be lost with no word
+                if: wanted\family = Types\arena_to_ref_lmx\characters(arena)
+                    if: Types\item_to_ref_lmx\numeric(from) != 0
+                        return: 0
+                    if: given\family = Types\arena_to_ref_lmx\pointer(arena)
+                        aimed_at :@KernelLmx Walk\arena_type_to_ref_lmx\target(arena from)
+                        if: aimed_at = 0
+                            return: 0
+                        aimed_fields :@KernelTypeFields (cast: (@KernelTypeFields) aimed_at\storage)
+                        if: aimed_fields\family != Types\arena_to_ref_lmx\characters(arena)
+                            return: 0
                 # an Array is a Structure: its header's address is what `@KernelLmx` and every other pointer to a Structure hold
                 if: given\family = Types\arena_to_ref_lmx\characters(arena) && wanted\family = Types\arena_to_ref_lmx\pointer(arena)
                     headed :@KernelLmx Walk\arena_type_to_ref_lmx\target(arena into)
@@ -4528,7 +4540,7 @@ immutable:
                         receiving_declared := declared_into
                     if: declared_status = 0 && declared_into != 0
                         declared_fields :@KernelTypeFields (cast: (@KernelTypeFields) declared_into\storage)
-                        if: declared_fields\family != Types\arena_to_ref_lmx\characters(arena) && Walk\state_route_into_to_int\routed_into(state declared_into inner + 2U) = 0
+                        if: Walk\state_route_into_to_int\routed_into(state declared_into inner + 2U) = 0
                             state\wanted := declared_name
                             return: Walk\state_rule_to_int\refuse(state "the conversion table has no route from the TYPE of the initial value to the declared TYPE")
                 structure_node :@KernelLmx Walk\state_head_to_ref_lmx\base(state head)

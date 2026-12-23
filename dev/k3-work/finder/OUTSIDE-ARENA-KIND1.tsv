@@ -1,0 +1,38 @@
+file	method	take_line	take	give_line	give	call_or_loop_between	what
+admission.lm2	walked	188	walk := (cast: (@AdmissionWalk) Memory\count_size\allocate(1U sizeof(AdmissionWalk)))	210	Memory\address\free(walk\axis)	yes	Arrays\arena_description\dense(
+admission.lm2	walked	196	walk\axis := (cast: (@AdmissionAxis) Memory\count_size\allocate(walk\rank, sizeof(AdmissionAxis)))	210	Memory\address\free(walk\axis)	yes	Memory\count_size\allocate(
+admission.lm2	walked	197	walk\stack := (cast: (@AdmissionRow) Memory\count_size\allocate(walk\room, sizeof(AdmissionRow)))	210	Memory\address\free(walk\axis)	no	
+graph_tool.lm2	emitted	1853	state\bodies := (cast: (@@) Memory\count_size\allocate(state\body_room sizeof(@)))	1961	GraphTool\state_release\close(state)	yes	Memory\count_size\allocate(
+graph_tool.lm2	emitted	1854	state\cells := (cast: (@AddressTableFields) Memory\count_size\allocate(1U sizeof(AddressTableFields)))	1961	GraphTool\state_release\close(state)	yes	Memory\count_size\allocate(
+graph_tool.lm2	emitted	1855	state\held := (cast: (@AddressTableFields) Memory\count_size\allocate(1U sizeof(AddressTableFields)))	1961	GraphTool\state_release\close(state)	yes	Memory\count_size\allocate(
+graph_tool.lm2	emitted	1856	state\queue := (cast: (@size_t) Memory\count_size\allocate(1024U sizeof(size_t)))	1961	GraphTool\state_release\close(state)	yes	LowerOut\to_ref_text\new(
+graph_tool.lm2	emitted	1858	state\run := LowerOut\to_ref_text\new()	1961	GraphTool\state_release\close(state)	yes	GraphWalk\arena_structure\open(
+graph_tool.lm2	alike	2439	pairs\left := (cast: (@AddressTableFields) Memory\count_size\allocate(1U sizeof(AddressTableFields)))	2464	Memory\address\free(pairs)	yes	Memory\count_size\allocate(
+graph_tool.lm2	alike	2440	pairs\right := (cast: (@AddressTableFields) Memory\count_size\allocate(1U sizeof(AddressTableFields)))	2464	Memory\address\free(pairs)	no	
+interpreter.lm2	entered	2234	frame\declarers := (cast: (@@) Memory\count_size\allocate(4U sizeof(@)))	2260	Memory\address\free(frame\declarers)	yes	Memory\count_size\allocate(
+interpreter.lm2	entered	2235	frame\unmade := (cast: (@byte) Memory\count_size\allocate(4U 1U))	2260	Memory\address\free(frame\declarers)	yes	Memory\count_size\allocate(
+interpreter.lm2	entered	2236	frame\level := (cast: (@byte) Memory\count_size\allocate(4U 1U))	2260	Memory\address\free(frame\declarers)	yes	Interpreter\state_group_to_ref_InterpreterFrame\active(
+interpreter.lm2	run	2288	state\answer := (cast: (@StaticValue) Memory\count_size\allocate(1U sizeof(StaticValue)))	2317	Memory\address\free(signs)	yes	Memory\count_size\allocate(
+interpreter.lm2	run	2289	state\values := (cast: (@StaticValue) Memory\count_size\allocate(16U sizeof(StaticValue)))	2317	Memory\address\free(signs)	yes	Platform\stack_left\read(
+l1_headers.lm2	unit	779	roots := (cast: (@@KernelLmx) Memory\count_size\allocate(room sizeof(@)))	890	Memory\address\free(roots)	yes	Memory\count_size\allocate(
+l1_headers.lm2	unit	780	paths := (cast: (@@KernelLmx) Memory\count_size\allocate(room sizeof(@)))	890	Memory\address\free(roots)	yes	Memory\count_size\allocate(
+l1_headers.lm2	unit	781	pendings := (cast: (@@KernelLmx) Memory\count_size\allocate(room sizeof(@)))	890	Memory\address\free(roots)	yes	Memory\count_size\allocate(
+l1_headers.lm2	unit	783	cursors := (cast: (@size_t) Memory\count_size\allocate(room sizeof(size_t)))	890	Memory\address\free(roots)	yes	Memory\count_size\allocate(
+l1_headers.lm2	unit	784	atoms := (cast: (@size_t) Memory\count_size\allocate(room sizeof(size_t)))	890	Memory\address\free(roots)	yes	Memory\count_size\allocate(
+l1_headers.lm2	unit	785	headers := (cast: (@size_t) Memory\count_size\allocate(room sizeof(size_t)))	890	Memory\address\free(roots)	no	
+l1_headers.lm2	if	830	wider_roots := (cast: (@@KernelLmx) Memory\count_size\allocate(room sizeof(@)))	846	Memory\address\free(roots)	yes	Memory\count_size\allocate(
+l1_headers.lm2	if	831	wider_paths := (cast: (@@KernelLmx) Memory\count_size\allocate(room sizeof(@)))	846	Memory\address\free(roots)	yes	Memory\count_size\allocate(
+l1_headers.lm2	if	832	wider_pendings := (cast: (@@KernelLmx) Memory\count_size\allocate(room sizeof(@)))	846	Memory\address\free(roots)	yes	Memory\count_size\allocate(
+l1_headers.lm2	if	834	wider_cursors := (cast: (@size_t) Memory\count_size\allocate(room sizeof(size_t)))	846	Memory\address\free(roots)	yes	Memory\count_size\allocate(
+l1_headers.lm2	if	835	wider_atoms := (cast: (@size_t) Memory\count_size\allocate(room sizeof(size_t)))	846	Memory\address\free(roots)	yes	Memory\count_size\allocate(
+l1_headers.lm2	if	836	wider_headers := (cast: (@size_t) Memory\count_size\allocate(room sizeof(size_t)))	846	Memory\address\free(roots)	no	
+numbers.lm2	shortest	873	@uint: whole := (cast: (@uint) Memory\count_size\allocate(limbs sizeof(uint))), below := (cast: (@uint) Memory\count_size\allocate(limbs sizeof(uint))), above :	954	Memory\address\free(whole)	yes	Memory\count_size\allocate(
+numbers.lm2	shortest	874	@char: digits := (cast: (@char) Memory\count_size\allocate(size 1U)), low_digits := (cast: (@char) Memory\count_size\allocate(size 1U)), high_digits := (cast: (	954	Memory\address\free(whole)	no	
+printer.lm2	text	62	state\digits := (cast: (@char) Memory\count_size\allocate(96U 1U))	77	Memory\address\free(state\digits)	no	
+tool.lm2	translate	557	@LowerText: whole := LowerOut\to_ref_text\new(), index := LowerOut\to_ref_text\new()	700	Memory\address\free(recipe_text)	no	
+translator.lm2	if	164	printed := (cast: (@char) Memory\count_size\allocate(joined\used + 1U 1U))	169	LowerOut\text_to_int\release(joined)	yes	Memory\destination_source_count\copy(
+translator.lm2	run	439	@LowerText: declarations := LowerOut\to_ref_text\new(), methods := LowerOut\to_ref_text\new()	484	Memory\address\free(taken)	no	
+unit.lm2	if	446	r0sink := LowerOut\to_ref_text\new()	481	LowerOut\text_to_int\release(r0body)	yes	LowerOut\text_word_to_int\add(
+writer.lm2	if	97	state\page\digits := (cast: (@char) Memory\count_size\allocate(96U 1U))	106	Memory\address\free(state\page\digits)	no	
+writer.lm2	write	168	state\page := (cast: (@PrinterState) Memory\count_size\allocate(1U sizeof(PrinterState)))	202	Memory\address\free(state\forms)	yes	Memory\count_size\allocate(
+writer.lm2	write	169	state\forms := (cast: (@WriterForm) Memory\count_size\allocate(16U sizeof(WriterForm)))	202	Memory\address\free(state\forms)	no	

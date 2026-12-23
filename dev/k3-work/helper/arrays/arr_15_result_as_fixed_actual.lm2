@@ -1,0 +1,21 @@
+include: "<stddef.h>"
+
+# expect: translate, exit 0 (a result Array passed as a fixed-length actual: the formal receives a copy: html/LMX_semantics.en.md:1501, :1983)
+Mk15:
+    return: [2]int
+    calc:
+        r :[2]int [4 5]
+        return: r
+Take15:
+    a :[2]int
+    return: int
+    calc:
+        return: a[0]
+ArrFifteenFixed:
+    import: @layout
+    return: int
+    run:
+        if: Take15\calc(a := Mk15\calc()) != 4
+            return: 1
+        return: 0
+end: ArrFifteenFixed

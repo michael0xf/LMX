@@ -1,0 +1,17 @@
+include: "<stddef.h>"
+
+# expect: refused 11 (an element TYPE that differs from the formal's, with a known length; html/LMX_semantics.en.md:1848)
+Take06:
+    s :[2]char
+    return: int
+    calc:
+        return: 0
+ArrSixType:
+    import: @layout
+    return: int
+    run:
+        b :[2]int [1 2]
+        if: Take06\calc(s := b) != 0
+            return: 1
+        return: 0
+end: ArrSixType

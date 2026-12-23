@@ -1,0 +1,21 @@
+include: "<stddef.h>"
+
+# expect: translate, exit 0 (a result Array passed to an open `[]int` formal: the length is the actual's: html/LMX_semantics.en.md:1501, :1983)
+Mk16:
+    return: [2]int
+    calc:
+        r :[2]int [4 5]
+        return: r
+Take16:
+    a :[]int
+    return: int
+    calc:
+        return: cast: (int) length(a)
+ArrSixteenOpen:
+    import: @layout
+    return: int
+    run:
+        if: Take16\calc(a := Mk16\calc()) != 2
+            return: 1
+        return: 0
+end: ArrSixteenOpen

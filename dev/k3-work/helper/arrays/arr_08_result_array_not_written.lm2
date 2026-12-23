@@ -1,0 +1,14 @@
+include: "<stddef.h>"
+
+# expect: not written yet, exit 15 (a result Array `return: [2]int` is not written yet; haiku's note)
+Make08:
+    return: [2]int
+    calc:
+        return: [1 2]
+ArrEightResult:
+    import: @layout
+    return: int
+    run:
+        m :[2]int Make08\calc()
+        return: m[0]
+end: ArrEightResult

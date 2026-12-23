@@ -1,0 +1,18 @@
+include: "<stddef.h>"
+
+# expect: translate, exit 0 (html/LMX_semantics.en.md:1501: an Array formal receives copied elements; the caller's values stay)
+Take01:
+    a :[]int
+    return: int
+    calc:
+        a[0] := 9
+        return: 0
+ArrOneCopy:
+    import: @layout
+    return: int
+    run:
+        b :[3]int [1 2 3]
+        if: Take01\calc(a := b) != 0 || b[0] != 1
+            return: 1
+        return: 0
+end: ArrOneCopy

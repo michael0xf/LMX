@@ -1,0 +1,17 @@
+include: "<stddef.h>"
+
+# expect: translate, exit 0 (a graph field assigned from a method that returns it: the copy of the elements: html/LMX_semantics.en.md:1874)
+Mk20:
+    items :[2]int [7 8]
+    return: [2]int
+    same:
+        return: items
+ArrTwentyField:
+    import: @layout
+    return: int
+    run:
+        Mk20\items := Mk20\same()
+        if: Mk20\items[0] != 7
+            return: 1
+        return: 0
+end: ArrTwentyField

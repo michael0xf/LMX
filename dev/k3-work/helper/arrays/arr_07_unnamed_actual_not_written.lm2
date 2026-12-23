@@ -1,0 +1,16 @@
+include: "<stddef.h>"
+
+# expect: not written yet, exit 15 (an unnamed Array actual `[1 2]` is not written yet; haiku's note)
+Take07:
+    a :[]int
+    return: int
+    calc:
+        return: cast: (int) length(a)
+ArrSevenUnnamed:
+    import: @layout
+    return: int
+    run:
+        if: Take07\calc(a := [1 2]) != 2
+            return: 1
+        return: 0
+end: ArrSevenUnnamed

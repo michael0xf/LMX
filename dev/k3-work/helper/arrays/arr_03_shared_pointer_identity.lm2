@@ -1,0 +1,18 @@
+include: "<stddef.h>"
+
+# expect: translate, exit 0 (html/LMX_semantics.en.md:1981: passing a compatible pointer such as @b to an @[]int input keeps the identity: the callee's write reaches the caller)
+Take03:
+    a :@[]int
+    return: int
+    calc:
+        a[0] := 9
+        return: 0
+ArrThreeShared:
+    import: @layout
+    return: int
+    run:
+        b :[3]int [1 2 3]
+        if: Take03\calc(a := @b) != 0 || b[0] != 9
+            return: 1
+        return: 0
+end: ArrThreeShared

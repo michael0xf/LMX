@@ -1,0 +1,17 @@
+include: "<stddef.h>"
+
+# expect: translate, exit 0 (an open `a :[]int` takes the length of the actual; html/LMX_semantics.en.md:1848: the length is checked on assignment)
+Take04:
+    a :[]int
+    return: int
+    calc:
+        return: cast: (int) length(a)
+ArrFourLength:
+    import: @layout
+    return: int
+    run:
+        b :[3]int [1 2 3]
+        if: Take04\calc(a := b) != 3
+            return: 1
+        return: 0
+end: ArrFourLength

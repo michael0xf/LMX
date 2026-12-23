@@ -5,6 +5,11 @@ immutable:
     layout:
         # the C TYPE of a callback's entry, a method signature (CORE: a pointer to a signature is the function TYPE; in this registry the alias names it)
         Callback_Entry :: @(Callback\arguments)
+        Post_OwnedMatch :: @(Post\owned_match)
+        ProcessDeadline_Entry :: @(ProcessDeadline\payload)
+        RunningWork_Call :: @(RunningWork\arguments)
+        RunningWork_Bridge :: @(RunningWork\payload)
+        ThreadMail_ReceiveAdmit :: @(ThreadMail\admission)
         # the C types that <time.h> defines: a receiver prints the include and never a body (CORE §0.5); timespec names its
         # fields, and time_t states its signed integer of eight bytes, which the C compiler checks
         timespec:
@@ -355,7 +360,7 @@ immutable:
         SysTranslateFields:
             l1 :@KernelLmx, errors :@KernelLmx
         SysCompileFields:
-            l1 :@KernelLmx, errors :@KernelLmx, c :@KernelLmx, reads :@KernelLmx, unwritten :@KernelLmx, tests :@KernelLmx
+            l1 :@KernelLmx, errors :@KernelLmx, c :@KernelLmx, unwritten :@KernelLmx, tests :@KernelLmx
         ExecutorSettingsFields:
             mainArgs :@KernelLmx, environment :@KernelLmx
         ExecutorEnvironmentFields:
@@ -427,32 +432,6 @@ immutable:
             table :@size_t
             table_room :size_t
         # the state of the part of a graph in the making (kernel/graph_part.lm2): the graph and the places asked, the Structures held whole and those that hold one of
-        # them, the copy of every Structure made (at its number in made), and how many Structures each kind of reference brought in
-        GraphPartState:
-            arena :@KernelArena
-            root :@KernelLmx
-            numbers :@size_t
-            starts :@size_t
-            lengths :@size_t
-            count :size_t
-            way :@size_t
-            deepest :size_t
-            whole :@GraphToolTable
-            needed :@GraphToolTable
-            made :@GraphToolTable
-            filled :@GraphToolTable
-            # the Structures a pass of marking has walked: each once, whatever refers to it
-            seen :@GraphToolTable
-            copies :@@
-            copies_room :size_t
-            changed :int
-            why :int
-            by :@size_t
-        # the state of the code that builds a copy of a graph (kernel/graph_put.lm2): the arena, the table of the TYPE descriptions the code
-        # holds, the objects the code numbered (the copy of the object of a number stands at that number; room one more than the greatest
-        # number), the Structures open (a Structure and the number of the slot its next cell takes, the deepest first) and room for them, the
-        # Structure the copy is built of, whether the object a command makes now stands in no slot and under which parent (-1 the Structure
-        # open, -2 none, -3 the root of the arena, else the number of an object), and how many commands failed. The record is not named as
         # the class of the commands (GraphPut, kernel/graph_put.lm2): a record of the name of a class hides its groups from the walk
         GraphPutState:
             arena :@KernelArena
@@ -506,11 +485,6 @@ immutable:
             apart :int
             # the words of a run of words while the walk says them: their spellings, one space between two
             run :@LowerText
-            # where the caller asks for a census (0 stops at the first cell refused): how many cells each number of a refusal took (10 places),
-            # the first eight cells of each number in their order (80 places), and the number of the refusal met first, the one answered
-            counts :@int
-            first :@@
-            answer :int
         # the comparer of the tool at work (kernel/graph_tool.lm2): the arenas of the two graphs, on each side the addresses met (two of one
         # number are a pair), how many pairs are made, what differs in the pair that differs, and where a pointer differs the two pointer records
         GraphToolPairs:
@@ -818,12 +792,11 @@ immutable:
             # the tables of the places that the groups need, one for each owner asked about (Walk state_owner_to_int needed)
             # THE POINTER TO THE GRAPH (dev/k3-actors/fable/GRAPH-POINTER-20261221.md): the facts, recorded as the walk writes them, every array growing with its count (CORE 0.1 row 7). holes is 1 while a
             # unit is written: a call then carries a hole for its callee's number, which the assembly fills; writing is the number of the method whose text is written, its place in reach from 1 (0 for R0 and an
-            # entry); reads_graph a byte for each method number; call_from and call_to the calls; reads the graph reads, for each an Array of the numbers of its fields from the root down
+            # entry); reads_graph a byte for each method number; call_from and call_to the calls
             holes :int
             writing :size_t, reached_number :size_t
             reads_graph :@char, reads_graph_room :size_t
             call_from :@size_t, call_to :@size_t, call_count :size_t, call_room :size_t
-            reads :@@, read_count :size_t, read_room :size_t
             # THE CHECKS OF THE BUILD (LMX_semantics :1428): where the asker wants them, each `test:` met in the DATA of a method that is written is listed instead of refused,
             # once, in the order met: a Structure of the check, its group, its method and its arguments
             tests_wanted :int

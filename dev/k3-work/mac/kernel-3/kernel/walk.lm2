@@ -3692,6 +3692,14 @@ immutable:
                 field :int Printer\arena_place\field(arena slot)
                 name :@KernelLmx Names\arena_slot\lookup(arena slot)
                 if: field = Printer\field\atom
+                    # a bare `return` in a method with a result ends without a value, as the end of the body does
+                    if: name != 0 && Walk\lmx_text_to_int\among(name "return") != 0 && state\group != 0 && state\method != 0 && state\method\parent = state\group
+                        stepped_word :int state\stepped
+                        owed_here :@KernelLmx Walk\state_group_to_ref_lmx\result(state state\group)
+                        state\stepped := stepped_word
+                        if: owed_here != 0
+                            state\ret_done := 1
+                            return: Walk\state_type_indent_text_to_int\returned(state owed_here indent text)
                     if: name != 0 && Walk\lmx_text_to_int\among(name "break continue return") != 0
                         LowerOut\text_count_to_int\spaces(text indent)
                         LowerOut\text_lmx_to_int\add(text name)

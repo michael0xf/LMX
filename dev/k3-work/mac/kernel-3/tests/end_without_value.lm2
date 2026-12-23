@@ -15,8 +15,10 @@ Ends:
     bare:
         Ends\done := 3
         return
+Model:
+    x :int 0
 Held:
-    return: @KernelLmx
+    return: @Model
     falls:
         x :int 0
 EndWithoutValue:
@@ -36,5 +38,5 @@ EndWithoutValue:
         Ends\bare()
         if: Ends\done != 3
             return: 4
-        held :@KernelLmx Held\falls()
+        held :@Model Held\falls()
         return: 0

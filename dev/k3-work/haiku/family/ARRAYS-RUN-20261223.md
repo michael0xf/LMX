@@ -44,3 +44,18 @@
 | `single/arrays_list_structs.lm2` | exit 15, 8 с | не запускалась | `a form is not written yet: a written list of Structures held by value n in Cell\calc` |
 
 Итог: m19 зелёный на c1a19fc8d; m20 ждёт sys-операций (раздел 7l); m05 — единственное расхождение семьи.
+
+## Пара 8bfd70b30 (дерево и инструмент из одного коммита, 09:21–09:22)
+
+Корень: `/tmp/k3-root-haiku-8bfd70b30-092148` (дерево коммита 8bfd70b30); инструмент 8bfd70b30. Журнал (scratch): `family-run/p8-0921.log`. Таблица в табличном виде: семья из 17 ячеек (m01–m06, m08–m10, m12–m13, m15–m19, m21), контроль, четыре одиночные строки.
+
+| программа | перевод | прогон | результат |
+|---|---|---|---|
+| семья (17 ячеек, с m19 и списком m21) | exit 0, 10 с | exit 1 | одно расхождение: `arrays_copy_int 1` (m05) |
+| контроль | exit 0, 12 с | exit 1 | `arrays_declaration_int 3` (контроль) и `arrays_copy_int 1` (m05) |
+| `single/arrays_growth_int_m07.lm2` | exit 11, 8 с | не запускалась | `the sys operations are not written in this slice (section 7l)` |
+| `single/arrays_growth_pointer_m14.lm2` | exit 11, 9 с | не запускалась | то же |
+| `single/arrays_pointer_depth_m11.lm2` | exit 15, 8 с | не запускалась | `a form is not written yet: array_of_structure pp` |
+| `single/arrays_growth_structure_m20.lm2` | exit 11, 9 с | не запускалась | `the sys operations are not written in this slice (section 7l)` |
+
+На этой паре зелёные m19 (копирование в элемент) и список структур (m21, записанный): в семье без расхождений. m05 остаётся до пары с исправлением Соннета (join124).

@@ -1,0 +1,31 @@
+include: "<stddef.h>"
+
+# an input left out whose declared value is computed gets it in the frame of the method called, at the call, in the order of declaration
+Lib:
+    import: @layout
+    five:
+        return: int
+        get:
+            return: 5
+    ---
+    rows:
+        base :int 10
+        given :int (Lib\five\get() + base)
+        later :int (given + 1)
+        return: int
+        total:
+            return: base + given + later
+    ---
+ComputedDefault:
+    import: @layout
+    return: int
+    run:
+        if: Lib\rows\total() != 41
+            return: 1
+        if: Lib\rows\total(1) != 14
+            return: 2
+        if: Lib\rows\total(1, 2) != 6
+            return: 3
+        if: Lib\rows\total(1, 2, 3) != 6
+            return: 4
+        return: 0

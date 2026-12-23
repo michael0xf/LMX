@@ -40,19 +40,6 @@ immutable:
                     return: 0
                 return: cell@
             ---
-            # the value of the optional field `imprint`, the name of the file of the stand-in whose place the built class takes; 0 where the
-            # field is absent. Whether it is a text is the caller's to see: a field that holds another thing is no absent field
-            imprint:
-                frame :@KernelLmx Recipe\arena_root_name_to_lmx\field(arena Recipe\arena_root_to_lmx\recipe(arena root) "imprint")
-                if: frame = 0
-                    return: 0
-                if: length(frame) = 0U
-                    return: frame
-                cell :@@ L1Graph\slot_at\address(frame 0U)
-                if: cell = 0 || cell@ = 0
-                    return: frame
-                return: cell@
-            ---
             # the Structure of the optional field `targets`, one row of it per platform branch; 0 where the field is absent
             targets:
                 return: Recipe\arena_root_name_to_lmx\field(arena Recipe\arena_root_to_lmx\recipe(arena root) "targets")
@@ -134,8 +121,7 @@ include: "<stddef.h>"
 # recipe is refused by the parser. 6 a field of the recipe is absent. 7 the recipe names an executed check: «The first
 # translator refuses a source that needs an executed check» (docs/spec/CORE.md:271-273). 8 a source is unreadable. 9 the
 # sources are refused by the parser: the file among the sources and the line inside it. 10 the operator could not work. 11 the
-# source is refused on its way to C: the operator has reported the place. 12 the product cannot be written. 14 the imprint
-# the recipe asks for is not made. A refusal of a text prints its place first (Platform\path_line_text_detail), and the tool
+# source is refused on its way to C: the operator has reported the place. 12 the product cannot be written. A refusal of a text prints its place first (Platform\path_line_text_detail), and the tool
 # says its exit code once.
 immutable:
     Tool:
@@ -588,47 +574,20 @@ immutable:
                             return: 1
                 return: 0
         ---
-        arena_lmx_to_ref_lmx:
-            arena :@KernelArena
-            root :@KernelLmx
-            return: @KernelLmx
-            # the module `Imprint`, the stand-in of the imprint: a field of the root, or of a modifier's block there (`immutable:` holds the kernel's modules); 0 where
-            # the sources have none
-            stand_in:
-                cells :@@ (cast: (@@) root\storage)
-                i :size_t 0U
-                while: i < length(root)
-                    name :@KernelLmx Names\arena_slot\lookup(arena cells + i)
-                    if: name != 0
-                        if: Printer\arena_name_word\equals(arena name "Imprint") != 0
-                            return: (cast: (@KernelLmx) cells[i])
-                        if: Modifiers\arena_name_to_int\modifier(arena name) != 0 && Records\value\type_of((cast: (@byte) cells[i])) = Types\arena_to_ref_lmx\structure(arena)
-                            found :@KernelLmx Tool\arena_lmx_to_ref_lmx\stand_in(arena (cast: (@KernelLmx) cells[i]))
-                            if: found != 0
-                                return: found
-                    i := i + 1U
-                return: 0
-        ---
         arena_root_made:
             arena :@KernelArena
             root :@KernelLmx
-            stand_in :@KernelLmx
             made_out :@@
             return: int
             # THE PROGRAM COMPILED BY THE OPERATOR: one call, with the address of the root of the one graph in an Array of one (its code
             # is R0). The operator answers an ordinary Structure and prints nothing: a refused source is told by its `errors`, which are
             # reported here with their place, and no C is made. The answer in made_out@, 0 done; else the tool's exit
             compile:
-                count :size_t 1U
-                if: stand_in != 0
-                    count := 2U
-                entries :@KernelLmx RuntimeRecords\arena_parent_count\create_array(arena, 0, count)
+                entries :@KernelLmx RuntimeRecords\arena_parent_count\create_array(arena, 0, 1U)
                 if: entries = 0
                     return: 10
                 slots :@@ (cast: (@@) entries\storage)
                 slots[0] := root
-                if: stand_in != 0
-                    slots[1] := stand_in
                 made :@KernelLmx sys.compile(arena entries)
                 if: made = 0
                     return: 10
@@ -645,60 +604,6 @@ immutable:
                 made_out@ := made
                 return: 0
         ---
-        arena_root_reads_out:
-            arena :@KernelArena
-            root :@KernelLmx
-            reads :@KernelLmx
-            out :@LowerText
-            return: int
-            # THE CLASS OF THE IMPRINT: the part of the graph the places of reads need is made a graph (GraphPart: positions kept, skipped
-            # positions elsewhere), and the tool of the author writes into out the class Imprint, the code of its exact copy. 0 done
-            builder:
-                if: reads = 0
-                    return: 1
-                entries :@@ (cast: (@@) reads\storage)
-                places :size_t length(reads)
-                total :size_t 0U
-                # the longest path: the depth of the walk that makes the part has no other limit (CORE 0.1: depths have no fixed limit)
-                longest :size_t 0U
-                at :size_t 0U
-                while: at < places
-                    entry :@KernelLmx (cast: (@KernelLmx) entries[at])
-                    total := total + length(entry)
-                    if: length(entry) > longest
-                        longest := length(entry)
-                    at := at + 1U
-                numbers :@size_t (cast: (@size_t) Memory\count_size\allocate(total + 1U sizeof(size_t)))
-                starts :@size_t (cast: (@size_t) Memory\count_size\allocate(places + 1U sizeof(size_t)))
-                lengths :@size_t (cast: (@size_t) Memory\count_size\allocate(places + 1U sizeof(size_t)))
-                way :@size_t (cast: (@size_t) Memory\count_size\allocate(longest + 1U sizeof(size_t)))
-                made :@KernelLmx 0
-                if: numbers != 0 && starts != 0 && lengths != 0 && way != 0
-                    used :size_t 0U
-                    at := 0U
-                    while: at < places
-                        listed :@KernelLmx (cast: (@KernelLmx) entries[at])
-                        starts[at] := used
-                        lengths[at] := length(listed)
-                        Memory\destination_source_count\copy((cast: (@byte) (numbers + used)) (cast: (@byte) listed\storage) length(listed) * sizeof(size_t))
-                        used := used + length(listed)
-                        at := at + 1U
-                    made := GraphPart\arena_numbers_starts_lengths_count\select(arena numbers starts lengths places root way longest)
-                Memory\address\free(numbers)
-                Memory\address\free(starts)
-                Memory\address\free(lengths)
-                Memory\address\free(way)
-                if: made = 0
-                    Platform\text\line("tool: the imprint: the part of the graph is not made: a read's path does not stand in the graph, or memory is short")
-                    return: 1
-                refused :@ 0
-                written :int GraphTool\arena_structure_name_bound_out_refused_counts_first\write(arena made "Imprint" 1000U out @refused 0 0)
-                if: written != 0
-                    Platform\text\line("tool: the imprint: the class of the part is not written:")
-                    Platform\text\line(GraphTool\refusal_to_ref_char\word(written))
-                    return: 1
-                return: 0
-        ---
         arena_recipe_sources_program_product:
             arena :@KernelArena
             @char: recipe_path sources_folder program_path product_folder
@@ -712,7 +617,7 @@ immutable:
                 if: whole = 0 || index = 0
                     result := 3
                 # 1. THE RECIPE: read whole, parsed into the arena; its three fields; the check of `checks`
-                @KernelLmx: components := 0, product := 0, imprint := 0, targets := 0
+                @KernelLmx: components := 0, product := 0, targets := 0
                 recipe_text :@char 0
                 # the recipe and the sources are read by the ONE method that reads a text for the kernel (L1Graph\arena_bytes_count_refusal\read:
                 # the Reader, then the Builder); where the reader refuses a text, the method answers 0 and leaves its document to the caller,
@@ -734,7 +639,6 @@ immutable:
                 if: result = 0
                     components := Recipe\arena_root\components(arena recipe)
                     product := Recipe\arena_root\product(arena recipe)
-                    imprint := Recipe\arena_root\imprint(arena recipe)
                     targets := Recipe\arena_root\targets(arena recipe)
                     checks :int Recipe\arena_root_to_int\checks(arena recipe)
                     if: components = 0 || product = 0 || checks < 0
@@ -743,22 +647,13 @@ immutable:
                         result := 7
                 # 2. THE SOURCES, read into one graph
                 root_read :@ 0
-                if: result = 0 && imprint != 0 && Records\value\type_of((cast: (@byte) imprint)) != Types\arena_to_ref_lmx\characters(arena)
-                    result := 6
                 if: result = 0
                     result := Tool\arena_components_folder_path_whole_index_root\read(arena components sources_folder program_path whole index @root_read)
                 root :@KernelLmx (cast: (@KernelLmx) root_read)
-                # 3. THE PROGRAM COMPILED, once. Its graph at run time is the one graph, read from its text (the stub). Only where the recipe names the stand-in of the
-                # imprint (the kernel's own binary) is it named to the operator, which writes its methods last, after the class has taken its place
-                stand_in :@KernelLmx 0
-                if: result = 0 && imprint != 0
-                    stand_in := Tool\arena_lmx_to_ref_lmx\stand_in(arena root)
-                    if: stand_in = 0
-                        Platform\text\line("tool: the imprint: the recipe names one and the sources have no module Imprint")
-                        result := 14
+                # 3. THE PROGRAM COMPILED, once. Its graph at run time is the one graph, read from its text (the stub)
                 made_read :@ 0
                 if: result = 0
-                    result := Tool\arena_root_made\compile(arena root stand_in @made_read)
+                    result := Tool\arena_root_made\compile(arena root @made_read)
                 made :@KernelLmx (cast: (@KernelLmx) made_read)
                 answer :@SysCompileFields 0
                 if: result = 0

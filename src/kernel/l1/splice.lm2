@@ -3,8 +3,7 @@ include: "<stddef.h>"
 # THE KERNEL TRANSLATED ONCE: the marks of a C text and the join of two texts (dev/k3-actors/fable/KERNEL-TRANSLATED-ONCE-20261223.md). Every piece of the top level
 # of a unit's C stands behind a mark, one comment line that the writer of the C writes before it: what the piece is, the name of its function, and whether the function
 # takes the pointer to the graph. A piece runs from its mark to the next. The join reads the marks only, nothing of the C. A method of the kernel is taken as the C the
-# tool was compiled from has it: every function that text defines stands in the product as written there, except the product's own, the root's code and the module
-# Carried; a function it does not define stands as the product's translation has it. The words of a mark are spelled here and nowhere else: the writer writes them by
+# tool was compiled from has it: every function that text defines stands in the product as written there, except the product's own, the root's code; a function it does not define stands as the product's translation has it. The words of a mark are spelled here and nowhere else: the writer writes them by
 # this module and the join reads them by it.
 immutable:
     Splice:
@@ -153,13 +152,11 @@ immutable:
             text :@char
             row :@size_t
             return: int
-            # 1 where the function of the piece is the product's by nature: the root's code, or the module Carried
+            # 1 where the function of the piece is the product's by nature: the root's code
             own:
                 length :size_t row[Splice\word\named]
                 at :size_t row[Splice\word\name]
-                if: length > 11U && Memory\left_right_count\compare(text + at "l_R0_R0_R0_" 11U) = 0
-                    return: 1
-                return: (cast: (int) (length > 10U && Memory\left_right_count\compare(text + at "l_Carried_" 10U) = 0))
+                return: (cast: (int) (length > 11U && Memory\left_right_count\compare(text + at "l_R0_R0_R0_" 11U) = 0))
         ---
         text_table_count_name_length_to_int:
             text :@char

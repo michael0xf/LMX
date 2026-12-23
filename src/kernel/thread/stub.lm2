@@ -3,8 +3,8 @@ include: "<stddef.h>"
 # The stub of the first build (dev/k3-actors/fable/BUILD-TOOL-20261218.md, section (f) as the lead decided on 20 December): the work of
 # the `main` of the product in ordinary methods of the kernel, which the walk writes like every method and names as it names the
 # others. `open` gives the arena; `main` then has the graph of the program in it — the ONE graph of the program (the author, 23
-# December: one clean graph in memory, no part of it and no second one), read from its text by `load`, or, in the kernel's own
-# binary, built by the class its recipe names (kernel/imprint.lm2). `begin` makes the Thread the program runs on: one Message with
+# December: one clean graph in memory, no part of it and no second one), read from its text by `load`.
+# `begin` makes the Thread the program runs on: one Message with
 # its arena, that graph as its root, the bare Thread on it (a Thread record and nothing of the mail, the schedule or the manager),
 # and the launch record {mainArgs, environment} — the arguments of the program and its environment — written into the slot `launch`
 # of the Thread. Where it cannot begin, it releases what was taken and answers 0, and `main` answers 70. finish releases what was

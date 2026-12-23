@@ -1,7 +1,6 @@
 immutable:
     ThreadMail:
         import: @layout
-        ReceiveAdmit :: @(ThreadMail\admission)
         arena_item_target_donor_queue:
             arena :@KernelArena
             @KernelLmx: item target
@@ -93,7 +92,7 @@ immutable:
         arena_item_model_admit_result:
             arena :@KernelArena
             @KernelLmx: item model
-            admit :@ReceiveAdmit
+            admit :@ThreadMail_ReceiveAdmit
             result :@@
             return: int
             select:

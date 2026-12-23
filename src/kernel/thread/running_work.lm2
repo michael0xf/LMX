@@ -1,8 +1,6 @@
 immutable:
     RunningWork:
         import: @layout
-        Call :: @(RunningWork\arguments)
-        Bridge :: @(RunningWork\payload)
         status:
             ok :int 0
             invalid :int 1
@@ -78,7 +76,7 @@ immutable:
             ---
         arena_entry_argument:
             arena :@KernelArena
-            entry :@Call
+            entry :@RunningWork_Call
             argument :@
             return: @KernelLmx
             prepare:
@@ -99,7 +97,7 @@ immutable:
                 handle :@ Platform\ref\create()
                 if: handle = 0
                     return: 0
-                bridge :@Bridge @(payload\begin)
+                bridge :@RunningWork_Bridge @(payload\begin)
                 callback :@ Callback\carrier\make(arena bridge item)
                 if: callback = 0
                     Memory\address\free(handle)
@@ -117,7 +115,7 @@ immutable:
                 if: item = 0 || item\storage = 0 || length(item) != sizeof(RunningWorkFields) / sizeof(@)
                     return: 1
                 fields :@RunningWorkFields (cast: (@RunningWorkFields) item\storage)
-                entry :@Call (cast: (@Call) (fields\entry)@)
+                entry :@RunningWork_Call (cast: (@RunningWork_Call) (fields\entry)@)
                 outcome :int entry((fields\argument)@)
                 Memory\flag_value\store(fields\status outcome)
                 Memory\flag_value\release(fields\finished 1)

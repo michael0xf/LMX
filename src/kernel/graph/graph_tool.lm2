@@ -11,6 +11,7 @@ include: "<stddef.h>"
 # the kernel does. The class is cut into methods by a bound the caller gives (the commands a method holds at most), called in order by its
 # start; a method begins between two cells. What the tool cannot write it refuses, and gives the cell. The comparer of the tool
 # (arena_left_arena_right) says whether a graph and its copy are alike, object by object.
+# No refusal is one a graph read from a text can produce: a new kind of cell the Builder learns to make needs its command here (fable_pc, 23 December).
 immutable:
     GraphTool:
         import: @layout
@@ -79,7 +80,7 @@ immutable:
             table :@GraphToolTable
             address :@
             return: int
-            # the number of an address among those met, -1 where it is not met; an entry whose number is not below the count was taken back (a census cuts the cells of a command away, and their numbers with them)
+            # the number of an address among those met, -1 where it is not met; an entry whose number is not below the count was taken back (a row of words that memory cut short takes its numbers back)
             find:
                 if: table = 0 || address = 0 || table\table_room = 0U
                     return: -1
@@ -1816,9 +1817,6 @@ immutable:
                             state\at := (cast: (@byte) one)
                             state\named := Names\arena_address\lookup(state\arena one)
                             met :int GraphTool\table_address\find(state\cells one)
-                            began :size_t state\body\used
-                            taken :size_t state\cells\met_count
-                            queued :size_t state\queue_count
                             if: met >= 0
                                 if: GraphTool\state_int_size_t\met(state met) != 0 && state\refused = 0
                                     state\refused := GraphTool\refusal\memory
@@ -1829,19 +1827,6 @@ immutable:
                                 else:
                                     if: GraphTool\state_int\cell(state 0) != 0 && state\refused = 0
                                         state\refused := GraphTool\refusal\memory
-                            if: state\refused != 0 && state\counts != 0 && state\refused != GraphTool\refusal\memory
-                                # the census: the cell is counted and kept among the first of its number, its command is cut away with the numbers it
-                                # took and the objects it put in the queue, and the pass goes on
-                                code :int state\refused
-                                state\counts[code] := state\counts[code] + 1
-                                if: state\counts[code] <= 8
-                                    state\first[(cast: (size_t) code) * 8U + (cast: (size_t) state\counts[code]) - 1U] := one
-                                if: state\answer = 0
-                                    state\answer := code
-                                state\body\used := began
-                                state\cells\met_count := taken
-                                state\queue_count := queued
-                                state\refused := 0
                         top :size_t state\depth - 1U
                         state\slots[top] := state\slots[top] + 1U
                         at := at + 1U
@@ -1886,51 +1871,38 @@ immutable:
                     return: 1
                 return: GraphTool\state_open\open(state 0U)
             ---
-        arena_structure_name_bound_out_refused_counts_first:
+        arena_structure_name_bound_out_refused:
             arena :@KernelArena
             structure :@KernelLmx
             name :@char
             bound :size_t
             out :@LowerText
             refused :@@
-            counts :@int
-            first :@@
             return: int
             # the source of a class of that name that builds a copy of the graph whose root is the Structure, written into out: 0 written; the
             # number of a refusal, with the cell of it in refused@, where the tool refuses the graph or memory is short. bound is the number of
             # the commands a method holds at most (a method begins between two cells where the one being written holds that many; 1000 where
-            # bound is 0): the walk of the translator is one pass a method, so the time of it grows faster than the method. A census is asked
-            # where counts is not 0 (10 places; first has then 80): a cell the tool refuses is counted by the number of its refusal, its
-            # command is cut away with the numbers it took and the objects it put in the queue, and the walk goes on to the end; a Structure
-            # whose own command is refused is not walked into. The class is written all the same, and the answer is the refusal met first (0
-            # where there is none): the copy then lacks the cells refused
+            # bound is 0): the walk of the translator is one pass a method, so the time of it grows faster than the method
             write:
                 found :@KernelLmx 0
                 mark :size_t 0U
                 if: out != 0
                     mark := out\used
-                answer :int GraphTool\arena_structure_name_bound_out_refused_counts_first_targets_found\emitted(arena structure name bound out refused counts first 0 @found)
+                answer :int GraphTool\arena_structure_name_bound_out_refused_targets_found\emitted(arena structure name bound out refused 0 @found)
                 # a TYPE whose target is a Structure of the graph cannot be named before that Structure is made: the class is written again with those Structures made
                 # first, then the TYPEs, then the commands. A graph with no such TYPE is written once, as it always was
                 if: answer = GraphTool\refusal\target && found != 0
                     out\used := mark
-                    if: counts != 0
-                        i :size_t 0U
-                        while: i < 10U
-                            counts[i] := 0
-                            i := i + 1U
-                    answer := GraphTool\arena_structure_name_bound_out_refused_counts_first_targets_found\emitted(arena structure name bound out refused counts first found 0)
+                    answer := GraphTool\arena_structure_name_bound_out_refused_targets_found\emitted(arena structure name bound out refused found 0)
                 return: answer
             ---
-        arena_structure_name_bound_out_refused_counts_first_targets_found:
+        arena_structure_name_bound_out_refused_targets_found:
             arena :@KernelArena
             structure :@KernelLmx
             name :@char
             bound :size_t
             out :@LowerText
             refused :@@
-            counts :@int
-            first :@@
             targets :@KernelLmx
             found :@@KernelLmx
             return: int
@@ -1955,8 +1927,6 @@ immutable:
                 state\queue_room := 1024U
                 state\run := LowerOut\to_ref_text\new()
                 state\walk := GraphWalk\arena_structure\open(arena structure)
-                state\counts := counts
-                state\first := first
                 if: state\bodies = 0 || state\cells = 0 || state\held = 0 || state\queue = 0 || state\run = 0 || state\walk = 0
                     state\refused := GraphTool\refusal\memory
                 if: state\refused = 0
@@ -1998,9 +1968,7 @@ immutable:
                                     if: step = GraphWalk\step\begin
                                         GraphWalk\walk\skip(state\walk)
                                 else:
-                                    began :size_t state\body\used
                                     taken :size_t state\cells\met_count
-                                    queued :size_t state\queue_count
                                     moved :int 1
                                     if: step = GraphWalk\step\leaf && GraphTool\state_word\first(state) != 0
                                         # a row of words: the walk steps over them, their slots are counted in the row, and the walk stands at the step the row answers
@@ -2031,19 +1999,6 @@ immutable:
                                         code :int state\refused
                                         if: code = 0
                                             code := GraphTool\refusal\memory
-                                        if: state\counts != 0 && code != GraphTool\refusal\memory
-                                            # the census: the cell is counted and kept among the first of its number, its command is cut away with the numbers it took and the objects it put in the queue, and the walk goes on; a Structure refused is not walked into
-                                            state\counts[code] := state\counts[code] + 1
-                                            if: state\counts[code] <= 8
-                                                state\first[(cast: (size_t) code) * 8U + (cast: (size_t) state\counts[code]) - 1U] := (cast: (@) state\walk\place)
-                                            if: state\answer = 0
-                                                state\answer := code
-                                            state\body\used := began
-                                            state\cells\met_count := taken
-                                            state\queue_count := queued
-                                            state\refused := 0
-                                            if: step = GraphWalk\step\begin
-                                                GraphWalk\walk\skip(state\walk)
                                         if: code = GraphTool\refusal\memory
                                             state\refused := code
                         if: words = 0 && step > 0 && state\refused = 0
@@ -2061,18 +2016,8 @@ immutable:
                 if: state\refused = 0
                     if: GraphTool\state\fill(state) != 0 && state\refused = 0
                         state\refused := GraphTool\refusal\memory
-                if: state\counts != 0 && state\refused = 0
-                    # the census answers the refusal met first, with its first cell
-                    state\refused := state\answer
-                    if: state\answer != 0
-                        state\refused_at := (cast: (@KernelLmx) state\first[(cast: (size_t) state\answer) * 8U])
-                # the class is written where nothing is refused, and in a census where memory is not what is
-                written :int 0
+                # the class is written where nothing is refused: a refusal stops the tool, and no class lacks a cell
                 if: state\refused = 0
-                    written := 1
-                if: state\counts != 0 && state\refused != GraphTool\refusal\memory
-                    written := 1
-                if: written != 0
                     if: GraphTool\state_out\tail(state out) != 0
                         # a text that did not fail stopped at a TYPE that no expression of the class names
                         state\refused := GraphTool\refusal\memory

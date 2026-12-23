@@ -419,6 +419,37 @@ immutable:
                     index := index + 1U
                 return: 0
         ---
+        # `u := b` of two Arrays: the elements of the source are copied into the storage of the destination, as many as both have; `instances` != 0 = the elements are Structures held by value,
+        # whose fields are copied instance by instance
+        elements_destination_source_to_int:
+            destination :@KernelLmx
+            source :@KernelLmx
+            instances :int
+            return: int
+            copy:
+                arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+                if: arena = 0 || destination = 0 || source = 0
+                    return: 1
+                if: destination = source
+                    return: 0
+                count :size_t length(destination)
+                if: length(source) < count
+                    count := length(source)
+                if: instances != 0
+                    into :@@ (cast: (@@) destination\storage)
+                    from :@@ (cast: (@@) source\storage)
+                    index :size_t 0U
+                    while: index < count
+                        Arrays\structure_fields_destination_source_to_int\copy((cast: (@KernelLmx) into[index]) (cast: (@KernelLmx) from[index]))
+                        index := index + 1U
+                    return: 0
+                element :@KernelLmx Arrays\arena_description\dense(arena Records\value\type_of((cast: (@byte) destination)))
+                if: element = 0
+                    return: 1
+                if: count != 0U && destination\storage != source\storage
+                    Memory\destination_source_count\copy((cast: (@byte) destination\storage) (cast: (@byte) source\storage) count * Types\item\bytes(element))
+                return: 0
+        ---
         structure_levels_axes_count_to_ref_lmx:
             structure :@KernelLmx
             levels :size_t

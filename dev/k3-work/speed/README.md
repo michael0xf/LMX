@@ -42,6 +42,12 @@ f2d144d32a008d12), product 1 = product 2; 10 named cases pass. Waiting declarati
 :@c.pthread_attr_t` (platform.lm2:497), a C name, which no Structure of a program bears. Not done: haiku's six programs of
 the capture as cases; the whole table.
 
+A door name (`c.pthread_attr_t`) waits for no Model (`owed` asks `CDoor...door`): **0** declarations wait in the tool's
+graph; generations equal, 5 named cases pass. **The pass over the old cells** on the short way of data_rows
+(`short_profile.sh`, 2015 samples): `continued` whole is 3.4 % inclusive, almost all of it that pass. The same profile:
+start 30.7 %, `Splice...held` 16.8 % and `sys.toLmx` 14.8 % (the two writings of the graph), `group_at` 11 % (fix 1 is not
+in this tree yet).
+
 ## Measured (23 December, tool of a707d4970, load 12-13: shares, not quiet times)
 
 `measure.sh` + `counts.sh` + helper's `instrument_edges.py`; every sampled, counted and edged product equals the plain one.

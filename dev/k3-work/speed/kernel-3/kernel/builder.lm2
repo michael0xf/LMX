@@ -188,7 +188,8 @@ immutable:
                 cells :@@ (cast: (@@) body\storage)
                 marks :size_t 0U
                 word :@KernelLmx Builder\arena_slot_depth_to_ref_lmx\pointed(arena cells + 1U @marks)
-                if: word = 0 || marks = 0U
+                # a name of the C door, `c.pthread_attr_t`, is no name of the lexical tree: no Structure bears it, and the declaration waits for none
+                if: word = 0 || marks = 0U || CDoor\arena_name_to_int\door(arena word) != 0
                     return: 0
                 zero :@KernelLmx Names\arena_slot\lookup(arena cells + 2U)
                 if: zero = 0 || length(zero) != 1U || ((cast: (@char) zero\storage))[0] != '0'

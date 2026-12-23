@@ -1449,6 +1449,9 @@ immutable:
                 body :@KernelLmx (cast: (@KernelLmx) slot@)
                 if: at >= length(body)
                     return: 0
+                # the TYPE of a declaration written `type(name)` has no C spelling of its own: it is written as the TYPE it names
+                if: at = 1U && Walk\state_slot_to_int\asks_type(state (cast: (@@) body\storage) + at) != 0
+                    return: Walk\state_slot_origin_to_ref_lmx\asked(state (cast: (@@) body\storage) + at state\origin)
                 return: WalkText\arena_slot_to_lmx\item(arena (cast: (@@) body\storage) + at)
         ---
         state_route_into_to_int:
@@ -4514,7 +4517,10 @@ immutable:
                             header_head :@KernelLmx Writer\arena_name_colon_to_ref_lmx\text(arena Names\arena_slot\lookup(arena state\want_cell) 1)
                             header_typed :@KernelLmx 0
                             if: header_kind = Printer\field\declaration
+                                kept_header_origin :@KernelLmx state\origin
+                                state\origin := holder
                                 header_typed := Walk\state_slot_at_to_ref_lmx\written(state state\want_cell 1U)
+                                state\origin := kept_header_origin
                             else:
                                 header_typed := Printer\arena_record_part_to_ref_lmx\text(arena header_value Printer\part\type 0U)
                             if: header_head = 0 || header_typed = 0 || length(header_typed) = 0U
@@ -4579,6 +4585,14 @@ immutable:
                         result_holder :@KernelLmx (cast: (@KernelLmx) (cells + at)@)
                         if: length(result_holder) = 1U
                             result_cell :@@ (cast: (@@) result_holder\storage)
+                            # `return: type(sample)`: the TYPE that the name is declared with, in the group of the result; its text holds the @ of the head
+                            named_result :@KernelLmx 0
+                            if: Walk\state_slot_to_int\asks_type(state result_cell) != 0
+                                named_result := Walk\state_slot_origin_to_ref_lmx\asked(state result_cell holder)
+                                if: named_result = 0
+                                    state\wanted := Names\arena_slot\lookup(arena cells + at)
+                                    Walk\state_form_to_int\note(state "header_type")
+                                    return: 1
                             pointers :size_t 0U
                             while: Printer\arena_place\field(arena result_cell) = Printer\field\frame && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena result_cell) "@") != 0
                                 step_holder :@KernelLmx (cast: (@KernelLmx) result_cell@)
@@ -4587,6 +4601,9 @@ immutable:
                                 pointers := pointers + 1U
                                 result_cell := (cast: (@@) step_holder\storage)
                             result_name :@KernelLmx Names\arena_slot\lookup(arena result_cell)
+                            if: named_result != 0
+                                result_name := named_result
+                                pointers := 0U
                             if: result_name = 0 || length(result_name) = 0U
                                 state\wanted := Names\arena_slot\lookup(arena cells + at)
                                 Walk\state_form_to_int\note(state "header_type")
@@ -4722,6 +4739,14 @@ immutable:
                         result_holder :@KernelLmx (cast: (@KernelLmx) (cells + at)@)
                         if: length(result_holder) = 1U
                             result_cell :@@ (cast: (@@) result_holder\storage)
+                            # `return: type(sample)`: the TYPE that the name is declared with, in the group of the result; its text holds the @ of the head
+                            named_result :@KernelLmx 0
+                            if: Walk\state_slot_to_int\asks_type(state result_cell) != 0
+                                named_result := Walk\state_slot_origin_to_ref_lmx\asked(state result_cell holder)
+                                if: named_result = 0
+                                    state\wanted := Names\arena_slot\lookup(arena cells + at)
+                                    Walk\state_form_to_int\note(state "header_type")
+                                    return: 1
                             pointers :size_t 0U
                             while: Printer\arena_place\field(arena result_cell) = Printer\field\frame && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena result_cell) "@") != 0
                                 step_holder :@KernelLmx (cast: (@KernelLmx) result_cell@)
@@ -4730,6 +4755,9 @@ immutable:
                                 pointers := pointers + 1U
                                 result_cell := (cast: (@@) step_holder\storage)
                             result_name :@KernelLmx Names\arena_slot\lookup(arena result_cell)
+                            if: named_result != 0
+                                result_name := named_result
+                                pointers := 0U
                             if: result_name != 0 && length(result_name) != 0U
                                 while: pointers > 0U
                                     if: LowerOut\text_char_to_int\put(text '@') != 0
@@ -5853,6 +5881,22 @@ immutable:
                 if: use = 5 || Walk\state_slot_to_int\lexical(state slot) != 0
                     return: 1
                 return: (cast: (int) (row\kind = Operations\kinds\address && use = 3))
+            # whether the cell at slot is a TYPE head `type(name)`, under a run of @ or none
+            asks_type:
+                arena :@KernelArena state\arena
+                described :@@ slot
+                while: Printer\arena_place\field(arena described) = Printer\field\frame && length((cast: (@KernelLmx) described@)) = 1U && Names\arena_slot\lookup(arena described) != 0 && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena described) "@") != 0
+                    under :@KernelLmx (cast: (@KernelLmx) described@)
+                    described := (cast: (@@) under\storage)
+                if: Printer\arena_place\field(arena described) != Printer\field\frame
+                    return: 0
+                word :@KernelLmx Names\arena_slot\lookup(arena described)
+                if: word = 0 || Printer\arena_name_word\equals(arena word "type") = 0
+                    return: 0
+                group_of :@KernelLmx (cast: (@KernelLmx) described@)
+                if: length(group_of) != 1U
+                    return: 0
+                return: 1
             # whether the node at slot is a path that starts in the lexical scope above the running method, the step sign of one member: `\field`, and `\d\v`, which is that sign over the path `d\v` (a step binds
             # more than the sign before a word) («A leading `\` selects the lexical scope above the running method: `\field`», html/LMX_semantics.en.md :2179)
             lexical:
@@ -8218,6 +8262,19 @@ immutable:
                     described := (cast: (@@) under\storage)
                     runs := runs + 1U
                 module_origin :@KernelLmx 0
+                # `type(name)`: the declared TYPE of the name, looked up from the place origin upward («`type(x)` returns the `lmx` value in the `type` field of variable `x`», html/LMX_semantics.en.md :1093):
+                # `arg :type(sample)`, `return: type(sample)`; 0 where the name is declared at no level or its TYPE is not known to the walk
+                if: Printer\arena_place\field(arena described) = Printer\field\frame
+                    asked_word :@KernelLmx Names\arena_slot\lookup(arena described)
+                    asked_holder :@KernelLmx (cast: (@KernelLmx) described@)
+                    if: asked_word != 0 && Printer\arena_name_word\equals(arena asked_word "type") != 0 && length(asked_holder) = 1U
+                        asked_cell :@@ (cast: (@@) asked_holder\storage)
+                        if: Printer\arena_place\field(arena asked_cell) != Printer\field\atom
+                            return: 0
+                        asked_type :@KernelLmx Walk\state_slot_origin_to_ref_lmx\declared(state asked_cell origin)
+                        if: asked_type = 0 || runs = 0U
+                            return: asked_type
+                        return: Builder\arena_type_count\pointers(arena asked_type runs 0)
                 if: Printer\arena_place\field(arena described) = Printer\field\frame
                     # `Calls\Body`: a name in another module: the module is the place the name is looked up from
                     path_name :@KernelLmx Names\arena_slot\lookup(arena described)
@@ -8255,6 +8312,76 @@ immutable:
                 if: runs != 0U
                     return: Builder\arena_type_count\pointers(arena type runs 0)
                 return: type
+            # the text of the TYPE that the head `type(name)` at slot names, `@@double` as a declaration writes it; 0 where it is not known or is no system TYPE (a Structure by value has no text here)
+            asked:
+                arena :@KernelArena state\arena
+                stepped_before :int state\stepped
+                type :@KernelLmx Walk\state_slot_origin_to_ref_lmx\head(state slot origin)
+                state\stepped := stepped_before
+                depth :size_t 0U
+                while: type != 0 && Walk\arena_type_to_int\pointer(arena type) != 0
+                    type := Walk\arena_type_to_ref_lmx\target(arena type)
+                    depth := depth + 1U
+                if: type = 0
+                    return: 0
+                word :@KernelLmx Types\arena_type_to_ref_lmx\system_name(arena type)
+                if: word = 0 || depth = 0U
+                    return: word
+                made :@LowerText LowerOut\to_ref_text\new()
+                if: made = 0
+                    return: 0
+                level :size_t 0U
+                while: level < depth
+                    LowerOut\text_char_to_int\put(made '@')
+                    level := level + 1U
+                LowerOut\text_lmx_to_int\add(made word)
+                text_made :@KernelLmx Names\arena_bytes_count\intern(arena made\bytes made\used)
+                LowerOut\text_to_int\release(made)
+                return: text_made
+            # the declared TYPE of the name that the cell at slot holds: of the one declaration of it at the nearest level, from origin (0: the method) upward; 0 where there is none, two, or one whose TYPE the walk
+            # does not know. The counts of the scan are given back as they were found: a head is read in the middle of another walk
+            declared:
+                arena :@KernelArena state\arena
+                name :@KernelLmx Names\arena_slot\lookup(arena slot)
+                holder :@KernelLmx origin
+                if: holder = 0
+                    holder := state\origin
+                if: holder = 0
+                    holder := state\method
+                kept_wanted :@KernelLmx state\wanted
+                kept_hits :int state\hits
+                kept_unknown :int state\unknown
+                kept_level :int state\level
+                kept_block :int state\block
+                kept_found :@KernelLmx state\found
+                kept_first :@KernelLmx state\first
+                kept_first_cell :@@ state\first_cell
+                kept_first_owner :@KernelLmx state\first_owner
+                answer :@KernelLmx 0
+                while: holder != 0 && name != 0
+                    state\wanted := name
+                    state\hits := 0
+                    state\unknown := 0
+                    state\level := 2
+                    state\block := 0
+                    state\found := 0
+                    state\first := 0
+                    Walk\state_container_limit_to_int\scan(state holder (cast: (size_t) -1))
+                    if: state\hits != 0
+                        if: state\hits = 1 && state\unknown = 0
+                            answer := state\first
+                        break
+                    holder := holder\parent
+                state\wanted := kept_wanted
+                state\hits := kept_hits
+                state\unknown := kept_unknown
+                state\level := kept_level
+                state\block := kept_block
+                state\found := kept_found
+                state\first := kept_first
+                state\first_cell := kept_first_cell
+                state\first_owner := kept_first_owner
+                return: answer
         ---
         state_operands_which_assign_to_ref_lmx:
             state :@WalkState

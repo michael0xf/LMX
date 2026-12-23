@@ -192,6 +192,10 @@ Mac M1, инструмент агента `mac` `~/.local/opt/lmx-mac-tool` (BAS
 на M1 равны, случай `kernel-3/tests/signature_aliases.lm2`. С этим ядром переводятся 82, 84 и 88; 86 по-прежнему отказан
 (`name Priorities`), 85 и 87 — «the TYPE of the place names nothing …» (сигнатура корня файла как TYPE не записана).
 
+`type(name)` (блок 71, срез 1 страницы `call_result`): поколения равны; `e071` (`identity(0.0, 2.5)`) даёт 2.5. Отказаны по
+имени: `type` имени, которого нет или чей TYPE — Structure (`an input of the group has no TYPE text …`), и `x :type(n)` у локала
+метода (`array_of_structure x`).
+
 ## Отказы по словам (все порции): порядок для Sonnet
 
 Число — сколько блоков книги первым отказом получают эти слова. Слово после `group_of_many` и `dereference` — это, по всему

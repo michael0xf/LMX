@@ -97,7 +97,7 @@ immutable:
             text :@char
             size_t: count items
             return: @char
-            # the first line a tool writes into the C of a product: the length and the FNV-1a of the text of the product's graph, written beside it, and how many cells of its root
+            # the first line a tool writes into the C of a product: the length and the FNV-1a of the text of the product's graph, written beside it, and how many items of its root
             # are not the program file's; a piece of text with its mark. A new C text, or 0 where memory is short
             headline:
                 out :@LowerText LowerOut\to_ref_text\new()
@@ -126,10 +126,11 @@ immutable:
             text :@char
             size_t: count start
             return: size_t
-            # the place behind the item of the root that begins at start: its line and the lines that stand under it, which begin with a space, a tab or a line break
+            # the place behind the item of the root that begins at start: its line, the lines that stand under it (they begin with a space, a tab or a line break) and the
+            # lines that close its brackets at the first column
             item:
                 at :size_t Splice\text_count_start_to_size_t\line(text count start)
-                while: at < count && (text[at] = ' ' || text[at] = '\t' || text[at] = '\n' || text[at] = '\r')
+                while: at < count && (text[at] = ' ' || text[at] = '\t' || text[at] = '\n' || text[at] = '\r' || text[at] = ')')
                     at := Splice\text_count_start_to_size_t\line(text count at)
                 return: at
         ---
@@ -157,6 +158,19 @@ immutable:
                         return: 0
                     at := next
                 return: 0
+        ---
+        text_count_to_size_t:
+            text :@char
+            count :size_t
+            return: size_t
+            # the items of the root in the text
+            counted:
+                items :size_t 0U
+                at :size_t 0U
+                while: at < count
+                    at := Splice\text_count_start_to_size_t_item\item(text count at)
+                    items := items + 1U
+                return: items
         ---
         text_start_end_to_int:
             text :@char
@@ -204,7 +218,7 @@ immutable:
             count :@size_t
             return: int
             # WHAT OF THE GRAPH AT root THE C OF THE RUNNING PROGRAM HOLDS ALREADY. Every condition of taking a method as written stands here. The C and the text stand beside the
-            # program under its name (the ending .c and .lmx); the first line of the C says the length and the FNV-1a of that text and how many cells of its root are not the program
+            # program under its name (the ending .c and .lmx); the first line of the C says the length and the FNV-1a of that text and how many items of its root are not the program
             # file's; the graph's text has those same cells first, the modules Carried and Imprint apart, and is not that whole text; a product that stands on its part takes
             # nothing. Where all holds, the C through text and size and the table of its pieces through table and count (the asker frees both); elsewhere count is 0, and where
             # the C is there and a condition fails, one line says which. 0, or 1 where memory is short

@@ -8280,7 +8280,8 @@ immutable:
                 if: added != 0
                     return: 2
                 if: held != 0U
-                    if: state\holes != 0 && state\flat != 0 && state\taken_table[(held - 1U) * (cast: (size_t) Splice\word\width) + (cast: (size_t) Splice\word\graph)] != 0U
+                    held_row :@size_t state\taken_table + (held - 1U) * (cast: (size_t) Splice\word\width)
+                    if: state\holes != 0 && state\flat != 0 && held_row[Splice\word\graph] != 0U
                         if: LowerOut\text_char_to_int\put(text '\001') != 0 || LowerOut\text_char_to_int\put(text 'T') != 0 || LowerOut\text_char_to_int\put(text '\001') != 0
                             return: 2
                         if: Walk\state_to_int\reading(state) != 0

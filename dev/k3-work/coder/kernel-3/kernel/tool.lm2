@@ -709,8 +709,14 @@ immutable:
                     if: program_text != 0
                         program_root := L1Graph\arena_bytes_count_refusal\read(arena program_text program_count @program_refusal)
                     head :@char 0
-                    if: said != 0 && program_root != 0 && length(root) >= length(program_root)
-                        head := Splice\text_count_items_to_ref_char\headline((cast: (@char) said\storage) length(said) length(root) - length(program_root))
+                    program_said :@KernelLmx 0
+                    if: program_root != 0
+                        program_said := sys.toLmx(arena program_root)
+                    if: said != 0 && program_said != 0
+                        whole :size_t Splice\text_count_to_size_t\counted((cast: (@char) said\storage) length(said))
+                        last :size_t Splice\text_count_to_size_t\counted((cast: (@char) program_said\storage) length(program_said))
+                        if: whole >= last
+                            head := Splice\text_count_items_to_ref_char\headline((cast: (@char) said\storage) length(said) whole - last)
                     headed :@LowerText LowerOut\to_ref_text\new()
                     if: c = 0 || headed = 0
                         result := 12

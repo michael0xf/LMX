@@ -169,12 +169,18 @@ TYPES. Today's rule is the freer one («если есть однозначное
 - The measure of the check in compiled L2, repeated inside one process (below): to show it cheap.
 Not simple: the one method for the four places; the conversion of elements; the limit where a description is made.
 
-## The measure so far
+## The measure (haiku; not run by me)
 
-haiku, tree j150, five rounds, user time, with the check against without: medians 0 %, −3 %, 0 %, +14 %, +1.5 % for
-1, 2, 4, 16, 256 elements; one program varies up to twice between rounds, so the numbers say nothing yet. The measure
-loops the assignment inside the program until a run takes a second or more. It does not decide whether there is a
-check: it shows that the check is cheap, in nanoseconds for an assignment.
+The first try timed whole processes and was noise. The second, `dev/k3-work/haiku/arrays_check_cost/v2/` (tree j150,
+TinyCC, five rounds, the start and the empty loop subtracted): `a := b` in a loop of 50 000 000 inside one program,
+with and without `if: length(a) != length(b)` before it.
+- The assignment alone: 73, 78, 76, 82, 92 ns for 1, 2, 4, 16, 256 elements (medians).
+- The comparison adds +0.6, +2.4, +1.2, +1.0, −2.0 ns: under the noise of the measure (about ±3 ns: the start of a
+  program varies by 130 ms). At most a few per cent of its own assignment. **The check is cheap.**
+- Limits of this measure: both Arrays are of a fixed length, so the comparison may have been folded; the final table
+  takes an open source, on the build that has the real check.
+- A fact beside the question: an assignment of ONE element costs 73 ns and 256 elements cost 92: about 70 ns is the
+  fixed cost of the path, not the copy. And a program with no loop takes about a second of user time to start.
 
 ## In the documents (23 Dec, evening)
 

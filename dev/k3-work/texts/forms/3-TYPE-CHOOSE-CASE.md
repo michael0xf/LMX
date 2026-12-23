@@ -85,3 +85,9 @@ its C stays byte for byte.
 1. **A branch for a Structure**, `case: Point: …`: its head is read as a TYPE, as the head `int:` is, and `satisfies` checks the TYPE of the value against that Structure. One rule for every branch: the head names a TYPE.
 2. **A `case` for two TYPEs** is a branch inside a branch, `case: int: case: double: …`. His first form of 13 December, `struct\choose(type(a))\choose(type(b))\field` (`LMX_blog/2026-12-13-choose-ordered-types.md:6-8`), is that by the rule
    above, and he wrote the other two beside it as the same selection. So `choose` with several TYPEs is the same steps in order: `choose several` has its rule and is only not written yet.
+
+## Open: the result of a method that returns `lmx`
+
+A bare variable `ptr :lmx @S` gives the address it holds; only a link, the mention of a Structure by its name, is expanded (fable_pc, 23 December, by the author's words in `LMX_blog/2026-12-23-lmx-variable-is-a-pointer.md`).
+For the RESULT of a method that returns `lmx` the book says otherwise: section 6.2.1, step 4, «A computed lmx is obtained once and follows the same grouping rule», and the author on 1 December: «раскрывается любой lmx, и результаты вычислений». By his words of 23 December it would be a pointer like the variable.
+No code depends on it. It goes to the author, with both sentences, when a program needs it; until then the first row of the table of 11.1 stays as it is.

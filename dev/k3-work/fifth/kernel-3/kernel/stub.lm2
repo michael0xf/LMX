@@ -186,4 +186,109 @@ immutable:
                 Memory\address\free(name)
                 return: root
             ---
+        ---
+        open:
+            return: @KernelArena
+            # the arena the program runs in, with its canonical one, and what the first thread needs before anything reads a thread-local place; 0 where it cannot begin
+            run:
+                # THE KEY OF THE THREAD-LOCAL PLACES is made here, before anything reads one, while the process has one thread; every
+                # later thread only reads it. The block of this first thread is made with it
+                if: Platform\tls_key\make() != 0
+                    return: 0
+                if: Platform\tls_block\current() = 0
+                    return: 0
+                canonical :@KernelArena Message\chunk_size\open(4096U)
+                if: canonical = 0
+                    return: 0
+                arena :@KernelArena Message\canonical_chunk_size\open(canonical 4096U)
+                if: arena = 0
+                    Ownership\arena\release(canonical)
+                    return: 0
+                return: arena
+        ---
+        begin:
+            arena :@KernelArena
+            part :@KernelLmx
+            argc :int
+            argv :@@char
+            return: @KernelLmx
+            # the program started on the arena `open` gave, with the part of its graph that `main` built there and holds: what reads the program's graph while the
+            # text is read reads that part. What `start` does from there on; 0, with everything released, where it cannot begin
+            run:
+                if: arena = 0
+                    return: 0
+                canonical :@KernelArena Types\arena_to_ref_KernelArena\canonical(arena)
+                # THE GRAPH OF THE PROGRAM (CORE, the graph is data; kernel/imprint.lm2). The binary builds first, by commands, the part of its graph that its C reads: every
+                # product carries it, so that what reads a graph before any text is read has one. Where the recipe names the stand-in, that part is the graph of the program
+                # and no text is read. Elsewhere the text beside the binary is read next, under the name the binary was started by (the Reader, then the Builder:
+                # sys.fromLmx), and the graph it gives is the root of the Thread. Where it is not read, the program does not start: the method that read it has said why,
+                # with the name of the file, and `main` answers 70; there is no empty root in its place
+                root :@KernelLmx part
+                if: part = 0 && Carried\text\alone() != 0
+                    Platform\text\line("the program does not start: it was built to stand on the part of its graph that it carries, and that part is not built")
+                    Ownership\arena\release(arena)
+                    Ownership\arena\release(canonical)
+                    return: 0
+                if: Carried\text\alone() = 0
+                    root := 0
+                    program :@char 0
+                    if: argc > 0
+                        program := argv[0]
+                    if: program = 0
+                        Platform\text\line("the program does not start: it was started under no name, and its text stands beside the program under that name")
+                    else:
+                        root := Stub\program_to_ref_lmx\read(arena program)
+                if: root = 0
+                    Ownership\arena\release(arena)
+                    Ownership\arena\release(canonical)
+                    return: 0
+                thread :@KernelLmx Message\arena_graph\thread(arena root)
+                # the launch record: the arguments of the program and its environment
+                record :@KernelLmx RuntimeRecords\arena_parent_count\create_shape(arena 0 sizeof(ExecutorSettingsFields) / sizeof(@))
+                @KernelLmx:
+                    arguments := RuntimeRecords\arena_parent_count\create_array(arena record (cast: (size_t) argc))
+                    environment := ExecutorMail\arena\create(arena)
+                if: thread = 0 || record = 0 || arguments = 0 || environment = 0
+                    Ownership\arena\release(arena)
+                    Ownership\arena\release(canonical)
+                    return: 0
+                fields :@ThreadFields Thread\item_to_ref_ThreadFields\fields(thread)
+                # THE ARENA OF THE THREAD: the kernel reads it from the schedule slot of the Thread (Thread\item_to_ref_KernelArena\arena),
+                # and the root code asks the Thread for it (tool-program.lm2). The bare Thread has an empty slot, and so answered no arena:
+                # the Thread of the first build gets one record of a schedule that holds the arena, and nothing more of the schedule (no
+                # mailbox, no manager, no clock); the limit stands for the one nobody reads (generation 2, 20 December)
+                slot :@KernelLmx Schedule\arena_owner_limit\create(arena thread 3600000U)
+                if: fields = 0 || slot = 0
+                    Ownership\arena\release(arena)
+                    Ownership\arena\release(canonical)
+                    return: 0
+                fields\slot[0] := slot
+                # one entry of the record for each argument of the program
+                slots :@@ (cast: (@@) arguments\storage)
+                index :int 0
+                while: index < argc
+                    bytes :@char argv[index]
+                    argument :@KernelLmx ExecutorMail\arena_parent_bytes_count\create(arena arguments bytes Memory\text\measure(bytes))
+                    if: argument = 0
+                        Ownership\arena\release(arena)
+                        Ownership\arena\release(canonical)
+                        return: 0
+                    slots[index] := argument
+                    index += 1
+                settings :@ExecutorSettingsFields (cast: (@ExecutorSettingsFields) record\storage)
+                settings\mainArgs := arguments
+                settings\environment := environment
+                # the write goes through the pointer field by its index: the dereference of the language as the writers of the flat unit take
+                # the target of an assignment. The cell of the bare Thread is made already and empty: the ADDRESS of the record goes into it —
+                # not what RuntimeRecords\arena_value_to_ref_ref\make answers, which is the address of another cell that holds the record
+                # (generation 2 read the record's fields at that cell: a fault at once; 20 December)
+                fields\launch[0] := record
+                # the Thread is the current one from here to finish: what R0 reads through the current Thread (the arena of the program,
+                # a local Array of the language) asks for it, and a Thread that was never entered answers nothing
+                if: Thread\item_to_int\enter(thread) != Thread\status\ok
+                    Ownership\arena\release(arena)
+                    Ownership\arena\release(canonical)
+                    return: 0
+                return: thread
+            ---
     end: Stub

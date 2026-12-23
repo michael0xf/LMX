@@ -1,0 +1,80 @@
+--- a/html/LMX_semantics.ru.md
++++ b/html/LMX_semantics.ru.md
+@@ -1845,7 +1845,7 @@
+ 
+ Для `p :@int` присваивание `p := 16384` проверяет адрес 16384; оно не записывает целое число в ячейку, на которую указывает p. Неудача проверки адреса не меняет трактовку операции. Адрес 0 допускается как null тем же механизмом, поэтому `p := 0` не требует особого правила присваивания. Чтобы записать выбранную скалярную цель, используют явное разыменованное место, например `p@ := 16384`.
+ 
+-При присваивании типизированному массиву проверяются тип, форма и длина. Перед записью сохраняются нужные исходные значения. Изменение размера требует отдельной операции. Вызов получает собственное место входа. Передача указателя сохраняет возможность общей цели.
++При присваивании типизированному массиву проверяются тип и записанные размеры. Перед записью сохраняются нужные исходные значения. Массив с фиксированной длиной принимает только массив такой же длины. Массив без фиксированной длины получает длину источника. Вызов получает собственное место входа. Передача указателя сохраняет возможность общей цели.
+ 
+ Объявление `held :@ (group)`, в том числе `held :@ ()`, создаёт указатель на написанную безымянную структуру. Чтобы затем перенаправить другой указатель на вновь построенную группу, можно сначала записать `replacement :@ (copy(@Source))`, а затем `p := replacement`. Во второй строке справа уже находится обычное указательное значение, поэтому действует правило присваивания указателя.
+ 
+@@ -1970,7 +1970,7 @@
+ 
+ Форма без типа элемента также поддерживает требования к осям: `[](3)` требует три оси с незаданными размерами, а `[]([2 3])` задаёт размеры 2 и 3. Материал в круглых скобках описывает число осей или размеры, а не базовую модель. При потреблении постоянного требования в роли TYPE получается его общее описание; каждое исполнение вычисляемого требования создаёт локальное описание кадра. Экземпляр массива создаётся при заполнении его места по общим правилам. При копировании плоского типизированного представления в такое хранилище его размер в байтах и количество исходных элементов — разные величины.
+ 
+-Для типизированных Массивов присваивание копирует допущенные элементы в существующее хранилище назначения. Оно сохраняет дескриптор, parent, TypeRef, length и указатель storage. Проверяется требование точной текущей формы, а нужные значения правой стороны сохраняются до первой записи. Изменение размера — отдельная операция.
++Для типизированных Массивов присваивание копирует допущенные элементы в хранилище назначения. Оно сохраняет дескриптор, parent и TypeRef. Действуют те же требования к размерам, что и при инициализации, а нужные значения правой стороны сохраняются до первой записи. Если длина назначения не фиксирована, она становится длиной источника.
+ 
+ `u :[]int [1 2 3]` и `b :[3]int [0 0 0]` объявлены отдельно.
+ 
+@@ -2010,7 +2010,7 @@
+ - Если заданы все размеры, в том числе нулевые, при создании экземпляра выделяются дескриптор и фиксированное хранилище. Длина неизменна. У экземпляра нет ёмкости, поэтому `sys.capacity` и `sys.reserve` к нему неприменимы.
+ - Если хотя бы один размер не указан, хранилище динамическое. Резерв пропорционален записанным осям без предписанного множителя. Ёмкость не меньше длины; `sys.capacity` возвращает её текущую величину.
+ 
+-`sys.reserve(S,n)` меняет только динамический резерв. Допущенный `sys.resize(S,n)` отдельно меняет динамическую длину и хранилище, сохраняя идентичность дескриптора и соблюдая записанные размеры. Он не превращает фиксированное хранилище в динамическое. Присваивание Массива меняет только элементы. Сырые адреса в хранилище после изменения размера сохраняют обычные ограничения, связанные с его перемещением.
++`sys.reserve(S,n)` меняет только динамический резерв. Допущенный `sys.resize(S,n)` отдельно меняет динамическую длину и хранилище, сохраняя идентичность дескриптора и соблюдая записанные размеры. Он не превращает фиксированное хранилище в динамическое. Присваивание Массива меняет элементы, а если длина не фиксирована, то и длину. Сырые адреса в хранилище после изменения размера сохраняют обычные ограничения, связанные с его перемещением.
+ 
+ Известные или однозначно выводимые размеры берутся из TYPE и текущей длины; ёмкость никогда не служит границей доступа. View хранит проверенный контекст доступа к экземпляру в своём системном parent, отдельно от неизменяемого TYPE и резерва. Прямые низкоуровневые записи в дескриптор обязаны сохранять те же инварианты.
+ 
+--- a/html/LMX_semantics.en.md
++++ b/html/LMX_semantics.en.md
+@@ -1845,7 +1845,7 @@
+ 
+ For `p :@int`, the assignment `p := 16384` checks address 16384; it does not store the integer into the pointed-to cell. A failed address check does not change that interpretation. Address zero is admitted as null through the same mechanism, so `p := 0` needs no special assignment rule. To write the selected scalar target, use its explicit dereferenced place, for example `p@ := 16384`.
+ 
+-Assignment to a typed Array checks the type, shape and length and saves the required source values before writing. Resizing is a separate operation. The call owns its input place. Passing a pointer allows a shared target.
++Assignment to a typed Array checks the type and the written extents and saves the required source values before writing. An Array of a fixed length takes only an Array of the same length. An Array without a fixed length gets the length of the source. The call owns its input place. Passing a pointer allows a shared target.
+ 
+ The declaration `held :@ (group)`, including `held :@ ()`, creates a pointer to the written anonymous Structure. To redirect another pointer to a newly constructed group, first write `replacement :@ (copy(@Source))`, then `p := replacement`. The second line has an ordinary pointer value on the right, so pointer assignment applies.
+ 
+@@ -1970,7 +1970,7 @@
+ 
+ The same omitted-element form supports axis requirements: `[](3)` requires three unspecified axes; `[]([2 3])` specifies extents 2 and 3. The parenthesized material describes rank or extents, not a base model. Consuming a constant requirement as TYPE obtains its shared description; each evaluation of a computed requirement creates a frame-local description. An Array instance is constructed when its place is filled under the ordinary rules. When copying a flat typed representation into this byte storage, its byte size and its source element count are different quantities.
+ 
+-For typed Arrays, assignment copies admitted elements into existing destination storage. It preserves descriptor, parent, TypeRef, length, and storage pointer. The current exact-shape requirement is checked, and required RHS values are saved before the first store. Resizing is separate.
++For typed Arrays, assignment copies admitted elements into destination storage. It preserves descriptor, parent, and TypeRef. The extents are required as in initialization, and required RHS values are saved before the first store. If the destination has no fixed length, its length becomes the length of the source.
+ 
+ `u :[]int [1 2 3]` and `b :[3]int [0 0 0]` are separate declarations.
+ 
+@@ -2010,7 +2010,7 @@
+ - When all extents are specified, including zero extents, the descriptor and fixed storage are allocated when the instance is created. The length is immutable. The instance has no capacity, so `sys.capacity` and `sys.reserve` do not apply.
+ - When any extent is unspecified, storage is dynamic. Its reserve is proportional to the written axes without a prescribed multiplier. Capacity is at least length; `sys.capacity` returns its current value.
+ 
+-`sys.reserve(S,n)` changes dynamic reserve alone. An admitted `sys.resize(S,n)` separately changes dynamic length/backing while retaining descriptor identity and respecting the written extents. It does not turn fixed storage into dynamic storage. Array assignment changes only elements. Raw addresses into backing retain ordinary relocation limitations after a resize.
++`sys.reserve(S,n)` changes dynamic reserve alone. An admitted `sys.resize(S,n)` separately changes dynamic length/backing while retaining descriptor identity and respecting the written extents. It does not turn fixed storage into dynamic storage. Array assignment changes the elements and, where the length is not fixed, the length. Raw addresses into backing retain ordinary relocation limitations after a resize.
+ 
+ Known or uniquely derivable dimensions come from TYPE and current length; capacity is never an access bound. A View keeps its validated instance access context in its system parent, separately from immutable TYPE and reserve. Direct low-level descriptor writes must preserve the same invariants.
+ 
+--- a/html/LMX_semantics_guide.ru.md
++++ b/html/LMX_semantics_guide.ru.md
+@@ -1021,7 +1021,7 @@
+ 
+ Здесь S обозначает переданный массив или уже полученную ссылку на него. `sys.resize(S,n)` изменяет размер динамического массива с сохранением исходного типа и ограничений записанных осей. `sys.reserve(S,n)` меняет резерв. Хранилище может переместиться при сохранении идентичности дескриптора и TypeRef. Сохранённый сырой L2-адрес хранилища при этом не исправляется; L3-ссылка на элемент вместо него удерживает дескриптор массива и индекс.
+ 
+-Присваивание типизированных массивов копирует допустимые элементы в существующее хранилище назначения. Оно проверяет точную форму и сохраняет востребованные значения справа до записи. Дескриптор, parent, TypeRef, length и указатель storage не меняются; изменение размера выполняется явно. Первичная передача массива во вход создаёт принимающее место, а последующие записи в активный Array DATA следуют этому правилу копирования.
++Присваивание типизированных массивов копирует допустимые элементы в хранилище назначения. Оно проверяет записанные размеры и сохраняет востребованные значения справа до записи. Дескриптор, parent и TypeRef не меняются. Массив без фиксированной длины получает длину источника. Первичная передача массива во вход создаёт принимающее место, а последующие записи в активный Array DATA следуют этому правилу копирования.
+ 
+ Элементы `[]@` хранят сырые адреса: наличие адреса ещё не гарантирует, что по нему лежит типизированная запись значения. Тип самого массива определяется полной головой объявления. Имя переменной, строки инициализатора и резерв памяти в тождество типа не входят. `satisfies` сохраняет фактический тип источника. Проверка length не добавляет фиксированный размер в описание типа.
+ 
+--- a/html/LMX_semantics_guide.en.md
++++ b/html/LMX_semantics_guide.en.md
+@@ -1021,7 +1021,7 @@
+ 
+ Here S denotes the supplied Array or an already obtained reference to it. `sys.resize(S,n)` changes a dynamic Array's size under its original type and written axis constraints. `sys.reserve(S,n)` changes reserve. Storage may move while descriptor identity and TypeRef remain. A saved raw L2 storage address is not repaired by that move; an L3 element reference retains the Array descriptor and index instead.
+ 
+-Typed Array assignment copies admitted elements into existing destination storage. It checks exact shape and saves demanded right-side values before writing. Descriptor, parent, TypeRef, length and storage pointer remain unchanged; resize is explicit. Passing an Array as an input for the first time constructs its receiving place, while later writes into active Array DATA use this copying rule.
++Typed Array assignment copies admitted elements into destination storage. It checks the written extents and saves demanded right-side values before writing. Descriptor, parent, and TypeRef remain unchanged. An Array without a fixed length gets the length of the source. Passing an Array as an input for the first time constructs its receiving place, while later writes into active Array DATA use this copying rule.
+ 
+ The elements of `[]@` store raw addresses; an address alone does not guarantee that it points to a typed value record. The Array's type is determined by its complete declaration head. The variable name, initializer rows and reserved storage are not part of type identity. `satisfies` preserves the source's actual type. Checking length does not add a fixed extent to its type description.
+ 

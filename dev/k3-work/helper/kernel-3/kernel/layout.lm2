@@ -72,6 +72,8 @@ immutable:
             # address) and the spelling table (the spelling of a text). They only find a row faster and never answer what a walk of the rows from the
             # newest would not; Names makes them again after a revert, a collection or a join dropped them
             names_index :@@, spellings_index :@@
+            # the derived index of the TYPE rows of a root by their target: the cell of a KernelTypeIndex, 0 until Types makes it; a walk of the list from the newest answers the same
+            type_index :@@
             # the marks of the roots that were prepared (OperatorRegistry): the cell of the newest KernelRootMark, 0 while no root was prepared; dropped as the indexes are
             root_marks :@@
         KernelLinkFields:
@@ -205,6 +207,11 @@ immutable:
         KernelNameIndex:
             slots :@@
             count :size_t, mask :size_t
+        KernelTypeIndex:
+            heads :@size_t
+            links :@size_t
+            rows :@@
+            count :size_t, room :size_t, mask :size_t
         # The activation context of the Thread of an arena, made at its first turn: the packet that enters it, the inputs of
         # the entry now running, and the turn body found (the graph, the row of its native entry, and the table searched
         # when there was no row)
@@ -424,6 +431,28 @@ immutable:
             met_count :size_t, met_room :size_t
             table :@size_t
             table_room :size_t
+        # the state of the part of a graph in the making (kernel/graph_part.lm2): the graph and the places asked, the Structures held whole and those that hold one of
+        # them, the copy of every Structure made (at its number in made), and how many Structures each kind of reference brought in
+        GraphPartState:
+            arena :@KernelArena
+            root :@KernelLmx
+            numbers :@size_t
+            starts :@size_t
+            lengths :@size_t
+            count :size_t
+            way :@size_t
+            deepest :size_t
+            whole :@GraphToolTable
+            needed :@GraphToolTable
+            made :@GraphToolTable
+            filled :@GraphToolTable
+            # the Structures a pass of marking has walked: each once, whatever refers to it
+            seen :@GraphToolTable
+            copies :@@
+            copies_room :size_t
+            changed :int
+            why :int
+            by :@size_t
         # the state of the code that builds a copy of a graph (kernel/graph_put.lm2): the arena, the table of the TYPE descriptions the code
         # holds, the objects the code numbered (the copy of the object of a number stands at that number; room one more than the greatest
         # number), the Structures open (a Structure and the number of the slot its next cell takes, the deepest first) and room for them, the
@@ -469,6 +498,8 @@ immutable:
             queue :@size_t
             queue_count :size_t, queue_room :size_t
             queue_first :size_t
+            # the Structures of the graph that a TYPE of it names as its target, made before the TYPEs; 0 where there is none
+            targets :@KernelLmx
             refused :int
             refused_at :@KernelLmx
             # the cell being written: the cell itself, its name, and the offset of the byte a pointer points at into what it points at: from
@@ -830,6 +861,8 @@ immutable:
             array_name :@KernelLmx
             array_square :@@
             # 1 while the expression walked holds a reference to a method (@(M)): it has no TYPE of the walk's, and is written as the address of its C function
+            # the element the path reads through is held by value: its address is the one in the Array's storage
+            held_elements :int
             method_ref_seen :int
             # the head of the typed block that declares the input found by want_at, and the number of the @ over it (`@KernelLmx: a b` is the head KernelLmx and 1): 0 for a record or a declaration, which holds its own TYPE
             want_head :@KernelLmx
@@ -849,6 +882,8 @@ immutable:
             want_context :int, mod_context :int
             # the Structure whose cells hold the input found by want_at (the group, a modifier block or a block of a TYPE): where its graph path starts
             want_holder :@KernelLmx
+            # the stand-in of the imprint where the asker names it (a module among the entries): its methods are written last, after its class takes its place; 0 none
+            stand_in :@KernelLmx
             # 1 where the declaration whose TYPE the walk could not tell is declared by a TYPE of C (a door: its TYPE is the adapter's), 0 where the TYPE word is none that the walk knows: kept_door is the answer of kept, unknown_door the one that find gives with its answer 2
             kept_door :int, unknown_door :int
             # the TYPE word of that declaration, carried beside the two

@@ -570,7 +570,7 @@ immutable:
                 roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
                 table :@KernelNameIndex (cast: (@KernelNameIndex) (roots\names_index)@)
                 if: table != 0
-                    if: (table\count + 1U) * 2U > table\mask + 1U && Names\arena_name_index\widen_addresses(arena table) != 0
+                    if: (table\count + 1U) * 4U > (table\mask + 1U) * 3U && Names\arena_name_index\widen_addresses(arena table) != 0
                         (roots\names_index)@ := 0
                     else:
                         if: Names\name_index_row\put_address(arena table row) != 0

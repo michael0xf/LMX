@@ -7,7 +7,7 @@ set -u
 HERE=/mnt/c/Nyasha_Planet/LMX/dev/k3-work/helper/sampler
 OUT=${OUT:-/tmp/k3-helper-profile}
 TOOL_C=${TOOL_C:-/tmp/k3-helper-fast-main-fields/generations/a/2/lmx.c}
-SRC=/tmp/k3-helper-time/tree/lmx-dev/kernel-3
+SRC=${SRC:-/tmp/k3-helper-time/tree/lmx-dev/kernel-3}
 rm -rf "$OUT"
 mkdir -p "$OUT/out"
 

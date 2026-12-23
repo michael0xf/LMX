@@ -81,9 +81,13 @@ immutable:
                             # the root itself: the code of the root, R0
                             state\r0 := 1
                         else:
-                            state\callee := entry
-                            if: Walk\state_to_int\reached(state) != 0
-                                outcome := 2
+                            if: entry\parent = top && Printer\arena_name_word\equals(arena Names\arena_address\lookup(arena (cast: (@) entry)) "Imprint") != 0
+                                # THE STAND-IN OF THE IMPRINT: no method of the unit; the class of the part of the graph takes its place when the rest is written
+                                state\stand_in := entry
+                            else:
+                                state\callee := entry
+                                if: Walk\state_to_int\reached(state) != 0
+                                    outcome := 2
                     at := at + 1U
                 state\callee := 0
                 main_text :@LowerText 0
@@ -270,6 +274,93 @@ immutable:
                 return: 0
         ---
         # one diagnostic whose rule is a word, put into the Array of the refusals of the walk; 0, or 1 where memory is short
+        arena_lmx_lmx_to_int:
+            arena :@KernelArena
+            node :@KernelLmx
+            owner :@KernelLmx
+            return: int
+            # 1 where node stands under owner by its parents
+            under:
+                over :@KernelLmx node
+                while: over != 0 && over != owner
+                    over := over\parent
+                if: over = owner
+                    return: 1
+                return: 0
+        ---
+        state_lmx_size_t_size_t_to_int:
+            state :@WalkState
+            root :@KernelLmx
+            waiting :@size_t
+            waits :size_t
+            return: int
+            # THE CLASS OF THE IMPRINT takes the place of the stand-in in the one graph: from the reads noted so far the part is made (GraphPart) and the class that
+            # builds it written (GraphTool), its text read, and its module put into the root's cell of the stand-in.
+            # The methods that waited are found in the class by their names and keep their numbers. 0, or 1 with its diagnostic
+            graft:
+                if: state\stand_in = 0
+                    return: 0
+                arena :@KernelArena state\arena
+                listed :@KernelLmx RuntimeRecords\arena_parent_count\create_array(arena 0 state\read_count)
+                built :@LowerText LowerOut\to_ref_text\new()
+                if: listed = 0 || built = 0
+                    return: 1
+                if: state\read_count != 0U
+                    Memory\destination_source_count\copy((cast: (@byte) listed\storage) (cast: (@byte) state\reads) state\read_count * sizeof(@))
+                if: Tool\arena_root_reads_out\builder(arena root listed built) != 0
+                    Unit\arena_refused_word_node_to_int\note(arena @(state\unwritten) "the part of the graph or its class is not made" state\stand_in)
+                    return: 1
+                refusal :@P0Document 0
+                class_root :@KernelLmx L1Graph\arena_bytes_count_refusal\read(arena built\bytes built\used @refusal)
+                LowerOut\text_to_int\release(built)
+                if: class_root = 0 || length(class_root) = 0U
+                    Unit\arena_refused_word_node_to_int\note(arena @(state\unwritten) "the class of the imprint is not read" state\stand_in)
+                    return: 1
+                cells :@@ (cast: (@@) class_root\storage)
+                made :@KernelLmx (cast: (@KernelLmx) cells[0])
+                stand :@KernelLmx state\stand_in
+                made\parent := root
+                top :@@ (cast: (@@) root\storage)
+                at :size_t 0U
+                while: at < length(root) && top[at] != (cast: (@) stand)
+                    at := at + 1U
+                if: at = length(root) || Graph\arena_owner_index_value\put(arena root at (cast: (@byte) made)) != 0
+                    return: 1
+                w :size_t 0U
+                while: w < waits
+                    waiter :@KernelLmx (cast: (@KernelLmx) state\reach[waiting[w] - 1U])
+                    group :@KernelLmx waiter\parent
+                    group_name :@KernelLmx Names\arena_address\lookup(arena (cast: (@) group))
+                    method_name :@KernelLmx Names\arena_address\lookup(arena (cast: (@) waiter))
+                    found :@KernelLmx 0
+                    if: group_name != 0 && method_name != 0
+                        found := Unit\arena_lmx_lmx_to_ref_lmx\method(arena Unit\arena_lmx_lmx_to_ref_lmx\method(arena made group_name) method_name)
+                    if: found = 0
+                        Unit\arena_refused_word_node_to_int\note(arena @(state\unwritten) "the class of the imprint lacks a method of the stand-in that the unit calls" stand)
+                        return: 1
+                    state\reach[waiting[w] - 1U] := (cast: (@) found)
+                    w := w + 1U
+                return: 0
+        ---
+        arena_lmx_lmx_to_ref_lmx:
+            arena :@KernelArena
+            owner :@KernelLmx
+            name :@KernelLmx
+            return: @KernelLmx
+            # the Structure among the cells of owner under the name of those bytes; 0 where there is none
+            method:
+                if: owner = 0 || name = 0
+                    return: 0
+                cells :@@ (cast: (@@) owner\storage)
+                i :size_t 0U
+                while: i < length(owner)
+                    spelled :@KernelLmx Names\arena_slot\lookup(arena cells + i)
+                    if: spelled != 0 && length(spelled) = length(name) && Memory\left_right_count\compare((cast: (@char) spelled\storage) (cast: (@char) name\storage) length(name)) = 0
+                        if: Records\value\type_of((cast: (@byte) cells[i])) = Types\arena_to_ref_lmx\structure(arena)
+                            return: (cast: (@KernelLmx) cells[i])
+                    i := i + 1U
+                return: 0
+        ---
         arena_refused_word_node_to_int:
             arena :@KernelArena
             refused :@@KernelLmx
@@ -467,7 +558,14 @@ immutable:
                     return: 1
                 # the methods of the work list, and once they are written the entries of the methods whose address is taken where their group has hidden formals, one group each; an entry reads the graph, so
                 # that it may put methods on the work list, which are written before the next entry
-                while: done < state\reach_count || entry_at < state\entry_count
+                # the methods of the stand-in wait until everything else is written: the class that takes its place is made from the reads of the graph, and they are all
+                # noted by then. waiting holds their numbers on the work list, which stay theirs
+                waiting :@size_t (cast: (@size_t) Memory\count_size\allocate(8U sizeof(size_t)))
+                if: waiting = 0
+                    return: 1
+                size_t: waits := 0U, waited := 0U, reads_then := 0U
+                grafted :int 0
+                while: done < state\reach_count || entry_at < state\entry_count || waited < waits
                     # one more group at most in a turn: the three tables grow with the count (CORE 0.1 row 7)
                     if: groups >= group_room
                         wider_room :size_t group_room * 2U
@@ -484,7 +582,7 @@ immutable:
                             return: 1
                         entry_kind := (cast: (@char) kinds_made)
                         group_room := wider_room
-                    if: done >= state\reach_count
+                    if: done >= state\reach_count && entry_at < state\entry_count
                         entry_method :@KernelLmx (cast: (@KernelLmx) state\entries[entry_at])
                         entry_at := entry_at + 1U
                         entry_sink :@LowerText LowerOut\to_ref_text\new()
@@ -501,8 +599,26 @@ immutable:
                         entry_kind[groups] := 1
                         groups := groups + 1U
                         continue
-                    node :@KernelLmx (cast: (@KernelLmx) state\reach[done])
-                    done := done + 1U
+                    if: done >= state\reach_count && grafted = 0
+                        grafted := 1
+                        reads_then := state\read_count
+                        if: Unit\state_lmx_size_t_size_t_to_int\graft(state root waiting waits) != 0
+                            return: 1
+                        continue
+                    number_now :size_t 0U
+                    if: done < state\reach_count
+                        done := done + 1U
+                        number_now := done
+                        if: state\stand_in != 0 && grafted = 0 && Unit\arena_lmx_lmx_to_int\under(arena (cast: (@KernelLmx) state\reach[done - 1U]) state\stand_in) != 0
+                            if: waits = 8U
+                                return: 1
+                            waiting[waits] := done
+                            waits := waits + 1U
+                            continue
+                    else:
+                        number_now := waiting[waited]
+                        waited := waited + 1U
+                    node :@KernelLmx (cast: (@KernelLmx) state\reach[number_now - 1U])
                     # a method under `os:` is walked with the names of its own branch, and the method of the same path under the other
                     # branch is written too: one C text for every platform, one C name of two bodies
                     state\target := 0
@@ -570,13 +686,17 @@ immutable:
                     state\group := group
                     outcome :int Unit\state_list_key_to_int\visit(state node made\bytes 0U)
                     if: outcome = 0
-                        state\writing := done
+                        state\writing := number_now
                         outcome := Unit\state_slot_key_to_int\block(state members + member made\bytes)
                         state\writing := 0U
                     LowerOut\text_to_int\release(made)
                     LowerOut\text_to_int\release(groupkey)
                     if: outcome != 0
                         return: outcome
+                Memory\address\free(waiting)
+                if: grafted != 0 && state\read_count != reads_then
+                    Unit\arena_refused_word_node_to_int\note(state\arena @(state\unwritten) "the class of the imprint reads the graph itself, so the part it builds would not be enough" root)
+                    return: 1
                 # the pointer to the graph is given to the methods that need it: the closure over the records, then the holes of each text are filled (the formal is the first one)
                 if: Unit\state_sinks_to_int\needs(state gnodes entry_kind groups) != 0
                     return: 1

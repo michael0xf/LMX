@@ -40,7 +40,7 @@ immutable:
                 # with the name of the file, and `main` answers 70; there is no empty root in its place
                 part :@KernelLmx Imprint\start\build(arena)
                 root :@KernelLmx part
-                if: part = 0 || Imprint\carried\whole() = 0
+                if: part = 0 || Carried\text\alone() = 0
                     root := 0
                     program :@char 0
                     if: argc > 0

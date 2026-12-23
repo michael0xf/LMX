@@ -6,6 +6,7 @@ include: "<stddef.h>"
 # names are plain relative paths in the run's working directory, as the l1_platform test writes them. Each
 # failed check returns its own code.
 PlatformFileCheck:
+    import: @layout
     return: int
     run:
         result :int PlatformFileCheck\checks\run()

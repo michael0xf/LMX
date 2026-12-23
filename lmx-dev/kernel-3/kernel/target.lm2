@@ -4,17 +4,18 @@ include: "<stddef.h>"
 # `os:` branch, and the unit of a translation is declared for it (Unit\arena_entries_declarations_methods_out_out gives it to
 # UnitDeclarations). The build tool of the first build reads it from here and holds no target of its own; a target other than
 # the kernel's own comes later as a field of the recipe (the lead, 18 and 19 December 2026).
-Target:
-    os:
-        win:
-            target:
-                return: @char
-                name:
-                    return: "win"
-            ---
-        default:
-            target:
-                return: @char
-                name:
-                    return: "linux"
-            ---
+immutable:
+    Target:
+        os:
+            win:
+                target:
+                    return: @char
+                    name:
+                        return: "win"
+                ---
+            default:
+                target:
+                    return: @char
+                    name:
+                        return: "linux"
+                ---

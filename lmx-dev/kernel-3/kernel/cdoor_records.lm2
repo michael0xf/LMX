@@ -5,18 +5,19 @@ include: "<stdio.h>"
 # never a struct. stdout and stderr are records of the pointer type `@c.FILE`; each value is read from C by its
 # `value` method, because a declaration without a value is uninitialized and a door value is not a DATA initializer.
 # The receivers of sys\c\... that print these declarations come with the L1 writer in phase P2.
-CDoorRecords:
-    stdout:
-        return: @c.FILE
-        value:
-            return: c.stdout
-    stderr:
-        return: @c.FILE
-        value:
-            return: c.stderr
-    # the condition of the C preprocessor under which the branch `win:` of an `os:` Structure stands; `default:` is what no other
-    # branch took. The processor is named too: the branch moves aligned scalars as plain moves, a fact of x86-64
-    windows:
-        return: @char
-        condition:
-            return: "#if defined(_WIN32) && defined(__x86_64__)\n"
+immutable:
+    CDoorRecords:
+        stdout:
+            return: @c.FILE
+            value:
+                return: c.stdout
+        stderr:
+            return: @c.FILE
+            value:
+                return: c.stderr
+        # the condition of the C preprocessor under which the branch `win:` of an `os:` Structure stands; `default:` is what no other
+        # branch took. The processor is named too: the branch moves aligned scalars as plain moves, a fact of x86-64
+        windows:
+            return: @char
+            condition:
+                return: "#if defined(_WIN32) && defined(__x86_64__)\n"

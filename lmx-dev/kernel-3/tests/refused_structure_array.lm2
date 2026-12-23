@@ -1,0 +1,9 @@
+# an Array of Structures held by value is not written yet (15): no instances of the Structure are made for its elements
+RefusedStructureArray:
+    import: @layout
+    Model:
+        n :int 7
+    return: int
+    run:
+        xs :[2]Model
+        return: 0

@@ -5,50 +5,51 @@ include: "<stddef.h>"
 # tests/walk_shadow.lm2 as the sub-group unit_text_to_int until 19 December 2026 and moved here unchanged for the build tool
 # of the first build; Sonnet corrects it here, driven by the lists of the TinyCC (the forms the first unit still lacks).
 # The loop that calls it is the group Unit (kernel/unit.lm2).
-UnitText:
-    import: @layout
-    unit_start_to_int:
-        unit :@LowerText
-        start :size_t
-        return: int
-        # how many names the text written from start declares at the level of the DATA of a group (eight spaces): one line `name :TYPE …` for each. The calls count the inputs of a group from the graph,
-        # the header writes them from a text: the two numbers are the same one (a group where they differ is refused, with its name)
-        formals:
-            bytes :@char unit\bytes
-            at :size_t start
-            found :int 0
-            while: at < unit\used
-                stop :size_t at
-                while: stop < unit\used && bytes[stop] != '\n'
-                    stop := stop + 1U
-                if: stop - at > 8U && Memory\left_right_count\compare(bytes + at "        " 8U) = 0 && bytes[at + 8U] != ' '
-                    word :size_t at + 8U
-                    while: word < stop && bytes[word] != ' '
-                        word := word + 1U
-                    if: word + 1U < stop && bytes[word + 1U] = ':' && bytes[word - 1U] != ':'
-                        found := found + 1
-                at := stop + 1U
-            return: found
-    ---
-    unit_text_to_int:
-        unit :@LowerText
-        chars :@char
-        count :size_t
-        indent :size_t
-        pointers :int
-        return: int
-        # the lines of chars as they are, each after `indent` spaces; an empty line is left out
-        lines:
-            at :size_t 0U
-            while: at < count
-                stop :size_t at
-                while: stop < count && chars[stop] != '\n'
-                    stop := stop + 1U
-                if: stop > at
-                    LowerOut\text_count_to_int\spaces(unit indent)
-                    LowerOut\text_bytes_count_to_int\add(unit chars + at stop - at)
-                    LowerOut\text_char_to_int\put(unit '\n')
-                at := stop + 1U
-            return: 0
-    ---
+immutable:
+    UnitText:
+        import: @layout
+        unit_start_to_int:
+            unit :@LowerText
+            start :size_t
+            return: int
+            # how many names the text written from start declares at the level of the DATA of a group (eight spaces): one line `name :TYPE …` for each. The calls count the inputs of a group from the graph,
+            # the header writes them from a text: the two numbers are the same one (a group where they differ is refused, with its name)
+            formals:
+                bytes :@char unit\bytes
+                at :size_t start
+                found :int 0
+                while: at < unit\used
+                    stop :size_t at
+                    while: stop < unit\used && bytes[stop] != '\n'
+                        stop := stop + 1U
+                    if: stop - at > 8U && Memory\left_right_count\compare(bytes + at "        " 8U) = 0 && bytes[at + 8U] != ' '
+                        word :size_t at + 8U
+                        while: word < stop && bytes[word] != ' '
+                            word := word + 1U
+                        if: word + 1U < stop && bytes[word + 1U] = ':' && bytes[word - 1U] != ':'
+                            found := found + 1
+                    at := stop + 1U
+                return: found
+        ---
+        unit_text_to_int:
+            unit :@LowerText
+            chars :@char
+            count :size_t
+            indent :size_t
+            pointers :int
+            return: int
+            # the lines of chars as they are, each after `indent` spaces; an empty line is left out
+            lines:
+                at :size_t 0U
+                while: at < count
+                    stop :size_t at
+                    while: stop < count && chars[stop] != '\n'
+                        stop := stop + 1U
+                    if: stop > at
+                        LowerOut\text_count_to_int\spaces(unit indent)
+                        LowerOut\text_bytes_count_to_int\add(unit chars + at stop - at)
+                        LowerOut\text_char_to_int\put(unit '\n')
+                    at := stop + 1U
+                return: 0
+        ---
 ---

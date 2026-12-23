@@ -756,6 +756,9 @@ immutable:
             places :@@
             places_room :size_t
             places_count :size_t
+            # 1 once a list of the places could not be made for want of memory: reached answers 1 from then on, as it does where memory
+            # is short, and the unit stops with 2 (the translation is not written); the line on the error output names the container
+            places_short :int
             # the tables of the places that the groups need, one for each owner asked about (Walk state_owner_to_int needed)
             # THE POINTER TO THE GRAPH (dev/k3-actors/fable/GRAPH-POINTER-20261221.md): the facts, recorded as the walk writes them, every array growing with its count (CORE 0.1 row 7). holes is 1 while a
             # unit is written: a call then carries a hole for its callee's number, which the assembly fills; writing is the number of the method whose text is written, its place in reach from 1 (0 for R0 and an
@@ -778,9 +781,6 @@ immutable:
             entries :@@
             entry_count :size_t
             # the names whose address the program takes, read once when the first path asks whether a group is state (Walk state_node_to_int pointed)
-            pointed_names :@@
-            pointed_count :size_t, pointed_room :size_t
-            pointed_known :int
             entry_room :size_t
             # the last step with an index that the TYPE walk of a path walked: 1 where its element is a record by value (the next step then needs the address of it), and the member it indexed
             byvalue :int

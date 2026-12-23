@@ -403,3 +403,6 @@ refused_unset_void	refused_unset_void.lm2	RefusedUnsetVoid\run	refused:11	the ex
 unset_void_written	unset_void_written.lm2	VoidWritesFirst\run	0	a method without a result that writes before it reads
 refused_array_input_shorter	refused_array_input_shorter.lm2	RefusedArrayInputShorter\run	refused:11	an input of a fixed length takes no shorter Array
 refused_array_declared_shorter	refused_array_declared_shorter.lm2	RefusedArrayDeclaredShorter\run	refused:11	a declaration of a fixed length takes no shorter Array
+refused_valueless_path	refused_valueless_path.lm2	RefusedValuelessPath\run	refused:11	a path does not read a place declared without a value
+refused_valueless_path_declared	refused_valueless_path_declared.lm2	RefusedValuelessPathDeclared\run	refused:11	the same for the declaration form
+valued_path_read	valued_path_read.lm2	ValuedPathRead\run	0	a place with a value is read by its path

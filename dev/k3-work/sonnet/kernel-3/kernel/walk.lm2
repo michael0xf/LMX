@@ -10770,6 +10770,9 @@ immutable:
                     return: Walk\state_form_to_int\note(state "a method named after a leading backslash")
                 if: graph_cell\path_cell = 0
                     return: Walk\state_form_to_int\note(state "a leading backslash to what is no place")
+                # a place declared without a value holds nothing to read, as it takes no write (LMX_semantics :3522, :3644)
+                if: Walk\arena_place_to_int\unwritable(state\arena graph_cell\path_cell) != 0
+                    return: Walk\state_rule_to_int\refuse(state "the place has no value to be read: it is declared without one (LMX_semantics :3522)")
                 state\graph_type := graph_cell\type
                 return: Walk\state_owner_leaf_text_to_int\graph_place(state graph_cell\path_owner graph_cell\path_cell text)
             # a call through a typed reference that names an actual: «Through a signature-constrained reference, `a` is the public label of that signature and maps to the candidate's position» (docs/spec semantics :1878).
@@ -11604,6 +11607,9 @@ immutable:
                         state\callee := 0
                         return: named_ref
                     if: graph_outcome = 0 && graph_cell\path_cell != 0
+                        # a place declared without a value holds nothing to read, as it takes no write (LMX_semantics :3522, :3644)
+                        if: Walk\arena_place_to_int\unwritable(state\arena graph_cell\path_cell) != 0
+                            return: Walk\state_rule_to_int\refuse(state "the place has no value to be read: it is declared without one (LMX_semantics :3522)")
                         state\graph_type := graph_cell\type
                         return: Walk\state_owner_leaf_text_to_int\graph_place(state graph_cell\path_owner graph_cell\path_cell text)
                     element_value := state\byvalue

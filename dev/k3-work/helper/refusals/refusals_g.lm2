@@ -32,15 +32,18 @@ RefusalsG:
             slots :@@ (cast: (@@) answer\errors\storage)
             first_error :@SysDiagnosticFields (cast: (@SysDiagnosticFields) (cast: (@KernelLmx) slots[0])\storage)
             Platform\text_code\line("  first number", (cast: (int) first_error\fault))
-            Platform\text_code\line("  first rule", (cast: (int) first_error\rule))
-            if: first_error\fault != number || first_error\rule = 0
+            if: first_error\rule = 0
+                Platform\text_code\line("  no words", 0)
+                return: 0
+            Platform\text_code\line("  words", 0)
+            Platform\text_count\line((cast: (@char) first_error\rule\storage) length(first_error\rule))
+            if: first_error\fault != number
                 return: 0
             return: 1
     ---
     return: int
     run:
         bad :int 0
-
         Platform\text_code\line("refused_throws_expression", 11)
         if: RefusalsG\first\ask("# a method declares NotChosen in throws: and throws it; run calls it inside the larger expression 1 + f() and neither catches nor declares NotChosen, so the translator refuses this file with 15 (S:1673, errors)\nRefusedThrowsExpression:\n    Failing:\n        return: int\n        fail:\n            throws: NotChosen\n            throw: NotChosen()\n    ---\n    return: int\n    run:\n        return: 1 + Failing\\fail()\nRefusedThrowsExpression\\run()\n", 11) != 1
             bad := bad + 1

@@ -32,15 +32,18 @@ RefusalsA:
             slots :@@ (cast: (@@) answer\errors\storage)
             first_error :@SysDiagnosticFields (cast: (@SysDiagnosticFields) (cast: (@KernelLmx) slots[0])\storage)
             Platform\text_code\line("  first number", (cast: (int) first_error\fault))
-            Platform\text_code\line("  first rule", (cast: (int) first_error\rule))
-            if: first_error\fault != number || first_error\rule = 0
+            if: first_error\rule = 0
+                Platform\text_code\line("  no words", 0)
+                return: 0
+            Platform\text_code\line("  words", 0)
+            Platform\text_count\line((cast: (@char) first_error\rule\storage) length(first_error\rule))
+            if: first_error\fault != number
                 return: 0
             return: 1
     ---
     return: int
     run:
         bad :int 0
-
         Platform\text_code\line("test_expression", 15)
         if: RefusalsA\first\ask("# the checking method receives an ordinary argument: an expression beside the reference does not make the check invisible (CORE 0.7)\nCheckExpression:\n    import: @layout\n    positive:\n        return: int\n        run:\n            return: 1\n    counted:\n        value :int 3\n        test: (value + 1) @CheckExpression\\positive\n        return: int\n        take:\n            return: value\n    return: int\n    run:\n        return: counted\\take()\nCheckExpression\\run()\n", 15) != 1
             bad := bad + 1

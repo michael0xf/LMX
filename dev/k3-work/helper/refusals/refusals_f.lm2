@@ -32,15 +32,18 @@ RefusalsF:
             slots :@@ (cast: (@@) answer\errors\storage)
             first_error :@SysDiagnosticFields (cast: (@SysDiagnosticFields) (cast: (@KernelLmx) slots[0])\storage)
             Platform\text_code\line("  first number", (cast: (int) first_error\fault))
-            Platform\text_code\line("  first rule", (cast: (int) first_error\rule))
-            if: first_error\fault != number || first_error\rule = 0
+            if: first_error\rule = 0
+                Platform\text_code\line("  no words", 0)
+                return: 0
+            Platform\text_code\line("  words", 0)
+            Platform\text_count\line((cast: (@char) first_error\rule\storage) length(first_error\rule))
+            if: first_error\fault != number
                 return: 0
             return: 1
     ---
     return: int
     run:
         bad :int 0
-
         Platform\text_code\line("group_structure_count", 11)
         if: RefusalsF\first\ask("include: \"<stddef.h>\"\n\n# the control of group_structure: a Structure of two fields takes no Structure of three\nGroupStructureCount:\n    import: @layout\n    A:\n        x :int 1\n        y :int 2\n    B:\n        x :int 7\n        y :int 8\n        z :int 9\n    return: int\n    run:\n        A := B\n        return: 0\nGroupStructureCount\\run()\n", 11) != 1
             bad := bad + 1

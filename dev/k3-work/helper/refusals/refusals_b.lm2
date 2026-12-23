@@ -32,15 +32,18 @@ RefusalsB:
             slots :@@ (cast: (@@) answer\errors\storage)
             first_error :@SysDiagnosticFields (cast: (@SysDiagnosticFields) (cast: (@KernelLmx) slots[0])\storage)
             Platform\text_code\line("  first number", (cast: (int) first_error\fault))
-            Platform\text_code\line("  first rule", (cast: (int) first_error\rule))
-            if: first_error\fault != number || first_error\rule = 0
+            if: first_error\rule = 0
+                Platform\text_code\line("  no words", 0)
+                return: 0
+            Platform\text_code\line("  words", 0)
+            Platform\text_count\line((cast: (@char) first_error\rule\storage) length(first_error\rule))
+            if: first_error\fault != number
                 return: 0
             return: 1
     ---
     return: int
     run:
         bad :int 0
-
         Platform\text_code\line("os_branch_signature", 15)
         if: RefusalsB\first\ask("include: \"<stddef.h>\"\n\n# A method written in both branches of `os:` is one C name with two bodies; branches that declare different signatures are not\n# written yet (15).\nOsBranchSignature:\n    import: @layout\n    return: int\n    os:\n        win:\n            pick:\n                return: long\n                run:\n                    return: 0\n            ---\n        default:\n            pick:\n                return: int\n                run:\n                    return: 0\n            ---\n    check:\n        return: int\n        main:\n            return: OsBranchSignature\\pick\\run()\nOsBranchSignature\\check\\main()\n", 15) != 1
             bad := bad + 1

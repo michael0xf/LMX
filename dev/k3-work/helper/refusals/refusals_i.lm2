@@ -32,15 +32,18 @@ RefusalsI:
             slots :@@ (cast: (@@) answer\errors\storage)
             first_error :@SysDiagnosticFields (cast: (@SysDiagnosticFields) (cast: (@KernelLmx) slots[0])\storage)
             Platform\text_code\line("  first number", (cast: (int) first_error\fault))
-            Platform\text_code\line("  first rule", (cast: (int) first_error\rule))
-            if: first_error\fault != number || first_error\rule = 0
+            if: first_error\rule = 0
+                Platform\text_code\line("  no words", 0)
+                return: 0
+            Platform\text_code\line("  words", 0)
+            Platform\text_count\line((cast: (@char) first_error\rule\storage) length(first_error\rule))
+            if: first_error\fault != number
                 return: 0
             return: 1
     ---
     return: int
     run:
         bad :int 0
-
         Platform\text_code\line("refused_pointer_long", 11)
         if: RefusalsI\first\ask("include: \"<stddef.h>\"\n\n# a pointer to a longlong given the address of a long: one width on the Mac and on Linux, two on Windows. The recipe names no platform, so the product is for every one, and the two are two TYPEs\nRefusedPointerLong:\n    return: int\n    run:\n        a :long 5\n        p :@longlong @a\n        return: (cast: (int) p@)\nend: RefusedPointerLong\nRefusedPointerLong\\run()\n", 11) != 1
             bad := bad + 1

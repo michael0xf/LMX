@@ -56,8 +56,12 @@ HEADER = r'''include: "<stddef.h>"
             slots :@@ (cast: (@@) answer\errors\storage)
             first_error :@SysDiagnosticFields (cast: (@SysDiagnosticFields) (cast: (@KernelLmx) slots[0])\storage)
             Platform\text_code\line("  first number", (cast: (int) first_error\fault))
-            Platform\text_code\line("  first rule", (cast: (int) first_error\rule))
-            if: first_error\fault != number || first_error\rule = 0
+            if: first_error\rule = 0
+                Platform\text_code\line("  no words", 0)
+                return: 0
+            Platform\text_code\line("  words", 0)
+            Platform\text_count\line((cast: (@char) first_error\rule\storage) length(first_error\rule))
+            if: first_error\fault != number
                 return: 0
             return: 1
     ---
@@ -111,7 +115,7 @@ def batches(rows):
 
 
 def program(name, batch):
-    lines = [HEADER.format(name=name, n=len(batch))]
+    lines = [HEADER.format(name=name, n=len(batch)).rstrip('\n')]
     for r, src in batch:
         case, fname, entry, n = r
         lines.append(r'        Platform\text_code\line("%s", %d)' % (case, n))

@@ -32,15 +32,18 @@ RefusalsD:
             slots :@@ (cast: (@@) answer\errors\storage)
             first_error :@SysDiagnosticFields (cast: (@SysDiagnosticFields) (cast: (@KernelLmx) slots[0])\storage)
             Platform\text_code\line("  first number", (cast: (int) first_error\fault))
-            Platform\text_code\line("  first rule", (cast: (int) first_error\rule))
-            if: first_error\fault != number || first_error\rule = 0
+            if: first_error\rule = 0
+                Platform\text_code\line("  no words", 0)
+                return: 0
+            Platform\text_code\line("  words", 0)
+            Platform\text_count\line((cast: (@char) first_error\rule\storage) length(first_error\rule))
+            if: first_error\fault != number
                 return: 0
             return: 1
     ---
     return: int
     run:
         bad :int 0
-
         Platform\text_code\line("refused_structure_element", 15)
         if: RefusalsD\first\ask("# a copy into an element of an Array of Structures held by value is not written yet (15)\nRefusedStructureElement:\n    import: @layout\n    Model:\n        n :int 7\n    return: int\n    run:\n        xs :[2]Model\n        xs[1] := @Model\n        return: 0\nRefusedStructureElement\\run()\n", 15) != 1
             bad := bad + 1

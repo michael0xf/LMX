@@ -1,0 +1,47 @@
+# A catch after the call in the same block, with a statement between them (S 10.3.2 and 10.3.3).
+# The statement between is passed over when the call fails and run when it does not; the code after the catch runs in both. Expected: 0.
+CatchAfterCall:
+    Risky:
+        value :int
+        return: int
+        attempt:
+            throws: Missed
+            if: value = 0
+                throw: Missed()
+            return: value
+    ---
+    return: int
+    run:
+        int: gotFirst := 0, betweenFirst := 0, afterFirst := 0, failedFirst := 0
+        int: gotSecond := 0, betweenSecond := 0, afterSecond := 0, failedSecond := 0
+        ---
+            gotFirst := Risky\attempt(0)
+            betweenFirst := 1
+            catch:
+                Missed:
+                    failedFirst := 1
+            ---
+            afterFirst := 1
+        ---
+            gotSecond := Risky\attempt(5)
+            betweenSecond := 1
+            catch:
+                Missed:
+                    failedSecond := 1
+            ---
+            afterSecond := 1
+        if: failedFirst != 1
+            return: 1
+        if: betweenFirst != 0
+            return: 2
+        if: afterFirst != 1
+            return: 3
+        if: failedSecond != 0
+            return: 4
+        if: betweenSecond != 1
+            return: 5
+        if: afterSecond != 1
+            return: 6
+        if: gotSecond != 5
+            return: 7
+        return: 0

@@ -1,0 +1,48 @@
+# Control of catch_rethrow.lm2: the same methods with the throws, throw and catch lines taken out and an ordinary if: in their place.
+# A failure is a code: step returns -1 when its input is 0; forward tests the code after its call with an if: (the place of the inner handler), counts innerHandled, sets passFailed and returns; run tests passFailed after its call with an if: (the place of the outer handler) and counts outerHandled.
+# The counters sit in the DATA of the top group, because a nested method writes the place of the frame that owns it.
+# Expected, the ordinary way (the rules of catch_rethrow.lm2): calls 1, innerHandled 1, outerHandled 1, so run returns 0.
+# run returns 0 when all hold; 1 if calls is not 1, 2 if innerHandled is not 1, 3 if outerHandled is not 1.
+CatchRethrow:
+    import: @layout
+    calls :int 0
+    innerHandled :int 0
+    passFailed :int 0
+    Relay:
+        given :int 0
+        Checked:
+            value :int
+            return: int
+            step:
+                calls := calls + 1
+                if: value = 0
+                    return: -1
+                return: value + 40
+        ---
+        return: int
+        forward:
+            result :int 0
+            ---
+                result := Checked\step(given)
+                if: result = -1
+                    innerHandled := innerHandled + 1
+                    passFailed := 1
+                    return: 0
+            ---
+            return: result
+    ---
+    return: int
+    run:
+        outerHandled :int 0
+        ---
+            got :int Relay\forward()
+            if: passFailed = 1
+                outerHandled := outerHandled + 1
+        ---
+        if: calls != 1
+            return: 1
+        if: innerHandled != 1
+            return: 2
+        if: outerHandled != 1
+            return: 3
+        return: 0

@@ -424,7 +424,7 @@ immutable:
                     if: UnitDeclarations\arena_slot_to_int\is_data(arena cells + at) = 0
                         if: name = 0
                             return: 0
-                        if: Printer\arena_name_word\equals(arena name "return") = 0 && (Walk\lmx_text_to_int\among(name "if else while break continue") != 0 || UnitDeclarations\arena_slot_to_int\is_method(arena cells + at) != 0)
+                        if: Printer\arena_name_word\equals(arena name "return") = 0 && (Walk\lmx_text_to_int\among(name "if else while break continue throws throw catch") != 0 || UnitDeclarations\arena_slot_to_int\is_method(arena cells + at) != 0)
                             return: 0
                     at := at + 1U
                 return: 1
@@ -445,7 +445,7 @@ immutable:
                         continue
                     if: name = 0
                         return: 1
-                    if: Walk\lmx_text_to_int\among(name "return if else while break continue") != 0
+                    if: Walk\lmx_text_to_int\among(name "return if else while break continue throws throw catch") != 0
                         return: 1
                     bytes :@char (cast: (@char) name\storage)
                     i :size_t 0U

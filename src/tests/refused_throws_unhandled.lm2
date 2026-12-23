@@ -1,0 +1,12 @@
+# a method declares NotChosen in throws: and throws it; run calls it and neither catches nor declares NotChosen, so the translator refuses this file with 11 (S:1673, errors)
+RefusedThrowsUnhandled:
+    Failing:
+        return: int
+        fail:
+            throws: NotChosen
+            throw: NotChosen()
+    ---
+    return: int
+    run:
+        Failing\fail()
+        return: 42

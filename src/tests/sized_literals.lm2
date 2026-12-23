@@ -1,0 +1,126 @@
+include: "<stddef.h>"
+
+# A free numeral takes the TYPE of its place, for every integer TYPE alike: as a local, a field of a Structure, an
+# actual and beside an operator. A negative numeral of an unsigned TYPE keeps the low bits, as for uint. Returns 0, or
+# the number of the check.
+Fields0:
+    plus :int32_t 3
+    minus :int32_t -7
+Takes0:
+    given :int32_t
+    return: int32_t
+    given_back:
+        return: given
+Fields1:
+    plus :uint32_t 3
+    minus :uint32_t -7
+Takes1:
+    given :uint32_t
+    return: uint32_t
+    given_back:
+        return: given
+Fields2:
+    plus :int64_t 3
+    minus :int64_t -7
+    wide :int64_t 1099511627783
+Takes2:
+    given :int64_t
+    return: int64_t
+    given_back:
+        return: given
+Fields3:
+    plus :uint64_t 3
+    minus :uint64_t -7
+    wide :uint64_t 1099511627783
+Takes3:
+    given :uint64_t
+    return: uint64_t
+    given_back:
+        return: given
+Fields4:
+    plus :ssize_t 3
+    minus :ssize_t -7
+Takes4:
+    given :ssize_t
+    return: ssize_t
+    given_back:
+        return: given
+Fields5:
+    plus :size_t 3
+    minus :size_t -7
+Takes5:
+    given :size_t
+    return: size_t
+    given_back:
+        return: given
+SizedLiterals:
+    import: @layout
+    return: int
+    run:
+        a0 :int32_t 3
+        b0 :int32_t -7
+        if: a0 + 1 != 4
+            return: 1
+        if: b0 + 7 != 0
+            return: 2
+        if: Fields0\plus != 3 || Fields0\minus + 7 != 0
+            return: 3
+        if: Takes0\given_back(3) != 3 || Takes0\given_back(-7) + 7 != 0
+            return: 4
+        a1 :uint32_t 3
+        b1 :uint32_t -7
+        if: a1 + 1 != 4
+            return: 5
+        if: b1 + 7 != 0
+            return: 6
+        if: Fields1\plus != 3 || Fields1\minus + 7 != 0
+            return: 7
+        if: Takes1\given_back(3) != 3 || Takes1\given_back(-7) + 7 != 0
+            return: 8
+        a2 :int64_t 3
+        b2 :int64_t -7
+        if: a2 + 1 != 4
+            return: 9
+        if: b2 + 7 != 0
+            return: 10
+        if: Fields2\plus != 3 || Fields2\minus + 7 != 0
+            return: 11
+        if: Takes2\given_back(3) != 3 || Takes2\given_back(-7) + 7 != 0
+            return: 12
+        w2 :int64_t 1099511627783
+        if: w2 != 1099511627783 || Fields2\wide != w2 || Takes2\given_back(1099511627783) != w2
+            return: 13
+        a3 :uint64_t 3
+        b3 :uint64_t -7
+        if: a3 + 1 != 4
+            return: 14
+        if: b3 + 7 != 0
+            return: 15
+        if: Fields3\plus != 3 || Fields3\minus + 7 != 0
+            return: 16
+        if: Takes3\given_back(3) != 3 || Takes3\given_back(-7) + 7 != 0
+            return: 17
+        w3 :uint64_t 1099511627783
+        if: w3 != 1099511627783 || Fields3\wide != w3 || Takes3\given_back(1099511627783) != w3
+            return: 18
+        a4 :ssize_t 3
+        b4 :ssize_t -7
+        if: a4 + 1 != 4
+            return: 19
+        if: b4 + 7 != 0
+            return: 20
+        if: Fields4\plus != 3 || Fields4\minus + 7 != 0
+            return: 21
+        if: Takes4\given_back(3) != 3 || Takes4\given_back(-7) + 7 != 0
+            return: 22
+        a5 :size_t 3
+        b5 :size_t -7
+        if: a5 + 1 != 4
+            return: 23
+        if: b5 + 7 != 0
+            return: 24
+        if: Fields5\plus != 3 || Fields5\minus + 7 != 0
+            return: 25
+        if: Takes5\given_back(3) != 3 || Takes5\given_back(-7) + 7 != 0
+            return: 26
+        return: 0

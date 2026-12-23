@@ -1,0 +1,19 @@
+# two catch containers, each with a handler of Missing, stand at one block level of run with no fence between them, so Missing has two handlers at that level; the translator refuses this file with 11 (S:1703, errors: two handlers of one name at one block level)
+RefusedCatchTwice:
+    Failing:
+        return: int
+        fail:
+            throws: Missing
+            throw: Missing()
+    ---
+    return: int
+    run:
+        int: value := 0
+        catch:
+            Missing:
+                value := 1
+        Failing\fail()
+        catch:
+            Missing:
+                value := 2
+        return: value

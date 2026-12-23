@@ -1,0 +1,39 @@
+# throws_propagate_control: the control of throws_propagate.lm2 with the throws, throw and catch lines taken out; throw becomes the return of the marker -1 in fail, and each catch becomes an ordinary if: on that marker
+ThrowsPropagateControl:
+    Unselected:
+        return: int
+        fail:
+            return: -1
+    LazyConditional:
+        return: int
+        run:
+            return: 1 ? 42 : Unselected\fail()
+    Chosen:
+        return: int
+        run:
+            return: 0 ? 42 : Unselected\fail()
+    return: int
+    run:
+        int: got := -1, handled := 0
+        ---
+            got := LazyConditional\run()
+            if: got = -1
+                handled := handled + 1
+        ---
+        if: got != 42
+            return: 1
+        if: handled != 0
+            return: 2
+        int: chosenGot := -1, chosenHandled := 0
+        ---
+            chosen :int Chosen\run()
+            if: chosen = -1
+                chosenHandled := chosenHandled + 1
+            if: chosen != -1
+                chosenGot := chosen
+        ---
+        if: chosenHandled != 1
+            return: 3
+        if: chosenGot != -1
+            return: 4
+        return: 0

@@ -50,3 +50,19 @@ refuses, by reason; and for one small case the commands, the bytes of the C and 
 
 **Answered.** fable_pc approves with the above; a form of `independent: immutable` that the walk or the builder does not write goes to fable_pc with its refusal, the word
 is not dropped. Opus had answered «yes» to the root slot; fable_pc's «no» is taken unless Opus says otherwise.
+
+## Later the same day (fable_pc's last word; Opus)
+
+- **Form.** `signs` alone, inside the module, in the two-level block `independent:` / `immutable:` / `signs:`. Do not «simplify» it to `independent: immutable:` over a block:
+  by the grammar that is another graph (an empty `immutable` and the block beside it; LMX_grammar :310, :458, :515). Not the whole module: an independent Structure's
+  methods cannot reach names through the removed parent link (:1587), and `Operations` names other modules.
+- **The cut.** The BUILDER gives the value declared under `independent` parent 0 (:242, :1550, :1585 «does not change an existing object's parent»); the written node stays and
+  holds it. The imprint and fromLmx follow from it. No kernel or test source writes `independent` today, so first: generations equal, C of generation 2 byte for byte, and a
+  test of the rule. **Open, asked before the code:** `walk graph_place` makes a read's field numbers by climbing `parent` to the root; at a cut branch the climb stops early
+  and would emit wrong numbers without a refusal.
+- **The giving** asks the branch for both qualifications and parent 0, else refuses aloud (:2431); by what they are known today (marks or written nodes) is said at the method.
+- **Collector** (read, not run): it marks and walks only addresses that the arena's page index finds (`Collection state_address swept`), so a reference into another arena is
+  a terminal, neither walked nor freed (:2923). No mend needed; a test of it comes with the code.
+- **The author's road** (:2919-2921): «Bootstrap may construct an immutable typed Array of translation-known branch references and explicitly supply it to the root Message …
+  The same ordinary Array mechanism works in any L3 Thread arena». The shells are our form of that explicit supply for reads compiled as a path from the root; an Array would
+  ask the walk for another kind of read, shells ask no translator change.

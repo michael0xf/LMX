@@ -1792,7 +1792,7 @@ int: normal := 2 + 3 * 4, sequential := linear(2 + 3 * 4)
 
 Присваивание сохраняет тип выбранного места. Для записи в существующее место при выполнении CODE служит `:=`. Обычный допуск транслятор применяет один раз, при компиляции, а интерпретатор — когда доходит до присваивания; в нативном L3 операция проверяет только свои операнды ([предел автоматических проверок](#automatic-check-limit)), нативный L2 автоматических проверок не добавляет. Эта явная запись в граф не проверяет модификаторы привязки исполнения у исходного объявления: `D\const\value := 8` меняет инициализированное int-значение под записанной const-структурой, тогда как голое `value := 8` обязано учитывать const кадра. Обычное nullable-поле указателя может получить `D\fptr := 0` по обычному адресному допуску. `S\p := @x` сохраняет адрес x в значении p без изменения типа p. RHS потребляется по Expression-договору присваивания, а групповая запись сохраняет свой [поэлементный договор](#group-assign).
 
-Голое `value := 8` обращается к привязке кадра, и действующий `const` такую запись отвергает. Привязка имени объявленной Structure постоянна и без `const:`: для Structure `Inner` присваивание `Inner := 7` отвергается. Запись через разыменование типизированной машинной памяти подчиняется контракту машинного хранилища.
+Голое `value := 8` обращается к привязке кадра, и действующий `const` такую запись отвергает. Привязка имени объявленной Structure постоянна и без `const:`. Запись через разыменование типизированной машинной памяти подчиняется контракту машинного хранилища.
 
 <a id="frame-and-graph-assignment"></a>
 Для исходного `novalue :int` граф содержит `{uninit_int}` без хранилища значения. Локальное `novalue := 5` — запись переменной кадра: она записывает Frame, в граф не публикуется и оставляет этот исходный граф неизменным. При `data: i :int; code: i := 0` такая запись возможна при вызове `code()`, и изменение переменной в кадре её автоматически не публикует.
@@ -2579,7 +2579,7 @@ The clean graph preserves primitive `{type value}` leaves and all written method
 
 Assignment preserves the selected place's type. Use `:=` to write an existing variable during CODE execution. The translator applies ordinary admission once, when the code is compiled, and the interpreter applies it on reaching the assignment; in native L3 an operation checks only its own operands ([limit of automatic checks](#automatic-check-limit)), and native L2 adds no automatic checks. This explicit graph store does not check execution-binding modifiers on the source declaration: `D\const\value := 8` changes an initialized int value under that written const record, while a bare `value := 8` must respect its const frame binding. An ordinary nullable pointer field can receive `D\fptr := 0` under its existing null-reset contract. `S\p := @x` stores the address of x in p's value without changing p's type. RHS consumption follows the assignment's Expression contract, and group assignment retains its separate [elementwise contract](#group-assign).
 
-A bare `value := 8` addresses the frame binding, and an effective `const` refuses that write. The name of a declared Structure has a permanent binding even without `const:`: for a Structure `Inner` the assignment `Inner := 7` is refused. A write through a typed machine-memory dereference follows the machine storage contract.
+A bare `value := 8` addresses the frame binding, and an effective `const` refuses that write. The name of a declared Structure has a permanent binding even without `const:`. A write through a typed machine-memory dereference follows the machine storage contract.
 
 <a id="frame-and-graph-assignment"></a>
 For source `novalue :int`, the graph holds `{uninit_int}` with no value storage. A local
@@ -8490,11 +8490,11 @@ methods](patterns/RECEIVERS.md).
 [RU]
 [Текущая единая глава](CORE_SEQUENCES_REGEX.ru.md) применяет префиксные типовые выражения, полные производные требования, направленную таблицу проверенных типов, универсальные операции над последовательностями и обычные значения Pattern. Новые составные головы Frame разрешаются общим механизмом голов; полная записанная голова не принуждается к канонической ячейке слова. Литеральные вхождения слов по-прежнему используют единственный канонический адрес написания.
 
-Пять операндов Pattern и добавленная ветвь Pattern у `|` используют существующий ABI выражения и правило открытия только правого контейнера. Ни прежнее написание типов, ни вспомогательные средства только для массивов, ни огульный запрет кэшей метаданных не отменяют эту главу. Правки графа во время выполнения и последующая интерпретация остаются независимыми от необязательной повторной native-компиляции.
+Пять операндов Pattern и добавленная ветвь Pattern у `|` используют существующий ABI выражения. Ни прежнее написание типов, ни вспомогательные средства только для массивов, ни огульный запрет кэшей метаданных не отменяют эту главу. Правки графа во время выполнения и последующая интерпретация остаются независимыми от необязательной повторной native-компиляции.
 [EN]
 The [current unified chapter](CORE_SEQUENCES_REGEX.en.md) applies prefix type expressions, full derived requirements, the directed checked-type table, universal sequence operations, and ordinary Pattern values. New composed Frame heads are resolved by the common head mechanism; a complete written head is not forced into a canonical word cell.
 
-Literal word occurrences still use their one canonical spelling address. The five Pattern operands and the added Pattern branch of `|` use the existing Expression ABI and right-only opening rule. No old type spelling, array-only helper, or blanket prohibition on metadata caches overrides this chapter. Runtime graph edits and subsequent interpretation remain independent of optional native recompilation.
+Literal word occurrences still use their one canonical spelling address. The five Pattern operands and the added Pattern branch of `|` use the existing Expression ABI. No old type spelling, array-only helper, or blanket prohibition on metadata caches overrides this chapter. Runtime graph edits and subsequent interpretation remain independent of optional native recompilation.
 
 @@ source-serialization | Сохранение и восстановление графа | Saving and restoring the graph | 19.18; 19.21–19.27; 19.30
 [RU]

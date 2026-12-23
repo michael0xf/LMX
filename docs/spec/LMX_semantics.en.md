@@ -1341,7 +1341,7 @@ The clean graph preserves primitive `{type value}` leaves and all written method
 
 Assignment preserves the selected place's type. Use `:=` to write an existing variable during CODE execution. The translator applies ordinary admission once, when the code is compiled, and the interpreter applies it on reaching the assignment; in native L3 an operation checks only its own operands ([limit of automatic checks](#automatic-check-limit)), and native L2 adds no automatic checks. This explicit graph store does not check execution-binding modifiers on the source declaration: `D\const\value := 8` changes an initialized int value under that written const record, while a bare `value := 8` must respect its const frame binding. An ordinary nullable pointer field can receive `D\fptr := 0` under its existing null-reset contract. `S\p := @x` stores the address of x in p's value without changing p's type. RHS consumption follows the assignment's Expression contract, and group assignment retains its separate [elementwise contract](#group-assign).
 
-A bare `value := 8` addresses the frame binding, and an effective `const` refuses that write. The name of a declared Structure has a permanent binding even without `const:`: for a Structure `Inner` the assignment `Inner := 7` is refused. A write through a typed machine-memory dereference follows the machine storage contract.
+A bare `value := 8` addresses the frame binding, and an effective `const` refuses that write. The name of a declared Structure has a permanent binding even without `const:`. A write through a typed machine-memory dereference follows the machine storage contract.
 
 <a id="frame-and-graph-assignment"></a>
 For source `novalue :int`, the graph holds `{uninit_int}` with no value storage. A local
@@ -4578,7 +4578,7 @@ methods](patterns/RECEIVERS.md).
 
 The [current unified chapter](CORE_SEQUENCES_REGEX.en.md) applies prefix type expressions, full derived requirements, the directed checked-type table, universal sequence operations, and ordinary Pattern values. New composed Frame heads are resolved by the common head mechanism; a complete written head is not forced into a canonical word cell.
 
-Literal word occurrences still use their one canonical spelling address. The five Pattern operands and the added Pattern branch of `|` use the existing Expression ABI and right-only opening rule. No old type spelling, array-only helper, or blanket prohibition on metadata caches overrides this chapter. Runtime graph edits and subsequent interpretation remain independent of optional native recompilation.
+Literal word occurrences still use their one canonical spelling address. The five Pattern operands and the added Pattern branch of `|` use the existing Expression ABI. No old type spelling, array-only helper, or blanket prohibition on metadata caches overrides this chapter. Runtime graph edits and subsequent interpretation remain independent of optional native recompilation.
 
 <a id="source-serialization"></a>
 ## 39. Saving and restoring the graph

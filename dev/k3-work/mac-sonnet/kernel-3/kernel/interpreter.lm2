@@ -485,12 +485,12 @@ immutable:
                         sign := "-"
                     c.sprintf(numeral "%s%llue%d" sign value\magnitude value\exponent)
                     if: single != 0
-                        value\real := (cast: (ldouble) c.strtof(numeral c.NULL))
+                        value\real := (cast: (ldouble) Memory\text_end_to_float\parse(numeral c.NULL))
                     else:
                         if: double_of != 0
-                            value\real := (cast: (ldouble) c.strtod(numeral c.NULL))
+                            value\real := (cast: (ldouble) Memory\text_end_to_double\parse(numeral c.NULL))
                         else:
-                            value\real := c.strtold(numeral c.NULL)
+                            value\real := Memory\text_end_to_ldouble\parse(numeral c.NULL)
                         ---
                     Memory\address\free(numeral)
                 else:
@@ -2155,7 +2155,8 @@ immutable:
                     if: Records\value\type_of(held) != Types\arena_to_ref_lmx\name(arena)
                         return: 0
                     return: (cast: (int) (Names\arena_slot\lookup(arena slot) = name))
-                if: field = Printer\field\atom
+                # an atom has no cells; nor has a value record (`b :int 4`): it reads no name, and what it holds is no Structure to go through
+                if: field = Printer\field\atom || field = Printer\field\record
                     return: 0
                 if: Interpreter\state_to_size_t\spent(state) != 0
                     return: 1

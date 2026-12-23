@@ -234,3 +234,5 @@ return_of_address	return_of_address.lm2	DfltCall\run	0
 signs_table	signs_table.lm2	SignsTable\run	0	the table of the signs: each of the 48 asked by row(name) answers as it did while the table stood as calls
 address_other_layout_refused	address_other_layout_refused.lm2	DfltCall\run	refused:11
 array_of_model_pointers	array_of_model_pointers.lm2	ArrayOfModelPointers\run	0	an Array of pointers to a Structure of the source
+array_of_structures	array_of_structures.lm2	ArrayOfStructures\run	0	an Array of Structures held by value: instances of its own
+refused_structure_element	refused_structure_element.lm2	RefusedStructureElement\run	refused:15	the address of an element held by value is not written

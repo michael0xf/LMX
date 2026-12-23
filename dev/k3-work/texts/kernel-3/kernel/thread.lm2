@@ -408,6 +408,11 @@ immutable:
                     parent_child\remove(previous child)
                 return: arena_parent_child_row\append(arena parent child row)
             ---
+        # the numbers of the check of `running` in a loop of the program (kernel/walk.lm2): how much work a method does between two reads of the flag, and what a loop inside a loop weighs
+        # beside its own operations. An operation weighs 1. To be measured
+        poll:
+            work :int 10000
+            nested :int 8
         item_landing_to_int:
             item :@KernelLmx
             landing :@
@@ -431,6 +436,16 @@ immutable:
                 point :@c.jmp_buf (cast: (@c.jmp_buf) (fields\landing)@)
                 c.longjmp(point@, 1)
                 return: status\ok
+        work_to_int:
+            return: int
+            # the budget of a method is spent: the flag of the current Thread is read once. While it runs, the budget is full again; a Thread asked to stop leaves its turn here, by the way of
+            # sys.endturn. Between the operations of the program every record of the system is whole: so the check stands in the loops of the program and never in the system's own
+            again:
+                fields :@ThreadFields item_to_ref_ThreadFields\fields(Thread\ref_lmx\current())
+                if: fields = 0 || (fields\landing)@ = 0 || Memory\flag\load(fields\running) != 0
+                    return: poll\work
+                Thread\turn_to_int\end()
+                return: 0
         item_value_to_int:
             item :@KernelLmx
             value :int

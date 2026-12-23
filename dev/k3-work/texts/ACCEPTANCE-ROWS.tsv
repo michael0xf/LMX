@@ -7,3 +7,8 @@ refused_unset_locals_65	refused_unset_locals_65.lm2	RefusedUnsetLocals65\run	ref
 endturn_deep	endturn_deep.lm2	EndturnDeep\run	0	sys.endturn three calls deep ends the turn, no statement after the calls is reached
 endturn_past_catch	endturn_past_catch.lm2	EndturnPastCatch\run	0	an ordinary catch does not meet sys.endturn
 endturn_not_reached	endturn_not_reached.lm2	EndturnNotReached\run	9	a method that does not reach its sys.endturn answers as any other
+running_endless	running_endless.lm2	RunningEndless\run	0	an endless loop is left once the Thread is asked to stop
+running_continue	running_continue.lm2	RunningContinue\run	0	the same with continue
+running_nested	running_nested.lm2	RunningNested\run	0	the same with a loop in the loop
+running_operation	running_operation.lm2	RunningOperation\run	0	a stop comes after an operation of the system, not in it
+running_answer	running_answer.lm2	RunningAnswer\run	0	loops that end by themselves answer as before

@@ -5,7 +5,9 @@
 # A case that passed leaves only its result.tsv: the trees of a whole table are gigabytes.
 #   sh dev/k3-work/mac/mac_acceptance.sh <a folder of mac_generations.sh> <out folder, not there yet> [--jobs N] [<case> …]
 # Run from the root of the checkout. The tool is product 2 of the generations; the kernel and the tests are its sources.
+# PREPARE_OF names another prepare_case.sh (the cases' own code under `program:` of the recipe, for a tool that reads it beside `components:`)
 set -u
+export LMX_DEV_TOOLS="$(pwd)/tools/lmx_dev"
 GEN=${1:-}
 OUT=${2:-}
 [ -x "$GEN/3/lmx" ] && [ -d "$GEN/sources/tests" ] && [ -n "$OUT" ] || { sed -n '6,7p' "$0"; exit 2; }
@@ -29,6 +31,7 @@ sed -e 's/ulimit -v \$((1212 \* 1024)) && //g' \
     -e 's/ || { \[ "\$(jobs -rp | wc -l)" -gt 0 \].*; }; do sleep/; do sleep/' \
     -e 's/| wc -l)$/| wc -l | tr -d " ")/' \
     -e "s|^HERE=.*|HERE=$ROOT/tools/lmx_dev|" \
+    -e "s|^PREPARE=.*|PREPARE=${PREPARE_OF:-$ROOT/tools/lmx_dev/prepare_case.sh}|" \
     -e 's|\*) echo "the out folder is to stand under.*|*) ;;|' \
     -e "s|^export TCC=.*|export TCC=$TCC|" \
     -e "s|^export TCC_LIBDIR=.*|export TCC_LIBDIR=$(dirname "$TCC")/../lib/tcc|" \

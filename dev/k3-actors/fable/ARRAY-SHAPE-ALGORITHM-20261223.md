@@ -22,6 +22,8 @@ kernel has in `admission.lm2`. It becomes the check of every assignment, with hi
   у [][3], принцип не более 10% штрафа на runtime проверки даже на L2 нативном я уже передал opus (раньше было что
   вообще ничего не проверяется но это я сделал правило из-за того что вы проверяли слишком много, running следует
   тому же правилу 10%)».
+- 23 Dec, on `[2][3]int` from `[][]int`: «ну тут очевидно что проверка runtime та же что и для [][3] в чем
+  разница-то?».
 - 23 Dec, on the ten per cent itself: «это средний предел , для типичной операции, то есть тут нет строгого правила,
   одно лишь понятно: проверки должны быть дешевы».
 - 23 Dec: «присваивание это не какой-то merge. В данном случае длина меняется»; «невозможно присвоить массиву с
@@ -44,10 +46,9 @@ grouping contradicts nothing: the receiver's extents part its elements, if they 
 says «three groups» to a receiver that says «two» has sizes written on both sides that differ, and is refused.
 
 The grouping of a source is: for a written list, its nested groups (rows by «;» or by `[…]`: the same thing); for a
-typed Array, its axes: an extent that is written, or the one open extent that the count gives by exact division. A
-flat source says one thing of itself, one row, and there is one way to lay it. A source with two or more open axes
-says that it HAS groups and that their number is not known: six elements may be 2 by 3 or 3 by 2, and that is the
-ambiguity; it is never guessed. So a `[3][2]int` value is checked exactly as the list
+typed Array, what is KNOWN of its axes: an extent that is written, or the one open extent that the count gives by
+exact division. An extent that is not known says nothing, so it contradicts nothing; what is asked of such a source
+is its count, when the program runs (his: «проверка runtime та же что и для [][3]»). So a `[3][2]int` value is checked exactly as the list
 `[1 2; 3 4; 5 6]` is. No case below is a rule of its own: all come out of these sentences.
 
 **Three answers** (his): taken by the TYPES (`[][3]` from `[2][3]`); refused by the TYPES (sizes written on both
@@ -64,15 +65,14 @@ every group of a level), and its count N.
    elements alone. Else refused («contradictory rows»). A typed Array is rectangular by its TYPE.
 2. **The count.** K is the product of all the receiver's written extents. All written: N = K, else refused. Some
    open: K > 0 and N divisible by K with no remainder, else refused; K = 0 needs N = 0.
-3. **Level by level from the outside, while both have a further level:** where the receiver's extent is written,
-   the source's number of groups at that level must equal it, else refused («violated explicit
+3. **Level by level from the outside, while both have a further level:** where the receiver's extent is written and
+   the source's number of groups at that level is known, the two must be equal, else refused («violated explicit
    extent»). An open extent of the receiver takes any.
 4. **Where either runs out of levels** (the source has elements alone, or the receiver is at its last axis; deeper
-   groups of the source then only part the stream): the elements of one group of the source at this level equal
-   the product of the receiver's written extents from here on, or divide by it exactly where an axis is open.
-   **Where step 3 or 4 asks a number of groups that the source does not know** (two or more open axes): refused, by
-   the TYPES (:1941, «only an operation needing unknown axes diagnoses missing shape»). Where they ask nothing of it
-   (a receiver of one axis; open extents at those levels): taken.
+   groups of the source then only part the stream): the elements of one group of the source at this level, where
+   known, equal the product of the receiver's written extents from here on, or divide by it exactly where an axis is
+   open. **A number of groups that the source does not know** (two or more open axes) is neither guessed nor a
+   reason to refuse: steps 3-4 pass it, and step 2 asks the count.
 5. **The elements are admitted** by the two element TYPES, by the same table as a single value (the book :699
    «Ordinary Array expressions reuse scalar operations element by element … assignment `:=`», :1975 «copies admitted
    elements»). The same TYPE: a copy of the block. Another TYPE with a row in the conversion table: each element
@@ -114,8 +114,9 @@ ask the same method «taken, and with which length». Astra's twelve probes show
 | `[2][3]int` | `[][3]int` holding 6; holding 3 or 9 | taken; failure when it runs | his 23 Dec: asked when it runs |
 | `[2][3]int` | `[][2]int`, `[3][]int` | refused at translation | 2 against 3; 3 against 2: written on both sides |
 | `[][]int` | anything rectangular | taken, extents unknown | nothing is asked; none guessed |
-| `[2][3]int`, `[][3]int` | `[][]int` | refused by the TYPES | it may be 3 by 2: groups not known are not guessed |
-| `[6]int` | `[][]int` holding 6 | taken, asked when it runs | one axis: only the count is asked |
+| `[2][3]int` | `[][]int` holding 6; holding 5 | taken; failure when it runs | his 23 Dec: the same check as from `[][3]` |
+| `[][3]int` | `[][]int` holding 6; holding 5 | taken; failure when it runs (D) | the count divides by 3, or not |
+| `[6]int` | `[][]int` holding 6 | taken, asked when it runs | only the count is asked |
 | `[2][2][2]int` | `[2][4]int` | taken (D) | 2 = 2; four elements fill `[2][2]` |
 | `[2][3]int` | `[2][3][1]int` | taken (D) | 2 = 2; 3 = 3; nothing written differs |
 | `[n]int` | `[m]int`, evaluated | taken when n = m, compared when it runs | :2004 |

@@ -1,13 +1,15 @@
-# three-way merge of my files (but walk.lm2 and my own tests) from BASE to HEAD, into build/mac-numbers/merge/out; my folder is not touched
-B=$(head -n 1 dev/k3-work/mac-numbers/BASE); W=dev/k3-work/mac-numbers/kernel-3; M=build/mac-numbers/merge; rm -rf $M; mkdir -p $M/out
+# Three-way merge of my files with a new main, aside: the result goes to build/mac-numbers/merge/out, my folder is not touched.
+#   bash dev/k3-work/mac-numbers/merge.sh [<commit of main; HEAD>]
+# BASE: the commit of main that all my kernel files stand on. After a clean merge: copy merge/out into kernel-3/ and write the
+# commit into BASE.
+set -u
+N=${1:-HEAD}; F=dev/k3-work/mac-numbers; W=$F/kernel-3; M=build/mac-numbers/merge; rm -rf $M; mkdir -p $M/out
+B=$(sed -n 1p $F/BASE)
 for f in $(cd $W && find . -name '*.lm2' | sed 's#^\./##' | sort); do
   git cat-file -e "${B}:lmx-dev/kernel-3/$f" 2>/dev/null || continue
-  [ "$f" = kernel/walk.lm2 ] && continue
-  if git diff --quiet "$B" HEAD -- "lmx-dev/kernel-3/$f"; then continue; fi
+  git diff --quiet "$B" "$N" -- "lmx-dev/kernel-3/$f" && continue
   mkdir -p "$M/out/$(dirname $f)"
-  git show "${B}:lmx-dev/kernel-3/$f" > $M/base
-  git show "HEAD:lmx-dev/kernel-3/$f" > $M/theirs
-  cp $W/$f $M/out/$f
-  git merge-file -L mine -L base -L main $M/out/$f $M/base $M/theirs; n=$?
-  echo "$f: moved on main, conflicts $n"
+  git show "${B}:lmx-dev/kernel-3/$f" > $M/base; git show "${N}:lmx-dev/kernel-3/$f" > $M/theirs; cp $W/$f $M/out/$f
+  git merge-file -L mine -L base -L main $M/out/$f $M/base $M/theirs; n=$?; [ $n = 0 ] || echo "$f: conflicts $n"
 done
+echo "merged aside in $M/out"

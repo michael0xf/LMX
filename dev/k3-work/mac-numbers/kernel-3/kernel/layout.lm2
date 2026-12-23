@@ -193,8 +193,12 @@ immutable:
             context :@KernelContext
             scratch :@KernelArena
             mark :@KernelChunk
+            mark_first :@KernelChunk
             mark_used :size_t, mark_owned :size_t
             pages :@KernelPages
+            # the capacity of the last chunk of the arena's own size that was taken from the heap, 0 before the first: what the next one doubles (kernel/arena.lm2). A
+            # chunk made for one large object does not count, nor does a joined chunk
+            grown :size_t
         # The chunks of an arena by the 4 KiB pages their bytes cover, built and read by its one user: linear probing,
         # at least half of the slots empty
         KernelPages:
@@ -318,7 +322,7 @@ immutable:
         DeliverServiceFields:
             postman :@@, registry :@@
         CheckpointFields:
-            arena :@@, last :@@
+            arena :@@, last :@@, first :@@
             used :@size_t, owned :@size_t
             root :@@
             ready :@int
@@ -370,6 +374,8 @@ immutable:
             l1 :@KernelLmx, errors :@KernelLmx
         SysCompileFields:
             l1 :@KernelLmx, errors :@KernelLmx, c :@KernelLmx, unwritten :@KernelLmx, tests :@KernelLmx
+            # the text of the graph that was compiled, as sys.toLmx writes it, where the compilation wrote it to compare the kernel (kernel/splice.lm2); 0 elsewhere
+            compared_text :@KernelLmx
         ExecutorSettingsFields:
             mainArgs :@KernelLmx, environment :@KernelLmx
         ExecutorEnvironmentFields:
@@ -954,6 +960,7 @@ immutable:
             stand_in :@KernelLmx
             # the C of the running program where its methods are taken as written (kernel/splice.lm2 held): the text, its bytes, the table of its pieces and their number
             taken :@char
+            compared_text :@KernelLmx
             taken_size :size_t
             taken_table :@size_t
             taken_count :size_t

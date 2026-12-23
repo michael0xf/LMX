@@ -15,12 +15,14 @@ immutable:
             # every Structure after those inside it, its values and composite names alike, walked on a stack so that no depth
             # of the graph overflows; 0 when done
             graph:
-                return: Builder\arena_root_from\graph(arena root 0U)
+                settled :size_t 0U
+                return: Builder\arena_root_from\graph(arena root 0U @settled)
         ---
         arena_root_from:
             arena :@KernelArena
             root :@KernelLmx
             from :size_t
+            settled_out :@size_t
             return: int
             # the same over a root whose cells before `from` this pass has built already. Under those only a declaration that waits for its Model can change when a
             # name arrives, so they are walked for that step alone (`owed`; the step says 2 where it declares); the cells from `from` take the whole pass, and the
@@ -89,7 +91,12 @@ immutable:
                     # the graph is whole here: a declaration `name :@Model 0` whose Model it holds takes its value record
                     declared_at :size_t 0U
                     while: failed = 0 && declared_at < length(at)
+                        # a cell that stood before `from` and takes a record here is a change of what was built: it is counted
+                        old :int (cast: (int) (step\declaring = 2 || (count = 0U && declared_at < from)))
+                        before :@ ((cast: (@@) at\storage) + declared_at)@
                         failed := Builder\arena_structure_at_to_int\owed(arena at declared_at)
+                        if: old != 0 && ((cast: (@@) at\storage) + declared_at)@ != before
+                            settled_out@ := settled_out@ + 1U
                         declared_at := declared_at + 1U
                 Memory\address\free(steps)
                 return: failed
@@ -100,14 +107,16 @@ immutable:
             const: bytes :@char
             count :size_t
             refusal :@@P0Document
+            settled_out :@size_t
             return: int
             # CONTINUE THIS ROOT WITH A TEXT: the graph at root, built already, takes the cells of the text behind its own, and the graph is the one that the two
             # texts give read as one, the text of root first (dev/k3-actors/fable/PROGRAM-INTO-THE-TOOLS-GRAPH-20261223.md). The Reader reads the text into the
             # same arena, so a spelling is the one the root's cells have; its cells move under root and the pass of the Builder goes over them, and over the cells
             # root held before it takes the one step a new name can change (arena_root_from). 0; 1 where memory is short or the Builder fails; 2 where the Reader
-            # refuses the text: its document stands in refusal@, left open for the caller as L1Graph leaves it, and root is as it was. Where the Builder fails, which is where memory is short, root has its own cells again
+            # refuses the text: its document stands in refusal@, left open for the caller as L1Graph leaves it, and root is as it was. In settled_out@ the number of the cells root held before that took a record from the new text. Where the Builder fails, which is where memory is short, root has its own cells again
             continued:
                 refusal@ := 0
+                settled_out@ := 0U
                 if: arena = 0 || root = 0 || Names\arena\own_spellings(arena) != 0
                     return: 1
                 document :@P0Document Reader\arena_source_count\read(arena bytes count)
@@ -139,7 +148,7 @@ immutable:
                     if: fields\family = Types\arena_to_ref_lmx\structure(arena) || fields\family = Types\arena_to_ref_lmx\characters(arena)
                         sys.changeParent((cast: (@KernelLmx) cells[at]) root)
                     at := at + 1U
-                if: Builder\arena_root_from\graph(arena root old) != 0
+                if: Builder\arena_root_from\graph(arena root old settled_out) != 0
                     # the root has its own cells again; a record a waiting declaration of them took stays
                     root\storage := held
                     root\length := old

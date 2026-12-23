@@ -57,3 +57,22 @@ before не функция одного контейнера. structure(state he
 ## Проверка каждого шага
 
 - C побайтно тем же (хеш продукта против базы той же процедурой); счёт обращений — после каждого следующего куска.
+
+## Stopped: the readers Q5 and Q1 on the list (helper, 23 December 2026, after the stage-1 check)
+
+- **The cycle.** `occurrence` is called from `state_name_to_ref_lmx\structure` (walk.lm2, the `structure` method: the count of
+  the name at each level, for the holders `state\method`, `state\origin` and their parents). The list builder
+  `state_places_build` reaches `structure` through `state_view_to_ref_lmx\classify` and `state_head_to_ref_lmx`
+  (`base`, `pointed`, `structure`). So if `occurrence` asked `state_places_ensure` for its holder, a holder whose list is still
+  being built would build it again inside itself, and `state\named`, `state\origin`, `state\method` change in the middle of
+  the build. The old scan has no such path.
+- **The estimate.** The cell reads of `occurrence` (`Graph\cell_asked\fill`, each a name search through the name index)
+  were about 16 % of the name searches made by the callers of `cell_asked` (helper's count, 22 December); on the profile of
+  the head-e2 tree (10 673 samples) `cell_asked_fill` is 2.63 % of the time and its name searches are about 11 % of it. So the
+  two readers together are on the order of 2–3 % of a translation, not more.
+- **Stage 1 (kept in the work folder only, not shared):** the list holds every named cell with its kind, a disabled mark, and
+  the old mark `included`; the four consumers skip the entries that are not included, and `want_at` stays an ordinal. The
+  product of the stage-1 tool on the head-e2 input equals the standing tool's (36a0086a35da4d51). It adds entries and gains
+  nothing by itself.
+- **Decision (Opus, 23 December):** stop. Stage 1 is thrown away; Q5 and Q1 stay as they are; no second road for the
+  re-entry. The finding is recorded here.

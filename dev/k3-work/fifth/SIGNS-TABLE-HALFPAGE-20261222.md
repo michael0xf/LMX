@@ -151,3 +151,11 @@ through the present seed and then reproduces itself byte for byte (`build_from_s
 recorded. fable_pc: the call counts as a read of the root only where it is reached BY CALLS from R0, not through a method whose reference goes to another Thread. Facts: no
 kernel method calls that accessor today (two comments in walk.lm2); thread.lm2 reads the field itself (`:194`, `:802-824`); the walk keeps `call_from`/`call_to`; whether
 it also reaches a method by its reference alone is not yet checked.
+
+## Two gaps of the part, named and not mended (fable_pc, 23 Dec; closure accepted)
+
+1. **`running`** (the red of the forced run): it obtains its Thread's root through `Thread\item_to_ref_lmx\graph`, which the translator does not see. The door rule lands
+   only with the reach distinction («called from R0» against «its reference is taken»). The day a service's entry calls that method, by the form settled for the signs,
+   the distinction is no longer optional. `thread.lm2` `:194` and `:802-824` read the field directly, inside the door's own module.
+2. **A Structure climbed to by `parent`** from a graph reference is not seen: **not written yet**. Witness `tests/climbed_parent.lm2`: passes with the text, exit 1 where
+   the binary carries only its part.

@@ -1,0 +1,24 @@
+include: "<stddef.h>"
+
+# A STRUCTURE CLIMBED TO BY `parent` from a graph reference (fifth, 23 December; fable_pc: a witness for what is not written yet). The number beside the Structure
+# is read through the climb alone: a part of the graph made for the reads does not hold it, so this case is red where the binary carries only its part.
+ClimbedParent:
+    import: @layout
+    Outer:
+        mark :int 7
+        Inner:
+            ("x" 1)
+    ---
+    return: int
+    run:
+        inner :@KernelLmx @(Outer\Inner)
+        if: inner = 0
+            return: 2
+        over :@KernelLmx inner\parent
+        if: over = 0
+            return: 3
+        cells :@@ (cast: (@@) over\storage)
+        if: (cast: (@int) cells[0])@ != 7
+            return: 1
+        return: 0
+end: ClimbedParent

@@ -428,6 +428,17 @@ immutable:
                 holding :@KernelTypeFields (cast: (@KernelTypeFields) type\storage)
                 if: holding\family = Types\arena_to_ref_lmx\absent_size(state\arena)
                     return: Interpreter\state_rule_to_int\refuse(state "a read of a place that holds no value")
+                # a string is its characters, and its value the address of the first of them, a pointer to their TYPE, as in C
+                if: holding\family = Types\arena_to_ref_lmx\characters(state\arena)
+                    text :@KernelLmx (cast: (@KernelLmx) record)
+                    of_one :@KernelLmx Builder\arena_type_count\pointers(state\arena (cast: (@KernelLmx) (holding\target)@) 1U 0)
+                    if: of_one = 0
+                        return: Interpreter\flows\memory
+                    value\state := Static\states\known
+                    value\negative := 0
+                    value\type := of_one
+                    value\magnitude := (cast: (ulonglong) (cast: (uintptr_t) text\storage))
+                    return: Interpreter\flows\next
                 if: Interpreter\state_type_to_int\pointered(state type) != 0
                     value\state := Static\states\known
                     value\negative := 0
@@ -574,6 +585,9 @@ immutable:
                         # a place is a record that bears the declared name: its TYPE and its number (a numeral of the graph, which bears its digits, is read as the builder reads it)
                         return: Interpreter\state_record_value_to_int\loaded(state (cast: (@byte) found@) answer)
                     else:
+                        literal :@KernelTypeFields (cast: (@KernelTypeFields) Records\value\type_of(held)\storage)
+                        if: literal\family = Types\arena_to_ref_lmx\characters(arena)
+                            return: Interpreter\state_record_value_to_int\loaded(state held answer)
                         Fold\list_slot_value_to_int\known(state\list slot answer)
                     if: answer\state != Static\states\known || answer\floating != 0
                         return: Interpreter\state_rule_to_int\refuse(state "a value that is no integer is not interpreted yet")

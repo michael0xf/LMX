@@ -26,7 +26,7 @@ immutable:
         # the cell of the system TYPE `decimal`: 16 bytes at alignment 8, opaque. The kernel prints it itself, and what the bytes hold is the business of the library
         # that computes with them (LMX_semantics :826 «A backend library is an implementation choice»; the author, 6 December: the system TYPEs are the arena's)
         LmxDecimal:
-            words :[2]ulonglong
+            first :ulonglong, second :ulonglong
         KernelTypeFields:
             family :@KernelLmx
             bytes :@size_t, alignment :@size_t
@@ -59,7 +59,7 @@ immutable:
             absent_pointer :@KernelLmx
             pointer_array :@KernelLmx
             name :@KernelLmx
-            decimal :@KernelLmx
+            written_decimal :@KernelLmx
             hex :@KernelLmx
             octal :@KernelLmx
             quoted :@KernelLmx

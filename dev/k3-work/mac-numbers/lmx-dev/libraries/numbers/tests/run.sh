@@ -24,23 +24,25 @@ if [ -z "$TOOL" ]; then
 fi
 [ -x "$TOOL" ] || { echo "no tool: $TOOL (check:translate of the service builds it)"; exit 2; }
 . "$SCRIPTS/target_row.sh"
+# `\c` in a module (`Unit\check`) would end what the echo of sh prints, so a line is printed by printf
+say() { printf '%s\n' "$*"; }
 mkdir -p "$R/product" || exit 2
 R=$(cd "$R" && pwd)
 sh "$SCRIPTS/prepare_case.sh" "$KERNEL3" "$R/sources" "$FILE" "$MODULE\\run" > "$R/prepare.out" 2>&1 ||
-    { echo "$MODULE: not prepared: $(head -n 1 "$R/prepare.out")"; exit 2; }
+    { say "$MODULE: not prepared: $(head -n 1 "$R/prepare.out")"; exit 2; }
 ( cd "$R/product" && "$TOOL" "$R/sources/recipe.lm2" "$R/sources" "$R/sources/program.lm2" "$R/product" > "$R/tool.out" 2>&1 )
 told=$?
 if [ "$told" != 0 ]; then
-    echo "$MODULE: not translated, the tool's exit $told: $(grep -v '^[[:space:]]*$' "$R/tool.out" | grep -v 'every method is walked' | head -n 3)"
+    say "$MODULE: not translated, the tool's exit $told: $(grep -v '^[[:space:]]*$' "$R/tool.out" | grep -v 'every method is walked' | head -n 3)"
     exit 1
 fi
 lmx_target seed/linux/lmx.build
 grep -q '\.sources=' "$R/product/lmx.build" 2> /dev/null && lmx_target "$R/product/lmx.build"
 "$TCC" $CFLAGS -o "$R/product/probe" "$R/product/lmx.c" $LMX_CSOURCES $LIBS > "$R/compile.out" 2>&1 ||
-    { echo "$MODULE: translated; TinyCC: $(head -n 2 "$R/compile.out" | sed "s#$R/product/##")"; exit 1; }
+    { say "$MODULE: translated; TinyCC: $(head -n 2 "$R/compile.out" | sed "s#$R/product/##")"; exit 1; }
 # the program reads the text of its graph beside itself, under its own name with the ending .lmx
 cp "$R/product/lmx.lmx" "$R/product/probe.lmx" || exit 2
 "$R/product/probe" > "$R/run.out" 2>&1
 ran=$?
-echo "$MODULE: translated, built, run: exit $ran"
+say "$MODULE: translated, built, run: exit $ran"
 [ "$ran" = 0 ] || { head -n 3 "$R/run.out"; exit 1; }

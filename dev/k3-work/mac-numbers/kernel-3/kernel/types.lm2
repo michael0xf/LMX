@@ -324,13 +324,13 @@ immutable:
                 # ресивером»; the author, 30 November). The machine records of a decimal writing keep the carrier of their
                 # suffix (float, double, ldouble) beside the decimal family, so the TYPE tells a form record from a
                 # machine one and nothing reads digits from a name
-                roots\decimal := Types\arena_bytes_alignment\primary(arena 16U 8U)
-                decimal_fields :@KernelTypeFields (cast: (@KernelTypeFields) roots\decimal\storage)
-                (decimal_fields\numeric)@ := roots\decimal
+                roots\written_decimal := Types\arena_bytes_alignment\primary(arena 16U 8U)
+                decimal_fields :@KernelTypeFields (cast: (@KernelTypeFields) roots\written_decimal\storage)
+                (decimal_fields\numeric)@ := roots\written_decimal
                 roots\hex := Types\arena_bytes_alignment\primary(arena 0U 1U)
                 roots\octal := Types\arena_bytes_alignment\primary(arena 0U 1U)
                 roots\quoted := Types\arena_bytes_alignment\primary(arena 0U 1U)
-                if: roots\name = 0 || roots\decimal = 0 || roots\hex = 0 || roots\octal = 0 || roots\quoted = 0
+                if: roots\name = 0 || roots\written_decimal = 0 || roots\hex = 0 || roots\octal = 0 || roots\quoted = 0
                     return: 1
                 roots\types := RuntimeRecords\arena_parent_count\create_shape(arena arena\root 34U)
                 if: roots\types = 0
@@ -1446,7 +1446,7 @@ immutable:
             # (LMX_blog/2026-11-30-data-and-assignment.md), never the TYPE `decimal` that a place is declared with
             written_decimal:
                 roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
-                return: roots\decimal
+                return: roots\written_decimal
             hex:
                 roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
                 return: roots\hex

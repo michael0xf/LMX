@@ -138,7 +138,7 @@ immutable:
                     return: 50
                 if: item = roots\name
                     return: 51
-                if: item = roots\decimal
+                if: item = roots\written_decimal
                     return: 52
                 if: item = roots\hex
                     return: 53

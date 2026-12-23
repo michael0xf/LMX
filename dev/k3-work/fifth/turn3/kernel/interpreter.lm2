@@ -3063,14 +3063,24 @@ immutable:
                     at := at + 1U
                 Memory\address\free(value)
                 if: lender != 0
-                    record :@KernelLmx (cast: (@KernelLmx) asked[2])
-                    written :@@ (cast: (@@) record\storage)
-                    written[0] := Records\arena_description_source\write(ground, Types\arena_to_ref_lmx\integer(ground), @code)
-                    written[1] := Literal\arena_bytes_count\text(ground rule Memory\text\measure(rule))
-                    if: name != 0 && length(name) != 0U
-                        written[2] := Literal\arena_bytes_count\text(ground (cast: (@char) name\storage) length(name))
-                    else:
-                        written[2] := Literal\arena_bytes_count\text(ground "?" 1U)
+                    # the verdict goes into the lender's place, whose address the request holds, and what a check did is said here as the long way says it
+                    verdict_at :@int (cast: (@int) (cast: (uintptr_t) ((cast: (@size_t) asked[2]))@))
+                    verdict_at@ := code
+                    if: code != 0
+                        line :@LowerText LowerOut\to_ref_text\new()
+                        if: line != 0
+                            LowerOut\text_word_to_int\add(line "tool: the check of the build ")
+                            if: name != 0
+                                LowerOut\text_lmx_to_int\add(line name)
+                            if: code = 16
+                                LowerOut\text_word_to_int\add(line " ")
+                                LowerOut\text_word_to_int\add(line rule)
+                                LowerOut\text_word_to_int\add(line ": the build stops")
+                            else:
+                                LowerOut\text_word_to_int\add(line " did not run: ")
+                                LowerOut\text_word_to_int\add(line rule)
+                            Platform\text_count\line(line\bytes line\used)
+                            LowerOut\text_to_int\release(line)
                     if: Schedule\item_to_int_lent\returned(Thread\item_to_ref_lmx\schedule(lender)) != 0
                         return: 1
                     return: 0

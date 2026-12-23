@@ -239,7 +239,7 @@ immutable:
                 state\callee := load
                 if: Walk\state_slot_text_to_int\named_path(state 0 out) != 0
                     return: 2
-                LowerOut\text_word_to_int\add(out "(arena, argc, argv)\n        thread :@KernelLmx ")
+                LowerOut\text_word_to_int\add(out "(arena)\n        thread :@KernelLmx ")
                 state\callee := begin
                 if: Walk\state_slot_text_to_int\named_path(state 0 out) != 0
                     return: 2
@@ -1546,7 +1546,14 @@ immutable:
                 state\array_serial := 0U
                 state\heads := 0
                 state\cell_count := 0U
+                # the inputs left out whose declared values are computed get them first
+                prologued :int 0
+                if: state\group != 0 && state\method != 0 && state\method\parent = state\group && Walk\state_default_to_int\any(state state\group) != 0
+                    state\list := state\method
+                    prologued := Walk\state_default_text_to_int\prologue(state state\group body_text 4U)
                 outcome :int Walk\state_slot_indent_text_to_int\cells(state slot 4U body_text)
+                if: outcome = 0
+                    outcome := prologued
                 if: state\heads != 0
                     LowerOut\text_bytes_count_to_int\add(made state\heads\bytes state\heads\used)
                     LowerOut\text_to_int\release(state\heads)

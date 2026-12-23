@@ -246,7 +246,6 @@ family_types	family/family_types.lm2	TypesFamilyVL\run	0	every operator over the
 family_types_control	control/family_types_control.lm2	TypesFamilyVL\run	1	its control: one expected value changed, one line that names the cell
 layout_alias	layout_alias.lm2	LayoutAlias\run	0	an alias among the items of a registry of C is its function TYPE
 branch_copy	branch_copy.lm2	BranchCopy\run	0	a branch copied between arenas: ancestors are links of the chain, one copy for one Structure (semantics :2422)
-default_of_sibling	default_of_sibling.lm2	DefaultOfSibling\run	refused:15	a declared value that names another input is not yet computed in the method's frame
 test_of_requirement	test_of_requirement.lm2	TestOfRequirement\run	3	a check of a requirement is run by the build at the admission and passes
 pointer_part	pointer_part.lm2	PointerPart\run	0	a Structure read by its path holds a string pointer: the part brings its target
 refused_unknown_type_pointer	refused_unknown_type_pointer.lm2	RefusedUnknownTypePointer\run	refused:11	an unknown TYPE of a pointer local is refused by the name
@@ -267,3 +266,13 @@ copy_address	copy_address.lm2	CopyAddressCheck\run	0	an address the copier does 
 index_paths	index_paths.lm2	IndexPaths\run	0	a path in the index of a path's element keeps the base, the field and the index
 array_assign	array_assign.lm2	ArrayAssign\run	0	an assignment of an Array to an Array copies the elements
 graph_copy_bytes	graph_copy_make.lm2	GraphCopyMake\run	two:graph_copy_run.lm2:GraphCopyRun\run:0	a graph built from its text and built by the tool's commands print the same bytes by toLmx
+computed_default	computed_default.lm2	ComputedDefault\run	0	a left-out input's computed declared value is computed in the callee's frame
+refused_computed_default_address	refused_computed_default_address.lm2	RefusedComputedDefaultAddress\run	refused:15	the address of a method with a computed declared value is not written yet
+default_of_sibling	default_of_sibling.lm2	DefaultOfSibling\run	0	a declared value that names another input is computed in the frame of the method called
+arrays_family	family/arrays_family.lm2	ArrayFamily\run	0	the matrix of Arrays of int, pointers and Structures: declaration, read, write, address, copy, list (haiku)
+arrays_control	control/arrays_control.lm2	ArrayFamily\run	1	its control: one expected value changed
+arrays_growth_int_m07	single/arrays_growth_int_m07.lm2	Cell\run	refused:11	sys.resize is not written in native code yet
+arrays_growth_pointer_m14	single/arrays_growth_pointer_m14.lm2	Cell\run	refused:11	sys.resize is not written in native code yet
+arrays_growth_structure_m20	single/arrays_growth_structure_m20.lm2	Cell\run	refused:11	sys.resize is not written in native code yet
+arrays_pointer_depth_m11	single/arrays_pointer_depth_m11.lm2	Cell\run	refused:15	a pointer of depth 2 to int declared by a count, not written yet
+start_by_path	holder_field.lm2	HolderField\run	path:0	the product started through PATH from another folder finds its text beside its binary

@@ -52,76 +52,6 @@ immutable:
                     return: "a TYPE of the graph points at what the class cannot make before its TYPEs: it is no system TYPE, no description of the class and no Structure of the graph"
                 return: "memory is short"
             ---
-        table_room:
-            table :@GraphToolTable
-            room :size_t
-            return: int
-            # the table of the addresses met is made anew with room places (a power of two) and every address met is put back
-            remake:
-                made :@size_t (cast: (@size_t) Memory\count_size\allocate(room sizeof(size_t)))
-                if: made = 0
-                    return: 1
-                met :@@ table\met
-                i :size_t 0U
-                while: i < table\met_count
-                    at :size_t (((cast: (size_t) met[i]) >> 3U) * 2654435761U) & (room - 1U)
-                    while: made[at] != 0U
-                        at := at + 1U
-                        if: at = room
-                            at := 0U
-                    made[at] := i + 1U
-                    i := i + 1U
-                Memory\address\free(table\table)
-                table\table := made
-                table\table_room := room
-                return: 0
-            ---
-        table_address:
-            table :@GraphToolTable
-            address :@
-            return: int
-            # the number of an address among those met, -1 where it is not met; an entry whose number is not below the count was taken back (a row of words that memory cut short takes its numbers back)
-            find:
-                if: table = 0 || address = 0 || table\table_room = 0U
-                    return: -1
-                at :size_t (((cast: (size_t) address) >> 3U) * 2654435761U) & (table\table_room - 1U)
-                while: table\table[at] != 0U
-                    if: table\table[at] <= table\met_count && table\met[table\table[at] - 1U] = address
-                        return: (cast: (int) table\table[at]) - 1
-                    at := at + 1U
-                    if: at = table\table_room
-                        at := 0U
-                return: -1
-            # the address goes among those met with the next number, where it is not there; 0 done, 1 where memory is short
-            put:
-                if: table = 0 || address = 0
-                    return: 1
-                if: table\table_room = 0U || 2U * (table\met_count + 1U) > table\table_room
-                    room :size_t 1024U
-                    if: table\table_room != 0U
-                        room := 2U * table\table_room
-                    if: GraphTool\table_room\remake(table room) != 0
-                        return: 1
-                if: table\met_count = table\met_room
-                    wider :size_t 2U * table\met_room + 1024U
-                    grown :@@ (cast: (@@) Memory\count_size\allocate(wider sizeof(@)))
-                    if: grown = 0
-                        return: 1
-                    if: table\met_count != 0U
-                        Memory\destination_source_count\copy(grown table\met table\met_count * sizeof(@))
-                    Memory\address\free(table\met)
-                    table\met := grown
-                    table\met_room := wider
-                at :size_t (((cast: (size_t) address) >> 3U) * 2654435761U) & (table\table_room - 1U)
-                while: table\table[at] != 0U
-                    at := at + 1U
-                    if: at = table\table_room
-                        at := 0U
-                table\met[table\met_count] := address
-                table\table[at] := table\met_count + 1U
-                table\met_count := table\met_count + 1U
-                return: 0
-            ---
         state_release:
             state :@GraphToolState
             # the memory of a state at work is given back: the texts of its methods, the tables, the queue, the text of a row, the walk, the stack and the state
@@ -503,7 +433,7 @@ immutable:
                 kind :int GraphTool\arena_item\kind(state\arena type)
                 if: kind >= 0
                     return: kind
-                met :int GraphTool\table_address\find(state\held type)
+                met :int AddressTable\table_address\find(state\held type)
                 if: met >= 0
                     return: met + 100
                 room :size_t 4U
@@ -540,7 +470,7 @@ immutable:
                                     failed := GraphTool\refusal\type
                                 over := (cast: (@KernelLmx) (fields\target)@)
                                 # a system TYPE is named by its number: it is no description to number
-                                if: over = 0 || GraphTool\arena_item\kind(state\arena over) >= 0 || GraphTool\table_address\find(state\held over) >= 0
+                                if: over = 0 || GraphTool\arena_item\kind(state\arena over) >= 0 || AddressTable\table_address\find(state\held over) >= 0
                                     over := 0
                                 else:
                                     if: GraphTool\arena_item_type\family(state\arena Records\value\type_of((cast: (@byte) over))) != 33
@@ -554,7 +484,7 @@ immutable:
                     if: Types\arena_family_bytes_alignment_target_shape_requirements_template_rank\find(state\arena own\family (own\bytes)@ (own\alignment)@ (cast: (@KernelLmx) (own\target)@) (cast: (@KernelLmx) (own\axes)@) 0 0 0) = 0
                         failed := GraphTool\refusal\type
                     else:
-                        if: GraphTool\table_address\put(state\held one) != 0
+                        if: AddressTable\table_address\put(state\held one) != 0
                             failed := GraphTool\refusal\memory
                 Memory\address\free(chain)
                 if: failed != 0
@@ -565,7 +495,7 @@ immutable:
                 # of a link), is an object of the graph: met as every object is; the target of a pointer TYPE, a system TYPE, is none
                 whole :@KernelTypeFields (cast: (@KernelTypeFields) type\storage)
                 target :@KernelLmx (cast: (@KernelLmx) (whole\target)@)
-                if: target != 0 && GraphTool\table_address\find(state\held target) < 0
+                if: target != 0 && AddressTable\table_address\find(state\held target) < 0
                     target_type :@KernelLmx Records\value\type_of((cast: (@byte) target))
                     if: GraphTool\arena_item_type\family(state\arena target_type) = 32
                         if: Types\item\bytes(target_type) = sizeof(KernelLmx)
@@ -602,7 +532,7 @@ immutable:
                     type :@KernelLmx (cast: (@KernelLmx) state\held\met[i])
                     fields :@KernelTypeFields (cast: (@KernelTypeFields) type\storage)
                     target :@KernelLmx (cast: (@KernelLmx) (fields\target)@)
-                    if: target != 0 && GraphTool\arena_item\kind(state\arena target) < 0 && GraphTool\table_address\find(state\held target) < 0
+                    if: target != 0 && GraphTool\arena_item\kind(state\arena target) < 0 && AddressTable\table_address\find(state\held target) < 0
                         return: 1
                     i := i + 1U
                 return: 0
@@ -634,7 +564,7 @@ immutable:
                     type :@KernelLmx (cast: (@KernelLmx) state\held\met[i])
                     fields :@KernelTypeFields (cast: (@KernelTypeFields) type\storage)
                     target :@KernelLmx (cast: (@KernelLmx) (fields\target)@)
-                    if: target != 0 && GraphTool\arena_item\kind(arena target) < 0 && GraphTool\table_address\find(state\held target) < 0
+                    if: target != 0 && GraphTool\arena_item\kind(arena target) < 0 && AddressTable\table_address\find(state\held target) < 0
                         if: Records\value\type_of((cast: (@byte) target)) = Types\arena_to_ref_lmx\structure(arena)
                             above :@KernelLmx target
                             while: above != 0 && above != state\root
@@ -669,12 +599,12 @@ immutable:
                     return: LowerOut\text_char_to_int\put(text '0')
                 number :int GraphTool\arena_item\kind(state\arena type)
                 if: number < 0
-                    number := GraphTool\table_address\find(state\held type)
+                    number := AddressTable\table_address\find(state\held type)
                     if: number < 0
                         # a Structure of the graph, made before the TYPEs: its object by its number
                         placed :int -1
                         if: state\targets != 0
-                            placed := GraphTool\table_address\find(state\cells (cast: (@) type))
+                            placed := AddressTable\table_address\find(state\cells (cast: (@) type))
                         if: placed < 0
                             return: 1
                         if: LowerOut\text_word_to_int\add(text "GraphPut\\put_number_to_ref_lmx\\object(put ") != 0 || LowerOut\text_number_to_int\write(text (cast: (size_t) placed)) != 0
@@ -797,7 +727,7 @@ immutable:
             # the cell whose command was just written (state\at is the cell) takes the next number of the code, and, where its name is a
             # Structure, is bound to the copy of it
             numbered:
-                if: GraphTool\table_address\put(state\cells (cast: (@) state\at)) != 0
+                if: AddressTable\table_address\put(state\cells (cast: (@) state\at)) != 0
                     state\refused := GraphTool\refusal\memory
                     state\refused_at := (cast: (@KernelLmx) state\at)
                     return: 1
@@ -1200,7 +1130,7 @@ immutable:
                         return: 0
                     if: Records\value\type_of((cast: (@byte) one)) != Types\arena_to_ref_lmx\name(state\arena)
                         return: 0
-                    if: GraphTool\table_address\find(state\cells one) >= 0
+                    if: AddressTable\table_address\find(state\cells one) >= 0
                         return: 0
                     word :@KernelLmx Names\arena_address\lookup(state\arena one)
                     if: word = 0 || Printer\arena_name\composite(state\arena word) != 0
@@ -1248,12 +1178,12 @@ immutable:
                 if: GraphTool\text_end\end(state) != 0
                     return: -1
                 number :size_t state\cells\met_count
-                if: GraphTool\table_address\put(state\cells (cast: (@) object)) != 0
+                if: AddressTable\table_address\put(state\cells (cast: (@) object)) != 0
                     state\refused := GraphTool\refusal\memory
                     return: -1
                 i := 0U
                 while: i < length(object)
-                    if: GraphTool\table_address\put(state\cells (cast: (@) cells[i])) != 0
+                    if: AddressTable\table_address\put(state\cells (cast: (@) cells[i])) != 0
                         state\refused := GraphTool\refusal\memory
                         return: -1
                     i := i + 1U
@@ -1283,7 +1213,7 @@ immutable:
                     if: ((cast: (@char) name\storage) + i)@ = ' '
                         return: 0
                     i := i + 1U
-                if: GraphTool\table_address\find(state\cells one) >= 0
+                if: AddressTable\table_address\find(state\cells one) >= 0
                     return: 0
                 return: 1
             ---
@@ -1304,7 +1234,7 @@ immutable:
                         failed := GraphTool\text_bytes_count\shown(state\run (cast: (@char) name\storage) length(name))
                     # the word takes its number as the code numbers it
                     if: failed = 0
-                        if: GraphTool\table_address\put(state\cells one) != 0
+                        if: AddressTable\table_address\put(state\cells one) != 0
                             failed := 1
                             state\refused := GraphTool\refusal\memory
                     if: failed = 0
@@ -1495,7 +1425,7 @@ immutable:
                     return: 1
                 # the Array takes its number before the commands of its elements, which may make the objects they point at
                 number :size_t state\cells\met_count
-                if: GraphTool\table_address\put(state\cells (cast: (@) state\at)) != 0
+                if: AddressTable\table_address\put(state\cells (cast: (@) state\at)) != 0
                     state\refused := GraphTool\refusal\memory
                     state\refused_at := object
                     return: 1
@@ -1605,7 +1535,7 @@ immutable:
             # the object or the record at address, by its number: met before, the number it took; met the first time, it is made now, after
             # the ancestors it has that are not met yet; -1 where the tool refuses it or memory is short
             meet:
-                met :int GraphTool\table_address\find(state\cells address)
+                met :int AddressTable\table_address\find(state\cells address)
                 if: met >= 0
                     return: met
                 if: Arena\arena_address\owns_value(state\arena (cast: (@byte) address)) = 0
@@ -1632,7 +1562,7 @@ immutable:
             # an object that is a Structure: met before, it keeps the number it took; else the ancestors of it that are not met yet are made
             # first, the outermost first (the chain is walked, not recursed), then the object
             chain:
-                met :int GraphTool\table_address\find(state\cells (cast: (@) object))
+                met :int AddressTable\table_address\find(state\cells (cast: (@) object))
                 if: met >= 0
                     return: met
                 room :size_t 64U
@@ -1646,7 +1576,7 @@ immutable:
                 failed :int 0
                 arena :@KernelArena state\arena
                 while: over != 0 && failed = 0
-                    if: over = arena\root || GraphTool\table_address\find(state\cells (cast: (@) over)) >= 0
+                    if: over = arena\root || AddressTable\table_address\find(state\cells (cast: (@) over)) >= 0
                         over := 0
                     else:
                         if: count = room
@@ -1733,7 +1663,7 @@ immutable:
                     if: GraphTool\text_end\end(state) != 0
                         return: -1
                     number :size_t state\cells\met_count
-                    if: GraphTool\table_address\put(state\cells (cast: (@) object)) != 0
+                    if: AddressTable\table_address\put(state\cells (cast: (@) object)) != 0
                         state\refused := GraphTool\refusal\memory
                         return: -1
                     if: GraphTool\state_number\named(state number) != 0
@@ -1816,7 +1746,7 @@ immutable:
                             # cell is met before or now
                             state\at := (cast: (@byte) one)
                             state\named := Names\arena_address\lookup(state\arena one)
-                            met :int GraphTool\table_address\find(state\cells one)
+                            met :int AddressTable\table_address\find(state\cells one)
                             if: met >= 0
                                 if: GraphTool\state_int_size_t\met(state met) != 0 && state\refused = 0
                                     state\refused := GraphTool\refusal\memory
@@ -1864,7 +1794,7 @@ immutable:
                     return: 1
                 if: GraphTool\text_end\end(state) != 0
                     return: 1
-                if: GraphTool\table_address\put(state\cells (cast: (@) state\root)) != 0
+                if: AddressTable\table_address\put(state\cells (cast: (@) state\root)) != 0
                     state\refused := GraphTool\refusal\memory
                     return: 1
                 if: GraphTool\state_number\named(state 0U) != 0
@@ -1921,8 +1851,8 @@ immutable:
                     state\bound := 1000U
                 state\body_room := 64U
                 state\bodies := (cast: (@@) Memory\count_size\allocate(state\body_room sizeof(@)))
-                state\cells := (cast: (@GraphToolTable) Memory\count_size\allocate(1U sizeof(GraphToolTable)))
-                state\held := (cast: (@GraphToolTable) Memory\count_size\allocate(1U sizeof(GraphToolTable)))
+                state\cells := (cast: (@AddressTableFields) Memory\count_size\allocate(1U sizeof(AddressTableFields)))
+                state\held := (cast: (@AddressTableFields) Memory\count_size\allocate(1U sizeof(AddressTableFields)))
                 state\queue := (cast: (@size_t) Memory\count_size\allocate(1024U sizeof(size_t)))
                 state\queue_room := 1024U
                 state\run := LowerOut\to_ref_text\new()
@@ -1959,7 +1889,7 @@ immutable:
                                 # the registers of the cell: its address and its name, whether the cell is met before or now
                                 state\at := state\walk\value
                                 state\named := state\walk\name
-                                met :int GraphTool\table_address\find(state\cells (cast: (@) state\walk\place))
+                                met :int AddressTable\table_address\find(state\cells (cast: (@) state\walk\place))
                                 if: met >= 0
                                     # met before, by the walk or by another route: the copy of it goes into the slot; a Structure is not walked into again
                                     if: GraphTool\state_int_size_t\met(state met) != 0 && state\refused = 0
@@ -2266,14 +2196,14 @@ immutable:
                     if: left != right
                         return: 0
                     return: 1
-                met :int GraphTool\table_address\find(pairs\left (cast: (@) left))
+                met :int AddressTable\table_address\find(pairs\left (cast: (@) left))
                 if: met >= 0
-                    if: GraphTool\table_address\find(pairs\right (cast: (@) right)) != met
+                    if: AddressTable\table_address\find(pairs\right (cast: (@) right)) != met
                         return: 0
                     return: 1
-                if: GraphTool\table_address\find(pairs\right (cast: (@) right)) >= 0
+                if: AddressTable\table_address\find(pairs\right (cast: (@) right)) >= 0
                     return: 0
-                if: GraphTool\table_address\put(pairs\left (cast: (@) left)) != 0 || GraphTool\table_address\put(pairs\right (cast: (@) right)) != 0
+                if: AddressTable\table_address\put(pairs\left (cast: (@) left)) != 0 || AddressTable\table_address\put(pairs\right (cast: (@) right)) != 0
                     return: -1
                 pairs\count := pairs\count + 1U
                 return: 1
@@ -2506,8 +2436,8 @@ immutable:
                 pairs\other := other
                 pairs\held_one := 0
                 pairs\held_two := 0
-                pairs\left := (cast: (@GraphToolTable) Memory\count_size\allocate(1U sizeof(GraphToolTable)))
-                pairs\right := (cast: (@GraphToolTable) Memory\count_size\allocate(1U sizeof(GraphToolTable)))
+                pairs\left := (cast: (@AddressTableFields) Memory\count_size\allocate(1U sizeof(AddressTableFields)))
+                pairs\right := (cast: (@AddressTableFields) Memory\count_size\allocate(1U sizeof(AddressTableFields)))
                 answer :int -1
                 if: pairs\left != 0 && pairs\right != 0
                     answer := GraphTool\arena_pairs_left_right\pair(pairs left right)

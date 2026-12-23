@@ -22,7 +22,7 @@ printf '%s\n' 'AcceptanceRun\launched\run(Thread\item_to_ref_lmx\launch(Thread\r
 ( cd "$OUT/product" && "$GEN/3/lmx" "$OUT/sources/recipe.lm2" "$OUT/sources" "$OUT/sources/program.lm2" "$OUT/product" > run.out 2> run.err )
 code=$?
 echo "--- wrapper, translated by generation 3: exit $code"
-[ "$code" = 0 ] && [ -f "$OUT/product/lmx.c" ] || { grep -v '^every method\|^the program\|^for:' "$OUT/product/run.out" | tail -12 | cut -c1-300; head -10 "$OUT/product/run.err" | cut -c1-300; echo "wrapper: no C"; exit 2; }
+[ "$code" = 0 ] && [ -f "$OUT/product/lmx.c" ] || { grep -v '^every method\|^the program\|^for:' "$OUT/product/run.out" | head -n 40 | cut -c1-300; head -10 "$OUT/product/run.err" | cut -c1-300; echo "wrapper: no C"; exit 2; }
 if grep -q -E '^#(el)?if defined\(__APPLE__\)' "$OUT/product/lmx.c"; then
     "$TCC" -pthread -D_GNU_SOURCE -o "$OUT/product/acceptance-run" "$OUT/product/lmx.c" || { echo "wrapper: not built"; exit 2; }
 else

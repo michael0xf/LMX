@@ -216,6 +216,6 @@ class Runner:
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 4 or sys.argv[1] not in ("n539", "walk"):
-        raise SystemExit("usage: run_routes.py <n539|walk> <batches folder, absolute> <results folder, absolute>")
+    if len(sys.argv) != 4 or sys.argv[1] not in ("n539", "walk", "genG"):
+        raise SystemExit("usage: run_routes.py <n539|walk|genG> <batches folder, absolute> <results folder, absolute>")
     Runner(sys.argv[1], pathlib.Path(sys.argv[2]), pathlib.Path(sys.argv[3])).run()

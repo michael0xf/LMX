@@ -96,7 +96,9 @@ AcceptanceRun:
                 c.printf("NOT-RUN %s the recipe names no components\n" case_name)
                 return: 0
             root_read :@ 0
-            read_code :int Tool\arena_components_folder_path_whole_index_root\read(arena arena components sources_folder program_path whole index 0 @root_read)
+            settled :size_t 0U
+            before :size_t 0U
+            read_code :int Tool\arena_components_folder_path_whole_index_root\read(arena arena components 0 sources_folder program_path whole index 0 @settled @before @root_read)
             if: read_code != 0
                 c.printf("NOT-RUN %s the tool's read refuses the sources: code %d\n" case_name read_code)
                 return: 0

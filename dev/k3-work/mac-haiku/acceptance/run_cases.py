@@ -55,21 +55,20 @@ def rows_with_exit_zero(tsv):
     return rows
 
 
-def prepare_case(root, gen_kernel, cases, row):
-    """The folder of one case: the recipe (components kernel and test), the program file (the entry as its one root line), and the sources: the kernel
-    of generation 3, linked rather than copied, and the case's file as the component test. Sets the paths in the row."""
+def prepare_case(root, gen_sources, preparer, cases, row):
+    """The folder of one case, prepared the way the acceptance prepares a case: the preparer of the commit (tools/lmx_dev/prepare_case.sh) writes the
+    recipe (components kernel with program test, or kernel and test), the program file (the entry as one root line), and the sources: the kernel of
+    generation 3 and the case's file with the files of its folder that it names. Sets the paths in the row; a refused preparation is kept there."""
     folder = cases / row["case"]
     if folder.exists():
         shutil.rmtree(folder)
-    test = folder / "sources" / "test"
-    test.mkdir(parents=True)
-    shutil.copytree(gen_kernel, folder / "sources" / "kernel", copy_function=os.link)
-    source = root / TESTS / row["file"]
-    if source.exists():
-        shutil.copyfile(source, test / Path(row["file"]).name)
-    (folder / "recipe.lm2").write_text('recipe:\n    components: kernel test\n    product: "lmx.c"\n    checks:\n', encoding="utf-8")
-    (folder / "program.lm2").write_text(row["entry"] + "()\n", encoding="utf-8")
-    row.update(recipe=folder / "recipe.lm2", sources=folder / "sources", program=folder / "program.lm2")
+    folder.mkdir(parents=True)
+    sources = folder / "sources"
+    done = subprocess.run(["sh", str(preparer), str(gen_sources), str(sources), str(root / TESTS / row["file"]), row["entry"]],
+                          cwd=str(root), stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+    (folder / "prepare.out").write_text(done.stdout, encoding="utf-8")
+    first = (done.stdout.strip().splitlines() or ["(no words)"])[0][:200]
+    row.update(recipe=sources / "recipe.lm2", sources=sources, program=sources / "program.lm2", prepared=done.returncode, refused=first)
 
 
 def limit_memory():
@@ -264,6 +263,8 @@ def main():
                         help="the sources of generation 3; its kernel is the kernel of every case")
     parser.add_argument("--cases", type=Path, default=Path("build/mac-haiku/acceptance/cases"), help="where the folder of each case is made")
     parser.add_argument("--kernel", default="", help="the commit of the kernel the generations were built from; it goes to the header")
+    parser.add_argument("--preparer", type=Path, default=Path("tools/lmx_dev/prepare_case.sh"),
+                        help="the preparer of the commit (prepare_case.sh; case_closure.py must be beside it)")
     args = parser.parse_args()
     root = Path.cwd()
     source = args.tsv.resolve() if args.tsv else root / TSV
@@ -287,18 +288,26 @@ def main():
         args.runs.mkdir(parents=True, exist_ok=True)
         cases = args.cases.resolve()
         cases.mkdir(parents=True, exist_ok=True)
+        preparer = args.preparer.resolve()
+        if not preparer.is_file():
+            sys.exit(f"no preparer: {preparer}")
         for row in rows:
-            prepare_case(root, args.gen_sources.resolve() / "kernel", cases, row)
-        results, anomalies, ended = run_list(wrapper, rows, args.runs.resolve(), args.timeout, base)
+            prepare_case(root, args.gen_sources.resolve(), preparer, cases, row)
+        ready = [row for row in rows if row["prepared"] == 0]
+        results, anomalies, ended = run_list(wrapper, ready, args.runs.resolve(), args.timeout, base)
+        for row in rows:
+            if row["prepared"] != 0:
+                results[row["case"]] = ("not-run", "the preparer refused: " + row["refused"])
         basis = (f"Each process gets quintuples: case, recipe, sources, program, entry; each case in its own arena. A case open when its process ends is a "
                  f"crash; one that passes {args.timeout:g} s is a hang, the process is killed, and the next process starts from the next case.")
         timing = f" Run time: {time.monotonic() - started:.0f} s."
     meta = [
         f"The cases: the {len(rows)} rows of `{source}` whose expected exit is 0"
         + (f" (rows {args.part[0]} to {args.part[1] - 1})." if args.part else ".")
-        + " The table on main has 256 such rows since commit 21a8b40f2 (15:52); the 42 rows added there are not in this table.",
-        (f"The kernel: main at `{args.kernel}`, lmx-dev/kernel-3 as it is in that commit with no layer; generation 3 is built by "
-         "`dev/k3-work/mac-sonnet/interpreter_generations.sh`, and the wrapper `acceptance_run.lm2` by `build_wrapper.sh` with that generation."
+        + f" The rows are those of the acceptance table at main {args.kernel or '(the working tree)'}.",
+        (f"The kernel: main at `{args.kernel}`; generation 3 is built by `dev/k3-work/mac-sonnet/interpreter_generations.sh` from that commit's "
+         "lmx-dev/kernel-3 with the files of mac-sonnet's folder laid over it, and the wrapper `acceptance_run.lm2` by `build_wrapper.sh` with that "
+         "generation. Each case is prepared by that commit's `tools/lmx_dev/prepare_case.sh`."
          if args.kernel else
          "The wrapper: `dev/k3-work/mac-haiku/acceptance/acceptance_run.lm2`, built by `build_wrapper.sh` with generation 3 of "
          "`dev/k3-work/mac-sonnet/interpreter_generations.sh` (texts `f1d382f05` and mac-sonnet's files)."),
@@ -306,7 +315,8 @@ def main():
         "A value is known where the state of the returned StaticValue is `Static\\states\\known` (1; none is 0, undefined is 2). The number is the value "
         "the method returns; the acceptance compares the native's exit status, so a value that is a multiple of 256 would be the same there and "
         "`different` here.",
-        "The graph of a case is the kernel of generation 3 and the case's file as ONE graph (components kernel and test, read the way the tool reads them); "
+        "The graph of a case is the kernel of generation 3 and the case's sources as ONE graph (the recipe the preparer writes: components kernel with "
+        "program test, or kernel and test); "
         "the entry is found in it by its names.",
         "A refusal of a call names the call that the case shows (call_names.py): the first call of the entry's text that names nothing in the program, "
         "then the other such calls in brackets; a C function (c.name) names nothing. The text is read, not the run's trace.",

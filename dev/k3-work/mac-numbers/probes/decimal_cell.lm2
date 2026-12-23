@@ -1,0 +1,25 @@
+include: "<stddef.h>"
+include: "<string.h>"
+include: "<decContext.h>"
+include: "<decQuad.h>"
+
+# numbers, for the slice «decimal is a system TYPE» (fable_pc, 23 December): can a cell of 16 bytes, aligned at 8, be
+# handed to decNumber's functions as its 128-bit TYPE? The exit is the alignment that decQuad asks on this host (4 or 8)
+# where all holds; 101, its size is not 16; 102, the functions did not give the number back from a cell of two ulonglong.
+NumbersDecimalCell:
+    import: @layout
+    return: int
+    run:
+        if: sizeof(c.decQuad) != 16U
+            return: 101
+        cells :[2]ulonglong
+        cell :@c.decQuad (cast: (@c.decQuad) @cells[0])
+        set :c.decContext sys.c\zero(c.decContext)
+        c.decContextDefault(@set c.DEC_INIT_DECQUAD)
+        c.decQuadFromString(cell "0.10" @set)
+        c.decQuadAdd(cell cell cell @set)
+        text :[64]char
+        c.decQuadToString(cell @text[0])
+        if: c.strcmp(@text[0] "0.20") != 0
+            return: 102
+        return: (cast: (int) sys.alignof(c.decQuad))

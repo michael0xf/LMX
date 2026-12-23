@@ -1,15 +1,15 @@
 # dev/k3-work/haiku/family/gen_forms_arrays.py (haiku, 23 Dec 2026): the acceptance family of the forms of Arrays and Structures,
 # from ARRAYS-STRUCTURES-FORMS-20261223.md and the answers of opus of 23 December.
-# ONE program holds the int and pointer forms (m01..m14): one method per form and element kind, each returning the value that
-# the sentence of the semantics gives. The run compares each value with its expected value, prints the name of each cell that
-# differs and returns 1 when one differs. The control is the same program with the expected value of the first cell (CONTROL)
-# changed by +1: its run must print one difference and return 1.
-# The translator refuses the whole-Structure forms (a Structure type named as a declaration, a whole Structure read), so every
-# Structure form stands as a single row of its own, refused:15 (single/arrays_struct_mNN.lm2), as opus's rule asks; the copy into
-# an element and the written list of Structures are single rows too (single/arrays_copy_into_element.lm2, arrays_list_structs.lm2).
+# ONE program holds the forms m01..m20: one method per form and element kind, each returning the value the sentence of the
+# semantics gives. The Structure Model is declared as the green case array_of_structures.lm2 declares it: a named group with
+# its fields (with their initial values) and the fence ---, before the methods. The run compares each value with its expected
+# value, prints the name of each cell that differs and returns 1 when one differs. The control is the same program with the
+# expected value of the first cell (CONTROL) changed by +1: its run must print one difference and return 1.
+# A written list of Structures stands as a single row refused:15 (single/arrays_list_structs.lm2). The Structure cells also
+# stand one per file in iso/arrays_iso_mNN.lm2, so that a refusal can be read to its own form.
 #   python -I -B gen_forms_arrays.py <tests folder>
-#   writes <tests>/family/arrays_family.lm2, <tests>/control/arrays_control.lm2 and the single rows in <tests>/single/
-#   and prints: cells: N, excluded: M, then one line per single row.
+#   writes <tests>/family/arrays_family.lm2, <tests>/control/arrays_control.lm2, <tests>/single/arrays_list_structs.lm2
+#   and <tests>/iso/arrays_iso_mNN.lm2 for the six Structure cells; prints: cells: N, excluded: M, then one line per single row.
 import io
 import os
 import sys
@@ -17,6 +17,8 @@ import sys
 KEY = 'arrays'
 ROOT = 'ArrayFamily'
 CONTROL = 'm01'
+
+MODEL = ['    Model:', '        n :int 7', '        m :int 1', '    ---']
 
 # (method, form, element kind, statements of the method, expected value)
 CELLS = [
@@ -34,34 +36,27 @@ CELLS = [
     ('m12', 'copy', 'pointer', ['arr :[]int [6 4 3]', 'p :@int @arr[0]', 'q :@int', 'q := p', 'q@ := 7', 'return: p@'], 7),
     ('m13', 'list', 'pointer', ['a :int 6', 'b :int 4', 'arr :[]@int [@a @b]', 'return: arr[1]@'], 4),
     ('m14', 'growth', 'pointer', ['arr :[]int [6 4 3]', 'p :@int @arr[1]', 'sys.resize(arr,5)', 'return: p@'], 4),
+    ('m15', 'declaration', 'Structure', ['xs :[2]Model', 'xs[1]\\n := 5', 'return: xs[1]\\n'], 5),
+    ('m16', 'read', 'Structure', ['xs :[2]Model', 'xs[1]\\m := 4', 'return: xs[1]\\m'], 4),
+    ('m17', 'write', 'Structure', ['xs :[2]Model', 'xs[0]\\n := 6', 'xs[1]\\n := 9', 'return: xs[1]\\n + xs[0]\\n - 6'], 9),
+    ('m18', 'address', 'Structure', ['xs :[2]Model', 'xs[1]\\n := 3', 'p :@Model @xs[1]', 'return: p\\n'], 3),
+    ('m19', 'copy', 'Structure', ['xs :[2]Model', 'xs[1]\\n := 9', 'xs[0] := xs[1]', 'return: xs[0]\\n'], 9),
+    ('m20', 'growth', 'Structure', ['xs :[]Model', 'sys.resize(xs,2)', 'xs[0]\\n := 6', 'sys.resize(xs,3)', 'return: xs[0]\\n'], 6),
 ]
 
-# the Structure forms: each one a single row of its own, refused by the translator (refused:15) until sonnet's share
-STRUCT_CELLS = [
-    ('m15', 'declaration', 'Structure', ['arr :[2]Point', 'arr[1]\\x := 5', 'return: arr[1]\\x'], 5),
-    ('m16', 'read', 'Structure', ['arr :[2]Point', 'arr[0]\\x := 6', 'arr[1]\\y := 4', 'return: arr[1]\\y'], 4),
-    ('m17', 'write', 'Structure', ['arr :[2]Point', 'arr[0]\\x := 0', 'arr[1]\\x := 9', 'return: arr[1]\\x + arr[0]\\x'], 9),
-    ('m18', 'address', 'Structure', ['arr :[2]Point', 'arr[1]\\x := 3', 'p :@Point @arr[1]', 'return: p@\\x'], 3),
-    ('m19', 'copy', 'Structure', ['s :Point', 't :Point', 't\\x := 8', 's := t', 't\\x := 2', 'return: s\\x'], 8),
-    ('m20', 'growth', 'Structure', ['arr :[]Point', 'sys.resize(arr,2)', 'arr[0]\\x := 6', 'sys.resize(arr,3)', 'return: arr[0]\\x'], 6),
-]
-
-# the two further Structure forms named by opus: a copy into an element and a written list of Structures
-SINGLE = [
-    ('arrays_copy_into_element', ['arr :[2]Point', 't :Point', 't\\x := 8', 'arr[1] := t', 'return: arr[1]\\x']),
-    ('arrays_list_structs', ['t :Point', 's :Point', 't\\x := 6', 's\\x := 4', 'arr :[]Point [t s]', 'return: arr[1]\\x']),
-]
+# a written list of Structures: a single row that must be refused (refused:15)
+LIST_SINGLE = ('arrays_list_structs', ['arr :[]Model [Model Model]', 'return: arr[1]\\n'])
 
 
-def family_program(control):
-    lines = ['# acceptance program %s of the int and pointer forms of Arrays: one method per form and element kind; '
+def program(cells, control):
+    lines = ['# acceptance program %s of the forms of Arrays and Structures: one method per form and element kind; '
              'generated by gen_forms_arrays.py (haiku, 23 Dec 2026)' % ROOT]
-    lines += [ROOT + ':', '    import: @layout', '    return: int']
-    for name, _form, _kind, body, _exp in CELLS:
+    lines += [ROOT + ':', '    import: @layout'] + MODEL + ['    return: int']
+    for name, _form, _kind, body, _exp in cells:
         lines.append('    %s:' % name)
         lines += ['        ' + b for b in body]
     lines += ['    run:', '        value :int 0', '        failed :int 0']
-    for name, form, kind, _body, exp in CELLS:
+    for name, form, kind, _body, exp in cells:
         e = exp + (1 if control and name == CONTROL else 0)
         key = '%s_%s_%s' % (KEY, form, kind)
         lines += ['        value := %s\\%s()' % (ROOT, name),
@@ -75,8 +70,7 @@ def family_program(control):
 def single_program(calc, what):
     lines = ['# single row of the forms of Arrays and Structures: %s; the translator must refuse it (refused:15); '
              'generated by gen_forms_arrays.py (haiku, 23 Dec 2026)' % what,
-             'Cell:', '    import: @layout', '    return: int']
-    lines += ['    Point:', '        x :int 0', '        y :int 0']
+             'Cell:', '    import: @layout'] + MODEL + ['    return: int']
     lines += ['    calc:'] + ['        ' + b for b in calc]
     lines += ['    run:', '        value :int Cell\\calc()', '        Platform\\text_code\\line("matrix value" value)', '        return: 0', '']
     return '\n'.join(lines)
@@ -92,21 +86,19 @@ def main():
     if len(sys.argv) != 2:
         sys.exit('usage: python -I -B gen_forms_arrays.py <tests folder>')
     tests = sys.argv[1]
-    names = [c[0] for c in CELLS + STRUCT_CELLS]
+    names = [c[0] for c in CELLS]
     assert len(names) == len(set(names)), 'the method names must be unique'
-    assert CONTROL in [c[0] for c in CELLS]
-    write(os.path.join(tests, 'family', KEY + '_family.lm2'), family_program(control=False))
-    write(os.path.join(tests, 'control', KEY + '_control.lm2'), family_program(control=True))
-    singles = []
-    for name, _form, _kind, body, _exp in STRUCT_CELLS:
-        singles.append(('arrays_struct_' + name, body, 'the Structure form %s (%s)' % (_form, name)))
-    for name, calc in SINGLE:
-        singles.append((name, calc, 'the form named by opus'))
-    for name, calc, what in singles:
-        write(os.path.join(tests, 'single', name + '.lm2'), single_program(calc, what))
-    print('cells: %d, excluded: %d' % (len(CELLS), len(singles)))
-    for name, _calc, _what in singles:
-        print('single row: single/%s.lm2 (refused:15 expected)' % name)
+    assert CONTROL in names
+    write(os.path.join(tests, 'family', KEY + '_family.lm2'), program(CELLS, control=False))
+    write(os.path.join(tests, 'control', KEY + '_control.lm2'), program(CELLS, control=True))
+    name, calc = LIST_SINGLE
+    write(os.path.join(tests, 'single', name + '.lm2'), single_program(calc, 'a written list of Structures'))
+    structs = [c for c in CELLS if c[2] == 'Structure']
+    for cell in structs:
+        write(os.path.join(tests, 'iso', '%s_iso_%s.lm2' % (KEY, cell[0])), program([cell], control=False))
+    print('cells: %d, excluded: %d' % (len(CELLS), 1))
+    print('single row: single/%s.lm2 (refused:15 expected)' % name)
+    print('isolation files: iso/%s_iso_mNN.lm2 for %d Structure cells' % (KEY, len(structs)))
 
 
 if __name__ == '__main__':

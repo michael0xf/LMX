@@ -23,10 +23,11 @@ int    l_Identity_identity__int_<hash>(int arg);        /* got :int Identity\ide
 double l_Identity_identity__double_<hash>(double arg);  /* x :double 2.5, then Identity\identity(x) */
 ```
 
-This does not break his word of 16 December (one C function for a method; the graph is data and no code): what grows is the number of signatures the calls ask for, not the graph.
+What grows is the number of signatures the calls ask for, not the graph. No rule of his is against it: «Я не вводил ограничение на число генерируемых Си функций из метода LMX»
+(`LMX_blog/2026-12-20-kernel-graph-built-by-commands.md:34`).
 
 The name, by `kernel/l1_cname.lm2` (`l_`, the readable part of the path, `_`, the hash of the whole path): the path given to `L1CName\name` is the path of the method, and after it, only where the method
-has an automatic T, a space and the TYPE as written, `Identity\identity :int`. The hash is of the whole, so two T give two names, and one pair has one name wherever it is written. Every other method keeps the
+has an automatic T, a space and the canonical spelling of the description T, `Identity\identity :int`: of the description, not of the word in the source, so that two spellings of one description give one function. The hash is of the whole, so two T give two names, and one pair has one name wherever it is written. Every other method keeps the
 name it has, so what is taken from the kernel by name (`splice.lm2`) does not change.
 
 ## What is known at translation
@@ -45,7 +46,10 @@ This is step 1 of fable_pc's OPERATOR-BY-TYPE-20261223.md («the TYPE of the exp
   TYPEs, so the refusal moves behind them.
 - `state_slot_origin_to_ref_lmx\head` is where a TYPE word is resolved: there the name of the automatic input gives the T of the function being written, and `type(name)` the declared TYPE.
 - The table of reached methods has a row for a method; it needs a row for (method, T), and the body is walked once for each.
-- `left = nil` (74): the kernel knows no `nil` yet. In a direct call it is a bit of `lm_absent` (D), so the mask is needed also where a body compares an input with `nil`.
+- `left = nil` (74): the kernel knows no `nil` yet. It is NOT the bit of `lm_absent`: «omission and an explicit `nil` are different» (S:3522), an omitted side of a registered form «receives `nil` and
+  remains unsupplied for `required`» (S:609). So an input has two facts, supplied or not (`lm_absent`, for `required` and the sources of S:3514) and `nil` or not (for `= nil`). An explicit `nil` is supplied
+  and `nil`; an input left out that took its declared value is unsupplied and not `nil`; the omitted side of an operator form is unsupplied and `nil`. An input by value that the body compares with `nil`
+  needs the second fact beside it. How it is passed is for slice 3 and is not designed here.
 
 ## Refused by name
 
@@ -59,7 +63,7 @@ through a pointer; `call_result run`, T from an `lmx` whose value only the run k
 | --- | --- | --- |
 | 69 | `got :int Identity\identity(5)` | 5 |
 | 69 | `x :double 2.5`; `Identity\identity(x)`, in one program with the row above | 2.5; two C functions |
-| 69 | `got :int Identity\identity(x)` | 2: the result is converted separately |
+| 69 | `got :int Identity\identity(x)` | 2: the result is converted separately, by the row `double` → `int` of the conversion table (`conversion_table.lm2:200`, «trunc»); without the row a refusal (S:209) |
 | 69 | `Identity\identity()` | refused, `errors` |
 | 70 | `Arithmetic\calculate(2, 3, 4)` | 10 |
 | 70 | `h :double 0.5`; `Arithmetic\calculate(h, 3, 4)` | 5.5: the bare 3 and 4 become `double` |

@@ -2,6 +2,33 @@
 
 Blocks 23, 67; 112 and 114 are another case, at the end. `S` is `html/LMX_semantics.en.md`, `G` the grammar. **D** is mine, not his. The kernel was read, not run.
 
+**Two slices, by the ruling of `opus`.** A, for `examples`, behind `call_result`: the path over the group as the graph holds it today, the written tree. B, later and alone: the dense `[2]int`.
+**What he did not name.** A: the value is taken at translation, and a write by such a path is refused until B. B: nothing; that a group is a tree until its values are there is his own S:436.
+
+## Slice A: `S\int\x` and `S\(1)int\x` over the written tree
+
+Today S holds a Structure named `int` with the cells `:=`(`count`, `1`), `:=`(`limit`, `12`). The builder, the reader and the printer do not change.
+
+**The walk** (`walk.lm2`):
+- the step `int`, in `state_step_to_int\advance`: `state_holder_name_to_ref_lmx\level` finds no Structure of that name, because a block that only declares is none for it. There the step asks for a Frame of
+  the name that `state_frame_to_int\declaring` says only declares, and makes it the container. More than one: the refusal that stands there, «the name is declared more than once at this level; write (i)name»;
+- `S\(1)int`: `counted` already makes such a Frame the container; nothing to do;
+- the step `x` in such a container: the names are the ones `state_slot_limit_to_int\headed` tells, with the TYPE of the head. `state_container_limit_to_int\scan` does not see them, because it looks for a block
+  INSIDE the container and here the container is the block;
+- the text: the literal at the right of `:=`, converted to the TYPE of the head. Not `graph_place`: the record of `1` says how the number is written and has the width of the first TYPE that holds it, so a read of
+  it as `@long` or `@char` is wrong.
+
+**The interpreter** (`interpreter.lm2`): `structure_name_to_ref_lmx\field` finds the block, but `state_holder_to_int\reached` looks for a record of the name x. In a block that only declares it takes the right operand
+of `x := v` and makes a value of the head's TYPE, as `blocked` does.
+
+**Refused in A.** By name, `errors`: the group declares no such name; two groups `int` without `(i)`. `unwritten`: `path_level write` and `path_level address` (there is no record of the TYPE to write or to point
+to), `path_level computed` (the value is no finished number), `path_level value` (`int: a b := 1`, the path to `a`).
+
+**Cases of A.** 67: `Object\int\count` 1, `Object\int\limit` 12, `Object\remaining()` 11. 23: `Point\int\x` 4, `Point\int\y` 5. `long: big := 1`: `S\long\big` 1. Two groups in S: `S\(1)int\x` the second; `S\int\x`
+refused. A write: refused by name. All native and interpreted alike. The kernel's C stays byte for byte: no source of it has such a path today, else it would be refused.
+
+# Slice B: the dense `[2]int`
+
 ## His sentences
 
 - S:274 «The group `S: int: x := 10, y := 20` remains a named `int` field containing a dense `[2]int`. Its values are contiguous, and element names come from the same common table. The paths
@@ -27,7 +54,11 @@ The Structures `x := 10`, `y := 20` are no longer in the graph. The values are c
 - a name without a value or with a computed one (`int: a b c := 1`, `int: a := f(), b := 2`): by S:436, and because an element has no TypeRef, so a dense Array cannot say «absent»;
 - a block that holds `return:`, a method, a comment or a Mix mark: the Array has no place for them (a group may be named by a TYPE word and hold methods, `tests/losses_type_groups.lm2`).
 
-So every reader below meets BOTH forms, and a path `S\int\x` over the tree stays a refusal by name.
+So every reader below meets BOTH forms; over the tree the path stays as slice A made it.
+
+**The question of `opus` to fable_pc:** could the description of the group say that an element is absent, so that one form lives in the graph? Mine (D): no. «Absent» could be said so, but `a := f()` has to
+keep its computation (S:276 «The complete computation in `x :int f()` is retained»), and an `int` element has no room for it: the description would become a second store of the values. fable_pc has read the
+page and finds the two forms in S:436 itself.
 
 ## What each reader then sees
 
@@ -55,7 +86,7 @@ A write `S\int\x := 7` changes the element. A constant group is replaced by its 
 
 ## Refused by name
 
-By his sentence, into `errors`: the Array has no element of that name; two elements of one name without `(i)`. Not written yet, into `unwritten`: `path_level tree`, a path into a group that stayed the tree;
+By his sentence, into `errors`: the Array has no element of that name; two elements of one name without `(i)`. Not written yet, into `unwritten`: 
 `path_level element`, a group of Arrays or Structures (`[]int: short := [1 2], longer := [1 2 3]`, S:2064).
 
 ## Cases
@@ -74,14 +105,15 @@ Only the paths and 1, 12, 4, 5 are the book's; the rest is mine from his rules.
 
 ## Slices
 
-1. The one question «a dense group» and all the readers, over a graph made by a test; no source changes its graph. 2. The builder, for DATA. 3. The path and `(i)`. 4. The builder, for CODE.
-**The gate.** The kernel's own sources hold 567 blocks under a TYPE head (counted by a text search, with and without values), most of them locals in CODE. A literal `0U` becomes the value 0 of `size_t`, so the C text may change where the meaning does not: slices 2 and 4
-are proved by the acceptance and a new fixed point, not by equal bytes with the old C.
+1. The one question «a dense group» and all the readers, over a graph made by a test; no source changes its graph. 2. The builder, for DATA, with the path to an element, its write and its address. 3. The builder, for CODE: a commit of its own, never with 2, with a measure of what it does to the walk's list of places and to the kernel's C.
+**The gate.** The kernel's own sources hold 567 blocks under a TYPE head (counted by a text search, with and without values), most of them locals in CODE. A literal `0U` becomes the value 0 of `size_t`, so the C text may change where the meaning does not: slices 2 and 3 are proved by the acceptance and a new fixed point, not by equal bytes with the old C.
 
 ## 112 and 114 are no TYPE group
 
 `Copied: copy(@Original)`, then `Copied\x`. The builder makes no cell: «The `copy` syntax stays in the source graph; the surrounding namespace consumes the operation's result when its role requires it» (S:2374).
 - **`copy` (112), D:** «new slots that initially hold Original's addresses», so `Copied\x` is the record of `Original\x`, known at translation: 5 and 8, and a write through one is seen through the other (S:2399). A
   view of the slots of `Copied` needs real slots: refused, `path_level copy_slots`.
-- **`merge` (114):** the result has records of its own (S:2428), 5 and 9. No sentence I found says when they are made for a DATA that no call enters. Refused, `path_level merge`, until `opus` or the author says.
+- **`merge` (114):** the result has records of its own (S:2428), 5 and 9. Refused, `path_level merge` (ruled by `opus`).
+  **The gap, for the author:** 1. `Combined: merge(@Original @Replacement)` makes new records. 2. No call enters `Combined`; the book says only that «the surrounding namespace consumes the operation's
+  result when its role requires it» (S:2374). 3. When are the records made: once, at the start of the program, or at the first read of `Combined`?
 - **106** (`math\double\sqrt`) is a branch under `case:`: page 3.

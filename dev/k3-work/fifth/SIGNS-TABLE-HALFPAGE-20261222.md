@@ -126,3 +126,11 @@ ORIGINAL graph. Made first, that Structure pulled every Structure above it in th
 The writer now takes only targets that stand under its root, so these cases are refused again, by name. **What mends them is in `GraphPart`:** a copied record whose TYPE
 targets a graph Structure needs that Structure in the part (whole, by the closure rule) and the TYPE interned again with the copy as its target. So the three are the first
 case of the closure rule, not the writer's alone.
+
+## The closure of the part, as written (graph_part.lm2; fable_pc's rule)
+
+Three passes over the same set: **mark** (repeated until a pass brings nothing; each Structure once a pass) takes whole every Structure that a read ends at, that a TYPE of the
+part names, that a pointer of it holds, that a cell refers to from elsewhere, or that is a name; the Structures above it hold it. **make** creates the Structures, one map
+original → copy. **fill** writes their cells, each reference to the copy, a TYPE that names a Structure interned again on the copy. A cell that refers to the root makes the
+part the whole graph. A Structure no parent holds is taken whole (two paths may meet it). A pointer to what is no Structure stays refused. The tool prints how many
+Structures each kind brought whole. Tests: `graph_part_cases` (one reference of each kind, a skipped cell, a cycle through the root). Not yet: the real cases, the costs.

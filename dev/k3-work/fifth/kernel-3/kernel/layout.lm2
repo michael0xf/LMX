@@ -424,6 +424,28 @@ immutable:
             met_count :size_t, met_room :size_t
             table :@size_t
             table_room :size_t
+        # the state of the part of a graph in the making (kernel/graph_part.lm2): the graph and the places asked, the Structures held whole and those that hold one of
+        # them, the copy of every Structure made (at its number in made), and how many Structures each kind of reference brought in
+        GraphPartState:
+            arena :@KernelArena
+            root :@KernelLmx
+            numbers :@size_t
+            starts :@size_t
+            lengths :@size_t
+            count :size_t
+            way :@size_t
+            deepest :size_t
+            whole :@GraphToolTable
+            needed :@GraphToolTable
+            made :@GraphToolTable
+            filled :@GraphToolTable
+            # the Structures a pass of marking has walked: each once, whatever refers to it
+            seen :@GraphToolTable
+            copies :@@
+            copies_room :size_t
+            changed :int
+            why :int
+            by :@size_t
         # the state of the code that builds a copy of a graph (kernel/graph_put.lm2): the arena, the table of the TYPE descriptions the code
         # holds, the objects the code numbered (the copy of the object of a number stands at that number; room one more than the greatest
         # number), the Structures open (a Structure and the number of the slot its next cell takes, the deepest first) and room for them, the

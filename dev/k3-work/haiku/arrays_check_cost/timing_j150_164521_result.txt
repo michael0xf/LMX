@@ -1,0 +1,6 @@
+size  nocheck_user_median_s  check_user_median_s  diff_s  check_share_percent  nocheck_ns_per_iteration  check_ns_per_iteration  min_user_s  rounds_nocheck_check  all_rc_zero
+1  1.29  1.29  0.00  0.0  1290  1290  1.18  5/5  True
+2  1.26  1.22  -0.04  -3.2  1260  1220  1.11  5/5  True
+4  1.43  1.43  0.00  0.0  1430  1430  1.13  5/5  True
+16  1.48  1.69  0.21  14.2  1480  1690  1.25  5/5  True
+256  1.30  1.32  0.02  1.5  1300  1320  1.24  5/5  True

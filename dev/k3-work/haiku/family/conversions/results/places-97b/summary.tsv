@@ -1,0 +1,51 @@
+program	status	translation	detail	cells	differs
+PArrElem	refused	15	a form is not written yet: square 1 in PArrElem\run 	0	
+PArrField	refused	15	a form is not written yet: a place of the TYPE of a Structure h in PArrField\run 	0	
+PArrGroup	ran	0	run exit 0	1	
+PArrInFrame	refused	15	a form is not written yet: an Array declared from a value that is no written list and no Array name x in PArrInFrame\run 	0	
+PArrInName	refused	15	a form is not written yet: an Array declared from a value that is no written list and no Array name 34 in PArrInName\run 	0	
+PArrInPos	refused	15	a form is not written yet: an Array declared from a value that is no written list and no Array name 33 in PArrInPos\run 	0	
+PArrLocal	ran	0	run exit 0	1	
+PArrPath	refused	15	a form is not written yet: a place of the TYPE of a Structure s in PArrPath\run 	0	
+PArrPtr	refused	15	a form is not written yet: a place of the TYPE of a Structure s in PArrPtr\run 	0	
+PArrResult	refused	15	a form is not written yet: an Array declared from a value that is no written list and no Array name 36 in PArrResult\run 	0	
+PDblElem	ran	0	run exit 0	1	
+PDblField	refused	15	a form is not written yet: a place of the TYPE of a Structure h in PDblField\run 	0	
+PDblGroup	refused	11	the local is read before anything gives it a value gb in PDblGroup\run 	0	
+PDblInFrame	refused	11	the call leaves out an input that the method reads and that has no value a in PDblInFrame\run 	0	
+PDblInName	ran	0	run exit 0	1	
+PDblInPos	ran	0	run exit 0	1	
+PDblLocal	ran	0	run exit 0	1	
+PDblPath	refused	15	a form is not written yet: a place of the TYPE of a Structure s in PDblPath\run 	0	
+PDblPtr	refused	15	a form is not written yet: a place of the TYPE of a Structure s in PDblPtr\run 	0	
+PDblResult	ran	0	run exit 0	1	
+PIntElem	ran	0	run exit 0	1	
+PIntField	refused	15	a form is not written yet: a place of the TYPE of a Structure h in PIntField\run 	0	
+PIntGroup	refused	11	the local is read before anything gives it a value gb in PIntGroup\run 	0	
+PIntInFrame	refused	11	the call leaves out an input that the method reads and that has no value a in PIntInFrame\run 	0	
+PIntInName	ran	0	run exit 0	1	
+PIntInPos	ran	0	run exit 0	1	
+PIntLocal	ran	0	run exit 0	1	
+PIntPath	refused	15	a form is not written yet: a place of the TYPE of a Structure s in PIntPath\run 	0	
+PIntPtr	refused	15	a form is not written yet: a place of the TYPE of a Structure s in PIntPtr\run 	0	
+PIntResult	ran	0	run exit 0	1	
+PPtrElem	ran	0	run exit 0	1	
+PPtrField	refused	15	a form is not written yet: a place of the TYPE of a Structure h in PPtrField\run 	0	
+PPtrGroup	refused	11	the local is read before anything gives it a value gb in PPtrGroup\run 	0	
+PPtrInFrame	refused	11	the call leaves out an input that the method reads and that has no value a in PPtrInFrame\run 	0	
+PPtrInName	ran	0	run exit 0	1	
+PPtrInPos	ran	0	run exit 0	1	
+PPtrLocal	ran	0	run exit 0	1	
+PPtrPath	refused	15	a form is not written yet: a place of the TYPE of a Structure s in PPtrPath\run 	0	
+PPtrPtr	refused	15	a form is not written yet: a place of the TYPE of a Structure s in PPtrPtr\run 	0	
+PPtrResult	ran	0	run exit 0	1	
+PStrElem	refused	15	a form is not written yet: a place of the TYPE of a Structure m in PStrElem\run 	0	
+PStrField	refused	15	a form is not written yet: a place of the TYPE of a Structure m in PStrField\run 	0	
+PStrGroup	refused	15	a form is not written yet: a place of the TYPE of a Structure m in PStrGroup\run 	0	
+PStrInFrame	refused	15	a form is not written yet: a place of the TYPE of a Structure m in PStrInFrame\run 	0	
+PStrInName	refused	15	a form is not written yet: a place of the TYPE of a Structure m in PStrInName\run 	0	
+PStrInPos	refused	15	a form is not written yet: a place of the TYPE of a Structure m in PStrInPos\run 	0	
+PStrLocal	refused	15	a form is not written yet: a place of the TYPE of a Structure m in PStrLocal\run 	0	
+PStrPath	refused	15	a form is not written yet: a place of the TYPE of a Structure m in PStrPath\run 	0	
+PStrPtr	refused	15	a form is not written yet: a place of the TYPE of a Structure m in PStrPtr\run 	0	
+PStrResult	refused	15	a form is not written yet: a place of the TYPE of a Structure inst in Make\calc 	0	

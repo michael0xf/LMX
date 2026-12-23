@@ -1,0 +1,7 @@
+Model:
+    n :int 7
+Case:
+    return: int
+    run:
+        p :@Model (cast: (@Model) 0)
+        return: 7

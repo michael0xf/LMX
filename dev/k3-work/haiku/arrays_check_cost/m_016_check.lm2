@@ -1,0 +1,17 @@
+# Opus's measurement (haiku, 23 December): assign Arrays of int of 16 elements in a loop, with the length check
+Measure:
+    return: int
+    run:
+        a :[16]int [0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0]
+        b :[16]int [1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16]
+        i :size_t 0U
+        while: i < 1000000U
+                if: length(a) != length(b)
+                    return: 1
+                a := b
+                i += 1U
+        return: 0
+Case:
+    return: int
+    run:
+        return: Measure\run()

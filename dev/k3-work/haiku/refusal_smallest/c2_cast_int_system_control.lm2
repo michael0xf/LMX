@@ -1,0 +1,4 @@
+Case:
+    return: int
+    run:
+        return: (cast: (int) 7)

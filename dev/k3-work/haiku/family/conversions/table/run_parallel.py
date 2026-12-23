@@ -62,7 +62,7 @@ def main():
     names = sorted(f[:-4] for f in os.listdir(prog_dir) if f.endswith(".lm2"))
     jobs = [(n, win_to_wsl(os.path.join(prog_dir, n + ".lm2")), root, tool, out) for n in names]
     rows = []
-    with ThreadPoolExecutor(max_workers=6) as ex:
+    with ThreadPoolExecutor(max_workers=2) as ex:
         for r in ex.map(one, jobs):
             rows.append(r)
             print("%-16s %-22s cells=%-3s differs=%-10s %s" % (r[0], r[1], r[4], r[5], r[3][:90]), flush=True)

@@ -1,0 +1,6 @@
+Model:
+    n :int 7
+Case:
+    return: int
+    run:
+        return: (cast: (Model) 7)

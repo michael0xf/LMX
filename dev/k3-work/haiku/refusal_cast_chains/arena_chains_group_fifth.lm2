@@ -1,0 +1,47 @@
+# ADDED to kernel/arena.lm2 (main 97f9f1ea9 with fifth's arena), as a new group at the level of arena_chunk, before arena_to_ref_KernelPages; called once from
+# kernel/ownership.lm2 splice as `Arena\arena_chains\adopt(destination donor_first donor_last donor_eternal_first donor_eternal_last)`. The kernel's translation then refused:
+#   the unit as the walk left it is refused by L1Unit: a cast TYPE that is not one system TYPE name is not written in this slice
+# The first try had `Arena\arena_to_ref_KernelPages\index(arena)` as a bare statement with `return: 0` after it; the second had it as below. Both refused.
+        arena_chains:
+            arena :@KernelArena
+            first :@KernelChunk
+            last :@KernelChunk
+            eternal_first :@KernelChunk
+            eternal_last :@KernelChunk
+            adopt:
+                pages :@KernelPages
+                pages := arena\pages
+                if: pages = 0
+                    return: 0
+                more :size_t 0U
+                chunk :@KernelChunk
+                chunk := first
+                while: chunk != 0
+                    more := more + Arena\chunk_to_size_t\pages(chunk)
+                    if: chunk = last
+                        break
+                    chunk := chunk\next
+                chunk := eternal_first
+                while: chunk != 0
+                    more := more + Arena\chunk_to_size_t\pages(chunk)
+                    if: chunk = eternal_last
+                        break
+                    chunk := chunk\next
+                if: (pages\count + more) * 2U > pages\mask + 1U
+                    built :@KernelPages Arena\arena_to_ref_KernelPages\index(arena)
+                    return: (cast: (int) (built = 0))
+                chunk := first
+                while: chunk != 0
+                    Arena\pages_chunk\enter(pages chunk)
+                    if: chunk = last
+                        break
+                    chunk := chunk\next
+                chunk := eternal_first
+                while: chunk != 0
+                    Arena\pages_chunk\enter(pages chunk)
+                    if: chunk = eternal_last
+                        break
+                    chunk := chunk\next
+                return: 0
+            ---
+        ---

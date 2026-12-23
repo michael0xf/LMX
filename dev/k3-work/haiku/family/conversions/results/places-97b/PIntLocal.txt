@@ -1,0 +1,8 @@
+translation exit 0 in 9 s
+build in 1 s; run exit 0 in 2 s
+--- program output (the differing cells):
+cell 1
+--- program errors:
+===RUNOUT
+cell 1
+===END

@@ -1,0 +1,6 @@
+# kernel /tmp/k3-tree-opus-j150/lmx-dev/kernel-3; translator /home/mtk/k3-tool/lmx; machine OAK65536; started 16:46:49; load 0.84
+round 1 user_elapsed_maxrss 40.19 40.87 270692 rc 0
+round 2 user_elapsed_maxrss 45.63 46.26 270692 rc 0
+round 3 user_elapsed_maxrss 36.92 37.46 270892 rc 0
+# finished 16:48:53; load 1.00
+TIME-KERNEL-DONE

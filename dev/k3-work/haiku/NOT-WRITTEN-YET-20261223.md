@@ -48,3 +48,19 @@ Totals (36): legal by book 6 (control_calls_c04, c18, c19, c20, c21, c22); neare
 Owners: the categories of Opus's list go to their owners (sonnet: arrays as input and result; coder: `S\(i)field`, a place by value in a group; mac-opus: failures with a value; examples: call_result and context with type(sample)). Rows 14, 19, 21, 33 (Arrays of Structures by value) and the array rows are the candidates for those owners; the assignment is Opus's, not mine.
 
 Not yet done: section (2), the count of programs in `dev/k3-work/examples` and in the matrices that meet each `note(state "…")`; it needs translations on WSL and waits for a slot. Finder's lists: `dev/k3-work/finder/NOTE-STATE-LIST.md` (289 calls: walk 278, unit 11, unit_declarations 0), `EXAMPLES-LM2-LIST.md` (129 .lm2: kernel-3 15, programs 114).
+
+## Found on 23 December (on 97f9f1ea9)
+- Cast of a value to a Structure name: `return: (cast: (Model) 7)` — refused with exit 15, «a form is not written yet: cast run in Case\run». Program: dev/k3-work/haiku/refusal_smallest/c3_cast_value_user_record.lm2 (on main).
+- The sentence fifth quoted («a cast TYPE that is not one system TYPE name is not written in this slice», L1Unit) did not reproduce in eight candidates (c1, c5, c7, c8 accepted; c4, c6 showed my own call errors). Attempts: dev/k3-work/haiku/refusal_smallest/README.md.
+
+## Count on the kernel of main 97f9f1ea9 (haiku, 23 December; shared translator 97f9f1ea9; one translation each)
+- Matrix over all ordered pairs: 20 programs, 60 cells each = 1200 cells, 0 differs (family/conversions/table/matrix/out-97b/summary.tsv).
+- Places (family/places/programs, 50 programs): 17 run (exit 0); 33 refused: «a form is not written yet» (an Array from a value that is no written list, square, a place of the TYPE of a Structure s by pointer or path, path_level, call_method), «the local is read before anything gives it a value» (3, the value of an unset place; sonnet's check), «the call leaves out an input» (3).
+- Examples (dev/k3-work/examples, 114 programs, no kernel-3 copies): 64 translate; 36 «a form is not written yet» (by the form: call_method 7, name 7, path_level 5, throws 3, array_element 3, declaration 2, context_chain 2, operand_field 1, frame_nogroup 1, square 1, group_of_many 1, and 3 more with the same head); 14 other refusals (unset local read, a call with a missing input, a path through a modifier, a TYPE that names nothing, a group assignment with unequal places).
+- The 36 acceptance rows (refused:15) were not yet rerun on 97f9f1ea9; their answers on 06613c4ca are in family/conversions/table/refusals-06613c4ca.tsv.
+- The cast refusal of fifth (group arena_chains with its splice call) is reproduced on this kernel: refusal_cast_chains/ (patches and README). It is not in the counts above: the examples and places do not hold it.
+
+## Found by the setjmp probe (haiku, 23 December 2026, product j150)
+- A DATA field that is a pointer to a C TYPE, read by a path: `where :@c.jmp_buf` as a field of Holder, with `Holder\where := @buf` and `c.setjmp(Holder\where)`. Refused, exit 15: «a form is not written yet: path_level where in Land\run». The file as it stands: probes/jump_landing/setjmp_door.lm2 (on main after the share of this day).
+- A local of a C TYPE read by a door call before anything gives it a value: `buf :c.jmp_buf` then `c.setjmp(buf)`. Refused, exit 11: «the local is read before anything gives it a value buf in Land\run». probes/jump_landing/setjmp_v1.lm2.
+- The address of a C-TYPED local given to setjmp (`c.setjmp(@buf)`) translates (exit 0), but the generated C is `setjmp(&buf)`, a jmp_buf * against the parameter of setjmp: TinyCC with -Werror refuses it («assignment from incompatible pointer type»). probes/jump_landing/setjmp_v2.lm2. Working form: `c.setjmp((cast: (@) @buf))` (setjmp_v3.lm2): translates, builds and runs on Linux, exit 42, the leap lands and the statement after the deep call does not run.

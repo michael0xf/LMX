@@ -1,0 +1,24 @@
+diff --git C:/Users/mtkra/AppData/Local/Temp/claude/6d92abb4660ab27f/036f2e31-6780-4712-923b-0ed525b978e4/scratchpad/chains/ownership_base.lm2 C:/Users/mtkra/AppData/Local/Temp/claude/6d92abb4660ab27f/036f2e31-6780-4712-923b-0ed525b978e4/scratchpad/chains/ownership_chains.lm2
+index 6c31cb627..defe5c03d 100644
+--- C:/Users/mtkra/AppData/Local/Temp/claude/6d92abb4660ab27f/036f2e31-6780-4712-923b-0ed525b978e4/scratchpad/chains/ownership_base.lm2
++++ C:/Users/mtkra/AppData/Local/Temp/claude/6d92abb4660ab27f/036f2e31-6780-4712-923b-0ed525b978e4/scratchpad/chains/ownership_chains.lm2
+@@ -78,6 +78,10 @@ immutable:
+                         slot :@ScheduleFields (cast: (@ScheduleFields) schedule\storage)
+                         (slot\arena)@ := 0
+                     ---
++                donor_first :@KernelChunk source\first
++                donor_last :@KernelChunk source\last
++                donor_eternal_first :@KernelChunk source\eternal_first
++                donor_eternal_last :@KernelChunk source\eternal_last
+                 if: source\first != 0
+                     if: destination\last = 0
+                         Memory\cell_value\release(@(destination\first) source\first)
+@@ -90,7 +94,7 @@ immutable:
+                     else:
+                         Memory\cell_value\release(@(destination\eternal_last\next) source\eternal_first)
+                     destination\eternal_last := source\eternal_last
+-                Arena\arena\reindex(destination)
++                Arena\arena_chains\adopt(destination donor_first donor_last donor_eternal_first donor_eternal_last)
+                 (from\owner)@ := 0,
+                 (from\thread)@ := 0,
+                 (from\opened)@ := 0

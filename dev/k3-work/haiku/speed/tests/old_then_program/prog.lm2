@@ -1,0 +1,7 @@
+# the later program file: brings the Model that the earlier text waits for. Expected exit 3.
+Model:
+    n :int 7
+Case:
+    return: int
+    run:
+        return: OldText\run()

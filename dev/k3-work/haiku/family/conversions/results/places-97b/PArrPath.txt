@@ -1,0 +1,4 @@
+translation exit 15 in 8 s
+REFUSED-15: a form is not written yet: a place of the TYPE of a Structure s in PArrPath\run 
+===RUNOUT
+===END

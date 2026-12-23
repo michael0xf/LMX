@@ -1,0 +1,13 @@
+Chunk:
+    n :int 7
+Chains:
+    take:
+        given :@Chunk
+        return: int
+        of:
+            copy :@Chunk (cast: (@Chunk) given)
+            return: 1
+Case:
+    return: int
+    run:
+        return: Chains\take(0)

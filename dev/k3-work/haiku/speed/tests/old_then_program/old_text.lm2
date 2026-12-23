@@ -1,0 +1,7 @@
+# speed's case (haiku, 23 December 2026): the EARLIER text. Its method local `p :@Model 0` waits for the Model that the later
+# program file brings; by the short way the old declaration must take its full write (n = 0).
+OldText:
+    return: int
+    run:
+        p :@Model 0
+        return: 3

@@ -1,0 +1,8 @@
+Chunk:
+    n :int 7
+Case:
+    return: int
+    run:
+        p :@Chunk 0
+        q :@Chunk (cast: (@Chunk) p)
+        return: 1

@@ -1,0 +1,4 @@
+translation exit 11 in 8 s
+REFUSED-11: the local is read before anything gives it a value gb in PPtrGroup\run 
+===RUNOUT
+===END

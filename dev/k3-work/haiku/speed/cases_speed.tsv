@@ -1,0 +1,2 @@
+# case	test file (WSL path)	entry	expect	note
+old_then_program	/mnt/c/Nyasha_Planet/LMX/dev/k3-work/haiku/speed/tests/old_then_program/prog.lm2	Case\run	zero	old declaration settled by the later program: full write, n = 0

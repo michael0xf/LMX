@@ -1,0 +1,15 @@
+# Opus's measurement (haiku, 23 December): assign Arrays of int of 4 elements in a loop, without the length check
+Measure:
+    return: int
+    run:
+        a :[4]int [0 0 0 0]
+        b :[4]int [1 2 3 4]
+        i :size_t 0U
+        while: i < 1000000U
+                a := b
+                i += 1U
+        return: 0
+Case:
+    return: int
+    run:
+        return: Measure\run()

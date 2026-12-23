@@ -1,0 +1,54 @@
+diff --git C:/Users/mtkra/AppData/Local/Temp/claude/6d92abb4660ab27f/036f2e31-6780-4712-923b-0ed525b978e4/scratchpad/chains/arena_base.lm2 C:/Users/mtkra/AppData/Local/Temp/claude/6d92abb4660ab27f/036f2e31-6780-4712-923b-0ed525b978e4/scratchpad/chains/arena_chains_edit.lm2
+index a731c7fea..49ff20197 100644
+--- C:/Users/mtkra/AppData/Local/Temp/claude/6d92abb4660ab27f/036f2e31-6780-4712-923b-0ed525b978e4/scratchpad/chains/arena_base.lm2
++++ C:/Users/mtkra/AppData/Local/Temp/claude/6d92abb4660ab27f/036f2e31-6780-4712-923b-0ed525b978e4/scratchpad/chains/arena_chains_edit.lm2
+@@ -357,6 +357,49 @@ immutable:
+                     Arena\pages_chunk\enter(pages chunk)
+                 ---
+         ---
++        arena_chains:
++            arena :@KernelArena
++            first :@KernelChunk
++            last :@KernelChunk
++            eternal_first :@KernelChunk
++            eternal_last :@KernelChunk
++            adopt:
++                pages :@KernelPages
++                pages := arena\pages
++                if: pages = 0
++                    return: 0
++                more :size_t 0U
++                chunk :@KernelChunk
++                chunk := first
++                while: chunk != 0
++                    more := more + Arena\chunk_to_size_t\pages(chunk)
++                    if: chunk = last
++                        break
++                    chunk := chunk\next
++                chunk := eternal_first
++                while: chunk != 0
++                    more := more + Arena\chunk_to_size_t\pages(chunk)
++                    if: chunk = eternal_last
++                        break
++                    chunk := chunk\next
++                if: (pages\count + more) * 2U > pages\mask + 1U
++                    built :@KernelPages Arena\arena_to_ref_KernelPages\index(arena)
++                    return: (cast: (int) (built = 0))
++                chunk := first
++                while: chunk != 0
++                    Arena\pages_chunk\enter(pages chunk)
++                    if: chunk = last
++                        break
++                    chunk := chunk\next
++                chunk := eternal_first
++                while: chunk != 0
++                    Arena\pages_chunk\enter(pages chunk)
++                    if: chunk = eternal_last
++                        break
++                    chunk := chunk\next
++                return: 0
++            ---
++        ---
+         arena_to_ref_KernelPages:
+             arena :@KernelArena
+             return: @KernelPages

@@ -1,0 +1,4 @@
+translation exit 11 in 7 s
+REFUSED-11: the call leaves out an input that the method reads and that has no value a in PPtrInFrame\run 
+===RUNOUT
+===END

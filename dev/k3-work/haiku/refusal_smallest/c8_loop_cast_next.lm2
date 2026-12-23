@@ -1,0 +1,14 @@
+Chunk:
+    next :@Chunk 0
+Case:
+    walk:
+        first :@Chunk
+        return: int
+        of:
+            chunk :@Chunk first
+            while: chunk != 0
+                chunk := (cast: (@Chunk) chunk\next)
+            return: 1
+    return: int
+    run:
+        return: walk\of(0)

@@ -1,0 +1,52 @@
+PArrElem         refused                cells=0   differs=           a form is not written yet: square 1 in PArrElem\run 
+PArrField        refused                cells=0   differs=           a form is not written yet: a place of the TYPE of a Structure h in PArrField\run 
+PArrGroup        ran                    cells=1   differs=           run exit 0
+PArrInFrame      refused                cells=0   differs=           a form is not written yet: an Array declared from a value that is no written list and no A
+PArrInName       refused                cells=0   differs=           a form is not written yet: an Array declared from a value that is no written list and no A
+PArrInPos        refused                cells=0   differs=           a form is not written yet: an Array declared from a value that is no written list and no A
+PArrLocal        ran                    cells=1   differs=           run exit 0
+PArrPath         refused                cells=0   differs=           a form is not written yet: a place of the TYPE of a Structure s in PArrPath\run 
+PArrPtr          refused                cells=0   differs=           a form is not written yet: a place of the TYPE of a Structure s in PArrPtr\run 
+PArrResult       refused                cells=0   differs=           a form is not written yet: an Array declared from a value that is no written list and no A
+PDblElem         ran                    cells=1   differs=           run exit 0
+PDblField        refused                cells=0   differs=           a form is not written yet: a place of the TYPE of a Structure h in PDblField\run 
+PDblGroup        refused                cells=0   differs=           the local is read before anything gives it a value gb in PDblGroup\run 
+PDblInFrame      refused                cells=0   differs=           the call leaves out an input that the method reads and that has no value a in PDblInFrame\
+PDblInName       ran                    cells=1   differs=           run exit 0
+PDblInPos        ran                    cells=1   differs=           run exit 0
+PDblLocal        ran                    cells=1   differs=           run exit 0
+PDblPath         refused                cells=0   differs=           a form is not written yet: a place of the TYPE of a Structure s in PDblPath\run 
+PDblPtr          refused                cells=0   differs=           a form is not written yet: a place of the TYPE of a Structure s in PDblPtr\run 
+PDblResult       ran                    cells=1   differs=           run exit 0
+PIntElem         ran                    cells=1   differs=           run exit 0
+PIntField        refused                cells=0   differs=           a form is not written yet: a place of the TYPE of a Structure h in PIntField\run 
+PIntGroup        refused                cells=0   differs=           the local is read before anything gives it a value gb in PIntGroup\run 
+PIntInFrame      refused                cells=0   differs=           the call leaves out an input that the method reads and that has no value a in PIntInFrame\
+PIntInName       ran                    cells=1   differs=           run exit 0
+PIntInPos        ran                    cells=1   differs=           run exit 0
+PIntLocal        ran                    cells=1   differs=           run exit 0
+PIntPath         refused                cells=0   differs=           a form is not written yet: a place of the TYPE of a Structure s in PIntPath\run 
+PIntPtr          refused                cells=0   differs=           a form is not written yet: a place of the TYPE of a Structure s in PIntPtr\run 
+PIntResult       ran                    cells=1   differs=           run exit 0
+PPtrElem         ran                    cells=1   differs=           run exit 0
+PPtrField        refused                cells=0   differs=           a form is not written yet: a place of the TYPE of a Structure h in PPtrField\run 
+PPtrGroup        refused                cells=0   differs=           the local is read before anything gives it a value gb in PPtrGroup\run 
+PPtrInFrame      refused                cells=0   differs=           the call leaves out an input that the method reads and that has no value a in PPtrInFrame\
+PPtrInName       ran                    cells=1   differs=           run exit 0
+PPtrInPos        ran                    cells=1   differs=           run exit 0
+PPtrLocal        ran                    cells=1   differs=           run exit 0
+PPtrPath         refused                cells=0   differs=           a form is not written yet: a place of the TYPE of a Structure s in PPtrPath\run 
+PPtrPtr          refused                cells=0   differs=           a form is not written yet: a place of the TYPE of a Structure s in PPtrPtr\run 
+PPtrResult       ran                    cells=1   differs=           run exit 0
+PStrElem         refused                cells=0   differs=           a form is not written yet: a place of the TYPE of a Structure m in PStrElem\run 
+PStrField        refused                cells=0   differs=           a form is not written yet: a place of the TYPE of a Structure m in PStrField\run 
+PStrGroup        refused                cells=0   differs=           a form is not written yet: a place of the TYPE of a Structure m in PStrGroup\run 
+PStrInFrame      refused                cells=0   differs=           a form is not written yet: a place of the TYPE of a Structure m in PStrInFrame\run 
+PStrInName       refused                cells=0   differs=           a form is not written yet: a place of the TYPE of a Structure m in PStrInName\run 
+PStrInPos        refused                cells=0   differs=           a form is not written yet: a place of the TYPE of a Structure m in PStrInPos\run 
+PStrLocal        refused                cells=0   differs=           a form is not written yet: a place of the TYPE of a Structure m in PStrLocal\run 
+PStrPath         refused                cells=0   differs=           a form is not written yet: a place of the TYPE of a Structure m in PStrPath\run 
+PStrPtr          refused                cells=0   differs=           a form is not written yet: a place of the TYPE of a Structure m in PStrPtr\run 
+PStrResult       refused                cells=0   differs=           a form is not written yet: a place of the TYPE of a Structure inst in Make\calc 
+summary written: C:/Nyasha_Planet/LMX/dev/k3-work/haiku/family/conversions/results/places-97b\summary.tsv
+MP-DONE

@@ -1,0 +1,4 @@
+translation exit 15 in 7 s
+REFUSED-15: a form is not written yet: square 1 in PArrElem\run 
+===RUNOUT
+===END

@@ -1,0 +1,47 @@
+include: "<setjmp.h>"
+
+# setjmp_door.lm2 (haiku, 23 December 2026, for opus, fable_pc and mac-opus): one landing point through the c door (the design
+# RUNNING-CHECK-TODAY-20261223, point 6). The method Land declares its buffer, keeps its address in the record Holder and calls
+# c.setjmp there. Three calls deep, Three leaps back with c.longjmp; the statement after that call (in Two) must not run.
+# After the leap Land reads the record only; no local of Land is changed after the setjmp.
+# Expected return of Case\run: 42 = stage 7 * 6 + reached 0 (the landing ran and the statement after the deep call did not run).
+
+Holder:
+    where :@c.jmp_buf 0
+    stage :int 0
+    reached :int 0
+
+Three:
+    return: int
+    run:
+        c.longjmp(Holder\where, 1)
+        return: 1
+
+Two:
+    return: int
+    run:
+        Three\run()
+        Holder\reached := 1
+        return: 1
+
+One:
+    return: int
+    run:
+        Two\run()
+        return: 1
+
+Land:
+    return: int
+    run:
+        buf :c.jmp_buf
+        Holder\where := @buf
+        if: c.setjmp(Holder\where) = 0
+            Holder\stage := 7
+            One\run()
+            return: 0
+        return: Holder\stage * 6 + Holder\reached
+
+Case:
+    return: int
+    run:
+        return: Land\run()

@@ -438,7 +438,7 @@ An explicit argument replaces its input's initializer. An omitted argument retai
 
 Ordinary binding to active lexical DATA is retained. Lookup in another caller namespace requires a visible receiving `context`. An adapter preserves each input's policy rather than marking every input `required` or `context`. Internal prepared-argument formats, such as that used by `attempt`, do not become mandatory user collection formats.
 
-An explicit pointer to a whole Structure remains one actual. Data `lmx`, including a computed result, is processed within its own group and does not join neighboring Expressions. The callback retains its actual DATA/parent; the element container and service traversal algorithm do not become its lexical owner.
+An explicit pointer to a whole Structure remains one actual. A link to data is processed within its own group and does not join neighboring Expressions; so is a computed result. The callback retains its actual DATA/parent; the element container and service traversal algorithm do not become its lexical owner.
 
 Dynamic lookup follows the actual call chain. If an adapter adds an ordinary call, that level participates in the chain: traversal does not promise to skip it and restore an alias to a more distant caller field. There is no global environment snapshot.
 

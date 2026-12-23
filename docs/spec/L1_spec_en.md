@@ -68,7 +68,7 @@ For an Array, `sys.descriptor(type(obj))` returns the [type description](ARRAY_S
 
 `[]lmx` stores pointers to Structures, `[]@` stores pointers without a target type, and `[]int` stores numbers. A Structure obtains each field name from the value address stored in its slot. A named write changes the record's value; a write through the raw `[]@` view of graph storage replaces its stored address, so field-name lookup then reads the name of the new target. Conversion from `lmx` to `[]@` is admitted; the reverse requires graph-address validation. [Reference storage](ARRAY_STORAGE.en.md#direct-storage).
 
-In an argument list, the target of a value of type `lmx` is processed within its own region under [the common expression rules](EXPRESSION_ALGORITHM.md#expression-data-group). Use `@ptr` for the place address of a variable `ptr` and `@Struct` for the directly named Structure’s address. An Array pointer supports Array operations without another header; indexing alone does not expand `lmx`.
+In an argument list, the target of a link is processed within its own region under [the common expression rules](EXPRESSION_ALGORITHM.md#expression-data-group). Use `@ptr` for the place address of a variable `ptr` and `@Struct` for the directly named Structure’s address. An Array pointer supports Array operations without another header; indexing alone does not expand `lmx`.
 
 <a id="interpretable-tree"></a>
 ### 3.1. Tree projection
@@ -161,7 +161,7 @@ same words as [L2 §11](L2_spec_en.md#call).
 
 Resolve the target Structure first; its actual `parent(C)` supplies DATA and
 result requirements. An ordinary method call is `C()` / `C(args)` or the
-receiver form `C: args`; a bare atom is a `lmx` link, not an implicit call.
+receiver form `C: args`; a bare atom is a link, not an implicit call.
 Same-named Structures remain distinct and require explicit occurrence selection,
 for example `owner\(1)method()`. Actual types or alternative readings do not
 select another same-named method.
@@ -387,7 +387,7 @@ exception. All other used mutable graph material is copied. Native reuse must
 still satisfy body/ABI compatibility; merge does not compile or register code,
 capture activation locals, extend stored stack lifetimes or duplicate external
 native resources. Each merge has its own map. This graph construction does not
-change explicit copying of a value of type `lmx`, which shares the existing target; the ordinary actual-argument stream still expands values of type `lmx`.
+change explicit copying of a value of type `lmx`, which shares the existing target; the ordinary actual-argument stream still expands links.
 
 Within one merge, the first source fixes model order. Later compatible matching
 fields replace the admitted values of those model places, retaining their

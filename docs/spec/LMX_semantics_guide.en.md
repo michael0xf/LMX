@@ -9,9 +9,9 @@ The parser establishes boundaries of structures and groups. The graph builder tu
 
 Finished primitive declarations retain a compact type-and-value representation. An uninitialized primitive has an absence description but no value bytes. Absence therefore does not become numeric zero. Direct accesses through `\` and `[]` follow ordinary structure and array rules. See [representation and execution](LMX_semantics.en.md#pure-graph-and-execution).
 
-## lmx links, pointers and arrays
+## Links, pointers and arrays
 
-An **`lmx` link** is a typed pointer to the Array representing an LMX Structure. In `entries :lmx myArray`, `entries` points to that same Array without copying its storage. The form `link :lmx @Model` checks the target type and refers to the existing Model. When a link participates in an expression or is passed as an argument, its target retains its own group.
+A **pointer of type `lmx`** is a typed pointer to the Array representing an LMX Structure. In `entries :lmx myArray`, `entries` points to that same Array without copying its storage. The form `link :lmx @Model` checks the target type and refers to the existing Model. When a link, the mention of a Structure by its name, participates in an expression or is passed as an argument, its target retains its own group; a variable of type `lmx` is read like any pointer variable: its value is the address it holds.
 
 `@ptr`, where `ptr :lmx @Struct`, obtains the variable’s place address, just as `@p` does for any pointer variable. `@Struct` addresses a directly named Structure. Postfix `@` dereferences: `@ptr@` gives the value of ptr. A typed Array pointer supports the target’s operations; a pointer role receives the pointer’s value and TYPE. `[]lmx`, `[]@` and `[]int` store pointers to Structures, void pointers and ints respectively. [A link and a variable](LMX_semantics.en.md#lmx-link).
 
@@ -332,7 +332,7 @@ These resolved methods retain their contracts in DATA and CODE; merely storing o
 For example, the path `D\length` (`D` is the data Structure) selects a user field while `length()` reads the length
 of the call's data. The parameters of `call` are named `args` and `code`; the lexical context is selected by service root `\`.
 
-An `lmx` value points to the Array representing its Structure. The form `entries :lmx myArray` keeps the address of that same Array and preserves its element types. Array assignment copies elements from source storage into existing destination storage; it does not copy the Array header or rebind a pointer. A typed pointer to Array supplies its target in an Array context, while a pointer context keeps the pointer value and its TYPE. A raw `[]@` element remains an address; reading it as an `lmx` link requires the ordinary address and target-type checks. Ordinary `[]T` stores T directly. An ordinary Array's canonical TypeRef follows its complete declared requirement, including rank and explicit extents. `[]int` with length two and three has the same type; `[][]int` equals `[](2)int`, while `[2][3]int` differs from `[3][2]int`.
+An `lmx` value points to the Array representing its Structure. The form `entries :lmx myArray` keeps the address of that same Array and preserves its element types. Array assignment copies elements from source storage into existing destination storage; it does not copy the Array header or rebind a pointer. A typed pointer to Array supplies its target in an Array context, while a pointer context keeps the pointer value and its TYPE. A raw `[]@` element remains an address; reading it as a pointer of type `lmx` requires the ordinary address and target-type checks. Ordinary `[]T` stores T directly. An ordinary Array's canonical TypeRef follows its complete declared requirement, including rank and explicit extents. `[]int` with length two and three has the same type; `[][]int` equals `[](2)int`, while `[2][3]int` differs from `[3][2]int`.
 
 Resizing is explicit: `sys.resize(S,n)` changes dynamic length within the original type and axis constraints, while `sys.reserve(S,n)` changes only spare storage. Fully specified axis extents, including zero, create a fixed Array without capacity. Any unspecified extent selects dynamic storage.
 
@@ -459,9 +459,9 @@ The first `state()` calls `closed` and the second calls `opened`. Target selecti
 
 Here `state` is a CODE local. Assignment changes it in the current frame. If the parent structure publishes a single field `state :@ @closed` or `state :lmx @closed`, its explicit graph path is `\state`. A type-group head belongs on the path only for a grouped declaration. A graph write leaves the value already received by a frame variable of the same name unchanged.
 
-For an ordinary pointer, `@state` addresses the pointer’s own place. For an `lmx` link, `@` addresses the target structure. Taking an address does not extend its lifetime.
+For an ordinary pointer, `@state` addresses the pointer’s own place. For a link, the mention of a Structure by its name, `@` addresses the Structure. Taking an address does not extend its lifetime.
 
-In this example `state := @opened` updates the existing variable. Another distinct declaration `state :@` at the same CODE level establishes another place; when multiple matches remain, use an explicit `(i)` because `state` without a number is ambiguous. A bare `closed` is an `lmx` link subject to expression grouping. The form `@closed` passes the whole method.
+In this example `state := @opened` updates the existing variable. Another distinct declaration `state :@` at the same CODE level establishes another place; when multiple matches remain, use an explicit `(i)` because `state` without a number is ambiguous. A bare `closed` is a link subject to expression grouping. The form `@closed` passes the whole method.
 
 <a id="native-structures"></a>
 ## Native and interpreter frames
@@ -687,7 +687,7 @@ A call supplies no actuals or one ordered Array of actual occurrences. The commo
 
 `f(a b)` has two written arguments; `f((a b))` has one group. `f()` has no arguments, whereas `f(())` supplies an empty group. Singleton wrappers simplify: `f((1), (2))` supplies the numbers 1 and 2. Empty and multi-field groups remain intact; alternative readings are not tried to select the target.
 
-Named passing, such as `f(arg := @S)`, selects a receiving place and obtains the right-hand side once under the [assignment contract](LMX_semantics.en.md#pointer-assignment). Here `@S` passes one pointer. An ordinary pointer retains its type; an lmx link retains its group boundary. Numeric addresses and Array copying through a pointer follow the same contract.
+Named passing, such as `f(arg := @S)`, selects a receiving place and obtains the right-hand side once under the [assignment contract](LMX_semantics.en.md#pointer-assignment). Here `@S` passes one pointer. An ordinary pointer retains its type; a link retains its group boundary. Numeric addresses and Array copying through a pointer follow the same contract.
 
 <a id="two-kinds-of-receivers"></a>
 ### Argument roles belong to methods
@@ -1044,7 +1044,7 @@ Both `@[]@` variables point to existing slots. Corresponding slots initially hol
 <a id="stream-grouping"></a>
 ### Groups and sources
 
-The source graph preserves group boundaries for argument passing. `f((a b))` has one group, while `f(a b)` has two occurrences. A data lmx link, including a computed result, retains one grouped occurrence. When evaluating an Expression, the runtime removes single-element wrappers: `(((1)))` → `1`, `(((1 2 3)))` → `(1 2 3)`. Runtime unwrapping preserves the graph obtained after folding finished values. A multi-field group remains one outer argument. Use `@Source` when passing an existing Structure where a pointer is expected. A raw `[]@` address is not by itself an lmx link; reading it as one requires the ordinary address and target-type checks.
+The source graph preserves group boundaries for argument passing. `f((a b))` has one group, while `f(a b)` has two occurrences. A data link retains one grouped occurrence, and so does a computed result. When evaluating an Expression, the runtime removes single-element wrappers: `(((1)))` → `1`, `(((1 2 3)))` → `(1 2 3)`. Runtime unwrapping preserves the graph obtained after folding finished values. A multi-field group remains one outer argument. Use `@Source` when passing an existing Structure where a pointer is expected. A raw `[]@` address is not by itself a pointer of type `lmx`; reading it as one requires the ordinary address and target-type checks.
 
 <a id="import-selection"></a>
 ### Names and import
@@ -1272,7 +1272,7 @@ Producer:
         return: @Parts
 ```
 
-In an ordinary actual sequence, bare Parts is an lmx link to data: it retains its own two-field group. The declared lmx result of `Producer\make()` likewise retains that group after make is called once. The receiving contract determines field consumption; the field count does not become the outer argument count. Pass a whole pointer as `@Parts`. Typed Arrays retain their requirements, and pointers support target operations with a separate assignment contract.
+In an ordinary actual sequence, bare Parts is a link to data: it retains its own two-field group. The declared lmx result of `Producer\make()` likewise retains that group after make is called once. The receiving contract determines field consumption; the field count does not become the outer argument count. Pass a whole pointer as `@Parts`. Typed Arrays retain their requirements, and pointers support target operations with a separate assignment contract.
 
 Known material may be analyzed statically; a computed lmx continues the same mechanism after acquisition. No preliminary sweep runs producers or defaults only to settle every future role. Source graph links and lexical parents stay unchanged.
 

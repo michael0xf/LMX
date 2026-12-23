@@ -216,8 +216,8 @@ Any number of admitted pointers, values of type `lmx` among them, may address th
 Explicit copying of a value of type `lmx` shares the target without another header. Ordinary
 pointer assignment uses the RHS type and admission: a pointer or admitted numeric
 address RHS rebinds the pointer; a nonpointer, nonnumeric Array RHS selects an
-operation on its target storage. lmx-link has its separate translation
-contract and is not automatically an ordinary pointer RHS. Materialization follows
+operation on its target storage. A variable of type `lmx` is read
+like any pointer variable: its value is the address it holds, and on the right of `:=` it follows the pointer rows. Materialization follows
 ordinary place filling after the type and value sources are obtained. A supplied
 actual suppresses the declaration's own default; missing a required source is an
 error rather than a request to allocate an empty value.
@@ -434,7 +434,7 @@ existing LMX Structure Arrays directly. A typed wrapper around the Array itself 
 not add a `{type value}` prefix before each dense element.
 
 The existing LMX Structure has a different element contract: its storage holds
-addresses of the `value` parts of typed arena records. An `lmx` link refers to
+addresses of the `value` parts of typed arena records. A pointer of type `lmx` refers to
 that Structure Array; it is neither a newly allocated pointer Array nor a copied
 `parent/length/storage` header. The conversion table admits `lmx` to `[]@` under
 the declared receiving/admission contract. Writing an existing `[]@` Array
@@ -447,7 +447,7 @@ stored in those slots. These two write contracts therefore remain distinct:
 
 | Target | What changes |
 | --- | --- |
-| Named place `T\y` | A scalar/pointer write changes its admitted payload; an Array write copies elements into its existing storage. Declared `type` stays. An explicitly consumed value of type `lmx` copies its target address; this is a separate TYPE/translation contract. |
+| Named place `T\y` | A scalar/pointer write changes its admitted payload; an Array write copies elements into its existing storage. Declared `type` stays. A consumed value of type `lmx` copies its target address, as any pointer value does. |
 | Pointer-array element `p[i]`, where `p` has type `[]@` | The pointer value stored in element i. For a raw view of Structure storage, replacing that pointer selects another record and its name; there is no separate graph-slot name. |
 | Dense element `a[i]`, where `a` has type `[]int` | The int stored directly at i; there is no implicit record-pointer replacement. |
 
@@ -483,7 +483,7 @@ Repeated pointer depth preserves the full receiving requirement. An absent/null 
 `lmx` is a typed pointer to any LMX Structure; it is not the target Array.
 Its value holds the target Structure address. `@ptr` addresses the variable under the common rule; `(@ptr)@` restores its value. The receiver admits the actual pointer type without a special removed level for lmx.
 
-In an Expression, a nonoperator `lmx` link preserves the boundary of its target array. An index selects one element. `@Struct` passes an ordinary pointer to the entire structure. An explicit consumer of an `lmx` value can copy the link itself.
+In an Expression, a nonoperator link preserves the boundary of its target array; a variable of type `lmx` is read like any pointer variable: its value is the address it holds. An index selects one element. `@Struct` passes an ordinary pointer to the entire structure. An explicit consumer of an `lmx` value can copy the link itself.
 
 <a id="indexing"></a>
 ## 3. Linear access, coordinates, and ordinary paths
@@ -563,7 +563,7 @@ copy/merge streams follow the existing initializer contract. A ready VALUE
 is not executed again as code. The constructed Array stays one value at
 zero, one, or many elements. There is no special single-argument or
 single-Structure opening rule. Its ordinary Array contract is distinct from
-the type-driven expansion of a `lmx`. P0 retains the structural constructor form and original
+the expansion of a link. P0 retains the structural constructor form and original
 context; the grouper consumes graph contracts without scanning brackets.
 
 `[]T`, `[extent]T` in TYPE, `arr[i]` in VALUE/PLACE, `arr[:]`, `[items]`,
@@ -810,7 +810,7 @@ An `[][]int` with unknown dimensions does not recover initializer rows when dept
 The Array mechanism uses the actual element contract. `[]@` has raw address
 elements; a source/merged Structure addressed by `lmx` has graph-record targets.
 Neither an address element nor a graph path step adds a flat tensor axis.
-Expression expansion of a nonoperator `lmx` precedes the receiving operator's
+Expression expansion of a nonoperator link, or of a computed `lmx`, precedes the receiving operator's
 own Array contract; an explicit whole-Structure argument uses `@Struct`.
 Frame agreement and actual operator admission are checked independently.
 

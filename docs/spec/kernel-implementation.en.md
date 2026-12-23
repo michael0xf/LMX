@@ -387,7 +387,7 @@ No VoidArray, native reference or capacity is embedded in the header. A referenc
 points to the header start, preceded by its record TypeRef. Structure storage
 holds `void *` addresses of typed arena values; Array<@> stores raw pointers.
 Equal width does not imply bidirectional type compatibility. Numeric Array<T>
-holds T directly; pointer slots cannot be cast into numeric storage. An lmx link
+holds T directly; pointer slots cannot be cast into numeric storage. A pointer of TYPE `lmx`
 stores the target Structure's address without allocating or copying its header.
 
 An L2 slot/element address is `void **`/`T *` and remains valid only while its backing storage is
@@ -612,7 +612,7 @@ Passing a fragment does not extend its activation's lifetime. `sys.name` and
 
 Resolve the target Structure first; its actual `parent(C)` supplies DATA and
 result requirements. An ordinary method call is `C()` / `C(args)` or the
-receiver form `C: args`; a bare atom is a `lmx` link, not an implicit call.
+receiver form `C: args`; a bare atom is a link, not an implicit call.
 Same-named Structures remain distinct and require explicit occurrence selection,
 for example `owner\(1)method()`. Actual types or alternative readings do not
 select another same-named method.
@@ -690,7 +690,7 @@ order are known before filling them. Two same-named declarations at one level re
 declaration in a loop or another call is distinct from duplicate declaration.
 
 There is one common argument sequence, not W/E candidates. The contents
-of an `lmx` link are grouped within their own region, and an operator consumes its sides
+of a link are grouped within their own region, and an operator consumes its sides
 at the current position. A produced `lmx` is processed after demand obtains it; the grouper must not
 execute unused actuals to precompute its final shape. Named/positional filling
 uses the prepared DATA positions and preserves source-order effects. Required
@@ -1289,7 +1289,7 @@ only checks actually run.
 | Source graph | Full source including primitive leaves and every receiver/group; namespace processing preserves it; ordinary explicit graph assignment can replace receiver fragments; native (machine-code) updates use the existing compile/endturn boundary |
 | Parser closure | Empty/whitespace-only physical lines close to local root; comments/literals/Mix/pairs/EOF/source coordinates retain their contracts |
 | Calls and signatures | Actual parent, no-data R0, no executable fn/sub/fncall; `Name :: DATA` has one left declaration identifier and one intact right template; positional type comparison remains distinct from matching used fields by name |
-| Selection | One resolved target; the contents of an lmx link grouped within their own region; known ordered DATA places; named-position counter and once-only demanded effects |
+| Selection | One resolved target; the contents of a link grouped within their own region; known ordered DATA places; named-position counter and once-only demanded effects |
 | Binding/`context` | Own filling, external caller alias, fallback copy, receiving opt-in, negative plain receivers, computed-type formal/local positions, A→B→C transit, shadowing, immediate initialization-state writes |
 | Declaration arguments | DATA form retained without execution; positional supply regardless of internal-name coincidence; outer named supply; ordinary admission; repeated root execution; body using the established item and its live source-context total |
 | Import/copy/merge | Ordinary CODE arguments everywhere, admitted arities, constant-root import, stream/group distinction, no implicit destination source, distinct copy slots sharing originals; deep merge map preserving copied graph relationships |

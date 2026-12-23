@@ -230,7 +230,7 @@ call meaning.
 
 ### An ordinary pointer to one written anonymous group
 
-`held :@ (group)` declares an ordinary pointer to the anonymous Structure supplied by that one group. The empty form `held :@ ()` also has a real target; it is neither an absent Array nor a null pointer. This is the established declaration receiver contract. The anonymous group is itself an LMX Array/Structure. Bare or computed lmx values inside it keep their own expression boundaries, and the declaration consumes the initializer under its established contract. A sole initializer does not permit arbitrary removal of group boundaries.
+`held :@ (group)` declares an ordinary pointer to the anonymous Structure supplied by that one group. The empty form `held :@ ()` also has a real target; it is neither an absent Array nor a null pointer. This is the established declaration receiver contract. The anonymous group is itself an LMX Array/Structure. Bare links inside it keep their own expression boundaries, and so do computed lmx values, and the declaration consumes the initializer under its established contract. A sole initializer does not permit arbitrary removal of group boundaries.
 
 For later pointer rebinding, an explicit stage is available:
 
@@ -239,7 +239,7 @@ replacement :@ (copy(@Source))
 destinationPointer := replacement
 ```
 
-Here Source is an existing Structure and destinationPointer is a compatible writable ordinary pointer place. The declaration consumes its one group; the later assignment receives an ordinary pointer RHS. It does not reinterpret a naked value of type `lmx` as a pointer or introduce `@(copy(...))` syntax. This is the group contract recorded in [S5 decision 1](../../design/pointer-forms/S5-SWITCH-CRITERION.md), with the empty-group leaf confirmed in [path review §12](../../design/path-step/REVIEW-DESIGN-PATH-STEP.md).
+Here Source is an existing Structure and destinationPointer is a compatible writable ordinary pointer place. The declaration consumes its one group; the later assignment receives an ordinary pointer RHS. It does not reinterpret a naked link as a pointer or introduce `@(copy(...))` syntax. This is the group contract recorded in [S5 decision 1](../../design/pointer-forms/S5-SWITCH-CRITERION.md), with the empty-group leaf confirmed in [path review §12](../../design/path-step/REVIEW-DESIGN-PATH-STEP.md).
 
 ## 4. Acceptance across documentation and code
 

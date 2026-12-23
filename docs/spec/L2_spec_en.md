@@ -52,7 +52,7 @@ Native implementations are associated with Structures through the arena table �
 
 ### Pointers of TYPE `lmx`, links and address Arrays
 
-The `lmx` type is a typed pointer to any LMX Structure (`@Point` points to a `Point` only, a single `@` is a void pointer); a **link** is the mention of a Structure by its name, the atom `Struct`. Copying the pointer retains its target without creating another header. In an argument list, its target is processed within its own region under [the common Expression rules](EXPRESSION_ALGORITHM.md#expression-data-group).
+The `lmx` type is a typed pointer to any LMX Structure (`@Point` points to a `Point` only, a single `@` is a void pointer); a **link** is the mention of a Structure by its name, the atom `Struct`. Copying the pointer retains its target without creating another header. In an argument list, the target of a link is processed within its own region under [the common Expression rules](EXPRESSION_ALGORITHM.md#expression-data-group).
 
 `@ptr`, where `ptr :lmx @Struct`, takes the address of the variable’s place, like `@p` for any other pointer variable. `@Struct` addresses a directly named Structure itself. Postfix `@` dereferences; `@ptr@` returns the pointer stored there. Address taking binds more tightly than dereferencing, which binds more tightly than a path transition.
 
@@ -401,7 +401,7 @@ Execution uses the selected source Structure `C` in the code role (its data is `
 
 Resolve the target Structure first; its actual `parent(C)` supplies DATA and
 result requirements. An ordinary method call is `C()` / `C(args)` or the
-receiver form `C: args`; a bare atom is a `lmx` link, not an implicit call.
+receiver form `C: args`; a bare atom is a link, not an implicit call.
 Same-named Structures remain distinct and require explicit occurrence selection,
 for example `owner\(1)method()`. Actual types or alternative readings do not
 select another same-named method.
@@ -490,7 +490,7 @@ order are known before filling them. Two same-named declarations at one level re
 declaration in a loop or another call is distinct from duplicate declaration.
 
 There is one common argument sequence, not W/E candidates. The contents
-of an `lmx` link are grouped within their own region, and an operator consumes its sides
+of a link are grouped within their own region, and an operator consumes its sides
 at the current position. A produced `lmx` is processed after demand obtains it; the grouper must not
 execute unused actuals to precompute its final shape. Named/positional filling
 uses the prepared DATA positions and preserves source-order effects. Required
@@ -1100,8 +1100,8 @@ Array presence does not turn `a * b` into matrix multiplication; use `a [*] b`.
 Explicit `[op …]` rules select an indexed profile. `:=` is pointwise assignment.
 `.:` is slice assignment with broadcasting to the fixed destination shape:
 RHS axes align on the right and their extents match the target or are 1.
-`[]@` has raw address elements, `[]lmx` lmx links to Structures, and `[]char`
-character elements; admission uses the actual element contract. A data lmx
+`[]@` has raw address elements, `[]lmx` pointers of TYPE `lmx` to Structures, and `[]char`
+character elements; admission uses the actual element contract. A data
 link is grouped within its own Expression region under the common wrapper
 rule; its fields do not become separate outer arguments. Whole-value contracts are retained.
 

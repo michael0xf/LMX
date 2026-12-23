@@ -118,7 +118,7 @@ mechanically replaced by a leading `\` without checking the actual owner and the
 The directed `lmx`-to-`[]@` admission exposes the target storage. An
 `entries :lmx myArray` field points to that same Array, while `entries :[]@`
 copies its elements into separate destination storage. Raw `[]@` elements keep
-their pointer type; reading one as an `lmx` link requires the ordinary
+their pointer type; reading one as a pointer of type `lmx` requires the ordinary
 arena-address and target-type checks. A typed pointer to Array supplies its
 target in an Array context, while a pointer context receives the pointer value
 with its TYPE. Indexability alone does not validate a graph record.
@@ -359,7 +359,7 @@ exception. All other used mutable graph material is copied. Native reuse must
 still satisfy body/ABI compatibility; merge does not compile or register code,
 capture activation locals, extend stored stack lifetimes or duplicate external
 native resources. Each merge has its own map. This graph construction does not
-change explicit copying of a value of type `lmx`, which shares the existing target; the ordinary actual-argument stream still expands values of type `lmx`.
+change explicit copying of a value of type `lmx`, which shares the existing target; the ordinary actual-argument stream still expands links.
 
 Within one merge, the first source fixes model order. Later compatible matching
 fields replace the admitted values of those model places, retaining their

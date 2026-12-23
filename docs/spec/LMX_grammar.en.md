@@ -1275,7 +1275,7 @@ Expressions containing library methods retain written groups and use the [common
 
 One form can denote a name, type or value; the receiving method assigns its role. For example, `[N]T` in a type description adds an axis of size N, `value[N]` selects an element, and `struct\(N)name` selects a field occurrence. [Paths](#paths) and [array sizes](#sized-array-postfix) explain these distinctions.
 
-The character `@` before a type description constructs a pointer type; before a value, it takes an address. For an `lmx` link this is the target structure's address; for an ordinary variable, it is the address of its place. The [type contract](CORE_SEQUENCES_REGEX.en.md#types) defines the common NAME, TYPE and VALUE roles.
+The character `@` before a type description constructs a pointer type; before a value, it takes an address. For a link, the mention of a Structure by its name, this is the Structure's address; for a variable, it is the address of its place. The [type contract](CORE_SEQUENCES_REGEX.en.md#types) defines the common NAME, TYPE and VALUE roles.
 
 `then`, `times`, `atLeast`, `atMost`, and `optional` are ordinary discovered Expression operands. Repetition has multiplication priority; then has addition priority; the existing | retains its priority and gains a Pattern branch. Arity is checked after grouping. Neither these words nor ordinary sequence method names create a new grammar or change the common structural grouping or the application adapter. All exact contracts and examples are in [the Expression and Pattern sections](CORE_SEQUENCES_REGEX.en.md#patterns).
 

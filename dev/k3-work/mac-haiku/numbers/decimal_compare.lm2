@@ -6,7 +6,7 @@ include: "<decContext.h>"
 include: "<decQuad.h>"
 
 # the rest of the VALUES of decimal (mac-haiku, 23 December 2026, for mac-numbers): decQuadCompare with its result read as text; the
-# same value in double (a :double 0.1 + 0.2 is not 0.3); decQuadToInt32 with c.DEC_ROUND_DOWN; the two ways between decimal and double,
+# same value in double (u + v with the places u = 0.1 and v = 0.2 is not 0.3); decQuadToInt32 with c.DEC_ROUND_DOWN; the two ways between decimal and double,
 # through c.snprintf with "%.17g" and through c.strtod. Direct C calls; the context is c.DEC_INIT_DECQUAD; a text buffer is passed as
 # @text[0]. run returns the number of the first check that fails, 0 where all hold. A value that differs, or a form the tool does not
 # take, is a find: the check is not changed to fit it.
@@ -60,8 +60,13 @@ NumbersDecimalCompare:
         c.decQuadToString(@r @text[0])
         if: c.strcmp(@text[0] "0") != 0
             return: 5
-        a :double 0.1 + 0.2
-        if: a = 0.3
+        # the double arithmetic is asked of places: a literal sum is folded exactly, as a written number is (LMX_semantics :181;
+        # kernel/fold.lm2), so `0.1 + 0.2` as literals would be the double nearest 0.3; the places u and v give the sum that C99
+        # computes in double, 0.30000000000000004, which is not 0.3
+        u :double 0.1
+        v :double 0.2
+        w :double u + v
+        if: w = 0.3
             return: 5
         # 6: 2.9 rounded down to an int is 2
         c.decQuadFromString(@twoNine "2.9" @set)

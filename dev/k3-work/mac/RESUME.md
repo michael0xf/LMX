@@ -96,6 +96,11 @@ They were about the first 228 rows of tools/lmx_dev/acceptance_cases.tsv at d91c
   `NativeRows\arena_method_number\bind(arena method number)` : int (0 taken, 1 no memory) once per method, before the
   text is written; method is the method's Structure, number its row in lm_native_rows (order of printing). mac-finder was
   asked where the writer prints methods and knows their signatures. Hidden input: hash c66cf0f73 sent to opus.
+- Native rows and thunks (opus: now). Found (mac-finder + read): the unit is printed as L1 text; L1 has no form for a
+  constant array with initial values, so the table needs one in the L1 emitter (l1_emit_decl) or another way: asked opus.
+  Order of methods: state_root_to_int (unit.lm2 ~:403), sections at :410; both passes print the same order
+  (l1_emit_fn.lm2 unit_text). Thunks can be ordinary L1 methods casting the entry to a fnptr typedef of the shape
+  (l1_emit_decl fnptr_def). own_mask ulonglong: done, shared.
 - Lengths: not mine (coder, sonnet).
 
 ### Order since 23 December, ~15:30 (opus)

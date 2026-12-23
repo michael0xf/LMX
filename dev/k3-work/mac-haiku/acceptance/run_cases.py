@@ -39,14 +39,14 @@ KNOWN = 1
 STATES = {0: "none", 2: "undefined"}
 
 
-def rows_with_exit_zero(tsv):
+def rows_with_exit_zero(tsv, everything=False):
     lines = tsv.read_text(encoding="utf-8").splitlines()
     if not lines or lines[0] != HEADER:
         sys.exit(f"the header of {tsv} is not the one expected: {lines[:1]}")
     rows = []
     for line in lines:
         fields = line.split("\t")
-        if line.startswith("#") or len(fields) < 4 or fields[3] != "0":
+        if line.startswith("#") or len(fields) < 4 or (fields[3] != "0" and not everything):
             continue
         rows.append({"case": fields[0], "file": fields[1], "entry": fields[2]})
     repeated = sorted(name for name, count in Counter(row["case"] for row in rows).items() if count > 1)
@@ -68,7 +68,14 @@ def prepare_case(root, gen_sources, preparer, cases, row):
                           cwd=str(root), stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
     (folder / "prepare.out").write_text(done.stdout, encoding="utf-8")
     first = (done.stdout.strip().splitlines() or ["(no words)"])[0][:200]
-    row.update(recipe=sources / "recipe.lm2", sources=sources, program=sources / "program.lm2", prepared=done.returncode, refused=first)
+    recipe = sources / "recipe.lm2"
+    if done.returncode == 0 and recipe.is_file():
+        # the wrapper reads the test folder as a component: `components: kernel test`. The preparer's `components: kernel` with
+        # `program: test` leaves the case's group out of the graph ("no group ... in the graph" for every row, 23 December 2026)
+        text = recipe.read_text(encoding="utf-8")
+        if "    program: test\n" in text:
+            recipe.write_text(text.replace("    components: kernel\n", "    components: kernel test\n").replace("    program: test\n", ""), encoding="utf-8")
+    row.update(recipe=recipe, sources=sources, program=sources / "program.lm2", prepared=done.returncode, refused=first)
 
 
 def limit_memory():
@@ -265,10 +272,12 @@ def main():
     parser.add_argument("--kernel", default="", help="the commit of the kernel the generations were built from; it goes to the header")
     parser.add_argument("--preparer", type=Path, default=Path("tools/lmx_dev/prepare_case.sh"),
                         help="the preparer of the commit (prepare_case.sh; case_closure.py must be beside it)")
+    parser.add_argument("--all", action="store_true",
+                        help="every row of the table whatever its expected exit; the outcome written is the interpreter's")
     args = parser.parse_args()
     root = Path.cwd()
     source = args.tsv.resolve() if args.tsv else root / TSV
-    rows = rows_with_exit_zero(source)
+    rows = rows_with_exit_zero(source, args.all)
     if args.limit:
         rows = rows[: args.limit]
     base = "000"
@@ -302,7 +311,8 @@ def main():
                  f"crash; one that passes {args.timeout:g} s is a hang, the process is killed, and the next process starts from the next case.")
         timing = f" Run time: {time.monotonic() - started:.0f} s."
     meta = [
-        f"The cases: the {len(rows)} rows of `{source}` whose expected exit is 0"
+        (f"The cases: the {len(rows)} rows of `{source}` whose expected exit is 0" if not args.all else
+         f"The cases: all the {len(rows)} rows of `{source}`; the expected exits there are the translator's, the outcome written is the interpreter's")
         + (f" (rows {args.part[0]} to {args.part[1] - 1})." if args.part else ".")
         + f" The rows are those of the acceptance table at main {args.kernel or '(the working tree)'}.",
         (f"The kernel: main at `{args.kernel}`; generation 3 is built by `dev/k3-work/mac-sonnet/interpreter_generations.sh` from that commit's "

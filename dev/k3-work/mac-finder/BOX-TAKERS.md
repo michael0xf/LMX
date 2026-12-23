@@ -25,6 +25,7 @@
 | 8 | `interpreter.lm2:2674` `ThreadMail\item_queue_to_ref_lmx\take(service Post\lane\inbox)` в `serve` (`interpreter.lm2:2671`) | ящик службы | своя полоса: `Thread\ref_lmx\current()` (`interpreter.lm2:2672`) | владелец и вынимающий — одна полоса | 2 |
 | 9 | `parser_service.lm2:70` `ThreadMail\item_queue_to_ref_lmx\take` в `serve` (`parser_service.lm2:67`) | ящик службы | своя полоса (`Thread\ref_lmx\current()`) | то же, что 8 | 2 |
 | 10 | `parser_service.lm2:285–288` `Post\cursor_to_ref_lmx\next` и `Post\arena_cursor\take` в `awaited` (`parser_service.lm2:276–288`), вызов из `exchanged` (`parser_service.lm2:236`) | ящик спросившего `asker` (`fields(asker)\mail`) | полоса спросившего: в `exchanged` `asker := Thread\ref_lmx\current()` (`parser_service.lm2:237`); `awaited` вызывается в конце `exchanged` (`parser_service.lm2:267`) | владелец вынимает из своего ящика на своей полосе | 2 |
+| 10a | `interpreter.lm2:2641` `ParserService\arena_asker_service_number\awaited` с `asker` из `interpreter.lm2:2581`; `checked` делает asker текущим `Thread\item\make_current(asker)` (`interpreter.lm2:2597`) и вызывает `asked` в следующей строке | ящик asker (свой) | полоса asker — та же полоса хода интерпретатора; другой полосой работает только сам интерпретатор | владелец вынимает из своего ящика на своей полосе | 2 |
 | 11 | `deliver.lm2:215` тот же `send`, но из `deliver.lm2:253` `postman\turn(item)` | ящик postman | полоса postman: `deliver.lm2:250–251` проверяет, что текущий элемент — с той же ареной | владелец и вынимающий — одна полоса | 2 |
 | 12 | `turn.lm2:35` `Post\box_to_int\discard(mail)` в `finish` | свой ящик хода | полоса хода (`turn.lm2:33–35`, `Turn\item_now_body_status\finish`) | владелец — тот, кто делает `finish` | 2 |
 | 13 | `deliver.lm2:238` `ThreadMail\arena_item\close(arena item)` в `arena_limit\create` | новый элемент | полоса создающего | элемент ещё не запущен: `Calls\arena_graph_body\put` провалился (`deliver.lm2:237`) | 2 |
@@ -36,7 +37,7 @@
 
 ## Примечание: второй вызов ожидания ответа
 
-`interpreter.lm2:2641` вызывает `ParserService\arena_asker_service_number\awaited` с `asker`, созданным в `interpreter.lm2:2581` (`Thread\arena_graph_limit\create`). Полоса этого `asker` в коде не прослежена: свой ли это ход или отдельный. Поэтому в счёт не включён; если его полоса — не ход интерпретатора, строка 10 для этого пути становится видом 1.
+`interpreter.lm2:2641` (строка 10a) вызывает `awaited` с `asker`, созданным в `interpreter.lm2:2581`. Поправка mac-opus: `checked` делает asker текущим (`interpreter.lm2:2597`), и `asked` идёт на той же полосе — вид 2.
 
 ## Что не прослежено (не угадывалось)
 
@@ -47,7 +48,7 @@
 ## Итог по видам
 
 - **Вид 1 (ничего не гарантирует ход владельца): 7 строк** — 1–7.
-- **Вид 2 (владелец на своей полосе, или элемент ещё не запущен): 9 строк** — 8–16.
+- **Вид 2 (владелец на своей полосе, или элемент ещё не запущен): 10 строк** — 8–10a, 11–16.
 - **Вид 3 (соединение с полосой перед закрытием): 2 строки** — 17, 18.
 
-Всего 18 строк.
+Всего 19 способов (18 строк и 10a).

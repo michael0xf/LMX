@@ -1,0 +1,11 @@
+include: "<stddef.h>"
+S: (a :int 1, b :int 2)
+KStrPoi:
+    import: @layout
+    return: int
+    run:
+        x :S
+        y :@int x
+        z :@int y
+        return: 0
+end: KStrPoi

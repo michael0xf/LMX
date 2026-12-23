@@ -1,0 +1,10 @@
+include: "<stddef.h>"
+EdgeIntFloat:
+    import: @layout
+    return: int
+    run:
+        x :int -2000000001
+        y :float x
+        z :float y
+        return: 0
+end: EdgeIntFloat

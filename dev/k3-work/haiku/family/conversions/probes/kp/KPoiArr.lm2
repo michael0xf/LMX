@@ -1,0 +1,11 @@
+include: "<stddef.h>"
+KPoiArr:
+    import: @layout
+    return: int
+    run:
+        v :int 5
+        x :@int @v
+        y :[2]int x
+        z :[2]int y
+        return: 0
+end: KPoiArr

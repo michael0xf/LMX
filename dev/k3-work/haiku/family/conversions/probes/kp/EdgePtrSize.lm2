@@ -1,0 +1,11 @@
+include: "<stddef.h>"
+EdgePtrSize:
+    import: @layout
+    return: int
+    run:
+        v :int 5
+        x :@int @v
+        y :size_t x
+        z :size_t y
+        return: 0
+end: EdgePtrSize

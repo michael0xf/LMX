@@ -1,0 +1,11 @@
+include: "<stddef.h>"
+S: (a :int 1, b :int 2)
+KStrFlo:
+    import: @layout
+    return: int
+    run:
+        x :S
+        y :double x
+        z :double y
+        return: 0
+end: KStrFlo

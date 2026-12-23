@@ -1,0 +1,11 @@
+include: "<stddef.h>"
+S: (a :int 1, b :int 2)
+KIntStr:
+    import: @layout
+    return: int
+    run:
+        x :int 300
+        y :S x
+        z :S y
+        return: 0
+end: KIntStr

@@ -1,0 +1,11 @@
+include: "<stddef.h>"
+S: (a :int 1, b :int 2)
+KStrArr:
+    import: @layout
+    return: int
+    run:
+        x :S
+        y :[2]int x
+        z :[2]int y
+        return: 0
+end: KStrArr

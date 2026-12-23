@@ -1,0 +1,10 @@
+include: "<stddef.h>"
+KFloFlo:
+    import: @layout
+    return: int
+    run:
+        x :double 2.75
+        y :double x
+        z :double y
+        return: 0
+end: KFloFlo

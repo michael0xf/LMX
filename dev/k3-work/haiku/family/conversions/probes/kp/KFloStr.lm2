@@ -1,0 +1,11 @@
+include: "<stddef.h>"
+S: (a :int 1, b :int 2)
+KFloStr:
+    import: @layout
+    return: int
+    run:
+        x :double 2.75
+        y :S x
+        z :S y
+        return: 0
+end: KFloStr

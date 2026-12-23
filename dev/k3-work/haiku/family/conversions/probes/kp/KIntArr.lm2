@@ -1,0 +1,10 @@
+include: "<stddef.h>"
+KIntArr:
+    import: @layout
+    return: int
+    run:
+        x :int 300
+        y :[2]int x
+        z :[2]int y
+        return: 0
+end: KIntArr

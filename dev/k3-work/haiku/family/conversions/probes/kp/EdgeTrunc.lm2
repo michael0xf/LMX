@@ -1,0 +1,10 @@
+include: "<stddef.h>"
+EdgeTrunc:
+    import: @layout
+    return: int
+    run:
+        x :float 2.75
+        y :int x
+        z :int y
+        return: 0
+end: EdgeTrunc

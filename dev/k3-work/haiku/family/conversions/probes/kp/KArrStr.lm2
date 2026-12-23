@@ -1,0 +1,11 @@
+include: "<stddef.h>"
+S: (a :int 1, b :int 2)
+KArrStr:
+    import: @layout
+    return: int
+    run:
+        x :[2]int [1 2]
+        y :S x
+        z :S y
+        return: 0
+end: KArrStr

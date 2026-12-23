@@ -1,0 +1,11 @@
+include: "<stddef.h>"
+KPoiFlo:
+    import: @layout
+    return: int
+    run:
+        v :int 5
+        x :@int @v
+        y :double x
+        z :double y
+        return: 0
+end: KPoiFlo

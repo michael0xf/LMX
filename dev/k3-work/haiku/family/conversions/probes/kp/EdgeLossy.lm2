@@ -1,0 +1,10 @@
+include: "<stddef.h>"
+EdgeLossy:
+    import: @layout
+    return: int
+    run:
+        x :double 0.1
+        y :float x
+        z :float y
+        return: 0
+end: EdgeLossy

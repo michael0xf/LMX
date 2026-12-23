@@ -1,0 +1,10 @@
+include: "<stddef.h>"
+KIntInt:
+    import: @layout
+    return: int
+    run:
+        x :int 300
+        y :int x
+        z :int y
+        return: 0
+end: KIntInt

@@ -1,0 +1,10 @@
+include: "<stddef.h>"
+KArrPoi:
+    import: @layout
+    return: int
+    run:
+        x :[2]int [1 2]
+        y :@int x
+        z :@int y
+        return: 0
+end: KArrPoi

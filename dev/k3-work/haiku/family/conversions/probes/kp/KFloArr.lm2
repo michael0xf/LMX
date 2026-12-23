@@ -1,0 +1,10 @@
+include: "<stddef.h>"
+KFloArr:
+    import: @layout
+    return: int
+    run:
+        x :double 2.75
+        y :[2]int x
+        z :[2]int y
+        return: 0
+end: KFloArr

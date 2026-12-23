@@ -1,0 +1,10 @@
+include: "<stddef.h>"
+KIntFlo:
+    import: @layout
+    return: int
+    run:
+        x :int 300
+        y :double x
+        z :double y
+        return: 0
+end: KIntFlo

@@ -1,0 +1,30 @@
+program	expected by the table (reading)	observed
+IntInt	admit (built-in integer pair)	built and ran, run exit 0
+IntFlo	admit (row int->double, exact)	built and ran, run exit 0
+IntPoi	refuse (no row)	refused: the conversion table has no route from the TYPE of the initial value to the declared TYPE y in KIntPoi\run 
+IntArr	refuse (no row)	built and ran, run exit 0
+IntStr	refuse (no row)	refused: a form is not written yet: name_type y in KIntStr\run 
+FloInt	admit (row double->int, trunc)	built and ran, run exit 0
+FloFlo	admit (identity row double->double)	built and ran, run exit 0
+FloPoi	refuse (no row)	refused: the conversion table has no route from the TYPE of the initial value to the declared TYPE y in KFloPoi\run 
+FloArr	refuse (no row)	built and ran, run exit 0
+FloStr	refuse (no row)	refused: a form is not written yet: name_type y in KFloStr\run 
+PoiInt	refuse (no row; addr rows only for size_t)	built and ran, run exit 0
+PoiFlo	refuse (no row)	refused: the conversion table has no route from the TYPE of the initial value to the declared TYPE y in KPoiFlo\run 
+PoiPoi	open (not in the table: identity of the same pointer TYPE)	built and ran, run exit 0
+PoiArr	refuse (no row)	built and ran, run exit 0
+PoiStr	refuse (no row)	refused: a form is not written yet: name_type y in KPoiStr\run 
+ArrInt	refuse (no row)	refused: the conversion table has no route from the TYPE of the initial value to the declared TYPE y in KArrInt\run 
+ArrFlo	refuse (no row)	refused: the conversion table has no route from the TYPE of the initial value to the declared TYPE y in KArrFlo\run 
+ArrPoi	refuse (no row)	built and ran, run exit 0
+ArrArr	open (same Array TYPE, Array contract)	built and ran, run exit 0
+ArrStr	refuse (no row)	refused: a form is not written yet: name_type y in KArrStr\run 
+StrInt	refuse (no row)	refused: a form is not written yet: name_type x in KStrInt\run 
+StrFlo	refuse (no row)	refused: a form is not written yet: name_type x in KStrFlo\run 
+StrPoi	refuse (no row)	refused: a form is not written yet: name_type x in KStrPoi\run 
+StrArr	refuse (no row)	build error: /tmp/k3-family/kp-KStrArr-1798039072/product/lmx.c:57067: error: 'S' undeclared
+StrStr	open (same Structure TYPE)	refused: a form is not written yet: name_type x in KStrStr\run 
+EdgeLossy	refuse (209: loss of precision in double->float)	built and ran, run exit 0
+EdgeTrunc	admit (row float->int, trunc)	built and ran, run exit 0
+EdgePtrSize	open (addr rows between size_t and an address)	built and ran, run exit 0
+EdgeIntFloat	refuse (209: loss of precision in int->float)	built and ran, run exit 0

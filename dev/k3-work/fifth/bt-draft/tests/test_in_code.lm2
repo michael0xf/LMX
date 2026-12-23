@@ -1,0 +1,17 @@
+# a `test:` among the statements is listed and run by the build like one in DATA; nothing of it is in the C (LMX_semantics :1466, :1468)
+CheckInCode:
+    import: @layout
+    positive:
+        x :int
+        return: int
+        run:
+            return: x > 0
+    counted:
+        value :int 3
+        return: int
+        take:
+            test: value @CheckInCode\positive\run
+            return: value
+    return: int
+    run:
+        return: counted\take()

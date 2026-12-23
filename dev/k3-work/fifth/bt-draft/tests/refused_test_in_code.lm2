@@ -1,0 +1,17 @@
+# a `test:` among the statements that returns 0 stops the build
+CheckInCodeZero:
+    import: @layout
+    positive:
+        x :int
+        return: int
+        run:
+            return: x < 0
+    counted:
+        value :int 3
+        return: int
+        take:
+            test: value @CheckInCodeZero\positive\run
+            return: value
+    return: int
+    run:
+        return: counted\take()

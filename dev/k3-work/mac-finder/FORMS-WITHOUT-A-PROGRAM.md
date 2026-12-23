@@ -275,5 +275,81 @@
 - `[+: 1:]A` — grammar:1050, блок 57
 - `A [*(1:0)] B` — grammar:1051, блок 57
 
+## Глава 2. Строки блоков без строки в TABLE (70 из 462 не найдены в tests)
 
-*Глава 2 — в следующей выкладке.*
+Строка-проба: каждая непустая строка блока (кроме комментариев), сравнение текста как в главе 1. Много строк — части многострочных примеров и данные; это не формы в чистом виде.
+
+| строка блока | раздел (якорь) | книга:строка | блок | программа в tests |
+|---|---|---|---|---|
+| `"This part is XML-like tree data: nested named Structures."` | one-notation-for-data-and-marks | grammar:58 | 3 | none |
+| `columns: (serial "id") region           crop    (real "tons") (decimal "moisture")` | one-notation-for-data-and-marks | grammar:61 | 3 | none |
+| `1             "north field"    wheat   12.50         0.14` | one-notation-for-data-and-marks | grammar:63 | 3 | none |
+| `2             "south field"    corn    8.75          0.19` | one-notation-for-data-and-marks | grammar:64 | 3 | none |
+| `3             "east ridge"     barley  10.00         0.16` | one-notation-for-data-and-marks | grammar:65 | 3 | none |
+| `4             "river lowland"  rice    21.30         0.22` | one-notation-for-data-and-marks | grammar:66 | 3 | none |
+| `{style: title} {color: blue}` | one-notation-for-data-and-marks | grammar:78 | 4 | none |
+| `location: {color: green}` | one-notation-for-data-and-marks | grammar:88 | 4 | none |
+| `"This part is {red} marked {end} document data over ordinary Structures."` | one-notation-for-data-and-marks | grammar:92 | 4 | none |
+| `--- {end: blue}` | one-notation-for-data-and-marks | grammar:93 | 4 | none |
+| `columns: (serial "id") region           crop    (real "tons") (decimal "moisture")` | one-notation-for-data-and-marks | grammar:95 | 4 | none |
+| `{gray}           1             "north field"    wheat   12.50         0.14` | one-notation-for-data-and-marks | grammar:98 | 4 | none |
+| `{cyan}           2             "south field"    corn    8.75          0.19` | one-notation-for-data-and-marks | grammar:99 | 4 | none |
+| `{gray}           3             "east ridge"     barley  10.00         0.16` | one-notation-for-data-and-marks | grammar:100 | 4 | none |
+| `{cyan}           4             "river lowland"  rice    21.30         0.22` | one-notation-for-data-and-marks | grammar:101 | 4 | none |
+| ``++counter`` | exact-names | grammar:172 | 5 | none |
+| `str := "должен" "стоять" "пробел" ",не как в Си"` | ordinary-quotes | grammar:243 | 10 | none |
+| `(a bc d; efgh sdf; ddg g)` | fields-segments-and-missing-positions | grammar:383 | 20 | none |
+| `. ---` | one-tree-two-vertical-notations | grammar:474 | 26 | none |
+| `item: {color: red} value` | local-source-and-attachment | grammar:660 | 35 | none |
+| `x: "text{)}text{mix}"` | marks-inside-strings | grammar:697 | 37 | none |
+| `b: merge(@A @C)` | fields-and-nested-forms | grammar:716 | 38 | none |
+| `condition ? first() : second()` | the-?-and-form | grammar:776 | 41 | none |
+| `array :[](R)Model` | attached-groups | grammar:866 | 46 | none |
+| `data :[](2)@(3)` | attached-groups | grammar:868 | 46 | none |
+| `matrix :[][sizes[axis]]int` | square-prefixes | grammar:918 | 50 | none |
+| `another :[][length(row)]int` | square-prefixes | grammar:919 | 50 | none |
+| `measured :[rows()][cols + 1]int` | square-prefixes | grammar:920 | 50 | none |
+| `volume :[](3)int` | a-group-after-a-prefix | grammar:931 | 51 | none |
+| `shaped :[](sizes)int` | a-group-after-a-prefix | grammar:932 | 51 | none |
+| `plane :[]([2 3])int` | a-group-after-a-prefix | grammar:933 | 51 | none |
+| `[][]int: [1 2; 3 4; 5 6]` | nested-groups-and-segments | grammar:960 | 52 | none |
+| `[][]int: [[1 2] [3 4] [5 6]]` | nested-groups-and-segments | grammar:961 | 52 | none |
+| `Struct: [a b c] [a b d] [a b c d]` | nested-groups-and-segments | grammar:969 | 53 | none |
+| `Struct: (a b c) (a b d) (a b c d)` | nested-groups-and-segments | grammar:970 | 53 | none |
+| `arr[i][j][k]` | index-suffixes | grammar:997 | 55 | none |
+| `arr[index()]` | index-suffixes | grammar:998 | 55 | none |
+| `values[lo():hi():step()]` | colons-inside-a-suffix | grammar:1013 | 56 | none |
+| `values[::-1]` | colons-inside-a-suffix | grammar:1015 | 56 | none |
+| `values[(flag ? 1 : 2):6]` | colons-inside-a-suffix | grammar:1017 | 56 | none |
+| `a .(level())+ b` | the-depth-modifier | grammar:1031 | 57 | none |
+| `.(depth())method(a b)` | the-depth-modifier | grammar:1032 | 57 | none |
+| `(a b) := (copy(@Pair))` | groups-and-slices-around-an-operator | grammar:1142 | 59 | none |
+| `values[::-1] := values` | groups-and-slices-around-an-operator | grammar:1144 | 59 | none |
+| `values[:] := 0` | groups-and-slices-around-an-operator | grammar:1145 | 59 | none |
+| `matrix[:][:] .: row` | groups-and-slices-around-an-operator | grammar:1146 | 59 | none |
+| `Counter\steps := Counter\steps + x` | call-forms | semantics:919 | 17 | none |
+| `call(@(Step\add))` | call-forms | semantics:923 | 17 | none |
+| `WithHelper :: (x :int computeDefault(); Helper(internal :int 3), return: int)` | named-positional-signatures | semantics:981 | 19 | none |
+| `if: \position >= 3` | an-iterator-expressed-through-those-two-arguments | semantics:1215 | 26 | none |
+| `cycles\iterate: item :int numbers\next()` | an-iterator-expressed-through-those-two-arguments | semantics:1222 | 26 | none |
+| `iteration := (item :int numbers\next()),` | an-iterator-expressed-through-those-two-arguments | semantics:1245 | 27 | none |
+| `throws: copy(@(Unselected\fail\throws))` | example-evaluating-the-selected-branch | semantics:1653 | 33 | none |
+| `return: 1 ? 42 : Unselected\fail()` | example-evaluating-the-selected-branch | semantics:1654 | 33 | none |
+| `throws: copy(@`:=`\throws) ReceiverIndex` | example-copying-elements-and-passing-a-pointer | semantics:1865 | 36 | none |
+| `return: (destination[0] source[0] reference[0])` | example-copying-elements-and-passing-a-pointer | semantics:1871 | 36 | none |
+| `values :[][3]int [1 2 3 4 5 6]` | axis-requirements | semantics:1932 | 38 | none |
+| `values :[][]int [1 2 3; 4 5 6]` | axis-requirements | semantics:1933 | 38 | none |
+| `values :[][]int [[1 2 3] [4 5 6]]` | axis-requirements | semantics:1934 | 38 | none |
+| `@[]@: destination := @myStruct, source := @templates` | indexing-and-addresses | semantics:2040 | 39 | none |
+| `[]int: short := [1 2], longer := [1 2 3]` | inspecting-a-type | semantics:2069 | 40 | none |
+| `lmx: shortType := type(short), longerType := type(longer)` | inspecting-a-type | semantics:2070 | 40 | none |
+| `valueFields := sys.descriptor(obj)` | the-shared-description-of-a-type | semantics:2090 | 41 | none |
+| `typeInfo := sys.descriptor(savedType)` | the-shared-description-of-a-type | semantics:2091 | 41 | none |
+| `currentTypeInfo := sys.descriptor(type(obj))` | the-shared-description-of-a-type | semantics:2092 | 41 | none |
+| `primitiveTypeInfo := sys.descriptor(int)` | the-shared-description-of-a-type | semantics:2093 | 41 | none |
+| `copied :@ (copy(@SharedPair))` | shallow-copying | semantics:2399 | 50 | none |
+| `return: copied\right\value * 100 + SharedValue\value` | shallow-copying | semantics:2401 | 50 | none |
+| `merge(@Original @Replacement)` | a-merges-model-and-result-order | semantics:2415 | 51 | none |
+| `import: @Library @Other` | exposing-constant-declarations-with-import | semantics:2798 | 52 | none |
+
+Всего в главе 2: 70 строк без совпадения в tests.

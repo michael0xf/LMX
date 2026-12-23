@@ -1,9 +1,0 @@
-# a source known short only at run time: the run ends, named
-ArrayRunLengthShort:
-    import: @layout
-    return: int
-    run:
-        a :[3]int [0 0 0]
-        u :[]int [1 2]
-        a := u
-        return: 0

@@ -353,7 +353,7 @@ immutable:
                 return: 0
         ---
         # a `test:` form («`test` checks a condition stated by the program … A stored `test:` form remains data. It runs for the corresponding `satisfies` check or in the build-test phase», LMX_semantics.en.md
-        # 9.1.5): a Frame headed test, where no Structure named test is visible (that Frame is a call). A reference among its own fields hands the checking Structure (`@check`, `@Module\check`; «the checking
+        # 9.1.5): a Frame headed test, whose fields hold a reference, which hands the checking Structure (`@check`, `@Module\check`; «the checking
         # method receives an ordinary argument under its contract», so any other field may stand beside it); with none, a form that holds a declaration or a statement is a group of data or a method of that
         # name, and any other cannot be told and is not passed over. The first translator executes no check and never skips one (CORE 0.7): 1 for a check, 0 for any other cell
         state_cell_check_to_int:
@@ -367,16 +367,21 @@ immutable:
                 head :@KernelLmx Names\arena_slot\lookup(arena cell)
                 if: head = 0 || Printer\arena_name_word\equals(arena head "test") = 0
                     return: 0
+                frame_value :@KernelLmx (cast: (@KernelLmx) cell@)
+                cells :@@ (cast: (@@) frame_value\storage)
+                # «The name `test` is reserved» (LMX_semantics, the `test:` method): with a reference among its fields the Frame is a check whatever Structure of that
+                # name stands around (a folder of a build named test is one)
+                over :size_t 0U
+                while: over < length(frame_value)
+                    if: Walk\state_cell_check_to_int\reference(state cells + over) != 0
+                        return: 1
+                    over := over + 1U
                 state\named := 0
                 if: Walk\state_name_to_ref_lmx\structure(state head) != 0
                     return: 0
-                frame_value :@KernelLmx (cast: (@KernelLmx) cell@)
-                cells :@@ (cast: (@@) frame_value\storage)
                 worded :int 0
                 at :size_t 0U
                 while: at < length(frame_value)
-                    if: Walk\state_cell_check_to_int\reference(state cells + at) != 0
-                        return: 1
                     field :int Printer\arena_place\field(arena cells + at)
                     if: field = Printer\field\declaration || (field = Printer\field\record && Walk\state_slot_to_int\spelled(state cells + at) = 0)
                         worded := 1
@@ -444,6 +449,7 @@ immutable:
                     at := at + 1U
                 fields :@@ (cast: (@@) check\storage)
                 method :@KernelLmx 0
+                unknown :@KernelLmx 0
                 arguments :@KernelLmx Graph\arena_parent_count\create(arena 0 length(check))
                 if: arguments = 0
                     return: 2
@@ -461,9 +467,14 @@ immutable:
                         named :@KernelLmx Names\arena_slot\lookup(arena fields + at)
                         candidate :@byte Walk\state_structure_name_to_ref_byte\ready(state holder named)
                         if: candidate = 0
-                            return: 1
-                        given[count] := candidate
-                        count := count + 1U
+                            # a value the build does not have (a computed one) is checked once it is had (LMX_semantics :1339): not here. The check stands in the list
+                            # as not run, with the place's name; what is no name of a place is a form that is not written
+                            if: named = 0 || Printer\arena_place\field(arena fields + at) != Printer\field\atom
+                                return: 1
+                            unknown := named
+                        else:
+                            given[count] := candidate
+                            count := count + 1U
                     at := at + 1U
                 if: method = 0 || method\parent = 0
                     return: 1
@@ -477,7 +488,7 @@ immutable:
                     while: at < count
                         slots[at] := given[at]
                         at := at + 1U
-                item :@KernelLmx Graph\arena_parent_count\create(arena 0 4U)
+                item :@KernelLmx Graph\arena_parent_count\create(arena 0 5U)
                 if: item = 0
                     return: 2
                 parts :@@ (cast: (@@) item\storage)
@@ -485,6 +496,7 @@ immutable:
                 parts[1] := method\parent
                 parts[2] := method
                 parts[3] := exact
+                parts[4] := unknown
                 if: state\test_count >= state\test_room
                     room :size_t state\test_room * 2U + 8U
                     made :@ Walk\address_size_to_ref\wider((cast: (@) state\tests) state\test_count * sizeof(size_t) room * sizeof(size_t))
@@ -2854,7 +2866,7 @@ immutable:
                 needed_at :size_t 0U
                 while: needed_at < length(model)
                     if: Walk\state_cell_check_to_int\form(state needed_cells + needed_at) != 0
-                        listing :int 1
+                        listing :int 0
                         if: state\tests_wanted != 0
                             listing := Walk\state_holder_cell_to_int\listed(state model needed_cells + needed_at)
                         if: listing != 0
@@ -3042,6 +3054,13 @@ immutable:
                     if: text[at] = ' '
                         at := at + 1U
                 return: 0
+        ---
+        lmx_word_to_int:
+            name :@KernelLmx
+            return: int
+            # whether name is a TYPE word that heads a block which declares, `int: a b`: a TYPE of the system (the closed set of Types system) or `lmx`. The one place where the set stands
+            type_word:
+                return: Walk\lmx_text_to_int\among(name "void bool char schar uchar short ushort int uint long ulong longlong ulonglong float double ldouble size_t ptrdiff_t intptr_t uintptr_t wchar_t int8_t uint8_t int16_t uint16_t int32_t uint32_t int64_t uint64_t byte sbyte ssize_t lmx")
         ---
         state_node_to_int:
             state :@WalkState
@@ -3575,7 +3594,7 @@ immutable:
                 head :@KernelLmx Names\arena_slot\lookup(arena above)
                 if: head = 0
                     return: 0
-                if: levels = 0U && Builder\word\ats(head) = 0U && Walk\lmx_text_to_int\among(head "const context required immutable independent uninit") = 0 && Walk\lmx_text_to_int\among(head "void bool char schar uchar short ushort int uint long ulong longlong ulonglong float double ldouble size_t ptrdiff_t intptr_t uintptr_t wchar_t int8_t uint8_t int16_t uint16_t int32_t uint32_t int64_t uint64_t byte sbyte ssize_t lmx") = 0 && Printer\arena_name\composite(arena head) = 0 && Walk\state_door_to_ref_lmx\layout(state head) = 0 && Walk\state_block_to_int\assigned(state head block) = 0 && Walk\state_auto_holder_to_int\opens(state (cast: (@KernelLmx) slot@)\parent head) = 0
+                if: levels = 0U && Builder\word\ats(head) = 0U && Walk\lmx_text_to_int\among(head "const context required immutable independent uninit") = 0 && Walk\lmx_word_to_int\type_word(head) = 0 && Printer\arena_name\composite(arena head) = 0 && Walk\state_door_to_ref_lmx\layout(state head) = 0 && Walk\state_block_to_int\assigned(state head block) = 0 && Walk\state_auto_holder_to_int\opens(state (cast: (@KernelLmx) slot@)\parent head) = 0
                     return: 0
                 if: Printer\arena_place\field(arena above) != Printer\field\frame
                     return: 0
@@ -4364,7 +4383,7 @@ immutable:
                     return: 0
                 # the head of a Frame that is none of the words that make it hold declarations (a modifier, a TYPE of the system, a run of @ over a word, a head of parts) holds none: told by the word, with no
                 # classification of it and no reading of the body (the closed set of the system TYPEs is the 33 spellings of Types system; the modifiers those of Binding arena_name_to_int modifier)
-                if: levels = 0U && Builder\word\ats(head) = 0U && Walk\lmx_text_to_int\among(head "const context required immutable independent uninit") = 0 && Walk\lmx_text_to_int\among(head "void bool char schar uchar short ushort int uint long ulong longlong ulonglong float double ldouble size_t ptrdiff_t intptr_t uintptr_t wchar_t int8_t uint8_t int16_t uint16_t int32_t uint32_t int64_t uint64_t byte sbyte ssize_t lmx") = 0 && Printer\arena_name\composite(arena head) = 0 && Walk\state_door_to_ref_lmx\layout(state head) = 0 && Walk\state_block_to_int\assigned(state head block) = 0 && Walk\state_auto_holder_to_int\opens(state owner head) = 0
+                if: levels = 0U && Builder\word\ats(head) = 0U && Walk\lmx_text_to_int\among(head "const context required immutable independent uninit") = 0 && Walk\lmx_word_to_int\type_word(head) = 0 && Printer\arena_name\composite(arena head) = 0 && Walk\state_door_to_ref_lmx\layout(state head) = 0 && Walk\state_block_to_int\assigned(state head block) = 0 && Walk\state_auto_holder_to_int\opens(state owner head) = 0
                     return: 0
                 if: asked\kind != Printer\field\frame
                     return: 0
@@ -4517,11 +4536,8 @@ immutable:
                                 state\ret_word := 1
                     if: Printer\arena_place\field(arena inner + at) = Printer\field\frame && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena inner + at) "context") != 0
                         return: Walk\state_form_to_int\note(state "context_chain")
-                    if: Walk\state_cell_check_to_int\form(state inner + at) != 0
-                        state\wanted := 0
-                        return: Walk\state_form_to_int\note(state "test (a check that the build-test phase would execute)")
                     # a statement of the method is looked at before it is written: a local read before anything gives it a value is refused by its name, and the statement is named
-                    if: looking != 0
+                    if: looking != 0 && Walk\state_cell_check_to_int\form(state inner + at) = 0
                         state\statement_cell := inner + at
                         unset_answer :int Walk\state_unset_to_int\cell(state (inner + at) state\unset_names state\unset_count 0)
                         if: unset_answer != 0
@@ -4998,6 +5014,13 @@ immutable:
                 return: 0
             # a statement at `indent`. Where a call that can fail stands inside a larger expression of it, what was written is taken back and the statement is written again after that call (fault_inner)
             statement:
+                # A `test:` AMONG THE STATEMENTS is the association it is in DATA (LMX_semantics :1466, :1468): it is listed for the build-test phase and nothing of it goes
+                # into the C. An asker with no place for the checks (sys.translate, :3779) runs none: the method is translated as without the line
+                if: Walk\state_cell_check_to_int\form(state slot) != 0
+                    if: state\tests_wanted != 0 && Walk\state_holder_cell_to_int\listed(state state\method\parent slot) != 0
+                        state\wanted := 0
+                        return: Walk\state_form_to_int\note(state "test (a check that the build-test phase would execute)")
+                    return: 0
                 state\fault_inner := 0
                 from :size_t text\used
                 heads_used :size_t 0U
@@ -5061,6 +5084,10 @@ immutable:
                         return: 0
                     if: WalkText\arena_slot_array_to_int\array(arena slot) != 0
                         return: Walk\state_slot_indent_text_to_int\array_local(state slot indent text)
+                    # a local written as a finished value (`uint :int 2`) is a declaration too: a name that L1 reads as a system TYPE is refused here as on the other paths, not printed into a C that does not build
+                    if: name != 0 && Walk\state_label_to_int\word(state name) != 0
+                        state\wanted := name
+                        return: Walk\state_form_to_int\note(state "local_is_a_word")
                     # a record of a pointer to a data Structure holds `0` and is written by the header's address
                     if: Walk\state_model_to_ref_lmx\of_cell(state 0 slot) != 0
                         LowerOut\text_count_to_int\spaces(text indent)
@@ -5900,11 +5927,12 @@ immutable:
                 check_at :size_t 0U
                 while: check_at < length(holder)
                     if: Walk\state_cell_check_to_int\form(state checked_cells + check_at) != 0
-                        state\wanted := 0
-                        listing :int 1
+                        # an asker with no place for the checks (sys.translate, LMX_semantics :3779) runs none and translates
+                        listing :int 0
                         if: state\tests_wanted != 0
                             listing := Walk\state_holder_cell_to_int\listed(state holder checked_cells + check_at)
                         if: listing != 0
+                            state\wanted := 0
                             Walk\state_form_to_int\note(state "test (a check that the build-test phase would execute)")
                             return: 1
                     check_at := check_at + 1U

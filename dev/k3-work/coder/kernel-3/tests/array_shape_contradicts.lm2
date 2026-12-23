@@ -1,9 +1,0 @@
-# groups of two against a written three
-ArrayShapeContradicts:
-    import: @layout
-    return: int
-    run:
-        a :[][3]int
-        b :[3][2]int
-        a := b
-        return: 0

@@ -19,11 +19,15 @@ One C function for each pair (method, T) that the calls reach (D, from S:3381). 
 whole function. The mask `lm_absent` stands where it stands today.
 
 ```c
-static int    Identity_identity_int(int arg);        /* got :int Identity\identity(5)            */
-static double Identity_identity_double(double arg);  /* x :double 2.5, then Identity\identity(x) */
+int    l_Identity_identity__int_<hash>(int arg);        /* got :int Identity\identity(5)            */
+double l_Identity_identity__double_<hash>(double arg);  /* x :double 2.5, then Identity\identity(x) */
 ```
 
-The end of the name is D: `L1CName` gives one name to one path, so the C spelling of T has to enter the path it is given.
+This does not break his word of 16 December (one C function for a method; the graph is data and no code): what grows is the number of signatures the calls ask for, not the graph.
+
+The name, by `kernel/l1_cname.lm2` (`l_`, the readable part of the path, `_`, the hash of the whole path): the path given to `L1CName\name` is the path of the method, and after it, only where the method
+has an automatic T, a space and the TYPE as written, `Identity\identity :int`. The hash is of the whole, so two T give two names, and one pair has one name wherever it is written. Every other method keeps the
+name it has, so what is taken from the kernel by name (`splice.lm2`) does not change.
 
 ## What is known at translation
 
@@ -64,9 +68,9 @@ through a pointer; `call_result run`, T from an `lmx` whose value only the run k
 
 The values are mine from his rules; the book gives none for these calls. **The program `e071` is wrong:** `LikeSample\identity(2.5)` fills `sample`, the first input, and leaves `arg` without a value.
 
-## Slices
+## Slices, in the order of `opus`
 
-1. 71: `type(name)` as a TYPE head; no variants. 2. 69 and 70: T, the pair (method, T), machine TYPEs. 3. 74: `nil`, after `required` in CODE.
+1. 71 alone: `type(name)` as a TYPE head; no variants. 2. 69 and 70: T, the pair (method, T), machine TYPEs. 3. 74: `nil`, after `required` in CODE.
 
 ## Open
 

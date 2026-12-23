@@ -50,13 +50,13 @@ Array assignment copies elements into existing storage. The destination's header
 
 Native implementations are associated with Structures through the arena table “Structure address → native implementation description”. Compilation adds no service fields to an executable Structure or `catch`. A signature declared with `::` describes a call but has no body or native entry of its own. [Compilation contract](LMX_semantics.en.md#explicit-compilation).
 
-### `lmx` links and address Arrays
+### Pointers of TYPE `lmx`, links and address Arrays
 
-The `lmx` type denotes an **lmx-link**, a reference to an existing LMX Structure. Copying the link retains its target without creating another header. In an argument list, its target is processed within its own region under [the common Expression rules](EXPRESSION_ALGORITHM.md#expression-data-group).
+The `lmx` type is a typed pointer to any LMX Structure (`@Point` points to a `Point` only, a single `@` is a void pointer); a **link** is the mention of a Structure by its name, the atom `Struct`. Copying the pointer retains its target without creating another header. In an argument list, its target is processed within its own region under [the common Expression rules](EXPRESSION_ALGORITHM.md#expression-data-group).
 
-`@link` takes the address of the link variable’s place, like `@p` for any other pointer variable. `@Struct` addresses a directly named Structure itself. Postfix `@` dereferences; `@link@` returns the link value. Address taking binds more tightly than dereferencing, which binds more tightly than a path transition.
+`@ptr`, where `ptr :lmx @Struct`, takes the address of the variable’s place, like `@p` for any other pointer variable. `@Struct` addresses a directly named Structure itself. Postfix `@` dereferences; `@ptr@` returns the pointer stored there. Address taking binds more tightly than dereferencing, which binds more tightly than a path transition.
 
-Elements of `[]lmx` are lmx-links; elements of `[]@` are ordinary pointers; elements of `[]int` are numbers. Dense elements have no individual `{type value}` prefix. Structure storage instead holds addresses of separate typed records' value parts. A name belongs to the **value address** stored in a graph slot. A named dense element uses its own element address in the same table.
+Elements of `[]lmx` are pointers to Structures; elements of `[]@` are pointers without a target type; elements of `[]int` are numbers. Dense elements have no individual `{type value}` prefix. Structure storage instead holds addresses of separate typed records' value parts. A name belongs to the **value address** stored in a graph slot. A named dense element uses its own element address in the same table.
 
 This explains the distinction between writes. Named access changes the admitted value of the selected typed record. Writing through the raw `[]@` view of graph storage replaces the stored value address, so graph-name lookup reads the new target's name. Conversion from `lmx` to `[]@` is admitted; the reverse requires validation of the graph addresses. An Array pointer supports Array operations without another header, but indexing alone does not enable `lmx` expansion. [Storage contract](ARRAY_STORAGE.en.md#direct-storage).
 
@@ -309,7 +309,7 @@ A pointer supports its target's admitted operations. Assignment obtains the righ
 
 Zero passes the same address admission and resets the pointer. Failure does not become an attempt to store the number in the target value. If the right side is an Array value, its elements are copied into the target Array's existing storage. A pointer on the right is not dereferenced to find another interpretation.
 
-The full receiving requirement remains at every pointer depth. An uninitialized or null target supplies no write-through place. `lmx-link` has distinct type and translation rules; `@link` addresses its variable’s place under the common address-taking rule. [Pointer assignment](LMX_semantics.en.md#pointer-assignment).
+The full receiving requirement remains at every pointer depth. An uninitialized or null target supplies no write-through place. A variable of type `lmx` is such a pointer too: `@ptr` addresses the variable’s place under the common address-taking rule. [Pointer assignment](LMX_semantics.en.md#pointer-assignment).
 
 See [declaration](ARRAY_STORAGE.en.md#array-declaration),
 [fixed/dynamic](ARRAY_STORAGE.en.md#fixed-and-dynamic),
@@ -962,7 +962,7 @@ Hidden transport of a caller-place address remains a native implementation detai
 
 C argument types use the ordinary complete TYPE descriptions. A machine type keeps the selected target's C99 representation; a foreign `c.T` or generated native alias keeps its exact header declaration. Library annotations and callback declaration macros are resolved from that declaration. A non-C99 type names its concrete provider or conversion code in the [type registry](../core_catalog/types/README.en.md#type-registry); `real`, `decimal` and `bigint` retain their stated numeric profiles.
 
-For C `...`, the adapter receives one ordinary Array argument, `varargs :[]lmx`: an Array of lmx-links to typed Structures. Its native specialization reads the elements in order and forms the finite C argument list with C default argument promotions. The Array remains one LMX actual; no new type or implicit group expansion is introduced. The [type guide](../core_catalog/types/README.en.md#c-varargs) links this conversion to the ordinary C-call emitter. Native `c.va_list` is separate `<stdarg.h>` state with its valid native activation and `va_start`/`va_copy`/`va_end` lifecycle; casting the Array does not create it.
+For C `...`, the adapter receives one ordinary Array argument, `varargs :[]lmx`: an Array of pointers to typed Structures. Its native specialization reads the elements in order and forms the finite C argument list with C default argument promotions. The Array remains one LMX actual; no new type or implicit group expansion is introduced. The [type guide](../core_catalog/types/README.en.md#c-varargs) links this conversion to the ordinary C-call emitter. Native `c.va_list` is separate `<stdarg.h>` state with its valid native activation and `va_start`/`va_copy`/`va_end` lifecycle; casting the Array does not create it.
 
 <a id="lowlevel-expression"></a>
 ## 21. Machine expressions and ordinary operand methods

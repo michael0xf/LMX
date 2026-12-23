@@ -9,7 +9,7 @@
 **The rules that the code below relies on stand in one place each:**
 
 - an Array: its declaration, fixed and dynamic storage, assignment by elements — [L2 §6.1](L2_spec_en.md#array-capacity), [TYPE materialization](ARRAY_STORAGE.en.md#type-materialization);
-- an `lmx` link, `@link` and `@Struct`, an ordinary pointer and its assignment — [lmx-link](LMX_semantics.en.md#lmx-link), [pointer assignment](../../html/LMX_semantics.en.md#pointer-assignment);
+- a link (the mention `Struct`) and `@Struct`, a variable `ptr :lmx @Struct` and `@ptr`, an ordinary pointer and its assignment — [lmx-link](LMX_semantics.en.md#lmx-link), [pointer assignment](../../html/LMX_semantics.en.md#pointer-assignment);
 - the inputs and the frame of a call — [L2 §11](L2_spec_en.md#retained-data-frame);
 - what declares a variable, `type(x)`, `choose` and `dispatch` — [L2 §2.2](L2_spec_en.md#get-descriptor).
 

@@ -671,7 +671,9 @@ immutable:
                 word :@KernelLmx Names\arena_slot\lookup(arena slot)
                 actuals :@KernelLmx holder
                 callee :@KernelLmx 0
-                here :@KernelLmx state\frame\group
+                # `(cast: (T) x)` is no call
+                if: Printer\arena_name_word\equals(arena word "cast") != 0
+                    return: casted()
                 if: Printer\arena_name_word\equals(arena word "\\") != 0
                     steps :@@ (cast: (@@) holder\storage)
                     if: length(holder) < 2U
@@ -683,10 +685,8 @@ immutable:
                             return: met
                         return: Interpreter\state_record_value_to_int\loaded(state state\target state\answer)
                     start :@KernelLmx Names\arena_slot\lookup(arena steps)
-                    base :@KernelLmx 0
-                    while: here != 0 && base = 0
-                        base := Interpreter\structure_name_to_ref_lmx\field(arena here start)
-                        here := here\parent
+                    # the first name is asked of the walk, which sees what an `import` exposes and what stands in a modifier's block
+                    base :@KernelLmx Interpreter\state_name_to_ref_lmx\modeled(state start)
                     i :size_t 1U
                     while: base != 0 && i + 1U < length(holder)
                         base := Interpreter\structure_name_to_ref_lmx\field(arena base Names\arena_slot\lookup(arena steps + i))
@@ -695,9 +695,7 @@ immutable:
                     if: base != 0
                         callee := Interpreter\structure_name_to_ref_lmx\field(arena base Names\arena_slot\lookup(arena steps + length(holder) - 1U))
                 else:
-                    while: here != 0 && callee = 0
-                        callee := Interpreter\structure_name_to_ref_lmx\field(arena here word)
-                        here := here\parent
+                    callee := Interpreter\state_name_to_ref_lmx\modeled(state word)
                 if: callee = 0 || callee\parent = 0
                     return: Interpreter\state_rule_to_int\refuse(state "a call of what is not one method of the program is not interpreted yet")
                 cells :@@ (cast: (@@) actuals\storage)
@@ -773,6 +771,34 @@ immutable:
                 Memory\address\free(present)
                 state\top := from
                 return: flow
+            # `(cast: (T) x)`: the value of x as one of TYPE T: a pointer keeps its address under the new pointer TYPE, an integer keeps the low bits (:209), and an
+            # address read as an integer is its number
+            casted:
+                arena :@KernelArena state\arena
+                holder :@KernelLmx (cast: (@KernelLmx) slot@)
+                cells :@@ (cast: (@@) holder\storage)
+                if: length(holder) != 2U || Printer\arena_place\field(arena cells) != Printer\field\group
+                    return: Interpreter\state_rule_to_int\refuse(state "a cast of this form is not interpreted yet")
+                over :@KernelLmx (cast: (@KernelLmx) cells[0])
+                kind :@KernelLmx 0
+                # a word, or the Frame `@` over one
+                if: length(over) = 1U
+                    kind := Interpreter\state_slot_to_ref_lmx\spelled(state (cast: (@@) over\storage))
+                if: kind = 0
+                    return: Interpreter\state_rule_to_int\refuse(state "a cast to this TYPE is not interpreted yet")
+                flow :int Interpreter\state_slot_to_int\computed(state cells + 1U)
+                if: flow != Interpreter\flows\next
+                    return: flow
+                answer :@StaticValue state\answer
+                if: Interpreter\state_type_to_int\pointered(state kind) != 0
+                    answer\type := kind
+                    return: Interpreter\flows\next
+                if: Interpreter\state_type_to_int\pointered(state answer\type) != 0
+                    answer\type := 0
+                record :@byte Interpreter\state_type_value_to_ref_byte\record(state kind answer)
+                if: record = 0
+                    return: Interpreter\state_rule_to_int\refuse(state "a cast to this TYPE is not interpreted yet")
+                return: Interpreter\state_record_value_to_int\loaded(state record answer)
             # a place declared with a value: a record the graph holds is its source, or the expression after the TYPE is; the place gets a record of its own
             declared:
                 arena :@KernelArena state\arena

@@ -883,3 +883,21 @@ the table too. So not the parser's children alone need the rows.
   against the trace.
 
 **Lesson.** Before ruling who needs a table, list its readers. I named the Reader and forgot the writer.
+
+## 18p. 18o withdrawn: fromLmx and toLmx are the services' work (the author, 18 Dec; shown by Opus, 23 Dec)
+
+LMX_blog/2026-12-18-names-only-in-tool-threads-native-default.md: «ТАБЛИЦА ИМЕН ИСПОЛЬЗУЕТСЯ ТОЛЬКО В fromLmx toLmx,
+А ЭТО ДЕЛАЮТ СИСТЕМНЫЕ УТИЛИТЫ КОТОРЫЕ САМИ В СВОИХ L3 THREAD»; «НЕ СУЙТЕ В КАЖДЫЙ АКТОР ВСЕ ЯДРО»; «Можно independent
+immutable какие-то части -- делайте, нельзя --не делайте пока, отдавайте через message».
+- Withdrawn: 18o's ruling (the `independent` road, the table waiting for the cut) and my question to the author.
+  «Printing goes through no service» had no ground: the author names toLmx beside fromLmx.
+- Standing again: 18i, «language reading goes one road, the parser service»; printing goes the same road. An ordinary
+  Thread asks by a Message. layout.lm2:69 is right; sys.lm2:17 (reading in place) is the stale shortcut.
+- The rows are ordinary data of the services, given at their making by the one copier. Nothing inherited.
+- The stub reads in place at the start. The tool being those services in one Thread is today's stage, not a rule.
+- Conditions (D, mine): no switch inside `sys\fromLmx`/`sys\toLmx`, they always ask, and a context with no service
+  reference refuses truthfully (html :2862); one ask of one shape, by the one copier both ways; the service is made
+  once for a context, not per Thread. Hand-over of ownership in place of a copy: later, when a measure asks.
+
+**Lesson.** The author's blog is searched for the SUBJECT (fromLmx, toLmx, services) before a question goes to him.
+I searched the site and my notes and not `LMX_blog/`.

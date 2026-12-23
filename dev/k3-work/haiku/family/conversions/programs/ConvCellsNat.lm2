@@ -1,0 +1,1424 @@
+include: "<stddef.h>"
+ConvCellsNat:
+    import: @layout
+    return: int
+    run:
+        Platform\text_code\line("cell", 61)
+        x61 :char -100
+        y61 :char x61
+        e61 :char -100
+        if: y61 != e61
+            Platform\text_code\line("differs", 61)
+        Platform\text_code\line("cell", 62)
+        x62 :char -100
+        y62 :char 0
+        y62 := x62
+        e62 :char -100
+        if: y62 != e62
+            Platform\text_code\line("differs", 62)
+        Platform\text_code\line("cell", 64)
+        x64 :char -100
+        y64 :short x64
+        e64 :short -100
+        if: y64 != e64
+            Platform\text_code\line("differs", 64)
+        Platform\text_code\line("cell", 65)
+        x65 :char -100
+        y65 :short 0
+        y65 := x65
+        e65 :short -100
+        if: y65 != e65
+            Platform\text_code\line("differs", 65)
+        Platform\text_code\line("cell", 67)
+        x67 :char -100
+        y67 :int x67
+        e67 :int -100
+        if: y67 != e67
+            Platform\text_code\line("differs", 67)
+        Platform\text_code\line("cell", 68)
+        x68 :char -100
+        y68 :int 0
+        y68 := x68
+        e68 :int -100
+        if: y68 != e68
+            Platform\text_code\line("differs", 68)
+        Platform\text_code\line("cell", 70)
+        x70 :char -100
+        y70 :long x70
+        e70 :long -100
+        if: y70 != e70
+            Platform\text_code\line("differs", 70)
+        Platform\text_code\line("cell", 71)
+        x71 :char -100
+        y71 :long 0
+        y71 := x71
+        e71 :long -100
+        if: y71 != e71
+            Platform\text_code\line("differs", 71)
+        Platform\text_code\line("cell", 73)
+        x73 :char -100
+        y73 :int8_t x73
+        e73 :int8_t -100
+        if: y73 != e73
+            Platform\text_code\line("differs", 73)
+        Platform\text_code\line("cell", 74)
+        x74 :char -100
+        y74 :int8_t 0
+        y74 := x74
+        e74 :int8_t -100
+        if: y74 != e74
+            Platform\text_code\line("differs", 74)
+        Platform\text_code\line("cell", 76)
+        x76 :char -100
+        y76 :int16_t x76
+        e76 :int16_t -100
+        if: y76 != e76
+            Platform\text_code\line("differs", 76)
+        Platform\text_code\line("cell", 77)
+        x77 :char -100
+        y77 :int16_t 0
+        y77 := x77
+        e77 :int16_t -100
+        if: y77 != e77
+            Platform\text_code\line("differs", 77)
+        Platform\text_code\line("cell", 85)
+        x85 :char -100
+        y85 :uint8_t x85
+        e85 :uint8_t 156U
+        if: y85 != e85
+            Platform\text_code\line("differs", 85)
+        Platform\text_code\line("cell", 86)
+        x86 :char -100
+        y86 :uint8_t 0U
+        y86 := x86
+        e86 :uint8_t 156U
+        if: y86 != e86
+            Platform\text_code\line("differs", 86)
+        Platform\text_code\line("cell", 88)
+        x88 :char -100
+        y88 :uint16_t x88
+        e88 :uint16_t 65436U
+        if: y88 != e88
+            Platform\text_code\line("differs", 88)
+        Platform\text_code\line("cell", 89)
+        x89 :char -100
+        y89 :uint16_t 0U
+        y89 := x89
+        e89 :uint16_t 65436U
+        if: y89 != e89
+            Platform\text_code\line("differs", 89)
+        Platform\text_code\line("cell", 97)
+        x97 :char -100
+        y97 :uint x97
+        e97 :uint 4294967196U
+        if: y97 != e97
+            Platform\text_code\line("differs", 97)
+        Platform\text_code\line("cell", 98)
+        x98 :char -100
+        y98 :uint 0U
+        y98 := x98
+        e98 :uint 4294967196U
+        if: y98 != e98
+            Platform\text_code\line("differs", 98)
+        Platform\text_code\line("cell", 118)
+        x118 :short -30001
+        y118 :char x118
+        e118 :char -49
+        if: y118 != e118
+            Platform\text_code\line("differs", 118)
+        Platform\text_code\line("cell", 119)
+        x119 :short -30001
+        y119 :char 0
+        y119 := x119
+        e119 :char -49
+        if: y119 != e119
+            Platform\text_code\line("differs", 119)
+        Platform\text_code\line("cell", 121)
+        x121 :short -30001
+        y121 :short x121
+        e121 :short -30001
+        if: y121 != e121
+            Platform\text_code\line("differs", 121)
+        Platform\text_code\line("cell", 122)
+        x122 :short -30001
+        y122 :short 0
+        y122 := x122
+        e122 :short -30001
+        if: y122 != e122
+            Platform\text_code\line("differs", 122)
+        Platform\text_code\line("cell", 124)
+        x124 :short -30001
+        y124 :int x124
+        e124 :int -30001
+        if: y124 != e124
+            Platform\text_code\line("differs", 124)
+        Platform\text_code\line("cell", 125)
+        x125 :short -30001
+        y125 :int 0
+        y125 := x125
+        e125 :int -30001
+        if: y125 != e125
+            Platform\text_code\line("differs", 125)
+        Platform\text_code\line("cell", 127)
+        x127 :short -30001
+        y127 :long x127
+        e127 :long -30001
+        if: y127 != e127
+            Platform\text_code\line("differs", 127)
+        Platform\text_code\line("cell", 128)
+        x128 :short -30001
+        y128 :long 0
+        y128 := x128
+        e128 :long -30001
+        if: y128 != e128
+            Platform\text_code\line("differs", 128)
+        Platform\text_code\line("cell", 130)
+        x130 :short -30001
+        y130 :int8_t x130
+        e130 :int8_t -49
+        if: y130 != e130
+            Platform\text_code\line("differs", 130)
+        Platform\text_code\line("cell", 131)
+        x131 :short -30001
+        y131 :int8_t 0
+        y131 := x131
+        e131 :int8_t -49
+        if: y131 != e131
+            Platform\text_code\line("differs", 131)
+        Platform\text_code\line("cell", 133)
+        x133 :short -30001
+        y133 :int16_t x133
+        e133 :int16_t -30001
+        if: y133 != e133
+            Platform\text_code\line("differs", 133)
+        Platform\text_code\line("cell", 134)
+        x134 :short -30001
+        y134 :int16_t 0
+        y134 := x134
+        e134 :int16_t -30001
+        if: y134 != e134
+            Platform\text_code\line("differs", 134)
+        Platform\text_code\line("cell", 142)
+        x142 :short -30001
+        y142 :uint8_t x142
+        e142 :uint8_t 207U
+        if: y142 != e142
+            Platform\text_code\line("differs", 142)
+        Platform\text_code\line("cell", 143)
+        x143 :short -30001
+        y143 :uint8_t 0U
+        y143 := x143
+        e143 :uint8_t 207U
+        if: y143 != e143
+            Platform\text_code\line("differs", 143)
+        Platform\text_code\line("cell", 145)
+        x145 :short -30001
+        y145 :uint16_t x145
+        e145 :uint16_t 35535U
+        if: y145 != e145
+            Platform\text_code\line("differs", 145)
+        Platform\text_code\line("cell", 146)
+        x146 :short -30001
+        y146 :uint16_t 0U
+        y146 := x146
+        e146 :uint16_t 35535U
+        if: y146 != e146
+            Platform\text_code\line("differs", 146)
+        Platform\text_code\line("cell", 154)
+        x154 :short -30001
+        y154 :uint x154
+        e154 :uint 4294937295U
+        if: y154 != e154
+            Platform\text_code\line("differs", 154)
+        Platform\text_code\line("cell", 155)
+        x155 :short -30001
+        y155 :uint 0U
+        y155 := x155
+        e155 :uint 4294937295U
+        if: y155 != e155
+            Platform\text_code\line("differs", 155)
+        Platform\text_code\line("cell", 175)
+        x175 :int -2000000001
+        y175 :char x175
+        e175 :char -1
+        if: y175 != e175
+            Platform\text_code\line("differs", 175)
+        Platform\text_code\line("cell", 176)
+        x176 :int -2000000001
+        y176 :char 0
+        y176 := x176
+        e176 :char -1
+        if: y176 != e176
+            Platform\text_code\line("differs", 176)
+        Platform\text_code\line("cell", 178)
+        x178 :int -2000000001
+        y178 :short x178
+        e178 :short 27647
+        if: y178 != e178
+            Platform\text_code\line("differs", 178)
+        Platform\text_code\line("cell", 179)
+        x179 :int -2000000001
+        y179 :short 0
+        y179 := x179
+        e179 :short 27647
+        if: y179 != e179
+            Platform\text_code\line("differs", 179)
+        Platform\text_code\line("cell", 181)
+        x181 :int -2000000001
+        y181 :int x181
+        e181 :int -2000000001
+        if: y181 != e181
+            Platform\text_code\line("differs", 181)
+        Platform\text_code\line("cell", 182)
+        x182 :int -2000000001
+        y182 :int 0
+        y182 := x182
+        e182 :int -2000000001
+        if: y182 != e182
+            Platform\text_code\line("differs", 182)
+        Platform\text_code\line("cell", 184)
+        x184 :int -2000000001
+        y184 :long x184
+        e184 :long -2000000001
+        if: y184 != e184
+            Platform\text_code\line("differs", 184)
+        Platform\text_code\line("cell", 185)
+        x185 :int -2000000001
+        y185 :long 0
+        y185 := x185
+        e185 :long -2000000001
+        if: y185 != e185
+            Platform\text_code\line("differs", 185)
+        Platform\text_code\line("cell", 187)
+        x187 :int -2000000001
+        y187 :int8_t x187
+        e187 :int8_t -1
+        if: y187 != e187
+            Platform\text_code\line("differs", 187)
+        Platform\text_code\line("cell", 188)
+        x188 :int -2000000001
+        y188 :int8_t 0
+        y188 := x188
+        e188 :int8_t -1
+        if: y188 != e188
+            Platform\text_code\line("differs", 188)
+        Platform\text_code\line("cell", 190)
+        x190 :int -2000000001
+        y190 :int16_t x190
+        e190 :int16_t 27647
+        if: y190 != e190
+            Platform\text_code\line("differs", 190)
+        Platform\text_code\line("cell", 191)
+        x191 :int -2000000001
+        y191 :int16_t 0
+        y191 := x191
+        e191 :int16_t 27647
+        if: y191 != e191
+            Platform\text_code\line("differs", 191)
+        Platform\text_code\line("cell", 199)
+        x199 :int -2000000001
+        y199 :uint8_t x199
+        e199 :uint8_t 255U
+        if: y199 != e199
+            Platform\text_code\line("differs", 199)
+        Platform\text_code\line("cell", 200)
+        x200 :int -2000000001
+        y200 :uint8_t 0U
+        y200 := x200
+        e200 :uint8_t 255U
+        if: y200 != e200
+            Platform\text_code\line("differs", 200)
+        Platform\text_code\line("cell", 202)
+        x202 :int -2000000001
+        y202 :uint16_t x202
+        e202 :uint16_t 27647U
+        if: y202 != e202
+            Platform\text_code\line("differs", 202)
+        Platform\text_code\line("cell", 203)
+        x203 :int -2000000001
+        y203 :uint16_t 0U
+        y203 := x203
+        e203 :uint16_t 27647U
+        if: y203 != e203
+            Platform\text_code\line("differs", 203)
+        Platform\text_code\line("cell", 211)
+        x211 :int -2000000001
+        y211 :uint x211
+        e211 :uint 2294967295U
+        if: y211 != e211
+            Platform\text_code\line("differs", 211)
+        Platform\text_code\line("cell", 212)
+        x212 :int -2000000001
+        y212 :uint 0U
+        y212 := x212
+        e212 :uint 2294967295U
+        if: y212 != e212
+            Platform\text_code\line("differs", 212)
+        Platform\text_code\line("cell", 232)
+        x232 :long -8589934597
+        y232 :char x232
+        e232 :char -5
+        if: y232 != e232
+            Platform\text_code\line("differs", 232)
+        Platform\text_code\line("cell", 233)
+        x233 :long -8589934597
+        y233 :char 0
+        y233 := x233
+        e233 :char -5
+        if: y233 != e233
+            Platform\text_code\line("differs", 233)
+        Platform\text_code\line("cell", 235)
+        x235 :long -8589934597
+        y235 :short x235
+        e235 :short -5
+        if: y235 != e235
+            Platform\text_code\line("differs", 235)
+        Platform\text_code\line("cell", 236)
+        x236 :long -8589934597
+        y236 :short 0
+        y236 := x236
+        e236 :short -5
+        if: y236 != e236
+            Platform\text_code\line("differs", 236)
+        Platform\text_code\line("cell", 238)
+        x238 :long -8589934597
+        y238 :int x238
+        e238 :int -5
+        if: y238 != e238
+            Platform\text_code\line("differs", 238)
+        Platform\text_code\line("cell", 239)
+        x239 :long -8589934597
+        y239 :int 0
+        y239 := x239
+        e239 :int -5
+        if: y239 != e239
+            Platform\text_code\line("differs", 239)
+        Platform\text_code\line("cell", 241)
+        x241 :long -8589934597
+        y241 :long x241
+        e241 :long -8589934597
+        if: y241 != e241
+            Platform\text_code\line("differs", 241)
+        Platform\text_code\line("cell", 242)
+        x242 :long -8589934597
+        y242 :long 0
+        y242 := x242
+        e242 :long -8589934597
+        if: y242 != e242
+            Platform\text_code\line("differs", 242)
+        Platform\text_code\line("cell", 244)
+        x244 :long -8589934597
+        y244 :int8_t x244
+        e244 :int8_t -5
+        if: y244 != e244
+            Platform\text_code\line("differs", 244)
+        Platform\text_code\line("cell", 245)
+        x245 :long -8589934597
+        y245 :int8_t 0
+        y245 := x245
+        e245 :int8_t -5
+        if: y245 != e245
+            Platform\text_code\line("differs", 245)
+        Platform\text_code\line("cell", 247)
+        x247 :long -8589934597
+        y247 :int16_t x247
+        e247 :int16_t -5
+        if: y247 != e247
+            Platform\text_code\line("differs", 247)
+        Platform\text_code\line("cell", 248)
+        x248 :long -8589934597
+        y248 :int16_t 0
+        y248 := x248
+        e248 :int16_t -5
+        if: y248 != e248
+            Platform\text_code\line("differs", 248)
+        Platform\text_code\line("cell", 256)
+        x256 :long -8589934597
+        y256 :uint8_t x256
+        e256 :uint8_t 251U
+        if: y256 != e256
+            Platform\text_code\line("differs", 256)
+        Platform\text_code\line("cell", 257)
+        x257 :long -8589934597
+        y257 :uint8_t 0U
+        y257 := x257
+        e257 :uint8_t 251U
+        if: y257 != e257
+            Platform\text_code\line("differs", 257)
+        Platform\text_code\line("cell", 259)
+        x259 :long -8589934597
+        y259 :uint16_t x259
+        e259 :uint16_t 65531U
+        if: y259 != e259
+            Platform\text_code\line("differs", 259)
+        Platform\text_code\line("cell", 260)
+        x260 :long -8589934597
+        y260 :uint16_t 0U
+        y260 := x260
+        e260 :uint16_t 65531U
+        if: y260 != e260
+            Platform\text_code\line("differs", 260)
+        Platform\text_code\line("cell", 268)
+        x268 :long -8589934597
+        y268 :uint x268
+        e268 :uint 4294967291U
+        if: y268 != e268
+            Platform\text_code\line("differs", 268)
+        Platform\text_code\line("cell", 269)
+        x269 :long -8589934597
+        y269 :uint 0U
+        y269 := x269
+        e269 :uint 4294967291U
+        if: y269 != e269
+            Platform\text_code\line("differs", 269)
+        Platform\text_code\line("cell", 289)
+        x289 :int8_t -100
+        y289 :char x289
+        e289 :char -100
+        if: y289 != e289
+            Platform\text_code\line("differs", 289)
+        Platform\text_code\line("cell", 290)
+        x290 :int8_t -100
+        y290 :char 0
+        y290 := x290
+        e290 :char -100
+        if: y290 != e290
+            Platform\text_code\line("differs", 290)
+        Platform\text_code\line("cell", 292)
+        x292 :int8_t -100
+        y292 :short x292
+        e292 :short -100
+        if: y292 != e292
+            Platform\text_code\line("differs", 292)
+        Platform\text_code\line("cell", 293)
+        x293 :int8_t -100
+        y293 :short 0
+        y293 := x293
+        e293 :short -100
+        if: y293 != e293
+            Platform\text_code\line("differs", 293)
+        Platform\text_code\line("cell", 295)
+        x295 :int8_t -100
+        y295 :int x295
+        e295 :int -100
+        if: y295 != e295
+            Platform\text_code\line("differs", 295)
+        Platform\text_code\line("cell", 296)
+        x296 :int8_t -100
+        y296 :int 0
+        y296 := x296
+        e296 :int -100
+        if: y296 != e296
+            Platform\text_code\line("differs", 296)
+        Platform\text_code\line("cell", 298)
+        x298 :int8_t -100
+        y298 :long x298
+        e298 :long -100
+        if: y298 != e298
+            Platform\text_code\line("differs", 298)
+        Platform\text_code\line("cell", 299)
+        x299 :int8_t -100
+        y299 :long 0
+        y299 := x299
+        e299 :long -100
+        if: y299 != e299
+            Platform\text_code\line("differs", 299)
+        Platform\text_code\line("cell", 301)
+        x301 :int8_t -100
+        y301 :int8_t x301
+        e301 :int8_t -100
+        if: y301 != e301
+            Platform\text_code\line("differs", 301)
+        Platform\text_code\line("cell", 302)
+        x302 :int8_t -100
+        y302 :int8_t 0
+        y302 := x302
+        e302 :int8_t -100
+        if: y302 != e302
+            Platform\text_code\line("differs", 302)
+        Platform\text_code\line("cell", 304)
+        x304 :int8_t -100
+        y304 :int16_t x304
+        e304 :int16_t -100
+        if: y304 != e304
+            Platform\text_code\line("differs", 304)
+        Platform\text_code\line("cell", 305)
+        x305 :int8_t -100
+        y305 :int16_t 0
+        y305 := x305
+        e305 :int16_t -100
+        if: y305 != e305
+            Platform\text_code\line("differs", 305)
+        Platform\text_code\line("cell", 313)
+        x313 :int8_t -100
+        y313 :uint8_t x313
+        e313 :uint8_t 156U
+        if: y313 != e313
+            Platform\text_code\line("differs", 313)
+        Platform\text_code\line("cell", 314)
+        x314 :int8_t -100
+        y314 :uint8_t 0U
+        y314 := x314
+        e314 :uint8_t 156U
+        if: y314 != e314
+            Platform\text_code\line("differs", 314)
+        Platform\text_code\line("cell", 316)
+        x316 :int8_t -100
+        y316 :uint16_t x316
+        e316 :uint16_t 65436U
+        if: y316 != e316
+            Platform\text_code\line("differs", 316)
+        Platform\text_code\line("cell", 317)
+        x317 :int8_t -100
+        y317 :uint16_t 0U
+        y317 := x317
+        e317 :uint16_t 65436U
+        if: y317 != e317
+            Platform\text_code\line("differs", 317)
+        Platform\text_code\line("cell", 325)
+        x325 :int8_t -100
+        y325 :uint x325
+        e325 :uint 4294967196U
+        if: y325 != e325
+            Platform\text_code\line("differs", 325)
+        Platform\text_code\line("cell", 326)
+        x326 :int8_t -100
+        y326 :uint 0U
+        y326 := x326
+        e326 :uint 4294967196U
+        if: y326 != e326
+            Platform\text_code\line("differs", 326)
+        Platform\text_code\line("cell", 346)
+        x346 :int16_t -30001
+        y346 :char x346
+        e346 :char -49
+        if: y346 != e346
+            Platform\text_code\line("differs", 346)
+        Platform\text_code\line("cell", 347)
+        x347 :int16_t -30001
+        y347 :char 0
+        y347 := x347
+        e347 :char -49
+        if: y347 != e347
+            Platform\text_code\line("differs", 347)
+        Platform\text_code\line("cell", 349)
+        x349 :int16_t -30001
+        y349 :short x349
+        e349 :short -30001
+        if: y349 != e349
+            Platform\text_code\line("differs", 349)
+        Platform\text_code\line("cell", 350)
+        x350 :int16_t -30001
+        y350 :short 0
+        y350 := x350
+        e350 :short -30001
+        if: y350 != e350
+            Platform\text_code\line("differs", 350)
+        Platform\text_code\line("cell", 352)
+        x352 :int16_t -30001
+        y352 :int x352
+        e352 :int -30001
+        if: y352 != e352
+            Platform\text_code\line("differs", 352)
+        Platform\text_code\line("cell", 353)
+        x353 :int16_t -30001
+        y353 :int 0
+        y353 := x353
+        e353 :int -30001
+        if: y353 != e353
+            Platform\text_code\line("differs", 353)
+        Platform\text_code\line("cell", 355)
+        x355 :int16_t -30001
+        y355 :long x355
+        e355 :long -30001
+        if: y355 != e355
+            Platform\text_code\line("differs", 355)
+        Platform\text_code\line("cell", 356)
+        x356 :int16_t -30001
+        y356 :long 0
+        y356 := x356
+        e356 :long -30001
+        if: y356 != e356
+            Platform\text_code\line("differs", 356)
+        Platform\text_code\line("cell", 358)
+        x358 :int16_t -30001
+        y358 :int8_t x358
+        e358 :int8_t -49
+        if: y358 != e358
+            Platform\text_code\line("differs", 358)
+        Platform\text_code\line("cell", 359)
+        x359 :int16_t -30001
+        y359 :int8_t 0
+        y359 := x359
+        e359 :int8_t -49
+        if: y359 != e359
+            Platform\text_code\line("differs", 359)
+        Platform\text_code\line("cell", 361)
+        x361 :int16_t -30001
+        y361 :int16_t x361
+        e361 :int16_t -30001
+        if: y361 != e361
+            Platform\text_code\line("differs", 361)
+        Platform\text_code\line("cell", 362)
+        x362 :int16_t -30001
+        y362 :int16_t 0
+        y362 := x362
+        e362 :int16_t -30001
+        if: y362 != e362
+            Platform\text_code\line("differs", 362)
+        Platform\text_code\line("cell", 370)
+        x370 :int16_t -30001
+        y370 :uint8_t x370
+        e370 :uint8_t 207U
+        if: y370 != e370
+            Platform\text_code\line("differs", 370)
+        Platform\text_code\line("cell", 371)
+        x371 :int16_t -30001
+        y371 :uint8_t 0U
+        y371 := x371
+        e371 :uint8_t 207U
+        if: y371 != e371
+            Platform\text_code\line("differs", 371)
+        Platform\text_code\line("cell", 373)
+        x373 :int16_t -30001
+        y373 :uint16_t x373
+        e373 :uint16_t 35535U
+        if: y373 != e373
+            Platform\text_code\line("differs", 373)
+        Platform\text_code\line("cell", 374)
+        x374 :int16_t -30001
+        y374 :uint16_t 0U
+        y374 := x374
+        e374 :uint16_t 35535U
+        if: y374 != e374
+            Platform\text_code\line("differs", 374)
+        Platform\text_code\line("cell", 382)
+        x382 :int16_t -30001
+        y382 :uint x382
+        e382 :uint 4294937295U
+        if: y382 != e382
+            Platform\text_code\line("differs", 382)
+        Platform\text_code\line("cell", 383)
+        x383 :int16_t -30001
+        y383 :uint 0U
+        y383 := x383
+        e383 :uint 4294937295U
+        if: y383 != e383
+            Platform\text_code\line("differs", 383)
+        Platform\text_code\line("cell", 517)
+        x517 :uint8_t 200U
+        y517 :char x517
+        e517 :char -56
+        if: y517 != e517
+            Platform\text_code\line("differs", 517)
+        Platform\text_code\line("cell", 518)
+        x518 :uint8_t 200U
+        y518 :char 0
+        y518 := x518
+        e518 :char -56
+        if: y518 != e518
+            Platform\text_code\line("differs", 518)
+        Platform\text_code\line("cell", 520)
+        x520 :uint8_t 200U
+        y520 :short x520
+        e520 :short 200
+        if: y520 != e520
+            Platform\text_code\line("differs", 520)
+        Platform\text_code\line("cell", 521)
+        x521 :uint8_t 200U
+        y521 :short 0
+        y521 := x521
+        e521 :short 200
+        if: y521 != e521
+            Platform\text_code\line("differs", 521)
+        Platform\text_code\line("cell", 523)
+        x523 :uint8_t 200U
+        y523 :int x523
+        e523 :int 200
+        if: y523 != e523
+            Platform\text_code\line("differs", 523)
+        Platform\text_code\line("cell", 524)
+        x524 :uint8_t 200U
+        y524 :int 0
+        y524 := x524
+        e524 :int 200
+        if: y524 != e524
+            Platform\text_code\line("differs", 524)
+        Platform\text_code\line("cell", 526)
+        x526 :uint8_t 200U
+        y526 :long x526
+        e526 :long 200
+        if: y526 != e526
+            Platform\text_code\line("differs", 526)
+        Platform\text_code\line("cell", 527)
+        x527 :uint8_t 200U
+        y527 :long 0
+        y527 := x527
+        e527 :long 200
+        if: y527 != e527
+            Platform\text_code\line("differs", 527)
+        Platform\text_code\line("cell", 529)
+        x529 :uint8_t 200U
+        y529 :int8_t x529
+        e529 :int8_t -56
+        if: y529 != e529
+            Platform\text_code\line("differs", 529)
+        Platform\text_code\line("cell", 530)
+        x530 :uint8_t 200U
+        y530 :int8_t 0
+        y530 := x530
+        e530 :int8_t -56
+        if: y530 != e530
+            Platform\text_code\line("differs", 530)
+        Platform\text_code\line("cell", 532)
+        x532 :uint8_t 200U
+        y532 :int16_t x532
+        e532 :int16_t 200
+        if: y532 != e532
+            Platform\text_code\line("differs", 532)
+        Platform\text_code\line("cell", 533)
+        x533 :uint8_t 200U
+        y533 :int16_t 0
+        y533 := x533
+        e533 :int16_t 200
+        if: y533 != e533
+            Platform\text_code\line("differs", 533)
+        Platform\text_code\line("cell", 541)
+        x541 :uint8_t 200U
+        y541 :uint8_t x541
+        e541 :uint8_t 200U
+        if: y541 != e541
+            Platform\text_code\line("differs", 541)
+        Platform\text_code\line("cell", 542)
+        x542 :uint8_t 200U
+        y542 :uint8_t 0U
+        y542 := x542
+        e542 :uint8_t 200U
+        if: y542 != e542
+            Platform\text_code\line("differs", 542)
+        Platform\text_code\line("cell", 544)
+        x544 :uint8_t 200U
+        y544 :uint16_t x544
+        e544 :uint16_t 200U
+        if: y544 != e544
+            Platform\text_code\line("differs", 544)
+        Platform\text_code\line("cell", 545)
+        x545 :uint8_t 200U
+        y545 :uint16_t 0U
+        y545 := x545
+        e545 :uint16_t 200U
+        if: y545 != e545
+            Platform\text_code\line("differs", 545)
+        Platform\text_code\line("cell", 553)
+        x553 :uint8_t 200U
+        y553 :uint x553
+        e553 :uint 200U
+        if: y553 != e553
+            Platform\text_code\line("differs", 553)
+        Platform\text_code\line("cell", 554)
+        x554 :uint8_t 200U
+        y554 :uint 0U
+        y554 := x554
+        e554 :uint 200U
+        if: y554 != e554
+            Platform\text_code\line("differs", 554)
+        Platform\text_code\line("cell", 556)
+        x556 :uint8_t 200U
+        y556 :ulong x556
+        e556 :ulong 200UL
+        if: y556 != e556
+            Platform\text_code\line("differs", 556)
+        Platform\text_code\line("cell", 557)
+        x557 :uint8_t 200U
+        y557 :ulong 0UL
+        y557 := x557
+        e557 :ulong 200UL
+        if: y557 != e557
+            Platform\text_code\line("differs", 557)
+        Platform\text_code\line("cell", 559)
+        x559 :uint8_t 200U
+        y559 :size_t x559
+        e559 :size_t 200UL
+        if: y559 != e559
+            Platform\text_code\line("differs", 559)
+        Platform\text_code\line("cell", 560)
+        x560 :uint8_t 200U
+        y560 :size_t 0UL
+        y560 := x560
+        e560 :size_t 200UL
+        if: y560 != e560
+            Platform\text_code\line("differs", 560)
+        Platform\text_code\line("cell", 574)
+        x574 :uint16_t 60001U
+        y574 :char x574
+        e574 :char 97
+        if: y574 != e574
+            Platform\text_code\line("differs", 574)
+        Platform\text_code\line("cell", 575)
+        x575 :uint16_t 60001U
+        y575 :char 0
+        y575 := x575
+        e575 :char 97
+        if: y575 != e575
+            Platform\text_code\line("differs", 575)
+        Platform\text_code\line("cell", 577)
+        x577 :uint16_t 60001U
+        y577 :short x577
+        e577 :short -5535
+        if: y577 != e577
+            Platform\text_code\line("differs", 577)
+        Platform\text_code\line("cell", 578)
+        x578 :uint16_t 60001U
+        y578 :short 0
+        y578 := x578
+        e578 :short -5535
+        if: y578 != e578
+            Platform\text_code\line("differs", 578)
+        Platform\text_code\line("cell", 580)
+        x580 :uint16_t 60001U
+        y580 :int x580
+        e580 :int 60001
+        if: y580 != e580
+            Platform\text_code\line("differs", 580)
+        Platform\text_code\line("cell", 581)
+        x581 :uint16_t 60001U
+        y581 :int 0
+        y581 := x581
+        e581 :int 60001
+        if: y581 != e581
+            Platform\text_code\line("differs", 581)
+        Platform\text_code\line("cell", 583)
+        x583 :uint16_t 60001U
+        y583 :long x583
+        e583 :long 60001
+        if: y583 != e583
+            Platform\text_code\line("differs", 583)
+        Platform\text_code\line("cell", 584)
+        x584 :uint16_t 60001U
+        y584 :long 0
+        y584 := x584
+        e584 :long 60001
+        if: y584 != e584
+            Platform\text_code\line("differs", 584)
+        Platform\text_code\line("cell", 586)
+        x586 :uint16_t 60001U
+        y586 :int8_t x586
+        e586 :int8_t 97
+        if: y586 != e586
+            Platform\text_code\line("differs", 586)
+        Platform\text_code\line("cell", 587)
+        x587 :uint16_t 60001U
+        y587 :int8_t 0
+        y587 := x587
+        e587 :int8_t 97
+        if: y587 != e587
+            Platform\text_code\line("differs", 587)
+        Platform\text_code\line("cell", 589)
+        x589 :uint16_t 60001U
+        y589 :int16_t x589
+        e589 :int16_t -5535
+        if: y589 != e589
+            Platform\text_code\line("differs", 589)
+        Platform\text_code\line("cell", 590)
+        x590 :uint16_t 60001U
+        y590 :int16_t 0
+        y590 := x590
+        e590 :int16_t -5535
+        if: y590 != e590
+            Platform\text_code\line("differs", 590)
+        Platform\text_code\line("cell", 598)
+        x598 :uint16_t 60001U
+        y598 :uint8_t x598
+        e598 :uint8_t 97U
+        if: y598 != e598
+            Platform\text_code\line("differs", 598)
+        Platform\text_code\line("cell", 599)
+        x599 :uint16_t 60001U
+        y599 :uint8_t 0U
+        y599 := x599
+        e599 :uint8_t 97U
+        if: y599 != e599
+            Platform\text_code\line("differs", 599)
+        Platform\text_code\line("cell", 601)
+        x601 :uint16_t 60001U
+        y601 :uint16_t x601
+        e601 :uint16_t 60001U
+        if: y601 != e601
+            Platform\text_code\line("differs", 601)
+        Platform\text_code\line("cell", 602)
+        x602 :uint16_t 60001U
+        y602 :uint16_t 0U
+        y602 := x602
+        e602 :uint16_t 60001U
+        if: y602 != e602
+            Platform\text_code\line("differs", 602)
+        Platform\text_code\line("cell", 610)
+        x610 :uint16_t 60001U
+        y610 :uint x610
+        e610 :uint 60001U
+        if: y610 != e610
+            Platform\text_code\line("differs", 610)
+        Platform\text_code\line("cell", 611)
+        x611 :uint16_t 60001U
+        y611 :uint 0U
+        y611 := x611
+        e611 :uint 60001U
+        if: y611 != e611
+            Platform\text_code\line("differs", 611)
+        Platform\text_code\line("cell", 613)
+        x613 :uint16_t 60001U
+        y613 :ulong x613
+        e613 :ulong 60001UL
+        if: y613 != e613
+            Platform\text_code\line("differs", 613)
+        Platform\text_code\line("cell", 614)
+        x614 :uint16_t 60001U
+        y614 :ulong 0UL
+        y614 := x614
+        e614 :ulong 60001UL
+        if: y614 != e614
+            Platform\text_code\line("differs", 614)
+        Platform\text_code\line("cell", 616)
+        x616 :uint16_t 60001U
+        y616 :size_t x616
+        e616 :size_t 60001UL
+        if: y616 != e616
+            Platform\text_code\line("differs", 616)
+        Platform\text_code\line("cell", 617)
+        x617 :uint16_t 60001U
+        y617 :size_t 0UL
+        y617 := x617
+        e617 :size_t 60001UL
+        if: y617 != e617
+            Platform\text_code\line("differs", 617)
+        Platform\text_code\line("cell", 745)
+        x745 :uint 4000000001U
+        y745 :char x745
+        e745 :char 1
+        if: y745 != e745
+            Platform\text_code\line("differs", 745)
+        Platform\text_code\line("cell", 746)
+        x746 :uint 4000000001U
+        y746 :char 0
+        y746 := x746
+        e746 :char 1
+        if: y746 != e746
+            Platform\text_code\line("differs", 746)
+        Platform\text_code\line("cell", 748)
+        x748 :uint 4000000001U
+        y748 :short x748
+        e748 :short 10241
+        if: y748 != e748
+            Platform\text_code\line("differs", 748)
+        Platform\text_code\line("cell", 749)
+        x749 :uint 4000000001U
+        y749 :short 0
+        y749 := x749
+        e749 :short 10241
+        if: y749 != e749
+            Platform\text_code\line("differs", 749)
+        Platform\text_code\line("cell", 751)
+        x751 :uint 4000000001U
+        y751 :int x751
+        e751 :int -294967295
+        if: y751 != e751
+            Platform\text_code\line("differs", 751)
+        Platform\text_code\line("cell", 752)
+        x752 :uint 4000000001U
+        y752 :int 0
+        y752 := x752
+        e752 :int -294967295
+        if: y752 != e752
+            Platform\text_code\line("differs", 752)
+        Platform\text_code\line("cell", 754)
+        x754 :uint 4000000001U
+        y754 :long x754
+        e754 :long 4000000001
+        if: y754 != e754
+            Platform\text_code\line("differs", 754)
+        Platform\text_code\line("cell", 755)
+        x755 :uint 4000000001U
+        y755 :long 0
+        y755 := x755
+        e755 :long 4000000001
+        if: y755 != e755
+            Platform\text_code\line("differs", 755)
+        Platform\text_code\line("cell", 757)
+        x757 :uint 4000000001U
+        y757 :int8_t x757
+        e757 :int8_t 1
+        if: y757 != e757
+            Platform\text_code\line("differs", 757)
+        Platform\text_code\line("cell", 758)
+        x758 :uint 4000000001U
+        y758 :int8_t 0
+        y758 := x758
+        e758 :int8_t 1
+        if: y758 != e758
+            Platform\text_code\line("differs", 758)
+        Platform\text_code\line("cell", 760)
+        x760 :uint 4000000001U
+        y760 :int16_t x760
+        e760 :int16_t 10241
+        if: y760 != e760
+            Platform\text_code\line("differs", 760)
+        Platform\text_code\line("cell", 761)
+        x761 :uint 4000000001U
+        y761 :int16_t 0
+        y761 := x761
+        e761 :int16_t 10241
+        if: y761 != e761
+            Platform\text_code\line("differs", 761)
+        Platform\text_code\line("cell", 769)
+        x769 :uint 4000000001U
+        y769 :uint8_t x769
+        e769 :uint8_t 1U
+        if: y769 != e769
+            Platform\text_code\line("differs", 769)
+        Platform\text_code\line("cell", 770)
+        x770 :uint 4000000001U
+        y770 :uint8_t 0U
+        y770 := x770
+        e770 :uint8_t 1U
+        if: y770 != e770
+            Platform\text_code\line("differs", 770)
+        Platform\text_code\line("cell", 772)
+        x772 :uint 4000000001U
+        y772 :uint16_t x772
+        e772 :uint16_t 10241U
+        if: y772 != e772
+            Platform\text_code\line("differs", 772)
+        Platform\text_code\line("cell", 773)
+        x773 :uint 4000000001U
+        y773 :uint16_t 0U
+        y773 := x773
+        e773 :uint16_t 10241U
+        if: y773 != e773
+            Platform\text_code\line("differs", 773)
+        Platform\text_code\line("cell", 781)
+        x781 :uint 4000000001U
+        y781 :uint x781
+        e781 :uint 4000000001U
+        if: y781 != e781
+            Platform\text_code\line("differs", 781)
+        Platform\text_code\line("cell", 782)
+        x782 :uint 4000000001U
+        y782 :uint 0U
+        y782 := x782
+        e782 :uint 4000000001U
+        if: y782 != e782
+            Platform\text_code\line("differs", 782)
+        Platform\text_code\line("cell", 784)
+        x784 :uint 4000000001U
+        y784 :ulong x784
+        e784 :ulong 4000000001UL
+        if: y784 != e784
+            Platform\text_code\line("differs", 784)
+        Platform\text_code\line("cell", 785)
+        x785 :uint 4000000001U
+        y785 :ulong 0UL
+        y785 := x785
+        e785 :ulong 4000000001UL
+        if: y785 != e785
+            Platform\text_code\line("differs", 785)
+        Platform\text_code\line("cell", 787)
+        x787 :uint 4000000001U
+        y787 :size_t x787
+        e787 :size_t 4000000001UL
+        if: y787 != e787
+            Platform\text_code\line("differs", 787)
+        Platform\text_code\line("cell", 788)
+        x788 :uint 4000000001U
+        y788 :size_t 0UL
+        y788 := x788
+        e788 :size_t 4000000001UL
+        if: y788 != e788
+            Platform\text_code\line("differs", 788)
+        Platform\text_code\line("cell", 802)
+        x802 :ulong 1099511627783UL
+        y802 :char x802
+        e802 :char 7
+        if: y802 != e802
+            Platform\text_code\line("differs", 802)
+        Platform\text_code\line("cell", 803)
+        x803 :ulong 1099511627783UL
+        y803 :char 0
+        y803 := x803
+        e803 :char 7
+        if: y803 != e803
+            Platform\text_code\line("differs", 803)
+        Platform\text_code\line("cell", 805)
+        x805 :ulong 1099511627783UL
+        y805 :short x805
+        e805 :short 7
+        if: y805 != e805
+            Platform\text_code\line("differs", 805)
+        Platform\text_code\line("cell", 806)
+        x806 :ulong 1099511627783UL
+        y806 :short 0
+        y806 := x806
+        e806 :short 7
+        if: y806 != e806
+            Platform\text_code\line("differs", 806)
+        Platform\text_code\line("cell", 808)
+        x808 :ulong 1099511627783UL
+        y808 :int x808
+        e808 :int 7
+        if: y808 != e808
+            Platform\text_code\line("differs", 808)
+        Platform\text_code\line("cell", 809)
+        x809 :ulong 1099511627783UL
+        y809 :int 0
+        y809 := x809
+        e809 :int 7
+        if: y809 != e809
+            Platform\text_code\line("differs", 809)
+        Platform\text_code\line("cell", 811)
+        x811 :ulong 1099511627783UL
+        y811 :long x811
+        e811 :long 1099511627783
+        if: y811 != e811
+            Platform\text_code\line("differs", 811)
+        Platform\text_code\line("cell", 812)
+        x812 :ulong 1099511627783UL
+        y812 :long 0
+        y812 := x812
+        e812 :long 1099511627783
+        if: y812 != e812
+            Platform\text_code\line("differs", 812)
+        Platform\text_code\line("cell", 814)
+        x814 :ulong 1099511627783UL
+        y814 :int8_t x814
+        e814 :int8_t 7
+        if: y814 != e814
+            Platform\text_code\line("differs", 814)
+        Platform\text_code\line("cell", 815)
+        x815 :ulong 1099511627783UL
+        y815 :int8_t 0
+        y815 := x815
+        e815 :int8_t 7
+        if: y815 != e815
+            Platform\text_code\line("differs", 815)
+        Platform\text_code\line("cell", 817)
+        x817 :ulong 1099511627783UL
+        y817 :int16_t x817
+        e817 :int16_t 7
+        if: y817 != e817
+            Platform\text_code\line("differs", 817)
+        Platform\text_code\line("cell", 818)
+        x818 :ulong 1099511627783UL
+        y818 :int16_t 0
+        y818 := x818
+        e818 :int16_t 7
+        if: y818 != e818
+            Platform\text_code\line("differs", 818)
+        Platform\text_code\line("cell", 826)
+        x826 :ulong 1099511627783UL
+        y826 :uint8_t x826
+        e826 :uint8_t 7U
+        if: y826 != e826
+            Platform\text_code\line("differs", 826)
+        Platform\text_code\line("cell", 827)
+        x827 :ulong 1099511627783UL
+        y827 :uint8_t 0U
+        y827 := x827
+        e827 :uint8_t 7U
+        if: y827 != e827
+            Platform\text_code\line("differs", 827)
+        Platform\text_code\line("cell", 829)
+        x829 :ulong 1099511627783UL
+        y829 :uint16_t x829
+        e829 :uint16_t 7U
+        if: y829 != e829
+            Platform\text_code\line("differs", 829)
+        Platform\text_code\line("cell", 830)
+        x830 :ulong 1099511627783UL
+        y830 :uint16_t 0U
+        y830 := x830
+        e830 :uint16_t 7U
+        if: y830 != e830
+            Platform\text_code\line("differs", 830)
+        Platform\text_code\line("cell", 838)
+        x838 :ulong 1099511627783UL
+        y838 :uint x838
+        e838 :uint 7U
+        if: y838 != e838
+            Platform\text_code\line("differs", 838)
+        Platform\text_code\line("cell", 839)
+        x839 :ulong 1099511627783UL
+        y839 :uint 0U
+        y839 := x839
+        e839 :uint 7U
+        if: y839 != e839
+            Platform\text_code\line("differs", 839)
+        Platform\text_code\line("cell", 841)
+        x841 :ulong 1099511627783UL
+        y841 :ulong x841
+        e841 :ulong 1099511627783UL
+        if: y841 != e841
+            Platform\text_code\line("differs", 841)
+        Platform\text_code\line("cell", 842)
+        x842 :ulong 1099511627783UL
+        y842 :ulong 0UL
+        y842 := x842
+        e842 :ulong 1099511627783UL
+        if: y842 != e842
+            Platform\text_code\line("differs", 842)
+        Platform\text_code\line("cell", 844)
+        x844 :ulong 1099511627783UL
+        y844 :size_t x844
+        e844 :size_t 1099511627783UL
+        if: y844 != e844
+            Platform\text_code\line("differs", 844)
+        Platform\text_code\line("cell", 845)
+        x845 :ulong 1099511627783UL
+        y845 :size_t 0UL
+        y845 := x845
+        e845 :size_t 1099511627783UL
+        if: y845 != e845
+            Platform\text_code\line("differs", 845)
+        Platform\text_code\line("cell", 859)
+        x859 :size_t 1099511627783UL
+        y859 :char x859
+        e859 :char 7
+        if: y859 != e859
+            Platform\text_code\line("differs", 859)
+        Platform\text_code\line("cell", 860)
+        x860 :size_t 1099511627783UL
+        y860 :char 0
+        y860 := x860
+        e860 :char 7
+        if: y860 != e860
+            Platform\text_code\line("differs", 860)
+        Platform\text_code\line("cell", 862)
+        x862 :size_t 1099511627783UL
+        y862 :short x862
+        e862 :short 7
+        if: y862 != e862
+            Platform\text_code\line("differs", 862)
+        Platform\text_code\line("cell", 863)
+        x863 :size_t 1099511627783UL
+        y863 :short 0
+        y863 := x863
+        e863 :short 7
+        if: y863 != e863
+            Platform\text_code\line("differs", 863)
+        Platform\text_code\line("cell", 865)
+        x865 :size_t 1099511627783UL
+        y865 :int x865
+        e865 :int 7
+        if: y865 != e865
+            Platform\text_code\line("differs", 865)
+        Platform\text_code\line("cell", 866)
+        x866 :size_t 1099511627783UL
+        y866 :int 0
+        y866 := x866
+        e866 :int 7
+        if: y866 != e866
+            Platform\text_code\line("differs", 866)
+        Platform\text_code\line("cell", 868)
+        x868 :size_t 1099511627783UL
+        y868 :long x868
+        e868 :long 1099511627783
+        if: y868 != e868
+            Platform\text_code\line("differs", 868)
+        Platform\text_code\line("cell", 869)
+        x869 :size_t 1099511627783UL
+        y869 :long 0
+        y869 := x869
+        e869 :long 1099511627783
+        if: y869 != e869
+            Platform\text_code\line("differs", 869)
+        Platform\text_code\line("cell", 871)
+        x871 :size_t 1099511627783UL
+        y871 :int8_t x871
+        e871 :int8_t 7
+        if: y871 != e871
+            Platform\text_code\line("differs", 871)
+        Platform\text_code\line("cell", 872)
+        x872 :size_t 1099511627783UL
+        y872 :int8_t 0
+        y872 := x872
+        e872 :int8_t 7
+        if: y872 != e872
+            Platform\text_code\line("differs", 872)
+        Platform\text_code\line("cell", 874)
+        x874 :size_t 1099511627783UL
+        y874 :int16_t x874
+        e874 :int16_t 7
+        if: y874 != e874
+            Platform\text_code\line("differs", 874)
+        Platform\text_code\line("cell", 875)
+        x875 :size_t 1099511627783UL
+        y875 :int16_t 0
+        y875 := x875
+        e875 :int16_t 7
+        if: y875 != e875
+            Platform\text_code\line("differs", 875)
+        Platform\text_code\line("cell", 883)
+        x883 :size_t 1099511627783UL
+        y883 :uint8_t x883
+        e883 :uint8_t 7U
+        if: y883 != e883
+            Platform\text_code\line("differs", 883)
+        Platform\text_code\line("cell", 884)
+        x884 :size_t 1099511627783UL
+        y884 :uint8_t 0U
+        y884 := x884
+        e884 :uint8_t 7U
+        if: y884 != e884
+            Platform\text_code\line("differs", 884)
+        Platform\text_code\line("cell", 886)
+        x886 :size_t 1099511627783UL
+        y886 :uint16_t x886
+        e886 :uint16_t 7U
+        if: y886 != e886
+            Platform\text_code\line("differs", 886)
+        Platform\text_code\line("cell", 887)
+        x887 :size_t 1099511627783UL
+        y887 :uint16_t 0U
+        y887 := x887
+        e887 :uint16_t 7U
+        if: y887 != e887
+            Platform\text_code\line("differs", 887)
+        Platform\text_code\line("cell", 895)
+        x895 :size_t 1099511627783UL
+        y895 :uint x895
+        e895 :uint 7U
+        if: y895 != e895
+            Platform\text_code\line("differs", 895)
+        Platform\text_code\line("cell", 896)
+        x896 :size_t 1099511627783UL
+        y896 :uint 0U
+        y896 := x896
+        e896 :uint 7U
+        if: y896 != e896
+            Platform\text_code\line("differs", 896)
+        Platform\text_code\line("cell", 898)
+        x898 :size_t 1099511627783UL
+        y898 :ulong x898
+        e898 :ulong 1099511627783UL
+        if: y898 != e898
+            Platform\text_code\line("differs", 898)
+        Platform\text_code\line("cell", 899)
+        x899 :size_t 1099511627783UL
+        y899 :ulong 0UL
+        y899 := x899
+        e899 :ulong 1099511627783UL
+        if: y899 != e899
+            Platform\text_code\line("differs", 899)
+        Platform\text_code\line("cell", 901)
+        x901 :size_t 1099511627783UL
+        y901 :size_t x901
+        e901 :size_t 1099511627783UL
+        if: y901 != e901
+            Platform\text_code\line("differs", 901)
+        Platform\text_code\line("cell", 902)
+        x902 :size_t 1099511627783UL
+        y902 :size_t 0UL
+        y902 := x902
+        e902 :size_t 1099511627783UL
+        if: y902 != e902
+            Platform\text_code\line("differs", 902)
+        return: 0
+end: ConvCellsNat

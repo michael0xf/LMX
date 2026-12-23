@@ -21,7 +21,7 @@ Only a declaration operator introduces a variable: `x :int 1` creates the direct
 **Kernel redesign.** The former source tree and implementation notes are preserved in `lmx-dev/old/`. The current documentation repair is described in [the Astra redesign map](../../lmx-dev/redesign/astra/README.md). The historical plan of 6 December below describes architecture obligations, not proof that a new implementation already satisfies them. [Section 0](#kernel-from-scratch) fixes its base contracts, its components and its first build; the order of work is the [work plan](../../work_plan.md). The kernel milestone completes one graph, Message, `satisfies`, the receiving `test`, the primitive conversion table reachable in each Message, and every project script on L3. All builds exclude `third_party` through kernel acceptance. Full runtime SLJIT and the remaining integrations follow. [Kernel acceptance](kernel-implementation.en.md#interpreter-jit-stages) · [Interpreter and JIT](INTERPRETER_AND_NATIVE.md#kernel-before-jit).
 
 
-**Current extension:** [types, universal sequences, generic patterns, and callable adapters](CORE_SEQUENCES_REGEX.en.md). The root specifications of this uploaded archive govern this edition; old contradictory spellings are superseded.
+**Current extension:** [types, universal sequences, generic patterns, and callable adapters](CORE_SEQUENCES_REGEX.en.md).
 
 This is the architecture map of the kernel. The author maintains the English documents under `html/` himself:
 the [semantics](../../html/LMX_semantics.en.md), the
@@ -48,7 +48,7 @@ The current [language rules](../../lmx-dev/redesign/astra/01-LMX-rules.ru.md) su
 The reasons, the account of the removed bootstrap and the decisions that wait for the author are in the
 [redesign project](../../design/redesign.md). The order of work is the [work plan](../../work_plan.md).
 
-A future implementation must demonstrate the contracts below before its first accepted build. This documentation update supplies no runtime acceptance result. Sections 1–10 describe the required architecture.
+The kernel builds itself, with generations 2 and 3 equal; this alone does not prove every contract below. Sections 1–10 describe the required architecture.
 
 <a id="base-contracts"></a>
 ### 0.1 Base contracts that hold from the first build
@@ -189,8 +189,8 @@ The semantic consumer interprets a written `end` under the applicable context's 
 In CODE an ordinary Structure form is a call; a following sibling return acts in that enclosing CODE.
 A return written in DATA describes a result. Return has no trailer role: the action that returns from
 a method is written inside its body. Parser and semantic views preserve the original occurrence and
-parent instead of attaching a sibling to the preceding Structure. The temporary Python checks and
-the future kernel follow the same [author clarification](../../work_plan.md#parser-semantic-closure-20261206).
+parent instead of attaching a sibling to the preceding Structure. The kernel
+follows the same [author clarification](../../work_plan.md#parser-semantic-closure-20261206).
 
 `src/tool/` holds the build tool. Its recipe is LMX data: the list of components, their order, their products,
 and the checks of the build.
@@ -199,7 +199,7 @@ The tool reads the recipe; it does not carry texts of headers or of generated co
 <a id="c-declarations"></a>
 ### 0.5 Native code and C declarations
 
-- The general entry of a native method is a C function that takes a node of the clean graph. The node is not a
+- Our design: the general entry of a native method is a C function that takes a node of the clean graph. The node is not a
   parameter of every variant: a known native-to-native call is a direct C call with the actual values and the
   hidden place arguments its contract needs, and an eligible machine L2 method also has a direct C-compatible
   entry with explicit arguments ([native](kernel-implementation.en.md#native)).
@@ -267,9 +267,9 @@ The first build is accepted when all of the following hold.
    compilation that interprets the accepted graph and runs the checks the build requires
    ([explicit compilation](../../html/LMX_semantics.en.md#explicit-compilation)). The forms of the first build
    contain no `test` and no other form whose translation needs execution, so the list of such checks of the
-   first closure is empty, and the recipe of the build tool records the empty list explicitly. The first
-   translator refuses a source that needs an executed check; it never skips the check and never hands it to
-   the former runtime. The phase itself enters the build chain with the interpreter.
+   first closure is empty, and the recipe of the build tool records the empty list explicitly. This
+   is the state of a translator without an interpreter, not a rule: the build tool stops with exit 7 at a recipe
+   that names an executed check. The test phase run in the interpreter replaces this stop.
    In the first build the build tool calls `sys.compile([@S])` for the entry of the program, and the operator ends
    with the C text: it returns the Structure of the descriptor that holds this text. The tool writes the product
    from it, and the build script runs the C compiler. The operator installs and registers nothing, since the
@@ -327,7 +327,7 @@ actors, and no actor carries the whole kernel: each one holds only its own work.
 multithreaded paradigm of actors so that no standard task later needs manual work with threads, and so that no actor
 becomes an independent application in which everything is its own: an actor uses what another actor owns through
 Message, or reads what is `independent: immutable`, and keeps no copy of it. Today calls are direct and native
-is the default mode, because there is no interpreter yet; the interpreter is the first task after the self-build,
+is the default mode, because the interpreter has only its first forms; it is the first task after the self-build,
 since the self-build includes `test` by the interpreter, and the interpreter will then call native methods
 ([the author's words, 18 December 2026](../../LMX_blog/2026-12-18-names-only-in-tool-threads-native-default.md)).
 
@@ -340,7 +340,7 @@ interpreter. The native part stays clean: it carries no API and no provision for
 future extension. The interpreter is at least one separate actor, perhaps several, and the compiled native part
 knows nothing of it. An earlier rule that chose the interpreter or native code at every method, from the time of a
 `native` field in LMX, broke the actor architecture and is withdrawn. The principle: native code knows only
-compilation at `endturn`; the interpreter is a separate actor, not built yet, needed at least for a full
+compilation at `endturn`; the interpreter is a separate actor, begun and not complete, needed at least for a full
 compilation, because of `test`. Later every LMX program starts with interpretation, since its launch arguments are
 LMX too
 ([the author's words, 18 December 2026](../../LMX_blog/2026-12-18-names-only-in-tool-threads-native-default.md)).
@@ -469,8 +469,8 @@ of data and code, construct the required structural relationship first under the
 normal declaration/copy/composition rules. `NewContainer: ExistingCode` merely
 stores a reference and leaves the referent's `parent` unchanged.
 
-`node` is the existing lexical operation for the selected method occurrence.
-It is fixed during that activation; entering a nested control body does not
+A leading `\` selects the lexical scope above the running method; `node` and `up` are ordinary user names.
+This scope is fixed during that activation; entering a nested control body does not
 rebind it to that body's immediate parent. Neither a dispatcher nor a stream
 consumer substitutes its service context for the program's lexical context.
 
@@ -525,7 +525,7 @@ The binder resolves a name to a logical place:
 
 Only explicit supply satisfies `required` in DATA or a reached `required` in CODE. Inherited values, defaults and local writes leave the supply status unchanged.
 
-For a used external name without an active own declaration, the visible receiving declaration controls whether the caller namespace participates. Unmarked receiving names stay lexical. A visible `context` declaration in a lexical ancestor outside the current DATA/CODE permits the immediate caller-local place; ordinary lexical resolution then preserves the applicable active DATA owner; only source fallback without such an owner supplies an own working value. A `context` declaration in current DATA or CODE is an own formal/local instead.
+For a used external name without an active own declaration, the visible receiving declaration controls whether the caller namespace participates. Unmarked receiving names stay lexical. A visible `context` declaration in a lexical ancestor outside the current DATA/CODE permits the nearest available caller place, then the inherited caller context; ordinary lexical resolution then preserves the applicable active DATA owner; only source fallback without such an owner supplies an own working value. A `context` declaration in current DATA or CODE is an own formal/local instead.
 
 `x` retains its LMX type T on every path. A hidden native `T*` used to transport
 a caller place does not require `\x` in source code or add a pointer level to
@@ -550,7 +550,7 @@ Supplying a typed place follows ordinary admission rules. The translator rejects
 
 Filling an own typed or computed-type place gives it the current value or description without aliasing the source place. An explicit pointer can still reach the same target. A visible `context` declaration above the actual DATA can describe an external name. There the immediate caller's place may be selected transparently, or retained fallback supplies a working value. Moving that declaration into current DATA or CODE gives an own formal or local. Contextual lookup alone never extends a place's lifetime.
 
-Explicit arguments, lexical access, node and graph paths retain their contracts. The original `context` receiver stays in the clean graph; a physical path through its record is `S\context\x`. There is no separate source export flag or second graph of permission flags. Source `context` permits direct contextual writes only; it does not filter ordinary contextual reads or own-place filling. New inner declarations determine their own receiving policy; permission does not spread by spelling or by copying a value. Native and interpreted execution must preserve these same choices.
+Explicit arguments, lexical access through `\` and graph paths retain their contracts. The original `context` receiver stays in the clean graph; a physical path through its record is `S\context\x`. There is no separate source export flag or second graph of permission flags. Source `context` permits direct contextual writes only; it does not filter ordinary contextual reads or own-place filling. New inner declarations determine their own receiving policy; permission does not spread by spelling or by copying a value. Native and interpreted execution must preserve these same choices.
 
 **Write permission.** Receiving `context` permits lookup. Source `context` permits a direct contextual write to the selected caller place only where the corresponding lexical write would be allowed; a plain source still supplies reads and own-place filling. The usual admission, `const`/`immutable`, initialization, and lifetime conditions apply to that execution place. Missing write permission refuses that write without selecting another place, creating a copy or adding copy-back. Own formal/local writes remain own. Explicit paths and explicitly passed references retain their ordinary write rules without requiring source `context`. A write into the clean graph `S\x := v` assigns a value to the field, and the field keeps its declared type; it differs from a write of a frame variable in that the latter is not published to the graph. `slots[n] := p`, with `slots` explicitly viewed as `[]@`, stores the raw address held in a storage slot under the array rules of the execution mode. Use as an lmx element requires an address of a valid arena value record; writing an arbitrary or null address into a raw view does not establish that validity. An assignment does not change the type of the place; the translator checks the value's type once, when the code is compiled, and the interpreter checks it on reaching the assignment ([limit of automatic checks](LMX_semantics.en.md#automatic-check-limit)).
 
@@ -575,7 +575,7 @@ A bare atom reads a value or reference. It does not invoke a method. An explicit
 Frame invokes its resolved head in CODE; the corresponding structural form
 declares in DATA. A failed call is not reclassified as an assignment.
 
-A type head introduces an ordinary Structure. In `i :int 5` the new atom `i` gets type `int`.
+A type group such as `int: a := 1, b := 2` is a dense `[2]int` under the name `int`; today the kernel keeps the group as written and does not make this Array yet. In `i :int 5` the new atom `i` gets type `int`.
 In `ptr :@ @myModel` the new `ptr` is a void pointer. `ptr :@Model @myModel`
 requires the same target to satisfy `Model`. The outer-head form
 `i: int: 5` does not declare the primitive place i. Ordinary structural
@@ -586,7 +586,7 @@ reference; an intrinsically constant structural declaration is not made into
 a variable by this syntax. Same-name variables, heads and methods remain separate
 occurrences. In an assignment, `(1)a := 9` writes to the selected existing place.
 Two declarations `a :int 1` and `a :int 2` introduce separate initialized places.
-With DATA `x :int 3`, the reached CODE declaration `x :int touch()` also introduces a second place at the same frame level. The declarations may have different types, as in DATA `i :float` and CODE `i :int 5`. After the declaration, `(1)i` reads 5. A bare `i` is ambiguous even if the receiving place requires int. `fresh :int 5` can declare a fresh head and field. A shared TYPE in `return: int` is resolved independently of the physical occurrence selected by `S\(i)int\x`.
+With DATA `x :int 3`, the reached CODE declaration `x :int touch()` also introduces a second place at the same frame level. The declarations may have different types, as in DATA `i :float` and CODE `i :int 5`. After the declaration, `(1)i` reads 5. A bare `i` is ambiguous even if the receiving place requires int. `fresh :int 5` declares the local place `fresh`. A shared TYPE in `return: int` is resolved independently of the physical occurrence selected by `S\(i)int\x`.
 
 ### 4.2 Named signatures and structural templates
 
@@ -659,7 +659,7 @@ Resolve the explicit target first. An ambiguous target name requires an occurren
 
 The call has no actuals or one ordered actual sequence. Each expression retains its boundary. An lmx operator follows its template; an lmx used as a value is grouped within its target Array, including after computation. Producers run once when demanded. Named and anonymous groups are LMX Arrays; explicit `@Struct` supplies a whole pointer. There is no second actual reading or overload search.
 
-Fill the known places positionally. With two inputs named `a`, `f(10,20)` and `f((0)a := 10, (1)a := 20)` select the same positions. Apply the ordinary positional counter after choosing the position for a named actual. Unknown names, duplicate supply and excess actuals fail. The selected target retains its default, required and `context` contracts. A write to an own formal affects only the current invocation.
+Fill the known places positionally. With two inputs named `a`, `f(10,20)` and `f((0)a := 10, (1)a := 20)` select the same positions. Naming the next input in order keeps positional supply; once an argument breaks the order, all remaining arguments must be named. Unknown names, duplicate supply and excess actuals fail. The selected target retains its default, required and `context` contracts. A write to an own formal affects only the current invocation.
 
 Checks available before effects run first. The operation's contract determines VALUE/PLACE/DATA/retained-expression consumption; unneeded occurrences are not evaluated and obtained values are not recomputed. Common `satisfies`, explicit tests and the existing interpreter/native admission rules remain in effect. Build tests still run in their separate established phase, not during graph construction.
 
@@ -804,7 +804,7 @@ or implicit compilation on a failed native lookup. The current
 [editing API](../../html/LMX_semantics.en.md#edit-api) define the detailed boundary.
 
 <a id="no-graph-as-code"></a>
-**The graph is data.** A program's graph is built from its text by `sys.fromLmx` and then only walked; the
+**The graph is data.** A program's graph is built from its text by `sys.fromLmx`, then walked, and changed only by the program's explicit operations; the
 translator generates the code of the methods and never turns a program's graph into code that builds it node
 by node. There is no static mirror of the graph
 ([one graph, methods in the binary](../../html/LMX_semantics.en.md#graph-and-methods-binary)). One tool of the
@@ -814,7 +814,7 @@ The kernel uses the tool for one thing only: the start of its own binary, for ex
 that is carried to another platform as generated C and completes its own build there. A graph built so differs
 in nothing from the graph that `sys.fromLmx` gives
 ([the author's words, 20 December 2026](../../LMX_blog/2026-12-20-kernel-graph-built-by-commands.md)). A translation
-whose output grows with the size of the graph instead of the size of the methods is a defect. Translating
+whose output grows with the size of the graph instead of the size of the methods is a defect; the class that this tool creates is the exception, since it repeats a graph. Translating
 the kernel, tens of thousands of lines, takes seconds, as a single-pass compiler does; minutes mean a walk
 repeated where one pass suffices, and that walk is found and removed
 ([the author's words, 16 December 2026](../../LMX_blog/2026-12-16-graph-is-data-not-code.md)).
@@ -837,8 +837,8 @@ that uses them is built, so a definition never serves the build it stands in (th
 [the graph and the expressions without translation](../../LMX_blog/2026-12-17-graph-and-expressions-without-translation.md));
 an operation of finished records and a built-in sign becomes its value when it closes. One walk over the finished
 graph then writes a method, looking names up back and up and returning each node's TYPE to its caller. Besides the
-parser's material there is no working graph, no log beside the graph, no second grouping, and no code that writes
-code that builds the graph. Checks are elementary: the parser refuses only what it cannot read, the walk only where
+parser's material there is no working graph, no log beside the graph, no second grouping, and, outside the tool
+named [above](#no-graph-as-code), no code that writes code that builds the graph. Checks are elementary: the parser refuses only what it cannot read, the walk only where
 it cannot write code, native L2 checks nothing, and interpreted L2 and L3 check no more than the JVM does; that is
 the maximum ([the author's words, 18 December 2026](../../LMX_blog/2026-12-18-parser-builds-material-builder-builds-the-clean-graph.md)).
 The temporary bootstrap translated the documented language; its limits never

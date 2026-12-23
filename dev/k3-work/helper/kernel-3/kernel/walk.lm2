@@ -695,7 +695,7 @@ immutable:
                     label :@KernelLmx Names\arena_slot\lookup(arena cells + at)
                     if: label = name
                         return: 0
-                    if: label != 0 && Printer\arena_place\field(arena cells + at) = Printer\field\frame && Modifiers\arena_name_to_int\modifier(arena label) != 0
+                    if: label != 0 && Modifiers\arena_name_to_int\modifier(arena label) != 0 && Printer\arena_place\field(arena cells + at) = Printer\field\frame
                         if: Walk\state_step_modified_to_int\held(state (cast: (@KernelLmx) (cells + at)@) step) != 0
                             beneath := 1
                     at := at + 1U
@@ -710,7 +710,7 @@ immutable:
                     label :@KernelLmx Names\arena_slot\lookup(arena cells + at)
                     if: label = name
                         return: 1
-                    if: label != 0 && Printer\arena_place\field(arena cells + at) = Printer\field\frame && Modifiers\arena_name_to_int\modifier(arena label) != 0
+                    if: label != 0 && Modifiers\arena_name_to_int\modifier(arena label) != 0 && Printer\arena_place\field(arena cells + at) = Printer\field\frame
                         if: Walk\state_step_modified_to_int\held(state (cast: (@KernelLmx) (cells + at)@) step) != 0
                             return: 1
                     at := at + 1U
@@ -768,7 +768,7 @@ immutable:
                 while: at < length(body)
                     slot :@@ cells + at
                     label :@KernelLmx Names\arena_slot\lookup(arena slot)
-                    if: label != 0 && Printer\arena_place\field(arena slot) = Printer\field\frame && Modifiers\arena_name_to_int\modifier(arena label) != 0
+                    if: label != 0 && Modifiers\arena_name_to_int\modifier(arena label) != 0 && Printer\arena_place\field(arena slot) = Printer\field\frame
                         found :@@ Walk\arena_left_to_ref_ref\below(arena (cast: (@KernelLmx) slot@) left)
                         if: found != 0
                             return: found
@@ -792,8 +792,10 @@ immutable:
                 at :size_t 0U
                 while: at < length(body)
                     slot :@@ cells + at
-                    if: Printer\arena_place\field(arena slot) = Printer\field\frame
-                        label :@KernelLmx Names\arena_slot\lookup(arena slot)
+                    asked :c.CellAsked sys.c\zero(c.CellAsked)
+                    Graph\cell_asked\fill(arena slot @asked)
+                    if: asked\kind = Printer\field\frame
+                        label :@KernelLmx asked\name
                         if: label = name
                             return: slot
                         if: label != 0 && Modifiers\arena_name_to_int\modifier(arena label) != 0
@@ -3459,8 +3461,10 @@ immutable:
                         return: 1
                     return: 0
                 # pointers over a system TYPE are written from the graph, one `@` for each level: the text of the record writes a long run in the counted form, `@(4)int`, which a cast of L1 does not read
+                asked :c.CellAsked sys.c\zero(c.CellAsked)
+                Graph\cell_asked\fill(arena state\want_cell @asked)
                 held_type :@KernelLmx 0
-                if: Printer\arena_place\field(arena state\want_cell) = Printer\field\record
+                if: asked\kind = Printer\field\record
                     held_type := WalkText\arena_slot_to_lmx\recorded(arena state\want_cell)
                 depth :size_t 0U
                 while: held_type != 0 && Walk\arena_type_to_int\pointer(arena held_type) != 0
@@ -3477,7 +3481,7 @@ immutable:
                         if: LowerOut\text_lmx_to_int\add(text system_word) != 0
                             return: 1
                         return: 0
-                held_kind :int Printer\arena_place\field(arena state\want_cell)
+                held_kind :int asked\kind
                 held_part :int Printer\part\type
                 if: held_kind = Printer\field\declaration
                     held_part := Printer\part\declared_type
@@ -3543,7 +3547,7 @@ immutable:
                 block_at :size_t 0U
                 while: block_at < length(holder)
                     head :@KernelLmx Names\arena_slot\lookup(arena owned + block_at)
-                    if: Printer\arena_place\field(arena owned + block_at) = Printer\field\frame && head != 0 && Printer\arena_name_word\equals(arena head "context") != 0
+                    if: head != 0 && Printer\arena_name_word\equals(arena head "context") != 0 && Printer\arena_place\field(arena owned + block_at) = Printer\field\frame
                         named :@KernelLmx (cast: (@KernelLmx) (owned + block_at)@)
                         inner :@@ (cast: (@@) named\storage)
                         atom_at :size_t 0U
@@ -5895,8 +5899,11 @@ immutable:
                     os_other :@@ 0
                     branch :size_t 0U
                     while: branch < length(os_cell)
-                        branch_name :@KernelLmx Names\arena_slot\lookup(arena os_branches + branch)
-                        if: branch_name != 0 && Printer\arena_place\field(arena os_branches + branch) = Printer\field\frame
+                        branch_cell :@@ (os_branches + branch)
+                        asked :c.CellAsked sys.c\zero(c.CellAsked)
+                        Graph\cell_asked\fill(arena branch_cell @asked)
+                        branch_name :@KernelLmx asked\name
+                        if: branch_name != 0 && asked\kind = Printer\field\frame
                             if: state\target != 0 && branch_name = state\target
                                 os_picked := os_branches + branch
                             if: Printer\arena_name_word\equals(arena branch_name "default") != 0
@@ -5920,7 +5927,7 @@ immutable:
                             state\named := state\named + 1
                             found := (cast: (@KernelLmx) (slots + at)@)
                 # «a modifier … preserves the root declaration meaning of the item it modifies» (LMX_semantics :933): a NAME finds the group under it
-                if: label != 0 && label != name && Printer\arena_place\field(arena slots + at) = Printer\field\frame && Modifiers\arena_name_to_int\modifier(arena label) != 0
+                if: label != 0 && label != name && Modifiers\arena_name_to_int\modifier(arena label) != 0 && Printer\arena_place\field(arena slots + at) = Printer\field\frame
                     beneath :@KernelLmx Walk\state_modified_to_ref_lmx\under(state (cast: (@KernelLmx) (slots + at)@) name)
                     if: beneath != 0
                         found := beneath
@@ -6850,13 +6857,15 @@ immutable:
                 state\path_cell := 0
                 state\path_owner := 0
                 state\callee := 0
-                name :@KernelLmx Names\arena_slot\lookup(arena step)
+                asked :c.CellAsked sys.c\zero(c.CellAsked)
+                Graph\cell_asked\fill(arena step @asked)
+                name :@KernelLmx asked\name
                 if: state\sys_name != 0
                     name := state\sys_name
                     state\sys_name := 0
                 if: name = 0
                     return: Walk\state_form_to_int\note(state "path_noname")
-                field :int Printer\arena_place\field(arena step)
+                field :int asked\kind
                 # `S\(1)x`: one composite step, the group with the number and the name (LMX_grammar :1095); the name may be a call, `S\(1)f(x)`, whose method the number chooses
                 chosen :@KernelLmx 0
                 if: field = Printer\field\composite

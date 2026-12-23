@@ -21,13 +21,16 @@ immutable:
                     return: 0
                 return: (cast: (@ExecutorFields) item\storage)
             ---
-        chunk_size_turn_limit_close_limit:
+        # A LAUNCH IS NO OTHER WORLD: it stands on the canonical arena of the arena that opens it, the type tables being one for the process (html/LMX_semantics :221), and it
+        # releases what it made, never those (the author, 18 December: «чтоб каждый актор не превращался в независимое приложение в котором "все свое"»). The opener says which
+        opener_chunk_size_turn_limit_close_limit:
+            opener :@KernelArena
             chunk_size :size_t
             turn_limit :ulong
             close_limit :size_t
             return: @KernelLmx
-            canonical_parent_arena_arena:
-                @KernelArena: canonical parent_arena arena
+            parent_arena_arena:
+                @KernelArena: parent_arena arena
                 allocation:
                     parent :@KernelLmx 0
                     if: parent_arena != 0 && parent_arena\root != 0
@@ -54,42 +57,43 @@ immutable:
                         ---
                     Ownership\arena\release(arena)
                     Ownership\arena\release(parent_arena)
-                    Ownership\arena\release(canonical)
                 ---
             open:
                 if: turn_limit = 0U || close_limit = 0U || close_limit >= Clock\size_t\half()
                     return: 0
-                canonical :@KernelArena Message\chunk_size\open(chunk_size)
+                if: opener = 0
+                    return: 0
+                canonical :@KernelArena Types\arena_to_ref_KernelArena\canonical(opener)
                 if: canonical = 0
                     return: 0
                 @KernelArena:
                     parent_arena := Message\canonical_chunk_size\open(canonical chunk_size)
                     arena := Message\canonical_chunk_size\open(canonical chunk_size)
                 if: parent_arena = 0 || arena = 0
-                    canonical_parent_arena_arena\allocation(canonical parent_arena arena)
+                    parent_arena_arena\allocation(parent_arena arena)
                     return: 0
                 @KernelLmx:
                     parent_graph := Graph\arena_parent_count\create(parent_arena 0 0U)
                     parent := Thread\arena_graph_limit\create(parent_arena parent_graph turn_limit)
                 if: parent = 0
-                    canonical_parent_arena_arena\allocation(canonical parent_arena arena)
+                    parent_arena_arena\allocation(parent_arena arena)
                     return: 0
                 if: Thread\item_to_int\enter(parent) != 0
-                    canonical_parent_arena_arena\allocation(canonical parent_arena arena)
+                    parent_arena_arena\allocation(parent_arena arena)
                     return: 0
                 thread :@KernelLmx Child\parent_source_arena_child_arena_result_graph_eternal_roots_limit\reserve(parent parent_arena arena 0 parent_graph 0 turn_limit)
                 Thread\item_to_int\leave(parent)
                 if: thread = 0
-                    canonical_parent_arena_arena\allocation(canonical parent_arena arena)
+                    parent_arena_arena\allocation(parent_arena arena)
                     return: 0
                 # R0 is published as any child is, and joins the registry of the stub's own children
                 if: Child\parent_arena\publish(parent parent_arena) != 0
                     if: Child\parent\drop_prepared(parent) = 0
-                        canonical_parent_arena_arena\allocation(canonical parent_arena 0)
+                        parent_arena_arena\allocation(parent_arena 0)
                     return: 0
                 item :@KernelLmx RuntimeRecords\arena_parent_count\create_shape(arena, thread, sizeof(ExecutorFields) / sizeof(@))
                 if: item = 0
-                    canonical_parent_arena_arena\allocation(canonical parent_arena arena)
+                    parent_arena_arena\allocation(parent_arena arena)
                     return: 0
                 fields :@ExecutorFields (cast: (@ExecutorFields) item\storage)
                 fields\canonical := RuntimeRecords\arena_value_to_ref_ref\make(arena canonical)
@@ -107,22 +111,20 @@ immutable:
                 fields\keeps := RuntimeRecords\arena_value_to_ref_int\make(arena 0)
                 fields\state := RuntimeRecords\arena_value_to_ref_int\make(arena state\preparing)
                 if: RuntimeRecords\item\complete(item) = 0
-                    canonical_parent_arena_arena\allocation(canonical parent_arena arena)
+                    parent_arena_arena\allocation(parent_arena arena)
                     return: 0
                 schedule :@KernelLmx Thread\item_to_ref_lmx\schedule(thread)
                 if: Schedule\item_now\wait(schedule Clock\ulong\now()) != 0
-                    canonical_parent_arena_arena\allocation(canonical parent_arena arena)
+                    parent_arena_arena\allocation(parent_arena arena)
                     return: 0
                 token :@KernelLmx ExecutionRoots\arena_value\retain(arena, (cast: (@byte) item))
                 if: token = 0
-                    canonical_parent_arena_arena\allocation(canonical parent_arena arena)
+                    parent_arena_arena\allocation(parent_arena arena)
                     return: 0
                 (fields\root_token)@ := token
                 @KernelRootFields:
-                    canonical_roots := (cast: (@KernelRootFields) canonical\root\storage)
                     parent_roots := (cast: (@KernelRootFields) parent_arena\root\storage)
                     roots := (cast: (@KernelRootFields) arena\root\storage)
-                (canonical_roots\opened)@ := 1,
                 (parent_roots\opened)@ := 1,
                 (roots\opened)@ := 1,
                 (fields\state)@ := state\opened
@@ -241,8 +243,7 @@ immutable:
             return: int
             releasable:
                 parent_arena :@KernelArena (cast: (@KernelArena) (fields\parent_arena)@)
-                canonical :@KernelArena (cast: (@KernelArena) (fields\canonical)@)
-                if: Ownership\arena\releasable(parent_arena) != 0 || Ownership\arena\releasable(canonical) != 0
+                if: Ownership\arena\releasable(parent_arena) != 0
                     return: 0
                 # R0's executor token may remain until the final release, and the packet of the arena's own activation context (a carrier's packet is a root of its arena until its Thread closes the
                 # context: P2-CALLBACK-CARRIER row 10; the packet of the bootstrap's C runtime is no root): any other root refuses
@@ -354,7 +355,6 @@ immutable:
                 @KernelArena:
                     arena := (cast: (@KernelArena) (fields\arena)@)
                     parent_arena := (cast: (@KernelArena) (fields\parent_arena)@)
-                    canonical := (cast: (@KernelArena) (fields\canonical)@)
                 @KernelLmx: thread := (cast: (@KernelLmx) (fields\thread)@), parent := (cast: (@KernelLmx) (fields\parent)@)
                 if: stage = state\opened
                     if: Executor\fields\releasable(fields) = 0
@@ -423,11 +423,8 @@ immutable:
                         return: 1
                     @KernelRootFields:
                         parent_roots := (cast: (@KernelRootFields) parent_arena\root\storage)
-                        context_roots := (cast: (@KernelRootFields) canonical\root\storage)
-                    (parent_roots\opened)@ := 0,
-                    (context_roots\opened)@ := 0
+                    (parent_roots\opened)@ := 0
                     Arena\arena\release(parent_arena)
-                    Arena\arena\release(canonical)
                     return: 0
                 return: 1
             ---

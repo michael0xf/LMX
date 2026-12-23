@@ -249,12 +249,25 @@ immutable:
                     # a cell that points at another is not carried: the target may stand outside the part, and the copy would hold the address of
                     # this build. A null pointer points at nothing
                     if: GraphPart\arena_cell_to_int\closed(state\arena child) = 0
-                        Platform\text\line("the part of a graph: a place holds a pointer, or a record that may point, whose target is not in the part")
-                        return: 1
-                if: Types\item\bytes(typed) = 0U
-                    into[index] := Records\arena_description\fresh(state\arena typed)
+                        # a pointer that names no Structure brings its target (html/LMX_semantics :2422 «including required references»): the pointer is re-aimed into the
+                        # copy of what it refers to
+                        aimed :@byte GraphPart\state_lmx_lmx_byte_to_ref_byte\brought(state copy typed child)
+                        if: aimed = 0
+                            Platform\text\line("the part of a graph: a place holds a pointer, or a record that may point, whose target is not in the part")
+                            return: 1
+                        into[index] := Records\arena_description_source\write(state\arena typed child)
+                        if: into[index] = 0
+                            return: 1
+                        (cast: (@@) into[index])@ := (cast: (@) aimed)
+                        return: 0
+                if: GraphPart\state_lmx_to_int\dense(state typed) != 0
+                    into[index] := (cast: (@) GraphPart\state_lmx_lmx_to_ref_lmx\array(state copy (cast: (@KernelLmx) child)))
                 else:
-                    into[index] := Records\arena_description_source\write(state\arena typed child)
+                    if: Types\item\bytes(typed) = 0U
+                        into[index] := Records\arena_description\fresh(state\arena typed)
+                    else:
+                        into[index] := Records\arena_description_source\write(state\arena typed child)
+                    ---
                 if: into[index] = 0
                     return: 1
                 # an Array is an object with a header of its own, and the copy of the header still names the holder in the graph of the source: the Array of the
@@ -456,6 +469,126 @@ immutable:
                                         return: 0
                     index := index + 1U
                 return: copy
+        ---
+        state_lmx_to_int:
+            state :@GraphPartState
+            type :@KernelLmx
+            return: int
+            # 1 where the TYPE is that of an Array whose elements refer to nothing: they are copied as bytes
+            dense:
+                fields :@KernelTypeFields (cast: (@KernelTypeFields) type\storage)
+                if: fields\family != Types\arena_to_ref_lmx\characters(state\arena)
+                    return: 0
+                element :@KernelLmx (cast: (@KernelLmx) (fields\target)@)
+                if: element = 0
+                    return: 0
+                element_fields :@KernelTypeFields (cast: (@KernelTypeFields) element\storage)
+                family :@KernelLmx element_fields\family
+                if: family = Types\arena_to_ref_lmx\pointer(state\arena) || family = Types\arena_to_ref_lmx\structure(state\arena) || family = Types\arena_to_ref_lmx\characters(state\arena) || family = Types\arena_to_ref_lmx\meta(state\arena)
+                    return: 0
+                return: 1
+        ---
+        state_lmx_lmx_to_ref_lmx:
+            state :@GraphPartState
+            holder :@KernelLmx
+            source :@KernelLmx
+            return: @KernelLmx
+            # the copy of a dense Array under the holder, made once, whole storage (the NUL of a string with it)
+            array:
+                met :int GraphTool\table_address\find(state\made (cast: (@) source))
+                if: met >= 0
+                    return: (cast: (@KernelLmx) state\copies[met])
+                description :@KernelLmx Records\value\type_of((cast: (@byte) source))
+                fields :@KernelTypeFields (cast: (@KernelTypeFields) description\storage)
+                element :@KernelLmx (cast: (@KernelLmx) (fields\target)@)
+                size :size_t Types\item\bytes(element)
+                taken :size_t length(source)
+                owner :@KernelArena GraphTransfer\arena_address\find(state\arena (cast: (@byte) source))
+                if: owner != 0
+                    region :@KernelOwned Arena\arena_address_to_ref_KernelOwned\read(owner (cast: (@byte) source\storage))
+                    if: region != 0 && region\owner = source
+                        taken := region\bytes / size
+                    ---
+                # it belongs to the copy of a holder where the source has one; the cell that holds it, met later, names that holder (cell)
+                under :@KernelLmx 0
+                if: source\parent != 0
+                    under := holder
+                made :@KernelLmx Records\arena_description_parent_count\create(state\arena description under taken)
+                if: made = 0
+                    return: 0
+                made\length := length(source)
+                if: taken != 0U
+                    Memory\destination_source_count\copy(made\storage source\storage taken * size)
+                if: GraphPart\state_lmx_lmx_to_int\numbered(state source made) != 0
+                    return: 0
+                return: made
+        ---
+        state_lmx_lmx_to_int:
+            state :@GraphPartState
+            source :@KernelLmx
+            made :@KernelLmx
+            return: int
+            # the copy takes the next number among the copies, by which every later reference finds it; 1 where memory is short
+            numbered:
+                number :size_t state\made\met_count
+                if: number = state\copies_room
+                    wider :size_t 2U * state\copies_room + 64U
+                    grown :@@ (cast: (@@) Memory\count_size\allocate(wider sizeof(@)))
+                    if: grown = 0
+                        return: 1
+                    if: number != 0U
+                        Memory\destination_source_count\copy(grown state\copies number * sizeof(@))
+                    Memory\address\free(state\copies)
+                    state\copies := grown
+                    state\copies_room := wider
+                if: GraphTool\table_address\put(state\made (cast: (@) source)) != 0
+                    return: 1
+                state\copies[number] := (cast: (@) made)
+                return: 0
+        ---
+        state_lmx_lmx_byte_to_ref_byte:
+            state :@GraphPartState
+            holder :@KernelLmx
+            type :@KernelLmx
+            child :@byte
+            return: @byte
+            # where in the part the pointer record child, of the pointer TYPE type, now aims: at the same place of the copy of the Array it looked into, or at the
+            # copy of the record it named; 0 where its target cannot be brought (it is nothing of the arena, or it refers further)
+            brought:
+                fields :@KernelTypeFields (cast: (@KernelTypeFields) type\storage)
+                if: fields\family != Types\arena_to_ref_lmx\pointer(state\arena)
+                    return: 0
+                address :@byte (cast: (@byte) (cast: (@@) child)@)
+                owner :@KernelArena GraphTransfer\arena_address\find(state\arena address)
+                if: owner = 0
+                    return: 0
+                object :@ 0
+                offset :@size_t (cast: (@size_t) Memory\count_size\allocate(1U sizeof(size_t)))
+                if: offset = 0
+                    return: 0
+                kind :int GraphTransfer\arena_address_object_offset_to_int\referred(owner address @object offset)
+                moved :size_t offset@
+                Memory\address\free(offset)
+                if: kind = 1
+                    looked :@KernelLmx (cast: (@KernelLmx) object)
+                    if: GraphPart\state_lmx_to_int\dense(state Records\value\type_of((cast: (@byte) looked))) = 0
+                        return: 0
+                    copy :@KernelLmx GraphPart\state_lmx_lmx_to_ref_lmx\array(state holder looked)
+                    if: copy = 0
+                        return: 0
+                    return: (cast: (@byte) copy\storage) + moved
+                if: kind = 2
+                    met :int GraphTool\table_address\find(state\made object)
+                    if: met >= 0
+                        return: (cast: (@byte) state\copies[met])
+                    named :@byte (cast: (@byte) object)
+                    if: GraphPart\arena_cell_to_int\closed(state\arena named) = 0
+                        return: 0
+                    record :@byte Records\arena_description_source\write(state\arena Records\value\type_of(named) named)
+                    if: record = 0 || GraphPart\state_lmx_lmx_to_int\numbered(state (cast: (@KernelLmx) named) (cast: (@KernelLmx) record)) != 0
+                        return: 0
+                    return: record
+                return: 0
         ---
         arena_cell_to_int:
             arena :@KernelArena

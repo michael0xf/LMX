@@ -138,6 +138,8 @@ immutable:
             # the method in state callee is put on the work list of the unit, once: the unit is the methods that the calls reach from its start, so that no method is written that no call names (flat mode); 0, 1 where
             # memory is short
             reached:
+                if: state\places_short != 0
+                    return: 1
                 if: state\flat = 0 || state\callee = 0
                     return: 0
                 # the table of the list: found by the address of the method, its probe linear (the table is at most half full)
@@ -841,12 +843,40 @@ immutable:
             # the data Structure that the word at slot names, where no variable has the name: what `@Model` gives the address of; 0 otherwise
             node:
                 arena :@KernelArena state\arena
-                if: Printer\arena_place\field(arena slot) != Printer\field\atom
+                # the parentheses of one element are passed, `@(F\Data\rows)`; a path of names names its Structure as one name does
+                word :@@ slot
+                holder :@KernelLmx (cast: (@KernelLmx) word@)
+                while: Printer\arena_place\field(arena word) = Printer\field\group && length(holder) = 1U
+                    word := (cast: (@@) holder\storage)
+                    holder := (cast: (@KernelLmx) word@)
+                name :@KernelLmx 0
+                first :@KernelLmx 0
+                steps :size_t 0U
+                if: Printer\arena_place\field(arena word) = Printer\field\atom
+                    name := Names\arena_slot\lookup(arena word)
+                    first := name
+                else:
+                    if: Printer\arena_place\field(arena word) != Printer\field\frame || Operations\list_node_to_int\usage(state\ops holder) != 5 || length(holder) < 2U
+                        return: 0
+                    cells :@@ (cast: (@@) holder\storage)
+                    spelled :@LowerText LowerOut\to_ref_text\new()
+                    if: spelled = 0
+                        return: 0
+                    while: steps < length(holder)
+                        step_name :@KernelLmx 0
+                        if: Printer\arena_place\field(arena cells + steps) = Printer\field\atom
+                            step_name := Names\arena_slot\lookup(arena cells + steps)
+                        if: step_name = 0 || (steps != 0U && LowerOut\text_char_to_int\put(spelled '\\') != 0) || LowerOut\text_lmx_to_int\add(spelled step_name) != 0
+                            LowerOut\text_to_int\release(spelled)
+                            return: 0
+                        if: steps = 0U
+                            first := step_name
+                        steps := steps + 1U
+                    name := Names\arena_bytes_count\intern(arena spelled\bytes spelled\used)
+                    LowerOut\text_to_int\release(spelled)
+                if: name = 0 || first = 0
                     return: 0
-                name :@KernelLmx Names\arena_slot\lookup(arena slot)
-                if: name = 0
-                    return: 0
-                state\wanted := name
+                state\wanted := first
                 state\found := 0
                 if: Walk\state_to_int\find(state) != 0
                     return: 0
@@ -855,6 +885,14 @@ immutable:
                 found :@KernelLmx Walk\state_name_to_ref_lmx\structure(state name)
                 if: found = 0 || state\named != 1 || found\parent = 0 || Walk\state_group_to_int\declares_result(state found) != 0 || UnitDeclarations\arena_holder_to_int\holds_methods(arena found) != 0
                     return: 0
+                if: steps != 0U
+                    held_cells :@@ (cast: (@@) found\storage)
+                    held_at :size_t 0U
+                    while: held_at < length(found)
+                        kind :int Printer\arena_place\field(arena held_cells + held_at)
+                        if: kind != Printer\field\record && kind != Printer\field\declaration && UnitDeclarations\arena_slot_to_int\is_data(arena held_cells + held_at) = 0
+                            return: 0
+                        held_at := held_at + 1U
                 above :@KernelLmx Names\arena_address\lookup(arena (cast: (@) found\parent))
                 if: above != 0 && Printer\arena_name_word\equals(arena above "layout") != 0
                     return: 0
@@ -2052,6 +2090,7 @@ immutable:
             ensure:
                 list :@PlaceList Walk\state_places_get\get(state container)
                 if: list = 0
+                    Walk\state_places_memory\note(state container)
                     return: 0
                 if: list\built != 0
                     return: list
@@ -2063,6 +2102,7 @@ immutable:
                 state\rule := saved_rule
                 state\ambiguous := saved_ambiguous
                 if: status_built != 0
+                    Walk\state_places_memory\note(state container)
                     return: 0
                 list\built := 1
                 return: list
@@ -2098,6 +2138,27 @@ immutable:
                 Memory\address\free(index\os_cells)
                 Memory\address\free(index\import_cells)
                 Memory\address\free((cast: (@) index))
+                return: 0
+        state_places_memory:
+            state :@WalkState
+            container :@KernelLmx
+            return: int
+            # one line on the error output when the list of the places of a container cannot be made for want of memory: the product
+            # too, so that a refusal of memory of the walk is told from every other one (fable_pc, 22 December). It also sets places_short
+            note:
+                state\places_short := 1
+                arena :@KernelArena state\arena
+                text :@LowerText LowerOut\to_ref_text\new()
+                if: text = 0
+                    return: 0
+                LowerOut\text_word_to_int\add(text "places ")
+                name :@KernelLmx Names\arena_address\lookup(arena (cast: (@) container))
+                if: name != 0
+                    LowerOut\text_lmx_to_int\add(text name)
+                LowerOut\text_word_to_int\add(text ": no memory for the list of places")
+                LowerOut\text_char_to_int\put(text '\n')
+                Platform\stream_bytes_count\write(c.stderr text\bytes text\used)
+                LowerOut\text_to_int\release(text)
                 return: 0
         state_places_forget:
             state :@WalkState
@@ -2320,86 +2381,24 @@ immutable:
             # Frame (a method, a group, a call) declares none. 1 where the cell was met (its place is size[0]), 0 where it stands in none of them. The position of a place of the DATA among the places of its owner
             # is what the old Lowerer wrote as formal_<i> (lower.lm2, job_data_to_int owner: «the variables the DATA declares, those under its modifiers (const:) among them, in the order of their declaration»)
             before:
-                arena :@KernelArena state\arena
                 if: container = 0
                     return: 0
-                slots :@@ (cast: (@@) container\storage)
-                i :size_t 0U
-                while: i < length(container)
-                    here :@@ (slots + i)
-                    asked :c.CellAsked sys.c\zero(c.CellAsked)
-                    Graph\cell_asked\fill(arena here @asked)
-                    if: Walk\state_asked_to_int\disabled(state @asked) != 0
-                        i := i + 1U
-                        continue
-                    field :int asked\kind
-                    if: field = Printer\field\record || field = Printer\field\declaration
-                        if: here = cell
-                            return: 1
-                        if: state\want_on != 0 && size[0] = state\want_at
-                            state\want_cell := here
-                            state\want_holder := container
-                            state\want_name := asked\name
-                            state\want_required := state\mod_required
-                            state\want_const := state\mod_const
-                            state\want_context := state\mod_context
-                            state\want_head := 0
-                        size[0] := size[0] + 1U
-                    if: field = Printer\field\frame
-                        above :@@ here
-                        levels :size_t 0U
-                        block :@KernelLmx (cast: (@KernelLmx) above@)
-                        while: asked\kind = Printer\field\frame && asked\name = state\ops\address && length(block) = 1U
-                            levels := levels + 1U
-                            above := (cast: (@@) block\storage)
-                            block := (cast: (@KernelLmx) above@)
-                            Graph\cell_asked\fill(arena above @asked)
-                        head :@KernelLmx 0
-                        if: asked\kind = Printer\field\frame
-                            head := asked\name
-                        if: head != 0 && levels = 0U && Modifiers\arena_name_to_int\modifier(arena head) != 0
-                            outer_required :int state\mod_required
-                            outer_const :int state\mod_const
-                            outer_context :int state\mod_context
-                            if: Printer\arena_name_word\equals(arena head "required") != 0
-                                state\mod_required := 1
-                            if: Printer\arena_name_word\equals(arena head "const") != 0
-                                state\mod_const := 1
-                            if: Printer\arena_name_word\equals(arena head "context") != 0
-                                state\mod_context := 1
-                            met :int Walk\state_container_cell_size_to_int\before(state block cell size)
-                            state\mod_required := outer_required
-                            state\mod_const := outer_const
-                            state\mod_context := outer_context
-                            if: met != 0
-                                return: 1
-                        if: head != 0 && (levels != 0U || Modifiers\arena_name_to_int\modifier(arena head) = 0)
-                            status :int 0
-                            type :@KernelLmx Walk\state_view_to_ref_lmx\classify(state head @status 0 0 Walk\state_head_to_ref_lmx\base(state head))
-                            if: type = 0 && status = 0
-                                if: levels != 0U
-                                    type := Walk\state_head_to_ref_lmx\structure(state head)
-                                else:
-                                    type := Walk\state_head_to_ref_lmx\pointed(state head)
-                            if: (type != 0 && status = 0) || levels != 0U
-                                inner :@@ (cast: (@@) block\storage)
-                                at :size_t 0U
-                                while: at < length(block)
-                                    if: Walk\state_member_to_ref_lmx\declared(state inner + at) != 0
-                                        if: inner + at = cell
-                                            return: 1
-                                        if: state\want_on != 0 && size[0] = state\want_at
-                                            state\want_cell := inner + at
-                                            state\want_holder := block
-                                            state\want_name := Walk\state_member_to_ref_lmx\declared(state inner + at)
-                                            state\want_required := state\mod_required
-                                            state\want_const := state\mod_const
-                                            state\want_context := state\mod_context
-                                            state\want_head := head
-                                            state\want_levels := levels
-                                        size[0] := size[0] + 1U
-                                    at := at + 1U
-                    i := i + 1U
+                return: Walk\state_container_cell_size_to_int\answer(state container cell size)
+            answer:
+                places_list :@PlaceList Walk\state_places_ensure\ensure(state container)
+                if: places_list = 0
+                    return: 0
+                index :size_t 0U
+                while: index < places_list\count
+                    place_entry :@PlaceEntry (places_list\entries + index)
+                    if: place_entry\cell = cell
+                        return: 1
+                    if: state\want_on != 0 && size[0] = state\want_at
+                        kept_on :int state\want_on
+                        Walk\state_places_restore\restore(state places_list index)
+                        state\want_on := kept_on
+                    size[0] := size[0] + 1U
+                    index := index + 1U
                 return: 0
         ---
         state_slot_indent_text_to_int:

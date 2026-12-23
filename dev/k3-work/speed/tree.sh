@@ -10,6 +10,7 @@ BASE=$(head -n 1 "$HERE/BASE")
 rm -rf "$W" && mkdir -p "$W/tree" || exit 2
 git -C "$CHECKOUT" archive "$BASE" lmx-dev/kernel-3 tools seed | tar -x -C "$W/tree" || exit 2
 cp -R "$HERE/kernel-3/." "$W/tree/lmx-dev/kernel-3/" || exit 2
+[ ! -d "$HERE/tools" ] || cp -R "$HERE/tools/." "$W/tree/tools/" || exit 2
 [ -z "${2:-}" ] || cp -R "$HERE/$2/kernel-3/." "$W/tree/lmx-dev/kernel-3/" || exit 2
 printf '%s\n' "$BASE" > "$W/tree/.k3-work"
 echo "$W/tree"

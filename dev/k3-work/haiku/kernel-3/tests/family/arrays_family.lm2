@@ -87,6 +87,14 @@ ArrayFamily:
         xs[1]\n := 3
         p :@Model @xs[1]
         return: p\n
+    m19:
+        xs :[2]Model
+        xs[1]\n := 9
+        xs[0] := xs[1]
+        return: xs[0]\n
+    m21:
+        arr :[]Model [Model Model]
+        return: arr[1]\n
     run:
         value :int 0
         failed :int 0
@@ -149,6 +157,14 @@ ArrayFamily:
         value := ArrayFamily\m18()
         if: value != 3
             Platform\text_code\line("differs arrays_address_Structure", value)
+            failed := failed + 1
+        value := ArrayFamily\m19()
+        if: value != 9
+            Platform\text_code\line("differs arrays_copy_Structure", value)
+            failed := failed + 1
+        value := ArrayFamily\m21()
+        if: value != 7
+            Platform\text_code\line("differs arrays_list_Structure", value)
             failed := failed + 1
         if: failed > 0
             return: 1

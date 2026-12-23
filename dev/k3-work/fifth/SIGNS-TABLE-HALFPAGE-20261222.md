@@ -141,3 +141,15 @@ is used. That one cannot: `graph_transfer.lm2` `context_value` copies `parent(ol
 two-row group did not finish in 120 s (run). Filed to Opus: a copy of a branch cut at its root.
 **graph_part's copier and GraphTransfer** (fable_pc's line 6): the closure copier takes one arena and tells a Structure by that arena's TYPE, so called across arenas it
 copies nothing; GraphTransfer takes two arenas. One of the two being the other with one arena is a later step.
+
+## WHAT THE TABLE WAITS FOR (fable_pc: it waits whole; nothing of it enters the common kernel, whose Reader and services build it by calls and pass)
+
+Either of:
+1. **A copy of a branch between arenas** by the site's sentence (html/LMX_semantics.en.md:2422, 14.3.3): «Merge copies the complete used graph, including required
+   references and lexical chains to a zero parent. … Required copied ancestors do not become extra visible result fields.» Today `graph_transfer.lm2:344-349` copies
+   `old\parent` as a VALUE, so each ancestor comes with all its cells. fable_pc's reading: an ancestor is copied as a link of the chain, as the closure of `graph_part` does
+   inside one arena; the one copier to keep is that rule with GraphTransfer's two arenas and TYPE localisation. Who writes it and when is Opus's.
+2. **The `independent` cut** after the walk's climbs are sorted (form A): the rows are then `independent: immutable`, a child is given the reference and nothing is copied
+   (:2428-2431). The longer road, not needed if 1 comes first.
+
+Then: `probe/`-free, the files of 4b944d58a without the private copier; `tests/parser_service` changed once, with the children's road.

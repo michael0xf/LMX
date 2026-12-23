@@ -97,3 +97,20 @@ book's own way (:856 «An explicit path starting from an already available objec
 object»); (3) only then the translator's check and `owed` not binding a DATA field forward, with speed's case 3
 restated. Simple parts: finder's script on another order; the reordering of the registry (mechanical, the C byte
 for byte apart from order).
+
+## Observed (haiku, tree 06613c4ca, which does NOT hold speed's mend; not run by me)
+
+A program with a root Structure named `KernelLmx`, even one that only declares it, is refused at translation with
+11: «the conversion table has no route from the TYPE of the value to the TYPE of the place» and «the kernel of the
+graph is not the program's own». **The capture is real: a rule refuses a program for a name it had every right to
+use.** This is the BEFORE. The AFTER, owed: the six programs on a tree with speed's mend (aae6246ec: `owed` reads the
+level's `import:`; waiting declarations 228 → 1, and that one a name of the C door), each giving the control's value.
+The first control (`Plain:` with `int: a 7`, `return: Plain\a`) was accepted, built and died at run with 134, «the
+graph holds no place for the input of the method»: a finding of its own, sent on to Opus by haiku; the control is
+rewritten in the shape of tests/holder_field.lm2.
+
+**The BEFORE in the shape of holder_field** (haiku, same tree without the mend; translation / build / run):
+`Plain` 0/0/7 (control), `LowerText` 0/0/7, `NeedTable` 0/0/7, `WriterForm` 0/0/7, `KernelLmx` refused at translation
+with 11 (the two sentences above); the only-declared one not run yet. So with 4 or 1 kernel declarations of the name
+the product still gave the right value, and with 197 the translation is refused. Whether the kernel's own C differed
+in the three that passed was not compared; with the mend in, it no longer matters.

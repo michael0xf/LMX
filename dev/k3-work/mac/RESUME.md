@@ -67,6 +67,10 @@ M1, cases fold_quotient and long_numerals (rows in dev/k3-work/mac-haiku/). That
   in this slice» (l1_emit_expr.lm2 rule cast_type; dev/k3-work/haiku/refusal_cast_chains/). fifth's second sight: it
   follows NEW methods, not the spelling: a new method of interpreter.lm2 (group state_to_int) with
   `answer\magnitude := (cast: (ulonglong) (cast: (size_t) thread))` is refused, the same lines inside `computed` pass.
+- Seen 23 December: after my refusal of a named Array as an element pointer (case route_array_as_pointer) the tool also
+  prints "refused by L1Unit: a cast TYPE that is not one system TYPE name ... at the name cast"; the scalar case does
+  not. The first reason and exit 11 are right. Look at it with the cast item: what of the refused method L1Unit still
+  reads.
 - Lengths: not mine (coder, sonnet).
 
 ### Order since 23 December, ~15:30 (opus)

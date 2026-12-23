@@ -1,0 +1,68 @@
+--- a/tools/lmx_dev/acceptance_by_tool_wsl.sh
++++ b/tools/lmx_dev/acceptance_by_tool_wsl.sh
+@@ -96,9 +96,15 @@
+ mkdir -p "$folder/sources" "$folder/product" || exit 2
+ result() { printf '%s\t%s\n' "$name" "$1" > "$folder/result.tsv"; }
+ if [ "$expected" = "n/a" ]; then result "N/A the case cannot run under the pinned TinyCC (see the table)"; exit 0; fi
++# imprint:<expected> - the case's recipe names the stand-in (kernel/imprint.lm2), so the binary carries the part of its graph that its C reads and no text is read for
++# it; <expected> is then read as the word of any other row
++imprint=""
++case "$expected" in
++    imprint:*) imprint=imprint; expected="${expected#imprint:}" ;;
++esac
+ if [ ! -f "$SOURCES/tests/$file" ]; then result "REFUSED no file tests/$file in the checkout"; exit 0; fi
+ # the folder the tool translates: the one preparation of this table and of the service's static and translate (prepare_case.sh)
+-sh "$PREPARE" "$SOURCES" "$folder/sources" "$SOURCES/tests/$file" "$entry" || exit 2
++sh "$PREPARE" "$SOURCES" "$folder/sources" "$SOURCES/tests/$file" "$entry" $imprint || exit 2
+ if [ "$ENVLAUNCH" = 1 ]; then
+     ( cd "$folder" && ulimit -v $((1212 * 1024)) && LMX_TOOL_RECIPE="$folder/sources/recipe.lm2" LMX_TOOL_SOURCES="$folder/sources" LMX_TOOL_PROGRAM="$folder/sources/program.lm2" LMX_TOOL_PRODUCT="$folder/product" exec timeout 900 "$TOOL" > "$folder/tool.out" 2> "$folder/tool.err" )
+ else
+--- a/tools/lmx_dev/prepare_case.sh
++++ b/tools/lmx_dev/prepare_case.sh
+@@ -1,7 +1,8 @@
+ #!/bin/sh
+ # The folder the tool translates for one file: the kernel of <kernel-3>, the file with the files of its folder whose modules it
+ # names, the recipe and the program file. The one preparation of the acceptance table and of the service's static and translate.
+-#   sh prepare_case.sh <the kernel-3 folder> <the folder of sources, to make> <the source file> [<entry>]
++#   sh prepare_case.sh <the kernel-3 folder> <the folder of sources, to make> <the source file> [<entry> [imprint]]
++# With `imprint` the recipe names the stand-in, and the binary carries the part of its graph that its C reads.
+ # With an entry the program file is one root line, `<entry>()`. Without one the file is the program itself, and it needs root code
+ # of its own (a line at column 0 that is a call). Exit: 0 prepared; 20 nothing to translate (no entry, no root code); 2 cannot.
+ set -u
+@@ -9,6 +10,7 @@
+ SOURCES=${2:?}
+ FILE=${3:?}
+ ENTRY=${4:-}
++IMPRINT=${5:-}
+ here=$(dirname "$0")
+ [ -f "$FILE" ] && [ -d "$KERNEL3/kernel" ] || { echo "no such file or no kernel folder" >&2; exit 2; }
+ if [ -z "$ENTRY" ] && ! grep -q '^[A-Za-z_][A-Za-z0-9_\\]*(' "$FILE"; then
+@@ -29,7 +31,11 @@
+         components="kernel test"
+     done
+ fi
+-printf 'recipe:\n    components: %s\n    product: "lmx.c"\n    checks:\n' "$components" > "$SOURCES/recipe.lm2" || exit 2
++{
++    printf 'recipe:\n    components: %s\n    product: "lmx.c"\n' "$components" &&
++    { [ -z "$IMPRINT" ] || printf '    imprint: "imprint.lm2"\n'; } &&
++    printf '    checks:\n'
++} > "$SOURCES/recipe.lm2" || exit 2
+ if [ -n "$ENTRY" ]; then
+     printf '%s()\n' "$ENTRY" > "$SOURCES/program.lm2" || exit 2
+ else
+--- a/tools/lmx_dev/acceptance_cases.tsv
++++ b/tools/lmx_dev/acceptance_cases.tsv
+@@ -234,3 +234,13 @@
+ signs_table	signs_table.lm2	SignsTable\run	0	the table of the signs: each of the 48 asked by row(name) answers as it did while the table stood as calls
+ address_other_layout_refused	address_other_layout_refused.lm2	DfltCall\run	refused:11
+ array_of_model_pointers	array_of_model_pointers.lm2	ArrayOfModelPointers\run	0	an Array of pointers to a Structure of the source
++climbed_parent	climbed_parent.lm2	ClimbedParent\run	0	a Structure climbed to by parent from a graph reference: passes with the text of the program
++holder_field_imprint	holder_field.lm2	HolderField\run	imprint:0	the same case, the binary carrying only the part of its graph it reads
++pointer_field_imprint	pointer_field.lm2	PointerField\run	imprint:0	the same case, the binary carrying only the part of its graph it reads
++pointer_field_zero_imprint	pointer_field_zero.lm2	PointerFieldZero\run	imprint:0	the same case, the binary carrying only the part of its graph it reads
++pointer_return_imprint	pointer_return.lm2	PointerReturn\run	imprint:0	the same case, the binary carrying only the part of its graph it reads
++walk_v3_p1_explicit_imprint	walk_v3_p1_explicit.lm2	WalkV3P1Explicit\run	imprint:0	the same case, the binary carrying only the part of its graph it reads
++walk_v3_p1_explicit_negative_control_imprint	walk_v3_p1_explicit_negative_control.lm2	WalkV3P1ExplicitControl\run	imprint:1	the same case, the binary carrying only the part of its graph it reads
++data_rows_imprint	data_rows.lm2	DataRows\run	imprint:0	the same case, the binary carrying only the part of its graph it reads
++running_imprint	running.lm2	RunningCheck\run	imprint:known:50	the same case, the binary carrying only the part of its graph it reads; known red: it takes its root from its Thread, which no path read shows
++climbed_parent_imprint	climbed_parent.lm2	ClimbedParent\run	imprint:known:1	known red: the climb by parent is not seen, not written yet

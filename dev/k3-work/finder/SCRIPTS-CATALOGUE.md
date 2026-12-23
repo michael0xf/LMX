@@ -42,7 +42,7 @@
 | `tools/sync_lmx_mirrors.sh` | 393 | `git`, `python3`, `find`, `rm`, `sed`, `grep` | 4 живых: other x4 (`HISTORY_REWRITE_PLAN_2026-12.md`, `dev/archive/branches/cursor__lmx-mirror-sync-7a3e.patch`) |
 | `tools/lmx_dev/start.sh` | 19 | `uname` | 14 живых: other x8, tool x2, script x2, docs x2 (`.mcp.json`) |
 
-Вызовы WSL из скриптов (столбец `programs called` содержит `wsl`): `tools/k3_work.sh` и `tools/lmx_dev/install.ps1` (`test-path`, `wsl`). Остальные `.sh` работают на WSL уже изнутри (их запускают в WSL), поэтому `wsl` в них не вызывается.
+Вызовы WSL из скриптов (столбец `programs called` содержит `wsl`): `tools/k3_work.sh` и `tools/lmx_dev/install.ps1` (`test-path`, `wsl`). Остальные скрипты с `wsl` в тексте не нашлись.
 
 ## Группы «то же самое»
 

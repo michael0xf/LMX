@@ -31,8 +31,8 @@
 - `:1770` — «In the actor profile, diagnostic termination first follows the activation's cleanup rules, then delivers the diagnostic to the executing Message's diagnostic root. That Message receives no further turns.»
 - `:2972` — «An empty inbox is not success. During execution, `running = 0` may be a stop request; one flag does not prove that storage is safe to hand off.»
 - `:2968–2970` (15.9) — «For an executing Message, only user code sets `success`. The system neither sets it to 1 nor resets it to 0, including on failure. `success = 1` is sufficient to stop the Thread at the end of the turn, and the main algorithm receives no further turn.»
-- `:2974` — «The same liveness mechanism applies to native execution and eventually removes a stuck or nonworking Thread and arena. This is lifecycle management, not a check on every native L2 operation.»
-- `:2976` — «A running child can survive closure of its parent only through explicit authorized handoff to another live parent.»
+- `:2977` — «The same liveness mechanism applies to native execution and eventually removes a stuck or nonworking Thread and arena. This is lifecycle management, not a check on every native L2 operation.»
+- `:2979` — «A running child can survive closure of its parent only through explicit authorized handoff to another live parent.»
 - Cleanup и выход: `:1660` (10.2) — «### 10.2. Leaving a scope and running cleanup»; `:1662` — «`finally` registers an action in the current scope and defers it until the scope exits.»; `:1666` — «An exit that ends an activation first evaluates and retains its result or payload once, then runs applicable cleanups, transfers the value or control, and finishes the activation.»
 - `retryable`: `:1777` — «A `retryable` block encloses the part of a task that can be repeated.»; `:1785` — «Before a restart, the scopes being left run their [cleanup actions](#exits).»
 - `endturn`: `:3829` (17.7) — «`sys.endturn()` exits to the current turn's ordinary boundary. It propagates through nested calls and runs their registered cleanups.»; `:3831` — «This method does not itself change `running` or `success` or declare the Message completed.»

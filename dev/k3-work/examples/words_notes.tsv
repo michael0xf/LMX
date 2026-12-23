@@ -1,0 +1,21 @@
+path_level …	чтение поля с путём сквозь группу `int:` или сквозь `copy`: `Object\int\count`, `C\x` при `C: copy(@O)`
+call_method …	по второму слову: `type` — `t :lmx type(x)`; `copy` — `copied :@ (copy(@SharedValue))`; `catch` — `catch:`; `throws` — строка `throws: E` в вызываемом методе; `required` — строка `required: a` в вызываемом методе; `linear` — `linear(2 + 3 * 4)`
+operand_field …	два `x :int` в DATA, метод читает `(1)x`, вызов `read(5, 8)`
+frame_nogroup …	`Step\add()`, когда `Step` вложен в класс программы (в корне файла проходит)
+11 the TYPE of the place	`S :: (int: a b; return: int)`, затем `p :@S`
+a pointer place takes	`v :@M @S`, где `S` — другая Structure, даже с тем же одним полем `x :int`
+11 the two sides of a	не проверено отдельной пробой (в прежней таблице — для `group_of_many`)
+a counted step of	не проверено отдельной пробой (в прежней таблице — блок 109: группа `S :@ (…)`)
+context_chain …	вызов `Context\Worker\work()`, `Library\Reader\fromCaller()`; свой `context:` со своим значением переводится
+a path through a	не проверено отдельной пробой; в блоке 72 — чтение `Holder\model\a` из другого метода
+11 the name is not declared	не проверено отдельной пробой (блок 74: `acceleration(8, 3)`)
+name …	`A := B` для двух объявленных Structure; `d :@T @P` для Structure `P`; имя, пришедшее по `import:`
+throws …	строка `throws: E` в вызываемом методе (блоки 77, 78; блок 98 — `throws payload` в `catch:`)
+11 return: value	не проверено отдельной пробой (блок 81)
+declaration …	объявление фактическим аргументом (блоки 89 и 90: `declaration iterate` и `declaration iteration`)
+array_element …	`values :[][3]int [1 2 3 4 5 6]` в методе
+square …	`m :[2][3]int`, затем `m[1][0]`
+11 a step of a path	не проверено отдельной пробой (блок 106: поле под модификатором)
+11 return: takes one value; several	`return: 200 Percent\addPercent 5 * 2` без регистрации
+11 a head that is no	`arrayPtr :@[]int`
+a copy into an	`arr :[]Model [@Model @Model]`

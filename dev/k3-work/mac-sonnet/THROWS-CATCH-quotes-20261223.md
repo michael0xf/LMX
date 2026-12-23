@@ -22,7 +22,7 @@ H:1700 «A handler before a call continues into the following region, so that ca
 
 - R 2026-11-10.md:159 «… ещё один одноарументный ресивер принимает сам примитив "int: 54554878477838734" возвращает число в выражении или кидает catch» (cut at the start). The nearest thing he said: a receiver that gives a value inside an expression or fails.
 - H:1641, H:1657: the book's own example has the failing call in an arm of `?:`; «Changing the condition to 0 would call `fail()` and propagate its declared `NotChosen` failure to the caller.»
-- No sentence of his on the order, on the rest of the expression after a failure, or on `&&` / `||`.
+- No sentence of his on the rest of the expression after a failure, or on `&&` / `||` there (on order in general, see below).
 
 ## Your «not written yet»
 

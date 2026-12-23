@@ -1,0 +1,4 @@
+test_in_code	test_in_code.lm2	CheckInCode\run	3	a check among the statements is run by the build and passes
+refused_test_in_code	refused_test_in_code.lm2	CheckInCodeZero\run	refused:16	a check among the statements that returns 0 stops the build
+refused_test_throws	refused_test_throws.lm2	CheckThrows\run	refused:16	a check that throws stops the build
+test_unknown_candidate	test_unknown_candidate.lm2	CheckUnknown\run	3	a check of a value the build does not have is not run, and said

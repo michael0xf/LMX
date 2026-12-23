@@ -19,6 +19,10 @@ immutable:
             memory :int 3
             broken :int 4
             continued :int 5
+            # a call failed with the name in the state (thrown), and looks for its handler from the statement of the call outward; the method itself leaves by `throw:` (leaving), past the handlers of its
+            # own body, to its caller, where it is a call that failed
+            thrown :int 6
+            leaving :int 7
         ---
         state_rule_to_int:
             state :@InterpreterState
@@ -447,16 +451,8 @@ immutable:
                 value\magnitude := 0ULL
                 value\exponent := 0
                 return: 0
-            # 1 where the value may go into a place of the floating TYPE type, and it is made one: an exact literal, an integer, the same TYPE, float to double and double to
-            # float; another pair (ldouble with a narrower one) is not taken
+            # 1 where the value may go into a place of the floating TYPE type, and it is made one: an exact literal, an integer, a floating value of any TYPE
             placed:
-                arena :@KernelArena state\arena
-                if: value\floating = 2 && value\type != type
-                    real_single :@KernelLmx Literal\arena_spelled\system(arena "float")
-                    real_double :@KernelLmx Literal\arena_spelled\system(arena "double")
-                    if: (value\type != real_single && value\type != real_double) || (type != real_single && type != real_double)
-                        return: 0
-                    ---
                 return: (cast: (int) (Interpreter\state_value_type_to_int\converted(state value type) = 0))
             # 1 where a floating value is a whole number that an integer place takes as it is: an exact literal with no fraction, made that integer
             whole:
@@ -869,10 +865,23 @@ immutable:
                     return: Interpreter\flows\broken
                 if: word != 0 && Printer\arena_name_word\equals(arena word "continue") != 0
                     return: Interpreter\flows\continued
+                # a block with no name, `---`: its statements in their order, as the translator writes them
+                if: Printer\arena_place\field(arena slot) = Printer\field\group
+                    return: Interpreter\state_structure_to_int\walked(state (cast: (@KernelLmx) slot@))
                 # a bare `return` leaves a procedure with no value
                 if: word != 0 && Printer\arena_place\field(arena slot) = Printer\field\atom && Printer\arena_name_word\equals(arena word "return") != 0 && state\frame\procedure != 0
                     Memory\destination_value_count\fill(state\result 0 sizeof(StaticValue))
                     return: Interpreter\flows\returned
+                # `throws:` is the description of the method and `catch:` is passed over on the straight way (html LMX_semantics, 10.3.2)
+                if: word != 0 && Printer\arena_place\field(arena slot) = Printer\field\frame && (Printer\arena_name_word\equals(arena word "throws") != 0 || Printer\arena_name_word\equals(arena word "catch") != 0)
+                    return: Interpreter\flows\next
+                if: word != 0 && Printer\arena_place\field(arena slot) = Printer\field\frame && Printer\arena_name_word\equals(arena word "throw") != 0
+                    failing :@KernelLmx (cast: (@KernelLmx) slot@)
+                    failure :@@ (cast: (@@) failing\storage)
+                    if: length(failing) != 1U || Printer\arena_place\field(arena failure) != Printer\field\frame || length((cast: (@KernelLmx) failure@)) != 0U
+                        return: Interpreter\state_rule_to_int\refuse(state "a failure that carries values is not interpreted yet")
+                    state\thrown := Names\arena_slot\lookup(arena failure)
+                    return: Interpreter\flows\leaving
                 what :int Builder\list_place_to_int\cell(state\list slot)
                 if: what = Builder\cells\declaration
                     return: declared()
@@ -1533,10 +1542,48 @@ immutable:
                         taken := -1
                         if: what = Builder\cells\word_if
                             taken := state\taken
+                    # a call of this block failed: the handler of that name among the catch containers of the block takes it, before the call or after it; its body runs in this frame, and what follows
+                    # the whole container runs next. The handler that fails with its own name hands it outward
+                    while: flow = Interpreter\flows\thrown
+                        failed :@KernelLmx state\thrown
+                        caught_at :size_t length(code)
+                        handler :@KernelLmx Interpreter\state_structure_name_at_to_ref_lmx\handler(state code failed @caught_at)
+                        if: handler = 0
+                            return: flow
+                        flow := Interpreter\state_structure_to_int\walked(state handler)
+                        if: flow = Interpreter\flows\thrown && state\thrown = failed
+                            return: flow
+                        at := caught_at
+                        taken := -1
                     if: flow != Interpreter\flows\next
                         return: flow
                     at := at + 1U
                 return: Interpreter\flows\next
+        ---
+        state_structure_name_at_to_ref_lmx:
+            state :@InterpreterState
+            code :@KernelLmx
+            name :@KernelLmx
+            at :@size_t
+            return: @KernelLmx
+            # the body of the handler of the failure name among the catch containers that stand in the block, and the cell of its container; 0 where the block has none
+            handler:
+                arena :@KernelArena state\arena
+                cells :@@ (cast: (@@) code\storage)
+                over :size_t 0U
+                while: over < length(code)
+                    word :@KernelLmx Names\arena_slot\lookup(arena cells + over)
+                    if: word != 0 && Printer\arena_place\field(arena cells + over) = Printer\field\frame && Printer\arena_name_word\equals(arena word "catch") != 0
+                        container :@KernelLmx (cast: (@KernelLmx) cells[over])
+                        bodies :@@ (cast: (@@) container\storage)
+                        in_it :size_t 0U
+                        while: in_it < length(container)
+                            if: Printer\arena_place\field(arena bodies + in_it) = Printer\field\frame && Names\arena_slot\lookup(arena bodies + in_it) = name
+                                at@ := over
+                                return: (cast: (@KernelLmx) bodies[in_it])
+                            in_it := in_it + 1U
+                    over := over + 1U
+                return: 0
         ---
         state_group_label_to_size_t:
             state :@InterpreterState
@@ -2024,10 +2071,12 @@ immutable:
                         flow := Interpreter\state_frame_method_to_int\at_call(state frame method)
                     if: flow = Interpreter\flows\next
                         flow := Interpreter\state_structure_to_int\walked(state method)
+                        if: flow = Interpreter\flows\leaving
+                            flow := Interpreter\flows\thrown
                         if: flow = Interpreter\flows\next && frame\procedure != 0
                             Memory\destination_value_count\fill(state\result 0 sizeof(StaticValue))
                             flow := Interpreter\flows\returned
-                        if: flow != Interpreter\flows\returned && flow != Interpreter\flows\refused && flow != Interpreter\flows\memory
+                        if: flow != Interpreter\flows\returned && flow != Interpreter\flows\refused && flow != Interpreter\flows\memory && flow != Interpreter\flows\thrown
                             flow := Interpreter\state_rule_to_int\refuse(state "a method that ends without return: is not interpreted yet")
                 state\frame := caller
                 Memory\address\free(frame\declarers)
@@ -2063,6 +2112,7 @@ immutable:
                 state\top := 0U
                 state\margin := Platform\stack_left\read() / 8U
                 flow :int Interpreter\flows\memory
+                failure :@char 0
                 if: state\list != 0 && state\answer != 0 && state\values != 0
                     flow := Interpreter\flows\next
                     count :size_t 0U
@@ -2079,6 +2129,14 @@ immutable:
                         at := at + 1U
                     if: flow = Interpreter\flows\next
                         flow := Interpreter\state_group_method_from_count_to_int\entered(state group method 0U count 0)
+                        if: flow = Interpreter\flows\thrown
+                            # the name of the failure goes back in the result, for the build to say it
+                            if: state\thrown != 0
+                                failure := (cast: (@char) Memory\count_size\allocate(length(state\thrown) + 1U, 1U))
+                                if: failure != 0
+                                    Memory\destination_source_count\copy(failure state\thrown\storage length(state\thrown))
+                            flow := Interpreter\state_rule_to_int\refuse(state "a failure that no caller handles left the method that was started")
+                result\rule := failure
                 rule@ := state\rule
                 if: state\names != 0
                     Walk\state_to_int\release(state\names)
@@ -2171,9 +2229,13 @@ immutable:
                     if: line != 0
                         LowerOut\text_word_to_int\add(line "tool: the check of the build ")
                         LowerOut\text_lmx_to_int\add(line name)
-                        if: code = 16
+                        if: code = 16 && length((cast: (@KernelLmx) answered[3])) = 0U
                             LowerOut\text_word_to_int\add(line " returned 0: the build stops")
-                        else:
+                        if: code = 16 && length((cast: (@KernelLmx) answered[3])) != 0U
+                            LowerOut\text_word_to_int\add(line " threw ")
+                            LowerOut\text_lmx_to_int\add(line (cast: (@KernelLmx) answered[3]))
+                            LowerOut\text_word_to_int\add(line ": the build stops")
+                        if: code != 16
                             LowerOut\text_word_to_int\add(line " did not run: ")
                             LowerOut\text_lmx_to_int\add(line rule)
                         Platform\text_count\line(line\bytes line\used)
@@ -2223,11 +2285,33 @@ immutable:
                     item :@KernelLmx (cast: (@KernelLmx) items[at])
                     parts :@@ (cast: (@@) item\storage)
                     said :@char 0
+                    # one the build has no value for (kernel/walk.lm2): not run, and said; no refusal and no silence
+                    if: length(item) > 4U && parts[4] != 0
+                        passed :@KernelLmx Names\arena_address\lookup(arena (cast: (@) parts[1]))
+                        missing :@KernelLmx (cast: (@KernelLmx) parts[4])
+                        told :@LowerText LowerOut\to_ref_text\new()
+                        if: told != 0
+                            LowerOut\text_word_to_int\add(told "tool: a check of the build was not run: that of ")
+                            if: passed != 0
+                                LowerOut\text_lmx_to_int\add(told passed)
+                            LowerOut\text_word_to_int\add(told ", for the value of `")
+                            LowerOut\text_lmx_to_int\add(told missing)
+                            LowerOut\text_word_to_int\add(told "` is not known when the program is built")
+                            Platform\text_count\line(told\bytes told\used)
+                            LowerOut\text_to_int\release(told)
+                        at := at + 1U
+                        continue
                     flow :int Interpreter\arena_group_method_arguments_result_rule_to_int\run(arena (cast: (@KernelLmx) parts[1]) (cast: (@KernelLmx) parts[2]) (cast: (@KernelLmx) parts[3]) value @said)
                     if: flow != Interpreter\flows\returned
-                        code := 17
-                        if: said != 0
-                            rule := said
+                        # an uncaught failure does not become a successful check (LMX_semantics :1466): the build stops as at a 0, the failure named
+                        if: value\rule != 0
+                            code := 16
+                            rule := value\rule
+                        else:
+                            code := 17
+                            if: said != 0
+                                rule := said
+                            ---
                     else:
                         if: value\magnitude = 0ULL
                             code := 16

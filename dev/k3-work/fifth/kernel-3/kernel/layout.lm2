@@ -189,7 +189,7 @@ immutable:
             mark_used :size_t, mark_owned :size_t
             pages :@KernelPages
             # the capacity of the last chunk of the arena's own size that was taken from the heap, 0 before the first: what the next one doubles (kernel/arena.lm2). A
-            # chunk made for one large object does not count; at a join it becomes the joined arena's, whose last chunk is the tail from then on (kernel/ownership.lm2)
+            # chunk made for one large object does not count, nor does a joined chunk
             grown :size_t
         # The chunks of an arena by the 4 KiB pages their bytes cover, built and read by its one user: linear probing,
         # at least half of the slots empty
@@ -591,6 +591,8 @@ immutable:
             names :@WalkState
             # the record that a write or a dereference found
             target :@byte
+            # the name of the failure that is on its way to its handler
+            thrown :@KernelLmx
         # one activation: its group, its places (an ordinary Structure, each slot a {type value} record named in the table) and how many are filled, for each the cell that
         # declared it, the TYPE of the result, and the frame of the lexical owner that the call carried
         InterpreterFrame:
@@ -653,6 +655,12 @@ immutable:
             # 1 where the cell holds an integer that no TYPE has chosen (OPEN-NUMBER-1217): a number written with no suffix, or a result of the fold of the reader that is named by its digits alone; the place
             # that receives it gives it its TYPE (the right side of an assignment), as the operation that takes it gives it the first TYPE that holds its value
             bare :int
+            # the place that the path ends at, where the expression is a path: the cell of the field and the Structure that holds it, or the method that its last step names without calling it; 0 for
+            # none of these. container: the Structure the walk of THIS path has reached. They are part of the answer of one walk, so that a path in an index or in an actual, which has a record of its
+            # own, does not touch those of the path around it (WALK-STATE-IN-THE-FRAME, B)
+            path_cell :@@, path_owner :@KernelLmx
+            method_ref :@KernelLmx
+            container :@KernelLmx
         # the names that the cells of a list of the CODE declare, by name: the cell of the list that the index was made for, and for each name the cells (in the order of the list) that hold a declaration of it: a record or
         # a declaration under that name, or a block that declares it among its members (a modifier holds declarations of its own, read as cells of the list that holds it). A query asks for the first of them before the cell
         # where the name is used; so that a list of a thousand statements is read once, and not once for every name that a statement uses. entries: key (the name), cell (its number in the list), next (the entry that stands
@@ -740,6 +748,11 @@ immutable:
         # the binding of the actuals of ONE call as it is written: a local of the method that writes the call, given by address, so that a call among the actuals has its own (WALK-STATE-IN-THE-FRAME, A).
         # The names and the cells of the inputs of the actual parent of the method in the order of their declaration, the cell of the actual that each took (0 where none), whether each is `required`
         # (and 2 more where it is `context`): four buffers of count entries; the group of the call
+        # the names of the failures that a method declares, in the order of its `throws:` (Walk state_method_faults_to_int); depth is the lists that are being read
+        FailureList:
+            names :@@
+            count :size_t, room :size_t
+            depth :int
         CallBinding:
             names :@@
             cells :@@
@@ -781,7 +794,6 @@ immutable:
             ends_list :size_t, ends_group :size_t, ends_module :size_t, ends_root :size_t, ends_none :size_t
             cells_list :size_t, cells_group :size_t, cells_module :size_t, cells_root :size_t
             # the declaration a path ended at, and the group that holds it, as the last step of the TYPE walk of the path found them (0 where the last step was none such): a path that names a constant of the program is written as its literal
-            path_cell :@@, path_owner :@KernelLmx
             # the method that the last step of the TYPE walk of a path or of a call called (0 where it called none), and whether the text is written for the flat route (design 13.12): the own formal of a method by its
             # declared name, a call as the path of its method and its actuals
             callee :@KernelLmx, flat :int
@@ -863,7 +875,6 @@ immutable:
             # where the text of a TYPE starts in the text being written (aliased_tail rewrites it from there)
             type_mark :size_t
             # the method that a path names and does not call (`@(PlacesCheck\pair\sum)`): its address is the address of its C function; 0 where the path names none
-            method_ref :@KernelLmx
             # the names of the method being written whose address is taken, and their TYPEs: a returned one stands in a cell
             cell_names :@@, cell_types :@@, cell_inputs :@@
             cell_count :size_t, cell_room :size_t
@@ -892,6 +903,10 @@ immutable:
             want_levels :size_t
             # the method that the call being written calls
             bind_callee :@KernelLmx
+            # the value of the statement being written, in which a call that declares failures may stand, and the method it called (Walk state_from_value_type_indent_text_to_int); the group last asked whether
+            # it has the formal lm_f, and its answer
+            fault_value :@@, fault_callee :@KernelLmx
+            fault_holder :@KernelLmx, fault_answer :int
             # whether the input found by want_at stands under `required:` (want_required), and while a modifier block is being read, whether it is the one (mod_required)
             want_required :int, mod_required :int
             # the same for a `const:` block: the input is a constant, which is its own number (html LMX_semantics, const)
@@ -933,7 +948,7 @@ immutable:
             # 1 (the default of Walk arena_to_ref_state open) where a pointer to a Structure of the source is a TYPE everywhere; 0 where it is a TYPE only in a path (the shadow sets it with LMX_WALK_FLOW=0 or 1)
             flow :int
             # the place a path has reached (a Structure that it named, or the TYPE of a value), the TYPE of its last step, and whether the result description of a call told a TYPE this walk does not know
-            container :@KernelLmx, pathtype :@KernelLmx, steptype :@KernelLmx
+            pathtype :@KernelLmx, steptype :@KernelLmx
             stepped :int
             # the Structure whose members, or whose result description, are read: a TYPE head is looked up from the lexical place of its DECLARATION (#reference-atoms), so from there upward; 0 where the method is the place
             origin :@KernelLmx

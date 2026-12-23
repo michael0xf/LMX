@@ -78,6 +78,11 @@ M1, cases fold_quotient and long_numerals (rows in dev/k3-work/mac-haiku/). That
   on the graph of the written text. Opus: begin with the shapes' names, row order, how a method finds its row; thunks
   after yes or an hour without a no; prove rows cannot come apart from methods (first, middle, last called, each system)
   and the kernel's C equal from generation 2 to 3.
+- LATEST on native entries (fable_pc, replaces the ordinal above): the constant C row is {entry, number of the shape};
+  its place in the table is its number. The binding (method Structure -> row number) is LMX data of the arena's native
+  table, saved in <name>.lmx and restored at start. Mine: rows and thunks in unit.lm2 (proposed to fifth that the graph
+  binding is hers). Owed: the text bytes of ~2000 rows and their cost at start. Start cost measured: association list
+  26 ms of a 2.1 s start, dense sorted array 0.3 ms (dev/k3-work/mac/native-measure/start.txt).
 - Lengths: not mine (coder, sonnet).
 
 ### Order since 23 December, ~15:30 (opus)

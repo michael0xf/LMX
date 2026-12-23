@@ -28,6 +28,14 @@ gives the root its own cells back (memory short is the only way there, so no cas
 records of the `layout` registry (KernelLmx 197, P0Document 6, OperationList 4, LowerText 4, ... one c.pthread_attr_t). A
 program with a root Structure of such a name would be taken by them, by the long way as by the short.
 
+**Step 2, the tool's short way (23 December, evening).** A recipe without `components:` (with `program: <folders>` where the
+program has its own) takes the tool's own graph: `kernel/{tool,splice,recipe}.lm2`, `tests/catalogue_calls.lm2` (the read
+method takes the arena of the folder list). `short.sh RUN TOOL case…` compares both ways. Generations equal (C 3c7dfbd90d67bce5);
+`lmx.c`, `lmx.lmx`, exits equal on data_rows, callback, running, layout_alias, signature_aliases, os_branch_signature (15),
+address_other_layout_refused (11), and on the kernel itself (equals product 3). User seconds, loaded machine: data_rows
+13.4 -> 11.8, running 15.6 -> 12.1. **Not done:** the whole table by both ways (haiku's script); the second `toLmx`
+(Splice still compares texts) has not gone; a case with build checks was not tried on the short way.
+
 ## Measured (23 December, tool of a707d4970, load 12-13: shares, not quiet times)
 
 `measure.sh` + `counts.sh` + helper's `instrument_edges.py`; every sampled, counted and edged product equals the plain one.

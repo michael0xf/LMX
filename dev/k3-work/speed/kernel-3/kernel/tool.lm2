@@ -1,0 +1,695 @@
+include: "<stddef.h>"
+
+# The group Tool of the build tool, an ordinary kernel file (ordered by Opus; the design: dev/k3-actors/fable/BUILD-TOOL-20261218.md,
+# sections (c) and (f); the generations: dev/k3-actors/fable/GENERATIONS-20261219.md). Its PROGRAM FILE is
+# lmx-dev/kernel-3/tool-program.lm2, the few lines of root code that start it: the bootstrap is given the kernel and never the
+# program file, and generations 2 and 3 get the program file as the program path.
+#
+# WHAT IT DOES. It takes the launch values; it reads the recipe and refuses one that names an executed check; it reads every
+# source of the components of the recipe and then the program file into ONE graph; it calls the operator sys.compile ONCE with
+# the address of the root of that graph, whose code is R0; and it writes the product from the C text the operator answers. The
+# rest is the operator's (work_plan.md, stage 3: «Переводчик с первого дня стоит за этим оператором исполнителем цепочки AOT
+# (L1 и C)»): the walk from the entry, the L1 text, the unit. The operator prints nothing: a refusal of the source is told by
+# its `errors`, the tool reports them with their place, and they have one exit code here.
+#
+# THE TREE IS THE BUILDER'S. The recipe and the sources are read by the ONE method that reads a text for the kernel (kernel/l1_graph.lm2,
+# L1Graph\arena_bytes_count_refusal\read: the Reader, then the Builder; a refused text leaves the reader's document to the tool, which
+# tells the place and closes it). The tool reads no environment variable: its product depends on its four launch values alone.
+#
+# WHO OWNS WHAT. There is ONE arena: that of the one Message, opened and released by the stub (for generation 1, by
+# ToolEntry\run). Everything the tool reads and builds lives in it: the graph of the recipe and the graph of the sources. The
+# tool opens no arena and releases none. What it takes from the heap it gives back before it returns: the texts of the launch
+# values, the text of each file, the names of a folder. A Parser document is closed by the method that opened it.
+#
+# THE LAUNCH VALUES. The stub writes the payload {mainArgs, environment} (ExecutorSettingsFields, kernel/layout.lm2) into the
+# arena and hands R0 its address. mainArgs is an Array of char Arrays WITHOUT a closing zero (kernel/executor_mail.lm2):
+#   [0] the name of the program; [1] the path of the recipe; [2] the folder that holds the folders of the components;
+#   [3] the file whose root is R0, the tool's own source in a self-translation; [4] the folder the product is written into.
+#
+# Where the recipe has `targets`, lmx.build is written beside the product: the switches and libraries of every platform.
+#
+# WHAT IT RETURNS: 0 the product is written. 2 fewer than five launch values. 3 no memory. 4 the recipe is unreadable. 5 the
+# recipe is refused by the parser. 6 a field of the recipe is absent. 7 the recipe names an executed check: «The first
+# translator refuses a source that needs an executed check» (docs/spec/CORE.md:271-273). 8 a source is unreadable. 9 the
+# sources are refused by the parser: the file among the sources and the line inside it. 10 the operator could not work. 11 the
+# source is refused on its way to C: the operator has reported the place. 12 the product cannot be written. 14 the translator wrote a
+# unit that its own reader refuses: a fault of the translator, not a refusal of the program (the acceptance counts it apart). A refusal of a text prints its place first (Platform\path_line_text_detail), and the tool
+# says its exit code once.
+immutable:
+    Tool:
+        import: @layout
+        path:
+            path :@char
+            return: @char
+            # the name of the file of a path, the part after its last slash: no folder goes into the unit, so that two build
+            # directories give the same text (GENERATIONS-20261219.md, section 4)
+            name:
+                at :size_t Memory\text\measure(path)
+                while: at != 0U && L1Platform\byte_at\value(path at - 1U) != 47 && L1Platform\byte_at\value(path at - 1U) != 92
+                    at := at - 1U
+                return: path + at
+        ---
+        word:
+            word :@KernelLmx
+            return: @char
+            # a launch value as a C text: a heap block of its bytes and a closing zero (allocate gives zeroed memory), which the caller
+            # frees; 0 where memory is short or there is no value
+            text:
+                if: word = 0
+                    return: 0
+                made :@char (cast: (@char) Memory\count_size\allocate(length(word) + 1U, 1U))
+                if: made = 0
+                    return: 0
+                Memory\destination_source_count\copy(made word\storage length(word))
+                return: made
+        ---
+        arena_launch:
+            arena :@KernelArena
+            launch :@KernelLmx
+            return: int
+            # the launch values as C texts, then the work; the texts are given back whatever the work answers
+            run:
+                if: arena = 0 || launch = 0
+                    return: 2
+                settings :@ExecutorSettingsFields (cast: (@ExecutorSettingsFields) launch\storage)
+                arguments :@KernelLmx settings\mainArgs
+                if: arguments = 0 || length(arguments) < 5U
+                    return: 2
+                words :@@ (cast: (@@) arguments\storage)
+                @char:
+                    recipe_path := word\text((cast: (@KernelLmx) words[1]))
+                    sources_folder := word\text((cast: (@KernelLmx) words[2]))
+                    program_path := word\text((cast: (@KernelLmx) words[3]))
+                    product_folder := word\text((cast: (@KernelLmx) words[4]))
+                result :int 3
+                if: recipe_path != 0 && sources_folder != 0 && program_path != 0 && product_folder != 0
+                    # the program is read and translated in an arena of its own: after the product is written, its checks take that arena to the interpreter's Thread
+                    own :@KernelArena Message\canonical_chunk_size\open(Types\arena_to_ref_KernelArena\canonical(arena), arena\chunk_size)
+                    if: own != 0
+                        result := arena_recipe_sources_program_product\translate(own recipe_path sources_folder program_path product_folder)
+                Memory\address\free(recipe_path)
+                Memory\address\free(sources_folder)
+                Memory\address\free(program_path)
+                Memory\address\free(product_folder)
+                return: result
+        ---
+        name_to_int:
+            name :@char
+            return: int
+            # 1 where a name ends in .lm2, .lm3 or .lmx: a source of the language
+            is_source:
+                size :size_t Memory\text\measure(name)
+                if: size < 4U
+                    return: 0
+                last :@char name + size - 4U
+                if: Memory\left_right_count\compare(last ".lm2", 4U) = 0
+                    return: 1
+                if: Memory\left_right_count\compare(last ".lm3", 4U) = 0
+                    return: 1
+                return: Memory\left_right_count\compare(last ".lmx", 4U) = 0
+        ---
+        name_name_to_int:
+            left :@char
+            right :@char
+            return: int
+            # the order of two names as unsigned bytes: below 0, 0, above 0
+            order:
+                at :size_t 0U
+                while: left[at] != 0 && left[at] = right[at]
+                    at := at + 1U
+                return: (cast: (int) (cast: (uchar) left[at])) - (cast: (int) (cast: (uchar) right[at]))
+        ---
+        pointers_kept_count:
+            names :@@char
+            kept :@char
+            count :size_t
+            # the name `kept` put among the first `count` names, which stand in the order of their bytes, where it keeps that order
+            insert:
+                at :size_t count
+                while: at > 0U && Tool\name_name_to_int\order(names[at - 1U], kept) > 0
+                    names[at] := names[at - 1U]
+                    at := at - 1U
+                names[at] := kept
+        ---
+        folder_name_text_index:
+            folder :@char
+            name :@KernelLmx
+            text :@LowerText
+            index :@LowerText
+            return: int
+            # every source of the language (.lm2, .lm3, .lmx) of the folder folder/name, in the order of their names compared as
+            # bytes, each followed by a line end, appended to text; and the path of each, one by line, appended to index, so that
+            # a line of the one text can be found in its file (Tool\arena_index_line_out_out_to_int\locate); index may be 0.
+            # 0; 8 where the folder or a file is unreadable; 3 where memory is short. The folder is read flat: the recipe names
+            # the folders, one component after another
+            sources:
+                separator :int Platform\separator_byte\read()
+                # the path of the folder: no second separator after one (`out/` and `out` name the same folder), a closing zero
+                fsize :size_t Memory\text\measure(folder)
+                nsize :size_t length(name)
+                marks :size_t 1U
+                if: fsize != 0U && (folder[fsize - 1U] = 47 || folder[fsize - 1U] = 92)
+                    marks := 0U
+                path :@char (cast: (@char) Memory\count_size\allocate(fsize + marks + nsize + 1U, 1U))
+                if: path = 0
+                    return: 3
+                Memory\destination_source_count\copy(path folder fsize)
+                if: marks = 1U
+                    path[fsize] := separator
+                Memory\destination_source_count\copy(path + fsize + marks, (cast: (@char) name\storage), nsize)
+                path[fsize + marks + nsize] := 0
+                directory :@ Platform\path\open_directory(path)
+                if: directory = 0
+                    Memory\address\free(path)
+                    return: 8
+                # the names of the sources, copied as they are read (a name stays valid only until the next call on the folder) and
+                # kept in the order of their bytes
+                size_t: room := 16U, count := 0U
+                names :@@char (cast: (@@char) Memory\count_size\allocate(room * sizeof(@), 1U))
+                outcome :int 0
+                if: names = 0
+                    outcome := 3
+                entry_name :@char Platform\directory_to_ref_char\next_name(directory)
+                while: entry_name != 0 && outcome = 0
+                    if: Tool\name_to_int\is_source(entry_name) != 0
+                        size :size_t Memory\text\measure(entry_name)
+                        kept :@char (cast: (@char) Memory\count_size\allocate(size + 1U, 1U))
+                        if: kept = 0
+                            outcome := 3
+                        if: outcome = 0
+                            Memory\destination_source_count\copy(kept entry_name size + 1U)
+                        if: outcome = 0 && count = room
+                            grown :@@char (cast: (@@char) Memory\count_size\allocate(room * 2U * sizeof(@), 1U))
+                            if: grown = 0
+                                Memory\address\free(kept)
+                                outcome := 3
+                            if: outcome = 0
+                                Memory\destination_source_count\copy(grown names room * sizeof(@))
+                                Memory\address\free(names)
+                                names := grown
+                                room := room * 2U
+                        if: outcome = 0
+                            Tool\pointers_kept_count\insert(names kept count)
+                            count := count + 1U
+                    entry_name := Platform\directory_to_ref_char\next_name(directory)
+                Platform\directory\close(directory)
+                # each source read whole, in that order, into the one text
+                psize :size_t Memory\text\measure(path)
+                at :size_t 0U
+                while: at < count && outcome = 0
+                    nsize := Memory\text\measure(names[at])
+                    file :@char (cast: (@char) Memory\count_size\allocate(psize + 1U + nsize + 1U, 1U))
+                    if: file = 0
+                        outcome := 3
+                    if: outcome = 0
+                        Memory\destination_source_count\copy(file path psize)
+                        file[psize] := separator
+                        Memory\destination_source_count\copy(file + psize + 1U, names[at], nsize)
+                        file[psize + 1U + nsize] := 0
+                        size :size_t 0U
+                        bytes :@char Platform\path_out_count\read(file @size)
+                        if: bytes = 0
+                            outcome := 8
+                        if: outcome = 0 && (LowerOut\text_bytes_count_to_int\add(text bytes size) != 0 || LowerOut\text_char_to_int\put(text '\n') != 0)
+                            outcome := 3
+                        # the path of the file, one line of the index, in the order of the text
+                        if: outcome = 0 && index != 0 && (LowerOut\text_word_to_int\add(index file) != 0 || LowerOut\text_char_to_int\put(index '\n') != 0)
+                            outcome := 3
+                        Memory\address\free(bytes)
+                        Memory\address\free(file)
+                    Memory\address\free(names[at])
+                    at := at + 1U
+                Memory\address\free(names)
+                Memory\address\free(path)
+                return: outcome
+        ---
+        path_to_int:
+            path :@char
+            return: int
+            # the line ends of a file, or -1 where it cannot be read
+            lines:
+                size :size_t 0U
+                bytes :@char Platform\path_out_count\read(path @size)
+                if: bytes = 0
+                    return: -1
+                count :size_t 0U
+                at :size_t 0U
+                while: at < size
+                    if: bytes[at] = 10
+                        count := count + 1U
+                    at := at + 1U
+                Memory\address\free(bytes)
+                return: (cast: (int) count)
+            ---
+        message_size_t_to_int:
+            message :@char
+            before :size_t
+            return: int
+            # the line in «(the opening delimiter is at L:C)» is one of the one text; its file begins after `before` lines of it. The number is written again in place, never longer
+            in_its_file:
+                if: message = 0
+                    return: 0
+                mark :@char "the opening delimiter is at "
+                size_t: span := Memory\text\measure(mark), count := Memory\text\measure(message), at := 0U
+                while: at + span < count && Memory\left_right_count\compare(message + at mark span) != 0
+                    at := at + 1U
+                if: at + span >= count
+                    return: 0
+                size_t: from := at + span, to := at + span, line := 0U
+                while: to < count && message[to] >= '0' && message[to] <= '9'
+                    line := line * 10U + (cast: (size_t) (message[to] - '0'))
+                    to := to + 1U
+                if: to = from || line <= before
+                    return: 0
+                line := line - before
+                size_t: digits := 1U, rest := line
+                while: rest >= 10U
+                    rest := rest / 10U
+                    digits := digits + 1U
+                size_t: k := digits
+                rest := line
+                while: k > 0U
+                    k := k - 1U
+                    message[from + k] := (cast: (char) ('0' + (cast: (int) (rest % 10U))))
+                    rest := rest / 10U
+                size_t: into := from + digits
+                while: to <= count
+                    message[into] := message[to]
+                    into := into + 1U
+                    to := to + 1U
+                return: 0
+        ---
+        arena_index_line_out_out_to_int:
+            arena :@KernelArena
+            index :@LowerText
+            line :size_t
+            path :@@char
+            inner :@size_t
+            return: int
+            # the file of a line of the one text and the line inside that file. The paths of the index, one by line and in the
+            # order they were read, are walked and the lines of their files counted: a file stands in the text with one line end
+            # more after it. 0 found: the path is in path@, a heap text the caller frees, and the line inside the file in inner@;
+            # 1 the line is past the last file; 3 where memory is short
+            locate:
+                if: index = 0
+                    return: 1
+                at :size_t 0U
+                counted :size_t 0U
+                outcome :int 1
+                while: at < index\used && outcome = 1
+                    stop :size_t at
+                    while: stop < index\used && index\bytes[stop] != '\n'
+                        stop := stop + 1U
+                    file :@char (cast: (@char) Memory\count_size\allocate(stop - at + 1U, 1U))
+                    if: file = 0
+                        return: 3
+                    Memory\destination_source_count\copy(file index\bytes + at stop - at)
+                    file[stop - at] := 0
+                    lines :int Tool\path_to_int\lines(file)
+                    if: lines >= 0 && line <= counted + (cast: (size_t) lines) + 1U
+                        path@ := file
+                        inner@ := line - counted
+                        outcome := 0
+                    else:
+                        Memory\address\free(file)
+                        if: lines >= 0
+                            counted := counted + (cast: (size_t) lines) + 1U
+                    at := stop + 1U
+                return: outcome
+            ---
+        # the diagnostics the operator answers in `errors`, each with its place: the rule on one line, then the node it refuses:
+        # its path from the root of the file where it is a Structure; a name (an Array of characters: a cell of a path that the writer
+        # of the L1 refused), told as it is; another record is not printed. The operator prints nothing; the tool that called it
+        # reports. The text of a Structure is not printed: its path is
+        arena_errors:
+            arena :@KernelArena
+            errors :@KernelLmx
+            report:
+                at :size_t 0U
+                while: at < length(errors)
+                    slots :@@ (cast: (@@) errors\storage)
+                    diagnostic :@SysDiagnosticFields (cast: (@SysDiagnosticFields) (cast: (@KernelLmx) slots[at])\storage)
+                    if: diagnostic\rule != 0
+                        Platform\text_count\line((cast: (@char) diagnostic\rule\storage) length(diagnostic\rule))
+                    if: diagnostic\node != 0
+                        if: Records\value\type_of((cast: (@byte) diagnostic\node)) = Types\arena_to_ref_lmx\structure(arena)
+                            place :@LowerText LowerOut\to_ref_text\new()
+                            if: place != 0
+                                if: Tool\arena_node_text_to_int\path(arena diagnostic\node place) = 0 && place\used != 0U
+                                    Platform\text_count\line(place\bytes place\used)
+                                LowerOut\text_to_int\release(place)
+                        # a name is not given to the printer of a Structure: it reads cells where the name keeps its bytes
+                        if: Records\value\type_of((cast: (@byte) diagnostic\node)) = Types\arena_to_ref_lmx\characters(arena)
+                            named :@LowerText LowerOut\to_ref_text\new()
+                            if: named != 0
+                                LowerOut\text_word_to_int\add(named "at the name ")
+                                LowerOut\text_lmx_to_int\add(named diagnostic\node)
+                                if: named\failed = 0
+                                    Platform\text_count\line(named\bytes named\used)
+                                LowerOut\text_to_int\release(named)
+                    at := at + 1U
+            ---
+        # the place of a node of the tree: `in` and its path from the root of the file, each ancestor named by the table of names from the
+        # module to the node (`?` where a name is not found); the root itself is the code of the root, R0. 0, or 1
+        # where memory is short
+        arena_node_text_to_int:
+            arena :@KernelArena
+            node :@KernelLmx
+            text :@LowerText
+            return: int
+            path:
+                deep :size_t 0U
+                here :@KernelLmx node
+                while: here != 0 && here\parent != 0
+                    deep := deep + 1U
+                    here := here\parent
+                chain :@@ (cast: (@@) Memory\count_size\allocate(deep + 1U sizeof(@)))
+                if: chain = 0
+                    return: 1
+                count :size_t 0U
+                here := node
+                while: here != 0 && here\parent != 0
+                    chain[count] := (cast: (@) here)
+                    count := count + 1U
+                    here := here\parent
+                if: count = 0U
+                    LowerOut\text_word_to_int\add(text "in the root of the file: the code of the root, R0")
+                if: count != 0U
+                    LowerOut\text_word_to_int\add(text "in ")
+                while: count > 0U
+                    count := count - 1U
+                    named :@KernelLmx Names\arena_address\lookup(arena chain[count])
+                    if: named != 0 && Records\value\type_of((cast: (@byte) named)) = Types\arena_to_ref_lmx\characters(arena)
+                        LowerOut\text_lmx_to_int\add(text named)
+                    else:
+                        LowerOut\text_word_to_int\add(text "?")
+                    if: count != 0U
+                        LowerOut\text_char_to_int\put(text '\\')
+                Memory\address\free(chain)
+                return: text\failed
+            ---
+        ---
+        # whether one diagnostic of the errors is the translator's own fault (its `fault` is 1): the tool exits 14 then, not 11
+        arena_errors_faults:
+            errors :@KernelLmx
+            return: int
+            faulted:
+                at :size_t 0U
+                while: at < length(errors)
+                    slots :@@ (cast: (@@) errors\storage)
+                    diagnostic :@SysDiagnosticFields (cast: (@SysDiagnosticFields) (cast: (@KernelLmx) slots[at])\storage)
+                    if: diagnostic\fault != 0
+                        return: 1
+                    at := at + 1U
+                return: 0
+        ---
+        arena_components_folder_path_whole_index_root:
+            arena :@KernelArena
+            listed :@KernelArena
+            components :@KernelLmx
+            @char: sources_folder program_path
+            @LowerText: whole index
+            onto :@KernelLmx
+            root_out :@@
+            return: int
+            # THE SOURCES: every file of every component in the order of the recipe, then the program's own file, joined into one text
+            # and read ONCE into the arena, so that the Structures of every file are the fields of one root (one graph). The index keeps
+            # the path of every file in the order of the text: a refusal of the reader names its file. The root in root_out@, 0 done;
+            # else the tool's exit, its place said
+            read:
+                count :size_t 0U
+                at :size_t 0U
+                # a request without components may name no folder at all: its program file alone
+                while: components != 0 && at < length(components)
+                    gathered :int Tool\folder_name_text_index\sources(sources_folder, Names\arena_slot\lookup(listed, (cast: (@@) components\storage) + at), whole, index)
+                    if: gathered != 0
+                        return: gathered
+                    at := at + 1U
+                program_text :@char Platform\path_out_count\read(program_path @count)
+                if: program_text = 0
+                    return: 8
+                if: LowerOut\text_bytes_count_to_int\add(whole program_text count) != 0 || LowerOut\text_char_to_int\put(whole '\n') != 0
+                    return: 3
+                if: LowerOut\text_word_to_int\add(index program_path) != 0 || LowerOut\text_char_to_int\put(index '\n') != 0
+                    return: 3
+                Memory\address\free(program_text)
+                # THE TREE IS THE BUILDER'S: the sources are read by the one method (the Reader, then the Builder). A refused text leaves
+                # the reader's document to the tool: the place is told here and the document closed
+                refusal :@P0Document 0
+                root :@KernelLmx onto
+                if: onto = 0
+                    root := L1Graph\arena_bytes_count_refusal\read(arena whole\bytes whole\used @refusal)
+                else:
+                    # the graph is there already: the text continues it, cell for cell as one text read whole (Builder\arena_root_bytes_count_refusal\continued)
+                    if: Builder\arena_root_bytes_count_refusal\continued(arena onto whole\bytes whole\used @refusal) = 1
+                        return: 3
+                if: root = 0 && refusal = 0
+                    return: 3
+                if: refusal != 0
+                    refused :@P0Document refusal
+                    # the place of the refusal: the file among the sources and the line inside it; the folder and the line of the
+                    # one text where the index does not hold the line
+                    where :@char 0
+                    inner :size_t 0U
+                    if: Tool\arena_index_line_out_out_to_int\locate(arena index refused\line @where @inner) = 0
+                        # a blank line inside a bracket names a second place, where the bracket opened: it is told in the lines of the file too
+                        if: refused\code = 5
+                            Tool\message_size_t_to_int\in_its_file(refused\message refused\line - inner)
+                        Platform\path_line_text_detail\report(where inner refused\message "")
+                        Memory\address\free(where)
+                    else:
+                        Platform\path_line_text_detail\report(sources_folder refused\line refused\message "")
+                    Document\document\close(refused)
+                    return: 9
+                root_out@ := root
+                return: 0
+        ---
+        # the lines of lmx.build: `row.field=values` for every field of every row of `targets`, in the recipe's order, the values of
+        # a field spaced; 0 written, 1 where a row, a field or a value has another shape, or memory is short
+        arena_targets_text_to_int:
+            arena :@KernelArena
+            targets :@KernelLmx
+            out :@LowerText
+            return: int
+            lines:
+                r :size_t 0U
+                while: r < L1Graph\slots\count(targets)
+                    row_cell :@@ L1Graph\slot_at\address(targets r)
+                    r := r + 1U
+                    if: Printer\arena_place\field(arena row_cell) != Printer\field\frame
+                        continue
+                    row :@KernelLmx (cast: (@KernelLmx) row_cell@)
+                    row_name :@KernelLmx L1Graph\cell_name\lookup(arena row_cell)
+                    if: row = 0 || row_name = 0
+                        return: 1
+                    f :size_t 0U
+                    while: f < L1Graph\slots\count(row)
+                        field_cell :@@ L1Graph\slot_at\address(row f)
+                        f := f + 1U
+                        if: Printer\arena_place\field(arena field_cell) != Printer\field\frame
+                            continue
+                        field :@KernelLmx (cast: (@KernelLmx) field_cell@)
+                        field_name :@KernelLmx L1Graph\cell_name\lookup(arena field_cell)
+                        if: field = 0 || field_name = 0
+                            return: 1
+                        if: LowerOut\text_lmx_to_int\add(out row_name) != 0 || LowerOut\text_word_to_int\add(out ".") != 0 || LowerOut\text_lmx_to_int\add(out field_name) != 0 || LowerOut\text_word_to_int\add(out "=") != 0
+                            return: 1
+                        v :size_t 0U
+                        while: v < L1Graph\slots\count(field)
+                            value_cell :@@ L1Graph\slot_at\address(field v)
+                            value :@KernelLmx (cast: (@KernelLmx) value_cell@)
+                            if: value = 0 || Records\value\type_of((cast: (@byte) value)) != Types\arena_to_ref_lmx\characters(arena)
+                                return: 1
+                            if: v != 0U && LowerOut\text_word_to_int\add(out " ") != 0
+                                return: 1
+                            if: LowerOut\text_bytes_count_to_int\add(out (cast: (@char) value\storage) length(value)) != 0
+                                return: 1
+                            v := v + 1U
+                        if: LowerOut\text_word_to_int\add(out "\n") != 0
+                            return: 1
+                return: 0
+        ---
+        arena_root_made:
+            arena :@KernelArena
+            root :@KernelLmx
+            made_out :@@
+            return: int
+            # THE PROGRAM COMPILED BY THE OPERATOR: one call, with the address of the root of the one graph in an Array of one (its code
+            # is R0). The operator answers an ordinary Structure and prints nothing: a refused source is told by its `errors`, which are
+            # reported here with their place, and no C is made. The answer in made_out@, 0 done; else the tool's exit
+            compile:
+                entries :@KernelLmx RuntimeRecords\arena_parent_count\create_array(arena, 0, 1U)
+                if: entries = 0
+                    return: 10
+                slots :@@ (cast: (@@) entries\storage)
+                slots[0] := root
+                made :@KernelLmx sys.compile(arena entries)
+                if: made = 0
+                    return: 10
+                answer :@SysCompileFields (cast: (@SysCompileFields) made\storage)
+                pending :int (cast: (int) (answer\unwritten != 0 && length(answer\unwritten) != 0U))
+                if: length(answer\errors) != 0U || pending != 0
+                    # 11 where a rule refuses the text, 15 where only forms that this kernel does not translate yet stand in it, 14 where
+                    # the translator's own reader refuses the unit it wrote (a fault of the translator)
+                    Tool\arena_errors\report(arena answer\errors)
+                    if: pending != 0
+                        Tool\arena_errors\report(arena answer\unwritten)
+                    if: length(answer\errors) != 0U
+                        if: Tool\arena_errors_faults\faulted(answer\errors) != 0
+                            return: 14
+                        return: 11
+                    return: 15
+                made_out@ := made
+                return: 0
+        ---
+        arena_recipe_sources_program_product:
+            arena :@KernelArena
+            @char: recipe_path sources_folder program_path product_folder
+            return: int
+            # one result and one way out: every step runs only while the result is 0, and what was taken is given back at the end
+            translate:
+                result :int 0
+                count :size_t 0U
+                # the one text of the sources, and the index of their paths (one by line, in the order of the text)
+                @LowerText: whole := LowerOut\to_ref_text\new(), index := LowerOut\to_ref_text\new()
+                if: whole = 0 || index = 0
+                    result := 3
+                # 1. THE RECIPE: read whole, parsed into the arena; its three fields; the check of `checks`
+                @KernelLmx: components := 0, product := 0, targets := 0, folders := 0
+                recipe_text :@char 0
+                # the recipe and the sources are read by the ONE method that reads a text for the kernel (L1Graph\arena_bytes_count_refusal\read:
+                # the Reader, then the Builder); where the reader refuses a text, the method answers 0 and leaves its document to the caller,
+                # which tells the place and closes it
+                recipe :@KernelLmx 0
+                recipe_refusal :@P0Document 0
+                if: result = 0
+                    recipe_text := Platform\path_out_count\read(recipe_path @count)
+                    if: recipe_text = 0
+                        result := 4
+                if: result = 0
+                    recipe := L1Graph\arena_bytes_count_refusal\read(arena recipe_text count @recipe_refusal)
+                    if: recipe = 0 && recipe_refusal = 0
+                        result := 3
+                if: result = 0 && recipe_refusal != 0
+                    Platform\path_line_text_detail\report(recipe_path recipe_refusal\line recipe_refusal\message "")
+                    Document\document\close(recipe_refusal)
+                    result := 5
+                if: result = 0
+                    components := Recipe\arena_root\components(arena recipe)
+                    product := Recipe\arena_root\product(arena recipe)
+                    targets := Recipe\arena_root\targets(arena recipe)
+                    folders := Recipe\arena_root\program(arena recipe)
+                    checks :int Recipe\arena_root_to_int\checks(arena recipe)
+                    if: product = 0 || checks < 0
+                        result := 6
+                    if: result = 0 && checks != 0
+                        result := 7
+                # 2. THE SOURCES, read into one graph. A recipe with `components` names every source, the kernel's among them, and the graph is read from them. A
+                # recipe without asks for a program with the kernel of this tool (dev/k3-actors/fable/PROGRAM-INTO-THE-TOOLS-GRAPH-20261223.md): the tool's own
+                # graph is taken, the cells of its own program file leave its root (Splice\arena_to_size_t\own_items: how many are not), and the folders of
+                # `program` and the program file continue it, in the arena the graph stands in; what follows compiles that graph there
+                root_read :@ 0
+                home :@KernelArena arena
+                onto :@KernelLmx 0
+                if: result = 0 && components = 0
+                    thread :@KernelLmx Thread\ref_lmx\current()
+                    home := Thread\item_to_ref_KernelArena\arena(thread)
+                    onto := Thread\item_to_ref_lmx\graph(thread)
+                    items :size_t 0U
+                    if: home != 0 && onto != 0
+                        items := Splice\arena_to_size_t\own_items(home)
+                    if: items = 0U || items > length(onto)
+                        Platform\text\line("tool: the recipe names no components, and this tool cannot tell its own kernel in its graph (the first line of the C beside it)")
+                        result := 10
+                    else:
+                        onto\length := items
+                if: result = 0 && components != 0
+                    result := Tool\arena_components_folder_path_whole_index_root\read(home arena components sources_folder program_path whole index 0 @root_read)
+                if: result = 0 && components = 0
+                    result := Tool\arena_components_folder_path_whole_index_root\read(home arena folders sources_folder program_path whole index onto @root_read)
+                root :@KernelLmx (cast: (@KernelLmx) root_read)
+                # 3. THE PROGRAM COMPILED, once. Its graph at run time is the one graph, read from its text (the stub)
+                made_read :@ 0
+                if: result = 0
+                    result := Tool\arena_root_made\compile(home root @made_read)
+                made :@KernelLmx (cast: (@KernelLmx) made_read)
+                answer :@SysCompileFields 0
+                if: result = 0
+                    answer := (cast: (@SysCompileFields) made\storage)
+                # 4. THE PRODUCT
+                # the first line of the C says which text the product is written with and how many cells of its root are not the program file's (kernel/splice.lm2)
+                said :@KernelLmx 0
+                if: result = 0
+                    c :@KernelLmx answer\c
+                    said := sys.toLmx(home root)
+                    program_count :size_t 0U
+                    program_text :@char Platform\path_out_count\read(program_path @program_count)
+                    program_refusal :@P0Document 0
+                    program_root :@KernelLmx 0
+                    if: program_text != 0
+                        program_root := L1Graph\arena_bytes_count_refusal\read(arena program_text program_count @program_refusal)
+                    head :@char 0
+                    program_said :@KernelLmx 0
+                    if: program_root != 0
+                        program_said := sys.toLmx(arena program_root)
+                    if: said != 0 && program_said != 0
+                        whole :size_t Splice\text_count_to_size_t\counted((cast: (@char) said\storage) length(said))
+                        last :size_t Splice\text_count_to_size_t\counted((cast: (@char) program_said\storage) length(program_said))
+                        if: whole >= last
+                            head := Splice\text_count_items_to_ref_char\headline((cast: (@char) said\storage) length(said) whole - last)
+                    headed :@LowerText LowerOut\to_ref_text\new()
+                    if: c = 0 || headed = 0
+                        result := 12
+                    if: result = 0 && head != 0 && LowerOut\text_word_to_int\add(headed head) != 0
+                        result := 3
+                    if: result = 0 && LowerOut\text_bytes_count_to_int\add(headed (cast: (@char) c\storage) length(c)) != 0
+                        result := 3
+                    if: result = 0 && Platform\folder_name_bytes_count\write(product_folder product headed\bytes headed\used) != 0
+                        result := 12
+                    if: headed != 0
+                        LowerOut\text_to_int\release(headed)
+                    Memory\address\free(head)
+                    Memory\address\free(program_text)
+                # what a C compiler needs beside the C, from the rows of the recipe's `targets`: lmx.build
+                if: result = 0 && targets != 0
+                    rows :@LowerText LowerOut\to_ref_text\new()
+                    if: rows = 0
+                        result := 3
+                    if: result = 0 && Tool\arena_targets_text_to_int\lines(arena targets rows) != 0
+                        Platform\text\line("tool: the recipe: a row of `targets` holds fields, and a field texts")
+                        result := 6
+                    if: result = 0 && Platform\folder_name_bytes_count\write(product_folder Names\arena_bytes_count\intern(arena "lmx.build" 9U) rows\bytes rows\used) != 0
+                        result := 12
+                    if: rows != 0
+                        LowerOut\text_to_int\release(rows)
+                # THE TEXT OF THE PROGRAM beside the C (the author, 20 December: the live graph is saved by toLmx and restored by fromLmx; the program is its graph and its
+                # binary): what sys.toLmx answers of the graph that was translated, under the name of the product with the ending changed to `.lmx` (`lmx.c` gives `lmx.lmx`),
+                # which is the name the stub reads beside the binary (Stub\program_bytes_count\name: the same rule). A graph that has no spelling is no program: the tool says so
+                if: result = 0
+                    text :@KernelLmx said
+                    text_name :@char Stub\program_bytes_count\name((cast: (@char) product\storage) length(product))
+                    named :@KernelLmx 0
+                    if: text_name != 0
+                        named := Names\arena_bytes_count\intern(arena text_name Memory\text\measure(text_name))
+                        Memory\address\free(text_name)
+                    if: text = 0 || named = 0
+                        Platform\text\line("tool: the graph of the program has no spelling in the base grammar (sys.toLmx refused it), or memory is short: no text of the program is written")
+                        result := 13
+                    if: result = 0 && Platform\folder_name_bytes_count\write(product_folder named (cast: (@char) text\storage) length(text)) != 0
+                        result := 13
+                # THE BUILD'S CHECKS, after everything of the product is written (a check may write the graph): the program's arena goes to the interpreter's Thread, and the
+                # tool touches nothing of it any more
+                if: result = 0 && answer\tests != 0
+                    result := Interpreter\arena_tests_to_int\checked(home answer\tests)
+                # the tool says its exit code itself once: the place of a refused text was printed above, by the step that found it
+                if: result != 0
+                    Platform\text_code\line("tool: exit", result)
+                # what was taken is given back; the graphs stay in the arena, which the stub releases
+                Memory\address\free(recipe_text)
+                if: whole != 0
+                    LowerOut\text_to_int\release(whole)
+                if: index != 0
+                    LowerOut\text_to_int\release(index)
+                return: result
+        ---
+---

@@ -1,0 +1,213 @@
+# batch1 of the refusal runs (mac-haiku, 23 December 2026, for mac-numbers): 18 programs, concatenated by make_batches.py.
+
+# from /Users/mtk0xf/nyahska_planet/git/LMX/dev/k3-work/mac-haiku/decimal-type/refused/control_assign.lm2
+# decimal control, `b := a` between two decimals: it must translate, exit 0 of the tool.
+NumbersRefusedControlAssign:
+    return: int
+    run:
+        a :decimal
+        b :decimal
+        b := a
+        return: 0
+
+# from /Users/mtk0xf/nyahska_planet/git/LMX/dev/k3-work/mac-haiku/decimal-type/refused/control_pointer.lm2
+# decimal control, `@a` taken into a :@decimal: it must translate, exit 0 of the tool; no C is asked for here.
+NumbersRefusedControlPointer:
+    return: int
+    run:
+        a :decimal
+        b :decimal
+        p :@decimal @a
+        return: 0
+
+# from /Users/mtk0xf/nyahska_planet/git/LMX/dev/k3-work/mac-haiku/decimal-type/refused/control_return.lm2
+# decimal control, a method that returns a decimal with return: decimal: it must translate, exit 0 of the tool.
+NumbersRefusedControlReturn:
+    return: int
+    give:
+        return: decimal
+        make:
+            a :decimal
+            return: a
+    run:
+        b :decimal NumbersRefusedControlReturn\give\make()
+        return: 0
+
+# from /Users/mtk0xf/nyahska_planet/git/LMX/dev/k3-work/mac-haiku/decimal-type/refused/refused_add.lm2
+# decimal refusal, form `+` (two operands): the translator refuses it, exit 11 with a place; no C.
+NumbersRefusedAdd:
+    return: int
+    run:
+        a :decimal
+        b :decimal
+        r :decimal a + b
+        return: 0
+
+# from /Users/mtk0xf/nyahska_planet/git/LMX/dev/k3-work/mac-haiku/decimal-type/refused/refused_add_assign.lm2
+# decimal refusal, form `+=` (compound): the translator refuses it, exit 11 with a place; no C.
+NumbersRefusedAddAssign:
+    return: int
+    run:
+        a :decimal
+        b :decimal
+        a += b
+        return: 0
+
+# from /Users/mtk0xf/nyahska_planet/git/LMX/dev/k3-work/mac-haiku/decimal-type/refused/refused_and.lm2
+# decimal refusal, form `&&` (two operands): the translator refuses it, exit 11 with a place; no C.
+NumbersRefusedAnd:
+    return: int
+    run:
+        a :decimal
+        b :decimal
+        t :int a && b
+        return: 0
+
+# from /Users/mtk0xf/nyahska_planet/git/LMX/dev/k3-work/mac-haiku/decimal-type/refused/refused_and_assign.lm2
+# decimal refusal, form `&=` (compound): the translator refuses it, exit 11 with a place; no C.
+NumbersRefusedAndAssign:
+    return: int
+    run:
+        a :decimal
+        b :decimal
+        a &= b
+        return: 0
+
+# from /Users/mtk0xf/nyahska_planet/git/LMX/dev/k3-work/mac-haiku/decimal-type/refused/refused_assign_from_double.lm2
+# decimal refusal, form `:= y (y :double)` (conversion): the translator refuses it, exit 11 with a place; no C.
+NumbersRefusedAssignFromDouble:
+    return: int
+    run:
+        a :decimal
+        b :decimal
+        y :double 1.0
+        a := y
+        return: 0
+
+# from /Users/mtk0xf/nyahska_planet/git/LMX/dev/k3-work/mac-haiku/decimal-type/refused/refused_assign_from_int.lm2
+# decimal refusal, form `:= x (x :int)` (conversion): the translator refuses it, exit 11 with a place; no C.
+NumbersRefusedAssignFromInt:
+    return: int
+    run:
+        a :decimal
+        b :decimal
+        x :int 1
+        a := x
+        return: 0
+
+# from /Users/mtk0xf/nyahska_planet/git/LMX/dev/k3-work/mac-haiku/decimal-type/refused/refused_assign_int.lm2
+# decimal refusal, form `:= 1` (conversion): the translator refuses it, exit 11 with a place; no C.
+NumbersRefusedAssignInt:
+    return: int
+    run:
+        a :decimal
+        b :decimal
+        a := 1
+        return: 0
+
+# from /Users/mtk0xf/nyahska_planet/git/LMX/dev/k3-work/mac-haiku/decimal-type/refused/refused_assign_literal.lm2
+# decimal refusal, form `:= 0.10` (conversion): the translator refuses it, exit 11 with a place; no C.
+NumbersRefusedAssignLiteral:
+    return: int
+    run:
+        a :decimal
+        b :decimal
+        a := 0.10
+        return: 0
+
+# from /Users/mtk0xf/nyahska_planet/git/LMX/dev/k3-work/mac-haiku/decimal-type/refused/refused_bit_and.lm2
+# decimal refusal, form `&` (two operands): the translator refuses it, exit 11 with a place; no C.
+NumbersRefusedBitAnd:
+    return: int
+    run:
+        a :decimal
+        b :decimal
+        r :decimal a & b
+        return: 0
+
+# from /Users/mtk0xf/nyahska_planet/git/LMX/dev/k3-work/mac-haiku/decimal-type/refused/refused_bit_not.lm2
+# decimal refusal, form `~` (one operand): the translator refuses it, exit 11 with a place; no C.
+NumbersRefusedBitNot:
+    return: int
+    run:
+        a :decimal
+        b :decimal
+        r :decimal ~a
+        return: 0
+
+# from /Users/mtk0xf/nyahska_planet/git/LMX/dev/k3-work/mac-haiku/decimal-type/refused/refused_bit_or.lm2
+# decimal refusal, form `|` (two operands): the translator refuses it, exit 11 with a place; no C.
+NumbersRefusedBitOr:
+    return: int
+    run:
+        a :decimal
+        b :decimal
+        r :decimal a | b
+        return: 0
+
+# from /Users/mtk0xf/nyahska_planet/git/LMX/dev/k3-work/mac-haiku/decimal-type/refused/refused_bit_xor.lm2
+# decimal refusal, form `^` (two operands): the translator refuses it, exit 11 with a place; no C.
+NumbersRefusedBitXor:
+    return: int
+    run:
+        a :decimal
+        b :decimal
+        r :decimal a ^ b
+        return: 0
+
+# from /Users/mtk0xf/nyahska_planet/git/LMX/dev/k3-work/mac-haiku/decimal-type/refused/refused_cast_decimal.lm2
+# decimal refusal, form `(cast: (decimal) 1)` (cast): the translator refuses it, exit 11 with a place; no C.
+NumbersRefusedCastDecimal:
+    return: int
+    run:
+        a :decimal
+        b :decimal
+        r :decimal (cast: (decimal) 1)
+        return: 0
+
+# from /Users/mtk0xf/nyahska_planet/git/LMX/dev/k3-work/mac-haiku/decimal-type/refused/refused_cast_double.lm2
+# decimal refusal, form `(cast: (double) a)` (cast): the translator refuses it, exit 11 with a place; no C.
+NumbersRefusedCastDouble:
+    return: int
+    run:
+        a :decimal
+        b :decimal
+        d :double (cast: (double) a)
+        return: 0
+
+# from /Users/mtk0xf/nyahska_planet/git/LMX/dev/k3-work/mac-haiku/decimal-type/refused/refused_cast_int.lm2
+# decimal refusal, form `(cast: (int) a)` (cast): the translator refuses it, exit 11 with a place; no C.
+NumbersRefusedCastInt:
+    return: int
+    run:
+        a :decimal
+        b :decimal
+        t :int (cast: (int) a)
+        return: 0
+
+# DriverRefusal1: calls the run of each program of this job once, in order. A refused program stops the translation; the tool
+# names each refused method with its words, and no product is made.
+DriverRefusal1:
+    import: @layout
+    return: int
+    run:
+        code :int 0
+        code := NumbersRefusedControlAssign\run()
+        code := NumbersRefusedControlPointer\run()
+        code := NumbersRefusedControlReturn\run()
+        code := NumbersRefusedAdd\run()
+        code := NumbersRefusedAddAssign\run()
+        code := NumbersRefusedAnd\run()
+        code := NumbersRefusedAndAssign\run()
+        code := NumbersRefusedAssignFromDouble\run()
+        code := NumbersRefusedAssignFromInt\run()
+        code := NumbersRefusedAssignInt\run()
+        code := NumbersRefusedAssignLiteral\run()
+        code := NumbersRefusedBitAnd\run()
+        code := NumbersRefusedBitNot\run()
+        code := NumbersRefusedBitOr\run()
+        code := NumbersRefusedBitXor\run()
+        code := NumbersRefusedCastDecimal\run()
+        code := NumbersRefusedCastDouble\run()
+        code := NumbersRefusedCastInt\run()
+        return: 0

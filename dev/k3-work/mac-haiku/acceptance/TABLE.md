@@ -1,11 +1,12 @@
 # Acceptance cases with expected exit 0, through the interpreter
 
-The cases: the 214 rows of `tools/lmx_dev/acceptance_cases.tsv` whose expected exit is 0.
+The cases: the 214 rows of `/Users/mtk0xf/nyahska_planet/git/LMX/dev/k3-work/mac-haiku/acceptance/acceptance_cases-214.tsv` whose expected exit is 0. The table on main has 256 such rows since commit 21a8b40f2 (15:52); the 42 rows added there are not in this table.
 The wrapper: `dev/k3-work/mac-haiku/acceptance/acceptance_run.lm2`, built by `build_wrapper.sh` with generation 3 of `dev/k3-work/mac-sonnet/interpreter_generations.sh` (texts `f1d382f05` and mac-sonnet's files).
-The outcomes are classified again from the output saved in RUNS by the run; no case was run again.
+The outcomes are those of the processes saved in RUNS, one per part of the list; no case was run again for this table.
 A value is known where the state of the returned StaticValue is `Static\states\known` (1; none is 0, undefined is 2). The number is the value the method returns; the acceptance compares the native's exit status, so a value that is a multiple of 256 would be the same there and `different` here.
-The graph of a case is its case file alone (the wrapper reads no other file): a call of a method outside it is refused with the interpreter's words.
-Processes: 1.
+The graph of a case is the kernel of generation 3 and the case's file as ONE graph (components kernel and test, read the way the tool reads them); the entry is found in it by its names.
+A refusal of a call names the call that the case shows (call_names.py): the first call of the entry's text that names nothing in the program, then the other such calls in brackets; a C function (c.name) names nothing. The text is read, not the run's trace.
+Processes: 4.
 
 ## Counts
 
@@ -19,21 +20,32 @@ Processes: 1.
 
 ## Note words, by count
 
-- 97 x `a call of what is not one method of the program is not interpreted yet`
-- 34 x `a place of this TYPE is not interpreted yet`
+- 55 x `a sizeof of what is no system TYPE and no pointer is not interpreted yet`
+- 30 x `a place of this TYPE is not interpreted yet`
+- 15 x `a call of what is not one method of the program is not interpreted yet`
+- 11 x `a name that no place of the method has is not interpreted yet`
+- 9 x `a call of what is not one method of the program is not interpreted yet: TestFile\root_path_out_count\read`
 - 8 x `a path that names no one value is not interpreted yet`
 - 7 x `an input with no value is not interpreted yet`
 - 6 x `an operation of this sign is not interpreted yet`
-- 4 x `a write to what is no place of an activation is not interpreted yet`
+- 5 x `a pointer place takes a pointer of its TYPE or 0`
+- 5 x `a write to what is no place of an activation is not interpreted yet`
 - 3 x `a floating value returned where an integer is due is not interpreted yet`
 - 3 x `a path whose Structure is not found is not interpreted yet`
-- 2 x `a name that no place of the method has is not interpreted yet`
-- 2 x `a pointer place takes a pointer of its TYPE or 0`
 - 2 x `an address of this form is not interpreted yet`
-- 1 x `a cast to this TYPE is not interpreted yet`
+- 1 x `a call of what is not one method of the program is not interpreted yet: DefinitionCollisionCheck\run (also: L1EmitFnCheck\run)`
+- 1 x `a call of what is not one method of the program is not interpreted yet: L1Platform\path_is_absolute\run (also: L1Platform\replace_file\run)`
+- 1 x `a call of what is not one method of the program is not interpreted yet: TargetBranches\first\run (also: TargetBranches\second\run)`
+- 1 x `a call of what is not one method of the program is not interpreted yet: TestFile\root_path_out_count\read (also: Pair\arena_left_right_rules\equal, ParserStreamCheck\arena_reference_count\from_bytes_to\unescaped, Pair\arena_int_int_size_size\kind, sys.toLmx, Pair\arena_int_lmx\known, Pair\arena_root_failing\shown, Pair\arena_census_size_size_label\kinds, Types\arena_to_ref_lmx\written_decimal)`
+- 1 x `a call of what is not one method of the program is not interpreted yet: TestFile\root_path_out_count\read (also: ReferenceText\reference_cursor\number)`
+- 1 x `a call of what is not one method of the program is not interpreted yet: TestFile\root_path_out_count\read (also: ReferenceText\reference_cursor\number, ReferenceText\written_used_text\add, ReferenceText\written_at_lmx\copy, ReferenceText\arena_type_written_used\spelled)`
+- 1 x `a call of what is not one method of the program is not interpreted yet: c.__atomic_fetch_add_8 (also: c.__atomic_store_1)`
+- 1 x `a call of what is not one method of the program is not interpreted yet: c.fprintf`
+- 1 x `a call of what is not one method of the program is not interpreted yet: c.memcpy (also: c.memset)`
+- 1 x `a call of what is not one method of the program is not interpreted yet: c.strtof (also: c.memcmp)`
+- 1 x `a call of what is not one method of the program is not interpreted yet: sys.c\zero (also: c.memset, c.memcmp)`
 - 1 x `a group of several expressions has no one value`
 - 1 x `a method that ends without return: is not interpreted yet`
-- 1 x `a method whose group describes no integer result is not interpreted yet`
 - 1 x `a path of one step is not interpreted yet`
 - 1 x `a value that is no number is not interpreted yet`
 
@@ -43,118 +55,66 @@ Processes: 1.
 
 ## Processes
 
-- process 1: 214 cases begun, ended by exit not recorded in the saved output
+- process 000-01: 54 cases begun, ended by exit 0
+- process 054-01: 54 cases begun, ended by exit 0
+- process 108-01: 53 cases begun, ended by exit 0
+- process 161-01: 53 cases begun, ended by exit 0
 
 ## Rows
 
 | case | entry | outcome | words or value |
 | --- | --- | --- | --- |
-| array_commit | `ArrayCommitCheck\run` | note | `a call of what is not one method of the program is not interpreted yet` |
-| array_snapshot | `ArraySnapshotCheck\run` | note | `a call of what is not one method of the program is not interpreted yet` |
-| array_snapshot_oom | `ArraySnapshotOOMCheck\run` | note | `a call of what is not one method of the program is not interpreted yet` |
-| array_snapshot_reason | `ArraySnapshotReasonCheck\run` | note | `a call of what is not one method of the program is not interpreted yet` |
-| arrays | `ArrayCheck\run` | note | `a call of what is not one method of the program is not interpreted yet` |
-| base | `DraftChecks\run` | note | `a call of what is not one method of the program is not interpreted yet` |
-| branch_copy | `BranchCopy\run` | note | `a call of what is not one method of the program is not interpreted yet` |
-| builder_pair | `BuilderPairCheck\run` | note | `a call of what is not one method of the program is not interpreted yet` |
-| callback | `CallbackCheck\check\run` | note | `a call of what is not one method of the program is not interpreted yet` |
-| child | `ChildCheck\run` | note | `a call of what is not one method of the program is not interpreted yet` |
-| collect_current | `CollectCurrentCheck\run` | note | `a call of what is not one method of the program is not interpreted yet` |
-| collision_assertions | `CollisionAssertions\run` | note | `a call of what is not one method of the program is not interpreted yet` |
 | control_calls_c23 | `ControlCalls\run` | note | `a call of what is not one method of the program is not interpreted yet` |
 | control_calls_c24 | `ControlCalls\run` | note | `a call of what is not one method of the program is not interpreted yet` |
-| conversions | `ConversionCheck\run` | note | `a call of what is not one method of the program is not interpreted yet` |
-| copy_address | `CopyAddressCheck\run` | note | `a call of what is not one method of the program is not interpreted yet` |
-| definition_collision_check | `DefinitionCollisionCheck\run` | note | `a call of what is not one method of the program is not interpreted yet` |
-| deliver_letter | `DeliverLetterCheck\run` | note | `a call of what is not one method of the program is not interpreted yet` |
 | disabled_places | `DisabledPlaces\run` | note | `a call of what is not one method of the program is not interpreted yet` |
-| doc_examples | `DocExamplesCheck\run` | note | `a call of what is not one method of the program is not interpreted yet` |
-| enter_probe | `EnterProbe\run` | note | `a call of what is not one method of the program is not interpreted yet` |
-| executor | `ExecutorCheck\R0` | note | `a call of what is not one method of the program is not interpreted yet` |
-| executor_close_deferred | `ExecutorCheck\watchdog\run` | note | `a call of what is not one method of the program is not interpreted yet` |
-| executor_mail | `ExecutorMailCheck\run` | note | `a call of what is not one method of the program is not interpreted yet` |
-| extents | `ExtentsCheck\run` | note | `a call of what is not one method of the program is not interpreted yet` |
-| float_midpoint | `FloatMidpointCheck\all\run` | note | `a call of what is not one method of the program is not interpreted yet` |
-| float_printer | `FloatPrinterCheck\all\run` | note | `a call of what is not one method of the program is not interpreted yet` |
-| fold | `FoldCheck\run` | note | `a call of what is not one method of the program is not interpreted yet` |
-| fold_random | `FoldRandomCheck\run` | note | `a call of what is not one method of the program is not interpreted yet` |
-| forms | `FormsCheck\run` | note | `a call of what is not one method of the program is not interpreted yet` |
-| graph_tables | `GraphTablesCheck\run` | note | `a call of what is not one method of the program is not interpreted yet` |
-| graph_tool_types | `GraphToolTypes\check` | note | `a call of what is not one method of the program is not interpreted yet` |
-| held_bytes | `HeldBytesCheck\all\run` | note | `a call of what is not one method of the program is not interpreted yet` |
 | interpreter_check | `InterpreterCheck\run` | note | `a call of what is not one method of the program is not interpreted yet` |
 | interpreter_random_s1 | `InterpreterRandomCheck\run` | note | `a call of what is not one method of the program is not interpreted yet` |
 | interpreter_random_s2 | `InterpreterRandomCheck2\run` | note | `a call of what is not one method of the program is not interpreted yet` |
 | interpreter_random_s3 | `InterpreterRandomCheck3\run` | note | `a call of what is not one method of the program is not interpreted yet` |
-| join_index | `JoinIndexCheck\run` | note | `a call of what is not one method of the program is not interpreted yet` |
-| kernel_lines | `KernelLinesCheck\run` | note | `a call of what is not one method of the program is not interpreted yet` |
-| l1_emit_decl | `L1EmitDeclCheck\run` | note | `a call of what is not one method of the program is not interpreted yet` |
-| l1_emit_expr | `L1EmitExprCheck\run` | note | `a call of what is not one method of the program is not interpreted yet` |
-| l1_emit_fn | `L1EmitFnCheck\run` | note | `a call of what is not one method of the program is not interpreted yet` |
-| l1_emit_header | `L1EmitHeaderCheck\run` | note | `a call of what is not one method of the program is not interpreted yet` |
-| l1_emit_stmt | `L1EmitStmtCheck\run` | note | `a call of what is not one method of the program is not interpreted yet` |
-| l1_graph | `L1GraphCheck\run` | note | `a call of what is not one method of the program is not interpreted yet` |
-| l1_platform | `L1PlatformCheck\run` | note | `a call of what is not one method of the program is not interpreted yet` |
-| l1_receivers | `L1ReceiversCheck\run` | note | `a call of what is not one method of the program is not interpreted yet` |
-| l1_state | `L1StateCheck\run` | note | `a call of what is not one method of the program is not interpreted yet` |
-| l1_text | `L1TextCheck\run` | note | `a call of what is not one method of the program is not interpreted yet` |
-| l1_two_routes | `L1TwoRoutes\run` | note | `a call of what is not one method of the program is not interpreted yet` |
-| l1_unit | `L1UnitCheck\run` | note | `a call of what is not one method of the program is not interpreted yet` |
-| lexer | `LexerCheck\run` | note | `a call of what is not one method of the program is not interpreted yet` |
-| literal_typed | `LiteralTypedCheck\run` | note | `a call of what is not one method of the program is not interpreted yet` |
 | losses | `Losses\run` | note | `a call of what is not one method of the program is not interpreted yet` |
 | losses_return_element | `LossesReturnElement\run` | note | `a call of what is not one method of the program is not interpreted yet` |
 | losses_type_groups | `LossesTypeGroups\run` | note | `a call of what is not one method of the program is not interpreted yet` |
-| mail | `MailCheck\run` | note | `a call of what is not one method of the program is not interpreted yet` |
 | mark_byte | `MarkByteCheck\run` | note | `a call of what is not one method of the program is not interpreted yet` |
-| memory | `MemoryCheck\run` | note | `a call of what is not one method of the program is not interpreted yet` |
-| name_identity | `NameIdentityCheck\run` | note | `a call of what is not one method of the program is not interpreted yet` |
-| names | `NamesCheck\run` | note | `a call of what is not one method of the program is not interpreted yet` |
-| names_index | `NamesIndexCheck\run` | note | `a call of what is not one method of the program is not interpreted yet` |
-| numbers_pairs | `NumbersPairsCheck\run` | note | `a call of what is not one method of the program is not interpreted yet` |
-| ownership | `OwnershipCheck\run` | note | `a call of what is not one method of the program is not interpreted yet` |
-| p0_right_tail | `P0RightTailCheck\run` | note | `a call of what is not one method of the program is not interpreted yet` |
-| p0_square_terminal | `P0SquareTerminalCheck\run` | note | `a call of what is not one method of the program is not interpreted yet` |
-| pair | `Pair\run` | note | `a call of what is not one method of the program is not interpreted yet` |
-| parser_parallel | `ParserParallel\run` | note | `a call of what is not one method of the program is not interpreted yet` |
-| parser_random | `ParserRandomCheck\run` | note | `a call of what is not one method of the program is not interpreted yet` |
-| parser_service | `ParserServiceCheck\run` | note | `a call of what is not one method of the program is not interpreted yet` |
-| parser_set | `ParserSetCheck\run` | note | `a call of what is not one method of the program is not interpreted yet` |
-| parser_stream | `ParserStreamCheck\run` | note | `a call of what is not one method of the program is not interpreted yet` |
 | places_graph | `PlacesGraphCheck\run` | note | `a call of what is not one method of the program is not interpreted yet` |
-| platform_file | `PlatformFileCheck\run` | note | `a call of what is not one method of the program is not interpreted yet` |
 | pointer_family | `PointerFamily\run` | note | `a call of what is not one method of the program is not interpreted yet` |
-| printer | `PrinterCheck\run` | note | `a call of what is not one method of the program is not interpreted yet` |
-| prototype_result | `PrototypeResult\run` | note | `a call of what is not one method of the program is not interpreted yet` |
-| reader_check | `ReaderCheck\run` | note | `a call of what is not one method of the program is not interpreted yet` |
-| recipe | `RecipeCheck\run` | note | `a call of what is not one method of the program is not interpreted yet` |
-| repair_graph | `RepairGraphCheck\run` | note | `a call of what is not one method of the program is not interpreted yet` |
-| returned_cell | `ReturnedCellCheck\run` | note | `a call of what is not one method of the program is not interpreted yet` |
-| running | `RunningCheck\run` | note | `a call of what is not one method of the program is not interpreted yet` |
-| running_message | `RunningMessageCheck\run` | note | `a call of what is not one method of the program is not interpreted yet` |
-| service_text | `ServiceTextCheck\run` | note | `a call of what is not one method of the program is not interpreted yet` |
-| signs_table | `SignsTable\run` | note | `a call of what is not one method of the program is not interpreted yet` |
 | splice_check | `SpliceCheck\check\run` | note | `a call of what is not one method of the program is not interpreted yet` |
-| static_rules | `StaticRulesCheck\run` | note | `a call of what is not one method of the program is not interpreted yet` |
-| target_branches | `TargetBranches\check\main` | note | `a call of what is not one method of the program is not interpreted yet` |
 | terra_arena_page_index | `TerraArenaPageIndexCheck\run` | note | `a call of what is not one method of the program is not interpreted yet` |
-| thread_leave | `ThreadLeaveCheck\run` | note | `a call of what is not one method of the program is not interpreted yet` |
-| thread_methods | `ThreadMethodsCheck\run` | note | `a call of what is not one method of the program is not interpreted yet` |
-| thread_stack | `ThreadStackCheck\run` | note | `a call of what is not one method of the program is not interpreted yet` |
-| types_arenas | `TypesArenas\run` | note | `a call of what is not one method of the program is not interpreted yet` |
-| walk_check | `WalkCheck\run` | note | `a call of what is not one method of the program is not interpreted yet` |
-| watchdog_deferred | `WatchdogCheck\deferred\run` | note | `a call of what is not one method of the program is not interpreted yet` |
-| writer_marks | `WriterMarksCheck\run` | note | `a call of what is not one method of the program is not interpreted yet` |
-| zeroed_object | `ZeroedObjectCheck\check\run` | note | `a call of what is not one method of the program is not interpreted yet` |
-| index_paths | `IndexPaths\run` | note | `a cast to this TYPE is not interpreted yet` |
+| collision_assertions | `CollisionAssertions\run` | note | `a call of what is not one method of the program is not interpreted yet: DefinitionCollisionCheck\run (also: L1EmitFnCheck\run)` |
+| l1_platform | `L1PlatformCheck\run` | note | `a call of what is not one method of the program is not interpreted yet: L1Platform\path_is_absolute\run (also: L1Platform\replace_file\run)` |
+| target_branches | `TargetBranches\check\main` | note | `a call of what is not one method of the program is not interpreted yet: TargetBranches\first\run (also: TargetBranches\second\run)` |
+| doc_examples | `DocExamplesCheck\run` | note | `a call of what is not one method of the program is not interpreted yet: TestFile\root_path_out_count\read` |
+| extents | `ExtentsCheck\run` | note | `a call of what is not one method of the program is not interpreted yet: TestFile\root_path_out_count\read` |
+| kernel_lines | `KernelLinesCheck\run` | note | `a call of what is not one method of the program is not interpreted yet: TestFile\root_path_out_count\read` |
+| lexer | `LexerCheck\run` | note | `a call of what is not one method of the program is not interpreted yet: TestFile\root_path_out_count\read` |
+| pair | `Pair\run` | note | `a call of what is not one method of the program is not interpreted yet: TestFile\root_path_out_count\read` |
+| parser_set | `ParserSetCheck\run` | note | `a call of what is not one method of the program is not interpreted yet: TestFile\root_path_out_count\read` |
+| parser_stream | `ParserStreamCheck\run` | note | `a call of what is not one method of the program is not interpreted yet: TestFile\root_path_out_count\read` |
+| platform_file | `PlatformFileCheck\run` | note | `a call of what is not one method of the program is not interpreted yet: TestFile\root_path_out_count\read` |
+| reader_check | `ReaderCheck\run` | note | `a call of what is not one method of the program is not interpreted yet: TestFile\root_path_out_count\read` |
+| printer | `PrinterCheck\run` | note | `a call of what is not one method of the program is not interpreted yet: TestFile\root_path_out_count\read (also: Pair\arena_left_right_rules\equal, ParserStreamCheck\arena_reference_count\from_bytes_to\unescaped, Pair\arena_int_int_size_size\kind, sys.toLmx, Pair\arena_int_lmx\known, Pair\arena_root_failing\shown, Pair\arena_census_size_size_label\kinds, Types\arena_to_ref_lmx\written_decimal)` |
+| fold | `FoldCheck\run` | note | `a call of what is not one method of the program is not interpreted yet: TestFile\root_path_out_count\read (also: ReferenceText\reference_cursor\number)` |
+| walk_check | `WalkCheck\run` | note | `a call of what is not one method of the program is not interpreted yet: TestFile\root_path_out_count\read (also: ReferenceText\reference_cursor\number, ReferenceText\written_used_text\add, ReferenceText\written_at_lmx\copy, ReferenceText\arena_type_written_used\spelled)` |
+| prototype_result | `PrototypeResult\run` | note | `a call of what is not one method of the program is not interpreted yet: c.__atomic_fetch_add_8 (also: c.__atomic_store_1)` |
+| writer_marks | `WriterMarksCheck\run` | note | `a call of what is not one method of the program is not interpreted yet: c.fprintf` |
+| float_printer | `FloatPrinterCheck\all\run` | note | `a call of what is not one method of the program is not interpreted yet: c.memcpy (also: c.memset)` |
+| float_midpoint | `FloatMidpointCheck\all\run` | note | `a call of what is not one method of the program is not interpreted yet: c.strtof (also: c.memcmp)` |
+| zeroed_object | `ZeroedObjectCheck\check\run` | note | `a call of what is not one method of the program is not interpreted yet: sys.c\zero (also: c.memset, c.memcmp)` |
 | choose_type | `ChooseType\run` | note | `a floating value returned where an integer is due is not interpreted yet` |
 | double_family | `DoubleFamily\run` | note | `a floating value returned where an integer is due is not interpreted yet` |
 | signed_numbers | `SignedNumbersCheck\check\run` | note | `a floating value returned where an integer is due is not interpreted yet` |
 | group_pointer | `GroupPointer\run` | note | `a group of several expressions has no one value` |
 | end_without_value | `EndWithoutValue\run` | note | `a method that ends without return: is not interpreted yet` |
-| losses_return_local_array | `LossesReturnLocalArray\run` | note | `a method whose group describes no integer result is not interpreted yet` |
+| branch_copy | `BranchCopy\run` | note | `a name that no place of the method has is not interpreted yet` |
 | context_type_block | `ContextTypeBlock\run` | note | `a name that no place of the method has is not interpreted yet` |
+| enter_probe | `EnterProbe\run` | note | `a name that no place of the method has is not interpreted yet` |
+| executor | `ExecutorCheck\R0` | note | `a name that no place of the method has is not interpreted yet` |
+| executor_close_deferred | `ExecutorCheck\watchdog\run` | note | `a name that no place of the method has is not interpreted yet` |
+| executor_mail | `ExecutorMailCheck\run` | note | `a name that no place of the method has is not interpreted yet` |
+| parser_service | `ParserServiceCheck\run` | note | `a name that no place of the method has is not interpreted yet` |
 | places_context | `PlacesContextCheck\run` | note | `a name that no place of the method has is not interpreted yet` |
+| running | `RunningCheck\run` | note | `a name that no place of the method has is not interpreted yet` |
+| service_text | `ServiceTextCheck\run` | note | `a name that no place of the method has is not interpreted yet` |
+| thread_stack | `ThreadStackCheck\run` | note | `a name that no place of the method has is not interpreted yet` |
 | lexical_path | `LexicalPath\run` | note | `a path of one step is not interpreted yet` |
 | control_calls_family | `ControlCalls\run` | note | `a path that names no one value is not interpreted yet` |
 | counted_calls | `CountedCalls\run` | note | `a path that names no one value is not interpreted yet` |
@@ -176,22 +136,18 @@ Processes: 1.
 | char_array_text | `CharArrayText\run` | note | `a place of this TYPE is not interpreted yet` |
 | climbed_parent | `ClimbedParent\run` | note | `a place of this TYPE is not interpreted yet` |
 | data_rows | `DataRows\run` | note | `a place of this TYPE is not interpreted yet` |
-| default_of_sibling | `DefaultOfSibling\run` | note | `a place of this TYPE is not interpreted yet` |
 | element_copy | `ElementCopy\run` | note | `a place of this TYPE is not interpreted yet` |
 | enter_array_probe | `EnterArrayProbe\run` | note | `a place of this TYPE is not interpreted yet` |
 | layout_alias | `LayoutAlias\run` | note | `a place of this TYPE is not interpreted yet` |
 | lmx_places | `LmxPlaces\run` | note | `a place of this TYPE is not interpreted yet` |
 | local_array_init | `LocalArrayInit\run` | note | `a place of this TYPE is not interpreted yet` |
+| losses_return_local_array | `LossesReturnLocalArray\run` | note | `a place of this TYPE is not interpreted yet` |
 | named_through | `NamedThrough\run` | note | `a place of this TYPE is not interpreted yet` |
 | number_in_record | `NumberInRecord\run` | note | `a place of this TYPE is not interpreted yet` |
 | path_group_address | `PathGroupAddress\run` | note | `a place of this TYPE is not interpreted yet` |
-| path_into_literals | `DfltPath\run` | note | `a place of this TYPE is not interpreted yet` |
-| physical | `PhysicalCheck\run` | note | `a place of this TYPE is not interpreted yet` |
 | pointer_part | `PointerPart\run` | note | `a place of this TYPE is not interpreted yet` |
-| return_of_address | `DfltCall\run` | note | `a place of this TYPE is not interpreted yet` |
 | squares | `SquaresCheck\run` | note | `a place of this TYPE is not interpreted yet` |
 | stack_left | `StackLeftCheck\check\run` | note | `a place of this TYPE is not interpreted yet` |
-| thread | `ThreadCheck\run` | note | `a place of this TYPE is not interpreted yet` |
 | type_of_name | `TypeOfName\run` | note | `a place of this TYPE is not interpreted yet` |
 | view_slots | `ViewSlots\run` | note | `a place of this TYPE is not interpreted yet` |
 | walk_random_c1 | `WalkRandomCheck11\run` | note | `a place of this TYPE is not interpreted yet` |
@@ -201,9 +157,68 @@ Processes: 1.
 | walk_random_s2 | `WalkRandomCheck2\run` | note | `a place of this TYPE is not interpreted yet` |
 | walk_random_s3 | `WalkRandomCheck3\run` | note | `a place of this TYPE is not interpreted yet` |
 | walk_v3_p5_slots | `WalkV3P5Slots\run` | note | `a place of this TYPE is not interpreted yet` |
+| default_of_sibling | `DefaultOfSibling\run` | note | `a pointer place takes a pointer of its TYPE or 0` |
 | number_to_pointer | `NumberToPointer\run` | note | `a pointer place takes a pointer of its TYPE or 0` |
+| path_into_literals | `DfltPath\run` | note | `a pointer place takes a pointer of its TYPE or 0` |
+| return_of_address | `DfltCall\run` | note | `a pointer place takes a pointer of its TYPE or 0` |
 | routed_places | `RoutedPlaces\run` | note | `a pointer place takes a pointer of its TYPE or 0` |
+| array_commit | `ArrayCommitCheck\run` | note | `a sizeof of what is no system TYPE and no pointer is not interpreted yet` |
+| array_snapshot | `ArraySnapshotCheck\run` | note | `a sizeof of what is no system TYPE and no pointer is not interpreted yet` |
+| array_snapshot_reason | `ArraySnapshotReasonCheck\run` | note | `a sizeof of what is no system TYPE and no pointer is not interpreted yet` |
+| arrays | `ArrayCheck\run` | note | `a sizeof of what is no system TYPE and no pointer is not interpreted yet` |
+| base | `DraftChecks\run` | note | `a sizeof of what is no system TYPE and no pointer is not interpreted yet` |
+| builder_pair | `BuilderPairCheck\run` | note | `a sizeof of what is no system TYPE and no pointer is not interpreted yet` |
+| callback | `CallbackCheck\check\run` | note | `a sizeof of what is no system TYPE and no pointer is not interpreted yet` |
+| child | `ChildCheck\run` | note | `a sizeof of what is no system TYPE and no pointer is not interpreted yet` |
+| collect_current | `CollectCurrentCheck\run` | note | `a sizeof of what is no system TYPE and no pointer is not interpreted yet` |
+| conversions | `ConversionCheck\run` | note | `a sizeof of what is no system TYPE and no pointer is not interpreted yet` |
+| copy_address | `CopyAddressCheck\run` | note | `a sizeof of what is no system TYPE and no pointer is not interpreted yet` |
+| definition_collision_check | `DefinitionCollisionCheck\run` | note | `a sizeof of what is no system TYPE and no pointer is not interpreted yet` |
+| deliver_letter | `DeliverLetterCheck\run` | note | `a sizeof of what is no system TYPE and no pointer is not interpreted yet` |
+| fold_random | `FoldRandomCheck\run` | note | `a sizeof of what is no system TYPE and no pointer is not interpreted yet` |
+| forms | `FormsCheck\run` | note | `a sizeof of what is no system TYPE and no pointer is not interpreted yet` |
+| graph_tables | `GraphTablesCheck\run` | note | `a sizeof of what is no system TYPE and no pointer is not interpreted yet` |
+| graph_tool_types | `GraphToolTypes\check` | note | `a sizeof of what is no system TYPE and no pointer is not interpreted yet` |
+| held_bytes | `HeldBytesCheck\all\run` | note | `a sizeof of what is no system TYPE and no pointer is not interpreted yet` |
+| index_paths | `IndexPaths\run` | note | `a sizeof of what is no system TYPE and no pointer is not interpreted yet` |
+| join_index | `JoinIndexCheck\run` | note | `a sizeof of what is no system TYPE and no pointer is not interpreted yet` |
+| l1_emit_decl | `L1EmitDeclCheck\run` | note | `a sizeof of what is no system TYPE and no pointer is not interpreted yet` |
+| l1_emit_expr | `L1EmitExprCheck\run` | note | `a sizeof of what is no system TYPE and no pointer is not interpreted yet` |
+| l1_emit_fn | `L1EmitFnCheck\run` | note | `a sizeof of what is no system TYPE and no pointer is not interpreted yet` |
+| l1_emit_header | `L1EmitHeaderCheck\run` | note | `a sizeof of what is no system TYPE and no pointer is not interpreted yet` |
+| l1_emit_stmt | `L1EmitStmtCheck\run` | note | `a sizeof of what is no system TYPE and no pointer is not interpreted yet` |
+| l1_graph | `L1GraphCheck\run` | note | `a sizeof of what is no system TYPE and no pointer is not interpreted yet` |
+| l1_receivers | `L1ReceiversCheck\run` | note | `a sizeof of what is no system TYPE and no pointer is not interpreted yet` |
+| l1_state | `L1StateCheck\run` | note | `a sizeof of what is no system TYPE and no pointer is not interpreted yet` |
+| l1_text | `L1TextCheck\run` | note | `a sizeof of what is no system TYPE and no pointer is not interpreted yet` |
+| l1_two_routes | `L1TwoRoutes\run` | note | `a sizeof of what is no system TYPE and no pointer is not interpreted yet` |
+| l1_unit | `L1UnitCheck\run` | note | `a sizeof of what is no system TYPE and no pointer is not interpreted yet` |
+| literal_typed | `LiteralTypedCheck\run` | note | `a sizeof of what is no system TYPE and no pointer is not interpreted yet` |
+| mail | `MailCheck\run` | note | `a sizeof of what is no system TYPE and no pointer is not interpreted yet` |
+| memory | `MemoryCheck\run` | note | `a sizeof of what is no system TYPE and no pointer is not interpreted yet` |
+| name_identity | `NameIdentityCheck\run` | note | `a sizeof of what is no system TYPE and no pointer is not interpreted yet` |
+| names | `NamesCheck\run` | note | `a sizeof of what is no system TYPE and no pointer is not interpreted yet` |
+| names_index | `NamesIndexCheck\run` | note | `a sizeof of what is no system TYPE and no pointer is not interpreted yet` |
+| numbers_pairs | `NumbersPairsCheck\run` | note | `a sizeof of what is no system TYPE and no pointer is not interpreted yet` |
+| ownership | `OwnershipCheck\run` | note | `a sizeof of what is no system TYPE and no pointer is not interpreted yet` |
+| p0_right_tail | `P0RightTailCheck\run` | note | `a sizeof of what is no system TYPE and no pointer is not interpreted yet` |
+| p0_square_terminal | `P0SquareTerminalCheck\run` | note | `a sizeof of what is no system TYPE and no pointer is not interpreted yet` |
+| parser_parallel | `ParserParallel\run` | note | `a sizeof of what is no system TYPE and no pointer is not interpreted yet` |
+| parser_random | `ParserRandomCheck\run` | note | `a sizeof of what is no system TYPE and no pointer is not interpreted yet` |
+| physical | `PhysicalCheck\run` | note | `a sizeof of what is no system TYPE and no pointer is not interpreted yet` |
+| recipe | `RecipeCheck\run` | note | `a sizeof of what is no system TYPE and no pointer is not interpreted yet` |
+| repair_graph | `RepairGraphCheck\run` | note | `a sizeof of what is no system TYPE and no pointer is not interpreted yet` |
+| returned_cell | `ReturnedCellCheck\run` | note | `a sizeof of what is no system TYPE and no pointer is not interpreted yet` |
+| running_message | `RunningMessageCheck\run` | note | `a sizeof of what is no system TYPE and no pointer is not interpreted yet` |
+| signs_table | `SignsTable\run` | note | `a sizeof of what is no system TYPE and no pointer is not interpreted yet` |
+| static_rules | `StaticRulesCheck\run` | note | `a sizeof of what is no system TYPE and no pointer is not interpreted yet` |
+| thread | `ThreadCheck\run` | note | `a sizeof of what is no system TYPE and no pointer is not interpreted yet` |
+| thread_leave | `ThreadLeaveCheck\run` | note | `a sizeof of what is no system TYPE and no pointer is not interpreted yet` |
+| thread_methods | `ThreadMethodsCheck\run` | note | `a sizeof of what is no system TYPE and no pointer is not interpreted yet` |
+| types_arenas | `TypesArenas\run` | note | `a sizeof of what is no system TYPE and no pointer is not interpreted yet` |
+| watchdog_deferred | `WatchdogCheck\deferred\run` | note | `a sizeof of what is no system TYPE and no pointer is not interpreted yet` |
 | element_list | `ElementList\run` | note | `a value that is no number is not interpreted yet` |
+| array_snapshot_oom | `ArraySnapshotOOMCheck\run` | note | `a write to what is no place of an activation is not interpreted yet` |
 | context_input | `ContextInput\run` | note | `a write to what is no place of an activation is not interpreted yet` |
 | group_assign | `GroupAssign\run` | note | `a write to what is no place of an activation is not interpreted yet` |
 | group_structure | `GroupStructure\run` | note | `a write to what is no place of an activation is not interpreted yet` |

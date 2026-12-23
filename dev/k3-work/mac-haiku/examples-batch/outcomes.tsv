@@ -14,9 +14,9 @@ e096	VALUE	0		gen61/2
 e097	VALUE	0		gen61/2
 e098	REFUSED	15	a form is not written yet: throws payload (a place of a catch for the values of a failure) badValue in Hello\run	gen61/2
 e099	REFUSED	11	the two sides of a group assignment have different numbers of places (html #group-assign: count is checked before the first store) differs in E099\run	gen61/2
-e100	NOT-RUN	-	no result yet	-
+e100	VALUE	0		gen61/2
 e101	REFUSED	15	a form is not written yet: array_element 0 in A\m	gen61/2
-e102	NOT-RUN	-	no result yet	-
+e102	REFUSED	15	a form is not written yet: square 0 in Holder\m	gen61/2
 e103	REFUSED	15	a form is not written yet: call_method type in E103\run	gen61/2
 e104	REFUSED	15	a form is not written yet: call_method type in E104\run	gen61/2
 e105	REFUSED	15	a form is not written yet: name pixel in E105\run	gen61/2
@@ -28,68 +28,68 @@ e111	VALUE	0		gen61/2
 e112	REFUSED	15	a form is not written yet: path_level x in E112\run	gen61/2
 e113	REFUSED	15	a form is not written yet: call_method copy in SharingProbe\run	gen61/2
 e114	REFUSED	15	a form is not written yet: path_level x in E114\run	gen61/2
-e115	NOT-RUN	-	no result yet	-
+e115	REFUSED	15	a form is not written yet: name limit in Use\get	gen61/2
 e116	REFUSED	15	a form is not written yet: name Priorities in the root of the file: the code of the root, R0	gen61/2
 e117	VALUE	0		gen61/2
-e118	NOT-RUN	-	no result yet	-
+e118	VALUE	0		gen61/2
 e119	VALUE	0		gen61/2
 e120	REFUSED	15	a form is not written yet: context_chain 1 in Caller\run	gen61/2
 e121	REFUSED	15	a form is not written yet: context_chain x in Library\Reader\fromCaller	gen61/2
 e123	VALUE	0		gen61/2
-e124	NOT-RUN	-	no result yet	-
+e124	REFUSED	15	a form is not written yet: call_method required in G\g	gen61/2
 g001	REFUSED	15	a form is not written yet: path_level place in Holder\m	gen61/2
-g007	NOT-RUN	-	no result yet	-
+g007	VALUE	0		gen61/2
 g008	VALUE	0		gen61/2
 g009	VALUE	0		gen61/2
 g011	VALUE	0		gen61/2
-g012	NOT-RUN	-	no result yet	-
+g012	VALUE	0		gen61/2
 g013	VALUE	0		gen61/2
 g014	VALUE	0		gen61/2
 g015	VALUE	0		gen61/2
-g016	NOT-RUN	-	no result yet	-
-g023	NOT-RUN	-	no result yet	-
+g016	VALUE	0		gen61/2
+g023	REFUSED	15	a form is not written yet: path_level int in G023\run	gen61/2
 g024	VALUE	0		gen61/2
-g030	NOT-RUN	-	no result yet	-
+g030	VALUE	0		gen61/2
 g031	VALUE	0		gen61/2
-g032	NOT-RUN	-	no result yet	-
-g034	NOT-RUN	-	no result yet	-
-g042	NOT-RUN	-	no result yet	-
+g032	VALUE	0		gen61/2
+g034	VALUE	0		gen61/2
+g042	REFUSED	11	return: takes one value; several are written as a group 10 in Example\run	gen61/2
 g043	REFUSED	15	a form is not written yet: name Area in Calculation\run	gen61/2
 g044	REFUSED	11	a head that is no word (a group or a language Array) has no C header form (L1_spec section 20) at the name arrayPtr	gen61/2
 g047	REFUSED	15	a form is not written yet: a copy into an element of an Array of Structures held by value takes a declared Structure or another element differs in G047\run	gen61/2
-g049	NOT-RUN	-	no result yet	-
+g049	REFUSED	15	a form is not written yet: array_element differs in G049\run	gen61/2
 g060	VALUE	0		gen61/2
-g061	NOT-RUN	-	no result yet	-
+g061	VALUE	0		gen61/2
 g062	VALUE	0		gen61/2
-g063	NOT-RUN	-	no result yet	-
+g063	VALUE	0		gen61/2
 p_e067_remaining	VALUE	0		gen61/2
-p_e072_alone	NOT-RUN	-	no result yet	-
+p_e072_alone	VALUE	0		gen61/2
 p_e076_normal	VALUE	0		gen61/2
-p_e079_path	NOT-RUN	-	no result yet	-
+p_e079_path	VALUE	0		gen61/2
 p_e079_position	REFUSED	15	an input of the group has no TYPE text for the header of its functions at the name x	gen61/2
-p_e080_nocall	NOT-RUN	-	no result yet	-
+p_e080_nocall	VALUE	0		gen61/2
 p_e081_alone	VALUE	0		gen61/2
 p_e081_noconst	VALUE	0		gen61/2
 p_e092_checked	VALUE	0		gen61/2
-p_e099_elements	NOT-RUN	-	no result yet	-
+p_e099_elements	VALUE	0		gen61/2
 p_e099_inside	REFUSED	15	a form is not written yet: throws list (what is copied is no list and no method of the program) copy in P_E099_INSIDE\run	gen61/2
-p_e099_nothrows	NOT-RUN	-	no result yet	-
+p_e099_nothrows	REFUSED	15	a form is not written yet: group_of_many 1 in ArrayCopyProbe\run	gen61/2
 p_e101_alone	REFUSED	15	a form is not written yet: array_element 0 in A\m	gen61/2
-p_e106_alone	NOT-RUN	-	no result yet	-
+p_e106_alone	VALUE	0		gen61/2
 p_e109_alone	REFUSED	15	a form is not written yet: a counted step of a value S in P_E109_ALONE\run	gen61/2
-p_e112_alone	NOT-RUN	-	no result yet	-
-p_e115_alone	NOT-RUN	-	no result yet	-
-p_e122_given	NOT-RUN	-	no result yet	-
+p_e112_alone	VALUE	0		gen61/2
+p_e115_alone	VALUE	0		gen61/2
+p_e122_given	VALUE	0		gen61/2
 p_e124_f	VALUE	0		gen61/2
-p_g008_char	NOT-RUN	-	no result yet	-
+p_g008_char	VALUE	0		gen61/2
 p_g042_call	VALUE	0		gen61/2
-p_g044_value	NOT-RUN	-	no result yet	-
-p_g047_values	NOT-RUN	-	no result yet	-
-r075_use	NOT-RUN	-	no result yet	-
+p_g044_value	VALUE	0		gen61/2
+p_g047_values	VALUE	0		gen61/2
+r075_use	REFUSED	15	a form is not written yet: name S1 in R075_USE\run	gen61/2
 r079_body	REFUSED	15	a form is not written yet: name x in R079_BODY\run	gen61/2
 r081	REFUSED	11	return: value in a method whose group describes no result return in D\const\Inner	gen61/2
 r106_short	REFUSED	11	a step of a path takes a physical field: the field stands under a modifier, which the path has to name double in R106_SHORT\run	gen61/2
 r122	VALUE	0		gen61/2
 r124_again	REFUSED	11	the call does not supply a required input a in R124_AGAIN\run	gen61/2
 r124_f	REFUSED	11	the call does not supply a required input a in R124_F\run	gen61/2
-r124_g	NOT-RUN	-	no result yet	-
+r124_g	REFUSED	15	a form is not written yet: call_method required in G\g	gen61/2

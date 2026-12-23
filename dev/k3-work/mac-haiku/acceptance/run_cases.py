@@ -26,6 +26,8 @@ import time
 from collections import Counter
 from pathlib import Path
 
+from call_names import name_calls
+
 TSV = Path("tools/lmx_dev/acceptance_cases.tsv")
 TESTS = Path("lmx-dev/kernel-3/tests")
 HEADER = "# case\ttest file\tentry\texpected exit\tnote"
@@ -37,10 +39,10 @@ KNOWN = 1
 STATES = {0: "none", 2: "undefined"}
 
 
-def rows_with_exit_zero(root):
-    lines = (root / TSV).read_text(encoding="utf-8").splitlines()
+def rows_with_exit_zero(tsv):
+    lines = tsv.read_text(encoding="utf-8").splitlines()
     if not lines or lines[0] != HEADER:
-        sys.exit(f"the header of {TSV} is not the one expected: {lines[:1]}")
+        sys.exit(f"the header of {tsv} is not the one expected: {lines[:1]}")
     rows = []
     for line in lines:
         fields = line.split("\t")
@@ -49,7 +51,7 @@ def rows_with_exit_zero(root):
         rows.append({"case": fields[0], "file": fields[1], "entry": fields[2]})
     repeated = sorted(name for name, count in Counter(row["case"] for row in rows).items() if count > 1)
     if repeated:
-        sys.exit(f"case names repeat in {TSV}: {repeated}")
+        sys.exit(f"case names repeat in {tsv}: {repeated}")
     return rows
 
 
@@ -64,7 +66,7 @@ def prepare_case(root, gen_kernel, cases, row):
     shutil.copytree(gen_kernel, folder / "sources" / "kernel", copy_function=os.link)
     source = root / TESTS / row["file"]
     if source.exists():
-        shutil.copyfile(source, test / row["file"])
+        shutil.copyfile(source, test / Path(row["file"]).name)
     (folder / "recipe.lm2").write_text('recipe:\n    components: kernel test\n    product: "lmx.c"\n    checks:\n', encoding="utf-8")
     (folder / "program.lm2").write_text(row["entry"] + "()\n", encoding="utf-8")
     row.update(recipe=folder / "recipe.lm2", sources=folder / "sources", program=folder / "program.lm2")
@@ -257,12 +259,15 @@ def main():
     parser.add_argument("--limit", type=int, default=0, help="only the first N cases (a check of the wrapper)")
     parser.add_argument("--timeout", type=float, default=20.0, help="seconds a case may stay open before it is a hang")
     parser.add_argument("--replay", action="store_true", help="classify the output saved in RUNS again; the wrapper is not run")
+    parser.add_argument("--tsv", type=Path, default=None, help="the table of cases to read (default: the one of the working tree)")
     parser.add_argument("--gen-sources", type=Path, default=Path("build/mac-haiku/acceptance/gen/sources"),
                         help="the sources of generation 3; its kernel is the kernel of every case")
     parser.add_argument("--cases", type=Path, default=Path("build/mac-haiku/acceptance/cases"), help="where the folder of each case is made")
+    parser.add_argument("--kernel", default="", help="the commit of the kernel the generations were built from; it goes to the header")
     args = parser.parse_args()
     root = Path.cwd()
-    rows = rows_with_exit_zero(root)
+    source = args.tsv.resolve() if args.tsv else root / TSV
+    rows = rows_with_exit_zero(source)
     if args.limit:
         rows = rows[: args.limit]
     base = "000"
@@ -273,7 +278,7 @@ def main():
     started = time.monotonic()
     if args.replay:
         results, anomalies, ended = replay(args.runs.resolve(), rows)
-        basis = "The outcomes are classified again from the output saved in RUNS by the runs; no case was run again."
+        basis = "The outcomes are those of the processes saved in RUNS, one per part of the list; no case was run again for this table."
         timing = ""
     else:
         wrapper = args.wrapper.resolve()
@@ -289,18 +294,25 @@ def main():
                  f"crash; one that passes {args.timeout:g} s is a hang, the process is killed, and the next process starts from the next case.")
         timing = f" Run time: {time.monotonic() - started:.0f} s."
     meta = [
-        f"The cases: the {len(rows)} rows of `{TSV}` whose expected exit is 0"
-        + (f" (rows {args.part[0]} to {args.part[1] - 1})." if args.part else "."),
-        "The wrapper: `dev/k3-work/mac-haiku/acceptance/acceptance_run.lm2`, built by `build_wrapper.sh` with generation 3 of "
-        "`dev/k3-work/mac-sonnet/interpreter_generations.sh` (texts `f1d382f05` and mac-sonnet's files).",
+        f"The cases: the {len(rows)} rows of `{source}` whose expected exit is 0"
+        + (f" (rows {args.part[0]} to {args.part[1] - 1})." if args.part else ".")
+        + " The table on main has 256 such rows since commit 21a8b40f2 (15:52); the 42 rows added there are not in this table.",
+        (f"The kernel: main at `{args.kernel}`, lmx-dev/kernel-3 as it is in that commit with no layer; generation 3 is built by "
+         "`dev/k3-work/mac-sonnet/interpreter_generations.sh`, and the wrapper `acceptance_run.lm2` by `build_wrapper.sh` with that generation."
+         if args.kernel else
+         "The wrapper: `dev/k3-work/mac-haiku/acceptance/acceptance_run.lm2`, built by `build_wrapper.sh` with generation 3 of "
+         "`dev/k3-work/mac-sonnet/interpreter_generations.sh` (texts `f1d382f05` and mac-sonnet's files)."),
         basis,
         "A value is known where the state of the returned StaticValue is `Static\\states\\known` (1; none is 0, undefined is 2). The number is the value "
         "the method returns; the acceptance compares the native's exit status, so a value that is a multiple of 256 would be the same there and "
         "`different` here.",
         "The graph of a case is the kernel of generation 3 and the case's file as ONE graph (components kernel and test, read the way the tool reads them); "
         "the entry is found in it by its names.",
+        "A refusal of a call names the call that the case shows (call_names.py): the first call of the entry's text that names nothing in the program, "
+        "then the other such calls in brackets; a C function (c.name) names nothing. The text is read, not the run's trace.",
         f"Processes: {len(ended)}.{timing}",
     ]
+    name_calls(rows, results, root, args.gen_sources.resolve() / "kernel")
     write_table(args.table, rows, results, anomalies, ended, meta)
     counts = Counter(outcome for outcome, _ in results.values())
     print("=== " + ", ".join(f"{word} {counts.get(word, 0)}" for word in WORDS))

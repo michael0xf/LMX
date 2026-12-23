@@ -172,3 +172,15 @@ clarification of 15 November).
   «address → row» into the arena's table. About two thousand entries, once, before any edit can happen.
 - No table of names, nothing added to the record of a Structure, no chain arrays in the binary.
 - To be measured: what those entries cost a start, in time and bytes.
+
+## The count by classes, and the decision (23 Dec; mac's count, not mine)
+
+By the classes above: **275 shapes for 1966 methods**; rows, thunks and the table of shapes add 89 392 bytes to a
+product on the Mac, 6.3 % of 1 421 616 (by exact TYPE it was 13.6 %). The arity, 0 to 27, is what keeps the shapes
+apart. fifth's chain in the row would bring it to 16-19 %: the chain is not taken (the row is found by address).
+**Taken as it is (D), with Opus.** I see no cheaper form of the same table that is one text for every machine:
+- «every integer and pointer one machine word» would give about 33 shapes, and must NOT be taken: on Apple's arm64
+  an argument on the stack takes its own size, not a word (from Apple's ABI document, by memory: to be read before
+  anyone proposes it again); on a 32-bit machine a `longlong` is two words; on WASM an i32 against an i64 traps.
+- merging integers by width gives 257 shapes and a C that differs by platform: no gain.
+The constant thunks leave when SLJIT is in the kernel and can make one at need.

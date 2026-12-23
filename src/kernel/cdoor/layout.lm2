@@ -72,6 +72,8 @@ immutable:
             # address) and the spelling table (the spelling of a text). They only find a row faster and never answer what a walk of the rows from the
             # newest would not; Names makes them again after a revert, a collection or a join dropped them
             names_index :@@, spellings_index :@@
+            # the derived index of the TYPE rows of a root by their target: the cell of a KernelTypeIndex, 0 until Types makes it; a walk of the list from the newest answers the same
+            type_index :@@
             # the marks of the roots that were prepared (OperatorRegistry): the cell of the newest KernelRootMark, 0 while no root was prepared; dropped as the indexes are
             root_marks :@@
         KernelLinkFields:
@@ -205,6 +207,11 @@ immutable:
         KernelNameIndex:
             slots :@@
             count :size_t, mask :size_t
+        KernelTypeIndex:
+            heads :@size_t
+            links :@size_t
+            rows :@@
+            count :size_t, room :size_t, mask :size_t
         # The activation context of the Thread of an arena, made at its first turn: the packet that enters it, the inputs of
         # the entry now running, and the turn body found (the graph, the row of its native entry, and the table searched
         # when there was no row)
@@ -231,9 +238,13 @@ immutable:
         TransferFields:
             source :@@, destination :@@, scratch :@@, pairs :@@, eternal_roots :@@, eternal_records :@@
             error :@int, external :@int, materialize :@int
+            # the map by address of one copy (GraphToolTable, kernel/graph_tool.lm2) and the row of each address met, at its number
+            map :@@, places :@@
         TransferPairFields:
             source :@@, value :@@, description :@@
             bytes :@size_t
+            # 1 while the copy of a Structure is a link of a chain of ancestors: its cells are not copied with it
+            linked :@int
         NativeEntryFields:
             body :@@
         MessageFields:
@@ -350,30 +361,19 @@ immutable:
         ExecutorExitFields:
             code :@int
             standard_output :@KernelLmx, standard_error :@KernelLmx
-        # the printer: its text, the jobs still to do, and where its lines go
+        # the page of a writer: its text, and where its lines go
         PrinterState:
             arena :@KernelArena
             out :@char
             used :size_t, room :size_t
-            jobs :@PrinterJob
-            count :size_t, capacity :size_t
             # the column of the current line, and that of the line after a comment, which ends its own
             column :size_t, resume :size_t
             broken :int
-            # what stands on the line of a list of lines takes the rest of it
-            closed :int, failed :int
-            # the part that holds the # of the disabled head being written, which stands before the head already
-            hashed :@KernelLmx
+            failed :int
             # the string about to be written has marks of its own
             marked :int
             # scratch bytes for a number
             digits :@char
-        # a job of the printer: the fields of list from at, in the layout of kind, or a text
-        PrinterJob:
-            kind :int, flags :int
-            list :@KernelLmx
-            at :size_t, column :size_t
-            text :@char
         # the walk of a graph for a writer (kernel/graph_walk.lm2): the Structures open, the outermost first, with the index of the next cell of each; the addresses met, in
         # the order of their first meeting, and the table that finds one (the number of an address and one; 0 an empty place); what the last step stopped at
         GraphWalkState:
@@ -603,6 +603,8 @@ immutable:
             top :size_t
             taken :int
             margin :size_t
+            # the slot of the place the last target named, 0 where the target was reached through a pointer
+            aimed_at :@@
             # the record that a write or a dereference found
             target :@byte
         # one activation: its group, its places (an ordinary Structure, each slot a {type value} record named in the table) and how many are filled, for each the cell that
@@ -614,6 +616,8 @@ immutable:
             declarers :@@
             type :@KernelLmx
             parent :@InterpreterFrame
+            # at the number of a place: 0 it holds its value, 1 its initial value is not made yet, 2 it is being made
+            unmade :@byte
         # a sign of the language: its word, its built-in syntactic uses, its priority where it takes two arguments or one
         # before it, whether it binds to the right, the priority an argument of its prefix form must have at least, and the kind it types
         # as (Operations kinds)
@@ -856,6 +860,10 @@ immutable:
             # 1 while the expression walked holds a reference to a method (@(M)): it has no TYPE of the walk's, and is written as the address of its C function
             # the element the path reads through is held by value: its address is the one in the Array's storage
             held_elements :int
+            # the registries of C (`layout:`), the kernel's and a program's, found once: their aliases are C function TYPEs
+            registries_known :int
+            registry_first :@KernelLmx
+            registry_second :@KernelLmx
             method_ref_seen :int
             # the head of the typed block that declares the input found by want_at, and the number of the @ over it (`@KernelLmx: a b` is the head KernelLmx and 1): 0 for a record or a declaration, which holds its own TYPE
             want_head :@KernelLmx

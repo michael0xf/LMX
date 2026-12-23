@@ -64,6 +64,9 @@ immutable:
                 while: item < length(holder)
                     here :@@ (items + item)
                     item := item + 1U
+                    # an alias of a signature among the records is a C function TYPE: the alias writer prints its typedef, it is no record
+                    if: Names\arena_slot\lookup(arena here) != 0 && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena here) "::") != 0
+                        continue
                     if: Records\value\type_of((cast: (@byte) here@)) != Types\arena_to_ref_lmx\structure(arena)
                         continue
                     record :@KernelLmx (cast: (@KernelLmx) here@)

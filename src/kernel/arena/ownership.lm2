@@ -337,6 +337,8 @@ immutable:
                             end_link := (cast: (@KernelLinkFields) tail\storage)
                         (end_link\next)@ := head
                 (roots\type_rows)@ := 0
+                (roots\type_index)@ := 0
+                (into\type_index)@ := 0
                 return: 0
         ---
         arena:

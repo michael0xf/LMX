@@ -74,5 +74,6 @@ immutable:
                 (roots\opened)@ := (saved\opened)@
                 # the tables of the names relation were made from rows that may have left with the chunks: they are made again from the rows that remain
                 Names\arena_to_int\forget(arena)
+                (roots\type_index)@ := 0
                 # the saved indexes predate the point; their buckets are made again from the rows that remain
                 return: 0

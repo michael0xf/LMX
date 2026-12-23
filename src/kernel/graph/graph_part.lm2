@@ -6,6 +6,10 @@ include: "<stddef.h>"
 # position, the cell the Reader makes for `a,,c` (html/LMX_grammar.en.md:410), so that a later field keeps its position, sys.toLmx
 # prints the part and sys.fromLmx reads it back. A Structure at the end of a path has its length and only skips, unless a longer path
 # goes into it. The copy stands in the arena of the graph; the graph is not written to.
+# It is NOT the copier of kernel/graph_transfer.lm2 (between arenas), with which it shares one rule, an ancestor held as a link of the chain. They differ in four things:
+# here what is copied is what static PATHS name, chosen before copying, there what a value reaches; here is one arena and a TYPE naming a copied Structure is interned
+# again, there are two and a TYPE the destination owns is kept; here a reference that leaves the part is an error, there it is followed or shared; here no native body is
+# carried, there it is.
 immutable:
     GraphPart:
         import: @layout

@@ -1,32 +1,11 @@
 include: "<string.h>"
 
-# The canonical text of the fields of a Structure (html/LMX_grammar.en.md#source-forms, "2. Writing structures"; design stage-2-parser, PORT, the printer), which
-# sys\fromLmx reads into an equal Structure. A field stands on a line of its own, but an operator keeps its neighbours
-# on its line and a Mix mark the field before it. A Frame that ends its line is a short form, with a block where its
-# body holds Frames, records or comments; elsewhere it is a call. Groups, squares, marks and what a # disables are written
-# in their brackets, a square as it is: what it means is read at compilation, not here. What is still to write waits as jobs on a stack, so that no depth of the graph
-# takes depth of the C stack.
+# The spellers of the text of a graph: a value, a TYPE, a number, a character, a string and a comment, each written on the page that the Writer
+# (kernel/writer.lm2, sys\toLmx) holds, with the lines and the column of that page; and what a cell of a graph is (arena_place\field). The form of a
+# Structure, its lines and brackets, is the Writer's.
 immutable:
     Printer:
         import: @layout
-        job:
-            lines :int 0
-            inline :int 1
-            parts :int 2
-            text :int 3
-            # the line is taken: the next field of its list starts a line of its own
-            closed :int 4
-            # The final ]field atom of a square, after its index has printed.
-            # one field of a list (its at), written with the flags of its list
-            operand :int 6
-            # the name of an operator, written as it stands (its list is the name)
-            operator_name :int 7
-        flag:
-            # the first field of the list stands after a space, as after the : of a short form
-            led :int 1
-            # an operation inside a square stands inline, as the source writes it (`rows() + 1`), not as a short form; the bit goes
-            # down to the operands and to the groups and calls inside them, and no further
-            inline_operation :int 4
         # what a field is
         field:
             atom :int 0
@@ -48,33 +27,6 @@ immutable:
             # a glued TYPE standing as a value: the Structure of its parts, named by that very Structure (a bare word is named by itself the same way)
             composite :int 15
         ---
-        arena_structure:
-            arena :@KernelArena
-            structure :@KernelLmx
-            return: @KernelLmx
-            # the []char of the text, or 0
-            text:
-                if: arena = 0 || structure = 0
-                    return: 0
-                state :@PrinterState
-                state := (cast: (@PrinterState) Memory\count_size\allocate(1U sizeof(PrinterState)))
-                if: state = 0
-                    return: 0
-                state\arena := arena
-                state\digits := (cast: (@char) Memory\count_size\allocate(96U 1U))
-                made :@KernelLmx 0
-                if: state\digits != 0
-                    Printer\state_kind_list_column_flags\push(state Printer\job\lines structure 0U 0)
-                    Printer\state\run(state)
-                    if: state\failed = 0
-                        made := (cast: (@KernelLmx) Literal\arena_bytes_count\text(arena state\out state\used))
-                    ---
-                Memory\address\free(state\digits)
-                Memory\address\free(state\out)
-                Memory\address\free(state\jobs)
-                Memory\address\free(state)
-                return: made
-        ---
         arena_slot_to_ref_byte:
             arena :@KernelArena
             slot :@@
@@ -86,23 +38,20 @@ immutable:
                     return: (cast: (@byte) plain)
                 return: (cast: (@byte) slot@)
         ---
-        # the parts of the text of a record or of a declaration that `arena_record_part_to_ref_lmx` gives one by one
+        # the parts of the text of a record that `arena_record_part_to_ref_lmx` gives one by one
         part:
             type :int 0
             value :int 1
             element :int 2
-            name :int 3
         ---
         arena_record_part_to_ref_lmx:
             arena :@KernelArena
             value :@byte
-            name :@KernelLmx
             part :int
             index :size_t
             return: @KernelLmx
-            # one part of the record that `record` writes, as a text by the same speller, so the same bytes (Printer\part): its
-            # TYPE, its value where one is written, the element index of its dense Array, the name and its colon. Only `name` reads
-            # name, only `element` reads index
+            # one part of a record's text, by the speller that writes it in the whole record, so the same bytes (Printer\part): its TYPE, its value where one
+            # is written, the element index of its dense Array; only `element` reads index
             text:
                 if: arena = 0 || value = 0
                     return: 0
@@ -122,110 +71,20 @@ immutable:
                         element :@KernelLmx Arrays\arena_description\dense(arena type)
                         array :@KernelLmx (cast: (@KernelLmx) value)
                         Printer\state_place_type\scalar(state, (cast: (@byte) array\storage) + index * Types\item\bytes(element), element)
-                    if: part = Printer\part\name
-                        Printer\state_name_column\written(state name state\column)
-                        Printer\state\space(state)
-                        Printer\state_word\write(state ":")
-                    Printer\state\run(state)
                     if: state\failed = 0
                         made := (cast: (@KernelLmx) Literal\arena_bytes_count\text(arena state\out state\used))
                     ---
                 Memory\address\free(state\digits)
                 Memory\address\free(state\out)
-                Memory\address\free(state\jobs)
-                Memory\address\free(state)
-                return: made
-        ---
-                Memory\address\free(state\digits)
-                Memory\address\free(state\out)
-                Memory\address\free(state\jobs)
                 Memory\address\free(state)
                 return: made
         ---
         state:
             state :@PrinterState
-            # the jobs, the one on top first
-            run:
-                while: state\count != 0U && state\failed = 0
-                    job :@PrinterJob
-                    job := state\jobs + (state\count - 1U)
-                    if: job\kind = Printer\job\text
-                        state\count := state\count - 1U
-                        Printer\state_word\write(state job\text)
-                        continue
-                    if: job\kind = Printer\job\closed
-                        state\count := state\count - 1U
-                        state\closed := 1
-                        continue
-                    if: job\kind = Printer\job\operator_name
-                        sign_name :@KernelLmx job\list
-                        sign_column :size_t job\column
-                        state\count := state\count - 1U
-                        Printer\state_name_column\written(state sign_name sign_column)
-                        continue
-                    if: job\kind = Printer\job\operand
-                        operand_list :@KernelLmx job\list
-                        operand_at :size_t job\at
-                        operand_column :size_t job\column
-                        operand_flags :int job\flags
-                        state\count := state\count - 1U
-                        Printer\state_list_at_column_flags\field(state operand_list operand_at operand_column operand_flags)
-                        continue
-                    if: job\at >= length(job\list)
-                        state\count := state\count - 1U
-                        continue
-                    at :size_t job\at
-                    job\at := at + 1U
-                    if: job\kind = Printer\job\lines
-                        Printer\state_list_at_column\line(state job\list at job\column)
-                        continue
-                    if: job\kind = Printer\job\inline
-                        Printer\state_list_at_column_flags\inline(state job\list at job\column job\flags)
-                        continue
-                    Printer\state_list_at_column_flags\field(state job\list at job\column job\flags)
-                ---
             # a space between two tokens of a line
             space:
                 if: state\broken = 0 && state\used != 0U && state\out[state\used - 1U] != ' ' && state\out[state\used - 1U] != '\n'
                     Printer\state_bytes_count\write(state " " 1U)
-        ---
-        state_kind_list_column_flags:
-            state :@PrinterState
-            kind :int
-            list :@KernelLmx
-            column :size_t
-            flags :int
-            push:
-                if: state\count = state\capacity
-                    room :size_t (2U * state\capacity + 16U)
-                    grown :@PrinterJob (cast: (@PrinterJob) Memory\count_size\allocate(room sizeof(PrinterJob)))
-                    if: grown = 0
-                        state\failed := 1
-                        return
-                    if: state\count != 0U
-                        Memory\destination_source_count\copy(grown state\jobs state\count * sizeof(PrinterJob))
-                    Memory\address\free(state\jobs)
-                    state\jobs := grown
-                    state\capacity := room
-                ---
-                job :@PrinterJob
-                job := state\jobs + state\count
-                job\kind := kind
-                job\flags := flags
-                job\list := list
-                job\at := 0U
-                job\column := column
-                job\text := 0
-                state\count := state\count + 1U
-        ---
-        # a text written after the jobs above it
-        state_text:
-            state :@PrinterState
-            text :@char
-            push:
-                Printer\state_kind_list_column_flags\push(state Printer\job\text 0 0U 0)
-                if: state\failed = 0
-                    state\jobs[state\count - 1U]\text := text
         ---
         state_bytes_count:
             state :@PrinterState
@@ -266,14 +125,6 @@ immutable:
         state_column:
             state :@PrinterState
             column :size_t
-            # a line of its own at column, where the current one holds more than its indent
-            fresh:
-                at :size_t state\used
-                while: at != 0U && state\out[at - 1U] = ' '
-                    at := at - 1U
-                if: at != 0U && state\out[at - 1U] != '\n'
-                    newline()
-                ---
             # a line of its own at the margin (column is 0), where a fence stands: what indent the current one holds goes
             margin:
                 end :size_t state\used
@@ -296,256 +147,6 @@ immutable:
                 while: i < column
                     Printer\state_bytes_count\append(state " " 1U)
                     i := i + 1U
-        ---
-        state_list_at_column:
-            state :@PrinterState
-            list :@KernelLmx
-            size_t: at column
-            # a field of a list of lines
-            line:
-                arena :@KernelArena state\arena
-                slots :@@ (cast: (@@) list\storage)
-                kind :int Printer\arena_place\field(arena slots + at)
-                if: kind = Printer\field\string_mark
-                    return
-                before :size_t Printer\arena_list_at\previous(arena list at)
-                glued :int 0
-                if: before != at && state\closed = 0 && kind != Printer\field\comment
-                    glued := kind = Printer\field\mark || kind = Printer\field\disabled_mark || Printer\arena_place\operator(arena slots + at) != 0 || Printer\arena_place\operator(arena slots + before) != 0
-                ---
-                if: glued != 0
-                    Printer\state\space(state)
-                else:
-                    Printer\state_column\newline(state column)
-                state\closed := 0
-                if: kind = Printer\field\frame || kind = Printer\field\record || kind = Printer\field\declaration
-                    ending()
-                    return
-                Printer\state_list_at_column_flags\field(state list at column 0)
-                if: kind = Printer\field\comment
-                    state\closed := 1
-                ---
-            # a Frame or a record: a short form where its line ends with it, else a call
-            ending:
-                arena :@KernelArena state\arena
-                slots :@@ (cast: (@@) list\storage)
-                next :size_t Printer\arena_list_at\following(arena list at)
-                int: mark := 0, glued := 0
-                if: next < length(list)
-                    after :int Printer\arena_place\field(arena slots + next)
-                    mark := after = Printer\field\mark || after = Printer\field\disabled_mark
-                    glued := mark != 0 || Printer\arena_place\operator(arena slots + next) != 0
-                ---
-                kind :int Printer\arena_place\field(arena slots + at)
-                # a single declaration the Builder left as ONE cell is written as it was read: the name, the head with its colon, what follows it
-                if: kind = Printer\field\declaration
-                    ended :int 2
-                    if: mark != 0
-                        ended := 1
-                    Printer\state_place_ending\declaration(state slots + at column + 4U ended)
-                    return
-                if: glued != 0 && Printer\arena_place\callable(arena slots + at) != 0
-                    Printer\state_list_at_column_flags\field(state list at column 0)
-                    return
-                if: kind = Printer\field\record || (kind = Printer\field\frame && Printer\arena_wrapper\assigned(arena slots + at) != 0)
-                    Printer\state_place_colon\record(state slots + at 1)
-                    # a mark takes the ; that closes the short form, so that it stays out of it
-                    if: mark != 0
-                        Printer\state_word\write(state ";")
-                    else:
-                        state\closed := 1
-                    return
-                body :@KernelLmx (cast: (@KernelLmx) slots[at])
-                block :int (Printer\arena_list_to_int\complex(arena body) != 0 && Printer\arena_list_to_int\skipping(arena body) = 0)
-                if: mark != 0
-                    Printer\state_text\push(state ";")
-                else:
-                    Printer\state_kind_list_column_flags\push(state Printer\job\closed 0 0U 0)
-                if: block != 0
-                    Printer\state_kind_list_column_flags\push(state Printer\job\lines body column + 4U 0)
-                else:
-                    Printer\state_kind_list_column_flags\push(state Printer\job\inline body column + 4U Printer\flag\led)
-                Printer\state_text\push(state ":")
-                Printer\state_name_column\written(state Names\arena_slot\lookup(arena slots + at) column)
-        ---
-        state_list_at_column_flags:
-            state :@PrinterState
-            list :@KernelLmx
-            size_t: at column
-            flags :int
-            # a field of an inline list, after a space; a skipped position is its commas
-            inline:
-                arena :@KernelArena state\arena
-                slots :@@ (cast: (@@) list\storage)
-                kind :int Printer\arena_place\field(arena slots + at)
-                if: kind = Printer\field\string_mark
-                    return
-                before :size_t Printer\arena_list_at\previous(arena list at)
-                if: before != at || (flags & Printer\flag\led) != 0
-                    if: kind != Printer\field\skip || before = at
-                        Printer\state\space(state)
-                    ---
-                if: kind != Printer\field\skip
-                    field()
-                    return
-                if: before != at && Printer\arena_place\field(arena slots + before) != Printer\field\skip
-                    Printer\state_word\write(state ",,")
-                else:
-                    Printer\state_word\write(state ",")
-                ---
-            # the field itself, as a part of a composite name or of an inline list; what it holds waits as jobs
-            field:
-                arena :@KernelArena state\arena
-                @@: slots := (cast: (@@) list\storage), place := slots + at
-                kind :int Printer\arena_place\field(arena place)
-                name :@KernelLmx Names\arena_slot\lookup(arena place)
-                value :@byte (cast: (@byte) slots[at])
-                if: kind = Printer\field\atom || kind = Printer\field\composite
-                    Printer\state_name_column\written(state name column)
-                    return
-                if: kind = Printer\field\literal
-                    if: Printer\arena_value_name\matches(arena value name) != 0
-                        Printer\state_name_column\written(state name column)
-                        return
-                    state\marked := at + 1U < length(list) && Printer\arena_place\field(arena slots + (at + 1U)) = Printer\field\string_mark
-                    Printer\state_value\literal(state value)
-                    state\marked := 0
-                    return
-                if: kind = Printer\field\comment
-                    Printer\state_place_column\comment(state place column)
-                    return
-                if: kind = Printer\field\record || (kind = Printer\field\frame && Printer\arena_wrapper\assigned(arena place) != 0)
-                    colon :int (Printer\arena_place\callable(arena place) = 0)
-                    Printer\state_place_colon\record(state place colon)
-                    # a record that stands by itself is the single form, which nothing delimits: a ; ends it where a field follows
-                    if: (colon != 0 || kind = Printer\field\record) && Printer\arena_list_at\following(arena list at) < length(list)
-                        Printer\state_word\write(state ";")
-                    return
-                if: kind = Printer\field\declaration
-                    ended :int 0
-                    if: Printer\arena_list_at\following(arena list at) < length(list)
-                        ended := 1
-                    Printer\state_place_ending\declaration(state place state\column + 4U ended)
-                    return
-                body :@KernelLmx (cast: (@KernelLmx) value)
-                inner :size_t (state\column + 4U)
-                # a path is written glued, `Calls\Host`, wherever it stands, and a unary @ over an atom adjoins it, `@Calls` (LMX_grammar 1120); the jobs are pushed last first
-                if: kind = Printer\field\frame && length(body) = 2U && Printer\arena_name_word\equals(state\arena name "\\") != 0
-                    Printer\state_kind_list_column_flags\push(state Printer\job\operand body inner 0)
-                    state\jobs[state\count - 1U]\at := 1U
-                    Printer\state_text\push(state "\\")
-                    Printer\state_kind_list_column_flags\push(state Printer\job\operand body inner 0)
-                    state\jobs[state\count - 1U]\at := 0U
-                    return
-                if: kind = Printer\field\frame && length(body) = 1U && Printer\arena_name_word\equals(state\arena name "@") != 0
-                    adjoin_cells :@@ (cast: (@@) body\storage)
-                    if: Printer\arena_place\field(state\arena adjoin_cells + 0U) = Printer\field\atom
-                        Printer\state_kind_list_column_flags\push(state Printer\job\operand body inner 0)
-                        state\jobs[state\count - 1U]\at := 0U
-                        Printer\state_text\push(state "@")
-                        return
-                # an operation (a Frame named by a sign) inside a square stands inline, as the source writes it: `rows() + 1`, its operands in
-                # order with the operator between them; a unary one before its operand (`-x`). The jobs are pushed last first
-                if: kind = Printer\field\frame && (flags & Printer\flag\inline_operation) != 0 && name != 0 && Printer\arena_name\composite(state\arena name) = 0 && length(name) != 0U && Text\value\is_sign(((cast: (@char) name\storage))@) != 0 && length(body) != 0U
-                    operands :size_t length(body)
-                    k :size_t operands
-                    while: k > 0U
-                        k := k - 1U
-                        Printer\state_kind_list_column_flags\push(state Printer\job\operand body inner flags)
-                        state\jobs[state\count - 1U]\at := k
-                        if: k > 0U
-                            Printer\state_text\push(state " ")
-                            Printer\state_kind_list_column_flags\push(state Printer\job\operator_name name inner 0)
-                            Printer\state_text\push(state " ")
-                    if: operands = 1U
-                        Printer\state_kind_list_column_flags\push(state Printer\job\operator_name name inner 0)
-                    return
-                if: kind = Printer\field\frame
-                    if: Printer\arena_place\callable(arena place) != 0
-                        Printer\state_text\push(state ")")
-                        Printer\state_kind_list_column_flags\push(state Printer\job\inline body inner flags & Printer\flag\inline_operation)
-                        Printer\state_text\push(state "(")
-                        Printer\state_name_column\written(state name column)
-                        return
-                    if: Printer\arena_list_at\following(arena list at) < length(list)
-                        Printer\state_text\push(state ";")
-                    Printer\state_kind_list_column_flags\push(state Printer\job\inline body inner Printer\flag\led)
-                    Printer\state_text\push(state ":")
-                    Printer\state_name_column\written(state name column)
-                    return
-                # a square is written by its name, which ends with its [
-                if: kind = Printer\field\square || kind = Printer\field\disabled_square
-                    Printer\state_text\push(state "]")
-                    # a square is inline: its operations stand inline
-                    Printer\state_kind_list_column_flags\push(state Printer\job\inline body inner Printer\flag\inline_operation)
-                    Printer\state_name_column\written(state name column)
-                    return
-                # the depth modifier, `.`[depth group, operation or call]: `a .(d)+ b`, `.(d)- a`, `.(d)f(x)` (LMX_grammar 5.6). The jobs are pushed last first
-                if: kind = Printer\field\depth && length(body) = 2U
-                    both :@@ (cast: (@@) body\storage)
-                    modified :@KernelLmx (cast: (@KernelLmx) both[1])
-                    sign :@KernelLmx Names\arena_slot\lookup(state\arena both + 1U)
-                    operation :int (sign != 0 && Printer\arena_name\composite(state\arena sign) = 0 && length(sign) != 0U && Scan\character\is_word_start_byte(((cast: (@char) sign\storage))@) = 0)
-                    if: operation = 0
-                        Printer\state_kind_list_column_flags\push(state Printer\job\operand body inner flags)
-                        state\jobs[state\count - 1U]\at := 1U
-                        Printer\state_kind_list_column_flags\push(state Printer\job\operand body inner 0)
-                        state\jobs[state\count - 1U]\at := 0U
-                        Printer\state_word\write(state ".")
-                        return
-                    last :size_t length(modified) - 1U
-                    Printer\state_kind_list_column_flags\push(state Printer\job\operand modified inner flags | Printer\flag\inline_operation)
-                    state\jobs[state\count - 1U]\at := last
-                    if: last != 0U
-                        Printer\state_text\push(state " ")
-                    Printer\state_kind_list_column_flags\push(state Printer\job\operator_name sign inner 0)
-                    Printer\state_kind_list_column_flags\push(state Printer\job\operand body inner 0)
-                    state\jobs[state\count - 1U]\at := 0U
-                    Printer\state_text\push(state ".")
-                    if: last != 0U
-                        Printer\state_text\push(state " ")
-                        Printer\state_kind_list_column_flags\push(state Printer\job\operand modified inner flags | Printer\flag\inline_operation)
-                        state\jobs[state\count - 1U]\at := 0U
-                    return
-                @char: opening := "(", closing := ")"
-                if: kind = Printer\field\mark || kind = Printer\field\disabled_mark
-                    opening := "{"
-                    closing := "}"
-                    # a mark is a document of its own, whose indents are levels: a line after a comment starts at 0
-                    inner := 0U
-                if: kind = Printer\field\disabled_group || kind = Printer\field\disabled_mark
-                    Printer\state_word\write(state "#")
-                if: kind = Printer\field\depth
-                    Printer\state_word\write(state ".")
-                Printer\state_word\write(state opening)
-                Printer\state_text\push(state closing)
-                Printer\state_kind_list_column_flags\push(state Printer\job\inline body inner flags & Printer\flag\inline_operation)
-        ---
-        # a head or a composite word: its string, or its parts side by side; the # of a disabled one, which one part holds,
-        # stands before them all
-        state_name_column:
-            state :@PrinterState
-            name :@KernelLmx
-            column :size_t
-            written:
-                if: Printer\arena_name\composite(state\arena name) = 0
-                    from :size_t 0U
-                    if: name = state\hashed
-                        from := 1U
-                        state\hashed := 0
-                    Printer\state_bytes_count\write(state, (cast: (@char) name\storage) + from, length(name) - from)
-                    return
-                parts :@@ (cast: (@@) name\storage)
-                i :size_t 0U
-                while: i < length(name)
-                    part :@KernelLmx Names\arena_slot\lookup(state\arena, parts + i)
-                    if: part != 0 && Printer\arena_name\composite(state\arena part) = 0 && length(part) != 0U && ((cast: (@char) part\storage))@ = '#'
-                        Printer\state_word\write(state "#")
-                        state\hashed := part
-                        break
-                    i := i + 1U
-                # the parts of a composite name are written side by side on one line: an operation among them (a square of a head) stands inline
-                Printer\state_kind_list_column_flags\push(state Printer\job\parts name column Printer\flag\inline_operation)
         ---
         # a comment, which ends its line: # and its text where # may take it, else the *** block that gives that text
         state_place_column:
@@ -629,70 +230,6 @@ immutable:
                     Printer\state_bytes_count\write(state state\digits 1U)
                     i := i + 1U
                 ---
-        ---
-        # A typed assignment still has its outer head and is written as the group it was. A record by itself is the single form `name :TYPE value`.
-        state_place_colon:
-            state :@PrinterState
-            place :@@
-            colon :int
-            record:
-                arena :@KernelArena state\arena
-                entry :@@ place
-                value :@byte (cast: (@byte) place@)
-                if: Records\value\type_of(value) != Types\arena_to_ref_lmx\structure(arena)
-                    # a record that stands by itself: the single form `name :TYPE value`, the value after a space where one is written
-                    Printer\state_name_column\written(state Names\arena_slot\lookup(arena entry) state\column)
-                    Printer\state\space(state)
-                    Printer\state_word\write(state ":")
-                    Printer\state_value\type(state, (cast: (@byte) Printer\arena_value\head(arena value)))
-                    if: Printer\arena_value_to_int\written(arena value) != 0
-                        Printer\state\space(state)
-                        Printer\state_value\declared(state value)
-                    return
-                # a typed assignment, the record inside the Frame of its TYPE: the group the source wrote, `TYPE: name := value`
-                body :@KernelLmx (cast: (@KernelLmx) value)
-                entry := (cast: (@@) body\storage)
-                value := (cast: (@byte) entry@)
-                Printer\state_value\type(state, (cast: (@byte) Printer\arena_value\head(arena value)))
-                if: colon != 0
-                    Printer\state_word\write(state ":")
-                    Printer\state\space(state)
-                else:
-                    Printer\state_word\write(state "(")
-                name :@KernelLmx Names\arena_slot\lookup(arena entry)
-                Printer\state_name_column\written(state name state\column)
-                if: Printer\arena_value_to_int\written(arena value) != 0
-                    if: entry != place
-                        Printer\state_word\write(state " :=")
-                    Printer\state\space(state)
-                    Printer\state_value\declared(state value)
-                if: colon = 0
-                    Printer\state_word\write(state ")")
-        ---
-        state_place_ending:
-            state :@PrinterState
-            place :@@
-            column :size_t
-            closing :int
-            # a single declaration the Builder left as ONE cell (the reader is Builder\arena_place_declared_to_ref_lmx): the declared name, the colon with its
-            # TYPE glued, then what the source wrote after it, as one short form. closing says what ends it: 0 nothing, 1 a ; (a field follows on its line), 2 the line
-            declaration:
-                arena :@KernelArena state\arena
-                body :@KernelLmx (cast: (@KernelLmx) place@)
-                cells :@@ (cast: (@@) body\storage)
-                if: closing = 1
-                    Printer\state_text\push(state ";")
-                if: closing = 2
-                    Printer\state_kind_list_column_flags\push(state Printer\job\closed 0 0U 0)
-                # the TYPE is written as the field it is, glued after the colon; the cells after it each after a space
-                if: length(body) > 2U
-                    Printer\state_kind_list_column_flags\push(state Printer\job\inline body column Printer\flag\led)
-                    if: state\failed = 0
-                        state\jobs[state\count - 1U]\at := 2U
-                Printer\state_name_column\written(state Names\arena_slot\lookup(arena place) column)
-                Printer\state\space(state)
-                Printer\state_name_column\written(state Names\arena_slot\lookup(arena cells) column)
-                Printer\state_list_at_column_flags\field(state body 1U column 0)
         ---
         arena_type_address:
             arena :@KernelArena
@@ -1380,49 +917,3 @@ immutable:
                     return: 0
                 count :size_t Memory\text\measure(word)
                 return: length(name) = count && Memory\left_right_count\compare(name\storage word count) = 0
-        ---
-        arena_list_to_int:
-            arena :@KernelArena
-            list :@KernelLmx
-            return: int
-            # whether a body takes a block: it holds a Frame, a record or a comment
-            complex:
-                slots :@@ (cast: (@@) list\storage)
-                i :size_t 0U
-                while: i < length(list)
-                    kind :int Printer\arena_place\field(arena slots + i)
-                    if: kind = Printer\field\frame || kind = Printer\field\record || kind = Printer\field\declaration || kind = Printer\field\comment
-                        return: 1
-                    i := i + 1U
-                return: 0
-            skipping:
-                slots :@@ (cast: (@@) list\storage)
-                i :size_t 0U
-                while: i < length(list)
-                    if: Printer\arena_place\field(arena slots + i) = Printer\field\skip
-                        return: 1
-                    i := i + 1U
-                return: 0
-        ---
-        arena_list_at:
-            arena :@KernelArena
-            list :@KernelLmx
-            at :size_t
-            return: size_t
-            # the field before at that is written, or at where none is
-            previous:
-                slots :@@ (cast: (@@) list\storage)
-                i :size_t at
-                while: i != 0U
-                    i := i - 1U
-                    if: Printer\arena_place\field(arena slots + i) != Printer\field\string_mark
-                        return: i
-                    ---
-                return: at
-            # the field after at that is written, or the length
-            following:
-                slots :@@ (cast: (@@) list\storage)
-                i :size_t (at + 1U)
-                while: i < length(list) && Printer\arena_place\field(arena slots + i) = Printer\field\string_mark
-                    i := i + 1U
-                return: i

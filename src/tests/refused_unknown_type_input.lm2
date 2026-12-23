@@ -1,0 +1,11 @@
+# a TYPE word that names nothing is refused by the name, not left to the C compiler
+RefusedUnknownTypeInput:
+    import: @layout
+    taken:
+        given :Widget
+        return: int
+        of:
+            return: 0
+    return: int
+    run:
+        return: taken\of(1)

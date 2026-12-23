@@ -394,8 +394,6 @@ call_result_no_argument	call_result_no_argument.lm2	CallResultNoArgument\run	ref
 context_type	context_type.lm2	ContextType\run	0	a context: input of a generic TYPE, passed from the caller and read by a method
 array_input	array_input.lm2	ArrayInput\run	0	an Array formal receives copied elements; a left-out one keeps its written elements
 refused_array_input_length	refused_array_input_length.lm2	RefusedArrayInputLength\run	refused:11	an Array of another length is no actual of a sized Array input
-refused_array_result	refused_array_result.lm2	RefusedArrayResult\run	refused:15	an Array result is not written yet
-refused_array_result_assigned	refused_array_result_assigned.lm2	RefusedArrayResultAssigned\run	refused:15	an Array result assigned to an Array is not written yet
 group_arrays	group_arrays.lm2	GroupArrays\run	0	Arrays in the assignment of a group: every source is held first, then each place takes its elements
 group_arrays_mixed	group_arrays_mixed.lm2	GroupArraysMixed\run	0	Arrays and numbers in one assignment of a group
 group_arrays_count	group_arrays_count.lm2	GroupArraysCount\run	refused:11	an assignment of a group with another number of places
@@ -427,3 +425,19 @@ array_scalar	array_scalar.lm2	ArrayScalar\run	refused:15	a value at the right of
 array_shape_parted	array_shape_parted.lm2	ArrayShapeParted\run	0	an open outer axis takes a flat six, and a flat receiver takes two axes
 array_shape_contradicts	array_shape_contradicts.lm2	ArrayShapeContradicts\run	refused:11	groups of two against a written three
 group_run_length	group_run_length.lm2	GroupRunLength\run	134	a pair of a group whose count is short at run ends the run before a store
+array_result	array_result.lm2	ArrayResult\run	0	an Array result by value: declaration, :=, actual
+refused_array_declared_shorter	refused_array_declared_shorter.lm2	RefusedArrayDeclaredShorter\run	refused:11	a declaration of a fixed length takes no shorter Array
+refused_array_input_shorter	refused_array_input_shorter.lm2	RefusedArrayInputShorter\run	refused:11	an input of a fixed length takes no shorter Array
+refused_unset_void	refused_unset_void.lm2	RefusedUnsetVoid\run	refused:11	the example 122: a method without a result is looked at too
+unset_void_written	unset_void_written.lm2	VoidWritesFirst\run	0	a method without a result that writes before it reads
+unset_locals_63	unset_locals_63.lm2	UnsetLocals63\run	0	63 locals declared with no value in one method: no ceiling
+unset_locals_64	unset_locals_64.lm2	UnsetLocals64\run	0	64 locals declared with no value in one method: no ceiling
+unset_locals_65	unset_locals_65.lm2	UnsetLocals65\run	0	65 locals declared with no value in one method: no ceiling
+unset_locals_96	unset_locals_96.lm2	UnsetLocals96\run	0	96 locals declared with no value in one method: no ceiling
+refused_unset_locals_65	refused_unset_locals_65.lm2	RefusedUnsetLocals65\run	refused:11	the sixty-fifth local declared with no value is watched too
+refused_test_override	refused_test_override.lm2	CheckPositive\run	refused:16	declared 3, the call gives 0: the test checks the candidate 0 and refuses it
+test_override_rev	test_override_rev.lm2	CheckPositive\run	3	declared 0, the call gives 3: the candidate 3 passes; the program answers 3
+refused_test_two_calls	refused_test_two_calls.lm2	CheckPositive\run	refused:16	one method called with 3 (passes) and with 0 (refused)
+refused_valueless_path	refused_valueless_path.lm2	RefusedValuelessPath\run	refused:11	a path does not read a place declared without a value
+refused_valueless_path_declared	refused_valueless_path_declared.lm2	RefusedValuelessPathDeclared\run	refused:11	the same for the declaration form
+valued_path_read	valued_path_read.lm2	ValuedPathRead\run	0	a place with a value is read by its path

@@ -64,11 +64,11 @@ For an Array, `sys.descriptor(type(obj))` returns the [type description](ARRAY_S
 
 ### Graph references
 
-`lmx` is the distinct **lmx-link** type: a reference to an existing LMX Structure. Copying a link preserves its target without creating another `parent/length/storage` header. Address taking follows one rule: `@link` addresses the variable’s place, just as `@p` addresses any other pointer variable; `@Struct` addresses a directly named Structure. Postfix `@` dereferences, so `@link@` returns the link value. A reached data link retains its target as a group under the common expression rules. `[]lmx` stores links, `[]@` stores raw pointers and `[]int` stores ints directly. [lmx-link](LMX_semantics.en.md#lmx-link).
+`lmx` is a typed pointer to any LMX Structure; `@` cannot say this, since `@Point` points to a `Point` only and a single `@` is a void pointer. Copying its value preserves the target without creating another `parent/length/storage` header. A **link** is another thing: the mention of a Structure by its name, the atom `Struct`; `@Struct` is the address of that Structure. Address taking follows one rule: `@ptr`, where `ptr :lmx @Struct`, addresses the variable’s place, just as `@p` addresses any other pointer variable. Postfix `@` dereferences, so `@ptr@` returns the pointer stored there. A reached data link retains its target as a group under the common expression rules. `[]lmx` stores such pointers, `[]@` stores raw pointers and `[]int` stores ints directly. [A link and a variable](LMX_semantics.en.md#lmx-link).
 
-`[]lmx` stores lmx-links, `[]@` stores ordinary pointers, and `[]int` stores numbers. A Structure obtains each field name from the value address stored in its slot. A named write changes the record's value; a write through the raw `[]@` view of graph storage replaces its stored address, so field-name lookup then reads the name of the new target. Conversion from `lmx` to `[]@` is admitted; the reverse requires graph-address validation. [Reference storage](ARRAY_STORAGE.en.md#direct-storage).
+`[]lmx` stores pointers to Structures, `[]@` stores pointers without a target type, and `[]int` stores numbers. A Structure obtains each field name from the value address stored in its slot. A named write changes the record's value; a write through the raw `[]@` view of graph storage replaces its stored address, so field-name lookup then reads the name of the new target. Conversion from `lmx` to `[]@` is admitted; the reverse requires graph-address validation. [Reference storage](ARRAY_STORAGE.en.md#direct-storage).
 
-In an argument list, an lmx-link target is processed within its own region under [the common expression rules](EXPRESSION_ALGORITHM.md#expression-data-group). Use `@link` for the link variable’s place address and `@Struct` for the directly named Structure’s address. An Array pointer supports Array operations without another header; indexing alone does not expand `lmx`.
+In an argument list, the target of a value of type `lmx` is processed within its own region under [the common expression rules](EXPRESSION_ALGORITHM.md#expression-data-group). Use `@ptr` for the place address of a variable `ptr` and `@Struct` for the directly named Structure’s address. An Array pointer supports Array operations without another header; indexing alone does not expand `lmx`.
 
 <a id="interpretable-tree"></a>
 ### 3.1. Tree projection
@@ -387,7 +387,7 @@ exception. All other used mutable graph material is copied. Native reuse must
 still satisfy body/ABI compatibility; merge does not compile or register code,
 capture activation locals, extend stored stack lifetimes or duplicate external
 native resources. Each merge has its own map. This graph construction does not
-change explicit link-value copying, which shares the existing target; the ordinary actual-argument stream still expands lmx-links.
+change explicit copying of a value of type `lmx`, which shares the existing target; the ordinary actual-argument stream still expands values of type `lmx`.
 
 Within one merge, the first source fixes model order. Later compatible matching
 fields replace the admitted values of those model places, retaining their

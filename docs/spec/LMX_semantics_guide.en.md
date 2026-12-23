@@ -13,7 +13,7 @@ Finished primitive declarations retain a compact type-and-value representation. 
 
 An **`lmx` link** is a typed pointer to the Array representing an LMX Structure. In `entries :lmx myArray`, `entries` points to that same Array without copying its storage. The form `link :lmx @Model` checks the target type and refers to the existing Model. When a link participates in an expression or is passed as an argument, its target retains its own group.
 
-`@link` obtains the link variable’s place address, just as `@p` does for any pointer variable. `@Struct` addresses a directly named Structure. Postfix `@` dereferences: `@link@` gives link’s value. A typed Array pointer supports the target’s operations; a pointer role receives the pointer’s value and TYPE. `[]lmx`, `[]@` and `[]int` store lmx links, void pointers and ints respectively. [lmx links](LMX_semantics.en.md#lmx-link).
+`@ptr`, where `ptr :lmx @Struct`, obtains the variable’s place address, just as `@p` does for any pointer variable. `@Struct` addresses a directly named Structure. Postfix `@` dereferences: `@ptr@` gives the value of ptr. A typed Array pointer supports the target’s operations; a pointer role receives the pointer’s value and TYPE. `[]lmx`, `[]@` and `[]int` store pointers to Structures, void pointers and ints respectively. [A link and a variable](LMX_semantics.en.md#lmx-link).
 
 Operations through a pointer use its target, while assignment to the pointer itself changes its stored address. The right side is evaluated once and checked against the pointer requirement using `satisfies` and the conversion table. For example, with `p :@int`, `p := 16384` proposes address 16384; it does not write integer 16384 at that address. Null address 0 follows ordinary admission.
 

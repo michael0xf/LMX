@@ -113,7 +113,7 @@ A leading `\` selects lexical scope, which remains distinct from actual `parent(
 receiving copied fields substitutes the destination for that scope. An old special `data` path cannot be
 mechanically replaced by a leading `\` without checking the actual owner and the lexical source it should select.
 
-`lmx` is a pointer type referring to an LMX Structure. A consumer copies the link value without a second `parent/length/storage` header. `@link` addresses the variable's place under the general rule; `link@` dereferences and `@link@` recovers the original value. A field address is `@(S\field)`. Argument processing keeps the common LMX expansion contract. `[]lmx` stores links, `[]@` addresses and `[]int` dense integers. Dense elements have no individual type prefix; their description comes from the array and their name from the common `address → name` table.
+`lmx` is a typed pointer to any LMX Structure. A consumer copies its value without a second `parent/length/storage` header. `@ptr` addresses the variable's place under the general rule; `ptr@` dereferences and `@ptr@` recovers the original value. A field address is `@(S\field)`. Argument processing keeps the common LMX expansion contract. `[]lmx` stores links, `[]@` addresses and `[]int` dense integers. Dense elements have no individual type prefix; their description comes from the array and their name from the common `address → name` table.
 
 The directed `lmx`-to-`[]@` admission exposes the target storage. An
 `entries :lmx myArray` field points to that same Array, while `entries :[]@`
@@ -183,9 +183,8 @@ the numeric value into the pointee. A nonpointer, nonnumeric Array RHS instead
 copies elements into the existing target Array storage. Never dereference a
 pointer RHS to find another assignment interpretation or obtain RHS twice.
 Repeated pointer depth preserves the full receiving requirement. An absent/null
-target cannot supply a write-through place. `lmx-link` has a distinct TYPE and
-translation contract; use the link value for the target address supplied to an
-ordinary pointer. [Pointer assignment](LMX_semantics.en.md#pointer-assignment).
+target cannot supply a write-through place. A variable of TYPE `lmx` is a typed
+pointer to any Structure; its value is the target address. [Pointer assignment](LMX_semantics.en.md#pointer-assignment).
 
 See [declaration](ARRAY_STORAGE.en.md#array-declaration),
 [fixed/dynamic](ARRAY_STORAGE.en.md#fixed-and-dynamic),
@@ -360,7 +359,7 @@ exception. All other used mutable graph material is copied. Native reuse must
 still satisfy body/ABI compatibility; merge does not compile or register code,
 capture activation locals, extend stored stack lifetimes or duplicate external
 native resources. Each merge has its own map. This graph construction does not
-change explicit link-value copying, which shares the existing target; the ordinary actual-argument stream still expands lmx-links.
+change explicit copying of a value of type `lmx`, which shares the existing target; the ordinary actual-argument stream still expands values of type `lmx`.
 
 Within one merge, the first source fixes model order. Later compatible matching
 fields replace the admitted values of those model places, retaining their
@@ -2089,7 +2088,7 @@ Current Array integration must preserve the declaration/type/instance distinctio
 fixed storage without capacity, dynamic reserve, and element assignment without
 descriptor replacement. Ordinary pointer assignment uses address conversion and
 `satisfies` for numeric RHS, including zero; Array RHS keeps target-storage copying.
-The distinct lmx-link TYPE and explicit `@link` retain their translation contract.
+The TYPE `lmx` and explicit `@ptr` retain their translation contract.
 See the [storage rules](ARRAY_STORAGE.en.md#array-declaration) and the
 [design review](../../design/astra/STORAGE_AND_WRITES.md). Historical receipts above
 remain evidence for their recorded revisions, not acceptance of these additions.

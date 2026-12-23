@@ -8,9 +8,9 @@ The [tensor specification](TENSOR_EXPRESSIONS.md) contains the complete rules. S
 
 ## 1. Values, types and selection
 
-`lmx` is the lmx-link reference type targeting an existing LMX Structure. The target Array storage holds addresses
+`lmx` is a typed pointer to any LMX Structure. The target Array storage holds addresses
 of graph-record values. `[]@` is an ordinary Array of raw void pointers; `[]int`
-stores int values directly, and `[]lmx` stores lmx-link values. These contracts
+stores int values directly, and `[]lmx` stores values of type `lmx`. These contracts
 must not be conflated. Array operations use the actual admitted element type;
 a method that cannot consume an element diagnoses that application. Text remains
 an Array with its declared character element type.

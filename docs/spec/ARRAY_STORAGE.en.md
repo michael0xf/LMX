@@ -23,8 +23,8 @@ layers are not separately allocated graph objects. Array places are filled by th
 The earlier description of `[][]int` as a separate array-of-arrays kind is
 superseded. `[]@[]int` remains an ordinary composition of reference and Array
 requirements. A source-created or merged LMX Structure is accessed through
-`lmx`, a distinct lmx-link to that existing Structure Array. `[]lmx` is an Array whose elements
-are such links; it is not the spelling of a single Structure and does not
+`lmx`, a typed pointer to any LMX Structure, here to that existing Structure Array. `[]lmx` is an Array whose elements
+are such pointers; it is not the spelling of a single Structure and does not
 add flat tensor axes to the pointed-to objects. Ordinary graph paths continue
 through their existing values.
 
@@ -212,8 +212,8 @@ zero extents, and diagnostics.
 Every materialized Array has its own primary `Lmx` in `value`, with `parent`, `length`
 and `storage`. Its record's `type` points to the complete TYPE description: shared
 for a constant type, or local to the frame that evaluates a computed type.
-Any number of admitted pointers and lmx-links may address the same instance.
-Explicit link-value copying shares the target without another header. Ordinary
+Any number of admitted pointers, values of type `lmx` among them, may address the same instance.
+Explicit copying of a value of type `lmx` shares the target without another header. Ordinary
 pointer assignment uses the RHS type and admission: a pointer or admitted numeric
 address RHS rebinds the pointer; a nonpointer, nonnumeric Array RHS selects an
 operation on its target storage. lmx-link has its separate translation
@@ -429,7 +429,7 @@ The draft does not add implemented `sys` exports.
 An Array stores elements of its **declared element type directly**. The storage
 of `[]int` is a contiguous sequence of int values, not addresses of separate
 `{int value}` records. `[]@` stores void-pointer values directly. Those addresses
-need not refer to typed arena records. `[]lmx` stores validated lmx-links to
+need not refer to typed arena records. `[]lmx` stores validated pointers to
 existing LMX Structure Arrays directly. A typed wrapper around the Array itself does
 not add a `{type value}` prefix before each dense element.
 
@@ -447,7 +447,7 @@ stored in those slots. These two write contracts therefore remain distinct:
 
 | Target | What changes |
 | --- | --- |
-| Named place `T\y` | A scalar/pointer write changes its admitted payload; an Array write copies elements into its existing storage. Declared `type` stays. An explicitly consumed lmx-link value copies its target address; this is a separate TYPE/translation contract. |
+| Named place `T\y` | A scalar/pointer write changes its admitted payload; an Array write copies elements into its existing storage. Declared `type` stays. An explicitly consumed value of type `lmx` copies its target address; this is a separate TYPE/translation contract. |
 | Pointer-array element `p[i]`, where `p` has type `[]@` | The pointer value stored in element i. For a raw view of Structure storage, replacing that pointer selects another record and its name; there is no separate graph-slot name. |
 | Dense element `a[i]`, where `a` has type `[]int` | The int stored directly at i; there is no implicit record-pointer replacement. |
 
@@ -465,7 +465,7 @@ the copies, subject to the established immutable-independent retention rule.
 This does not change shallow copy or ordinary pointer assignment.
 [Composition](LMX_semantics.en.md#merge-graph-copy).
 
-The descriptor belonging to the Structure addressed by an lmx-link remains shared
+The descriptor belonging to the Structure addressed by a value of type `lmx` remains shared
 when a consumer explicitly copies that link value. Array assignment copies elements into an
 existing target and does not copy the descriptor; neither operation manufactures
 a descriptor for each `lmx` variable.
@@ -478,10 +478,10 @@ Zero is admitted by this same address contract and resets the pointer; it is not
 
 A nonpointer, nonnumeric Array RHS instead copies elements into the existing target Array storage. Never dereference a pointer RHS to find another assignment interpretation or obtain RHS twice.
 
-Repeated pointer depth preserves the full receiving requirement. An absent/null target cannot supply a write-through place. `lmx-link` has a distinct TYPE and translation contract; `@link` addresses the link variable and `@Struct` addresses a named Structure. [Pointer assignment](LMX_semantics.en.md#pointer-assignment).
+Repeated pointer depth preserves the full receiving requirement. An absent/null target cannot supply a write-through place. A variable of type `lmx` is such a pointer too: `@ptr` addresses the variable and `@Struct` addresses a named Structure. [Pointer assignment](LMX_semantics.en.md#pointer-assignment).
 
-`lmx` is the distinct **lmx-link** TYPE, not the target Array and not an ordinary
-pointer TYPE. The value of link holds the target Structure address. `@link` addresses the link variable under the common rule; `(@link)@` restores its value. The receiver admits the actual pointer type without a special removed level for lmx.
+`lmx` is a typed pointer to any LMX Structure; it is not the target Array.
+Its value holds the target Structure address. `@ptr` addresses the variable under the common rule; `(@ptr)@` restores its value. The receiver admits the actual pointer type without a special removed level for lmx.
 
 In an Expression, a nonoperator `lmx` link preserves the boundary of its target array. An index selects one element. `@Struct` passes an ordinary pointer to the entire structure. An explicit consumer of an `lmx` value can copy the link itself.
 
@@ -767,7 +767,7 @@ use element assignment to replace its descriptor.
 ## 6. Copying, restoration, and native code
 
 References to one Array share its primary descriptor and canonical TypeRef.
-An explicitly copied lmx-link still refers to that one descriptor. Copying Structure
+An explicitly copied value of type `lmx` still refers to that one descriptor. Copying Structure
 fields copies stored record addresses into destination slots, without cloning
 the records or changing their parents. Dense Array storage retains its own
 element-copy contract: copying int elements copies ints. Copying does not create

@@ -4,7 +4,7 @@ One traversal algorithm can work with a numeric Array, text, or a sequence of re
 
 Sequence operations build on that access: transformation, filtering, folding, and searching. A **Pattern** describes a combination of elements to find. A callable adapter connects the common algorithm to a supplied method while retaining its arguments, result, and effects.
 
-We start with types, which determine the available values and admitted operations, then move to sequences and patterns. [Array storage](ARRAY_STORAGE.en.md) covers declaration and memory layout; [lmx-link references](LMX_semantics.en.md#lmx-link) explains how to pass a whole Structure.
+We start with types, which determine the available values and admitted operations, then move to sequences and patterns. [Array storage](ARRAY_STORAGE.en.md) covers declaration and memory layout; [A link and a variable](LMX_semantics.en.md#lmx-link) explains how to pass a whole Structure.
 
 <a id="types"></a>
 ## 1. Type expressions and declarations
@@ -21,7 +21,7 @@ the type description, shared for a constant type and local for a computed type. 
 no change of TypeRef ([storage](ARRAY_STORAGE.en.md#array-profiles)). Pointer depth
 has no fixed language limit beyond finite available resources.
 
-The common TYPE consumer accepts a type description, a resolved type expression, an uninitialized scalar/pointer record or a complete model under its contract, retaining structural and callable requirements. Elements of `[]@` are directly stored void addresses. `lmx` is the distinct reference type for an existing graph Structure. For a variable `link`, `@link` takes its place address and `@link@` returns its stored value. `@Struct` takes the address of a directly named Structure. An ordinary integer does not become a type or metadata address. Obtaining a description creates neither a second graph nor a separate C layout for a user model.
+The common TYPE consumer accepts a type description, a resolved type expression, an uninitialized scalar/pointer record or a complete model under its contract, retaining structural and callable requirements. Elements of `[]@` are directly stored void addresses. `lmx` is a typed pointer to any graph Structure. For a variable `ptr` of this type, `@ptr` takes its place address and `@ptr@` returns its stored value. `@Struct` takes the address of a directly named Structure. An ordinary integer does not become a type or metadata address. Obtaining a description creates neither a second graph nor a separate C layout for a user model.
 
 A [type description](TYPE_REFERENCES.md#type-reference) retains the complete requirement. Modifiers are stored separately: each modifier's arena table contains only marked addresses; absence means false. Modifier combinations create no additional TypeRefs. `const` and `case` apply to direct children; native L2 uses available requirements during translation, without automatically reading marks at execution time.
 
@@ -236,7 +236,7 @@ Standalone `[]` in VALUE position constructs an ordinary empty Array; `[items]` 
 
 `[]@int` is an array of pointers to int, `@[]int` a pointer to an array of int, `[][]int` one flat int Array with two logical axes, `@@int` a pointer to a pointer to int, `[]@@int` an array of depth-2 pointers to int. A depth beyond the available resources is refused by the ordinary resource failure; a depth is never truncated or wrapped. The depth of a type orders no chain of objects: `p :@@@int 0` initializes one null reference and allocates no intermediate cells.
 
-`[]@[]int` is ordinary composition of pointer and Array requirements. A graph Structure is reached through the distinct lmx reference type. Copying the reference value retains the target address without another Array header. `@link` addresses the variable place link; reading `@link@` returns its value. `[]lmx` stores lmx references and `[]@` stores void addresses. The admitted lmx-to-`[]@` conversion does not authorize conversion back from an arbitrary pointer Array. Nested graph references create no tensor axes. A pointer to an Array supports its admitted target operations; a data reference in Expression retains its own group.
+`[]@[]int` is ordinary composition of pointer and Array requirements. A graph Structure is reached through the type `lmx`, a typed pointer to any Structure. Copying its value retains the target address without another Array header. `@ptr` addresses the place of the variable `ptr`; reading `@ptr@` returns its value. `[]lmx` stores such pointers and `[]@` stores void addresses. The admitted lmx-to-`[]@` conversion does not authorize conversion back from an arbitrary pointer Array. Nested graph references create no tensor axes. A pointer to an Array supports its admitted target operations; a data reference in Expression retains its own group.
 
 In the TYPE role, n prefixes `@` mean n levels of pointer, and the nested requirement of each level is kept. In a chain of addressable places
 

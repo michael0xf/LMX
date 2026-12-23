@@ -170,8 +170,8 @@ logical axes of one flat Array; they do not construct a tree of row objects. Con
 | `[]@@int` | `chains :[]@@int` | Array of references of depth two. |
 | `@[]@int` | `pointerArrayPtr :@[]@int` | Reference to an array of int references. |
 | `[]@` | `refs :[]@` | Array of raw void-pointer values. |
-| `lmx` | `link :lmx` | Distinct lmx-link to the Array representing an existing LMX Structure; `@link` instead addresses the link variable. |
-| `[]lmx` | `links :[]lmx` | Array storing such lmx-link values directly. |
+| `lmx` | `ptr :lmx` | Typed pointer to any LMX Structure, here to the Array representing it; `@ptr` instead addresses the variable. |
+| `[]lmx` | `links :[]lmx` | Array storing such pointers directly. |
 | `@[]Model` | `modelsPtr :@[]Model` | Reference to an array with the complete Model element requirement. |
 
 A prefix applies to the entire base type. `[]@Lib\Model` is an Array of references to `Lib\Model`, and `@[]Lib\Model` is a reference to an Array of that type. Qualified bases retain their path as written. A round group attached to a
@@ -239,7 +239,7 @@ replacement :@ (copy(@Source))
 destinationPointer := replacement
 ```
 
-Here Source is an existing Structure and destinationPointer is a compatible writable ordinary pointer place. The declaration consumes its one group; the later assignment receives an ordinary pointer RHS. It does not reinterpret a naked lmx-link as a pointer or introduce `@(copy(...))` syntax. This is the group contract recorded in [S5 decision 1](../../design/pointer-forms/S5-SWITCH-CRITERION.md), with the empty-group leaf confirmed in [path review §12](../../design/path-step/REVIEW-DESIGN-PATH-STEP.md).
+Here Source is an existing Structure and destinationPointer is a compatible writable ordinary pointer place. The declaration consumes its one group; the later assignment receives an ordinary pointer RHS. It does not reinterpret a naked value of type `lmx` as a pointer or introduce `@(copy(...))` syntax. This is the group contract recorded in [S5 decision 1](../../design/pointer-forms/S5-SWITCH-CRITERION.md), with the empty-group leaf confirmed in [path review §12](../../design/path-step/REVIEW-DESIGN-PATH-STEP.md).
 
 ## 4. Acceptance across documentation and code
 
@@ -281,7 +281,7 @@ When the required dimensions are available, `arr[5]` and `arr[1][0][1]`
 address the same place without manufacturing row or layer objects. Flat access
 remains available when complete coordinates cannot be resolved.
 
-Every Array object has its primary Lmx instance descriptor in value, with parent/length/storage. `lmx` is a distinct link type to the Array representing a Structure. A bare link used as a value preserves its target Array as a group in the current expression; `@link` takes the address of the link variable; `(@link)@` restores its value.
+Every Array object has its primary Lmx instance descriptor in value, with parent/length/storage. `lmx` is a typed pointer to any Structure, that is to the Array representing it. A bare link used as a value preserves its target Array as a group in the current expression; `@ptr` takes the address of a variable of this type; `(@ptr)@` restores its value.
 
 Ordinary pointer RHS and numeric address candidates use existing pointer admission through the conversion table and satisfies; Array RHS through an Array pointer copies into target storage. Address 0 passes ordinary admission, with no special assignment branch.
 
@@ -653,7 +653,7 @@ Ordinary Array operators are pointwise, including `*` and `:=`. `[*]` selects a 
 
 A nonoperator lmx returned to an Expression retains the boundary of its target Array, including after computation. Every anonymous group is also an LMX Array/Structure. The selected consumer obtains its value or reads its elements under its own contract; adjacent expressions are not joined.
 
-Ordinary pointer RHS and numeric address candidates follow existing pointer admission; an Array RHS through a pointer-to-Array copies into its target storage. `@link` supplies the address of the link variable; `(@link)@` recovers its value. Passing a named Structure explicitly whole uses `@Struct`. [Pointer assignment](LMX_semantics.en.md#pointer-assignment).
+Ordinary pointer RHS and numeric address candidates follow existing pointer admission; an Array RHS through a pointer-to-Array copies into its target storage. `@ptr` supplies the address of the variable; `(@ptr)@` recovers its value. Passing a named Structure explicitly whole uses `@Struct`. [Pointer assignment](LMX_semantics.en.md#pointer-assignment).
 
 The Array's primary instance descriptor is in its value. A View's separately required access context is available through its **system parent**. Ordinary construction and deep merge build a derived access context; copy transfers prepared field addresses with shared original targets. Their respective contracts preserve required source/owner relationships, logical region, lifetime and rights. A same-named user field is not a hidden header accessor. Context does not refine an owner's canonical type from initializer rows. Persistent Views initially retain their source and reject invalidating backing/shape/length changes; temporary depth-selected cells cannot escape without retained context or materialization. [Storage and parent contract](ARRAY_STORAGE.en.md#parent-context).
 

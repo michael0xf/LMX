@@ -99,7 +99,7 @@ Frames of iterated Arrays match exactly. Their cell shapes can differ if the han
 
 An empty frame tuple means one call. A zero frame extent means no calls. Result requirements and empty assembly are declared rather than guessed by a trial invocation. Required dimensions come from the actual type and valid instance access context. Forgotten initializer rows are not recovered. Cells refer to the same flat backing with temporary parent context; escape requires retained context or materialization.
 
-An Array reached through an explicit pointer participates according to its actual element type. Dense []int stores int directly; []@ stores raw void-pointer values. An lmx link addresses an existing LMX Array; @link addresses the link variable; (@link)@ restores its value. In an Expression, a reference to data retains a separate group. @Struct explicitly passes one whole structural address. Links do not invent tensor axes, and struct[i]\[j] keeps its graph-path meaning.
+An Array reached through an explicit pointer participates according to its actual element type. Dense []int stores int directly; []@ stores raw void-pointer values. A value of type lmx is a pointer to an existing LMX Array; @ptr addresses the variable; (@ptr)@ restores its value. In an Expression, a reference to data retains a separate group. @Struct explicitly passes one whole structural address. Links do not invent tensor axes, and struct[i]\[j] keeps its graph-path meaning.
 
 <a id="assignment"></a>
 ## 5. Special roles and writes

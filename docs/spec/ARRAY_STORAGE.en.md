@@ -763,6 +763,8 @@ Nothing is cut and nothing is filled up. Examples:
 | `[2][3]int` | `[][3]int`, `[][]int` | Taken when the source holds six elements, checked when the program runs. |
 | `[2][3]int` | `[3][2]int` | Refused: the written extents differ. |
 
+Elements of another TYPE are admitted one by one, by the same conversion table as a single value. Where the table has no row for the two element TYPES, the assignment is refused at translation. The bytes of one TYPE are never read as another.
+
 The TYPE and the descriptor of the receiver stay the same. Where its length changes, length and backing change as `sys.resize` changes them. In a group assignment every pair is checked before the first store.
 
 What is constant on both sides is decided at translation. A number known only when the program runs is compared once for the assignment, in L3, in the L2 interpreter and in compiled L2; this check has to be cheap ([the author, 23 December 2026](../../LMX_blog/2026-12-23-native-check-within-ten-percent.md)).

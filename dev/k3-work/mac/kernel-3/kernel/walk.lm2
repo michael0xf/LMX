@@ -3151,6 +3151,9 @@ immutable:
                         square_at := square_at + 1U
                     listed := 1
                 by_record :int (cast: (int) (square = 0 && Printer\arena_place\field(arena slot) = Printer\field\record))
+                # the written text of a char Array (`s :[]char "abc"`): its bytes, copied after the Array is made
+                chars_text :@KernelLmx 0
+                chars_count :size_t 0U
                 record_value :@byte 0
                 if: by_record != 0
                     record_value := Printer\arena_slot_to_ref_byte\recorded(arena slot)
@@ -3176,6 +3179,64 @@ immutable:
                                     LowerOut\text_to_int\release(element_text)
                                     return: Walk\state_form_to_int\note(state "array_element")
                                 elements := elements + 1U
+                        else:
+                            if: record_element != Types\arena_to_ref_lmx\character(arena)
+                                LowerOut\text_to_int\release(element_text)
+                                return: Walk\state_form_to_int\note(state "a written text of a wchar_t Array")
+                # a char Array with a written text, of an open or a written extent: the literal, from the record of the declaration or from its third part, and its bytes counted as C reads them
+                literal :@KernelLmx 0
+                given_value :int 0
+                if: by_record != 0 && Printer\arena_value_to_int\written(arena record_value) != 0
+                    written_type :@KernelLmx Records\value\type_of(record_value)
+                    if: Arrays\arena_description\dense(arena written_type) = Types\arena_to_ref_lmx\character(arena)
+                        literal := Printer\arena_record_part_to_ref_lmx\text(arena record_value Printer\part\value 0U)
+                        given_value := 1
+                if: square = 0 && element = Types\arena_to_ref_lmx\character(arena) && Printer\arena_place\field(arena slot) = Printer\field\declaration
+                    text_holder :@KernelLmx (cast: (@KernelLmx) slot@)
+                    text_cells :@@ (cast: (@@) text_holder\storage)
+                    text_parts :size_t 0U
+                    text_last :@@ 0
+                    text_at :size_t 0U
+                    while: text_at < length(text_holder)
+                        if: Printer\arena_place\field(arena text_cells + text_at) != Printer\field\string_mark
+                            text_parts := text_parts + 1U
+                            text_last := text_cells + text_at
+                        text_at := text_at + 1U
+                    if: text_parts = 3U && text_last != 0
+                        # the third part is the value as the source writes it: its text as an expression writes it
+                        written_part :@LowerText LowerOut\to_ref_text\new()
+                        if: written_part = 0
+                            return: 2
+                        part_outcome :int Walk\state_slot_text_to_int\node(state text_last written_part)
+                        if: part_outcome != 0
+                            LowerOut\text_to_int\release(written_part)
+                            return: part_outcome
+                        literal := Names\arena_bytes_count\intern(arena written_part\bytes written_part\used)
+                        LowerOut\text_to_int\release(written_part)
+                        given_value := 1
+                if: literal != 0 && length(literal) >= 2U && ((cast: (@char) literal\storage))@ = '"'
+                    chars_text := literal
+                    spelled_bytes :@char (cast: (@char) literal\storage)
+                    spelled_at :size_t 1U
+                    chars_count := 0U
+                    while: spelled_at + 1U < length(literal)
+                        if: spelled_bytes[spelled_at] = '\\'
+                            spelled_at := spelled_at + 1U
+                            if: spelled_bytes[spelled_at] = 'x'
+                                while: spelled_at + 2U < length(literal) && ((spelled_bytes[spelled_at + 1U] >= '0' && spelled_bytes[spelled_at + 1U] <= '9') || (spelled_bytes[spelled_at + 1U] >= 'a' && spelled_bytes[spelled_at + 1U] <= 'f') || (spelled_bytes[spelled_at + 1U] >= 'A' && spelled_bytes[spelled_at + 1U] <= 'F'))
+                                    spelled_at := spelled_at + 1U
+                            else:
+                                octals :int 1
+                                while: spelled_bytes[spelled_at] >= '0' && spelled_bytes[spelled_at] <= '7' && octals < 3 && spelled_bytes[spelled_at + 1U] >= '0' && spelled_bytes[spelled_at + 1U] <= '7'
+                                    spelled_at := spelled_at + 1U
+                                    octals := octals + 1
+                        spelled_at := spelled_at + 1U
+                        chars_count := chars_count + 1U
+                # a written value of a char Array that is not the literal read above must never pass silently
+                if: given_value != 0 && chars_text = 0
+                    state\wanted := literal
+                    LowerOut\text_to_int\release(element_text)
+                    return: Walk\state_form_to_int\note(state "the written value of a char Array is not read")
                 # an Array of Structures held by value is not written yet: its maker gives no instances of the Structure for the elements and the program ends at the declaration
                 # an Array of Structures held by value: its elements are instances made with it (LMX_semantics 12.1); a written list of them, and an open count, are not written yet
                 by_value :int (cast: (int) (structure_base != 0 && levels = 0U))
@@ -3184,6 +3245,32 @@ immutable:
                     if: element_cells != 0
                         Memory\address\free(element_cells)
                     return: Walk\state_form_to_int\note(state "a written list of Structures held by value")
+                # the instances copy the Model's records: an Array field with a written initial value would come out EMPTY, so it is refused by name until the copy fills it
+                if: by_value != 0 && structure_base != 0
+                    model_cells :@@ (cast: (@@) structure_base\storage)
+                    model_at :size_t 0U
+                    while: model_at < length(structure_base)
+                        model_field :int Printer\arena_place\field(arena model_cells + model_at)
+                        filled_text :int 0
+                        if: model_field = Printer\field\record
+                            field_value :@byte Printer\arena_slot_to_ref_byte\recorded(arena model_cells + model_at)
+                            field_type :@KernelLmx Records\value\type_of(field_value)
+                            type_fields :@KernelTypeFields (cast: (@KernelTypeFields) field_type\storage)
+                            if: type_fields\family = Types\arena_to_ref_lmx\characters(arena) && Printer\arena_value_to_int\written(arena field_value) != 0
+                                filled_text := 1
+                        if: model_field = Printer\field\declaration
+                            declared_holder :@KernelLmx (cast: (@KernelLmx) (model_cells + model_at)@)
+                            declared_parts :@@ (cast: (@@) declared_holder\storage)
+                            declared_part :size_t 0U
+                            while: declared_part < length(declared_holder)
+                                if: Printer\arena_place\field(arena declared_parts + declared_part) = Printer\field\square
+                                    filled_text := 1
+                                declared_part := declared_part + 1U
+                        if: filled_text != 0
+                            state\wanted := Names\arena_slot\lookup(arena model_cells + model_at)
+                            LowerOut\text_to_int\release(element_text)
+                            return: Walk\state_form_to_int\note(state "an Array field with a written value in a Structure held by value is not filled yet")
+                        model_at := model_at + 1U
                 if: by_value != 0
                     array_call := Walk\state_text_text_to_ref_lmx\library(state "Arrays" "structure_instances_axes_count_to_ref_lmx")
                     if: array_call = 0
@@ -3195,6 +3282,11 @@ immutable:
                 if: listed = 0
                     if: Arrays\arena_description_product_unknown\read(arena kind @product @unknown) = 0 && unknown = 0U
                         count := product
+                if: chars_text != 0 && count < chars_count
+                    if: count != 0U
+                        LowerOut\text_to_int\release(element_text)
+                        return: Walk\state_rule_to_int\refuse(state "the written text is longer than the Array")
+                    count := chars_count
                 state\array_serial := state\array_serial + 1U
                 serial :size_t state\array_serial
                 # the axes, then the Array
@@ -3281,6 +3373,17 @@ immutable:
                     LowerOut\text_to_int\release(element_text)
                     Memory\address\free(element_cells)
                     return: listed_part
+                if: chars_text != 0 && chars_count != 0U
+                    bytes_call :@KernelLmx Walk\state_text_text_to_ref_lmx\library(state "Memory" "destination_source_count")
+                    if: bytes_call = 0
+                        LowerOut\text_to_int\release(element_text)
+                        return: Walk\state_form_to_int\note(state "array_library_array")
+                    LowerOut\text_count_to_int\spaces(text indent)
+                    state\callee := bytes_call
+                    if: Walk\state_slot_text_to_int\named_path(state 0 text) != 0 || LowerOut\text_word_to_int\add(text "((cast: (@byte) ") != 0 || LowerOut\text_lmx_to_int\add(text name) != 0 || LowerOut\text_word_to_int\add(text "\\storage), (cast: (@byte) ") != 0 || LowerOut\text_lmx_to_int\add(text chars_text) != 0 || LowerOut\text_word_to_int\add(text "), ") != 0 || LowerOut\text_number_to_int\write(text chars_count) != 0 || LowerOut\text_word_to_int\add(text "U)\n") != 0
+                        LowerOut\text_to_int\release(element_text)
+                        return: 2
+                    state\callee := 0
                 if: elements != 0U
                     if: LowerOut\text_count_to_int\spaces(text indent) != 0 || LowerOut\text_word_to_int\add(text "lm_e") != 0 || LowerOut\text_number_to_int\write(text serial) != 0 || LowerOut\text_word_to_int\add(text " :@") != 0 || LowerOut\text_bytes_count_to_int\add(text element_text\bytes element_text\used) != 0 || LowerOut\text_word_to_int\add(text " (cast: (@") != 0 || LowerOut\text_bytes_count_to_int\add(text element_text\bytes element_text\used) != 0 || LowerOut\text_word_to_int\add(text ") ") != 0 || LowerOut\text_lmx_to_int\add(text name) != 0 || LowerOut\text_word_to_int\add(text "\\storage)\n") != 0
                         LowerOut\text_to_int\release(element_text)
@@ -7969,6 +8072,17 @@ immutable:
                 if: first[0] = '-'
                     skip := 1U
                     negative := 1
+                # A floating number goes into the C from its name, with the suffix of its TYPE: nothing is read into a binary value of
+                # the machine that translates, so the C holds the written digits whatever the ldouble of that machine is
+                if: Types\item_to_ref_lmx\numeric(type) = Types\arena_to_ref_lmx\floating_class(arena) && Numbers\text_count_to_int\floating(first + skip length(digits) - skip) != 0
+                    suffix :@char ""
+                    if: type = Literal\arena_spelled\system(arena "float")
+                        suffix := "f"
+                    if: type = Literal\arena_spelled\system(arena "ldouble")
+                        suffix := "L"
+                    if: LowerOut\text_bytes_count_to_int\add(text first length(digits)) != 0 || LowerOut\text_word_to_int\add(text suffix) != 0
+                        return: 2
+                    return: 0
                 made :@byte Literal\arena_type_text_count_negate\written(arena type first + skip length(digits) - skip negative)
                 if: made = 0
                     return: 2

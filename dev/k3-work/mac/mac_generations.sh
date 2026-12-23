@@ -22,7 +22,7 @@ cp -R lmx-dev/kernel-3/. "$OUT/sources/" || exit 2
 
 build() {  # <the C> <the binary>; macOS has no libatomic: the atomic functions are in TinyCC's own libtcc1
     # the shim is for a C written before `mac:` (an older seed): the C that has the branch needs none
-    if grep -q 'defined(__APPLE__)' "$1"; then
+    if grep -q -E '^#(el)?if defined\(__APPLE__\)' "$1"; then   # the directive, not the table's own text
         "$TCC" -pthread -D_GNU_SOURCE -o "$2" "$1" || { echo "not built: $1"; exit 2; }
     else
         "$TCC" -pthread -D_GNU_SOURCE -include "$SHIM" -o "$2" "$1" || { echo "not built: $1"; exit 2; }
@@ -49,7 +49,11 @@ if [ -f "$MINE/FIRST" ]; then
     mkdir -p "$OUT/first-sources" "$OUT/0" || exit 2
     cp -R lmx-dev/kernel-3/. "$OUT/first-sources/" || exit 2
     while IFS= read -r file; do
-        [ -z "$file" ] || cp "$MINE/kernel-3/$file" "$OUT/first-sources/$file" || exit 2
+        [ -z "$file" ] && continue
+        # a file whose first step is not its last stands in $MINE/step1/ as the first step has it
+        from=$MINE/kernel-3/$file
+        [ ! -f "$MINE/step1/$file" ] || from=$MINE/step1/$file
+        cp "$from" "$OUT/first-sources/$file" || exit 2
     done < "$MINE/FIRST"
     translate "$TOOL" "$OUT/0" "the first step, by the seed's tool" "$OUT/first-sources"
     sed -E -e 's/^void __atomic_(load|store|exchange)\((size_t size[^;]*)\);/void lmx_seed_\1(\2) __asm__("___atomic_\1");/' \

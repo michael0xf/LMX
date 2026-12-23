@@ -1,6 +1,6 @@
 # The platform part of the L1 translator (P2-C-BODIES, group PLAT): the replacement of a written file, the current directory as a
-# text that the caller frees, the test of an absolute path, and the text of an os: conditional around two texts (the former
-# l1_replace_file, l1_getcwd_owned, l1_path_is_absolute and l1_emit_os). The branches win (Win32) and default (POSIX) are chosen by
+# text that the caller frees, and the test of an absolute path (the former l1_replace_file, l1_getcwd_owned and
+# l1_path_is_absolute). The branches win (Win32) and default (POSIX) are chosen by
 # the target, as in platform.lm2: the unchosen branch is neither bound nor emitted. A path is a C text, NUL-terminated. The doors
 # c.* are written only here and in platform.lm2.
 include: "<stdio.h>"
@@ -96,35 +96,6 @@ immutable:
                         return: 0
                     capacity := capacity * 2U
                 return: 0
-            ---
-        ---
-        # the text of an os: conditional around two texts: #ifdef _WIN32, the text of win_text, #else, the text of default_text, #endif
-        # (the former l1_emit_os; the unit assembly gives the two texts); 0 when the memory is out
-        conditional:
-            @char: win_text default_text
-            return: @char
-            join:
-                @char:
-                    open_text := "#ifdef _WIN32\n"
-                    else_text := "#else\n"
-                    close_text := "#endif\n"
-                total :size_t (Memory\text\measure(open_text) + Memory\text\measure(win_text) + Memory\text\measure(else_text) + Memory\text\measure(default_text) + Memory\text\measure(close_text))
-                joined :@char (cast: (@char) Memory\count_size\allocate(total + 1U 1U))
-                if: joined = 0
-                    return: 0
-                at :size_t 0U
-                Memory\destination_source_count\copy(joined + at open_text Memory\text\measure(open_text))
-                at := at + Memory\text\measure(open_text)
-                Memory\destination_source_count\copy(joined + at win_text Memory\text\measure(win_text))
-                at := at + Memory\text\measure(win_text)
-                Memory\destination_source_count\copy(joined + at else_text Memory\text\measure(else_text))
-                at := at + Memory\text\measure(else_text)
-                Memory\destination_source_count\copy(joined + at default_text Memory\text\measure(default_text))
-                at := at + Memory\text\measure(default_text)
-                Memory\destination_source_count\copy(joined + at close_text Memory\text\measure(close_text))
-                at := at + Memory\text\measure(close_text)
-                joined[at] := 0
-                return: joined
             ---
         ---
 ---

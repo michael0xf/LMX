@@ -1,0 +1,22 @@
+include: "<stddef.h>"
+
+# The probe of the numbers: the C of this program is to be the same on every machine, whatever its ldouble
+NumbersProbe:
+    import: @layout
+    return: int
+    run:
+        a :ldouble 0.1
+        b :ldouble 0.3L
+        c :double 1e300
+        d :float 0.1
+        e :double 0x1.8p3
+        f :ldouble 0.1 + 0.2
+        g :double 0.50
+        h :float 0.3f
+        a := 0.7
+        b := b + 0.9L
+        c := c + 0x1.8p3
+        d := d + 0.25
+        if: a != 0.7
+            return: 1
+        return: 0

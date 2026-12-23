@@ -1,0 +1,22 @@
+/*@ definition l_NumbersProbe_NumbersProbe_run_0aa277327c9d4dbe*/
+static int l_NumbersProbe_NumbersProbe_run_0aa277327c9d4dbe(void)
+{
+    long double a = 0.1L;
+    long double b = 0.3L;
+    double c = 1e+300;
+    float d = 0.1f;
+    double e = 12.0;
+    long double f = 0.3L;
+    double g = 0.5;
+    float h = 0.3f;
+    a = 0.7L;
+    b = (b + 0.9L);
+    c = (c + 0x1.8p3);
+    d = (d + 0.25f);
+    if (a != 0.7L) {
+    return 1;
+    }
+    return 0;
+}
+/*@ definition l_R0_R0_R0_7a5ce66f2a3ebaf7*/
+static int l_R0_R0_R0_7a5ce66f2a3ebaf7(KernelLmx * thread)

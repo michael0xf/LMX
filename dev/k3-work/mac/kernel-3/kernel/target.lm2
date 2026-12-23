@@ -50,6 +50,12 @@ immutable:
                     name:
                         return: "win"
                 ---
+            mac:
+                target:
+                    return: @char
+                    name:
+                        return: "mac"
+                ---
             default:
                 target:
                     return: @char

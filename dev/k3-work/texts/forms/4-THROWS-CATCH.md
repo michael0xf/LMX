@@ -1,5 +1,7 @@
 # 4. `throws:`, `throw:`, `catch:` (texts, 23 December 2026)
 
+**Accepted by fable_pc**; its two wordings are in.
+
 Blocks 96 and 98. 77 and 78 stop at the same word, but they need the matrix operators first. `S` is `html/LMX_semantics.en.md`. **D** is mine, not his. The kernel was read, not run.
 
 **What he did not name:** hidden formals that carry a failure out of a method, the same means by which the kernel already passes the places of an outer owner. No unwinding of the stack, no record, no table at run.
@@ -48,8 +50,8 @@ The whole of `Hello\run` written so by hand in C and compiled here by TinyCC and
 
 - The list: the names under `throws:`, and for `copy(@X)` the fields of X, at any depth of such copies. X may be a list or the `throws` of a method.
 - The TYPEs of the values: from the `throw:` statements of the method, and for a name that comes from below, from the method it calls.
-- The handler of each name at each call: the `catch` containers of the block of the call, wherever they stand in it, then of the block around it, to the body of the method. In a handler the search for its own name begins
-  outside its block (S:1705).
+- The handler of each name at each call: the `catch` containers of the block of the call, wherever they stand in it, then of the block around it, to the body of the method. A CALL inside a handler that fails with the handler's own name is looked for in the blocks around the handler's, not in the handler (S:1705). A `throw:` written in a handler leaves
+  the method the handler stands in and goes to that method's caller, so the method has to declare the name.
 - A `throw:` leaves its own method (S:1694), so the `catch` of the same body does not take it.
 
 ## Where in the kernel
@@ -57,8 +59,10 @@ The whole of `Hello\run` written so by hand in C and compiled here by TinyCC and
 - `Builder\arena_word_to_int\statement` tells the words of statements: `throw`, `throws`, `catch` join them. Today `throws:` is walked as a call, and the refusal is `call_method throws`.
 - `walk.lm2` `statement` (`:3458`): `throws:` writes nothing; `catch:` writes the jump, the bodies with their labels and the end; `throw:` the stores and the return.
 - The call: the hidden formals stand after those of the owners (`hidden`, `:9212` for the call, `:5143` for the header).
-- **Where a call that can fail may stand:** a statement of its own; the whole right side of `:=`, of `x :T …` and of `return:`; an arm of a `?:` in one of these. There nothing is computed after it, so one question after the
-  statement is enough. Inside a larger expression (`5 / f()`, `f() + g()`) the rest would be computed with a result that is none: not written yet.
+- **Where a call that can fail is written first** (the order of the work, not a rule of the language: such a call may stand anywhere): a statement of its own; the whole right side of `:=`, of `x :T …` and of `return:`; an arm of a `?:` in one of these. There nothing is computed after it, so one question after the
+  statement is enough. Inside a larger expression (`5 / f()`, `f() + g()`) the rest would be computed with a result that is none: not written yet. The general form it will take: the call is taken out
+  into a statement of its own before the statement that holds it (C gives the operands no order, so the order the translator takes is a lawful one); under the right side of `&&` or `||` and in an arm of `?:` it goes into the `if` that
+  keeps it unreached where C would not reach it.
 - The interpreter: a flow `thrown` beside `broken` and `returned` (`interpreter.lm2:13`); the state holds the name and the values. `state_structure_to_int\walked` looks among its own cells for the handler, fills the places of
   its `catch`, runs the body and goes on with the cell after the container; without one the flow goes outward, through `called` too.
 

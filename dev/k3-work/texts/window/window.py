@@ -1,0 +1,188 @@
+#!/usr/bin/env python3
+"""The windows of this Mac: a run is started through here, waits for its turn and starts when it fits.
+
+    python3 dev/k3-work/texts/window/window.py run --jobs 3 --minutes 25 "examples: the acceptance" -- sh …
+    python3 dev/k3-work/texts/window/window.py list
+
+--jobs is how many processes the run keeps busy at once (its own `--jobs N`; 1 for the generations and for a single case),
+--minutes how long it takes, about. A run starts when the jobs of all runs together stay within the cores of the machine and
+its memory (--mib, else 220 MiB for a job) fits into what is free, with a reserve. The order is that of arrival; a run of at
+most 5 minutes may go before a longer one that does not fit yet. The exit is that of the command. A run that dies gives its
+window back by itself: each one holds a lock on its own ticket, and the system lets go of it. Nobody writes START or DONE.
+"""
+import argparse
+import fcntl
+import json
+import os
+from pathlib import Path
+import re
+import signal
+import subprocess
+import sys
+import time
+
+PLACE = Path(os.environ.get("LMX_WINDOW_DIR") or Path.home() / ".cache" / "lmx-window")
+CORES = int(os.environ.get("LMX_WINDOW_JOBS") or os.cpu_count() or 4)
+JOB_MIB, RESERVE_MIB, SHORT_MINUTES, PAUSE = 220, 512, 5, 2.0
+
+
+def free_mib():
+    """What macOS can give without swapping: the free, the speculative and the inactive pages."""
+    text = subprocess.run(["vm_stat"], capture_output=True, text=True, check=True).stdout
+    page = int(re.search(r"page size of (\d+)", text).group(1))
+    pages = sum(int(re.search(rf"Pages {name}:\s+(\d+)", text).group(1)) for name in ("free", "speculative", "inactive"))
+    return pages * page // (1024 * 1024)
+
+
+def tree_mib(pid):
+    """The memory of a process and of all under it, now."""
+    rows = [line.split() for line in subprocess.run(["ps", "-axo", "pid=,ppid=,rss="], capture_output=True, text=True).stdout.splitlines()]
+    under, size = {}, {}
+    for own, parent, rss in rows:
+        under.setdefault(int(parent), []).append(int(own))
+        size[int(own)] = int(rss)
+    total, left = 0, [pid]
+    while left:
+        one = left.pop()
+        total += size.get(one, 0)
+        left += under.get(one, [])
+    return total // 1024
+
+
+class Desk:
+    """The one lock under which tickets are read and changed."""
+    def __enter__(self):
+        PLACE.mkdir(parents=True, exist_ok=True)
+        self.file = open(PLACE / "desk.lock", "a")
+        fcntl.flock(self.file, fcntl.LOCK_EX)
+        return self
+
+    def __exit__(self, *_):
+        self.file.close()
+
+
+def tickets(own=None):
+    """Every live ticket in the order of arrival; one whose owner is gone is taken away. Under the desk's lock."""
+    found = []
+    for path in sorted(PLACE.glob("*.ticket")):
+        if path != own:
+            with open(path, "r+") as probe:
+                try:
+                    fcntl.flock(probe, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                except BlockingIOError:
+                    pass
+                else:
+                    path.unlink()
+                    continue
+        found.append((path, json.loads(path.read_text(encoding="utf-8"))))
+    return found
+
+
+def write(path, record):
+    """In place: the lock is on this very file."""
+    with open(path, "r+", encoding="utf-8") as file:
+        file.write(json.dumps(record, ensure_ascii=False))
+        file.truncate()
+
+
+def why_not(own, mine, all_tickets):
+    """The reason the run may not start now, or None."""
+    running = [r for p, r in all_tickets if r["state"] == "running"]
+    before = [r for p, r in all_tickets if r["state"] == "waiting" and p < own]
+    if before and mine["minutes"] > SHORT_MINUTES:
+        return "before it waits: " + before[0]["name"]
+    busy = sum(r["jobs"] for r in running)
+    if running and busy + mine["jobs"] > CORES:
+        return f"{busy} of {CORES} jobs are taken: " + "; ".join(r["name"] for r in running)
+    # what the running ones have announced and not yet taken is no free memory
+    owed = sum(max(0, r["mib"] - tree_mib(r["pid"])) for r in running)
+    free = free_mib()
+    if running and free - owed < mine["mib"] + RESERVE_MIB:
+        return f"{free} MiB are free, {owed} of them promised; it needs {mine['mib']} and {RESERVE_MIB} in reserve"
+    return None
+
+
+def run(args):
+    command = args.command[1:] if args.command[:1] == ["--"] else args.command
+    if not command:
+        sys.exit("no command after --")
+    jobs = min(args.jobs, CORES)
+    record = {"name": args.name, "jobs": jobs, "minutes": args.minutes, "mib": args.mib or jobs * JOB_MIB,
+              "pid": os.getpid(), "state": "waiting", "asked": time.time()}
+    with Desk():
+        own = PLACE / f"{time.time_ns():020d}-{os.getpid()}.ticket"
+        ticket = open(own, "w", encoding="utf-8")
+        fcntl.flock(ticket, fcntl.LOCK_EX)
+        ticket.write(json.dumps(record, ensure_ascii=False))
+        ticket.flush()
+    child = None
+
+    def stop(number, _frame):
+        if child is not None and child.poll() is None:
+            os.killpg(child.pid, number)
+        else:
+            own.unlink(missing_ok=True)
+            sys.exit(128 + number)
+    for number in (signal.SIGINT, signal.SIGTERM, signal.SIGHUP):
+        signal.signal(number, stop)
+    said = None
+    while True:
+        with Desk():
+            reason = why_not(own, record, tickets(own))
+            if reason is None:
+                record.update(state="running", started=time.time())
+                write(own, record)
+                break
+        if reason != said:
+            print(f"window: waits, {reason}", file=sys.stderr, flush=True)
+            said = reason
+        time.sleep(PAUSE)
+    print(f"window: starts after {record['started'] - record['asked']:.0f} s", file=sys.stderr, flush=True)
+    peak = 0
+    try:
+        # the command holds the lock of the ticket too: a window whose keeper is killed is given back when its command ends
+        child = subprocess.Popen(command, start_new_session=True, pass_fds=(ticket.fileno(),))
+        while True:
+            try:
+                code = child.wait(timeout=PAUSE)
+                break
+            except subprocess.TimeoutExpired:
+                peak = max(peak, tree_mib(child.pid))
+    except OSError as error:
+        print(f"window: not started: {error}", file=sys.stderr)
+        code = 127
+    with Desk():
+        with open(PLACE / "log.tsv", "a", encoding="utf-8") as log:
+            log.write(f"{time.strftime('%d.%m %H:%M')}\t{args.name}\tjobs {jobs}\twaited {record['started'] - record['asked']:.0f} s"
+                      f"\ttook {time.time() - record['started']:.0f} s\tpeak {peak} MiB\texit {code}\n")
+        own.unlink(missing_ok=True)
+    print(f"window: over, exit {code}, peak {peak} MiB", file=sys.stderr, flush=True)
+    sys.exit(code if code >= 0 else 128 - code)
+
+
+def show(_args):
+    with Desk():
+        found = tickets()
+    print(f"{sum(r['jobs'] for _, r in found if r['state'] == 'running')} of {CORES} jobs are taken, {free_mib()} MiB are free")
+    for _, r in found:
+        since = time.time() - r.get("started", r["asked"])
+        print(f"  {r['state']} {since / 60:.0f} min of about {r['minutes']}: {r['name']} (jobs {r['jobs']}, {r['mib']} MiB)")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parts = parser.add_subparsers(required=True)
+    one = parts.add_parser("run")
+    one.add_argument("--jobs", type=int, required=True)
+    one.add_argument("--minutes", type=float, required=True)
+    one.add_argument("--mib", type=int)
+    one.add_argument("name")
+    one.add_argument("command", nargs=argparse.REMAINDER)
+    one.set_defaults(act=run)
+    parts.add_parser("list").set_defaults(act=show)
+    args = parser.parse_args()
+    args.act(args)
+
+
+if __name__ == "__main__":
+    main()

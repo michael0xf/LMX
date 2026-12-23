@@ -37,14 +37,15 @@ takes that path already: `case` and `double` are Structures with a method below 
 
 ## Slice 2: `choose(type(x))` as a step (58, 105, the last line of 107)
 
-- **The question «which branch of this owner has this TYPE»** is one method, `Modifiers\arena_owner_type_to_ref_lmx\branch`: `case` is a modifier, and the walk, the interpreter and later the operators by TYPE
+- **The question «which branch of this owner has this TYPE»** is one method, `Modifiers\arena_owner_types_count_found_to_int\branch` (the TYPEs of several operands have their place in it; today one): `case` is a modifier, and the walk, the interpreter and later the operators by TYPE
   (step 2 of fable_pc's OPERATOR-BY-TYPE-20261223.md) ask the same. How the branches of a SIGN are reached from its record in `sys.operators` is not said here: the record holds the address of a method (S:590), no Structure of branches. It goes through the `case` Structures that stand directly in the owner, in order, and through their children; the head of a child is read as a TYPE
   word, and the first with the same description is the answer (`Admission\arena_left_right_to_int\same`, so that `uint` and `uint32_t` are one).
 - **The walk**, `state_step_to_int\advance`: a step without a name refuses with `path_noname` (`walk.lm2:7626`). A group of one call `choose` whose name no visible declaration takes is this step: the actual gives the TYPE, the
   branch becomes the container, and the path goes on. A program's own `choose` is a call that runs: `path_computed`, not written.
 - **The actual**, three forms with a known TYPE: `type(e)`, the TYPE the walk gives to e; `T`, the automatic input of `1-CALL-RESULT.md`, in each variant its own; `T`, a place `:lmx` declared with `type(e)` that nothing
   writes and whose address nothing takes (D; else its value is of the run).
-- **A block under `case` is no variable group**, also where it holds only `x :=`: `state_frame_to_int\declaring` and `state_slot_limit_to_int\headed` answer 0 for a child of `case`.
+- **A block under `case` is no variable group** (S:2140), but the walk cannot tell it yet: three tests of the kernel have a METHOD named `case`, and in its body `size_t: a b` is a block of variables. So the step by `choose`
+  takes the branch itself, whatever it holds, and `declaring` and `headed` stay as they are; a branch that holds only `x := 1` is not reached by the written path `case\int\x`. Found while writing the code.
 - **The interpreter**: `state_holder_to_int\based` takes each step by its name; a step without one asks the same method, with the TypeRef of the place's record.
 
 ## Slice 3: a description as a value (103, the rest of 107)

@@ -1,3 +1,5 @@
+include: "<setjmp.h>"
+
 immutable:
     Thread:
         import: @layout
@@ -406,6 +408,29 @@ immutable:
                     parent_child\remove(previous child)
                 return: arena_parent_child_row\append(arena parent child row)
             ---
+        item_landing_to_int:
+            item :@KernelLmx
+            landing :@
+            return: int
+            # the landing point of the turn of the Thread, a jmp_buf of the method that entered it
+            set:
+                fields :@ThreadFields item_to_ref_ThreadFields\fields(item)
+                if: fields = 0
+                    return: status\invalid
+                (fields\landing)@ := landing
+                return: status\ok
+        turn_to_int:
+            return: int
+            # the turn of the current Thread ends here: a leap to its landing point, which passes every call between. It does not return. Where no turn runs there is nothing to end, and that is told by
+            # name: a program that went on would answer as if it had ended
+            end:
+                fields :@ThreadFields item_to_ref_ThreadFields\fields(Thread\ref_lmx\current())
+                if: fields = 0 || (fields\landing)@ = 0
+                    Platform\text\abort("lmx: sys.endturn where no turn runs\n")
+                    return: status\invalid
+                point :@c.jmp_buf (cast: (@c.jmp_buf) (fields\landing)@)
+                c.longjmp(point@, 1)
+                return: status\ok
         item_value_to_int:
             item :@KernelLmx
             value :int
@@ -455,6 +480,7 @@ immutable:
                 if: Thread\ref_lmx\current() = item
                     Thread\item\make_current((cast: (@KernelLmx) (fields\entered_from)@))
                 (fields\entered_from)@ := 0
+                (fields\landing)@ := 0
                 if: Memory\flag\load(fields\running) = 0 || Memory\flag\load(fields\success) != 0
                     Memory\flag_value\store(fields\running 0)
                 return: status\ok
@@ -612,20 +638,6 @@ immutable:
             ---
         returned:
             return: int
-            escape:
-                item :@KernelLmx
-                item := ref_lmx\current()
-                fields :@ThreadFields item_to_ref_ThreadFields\fields(item)
-                if: fields = 0
-                    return: 0
-                return: Memory\flag\load(fields\running) = 0
-            abort:
-                item :@KernelLmx
-                item := ref_lmx\current()
-                fields :@ThreadFields item_to_ref_ThreadFields\fields(item)
-                if: fields = 0
-                    return: 0
-                return: Memory\flag\load(fields\success) != 0
             ---
         # The activation context of a Thread: made at its first turn, entered by every turn and step of that Thread, and
         # released with its arena (Arena\arena\release_attached). The DATA of a turn lives in it, so the turns of two Threads
@@ -719,8 +731,7 @@ immutable:
                         # the stopped turn settles its own level and answers stopped; the driver that stopped the child (the manager or the lane) gives it
                         # back once, as its last act concerning the child (CORE §7); a second give-back here would be a second writer of handoff_ready
                     return: entered
-                body :int item_entry\dispatch(current action)
-                (fields\body_status)@ := body
+                body :int item_entry\landed(current action)
                 item_to_int\leave(current)
                 boundary :int Turn\item_now_body_status\finish(current stamp body)
                 if: boundary != 0 || body != 0
@@ -817,6 +828,19 @@ immutable:
                     return: status\invalid
                 (slot\body)@ := entry
                 return: status\ok
+            # the turn with its landing point: sys.endturn, from whatever depth of calls, comes back to the `if` here, and the turn ends as a turn that returned. What the turn answers is kept in
+            # the record of the Thread: a local that is written after setjmp holds nothing certain after the leap (C99 7.13.2.1)
+            landed:
+                fields :@ThreadFields item_to_ref_ThreadFields\fields(item)
+                if: fields = 0
+                    return: status\invalid
+                point :c.jmp_buf
+                (fields\body_status)@ := 0
+                (fields\landing)@ := (cast: (@) @point)
+                if: c.setjmp((cast: (@) @point)) = 0
+                    (fields\body_status)@ := item_entry\dispatch(item entry)
+                (fields\landing)@ := 0
+                return: (fields\body_status)@
             dispatch:
                 fields :@ThreadFields item_to_ref_ThreadFields\fields(item)
                 if: fields = 0

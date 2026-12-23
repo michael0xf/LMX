@@ -124,3 +124,33 @@ before one of them was run. The programs should have gone to Haiku first and the
 Siblings sent to Haiku as programs before any page, 28 in five groups, each a variation of the mended case's own
 test: A nested walks (8), B Arrays where a scalar's rule would be written (5), E no value (7), C written values of
 Arrays (5), D a modifier block as the only DATA (3).
+
+## The siblings, run (Haiku, tool 518ab7b8d; journal family-run/aud2-1105.log)
+
+Programs first this time, and they found real things.
+- **New, a silent wrong value: B1.** `u :[2]int b`, a declaration of an Array from another Array: the C makes `u` and
+  fills it with zeros, nothing is copied from `b`; `u[0]` reads 0 where the rule gives 1. The sibling of `u := b`
+  one step earlier. Shape 3.
+- **Shape 4 confirmed in six forms.** E1, E3: a left-out input that is read is `int lm_d1 = 0;`. E4: a left-out
+  pointer input is 0 and the program falls (exit 139). E5, E6, E7: a local declared with no value and read
+  (`int a;` then `int b = a;`). E2, left out and not read, is right. D, mine (html :3644, :1437): where no path gives
+  the place a value before the read (E5, E6) the translation refuses; where some path does (E7) native L2 is unchecked
+  and the interpreter refuses at the read.
+- **A false refusal: D3.** `context: int: x y`, a row of the author's own table (html 17.3.1), is refused 11 «context:
+  with a name and no TYPE x».
+- **A refusal of the wrong kind: B4.** An Array as an input: 11 from the L1 emitter («a head that is no word … has no
+  C header form») where it is 15, not written yet.
+- Rightly refused as not written: B2, B3, B5. Right values: C2, C3b, C3c, C5, D1, D2. No fault: C3a (a `double` handed
+  to an integer input by the row `double → int`). Open: C1 (the element of `[3]char "ab"` past the text reads 0; no
+  rule of mine), C4 (the Reader refuses an input with a text as declared value; the source line asked).
+- **Group A did not reach its point**: the test's `Box`, held by value with a written Array field, is refused (15)
+  before any index. Haiku runs it again with the field filled in `run`.
+
+## Group A reached its point (Haiku, third run, on the declarations of `tests/index_paths.lm2`)
+
+A1 an index inside the index, A2 a call with a path actual inside the index, A4 the indexed path on both sides of `:=`
+and of `+=`, A5 a conditional of two paths inside the index, A7 the address of the indexed path read back, A8 a cast
+inside the index: all run and give the expected value. A3 dropped (the template has no call of two inputs).
+So no live sibling of the nested-walk fault was found by these six forms. The page
+WALK-STATE-IN-THE-FRAME-20261223.md stands as the removal of the shape (111 restores), not as the mend of a known
+wrong value. Programs: `dev/k3-work/haiku/family/audit/walk/`.

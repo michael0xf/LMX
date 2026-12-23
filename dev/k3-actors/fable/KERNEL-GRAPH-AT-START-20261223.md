@@ -120,3 +120,23 @@ linear (×2.2 for ×1.94). So the kernel's whole class is a matter of minutes; �
 translator. A cell: the lookup of a name 156 (454 before); `fill` 53 times, 34 of them from the printer's `place_field`;
 `occurrence` 0.8 (301 before); `value type_of` 491 (2,917 before). The repeat left is `place_field` → `fill`: step 2
 of WALK-ONE-QUESTION, unfinished.
+
+## 12. Checked against the author's own words (mac-sonnet, `dev/k3-work/mac-sonnet/KERNEL-GRAPH-AT-START-quotes-20261223.md`)
+
+Three corrections to this page.
+1. **Section 1 overstated.** His sentence of 20 Dec is worded as a RIGHT: «вы имеете полное право написать методы
+   которые печатают Си команды для создавния такого графа в памяти без парсинга LMX»
+   (LMX_blog/2026-12-20-kernel-graph-built-by-commands.md:6), said when the proposal was to read the kernel's text by
+   `sys.fromLmx` at each start. Commands are the road he opened for the imprint and called important as a check of
+   the language (:28 «СТРОИТ ГРАФ В ПАМЯТИ БЕЗ ПАРСИНГА»); no sentence of his obliges them, and none forbids the
+   kernel's binary to take its graph from its text. Section 3's state is therefore against nothing of his.
+   Beside it stands his word of 16 Dec on a former chain that printed code building the graph node by node at the
+   start: «вот этой хренью страдать ни в коем случае нельзя» (2026-12-16-graph-is-data-not-code.md:8). The commands
+   of 20 Dec are later and are his own tool; the sentence is a reason to use them «аккуратно», as he said today.
+2. **Section 2 is mine entirely.** No sentence of his says the part is cut by modules or what it consists of. His:
+   «ровно для той части ядра которая требуется как Си-отпечаток» and «минимально необходимая для развертывания на
+   новой платформе … та же самая част которая необходима для старта бинарника».
+3. **Section 6 was no news to him.** The question he answered on 21 Dec showed sizes (31 cells and 1.65 MB of C; the
+   whole graph about 16 MB), and his answer was «минимально необходимая». So the size is not something to report to
+   him again: making the imprint the minimal part is our work.
+Also: the quote of section 8 («В памяти должна почявит копия тогографа…») is in no blog entry yet; asked of Opus.

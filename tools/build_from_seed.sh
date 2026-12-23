@@ -54,7 +54,8 @@ SEED=$(absolute "$SEED"); RECIPE=$(absolute "$RECIPE"); FOLDER=$(absolute "$FOLD
 step() {
     what=$1
     shift
-    if [ -x /usr/bin/time ]
+    # GNU time only: the time of macOS knows no -f
+    if [ -x /usr/bin/time ] && /usr/bin/time -f "" true 2> /dev/null
     then
         /usr/bin/time -f "%e %M" -o "$OUT/time" "$@"
         code=$?

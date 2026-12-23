@@ -109,3 +109,22 @@ arithmetic of what is written. When `real` or the decimal of any precision exist
 computed in it and converted once to the place: one row of the bare numbers' table changes, and `static.lm2` loses
 its own arithmetic of fractions. Not before: that TYPE needs a stated precision, and until it has one the result
 would depend on a setting nobody wrote.
+
+## Checked against finder's page (`dev/k3-work/finder/NUMBERS-AUTHOR-AND-INVENTORY.md`, main 04f117d86)
+
+- **Nothing of his contradicts the sheet.** His last word on library methods is the entry of 23 Dec quoted above; its
+  title: «для степени отдельного правила нет». On bare numbers his last word is 17 Dec (:38, :46, the full table of
+  spellings), which replaces his own of 14 Dec («просто брать самое большое и точное»).
+- **He has said nothing** on a negative power, `0 ** 0`, precision, rounding, rationals, numbers of unbounded
+  length. So all of section 4 and both choices of section 1 are mine (D). The book leaves them open too: :549
+  «admissibility follows the numeric type contract», :2317 «Powers, negative or fractional exponents, `0 ** 0`,
+  numerical failures … follow the selected numeric … contracts». The explanations «`-2 ** 2` is `-(2 ** 2)`» in the
+  removed journal were Codex's text; his own was the question «ассоциативность ** и приоритет можно сделать как в
+  Python?» (removed 2026-11-07.md:89).
+- **Facts added:** `libbf.c` includes `<immintrin.h>` and `libtommath` has a platform random generator with
+  `<windows.h>`: both under conditions not yet read; they are part of probe (a). The kernel has no `pow` and no test
+  with `**`; `2317` also says the result of an integer operation keeps the low bits, which the integer row of `**`
+  follows.
+- **One fact of finder's page is short:** it names `math.lm2` as the only adapter. `docs/core_catalog/bindings/`
+  also holds `number.lm2` and `extensions/base_decnumber.lm2`, `base_mpdecimal.lm2`, `base_libtommath.lm2`,
+  `numeric_extra_libbf.lm2`, `numeric_extra_imath.lm2` (read by me), which are the ones this work starts from.

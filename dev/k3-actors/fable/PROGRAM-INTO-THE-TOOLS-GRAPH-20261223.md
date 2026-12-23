@@ -1,0 +1,78 @@
+# The program is taken into the graph the tool already has (fable_pc, 23 December 2026; for speed and Opus)
+
+The second step of KERNEL-TRANSLATED-ONCE-20261223.md. Read: `dev/k3-work/speed/README.md` (312b11cc3);
+`lmx-dev/kernel-3/tool-program.lm2`, `recipe.lm2`, `kernel/tool.lm2:405-432`; html/LMX_semantics.en.md 17.5.
+**Nothing run.** What is mine is marked D; every «holds» below is to be shown by the proof, not taken from me.
+
+**A mechanism the author did not name:** none. One consequence he should see: the tool replaces its own program in its
+live graph by the program it translates.
+
+## His words
+
+- 21 Dec, to my question «обычную программу поднимает уже работающее ядро через fromLmx?»: «ну разумеется!».
+- 20-21 Dec: the graph in memory «в любой момент пишется toLmx и подменяется fromLmx»; a graph is the same however
+  it came to be in memory; compiled methods are a projection of its executable parts; the compiler takes only the
+  clean graph and removes the old native implementation whole.
+- 8 Dec, LMX_blog/2026-12-08-record-when-it-compiles.md:45: «конкретное дерево вызовов компилируется а не "все
+  исходники"».
+- 23 Dec: «Есть только чистый граф в памяти … НИКАКИХ ТЕНЕВЫХ И СТАРТОВЫХ ЧАСТЕЙ».
+- The book, 17.5, stage 1: «the pure graph from source, or a supplied graph».
+
+## The form (D)
+
+**The short way is the general operation, not a faster special one: a running program takes a new text into its
+graph and compiles a Structure of it.** The tool is such a program and its graph is the kernel's.
+Its own program file is the code of the root and nothing else (`tool-program.lm2`: «its root is R0, no DATA … ONE
+expression»). So the tool, asked for a program P with its own kernel: removes the code cells of its root, lets the
+Reader and the Builder continue THE SAME root with the text of P (P's Structures become fields after the kernel's,
+P's statements the code of the root), and asks `sys.compile` and `sys.toLmx` for the root, as today. The graph in
+memory is then, cell for cell, what the long way builds from the joined text. One graph; no second; no part.
+The tool's native code goes on running: it is the projection of a graph that has since been edited, which is the
+ordinary state of a program between an edit and its compilation.
+
+## 1. How the tool knows its graph is the clean one
+
+It does not check at a run; it is a property of the kernel, proved once as a row of the acceptance:
+**after a whole translation by the long way, `sys.toLmx` of the tool's OWN graph gives the bytes of its `lmx.lmx`.**
+If a run wrote a place of the graph, the row fails and names what changed. speed can run this today, before anything
+is built; it decides whether the step is open.
+What a run does write is not the graph: names go to the arena's relation of names, TYPE descriptions to the tables
+of the canonical arena, R0's locals to its frame. They are the same tables the long way fills in the same arena, so
+P finds a kernel TYPE and adds its own beside it. **No arena of its own for P, and no «names that look through»:**
+that would be a second graph with a rule of lookup between two (his 21 Dec: a Thread's graph is its own, nothing is
+inherited). P is in the one graph and finds the kernel lexically, as fields of the same root.
+
+## 2. What the C and the `.lmx` hold: the proof
+
+Today's whole text, kernel and program. **Both products of both ways equal byte for byte, for every case of the
+table and for the kernel itself**: `lmx.c` and `lmx.lmx`. The long way stays in the tool (3), so the proof is a
+standing row and not a one-time comparison. If one byte differs, the Builder gives another graph when it continues a
+root than when it reads one text: that is a fault of the Builder to be found, not a difference to be allowed.
+Two things fall out and need no design: the second `toLmx` of the whole graph goes (Splice compared texts to know
+the kernel's methods; now a method is the kernel's when its Structure was in the graph before P was read, told by
+that fact and not by a comparison), and coder's driver asks that same one question.
+
+## 3. A kernel under work, and the generations
+
+**No comparison. The request says it.** A request that names kernel sources (`components:` of the recipe) builds a
+kernel from them, by the long way, as today: that is what the generations do, and only they need it. A request
+without them asks for P with the kernel of the tool that is asked. A hash of the sources kept somewhere to detect
+«the same kernel» would be a record with a life of its own, and it would guard a state that should not arise: an old
+translator joined with newer kernel sources is no product of any tree. The check of a change builds the generations
+first and runs the cases with the tool it has just built; that stays the scripts' rule.
+
+## 4. The interpreter and `sys.compile`
+
+The same operation, so it is written once and not inside the tool: **«the Builder continues this owner with this
+text»**, a method of the Builder beside the one that builds a root. The tool uses it with its root; a running
+program that takes a new text uses it with the Structure it names, then calls it interpreted or asks
+`sys.compile(@S)`; the interpreter's own rows build their programs by it. When the services are Threads it is the
+ask of the fromLmx service, whose answer is published by the asker.
+
+## Order
+
+0. The row of (1), on today's tool. A «no» stops the step and comes to me with what changed.
+1. The Builder's method of (4), proved by (2) on five unlike cases, then the table.
+2. The tool's short way and the request of (3); Splice's text comparison and the second `toLmx` go.
+Not here: the tool's own read of `lmx.lmx` at its start (22 %). It is the start of every program; the author's graph
+tool (the graph built by compiled commands, with no parsing) is the right he gave for it, and a later measure.

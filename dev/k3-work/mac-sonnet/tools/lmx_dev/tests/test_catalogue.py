@@ -324,5 +324,150 @@ class CatalogueCase(unittest.TestCase):
         self.assertEqual((len(self.producer.files), len(self.producer.walks)), runs)  # no producer ran for them
 
 
+def program_cells(body):
+    """The cells of one file: the module M holds the Structure H, which holds the field e and the group G of the method m (its cells
+    are `body`), and the field f of M itself."""
+    return ("frame", "M", [("frame", "H", [("record", "e", []), ("frame", "G", [("record", "x", []), ("frame", "m", body)])]),
+                           ("record", "f", [])])
+
+
+def flatten(tree):
+    """The rows of CELLS for one tree of cells (kind, name, children), numbered in the order of the source."""
+    rows = []
+
+    def add(cell, parent, index):
+        number = len(rows) + 1
+        rows.append((number, parent, index, cell[0], number, 0, cell[1], "", ""))
+        for at, below in enumerate(cell[2]):
+            add(below, number, at)
+
+    add(tree, 0, 0)
+    return rows
+
+
+def walk_text(*rows):
+    """The text of a walk of the method M\\H\\G\\m: the rows between its Q row and its R row, which counts one method and no call."""
+    return "\n".join(["Q\t1\tM\\H\\G\\m", *rows, "R\t0\t0\t0\t1\t0", ""])
+
+
+METHOD = ("M", "H", "G", "m")  # the path of the method; every reference below is its path plus the names of its cells
+# The body of m: its local t; uses of x (the input of G), t, e (a field of H) and f (the field of M); the path x\t; the named argument
+# x := t of a call put; and the assignment t := x among the statements.
+BODY = [("record", "t", []), ("frame", "use", [("atom", "x", [])]), ("frame", "use", [("atom", "t", [])]),
+        ("frame", "use", [("atom", "e", [])]), ("frame", "use", [("atom", "f", [])]),
+        ("frame", "use", [("frame", "\\", [("atom", "x", []), ("atom", "t", [])])]),
+        ("frame", "put", [("group", "", [("frame", ":=", [("atom", "x", []), ("atom", "t", [])])])]),
+        ("frame", ":=", [("atom", "t", []), ("atom", "x", [])])]
+# The entries of the B row after `B|M|G|m|`: name|1|level|place. Level 1 is the method's group G, 2 a Structure further out (H, the module M
+# too: in the one graph a module has a parent, the root), 3 the root itself (a Structure with no parent, walk.lm2), 4 a local. The place is
+# the number of the cell in its Structure.
+BINDINGS = "x|1|1|0;t|1|4|0;e|1|2|0;f|1|2|1"
+
+
+class ReferenceResolution(unittest.TestCase):
+    """Which references of `references` the last walk resolves (class Walked), with the kind of the declaration they name. The fixture
+    of CatalogueCase is shared, not its tests: a subclass would run those again."""
+
+    setUp, write, build, query = CatalogueCase.setUp, CatalogueCase.write, CatalogueCase.build, CatalogueCase.query
+    write_tree, walk_pin = CatalogueCase.write_tree, CatalogueCase.walk_pin
+
+    def program(self, body=BODY, bindings=BINDINGS):
+        """The cells of `body` in every file of the tree, and the walk of the method M\\H\\G\\m with the binding row `bindings`."""
+        patch = mock.patch(f"{__name__}.CELLS", flatten(program_cells(body)))
+        patch.start()
+        self.addCleanup(patch.stop)
+        self.write_tree()
+        self.build("tree")
+        self.producer.walk_text = walk_text(f"B|M|G|m|{bindings}")
+        catalogue.build_calls(self.root, "tree", "M\\H\\G\\m", runner=self.producer)
+        self.walk_pin()
+
+    def references(self, name, file="tree/tool-program.lm2"):
+        """The atoms that spell `name` in `file`, by their path: (resolved, kind of the declaration, path of the declaration)."""
+        answer = self.query("references", {"name": name, "file": file})
+        self.assertEqual(answer["result"], "passed", answer)
+        found = {}
+        for item in answer["items"]:
+            declared = item.get("declaration", {})
+            found[tuple(item["path"])] = (item["resolved"], declared.get("level"), tuple(declared.get("path", ())))
+        return found
+
+    # requirement (a): the kinds of the resolved references
+    def test_a_reference_to_the_input_resolves_with_the_kind_level_input(self):
+        self.program()
+        self.assertEqual(self.references("x")[METHOD + ("use", "x")], (True, "input", ("M", "H", "G", "x")))
+
+    def test_a_reference_to_the_local_resolves_with_the_kind_local(self):
+        self.program()
+        self.assertEqual(self.references("t")[METHOD + ("use", "t")], (True, "local", METHOD + ("t",)))
+
+    def test_a_reference_to_the_module_field_resolves_with_the_kind_group(self):
+        self.program()
+        self.assertEqual(self.references("f")[METHOD + ("use", "f")], (True, "group", ("M", "f")))
+
+    def test_a_place_of_the_root_is_not_resolved(self):
+        # the root of the one graph is no cell of a file: a number in it says nothing about the file's cells
+        self.program(bindings="x|1|1|0;f|1|3|1")
+        self.assertEqual(self.references("f")[METHOD + ("use", "f")], (False, None, ()))
+        self.assertTrue(self.references("x")[METHOD + ("use", "x")][0])
+
+    def test_a_field_of_a_structure_between_the_module_and_the_group_resolves_with_the_kind_group(self):
+        self.program()
+        self.assertEqual(self.references("e")[METHOD + ("use", "e")], (True, "group", ("M", "H", "e")))
+
+    # requirement (b): the references that are not resolved, each next to a control that is
+    def test_a_later_step_of_a_path_is_not_resolved(self):
+        self.program()
+        self.assertEqual(self.references("t")[METHOD + ("use", "\\", "t")], (False, None, ()))  # the step t of x\t
+        self.assertTrue(self.references("x")[METHOD + ("use", "\\", "x")][0])  # the first step x is a reference
+        self.assertTrue(self.references("t")[METHOD + ("use", "t")][0])  # t outside a path
+
+    def test_the_label_of_a_named_argument_is_not_resolved_but_an_assignment_among_the_statements_is(self):
+        self.program()
+        xs, ts = self.references("x"), self.references("t")
+        self.assertEqual(xs[METHOD + ("put", "(group)", ":=", "x")], (False, None, ()))  # the label x of put (x := t)
+        self.assertEqual(ts[METHOD + ("put", "(group)", ":=", "t")], (True, "local", METHOD + ("t",)))  # the value t of that argument
+        self.assertEqual(ts[METHOD + (":=", "t")], (True, "local", METHOD + ("t",)))  # the target of t := x among the statements
+        self.assertTrue(xs[METHOD + (":=", "x")][0])  # the value x of that assignment
+
+    def test_a_name_with_two_answers_in_the_binding_table_is_not_resolved(self):
+        self.program(bindings=BINDINGS + ";t|1|4|1")  # the walk gives t two places
+        self.assertEqual(self.references("t")[METHOD + ("use", "t")], (False, None, ()))
+        self.assertTrue(self.references("x")[METHOD + ("use", "x")][0])  # the other names of the walk still resolve
+
+    def test_two_locals_of_one_name_in_different_blocks_are_not_resolved(self):
+        blocks = [("frame", "if", [("group", "", [("record", "t", [])])]), ("frame", "if", [("group", "", [("record", "t", [])])]),
+                  ("frame", "if", [("group", "", [("record", "s", [])])])]
+        uses = [("frame", "use", [("atom", "t", [])]), ("frame", "use", [("atom", "s", [])])]
+        self.program(blocks + uses, bindings="x|1|1|0;t|1|4|0;s|1|4|0;e|1|2|0;f|1|3|1")
+        self.assertEqual(self.references("t")[METHOD + ("use", "t")], (False, None, ()))
+        self.assertEqual(self.references("s")[METHOD + ("use", "s")], (True, "local", METHOD + ("if", "(group)", "s")))  # one local does
+
+    def test_an_edit_of_a_file_of_the_tree_makes_its_references_unresolved(self):
+        self.program()
+        before = self.references("x")
+        self.assertTrue(before[METHOD + ("use", "x")][0])  # resolved while the tree is as the walk read it
+        self.write("tree/recipe.lm2", "recipe, edited\n")  # another file of the tree: tool-program.lm2 is as it was
+        self.assertEqual(self.references("x"), {path: (False, None, ()) for path in before})
+
+    def test_a_file_in_the_tree_tests_folder_is_not_resolved(self):
+        self.program()
+        paths = [METHOD + ("use", "t"), METHOD + ("use", "\\", "t"), METHOD + ("put", "(group)", ":=", "t"), METHOD + (":=", "t")]
+        self.assertEqual(self.references("t", file="tree/tests/probe.lm2"), {path: (False, None, ()) for path in paths})
+        self.assertTrue(self.references("t")[METHOD + ("use", "t")][0])  # the same cells in a file of the tree resolve
+
+    # requirement (c): the rows of the B entries that parse_walk takes
+    def test_parse_walk_takes_a_b_row_of_four_fields(self):
+        self.assertEqual(catalogue.parse_walk(walk_text("B|M|G|m|x|1|1|0"))["names"], {("M", "G", "m", "x", 1, 0)})
+
+    def test_parse_walk_refuses_a_b_row_of_three_fields(self):
+        # the walk writes three fields for a step of a path (walk.lm2:8411-8416, called with place 5 at :8626 and :8637)
+        self.assertEqual(catalogue.parse_walk(walk_text("B|M|G|m|t|1|5", "B|M|G|m|x|1|1"))["names"], set())
+
+    def test_parse_walk_refuses_a_place_of_2_to_the_31_or_more(self):
+        self.assertEqual(catalogue.parse_walk(walk_text(f"B|M|G|m|x|1|1|{2 ** 31}"))["names"], set())
+        self.assertEqual(catalogue.parse_walk(walk_text(f"B|M|G|m|x|1|1|{2 ** 31 - 1}"))["names"], {("M", "G", "m", "x", 1, 2 ** 31 - 1)})
+
+
 if __name__ == "__main__":
     unittest.main()

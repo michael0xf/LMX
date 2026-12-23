@@ -1,4 +1,4 @@
-# examples: handoff (23 December 2026, evening)
+# examples: handoff (23 December 2026, night)
 
 Everything needed to go on is here.
 
@@ -22,18 +22,27 @@ Everything needed to go on is here.
 | `call_result` slice 2 (blocks 69, 70), `context: x :type(sample)` and `x :T` from the caller | `7d7b2508e` |
 | the Array refusal only where the callee is a function of C (`lmx_system_to_int c_function`) | `c38de840a` |
 
-My kernel files: `kernel-3/kernel/walk.lm2`, `unit.lm2`, `layout.lm2` over main `06613c4ca` (`BASE`).
+My kernel files: `kernel-3/kernel/walk.lm2`, `builder.lm2`, shared as `be4bd559e` over `a9206fd91`; main is now `73681a12e`, which has
+`type_word` but NOT yet the member method. When laying anew: take main's files, and three-way merge `be4bd559e` if main still lacks it.
 
-## Order about walk.lm2 (opus)
+## The dense group (the work in hand)
 
-`c38de840a` goes into the tree that waits for it. After that tree is PUBLISHED, share nothing in `walk.lm2` until `mac-opus`'s hash of
-step D (WALK-STATE-IN-THE-FRAME: lookups answer in a NameHit record, the `first_*` fields leave the state) is on main; then lay my work on it.
+- The rule (fable_pc): every type group whose members all have literal values is ONE Array record under the TYPE's name, in DATA and in
+  CODE; other groups stay the tree. Only `S\int\a` is the path; `S\a` is refused naming the group. Pages: `GROUP-ARRAY.md` (the record),
+  `GROUP-READERS.md`, `GROUP-LITERALS.md`; tests `kernel-3/tests/group_*.lm2`.
+- The order (opus, fable_pc agrees): (1) ONE method walks a group's members, the readers call it, a share per file, the kernel's C and
+  lmx.lmx byte for byte; (2) that method learns the Array record, hand-built cases, among them `(@(S\int\a))[1]`; (3) the Builder.
+- Done of (1): `Builder arena_member_to_ref_ref value` (name, value slot), Walk `state_member_to_ref_lmx declared` asks it.
+- Next: judge `../mac-finder/GROUP-MEMBER-READERS.md` (much of it is not about group members), then the other readers. The interpreter's
+  reader is mac-sonnet's; it calls the same method. Measure at (3): the peak (about 271 MiB) and the size of lmx.lmx.
+- Proof of a refactor: the new tool translates main's `lmx-dev/kernel-3` into the same `lmx.c` and `lmx.lmx` as main's own tool
+  (`tool_from_seed_mac.sh`), `cmp` of both.
 
-## Runs that go
+## Open with others
 
-- The whole Mac acceptance of `c38de840a` (tool `build/examples/gen63`, out `build/examples/acc63`); its result goes to `opus`.
-- `mac-haiku`: the rerun of the examples' programs with `build/examples/gen61/2` (and `gen63/2` for rows refused with the Array text),
-  TABLE.md and the rows of `context_type`, `call_result_more`. I check its table and share it; keep `gen61`, `gen63` until then.
+- `speed` has a faster `opens` in its folder; I sent it one more line (statement words first) to carry.
+- `mac-haiku`: the rerun of the whole table on a tool of current main, the kernel commit at its head; I check and share it.
+- Block 122 (r122) is red only on an old build; `sonnet`/opus: refused:11 on main.
 
 ## call_result: how it is made
 
@@ -43,11 +52,6 @@ step D (WALK-STATE-IN-THE-FRAME: lookups answer in a NameHit record, the `first_
   `lmw_<TYPE>_<name>` (mac-opus accepted the name and corrected its page).
 - Refused by name, 15: a second automatic input, T read as a value, the address of such a method, `T := type(x)` in a call
   (mac-opus would take this first), T from a string literal, `[]T`, T a Structure or decimal.
-
-## Next
-
-After the publication and D: whatever `opus` orders. Candidates: `T := type(x)`; slice 3 of `forms/1-CALL-RESULT.md` (block 74:
-`nil`, `required` in CODE); slice A of `forms/2-PATH-LEVEL.md` (blocks 23, 67).
 
 ## How to work on this Mac
 

@@ -410,6 +410,7 @@ immutable:
             @char: sources_folder program_path
             @LowerText: whole index
             onto :@KernelLmx
+            settled_out :@size_t
             root_out :@@
             return: int
             # THE SOURCES: every file of every component in the order of the recipe, then the program's own file, joined into one text
@@ -441,7 +442,7 @@ immutable:
                     root := L1Graph\arena_bytes_count_refusal\read(arena whole\bytes whole\used @refusal)
                 else:
                     # the graph is there already: the text continues it, cell for cell as one text read whole (Builder\arena_root_bytes_count_refusal\continued)
-                    if: Builder\arena_root_bytes_count_refusal\continued(arena onto whole\bytes whole\used @refusal) = 1
+                    if: Builder\arena_root_bytes_count_refusal\continued(arena onto whole\bytes whole\used @refusal settled_out) = 1
                         return: 3
                 if: root = 0 && refusal = 0
                     return: 3
@@ -512,6 +513,7 @@ immutable:
         arena_root_made:
             arena :@KernelArena
             root :@KernelLmx
+            unchanged :size_t
             made_out :@@
             return: int
             # THE PROGRAM COMPILED BY THE OPERATOR: one call, with the address of the root of the one graph in an Array of one (its code
@@ -523,7 +525,8 @@ immutable:
                     return: 10
                 slots :@@ (cast: (@@) entries\storage)
                 slots[0] := root
-                made :@KernelLmx sys.compile(arena entries)
+                # the method beneath sys.compile: `unchanged` items of the root keep their stored text (0: as sys.compile)
+                made :@KernelLmx Translator\arena_entries_size_t_to_ref_lmx\compile(arena entries unchanged)
                 if: made = 0
                     return: 10
                 answer :@SysCompileFields (cast: (@SysCompileFields) made\storage)
@@ -591,11 +594,11 @@ immutable:
                 root_read :@ 0
                 home :@KernelArena arena
                 onto :@KernelLmx 0
+                size_t: items := 0U, settled := 0U, unchanged := 0U
                 if: result = 0 && components = 0
                     thread :@KernelLmx Thread\ref_lmx\current()
                     home := Thread\item_to_ref_KernelArena\arena(thread)
                     onto := Thread\item_to_ref_lmx\graph(thread)
-                    items :size_t 0U
                     if: home != 0 && onto != 0
                         items := Splice\arena_to_size_t\own_items(home)
                     if: items = 0U || items > length(onto)
@@ -604,14 +607,19 @@ immutable:
                     else:
                         onto\length := items
                 if: result = 0 && components != 0
-                    result := Tool\arena_components_folder_path_whole_index_root\read(home arena components sources_folder program_path whole index 0 @root_read)
+                    result := Tool\arena_components_folder_path_whole_index_root\read(home arena components sources_folder program_path whole index 0 @settled @root_read)
                 if: result = 0 && components = 0
-                    result := Tool\arena_components_folder_path_whole_index_root\read(home arena folders sources_folder program_path whole index onto @root_read)
+                    result := Tool\arena_components_folder_path_whole_index_root\read(home arena folders sources_folder program_path whole index onto @settled @root_read)
+                    # the tool's own cells keep their stored text where the new text changed none of them
+                    if: result = 0 && settled = 0U
+                        unchanged := items
+                    else:
+                        Platform\text\line("tool: text: 0 bytes taken as stored")
                 root :@KernelLmx (cast: (@KernelLmx) root_read)
                 # 3. THE PROGRAM COMPILED, once. Its graph at run time is the one graph, read from its text (the stub)
                 made_read :@ 0
                 if: result = 0
-                    result := Tool\arena_root_made\compile(home root @made_read)
+                    result := Tool\arena_root_made\compile(home root unchanged @made_read)
                 made :@KernelLmx (cast: (@KernelLmx) made_read)
                 answer :@SysCompileFields 0
                 if: result = 0
@@ -621,7 +629,11 @@ immutable:
                 said :@KernelLmx 0
                 if: result = 0
                     c :@KernelLmx answer\c
-                    said := sys.toLmx(home root)
+                    # the graph's text is written once: sys.compile answers the one Splice wrote to compare the kernel with (kernel/splice.lm2 held); where it wrote none,
+                    # it is asked here
+                    said := answer\compared_text
+                    if: said = 0
+                        said := sys.toLmx(home root)
                     program_count :size_t 0U
                     program_text :@char Platform\path_out_count\read(program_path @program_count)
                     program_refusal :@P0Document 0

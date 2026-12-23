@@ -78,18 +78,24 @@ immutable:
                         slot :@ScheduleFields (cast: (@ScheduleFields) schedule\storage)
                         (slot\arena)@ := 0
                     ---
+                # THE JOINED CHUNKS STAND BEFORE THE OWNER'S in each chain: the owner's last chunk stays its open one, so a join costs it no room and does not change what its
+                # next chunk doubles. A rewind and a revert free what stands before the chunk that was first at their point, a joined chunk as well
                 if: source\first != 0
                     if: destination\last = 0
                         Memory\cell_value\release(@(destination\first) source\first)
+                        destination\last := source\last
                     else:
-                        Memory\cell_value\release(@(destination\last\next) source\first)
-                    destination\last := source\last
+                        Memory\cell_value\release(@(source\last\next) destination\first)
+                        Memory\cell_value\release(@(destination\first) source\first)
+                    ---
                 if: source\eternal_first != 0
                     if: destination\eternal_last = 0
                         Memory\cell_value\release(@(destination\eternal_first) source\eternal_first)
+                        destination\eternal_last := source\eternal_last
                     else:
-                        Memory\cell_value\release(@(destination\eternal_last\next) source\eternal_first)
-                    destination\eternal_last := source\eternal_last
+                        Memory\cell_value\release(@(source\eternal_last\next) destination\eternal_first)
+                        Memory\cell_value\release(@(destination\eternal_first) source\eternal_first)
+                    ---
                 Arena\arena\reindex(destination)
                 (from\owner)@ := 0,
                 (from\thread)@ := 0,

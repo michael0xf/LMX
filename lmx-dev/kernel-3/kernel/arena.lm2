@@ -26,10 +26,17 @@ immutable:
                 arena\context := 0
                 arena\scratch := 0
                 arena\mark := 0
+                arena\mark_first := 0
                 arena\mark_used := 0U
                 arena\mark_owned := 0U
                 arena\pages := 0
+                arena\grown := 0U
                 return: arena
+        ---
+        # the most a chunk grows to by doubling: a chain of a few hundred MiB, as a translation holds, then has some dozens of chunks; what stands unused at the end of
+        # the last one is less than this
+        growth:
+            cap :size_t 16777216U
         ---
         arena_count_alignment:
             arena :@KernelArena
@@ -49,10 +56,20 @@ immutable:
                     return: 0
                 if: (alignment & (alignment - 1U)) != 0U
                     return: 0
+                extra :size_t (alignment - 1U)
+                if: owner != 0
+                    # the byte before owned storage, and its entry, aligned
+                    extra := extra + sizeof(KernelOwned) + sizeof(@)
+                maximum :size_t (cast: (size_t) -1)
+                if: count > maximum - extra
+                    return: 0
+                # what does not fit a chunk of the arena's own size has a chunk of its own, of exactly its size: it goes back to the heap with it when it is garbage,
+                # and it is not put into the room of a grown chunk, which lives as long as anything else in it
+                large :int (cast: (int) (count + extra > arena\chunk_size))
                 tail :@KernelChunk arena\last
                 if: arena\run != 0
                     tail := arena\eternal_last
-                if: tail != 0
+                if: tail != 0 && large = 0
                     available :@byte Arena\arena_count_alignment_owner\chunk\take(tail)
                     if: available != 0
                         return: available
@@ -65,14 +82,21 @@ immutable:
                             return: available
                         ---
                 ---
-                extra :size_t (alignment - 1U)
-                if: owner != 0
-                    # the byte before owned storage, and its entry, aligned
-                    extra := extra + sizeof(KernelOwned) + sizeof(@)
-                maximum :size_t (cast: (size_t) -1)
-                if: count > maximum - extra
-                    return: 0
+                # each next ordinary chunk holds twice what the last ordinary one does, up to the cap: the chains then have few members, and finding the chunk of an address
+                # by walking them is short for any reader. The first is the arena's own size, so a Thread or a Message of little data pays nothing; a chunk made for one
+                # large object is no step of this growth
                 capacity :size_t arena\chunk_size
+                if: large != 0
+                    capacity := count + extra
+                else:
+                    if: arena\grown >= capacity
+                        capacity := arena\grown
+                        if: capacity < Arena\growth\cap
+                            capacity := capacity * 2U
+                        if: capacity > Arena\growth\cap
+                            capacity := Arena\growth\cap
+                        ---
+                    ---
                 if: capacity < count + extra
                     capacity := count + extra
                 chunk :@KernelChunk
@@ -94,6 +118,20 @@ immutable:
                     Memory\address\free(bytes)
                     Memory\address\free(chunk)
                     return: 0
+                if: large = 0
+                    arena\grown := capacity
+                # THE CHUNK OF A LARGE OBJECT STANDS BEFORE THE OTHERS, as a joined chunk does: the open chunk stays the last one and its room is not left behind.
+                # A rewind and a revert free what came to stand before the chunk that was first at their point
+                if: large != 0 && tail != 0
+                    if: arena\run != 0
+                        chunk\next := arena\eternal_first
+                        Memory\cell_value\release(@(arena\eternal_first) chunk)
+                    else:
+                        chunk\next := arena\first
+                        Memory\cell_value\release(@(arena\first) chunk)
+                    if: arena\pages != 0
+                        Arena\arena_chunk\add(arena chunk)
+                    return: result
                 if: arena\run != 0
                     if: tail = 0
                         Memory\cell_value\release(@(arena\eternal_first) chunk)
@@ -200,6 +238,7 @@ immutable:
             mark:
                 # the state a rewind returns this arena to
                 arena\mark := arena\last
+                arena\mark_first := arena\first
                 arena\mark_used := arena\last\used
                 arena\mark_owned := arena\last\owned
                 return: 0
@@ -207,6 +246,15 @@ immutable:
                 # Every record made since the mark is gone; the chunks stay and are filled again. For an arena its owner alone
                 # uses, whose root tables did not change since the mark: the scratch of a collection
                 chunk :@KernelChunk
+                # the chunks that came to stand before the first one of the mark go back to the heap
+                dropped :int (cast: (int) (arena\first != arena\mark_first))
+                while: arena\first != arena\mark_first
+                    chunk := arena\first
+                    arena\first := chunk\next
+                    Memory\address\free(chunk\bytes)
+                    Memory\address\free(chunk)
+                if: dropped != 0
+                    reindex()
                 chunk := arena\mark
                 chunk\used := arena\mark_used
                 chunk\owned := arena\mark_owned

@@ -30,7 +30,8 @@ BuilderContinueCheck:
         if: root = 0
             return: 70
         refusal :@P0Document 0
-        refused :int Builder\arena_root_bytes_count_refusal\continued(arena root "(\n" 2U @refusal)
+        settled :size_t 0U
+        refused :int Builder\arena_root_bytes_count_refusal\continued(arena root "(\n" 2U @refusal @settled)
         if: refused != 2 || refusal = 0 || length(root) != 2U
             return: 71
         Document\document\close(refusal)
@@ -51,7 +52,8 @@ BuilderContinueCheck:
             if: one = 0 || two = 0
                 return: 2
             refusal :@P0Document 0
-            if: Builder\arena_root_bytes_count_refusal\continued(arena two second Memory\text\measure(second) @refusal) != 0
+            settled :size_t 0U
+            if: Builder\arena_root_bytes_count_refusal\continued(arena two second Memory\text\measure(second) @refusal @settled) != 0
                 return: 3
             left :@KernelLmx Writer\arena_structure\text(arena one)
             right :@KernelLmx Writer\arena_structure\text(arena two)

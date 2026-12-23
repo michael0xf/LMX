@@ -15,6 +15,8 @@ SCRIPTS=$(cd "$(dirname "$0")/../../../../tools/lmx_dev" && pwd) || exit 2
 # the folder of the libraries is the caller's: a recipe names a library's files, never a path of third_party
 export LMX_LIBRARIES="${LMX_LIBRARIES:-$(pwd)/third_party/lmx_c99_compact/vendor}"
 TCC=$HOME/.local/opt/lmx-tcc-mac/bin/tcc
+# the kernel the test is prepared over: main's, or a folder of sources of a generations run (with that run's tool as the 4th argument)
+KERNEL3=${LMX_KERNEL3:-lmx-dev/kernel-3}
 TOOL=${4:-}
 if [ -z "$TOOL" ]; then
     key=$(cat seed/linux/lmx.c seed/linux/lmx.lmx | shasum -a 256 | cut -c1-16)
@@ -24,7 +26,7 @@ fi
 . "$SCRIPTS/target_row.sh"
 mkdir -p "$R/product" || exit 2
 R=$(cd "$R" && pwd)
-sh "$SCRIPTS/prepare_case.sh" lmx-dev/kernel-3 "$R/sources" "$FILE" "$MODULE\\run" > "$R/prepare.out" 2>&1 ||
+sh "$SCRIPTS/prepare_case.sh" "$KERNEL3" "$R/sources" "$FILE" "$MODULE\\run" > "$R/prepare.out" 2>&1 ||
     { echo "$MODULE: not prepared: $(head -n 1 "$R/prepare.out")"; exit 2; }
 ( cd "$R/product" && "$TOOL" "$R/sources/recipe.lm2" "$R/sources" "$R/sources/program.lm2" "$R/product" > "$R/tool.out" 2>&1 )
 told=$?

@@ -2443,6 +2443,9 @@ immutable:
                 if: held = 0
                     state\rule := "an operand that has no TYPE gives the operation none"
                     return: 0
+                if: kind != Operations\kinds\address && Types\arena_type_to_int\decimal_cell(arena held) != 0
+                    state\rule := "no row for this sign and these TYPEs: decimal"
+                    return: 0
                 if: kind = Operations\kinds\logical
                     if: Walk\arena_type_to_int\number(arena held) = 0 && Walk\arena_type_to_int\pointer(arena held) = 0
                         state\rule := "the operand of ! has a scalar TYPE (C99 6.5.3.3)"
@@ -2473,6 +2476,9 @@ immutable:
                 if: kind = Operations\kinds\address
                     state\rule := "a dereference is what the pointer points to"
                     return: Walk\arena_type_to_ref_lmx\target(arena held)
+                if: Types\arena_type_to_int\decimal_cell(arena held) != 0
+                    state\rule := "no row for this sign and these TYPEs: decimal"
+                    return: 0
                 if: held != 0 && Walk\arena_type_to_int\number(arena held) = 0 && Walk\arena_type_to_int\pointer(arena held) = 0
                     state\rule := "the operand of ++ and -- has a real or a pointer TYPE (C99 6.5.2.4)"
                     return: 0
@@ -2494,6 +2500,9 @@ immutable:
                 if: row = 0
                     return: 0
                 kind :int row\kind
+                if: Walk\lmx_text_to_int\among(name ":=") = 0 && (Types\arena_type_to_int\decimal_cell(arena left) != 0 || Types\arena_type_to_int\decimal_cell(arena right) != 0)
+                    state\rule := "no row for this sign and these TYPEs: decimal"
+                    return: 0
                 if: kind = Operations\kinds\assignment
                     state\rule := "an assignment is what its left side is"
                     return: left
@@ -2553,6 +2562,9 @@ immutable:
                 if: left != 0 && right != 0 && Admission\arena_left_right_to_int\same(arena left right) != 0
                     state\rule := "a conditional is of the TYPE both branches have"
                     return: left
+                if: Types\arena_type_to_int\decimal_cell(arena left) != 0 || Types\arena_type_to_int\decimal_cell(arena right) != 0
+                    state\rule := "no common TYPE in the table: decimal"
+                    return: 0
                 if: Walk\arena_type_to_int\number(arena left) != 0 && Walk\arena_type_to_int\number(arena right) != 0
                     state\rule := "a conditional of two numbers is what the usual arithmetic conversions make of them"
                     return: Static\arena_left_right_to_ref_lmx\arithmetic(arena Walk\arena_type_to_ref_lmx\promoted(arena left) Walk\arena_type_to_ref_lmx\promoted(arena right))
@@ -6865,6 +6877,8 @@ immutable:
                 state\top := state\top - 1U
                 if: outcome != 0
                     return: outcome
+                if: Types\arena_type_to_int\decimal_cell(arena made) != Types\arena_type_to_int\decimal_cell(arena at\type)
+                    return: Walk\state_rule_to_int\refuse(state "no row of the conversion table for these TYPEs: decimal")
                 out\sort := Operations\sorts\value
                 out\type := made
                 state\rule := "a cast is of the TYPE it names (a machine cast, L2 specification)"

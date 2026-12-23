@@ -1,0 +1,16 @@
+include: "<stddef.h>"
+include: "<decContext.h>"
+include: "<decQuad.h>"
+
+# decimal, 5 of 5: a REFUSAL and no other check. `s :decimal a + b` on two places of decimal must be refused by the translator: the
+# expected outcome is the tool's refusal, exit 11 (refused:11). The sum of two decimals is the call c.decQuadAdd, as in decimal_add.lm2.
+# Model: numbers' probes/place_sum.lm2, with decimal in place of c.decQuad.
+NumbersDecimalSum:
+    return: int
+    check:
+        return: int
+        run:
+            a :decimal
+            b :decimal
+            s :decimal a + b
+            return: 0

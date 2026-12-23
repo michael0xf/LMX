@@ -75,6 +75,12 @@ equal (product 1 = product 2); places_graph and data_rows open `program.lm2` onc
 of `lmx.lmx`; both ways equal on 5 cases. Astra's replace/delete variants not run: with one open they cannot differ.
 Keep in this folder only files with something of mine pending: layout.lm2 and unit.lm2 had gone stale here and were removed.
 
+**The 17 -> 30 s of 23 December** (tool 06613c4ca against the tools after it, one tree): the automatic TYPE's `opens` read the
+whole holder at every block head, and per `lmx` cell the whole holder again (35.6 % of samples; `value_type_of` 381 M -> 689 M,
+literal admission 22 M -> 66 M, `asked_fill` 52 M -> 122 M). Mended (502b8db74, f81d6f60b): the word of a statement first, then
+the cell's name before its classification. Now against A: admission 23.4 M, `asked_fill` 54 M, `opens` 4.2 %; samples of one
+translation 10 477 against A's 11 538 (loaded machine; haiku measures the seconds). `two_tools.sh`, `two_tools_who.sh`.
+
 ## Measured (23 December, tool of a707d4970, load 12-13: shares, not quiet times)
 
 `measure.sh` + `counts.sh` + helper's `instrument_edges.py`; every sampled, counted and edged product equals the plain one.

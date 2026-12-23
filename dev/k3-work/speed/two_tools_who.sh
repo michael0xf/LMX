@@ -17,7 +17,7 @@ for t in A C; do
     LD_PRELOAD="$W/libdeep.so" SAMPLER_OUT="$W/$t.g.bin" "$W/$t/g" "$K/recipe.lm2" "$K" "$K/tool-program.lm2" "$W/$t/out3" > /dev/null 2>&1
     echo "$t sampled: exit $?"
     T=""
-    for f in Types_arena_to_ref_lmx_written_decimal Admission_arena_value_number Graph_cell_asked_fill Records_value_type_of Printer_arena_place_field Types_value_to_ref_lmx_family; do
+    for f in ${WHO:-Admission_arena_value_number Graph_cell_asked_fill Printer_arena_place_field}; do
         n=$(grep -oE "l_${f}_[0-9a-f]{16}" "$W/$t.c" | head -1); T="$T $n"
     done
     python3 "$HERE/../helper/sampler/instrument_edges.py" "$W/$t.c" "$W/$t.e.c" $T > /dev/null || exit 2

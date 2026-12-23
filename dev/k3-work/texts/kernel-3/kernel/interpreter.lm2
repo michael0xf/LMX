@@ -1,4 +1,6 @@
 include: "<stddef.h>"
+include: "<stdio.h>"
+include: "<stdlib.h>"
 
 # THE INTERPRETER (dev/k3-work/fifth/INTERPRETER-SLICE1-20261222.md; LMX_semantics :1443, the `test` phase starts in the interpreter). One walk of a method's CODE. An
 # activation is a group's frame (:328, :330): an ordinary Structure of places, each a {type value} record that the table names, in the arena of the interpreter's Thread,
@@ -383,10 +385,233 @@ immutable:
                 frame\used := frame\used + 1U
                 return: Interpreter\flows\next
         ---
+        # FLOATING VALUES, as the C of the translator computes them (NUMBER-TABLE-1217 Q4; kernel/walk.lm2 state_left_right_to_int decide). A literal with no suffix is exact and
+        # open (floating 1): beside a floating operand it takes that TYPE, beside another typed one double, in a floating place the place's; two open ones are folded
+        # exactly by Static. A typed floating value is floating 2, in real, rounded to its TYPE
+        state_value_to_int:
+            state :@InterpreterState
+            value :@StaticValue
+            return: int
+            # 1 where the value is not zero
+            truth:
+                if: value\floating = 2
+                    return: (cast: (int) (value\real != (cast: (ldouble) 0)))
+                return: (cast: (int) (value\magnitude != 0ULL))
+            # the value made its truth, 0 or 1, an integer
+            logical:
+                said :int Interpreter\state_value_to_int\truth(state value)
+                value\floating := 0
+                value\exponent := 0
+                value\negative := 0
+                value\magnitude := (cast: (ulonglong) said)
+                value\type := 0
+                return: Interpreter\flows\next
+        ---
+        state_value_type_to_int:
+            state :@InterpreterState
+            value :@StaticValue
+            type :@KernelLmx
+            return: int
+            # the value as one of the floating TYPE type: from the exact decimal by the C library's correct rounding, from a floating value by C's conversion, from an integer
+            converted:
+                arena :@KernelArena state\arena
+                single :int (cast: (int) (type = Literal\arena_spelled\system(arena "float")))
+                double_of :int (cast: (int) (type = Literal\arena_spelled\system(arena "double")))
+                if: value\floating = 1
+                    numeral :@char (cast: (@char) Memory\count_size\allocate(64U 1U))
+                    if: numeral = 0
+                        return: 1
+                    sign :@char ""
+                    if: value\negative != 0
+                        sign := "-"
+                    c.sprintf(numeral "%s%llue%d" sign value\magnitude value\exponent)
+                    if: single != 0
+                        value\real := (cast: (ldouble) c.strtof(numeral c.NULL))
+                    else:
+                        if: double_of != 0
+                            value\real := (cast: (ldouble) c.strtod(numeral c.NULL))
+                        else:
+                            value\real := c.strtold(numeral c.NULL)
+                        ---
+                    Memory\address\free(numeral)
+                else:
+                    if: value\floating = 0
+                        value\real := (cast: (ldouble) value\magnitude)
+                        if: value\negative != 0
+                            value\real := (cast: (ldouble) 0) - value\real
+                        ---
+                    if: single != 0
+                        value\real := (cast: (ldouble) (cast: (float) value\real))
+                    if: double_of != 0
+                        value\real := (cast: (ldouble) (cast: (double) value\real))
+                    ---
+                value\floating := 2
+                value\type := type
+                value\negative := 0
+                value\magnitude := 0ULL
+                value\exponent := 0
+                return: 0
+            # 1 where the value may go into a place of the floating TYPE type, and it is made one: an exact literal, an integer, the same TYPE, float to double and double to
+            # float; another pair (ldouble with a narrower one) is not taken
+            placed:
+                arena :@KernelArena state\arena
+                if: value\floating = 2 && value\type != type
+                    real_single :@KernelLmx Literal\arena_spelled\system(arena "float")
+                    real_double :@KernelLmx Literal\arena_spelled\system(arena "double")
+                    if: (value\type != real_single && value\type != real_double) || (type != real_single && type != real_double)
+                        return: 0
+                    ---
+                return: (cast: (int) (Interpreter\state_value_type_to_int\converted(state value type) = 0))
+            # 1 where a floating value is a whole number that an integer place takes as it is: an exact literal with no fraction, made that integer
+            whole:
+                if: value\floating != 1 || value\exponent < 0
+                    return: 0
+                left :int value\exponent
+                while: left > 0
+                    if: value\magnitude > (cast: (ulonglong) -1) / 10ULL
+                        return: 0
+                    value\magnitude := value\magnitude * 10ULL
+                    left := left - 1
+                value\exponent := 0
+                value\floating := 0
+                return: 1
+            # a floating value toward zero, an integer (C99 6.3.1.4)
+            truncated:
+                arena :@KernelArena state\arena
+                if: value\floating = 1
+                    Interpreter\state_value_type_to_int\converted(state value Literal\arena_spelled\system(arena "ldouble"))
+                whole_part :longlong (cast: (longlong) value\real)
+                value\floating := 0
+                value\type := 0
+                value\exponent := 0
+                value\negative := (cast: (int) (whole_part < 0))
+                if: whole_part < 0
+                    value\magnitude := (cast: (ulonglong) (0 - whole_part))
+                else:
+                    value\magnitude := (cast: (ulonglong) whole_part)
+                return: 0
+        ---
+        # one sign applied to its operand or two: a floating one computes in its TYPE, the others by the static folder
+        state_sign_left_right_result_to_int:
+            state :@InterpreterState
+            sign :@ExpressionSign
+            @StaticValue: left right result
+            return: int
+            applied:
+                arena :@KernelArena state\arena
+                on_floating :int (cast: (int) (left\floating = 2 || (right != 0 && right\floating = 2)))
+                if: left\floating = 1 && right != 0 && right\type != 0
+                    on_floating := 1
+                if: right != 0 && right\floating = 1 && left\type != 0
+                    on_floating := 1
+                if: on_floating = 0
+                    if: Static\arena_sign_left_right_result_to_int\applied(arena sign left right result) != Static\outcomes\known
+                        return: Interpreter\state_rule_to_int\refuse(state "an operation with no value")
+                    return: Interpreter\flows\next
+                return: computed_floating()
+            computed_floating:
+                arena :@KernelArena state\arena
+                code :int Static\arena_name_to_int\operator(arena sign\name)
+                real_single :@KernelLmx Literal\arena_spelled\system(arena "float")
+                real_double :@KernelLmx Literal\arena_spelled\system(arena "double")
+                # the TYPE of the operation: the widest floating TYPE of a typed operand; double where the floating operand is a literal beside another TYPE
+                taken :@KernelLmx 0
+                if: left\floating = 2
+                    taken := left\type
+                if: right != 0 && right\floating = 2
+                    if: taken = 0 || Static\arena_type_to_int\rank(arena right\type) > Static\arena_type_to_int\rank(arena taken)
+                        taken := right\type
+                    ---
+                if: taken = 0
+                    taken := real_double
+                Interpreter\state_value_type_to_int\converted(state left taken)
+                if: right != 0
+                    Interpreter\state_value_type_to_int\converted(state right taken)
+                x :ldouble left\real
+                y :ldouble (cast: (ldouble) 0)
+                if: right != 0
+                    y := right\real
+                value :ldouble (cast: (ldouble) 0)
+                said :int -1
+                arithmetic :int 0
+                if: right = 0
+                    if: code = Static\operators\negation || code = Static\operators\subtract
+                        value := (cast: (ldouble) 0) - x
+                        arithmetic := 1
+                    if: code = Static\operators\add
+                        value := x
+                        arithmetic := 1
+                    if: arithmetic = 0 && Printer\arena_name_word\equals(arena sign\name "!") != 0
+                        said := (cast: (int) (x = (cast: (ldouble) 0)))
+                    ---
+                else:
+                    if: code = Static\operators\add || code = Static\operators\subtract || code = Static\operators\multiply || code = Static\operators\divide
+                        arithmetic := 1
+                        if: taken = real_single || taken = real_double
+                            p :double (cast: (double) x)
+                            q :double (cast: (double) y)
+                            r :double p + q
+                            if: code = Static\operators\subtract
+                                r := p - q
+                            if: code = Static\operators\multiply
+                                r := p * q
+                            if: code = Static\operators\divide
+                                r := p / q
+                            value := (cast: (ldouble) r)
+                        else:
+                            value := x + y
+                            if: code = Static\operators\subtract
+                                value := x - y
+                            if: code = Static\operators\multiply
+                                value := x * y
+                            if: code = Static\operators\divide
+                                value := x / y
+                            ---
+                        ---
+                    if: code = Static\operators\less
+                        said := (cast: (int) (x < y))
+                    if: code = Static\operators\less_equal
+                        said := (cast: (int) (x <= y))
+                    if: code = Static\operators\greater
+                        said := (cast: (int) (x > y))
+                    if: code = Static\operators\greater_equal
+                        said := (cast: (int) (x >= y))
+                    if: Printer\arena_name_word\equals(arena sign\name "=") != 0
+                        said := (cast: (int) (x = y))
+                    if: Printer\arena_name_word\equals(arena sign\name "!=") != 0
+                        said := (cast: (int) (x != y))
+                    if: code = Static\operators\logical_and
+                        said := (cast: (int) (x != (cast: (ldouble) 0) && y != (cast: (ldouble) 0)))
+                    if: code = Static\operators\logical_or
+                        said := (cast: (int) (x != (cast: (ldouble) 0) || y != (cast: (ldouble) 0)))
+                    ---
+                result\state := Static\states\known
+                result\negative := 0
+                result\exponent := 0
+                result\magnitude := 0ULL
+                if: arithmetic != 0
+                    result\floating := 2
+                    result\type := taken
+                    result\real := value
+                    if: taken = real_single
+                        result\real := (cast: (ldouble) (cast: (float) value))
+                    return: Interpreter\flows\next
+                if: said < 0
+                    return: Interpreter\state_rule_to_int\refuse(state "an operation of this sign on a floating value is not interpreted yet")
+                result\floating := 0
+                result\type := Types\arena_to_ref_lmx\integer(arena)
+                result\magnitude := (cast: (ulonglong) said)
+                return: Interpreter\flows\next
+        ---
         state_type_to_int:
             state :@InterpreterState
             type :@KernelLmx
             return: int
+            floating:
+                arena :@KernelArena state\arena
+                if: type = 0 || Interpreter\state_type_to_int\pointered(state type) != 0
+                    return: 0
+                return: (cast: (int) (Types\item_to_ref_lmx\numeric(type) = Types\arena_to_ref_lmx\floating_class(arena)))
             # 1 where the TYPE is a pointer
             pointered:
                 if: type = 0
@@ -504,6 +729,20 @@ immutable:
                     value\type := type
                     value\magnitude := (cast: (ulonglong) ((cast: (@uintptr_t) record))@)
                     return: Interpreter\flows\next
+                if: Interpreter\state_type_to_int\floating(state type) != 0
+                    value\state := Static\states\known
+                    value\negative := 0
+                    value\magnitude := 0ULL
+                    value\type := type
+                    value\floating := 2
+                    if: type = Literal\arena_spelled\system(arena "float")
+                        value\real := (cast: (ldouble) ((cast: (@float) record))@)
+                        return: Interpreter\flows\next
+                    if: type = Literal\arena_spelled\system(arena "double")
+                        value\real := (cast: (ldouble) ((cast: (@double) record))@)
+                        return: Interpreter\flows\next
+                    value\real := ((cast: (@ldouble) record))@
+                    return: Interpreter\flows\next
                 Static\arena_record_result_to_int\literal(arena record value)
                 if: value\state != Static\states\known || value\floating != 0
                     return: Interpreter\state_rule_to_int\refuse(state "a value that is no integer is not interpreted yet")
@@ -522,6 +761,22 @@ immutable:
                     return: Interpreter\flows\next
                 if: Interpreter\state_type_to_int\pointered(state value\type) != 0 || Static\arena_type_to_int\scalar(arena type) = 0
                     return: Interpreter\state_rule_to_int\refuse(state "a write into a place of this TYPE is not interpreted yet")
+                if: Interpreter\state_type_to_int\floating(state type) != 0
+                    if: Interpreter\state_value_type_to_int\placed(state value type) = 0
+                        return: Interpreter\state_rule_to_int\refuse(state "a value of this TYPE into a floating place is not interpreted yet")
+                    if: type = Literal\arena_spelled\system(arena "float")
+                        single :float (cast: (float) value\real)
+                        Memory\destination_source_count\copy(record (cast: (@byte) @single) sizeof(float))
+                        return: Interpreter\flows\next
+                    if: type = Literal\arena_spelled\system(arena "double")
+                        twice :double (cast: (double) value\real)
+                        Memory\destination_source_count\copy(record (cast: (@byte) @twice) sizeof(double))
+                        return: Interpreter\flows\next
+                    wide :ldouble value\real
+                    Memory\destination_source_count\copy(record (cast: (@byte) @wide) sizeof(ldouble))
+                    return: Interpreter\flows\next
+                if: value\floating != 0 && Interpreter\state_value_type_to_int\whole(state value type) = 0
+                    return: Interpreter\state_rule_to_int\refuse(state "a floating value into a place of an integer TYPE is not interpreted yet")
                 if: Types\item_to_ref_lmx\numeric(type) = Types\arena_to_ref_lmx\logical_class(arena) && value\magnitude > 1ULL
                     return: Interpreter\state_rule_to_int\refuse(state "a write into a place of this TYPE is not interpreted yet")
                 width :size_t Types\item\bytes(type)
@@ -555,6 +810,19 @@ immutable:
                     address :uintptr_t (cast: (uintptr_t) value\magnitude)
                     return: Records\arena_description_source\write(arena type @address)
                 if: Interpreter\state_type_to_int\pointered(state value\type) != 0 || Static\arena_type_to_int\scalar(arena type) = 0
+                    return: 0
+                if: Interpreter\state_type_to_int\floating(state type) != 0
+                    if: Interpreter\state_value_type_to_int\placed(state value type) = 0
+                        return: 0
+                    if: type = Literal\arena_spelled\system(arena "float")
+                        single :float (cast: (float) value\real)
+                        return: Records\arena_description_source\write(arena type (cast: (@byte) @single))
+                    if: type = Literal\arena_spelled\system(arena "double")
+                        twice :double (cast: (double) value\real)
+                        return: Records\arena_description_source\write(arena type (cast: (@byte) @twice))
+                    wide :ldouble value\real
+                    return: Records\arena_description_source\write(arena type (cast: (@byte) @wide))
+                if: value\floating != 0 && Interpreter\state_value_type_to_int\whole(state value type) = 0
                     return: 0
                 return: Types\arena_type_negative_magnitude_to_ref_byte\kept(arena type value\negative value\magnitude)
         ---
@@ -686,8 +954,8 @@ immutable:
                         if: literal\family = Types\arena_to_ref_lmx\characters(arena)
                             return: Interpreter\state_record_value_to_int\loaded(state held answer)
                         Fold\list_slot_value_to_int\known(state\list slot answer)
-                    if: answer\state != Static\states\known || answer\floating != 0
-                        return: Interpreter\state_rule_to_int\refuse(state "a value that is no integer is not interpreted yet")
+                    if: answer\state != Static\states\known
+                        return: Interpreter\state_rule_to_int\refuse(state "a value that is no number is not interpreted yet")
                     return: Interpreter\flows\next
                 if: what = Builder\cells\block
                     group :@KernelLmx (cast: (@KernelLmx) slot@)
@@ -729,15 +997,15 @@ immutable:
                     Memory\destination_source_count\copy(state\values + at, state\answer, sizeof(StaticValue))
                     left :@StaticValue state\values + at
                     decided :int 0
-                    if: code = Static\operators\logical_and && left\magnitude = 0ULL
+                    if: code = Static\operators\logical_and && Interpreter\state_value_to_int\truth(state left) = 0
                         decided := 1
-                    if: code = Static\operators\logical_or && left\magnitude != 0ULL
+                    if: code = Static\operators\logical_or && Interpreter\state_value_to_int\truth(state left) != 0
                         decided := 1
                     if: decided != 0
                         value :@StaticValue state\answer
                         value\state := Static\states\known
                         value\negative := 0
-                        value\magnitude := (cast: (ulonglong) (left\magnitude != 0ULL))
+                        value\magnitude := (cast: (ulonglong) Interpreter\state_value_to_int\truth(state left))
                         value\type := 0
                         value\floating := 0
                         value\exponent := 0
@@ -756,8 +1024,7 @@ immutable:
                             if: points != 0
                                 flow := Interpreter\state_code_left_right_to_int\compared(state code state\values + at, other)
                             else:
-                                if: Static\arena_sign_left_right_result_to_int\applied(arena sign state\values + at, other, state\answer) != Static\outcomes\known
-                                    flow := Interpreter\state_rule_to_int\refuse(state "an operation with no value")
+                                flow := Interpreter\state_sign_left_right_result_to_int\applied(state sign state\values + at other state\answer)
                 state\top := at
                 return: flow
             # a call: by the name of a method that the lexical owners hold, or by a path whose last step is the call. The arguments are obtained in the caller's frame and
@@ -920,6 +1187,16 @@ immutable:
                     return: Interpreter\flows\next
                 if: Interpreter\state_type_to_int\pointered(state answer\type) != 0
                     answer\type := 0
+                if: Interpreter\state_type_to_int\floating(state kind) != 0
+                    Interpreter\state_value_type_to_int\converted(state answer kind)
+                else:
+                    if: answer\floating != 0
+                        if: Types\item_to_ref_lmx\numeric(kind) = Types\arena_to_ref_lmx\logical_class(arena)
+                            Interpreter\state_value_to_int\logical(state answer)
+                        else:
+                            Interpreter\state_value_type_to_int\truncated(state answer)
+                        ---
+                    ---
                 record :@byte Interpreter\state_type_value_to_ref_byte\record(state kind answer)
                 if: record = 0
                     return: Interpreter\state_rule_to_int\refuse(state "a cast to this TYPE is not interpreted yet")
@@ -1159,8 +1436,9 @@ immutable:
                     if: held != Interpreter\flows\next
                         return: held
                     Memory\destination_source_count\copy(state\values + at + 1U, state\answer, sizeof(StaticValue))
-                    if: Static\arena_sign_left_right_result_to_int\applied(arena sign left state\values + at + 1U, state\answer) != Static\outcomes\known
-                        return: Interpreter\state_rule_to_int\refuse(state "an operation with no value")
+                    applying :int Interpreter\state_sign_left_right_result_to_int\applied(state sign left state\values + at + 1U state\answer)
+                    if: applying != Interpreter\flows\next
+                        return: applying
                 if: named != 0
                     Interpreter\state_from_found_to_int\written(state state\frame named)
                 return: Interpreter\state_record_value_to_int\stored(state record state\answer)
@@ -1186,6 +1464,8 @@ immutable:
                 read :int Interpreter\state_record_value_to_int\loaded(state record answer)
                 if: read != Interpreter\flows\next
                     return: read
+                if: answer\floating != 0
+                    return: Interpreter\state_rule_to_int\refuse(state "a step of a floating place is not interpreted yet")
                 ulonglong: bits := Static\arena_type_negative_magnitude_to_ulonglong\bits(arena Records\value\type_of(record) answer\negative answer\magnitude)
                 if: Printer\arena_name_word\equals(arena word "var++") != 0 || Printer\arena_name_word\equals(arena word "++var") != 0
                     bits := bits + 1ULL
@@ -1204,7 +1484,7 @@ immutable:
                 if: flow != Interpreter\flows\next
                     return: flow
                 answer :@StaticValue state\answer
-                if: answer\magnitude = 0ULL
+                if: Interpreter\state_value_to_int\truth(state answer) = 0
                     state\taken := 0
                     return: flow
                 flow := Interpreter\state_structure_to_int\walked(state (cast: (@KernelLmx) cells[1]))
@@ -1220,7 +1500,7 @@ immutable:
                     if: flow != Interpreter\flows\next
                         return: flow
                     answer :@StaticValue state\answer
-                    if: answer\magnitude = 0ULL
+                    if: Interpreter\state_value_to_int\truth(state answer) = 0
                         return: Interpreter\flows\next
                     flow := Interpreter\state_structure_to_int\walked(state (cast: (@KernelLmx) cells[1]))
                     if: flow = Interpreter\flows\broken
@@ -1251,6 +1531,8 @@ immutable:
                     return: Interpreter\flows\returned
                 if: Interpreter\state_type_to_int\pointered(state result\type) != 0
                     return: Interpreter\state_rule_to_int\refuse(state "a write into a place of this TYPE is not interpreted yet")
+                if: result\floating != 0 && Interpreter\state_value_type_to_int\whole(state result type) = 0
+                    return: Interpreter\state_rule_to_int\refuse(state "a floating value returned where an integer is due is not interpreted yet")
                 ulonglong: bits := Static\arena_type_negative_magnitude_to_ulonglong\bits(state\arena type result\negative result\magnitude)
                 Static\arena_type_bits_result_to_int\stored(state\arena type bits result)
                 result\type := type
@@ -1318,14 +1600,20 @@ immutable:
                 at :size_t 0U
                 while: at < length(container)
                     field :int Printer\arena_place\field(arena cells + at)
-                    if: field = Printer\field\record
-                        return: Interpreter\state_rule_to_int\refuse(state "a place of a catch with a value of its own is not interpreted yet")
-                    if: field = Printer\field\declaration
+                    if: field = Printer\field\declaration || field = Printer\field\record
                         name :@KernelLmx 0
-                        head :@KernelLmx Builder\arena_place_declared_to_ref_lmx\head(arena cells + at @name)
                         type :@KernelLmx 0
-                        if: head != 0
-                            type := Interpreter\state_word_to_ref_lmx\typed(state head)
+                        if: field = Printer\field\declaration
+                            head :@KernelLmx Builder\arena_place_declared_to_ref_lmx\head(arena cells + at @name)
+                            if: head != 0
+                                type := Interpreter\state_word_to_ref_lmx\typed(state head)
+                        else:
+                            # `bad :int` is a record with no value, whose TYPE stands under it; a record that holds one is a place with a value of its own
+                            name := Names\arena_slot\lookup(arena cells + at)
+                            written_as :@KernelTypeFields (cast: (@KernelTypeFields) Records\value\type_of((cast: (@byte) (cells + at)@))\storage)
+                            if: written_as\family != Types\arena_to_ref_lmx\absent_size(arena)
+                                return: Interpreter\state_rule_to_int\refuse(state "a place of a catch with a value of its own is not interpreted yet")
+                            type := (cast: (@KernelLmx) (written_as\target)@)
                         if: type = 0 || name = 0
                             return: Interpreter\state_rule_to_int\refuse(state "a place of this TYPE is not interpreted yet")
                         flow :int Interpreter\flows\next

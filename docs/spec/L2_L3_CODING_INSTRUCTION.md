@@ -898,7 +898,6 @@ matching TypeRef width and alignment and relocate type addresses rather than ser
 Use an explicit square initializer for an anonymous typed array, preserve arbitrary
 pointer depth and distinguish []: pending from []@: pending. Universal sequences
 inspect actual dense/reference storage; they do not cast dense T to void**.
-Keep callback defaults and omitted actuals intact. Only the documented one-level
-right-container opening is permitted; no P0 unwrap or private array/regex parser.
+Keep callback defaults and omitted actuals intact. No P0 unwrap or private array/regex parser is written.
 Use Message for concurrency. Runtime graph editing remains independent of optional
 native compilation. [Normative details](CORE_SEQUENCES_REGEX.en.md).

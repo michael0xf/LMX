@@ -726,8 +726,23 @@ immutable:
                     if: label != 0 && Modifiers\arena_name_to_int\modifier(arena label) != 0 && Printer\arena_place\field(arena cells + at) = Printer\field\frame
                         if: Walk\state_step_modified_to_int\held(state (cast: (@KernelLmx) (cells + at)@) step) != 0
                             beneath := 1
+                    # the branches of a `case` stand under it as under a modifier, and a path names it: `math\case\double\sqrt` (LMX_grammar :1093)
+                    if: label != 0 && length(label) = 4U && Printer\arena_name_word\equals(arena label "case") != 0 && Printer\arena_place\field(arena cells + at) = Printer\field\frame
+                        if: Walk\state_step_modified_to_int\branched(state (cast: (@KernelLmx) (cells + at)@) step) != 0
+                            beneath := 1
                     at := at + 1U
                 return: beneath
+            # 1 where a Structure that stands directly in the `case` at holder has the name of the step
+            branched:
+                arena :@KernelArena state\arena
+                name :@KernelLmx Names\arena_slot\lookup(arena step)
+                cells :@@ (cast: (@@) holder\storage)
+                at :size_t 0U
+                while: at < length(holder)
+                    if: Names\arena_slot\lookup(arena cells + at) = name && Printer\arena_place\field(arena cells + at) = Printer\field\frame
+                        return: 1
+                    at := at + 1U
+                return: 0
             # 1 where a cell under the modifier at holder, or under a modifier nested in it, has the name of the step
             held:
                 arena :@KernelArena state\arena
@@ -1110,6 +1125,203 @@ immutable:
                     i := i + 1U
                 return: 0
         ---
+        # A GROUP ON THE LEFT OF `:=` (html/LMX_semantics #group-assign; the author, 19 December, LMX_blog/2026-12-19-structure-assignment-is-group-assignment.md: «сначала стандартное вычисление группировка и
+        # раскрытия, потом присваивание -- без каких-либо доп запретов и костылей»). Both sides are unfolded to places and values: a group gives its members, a bare name of a declared Structure the fields of
+        # its group, and a member that is itself one of these unfolds again. Every value is obtained and held in a temporary of its place's TYPE before the first store (the section: «It obtains and retains
+        # every demanded RHS value, then checks count, shape and admission before the first store»); the places are then written in order, by their position and never by their names
+        state_many_text_to_int:
+            state :@WalkState
+            cell :@@
+            indent :size_t
+            text :@LowerText
+            return: int
+            # -1 where the pair is no assignment of a group, else 0 written, 1 refused, 2 memory short
+            assigned:
+                arena :@KernelArena state\arena
+                if: Printer\arena_place\field(arena cell) != Printer\field\group && Walk\state_many_to_ref_lmx\structure(state cell) = 0
+                    return: -1
+                size_t: places := 0U, values := 0U
+                counted :int Walk\state_many_slot_to_int\unfolded(state cell (cast: (@@) 0) @places)
+                if: counted = 0
+                    counted := Walk\state_many_slot_to_int\unfolded(state cell + 1U (cast: (@@) 0) @values)
+                if: counted != 0
+                    return: counted
+                if: places != values
+                    return: Walk\state_rule_to_int\refuse(state "the two sides of a group assignment have different numbers of places (html #group-assign: count is checked before the first store)")
+                if: places = 0U
+                    return: 0
+                slots :@@ (cast: (@@) Memory\count_size\allocate(places * 2U sizeof(@)))
+                if: slots = 0
+                    return: 2
+                size_t: at := 0U, to := 0U
+                done :int Walk\state_many_slot_to_int\unfolded(state cell slots @at)
+                if: done = 0
+                    done := Walk\state_many_slot_to_int\unfolded(state cell + 1U slots + places @to)
+                base :size_t state\array_serial
+                state\array_serial := state\array_serial + places
+                i :size_t 0U
+                while: i < places && done = 0
+                    done := Walk\state_many_size_text_to_int\held(state (cast: (@@) slots[i]) (cast: (@@) slots[places + i]) base + i + 1U indent text)
+                    i := i + 1U
+                i := 0U
+                while: i < places && done = 0
+                    LowerOut\text_count_to_int\spaces(text indent)
+                    done := Walk\state_slot_indent_text_to_int\expression(state (cast: (@@) slots[i]) indent text)
+                    if: done = 0 && (LowerOut\text_word_to_int\add(text " := lm_g") != 0 || LowerOut\text_number_to_int\write(text base + i + 1U) != 0 || LowerOut\text_word_to_int\add(text ",\n") != 0)
+                        done := 2
+                    i := i + 1U
+                Memory\address\free(slots)
+                return: done
+        ---
+        state_many_size_text_to_int:
+            state :@WalkState
+            place :@@
+            value :@@
+            serial :size_t
+            indent :size_t
+            text :@LowerText
+            return: int
+            # one temporary: `lm_g<serial> :T value`, T the TYPE of the place; the place is one and the value has a route into it
+            held:
+                arena :@KernelArena state\arena
+                if: Walk\state_slot_to_int\place(state place) = 0
+                    return: Walk\state_rule_to_int\refuse(state "the left side of an assignment is a place (E8; CORE 5: an operation consumes each occurrence as a value, a place or an unevaluated expression by its contract; C9")
+                shown :@WalkType Walk\state_to_ref_type\cell(state)
+                if: shown = 0
+                    return: 2
+                callee :@KernelLmx state\callee
+                wanted :@KernelLmx state\wanted
+                typed :int Walk\state_slot_out_to_int\type(state place shown)
+                state\top := state\top - 1U
+                state\callee := callee
+                state\wanted := wanted
+                if: typed != 0
+                    return: typed
+                if: shown\type = 0
+                    return: Walk\state_form_to_int\note(state "group_place_type")
+                if: Walk\state_route_into_to_int\routed_into(state shown\type value) = 0
+                    return: Walk\state_rule_to_int\refuse(state "the conversion table has no route from the TYPE of the value to the TYPE of the place")
+                base :@KernelLmx shown\type
+                levels :size_t 0U
+                while: base != 0 && Walk\arena_type_to_int\pointer(arena base) != 0
+                    base := Walk\arena_type_to_ref_lmx\target(arena base)
+                    levels := levels + 1U
+                word :@KernelLmx 0
+                if: base != 0
+                    word := Types\arena_type_to_ref_lmx\system_name(arena base)
+                if: word = 0
+                    return: Walk\state_form_to_int\note(state "group_place_type")
+                LowerOut\text_count_to_int\spaces(text indent)
+                if: LowerOut\text_word_to_int\add(text "lm_g") != 0 || LowerOut\text_number_to_int\write(text serial) != 0 || LowerOut\text_word_to_int\add(text " :") != 0
+                    return: 2
+                level :size_t 0U
+                while: level < levels
+                    if: LowerOut\text_char_to_int\put(text '@') != 0
+                        return: 2
+                    level := level + 1U
+                if: LowerOut\text_lmx_to_int\add(text word) != 0 || LowerOut\text_char_to_int\put(text ' ') != 0
+                    return: 2
+                valued :int Walk\state_slot_indent_text_to_int\expression(state value indent text)
+                if: valued != 0
+                    return: valued
+                if: LowerOut\text_char_to_int\put(text '\n') != 0
+                    return: 2
+                return: 0
+        ---
+        state_many_slot_to_int:
+            state :@WalkState
+            slot :@@
+            out :@@
+            used :@size_t
+            return: int
+            # the places or values of the side at slot, counted into used and, where out is given, kept there as the slots of their expressions; 0, 1 refused, 2 memory short
+            unfolded:
+                arena :@KernelArena state\arena
+                if: Printer\arena_place\field(arena slot) = Printer\field\group
+                    inner :@KernelLmx (cast: (@KernelLmx) slot@)
+                    members :@@ (cast: (@@) inner\storage)
+                    i :size_t 0U
+                    while: i < length(inner)
+                        one :int Walk\state_many_slot_to_int\unfolded(state members + i out used)
+                        if: one != 0
+                            return: one
+                        i := i + 1U
+                    return: 0
+                structure :@KernelLmx Walk\state_many_to_ref_lmx\structure(state slot)
+                if: structure != 0
+                    cells :@@ (cast: (@@) structure\storage)
+                    owner :@KernelLmx Names\arena_slot\lookup(arena slot)
+                    k :size_t 0U
+                    while: k < length(structure)
+                        member :@@ cells + k
+                        k := k + 1U
+                        kind :int Printer\arena_place\field(arena member)
+                        if: kind = Printer\field\comment || kind = Printer\field\skip || Walk\state_slot_to_int\disabled(state member) != 0
+                            continue
+                        label :@KernelLmx Walk\state_member_to_ref_lmx\declared(state member)
+                        if: label = 0
+                            asked :c.CellAsked sys.c\zero(c.CellAsked)
+                            Graph\cell_asked\fill(arena member @asked)
+                            label := asked\name
+                        if: label = 0
+                            return: Walk\state_form_to_int\note(state "group_member")
+                        field_slot :@@ (cast: (@@) Walk\state_many_left_right_to_ref\member(state owner label))
+                        if: field_slot = 0
+                            return: 2
+                        unfolded_field :int Walk\state_many_slot_to_int\unfolded(state field_slot out used)
+                        if: unfolded_field != 0
+                            return: unfolded_field
+                    return: 0
+                if: out != 0
+                    out[used@] := (cast: (@) slot)
+                used@ := used@ + 1U
+                return: 0
+        ---
+        state_many_to_ref_lmx:
+            state :@WalkState
+            slot :@@
+            return: @KernelLmx
+            # the declared Structure that the bare name at slot selects, which stands for its group in an expression (LMX_semantics 11.1); 0 where the cell is no atom or its name selects none
+            structure:
+                if: Printer\arena_place\field(state\arena slot) != Printer\field\atom
+                    return: 0
+                name :@KernelLmx Names\arena_slot\lookup(state\arena slot)
+                if: name = 0
+                    return: 0
+                # a name that a declaration holds is that place, whatever Structure above bears the same name
+                wanted :@KernelLmx state\wanted
+                found :@KernelLmx state\found
+                state\wanted := name
+                state\found := 0
+                seen :int Walk\state_to_int\find(state)
+                state\wanted := wanted
+                state\found := found
+                if: seen != 0
+                    return: 0
+                return: Walk\state_name_to_ref_lmx\structure(state name)
+        ---
+        state_many_left_right_to_ref:
+            state :@WalkState
+            owner :@KernelLmx
+            label :@KernelLmx
+            return: @
+            # the slot of the expression `owner\label`, read from that text into the arena of the translation; 0 where memory is short
+            member:
+                arena :@KernelArena state\arena
+                made :@LowerText LowerOut\to_ref_text\new()
+                if: made = 0
+                    return: 0
+                graph :@KernelLmx 0
+                detail :@char 0
+                if: LowerOut\text_lmx_to_int\add(made owner) = 0 && LowerOut\text_char_to_int\put(made '\\') = 0 && LowerOut\text_lmx_to_int\add(made label) = 0 && LowerOut\text_char_to_int\put(made '\n') = 0
+                    if: Translator\arena_bytes_count_name_out_out_to_int\read(arena made\bytes made\used "group" @graph @detail) != 0
+                        graph := 0
+                    Memory\address\free(detail)
+                LowerOut\text_to_int\release(made)
+                if: graph = 0 || length(graph) = 0U
+                    return: 0
+                return: graph\storage
+        ---
         # A declared value of an input that is COMPUTED, not a written literal, is computed in the CALLEE's frame when the call leaves the input out (the author, 23 December: «Да, вычисляется в
         # кадре при вызове»): the methods of the group take the mask lm_absent of the inputs left out, and their first statements compute them in the order of their declaration
         state_default_to_ref:
@@ -1228,16 +1440,31 @@ immutable:
                         if: Walk\state_reads_to_int\cell(state (cells + at) name depth) != 0
                             return: 1
                     at := at + 1U
-                # a call of a nested method of the group reads what that method reads
-                if: field = Printer\field\frame && label != 0 && depth < 8 && state\group != 0
+                # a call of a nested method of the group reads what that method reads; a method already being looked at (a ring) is not looked at again, its cells are under the look anyway. Where the
+                # look stops the answer is «reads»: an extra call of an initial value is lawful, a lost one is not. A local of the nested method of the same spelling counts as a read too
+                if: field = Printer\field\frame && label != 0 && state\group != 0
                     called :@KernelLmx Walk\state_holder_name_to_ref_lmx\level(state state\group label)
                     if: called != 0 && called\parent = state\group && Walk\state_holder_to_int\holds_code(state called) != 0
-                        called_cells :@@ (cast: (@@) called\storage)
-                        inside :size_t 0U
-                        while: inside < length(called)
-                            if: Walk\state_reads_to_int\cell(state (called_cells + inside) name (depth + 1)) != 0
+                        looking :int 0
+                        ring_at :size_t 0U
+                        while: ring_at < state\reads_depth
+                            if: (cast: (@byte) state\reads_ring[ring_at]) = (cast: (@byte) called)
+                                looking := 1
+                            ring_at := ring_at + 1U
+                        if: looking = 0
+                            if: state\reads_ring = 0 || state\reads_depth >= 64U
                                 return: 1
-                            inside := inside + 1U
+                            state\reads_ring[state\reads_depth] := (cast: (@) called)
+                            state\reads_depth := state\reads_depth + 1U
+                            called_cells :@@ (cast: (@@) called\storage)
+                            inside :size_t 0U
+                            answer :int 0
+                            while: answer = 0 && inside < length(called)
+                                answer := Walk\state_reads_to_int\cell(state (called_cells + inside) name (depth + 1))
+                                inside := inside + 1U
+                            state\reads_depth := state\reads_depth - 1U
+                            if: answer != 0
+                                return: 1
                 return: 0
         ---
         state_method_reads_to_int:
@@ -1250,6 +1477,12 @@ immutable:
                 arena :@KernelArena state\arena
                 if: node = 0
                     return: 1
+                if: state\reads_ring = 0
+                    state\reads_ring := (cast: (@@) Memory\count_size\allocate(64U sizeof(@)))
+                if: state\reads_ring = 0
+                    return: 1
+                state\reads_ring[0] := (cast: (@) node)
+                state\reads_depth := 1U
                 cells :@@ (cast: (@@) node\storage)
                 at :size_t 0U
                 while: at < length(node)
@@ -1520,6 +1753,26 @@ immutable:
                     return: (cast: (int) (Admission\arena_left_right_to_int\same(arena from sized) != 0 && ConversionTable\admits\allowed(arena sized bare_pointer) != 0))
                 return: Admission\arena_into_from_to_int\admitted(arena into from)
         ---
+        state_type_indent_text_to_int:
+            state :@WalkState
+            type :@KernelLmx
+            indent :size_t
+            text :@LowerText
+            return: int
+            # THE END WITHOUT A VALUE of a method with a result: «ordinary completion of the body likewise leaves the call
+            # without a return value» (LMX_semantics :1265). C has to be told the same: a place of the result's TYPE that is
+            # given no value is returned, so the value is unspecified and the runtime invents none. 0 written, 2 memory
+            returned:
+                state\array_serial := state\array_serial + 1U
+                serial :size_t state\array_serial
+                if: LowerOut\text_count_to_int\spaces(text indent) != 0 || LowerOut\text_word_to_int\add(text "lm_none") != 0 || LowerOut\text_number_to_int\write(text serial) != 0 || LowerOut\text_word_to_int\add(text " :") != 0
+                    return: 2
+                if: Walk\state_model_text_to_int\spelled(state type text) != 0 || LowerOut\text_char_to_int\put(text '\n') != 0
+                    return: 2
+                if: LowerOut\text_count_to_int\spaces(text indent) != 0 || LowerOut\text_word_to_int\add(text "return: lm_none") != 0 || LowerOut\text_number_to_int\write(text serial) != 0 || LowerOut\text_char_to_int\put(text '\n') != 0
+                    return: 2
+                return: 0
+        ---
         state_formal_to_ref_lmx:
             state :@WalkState
             formal :@@
@@ -1563,10 +1816,17 @@ immutable:
                 state\callee := kept_callee
                 state\wanted := kept_wanted
                 from :@KernelLmx shown\type
-                # a number as written is given its TYPE by the place (`p := 0` is the null pointer of C)
-                if: outcome != 0 || from = 0 || shown\open != 0 || shown\bare != 0 || shown\integer != 0
+                if: outcome != 0 || from = 0 || shown\open != 0
                     return: 0
                 wanted :@KernelTypeFields (cast: (@KernelTypeFields) into\storage)
+                # a number as written is given its TYPE by the place: beside a pointer it is an address candidate (html/LMX_semantics, 11.1: «Check the number as an address candidate for the receiving pointer
+                # type»), which C takes by a cast; 0 is the null pointer of C and needs none
+                if: shown\bare != 0 || shown\integer != 0
+                    if: wanted\family != Types\arena_to_ref_lmx\pointer(arena) || shown\magnitude = 0ULL
+                        return: 0
+                    if: LowerOut\text_word_to_int\add(text "(cast: (") != 0 || Walk\state_model_text_to_int\spelled(state into text) != 0 || LowerOut\text_word_to_int\add(text ") ") != 0
+                        return: -1
+                    return: 1
                 given :@KernelTypeFields (cast: (@KernelTypeFields) from\storage)
                 number_in :int (cast: (int) (wanted\family = Types\arena_to_ref_lmx\pointer(arena) && Types\item_to_ref_lmx\numeric(from) != 0))
                 address_in :int (cast: (int) (given\family = Types\arena_to_ref_lmx\pointer(arena) && Types\item_to_ref_lmx\numeric(into) != 0))
@@ -3444,6 +3704,30 @@ immutable:
                                     octals := octals + 1
                         spelled_at := spelled_at + 1U
                         chars_count := chars_count + 1U
+                # `u :[2]int b`, a declaration whose value is another Array: its elements are copied at the declaration, as `u := b` copies them
+                source_cell :@@ 0
+                if: square = 0 && Printer\arena_place\field(arena slot) = Printer\field\declaration
+                    given_holder :@KernelLmx (cast: (@KernelLmx) slot@)
+                    given_cells :@@ (cast: (@@) given_holder\storage)
+                    given_parts :size_t 0U
+                    given_last :@@ 0
+                    given_at :size_t 0U
+                    while: given_at < length(given_holder)
+                        if: Printer\arena_place\field(arena given_cells + given_at) != Printer\field\string_mark
+                            given_parts := given_parts + 1U
+                            given_last := given_cells + given_at
+                        given_at := given_at + 1U
+                    if: given_parts = 3U && given_last != 0 && Printer\arena_place\field(arena given_last) = Printer\field\atom
+                        kept_wanted :@KernelLmx state\wanted
+                        kept_found :@KernelLmx state\found
+                        state\wanted := Names\arena_slot\lookup(arena given_last)
+                        state\found := 0
+                        if: state\wanted != 0 && Walk\state_to_int\find(state) = 1 && state\found != 0 && Walk\arena_type_to_int\array(arena state\found) != 0 && Walk\arena_type_to_int\pointer(arena state\found) = 0
+                            source_cell := given_last
+                        state\wanted := kept_wanted
+                        state\found := kept_found
+                if: source_cell != 0
+                    given_value := 0
                 # a written value of a char Array that is not the literal read above must never pass silently
                 if: given_value != 0 && chars_text = 0
                     state\wanted := literal
@@ -3596,6 +3880,27 @@ immutable:
                         LowerOut\text_to_int\release(element_text)
                         return: 2
                     state\callee := 0
+                if: source_cell != 0
+                    if: count = 0U
+                        LowerOut\text_to_int\release(element_text)
+                        return: Walk\state_form_to_int\note(state "an Array of an open extent declared from another Array")
+                    elements_call :@KernelLmx Walk\state_text_text_to_ref_lmx\library(state "Arrays" "elements_destination_source_to_int")
+                    if: elements_call = 0
+                        LowerOut\text_to_int\release(element_text)
+                        return: Walk\state_form_to_int\note(state "array_library_array")
+                    LowerOut\text_count_to_int\spaces(text indent)
+                    state\callee := elements_call
+                    if: Walk\state_slot_text_to_int\named_path(state 0 text) != 0 || LowerOut\text_char_to_int\put(text '(') != 0 || LowerOut\text_lmx_to_int\add(text name) != 0 || LowerOut\text_word_to_int\add(text ", ") != 0
+                        LowerOut\text_to_int\release(element_text)
+                        return: 2
+                    state\callee := 0
+                    copied_part :int Walk\state_slot_indent_text_to_int\expression(state source_cell indent text)
+                    if: copied_part != 0
+                        LowerOut\text_to_int\release(element_text)
+                        return: copied_part
+                    if: LowerOut\text_word_to_int\add(text ", ") != 0 || LowerOut\text_number_to_int\write(text (cast: (size_t) by_value)) != 0 || LowerOut\text_word_to_int\add(text "U != 0U)\n") != 0
+                        LowerOut\text_to_int\release(element_text)
+                        return: 2
                 if: elements != 0U
                     if: LowerOut\text_count_to_int\spaces(text indent) != 0 || LowerOut\text_word_to_int\add(text "lm_e") != 0 || LowerOut\text_number_to_int\write(text serial) != 0 || LowerOut\text_word_to_int\add(text " :@") != 0 || LowerOut\text_bytes_count_to_int\add(text element_text\bytes element_text\used) != 0 || LowerOut\text_word_to_int\add(text " (cast: (@") != 0 || LowerOut\text_bytes_count_to_int\add(text element_text\bytes element_text\used) != 0 || LowerOut\text_word_to_int\add(text ") ") != 0 || LowerOut\text_lmx_to_int\add(text name) != 0 || LowerOut\text_word_to_int\add(text "\\storage)\n") != 0
                         LowerOut\text_to_int\release(element_text)
@@ -3675,6 +3980,14 @@ immutable:
                 field :int Printer\arena_place\field(arena slot)
                 name :@KernelLmx Names\arena_slot\lookup(arena slot)
                 if: field = Printer\field\atom
+                    # a bare `return` in a method with a result ends without a value, as the end of the body does
+                    if: name != 0 && Walk\lmx_text_to_int\among(name "return") != 0 && state\group != 0 && state\method != 0 && state\method\parent = state\group
+                        stepped_word :int state\stepped
+                        owed_here :@KernelLmx Walk\state_group_to_ref_lmx\result(state state\group)
+                        state\stepped := stepped_word
+                        if: owed_here != 0
+                            state\ret_done := 1
+                            return: Walk\state_type_indent_text_to_int\returned(state owed_here indent text)
                     if: name != 0 && Walk\lmx_text_to_int\among(name "break continue return") != 0
                         LowerOut\text_count_to_int\spaces(text indent)
                         LowerOut\text_lmx_to_int\add(text name)
@@ -3787,6 +4100,12 @@ immutable:
                         stepped_result :int state\stepped
                         receiving := Walk\state_group_to_ref_lmx\result(state state\group)
                         state\stepped := stepped_result
+                    if: length(body) = 0U && state\group != 0 && state\method != 0 && state\method\parent = state\group
+                        stepped_bare :int state\stepped
+                        owed :@KernelLmx Walk\state_group_to_ref_lmx\result(state state\group)
+                        state\stepped := stepped_bare
+                        if: owed != 0
+                            return: Walk\state_type_indent_text_to_int\returned(state owed indent text)
                     LowerOut\text_count_to_int\spaces(text indent)
                     LowerOut\text_word_to_int\add(text "return")
                     if: length(body) = 1U
@@ -3832,6 +4151,11 @@ immutable:
                     return: 0
                 if: Walk\state_slot_to_int\lacking(state slot) != 0
                     return: 1
+                # a group at the left, or the bare name of a Structure there: the group assignment (state_many_text_to_int)
+                if: Walk\lmx_text_to_int\among(name ":=") != 0 && length(body) = 2U
+                    many :int Walk\state_many_text_to_int\assigned(state inner indent text)
+                    if: many != -1
+                        return: many
                 # the value of an assignment is converted to the TYPE of the place
                 # `xs[k] := m` of an Array of Structures held by value copies the fields into the element
                 if: Walk\lmx_text_to_int\among(name ":=") != 0 && length(body) = 2U
@@ -3981,10 +4305,21 @@ immutable:
                     if: Printer\arena_place\field(arena members + at) = Printer\field\frame
                         pair :@KernelLmx (cast: (@KernelLmx) (members + at)@)
                         LowerOut\text_char_to_int\put(text ' ')
+                        # a declared value in a block is a declared value: the same one method for its cast
+                        declared_as :@KernelLmx 0
+                        if: type != 0 && status = 0
+                            declared_as := Builder\arena_type_count\pointers(arena type levels 0)
+                        closes :int Walk\state_into_value_text_to_int\opening(state declared_as (cast: (@@) pair\storage) + 1U text)
+                        if: closes < 0
+                            state\index := state\index - 1U
+                            return: 2
                         valued :int Walk\state_slot_indent_text_to_int\expression(state (cast: (@@) pair\storage) + 1U indent text)
                         if: valued != 0
                             state\index := state\index - 1U
                             return: valued
+                        while: closes > 0
+                            LowerOut\text_char_to_int\put(text ')')
+                            closes := closes - 1
                     if: LowerOut\text_char_to_int\put(text '\n') != 0
                         state\index := state\index - 1U
                         return: 2
@@ -7964,6 +8299,82 @@ immutable:
                     return: Walk\state_form_to_int\note(state "path_level")
                 state\container := (cast: (@KernelLmx) cell@)
                 return: 0
+            # a computed step, `light\(choose(type(pixel)))\white()`: «A computed slot receives the current path Structure as its selection context. The operation name `choose` and names inside its arguments resolve
+            # in the current frame» (LMX_semantics :2108). The TYPE of a declared operand is known here, so the branch is, and the path goes on from it with nothing in the C; the branch is chosen by
+            # Modifiers arena_owner_types_count_found_to_int. A `choose` or a `type` of the program is a call that runs, and what is no `type(x)` has a TYPE that the run alone knows: not written yet
+            computed:
+                arena :@KernelArena state\arena
+                owner :@KernelLmx state\container
+                if: owner = 0 || Printer\arena_place\field(arena step) != Printer\field\group || length((cast: (@KernelLmx) step@)) != 1U
+                    return: Walk\state_form_to_int\note(state "path_noname")
+                chooser :@@ (cast: (@@) (cast: (@KernelLmx) step@)\storage)
+                chooser_word :@KernelLmx Names\arena_slot\lookup(arena chooser)
+                if: chooser_word = 0 || Printer\arena_place\field(arena chooser) != Printer\field\frame || Walk\lmx_text_to_int\among(chooser_word "choose") = 0
+                    return: Walk\state_form_to_int\note(state "path_noname")
+                state\wanted := chooser_word
+                Walk\state_name_to_ref_lmx\structure(state chooser_word)
+                if: state\named != 0
+                    return: Walk\state_form_to_int\note(state "path_computed")
+                choosing :@KernelLmx (cast: (@KernelLmx) chooser@)
+                if: length(choosing) > 1U
+                    return: Walk\state_form_to_int\note(state "choose several")
+                if: length(choosing) = 0U
+                    return: Walk\state_form_to_int\note(state "choose run")
+                query :@@ (cast: (@@) choosing\storage)
+                query_word :@KernelLmx Names\arena_slot\lookup(arena query)
+                if: query_word = 0 || Printer\arena_place\field(arena query) != Printer\field\frame || Walk\lmx_text_to_int\among(query_word "type") = 0
+                    return: Walk\state_form_to_int\note(state "choose run")
+                Walk\state_name_to_ref_lmx\structure(state query_word)
+                if: state\named != 0
+                    return: Walk\state_form_to_int\note(state "choose run")
+                queried :@KernelLmx (cast: (@KernelLmx) query@)
+                if: length(queried) != 1U
+                    return: Walk\state_form_to_int\note(state "choose several")
+                if: Walk\state_size_to_int\grown(state 1U) != 0
+                    return: Walk\state_form_to_int\note(state "depth")
+                # the operand is typed inside a path that is not finished: a path in it names places of its own, which must not stand for the outer path's
+                kept_type :@KernelLmx state\pathtype
+                kept_structures :int state\structures
+                kept_first_cell :@@ state\first_cell
+                kept_first_owner :@KernelLmx state\first_owner
+                kept_method_ref :@KernelLmx state\method_ref
+                shown :@WalkType Walk\state_to_ref_type\cell(state)
+                outcome :int Walk\state_slot_out_to_int\type(state (cast: (@@) queried\storage) shown)
+                given :@ (cast: (@) shown\type)
+                unchosen :int (cast: (int) (shown\bare != 0 || shown\open != 0))
+                state\top := state\top - 1U
+                state\container := owner
+                state\pathtype := kept_type
+                state\structures := kept_structures
+                state\first_cell := kept_first_cell
+                state\first_owner := kept_first_owner
+                state\method_ref := kept_method_ref
+                state\stepped := 0
+                state\steptype := 0
+                state\path_cell := 0
+                state\path_owner := 0
+                state\callee := 0
+                if: outcome != 0
+                    return: outcome
+                state\wanted := chooser_word
+                if: given = 0
+                    return: Walk\state_form_to_int\note(state "choose run")
+                # a number as written has no TYPE of its own yet
+                if: unchosen != 0
+                    return: Walk\state_form_to_int\note(state "type number")
+                branch :@KernelLmx 0
+                said :int Modifiers\arena_owner_types_count_found_to_int\branch(arena owner @given 1U @branch)
+                if: said = Modifiers\branches\no_case
+                    return: Walk\state_rule_to_int\refuse(state "choose: the Structure that the path has reached has no case (LMX_grammar :1114)")
+                if: said = Modifiers\branches\no_branch
+                    return: Walk\state_rule_to_int\refuse(state "choose: no branch of the case has this TYPE (LMX_grammar :1114)")
+                if: said = Modifiers\branches\structure
+                    return: Walk\state_form_to_int\note(state "choose structure")
+                if: said != Modifiers\branches\chosen
+                    return: Walk\state_form_to_int\note(state "choose pointer")
+                state\container := branch
+                state\pathtype := 0
+                return: 0
             # where the step is a form not written yet, which state form says
             advance:
                 arena :@KernelArena state\arena
@@ -7979,7 +8390,7 @@ immutable:
                     name := state\sys_name
                     state\sys_name := 0
                 if: name = 0
-                    return: Walk\state_form_to_int\note(state "path_noname")
+                    return: computed()
                 field :int asked\kind
                 # `S\(1)x`: one composite step, the group with the number and the name (LMX_grammar :1095); the name may be a call, `S\(1)f(x)`, whose method the number chooses
                 chosen :@KernelLmx 0
@@ -9445,6 +9856,26 @@ immutable:
                             if: looked != 0
                                 return: looked
                         if: active = 0 && from_context = 0
+                            # an input left out that the method READS and that has no value, no source: refused by its name, never 0 (LMX_semantics :3522, :3644)
+                            no_value :int (cast: (int) (Walk\state_cell_to_int\valueless(state formal_cell) != 0))
+                            if: no_value = 0 && Printer\arena_place\field(arena formal_cell) = Printer\field\declaration
+                                bare_holder :@KernelLmx (cast: (@KernelLmx) formal_cell@)
+                                bare_cells :@@ (cast: (@@) bare_holder\storage)
+                                bare_parts :size_t 0U
+                                bare_at :size_t 0U
+                                while: bare_at < length(bare_holder)
+                                    if: Printer\arena_place\field(arena bare_cells + bare_at) != Printer\field\string_mark
+                                        bare_parts := bare_parts + 1U
+                                    bare_at := bare_at + 1U
+                                no_value := (cast: (int) (bare_parts = 2U))
+                            if: no_value != 0
+                                kept_group :@KernelLmx state\group
+                                state\group := group
+                                read_here :int Walk\state_method_reads_to_int\method(state saved formal_name)
+                                state\group := kept_group
+                                if: read_here != 0
+                                    state\wanted := formal_name
+                                    return: Walk\state_rule_to_int\refuse(state "the call leaves out an input that the method reads and that has no value")
                             state\want_name := 0
                             state\want_on := 1
                             state\want_at := at

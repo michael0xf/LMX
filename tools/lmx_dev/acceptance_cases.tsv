@@ -456,3 +456,10 @@ mail_admit_takes	mail_admit.lm2	MailAdmit\takes	0	the method asked at a receive 
 mail_admit_skips	mail_admit.lm2	MailAdmit\skips	0	the method asked at a receive takes a letter and refuses the one shown: the next is still asked about
 turn_lent	turn_lent.lm2	TurnLentCheck\run	0	a lent turn: the runner gets the letter, answers it and gives the turn back; the child's next turn ends the program with 0
 translate_asked	translate_asked.lm2	TranslateAsked\run	0	sys.translate asked by a running program: errors as data with their numbers
+array_longlong_from_long	array_longlong_from_long.lm2	ArrayLonglongFromLong\run	0	long into longlong
+group_pointer_takes_array	group_pointer_takes_array.lm2	GroupPointerTakesArray\run	0	a pointer place of a group assignment keeps the address of an Array, as a single assignment does
+route_scalar_into_array	route_scalar_into_array.lm2	RouteScalarIntoArray\run	refused:11	the conversion table has no route from the TYPE of the initial value to the declared TYPE (mac route matrix, 23 Dec)
+route_array_as_pointer	route_array_as_pointer.lm2	RouteArrayAsPointer\run	refused:11	an Array named bare where a pointer to its element is wanted is refused as a route (mac route matrix, 23 Dec)
+choose_uint_or_ulong	choose_uint_or_ulong.lm2	ChooseUintOrUlong\run	0	a uint takes its own branch and not that of a ulong before it
+platforms_same	platforms_same.lm2	PlatformsSame\run	0	two system TYPEs are one where they are one on every platform of the product
+refused_pointer_long	refused_pointer_long.lm2	RefusedPointerLong\run	refused:11	a pointer to a longlong takes no address of a long in a product for every platform

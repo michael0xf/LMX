@@ -61,7 +61,7 @@ row either; the one row, `graph_tool_types`, tests that comparer. A two-build ca
 | parent, wide, pointer | no: the builder sets parents to Structures, records have their TYPE's bytes, a text writes a pointer as a number and the builder's pointers aim at records or Array storage |
 | empty | none found: an empty place (`a,,c`) is an absent record, not 0 |
 | array | no by reading: the builder makes Array records of system TYPEs only, so no `Array` of Structures stands in a built graph; arrays of arrays of int are written (the proof) |
-| value | **not settled by reading** for every family: the proof's text is where it is measured |
+| value | none found: the families a text makes are written (measured by the proof, 09:06: bool, int of several TYPEs and bases, floats, long double, char, strings, a wide string) |
 | target | no: a pointer to a Structure of the source is handled by trying the targets first |
 
 **Where the text road binds a method's native entry:** nowhere for a program's methods: they call each other by their C names. The only bindings are the three services
@@ -69,5 +69,6 @@ putting their own Thread's body: `deliver.lm2:237`, `interpreter.lm2:1603`, `par
 either road.
 
 **The proof case is written and passes** (`graph_copy_bytes`, the row word `two:`): a text of scalars of seven TYPEs, strings, a pointer to a number, nested Arrays and
-Structures, a method with CODE, a comment and a list gives the same bytes from the text and from the commands.
+Structures, a method with CODE, a comment and a list gives the same bytes from the text and from the commands. With bool, hex, octal, a character literal, a wide string, a pointer to a Structure of the source
+and a call of literals added, it still passes (09:06).
 

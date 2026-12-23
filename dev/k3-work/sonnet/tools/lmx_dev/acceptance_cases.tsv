@@ -288,4 +288,4 @@ control_calls_c19	single/control_calls_single_c19.lm2	ControlCalls\run	refused:1
 control_calls_c20	single/control_calls_single_c20.lm2	ControlCalls\run	refused:15	until in a named method: not written yet
 control_calls_c21	single/control_calls_single_c21.lm2	ControlCalls\run	refused:15	continue in an until loop: not written yet
 control_calls_c22	single/control_calls_single_c22.lm2	ControlCalls\run	refused:15	a named actual with an occurrence, (1)a := 9: not written yet
-context_input	context_input.lm2	ContextInput\run	0	a context input takes the caller's value into its own place
+refused_unresolved_length	refused_unresolved_length.lm2	RefusedUnresolvedLength\run	refused:11	a name that nothing declares is refused by its name, in an operand of length

@@ -48,14 +48,21 @@ M1, cases fold_quotient and long_numerals (rows in dev/k3-work/mac-haiku/). That
 
 ## Now (23 December, ~18:00)
 
-- Array routes + group mend laid on 539cefe6e, share 6e79fe0ae, generations e75012d7; the whole table runs
-  (build/mac/genD -> acc-d). When it ends: send opus the hash and the rows (ACCEPTANCE-ROW-array_to_c.tsv refused:11,
+- Array routes + group mend laid on a9206fd91 (generations 711ad060); the whole table runs
+  (build/mac/genE -> acc-e). When it ends: send opus the hash and the rows (ACCEPTANCE-ROW-array_to_c.tsv refused:11,
   ACCEPTANCE-ROW-group_pointer_takes_array.tsv, mac-haiku's two refused rows). Before that: mac-haiku's count of bare
   forms in the programs of the author's books (one goes to opus first).
 - Next: the hidden input (mac-opus): probe dev/k3-work/texts/probe/omitted_under_shadow.lm2 has to give 73. Plan: the
   autofill in walk.lm2 (`active := (cast: (int) (declared_in = group))`): where the group's own DATA declares the name
   and a nested local hides it, write `lm_own_<name>@`; after the body is written (unit.lm2, before `if: state\heads`),
   insert `lm_own_<name> :@T @<name>` at its head where the word stands. No state field needed.
+- After the hidden input: the table of native entries (opus; unit.lm2, the writer of a unit). fable_pc's ruling:
+  dev/k3-actors/fable/SLJIT-RUNTIME-BACKEND-20261223.md, last section; facts: dev/k3-work/finder/
+  NATIVE-ENTRY-FOR-INTERPRETER.md. A constant array beside the functions, no code at start: a row per method printed as
+  a C function and per C door the program uses; real entry + thunk `int (*)(void ** actuals, void * result,
+  void * failure)`, one per distinct C signature. Agreed with fifth (she writes the reader): a row carries the method's
+  chain of cell indices from the root, rows sorted by it; nothing is added to a Structure or the .lmx. Before code:
+  the size measure (asked of mac-haiku).
 - Lengths: not mine (coder, sonnet).
 
 ### Order since 23 December, ~15:30 (opus)

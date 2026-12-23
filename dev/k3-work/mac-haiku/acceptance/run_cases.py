@@ -16,6 +16,7 @@ import os
 import re
 import resource
 import select
+import shutil
 import signal
 import subprocess
 import sys
@@ -48,6 +49,21 @@ def rows_with_exit_zero(root):
     if repeated:
         sys.exit(f"case names repeat in {TSV}: {repeated}")
     return rows
+
+
+def prepare_case(root, gen_kernel, cases, row):
+    """The folder of one case: the recipe (components kernel and test), the program file (the entry as its one root line), and the sources: the
+    kernel of generation 3, linked rather than copied, and the case's file as the component test. Sets the paths in the row."""
+    folder = cases / row["case"]
+    test = folder / "sources" / "test"
+    test.mkdir(parents=True, exist_ok=True)
+    shutil.copytree(gen_kernel, folder / "sources" / "kernel", copy_function=os.link)
+    source = root / TESTS / row["file"]
+    if source.exists():
+        shutil.copyfile(source, test / row["file"])
+    (folder / "recipe.lm2").write_text('recipe:\n    components: kernel test\n    product: "lmx.c"\n    checks:\n', encoding="utf-8")
+    (folder / "program.lm2").write_text(row["entry"] + "()\n", encoding="utf-8")
+    row.update(recipe=folder / "recipe.lm2", sources=folder / "sources", program=folder / "program.lm2")
 
 
 def limit_memory():
@@ -112,7 +128,7 @@ def stretch(wrapper, root, pending, runs, number, timeout):
     """One process over the pending rows. Returns the outcomes of the cases it began, those cases, how it ended, and anomalies."""
     argv = [str(wrapper)]
     for row in pending:
-        argv += [row["case"], str((root / TESTS / row["file"]).resolve()), row["entry"]]
+        argv += [row["case"], str(row["recipe"]), str(row["sources"]), str(row["program"]), row["entry"]]
     state = {"open": None, "outcomes": {}, "began": [], "anomalies": []}
     deadline, hung, raw, buf = None, False, bytearray(), b""
     stderr_path = runs / f"process-{number:02d}.err"
@@ -235,6 +251,9 @@ def main():
     parser.add_argument("--limit", type=int, default=0, help="only the first N cases (a check of the wrapper)")
     parser.add_argument("--timeout", type=float, default=20.0, help="seconds a case may stay open before it is a hang")
     parser.add_argument("--replay", action="store_true", help="classify the output saved in RUNS again; the wrapper is not run")
+    parser.add_argument("--gen-sources", type=Path, default=Path("build/mac-haiku/acceptance/gen/sources"),
+                        help="the sources of generation 3; its kernel is the kernel of every case")
+    parser.add_argument("--cases", type=Path, default=Path("build/mac-haiku/acceptance/cases"), help="where the folder of each case is made")
     args = parser.parse_args()
     root = Path.cwd()
     rows = rows_with_exit_zero(root)
@@ -250,6 +269,9 @@ def main():
         if not os.access(wrapper, os.X_OK):
             sys.exit(f"no executable wrapper: {wrapper}")
         args.runs.mkdir(parents=True, exist_ok=True)
+        shutil.rmtree(args.cases.resolve(), ignore_errors=True)
+        for row in rows:
+            prepare_case(root, args.gen_sources.resolve() / "kernel", args.cases.resolve(), row)
         results, anomalies, ended = run_list(wrapper, root, rows, args.runs.resolve(), args.timeout)
         basis = (f"One process for the list (triples: case, case file, entry); each case in its own arena. A case open when its process ends is a crash; "
                  f"one that passes {args.timeout:g} s is a hang, the process is killed, and the next process starts from the next case.")
@@ -262,7 +284,8 @@ def main():
         "A value is known where the state of the returned StaticValue is `Static\\states\\known` (1; none is 0, undefined is 2). The number is the value "
         "the method returns; the acceptance compares the native's exit status, so a value that is a multiple of 256 would be the same there and "
         "`different` here.",
-        "The graph of a case is its case file alone (the wrapper reads no other file): a call of a method outside it is refused with the interpreter's words.",
+        "The graph of a case is the kernel of generation 3 and the case's file as ONE graph (components kernel and test, read the way the tool reads them); "
+        "the entry is found in it by its names.",
         f"Processes: {len(ended)}.{timing}",
     ]
     write_table(args.table, rows, results, anomalies, ended, meta)

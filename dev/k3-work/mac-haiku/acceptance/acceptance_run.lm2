@@ -1,19 +1,20 @@
 include: "<stddef.h>"
 include: "<stdio.h>"
 
-# The acceptance cases through the interpreter, one process for a list of cases (mac-haiku, for mac-sonnet's table of the forms the interpreter
-# does not execute yet). The launch values after the name of the program are triples: the case name, the case file (its path) and the entry
-# (`Group\method`, or a nested method `Group\sub\method`). Each case runs in an arena of its own, released after the case.
-# The case file is read as lmx-dev/kernel-3/tests/catalogue_rows.lm2 reads it (the Reader, then the Builder's graph), and nothing else is read: the graph
-# holds the case file only. The names of the entry are walked from its root as lmx-dev/kernel-3/tests/catalogue_calls.lm2 walks them, and the method
-# is run with no arguments by Interpreter\arena_group_method_arguments_result_rule_to_int\run, as lmx-dev/kernel-3/tests/interpreter_check.lm2 runs a program.
+# The acceptance cases through the interpreter, one process for a list of cases (mac-haiku, for mac-sonnet's table of the forms the interpreter does
+# not execute yet). The launch values after the name of the program are quintuples: the case name, the recipe of the case (components: kernel test),
+# the folder of its sources (the folders kernel and test), the program file of the case (one root line: the entry), and the entry (`Group\method`, or a
+# nested method `Group\sub\method`). Each case runs in an arena of its own, released after the case, and its graph is the kernel with the case's file as
+# ONE graph: the components are read the way the tool reads them (Tool\arena_components_folder_path_whole_index_root\read, as
+# lmx-dev/kernel-3/tests/catalogue_calls.lm2 reads them). The entry is walked from the root of that graph by its names, and the method is run with no
+# arguments by Interpreter\arena_group_method_arguments_result_rule_to_int\run, as lmx-dev/kernel-3/tests/interpreter_check.lm2 runs a program.
 # Before each case the process prints `begin <case>` and flushes; after it, one outcome line, flushed as well:
-#   RESULT <case> value state=S negative=N magnitude=M   the method returned; its value is known where S is 0 (Static known)
+#   RESULT <case> value state=S negative=N magnitude=M   the method returned; the value is known where S is 1 (Static\states\known)
 #   RESULT <case> refused WORDS                          the interpreter refused the method; WORDS are the rule's own words, verbatim
 #   RESULT <case> flow F                                 another flow of the interpreter (0 next, 2 refused with no words, 3 memory, 4 broken,
 #                                                        5 continued, 6 thrown, 7 leaving)
-#   NOT-RUN <case> REASON                                the wrapper cannot take the case: the file cannot be read, the Reader or the Builder
-#                                                        refuses it, or a name of the entry is not in the case file
+#   NOT-RUN <case> REASON                                the wrapper cannot take the case: the recipe or the sources cannot be read, or a name of
+#                                                        the entry is not in the graph
 # The driver (dev/k3-work/mac-haiku/acceptance/run_cases.py) counts a case that is open when the process ends as a crash, and one that passes its
 # time as a hang, and starts the process again from the next case.
 AcceptanceRun:
@@ -27,61 +28,81 @@ AcceptanceRun:
                 return: 1
             settings :@ExecutorSettingsFields (cast: (@ExecutorSettingsFields) record\storage)
             arguments :@KernelLmx settings\mainArgs
-            if: arguments = 0 || length(arguments) < 4U
-                Platform\text\line("usage: triples of the case name, the case file and the entry (Group\\method, or Group\\sub\\method)")
+            if: arguments = 0 || length(arguments) < 6U
+                Platform\text\line("usage: quintuples of the case name, its recipe, its sources folder, its program file and its entry (Group\\method)")
                 return: 1
             words :@@ (cast: (@@) arguments\storage)
             at :size_t 1U
-            while: at + 2U < length(arguments)
+            while: at + 4U < length(arguments)
                 case_name :@char Tool\word\text((cast: (@KernelLmx) words[at]))
-                file_path :@char Tool\word\text((cast: (@KernelLmx) words[at + 1U]))
-                entry :@char Tool\word\text((cast: (@KernelLmx) words[at + 2U]))
-                if: case_name = 0 || file_path = 0 || entry = 0
+                recipe_path :@char Tool\word\text((cast: (@KernelLmx) words[at + 1U]))
+                sources_folder :@char Tool\word\text((cast: (@KernelLmx) words[at + 2U]))
+                program_path :@char Tool\word\text((cast: (@KernelLmx) words[at + 3U]))
+                entry :@char Tool\word\text((cast: (@KernelLmx) words[at + 4U]))
+                if: case_name = 0 || recipe_path = 0 || sources_folder = 0 || program_path = 0 || entry = 0
                     Platform\text\line("the launch values could not be made into text")
                     return: 1
                 c.printf("begin %s\n" case_name)
                 c.fflush(c.NULL)
-                own :@KernelArena Arena\chunk_size\create(4096U)
-                if: own = 0
+                own :@KernelArena Arena\chunk_size\create(1048576U)
+                if: own = 0 || Types\arena_to_int\start(own) != 0
                     c.printf("NOT-RUN %s no arena for the case\n" case_name)
                 else:
-                    if: Types\arena_to_int\start(own) != 0
-                        c.printf("NOT-RUN %s no arena for the case\n" case_name)
+                    whole :@LowerText LowerOut\to_ref_text\new()
+                    index :@LowerText LowerOut\to_ref_text\new()
+                    if: whole = 0 || index = 0
+                        c.printf("NOT-RUN %s no memory for the text of the sources\n" case_name)
                     else:
-                        AcceptanceRun\case_one\run(own case_name file_path entry)
+                        AcceptanceRun\case_one\run(own whole index case_name recipe_path sources_folder program_path entry)
+                    LowerOut\text_to_int\release(whole)
+                    LowerOut\text_to_int\release(index)
                     Arena\arena\release(own)
                 c.fflush(c.NULL)
                 Memory\address\free(case_name)
-                Memory\address\free(file_path)
+                Memory\address\free(recipe_path)
+                Memory\address\free(sources_folder)
+                Memory\address\free(program_path)
                 Memory\address\free(entry)
-                at := at + 3U
+                at := at + 5U
             if: at < length(arguments)
-                Platform\text\line("the launch values do not come in triples")
+                Platform\text\line("the launch values do not come in quintuples")
                 return: 1
             return: 0
         ---
-    # one case in the arena it is given: exactly one outcome line is printed for it, and the caller releases the arena afterwards
+    # one case in the arena and the text buffers it is given: exactly one outcome line is printed for it; the caller releases both afterwards
     case_one:
         arena :@KernelArena
+        whole :@LowerText
+        index :@LowerText
         case_name :@char
-        file_path :@char
+        recipe_path :@char
+        sources_folder :@char
+        program_path :@char
         entry :@char
         return: int
         run:
             count :size_t 0U
-            text :@char AcceptanceRun\file_text\read(file_path @count)
-            if: text = 0
-                c.printf("NOT-RUN %s the case file cannot be read: %s\n" case_name file_path)
+            recipe_text :@char Platform\path_out_count\read(recipe_path @count)
+            if: recipe_text = 0
+                c.printf("NOT-RUN %s the recipe cannot be read: %s\n" case_name recipe_path)
                 return: 0
-            document :@P0Document Reader\arena_source_count\read(arena text count)
-            if: document = 0
-                c.printf("NOT-RUN %s the reader gives no document for the case file\n" case_name)
+            refusal :@P0Document 0
+            recipe :@KernelLmx L1Graph\arena_bytes_count_refusal\read(arena recipe_text count @refusal)
+            if: recipe = 0
+                c.printf("NOT-RUN %s the recipe is refused: %s\n" case_name recipe_path)
                 return: 0
-            if: document\code != 0
-                c.printf("NOT-RUN %s the reader refuses the case file (its code %d)\n" case_name document\code)
+            components :@KernelLmx Recipe\arena_root\components(arena recipe)
+            if: components = 0
+                c.printf("NOT-RUN %s the recipe names no components\n" case_name)
                 return: 0
-            if: Builder\arena_root\graph(arena document\root) != 0
-                c.printf("NOT-RUN %s the builder refuses the graph of the case file\n" case_name)
+            root_read :@ 0
+            read_code :int Tool\arena_components_folder_path_whole_index_root\read(arena components sources_folder program_path whole index @root_read)
+            if: read_code != 0
+                c.printf("NOT-RUN %s the tool's read refuses the sources: code %d\n" case_name read_code)
+                return: 0
+            root :@KernelLmx (cast: (@KernelLmx) root_read)
+            if: root = 0
+                c.printf("NOT-RUN %s the tool's read gives no graph\n" case_name)
                 return: 0
             # the last `\` of the entry divides the names of the group from the name of the method
             sep :size_t 0U
@@ -101,7 +122,6 @@ AcceptanceRun:
                     return: 0
                 Memory\destination_source_count\copy(prefix entry sep)
                 name := entry + sep + 1U
-            root :@KernelLmx document\root
             group :@KernelLmx root
             if: has != 0
                 group := AcceptanceRun\holder_path\method(arena root prefix)
@@ -109,61 +129,27 @@ AcceptanceRun:
             if: group != 0
                 method := AcceptanceRun\holder_path\method(arena group name)
             if: has != 0 && group = 0
-                c.printf("NOT-RUN %s no group %s in the case file\n" case_name prefix)
+                c.printf("NOT-RUN %s no group %s in the graph\n" case_name prefix)
                 return: 0
             if: method = 0 && has != 0
-                c.printf("NOT-RUN %s no method %s under %s in the case file\n" case_name name prefix)
+                c.printf("NOT-RUN %s no method %s under %s in the graph\n" case_name name prefix)
                 return: 0
             if: method = 0
-                c.printf("NOT-RUN %s no method %s at the top of the case file\n" case_name name)
+                c.printf("NOT-RUN %s no method %s at the top of the graph\n" case_name name)
                 return: 0
-            result :@StaticValue (cast: (@StaticValue) Memory\count_size\allocate(1U sizeof(StaticValue)))
-            if: result = 0
+            answer :@StaticValue (cast: (@StaticValue) Memory\count_size\allocate(1U sizeof(StaticValue)))
+            if: answer = 0
                 c.printf("NOT-RUN %s no memory for the result\n" case_name)
                 return: 0
             said :@char 0
-            flow :int Interpreter\arena_group_method_arguments_result_rule_to_int\run(arena group method 0 result @said)
+            flow :int Interpreter\arena_group_method_arguments_result_rule_to_int\run(arena group method 0 answer @said)
             if: flow = Interpreter\flows\returned
-                c.printf("RESULT %s value state=%d negative=%d magnitude=%llu\n" case_name result\state result\negative result\magnitude)
+                c.printf("RESULT %s value state=%d negative=%d magnitude=%llu\n" case_name answer\state answer\negative answer\magnitude)
             if: flow = Interpreter\flows\refused && said != 0
                 c.printf("RESULT %s refused %s\n" case_name said)
             if: flow != Interpreter\flows\returned && (flow != Interpreter\flows\refused || said = 0)
                 c.printf("RESULT %s flow %d\n" case_name flow)
-            Document\document\close(document)
-            Memory\address\free(text)
             return: 0
-        ---
-    file_text:
-        @char: path
-        out_count :@size_t
-        return: @char
-        read:
-            stream :@ Platform\path_mode\open(path "rb")
-            if: stream = 0
-                return: 0
-            size_t: capacity := 4096U, bytes := 0U
-            buffer :@char (cast: (@char) Memory\count_size\allocate(capacity 1U))
-            if: buffer = 0
-                Platform\stream\close(stream)
-                return: 0
-            while: 1
-                got :size_t Platform\stream_bytes_count\read(stream, buffer + bytes, capacity - bytes)
-                if: got = 0U
-                    break
-                bytes := bytes + got
-                if: bytes = capacity
-                    grown :@char (cast: (@char) Memory\count_size\allocate(capacity * 2U, 1U))
-                    if: grown = 0
-                        Memory\address\free(buffer)
-                        Platform\stream\close(stream)
-                        return: 0
-                    Memory\destination_source_count\copy(grown buffer bytes)
-                    Memory\address\free(buffer)
-                    buffer := grown
-                    capacity := capacity * 2U
-            Platform\stream\close(stream)
-            out_count@ := bytes
-            return: buffer
         ---
     holder_path:
         arena :@KernelArena

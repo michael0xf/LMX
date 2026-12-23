@@ -70,3 +70,32 @@ Later, with their own slices: `finally` and its list; a `catch` of an implicit f
 three operations, a body with a call; with and without; and the kernel translating itself before and after slice 2,
 by speed's script); the cases of each slice; the paragraph of our CORE §7 brought in line with point 6 and 7.
 Not simple: the landing point and the leap, the loop in the emitter, the weights in the walk.
+
+## Two points turned before slice 2 (23 Dec, evening; on mac-opus's letter; nothing run)
+
+**Point 7 is withdrawn: the check stands in the loops of the PROGRAM, not in the loops of the system.**
+mac-opus's fact: a program in its turn calls kernel methods that change records which live on after the turn (the
+chunks and the page index of the arena, the registry of children, the letters of a box, the table of names, a resize
+of an Array between the new storage and the new length). Each has loops; the end of the turn collects, settles and
+posts by those records; a leap out of such a loop leaves them half written. My lock counter covered two of them.
+The rule, in general form (his wording, taken): **a stop is taken only where every record is whole, and that is
+between the operations of the program, never inside an operation of the system.** An operation of the system is
+finite by its contract (its loops go over things that are counted) and is one step for the program.
+- It is the measure the author gave for checks: the JVM polls in the program's compiled code, not inside its own
+  runtime.
+- It is not an exemption by a list of modules: the translator emits the check into the unit it compiles for the
+  program and not into the system's components, which the recipe tells apart already.
+- **One obligation follows (D):** where an operation of the system calls the program's code (the interpreter running
+  a program, a `test`, a callback), its own records are whole at that call and it holds no lock: a leap may pass it.
+- The lock counter of slice 1 has no reader left: it goes, or stays only as the check of that obligation in a case.
+- Lost: a service of the kernel is not stopped by the flag inside one operation. It is stopped between letters (the
+  executor and the mail read the flag there), and a stuck one by the book's forced closure (15.9).
+- The kernel's C and its time do not change; Opus's condition «within a few per cent» is met by construction.
+
+**The form of the loop: one level** (mac-opus's proposal, taken; П6's two levels go). A local budget of the
+activation, signed; at the head of the body `lm_work -= WEIGHT; if (lm_work < 0) lm_work = poll();`: one subtraction
+and one branch on its sign for a turn; `poll()` is out of line, reads the flag, leaps when it is 0 and answers W.
+`break` and `continue` keep their meaning; the loops of one method share the budget.
+**A loop that pays nothing for a turn:** a counted loop whose number of turns is a small known constant is charged
+once, before it starts (`lm_work -= turns * WEIGHT` with the same test); its body is untouched. Any other loop,
+counted or not, pays the one subtraction and branch.

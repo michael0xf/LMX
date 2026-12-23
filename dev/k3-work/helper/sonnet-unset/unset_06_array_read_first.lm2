@@ -1,6 +1,6 @@
 include: "<stddef.h>"
 
-# expect: refused 11 (the element is read before any element is written)
+# expect: translate (an Array place is never unset: html/LMX_semantics 9.2.6, line 1506; reading an element is not refused by the unset rule)
 Unset06:
     import: @layout
     ---

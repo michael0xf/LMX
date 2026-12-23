@@ -1,0 +1,17 @@
+conversion_index.lm2:130 head_index rechain | 2787720cd 2026-12-14 redisign 5
+graph_put.lm2:873 put_type_b0_b1_b2_b3_name real4 | 8f9430cbc 2026-12-21 kernel-3: the author's tool, from a graph to the LMX code that builds its exact copy: GraphTool tak
+graph_put.lm2:893 put_type_b0_b1_b2_b3_b4_b5_b6_b7_name real8 | 8f9430cbc 2026-12-21 kernel-3: the author's tool, from a graph to the LMX code that builds its exact copy: GraphTool tak
+graph_put.lm2:917 put_type_b0_b1_b2_b3_b4_b5_b6_b7_b8_b9_b10_b11_b12_b13_b14_b15_name real16 | 8f9430cbc 2026-12-21 kernel-3: the author's tool, from a graph to the LMX code that builds its exact copy: GraphTool tak
+graph_tool.lm2:540 state_types premade | f68f79a5f 2026-12-23 kernel-3: THE GRAPH PART OF THE IMPRINT IS CLOSED: a Structure whose reference the C obtains is tak
+graph_tool.lm2:1685 state_byte lonely | 8f9430cbc 2026-12-21 kernel-3: the author's tool, from a graph to the LMX code that builds its exact copy: GraphTool tak
+graph_tool.lm2:1704 state_byte_record lonely | 8f9430cbc 2026-12-21 kernel-3: the author's tool, from a graph to the LMX code that builds its exact copy: GraphTool tak
+memory.lm2:394 buffer_count_precision_value hexadecimal | e847c6577 2026-12-22 kernel-3: a floating value is printed by integer arithmetic of the kernel's own, in the C and in to
+operand.lm2:78 left_right_allowed_to_int usage | d424f4fb0 2026-12-23 kernel-3: THE INTERPRETER READS WHAT THE TRANSLATOR READS: a TYPE named by `import:` and the TYPE o
+post.lm2:20 Post owned_match | ad7049901 2026-12-23 kernel-3: THE PART OF A GRAPH LEAVES THE KERNEL TOO, 1651 lines of it: the kernel's own binary read
+process_deadline.lm2:74 returned expire | 2787720cd 2026-12-14 redisign 5
+process_deadline.lm2:78 payload watch | 6aeb33f3a 2026-12-17 H chain, repairs 2 and 6, with the child-end control cells they need (CORE §7) and their prerequis
+types.lm2:1423 arena_to_ref_lmx message_pointer | 8f9430cbc 2026-12-21 kernel-3: the author's tool, from a graph to the LMX code that builds its exact copy: GraphTool tak
+unit.lm2:971 state_holder_key_to_int bench | 23b1da5bb 2026-12-19 [coder] kernel-3: the walk of the unit moves out of its test file into the kernel: Unit (kernel/uni
+unit.lm2:1732 key_to_int bars | 9c240b3c4 2026-12-21 kernel-3: proof 4, step 4: the old binding, grouping and typing leave (binding, binding_control, ex
+unit_check.lm2:15 text_count_to_int undefined | e847c6577 2026-12-22 kernel-3: a floating value is printed by integer arithmetic of the kernel's own, in the C and in to
+walk_text.lm2:148 arena_slot_to_int text_literal | 48a16ba91 2026-12-21 kernel-3: proof 4, step 3: the old lowering leaves (Lower*, Lowered, Translation, their tests and r

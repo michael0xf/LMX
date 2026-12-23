@@ -16,7 +16,7 @@ for name in "$@"; do
     rm -rf "$W"
     mkdir -p "$W/product" "$W/out" || exit 2
     entry=$(printf '%s' "$name" | tr '[:lower:]' '[:upper:]')'\run'   # printf keeps the backslash
-    if ! sh tools/lmx_dev/prepare_case.sh "$M/sources" "$W/sources" "$R/dev/k3-work/examples/programs/$name.lm2" "$entry" > "$W/prep.out" 2>&1; then
+    if ! sh tools/lmx_dev/prepare_case.sh "$M/sources" "$W/sources" "${LMX_PROGRAMS:-$R/dev/k3-work/examples/programs}/$name.lm2" "$entry" > "$W/prep.out" 2>&1; then
         printf '%s PREP: %s\n' "$name" "$(head -n 1 "$W/prep.out")"
         continue
     fi

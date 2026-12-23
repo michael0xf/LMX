@@ -1,0 +1,17 @@
+include: "<stddef.h>"
+
+# e077: example 77 (LMX_semantics.en.md:779)
+FlatDepth:
+    return: @
+    run:
+        throws: copy(@`[*]`\throws) copy(@`*`\throws)
+        [2][2]int: a := [1 2 3 4], b := [5 6 7 8]
+        return: (a [*] b, a .(1)[*] b, a * b)
+
+E077:
+    import: @layout
+    return: int
+    run:
+        differs :int 0
+        FlatDepth\run()
+        return: differs

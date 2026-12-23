@@ -267,4 +267,64 @@ program("r124_f", [124], "{e124}\n\n" + check("r124_f", "        got :int F\\f()
 program("r124_g", [124], "{e124}\n\n" + check("r124_g", "        got :int G\\g()\n        differs := got - got\n"))
 program("r124_again", [124], "{e124}\n\n" + check("r124_again",
         "        a :int F\\f(7)\n        b :int F\\f()\n        differs := a - 7 + b - b\n"))
+# 7.2.1: by S:272 ("there is no intermediate int field") the path of the second x is Model\(1)x, not Model\(1)int\x
+program("p_e079_path", [79], "{e79}\n" + check("p_e079_path",
+        "        CHECK[Model\\(1)x][8][e079 second x, 8 by S:272]\n"))
+
+
+def data(number):
+    """a block as DATA of the check's class: one level deeper"""
+    return block(number, 1) + "\n"
+
+
+# ---- the second portion: LMX_semantics.en.md, blocks 64-90
+program("e064", [64], check("e064", "{e64|2}\n"
+        "        CHECK[x][1.5][e064 x, book 1.5]\n"
+        "        CHECK[margin[0]][1.5][e064 margin 0]\n"
+        "        CHECK[margin[2]][3.5][e064 margin 2]\n"))
+program("e066", [66], "Object:\n{e66|1}\n\n" + check("e066",
+        "        CHECK[Object\\count][1][e066 count, book 1]\n"
+        "        CHECK[Object\\limit][12][e066 limit, book 12]\n"))
+program("e068", [68], check("e068", "{e68|2}\n" "        CHECK[c][1][e068 c, book 1]\n"))
+program("e069", [69], "{e69}\n\n" + check("e069",
+        "        got :int Identity\\identity(5)\n        CHECK[got][5][e069 identity of 5]\n"))
+program("e070", [70], "{e70}\n\n" + check("e070",
+        "        got :int Arithmetic\\calculate(2, 3, 4)\n        CHECK[got][10][e070 2 times 3 plus 4]\n"))
+program("e071", [71], "{e71}\n\n" + check("e071",
+        "        got :double LikeSample\\identity(2.5)\n        CHECK[got][2.5][e071 identity of 2.5]\n"))
+program("e072", [72], "{e72}\n\n" + check("e072",
+        "        CHECK[Holder\\model\\a][1][e072 Holder model a]\n"))
+program("e073", [73], "{e73}\n\n" + check("e073", "        Context\\Batch()\n"))
+program("e074", [74], "{e74}\n\n" + check("e074",
+        "        got :int operators\\acceleration(8, 3)\n        CHECK[got][16][e074 left 8 times 2]\n"))
+program("e075", [75], "{e75}\n\n" + check("e075", "        differs := 0\n"))
+program("r075_use", [75], "{e75}\n\n" + check("r075_use",
+        "        got :int 1 + 2 + S1 S2 + 4\n        differs := got - got\n"))
+program("e077", [77], "{e77}\n\n" + check("e077", "        FlatDepth\\run()\n"))
+program("e078", [78], "{e78}\n\n" + check("e078", "        MatrixPowerValues\\run()\n"))
+program("r081", [81], "{e81}\n\n" + check("r081", "        got :int D\\Call()\n        differs := got - got\n"))
+program("p_e081_alone", [81], "{e81}\n\n" + check("p_e081_alone", "        differs := 0\n"))
+lines = block(81).split("\n")
+assert lines[2].strip() == "const:" and lines[3].strip() == "Inner(return: 7)"
+program("p_e081_noconst", [81], "\n".join(lines[:2] + [lines[3][4:]] + lines[4:]) + "\n\n" + check("p_e081_noconst",
+        "        got :int D\\Call()\n        CHECK[got][7][e081 without const, book 7]\n"))
+for number in (82, 83, 84, 88):
+    name = f"e{number:03d}"
+    program(name, [number], "{e%d}\n\n" % number + check(name, "        differs := 0\n"))
+program("e086", [86], "{e86}\n\n" + check("e086", "        differs := 0\n"))
+program("e089", [89], "{e89}\n\n" + check("e089",
+        "        got :int numbers\\demo()\n"
+        "        CHECK[got][12][e089 demo, book 12]\n"
+        "        CHECK[numbers\\position][3][e089 final position, book 3]\n"))
+lines = block(89).split("\n")
+at = next(k for k, line in enumerate(lines) if line.strip().startswith("cycles\\iterate:"))
+assert [line.strip() for line in lines[at + 1:at + 3]] == ["item *= 2", "total += item"]
+program("e090", [89, 90], "\n".join(lines[:at]) + "\n{e90|2}\n" + "\n".join(lines[at + 3:]) + "\n\n" + check("e090",
+        "        got :int numbers\\demo()\n"
+        "        CHECK[got][12][e090 demo by named actuals, book 12]\n"
+        "        CHECK[numbers\\position][3][e090 final position, book 3]\n"))
+
+# 072: the example alone; e072 adds a read of Holder\\model\\a from the check, and the C of that read does not compile
+program("p_e072_alone", [72], "{e72}\n\n" + check("p_e072_alone", "        differs := 0\n"))
+
 print(len(list((here / "programs").glob("*.lm2"))), "programs")

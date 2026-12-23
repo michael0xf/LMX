@@ -1,7 +1,7 @@
 # Примеры автора как исполняемые программы
 
-examples, 23 декабря 2026. Порция 1: 23 строки (24 блока; 93 и 94 — одна программа). Только блоки `LMX_semantics.en.md`, для
-которых книга называет значение или отказ. Остальные 100 блоков из 124 ещё не разобраны.
+examples, 23 декабря 2026. Порция 1: 23 строки (24 блока; 93 и 94 — одна программа), блоки `LMX_semantics.en.md`, для которых
+книга называет значение или отказ. Порция 2: 20 блоков семантики от 64 до 90. Разобрано 44 блока из 124.
 
 Номер блока — порядковый номер блока ```` ```lmx ```` по обеим книгам (сначала грамматика, потом семантика), как читает
 `tests/doc_examples.lm2`. Строка — первая строка текста блока. «Целая» — в блоке есть и объявления, и вызов; «фрагмент» — одни
@@ -15,7 +15,7 @@ Mac M1, инструмент агента `mac` `~/.local/opt/lmx-mac-tool` (BAS
 Программы — в `programs/`; строки примера взяты из книги как есть. Где это не так (части `p_*`), сказано в строке таблицы и в
 первом комментарии программы.
 
-## Счёт
+## Счёт порции 1
 
 | исход | строк | блоки |
 |---|---|---|
@@ -35,7 +35,7 @@ Mac M1, инструмент агента `mac` `~/.local/opt/lmx-mac-tool` (BAS
 | 65, :366 | 5.4.2 An anonymous block | фрагмент | «`Holder\anon()` returns 4: the nested block updates r in the same call» | `e065` → значение |
 | 67, :391 | 5.5 Single declarations and type groups | фрагмент | «Its explicit element path is `Object\int\count`» (значение `remaining` книга не называет; 11 — мой вывод из `count := 1`, `limit := 12`) | `e067` → 15 `path_level int`; `p_e067_remaining` (без пути) → 11 |
 | 76, :649 | 6.2.2 `linear` | фрагмент | «The values are 14 and 20 respectively» | `e076` → 15 `call_method linear`; `p_e076_normal` (строка без `linear`) → 14 |
-| 79, :877 | 7.2.1 Stored fields and the DATA of a call | фрагмент | «`Model\read(5,8)` … return 8»; «`Model\read((0)x := 5, (1)x := 8)`» → 8; «`Model\(1)int\x` \| Read 8»; «`return: x` would be ambiguous», «`Model\read(x := 5)`, the receiving name is ambiguous» | `e079` → 15 `operand_field read`; `p_e079_position` (только по порядку) → 15 «an input of the group has no TYPE text for the header of its functions at the name x»; `e079_path` → 11 «the occurrence selects no field of that name int»; `r079_body` → 15 `name x` (не довод: отказ не про неоднозначность) |
+| 79, :877 | 7.2.1 Stored fields and the DATA of a call | фрагмент | «`Model\read(5,8)` … return 8»; «`Model\read((0)x := 5, (1)x := 8)`» → 8; «`Model\(1)int\x` \| Read 8»; «`return: x` would be ambiguous», «`Model\read(x := 5)`, the receiving name is ambiguous» | `e079` → 15 `operand_field read`; `p_e079_position` (только по порядку) → 15 «an input of the group has no TYPE text for the header of its functions at the name x»; `e079_path` (`Model\(1)int\x`) → 11 «the occurrence selects no field of that name int» — так и должно быть по :272 «there is no intermediate `int` field»; `p_e079_path` (`Model\(1)x`) → 8; `r079_body` → 15 `name x` (не довод: отказ не про неоднозначность) |
 | 80, :913 | 7.2.2 Call forms | целая | «These three independent calls leave Counter's steps equal to 12: they use 5, 2 and 5» | `e080` (`Counter`, `Step` внутри класса программы) → 15 `frame_nogroup Step`; в корне файла с `call(@(Step\add))` → 15 `call_method call`; `p_e080_nocall` (в корне, без строки `call`) → 7, то есть 5 и 2 верны |
 | 85, :1015 (и объявление из блока 82) | 7.4 Named positional signatures | фрагмент | «`sumPtr(a := 2, b := 3)` calls SumContext\sum and yields 5» | `e085` → 11 «the TYPE of the place names nothing SumSignature» (так же, когда объявления внутри класса) |
 | 87, :1061 | 7.5.1 Public labels map to positions | фрагмент | «`chosen(text := "x", count := 3)` … yielding 3»; «Direct `First\select(s := "x", n := 3)` uses the implementation labels» | `e087` → 11 «the TYPE of the place names nothing SelectSignature» (так же внутри класса) |
@@ -56,14 +56,78 @@ Mac M1, инструмент агента `mac` `~/.local/opt/lmx-mac-tool` (BAS
 | 123, :3674 | 17.3.9 Two bodies with a common header | фрагмент | «The explicit write to `\seen` stores 9 in the graph. Using `C(x := 12)` would store 12»; «the graph still holds 5 in `x`» | `e123` → 15 `dereference x` в `C` |
 | 124, :3703 | 17.3.10 `required` | фрагмент | по строкам таблицы книги: `F\f(7)` — «Returns 7: the actual is explicit», `F\f(0)` — «Returns 0: explicit supply is not a truthiness check», `F\f()` — «Refuses before CODE; default 5 does not replace the actual», `G\g(7)` — «Returns 7; reached `required` observes explicit supply», `G\g()` — «Refuses at `required`, although its own value is 5», новый `F\f()` после `F\f(7)` — «Refuses: this call supplied no actual» | `e124` → 15 `call_method required` в `G\g`; `p_e124_f` (без `G`) → 7, 7, 0; `r124_f`, `r124_again` → 11 «the call does not supply a required input a», как книга; `r124_g` → тот же 15 (не довод) |
 
-## Что заметил в тексте книги (не проверено прогоном)
+## Что заметил в тексте книги
 
-- Блок 79: таблица называет путь `Model\(1)int\x`, а в блоке два одиночных объявления `x :int`; раздел 5.5 говорит «a single
-  declaration inserts no `int` level». По второму пути был бы `Model\(1)x`. Вывод мой, решать `opus` и автору.
+- Блок 79: таблица называет путь `Model\(1)int\x`. `opus`: решает :272, «there is no intermediate `int` field», путь — остаток
+  старого написания; замена `Model\(1)x` подготовлена и ждёт автора.
+
+## Порция 2: блоки 64–90 семантики
+
+Тот же инструмент (BASE `9cea97ad8`). «Переводится» значит: перевод, сборка и прогон прошли. Тело метода, который никто не
+вызывает, переводчик, по всему судя, не разбирает (`\reads += 1` в невызванном методе проходит, в вызванном — отказ), так что
+для объявлений без вызова это слабое свидетельство.
+
+| исход | строк | блоки |
+|---|---|---|
+| названное книгой значение или отказ совпали | 4 | 64, 66, 68, 81 |
+| книга значения не называет; переводится | 3 | 73, 75, 83 |
+| объявления переводятся, вызов с результатом отказан | 4 | 69, 70, 71, 74 |
+| сам пример переводится, чтение по пути даёт неверный C | 1 | 72 |
+| отказ переводчика | 8 | 77, 78, 82, 84, 86, 88, 89, 90 |
+
+| блок, строка | раздел | вид | что говорит книга | программа → исход |
+|---|---|---|---|---|
+| 64, :164 | 2.5 Floating-point values | фрагмент | «The variable `x` receives the value `1.5`, while `pending` has only its declared type» | `e064` → значение (`x`, `margin`; `pending` не читается) |
+| 66, :384 | 5.5 | фрагмент | «`Object\count` has no intermediate type step» | `e066` → значение |
+| 68, :403 | 5.5 | фрагмент | «the value `1` belongs only to c» | `e068` → значение |
+| 69, :414 | 5.5 Computed declaration types | фрагмент | «T's value describes the type of arg and the result» (значения нет) | `k069alone` (объявления) переводится; `e069` → 15 `call_result identity` |
+| 70, :425 | 5.5 | фрагмент | «`T:` is a `[3]T` declaration group» (значения нет) | объявления переводятся; `e070` → 15 `call_result calculate` |
+| 71, :439 | 5.5 | фрагмент | «A computed description preserves its source expressions and lexical bindings» (значения нет) | объявления переводятся; `e071` → 15 `call_result identity` |
+| 72, :455 | 5.5.1 Structures and variables | фрагмент | «`Holder\model` is a pointer variable with the `Model` requirement» | `p_e072_alone` переводится; `e072` (читает `Holder\model\a`) → **C не собирается**: «'Holder' undeclared» |
+| 73, :483 | 5.5.2 Names and retained bodies | фрагмент | «Batch retains `put: 7`; this form calls put when Batch runs as CODE» (значения нет) | `e073` переводится и исполняется |
+| 74, :593 | 6.2 User operations and grouping | фрагмент | «`` `acceleration`8 `` yields 4, `` 8`acceleration` `` yields 16» — после регистрации, которой в блоке нет | объявления переводятся; `e074` (обычный вызов `acceleration(8, 3)`; 16 — мой вывод) → 15 `call_result acceleration` |
+| 75, :633 | 6.2.1 Expression and array boundaries | фрагмент | «The graph itself is valid»; при вычислении `1 + 2 + S1 S2 + 4` — «The error belongs to that numeric use» | `e075` переводится; `r075_use` → 15 `name S1` (не довод: отказ «не написано», не ошибка числа) |
+| 77, :779 | Whole matrices, rows and elements | фрагмент | «`FlatDepth\run()` returns a group of three results»: `[19 22 43 50]`, `[17 53]`, `[5 12 21 32]` | `e077` → 15 `call_method throws` |
+| 78, :803 | Integer matrix powers | фрагмент | «`MatrixPowerValues\run()` returns five matrices of shape 2 × 2» | `e078` → 15 `call_method throws` |
+| 81, :938 | 7.2.3 Declarations under modifiers | фрагмент | «it cannot obtain a result from `Inner()`»; «Without const … `D\Call()` can obtain 7» | `r081` → 11 «return: value in a method whose group describes no result»; `p_e081_alone` переводится; `p_e081_noconst` → 7. Совпадает |
+| 82, :979 | 7.4 Named positional signatures | фрагмент | «SumSignature and SameSignature have the same signature type» (значения нет) | `e082` → 15 `sign` |
+| 83, :991 | 7.4 | фрагмент | «two int inputs and an int result» (значения нет) | `e083` переводится |
+| 84, :1005 | 7.4 | фрагмент | «Both f and g have two int inputs and an int result» (значения нет) | `e084` → 15 `sign` |
+| 86, :1038 | 7.5 Matching a signature | фрагмент | «PrioritySignature compares the callable's ordered input and result types» (значения нет) | `e086` → 15 `name Priorities` |
+| 88, :1097 | 7.5.2 | фрагмент | «These independent declarations describe two int inputs for f and fFlat, three for f3…» (значения нет) | `e088` → 15 `sign` |
+| 89, :1199 | 7.7.1 An iterator | фрагмент | «demo returns 12, with four next calls, three body executions and final position 3» | `e089` → 15 `dereference total` в `numbers\demo` |
+| 90, :1244 | 7.7.1 (вместо позиционной записи в 89) | фрагмент | «The named equivalent supplies the same two arguments» | `e090` → 15 `dereference total` |
+
+## Отказы по словам (обе порции): порядок для Sonnet
+
+Число — сколько блоков книги первым отказом получают эти слова. Слово после `group_of_many` и `dereference` — это, по всему
+судя, не имя отказанного, а соседняя лексема (`dereference 0`, `group_of_many 3`).
+
+| слова отказа | блоков | какие | наименьший отклоняемый кусок (проверен отдельной пробой) |
+|---|---|---|---|
+| `dereference …` | 4 | 89, 90, 91, 123 | чтение или запись поля с ведущей `\` в вызываемом методе: `return: \reads`, `\position := 0` |
+| `call_result …` | 4 | 69, 70, 71, 74 | вызов метода с `return: T`, хоть и без приёма результата: `Identity\identity(5)` |
+| `group_of_many …` | 3 | 99, 109, 110 | `(b a) := (a b)`; `return: (a a)`; в 109 — группа `S :@ (…)` (с одним полем тот же кусок даёт `declaration field`) |
+| `call_method throws` | 3 | 77, 78, 96 | строка `throws: E` в вызываемом методе (ещё 99 после `group_of_many`) |
+| `sign` | 3 | 82, 84, 88 | два объявления `имя :: …` в корне файла; одно переводится |
+| `name …` | 2 | 86, 111 | `A := B` для двух объявленных Structure; `d :@T @P` для Structure `P` (`priorities_data :@PrioritiesTemplate @Priorities`) |
+| 11 «the TYPE of the place names nothing …» | 2 | 85, 87 | `S :: (int: a b; return: int)`, затем `p :@S` |
+| `context_chain …` | 2 | 120, 121 | вызов `Context\Worker\work()`, `Library\Reader\fromCaller()`; свой `context:` со своим значением переводится |
+| «a pointer place takes a target of its Model's own layout» | 1 | 93 | `v :@M @S`, где `S` — другая Structure, даже с тем же одним полем `x :int` |
+| `path_level int` | 1 | 67 | чтение `Object\int\count` |
+| `call_method linear` | 1 | 76 | `linear(2 + 3 * 4)` |
+| `operand_field read`, «an input of the group has no TYPE text» | 1 | 79 | два `x :int` в DATA, метод читает `(1)x`, вызов `read(5, 8)` |
+| `frame_nogroup Step`, `call_method call` | 1 | 80 | `Step\add()`, когда `Step` вложен в класс программы (в корне файла проходит); `call(@(Step\add))` |
+| `call_method copy` | 1 | 113 | `copied :@ (copy(@SharedValue))` |
+| `call_method required` | 1 | 124 | строка `required: a` в вызываемом методе |
+
+**Неверный C (перевод exit 0):** 119 — вход `context: x :int`, метод объявлен `(void)`, вызов передаёт `x`; 72 — чтение
+`Holder\model\a` из другого метода при `model :@Model @Model`: «'Holder' undeclared».
 
 ## Где мои программы отличаются от блока
 
 - Проверяющий класс `E…` дописан после примера; сам пример стоит в корне файла. В 76, 109, 110 и 123 блок стоит внутри класса
   (это операторы CODE или DATA самой программы); в 111 объявления `A` и `B` — в DATA класса, `A := B` — в `run`.
 - 119 и 120: значение — это локал вызывающего, поэтому проверочные строки дописаны в конец его `run`; строки примера не менялись.
+- 74, 81, 89/90: 90 — это строки блока 90 на месте `cycles\iterate:` блока 89. 81 «без const» — изменённый пример, как его называет книга.
 - 85: добавлено объявление `SumSignature` из блока 82, на которое блок ссылается.

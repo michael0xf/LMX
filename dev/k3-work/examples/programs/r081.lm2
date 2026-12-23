@@ -1,0 +1,17 @@
+include: "<stddef.h>"
+
+# r081: example 81 (LMX_semantics.en.md:938)
+D:
+    return: int
+    const:
+        Inner(return: 7)
+    Call(return: Inner())
+
+R081:
+    import: @layout
+    return: int
+    run:
+        differs :int 0
+        got :int D\Call()
+        differs := got - got
+        return: differs

@@ -1,0 +1,13 @@
+include: "<stddef.h>"
+
+# e075: example 75 (LMX_semantics.en.md:633)
+S1: 3 +
+S2: 5
+
+E075:
+    import: @layout
+    return: int
+    run:
+        differs :int 0
+        differs := 0
+        return: differs

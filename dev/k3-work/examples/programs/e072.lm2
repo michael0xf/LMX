@@ -1,0 +1,17 @@
+include: "<stddef.h>"
+
+# e072: example 72 (LMX_semantics.en.md:455)
+Model:
+    a :int 1
+Holder:
+    model :@Model @Model
+
+E072:
+    import: @layout
+    return: int
+    run:
+        differs :int 0
+        if: Holder\model\a != 1
+            Platform\text_code\line("e072 Holder model a" (cast: (int) (Holder\model\a)))
+            differs := 1
+        return: differs

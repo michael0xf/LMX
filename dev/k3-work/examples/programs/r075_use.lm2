@@ -1,0 +1,14 @@
+include: "<stddef.h>"
+
+# r075_use: example 75 (LMX_semantics.en.md:633)
+S1: 3 +
+S2: 5
+
+R075_USE:
+    import: @layout
+    return: int
+    run:
+        differs :int 0
+        got :int 1 + 2 + S1 S2 + 4
+        differs := got - got
+        return: differs

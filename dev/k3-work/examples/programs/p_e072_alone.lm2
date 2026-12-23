@@ -1,0 +1,15 @@
+include: "<stddef.h>"
+
+# p_e072_alone: example 72 (LMX_semantics.en.md:455)
+Model:
+    a :int 1
+Holder:
+    model :@Model @Model
+
+P_E072_ALONE:
+    import: @layout
+    return: int
+    run:
+        differs :int 0
+        differs := 0
+        return: differs

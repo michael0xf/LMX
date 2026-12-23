@@ -1,0 +1,20 @@
+include: "<stddef.h>"
+
+# e069: example 69 (LMX_semantics.en.md:414)
+Identity:
+    T :lmx
+    arg :T
+    return: T
+    identity:
+        return: arg
+
+E069:
+    import: @layout
+    return: int
+    run:
+        differs :int 0
+        got :int Identity\identity(5)
+        if: got != 5
+            Platform\text_code\line("e069 identity of 5" (cast: (int) (got)))
+            differs := 1
+        return: differs

@@ -71,7 +71,8 @@ The whole of `Hello\run` written so by hand in C and compiled here by TinyCC and
 ## Refused by name
 
 By his sentences, `errors`: a name of the called method that the caller neither catches nor declares; a `throw:` of a name that is not in the method's `throws`; two handlers of one name at one block level; more values than the
-`catch` has places. Not written yet, `unwritten`: `throws expression`, as above; `throws pointer`, a call through a pointer, whose TYPE does not say the list; `throws entry`, a method with `throws` as an entry of the unit;
+`catch` has places. Not written yet, `unwritten`: `throws expression`, as above; `throws pointer`, a call through a pointer, whose TYPE does not say the list; `throws entry`, a method with `throws` as an entry of the unit (what nobody handles ends, by his word, «обычным путем выброса из L3 Thread», `LMX_blog/2026-11-23.md:158`, said of the interpreter;
+native code has to say it here);
 `throws payload`, two `throw:` of one name with values of different TYPEs, or a named value; `throws operator`, the list of an operator (77, 78); `catch call`, `C\catch\Name(args)`; `finally`; the implicit failures.
 
 ## Cases

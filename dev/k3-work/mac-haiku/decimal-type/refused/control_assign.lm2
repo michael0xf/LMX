@@ -1,8 +1,16 @@
-# decimal control, `b := a` between two decimals: it must translate, exit 0 of the tool.
+include: "<stddef.h>"
+include: "<decContext.h>"
+include: "<decQuad.h>"
+
+# decimal control, `b := a` between two decimals: it must translate and run.
 NumbersRefusedControlAssign:
     return: int
     run:
+        set :c.decContext sys.c\zero(c.decContext)
+        c.decContextDefault(@set c.DEC_INIT_DECQUAD)
         a :decimal
+        c.decQuadFromString((cast: (@c.decQuad) @a) "0.10" @set)
         b :decimal
+        c.decQuadFromString((cast: (@c.decQuad) @b) "0.20" @set)
         b := a
         return: 0

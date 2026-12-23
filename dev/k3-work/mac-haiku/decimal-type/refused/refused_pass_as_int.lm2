@@ -1,4 +1,8 @@
-# decimal refusal, a decimal passed to an int input: the translator refuses it, exit 11 with a place; no C.
+include: "<stddef.h>"
+include: "<decContext.h>"
+include: "<decQuad.h>"
+
+# decimal refusal, a decimal passed to an int input: the translator refuses it with a place; no C.
 NumbersRefusedPassAsInt:
     return: int
     take:
@@ -7,7 +11,11 @@ NumbersRefusedPassAsInt:
         keep:
             return: n
     run:
+        set :c.decContext sys.c\zero(c.decContext)
+        c.decContextDefault(@set c.DEC_INIT_DECQUAD)
         a :decimal
+        c.decQuadFromString((cast: (@c.decQuad) @a) "0.10" @set)
         b :decimal
+        c.decQuadFromString((cast: (@c.decQuad) @b) "0.20" @set)
         got :int NumbersRefusedPassAsInt\take\keep(a)
         return: got

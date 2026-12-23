@@ -1,12 +1,29 @@
 #!/usr/bin/env python3
 # dev/k3-work/mac-haiku/make_decimal_refused.py (mac-haiku, 23 December 2026, for mac-numbers): writes the refusal cases of the
-# decimal TYPE into decimal-type/refused/: one L2 program per form, each top module NumbersRefused<Form>, method run, a :decimal,
-# b :decimal, and the form ONCE; then three controls that must translate. No .sources and no c. headers: nothing is built.
+# decimal TYPE into decimal-type/refused/: one L2 program per form, each top module NumbersRefused<Form>, method run, the form ONCE,
+# after `a` and `b` have their values from the library (c.decQuadFromString, as in mac-numbers' decimal_sum.lm2: this kernel refuses
+# a read of a local before anything gives it a value). Each file has its three includes and a <file>.sources sidecar with the two
+# library files. Then three controls that must translate. Nothing is translated or built here.
 #   python3 -B dev/k3-work/mac-haiku/make_decimal_refused.py
 import os
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "decimal-type", "refused")
+
+INCLUDES = 'include: "<stddef.h>"\ninclude: "<decContext.h>"\ninclude: "<decQuad.h>"\n\n'
+SOURCES = "decnumber/decContext.c\ndecnumber/decQuad.c\n"
+
+# the values of a and b, given first in run (8 spaces)
+VALUES = [
+    "        set :c.decContext sys.c\\zero(c.decContext)",
+    "        c.decContextDefault(@set c.DEC_INIT_DECQUAD)",
+    "        a :decimal",
+    '        c.decQuadFromString((cast: (@c.decQuad) @a) "0.10" @set)',
+    "        b :decimal",
+    '        c.decQuadFromString((cast: (@c.decQuad) @b) "0.20" @set)',
+]
+VALUES_TEXT = "\n".join(VALUES) + "\n"
+OLD_DECLS = "        a :decimal\n        b :decimal\n"
 
 # (module suffix, file stem, the form as written, its statement lines, what kind of form it is)
 FORMS = [
@@ -67,18 +84,16 @@ FORMS = [
     ("DeclDecimalLiteral", "decl_decimal_literal", "d :decimal 0.10", ["d :decimal 0.10"], "conversion"),
 ]
 
-FORM_BODY = """# decimal refusal, form `{form}` ({kind}): the translator refuses it, exit 11 with a place; no C.
+FORM_BODY = """# decimal refusal, form `{form}` ({kind}): the translator refuses it with a place; no C.
 NumbersRefused{suffix}:
     return: int
     run:
-        a :decimal
-        b :decimal
-{stmts}
+{values}{stmts}
         return: 0
 """
 
 SPECIAL = [
-    ("return_as_int", """# decimal refusal, a decimal returned where the method declares int: the translator refuses it, exit 11 with a place; no C.
+    ("return_as_int", """# decimal refusal, a decimal returned where the method declares int: the translator refuses it with a place; no C.
 NumbersRefusedReturnAsInt:
     return: int
     run:
@@ -86,7 +101,7 @@ NumbersRefusedReturnAsInt:
         b :decimal
         return: a
 """),
-    ("pass_as_int", """# decimal refusal, a decimal passed to an int input: the translator refuses it, exit 11 with a place; no C.
+    ("pass_as_int", """# decimal refusal, a decimal passed to an int input: the translator refuses it with a place; no C.
 NumbersRefusedPassAsInt:
     return: int
     take:
@@ -100,7 +115,7 @@ NumbersRefusedPassAsInt:
         got :int NumbersRefusedPassAsInt\\take\\keep(a)
         return: got
 """),
-    ("if_decimal", """# decimal refusal, a decimal as the condition of if: the translator refuses it, exit 11 with a place; no C.
+    ("if_decimal", """# decimal refusal, a decimal as the condition of if: the translator refuses it with a place; no C.
 NumbersRefusedIfDecimal:
     return: int
     run:
@@ -110,7 +125,7 @@ NumbersRefusedIfDecimal:
             return: 1
         return: 0
 """),
-    ("while_decimal", """# decimal refusal, a decimal as the condition of while: the translator refuses it, exit 11 with a place; no C.
+    ("while_decimal", """# decimal refusal, a decimal as the condition of while: the translator refuses it with a place; no C.
 NumbersRefusedWhileDecimal:
     return: int
     run:
@@ -123,7 +138,7 @@ NumbersRefusedWhileDecimal:
 ]
 
 CONTROLS = [
-    ("control_pointer", """# decimal control, `@a` taken into a :@decimal: it must translate, exit 0 of the tool; no C is asked for here.
+    ("control_pointer", """# decimal control, `@a` taken into a :@decimal: it must translate and run.
 NumbersRefusedControlPointer:
     return: int
     run:
@@ -132,7 +147,7 @@ NumbersRefusedControlPointer:
         p :@decimal @a
         return: 0
 """),
-    ("control_assign", """# decimal control, `b := a` between two decimals: it must translate, exit 0 of the tool.
+    ("control_assign", """# decimal control, `b := a` between two decimals: it must translate and run.
 NumbersRefusedControlAssign:
     return: int
     run:
@@ -141,13 +156,16 @@ NumbersRefusedControlAssign:
         b := a
         return: 0
 """),
-    ("control_return", """# decimal control, a method that returns a decimal with return: decimal: it must translate, exit 0 of the tool.
+    ("control_return", """# decimal control, a method that returns a decimal with return: decimal: it must translate and run.
 NumbersRefusedControlReturn:
     return: int
     give:
         return: decimal
         make:
+            set :c.decContext sys.c\\zero(c.decContext)
+            c.decContextDefault(@set c.DEC_INIT_DECQUAD)
             a :decimal
+            c.decQuadFromString((cast: (@c.decQuad) @a) "0.10" @set)
             return: a
     run:
         b :decimal NumbersRefusedControlReturn\\give\\make()
@@ -160,17 +178,19 @@ def main():
     os.makedirs(OUT, exist_ok=True)
     written = []
     for suffix, stem, form, stmts, kind in FORMS:
-        body = "\n".join("        " + line for line in stmts)
-        text = FORM_BODY.format(form=form, kind=kind, suffix=suffix, stmts=body)
-        written.append(("refused_" + stem + ".lm2", text))
+        body = "\n".join("        " + line for line in stmts) + "\n"
+        text = INCLUDES + FORM_BODY.format(form=form, kind=kind, suffix=suffix, values=VALUES_TEXT, stmts=body)
+        written.append(("refused_" + stem, text))
     for stem, text in SPECIAL:
-        written.append(("refused_" + stem + ".lm2", text))
+        written.append(("refused_" + stem, INCLUDES + text.replace(OLD_DECLS, VALUES_TEXT)))
     for stem, text in CONTROLS:
-        written.append((stem + ".lm2", text))
-    for name, text in written:
-        with open(os.path.join(OUT, name), "w", encoding="utf-8") as handle:
+        written.append((stem, INCLUDES + text.replace(OLD_DECLS, VALUES_TEXT)))
+    for stem, text in written:
+        with open(os.path.join(OUT, stem + ".lm2"), "w", encoding="utf-8") as handle:
             handle.write(text)
-    print(f"wrote {len(written)} files into {os.path.relpath(OUT, HERE)}")
+        with open(os.path.join(OUT, stem + ".sources"), "w", encoding="utf-8") as handle:
+            handle.write(SOURCES)
+    print(f"wrote {len(written)} programs and their .sources into {os.path.relpath(OUT, HERE)}")
 
 
 if __name__ == "__main__":

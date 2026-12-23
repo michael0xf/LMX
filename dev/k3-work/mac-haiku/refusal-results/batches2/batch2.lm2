@@ -1,0 +1,340 @@
+include: "<stddef.h>"
+include: "<decContext.h>"
+include: "<decQuad.h>"
+
+# DriverRefusal2 (mac-haiku, 23 December 2026): 17 cases of the decimal TYPE, values first, one after another. Each prints its name and the number its run returns (0 holds); the driver returns how many of them differ.
+
+# ---- refused_decl_decimal_literal
+# decimal refusal, form `d :decimal 0.10` (conversion): the translator refuses it with a place; no C.
+NumbersRefusedDeclDecimalLiteral:
+    return: int
+    run:
+        set :c.decContext sys.c\zero(c.decContext)
+        c.decContextDefault(@set c.DEC_INIT_DECQUAD)
+        a :decimal
+        c.decQuadFromString((cast: (@c.decQuad) @a) "0.10" @set)
+        b :decimal
+        c.decQuadFromString((cast: (@c.decQuad) @b) "0.20" @set)
+        d :decimal 0.10
+
+        return: 0
+
+# ---- refused_decl_from_int
+# decimal refusal, form `n :int a` (conversion): the translator refuses it with a place; no C.
+NumbersRefusedDeclFromInt:
+    return: int
+    run:
+        set :c.decContext sys.c\zero(c.decContext)
+        c.decContextDefault(@set c.DEC_INIT_DECQUAD)
+        a :decimal
+        c.decQuadFromString((cast: (@c.decQuad) @a) "0.10" @set)
+        b :decimal
+        c.decQuadFromString((cast: (@c.decQuad) @b) "0.20" @set)
+        n :int a
+
+        return: 0
+
+# ---- refused_div
+# decimal refusal, form `/` (two operands): the translator refuses it with a place; no C.
+NumbersRefusedDiv:
+    return: int
+    run:
+        set :c.decContext sys.c\zero(c.decContext)
+        c.decContextDefault(@set c.DEC_INIT_DECQUAD)
+        a :decimal
+        c.decQuadFromString((cast: (@c.decQuad) @a) "0.10" @set)
+        b :decimal
+        c.decQuadFromString((cast: (@c.decQuad) @b) "0.20" @set)
+        r :decimal a / b
+
+        return: 0
+
+# ---- refused_div_assign
+# decimal refusal, form `/=` (compound): the translator refuses it with a place; no C.
+NumbersRefusedDivAssign:
+    return: int
+    run:
+        set :c.decContext sys.c\zero(c.decContext)
+        c.decContextDefault(@set c.DEC_INIT_DECQUAD)
+        a :decimal
+        c.decQuadFromString((cast: (@c.decQuad) @a) "0.10" @set)
+        b :decimal
+        c.decQuadFromString((cast: (@c.decQuad) @b) "0.20" @set)
+        a /= b
+
+        return: 0
+
+# ---- refused_eq
+# decimal refusal, form `=` (two operands): the translator refuses it with a place; no C.
+NumbersRefusedEq:
+    return: int
+    run:
+        set :c.decContext sys.c\zero(c.decContext)
+        c.decContextDefault(@set c.DEC_INIT_DECQUAD)
+        a :decimal
+        c.decQuadFromString((cast: (@c.decQuad) @a) "0.10" @set)
+        b :decimal
+        c.decQuadFromString((cast: (@c.decQuad) @b) "0.20" @set)
+        t :int a = b
+
+        return: 0
+
+# ---- refused_ge
+# decimal refusal, form `>=` (two operands): the translator refuses it with a place; no C.
+NumbersRefusedGe:
+    return: int
+    run:
+        set :c.decContext sys.c\zero(c.decContext)
+        c.decContextDefault(@set c.DEC_INIT_DECQUAD)
+        a :decimal
+        c.decQuadFromString((cast: (@c.decQuad) @a) "0.10" @set)
+        b :decimal
+        c.decQuadFromString((cast: (@c.decQuad) @b) "0.20" @set)
+        t :int a >= b
+
+        return: 0
+
+# ---- refused_gt
+# decimal refusal, form `>` (two operands): the translator refuses it with a place; no C.
+NumbersRefusedGt:
+    return: int
+    run:
+        set :c.decContext sys.c\zero(c.decContext)
+        c.decContextDefault(@set c.DEC_INIT_DECQUAD)
+        a :decimal
+        c.decQuadFromString((cast: (@c.decQuad) @a) "0.10" @set)
+        b :decimal
+        c.decQuadFromString((cast: (@c.decQuad) @b) "0.20" @set)
+        t :int a > b
+
+        return: 0
+
+# ---- refused_le
+# decimal refusal, form `<=` (two operands): the translator refuses it with a place; no C.
+NumbersRefusedLe:
+    return: int
+    run:
+        set :c.decContext sys.c\zero(c.decContext)
+        c.decContextDefault(@set c.DEC_INIT_DECQUAD)
+        a :decimal
+        c.decQuadFromString((cast: (@c.decQuad) @a) "0.10" @set)
+        b :decimal
+        c.decQuadFromString((cast: (@c.decQuad) @b) "0.20" @set)
+        t :int a <= b
+
+        return: 0
+
+# ---- refused_lt
+# decimal refusal, form `<` (two operands): the translator refuses it with a place; no C.
+NumbersRefusedLt:
+    return: int
+    run:
+        set :c.decContext sys.c\zero(c.decContext)
+        c.decContextDefault(@set c.DEC_INIT_DECQUAD)
+        a :decimal
+        c.decQuadFromString((cast: (@c.decQuad) @a) "0.10" @set)
+        b :decimal
+        c.decQuadFromString((cast: (@c.decQuad) @b) "0.20" @set)
+        t :int a < b
+
+        return: 0
+
+# ---- refused_mul
+# decimal refusal, form `*` (two operands): the translator refuses it with a place; no C.
+NumbersRefusedMul:
+    return: int
+    run:
+        set :c.decContext sys.c\zero(c.decContext)
+        c.decContextDefault(@set c.DEC_INIT_DECQUAD)
+        a :decimal
+        c.decQuadFromString((cast: (@c.decQuad) @a) "0.10" @set)
+        b :decimal
+        c.decQuadFromString((cast: (@c.decQuad) @b) "0.20" @set)
+        r :decimal a * b
+
+        return: 0
+
+# ---- refused_mul_assign
+# decimal refusal, form `*=` (compound): the translator refuses it with a place; no C.
+NumbersRefusedMulAssign:
+    return: int
+    run:
+        set :c.decContext sys.c\zero(c.decContext)
+        c.decContextDefault(@set c.DEC_INIT_DECQUAD)
+        a :decimal
+        c.decQuadFromString((cast: (@c.decQuad) @a) "0.10" @set)
+        b :decimal
+        c.decQuadFromString((cast: (@c.decQuad) @b) "0.20" @set)
+        a *= b
+
+        return: 0
+
+# ---- refused_ne
+# decimal refusal, form `!=` (two operands): the translator refuses it with a place; no C.
+NumbersRefusedNe:
+    return: int
+    run:
+        set :c.decContext sys.c\zero(c.decContext)
+        c.decContextDefault(@set c.DEC_INIT_DECQUAD)
+        a :decimal
+        c.decQuadFromString((cast: (@c.decQuad) @a) "0.10" @set)
+        b :decimal
+        c.decQuadFromString((cast: (@c.decQuad) @b) "0.20" @set)
+        t :int a != b
+
+        return: 0
+
+# ---- refused_neg
+# decimal refusal, form `-` (one operand): the translator refuses it with a place; no C.
+NumbersRefusedNeg:
+    return: int
+    run:
+        set :c.decContext sys.c\zero(c.decContext)
+        c.decContextDefault(@set c.DEC_INIT_DECQUAD)
+        a :decimal
+        c.decQuadFromString((cast: (@c.decQuad) @a) "0.10" @set)
+        b :decimal
+        c.decQuadFromString((cast: (@c.decQuad) @b) "0.20" @set)
+        r :decimal -a
+
+        return: 0
+
+# ---- refused_not
+# decimal refusal, form `!` (one operand): the translator refuses it with a place; no C.
+NumbersRefusedNot:
+    return: int
+    run:
+        set :c.decContext sys.c\zero(c.decContext)
+        c.decContextDefault(@set c.DEC_INIT_DECQUAD)
+        a :decimal
+        c.decQuadFromString((cast: (@c.decQuad) @a) "0.10" @set)
+        b :decimal
+        c.decQuadFromString((cast: (@c.decQuad) @b) "0.20" @set)
+        t :int !a
+
+        return: 0
+
+# ---- refused_or
+# decimal refusal, form `||` (two operands): the translator refuses it with a place; no C.
+NumbersRefusedOr:
+    return: int
+    run:
+        set :c.decContext sys.c\zero(c.decContext)
+        c.decContextDefault(@set c.DEC_INIT_DECQUAD)
+        a :decimal
+        c.decQuadFromString((cast: (@c.decQuad) @a) "0.10" @set)
+        b :decimal
+        c.decQuadFromString((cast: (@c.decQuad) @b) "0.20" @set)
+        t :int a || b
+
+        return: 0
+
+# ---- refused_or_assign
+# decimal refusal, form `|=` (compound): the translator refuses it with a place; no C.
+NumbersRefusedOrAssign:
+    return: int
+    run:
+        set :c.decContext sys.c\zero(c.decContext)
+        c.decContextDefault(@set c.DEC_INIT_DECQUAD)
+        a :decimal
+        c.decQuadFromString((cast: (@c.decQuad) @a) "0.10" @set)
+        b :decimal
+        c.decQuadFromString((cast: (@c.decQuad) @b) "0.20" @set)
+        a |= b
+
+        return: 0
+
+# ---- refused_pass_as_int
+# decimal refusal, a decimal passed to an int input: the translator refuses it with a place; no C.
+NumbersRefusedPassAsInt:
+    return: int
+    take:
+        n :int
+        return: int
+        keep:
+            return: n
+    run:
+        set :c.decContext sys.c\zero(c.decContext)
+        c.decContextDefault(@set c.DEC_INIT_DECQUAD)
+        a :decimal
+        c.decQuadFromString((cast: (@c.decQuad) @a) "0.10" @set)
+        b :decimal
+        c.decQuadFromString((cast: (@c.decQuad) @b) "0.20" @set)
+        got :int NumbersRefusedPassAsInt\take\keep(a)
+        return: got
+
+DriverRefusal2:
+    import: @layout
+    return: int
+    run:
+        differs :int 0
+        code :int 0
+        code := NumbersRefusedDeclDecimalLiteral\run()
+        Platform\text_code\line("refused_decl_decimal_literal " (cast: (int) (code)))
+        if: code != 0
+            differs := differs + 1
+        code := NumbersRefusedDeclFromInt\run()
+        Platform\text_code\line("refused_decl_from_int " (cast: (int) (code)))
+        if: code != 0
+            differs := differs + 1
+        code := NumbersRefusedDiv\run()
+        Platform\text_code\line("refused_div " (cast: (int) (code)))
+        if: code != 0
+            differs := differs + 1
+        code := NumbersRefusedDivAssign\run()
+        Platform\text_code\line("refused_div_assign " (cast: (int) (code)))
+        if: code != 0
+            differs := differs + 1
+        code := NumbersRefusedEq\run()
+        Platform\text_code\line("refused_eq " (cast: (int) (code)))
+        if: code != 0
+            differs := differs + 1
+        code := NumbersRefusedGe\run()
+        Platform\text_code\line("refused_ge " (cast: (int) (code)))
+        if: code != 0
+            differs := differs + 1
+        code := NumbersRefusedGt\run()
+        Platform\text_code\line("refused_gt " (cast: (int) (code)))
+        if: code != 0
+            differs := differs + 1
+        code := NumbersRefusedLe\run()
+        Platform\text_code\line("refused_le " (cast: (int) (code)))
+        if: code != 0
+            differs := differs + 1
+        code := NumbersRefusedLt\run()
+        Platform\text_code\line("refused_lt " (cast: (int) (code)))
+        if: code != 0
+            differs := differs + 1
+        code := NumbersRefusedMul\run()
+        Platform\text_code\line("refused_mul " (cast: (int) (code)))
+        if: code != 0
+            differs := differs + 1
+        code := NumbersRefusedMulAssign\run()
+        Platform\text_code\line("refused_mul_assign " (cast: (int) (code)))
+        if: code != 0
+            differs := differs + 1
+        code := NumbersRefusedNe\run()
+        Platform\text_code\line("refused_ne " (cast: (int) (code)))
+        if: code != 0
+            differs := differs + 1
+        code := NumbersRefusedNeg\run()
+        Platform\text_code\line("refused_neg " (cast: (int) (code)))
+        if: code != 0
+            differs := differs + 1
+        code := NumbersRefusedNot\run()
+        Platform\text_code\line("refused_not " (cast: (int) (code)))
+        if: code != 0
+            differs := differs + 1
+        code := NumbersRefusedOr\run()
+        Platform\text_code\line("refused_or " (cast: (int) (code)))
+        if: code != 0
+            differs := differs + 1
+        code := NumbersRefusedOrAssign\run()
+        Platform\text_code\line("refused_or_assign " (cast: (int) (code)))
+        if: code != 0
+            differs := differs + 1
+        code := NumbersRefusedPassAsInt\run()
+        Platform\text_code\line("refused_pass_as_int " (cast: (int) (code)))
+        if: code != 0
+            differs := differs + 1
+        return: differs

@@ -1,10 +1,17 @@
-# decimal control, a method that returns a decimal with return: decimal: it must translate, exit 0 of the tool.
+include: "<stddef.h>"
+include: "<decContext.h>"
+include: "<decQuad.h>"
+
+# decimal control, a method that returns a decimal with return: decimal: it must translate and run.
 NumbersRefusedControlReturn:
     return: int
     give:
         return: decimal
         make:
+            set :c.decContext sys.c\zero(c.decContext)
+            c.decContextDefault(@set c.DEC_INIT_DECQUAD)
             a :decimal
+            c.decQuadFromString((cast: (@c.decQuad) @a) "0.10" @set)
             return: a
     run:
         b :decimal NumbersRefusedControlReturn\give\make()

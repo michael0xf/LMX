@@ -1,0 +1,69 @@
+include: "<stddef.h>"
+include: "<decContext.h>"
+include: "<decQuad.h>"
+
+# DriverRefusalCheck (mac-haiku, 23 December 2026): 3 cases of the decimal TYPE, values first, one after another. Each prints its name and the number its run returns (0 holds); the driver returns how many of them differ.
+
+# ---- control_assign
+# decimal control, `b := a` between two decimals: it must translate and run.
+NumbersRefusedControlAssign:
+    return: int
+    run:
+        set :c.decContext sys.c\zero(c.decContext)
+        c.decContextDefault(@set c.DEC_INIT_DECQUAD)
+        a :decimal
+        c.decQuadFromString((cast: (@c.decQuad) @a) "0.10" @set)
+        b :decimal
+        c.decQuadFromString((cast: (@c.decQuad) @b) "0.20" @set)
+        b := a
+        return: 0
+
+# ---- refused_add
+# decimal refusal, form `+` (two operands): the translator refuses it with a place; no C.
+NumbersRefusedAdd:
+    return: int
+    run:
+        set :c.decContext sys.c\zero(c.decContext)
+        c.decContextDefault(@set c.DEC_INIT_DECQUAD)
+        a :decimal
+        c.decQuadFromString((cast: (@c.decQuad) @a) "0.10" @set)
+        b :decimal
+        c.decQuadFromString((cast: (@c.decQuad) @b) "0.20" @set)
+        r :decimal a + b
+
+        return: 0
+
+# ---- refused_if_decimal
+# decimal refusal, a decimal as the condition of if: the translator refuses it with a place; no C.
+NumbersRefusedIfDecimal:
+    return: int
+    run:
+        set :c.decContext sys.c\zero(c.decContext)
+        c.decContextDefault(@set c.DEC_INIT_DECQUAD)
+        a :decimal
+        c.decQuadFromString((cast: (@c.decQuad) @a) "0.10" @set)
+        b :decimal
+        c.decQuadFromString((cast: (@c.decQuad) @b) "0.20" @set)
+        if: a
+            return: 1
+        return: 0
+
+DriverRefusalCheck:
+    import: @layout
+    return: int
+    run:
+        differs :int 0
+        code :int 0
+        code := NumbersRefusedControlAssign\run()
+        Platform\text_code\line("control_assign " (cast: (int) (code)))
+        if: code != 0
+            differs := differs + 1
+        code := NumbersRefusedAdd\run()
+        Platform\text_code\line("refused_add " (cast: (int) (code)))
+        if: code != 0
+            differs := differs + 1
+        code := NumbersRefusedIfDecimal\run()
+        Platform\text_code\line("refused_if_decimal " (cast: (int) (code)))
+        if: code != 0
+            differs := differs + 1
+        return: differs

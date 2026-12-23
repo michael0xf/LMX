@@ -74,3 +74,8 @@ portions of 200): **1958 sources read, 1956 give one text in place and by the se
    `tests/join_index.lm2`.
 3. **Why a hand-made Thread got no reply (by reading; a probe is prepared):** `awaited` leaves as soon as `Thread item_to_int running(asker)` is 0, and only `enter` sets
    it; `make_current` does not. Such a Thread looks once and leaves. The stub enters its Thread, so a program's own Thread waits as it should.
+
+**fable_pc (08:29):** no test beyond `find`; an address it does not place is a number to the copier, carried as it is; «refused where another live arena holds it» cannot be
+kept and no rule asks for it (a service reference given to a child, :2862, is such an address). Decided by `find` alone, never by the cell's TYPE or the look of the
+number. Written in `graph_transfer.lm2` (the pointer's target and the relocation pass), case `tests/copy_address.lm2`.
+

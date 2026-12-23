@@ -17,6 +17,8 @@ import re
 import sys
 
 BLOCK = re.compile(r'^([A-Za-z_][A-Za-z0-9_]*):\s*$')
+# keywords and type names written as `name:` lines are not blocks: `else:` inside a method body made it look like a group (helper, 23 Dec)
+KEYWORDS = {'else', 'if', 'while', 'return', 'size_t', 'int', 'ldouble', 'byte', 'char', 'uint', 'void', 'bool', 'double', 'float', 'long', 'short', 'uintptr_t', 'uint8_t', 'uint16_t', 'uint32_t', 'uint64_t', 'int8_t', 'int16_t', 'int32_t', 'int64_t', 'ssize_t'}
 # every pair `a\b` starting at an identifier (overlapping: in `M\g\m` both `M\g` and `g\m` are found)
 # (one or two backslashes: a path written inside a string of generated text is `GraphPut\\put\\release`, with two)
 PAIR = re.compile(r'(?<![A-Za-z0-9_])(?=([A-Za-z_][A-Za-z0-9_]*)\\{1,2}([A-Za-z_][A-Za-z0-9_]*))')
@@ -43,7 +45,7 @@ def blocks_of(lines):
     for i, line in enumerate(lines):
         if is_code(line):
             m = BLOCK.match(line.strip())
-            if m:
+            if m and m.group(1) not in KEYWORDS:
                 out.append({'name': m.group(1), 'start': i, 'indent': indent(line), 'end': None, 'parent': None})
     for b in out:
         end = len(lines)

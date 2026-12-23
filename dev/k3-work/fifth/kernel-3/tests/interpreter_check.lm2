@@ -108,6 +108,9 @@ InterpreterCheck:
         failed := failed + InterpreterCheck\text_value_rule_to_int\one("x :int 300\n        y :int (cast: (uint) x)\n        return: (cast: (int) y) + 1" 301 0 "" 0 0)
         failed := failed + InterpreterCheck\text_value_rule_to_int\one("x :int 5\n        p :@int @x\n        q :@uint (cast: (@uint) p)\n        if: (cast: (@int) q) = p\n            return: 1\n        return: 2" 1 0 "" 0 0)
         failed := failed + InterpreterCheck\text_expected_rule_to_int\program("immutable:\n    Lib:\n        f:\n            x :int\n            return: int\n            get:\n                return: x + 1\nmain:\n    return: int\n    run:\n        return: Lib\\f\\get(1) * 10\n" 20 0)
+        # a head of marks alone, the universal pointer, and pointers to pointers are TYPEs as the translator reads them
+        failed := failed + InterpreterCheck\text_value_rule_to_int\one("x :int 5\n        p :@ (cast: (@) @x)\n        if: p != 0\n            return: 1\n        return: 2" 1 0 "" 0 0)
+        failed := failed + InterpreterCheck\text_value_rule_to_int\one("q :@@ 0\n        if: q = 0\n            return: 3\n        return: 4" 3 0 "" 0 0)
         # a string is a pointer to its characters
         failed := failed + InterpreterCheck\text_value_rule_to_int\one("s :@char \"abc\"\n        t :@char s\n        if: t = s && s != 0\n            return: 1\n        return: 2" 1 0 "" 0 0)
         failed := failed + InterpreterCheck\text_expected_rule_to_int\program("r:\n    s :@char\n    return: int\n    has:\n        if: s != 0\n            return: 4\n        return: 5\nmain:\n    return: int\n    run:\n        return: r\\has(\"x\")\n" 4 0)

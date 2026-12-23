@@ -365,36 +365,26 @@ immutable:
                     return: 0
                 return: found
         ---
-        # the TYPE that a head word spells: a system TYPE or a Structure, which is its own TYPE, or pointers to one as often as the word has marks; 0 for any other
+        # THE TYPE OF A HEAD, asked of the translator's one reading of it (Walk state_view_to_ref_lmx classify, the Builder's; state_head_to_ref_lmx pointed for a pointer to a
+        # Structure of the source): a name means one thing in both. 0 where it names no TYPE
         state_word_to_ref_lmx:
             state :@InterpreterState
             word :@KernelLmx
             return: @KernelLmx
             typed:
-                arena :@KernelArena state\arena
-                if: word = 0
-                    return: 0
-                ats :size_t Builder\word\ats(word)
-                if: ats = 0U
-                    system :@KernelLmx Types\arena_spelling\system(arena word)
-                    if: system != 0
-                        return: system
-                    return: outside()
-                if: ats >= length(word)
-                    return: 0
-                named :@KernelLmx Names\arena_bytes_count\intern(arena, (cast: (@char) word\storage) + ats, length(word) - ats)
-                if: named = 0
-                    return: 0
-                base :@KernelLmx Types\arena_spelling\system(arena named)
-                if: base = 0
-                    return: outside()
-                return: Builder\arena_type_count\pointers(arena base ats 0)
-            # a word of no system TYPE: a Structure the source names, or a pointer to it for each @, as the translator's walk reads a head
-            outside:
                 walking :@WalkState Interpreter\state_to_ref_WalkState\asked(state)
-                if: walking = 0 || state\frame = 0
+                if: word = 0 || walking = 0
                     return: 0
-                return: Walk\state_head_to_ref_lmx\structure(walking word)
+                status :int 0
+                read :@KernelLmx Walk\state_view_to_ref_lmx\classify(walking word @status 0 0 Walk\state_head_to_ref_lmx\base(walking word))
+                if: status != 0
+                    return: 0
+                if: read = 0
+                    read := Walk\state_head_to_ref_lmx\pointed(walking word)
+                # a bare head that a Structure of the source bears: that Structure's TYPE
+                if: read = 0 && state\frame != 0
+                    read := Walk\state_head_to_ref_lmx\structure(walking word)
+                return: read
         ---
         # the TYPE that the cell at slot spells: a word, or the Frame `@` over one (`return: @int`)
         state_slot_to_ref_lmx:

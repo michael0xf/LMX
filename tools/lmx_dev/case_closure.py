@@ -5,6 +5,9 @@ import re
 import sys
 
 
+MODIFIERS = ("const", "context", "required", "immutable", "independent", "uninit")
+
+
 def code(path):
     text = path.read_text(encoding="utf-8", errors="replace")
     return "\n".join(line for line in text.split("\n") if not line.lstrip().startswith("#"))
@@ -13,16 +16,26 @@ def code(path):
 def closure(folder, first):
     files = {path.name: code(path) for path in pathlib.Path(folder).glob("*.lm2")}
     defines = {}
+    own = {name: set() for name in files}  # the modules each file defines itself
     for name, text in files.items():
+        above = []  # the heads the line stands under, as (indent, word)
         for line in text.split("\n"):
-            found = re.match(r"^([A-Z][A-Za-z0-9_]*):\s*$", line)
-            if found:
-                defines.setdefault(found.group(1), name)
+            found = re.match(r"^( *)([A-Za-z_][A-Za-z0-9_]*):\s*$", line)
+            if not found:
+                continue
+            indent, word = len(found.group(1)), found.group(2)
+            while above and above[-1][0] >= indent:
+                above.pop()
+            # a module is a head of the root, the modifiers above it passed over (`immutable:` over `Name:`)
+            if word[0].isupper() and all(held in MODIFIERS for _, held in above):
+                defines.setdefault(word, name)
+                own[name].add(word)
+            above.append((indent, word))
     seen, stack = {first}, [first]
     while stack:
         current = stack.pop()
         for module, owner in defines.items():
-            if owner not in seen and re.search(r"(?<![A-Za-z0-9_])" + re.escape(module) + r"\\", files.get(current, "")):
+            if owner not in seen and not any(module in own.get(taken, ()) for taken in seen) and re.search(r"(?<![A-Za-z0-9_])" + re.escape(module) + r"\\", files.get(current, "")):
                 seen.add(owner)
                 stack.append(owner)
     return sorted(seen)

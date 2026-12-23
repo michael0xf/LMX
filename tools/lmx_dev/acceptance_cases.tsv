@@ -176,8 +176,6 @@ walk_v3_p1_explicit	walk_v3_p1_explicit.lm2	WalkV3P1Explicit\run	0	family P1, p@
 walk_v3_p1_explicit_negative_control	walk_v3_p1_explicit_negative_control.lm2	WalkV3P1ExplicitControl\run	1	control of walk_v3_p1_explicit: must fail
 walk_v3_p1_decl	walk_v3_p1_decl.lm2	WalkV3P1Decl\run	refused:11	family P1, pointer declared to the VALUE of a field path (no parentheses: `@V3Rec\y`); html/LMX_grammar.en.md line 1116 gives the address of a place as `@(S\p)`; expected refused:11, no route from longlong to an address; today the translator accepts the form and its C does not compile (lmx.c:1947): the refusal is the aim once sonnet's work is in
 walk_v3_p1_decl_negative_control	walk_v3_p1_decl_negative_control.lm2	WalkV3P1DeclControl\run	refused:11	control of walk_v3_p1_decl: the same refused declaration, so the same refusal (a refusal runs no program); the control of the passing form is walk_v3_p1_decl_paren_negative_control
-walk_v3_p1_decl_paren	walk_v3_p1_decl_paren.lm2	WalkV3P1DeclParen\run	refused:15	the address of a field of a group of literals: not written yet (constant_written), 0 when the constant route leaves
-walk_v3_p1_decl_paren_negative_control	walk_v3_p1_decl_paren_negative_control.lm2	WalkV3P1DeclParenControl\run	refused:15	control of walk_v3_p1_decl_paren: 1 when the constant route leaves
 refused_same_fields_field	refused_same_fields_field.lm2	RefusedSameFieldsField\run	refused:15	an address of equal fields is admitted by fields, not written yet
 refused_same_fields_return	refused_same_fields_return.lm2	RefusedSameFieldsReturn\run	refused:15	an address of equal fields is admitted by fields, not written yet
 refused_same_fields_initial	refused_same_fields_initial.lm2	RefusedSameFieldsInitial\run	refused:15	an address of equal fields is admitted by fields, not written yet
@@ -226,3 +224,7 @@ interpreter_random_s3	interpreter_random_s3.lm2	InterpreterRandomCheck3\run	0	he
 losses_type_groups	losses_type_groups.lm2	LossesTypeGroups\run	0	a group named by a TYPE word with assignments alone is a group of methods
 layout_scalar	layout_scalar.lm2	LayoutScalar\run	0	a foreign scalar stated rightly compiles
 layout_scalar_wrong	layout_scalar_wrong.lm2	LayoutScalarWrong\run	cc:refused	a foreign scalar stated wrongly is refused by the C compiler
+path_store	path_store.lm2	PathStore\run	0	a store by path into a group's place is read back
+method_table_by_path	method_table_by_path.lm2	MethodTableByPath\run	refused:15	a table of method references that is not immutable, read by a path and called: its place is owed a record
+walk_v3_p1_decl_paren	walk_v3_p1_decl_paren.lm2	WalkV3P1DeclParen\run	0	the address of a field of a group is the address of its place
+walk_v3_p1_decl_paren_negative_control	walk_v3_p1_decl_paren_negative_control.lm2	WalkV3P1DeclParenControl\run	1	control of walk_v3_p1_decl_paren: 1 where the value read differs

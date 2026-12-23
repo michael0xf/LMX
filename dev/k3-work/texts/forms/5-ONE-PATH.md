@@ -19,7 +19,7 @@ Read: every use of the six fields in `walk.lm2` of step A (d235c412f), 166 of th
    Three fields more: `path_cell`, `path_owner`, `method_ref`. A path inside an index, an actual or a `type(x)` has another record, so it cannot overwrite the outer one, and nothing is saved.
 2. **`container` goes into the same record**, `out\container`: `start` and `advance` get `out` (`path`, `call` have it already). `advance`, `counted`, `computed`, `indexed` move to a group with `out` in its signature.
 3. **`path_owner` as an actual becomes an input**: `graph_node`, `pointed_field`, `graph_input` get the Structure by name.
-4. **`first_*` stay until D.** They are written in one place, by the lookup. Their three saves stay with them, and so does nothing else of the six: 4 of 6 fields and 11 of 17 saves go.
+4. **`first_*` stay until D.** They are written in one place, by the lookup. Their saves stay with them (8 of the 21, at four sites); the other 13 saves and four of the six fields go.
 
 Order, each its own share with the same proof: 3 (small), then 1, then 2.
 

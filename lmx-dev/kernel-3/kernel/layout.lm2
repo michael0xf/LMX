@@ -579,6 +579,8 @@ immutable:
             top :size_t
             taken :int
             margin :size_t
+            # the record that a write or a dereference found
+            target :@byte
         # one activation: its group, its places (an ordinary Structure, each slot a {type value} record named in the table) and how many are filled, for each the cell that
         # declared it, the TYPE of the result, and the frame of the lexical owner that the call carried
         InterpreterFrame:
@@ -653,6 +655,26 @@ immutable:
             kind :int
             os_cells :@size_t, import_cells :@size_t
             os_count :size_t, import_count :size_t
+        PlaceEntry:
+            name :@KernelLmx
+            cell :@@
+            holder :@KernelLmx
+            head :@KernelLmx
+            flag_required :int
+            flag_const :int
+            flag_context :int
+            levels :size_t
+            member_flag :int
+        # one list of the places of a container (step 4 of the one-question walk): the entries in the order of declaration, and
+        # the number of the table row (checked: the check build has asked the calls of before about it)
+        PlaceList:
+            container :@KernelLmx
+            entries :@PlaceEntry
+            count :size_t
+            room :size_t
+            ready :int
+            checked :int
+            built :int
         # the places of an owner that the groups below it NEED as hidden formals (the author, §558: «Операция получает те значения, которые действительно требуются её контракту»): a group needs the place of an
         # owner where a method of it names the place, or names a group (or a method) that needs it. The table of an owner is made as the groups are asked about: nodes are the Structures met, places the names
         # of the owner's places; for each node, words bit sets of places: masks the places that the names of a node itself give it (flags bit 1 says it was read), closure the places it needs together with all
@@ -729,6 +751,11 @@ immutable:
             # the indexes of the names that the lists of the CODE declare (Walk state_container_to_ref_index): a few, the lists the walk is in and those that hold it; scope_age says which was used last
             scopes :@ScopeIndex
             scope_age :size_t
+            # the lists of the places of the containers, one row for each container asked about (PlaceList), found by the address
+            # of the container in a table of row addresses (open addressing; the rows never move; the table doubles when half full)
+            places :@@
+            places_room :size_t
+            places_count :size_t
             # the tables of the places that the groups need, one for each owner asked about (Walk state_owner_to_int needed)
             # THE POINTER TO THE GRAPH (dev/k3-actors/fable/GRAPH-POINTER-20261221.md): the facts, recorded as the walk writes them, every array growing with its count (CORE 0.1 row 7). holes is 1 while a
             # unit is written: a call then carries a hole for its callee's number, which the assembly fills; writing is the number of the method whose text is written, its place in reach from 1 (0 for R0 and an

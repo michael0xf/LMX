@@ -1,0 +1,11 @@
+# a foreign scalar of a layout states its size and sign, and the C compiler checks them: off_t of <sys/types.h> is a signed integer of eight bytes
+layout:
+    off_t:
+        foreign: "<sys/types.h>"
+        scalar: longlong
+---
+LayoutScalar:
+    import: @layout
+    return: int
+    run:
+        return: 0

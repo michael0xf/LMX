@@ -5,6 +5,52 @@
 immutable:
     UnitDeclarations:
         import: @layout
+        # the foreign scalar a record of a layout registry states, `foreign: "<time.h>"` with `scalar: longlong`: the include of its header and the form `scalar:` with the record's name and TYPE word; a
+        # foreign record that states no scalar is left to its include; 0, or 1 where memory is short
+        arena_record_out_to_int:
+            arena :@KernelArena
+            record :@KernelLmx
+            out :@LowerText
+            return: int
+            scalar:
+                fields :@@ (cast: (@@) record\storage)
+                header :@KernelLmx 0
+                kind :@KernelLmx 0
+                at :size_t 0U
+                while: at < length(record)
+                    label :@KernelLmx Names\arena_slot\lookup(arena fields + at)
+                    if: label != 0 && (Printer\arena_name_word\equals(arena label "foreign") != 0 || Printer\arena_name_word\equals(arena label "scalar") != 0)
+                        held :@KernelLmx (cast: (@KernelLmx) (fields + at)@)
+                        if: length(held) > 0U
+                            spelled :@KernelLmx WalkText\arena_slot_to_lmx\item(arena (cast: (@@) held\storage))
+                            if: spelled = 0
+                                return: 1
+                            if: Printer\arena_name_word\equals(arena label "foreign") != 0
+                                header := spelled
+                            else:
+                                kind := spelled
+                    at := at + 1U
+                if: header = 0 || kind = 0
+                    return: 0
+                name :@KernelLmx WalkText\arena_structure_to_lmx\named(arena record)
+                if: name = 0
+                    return: 1
+                stop :size_t length(header)
+                bytes :@char (cast: (@char) header\storage)
+                while: stop > 0U && (bytes[stop - 1U] = '\n' || bytes[stop - 1U] = ' ')
+                    stop := stop - 1U
+                if: LowerOut\text_word_bytes_count_to_int\once(out "include: " bytes stop) != 0
+                    return: 1
+                word_stop :size_t length(kind)
+                word_bytes :@char (cast: (@char) kind\storage)
+                while: word_stop > 0U && (word_bytes[word_stop - 1U] = '\n' || word_bytes[word_stop - 1U] = ' ')
+                    word_stop := word_stop - 1U
+                if: LowerOut\text_word_to_int\add(out "scalar:\n    ") != 0 || LowerOut\text_lmx_to_int\add(out name) != 0 || LowerOut\text_word_to_int\add(out ":\n        scalar: ") != 0
+                    return: 1
+                if: LowerOut\text_bytes_count_to_int\add(out word_bytes word_stop) != 0 || LowerOut\text_char_to_int\put(out '\n') != 0
+                    return: 1
+                return: 0
+        ---
         arena_holder_out_to_int:
             arena :@KernelArena
             holder :@KernelLmx
@@ -29,6 +75,9 @@ immutable:
                             foreign := 1
                         field := field + 1U
                     if: foreign != 0
+                        # a foreign scalar states its size and sign, and the C compiler checks them in every product: its header is included, and the form `scalar:` is printed by the unit writer
+                        if: UnitDeclarations\arena_record_out_to_int\scalar(arena record out) != 0
+                            return: 1
                         continue
                     record_name :@KernelLmx WalkText\arena_structure_to_lmx\named(arena record)
                     if: record_name = 0

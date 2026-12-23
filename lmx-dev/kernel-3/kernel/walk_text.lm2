@@ -90,28 +90,6 @@ immutable:
                     return: 0
                 return: 2
         ---
-        # where the parts of the text of a record stand in it, as toLmx writes the record by itself, `name :TYPE value`: the name from the start of the text, its
-        # TYPE after the colon that follows the first space, its value after the second space; the size of the text where a part is not written
-        arena_text_to_size_t:
-            spelled :@KernelLmx
-            return: size_t
-            type_start:
-                bytes :@char (cast: (@char) spelled\storage)
-                at :size_t 0U
-                while: at < length(spelled) && bytes[at] != ' '
-                    at := at + 1U
-                if: at + 2U > length(spelled)
-                    return: length(spelled)
-                return: at + 2U
-            value_start:
-                bytes :@char (cast: (@char) spelled\storage)
-                at :size_t WalkText\arena_text_to_size_t\type_start(spelled)
-                while: at < length(spelled) && bytes[at] != ' '
-                    at := at + 1U
-                if: at >= length(spelled)
-                    return: length(spelled)
-                return: at + 1U
-        ---
         # whether the item at slot is a language Array: a record whose TYPE is the characters family over an element TYPE, or a Frame whose head is written with [ in front
         # (the head of the TYPE of an Array, []@char). 1, or 0
         arena_slot_array_to_int:
@@ -125,10 +103,8 @@ immutable:
                     head :@KernelLmx Names\arena_slot\lookup(arena slot)
                     if: head = 0 || Printer\arena_name\composite(arena head) = 0
                         return: 0
-                    written :@KernelLmx Printer\arena_structure\text(arena head)
-                    if: written = 0 || length(written) < 1U
-                        return: 0
-                    return: (cast: (int) ((cast: (@char) written\storage)[0] = '['))
+                    # the text of such a head begins with `[` where its first part is a square with no `@` before it
+                    return: (cast: (int) (Builder\arena_slot_to_size_t\type_square(arena (cast: (@@) head\storage)) = 1U))
                 if: field != Printer\field\record
                     return: 0
                 kind :@KernelLmx WalkText\arena_slot_to_lmx\recorded(arena slot)
@@ -223,16 +199,16 @@ immutable:
                     return: 0
                 if: Printer\arena_value_to_int\written(arena (cast: (@byte) slot@)) = 0
                     return: 0
-                spelled :@KernelLmx WalkText\arena_slot_to_lmx\item(arena slot)
-                if: spelled = 0
+                given :@KernelLmx Printer\arena_record_part_to_ref_lmx\text(arena Printer\arena_slot_to_ref_byte\recorded(arena slot) 0 Printer\part\value 0U)
+                if: given = 0
                     return: 1
-                bytes :@char (cast: (@char) spelled\storage)
-                size_t: stop := length(spelled), i := WalkText\arena_text_to_size_t\value_start(spelled)
-                while: stop > i && (bytes[stop - 1U] = '\n' || bytes[stop - 1U] = ' ')
+                bytes :@char (cast: (@char) given\storage)
+                stop :size_t length(given)
+                while: stop != 0U && (bytes[stop - 1U] = '\n' || bytes[stop - 1U] = ' ')
                     stop := stop - 1U
-                if: i >= stop
+                if: stop = 0U
                     return: 0
-                return: LowerOut\text_bytes_count_to_int\add(out bytes + i stop - i)
+                return: LowerOut\text_bytes_count_to_int\add(out bytes stop)
         ---
         # the name of the cell that holds a Structure in its parent: 0 where it has none
         arena_structure_to_lmx:

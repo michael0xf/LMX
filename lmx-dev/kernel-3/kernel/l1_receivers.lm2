@@ -2,10 +2,9 @@
 # L1EmitHeader keep them (P2-C-BODIES 7k). The facts are the graph of a unit: an include item and a foreign item hold their header
 # as the first active child of their Structure, and a scalar item of a foreign record holds the name of one system TYPE as its
 # first child (L1_spec 21). sys\c\include prints the #include line of each include item of a unit (CDoorRecords: #include
-# <stdio.h>); the header writer prints each of its includes by the same receiver. sys\c\layout prints, for the foreign records of
-# a C layout registry (layout.lm2), the #include of each header once, a blank line after them, and then for each foreign scalar
-# its C99 compile-time assertions, written as arrays of size one or minus one, and a blank line after each. A receiver never prints
-# the body of a foreign record, and it prints nothing for a record without a foreign item. A part that cannot be written is
+# <stdio.h>); the header writer prints each of its includes by the same receiver. A foreign scalar of a C layout registry (layout.lm2) is stated by the form `scalar:` that the unit's
+# declarations hold (UnitDeclarations writes it with the include of its header): scalar_unit_text prints for each its C99 compile-time assertions, written as arrays of size one or minus
+# one, and a blank line after each, and the C compiler checks them in every product. A receiver never prints the body of a foreign record. A part that cannot be written is
 # refused: its rule and the graph name of its node are written into the caller's records while they are empty, and the text is 0.
 immutable:
     L1Receivers:
@@ -23,9 +22,6 @@ immutable:
             path:
                 return: "an include or foreign path is a header name in angle brackets"
             ---
-            scalar_item:
-                return: "a scalar item needs the foreign item of its record"
-            ---
             scalar:
                 return: "a foreign scalar names no signed or unsigned integer TYPE of the data model, not char, wchar_t, a floating TYPE or bool"
             ---
@@ -34,9 +30,6 @@ immutable:
             ---
             name:
                 return: "a record has no name, or its name is a reserved word of C99"
-            ---
-            registry:
-                return: "a C layout registry has no layout group"
             ---
             memory:
                 return: "out of memory for a receiver text"
@@ -156,26 +149,6 @@ immutable:
                     return: 1
                 return: 0
         ---
-        # the header of a foreign record is written once: 1 when a record before index before holds the same header
-        earlier:
-            arena :@KernelArena
-            registry :@KernelLmx
-            before :size_t
-            path :@KernelLmx
-            return: int
-            of:
-                j :size_t 0U
-                other :@@ L1Headers\cells\nth(arena registry j)
-                while: j < before && other != 0
-                    @KernelLmx: other_body := other@, other_foreign := member\of(arena other_body "foreign" 7U)
-                    if: other_foreign != 0
-                        other_path :@KernelLmx first\of(arena other_foreign)
-                        if: other_path != 0 && path != 0 && length(other_path) = length(path) && Memory\left_right_count\compare((cast: (@char) other_path\storage) (cast: (@char) path\storage) length(path)) = 0
-                            return: 1
-                    j := j + 1U
-                    other := L1Headers\cells\nth(arena registry j)
-                return: 0
-        ---
         # a foreign scalar: its size is the size of its C spelling, and its sign is checked as the translator checks it (model.py,
         # SIGNED_SCALARS and UNSIGNED_SCALARS, the same set): (x - 1 < 0) for a signed TYPE, (x - 1 > 0) for an unsigned one. The
         # numeric class gives the sign; char and wchar_t, whose sign belongs to the target, are refused by name, and so are the
@@ -290,52 +263,29 @@ immutable:
                     entry := L1Headers\cells\nth(arena registry k)
                 return: 0
         ---
-        # the text of a C layout registry (the receiver sys\c\layout): the #include of each foreign header once, then a blank line
-        # when there is one; then for each foreign scalar its assertions and a blank line; 0 when a part is refused
-        layout_unit_text:
+        # the checks of the foreign scalars of a unit's declarations (the forms `scalar:` that the records of a layout registry write): the C compiler checks the size and the sign the registry
+        # states; the text is empty where the unit states none, 0 when one is refused
+        scalar_unit_text:
             if: buffer_start\begin() = 0
                 return: 0
             i :size_t 0U
-            registry :@KernelLmx 0
             top :@@ L1Headers\top\nth(arena unit 0U)
             while: top != 0
-                if: registry = 0 && L1Headers\heads\same(arena L1Graph\cell_name\lookup(arena top), "layout", 6U) != 0
-                    registry := top@
+                if: L1Headers\heads\same(arena L1Graph\cell_name\lookup(arena top), "scalar", 6U) != 0
+                    registry :@KernelLmx top@
+                    m :size_t 0U
+                    entry :@@ L1Headers\cells\nth(arena registry 0U)
+                    while: entry != 0
+                        @KernelLmx: body := entry@, stated := member\of(arena body "scalar" 6U)
+                        scalar_name :@KernelLmx L1Graph\cell_name\lookup(arena entry)
+                        if: stated = 0
+                            refusal\refuse(rule\scalar(), scalar_name)
+                            return: 0
+                        if: scalar_check\write(arena scalar_name stated) != 0
+                            return: 0
+                        m := m + 1U
+                        entry := L1Headers\cells\nth(arena registry m)
                 i := i + 1U
                 top := L1Headers\top\nth(arena unit i)
-            if: registry = 0
-                refusal\refuse(rule\registry(), 0)
-                return: 0
-            size_t: printed := 0U, k := 0U
-            entry :@@ L1Headers\cells\nth(arena registry 0U)
-            while: entry != 0
-                @KernelLmx: body := entry@, foreign := member\of(arena body "foreign" 7U)
-                if: foreign != 0
-                    path :@KernelLmx first\of(arena foreign)
-                    if: earlier\of(arena registry k path) = 0
-                        holder := foreign
-                        at_node := L1Graph\cell_name\lookup(arena entry)
-                        if: line\write(arena) != 0
-                            return: 0
-                        printed := printed + 1U
-                k := k + 1U
-                entry := L1Headers\cells\nth(arena registry k)
-            if: printed > 0U && say\run("\n") != 0
-                return: 0
-            m :size_t 0U
-            scalar_entry :@@ L1Headers\cells\nth(arena registry 0U)
-            while: scalar_entry != 0
-                @KernelLmx: scalar_body := scalar_entry@, scalar_of := member\of(arena scalar_body "scalar" 6U)
-                if: scalar_of != 0
-                    @KernelLmx:
-                        scalar_foreign := member\of(arena scalar_body "foreign" 7U)
-                        scalar_name := L1Graph\cell_name\lookup(arena scalar_entry)
-                    if: scalar_foreign = 0
-                        refusal\refuse(rule\scalar_item(), scalar_name)
-                        return: 0
-                    if: scalar_check\write(arena scalar_name scalar_of) != 0
-                        return: 0
-                m := m + 1U
-                scalar_entry := L1Headers\cells\nth(arena registry m)
             return: out
         ---

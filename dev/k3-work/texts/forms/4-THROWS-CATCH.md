@@ -96,3 +96,8 @@ native code has to say it here);
 ## Slices
 
 1. `throws`, `throw` and the outward path, without values: 96. 2. `catch`: 98 without `SkipGreeting(value)`. 3. The values: 98 whole. Each native and interpreted together.
+
+**A failing call inside an expression needs nothing of slice 3** (asked by opus, 23 December: `x := read() + 1` is what people write first). It is slice 4 and comes right after 3. The call is written into a statement of its own before the statement that holds it,
+`lm_v1 :T read(@lm_c)` and its questions, and `lm_v1` stands in its place; calls inside its arguments go out before it. This covers every operand that is always computed: the right side of `:=`, of a declaration and of `return:`, an argument, the condition of an `if:`.
+Still 15 after it: the right side of `&&` and `||`, an arm of a `?:` inside a larger expression (each needs an `if` around the call), and the condition of a `while:` (it is computed again on every round).
+The tests of both slices: `4-THROWS-VALUES-TESTS.md`.

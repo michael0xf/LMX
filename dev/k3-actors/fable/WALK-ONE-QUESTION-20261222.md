@@ -115,3 +115,22 @@ sections above are of the morning's tree). The entry is right; four changes went
    difference is a fault of today's tree (a TYPE word resolved from the asker's place) and comes to me. The table
    is the walk state's own: rows never moved and never given up, found by a hash of the container's address,
    released with the state (section 5).
+
+## 7. Stage 1 of step 4: helper's check run, and what the two lines were
+
+Helper's report (his run, not mine): the check build over the kernel's sources ended with exit 0 and the product
+of the base; every ask of `before` got the same places from the list. Two lines of difference, one case twice: the
+old call leaves `state\named = 1` and a `state\rule`, the builder leaves none.
+
+That is no difference of an answer. `named` is the count of ONE lookup (`level` resets it at its entry, :5465) and
+`before` promises nothing about it. **D**, by reading: every read of `state\named` stands right after its own
+lookup or reset (:775, :1082, :2597, :2834, :3408, :5695, :6282), with one weak place: `structure` of a head reads
+it at :6029-6037 after `Walk\state_name_to_ref_lmx\structure`, which does not reset it where there is no holder to
+start from. `state\rule` has no reader in `walk.lm2` (64 writes); `tests/walk_check.lm2` :227 reads it after its
+own call.
+
+Sent to helper: the builder stays as it is; a commit of its own puts `state\named := 0` at the entry of that
+lookup, proved by the same C on the kernel's and the acceptance's sources; the check runs over the acceptance's
+sources too (a name that resolves differently from two places is a thing of small test programs); the STOP of the
+check is the answers only, the state fields are a printed count; the names of the list are compared with an index
+filled locally for the check, so that no container is skipped. Then `block` and `open`, then `before`.

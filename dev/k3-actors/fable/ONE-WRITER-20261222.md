@@ -122,3 +122,10 @@ there the cell is found from the cells and the byte proof tells whether it writt
 line. One difference to expect: `value_start` (`walk_text.lm2` :105-112) takes the first space after the colon as
 the end of the TYPE, so a TYPE whose text holds a space is cut inside the TYPE today; the graph's answer is then
 the right one.
+
+**Corrected by Coder's slice (d57298136, read in `dev/k3-work/coder`, not run by me).** «The item is a record at the
+five places» was wrong for two of them: the held TYPE and the header of a formal are `declaration` cells 620 and
+3,498 times in the kernel (Coder's count). Their parts are what the Printer's `declaration` writes, still by the
+jobs of part E, which is right until slice 4. Coder's proof: the parts compared with the old slices 4,118 times,
+equal; C of the kernel by the old and the new tool byte for byte; twelve named cases. Generations were not run.
+Asked of Coder before the merge: the part is named, not numbered (0 to 5 today).

@@ -1,14 +1,16 @@
 #!/usr/bin/env python3
-# dev/k3-work/mac-haiku/check_numerals.py (mac-haiku, 23 December 2026, for mac, at opus's word): the standing check that the kernel's own
-# sources hold no floating numeral of more than 17 significant digits, because the C text of such a numeral would depend on the platform
-# (ldouble). It reads lmx-dev/kernel-3/kernel/*.lm2: code and data only, not comments and not the text of string literals. A numeral is
-# floating when it has a point or an exponent; its significant digits are those from the first nonzero digit to the last digit written,
-# with the point and the sign not counted. Exit 0 where none is over 17; exit 1, naming file:line for each one.
+# dev/k3-work/mac-haiku/check_numerals.py (mac-haiku, 23 December 2026, for mac, at opus's word): the standing check of the kernel's
+# floating numerals. A numeral is HARMFUL when its value is not exact in double AND it has more than 17 significant digits: its C text
+# would then depend on the platform (ldouble). A numeral that is exact in double passes whatever its digits (2^64 passes); no exception
+# is named. It reads lmx-dev/kernel-3/kernel/*.lm2: code and data only, not comments and not the text of string literals. A floating
+# numeral has a point or an exponent; its significant digits run from the first nonzero digit to the last digit written.
+# Exit 0 where none is harmful; exit 1, naming file:line for each one.
 #   python3 -B dev/k3-work/mac-haiku/check_numerals.py     (from the root of the checkout)
 import glob
 import os
 import re
 import sys
+from fractions import Fraction
 
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", ".."))
 KERNEL = os.path.join(ROOT, "lmx-dev", "kernel-3", "kernel")
@@ -43,28 +45,48 @@ def code_part(line):
 
 def significant_digits(numeral):
     mantissa = re.split(r"[eE]", numeral)[0].rstrip("fFlL")
-    digits = mantissa.replace(".", "").lstrip("0")
-    return len(digits)
+    return len(mantissa.replace(".", "").lstrip("0"))
+
+
+def exact_in_double(numeral):
+    """True when the decimal value of the numeral is exactly one double (the suffix f, F, l or L is not part of the value)."""
+    text = numeral.rstrip("fFlL")
+    try:
+        value = Fraction(text)
+        as_double = float(text)
+    except (ValueError, OverflowError):
+        return False
+    if as_double in (float("inf"), float("-inf")):
+        return False
+    return Fraction(as_double) == value
 
 
 def main():
     files = sorted(glob.glob(os.path.join(KERNEL, "*.lm2")))
-    checked = 0
-    found = []
+    checked = exact = inexact_short = 0
+    harmful = []
     for path in files:
         with open(path, encoding="utf-8") as handle:
             for number, line in enumerate(handle, 1):
                 for match in NUMERAL.finditer(code_part(line)):
+                    text = match.group(1)
                     checked += 1
-                    count = significant_digits(match.group(1))
-                    if count > LIMIT:
-                        found.append((os.path.relpath(path, ROOT), number, match.group(1), count))
-    for rel, number, text, count in found:
-        print(f"{rel}:{number}: {text} has {count} significant digits (more than {LIMIT})")
-    if found:
-        print(f"FAILS: {len(found)} numeral(s) over {LIMIT} significant digits in {len(files)} file(s)")
+                    if exact_in_double(text):
+                        exact += 1
+                        continue
+                    digits = significant_digits(text)
+                    if digits > LIMIT:
+                        harmful.append((os.path.relpath(path, ROOT), number, text, digits))
+                    else:
+                        inexact_short += 1
+    for rel, number, text, digits in harmful:
+        print(f"{rel}:{number}: {text} is not exact in double and has {digits} significant digits (more than {LIMIT})")
+    print(f"numerals: {checked} in {len(files)} files; exact in double: {exact}; not exact, {LIMIT} digits or fewer: {inexact_short}; "
+          f"harmful: {len(harmful)}")
+    if harmful:
+        print("FAILS")
         return 1
-    print(f"passes: {checked} floating numeral(s) in {len(files)} file(s) of lmx-dev/kernel-3/kernel, none over {LIMIT} significant digits")
+    print("passes")
     return 0
 
 

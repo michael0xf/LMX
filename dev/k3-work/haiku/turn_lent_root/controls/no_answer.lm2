@@ -1,0 +1,132 @@
+# NEGATIVE CONTROL (haiku, 23 December 2026): the runner gives the turn back without its answer (the posting of the answer is skipped:
+# 'if: answer = 0', the return of the turn still follows). Expected: exit 2 with 'the second turn finds the mark alone'.
+include: "<stddef.h>"
+
+# The lent turn with the root as the lender (haiku, for fifth's slice 2 of the turn boundary: the written main's `another` in kernel/stub.lm2
+# and kernel/unit.lm2). The first turn of the root R0 starts a runner B on its own lane, puts a mark into its own inbox, builds a letter for B,
+# lends its turn to B (Schedule\item_runner_letter_donor\lend) and ends with sys.endturn(). The written main posts the letter to B and waits
+# until B gives the turn back (Schedule\item_to_int_lent\returned); then R0 starts again from its entry. The second turn finds in its inbox the
+# mark and the answer of B (two letters) and ends the program with 0; a second turn with the mark alone is a FAIL line with exit 2.
+
+TurnLentRoot:
+    import: @layout
+    return: int
+    run:
+        root :@KernelLmx Thread\ref_lmx\current()
+        arena :@KernelArena Thread\item_to_ref_KernelArena\arena(root)
+        # the letters in the root's own inbox: none in the first turn; the mark and the answer in the second
+        count :int 0
+        while: 1
+            taken :@KernelLmx ThreadMail\item_queue_to_ref_lmx\take(root Post\lane\inbox)
+            if: taken = 0
+                break
+            count := count + 1
+        if: count = 0
+            # the first turn: the runner, the mark, the letter for the runner, the lend of the root's turn, and the end of this turn
+            runner_body :@Calls\Body @(TurnLentRoot\serve_body\run)
+            # the root made by the written main has no array of children yet (thread.lm2 children_open); a child is added to a parent with one
+            if: Thread\item_to_ref_lmx\children(root) = 0 && Thread\arena_graph_limit_view\arena_item\children_open(arena root) != Thread\status\ok
+                Platform\text\line("turn lent root: FAIL the children of the root could not be opened")
+                return: 5
+            # the root made by the stub has no mailbox either (stub.lm2, begin): the test opens it as thread.lm2 create does, for the mark and the answer
+            root_fields :@ThreadFields Thread\item_to_ref_ThreadFields\fields(root)
+            if: root_fields = 0
+                return: 12
+            if: (root_fields\mail)@ = 0
+                mailbox :@KernelLmx Post\arena\create(arena)
+                (root_fields\mail)@ := mailbox
+            if: (root_fields\mail)@ = 0
+                Platform\text\line("turn lent root: FAIL the root's mailbox could not be opened")
+                return: 13
+            if: TurnLentRoot\spawn\run(arena root runner_body) != 0
+                Platform\text\line("turn lent root: FAIL the runner could not be started")
+                return: 6
+            children :size_t Thread\item_to_size_t\count(root)
+            if: children = 0U
+                Platform\text\line("turn lent root: FAIL the root has no child after the runner was started")
+                return: 7
+            # the runner is the last child of the root: the one that was just added
+            runner :@KernelLmx Thread\item_index\at(root (children - 1U))
+            if: runner = 0
+                Platform\text\line("turn lent root: FAIL no runner found among the children of the root")
+                return: 7
+            # the mark: a letter in the root's own inbox, posted before the turn is lent
+            mark_donor :@KernelArena Message\canonical_chunk_size\open(Types\arena_to_ref_KernelArena\canonical(arena), arena\chunk_size)
+            if: mark_donor = 0
+                return: 8
+            mark_request :@KernelLmx Graph\arena_parent_count\create(mark_donor 0 0U)
+            mark :@KernelLmx Deliver\arena_destination_payload\create(mark_donor root mark_request)
+            if: mark = 0 || ThreadMail\arena_item_target_donor_queue\accept(arena root mark mark_donor Post\lane\inbox) != Post\status\ok
+                Platform\text\line("turn lent root: FAIL the mark could not be posted to the root's own inbox")
+                return: 9
+            # the letter for the runner, and the lend of the root's turn to it
+            lend_donor :@KernelArena Message\canonical_chunk_size\open(Types\arena_to_ref_KernelArena\canonical(arena), arena\chunk_size)
+            if: lend_donor = 0
+                return: 10
+            lend_request :@KernelLmx Graph\arena_parent_count\create(lend_donor 0 0U)
+            letter :@KernelLmx Deliver\arena_destination_payload\create(lend_donor root lend_request)
+            schedule :@KernelLmx Thread\item_to_ref_lmx\schedule(root)
+            if: letter = 0 || schedule = 0 || Schedule\item_runner_letter_donor\lend(schedule runner letter lend_donor) != 0
+                Platform\text\line("turn lent root: FAIL the lend of the root's turn was refused")
+                return: 11
+            sys.endturn()
+            return: 0
+        # a later turn: the mark and the answer of the runner are both in the inbox
+        if: count = 1
+            Platform\text\line("turn lent root: FAIL the second turn finds the mark alone: the answer of the runner did not come back")
+            return: 2
+        Platform\text\line("turn lent root: PASS the second turn stands after the lend, with the mark and the answer in its inbox")
+        return: 0
+    # a child of the root on its own lane, with the body given (as in turn_lent.lm2 and ParserService start)
+    spawn:
+        arena :@KernelArena
+        @KernelLmx: parent
+        body :@Calls\Body
+        return: int
+        run:
+            own :@KernelArena Message\canonical_chunk_size\open(Types\arena_to_ref_KernelArena\canonical(arena), arena\chunk_size)
+            if: own = 0
+                return: 1
+            graph :@KernelLmx Graph\arena_parent_count\create(own 0 0U)
+            child :@KernelLmx Thread\arena_graph_limit\create(own graph (cast: (ulong) -1))
+            if: graph = 0 || child = 0
+                Ownership\arena\release(own)
+                return: 2
+            if: Calls\arena_graph_body\put(own graph body) != 0 || Thread\arena_parent_child\add(arena parent child) != Thread\status\ok
+                Ownership\arena\release(own)
+                return: 3
+            schedule :@KernelLmx Thread\item_to_ref_lmx\schedule(child)
+            if: Schedule\item_now\wait(schedule Clock\ulong\now()) != 0
+                return: 4
+            return: RunningLane\arena_schedule\start(own schedule)
+    # the runner: every letter in its inbox is answered in the asker's inbox, then the turn goes back to the asker
+    serve_body:
+        arena :@KernelArena
+        lexical :@KernelLmx
+        result :@int
+        return: int
+        run:
+            service :@KernelLmx Thread\ref_lmx\current()
+            while: 1
+                letter :@KernelLmx ThreadMail\item_queue_to_ref_lmx\take(service Post\lane\inbox)
+                if: letter = 0
+                    break
+                asker :@KernelLmx Deliver\letter\read(letter)
+                if: asker = 0
+                    Platform\text\line("turn lent root: FAIL the letter came without its asker")
+                    return: 1
+                Platform\text\line("turn lent root: the runner got the letter of the lent turn")
+                service_arena :@KernelArena Thread\item_to_ref_KernelArena\arena(service)
+                donor :@KernelArena Message\canonical_chunk_size\open(Types\arena_to_ref_KernelArena\canonical(service_arena), service_arena\chunk_size)
+                if: donor = 0
+                    return: 2
+                request :@KernelLmx Graph\arena_parent_count\create(donor 0 0U)
+                answer :@KernelLmx Deliver\arena_destination_payload\create(donor service request)
+                if: answer = 0
+                    return: 3
+                schedule :@KernelLmx Thread\item_to_ref_lmx\schedule(asker)
+                if: Schedule\item_to_int_lent\returned(schedule) != 0
+                    return: 4
+            return: 0
+
+TurnLentRoot\run()

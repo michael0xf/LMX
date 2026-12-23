@@ -1,0 +1,16 @@
+include: "<stddef.h>"
+
+# expect: 0 (ruling §2 in a group: a dynamic receiver takes an empty source's length, 0; the second takes its source of length 2)
+LenGroupDynamicFromEmpty:
+    import: @layout
+    return: int
+    run:
+        p :[]int [1 2 3]
+        t :[0]int
+        x :[]int [7 8]
+        y :[2]int [9 9]
+        (p x) := (t y)
+        if: length(p) != 0U || x[0] != 9
+            return: 1
+        return: 0
+end: LenGroupDynamicFromEmpty

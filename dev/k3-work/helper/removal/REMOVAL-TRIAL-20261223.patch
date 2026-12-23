@@ -1,0 +1,270 @@
+diff --git a/lmx-dev/kernel-3/kernel/conversion_index.lm2 b/lmx-dev/kernel-3/kernel/conversion_index.lm2
+--- a/lmx-dev/kernel-3/kernel/conversion_index.lm2
++++ b/lmx-dev/kernel-3/kernel/conversion_index.lm2
+@@ -126,18 +126,6 @@
+         ---
+         head_index:
+             @@: head index
+-            # the buckets made again from the rows of head, after rows left it (a revert, a collection)
+-            rechain:
+-                buckets :@KernelLmx (cast: (@KernelLmx) index@)
+-                if: buckets = 0
+-                    return
+-                Memory\destination_value_count\fill(buckets\storage 0 length(buckets) * sizeof(@))
+-                row :@KernelLmx (cast: (@KernelLmx) head@)
+-                while: row != 0
+-                    ConversionIndex\buckets_row\put(buckets row)
+-                    fields :@KernelIndexedAssociationFields (cast: (@KernelIndexedAssociationFields) row\storage)
+-                    row := (cast: (@KernelLmx) (fields\next)@)
+-                ---
+         ---
+         arena_head_index_row:
+             arena :@KernelArena
+diff --git a/lmx-dev/kernel-3/kernel/graph_put.lm2 b/lmx-dev/kernel-3/kernel/graph_put.lm2
+--- a/lmx-dev/kernel-3/kernel/graph_put.lm2
++++ b/lmx-dev/kernel-3/kernel/graph_put.lm2
+@@ -869,19 +869,6 @@
+             size_t: b0 b1 b2 b3
+             name :@char
+             return: int
+-            # a real of 4 bytes given one by one, the least significant first, into a record that holds as many: the bytes of a real are all that a text of the language may not spell; named by the text
+-            real4:
+-                bytes :@char (cast: (@char) Memory\count_size\allocate(4U 1U))
+-                if: bytes = 0
+-                    put\failed := put\failed + 1
+-                    return: 1
+-                bytes[0] := (cast: (char) b0)
+-                bytes[1] := (cast: (char) b1)
+-                bytes[2] := (cast: (char) b2)
+-                bytes[3] := (cast: (char) b3)
+-                made :@byte Records\arena_description_source\write(put\arena GraphPut\arena_held_index\type(put\arena put\held type) bytes)
+-                Memory\address\free(bytes)
+-                return: GraphPut\put_object_text\cell(put (cast: (@) made) name)
+             ---
+         put_type_b0_b1_b2_b3_b4_b5_b6_b7_name:
+             put :@GraphPutState
+@@ -889,23 +876,6 @@
+             size_t: b0 b1 b2 b3 b4 b5 b6 b7
+             name :@char
+             return: int
+-            # a real of 8 bytes given one by one, the least significant first, into a record that holds as many: the bytes of a real are all that a text of the language may not spell; named by the text
+-            real8:
+-                bytes :@char (cast: (@char) Memory\count_size\allocate(8U 1U))
+-                if: bytes = 0
+-                    put\failed := put\failed + 1
+-                    return: 1
+-                bytes[0] := (cast: (char) b0)
+-                bytes[1] := (cast: (char) b1)
+-                bytes[2] := (cast: (char) b2)
+-                bytes[3] := (cast: (char) b3)
+-                bytes[4] := (cast: (char) b4)
+-                bytes[5] := (cast: (char) b5)
+-                bytes[6] := (cast: (char) b6)
+-                bytes[7] := (cast: (char) b7)
+-                made :@byte Records\arena_description_source\write(put\arena GraphPut\arena_held_index\type(put\arena put\held type) bytes)
+-                Memory\address\free(bytes)
+-                return: GraphPut\put_object_text\cell(put (cast: (@) made) name)
+             ---
+         put_type_b0_b1_b2_b3_b4_b5_b6_b7_b8_b9_b10_b11_b12_b13_b14_b15_name:
+             put :@GraphPutState
+@@ -913,31 +883,6 @@
+             size_t: b0 b1 b2 b3 b4 b5 b6 b7 b8 b9 b10 b11 b12 b13 b14 b15
+             name :@char
+             return: int
+-            # a real of 16 bytes given one by one, the least significant first, into a record that holds as many: the bytes of a real are all that a text of the language may not spell; named by the text
+-            real16:
+-                bytes :@char (cast: (@char) Memory\count_size\allocate(16U 1U))
+-                if: bytes = 0
+-                    put\failed := put\failed + 1
+-                    return: 1
+-                bytes[0] := (cast: (char) b0)
+-                bytes[1] := (cast: (char) b1)
+-                bytes[2] := (cast: (char) b2)
+-                bytes[3] := (cast: (char) b3)
+-                bytes[4] := (cast: (char) b4)
+-                bytes[5] := (cast: (char) b5)
+-                bytes[6] := (cast: (char) b6)
+-                bytes[7] := (cast: (char) b7)
+-                bytes[8] := (cast: (char) b8)
+-                bytes[9] := (cast: (char) b9)
+-                bytes[10] := (cast: (char) b10)
+-                bytes[11] := (cast: (char) b11)
+-                bytes[12] := (cast: (char) b12)
+-                bytes[13] := (cast: (char) b13)
+-                bytes[14] := (cast: (char) b14)
+-                bytes[15] := (cast: (char) b15)
+-                made :@byte Records\arena_description_source\write(put\arena GraphPut\arena_held_index\type(put\arena put\held type) bytes)
+-                Memory\address\free(bytes)
+-                return: GraphPut\put_object_text\cell(put (cast: (@) made) name)
+             ---
+         put_type_count_capacity_reserved_name:
+             put :@GraphPutState
+diff --git a/lmx-dev/kernel-3/kernel/memory.lm2 b/lmx-dev/kernel-3/kernel/memory.lm2
+--- a/lmx-dev/kernel-3/kernel/memory.lm2
++++ b/lmx-dev/kernel-3/kernel/memory.lm2
+@@ -391,8 +391,6 @@
+             return: int
+             digits:
+                 return: c.snprintf(buffer count "%.*Lg" precision value)
+-            hexadecimal:
+-                return: c.snprintf(buffer count "%La" value)
+             ---
+         count_size:
+             size_t: count size
+diff --git a/lmx-dev/kernel-3/kernel/operand.lm2 b/lmx-dev/kernel-3/kernel/operand.lm2
+--- a/lmx-dev/kernel-3/kernel/operand.lm2
++++ b/lmx-dev/kernel-3/kernel/operand.lm2
+@@ -3,11 +3,6 @@
+ immutable:
+     Operand:
+         import: @layout
+-        class:
+-            absent :int 0
+-            operation :int 1
+-            type :int 2
+-            value :int 3
+         ---
+         # Bit masks for syntactic uses, never templates of user methods.
+         uses:
+@@ -73,14 +68,3 @@
+         left_right_allowed_to_int:
+             int: left right allowed
+             return: int
+-            # Candidate availability is checked only after the frontend selected
+-            # adjacency/fixity. It cannot turn an unspaced binary sign into infix.
+-            usage:
+-                if: left = Operand\class\value
+-                    if: right = Operand\class\value && (allowed & Operand\uses\infix) != 0
+-                        return: Operand\uses\infix
+-                    if: (allowed & Operand\uses\suffix) != 0
+-                        return: Operand\uses\suffix
+-                if: right = Operand\class\value
+-                    return: allowed & Operand\uses\prefix
+-                return: 0
+diff --git a/lmx-dev/kernel-3/kernel/unit.lm2 b/lmx-dev/kernel-3/kernel/unit.lm2
+--- a/lmx-dev/kernel-3/kernel/unit.lm2
++++ b/lmx-dev/kernel-3/kernel/unit.lm2
+@@ -994,74 +994,6 @@
+             holder :@KernelLmx
+             key :@LowerText
+             return: int
+-            # the Structures of a file: each one that is no include and no end is a module, and the Structures of a module are its groups; 0, or 1 where memory is short
+-            # a measure of the operations a search of a name is made of, in microbenchmarks over the cells of the root (LMX_WALK_BENCH): each operation is repeated on each cell, and one line B tells its name,
+-            # the ticks it took and how many times it ran
+-            bench:
+-                arena :@KernelArena state\arena
+-                slots :@@ (cast: (@@) holder\storage)
+-                rounds :size_t 2000U
+-                benchstatus :int 0
+-                benchtable :@KernelNameIndex Names\arena_to_ref_name_index\addresses(arena)
+-                size_t: op := 0U, round := 0U, at := 0U, count := 0U, sink := 0U
+-                while: op < 15U
+-                    started :ulong Clock\ulong\now()
+-                    count := 0U
+-                    round := 0U
+-                    while: round < rounds
+-                        at := 0U
+-                        while: at < length(holder)
+-                            cell :@@ (slots + at)
+-                            if: op = 0U
+-                                sink := sink + (cast: (size_t) Printer\arena_place\field(arena cell))
+-                            if: op = 1U
+-                                sink := sink + (cast: (size_t) (Names\arena_slot\lookup(arena cell) != 0))
+-                            if: op = 2U
+-                                state\wanted := 0
+-                                sink := sink + (cast: (size_t) Walk\state_slot_limit_to_int\headed(state cell (cast: (size_t) -1)))
+-                            if: op = 3U
+-                                sink := sink + (cast: (size_t) Records\value\type_of((cast: (@byte) cell@)))
+-                            if: op = 4U
+-                                sink := sink + (cast: (size_t) Modifiers\arena_name_to_int\modifier(arena Names\arena_slot\lookup(arena cell)))
+-                            if: op = 5U
+-                                sink := sink + (cast: (size_t) Builder\arena_head_status_to_ref_lmx\classify(arena Names\arena_slot\lookup(arena cell) @benchstatus 0 0 0))
+-                            if: op = 6U
+-                                sink := sink + (cast: (size_t) Types\arena_spelling\system(arena Names\arena_slot\lookup(arena cell)))
+-                            if: op = 7U
+-                                sink := sink + (cast: (size_t) Printer\arena_name\composite(arena Names\arena_slot\lookup(arena cell)))
+-                            if: op = 8U
+-                                sink := sink + Builder\word\ats(Names\arena_slot\lookup(arena cell))
+-                            if: op = 9U
+-                                sink := sink + 1U
+-                            if: op = 10U
+-                                sink := sink + Names\address_to_size_t\hash(cell@)
+-                            if: op = 11U
+-                                sink := sink + (cast: (size_t) Types\arena_to_ref_lmx\structure(arena))
+-                            if: op = 12U
+-                                sink := sink + (cast: (size_t) Names\arena_to_ref_name_index\addresses(arena))
+-                            if: op = 13U
+-                                sink := sink + (cast: (size_t) Names\name_index_address\find(benchtable cell@))
+-                            if: op = 14U
+-                                sink := sink + (cast: (size_t) Names\arena_address_row\find(arena cell@))
+-                            count := count + 1U
+-                            at := at + 1U
+-                        round := round + 1U
+-                    line :@LowerText LowerOut\to_ref_text\new()
+-                    if: line = 0
+-                        return: 1
+-                    LowerOut\text_word_to_int\add(line "BENCH|op")
+-                    LowerOut\text_number_to_int\write(line op)
+-                    LowerOut\text_char_to_int\put(line '|')
+-                    LowerOut\text_number_to_int\write(line (cast: (size_t) (Clock\ulong\now() - started)))
+-                    LowerOut\text_char_to_int\put(line '|')
+-                    LowerOut\text_number_to_int\write(line count)
+-                    LowerOut\text_char_to_int\put(line '|')
+-                    LowerOut\text_number_to_int\write(line sink)
+-                    if: state\lines != 0
+-                        Platform\text\line(line\bytes)
+-                    LowerOut\text_to_int\release(line)
+-                    op := op + 1U
+-                return: 0
+             modules:
+                 arena :@KernelArena state\arena
+                 slots :@@ (cast: (@@) holder\storage)
+@@ -1760,15 +1692,6 @@
+             state :@WalkState
+             key :@char
+             return: int
+-            # how many words the key has after its module and before the end: the count of its bars `module|group|` is 2, `module|group|method` is 2, `module|group|nested|method` is 3
+-            bars:
+-                count :size_t 0U
+-                at :size_t 0U
+-                while: key[at] != 0
+-                    if: key[at] = '|'
+-                        count := count + 1U
+-                    at := at + 1U
+-                return: (cast: (int) count)
+             # whether the group of a key `module|group|…` is one of the words of LMX_FLAT_GROUPS (words parted by spaces or ;): the groups whose methods the unit holds; 0 where none is named
+             selected:
+                 groups :@char state\groups
+diff --git a/lmx-dev/kernel-3/kernel/unit_check.lm2 b/lmx-dev/kernel-3/kernel/unit_check.lm2
+--- a/lmx-dev/kernel-3/kernel/unit_check.lm2
++++ b/lmx-dev/kernel-3/kernel/unit_check.lm2
+@@ -10,10 +10,6 @@
+             text :@char
+             count :size_t
+             return: int
+-            # how many calls of the text name a function that is declared at no line start; the first of them is told by its offset (state of the caller: first and width). The names are looked up by a
+-            # 64-bit hash in a table of open addressing sized by the names found; no recursion
+-            undefined:
+-                return: UnitCheck\text_count_first_width_to_int\find(text count 0 0)
+         ---
+         text_count_first_width_to_int:
+             text :@char
+diff --git a/lmx-dev/kernel-3/kernel/walk_text.lm2 b/lmx-dev/kernel-3/kernel/walk_text.lm2
+--- a/lmx-dev/kernel-3/kernel/walk_text.lm2
++++ b/lmx-dev/kernel-3/kernel/walk_text.lm2
+@@ -143,15 +143,6 @@
+                 if: Printer\arena_place\field(arena slot) != Printer\field\record
+                     return: 2
+                 return: WalkText\arena_type_text_to_int\spelled(arena WalkText\arena_slot_to_lmx\recorded(arena slot) out)
+-            # whether the item at slot is a text, a literal written between double quotes: the record of a typed local that holds one keeps no length of it (it
+-            # holds the address of its characters), so such a value is written as a cast takes it, TYPE name cast: (TYPE) "text"; 1, or 0
+-            text_literal:
+-                if: Printer\arena_place\field(arena slot) != Printer\field\literal
+-                    return: 0
+-                spelled :@KernelLmx WalkText\arena_slot_to_lmx\item(arena slot)
+-                if: spelled = 0 || length(spelled) = 0U
+-                    return: 0
+-                return: (cast: (int) ((cast: (@char) spelled\storage)[0] = '\"'))
+             value_text:
+                 # a Frame place has its value as the second field of its body, a literal
+                 if: Printer\arena_place\field(arena slot) = Printer\field\frame

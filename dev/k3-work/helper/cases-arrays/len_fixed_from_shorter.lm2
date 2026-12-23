@@ -1,0 +1,14 @@
+include: "<stddef.h>"
+
+# expect: 0 (ruling §1: fixed 5 from fixed 3 — the first three change, the last two stay)
+LenFixedFromShorter:
+    import: @layout
+    return: int
+    run:
+        a :[5]int [1 2 3 4 5]
+        b :[3]int [6 7 8]
+        a := b
+        if: a[0] != 6 || a[2] != 8 || a[3] != 4 || a[4] != 5
+            return: 1
+        return: 0
+end: LenFixedFromShorter

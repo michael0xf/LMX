@@ -1,0 +1,14 @@
+include: "<stddef.h>"
+
+# expect: 0 (a group of double Arrays exchanges elements; the rule #group-assign)
+GroupDouble:
+    import: @layout
+    return: int
+    run:
+        a :[2]double [1.5 2.5]
+        b :[2]double [3.5 4.5]
+        (a b) := (b a)
+        if: a[0] != 3.5 || b[0] != 1.5
+            return: 1
+        return: 0
+end: GroupDouble

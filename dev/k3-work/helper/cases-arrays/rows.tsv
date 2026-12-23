@@ -1,0 +1,22 @@
+case	file	entry	expected	note
+group_arrays_count	group_arrays_count.lm2	GroupArraysCount\run	refused:11	two Arrays at the left, one value at the right (count, #group-assign)
+group_arrays_mixed	group_arrays_mixed.lm2	GroupArraysMixed\run	0	Array, scalar, Array exchanged around a scalar
+group_char	group_char.lm2	GroupChar\run	0	char Arrays exchanged
+group_double	group_double.lm2	GroupDouble\run	0	double Arrays exchanged
+group_size_t	group_size_t.lm2	GroupSizeT\run	0	size_t Arrays exchanged
+group_lengths_differ	group_lengths_differ.lm2	GroupLengthsDiffer\run	refused:11	[3] and [2]: the [2] would receive the longer [3]
+group_types_int_char	group_types_int_char.lm2	GroupTypesIntChar\run	refused:11	element TYPE int and char, length known (LMX_semantics.en.md:1848)
+group_types_int_double	group_types_int_double.lm2	GroupTypesIntDouble\run	refused:11	element TYPE int and double, length known (:1848)
+group_two_dimensions	group_two_dimensions.lm2	GroupTwoDimensions\run	0	[2][2]int exchanged
+group_same_array_twice	group_same_array_twice.lm2	GroupSameTwice\run	0	one Array named twice on the right
+group_empty_length	group_empty_length.lm2	GroupEmptyLength\run	0	empty fixed Arrays exchanged, if the form allows
+len_fixed_same	len_fixed_same.lm2	LenFixedSame\run	0	ruling §1: fixed 5 from fixed 5
+len_fixed_from_shorter	len_fixed_from_shorter.lm2	LenFixedFromShorter\run	0	ruling §1: fixed 5 from fixed 3, first three change
+len_fixed_from_longer	len_fixed_from_longer.lm2	LenFixedFromLonger\run	refused:11	ruling §1: fixed 5 from fixed 6, refused at translation
+len_dynamic_from_longer	len_dynamic_from_longer.lm2	LenDynamicFromLonger\run	0	ruling §2: dynamic from longer, length grows
+len_dynamic_from_shorter	len_dynamic_from_shorter.lm2	LenDynamicFromShorter\run	0	ruling §2: dynamic from shorter, length shrinks
+len_dynamic_from_empty	len_dynamic_from_empty.lm2	LenDynamicFromEmpty\run	0	ruling §2: dynamic from empty
+len_group_fixed	len_group_fixed.lm2	LenGroupFixed\run	0	ruling §1 in a group: fixed 5 from 5 and from 3
+len_group_fixed_from_longer	len_group_fixed_from_longer.lm2	LenGroupFixedFromLonger\run	refused:11	ruling §1 in a group: fixed 5 from 6
+len_group_dynamic	len_group_dynamic.lm2	LenGroupDynamic\run	0	ruling §2 in a group: one grows, one shrinks
+len_group_dynamic_from_empty	len_group_dynamic_from_empty.lm2	LenGroupDynamicFromEmpty\run	0	ruling §2 in a group: from empty

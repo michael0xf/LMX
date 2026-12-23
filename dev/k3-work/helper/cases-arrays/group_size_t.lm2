@@ -1,0 +1,14 @@
+include: "<stddef.h>"
+
+# expect: 0 (a group of size_t Arrays exchanges elements; the rule #group-assign)
+GroupSizeT:
+    import: @layout
+    return: int
+    run:
+        a :[2]size_t [1U 2U]
+        b :[2]size_t [3U 4U]
+        (a b) := (b a)
+        if: a[0] != 3U || b[0] != 1U
+            return: 1
+        return: 0
+end: GroupSizeT

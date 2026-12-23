@@ -1,0 +1,14 @@
+include: "<stddef.h>"
+
+# expect: 0 (one Array named twice on the right: each right value is a copy held before the first store, so both places take b's elements)
+GroupSameTwice:
+    import: @layout
+    return: int
+    run:
+        a :[2]int [1 2]
+        b :[2]int [3 4]
+        (a b) := (b b)
+        if: a[0] != 3 || a[1] != 4 || b[0] != 3 || b[1] != 4
+            return: 1
+        return: 0
+end: GroupSameTwice

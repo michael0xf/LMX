@@ -1,0 +1,12 @@
+include: "<stddef.h>"
+
+# expect: refused 11 (a group: the first receives the shorter [2] fine, the second [2] would receive the longer [3]: refused at translation)
+GroupLengthsDiffer:
+    import: @layout
+    return: int
+    run:
+        a :[3]int [1 2 3]
+        b :[2]int [4 5]
+        (a b) := (b a)
+        return: 0
+end: GroupLengthsDiffer

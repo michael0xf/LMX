@@ -1,0 +1,12 @@
+include: "<stddef.h>"
+
+# expect: 0 if the form allows an empty fixed Array; a refusal 15 (not written yet) is data, not a failure of this file
+GroupEmptyLength:
+    import: @layout
+    return: int
+    run:
+        a :[0]int
+        b :[0]int
+        (a b) := (b a)
+        return: 0
+end: GroupEmptyLength

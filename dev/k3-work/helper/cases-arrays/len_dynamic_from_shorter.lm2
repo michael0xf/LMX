@@ -1,0 +1,14 @@
+include: "<stddef.h>"
+
+# expect: 0 (ruling §2: a dynamic receiver takes a shorter source's length: it shrinks from 4 to 2)
+LenDynamicFromShorter:
+    import: @layout
+    return: int
+    run:
+        a :[]int [1 2 3 4]
+        b :[2]int [9 8]
+        a := b
+        if: length(a) != 2U || a[0] != 9 || a[1] != 8
+            return: 1
+        return: 0
+end: LenDynamicFromShorter

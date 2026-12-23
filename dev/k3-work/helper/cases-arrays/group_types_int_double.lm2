@@ -1,0 +1,12 @@
+include: "<stddef.h>"
+
+# expect: refused 11 (a group: the element TYPE differs, int and double, with the length known: html/LMX_semantics.en.md:1848)
+GroupTypesIntDouble:
+    import: @layout
+    return: int
+    run:
+        a :[2]int [1 2]
+        b :[2]double [1.5 2.5]
+        (a b) := (b a)
+        return: 0
+end: GroupTypesIntDouble

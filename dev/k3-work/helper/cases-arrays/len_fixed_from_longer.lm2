@@ -1,0 +1,12 @@
+include: "<stddef.h>"
+
+# expect: refused 11 (ruling §1: both lengths known at translation, the longer source is refused: fixed 5 from fixed 6)
+LenFixedFromLonger:
+    import: @layout
+    return: int
+    run:
+        a :[5]int [1 2 3 4 5]
+        b :[6]int [6 7 8 9 10 11]
+        a := b
+        return: 0
+end: LenFixedFromLonger

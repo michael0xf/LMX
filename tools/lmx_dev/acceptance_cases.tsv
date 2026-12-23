@@ -401,3 +401,5 @@ group_arrays_mixed	group_arrays_mixed.lm2	GroupArraysMixed\run	0	Arrays and numb
 group_arrays_count	group_arrays_count.lm2	GroupArraysCount\run	refused:11	an assignment of a group with another number of places
 array_input_shorter	array_input_shorter.lm2	ArrayInputShorter\run	0	an Array of a fixed length takes a shorter one
 refused_array_assign_longer	refused_array_assign_longer.lm2	RefusedArrayAssignLonger\run	refused:11	a shorter Array does not take a longer one
+throws_chain	throws_chain.lm2	ThrowsChain\run	0	a failure and its value through 80 methods that only declare it
+refused_throws_ring	refused_throws_ring.lm2	RefusedThrowsRing\run	refused:15	two lists of failures that copy each other

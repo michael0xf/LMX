@@ -1,0 +1,34 @@
+include: "<stddef.h>"
+
+# an index that holds a path, on a base that is a path: the field, the base and the index stay, the paths of the index are their own (they were read in place of the whole)
+IndexWords:
+    import: @layout
+    word:
+        width :int 6
+        graph :int 4
+IndexPaths:
+    import: @layout
+    same:
+        v :size_t
+        return: size_t
+        look:
+            return: v
+    ---
+    return: int
+    run:
+        b :@WalkState (cast: (@WalkState) Memory\count_size\allocate(1U sizeof(WalkState)))
+        if: b = 0
+            return: 1
+        cells :@size_t (cast: (@size_t) Memory\count_size\allocate(64U sizeof(size_t)))
+        if: cells = 0
+            return: 2
+        b\call_from := cells
+        cells[10] := 77U
+        cells[4] := 5U
+        held :size_t 2U
+        got :size_t b\call_from[(held = 2U ? IndexWords\word\graph : IndexWords\word\width)]
+        if: got != 5U
+            return: 15
+        Memory\address\free(cells)
+        Memory\address\free(b)
+        return: 0

@@ -1,0 +1,29 @@
+include: "<stddef.h>"
+
+# an ordinary catch does not meet sys.endturn (html/LMX_semantics 17.7): its handler is not entered (haiku, 23 December 2026, for fifth's slice 2).
+# Under the new root turns the next turn begins at the entry, which answers 0 from a state of the graph; the first turn is as before.
+EndturnPastState:
+    turns :int 0
+EndturnFailing:
+    n :int
+    return: int
+    run:
+        throws: Broken
+        if: n = 1
+            throw: Broken()
+        sys.endturn()
+        return: 3
+EndturnPastCatch:
+    import: @layout
+    return: int
+    run:
+        if: EndturnPastState\turns != 0
+            return: 0
+        EndturnPastState\turns := 1
+        EndturnFailing\run(0)
+        c.exit(6)
+        catch:
+            Broken:
+                c.exit(7)
+        return: 8
+end: EndturnPastCatch

@@ -1,0 +1,175 @@
+include: "<stddef.h>"
+
+# the receive that asks a method of the program which letter it wants (ThreadMail select): what that method may do with the same box while it is asked. No lock is held at the question
+# the state of the first turn of the entry ends (haiku, 23 December 2026, for fifth's slice 2): the first turn asks the question and is ended by
+# the sys.endturn() of the asked method, as before; the next turn of the root begins at the entry and answers 0 at once, because the place is set.
+# The module is outside immutable:, so that the entry may write its place.
+MailAdmitEndsState:
+    turns :int 0
+MailAdmit:
+    import: @layout
+    return: int
+    # the method ends the turn: the box is not locked at that moment, nothing after the question is reached, and the program answers 0
+    ends:
+        if: MailAdmitEndsState\turns != 0
+            return: 0
+        MailAdmitEndsState\turns := 1
+        arena :@KernelArena 0
+        thread :@KernelLmx out_count_to_ref_lmx\thread(@arena 1)
+        if: thread = 0
+            return: 1
+        selected :@ 0
+        ThreadMail\arena_item_model_admit_result\select(arena thread arena_thread_to_ref_lmx\model(arena thread) @(MailAdmit\arena_payload_model_answer\ends) @selected)
+        c.exit(5)
+        return: 6
+    # the method posts to the box, past the room of its ring: the letter it admits after that is the one received, and the others keep their order
+    posts:
+        arena :@KernelArena 0
+        thread :@KernelLmx out_count_to_ref_lmx\thread(@arena 3)
+        if: thread = 0
+            return: 1
+        selected :@ 0
+        if: ThreadMail\arena_item_model_admit_result\select(arena thread arena_thread_to_ref_lmx\model(arena thread) @(MailAdmit\arena_payload_model_answer\posts) @selected) != Post\status\ok
+            return: 2
+        if: graph_to_int\marker((cast: (@KernelLmx) selected)) != 2
+            return: 9
+        if: ThreadMail\item_queue_to_size_t\count(thread Post\lane\inbox) != 7U
+            return: 3
+        if: graph_to_int\marker(ThreadMail\item\take(thread)) != 1 || graph_to_int\marker(ThreadMail\item\take(thread)) != 3 || graph_to_int\marker(ThreadMail\item\take(thread)) != 4
+            return: 4
+        return: 0
+    # the method takes the first letter out of the box and admits the second: the second is received, never the third that has come to its number
+    takes:
+        arena :@KernelArena 0
+        thread :@KernelLmx out_count_to_ref_lmx\thread(@arena 3)
+        if: thread = 0
+            return: 1
+        selected :@ 0
+        if: ThreadMail\arena_item_model_admit_result\select(arena thread arena_thread_to_ref_lmx\model(arena thread) @(MailAdmit\arena_payload_model_answer\takes) @selected) != Post\status\ok
+            return: 2
+        if: graph_to_int\marker((cast: (@KernelLmx) selected)) != 2
+            return: 9
+        if: ThreadMail\item_queue_to_size_t\count(thread Post\lane\inbox) != 1U || graph_to_int\marker(ThreadMail\item\take(thread)) != 3
+            return: 3
+        return: 0
+    # the method takes the first letter out of the box and refuses the second: the third is asked about too, though it has come to the number of the second
+    skips:
+        arena :@KernelArena 0
+        thread :@KernelLmx out_count_to_ref_lmx\thread(@arena 3)
+        if: thread = 0
+            return: 1
+        selected :@ 0
+        if: ThreadMail\arena_item_model_admit_result\select(arena thread arena_thread_to_ref_lmx\model(arena thread) @(MailAdmit\arena_payload_model_answer\skips) @selected) != Post\status\ok
+            return: 9
+        if: graph_to_int\marker((cast: (@KernelLmx) selected)) != 3
+            return: 2
+        if: ThreadMail\item_queue_to_size_t\count(thread Post\lane\inbox) != 1U || graph_to_int\marker(ThreadMail\item\take(thread)) != 2
+            return: 3
+        return: 0
+    arena_payload_model_answer:
+        arena :@KernelArena
+        @KernelLmx: payload model
+        answer :@int
+        return: int
+        ends:
+            fields :@ThreadFields Thread\item_to_ref_ThreadFields\fields(model)
+            box :@PostFields Post\box_to_ref_PostFields\fields((cast: (@KernelLmx) (fields\mail)@))
+            if: Memory\flag\load(box\monitor_held) != 0
+                c.exit(7)
+            sys.endturn()
+            return: 1
+        posts:
+            answer@ := ThreadMail\decision\no
+            number :int payload_to_int\marker(payload)
+            if: number = 1
+                more :int 4
+                while: more < 9
+                    if: arena_thread_int_to_int\posted(arena model more) != Post\status\ok
+                        return: Post\status\invalid
+                    more := more + 1
+            if: number = 2
+                answer@ := ThreadMail\decision\yes
+            return: Post\status\ok
+        takes:
+            answer@ := ThreadMail\decision\no
+            if: payload_to_int\marker(payload) = 2
+                if: graph_to_int\marker(ThreadMail\item\take(model)) != 1
+                    return: Post\status\invalid
+                answer@ := ThreadMail\decision\yes
+            return: Post\status\ok
+        skips:
+            answer@ := ThreadMail\decision\no
+            number :int payload_to_int\marker(payload)
+            if: number = 2
+                if: graph_to_int\marker(ThreadMail\item\take(model)) != 1
+                    return: Post\status\invalid
+            if: number = 3
+                answer@ := ThreadMail\decision\yes
+            return: Post\status\ok
+    arena_thread_to_ref_lmx:
+        arena :@KernelArena
+        thread :@KernelLmx
+        return: @KernelLmx
+        # what the asked method is given beside the letter: the Thread whose box it is
+        model:
+            return: thread
+    payload_to_int:
+        payload :@KernelLmx
+        return: int
+        marker:
+            held :@int (cast: (@int) Records\owner_index_to_ref\read(payload 0U))
+            if: held = 0
+                return: -1
+            return: held@
+    graph_to_int:
+        graph :@KernelLmx
+        return: int
+        marker:
+            if: graph = 0
+                return: -1
+            return: payload_to_int\marker((cast: (@KernelLmx) Records\owner_index_to_ref\read(graph 1U)))
+    arena_thread_int_to_int:
+        arena :@KernelArena
+        thread :@KernelLmx
+        number :int
+        return: int
+        # a letter in an arena of its own (an arena holds one Message), its graph the pair of itself and a payload that holds the number, posted to the box of the Thread
+        posted:
+            home :@KernelArena Message\canonical_chunk_size\open(Types\arena_to_ref_KernelArena\canonical(arena) 8192U)
+            if: home = 0
+                return: Post\status\full
+            graph :@KernelLmx Graph\arena_parent_count\create(home 0 2U)
+            payload :@KernelLmx Graph\arena_parent_count\create(home graph 1U)
+            value :@byte Records\arena_description_source\write(home Types\arena_to_ref_lmx\integer(home) @number)
+            if: graph = 0 || payload = 0 || value = 0
+                return: Post\status\full
+            if: Graph\arena_owner_index_value\put(home payload 0U value) != 0 || Graph\arena_owner_index_value\put(home, graph, 0U, (cast: (@byte) graph)) != 0 || Graph\arena_owner_index_value\put(home, graph, 1U, (cast: (@byte) payload)) != 0
+                return: Post\status\invalid
+            letter :@KernelLmx Message\arena_graph\plain(home graph)
+            if: letter = 0
+                return: Post\status\invalid
+            fields :@ThreadFields Thread\item_to_ref_ThreadFields\fields(thread)
+            return: Post\arena_box_target_donor\accept(arena, (cast: (@KernelLmx) (fields\mail)@), letter, home)
+    out_count_to_ref_lmx:
+        out :@@KernelArena
+        count :int
+        return: @KernelLmx
+        # a Thread of an arena of its own with the letters 1 to count in its box
+        thread:
+            canonical :@KernelArena Message\chunk_size\open(8192U)
+            if: canonical = 0
+                return: 0
+            arena :@KernelArena Message\canonical_chunk_size\open(canonical 8192U)
+            if: arena = 0
+                return: 0
+            made :@KernelLmx Thread\arena_graph_limit\create(arena Graph\arena_parent_count\create(arena 0 0U) 10000U)
+            if: made = 0
+                return: 0
+            at :int 1
+            while: at <= count
+                if: arena_thread_int_to_int\posted(arena made at) != Post\status\ok
+                    return: 0
+                at := at + 1
+            out@ := arena
+            return: made
+end: MailAdmit

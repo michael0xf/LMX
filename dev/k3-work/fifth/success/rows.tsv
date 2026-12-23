@@ -1,0 +1,2 @@
+success_write	success_write.lm2	SuccessWriteCheck\run	0	success := 1 then sys.endturn(): the root gets no further turn, exit 0
+success_local	success_local.lm2	SuccessLocal\run	5	a local named success wins over the Thread cell

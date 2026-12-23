@@ -99,3 +99,10 @@ Not simple: the three bodies of the bell; the one method for each of the three c
 
 WASM, where a program has one thread of the machine. Whether a box's lock should itself sleep instead of spinning:
 it is held for a few instructions, and nothing shows that it must.
+
+## A number that puts it first (Opus, 23 Dec; not mine)
+
+On Windows the service that hands the text of a source takes about 49 ms for each source, spread evenly over 1958
+of them, where Linux takes a small part of that: Windows sleeps in steps of 15.6 ms, so a wait of «1 ms» three
+times a source is just that. That is about a minute and a half of sleeping in one run. **The bell goes before the
+other mends of the start.**

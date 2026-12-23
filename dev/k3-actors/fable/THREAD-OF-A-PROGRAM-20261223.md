@@ -73,3 +73,22 @@ Its name and the spelling of its inputs are his. Nothing else is asked of him he
 calls to make a Thread, with their inputs (it is what the creating operation will do inside); our patterns that use
 `post` sorted by which forms each needs.
 Not simple: slices 2 and 3.
+
+## The three programs, run (haiku, main 403527b99, the tool of generation 3; `dev/k3-work/haiku/fable_three/`; not mine)
+
+1. **Turns of the root:** translated and built; it ends at the FIRST `sys.endturn()` with exit 0 and the place
+   holding 1, where the book gives 3. The interpreter answers 0. So a written program has one turn, and a turn that
+   is ended without `success` is reported as a program that ended well.
+2. **`post` in a method's body:** the translator refuses with code 11 and the words «the local is read before
+   anything gives it a value», naming `value`, «in the root of the file». That is not the cause: it has walked the
+   lines inside `post:` as ordinary calls and met `Sink\accept` with its input left out. **The form `post` is not
+   known and is not named as unknown.** The interpreter: «a call of what is not one method of the program is not
+   interpreted yet».
+3. **`send` to the parent:** the translator refuses honestly, code 15, «a form is not written yet: call_method
+   send». No message with exit_code 7. The interpreter: the same sentence as in 2.
+
+What they add to the slices:
+- to slice 2: after `sys.endturn()` the root gets its next turn; and the end of the program is the end of the root
+  Thread, by `success := 1` or by a stop, not by the end of its first turn;
+- a small one before slice 3: `post:`, `ask:`, `answer:` are refused by their own names («not written yet») until
+  they are written, so that no program is refused for a cause it does not have.

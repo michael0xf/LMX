@@ -263,4 +263,13 @@ refused_unknown_type_pointer	refused_unknown_type_pointer.lm2	RefusedUnknownType
 splice_check	splice_check.lm2	SpliceCheck\check\run	0	the join of two marked C texts
 nested_same_name	nested_same_name.lm2	NestedSameName\run	0	a path call of an outer group's method of the caller's own name
 element_copy	element_copy.lm2	ElementCopy\run	0	a copy into an element of an Array of Structures held by value
+int_family	family/int_family.lm2	IntFamily\run	0	the matrix of int: every operator and place, each cell against the value the books give (haiku)
+int_control	control/int_control.lm2	IntFamily\run	1	its control: one expected value changed, one line that names the cell
+pointer_family	family/pointer_family.lm2	PointerFamily\run	0	the matrix of pointer: every operator and place, each cell against the value the books give (haiku)
+pointer_control	control/pointer_control.lm2	PointerFamily\run	1	its control: one expected value changed, one line that names the cell
+double_family	family/double_family.lm2	DoubleFamily\run	0	the matrix of double: every operator and place, each cell against the value the books give (haiku)
+double_control	control/double_control.lm2	DoubleFamily\run	1	its control: one expected value changed, one line that names the cell
+int_pow	single/int_pow_L.lm2	Cell\run	refused:15	the power of int waits for the author (LMX_blog/q/current)
+double_pow	single/double_dpow_L.lm2	Cell\run	refused:15	the power of double waits for the author
 element_list	element_list.lm2	ElementList\run	0	a written list of an Array of Structures held by value
+index_paths	index_paths.lm2	IndexPaths\run	0	a path in the index of a path's element keeps the base, the field and the index

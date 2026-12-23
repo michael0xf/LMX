@@ -5626,8 +5626,24 @@ immutable:
                 if: Walk\state_size_to_int\grown(state 1U) != 0
                     return: Walk\state_form_to_int\note(state "depth")
                 at :@WalkType Walk\state_to_ref_type\cell(state)
+                # the index is typed inside a path that is not finished: a path in it (`a\b[W\x\y]`) names places of its own, which must not stand for the outer path's (the outer one was
+                # written as the read of the last path of its index, the base, the field and the index gone, with no word from TinyCC)
+                kept_path_cell :@@ state\path_cell
+                kept_path_owner :@KernelLmx state\path_owner
+                kept_first_cell :@@ state\first_cell
+                kept_first_owner :@KernelLmx state\first_owner
+                kept_container :@KernelLmx state\container
+                kept_method_ref :@KernelLmx state\method_ref
+                kept_callee :@KernelLmx state\callee
                 outcome :int Walk\state_slot_out_to_int\type(state (cast: (@@) holder\storage) at)
                 state\top := state\top - 1U
+                state\path_cell := kept_path_cell
+                state\path_owner := kept_path_owner
+                state\first_cell := kept_first_cell
+                state\first_owner := kept_first_owner
+                state\container := kept_container
+                state\method_ref := kept_method_ref
+                state\callee := kept_callee
                 if: outcome != 0
                     return: outcome
                 out\sort := Operations\sorts\value
@@ -5700,8 +5716,23 @@ immutable:
                 if: Walk\state_size_to_int\grown(state 1U) != 0
                     return: Walk\state_form_to_int\note(state "depth")
                 at :@WalkType Walk\state_to_ref_type\cell(state)
+                # the index is typed inside a path that is not finished: a path in it names places of its own, which must not stand for the outer path's
+                kept_path_cell :@@ state\path_cell
+                kept_path_owner :@KernelLmx state\path_owner
+                kept_first_cell :@@ state\first_cell
+                kept_first_owner :@KernelLmx state\first_owner
+                kept_container :@KernelLmx state\container
+                kept_method_ref :@KernelLmx state\method_ref
+                kept_callee :@KernelLmx state\callee
                 outcome :int Walk\state_slot_out_to_int\type(state (cast: (@@) holder\storage) at)
                 state\top := state\top - 1U
+                state\path_cell := kept_path_cell
+                state\path_owner := kept_path_owner
+                state\first_cell := kept_first_cell
+                state\first_owner := kept_first_owner
+                state\container := kept_container
+                state\method_ref := kept_method_ref
+                state\callee := kept_callee
                 if: outcome != 0
                     return: outcome
                 held :@KernelLmx Walk\state_head_to_ref_lmx\pointed(state Names\arena_bytes_count\intern(arena "@KernelLmx" 10U))
@@ -7511,8 +7542,23 @@ immutable:
                 if: Walk\state_size_to_int\grown(state 1U) != 0
                     return: Walk\state_form_to_int\note(state "depth")
                 at :@WalkType Walk\state_to_ref_type\cell(state)
+                # the index is typed inside a path that is not finished: a path in it names places of its own, which must not stand for the outer path's
+                kept_path_cell :@@ state\path_cell
+                kept_path_owner :@KernelLmx state\path_owner
+                kept_first_cell :@@ state\first_cell
+                kept_first_owner :@KernelLmx state\first_owner
+                kept_container :@KernelLmx state\container
+                kept_method_ref :@KernelLmx state\method_ref
+                kept_callee :@KernelLmx state\callee
                 outcome :int Walk\state_slot_out_to_int\type(state (cast: (@@) holder\storage) at)
                 state\top := state\top - 1U
+                state\path_cell := kept_path_cell
+                state\path_owner := kept_path_owner
+                state\first_cell := kept_first_cell
+                state\first_owner := kept_first_owner
+                state\container := kept_container
+                state\method_ref := kept_method_ref
+                state\callee := kept_callee
                 if: outcome != 0
                     return: outcome
                 element :@KernelLmx 0

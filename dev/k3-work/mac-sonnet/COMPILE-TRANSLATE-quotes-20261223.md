@@ -1,4 +1,4 @@
-# sys.compile / sys.translate in the author's words: what is compiled is «a concrete tree of calls»; no sentence of his on several entries (mac-sonnet, 23 December 2026)
+# sys.compile / sys.translate in the author's words: what is compiled is a concrete tree of calls (in my English); no sentence of his on several entries (mac-sonnet, 23 December 2026)
 
 **B** = `LMX_blog/` (origin/main 22dcf47ec). **R** = removed on 2 December (`git show 3324c44b8^:LMX_blog/<file>`).
 **H** = `html/LMX_semantics.en.md`, not verbatim speech of his. Searched: his own words only, and H.
@@ -11,7 +11,7 @@
 - R 2026-11-15-explicit-compilation.md:79 «… (предлагаю называть компиляцией сборку чистого графа с трансяцией и коспиляцией)?»
 - R 2026-11-13.md:103 «компиляцию обычных структур в native через общий с методами механизм, без ограничения data = code и без лишней инфраструктуры.»
 - R 2026-11-23.md:151 «… такую функции никак не скомпилировать до нахождения вызова, то есть хоть какого-то объявления.»
-- R 2026-11-18.md:388 «… его память будем обновлять только явной компиляцией всего графа» (of the memory of `implements`; here he says «the whole graph»)
+- R 2026-11-18.md:388 «… его память будем обновлять только явной компиляцией всего графа» (of the memory of `implements`; here he speaks of compiling the whole graph)
 
 **No sentence of his names the argument of `sys.compile` or `sys.translate`** (a Structure's address, an Array of them).
 
@@ -27,7 +27,7 @@ H: :3770 and :3789 `sys.compile(@S)`; :3774 «Semantic checking follows the call
 - B 2026-12-06-no-locks-in-arenas.md:47 «… У нас описан механизм компиляции на лету -- там надо endturn сделать чтобы аппрувить. …»
 - R 2026-11-18.md:346 «… интерпретатор запускается только на чистом графе, выполняя все ресиверы test, _перед_ компиляцией на Си и в дальнейшем в runtime та же схема … очередной цикл генерации Си и компиляции делается только по обговоренному в доках механизму на endturn. …»
 - R 2026-11-18.md:352 «1- да, ошибка test и компиляции нет, а разве полрная сборка бинарника на заканчивается компилцией?»
-- On registration of native code I found no sentence of his beyond R 2026-11-15-explicit-compilation.md: `> 5.` there, «основным хранилищем дескрипторов native сделать таблицы для ресивера call -- чтобы он сам мог искать в своих таблицах наличие native для какой-то структуры» (a proposal he asked to have studied).
+- On registration of native code I found no sentence of his beyond R 2026-11-15-explicit-compilation.md:17 «… основным хранилищем дескрипторов native сделать таблицы для ресивера call -- чтобы он сам мог искать в своих таблицах наличие native для какой-то структуры» (a proposal he asked to have studied).
 
 ## The three you hold
 

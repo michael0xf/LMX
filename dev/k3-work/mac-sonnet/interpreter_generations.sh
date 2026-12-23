@@ -1,23 +1,19 @@
 #!/bin/sh
-# The generations of the kernel with the interpreter of this folder, then tests/interpreter_check.lm2 by the tool of generation 3, then main's kernel by that tool against
-# main's kernel by main's own tool (the C and the text are to be the same). The layers over lmx-dev/kernel-3: the texts folder's kernel at the commit TEXTS, then the files
-# of this folder. Run from the root of the checkout, through the window tool; remove the out folder when it is read.
+# The generations of the kernel with the files of this folder laid over lmx-dev/kernel-3 (none: main's kernel as it is), then tests/interpreter_check.lm2 by the tool of
+# generation 3, then main's kernel by that tool against main's kernel by main's own tool (the C and the text are to be the same). Run from the root of the checkout,
+# through the window tool; remove the out folder when it is read.
 #   sh dev/k3-work/mac-sonnet/interpreter_generations.sh <out folder, not there yet>
 set -u
 OUT=${1:-}
-TEXTS=f1d382f05
 M=dev/k3-work/mac-sonnet
 TCC=${TCC:-$HOME/.local/opt/lmx-tcc-mac/bin/tcc}
 SEED=seed/linux
-[ -n "$OUT" ] && [ ! -e "$OUT" ] && [ -d lmx-dev/kernel-3 ] && [ -f "$SEED/lmx.c" ] && [ -x "$TCC" ] || { sed -n '5p' "$0"; exit 2; }
+[ -n "$OUT" ] && [ ! -e "$OUT" ] && [ -d lmx-dev/kernel-3 ] && [ -f "$SEED/lmx.c" ] && [ -x "$TCC" ] || { sed -n '4p' "$0"; exit 2; }
 SHIM=$(pwd)/dev/k3-work/mac/mac_shim.h
 mkdir -p "$OUT/sources" "$OUT/main" "$OUT/1" "$OUT/2" "$OUT/3" "$OUT/4" "$OUT/same-main" "$OUT/same-mine" "$OUT/check" || exit 2
 OUT=$(cd "$OUT" && pwd)
 cp -R lmx-dev/kernel-3/. "$OUT/main/" && cp -R lmx-dev/kernel-3/. "$OUT/sources/" || exit 2
-for f in $(git ls-tree -r --name-only "$TEXTS" -- dev/k3-work/texts/kernel-3); do
-    git show "$TEXTS:$f" > "$OUT/sources/${f#dev/k3-work/texts/kernel-3/}" || exit 2
-done
-cp -R "$M/kernel-3/." "$OUT/sources/" || exit 2
+[ ! -d "$M/kernel-3" ] || cp -R "$M/kernel-3/." "$OUT/sources/" || exit 2
 
 build() {  # <the C> <the binary>
     if grep -q -E '^#(el)?if defined\(__APPLE__\)' "$1"; then

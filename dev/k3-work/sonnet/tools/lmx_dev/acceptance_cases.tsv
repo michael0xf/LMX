@@ -66,7 +66,6 @@ definition_collision_check	definition_collision_check.lm2	DefinitionCollisionChe
 graph_tool_types	graph_tool_types.lm2	GraphToolTypes\check	0	
 walk_check	walk_check.lm2	WalkCheck\run	0	
 extents	extents.lm2	ExtentsCheck\run	0	
-graph_part	graph_part_cases.lm2	GraphPartCases\run	0	
 skip_read	skip_read.lm2	SkipRead\run	abort	a read of a skipped position ends aloud
 types_arenas	types_arenas.lm2	TypesArenas\run	0	
 test_uncalled	test_uncalled.lm2	CheckStored\run	0	a test: in a method nothing calls is stored data
@@ -247,7 +246,6 @@ family_types	family/family_types.lm2	TypesFamilyVL\run	0	every operator over the
 family_types_control	control/family_types_control.lm2	TypesFamilyVL\run	1	its control: one expected value changed, one line that names the cell
 layout_alias	layout_alias.lm2	LayoutAlias\run	0	an alias among the items of a registry of C is its function TYPE
 branch_copy	branch_copy.lm2	BranchCopy\run	0	a branch copied between arenas: ancestors are links of the chain, one copy for one Structure (semantics :2422)
-default_of_sibling	default_of_sibling.lm2	DefaultOfSibling\run	0	a declared value that names another input is computed in the frame of the method called
 test_of_requirement	test_of_requirement.lm2	TestOfRequirement\run	3	a check of a requirement is run by the build at the admission and passes
 pointer_part	pointer_part.lm2	PointerPart\run	0	a Structure read by its path holds a string pointer: the part brings its target
 refused_unknown_type_pointer	refused_unknown_type_pointer.lm2	RefusedUnknownTypePointer\run	refused:11	an unknown TYPE of a pointer local is refused by the name
@@ -265,5 +263,20 @@ double_pow	single/double_dpow_L.lm2	Cell\run	refused:15	the power of double wait
 element_list	element_list.lm2	ElementList\run	0	a written list of an Array of Structures held by value
 join_index	join_index.lm2	JoinIndexCheck\run	0	a join adds its rows to the made indexes of names and TYPE rows, which are not made again
 copy_address	copy_address.lm2	CopyAddressCheck\run	0	an address the copier does not place is carried as a number
+index_paths	index_paths.lm2	IndexPaths\run	0	a path in the index of a path's element keeps the base, the field and the index
+array_assign	array_assign.lm2	ArrayAssign\run	0	an assignment of an Array to an Array copies the elements
+graph_copy_bytes	graph_copy_make.lm2	GraphCopyMake\run	two:graph_copy_run.lm2:GraphCopyRun\run:0	a graph built from its text and built by the tool's commands print the same bytes by toLmx
 computed_default	computed_default.lm2	ComputedDefault\run	0	a left-out input's computed declared value is computed in the callee's frame
 refused_computed_default_address	refused_computed_default_address.lm2	RefusedComputedDefaultAddress\run	refused:15	the address of a method with a computed declared value is not written yet
+default_of_sibling	default_of_sibling.lm2	DefaultOfSibling\run	0	a declared value that names another input is computed in the frame of the method called
+arrays_family	family/arrays_family.lm2	ArrayFamily\run	0	the matrix of Arrays of int, pointers and Structures: declaration, read, write, address, copy, list (haiku)
+arrays_control	control/arrays_control.lm2	ArrayFamily\run	1	its control: one expected value changed
+arrays_growth_int_m07	single/arrays_growth_int_m07.lm2	Cell\run	refused:11	sys.resize is not written in native code yet
+arrays_growth_pointer_m14	single/arrays_growth_pointer_m14.lm2	Cell\run	refused:11	sys.resize is not written in native code yet
+arrays_growth_structure_m20	single/arrays_growth_structure_m20.lm2	Cell\run	refused:11	sys.resize is not written in native code yet
+arrays_pointer_depth_m11	single/arrays_pointer_depth_m11.lm2	Cell\run	refused:15	a pointer of depth 2 to int declared by a count, not written yet
+prototype_result	prototype_result.lm2	PrototypeResult\run	0	a prototype line that declares a result is written into the C
+thread_stack	thread_stack.lm2	ThreadStackCheck\run	0	a Thread goes as deep as the main one: the kernel asks for its stack itself
+start_by_path	holder_field.lm2	HolderField\run	path:0	the product started through PATH from another folder finds its text beside its binary
+char_array_text	char_array_text.lm2	CharArrayText\run	0	a char Array declared with a written text holds its bytes
+refused_array_field_text	refused_array_field_text.lm2	RefusedArrayFieldText\run	refused:15	an Array field with a written value in a Structure held by value is not filled yet

@@ -1,0 +1,12 @@
+include: "<stddef.h>"
+
+# the instances of an Array of Structures held by value are copies of the Model's records; a char Array field with a written text would come out empty: refused until the copy fills it
+RefusedArrayFieldText:
+    import: @layout
+    Model:
+        name :[]char "xyz"
+    ---
+    return: int
+    run:
+        xs :[2]Model
+        return: 0

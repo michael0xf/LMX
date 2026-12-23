@@ -778,7 +778,8 @@ immutable:
                             served :@KernelLmx Graph\arena_parent_count\create(side 0 0U)
                             service :@KernelLmx Thread\arena_graph_limit\create(side, served, (cast: (ulong) -1))
                             request :@KernelLmx Graph\arena_parent_count\create(donor 0 3U)
-                            verdict_address :size_t (cast: (size_t) (cast: (uintptr_t) (cast: (@) @ToolBuild\build\verdict)))
+                            verdict_at :@int @(ToolBuild\build\verdict)
+                            verdict_address :size_t (cast: (size_t) (cast: (uintptr_t) verdict_at))
                             held :@byte Records\arena_description_source\write(donor, Types\arena_to_ref_lmx\size(donor), @verdict_address)
                             if: parent_thread != 0 && served != 0 && service != 0 && request != 0 && held != 0
                                 cells :@@ (cast: (@@) request\storage)

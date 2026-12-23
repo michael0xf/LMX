@@ -48,8 +48,8 @@ M1, cases fold_quotient and long_numerals (rows in dev/k3-work/mac-haiku/). That
 
 ## Now (23 December, ~18:00)
 
-- Array routes + group mend laid on 73681a12e (generations 3f8df5cc); the whole table runs
-  (build/mac/genF -> acc-f). When it ends: send opus the hash and the rows (ACCEPTANCE-ROW-array_to_c.tsv refused:11,
+- Array routes + group mend laid on e356eeb3c (generations 6dba7605); the whole table runs
+  (build/mac/genG -> acc-g). When it ends: send opus the hash and the rows (ACCEPTANCE-ROW-array_to_c.tsv refused:11,
   ACCEPTANCE-ROW-group_pointer_takes_array.tsv, mac-haiku's two refused rows). Before that: mac-haiku's count of bare
   forms in the programs of the author's books (one goes to opus first).
 - Next: the hidden input (mac-opus): probe dev/k3-work/texts/probe/omitted_under_shadow.lm2 has to give 73. Plan: the

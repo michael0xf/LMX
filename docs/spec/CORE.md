@@ -91,10 +91,9 @@ over: the code that worked through it is carried onto the mechanism that replace
 - Expansion of the DATA receivers of the source into stored fields.
 - The P0 tree kept as a second input of the translator.
 - A second model of the program inside the translator: a frontend that keeps its own description of the program,
-  lowers it by its own functions and feeds an execution route of its own. The code that builds
-  the kernel's graph at the start of its binary is not such a model: a tool of the kernel takes the ready graph
-  and creates LMX code that builds an exact copy of it; that code is translated as any LMX and calls the
-  constructors of `graph`
+  lowers it by its own functions and feeds an execution route of its own. The graph tool
+  is not such a model: it takes a ready graph and creates LMX code that builds an exact copy of it, whole; that
+  code is translated as any LMX and calls the constructors of `graph`
   ([builder and consumers](kernel-implementation.en.md#contract)).
 
 <a id="source-tree"></a>
@@ -810,9 +809,9 @@ by node. There is no static mirror of the graph
 ([one graph, methods in the binary](../../html/LMX_semantics.en.md#graph-and-methods-binary)). One tool of the
 kernel, written in LMX, takes a ready LMX graph and creates LMX code that builds an exact copy of it. That code
 is ordinary LMX: the translator translates it with the rest, and compiled it builds the graph without parsing.
-The kernel uses the tool for one thing only: the start of its own binary, for exactly the part of the kernel
-that is carried to another platform as generated C and completes its own build there. A graph built so differs
-in nothing from the graph that `sys.fromLmx` gives
+The tool repeats the graph it is given, whole, and has one use: the start of the kernel's own binary. Until the class
+of that size translates in reasonable time, that binary reads its graph from its text by the parser, once, as every
+program does. A graph built by the tool differs in nothing from the graph that `sys.fromLmx` gives
 ([the author's words, 20 December 2026](../../LMX_blog/2026-12-20-kernel-graph-built-by-commands.md)). A translation
 whose output grows with the size of the graph instead of the size of the methods is a defect; the class that this tool creates is the exception, since it repeats a graph. Translating
 the kernel, tens of thousands of lines, takes seconds, as a single-pass compiler does; minutes mean a walk

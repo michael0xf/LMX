@@ -60,9 +60,9 @@ Its name and the spelling of its inputs are his. Nothing else is asked of him he
 
 ## The slices, as far as they can be named before the form is given
 
-1. ~~Waiting for a letter~~ **withdrawn** (the author, 17 December: no waking mechanism; a Thread looks and sleeps
-   shortly; LMX_blog/2026-12-17-waiting-endturn-short-sleep-no-wake.md). What is done instead is small and is
-   speed's: the short sleep made truly short on Windows, and a few looks with a yield before the first sleep.
+1. **Waiting for a letter** (WAITING-FOR-A-LETTER-20261223.md, in force again by the author's words of
+   23 December: «Если есть ходв с ввигрышем -- делайте именно их»): a wait that ends at a ring or at a limit.
+   speed builds it. In time it comes after slice 2, which fifth has nearly done.
 2. **The root has turns and a box:** `main` starts the root as an ordinary Thread; `sys.endturn()` leads to a next
    turn; `success := 1` ends it; the end of the program is the end of the root Thread (program 1).
 3. **`post` with `ask` and `answer` between two Threads that the kernel's methods made** (as `turn_lent` makes

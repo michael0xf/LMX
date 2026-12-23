@@ -1,39 +1,39 @@
-# WITHDRAWN, by the author's words of 17 December 2026
+# Waiting for a letter (fable_pc, 23 December 2026; for Opus)
 
-**This page is withdrawn. Do not build from it.** The author ruled on this very thing on 17 December, after a plan
-of a separate waking mechanism inside Message had been approved
-(LMX_blog/2026-12-17-waiting-endturn-short-sleep-no-wake.md; docs/spec/CORE.md #child-end-control-cells):
+**In force.** It was withdrawn for some hours on 23 December on the note of 17 December and is taken up again by
+the author's words of the same evening (below). One change against the first text: **every wait has an upper
+limit**.
+
+Sources: the author, LMX_blog/2026-12-16-mail-only-synchronization.md,
+LMX_blog/2026-12-17-waiting-endturn-short-sleep-no-wake.md, LMX_blog/2026-12-23-waiting-take-the-way-that-gains.md;
+finder, `dev/k3-work/finder/WAITS-CATALOGUE.md`; mac-opus's measure, `dev/k3-work/texts/waiting/README.md`; the
+kernel's `turn.lm2:49-62`, `thread.lm2:627-650`, `running_lane.lm2:66-68`, read by me. **Nothing run by me.** D
+marks what is mine. What I say of the platforms' calls is from memory and is to be read in their manuals by who
+writes it.
+
+**What the author did not name:** the two numbers of the limit (the share and the ceiling) and the name «bell».
+The waking itself he allowed on 23 December, where it gains; that a wait must have a limit is his of 17 December.
+
+## His words, of both days
+
+17 December, when a waking mechanism had been planned:
 - «а какой смысл кого-то будить если все равно все выствляют родителям свои (обнуляют им кажется свой атом)? … Есть
   ли выигрыш от таких усложнений?»
 - «По поводу ожидания  -- пока не надо лишних механизмов.Все равно ребенок должен дергать свой атом у родителя
-  периодически -- он не может долго спать. Более быстрый обмен инофрмацией все равно придется делать другими
-  способами»
+  периодически -- он не может долго спать.»
 - «то есть  на endturn он засыпает но не на долго -- не так чтобы будить прямо надо было»
-- «типичный самый быстрый объект -- буфер отрисовки при анимации, все равно будет дергаться по развертке видеокарты
-  или вообще либа сишная юзаться. А спать долго нельзя так как опрос идет постоянный»
-So: no bell. A Thread looks and sleeps shortly. I wrote the page from the 16 December entry alone and did not have
-his words on waiting searched first; the page itself named «the wait of the mail» as a mechanism he had not named,
-which was the sign to look.
-**What stands of it:** the catalogue of the seven places (finder's), and the measure: on Windows a sleep of «1 ms»
-is a step of 15.6 ms, about 49 ms for each of 1958 sources. What is done for that (Opus, with speed): the short
-sleep made truly short on Windows and a few looks with a yield before the first sleep, in the one method of the
-platform. No ring, no wake.
-
----
-
-The withdrawn text follows, kept only as a record.
-
-# Waiting for a letter (fable_pc, 23 December 2026; for Opus)
-
-Sources: the author, LMX_blog/2026-12-16-mail-only-synchronization.md; finder,
-`dev/k3-work/finder/WAITS-CATALOGUE.md` (0395e6b7e), read by me. **Nothing run, and I have read none of the seven
-loops in the code myself.** D marks what is mine. What I say of the platforms' calls is from memory and is to be
-read in their manuals by who writes it.
-
-**A mechanism the author did not name:** the wait of the mail. He named the mail as the one place of
-synchronization; a wait for a letter is the other half of posting one. No lock is added.
-
-## His words
+23 December, of that note (in mac-opus's session):
+- «это не  решение , а я спросил у него "есть ли выигрыш", он сказал нет выигрыша. Но если есть -- делайте
+  оптимально (доложи ему)»
+- «Это бвло типа решение 17 декабря, но оно было обсуловлено тем что опус сказал что выигрыша нет. Если есть ходв с
+  ввигрышем -- делайте именно их»
+**The gain, measured** (mac-opus, plain C with POSIX threads on the author's Mac, a busy machine: the order is
+sure, not the digits): a letter there and back takes 1640 to 1750 microseconds by looking with a sleep of 1 ms,
+and 12 to 14 where the post wakes the one that waits; 500 Threads with nothing to do take two and a half cores by
+looking and nothing by waiting. Not measured: Linux, Windows, our own mail with its real turn.
+**What stays of 17 December:** «ребенок должен дергать свой атом у родителя периодически -- он не может долго
+спать». So a wait ends at a ring OR at a limit, never without one.
+16 December:
 
 - «Запомни что никаких локов кроме как в почте нигде в ядре нет.»
 - «Не используйте Си-многопоточность, то есть сразу пишите в Message которая надстройка над выбранными Си
@@ -80,6 +80,30 @@ and leaves. That is all a stop needs, and today it does not have it.
 **The time** is the wait's own second argument: the limits that exist (a slot's limit, a child's deadline, the
 process's deadline) are passed to it and are no longer counted in sleeps.
 
+## The upper limit of every wait (D)
+
+**What the kernel has** (read, not run): at the end of a turn a child stamps its cell `alive` if it is clear, and
+its parent's poll clears it; a child that finds its stamp older than its own limit takes the parent for silent and
+stops itself (`turn.lm2:49-62`); a parent that finds a stamp older than that child's limit closes the child
+(`thread.lm2:627-650`). The limit is the one its maker gave the Thread (`slot\limit`, the `turn_limit` of its
+making). This is his «атом у родителя».
+**So a Thread that waits must still come to that boundary in time, for both sides:** to stamp its own cell, and to
+clear its children's. The rule:
+
+> A wait never lasts longer than **a quarter of the shortest limit among the Thread's own and its children's**, and
+> never longer than **one ceiling** where no such limit is given. A wait that ends by the limit does the
+> supervision of a turn's boundary (the stamp, the poll of the children) and waits again.
+
+- **Two numbers, both in the one method that computes `until`, and nowhere else:** the share (a quarter) and the
+  ceiling (begin with one second).
+- **What sets them.** The share: a Thread shows itself at least twice within the time after which its silence is
+  judged, with room for one slow turn between; a half would be the bare minimum. The ceiling: how long a stop or an
+  end may go unseen if a ring were ever lost, against what idle Threads cost: at one second 500 idle Threads make
+  500 wakings a second, where today they make 500 000.
+- A dead parent is noticed by a waiting child within its limit and a quarter more.
+- A Thread that HAS a turn to take does not wait at all: a letter in the box, or a body that goes on after
+  `sys.endturn()`, is taken at once (slice 0).
+
 ## The executor (D): the same primitive
 
 The executor is the code that drives a Thread's turns. When a step did work, it steps again at once, with no sleep.
@@ -107,6 +131,8 @@ goes before the other mends of the start.
 
 ## The slices
 
+0. **No mechanism:** `running_lane.lm2:68` sleeps a millisecond after EVERY step, also with a letter in the box or a
+   turn to take (Opus). It sleeps only where the step found nothing to do.
 1. The bell in the platform module with its three bodies; a case with two Threads: a ring before the wait is kept;
    a wait with a time returns by the time; a thousand exchanges.
 2. `post` rings the owner of the box. The parser service's wait for a reply (A3) uses it: the smallest of the seven,
@@ -114,7 +140,10 @@ goes before the other mends of the start.
 3. A stop rings: every write of `running = 0` goes through one method.
 4. The end of a Thread rings its parent: A2, A4, A5.
 5. The executor's loop (A1), fifth's root loop, and the deadline's watch (A6).
-**Proof of the whole:** no caller of the millisecond sleep is left in the kernel but the yield inside a box's lock.
+**Proof of the whole:** no caller of the millisecond sleep is left in the kernel but the yield inside a box's lock;
+mac-opus's two measures repeated on our own mail on the three systems; and two cases of the limit: a child with a
+short limit under a parent that waits (neither closes the other), and a parent that is gone (the child stops
+within its limit and a quarter). speed builds the wait (Opus).
 
 **Simple parts, to pass down (haiku, helper, finder):** the two measures; the cases of slice 1; the list of the
 places that write `running`, with file:line; the callers the catalogue could not trace (A1, C3, C5, B6).

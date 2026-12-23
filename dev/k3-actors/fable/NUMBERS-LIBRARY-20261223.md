@@ -152,3 +152,52 @@ Both are replaced: **`decimal` is a system TYPE of the kernel with a cell the ke
 alignment 8, opaque); the library's methods return `decimal` and hand the address of a place to the backend.** It is
 not the descriptor the kernel calls `decimal` today, which is the form of a written number. Section 3's tables are
 data read by the translator from the graph; their written form is decided once, with `sys.operators`.
+
+## The written form of a row, exceptional values, and the library's C sources (23 Dec, late; on mac-numbers' three questions; nothing run)
+
+**1. The row (D, from the book :590, :2123-2140, our GENERIC_OPERATIONS 3.1 and the kernel's own conversion table).**
+- An implementation for a TYPE is a `case` branch headed by that TYPE, in the book's own form (the `math` example):
+  the branch holds the method with its inputs and its `return:`. For `+` of two decimals the branch is headed
+  `decimal`, takes `decimal: left right`, says `return: decimal`; for a comparison it says `return: int`.
+- **The TYPE of the result is the chosen branch's `return:`.** No column of a table says it.
+- The record of `sys.operators` has the book's two fields and no more: `operation :@`, the address of the Structure
+  that holds the branches, and `template :lmx`, the form (0/1, 1/0, 1/1). The TYPEs are not columns of the row: the
+  branches are the table of TYPEs, and it is ordinary LMX.
+- For a sign the kernel has, the row is the row its table of signs has already (mac-opus's OPERATION-QUESTION: «No
+  new table»): it gains the address of the Structure with the branches.
+- Rows are authored as the conversion table's are today (`conversion_table.lm2`): by the table's own `add`, from
+  spellings resolved once when the arena's system TYPEs exist. One form for the three tables.
+- **The kernel's rows for `decimal` are there always.** `decimal` is a system TYPE; a program imports nothing to
+  write `a + b`.
+**2. Division by zero and overflow of `decimal`:** as `double`: the special values the library gives, nothing
+checked in native L2 (mac-numbers' proposal, taken). The book :547: «The selected operation's numeric contract
+determines … exceptional values». The interpreter calls the same library, so the three paths agree.
+**3. The C sources of the library** are named by the library's own module, beside its door; the build takes them
+into a product when the product's unit reaches a method of that module. A program's recipe names nothing. Until
+the writer of a unit does that, a test goes on naming them in its `sources`. What they add to a product in bytes
+and in TinyCC's time is measured before every product is made to carry them.
+
+**The form fixed by an example (mac-numbers, 23 Dec; read by me against the book :2130-2148, not run):**
+`Add: case: decimal: left :decimal / right :decimal / return: decimal / add: return:
+Decimal\left_right_to_decimal\add(left right)`, and `Less` the same with `return: int`
+(`dev/k3-work/mac-numbers/lmx-dev/libraries/numbers/tests/operator_branches.lm2`). It is the book's `math` example
+line for line. Three points that go with it: the method has the same name in every branch of one Structure (the
+call is `Add\(choose(T))\add(left right)`); a sign with two forms has two Structures, one a row; the row holds the
+address of the Structure, so its name need not be visible to a program. The run owed: the book's own call with
+`choose`, by the translator and by the interpreter, before the rows exist.
+
+**The seam holds in the native path (mac-numbers' run, 23 Dec, main's tool cd3ae8d89; not mine):**
+`Add\(choose(type(a)))\add(a b)` and `Less\(choose(type(a)))\less(a b)` on two decimals: translated, built, exit 0
+(`0.10 + 0.20` is `0.30`; `0.10 < 0.20` is 1); the direct `Add\case\decimal\add` too.
+**Not run through the interpreter** (by his reading of `interpreter.lm2:456`: «a place of this TYPE is not
+interpreted yet», and it runs no function of a C header). D: that needs no design of its own. The library's methods
+are compiled methods of the kernel, and the book (15.5.1) has «the interpreter executes the graph and calls the
+native implementation of a method where one exists». So the interpreter needs two things it is getting anyway: a
+place of a TYPE whose size its description gives (16 bytes for `decimal`), and the call of a native method through
+the rows of the native table.
+
+**Who has what (Opus, 23 Dec, late):** the one question of an operation (OPERATION-QUESTION.md, steps 1, 2 and 6) is
+mac-numbers', not coder's, so «coder's slice 1» above reads «mac-numbers' steps». coder has the mail's names, the
+nested Structure, and how a library names its C files. `decimal` through the interpreter is a case of the two
+slices in hand (sizes in the TYPE's description, mac-sonnet; the native call, mac and fifth): mac-numbers writes
+the row, red with its reason until both are in. mac has the shape «a `decimal` by value» from me.

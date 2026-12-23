@@ -1046,8 +1046,17 @@ immutable:
                 if: kind = Printer\field\literal
                     if: Writer\arena_name_to_int\numeral(arena state\walk\name) != 0
                         # a numeral is written as spelled: its name is its full text, radix and suffix included, or the canonical spelling of a number obtained by
-                        # computation (LMX_semantics: Literals and field names)
-                        Printer\state_bytes_count\write(state\page (cast: (@char) state\walk\name\storage) length(state\walk\name))
+                        # computation (LMX_semantics: Literals and field names). Except the least value of long and of long long: by their TYPE, on every machine, it is written
+                        # `(-max - 1)` with the suffix, as the record says it. A text is carried to other machines, and the numeral of that magnitude builds no such record
+                        spelled_chars :@char (cast: (@char) state\walk\name\storage)
+                        if: length(state\walk\name) > 1U && spelled_chars[0] = '-' && spelled_chars[length(state\walk\name) - 1U] = 'L'
+                            target :@KernelLmx Types\arena_record_to_ref_lmx\numeric(state\page\arena state\walk\value)
+                            if: target != 0 && Types\item_to_ref_lmx\numeric(target) = Types\arena_to_ref_lmx\signed_class(state\page\arena)
+                                width :size_t Types\item\bytes(target)
+                                if: Printer\source_width\read(state\walk\value width) = ((cast: (ulonglong) 1) << (8U * width - 1U))
+                                    Printer\state_value\literal(state\page state\walk\value)
+                                    return
+                        Printer\state_bytes_count\write(state\page spelled_chars length(state\walk\name))
                         return
                     if: Writer\state_form_to_int\marked(state form) = 0
                         Printer\state_value\literal(state\page state\walk\value)

@@ -133,3 +133,4 @@ returned_value	returned_value.lm2	ReturnedValueCheck\check\run	0	return: @(E) ke
 losses_return_expression	losses_return_expression.lm2	LossesReturnExpression\run	0	a returned address of an expression has its cell
 walk_v3_refused_p4_local	walk_v3_refused_p4_local.lm2	WalkV3RefusedP4Local\run	0	family P4, return of a local address: not written yet (return_local_address), lawful by the author
 return_of_address	return_of_address.lm2	DfltCall\run	0
+address_other_layout_refused	address_other_layout_refused.lm2	DfltCall\run	refused:11

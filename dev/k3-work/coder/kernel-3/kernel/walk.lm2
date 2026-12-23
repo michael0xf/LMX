@@ -3106,6 +3106,10 @@ immutable:
                 if: body_cells = 3U
                     declared_status :int 0
                     declared_into :@KernelLmx Walk\state_view_to_ref_lmx\classify(state head @declared_status 0 0 Walk\state_head_to_ref_lmx\base(state head))
+                    # a TYPE that the view does not give (a struct of the C layouts, `@KernelArena`): its record as written, so that the initial value asks the one
+                    # route check as the assignment of the same value does
+                    if: declared_status = 0 && declared_into = 0
+                        declared_into := Walk\state_head_to_ref_lmx\pointed(state head)
                     if: declared_status = 0 && declared_into != 0
                         declared_fields :@KernelTypeFields (cast: (@KernelTypeFields) declared_into\storage)
                         if: declared_fields\family != Types\arena_to_ref_lmx\characters(arena) && Walk\state_route_into_to_int\routed_into(state declared_into inner + 2U) = 0

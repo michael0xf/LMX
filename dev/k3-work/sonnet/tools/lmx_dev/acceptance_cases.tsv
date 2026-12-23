@@ -230,3 +230,4 @@ walk_v3_p1_decl_paren	walk_v3_p1_decl_paren.lm2	WalkV3P1DeclParen\run	0	the addr
 walk_v3_p1_decl_paren_negative_control	walk_v3_p1_decl_paren_negative_control.lm2	WalkV3P1DeclParenControl\run	1	control of walk_v3_p1_decl_paren: 1 where the value read differs
 path_into_literals	path_into_literals.lm2	DfltPath\run	0	the address by a path of a group of rows of literals
 path_group_address	path_group_address.lm2	PathGroupAddress\run	0	the address by a path of a data group, nested too
+array_of_model_pointers	array_of_model_pointers.lm2	ArrayOfModelPointers\run	0	an Array of pointers to a Structure of the source

@@ -1,0 +1,21 @@
+# an Array of pointers to a Structure of the source: its storage is read as `@@KernelLmx`, an element takes a Model's address, and a field is read and written through it
+ArrayOfModelPointers:
+    import: @layout
+    Model:
+        n :int 7
+    ---
+    return: int
+    run:
+        xs :[2]@Model
+        if: length(xs) != 2
+            return: 1
+        xs[1] := @Model
+        if: xs[1]\n != 7
+            return: 2
+        xs[1]\n := 9
+        if: Model\n != 9
+            return: 3
+        p :@Model xs[1]
+        if: p\n != 9
+            return: 4
+        return: 0

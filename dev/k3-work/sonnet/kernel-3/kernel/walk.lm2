@@ -1009,7 +1009,17 @@ immutable:
             return: int
             # the C spelling of a TYPE read at a place: `@Model` of a data Structure is the header's address, `@KernelLmx`, no typedef declares it; any other TYPE as WalkText writes it
             spelled:
-                if: Walk\state_model_to_ref_lmx\of_type(state type 0) != 0
+                # a pointer, or more, over a pointer to a Structure of the source is written as that pointer with a `@` for each level: `[]@Model` reads its storage as `@@KernelLmx`
+                under :@KernelLmx type
+                over :size_t 0U
+                while: under != 0 && Walk\state_model_to_ref_lmx\of_type(state under 0) = 0 && Walk\arena_type_to_int\pointer(state\arena under) != 0
+                    under := Walk\arena_type_to_ref_lmx\target(state\arena under)
+                    over := over + 1U
+                if: under != 0 && Walk\state_model_to_ref_lmx\of_type(state under 0) != 0
+                    while: over != 0U
+                        if: LowerOut\text_char_to_int\put(text '@') != 0
+                            return: 1
+                        over := over - 1U
                     if: LowerOut\text_word_to_int\add(text "@KernelLmx") != 0
                         return: 1
                     return: 0
@@ -7701,7 +7711,14 @@ immutable:
                 if: Walk\state_slot_text_to_int\named_path(state 0 text) != 0 || LowerOut\text_char_to_int\put(text '(') != 0
                     return: 2
                 state\callee := 0
-                if: LowerOut\text_lmx_to_int\add(text Walk\state_path_to_ref_lmx\pointer_word(state operands)) != 0 || LowerOut\text_word_to_int\add(text ", ") != 0 || LowerOut\text_number_to_int\write(text number) != 0 || LowerOut\text_word_to_int\add(text "U, ") != 0
+                base_word :@KernelLmx Walk\state_path_to_ref_lmx\pointer_word(state operands)
+                if: base_word != 0 && LowerOut\text_lmx_to_int\add(text base_word) != 0
+                    return: 2
+                if: base_word = 0
+                    base_written :int Walk\state_slot_text_to_int\node(state operands text)
+                    if: base_written != 0
+                        return: base_written
+                if: LowerOut\text_word_to_int\add(text ", ") != 0 || LowerOut\text_number_to_int\write(text number) != 0 || LowerOut\text_word_to_int\add(text "U, ") != 0
                     return: 2
                 kept_callee_of :@KernelLmx state\bind_callee
                 kept_name :@KernelLmx state\want_name
@@ -8691,6 +8708,17 @@ immutable:
                         if: pointed_model != 0
                             state\path_owner := pointed_model
                             return: pointed_field()
+                    # `xs[k]\field` of an Array of pointers to a Structure of the source reads through the address the element holds
+                    indexed_word :@KernelLmx Names\arena_slot\lookup(arena operands)
+                    if: base_name = 0 && indexed_word != 0 && (Printer\arena_place\field(arena operands) = Printer\field\frame || Printer\arena_place\field(arena operands) = Printer\field\square) && length(indexed_word) > 1U && ((cast: (@char) indexed_word\storage))[length(indexed_word) - 1U] = '['
+                        state\wanted := Names\arena_bytes_count\intern(arena (cast: (@char) indexed_word\storage) length(indexed_word) - 1U)
+                        state\found := 0
+                        if: state\wanted != 0 && Walk\state_to_int\find(state) = 1 && state\found != 0 && Walk\arena_type_to_int\array(arena state\found) != 0
+                            array_fields :@KernelTypeFields (cast: (@KernelTypeFields) state\found\storage)
+                            element_model :@KernelLmx Walk\state_model_to_ref_lmx\of_type(state (cast: (@KernelLmx) (array_fields\target)@) 0)
+                            if: element_model != 0
+                                state\path_owner := element_model
+                                return: pointed_field()
                 if: state\flat != 0 && Walk\state_slot_part_to_ref_ref\call_part(state operands + (length(holder) - 1U)) != 0
                     return: Walk\state_slot_text_to_int\called(state slot text)
                 # a call that is followed by steps, `Types\arena_to_ref_lmx\characters(arena)\storage`: the last Frame of the path is the call, the steps after it are those of its result

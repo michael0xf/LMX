@@ -17,8 +17,10 @@ Tree: main as of 66d05e2b5 (kernel cd3ae8d89), the shared tool 339f893a. The app
 - Fast check of the tree (main + both patches + the nine rows + the 35 regression rows that the table already has): generations EQUAL, the tree's own third generation; acceptance 41 of 44 with the first expectations. The three that differed ran with exits 0, 0 and 134; their rows now carry those exits (at_limit_declared: translation accepted, the declaration needs 16 EB at run time, a named failure). Log: /tmp/k3-coder-fast-limits9/log.
 - The seven rows: six exit 0 on current main; immutable_frame_copy runs and exits 83 (the driver's own format reads a bare 83 as a translation exit; the table's bare number is the run exit).
 
-## Dead (dead_remove.txt: the lead removes these three files from tests/)
-- l1_unit_file, list_rows, reader_probe: no import, no include and no string in any test or script names them.
+## Dead (dead_remove.txt: the lead removes these two files from tests/)
+- l1_unit_file: no use anywhere in tests, tools or seed, by its group L1UnitFile or by its name.
+- reader_probe: no use by its group ReaderProbe or by its name in tests, tools or seed. It is named once in a migration table, lmx-dev/redesign/astra/kernel_draft_alignment.json:655 (activeSource): removing the file leaves that row pointing at nothing; the lead decides.
+- list_rows stays: pair.lm2 uses its group ListRows (case_closure takes the file by its group names).
 - not-compared and pair-refused stay: data read by path (reader_check.lm2 and pair.lm2 read them).
 - test_file stays: platform_file.lm2 reads it by path.
 

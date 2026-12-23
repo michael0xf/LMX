@@ -1,3 +1,2 @@
 lmx-dev/kernel-3/tests/l1_unit_file.lm2
-lmx-dev/kernel-3/tests/list_rows.lm2
 lmx-dev/kernel-3/tests/reader_probe.lm2

@@ -313,6 +313,14 @@ array_declared_from_array	array_declared_from_array.lm2	ArrayDeclaredFromArray\r
 signature_aliases	signature_aliases.lm2	SignatureAliases\run	0	any number of signature declarations at the root of a file, a name declared twice among them
 end_without_value	end_without_value.lm2	EndWithoutValue\run	0	a method with a result whose body ends without a return gives none (html/LMX_semantics :1265)
 left_out_from_frame	left_out_from_frame.lm2	LeftOutFromFrame\run	0	an input left out takes the value of the active frame of its group
+group_assign	group_assign.lm2	GroupAssign\run	0	a group assignment as the book writes it: both sides unfolded, every value held before the places are written
+group_assign_count	group_assign_count.lm2	GroupAssignCount\run	refused:11	two places take no three values
+group_structure	group_structure.lm2	GroupStructure\run	0	A := B of two Structures
+group_structure_count	group_structure_count.lm2	GroupStructureCount\run	refused:11	two fields take no three
+type_of_name	type_of_name.lm2	TypeOfName\run	0	type(name) as the TYPE head of an input, of a pointer and of a result
+number_to_pointer	number_to_pointer.lm2	NumberToPointer\run	0	a number received by a pointer place is written with the cast of the place
+sized_literals	sized_literals.lm2	SizedLiterals\run	0	a numeral takes every integer TYPE: a local, a field, an actual, beside an operator
 refused_unset_local	refused_unset_local.lm2	RefusedUnsetLocal\run	refused:11	a local read before anything gives it a value is refused
 refused_unset_group	refused_unset_group.lm2	RefusedUnsetGroup\run	refused:11	a name of a type block with no value, read, is refused
 unset_then_written	unset_then_written.lm2	UnsetThenWritten\run	0	a local written before its read is left alone
+refused_unset_branch	refused_unset_branch.lm2	RefusedUnsetBranch\run	refused:11	a read in a branch of a local with no value is refused

@@ -1,17 +1,21 @@
 include: "<stddef.h>"
 
-# The parser in a Thread of its own (design/stage-2-parser/PARSER-THREAD.md; the author, 8 December). R0 starts it, an
-# ordinary child of its own on its own lane. A request goes into its mailbox and the reply into the asker's: the mail is
-# the only synchronization. It writes nothing shared: the spellings it reads stay in the reply's own arena, which the
-# asker attaches, interns and builds into the clean graph.
+# THE SERVICE OF LMX TEXT: reading and writing it, in a Thread of its own (the author, 8 December: the parser; 18 December: fromLmx and toLmx are done by system
+# utilities in their own L3 Threads). R0 starts it at the context's open, an ordinary child of its own on its own lane. A request goes into its mailbox and the reply
+# into the asker's: the mail is the only synchronization. It writes nothing shared. A text goes in and its clean graph comes back, built here; a graph goes in by the one
+# copier, its names with it, and its text comes back.
 immutable:
     ParserService:
         import: @layout
-        # a request is {number, text}
+        # a request is {number, operand, kind}: the operand a text to be read, or a graph to be written
         request_fields:
             number :size_t 0U
-            text :size_t 1U
-            count :size_t 2U
+            operand :size_t 1U
+            kind :size_t 2U
+            count :size_t 3U
+        kinds:
+            reading :int 1
+            writing :int 2
         # a reply is {parser, number, graph} of a source read, or {parser, number, code, line, column, message} of a refused
         # one
         reply_fields:
@@ -24,6 +28,10 @@ immutable:
             message :size_t 5U
             read_count :size_t 3U
             refused_count :size_t 6U
+            # a graph written is {parser, number, text}, one that has no text {parser, number, code, message}
+            text :size_t 2U
+            written_count :size_t 3U
+            unwritten_count :size_t 4U
         arena_thread:
             arena :@KernelArena
             thread :@KernelLmx
@@ -83,7 +91,7 @@ immutable:
                 donor :@KernelArena Message\canonical_chunk_size\open(Types\arena_to_ref_KernelArena\canonical(arena), arena\chunk_size)
                 if: donor = 0
                     return: 1
-                @KernelLmx: reply := ParserService\arena_service_request\reply(donor service request), answered := 0
+                @KernelLmx: reply := ParserService\arena_service_request_home\reply(donor service request arena), answered := 0
                 if: reply != 0
                     answered := Deliver\arena_destination_payload\create(donor asker reply)
                 if: answered = 0 || Deliver\arena_postman_letter_destination_donor\send(arena service answered asker donor) != Deliver\status\ok
@@ -91,43 +99,100 @@ immutable:
                     return: 1
                 return: 0
             ---
-        arena_service_request:
+        arena_service_request_home:
             arena :@KernelArena
             @KernelLmx: service request
+            home :@KernelArena
             return: @KernelLmx
-            # the payload of the reply, in arena: the graph read from the source of the request, or its refusal
+            # the payload of the reply, in arena: the graph read from the text of the request or its refusal, or the text of the graph of the request, which stands
+            # in the service's own arena (home) with its names, the letter's arena having joined it
             reply:
                 asked :@@ (cast: (@@) request\storage)
-                text :@KernelLmx (cast: (@KernelLmx) asked[ParserService\request_fields\text])
-                if: Names\arena\own_spellings(arena) != 0
-                    return: 0
-                document :@P0Document Reader\arena_source_count\read(arena, (cast: (@char) text\storage), length(text))
-                if: document = 0
-                    return: 0
+                operand :@KernelLmx (cast: (@KernelLmx) asked[ParserService\request_fields\operand])
+                number :@ asked[ParserService\request_fields\number]
+                if: ((cast: (@int) asked[ParserService\request_fields\kind]))@ = ParserService\kinds\writing
+                    return: ParserService\arena_service_graph_number_home\written(arena service operand number home)
+                refusal :@P0Document 0
+                graph :@KernelLmx L1Graph\arena_bytes_count_refusal\read(arena (cast: (@char) operand\storage) length(operand) @refusal)
                 count :size_t ParserService\reply_fields\read_count
-                if: document\code != 0
+                if: graph = 0
                     count := ParserService\reply_fields\refused_count
-                payload :@KernelLmx Graph\arena_parent_count\create(arena 0 count)
+                payload :@KernelLmx ParserService\arena_service_number_count\headed(arena service number count)
+                if: payload != 0
+                    slots :@@ (cast: (@@) payload\storage)
+                    if: graph != 0
+                        slots[ParserService\reply_fields\graph] := graph
+                    else:
+                        size :@KernelLmx Types\arena_to_ref_lmx\size(arena)
+                        code :int 0
+                        size_t: line := 0U, column := 0U
+                        message :@char "the graph of the text could not be built"
+                        if: refusal != 0
+                            code := refusal\code
+                            line := refusal\line
+                            column := refusal\column
+                            message := refusal\message
+                        slots[ParserService\reply_fields\code] := Records\arena_description_source\write(arena, Types\arena_to_ref_lmx\integer(arena), @code)
+                        slots[ParserService\reply_fields\line] := Records\arena_description_source\write(arena size @line)
+                        slots[ParserService\reply_fields\column] := Records\arena_description_source\write(arena size @column)
+                        slots[ParserService\reply_fields\message] := Literal\arena_bytes_count\text(arena, message, Memory\text\measure(message))
+                    ---
+                if: refusal != 0
+                    Document\document\close(refusal)
+                return: ParserService\payload_count\whole(payload count)
+            ---
+        arena_service_graph_number_home:
+            arena :@KernelArena
+            @KernelLmx: service graph
+            number :@
+            home :@KernelArena
+            return: @KernelLmx
+            written:
+                made :@KernelLmx 0
+                place :@KernelLmx 0
+                failed :int Writer\arena_structure_to_int\refusal(home graph @made @place)
+                count :size_t ParserService\reply_fields\written_count
+                if: failed != 0 || made = 0
+                    count := ParserService\reply_fields\unwritten_count
+                payload :@KernelLmx ParserService\arena_service_number_count\headed(arena service number count)
+                if: payload != 0
+                    slots :@@ (cast: (@@) payload\storage)
+                    if: count = ParserService\reply_fields\written_count
+                        slots[ParserService\reply_fields\text] := Literal\arena_bytes_count\text(arena, (cast: (@char) made\storage), length(made))
+                    else:
+                        message :@char "the graph has no text in the base grammar"
+                        slots[ParserService\reply_fields\code] := Records\arena_description_source\write(arena, Types\arena_to_ref_lmx\integer(arena), @failed)
+                        slots[ParserService\reply_fields\line] := Literal\arena_bytes_count\text(arena, message, Memory\text\measure(message))
+                    ---
+                return: ParserService\payload_count\whole(payload count)
+            ---
+        arena_service_number_count:
+            arena :@KernelArena
+            service :@KernelLmx
+            number :@
+            count :size_t
+            return: @KernelLmx
+            # a payload of count cells, whose first two say the service and the number of the request
+            headed:
+                made :@KernelLmx Graph\arena_parent_count\create(arena 0 count)
+                if: made != 0
+                    cells :@@ (cast: (@@) made\storage)
+                    cells[ParserService\reply_fields\parser] := Records\arena_description_source\write(arena, Types\arena_to_ref_lmx\thread_pointer(arena), @service)
+                    cells[ParserService\reply_fields\number] := Records\arena_description_source\write(arena, Types\arena_to_ref_lmx\size(arena), number)
+                return: made
+            ---
+        payload_count:
+            payload :@KernelLmx
+            count :size_t
+            return: @KernelLmx
+            # payload where every cell of it was made, else 0
+            whole:
                 if: payload = 0
-                    Document\document\close(document)
                     return: 0
-                slots :@@ (cast: (@@) payload\storage)
-                slots[ParserService\reply_fields\parser] := Records\arena_description_source\write(arena, Types\arena_to_ref_lmx\thread_pointer(arena), @service)
-                slots[ParserService\reply_fields\number] := Records\arena_description_source\write(arena, Types\arena_to_ref_lmx\size(arena), asked[ParserService\request_fields\number])
-                if: document\code = 0
-                    slots[ParserService\reply_fields\graph] := document\root
-                else:
-                    size :@KernelLmx Types\arena_to_ref_lmx\size(arena)
-                    code :int document\code
-                    size_t: line := document\line, column := document\column
-                    slots[ParserService\reply_fields\code] := Records\arena_description_source\write(arena, Types\arena_to_ref_lmx\integer(arena), @code)
-                    slots[ParserService\reply_fields\line] := Records\arena_description_source\write(arena size @line)
-                    slots[ParserService\reply_fields\column] := Records\arena_description_source\write(arena size @column)
-                    slots[ParserService\reply_fields\message] := Literal\arena_bytes_count\text(arena, document\message, Memory\text\measure(document\message))
-                Document\document\close(document)
+                cells :@@ (cast: (@@) payload\storage)
                 i :size_t 0U
                 while: i < count
-                    if: slots[i] = 0
+                    if: cells[i] = 0
                         return: 0
                     i := i + 1U
                 return: payload
@@ -137,20 +202,38 @@ immutable:
             const: text :@char
             count :size_t
             return: @KernelLmx
-            # the clean graph of a source, read by the parser of arena's context for the current Thread: the request, the
-            # wait for its reply for the Thread's turn limit at most, then the spellings of the context and value or tree.
-            # 0 where no parser serves, the source is refused, the Thread is stopped or the limit passes
+            # the clean graph of a source, from the service of arena's context for the current Thread: the request, and the wait for its reply for the Thread's turn
+            # limit at most. 0 where no service serves, the source is refused, the Thread is stopped or the limit passes
             read:
                 reply :@KernelLmx asked()
                 if: reply = 0 || length(reply) != ParserService\reply_fields\read_count
                     return: 0
                 slots :@@ (cast: (@@) reply\storage)
-                graph :@KernelLmx (cast: (@KernelLmx) slots[ParserService\reply_fields\graph])
-                if: Builder\arena_root\graph(arena graph) != 0
-                    return: 0
-                return: graph
-            # the reply of the parser for the source, attached to arena, or 0
+                return: (cast: (@KernelLmx) slots[ParserService\reply_fields\graph])
             asked:
+                return: ParserService\arena_text_graph_count_kind\exchanged(arena text 0 count ParserService\kinds\reading)
+            ---
+        arena_structure:
+            arena :@KernelArena
+            graph :@KernelLmx
+            return: @KernelLmx
+            # the text of a graph in the base grammar, from the service: a literal of characters, or 0
+            written:
+                reply :@KernelLmx ParserService\arena_text_graph_count_kind\exchanged(arena 0 graph 0U ParserService\kinds\writing)
+                if: reply = 0 || length(reply) != ParserService\reply_fields\written_count
+                    return: 0
+                slots :@@ (cast: (@@) reply\storage)
+                return: (cast: (@KernelLmx) slots[ParserService\reply_fields\text])
+            ---
+        arena_text_graph_count_kind:
+            arena :@KernelArena
+            const: text :@char
+            graph :@KernelLmx
+            count :size_t
+            kind :int
+            return: @KernelLmx
+            # the reply of the service for one request, attached to arena, or 0: the operand is the text, or the graph, copied into the letter's arena by the one copier
+            exchanged:
                 asker :@KernelLmx Thread\ref_lmx\current()
                 fields :@ThreadFields Thread\item_to_ref_ThreadFields\fields(asker)
                 roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
@@ -163,14 +246,20 @@ immutable:
                 if: donor = 0
                     return: 0
                 request :@KernelLmx Graph\arena_parent_count\create(donor 0 ParserService\request_fields\count)
+                operand :@KernelLmx 0
+                if: kind = ParserService\kinds\writing
+                    operand := GraphTransfer\source_destination_graph_eternal_roots\copy(arena donor graph 0)
+                else:
+                    operand := (cast: (@KernelLmx) Literal\arena_bytes_count\text(donor text count))
                 @byte:
-                    written := Literal\arena_bytes_count\text(donor text count)
                     numbered := Records\arena_description_source\write(donor, Types\arena_to_ref_lmx\size(donor), @number)
+                    kinded := Records\arena_description_source\write(donor, Types\arena_to_ref_lmx\integer(donor), @kind)
                 letter :@KernelLmx 0
-                if: request != 0 && written != 0 && numbered != 0
+                if: request != 0 && operand != 0 && numbered != 0 && kinded != 0
                     slots :@@ (cast: (@@) request\storage)
                     slots[ParserService\request_fields\number] := numbered
-                    slots[ParserService\request_fields\text] := written
+                    slots[ParserService\request_fields\operand] := operand
+                    slots[ParserService\request_fields\kind] := kinded
                     letter := Deliver\arena_destination_payload\create(donor asker request)
                 if: letter = 0 || ThreadMail\arena_item_target_donor_queue\accept(Thread\item_to_ref_KernelArena\arena(service), service, letter, donor, Post\lane\inbox) != Post\status\ok
                     Ownership\arena\release(donor)

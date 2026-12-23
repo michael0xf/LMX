@@ -593,7 +593,7 @@ immutable:
             declarers :@@
             type :@KernelLmx
             parent :@InterpreterFrame
-            # at the number of a place: 0 it holds its value, 1 its initial value is not made yet, 2 it is being made
+            # at the number of a place: 0 it holds its value, 1 its declared value is computed at this call, 3 it was declared with none, 4 left out and not read
             unmade :@byte
             # 1 where the group of the method describes no result: a procedure
             procedure :int

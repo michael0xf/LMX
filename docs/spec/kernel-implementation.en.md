@@ -117,7 +117,7 @@ mail, and scheduling remain the existing execution mechanisms, not additional pr
    [The common rule](LMX_semantics.en.md#context-lexical-overlay).
 7. **One source-to-graph boundary and two consumers.** The interpreter and translator consume the
    same clean graph. P0 and temporary construction data are not retained as a hidden fallback.
-   Generated loading code initializes that same graph through common constructors.
+   A program's graph is built from its text by the common parser and constructors.
 8. **Role-directed consumption.** DATA and CODE are roles assigned by ordinary receiver contracts,
    not alternate memory kinds or parsers. `import`, `copy`, and `merge` always consume ordinary
    CODE arguments and supply fields through the surrounding namespace consumer. Their placement
@@ -138,7 +138,7 @@ mail, and scheduling remain the existing execution mechanisms, not additional pr
 | Graph builder | Group expressions, fold known primitive values and associate names with value addresses | The Lmx graph, typed records and name table |
 | Interpreter | Use the binary R0 entry and read the graph under current roles/namespace; execute reached operations | Program-authorized graph changes and ordinary live execution state |
 | Translator | Analyze the same graph and emit L1/C/native; use common admission and expression rules | Generated code and successful explicit call/native installations |
-| Start of the kernel's binary | Build the kernel's graph in memory by compiled LMX code that calls the common constructors, without parsing LMX | The one graph of its L3 Thread and legitimate arena tables |
+| Start of the kernel's binary | Read the text of the kernel's graph beside the binary by the parser, once, before its native code runs | The one graph of its L3 Thread and legitimate arena tables |
 
 The interpreter and translator in separate L3 Threads prepare process-wide tables for primitive, pointer and Array types. The descriptors used by finished graph records must be available before compilation. Each user Structure serves as its own type in its graph. For Structures, `satisfies` checks the contents required by the consumer. [Shared descriptions and local Structures](LMX_semantics.en.md#process-type-context).
 
@@ -403,7 +403,7 @@ reference holds the descriptor and index, never a stale storage pointer. The dis
 primitive-pointer type uses the common typed-reference/uninitialized foundation. Arbitrary finite
 pointer depth and Array rank do not require separate algorithms for each depth or rank.
 
-`lmx` is a pointer type referring to an LMX Structure. A consumer copies the link value without a second `parent/length/storage` header. `@link` addresses the variable's place under the general rule; `link@` dereferences and `@link@` recovers the original value. A field address is `@(S\field)`. Argument processing keeps the common LMX expansion contract. `[]lmx` stores links, `[]@` addresses and `[]int` dense integers. Dense elements have no individual type prefix; their description comes from the array and their name from the common `address → name` table.
+`lmx` is a pointer type referring to an LMX Structure. A consumer copies the link value without a second `parent/length/storage` header. `@link` addresses the variable's place under the general rule; `link@` dereferences and `@link@` recovers the original value. A field address is `@(S\field)`. In an evaluated expression the link's contents are grouped within their own region. `[]lmx` stores links, `[]@` addresses and `[]int` dense integers. Dense elements have no individual type prefix; their description comes from the array and their name from the common `address → name` table.
 
 `lmx` → `[]@` exposes target storage. `entries :lmx myArray` links the same
 Array; `entries :[]@` copies its elements into destination storage. Raw `[]@`
@@ -529,7 +529,7 @@ requiredness is the receiving declaration's ordinary contract.
 
 An assignment to an own call-local place does not write the source graph. An assignment through
 a transparent caller place updates the caller's selected execution place and initialization state immediately.
-`D\x := value` replaces the fragment at the explicitly selected graph place. None of these is copy-out on return.
+`D\x := value` changes the value in the existing record of the explicitly selected graph field. None of these is copy-out on return.
 Signature descriptions themselves are not mutated when a call fills its own actual places.
 
 The existing exact scalar carrier `LmxScalarABI {size, init, copy}` describes access to a C
@@ -696,9 +696,9 @@ occurrences require an explicit index. The target's DATA variable places and
 order are known before filling them. Two same-named declarations at one level remain separate places; a bare name is ambiguous when both are in the considered set, and explicit `(i)` selects one. Reexecuting one source
 declaration in a loop or another call is distinct from duplicate declaration.
 
-There is one common argument sequence, not W/E candidates. Type-driven `lmx`
-expansion and operator consumption adjust that sequence at the current position.
-A produced `lmx` is processed after demand obtains it; the grouper must not
+There is one common argument sequence, not W/E candidates. The contents
+of an `lmx` link are grouped within their own region, and an operator consumes its sides
+at the current position. A produced `lmx` is processed after demand obtains it; the grouper must not
 execute unused actuals to precompute its final shape. Named/positional filling
 uses the prepared DATA positions and preserves source-order effects. Required
 admission and existing implicit binding act on that selected target; they do
@@ -871,13 +871,13 @@ completely; the only service items in them are the header fields `parent` and `l
 computed from the source (the author's clarifications of 2026-11-30).
 
 <a id="named-field-lookup"></a>
-Named lookup follows the physical slot/name association. Same-named ordinary
+Named lookup reads the name of the value address held in a slot. Same-named ordinary
 Structure definitions retain their occurrences: `S\(N)field` selects the Nth,
 counted from zero. A call retains distinct same-named declarations at one level and requires an occurrence selector once both are visible;
 a second distinct declaration creates another place; assignment to an existing place remains explicit. Reexecuting one
 source declaration remains distinct from adding another declaration. The raw
-pointer-array store changes the address held in a slot, so its existing field
-name remains with the slot. A named typed-place store retains type and changes
+pointer-array store changes the address held in a slot, so the field
+takes the name of the new value address. A named typed-place store retains type and changes
 value. Ordinary admission reads the current graph and does not grant a stale
 requirement merely because the slot previously addressed another record.
 
@@ -1033,7 +1033,7 @@ All three receivers consume explicit sources through the common CODE argument
 mechanism, including when written inside DATA. `import` requires one or more
 sources, `copy` exactly one and `merge` two or more after common sequence
 processing. Pass a whole source as `@Source`: `copy(@A)`, `merge(@A @B)`.
-Computed `lmx` values follow the same recursive insertion rule; there is no
+The contents of a computed `lmx` are grouped within their own region; there is no
 single-source W/E alternative or target search. Needed source computations run
 once in demand order. P0 preserves the written receiver and does not execute it.
 
@@ -1049,8 +1049,8 @@ records, referents or lexical ancestors. Shared targets and cycles therefore
 retain their identities and parents. A copied method still uses its original
 parent/DATA. Destination slots are distinct: replacing one via an admitted
 `[]@` view does not replace the source slot, although a write through either
-alias to a shared record is visible through both. Names remain attached to
-slot addresses. The explicit `sys.changeParent` operation changes parent;
+alias to a shared record is visible through both. A name belongs to the
+value address. The explicit `sys.changeParent` operation changes parent;
 copying or grouping does not. New independent mutable records require their
 own ordinary construction.
 
@@ -1073,15 +1073,14 @@ exception. All other used mutable graph material is copied. Native reuse must
 still satisfy body/ABI compatibility; merge does not compile or register code,
 capture activation locals, extend stored stack lifetimes or duplicate external
 native resources. Each merge has its own map. This graph construction does not
-change explicit link-value copying, which shares the existing target; the ordinary actual-argument stream still expands lmx-links.
+change explicit link-value copying, which shares the existing target.
 
 Within one merge, the first source fixes model order. Later compatible matching
 fields replace the admitted values of those model places, retaining their
 types; new fields append. This overlay belongs to the merge operation. The enclosing graph may contain repeated fields. The receiving namespace
 is not an implicit model/source. The output field stream and any explicit
 collector keep the ordinary receiving contracts; a result of type `lmx`
-continues common processing after it is obtained. Neither grouping nor a named
-argument creates a universal exception to type-driven expansion.
+continues common processing after it is obtained.
 
 All addresses retain their ordinary lifetime/ownership obligations. Copy does
 not extend an arena lifetime, compile a body or register a native variant.
@@ -1256,8 +1255,8 @@ then `D\x := 9`. The declared input x gives the call an own place:
 | After return | Activation ended | 9 |
 
 `@x` addresses the local column; `@(D\x)` the source column. Return does not copy 2 into D.
-The explicit D\x assignment replaces that field's graph fragment; the table records the value found by
-each subsequent lookup, not a promise that a raw pointer to the previous fragment now denotes the replacement.
+The explicit D\x assignment changes the value in that field's existing record; the table records the value found by
+each subsequent lookup.
 Under the common source-overlay rule, the same observed starting number can reside in places
 with different ordinary ownership:
 
@@ -1298,7 +1297,7 @@ only checks actually run. Historical receipts do not prove this edition's behavi
 | Source graph | Full source including primitive leaves and every receiver/group; namespace processing preserves it; ordinary explicit graph assignment can replace receiver fragments; native (machine-code) updates use the existing compile/endturn boundary |
 | Parser closure | Empty/whitespace-only physical lines close to local root; comments/literals/Mix/pairs/EOF/source coordinates retain their contracts |
 | Calls and signatures | Actual parent, no-data R0, no executable fn/sub/fncall; `Name :: DATA` has one left declaration identifier and one intact right template; positional type comparison remains distinct from matching used fields by name |
-| Selection | One resolved target; common lmx expansion; known ordered DATA places; named-position counter and once-only demanded effects |
+| Selection | One resolved target; the contents of an lmx link grouped within their own region; known ordered DATA places; named-position counter and once-only demanded effects |
 | Binding/`context` | Own filling, external caller alias, fallback copy, receiving opt-in, negative plain receivers, computed-type formal/local positions, A→B→C transit, shadowing, immediate initialization-state writes |
 | Declaration arguments | DATA form retained without execution; positional supply regardless of internal-name coincidence; outer named supply; ordinary admission; repeated root execution; body using the established item and its live source-context total |
 | Import/copy/merge | Ordinary CODE arguments everywhere, admitted arities, constant-root import, stream/group distinction, no implicit destination source, distinct copy slots sharing originals; deep merge map preserving copied graph relationships |

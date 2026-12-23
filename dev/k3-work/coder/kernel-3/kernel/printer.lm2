@@ -74,6 +74,68 @@ Printer:
             Memory\address\free(state)
             return: made
     ---
+    arena_slot_to_ref_byte:
+        arena :@KernelArena
+        slot :@@
+        return: @byte
+        # the record that the text of a slot writes: its plain copy where it has one
+        recorded:
+            plain :@KernelLmx Builder\arena_slot_to_ref_lmx\plain(arena slot)
+            if: plain != 0
+                return: (cast: (@byte) plain)
+            return: (cast: (@byte) slot@)
+    ---
+    arena_record_part_to_ref_lmx:
+        arena :@KernelArena
+        value :@byte
+        name :@KernelLmx
+        part :int
+        index :size_t
+        return: @KernelLmx
+        # one part of the record that `record` writes, as a text by the same speller, so the same bytes: part 0 its TYPE, 1 its
+        # value (where one is written), 2 the element index of its dense Array, 3 the name and its colon
+        text:
+            if: arena = 0 || value = 0
+                return: 0
+            state :@PrinterState (cast: (@PrinterState) Memory\count_size\allocate(1U sizeof(PrinterState)))
+            if: state = 0
+                return: 0
+            state\arena := arena
+            state\digits := (cast: (@char) Memory\count_size\allocate(96U 1U))
+            made :@KernelLmx 0
+            if: state\digits != 0
+                if: part = 0
+                    Printer\state_value\type(state, (cast: (@byte) Printer\arena_value\head(arena value)))
+                if: part = 1
+                    Printer\state_value\declared(state value)
+                if: part = 2
+                    type :@KernelLmx Records\value\type_of(value)
+                    element :@KernelLmx Arrays\arena_description\dense(arena type)
+                    array :@KernelLmx (cast: (@KernelLmx) value)
+                    Printer\state_place_type\scalar(state, (cast: (@byte) array\storage) + index * Types\item\bytes(element), element)
+                # the two parts of a declaration (a Frame of its head, its TYPE and its values), written as `declaration` writes them
+                if: part = 4 && length((cast: (@KernelLmx) value)) > 1U
+                    body :@KernelLmx (cast: (@KernelLmx) value)
+                    Printer\state_list_at_column_flags\field(state body 1U state\column 0)
+                if: part = 5 && length((cast: (@KernelLmx) value)) > 2U
+                    declared_body :@KernelLmx (cast: (@KernelLmx) value)
+                    Printer\state_kind_list_column_flags\push(state Printer\job\inline declared_body state\column Printer\flag\led)
+                    if: state\failed = 0
+                        state\jobs[state\count - 1U]\at := 2U
+                if: part = 3
+                    Printer\state_name_column\written(state name state\column)
+                    Printer\state\space(state)
+                    Printer\state_word\write(state ":")
+                Printer\state\run(state)
+                if: state\failed = 0
+                    made := (cast: (@KernelLmx) Literal\arena_bytes_count\text(arena state\out state\used))
+                ---
+            Memory\address\free(state\digits)
+            Memory\address\free(state\out)
+            Memory\address\free(state\jobs)
+            Memory\address\free(state)
+            return: made
+    ---
     arena_head:
         arena :@KernelArena
         head :@KernelLmx
@@ -730,6 +792,12 @@ Printer:
                         i := i + 1U
                     current := (cast: (@KernelLmx) (fields\target)@)
                     continue
+                # a TYPE that is a Structure of the graph (the record `{@Model 0}`) is written by its name, as its declaration was (LMX_semantics :179, :2830: the text reconstructs the graph)
+                if: fields\family = Types\arena_to_ref_lmx\structure(arena) && fields\target != 0
+                    described_by :@KernelLmx Names\arena_address\lookup(arena (cast: (@) (cast: (@KernelLmx) (fields\target)@)))
+                    if: described_by != 0
+                        Printer\state_bytes_count\write(state (cast: (@char) described_by\storage) length(described_by))
+                        return
                 spelled :@KernelLmx Types\arena_type_to_ref_lmx\system_name(arena current)
                 if: spelled = 0
                     state\failed := 1
@@ -1249,52 +1317,9 @@ Printer:
         return: int
         # what the field of a slot is
         field:
-            value :@byte (cast: (@byte) place@)
-            @KernelLmx: name := Names\arena_slot\lookup(arena place), type := Records\value\type_of(value)
-            if: type = Types\arena_to_ref_lmx\name(arena)
-                return: Printer\field\atom
-            family :@KernelLmx Types\value_to_ref_lmx\family(value)
-            if: family != Types\arena_to_ref_lmx\structure(arena)
-                if: type = Types\arena_to_ref_lmx\literal_spelling(arena) || Admission\arena_value\number(arena value) != 0
-                    return: Printer\field\literal
-                if: name = 0
-                    if: family = Types\arena_to_ref_lmx\absent_size(arena)
-                        return: Printer\field\skip
-                    return: Printer\field\literal
-                if: family = Types\arena_to_ref_lmx\characters(arena) && Printer\arena_name_word\equals(arena name "#") != 0
-                    return: Printer\field\comment
-                return: Printer\field\record
-            if: name = 0
-                return: Printer\field\group
-            if: (cast: (@byte) name) = value
-                return: Printer\field\composite
-            # a Structure named by the variable it declares, whose first cell is the head of its TYPE, is a declaration and no call, whatever its name is
-            if: Builder\arena_place_declared_to_ref_lmx\head(arena place 0) != 0
-                return: Printer\field\declaration
-            if: Printer\arena_name\composite(arena name) != 0
-                return: Printer\field\frame
-            bytes :@char (cast: (@char) name\storage)
-            count :size_t length(name)
-            if: count = 0U
-                return: Printer\field\frame
-            # a [...], a free one named [ or one glued after a word named by it
-            if: bytes[count - 1U] = '['
-                if: count = 2U && bytes[0] = '#'
-                    return: Printer\field\disabled_square
-                return: Printer\field\square
-            if: bytes[0] = '{'
-                if: count = 1U
-                    return: Printer\field\mark
-                return: Printer\field\string_mark
-            if: bytes[0] = '#'
-                if: count = 1U
-                    return: Printer\field\disabled_group
-                if: count = 2U && bytes[1] = '{'
-                    return: Printer\field\disabled_mark
-                ---
-            if: count = 1U && bytes[0] = '.'
-                return: Printer\field\depth
-            return: Printer\field\frame
+            asked :c.CellAsked sys.c\zero(c.CellAsked)
+            Graph\cell_asked\fill(arena place @asked)
+            return: asked\kind
         # an operator, which keeps its neighbours on its line: a sign atom
         operator:
             if: field() != Printer\field\atom

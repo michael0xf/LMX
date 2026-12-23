@@ -552,7 +552,8 @@ Interpreter:
             if: answer\magnitude = 0ULL
                 return: Interpreter\state_rule_to_int\refuse(state "a dereference of a null pointer")
             pointee :@byte (cast: (@byte) (cast: (uintptr_t) answer\magnitude))
-            if: Arena\arena_address\owns_value(arena pointee) = 0
+            # one look in the arena's page index, never a walk of its chunks, which grow (:1435: no more checks than the JVM's); the Thread is the arena's one user
+            if: Arena\arena_address\held_value(arena pointee) = 0
                 return: Interpreter\state_rule_to_int\refuse(state "a pointer to what the interpreter holds no record of")
             state\target := pointee
             return: Interpreter\flows\next

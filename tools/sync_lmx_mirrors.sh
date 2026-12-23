@@ -158,10 +158,12 @@ publish_bitbucket_orphan() {
 for mirror in "$bitbucket" "$gitlab"; do
     list=$work/$(basename "$(dirname "$mirror")").files
     # Чёрный список: не переносим VCS и локальные настройки хоста публикации.
+    # Корневой build (результаты прогонов) тоже не переносим: rsync падал, когда файл
+    # в нём удаляли во время копирования. Вложенные build копируются как раньше.
     # Остальные пути, включая новые и игнорируемые Git файлы, копируются.
     find . \( -name .git -o -path './.github' -o -path './.gitlab' \
         -o -path './.gitlab-ci.yml' -o -path './bitbucket-pipelines.yml' \
-        -o -path './.nojekyll' -o -path './CNAME' \) -prune -o \
+        -o -path './.nojekyll' -o -path './CNAME' -o -path './build' \) -prune -o \
         ! -path . -print0 > "$list"
 
     printf 'LMX → %s\n' "$mirror"
@@ -182,7 +184,8 @@ for dirpath, dirnames, filenames in os.walk(mirror, topdown=True):
     if parts and parts[0] in skip_roots:
         dirnames.clear()
         continue
-    dirnames[:] = [d for d in dirnames if d not in skip_roots]
+    # Корневой build зеркала не обходим: его там быть не должно, и rsync его не переносит.
+    dirnames[:] = [d for d in dirnames if d not in skip_roots and not (rel_dir == Path(".") and d == "build")]
     for name in filenames:
         if name in skip_files and rel_dir == Path("."):
             continue

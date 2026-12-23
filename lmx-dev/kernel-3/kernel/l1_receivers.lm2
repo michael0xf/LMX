@@ -184,12 +184,18 @@ immutable:
                     return: refusal\refuse(rule\scalar(), record_name)
                 name :@char (cast: (@char) record_name\storage)
                 size :size_t length(record_name)
+                if: say\run(Splice\kind_to_ref_char\textual()) != 0
+                    return: 1
                 if: say\run("typedef char lm_check_") != 0 || add\run(name size) != 0 || say\run("_size[(sizeof(") != 0 || add\run(name size) != 0 || say\run(") == sizeof(") != 0 || say\run(spelled) != 0 || say\run(")) ? 1 : -1];\n") != 0
                     return: 1
                 if: sign = 1
+                    if: say\run(Splice\kind_to_ref_char\textual()) != 0
+                        return: 1
                     if: say\run("typedef char lm_check_") != 0 || add\run(name size) != 0 || say\run("_sign[((") != 0 || add\run(name size) != 0 || say\run(")-1 < (") != 0 || add\run(name size) != 0 || say\run(")0) ? 1 : -1];\n") != 0
                         return: 1
                 if: sign = 2
+                    if: say\run(Splice\kind_to_ref_char\textual()) != 0
+                        return: 1
                     if: say\run("typedef char lm_check_") != 0 || add\run(name size) != 0 || say\run("_sign[((") != 0 || add\run(name size) != 0 || say\run(")-1 > (") != 0 || add\run(name size) != 0 || say\run(")0) ? 1 : -1];\n") != 0
                         return: 1
                 if: say\run("\n") != 0
@@ -233,9 +239,15 @@ immutable:
                 Memory\address\free(block_name)
                 return: 0
             failed_tls :int 0
+            if: say\run(Splice\kind_to_ref_char\textual()) != 0
+                failed_tls := 1
             if: say\run("typedef struct LmThreadState {\n") != 0 || tls_fields\write(registry) != 0 || say\run("} LmThreadState;\n") != 0
                 failed_tls := 1
+            if: failed_tls = 0 && say\run(Splice\kind_to_ref_char\textual()) != 0
+                failed_tls := 1
             if: failed_tls = 0 && (say\run(CDoorRecords\windows\condition()) != 0 || say\run("static DWORD lm_tls_key;\n#else\nstatic pthread_key_t lm_tls_key;\n#endif\n") != 0)
+                failed_tls := 1
+            if: failed_tls = 0 && say\run(Splice\kind_to_ref_char\textual()) != 0
                 failed_tls := 1
             if: failed_tls = 0 && (say\run("#define LMX_TLS_PLACE(name) (((LmThreadState *)") != 0 || say\run(block_name) != 0 || say\run("())->name)\n") != 0)
                 failed_tls := 1

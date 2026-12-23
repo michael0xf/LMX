@@ -620,6 +620,8 @@ immutable:
             parent :@InterpreterFrame
             # at the number of a place: 0 it holds its value, 1 its initial value is not made yet, 2 it is being made
             unmade :@byte
+            # 1 where the group of the method describes no result: a procedure
+            procedure :int
         # a sign of the language: its word, its built-in syntactic uses, its priority where it takes two arguments or one
         # before it, whether it binds to the right, the priority an argument of its prefix form must have at least, and the kind it types
         # as (Operations kinds)

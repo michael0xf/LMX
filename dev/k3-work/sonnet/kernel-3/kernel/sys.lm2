@@ -32,6 +32,7 @@ immutable:
         # `sys.translate(@S)` (LMX_semantics :3778): the diagnostics of the calls of the Structure S, an ordinary Structure with `l1` and `errors`; each row of `errors` holds rule, node and
         # its number (11 a refusal, 14 a fault of the translator, 15 not written yet). `l1` (only without errors) holds the methods of S and its own root, a prototype line for each method of the program
         # they call, and for now the declarations of the whole program. Written with S alone: the translator gives the arena of the current Thread
+        # The bodies of those methods are still walked, for a method's hidden graph formal is known only from its body: the prototypes make the text shorter, not the call cheaper.
         # for `arena`. A refused source is told by `errors`, never by 0, and nothing is printed or run; 0 where no operand was given or memory is short (kernel/translator.lm2)
         translate:
             if: arena = 0 || operand = 0

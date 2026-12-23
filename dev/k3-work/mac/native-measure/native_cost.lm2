@@ -1,0 +1,31 @@
+include: "<stddef.h>"
+include: "<time.h>"
+include: "<stdio.h>"
+
+# mac, 23 December 2026: what the rows of the native entries cost a start: COUNT «address -> row» entries put into the arena's
+# native table by the kernel's own install, then each looked up once. Two copies are built, with 2000 and with 0.
+NativeCost:
+    import: @layout
+    return: int
+    run:
+        count :size_t 2000U
+        arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+        keys :@char (cast: (@char) Memory\count_size\allocate(4000U 1U))
+        value :@KernelLmx Graph\arena_parent_count\create(arena 0 1U)
+        if: arena = 0 || keys = 0 || value = 0
+            return: 2
+        began :c.clock_t c.clock()
+        i :size_t 0U
+        while: i < count
+            if: Tables\arena_key_value\native(arena (cast: (@) (keys + i)) value) != 0
+                return: 3
+            i := i + 1U
+        put :c.clock_t c.clock()
+        i := 0U
+        while: i < count
+            if: Tables\arena_key\native(arena (cast: (@) (keys + i))) != value
+                return: 4
+            i := i + 1U
+        found :c.clock_t c.clock()
+        c.printf("entries %zu: put %ld us, one look-up of each %ld us\n" count (cast: (long) ((put - began) * 1000000 / c.CLOCKS_PER_SEC)) (cast: (long) ((found - put) * 1000000 / c.CLOCKS_PER_SEC)))
+        return: 0

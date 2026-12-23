@@ -1,0 +1,3 @@
+dense array of 2000: fill and sort 306 us, one look-up of each 322 us, 32000 bytes (found 2000)
+the arena association list, 2000 entries (native_cost.lm2, M1, TinyCC): put 25-27 ms, one look-up of each 23-25 ms;
+the product starts in about 2.1 s (real), with or without them; resident memory 122-123 MB against 116-123 MB (noise).

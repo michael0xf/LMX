@@ -241,6 +241,12 @@ immutable:
                 fields :@ThreadFields Thread\item_to_ref_ThreadFields\fields(asker)
                 if: fields = 0
                     return: 0
+                # the answer joins the arena it is asked into, which takes an arena under the asker's canonical one and not a canonical arena itself (the join of two
+                # arenas, kernel/ownership.lm2): elsewhere no answer could be taken, and the asker would wait out its turn
+                shared :@KernelArena Types\arena_to_ref_KernelArena\canonical(arena)
+                if: arena = shared || shared != Types\arena_to_ref_KernelArena\canonical(Thread\item_to_ref_KernelArena\arena(asker))
+                    Platform\text\line("the service of text cannot answer into this arena: it is a canonical one, or under another canonical arena than the asker's")
+                    return: 0
                 # the service of the asker's context: the reference at the root of its own arena. The root of a context (it has no parent) starts it at its first
                 # ask; an executor context has started it at its open
                 home :@KernelArena Thread\item_to_ref_KernelArena\arena(asker)

@@ -44,10 +44,6 @@ ArrayFamily:
     m06:
         arr :[]int [6 4 3]
         return: arr[1]
-    m07:
-        arr :[]int [6 4 3]
-        sys.resize(arr,5)
-        return: length(arr)
     m08:
         arr :[]int [6 4 3]
         reference :@[]int @arr
@@ -61,11 +57,6 @@ ArrayFamily:
         p :@int @arr[1]
         p@ := 9
         return: arr[1]
-    m11:
-        arr :[]int [6 4 3]
-        p :@int @arr[2]
-        pp :@(2)int @p
-        return: (pp@)@
     m12:
         arr :[]int [6 4 3]
         p :@int @arr[0]
@@ -78,11 +69,6 @@ ArrayFamily:
         b :int 4
         arr :[]@int [@a @b]
         return: arr[1]@
-    m14:
-        arr :[]int [6 4 3]
-        p :@int @arr[1]
-        sys.resize(arr,5)
-        return: p@
     m15:
         xs :[2]Model
         xs[1]\n := 5
@@ -101,17 +87,6 @@ ArrayFamily:
         xs[1]\n := 3
         p :@Model @xs[1]
         return: p\n
-    m19:
-        xs :[2]Model
-        xs[1]\n := 9
-        xs[0] := xs[1]
-        return: xs[0]\n
-    m20:
-        xs :[]Model
-        sys.resize(xs,2)
-        xs[0]\n := 6
-        sys.resize(xs,3)
-        return: xs[0]\n
     run:
         value :int 0
         failed :int 0
@@ -139,10 +114,6 @@ ArrayFamily:
         if: value != 4
             Platform\text_code\line("differs arrays_list_int", value)
             failed := failed + 1
-        value := ArrayFamily\m07()
-        if: value != 5
-            Platform\text_code\line("differs arrays_growth_int", value)
-            failed := failed + 1
         value := ArrayFamily\m08()
         if: value != 4
             Platform\text_code\line("differs arrays_declaration_pointer", value)
@@ -155,10 +126,6 @@ ArrayFamily:
         if: value != 9
             Platform\text_code\line("differs arrays_write_pointer", value)
             failed := failed + 1
-        value := ArrayFamily\m11()
-        if: value != 3
-            Platform\text_code\line("differs arrays_address_pointer", value)
-            failed := failed + 1
         value := ArrayFamily\m12()
         if: value != 7
             Platform\text_code\line("differs arrays_copy_pointer", value)
@@ -166,10 +133,6 @@ ArrayFamily:
         value := ArrayFamily\m13()
         if: value != 4
             Platform\text_code\line("differs arrays_list_pointer", value)
-            failed := failed + 1
-        value := ArrayFamily\m14()
-        if: value != 4
-            Platform\text_code\line("differs arrays_growth_pointer", value)
             failed := failed + 1
         value := ArrayFamily\m15()
         if: value != 5
@@ -186,14 +149,6 @@ ArrayFamily:
         value := ArrayFamily\m18()
         if: value != 3
             Platform\text_code\line("differs arrays_address_Structure", value)
-            failed := failed + 1
-        value := ArrayFamily\m19()
-        if: value != 9
-            Platform\text_code\line("differs arrays_copy_Structure", value)
-            failed := failed + 1
-        value := ArrayFamily\m20()
-        if: value != 6
-            Platform\text_code\line("differs arrays_growth_Structure", value)
             failed := failed + 1
         if: failed > 0
             return: 1

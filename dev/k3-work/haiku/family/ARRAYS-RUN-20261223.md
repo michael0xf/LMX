@@ -1,0 +1,29 @@
+# Прогон таблицы форм массивов и структур (haiku, 23 декабря 2026)
+
+Корень: `/tmp/k3-root-haiku-e24cc66e0-084130` (HEAD e24cc66e0, 101 модуль); инструмент: общий, коммит 85ed3443f. Одно окно WSL, по одной программе за раз, скрипт `family/run_family.sh`. Журнал (scratch): `family-run/arrays4-0843.log`, `family-run/arrays3-0842.log`.
+
+Порядок чтения, как велел opus: сначала код выхода, потом строка с названием формы (строки «the part of a graph» — отчёт graph_part, при коде 0 и при отказе они не причина).
+
+## Семья (15 ячеек: m01–m06, m08–m13, m15–m18)
+
+| программа | перевод | прогон | расхождения |
+|---|---|---|---|
+| `tests/family/arrays_family.lm2` | exit 0, 9 с | exit 1 | `arrays_copy_int 1` (ожидалось 6) |
+| `tests/control/arrays_control.lm2` | exit 0, 8 с | exit 1 | `arrays_declaration_int 3` (контроль ждёт 4), `arrays_copy_int 1` |
+
+Из четырнадцати ячеек без расхождений: объявление, чтение, запись и адрес для Structure (m15–m18), все формы int, кроме копирования (m05), и все формы указателей, кроме m11.
+
+Расхождение `m05` (копирование int): `u :[]int [0 0 0]`, `b :[3]int` со значениями 6, 4, 3, `u := b`, затем `b[0] := 1`, `return: u[0]`. Ожидалось 6, получено 1: `u` разделяет хранилище с `b`. Книга, 12.1.3: «An actual Array copy has separate backing». Ожидание не менял.
+
+## Одиночные строки (отказ переводчика по названию формы)
+
+| файл | перевод | строка с названием формы |
+|---|---|---|
+| `single/arrays_growth_int_m07.lm2` (int, `sys.resize`) | exit 11, 7 с | `the sys operations are not written in this slice (section 7l)` |
+| `single/arrays_growth_pointer_m14.lm2` (pointer, `sys.resize`) | exit 11, 8 с | то же |
+| `single/arrays_growth_structure_m20.lm2` (Structure, `sys.resize`) | exit 11, 7 с | то же |
+| `single/arrays_pointer_depth_m11.lm2` (`pp :@(2)int @p`) | exit 15, 8 с | `a form is not written yet: array_of_structure pp in Cell\calc` |
+| `single/arrays_element_copy_m19.lm2` (`xs[0] := xs[1]`) | exit 15, 8 с | `a form is not written yet: a whole element of an Array of Structures held by value xs in Cell\calc` |
+| `single/arrays_list_structs.lm2` (`arr :[]Model [Model Model]`) | exit 15, 7 с | `a form is not written yet: a written list of Structures held by value n in Cell\calc` |
+
+Строки `iso/arrays_iso_m15..m20` — отдельные файлы для каждой структурной ячейки; они не переводились, потому что семья уже дала название каждой отвергнутой ячейки.

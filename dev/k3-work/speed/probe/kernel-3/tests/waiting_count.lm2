@@ -1,0 +1,49 @@
+# PROBE (speed, not for the kernel): the declarations `name :@Model 0` that the graph of the tool's own text leaves waiting for a Model (fable_pc, 23 December).
+WaitingCount:
+    import: @layout
+    return: int
+    run:
+        arena :@KernelArena Arena\chunk_size\create(4096U)
+        if: arena = 0 || Types\arena_to_int\start(arena) != 0
+            return: 1
+        count :size_t 0U
+        text :@char Platform\path_out_count\read("/home/mtk/k3-tool/lmx.lmx" @count)
+        if: text = 0
+            return: 2
+        refusal :@P0Document 0
+        root :@KernelLmx L1Graph\arena_bytes_count_refusal\read(arena text count @refusal)
+        if: root = 0
+            return: 3
+        waiting :size_t WaitingCount\arena_holder_to_size_t\waiting(arena root)
+        Platform\text_code\line("probe: declarations left waiting:" (cast: (int) waiting))
+        return: 0
+    arena_holder_to_size_t:
+        arena :@KernelArena
+        holder :@KernelLmx
+        return: size_t
+        waiting:
+            cells :@@ (cast: (@@) holder\storage)
+            found :size_t 0U
+            at :size_t 0U
+            while: at < length(holder)
+                if: Records\value\type_of((cast: (@byte) cells[at])) = Types\arena_to_ref_lmx\structure(arena)
+                    body :@KernelLmx (cast: (@KernelLmx) cells[at])
+                    declared :@KernelLmx 0
+                    if: Builder\arena_place_declared_to_ref_lmx\head(arena cells + at @declared) != 0 && length(body) = 3U
+                        inner :@@ (cast: (@@) body\storage)
+                        marks :size_t 0U
+                        word :@KernelLmx Builder\arena_slot_depth_to_ref_lmx\pointed(arena inner + 1U @marks)
+                        zero :@KernelLmx Names\arena_slot\lookup(arena inner + 2U)
+                        if: word != 0 && marks != 0U && zero != 0 && length(zero) = 1U && ((cast: (@char) zero\storage))[0] = '0'
+                            found := found + 1U
+                            said :@LowerText LowerOut\to_ref_text\new()
+                            if: said != 0
+                                LowerOut\text_word_to_int\add(said "probe: waiting ")
+                                LowerOut\text_lmx_to_int\add(said declared)
+                                LowerOut\text_word_to_int\add(said " :@ ")
+                                LowerOut\text_lmx_to_int\add(said word)
+                                Platform\text_count\line(said\bytes said\used)
+                                LowerOut\text_to_int\release(said)
+                    found := found + WaitingCount\arena_holder_to_size_t\waiting(arena body)
+                at := at + 1U
+            return: found

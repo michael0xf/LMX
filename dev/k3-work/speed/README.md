@@ -15,6 +15,19 @@ graph with a life of its own. `walk.lm2` last and in small shares; `arena.lm2`, 
 - **Next:** step 2, the tool's short way (fable_pc's page), then the modifiers by address. Tell fifth before tool.lm2.
 - Runs: `/tmp/k3-speed-step1`, `/tmp/k3-coder-fast-speed-step1`.
 
+**Row 0 (fable_pc's step 0): YES.** After a whole translation by the long way `sys.toLmx` of the tool's OWN graph is its
+`lmx.lmx` byte for byte: kernel self-translation (products 2 and 3), data_rows, callback, running, layout_alias,
+signature_aliases; a refused translation (os_branch_signature, address_other_layout_refused) ends before the probe's line.
+Command, in WSL, with `probe/kernel-3/kernel/tool.lm2` as at 42c0aa6f9 (removed since):
+`T=$(sh tree.sh row0 probe | tail -1); bash $T/tools/lmx_dev/fast_check_wsl.sh speed-row0 $T -`, then
+`sh row0.sh row0 /tmp/k3-coder-fast-speed-row0/generations/b/3`.
+
+**After step 1:** the Builder now takes the whole pass over the new cells and only `owed` over the old; a Builder failure
+gives the root its own cells back (memory short is the only way there, so no case). Generations equal (C 547c5570df83611f).
+**Declarations the tool's own graph leaves waiting: 228**, not 0 (`probe/kernel-3/tests/waiting_count.lm2`): all name C
+records of the `layout` registry (KernelLmx 197, P0Document 6, OperationList 4, LowerText 4, ... one c.pthread_attr_t). A
+program with a root Structure of such a name would be taken by them, by the long way as by the short.
+
 ## Measured (23 December, tool of a707d4970, load 12-13: shares, not quiet times)
 
 `measure.sh` + `counts.sh` + helper's `instrument_edges.py`; every sampled, counted and edged product equals the plain one.

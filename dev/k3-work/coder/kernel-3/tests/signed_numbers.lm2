@@ -8,6 +8,13 @@ SignedNumbersCheck:
     return: int
     Limits:
         half :double 0.5
+        edge :int -2147483648
+        wide_edge :longlong -9223372036854775808
+    wide_of:
+        longlong: n
+        return: longlong
+        run:
+            return: n
     six:
         return: double
         run:
@@ -53,5 +60,24 @@ SignedNumbersCheck:
                 return: 11
             if: n / (0.0 - 4.0) != -2.25
                 return: 12
+            # the least values of the signed TYPEs, written by their numerals
+            least_int :int -2147483648
+            least_long :long -9223372036854775807L - 1L
+            least_longlong :longlong -9223372036854775808
+            if: least_int >= 0 || least_int + 2147483647 != -1
+                return: 13
+            if: least_long >= 0L || least_long + 9223372036854775807L != -1L
+                return: 14
+            if: least_longlong >= 0LL || least_longlong + 9223372036854775807LL != -1LL
+                return: 15
+            # by the TYPE, not only by the value: the least int is an int, and its size is an int's
+            if: sizeof(-2147483648) != sizeof(int)
+                return: 16
+            if: SignedNumbersCheck\wide_of\run(-2147483648) != -2147483647LL - 1LL
+                return: 17
+            if: SignedNumbersCheck\Limits\edge >= 0
+                return: 18
+            if: SignedNumbersCheck\Limits\wide_edge + 9223372036854775807LL != -1LL
+                return: 19
             return: 0
 ---

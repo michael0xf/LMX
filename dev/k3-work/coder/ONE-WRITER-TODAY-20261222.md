@@ -41,3 +41,12 @@ sonnet, fifth and helper write there.
 **Note on slice 2 (fable_pc, 22 December).** The two parts of a `declaration` (`Printer\part\declared_type`, `declared_values`)
 still stand on the jobs of the second writer (`state_list_at_column_flags\field`, the inline job): the text of a declaration is
 part E's until slice 4, which replaces it. They are not the lower half of the Writer.
+
+## Slice 4 (`item` from the Writer), facts of 22 December, late
+
+- Over the kernel the two writers differ in one place of `item`: a `prototype:` (and `layout:`) frame, block against brackets. Since join105 the difference shows
+  in C: by the Printer's form the walk's L1 loses the check of `time_t` of kernel/layout.lm2 (`typedef char lm_check_time_t_size…`, two lines), by the
+  Writer's form C carries it. All other C of the kernel is the same.
+- The least signed values, measured on a standalone source line: `-2147483648` builds `<int>` (every target); `2147483648` builds `<long>` and
+  `-9223372036854775808` builds `<long>` (LP64); `-9223372036854775808LL` and `…808L` are refused. So the rule is by TYPE: int by its numeral, the least
+  long and long long `(-max - 1)` with the suffix on every machine.

@@ -1,0 +1,1545 @@
+include: "<stddef.h>"
+
+# sys\toLmx: the text of a graph in the base grammar, which sys\fromLmx reads into the same graph. The walk (kernel/graph_walk.lm2) says which cell comes next and
+# writes nothing; this file is the writer of a form: lines, brackets, commas, the short form. A bracket stands exactly where the graph holds a group and nowhere else.
+# An operation is written plainly, and the table of the signs (Operations) says where a cell written plainly would be read back as another tree: there, and only there,
+# the cell gets a bracket of one element. A record, a literal, a TYPE and a comment are written by the spellers of kernel/printer.lm2. A Mix mark inside a string
+# stays in the text of its literal, which is written as an ordinary string with its braces as they are; the cells the Reader made of it are passed over, and reading
+# the text makes them again.
+immutable:
+    Writer:
+        import: @layout
+        # how the cells of an open form are written
+        role:
+            # the root, a group: its cells one by a line
+            document :int 0
+            # a Structure alone on its line: its name and a colon, its cells on the line or one by a line below it
+            head :int 1
+            call :int 2
+            group :int 3
+            square :int 4
+            # an operation of the table of the signs
+            operation :int 5
+            # a typed assignment: the TYPE, then the := it holds
+            assigned :int 6
+            # a single declaration: the name, the head of its TYPE (its word, its parts, or its word and the \ and the steps of a path), then what follows on the line
+            declaration :int 7
+            # a Frame whose head is read before a colon only, where it does not stand alone: the head, a colon and its cells on the line
+            grouped :int 8
+        # the use of an operation, as Operations list_node_to_int usage tells it
+        use:
+            two :int 1
+            prefix :int 2
+            suffix :int 3
+            conditional :int 4
+            path :int 5
+        flag:
+            # a call, a group or a square whose cells stand one by a line, for a comment or a disabled Structure among them
+            lines :int 1
+            # the cells of a head stand below it
+            below :int 2
+            # a bracket of one element stands before the form
+            bracket :int 4
+            # a typed assignment in brackets, among the cells of a call, a group or a square
+            opened :int 8
+            # an operation headed var[]: an item that is no word with its index glued after it, a(1)[2]; [ opens before the second cell
+            index :int 32
+            # a declaration after the \ of its TYPE path: the step that follows is glued to it
+            glued :int 64
+            # a group on a deeper line of a declaration, past its value: written as its line, with no brackets, since the Reader makes a group of each such line by itself
+            unbracketed :int 128
+        # why a cell has no text: the writer fails with the number, and with the kind of the cell added where the kind has no form
+        failure:
+            memory :int 1
+            name :int 3
+            comment :int 4
+            skip :int 5
+            square :int 6
+            alone :int 7
+            shape :int 8
+            kind :int 20
+        ---
+        arena_structure:
+            arena :@KernelArena
+            structure :@KernelLmx
+            return: @KernelLmx
+            # the text of the root, a group, in the base grammar: a literal of characters; 0 where memory is short or a cell has no spelling there
+            # (Writer arena_structure_to_int refusal says which)
+            text:
+                made :@KernelLmx 0
+                place :@KernelLmx 0
+                Writer\arena_structure_to_int\refusal(arena structure @made @place)
+                return: made
+        ---
+        arena_structure_to_int:
+            arena :@KernelArena
+            structure :@KernelLmx
+            text :@@KernelLmx
+            place :@@KernelLmx
+            return: int
+            # the same walk with the writer: 0 and the text through text where every cell is written; elsewhere the number of the failure (Writer failure), no text,
+            # and through place the cell that was being written
+            refusal:
+                text@ := 0
+                place@ := 0
+                signs_count :size_t 0U
+                signs :@ExpressionSign Operations\arena_to_ref_sign\table(arena @signs_count)
+                if: signs = 0
+                    return: Writer\failure\memory
+                list :@OperationList Operations\arena_signs_count_to_ref_list\open(arena signs signs_count)
+                if: list = 0
+                    Memory\address\free(signs)
+                    return: Writer\failure\memory
+                failed :int Writer\arena_list\write(arena structure list text place)
+                Operations\list_to_int\release(list)
+                # the list holds the table until it is released
+                Memory\address\free(signs)
+                return: failed
+        ---
+        arena_list:
+            arena :@KernelArena
+            structure :@KernelLmx
+            list :@OperationList
+            text :@@KernelLmx
+            place :@@KernelLmx
+            return: int
+            # the walk with the writer on one root: the text through text; 0, or the number of the failure, with the cell it failed on through place
+            write:
+                text@ := 0
+                place@ := 0
+                state :@WriterState (cast: (@WriterState) Memory\count_size\allocate(1U sizeof(WriterState)))
+                if: state = 0
+                    return: Writer\failure\memory
+                failed :int 0
+                state\page := (cast: (@PrinterState) Memory\count_size\allocate(1U sizeof(PrinterState)))
+                state\forms := (cast: (@WriterForm) Memory\count_size\allocate(16U sizeof(WriterForm)))
+                state\signs := list
+                if: state\page = 0 || state\forms = 0
+                    failed := Writer\failure\memory
+                if: failed = 0
+                    state\walk := GraphWalk\arena_structure\open(arena structure)
+                    if: state\walk = 0
+                        failed := Writer\failure\memory
+                if: failed = 0
+                    state\page\arena := arena
+                    state\page\digits := (cast: (@char) Memory\count_size\allocate(96U 1U))
+                    if: state\page\digits = 0
+                        failed := Writer\failure\memory
+                if: failed = 0
+                    state\forms[0]\node := structure
+                    state\forms[0]\role := Writer\role\document
+                    state\count := 1U
+                    state\room := 16U
+                    Writer\state\run(state)
+                    if: state\page\failed != 0
+                        failed := state\page\failed
+                    else:
+                        text@ := (cast: (@KernelLmx) Literal\arena_bytes_count\text(arena state\page\out state\page\used))
+                        if: text@ = 0
+                            failed := Writer\failure\memory
+                if: failed != 0 && state\walk != 0
+                    place@ := state\walk\place
+                if: state\walk != 0
+                    GraphWalk\walk\close(state\walk)
+                if: state\page != 0
+                    Memory\address\free(state\page\digits)
+                    Memory\address\free(state\page\out)
+                    Memory\address\free(state\page\jobs)
+                    Memory\address\free(state\page)
+                Memory\address\free(state\forms)
+                Memory\address\free(state)
+                return: failed
+        ---
+        state:
+            state :@WriterState
+            # every step of the walk to the writer of its form, until the walk is over or a cell fails
+            run:
+                passed :@WriterForm 0
+                while: state\page\failed = 0
+                    step :int GraphWalk\walk_to_int\step(state\walk)
+                    if: step = GraphWalk\step\over
+                        return
+                    if: step = GraphWalk\step\short
+                        state\page\failed := Writer\failure\memory
+                        return
+                    if: step = GraphWalk\step\begin && state\walk\kind = Printer\field\string_mark && Writer\state_form_to_int\stringed(state state\forms + (state\count - 1U)) != 0
+                        # a Mix mark inside a string (LMX_grammar 2.8.3): the literal before it keeps the mark in its text, and reading that text makes it again
+                        GraphWalk\walk\skip(state\walk)
+                        passed := state\forms + (state\count - 1U)
+                        passed\written := passed\written + 1U
+                        continue
+                    # a matrix operation with arguments is written in the order of its source, the list between the operands, and the walk does not go into it
+                    if: step = GraphWalk\step\begin && state\walk\kind = Printer\field\frame && Writer\arena_node_name_to_int\argued(state\page\arena state\walk\place state\walk\name) != 0
+                        GraphWalk\walk\skip(state\walk)
+                        Writer\state\leaf(state)
+                        continue
+                    # a glued TYPE as a value is written by its name, side by side as the Reader reads it: the walk does not go into it
+                    if: step = GraphWalk\step\begin && state\walk\kind = Printer\field\composite
+                        GraphWalk\walk\skip(state\walk)
+                        Writer\state\leaf(state)
+                        continue
+                    # the Structure headed `.` of a depth modifier is no form of its own: its operation or call is written where it stands, its depth with it
+                    if: step = GraphWalk\step\begin && state\walk\kind = Printer\field\depth && length(state\walk\place) = 2U
+                        Writer\state\lift(state)
+                        continue
+                    if: step = GraphWalk\step\begin
+                        Writer\state\begin(state)
+                    else:
+                        if: step = GraphWalk\step\leaf
+                            Writer\state\leaf(state)
+                        else:
+                            Writer\state\end(state)
+            # the walk leaves the Structure of a depth modifier and goes into its operation, which begins with the depth
+            lift:
+                arena :@KernelArena state\page\arena
+                walk :@GraphWalkState state\walk
+                wrapper :@KernelLmx walk\place
+                cells :@@ (cast: (@@) wrapper\storage)
+                GraphWalk\walk\skip(walk)
+                inner :@KernelLmx (cast: (@KernelLmx) cells[1])
+                walk\slot := cells + 1U
+                walk\place := inner
+                walk\name := Names\arena_slot\lookup(arena walk\slot)
+                walk\kind := Printer\arena_place\field(arena walk\slot)
+                walk\value := (cast: (@byte) inner)
+                walk\type := Records\value\type_of(walk\value)
+                # a square, a word, a path or a matrix operation with arguments is written whole behind the depth group
+                if: walk\kind != Printer\field\frame || Writer\arena_slot_list_to_int\operation(arena cells + 1U state\signs) = Writer\use\path || Writer\arena_node_name_to_int\argued(arena inner walk\name) != 0
+                    state\pending := cells
+                    Writer\state\leaf(state)
+                    return
+                if: walk\kind != Printer\field\frame || walk\type != walk\structure || GraphWalk\walk_count_structure\push(walk 16U inner) = 0
+                    state\page\failed := Writer\failure\kind
+                    return
+                state\pending := cells
+                Writer\state\begin(state)
+            # what stands before a cell of the open form: a new line, a space, a comma or the sign of an operation
+            before:
+                form :@WriterForm state\forms + (state\count - 1U)
+                at :size_t form\written
+                role :int form\role
+                if: role = Writer\role\document
+                    # a field of the root that begins with a dot standing alone would start its line as a level: after an atom or a literal before it, it follows that
+                    # field on the same line, after a comma (the Reader reads the fields of one form so); after a head or a comment it keeps its line
+                    if: at != 0U
+                        Writer\state_form_at\parted(state form at)
+                        if: (Printer\arena_place\field(state\page\arena (cast: (@@) form\node\storage) + (at - 1U)) = Printer\field\atom || Printer\arena_place\field(state\page\arena (cast: (@@) form\node\storage) + (at - 1U)) = Printer\field\literal) && Writer\first_lone_dot\test(state\page\arena (cast: (@@) form\node\storage) + at state\signs) != 0
+                            Printer\state_word\write(state\page ",")
+                            Printer\state\space(state\page)
+                            return
+                    Printer\state_column\newline(state\page 0U)
+                    return
+                if: role = Writer\role\head
+                    if: at != 0U
+                        Writer\state_form_at\parted(state form at)
+                    if: (form\flags & Writer\flag\below) != 0
+                        Printer\state_column\newline(state\page form\column + 4U)
+                        return
+                    if: at != 0U
+                        cells :@@ (cast: (@@) form\node\storage)
+                        if: state\walk\kind = Printer\field\skip || Printer\arena_place\field(state\page\arena cells + (at - 1U)) = Printer\field\skip
+                            # a skip is an empty cell between two separators: the one before it ends the cell before, the one after it is its own
+                            Printer\state_word\write(state\page ",")
+                        if: Writer\arena_slot_to_int\colon_headed(state\page\arena cells + (at - 1U)) != 0
+                            Printer\state_word\write(state\page ";")
+                        Printer\state\space(state\page)
+                    return
+                if: role = Writer\role\declaration || role = Writer\role\assigned
+                    # a single declaration has one value on its line (LMX_grammar, the EBNF: one optional expression), and a second value on that line begins the next field; what its body
+                    # holds after the value stands on deeper lines, where the declaration keeps it («Deeper lines remain in the body»). The value is the cell after the TYPE and its `\` steps
+                    if: role = Writer\role\declaration
+                        if: at > Writer\arena_list_to_size_t\valued(state\page\arena form\node)
+                            Printer\state_column\newline(state\page form\column + 4U)
+                            return
+                    # the TYPE of a kept declaration is written glued after its colon
+                    if: at != 0U && (form\flags & Writer\flag\glued) = 0 && (role != Writer\role\declaration || (at != 1U && Writer\state_to_int\mark(state) = 0))
+                        Printer\state\space(state\page)
+                    return
+                if: role = Writer\role\operation
+                    if: (form\flags & Writer\flag\index) != 0
+                        # the index of an item: its bracket opens before the second cell, a comma ends the cell of a longer index
+                        if: at = 1U
+                            Printer\state_word\write(state\page "[")
+                        if: at > 1U
+                            Printer\state_word\write(state\page ",")
+                            Printer\state\space(state\page)
+                        return
+                    if: form\use = Writer\use\path
+                        if: at != 0U
+                            if: Writer\state_to_int\dotted(state) != 0
+                                state\page\failed := Writer\failure\name
+                                return
+                            Printer\state_word\write(state\page "\\")
+                        return
+                    if: form\use = Writer\use\conditional
+                        if: at = 1U
+                            Printer\state\space(state\page)
+                            Printer\state_word\write(state\page "?")
+                            Printer\state\space(state\page)
+                        if: at = 2U
+                            Printer\state\space(state\page)
+                            Printer\state_word\write(state\page ":")
+                            Printer\state\space(state\page)
+                        return
+                    if: form\use = Writer\use\two && at = 1U
+                        sign :@KernelLmx Names\arena_slot\lookup(state\page\arena form\slot)
+                        if: form\depth != 0
+                            Printer\state\space(state\page)
+                            Writer\state_slot\depth(state form\depth)
+                            Printer\state_bytes_count\write(state\page (cast: (@char) sign\storage) length(sign))
+                            Printer\state\space(state\page)
+                            return
+                        # the path \ is written glued, `Calls\Host`, wherever it stands; the other binary signs stand between spaces
+                        path :int length(sign) = 1U && ((cast: (@char) sign\storage))@ = '\\'
+                        if: path = 0
+                            Printer\state\space(state\page)
+                        Printer\state_bytes_count\write(state\page (cast: (@char) sign\storage) length(sign))
+                        if: path = 0
+                            Printer\state\space(state\page)
+                    return
+                # a call, a group, a square
+                if: (form\flags & Writer\flag\lines) != 0
+                    Writer\state_form_at\pause(state form at)
+                    return
+                if: at != 0U
+                    Printer\state_word\write(state\page Writer\state_form_at_to_ref_char\between(state form at))
+                    Printer\state\space(state\page)
+            # a Structure begins
+            begin:
+                Writer\state\before(state)
+                if: state\page\failed != 0
+                    return
+                form :@WriterForm state\forms + (state\count - 1U)
+                form\written := form\written + 1U
+                Writer\state_form\push(state)
+            # a cell that is no Structure
+            leaf:
+                Writer\state\before(state)
+                if: state\page\failed != 0
+                    return
+                form :@WriterForm state\forms + (state\count - 1U)
+                form\written := form\written + 1U
+                # (the item of a depth group that lift left to be written whole: the group, then the item by itself)
+                # (a matrix operation with arguments writes it itself, before its square)
+                if: state\pending != 0 && Writer\arena_node_name_to_int\argued(state\page\arena state\walk\place state\walk\name) = 0
+                    Writer\state_slot\depth(state state\pending)
+                    state\pending := 0
+                    Writer\state_slot_to_int_part\part(state state\walk\slot)
+                else:
+                    Writer\state_cell\cell(state)
+                if: (form\flags & Writer\flag\lines) != 0
+                    Writer\form\comma(state form)
+            # a Structure ends
+            end:
+                form :@WriterForm state\forms + (state\count - 1U)
+                # a head with no cell ends with its colon: no comma may follow it in the lines form, for the Reader would read that as a skip under the head
+                bare :int form\role = Writer\role\head && length(form\node) = 0U
+                if: (form\flags & Writer\flag\lines) != 0
+                    Writer\form\comma(state form)
+                    Printer\state_column\newline(state\page form\column)
+                if: form\role = Writer\role\call || (form\role = Writer\role\group && (form\flags & Writer\flag\unbracketed) = 0)
+                    Printer\state_word\write(state\page ")")
+                if: form\role = Writer\role\square
+                    Printer\state_word\write(state\page "]")
+                if: (form\flags & Writer\flag\index) != 0
+                    Printer\state_word\write(state\page "]")
+                if: form\role = Writer\role\operation && form\use = Writer\use\suffix && (form\flags & Writer\flag\index) = 0
+                    sign :@KernelLmx Operations\list_name_to_ref_lmx\sign(state\signs Names\arena_slot\lookup(state\page\arena form\slot))
+                    # a dot ends a word unless the Reader keeps it in the name: before a postfix @ it does, so var@ over QZ.. is read back
+                    # as one word (LMX_grammar.en.md:150, 433; the Reader reads the source QZ....@ so); the other suffixes keep the rule
+                    if: Writer\state_to_int\dotted(state) != 0 && (length(sign) != 1U || ((cast: (@char) sign\storage))@ != '@')
+                        state\page\failed := Writer\failure\name
+                    else:
+                        Printer\state_bytes_count\write(state\page (cast: (@char) sign\storage) length(sign))
+                if: (form\flags & (Writer\flag\bracket | Writer\flag\opened)) != 0
+                    Printer\state_word\write(state\page ")")
+                state\count := state\count - 1U
+                # the comma that ends the line of this cell in the lines form of the form that holds it
+                if: state\count != 0U
+                    parent :@WriterForm state\forms + (state\count - 1U)
+                    if: (parent\flags & Writer\flag\lines) != 0
+                        if: bare != 0
+                            parent\comma := 2
+                        Writer\form\comma(state parent)
+        ---
+        state_form_at_to_ref_char:
+            state :@WriterState
+            form :@WriterForm
+            at :size_t
+            return: @char
+            # the separator after the cell before at: a comma, or a semicolon where that cell is such a short form
+            between:
+                cells :@@ (cast: (@@) form\node\storage)
+                if: Writer\arena_slot_to_int\colon_headed(state\page\arena cells + (at - 1U)) != 0
+                    return: ";"
+                return: ","
+        ---
+        arena_slot_to_int:
+            arena :@KernelArena
+            slot :@@
+            return: int
+            # whether the cell at slot is a Frame whose head is read before a colon only: a composite head that begins with a group (LMX_grammar :497), or a word with its
+            # indexes (:343-345)
+            colon_headed:
+                if: Printer\arena_place\field(arena slot) != Printer\field\frame
+                    return: 0
+                name :@KernelLmx Names\arena_slot\lookup(arena slot)
+                if: name = 0 || Printer\arena_name\composite(arena name) = 0
+                    return: 0
+                parts :@@ (cast: (@@) name\storage)
+                if: length(name) = 0U
+                    return: 0
+                if: Printer\arena_place\field(arena parts) = Printer\field\group
+                    return: 1
+                # a word with its suffix before a colon, `char@: x`
+                if: length(name) > 1U && Printer\arena_place\field(arena parts) = Printer\field\atom && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena parts) "@") = 0 && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena parts + (length(name) - 1U)) "@") != 0
+                    return: 1
+                # the disabled group head `#(a b): c`, the hash and the group
+                if: length(name) = 2U && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena parts) "#") != 0
+                    return: 1
+                return: (cast: (int) (length(name) > 1U && Printer\arena_place\field(arena parts) = Printer\field\atom && Printer\arena_place\field(arena parts + (length(name) - 1U)) = Printer\field\square))
+        ---
+        state_form_at:
+            state :@WriterState
+            form :@WriterForm
+            at :size_t
+            # the cell at at has nothing on its left: the field before it is ended by a comma, so that the sign does not take it (where that field ends with its own
+            # comma, or is a skip, it is ended already)
+            parted:
+                arena :@KernelArena state\page\arena
+                cells :@@ (cast: (@@) form\node\storage)
+                if: Writer\arena_slot_list_to_int_side\test(arena state\walk\slot state\signs 0U) = 0
+                    return
+                if: Printer\arena_place\field(arena cells + (at - 1U)) = Printer\field\skip || Writer\arena_slot_list_to_int_side\test(arena cells + (at - 1U) state\signs 1U) != 0
+                    return
+                Printer\state_word\write(state\page ",")
+            # a cell of the lines form: its line begins four places right of the form's; a comma ends the line of a cell that is not the last, and stands before the # of a
+            # comment, at the end of the line before it
+            pause:
+                node :@KernelLmx form\node
+                cells :@@ (cast: (@@) node\storage)
+                kind :int Printer\arena_place\field(state\page\arena cells + at)
+                # the marks of a string are not written: the last cell written may stand before them
+                last :size_t length(node) - 1U
+                while: last != 0U && Printer\arena_place\field(state\page\arena cells + last) = Printer\field\string_mark
+                    last := last - 1U
+                if: kind = Printer\field\comment
+                    if: at != 0U && state\page\broken = 0 && form\comma != 2
+                        Printer\state_word\write(state\page ",")
+                    form\comma := 0
+                    Printer\state_column\newline(state\page form\column + 4U)
+                    return
+                if: kind = Printer\field\skip
+                    # a skip brings the separator that makes it on its own line: none is waited for before the next cell
+                    form\comma := 2
+                    Printer\state_column\newline(state\page form\column + 4U)
+                    return
+                Printer\state_column\newline(state\page form\column + 4U)
+                form\comma := 0
+                if: at < last && Printer\arena_place\field(state\page\arena cells + (at + 1U)) != Printer\field\comment
+                    form\comma := 1
+        ---
+        ---
+        state_slot:
+            state :@WriterState
+            slot :@@
+            # `.(…)`: the dot and the group of a depth, written by the writer of the group itself
+            depth:
+                arena :@KernelArena state\page\arena
+                holder :@KernelLmx Graph\arena_parent_count\create(arena 0 1U)
+                if: holder = 0
+                    state\page\failed := Writer\failure\memory
+                    return
+                held :@@ (cast: (@@) holder\storage)
+                held[0] := slot@
+                written :@KernelLmx 0
+                failing :@KernelLmx 0
+                failed :int Writer\arena_structure_to_int\refusal(arena holder @written @failing)
+                if: failed != 0 || written = 0
+                    state\page\failed := Writer\failure\kind
+                    return
+                bytes :@char (cast: (@char) written\storage)
+                count :size_t length(written)
+                while: count > 0U && (bytes[count - 1U] = '\n' || bytes[count - 1U] = ' ')
+                    count := count - 1U
+                Printer\state_word\write(state\page ".")
+                Printer\state_bytes_count\write(state\page bytes count)
+        ---
+        state_form:
+            state :@WriterState
+            # room for one more form
+            room:
+                if: state\count = state\room
+                    wider :size_t 2U * state\room + 16U
+                    grown :@WriterForm (cast: (@WriterForm) Memory\count_size\allocate(wider sizeof(WriterForm)))
+                    if: grown = 0
+                        state\page\failed := Writer\failure\memory
+                        return
+                    if: state\count != 0U
+                        Memory\destination_source_count\copy(grown state\forms state\count * sizeof(WriterForm))
+                    Memory\address\free(state\forms)
+                    state\forms := grown
+                    state\room := wider
+            # a Structure begins: the form of it goes on the stack
+            push:
+                arena :@KernelArena state\page\arena
+                slot :@@ state\walk\slot
+                kind :int state\walk\kind
+                name :@KernelLmx state\walk\name
+                Writer\state_form\room(state)
+                if: state\page\failed != 0
+                    return
+                parent :@WriterForm state\forms + (state\count - 1U)
+                at :size_t parent\written - 1U
+                form :@WriterForm state\forms + state\count
+                form\node := state\walk\place
+                form\slot := slot
+                form\role := 0
+                form\use := 0
+                form\column := state\page\column
+                form\written := 0U
+                form\flags := 0
+                form\depth := state\pending
+                state\pending := 0
+                form\outer := parent\outer
+                form\stopped := parent\stopped
+                form\comma := 0
+                state\count := state\count + 1U
+                if: parent\role = Writer\role\operation
+                    Writer\state_parent_at\operand(state parent at kind)
+                    if: state\page\failed != 0
+                        return
+                if: kind = Printer\field\group
+                    # a group keeps its brackets under a head too: the Reader makes a group there from brackets and from nothing else
+                    form\role := Writer\role\group
+                    if: parent\role = Writer\role\declaration && at > Writer\arena_list_to_size_t\valued(arena parent\node) && length((cast: (@KernelLmx) slot@)) > 0U
+                        form\flags := form\flags | Writer\flag\unbracketed
+                if: kind = Printer\field\square
+                    form\role := Writer\role\square
+                # the disabled square `#[a]` (LMX_grammar 2.7)
+                if: kind = Printer\field\disabled_square
+                    form\role := Writer\role\square
+                if: kind = Printer\field\declaration
+                    form\role := Writer\role\declaration
+                # the disabled Structure named # alone, `#(a b)` (LMX_grammar 2.7)
+                if: kind = Printer\field\disabled_group
+                    form\role := Writer\role\call
+                if: kind = Printer\field\frame
+                    form\use := Writer\arena_slot_list_to_int\operation(arena slot state\signs)
+                    # a unary @ over one atom adjoins it, a TYPE path is `@Calls\Host` (LMX_grammar 1120): where the table gives no use, the @ is a prefix
+                    # the name of a composite head is a Structure of its parts, whose bytes are addresses and no spelling: a name is compared as the word it is
+                    if: form\use = 0 && length(form\node) = 1U && Printer\arena_name_word\equals(arena name "@") != 0
+                        cells_of :@@ (cast: (@@) form\node\storage)
+                        if: Printer\arena_place\field(arena cells_of + 0U) = Printer\field\atom
+                            form\use := Writer\use\prefix
+                    if: form\use != 0
+                        form\role := Writer\role\operation
+                        if: Writer\arena_name_to_int\index(arena name) != 0
+                            form\flags := form\flags | Writer\flag\index
+                    else:
+                        if: Printer\arena_wrapper\assigned(arena slot) != 0
+                            form\role := Writer\role\assigned
+                        else:
+                            # (`*(` is no call: a sign that heads the one cell of a square is written before its colon)
+                            # (a head that holds a call or a dereference is read before a ( only: a colon behind it would be an atom, LMX_grammar :1006)
+                            if: Writer\arena_name_to_int\framed(arena Names\arena_slot\lookup(state\page\arena slot)) != 0
+                                form\role := Writer\role\call
+                            else:
+                                if: Writer\state_form_parent_to_int\alone(state parent) != 0 || (parent\role = Writer\role\square && length(parent\node) = 1U && Writer\arena_name_to_int\signed(arena Names\arena_slot\lookup(state\page\arena slot)) != 0)
+                                    form\role := Writer\role\head
+                                else:
+                                    form\role := Writer\role\call
+                if: form\role = 0
+                    state\page\failed := Writer\failure\kind + kind
+                    return
+                # such a head is read before a colon only: its Frame is never written as a call
+                if: (form\role = Writer\role\call || form\role = Writer\role\assigned) && Writer\arena_slot_to_int\colon_headed(arena slot) != 0
+                    form\role := Writer\role\grouped
+                # a call with a depth is written as a call: its short forms take no depth dot
+                if: form\depth != 0 && (form\role = Writer\role\head || form\role = Writer\role\assigned)
+                    form\role := Writer\role\call
+                if: form\role != Writer\role\operation
+                    # the form has brackets of its own or a line of its own: its tree stays in them, and no sign of it climbs to the operation that waits for the form
+                    form\outer := 0
+                    form\stopped := 0
+                Writer\form\open(state form)
+        ---
+        form:
+            state :@WriterState
+            form :@WriterForm
+            # the comma that ends the line of the form's current cell in the lines form, where one waits (comma 1); after a head with no cell (comma 2) none is written,
+            # and the mark stays until the next cell of the form begins
+            comma:
+                if: form\comma = 1
+                    Printer\state_word\write(state\page ",")
+                    form\comma := 0
+            # the opening of a form
+            open:
+                arena :@KernelArena state\page\arena
+                slot :@@ form\slot
+                name :@KernelLmx state\walk\name
+                role :int form\role
+                if: role = Writer\role\group && (form\flags & Writer\flag\unbracketed) = 0
+                    Printer\state_word\write(state\page "(")
+                if: role = Writer\role\grouped
+                    Writer\state_name\written(state name)
+                    if: state\page\failed != 0
+                        return
+                    Printer\state_word\write(state\page ":")
+                    Printer\state\space(state\page)
+                    return
+                if: role = Writer\role\call
+                    if: form\depth != 0
+                        Writer\state_slot\depth(state form\depth)
+                    Writer\state_name\written(state name)
+                    if: state\page\failed != 0
+                        return
+                    if: Writer\state_to_int\dotted(state) != 0
+                        state\page\failed := Writer\failure\name
+                        return
+                    Printer\state_word\write(state\page "(")
+                if: role = Writer\role\head
+                    Writer\state_name\written(state name)
+                    if: state\page\failed != 0
+                        return
+                    if: Writer\state_to_int\dotted(state) != 0
+                        state\page\failed := Writer\failure\name
+                        return
+                    Printer\state_word\write(state\page ":")
+                    # the cells that cannot stand on the line of the head are one group of some length: the group is written by its own form, on the line or one by a
+                    # line in its brackets; otherwise they stand below the head
+                    leading :size_t Writer\arena_list_to_size_t\single(arena form\node)
+                    cells :@@ (cast: (@@) form\node\storage)
+                    below :int 1
+                    if: leading = length(form\node) || (leading + 1U = length(form\node) && Printer\arena_place\field(arena cells + leading) = Printer\field\group && length((cast: (@KernelLmx) cells[leading])) > 0U)
+                        below := 0
+                    if: below != 0
+                        form\flags := Writer\flag\below
+                    else:
+                        Printer\state\space(state\page)
+                    return
+                if: role = Writer\role\declaration
+                    Writer\state_name\written(state name)
+                    if: state\page\failed != 0
+                        return
+                    Printer\state\space(state\page)
+                    return
+                if: role = Writer\role\assigned
+                    if: Printer\arena_name\composite(arena name) != 0
+                        Writer\state_name\written(state name)
+                    else:
+                        Printer\state_bytes_count\write(state\page (cast: (@char) name\storage) length(name))
+                    if: Writer\state_form_parent_to_int\alone(state state\forms + (state\count - 2U)) != 0
+                        Printer\state_word\write(state\page ":")
+                        Printer\state\space(state\page)
+                    else:
+                        Printer\state_word\write(state\page "(")
+                        form\flags := Writer\flag\opened
+                    return
+                if: role = Writer\role\operation
+                    if: form\depth != 0 && form\use = Writer\use\prefix
+                        Writer\state_slot\depth(state form\depth)
+                    if: form\depth != 0 && form\use != Writer\use\prefix && form\use != Writer\use\two
+                        state\page\failed := Writer\failure\kind
+                        return
+                    if: form\use = Writer\use\prefix && Printer\arena_name_word\equals(arena name "@") != 0
+                        Printer\state_bytes_count\write(state\page (cast: (@char) name\storage) length(name))
+                    if: form\use = Writer\use\prefix && Printer\arena_name_word\equals(arena name "@") = 0
+                        sign :@KernelLmx Operations\list_name_to_ref_lmx\sign(state\signs name)
+                        Printer\state_bytes_count\write(state\page (cast: (@char) sign\storage) length(sign))
+                    return
+                if: role = Writer\role\square
+                    if: Printer\arena_name\composite(arena name) != 0
+                        state\page\failed := Writer\failure\name
+                        return
+                    Printer\state_bytes_count\write(state\page (cast: (@char) name\storage) length(name) - 1U)
+                    Printer\state_word\write(state\page "[")
+                # a comment or a disabled Structure under the cells of a call, a group or a square, or a record among them: its cells stand one by a line
+                if: Writer\arena_list_to_int\quiet(arena form\node) != 1 || Writer\arena_list_to_int\recorded(arena form\node) != 0
+                    form\flags := form\flags | Writer\flag\lines
+        ---
+        state_form_to_int:
+            state :@WriterState
+            form :@WriterForm
+            return: int
+            # whether a comment or a record may stand in the form: on a line of its own, in the lines form, or as the last on the line of any form but an operation
+            holds:
+                role :int form\role
+                if: role = Writer\role\document
+                    return: 1
+                if: (form\flags & Writer\flag\lines) != 0
+                    return: 1
+                if: role = Writer\role\head && (form\flags & Writer\flag\below) != 0
+                    return: 1
+                if: role = Writer\role\operation || role = Writer\role\assigned
+                    return: 0
+                return: form\written = length(form\node)
+            # whether the cell the form is writing now is its last
+            last:
+                if: form\written = length(form\node)
+                    return: 1
+                return: 0
+            # whether the mark the walk is on belongs to a string that is written: the nearest cell before it, marks and comments apart, is that literal, or the expression that holds it (a mark takes no
+            # part in the fields, so the Reader puts it after the expression the string stands in: `x := "a{b}"` reads as the pair and then the mark {1); the literal then has a { where the mark says
+            stringed:
+                cells :@@ (cast: (@@) form\node\storage)
+                # the number of the characters of the value before the mark is its name after the {
+                position :size_t 0U
+                digits :@char (cast: (@char) state\walk\name\storage)
+                k :size_t 1U
+                while: k < length(state\walk\name)
+                    position := position * 10U + (cast: (size_t) (digits[k] - '0'))
+                    k := k + 1U
+                i :size_t form\written
+                while: i != 0U
+                    i := i - 1U
+                    kind :int Printer\arena_place\field(state\page\arena cells + i)
+                    if: kind = Printer\field\literal
+                        return: 1
+                    if: kind = Printer\field\string_mark || kind = Printer\field\comment
+                        continue
+                    if: kind != Printer\field\frame && kind != Printer\field\group && kind != Printer\field\square
+                        return: 0
+                    return: Writer\state_node_size_to_int\braced(state (cast: (@KernelLmx) (cells + i)@) position)
+                return: 0
+            # a literal with a Mix mark after it (LMX_grammar 2.8.3): the string is written as an ordinary string with its braces as they are, so that the Reader reads
+            # the mark again from the text; 1 where it was written, 0 where no mark follows or the literal is no string
+            marked:
+                cells :@@ (cast: (@@) form\node\storage)
+                if: form\written >= length(form\node) || Printer\arena_place\field(state\page\arena cells + form\written) != Printer\field\string_mark
+                    return: 0
+                arena :@KernelArena state\page\arena
+                type :@KernelLmx state\walk\type
+                if: type = 0
+                    return: 0
+                fields :@KernelTypeFields (cast: (@KernelTypeFields) type\storage)
+                if: fields\family != Types\arena_to_ref_lmx\characters(arena)
+                    return: 0
+                array :@KernelLmx (cast: (@KernelLmx) state\walk\value)
+                Writer\page_units_count_element\string(state\page (cast: (@byte) array\storage) length(array) Arrays\arena_description\dense(arena type))
+                return: 1
+        ---
+        page_units_count_element:
+            page :@PrinterState
+            units :@byte
+            count :size_t
+            element :@KernelLmx
+            # a string of characters with a Mix mark inside it, as an ordinary string: L before units of wchar_t, every character as the printer writes it between the
+            # quotes of a string, a brace as it is
+            string:
+                arena :@KernelArena page\arena
+                width :size_t Types\item\bytes(element)
+                wide :int element != Types\arena_to_ref_lmx\character(arena)
+                if: wide != 0
+                    Printer\state_word\write(page "L")
+                Printer\state_word\write(page "\"")
+                hexed :int 0
+                i :size_t 0U
+                while: i < count
+                    code :ulonglong Printer\source_width\read(units + i * width, width)
+                    i := i + 1U
+                    if: width = 2U && code >= 55296ULL && code < 56320ULL && i < count
+                        low :ulonglong Printer\source_width\read(units + i * width, width)
+                        if: low >= 56320ULL && low < 57344ULL
+                            code := 65536ULL + (code - 55296ULL) * 1024ULL + (low - 56320ULL)
+                            i := i + 1U
+                        ---
+                    if: hexed != 0 && Literal\character_to_int\digit((cast: (char) code)) >= 0 && code < 128ULL
+                        Printer\state_code\octal(page code)
+                        continue
+                    hexed := Printer\state_code_mark_wide\character(page code '"' wide)
+                Printer\state_word\write(page "\"")
+        ---
+        state_node_size_to_int:
+            state :@WriterState
+            node :@KernelLmx
+            position :size_t
+            return: int
+            # whether a literal of characters anywhere in a Structure has a { after position characters (2.8.3: «Their positions are counted in characters»); 0 also where memory is short
+            braced:
+                arena :@KernelArena state\page\arena
+                walk :@GraphWalkState GraphWalk\arena_structure\open(arena node)
+                if: walk = 0
+                    return: 0
+                found :int 0
+                step :int GraphWalk\walk_to_int\step(walk)
+                while: found = 0 && step != GraphWalk\step\over && step != GraphWalk\step\short
+                    if: step = GraphWalk\step\leaf && walk\kind = Printer\field\literal && walk\type != 0
+                        fields :@KernelTypeFields (cast: (@KernelTypeFields) walk\type\storage)
+                        if: fields\family = Types\arena_to_ref_lmx\characters(arena)
+                            array :@KernelLmx (cast: (@KernelLmx) walk\value)
+                            width :size_t Types\item\bytes(Arrays\arena_description\dense(arena walk\type))
+                            units :@byte (cast: (@byte) array\storage)
+                            size_t: at := 0U, chars := 0U
+                            while: at < length(array) && chars <= position
+                                code :ulonglong Printer\source_width\read(units + at * width, width)
+                                at := at + 1U
+                                if: width = 1U && code >= 128ULL && code < 192ULL
+                                    continue
+                                if: width = 2U && code >= 56320ULL && code < 57344ULL
+                                    continue
+                                if: chars = position && code = 123ULL
+                                    found := 1
+                                chars := chars + 1U
+                    step := GraphWalk\walk_to_int\step(walk)
+                GraphWalk\walk\close(walk)
+                return: found
+        ---
+        state_form_parent_to_int:
+            state :@WriterState
+            parent :@WriterForm
+            return: int
+            # whether a cell of the form stands on a line of its own
+            alone:
+                role :int parent\role
+                if: role = Writer\role\document
+                    return: 1
+                if: (parent\flags & Writer\flag\lines) != 0
+                    return: 1
+                return: role = Writer\role\head && (parent\flags & Writer\flag\below) != 0
+        ---
+        state_parent_at:
+            state :@WriterState
+            parent :@WriterForm
+            at :size_t
+            kind :int
+            # the cell at at of an operation: the form of it stands on the stack. A comment, a record, a declaration, a skip and a typed assignment have no place among the
+            # operands. The first cell of an operation of two, of a path, of a conditional and of a suffix is climbed through by the sign of the operation: an operation there
+            # gives way, or it gets a bracket. An operand that waits keeps its own tree under the operation that waits for it, or it gets a bracket
+            operand:
+                arena :@KernelArena state\page\arena
+                form :@WriterForm state\forms + (state\count - 1U)
+                use :int parent\use
+                if: kind = Printer\field\comment || kind = Printer\field\record || kind = Printer\field\declaration || kind = Printer\field\string_mark
+                    state\page\failed := Writer\failure\shape
+                    return
+                if: kind = Printer\field\skip && at + 1U != length(parent\node)
+                    # only an operand that waits and gets nothing is written: the comma after the sign
+                    state\page\failed := Writer\failure\skip
+                    return
+                own :int 0
+                if: kind = Printer\field\frame
+                    own := Writer\arena_slot_list_to_int\operation(arena state\walk\slot state\signs)
+                    if: own = 0 && Printer\arena_wrapper\assigned(arena state\walk\slot) != 0
+                        state\page\failed := Writer\failure\shape
+                        return
+                # the index of an item that is no word stands in its bracket: no sign climbs out of it
+                if: (parent\flags & Writer\flag\index) != 0 && at != 0U
+                    form\outer := parent\node
+                    form\stopped := 1
+                    return
+                if: use = Writer\use\prefix || (use = Writer\use\two && at = 1U) || (use = Writer\use\conditional && at != 0U)
+                    # an operand that waits
+                    form\outer := parent\node
+                    form\stopped := 0
+                    if: use = Writer\use\conditional && at = 1U
+                        form\stopped := 1
+                    # an operation with nothing on its left is read as the operand that waits, whatever its sign: a bracket would make a group of it
+                    if: own = Writer\use\prefix || Writer\arena_slot_list_to_int_side\test(arena state\walk\slot state\signs 0U) != 0
+                        return
+                    if: own != 0 && Writer\arena_node_use_row_stopped_to_int\takes(arena state\signs parent\node own Writer\arena_node_list_to_ref_sign\row(arena state\signs state\walk\place) form\stopped) != 0
+                        Printer\state_word\write(state\page "(")
+                        form\flags := Writer\flag\bracket
+                        form\outer := 0
+                        form\stopped := 0
+                    return
+                # the first cell, climbed through by the sign of the operation above it
+                if: own = 0
+                    return
+                above :@ExpressionSign Writer\arena_node_list_to_ref_sign\row(arena state\signs parent\node)
+                if: above = 0
+                    return
+                gives :int 1
+                if: use != Writer\use\path || length(parent\node) <= 2U
+                    gives := Writer\arena_node_use_row_to_int\gives(arena state\signs state\walk\place use above)
+                whole :int Writer\arena_place_place_stopped_to_int\whole(arena state\signs form\outer state\walk\place form\stopped)
+                if: whole = -1
+                    state\page\failed := Writer\failure\memory
+                    return
+                if: gives = 0 || whole = 0
+                    Printer\state_word\write(state\page "(")
+                    form\flags := Writer\flag\bracket
+                    form\outer := 0
+                    form\stopped := 0
+        ---
+        arena_node_name_to_int:
+            arena :@KernelArena
+            node :@KernelLmx
+            name :@KernelLmx
+            return: int
+            # where the arguments stand in the Structure of a square operation, headed `[op]`: its second cell of a binary one, its first of a prefix one; 0 where it has none
+            argued:
+                if: node = 0 || name = 0 || Printer\arena_name\composite(arena name) != 0 || length(name) < 3U || (cast: (@char) name\storage)[0] != '['
+                    return: 0
+                cells :@@ (cast: (@@) node\storage)
+                at :size_t 1U
+                while: at <= 2U && at < length(node)
+                    if: Printer\arena_place\field(arena cells + at) = Printer\field\frame && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena cells + at) ":=") != 0
+                        pair :@KernelLmx (cast: (@KernelLmx) cells[at])
+                        held :@@ (cast: (@@) pair\storage)
+                        if: length(pair) = 2U && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena held) "args") != 0
+                            return: (cast: (int) at)
+                    at := at + 1U
+                return: 0
+        ---
+        state_node_name:
+            state :@WriterState
+            node :@KernelLmx
+            name :@KernelLmx
+            return: int
+            # `A [op: cells; settings] B`, the prefix form `[op: cells]A`; where brackets were written the graph has a group, so none is added
+            matrix:
+                arena :@KernelArena state\page\arena
+                at :size_t (cast: (size_t) Writer\arena_node_name_to_int\argued(arena node name))
+                cells :@@ (cast: (@@) node\storage)
+                pair :@KernelLmx (cast: (@KernelLmx) cells[at])
+                held :@@ (cast: (@@) pair\storage)
+                listed :@KernelLmx (cast: (@KernelLmx) held[1])
+                if: at = 2U
+                    Writer\state_slot_to_int_part\part(state cells + 0U)
+                    Printer\state\space(state\page)
+                if: state\pending != 0
+                    Writer\state_slot\depth(state state\pending)
+                    state\pending := 0
+                Printer\state_bytes_count\write(state\page (cast: (@char) name\storage) length(name) - 1U)
+                Printer\state_word\write(state\page ":")
+                inner :@@ (cast: (@@) listed\storage)
+                k :size_t 0U
+                while: k < length(listed)
+                    Printer\state\space(state\page)
+                    Writer\state_slot_to_int_part\part(state inner + k)
+                    k := k + 1U
+                k := at + 1U
+                while: k < length(node)
+                    Printer\state_word\write(state\page ";")
+                    Printer\state\space(state\page)
+                    Writer\state_slot_to_int_part\part(state cells + k)
+                    k := k + 1U
+                Printer\state_word\write(state\page "]")
+                if: at = 2U
+                    Printer\state\space(state\page)
+                    Writer\state_slot_to_int_part\part(state cells + 1U)
+                else:
+                    Writer\state_slot_to_int_part\part(state cells + 0U)
+                return: 0
+        ---
+        state_slot_to_int_part:
+            state :@WriterState
+            slot :@@
+            return: int
+            # one part, written by the walk of a group that holds it alone, the brackets of that group left out
+            part:
+                # a sign atom of the list (`->`, `=`, `:`) is a cell that no word writes: as it stands
+                if: Printer\arena_place\field(state\page\arena slot) = Printer\field\atom
+                    word :@KernelLmx Names\arena_slot\lookup(state\page\arena slot)
+                    signs_only :size_t 0U
+                    if: word != 0
+                        while: signs_only < length(word) && Text\value\is_sign((cast: (@char) word\storage)[signs_only]) != 0
+                            signs_only := signs_only + 1U
+                    if: word != 0 && signs_only != 0U && signs_only = length(word)
+                        Printer\state_bytes_count\write(state\page (cast: (@char) word\storage) length(word))
+                        return: 0
+                one :@KernelLmx Graph\arena_parent_count\create(state\page\arena 0 1U)
+                root :@KernelLmx Graph\arena_parent_count\create(state\page\arena 0 1U)
+                if: one = 0 || root = 0
+                    state\page\failed := Writer\failure\memory
+                    return: 1
+                into :@@ (cast: (@@) one\storage)
+                into[0] := slot@
+                top :@@ (cast: (@@) root\storage)
+                top[0] := (cast: (@) one)
+                text :@KernelLmx 0
+                place :@KernelLmx 0
+                failed :int Writer\arena_list\write(state\page\arena root state\signs @text @place)
+                if: failed != 0 || text = 0
+                    state\page\failed := failed
+                    return: 1
+                bytes :@char (cast: (@char) text\storage)
+                count :size_t length(text)
+                while: count != 0U && bytes[count - 1U] = '\n'
+                    count := count - 1U
+                if: count >= 2U && bytes[0] = '(' && bytes[count - 1U] = ')'
+                    bytes := bytes + 1U
+                    count := count - 2U
+                Printer\state_bytes_count\write(state\page bytes count)
+                return: 0
+        ---
+        state_name:
+            state :@WriterState
+            name :@KernelLmx
+            # the name of a cell as the Reader reads it back: a composite one by its parts side by side, by the job of parts of the printer on the page of the writer
+            written:
+                if: Printer\arena_name\composite(state\page\arena name) != 0
+                    # a composite that holds a matrix operation with arguments is written by the parts, each by the Writer: the Printer knows no arguments
+                    if: Writer\arena_list_to_int\argued_within(state\page\arena name) > 0 || Writer\arena_name_to_int\framed(state\page\arena name) != 0
+                        parts :@@ (cast: (@@) name\storage)
+                        k :size_t 0U
+                        while: k < length(name)
+                            kind :int Printer\arena_place\field(state\page\arena parts + k)
+                            if: kind = Printer\field\atom || kind = Printer\field\literal
+                                word :@KernelLmx Names\arena_slot\lookup(state\page\arena parts + k)
+                                Printer\state_bytes_count\write(state\page (cast: (@char) word\storage) length(word))
+                            else:
+                                if: kind = Printer\field\frame && Writer\arena_slot_list_to_int\operation(state\page\arena parts + k state\signs) = 0
+                                    # a call that is the head of another is written as a call: `f(x)(y)`, its own head by this method, its cells each by itself
+                                    called :@KernelLmx (cast: (@KernelLmx) parts[k])
+                                    Writer\state_name\written(state Names\arena_slot\lookup(state\page\arena parts + k))
+                                    Printer\state_word\write(state\page "(")
+                                    held :@@ (cast: (@@) called\storage)
+                                    h :size_t 0U
+                                    while: h < length(called)
+                                        if: h != 0U
+                                            Printer\state_word\write(state\page ", ")
+                                        Writer\state_slot_to_int_part\part(state held + h)
+                                        h := h + 1U
+                                    Printer\state_word\write(state\page ")")
+                                else:
+                                    Writer\state_slot_to_int_part\part(state parts + k)
+                            k := k + 1U
+                        return
+                    Printer\state_name_column\written(state\page name state\page\column)
+                    Printer\state\run(state\page)
+                    return
+                if: Writer\arena_name_to_int\plain(state\page\arena name) = 0 && Writer\arena_name_to_int\kept(state\page\arena name) = 0
+                    # a sign heads a Frame before its colon (LMX_grammar :1056), and is written there
+                    if: Writer\arena_name_to_int\signed(state\page\arena name) = 0 || state\count = 0U || (state\forms + (state\count - 1U))\role != Writer\role\head
+                        state\page\failed := Writer\failure\name
+                        return
+                Printer\state_bytes_count\write(state\page (cast: (@char) name\storage) length(name))
+        ---
+        state_cell:
+            state :@WriterState
+            # a cell that is no Structure, by its kind
+            cell:
+                arena :@KernelArena state\page\arena
+                slot :@@ state\walk\slot
+                form :@WriterForm state\forms + (state\count - 1U)
+                kind :int state\walk\kind
+                if: kind = Printer\field\atom
+                    if: form\role = Writer\role\declaration
+                        if: (form\flags & Writer\flag\glued) != 0
+                            # the step of a TYPE path, glued after its \
+                            form\flags := form\flags - Writer\flag\glued
+                            Writer\state_name\written(state state\walk\name)
+                            return
+                        if: form\written = 1U
+                            # the head of the TYPE of a declaration, as the graph holds it: its word with the colon, or its parts side by side
+                            if: Printer\arena_name\composite(state\page\arena state\walk\name) != 0
+                                Printer\state_name_column\written(state\page state\walk\name state\page\column)
+                                Printer\state\run(state\page)
+                                return
+                            Printer\state_bytes_count\write(state\page (cast: (@char) state\walk\name\storage) length(state\walk\name))
+                            return
+                        if: Writer\state_to_int\mark(state) != 0
+                            # the mark of a TYPE path: the step that follows is glued to it
+                            Printer\state_word\write(state\page "\\")
+                            form\flags := form\flags | Writer\flag\glued
+                            return
+                    Writer\state_name\written(state state\walk\name)
+                    return
+                if: kind = Printer\field\composite
+                    Writer\state_name\written(state state\walk\name)
+                    return
+                if: kind = Printer\field\frame && Writer\arena_node_name_to_int\argued(arena state\walk\place state\walk\name) != 0
+                    Writer\state_node_name\matrix(state state\walk\place state\walk\name)
+                    return
+                if: kind = Printer\field\literal
+                    if: Writer\arena_name_to_int\numeral(arena state\walk\name) != 0
+                        # a numeral is written as spelled: its name is its full text, radix and suffix included, or the canonical spelling of a number obtained by
+                        # computation (LMX_semantics: Literals and field names). Except the least value of long and of long long: by their TYPE, on every machine, it is written
+                        # `(-max - 1)` with the suffix, as the record says it. A text is carried to other machines, and the numeral of that magnitude builds no such record
+                        spelled_chars :@char (cast: (@char) state\walk\name\storage)
+                        if: length(state\walk\name) > 1U && spelled_chars[0] = '-' && spelled_chars[length(state\walk\name) - 1U] = 'L'
+                            target :@KernelLmx Types\arena_record_to_ref_lmx\numeric(state\page\arena state\walk\value)
+                            if: target != 0 && Types\item_to_ref_lmx\numeric(target) = Types\arena_to_ref_lmx\signed_class(state\page\arena)
+                                width :size_t Types\item\bytes(target)
+                                if: Printer\source_width\read(state\walk\value width) = ((cast: (ulonglong) 1) << (8U * width - 1U))
+                                    Printer\state_value\literal(state\page state\walk\value)
+                                    return
+                        Printer\state_bytes_count\write(state\page spelled_chars length(state\walk\name))
+                        return
+                    if: Writer\state_form_to_int\marked(state form) = 0
+                        Printer\state_value\literal(state\page state\walk\value)
+                    return
+                if: kind = Printer\field\comment
+                    if: Writer\state_form_to_int\holds(state form) = 0
+                        state\page\failed := Writer\failure\alone
+                        return
+                    text :@KernelLmx (cast: (@KernelLmx) slot@)
+                    bytes :@char (cast: (@char) text\storage)
+                    count :size_t length(text)
+                    # `#` alone is a comment with no text (LMX_grammar 2.7: # followed by a space, a tab or the line end starts a comment). A text that # cannot take, and one that holds
+                    # line breaks, is written as the raw comment *** (2.7). Its fences stand at column zero and it takes the level of the line after it («A comment line stands at its
+                    # own level, but no shallower than the line after it»), so it is not the last cell of a body written by indentation, whose next line is shallower, nor a cell of a
+                    # declaration. A CR is no part of a source (7.1: «CR is ignored»)
+                    raw :int (count != 0U && bytes[0] != ' ' && bytes[0] != '\t')
+                    i :size_t 0U
+                    while: i < count
+                        if: bytes[i] = '\r'
+                            state\page\failed := Writer\failure\comment
+                            return
+                        if: bytes[i] = '\n'
+                            raw := 1
+                        i := i + 1U
+                    if: raw != 0
+                        if: form\role = Writer\role\declaration || form\role = Writer\role\assigned
+                            state\page\failed := Writer\failure\comment
+                            return
+                        if: form\role = Writer\role\head
+                            # the marks of a string are not written: a cell after the comment is one that is
+                            cells :@@ (cast: (@@) form\node\storage)
+                            later :size_t form\written
+                            while: later < length(form\node) && Printer\arena_place\field(state\page\arena cells + later) = Printer\field\string_mark
+                                later := later + 1U
+                            if: later >= length(form\node)
+                                state\page\failed := Writer\failure\comment
+                                return
+                    Printer\state_place_column\comment(state\page slot state\page\column)
+                    return
+                if: kind = Printer\field\record
+                    if: Writer\state_form_to_int\holds(state form) = 0
+                        state\page\failed := Writer\failure\alone
+                        return
+                    Printer\state_place_colon\record(state\page slot 1)
+                    return
+                if: kind = Printer\field\skip
+                    # a skip is an empty cell between two separators (LMX_grammar: repeated separators preserve a skipped position, a leading separator skips the
+                    # first): the separators of the form stand where they are. Where none follows, at the end of a form or after a sign that waits, and where the
+                    # cells of the form stand one by a line, this comma is the separator that makes it
+                    # between two cells N skips stand between N+1 separators, and a new line is none: where the cell before stands on its own line with no
+                    # comma after it (the root, the cells below a head), the first skip of a run writes the separator that ends that cell too
+                    if: (form\role = Writer\role\document || (form\flags & Writer\flag\below) != 0) && (form\flags & Writer\flag\lines) = 0 && form\written > 1U
+                        before_cells :@@ (cast: (@@) form\node\storage)
+                        if: Printer\arena_place\field(state\page\arena before_cells + (form\written - 2U)) != Printer\field\skip
+                            Printer\state_word\write(state\page ",")
+                    # the empty position behind a sign needs no comma where the sign of an enclosing operation or the separator of an enclosing list follows
+                    if: form\role = Writer\role\operation && (form\flags & (Writer\flag\lines | Writer\flag\below)) = 0 && Writer\state_to_int\ended(state) != 0
+                        return
+                    if: Writer\state_form_to_int\last(state form) != 0 || form\role = Writer\role\document || (form\flags & (Writer\flag\lines | Writer\flag\below)) != 0
+                        Printer\state_word\write(state\page ",")
+                    return
+                state\page\failed := Writer\failure\kind + kind
+        ---
+        arena_name_to_int:
+            arena :@KernelArena
+            name :@KernelLmx
+            return: int
+            # whether a name reads back as the same name where a word stands: an exact name in its backticks, or one word by the scanner of the Reader, a dot inside it
+            # included
+            # 1 where a head of parts holds a Frame, a call or a dereference that a ( is glued behind
+            framed:
+                if: name = 0 || Printer\arena_name\composite(arena name) = 0
+                    return: 0
+                parts :@@ (cast: (@@) name\storage)
+                at :size_t 0U
+                while: at < length(name)
+                    if: Printer\arena_place\field(arena parts + at) = Printer\field\frame
+                        return: 1
+                    at := at + 1U
+                return: 0
+            # 1 where every byte of the name is a sign of the grammar
+            signed:
+                if: name = 0 || Printer\arena_name\composite(arena name) != 0 || length(name) = 0U
+                    return: 0
+                at :size_t 0U
+                while: at < length(name) && Text\value\is_sign((cast: (@char) name\storage)[at]) != 0
+                    at := at + 1U
+                return: (cast: (int) (at = length(name)))
+            plain:
+                if: name = 0
+                    return: 0
+                count :size_t length(name)
+                if: count = 0U
+                    return: 0
+                bytes :@char (cast: (@char) name\storage)
+                if: bytes[0] = '`'
+                    return: count >= 2U && bytes[count - 1U] = '`'
+                # a quoted name, one whole C-quoted token as the Reader reads it at a head (`'s'`, `"s"`), reads back as the same name where a word stands
+                if: bytes[0] = '"' || bytes[0] = '\''
+                    # three or more quotes: the text closes with the same run (LMX_grammar 1.4.2), and it heads a Frame as any quoted text does
+                    if: Text\text_byte_count_index\starts_multiline_quote(bytes count 0U) != 0
+                        size_t: after := 0U
+                        return: Scan\text_end_index_start_out_end\find_multiline_quote_end(bytes count 0U @after) != 0 && after = count
+                    return: Scan\text_end_index_quote_index\scan_c_quoted_token(bytes count 0U) = count
+                return: Writer\bytes_count_to_int\word(bytes count)
+            # whether a name is the head var[]: the index of an item that is no word, which the Reader makes outside the table of the signs
+            index:
+                return: Printer\arena_name_word\equals(arena name "var[]") != 0
+            # whether a name is that of a disabled Structure: a # alone or a # before one word (LMX_grammar 2.7: a disabled Structure keeps the # in its name)
+            disabled:
+                if: name = 0 || Printer\arena_name\composite(arena name) != 0
+                    return: 0
+                count :size_t length(name)
+                if: count = 0U
+                    return: 0
+                bytes :@char (cast: (@char) name\storage)
+                if: bytes[0] != '#'
+                    return: 0
+                if: count = 1U
+                    return: 1
+                return: Writer\bytes_count_to_int\word(bytes + 1 count - 1U)
+            # whether a name that is no word and no exact name is written as it is where a word stands: the name of a disabled Structure, with its # (LMX_grammar
+            # 2.7); a colon with no head on its left, one or two, an atom in a square (LMX_grammar 5.5.1); the scope \ (LMX_grammar 6.1: a \ b is three values); the dot alone (433)
+            kept:
+                if: Writer\arena_name_to_int\disabled(arena name) != 0
+                    return: 1
+                # the atom `.` standing alone (LMX_grammar 433): a dot between spaces is the name the Reader reads, and no word
+                return: Printer\arena_name_word\equals(arena name ":") != 0 || Printer\arena_name_word\equals(arena name "::") != 0 || Printer\arena_name_word\equals(arena name "\\") != 0 || Printer\arena_name_word\equals(arena name ".") != 0
+            # whether a name is the spelling of a number: all of it is a number by the scanner of the Reader, or a minus and one. The canonical spelling of a
+            # number obtained by computation begins with its minus (LMX_semantics: the canonical spelling of the result supplies the name)
+            numeral:
+                if: name = 0
+                    return: 0
+                count :size_t length(name)
+                if: count = 0U
+                    return: 0
+                text :@char (cast: (@char) name\storage)
+                at :size_t 0U
+                if: text[0] = '-'
+                    at := 1U
+                end :size_t 0U
+                if: Scan\text_end_index_start_out_end\scan_number_token(text count at @end) = 0
+                    return: 0
+                return: end = count
+        ---
+        bytes_count_to_int:
+            bytes :@char
+            count :size_t
+            return: int
+            # whether count bytes from bytes are one word by the scanner of the Reader, a dot inside it included
+            word:
+                if: count = 0U
+                    return: 0
+                if: Scan\character\is_word_start_byte(bytes[0]) = 0
+                    return: 0
+                i :size_t 1U
+                while: i < count
+                    if: Text\value\is_word_byte(bytes[i]) = 0 && (bytes[i] != '.' || Scan\text_end_index_start_to_int\inner_dot(bytes count i) = 0)
+                        return: 0
+                    i := i + 1U
+                return: 1
+        ---
+        state_to_int:
+            state :@WriterState
+            return: int
+            # whether what is written next ends the operation that is open: a sign of an operation that holds it, or the separator of a list
+            ended:
+                k :size_t state\count - 1U
+                while: k > 0U
+                    inner :@WriterForm state\forms + k
+                    if: (inner\flags & (Writer\flag\bracket | Writer\flag\opened)) != 0
+                        return: 0
+                    outer :@WriterForm state\forms + (k - 1U)
+                    more :int (cast: (int) (outer\written < length(outer\node)))
+                    if: outer\role = Writer\role\call || outer\role = Writer\role\group || outer\role = Writer\role\square
+                        return: more
+                    if: outer\role != Writer\role\operation
+                        return: 0
+                    if: more != 0
+                        return: 1
+                    k := k - 1U
+                return: 0
+            # whether a dot is the last byte written: a sign or an opening bracket glued after it would end the word there, which the Reader does not read back
+            dotted:
+                if: state\page\used = 0U
+                    return: 0
+                return: state\page\out[state\page\used - 1U] = '.'
+            # whether the cell the walk is on is the atom \: the mark of a TYPE path in the body of a declaration (a path of names is a Structure headed by the same sign)
+            mark:
+                if: state\walk\kind != Printer\field\atom || state\walk\name = 0
+                    return: 0
+                return: length(state\walk\name) = 1U && ((cast: (@char) state\walk\name\storage))@ = '\\'
+        ---
+        arena_list_to_int:
+            arena :@KernelArena
+            list :@KernelLmx
+            return: int
+            # whether no comment and no disabled Structure stands in a Structure or in any Structure under it, so that its cells can share one line; -1 where memory is short
+            quiet:
+                walk :@GraphWalkState GraphWalk\arena_structure\open(arena list)
+                if: walk = 0
+                    return: -1
+                answer :int 1
+                step :int GraphWalk\walk_to_int\step(walk)
+                while: step != GraphWalk\step\over && step != GraphWalk\step\short
+                    if: step != GraphWalk\step\begin || walk\kind != Printer\field\string_mark
+                        if: walk\kind = Printer\field\comment
+                            answer := 0
+                            break
+                        if: step = GraphWalk\step\begin && walk\kind = Printer\field\frame && Writer\arena_name_to_int\disabled(arena walk\name) != 0
+                            # a disabled Structure stands on a line of its own
+                            answer := 0
+                            break
+                    if: step = GraphWalk\step\begin && walk\kind = Printer\field\string_mark
+                        # the tree of a mark inside a string is no comment of the form
+                        GraphWalk\walk\skip(walk)
+                    step := GraphWalk\walk_to_int\step(walk)
+                if: step = GraphWalk\step\short
+                    answer := -1
+                GraphWalk\walk\close(walk)
+                return: answer
+            # 1 where a matrix operation with arguments stands in a Structure or under it; -1 where memory is short
+            argued_within:
+                walk :@GraphWalkState GraphWalk\arena_structure\open(arena list)
+                if: walk = 0
+                    return: -1
+                answer :int 0
+                step :int GraphWalk\walk_to_int\step(walk)
+                while: step != GraphWalk\step\over && step != GraphWalk\step\short
+                    if: step = GraphWalk\step\begin && walk\kind = Printer\field\frame && Writer\arena_node_name_to_int\argued(arena walk\place walk\name) != 0
+                        answer := 1
+                        break
+                    step := GraphWalk\walk_to_int\step(walk)
+                if: step = GraphWalk\step\short
+                    answer := -1
+                GraphWalk\walk\close(walk)
+                return: answer
+            # whether a record stands among the cells of the Structure itself
+            recorded:
+                cells :@@ (cast: (@@) list\storage)
+                at :size_t 0U
+                while: at < length(list)
+                    if: Printer\arena_place\field(arena cells + at) = Printer\field\record
+                        return: 1
+                    at := at + 1U
+                return: 0
+        ---
+        arena_list_to_size_t:
+            arena :@KernelArena
+            list :@KernelLmx
+            return: size_t
+            # the cells from the first one that can stand on the line of their head one after another: atoms, literals, calls, operations, groups and squares, with no
+            # comment under them
+            valued:
+                # the place of the value of a declaration in its body: the cell after its colon and its TYPE, and after the `\` steps of a TYPE path
+                at :size_t 2U
+                cells :@@ (cast: (@@) list\storage)
+                while: at + 1U < length(list) && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena cells + at) "\\") != 0
+                    at := at + 2U
+                return: at
+            single:
+                cells :@@ (cast: (@@) list\storage)
+                at :size_t 0U
+                while: at < length(list)
+                    kind :int Printer\arena_place\field(arena cells + at)
+                    if: kind = Printer\field\atom || kind = Printer\field\literal || kind = Printer\field\skip || kind = Printer\field\composite
+                        at := at + 1U
+                        continue
+                    if: kind != Printer\field\group && kind != Printer\field\square && kind != Printer\field\frame && kind != Printer\field\depth
+                        return: at
+                    if: kind = Printer\field\frame && Printer\arena_wrapper\assigned(arena cells + at) != 0
+                        return: at
+                    if: Writer\arena_list_to_int\quiet(arena cells[at]) != 1
+                        return: at
+                    at := at + 1U
+                return: at
+        ---
+        arena_slot_list_to_int:
+            arena :@KernelArena
+            slot :@@
+            list :@OperationList
+            return: int
+            # the use of the operation at the place (Writer use)
+            operation:
+                return: Writer\arena_place_list_to_int\use(arena list (cast: (@KernelLmx) slot@))
+        ---
+        # whether the cell at slot is an operation of two with its left position skipped (headless) or its right one (trailing)
+        arena_slot_list_to_int_side:
+            arena :@KernelArena
+            slot :@@
+            list :@OperationList
+            side :size_t
+            return: int
+            test:
+                if: Printer\arena_place\field(arena slot) != Printer\field\frame
+                    return: 0
+                node :@KernelLmx (cast: (@KernelLmx) slot@)
+                if: length(node) != 2U || Writer\arena_place_list_to_int\use(arena list node) != Writer\use\two
+                    return: 0
+                cells :@@ (cast: (@@) node\storage)
+                return: (cast: (int) (Printer\arena_place\field(arena cells + side) = Printer\field\skip))
+        ---
+        # whether the first token of the field at slot is a dot that stands alone (LMX_grammar 433): a line that begins with a dot is read as a level (431), so the root
+        # writes such a field after the field before it, after a comma, on the same line; the first field of a binary operation is its left operand, read down the operands
+        first_lone_dot:
+            arena :@KernelArena
+            slot :@@
+            list :@OperationList
+            return: int
+            test:
+                cur :@@ slot
+                while: Printer\arena_place\field(arena cur) = Printer\field\frame
+                    node :@KernelLmx (cast: (@KernelLmx) cur@)
+                    if: length(node) != 2U || Writer\arena_place_list_to_int\use(arena list node) != Writer\use\two
+                        return: 0
+                    cur := (cast: (@@) node\storage)
+                if: Printer\arena_place\field(arena cur) != Printer\field\atom
+                    return: 0
+                name :@KernelLmx Names\arena_slot\lookup(arena cur)
+                return: name != 0 && length(name) = 1U && ((cast: (@char) name\storage))@ = '.'
+        ---
+        arena_place_list_to_int:
+            arena :@KernelArena
+            list :@OperationList
+            node :@KernelLmx
+            return: int
+            # the use a Structure has as an operation (Writer use), from its head and its shape and the table of the signs; 0 where it is none: its head is no sign of the
+            # table, or its shape is no use of it
+            use:
+                if: node = 0
+                    return: 0
+                if: Records\value\type_of((cast: (@byte) node)) != Types\arena_to_ref_lmx\structure(arena)
+                    return: 0
+                name :@KernelLmx Names\arena_address\lookup(arena (cast: (@) node))
+                if: name = 0 || Printer\arena_name\composite(arena name) != 0
+                    return: 0
+                # the index of an item that is no word is a suffix operation, as var@ is: its first cell the item, the rest the contents of its bracket
+                if: length(node) >= 2U && Writer\arena_name_to_int\index(arena name) != 0
+                    return: Writer\use\suffix
+                row :@ExpressionSign Operations\list_name_to_ref_sign\row(list name)
+                if: row = 0
+                    return: 0
+                shape :int Operations\list_node_to_int\usage(list node)
+                # (a sign that heads a Frame of another count, `*: 1 : 0`, is written as the head it is)
+                if: shape = 1 && ((row\uses & Operand\uses\infix) = 0 || length(node) != 2U)
+                    return: 0
+                if: shape = 2 && (row\uses & Operand\uses\prefix) = 0
+                    return: 0
+                return: shape
+        ---
+        arena_node_list_to_ref_sign:
+            arena :@KernelArena
+            list :@OperationList
+            node :@KernelLmx
+            return: @ExpressionSign
+            # the row of the table of the signs that an operation is headed by; 0 where it is none
+            row:
+                if: node = 0
+                    return: 0
+                return: Operations\list_name_to_ref_sign\row(list Names\arena_address\lookup(arena (cast: (@) node)))
+        ---
+        arena_node_use_row_to_int:
+            arena :@KernelArena
+            list :@OperationList
+            node :@KernelLmx
+            use :int
+            row :@ExpressionSign
+            return: int
+            # whether the operations from the last operand of node up to node itself give way to a sign of this use and row, so that the sign takes node whole as its
+            # operand; 0 where the climb stops inside node
+            gives:
+                current :@KernelLmx node
+                while: current != 0
+                    shape :int Writer\arena_place_list_to_int\use(arena list current)
+                    if: shape = 0
+                        return: 1
+                    if: shape != Writer\use\suffix && Writer\arena_node_use_row_stopped_to_int\takes(arena list current use row 0) = 0
+                        return: 0
+                    if: length(current) = 0U
+                        return: 1
+                    cells :@@ (cast: (@@) current\storage)
+                    if: shape = Writer\use\two || shape = Writer\use\path
+                        current := (cast: (@KernelLmx) cells[1])
+                    else:
+                        if: shape = Writer\use\conditional
+                            current := (cast: (@KernelLmx) cells[2])
+                        else:
+                            current := (cast: (@KernelLmx) cells[0])
+                return: 1
+        ---
+        arena_node_use_row_stopped_to_int:
+            arena :@KernelArena
+            list :@OperationList
+            node :@KernelLmx
+            use :int
+            row :@ExpressionSign
+            stopped :int
+            return: int
+            # whether the operation node gives up the operand that a sign of this use and row climbs from, as the rules of Operations ascend say: where it does, the sign
+            # takes node, and the tree above changes; 0 where node is none, where row is none (the head var[] stands outside the table of the signs: its item is complete
+            # and nothing climbs through it) or no sign climbs through it (the first branch of a conditional)
+            takes:
+                if: node = 0 || stopped != 0 || row = 0
+                    return: 0
+                held :int Operations\list_node_to_int\strength(list node)
+                if: use = Writer\use\suffix
+                    return: held >= row\priority
+                if: use = Writer\use\conditional
+                    return: held > 15
+                return: held > row\priority || (held = row\priority && row\rightward = 0 && Operations\list_node_to_int\binary(list node) != 0)
+        ---
+        arena_place_place_stopped_to_int:
+            arena :@KernelArena
+            list :@OperationList
+            outer :@KernelLmx
+            inner :@KernelLmx
+            stopped :int
+            return: int
+            # whether an operation, written plainly where outer waits for its cell, is read back as the tree it is: every sign in it that climbs gives way through the
+            # operations below it, and none takes outer; 1 so, 0 where a bracket of one element is needed in it, -1 where memory is short
+            whole:
+                room :size_t 64U
+                tasks :@@ (cast: (@@) Memory\count_size\allocate(3U * room sizeof(@)))
+                if: tasks = 0
+                    return: -1
+                outers :@@ tasks
+                inners :@@ tasks + room
+                stoppeds :@int (cast: (@int) (tasks + (2U * room)))
+                outers[0] := outer
+                inners[0] := inner
+                stoppeds[0] := stopped
+                count :size_t 1U
+                answer :int 1
+                while: count != 0U && answer = 1
+                    if: count + 3U > room
+                        wider :size_t 2U * room
+                        grown :@@ (cast: (@@) Memory\count_size\allocate(3U * wider sizeof(@)))
+                        if: grown = 0
+                            answer := -1
+                            break
+                        Memory\destination_source_count\copy(grown outers count * sizeof(@))
+                        Memory\destination_source_count\copy(grown + wider inners count * sizeof(@))
+                        Memory\destination_source_count\copy((cast: (@int) (grown + (2U * wider))) stoppeds count * sizeof(int))
+                        Memory\address\free(tasks)
+                        tasks := grown
+                        room := wider
+                        outers := tasks
+                        inners := tasks + room
+                        stoppeds := (cast: (@int) (tasks + (2U * room)))
+                    count := count - 1U
+                    outer := (cast: (@KernelLmx) outers[count])
+                    inner := (cast: (@KernelLmx) inners[count])
+                    stopped := stoppeds[count]
+                    use :int Writer\arena_place_list_to_int\use(arena list inner)
+                    if: use = 0 || length(inner) = 0U
+                        continue
+                    cells :@@ (cast: (@@) inner\storage)
+                    row :@ExpressionSign Writer\arena_node_list_to_ref_sign\row(arena list inner)
+                    if: use = Writer\use\prefix
+                        outers[count] := inner
+                        inners[count] := (cast: (@KernelLmx) cells[0])
+                        stoppeds[count] := 0
+                        count := count + 1U
+                        continue
+                    gives :int 1
+                    if: use != Writer\use\path || length(inner) <= 2U
+                        gives := Writer\arena_node_use_row_to_int\gives(arena list (cast: (@KernelLmx) cells[0]) use row)
+                    if: gives = 0 || Writer\arena_node_use_row_stopped_to_int\takes(arena list outer use row stopped) != 0
+                        answer := 0
+                    else:
+                        if: use = Writer\use\conditional
+                            outers[count] := inner
+                            inners[count] := (cast: (@KernelLmx) cells[1])
+                            stoppeds[count] := 1
+                            outers[count + 1U] := inner
+                            inners[count + 1U] := (cast: (@KernelLmx) cells[2])
+                            stoppeds[count + 1U] := 0
+                            count := count + 2U
+                        else:
+                            if: use = Writer\use\two || use = Writer\use\path
+                                outers[count] := inner
+                                inners[count] := (cast: (@KernelLmx) cells[1])
+                                stoppeds[count] := 0
+                                count := count + 1U
+                Memory\address\free(tasks)
+                return: answer

@@ -50,7 +50,7 @@ Mandatory startup: read [LMX development services](tools/lmx_dev/USAGE.md). Use 
 20. **Sol (из Codex)** ведёт перенос ядра по [своей инструкции](to_sol.md), когда запущен.
 21. **fable и opus_cloud (из списка Claude, облачные сеансы)** получают задачу от автора или Opus при запуске; постоянной роли у них нет.
 22. **mac-numbers, Sonnet high (из списка Claude, на Mac автора)** пишет библиотеку чисел, которых нет в C: `decimal`, `real`, большие целые и степень `**`. [Начальная страница](dev/k3-work/mac-numbers/START.md) · [Дизайн](dev/k3-actors/fable/NUMBERS-LIBRARY-20261223.md).
-23. **speed, Sonnet high (из списка Claude, Windows)** ускоряет переводчик: измеряет и убирает лишнюю работу при том же C.
+23. **speed, Sonnet high (из списка Claude, Windows)** ускоряет переводчик: измеряет и убирает лишнюю работу при том же C. [Начальная страница](dev/k3-work/speed/START.md).
 
 <a id="agent-machines"></a>
 **Кто на какой машине.** Агента, которого сейчас нет в списке запущенных, из этого перечня не удаляют: он появится позже. Если нужного нет, задачу отдают следующему подходящему.

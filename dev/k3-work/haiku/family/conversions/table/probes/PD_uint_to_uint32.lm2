@@ -1,0 +1,10 @@
+include: "<stddef.h>"
+PD:
+    import: @layout
+    return: int
+    run:
+        x :uint 5U
+        y :uint32_t x
+        Platform\text_code\line("value", (cast: (int) y))
+        return: 0
+end: PD

@@ -1,5 +1,9 @@
 # The class GraphTool writes, translated at two sizes (helper, 23 December 2026)
 
+**Superseded.** The translator of this page was built from a kernel that predates the names list (the head-e2 tree), not from
+`bc1f9b928` as written below; its numbers describe that old translator, which walked the whole kernel in every second pass.
+The current figures (the shared tool of commit 1af02713a, the class alone) are on `CALLERS-CURRENT-20261223.md`.
+
 For Opus and fable_pc. Measured in one window (09:31–10:03, load 5.9 at its start, other windows running in parallel).
 No code of the kernel or of the translator was changed for it.
 

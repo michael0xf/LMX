@@ -140,8 +140,9 @@ main() {
                     # holds it to that: with every number written alike, the two have the same lines in another order
                     if ! cmp -s "$W/gens/b/3/lmx.c" "$W/laid2/lmx.c"; then
                         lines=$(diff "$W/gens/b/3/lmx.c" "$W/laid2/lmx.c" | grep -c '^<')
-                        flat=$(sed 's/[0-9][0-9]*/N/g' "$W/gens/b/3/lmx.c" | LC_ALL=C sort | sha256sum)
-                        laid=$(sed 's/[0-9][0-9]*/N/g' "$W/laid2/lmx.c" | LC_ALL=C sort | sha256sum)
+                        # (the second line names the checksum of the program's text, which goes with that order: it is left out)
+                        flat=$(sed -e '2s#^/\* text .* \*/$#/* text */#' -e 's/[0-9][0-9]*/N/g' "$W/gens/b/3/lmx.c" | LC_ALL=C sort | sha256sum)
+                        laid=$(sed -e '2s#^/\* text .* \*/$#/* text */#' -e 's/[0-9][0-9]*/N/g' "$W/laid2/lmx.c" | LC_ALL=C sort | sha256sum)
                         if [ "$flat" = "$laid" ]; then say "- the C of the flat tree and of the layout differ in $lines lines by the order of the files: includes, typedefs, slot numbers of the root"
                         else red "the C of the flat tree and of the layout differ in $lines lines, and not by the order of the files alone"; fi
                     fi

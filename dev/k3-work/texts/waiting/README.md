@@ -1,6 +1,7 @@
 # A short sleep against a waking: the measure (texts, 23 December 2026)
 
 The author, 23 December, of the note of 17 December («no waking»): «это не  решение , а я спросил у него "есть ли выигрыш", он сказал нет выигрыша. Но если есть -- делайте оптимально (доложи ему)».
+And a minute later: «Это бвло типа решение 17 декабря, но оно было обсуловлено тем что опус сказал что выигрыша нет. Если есть ходв с ввигрышем -- делайте именно их».
 
 `wait.c`, plain C and pthreads, `cc -O1`; the Mac of the author, 8 cores, BUSY (load 18): the order is sure, not the digits.
 

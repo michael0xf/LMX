@@ -238,9 +238,13 @@ immutable:
         TransferFields:
             source :@@, destination :@@, scratch :@@, pairs :@@, eternal_roots :@@, eternal_records :@@
             error :@int, external :@int, materialize :@int
+            # the map by address of one copy (GraphToolTable, kernel/graph_tool.lm2) and the row of each address met, at its number
+            map :@@, places :@@
         TransferPairFields:
             source :@@, value :@@, description :@@
             bytes :@size_t
+            # 1 while the copy of a Structure is a link of a chain of ancestors: its cells are not copied with it
+            linked :@int
         NativeEntryFields:
             body :@@
         MessageFields:
@@ -599,6 +603,10 @@ immutable:
             top :size_t
             taken :int
             margin :size_t
+            # the slot of the place the last target named, 0 where the target was reached through a pointer
+            aimed_at :@@
+            # the translator's walk, opened where a name is first asked of it: a name means one thing to both (Walk state_name_to_ref_lmx, the imports with it)
+            names :@WalkState
             # the record that a write or a dereference found
             target :@byte
         # one activation: its group, its places (an ordinary Structure, each slot a {type value} record named in the table) and how many are filled, for each the cell that
@@ -610,6 +618,8 @@ immutable:
             declarers :@@
             type :@KernelLmx
             parent :@InterpreterFrame
+            # at the number of a place: 0 it holds its value, 1 its initial value is not made yet, 2 it is being made
+            unmade :@byte
         # a sign of the language: its word, its built-in syntactic uses, its priority where it takes two arguments or one
         # before it, whether it binds to the right, the priority an argument of its prefix form must have at least, and the kind it types
         # as (Operations kinds)
@@ -685,6 +695,22 @@ immutable:
             flag_context :int
             levels :size_t
             member_flag :int
+        # one name of the names of a container (the list the places are made from, see state_places_names_collect): role 1 is a cell that occurrence counts (its name,
+        # kind and cell, with the owner and the position where it finds it), role 2 a record, a declaration, or a Frame that heads a place (gate 1: its TYPE tests are
+        # made by the view, not here), role 3 a member of such a Frame (its name is the member's declared name). No TYPE is asked for a name
+        PlaceName:
+            role :int
+            name :@KernelLmx
+            cell :@@
+            owner :@KernelLmx
+            position :size_t
+            kind :int
+            head :@KernelLmx
+            levels :size_t
+            gate :int
+            flag_required :int
+            flag_const :int
+            flag_context :int
         # one list of the places of a container (step 4 of the one-question walk): the entries in the order of declaration, and
         # the number of the table row (checked: the check build has asked the calls of before about it)
         PlaceList:
@@ -695,6 +721,10 @@ immutable:
             ready :int
             checked :int
             built :int
+            names :@PlaceName
+            names_count :size_t
+            names_room :size_t
+            names_built :int
         # the places of an owner that the groups below it NEED as hidden formals (the author, §558: «Операция получает те значения, которые действительно требуются её контракту»): a group needs the place of an
         # owner where a method of it names the place, or names a group (or a method) that needs it. The table of an owner is made as the groups are asked about: nodes are the Structures met, places the names
         # of the owner's places; for each node, words bit sets of places: masks the places that the names of a node itself give it (flags bit 1 says it was read), closure the places it needs together with all
@@ -852,6 +882,12 @@ immutable:
             # 1 while the expression walked holds a reference to a method (@(M)): it has no TYPE of the walk's, and is written as the address of its C function
             # the element the path reads through is held by value: its address is the one in the Array's storage
             held_elements :int
+            # 1 while a word is asked for as a TYPE: what only points at it declares nothing
+            type_asked :int
+            # the registries of C (`layout:`), the kernel's and a program's, found once: their aliases are C function TYPEs
+            registries_known :int
+            registry_first :@KernelLmx
+            registry_second :@KernelLmx
             method_ref_seen :int
             # the head of the typed block that declares the input found by want_at, and the number of the @ over it (`@KernelLmx: a b` is the head KernelLmx and 1): 0 for a record or a declaration, which holds its own TYPE
             want_head :@KernelLmx

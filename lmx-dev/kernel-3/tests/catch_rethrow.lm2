@@ -1,0 +1,50 @@
+# A handler that writes throw: of its own name (html/LMX_semantics.en.md, section 10.3.2, line 1705): "throwing the same name again from the selected handler proceeds to the enclosing calling context instead of re-entering that handler."
+# Relay\forward declares Missing; its handler, written after the call, throws Missing again. That throw leaves forward (line 1694: the current activation is exited), so the caller run catches it in its own block.
+# The counters sit in the DATA of the top group, because a nested method writes the place of the frame that owns it.
+# Expected, from the rules: step is entered once (calls = 1), the inner handler runs once and is not entered again (innerHandled = 1), the outer handler runs once (outerHandled = 1). So run returns 0.
+# run returns 0 when all hold; 1 if calls is not 1, 2 if innerHandled is not 1, 3 if outerHandled is not 1.
+CatchRethrow:
+    import: @layout
+    calls :int 0
+    innerHandled :int 0
+    Relay:
+        given :int 0
+        Checked:
+            value :int
+            return: int
+            step:
+                throws: Missing
+                calls := calls + 1
+                if: value = 0
+                    throw: Missing()
+                return: value + 40
+        ---
+        return: int
+        forward:
+            throws: Missing
+            result :int 0
+            ---
+                result := Checked\step(given)
+                catch:
+                    Missing:
+                        innerHandled := innerHandled + 1
+                        throw: Missing()
+            ---
+            return: result
+    ---
+    return: int
+    run:
+        outerHandled :int 0
+        ---
+            got :int Relay\forward()
+            catch:
+                Missing:
+                    outerHandled := outerHandled + 1
+        ---
+        if: calls != 1
+            return: 1
+        if: innerHandled != 1
+            return: 2
+        if: outerHandled != 1
+            return: 3
+        return: 0

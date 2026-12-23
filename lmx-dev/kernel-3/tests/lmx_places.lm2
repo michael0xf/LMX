@@ -1,0 +1,85 @@
+include: "<stddef.h>"
+
+# tests/lmx_places.lm2 (examples, 23 December 2026): a variable of type lmx is a typed pointer, not a link: it has a place of its own,
+# and the value kept in that place is the address of a Structure. Every check returns its own number when it fails; 0 when everything holds.
+# The rules, quoted from LMX_blog/2026-12-23-lmx-variable-is-a-pointer.md (the author): «Тип `lmx` переменная это вообще просто типизированный указатель и не link»
+# and «@Struct это разумеется адрес Struct.»
+# From html/LMX_semantics.en.md, section 11.1: «A variable of type `lmx` is a typed pointer, not a link: `ptr :lmx @Struct`. It has a place of its own: `@ptr` is the address of that place, and `@ptr@` is the value kept there, the address of `Struct`.»
+# and «The type `lmx` means a pointer to any Structure. It is written without `@` because `@` cannot say this: `@Point` points only to a `Point`, and a single `@` is a void pointer.»
+# The checks: 1 p :@ ptr, with ptr :lmx @S, gives p = @S; 2 ptr = @S; 3 Taker take: the input q :lmx given ptr, inside p2 :@ q, p2 = @S;
+# 4 q :lmx H g(), with return: @S, gives q = @S; 5 ptr := @U, then ptr = @U; 6 then ptr != @S; 7 pp :@@ @ptr gives pp@ = @S.
+# Check 7 runs before checks 5 and 6: after ptr := @U the place of ptr holds @U, so pp@ would be @U there.
+# Checks 8 to 10: a pointer of one TYPE that a place of another pointer TYPE receives is written with the cast of the place, so that C takes it: 8 an assignment to pa :@@, 9 an actual of an input z :@@,
+# 10 the result of a method with `return: @@`.
+
+S:
+    a :int 1
+    b :int 2
+
+U:
+    a :int 3
+    b :int 4
+
+Taker:
+    q :lmx
+    return: int
+    take:
+        p2 :@ q
+        if: p2 != @S
+            return: 3
+        return: 0
+
+H:
+    return: lmx
+    g:
+        return: @S
+
+Raw:
+    z :@@
+    return: int
+    see:
+        if: z = 0
+            return: 9
+        return: 0
+
+Same:
+    w :@lmx
+    return: @@
+    give:
+        return: w
+
+LmxPlaces:
+    import: @layout
+    return: int
+    run:
+        ptr :lmx @S
+        p :@ ptr
+        if: p != @S
+            return: 1
+        if: ptr != @S
+            return: 2
+        taken :int Taker\take(ptr)
+        if: taken != 0
+            return: 3
+        q :lmx H\g()
+        if: q != @S
+            return: 4
+        pp :@@ @ptr
+        if: pp@ != @S
+            return: 7
+        ptr := @U
+        if: ptr != @U
+            return: 5
+        if: ptr = @S
+            return: 6
+        pa :@@ 0
+        pa := @ptr
+        if: pa = 0
+            return: 8
+        seen :int Raw\see(@ptr)
+        if: seen != 0
+            return: 9
+        given :@@ Same\give(@ptr)
+        if: given != pa
+            return: 10
+        return: 0

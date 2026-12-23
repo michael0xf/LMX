@@ -1,0 +1,75 @@
+# Module ThrowsDepth (row throws_depth of 4-THROWS-CATCH-TESTS.md; design 4-THROWS-CATCH.md).
+# Three levels: Floor (the lowest) throws; Middle and Top do not catch, the entry block does.
+# Each level declares its names by copy of the throws of a method. Pair and Swap are list
+# holders (S 10.3.1: a finite list stored once): Pair lists First, Second; Swap lists
+# Second, First. So Floor's list and Middle's list differ in order, and a name's number
+# differs from level to level. The handler of the name thrown runs, not the one with the
+# same number. The entry run returns 0 when all hold.
+# The page asks for two things a pure copy chain cannot give together, so the holders are: Floor copies Pair (First, Second), Middle copies Swap (Second, First), and Top copies Middle's throws; the different order is what the test is for.
+ThrowsDepth:
+    return: int
+    Pair:
+        return: int
+        below:
+            throws:
+                First
+                Second
+            return: 0
+    ---
+    Swap:
+        return: int
+        below:
+            throws:
+                Second
+                First
+            return: 0
+    ---
+    Floor:
+        pick :int
+        return: int
+        below:
+            throws: copy(@(Pair\below\throws))
+            if: pick = 1
+                throw: First()
+            if: pick = 2
+                throw: Second()
+            return: pick
+    ---
+    Middle:
+        pick :int
+        return: int
+        below:
+            throws: copy(@(Swap\below\throws))
+            return: Floor\below(pick)
+    ---
+    Top:
+        pick :int
+        return: int
+        below:
+            throws: copy(@(Middle\below\throws))
+            return: Middle\below(pick)
+    ---
+    run:
+        int: hit := 0, again := 0
+        ---
+            Top\below(1)
+            catch:
+                Second:
+                    hit := 2
+                ---
+                First:
+                    hit := 1
+        ---
+            Top\below(2)
+            catch:
+                Second:
+                    again := 2
+                ---
+                First:
+                    again := 1
+        ---
+        if: hit != 1
+            return: 1
+        if: again != 2
+            return: 2
+        return: 0

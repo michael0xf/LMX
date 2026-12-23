@@ -371,8 +371,9 @@ WalkCheck:
                         second_shown := rc\type
                 # a path: the first operand is walked (a variable, or a Structure that a bare name selects), and each step after it is shown with the TYPE it has (a name: the member it selects; a call: the result description)
                 stepping :int 0
+                bc :@WalkType 0
                 if: use = 5
-                    bc :@WalkType Walk\state_to_ref_type\cell(state)
+                    bc := Walk\state_to_ref_type\cell(state)
                     pushed := pushed + 1U
                     stepping := Walk\state_slot_out_to_int\start(state inner bc)
                 at :size_t 0U
@@ -392,7 +393,7 @@ WalkCheck:
                         forcing := cell\type
                     if: use = 5 && at >= 1U
                         if: stepping = 0
-                            stepping := Walk\state_step_to_int\advance(state inner + at)
+                            stepping := Walk\state_step_out_to_int\advance(state inner + at bc)
                         used := ReferenceText\written_at_lmx\copy(written used Names\arena_slot\lookup(arena inner + at))
                         # a step with an index closes its bracket (`link[]`), a call of a method has a colon
                         stepname :@KernelLmx Names\arena_slot\lookup(arena inner + at)

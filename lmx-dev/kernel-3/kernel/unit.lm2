@@ -16,35 +16,25 @@ include: "<stddef.h>"
 immutable:
     Unit:
         import: @layout
-        # THE SEAM with the operator sys.compile (kernel/translator.lm2; docs/spec/CORE.md §0.7 item 7; CORE.md:844: one Array of
-        # entrypoint addresses). The state of the walk is opened in the arena and released here: the walk prints nothing (its lines
-        # are a test's) and reads no environment (the test sets its fields). An entry is a method of the tree (its Structure) or
-        # the root of the tree itself: the code of the root, R0, whose statements are all the cells of the root in their order,
-        # each written by the rule of CODE (html/LMX_semantics.en.md §17.1; the lead, 19 December).
-        # 0 the two texts are written; 1 the unit is refused and `errors` holds its diagnostics, each the rule refused and the node
-        # it refuses (a method whose form is not written, an entry that stands in no tree of the arena, a field of a registry
-        # without a spelling, a stub that is not in the tree): the two texts are not to be read; 2 the walk could not work for
-        # want of memory. Where the root is among the entries, the unit has the entry of the program too (`main` of `external:`),
-        # written by Unit\arena_state_root_to_out\entry before the walk starts and standing at the end of the methods
-        arena_entries_declarations_methods_errors_to_int:
+        # the steps before the walk by reach (`from`), in one method for `write` and for a producer that reads what the walk learns (the catalogue of the service: callers, callees): the state of a walk of the
+        # entries, opened and set, the entry of the program written where the root is among them. `lines` 1: the walk prints the lines of the shadow, `B` of the names it resolves among them. 0 where memory
+        # is short; else the state, with `key_out`, `root_out`, `main_out` and `outcome_out` filled: the caller goes on only where `outcome_out` is 0, and releases the state and the texts.
+        arena_entries_methods_tests_lines_to_ref_state:
             arena :@KernelArena
             entries :@KernelLmx
-            declarations :@LowerText
             methods :@LowerText
-            errors :@@KernelLmx
-            unwritten :@@KernelLmx
             tests :@@KernelLmx
-            taken :@@char
-            taken_size :@size_t
-            return: int
-            write:
-                taken@ := 0
-                taken_size@ := 0U
-                errors@ := 0
-                unwritten@ := 0
+            lines :int
+            key_out :@@LowerText
+            root_out :@@KernelLmx
+            main_out :@@LowerText
+            outcome_out :@int
+            return: @WalkState
+            ready:
                 state :@WalkState Walk\arena_to_ref_state\open(arena)
                 if: state = 0
-                    return: 2
+                    return: 0
+                state\lines := lines
                 state\flat := 1
                 state\holes := 1
                 # the asker that gives no place for the checks has the walk refuse them: it can execute none
@@ -62,7 +52,7 @@ immutable:
                 if: key = 0 || state\refused = 0 || state\unwritten = 0
                     LowerOut\text_to_int\release(key)
                     Walk\state_to_int\release(state)
-                    return: 2
+                    return: 0
                 outcome :int 0
                 cells :@@ (cast: (@@) entries\storage)
                 at :size_t 0U
@@ -104,6 +94,45 @@ immutable:
                             outcome := 2
                         if: outcome != 0 && length(state\refused) + length(state\unwritten) != 0U
                             outcome := 1
+                key_out@ := key
+                root_out@ := root
+                main_out@ := main_text
+                outcome_out@ := outcome
+                return: state
+        ---
+        # THE SEAM with the operator sys.compile (kernel/translator.lm2; docs/spec/CORE.md §0.7 item 7; CORE.md:844: one Array of
+        # entrypoint addresses). The state of the walk is opened in the arena and released here: the walk prints nothing (its lines
+        # are a test's) and reads no environment (the test sets its fields). An entry is a method of the tree (its Structure) or
+        # the root of the tree itself: the code of the root, R0, whose statements are all the cells of the root in their order,
+        # each written by the rule of CODE (html/LMX_semantics.en.md §17.1; the lead, 19 December).
+        # 0 the two texts are written; 1 the unit is refused and `errors` holds its diagnostics, each the rule refused and the node
+        # it refuses (a method whose form is not written, an entry that stands in no tree of the arena, a field of a registry
+        # without a spelling, a stub that is not in the tree): the two texts are not to be read; 2 the walk could not work for
+        # want of memory. Where the root is among the entries, the unit has the entry of the program too (`main` of `external:`),
+        # written by Unit\arena_state_root_to_out\entry before the walk starts and standing at the end of the methods
+        arena_entries_declarations_methods_errors_to_int:
+            arena :@KernelArena
+            entries :@KernelLmx
+            declarations :@LowerText
+            methods :@LowerText
+            errors :@@KernelLmx
+            unwritten :@@KernelLmx
+            tests :@@KernelLmx
+            taken :@@char
+            taken_size :@size_t
+            return: int
+            write:
+                taken@ := 0
+                taken_size@ := 0U
+                errors@ := 0
+                unwritten@ := 0
+                key :@LowerText 0
+                root :@KernelLmx 0
+                main_text :@LowerText 0
+                outcome :int 0
+                state :@WalkState Unit\arena_entries_methods_tests_lines_to_ref_state\ready(arena entries methods tests 0 @key @root @main_text @outcome)
+                if: state = 0
+                    return: 2
                 if: outcome = 0
                     outcome := Unit\state_root_key_to_int\from(state root key 0)
                     # the loop answers 1 where memory was short, and goes on after a refusal to collect the others: the Array of the refusals tells them apart
@@ -1161,6 +1190,9 @@ immutable:
                                 Unit\arena_refused_word_node_to_int\note(state\arena Unit\state_to_ref_array\list(state) why state\wanted)
                                 return: 1
                         up := up\parent
+                    # the last hidden formal of a group that has a method with `throws:`: the place the number of its failure is written to
+                    if: Walk\state_holder_to_int_faults\any(state holder) != 0 && LowerOut\text_word_to_int\add(state\unit "        lm_f :@size_t\n") != 0
+                        return: 1
                 characters :@char 0
                 if: printed != 0
                     characters := (cast: (@char) printed\storage)
@@ -1327,7 +1359,7 @@ immutable:
                 if: Printer\arena_place\field(arena slot) != Printer\field\frame
                     return: 0
                 name :@KernelLmx Names\arena_slot\lookup(arena slot)
-                if: name = 0 || (Unit\state_name_to_int\declares(state name) != 0 && Unit\state_slot_to_int\holds_method(state slot) = 0) || Walk\lmx_text_to_int\among(name "if else while until break continue os default") != 0 || CDoor\arena_name_to_int\door(arena name) != 0
+                if: name = 0 || (Unit\state_name_to_int\declares(state name) != 0 && Unit\state_slot_to_int\holds_method(state slot) = 0) || Walk\lmx_text_to_int\among(name "if else while until break continue os default throws throw catch") != 0 || CDoor\arena_name_to_int\door(arena name) != 0
                     return: 0
                 holder :@KernelLmx (cast: (@KernelLmx) slot@)
                 cells :@@ (cast: (@@) holder\storage)
@@ -1344,7 +1376,7 @@ immutable:
                 if: Printer\arena_place\field(arena slot) != Printer\field\frame
                     return: 0
                 name :@KernelLmx Names\arena_slot\lookup(arena slot)
-                if: name = 0 || (Unit\state_name_to_int\declares(state name) != 0 && Unit\state_slot_to_int\holds_method(state slot) = 0) || Walk\lmx_text_to_int\among(name "if else while until break continue os default") != 0 || CDoor\arena_name_to_int\door(arena name) != 0
+                if: name = 0 || (Unit\state_name_to_int\declares(state name) != 0 && Unit\state_slot_to_int\holds_method(state slot) = 0) || Walk\lmx_text_to_int\among(name "if else while until break continue os default throws throw catch") != 0 || CDoor\arena_name_to_int\door(arena name) != 0
                     return: 0
                 inner :@KernelLmx (cast: (@KernelLmx) slot@)
                 members :@@ (cast: (@@) inner\storage)
@@ -1355,7 +1387,7 @@ immutable:
                         return: 1
                     if: kind = Printer\field\record && Walk\state_slot_to_int\spelled(state members + j) = 0
                         return: 1
-                    if: kind = Printer\field\frame && Walk\lmx_text_to_int\among(Names\arena_slot\lookup(arena members + j) "if else while until return break continue os :=") != 0
+                    if: kind = Printer\field\frame && Walk\lmx_text_to_int\among(Names\arena_slot\lookup(arena members + j) "if else while until return break continue os := throws throw catch") != 0
                         return: 1
                     j := j + 1U
                 return: 0

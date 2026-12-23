@@ -1,0 +1,42 @@
+# Control of catch_nested_blocks.lm2: the same methods and the same loop, with the throws, throw and catch lines
+# taken out. The failure is a sentinel -1 returned by step, tested by an ordinary `if:` where each catch stood.
+# It must run today and give the value of the ordinary way: 1111.
+# run returns 0 when the four checks at its end hold, and 1 to 4 for the first that fails (1 + 10 + 100 = 1111).
+CatchNestedBlocks:
+    Checker:
+        value :int
+        return: int
+        step:
+            if: value = 2
+                return: -1
+            return: value
+    ---
+    return: int
+    run:
+        int: count := 0, total := 0, loopHandled := 0, firstHandled := 0, secondHandled := 0
+        ---
+            while: count < 3
+                if: count < 9
+                    got :int Checker\step(count)
+                    if: got < 0
+                        loopHandled := loopHandled + 1
+                        break
+                    total := total + got
+                count := count + 1
+        ---
+            b :int Checker\step(2)
+            if: b < 0
+                firstHandled := firstHandled + 10
+        ---
+            c :int Checker\step(2)
+            if: c < 0
+                secondHandled := secondHandled + 100
+        if: total != 1
+            return: 1
+        if: loopHandled != 1
+            return: 2
+        if: firstHandled != 10
+            return: 3
+        if: secondHandled != 100
+            return: 4
+        return: 0

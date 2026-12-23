@@ -1,0 +1,46 @@
+# Control of catch_after_call.lm2: the same methods, with the throws, throw and catch lines taken out and an ordinary if: in their place.
+# It must give the value of the ordinary way, the same as the positive program: 0.
+CatchAfterCallControl:
+    Risky:
+        value :int
+        return: int
+        attempt:
+            if: value = 0
+                return: -1
+            return: value
+    ---
+    return: int
+    run:
+        int: gotFirst := 0, betweenFirst := 0, afterFirst := 0, failedFirst := 0
+        int: gotSecond := 0, betweenSecond := 0, afterSecond := 0, failedSecond := 0
+        ---
+            gotFirst := Risky\attempt(0)
+            if: gotFirst != -1
+                betweenFirst := 1
+            if: gotFirst < 0
+                failedFirst := 1
+            ---
+            afterFirst := 1
+        ---
+            gotSecond := Risky\attempt(5)
+            if: gotSecond != -1
+                betweenSecond := 1
+            if: gotSecond < 0
+                failedSecond := 1
+            ---
+            afterSecond := 1
+        if: failedFirst != 1
+            return: 1
+        if: betweenFirst != 0
+            return: 2
+        if: afterFirst != 1
+            return: 3
+        if: failedSecond != 0
+            return: 4
+        if: betweenSecond != 1
+            return: 5
+        if: afterSecond != 1
+            return: 6
+        if: gotSecond != 5
+            return: 7
+        return: 0

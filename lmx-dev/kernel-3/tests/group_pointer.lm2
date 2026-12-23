@@ -1,0 +1,20 @@
+include: "<stddef.h>"
+
+# `S :@ (…)` is a pointer to the written anonymous Structure (html/LMX_semantics, below the assignment table): its fields are read and written through S
+GroupPointer:
+    import: @layout
+    return: int
+    run:
+        S :@ (
+            a :int 5
+            b :int 6
+        )
+        x :int S\b
+        if: x != 6
+            Platform\text\line("group_pointer: the second field")
+            return: 1
+        S\a := 9
+        if: S\a != 9 || S\b != 6
+            Platform\text\line("group_pointer: the write through S")
+            return: 2
+        return: 0

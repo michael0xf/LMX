@@ -1,0 +1,46 @@
+# A failure in a call inside `if:` inside `while:` is delivered to the `catch` of the block around them.
+# Two sibling blocks each have their own `Missing` handler. S 10.3.2: "covers calls in its nested statement bodies".
+# Expected value 1111 (computed from the book, not from a tool): the loop fails at count 2 with total 1 and
+# handled once; block B fails and its handler adds 10; block C fails and its handler adds 100.
+# run returns 0 when the four checks at its end hold, and 1 to 4 for the first that fails (1 + 10 + 100 = 1111).
+CatchNestedBlocks:
+    Checker:
+        value :int
+        return: int
+        step:
+            throws: Missing
+            if: value = 2
+                throw: Missing()
+            return: value
+    ---
+    return: int
+    run:
+        int: count := 0, total := 0, loopHandled := 0, firstHandled := 0, secondHandled := 0
+        ---
+            while: count < 3
+                if: count < 9
+                    got :int Checker\step(count)
+                    total := total + got
+                count := count + 1
+            catch:
+                Missing:
+                    loopHandled := loopHandled + 1
+        ---
+            b :int Checker\step(2)
+            catch:
+                Missing:
+                    firstHandled := firstHandled + 10
+        ---
+            c :int Checker\step(2)
+            catch:
+                Missing:
+                    secondHandled := secondHandled + 100
+        if: total != 1
+            return: 1
+        if: loopHandled != 1
+            return: 2
+        if: firstHandled != 10
+            return: 3
+        if: secondHandled != 100
+            return: 4
+        return: 0

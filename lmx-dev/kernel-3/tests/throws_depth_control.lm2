@@ -1,0 +1,59 @@
+# Control of throws_depth.lm2: the same methods, with the throws: lines taken out, each
+# throw: replaced by return: of the failure's code (1 First, 2 Second), and each catch
+# container by an ordinary if: on the code after the call. Floor's list is the lowest
+# one, so the codes are fixed. Expected: 0, the value of the ordinary way.
+# The page asks for two things a pure copy chain cannot give together, so the holders are: Floor copies Pair (First, Second), Middle copies Swap (Second, First), and Top copies Middle's throws; the different order is what the test is for.
+ThrowsDepth:
+    return: int
+    Pair:
+        return: int
+        below:
+            return: 0
+    ---
+    Swap:
+        return: int
+        below:
+            return: 0
+    ---
+    Floor:
+        pick :int
+        return: int
+        below:
+            if: pick = 1
+                return: 1
+            if: pick = 2
+                return: 2
+            return: pick
+    ---
+    Middle:
+        pick :int
+        return: int
+        below:
+            return: Floor\below(pick)
+    ---
+    Top:
+        pick :int
+        return: int
+        below:
+            return: Middle\below(pick)
+    ---
+    run:
+        int: hit := 0, again := 0
+        ---
+            got1 :int Top\below(1)
+            if: got1 = 1
+                hit := 1
+            if: got1 = 2
+                hit := 2
+        ---
+            got2 :int Top\below(2)
+            if: got2 = 1
+                again := 1
+            if: got2 = 2
+                again := 2
+        ---
+        if: hit != 1
+            return: 1
+        if: again != 2
+            return: 2
+        return: 0

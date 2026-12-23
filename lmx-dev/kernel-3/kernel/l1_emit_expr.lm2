@@ -721,15 +721,35 @@ immutable:
                         # long double are primary descriptions)
                         if: Types\item_to_ref_lmx\numeric(kind_type) = Types\arena_to_ref_lmx\floating_class(arena)
                             return: floating_number\write(value)
-                        # the null pointer of a typed local, @T: p 0, is the number 0 and no suffix (H11): a pointer TYPE holds no other literal
+                        # the null pointer of a typed local, @T: p 0, is the number 0 and no suffix (H11). Any other number in a pointer record is an address candidate (html/LMX_semantics, 11.3), which C takes into every
+                        # pointer as a `void *`
                         if: fields\family = Types\arena_to_ref_lmx\pointer(arena)
                             pointer_bytes :@byte (cast: (@byte) value)
                             pointer_at :size_t 0U
+                            address :ulonglong 0ULL
+                            scale :ulonglong 1ULL
                             while: pointer_at < sizeof(@)
-                                if: pointer_bytes[pointer_at] != 0
-                                    return: refusal\refuse(rule\literal(), 0)
+                                address := address + (cast: (ulonglong) pointer_bytes[pointer_at]) * scale
+                                scale := scale * 256ULL
                                 pointer_at := pointer_at + 1U
-                            return: word\add("0")
+                            if: address = 0ULL
+                                return: word\add("0")
+                            shown :size_t 1U
+                            left_over :ulonglong (address / 10ULL)
+                            while: left_over != 0ULL
+                                shown := shown + 1U
+                                left_over := left_over / 10ULL
+                            if: word\add("((void *)") != 0 || grow\ensure(shown) != 0
+                                return: 1
+                            rest_of :ulonglong address
+                            place_at :size_t 0U
+                            while: place_at < shown
+                                out[used + shown - 1U - place_at] := (cast: (char) ('0' + (cast: (int) (rest_of % 10ULL))))
+                                rest_of := rest_of / 10ULL
+                                place_at := place_at + 1U
+                            used := used + shown
+                            out[used] := 0
+                            return: word\add(")")
                         # the TYPEs that have a description of their own (short, unsigned char, bool) hold numbers by their numeric class
                         numeric_class :@KernelLmx Types\item_to_ref_lmx\numeric(kind_type)
                         numbered :int 0
@@ -846,7 +866,8 @@ immutable:
                 if: value_fields\family = Types\arena_to_ref_lmx\pointer(arena)
                     held :@@ (cast: (@@) literal_value)
                     first :@char (cast: (@char) held@)
-                    if: first != 0
+                    # a string's copy stands in the arena; a record that a number was written into holds that number, which is no address of the arena (nothing is read at it to tell)
+                    if: first != 0 && Arena\arena_address_count\owns(arena, (cast: (@byte) first), 1U) != 0
                         count :size_t 0U
                         while: first[count] != 0
                             count := count + 1U

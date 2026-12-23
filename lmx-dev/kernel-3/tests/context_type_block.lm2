@@ -1,0 +1,20 @@
+include: "<stddef.h>"
+
+# the author's row (LMX_semantics 17.3.1): `context: int: x y` applies the rule separately to both int inputs;
+# each name of the TYPE block takes the block's TYPE and is filled from the caller's places of the same names
+Callee:
+    context: int: x y
+    return: int
+    work:
+        return: x * 10 + y
+
+ContextTypeBlock:
+    import: @layout
+    return: int
+    run:
+        x :int 5
+        y :int 7
+        r :int Callee\work()
+        if: r != 57
+            return: 1
+        return: 0

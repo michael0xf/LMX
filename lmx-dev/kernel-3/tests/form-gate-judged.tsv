@@ -33,3 +33,5 @@ tests/walk_random_gen.lm2	cells	the four cells: m runs 0 to 3 in its while loops
 tests/walk_random_gen.lm2	ret	the statement places: k runs 1 to 10 in the body loop, j is k - 1 (0 to 9) in call and callee, and the literal place is 10, so 0 to 10, the size 11
 tests/walk_random_gen.lm2	argsa	the statement places: k runs 1 to 10 in the body loop, j is k - 1 (0 to 9) in call and callee, and the literal place is 10, so 0 to 10, the size 11
 tests/walk_random_gen.lm2	argsb	the statement places: k runs 1 to 10 in the body loop, j is k - 1 (0 to 9) in call and callee, and the literal place is 10, so 0 to 10, the size 11
+walk.lm2	state reads_ring	64 places for the methods of one ring under the look: the depth is tested against 64 before every store and index 0 is written at the start of a look, so no index passes it; a full ring answers «reads», which is lawful (one call of an initial value more, none lost)
+walk.lm2	state reads_depth	the depth of the same ring of 64 places: at 64 the look stops and answers «reads», so no program is refused or cut by it, at the cost of one call of an initial value

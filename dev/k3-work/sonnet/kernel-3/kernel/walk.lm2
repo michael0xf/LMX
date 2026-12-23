@@ -3159,6 +3159,10 @@ immutable:
                 if: body_cells = 3U
                     declared_status :int 0
                     declared_into :@KernelLmx Walk\state_view_to_ref_lmx\classify(state head @declared_status 0 0 Walk\state_head_to_ref_lmx\base(state head))
+                    # a TYPE that the view does not give (a struct of the C layouts, `@KernelArena`): its record as written, so that the initial value asks the one
+                    # route check as the assignment of the same value does
+                    if: declared_status = 0 && declared_into = 0
+                        declared_into := Walk\state_head_to_ref_lmx\pointed(state head)
                     if: declared_status = 0 && declared_into != 0
                         declared_fields :@KernelTypeFields (cast: (@KernelTypeFields) declared_into\storage)
                         if: declared_fields\family != Types\arena_to_ref_lmx\characters(arena) && Walk\state_route_into_to_int\routed_into(state declared_into inner + 2U) = 0
@@ -5148,7 +5152,11 @@ immutable:
                 if: label != 0 && Walk\lmx_text_to_int\among(label "cast") != 0
                     return: converted()
                 if: state\group = 0
+                    state\named := 0
+                    ambiguous_group :@KernelLmx Walk\state_name_to_ref_lmx\structure(state label)
                     state\wanted := label
+                    if: ambiguous_group = 0 && state\named > 1
+                        return: Walk\state_rule_to_int\refuse(state "the name is declared more than once at this level; write (i)name")
                     return: Walk\state_form_to_int\note(state "frame_nogroup")
                 state\container := state\group
                 if: sys_method != 0
@@ -5345,6 +5353,23 @@ immutable:
                 arena :@KernelArena state\arena
                 state\container := 0
                 state\pathtype := 0
+                # `@Cell\holder\fa` is `(@Cell)\holder\fa` (LMX_grammar :745, a prefix `@` binds before `\`): the address of a Structure named directly is that Structure, so the path begins at it
+                if: Printer\arena_place\field(arena slot) = Printer\field\frame
+                    addressed :@KernelLmx (cast: (@KernelLmx) slot@)
+                    sign_word :@KernelLmx Names\arena_slot\lookup(arena slot)
+                    if: length(addressed) = 1U && sign_word != 0 && Printer\arena_name_word\equals(arena sign_word "@") != 0 && Operations\list_node_to_int\usage(state\ops addressed) = 2
+                        # the first element is that Structure itself, with its methods or without, and the next element names a cell of it
+                        inner_word :@KernelLmx Names\arena_slot\lookup(arena (cast: (@@) addressed\storage))
+                        state\wanted := inner_word
+                        state\found := 0
+                        named_node :@KernelLmx 0
+                        if: inner_word != 0 && Printer\arena_place\field(arena (cast: (@@) addressed\storage)) = Printer\field\atom && Walk\state_to_int\find(state) = 0
+                            named_node := Walk\state_name_to_ref_lmx\structure(state inner_word)
+                        if: named_node != 0
+                            state\container := named_node
+                            out\type := 0
+                            out\sort := Operations\sorts\value
+                            return: 0
                 if: Printer\arena_place\field(arena slot) = Printer\field\atom
                     label :@KernelLmx Names\arena_slot\lookup(arena slot)
                     state\wanted := label
@@ -5354,6 +5379,9 @@ immutable:
                         out\type := 0
                         out\sort := Operations\sorts\value
                         if: state\container = 0
+                            if: state\named > 1
+                                state\wanted := label
+                                return: Walk\state_rule_to_int\refuse(state "the name is declared more than once at this level; write (i)name")
                             if: Walk\state_word_to_int\undeclared(state label) != 0
                                 return: Walk\state_rule_to_int\refuse(state "the name is not declared")
                             return: Walk\state_form_to_int\note(state "name")
@@ -5708,13 +5736,38 @@ immutable:
                 cells :@@ (cast: (@@) owner\storage)
                 # «a direct reference atom can resolve backward and upward»: the first Structure of the name that the import exposes ends the search
                 first :@KernelLmx 0
-                count :size_t 0U
-                while: count < length(owner)
-                    if: Names\arena_slot\lookup(arena cells + count) = name && Printer\arena_place\field(arena cells + count) = Printer\field\frame
-                        state\named := state\named + 1
-                        if: first = 0
-                            first := (cast: (@KernelLmx) (cells + count)@)
-                    count := count + 1U
+                # the cells of owner that are frames of the name, from the index of its names (kind 1, the same one level reads): an entry
+                # of the bucket of name is checked as the scan checks its cell (the name, a frame), each cell once, and the lowest is the first.
+                # Where the index is not there, the scan stands as it was
+                index :@ScopeIndex Walk\state_container_to_ref_index\get(state owner 1)
+                if: index = 0
+                    count :size_t 0U
+                    while: count < length(owner)
+                        if: Names\arena_slot\lookup(arena cells + count) = name && Printer\arena_place\field(arena cells + count) = Printer\field\frame
+                            state\named := state\named + 1
+                            if: first = 0
+                                first := (cast: (@KernelLmx) (cells + count)@)
+                        count := count + 1U
+                    return: first
+                lowest :size_t (cast: (size_t) -1)
+                bucket :size_t ((cast: (size_t) (cast: (uintptr_t) name)) >> 4U) & (index\buckets - 1U)
+                entry :size_t index\heads[bucket]
+                while: entry != 0U
+                    if: index\keys[entry - 1U] = (cast: (@) name)
+                        at :size_t index\cells[entry - 1U]
+                        again :int 0
+                        probe :size_t index\heads[bucket]
+                        while: probe != entry
+                            if: index\keys[probe - 1U] = (cast: (@) name) && index\cells[probe - 1U] = at
+                                again := 1
+                            probe := index\next[probe - 1U]
+                        if: again = 0 && Names\arena_slot\lookup(arena cells + at) = name && Printer\arena_place\field(arena cells + at) = Printer\field\frame
+                            state\named := state\named + 1
+                            if: at < lowest
+                                lowest := at
+                    entry := index\next[entry - 1U]
+                if: lowest != (cast: (size_t) -1)
+                    first := (cast: (@KernelLmx) (cells + lowest)@)
                 return: first
         ---
         state_frame_to_int:
@@ -5762,7 +5815,9 @@ immutable:
                 entry :size_t index\heads[bucket]
                 os_left :size_t index\os_count
                 import_left :size_t index\import_count
-                while: first = 0
+                # every cell of the name is asked, not the first alone: two Structures of one name at one level are ambiguous without an occurrence (LMX_semantics :2118)
+                last_position :size_t none
+                while: 1 = 1
                     while: entry != 0U && index\keys[entry - 1U] != (cast: (@) name)
                         entry := index\next[entry - 1U]
                     from_name :size_t none
@@ -5787,9 +5842,13 @@ immutable:
                         os_left := os_left - 1U
                     if: from_import = position
                         import_left := import_left - 1U
-                    first := Walk\state_holder_at_to_int\cell(state holder name position)
-                    if: first = 0 && Walk\state_holder_import_to_int\import_here(state holder name position) != 0
-                        imports := 1
+                    if: position != last_position
+                        last_position := position
+                        answered :@KernelLmx Walk\state_holder_at_to_int\cell(state holder name position)
+                        if: first = 0
+                            first := answered
+                            if: first = 0 && Walk\state_holder_import_to_int\import_here(state holder name position) != 0
+                                imports := 1
                 if: first = 0 && imports != 0
                     import_left := index\import_count
                     # every import of the level is asked: two different Structures of the name are ambiguous without an occurrence («A reference to an ambiguous name requires an occurrence prefix», :359)

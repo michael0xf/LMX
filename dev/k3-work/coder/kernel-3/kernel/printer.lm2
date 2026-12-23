@@ -92,8 +92,6 @@ immutable:
             value :int 1
             element :int 2
             name :int 3
-            declared_type :int 4
-            declared_values :int 5
         ---
         arena_record_part_to_ref_lmx:
             arena :@KernelArena
@@ -102,10 +100,9 @@ immutable:
             part :int
             index :size_t
             return: @KernelLmx
-            # one part of the record that `record` writes, or of a declaration that `declaration` writes, as a text by the same
-            # speller, so the same bytes (Printer\part): the TYPE of a record, its value where one is written, the element index
-            # of its dense Array, the name and its colon; the TYPE and the values of a declaration (`value` is then its body,
-            # and both still stand on the jobs of the second writer). Only `name` reads name, only `element` reads index
+            # one part of the record that `record` writes, as a text by the same speller, so the same bytes (Printer\part): its
+            # TYPE, its value where one is written, the element index of its dense Array, the name and its colon. Only `name` reads
+            # name, only `element` reads index
             text:
                 if: arena = 0 || value = 0
                     return: 0
@@ -125,15 +122,6 @@ immutable:
                         element :@KernelLmx Arrays\arena_description\dense(arena type)
                         array :@KernelLmx (cast: (@KernelLmx) value)
                         Printer\state_place_type\scalar(state, (cast: (@byte) array\storage) + index * Types\item\bytes(element), element)
-                    # the two parts of a declaration (a Frame of its head, its TYPE and its values), written as `declaration` writes them
-                    if: part = Printer\part\declared_type && length((cast: (@KernelLmx) value)) > 1U
-                        body :@KernelLmx (cast: (@KernelLmx) value)
-                        Printer\state_list_at_column_flags\field(state body 1U state\column 0)
-                    if: part = Printer\part\declared_values && length((cast: (@KernelLmx) value)) > 2U
-                        declared_body :@KernelLmx (cast: (@KernelLmx) value)
-                        Printer\state_kind_list_column_flags\push(state Printer\job\inline declared_body state\column Printer\flag\led)
-                        if: state\failed = 0
-                            state\jobs[state\count - 1U]\at := 2U
                     if: part = Printer\part\name
                         Printer\state_name_column\written(state name state\column)
                         Printer\state\space(state)
@@ -148,28 +136,6 @@ immutable:
                 Memory\address\free(state)
                 return: made
         ---
-        arena_head:
-            arena :@KernelArena
-            head :@KernelLmx
-            return: @KernelLmx
-            # the canonical text of a head written as a Structure of parts, as the printer writes every head, its parts side by side: the name of a TYPE with a template
-            # is the head as it was written, its raw expression graph is its own description. A Structure's storage is slots, never text, so the text is made by a printer
-            # of its own; the []char of the text, or 0 where the head is no Structure of parts or the memory is short
-            text:
-                if: arena = 0 || head = 0 || Printer\arena_name\composite(arena head) = 0
-                    return: 0
-                state :@PrinterState (cast: (@PrinterState) Memory\count_size\allocate(1U sizeof(PrinterState)))
-                if: state = 0
-                    return: 0
-                state\arena := arena
-                state\digits := (cast: (@char) Memory\count_size\allocate(96U 1U))
-                made :@KernelLmx 0
-                if: state\digits != 0
-                    Printer\state_name_column\written(state head 0U)
-                    Printer\state\run(state)
-                    if: state\failed = 0
-                        made := (cast: (@KernelLmx) Literal\arena_bytes_count\text(arena state\out state\used))
-                    ---
                 Memory\address\free(state\digits)
                 Memory\address\free(state\out)
                 Memory\address\free(state\jobs)

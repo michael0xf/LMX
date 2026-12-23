@@ -123,8 +123,8 @@
     },
     {
       "path": "GENERIC_OPERATIONS.md",
-      "bytes": 91822,
-      "sha256": "989f023f9059ad684e7ed76463f3464724192b10ac7ce755777a3e0f9192a85b"
+      "bytes": 92815,
+      "sha256": "33dc81c0fb3f5f15bebe23e8b051189f99b534fcd3f160dced5b17f56fc02a2d"
     },
     {
       "path": "INTEGRATION_REPORT.md",
@@ -4669,12 +4669,12 @@
     {
       "path": "implementation-notes.en.md",
       "bytes": 198823,
-      "sha256": "b8f02aedc31dcd9972bdb2071794a472f9faa0e1ca4d5a33792013282cfbab43"
+      "sha256": "e435ee8411c60b25ace48ffe188611f746ccf4a06711ffdf443f7d71faf4ab94"
     },
     {
       "path": "implementation-notes.ru.md",
       "bytes": 318309,
-      "sha256": "beffd2618acb7680793b3eaa2c661060d2fff9195791e0f4f5bffe756511fc70"
+      "sha256": "59fa0878e3da3c76888e3d1e677db9f955204b2f74e0cbee46f9d6026d62873e"
     },
     {
       "path": "kernel-implementation.en.md",

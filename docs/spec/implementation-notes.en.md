@@ -826,7 +826,7 @@ of the divergences below relates to the decisions of 2026-11-18 and is not recon
 The author's decision of 2026-11-10 (book (original reference: `LMX_semantics.en.md#receiver-args-only`)): a place is declared only by
 the form `receiver: arguments`, and a field written "name: type: value" (`a: int: 5`) is withdrawn. The slices below
 are described as they ran: with the field of a `merge` operand in the former form, which the translators still
-accept; under the norm it is written `(int: a 5)`. The same holds for the name that holds the result of a `merge`
+accept; under the norm it is written `(a :int 5)`. The same holds for the name that holds the result of a `merge`
 (`pack: merge(...)`) and for a formal or field whose intended requirement is Q. In current notation the result reference is `@: pack merge(...)` and the uninitialized typed formal is `@Q: q`; `@: q Q` instead initializes a universal reference from the actual Q value. The historical fixture migration was tracked in M9 and M11.
 
 The author's decisions of 2026-11-18 on the two kinds of receivers and on choosing the declaration by the call
@@ -892,7 +892,7 @@ of the third:
   binder in its `by_head` mode. This is a remaining working-frontend path (OPEN M11.8);
   slice384 binds direct `fn`/`sub` parts in the clean graph by position or through `:=` only.
 - A `merge` operand written name first -- `(a: int: 5)` and the bare
-  `a: int: 5` -- is the typed field the declaration form `(int: a 5)`
+  `a: int: 5` -- is the typed field the declaration form `(a :int 5)`
   is: it writes the model's slot of its name, keeps the other fields and
   does not write the model; the parentheses of the second operand are
   optional.
@@ -1672,7 +1672,7 @@ byte that of the previous slice; `l1trans`, the tool, the graph translator and `
 
 The author's decision of the same day (book (original reference: `LMX_semantics.en.md#receiver-args-only`)): a place is declared only by the form `receiver: arguments`, and the
 composed form `name: receiver: value` is withdrawn. The examples of slices 304 and 307 above are written in the former
-form (`(a: int: 5)`); under the norm the same field is written `(int: a 5)`, and since slice 351 the fixtures write it
+form (`(a: int: 5)`); under the norm the same field is written `(a :int 5)`, and since slice 351 the fixtures write it
 so.
 
 Slice 351 (original reference: `../steps/witnesses/composed-form-20261111/notes.md`) removed the composed reading from the working

@@ -224,9 +224,9 @@ immutable:
                     # a block that declares is no level of its own: what it declares stands at the level of the list that holds it, so the declarations of the name that were met in the block are kept
                     # (not counted again from nothing) while that list is read, and a second one there makes the name ambiguous (B5)
                     if: merged = 0
-                        state\hits := 0
-                        state\unknown := 0
-                    state\level := 1
+                        into\hits := 0
+                        into\unknown := 0
+                    into\level := 1
                     above :@KernelLmx cur\parent
                     holds :int 0
                     if: above != 0 && cur != state\method
@@ -247,15 +247,15 @@ immutable:
                     before := state\scanned_cells
                     Walk\state_container_limit_into_to_int\scan(state cur limit into)
                     state\cells_list := state\cells_list + (state\scanned_cells - before)
-                    if: state\hits != 0 && ended < 0
+                    if: into\hits != 0 && ended < 0
                         ended := 0
                     last :int (cast: (int) (cur = state\method || above = 0))
                     if: last != 0
-                        state\level := 2
+                        into\level := 2
                         before := state\scanned_cells
                         Walk\state_container_limit_into_to_int\scan(state state\group (cast: (size_t) -1) into)
                         state\cells_group := state\cells_group + (state\scanned_cells - before)
-                        if: state\hits != 0 && ended < 0
+                        if: into\hits != 0 && ended < 0
                             ended := 1
                         # the groups that hold the group are outer levels, each shadowed by the one inside it, up to the module, the Structure at the top of its file; the root that holds all the files is no level
                         # of a name: «When building a namespace, `import` supplies root constant declarations from its selected sources» (semantics, namespace), «Import exposes eligible root constant declarations by
@@ -266,14 +266,14 @@ immutable:
                         outer :@KernelLmx 0
                         if: state\group != 0
                             outer := state\group\parent
-                        while: state\hits = 0 && outer != 0 && outer\parent != 0
+                        while: into\hits = 0 && outer != 0 && outer\parent != 0
                             before := state\scanned_cells
                             Walk\state_container_limit_into_to_int\scan(state outer (cast: (size_t) -1) into)
                             state\cells_module := state\cells_module + (state\scanned_cells - before)
-                            if: state\hits != 0 && ended < 0
+                            if: into\hits != 0 && ended < 0
                                 ended := 2
                             outer := outer\parent
-                    if: state\hits != 0 && holds = 0
+                    if: into\hits != 0 && holds = 0
                         break
                     if: last != 0
                         state\ends_none := state\ends_none + 1U
@@ -292,10 +292,10 @@ immutable:
                     state\ends_module := state\ends_module + 1U
                 if: ended = 3
                     state\ends_root := state\ends_root + 1U
-                if: state\hits > 1 || state\ambiguous != 0
+                if: into\hits > 1 || state\ambiguous != 0
                     state\rule := "a name declared more than once at one level is ambiguous without an occurrence (B5)"
                     return: 3
-                if: state\unknown != 0
+                if: into\unknown != 0
                     return: 2
                 state\found := into\type
                 return: 1
@@ -2692,11 +2692,9 @@ immutable:
                         field := Printer\arena_place\field(arena cell)
                     if: named = state\wanted && (field = Printer\field\record || field = Printer\field\declaration)
                         seen :int Walk\state_slot_to_int\kept(state cell)
-                        state\block := 0
                         # the reading of the TYPE of a declaration may scan other Structures: the one this scan reads is put back for the hit
                         state\scanned := container
-                        state\cell := cell
-                        Walk\state_known_into_to_int\hit(state seen into)
+                        Walk\state_known_cell_block_into_to_int\hit(state seen cell 0 into)
                     if: structured != 0 && (named != state\wanted || field = Printer\field\frame)
                         state\scanned := container
                         Walk\state_slot_limit_into_to_int\headed(state cell (cast: (size_t) -1) into)
@@ -3379,7 +3377,7 @@ immutable:
                 if: container = 0
                     return: 0
                 state\scanned := container
-                hits_before :int state\hits
+                hits_before :int into\hits
                 index :@ScopeIndex Walk\state_container_to_ref_index\get(state container 0)
                 if: index = 0
                     return: 0
@@ -3388,7 +3386,7 @@ immutable:
                 entry :size_t index\heads[bucket]
                 # the first one gives the TYPE; a second one is read too, for it makes the bare name ambiguous («once another declaration appears at the same level, selecting that name requires (i)»,
                 # LMX_semantics.en.md:2118)
-                while: entry != 0U && state\hits < hits_before + 2
+                while: entry != 0U && into\hits < hits_before + 2
                     if: index\keys[entry - 1U] = (cast: (@) state\wanted)
                         if: index\cells[entry - 1U] >= limit
                             break
@@ -3397,23 +3395,25 @@ immutable:
                     entry := index\next[entry - 1U]
                 return: 0
         ---
-        state_known_into_to_int:
+        state_known_cell_block_into_to_int:
             state :@WalkState
             known :int
+            cell :@@
+            block :int
             into :@NameHit
             return: int
             # one more declaration of the name wanted at the level that is searched: the first keeps the TYPE the caller put in state found, the level it stands at, and whether the walk knows the TYPE; 0
             hit:
-                if: state\hits = 0
+                if: into\hits = 0
                     into\type := state\found
-                    into\place := state\level
+                    into\place := into\level
                     into\owner := state\scanned
-                    into\cell := state\cell
-                    into\block := state\block
-                    state\unknown := (cast: (int) (known = 2))
+                    into\cell := cell
+                    into\block := block
+                    into\unknown := (cast: (int) (known = 2))
                     state\unknown_door := state\kept_door
                     state\unknown_word := state\kept_word
-                state\hits := state\hits + 1
+                into\hits := into\hits + 1
                 return: 0
         ---
         state_slot_limit_into_to_int:
@@ -3496,10 +3496,8 @@ immutable:
                         state\found := 0
                         if: known = 1
                             state\found := type
-                        state\block := (cast: (int) (names > 1U))
                         state\scanned := owner
-                        state\cell := inner + at
-                        Walk\state_known_into_to_int\hit(state known into)
+                        Walk\state_known_cell_block_into_to_int\hit(state known (inner + at) (cast: (int) (names > 1U)) into)
                     at := at + 1U
                 return: 1
         ---
@@ -7275,17 +7273,14 @@ immutable:
                 described_fields :@KernelTypeFields (cast: (@KernelTypeFields) container\storage)
                 container := (cast: (@KernelLmx) (described_fields\target)@)
                 state\wanted := name
-                state\hits := 0
-                state\unknown := 0
-                state\level := 2
-                state\block := 0
                 state\found := 0
                 # the TYPE heads of the members are looked up from the place the Structure is declared at, upward (#reference-atoms), not from the method that uses them
                 state\origin := container
                 met :c.NameHit sys.c\zero(c.NameHit)
+                met\level := 2
                 Walk\state_container_limit_into_to_int\scan(state container (cast: (size_t) -1) @met)
                 state\origin := 0
-                if: state\hits != 1 || state\unknown != 0
+                if: met\hits != 1 || met\unknown != 0
                     return: 0
                 return: met\type
         ---
@@ -8239,15 +8234,11 @@ immutable:
                 saved :@KernelLmx state\wanted
                 while: holder != 0 && holder != above
                     state\wanted := name
-                    state\hits := 0
-                    state\unknown := 0
-                    state\level := 2
-                    state\block := 0
                     state\found := 0
                     met :c.NameHit sys.c\zero(c.NameHit)
+                    met\level := 2
                     Walk\state_container_limit_into_to_int\scan(state holder (cast: (size_t) -1) @met)
-                    if: state\hits != 0
-                        state\hits := 0
+                    if: met\hits != 0
                         state\wanted := saved
                         return: 1
                     holder := holder\parent
@@ -8511,14 +8502,11 @@ immutable:
                 cell :@@ (cast: (@@) holder\storage) + holder_at
                 kind :int Printer\arena_place\field(arena cell)
                 if: kind = Printer\field\record || kind = Printer\field\declaration
-                    state\hits := 0
-                    state\unknown := 0
-                    state\level := 2
-                    state\block := 0
                     state\found := 0
                     met :c.NameHit sys.c\zero(c.NameHit)
+                    met\level := 2
                     Walk\state_container_cell_into_to_int\visit(state holder holder_at @met)
-                    if: state\hits != 1 || state\unknown != 0 || met\type = 0
+                    if: met\hits != 1 || met\unknown != 0 || met\type = 0
                         return: Walk\state_form_to_int\note(state "path_level")
                     state\pathtype := met\type
                     state\steptype := met\type
@@ -8648,17 +8636,15 @@ immutable:
                 if: field = Printer\field\atom
                     if: out\container != 0
                         inner :@KernelLmx Walk\state_holder_name_to_ref_lmx\level(state out\container name)
-                        if: state\named != 1
+                        level_named :int state\named
+                        met :c.NameHit sys.c\zero(c.NameHit)
+                        met\level := 2
+                        if: level_named != 1
                             # no Structure of that name in the one the path has reached: the step may be a record declared in it, a member that the path selects with the TYPE of its declaration
-                            if: state\named = 0
-                                state\hits := 0
-                                state\unknown := 0
-                                state\level := 2
-                                state\block := 0
+                            if: level_named = 0
                                 state\found := 0
-                                met :c.NameHit sys.c\zero(c.NameHit)
                                 Walk\state_container_limit_into_to_int\scan(state out\container (cast: (size_t) -1) @met)
-                                if: state\hits = 1 && state\unknown = 0 && met\type != 0
+                                if: met\hits = 1 && met\unknown = 0 && met\type != 0
                                     state\pathtype := met\type
                                     state\steptype := met\type
                                     out\path_cell := met\cell
@@ -8666,7 +8652,7 @@ immutable:
                                     out\container := 0
                                     Walk\state_name_place_to_int\row(state name 5)
                                     return: 0
-                            if: state\hits > 1
+                            if: level_named > 1 || met\hits > 1
                                 return: Walk\state_rule_to_int\refuse(state "the name is declared more than once at this level; write (i)name")
                             return: Walk\state_form_to_int\note(state "path_level")
                         if: Walk\state_holder_name_to_size_t\occurrence(state out\container name (cast: (size_t) -1) 0 1 0 0) > 1U
@@ -8684,14 +8670,11 @@ immutable:
                     base :@KernelLmx Names\arena_bytes_count\intern(arena (cast: (@char) name\storage) length(name) - 1U)
                     if: base != 0
                         state\wanted := base
-                        state\hits := 0
-                        state\unknown := 0
-                        state\level := 2
-                        state\block := 0
                         state\found := 0
                         met :c.NameHit sys.c\zero(c.NameHit)
+                        met\level := 2
                         Walk\state_container_limit_into_to_int\scan(state out\container (cast: (size_t) -1) @met)
-                        if: state\hits = 1 && state\unknown = 0 && met\type != 0 && Walk\arena_type_to_int\number(arena met\type) != 0
+                        if: met\hits = 1 && met\unknown = 0 && met\type != 0 && Walk\arena_type_to_int\number(arena met\type) != 0
                             return: Walk\state_rule_to_int\refuse(state "the item indexed is a scalar")
                 if: field != Printer\field\frame || out\container = 0
                     return: Walk\state_form_to_int\note(state "path_other")
@@ -8861,14 +8844,11 @@ immutable:
                 if: length(pair) != 2U || Printer\arena_place\field(arena (cast: (@@) pair\storage)) != Printer\field\atom
                     return: 0
                 state\wanted := Names\arena_slot\lookup(arena (cast: (@@) pair\storage))
-                state\hits := 0
-                state\unknown := 0
-                state\level := 2
-                state\block := 0
                 state\found := 0
                 met :c.NameHit sys.c\zero(c.NameHit)
+                met\level := 2
                 Walk\state_container_limit_into_to_int\scan(state group (cast: (size_t) -1) @met)
-                return: (cast: (int) (state\hits = 1))
+                return: (cast: (int) (met\hits = 1))
         ---
         state_slot_origin_to_ref_lmx:
             state :@WalkState
@@ -8974,31 +8954,20 @@ immutable:
                 if: holder = 0
                     holder := state\method
                 kept_wanted :@KernelLmx state\wanted
-                kept_hits :int state\hits
-                kept_unknown :int state\unknown
-                kept_level :int state\level
-                kept_block :int state\block
                 kept_found :@KernelLmx state\found
                 answer :@KernelLmx 0
                 while: holder != 0 && name != 0
                     state\wanted := name
-                    state\hits := 0
-                    state\unknown := 0
-                    state\level := 2
-                    state\block := 0
                     state\found := 0
                     met :c.NameHit sys.c\zero(c.NameHit)
+                    met\level := 2
                     Walk\state_container_limit_into_to_int\scan(state holder (cast: (size_t) -1) @met)
-                    if: state\hits != 0
-                        if: state\hits = 1 && state\unknown = 0
+                    if: met\hits != 0
+                        if: met\hits = 1 && met\unknown = 0
                             answer := met\type
                         break
                     holder := holder\parent
                 state\wanted := kept_wanted
-                state\hits := kept_hits
-                state\unknown := kept_unknown
-                state\level := kept_level
-                state\block := kept_block
                 state\found := kept_found
                 return: answer
         ---
@@ -10847,14 +10816,11 @@ immutable:
                 operands :@@ (cast: (@@) holder\storage)
                 member :@KernelLmx Names\arena_slot\lookup(arena operands + 1U)
                 state\wanted := member
-                state\hits := 0
-                state\unknown := 0
-                state\level := 2
-                state\block := 0
                 state\found := 0
                 met :c.NameHit sys.c\zero(c.NameHit)
+                met\level := 2
                 Walk\state_container_limit_into_to_int\scan(state model (cast: (size_t) -1) @met)
-                if: state\hits != 1 || state\unknown != 0 || met\type = 0 || Walk\arena_place_to_int\unwritable(arena met\cell) != 0
+                if: met\hits != 1 || met\unknown != 0 || met\type = 0 || Walk\arena_place_to_int\unwritable(arena met\cell) != 0
                     state\wanted := member
                     return: Walk\state_form_to_int\note(state "a field with no value behind a pointer")
                 if: Printer\arena_place\field(arena met\cell) = Printer\field\declaration

@@ -756,6 +756,8 @@ immutable:
             owner :@KernelLmx
             cell :@@
             block :int
+            # the level that is searched (what place says of a hit there), how many declarations of the name it holds, and 1 where the first of them has a TYPE that the walk does not know
+            level :int, hits :int, unknown :int
         # the names of the failures that a method declares, in the order of its `throws:` (Walk state_method_faults_to_int); depth is the lists that are being read
         FailureList:
             names :@@
@@ -782,17 +784,10 @@ immutable:
             index :size_t
             method :@KernelLmx, group :@KernelLmx
             wanted :@KernelLmx, found :@KernelLmx
-            # the level that is searched (1 a list of the CODE, 2 the DATA of the group), how many declarations of the name wanted it holds, whether the first of them has a TYPE the walk does not know (the
-            # first itself is told in the NameHit of the one who asks)
-            level :int, hits :int, unknown :int
             # the Structure that scan reads, and the text a trace of the rows of names is written into (0 where none is asked: tests/walk_shadow.lm2,
             # `R` lines, ONE-PASS-DESIGN section 13, step R)
             scanned :@KernelLmx
-            # the slot that the declaration of the hit stands at
-            cell :@@
             rows :@LowerText
-            # whether the declaration that is searched is one of a block that declares (an atom or the left of an assignment of `int: a b`)
-            block :int
             # how many Structures of the name that a TYPE head names the level last searched holds (Walk state_holder_name_to_ref_lmx level)
             named :int
             # the measure of the walk (a count of the searches of names, of the cells they read in the lists of the CODE and the DATA, of the cells the level search of a Structure reads): printed by the shadow per module

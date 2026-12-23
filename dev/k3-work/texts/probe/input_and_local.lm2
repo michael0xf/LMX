@@ -1,0 +1,13 @@
+# an input of the group and a local of the method with one name: one level for the translator (walk.lm2, find)
+InputAndLocal:
+    x :int
+    return: int
+    ask:
+        x :int 2
+        return: x
+
+ProbeInputAndLocal:
+    import: @layout
+    return: int
+    run:
+        return: InputAndLocal\ask(7) - 2

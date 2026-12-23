@@ -26,6 +26,9 @@ immutable:
                 fields\state := RuntimeRecords\arena_value_to_ref_int\make(arena state\idle)
                 fields\lane := RuntimeRecords\arena_value_to_ref_ref\make(arena 0)
                 fields\body := RuntimeRecords\arena_value_to_ref_ref\make(arena 0)
+                fields\runner := RuntimeRecords\arena_value_to_ref_ref\make(arena 0)
+                fields\letter := RuntimeRecords\arena_value_to_ref_ref\make(arena 0)
+                fields\donor := RuntimeRecords\arena_value_to_ref_ref\make(arena 0)
                 if: RuntimeRecords\item\complete(result) = 0
                     return: 0
                 return: result
@@ -38,6 +41,34 @@ immutable:
                     return: 0
                 return: (cast: (@ScheduleFields) item\storage)
             ---
+        # THE NEXT TURN IS LENT: written by the Thread itself, or by what holds it, before its turn ends; the boundary posts the letter, and no turn of the Thread starts
+        # its body until the runner gives the turn back (kernel/thread.lm2 dispatch)
+        item_runner_letter_donor:
+            item :@KernelLmx
+            runner :@KernelLmx
+            letter :@KernelLmx
+            donor :@KernelArena
+            return: int
+            lend:
+                fields :@ScheduleFields Schedule\item_to_ref_ScheduleFields\fields(item)
+                if: fields = 0 || runner = 0 || letter = 0 || donor = 0 || (fields\runner)@ != 0
+                    return: 1
+                (fields\letter)@ := letter,
+                (fields\donor)@ := donor
+                Memory\cell_value\release(fields\runner runner)
+                return: 0
+        ---
+        # the runner's last act on the lender: from here the lender runs its own turns again
+        item_to_int_lent:
+            item :@KernelLmx
+            return: int
+            returned:
+                fields :@ScheduleFields Schedule\item_to_ref_ScheduleFields\fields(item)
+                if: fields = 0
+                    return: 1
+                Memory\cell_value\release(fields\runner 0)
+                return: 0
+        ---
         item_now:
             item :@KernelLmx
             now :ulong

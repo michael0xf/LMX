@@ -15,14 +15,6 @@ immutable:
             inbox :int 0
             outbox :int 1
             staged :int 2
-        # Internal mailbox predicate. It may only inspect the mailbox-owned letter under the box guard; it must not retain
-        # pointers, call user CODE, re-enter the box, or block. This is not the public receive admission.
-        owned_match:
-            home :@KernelArena
-            letter :@KernelLmx
-            receiver :@KernelArena
-            model :@KernelLmx
-            return: int
         box_to_ref_PostFields:
             box :@KernelLmx
             return: @PostFields
@@ -409,6 +401,7 @@ immutable:
                 fields :@PostCursorFields (cast: (@PostCursorFields) cursor\storage)
                 fields\box := RuntimeRecords\arena_value_to_ref_ref\make(arena box)
                 fields\index := RuntimeRecords\arena_value_to_ref_size_t\make(arena 0U)
+                fields\shown := RuntimeRecords\arena_value_to_ref_ref\make(arena 0)
                 fields\has_current := RuntimeRecords\arena_value_to_ref_int\make(arena 0)
                 fields\open := RuntimeRecords\arena_value_to_ref_int\make(arena 1)
                 if: RuntimeRecords\item\complete(cursor) = 0
@@ -521,6 +514,28 @@ immutable:
                 box_to_int\leave(box)
                 return: copy
             ---
+        cursor_fields_to_int:
+            current :@PostCursorFields
+            fields :@PostFields
+            return: int
+            # the caller holds the lock of the box. Letters leave a box by its owner's hand alone and are added at its end, so the letter shown last can only have moved toward the head: its number is
+            # looked for from the remembered one down. 1 where it stands in the box, and the cursor has its number again; 0 where it has left
+            found:
+                inbox :@KernelLmx (cast: (@KernelLmx) (fields\inbox)@)
+                if: inbox = 0 || length(inbox) = 0U
+                    return: 0
+                slots :@@ (cast: (@@) inbox\storage)
+                number :size_t (current\index)@ + 1U
+                while: number != 0U
+                    number := number - 1U
+                    if: number < (fields\inbox_count)@
+                        row :@KernelLmx (cast: (@KernelLmx) slots[((fields\inbox_head)@ + number) % length(inbox)])
+                        slot :@PostInboxSlotFields (cast: (@PostInboxSlotFields) row\storage)
+                        if: (slot\target)@ = (current\shown)@
+                            (current\index)@ := number
+                            return: 1
+                return: 0
+            ---
         cursor_to_ref_lmx:
             cursor :@KernelLmx
             return: @KernelLmx
@@ -533,7 +548,8 @@ immutable:
                     return: 0
                 fields :@PostFields box_to_ref_PostFields\fields(box)
                 inbox :@KernelLmx (cast: (@KernelLmx) (fields\inbox)@)
-                if: (current\has_current)@ != 0
+                # a letter that has left gave its number to the one behind it
+                if: (current\has_current)@ != 0 && cursor_fields_to_int\found(current fields) != 0
                     (current\index)@ := (current\index)@ + 1U
                 if: inbox = 0 || length(inbox) = 0U || (current\index)@ >= (fields\inbox_count)@
                     (current\has_current)@ := 0
@@ -544,6 +560,7 @@ immutable:
                 row :@KernelLmx (cast: (@KernelLmx) slots[at])
                 slot :@PostInboxSlotFields (cast: (@PostInboxSlotFields) row\storage)
                 result :@KernelLmx (cast: (@KernelLmx) (slot\target)@)
+                (current\shown)@ := result
                 (current\has_current)@ := 1
                 box_to_int\leave(box)
                 return: result
@@ -561,7 +578,8 @@ immutable:
                     return: 0
                 fields :@PostFields box_to_ref_PostFields\fields(box)
                 inbox :@KernelLmx (cast: (@KernelLmx) (fields\inbox)@)
-                if: inbox = 0 || length(inbox) = 0U || (current\index)@ >= (fields\inbox_count)@
+                # the letter that was shown is given wherever it stands now, and no other in its place
+                if: inbox = 0 || length(inbox) = 0U || cursor_fields_to_int\found(current fields) = 0
                     (current\has_current)@ := 0
                     box_to_int\leave(box)
                     return: 0
@@ -619,52 +637,6 @@ immutable:
                     (fields\inbox_tail)@ := ((fields\inbox_head)@ + (fields\inbox_count)@) % length(inbox)
                 arena_target\received(arena letter)
                 return: letter
-            ---
-        arena_box_model_match_result:
-            arena :@KernelArena
-            @KernelLmx: box model
-            match :@Post_OwnedMatch
-            result :@@
-            return: int
-            # Select and attach a mailbox-owned donor under one guard. Nonmatching letters remain in FIFO order. A refused
-            # attach leaves the entire queue unchanged. The matcher sees a borrowed view only during this call.
-            select_owned:
-                if: result = 0
-                    return: status\invalid
-                result@ := 0
-                if: arena = 0 || box = 0 || match = 0
-                    return: status\invalid
-                if: box_to_int\enter(box) != status\ok
-                    return: status\invalid
-                fields :@PostFields box_to_ref_PostFields\fields(box)
-                if: fields = 0
-                    box_to_int\leave(box)
-                    return: status\invalid
-                inbox :@KernelLmx (cast: (@KernelLmx) (fields\inbox)@)
-                if: inbox = 0 || length(inbox) = 0U || inbox\storage = 0
-                    box_to_int\leave(box)
-                    return: status\invalid
-                slots :@@ (cast: (@@) inbox\storage)
-                index :size_t 0U
-                while: index < (fields\inbox_count)@
-                    at :size_t (((fields\inbox_head)@ + index) % length(inbox))
-                    row :@KernelLmx (cast: (@KernelLmx) slots[at])
-                    slot :@PostInboxSlotFields (cast: (@PostInboxSlotFields) row\storage)
-                    @KernelArena: donor := (cast: (@KernelArena) (slot\source_arena)@), home := arena
-                    if: donor != 0
-                        home := donor
-                    letter :@KernelLmx (cast: (@KernelLmx) (slot\target)@)
-                    if: match(home letter arena model) != 0
-                        taken :@KernelLmx Post\arena_fields_index_to_ref_lmx\take_locked(arena, fields, index)
-                        if: taken = 0
-                            box_to_int\leave(box)
-                            return: status\refused
-                        result@ := taken
-                        box_to_int\leave(box)
-                        return: status\ok
-                    index += 1U
-                box_to_int\leave(box)
-                return: status\empty
             ---
         cursor_to_int:
             cursor :@KernelLmx

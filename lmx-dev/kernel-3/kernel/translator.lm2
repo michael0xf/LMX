@@ -410,6 +410,50 @@ immutable:
         ---
         # the two operators of sys: the texts of the unit of the entries, then the answer of the phase. 0 where the thread has no
         # arena, no operand was given or memory is short
+        # the number of every row of a list of diagnostics; a row the walk marked as its own fault is 14 whatever the list
+        arena_errors_kind_to_int:
+            arena :@KernelArena
+            errors :@KernelLmx
+            kind :int
+            return: int
+            stamp:
+                at :size_t 0U
+                while: errors != 0 && at < length(errors)
+                    slots :@@ (cast: (@@) errors\storage)
+                    row :@SysDiagnosticFields (cast: (@SysDiagnosticFields) (cast: (@KernelLmx) slots[at])\storage)
+                    if: row\fault = 1 || row\fault = 14
+                        row\fault := 14
+                    else:
+                        row\fault := kind
+                    at := at + 1U
+                return: 0
+        ---
+        # sys.translate(@S) (LMX_semantics :3778): the errors of the calls of S, as data of the asker; nothing of S is run and no start is asked. S is a Structure the parser read (no name of
+        # its own: its code of the root and what that code calls are looked at, :3783) or a named method. S stands in the graph of the program while it
+        # is looked at, so that its names are seen upward as any names are: where S has no parent it is given the program's graph and given back, a parent the program gave stays. `l1` is
+        # left empty: the declarations would be those of the whole program, and a wrong text must not look like a result. 0 where no arena or no Structure was given or memory is short
+        arena_structure_to_ref_lmx:
+            arena :@KernelArena
+            structure :@KernelLmx
+            return: @KernelLmx
+            selected:
+                if: arena = 0 || structure = 0
+                    return: 0
+                kept_parent :@KernelLmx structure\parent
+                if: kept_parent = 0
+                    structure\parent := Thread\item_to_ref_lmx\graph(Thread\ref_lmx\current())
+                made :@KernelLmx 0
+                entries :@KernelLmx RuntimeRecords\arena_parent_count\create_array(arena 0 1U)
+                if: entries != 0
+                    slots :@@ (cast: (@@) entries\storage)
+                    slots[0] := (cast: (@) structure)
+                    made := Translator\arena_entries_phase_to_ref_lmx\run(arena entries 0 0U)
+                structure\parent := kept_parent
+                if: made != 0
+                    answer :@SysTranslateFields (cast: (@SysTranslateFields) made\storage)
+                    answer\l1 := 0
+                return: made
+        ---
         arena_entries_to_ref_lmx:
             arena :@KernelArena
             entries :@KernelLmx
@@ -457,6 +501,10 @@ immutable:
                 answer :@KernelLmx 0
                 if: walked = 0 || walked = 1
                     pending :int (cast: (int) (unwritten != 0 && length(unwritten) != 0U))
+                    # translate answers one list: each row carries its number, as the tool ends with it: 11 a refusal by a rule, 14 a fault of the translator, 15 a form not written yet
+                    if: phase = 0
+                        Translator\arena_errors_kind_to_int\stamp(arena errors 11)
+                        Translator\arena_errors_kind_to_int\stamp(arena unwritten 15)
                     if: phase = 0 && pending != 0
                         # translate answers one Array of diagnostics: the forms not written stand in it after the refusals
                         errors := Translator\arena_array_array_to_ref_lmx\joined(arena errors unwritten)

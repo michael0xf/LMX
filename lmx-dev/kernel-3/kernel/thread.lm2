@@ -863,6 +863,27 @@ immutable:
                 graph :@KernelLmx (cast: (@KernelLmx) (fields\graph)@)
                 if: graph = 0
                     return: 0
+                # A TURN THAT IS LENT starts no body: the letter goes to the runner once, here at the boundary, where the lender's own turn is over and no code of
+                # its stands on the graph; the Thread then takes its ticks doing nothing until the runner has given the turn back
+                schedule :@KernelLmx item_to_ref_lmx\schedule(item)
+                if: schedule != 0
+                    slot :@ScheduleFields Schedule\item_to_ref_ScheduleFields\fields(schedule)
+                    if: slot != 0
+                        runner :@KernelLmx (cast: (@KernelLmx) Memory\cell\acquire(slot\runner))
+                        if: runner != 0
+                            letter :@KernelLmx (cast: (@KernelLmx) (slot\letter)@)
+                            if: letter != 0
+                                donor :@KernelArena (cast: (@KernelArena) (slot\donor)@)
+                                (slot\letter)@ := 0,
+                                (slot\donor)@ := 0
+                                if: ThreadMail\arena_item_target_donor_queue\accept(item_to_ref_KernelArena\arena(runner), runner, letter, donor, Post\lane\inbox) != Post\status\ok
+                                    Ownership\arena\release(donor)
+                                    Memory\cell_value\release(slot\runner 0)
+                                    return: status\invalid
+                                ---
+                            return: 0
+                        ---
+                    ---
                 if: entry != 0
                     return: Calls\entry_lexical\invoke(entry parent(graph))
                 arena :@KernelArena item_to_ref_KernelArena\arena(item)

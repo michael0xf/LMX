@@ -958,6 +958,25 @@ immutable:
                 if: holding\family != Types\arena_to_ref_lmx\characters(state\arena)
                     return: 0
                 return: Arrays\arena_description\dense(state\arena type)
+            # the extents that the Array TYPE writes, one cell an axis
+            shape:
+                holding :@KernelTypeFields (cast: (@KernelTypeFields) type\storage)
+                return: (cast: (@KernelLmx) (holding\axes)@)
+        ---
+        # THE IMPLICIT FAILURE `interpreter` (html/LMX_semantics :1710): an operation error in a correct graph is a failure of that name with no values; a `catch` of the
+        # block may take it, and one that nothing takes stops the run
+        state_failure_to_int:
+            state :@InterpreterState
+            return: int
+            raised:
+                named :@KernelLmx Names\arena_bytes_count\intern(state\arena "interpreter" 11U)
+                if: named = 0
+                    return: Interpreter\flows\memory
+                Memory\address\free(state\payload)
+                state\payload := 0
+                state\payload_count := 0U
+                state\thrown := named
+                return: Interpreter\flows\thrown
         ---
         # a new Array of the TYPE: as long as its extents say, or as the elements given are where an extent is open; the given ones copied, the rest zero. 0 where
         # memory is short or the TYPE has no such Array
@@ -992,23 +1011,78 @@ immutable:
                     Memory\destination_source_count\copy((cast: (@byte) made\storage) source copied * width)
                 return: (cast: (@byte) made)
         ---
-        # the elements of the Array source written into the Array destination of the same element TYPE: of EQUAL lengths only, since what an assignment between
-        # Arrays of different lengths does is under study (the lead, 23 December)
+        # A WRITTEN LIST `[a b c]` as the value of an Array of the TYPE: the cell at slot
+        state_type_slot_to_int:
+            state :@InterpreterState
+            type :@KernelLmx
+            slot :@@
+            return: int
+            # whether the cell is a written list
+            written:
+                arena :@KernelArena state\arena
+                if: Printer\arena_place\field(arena slot) != Printer\field\square
+                    return: 0
+                word :@KernelLmx Names\arena_slot\lookup(arena slot)
+                return: (cast: (int) (word != 0 && Printer\arena_name_word\equals(arena word "[") != 0))
+            # a new Array of the TYPE holding the elements of the list, into state\target: its count is asked by the rule of lengths before anything is computed, so
+            # that nothing is cut and nothing is filled up. A list of lists is not taken here
+            listed:
+                arena :@KernelArena state\arena
+                holder :@KernelLmx (cast: (@KernelLmx) slot@)
+                count :size_t length(holder)
+                element :@KernelLmx Interpreter\state_type_to_ref_lmx\element(state type)
+                if: Arrays\array_shape_count_to_int\takes(arena Interpreter\state_type_to_ref_lmx\shape(state type) count) = 0
+                    return: Interpreter\state_failure_to_int\raised(state)
+                made :@byte Interpreter\state_type_source_count_to_ref_byte\filled(state type 0 count)
+                if: made = 0
+                    return: Interpreter\flows\memory
+                items :@KernelLmx (cast: (@KernelLmx) made)
+                base :@byte (cast: (@byte) items\storage)
+                width :size_t Types\item\bytes(element)
+                cells :@@ (cast: (@@) holder\storage)
+                at :size_t 0U
+                while: at < count
+                    if: Printer\arena_place\field(arena cells + at) = Printer\field\square
+                        return: Interpreter\state_rule_to_int\refuse(state "a list of lists as the value of an Array is not interpreted yet")
+                    flow :int Interpreter\state_slot_to_int\computed(state cells + at)
+                    if: flow != Interpreter\flows\next
+                        return: flow
+                    put :int Interpreter\state_type_record_value_to_int\stored(state element base + at * width state\answer)
+                    if: put != Interpreter\flows\next
+                        return: put
+                    at := at + 1U
+                state\target := made
+                state\aimed_type := 0
+                return: Interpreter\flows\next
+        ---
+        # THE ELEMENTS of the Array source written into the Array destination of the same element TYPE, by the one rule of lengths (docs/spec/ARRAY_STORAGE.en.md
+        # #array-lengths): the receiver takes the source's count or nothing is written (Arrays array_shape_count_to_int takes, the comparison of the translator and of the
+        # compiled program too); an Array with an open extent gets the source's length. A length that does not fit is the implicit failure `interpreter`
         state_destination_source_to_int:
             state :@InterpreterState
             destination :@byte
             source :@byte
             return: int
             assigned:
+                arena :@KernelArena state\arena
                 into :@KernelLmx (cast: (@KernelLmx) destination)
                 from :@KernelLmx (cast: (@KernelLmx) source)
-                element :@KernelLmx Interpreter\state_type_to_ref_lmx\element(state Records\value\type_of(destination))
+                kind :@KernelLmx Records\value\type_of(destination)
+                element :@KernelLmx Interpreter\state_type_to_ref_lmx\element(state kind)
                 if: element = 0 || Interpreter\state_type_to_ref_lmx\element(state Records\value\type_of(source)) != element
                     return: Interpreter\state_rule_to_int\refuse(state "an assignment between Arrays of different TYPEs is not interpreted yet")
-                if: length(into) != length(from)
-                    return: Interpreter\state_rule_to_int\refuse(state "an assignment between Arrays of different lengths is not interpreted yet")
-                if: length(into) != 0U && destination != source
-                    Memory\destination_source_count\copy((cast: (@byte) into\storage) (cast: (@byte) from\storage) length(into) * Types\item\bytes(element))
+                axes :@KernelLmx Interpreter\state_type_to_ref_lmx\shape(state kind)
+                given :@KernelLmx Interpreter\state_type_to_ref_lmx\shape(state Records\value\type_of(source))
+                # a flat source is parted by the receiver's extents; the grouping of a source of several axes is not compared here
+                if: length(given) > 1U && Records\value\type_of(source) != kind
+                    return: Interpreter\state_rule_to_int\refuse(state "an assignment between Arrays of several axes of different TYPEs is not interpreted yet")
+                count :size_t length(from)
+                if: Arrays\array_shape_count_to_int\takes(arena axes count) = 0
+                    return: Interpreter\state_failure_to_int\raised(state)
+                if: count != length(into) && Arrays\arena_item_count\resize(arena into count) != 0
+                    return: Interpreter\flows\memory
+                if: count != 0U && into\storage != from\storage
+                    Memory\destination_source_count\move(into\storage from\storage count * Types\item\bytes(element))
                 return: Interpreter\flows\next
         ---
         # a record of its own for a new place of the TYPE with the value converted into it; 0 where the TYPE does not take the value or memory is short
@@ -1273,6 +1347,21 @@ immutable:
                         found :@@ Interpreter\state_name_to_ref_ref\visible(state named)
                         if: found = 0
                             found := Interpreter\state_name_to_ref_ref\declared_in_graph(state named)
+                        if: found = 0 && Printer\arena_name_word\equals(arena named "c.lmx_thread_current") != 0
+                            # «the current Thread is the Thread whose turn you run» (fable_pc on the two doors): the interpreter answers the place of C behind the door itself
+                            current :@KernelLmx Thread\ref_lmx\current()
+                            current_type :@KernelLmx Interpreter\state_word_to_ref_lmx\typed(state Names\arena_bytes_count\intern(arena "KernelLmx" 9U))
+                            if: current_type != 0
+                                current_type := Builder\arena_type_count\pointers(arena current_type 1U 0)
+                            if: current_type = 0
+                                return: Interpreter\state_rule_to_int\refuse(state "the current Thread has no TYPE in this graph")
+                            answer\state := Static\states\known
+                            answer\negative := 0
+                            answer\floating := 0
+                            answer\exponent := 0
+                            answer\type := current_type
+                            answer\magnitude := (cast: (ulonglong) (cast: (uintptr_t) current))
+                            return: Interpreter\flows\next
                         if: found = 0
                             return: Interpreter\state_rule_to_int\refuse(state "a name that no place of the method has is not interpreted yet")
                         ready :int Interpreter\state_from_found_to_int\needed(state state\frame found)
@@ -1566,11 +1655,17 @@ immutable:
                     if: length(holder) = 2U
                         return: Interpreter\state_slot_type_name_to_int\bare(state slot type name)
                     if: Interpreter\state_type_to_ref_lmx\element(state type) != 0
-                        # `u :[2]int b`: the elements of the Array b, the lengths being equal
+                        # `u :[3]int [1 2 3]`: a written list
+                        if: Interpreter\state_type_slot_to_int\written(state type (cast: (@@) holder\storage) + 2U) != 0
+                            built :int Interpreter\state_type_slot_to_int\listed(state type (cast: (@@) holder\storage) + 2U)
+                            if: built != Interpreter\flows\next
+                                return: built
+                            return: Interpreter\state_slot_name_record_to_int\declare(state slot name state\target)
+                        # `u :[2]int b`: the elements of the Array b, by the rule of lengths
                         source :@byte Interpreter\state_slot_to_ref_byte\arrayed(state (cast: (@@) holder\storage) + 2U)
                         if: source = 0
                             return: Interpreter\state_rule_to_int\refuse(state "a declaration of an Array from this value is not interpreted yet")
-                        fresh :@byte Interpreter\state_type_source_count_to_ref_byte\filled(state type 0 length((cast: (@KernelLmx) source)))
+                        fresh :@byte Interpreter\state_type_source_count_to_ref_byte\filled(state type 0 0U)
                         if: fresh = 0
                             return: Interpreter\state_rule_to_int\refuse(state "a place of this TYPE is not interpreted yet")
                         given :int Interpreter\state_destination_source_to_int\assigned(state fresh source)
@@ -1587,6 +1682,9 @@ immutable:
                     if: Interpreter\state_type_to_ref_lmx\element(state type) != 0
                         # `u :[]int [6 4]`: a copy of the Array the graph holds
                         written_array :@KernelLmx (cast: (@KernelLmx) slot@)
+                        # the written list is taken by the same rule of lengths: nothing is cut and nothing is filled up
+                        if: Arrays\array_shape_count_to_int\takes(arena Interpreter\state_type_to_ref_lmx\shape(state type) length(written_array)) = 0
+                            return: Interpreter\state_failure_to_int\raised(state)
                         copy :@byte Interpreter\state_type_source_count_to_ref_byte\filled(state type (cast: (@byte) written_array\storage) length(written_array))
                         if: copy = 0
                             return: Interpreter\state_rule_to_int\refuse(state "a place of this TYPE is not interpreted yet")
@@ -1857,6 +1955,11 @@ immutable:
                 if: of_record = 0
                     of_record := Records\value\type_of(record)
                 if: Interpreter\state_type_to_ref_lmx\element(state of_record) != 0
+                    if: Interpreter\state_type_slot_to_int\written(state of_record cells + 1U) != 0 && Printer\arena_name_word\equals(arena word ":=") != 0
+                        built :int Interpreter\state_type_slot_to_int\listed(state of_record cells + 1U)
+                        if: built != Interpreter\flows\next
+                            return: built
+                        return: Interpreter\state_destination_source_to_int\assigned(state record state\target)
                     source :@byte Interpreter\state_slot_to_ref_byte\arrayed(state cells + 1U)
                     if: source = 0 || Printer\arena_name_word\equals(arena word ":=") = 0
                         return: Interpreter\state_rule_to_int\refuse(state "an assignment to an Array of this form is not interpreted yet")

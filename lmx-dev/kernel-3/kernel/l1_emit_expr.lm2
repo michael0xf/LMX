@@ -1520,23 +1520,6 @@ immutable:
         ---
         # the list of the element of a group that holds one element: a group of one element is that element, so the wrappers are
         # removed until an atom, an empty or a multi-field group is reached (html/LMX_semantics.en.md:513 and :624): (((X))) is X
-        single_element:
-            list :@KernelLmx
-            return: @KernelLmx
-            unwrap:
-                current :@KernelLmx list
-                int: going := 1
-                while: going != 0 && L1Graph\slots\count(current) = 1U
-                    only :@@ L1Graph\slot_at\address(current 0U)
-                    only_name :@KernelLmx L1Graph\cell_name\lookup(arena only)
-                    only_value :@KernelLmx only@
-                    if: only_name != 0 || only_value = 0 || Records\value\type_of((cast: (@byte) only_value)) != Types\arena_to_ref_lmx\structure(arena)
-                        going := 0
-                    else:
-                        current := only_value
-                return: current
-            ---
-        ---
         # the text of the stream of body, without brackets around it: 0 when a form is refused or the memory is out
         expr_text:
             if: body = 0

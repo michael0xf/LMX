@@ -29,6 +29,10 @@ SpliceCheck:
             if: Splice\taken_count_product_count_out_to_int\join("int x;\n" 7U product Memory\text\measure(product) out) != 2
                 Platform\text\line("splice: a text with no mark is not refused")
                 return: 1
+            # a line that closes brackets at the first column belongs to the item of the root above it: the two texts below have two items
+            if: Splice\text_count_to_size_t\counted("a: (x,\n))\nb: 1\n" 15U) != 2U
+                Platform\text\line("splice: a closing line at the first column is counted as an item")
+                return: 1
             LowerOut\text_to_int\release(out)
             Platform\text\line("splice: PASS")
             return: 0

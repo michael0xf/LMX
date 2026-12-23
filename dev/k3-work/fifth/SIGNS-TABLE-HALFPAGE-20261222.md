@@ -159,3 +159,11 @@ it also reaches a method by its reference alone is not yet checked.
    the distinction is no longer optional. `thread.lm2` `:194` and `:802-824` read the field directly, inside the door's own module.
 2. **A Structure climbed to by `parent`** from a graph reference is not seen: **not written yet**. Witness `tests/climbed_parent.lm2`: passes with the text, exit 1 where
    the binary carries only its part.
+
+## `independent`: the cut is written, and the translator cannot yet live with it (fifth, 23 Dec)
+
+The builder's cut is in `held-independent/` with its README. A name above is refused from inside, as the rule says. But the walk (117 uses of `parent`) and the unit (30) climb
+it to find who HOLDS a Structure, so a method or a data group under `independent` no longer translates at all (with main's tool, which does not cut, all three controls
+translate). `graph_place` by holders is one of these climbs, not the whole. Ways: (A) sort every climb into holding and naming, with a way to a cut Structure's holder (the
+walk's own descent, or a search from the program root; no back-link exists); (B) the translator's graph keeps `parent` as the holding link and its name lookup stops at an
+`independent` block, the cut made in the graph that runs (the product's builder and the imprint).

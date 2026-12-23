@@ -1517,11 +1517,20 @@ immutable:
                         seen :@AddressTableFields (cast: (@AddressTableFields) Memory\count_size\allocate(1U sizeof(AddressTableFields)))
                         if: seen = 0 || AddressTable\table_address\put(seen (cast: (@) method)) != 0
                             return: Interpreter\flows\memory
+                        # the method's own row of statements: before its first branch or loop, a plain write of the place that does not read it makes the value unused
                         read :int 0
+                        written :int 0
+                        straight :int 1
                         cells :@@ (cast: (@@) method\storage)
                         at :size_t 0U
-                        while: read = 0 && at < length(method)
-                            read := Interpreter\state_slot_name_seen_to_int\reads(state cells + at name seen)
+                        while: read = 0 && written = 0 && at < length(method)
+                            what :int Builder\list_place_to_int\cell(state\list cells + at)
+                            if: what = Builder\cells\word_if || what = Builder\cells\word_while || what = Builder\cells\word_else
+                                straight := 0
+                            if: straight != 0 && what = Builder\cells\operation
+                                written := Interpreter\state_slot_name_seen_to_int\overwrites(state cells + at name seen)
+                            if: written = 0
+                                read := Interpreter\state_slot_name_seen_to_int\reads(state cells + at name seen)
                             at := at + 1U
                         later :size_t left + 1U
                         while: read = 0 && later < from\used
@@ -1530,8 +1539,12 @@ immutable:
                                 holder :@KernelLmx (cast: (@KernelLmx) declaring@)
                                 read := Interpreter\state_slot_name_seen_to_int\reads(state (cast: (@@) holder\storage) + (length(holder) - 1U) name seen)
                             later := later + 1U
+                        # a place written first holds what is written before anything reads it; one the text never reads is left out
                         if: read = 0
                             from\unmade[left] := 4
+                            if: written != 0
+                                from\unmade[left] := 0
+                            ---
                         Memory\address\free(seen\met)
                         Memory\address\free(seen\table)
                         Memory\address\free(seen)
@@ -1563,6 +1576,19 @@ immutable:
             name :@KernelLmx
             seen :@AddressTableFields
             return: int
+            # 1 where the statement is a plain `name := v` whose v does not read the name
+            overwrites:
+                arena :@KernelArena state\arena
+                word :@KernelLmx Names\arena_slot\lookup(arena slot)
+                if: word = 0 || Printer\arena_name_word\equals(arena word ":=") = 0
+                    return: 0
+                holder :@KernelLmx (cast: (@KernelLmx) slot@)
+                if: length(holder) != 2U
+                    return: 0
+                cells :@@ (cast: (@@) holder\storage)
+                if: Printer\arena_place\field(arena cells) != Printer\field\atom || Names\arena_slot\lookup(arena cells) != name
+                    return: 0
+                return: (cast: (int) (Interpreter\state_slot_name_seen_to_int\reads(state cells + 1U name seen) = 0))
             reads:
                 arena :@KernelArena state\arena
                 field :int Printer\arena_place\field(arena slot)

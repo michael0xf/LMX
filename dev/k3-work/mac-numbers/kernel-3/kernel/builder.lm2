@@ -480,45 +480,6 @@ immutable:
             head :@KernelLmx
             status :@int
             return: int
-            classify:
-                # the head may be a name text (characters) from the typing walk's lookup — the
-                # counters pass walks only composite heads (Structures of squares)
-                if: head = 0 || Records\value\type_of((cast: (@byte) head)) != Types\arena_to_ref_lmx\structure(arena)
-                    return: 0
-                # the squares and the groups of the head, in order; the atoms among them, `@` and the base, hold nothing and are passed over
-                parts :size_t length(head)
-                slots :@@ (cast: (@@) head\storage)
-                i :size_t 0U
-                while: i < parts
-                    at :@KernelLmx (cast: (@KernelLmx) slots[i])
-                    # a pointer to a word, `@`[int], holds no count
-                    marks :size_t 0U
-                    if: Printer\arena_place\field(arena slots + i) = Printer\field\frame && Builder\arena_slot_depth_to_ref_lmx\pointed(arena slots + i @marks) != 0
-                        i := i + 1U
-                        continue
-                    # (a) the extent read first: a non-zero answer is a literal by value (a number, or the number that
-                    # the Reader folded: [4], [2 * 3], [2 - 2])
-                    if: Printer\arena_place\field(arena slots + i) = Printer\field\square && Builder\arena_square_refusal\refusal(arena at) != 0
-                        status@ := SquareParts\status\invalid
-                        return: -1
-                    extent :@byte Builder\arena_square\extent(arena at)
-                    if: extent != 0
-                        i := i + 1U
-                        continue
-                    # (b) zero: the records-alone predicate classifies the body - 0 where the
-                    # square holds records alone (numbers, the built-in operators), 1 when a field
-                    # is a word of the program (a variable, a named constant, a call's head)
-                    records :int Builder\arena_square_to_int\words(arena at)
-                    if: records < 0
-                        status@ := SquareParts\status\allocation
-                        return: -1
-                    if: records != 0
-                        return: 1
-                    # records alone that the Reader did not finish (`[1 / 0]`, a division by zero, `[0 - 1]` of a floating kind): an undefined result is never given a value (html LMX_semantics 179), the
-                    # square is no extent: refused (E18)
-                    status@ := SquareParts\status\invalid
-                    return: -1
-                return: 0
         ---
         # a character, a word or a number in decimal written into a text at used: the length written, or 255 where it does
         # not fit in the 255 characters the text holds - nothing is written then, so that a text never fills past its last byte
@@ -575,22 +536,6 @@ immutable:
             head :@KernelLmx
             status :@int
             return: @KernelLmx
-            classify:
-                counted :int Builder\arena_head_status_to_int\classify(arena head status)
-                if: counted <= 0
-                    return: 0
-                holder :@KernelLmx Graph\arena_parent_count\create(arena arena\root 1U)
-                if: holder = 0
-                    status@ := SquareParts\status\allocation
-                    return: 0
-                slot :@@ (cast: (@@) holder\storage)
-                slot[0] := head
-                roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
-                marker :@byte Records\arena_description\fresh(arena roots\expression_size)
-                if: marker = 0
-                    status@ := SquareParts\status\allocation
-                    return: 0
-                return: Builder\arena_head_status_to_ref_lmx\classify(arena head status (cast: (@@) marker) slot 0)
         ---
         arena_slot_to_ref_lmx:
             arena :@KernelArena
@@ -960,11 +905,6 @@ immutable:
             arena :@KernelArena
             square :@KernelLmx
             return: int
-            # whether the square holds a field that no expression of records alone has: a word of the program (a variable, a named constant, a call's head), a string, a square: 1 where it does,
-            # 0 where it holds records alone (numbers, characters, signs, the words of the system TYPEs, sys, sys.priority; sizeof and alignof are the C compiler's: a field that is none), -1 where memory is short. The
-            # fields of the square, and of each group or body it opens, are read from a stack of lists, so that no depth of the expression overflows
-            words:
-                return: Builder\arena_square_names\walk(arena square 0)
         ---
         arena_value_name:
             arena :@KernelArena
@@ -1079,6 +1019,29 @@ immutable:
                 if: numeric = Types\arena_to_ref_lmx\signed_class(arena) || numeric = Types\arena_to_ref_lmx\unsigned_class(arena)
                     return: Types\arena_type_negative_magnitude_to_ref_byte\kept(arena type negative magnitude)
                 return: Types\arena_type_negative_magnitude_to_ref_byte\written(arena type negative magnitude)
+        ---
+        # THE MEMBERS OF A TYPE GROUP, `int: a := 7, b`: one method answers for a cell of a block that declares the name it declares and the place of its value; no Structure is made (opus, 23 December:
+        # the readers of a group ask it and look into no `:=` cell themselves, so that the dense Array record can come to stand under the same question). The TYPE of a member is that of the head of its
+        # block, which the asker holds
+        arena_member_to_ref_ref:
+            arena :@KernelArena
+            member :@@
+            name :@@KernelLmx
+            return: @@
+            # the cell member of the block: an atom declares its own name and has no value; `a := v` declares a, whose value stands in the slot returned; any other cell declares none. Through name the
+            # name declared, 0 where the cell declares none; returns the slot of the value, 0 where there is none
+            value:
+                name@ := 0
+                field :int Printer\arena_place\field(arena member)
+                if: field = Printer\field\atom
+                    name@ := Names\arena_slot\lookup(arena member)
+                    return: 0
+                if: field = Printer\field\frame && Walk\lmx_text_to_int\among(Names\arena_slot\lookup(arena member) ":=") != 0
+                    operation :@KernelLmx (cast: (@KernelLmx) member@)
+                    if: length(operation) = 2U && Printer\arena_place\field(arena (cast: (@@) operation\storage)) = Printer\field\atom
+                        name@ := Names\arena_slot\lookup(arena (cast: (@@) operation\storage))
+                        return: (cast: (@@) operation\storage) + 1U
+                return: 0
         ---
         arena_slot_to_int:
             arena :@KernelArena

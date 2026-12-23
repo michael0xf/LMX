@@ -6,6 +6,9 @@
 # A case that needs C files of libraries names them in one place, `<the source file without .lm2>.sources` beside it: one name a
 # line, from the folder of the libraries (`decnumber/decQuad.c`; a line starting with # is a comment). The recipe then holds the
 # target rows of the kernel's recipe, each with `sources:`; without that file the recipe names no target.
+# THE SHORT WAY, LMX_CASE_WAY=short: the recipe names no `components`, only `program:` with the case's own folder where it has one, and the tool takes the program
+# into its own graph; no kernel file is copied. It asks for a tool made of these very kernel sources (the generations' product), and a file of the kernel folder
+# itself is always translated the long way. Without the word the preparation is the long way: the tool built from the seed has no short one until the seed is new.
 # With an entry the program file is one root line, `<entry>()`. Without one the file is the program itself, and it needs root code
 # of its own (a line at column 0 that is a call). Exit: 0 prepared; 20 nothing to translate (no entry, no root code); 2 cannot.
 set -u
@@ -13,17 +16,18 @@ KERNEL3=${1:?}
 SOURCES=${2:?}
 FILE=${3:?}
 ENTRY=${4:-}
-here=$(dirname "$0")
+here=${LMX_DEV_TOOLS:-$(dirname "$0")}
 [ -f "$FILE" ] && [ -d "$KERNEL3/kernel" ] || { echo "no such file or no kernel folder" >&2; exit 2; }
 if [ -z "$ENTRY" ] && ! grep -q '^[A-Za-z_][A-Za-z0-9_\\]*(' "$FILE"; then
     echo "no entry and no root code: there is nothing to translate (give entry, the method the root calls)"
     exit 20
 fi
-mkdir -p "$SOURCES/kernel" || exit 2
-cp "$KERNEL3"/kernel/*.lm2 "$SOURCES/kernel/" || exit 2
 folder=$(cd "$(dirname "$FILE")" && pwd) || exit 2
+way=long
+[ "${LMX_CASE_WAY:-long}" = short ] && [ "$folder" != "$(cd "$KERNEL3/kernel" && pwd)" ] && way=short
+mkdir -p "$SOURCES" || exit 2
 name=$(basename "$FILE")
-components=kernel
+program=
 if [ "$folder" != "$(cd "$KERNEL3/kernel" && pwd)" ]; then
     library=
     case $folder in */libraries/*/tests) library=${folder%/tests} ;; esac
@@ -33,8 +37,18 @@ if [ "$folder" != "$(cd "$KERNEL3/kernel" && pwd)" ]; then
         [ -z "$ENTRY" ] && [ "$need" = "$name" ] && continue
         [ ! -e "$SOURCES/test/${need##*/}" ] || { echo "two files of the case are named ${need##*/}" >&2; exit 2; }
         mkdir -p "$SOURCES/test" && cp "$folder/$need" "$SOURCES/test/${need##*/}" || exit 2
-        components="kernel test"
+        program=test
     done
+fi
+# a program with checks of the build (`test:`) goes the long way: the short one cannot run them (kernel/tool.lm2 says so)
+# It is said, never done silently: the short way is still owed for these cases (dev/k3-actors/fable/PROGRAM-INTO-THE-TOOLS-GRAPH-20261223.md, its last section)
+if [ "$way" = short ] && grep -q '^[[:space:]]*test:' "$FILE" "$SOURCES"/test/* 2>/dev/null; then
+    way=long
+    echo "prepare_case: $name declares a check of the build: prepared the LONG way; the short way does not run checks yet"
+fi
+if [ "$way" = long ]; then
+    mkdir -p "$SOURCES/kernel" || exit 2
+    cp "$KERNEL3"/kernel/*.lm2 "$SOURCES/kernel/" || exit 2
 fi
 csources=
 if [ -f "${FILE%.lm2}.sources" ]; then
@@ -44,7 +58,10 @@ if [ -f "${FILE%.lm2}.sources" ]; then
     done
 fi
 {
-    printf 'recipe:\n    components: %s\n    product: "lmx.c"\n' "$components" &&
+    printf 'recipe:\n' &&
+    if [ "$way" = long ]; then printf '    components: kernel\n'; fi &&
+    if [ -n "$program" ]; then printf '    program: %s\n' "$program"; fi &&
+    printf '    product: "lmx.c"\n' &&
     if [ -n "$csources" ]; then
         # the kernel's own target rows, each with the case's `sources:`
         awk -v line="            sources:$csources" '

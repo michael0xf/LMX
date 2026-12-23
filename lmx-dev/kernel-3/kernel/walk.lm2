@@ -3766,7 +3766,12 @@ immutable:
                                         module_name :@KernelLmx Names\arena_address\lookup(arena (cast: (@) module))
                                         if: module_name = 0
                                             return: 2
-                                        if: LowerOut\text_word_to_int\add(text "fnptr: ") != 0 || LowerOut\text_lmx_to_int\add(text module_name) != 0 || LowerOut\text_char_to_int\put(text '_') != 0 || LowerOut\text_lmx_to_int\add(text Names\arena_slot\lookup(arena inner)) != 0 || LowerOut\text_word_to_int\add(text " (") != 0
+                                        # an alias that stands among the items of the registry of C (`layout:`) is the C function TYPE and is printed by its own name; an alias of a module is prefixed by the module's
+                                        if: LowerOut\text_word_to_int\add(text "fnptr: ") != 0
+                                            return: 2
+                                        if: Printer\arena_name_word\equals(arena module_name "layout") = 0 && (LowerOut\text_lmx_to_int\add(text module_name) != 0 || LowerOut\text_char_to_int\put(text '_') != 0)
+                                            return: 2
+                                        if: LowerOut\text_lmx_to_int\add(text Names\arena_slot\lookup(arena inner)) != 0 || LowerOut\text_word_to_int\add(text " (") != 0
                                             return: 2
                                         index :size_t 0U
                                         while: index < (cast: (size_t) -1)
@@ -6091,8 +6096,9 @@ immutable:
                 typedef_text :@LowerText LowerOut\to_ref_text\new()
                 if: typedef_text = 0
                     return: 0
-                LowerOut\text_lmx_to_int\add(typedef_text owner_name)
-                LowerOut\text_char_to_int\put(typedef_text '_')
+                if: Printer\arena_name_word\equals(arena owner_name "layout") = 0
+                    LowerOut\text_lmx_to_int\add(typedef_text owner_name)
+                    LowerOut\text_char_to_int\put(typedef_text '_')
                 LowerOut\text_lmx_to_int\add(typedef_text name)
                 made :@KernelLmx Names\arena_bytes_count\intern(arena typedef_text\bytes typedef_text\used)
                 LowerOut\text_to_int\release(typedef_text)
@@ -6130,6 +6136,7 @@ immutable:
                     holder := state\origin
                 colons :@KernelLmx Names\arena_bytes_count\intern(arena "::" 2U)
                 stars :@KernelLmx Names\arena_bytes_count\intern(arena "@" 1U)
+                registry_at :size_t 0U
                 while: holder != 0
                     cells :@@ (cast: (@@) holder\storage)
                     at :size_t 0U
@@ -6185,7 +6192,28 @@ immutable:
                                 state\alias_owner := holder
                                 return: joined
                         at := at + 1U
-                    holder := holder\parent
+                    if: registry_at = 0U && holder\parent != 0
+                        holder := holder\parent
+                    else:
+                        # after the levels of the method the registries of C in turn: their aliases are C function TYPEs that every module may name. They are found once in a translation
+                        if: state\registries_known = 0 && registry_at = 0U
+                            state\registries_known := 1
+                            place :size_t 0U
+                            while: Walk\arena_rooted_to_ref_ref\group_at(arena holder place) != 0
+                                registry_cell :@@ Walk\arena_rooted_to_ref_ref\group_at(arena holder place)
+                                registry_name :@KernelLmx Names\arena_slot\lookup(arena registry_cell)
+                                if: Printer\arena_place\field(arena registry_cell) = Printer\field\frame && registry_name != 0 && Printer\arena_name_word\equals(arena registry_name "layout") != 0
+                                    if: state\registry_first = 0
+                                        state\registry_first := (cast: (@KernelLmx) registry_cell@)
+                                    else:
+                                        state\registry_second := (cast: (@KernelLmx) registry_cell@)
+                                place := place + 1U
+                        registry_at := registry_at + 1U
+                        holder := 0
+                        if: registry_at = 1U
+                            holder := state\registry_first
+                        if: registry_at = 2U
+                            holder := state\registry_second
                 return: 0
         ---
         state_value_to_int:

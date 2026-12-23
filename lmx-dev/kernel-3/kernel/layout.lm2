@@ -231,9 +231,13 @@ immutable:
         TransferFields:
             source :@@, destination :@@, scratch :@@, pairs :@@, eternal_roots :@@, eternal_records :@@
             error :@int, external :@int, materialize :@int
+            # the map by address of one copy (GraphToolTable, kernel/graph_tool.lm2) and the row of each address met, at its number
+            map :@@, places :@@
         TransferPairFields:
             source :@@, value :@@, description :@@
             bytes :@size_t
+            # 1 while the copy of a Structure is a link of a chain of ancestors: its cells are not copied with it
+            linked :@int
         NativeEntryFields:
             body :@@
         MessageFields:
@@ -845,6 +849,10 @@ immutable:
             # 1 while the expression walked holds a reference to a method (@(M)): it has no TYPE of the walk's, and is written as the address of its C function
             # the element the path reads through is held by value: its address is the one in the Array's storage
             held_elements :int
+            # the registries of C (`layout:`), the kernel's and a program's, found once: their aliases are C function TYPEs
+            registries_known :int
+            registry_first :@KernelLmx
+            registry_second :@KernelLmx
             method_ref_seen :int
             # the head of the typed block that declares the input found by want_at, and the number of the @ over it (`@KernelLmx: a b` is the head KernelLmx and 1): 0 for a record or a declaration, which holds its own TYPE
             want_head :@KernelLmx

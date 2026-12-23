@@ -1,0 +1,17 @@
+program	kind	place
+QIntField	Int	Field
+QIntPath	Int	Path
+QIntPtr	Int	Ptr
+QIntInFrame	Int	InFrame
+QDblField	Dbl	Field
+QDblPath	Dbl	Path
+QDblPtr	Dbl	Ptr
+QDblInFrame	Dbl	InFrame
+QPtrField	Ptr	Field
+QPtrPath	Ptr	Path
+QPtrPtr	Ptr	Ptr
+QPtrInFrame	Ptr	InFrame
+QArrField	Arr	Field
+QArrPath	Arr	Path
+QArrPtr	Arr	Ptr
+QArrInFrame	Arr	InFrame

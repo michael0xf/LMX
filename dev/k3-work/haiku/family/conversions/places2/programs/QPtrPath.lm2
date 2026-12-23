@@ -1,0 +1,16 @@
+include: "<stddef.h>"
+Outer:
+    Inner:
+        f :@int 0
+QPtrPath:
+    import: @layout
+    return: int
+    run:
+        Platform\text_code\line("cell", 10)
+        v :int 5
+        x :@int @v
+        Outer\Inner\f := x
+        if: Outer\Inner\f != x
+            Platform\text_code\line("differs", 10)
+        return: 0
+end: QPtrPath

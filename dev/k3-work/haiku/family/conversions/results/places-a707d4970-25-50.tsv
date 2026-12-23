@@ -1,0 +1,26 @@
+program	status	translation	detail	differs
+PIntInPos	ran, values as expected	0	run exit 0, markers 1	
+PIntLocal	ran, values as expected	0	run exit 0, markers 1	
+PIntPath	refused	15	a form is not written yet: name_type s in PIntPath\run 	
+PIntPtr	refused	15	a form is not written yet: name_type s in PIntPtr\run 	
+PIntResult	ran, values as expected	0	run exit 0, markers 1	
+PPtrElem	ran, values as expected	0	run exit 0, markers 1	
+PPtrField	refused	15	a form is not written yet: name_type h in PPtrField\run 	
+PPtrGroup	ran, values as expected	0	run exit 0, markers 1	
+PPtrInFrame	refused	11	the call leaves out an input that the method reads and that has no value a in PPtrInFrame\run 	
+PPtrInName	ran, values as expected	0	run exit 0, markers 1	
+PPtrInPos	ran, values as expected	0	run exit 0, markers 1	
+PPtrLocal	ran, values as expected	0	run exit 0, markers 1	
+PPtrPath	refused	15	a form is not written yet: name_type s in PPtrPath\run 	
+PPtrPtr	refused	15	a form is not written yet: name_type s in PPtrPtr\run 	
+PPtrResult	ran, values as expected	0	run exit 0, markers 1	
+PStrElem	refused	15	a form is not written yet: a copy into an element of an Array of Structures held by value takes a declared Structure or another element m in PStrElem\run 	
+PStrField	refused	15	a form is not written yet: name_type h in PStrField\run 	
+PStrGroup	refused	15	a form is not written yet: name_type ga in PStrGroup\run 	
+PStrInFrame	refused	15	a form is not written yet: name_type m in PStrInFrame\run 	
+PStrInName	refused	15	a form is not written yet: call_result calc in PStrInName\run 	
+PStrInPos	refused	15	a form is not written yet: call_result calc in PStrInPos\run 	
+PStrLocal	refused	15	a form is not written yet: name_type m in PStrLocal\run 	
+PStrPath	refused	15	a form is not written yet: name_type s in PStrPath\run 	
+PStrPtr	refused	15	a form is not written yet: name_type s in PStrPtr\run 	
+PStrResult	refused	15	a form is not written yet: name_type inst in Make\calc 	

@@ -1,0 +1,16 @@
+include: "<stddef.h>"
+Outer:
+    Inner:
+        f :[2]int [0 0]
+QArrPath:
+    import: @layout
+    return: int
+    run:
+        Platform\text_code\line("cell", 14)
+        x :[2]int [1 2]
+        Outer\Inner\f := x
+        e :int 2
+        if: Outer\Inner\f[1] != e
+            Platform\text_code\line("differs", 14)
+        return: 0
+end: QArrPath

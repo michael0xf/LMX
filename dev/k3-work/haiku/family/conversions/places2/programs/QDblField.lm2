@@ -1,0 +1,15 @@
+include: "<stddef.h>"
+Holder:
+    f :double 1.0
+QDblField:
+    import: @layout
+    return: int
+    run:
+        Platform\text_code\line("cell", 5)
+        x :double 2.75
+        Holder\f := x
+        e :double 2.75
+        if: Holder\f != e
+            Platform\text_code\line("differs", 5)
+        return: 0
+end: QDblField

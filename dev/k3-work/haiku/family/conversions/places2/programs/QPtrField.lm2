@@ -1,0 +1,15 @@
+include: "<stddef.h>"
+Holder:
+    f :@int 0
+QPtrField:
+    import: @layout
+    return: int
+    run:
+        Platform\text_code\line("cell", 9)
+        v :int 5
+        x :@int @v
+        Holder\f := x
+        if: Holder\f != x
+            Platform\text_code\line("differs", 9)
+        return: 0
+end: QPtrField

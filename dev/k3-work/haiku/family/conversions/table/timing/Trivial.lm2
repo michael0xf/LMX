@@ -1,0 +1,7 @@
+include: "<stddef.h>"
+Trivial:
+    import: @layout
+    return: int
+    run:
+        return: 0
+end: Trivial

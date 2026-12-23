@@ -1,0 +1,20 @@
+include: "<stddef.h>"
+Take:
+    a :int
+    return: int
+    calc:
+        return: a
+    deliver:
+        a := 300
+        return: calc()
+QIntInFrame:
+    import: @layout
+    return: int
+    run:
+        Platform\text_code\line("cell", 4)
+        r :int Take\deliver()
+        e :int 300
+        if: r != e
+            Platform\text_code\line("differs", 4)
+        return: 0
+end: QIntInFrame

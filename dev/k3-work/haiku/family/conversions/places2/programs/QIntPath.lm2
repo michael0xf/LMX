@@ -1,0 +1,16 @@
+include: "<stddef.h>"
+Outer:
+    Inner:
+        f :int 1
+QIntPath:
+    import: @layout
+    return: int
+    run:
+        Platform\text_code\line("cell", 2)
+        x :int 300
+        Outer\Inner\f := x
+        e :int 300
+        if: Outer\Inner\f != e
+            Platform\text_code\line("differs", 2)
+        return: 0
+end: QIntPath

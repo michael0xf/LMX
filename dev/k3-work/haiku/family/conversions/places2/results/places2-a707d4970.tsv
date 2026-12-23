@@ -1,0 +1,17 @@
+program	outcome
+QArrField	translation exit 15 in 13 s | REFUSED-15: a form is not written yet: path_other f in QArrField\run 
+QArrInFrame	translation exit 0 in 19 s | build in 0 s; run exit 0 in 4 s | --- program output (the differing cells): | cell 16 | differs 16 | --- program errors: | cell 16 | differs 16
+QArrPath	translation exit 15 in 13 s | REFUSED-15: a form is not written yet: path_other f in QArrPath\run 
+QArrPtr	translation exit 15 in 15 s | REFUSED-15: a form is not written yet: array e in QArrPtr\run 
+QDblField	translation exit 0 in 18 s | build in 0 s; run exit 0 in 4 s | --- program output (the differing cells): | cell 5 | --- program errors: | cell 5
+QDblInFrame	translation exit 0 in 18 s | build in 0 s; run exit 0 in 4 s | --- program output (the differing cells): | cell 8 | --- program errors: | cell 8
+QDblPath	translation exit 0 in 18 s | build in 0 s; run exit 0 in 4 s | --- program output (the differing cells): | cell 6 | --- program errors: | cell 6
+QDblPtr	translation exit 0 in 21 s | build in 1 s; run exit 0 in 10 s | --- program output (the differing cells): | cell 7 | --- program errors: | cell 7
+QIntField	translation exit 0 in 31 s | build in 0 s; run exit 0 in 5 s | --- program output (the differing cells): | cell 1 | --- program errors: | cell 1
+QIntInFrame	translation exit 0 in 27 s | build in 0 s; run exit 0 in 4 s | --- program output (the differing cells): | cell 4 | --- program errors: | cell 4
+QIntPath	translation exit 0 in 26 s | build in 0 s; run exit 0 in 4 s | --- program output (the differing cells): | cell 2 | --- program errors: | cell 2
+QIntPtr	translation exit 0 in 17 s | build in 0 s; run exit 0 in 4 s | --- program output (the differing cells): | cell 3 | --- program errors: | cell 3
+QPtrField	translation exit 0 in 16 s | build in 0 s; run exit 0 in 4 s | --- program output (the differing cells): | cell 9 | --- program errors: | cell 9
+QPtrInFrame	translation exit 0 in 15 s | build in 0 s; run exit 0 in 5 s | --- program output (the differing cells): | cell 12 | --- program errors: | cell 12
+QPtrPath	translation exit 0 in 16 s | build in 0 s; run exit 0 in 4 s | --- program output (the differing cells): | cell 10 | --- program errors: | cell 10
+QPtrPtr	translation exit 0 in 17 s | build in 0 s; run exit 0 in 3 s | --- program output (the differing cells): | cell 11 | --- program errors: | cell 11

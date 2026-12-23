@@ -1,0 +1,23 @@
+include: "<stddef.h>"
+Take:
+    a :@int
+    return: @int
+    calc:
+        return: a
+    deliver:
+        w :int 5
+        a := @w
+        return: calc()
+QPtrInFrame:
+    import: @layout
+    return: int
+    run:
+        Platform\text_code\line("cell", 12)
+        v :int 5
+        x :@int @v
+        r :@int Take\deliver()
+        e :int 5
+        if: r@ != e
+            Platform\text_code\line("differs", 12)
+        return: 0
+end: QPtrInFrame

@@ -1,0 +1,16 @@
+include: "<stddef.h>"
+Holder:
+    f :[2]int [0 0]
+QArrPtr:
+    import: @layout
+    return: int
+    run:
+        Platform\text_code\line("cell", 15)
+        x :[2]int [1 2]
+        p :@Holder @Holder
+        p\f := x
+        e :int 2
+        if: p\f != e
+            Platform\text_code\line("differs", 15)
+        return: 0
+end: QArrPtr

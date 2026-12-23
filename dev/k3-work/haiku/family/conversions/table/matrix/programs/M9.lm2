@@ -1,0 +1,407 @@
+include: "<stddef.h>"
+M9:
+    import: @layout
+    return: int
+    run:
+        Platform\text_code\line("cell", 1)
+        x1 :uint8_t 200U
+        y1 :bool x1
+        e1 :bool 1
+        if: y1 != e1
+            Platform\text_code\line("differs", 1)
+        Platform\text_code\line("cell", 2)
+        x2 :uint8_t 200U
+        y2 :bool 0
+        y2 := x2
+        e2 :bool 1
+        if: y2 != e2
+            Platform\text_code\line("differs", 2)
+        Platform\text_code\line("cell", 3)
+        x3 :uint8_t 200U
+        y3 :bool (cast: (bool) x3)
+        e3 :bool 1
+        if: y3 != e3
+            Platform\text_code\line("differs", 3)
+        Platform\text_code\line("cell", 4)
+        x4 :uint8_t 200U
+        y4 :char x4
+        e4 :char -56
+        if: y4 != e4
+            Platform\text_code\line("differs", 4)
+        Platform\text_code\line("cell", 5)
+        x5 :uint8_t 200U
+        y5 :char 0
+        y5 := x5
+        e5 :char -56
+        if: y5 != e5
+            Platform\text_code\line("differs", 5)
+        Platform\text_code\line("cell", 6)
+        x6 :uint8_t 200U
+        y6 :char (cast: (char) x6)
+        e6 :char -56
+        if: y6 != e6
+            Platform\text_code\line("differs", 6)
+        Platform\text_code\line("cell", 7)
+        x7 :uint8_t 200U
+        y7 :short x7
+        e7 :short 200
+        if: y7 != e7
+            Platform\text_code\line("differs", 7)
+        Platform\text_code\line("cell", 8)
+        x8 :uint8_t 200U
+        y8 :short 0
+        y8 := x8
+        e8 :short 200
+        if: y8 != e8
+            Platform\text_code\line("differs", 8)
+        Platform\text_code\line("cell", 9)
+        x9 :uint8_t 200U
+        y9 :short (cast: (short) x9)
+        e9 :short 200
+        if: y9 != e9
+            Platform\text_code\line("differs", 9)
+        Platform\text_code\line("cell", 10)
+        x10 :uint8_t 200U
+        y10 :int x10
+        e10 :int 200
+        if: y10 != e10
+            Platform\text_code\line("differs", 10)
+        Platform\text_code\line("cell", 11)
+        x11 :uint8_t 200U
+        y11 :int 0
+        y11 := x11
+        e11 :int 200
+        if: y11 != e11
+            Platform\text_code\line("differs", 11)
+        Platform\text_code\line("cell", 12)
+        x12 :uint8_t 200U
+        y12 :int (cast: (int) x12)
+        e12 :int 200
+        if: y12 != e12
+            Platform\text_code\line("differs", 12)
+        Platform\text_code\line("cell", 13)
+        x13 :uint8_t 200U
+        y13 :long x13
+        e13 :long 200
+        if: y13 != e13
+            Platform\text_code\line("differs", 13)
+        Platform\text_code\line("cell", 14)
+        x14 :uint8_t 200U
+        y14 :long 0
+        y14 := x14
+        e14 :long 200
+        if: y14 != e14
+            Platform\text_code\line("differs", 14)
+        Platform\text_code\line("cell", 15)
+        x15 :uint8_t 200U
+        y15 :long (cast: (long) x15)
+        e15 :long 200
+        if: y15 != e15
+            Platform\text_code\line("differs", 15)
+        Platform\text_code\line("cell", 16)
+        x16 :uint8_t 200U
+        y16 :int8_t x16
+        e16 :int8_t -56
+        if: y16 != e16
+            Platform\text_code\line("differs", 16)
+        Platform\text_code\line("cell", 17)
+        x17 :uint8_t 200U
+        y17 :int8_t 0
+        y17 := x17
+        e17 :int8_t -56
+        if: y17 != e17
+            Platform\text_code\line("differs", 17)
+        Platform\text_code\line("cell", 18)
+        x18 :uint8_t 200U
+        y18 :int8_t (cast: (int8_t) x18)
+        e18 :int8_t -56
+        if: y18 != e18
+            Platform\text_code\line("differs", 18)
+        Platform\text_code\line("cell", 19)
+        x19 :uint8_t 200U
+        y19 :int16_t x19
+        e19 :int16_t 200
+        if: y19 != e19
+            Platform\text_code\line("differs", 19)
+        Platform\text_code\line("cell", 20)
+        x20 :uint8_t 200U
+        y20 :int16_t 0
+        y20 := x20
+        e20 :int16_t 200
+        if: y20 != e20
+            Platform\text_code\line("differs", 20)
+        Platform\text_code\line("cell", 21)
+        x21 :uint8_t 200U
+        y21 :int16_t (cast: (int16_t) x21)
+        e21 :int16_t 200
+        if: y21 != e21
+            Platform\text_code\line("differs", 21)
+        Platform\text_code\line("cell", 22)
+        e22w :long 200
+        x22 :uint8_t 200U
+        y22 :int32_t x22
+        e22 :int32_t (cast: (int32_t) e22w)
+        if: y22 != e22
+            Platform\text_code\line("differs", 22)
+        Platform\text_code\line("cell", 23)
+        y23w :long 0
+        e23w :long 200
+        x23 :uint8_t 200U
+        y23 :int32_t (cast: (int32_t) y23w)
+        y23 := x23
+        e23 :int32_t (cast: (int32_t) e23w)
+        if: y23 != e23
+            Platform\text_code\line("differs", 23)
+        Platform\text_code\line("cell", 24)
+        e24w :long 200
+        x24 :uint8_t 200U
+        y24 :int32_t (cast: (int32_t) x24)
+        e24 :int32_t (cast: (int32_t) e24w)
+        if: y24 != e24
+            Platform\text_code\line("differs", 24)
+        Platform\text_code\line("cell", 25)
+        e25w :long 200
+        x25 :uint8_t 200U
+        y25 :int64_t x25
+        e25 :int64_t (cast: (int64_t) e25w)
+        if: y25 != e25
+            Platform\text_code\line("differs", 25)
+        Platform\text_code\line("cell", 26)
+        y26w :long 0
+        e26w :long 200
+        x26 :uint8_t 200U
+        y26 :int64_t (cast: (int64_t) y26w)
+        y26 := x26
+        e26 :int64_t (cast: (int64_t) e26w)
+        if: y26 != e26
+            Platform\text_code\line("differs", 26)
+        Platform\text_code\line("cell", 27)
+        e27w :long 200
+        x27 :uint8_t 200U
+        y27 :int64_t (cast: (int64_t) x27)
+        e27 :int64_t (cast: (int64_t) e27w)
+        if: y27 != e27
+            Platform\text_code\line("differs", 27)
+        Platform\text_code\line("cell", 28)
+        x28 :uint8_t 200U
+        y28 :uint8_t x28
+        e28 :uint8_t 200U
+        if: y28 != e28
+            Platform\text_code\line("differs", 28)
+        Platform\text_code\line("cell", 29)
+        x29 :uint8_t 200U
+        y29 :uint8_t 0U
+        y29 := x29
+        e29 :uint8_t 200U
+        if: y29 != e29
+            Platform\text_code\line("differs", 29)
+        Platform\text_code\line("cell", 30)
+        x30 :uint8_t 200U
+        y30 :uint8_t (cast: (uint8_t) x30)
+        e30 :uint8_t 200U
+        if: y30 != e30
+            Platform\text_code\line("differs", 30)
+        Platform\text_code\line("cell", 31)
+        x31 :uint8_t 200U
+        y31 :uint16_t x31
+        e31 :uint16_t 200U
+        if: y31 != e31
+            Platform\text_code\line("differs", 31)
+        Platform\text_code\line("cell", 32)
+        x32 :uint8_t 200U
+        y32 :uint16_t 0U
+        y32 := x32
+        e32 :uint16_t 200U
+        if: y32 != e32
+            Platform\text_code\line("differs", 32)
+        Platform\text_code\line("cell", 33)
+        x33 :uint8_t 200U
+        y33 :uint16_t (cast: (uint16_t) x33)
+        e33 :uint16_t 200U
+        if: y33 != e33
+            Platform\text_code\line("differs", 33)
+        Platform\text_code\line("cell", 34)
+        e34w :long 200
+        x34 :uint8_t 200U
+        y34 :uint32_t x34
+        e34 :uint32_t (cast: (uint32_t) e34w)
+        if: y34 != e34
+            Platform\text_code\line("differs", 34)
+        Platform\text_code\line("cell", 35)
+        y35w :long 0
+        e35w :long 200
+        x35 :uint8_t 200U
+        y35 :uint32_t (cast: (uint32_t) y35w)
+        y35 := x35
+        e35 :uint32_t (cast: (uint32_t) e35w)
+        if: y35 != e35
+            Platform\text_code\line("differs", 35)
+        Platform\text_code\line("cell", 36)
+        e36w :long 200
+        x36 :uint8_t 200U
+        y36 :uint32_t (cast: (uint32_t) x36)
+        e36 :uint32_t (cast: (uint32_t) e36w)
+        if: y36 != e36
+            Platform\text_code\line("differs", 36)
+        Platform\text_code\line("cell", 37)
+        e37w :long 200
+        x37 :uint8_t 200U
+        y37 :uint64_t x37
+        e37 :uint64_t (cast: (uint64_t) e37w)
+        if: y37 != e37
+            Platform\text_code\line("differs", 37)
+        Platform\text_code\line("cell", 38)
+        y38w :long 0
+        e38w :long 200
+        x38 :uint8_t 200U
+        y38 :uint64_t (cast: (uint64_t) y38w)
+        y38 := x38
+        e38 :uint64_t (cast: (uint64_t) e38w)
+        if: y38 != e38
+            Platform\text_code\line("differs", 38)
+        Platform\text_code\line("cell", 39)
+        e39w :long 200
+        x39 :uint8_t 200U
+        y39 :uint64_t (cast: (uint64_t) x39)
+        e39 :uint64_t (cast: (uint64_t) e39w)
+        if: y39 != e39
+            Platform\text_code\line("differs", 39)
+        Platform\text_code\line("cell", 40)
+        x40 :uint8_t 200U
+        y40 :uint x40
+        e40 :uint 200U
+        if: y40 != e40
+            Platform\text_code\line("differs", 40)
+        Platform\text_code\line("cell", 41)
+        x41 :uint8_t 200U
+        y41 :uint 0U
+        y41 := x41
+        e41 :uint 200U
+        if: y41 != e41
+            Platform\text_code\line("differs", 41)
+        Platform\text_code\line("cell", 42)
+        x42 :uint8_t 200U
+        y42 :uint (cast: (uint) x42)
+        e42 :uint 200U
+        if: y42 != e42
+            Platform\text_code\line("differs", 42)
+        Platform\text_code\line("cell", 43)
+        x43 :uint8_t 200U
+        y43 :ulong x43
+        e43 :ulong 200UL
+        if: y43 != e43
+            Platform\text_code\line("differs", 43)
+        Platform\text_code\line("cell", 44)
+        x44 :uint8_t 200U
+        y44 :ulong 0UL
+        y44 := x44
+        e44 :ulong 200UL
+        if: y44 != e44
+            Platform\text_code\line("differs", 44)
+        Platform\text_code\line("cell", 45)
+        x45 :uint8_t 200U
+        y45 :ulong (cast: (ulong) x45)
+        e45 :ulong 200UL
+        if: y45 != e45
+            Platform\text_code\line("differs", 45)
+        Platform\text_code\line("cell", 46)
+        x46 :uint8_t 200U
+        y46 :size_t x46
+        e46 :size_t 200UL
+        if: y46 != e46
+            Platform\text_code\line("differs", 46)
+        Platform\text_code\line("cell", 47)
+        x47 :uint8_t 200U
+        y47 :size_t 0UL
+        y47 := x47
+        e47 :size_t 200UL
+        if: y47 != e47
+            Platform\text_code\line("differs", 47)
+        Platform\text_code\line("cell", 48)
+        x48 :uint8_t 200U
+        y48 :size_t (cast: (size_t) x48)
+        e48 :size_t 200UL
+        if: y48 != e48
+            Platform\text_code\line("differs", 48)
+        Platform\text_code\line("cell", 49)
+        e49w :long 200
+        x49 :uint8_t 200U
+        y49 :ssize_t x49
+        e49 :ssize_t (cast: (ssize_t) e49w)
+        if: y49 != e49
+            Platform\text_code\line("differs", 49)
+        Platform\text_code\line("cell", 50)
+        y50w :long 0
+        e50w :long 200
+        x50 :uint8_t 200U
+        y50 :ssize_t (cast: (ssize_t) y50w)
+        y50 := x50
+        e50 :ssize_t (cast: (ssize_t) e50w)
+        if: y50 != e50
+            Platform\text_code\line("differs", 50)
+        Platform\text_code\line("cell", 51)
+        e51w :long 200
+        x51 :uint8_t 200U
+        y51 :ssize_t (cast: (ssize_t) x51)
+        e51 :ssize_t (cast: (ssize_t) e51w)
+        if: y51 != e51
+            Platform\text_code\line("differs", 51)
+        Platform\text_code\line("cell", 52)
+        x52 :uint8_t 200U
+        y52 :float x52
+        e52 :float 200.0
+        if: y52 != e52
+            Platform\text_code\line("differs", 52)
+        Platform\text_code\line("cell", 53)
+        x53 :uint8_t 200U
+        y53 :float 0.0
+        y53 := x53
+        e53 :float 200.0
+        if: y53 != e53
+            Platform\text_code\line("differs", 53)
+        Platform\text_code\line("cell", 54)
+        x54 :uint8_t 200U
+        y54 :float (cast: (float) x54)
+        e54 :float 200.0
+        if: y54 != e54
+            Platform\text_code\line("differs", 54)
+        Platform\text_code\line("cell", 55)
+        x55 :uint8_t 200U
+        y55 :double x55
+        e55 :double 200.0
+        if: y55 != e55
+            Platform\text_code\line("differs", 55)
+        Platform\text_code\line("cell", 56)
+        x56 :uint8_t 200U
+        y56 :double 0.0
+        y56 := x56
+        e56 :double 200.0
+        if: y56 != e56
+            Platform\text_code\line("differs", 56)
+        Platform\text_code\line("cell", 57)
+        x57 :uint8_t 200U
+        y57 :double (cast: (double) x57)
+        e57 :double 200.0
+        if: y57 != e57
+            Platform\text_code\line("differs", 57)
+        Platform\text_code\line("cell", 58)
+        x58 :uint8_t 200U
+        y58 :ldouble x58
+        e58 :ldouble 200.0
+        if: y58 != e58
+            Platform\text_code\line("differs", 58)
+        Platform\text_code\line("cell", 59)
+        x59 :uint8_t 200U
+        y59 :ldouble 0.0
+        y59 := x59
+        e59 :ldouble 200.0
+        if: y59 != e59
+            Platform\text_code\line("differs", 59)
+        Platform\text_code\line("cell", 60)
+        x60 :uint8_t 200U
+        y60 :ldouble (cast: (ldouble) x60)
+        e60 :ldouble 200.0
+        if: y60 != e60
+            Platform\text_code\line("differs", 60)
+        return: 0
+end: M9

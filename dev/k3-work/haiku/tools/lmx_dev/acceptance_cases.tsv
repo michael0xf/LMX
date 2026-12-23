@@ -320,4 +320,4 @@ group_structure_count	group_structure_count.lm2	GroupStructureCount\run	refused:
 type_of_name	type_of_name.lm2	TypeOfName\run	0	type(name) as the TYPE head of an input, of a pointer and of a result
 number_to_pointer	number_to_pointer.lm2	NumberToPointer\run	0	a number received by a pointer place is written with the cast of the place
 sized_literals	sized_literals.lm2	SizedLiterals\run	0	a numeral takes every integer TYPE: a local, a field, an actual, beside an operator
-context_type_block	context_type_block.lm2	ContextTypeBlock\run	0	context: int: x y takes each name's TYPE from its block (LMX_semantics 17.3.1)
+conversion_rule	conversion_rule.lm2	ConversionRuleCheck\run	0	the rule of the arithmetic TYPEs gives the kinds of the 76 hand-written rows, and the table built by the rule holds their rows

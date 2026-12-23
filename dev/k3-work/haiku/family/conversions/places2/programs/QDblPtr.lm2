@@ -1,0 +1,16 @@
+include: "<stddef.h>"
+Holder:
+    f :double 1.0
+QDblPtr:
+    import: @layout
+    return: int
+    run:
+        Platform\text_code\line("cell", 7)
+        x :double 2.75
+        p :@Holder @Holder
+        p\f := x
+        e :double 2.75
+        if: p\f != e
+            Platform\text_code\line("differs", 7)
+        return: 0
+end: QDblPtr

@@ -1,0 +1,16 @@
+include: "<stddef.h>"
+Outer:
+    Inner:
+        f :double 1.0
+QDblPath:
+    import: @layout
+    return: int
+    run:
+        Platform\text_code\line("cell", 6)
+        x :double 2.75
+        Outer\Inner\f := x
+        e :double 2.75
+        if: Outer\Inner\f != e
+            Platform\text_code\line("differs", 6)
+        return: 0
+end: QDblPath

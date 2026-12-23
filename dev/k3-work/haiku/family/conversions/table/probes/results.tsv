@@ -1,0 +1,8 @@
+program	outcome	note
+PA_int_to_int32	COMMIT a707d4970 | translation exit 0 in 54 s | build in 0 s; run exit 0 in 4 s | --- program output (the differing cells): | value 5 | --- program errors:	
+PB_int32_to_int	COMMIT a707d4970 | translation exit 0 in 34 s | build in 0 s; run exit 0 in 3 s | --- program output (the differing cells): | value 5 | --- program errors:	
+PC_long_to_int64	COMMIT a707d4970 | translation exit 0 in 29 s | build in 0 s; run exit 0 in 3 s | --- program output (the differing cells): | value 5 | --- program errors:	
+PD_uint_to_uint32	COMMIT a707d4970 | translation exit 0 in 28 s | build in 0 s; run exit 0 in 4 s | --- program output (the differing cells): | value 5 | --- program errors:	
+PE_ldouble_to_float	COMMIT a707d4970 | translation exit 11 in 24 s | REFUSED-11: every method is walked, for: the kernel of the graph is not the program's own 	
+PF_char_to_int8	COMMIT a707d4970 | translation exit 0 in 28 s | build in 0 s; run exit 0 in 4 s | --- program output (the differing cells): | value 5 | --- program errors:	
+NEG_context_type_block	COMMIT a707d4970 | translation exit 11 in 25 s | REFUSED-11: every method is walked, for: the kernel of the graph is not the program's own 	

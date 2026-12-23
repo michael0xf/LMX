@@ -1,0 +1,20 @@
+include: "<stddef.h>"
+Take:
+    a :double
+    return: double
+    calc:
+        return: a
+    deliver:
+        a := 2.75
+        return: calc()
+QDblInFrame:
+    import: @layout
+    return: int
+    run:
+        Platform\text_code\line("cell", 8)
+        r :double Take\deliver()
+        e :double 2.75
+        if: r != e
+            Platform\text_code\line("differs", 8)
+        return: 0
+end: QDblInFrame

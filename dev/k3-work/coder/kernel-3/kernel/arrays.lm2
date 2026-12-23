@@ -497,6 +497,21 @@ immutable:
                     return: 1
                 return: 0
         ---
+        # does destination take the count of source: the question a group assignment asks of every pair before its first store, where a count is known only when the program runs; the run ends, named
+        admitted_destination_source_to_int:
+            destination :@KernelLmx
+            source :@KernelLmx
+            return: int
+            asked:
+                arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+                if: arena = 0 || destination = 0 || source = 0
+                    return: 1
+                fields :@KernelTypeFields (cast: (@KernelTypeFields) Records\value\type_of((cast: (@byte) destination))\storage)
+                if: Arrays\array_shape_count_to_int\takes(arena (cast: (@KernelLmx) (fields\axes)@) length(source)) = 0
+                    c.fprintf(c.stderr "lmx: an assignment of an Array: the source has %lu elements\n" (cast: (ulong) length(source)))
+                    Platform\text\abort("lmx: the failure interpreter: an Array assignment of a length the receiver does not admit\n")
+                return: 0
+        ---
         # `u := b` of two Arrays: the elements of the source are copied into the storage of the destination, as many as both have; `instances` != 0 = the elements are Structures held by value,
         # whose fields are copied instance by instance
         elements_destination_source_to_int:

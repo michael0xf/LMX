@@ -5,10 +5,13 @@ group_arrays_longer	group_arrays_longer.lm2	GroupArraysLonger\run	refused:11	the
 array_resized	array_resized.lm2	ArrayResized\run	0	a receiver with no written extent takes the length of the source, longer or shorter
 array_flat_six	array_flat_six.lm2	ArrayFlatSix\run	0	a written [2][3] takes a flat Array of six
 array_flat_five	array_flat_five.lm2	ArrayFlatFive\run	refused:11	a written [2][3] refuses a flat five
-array_other_axes	array_other_axes.lm2	ArrayOtherAxes\run	refused:15	the same count in other written axes is not said yet
+array_other_axes	array_other_axes.lm2	ArrayOtherAxes\run	refused:11	written axes that differ refuse
 array_run_length_same	array_run_length_same.lm2	ArrayRunLengthSame\run	0	a source of an open TYPE with the receiver's count
 array_run_length_short	array_run_length_short.lm2	ArrayRunLengthShort\run	134	a source known short only at run time: the run ends, named
 array_grown	array_grown.lm2	ArrayGrown\run	0	grown Structure elements are instances of their own
 group_elements	group_elements.lm2	GroupElements\run	0	two Structure elements exchange by a group
 array_other_type	array_other_type.lm2	ArrayOtherType\run	refused:15	elements of another TYPE are not copied raw
 array_scalar	array_scalar.lm2	ArrayScalar\run	refused:15	a value at the right of an Array fills it, not written yet
+array_shape_parted	array_shape_parted.lm2	ArrayShapeParted\run	0	an open outer axis takes a flat six, and a flat receiver takes two axes
+array_shape_contradicts	array_shape_contradicts.lm2	ArrayShapeContradicts\run	refused:11	groups of two against a written three
+group_run_length	group_run_length.lm2	GroupRunLength\run	134	a pair of a group whose count is short at run ends the run before a store

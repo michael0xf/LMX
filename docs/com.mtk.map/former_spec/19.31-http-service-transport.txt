@@ -1,0 +1,57 @@
+19.31. HTTP, Service and Transport Operators
+
+19.31.1. Status
+
+HTTP Lingvamyxa REST is a built-in service transport profile. It is not the
+core execution model.
+
+19.31.2. Service Instance
+
+A service instance is a bundle of Message Threads connected by standard messages.
+The bundle is not a shared mutable heap.
+
+19.31.3. HTTP to Message
+
+HTTP request handling is:
+
+    HTTP request
+        -> route table lookup
+        -> IncomingMessage
+        -> receiver validation and explicit policy combination
+        -> executor
+        -> result/failure message
+        -> HTTP response mapping
+
+The route map is an ordinary explicitly configured value, commonly a Table.
+External HTTP data becomes an LMX message before service dispatch.
+
+The standard request target is the normalized `MessageAddress.endpoint +
+MessageAddress.route`. A remote sender posts the complete LMX Message document
+as the request body. The receiving application resolves only the route part in
+its local route table. An HTTP route never names an OS worker or exposes a raw
+MessageThread handle.
+
+The core runtime does not own an HTTP client singleton. Its per-runtime
+REST/LMX provider receives the already normalized request URI and an exact
+borrowed byte span, performs one POST with media type `application/lmx`, and
+returns either an HTTP admission status or a native transport failure. This
+keeps the message address, outbox and shutdown semantics identical for a test
+provider, libcurl, WinHTTP or a later transport implementation.
+
+19.31.4. Serialization, Client/Server and Service Boundaries
+
+Serialization adapters are callable references reached through an explicit
+link or structural path and may be configured by explicitly supplied Tables.
+HTTP client/server adapters are services or hosted native adapters that inject
+messages into Message Threads. No codec is selected from an ambient namespace.
+Service boundaries obey the same memory and authority rules as Message Thread
+boundaries, with stronger default isolation for remote input.
+
+The initial REST/LMX media type is `application/lmx`. HTTP status and response
+mapping describe transport admission and, in a request/response profile, may
+carry the resulting LMX reply. An asynchronous profile may acknowledge inbox
+admission first and later deliver the semantic reply to `replyTo`; in both cases
+the semantic result/failure is an ordinary LMX Message with `correlation` equal
+to the request `id`.
+
+

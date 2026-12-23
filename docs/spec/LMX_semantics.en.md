@@ -1084,7 +1084,7 @@ A free input is a free value used by a callable without being declared as its ex
 
 Let myModel be an existing Structure satisfying Model. Declaration `ptr :@ @myModel` creates void pointer ptr to that target. In `ptr :@Model @myModel`, the name and target are the same, but the head supplies requirement Model. Without a value, as in `ptr :@` or `ptr :@Model`, the pointer is absent; an explicit 0 specifies a null pointer.
 
-The TYPE role determines a pointer type, while VALUE obtains an address. For example, `@int` in TYPE means “address of int”, and `@x` in VALUE takes the address of place x itself. An [lmx link](#lmx-link) transparently dereferences to an ordinary pointer to its linked target.
+The TYPE role determines a pointer type, while VALUE obtains an address. For example, `@int` in TYPE means “address of int”, and `@x` in VALUE takes the address of place x itself. The same rule holds for an [lmx link](#lmx-link): `@link` addresses the link variable’s place, and `link@` explicitly dereferences its value.
 
 A pointer `var` of type `@int` holds a reference to the shared descriptor of `@int` in `type` and the address in `value`. `type(var)` returns that reference. A Structure serves as its own type.
 
@@ -1429,7 +1429,7 @@ The final values are `A\x` = 7 and `A\y` = 8; `B` is unchanged.
 
 `(a b c) := (c d a)` supplies **one left group and one right group** to the infix assignment operation. The grouper does not open and reconstruct either side. The assignment consumer obtains the left PLACE occurrences and corresponding right values under its own contract. A single non-group right value follows that contract; an lmx value is processed by the common link mechanism, not by a one-argument exception.
 
-All demanded right values are obtained and retained before the first store. Place count, shape and admission are checked before writing; earlier evaluation effects are not rolled back. Matching is positional, regardless of field names. A destination occurrence is resolved once. An extra group is not automatically removed: `(((x y)))` is not a documented synonym of `(x y)`.
+All demanded right values are obtained and retained before the first store. Place count, shape and admission are checked before writing; earlier evaluation effects are not rolled back. Matching is positional, regardless of field names. A destination occurrence is resolved once. During Expression evaluation, the grouper removes single-element wrappers: `(((x y)))` yields `(x y)`, retaining the group as one operand. The source graph keeps every written parenthesis.
 
 ```lmx
 int:
@@ -3170,7 +3170,7 @@ Source admission, access rights, storage lifetime and ordinary write protection 
 | Copy has zero or multiple admitted sources | Reject source arity |
 | Import supplies one ordinary Structure declaration | Keep its original target and parent |
 
-These are acceptance targets; the documentation archive does not claim that an execution engine has passed them.
+These are acceptance targets.
 
 <a id="registries"></a>
 ## 21. Tables, queries, linking and providers

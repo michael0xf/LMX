@@ -663,12 +663,21 @@ immutable:
                 made_read :@ 0
                 if: result = 0
                     result := Tool\arena_root_made\compile(arena root @made_read)
-                # 3a. THE IMPRINT, where the recipe names the file of the stand-in: the class of the part the C reads takes its place, and
+                # 3a. THE IMPRINT, for every product: the class of the part the C reads takes the place of the stand-in, and
                 #     the program is read and compiled once more. The class is written from the reads of the first compilation; it must read
                 #     no place of its own, or the part it builds would not be enough: the second reads are the first ones, or the tool refuses
+                # EVERY PRODUCT CARRIES ITS PART: the recipe's line says that the part stands alone and no text is read; without it the stand-in of that name is replaced
+                # as well, and the binary reads its text after building the part
+                alone :int 0
                 if: result = 0 && imprint != 0
+                    alone := 1
                     if: Records\value\type_of((cast: (@byte) imprint)) != Types\arena_to_ref_lmx\characters(arena)
                         result := 6
+                if: result = 0 && imprint = 0
+                    imprint := Names\arena_bytes_count\intern(arena "imprint.lm2" 11U)
+                    if: imprint = 0
+                        result := 3
+                if: result = 0
                     built :@LowerText LowerOut\to_ref_text\new()
                     if: result = 0 && built = 0
                         result := 3
@@ -679,8 +688,11 @@ immutable:
                         if: Tool\arena_root_reads_out\builder(arena root first\reads built) != 0
                             Platform\text\line("tool: the imprint: the part of the graph or its class is not made")
                             result := 14
-                    # the class says of itself that the recipe named the stand-in: the binary carries its part alone (the group `carried` of the stand-in, imprint.lm2)
-                    if: result = 0 && LowerOut\text_word_to_int\add(built "    carried:\n        return: int\n        whole:\n            return: 1\n") != 0
+                    # the class says of itself whether its part stands alone (the group `carried` of the stand-in, imprint.lm2)
+                    answered :@char "    carried:\n        return: int\n        whole:\n            return: 0\n"
+                    if: alone != 0
+                        answered := "    carried:\n        return: int\n        whole:\n            return: 1\n"
+                    if: result = 0 && LowerOut\text_word_to_int\add(built answered) != 0
                         result := 3
                     if: result = 0
                         LowerOut\text_to_int\release(whole)

@@ -1358,6 +1358,123 @@ immutable:
                             return: written
                 return: 0
         ---
+        state_occurrences_to_ref_lmx:
+            state :@WalkState
+            owner :@KernelLmx
+            member :@KernelLmx
+            return: @KernelLmx
+            # the one TYPE of all the fields of owner named member; 0 where they differ or there is none
+            one_type:
+                state\wanted := member
+                common :@KernelLmx 0
+                k :size_t 0U
+                holder :@KernelLmx 0
+                holder_at :size_t 0U
+                Walk\state_holder_name_to_size_t\occurrence(state owner member k 0 0 @holder @holder_at)
+                while: holder != 0
+                    state\hits := 0
+                    state\unknown := 0
+                    state\level := 2
+                    state\block := 0
+                    state\found := 0
+                    state\first := 0
+                    Walk\state_container_cell_to_int\visit(state holder holder_at)
+                    if: state\hits != 1 || state\unknown != 0 || state\first = 0 || (common != 0 && common != state\first)
+                        return: 0
+                    common := state\first
+                    k := k + 1U
+                    holder := 0
+                    Walk\state_holder_name_to_size_t\occurrence(state owner member k 0 0 @holder @holder_at)
+                return: common
+        ---
+        state_counted_to_int:
+            state :@WalkState
+            slot :@@
+            text :@LowerText
+            return: int
+            # `S\(n)field` and `S\(i)field` where S is a pointer to a Structure of the source: -1 where the path is none, else what writing it answers
+            pointed:
+                arena :@KernelArena state\arena
+                holder :@KernelLmx (cast: (@KernelLmx) slot@)
+                operands :@@ (cast: (@@) holder\storage)
+                base_name :@KernelLmx Walk\state_path_to_ref_lmx\pointer_word(state operands)
+                if: base_name = 0
+                    return: -1
+                state\wanted := base_name
+                state\found := 0
+                if: Walk\state_to_int\find(state) != 1
+                    return: -1
+                model :@KernelLmx Walk\state_model_to_ref_lmx\of_type(state state\found 0)
+                composite :@KernelLmx Names\arena_slot\lookup(arena operands + 1U)
+                if: model = 0 || composite = 0 || length(composite) != 2U
+                    return: -1
+                parts :@@ (cast: (@@) composite\storage)
+                member :@KernelLmx Names\arena_slot\lookup(arena parts + 1U)
+                if: member = 0 || Printer\arena_place\field(arena parts) != Printer\field\group
+                    return: -1
+                numbered :@KernelLmx (cast: (@KernelLmx) parts@)
+                if: length(numbered) != 1U
+                    return: -1
+                number :int Walk\state_step_to_int\counted_number(state operands + 1U)
+                state\wanted := member
+                field_type :@KernelLmx 0
+                position :size_t 0U
+                if: number < 0
+                    field_type := Walk\state_occurrences_to_ref_lmx\one_type(state model member)
+                    if: field_type = 0
+                        return: Walk\state_form_to_int\note(state "a number of the run over occurrences of different TYPEs")
+                else:
+                    found_in :@KernelLmx 0
+                    found_at :size_t 0U
+                    Walk\state_holder_name_to_size_t\occurrence(state model member (cast: (size_t) number) 0 0 @found_in @found_at)
+                    if: found_in = 0
+                        state\wanted := member
+                        return: Walk\state_rule_to_int\refuse(state "the occurrence selects no field of that name")
+                    if: found_in != model
+                        return: Walk\state_form_to_int\note(state "a numbered field inside a block of the Structure")
+                    state\hits := 0
+                    state\unknown := 0
+                    state\level := 2
+                    state\block := 0
+                    state\found := 0
+                    state\first := 0
+                    Walk\state_container_cell_to_int\visit(state found_in found_at)
+                    if: state\hits != 1 || state\unknown != 0 || state\first = 0
+                        return: Walk\state_form_to_int\note(state "a field with no value behind a pointer")
+                    field_type := state\first
+                    position := Records\arena_list_slot_to_size_t\index(arena model (cast: (@@) found_in\storage) + found_at)
+                method_name :@char "owner_index_method_input_to_ref"
+                if: number < 0
+                    method_name := "owner_name_index_to_ref"
+                read_call :@KernelLmx Walk\state_text_text_to_ref_lmx\library(state "Records" method_name)
+                if: read_call = 0
+                    return: Walk\state_form_to_int\note(state "graph_place_read")
+                if: LowerOut\text_word_to_int\add(text "((cast: (@") != 0
+                    return: 2
+                typed_text :int Walk\state_model_text_to_int\spelled(state field_type text)
+                if: typed_text = 1
+                    return: 2
+                if: typed_text != 0
+                    return: Walk\state_form_to_int\note(state "graph_place_type")
+                if: LowerOut\text_word_to_int\add(text ") ") != 0
+                    return: 2
+                state\callee := read_call
+                if: Walk\state_slot_text_to_int\named_path(state 0 text) != 0 || LowerOut\text_char_to_int\put(text '(') != 0 || LowerOut\text_lmx_to_int\add(text base_name) != 0 || LowerOut\text_word_to_int\add(text ", ") != 0
+                    return: 2
+                state\callee := 0
+                if: number < 0
+                    if: LowerOut\text_char_to_int\put(text '"') != 0 || LowerOut\text_lmx_to_int\add(text member) != 0 || LowerOut\text_word_to_int\add(text "\", ") != 0
+                        return: 2
+                    written :int Walk\state_slot_text_to_int\node(state (cast: (@@) numbered\storage) text)
+                    if: written != 0
+                        return: written
+                    if: LowerOut\text_word_to_int\add(text ")))@") != 0
+                        return: 2
+                    return: 0
+                if: LowerOut\text_number_to_int\write(text position) != 0 || LowerOut\text_word_to_int\add(text "U, \"\", \"") != 0 || LowerOut\text_lmx_to_int\add(text member) != 0 || LowerOut\text_word_to_int\add(text "\")))@") != 0
+                    return: 2
+                return: 0
+        ---
         # A declared value of an input that is COMPUTED, not a written literal, is computed in the CALLEE's frame when the call leaves the input out (the author, 23 December: «Да, вычисляется в
         # кадре при вызове»): the methods of the group take the mask lm_absent of the inputs left out, and their first statements compute them in the order of their declaration
         state_default_to_ref:
@@ -8310,16 +8427,25 @@ immutable:
             counted:
                 arena :@KernelArena state\arena
                 composite :@KernelLmx Names\arena_slot\lookup(arena step)
+                if: state\container = 0 && state\pathtype != 0
+                    state\container := Walk\state_model_to_ref_lmx\of_type(state state\pathtype 0)
                 if: composite = 0 || length(composite) != 2U || state\container = 0
                     return: Walk\state_form_to_int\note(state "a counted step of a value")
-                number :int counted_number()
-                if: number < 0
-                    return: Walk\state_form_to_int\note(state "a counted step with a computed number")
                 parts :@@ (cast: (@@) composite\storage)
                 member :@KernelLmx Names\arena_slot\lookup(arena parts + 1U)
                 if: member = 0 || Printer\arena_name\composite(arena member) != 0
                     return: Walk\state_form_to_int\note(state "a counted step with a computed number")
                 state\wanted := member
+                number :int counted_number()
+                if: number < 0
+                    every :@KernelLmx Walk\state_occurrences_to_ref_lmx\one_type(state state\container member)
+                    if: every = 0
+                        return: Walk\state_form_to_int\note(state "a number of the run over occurrences of different TYPEs")
+                    state\pathtype := every
+                    state\steptype := every
+                    state\path_cell := 0
+                    state\container := 0
+                    return: 0
                 holder :@KernelLmx 0
                 holder_at :size_t 0U
                 Walk\state_holder_name_to_size_t\occurrence(state state\container member (cast: (size_t) number) 0 0 @holder @holder_at)
@@ -10133,6 +10259,11 @@ immutable:
                 # yet; said by name, for the path written as C names (`Holder->model->a`) names nothing
                 if: state\flat != 0 && length(holder) > 2U && Walk\state_through_to_int\pointer(state holder) != 0
                     return: Walk\state_form_to_int\note(state "a path through a pointer field of the graph")
+                # a numbered step through a pointer, `S\(1)field`, `S\(i)field` (html 13.1.1): a number known here gives the field of its position, one of the run is counted when the program runs
+                if: state\flat != 0 && length(holder) = 2U && Printer\arena_name\composite(arena Names\arena_slot\lookup(arena operands + 1U)) != 0
+                    through :int Walk\state_counted_to_int\pointed(state slot text)
+                    if: through != -1
+                        return: through
                 # a field of the Structure that a pointer of requirement `@Model` holds: the Model's index in the target (POINTER-TO-STRUCTURE.md)
                 if: state\flat != 0 && length(holder) = 2U && Printer\arena_place\field(arena operands + 1U) = Printer\field\atom
                     base_name :@KernelLmx Walk\state_path_to_ref_lmx\pointer_word(state operands)

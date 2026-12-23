@@ -100,10 +100,12 @@ immutable:
         ---
         load:
             arena :@KernelArena
+            argc :int
+            argv :@@char
             return: @KernelLmx
             # the graph of a program in the arena `open` gave: the text beside the binary, which the system names (Platform: not argv[0], which is only the word the
             # binary was started by), read by the parser (the Reader, then the Builder) once, before its native code runs. 0 where there is none, said on the output:
-            # `begin` then releases and `main` answers 70
+            # `begin` then releases and `main` answers 70. The launch words are not read here: `main` hands them to `load` as to `begin`
             graph:
                 if: arena = 0
                     return: 0

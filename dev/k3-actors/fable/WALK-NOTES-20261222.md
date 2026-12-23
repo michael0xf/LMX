@@ -922,3 +922,13 @@ My reading (D, mine): computed in the callee's frame, at the call, for an input 
 supplied». No lazy state; not on the caller's side; the unfilled inputs are the frame's first statements in the order
 of their declaration (C's order of statements); one that names a later unfilled input reads a place with no value yet
 (html :1437). Relayed to Opus (for LMX_blog and the site's wording) and to Sonnet.
+
+## 21b. The declared value of a left-out input: the author's rule, final (23 Dec, in Opus's chat)
+
+Verbatim: «делайте правку только транслятора, он должен генерировать методы заранее так чтобы не вставлять туда
+неиспользуемые вызовы …» and, 10:24, «Вы при трансляции просто вставляете необходимые вызовы в началае нативного метода,
+никаких спец инициализаторов нет как и нет теневых графов и тп».
+Rule: the method's text says which inputs it reads; for those the caller left out, their declared values are
+computed at the beginning of the native method, in the order of declaration; for the unread, nothing. 21a was nearly
+this, with the unread ones too many. My page with guards at the first read is withdrawn
+(LAZY-DECLARED-VALUE-20261223.md now holds the five lines). The interpreter follows the same rule.

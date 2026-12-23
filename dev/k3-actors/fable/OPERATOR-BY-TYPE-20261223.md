@@ -1,0 +1,111 @@
+# How the implementation of an operator is chosen by the TYPE of its expression (fable_pc, 23 December 2026)
+
+Asked by Opus after the author's answer on `**`. One mechanism for `+`, `*`, `**`, `<`, unary `-` and a program's own
+operator. By the author's text; what is mine is marked D.
+
+## The author's text
+
+1. 23 Dec (LMX_blog/2026-12-23-operator-implementation-by-type.md): «здесь подход тот же самый что мы применяли при
+   вычислении выражений … В языке есть типы которых нет в Си -- real, decimal и тп. И мы используем библиотечные методы
+   для операций с ними. Оператор принимает тип выражения и не привязан возвращаемым типом к чему-то одному, в языке есть
+   все механизмы типизации примитивов и выбор а реализации (если не хватает скажи об этом)».
+2. html/LMX_semantics.en.md:826 «Numeric types and operations are selected through ordinary constructors, descriptions,
+   and callable values … `bigint`, `real`, and `decimal` … A backend library is an implementation choice».
+3. :209 «Fields describing width, range, or spelling do not create arithmetic operations by themselves: those
+   operations are callable expressions.»
+4. :607 «The common type is determined from available operands by the ordinary rules, including contextual literal
+   conversion. Its descriptor is automatically substituted into the corresponding generic-method input» (`T :lmx`,
+   `T: left right`, `return: T`).
+5. :588-590 a user operation is a record of `sys.operators`: `operation :@`, the ordinary method's address, and
+   `template :lmx` with `left`, `right`. «native L2 does not look them up by string names.»
+6. :2123-2140, «`case` branches and implementation selection»: `math: case: double: (x :double, return: double, sqrt:
+   return: c.sqrt(x)) float: (…c.sqrtf(x))`; `T :lmx type(x)`; `math\(choose(T))\sqrt(x)`. «`choose` considers only
+   `case` branches in order and selects the first match: `satisfies` for Structures, or the base type for primitives.»
+7. :181 «The builder computes an expression with the same grouper and the same operation rules as the interpreter. Its
+   result is the one that the same expression gives after translation, compiled as C99 … a table of bare-number
+   spellings … gives each spelling written without a suffix an automatically assigned type that holds it exactly, among
+   the machine integers and floating-point types, `bigint`, `decimal` and `real` … an automatically assigned type is
+   automatically converted to the type actually required.»
+8. :547 «The selected operation's numeric contract determines negative or fractional powers, exceptional values and
+   conversion.» :629 «The selected method determines whether to obtain a value, select a place …».
+9. :227 «An argument is converted to the input type before the body executes; the result is converted separately to
+   the receiving place's type.»
+
+His «the same approach as in computing expressions» is sentence 7 with his words of 14 and 17 December: no one type
+for all numbers, the most exact type that holds the value, the result as the compiled C expression gives it.
+
+## The mechanism (D, mine: it only joins 4, 5 and 6)
+
+An occurrence of an operation is a sign, a form (prefix, suffix, two-sided) and its operands. Three steps, the same
+for every sign:
+
+1. **The TYPE of the expression**, T: the common type of the operands by the ordinary rules (4). A bare number
+   carries its automatically assigned exact TYPE (7) and is converted to what the other side requires.
+2. **The implementation**: the `case` branch for T of the Structure that the sign's record of `sys.operators` names
+   (5, 6). This is `choose(T)`, done at translation: the translator has the address before execution (5).
+3. **The call** (9): the operands are converted to the branch's inputs, the body runs, the result has the TYPE the
+   branch's `return:` says and is converted separately to the place that receives it.
+
+So (1) an implementation for a TYPE stands as a `case` branch, found by the key (sign, form, T). (2) The TYPE of the
+result is said by the chosen branch and not by the sign: `<` on `int` returns a logical value, `+` on `decimal` returns
+`decimal`, and one sign may return different TYPEs in different branches («не привязан возвращаемым типом к чему-то
+одному»).
+
+**The rows the kernel brings.** For a machine TYPE and a sign that C has, the branch IS the C operation: the
+translator prints the operator, and its result TYPE is C99's. That is the base case, not a method. For a TYPE that C
+does not have (`decimal`, `real`, `bigint`), or a sign that C does not have (`**`), the branch is an ordinary method of
+the kernel's library, written in LMX or calling a `c.` function («мы используем библиотечные методы»).
+
+## What the fold, the interpreter and the native translator each ask (3)
+
+All three ask ONE method of the kernel the same question: «sign, form, the TYPEs of the operands» → «T, the branch,
+the result TYPE». Then:
+- the native translator prints the C operator for a machine row, a call for a library row;
+- the interpreter computes a machine row by C99's rule for that TYPE (sentence 7) and calls a library row;
+- the fold does what the interpreter does, at the building of the graph, where every operand is known, the row is the
+  kernel's and its result is defined (:179). A user's row is never run there (:191).
+One answer in all three, because none of them decides the TYPE or the rule by itself. The exact arithmetic of bare
+fractions is then not a mode of the fold: `0.1 + 0.2` is the `decimal` branch of `+`, chosen because the table of
+spellings gave both sides `decimal`.
+
+## `**` as a consequence (4)
+
+C has no operator for it, so every row is a library method:
+- integer T: the product of n factors with the low bits kept, as `*` keeps them; for n < 0 it is `1 / (x ** -n)` by the
+  integer row of `/`. From this body alone: `0 ** 0` is 1 (no factors), `2 ** -2` is 0, `0 ** -1` is a division by
+  zero and is handled as `/` handles it (refused where the fold knows it, :179).
+- `double`: `c.pow`. `2.0 ** -2` is 0.25, `0.0 ** 0` is 1.
+- mixed sides: T by step 1, as for `+`.
+Nothing is ruled for `**` itself. Whether the integer branch should rather return another TYPE for a negative power is
+a choice of the kernel's library; I take the one that keeps an integer expression an integer, as `/` does.
+
+## What the kernel has today and what it lacks (5)
+
+Has: the table of signs (`operations.lm2`: sign, form, priority) for grouping; `static.lm2`, C99's operations on
+integers and the exact arithmetic of open numbers; `fold.lm2`, which replaces an operation of known integers;
+`numbers.lm2`, the table of bare spellings with `decimal` as a value form; `conversion_table.lm2`, pairs admitted or
+forbidden, with no converter bodies; the walk printing C operators.
+Lacks: the one question above (the fold, the walk and the interpreter each know the rule by themselves); `**` («not
+written yet»); `sys.operators` (no match in the kernel); `case` with `choose` and the automatic `T :lmx` input (to be
+checked against the examples' table); `decimal`, `real`, `bigint` as TYPEs with rows (`real` is `double` in
+`types.lm2`; `decimal` exists only inside a bare number's record).
+
+## What I could not find in the language (for the author, three lines)
+
+1. How a program adds its own implementation of a sign the KERNEL already has, for its own TYPE (`+` on its `Vector`):
+   where that `case` branch is written and how it joins the kernel's rows. 6.2 speaks of a program's own operators only.
+2. The common type of two operands when one is a type C does not have (`decimal` with `double`, `bigint` with
+   `ulonglong`, `real` with `decimal`): C's rule covers machine types, and the conversion table says which conversions
+   are permitted, not in which of the two TYPEs the operation is done.
+3. The written form of a registration in `sys.operators`: the book shows the body under `operators:` and the uses, and
+   says the uses are «not a new spelling for the registration API», which itself is not shown.
+
+## Slices (for coder, after the group forms)
+
+1. The one question as a method; the fold, the interpreter and the walk ask it. No behaviour changes: C byte for byte.
+2. `**`: the integer and the `double` rows through it. Cases: `2 ** 3 ** 2` 512, `-2 ** 2` −4, `2 ** -2` 0, `0 ** 0` 1,
+   `2.0 ** -2` 0.25, the same folded, interpreted and native.
+3. `case`, `choose(T)` and the automatic `T :lmx`: the book's `math\(choose(T))\sqrt(x)` (:2123).
+4. `sys.operators`: the book's `acceleration` (:593).
+5. `decimal` as a TYPE with its rows; the fold of bare fractions goes through them and `static.lm2` loses its own
+   fraction arithmetic. `bigint` and `real` after.

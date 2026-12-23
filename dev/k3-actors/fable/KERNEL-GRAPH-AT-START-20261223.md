@@ -104,3 +104,19 @@ My reading, to be corrected by the baseline (an empty class, helper's next run):
 - something is asked more often as the class grows: to be found by the callers' chain for one command line.
 - ESTIMATES for the kernel's whole graph: about 25 MB of C beside today's 2.6 MB of the seed (76 bytes a command);
   TinyCC under a second more. The size goes to the author: a smaller imprint is his lever on it.
+
+## 10. Correction to section 9 (helper, the same day)
+
+The translator on which the class was timed (92-129 s) and the calls counted was built from a kernel OLDER than the
+list of names of a container: its `occurrence` still fills the record of a cell anew. On bc1f9b928 and on main
+`occurrence` reads the list. So the times, the «1.4 ms a command» and the calls a cell of section 9 describe old code
+and are not to be used. The size of the C (about 76 bytes a command, about 25 MB for the kernel's whole graph) does
+not depend on that. Helper repeats the count and the growth on the current translator.
+
+## 11. The class on the CURRENT translator (helper, `dev/k3-work/helper/CALLERS-CURRENT-20261223.md`, main 9a1d8e1f2)
+
+Tool of commit 1af02713a, the class alone in the second pass: 14 s user at n (about 20,000 commands), 31 s at 2n: near
+linear (×2.2 for ×1.94). So the kernel's whole class is a matter of minutes; «does not translate in 600 s» was the old
+translator. A cell: the lookup of a name 156 (454 before); `fill` 53 times, 34 of them from the printer's `place_field`;
+`occurrence` 0.8 (301 before); `value type_of` 491 (2,917 before). The repeat left is `place_field` → `fill`: step 2
+of WALK-ONE-QUESTION, unfinished.

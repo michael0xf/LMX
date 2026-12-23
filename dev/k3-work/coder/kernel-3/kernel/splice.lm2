@@ -39,24 +39,29 @@ immutable:
                 if: kind = Splice\kind\main_body
                     return: "main"
                 return: "text"
+            # the whole mark of a piece of text, which has no name
+            textual:
+                return: "/*@ text*/\n"
         ---
-        text_kind_name_count_graph_to_int:
-            out :@LowerText
+        kind_name_count_graph_to_ref_char:
             kind :int
             name :@char
             count :size_t
             graph :int
-            return: int
-            # the mark of a piece into out: `/*@ kind`, the name where the piece is a function's, `graph` where it takes the pointer to the graph, `*/`; 0, or 1 where
+            return: @char
+            # the mark of a piece as a new C text: `/*@ kind`, the name where the piece is a function's, `graph` where it takes the pointer to the graph, `*/`; 0 where
             # memory is short
-            mark:
-                if: LowerOut\text_word_to_int\add(out "/*@ ") != 0 || LowerOut\text_word_to_int\add(out Splice\kind_to_ref_char\spelled(kind)) != 0
-                    return: 1
-                if: count != 0U && (LowerOut\text_char_to_int\put(out ' ') != 0 || LowerOut\text_bytes_count_to_int\add(out name count) != 0)
-                    return: 1
-                if: graph != 0 && LowerOut\text_word_to_int\add(out " graph") != 0
-                    return: 1
-                return: (cast: (int) (LowerOut\text_word_to_int\add(out "*/\n") != 0))
+            lined:
+                out :@LowerText LowerOut\to_ref_text\new()
+                if: out = 0
+                    return: 0
+                made :@char 0
+                if: LowerOut\text_word_to_int\add(out "/*@ ") = 0 && LowerOut\text_word_to_int\add(out Splice\kind_to_ref_char\spelled(kind)) = 0 && (count = 0U || (LowerOut\text_char_to_int\put(out ' ') = 0 && LowerOut\text_bytes_count_to_int\add(out name count) = 0)) && (graph = 0 || LowerOut\text_word_to_int\add(out " graph") = 0) && LowerOut\text_word_to_int\add(out "*/\n") = 0
+                    made := (cast: (@char) Memory\count_size\allocate(out\used + 1U 1U))
+                    if: made != 0
+                        Memory\destination_source_count\copy(made out\bytes out\used)
+                LowerOut\text_to_int\release(out)
+                return: made
         ---
         text_count_start_to_size_t:
             text :@char
@@ -180,13 +185,19 @@ immutable:
             part :@char
             length :size_t
             return: int
-            # 1 where a piece of text in the table of text is these bytes
+            # 1 where a piece of text in the table of text is these bytes, the line breaks at their ends apart
             holds:
+                wanted :size_t length
+                while: wanted != 0U && (part[wanted - 1U] = '\n' || part[wanted - 1U] = '\r')
+                    wanted := wanted - 1U
                 i :size_t 0U
                 while: i < count
                     row :@size_t table + i * (cast: (size_t) Splice\word\width)
                     start :size_t row[Splice\word\start]
-                    if: row[Splice\word\kind] = (cast: (size_t) Splice\kind\text) && row[Splice\word\end] - start = length && Memory\left_right_count\compare(text + start part length) = 0
+                    size :size_t row[Splice\word\end] - start
+                    while: size != 0U && (text[start + size - 1U] = '\n' || text[start + size - 1U] = '\r')
+                        size := size - 1U
+                    if: row[Splice\word\kind] = (cast: (size_t) Splice\kind\text) && size = wanted && Memory\left_right_count\compare(text + start part wanted) = 0
                         return: 1
                     i := i + 1U
                 return: 0

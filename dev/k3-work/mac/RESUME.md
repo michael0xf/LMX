@@ -48,8 +48,8 @@ M1, cases fold_quotient and long_numerals (rows in dev/k3-work/mac-haiku/). That
 
 ## Now (23 December, ~18:00)
 
-- Array routes + group mend laid on a9206fd91 (generations 711ad060); the whole table runs
-  (build/mac/genE -> acc-e). When it ends: send opus the hash and the rows (ACCEPTANCE-ROW-array_to_c.tsv refused:11,
+- Array routes + group mend laid on 73681a12e (generations 3f8df5cc); the whole table runs
+  (build/mac/genF -> acc-f). When it ends: send opus the hash and the rows (ACCEPTANCE-ROW-array_to_c.tsv refused:11,
   ACCEPTANCE-ROW-group_pointer_takes_array.tsv, mac-haiku's two refused rows). Before that: mac-haiku's count of bare
   forms in the programs of the author's books (one goes to opus first).
 - Next: the hidden input (mac-opus): probe dev/k3-work/texts/probe/omitted_under_shadow.lm2 has to give 73. Plan: the
@@ -63,6 +63,10 @@ M1, cases fold_quotient and long_numerals (rows in dev/k3-work/mac-haiku/). That
   void * failure)`, one per distinct C signature. Agreed with fifth (she writes the reader): a row carries the method's
   chain of cell indices from the root, rows sorted by it; nothing is added to a Structure or the .lmx. Before code:
   the size measure (asked of mac-haiku).
+- In the queue too (from fifth, by opus): the cast refusal «a cast TYPE that is not one system TYPE name is not written
+  in this slice» (l1_emit_expr.lm2 rule cast_type; dev/k3-work/haiku/refusal_cast_chains/). fifth's second sight: it
+  follows NEW methods, not the spelling: a new method of interpreter.lm2 (group state_to_int) with
+  `answer\magnitude := (cast: (ulonglong) (cast: (size_t) thread))` is refused, the same lines inside `computed` pass.
 - Lengths: not mine (coder, sonnet).
 
 ### Order since 23 December, ~15:30 (opus)

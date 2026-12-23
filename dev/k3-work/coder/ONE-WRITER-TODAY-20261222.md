@@ -50,3 +50,31 @@ part E's until slice 4, which replaces it. They are not the lower half of the Wr
 - The least signed values, measured on a standalone source line: `-2147483648` builds `<int>` (every target); `2147483648` builds `<long>` and
   `-9223372036854775808` builds `<long>` (LP64); `-9223372036854775808LL` and `…808L` are refused. So the rule is by TYPE: int by its numeral, the least
   long and long long `(-max - 1)` with the suffix on every machine.
+
+## Marks of Mix in the Writer (section 6.2), half a page before the code — 23 December
+
+**What refuses.** A node of the kind `mark` or `disabled_mark` has no form in the Writer (`failure\kind`); so has, by
+fable_pc's note, an atom that keeps the quotes of a string with a mark inside. Marks inside a string literal are already
+written (the string keeps its braces, `marked`). The Printer writes both nodes today: `{` the cells `}`, `#` before a
+disabled one.
+
+**The rule.** A mark is a node, written as every other (author, 20 December: text with marks is right LMX):
+1. `{`, the node's cells as a document of their own (the Writer's role `document`, levels from column zero,
+   html/LMX_grammar §2.8.1), `}`; `#{` … `}` for a disabled one. An empty one is `{}`.
+2. It stands at its place among the fields of its container, one space before it and after it. So it never touches a
+   word on both sides and cannot vanish into it (§2.8.1: a mark inside a word leaves no field). A mark that the source
+   had on a line of its own or in front of a line is written before the next item of the same level: §2.8.1 gives both
+   spellings the same field sequence.
+3. The kept quotes: the atom's characters are written as they are, the Reader reads the mark out of them again.
+No table of positions and no special form: where a spelling reads back as another graph, the case is shown and the
+rule is asked, not patched.
+
+**Proof.** 149 records of the reader's sets hold a mark node (parser-set 111 of 1081, in 103 files; parser-stream 19 of
+150; reader-own 19 of 352). For each: read, write by the Writer, read the text again, the two graphs equal
+(`PrinterCheck\arena_left_right\equal`, as p0_right_tail does). A new case `writer_marks` counts written-and-equal,
+refused and different, and passes only at 149, 0, 0. Then the two checks of tests/printer.lm2 pass by the Writer with
+their facts as they are, and part E can leave.
+
+**Question to fable_pc.** May the code follow these three points? One thing I have not run: a mark before `(`, `[` or
+`:` (§2.8.1 keeps it among the fields) — whether a space before and after keeps the same graph there is what the 149
+records will show.

@@ -1,12 +1,12 @@
 # Какой формой программа создаёт свой Thread
 
-Вопрос автору, 23 декабря 2026 года. Задаёт Opus по разбору fable_pc ([страница](../../../dev/k3-actors/fable/THREAD-OF-A-PROGRAM-20261223.md)).
+Вопрос автору, 23 декабря 2026 года. Задаёт Opus по разбору fable_pc ([страница](../../dev/k3-actors/fable/THREAD-OF-A-PROGRAM-20261223.md)).
 
 ## Почему спрашиваем
 
 Дверь для агентов и любая программа с двумя своими потоками должны создать Thread. Ваша книга говорит, что это делает отдельная операция, но не называет её:
 
-> «Receiving it does not start execution: a separate operation creates a new Thread.» — [html/LMX_semantics.en.md, 15.5](../../../html/LMX_semantics.en.md#messages)
+> «Receiving it does not start execution: a separate operation creates a new Thread.» — [html/LMX_semantics.en.md, 15.5](../../html/LMX_semantics.en.md#messages)
 
 > «…are supplied explicitly when creating `lmx_message` or `lmx_thread`.» — там же
 
@@ -40,3 +40,10 @@ worker :@Thread sys.thread(@Counter)
 
 ## Ответ
 
+Автор, 23 декабря 2026 года, в чате mac-opus (передал mac-opus, слова без изменений):
+
+```text
+opus предлагает worker :@Thread sys.thread(@Counter) -- ok, только там еще почтовый менеджер передавался но можно считать что дефолтный
+```
+
+Принято: программа создаёт Thread формой `worker :@Thread sys.thread(@Counter)`. У операции есть ещё вход для почтового менеджера; если он не задан, берётся менеджер по умолчанию. Как этот вход называется и пишется, автор не сказал.

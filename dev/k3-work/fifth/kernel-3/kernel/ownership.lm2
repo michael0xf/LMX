@@ -1,0 +1,418 @@
+immutable:
+    Ownership:
+        import: @layout
+        status:
+            ok :int 0
+            invalid :int 1
+            refused :int 2
+        destination_source_to_int:
+            @KernelArena: destination source
+            return: int
+            destination_source:
+                @@: destination source
+                append_chains:
+                    head :@KernelLmx (cast: (@KernelLmx) destination@)
+                    if: head = 0
+                        destination@ := source@
+                    else:
+                        row :@KernelAssociationFields (cast: (@KernelAssociationFields) head\storage)
+                        while: (row\next)@ != 0
+                            head := (cast: (@KernelLmx) (row\next)@)
+                            row := (cast: (@KernelAssociationFields) head\storage)
+                        (row\next)@ := source@
+                    source@ := 0
+                append_reserves:
+                    head :@KernelLmx (cast: (@KernelLmx) destination@)
+                    if: head = 0
+                        destination@ := source@
+                    else:
+                        row :@KernelReserveFields (cast: (@KernelReserveFields) head\storage)
+                        while: (row\next)@ != 0
+                            head := (cast: (@KernelLmx) (row\next)@)
+                            row := (cast: (@KernelReserveFields) head\storage)
+                        (row\next)@ := source@
+                    source@ := 0
+                ---
+            preflight:
+                if: destination = 0 || source = 0 || destination = source
+                    return: status\invalid
+                if: destination\root = 0 || source\root = 0
+                    return: status\invalid
+                canonical :@KernelArena Types\arena_to_ref_KernelArena\canonical(destination)
+                if: canonical = 0 || canonical != Types\arena_to_ref_KernelArena\canonical(source) || source = canonical || destination = canonical
+                    return: status\refused
+                if: Ownership\arena\rooted(source) != 0
+                    return: status\refused
+                # the splice below is fallible on a malformed or intersecting chunk list: the former attach checked both lists before it
+                # changed anything (lmx_arena_blocks_can_move), so the list check stays; the thread-state refusals do not
+                if: arena\valid_chain(destination) = 0 || arena\valid_chain(source) = 0
+                    return: status\invalid
+                # the activation context of the source arena is the source Thread's (Thread\arena_item\close_context): a packet whose
+                # OS thread has not run it refuses here, before any change; done only moves from 0 to 1, so the release after the appends succeeds
+                if: Thread\arena_item\context_ready(source) = 0
+                    return: status\refused
+                return: status\ok
+            splice:
+                @KernelRootFields:
+                    into := (cast: (@KernelRootFields) destination\root\storage)
+                    from := (cast: (@KernelRootFields) source\root\storage)
+                # before the chains are joined: an incoming spelling the accepting arena already names is replaced by its record, so one
+                # spelling record per text stays and a name compares by address (name_identity: attached fields)
+                Names\chain_attach\rewrite(destination into\names from\names)
+                incoming :@KernelLmx (cast: (@KernelLmx) (from\names)@)
+                destination_source\append_chains(into\names from\names)
+                # the rows that joined go into the tables that are made: a table is not made again for each arena that joins (an arena that takes many letters in one
+                # turn would build it as often, each time in storage that stays until a collection). The marks of the prepared roots are dropped as before
+                Names\arena_row_to_int\joined(destination incoming)
+                (into\root_marks)@ := 0
+                destination_source\append_chains(into\native from\native)
+                destination_source\append_reserves(into\reserves from\reserves)
+                # the preflight above checked the sync packet of the source: the packet's done state only rises, so this release does not refuse
+                if: Arena\arena\release_attached(source) != 0
+                    return: status\invalid
+                owner :@KernelLmx (cast: (@KernelLmx) (from\owner)@)
+                if: owner != 0 && (from\thread)@ = owner
+                    thread :@ThreadFields (cast: (@ThreadFields) owner\storage)
+                    schedule :@KernelLmx (cast: (@KernelLmx) (thread\slot)@)
+                    if: schedule != 0
+                        slot :@ScheduleFields (cast: (@ScheduleFields) schedule\storage)
+                        (slot\arena)@ := 0
+                    ---
+                if: source\first != 0
+                    if: destination\last = 0
+                        Memory\cell_value\release(@(destination\first) source\first)
+                    else:
+                        Memory\cell_value\release(@(destination\last\next) source\first)
+                    destination\last := source\last
+                    # the tail is the joined arena's from here: so is the size the next chunk doubles. The destination's own would ask a large chunk after every join,
+                    # and each join leaves the room of the tail before it unused
+                    destination\grown := source\grown
+                if: source\eternal_first != 0
+                    if: destination\eternal_last = 0
+                        Memory\cell_value\release(@(destination\eternal_first) source\eternal_first)
+                    else:
+                        Memory\cell_value\release(@(destination\eternal_last\next) source\eternal_first)
+                    destination\eternal_last := source\eternal_last
+                Arena\arena\reindex(destination)
+                (from\owner)@ := 0,
+                (from\thread)@ := 0,
+                (from\opened)@ := 0
+                # the root of the source holds nothing from here: its tables are the destination's now, and a record that
+                # names it as its parent must not lead a collection into them, whose name rows are keyed by value addresses
+                Memory\destination_value_count\fill(source\root\storage 0 sizeof(KernelRootFields))
+                source\first := 0
+                source\last := 0
+                source\eternal_first := 0
+                source\eternal_last := 0
+                source\root := 0
+                source\ready := 0
+                return: status\ok
+            attach:
+                return: Ownership\destination_source_handed_count_to_int\attach(destination source 0 0U)
+            ---
+        # An attach of a source whose values something else than its roots hands over (a letter held by an inbox slot, the branches an adoption moved): `handed` holds count of them, and they
+        # are walked with the roots, so that no description they reach is left behind
+        destination_source_handed_count_to_int:
+            @KernelArena: destination source
+            handed :@@
+            count :size_t
+            return: int
+            attach:
+                admission :int Ownership\destination_source_to_int\preflight(destination source)
+                if: admission != status\ok
+                    return: admission
+                # THE DESCRIPTIONS (TYPES-OF-AN-ARENA-20261222 section 6): the rows the source made itself join the destination's; a row whose equal the destination has is dropped and every
+                # reference to it in the source's chunks is relocated to that equal, records keeping their addresses. All of it is found before anything changes, in a scratch arena of its own,
+                # and writing it allocates nothing. What comes along besides the records reached from the roots and the handed values: the rows of names, of native and of reserves (their keys
+                # are relocated) and the sealed chunks (the walk enters them); a record that nothing reaches is never compared and keeps what it has, whose description stays in the chunks
+                roots :@KernelRootFields (cast: (@KernelRootFields) source\root\storage)
+                if: (roots\type_rows)@ = 0
+                    return: Ownership\destination_source_to_int\splice(destination source)
+                scratch :@KernelArena Message\canonical_chunk_size\open(Types\arena_to_ref_KernelArena\canonical(destination) 4096U)
+                if: scratch = 0
+                    return: status\invalid
+                plan :@KernelRelocation (cast: (@KernelRelocation) Arena\arena_count_alignment\allocate(scratch sizeof(KernelRelocation) sys.alignof(KernelRelocation)))
+                if: plan = 0
+                    Arena\arena\release(scratch)
+                    return: status\invalid
+                plan\kept := Collection\arena_set\create(scratch)
+                plan\again := 1
+                # A SEALED CHUNK IS NEVER WRITTEN: an independent immutable branch may be held by other Threads (a copy shares it, graph_transfer), so a description that a sealed record
+                # names keeps its row and gets no pair; that may take pairs from the descriptions over it, so the plan is made again until nothing more is kept. A kept row is a second
+                # description of one TYPE in the accepting arena: `find` answers the accepted one, which stands first, and a value of the sealed record compares unequal by address with an
+                # equal TYPE made there, as it does where another arena's immutable data is read in place with no attach. It spreads upward: a description over a kept one has no equal, since
+                # its target differs by address
+                while: plan\again != 0
+                    plan\again := 0
+                    if: plan\kept = 0 || Ownership\destination_source_scratch_plan_to_int\pairs(destination source scratch plan) != 0 || Ownership\destination_source_scratch_plan_handed_count_to_int\words(destination source scratch plan handed count) != 0
+                        Arena\arena\release(scratch)
+                        return: status\invalid
+                # `apply` writes the source before the splice: the splice cannot refuse after the preflight (its one fallible step, the release of the source's activation context, was asked there)
+                Ownership\destination_source_scratch_plan_to_int\apply(destination source scratch plan)
+                Arena\arena\release(scratch)
+                return: Ownership\destination_source_to_int\splice(destination source)
+        ---
+        plan_value_to_ref:
+            plan :@KernelRelocation
+            value :@
+            return: @
+            # the description of the destination that stands for value, 0 where value is none of the dropped ones
+            stands:
+                at :size_t 0U
+                while: at < plan\pairs
+                    if: plan\from[at] = value
+                        return: plan\into[at]
+                    at := at + 1U
+                return: 0
+        ---
+        destination_source_scratch_plan_handed_count_to_int:
+            @KernelArena: destination source scratch
+            plan :@KernelRelocation
+            handed :@@
+            count :size_t
+            return: int
+            # the addresses of the words of the source that hold a dropped description: the TypeRef before a record, a pointer, a slot of a Structure or of an Array of pointers, the key of a row
+            words:
+                if: plan\pairs = 0U
+                    return: 0
+                plan\words := Collection\arena_set\create(scratch)
+                if: plan\words = 0
+                    return: 1
+                state :@KernelLmx Collection\arena_handed_count_scratch\reach(source handed count scratch)
+                if: state = 0
+                    return: 1
+                context :@CollectionFields (cast: (@CollectionFields) state\storage)
+                visited :@KernelSet (cast: (@KernelSet) (context\visited)@)
+                at :size_t 0U
+                while: at < visited\count
+                    value :@byte (cast: (@byte) visited\items[at])
+                    at := at + 1U
+                    if: value = (cast: (@byte) source\root) || Arena\arena_address\owns_value(source value) = 0
+                        continue
+                    if: Ownership\destination_source_scratch_plan_value_to_int\record(destination source scratch plan value) != 0
+                        return: 1
+                roots :@KernelRootFields (cast: (@KernelRootFields) source\root\storage)
+                plan\sealed := 0
+                row :@KernelLmx (cast: (@KernelLmx) (roots\names)@)
+                pass :int 0
+                while: pass < 2
+                    while: row != 0
+                        fields :@KernelAssociationFields (cast: (@KernelAssociationFields) row\storage)
+                        if: Ownership\destination_source_scratch_plan_slot_to_int\word(destination source scratch plan (cast: (@@) fields\key)) != 0
+                            return: 1
+                        row := (cast: (@KernelLmx) (fields\next)@)
+                    row := (cast: (@KernelLmx) (roots\native)@)
+                    pass := pass + 1
+                row := (cast: (@KernelLmx) (roots\reserves)@)
+                while: row != 0
+                    reserve :@KernelReserveFields (cast: (@KernelReserveFields) row\storage)
+                    if: Ownership\destination_source_scratch_plan_slot_to_int\word(destination source scratch plan (cast: (@@) reserve\key)) != 0
+                        return: 1
+                    row := (cast: (@KernelLmx) (reserve\next)@)
+                return: 0
+        ---
+        destination_source_scratch_plan_slot_to_int:
+            @KernelArena: destination source scratch
+            plan :@KernelRelocation
+            slot :@@
+            return: int
+            word:
+                if: slot = 0 || Ownership\plan_value_to_ref\stands(plan slot@) = 0
+                    return: 0
+                if: plan\sealed != 0
+                    if: Collection\set_value\contains(plan\kept slot@) = 0
+                        plan\again := 1
+                    return: Collection\arena_set_value\add(scratch plan\kept slot@)
+                return: Collection\arena_set_value\add(scratch plan\words (cast: (@) slot))
+        ---
+        destination_source_scratch_plan_value_to_int:
+            @KernelArena: destination source scratch
+            plan :@KernelRelocation
+            value :@byte
+            return: int
+            record:
+                plan\sealed := 0
+                chunk :@KernelChunk source\eternal_first
+                while: chunk != 0
+                    if: (cast: (uintptr_t) value) >= (cast: (uintptr_t) chunk\bytes) && (cast: (uintptr_t) value) < (cast: (uintptr_t) chunk\bytes) + chunk\used
+                        plan\sealed := 1
+                    chunk := chunk\next
+                prefix :@@ (cast: (@@) (value - sizeof(@)))
+                if: Ownership\destination_source_scratch_plan_slot_to_int\word(destination source scratch plan prefix) != 0
+                    return: 1
+                type :@KernelLmx Records\value\type_of(value)
+                described :@KernelTypeFields (cast: (@KernelTypeFields) type\storage)
+                family :@KernelLmx described\family
+                if: family = Types\arena_to_ref_lmx\pointer(source)
+                    return: Ownership\destination_source_scratch_plan_slot_to_int\word(destination source scratch plan (cast: (@@) value))
+                held :int (cast: (int) (family = Types\arena_to_ref_lmx\structure(source) || family = Types\arena_to_ref_lmx\meta(source)))
+                if: family = Types\arena_to_ref_lmx\characters(source)
+                    element :@KernelLmx (cast: (@KernelLmx) (described\target)@)
+                    element_fields :@KernelTypeFields (cast: (@KernelTypeFields) element\storage)
+                    held := (cast: (int) (element_fields\family = Types\arena_to_ref_lmx\pointer(source)))
+                if: held = 0
+                    return: 0
+                node :@KernelLmx (cast: (@KernelLmx) value)
+                if: node\storage = 0
+                    return: 0
+                slots :@@ (cast: (@@) node\storage)
+                index :size_t 0U
+                while: index < length(node)
+                    if: Ownership\destination_source_scratch_plan_slot_to_int\word(destination source scratch plan (slots + index)) != 0
+                        return: 1
+                    index := index + 1U
+                return: 0
+        ---
+        destination_source_scratch_plan_to_int:
+            @KernelArena: destination source scratch
+            plan :@KernelRelocation
+            return: int
+            # the rows the source made, oldest first, whose equal the destination has among its own, their targets taken through the pairs found before
+            pairs:
+                plan\pairs := 0U
+                plan\words := 0
+                roots :@KernelRootFields (cast: (@KernelRootFields) source\root\storage)
+                total :size_t 0U
+                row :@KernelLmx (cast: (@KernelLmx) (roots\type_rows)@)
+                while: row != 0
+                    total := total + 1U
+                    link :@KernelLinkFields (cast: (@KernelLinkFields) row\storage)
+                    row := (cast: (@KernelLmx) (link\next)@)
+                items :@@ (cast: (@@) Arena\arena_count_alignment\allocate(scratch total * sizeof(@) sys.alignof(@)))
+                plan\from := (cast: (@@) Arena\arena_count_alignment\allocate(scratch total * sizeof(@) sys.alignof(@)))
+                plan\into := (cast: (@@) Arena\arena_count_alignment\allocate(scratch total * sizeof(@) sys.alignof(@)))
+                if: items = 0 || plan\from = 0 || plan\into = 0
+                    return: 1
+                at :size_t 0U
+                row := (cast: (@KernelLmx) (roots\type_rows)@)
+                while: row != 0
+                    entry :@KernelLinkFields (cast: (@KernelLinkFields) row\storage)
+                    items[at] := (cast: (@) entry\value)
+                    at := at + 1U
+                    row := (cast: (@KernelLmx) (entry\next)@)
+                while: at > 0U
+                    at := at - 1U
+                    item :@KernelLmx (cast: (@KernelLmx) items[at])
+                    described :@KernelTypeFields (cast: (@KernelTypeFields) item\storage)
+                    if: (described\template)@ != 0 || (described\requirements)@ != 0 || (described\rank)@ != 0 || Collection\set_value\contains(plan\kept (cast: (@) item)) != 0
+                        continue
+                    target :@ (described\target)@
+                    mapped :@ Ownership\plan_value_to_ref\stands(plan target)
+                    if: mapped != 0
+                        target := mapped
+                    equal :@KernelLmx Types\arena_family_bytes_alignment_target_shape_requirements_template_rank\made_here(destination described\family (described\bytes)@ (described\alignment)@ (cast: (@KernelLmx) target) (cast: (@KernelLmx) (described\axes)@) 0 0 0)
+                    if: equal != 0
+                        plan\from[plan\pairs] := (cast: (@) item)
+                        plan\into[plan\pairs] := (cast: (@) equal)
+                        plan\pairs := plan\pairs + 1U
+                return: 0
+            # the plan written: the dropped rows leave the source's list, the words are relocated, and the rows that stay join the destination's at the TAIL: `find` and a later attach take
+            # the first row of a key, so the accepted description stands before a kept duplicate of it, and the order is relied on
+            apply:
+                roots :@KernelRootFields (cast: (@KernelRootFields) source\root\storage)
+                row :@KernelLmx (cast: (@KernelLmx) (roots\type_rows)@)
+                head :@KernelLmx 0
+                last :@KernelLinkFields 0
+                while: row != 0
+                    link :@KernelLinkFields (cast: (@KernelLinkFields) row\storage)
+                    next :@KernelLmx (cast: (@KernelLmx) (link\next)@)
+                    if: Ownership\plan_value_to_ref\stands(plan (cast: (@) link\value)) = 0
+                        if: last = 0
+                            head := row
+                        else:
+                            (last\next)@ := row
+                        last := link
+                    row := next
+                if: last != 0
+                    (last\next)@ := 0
+                if: plan\words != 0
+                    at :size_t 0U
+                    while: at < plan\words\count
+                        slot :@@ (cast: (@@) plan\words\items[at])
+                        slot@ := Ownership\plan_value_to_ref\stands(plan slot@)
+                        at := at + 1U
+                into :@KernelRootFields (cast: (@KernelRootFields) destination\root\storage)
+                if: head != 0
+                    tail :@KernelLmx (cast: (@KernelLmx) (into\type_rows)@)
+                    if: tail = 0
+                        (into\type_rows)@ := head
+                    else:
+                        end_link :@KernelLinkFields (cast: (@KernelLinkFields) tail\storage)
+                        while: (end_link\next)@ != 0
+                            tail := (cast: (@KernelLmx) (end_link\next)@)
+                            end_link := (cast: (@KernelLinkFields) tail\storage)
+                        (end_link\next)@ := head
+                (roots\type_rows)@ := 0
+                (roots\type_index)@ := 0
+                # the rows that joined at the tail go into the made index as the oldest of their targets
+                Types\arena_type_index_older\joined(into head)
+                return: 0
+        ---
+        arena:
+            arena :@KernelArena
+            return: int
+            valid_chain:
+                if: arena = 0
+                    return: 0
+                @KernelChunk: slow := arena\first, fast := slow
+                while: fast != 0 && fast\next != 0
+                    slow := slow\next
+                    fast := fast\next\next
+                    if: slow = fast
+                        return: 0
+                    ---
+                @KernelChunk: last := 0, chunk := arena\first
+                while: chunk != 0
+                    if: chunk\bytes = 0 || chunk\used > chunk\capacity
+                        return: 0
+                    last := chunk
+                    chunk := chunk\next
+                if: last != arena\last
+                    return: 0
+                @KernelChunk: sealed_slow := arena\eternal_first, sealed_fast := sealed_slow
+                while: sealed_fast != 0 && sealed_fast\next != 0
+                    sealed_slow := sealed_slow\next
+                    sealed_fast := sealed_fast\next\next
+                    if: sealed_slow = sealed_fast
+                        return: 0
+                    ---
+                @KernelChunk: sealed_last := 0, sealed := arena\eternal_first
+                while: sealed != 0
+                    if: sealed\bytes = 0 || sealed\used > sealed\capacity
+                        return: 0
+                    sealed_last := sealed
+                    sealed := sealed\next
+                return: sealed_last = arena\eternal_last
+            # 1 where the arena holds an execution root that is not the packet of its own activation context. The packet of a carrier is a root of its arena until its Thread closes the context (Thread\arena_item\close_context:
+            # retire releases it; P2-CALLBACK-CARRIER row 10), and an arena whose only root is that packet is releasable and attachable once the context is closed, which is what the checks that come first are about; the
+            # packet of the bootstrap's C runtime is no value of the arena and no root
+            rooted:
+                if: arena = 0 || arena\root = 0
+                    return: 0
+                roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
+                row :@KernelLmx (cast: (@KernelLmx) (roots\execution_roots)@)
+                own :@KernelLmx 0
+                if: arena\context != 0 && arena\context\packet != 0 && Arena\arena_address\owns_value(arena, (cast: (@byte) arena\context\packet)) != 0
+                    own := Callback\packet_to_ref_KernelLmx\token((cast: (@KernelLmx) arena\context\packet))
+                while: row != 0
+                    if: row != own
+                        return: 1
+                    link :@KernelLinkFields (cast: (@KernelLinkFields) row\storage)
+                    row := (cast: (@KernelLmx) (link\next)@)
+                return: 0
+            releasable:
+                if: arena = 0
+                    return: status\ok
+                if: Ownership\arena\rooted(arena) != 0
+                    return: status\refused
+                return: status\ok
+            release:
+                if: arena = 0
+                    return: status\ok
+                if: releasable() != status\ok
+                    return: status\refused
+                # the refusal of the arena is the refusal here: an arena that holds an activation context is closed by its Thread first (arena.lm2, the comment over release: Thread\arena_item\close_context), and a release that
+                # left it standing and answered ok was a silent leak (the lead, 21 December)
+                if: Arena\arena\release(arena) != 0
+                    return: status\refused
+                return: status\ok

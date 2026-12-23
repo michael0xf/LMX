@@ -29,6 +29,7 @@ immutable:
                 arena\mark_used := 0U
                 arena\mark_owned := 0U
                 arena\pages := 0
+                arena\grown := 0U
                 return: arena
         ---
         # the most a chunk grows to by doubling: a chain of a few hundred MiB, as a translation holds, then has some dozens of chunks; what stands unused at the end of
@@ -82,14 +83,15 @@ immutable:
                             return: available
                         ---
                 ---
-                # each next chunk of a chain holds twice what the last does, up to the cap: a chain then has few members, and finding the chunk of an address by walking
-                # it is short for any reader. The first chunk is the arena's own size, so a Thread or a Message of little data pays nothing
+                # each next ordinary chunk holds twice what the last ordinary one does, up to the cap: the chains then have few members, and finding the chunk of an address
+                # by walking them is short for any reader. The first is the arena's own size, so a Thread or a Message of little data pays nothing; a chunk made for one
+                # large object is no step of this growth
                 capacity :size_t arena\chunk_size
                 if: large != 0
                     capacity := count + extra
                 else:
-                    if: tail != 0 && tail\capacity >= capacity
-                        capacity := tail\capacity
+                    if: arena\grown >= capacity
+                        capacity := arena\grown
                         if: capacity < Arena\growth\cap
                             capacity := capacity * 2U
                         if: capacity > Arena\growth\cap
@@ -117,6 +119,8 @@ immutable:
                     Memory\address\free(bytes)
                     Memory\address\free(chunk)
                     return: 0
+                if: large = 0
+                    arena\grown := capacity
                 if: arena\run != 0
                     if: tail = 0
                         Memory\cell_value\release(@(arena\eternal_first) chunk)

@@ -1,0 +1,14 @@
+include: "<stddef.h>"
+
+# an Array as the result of a method is not written yet: said, never a silent 0 0
+Make:
+    return: [2]int
+    calc:
+        return: [1 2]
+RefusedArrayResult:
+    import: @layout
+    return: int
+    run:
+        r :[2]int Make\calc()
+        return: r[1]
+end: RefusedArrayResult

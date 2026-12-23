@@ -324,3 +324,6 @@ refused_unset_local	refused_unset_local.lm2	RefusedUnsetLocal\run	refused:11	a l
 refused_unset_group	refused_unset_group.lm2	RefusedUnsetGroup\run	refused:11	a name of a type block with no value, read, is refused
 unset_then_written	unset_then_written.lm2	UnsetThenWritten\run	0	a local written before its read is left alone
 refused_unset_branch	refused_unset_branch.lm2	RefusedUnsetBranch\run	refused:11	a read in a branch of a local with no value is refused
+array_input	array_input.lm2	ArrayInput\run	0	an Array formal receives copied elements; a left-out one keeps its written elements
+refused_array_input_length	refused_array_input_length.lm2	RefusedArrayInputLength\run	refused:11	an Array of another length is no actual of a sized Array input
+refused_array_result	refused_array_result.lm2	RefusedArrayResult\run	refused:15	an Array result is not written yet

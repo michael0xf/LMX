@@ -1,0 +1,15 @@
+include: "<stddef.h>"
+
+# an Array of another length is no actual of a sized Array input
+Touch:
+    a :[3]int
+    return: int
+    calc:
+        return: a[0]
+RefusedArrayInputLength:
+    import: @layout
+    return: int
+    run:
+        one :[2]int [1 2]
+        return: Touch\calc(one)
+end: RefusedArrayInputLength

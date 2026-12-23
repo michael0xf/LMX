@@ -268,3 +268,9 @@ and with their paths resolved 3.6 %.
 - So a program that interprets nothing pays the reading and the resolving: 3.6 % today. The 1.2 % between the two
   figures is the price of resolving a name, which speed is mending for every reference; it is cut there, not by
   resolving later.
+
+**Single-threaded is green on arm64 macOS (mac-haiku's run, reported by sonnet, 23 Dec; not mine):** with
+`-DSLJIT_SINGLE_THREADED=1` it builds, SLJIT's own test passes and sonnet's function gives 36 of 36; the calls of a
+mutex are gone from the object (only the write-protect call for executable memory stays); the object is 349 915
+bytes against 350 779. Correction of an earlier line: the threads library is NOT needed at the link on this Mac in
+either build. Linux and Windows are not in yet.

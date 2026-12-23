@@ -19,7 +19,7 @@
 - `throws` — `walk.lm2:5706–5707` (`listing`), `13301`, `13446` (`Names\arena_bytes_count\intern(arena "throws" 6U)`), `interpreter.lm2:1281` (пропуск при `throws`);
 - `sys.endturn` — не в walk, а в `interpreter.lm2:1471–1472`: `Printer\arena_name_word\equals(arena word "sys.endturn") && length(holder) = 0U` → `Interpreter\flows\ended`.
 
-Для `running` и `success` **нет ни одной ветки в walk.lm2 и interpreter.lm2** (поиск `"running"`, `"success"` в кавычках пуст). Поля есть только в `layout.lm2:279` (MessageFields: `running`, `success`, `handoff_ready`) и `layout.lm2:282` (ThreadFields: то же). Ближайшая модель «клетка Thread, видимая из кода» — `sys.*` (`Walk\lmx_system_to_int\is` и `Walk\state_sys_to_ref_lmx\method`, `walk.lm2:8345–8347`) плюс `parent`.
+Для `running` и `success` **нет ни одной ветки в walk.lm2 и interpreter.lm2** (поиск `"running"`, `"success"` в кавычках пуст). Поля есть только в `layout.lm2:279` (MessageFields: `running`, `success`, `handoff_ready`) и `layout.lm2:282` (ThreadFields: то же). Ближайшая модель «клетка Thread, видимая из кода» — `sys.*` (`Walk\lmx_system_to_int\is` и `Walk\state_sys_to_ref_lmx\method`, `walk.lm2:8352–8354`) плюс `parent`.
 
 ## 2. Interpreter: «запись в то, что не место активации»
 
@@ -27,9 +27,9 @@
 |---|---|---|
 | `interpreter.lm2:1771–1773` | `state_slot_to_int › targeted` | имя не найдено среди мест активации (`found = 0`) → **`refuse "a write to what is no place of an activation is not interpreted yet"`** (1773) |
 | `interpreter.lm2:1846–1848` | `state_slot_to_int › addressed` | то же для адреса: `"the address of what is no place of an activation is not interpreted yet"` (1848) |
-| `interpreter.lm2:1751–1756` | `state_slot_to_int › targeted` (начало) | имя выбирается `state_name_to_int\selected`, если не `flows\next` — возвращает сразу |
+| `interpreter.lm2:1751–1843` | `state_slot_to_int › targeted` (поиск) | имя ищется `Names\arena_slot\lookup`; `state_name_to_ref_ref\visible` возвращает место (см. строку 1843; до этого — ветка `single` через `state_name_to_int\selected`, если не `flows\next`) |
 
-Цепочка для `targeted` и `addressed`: `state_slot_to_int` → (`targeted`, `addressed`). Место выбирается по `Names\arena_slot\lookup` и `state_name_to_ref_ref\visible` (1769).
+Цепочка для `targeted` и `addressed`: `state_slot_to_int` → (`targeted`, `addressed`). Место выбирается по `Names\arena_slot\lookup` и `state_name_to_ref_ref\visible` (строка 1843).
 
 ## 3. Где ядро ставит флаг `success` сегодня
 

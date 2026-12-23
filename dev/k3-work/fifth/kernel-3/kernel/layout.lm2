@@ -605,6 +605,8 @@ immutable:
             margin :size_t
             # the slot of the place the last target named, 0 where the target was reached through a pointer
             aimed_at :@@
+            # the translator's walk, opened where a name is first asked of it: a name means one thing to both (Walk state_name_to_ref_lmx, the imports with it)
+            names :@WalkState
             # the record that a write or a dereference found
             target :@byte
         # one activation: its group, its places (an ordinary Structure, each slot a {type value} record named in the table) and how many are filled, for each the cell that

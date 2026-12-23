@@ -339,17 +339,30 @@ immutable:
                 fields :@KernelTypeFields (cast: (@KernelTypeFields) type\storage)
                 return: (cast: (int) (fields\family = Types\arena_to_ref_lmx\pointer(state\arena)))
         ---
-        # the Structure of that name met from the group of the activation upwards, 0 where none is
+        # THE NAMES ARE ASKED OF THE TRANSLATOR'S WALK, never of a lookup of the interpreter's own (fable_pc, 23 December): from the group of the activation upward, what an
+        # `import` of a level exposes with it (html/LMX_semantics, #reference-atoms and import). Its walk state is opened once a run, at the first name asked
+        state_to_ref_WalkState:
+            state :@InterpreterState
+            return: @WalkState
+            asked:
+                if: state\names = 0
+                    state\names := Walk\arena_to_ref_state\open(state\arena)
+                if: state\names != 0 && state\frame != 0
+                    state\names\method := state\frame\group
+                return: state\names
+        ---
+        # the Structure that a bare name selects, 0 where none does
         state_name_to_ref_lmx:
             state :@InterpreterState
             name :@KernelLmx
             return: @KernelLmx
             modeled:
-                over :@KernelLmx state\frame\group
-                found :@KernelLmx 0
-                while: over != 0 && found = 0
-                    found := Interpreter\structure_name_to_ref_lmx\field(state\arena over name)
-                    over := over\parent
+                walking :@WalkState Interpreter\state_to_ref_WalkState\asked(state)
+                if: walking = 0 || name = 0
+                    return: 0
+                found :@KernelLmx Walk\state_name_to_ref_lmx\structure(walking name)
+                if: walking\named != 1
+                    return: 0
                 return: found
         ---
         # the TYPE that a head word spells: a system TYPE or a Structure, which is its own TYPE, or pointers to one as often as the word has marks; 0 for any other
@@ -363,18 +376,25 @@ immutable:
                     return: 0
                 ats :size_t Builder\word\ats(word)
                 if: ats = 0U
-                    return: Types\arena_spelling\system(arena word)
+                    system :@KernelLmx Types\arena_spelling\system(arena word)
+                    if: system != 0
+                        return: system
+                    return: outside()
                 if: ats >= length(word)
                     return: 0
                 named :@KernelLmx Names\arena_bytes_count\intern(arena, (cast: (@char) word\storage) + ats, length(word) - ats)
                 if: named = 0
                     return: 0
                 base :@KernelLmx Types\arena_spelling\system(arena named)
-                if: base = 0 && state\frame != 0
-                    base := Interpreter\state_name_to_ref_lmx\modeled(state named)
                 if: base = 0
-                    return: 0
+                    return: outside()
                 return: Builder\arena_type_count\pointers(arena base ats 0)
+            # a word of no system TYPE: a Structure the source names, or a pointer to it for each @, as the translator's walk reads a head
+            outside:
+                walking :@WalkState Interpreter\state_to_ref_WalkState\asked(state)
+                if: walking = 0 || state\frame = 0
+                    return: 0
+                return: Walk\state_head_to_ref_lmx\structure(walking word)
         ---
         # the TYPE that the cell at slot spells: a word, or the Frame `@` over one (`return: @int`)
         state_slot_to_ref_lmx:
@@ -863,7 +883,11 @@ immutable:
                     model :@KernelLmx Interpreter\state_name_to_ref_lmx\modeled(state Names\arena_slot\lookup(arena (cast: (@@) holder\storage)))
                     if: model = 0
                         return: Interpreter\state_rule_to_int\refuse(state "the address of what is no place of an activation is not interpreted yet")
-                    aimed :@KernelLmx Builder\arena_type_count\pointers(arena model 1U 0)
+                    # the TYPE of a Structure as the walk makes it, so that a place declared `@Model` and this address are of one TYPE
+                    walking :@WalkState Interpreter\state_to_ref_WalkState\asked(state)
+                    if: walking = 0
+                        return: Interpreter\flows\memory
+                    aimed :@KernelLmx Builder\arena_type_count\pointers(arena Walk\state_owner_to_ref_lmx\described(walking model) 1U 0)
                     if: aimed = 0
                         return: Interpreter\flows\memory
                     pointed :@StaticValue state\answer
@@ -1293,6 +1317,8 @@ immutable:
                     if: flow = Interpreter\flows\next
                         flow := Interpreter\state_group_method_from_count_to_int\entered(state group method 0U count 0)
                 rule@ := state\rule
+                if: state\names != 0
+                    Walk\state_to_int\release(state\names)
                 if: state\list != 0
                     Operations\list_to_int\release(state\list)
                 Memory\address\free(signs)

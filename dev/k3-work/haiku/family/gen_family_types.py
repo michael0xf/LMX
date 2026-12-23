@@ -101,7 +101,7 @@ def program(root, items, control):
         e = exp + (1 if control and name == CONTROL_CELL else 0)
         lines += ['        value := %s\\%s()' % (root, name),
                   '        if: value != %d' % e,
-                  '            Platform\\text_code\\line("differs %s")' % key,
+                  '            Platform\\text_code\\line("differs %s", value)' % key,
                   '            failed := failed + 1']
     lines += ['        if: failed > 0', '            return: 1', '        return: 0', '']
     return '\n'.join(lines)

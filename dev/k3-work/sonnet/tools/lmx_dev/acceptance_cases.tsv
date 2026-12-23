@@ -236,9 +236,23 @@ address_other_layout_refused	address_other_layout_refused.lm2	DfltCall\run	refus
 array_of_model_pointers	array_of_model_pointers.lm2	ArrayOfModelPointers\run	0	an Array of pointers to a Structure of the source
 array_of_structures	array_of_structures.lm2	ArrayOfStructures\run	0	an Array of Structures held by value: instances of its own
 refused_structure_element	refused_structure_element.lm2	RefusedStructureElement\run	refused:15	the address of an element held by value is not written
-refused_repeated_group	refused_repeated_group.lm2	RefusedRepeatedGroup\run	refused:11	a repeated name at one level without an occurrence
 prefix_address_path	prefix_address_path.lm2	PrefixAddressPath\run	0	a path that begins with a prefix address reads the field's value
 refused_prefix_address_pointer	refused_prefix_address_pointer.lm2	RefusedPrefixAddressPointer\run	refused:11	that value has no route into a pointer
+climbed_parent	climbed_parent.lm2	ClimbedParent\run	0	a Structure climbed to by parent from a graph reference: passes with the text of the program
+holder_field_imprint	holder_field.lm2	HolderField\run	imprint:0	the same case, the binary carrying only the part of its graph it reads
+pointer_field_imprint	pointer_field.lm2	PointerField\run	imprint:0	the same case, the binary carrying only the part of its graph it reads
+pointer_field_zero_imprint	pointer_field_zero.lm2	PointerFieldZero\run	imprint:0	the same case, the binary carrying only the part of its graph it reads
+pointer_return_imprint	pointer_return.lm2	PointerReturn\run	imprint:0	the same case, the binary carrying only the part of its graph it reads
+walk_v3_p1_explicit_imprint	walk_v3_p1_explicit.lm2	WalkV3P1Explicit\run	imprint:0	the same case, the binary carrying only the part of its graph it reads
+walk_v3_p1_explicit_negative_control_imprint	walk_v3_p1_explicit_negative_control.lm2	WalkV3P1ExplicitControl\run	imprint:1	the same case, the binary carrying only the part of its graph it reads
+data_rows_imprint	data_rows.lm2	DataRows\run	imprint:0	the same case, the binary carrying only the part of its graph it reads
+running_imprint	running.lm2	RunningCheck\run	imprint:known:50	the same case, the binary carrying only the part of its graph it reads; known red: it takes its root from its Thread, which no path read shows
+climbed_parent_imprint	climbed_parent.lm2	ClimbedParent\run	imprint:known:1	known red: the climb by parent is not seen, not written yet
+writer_marks	writer_marks.lm2	WriterMarksCheck\run	0	every record of the reader sets that holds a mark of Mix, written and read again, gives the same graph
+refused_repeated_group	refused_repeated_group.lm2	RefusedRepeatedGroup\run	refused:11	a repeated name at one level without an occurrence
 refused_repeated_module	refused_repeated_module.lm2	RefusedRepeatedModule\run	refused:11	two modules of one name, each under its own immutable:, are a repeated name
 refused_unknown_type_input	refused_unknown_type_input.lm2	RefusedUnknownTypeInput\run	refused:11	an unknown TYPE of an input is refused by the name
+family_types	family/family_types.lm2	TypesFamilyVL\run	0	every operator over the TYPEs of the numbers, one cell for each, compared with the value the books give
+family_types_control	control/family_types_control.lm2	TypesFamilyVL\run	1	its control: one expected value changed, one line that names the cell
 layout_alias	layout_alias.lm2	LayoutAlias\run	0	an alias among the items of a registry of C is its function TYPE
+default_of_sibling	default_of_sibling.lm2	DefaultOfSibling\run	refused:15	a declared value that names another input is not yet computed in the method's frame

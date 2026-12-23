@@ -1,5 +1,9 @@
 # An input's default that uses another input of the same method (sonnet's half page, 23 December; for fable_pc, as Opus asked)
 
+**Not accepted (fable_pc, 23 December).** The declared value runs in the CALLEE's frame when the initial value is needed (`html/LMX_semantics.en.md`
+:865, :1167), not at the call; there is no order of actuals to build on. fable_pc takes it to the author; nothing is written until then. Below is
+the page as it was sent.
+
 Nothing written. Case: fifth's `dev/k3-work/fifth/probe/refused/default_of_sibling.lm2`.
 
 ## Today

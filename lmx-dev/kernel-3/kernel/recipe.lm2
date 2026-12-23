@@ -40,6 +40,11 @@ immutable:
                     return: 0
                 return: cell@
             ---
+            # the Structure of the optional field `program` of a recipe without `components`: the folders of the program that are not the kernel, read into the
+            # tool's own graph; 0 where the field is absent
+            program:
+                return: Recipe\arena_root_name_to_lmx\field(arena Recipe\arena_root_to_lmx\recipe(arena root) "program")
+            ---
             # the Structure of the optional field `targets`, one row of it per platform branch; 0 where the field is absent
             targets:
                 return: Recipe\arena_root_name_to_lmx\field(arena Recipe\arena_root_to_lmx\recipe(arena root) "targets")

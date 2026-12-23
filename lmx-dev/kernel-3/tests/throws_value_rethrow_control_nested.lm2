@@ -1,0 +1,39 @@
+include: "<stddef.h>"
+# tests/throws_value_rethrow_control_nested.lm2: the control of tests/throws_value_rethrow_nested.lm2 with the throws, throw and catch lines taken out and NestedRethrowControlRelay nested in NestedThrowsValueRethrowControl, beside its run (mac-opus, 23 December 2026). The Structures have names of their own.
+# The places read from outside are in NestedRethrowControlSeen, a Structure of its own without methods.
+# Expected, the ordinary way: innerHandled 1 and got 6. run returns 0 when both hold; 1 if innerHandled is not 1, 2 if got is not 6.
+
+NestedRethrowSourceControl:
+    return: int
+    step:
+        NestedRethrowControlSeen\failValue := 5
+        return: -1
+
+NestedRethrowControlSeen:
+    failValue :int 0
+    innerHandled :int 0
+    outerValue :int 0
+
+NestedThrowsValueRethrowControl:
+    NestedRethrowControlRelay:
+        return: int
+        forward:
+            marker :int 0
+            marker := NestedRethrowSourceControl\step()
+            if: marker = -1
+                NestedRethrowControlSeen\innerHandled := NestedRethrowControlSeen\innerHandled + 1
+                NestedRethrowControlSeen\outerValue := NestedRethrowControlSeen\failValue + 1
+                return: -1
+            return: 0
+    return: int
+    run:
+        got :int 0
+        marker :int 0
+        marker := NestedRethrowControlRelay\forward()
+        if: marker = -1
+            got := NestedRethrowControlSeen\outerValue
+        if: NestedRethrowControlSeen\innerHandled != 1
+            return: 1
+        if: got != 6
+            return: 2
+        return: 0

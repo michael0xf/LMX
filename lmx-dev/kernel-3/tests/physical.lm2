@@ -339,7 +339,7 @@ PhysicalCheck:
             if: atom = 0 || atom = Records\arena_description\fresh(arena name_type) || Records\value\type_of(atom) != name_type
                 return: 85
             @KernelLmx:
-                decimal_family := Types\arena_to_ref_lmx\decimal(arena)
+                decimal_family := Types\arena_to_ref_lmx\written_decimal(arena)
                 decimal_int := Types\arena_family_target\literal(arena decimal_family int_type)
                 hex_int := Types\arena_family_target\literal(arena Types\arena_to_ref_lmx\hex(arena) int_type)
             if: decimal_int = 0 || decimal_int = hex_int || decimal_int != Types\arena_family_target\literal(arena decimal_family int_type) || Types\item\bytes(decimal_int) != sizeof(int)
@@ -412,14 +412,14 @@ PhysicalCheck:
             integer :int
             return: @byte
             literal:
-                type :@KernelLmx Types\arena_family_target\literal(arena Types\arena_to_ref_lmx\decimal(arena) Types\arena_to_ref_lmx\integer(arena))
+                type :@KernelLmx Types\arena_family_target\literal(arena Types\arena_to_ref_lmx\written_decimal(arena) Types\arena_to_ref_lmx\integer(arena))
                 return: Records\arena_description_source\write(arena type @integer)
         ---
         real:
             real :double
             return: @byte
             literal:
-                type :@KernelLmx Types\arena_family_target\literal(arena Types\arena_to_ref_lmx\decimal(arena) Types\arena_to_ref_lmx\real(arena))
+                type :@KernelLmx Types\arena_family_target\literal(arena Types\arena_to_ref_lmx\written_decimal(arena) Types\arena_to_ref_lmx\real(arena))
                 return: Records\arena_description_source\write(arena type @real)
         ---
         word_record_negate:
@@ -462,7 +462,7 @@ PhysicalCheck:
             if: word_record_negate\admitted("int" half 0) != 0 || integral = 0 || (cast: (int) (cast: (@short) integral)@) != -2
                 return: 104
             large :ulonglong 9007199254740993ULL
-            wide_literal :@KernelLmx Types\arena_family_target\literal(arena Types\arena_to_ref_lmx\decimal(arena) spelled\system("ulonglong"))
+            wide_literal :@KernelLmx Types\arena_family_target\literal(arena Types\arena_to_ref_lmx\written_decimal(arena) spelled\system("ulonglong"))
             nearest :@byte word_record_negate\admitted("double" Records\arena_description_source\write(arena wide_literal @large) 0)
             if: nearest = 0 || (cast: (@double) nearest)@ != 9007199254740992.0
                 return: 105

@@ -1,0 +1,18 @@
+# a call that can fail where the expression may leave it uncomputed, on the right of `||`, is not written yet (dev/k3-work/texts/forms/4-THROWS-CATCH.md, slice 4); on the left of it, or as an operand that is always computed, it is
+UnsureSource:
+    return: int
+    fail:
+        throws: Lost
+        throw: Lost()
+
+RefusedThrowsUnsure:
+    import: @layout
+    return: int
+    run:
+        x :int 1
+        seen :int 0
+        x := x || UnsureSource\fail()
+        catch:
+            Lost:
+                seen := 1
+        return: seen

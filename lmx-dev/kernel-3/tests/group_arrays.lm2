@@ -1,0 +1,14 @@
+include: "<stddef.h>"
+
+# a group of Array places: every value is held before the first store, so two Arrays exchange their elements (html #group-assign)
+GroupArrays:
+    import: @layout
+    return: int
+    run:
+        a :[3]int [1 2 3]
+        b :[3]int [4 5 6]
+        (a b) := (b a)
+        if: a[0] != 4 || a[2] != 6 || b[0] != 1 || b[2] != 3
+            Platform\text\line("group_arrays: the two Arrays did not exchange their elements")
+            return: 1
+        return: 0

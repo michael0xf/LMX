@@ -1,0 +1,42 @@
+include: "<stddef.h>"
+# throws_value_shared_control: the control of throws_value_shared.lm2 with the throws, throw and catch lines taken out. first stores 5 in SharedControlSeen, a Structure of its own without methods, and returns 1; second stores 7 and returns 2; third returns 3. Each catch is an ordinary if: on its marker; the third one does not read the place (mac-opus, 23 December 2026).
+# Expected, the ordinary way: gotFirst 5, gotSecond 7, gotThird 1. run returns 0 when all three hold; 1, 2 or 3 for the first that does not.
+
+SharedThrowersControl:
+    return: int
+    first:
+        SharedControlSeen\failValue := 5
+        return: 1
+    second:
+        SharedControlSeen\failValue := 7
+        return: 2
+    third:
+        return: 3
+
+SharedControlSeen:
+    failValue :int 0
+
+ThrowsValueSharedControl:
+    import: @layout
+    return: int
+    run:
+        gotFirst :int 0
+        gotSecond :int 0
+        gotThird :int 0
+        marker :int 0
+        marker := SharedThrowersControl\first()
+        if: marker = 1
+            gotFirst := SharedControlSeen\failValue
+        marker := SharedThrowersControl\second()
+        if: marker = 2
+            gotSecond := SharedControlSeen\failValue
+        marker := SharedThrowersControl\third()
+        if: marker = 3
+            gotThird := 1
+        if: gotFirst != 5
+            return: 1
+        if: gotSecond != 7
+            return: 2
+        if: gotThird != 1
+            return: 3
+        return: 0

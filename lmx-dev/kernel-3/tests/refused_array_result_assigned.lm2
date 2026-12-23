@@ -1,0 +1,15 @@
+include: "<stddef.h>"
+
+# the same result written into an Array that stands already
+Make:
+    return: [2]int
+    calc:
+        return: [1 2]
+RefusedArrayResultAssigned:
+    import: @layout
+    return: int
+    run:
+        r :[2]int [0 0]
+        r := Make\calc()
+        return: r[1]
+end: RefusedArrayResultAssigned

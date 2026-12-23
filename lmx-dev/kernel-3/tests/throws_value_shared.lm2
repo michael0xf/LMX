@@ -1,0 +1,65 @@
+# tests/throws_value_shared.lm2: one catch container with one place and three handlers: First and Second take values, Third takes none; Third does not read the place (texts' page 4, section A, row 7).
+# Each call stands in its own block with its catch after it, so that a failure continues to the next block (S 10.3.2: a handler after a call continues beyond itself).
+# Expected from the rule: the handler that was thrown to sees its value: First gets 5, Second gets 7; Third runs (gotThird 1).
+# run returns 0 when all three hold; 1, 2 or 3 for the first that does not.
+include: "<stddef.h>"
+
+SharedThrowers:
+    return: int
+    first:
+        throws: First
+        throw: First(5)
+    second:
+        throws: Second
+        throw: Second(7)
+    third:
+        throws: Third
+        throw: Third()
+
+ThrowsValueShared:
+    import: @layout
+    return: int
+    run:
+        gotFirst :int 0
+        gotSecond :int 0
+        gotThird :int 0
+        ---
+            SharedThrowers\first()
+            catch:
+                value :int
+                First:
+                    gotFirst := value
+                Second:
+                    gotSecond := value
+                Third:
+                    gotThird := 1
+        ---
+        ---
+            SharedThrowers\second()
+            catch:
+                value :int
+                First:
+                    gotFirst := value
+                Second:
+                    gotSecond := value
+                Third:
+                    gotThird := 1
+        ---
+        ---
+            SharedThrowers\third()
+            catch:
+                value :int
+                First:
+                    gotFirst := value
+                Second:
+                    gotSecond := value
+                Third:
+                    gotThird := 1
+        ---
+        if: gotFirst != 5
+            return: 1
+        if: gotSecond != 7
+            return: 2
+        if: gotThird != 1
+            return: 3
+        return: 0

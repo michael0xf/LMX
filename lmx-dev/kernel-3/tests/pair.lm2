@@ -924,7 +924,7 @@ Pair:
             if: type = 0 || other = 0
                 return: 0
             fields :@KernelTypeFields (cast: (@KernelTypeFields) other\storage)
-            if: fields\family != Types\arena_to_ref_lmx\decimal(arena)
+            if: fields\family != Types\arena_to_ref_lmx\written_decimal(arena)
                 return: 0
             if: name = 0 || other_name = 0
                 return: 0
@@ -952,7 +952,7 @@ Pair:
                 return: 0
             fields :@KernelTypeFields (cast: (@KernelTypeFields) type\storage)
             target :@KernelLmx (cast: (@KernelLmx) (fields\target)@)
-            if: fields\family = Types\arena_to_ref_lmx\decimal(arena)
+            if: fields\family = Types\arena_to_ref_lmx\written_decimal(arena)
                 if: Pair\arena_type\open(arena target) = 0 || Pair\arena_left_right\names(arena name other_name) = 0
                     return: 0
                 if: Types\item\bytes(target) = 16U
@@ -1130,7 +1130,7 @@ Pair:
                 return: "long"
             if: type = Types\arena_to_ref_lmx\real(arena)
                 return: "real"
-            if: type = Types\arena_to_ref_lmx\decimal(arena)
+            if: type = Types\arena_to_ref_lmx\written_decimal(arena)
                 return: "decimal"
             if: type = Types\arena_to_ref_lmx\hex(arena)
                 return: "hex"
@@ -1468,7 +1468,7 @@ Pair:
             if: family = Types\arena_to_ref_lmx\pointer(arena)
                 return: Pair\arena_type_left_right\pointers(arena type left right)
             sized :@KernelLmx type
-            if: family = Types\arena_to_ref_lmx\quoted(arena) || family = Types\arena_to_ref_lmx\decimal(arena) || family = Types\arena_to_ref_lmx\hex(arena) || family = Types\arena_to_ref_lmx\octal(arena)
+            if: family = Types\arena_to_ref_lmx\quoted(arena) || family = Types\arena_to_ref_lmx\written_decimal(arena) || family = Types\arena_to_ref_lmx\hex(arena) || family = Types\arena_to_ref_lmx\octal(arena)
                 sized := (cast: (@KernelLmx) (fields\target)@)
             return: Memory\left_right_count\compare(left right Types\item\bytes(sized)) = 0
         # two pointers: the same string where one points at the first character of an Array, else the same address

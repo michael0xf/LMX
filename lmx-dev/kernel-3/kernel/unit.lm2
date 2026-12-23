@@ -175,10 +175,13 @@ immutable:
                     # `layout`, `tls` and `prototype` by name (the modules layout.lm2, thread_tls.lm2 and atomic_doors.lm2)
                     word :@char Target\target\name()
                     target :@KernelLmx Names\arena_bytes_count\intern(arena word Memory\text\measure(word))
-                    if: target = 0 || LowerOut\text_word_word_to_int\once(declarations "include: " "\"<stddef.h>\"") != 0
+                    # the groups of the root, listed once for every reader of the declarations
+                    group_count :size_t 0U
+                    groups :@@ Walk\arena_rooted_to_ref_ref\groups(arena root @group_count)
+                    if: target = 0 || groups = 0 || LowerOut\text_word_word_to_int\once(declarations "include: " "\"<stddef.h>\"") != 0
                         outcome := 2
                     if: outcome = 0
-                        included :int UnitDeclarations\arena_module_target_out_to_int\includes(arena root target declarations)
+                        included :int UnitDeclarations\arena_module_groups_count_target_out_to_int\includes(arena root groups group_count target declarations)
                         if: included = 1
                             outcome := 2
                         if: included = 2
@@ -193,12 +196,12 @@ immutable:
                             outcome := 1
                             Unit\arena_refused_word_node_to_int\note(arena @(state\unwritten) "a signature that an alias names has an input with no TYPE text" root)
                     if: outcome = 0
-                        neither :@KernelLmx UnitDeclarations\arena_holder_to_ref_lmx\mixed(arena root)
+                        neither :@KernelLmx UnitDeclarations\arena_groups_count_to_ref_lmx\mixed(arena groups group_count)
                         if: neither != 0
                             outcome := 1
                             Unit\arena_refused_word_node_to_int\note(arena @(state\unwritten) "a registry that holds a method beside a declaration line" neither)
                     if: outcome = 0
-                        registered :int UnitDeclarations\arena_module_target_out_to_int\registries(arena root target declarations)
+                        registered :int UnitDeclarations\arena_module_groups_count_target_out_to_int\registries(arena root groups group_count target declarations)
                         if: registered = 1
                             outcome := 2
                         if: registered = 2
@@ -206,12 +209,11 @@ immutable:
                             outcome := 2
                             registry :@KernelLmx 0
                             looked :size_t 0U
-                            one :@@ Walk\arena_rooted_to_ref_ref\group_at(arena root 0U)
-                            while: one != 0 && registry = 0
+                            while: looked < group_count && registry = 0
+                                one :@@ (cast: (@@) groups[looked])
                                 if: Printer\arena_place\field(arena one) = Printer\field\frame && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena one) "layout") != 0
                                     registry := (cast: (@KernelLmx) one@)
                                 looked := looked + 1U
-                                one := Walk\arena_rooted_to_ref_ref\group_at(arena root looked)
                             if: Unit\arena_refused_word_node_to_int\note(arena @(state\unwritten) "a record of the layout has a field with no spelling" registry) = 0
                                 outcome := 1
                 if: outcome = 1
@@ -255,8 +257,12 @@ immutable:
                 finish :@KernelLmx 0
                 load :@KernelLmx 0
                 at :size_t 0U
-                module :@@ Walk\arena_rooted_to_ref_ref\group_at(arena root 0U)
-                while: module != 0
+                module_count :size_t 0U
+                modules :@@ Walk\arena_rooted_to_ref_ref\groups(arena root @module_count)
+                if: modules = 0
+                    return: 2
+                while: at < module_count
+                    module :@@ (cast: (@@) modules[at])
                     if: Printer\arena_place\field(arena module) = Printer\field\frame && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena module) "Stub") != 0
                         held :@KernelLmx (cast: (@KernelLmx) module@)
                         inner :@@ (cast: (@@) held\storage)
@@ -274,7 +280,6 @@ immutable:
                                     finish := Unit\arena_state_slot_to_ref_lmx\method_of(arena state one)
                             inside := inside + 1U
                     at := at + 1U
-                    module := Walk\arena_rooted_to_ref_ref\group_at(arena root at)
                 if: open = 0 || begin = 0 || finish = 0 || load = 0
                     if: Unit\arena_refused_word_node_to_int\note(arena @(state\unwritten) "the start of the program is not in the tree: the module Stub lacks a group open, load, begin or finish with a method" root) = 0
                         return: 2
@@ -515,7 +520,9 @@ immutable:
                 group_room :size_t 64U
                 gnodes :@@ (cast: (@@) Memory\count_size\allocate(group_room sizeof(size_t)))
                 gsinks :@@ (cast: (@@) Memory\count_size\allocate(group_room sizeof(size_t)))
-                if: gnodes = 0 || gsinks = 0
+                # beside each group the TYPE of its automatic input, 0 for one that has none: the group is written once for each TYPE that the calls reach
+                gbound :@@ (cast: (@@) Memory\count_size\allocate(group_room sizeof(size_t)))
+                if: gnodes = 0 || gsinks = 0 || gbound = 0
                     return: 1
                 groups :size_t 0U
                 done :size_t 0U
@@ -537,6 +544,10 @@ immutable:
                         if: sinks_made = 0
                             return: 1
                         gsinks := (cast: (@@) sinks_made)
+                        bound_made :@ Walk\address_size_to_ref\wider((cast: (@) gbound) groups * sizeof(size_t) wider_room * sizeof(size_t))
+                        if: bound_made = 0
+                            return: 1
+                        gbound := (cast: (@@) bound_made)
                         kinds_made :@ Walk\address_size_to_ref\wider((cast: (@) entry_kind) groups wider_room)
                         if: kinds_made = 0
                             return: 1
@@ -555,6 +566,7 @@ immutable:
                             Unit\arena_refused_word_node_to_int\note(state\arena @(state\unwritten) "the entry of a method whose address is taken is not written" state\wanted)
                             return: 1
                         gnodes[groups] := (cast: (@) entry_method)
+                        gbound[groups] := (cast: (@) 0)
                         gsinks[groups] := (cast: (@) entry_sink)
                         entry_kind[groups] := 1
                         groups := groups + 1U
@@ -598,8 +610,13 @@ immutable:
                                     state\callee := 0
                             other_at := other_at + 1U
                     group :@KernelLmx node\parent
+                    # a method of a group with an automatic TYPE input is written for the TYPE of its place in the list: its name is bound to it while its group and its body are written
+                    bound :@KernelLmx state\reach_bound[number_now - 1U]
+                    if: bound != 0
+                        state\auto_name := Walk\state_auto_to_ref_lmx\of_group(state group)
+                        state\auto_type := bound
                     g :size_t 0U
-                    while: g < groups && (cast: (@byte) gnodes[g]) != (cast: (@byte) group)
+                    while: g < groups && ((cast: (@byte) gnodes[g]) != (cast: (@byte) group) || (cast: (@byte) gbound[g]) != (cast: (@byte) bound))
                         g := g + 1U
                     # the key of the group: its module, its own name and a bar, as the walk of the whole tree keys it
                     # the module of the group (a group that is the module itself, where its methods stand in the module, is its own module)
@@ -620,6 +637,7 @@ immutable:
                         if: sink = 0
                             return: 1
                         gnodes[groups] := (cast: (@) group)
+                        gbound[groups] := (cast: (@) bound)
                         gsinks[groups] := (cast: (@) sink)
                         groups := groups + 1U
                         state\unit := sink
@@ -647,10 +665,12 @@ immutable:
                         state\writing := 0U
                     LowerOut\text_to_int\release(made)
                     LowerOut\text_to_int\release(groupkey)
+                    state\auto_name := 0
+                    state\auto_type := 0
                     if: outcome != 0
                         return: outcome
                 # the pointer to the graph is given to the methods that need it: the closure over the records, then the holes of each text are filled (the formal is the first one)
-                if: Unit\state_sinks_to_int\needs(state gnodes entry_kind groups) != 0
+                if: Unit\state_sinks_to_int\needs(state gnodes entry_kind groups gbound) != 0
                     return: 1
                 holed :size_t 0U
                 while: holed < groups
@@ -660,7 +680,7 @@ immutable:
                             member :@KernelLmx (cast: (@KernelLmx) gnodes[holed])
                             number :size_t 1U
                             while: number < state\reads_graph_room && heading = 0
-                                if: state\reads_graph[number] != 0 && (cast: (@byte) ((cast: (@KernelLmx) state\reach[number - 1U])\parent)) = (cast: (@byte) member)
+                                if: state\reads_graph[number] != 0 && (cast: (@byte) ((cast: (@KernelLmx) state\reach[number - 1U])\parent)) = (cast: (@byte) member) && (cast: (@byte) state\reach_bound[number - 1U]) = (cast: (@byte) gbound[holed])
                                     heading := 1
                                 number := number + 1U
                         # the texts that hold the pointer: a group that needs it (its header gets the formal), and an entry, which makes it from its lexical
@@ -706,6 +726,7 @@ immutable:
                     branch_row := branch_row + 1U
                     branch_word := Target\row_column\cell(branch_row 0)
                 Memory\address\free(gnodes)
+                Memory\address\free(gbound)
                 if: r0sink != 0
                     LowerOut\text_bytes_count_to_int\add(final r0sink\bytes r0sink\used)
                     LowerOut\text_to_int\release(r0sink)
@@ -859,6 +880,7 @@ immutable:
             gnodes :@@
             entry_kind :@char
             groups :size_t
+            gbound :@@
             return: int
             needs:
                 count :size_t state\reach_count + 1U
@@ -871,7 +893,7 @@ immutable:
                 while: n < count
                     method :@KernelLmx (cast: (@KernelLmx) state\reach[n - 1U])
                     g := 0U
-                    while: g < groups && (entry_kind[g] != 0 || (cast: (@byte) gnodes[g]) != (cast: (@byte) method\parent))
+                    while: g < groups && (entry_kind[g] != 0 || (cast: (@byte) gnodes[g]) != (cast: (@byte) method\parent) || (cast: (@byte) gbound[g]) != (cast: (@byte) state\reach_bound[n - 1U]))
                         g := g + 1U
                     group_of[n] := g
                     if: g < groups && n < state\reads_graph_room && state\reads_graph[n] != 0
@@ -1191,8 +1213,13 @@ immutable:
                                 return: 1
                         up := up\parent
                     # the last hidden formal of a group that has a method with `throws:`: the place the number of its failure is written to
-                    if: Walk\state_holder_to_int_faults\any(state holder) != 0 && LowerOut\text_word_to_int\add(state\unit "        lm_f :@size_t\n") != 0
-                        return: 1
+                    if: Walk\state_holder_to_int_faults\any(state holder) != 0
+                        if: LowerOut\text_word_to_int\add(state\unit "        lm_f :@size_t\n") != 0
+                            return: 1
+                        if: Walk\state_group_text_to_int_values\formals(state holder state\unit) != 0
+                            if: state\form != 0
+                                Unit\arena_refused_word_node_to_int\note(state\arena Unit\state_to_ref_array\list(state) state\form state\wanted)
+                            return: 1
                 characters :@char 0
                 if: printed != 0
                     characters := (cast: (@char) printed\storage)
@@ -1659,14 +1686,22 @@ immutable:
                 state\array_serial := 0U
                 state\heads := 0
                 state\cell_count := 0U
+                # the Array formals of the group are the method's own Arrays, the given elements copied into them
+                arrayed :int 0
+                if: state\group != 0 && state\method != 0 && state\method\parent = state\group
+                    state\list := state\method
+                    arrayed := Walk\state_array_inputs_text_to_int\copies(state state\group body_text 4U)
                 # the inputs left out whose declared values are computed get them first
                 prologued :int 0
-                if: state\group != 0 && state\method != 0 && state\method\parent = state\group && Walk\state_default_to_int\any(state state\group) != 0
+                if: arrayed = 0 && state\group != 0 && state\method != 0 && state\method\parent = state\group && Walk\state_default_to_int\any(state state\group) != 0
                     state\list := state\method
                     prologued := Walk\state_default_text_to_int\prologue(state state\group body_text 4U)
-                outcome :int Walk\state_slot_indent_text_to_int\cells(state slot 4U body_text)
+                # what is refused before the body stops it: the body's writing forgets the note of the form (every expression starts with none)
+                outcome :int arrayed
                 if: outcome = 0
                     outcome := prologued
+                if: outcome = 0
+                    outcome := Walk\state_slot_indent_text_to_int\cells(state slot 4U body_text)
                 # a method with a result whose body does not end in `return` ends without a value
                 if: outcome = 0 && state\group != 0 && state\method != 0 && state\method\parent = state\group
                     stepped_end :int state\stepped

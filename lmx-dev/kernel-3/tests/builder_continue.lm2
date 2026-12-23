@@ -1,0 +1,104 @@
+# A ROOT CONTINUED WITH A TEXT (Builder\arena_root_bytes_count_refusal\continued): the graph of a first text takes a second one, and is cell for cell the graph of
+# the two texts read as one (dev/k3-actors/fable/PROGRAM-INTO-THE-TOOLS-GRAPH-20261223.md). Each case builds both ways in one arena and compares the texts that
+# sys.toLmx gives of the two roots, and then the cells themselves: the name, the family of the TYPE and, for a Structure, its own cells and its parent.
+BuilderContinueCheck:
+    import: @layout
+    return: int
+    run:
+        arena :@KernelArena Arena\chunk_size\create(4096U)
+        if: arena = 0 || Types\arena_to_int\start(arena) != 0
+            return: 1
+        # a group of the first text that the second one names and calls, and a declaration of the second one
+        if: BuilderContinueCheck\arena_first_second\same(arena "Model:\n    int: a 1\n" "use:\n    Model\\a\nx :int 5\n") != 0
+            return: 10
+        # a pointer declaration of the second text whose Model the first one holds
+        if: BuilderContinueCheck\arena_first_second\same(arena "Model:\n    int: a 1\n" "p :@Model 0\nq:\n    r :@Model 0\n") != 0
+            return: 20
+        # the other way: the first text declares a pointer to a Model that comes with the second, at the root and inside a group
+        if: BuilderContinueCheck\arena_first_second\same(arena "p :@Model 0\nq:\n    r :@Model 0\n" "Model:\n    int: a 1\n") != 0
+            return: 30
+        # include lines, an os: block, comments, strings and a wide string
+        if: BuilderContinueCheck\arena_first_second\same(arena "include: \"<stddef.h>\"\n# one\nA:\n    s :@char \"ab\"\n" "include: \"<stdio.h>\"\nos:\n    win:\n        include: \"<io.h>\"\n    default:\n        include: \"<unistd.h>\"\nw :@wchar_t L\"cd\"\n") != 0
+            return: 40
+        # the same name in both, expressions, semicolons, a text of one line, and an empty one
+        if: BuilderContinueCheck\arena_first_second\same(arena "x :int 1 + 2\nT:\n    int: a 1; int: b 2\n" "x :int 0x80000000\nT:\n    c :char 300\n") != 0
+            return: 50
+        if: BuilderContinueCheck\arena_first_second\same(arena "a:\n    b 1\n" "") != 0
+            return: 60
+        # a text the Reader refuses leaves the root as it was and its document with the caller
+        root :@KernelLmx BuilderContinueCheck\arena_source\built(arena "a 1\n")
+        if: root = 0
+            return: 70
+        refusal :@P0Document 0
+        refused :int Builder\arena_root_bytes_count_refusal\continued(arena root "(\n" 2U @refusal)
+        if: refused != 2 || refusal = 0 || length(root) != 2U
+            return: 71
+        Document\document\close(refusal)
+        Arena\arena\release(arena)
+        return: 0
+    arena_first_second:
+        arena :@KernelArena
+        @char: first second
+        return: int
+        # 0 where the graph of first continued with second is the graph of the two read as one; else the step that differs, said
+        same:
+            whole :@LowerText LowerOut\to_ref_text\new()
+            if: whole = 0 || LowerOut\text_word_to_int\add(whole first) != 0 || LowerOut\text_word_to_int\add(whole second) != 0 || LowerOut\text_char_to_int\put(whole '\0') != 0
+                return: 1
+            one :@KernelLmx BuilderContinueCheck\arena_source\built(arena (cast: (@char) whole\bytes))
+            LowerOut\text_to_int\release(whole)
+            two :@KernelLmx BuilderContinueCheck\arena_source\built(arena first)
+            if: one = 0 || two = 0
+                return: 2
+            refusal :@P0Document 0
+            if: Builder\arena_root_bytes_count_refusal\continued(arena two second Memory\text\measure(second) @refusal) != 0
+                return: 3
+            left :@KernelLmx Writer\arena_structure\text(arena one)
+            right :@KernelLmx Writer\arena_structure\text(arena two)
+            if: left = 0 || right = 0 || length(left) != length(right) || Memory\left_right_count\compare((cast: (@char) left\storage) (cast: (@char) right\storage) length(left)) != 0
+                Platform\text\line("the texts of the two graphs differ")
+                return: 4
+            if: BuilderContinueCheck\arena_left_right\cells(arena one two) != 0
+                Platform\text\line("the cells of the two graphs differ")
+                return: 5
+            return: 0
+    arena_left_right:
+        arena :@KernelArena
+        @KernelLmx: left right
+        return: int
+        cells:
+            if: length(left) != length(right)
+                return: 1
+            lefts :@@ (cast: (@@) left\storage)
+            rights :@@ (cast: (@@) right\storage)
+            at :size_t 0U
+            while: at < length(left)
+                named :@KernelLmx Names\arena_slot\lookup(arena lefts + at)
+                other :@KernelLmx Names\arena_slot\lookup(arena rights + at)
+                type :@KernelLmx Records\value\type_of((cast: (@byte) lefts[at]))
+                twin :@KernelLmx Records\value\type_of((cast: (@byte) rights[at]))
+                fields :@KernelTypeFields (cast: (@KernelTypeFields) type\storage)
+                paired :@KernelTypeFields (cast: (@KernelTypeFields) twin\storage)
+                if: fields\family != paired\family
+                    return: 1
+                # a spelling is one address; a name that is a Structure of parts stands in each graph by itself
+                if: named != other && (named = 0 || other = 0 || Records\value\type_of((cast: (@byte) named)) != Types\arena_to_ref_lmx\structure(arena))
+                    return: 1
+                if: type = Types\arena_to_ref_lmx\structure(arena)
+                    mine :@KernelLmx (cast: (@KernelLmx) lefts[at])
+                    theirs :@KernelLmx (cast: (@KernelLmx) rights[at])
+                    if: (mine\parent = left) != (theirs\parent = right) || BuilderContinueCheck\arena_left_right\cells(arena mine theirs) != 0
+                        return: 1
+                at := at + 1U
+            return: 0
+    arena_source:
+        arena :@KernelArena
+        source :@char
+        return: @KernelLmx
+        built:
+            document :@P0Document Reader\arena_source_count\read(arena source Memory\text\measure(source))
+            if: document = 0 || document\code != 0
+                return: 0
+            if: Builder\arena_root\graph(arena document\root) != 0
+                return: 0
+            return: document\root

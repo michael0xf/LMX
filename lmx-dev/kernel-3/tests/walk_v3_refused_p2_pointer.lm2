@@ -1,7 +1,6 @@
 # walk_v3_refused_p2_pointer.lm2 (helper, 22 December 2026): family P2 through a pointer, p\(1)n := 13LL (the tenth method of
-# walk_random version 3). Not written yet: the tool refuses it with "a form is not written yet: a counted step of a value p"
-# (run of 22 December 2026). The case must answer 15 and is counted as refused. The expected values are by hand: the second
-# n of V3Rec (longlong 9 at rest) takes 13 through p, and the first n stays int 4.
+# walk_random version 3). It was refused as not written until S\(i)field came (coder, 23 December 2026), and is run since then.
+# The expected values are by hand: the second n of V3Rec (longlong 9 at rest) takes 13 through p, and the first n stays int 4.
 WalkV3RefusedP2Pointer:
     import: @layout
     return: int

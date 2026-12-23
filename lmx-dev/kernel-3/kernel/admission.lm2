@@ -128,7 +128,7 @@ immutable:
                 source_numeric :@KernelLmx Types\item_to_ref_lmx\numeric(source)
                 negative :int 0
                 magnitude :ulonglong 0ULL
-                if: source_numeric = Types\arena_to_ref_lmx\decimal(arena)
+                if: source_numeric = Types\arena_to_ref_lmx\written_decimal(arena)
                     if: Admission\arena_exact_whole\whole(arena value @negative @magnitude) != 1
                         return: 0
                 else:
@@ -494,7 +494,7 @@ immutable:
                 type :@KernelLmx Records\value\type_of(value)
                 type_fields :@KernelTypeFields (cast: (@KernelTypeFields) type\storage)
                 family :@KernelLmx type_fields\family
-                if: family = Types\arena_to_ref_lmx\decimal(arena) || family = Types\arena_to_ref_lmx\hex(arena) || family = Types\arena_to_ref_lmx\octal(arena) || family = Types\arena_to_ref_lmx\quoted(arena)
+                if: family = Types\arena_to_ref_lmx\written_decimal(arena) || family = Types\arena_to_ref_lmx\hex(arena) || family = Types\arena_to_ref_lmx\octal(arena) || family = Types\arena_to_ref_lmx\quoted(arena)
                     return: 1
                 return: spelled()
             # whether the record of a numeric TYPE is named by the spelling of its value: the digits of an integer, a minus before them where it is negative, and the suffix its TYPE has (`U` for an

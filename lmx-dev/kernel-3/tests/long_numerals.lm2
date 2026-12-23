@@ -1,0 +1,49 @@
+include: "<stddef.h>"
+
+# A long numeral (more digits than a double holds) keeps its value in a sum, a :double place, a field of a Structure,
+# a ?: condition and an if. Checks compare within 1e-9 (relative for M); 0.8765432 is compared within 1e-7, since
+# 1 - N is 0.87654321098... Returns 0, or the number of the failed check.
+LongFields:
+    wide :double 0.1234567890123456789012345
+LongNumerals:
+    import: @layout
+    return: int
+    run:
+        plus_one :double 0.1234567890123456789012345 + 1.0
+        if: plus_one > 1.1234567890123456789012345 + 1e-9 || plus_one < 1.1234567890123456789012345 - 1e-9
+            return: 1
+        one_plus :double 1.0 + 0.1234567890123456789012345
+        if: one_plus > 1.1234567890123456789012345 + 1e-9 || one_plus < 1.1234567890123456789012345 - 1e-9
+            return: 2
+        minus_one :double 0.1234567890123456789012345 - 1.0
+        if: minus_one > -0.8765432109876543210987655 + 1e-9 || minus_one < -0.8765432109876543210987655 - 1e-9
+            return: 3
+        plus_two_half :double 0.1234567890123456789012345 + 2.5
+        if: plus_two_half > 2.6234567890123456789012345 + 1e-9 || plus_two_half < 2.6234567890123456789012345 - 1e-9
+            return: 4
+        plus_int :double 0.1234567890123456789012345 + 1
+        if: plus_int > 1.1234567890123456789012345 + 1e-9 || plus_int < 1.1234567890123456789012345 - 1e-9
+            return: 5
+        big :double 12345678901234567890123.0 + 1.0
+        if: big > 12345678901234567890124.0 * (1.0 + 1e-9) || big < 12345678901234567890124.0 * (1.0 - 1e-9)
+            return: 6
+        neg :double -0.1234567890123456789012345
+        if: neg >= 0.0
+            return: 7
+        neg_plus_one :double -0.1234567890123456789012345 + 1.0
+        if: neg_plus_one > 0.8765432 + 1e-7 || neg_plus_one < 0.8765432 - 1e-7
+            return: 8
+        if: 0.1234567890123456789012345 != 0.1234567890123456789012345
+            return: 9
+        pick :int (0.1234567890123456789012345 ? 1 : 2)
+        if: pick != 1
+            return: 10
+        wide_back :double LongFields\wide - 0.1234567890123456789012345
+        if: wide_back > 1e-9 || wide_back < -1e-9
+            return: 11
+        taken :int 0
+        if: 0.1234567890123456789012345 + 1.0 > 1.0
+            taken := 1
+        if: taken != 1
+            return: 12
+        return: 0

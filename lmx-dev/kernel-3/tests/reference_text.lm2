@@ -97,7 +97,7 @@ ReferenceText:
                 if: spelled = 0
                     # the decimal TYPE, the carrier of the value form of an exact number, carries no
                     # system name: the drivers write its word here
-                    if: current = Types\arena_to_ref_lmx\decimal(arena)
+                    if: current = Types\arena_to_ref_lmx\written_decimal(arena)
                         return: ReferenceText\written_used_text\add(written used "decimal")
                     written[used] := '?'
                     return: used + 1U

@@ -63,7 +63,7 @@ NumbersPairsCheck:
         show:
             size_t: family_decimal := 0U, family_hex := 0U
             family :@KernelLmx (cast: (@KernelTypeFields) t\storage)\family
-            if: family = Types\arena_to_ref_lmx\decimal(arena)
+            if: family = Types\arena_to_ref_lmx\written_decimal(arena)
                 family_decimal := 1U
             if: family = Types\arena_to_ref_lmx\hex(arena)
                 family_hex := 1U

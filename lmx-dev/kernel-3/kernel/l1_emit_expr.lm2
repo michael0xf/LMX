@@ -628,7 +628,7 @@ immutable:
                 fields :@KernelTypeFields (cast: (@KernelTypeFields) kind_type\storage)
                 # a decimal number has its target TYPE; a typed value of a floating TYPE is a number of its own TYPE
                 target :@KernelLmx kind_type
-                if: fields\family = Types\arena_to_ref_lmx\decimal(arena)
+                if: fields\family = Types\arena_to_ref_lmx\written_decimal(arena)
                     target := (cast: (@KernelLmx) (fields\target)@)
                 width :size_t Types\item\bytes(target)
                 number :ldouble (cast: (ldouble) 0)
@@ -711,7 +711,7 @@ immutable:
                     radix := 16U
                 if: fields\family = Types\arena_to_ref_lmx\octal(arena)
                     radix := 8U
-                if: fields\family = Types\arena_to_ref_lmx\decimal(arena) || fields\family = Types\arena_to_ref_lmx\hex(arena) || fields\family = Types\arena_to_ref_lmx\octal(arena)
+                if: fields\family = Types\arena_to_ref_lmx\written_decimal(arena) || fields\family = Types\arena_to_ref_lmx\hex(arena) || fields\family = Types\arena_to_ref_lmx\octal(arena)
                     target := (cast: (@KernelLmx) (fields\target)@)
                 else:
                     if: fields\family = Types\arena_to_ref_lmx\size(arena)
@@ -760,7 +760,7 @@ immutable:
                 if: target = 0
                     return: refusal\refuse(rule\literal(), 0)
                 # a decimal number of a floating TYPE is written as its value with the digits that read it back, a point, and the suffix of its C TYPE (H8)
-                if: Types\item_to_ref_lmx\numeric(target) = Types\arena_to_ref_lmx\decimal(arena)
+                if: Types\item_to_ref_lmx\numeric(target) = Types\arena_to_ref_lmx\written_decimal(arena)
                     return: exact_number\write(value)
                 if: Types\item_to_ref_lmx\numeric(target) = Types\arena_to_ref_lmx\floating_class(arena)
                     return: floating_number\write(value)
@@ -1263,6 +1263,9 @@ immutable:
                 # a name with a value that is no stream and no literal is no form of an expression
                 if: value = 0 || Records\value\type_of((cast: (@byte) value)) = Types\arena_to_ref_lmx\name(arena)
                     return: atom\classify(name was_deref was_sys)
+                # a numeral that no exact form holds stands in the graph as its spelling and keeps its name: an operand of the C as written
+                if: Records\value\type_of((cast: (@byte) value)) = Types\arena_to_ref_lmx\literal_spelling(arena) && spelled_number\is(value) != 0
+                    return: literal_number\write(value was_deref)
                 return: refusal\refuse(rule\operator_missing(), name)
         ---
         # the text of a TYPE as C spells it (section 7r; L1_spec section 19): each leading @ is a star, a bare @ is void, a system TYPE

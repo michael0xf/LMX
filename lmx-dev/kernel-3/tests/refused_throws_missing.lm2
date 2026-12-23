@@ -1,0 +1,18 @@
+# a handler that reads a place of its catch the failure gives no value to is refused (html LMX_semantics, 10.3.3: «`required` and actual use determine the obligation»)
+MissingSource:
+    return: int
+    fail:
+        throws: Empty
+        throw: Empty()
+
+RefusedThrowsMissing:
+    import: @layout
+    return: int
+    run:
+        seen :int 0
+        seen := MissingSource\fail()
+        catch:
+            shown :int
+            Empty:
+                seen := shown
+        return: seen

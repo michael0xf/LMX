@@ -1,0 +1,17 @@
+include: "<stddef.h>"
+
+# an inner block that declares the same name has a place of its own: its write and its value are not the outer place's
+UnsetShadowed:
+    import: @layout
+    ---
+    return: int
+    run:
+        a :int
+        b :int
+        if: 1 = 1
+            a :int
+            a := 2
+            b :int 5
+            if: a != 2 || b != 5
+                return: 1
+        return: 0

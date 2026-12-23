@@ -60,7 +60,7 @@ CatalogueCalls:
             if: whole = 0 || index = 0
                 return: 3
             root_read :@ 0
-            result :int Tool\arena_components_folder_path_whole_index_root\read(arena components sources_folder program_path whole index @root_read)
+            result :int Tool\arena_components_folder_path_whole_index_root\read(arena arena components sources_folder program_path whole index 0 @root_read)
             if: result != 0
                 return: result
             root :@KernelLmx (cast: (@KernelLmx) root_read)

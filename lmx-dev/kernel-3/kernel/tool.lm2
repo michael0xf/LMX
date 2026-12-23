@@ -405,9 +405,11 @@ immutable:
         ---
         arena_components_folder_path_whole_index_root:
             arena :@KernelArena
+            listed :@KernelArena
             components :@KernelLmx
             @char: sources_folder program_path
             @LowerText: whole index
+            onto :@KernelLmx
             root_out :@@
             return: int
             # THE SOURCES: every file of every component in the order of the recipe, then the program's own file, joined into one text
@@ -417,8 +419,9 @@ immutable:
             read:
                 count :size_t 0U
                 at :size_t 0U
-                while: at < length(components)
-                    gathered :int Tool\folder_name_text_index\sources(sources_folder, Names\arena_slot\lookup(arena, (cast: (@@) components\storage) + at), whole, index)
+                # a request without components may name no folder at all: its program file alone
+                while: components != 0 && at < length(components)
+                    gathered :int Tool\folder_name_text_index\sources(sources_folder, Names\arena_slot\lookup(listed, (cast: (@@) components\storage) + at), whole, index)
                     if: gathered != 0
                         return: gathered
                     at := at + 1U
@@ -433,7 +436,13 @@ immutable:
                 # THE TREE IS THE BUILDER'S: the sources are read by the one method (the Reader, then the Builder). A refused text leaves
                 # the reader's document to the tool: the place is told here and the document closed
                 refusal :@P0Document 0
-                root :@KernelLmx L1Graph\arena_bytes_count_refusal\read(arena whole\bytes whole\used @refusal)
+                root :@KernelLmx onto
+                if: onto = 0
+                    root := L1Graph\arena_bytes_count_refusal\read(arena whole\bytes whole\used @refusal)
+                else:
+                    # the graph is there already: the text continues it, cell for cell as one text read whole (Builder\arena_root_bytes_count_refusal\continued)
+                    if: Builder\arena_root_bytes_count_refusal\continued(arena onto whole\bytes whole\used @refusal) = 1
+                        return: 3
                 if: root = 0 && refusal = 0
                     return: 3
                 if: refusal != 0
@@ -546,7 +555,7 @@ immutable:
                 if: whole = 0 || index = 0
                     result := 3
                 # 1. THE RECIPE: read whole, parsed into the arena; its three fields; the check of `checks`
-                @KernelLmx: components := 0, product := 0, targets := 0
+                @KernelLmx: components := 0, product := 0, targets := 0, folders := 0
                 recipe_text :@char 0
                 # the recipe and the sources are read by the ONE method that reads a text for the kernel (L1Graph\arena_bytes_count_refusal\read:
                 # the Reader, then the Builder); where the reader refuses a text, the method answers 0 and leaves its document to the caller,
@@ -569,20 +578,40 @@ immutable:
                     components := Recipe\arena_root\components(arena recipe)
                     product := Recipe\arena_root\product(arena recipe)
                     targets := Recipe\arena_root\targets(arena recipe)
+                    folders := Recipe\arena_root\program(arena recipe)
                     checks :int Recipe\arena_root_to_int\checks(arena recipe)
-                    if: components = 0 || product = 0 || checks < 0
+                    if: product = 0 || checks < 0
                         result := 6
                     if: result = 0 && checks != 0
                         result := 7
-                # 2. THE SOURCES, read into one graph
+                # 2. THE SOURCES, read into one graph. A recipe with `components` names every source, the kernel's among them, and the graph is read from them. A
+                # recipe without asks for a program with the kernel of this tool (dev/k3-actors/fable/PROGRAM-INTO-THE-TOOLS-GRAPH-20261223.md): the tool's own
+                # graph is taken, the cells of its own program file leave its root (Splice\arena_to_size_t\own_items: how many are not), and the folders of
+                # `program` and the program file continue it, in the arena the graph stands in; what follows compiles that graph there
                 root_read :@ 0
-                if: result = 0
-                    result := Tool\arena_components_folder_path_whole_index_root\read(arena components sources_folder program_path whole index @root_read)
+                home :@KernelArena arena
+                onto :@KernelLmx 0
+                if: result = 0 && components = 0
+                    thread :@KernelLmx Thread\ref_lmx\current()
+                    home := Thread\item_to_ref_KernelArena\arena(thread)
+                    onto := Thread\item_to_ref_lmx\graph(thread)
+                    items :size_t 0U
+                    if: home != 0 && onto != 0
+                        items := Splice\arena_to_size_t\own_items(home)
+                    if: items = 0U || items > length(onto)
+                        Platform\text\line("tool: the recipe names no components, and this tool cannot tell its own kernel in its graph (the first line of the C beside it)")
+                        result := 10
+                    else:
+                        onto\length := items
+                if: result = 0 && components != 0
+                    result := Tool\arena_components_folder_path_whole_index_root\read(home arena components sources_folder program_path whole index 0 @root_read)
+                if: result = 0 && components = 0
+                    result := Tool\arena_components_folder_path_whole_index_root\read(home arena folders sources_folder program_path whole index onto @root_read)
                 root :@KernelLmx (cast: (@KernelLmx) root_read)
                 # 3. THE PROGRAM COMPILED, once. Its graph at run time is the one graph, read from its text (the stub)
                 made_read :@ 0
                 if: result = 0
-                    result := Tool\arena_root_made\compile(arena root @made_read)
+                    result := Tool\arena_root_made\compile(home root @made_read)
                 made :@KernelLmx (cast: (@KernelLmx) made_read)
                 answer :@SysCompileFields 0
                 if: result = 0
@@ -592,7 +621,7 @@ immutable:
                 said :@KernelLmx 0
                 if: result = 0
                     c :@KernelLmx answer\c
-                    said := sys.toLmx(arena root)
+                    said := sys.toLmx(home root)
                     program_count :size_t 0U
                     program_text :@char Platform\path_out_count\read(program_path @program_count)
                     program_refusal :@P0Document 0
@@ -651,7 +680,7 @@ immutable:
                 # THE BUILD'S CHECKS, after everything of the product is written (a check may write the graph): the program's arena goes to the interpreter's Thread, and the
                 # tool touches nothing of it any more
                 if: result = 0 && answer\tests != 0
-                    result := Interpreter\arena_tests_to_int\checked(arena answer\tests)
+                    result := Interpreter\arena_tests_to_int\checked(home answer\tests)
                 # the tool says its exit code itself once: the place of a refused text was printed above, by the step that found it
                 if: result != 0
                     Platform\text_code\line("tool: exit", result)

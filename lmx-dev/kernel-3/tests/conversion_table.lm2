@@ -21,7 +21,8 @@ ConversionCheck:
             return: 4
         if: ConversionTable\admits\allowed(arena int_type int_type) != 1
             return: 5
-        # the index of the rows by their from: the int rows are found, the newest of them leads to int, the identity rows exist
+        # the arithmetic pairs have no row of the table: the rule answers them (haiku, 23 December 2026). What leaves int is
+        # the row that forbids it to void, and nothing else: the newest row of int leads to void
         roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
         from_row :@KernelLmx ConversionIndex\head_index_key\find(roots\conversion_head roots\conversion_index int_type)
         if: from_row = 0
@@ -29,13 +30,13 @@ ConversionCheck:
         from_fields :@KernelIndexedAssociationFields (cast: (@KernelIndexedAssociationFields) from_row\storage)
         newest :@KernelLmx (cast: (@KernelLmx) from_fields\value)
         newest_fields :@KernelConversionFields (cast: (@KernelConversionFields) newest\storage)
-        if: newest_fields\from != int_type
+        if: newest_fields\to != void_type
             return: 21
-        if: ConversionTable\row\find(arena int_type int_type) = 0
+        if: ConversionTable\row\find(arena int_type int_type) != 0
             return: 22
-        if: ConversionIndex\head_index_key\find(roots\conversion_head roots\conversion_index long_type) = 0
+        if: ConversionIndex\head_index_key\find(roots\conversion_head roots\conversion_index long_type) != 0
             return: 23
-        if: ConversionTable\row\find(arena int_type long_type) = 0
+        if: ConversionTable\row\find(arena int_type long_type) != 0
             return: 6
         if: ConversionTable\admits\allowed(arena int_type long_type) != 1
             return: 7
@@ -88,7 +89,7 @@ ConversionCheck:
             return: 35
         # the record that a declaration with a written number gets, which the builder settles `z :uint8_t 300` and `z :@int -1` into: the low bits of 300 in a uint8_t are 44, and -1 in a pointer is the address of
         # its two's complement, all ones (the typing reference prints both: `z :uint8_t 44U`, `z :@int 18446744073709551615`)
-        @KernelLmx: literal_type := Types\arena_family_target\literal(arena Types\arena_to_ref_lmx\decimal(arena) int_type)
+        @KernelLmx: literal_type := Types\arena_family_target\literal(arena Types\arena_to_ref_lmx\written_decimal(arena) int_type)
         written :int 300
         small :@byte Admission\arena_type_literal_negate\record(arena Types\arena_spelled_description\get(arena "uint8_t") Records\arena_description_source\write(arena literal_type @written) 0)
         if: small = 0 || (cast: (@uchar) small)@ != 44
@@ -99,7 +100,7 @@ ConversionCheck:
             if: address = 0 || (cast: (@ulonglong) address)@ != (cast: (ulonglong) -1)
                 return: 37
         # int and long on each data model, whatever the host: the TYPEs are one description by their fields where long is as wide as int
-        # (llp64: no row is asked for) and two where it is wider (lp64: the rows admit the pair both ways, the widening and the narrowing
+        # (llp64: no row is asked for) and two where it is wider (lp64: the rule admits the pair both ways, the widening and the narrowing
         # the run checks); a signed and an unsigned one are two on both, and the table names no row between uint and long: the built-in conversion between
         # integer TYPEs admits the pair both ways all the same (LMX_semantics 2.6: it keeps the low bits and does not fail), so a row is not what admits it
         @KernelTypeFields:
@@ -116,7 +117,7 @@ ConversionCheck:
         (long_fields\bytes)@ := int_width + int_width
         if: Admission\arena_left_right_to_int\same(arena int_type long_type) != 0
             return: 28
-        if: ConversionTable\row\find(arena int_type long_type) = 0 || ConversionTable\row\find(arena long_type int_type) = 0
+        if: ConversionTable\row\find(arena int_type long_type) != 0 || ConversionTable\row\find(arena long_type int_type) != 0
             return: 29
         if: Admission\arena_into_from_to_int\admitted(arena int_type long_type) != 1 || Admission\arena_into_from_to_int\admitted(arena long_type int_type) != 1
             return: 30

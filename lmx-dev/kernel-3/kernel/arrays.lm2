@@ -419,6 +419,16 @@ immutable:
                     index := index + 1U
                 return: 0
         ---
+        # a new Array of the description of source with its elements: the value of a group assignment held before the first store (html #group-assign); 0 where memory is short
+        duplicate_source_to_ref_lmx:
+            source :@KernelLmx
+            return: @KernelLmx
+            made:
+                arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+                if: arena = 0 || source = 0
+                    return: 0
+                return: Arrays\arena_description_parent_count_source\create(arena Records\value\type_of((cast: (@byte) source)) 0 length(source) source\storage)
+        ---
         # `u := b` of two Arrays: the elements of the source are copied into the storage of the destination, as many as both have; `instances` != 0 = the elements are Structures held by value,
         # whose fields are copied instance by instance
         elements_destination_source_to_int:
@@ -449,6 +459,16 @@ immutable:
                 if: count != 0U && destination\storage != source\storage
                     Memory\destination_source_count\copy((cast: (@byte) destination\storage) (cast: (@byte) source\storage) count * Types\item\bytes(element))
                 return: 0
+        ---
+        # a new Array of the shape and elements of the source, in the arena of the current Thread: an Array input of an open extent takes the extent of the actual
+        source_to_ref_lmx:
+            source :@KernelLmx
+            return: @KernelLmx
+            copied:
+                arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+                if: arena = 0 || source = 0
+                    return: 0
+                return: Arrays\arena_description_parent_count_source\create(arena Records\value\type_of((cast: (@byte) source)) 0 length(source) source\storage)
         ---
         structure_levels_axes_count_to_ref_lmx:
             structure :@KernelLmx

@@ -657,7 +657,7 @@ GraphDump:
                 if: Types\item_to_ref_lmx\numeric(target) = Types\arena_to_ref_lmx\floating_class(arena)
                     # a floating number that an operation of the reader made is a record of the decimal family over ldouble named by its exact decimal: it is written as its name says (`0.3`, `4.0`,
                     # `1e21`), as an integer of the decimal family that has a name is (suffix below); a number typed from its text has no name, and a suffix `L` ends its name in a letter
-                    if: family = Types\arena_to_ref_lmx\decimal(arena) && target = Literal\arena_spelled\system(arena "ldouble")
+                    if: family = Types\arena_to_ref_lmx\written_decimal(arena) && target = Literal\arena_spelled\system(arena "ldouble")
                         named :@KernelLmx Names\arena_address\lookup(arena (cast: (@) literal))
                         if: named != 0 && length(named) != 0U
                             ending :char (((cast: (@char) named\storage) + (length(named) - 1U))@)
@@ -692,7 +692,7 @@ GraphDump:
                     target := (cast: (@KernelLmx) (type_fields\target)@)
                 # a number of the decimal family that has a name is written as its name says: the fold of the reader names an open result by its digits (`2147483648`), and C gives such digits the first TYPE of int,
                 # long and long long that holds them, which is the TYPE of the record, so no suffix is written where the name has none; a number that is typed from its text has no name
-                if: type_fields\family = Types\arena_to_ref_lmx\decimal(arena)
+                if: type_fields\family = Types\arena_to_ref_lmx\written_decimal(arena)
                     named :@KernelLmx Names\arena_address\lookup(arena (cast: (@) literal))
                     if: named != 0 && length(named) != 0U
                         last :char (((cast: (@char) named\storage) + (length(named) - 1U))@)

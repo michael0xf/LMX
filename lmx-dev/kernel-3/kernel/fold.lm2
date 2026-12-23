@@ -334,7 +334,7 @@ immutable:
                     counted :@KernelLmx Types\arena_record_to_ref_lmx\numeric(arena held)
                     if: counted != 0 && Types\item_to_ref_lmx\numeric(counted) = Types\arena_to_ref_lmx\floating_class(arena)
                         named :@KernelLmx Names\arena_address\lookup(arena (cast: (@) held))
-                        if: Types\value_to_ref_lmx\family(held) != Types\arena_to_ref_lmx\decimal(arena) || named = 0
+                        if: Types\value_to_ref_lmx\family(held) != Types\arena_to_ref_lmx\written_decimal(arena) || named = 0
                             return: value\state
                         return: Fold\text_count_value_to_int\real((cast: (@char) named\storage) length(named) value)
                     Static\arena_record_result_to_int\literal(arena held value)
@@ -345,7 +345,7 @@ immutable:
                     # hex family keeps the TYPE of its carrier, which C99 6.4.4.1 gave the numeral as written; a
                     # wide character constant is not read
                     family :@KernelLmx Types\value_to_ref_lmx\family(held)
-                    if: family = Types\arena_to_ref_lmx\decimal(arena)
+                    if: family = Types\arena_to_ref_lmx\written_decimal(arena)
                         value\type := 0
                     if: family = Types\arena_to_ref_lmx\quoted(arena)
                         if: value\type = Literal\arena_spelled\system(arena "wchar_t")
@@ -475,7 +475,7 @@ immutable:
                 spelling :@KernelLmx Fold\arena_value_to_ref_lmx\real_spelled(arena value)
                 if: spelling = 0
                     return: 0
-                made :@byte Numbers\arena_family_negative_magnitude_exponent_to_ref_byte\exact(arena Types\arena_to_ref_lmx\decimal(arena) value\negative value\magnitude value\exponent)
+                made :@byte Numbers\arena_family_negative_magnitude_exponent_to_ref_byte\exact(arena Types\arena_to_ref_lmx\written_decimal(arena) value\negative value\magnitude value\exponent)
                 if: made = 0 || Names\arena_address_record\bind(arena made spelling) != 0
                     return: 0
                 return: made

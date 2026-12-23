@@ -27,6 +27,7 @@ immutable:
             family :@KernelLmx
             bytes :@size_t, alignment :@size_t
             target :@@, axes :@@, requirements :@@, numeric :@@
+            width_rank :@int
             # Raw written expression held by one ordinary graph slot. Local to
             # its evaluation frame; no normalized text key or global interning.
             template :@@
@@ -590,6 +591,8 @@ immutable:
             target :@byte
             # the name of the failure that is on its way to its handler
             thrown :@KernelLmx
+            # the values it carries, in their order
+            payload :@StaticValue, payload_count :size_t
         # one activation: its group, its places (an ordinary Structure, each slot a {type value} record named in the table) and how many are filled, for each the cell that
         # declared it, the TYPE of the result, and the frame of the lexical owner that the call carried
         InterpreterFrame:
@@ -603,6 +606,10 @@ immutable:
             unmade :@byte
             # 1 where the group of the method describes no result: a procedure
             procedure :int
+            # the blocks: depth is that of the block that runs, the inputs' being 1 and every block inside it one more; level, at the number of a place, is the depth
+            # of the block the place stands in, 0 once that block is left
+            depth :int
+            level :@byte
         # a sign of the language: its word, its built-in syntactic uses, its priority where it takes two arguments or one
         # before it, whether it binds to the right, the priority an argument of its prefix form must have at least, and the kind it types
         # as (Operations kinds)
@@ -750,6 +757,11 @@ immutable:
             names :@@
             count :size_t, room :size_t
             depth :int
+        # the values that the failures of a group carry: for each the name of its failure, its number among the values of that failure, from 0, and its TYPE (Walk state_group_values_to_int); each is a hidden
+        # formal lm_f_<n> of every method of the group
+        FailureValues:
+            names :@@, types :@@, numbers :@size_t
+            count :size_t, room :size_t
         CallBinding:
             names :@@
             cells :@@
@@ -888,6 +900,9 @@ immutable:
             # the methods under the look of «what does it read», and how many: a ring is not looked at twice
             reads_ring :@@
             reads_depth :size_t
+            # the locals of the method declared with no value that nothing has given one yet, and how many
+            unset_names :@@
+            unset_count :@size_t
             # 1 where the last search of a level met a second entry of the name
             twice :int
             # the registries of C (`layout:`), the kernel's and a program's, found once: their aliases are C function TYPEs
@@ -900,10 +915,23 @@ immutable:
             want_levels :size_t
             # the method that the call being written calls
             bind_callee :@KernelLmx
+            # THE AUTOMATIC TYPE INPUT of the method whose text is written, or of the call that is typed (html/LMX_semantics «Automatic inputs and result TYPEs»): its name and the TYPE it takes here, spelled;
+            # 0 outside such a method. call_bound: the TYPE that the last call typed gave it, beside callee. reach_bound: beside each method of the work list the TYPE it is written for, 0 where it has
+            # none, so that the list holds pairs (method, T)
+            auto_name :@KernelLmx, auto_type :@KernelLmx
+            call_bound :@KernelLmx
+            reach_bound :@@
             # the value of the statement being written, in which a call that declares failures may stand, and the method it called (Walk state_from_value_type_indent_text_to_int); the group last asked whether
             # it has the formal lm_f, and its answer
             fault_value :@@, fault_callee :@KernelLmx
             fault_holder :@KernelLmx, fault_answer :int
+            # the serial of the locals lm_q<serial>_<n> that take the values of the failures of that call, 0 where none was made, and how deep the search for the TYPE of a value has gone
+            fault_serial :size_t, fault_depth :int
+            # 1 where the statement just refused has a call that can fail inside a larger expression: it is written again, with the call in a statement of its own before it; the calls taken out so, each the cell
+            # it stood in and the number of the local lm_v<n> that holds its value, and the number given last
+            fault_inner :int
+            held_slots :@@, held_serials :@size_t
+            held_count :size_t, held_room :size_t, held_serial :size_t
             # whether the input found by want_at stands under `required:` (want_required), and while a modifier block is being read, whether it is the one (mod_required)
             want_required :int, mod_required :int
             # the same for a `const:` block: the input is a constant, which is its own number (html LMX_semantics, const)

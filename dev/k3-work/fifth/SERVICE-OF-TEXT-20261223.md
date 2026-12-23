@@ -40,3 +40,12 @@ One effect to watch: each answer joins an arena to the asker, so a random test o
 peak before and after.
 
 **Step 3** (the signs' rows as graph data, given to the services at their making by the copier) is as you wrote it; the files of the first try are in `probe/table/`.
+
+## Approved (Opus, 23 December), with D: the service is made at the context's open
+
+1. **Owed, not built now: a wait that ends when a letter comes.** The mail has none: the asker's `awaited` looks once a millisecond (`parser_service.lm2`), and a running
+   lane does the same (`running_lane.lm2:68`). Kernel code is to wait only for messages (the author), so the wait belongs to the mail, one for both.
+2. **The gate of step 1, before any caller changes:** the text written from the copy equals the text written in place, over every source of `pair` and `printer`.
+3. The peak of `parser_random` before and after; if it grows much, the test collects between its rounds.
+
+Order: the interpreter slice shared, then step 1.

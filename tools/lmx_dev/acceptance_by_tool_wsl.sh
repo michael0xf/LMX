@@ -118,7 +118,13 @@ if [ "$told" != 0 ] || [ ! -f "$folder/product/lmx.c" ]; then
     exit 0
 fi
 ( ulimit -v $((1212 * 1024)) && exec timeout 300 "$TCC" -B"$TCC_LIBDIR" $CFLAGS -o "$folder/product/lmx" "$folder/product/lmx.c" $LIBS > "$folder/compile.out" 2>&1 )
-if [ "$?" != 0 ]; then
+built=$?
+# cc:refused - the C of the product must not compile: a check the translator writes into it does not hold (a foreign scalar stated wrongly)
+if [ "$expected" = "cc:refused" ]; then
+    if [ "$built" != 0 ]; then result "PASS"; else result "FAIL the C compiles, expected the C compiler to refuse it"; fi
+    exit 0
+fi
+if [ "$built" != 0 ]; then
     result "TCC $(grep -m1 -v '^[[:space:]]*$' "$folder/compile.out" | cut -c1-200)"
     exit 0
 fi

@@ -218,10 +218,11 @@ stack_left	stack_left.lm2	StackLeftCheck\check\run	0	the stack of the current th
 returned_value	returned_value.lm2	ReturnedValueCheck\check\run	0	return: @(E) keeps the value of E in a cell of the result TYPE
 losses_return_expression	losses_return_expression.lm2	LossesReturnExpression\run	0	a returned address of an expression has its cell
 losses_return_local_array	losses_return_local_array.lm2	LossesReturnLocalArray\run	0	a local Array is returned by its header's address
-walk_v3_refused_p4_local	walk_v3_refused_p4_local.lm2	WalkV3RefusedP4Local\run	0	family P4, return of a local address: not written yet (return_local_address), lawful by the author
 refused_structure_array	refused_structure_array.lm2	RefusedStructureArray\run	refused:15	an Array of Structures held by value is not written
 platform_file	platform_file.lm2	PlatformFileCheck\run	0	the file calls of the kernel, with test_file beside
 interpreter_random_s1	interpreter_random_s1.lm2	InterpreterRandomCheck\run	0	helper: random methods by both roads, seed 1, with its control
 interpreter_random_s2	interpreter_random_s2.lm2	InterpreterRandomCheck2\run	0	helper: random methods by both roads, seed 2, with its control
 interpreter_random_s3	interpreter_random_s3.lm2	InterpreterRandomCheck3\run	0	helper: random methods by both roads, seed 3, with its control
 losses_type_groups	losses_type_groups.lm2	LossesTypeGroups\run	0	a group named by a TYPE word with assignments alone is a group of methods
+layout_scalar	layout_scalar.lm2	LayoutScalar\run	0	a foreign scalar stated rightly compiles
+layout_scalar_wrong	layout_scalar_wrong.lm2	LayoutScalarWrong\run	cc:refused	a foreign scalar stated wrongly is refused by the C compiler

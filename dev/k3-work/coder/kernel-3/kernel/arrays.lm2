@@ -536,6 +536,17 @@ immutable:
                         Platform\text\abort("lmx: an assignment of an Array: the receiver cannot be resized to the source's length\n")
                 return: 0
         ---
+        # two Arrays whose extents and element TYPE the translator knows to be the same: the block is copied, and nothing is asked
+        block_destination_source_to_int:
+            destination :@KernelLmx
+            source :@KernelLmx
+            bytes :size_t
+            return: int
+            copied:
+                if: destination != source
+                    Memory\destination_source_count\move(destination\storage, source\storage, bytes)
+                return: 0
+        ---
         # `u := b` of two Arrays: the elements of the source are copied into the storage of the destination, as many as both have; `instances` != 0 = the elements are Structures held by value,
         # whose fields are copied instance by instance
         elements_destination_source_to_int:

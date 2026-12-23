@@ -1176,6 +1176,30 @@ immutable:
                         if: word = 0 || word != Types\arena_type_to_ref_lmx\system_name(arena from_element)
                             return: 3
                 return: shaped()
+            # 1 where both have every extent written
+            written:
+                arena :@KernelArena state\arena
+                if: receiver = 0 || source = 0
+                    return: 0
+                to_fields :@KernelTypeFields (cast: (@KernelTypeFields) receiver\storage)
+                from_fields :@KernelTypeFields (cast: (@KernelTypeFields) source\storage)
+                to_shape :@KernelLmx (cast: (@KernelLmx) (to_fields\axes)@)
+                from_shape :@KernelLmx (cast: (@KernelLmx) (from_fields\axes)@)
+                if: to_shape = 0 || from_shape = 0
+                    return: 0
+                axis :size_t 0U
+                while: axis < length(to_shape)
+                    taken :@byte (cast: (@byte) Records\owner_index_to_ref\read(to_shape axis))
+                    if: taken = 0 || Records\value\type_of(taken) != Types\arena_to_ref_lmx\size(arena)
+                        return: 0
+                    axis := axis + 1U
+                axis := 0U
+                while: axis < length(from_shape)
+                    value :@byte (cast: (@byte) Records\owner_index_to_ref\read(from_shape axis))
+                    if: value = 0 || Records\value\type_of(value) != Types\arena_to_ref_lmx\size(arena)
+                        return: 0
+                    axis := axis + 1U
+                return: 1
             # the shape part, the elements not asked
             shaped:
                 arena :@KernelArena state\arena
@@ -1327,6 +1351,44 @@ immutable:
                 if: value != 0
                     return: Walk\state_slot_indent_text_to_int\expression(state value indent text)
                 if: LowerOut\text_word_to_int\add(text "lm_g") != 0 || LowerOut\text_number_to_int\write(text serial) != 0
+                    return: 2
+                return: 0
+        ---
+        state_array_block_to_int:
+            state :@WalkState
+            into :@KernelLmx
+            place :@@
+            value :@@
+            indent :size_t
+            text :@LowerText
+            return: int
+            # `a := b` of one written shape and element TYPE: one call that copies the block
+            copied:
+                arena :@KernelArena state\arena
+                to_fields :@KernelTypeFields (cast: (@KernelTypeFields) into\storage)
+                element :@KernelLmx (cast: (@KernelLmx) (to_fields\target)@)
+                block_call :@KernelLmx Walk\state_text_text_to_ref_lmx\library(state "Arrays" "block_destination_source_to_int")
+                if: block_call = 0 || element = 0
+                    return: Walk\state_form_to_int\note(state "array_library_array")
+                LowerOut\text_count_to_int\spaces(text indent)
+                state\callee := block_call
+                if: Walk\state_slot_text_to_int\named_path(state 0 text) != 0 || LowerOut\text_char_to_int\put(text '(') != 0
+                    return: 2
+                state\callee := 0
+                first :int Walk\state_slot_indent_text_to_int\expression(state place indent text)
+                if: first != 0
+                    return: first
+                if: LowerOut\text_word_to_int\add(text ", ") != 0
+                    return: 2
+                second :int Walk\state_slot_indent_text_to_int\expression(state value indent text)
+                if: second != 0
+                    return: second
+                if: LowerOut\text_word_to_int\add(text ", ") != 0
+                    return: 2
+                third :int Walk\state_slot_indent_text_to_int\expression(state place indent text)
+                if: third != 0
+                    return: third
+                if: LowerOut\text_word_to_int\add(text "\\length * sizeof(") != 0 || Walk\state_model_text_to_int\spelled(state element text) != 0 || LowerOut\text_word_to_int\add(text "))\n") != 0
                     return: 2
                 return: 0
         ---
@@ -1498,6 +1560,8 @@ immutable:
                     if: Walk\state_array_lengths_to_int\shaped(state into from) = 1
                         return: Walk\state_rule_to_int\refuse(state "the Array does not take that shape: its written extents and the source's differ")
                     return: Walk\state_array_convert_to_int\written(state into from cell right 0U indent text)
+                if: instances = 0 && admitted = 0 && Walk\state_array_lengths_to_int\written(state into from) != 0
+                    return: Walk\state_array_block_to_int\copied(state into cell cell + 1U indent text)
                 copy_call :@KernelLmx Walk\state_text_text_to_ref_lmx\library(state "Arrays" "elements_destination_source_to_int")
                 if: copy_call = 0
                     return: Walk\state_form_to_int\note(state "array_library_array")
@@ -1681,10 +1745,14 @@ immutable:
                     return: typed
                 if: shown\type = 0
                     return: Walk\state_form_to_int\note(state "group_place_type")
-                if: Walk\state_route_into_to_int\routed_into(state shown\type value) = 0
+                # the cell is popped, and the next question takes it again: the TYPE of the place is kept by itself
+                place_type :@KernelLmx shown\type
+                if: Walk\state_route_into_to_int\routed_into(state place_type value) = 0
+                    if: Walk\state_route_into_to_int\filling(state place_type value) != 0
+                        return: Walk\state_form_to_int\note(state "a value at the right of an Array fills it")
                     return: Walk\state_rule_to_int\refuse(state "the conversion table has no route from the TYPE of the value to the TYPE of the place")
-                if: Walk\arena_type_to_int\array(arena shown\type) != 0 && Walk\arena_type_to_int\pointer(arena shown\type) = 0
-                    fields :@KernelTypeFields (cast: (@KernelTypeFields) shown\type\storage)
+                if: Walk\arena_type_to_int\array(arena place_type) != 0 && Walk\arena_type_to_int\pointer(arena place_type) = 0
+                    fields :@KernelTypeFields (cast: (@KernelTypeFields) place_type\storage)
                     element :@KernelLmx (cast: (@KernelLmx) (fields\target)@)
                     if: element != 0 && Walk\arena_type_to_int\structure(arena element) != 0 && Walk\arena_type_to_int\pointer(arena element) = 0
                         return: Walk\state_form_to_int\note(state "group_place_type")
@@ -1780,7 +1848,7 @@ immutable:
                     if: LowerOut\text_word_to_int\add(text ")\n") != 0
                         return: 2
                     return: 4
-                base :@KernelLmx shown\type
+                base :@KernelLmx place_type
                 levels :size_t 0U
                 while: base != 0 && Walk\arena_type_to_int\pointer(arena base) != 0
                     base := Walk\arena_type_to_ref_lmx\target(arena base)
@@ -1788,17 +1856,24 @@ immutable:
                 word :@KernelLmx 0
                 if: base != 0
                     word := Types\arena_type_to_ref_lmx\system_name(arena base)
-                if: word = 0
+                # a pointer to what has no system name (`@KernelLmx`, the address of a Structure) is declared by the C spelling of the place's own TYPE, as a local of it is
+                if: word = 0 && levels = 0U && base != Types\arena_to_ref_lmx\structure(arena)
                     return: Walk\state_form_to_int\note(state "group_place_type")
                 LowerOut\text_count_to_int\spaces(text indent)
                 if: LowerOut\text_word_to_int\add(text "lm_g") != 0 || LowerOut\text_number_to_int\write(text serial) != 0 || LowerOut\text_word_to_int\add(text " :") != 0
                     return: 2
-                level :size_t 0U
-                while: level < levels
-                    if: LowerOut\text_char_to_int\put(text '@') != 0
+                if: word = 0
+                    if: Walk\state_model_text_to_int\spelled(state place_type text) != 0
                         return: 2
-                    level := level + 1U
-                if: LowerOut\text_lmx_to_int\add(text word) != 0 || LowerOut\text_char_to_int\put(text ' ') != 0
+                else:
+                    level :size_t 0U
+                    while: level < levels
+                        if: LowerOut\text_char_to_int\put(text '@') != 0
+                            return: 2
+                        level := level + 1U
+                    if: LowerOut\text_lmx_to_int\add(text word) != 0
+                        return: 2
+                if: LowerOut\text_char_to_int\put(text ' ') != 0
                     return: 2
                 valued :int Walk\state_slot_indent_text_to_int\expression(state value indent text)
                 if: valued != 0
@@ -2815,6 +2890,22 @@ immutable:
             return: int
             # «the result is converted separately to the receiving place's type … Without such a route, the conversion is rejected» (LMX_semantics :229): 1 where the table has a route from the TYPE of the
             # value into `into`, or where one of the two is not known here; 0 otherwise. Asked for an actual, a `return:`, an assignment and an initial value
+            # 1 where one number stands at the right of an assignment to an Array: a fill, not a wrong value (LMX_semantics :2348, «Filling with a scalar and assigning a one-element Array are different
+            # operations»; TERNARY_AND_SLICES :68), not written yet. A word or a numeral is answered before (state_array_scalar_to_int); this is asked for an expression, where the assignment has no route
+            filling:
+                arena :@KernelArena state\arena
+                if: into = 0 || Walk\arena_type_to_int\array(arena into) = 0 || Walk\arena_type_to_int\pointer(arena into) != 0
+                    return: 0
+                shown :@WalkType Walk\state_to_ref_type\cell(state)
+                if: shown = 0
+                    return: 0
+                kept_callee :@KernelLmx state\callee
+                kept_wanted :@KernelLmx state\wanted
+                outcome :int Walk\state_slot_out_to_int\type(state value shown)
+                state\top := state\top - 1U
+                state\callee := kept_callee
+                state\wanted := kept_wanted
+                return: (cast: (int) (outcome = 0 && shown\type != 0 && Types\item_to_ref_lmx\numeric(shown\type) != 0))
             routed_into:
                 arena :@KernelArena state\arena
                 if: into = 0
@@ -2858,6 +2949,18 @@ immutable:
                 if: wanted\family = Types\arena_to_ref_lmx\characters(arena) && given\family = Types\arena_to_ref_lmx\characters(arena)
                     if: Arrays\arena_description\dense(arena into) = Arrays\arena_description\dense(arena from)
                         return: 1
+                # an Array place takes an Array value and nothing else («Array place and Array value: copy elements into its existing storage», LMX_semantics 11.3): a number or an ordinary pointer
+                # has no route into it, and its value would be lost with no word
+                if: wanted\family = Types\arena_to_ref_lmx\characters(arena)
+                    if: Types\item_to_ref_lmx\numeric(from) != 0
+                        return: 0
+                    if: given\family = Types\arena_to_ref_lmx\pointer(arena)
+                        aimed_at :@KernelLmx Walk\arena_type_to_ref_lmx\target(arena from)
+                        if: aimed_at = 0
+                            return: 0
+                        aimed_fields :@KernelTypeFields (cast: (@KernelTypeFields) aimed_at\storage)
+                        if: aimed_fields\family != Types\arena_to_ref_lmx\characters(arena)
+                            return: 0
                 # an Array is a Structure: its header's address is what `@KernelLmx` and every other pointer to a Structure hold
                 if: given\family = Types\arena_to_ref_lmx\characters(arena) && wanted\family = Types\arena_to_ref_lmx\pointer(arena)
                     headed :@KernelLmx Walk\arena_type_to_ref_lmx\target(arena into)
@@ -2865,6 +2968,20 @@ immutable:
                         headed_fields :@KernelTypeFields (cast: (@KernelTypeFields) headed\storage)
                         if: headed_fields\family = Types\arena_to_ref_lmx\structure(arena)
                             return: 1
+                # an Array has no route into a pointer to its element («Without such a route, the conversion is rejected», LMX_semantics :229): the address of the element is written, `@x[0]`
+                # (html/LMX_grammar :745). A written text is the pointer to its first character, as in C: the refusal is for an Array named by a word or a path
+                if: given\family = Types\arena_to_ref_lmx\characters(arena) && wanted\family = Types\arena_to_ref_lmx\pointer(arena)
+                    element_of :@KernelLmx Walk\arena_type_to_ref_lmx\target(arena into)
+                    said_by :@KernelLmx Names\arena_slot\lookup(arena value)
+                    by_name :int (cast: (int) (Printer\arena_place\field(arena value) = Printer\field\atom))
+                    if: Printer\arena_place\field(arena value) = Printer\field\frame && said_by != 0 && Walk\lmx_text_to_int\among(said_by "\\") != 0
+                        by_name := 1
+                    if: by_name != 0 && element_of != 0 && element_of != Types\arena_to_ref_lmx\structure(arena)
+                        element_fields :@KernelTypeFields (cast: (@KernelTypeFields) element_of\storage)
+                        if: element_fields\family != Types\arena_to_ref_lmx\characters(arena)
+                            state\wanted := said_by
+                            Walk\state_rule_to_int\refuse(state "an Array is no pointer to its element: the address of the element is written, @x[0]")
+                            return: 0
                 # a number into a pointer is what the table says it is: its rows into an address are the only ones (`size_t` into `@`)
                 if: wanted\family = Types\arena_to_ref_lmx\pointer(arena) && Types\item_to_ref_lmx\numeric(from) != 0
                     bare_pointer :@KernelLmx Types\arena_to_ref_lmx\pointer(arena)
@@ -5494,7 +5611,11 @@ immutable:
                         state\top := state\top - 1U
                         state\callee := place_callee
                         state\wanted := place_wanted
-                        if: place_outcome = 0 && Walk\state_route_into_to_int\routed_into(state place_shown\type inner + 1U) = 0
+                        # the cell is popped, and the next question takes it again: the TYPE of the place is kept by itself
+                        place_type :@KernelLmx place_shown\type
+                        if: place_outcome = 0 && Walk\state_route_into_to_int\routed_into(state place_type inner + 1U) = 0
+                            if: Walk\state_route_into_to_int\filling(state place_type inner + 1U) != 0
+                                return: Walk\state_form_to_int\note(state "a value at the right of an Array fills it")
                             return: Walk\state_rule_to_int\refuse(state "the conversion table has no route from the TYPE of the value to the TYPE of the place")
                 # a store into a place of requirement `@Model` that a path names, a field of the graph or behind a pointer, is an admission too
                 if: Walk\lmx_text_to_int\among(name ":=") != 0 && length(body) = 2U && Printer\arena_place\field(arena inner) != Printer\field\atom
@@ -5759,6 +5880,10 @@ immutable:
                 if: array_type != 0 && array_status = 0
                     array_fields :@KernelTypeFields (cast: (@KernelTypeFields) array_type\storage)
                     if: array_fields\family = Types\arena_to_ref_lmx\characters(arena) && array_fields\target != 0
+                        # a declared Array takes its elements from a written list or from an Array; a value with no route into it is refused here as at any other place
+                        if: body_cells = 3U && Walk\state_route_into_to_int\routed_into(state array_type inner + 2U) = 0
+                            state\wanted := declared_name
+                            return: Walk\state_rule_to_int\refuse(state "the conversion table has no route from the TYPE of the initial value to the declared TYPE")
                         state\array_kind := array_type
                         return: Walk\state_slot_indent_text_to_int\array_local(state slot indent text)
                 word :@KernelLmx L1Graph\pointer_head\of(arena head)
@@ -8081,13 +8206,13 @@ immutable:
                         continue
                     shown :@WalkType Walk\state_to_ref_type\cell(state)
                     outcome := Walk\state_slot_out_to_int\type(state actuals + i shown)
-                    # an Array of the language written bare is its record in C, not its elements, and no rule says that a C function gets the elements: not written yet, `@text[0]` gives them
+                    # an Array of the language written bare is its record in C, not its elements, and no rule gives a C function the elements: refused as at any other place, `@text[0]` gives them
                     if: outcome = 0 && Printer\arena_place\field(arena actuals + i) = Printer\field\atom && Walk\lmx_system_to_int\c_function(callee_word arena) != 0
                         kept_wanted :@KernelLmx state\wanted
                         state\wanted := Names\arena_slot\lookup(arena actuals + i)
                         state\found := 0
                         if: state\wanted != 0 && Walk\state_to_int\find(state) = 1 && state\found != 0 && Walk\arena_type_to_int\array(arena state\found) != 0 && Walk\arena_type_to_int\pointer(arena state\found) = 0
-                            return: Walk\state_form_to_int\note(state "an Array where a C function takes its elements is not written yet (its first element is @name[0]): the Array")
+                            return: Walk\state_rule_to_int\refuse(state "an Array is no pointer to its element: the address of the element is written, @x[0]")
                         state\wanted := kept_wanted
                     i := i + 1U
                     walked := walked + 1U

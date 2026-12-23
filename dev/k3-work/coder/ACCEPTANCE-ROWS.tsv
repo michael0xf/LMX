@@ -1,3 +1,4 @@
 # rows for tools/lmx_dev/acceptance_cases.tsv, with the tests of dev/k3-work/coder/kernel-3/tests; a row of a name that the table has replaces it
 array_other_type	array_other_type.lm2	ArrayOtherType\run	0	elements of another TYPE are converted one by one
 array_fill	array_fill.lm2	ArrayFill\run	0	a single value fills every element, the length stays
+array_block_copy	array_block_copy.lm2	ArrayBlockCopy\run	0	a block copy

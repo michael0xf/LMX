@@ -209,3 +209,20 @@ reference as it resolves any other.
 - The price, to be measured: about two thousand lines more in the product's text, and their references resolved at
   a start.
 - The constant C row is {the entry, the number of its shape}; its place in the table is its number.
+
+## One table: the arena's native table as it stands (23 Dec, late; Opus's decision, taken)
+
+For an hour I accepted fifth's proposal of a dense sorted array beside the arena's table; fifth withdrew it and Opus
+decided against it, rightly:
+- **ONE table: the arena's native table that exists** (`Tables\arena_key\native_row`). Read in the code by fifth: a
+  copy carries the row, a join appends the donor's chain, a collection drops the row of a dead key. An array beside
+  it would have to learn all three anew.
+- Its linear walk goes: the index of names by address serves it unchanged; no second kind of index.
+- **The table does not hold its Structure alive**; my condition that it should is withdrawn. The book, :2239: «The
+  body address identifies the Structure and retains its native descriptor»: the Structure keeps the descriptor.
+  What I feared, an address given out again and found under an old row, cannot happen: the row of a dead key is
+  dropped by the collection.
+- A descriptor row and the body of a service are told apart by their record; the copier carries the whole
+  descriptor.
+- With the section above: the rows of this one table come from the product's saved text, each bound by a reference;
+  the guard by totals falls away with the ordinal.

@@ -9185,193 +9185,23 @@ immutable:
                     cells[index] := state\want_cell
                     needed[index] := state\want_required + 2 * state\want_context
                     index := index + 1U
-                # the buffers of the call that is being written are in the state while its actuals are written; a call among the actuals puts its own and gives these back
-                kept_names :@@ state\bind_names
-                kept_cells :@@ state\bind_cells
-                kept_values :@@ state\bind_values
-                kept_required :@int state\bind_required
-                kept_count :size_t state\bind_count
+                # the binding of this call is a record of this frame: a call among the actuals has its own
+                binding :c.CallBinding sys.c\zero(c.CallBinding)
+                binding\names := names
+                binding\cells := cells
+                binding\values := values
+                binding\required := needed
+                binding\count := counted
+                binding\group := group
                 kept_callee :@KernelLmx state\bind_callee
-                kept_group :@KernelLmx state\bind_group
-                state\bind_names := names
-                state\bind_cells := cells
-                state\bind_values := values
-                state\bind_required := needed
-                state\bind_count := counted
                 state\bind_callee := saved
-                state\bind_group := group
-                outcome :int Walk\state_slot_text_to_int\bind_write(state slot text)
-                state\bind_names := kept_names
-                state\bind_cells := kept_cells
-                state\bind_values := kept_values
-                state\bind_required := kept_required
-                state\bind_count := kept_count
+                outcome :int Walk\state_slot_binding_text_to_int\bind_write(state slot @binding text)
                 state\bind_callee := kept_callee
-                state\bind_group := kept_group
                 Memory\address\free(names)
                 Memory\address\free(cells)
                 Memory\address\free(values)
                 Memory\address\free(needed)
                 return: outcome
-            # the one ordered pass over the actuals of a call (html LMX_semantics 1127-1131), then the inputs in the order of their declaration: an actual `name := value` takes the input of that name among the DATA of
-            # the actual parent (none, or two with that name: a refusal); an actual with no label takes the next input after the last taken, which is right after a label that named the next input; after a label that
-            # broke the order it is a refusal (all remaining arguments must be named); an input taken twice, an actual beyond the last input: a refusal. An input that no actual took is filled: the active place of its
-            # owner, else its own graph place, else its ready number. 0 written; the note of the refusal otherwise; 2 where memory is short
-            bind_write:
-                arena :@KernelArena state\arena
-                holder :@KernelLmx (cast: (@KernelLmx) slot@)
-                actuals :@@ (cast: (@@) holder\storage)
-                saved :@KernelLmx state\bind_callee
-                group :@KernelLmx state\bind_group
-                counted :size_t state\bind_count
-                names :@@ state\bind_names
-                cells :@@ state\bind_cells
-                values :@@ state\bind_values
-                needed :@int state\bind_required
-                index :size_t 0U
-                while: index < counted
-                    values[index] := 0
-                    index := index + 1U
-                next :size_t 0U
-                ordered :int 1
-                k :size_t 0U
-                while: k < length(holder)
-                    # a Mix mark inside a string stands after the literal as a cell of its own and belongs to that string (grammar 2.8.3): it is no actual
-                    if: (Printer\arena_place\field(arena actuals + k) = Printer\field\mark || Printer\arena_place\field(arena actuals + k) = Printer\field\string_mark || Printer\arena_place\field(arena actuals + k) = Printer\field\disabled_mark || Printer\arena_place\field(arena actuals + k) = Printer\field\comment || Walk\state_slot_to_int\disabled(state actuals + k) != 0)
-                        k := k + 1U
-                        continue
-                    labelled_actual :int 0
-                    if: Printer\arena_place\field(arena actuals + k) = Printer\field\frame && Walk\lmx_text_to_int\among(Names\arena_slot\lookup(arena actuals + k) ":=") != 0
-                        pair :@KernelLmx (cast: (@KernelLmx) (actuals + k)@)
-                        if: length(pair) = 2U && Printer\arena_place\field(arena (cast: (@@) pair\storage)) = Printer\field\atom
-                            labelled_actual := 1
-                    target :size_t 0U
-                    value_cell :@@ actuals + k
-                    if: labelled_actual != 0
-                        label_pair :@KernelLmx (cast: (@KernelLmx) (actuals + k)@)
-                        label :@KernelLmx Names\arena_slot\lookup(arena (cast: (@@) label_pair\storage))
-                        value_cell := (cast: (@@) label_pair\storage) + 1
-                        target := counted
-                        probe :size_t 0U
-                        while: probe < counted
-                            if: (cast: (@KernelLmx) names[probe]) = label
-                                target := probe
-                            probe := probe + 1U
-                        if: target >= counted
-                            state\wanted := label
-                            return: Walk\state_rule_to_int\refuse(state "the call names an input the method does not have")
-                        if: target != next
-                            ordered := 0
-                    else:
-                        if: ordered = 0
-                            return: Walk\state_rule_to_int\refuse(state "an unnamed actual follows a named one of another position")
-                        target := next
-                        if: target >= counted
-                            return: Walk\state_rule_to_int\refuse(state "the call gives more actuals than the method has inputs")
-                    if: values[target] != 0
-                        state\wanted := Names\arena_slot\lookup(arena (cast: (@@) names[target]))
-                        return: Walk\state_rule_to_int\refuse(state "the call gives one input twice")
-                    values[target] := value_cell
-                    next := target + 1U
-                    k := k + 1U
-                absent_mask :size_t 0U
-                at :size_t 0U
-                while: at < counted
-                    formal_name :@KernelLmx (cast: (@KernelLmx) names[at])
-                    formal_cell :@@ (cast: (@@) cells[at])
-                    if: formal_name = 0
-                        return: Walk\state_form_to_int\note(state "autofill_formal")
-                    if: at != 0U && LowerOut\text_word_to_int\add(text ", ") != 0
-                        return: 2
-                    # a `required` input that no actual supplies: «For a direct call the translator refuses a call that does not supply a `required` input» (html LMX_semantics 1171)
-                    if: values[at] = 0 && (needed[at] & 1) != 0
-                        state\wanted := formal_name
-                        return: Walk\state_rule_to_int\refuse(state "the call does not supply a required input")
-                    if: values[at] != 0
-                        formal_model :@KernelLmx Walk\state_model_to_ref_lmx\of_cell(state 0 formal_cell)
-                        if: formal_model != 0 && Walk\state_admission_to_int\admits(state formal_model (cast: (@@) values[at])) = 0
-                            state\wanted := formal_name
-                            return: Walk\state_form_to_int\note(state "a pointer place takes a target of its Model's own layout: this one is not told to be one")
-                        if: Walk\state_route_to_int\routed(state formal_cell (cast: (@@) values[at])) = 0
-                            state\wanted := formal_name
-                            return: Walk\state_rule_to_int\refuse(state "the conversion table has no route from the TYPE of the actual to the TYPE of the input")
-                        closes :int Walk\state_into_value_text_to_int\opening(state Walk\state_formal_to_ref_lmx\declared(state formal_cell) (cast: (@@) values[at]) text)
-                        if: closes < 0
-                            return: 2
-                        named_part :int Walk\state_slot_text_to_int\node(state values[at] text)
-                        if: named_part != 0
-                            return: named_part
-                        while: closes > 0
-                            LowerOut\text_char_to_int\put(text ')')
-                            closes := closes - 1
-                    else:
-                        # the sources of an own place in order (semantics 17.3.2, #binding-autofill): an explicit actual (above), a value from an active frame for the same lexical declaration, a ready initial
-                        # value, and the ordinary unresolved state, here zero; a place of another declaration that has the same name is not taken (a caller's value needs `context:`)
-                        state\wanted := formal_name
-                        active :int 0
-                        if: Walk\state_to_int\find(state) = 1
-                            declared_in :@KernelLmx state\first_owner
-                            while: declared_in != 0 && declared_in != group && declared_in\parent != 0 && Modifiers\arena_name_to_int\modifier(arena Names\arena_address\lookup(arena (cast: (@) declared_in))) != 0
-                                declared_in := declared_in\parent
-                            active := (cast: (int) (declared_in = group))
-                        # an input under `context:` with no value of its own has no third source: no place of the graph holds it («`uninit:T` remains», LMX_semantics.en.md:2169); the fourth is the caller's place of the
-                        # same name (CONTEXT-INPUT-20261221.md, step 1)
-                        from_context :int 0
-                        if: active = 0 && (needed[at] & 2) != 0
-                            from_context := Walk\state_cell_to_int\valueless(state formal_cell)
-                            if: from_context < 0
-                                return: Walk\state_rule_to_int\refuse(state "context: with a name and no TYPE")
-                        if: active != 0
-                            filled :int named()
-                            if: filled != 0
-                                return: filled
-                        if: active = 0 && from_context != 0
-                            looked :int Walk\state_cell_size_name_to_int\context_source(state group at formal_name text)
-                            if: looked != 0
-                                return: looked
-                        if: active = 0 && from_context = 0
-                            state\want_name := 0
-                            state\want_on := 1
-                            state\want_at := at
-                            stood :size_t 0U
-                            Walk\state_container_cell_size_to_int\before(state group 0 @stood)
-                            state\want_on := 0
-                            state\want_cell := formal_cell
-                            # an input that the call leaves out and that is a place of the graph with a value reads that place at the call (the author, 21 December: the graph is the memory of the program; a group of
-                            # literal places only is its constants, which stay the literals): the declared value is only what the graph was built with
-                            state\path_owner := group
-                            # the input that the read is made for names itself in the loud refusal of a place the graph does not hold
-                            state\want_name := formal_name
-                            graph_part :int graph_input()
-                            if: graph_part < 0
-                                computed_value :@@ Walk\state_default_to_ref\value(state formal_cell)
-                                if: computed_value != 0
-                                    if: at > 63U
-                                        return: Walk\state_form_to_int\note(state "a computed declared value of an input past the sixty-fourth")
-                                    absent_mask := absent_mask | ((cast: (size_t) 1U) << at)
-                                    if: LowerOut\text_char_to_int\put(text '0') != 0
-                                        return: 2
-                                else:
-                                    initial_part :int initial()
-                                    if: initial_part != 0
-                                        return: initial_part
-                            else:
-                                if: graph_part != 0
-                                    return: graph_part
-                    at := at + 1U
-                if: Walk\state_default_to_int\any(state group) != 0
-                    if: at != 0U && LowerOut\text_word_to_int\add(text ", ") != 0
-                        return: 2
-                    if: LowerOut\text_number_to_int\write(text absent_mask) != 0 || LowerOut\text_char_to_int\put(text 'U') != 0
-                        return: 2
-                state\callee := saved
-                state\want_at := at
-                outcome :int hidden()
-                if: outcome != 0
-                    return: outcome
-                if: LowerOut\text_char_to_int\put(text ')') != 0
-                    return: 2
-                return: 0
             # whether the body of the method that is called (state bind_callee) names the input called state want_name: «Операция получает те значения, которые действительно требуются её контракту»
             # (html/LMX_semantics.ru.md:558). An input that the body never names is not required by its contract, so the graph is not read for it. 1 where the body names it, or where that cannot be told
             # (no method, memory short); 0 where no cell of the body is named by it. Every cell of the body is looked at once, every level, with a stack of the walk's own
@@ -10255,6 +10085,172 @@ immutable:
                 if: bare = 0 && LowerOut\text_char_to_int\put(text ')') != 0
                     return: 2
                 if: LowerOut\text_word_to_int\add(text "[0]") != 0
+                    return: 2
+                return: 0
+        ---
+        state_slot_binding_text_to_int:
+            state :@WalkState
+            slot :@@
+            binding :@CallBinding
+            text :@LowerText
+            return: int
+            # the one ordered pass over the actuals of a call (html LMX_semantics 1127-1131), then the inputs in the order of their declaration: an actual `name := value` takes the input of that name among the DATA of
+            # the actual parent (none, or two with that name: a refusal); an actual with no label takes the next input after the last taken, which is right after a label that named the next input; after a label that
+            # broke the order it is a refusal (all remaining arguments must be named); an input taken twice, an actual beyond the last input: a refusal. An input that no actual took is filled: the active place of its
+            # owner, else its own graph place, else its ready number. 0 written; the note of the refusal otherwise; 2 where memory is short
+            bind_write:
+                arena :@KernelArena state\arena
+                holder :@KernelLmx (cast: (@KernelLmx) slot@)
+                actuals :@@ (cast: (@@) holder\storage)
+                saved :@KernelLmx state\bind_callee
+                group :@KernelLmx binding\group
+                counted :size_t binding\count
+                names :@@ binding\names
+                cells :@@ binding\cells
+                values :@@ binding\values
+                needed :@int binding\required
+                index :size_t 0U
+                while: index < counted
+                    values[index] := 0
+                    index := index + 1U
+                next :size_t 0U
+                ordered :int 1
+                k :size_t 0U
+                while: k < length(holder)
+                    # a Mix mark inside a string stands after the literal as a cell of its own and belongs to that string (grammar 2.8.3): it is no actual
+                    if: (Printer\arena_place\field(arena actuals + k) = Printer\field\mark || Printer\arena_place\field(arena actuals + k) = Printer\field\string_mark || Printer\arena_place\field(arena actuals + k) = Printer\field\disabled_mark || Printer\arena_place\field(arena actuals + k) = Printer\field\comment || Walk\state_slot_to_int\disabled(state actuals + k) != 0)
+                        k := k + 1U
+                        continue
+                    labelled_actual :int 0
+                    if: Printer\arena_place\field(arena actuals + k) = Printer\field\frame && Walk\lmx_text_to_int\among(Names\arena_slot\lookup(arena actuals + k) ":=") != 0
+                        pair :@KernelLmx (cast: (@KernelLmx) (actuals + k)@)
+                        if: length(pair) = 2U && Printer\arena_place\field(arena (cast: (@@) pair\storage)) = Printer\field\atom
+                            labelled_actual := 1
+                    target :size_t 0U
+                    value_cell :@@ actuals + k
+                    if: labelled_actual != 0
+                        label_pair :@KernelLmx (cast: (@KernelLmx) (actuals + k)@)
+                        label :@KernelLmx Names\arena_slot\lookup(arena (cast: (@@) label_pair\storage))
+                        value_cell := (cast: (@@) label_pair\storage) + 1
+                        target := counted
+                        probe :size_t 0U
+                        while: probe < counted
+                            if: (cast: (@KernelLmx) names[probe]) = label
+                                target := probe
+                            probe := probe + 1U
+                        if: target >= counted
+                            state\wanted := label
+                            return: Walk\state_rule_to_int\refuse(state "the call names an input the method does not have")
+                        if: target != next
+                            ordered := 0
+                    else:
+                        if: ordered = 0
+                            return: Walk\state_rule_to_int\refuse(state "an unnamed actual follows a named one of another position")
+                        target := next
+                        if: target >= counted
+                            return: Walk\state_rule_to_int\refuse(state "the call gives more actuals than the method has inputs")
+                    if: values[target] != 0
+                        state\wanted := Names\arena_slot\lookup(arena (cast: (@@) names[target]))
+                        return: Walk\state_rule_to_int\refuse(state "the call gives one input twice")
+                    values[target] := value_cell
+                    next := target + 1U
+                    k := k + 1U
+                absent_mask :size_t 0U
+                at :size_t 0U
+                while: at < counted
+                    formal_name :@KernelLmx (cast: (@KernelLmx) names[at])
+                    formal_cell :@@ (cast: (@@) cells[at])
+                    if: formal_name = 0
+                        return: Walk\state_form_to_int\note(state "autofill_formal")
+                    if: at != 0U && LowerOut\text_word_to_int\add(text ", ") != 0
+                        return: 2
+                    # a `required` input that no actual supplies: «For a direct call the translator refuses a call that does not supply a `required` input» (html LMX_semantics 1171)
+                    if: values[at] = 0 && (needed[at] & 1) != 0
+                        state\wanted := formal_name
+                        return: Walk\state_rule_to_int\refuse(state "the call does not supply a required input")
+                    if: values[at] != 0
+                        formal_model :@KernelLmx Walk\state_model_to_ref_lmx\of_cell(state 0 formal_cell)
+                        if: formal_model != 0 && Walk\state_admission_to_int\admits(state formal_model (cast: (@@) values[at])) = 0
+                            state\wanted := formal_name
+                            return: Walk\state_form_to_int\note(state "a pointer place takes a target of its Model's own layout: this one is not told to be one")
+                        if: Walk\state_route_to_int\routed(state formal_cell (cast: (@@) values[at])) = 0
+                            state\wanted := formal_name
+                            return: Walk\state_rule_to_int\refuse(state "the conversion table has no route from the TYPE of the actual to the TYPE of the input")
+                        closes :int Walk\state_into_value_text_to_int\opening(state Walk\state_formal_to_ref_lmx\declared(state formal_cell) (cast: (@@) values[at]) text)
+                        if: closes < 0
+                            return: 2
+                        named_part :int Walk\state_slot_text_to_int\node(state values[at] text)
+                        if: named_part != 0
+                            return: named_part
+                        while: closes > 0
+                            LowerOut\text_char_to_int\put(text ')')
+                            closes := closes - 1
+                    else:
+                        # the sources of an own place in order (semantics 17.3.2, #binding-autofill): an explicit actual (above), a value from an active frame for the same lexical declaration, a ready initial
+                        # value, and the ordinary unresolved state, here zero; a place of another declaration that has the same name is not taken (a caller's value needs `context:`)
+                        state\wanted := formal_name
+                        active :int 0
+                        if: Walk\state_to_int\find(state) = 1
+                            declared_in :@KernelLmx state\first_owner
+                            while: declared_in != 0 && declared_in != group && declared_in\parent != 0 && Modifiers\arena_name_to_int\modifier(arena Names\arena_address\lookup(arena (cast: (@) declared_in))) != 0
+                                declared_in := declared_in\parent
+                            active := (cast: (int) (declared_in = group))
+                        # an input under `context:` with no value of its own has no third source: no place of the graph holds it («`uninit:T` remains», LMX_semantics.en.md:2169); the fourth is the caller's place of the
+                        # same name (CONTEXT-INPUT-20261221.md, step 1)
+                        from_context :int 0
+                        if: active = 0 && (needed[at] & 2) != 0
+                            from_context := Walk\state_cell_to_int\valueless(state formal_cell)
+                            if: from_context < 0
+                                return: Walk\state_rule_to_int\refuse(state "context: with a name and no TYPE")
+                        if: active != 0
+                            filled :int Walk\state_slot_text_to_int\named(state slot text)
+                            if: filled != 0
+                                return: filled
+                        if: active = 0 && from_context != 0
+                            looked :int Walk\state_cell_size_name_to_int\context_source(state group at formal_name text)
+                            if: looked != 0
+                                return: looked
+                        if: active = 0 && from_context = 0
+                            state\want_name := 0
+                            state\want_on := 1
+                            state\want_at := at
+                            stood :size_t 0U
+                            Walk\state_container_cell_size_to_int\before(state group 0 @stood)
+                            state\want_on := 0
+                            state\want_cell := formal_cell
+                            # an input that the call leaves out and that is a place of the graph with a value reads that place at the call (the author, 21 December: the graph is the memory of the program; a group of
+                            # literal places only is its constants, which stay the literals): the declared value is only what the graph was built with
+                            state\path_owner := group
+                            # the input that the read is made for names itself in the loud refusal of a place the graph does not hold
+                            state\want_name := formal_name
+                            graph_part :int Walk\state_slot_text_to_int\graph_input(state slot text)
+                            if: graph_part < 0
+                                computed_value :@@ Walk\state_default_to_ref\value(state formal_cell)
+                                if: computed_value != 0
+                                    if: at > 63U
+                                        return: Walk\state_form_to_int\note(state "a computed declared value of an input past the sixty-fourth")
+                                    absent_mask := absent_mask | ((cast: (size_t) 1U) << at)
+                                    if: LowerOut\text_char_to_int\put(text '0') != 0
+                                        return: 2
+                                else:
+                                    initial_part :int Walk\state_slot_text_to_int\initial(state slot text)
+                                    if: initial_part != 0
+                                        return: initial_part
+                            else:
+                                if: graph_part != 0
+                                    return: graph_part
+                    at := at + 1U
+                if: Walk\state_default_to_int\any(state group) != 0
+                    if: at != 0U && LowerOut\text_word_to_int\add(text ", ") != 0
+                        return: 2
+                    if: LowerOut\text_number_to_int\write(text absent_mask) != 0 || LowerOut\text_char_to_int\put(text 'U') != 0
+                        return: 2
+                state\callee := saved
+                state\want_at := at
+                outcome :int Walk\state_slot_text_to_int\hidden(state slot text)
+                if: outcome != 0
+                    return: outcome
+                if: LowerOut\text_char_to_int\put(text ')') != 0
                     return: 2
                 return: 0
     end: Walk

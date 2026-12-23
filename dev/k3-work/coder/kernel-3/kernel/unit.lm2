@@ -430,7 +430,10 @@ immutable:
                                     if: r0one != 0
                                         r0held :@@ (cast: (@@) r0one\storage)
                                         r0held[0] := state\form_statement[0]
-                                        r0shown :@KernelLmx Printer\arena_structure\text(arena r0one)
+                                        # a text for a person: by the Writer; where it has none in the base grammar, the note says so and keeps its statement line
+                                        r0shown :@KernelLmx Writer\arena_structure\text(arena r0one)
+                                        if: r0shown = 0
+                                            r0shown := Names\arena_bytes_count\intern(arena "no text in the base grammar" 27U)
                                         if: r0shown != 0
                                             r0chars :@char (cast: (@char) r0shown\storage)
                                             LowerOut\text_word_to_int\add(r0line "|S|")
@@ -1472,7 +1475,10 @@ immutable:
                             if: one != 0
                                 held :@@ (cast: (@@) one\storage)
                                 held[0] := slot[0]
-                                shown :@KernelLmx Printer\arena_structure\text(state\arena one)
+                                # a text for a person: by the Writer; where it has none in the base grammar, the note says so and keeps its statement line
+                                shown :@KernelLmx Writer\arena_structure\text(state\arena one)
+                                if: shown = 0
+                                    shown := Names\arena_bytes_count\intern(state\arena "no text in the base grammar" 27U)
                                 if: shown != 0
                                     shown_chars :@char (cast: (@char) shown\storage)
                                     LowerOut\text_char_to_int\put(line '|')
@@ -1560,7 +1566,10 @@ immutable:
                         if: one != 0
                             held :@@ (cast: (@@) one\storage)
                             held[0] := state\form_statement[0]
-                            shown :@KernelLmx Printer\arena_structure\text(state\arena one)
+                            # a text for a person: by the Writer; where it has none in the base grammar, the note says so and keeps its statement line
+                            shown :@KernelLmx Writer\arena_structure\text(state\arena one)
+                            if: shown = 0
+                                shown := Names\arena_bytes_count\intern(state\arena "no text in the base grammar" 27U)
                             if: shown != 0
                                 shown_chars :@char (cast: (@char) shown\storage)
                                 LowerOut\text_word_to_int\add(line "|S|")

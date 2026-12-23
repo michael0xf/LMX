@@ -1,0 +1,133 @@
+immutable:
+    Calls:
+        import: @layout
+        Body :: @(Calls\body_data)
+        Host :: @(Calls\host_data)
+        # THE ONE SIGNATURE BY WHICH A NATIVE METHOD IS CALLED FROM OUTSIDE ITS C (fable_pc, 23 December; agreed with mac): the places of the actuals, the place of the
+        # result, the place of a failure; it answers the method's own status. The writer of a unit makes one such thunk for each distinct C signature
+        Thunk :: @(Calls\thunk_data)
+        thunk_data:
+            actuals :@@
+            result :@
+            failure :@
+            return: int
+        body_data:
+            arena :@KernelArena
+            lexical :@KernelLmx
+            result :@int
+            return: int
+        host_data:
+            lexical :@KernelLmx
+            return: int
+        # the root of the graph that a body's `lexical` stands in: the top of its chain of parents, 0 where lexical is 0 (the address entry of a method, CORE.md:66, :71, :205)
+        lexical_graph:
+            lexical :@KernelLmx
+            return: @KernelLmx
+            root:
+                top :@KernelLmx lexical
+                while: top != 0 && top\parent != 0
+                    top := top\parent
+                return: top
+        ---
+        # THE ROW OF A NATIVE METHOD in the constant table of a unit: found by the chain of cell indices from the root of the graph to the method, the rows sorted by
+        # it (a shorter chain that begins another stands before it). No name is kept for a running program, and nothing is added to the record of a Structure
+        rows_count_chain_depth:
+            rows :@KernelNativeRow
+            count :size_t
+            chain :@size_t
+            depth :size_t
+            return: @KernelNativeRow
+            find:
+                if: rows = 0 || chain = 0 || depth = 0U
+                    return: 0
+                low :size_t 0U
+                high :size_t count
+                while: low < high
+                    middle :size_t (low + (high - low) / 2U)
+                    row :@KernelNativeRow rows + middle
+                    at :size_t 0U
+                    while: at < depth && at < row\depth && row\chain[at] = chain[at]
+                        at := at + 1U
+                    if: at = depth && at = row\depth
+                        return: row
+                    if: at = row\depth || (at < depth && row\chain[at] < chain[at])
+                        low := middle + 1U
+                    else:
+                        high := middle
+                return: 0
+        ---
+        # the call of a row: the method's status; 1 and nothing called where the row holds no thunk
+        row_actuals_result_failure:
+            row :@KernelNativeRow
+            actuals :@@
+            result :@
+            failure :@
+            return: int
+            call:
+                if: row = 0 || row\thunk = 0
+                    return: 1
+                thunk :@Thunk (cast: (@Thunk) row\thunk)
+                return: thunk(actuals result failure)
+        ---
+        arena_graph_body:
+            arena :@KernelArena
+            graph :@KernelLmx
+            body :@Body
+            return: int
+            put:
+                if: arena = 0 || graph = 0 || body = 0
+                    return: 1
+                if: Arena\arena_address\held_value(arena, (cast: (@byte) graph)) = 0
+                    return: 1
+                return: install()
+            install:
+                # the native entry of this graph in the table of this arena
+                entry :@KernelLmx RuntimeRecords\arena_parent_count\create_shape(arena, graph, sizeof(NativeEntryFields) / sizeof(@))
+                if: entry = 0
+                    return: 1
+                fields :@NativeEntryFields (cast: (@NativeEntryFields) entry\storage)
+                fields\body := RuntimeRecords\arena_value_to_ref_ref\make(arena body)
+                if: fields\body = 0
+                    return: 1
+                return: Tables\arena_key_value\native(arena graph entry)
+            ---
+        arena_graph_row_result:
+            arena :@KernelArena
+            @KernelLmx: graph row
+            result :@int
+            return: int
+            call:
+                if: arena = 0 || graph = 0 || result = 0
+                    return: 1
+                if: row = 0
+                    if: length(graph) = 0U
+                        result@ := 0
+                        return: 0
+                    return: 2
+                body_value :@ 0
+                if: Tables\row_body\read(row @body_value) != 0
+                    return: 1
+                body :@Body (cast: (@Body) body_value)
+                if: body = 0
+                    return: 1
+                return: body(arena parent(graph) result)
+            ---
+        arena_graph_result:
+            arena :@KernelArena
+            graph :@KernelLmx
+            result :@int
+            return: int
+            invoke:
+                if: arena = 0 || arena\root = 0 || graph = 0 || result = 0
+                    return: 1
+                return: arena_graph_row_result\call(arena graph Tables\arena_key\native_row(arena graph) result)
+            ---
+        entry_lexical:
+            entry :@Host
+            lexical :@KernelLmx
+            return: int
+            invoke:
+                if: entry = 0
+                    return: 1
+                entry(lexical)
+                return: 0

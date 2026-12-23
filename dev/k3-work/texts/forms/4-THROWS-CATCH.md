@@ -1,0 +1,91 @@
+# 4. `throws:`, `throw:`, `catch:` (texts, 23 December 2026)
+
+Blocks 96 and 98. 77 and 78 stop at the same word, but they need the matrix operators first. `S` is `html/LMX_semantics.en.md`. **D** is mine, not his. The kernel was read, not run.
+
+**What he did not name:** hidden formals that carry a failure out of a method, the same means by which the kernel already passes the places of an outer owner. No unwinding of the stack, no record, no table at run.
+
+## His sentences
+
+- S:1673 «`throws` lists failure names, not exception types. For each declared name a caller provides a `catch` or declares outward propagation in its own `throws`; otherwise the call is rejected.»
+- S:1686 «The copied fields become its failure description; the written `copy` record remains in the graph.» S:1690 «Every selected operation exposes its finite list of recoverable failures at `target\throws`».
+- S:1694 the arguments of `throw` «are evaluated before the current activation is exited under the cleanup rules. The call does not return its ordinary result. The selected catch container receives the payload in its DATA
+  with the same argument mapping and checks used by an ordinary call.»
+- S:1696 «Its named handler bodies are skipped on the initial straight-line pass. A delivered failure selects only the corresponding body; normal completion then continues after the entire catch container.» So a handler
+  written before the call leads to the call again.
+- S:1703 «A block's handler covers calls in its nested statement bodies … it may be written after the call. … Automatic delivery has one handler for a given name at a block level, including across separate catch containers.»
+- S:1705 «throwing the same name again from the selected handler proceeds to the enclosing calling context instead of re-entering that handler.»
+- S:1723 delivery «enters the selected handler point without adding an ordinary call activation, preserving the surrounding `return`, `break`, and `continue` targets.»
+
+## What the method takes and gives in C (D)
+
+A method with `throws:` gets one hidden formal more, `lm_f :@size_t`: 0, or the number of the failure in the method's own list, from 1. For each value a failure carries it gets one more, the address of a place of the TYPE of that
+value. `throw:` writes them and returns; the C result is then 0 and nobody reads it.
+
+```c
+int l_Greeting_checkedGreeting_<hash>(int value, size_t *lm_f, int *lm_f2_0) {   /* 1 RetryGreeting, 2 SkipGreeting(value) */
+    if (value == 0) { *lm_f = 1U; return 0; }
+    if (value < 0)  { *lm_f2_0 = value; *lm_f = 2U; return 0; }
+    return value;
+}
+```
+
+The caller has the places as locals, sets `lm_f` to 0 before the call and asks it after. A failure it handles is a jump to the handler; one it declares itself is written into its own `lm_f` under the number of ITS list, and it returns.
+L1 has the label and the jump: `l1_label`, `l1_jump` (`l1_emit_stmt.lm2:751`). `Hello\run`, its first block:
+
+```c
+{   goto after_1;                              /* the straight pass goes round the handlers */
+  retry_1: first = 1;
+  after_1: ;
+    lm_c = 0U; l_Greeting_checkedGreeting_<hash>(first, &lm_c, &lm_v2_0);
+    if (lm_c == 1U) goto retry_1;
+    if (lm_c == 2U) { badValue = lm_v2_0; goto skip_3; }   /* the outer block's catch */
+}
+```
+
+The whole of `Hello\run` written so by hand in C and compiled here by TinyCC and by clang gives 12 with four calls, and for `first := -3` one call and `observed` −3.
+
+## What is known at translation
+
+- The list: the names under `throws:`, and for `copy(@X)` the fields of X, at any depth of such copies. X may be a list or the `throws` of a method.
+- The TYPEs of the values: from the `throw:` statements of the method, and for a name that comes from below, from the method it calls.
+- The handler of each name at each call: the `catch` containers of the block of the call, wherever they stand in it, then of the block around it, to the body of the method. In a handler the search for its own name begins
+  outside its block (S:1705).
+- A `throw:` leaves its own method (S:1694), so the `catch` of the same body does not take it.
+
+## Where in the kernel
+
+- `Builder\arena_word_to_int\statement` tells the words of statements: `throw`, `throws`, `catch` join them. Today `throws:` is walked as a call, and the refusal is `call_method throws`.
+- `walk.lm2` `statement` (`:3458`): `throws:` writes nothing; `catch:` writes the jump, the bodies with their labels and the end; `throw:` the stores and the return.
+- The call: the hidden formals stand after those of the owners (`hidden`, `:9212` for the call, `:5143` for the header).
+- **Where a call that can fail may stand:** a statement of its own; the whole right side of `:=`, of `x :T …` and of `return:`; an arm of a `?:` in one of these. There nothing is computed after it, so one question after the
+  statement is enough. Inside a larger expression (`5 / f()`, `f() + g()`) the rest would be computed with a result that is none: not written yet.
+- The interpreter: a flow `thrown` beside `broken` and `returned` (`interpreter.lm2:13`); the state holds the name and the values. `state_structure_to_int\walked` looks among its own cells for the handler, fills the places of
+  its `catch`, runs the body and goes on with the cell after the container; without one the flow goes outward, through `called` too.
+
+## Refused by name
+
+By his sentences, `errors`: a name of the called method that the caller neither catches nor declares; a `throw:` of a name that is not in the method's `throws`; two handlers of one name at one block level; more values than the
+`catch` has places. Not written yet, `unwritten`: `throws expression`, as above; `throws pointer`, a call through a pointer, whose TYPE does not say the list; `throws entry`, a method with `throws` as an entry of the unit;
+`throws payload`, two `throw:` of one name with values of different TYPEs, or a named value; `throws operator`, the list of an operator (77, 78); `catch call`, `C\catch\Name(args)`; `finally`; the implicit failures.
+
+## Cases
+
+| Block | What | Value |
+| --- | --- | --- |
+| 96 | `LazyConditional\run()` | 42 |
+| — | the same with the condition 0, the caller catches `NotChosen` | the handler runs, once |
+| — | the same, the caller neither catches nor declares it | refused, `errors` |
+| 98 | `Hello\run()` changed to give `first * 10 + second` | 12: each handler once, each call twice |
+| — | the same with `first := -3` | `observed` is −3; the second block is not reached |
+| — | a handler written after the call; one with `break` in a loop (S:1204, `Stop`) | goes on after it; leaves the loop |
+| — | a handler that throws its own name again | goes to the caller, not into itself |
+| — | all of them interpreted | the same |
+
+42 is the book's; the rest is mine from his rules. **Two programs are not right:** `e096` calls `LazyConditional\run()`, which declares `NotChosen`, and neither catches nor declares it, so by S:1673 the call must be rejected; it needs a
+`catch`. `e098` compares nothing.
+
+**The gate:** no source of the kernel has these words as statements, so its C stays byte for byte.
+
+## Slices
+
+1. `throws`, `throw` and the outward path, without values: 96. 2. `catch`: 98 without `SkipGreeting(value)`. 3. The values: 98 whole. Each native and interpreted together.

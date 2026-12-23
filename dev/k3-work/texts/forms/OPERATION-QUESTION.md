@@ -14,6 +14,9 @@ The kernel was read, not run; the C values were asked of the C compiler of this 
 - S:607 «The common type is determined from available operands by the ordinary rules, including contextual literal conversion.»
 - S:2312 «the result keeps the low bits, so with `a :int 2147483647` the sum `a + 1` is `-2147483648`».
 
+- The machine's operation as the base case: «все встроенные математические операторы имеют привелегию которую не имеют кастомные операторы. Построитель графа знает встроенные в ядро операторы»
+  (`LMX_blog/2026-12-12-type-counts-template-structure.md:105`). A program's own implementation of a sign the kernel has is meant by him: «все операторы мы будем делать расширяемыми» (`2026-12-08-square-operation-first.md:30`).
+
 ## (a) Who decides today
 
 There are two rules, not three. **The fold and the interpreter already ask one method**, `K static.lm2:903` `arena_sign_left_right_result_to_int\applied` (`fold.lm2:134, 151`; `interpreter.lm2:672, 1075`): it chooses
@@ -61,7 +64,8 @@ Operations\arena_sign_use_left_right_answer_to_int\typed
 OperandAsked:     type      the TYPE; for a number as written, that of its ROW of the table, the radix counted
                   written   0 typed, 1 an integer as written, 2 a fraction as written
 OperationAnswer:  common    T: the TYPE both sides are converted to, an `lmx` descriptor read from the table of pairs; for a shift the promoted left side; 0 where the sides stay as they are (a pointer moved)
-                  method    the implementation: 0 the machine's own operation, else the Structure of the method (always 0 in this slice)
+                  method    the implementation: 0 the machine's own operation, else the Structure of the method (always 0 in this slice);
+                            later found by the ordered pair of the operand TYPEs first, and by `common` where no branch stands for the pair
                   result    the TYPE of the result
                   rule      the rule in words, for the refusal, as `state\rule` has it today
 returns           0 answered; 1 refused by a rule; 2 not written yet; 3 open: both sides as written, computed exactly

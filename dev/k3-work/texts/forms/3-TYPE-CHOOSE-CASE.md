@@ -1,5 +1,7 @@
 # 3. `type(x)` as a value, `choose` and `case` (texts, 23 December 2026)
 
+**Accepted by fable_pc and `opus`** the same day; slice 2 is written by texts.
+
 Blocks 58, 105, 107, 103, 104, and 106. `S` is `html/LMX_semantics.en.md`, `G` the grammar. **D** is mine, not his. The kernel was read, not run.
 
 **What he did not name:** nothing in slices 1 and 2. Slice 3: a library method that gives a running program the address of a shared description.
@@ -36,7 +38,7 @@ takes that path already: `case` and `double` are Structures with a method below 
 ## Slice 2: `choose(type(x))` as a step (58, 105, the last line of 107)
 
 - **The question «which branch of this owner has this TYPE»** is one method, `Modifiers\arena_owner_type_to_ref_lmx\branch`: `case` is a modifier, and the walk, the interpreter and later the operators by TYPE
-  (step 2 of fable_pc's OPERATOR-BY-TYPE-20261223.md) ask the same. It goes through the `case` Structures that stand directly in the owner, in order, and through their children; the head of a child is read as a TYPE
+  (step 2 of fable_pc's OPERATOR-BY-TYPE-20261223.md) ask the same. How the branches of a SIGN are reached from its record in `sys.operators` is not said here: the record holds the address of a method (S:590), no Structure of branches. It goes through the `case` Structures that stand directly in the owner, in order, and through their children; the head of a child is read as a TYPE
   word, and the first with the same description is the answer (`Admission\arena_left_right_to_int\same`, so that `uint` and `uint32_t` are one).
 - **The walk**, `state_step_to_int\advance`: a step without a name refuses with `path_noname` (`walk.lm2:7626`). A group of one call `choose` whose name no visible declaration takes is this step: the actual gives the TYPE, the
   branch becomes the container, and the path goes on. A program's own `choose` is a call that runs: `path_computed`, not written.
@@ -77,10 +79,8 @@ knows; `choose structure`; `choose pointer`, a pointer or an Array, for which he
 255 and the one description of 103 are the book's; the rest is mine from his rules. `e107` prints nothing of what it computes: it should compare both results with 2.0. **The gate:** no source of the kernel has `choose` or `type(`, so
 its C stays byte for byte.
 
-## For the author, two gaps
+## Decided by fable_pc
 
-1. A branch for a Structure, `case: Point: …`, is chosen by `satisfies`. 2. Against what: the Structure `Point` that the program declares elsewhere under that name, or the branch itself, its own fields? 3. The first would read the
-   name as `int:` is read; the second needs no other `Point`.
-
-1. On 13 December you wrote `struct\choose(type(a) type(b))\field` beside `struct\choose(type(a))\choose(type(b))\field`. 2. The book shows no `case` for two TYPEs. 3. Is a branch for two TYPEs a branch inside a branch
-   (`case: int: case: double: …`), so that the three forms reach one place?
+1. **A branch for a Structure**, `case: Point: …`: its head is read as a TYPE, as the head `int:` is, and `satisfies` checks the TYPE of the value against that Structure. One rule for every branch: the head names a TYPE.
+2. **A `case` for two TYPEs** is a branch inside a branch, `case: int: case: double: …`. His first form of 13 December, `struct\choose(type(a))\choose(type(b))\field` (`LMX_blog/2026-12-13-choose-ordered-types.md:6-8`), is that by the rule
+   above, and he wrote the other two beside it as the same selection. So `choose` with several TYPEs is the same steps in order: `choose several` has its rule and is only not written yet.

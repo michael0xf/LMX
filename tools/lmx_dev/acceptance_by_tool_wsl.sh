@@ -110,6 +110,12 @@ else
     ( cd "$folder" && ulimit -v $((1212 * 1024)) && exec timeout 900 "$TOOL" "$folder/sources/recipe.lm2" "$folder/sources" "$folder/sources/program.lm2" "$folder/product" > "$folder/tool.out" 2> "$folder/tool.err" )
 fi
 told=$?
+# 14: the translator wrote a unit that its own reader refuses: a fault of the translator, never an expected refusal; FAIL, counted apart
+if [ "$told" = 14 ]; then
+    said=$(grep -h -m 1 "translator wrote" "$folder/tool.out" "$folder/tool.err" 2> /dev/null | cut -c1-240)
+    result "FAIL the translator's own fault: ${said:-the tool exited 14}"
+    exit 0
+fi
 # refused:N - the source is one the translator must refuse with its exit N (15: a form this kernel does not translate, such as a check it would have to execute)
 case "$expected" in
     refused:*)
@@ -206,7 +212,8 @@ awk -F'\t' '{ printf "%-26s | %s\n", $1, $2 }' "$OUT/results.tsv"
 pass=$(awk -F'\t' '$2 == "PASS"' "$OUT/results.tsv" | wc -l)
 refused=$(awk -F'\t' '$2 ~ /^REFUSED/' "$OUT/results.tsv" | wc -l)
 tccfail=$(awk -F'\t' '$2 ~ /^TCC/' "$OUT/results.tsv" | wc -l)
-failed=$(awk -F'\t' '$2 ~ /^FAIL/' "$OUT/results.tsv" | wc -l)
+failed=$(awk -F'\t' '$2 ~ /^FAIL/ && $2 !~ /^FAIL the translator/' "$OUT/results.tsv" | wc -l)
+own=$(awk -F'\t' '$2 ~ /^FAIL the translator/' "$OUT/results.tsv" | wc -l)
 na=$(awk -F'\t' '$2 ~ /^N\/A/' "$OUT/results.tsv" | wc -l)
 known=$(awk -F'\t' '$2 ~ /^KNOWN RED/' "$OUT/results.tsv" | wc -l)
 echo "--- what the tool refused, every first line once with its count:"
@@ -215,5 +222,5 @@ awk -F'\t' '$2 ~ /^REFUSED/ { sub(/^REFUSED /, "", $2); print $2 }' "$OUT/result
 sh "$HERE/win32_check.sh" "$OUT" "tool=$(dirname "$TOOL")/lmx.c" "callback=$OUT/callback/product/lmx.c" "executor_mail=$OUT/executor_mail/product/lmx.c" \
     "held_bytes=$OUT/held_bytes/product/lmx.c" "deadline_expiry=$OUT/deadline_expiry/product/lmx.c"
 win32=$?
-echo "=== $pass of $total PASS; $failed ran with another exit; $tccfail not built by TinyCC; $refused refused by the tool; $known known red; $na not applicable"
+echo "=== $pass of $total PASS; $failed ran with another exit; $tccfail not built by TinyCC; $refused refused by the tool; $known known red; $na not applicable; the translator's own fault: $own"
 [ "$pass" = "$((total - na))" ] && [ "$total" != 0 ] && [ "$win32" = 0 ]

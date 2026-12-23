@@ -1,0 +1,12 @@
+include: "<stddef.h>"
+
+# The smallest program that writes the book's success := 1 in user code (haiku, 23 December 2026, for fifth; html/LMX_semantics.en.md :2974, :3055:
+# "only user code sets success ... success = 1 is sufficient to stop the Thread at the end of the turn"). The form is written as the book gives it.
+# The entry is SuccessProbe\run; a whole answer is the first lines of the translator and the exit of the program.
+SuccessProbe:
+    import: @layout
+    return: int
+    run:
+        success := 1
+        return: 0
+end: SuccessProbe

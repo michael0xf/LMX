@@ -1,0 +1,104 @@
+include: "<stddef.h>"
+include: "<stdlib.h>"
+include: "<string.h>"
+
+# The floating readers Memory\text_end_to_double, Memory\text_end_to_float and Memory\text_end_to_ldouble on hexadecimal spellings,
+# with decimal spellings beside them. A row gives a spelling, the value it must read to (compared bit for bit, so -0.0 and 0.0
+# differ) and the offset where the spelling must end. Run returns 0 where every row agrees; otherwise it returns the number of
+# the first row that does not agree, counted in the order of run. Linux reads the rows with strtod (C99); Windows reads them
+# with the win branch of memory.lm2, where msvcrt's strtod would stop at the x.
+HexFloatText:
+    import: @layout
+    return: int
+    # a double spelling: the value it must read to, and the length it must be read to
+    double_row:
+        text :@char
+        value :double
+        length :size_t
+        return: int
+        run:
+            end :@char text
+            read :double Memory\text_end_to_double\parse(text @end)
+            if: c.memcmp(@read @value sizeof(double)) != 0 || end != text + length
+                return: 1
+            return: 0
+        ---
+    # a float spelling: the value it must read to, and the length it must be read to
+    float_row:
+        text :@char
+        value :float
+        length :size_t
+        return: int
+        run:
+            end :@char text
+            read :float Memory\text_end_to_float\parse(text @end)
+            if: c.memcmp(@read @value sizeof(float)) != 0 || end != text + length
+                return: 1
+            return: 0
+        ---
+    # a long double spelling: the value it must read to, and the length it must be read to
+    ldouble_row:
+        text :@char
+        value :ldouble
+        length :size_t
+        return: int
+        run:
+            end :@char text
+            read :ldouble Memory\text_end_to_ldouble\parse(text @end)
+            if: c.memcmp(@read @value sizeof(ldouble)) != 0 || end != text + length
+                return: 1
+            return: 0
+        ---
+    run:
+        # the hexadecimal rows, the first with the sign, the point, the exponent and the upper-case letters of the specification
+        if: HexFloatText\double_row\run("0x1.8p1" 3.0 7U) != 0
+            return: 1
+        if: HexFloatText\double_row\run("0x.8p0" 0.5 6U) != 0
+            return: 2
+        if: HexFloatText\double_row\run("0x1p-3" 0.125 6U) != 0
+            return: 3
+        if: HexFloatText\double_row\run("-0x1.8p+1" -3.0 9U) != 0
+            return: 4
+        if: HexFloatText\double_row\run("0xABC.DEFp4" 43981.93359375 11U) != 0
+            return: 5
+        # a 20-digit mantissa: the ulonglong keeps 16 digits and the rest set the sticky bit; the decimal spelling of the same
+        # value (23 digits) is read by the decimal reader and must agree
+        if: HexFloatText\double_row\run("0x123456789ABCDEF01234p0" 8.596805828370696e+22 24U) != 0
+            return: 6
+        if: HexFloatText\double_row\run("85968058283706962416180" 8.596805828370696e+22 23U) != 0
+            return: 7
+        # the ties: an exact half between 1.0 and its successor is 1.0 (even), and a dropped digit above the half is not
+        if: HexFloatText\double_row\run("0x1.00000000000008p0" 1.0 20U) != 0
+            return: 8
+        if: HexFloatText\double_row\run("0x1.000000000000081p0" 1.0000000000000002220446049250313080847263336181640625 21U) != 0
+            return: 9
+        if: HexFloatText\double_row\run("0x1.00000000000008001p0" 1.0000000000000002220446049250313080847263336181640625 23U) != 0
+            return: 10
+        if: HexFloatText\double_row\run("0X1P+1" 2.0 6U) != 0
+            return: 11
+        if: HexFloatText\double_row\run("+0x1p0" 1.0 6U) != 0
+            return: 12
+        if: HexFloatText\double_row\run("-0x0p0" -0.0 6U) != 0
+            return: 13
+        # no hexadecimal digit: the 0 alone is read
+        if: HexFloatText\double_row\run("0x" 0.0 1U) != 0
+            return: 14
+        # the spelling stops at the first byte that is not part of it
+        if: HexFloatText\double_row\run("0x1p-3 " 0.125 6U) != 0
+            return: 15
+        # decimal spellings, read as before
+        if: HexFloatText\double_row\run("0.5" 0.5 3U) != 0
+            return: 16
+        if: HexFloatText\double_row\run("-2.5e-1" -0.25 7U) != 0
+            return: 17
+        # the float and long double readers go through the same reader
+        if: HexFloatText\float_row\run("0x1.8p1" 3.0f 7U) != 0
+            return: 18
+        if: HexFloatText\float_row\run("-0x1.8p+1" -3.0f 9U) != 0
+            return: 19
+        if: HexFloatText\ldouble_row\run("0x1.8p1" 3.0L 7U) != 0
+            return: 20
+        if: HexFloatText\ldouble_row\run("0x.8p0" 0.5L 6U) != 0
+            return: 21
+        return: 0
+    ---

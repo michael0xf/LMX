@@ -30,8 +30,12 @@ a printed line. The tool's launch method runs on every translation, so the line 
 | A | `build:` with `stage :int 0` declared inside `Tool`, under its `immutable:` | REFUSED, exit 11. The first line is `every method is walked, for:`; the cause is the third line: `the place is immutable: nothing writes it (LMX_semantics :1548) stage`, `in immutable\Tool\arena_launch\run` | not reached | not reached |
 | B | `ToolBuild:` block of its own, with `build:` and `stage :int 0`, outside `immutable:`; the method writes `ToolBuild\build\stage` | translated, exit 0 | translated, exit 0; printed `tool record probe: the stage read back is 1` | translated, exit 0; printed `tool record probe: the stage read back is 1` |
 
-Variant B: the generation-2 and generation-3 C texts differ (`cmp`): the changed kernel is not yet a fixed point after one step of the
-translator that has the change (the j156 tool does not have it). Whether generation 4 equals generation 3 was not run.
+Correction (after the walk finding of mac-opus): both generations of variant B were WALKS, not whole translations. Generation 2 says
+`every method is walked, for: the kernel of the graph is not the program's own` (the j156 tool's C beside it is not the changed kernel); generation 3
+says `every method is walked, for: the program is the tool itself`. A walk writes only what the program reaches (63725 and 63770 lines of C).
+So the difference of the two C texts is a property of the walk, not a disagreement of the translators, and no fixed-point statement follows from it.
+What stands: the text of the `ToolBuild` block is the same in both and holds `stage :int 0` from the source; the tool built from generation 2 prints
+the value 1 and translates hello_probe.lm2 (exit 0).
 
 Note on the hello program: the repository has no `tests/hello`; `hello_probe.lm2` (a one-line program, `HelloProbe\run`) stands for it.
 

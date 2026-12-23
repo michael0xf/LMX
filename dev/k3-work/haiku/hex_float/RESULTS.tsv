@@ -1,0 +1,6 @@
+case	tree (kernel memory.lm2 on top of ff6642667e777d071f13a0533cb344d6a1255cbb)	linux_exit	windows_exit	note
+hex_float (HexFloatText\run, tests/hex_float_text.lm2, 21 rows)	mended (dev/k3-work/haiku/hex_float/lmx-dev/kernel-3/kernel/memory.lm2)	0	0	every row agrees on both systems; Windows harness of the reader: 0x1.8p1=3 end 7, 0x.8p0=0.5 end 6, 0x1p-3=0.125 end 6, -0x1.8p+1=-3 end 9, 0xABC.DEFp4=43981.93359375 end 11, 0x1.8=0 end 1 (same bits as Linux)
+hex_float (same program)	unmodified ff6642667e777d071f13a0533cb344d6a1255cbb	0	1	row 1 (0x1.8p1 must read 3.0) fails on Windows: msvcrt strtod reads 0 and stops at the x
+literal_typed (LiteralTypedCheck\run, lmx-dev/kernel-3/tests/literal_typed.lm2)	mended	0	0	the acceptance case passes on Windows (it exited 20 before)
+literal_typed (same program)	unmodified ff6642667e777d071f13a0533cb344d6a1255cbb	0	20	the baseline: exit 20 is the plain double hex check (literal_typed.lm2 lines 54-56)
+literal_typed (same program)	control: mended, but win text_end_to_double forced to strtod (float and long keep the hex reader)	0	20	the double path alone decides exit 20; a float-and-long-only mend would leave it at 20

@@ -1,0 +1,76 @@
+include: "<stddef.h>"
+
+# Probe of the three items that wait for issue 15 (notes, not cases of sljit_int.lm2): what the emitter answers for each one.
+# The emitter writes up to four formals, literals up to 2147483647 and operands only at depths below 32; for anything else it gives
+# code 0 and fault 15. The run returns the mask of the items that gave exactly that answer: 1 five formals, 2 the literal 2147483648,
+# 4 nesting depth 33; 7 when all three did. Codes 2 to 14 are the steps that failed before the answers were read.
+Probe:
+    g_five:
+        int: a b c d e
+        return: int
+        five:
+            return: a + b + c + d + e
+    ---
+    g_big:
+        int: a b
+        return: int
+        big:
+            return: 2147483648
+    ---
+    g_deep33:
+        int: a b
+        return: int
+        deep33:
+            return: (((((((((((((((((((((((((((((((((a)))))))))))))))))))))))))))))))))
+
+SljitWait:
+    import: @layout
+    node_word:
+        structure :@KernelLmx
+        word :@char
+        return: @KernelLmx
+        named:
+            return: SljitEmit\node_word\named(structure word)
+    ---
+    return: int
+    run:
+        arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+        source :@char "Probe:\n    g_five:\n        int: a b c d e\n        return: int\n        five:\n            return: a + b + c + d + e\n    ---\n    g_big:\n        int: a b\n        return: int\n        big:\n            return: 2147483648\n    ---\n    g_deep33:\n        int: a b\n        return: int\n        deep33:\n            return: (((((((((((((((((((((((((((((((((a)))))))))))))))))))))))))))))))))\nProbe\\g_five\\five(1, 2, 3, 4, 5)\nProbe\\g_big\\big(1, 2)\nProbe\\g_deep33\\deep33(1, 2)\n"
+        text :@KernelLmx (cast: (@KernelLmx) Literal\arena_bytes_count\text(arena source Memory\text\measure(source)))
+        graph :@KernelLmx sys.fromLmx(arena text)
+        if: graph = 0
+            return: 2
+        made :@KernelLmx sys.translate(graph)
+        if: made = 0
+            return: 3
+        answer :@SysTranslateFields (cast: (@SysTranslateFields) made\storage)
+        if: length(answer\errors) != 0U || answer\l1 = 0
+            return: 4
+        lowered :@KernelLmx sys.fromLmx(arena answer\l1)
+        if: lowered = 0
+            return: 5
+        probe :@KernelLmx SljitWait\node_word\named(lowered "Probe")
+        if: probe = 0
+            return: 6
+        mask :int 0
+        fault :int 0
+        group_five :@KernelLmx SljitWait\node_word\named(probe "g_five")
+        if: group_five = 0
+            return: 10
+        code_five :@ SljitEmit\method\compile(group_five, SljitWait\node_word\named(group_five "five"), @fault)
+        if: code_five = 0 && fault = 15
+            mask := mask + 1
+        group_big :@KernelLmx SljitWait\node_word\named(probe "g_big")
+        if: group_big = 0
+            return: 12
+        code_big :@ SljitEmit\method\compile(group_big, SljitWait\node_word\named(group_big "big"), @fault)
+        if: code_big = 0 && fault = 15
+            mask := mask + 2
+        group_deep33 :@KernelLmx SljitWait\node_word\named(probe "g_deep33")
+        if: group_deep33 = 0
+            return: 14
+        code_deep33 :@ SljitEmit\method\compile(group_deep33, SljitWait\node_word\named(group_deep33 "deep33"), @fault)
+        if: code_deep33 = 0 && fault = 15
+            mask := mask + 4
+        return: mask
+end: SljitWait

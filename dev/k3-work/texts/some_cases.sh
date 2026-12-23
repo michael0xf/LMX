@@ -2,6 +2,7 @@
 # some_cases.sh NAME PARTS case ...: the named cases of the table (main's, with my rows) on the build build/texts/NAME, in PARTS that run at the same time, 2 places each
 cd "$(git rev-parse --show-toplevel)" || exit 2; B=$PWD/build/texts; N=${1:?}; P=${2:?}; shift 2; T=$B/$N.some.tsv
 awk -F'\t' 'NR==FNR{if($0 !~ /^#/ && NF){r[$1]=$0; k[++n]=$1} next} /^#/{print; next} ($1 in r){print r[$1]; d[$1]=1; next} {print} END{for(i=1;i<=n;i++) if(!(k[i] in d)) print r[k[i]]}' dev/k3-work/texts/ACCEPTANCE-ROWS.tsv tools/lmx_dev/acceptance_cases.tsv > "$T"
+set -- $(printf '%s\n' "$@" | awk '!s[$0]++')
 for c in "$@"; do cut -f1 "$T" | grep -qx "$c" || { echo "no case $c"; exit 2; }; done
 i=0
 while [ $i -lt $P ]; do

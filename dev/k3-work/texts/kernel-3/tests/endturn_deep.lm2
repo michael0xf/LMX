@@ -1,0 +1,28 @@
+include: "<stddef.h>"
+
+# sys.endturn three calls deep: the turn ends there, no statement after any of the calls is reached, and the program answers 0 as a turn that ended
+EndturnThree:
+    return: int
+    run:
+        sys.endturn()
+        return: 3
+EndturnTwo:
+    return: int
+    run:
+        EndturnThree\run()
+        c.exit(4)
+        return: 4
+EndturnOne:
+    return: int
+    run:
+        EndturnTwo\run()
+        c.exit(5)
+        return: 5
+EndturnDeep:
+    import: @layout
+    return: int
+    run:
+        EndturnOne\run()
+        c.exit(6)
+        return: 6
+end: EndturnDeep

@@ -1,0 +1,16 @@
+include: "<stddef.h>"
+
+# expect: translate (both branches write `a` before the read)
+Unset14:
+    import: @layout
+    ---
+    return: int
+    run:
+        a :int
+        c :int
+        c := 1
+        if: c = 1
+            a := 1
+        else:
+            a := 2
+        return: a

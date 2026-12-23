@@ -1,0 +1,10 @@
+include: "<stddef.h>"
+
+# expect: refused 11 (the read is the first use: no assignment stands before it)
+Unset02:
+    import: @layout
+    ---
+    return: int
+    run:
+        a :int
+        return: a

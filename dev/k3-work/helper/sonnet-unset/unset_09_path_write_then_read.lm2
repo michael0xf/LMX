@@ -1,0 +1,13 @@
+include: "<stddef.h>"
+
+# expect: translate (`p := @b` gives p a value; `p@ := 6` writes through it; then the read of b)
+Unset09:
+    import: @layout
+    ---
+    return: int
+    run:
+        b :int
+        p :@int
+        p := @b
+        p@ := 6
+        return: b

@@ -1,0 +1,12 @@
+include: "<stddef.h>"
+
+# expect: refused 11 (the read inside the branch comes first in the text; no write precedes it)
+Unset18:
+    import: @layout
+    ---
+    return: int
+    run:
+        a :int
+        if: 1 = 1
+            return: a
+        return: 0

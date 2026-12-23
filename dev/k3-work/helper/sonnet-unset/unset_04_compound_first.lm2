@@ -1,0 +1,11 @@
+include: "<stddef.h>"
+
+# expect: refused 11 (`+=` reads the local first; no assignment stands before it)
+Unset04:
+    import: @layout
+    ---
+    return: int
+    run:
+        a :int
+        a += 1
+        return: a

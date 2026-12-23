@@ -1,0 +1,12 @@
+include: "<stddef.h>"
+
+# expect: translate (`sizeof(a)` is no read of `a`)
+Unset16:
+    import: @layout
+    ---
+    return: int
+    run:
+        a :int
+        n :size_t
+        n := sizeof(a)
+        return: 0

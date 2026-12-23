@@ -1,0 +1,17 @@
+include: "<stddef.h>"
+
+# expect: translate (the address of the local is handed to a call before the read: the call gives it a value)
+Unset05:
+    import: @layout
+    set:
+        p :@int
+        return: int
+        it:
+            p@ := 5
+            return: 0
+    ---
+    return: int
+    run:
+        b :int
+        r :int set\it(p := @b)
+        return: b

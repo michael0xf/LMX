@@ -1,0 +1,15 @@
+include: "<stddef.h>"
+
+# expect: translate (`i` is given 0 first; `a` is written in the loop body, before the read after the loop)
+Unset12:
+    import: @layout
+    ---
+    return: int
+    run:
+        a :int
+        i :int
+        i := 0
+        while: i < 2
+            a := i
+            i := i + 1
+        return: a

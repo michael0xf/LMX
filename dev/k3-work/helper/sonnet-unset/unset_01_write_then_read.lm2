@@ -1,0 +1,11 @@
+include: "<stddef.h>"
+
+# expect: translate (a value is given before the read, in the text)
+Unset01:
+    import: @layout
+    ---
+    return: int
+    run:
+        a :int
+        a := 3
+        return: a

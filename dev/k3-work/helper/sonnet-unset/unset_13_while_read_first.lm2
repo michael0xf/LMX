@@ -1,0 +1,12 @@
+include: "<stddef.h>"
+
+# expect: refused 11 (the read in the while condition comes first in the text; the write is in the body)
+Unset13:
+    import: @layout
+    ---
+    return: int
+    run:
+        a :int
+        while: a < 3
+            a := 3
+        return: 0

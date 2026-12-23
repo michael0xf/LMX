@@ -1,0 +1,16 @@
+include: "<stddef.h>"
+
+# expect: refused 11 (`a` is read as the named actual `v := a` before any value is given to it)
+Unset15:
+    import: @layout
+    take:
+        v :int
+        return: int
+        it:
+            return: v
+    ---
+    return: int
+    run:
+        a :int
+        r :int take\it(v := a)
+        return: r

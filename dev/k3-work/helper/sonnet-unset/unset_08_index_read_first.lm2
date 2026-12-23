@@ -1,0 +1,12 @@
+include: "<stddef.h>"
+
+# expect: refused 11 (the index `i` is read in `arr[i]` before any value is given to `i`)
+Unset08:
+    import: @layout
+    ---
+    return: int
+    run:
+        i :int
+        arr :[2]int
+        arr[0] := 1
+        return: arr[i]

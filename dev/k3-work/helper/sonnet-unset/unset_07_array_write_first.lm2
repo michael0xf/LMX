@@ -1,0 +1,11 @@
+include: "<stddef.h>"
+
+# expect: translate (the element is written by `a[0] :=` before the read)
+Unset07:
+    import: @layout
+    ---
+    return: int
+    run:
+        arr :[2]int
+        arr[0] := 4
+        return: arr[0]

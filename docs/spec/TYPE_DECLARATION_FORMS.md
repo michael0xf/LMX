@@ -150,8 +150,8 @@ promotion rule.
 
 ## 2. Composed types retain their order
 
-The leftmost prefix is outermost. Pointer depth and Array rank are limited by
-available resources. Consecutive empty or sized Array prefixes describe
+The leftmost prefix is outermost. Pointer depth is limited by
+available resources, and Array rank by [`size_t`](ARRAY_STORAGE.en.md#array-limits). Consecutive empty or sized Array prefixes describe
 logical axes of one flat Array; they do not construct a tree of row objects. Constructing a permanent type uses its shared description; resolving a computed type creates a frame-local description. Neither action by itself allocates the arrays or pointees described.
 
 | Requirement | Named declaration | Composition |

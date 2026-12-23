@@ -43,13 +43,13 @@
     },
     {
       "path": "ARRAY_STORAGE.en.md",
-      "bytes": 55954,
-      "sha256": "c1b308062a27a61c2530c16d364aaad334ff4a409a03e8d62c9cfe1422a9e060"
+      "bytes": 57323,
+      "sha256": "1c45ae1e32b16a785844608d4b0d0b6a17779796e14329fbf34ac37d1fd09519"
     },
     {
       "path": "ARRAY_STORAGE.ru.md",
-      "bytes": 91970,
-      "sha256": "4223c4d0434a8c36a65fbdb16fdd87d9d5cf9d794b24caac13fe8ae3226a8609"
+      "bytes": 94120,
+      "sha256": "d14743c6f1dbed0b58cbf79afc93ebac2c5284a96a524a65aac55efa3dabf937"
     },
     {
       "path": "ARROW_EXAMPLES.md",
@@ -68,8 +68,8 @@
     },
     {
       "path": "CORE.md",
-      "bytes": 93303,
-      "sha256": "71c6e5952124d12764fbbd2e7efc6733ce9d898b670fa42d017d121ae789a784"
+      "bytes": 93410,
+      "sha256": "8c64f4a3c3cdbadb1450d79711d27f1f2c9cba08dc2e82bddca73d1f85c2f88b"
     },
     {
       "path": "CORE_FUNCTIONS.md",
@@ -178,23 +178,23 @@
     },
     {
       "path": "LMX_semantics.en.md",
-      "bytes": 536450,
-      "sha256": "e12dfc5f5c57e908d116769439032a75306363052bd9b1bb3ad60f1046fd3a25"
+      "bytes": 536531,
+      "sha256": "2f72b692550072def8e84d3876f7a46543b15abde89a831d10eb27a669e43c6c"
     },
     {
       "path": "LMX_semantics.ru.md",
-      "bytes": 908594,
-      "sha256": "077af1d9901f74aa653e11574466c06f027868b331b250a031cc4b25c98b7d0e"
+      "bytes": 908660,
+      "sha256": "5ad1ccaef8791c35609b5155e15f1ca325460f9f0397a963ac3f4822177561d7"
     },
     {
       "path": "LMX_semantics_guide.en.md",
-      "bytes": 108005,
-      "sha256": "f3586377a6dd42f7efbdfe97aa7c09bff5211a2f42d5b38df8d9ea30268f4215"
+      "bytes": 108086,
+      "sha256": "cbca1e206b2f4bbed28ccc792405576ae05a183009ea86bc396385536d0a4900"
     },
     {
       "path": "LMX_semantics_guide.ru.md",
-      "bytes": 181563,
-      "sha256": "f836ef3d5f6016a2daabd6c44f3a74ed28ef7e692f64941390404ffba214ed77"
+      "bytes": 181628,
+      "sha256": "650f867baba44aaabfb0c29365a48ac7fd4895a56d78bef63d3831645c2e114a"
     },
     {
       "path": "MONADIC_OPERATIONS.md",
@@ -293,8 +293,8 @@
     },
     {
       "path": "TYPE_DECLARATION_FORMS.md",
-      "bytes": 49781,
-      "sha256": "87e1d67ddef0fd4c0f41152f6a2b9e88a17879812569320fbab13dbc0b6f2e30"
+      "bytes": 49829,
+      "sha256": "fb80c91ef9d3ed8a6249a4846e682e1550e6c2140d03e06ab36852e6b3c0ad0a"
     },
     {
       "path": "TYPE_REFERENCES.md",

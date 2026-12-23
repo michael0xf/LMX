@@ -61,7 +61,7 @@ The kernel builds itself, with generations 2 and 3 equal; this alone does not pr
 | 4 | **One parser, one grouper, one reading of a TYPE.** P0 reads the square brackets as written structure. One semantic grouper serves every consumer of an Expression. A TYPE is read the same way at every place. | §1, §5 · [grammar](../../html/LMX_grammar.en.md) · [grouping](EXPRESSION_ALGORITHM.md#single-parser-and-grouper) · [type forms](TYPE_DECLARATION_FORMS.md) |
 | 5 | **Names are canonical strings.** A name lives in the table `{address → name}`; the address is the address of the slot. There are no numeric codes of names or of operations. | [names](kernel-implementation.en.md#names) · [tables](kernel-implementation.en.md#tables) |
 | 6 | **The Lmx header is flat:** `parent`, `length`, `storage`. Native descriptors and the reserve of a dynamic Array live in arena tables found by address. The compiler adds nothing to a compiled Structure. | §2.3 · [Lmx](kernel-implementation.en.md#lmx) · [native](kernel-implementation.en.md#native) |
-| 7 | **Sizes come from counts.** Fields, formals, methods, paths, depths and ranks have no fixed limit. | [obligation K09 of the plan reference](../../work_plan.md#clean-gate) |
+| 7 | **Sizes come from counts.** Fields, formals, methods, paths and depths have no fixed limit. The number of axes of an Array is [bounded by `size_t`](ARRAY_STORAGE.en.md#array-limits). | [obligation K09 of the plan reference](../../work_plan.md#clean-gate) |
 | 8 | **The sources are L2 and L3.** L1 and C are generated. C declarations are printed by receivers from records written in LMX. | [L2 machine contract](L2_spec_en.md#lowlevel-abi) · [§0.5](#c-declarations) |
 | 9 | **One owner of memory and one root.** One logical arena belongs to a Message. R0 is the root method of an L3 Thread under the supervising stub: it has no DATA and no user arguments, and the pointer to the graph is its local. The first build has this owner and this root in their smallest form; mail, scheduling, saving of a Thread and collection extend them and replace nothing. | §7 · [program entry](../../html/LMX_semantics.en.md#root-entry) · [arena](kernel-implementation.en.md#arena) |
 
@@ -840,7 +840,7 @@ an operation of finished records and a built-in sign becomes its value when it c
 graph then writes a method, looking names up back and up and returning each node's TYPE to its caller. Besides the
 parser's material there is no working graph, no log beside the graph, no second grouping, and, outside the tool
 named [above](#no-graph-as-code), no code that writes code that builds the graph. Checks are elementary: the parser refuses only what it cannot read, the walk only where
-it cannot write code, native L2 checks nothing, and interpreted L2 and L3 check no more than the JVM does; that is
+it cannot write code, the checks of native L2 while running are cheap, and interpreted L2 and L3 check no more than the JVM does; that is
 the maximum ([the author's words, 18 December 2026](../../LMX_blog/2026-12-18-parser-builds-material-builder-builds-the-clean-graph.md)).
 The temporary bootstrap translated the documented language; its limits never
 shaped the kernel ([the author's words, 16 December 2026](../../LMX_blog/2026-12-16-elementary-structures-one-pass-reader.md)).

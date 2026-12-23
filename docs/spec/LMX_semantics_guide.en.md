@@ -368,8 +368,7 @@ the pointer in d itself. The first example does not allocate storage; `sys.resiz
 resize. There is no header copy, proxy, write-back, or special assignment.
 
 Ordinary typed dereferences and paths permit reference/function-pointer writes; restricting changes
-to a bare Structure name does not restrict a path. Pointer depth and array rank are arbitrary finite
-values; address lifetime remains ordinary. [Exact form](L2_spec_en.md#get-descriptor).
+to a bare Structure name does not restrict a path. Pointer depth is an arbitrary finite value, and the number of axes of an array is [bounded by `size_t`](ARRAY_STORAGE.en.md#array-limits); address lifetime remains ordinary. [Exact form](L2_spec_en.md#get-descriptor).
 
 
 <a id="get-type-descriptor"></a>

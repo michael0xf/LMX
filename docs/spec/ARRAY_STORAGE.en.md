@@ -743,20 +743,33 @@ A field declared `entries :[]@` receives a copy of the elements in its own stora
 places; `.:` retains its separate selected-slice broadcasting contract.
 
 <a id="array-lengths"></a>
-**Lengths.** Assignment to an Array does what its initialization does ([the author, 23 December 2026](../../LMX_blog/2026-12-23-array-lengths-of-receiver-and-source.md)).
+**Lengths and axes.** One check serves initialization, assignment, a group assignment and an input of a method ([the author, 23 December 2026](../../LMX_blog/2026-12-23-array-lengths-of-receiver-and-source.md)). A source is taken where it corresponds to the receiver in exactly one way. An ambiguous correspondence is refused.
 
-- A receiver of a fixed length takes an Array of exactly that length. Any other length, shorter or longer, is refused.
-- A receiver without a fixed length takes an Array of any length, and its length becomes the length of the source.
-- A receiver with several written extents takes a flat Array of exactly as many elements as they hold: `[2][3]int` takes six and refuses five and seven.
-- Axes that are written on both sides have to be the same: `[3][2]int` does not take `[2][3]int`, though the count is six in both.
-- A source is taken where it corresponds to the receiver in exactly one way. An ambiguous correspondence is refused.
+The elements always go in the order of memory. The source's own grouping must not contradict the extents written in the receiver. The grouping of a written list is its nested groups; the grouping of a typed Array is its axes. A flat source has no grouping, so the receiver's extents part its elements.
 
-These follow from the [rules of initialization](../../html/LMX_semantics.en.md#sized-array-requirements) and are not the author's words about assignment:
+1. The source is rectangular: groups of one level have the same number of parts.
+2. From the outermost level inward, a written extent of the receiver equals the source's number of groups. An open axis takes any number.
+3. Where the source has no more groups, or the receiver is at its last axis, the number of elements in one group equals the product of the receiver's remaining written extents. With an open axis among them, the number is divisible by that product exactly.
 
-- Every written extent has to hold exactly. An unspecified extent is found by exact division: `[][3]int` takes six elements and refuses five. Nothing is cut and nothing is filled up.
-- The change of length and backing is the one `sys.resize` makes; the descriptor stays the same.
+Nothing is cut and nothing is filled up. Examples:
 
-The translator refuses a wrong length where it knows both. L3 and the L2 interpreter check a length that is known only when the program runs. Compiled L2 makes this check too, and it has to be cheap ([the author, 23 December 2026](../../LMX_blog/2026-12-23-native-check-within-ten-percent.md)).
+| Receiver | Source | Answer |
+| --- | --- | --- |
+| `[3]int` | an Array of another length | Refused. |
+| `[]int` | an Array of any length | Taken; the length becomes the length of the source. |
+| `[2][3]int` | a flat Array of six elements | Taken. Five or seven elements are refused. |
+| `[][3]int` | a flat Array of six elements | Taken; the open extent is 2. Five elements are refused. |
+| `[][3]int` | `[2][3]int` | Taken. |
+| `[2][3]int` | `[][3]int` | Taken when the open extent is 2, checked when the program runs. |
+| `[2][3]int` | `[3][2]int` | Refused: the written extents differ. |
+| `[2][3]int`, `[][3]int` | `[][]int` | Refused: six elements may be 2 by 3 or 3 by 2. |
+
+The TYPE and the descriptor of the receiver stay the same. Where its length changes, length and backing change as `sys.resize` changes them. In a group assignment every pair is checked before the first store.
+
+What is constant on both sides is decided at translation. A number known only when the program runs is compared once for the assignment, in L3, in the L2 interpreter and in compiled L2; this check has to be cheap ([the author, 23 December 2026](../../LMX_blog/2026-12-23-native-check-within-ten-percent.md)).
+
+<a id="array-limits"></a>
+**Limits.** An Array has at most `sizeof(size_t) * CHAR_BIT - 1` axes: 63 with a 64-bit `size_t`, 31 with a 32-bit one. Every axis counts. The product of the extents is at most `SIZE_MAX / sizeof(T)`; it is checked by division before each multiplication ([the author, 23 December 2026](../../LMX_blog/2026-12-23-array-axes-and-size-limits.md)). A zero extent is looked for first: such an Array has no elements, whatever the order of its axes. A computed number of axes or extent is checked before anything is allocated.
 
 If allocating storage for an Array copy fails, the operation raises the system failure `OutOfMemory()` with no arguments. During call preparation this happens before the argument is written to DATA. The caller handles `OutOfMemory` with an ordinary `catch` or declares it in its own `throws` to propagate it. [Failure handling](LMX_semantics.en.md#exceptions)
 

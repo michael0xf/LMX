@@ -275,3 +275,4 @@ arrays_growth_int_m07	single/arrays_growth_int_m07.lm2	Cell\run	refused:11	sys.r
 arrays_growth_pointer_m14	single/arrays_growth_pointer_m14.lm2	Cell\run	refused:11	sys.resize is not written in native code yet
 arrays_growth_structure_m20	single/arrays_growth_structure_m20.lm2	Cell\run	refused:11	sys.resize is not written in native code yet
 arrays_pointer_depth_m11	single/arrays_pointer_depth_m11.lm2	Cell\run	refused:15	a pointer of depth 2 to int declared by a count, not written yet
+prototype_result	prototype_result.lm2	PrototypeResult\run	0	a prototype line that declares a result is written into the C

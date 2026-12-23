@@ -70,3 +70,22 @@ Then count again with the kernel's modules in the graph, so that the 180 and the
 Written since the first count: comments, «no value», locals with no value, block declarations in CODE, imported TYPE names (the walk's lookup), strings, casts, callees and paths
 through `immutable:` blocks. **Next: the block formals.**
 
+## The third count (08:01, with the kernel's modules joined; block formals, the walk's TYPE heads, `@` over a path, procedures)
+
+**1484 bodies, 458 reach `return`** (was 425 of 1488). What stops the rest, largest first:
+
+| bodies | what stops there |
+| ---: | --- |
+| 198 | a dereference of a null pointer (the count's zero arguments, an artefact) |
+| 192 | a place of this TYPE |
+| 180 | **`sizeof(…)`** is read as a call of a method `sizeof`: it was hidden behind earlier refusals |
+| 179 | calls into C (`c.strlen` 49, `c.calloc` 32, `c.lmx_thread_current` 29, `c.puts` 28, `c.getenv` 21, …) and `length` 12: slice 2 |
+| 54 | a path call not found |
+| 52 | a write to what is no place of an activation |
+| 34 | a path that names no one value |
+| 26 | a value that is no integer |
+
+Three files crashed the count (`return: value` where the group describes no result), a fault of the slice's procedures; mended the same hour, two check lines.
+
+**Next: `sizeof`, then the places of a TYPE.**
+

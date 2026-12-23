@@ -385,7 +385,7 @@ immutable:
             passes:
                 if: place = given
                     return: 1
-                if: given = 0 || Interpreter\state_type_to_int\pointered(state given) = 0
+                if: given = 0 || place = 0 || Interpreter\state_type_to_int\pointered(state given) = 0 || Interpreter\state_type_to_int\pointered(state place) = 0
                     return: 0
                 any :@KernelLmx Types\arena_to_ref_lmx\pointer(state\arena)
                 return: (cast: (int) (place = any || given = any))
@@ -468,8 +468,10 @@ immutable:
             stored:
                 arena :@KernelArena state\arena
                 type :@KernelLmx Records\value\type_of(record)
+                if: value\state = Static\states\none
+                    return: Interpreter\state_rule_to_int\refuse(state "the call of a method whose group describes no result gives no value")
                 if: Interpreter\state_type_to_int\pointered(state type) != 0
-                    if: value\type != type && (value\type != 0 || value\magnitude != 0ULL)
+                    if: Interpreter\state_type_type_to_int\passes(state type value\type) = 0 && (value\type != 0 || value\magnitude != 0ULL)
                         return: Interpreter\state_rule_to_int\refuse(state "a pointer place takes a pointer of its TYPE or 0")
                     address :uintptr_t (cast: (uintptr_t) value\magnitude)
                     Memory\destination_source_count\copy(record, (cast: (@byte) @address), sizeof(@))
@@ -521,7 +523,8 @@ immutable:
             compared:
                 said :int 0
                 if: code = Static\operators\equal || code = Static\operators\not_equal
-                    if: right = 0 || (left\type != right\type && (left\type != 0 || left\magnitude != 0ULL) && (right\type != 0 || right\magnitude != 0ULL))
+                    # one TYPE, the universal pointer with any, or 0 with any
+                    if: right = 0 || (Interpreter\state_type_type_to_int\passes(state left\type right\type) = 0 && (left\type != 0 || left\magnitude != 0ULL) && (right\type != 0 || right\magnitude != 0ULL))
                         return: Interpreter\state_rule_to_int\refuse(state "a comparison of unlike pointers is not interpreted yet")
                     said := (cast: (int) (left\magnitude = right\magnitude))
                     if: code = Static\operators\not_equal
@@ -560,6 +563,7 @@ immutable:
                     return: Interpreter\flows\continued
                 # a bare `return` leaves a procedure with no value
                 if: word != 0 && Printer\arena_place\field(arena slot) = Printer\field\atom && Printer\arena_name_word\equals(arena word "return") != 0 && state\frame\procedure != 0
+                    Memory\destination_value_count\fill(state\result 0 sizeof(StaticValue))
                     return: Interpreter\flows\returned
                 what :int Builder\list_place_to_int\cell(state\list slot)
                 if: what = Builder\cells\declaration
@@ -1126,12 +1130,17 @@ immutable:
                 holder :@KernelLmx (cast: (@KernelLmx) slot@)
                 if: length(holder) != 1U
                     return: Interpreter\state_rule_to_int\refuse(state "a return: of this form is not interpreted yet")
+                # a value where the group describes no result: the translator refuses the source, and no result is obtained (:949, :1265)
+                if: state\frame\type = 0
+                    return: Interpreter\state_rule_to_int\refuse(state "a return: with a value where the group describes no result is not interpreted yet")
                 flow :int Interpreter\state_slot_to_int\computed(state (cast: (@@) holder\storage))
                 if: flow != Interpreter\flows\next
                     return: flow
                 type :@KernelLmx state\frame\type
                 result :@StaticValue state\result
                 Memory\destination_source_count\copy(result state\answer sizeof(StaticValue))
+                if: result\state = Static\states\none
+                    return: Interpreter\state_rule_to_int\refuse(state "the call of a method whose group describes no result gives no value")
                 if: Interpreter\state_type_to_int\pointered(state type) != 0
                     if: Interpreter\state_type_type_to_int\passes(state type result\type) = 0 && (result\type != 0 || result\magnitude != 0ULL)
                         return: Interpreter\state_rule_to_int\refuse(state "a pointer place takes a pointer of its TYPE or 0")
@@ -1502,6 +1511,7 @@ immutable:
                     if: flow = Interpreter\flows\next
                         flow := Interpreter\state_structure_to_int\walked(state method)
                         if: flow = Interpreter\flows\next && frame\procedure != 0
+                            Memory\destination_value_count\fill(state\result 0 sizeof(StaticValue))
                             flow := Interpreter\flows\returned
                         if: flow != Interpreter\flows\returned && flow != Interpreter\flows\refused && flow != Interpreter\flows\memory
                             flow := Interpreter\state_rule_to_int\refuse(state "a method that ends without return: is not interpreted yet")

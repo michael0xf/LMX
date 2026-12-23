@@ -4619,7 +4619,7 @@ probe:
         a ? 1 + 1 : 2 * 3
 list code
   (? a<int> 2<int> 6<int>)<int>
-== fold_the_least_int_is_written_in_parentheses 651 52
+== fold_the_least_int_is_written_by_its_numeral 651 46
 Rec:
     m :int 1
     wide :long 2L
@@ -4665,8 +4665,8 @@ probe:
         -2147483647 - 1
 list code
   -2147483648<int>
-text (-2147483647 - 1)
-== fold_the_complement_that_is_the_least_int_is_written_in_parentheses 647 52
+text -2147483648
+== fold_the_complement_that_is_the_least_int_is_written_by_its_numeral 647 46
 Rec:
     m :int 1
     wide :long 2L
@@ -4712,7 +4712,7 @@ probe:
         ~0x7fffffff
 list code
   -2147483648<int>
-text (-2147483647 - 1)
+text -2147483648
 == fold_the_least_long_long_is_written_in_parentheses_with_its_suffix 662 79
 Rec:
     m :int 1

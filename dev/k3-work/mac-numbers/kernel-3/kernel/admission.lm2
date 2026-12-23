@@ -18,6 +18,9 @@ immutable:
             record:
                 type_fields :@KernelTypeFields (cast: (@KernelTypeFields) type\storage)
                 pointer :int (type_fields\family = Types\arena_to_ref_lmx\pointer(arena))
+                # no written number or string is a `decimal`: that is a conversion, and it has no row yet, so the declaration stays its tree and every path asks the table
+                if: Types\arena_type_to_int\decimal_cell(arena type) != 0
+                    return: 0
                 if: Admission\arena_value\string(arena literal) != 0
                     if: negate != 0
                         return: 0

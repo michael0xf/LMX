@@ -1,0 +1,9 @@
+include: "<stddef.h>"
+
+# numbers: a written number stored into an element of an Array of decimal; no row of the conversion table, so it is refused.
+NumbersRefusedArrayElement:
+    return: int
+    run:
+        xs :[2]decimal
+        xs[0] := 1
+        return: 0

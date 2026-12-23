@@ -1,0 +1,22 @@
+include: "<stddef.h>"
+include: "<time.h>"
+
+# numbers, probe (c), 2 of 4: a place of a TYPE of C by value as an INPUT.
+# Exit 0 where the method reads the value and its write stays in its own copy.
+NumbersPlaceInput:
+    return: int
+    seconds:
+        value :c.timespec
+        return: int
+        read:
+            value\tv_sec := value\tv_sec + 1
+            return: (cast: (int) value\tv_sec)
+    check:
+        return: int
+        run:
+            a :c.timespec sys.c\zero(c.timespec)
+            a\tv_sec := 7
+            got :int NumbersPlaceInput\seconds\read(a)
+            wrong :int got != 8
+            wrong := wrong + (cast: (int) (a\tv_sec != 7))
+            return: wrong

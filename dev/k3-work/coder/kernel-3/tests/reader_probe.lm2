@@ -1,0 +1,76 @@
+include: "<stddef.h>"
+
+# A probe of the reader (a question of Haiku and Opus, 18 December): each line of the file named by LMX_PROBE_SOURCES (below LMX_KERNEL_TEST_ROOT) is read as a source of its own by the one-pass reader, and the
+# result is printed in one line, `A|<source>|<the root as the Printer prints it, the breaks written ~>` where the reader accepts it and `R|<source>|<code>|<line>:<column>|<message>` where it refuses it. The
+# program is a measure: its exit is 0, 1 where there is no root or no file, 2 where memory is short.
+ReaderProbe:
+    import: @layout
+    return: int
+    run:
+        root :@char Platform\name\environment("LMX_KERNEL_TEST_ROOT")
+        path :@char Platform\name\environment("LMX_PROBE_SOURCES")
+        if: root = 0 || path = 0
+            return: 1
+        count :size_t 0U
+        raw :@char TestFile\root_path_out_count\read(root path @count)
+        if: raw = 0
+            return: 1
+        at :size_t 0U
+        while: at < count
+            stop :size_t at
+            while: stop < count && raw[stop] != '\n'
+                stop := stop + 1U
+            if: stop > at
+                if: ReaderProbe\source_count_to_int\one(raw + at stop - at) != 0
+                    return: 2
+            at := stop + 1U
+        Memory\address\free(raw)
+        return: 0
+    ---
+    source_count_to_int:
+        source :@char
+        count :size_t
+        return: int
+        # one source: read in an arena of its own, told in one line
+        one:
+            own :@KernelArena Arena\chunk_size\create(4096U)
+            if: own = 0 || Types\arena_to_int\start(own) != 0
+                return: 1
+            document :@P0Document Reader\arena_source_count\read(own source count)
+            if: document = 0
+                return: 1
+            line :@LowerText LowerOut\to_ref_text\new()
+            if: line = 0
+                return: 1
+            if: document\code != 0
+                LowerOut\text_word_to_int\add(line "R|")
+                LowerOut\text_bytes_count_to_int\add(line source count)
+                LowerOut\text_char_to_int\put(line '|')
+                LowerOut\text_number_to_int\write(line (cast: (size_t) document\code))
+                LowerOut\text_char_to_int\put(line '|')
+                LowerOut\text_number_to_int\write(line document\line)
+                LowerOut\text_char_to_int\put(line ':')
+                LowerOut\text_number_to_int\write(line document\column)
+                LowerOut\text_char_to_int\put(line '|')
+                LowerOut\text_word_to_int\add(line document\message)
+            else:
+                LowerOut\text_word_to_int\add(line "A|")
+                LowerOut\text_bytes_count_to_int\add(line source count)
+                LowerOut\text_char_to_int\put(line '|')
+                shown :@KernelLmx Writer\arena_structure\text(own document\root)
+                if: shown != 0
+                    shown_chars :@char (cast: (@char) shown\storage)
+                    shown_at :size_t 0U
+                    while: shown_at < length(shown) && shown_at < 600U
+                        if: shown_chars[shown_at] = '\n'
+                            LowerOut\text_char_to_int\put(line '~')
+                        else:
+                            LowerOut\text_char_to_int\put(line shown_chars[shown_at])
+                        shown_at := shown_at + 1U
+            Platform\text\line(line\bytes)
+            LowerOut\text_to_int\release(line)
+            Document\document\close(document)
+            Arena\arena\release(own)
+            return: 0
+    ---
+end: ReaderProbe

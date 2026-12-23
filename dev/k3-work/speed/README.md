@@ -48,6 +48,13 @@ graph; generations equal, 5 named cases pass. **The pass over the old cells** on
 start 30.7 %, `Splice...held` 16.8 % and `sys.toLmx` 14.8 % (the two writings of the graph), `group_at` 11 % (fix 1 is not
 in this tree yet).
 
+**The graph's text written once** (`splice`, `unit`, `translator`, `layout`, `tool`): `Splice...held` hands the text it wrote
+to the asker of `sys.compile` (`SysCompileFields\compared_text`), and the tool writes that beside the C; `sys.toLmx` only
+where Splice wrote none. None of fifth's lines of the held text service. Generations equal (product 1 = product 2, so the
+reused text of the kernel is the one a fresh write gave); 6 named cases pass; both ways equal on 5 cases. User seconds, the
+machine not quiet (other runs beside): data_rows long 5.4, short 4.1; running 6.0, 3.9. No before/after on a quiet machine
+yet. Not run: the whole table.
+
 ## Measured (23 December, tool of a707d4970, load 12-13: shares, not quiet times)
 
 `measure.sh` + `counts.sh` + helper's `instrument_edges.py`; every sampled, counted and edged product equals the plain one.

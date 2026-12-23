@@ -94,7 +94,7 @@ immutable:
                     with_c\c := 0
                     with_c\unwritten := 0
                     with_c\tests := 0
-                    with_c\graph_text := 0
+                    with_c\compared_text := 0
                 if: length(held) != 0U
                     if: phase = 1
                         # the diagnostics of the next phase beside those of the walk
@@ -441,8 +441,8 @@ immutable:
                     asked := @tests
                 taken :@char 0
                 taken_size :size_t 0U
-                graph_text :@KernelLmx 0
-                walked :int Unit\arena_entries_declarations_methods_errors_to_int\write(arena entries declarations methods @errors @unwritten asked @taken @taken_size @graph_text)
+                compared_text :@KernelLmx 0
+                walked :int Unit\arena_entries_declarations_methods_errors_to_int\write(arena entries declarations methods @errors @unwritten asked @taken @taken_size @compared_text)
                 answer :@KernelLmx 0
                 if: walked = 0 || walked = 1
                     pending :int (cast: (int) (unwritten != 0 && length(unwritten) != 0U))
@@ -460,7 +460,7 @@ immutable:
                             empty_fields\l1 := 0
                             empty_fields\c := 0
                             empty_fields\tests := 0
-                            empty_fields\graph_text := 0
+                            empty_fields\compared_text := 0
                     else:
                         answer := Translator\arena_phase_errors_declarations_methods_to_ref_lmx\answer(arena phase errors declarations methods taken taken_size)
                     if: answer != 0 && phase = 1
@@ -469,7 +469,7 @@ immutable:
                 if: answer != 0 && phase = 1
                     with_tests :@SysCompileFields (cast: (@SysCompileFields) answer\storage)
                     with_tests\tests := tests
-                    with_tests\graph_text := graph_text
+                    with_tests\compared_text := compared_text
                 Memory\address\free(taken)
                 LowerOut\text_to_int\release(declarations)
                 LowerOut\text_to_int\release(methods)

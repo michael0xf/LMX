@@ -364,7 +364,7 @@ immutable:
         SysCompileFields:
             l1 :@KernelLmx, errors :@KernelLmx, c :@KernelLmx, unwritten :@KernelLmx, tests :@KernelLmx
             # the text of the graph that was compiled, as sys.toLmx writes it, where the compilation wrote it to compare the kernel (kernel/splice.lm2); 0 elsewhere
-            graph_text :@KernelLmx
+            compared_text :@KernelLmx
         ExecutorSettingsFields:
             mainArgs :@KernelLmx, environment :@KernelLmx
         ExecutorEnvironmentFields:
@@ -918,7 +918,7 @@ immutable:
             stand_in :@KernelLmx
             # the C of the running program where its methods are taken as written (kernel/splice.lm2 held): the text, its bytes, the table of its pieces and their number
             taken :@char
-            graph_text :@KernelLmx
+            compared_text :@KernelLmx
             taken_size :size_t
             taken_table :@size_t
             taken_count :size_t

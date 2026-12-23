@@ -214,7 +214,7 @@ immutable:
             size :@size_t
             table :@@size_t
             count :@size_t
-            graph_text :@@KernelLmx
+            compared_text :@@KernelLmx
             return: int
             # WHAT OF THE GRAPH AT root THE C OF THE RUNNING PROGRAM HOLDS ALREADY. Every condition of taking a method as written stands here. The C and the text stand beside the
             # program under its name (the ending .c and .lmx); the first line of the C says the length and the FNV-1a of that text and how many items of its root are not the program
@@ -226,7 +226,7 @@ immutable:
                 size@ := 0U
                 table@ := 0
                 count@ := 0U
-                graph_text@ := 0
+                compared_text@ := 0
                 thread :@KernelLmx Thread\ref_lmx\current()
                 if: thread = 0
                     return: 0
@@ -285,7 +285,7 @@ immutable:
                 if: why = 0
                     written :@KernelLmx Writer\arena_structure\text(arena root)
                     # the text goes on to the asker of the compilation, which writes it beside the C
-                    graph_text@ := written
+                    compared_text@ := written
                     if: written = 0
                         why := "the graph has no text to compare"
                     else:

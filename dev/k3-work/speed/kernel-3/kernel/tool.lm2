@@ -621,11 +621,11 @@ immutable:
                 said :@KernelLmx 0
                 if: result = 0
                     c :@KernelLmx answer\c
-                    # the graph's text is written once: sys.compile answers the one Splice wrote to compare the kernel with (kernel/splice.lm2 held). Where it wrote none, the tool
-                    # calls the Writer itself, in its own Thread (the author, 18 December: direct calls for now; LMX_blog/2026-12-18-names-only-in-tool-threads-native-default.md)
-                    said := answer\graph_text
+                    # the graph's text is written once: sys.compile answers the one Splice wrote to compare the kernel with (kernel/splice.lm2 held); where it wrote none,
+                    # it is asked here
+                    said := answer\compared_text
                     if: said = 0
-                        said := Writer\arena_structure\text(home root)
+                        said := sys.toLmx(home root)
                     program_count :size_t 0U
                     program_text :@char Platform\path_out_count\read(program_path @program_count)
                     program_refusal :@P0Document 0
@@ -635,7 +635,7 @@ immutable:
                     head :@char 0
                     program_said :@KernelLmx 0
                     if: program_root != 0
-                        program_said := Writer\arena_structure\text(arena program_root)
+                        program_said := sys.toLmx(arena program_root)
                     if: said != 0 && program_said != 0
                         whole :size_t Splice\text_count_to_size_t\counted((cast: (@char) said\storage) length(said))
                         last :size_t Splice\text_count_to_size_t\counted((cast: (@char) program_said\storage) length(program_said))
@@ -667,7 +667,7 @@ immutable:
                     if: rows != 0
                         LowerOut\text_to_int\release(rows)
                 # THE TEXT OF THE PROGRAM beside the C (the author, 20 December: the live graph is saved by toLmx and restored by fromLmx; the program is its graph and its
-                # binary): what the Writer answers of the graph that was translated, under the name of the product with the ending changed to `.lmx` (`lmx.c` gives `lmx.lmx`),
+                # binary): what sys.toLmx answers of the graph that was translated, under the name of the product with the ending changed to `.lmx` (`lmx.c` gives `lmx.lmx`),
                 # which is the name the stub reads beside the binary (Stub\program_bytes_count\name: the same rule). A graph that has no spelling is no program: the tool says so
                 if: result = 0
                     text :@KernelLmx said
@@ -677,7 +677,7 @@ immutable:
                         named := Names\arena_bytes_count\intern(arena text_name Memory\text\measure(text_name))
                         Memory\address\free(text_name)
                     if: text = 0 || named = 0
-                        Platform\text\line("tool: the graph of the program has no spelling in the base grammar (the Writer refused it), or memory is short: no text of the program is written")
+                        Platform\text\line("tool: the graph of the program has no spelling in the base grammar (sys.toLmx refused it), or memory is short: no text of the program is written")
                         result := 13
                     if: result = 0 && Platform\folder_name_bytes_count\write(product_folder named (cast: (@char) text\storage) length(text)) != 0
                         result := 13

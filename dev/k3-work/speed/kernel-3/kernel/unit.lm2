@@ -79,7 +79,7 @@ immutable:
                     at := at + 1U
                 state\callee := 0
                 # what of this graph the running program's C holds already is not walked (kernel/splice.lm2 held)
-                if: outcome = 0 && root != 0 && Splice\arena_root_text_size_table_count_to_int\held(arena root @(state\taken) @(state\taken_size) @(state\taken_table) @(state\taken_count) @(state\graph_text)) != 0
+                if: outcome = 0 && root != 0 && Splice\arena_root_text_size_table_count_to_int\held(arena root @(state\taken) @(state\taken_size) @(state\taken_table) @(state\taken_count) @(state\compared_text)) != 0
                     outcome := 2
                 main_text :@LowerText 0
                 if: outcome = 0 && state\r0 != 0
@@ -120,12 +120,12 @@ immutable:
             tests :@@KernelLmx
             taken :@@char
             taken_size :@size_t
-            graph_text :@@KernelLmx
+            compared_text :@@KernelLmx
             return: int
             write:
                 taken@ := 0
                 taken_size@ := 0U
-                graph_text@ := 0
+                compared_text@ := 0
                 errors@ := 0
                 unwritten@ := 0
                 key :@LowerText 0
@@ -222,7 +222,7 @@ immutable:
                 if: outcome = 0
                     taken@ := state\taken
                     taken_size@ := state\taken_size
-                    graph_text@ := state\graph_text
+                    compared_text@ := state\compared_text
                 else:
                     Memory\address\free(state\taken)
                 Memory\address\free(state\taken_table)

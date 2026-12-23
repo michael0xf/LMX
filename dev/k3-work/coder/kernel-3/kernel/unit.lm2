@@ -95,7 +95,7 @@ immutable:
                     at := at + 1U
                 state\callee := 0
                 # what of this graph the running program's C holds already is not walked (kernel/splice.lm2 held)
-                if: outcome = 0 && root != 0 && Splice\arena_root_alone_text_size_table_count_to_int\held(arena root (cast: (int) (state\stand_in != 0)) @(state\taken) @(state\taken_size) @(state\taken_table) @(state\taken_count)) != 0
+                if: outcome = 0 && root != 0 && Splice\arena_root_text_size_table_count_to_int\held(arena root @(state\taken) @(state\taken_size) @(state\taken_table) @(state\taken_count)) != 0
                     outcome := 2
                 main_text :@LowerText 0
                 if: outcome = 0 && state\r0 != 0

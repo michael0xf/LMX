@@ -133,6 +133,31 @@ immutable:
                     at := Splice\text_count_start_to_size_t\line(text count at)
                 return: at
         ---
+        text_count_to_int_alone:
+            text :@char
+            count :size_t
+            return: int
+            # 1 where the module Carried of the text answers 1: the part stands alone, and no text is read after it
+            alone:
+                at :size_t 0U
+                while: at < count
+                    next :size_t Splice\text_count_start_to_size_t_item\item(text count at)
+                    k :size_t at
+                    carried :int 0
+                    while: k + 7U <= next && k < at + 60U
+                        if: Memory\left_right_count\compare(text + k "Carried" 7U) = 0
+                            carried := 1
+                        k := k + 1U
+                    if: carried != 0
+                        k := at
+                        while: k + 9U <= next
+                            if: Memory\left_right_count\compare(text + k "return(1)" 9U) = 0 || Memory\left_right_count\compare(text + k "return: 1" 9U) = 0
+                                return: 1
+                            k := k + 1U
+                        return: 0
+                    at := next
+                return: 0
+        ---
         text_start_end_to_int:
             text :@char
             size_t: start end
@@ -170,10 +195,9 @@ immutable:
                     i := i + 1U
                 return: 1
         ---
-        arena_root_alone_text_size_table_count_to_int:
+        arena_root_text_size_table_count_to_int:
             arena :@KernelArena
             root :@KernelLmx
-            alone :int
             text :@@char
             size :@size_t
             table :@@size_t
@@ -225,8 +249,6 @@ immutable:
                 why :@char 0
                 items :size_t 0U
                 begun :size_t Memory\text\measure(Splice\kind_to_ref_char\textual())
-                if: alone != 0
-                    why := "the product stands on its part"
                 if: why = 0 && (c_size < begun + 8U || Splice\text_count_start_word_to_int\begins(c c_size begun "/* text ") = 0)
                     why := "the C beside the program does not say which text it was written with"
                 if: why = 0
@@ -251,11 +273,12 @@ immutable:
                         why := "the graph has no text to compare"
                     else:
                         graph_text :@char (cast: (@char) written\storage)
-                        if: length(written) = stored_size && Memory\left_right_count\compare(graph_text stored stored_size) = 0
+                        if: Splice\text_count_to_int_alone\alone(graph_text length(written)) != 0
+                            why := "the product stands on its part"
+                        if: why = 0 && length(written) = stored_size && Memory\left_right_count\compare(graph_text stored stored_size) = 0
                             why := "the program is the tool itself"
-                        else:
-                            if: Splice\left_count_right_count_items_to_int\same(stored stored_size graph_text length(written) items) = 0
-                                why := "the kernel of the graph is not the program's own"
+                        if: why = 0 && Splice\left_count_right_count_items_to_int\same(stored stored_size graph_text length(written) items) = 0
+                            why := "the kernel of the graph is not the program's own"
                 Memory\address\free(stored)
                 if: why = 0
                     made :@size_t (cast: (@size_t) Memory\count_size\allocate(Splice\text_count_to_int\lines(c c_size) * (cast: (size_t) Splice\word\width) sizeof(size_t)))

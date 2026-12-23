@@ -37,8 +37,8 @@ printf 'recipe:\n    components: kernel test\n    product: "lmx.c"\n    checks:\
 printf 'SyntaxCheck\\launched\\run(Thread\\item_to_ref_lmx\\launch(Thread\\ref_lmx\\current()))\n' > "$W/sources/program.lm2"
 if [ -n "$SEED" ]; then
     compile "$SEED/lmx.c" "$W/tool"
-    # a tool with its imprint reads no text: a seed may be lmx.c alone
-    [ ! -f "$SEED/lmx.lmx" ] || cp "$SEED/lmx.lmx" "$W/tool.lmx"
+    # the tool reads its graph at its start from the text beside it
+    cp "$SEED/lmx.lmx" "$W/tool.lmx"
     TOOL="$W/tool"
 fi
 if [ ! -x "$TOOL" ]; then

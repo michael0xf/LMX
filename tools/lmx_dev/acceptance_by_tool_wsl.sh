@@ -15,7 +15,7 @@
 #
 # Usage: bash acceptance_by_tool_wsl.sh <the checkout in the VM> <the binary of the tool (generation 2) in the VM> <an out folder /tmp/k3-coder-…>
 #            [--jobs N] [--table FILE] [--env-launch] [<case> …]
-#        Without cases: every line of the table. --jobs N runs N cases at once (default 3; one tool run holds up to 1.2 GiB).
+#        Without cases: every line of the table. --jobs N runs N cases at once (default 8; one tool run holds about 200 MiB, and none starts while less than 1200 MiB are free).
 #        --env-launch: the tool is a generation 1 (built by the Python bootstrap), which takes the four launch values from LMX_TOOL_* and not from its arguments.
 # Output: one line for each case — `case | PASS`, `case | FAIL exit N, expected M`, `case | TCC <first line>`, `case | REFUSED <first line the tool said>`,
 #        `case | N/A <why>` — then the refusals counted by their first line, then one summary. Files: OUT/results.tsv (the lines), OUT/<case>/ (every
@@ -25,7 +25,7 @@ set -u
 CHECKOUT="${1:-}"
 TOOL="${2:-}"
 OUT="${3:-}"
-JOBS=3
+JOBS=8
 TABLE=""
 CASES=""
 ENVLAUNCH=0
@@ -187,7 +187,7 @@ while IFS="$TAB" read -r name file entry expected note; do
     [ -n "$name" ] || continue
     expected=$(printf '%s' "$expected" | tr -d '\r')
     entry=$(printf '%s' "$entry" | tr -d '\r')
-    while [ "$(jobs -rp | wc -l)" -ge "$JOBS" ]; do sleep 1; done
+    while [ "$(jobs -rp | wc -l)" -ge "$JOBS" ] || { [ "$(jobs -rp | wc -l)" -gt 0 ] && [ "$(awk '/^MemAvailable/ {print int($2/1024)}' /proc/meminfo)" -lt 1200 ]; }; do sleep 0.3; done
     "$OUT/one.sh" "$name" "$file" "$entry" "$expected" &
 done < "$LIST"
 wait

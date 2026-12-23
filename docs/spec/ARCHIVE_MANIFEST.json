@@ -68,8 +68,8 @@
     },
     {
       "path": "CORE.md",
-      "bytes": 92307,
-      "sha256": "eea6065536de2edfeb7a928f8ad2c3a8d3113e68da19bda1dc83ef9d2a1df178"
+      "bytes": 92321,
+      "sha256": "2b8062d2a8126accffe41ed1098b925fedcb3fb017c9273861f46b3e63d5fe9a"
     },
     {
       "path": "CORE_FUNCTIONS.md",
@@ -4678,13 +4678,13 @@
     },
     {
       "path": "kernel-implementation.en.md",
-      "bytes": 131354,
-      "sha256": "40b5ee278aee8f91e1ce5b5053a52b2a4637033d6f583ca4d9695cda8a70dba8"
+      "bytes": 130821,
+      "sha256": "bf73211d6ee8685a013bea3fc412914ed07346a018484ee9c24e29756b5f5a03"
     },
     {
       "path": "kernel-implementation.ru.md",
-      "bytes": 230236,
-      "sha256": "6b8073c96d0e276590ee2c678cf5a8407c3a451aafbbe52c03e191ed103f902b"
+      "bytes": 229385,
+      "sha256": "0624a5a47dc6312d6beac3cf4be82fb2650519c5e6451d6f2188bfe856cab611"
     },
     {
       "path": "patterns/01_iterator_comparison.en.md",

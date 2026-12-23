@@ -1,7 +1,7 @@
 #!/bin/sh
-# The check of a clean clone (docs/spec/CORE.md 0.6): the C of the kernel alone (seed/linux/lmx.c), a C compiler and the sources make
-# the tool, and the tool writes that C again, twice. The binary carries the part of its graph it reads (kernel/imprint.lm2): no text
-# stands beside it. No build/, no Python, no bootstrap.
+# The check of a clean clone (docs/spec/CORE.md 0.6): the C of the kernel and the text of its graph (seed/linux/lmx.c and lmx.lmx), a C
+# compiler and the sources make the tool, and the tool writes both again, twice. The binary reads its graph at its start from the text
+# beside it, under its own name with the ending .lmx. No build/, no Python, no bootstrap.
 #
 #   sh tools/build_from_seed.sh [<seed folder; seed/linux>] [<sources; src>] [<out folder, not there yet; build/seed>]
 #
@@ -39,7 +39,7 @@ else
     FOLDER="$SOURCES"
     PROGRAM="$SOURCES/tool-program.lm2"
 fi
-for file in "$SEED/lmx.c" "$RECIPE" "$PROGRAM"
+for file in "$SEED/lmx.c" "$SEED/lmx.lmx" "$RECIPE" "$PROGRAM"
 do
     [ -f "$file" ] || { echo "not there: $file"; exit 2; }
 done
@@ -80,6 +80,13 @@ same() {
         exit 1
     fi
     echo "the C of $1 is the seed's, byte for byte"
+    if ! cmp -s "$SEED/lmx.lmx" "$1/lmx.lmx"
+    then
+        echo "DIFFERENCE: the text of the graph of the seed and of $1"
+        cmp "$SEED/lmx.lmx" "$1/lmx.lmx"
+        exit 1
+    fi
+    echo "the text of $1 is the seed's, byte for byte"
     if [ -f "$SEED/lmx.build" ] && ! cmp -s "$SEED/lmx.build" "$1/lmx.build"
     then
         echo "DIFFERENCE: lmx.build of the seed and of $1"
@@ -89,6 +96,7 @@ same() {
 
 lmx_target "$SEED/lmx.build" "$ATOMIC"
 step "the seed's C compiled" $CC $CFLAGS -o "$OUT/1/lmx" "$SEED/lmx.c" $LIBS
+cp "$SEED/lmx.lmx" "$OUT/1/lmx.lmx" || exit 2
 step "the seed's tool on the sources" "$OUT/1/lmx" "$RECIPE" "$FOLDER" "$PROGRAM" "$OUT/2"
 same "$OUT/2"
 lmx_target "$OUT/2/lmx.build" "$ATOMIC"

@@ -2,7 +2,7 @@
 # The generations of the kernel in ONE command (docs/spec/CORE.md:219-223 and :249-251; dev/k3-actors/fable/AFTER-THE-BOOTSTRAP-20261221.md,
 # sections 2 and 8): every step that changes the kernel is proven by it. One script for the daily loop and for the check before a
 # publication.
-#   generation 1  THE TOOL, not made from the sources: the seed's (seed/linux: its C compiled, its text beside it where there is one),
+#   generation 1  THE TOOL, not made from the sources: the seed's (seed/linux: its C compiled, its text beside it),
 #                 or a tool that stands already;
 #   product 1     generation 1 translates the kernel's sources (build folder a/2);
 #   product 2     product 1's binary translates them (build folder b/3, whose absolute path is another one);
@@ -15,7 +15,7 @@
 #   With cases (or `all`), the acceptance by product 2's binary follows (acceptance_by_tool_wsl.sh of the checkout).
 # Which tool is generation 1, the first that is named or there:
 #   LMX_GENERATIONS_FROM_BINARY=<a tool: a binary with its text <binary>.lmx beside it>
-#   LMX_GENERATIONS_SEED=<a folder with lmx.c, and lmx.lmx where the tool reads a text>   else <the checkout>/seed/linux where it is there, else /home/mtk/k3-tool
+#   LMX_GENERATIONS_SEED=<a folder with lmx.c and lmx.lmx>   else <the checkout>/seed/linux where it is there, else /home/mtk/k3-tool
 # LMX_GENERATIONS_BOUND=<seconds>: the bound of one run of the tool (1800).
 # Exit: 0 the fixed point holds; 1 it does not; 2 a step did not end as it should (what it said is printed, and kept in the out folder).
 set -u
@@ -110,13 +110,13 @@ if [ -n "$FROM" ]; then
     echo "--- generation 1: the tool that stands, $FROM (sha256 $(sha "$A/1/lmx"))$([ -f "$(dirname "$FROM")/COMMIT" ] && echo ", the kernel of main $(cat "$(dirname "$FROM")/COMMIT")"); a tree older than that kernel may lack a method its C calls"
     echo "generation1=$FROM $(sha "$A/1/lmx")" >> "$OUT/verdict.txt"
 else
-    # a tool with its imprint reads no text: a seed may be lmx.c alone
-    [ -f "$SEED/lmx.c" ] || refuse "no seed at $SEED (lmx.c)"
-    text=none; [ ! -f "$SEED/lmx.lmx" ] || text=$(sha "$SEED/lmx.lmx")
+    # the tool reads its graph at its start from the text beside it
+    [ -f "$SEED/lmx.c" ] && [ -f "$SEED/lmx.lmx" ] || refuse "no seed at $SEED (lmx.c and lmx.lmx)"
+    text=$(sha "$SEED/lmx.lmx")
     echo "--- generation 1: the seed's tool, $SEED (C sha256 $(sha "$SEED/lmx.c"), text $text)"
     echo "generation1=$SEED C $(sha "$SEED/lmx.c") text $text" >> "$OUT/verdict.txt"
     build "$SEED/lmx.c" "$A/1/lmx" "$A/1" "generation 1"
-    [ ! -f "$SEED/lmx.lmx" ] || cp "$SEED/lmx.lmx" "$A/1/lmx.lmx" || exit 2
+    cp "$SEED/lmx.lmx" "$A/1/lmx.lmx" || exit 2
 fi
 
 # 2. the three products
@@ -143,7 +143,7 @@ else
 fi
 if [ "$#" -gt 0 ] && [ "$code" = 0 ]; then
     [ "$1" = all ] && shift
-    bash "$CHECKOUT/tools/lmx_dev/acceptance_by_tool_wsl.sh" "$CHECKOUT" "$B/3/lmx" "$OUT/acceptance" --jobs 3 "$@" 2>&1 | cut -c1-240
+    bash "$CHECKOUT/tools/lmx_dev/acceptance_by_tool_wsl.sh" "$CHECKOUT" "$B/3/lmx" "$OUT/acceptance" --jobs 8 "$@" 2>&1 | cut -c1-240
     code=$?
 fi
 exit $code

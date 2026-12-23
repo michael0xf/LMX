@@ -58,8 +58,8 @@ if [ -z "$TOOL" ] && [ -f "$CHECKOUT/seed/linux/lmx.c" ]; then
     lmx_target "$CHECKOUT/seed/linux/lmx.build" "$ATOMIC"
     "$TCC" -B"$TCC_LIBDIR" $CFLAGS -o "$BUILD/tool/lmx" "$CHECKOUT/seed/linux/lmx.c" $LIBS > "$OUT/tool.out" 2>&1 \
         || { echo "--- the seed's C is not built:"; head -5 "$OUT/tool.out"; exit 2; }
-    # a tool with its imprint reads no text: a seed may be lmx.c alone
-    [ ! -f "$CHECKOUT/seed/linux/lmx.lmx" ] || cp "$CHECKOUT/seed/linux/lmx.lmx" "$BUILD/tool/lmx.lmx" || exit 2
+    # the tool reads its graph at its start from the text beside it
+    cp "$CHECKOUT/seed/linux/lmx.lmx" "$BUILD/tool/lmx.lmx" || exit 2
     TOOL="$BUILD/tool/lmx"
 fi
 [ -n "$TOOL" ] || TOOL=/home/mtk/k3-tool/lmx

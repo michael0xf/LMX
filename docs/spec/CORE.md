@@ -112,7 +112,7 @@ lmx-dev/                the working directory of the new line
     kernel-3/           the working tree: kernel/ and tests/, laid out into src/ by tools/layout_src.sh
     old/                the archive of the former kernel, draft and bootstrap
 build/                  disposable build output, ignored at the repository root
-seed/                   the tracked C snapshot that starts a self-build on a clean clone
+seed/                   the tracked C snapshot, with the text of its graph, that starts a self-build on a clean clone
 ```
 
 - `src/` holds `.lm2` and `.lm3` sources only. Nothing in it is generated, and nothing is copied from the former
@@ -193,8 +193,7 @@ parent instead of attaching a sibling to the preceding Structure. The temporary 
 the future kernel follow the same [author clarification](../../work_plan.md#parser-semantic-closure-20261206).
 
 `src/tool/` holds the build tool. Its recipe is LMX data: the list of components, their order, their products,
-the checks of the build and, for a program that carries the imprint of its graph, the field `imprint`: the source file
-whose place the built class takes.
+and the checks of the build.
 The tool reads the recipe; it does not carry texts of headers or of generated code inside itself.
 
 <a id="c-declarations"></a>
@@ -234,7 +233,8 @@ emitted C without executing LMX; its source and necessary translator checks are 
 nor the product: no former runtime or Python bootstrap was linked into generation 1 or used to build generations
 2 and 3. The bootstrap was removed on 22 December 2026 (the commit of the removal).
 
-The seed is the C snapshot of generation 2. It was restored on a clean tree that had neither `build/` nor the
+The seed is the C snapshot of generation 2 and, beside it, the text of its graph, `lmx.lmx`: the binary compiled
+from the C reads that text at its start. It was restored on a clean tree that had neither `build/` nor the
 bootstrap translator nor a product of the former line, and the self-build of `src/` was repeated from it; then
 the bootstrap translator and the former trees were removed. A clean clone starts from `seed/`.
 

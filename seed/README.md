@@ -1,12 +1,13 @@
 # seed/ — the C snapshot that starts a self-build
 
-`seed/linux/lmx.c` is the C of generation 2 of the last accepted self-build of the kernel, for Linux LP64. With it
-and a C compiler a clean clone builds the kernel's tool; the tool then translates the sources of `src/`, and what it
-writes is this file again.
+`seed/linux/lmx.c` is the C of generation 2 of the last accepted self-build of the kernel, for Linux LP64, and
+`seed/linux/lmx.lmx` beside it is the text of that kernel's graph, which the binary compiled from the C reads at its
+start. With them and a C compiler a clean clone builds the kernel's tool; the tool then translates the sources of
+`src/`, and what it writes is these two files again.
 
     sh tools/build_from_seed.sh          # in WSL Ubuntu; exit 0 and «SEED REPRODUCES ITSELF»
 
-The script compiles the seed, runs the tool on `src/`, compares its product with the seed byte for byte, compiles
+The script compiles the seed, runs the tool on `src/`, compares its product (the C and the text) with the seed byte for byte, compiles
 that product and does it once more. It needs no `build/`, no Python and nothing of a former line.
 
 The C compiler is `$CC` (`tcc` where it is not named). The project's checks use TinyCC 0.9.27, the package

@@ -151,15 +151,12 @@ An explicit graph read or write in L2 becomes a memory access by address. Native
 One tool of the kernel, written in LMX, takes a ready LMX graph, which can therefore be the one `sys.fromLmx` reads
 from the sources, and creates LMX code that builds an exact copy of it. The translator translates that code with the
 rest of the kernel, through L1 to C, as it translates any LMX; compiled, it calls the common constructors and builds
-the graph without parsing LMX. The kernel uses the tool for one thing only: the start of its own binary, for exactly
-the part of the kernel that is carried to another platform as generated C and completes its own build there.
-The part is the places that the graph reads written in the kernel's C reach, with the Structures on their paths: a
-Structure of the part keeps its length, and a field that no read reaches is a skipped position. The translation answers
-those reads; the build makes the part a graph, the tool writes its class, and the class takes the place of a stand-in
-file named by the recipe's field `imprint`. A binary that carries the class builds the part at its start and reads no
-text; any other program is raised from its text. The C
-snapshot of the kernel is that same generated C; no special tool makes it. A graph built this way differs in nothing
-from the graph that `sys.fromLmx` gives. It is the only graph of its L3 Thread: `sys.toLmx` writes it at any moment,
+the graph without parsing LMX. The tool repeats the graph it is given, whole and in general form, and it has one use: the
+start of a binary. It is kept for the start of the kernel's own binary, which is to build its whole graph by this code
+once the class of that size translates. Until then the kernel starts as every program does: the text of its graph, which
+the tool of the build writes beside the C under the product's name with the ending `.lmx`, is read by the parser once,
+before its native code runs. A program has one graph in memory, whole: no part of it, and no second one. A graph built by
+the tool's code differs in nothing from the graph that `sys.fromLmx` gives. It is the only graph of its L3 Thread: `sys.toLmx` writes it at any moment,
 and `sys.fromLmx` can replace it. The full self-build reads the kernel's sources through `sys.fromLmx`. An ordinary
 program is raised by the running kernel through `sys.fromLmx`. Neither start executes arbitrary initializers or
 `test` to prepare future calls. Construction from text, `sys.fromLmx`, copy/merge results, child reservation, and
@@ -1109,9 +1106,7 @@ only after the tests pass compiles, links and registers successful variants in t
 tables. The run-time path of the SLJIT module is described below. The check phase can execute
 checkers and their candidate calls through ordinary receiving contracts, without launching S's
 application entry or scanning all nested DATA for tests. Failure installs no new entry.
-`sys.compile` answers `l1`, `errors`, `c` and `reads`: `reads` is an Array with one entry for each read of a graph
-place that the translator wrote (an input the call leaves out, a place of an owner), each entry an Array of `size_t`: the
-numbers of the fields on the path, first the number of the field of the root; a place read twice stands twice.
+`sys.compile` answers `l1`, `errors` and `c`.
 `sys.translate([@S])` uses the same one-Array formal and returns L1 text and diagnostics, not LMX
 or installed native; it and `sys.check`/`sys.checkL3` do not execute application code or `test`.
 Reuse common working builder components for the requested operation; no second infrastructure is

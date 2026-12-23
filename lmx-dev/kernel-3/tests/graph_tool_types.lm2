@@ -45,6 +45,54 @@ GraphToolTypes:
         Platform\text_code\line("the TYPE int@ and the TYPE char@: alike is 0" said)
         if: said != 0
             failed := 1
+        # a pointer TYPE whose target is a record, neither a TYPE nor a Structure: the writer of a class cannot make it before its TYPEs, and says so
+        value :int 7
+        record :@KernelLmx (cast: (@KernelLmx) Records\arena_description_source\write(one Types\arena_to_ref_lmx\integer(one) @value))
+        holds :@KernelLmx Graph\arena_parent_count\create(one 0 1U)
+        if: record = 0 || holds = 0
+            return: 3
+        aimed :@KernelLmx GraphToolTypes\arena_lmx\empty(one GraphToolTypes\arena_lmx\pointer(one record))
+        if: aimed = 0 || Graph\arena_owner_index_value\put(one holds 0U (cast: (@byte) aimed)) != 0
+            return: 3
+        text :@LowerText LowerOut\to_ref_text\new()
+        refused :@ 0
+        code :int GraphTool\arena_structure_name_bound_out_refused_counts_first\write(one holds "Aimed" 1000U text @refused 0 0)
+        Platform\text_code\line("a TYPE that points at a record: the writer refuses with 10" code)
+        Platform\text\line(GraphTool\refusal_to_ref_char\word(code))
+        if: code != GraphTool\refusal\target
+            failed := 1
+        # a pointer TYPE whose target is a Structure of the graph written: the class makes that Structure before its TYPEs. One whose target stands outside that graph is
+        # refused by the same words, and nothing of what stands above it is written
+        whole :@KernelLmx Graph\arena_parent_count\create(one 0 2U)
+        outer :@KernelLmx Graph\arena_parent_count\create(one 0 1U)
+        if: whole = 0 || outer = 0
+            return: 3
+        inner :@KernelLmx Graph\arena_parent_count\create(one whole 1U)
+        apart :@KernelLmx Graph\arena_parent_count\create(one outer 1U)
+        if: inner = 0 || apart = 0
+            return: 3
+        of_inner :@KernelLmx GraphToolTypes\arena_lmx\empty(one GraphToolTypes\arena_lmx\pointer(one inner))
+        of_apart :@KernelLmx GraphToolTypes\arena_lmx\empty(one GraphToolTypes\arena_lmx\pointer(one apart))
+        if: of_inner = 0 || of_apart = 0
+            return: 3
+        if: Graph\arena_owner_index_value\put(one inner 0U (cast: (@byte) record)) != 0 || Graph\arena_owner_index_value\put(one apart 0U (cast: (@byte) record)) != 0
+            return: 3
+        if: Graph\arena_owner_index_value\put(one outer 0U (cast: (@byte) apart)) != 0
+            return: 3
+        if: Graph\arena_owner_index_value\put(one whole 0U (cast: (@byte) inner)) != 0 || Graph\arena_owner_index_value\put(one whole 1U (cast: (@byte) of_inner)) != 0
+            return: 3
+        inside :@LowerText LowerOut\to_ref_text\new()
+        code := GraphTool\arena_structure_name_bound_out_refused_counts_first\write(one whole "Held" 1000U inside @refused 0 0)
+        Platform\text_code\line("a TYPE that points at a Structure of the graph: written, 0" code)
+        if: code != 0
+            failed := 1
+        if: Graph\arena_owner_index_value\put(one whole 1U (cast: (@byte) of_apart)) != 0
+            return: 3
+        outside :@LowerText LowerOut\to_ref_text\new()
+        code := GraphTool\arena_structure_name_bound_out_refused_counts_first\write(one whole "Held" 1000U outside @refused 0 0)
+        Platform\text_code\line("a TYPE that points at a Structure outside the graph: refused with 10" code)
+        if: code != GraphTool\refusal\target
+            failed := 1
         if: failed = 0
             Platform\text\line("graph tool types: PASS")
         c.fflush(c.NULL)

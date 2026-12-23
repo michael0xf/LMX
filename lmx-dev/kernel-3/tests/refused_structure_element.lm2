@@ -1,0 +1,10 @@
+# the address of an element of an Array of Structures held by value is not written yet (15)
+RefusedStructureElement:
+    import: @layout
+    Model:
+        n :int 7
+    return: int
+    run:
+        xs :[2]Model
+        p :@Model @xs[1]
+        return: 0

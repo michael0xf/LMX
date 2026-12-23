@@ -50,7 +50,7 @@ ReferenceText:
             # a TYPE with a template is written by its template name, the head as it was written, by the printer that writes every head: [a + 1]int
             named :@KernelLmx Types\arena_type_to_ref_lmx\template_name(arena type)
             if: named != 0
-                shown :@KernelLmx Printer\arena_head\text(arena named)
+                shown :@KernelLmx Writer\arena_head\text(arena named)
                 if: shown = 0
                     return: used
                 return: ReferenceText\written_at_lmx\copy(written used shown)

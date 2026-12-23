@@ -59,6 +59,28 @@ immutable:
             shape :int 8
             kind :int 20
         ---
+        arena_head:
+            arena :@KernelArena
+            head :@KernelLmx
+            return: @KernelLmx
+            # the canonical text of a head written as a Structure of parts, as every head is written, its parts side by side: the name of a TYPE with a template
+            # is the head as it was written, its raw expression graph is its own description. A Structure's storage is slots, never text, so the text is made by a printer
+            # of its own; the []char of the text, or 0 where the head is no Structure of parts or the memory is short
+            text:
+                if: arena = 0 || head = 0 || Printer\arena_name\composite(arena head) = 0
+                    return: 0
+                state :@PrinterState (cast: (@PrinterState) Memory\count_size\allocate(1U sizeof(PrinterState)))
+                if: state = 0
+                    return: 0
+                state\arena := arena
+                state\digits := (cast: (@char) Memory\count_size\allocate(96U 1U))
+                made :@KernelLmx 0
+                if: state\digits != 0
+                    Printer\state_name_column\written(state head 0U)
+                    Printer\state\run(state)
+                    if: state\failed = 0
+                        made := (cast: (@KernelLmx) Literal\arena_bytes_count\text(arena state\out state\used))
+                    ---
         arena_structure:
             arena :@KernelArena
             structure :@KernelLmx

@@ -21,6 +21,7 @@ usage: make_places1.py TAKERS_WALK PRISTINE_LAYOUT OUT_DIR
   OUT_DIR          the step folder to write: OUT_DIR/kernel-3/kernel/{walk,layout}.lm2
 """
 import os
+import re
 import sys
 
 
@@ -77,6 +78,15 @@ LAYOUT_STATE_FIELDS = r'''        # the lists of the places of the containers, o
         places_count :size_t
         # 0 not asked yet, 1 the environment does not ask for the check, 2 the check build of the places (LMX_PLACES_CHECK)
         places_mode :int
+        # the counts of the check build, one summary line per translation (state_places_summary\print): the asks compared, the
+        # containers whose names were compared with the local index and those skipped, the differences of answers, of names
+        # and the traces the calls left
+        places_asks :size_t
+        places_compared :size_t
+        places_skipped :size_t
+        places_answer_diffs :size_t
+        places_name_diffs :size_t
+        places_traces :size_t
 '''
 
 # ---------------------------------------------------------------- walk: the groups
@@ -344,6 +354,7 @@ GROUPS = r'''    state_places_get:
                 state\want_head := 0
                 state\want_at := at
                 state\want_on := 1
+                state\places_asks := state\places_asks + 1U
                 was_named :int state\named
                 was_rule :@char state\rule
                 was_ambiguous :int state\ambiguous
@@ -352,34 +363,35 @@ GROUPS = r'''    state_places_get:
                 state\want_on := 0
                 rule_same :int Walk\state_places_rule\same(state\rule was_rule)
                 if: state\named != was_named || state\ambiguous != was_ambiguous || rule_same = 0
+                    state\places_traces := state\places_traces + 1U
                     Walk\state_places_trace\note(state container at was_named state\named was_ambiguous state\ambiguous was_rule state\rule)
                 matched :int 0
                 if: state\want_cell != 0
                     matched := 1
                 if: at < list\count
                     if: matched = 0
-                        Walk\state_places_note\note(state container at "no answer where the list has a place")
+                        Walk\state_places_answer\note(state container at "no answer where the list has a place" 0 0 0 0)
                     else:
                         entry :@PlaceEntry (list\entries + at)
                         if: state\want_cell != entry\cell
-                            Walk\state_places_note\note(state container at "cell")
+                            Walk\state_places_answer\note(state container at "cell" 0 0 (cast: (size_t) (state\want_cell - (cast: (@@) container\storage))) (cast: (size_t) (entry\cell - (cast: (@@) container\storage))))
                         if: state\want_holder != entry\holder
-                            Walk\state_places_note\note(state container at "holder")
+                            Walk\state_places_answer\note(state container at "holder" state\want_holder entry\holder 0 0)
                         if: state\want_name != entry\name
-                            Walk\state_places_note\note(state container at "name")
+                            Walk\state_places_answer\note(state container at "name" state\want_name entry\name 0 0)
                         if: state\want_head != entry\head
-                            Walk\state_places_note\note(state container at "head")
+                            Walk\state_places_answer\note(state container at "head" state\want_head entry\head 0 0)
                         if: state\want_required != entry\flag_required
-                            Walk\state_places_note\note(state container at "required flag")
+                            Walk\state_places_answer\note(state container at "required flag" 0 0 (cast: (size_t) state\want_required) (cast: (size_t) entry\flag_required))
                         if: state\want_const != entry\flag_const
-                            Walk\state_places_note\note(state container at "const flag")
+                            Walk\state_places_answer\note(state container at "const flag" 0 0 (cast: (size_t) state\want_const) (cast: (size_t) entry\flag_const))
                         if: state\want_context != entry\flag_context
-                            Walk\state_places_note\note(state container at "context flag")
+                            Walk\state_places_answer\note(state container at "context flag" 0 0 (cast: (size_t) state\want_context) (cast: (size_t) entry\flag_context))
                         if: entry\member_flag != 0 && state\want_levels != entry\levels
-                            Walk\state_places_note\note(state container at "levels")
+                            Walk\state_places_answer\note(state container at "levels" 0 0 state\want_levels entry\levels)
                 else:
                     if: matched != 0
-                        Walk\state_places_note\note(state container at "an answer past the end of the list")
+                        Walk\state_places_answer\note(state container at "an answer past the end of the list" 0 0 0 0)
                 at := at + 1U
             Walk\state_places_names\compare(state container list)
             state\want_on := saved_on
@@ -511,10 +523,12 @@ GROUPS = r'''    state_places_get:
             index\buckets := 0U
             index\ready := 0
             if: Walk\state_index_to_int\fill(state index 0U) != 0
+                state\places_skipped := state\places_skipped + 1U
                 Walk\state_places_name_note\note(state container 0 "names not compared: the names index of the container could not be made")
                 Walk\state_places_local\release(index)
                 return: 0
             index\ready := 1
+            state\places_compared := state\places_compared + 1U
             Walk\state_places_note\note(state container index\count "names compared: the index has this many names")
             Walk\state_places_note\note(state container list\count "names compared: the list has this many places")
             at :size_t 0U
@@ -530,6 +544,7 @@ GROUPS = r'''    state_places_get:
                             break
                         link := index\next[link - 1U]
                     if: found = 0
+                        state\places_name_diffs := state\places_name_diffs + 1U
                         Walk\state_places_name_note\note(state container entry\name "a name of the list is not in the names index: ")
                 at := at + 1U
             k :size_t 0U
@@ -544,6 +559,7 @@ GROUPS = r'''    state_places_get:
                         break
                     at := at + 1U
                 if: listed = 0
+                    state\places_name_diffs := state\places_name_diffs + 1U
                     Walk\state_places_name_note\note(state container key "a name of the names index is not in the list: ")
                 k := k + 1U
             Walk\state_places_local\release(index)
@@ -581,6 +597,87 @@ GROUPS = r'''    state_places_get:
             LowerOut\text_word_to_int\add(text side)
             if: name != 0
                 LowerOut\text_lmx_to_int\add(text name)
+            LowerOut\text_word_to_int\add(text "; asker ")
+            asker_name :@KernelLmx Names\arena_address\lookup(arena (cast: (@) state\method))
+            if: asker_name != 0
+                LowerOut\text_lmx_to_int\add(text asker_name)
+            LowerOut\text_char_to_int\put(text '\n')
+            Platform\stream_bytes_count\write(c.stderr text\bytes text\used)
+            LowerOut\text_to_int\release(text)
+            return: 0
+    state_places_answer:
+        state :@WalkState
+        container :@KernelLmx
+        at :size_t
+        field :@char
+        old_word :@KernelLmx
+        new_word :@KernelLmx
+        old_number :size_t
+        new_number :size_t
+        return: int
+        # one difference of an answer, whole: the container, the position, the field, the asker, both answers (a name as its text,
+        # a number as itself); counted in places_answer_diffs (the check build only)
+        note:
+            state\places_answer_diffs := state\places_answer_diffs + 1U
+            arena :@KernelArena state\arena
+            text :@LowerText LowerOut\to_ref_text\new()
+            if: text = 0
+                return: 0
+            LowerOut\text_word_to_int\add(text "places ")
+            container_name :@KernelLmx Names\arena_address\lookup(arena (cast: (@) container))
+            if: container_name != 0
+                LowerOut\text_lmx_to_int\add(text container_name)
+            LowerOut\text_word_to_int\add(text " at ")
+            LowerOut\text_number_to_int\write(text at)
+            LowerOut\text_word_to_int\add(text ": ")
+            LowerOut\text_word_to_int\add(text field)
+            LowerOut\text_word_to_int\add(text "; asker ")
+            asker_name :@KernelLmx Names\arena_address\lookup(arena (cast: (@) state\method))
+            if: asker_name != 0
+                LowerOut\text_lmx_to_int\add(text asker_name)
+            LowerOut\text_word_to_int\add(text "; the old answer ")
+            if: old_word != 0
+                LowerOut\text_lmx_to_int\add(text old_word)
+            else:
+                LowerOut\text_number_to_int\write(text old_number)
+            LowerOut\text_word_to_int\add(text "; the list says ")
+            if: new_word != 0
+                LowerOut\text_lmx_to_int\add(text new_word)
+            else:
+                LowerOut\text_number_to_int\write(text new_number)
+            LowerOut\text_char_to_int\put(text '\n')
+            Platform\stream_bytes_count\write(c.stderr text\bytes text\used)
+            LowerOut\text_to_int\release(text)
+            return: 0
+    state_places_summary:
+        state :@WalkState
+        return: int
+        # one line on the error output for each translation, always (the check build only): the asks compared, the containers
+        # compared with the local index and those skipped, the differences of answers and of names, the traces. The release of the
+        # walk state reaches it at the end and at a refusal, so a refused translation counts what was asked up to its refusal
+        print:
+            if: state\places_mode = 0
+                state\places_mode := 1
+                if: Platform\name\environment("LMX_PLACES_CHECK") != 0
+                    state\places_mode := 2
+            if: state\places_mode != 2
+                return: 0
+            text :@LowerText LowerOut\to_ref_text\new()
+            if: text = 0
+                return: 0
+            LowerOut\text_word_to_int\add(text "places summary: asks ")
+            LowerOut\text_number_to_int\write(text state\places_asks)
+            LowerOut\text_word_to_int\add(text ", containers compared ")
+            LowerOut\text_number_to_int\write(text state\places_compared)
+            LowerOut\text_word_to_int\add(text ", skipped ")
+            LowerOut\text_number_to_int\write(text state\places_skipped)
+            LowerOut\text_word_to_int\add(text ", answer differences ")
+            LowerOut\text_number_to_int\write(text state\places_answer_diffs)
+            LowerOut\text_word_to_int\add(text ", name differences ")
+            LowerOut\text_number_to_int\write(text state\places_name_diffs)
+            LowerOut\text_word_to_int\add(text ", traces ")
+            LowerOut\text_number_to_int\write(text state\places_traces)
+            LowerOut\text_word_to_int\add(text " (counted to the end of the walk)")
             LowerOut\text_char_to_int\put(text '\n')
             Platform\stream_bytes_count\write(c.stderr text\bytes text\used)
             LowerOut\text_to_int\release(text)
@@ -590,6 +687,7 @@ GROUPS = r'''    state_places_get:
         return: int
         # the rows and the table of the lists are given back with the indexes of the names (forget_scopes)
         run:
+            status_summary :int Walk\state_places_summary\print(state)
             if: state\places = 0
                 return: 0
             at :size_t 0U
@@ -627,15 +725,39 @@ ENTRY_ANCHOR = "        os_count :size_t, import_count :size_t\n"
 STATE_ANCHOR = "        scope_age :size_t\n"
 
 
+# the groups and the calls that only the check build has: the product (what is shared for main) leaves them out
+CHECK_GROUPS = ['state_places_check', 'state_places_note', 'state_places_trace', 'state_places_rule', 'state_places_names',
+                'state_places_name_note', 'state_places_answer', 'state_places_summary']
+SUMMARY_CALL = '            status_summary :int Walk\\state_places_summary\\print(state)\n'
+
+
+def drop_groups(text, names):
+    """The text with the groups named in `names` removed (a group head is a line of four spaces, a name and a colon)."""
+    out = []
+    skipping = False
+    for line in text.split('\n'):
+        if re.match(r'^    [a-z_]+:$', line):
+            skipping = line.strip()[:-1] in names
+        if not skipping:
+            out.append(line)
+    return '\n'.join(out)
+
+
 def main():
     takers, layout_path, out = sys.argv[1], sys.argv[2], sys.argv[3]
+    product = len(sys.argv) > 4 and sys.argv[4] == '--product'
     walk = load(takers)
     walk = replace_once(walk, RELEASE_OLD, RELEASE_NEW, 'release of the places')
-    walk = replace_once(walk, BEFORE_HEAD_OLD, BEFORE_HEAD_NEW, 'hook in before')
-    walk = insert_once(walk, GROUP_ANCHOR, GROUPS, True, 'groups of the places')
+    groups = GROUPS
+    if product:
+        groups = replace_once(drop_groups(GROUPS, CHECK_GROUPS), SUMMARY_CALL, '', 'summary call of the check')
+    else:
+        walk = replace_once(walk, BEFORE_HEAD_OLD, BEFORE_HEAD_NEW, 'hook in before')
+    walk = insert_once(walk, GROUP_ANCHOR, groups, True, 'groups of the places')
     layout = load(layout_path)
     layout = insert_once(layout, ENTRY_ANCHOR, LAYOUT_RECORDS, False, 'records of the places, after ScopeIndex')
-    layout = insert_once(layout, STATE_ANCHOR, LAYOUT_STATE_FIELDS, False, 'state fields of the places')
+    if not product:
+        layout = insert_once(layout, STATE_ANCHOR, LAYOUT_STATE_FIELDS, False, 'state fields of the places')
     target = os.path.join(out, 'kernel-3', 'kernel')
     os.makedirs(target, exist_ok=True)
     with open(os.path.join(target, 'walk.lm2'), 'wb') as f:

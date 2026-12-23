@@ -747,13 +747,6 @@ layout:
         # the indexes of the names that the lists of the CODE declare (Walk state_container_to_ref_index): a few, the lists the walk is in and those that hold it; scope_age says which was used last
         scopes :@ScopeIndex
         scope_age :size_t
-        # the lists of the places of the containers, one row for each container asked about (PlaceList), found by the address
-        # of the container in a table of row addresses (open addressing; the rows never move; the table doubles when half full)
-        places :@@
-        places_room :size_t
-        places_count :size_t
-        # 0 not asked yet, 1 the environment does not ask for the check, 2 the check build of the places (LMX_PLACES_CHECK)
-        places_mode :int
         # the tables of the places that the groups need, one for each owner asked about (Walk state_owner_to_int needed)
         # THE POINTER TO THE GRAPH (dev/k3-actors/fable/GRAPH-POINTER-20261221.md): the facts, recorded as the walk writes them, every array growing with its count (CORE 0.1 row 7). holes is 1 while a
         # unit is written: a call then carries a hole for its callee's number, which the assembly fills; writing is the number of the method whose text is written, its place in reach from 1 (0 for R0 and an

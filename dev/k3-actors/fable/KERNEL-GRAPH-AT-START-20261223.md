@@ -62,3 +62,33 @@ slow for every program with one.
 
 The seed today is 2.6 MB of C. With commands for the kernel's whole graph it grows by the C of a 15 MB class. That
 number goes to him with the measure, since a smaller imprint (section 2) is his lever on it.
+
+## 7. The author's rule of the tool (23 Dec, after this page was sent)
+
+Verbatim: «Если речь про тулзу которая генерирует компилируемый LMX который генерирует граф в памяти из исходного LMX
+_для старта приложения_ то вы должны аккуратно использоват эту тулзу и сделать ее в общем виде -- чтобы он просто
+повторяла граф. И не использовать эту тулзу в остальных общих случаях».
+D, mine: (1) general form: any graph given, whole, cell for cell; each kind of cell GraphTool refuses today is a gap;
+one proof for any graph: built from the text and built from the commands, the same bytes by toLmx. (2) one use, the
+start of a binary: no class of its own for the signs' table, no tool for a child's data or a copy between arenas.
+Asked of fifth: the list of what `graph_tool.lm2` refuses, with file:line.
+
+## 8. The tool as it is written (fifth's `dev/k3-work/fifth/GRAPH-CLASS-SHAPE-20261223.md`, main a4131f5cb) and my rulings
+
+The author, the same evening: «В памяти должна почявит копия тогографа которй был поставлен в тулзу -- откуда там могут
+быть какие-то пропуски???».
+Shape: one module, flat; `start`, `part_i` methods of at most 1000 one-line commands, `types fill`. About 46 bytes a
+cell, mostly the fixed part of a line. On the whole graph of a program with the kernel it wrote the class with no
+refusal (fifth, by run, the morning); the copy was never built, since the class did not translate.
+The measure of «general» (D, mine): the only maker of clean graphs is the builder reading a text, so the tool repeats
+every cell the builder can make from any text.
+- Its nine refusals are sorted by that: one a text cannot produce is a stop on a broken graph and stays; one a text
+  can produce is a gap. Fifth lists which is which.
+- «With `counts` a refused cell is left out and the class is written all the same»: goes. No mode writes a class with
+  a cell missing.
+- An address outside the arena written as its number: exact as it is.
+- A method's native entry, the conversion rows, the Thread's facts: the start's work after its graph exists, the same
+  code on both roads. Fifth says where the text road binds an entry.
+- The proof, one for any graph: built from the text and built from the commands print the same bytes by toLmx. No
+  case does it today; it is written on a small program before the `graph_part` cases leave.
+Helper is asked to sample the translation of the shape at N and 2N `part` methods.

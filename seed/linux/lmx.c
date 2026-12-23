@@ -97,6 +97,7 @@ typedef struct OperationList OperationList;
 typedef struct WalkType WalkType;
 typedef struct ScopeIndex ScopeIndex;
 typedef struct PlaceEntry PlaceEntry;
+typedef struct PlaceName PlaceName;
 typedef struct PlaceList PlaceList;
 typedef struct NeedTable NeedTable;
 typedef struct CellAsked CellAsked;
@@ -996,6 +997,21 @@ struct PlaceEntry {
     int member_flag;
 };
 
+struct PlaceName {
+    int role;
+    KernelLmx * name;
+    void ** cell;
+    KernelLmx * owner;
+    size_t position;
+    int kind;
+    KernelLmx * head;
+    size_t levels;
+    int gate;
+    int flag_required;
+    int flag_const;
+    int flag_context;
+};
+
 struct PlaceList {
     KernelLmx * container;
     PlaceEntry * entries;
@@ -1004,6 +1020,10 @@ struct PlaceList {
     int ready;
     int checked;
     int built;
+    PlaceName * names;
+    size_t names_count;
+    size_t names_room;
+    int names_built;
 };
 
 struct NeedTable {
@@ -1652,6 +1672,10 @@ static int l_Interpreter_state_group_same_from_count__31126d9d52fd785d(Interpret
 static int l_Interpreter_state_structure_to_int_walke_bf2c561f5c1a61e4(InterpreterState * state, KernelLmx * code);
 static int l_Interpreter_state_slot_same_position_fro_83011eb66a0aa3d5(InterpreterState * state, void ** slot, InterpreterFrame * same, size_t position, size_t from, size_t count);
 static int l_Interpreter_state_slot_same_position_fro_56e56e2b6fb293e6(InterpreterState * state, void ** slot, InterpreterFrame * same, size_t position, size_t from, size_t count);
+static KernelLmx * l_Interpreter_state_block_to_ref_lmx_body_41cdeb93e83b4ace(InterpreterState * state, void ** slot);
+static KernelLmx * l_Interpreter_state_block_to_ref_lmx_kind_a485805d60723dcc(InterpreterState * state, void ** slot);
+static KernelLmx * l_Interpreter_state_block_to_ref_lmx_named_fe4e4ee31cd9938f(InterpreterState * state, void ** slot);
+static int l_Interpreter_state_slot_kind_same_positio_5c0042273faf8482(InterpreterState * state, void ** slot, KernelLmx * kind, InterpreterFrame * same, size_t position, size_t from, size_t count);
 static KernelLmx * l_Interpreter_state_slot_to_ref_lmx_spelle_179de856421b3d1c(InterpreterState * state, void ** slot);
 static int l_Interpreter_state_to_size_t_spent_99b55e55a12c75c7(InterpreterState * state);
 static int l_Interpreter_state_slot_to_int_statement_a79300a17e9b3538(InterpreterState * state, void ** slot);
@@ -1664,6 +1688,7 @@ static int l_Interpreter_state_slot_to_int_called_3234ca22dca644b2(InterpreterSt
 static int l_Interpreter_state_slot_to_int_stepped_fb6c5654b5573dc2(InterpreterState * state, void ** slot);
 static int l_Interpreter_state_slot_to_int_assigned_a2bcd0aebda10d5b(InterpreterState * state, void ** slot);
 static int l_Interpreter_state_slot_to_int_computed_272d238700d90758(InterpreterState * state, void ** slot);
+static int l_Interpreter_state_slot_to_int_casted_14e0f122453e414d(InterpreterState * state, void ** slot);
 static int l_Interpreter_state_slot_to_int_targeted_deb76d954da82cc7(InterpreterState * state, void ** slot);
 static int l_Interpreter_state_slot_to_int_operated_e61d1b5a2af741ff(InterpreterState * state, void ** slot);
 static int l_Interpreter_state_slot_to_int_addressed_9e55d582082aa5c8(InterpreterState * state, void ** slot);
@@ -1677,13 +1702,13 @@ static KernelLmx * l_Interpreter_state_word_to_ref_lmx_typed_a0e8324d96a33f23(In
 static KernelLmx * l_Interpreter_state_word_to_ref_lmx_outsid_b202648c433453ec(InterpreterState * state, KernelLmx * word);
 static int l_Interpreter_state_slot_type_name_to_int__33a5649bba30c8da(InterpreterState * state, void ** slot, KernelLmx * type, KernelLmx * name);
 static int l_Interpreter_state_holder_to_int_reached_e0353e399cd997ad(InterpreterState * state, KernelLmx * holder);
+static KernelLmx * l_Interpreter_state_name_to_ref_lmx_modele_368d0a9b66fd6e5a(InterpreterState * state, KernelLmx * name);
 static KernelLmx * l_Interpreter_structure_name_to_ref_lmx_fi_569db739007b6cde(KernelArena * arena, KernelLmx * structure, KernelLmx * name);
 static size_t l_Interpreter_state_group_label_to_size_t__71f364c3ce7c4c6b(InterpreterState * state, KernelLmx * group, KernelLmx * label);
 static size_t l_Interpreter_state_group_label_to_size_t__cee6f47ee1e095b1(InterpreterState * state, KernelLmx * group, KernelLmx * label);
 static void ** l_Interpreter_state_name_to_ref_ref_visibl_4fbf12bb23b845b4(InterpreterState * state, KernelLmx * name);
 static void ** l_Interpreter_state_name_to_ref_ref_declar_d5bfd0a8b5938769(InterpreterState * state, KernelLmx * name);
 static WalkState * l_Interpreter_state_to_ref_WalkState_asked_9fd9cd3a808ed07f(InterpreterState * state);
-static KernelLmx * l_Interpreter_state_name_to_ref_lmx_modele_368d0a9b66fd6e5a(InterpreterState * state, KernelLmx * name);
 static int l_Interpreter_state_code_left_right_to_int_aa2be60ea90cadea(InterpreterState * state, int code, StaticValue * left, StaticValue * right);
 static int l_Interpreter_arena_lexical_result_lm_entr_31ff313bdca38033(KernelArena * arena, KernelLmx * lexical, int * result);
 static KernelLmx * l_sys_sys_toLmx_e972976711a17575(KernelLmx * lm0_graph, KernelArena * arena, KernelLmx * operand);
@@ -2457,7 +2482,8 @@ static KernelLmx * l_Walk_state_slot_at_to_ref_lmx_written_a469cdbe1e34d649(Walk
 static int l_Walk_state_record_to_int_undeclared_poin_ea9b3f54298c4f42(WalkState * state, void ** cell);
 static PlaceList * l_Walk_state_places_get_get_b211b410eee79a29(WalkState * state, KernelLmx * container);
 static int l_Walk_state_places_memory_note_3a2946901e1c2d88(WalkState * state, KernelLmx * container);
-static int l_Walk_state_places_build_build_30a2667add04dcd1(WalkState * state, KernelLmx * container, PlaceList * list, int flag_required, int flag_const, int flag_context);
+static PlaceList * l_Walk_state_places_names_ensure_ensure_58c70e936e77f2ea(WalkState * state, KernelLmx * holder);
+static int l_Walk_state_places_view_build_build_ac35e7981fefddc1(WalkState * state, PlaceList * list, PlaceList * names);
 static int l_Walk_state_shadow_to_int_between_5448f9265f01e45c(WalkState * state, KernelLmx * group, KernelLmx * above, KernelLmx * name);
 static int l_Walk_state_owner_to_int_needed_5a8dbc717e31cc7e(WalkState * state, KernelLmx * owner, KernelLmx * group, KernelLmx * place);
 static int l_Walk_state_leaving_to_int_leaves_af252532ed04fca8(WalkState * state, KernelLmx * type);
@@ -2505,7 +2531,10 @@ static unsigned char * l_Walk_state_structure_name_to_ref_byte_re_12d467553ba3ad
 static int l_Walk_state_word_to_int_undeclared_4b165a81c7b2c4e1(WalkState * state, KernelLmx * word);
 static int l_Walk_state_word_to_int_declared_anywhere_46f39e101bab5f82(WalkState * state, KernelLmx * word);
 static int l_Walk_state_places_grow_grow_eae3460820e073db(WalkState * state);
+static int l_Walk_state_places_names_collect_collect_b751ee1f8eac145e(WalkState * state, KernelLmx * container, PlaceList * list, int flag_required, int flag_const, int flag_context);
+static int l_Walk_state_places_names_scan_scan_21a889f7c3d81610(WalkState * state, KernelLmx * holder, PlaceList * list);
 static int l_Walk_state_places_add_add_fa892852ae686e79(PlaceList * list, KernelLmx * name, void ** cell, KernelLmx * holder, KernelLmx * head, int flag_required, int flag_const, int flag_context, size_t levels, int member_flag);
+static int l_Walk_state_places_view_gate_gate_66a16c1a0807ac4b(WalkState * state, KernelLmx * head, size_t levels);
 static int l_Walk_state_table_to_int_open_b90a44c480e1d450(WalkState * state, NeedTable * table, size_t node_at);
 static int l_Walk_state_table_to_int_more_6c707cb33c449ab9(WalkState * state, NeedTable * table, size_t node_at);
 static int l_Walk_state_table_to_int_close_b34df59726746d5c(WalkState * state, NeedTable * table, size_t node_at);
@@ -2514,10 +2543,11 @@ static int l_Walk_state_path_size_to_int_note_0505f369706dfe09(WalkState * state
 static int l_Walk_state_unknown_to_int_names_no_type_6d792f4654b4770d(WalkState * state);
 static int l_Walk_state_known_to_int_hit_4fe7b0805dce15c8(WalkState * state, int known);
 static int l_Walk_state_container_cell_to_int_visit_7b3467c9a529cf67(WalkState * state, KernelLmx * container, size_t at);
-static KernelLmx * l_Walk_state_owner_to_ref_lmx_described_46c6e3a1e2799e20(WalkState * state, KernelLmx * owner);
+static int l_Walk_state_places_names_add_add_bdce87158fc49f0e(PlaceList * list, int role, KernelLmx * name, void ** cell, KernelLmx * owner, size_t position, int kind, KernelLmx * head, size_t levels, int gate, int flag_required, int flag_const, int flag_context);
 static int l_Walk_state_index_key_to_int_add_ef46ee2cb5ce3277(WalkState * state, ScopeIndex * index, KernelLmx * key, size_t at);
 static int l_Walk_state_index_modified_to_int_indexed_de10976aecbb478f(WalkState * state, ScopeIndex * index, KernelLmx * body, size_t at);
 static int l_Walk_state_slot_kind_to_int_declaring_daffe9eaf0881db4(WalkState * state, void ** slot);
+static KernelLmx * l_Walk_state_owner_to_ref_lmx_described_46c6e3a1e2799e20(WalkState * state, KernelLmx * owner);
 static int l_Walk_lmx_system_to_int_is_1a5be80fb369d9f5(KernelLmx * name);
 static KernelLmx * l_Walk_state_sys_to_ref_lmx_method_71e97bc7de7db6da(WalkState * state, KernelLmx * label);
 static KernelLmx * l_Walk_state_data_to_ref_lmx_node_fa82fae2c869f452(WalkState * state, void ** slot);
@@ -11169,6 +11199,31 @@ static int l_Interpreter_state_group_same_from_count__31126d9d52fd785d(Interpret
     }
     taken = (taken + 1U);
     }
+    KernelLmx * body = 0;
+    if (what != 1) {
+    body = l_Interpreter_state_block_to_ref_lmx_body_41cdeb93e83b4ace(state, cells + at);
+    }
+    if (body != 0) {
+    KernelLmx * of_block = l_Interpreter_state_block_to_ref_lmx_kind_a485805d60723dcc(state, cells + at);
+    void ** names_of = (((void **)(body->storage)));
+    size_t in_it = 0U;
+    while (in_it < (body->length)) {
+    if (((((KernelLmx *)l_Interpreter_state_block_to_ref_lmx_named_fe4e4ee31cd9938f(state, names_of + in_it)))) != 0) {
+    size_t offered_here = count;
+    if ((present != 0) && (taken < count)) {
+    if (present[taken] == 0) {
+    offered_here = 0U;
+    }
+    }
+    int stood = l_Interpreter_state_slot_kind_same_positio_5c0042273faf8482(state, names_of + in_it, of_block, same, taken, from, offered_here);
+    if (stood != 0) {
+    return stood;
+    }
+    taken = (taken + 1U);
+    }
+    in_it = (in_it + 1U);
+    }
+    }
     if (what == 5) {
     KernelLmx * holder = (((KernelLmx *)((cells + at)[0])));
     if ((holder->length) == 1U) {
@@ -11316,6 +11371,104 @@ static int l_Interpreter_state_slot_same_position_fro_56e56e2b6fb293e6(Interpret
     (state->frame->unmade[(state->frame->used) - 1U]) = 1;
     }
     return set_down;
+}
+static KernelLmx * l_Interpreter_state_block_to_ref_lmx_body_41cdeb93e83b4ace(InterpreterState * state, void ** slot)
+{
+    KernelArena * arena = state->arena;
+    if (l_Printer_arena_place_field_3beeca4ea3bc28f8(arena, slot) != 13) {
+    return 0;
+    }
+    KernelLmx * word = l_Names_arena_slot_lookup_8783aa280e3cc2e5(arena, slot);
+    KernelLmx * holder = (((KernelLmx *)slot[0]));
+    if (word == 0) {
+    return 0;
+    }
+    if (l_Printer_arena_name_word_equals_69e47e60a5e7fc3c(arena, word, "@") != 0) {
+    if (((holder->length) == 1U) && (l_Printer_arena_place_field_3beeca4ea3bc28f8(arena, (((void **)(holder->storage)))) == 13)) {
+    return ((((KernelLmx *)(((((void **)(holder->storage))))[0]))));
+    }
+    return 0;
+    }
+    if ((l_Printer_arena_name_word_equals_69e47e60a5e7fc3c(arena, word, "@@") != 0) || (((((KernelLmx *)l_Types_arena_spelling_system_6b100e4caf98612d(arena, word)))) != 0)) {
+    return holder;
+    }
+    return 0;
+}
+static KernelLmx * l_Interpreter_state_block_to_ref_lmx_kind_a485805d60723dcc(InterpreterState * state, void ** slot)
+{
+    KernelArena * arena = state->arena;
+    KernelLmx * word = l_Names_arena_slot_lookup_8783aa280e3cc2e5(arena, slot);
+    if (word == 0) {
+    return 0;
+    }
+    if (l_Printer_arena_name_word_equals_69e47e60a5e7fc3c(arena, word, "@") != 0) {
+    KernelLmx * holder = (((KernelLmx *)slot[0]));
+    KernelLmx * under = l_Names_arena_slot_lookup_8783aa280e3cc2e5(arena, (((void **)(holder->storage))));
+    KernelLmx * pointee = 0;
+    if (under != 0) {
+    pointee = l_Interpreter_state_word_to_ref_lmx_typed_a0e8324d96a33f23(state, under);
+    }
+    if (pointee == 0) {
+    return 0;
+    }
+    return l_Builder_arena_type_count_pointers_7ba73cd3a1c6ea12(arena, pointee, 1U, 0);
+    }
+    return l_Interpreter_state_word_to_ref_lmx_typed_a0e8324d96a33f23(state, word);
+}
+static KernelLmx * l_Interpreter_state_block_to_ref_lmx_named_fe4e4ee31cd9938f(InterpreterState * state, void ** slot)
+{
+    KernelArena * arena = state->arena;
+    int what = l_Printer_arena_place_field_3beeca4ea3bc28f8(arena, slot);
+    KernelLmx * word = l_Names_arena_slot_lookup_8783aa280e3cc2e5(arena, slot);
+    if (what == 0) {
+    return word;
+    }
+    if (((what != 13) || (word == 0)) || (l_Printer_arena_name_word_equals_69e47e60a5e7fc3c(arena, word, ":=") == 0)) {
+    return 0;
+    }
+    KernelLmx * pair = (((KernelLmx *)slot[0]));
+    if ((pair->length) != 2U) {
+    return 0;
+    }
+    return l_Names_arena_slot_lookup_8783aa280e3cc2e5(arena, (((void **)(pair->storage))));
+}
+static int l_Interpreter_state_slot_kind_same_positio_5c0042273faf8482(InterpreterState * state, void ** slot, KernelLmx * kind, InterpreterFrame * same, size_t position, size_t from, size_t count)
+{
+    KernelArena * arena = state->arena;
+    KernelLmx * name = l_Interpreter_state_block_to_ref_lmx_named_fe4e4ee31cd9938f(state, slot);
+    StaticValue * answer = state->answer;
+    (answer->floating) = 0;
+    (answer->exponent) = 0;
+    if (position < count) {
+    l_Memory_destination_source_count_copy_c086aa46b05e9103(answer, ((state->values) + from) + position, sizeof(StaticValue));
+    } else {
+    void ** held = 0;
+    if (same != 0) {
+    held = l_Interpreter_frame_name_to_ref_ref_place_641c00c34316b451(arena, same, name);
+    }
+    if (held == 0) {
+    if (l_Printer_arena_place_field_3beeca4ea3bc28f8(arena, slot) != 0) {
+    return l_Interpreter_state_rule_to_int_refuse_1e23e116460944dd(state, "a default of a formal declared in a block is not interpreted yet");
+    }
+    return l_Interpreter_state_rule_to_int_refuse_1e23e116460944dd(state, "an input with no value is not interpreted yet");
+    }
+    int ready = l_Interpreter_state_from_found_to_int_need_46cbe5823a9d88a5(state, same, held);
+    if (ready != 0) {
+    return ready;
+    }
+    int read = l_Interpreter_state_record_value_to_int_lo_d9f633fe9b8d1131(state, (((unsigned char *)held[0])), answer);
+    if (read != 0) {
+    return read;
+    }
+    }
+    if (kind == 0) {
+    return l_Interpreter_state_rule_to_int_refuse_1e23e116460944dd(state, "a place of this TYPE is not interpreted yet");
+    }
+    unsigned char * record = l_Interpreter_state_type_value_to_ref_byte_021356cb12dd69f7(state, kind, answer);
+    if (record == 0) {
+    return l_Interpreter_state_rule_to_int_refuse_1e23e116460944dd(state, "a place of this TYPE is not interpreted yet");
+    }
+    return l_Interpreter_state_slot_name_record_to_in_4fde459e2d0a3b49(state, slot, name, record);
 }
 static KernelLmx * l_Interpreter_state_slot_to_ref_lmx_spelle_179de856421b3d1c(InterpreterState * state, void ** slot)
 {
@@ -11560,7 +11713,9 @@ static int l_Interpreter_state_slot_to_int_called_3234ca22dca644b2(InterpreterSt
     KernelLmx * word = l_Names_arena_slot_lookup_8783aa280e3cc2e5(arena, slot);
     KernelLmx * actuals = holder;
     KernelLmx * callee = 0;
-    KernelLmx * here = state->frame->group;
+    if (l_Printer_arena_name_word_equals_69e47e60a5e7fc3c(arena, word, "cast") != 0) {
+    return l_Interpreter_state_slot_to_int_casted_14e0f122453e414d(state, slot);
+    }
     if (l_Printer_arena_name_word_equals_69e47e60a5e7fc3c(arena, word, "\\") != 0) {
     void ** steps = (((void **)(holder->storage)));
     if ((holder->length) < 2U) {
@@ -11574,11 +11729,7 @@ static int l_Interpreter_state_slot_to_int_called_3234ca22dca644b2(InterpreterSt
     return l_Interpreter_state_record_value_to_int_lo_d9f633fe9b8d1131(state, state->target, state->answer);
     }
     KernelLmx * start = l_Names_arena_slot_lookup_8783aa280e3cc2e5(arena, steps);
-    KernelLmx * base = 0;
-    while ((here != 0) && (base == 0)) {
-    base = l_Interpreter_structure_name_to_ref_lmx_fi_569db739007b6cde(arena, here, start);
-    here = (here->parent);
-    }
+    KernelLmx * base = l_Interpreter_state_name_to_ref_lmx_modele_368d0a9b66fd6e5a(state, start);
     size_t i = 1U;
     while ((base != 0) && ((i + 1U) < (holder->length))) {
     base = l_Interpreter_structure_name_to_ref_lmx_fi_569db739007b6cde(arena, base, l_Names_arena_slot_lookup_8783aa280e3cc2e5(arena, steps + i));
@@ -11589,10 +11740,7 @@ static int l_Interpreter_state_slot_to_int_called_3234ca22dca644b2(InterpreterSt
     callee = l_Interpreter_structure_name_to_ref_lmx_fi_569db739007b6cde(arena, base, l_Names_arena_slot_lookup_8783aa280e3cc2e5(arena, (steps + (holder->length)) - 1U));
     }
     } else {
-    while ((here != 0) && (callee == 0)) {
-    callee = l_Interpreter_structure_name_to_ref_lmx_fi_569db739007b6cde(arena, here, word);
-    here = (here->parent);
-    }
+    callee = l_Interpreter_state_name_to_ref_lmx_modele_368d0a9b66fd6e5a(state, word);
     }
     if ((callee == 0) || ((callee->parent) == 0)) {
     return l_Interpreter_state_rule_to_int_refuse_1e23e116460944dd(state, "a call of what is not one method of the program is not interpreted yet");
@@ -11819,6 +11967,40 @@ static int l_Interpreter_state_slot_to_int_computed_272d238700d90758(Interpreter
     return l_Interpreter_state_slot_to_int_operated_e61d1b5a2af741ff(state, slot);
     }
     return l_Interpreter_state_rule_to_int_refuse_1e23e116460944dd(state, "an expression of this form is not interpreted yet");
+}
+static int l_Interpreter_state_slot_to_int_casted_14e0f122453e414d(InterpreterState * state, void ** slot)
+{
+    KernelArena * arena = state->arena;
+    KernelLmx * holder = (((KernelLmx *)slot[0]));
+    void ** cells = (((void **)(holder->storage)));
+    if (((holder->length) != 2U) || (l_Printer_arena_place_field_3beeca4ea3bc28f8(arena, cells) != 5)) {
+    return l_Interpreter_state_rule_to_int_refuse_1e23e116460944dd(state, "a cast of this form is not interpreted yet");
+    }
+    KernelLmx * over = (((KernelLmx *)cells[0]));
+    KernelLmx * kind = 0;
+    if ((over->length) == 1U) {
+    kind = l_Interpreter_state_slot_to_ref_lmx_spelle_179de856421b3d1c(state, (((void **)(over->storage))));
+    }
+    if (kind == 0) {
+    return l_Interpreter_state_rule_to_int_refuse_1e23e116460944dd(state, "a cast to this TYPE is not interpreted yet");
+    }
+    int flow = l_Interpreter_state_slot_to_int_computed_272d238700d90758(state, cells + 1U);
+    if (flow != 0) {
+    return flow;
+    }
+    StaticValue * answer = state->answer;
+    if (l_Interpreter_state_type_to_int_pointered_b3f1e208a890dded(state, kind) != 0) {
+    (answer->type) = kind;
+    return 0;
+    }
+    if (l_Interpreter_state_type_to_int_pointered_b3f1e208a890dded(state, answer->type) != 0) {
+    (answer->type) = 0;
+    }
+    unsigned char * record = l_Interpreter_state_type_value_to_ref_byte_021356cb12dd69f7(state, kind, answer);
+    if (record == 0) {
+    return l_Interpreter_state_rule_to_int_refuse_1e23e116460944dd(state, "a cast to this TYPE is not interpreted yet");
+    }
+    return l_Interpreter_state_record_value_to_int_lo_d9f633fe9b8d1131(state, record, answer);
 }
 static int l_Interpreter_state_slot_to_int_targeted_deb76d954da82cc7(InterpreterState * state, void ** slot)
 {
@@ -12268,6 +12450,18 @@ static int l_Interpreter_state_holder_to_int_reached_e0353e399cd997ad(Interprete
     (state->target) = ((((unsigned char *)found[0])));
     return 0;
 }
+static KernelLmx * l_Interpreter_state_name_to_ref_lmx_modele_368d0a9b66fd6e5a(InterpreterState * state, KernelLmx * name)
+{
+    WalkState * walking = l_Interpreter_state_to_ref_WalkState_asked_9fd9cd3a808ed07f(state);
+    if ((walking == 0) || (name == 0)) {
+    return 0;
+    }
+    KernelLmx * found = l_Walk_state_name_to_ref_lmx_structure_698a7e9a531917c6(walking, name);
+    if ((walking->named) != 1) {
+    return 0;
+    }
+    return found;
+}
 static KernelLmx * l_Interpreter_structure_name_to_ref_lmx_fi_569db739007b6cde(KernelArena * arena, KernelLmx * structure, KernelLmx * name)
 {
     void ** cells = (((void **)(structure->storage)));
@@ -12286,28 +12480,36 @@ static KernelLmx * l_Interpreter_structure_name_to_ref_lmx_fi_569db739007b6cde(K
 }
 static size_t l_Interpreter_state_group_label_to_size_t__71f364c3ce7c4c6b(InterpreterState * state, KernelLmx * group, KernelLmx * label)
 {
-    void ** cells = (((void **)(group->storage)));
-    size_t declared = 0U;
-    size_t at = 0U;
-    while (at < (group->length)) {
-    if (l_Builder_list_place_to_int_cell_25c390b401dcd15a(state->list, cells + at) == 1) {
-    declared = (declared + 1U);
-    }
-    at = (at + 1U);
-    }
-    return declared;
+    return l_Interpreter_state_group_label_to_size_t__cee6f47ee1e095b1(state, group, label);
 }
 static size_t l_Interpreter_state_group_label_to_size_t__cee6f47ee1e095b1(InterpreterState * state, KernelLmx * group, KernelLmx * label)
 {
+    KernelArena * arena = state->arena;
     void ** places = (((void **)(group->storage)));
     size_t seen = 0U;
     size_t over = 0U;
     while (over < (group->length)) {
     if (l_Builder_list_place_to_int_cell_25c390b401dcd15a(state->list, places + over) == 1) {
-    if (((((KernelLmx *)l_Names_arena_slot_lookup_8783aa280e3cc2e5(state->arena, places + over)))) == label) {
+    if ((label != 0) && (((((KernelLmx *)l_Names_arena_slot_lookup_8783aa280e3cc2e5(arena, places + over)))) == label)) {
     return seen;
     }
     seen = (seen + 1U);
+    } else {
+    KernelLmx * body = l_Interpreter_state_block_to_ref_lmx_body_41cdeb93e83b4ace(state, places + over);
+    if (body != 0) {
+    void ** names_of = (((void **)(body->storage)));
+    size_t in_it = 0U;
+    while (in_it < (body->length)) {
+    KernelLmx * named = l_Interpreter_state_block_to_ref_lmx_named_fe4e4ee31cd9938f(state, names_of + in_it);
+    if (named != 0) {
+    if (named == label) {
+    return seen;
+    }
+    seen = (seen + 1U);
+    }
+    in_it = (in_it + 1U);
+    }
+    }
     }
     over = (over + 1U);
     }
@@ -12351,18 +12553,6 @@ static WalkState * l_Interpreter_state_to_ref_WalkState_asked_9fd9cd3a808ed07f(I
     (state->names->method) = (state->frame->group);
     }
     return state->names;
-}
-static KernelLmx * l_Interpreter_state_name_to_ref_lmx_modele_368d0a9b66fd6e5a(InterpreterState * state, KernelLmx * name)
-{
-    WalkState * walking = l_Interpreter_state_to_ref_WalkState_asked_9fd9cd3a808ed07f(state);
-    if ((walking == 0) || (name == 0)) {
-    return 0;
-    }
-    KernelLmx * found = l_Walk_state_name_to_ref_lmx_structure_698a7e9a531917c6(walking, name);
-    if ((walking->named) != 1) {
-    return 0;
-    }
-    return found;
 }
 static int l_Interpreter_state_code_left_right_to_int_aa2be60ea90cadea(InterpreterState * state, int code, StaticValue * left, StaticValue * right)
 {
@@ -31060,6 +31250,7 @@ static int l_Walk_state_places_forget_run_d0dd367e5c651bd7(WalkState * state)
     if ((state->places[at]) != 0) {
     PlaceList * row = (((PlaceList *)(state->places[at])));
     l_Memory_address_free_a863ee05f93967a4(row->entries);
+    l_Memory_address_free_a863ee05f93967a4(row->names);
     l_Memory_address_free_a863ee05f93967a4((((void *)row)));
     }
     at = (at + 1U);
@@ -35112,10 +35303,14 @@ static PlaceList * l_Walk_state_places_ensure_ensure_a70ca316e838d821(WalkState 
     if ((list->built) != 0) {
     return list;
     }
+    PlaceList * names = l_Walk_state_places_names_ensure_ensure_58c70e936e77f2ea(state, container);
+    if (names == 0) {
+    return 0;
+    }
     int saved_named = state->named;
     char * saved_rule = state->rule;
     int saved_ambiguous = state->ambiguous;
-    int status_built = l_Walk_state_places_build_build_30a2667add04dcd1(state, container, list, 0, 0, 0);
+    int status_built = l_Walk_state_places_view_build_build_ac35e7981fefddc1(state, list, names);
     (state->named) = saved_named;
     (state->rule) = saved_rule;
     (state->ambiguous) = saved_ambiguous;
@@ -35953,52 +36148,27 @@ static int l_Walk_state_slot_to_int_open_operand_ccac993e25054cd6(WalkState * st
 }
 static size_t l_Walk_state_holder_name_to_size_t_occurre_6a45a4ec8d487776(WalkState * state, KernelLmx * holder, KernelLmx * name, size_t wanted, KernelLmx * node, int frames, KernelLmx ** found, size_t * found_at)
 {
-    KernelArena * arena = state->arena;
     size_t count = 0U;
     if (holder == 0) {
     return 0U;
     }
-    void ** cells = (((void **)(holder->storage)));
-    size_t at = 0U;
-    while (at < (holder->length)) {
-    void ** here = cells + at;
-    CellAsked here_asked = (CellAsked){0};
-    l_Graph_cell_asked_fill_f862d853c2030c8b(arena, here, &here_asked);
-    if (l_Walk_state_asked_to_int_disabled_7c6da85c02f7fcc8(state, &here_asked) != 0) {
-    at = (at + 1U);
-    continue;
+    PlaceList * place_names = l_Walk_state_places_names_ensure_ensure_58c70e936e77f2ea(state, holder);
+    if (place_names == 0) {
+    return 0U;
     }
-    KernelLmx * named = (&here_asked)->name;
-    KernelLmx * owner = holder;
-    size_t owner_at = at;
-    size_t inner_at = 0U;
-    size_t inner_length = 1U;
-    int modifier = 0;
-    if (((named != 0) && (((&here_asked)->kind) == 13)) && (l_Modifiers_arena_name_to_int_modifier_0e194acf079c4717(arena, named) != 0)) {
-    owner = ((((KernelLmx *)here[0])));
-    modifier = 1;
-    inner_length = (owner->length);
-    }
-    while (inner_at < inner_length) {
-    void ** cell = here;
-    CellAsked cell_asked = (CellAsked){0};
-    CellAsked * cell_ref = &here_asked;
-    if (modifier != 0) {
-    cell = (((((void **)(owner->storage)))) + inner_at);
-    owner_at = inner_at;
-    l_Graph_cell_asked_fill_f862d853c2030c8b(arena, cell, &cell_asked);
-    cell_ref = &cell_asked;
-    }
-    KernelLmx * called = cell_ref->name;
-    if ((called != 0) && (((((unsigned char *)called))) == ((((unsigned char *)name))))) {
+    size_t index = 0U;
+    while (index < (place_names->names_count)) {
+    PlaceName * entry = (place_names->names) + index;
+    KernelLmx * called = entry->name;
+    void ** cell = entry->cell;
+    if ((((entry->role) == 1) && (called != 0)) && (((((unsigned char *)called))) == ((((unsigned char *)name))))) {
     int counted = 1;
     if (frames == 2) {
-    int kind = cell_ref->kind;
-    counted = ((((int)((kind == 4) || (kind == 14)))));
+    counted = ((((int)(((entry->kind) == 4) || ((entry->kind) == 14)))));
     }
     if (frames == 1) {
     counted = 0;
-    if ((cell_ref->kind) == 13) {
+    if ((entry->kind) == 13) {
     counted = ((((int)(l_Walk_state_frame_to_int_declaring_61c81af6f06135da(state, (((KernelLmx *)cell[0]))) == 0))));
     }
     }
@@ -36007,16 +36177,14 @@ static size_t l_Walk_state_holder_name_to_size_t_occurre_6a45a4ec8d487776(WalkSt
     return count;
     }
     if (((node == 0) && (count == wanted)) && (found != 0)) {
-    found[0] = owner;
-    found_at[0] = owner_at;
+    found[0] = (entry->owner);
+    found_at[0] = (entry->position);
     return count;
     }
     count = (count + 1U);
     }
     }
-    inner_at = (inner_at + 1U);
-    }
-    at = (at + 1U);
+    index = (index + 1U);
     }
     if (node != 0) {
     return 0U;
@@ -37608,6 +37776,10 @@ static PlaceList * l_Walk_state_places_get_get_b211b410eee79a29(WalkState * stat
     (row->room) = 0U;
     (row->ready) = 1;
     (row->checked) = 0;
+    (row->names) = 0;
+    (row->names_count) = 0U;
+    (row->names_room) = 0U;
+    (row->names_built) = 0;
     (state->places[at]) = ((((void *)row)));
     (state->places_count) = ((state->places_count) + 1U);
     return row;
@@ -37631,89 +37803,51 @@ static int l_Walk_state_places_memory_note_3a2946901e1c2d88(WalkState * state, K
     l_LowerOut_text_to_int_release_5ff05666d9932800(text);
     return 0;
 }
-static int l_Walk_state_places_build_build_30a2667add04dcd1(WalkState * state, KernelLmx * container, PlaceList * list, int flag_required, int flag_const, int flag_context)
+static PlaceList * l_Walk_state_places_names_ensure_ensure_58c70e936e77f2ea(WalkState * state, KernelLmx * holder)
 {
-    KernelArena * arena = state->arena;
-    if (container == 0) {
+    PlaceList * row = l_Walk_state_places_get_get_b211b410eee79a29(state, holder);
+    if (row == 0) {
+    l_Walk_state_places_memory_note_3a2946901e1c2d88(state, holder);
     return 0;
     }
-    void ** slots = (((void **)(container->storage)));
-    size_t i = 0U;
-    while (i < (container->length)) {
-    void ** here = slots + i;
-    CellAsked asked = (CellAsked){0};
-    l_Graph_cell_asked_fill_f862d853c2030c8b(arena, here, &asked);
-    if (l_Walk_state_asked_to_int_disabled_7c6da85c02f7fcc8(state, &asked) != 0) {
-    i = (i + 1U);
-    continue;
+    if ((row->names_built) != 0) {
+    return row;
     }
-    int field = (&asked)->kind;
-    if ((field == 4) || (field == 14)) {
-    int status = l_Walk_state_places_add_add_fa892852ae686e79(list, (&asked)->name, here, container, 0, flag_required, flag_const, flag_context, 0U, 0);
+    (row->names_count) = 0U;
+    int status = l_Walk_state_places_names_collect_collect_b751ee1f8eac145e(state, holder, row, 0, 0, 0);
+    if (status == 0) {
+    status = l_Walk_state_places_names_scan_scan_21a889f7c3d81610(state, holder, row);
+    }
+    if (status != 0) {
+    l_Walk_state_places_memory_note_3a2946901e1c2d88(state, holder);
+    return 0;
+    }
+    (row->names_built) = 1;
+    return row;
+}
+static int l_Walk_state_places_view_build_build_ac35e7981fefddc1(WalkState * state, PlaceList * list, PlaceList * names)
+{
+    int gate_open = 0;
+    size_t index = 0U;
+    while (index < (names->names_count)) {
+    PlaceName * entry = (names->names) + index;
+    if ((entry->role) == 2) {
+    if ((entry->gate) == 0) {
+    int status = l_Walk_state_places_add_add_fa892852ae686e79(list, entry->name, entry->cell, entry->owner, 0, entry->flag_required, entry->flag_const, entry->flag_context, 0U, 0);
     if (status != 0) {
     return status;
     }
-    }
-    if (field == 13) {
-    void ** above = here;
-    size_t levels = 0U;
-    KernelLmx * block = (((KernelLmx *)above[0]));
-    while (((((&asked)->kind) == 13) && (((&asked)->name) == (state->ops->address))) && ((block->length) == 1U)) {
-    levels = (levels + 1U);
-    above = ((((void **)(block->storage))));
-    block = ((((KernelLmx *)above[0])));
-    l_Graph_cell_asked_fill_f862d853c2030c8b(arena, above, &asked);
-    }
-    KernelLmx * head = 0;
-    if (((&asked)->kind) == 13) {
-    head = ((&asked)->name);
-    }
-    if (((head != 0) && (levels == 0U)) && (l_Modifiers_arena_name_to_int_modifier_0e194acf079c4717(arena, head) != 0)) {
-    int inner_required = flag_required;
-    int inner_const = flag_const;
-    int inner_context = flag_context;
-    if (l_Printer_arena_name_word_equals_69e47e60a5e7fc3c(arena, head, "required") != 0) {
-    inner_required = 1;
-    }
-    if (l_Printer_arena_name_word_equals_69e47e60a5e7fc3c(arena, head, "const") != 0) {
-    inner_const = 1;
-    }
-    if (l_Printer_arena_name_word_equals_69e47e60a5e7fc3c(arena, head, "context") != 0) {
-    inner_context = 1;
-    }
-    int inside = l_Walk_state_places_build_build_30a2667add04dcd1(state, block, list, inner_required, inner_const, inner_context);
-    if (inside != 0) {
-    return inside;
-    }
-    }
-    if ((head != 0) && ((levels != 0U) || (l_Modifiers_arena_name_to_int_modifier_0e194acf079c4717(arena, head) == 0))) {
-    int head_status = 0;
-    KernelLmx * type = l_Walk_state_view_to_ref_lmx_classify_5ebf87e535a6e1e9(state, head, &head_status, 0, 0, l_Walk_state_head_to_ref_lmx_base_82c787404ebc15dd(state, head));
-    if ((type == 0) && (head_status == 0)) {
-    if (levels != 0U) {
-    type = l_Walk_state_head_to_ref_lmx_structure_4b16cd69cdd0986d(state, head);
     } else {
-    type = l_Walk_state_head_to_ref_lmx_pointed_aa177198183ba98f(state, head);
+    gate_open = l_Walk_state_places_view_gate_gate_66a16c1a0807ac4b(state, entry->head, entry->levels);
     }
     }
-    if (((type != 0) && (head_status == 0)) || (levels != 0U)) {
-    void ** inner = (((void **)(block->storage)));
-    size_t at = 0U;
-    while (at < (block->length)) {
-    void ** cell_at = inner + at;
-    KernelLmx * named = l_Walk_state_member_to_ref_lmx_declared_81aeb29379a74546(state, cell_at);
-    if (named != 0) {
-    int status_member = l_Walk_state_places_add_add_fa892852ae686e79(list, named, cell_at, block, head, flag_required, flag_const, flag_context, levels, 1);
+    if (((entry->role) == 3) && (gate_open != 0)) {
+    int status_member = l_Walk_state_places_add_add_fa892852ae686e79(list, entry->name, entry->cell, entry->owner, entry->head, entry->flag_required, entry->flag_const, entry->flag_context, entry->levels, 1);
     if (status_member != 0) {
     return status_member;
     }
     }
-    at = (at + 1U);
-    }
-    }
-    }
-    }
-    i = (i + 1U);
+    index = (index + 1U);
     }
     return 0;
 }
@@ -38999,6 +39133,123 @@ static int l_Walk_state_places_grow_grow_eae3460820e073db(WalkState * state)
     (state->places_room) = room;
     return 0;
 }
+static int l_Walk_state_places_names_collect_collect_b751ee1f8eac145e(WalkState * state, KernelLmx * container, PlaceList * list, int flag_required, int flag_const, int flag_context)
+{
+    KernelArena * arena = state->arena;
+    if (container == 0) {
+    return 0;
+    }
+    void ** slots = (((void **)(container->storage)));
+    size_t i = 0U;
+    while (i < (container->length)) {
+    void ** here = slots + i;
+    CellAsked asked = (CellAsked){0};
+    l_Graph_cell_asked_fill_f862d853c2030c8b(arena, here, &asked);
+    if (l_Walk_state_asked_to_int_disabled_7c6da85c02f7fcc8(state, &asked) != 0) {
+    i = (i + 1U);
+    continue;
+    }
+    int field = (&asked)->kind;
+    if ((field == 4) || (field == 14)) {
+    int status = l_Walk_state_places_names_add_add_bdce87158fc49f0e(list, 2, (&asked)->name, here, container, i, field, 0, 0U, 0, flag_required, flag_const, flag_context);
+    if (status != 0) {
+    return status;
+    }
+    }
+    if (field == 13) {
+    void ** above = here;
+    size_t levels = 0U;
+    KernelLmx * block = (((KernelLmx *)above[0]));
+    while (((((&asked)->kind) == 13) && (((&asked)->name) == (state->ops->address))) && ((block->length) == 1U)) {
+    levels = (levels + 1U);
+    above = ((((void **)(block->storage))));
+    block = ((((KernelLmx *)above[0])));
+    l_Graph_cell_asked_fill_f862d853c2030c8b(arena, above, &asked);
+    }
+    KernelLmx * head = 0;
+    if (((&asked)->kind) == 13) {
+    head = ((&asked)->name);
+    }
+    if (((head != 0) && (levels == 0U)) && (l_Modifiers_arena_name_to_int_modifier_0e194acf079c4717(arena, head) != 0)) {
+    int inner_required = flag_required;
+    int inner_const = flag_const;
+    int inner_context = flag_context;
+    if (l_Printer_arena_name_word_equals_69e47e60a5e7fc3c(arena, head, "required") != 0) {
+    inner_required = 1;
+    }
+    if (l_Printer_arena_name_word_equals_69e47e60a5e7fc3c(arena, head, "const") != 0) {
+    inner_const = 1;
+    }
+    if (l_Printer_arena_name_word_equals_69e47e60a5e7fc3c(arena, head, "context") != 0) {
+    inner_context = 1;
+    }
+    int inside = l_Walk_state_places_names_collect_collect_b751ee1f8eac145e(state, block, list, inner_required, inner_const, inner_context);
+    if (inside != 0) {
+    return inside;
+    }
+    }
+    if ((head != 0) && ((levels != 0U) || (l_Modifiers_arena_name_to_int_modifier_0e194acf079c4717(arena, head) == 0))) {
+    int status_gate = l_Walk_state_places_names_add_add_bdce87158fc49f0e(list, 2, head, here, container, i, field, head, levels, 1, flag_required, flag_const, flag_context);
+    if (status_gate != 0) {
+    return status_gate;
+    }
+    void ** inner = (((void **)(block->storage)));
+    size_t at = 0U;
+    while (at < (block->length)) {
+    void ** cell_at = inner + at;
+    KernelLmx * named = l_Walk_state_member_to_ref_lmx_declared_81aeb29379a74546(state, cell_at);
+    if (named != 0) {
+    int status_member = l_Walk_state_places_names_add_add_bdce87158fc49f0e(list, 3, named, cell_at, block, at, 0, head, levels, 0, flag_required, flag_const, flag_context);
+    if (status_member != 0) {
+    return status_member;
+    }
+    }
+    at = (at + 1U);
+    }
+    }
+    }
+    i = (i + 1U);
+    }
+    return 0;
+}
+static int l_Walk_state_places_names_scan_scan_21a889f7c3d81610(WalkState * state, KernelLmx * holder, PlaceList * list)
+{
+    KernelArena * arena = state->arena;
+    if (holder == 0) {
+    return 0;
+    }
+    void ** cells = (((void **)(holder->storage)));
+    size_t at = 0U;
+    while (at < (holder->length)) {
+    void ** here = cells + at;
+    CellAsked here_asked = (CellAsked){0};
+    l_Graph_cell_asked_fill_f862d853c2030c8b(arena, here, &here_asked);
+    if (l_Walk_state_asked_to_int_disabled_7c6da85c02f7fcc8(state, &here_asked) == 0) {
+    KernelLmx * named = (&here_asked)->name;
+    if (((named != 0) && (((&here_asked)->kind) == 13)) && (l_Modifiers_arena_name_to_int_modifier_0e194acf079c4717(arena, named) != 0)) {
+    KernelLmx * owner = (((KernelLmx *)here[0]));
+    size_t inner_at = 0U;
+    while (inner_at < (owner->length)) {
+    void ** inner = ((((void **)(owner->storage)))) + inner_at;
+    CellAsked inner_asked = (CellAsked){0};
+    l_Graph_cell_asked_fill_f862d853c2030c8b(arena, inner, &inner_asked);
+    int status_inner = l_Walk_state_places_names_add_add_bdce87158fc49f0e(list, 1, (&inner_asked)->name, inner, owner, inner_at, (&inner_asked)->kind, 0, 0U, 0, 0, 0, 0);
+    if (status_inner != 0) {
+    return status_inner;
+    }
+    inner_at = (inner_at + 1U);
+    }
+    } else {
+    int status_here = l_Walk_state_places_names_add_add_bdce87158fc49f0e(list, 1, named, here, holder, at, (&here_asked)->kind, 0, 0U, 0, 0, 0, 0);
+    if (status_here != 0) {
+    return status_here;
+    }
+    }
+    }
+    at = (at + 1U);
+    }
+    return 0;
+}
 static int l_Walk_state_places_add_add_fa892852ae686e79(PlaceList * list, KernelLmx * name, void ** cell, KernelLmx * holder, KernelLmx * head, int flag_required, int flag_const, int flag_context, size_t levels, int member_flag)
 {
     if ((list->count) >= (list->room)) {
@@ -39037,6 +39288,22 @@ static int l_Walk_state_places_add_add_fa892852ae686e79(PlaceList * list, Kernel
     (slot->levels) = levels;
     (slot->member_flag) = member_flag;
     (list->count) = ((list->count) + 1U);
+    return 0;
+}
+static int l_Walk_state_places_view_gate_gate_66a16c1a0807ac4b(WalkState * state, KernelLmx * head, size_t levels)
+{
+    int head_status = 0;
+    KernelLmx * type = l_Walk_state_view_to_ref_lmx_classify_5ebf87e535a6e1e9(state, head, &head_status, 0, 0, l_Walk_state_head_to_ref_lmx_base_82c787404ebc15dd(state, head));
+    if ((type == 0) && (head_status == 0)) {
+    if (levels != 0U) {
+    type = l_Walk_state_head_to_ref_lmx_structure_4b16cd69cdd0986d(state, head);
+    } else {
+    type = l_Walk_state_head_to_ref_lmx_pointed_aa177198183ba98f(state, head);
+    }
+    }
+    if (((type != 0) && (head_status == 0)) || (levels != 0U)) {
+    return 1;
+    }
     return 0;
 }
 static int l_Walk_state_table_to_int_open_b90a44c480e1d450(WalkState * state, NeedTable * table, size_t node_at)
@@ -39423,13 +39690,51 @@ static int l_Walk_state_container_cell_to_int_visit_7b3467c9a529cf67(WalkState *
     }
     return 0;
 }
-static KernelLmx * l_Walk_state_owner_to_ref_lmx_described_46c6e3a1e2799e20(WalkState * state, KernelLmx * owner)
+static int l_Walk_state_places_names_add_add_bdce87158fc49f0e(PlaceList * list, int role, KernelLmx * name, void ** cell, KernelLmx * owner, size_t position, int kind, KernelLmx * head, size_t levels, int gate, int flag_required, int flag_const, int flag_context)
 {
-    KernelArena * arena = state->arena;
-    if (owner == 0) {
-    return 0;
+    if ((list->names_count) >= (list->names_room)) {
+    size_t room = ((list->names_room) * 2U) + 8U;
+    PlaceName * grown = (((PlaceName *)l_Memory_count_size_allocate_c1ab9e6532ce80ce(room, sizeof(PlaceName))));
+    if (grown == 0) {
+    return 1;
     }
-    return l_Types_arena_family_bytes_alignment_targe_21ed2a500682aa6f(arena, l_Types_arena_to_ref_lmx_structure_1f0adc9c4bee1842(arena), sizeof(KernelLmx), offsetof(struct { char c; KernelLmx v; }, v), owner, 0, 0, 0, 0);
+    size_t at = 0U;
+    while (at < (list->names_count)) {
+    PlaceName * source = (list->names) + at;
+    PlaceName * target = grown + at;
+    (target->role) = (source->role);
+    (target->name) = (source->name);
+    (target->cell) = (source->cell);
+    (target->owner) = (source->owner);
+    (target->position) = (source->position);
+    (target->kind) = (source->kind);
+    (target->head) = (source->head);
+    (target->levels) = (source->levels);
+    (target->gate) = (source->gate);
+    (target->flag_required) = (source->flag_required);
+    (target->flag_const) = (source->flag_const);
+    (target->flag_context) = (source->flag_context);
+    at = (at + 1U);
+    }
+    l_Memory_address_free_a863ee05f93967a4(list->names);
+    (list->names) = grown;
+    (list->names_room) = room;
+    }
+    PlaceName * slot = (list->names) + (list->names_count);
+    (slot->role) = role;
+    (slot->name) = name;
+    (slot->cell) = cell;
+    (slot->owner) = owner;
+    (slot->position) = position;
+    (slot->kind) = kind;
+    (slot->head) = head;
+    (slot->levels) = levels;
+    (slot->gate) = gate;
+    (slot->flag_required) = flag_required;
+    (slot->flag_const) = flag_const;
+    (slot->flag_context) = flag_context;
+    (list->names_count) = ((list->names_count) + 1U);
+    return 0;
 }
 static int l_Walk_state_index_key_to_int_add_ef46ee2cb5ce3277(WalkState * state, ScopeIndex * index, KernelLmx * key, size_t at)
 {
@@ -39510,6 +39815,14 @@ static int l_Walk_state_slot_kind_to_int_declaring_daffe9eaf0881db4(WalkState * 
     return 1;
     }
     return 2;
+}
+static KernelLmx * l_Walk_state_owner_to_ref_lmx_described_46c6e3a1e2799e20(WalkState * state, KernelLmx * owner)
+{
+    KernelArena * arena = state->arena;
+    if (owner == 0) {
+    return 0;
+    }
+    return l_Types_arena_family_bytes_alignment_targe_21ed2a500682aa6f(arena, l_Types_arena_to_ref_lmx_structure_1f0adc9c4bee1842(arena), sizeof(KernelLmx), offsetof(struct { char c; KernelLmx v; }, v), owner, 0, 0, 0, 0);
 }
 static int l_Walk_lmx_system_to_int_is_1a5be80fb369d9f5(KernelLmx * name)
 {

@@ -1991,7 +1991,7 @@ immutable:
                             return: 1
                     else:
                         return: Walk\state_unset_to_int\shadowed(state slot count actual)
-                return: 0
+                    return: 0
                 if: label != 0 && Printer\arena_name\composite(arena label) = 0
                     if: Walk\lmx_text_to_int\among(label "sizeof type sys.alignof satisfies") != 0
                         return: 0

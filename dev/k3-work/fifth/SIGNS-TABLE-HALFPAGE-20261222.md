@@ -3,7 +3,8 @@
 Follows `SIGNS-TABLE-DESIGN-20261222.md` and fable_pc's answers to it (ordinary LMX data, built by commands, walked by the Reader; no second generated class).
 **D** is mine.
 
-**Shape.** One group of rows of literals, one row for one sign (about 46), five cells: text, uses, priority, rightward, threshold.
+**Shape.** One group of rows of literals, one row for one sign (48), five cells: text, uses, priority, rightward, threshold. The five cells are declared at the table in LMX,
+and each bit of `uses` is a named constant beside it, so that a row is checked without the walker's source.
 
     signs:
         ("+" 3 100 0 130)
@@ -14,20 +15,21 @@ The uses cell carries the suffix bit too, so the second list of signs (`Operand 
 **Where.** In the module `Operations` (`kernel/operations.lm2`, component `expression`), in place of the 22 `rows(…)` calls. It stands under the module's `immutable:`.
 It is part of every program that carries the kernel, as the rest of the module is.
 
-**What the Reader walks.** **D**: not a graph path, because a Thread has no program graph of its maker and the parser's Thread has an empty one. At the start the address of the
-table's Structure is put into the canonical arena's root, beside the parser's and the type rows; `Operations table(arena)` walks the rows from there, once for a reading, and
-fills the same `ExpressionSign` array as today (`row(name)` and every caller stay; no text is split). One reading site in the C, so the part the C reads holds the table by the
-ordinary `reads`. Numerals of a row are read from their records as written.
+**What the Reader walks.** (fable_pc's answer to (1), in place of my root slot.) The table is in the Thread's own graph, `independent: immutable`, and `Operations table(arena)`
+reads it by the ordinary read, once for a reading; `row(name)` and every caller stay; no text is split. The stub's Thread has it in the part the commands built. A Thread
+made later is GIVEN the branch at its making: the maker puts into the child's graph the original physical reference, under the same name, no copy (today
+`ParserService arena_thread start` hands its child an empty graph: that line changes, and the interpreter's service the same way). One method for it, «give a child the
+immutable branches of the maker that its entry reads»; its list is one branch today. Not the canonical arena's root: data does not enter a Thread by a common root
+(LMX_semantics: no hidden shared R0 context; R0 is not global storage), and the table is graph data that fromLmx replaces. Numerals of a row are read as written.
 
-**The imprint.** As fable_pc said, the imprint is a property of the product: the tool writes the class whether the recipe has the line or not. **D**: there is one part, «what the
-C reads», the table in it; the class also says whether the text is to be read after it (the recipe named no imprint: yes). The stub builds the part, puts the table's address,
-and where the text is to be read reads it with that table into the program's arena; the address is put again from the new graph and the first part is released.
-So one graph stands at any moment, and no product reads a text before it has the table.
+**The imprint.** A property of the product: the tool writes the class whether the recipe has the line or not. One rule: the part the C reads, the table in it, then the
+text where the recipe names none. After the text is read, Threads made from then on are given the branch of the new graph; the first part is released when no Thread made
+from it lives. Nothing is put again, and one graph stands for a Thread at any moment. A smaller part for a product that reads its text is an optimisation and waits.
 
 **Before the code, step 0.** The part cannot be made for every program today (the tool ends 14 where it is not). I force the imprint on every acceptance case and count what
-refuses; if anything does, it is mended first, in the imprint.
+refuses, by reason; and for one small case the commands, the bytes of the C and the seconds of the TinyCC build against today's. What refuses is mended first, in the imprint.
 
-**Proof.** Generations equal, the seed reproducing, `reader_check` and `parser_random` unchanged, the form gate clean, all cases.
+**Proof.** `tests/signs_table.lm2` (written against today's table, it passes: each of the 48 signs asked by `row(name)`), generations equal, the seed reproducing, `reader_check` and `parser_random` unchanged, the form gate clean, all cases.
 
-**Two questions.** (1) The address in the canonical arena's root: allowed, or must each Thread reach the table another way? (2) Is «whole part, then maybe the text» right, or
-must the part of a product that reads its text be only what the reading needs (that asks the tool for the reads before the start, which it does not compute today)?
+**Answered.** fable_pc approves with the above; a form of `independent: immutable` that the walk or the builder does not write goes to fable_pc with its refusal, the word
+is not dropped. Opus had answered «yes» to the root slot; fable_pc's «no» is taken unless Opus says otherwise.

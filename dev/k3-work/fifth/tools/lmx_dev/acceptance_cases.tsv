@@ -225,3 +225,4 @@ interpreter_random_s1	interpreter_random_s1.lm2	InterpreterRandomCheck\run	0	hel
 interpreter_random_s2	interpreter_random_s2.lm2	InterpreterRandomCheck2\run	0	helper: random methods by both roads, seed 2, with its control
 interpreter_random_s3	interpreter_random_s3.lm2	InterpreterRandomCheck3\run	0	helper: random methods by both roads, seed 3, with its control
 losses_type_groups	losses_type_groups.lm2	LossesTypeGroups\run	0	a group named by a TYPE word with assignments alone is a group of methods
+signs_table	signs_table.lm2	SignsTable\run	0	the table of the signs: each of the 48 asked by row(name) answers as it did while the table stood as calls

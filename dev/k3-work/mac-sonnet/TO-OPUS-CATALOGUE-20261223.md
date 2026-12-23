@@ -33,8 +33,8 @@
 
 Правило `definition`: `name :TYPE` объявляет всегда; `frame` объявляет, если стоит в списке (не шаг пути, не операнд оператора, не условие и не `return`, не внутри скобок: `group` — тело только у `if`/`while` после условия, на всё ядро одно исключение). Блок с объявлением, `return`, `if` или `while` внутри — точно; без них граф не отличает его от вызова: строка последней в своём файле, с `unsure`. На ядре: `cast` — было бы 1000 объявлений, стало 1; `bind_write` — одно, на строке 10366; `free` — одно, с `unsure` (`Memory\address\free`, в теле только `c.free`).
 
-Тесты службы: 132 из 132 на копии с этими файлами (Mac). В Windows не запускалось. Основа — `BASE`.
+**В этой же выкладке удаление `graph_diff`** (сделал mac-sonnet, не mac-haiku): в `tools/lmx_dev` — `server.py`, `graph_tools.py`, `__main__.py`, `verify.py`, `tests/test_services.py`, `tests/test_check_routes.py`, `tests/test_server_state.py`, `README.md`, `USAGE.md`; в `tools/astra_mcp` — `tool_registry.py`, `test_protocol.py`, `README.md`. Фразы README и USAGE о scope и о `definition` там же. Сливать все файлы этой папки под `tools/`; основа — `BASE`.
 
-`graph_diff`: удаление делает mac-haiku, придёт из `dev/k3-work/mac-haiku/drop-graph-diff/`. Там же фразы README и USAGE о scope и о `definition`.
+Тесты службы на Mac: 132 из 132. `tools.astra_mcp.test_protocol`: 18 из 19; `compilerWindow not found` падает и на `main` без этой правки. Один прогон службы упал на тесте слотов под нагрузкой, отдельно и повторно он проходит. В Windows не запускалось.
 
 Срез 2: [полстраницы](CATALOGUE-SLICE2-20261223.md), три вопроса в конце.

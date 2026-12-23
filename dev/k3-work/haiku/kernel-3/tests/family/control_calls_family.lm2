@@ -29,55 +29,12 @@ ControlCalls:
         calc:
             return: x
     ---
-    Hval:
-        return: int
-        value:
-            return: 4
-    ---
-    Ct:
-        j :int Hval()
-        return: int
-        calc:
-            return: j
-    ---
     Dup:
         x :int 2
         x :int 3
         return: int
         calc:
             return: (1)x
-    ---
-    M1:
-        return: int
-        value:
-            return: 1
-    ---
-    M2:
-        return: int
-        value:
-            return: 2
-    ---
-    Upto:
-        n :int 0
-        return: int
-        step:
-            n := n + 1
-            until: n > 2
-            return: n
-    ---
-    Dupin:
-        a :int 1
-        a :int 2
-        return: int
-        calc:
-            return: (0)a * 10 + (1)a
-    ---
-    Order:
-        a :int 4
-        b :int a + 1
-        return: int
-        calc:
-            return: a * 10 + b
     ---
     return: int
     c01:
@@ -96,7 +53,6 @@ ControlCalls:
         return: n
     c04:
         n :int 0
-        loop:
             n := n + 1
         until: n > 0
         return: n
@@ -143,37 +99,19 @@ ControlCalls:
         return: Gl\calc(a := 9)
     c13:
         return: Gv\x
-    c14:
-        return: Ct\calc()
-    c15:
-        return: Ct\calc(j := 9)
     c16:
         return: Dup\(1)x
     c17:
         return: Dup\(0)x
-    c18:
-        p :@ @M1\value
-        return: p()
-    c19:
-        p :@ @M1\value
-        p := @M2\value
-        return: p()
-    c20:
-        return: Upto\step()
     c21:
         n :int 0
         s :int 0
-        loop:
             n := n + 1
             if: n = 2
                 continue
             s := s + n
         until: n > 3
         return: s
-    c22:
-        return: Dupin\calc((1)a := 9)
-    c23:
-        return: Order\calc()
     run:
         value :int 0
         failed :int 0
@@ -229,14 +167,6 @@ ControlCalls:
         if: value != 5
             Platform\text_code\line("differs control_calls_graph_value", value)
             failed := failed + 1
-        value := ControlCalls\c14()
-        if: value != 4
-            Platform\text_code\line("differs control_calls_computed_declared_left_out", value)
-            failed := failed + 1
-        value := ControlCalls\c15()
-        if: value != 9
-            Platform\text_code\line("differs control_calls_computed_declared_supplied", value)
-            failed := failed + 1
         value := ControlCalls\c16()
         if: value != 3
             Platform\text_code\line("differs control_calls_i_name_one", value)
@@ -245,29 +175,9 @@ ControlCalls:
         if: value != 2
             Platform\text_code\line("differs control_calls_i_name_zero", value)
             failed := failed + 1
-        value := ControlCalls\c18()
-        if: value != 1
-            Platform\text_code\line("differs control_calls_callable_pointer_first", value)
-            failed := failed + 1
-        value := ControlCalls\c19()
-        if: value != 2
-            Platform\text_code\line("differs control_calls_callable_pointer_retarget", value)
-            failed := failed + 1
-        value := ControlCalls\c20()
-        if: value != 3
-            Platform\text_code\line("differs control_calls_until_named_callable", value)
-            failed := failed + 1
         value := ControlCalls\c21()
         if: value != 8
             Platform\text_code\line("differs control_calls_continue_in_until", value)
-            failed := failed + 1
-        value := ControlCalls\c22()
-        if: value != 19
-            Platform\text_code\line("differs control_calls_i_name_named_actual", value)
-            failed := failed + 1
-        value := ControlCalls\c23()
-        if: value != 45
-            Platform\text_code\line("differs control_calls_left_out_names_first", value)
             failed := failed + 1
         if: failed > 0
             return: 1

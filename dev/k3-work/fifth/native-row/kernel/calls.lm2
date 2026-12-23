@@ -10,6 +10,7 @@ immutable:
             actuals :@@
             result :@
             failure :@
+            entry :@
             return: int
         body_data:
             arena :@KernelArena
@@ -29,45 +30,42 @@ immutable:
                     top := top\parent
                 return: top
         ---
-        # THE ROW OF A NATIVE METHOD in the constant table of a unit: found by the chain of cell indices from the root of the graph to the method, the rows sorted by
-        # it (a shorter chain that begins another stands before it). No name is kept for a running program, and nothing is added to the record of a Structure
-        rows_count_chain_depth:
+        # THE ROW OF A NATIVE METHOD in the constant table of a unit, the rows sorted by the ordinal of the method's Structure: found by halving, nothing allocated
+        rows_count_ordinal:
             rows :@KernelNativeRow
             count :size_t
-            chain :@size_t
-            depth :size_t
+            ordinal :uint
             return: @KernelNativeRow
             find:
-                if: rows = 0 || chain = 0 || depth = 0U
+                if: rows = 0
                     return: 0
                 low :size_t 0U
                 high :size_t count
                 while: low < high
                     middle :size_t (low + (high - low) / 2U)
                     row :@KernelNativeRow rows + middle
-                    at :size_t 0U
-                    while: at < depth && at < row\depth && row\chain[at] = chain[at]
-                        at := at + 1U
-                    if: at = depth && at = row\depth
+                    if: row\ordinal = ordinal
                         return: row
-                    if: at = row\depth || (at < depth && row\chain[at] < chain[at])
+                    if: row\ordinal < ordinal
                         low := middle + 1U
                     else:
                         high := middle
                 return: 0
         ---
-        # the call of a row: the method's status; 1 and nothing called where the row holds no thunk
-        row_actuals_result_failure:
+        # the call of a row through the thunk of its shape, which is given the method's entry: the method's status; 1 and nothing called where there is no thunk
+        row_thunks_count_actuals_result_failure:
             row :@KernelNativeRow
+            thunks :@@
+            count :size_t
             actuals :@@
             result :@
             failure :@
             return: int
             call:
-                if: row = 0 || row\thunk = 0
+                if: row = 0 || thunks = 0 || row\shape >= count || thunks[row\shape] = 0
                     return: 1
-                thunk :@Thunk (cast: (@Thunk) row\thunk)
-                return: thunk(actuals result failure)
+                thunk :@Thunk (cast: (@Thunk) thunks[row\shape])
+                return: thunk(actuals result failure (row\entry))
         ---
         arena_graph_body:
             arena :@KernelArena

@@ -1,0 +1,40 @@
+# What the interpreter still refuses (fifth, 23 December; for fable_pc and Opus)
+
+**Counted:** every method body (a named child with code of a group that describes its result) of the 256 files of `kernel-3/tests`, run once by the interpreter of my folder:
+**2539 bodies, 313 reach `return`**. Each stops at its FIRST refusal, so a form behind another is not counted yet.
+
+**How it was counted, and what that distorts:** one file = one graph (no kernel modules, no `layout`); an input with no value was given 0; 20000 statements as a limit. Run, not read.
+
+## Forms to write, by bodies that stop there
+
+| bodies | the form | the words today | note |
+| ---: | --- | --- | --- |
+| 467 | a TYPE named by `import:` (`p :@KernelArena` 404, `@KernelLmx` 47, others 16) | a place of this TYPE | the word is looked up in the built-in TYPEs and the lexical Structures only; the imports are not asked |
+| 238 | a local declared with no value (`x :@T`, `n :size_t`) | a declaration of this form | |
+| 160 | a string as a value | a value that is no integer | |
+| 129 + 16 + 7 | a block declaration by its TYPE (`int: a := 0, b := 1`, `size_t: …`) | a name no place has; a call of what is not one method | the TYPE word is read as a name or a callee |
+| 45 | a result that is no integer (pointer, float) | a method whose group describes no integer result | |
+| 29 | a block declaration of pointers (`@T: a, b`) | a statement of this form | |
+| 21 | **a comment in CODE** (`#`) is taken for a statement | a statement of this form | plainly mine; small |
+| 21 | a pointer place given what is no pointer of its TYPE | a pointer place takes a pointer of its TYPE or 0 | admission by structure is not interpreted |
+| 17 + 14 | `@` over a path or over what is no place | an address of this form; the address of what is no place | |
+| 12 | `cast:` | a call of what is not one method | |
+
+## One refusal whose words mislead
+
+**517** bodies stop at «a value that is no integer» where the value is a declaration that holds NO value (TYPE of family 43). The words should say so. How many of them would
+also stop in a real build is not known: many are names of an outer group read with no caller.
+
+## Artefacts of the count, not forms (do not plan from them)
+
+- **180** path calls of what the one-file graph does not hold (kernel modules, `c.` functions). A call into C is native and the interpreter cannot make it in any graph.
+- **119** «a dereference of a null pointer»: the 0 my count gave.
+- **33** «a path that names no one value», **33** «a write to what is no place of an activation», **14** «the call names an input the method does not have»: not looked into.
+
+## The order I propose (D)
+
+1. The comment (21), the words of «no value» (517 read rightly after), a local with no value (238), the block declarations (152 + 29): small, all inside `interpreter.lm2`.
+2. TYPEs named by `import:` (467): the one large form, and it needs a rule to be told: where the interpreter asks for an imported name (the translator's own lookup is the
+   candidate; I have not read it yet).
+3. Strings (160), results that are no integer (45).
+Then count again with the kernel's modules in the graph, so that the 180 and the calls behind them are seen.

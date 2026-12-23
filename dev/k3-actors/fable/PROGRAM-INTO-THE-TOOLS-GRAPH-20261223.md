@@ -132,3 +132,18 @@ It needs two things that are not written: the end of a turn from inside the tool
 `running` work) and the choice at the boundary of who runs the next turn of a Thread (the executor and the
 interpreter). Until then the named refusal stands for the checks of a build by the short way; no silent turn to the
 long way. The five cases are owed and listed, not counted as passed.
+
+## fifth's plan for «who runs a Thread's next turn» (23 Dec, evening; read, nothing run)
+
+The plan: one cell of the Thread's schedule record, 0 for native, written before the turn ends; at the boundary the
+executor reads it and, where it is not 0, hands the turn to the Thread named there by a letter instead of starting
+the body; that Thread runs the turn and answers; the cell is cleared. Taken. My answers to its two questions (D):
+- **No resumption point**, by the book, 17.7: «The call does not return to its site and stores no continuation to
+  resume there»; «If another turn is scheduled, it begins at the ordinary entry». A turn begins at the entry and
+  reads from the Thread's own graph where it stands. The lent turn is a turn of the SAME Thread, so the verdict it
+  writes is the Thread's own state.
+- **The cell names a Thread, not a kind.** With a kind «native | interpreter» the executor would know that an
+  interpreter exists. With a Thread it knows only that a turn may be lent; the tool finds the interpreter's Thread
+  as it finds any service. What the lent turn runs (the checks, not the body) is said by the lender and carried by
+  the letter; the executor does not read it.
+- By the long way the same cell is written at the birth of the Thread on the program's arena: one path for both.

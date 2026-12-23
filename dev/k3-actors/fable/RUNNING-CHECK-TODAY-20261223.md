@@ -99,3 +99,27 @@ and one branch on its sign for a turn; `poll()` is out of line, reads the flag, 
 **A loop that pays nothing for a turn:** a counted loop whose number of turns is a small known constant is charged
 once, before it starts (`lm_work -= turns * WEIGHT` with the same test); its body is untouched. Any other loop,
 counted or not, pays the one subtraction and branch.
+
+## By which fact a loop of the program is told from one of the system (23 Dec, evening; D, mine)
+
+Asked by Opus and mac-opus: no list, no word in the source, and programs of several components and users' libraries
+are program. mac-opus proposed «the component that holds the start (Stub)». It fails for one layout that exists: in
+`src/` the kernel is laid out in 13 components under one recipe line (`tools/layout_src.sh:56`), and only one of
+them holds the Stub; the arena's component would get the check.
+**The fact: the recipe says it, in words it already has.** `components:` is what the product's system is made of;
+the program is the program's file and the folders under `program:` (recipe.lm2:43-46, «the folders of the program
+that are not the kernel»). The translator emits the check into the cells that came from the program's file and
+folders, and into no other.
+- It does not depend on how the kernel is laid out: one folder or thirteen, the C is the same.
+- By the short way it is the same line from the other side: the tool's own items are the system.
+- A user's library is a folder under `program:`. Who puts his code under `components:` says that it is the system
+  under his program: finite operations, not left half-way.
+- Owed with it: `program:` is read today only in a recipe without `components`; it is read beside `components` too,
+  and the acceptance's `components: kernel test` becomes `components: kernel` with `program: test`.
+- The interpreter is system: the translator puts no check into its loop. It reads the flag itself, between the
+  operations of the program it runs, and returns the exit through its own calls.
+
+**The buffers stay on the heap** (Opus closed fifth's slice: the peak rose from 271 to 371 MiB). One leap can still
+pass a system frame: a native method of the program that the INTERPRETER called. So the obligation above, for the
+interpreter: around a call of the program's native code it either holds nothing outside the arena, or sets a
+landing point of its own and returns the exit itself.

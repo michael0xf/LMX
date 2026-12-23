@@ -420,7 +420,6 @@ array_run_length_same	array_run_length_same.lm2	ArrayRunLengthSame\run	0	a sourc
 array_run_length_short	array_run_length_short.lm2	ArrayRunLengthShort\run	134	a source known short only at run time: the run ends, named
 array_grown	array_grown.lm2	ArrayGrown\run	0	grown Structure elements are instances of their own
 group_elements	group_elements.lm2	GroupElements\run	0	two Structure elements exchange by a group
-array_scalar	array_scalar.lm2	ArrayScalar\run	refused:15	a value at the right of an Array fills it, not written yet
 array_shape_parted	array_shape_parted.lm2	ArrayShapeParted\run	0	an open outer axis takes a flat six, and a flat receiver takes two axes
 array_shape_contradicts	array_shape_contradicts.lm2	ArrayShapeContradicts\run	refused:11	groups of two against a written three
 group_run_length	group_run_length.lm2	GroupRunLength\run	134	a pair of a group whose count is short at run ends the run before a store
@@ -444,3 +443,9 @@ endturn_deep	endturn_deep.lm2	EndturnDeep\run	0	sys.endturn three calls deep end
 endturn_past_catch	endturn_past_catch.lm2	EndturnPastCatch\run	0	an ordinary catch does not meet sys.endturn
 endturn_not_reached	endturn_not_reached.lm2	EndturnNotReached\run	9	a method that does not reach its sys.endturn answers as any other
 array_other_type	array_other_type.lm2	ArrayOtherType\run	0	elements of another TYPE are converted one by one
+running_endless	running_endless.lm2	RunningEndless\run	0	an endless loop is left once the Thread is asked to stop
+running_continue	running_continue.lm2	RunningContinue\run	0	the same with continue
+running_nested	running_nested.lm2	RunningNested\run	0	the same with a loop in the loop
+running_operation	running_operation.lm2	RunningOperation\run	0	a stop comes after an operation of the system, not in it
+running_answer	running_answer.lm2	RunningAnswer\run	0	loops that end by themselves answer as before
+array_fill	array_fill.lm2	ArrayFill\run	0	a single value fills every element, the length stays

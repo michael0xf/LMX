@@ -11,27 +11,31 @@ immutable:
             destination_source:
                 @@: destination source
                 append_chains:
-                    head :@KernelLmx (cast: (@KernelLmx) destination@)
-                    if: head = 0
-                        destination@ := source@
-                    else:
+                    # the donor's rows stand before the receiver's: the walk is the donor's own chain, never the receiver's, so a join costs what is handed over. The rows are
+                    # found by the addresses they name, which are each arena's own; a revert that restores the receiver's first row drops the joined ones
+                    head :@KernelLmx (cast: (@KernelLmx) source@)
+                    if: head != 0
                         row :@KernelAssociationFields (cast: (@KernelAssociationFields) head\storage)
                         while: (row\next)@ != 0
                             head := (cast: (@KernelLmx) (row\next)@)
                             row := (cast: (@KernelAssociationFields) head\storage)
-                        (row\next)@ := source@
-                    source@ := 0
-                append_reserves:
-                    head :@KernelLmx (cast: (@KernelLmx) destination@)
-                    if: head = 0
+                        (row\next)@ := destination@
                         destination@ := source@
-                    else:
+                        source@ := 0
+                    ---
+                append_reserves:
+                    # the donor's rows stand before the receiver's: the walk is the donor's own chain, never the receiver's, so a join costs what is handed over. The rows are
+                    # found by the addresses they name, which are each arena's own; a revert that restores the receiver's first row drops the joined ones
+                    head :@KernelLmx (cast: (@KernelLmx) source@)
+                    if: head != 0
                         row :@KernelReserveFields (cast: (@KernelReserveFields) head\storage)
                         while: (row\next)@ != 0
                             head := (cast: (@KernelLmx) (row\next)@)
                             row := (cast: (@KernelReserveFields) head\storage)
-                        (row\next)@ := source@
-                    source@ := 0
+                        (row\next)@ := destination@
+                        destination@ := source@
+                        source@ := 0
+                    ---
                 ---
             preflight:
                 if: destination = 0 || source = 0 || destination = source

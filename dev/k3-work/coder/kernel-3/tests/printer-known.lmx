@@ -1,0 +1,8 @@
+# The sources whose graph the writer refuses, or whose written text the Reader refuses (tests/printer.lm2), one Structure for each kind: the form, the sentence that says
+# it is not written yet, and the sources. The check is red for a refusal that is not here and for a source that is no longer refused.
+known:
+    back:
+        form: "a conditional inside the index of a head before a colon"
+        sentence: "LMX_grammar :343-345, the complete head is preserved: the Writer writes a composite head by the Printer's inline writing, which writes a conditional there as two signs with their colons, so the text is not read back. Not written yet: it goes with the Printer to Writer move."
+        sources:
+            "f(x[a ? 1 : 2]: b)"

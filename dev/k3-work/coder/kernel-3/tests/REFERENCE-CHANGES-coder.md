@@ -19,3 +19,19 @@
 
 The former tool wrote into C, for the folded initial values, `long least_long = -9223372036854775808L;` and `long long least_longlong =
 -9223372036854775808LL;` (C99 6.4.4 types neither). The writer of C now gives `(-9223372036854775807L - 1)` and `(-9223372036854775807LL - 1)`.
+
+# 23 December: the marks of Mix in the Writer, and one line of the Reader
+
+**The rule.** The text of a line comment ends at its last character that is not a blank, whichever end follows — the
+line end or the `}` of its mark (html/LMX_grammar.en.md 2.7; the author, 7 December: formatting is never kept, a
+comment is a structure). The Reader dropped the blanks at a line end and kept them before `}`; it drops both now
+(kernel/reader.lm2, by the same `trimmed_end`). A raw comment between fences keeps its text as it is (2.7).
+
+**What moved in the references.** Of the sources of tests/parser only `mark_comment_multiline.lmx` has a comment with a
+blank before `}`; its tree in parser-set-reference.txt prints no comment text, so no record of the four sets of
+reader_check changed, and lexer-reference.txt did not change.
+
+- `printer-known.lmx`: the kind `mix` (89 entries: «a mark of Mix outside a string») is removed by script — the Writer
+  writes a mark node now, so none of them is refused.
+- `tests/printer.lm2`, the checks `written` and `changed`: the expected texts are the Writer's, a mark's cells one by a
+  line (`D` / `{1e2` / `0.50` / `0x10` / `7}`); the facts are the same, and a changed 7 prints 8.

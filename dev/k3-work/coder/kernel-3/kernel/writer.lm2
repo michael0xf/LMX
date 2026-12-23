@@ -1104,18 +1104,31 @@ immutable:
                 if: kind = Printer\field\literal
                     if: Writer\arena_name_to_int\numeral(arena state\walk\name) != 0
                         # a numeral is written as spelled: its name is its full text, radix and suffix included, or the canonical spelling of a number obtained by
-                        # computation (LMX_semantics: Literals and field names). Except the least value of long and of long long: by their TYPE, on every machine, it is written
-                        # `(-max - 1)` with the suffix, as the record says it. A text is carried to other machines, and the numeral of that magnitude builds no such record
+                        # computation (LMX_semantics: Literals and field names). A name that no longer spells the value of the record (a value changed since) is not
+                        # written: the record is, below
                         spelled_chars :@char (cast: (@char) state\walk\name\storage)
-                        if: length(state\walk\name) > 1U && spelled_chars[0] = '-' && spelled_chars[length(state\walk\name) - 1U] = 'L'
+                        # whether the name spells the least value of the record's signed TYPE, `-MAX-1`: its magnitude is held by no signed TYPE
+                        lowest :int 0
+                        if: length(state\walk\name) > 1U && spelled_chars[0] = '-'
                             target :@KernelLmx Types\arena_record_to_ref_lmx\numeric(state\page\arena state\walk\value)
                             if: target != 0 && Types\item_to_ref_lmx\numeric(target) = Types\arena_to_ref_lmx\signed_class(state\page\arena)
                                 width :size_t Types\item\bytes(target)
-                                if: Printer\source_width\read(state\walk\value width) = ((cast: (ulonglong) 1) << (8U * width - 1U))
-                                    Printer\state_value\literal(state\page state\walk\value)
-                                    return
-                        Printer\state_bytes_count\write(state\page spelled_chars length(state\walk\name))
-                        return
+                                magnitude :ulonglong ((cast: (ulonglong) 1) << (8U * width - 1U))
+                                digits_at :size_t 1U
+                                spelled_number :ulonglong 0ULL
+                                while: digits_at < length(state\walk\name) && spelled_chars[digits_at] >= '0' && spelled_chars[digits_at] <= '9'
+                                    spelled_number := spelled_number * 10ULL + (cast: (ulonglong) (spelled_chars[digits_at] - '0'))
+                                    digits_at := digits_at + 1U
+                                if: spelled_number = magnitude && Printer\source_width\read(state\walk\value width) = magnitude
+                                    lowest := 1
+                        # the least value of long and of long long is written `(-max - 1)` with the suffix, by their TYPE, on every machine: a text is carried to other
+                        # machines, and the numeral of that magnitude builds no such record. The least int is its numeral
+                        if: lowest != 0 && spelled_chars[length(state\walk\name) - 1U] = 'L'
+                            Printer\state_value\literal(state\page state\walk\value)
+                            return
+                        if: lowest != 0 || Printer\arena_value_name\matches(arena state\walk\value state\walk\name) != 0
+                            Printer\state_bytes_count\write(state\page spelled_chars length(state\walk\name))
+                            return
                     if: Writer\state_form_to_int\marked(state form) = 0
                         Printer\state_value\literal(state\page state\walk\value)
                     return

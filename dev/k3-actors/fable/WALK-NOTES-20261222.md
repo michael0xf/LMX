@@ -698,3 +698,94 @@ inside, quoted words): 162 equal, 0 refused, 1 different. The one: a comment bef
 trailing blank, while at a line end the Reader drops it. Decided (A): a comment has two ends that the grammar
 treats as one (2.7), so its text ends at its last character that is not a blank at either; it is the Reader's
 line, by the trimming the line end already uses. The gate stays at 163, 0, 0.
+
+## 20b. The C function TYPE of the kernel's aliases (answer to Sonnet, 23 December)
+
+A C function TYPE is written as the alias itself moved into the C registry (`sys.c\layout:`, its third kind), not as
+an L1 spelling with the formals typed a second time: the formals of a signature are never written twice. One alias
+first, with the C of generation 2 byte for byte; then the other eight. At the end a search finds no alias of a C
+entry left in ordinary DATA.
+
+## 18h. The stub's start (answer to fifth, 23 December)
+
+Fifth's finding: the rows of the signs translate (48), but `Operations table` reading them stops the tool in
+`Stub start` — the stub reads the program's text with the Reader before any graph stands, so the Reader would read
+the table from the graph it is building. Answer, the sequence recorded on 22 December:
+1. every product carries its start part, with or without the recipe's line;
+2. `main` builds the part by commands and holds the graph pointer as a local it hands to `start`.
+
+Conditions: nothing global (html :3376: no permanent global pointer to the root); the Reader's array of signs filled
+from the part is released with that reading, before the graph built from the text replaces the part, and the test
+has a second reading after the replacement that takes its rows from the new graph. Children as settled: a copy at
+their making, passed as an input.
+
+Two findings of fifth go to the walk's owner through Opus, with source lines: a default that reads the graph cannot
+be left unfilled from another module (the translation fails without a word); a default that calls a method answers
+15. Until they are mended, callers in other modules pass the rows explicitly, with a comment naming the form.
+
+## 18i. Who gives a Thread the rows; no copier of one table (answer to fifth, 23 December, on 4b944d58a)
+
+Fifth: the table stands, but a kernel Reader call made directly in a Thread not given the rows aborts
+(«the graph holds no place for the input signs»); `tests/parser_service.lm2` does so in an executor's R0. Asked:
+does every maker give `signs`, the Executor included, or is a direct read no promise?
+
+The author's sentence decides (html/LMX_semantics.en.md:2862): «A child actor inherits its parent's conversion
+table. Other data and references … are supplied explicitly when creating `lmx_message` or `lmx_thread`. An ordinary
+L3 Thread can use the same facilities as R0 when given the necessary values.»
+
+- A direct read in a Thread not given the rows is no promise; the abort with words is right and stays.
+- The Executor does not learn `signs` (a rule in the common place serving one interaction: the sign of a crutch).
+- The Reader has one form, rows as an input; the Thread's entry passes what its maker gave. No lookup inside it.
+- The test is the maker of its launch: it supplies the rows and passes them. Fallback only if no existing road
+  carries a value to that turn: the direct reads on the main Thread, their dumps compared in the turn.
+- D, mine: language reading has one road, the service (`sys.fromLmx`; `sys.compile` the same when it comes).
+
+Found while reading: fifth copied the rows for a child with a copier of his own in `operations.lm2` (five cells a
+row, numbers by bytes, above 1,000,000 refused), because graph_part's closure copier works inside one arena. The
+general copy between arenas exists and the making of a child calls it: `kernel/child.lm2:22`
+`GraphTransfer\source_destination_graph_eternal_roots\copy`, TYPEs localised at `graph_transfer.lm2:129-137`.
+Asked: the maker gives the child the graph it is to have through that copy; the private copier leaves before the
+merge; a failure of GraphTransfer on the rows is a finding about GraphTransfer. Opus asked to hold the merge.
+Open, one line owed on fifth's page: why graph_part's copier is not GraphTransfer with one arena.
+
+Lesson for me: on 22 December I wrote «a copy at their making» without naming the operation that makes it; the
+kernel had one. Name the existing operation when ruling a copy.
+
+## 18j. The general copy brings every ancestor whole; the table waits (fifth's answer, 23 December)
+
+Fifth tried the road of 18i and it stops: `kernel/graph_transfer.lm2:344-349` copies `old\parent` as a value, so a
+branch brings the whole program graph above it, and `context_source\find` scans all pairs; a two-row group did not
+finish in 120 s (his run). My «the general copy exists» in 18i was said from the signature, without reading what it
+does with the parent.
+
+The site's sentence (html/LMX_semantics.en.md:2422, 14.3.3): «Merge copies the complete used graph, including
+required references and lexical chains to a zero parent. … Required copied ancestors do not become extra visible
+result fields.» D, mine: an ancestor is copied as a link of the chain — what the copied material refers to and the
+way down to it — not with its unrelated cells. graph_part's closure follows this rule inside one arena. So one deep
+copier: the closure's rule, GraphTransfer's two arenas and TYPE localisation, a map by address that is no scan.
+Sent to Opus; the slot is Opus's.
+
+Chosen with fifth: (a) the table waits whole in his folder. Not (b), rows landed beside the calls that build the
+same table for the services: two sources of one table. The common kernel loses nothing (table by calls, as today).
+The other road, `independent: immutable` rows given by reference with no copy, needs the walk's climbs sorted first.
+
+Lesson: before naming an existing operation as the road, read its body for the one property the road needs.
+
+## 18k. The two red rows of the imprint (answer to fifth, 23 December)
+
+`running_imprint` (exit 50) and `climbed_parent_imprint` (exit 1): a product that carries only its part reaches
+further than its paths, by its Thread's root or by `parent` then `storage`. Fifth: no narrow static rule exists (the
+kernel reads `parent` about 250 times), and any «climb → whole» puts the kernel's whole graph into its binary.
+
+Decided from the author's words, not asked of him:
+- the part is «та же самая част которая необходима для старта бинарника» (21 Dec); the rest stands up from the text.
+  A product with the part and no text has that graph and no other; a reach past the paths is outside the promise.
+  Nothing to detect, nothing to refuse.
+- the tool «принимает готовый LMX граф … и создает LMX код который уже строит точную копию исходного графа»
+  (20 Dec), and «далее кто хочет может ее использовать». A recipe line that gives the root is the tool's general
+  case, so it is no new rule. The two tests carry the line.
+
+Conditions sent: the line names the graph given (nothing = the computed start part; a path = that Structure) if it
+costs the same; no detection; the root given skips the closure's second pass; one of the two cases compares the dump
+of the graph built by commands with the dump of the same graph read from text, byte for byte; the kernel's own row
+and its 1288 cells do not move; the two «gaps» of 18f are struck as gaps on fifth's page.

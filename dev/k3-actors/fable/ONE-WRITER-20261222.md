@@ -129,3 +129,35 @@ five places» was wrong for two of them: the held TYPE and the header of a forma
 jobs of part E, which is right until slice 4. Coder's proof: the parts compared with the old slices 4,118 times,
 equal; C of the kernel by the old and the new tool byte for byte; twelve named cases. Generations were not run.
 Asked of Coder before the merge: the part is named, not numbered (0 to 5 today).
+
+## 8. The last slice, «rename» (23 December, Coder's script before it runs)
+
+Coder's plan: after part E `kernel/printer.lm2` holds no writer of forms; its questions about a cell go to
+`Graph\…`, about a name to `Names\…`, the rest becomes `kernel/speller.lm2`, `Speller\…`, `PrinterState` →
+`SpellerPage`. Read on main's kernel overlaid with Coder's files; nothing run by me.
+
+Rule used (D, mine): a question stands in the module of the thing it is asked about only when several modules ask
+it; a question with one asker stands with its asker. Otherwise `Graph` begins to call Builder, Text, Scan and Types
+for one caller's private question.
+
+Right: `Speller`, `SpellerPage`, `Graph\field`, `Graph\arena_place\field` (it is `Graph\cell_asked\fill` already),
+`Names\arena_name\composite`, `Names\arena_name_word\equals`.
+
+Wrong, by the count of askers:
+- the `callable` family (`arena_place\callable`, `arena_type\callable`, `arena_name\callable`) has no asker in the
+  kernel after part E; one use, `tests/form_gate.lm2:685`. It goes to the gate, or leaves with the gate's check.
+- `arena_wrapper\assigned`: three uses, all in `writer.lm2`; a question of the form to write → `Writer\…`.
+- `arena_place\operator` (builder.lm2:782) and `arena_place_square\square` (builder.lm2:516): one asker, Builder.
+- `arena_value\head` takes a record, not a cell, and several ask it → `Records\arena_value\head`, beside
+  `Records\value\type_of`.
+
+The script's blanket `'the printer' → 'the speller'` ran over every line: it changed two strings the test
+`parser_random` prints (:57, :3367), so «no line of logic changes» was untrue, and it wrote the speller where the
+Writer or Graph's field is meant (reader.lm2:371, builder.lm2:1117, layout.lm2:400, parser_random.lm2:3305). Asked:
+drop it, list every sentence in FIXES, refuse where a listed sentence is absent.
+
+Known and not blocking: the test `printer` / `PrinterCheck` and its files name a module that is gone (own step);
+the generated html lists follow at the publishers' run; the script's check of what is left reads only `*.lm2`.
+
+Proof asked with the share: C of generation 2 equal but for the renamed identifiers, generations 2 and 3 equal,
+`pair`, `writer_marks` (163 / 0 / 0), `form_gate`, `printer`.

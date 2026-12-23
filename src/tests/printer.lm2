@@ -560,11 +560,11 @@ PrinterCheck:
         # prints as its digits, so 7 written over to 8 prints `8`, not `7` (the lead, 21 December: a written value keeps its name)
         written:
             text :@char "D{ 1e2 0.50 0x10 7 }"
-            expected :@char "D {1e2 0.50 0x10 7}"
+            expected :@char "D\n{1e2\n0.50\n0x10\n7}"
             root :@KernelLmx PrinterCheck\arena_source_count\graph(arena text Memory\text\measure(text))
             if: root = 0
                 return: 1
-            shown :@KernelLmx Printer\arena_structure\text(arena root)
+            shown :@KernelLmx Writer\arena_structure\text(arena root)
             if: shown = 0 || length(shown) != Memory\text\measure(expected) || Memory\left_right_count\compare(shown\storage expected length(shown)) != 0
                 return: 2
             return: 0
@@ -590,8 +590,8 @@ PrinterCheck:
             if: named = 0 || Printer\arena_value_name\matches(arena record named) = 0
                 return: 4
             (cast: (@int) record)@ := 8
-            shown :@KernelLmx Printer\arena_structure\text(arena root)
-            if: shown = 0 || length(shown) != Memory\text\measure("D {8}") || Memory\left_right_count\compare(shown\storage "D {8}" length(shown)) != 0
+            shown :@KernelLmx Writer\arena_structure\text(arena root)
+            if: shown = 0 || length(shown) != Memory\text\measure("D\n{8}") || Memory\left_right_count\compare(shown\storage "D\n{8}" length(shown)) != 0
                 return: 5
             return: 0
     ---

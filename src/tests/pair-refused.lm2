@@ -3,7 +3,7 @@
 # sources: the sources of tests/pair-sources.txt that the Reader refuses, by their number (the marker count of the file), with the code and the message.
 # The forms of the code 99 (fifth, section 13 of READER-FORMS, on main 2b150b712) are written and read: the rows that the Reader refused with 99 leave the list.
 # kinds: the refusals of tests/pair-corpus.txt by their message, with the code and the count that the run must find, and one sentence for each kind.
-# A kind whose count changes, a message that no kind holds, or a code that differs from the kind is red. Mix refusals are one kind (the writer).
+# A kind whose count changes, a message that no kind holds, or a code that differs from the kind is red.
 pair_refused:
     sources:
         columns: number code message
@@ -58,4 +58,3 @@ pair_refused:
             ("a sign of two operands is separated from both" "207" "10" "A sign of two operands is separated from both of them, so no operation holds them (code 207).")
             ("an expression that the rules of the operations refuse" "207" "76" "An expression that the rules of the operations refuse: a depth modifier's group waits for the operation or call that follows it, and any other expression that breaks the rules stops here (code 207).")
             ("no sign is spelled .." "207" "1" "The sign of two dots is spelled nowhere in the rules, so it is refused (code 207).")
-            ("a mark of Mix outside a string: the writer refuses it, passed over" "0" "96" "Mix is a superstructure on the base (the author, 20 December), so the writer refuses a Mix mark outside a string and the source is passed over and counted.")

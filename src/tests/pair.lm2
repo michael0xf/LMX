@@ -10,10 +10,10 @@ include: "<stddef.h>"
 # (numerals_counted), so that the rule cannot grow unseen. Three counts more are known differences of the Reader, not of the writer (the lead,
 # 20 December): a number the fold finished keeps the TYPE the fold gave it, and the canonical spelling of its name, read alone, gives another;
 # each kind is counted by its name (reals_of_the_fold, open_integers_of_the_fold, the_least_long_long).
-# A source the Reader refuses is passed over with its message, counted (refused_by_the_Reader), and its code is counted at the end. Two
-# refusals of the writer are known and counted by name: a mark of Mix outside a string, until Mix is ported, and an atom whose name keeps
-# the quotes of a string with a mark inside (case 124 of the parser set). A written text that the Reader refuses back is the Reader's too:
-# passed over, counted (a_written_text_refused_by_the_Reader) and its code with the others.
+# A source the Reader refuses is passed over with its message, counted (refused_by_the_Reader), and its code is counted at the end. One
+# refusal of the writer is known and counted by name: an atom whose name keeps the quotes of a string with a mark inside (case 124 of the parser
+# set). A written text that the Reader refuses back is the Reader's too: passed over, counted (a_written_text_refused_by_the_Reader) and its code
+# with the others.
 # For every source that reads, the graph read first is printed on one line (every cell by its kind in <> and its name, a Structure name{cells},
 # a group (cells), a square name[cells], a comment #text) and then the text written; where the writer fails or the graphs differ, the source,
 # the cell it failed on in brackets [[ ]] and the cells about the first difference in both graphs. At the end come the census of the cells of
@@ -569,10 +569,6 @@ Pair:
             known :int 0
             if: failed != 0
                 known := Pair\arena_int_lmx\known(arena failed failing)
-                if: known = 1
-                    census[23] := census[23] + 1
-                    Platform\text\line("--- a mark of Mix outside a string: the writer refuses it, passed over")
-                    Pair\refused_record\add(arena list_root check named number 0 "a mark of Mix outside a string: the writer refuses it, passed over")
                 if: known = 2
                     census[24] := census[24] + 1
                     Platform\text\line("--- a name in quotes: the writer refuses it, passed over")
@@ -724,8 +720,6 @@ Pair:
                 return: "open_integers_of_the_fold"
             if: number = 22
                 return: "the_least_long_long"
-            if: number = 23
-                return: "a_mark_of_Mix_outside_a_string"
             if: number = 24
                 return: "a_name_in_quotes"
             if: number = 25
@@ -1514,12 +1508,9 @@ Pair:
         failed :int
         failing :@KernelLmx
         return: int
-        # whether a refusal of the writer is one of the two known (the lead, 20 December): 1 a mark of Mix outside a string, a cell of the
-        # kind mark that has no spelling until Mix is ported; 2 an atom whose name keeps the quotes of a string with a mark inside (case 124 of
-        # the parser set); 0 any other refusal
+        # whether a refusal of the writer is the known one (the lead, 20 December): 2 an atom whose name keeps the quotes of a string with a mark inside
+        # (case 124 of the parser set); 0 any other refusal
         known:
-            if: failed = Writer\failure\kind + Printer\field\mark
-                return: 1
             if: failed != Writer\failure\name || failing = 0
                 return: 0
             name :@KernelLmx Names\arena_address\lookup(arena failing)

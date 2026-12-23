@@ -1,0 +1,10 @@
+include: "<stddef.h>"
+
+# Whether the part of the graph that a binary builds stands alone (kernel/stub.lm2): 0, the program's text is read after the part; the tool puts in place of this file
+# one that answers 1 where the recipe names the stand-in of the imprint (the field `imprint`)
+immutable:
+    Carried:
+        text:
+            return: int
+            alone:
+                return: 0

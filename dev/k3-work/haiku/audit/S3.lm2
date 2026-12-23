@@ -1,0 +1,7 @@
+include: "<stddef.h>"
+S3:
+    return: int
+    run:
+        p :@int 0
+        return: p(1, 2)
+end: S3

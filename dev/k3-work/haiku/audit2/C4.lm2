@@ -1,0 +1,14 @@
+include: "<stddef.h>"
+Take:
+    s :[]char "ab"
+    return: int
+    calc:
+        return: length(s)
+C4:
+    import: @layout
+    return: int
+    run:
+        out :int Take\calc()
+        Platform\text_code\line("audit value", out)
+        return: 0
+end: C4

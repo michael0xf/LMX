@@ -1,0 +1,6 @@
+include: "<stddef.h>"
+S5:
+    run:
+        x :Nosuch 0
+        return: 0
+end: S5

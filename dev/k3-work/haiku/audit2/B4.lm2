@@ -1,0 +1,16 @@
+include: "<stddef.h>"
+Touch:
+    a :[2]int
+    return: int
+    calc:
+        a[0] := 9
+        return: 0
+B4:
+    return: int
+    run:
+        arr :[2]int [1 2]
+        r :int Touch\calc(arr)
+        out :int arr[0]
+        Platform\text_code\line("audit value", out)
+        return: 0
+end: B4

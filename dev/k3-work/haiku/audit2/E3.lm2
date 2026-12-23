@@ -1,0 +1,14 @@
+include: "<stddef.h>"
+Pair2:
+    a :int
+    b :int
+    return: int
+    calc:
+        return: a + b
+E3:
+    return: int
+    run:
+        out :int Pair2\calc(b := 1)
+        Platform\text_code\line("audit value", out)
+        return: 0
+end: E3

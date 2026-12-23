@@ -1,0 +1,10 @@
+include: "<stddef.h>"
+E5:
+    return: int
+    run:
+        a :int
+        b :int a
+        out :int b
+        Platform\text_code\line("audit value", out)
+        return: 0
+end: E5

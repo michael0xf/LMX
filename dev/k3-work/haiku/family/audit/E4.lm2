@@ -1,0 +1,13 @@
+include: "<stddef.h>"
+Ptr1:
+    q :@int
+    return: int
+    calc:
+        return: q@
+E4:
+    return: int
+    run:
+        out :int Ptr1\calc()
+        Platform\text_code\line("audit value", out)
+        return: 0
+end: E4

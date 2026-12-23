@@ -1,0 +1,14 @@
+include: "<stddef.h>"
+Worker2:
+    const: x :int 5
+    return: int
+    calc:
+        return: x
+D2:
+    import: @layout
+    return: int
+    run:
+        out :int Worker2\calc()
+        Platform\text_code\line("audit value", out)
+        return: 0
+end: D2

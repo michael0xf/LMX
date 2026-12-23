@@ -1,0 +1,13 @@
+include: "<stddef.h>"
+B5:
+    return: int
+    run:
+        u :[2]int [1 2]
+        b :[2]int [1 2]
+        v :int 0
+        if: u = b
+            v := 1
+        out :int v
+        Platform\text_code\line("audit value", out)
+        return: 0
+end: B5

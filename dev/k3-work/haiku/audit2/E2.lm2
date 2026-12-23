@@ -1,0 +1,14 @@
+include: "<stddef.h>"
+Pick1:
+    a :int
+    b :int
+    return: int
+    calc:
+        return: a
+E2:
+    return: int
+    run:
+        out :int Pick1\calc(1)
+        Platform\text_code\line("audit value", out)
+        return: 0
+end: E2

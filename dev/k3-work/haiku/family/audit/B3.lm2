@@ -1,0 +1,12 @@
+include: "<stddef.h>"
+B3:
+    return: int
+    run:
+        m :[2][2]int [1 2; 3 4]
+        row :[2]int [5 6]
+        m[0] := row
+        row[0] := 9
+        out :int m[0][0]
+        Platform\text_code\line("audit value", out)
+        return: 0
+end: B3

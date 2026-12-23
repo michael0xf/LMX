@@ -1,0 +1,11 @@
+include: "<stddef.h>"
+S4:
+    Maker:
+        return: [2]int
+        make:
+            pair :[2]int [1 2]
+            return: pair
+    run:
+        Maker\make()
+        return: 0
+end: S4

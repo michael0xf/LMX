@@ -1,0 +1,7 @@
+include: "<stddef.h>"
+include: "<string.h>"
+S2a:
+    return: int
+    run:
+        return: (cast: (int) strlen("ab"))
+end: S2a

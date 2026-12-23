@@ -1,0 +1,28 @@
+include: "<stddef.h>"
+Row:
+    field :int 5
+BoxR:
+    x :[4]int
+    rows :[4]Row
+Idx:
+    y :[4]int
+    z :int 2
+    k :int 1
+A6:
+    return: int
+    box :BoxR
+    idx :Idx
+    run:
+        box\x[0] := 10
+        box\x[1] := 20
+        box\x[2] := 30
+        box\x[3] := 40
+        idx\y[0] := 0
+        idx\y[1] := 1
+        idx\y[2] := 2
+        idx\y[3] := 3
+        box\rows[idx\k]\field := 42
+        out :int box\rows[idx\k]\field
+        Platform\text_code\line("audit value", out)
+        return: 0
+end: A6

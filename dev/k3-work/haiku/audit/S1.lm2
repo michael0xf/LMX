@@ -1,0 +1,6 @@
+include: "<stddef.h>"
+S1:
+    return: int
+    run:
+        return: nosuch
+end: S1

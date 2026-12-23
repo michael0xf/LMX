@@ -1,0 +1,10 @@
+include: "<stddef.h>"
+C1:
+    import: @layout
+    return: int
+    run:
+        s :[3]char "ab"
+        out :int s[2]
+        Platform\text_code\line("audit value", out)
+        return: 0
+end: C1

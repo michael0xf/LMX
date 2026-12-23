@@ -1,0 +1,25 @@
+include: "<stddef.h>"
+Box:
+    x :[4]int
+Idx:
+    y :[4]int
+    z :int 2
+    k :int 1
+A7:
+    return: int
+    box :Box
+    idx :Idx
+    run:
+        box\x[0] := 10
+        box\x[1] := 20
+        box\x[2] := 30
+        box\x[3] := 40
+        idx\y[0] := 0
+        idx\y[1] := 1
+        idx\y[2] := 2
+        idx\y[3] := 3
+        p :@int @(box\x[idx\k])
+        out :int p@
+        Platform\text_code\line("audit value", out)
+        return: 0
+end: A7

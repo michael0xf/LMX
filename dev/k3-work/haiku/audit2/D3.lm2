@@ -1,0 +1,16 @@
+include: "<stddef.h>"
+Worker3:
+    context: int: x y
+    return: int
+    calc:
+        return: x + y
+D3:
+    import: @layout
+    return: int
+    run:
+        x :int 3
+        y :int 4
+        out :int Worker3\calc()
+        Platform\text_code\line("audit value", out)
+        return: 0
+end: D3

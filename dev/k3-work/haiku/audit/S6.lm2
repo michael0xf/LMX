@@ -1,0 +1,10 @@
+include: "<stddef.h>"
+layout:
+    S6Rec:
+        a :Nosuch
+S6:
+    return: int
+    run:
+        r :@S6Rec 0
+        return: 0
+end: S6

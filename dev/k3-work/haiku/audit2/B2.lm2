@@ -1,0 +1,14 @@
+include: "<stddef.h>"
+Rec:
+    arr :[2]int [0 0]
+B2:
+    return: int
+    run:
+        b :[2]int [1 2]
+        rs :[2]Rec
+        rs[0]\arr := b
+        b[0] := 9
+        out :int rs[0]\arr[0]
+        Platform\text_code\line("audit value", out)
+        return: 0
+end: B2

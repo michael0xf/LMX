@@ -1,0 +1,12 @@
+include: "<stddef.h>"
+C3a2:
+    return: int
+    run:
+        d :[2]double [1.5 2.5]
+        f :int 0
+        if: d[1] > 2.4
+            f := 1
+        out :int f
+        Platform\text_code\line("audit value", out)
+        return: 0
+end: C3a2

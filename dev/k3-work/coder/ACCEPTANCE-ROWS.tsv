@@ -10,7 +10,7 @@ array_run_length_same	array_run_length_same.lm2	ArrayRunLengthSame\run	0	a sourc
 array_run_length_short	array_run_length_short.lm2	ArrayRunLengthShort\run	134	a source known short only at run time: the run ends, named
 array_grown	array_grown.lm2	ArrayGrown\run	0	grown Structure elements are instances of their own
 group_elements	group_elements.lm2	GroupElements\run	0	two Structure elements exchange by a group
-array_other_type	array_other_type.lm2	ArrayOtherType\run	refused:15	elements of another TYPE are not copied raw
+array_other_type	array_other_type.lm2	ArrayOtherType\run	0	elements of another TYPE are converted one by one
 array_scalar	array_scalar.lm2	ArrayScalar\run	refused:15	a value at the right of an Array fills it, not written yet
 array_shape_parted	array_shape_parted.lm2	ArrayShapeParted\run	0	an open outer axis takes a flat six, and a flat receiver takes two axes
 array_shape_contradicts	array_shape_contradicts.lm2	ArrayShapeContradicts\run	refused:11	groups of two against a written three

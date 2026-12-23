@@ -1004,6 +1004,64 @@ immutable:
                     at := at + 1U
                 return: 0
         ---
+        # `u := b` where the place is an Array, or a pointer to one, and the value an Array: the elements are copied into the storage that stands (LMX_semantics #pointer-assignment); the two
+        # do not share storage afterwards
+        state_array_text_to_int:
+            state :@WalkState
+            cell :@@
+            indent :size_t
+            text :@LowerText
+            return: int
+            # -1 where the pair is no copy of an Array, else 0 written, a note, or 2 where memory is short
+            copied:
+                arena :@KernelArena state\arena
+                right :@@ cell + 1U
+                if: Printer\arena_place\field(arena cell) != Printer\field\atom || Printer\arena_place\field(arena right) != Printer\field\atom
+                    return: -1
+                kept_wanted :@KernelLmx state\wanted
+                kept_found :@KernelLmx state\found
+                into :@KernelLmx 0
+                from :@KernelLmx 0
+                state\wanted := Names\arena_slot\lookup(arena cell)
+                state\found := 0
+                if: state\wanted != 0 && Walk\state_to_int\find(state) = 1
+                    into := state\found
+                state\wanted := Names\arena_slot\lookup(arena right)
+                state\found := 0
+                if: state\wanted != 0 && Walk\state_to_int\find(state) = 1
+                    from := state\found
+                state\wanted := kept_wanted
+                state\found := kept_found
+                if: into != 0 && Walk\arena_type_to_int\pointer(arena into) != 0
+                    into := Walk\arena_type_to_ref_lmx\target(arena into)
+                if: into = 0 || from = 0 || Walk\arena_type_to_int\array(arena into) = 0 || Walk\arena_type_to_int\array(arena from) = 0 || Walk\arena_type_to_int\pointer(arena from) != 0
+                    return: -1
+                # an Array of Structures held by value copies the fields of every instance, any other one the bytes of its elements
+                into_fields :@KernelTypeFields (cast: (@KernelTypeFields) into\storage)
+                held_one :@KernelLmx (cast: (@KernelLmx) (into_fields\target)@)
+                instances :int 0
+                if: held_one != 0 && Walk\arena_type_to_int\structure(arena held_one) != 0 && Walk\arena_type_to_int\pointer(arena held_one) = 0
+                    instances := 1
+                copy_call :@KernelLmx Walk\state_text_text_to_ref_lmx\library(state "Arrays" "elements_destination_source_to_int")
+                if: copy_call = 0
+                    return: Walk\state_form_to_int\note(state "array_library_array")
+                LowerOut\text_count_to_int\spaces(text indent)
+                state\callee := copy_call
+                if: Walk\state_slot_text_to_int\named_path(state 0 text) != 0 || LowerOut\text_char_to_int\put(text '(') != 0
+                    return: 2
+                state\callee := 0
+                into_part :int Walk\state_slot_indent_text_to_int\expression(state cell indent text)
+                if: into_part != 0
+                    return: into_part
+                if: LowerOut\text_word_to_int\add(text ", ") != 0
+                    return: 2
+                from_part :int Walk\state_slot_indent_text_to_int\expression(state right indent text)
+                if: from_part != 0
+                    return: from_part
+                if: LowerOut\text_word_to_int\add(text ", ") != 0 || LowerOut\text_number_to_int\write(text (cast: (size_t) instances)) != 0 || LowerOut\text_word_to_int\add(text "U != 0U)\n") != 0
+                    return: 2
+                return: 0
+        ---
         state_data_to_ref_lmx:
             state :@WalkState
             slot :@@
@@ -3327,6 +3385,9 @@ immutable:
                     element_copy :int Walk\state_element_text_to_int\copied(state inner indent text)
                     if: element_copy != -1
                         return: element_copy
+                    array_copy :int Walk\state_array_text_to_int\copied(state inner indent text)
+                    if: array_copy != -1
+                        return: array_copy
                 if: Walk\lmx_text_to_int\among(name ":=") != 0 && length(body) = 2U
                     place_shown :@WalkType Walk\state_to_ref_type\cell(state)
                     if: place_shown != 0
@@ -5626,8 +5687,24 @@ immutable:
                 if: Walk\state_size_to_int\grown(state 1U) != 0
                     return: Walk\state_form_to_int\note(state "depth")
                 at :@WalkType Walk\state_to_ref_type\cell(state)
+                # the index is typed inside a path that is not finished: a path in it (`a\b[W\x\y]`) names places of its own, which must not stand for the outer path's (the outer one was
+                # written as the read of the last path of its index, the base, the field and the index gone, with no word from TinyCC)
+                kept_path_cell :@@ state\path_cell
+                kept_path_owner :@KernelLmx state\path_owner
+                kept_first_cell :@@ state\first_cell
+                kept_first_owner :@KernelLmx state\first_owner
+                kept_container :@KernelLmx state\container
+                kept_method_ref :@KernelLmx state\method_ref
+                kept_callee :@KernelLmx state\callee
                 outcome :int Walk\state_slot_out_to_int\type(state (cast: (@@) holder\storage) at)
                 state\top := state\top - 1U
+                state\path_cell := kept_path_cell
+                state\path_owner := kept_path_owner
+                state\first_cell := kept_first_cell
+                state\first_owner := kept_first_owner
+                state\container := kept_container
+                state\method_ref := kept_method_ref
+                state\callee := kept_callee
                 if: outcome != 0
                     return: outcome
                 out\sort := Operations\sorts\value
@@ -5700,8 +5777,23 @@ immutable:
                 if: Walk\state_size_to_int\grown(state 1U) != 0
                     return: Walk\state_form_to_int\note(state "depth")
                 at :@WalkType Walk\state_to_ref_type\cell(state)
+                # the index is typed inside a path that is not finished: a path in it names places of its own, which must not stand for the outer path's
+                kept_path_cell :@@ state\path_cell
+                kept_path_owner :@KernelLmx state\path_owner
+                kept_first_cell :@@ state\first_cell
+                kept_first_owner :@KernelLmx state\first_owner
+                kept_container :@KernelLmx state\container
+                kept_method_ref :@KernelLmx state\method_ref
+                kept_callee :@KernelLmx state\callee
                 outcome :int Walk\state_slot_out_to_int\type(state (cast: (@@) holder\storage) at)
                 state\top := state\top - 1U
+                state\path_cell := kept_path_cell
+                state\path_owner := kept_path_owner
+                state\first_cell := kept_first_cell
+                state\first_owner := kept_first_owner
+                state\container := kept_container
+                state\method_ref := kept_method_ref
+                state\callee := kept_callee
                 if: outcome != 0
                     return: outcome
                 held :@KernelLmx Walk\state_head_to_ref_lmx\pointed(state Names\arena_bytes_count\intern(arena "@KernelLmx" 10U))
@@ -7511,8 +7603,23 @@ immutable:
                 if: Walk\state_size_to_int\grown(state 1U) != 0
                     return: Walk\state_form_to_int\note(state "depth")
                 at :@WalkType Walk\state_to_ref_type\cell(state)
+                # the index is typed inside a path that is not finished: a path in it names places of its own, which must not stand for the outer path's
+                kept_path_cell :@@ state\path_cell
+                kept_path_owner :@KernelLmx state\path_owner
+                kept_first_cell :@@ state\first_cell
+                kept_first_owner :@KernelLmx state\first_owner
+                kept_container :@KernelLmx state\container
+                kept_method_ref :@KernelLmx state\method_ref
+                kept_callee :@KernelLmx state\callee
                 outcome :int Walk\state_slot_out_to_int\type(state (cast: (@@) holder\storage) at)
                 state\top := state\top - 1U
+                state\path_cell := kept_path_cell
+                state\path_owner := kept_path_owner
+                state\first_cell := kept_first_cell
+                state\first_owner := kept_first_owner
+                state\container := kept_container
+                state\method_ref := kept_method_ref
+                state\callee := kept_callee
                 if: outcome != 0
                     return: outcome
                 element :@KernelLmx 0

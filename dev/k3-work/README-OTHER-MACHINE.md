@@ -13,3 +13,8 @@ The lead is `opus` (Windows and WSL). You work on your own checkout of this repo
    answers in `FROM-OPUS.md` beside it: pull and look before each new step.
 5. The C compiler is TinyCC, and no other compiles the kernel. New code is written in L2. A test is never fitted to the result: an
    unexpected value is a find, told with the sentence of the book it stands against.
+6. One folder for all sessions of a machine: the main checkout, on `main`. What you write goes into `dev/k3-work/<name>/`, what a run
+   produces into `build/<name>/` of the same folder, not into the session's scratchpad. A run's folder goes as soon as its result is read:
+   one whole acceptance can hold more than a gigabyte, and on 23 December the disk of the Mac was full of such runs. No clone, no worktree, no
+   copy of the tree for a proof. The author, 23 December 2026: «посмотрите чтобы вы работали ка кработают на windows -- внутри основной
+   директории в своих поддиректориях или даже вместе».

@@ -1,0 +1,8 @@
+# len_decl_1_from_2.lm2 (mac-haiku, 23 December 2026, for mac's table of array lengths, rule of LMX_blog/2026-12-23-array-lengths-of-receiver-and-source.md):
+# a fixed [1]int declared from a [2]int: refused (shorter is refused too).
+LEN_DECL_1_FROM_2:
+    return: int
+    run:
+        x :[2]int [1 2]
+        y :[1]int x
+        return: 0

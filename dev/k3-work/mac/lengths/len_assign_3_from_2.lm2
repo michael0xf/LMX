@@ -1,0 +1,9 @@
+# len_assign_3_from_2.lm2 (mac-haiku, 23 December 2026, for mac's table of array lengths, rule of LMX_blog/2026-12-23-array-lengths-of-receiver-and-source.md):
+# a fixed [3]int assigned from a [2]int: refused (assignment is initialization: the lengths must match).
+LEN_ASSIGN_3_FROM_2:
+    return: int
+    run:
+        x :[2]int [1 2]
+        y :[3]int
+        y := x
+        return: 0

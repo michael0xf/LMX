@@ -1258,7 +1258,11 @@ immutable:
                     return: typed
                 if: shown\type = 0
                     return: Walk\state_form_to_int\note(state "group_place_type")
-                if: Walk\state_route_into_to_int\routed_into(state shown\type value) = 0
+                # the cell is popped, and the next question takes it again: the TYPE of the place is kept by itself
+                place_type :@KernelLmx shown\type
+                if: Walk\state_route_into_to_int\routed_into(state place_type value) = 0
+                    if: Walk\state_route_into_to_int\filling(state place_type value) != 0
+                        return: Walk\state_form_to_int\note(state "an Array filled with one value")
                     return: Walk\state_rule_to_int\refuse(state "the conversion table has no route from the TYPE of the value to the TYPE of the place")
                 if: Walk\arena_type_to_int\array(arena shown\type) != 0 && Walk\arena_type_to_int\pointer(arena shown\type) = 0
                     fields :@KernelTypeFields (cast: (@KernelTypeFields) shown\type\storage)
@@ -2283,6 +2287,22 @@ immutable:
             return: int
             # «the result is converted separately to the receiving place's type … Without such a route, the conversion is rejected» (LMX_semantics :229): 1 where the table has a route from the TYPE of the
             # value into `into`, or where one of the two is not known here; 0 otherwise. Asked for an actual, a `return:`, an assignment and an initial value
+            # 1 where one number stands at the right of an assignment to an Array: a fill, not a wrong value (LMX_semantics :2348, «Filling with a scalar and assigning a one-element Array are different
+            # operations»; TERNARY_AND_SLICES :68), not written yet, after the algorithm of the shapes. Asked where the assignment has no route
+            filling:
+                arena :@KernelArena state\arena
+                if: into = 0 || Walk\arena_type_to_int\array(arena into) = 0 || Walk\arena_type_to_int\pointer(arena into) != 0
+                    return: 0
+                shown :@WalkType Walk\state_to_ref_type\cell(state)
+                if: shown = 0
+                    return: 0
+                kept_callee :@KernelLmx state\callee
+                kept_wanted :@KernelLmx state\wanted
+                outcome :int Walk\state_slot_out_to_int\type(state value shown)
+                state\top := state\top - 1U
+                state\callee := kept_callee
+                state\wanted := kept_wanted
+                return: (cast: (int) (outcome = 0 && shown\type != 0 && Types\item_to_ref_lmx\numeric(shown\type) != 0))
             routed_into:
                 arena :@KernelArena state\arena
                 if: into = 0
@@ -4956,7 +4976,11 @@ immutable:
                         state\top := state\top - 1U
                         state\callee := place_callee
                         state\wanted := place_wanted
-                        if: place_outcome = 0 && Walk\state_route_into_to_int\routed_into(state place_shown\type inner + 1U) = 0
+                        # the cell is popped, and the next question takes it again: the TYPE of the place is kept by itself
+                        place_type :@KernelLmx place_shown\type
+                        if: place_outcome = 0 && Walk\state_route_into_to_int\routed_into(state place_type inner + 1U) = 0
+                            if: Walk\state_route_into_to_int\filling(state place_type inner + 1U) != 0
+                                return: Walk\state_form_to_int\note(state "an Array filled with one value")
                             return: Walk\state_rule_to_int\refuse(state "the conversion table has no route from the TYPE of the value to the TYPE of the place")
                 # a store into a place of requirement `@Model` that a path names, a field of the graph or behind a pointer, is an admission too
                 if: Walk\lmx_text_to_int\among(name ":=") != 0 && length(body) = 2U && Printer\arena_place\field(arena inner) != Printer\field\atom
@@ -7543,13 +7567,13 @@ immutable:
                         continue
                     shown :@WalkType Walk\state_to_ref_type\cell(state)
                     outcome := Walk\state_slot_out_to_int\type(state actuals + i shown)
-                    # an Array of the language written bare is its record in C, not its elements, and no rule says that a C function gets the elements: not written yet, `@text[0]` gives them
+                    # an Array of the language written bare is its record in C, not its elements, and no rule gives a C function the elements: refused as at any other place, `@text[0]` gives them
                     if: outcome = 0 && Printer\arena_place\field(arena actuals + i) = Printer\field\atom && Walk\lmx_system_to_int\c_function(callee_word arena) != 0
                         kept_wanted :@KernelLmx state\wanted
                         state\wanted := Names\arena_slot\lookup(arena actuals + i)
                         state\found := 0
                         if: state\wanted != 0 && Walk\state_to_int\find(state) = 1 && state\found != 0 && Walk\arena_type_to_int\array(arena state\found) != 0 && Walk\arena_type_to_int\pointer(arena state\found) = 0
-                            return: Walk\state_form_to_int\note(state "an Array where a C function takes its elements is not written yet (its first element is @name[0]): the Array")
+                            return: Walk\state_rule_to_int\refuse(state "an Array is no pointer to its element: the address of the element is written, @x[0]")
                         state\wanted := kept_wanted
                     i := i + 1U
                     walked := walked + 1U
@@ -8278,10 +8302,13 @@ immutable:
                     kind :int Printer\arena_place\field(arena cells + at)
                     if: kind = Printer\field\declaration
                         typed := Builder\arena_place_declared_to_ref_lmx\head(arena cells + at @declared)
-                    if: kind = Printer\field\record
+                    held_lmx :int 0
+                    if: kind = Printer\field\record && WalkText\arena_slot_to_lmx\recorded(arena cells + at) = Types\arena_to_ref_lmx\structure(arena)
                         declared := Names\arena_slot\lookup(arena cells + at)
-                        typed := Printer\arena_record_part_to_ref_lmx\text(arena Printer\arena_slot_to_ref_byte\recorded(arena cells + at) Printer\part\type 0U)
-                    if: declared != 0 && declared != first && typed != 0 && Walk\state_auto_to_int\levels(state typed "lmx") = 0 && Walk\state_auto_holder_to_int\used(state group declared) != 0
+                        held_lmx := 1
+                    if: kind = Printer\field\declaration && typed != 0 && Printer\arena_name_word\equals(arena typed "lmx") != 0
+                        held_lmx := 1
+                    if: held_lmx != 0 && declared != 0 && declared != first && Walk\state_auto_holder_to_int\used(state group declared) != 0
                         return: declared
                     at := at + 1U
                 return: 0
@@ -8301,10 +8328,13 @@ immutable:
                     kind :int Printer\arena_place\field(arena cells + at)
                     if: kind = Printer\field\declaration
                         typed := Builder\arena_place_declared_to_ref_lmx\head(arena cells + at @declared)
-                    if: kind = Printer\field\record
+                    held_lmx :int 0
+                    if: kind = Printer\field\record && WalkText\arena_slot_to_lmx\recorded(arena cells + at) = Types\arena_to_ref_lmx\structure(arena)
                         declared := Names\arena_slot\lookup(arena cells + at)
-                        typed := Printer\arena_record_part_to_ref_lmx\text(arena Printer\arena_slot_to_ref_byte\recorded(arena cells + at) Printer\part\type 0U)
-                    if: declared != 0 && typed != 0 && Walk\state_auto_to_int\levels(state typed "lmx") = 0 && Walk\state_auto_holder_to_int\used(state holder declared) != 0
+                        held_lmx := 1
+                    if: kind = Printer\field\declaration && typed != 0 && Printer\arena_name_word\equals(arena typed "lmx") != 0
+                        held_lmx := 1
+                    if: held_lmx != 0 && declared != 0 && Walk\state_auto_holder_to_int\used(state holder declared) != 0
                         return: declared
                     at := at + 1U
                 return: 0
@@ -8414,8 +8444,6 @@ immutable:
                     if: kind = Printer\field\declaration
                         named :@KernelLmx 0
                         typed := Builder\arena_place_declared_to_ref_lmx\head(arena entry\cell @named)
-                    if: kind = Printer\field\record
-                        typed := Printer\arena_record_part_to_ref_lmx\text(arena Printer\arena_slot_to_ref_byte\recorded(arena entry\cell) Printer\part\type 0U)
                 if: typed = 0 || Walk\state_auto_word_to_int\same(state typed automatic) = 0
                     return: 0
                 chars :@char (cast: (@char) typed\storage)
@@ -8423,29 +8451,6 @@ immutable:
                 while: ats < length(typed) && chars[ats] = '@'
                     ats := ats + 1U
                 return: 1 + levels + (cast: (int) (ats))
-        ---
-        state_auto_to_int:
-            state :@WalkState
-            holder :@KernelLmx
-            name :@
-            return: int
-            # how many @ stand before the word of the TYPE text holder, where that word is name (a text of C, or the record of a name); -1 where the word is another. A text that the Printer wrote may end with
-            # its line break
-            levels:
-                arena :@KernelArena state\arena
-                if: holder = 0 || name = 0
-                    return: -1
-                chars :@char (cast: (@char) holder\storage)
-                ats :size_t 0U
-                while: ats < length(holder) && chars[ats] = '@'
-                    ats := ats + 1U
-                stop :size_t length(holder)
-                while: stop > ats && (chars[stop - 1U] = '\n' || chars[stop - 1U] = ' ')
-                    stop := stop - 1U
-                wanted :@KernelLmx Names\arena_bytes_count\intern(arena (cast: (@char) name) Memory\text\measure((cast: (@char) name)))
-                if: wanted = 0 || stop - ats != length(wanted) || Memory\left_right_count\compare(chars + ats (cast: (@char) wanted\storage) length(wanted)) != 0
-                    return: -1
-                return: (cast: (int) (ats))
         ---
         state_auto_holder_to_int:
             state :@WalkState
@@ -8461,10 +8466,9 @@ immutable:
                     kind :int Printer\arena_place\field(arena cells + at)
                     typed :@KernelLmx 0
                     declared :@KernelLmx 0
+                    # a record holds a TYPE that the Reader knew, so never the automatic input: its TYPE text is not made
                     if: kind = Printer\field\declaration
                         typed := Builder\arena_place_declared_to_ref_lmx\head(arena cells + at @declared)
-                    if: kind = Printer\field\record
-                        typed := Printer\arena_record_part_to_ref_lmx\text(arena Printer\arena_slot_to_ref_byte\recorded(arena cells + at) Printer\part\type 0U)
                     if: kind = Printer\field\frame
                         head_cell :@@ cells + at
                         block :@KernelLmx (cast: (@KernelLmx) head_cell@)

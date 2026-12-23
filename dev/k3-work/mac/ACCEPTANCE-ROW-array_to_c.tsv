@@ -1,0 +1,1 @@
+array_to_c	array_to_c.lm2	ArrayToC\run	refused:11	an array handed bare to a C function (c.strcmp(text ...)), refused by the translator

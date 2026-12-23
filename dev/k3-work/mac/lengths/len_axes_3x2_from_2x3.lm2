@@ -1,0 +1,8 @@
+# len_axes_3x2_from_2x3.lm2 (mac-haiku, 23 December 2026, for mac's table of array lengths, rule of LMX_blog/2026-12-23-array-lengths-of-receiver-and-source.md):
+# a [3][2]int from a [2][3]int: refused (the same count of six, but the axes differ).
+LEN_AXES_3X2_FROM_2X3:
+    return: int
+    run:
+        x :[2][3]int [1 2 3 4 5 6]
+        y :[3][2]int x
+        return: 0

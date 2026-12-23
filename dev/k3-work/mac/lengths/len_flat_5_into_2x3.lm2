@@ -1,0 +1,7 @@
+# len_flat_5_into_2x3.lm2 (mac-haiku, 23 December 2026, for mac's table of array lengths, rule of LMX_blog/2026-12-23-array-lengths-of-receiver-and-source.md):
+# a [2][3]int from a flat array of five: refused (six are needed).
+LEN_FLAT_5_INTO_2X3:
+    return: int
+    run:
+        y :[2][3]int [1 2 3 4 5]
+        return: 0

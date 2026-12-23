@@ -1,0 +1,17 @@
+# a receiver of a fixed length takes a shorter source and keeps what stands beyond it
+ArrayShorter:
+    import: @layout
+    return: int
+    run:
+        a :[3]int [1 2 3]
+        b :[2]int [7 8]
+        a := b
+        if: a[0] != 7 || a[1] != 8 || a[2] != 3
+            return: 1
+        c :[3]int [1 2 3]
+        n :int 5
+        d :[2]int [9 9]
+        (c n) := (d 6)
+        if: c[0] != 9 || c[1] != 9 || c[2] != 3 || n != 6
+            return: 2
+        return: 0

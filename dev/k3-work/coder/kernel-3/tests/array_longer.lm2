@@ -1,0 +1,9 @@
+# a receiver of a fixed length refuses a longer source
+ArrayLonger:
+    import: @layout
+    return: int
+    run:
+        a :[2]int [1 2]
+        b :[3]int [7 8 9]
+        a := b
+        return: 0

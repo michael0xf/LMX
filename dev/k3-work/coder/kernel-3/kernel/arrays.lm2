@@ -429,7 +429,38 @@ immutable:
                     return: 0
                 return: Arrays\arena_description_parent_count_source\create(arena Records\value\type_of((cast: (@byte) source)) 0 length(source) source\storage)
         ---
-        # `u := b` of two Arrays: the elements of the source are copied into the storage of the destination, as many as both have; `instances` != 0 = the elements are Structures held by value,
+        # a new Structure of the shape of source with the values it holds, its inner Structures duplicated too: the value of a group assignment held before the first
+        # store; the fields are matched by position, so it takes no names. 0 where memory is short
+        duplicate_fields_to_ref_lmx:
+            source :@KernelLmx
+            return: @KernelLmx
+            made:
+                arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+                if: arena = 0 || source = 0
+                    return: 0
+                instance :@KernelLmx Records\arena_description_parent_count\create(arena Records\value\type_of((cast: (@byte) source)) source length(source))
+                if: instance = 0
+                    return: 0
+                instance\length := length(source)
+                into :@@ (cast: (@@) instance\storage)
+                from :@@ (cast: (@@) source\storage)
+                index :size_t 0U
+                while: index < length(source)
+                    child :@byte (cast: (@byte) from[index])
+                    into[index] := from[index]
+                    if: child != 0
+                        kind :@KernelLmx Records\value\type_of(child)
+                        if: Types\item\bytes(kind) != 0U
+                            into[index] := Records\arena_description_source\write(arena kind child)
+                        else:
+                            if: kind = Types\arena_to_ref_lmx\structure(arena)
+                                into[index] := Arrays\duplicate_fields_to_ref_lmx\made((cast: (@KernelLmx) child))
+                        if: into[index] = 0
+                            return: 0
+                    index := index + 1U
+                return: instance
+        ---
+        # `u := b` of two Arrays: the elements of the source are copied into the storage of the destination, by the length of the source; `instances` != 0 = the elements are Structures held by value,
         # whose fields are copied instance by instance
         elements_destination_source_to_int:
             destination :@KernelLmx
@@ -442,9 +473,18 @@ immutable:
                     return: 1
                 if: destination = source
                     return: 0
-                count :size_t length(destination)
-                if: length(source) < count
-                    count := length(source)
+                count :size_t length(source)
+                if: instances != 0
+                    if: length(destination) < count
+                        count := length(destination)
+                else:
+                    # a receiver with no fixed length takes the source's length, as sys.resize makes it; into a fixed one the source's elements are copied by the source's length, and native code
+                    # checks nothing (the lengths known to the translator are refused there)
+                    size_t: product := 0U, unknown := 0U
+                    if: Arrays\arena_description_product_unknown\read(arena Records\value\type_of((cast: (@byte) destination)) @product @unknown) != 0
+                        return: 1
+                    if: unknown != 0U && count != length(destination) && Arrays\arena_item_count\resize(arena destination count) != 0
+                        return: 1
                 if: instances != 0
                     into :@@ (cast: (@@) destination\storage)
                     from :@@ (cast: (@@) source\storage)
@@ -459,6 +499,16 @@ immutable:
                 if: count != 0U && destination\storage != source\storage
                     Memory\destination_source_count\copy((cast: (@byte) destination\storage) (cast: (@byte) source\storage) count * Types\item\bytes(element))
                 return: 0
+        ---
+        # a new Array of the shape and elements of the source, in the arena of the current Thread: an Array input of an open extent takes the extent of the actual
+        source_to_ref_lmx:
+            source :@KernelLmx
+            return: @KernelLmx
+            copied:
+                arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+                if: arena = 0 || source = 0
+                    return: 0
+                return: Arrays\arena_description_parent_count_source\create(arena Records\value\type_of((cast: (@byte) source)) 0 length(source) source\storage)
         ---
         structure_levels_axes_count_to_ref_lmx:
             structure :@KernelLmx

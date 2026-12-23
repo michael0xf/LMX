@@ -10,6 +10,7 @@ O=$2
 mkdir -p "$O/sources" "$O/3"
 O=$(cd "$O" && pwd)
 cp -R lmx-dev/kernel-3/. "$O/sources/"
+[ -z "${EXTRA:-}" ] || cp -R "$EXTRA/." "$O/sources/"
 [ "${3:-}" = main ] || cp -R dev/k3-work/mac/kernel-3/. "$O/sources/"
 (cd "$O/3" && "$G/3/lmx" "$O/sources/recipe.lm2" "$O/sources" "$O/sources/tool-program.lm2" "$O/3" > out 2>&1) || { head -5 "$O/3/out"; exit 2; }
 "${TCC:-$HOME/.local/opt/lmx-tcc-mac/bin/tcc}" -pthread -D_GNU_SOURCE -o "$O/3/lmx" "$O/3/lmx.c"

@@ -2345,6 +2345,20 @@ immutable:
                         headed_fields :@KernelTypeFields (cast: (@KernelTypeFields) headed\storage)
                         if: headed_fields\family = Types\arena_to_ref_lmx\structure(arena)
                             return: 1
+                # an Array has no route into a pointer to its element («Without such a route, the conversion is rejected», LMX_semantics :229): the address of the element is written, `@x[0]`
+                # (html/LMX_grammar :745). A written text is the pointer to its first character, as in C: the refusal is for an Array named by a word or a path
+                if: given\family = Types\arena_to_ref_lmx\characters(arena) && wanted\family = Types\arena_to_ref_lmx\pointer(arena)
+                    element_of :@KernelLmx Walk\arena_type_to_ref_lmx\target(arena into)
+                    said_by :@KernelLmx Names\arena_slot\lookup(arena value)
+                    by_name :int (cast: (int) (Printer\arena_place\field(arena value) = Printer\field\atom))
+                    if: Printer\arena_place\field(arena value) = Printer\field\frame && said_by != 0 && Walk\lmx_text_to_int\among(said_by "\\") != 0
+                        by_name := 1
+                    if: by_name != 0 && element_of != 0 && element_of != Types\arena_to_ref_lmx\structure(arena)
+                        element_fields :@KernelTypeFields (cast: (@KernelTypeFields) element_of\storage)
+                        if: element_fields\family != Types\arena_to_ref_lmx\characters(arena)
+                            state\wanted := said_by
+                            Walk\state_rule_to_int\refuse(state "an Array is no pointer to its element: the address of the element is written, @x[0]")
+                            return: 0
                 # a number into a pointer is what the table says it is: its rows into an address are the only ones (`size_t` into `@`)
                 if: wanted\family = Types\arena_to_ref_lmx\pointer(arena) && Types\item_to_ref_lmx\numeric(from) != 0
                     bare_pointer :@KernelLmx Types\arena_to_ref_lmx\pointer(arena)

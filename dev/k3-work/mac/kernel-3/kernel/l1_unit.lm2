@@ -10,6 +10,8 @@ immutable:
         import: @layout
         arena :@KernelArena
         @KernelLmx: declarations methods
+        # more methods and tables of the same unit, written after those of `methods` (the native rows and thunks); 0 for none
+        natives :@KernelLmx 0
         source :@char
         refused_rule :@@char 0
         refused_node :@@KernelLmx 0
@@ -30,6 +32,21 @@ immutable:
                 Memory\address\free(head)
                 L1Graph\operation_release\release(operations)
                 return: 0
+            if: natives != 0
+                more :@char L1EmitFn\unit_text(arena := arena, operations := operations, unit_body := natives, prototypes := 1, every := 1, refused_rule := refused_rule, refused_node := refused_node)
+                if: more = 0
+                    Memory\address\free(head)
+                    Memory\address\free(statics)
+                    L1Graph\operation_release\release(operations)
+                    return: 0
+                grown :@char join\text(head := statics places := more statics := "" functions := "")
+                Memory\address\free(more)
+                Memory\address\free(statics)
+                statics := grown
+                if: statics = 0
+                    Memory\address\free(head)
+                    L1Graph\operation_release\release(operations)
+                    return: 0
             # the constant tables of the file stand after the prototypes, which name their functions, and before the functions, which read them
             tabled :@char L1Unit\arena_methods_statics_to_ref_char\tables(arena methods statics refused_rule refused_node)
             if: tabled = 0
@@ -39,6 +56,15 @@ immutable:
                 return: 0
             Memory\address\free(statics)
             statics := tabled
+            if: natives != 0
+                more_tabled :@char L1Unit\arena_methods_statics_to_ref_char\tables(arena natives statics refused_rule refused_node)
+                if: more_tabled = 0
+                    Memory\address\free(head)
+                    Memory\address\free(statics)
+                    L1Graph\operation_release\release(operations)
+                    return: 0
+                Memory\address\free(statics)
+                statics := more_tabled
             tls_registry :@KernelLmx L1Headers\arena_unit\tls(arena declarations)
             c_uses :c.L1CUses sys.c\zero(c.L1CUses)
             functions :@char L1EmitFn\unit_text(arena := arena, operations := operations, unit_body := methods, unit_declarations := declarations, tls_registry := tls_registry, c_uses := @c_uses, every := every, refused_rule := refused_rule, refused_node := refused_node)
@@ -49,6 +75,23 @@ immutable:
                 return: 0
             # the place macro calls the platform's block method (kernel/platform.lm2): a unit that uses a place and holds no such method
             # is refused here by name, so that no call of an undeclared function reaches the C compiler
+            if: natives != 0
+                thunked :@char L1EmitFn\unit_text(arena := arena, operations := operations, unit_body := natives, unit_declarations := declarations, every := 1, refused_rule := refused_rule, refused_node := refused_node)
+                if: thunked = 0
+                    Memory\address\free(head)
+                    Memory\address\free(statics)
+                    Memory\address\free(functions)
+                    L1Graph\operation_release\release(operations)
+                    return: 0
+                whole :@char join\text(head := functions places := thunked statics := "" functions := "")
+                Memory\address\free(thunked)
+                Memory\address\free(functions)
+                functions := whole
+                if: functions = 0
+                    Memory\address\free(head)
+                    Memory\address\free(statics)
+                    L1Graph\operation_release\release(operations)
+                    return: 0
             if: c_uses\tls != 0
                 @KernelLmx: beside := Unit\arena_holder_name_to_ref_lmx\cell_of(arena methods Names\arena_bytes_count\intern(arena "Platform" 8U))
                 if: beside != 0

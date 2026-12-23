@@ -1,0 +1,298 @@
+# THE NATIVE ROWS AND THUNKS OF A UNIT (mac, 23 December 2026; the shapes by fable_pc's rule). From the graph of the methods,
+# as L1 text: a table `lm_native_rows` {entry, shape} of every function of the unit, in the order of its modules, ended by a row
+# of zeros; `lm_native_row_count`; a table `lm_native_thunks` with one thunk for each machine shape of a signature; and the
+# thunks themselves. A shape is the C class of the result and of each parameter: every pointer to data is `@`, a TYPE that an
+# `fnptr:` declares is `fn`, every other TYPE keeps its own name. A thunk is `(actuals :@@; result :@; failure :@; entry :@)
+# int`: each actual is read through its pointer and the result is stored through `result`.
+# `declared` is the text of the unit's declarations (for the names of its fnptr TYPEs); the two added texts are the caller's
+immutable:
+    NativeThunks:
+        import: @layout
+        arena :@KernelArena
+        methods :@KernelLmx
+        declarations_text :@LowerText
+        added_declarations :@LowerText
+        added_methods :@LowerText
+        return: int
+        write:
+            rows :@LowerText LowerOut\to_ref_text\new()
+            shapes :@LowerText LowerOut\to_ref_text\new()
+            if: rows = 0 || shapes = 0
+                return: 1
+            count :size_t 0U
+            at :size_t 0U
+            while: at < L1Graph\slots\count(methods)
+                top :@@ L1Graph\slot_at\address(methods at)
+                at := at + 1U
+                top_name :@KernelLmx L1Graph\cell_name\lookup(arena top)
+                top_value :@KernelLmx top@
+                if: top_name = 0 || top_value = 0 || Records\value\type_of((cast: (@byte) top_value)) != Types\arena_to_ref_lmx\structure(arena)
+                    continue
+                if: L1Headers\heads\same(arena top_name "const" 5U) != 0 || L1Headers\heads\same(arena top_name "prototype" 9U) != 0 || L1Headers\heads\same(arena top_name "external" 8U) != 0
+                    continue
+                if: L1Headers\heads\same(arena top_name "os" 2U) = 0
+                    if: NativeThunks\arena_module_to_int\listed(arena top_name top_value declarations_text rows shapes @count) != 0
+                        return: 1
+                    continue
+                # of the platform branches, the default one: every method of a named branch has its twin there, of the same name
+                branch_at :size_t 0U
+                while: branch_at < L1Graph\slots\count(top_value)
+                    branch :@@ L1Graph\slot_at\address(top_value branch_at)
+                    branch_at := branch_at + 1U
+                    branch_name :@KernelLmx L1Graph\cell_name\lookup(arena branch)
+                    held :@KernelLmx branch@
+                    if: branch_name = 0 || held = 0 || L1Headers\heads\same(arena branch_name "default" 7U) = 0
+                        continue
+                    module_at :size_t 0U
+                    while: module_at < L1Graph\slots\count(held)
+                        module :@@ L1Graph\slot_at\address(held module_at)
+                        module_at := module_at + 1U
+                        module_name :@KernelLmx L1Graph\cell_name\lookup(arena module)
+                        module_value :@KernelLmx module@
+                        if: module_name = 0 || module_value = 0 || Records\value\type_of((cast: (@byte) module_value)) != Types\arena_to_ref_lmx\structure(arena)
+                            continue
+                        if: NativeThunks\arena_module_to_int\listed(arena module_name module_value declarations_text rows shapes @count) != 0
+                            return: 1
+            made :int NativeThunks\text_count_to_int\printed(shapes rows count added_declarations added_methods)
+            LowerOut\text_to_int\release(rows)
+            LowerOut\text_to_int\release(shapes)
+            return: made
+        ---
+        arena_module_to_int:
+            arena :@KernelArena
+            module_name :@KernelLmx
+            module :@KernelLmx
+            declarations_text :@LowerText
+            rows :@LowerText
+            shapes :@LowerText
+            count :@size_t
+            return: int
+            # a row and a shape for every method of every group of this module
+            listed:
+                at :size_t 0U
+                while: at < L1Graph\slots\count(module)
+                    group_cell :@@ L1Graph\slot_at\address(module at)
+                    at := at + 1U
+                    group_name :@KernelLmx L1Graph\cell_name\lookup(arena group_cell)
+                    group :@KernelLmx group_cell@
+                    if: group_name = 0 || group = 0 || L1EmitDecl\code_child\check(arena group_cell) = 0 || L1Headers\heads\same(arena group_name "prototype" 9U) != 0
+                        continue
+                    member_at :size_t 0U
+                    while: member_at < L1Graph\slots\count(group)
+                        member :@@ L1Graph\slot_at\address(group member_at)
+                        member_at := member_at + 1U
+                        name :@KernelLmx L1Graph\cell_name\lookup(arena member)
+                        if: name = 0 || L1Graph\head_equals\same(arena name "return") != 0 || L1EmitDecl\code_child\check(arena member) = 0 || L1Headers\heads\same(arena name "prototype" 9U) != 0
+                            continue
+                        path :@LowerText LowerOut\to_ref_text\new()
+                        noted :@LowerText LowerOut\to_ref_text\new()
+                        if: path = 0 || noted = 0
+                            return: 1
+                        if: LowerOut\text_lmx_to_int\add(path module_name) != 0 || LowerOut\text_char_to_int\put(path '\\') != 0 || LowerOut\text_lmx_to_int\add(path group_name) != 0 || LowerOut\text_char_to_int\put(path '\\') != 0 || LowerOut\text_lmx_to_int\add(path name) != 0
+                            return: 1
+                        c_name :@char L1CName\name(path := path\bytes, path_count := path\used)
+                        signature :@char L1EmitDecl\signature_text(arena := arena, body := group, signature_name := name, noted := noted)
+                        if: c_name = 0 || signature = 0
+                            return: 1
+                        number :size_t 0U
+                        if: NativeThunks\text_to_int\shaped(noted declarations_text shapes @number) != 0
+                            return: 1
+                        if: LowerOut\text_char_to_int\put(rows '[') != 0 || LowerOut\text_word_to_int\add(rows c_name) != 0 || LowerOut\text_char_to_int\put(rows ' ') != 0 || LowerOut\text_number_to_int\write(rows number) != 0 || LowerOut\text_word_to_int\add(rows "] ") != 0
+                            return: 1
+                        count@ := count@ + 1U
+                        Memory\address\free(c_name)
+                        Memory\address\free(signature)
+                        LowerOut\text_to_int\release(path)
+                        LowerOut\text_to_int\release(noted)
+                return: 0
+        ---
+        text_to_int:
+            noted :@LowerText
+            declarations_text :@LowerText
+            shapes :@LowerText
+            number :@size_t
+            return: int
+            # the shape of the TYPEs `noted` (each followed by a space, the result first): its number in `shapes`, added where it is new
+            shaped:
+                line :@LowerText LowerOut\to_ref_text\new()
+                if: line = 0
+                    return: 1
+                from :size_t 0U
+                at :size_t 0U
+                while: at < noted\used
+                    if: noted\bytes[at] != ' '
+                        at := at + 1U
+                        continue
+                    word :@char noted\bytes + from
+                    size :size_t at - from
+                    at := at + 1U
+                    from := at
+                    if: NativeThunks\text_bytes_count_to_int\fnptr(declarations_text word size) != 0
+                        if: LowerOut\text_word_to_int\add(line "fn ") != 0
+                            return: 1
+                        continue
+                    if: LowerOut\text_bytes_count_to_int\add(line word size) != 0 || LowerOut\text_char_to_int\put(line ' ') != 0
+                        return: 1
+                if: LowerOut\text_char_to_int\put(line '\n') != 0
+                    return: 1
+                start :size_t 0U
+                index :size_t 0U
+                p :size_t 0U
+                while: p < shapes\used
+                    if: shapes\bytes[p] = '\n'
+                        if: p + 1U - start = line\used && Memory\left_right_count\compare(shapes\bytes + start line\bytes line\used) = 0
+                            number@ := index
+                            LowerOut\text_to_int\release(line)
+                            return: 0
+                        start := p + 1U
+                        index := index + 1U
+                    p := p + 1U
+                number@ := index
+                if: LowerOut\text_bytes_count_to_int\add(shapes line\bytes line\used) != 0
+                    return: 1
+                LowerOut\text_to_int\release(line)
+                return: 0
+        ---
+        text_bytes_count_to_int:
+            text :@LowerText
+            word :@char
+            size :size_t
+            return: int
+            # whether `text` declares `fnptr: word (`
+            fnptr:
+                i :size_t 0U
+                while: i + 7U + size + 2U <= text\used
+                    if: Memory\left_right_count\compare(text\bytes + i "fnptr: " 7U) = 0 && Memory\left_right_count\compare(text\bytes + i + 7U word size) = 0 && text\bytes[i + 7U + size] = ' '
+                        return: 1
+                    i := i + 1U
+                return: 0
+        ---
+        text_count_to_int:
+            shapes :@LowerText
+            rows :@LowerText
+            count :size_t
+            added_declarations :@LowerText
+            added_methods :@LowerText
+            return: int
+            # the declarations (the thunk TYPE, the records of the tables, one fnptr a shape) and the methods (the thunks, the tables)
+            printed:
+                declarations :@LowerText added_declarations
+                methods :@LowerText added_methods
+                if: LowerOut\text_word_to_int\add(declarations "fnptr: lm_native_thunk (actuals :@@; result :@; failure :@; entry :@) int\nfnptr: lm_native_fn () void\nstruct: lm_native_row\n    entry :@ 0\n    shape :int 0\nstruct: lm_native_shape\n    thunk :lm_native_thunk 0\nstruct: lm_native_count\n    rows :size_t 0\n") != 0
+                    return: 1
+                thunks :@LowerText LowerOut\to_ref_text\new()
+                table :@LowerText LowerOut\to_ref_text\new()
+                if: thunks = 0 || table = 0
+                    return: 1
+                number :size_t 0U
+                start :size_t 0U
+                p :size_t 0U
+                while: p < shapes\used
+                    if: shapes\bytes[p] != '\n'
+                        p := p + 1U
+                        continue
+                    if: NativeThunks\text_bytes_count_number_to_int\thunk(shapes\bytes + start p - start number declarations thunks) != 0
+                        return: 1
+                    path :@LowerText LowerOut\to_ref_text\new()
+                    if: path = 0 || LowerOut\text_word_to_int\add(path "LmNative\\thunk\\s") != 0 || LowerOut\text_number_to_int\write(path number) != 0
+                        return: 1
+                    c_name :@char L1CName\name(path := path\bytes, path_count := path\used)
+                    if: c_name = 0 || LowerOut\text_char_to_int\put(table '[') != 0 || LowerOut\text_word_to_int\add(table c_name) != 0 || LowerOut\text_word_to_int\add(table "] ") != 0
+                        return: 1
+                    Memory\address\free(c_name)
+                    LowerOut\text_to_int\release(path)
+                    number := number + 1U
+                    p := p + 1U
+                    start := p
+                if: number != 0U
+                    if: LowerOut\text_word_to_int\add(methods "LmNative:\n    thunk:\n        actuals :@@\n        result :@\n        failure :@\n        entry :@\n        return: int\n") != 0 || LowerOut\text_bytes_count_to_int\add(methods thunks\bytes thunks\used) != 0
+                        return: 1
+                else:
+                    if: LowerOut\text_word_to_int\add(table "[0] ") != 0
+                        return: 1
+                if: LowerOut\text_word_to_int\add(methods "const:\n    lm_native_rows :[]lm_native_row [") != 0 || LowerOut\text_bytes_count_to_int\add(methods rows\bytes rows\used) != 0 || LowerOut\text_word_to_int\add(methods "[0 0]]\n    lm_native_thunks :[]lm_native_shape [") != 0
+                    return: 1
+                if: LowerOut\text_bytes_count_to_int\add(methods table\bytes table\used - 1U) != 0 || LowerOut\text_word_to_int\add(methods "]\n    lm_native_row_count :[]lm_native_count [[") != 0 || LowerOut\text_number_to_int\write(methods count) != 0 || LowerOut\text_word_to_int\add(methods "]]\n") != 0
+                    return: 1
+                LowerOut\text_to_int\release(thunks)
+                LowerOut\text_to_int\release(table)
+                return: 0
+        ---
+        text_bytes_count_number_to_int:
+            line :@char
+            size :size_t
+            number :size_t
+            declarations :@LowerText
+            thunks :@LowerText
+            return: int
+            # one shape: `fnptr: lm_shape_N (a0 :T; …) R` and the thunk sN that calls the entry through it
+            thunk:
+                params :@LowerText LowerOut\to_ref_text\new()
+                actuals :@LowerText LowerOut\to_ref_text\new()
+                if: params = 0 || actuals = 0
+                    return: 1
+                result :@char line
+                result_size :size_t 0U
+                from :size_t 0U
+                at :size_t 0U
+                index :size_t 0U
+                taken :int 0
+                while: at < size
+                    if: line[at] != ' '
+                        at := at + 1U
+                        continue
+                    word :@char line + from
+                    word_size :size_t at - from
+                    at := at + 1U
+                    from := at
+                    if: taken = 0
+                        taken := 1
+                        result := word
+                        result_size := word_size
+                        continue
+                    if: index != 0U
+                        if: LowerOut\text_word_to_int\add(params "; ") != 0 || LowerOut\text_word_to_int\add(actuals ", ") != 0
+                            return: 1
+                    if: LowerOut\text_char_to_int\put(params 'a') != 0 || LowerOut\text_number_to_int\write(params index) != 0 || LowerOut\text_word_to_int\add(params " :") != 0 || NativeThunks\text_bytes_count_stars_to_int\typed(params word word_size 0) != 0
+                        return: 1
+                    if: LowerOut\text_word_to_int\add(actuals "(cast: (") != 0 || NativeThunks\text_bytes_count_stars_to_int\typed(actuals word word_size 1) != 0 || LowerOut\text_word_to_int\add(actuals ") actuals[") != 0 || LowerOut\text_number_to_int\write(actuals index) != 0 || LowerOut\text_word_to_int\add(actuals "U])[0U]") != 0
+                        return: 1
+                    index := index + 1U
+                nothing :int (cast: (int) (result_size = 4U && Memory\left_right_count\compare(result "void" 4U) = 0))
+                if: LowerOut\text_word_to_int\add(declarations "fnptr: lm_shape_") != 0 || LowerOut\text_number_to_int\write(declarations number) != 0 || LowerOut\text_word_to_int\add(declarations " (") != 0 || LowerOut\text_bytes_count_to_int\add(declarations params\bytes params\used) != 0 || LowerOut\text_word_to_int\add(declarations ") ") != 0
+                    return: 1
+                # a pointer result is written with the word it points to: `@` alone is no TYPE at the result of an fnptr
+                if: result_size = 1U && result[0] = '@'
+                    if: LowerOut\text_word_to_int\add(declarations "@void\n") != 0
+                        return: 1
+                else:
+                    if: NativeThunks\text_bytes_count_stars_to_int\typed(declarations result result_size 0) != 0 || LowerOut\text_char_to_int\put(declarations '\n') != 0
+                        return: 1
+                if: LowerOut\text_word_to_int\add(thunks "        s") != 0 || LowerOut\text_number_to_int\write(thunks number) != 0 || LowerOut\text_word_to_int\add(thunks ":\n            lm_call :lm_shape_") != 0 || LowerOut\text_number_to_int\write(thunks number) != 0 || LowerOut\text_word_to_int\add(thunks " (cast: (lm_shape_") != 0 || LowerOut\text_number_to_int\write(thunks number) != 0 || LowerOut\text_word_to_int\add(thunks ") entry)\n") != 0
+                    return: 1
+                if: nothing = 0
+                    if: LowerOut\text_word_to_int\add(thunks "            lm_out :") != 0 || NativeThunks\text_bytes_count_stars_to_int\typed(thunks result result_size 1) != 0 || LowerOut\text_word_to_int\add(thunks " (cast: (") != 0 || NativeThunks\text_bytes_count_stars_to_int\typed(thunks result result_size 1) != 0 || LowerOut\text_word_to_int\add(thunks ") result)\n            lm_out[0U] := ") != 0
+                        return: 1
+                else:
+                    if: LowerOut\text_word_to_int\add(thunks "            ") != 0
+                        return: 1
+                if: LowerOut\text_word_to_int\add(thunks "lm_call(") != 0 || LowerOut\text_bytes_count_to_int\add(thunks actuals\bytes actuals\used) != 0 || LowerOut\text_word_to_int\add(thunks ")\n            return: 0\n") != 0
+                    return: 1
+                LowerOut\text_to_int\release(params)
+                LowerOut\text_to_int\release(actuals)
+                return: 0
+        ---
+        text_bytes_count_stars_to_int:
+            out :@LowerText
+            word :@char
+            size :size_t
+            stars :int
+            return: int
+            # the L1 spelling of a class, or of a pointer to it (stars = 1): `@` is a pointer to data, `fn` the fnptr TYPE lm_native_fn
+            typed:
+                if: stars != 0
+                    if: LowerOut\text_char_to_int\put(out '@') != 0
+                        return: 1
+                if: size = 2U && word[0] = 'f' && word[1] = 'n'
+                    return: LowerOut\text_word_to_int\add(out "lm_native_fn")
+                return: LowerOut\text_bytes_count_to_int\add(out word size)

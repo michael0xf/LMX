@@ -245,7 +245,7 @@ immutable:
                 failed_tls := 1
             if: failed_tls = 0 && say\run(Splice\kind_to_ref_char\textual()) != 0
                 failed_tls := 1
-            if: failed_tls = 0 && (say\run(CDoorRecords\windows\condition()) != 0 || say\run("static DWORD lm_tls_key;\n#else\nstatic pthread_key_t lm_tls_key;\n#endif\n") != 0)
+            if: failed_tls = 0 && (say\run("#if ") != 0 || say\run(Target\name_count\condition("win" 3U)) != 0 || say\run("\n") != 0 || say\run("static DWORD lm_tls_key;\n#else\nstatic pthread_key_t lm_tls_key;\n#endif\n") != 0)
                 failed_tls := 1
             if: failed_tls = 0 && say\run(Splice\kind_to_ref_char\textual()) != 0
                 failed_tls := 1

@@ -1,0 +1,87 @@
+include: "<stddef.h>"
+
+# Where the conversion table admits a number into a pointer or an address into a number, the C carries the cast at every
+# receiving place: a declared value, an assignment, an actual and a `return:`. Returns 0, or the number of the check.
+CastPlaces:
+    import: @layout
+    target:
+        p :@int
+        return: int
+        read:
+            return: p@
+        ---
+    ---
+    made:
+        a :size_t
+        return: @int
+        pointer:
+            return: a
+        ---
+    ---
+    size:
+        n :size_t
+        return: size_t
+        given:
+            return: n
+        ---
+    ---
+    number:
+        n :int
+        return: int
+        given:
+            return: n
+        ---
+    ---
+    back:
+        p :@int
+        return: size_t
+        size:
+            return: p
+        ---
+    ---
+    low:
+        p :@int
+        return: int
+        half:
+            return: p
+        ---
+    ---
+    return: int
+    run:
+        x :int 3
+        a :size_t (cast: (size_t) @x)
+        p :@int a
+        if: p@ != 3
+            return: 1
+        p := a
+        if: p@ != 3
+            return: 2
+        if: CastPlaces\target\read(a) != 3
+            return: 3
+        q :@int CastPlaces\made\pointer(a)
+        if: q@ != 3
+            return: 4
+        s :size_t p
+        if: s != a
+            return: 5
+        s := 0U
+        s := p
+        if: s != a
+            return: 6
+        if: CastPlaces\size\given(p) != a
+            return: 7
+        if: CastPlaces\back\size(p) != a
+            return: 8
+        half :int (cast: (int) a)
+        n :int p
+        if: n != half
+            return: 9
+        n := 0
+        n := p
+        if: n != half
+            return: 10
+        if: CastPlaces\number\given(p) != half
+            return: 11
+        if: CastPlaces\low\half(p) != half
+            return: 12
+        return: 0

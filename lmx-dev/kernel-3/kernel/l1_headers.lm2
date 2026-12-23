@@ -615,8 +615,8 @@ immutable:
                     platform :@@ L1Headers\cells\nth(arena value 0U)
                     while: platform != 0
                         platform_name :@KernelLmx L1Graph\cell_name\lookup(arena platform)
-                        if: L1Headers\heads\same(arena platform_name "win" 3U) = 0 && L1Headers\heads\same(arena platform_name "default" 7U) = 0
-                            return: "an os: branch that is neither win nor default"
+                        if: L1Headers\heads\same(arena platform_name "default" 7U) = 0 && Target\name_count\condition((cast: (@char) platform_name\storage) length(platform_name)) = 0
+                            return: "an os: branch that has no row in the table of targets"
                         if: platform@ = 0 || Records\value\type_of((cast: (@byte) platform@)) != Types\arena_to_ref_lmx\structure(arena)
                             return: "unsupported header unit form"
                         line_at :size_t 0U

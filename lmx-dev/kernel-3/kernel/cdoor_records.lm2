@@ -15,9 +15,3 @@ immutable:
             return: @c.FILE
             value:
                 return: c.stderr
-        # the condition of the C preprocessor under which the branch `win:` of an `os:` Structure stands; `default:` is what no other
-        # branch took. The processor is named too: the branch moves aligned scalars as plain moves, a fact of x86-64
-        windows:
-            return: @char
-            condition:
-                return: "#if defined(_WIN32) && defined(__x86_64__)\n"

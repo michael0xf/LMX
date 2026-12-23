@@ -652,7 +652,7 @@ immutable:
             # the fewest digits that read back as the machine value of ldouble, the rule the printer writes its floating records by
             # (Printer\state_place_type_hex\floating). The length written, or 0 where the buffer does not hold it
             machine:
-                return: Numbers\buffer_count_bits_value_to_int\shortest(buffer count 64 value)
+                return: Numbers\buffer_count_bits_value_to_int\shortest(buffer count Memory\ldouble_format\digits() value)
         ---
         # THE DIGITS OF A FLOATING VALUE, by integer arithmetic alone: no printf and no parse of the machine that writes, so one value is
         # written the same on every machine (fable_pc, 22 December 2026). A number is taken apart into sign, mantissa and power of

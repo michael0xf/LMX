@@ -12,6 +12,12 @@ recipe:
     product: "lmx.c"
     targets:
         default:
-            switches: "-pthread -D_GNU_SOURCE"
+            switches: "-pthread -D_GNU_SOURCE -Wimplicit-function-declaration -Werror"
             libraries: "atomic"
+        win:
+            switches: "-Wimplicit-function-declaration -Werror"
+            libraries: ""
+        mac:
+            switches: "-pthread -D_GNU_SOURCE -Wimplicit-function-declaration -Werror"
+            libraries: ""
     checks:

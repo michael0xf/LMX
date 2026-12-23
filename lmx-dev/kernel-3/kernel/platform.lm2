@@ -5,6 +5,13 @@ os:
     win:
         include: "<windows.h>"
         include: "<direct.h>"
+    mac:
+        include: "<dirent.h>"
+        include: "<pthread.h>"
+        include: "<sched.h>"
+        include: "<time.h>"
+        include: "<unistd.h>"
+        include: "<mach-o/dyld.h>"
     default:
         include: "<dirent.h>"
         include: "<pthread.h>"
@@ -406,6 +413,29 @@ immutable:
                         return: 92
                     ---
                 ---
+            # macOS has all of `default:` but two calls: what is not written here is default's
+            mac:
+                stack_low:
+                    return: uintptr_t
+                    read:
+                        # macOS says the top of the stack of a thread and its size, not its lowest address
+                        self :c.pthread_t c.pthread_self()
+                        top :uintptr_t (cast: (uintptr_t) c.pthread_get_stackaddr_np(self))
+                        return: top - (cast: (uintptr_t) c.pthread_get_stacksize_np(self))
+                    ---
+                buffer_size:
+                    buffer :@char
+                    size :size_t
+                    return: @char
+                    # the running binary: there is no /proc here
+                    binary:
+                        if: size = 0U
+                            return: 0
+                        room :uint (cast: (uint) size)
+                        if: c._NSGetExecutablePath(buffer @room) != 0
+                            return: 0
+                        return: buffer
+                    ---
             default:
                 stack_low:
                     return: uintptr_t
@@ -489,7 +519,6 @@ immutable:
                     current:
                         return: c.getcwd(buffer size)
                     # the running binary, as the system knows it, with its closing zero; 0 where it says none or the buffer does not take it
-                    # (the system's own call of macOS, _NSGetExecutablePath, takes its branch here when the targets hold it)
                     binary:
                         if: size = 0U
                             return: 0

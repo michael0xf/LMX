@@ -256,18 +256,27 @@ immutable:
                     if: L1Headers\heads\same(arena L1Graph\cell_name\lookup(arena item) "os" 2U) != 0
                         platforms :@KernelLmx item@
                         pass :int 0
+                        written :int 0
                         if: say\run(Splice\kind_to_ref_char\textual()) != 0
                             return: 1
-                        if: say\run(CDoorRecords\windows\condition()) != 0
-                            return: 1
+                        # the named branches in the order written, each under the condition the table gives it; `default:` last, under `#else`
                         while: pass < 2
-                            if: pass = 1 && say\run("#else\n") != 0
+                            if: pass = 1 && written != 0 && say\run("#else\n") != 0
                                 return: 1
                             platform_at :size_t 0U
                             platform :@@ L1Headers\cells\nth(arena platforms 0U)
                             while: platform != 0
                                 platform_name :@KernelLmx L1Graph\cell_name\lookup(arena platform)
-                                if: (pass = 0 && L1Headers\heads\same(arena platform_name "win" 3U) != 0) || (pass = 1 && L1Headers\heads\same(arena platform_name "default" 7U) != 0)
+                                rest :int L1Headers\heads\same(arena platform_name "default" 7U)
+                                if: (pass = 0 && rest = 0) || (pass = 1 && rest != 0)
+                                    if: pass = 0
+                                        condition :@char Target\name_count\condition((cast: (@char) platform_name\storage) length(platform_name))
+                                        word :@char "#elif "
+                                        if: written = 0
+                                            word := "#if "
+                                        if: condition = 0 || say\run(word) != 0 || say\run(condition) != 0 || say\run("\n") != 0
+                                            return: 1
+                                        written := 1
                                     line_at :size_t 0U
                                     line_item :@@ L1Headers\cells\nth(arena platform@ 0U)
                                     while: line_item != 0
@@ -280,7 +289,7 @@ immutable:
                                 platform_at := platform_at + 1U
                                 platform := L1Headers\cells\nth(arena platforms platform_at)
                             pass := pass + 1
-                        if: say\run("#endif\n") != 0
+                        if: written != 0 && say\run("#endif\n") != 0
                             return: 1
                     i := i + 1U
                     item := L1Headers\top\nth(arena unit i)

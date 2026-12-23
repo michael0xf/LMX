@@ -61,7 +61,7 @@
          # what a node is, once it is typed: nothing known, a value, or a TYPE written as an operand
          sorts:
              value :int 1, type :int 2
-@@ -118,91 +172,75 @@
+@@ -118,91 +172,74 @@
              arena :@KernelArena
              count :@size_t
              return: @ExpressionSign
@@ -122,8 +122,7 @@
 +            return: @ExpressionSign
 +            # the table of the signs of the language, read from the rows of `signs` for the reader that has no walk of Binding to ask: the words, uses, priorities, directions and
 +            # thresholds of the rows of Expression binding_to_ref_walk make (the kind, which only the typing of Expression reads, stays 0); the count is given back; 0 where memory
-+            # is short or a row is not of its five cells. `given` is the rows: of the program's graph (`rows`), or a child's copy. It has no default: one that reads the graph, or
-+            # calls a method, cannot yet be left out by a caller in another module (not written yet)
++            # is short or a row is not of its five cells. `given` is the rows: of the program's graph, or a child's copy of them
 +            table:
 +                if: arena = 0 || count = 0 || given = 0
 +                    return: 0

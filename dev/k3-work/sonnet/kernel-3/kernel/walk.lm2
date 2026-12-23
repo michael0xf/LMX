@@ -1192,16 +1192,31 @@ immutable:
                         if: Walk\state_reads_to_int\cell(state (cells + at) name depth) != 0
                             return: 1
                     at := at + 1U
-                # a call of a nested method of the group reads what that method reads
-                if: field = Printer\field\frame && label != 0 && depth < 8 && state\group != 0
+                # a call of a nested method of the group reads what that method reads; a method already being looked at (a ring) is not looked at again, its cells are under the look anyway. Where the
+                # look stops the answer is «reads»: an extra call of an initial value is lawful, a lost one is not. A local of the nested method of the same spelling counts as a read too
+                if: field = Printer\field\frame && label != 0 && state\group != 0
                     called :@KernelLmx Walk\state_holder_name_to_ref_lmx\level(state state\group label)
                     if: called != 0 && called\parent = state\group && Walk\state_holder_to_int\holds_code(state called) != 0
-                        called_cells :@@ (cast: (@@) called\storage)
-                        inside :size_t 0U
-                        while: inside < length(called)
-                            if: Walk\state_reads_to_int\cell(state (called_cells + inside) name (depth + 1)) != 0
+                        looking :int 0
+                        ring_at :size_t 0U
+                        while: ring_at < state\reads_depth
+                            if: (cast: (@byte) state\reads_ring[ring_at]) = (cast: (@byte) called)
+                                looking := 1
+                            ring_at := ring_at + 1U
+                        if: looking = 0
+                            if: state\reads_ring = 0 || state\reads_depth >= 64U
                                 return: 1
-                            inside := inside + 1U
+                            state\reads_ring[state\reads_depth] := (cast: (@) called)
+                            state\reads_depth := state\reads_depth + 1U
+                            called_cells :@@ (cast: (@@) called\storage)
+                            inside :size_t 0U
+                            answer :int 0
+                            while: answer = 0 && inside < length(called)
+                                answer := Walk\state_reads_to_int\cell(state (called_cells + inside) name (depth + 1))
+                                inside := inside + 1U
+                            state\reads_depth := state\reads_depth - 1U
+                            if: answer != 0
+                                return: 1
                 return: 0
         ---
         state_method_reads_to_int:
@@ -1214,6 +1229,12 @@ immutable:
                 arena :@KernelArena state\arena
                 if: node = 0
                     return: 1
+                if: state\reads_ring = 0
+                    state\reads_ring := (cast: (@@) Memory\count_size\allocate(64U sizeof(@)))
+                if: state\reads_ring = 0
+                    return: 1
+                state\reads_ring[0] := (cast: (@) node)
+                state\reads_depth := 1U
                 cells :@@ (cast: (@@) node\storage)
                 at :size_t 0U
                 while: at < length(node)
@@ -9083,6 +9104,26 @@ immutable:
                             if: looked != 0
                                 return: looked
                         if: active = 0 && from_context = 0
+                            # an input left out that the method READS and that has no value, no source: refused by its name, never 0 (LMX_semantics :3522, :3644)
+                            no_value :int (cast: (int) (Walk\state_cell_to_int\valueless(state formal_cell) != 0))
+                            if: no_value = 0 && Printer\arena_place\field(arena formal_cell) = Printer\field\declaration
+                                bare_holder :@KernelLmx (cast: (@KernelLmx) formal_cell@)
+                                bare_cells :@@ (cast: (@@) bare_holder\storage)
+                                bare_parts :size_t 0U
+                                bare_at :size_t 0U
+                                while: bare_at < length(bare_holder)
+                                    if: Printer\arena_place\field(arena bare_cells + bare_at) != Printer\field\string_mark
+                                        bare_parts := bare_parts + 1U
+                                    bare_at := bare_at + 1U
+                                no_value := (cast: (int) (bare_parts = 2U))
+                            if: no_value != 0
+                                kept_group :@KernelLmx state\group
+                                state\group := group
+                                read_here :int Walk\state_method_reads_to_int\method(state saved formal_name)
+                                state\group := kept_group
+                                if: read_here != 0
+                                    state\wanted := formal_name
+                                    return: Walk\state_rule_to_int\refuse(state "the call leaves out an input that the method reads and that has no value")
                             state\want_name := 0
                             state\want_on := 1
                             state\want_at := at

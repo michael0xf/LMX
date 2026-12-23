@@ -292,4 +292,7 @@ char_array_text	char_array_text.lm2	CharArrayText\run	0	a char Array declared wi
 refused_array_field_text	refused_array_field_text.lm2	RefusedArrayFieldText\run	refused:15	an Array field with a written value in a Structure held by value is not filled yet
 control_calls_c23	single/control_calls_single_c23.lm2	ControlCalls\run	0	two initial values left out, the second names the first
 control_calls_c24	single/control_calls_single_c24.lm2	ControlCalls\run	0	an initial value that the method does not read is not computed
+refused_left_out_no_value	refused_left_out_no_value.lm2	RefusedLeftOutNoValue\run	refused:11	an input left out that is read and has no value is refused by its name
+left_out_unread	left_out_unread.lm2	LeftOutUnread\run	0	an input with no value that is not read may be left out
 unread_default	unread_default.lm2	UnreadDefault\run	0	only the initial values that the method reads are computed
+refused_left_out_pointer	refused_left_out_pointer.lm2	RefusedLeftOutPointer\run	refused:11	a pointer input left out that is read and has no value is refused

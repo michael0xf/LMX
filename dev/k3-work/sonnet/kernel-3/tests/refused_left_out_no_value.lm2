@@ -1,0 +1,17 @@
+include: "<stddef.h>"
+
+# an input left out that the method reads and that has no value is refused by its name, never 0; one that the method does not read is left alone (LMX_semantics :3522, :3644)
+Lib:
+    import: @layout
+    rows:
+        base :int
+        given :int
+        return: int
+        total:
+            return: base
+    ---
+RefusedLeftOutNoValue:
+    import: @layout
+    return: int
+    run:
+        return: Lib\rows\total()

@@ -178,7 +178,7 @@ The built-in launch forms retain their explicit inputs:
 `call`'s parameters are `args` and `code`; `call(code := @C)` supplies the
 required target explicitly. No call substitutes another DATA parent. `NewContainer: ExistingCode`
 retains a link to ExistingCode and its original parent; copying that link does
-not clone or reparent the method. `node` retains its actual lexical source.
+not clone or reparent the method. A leading `\` retains its actual lexical source.
 
 The frame already contains the DATA variable places in declaration order before
 actuals fill them. The common grouper first identifies separate Expressions,
@@ -219,7 +219,7 @@ Filling an own typed or computed-type place does not make it an alias.
 
 A visible `context` declaration in a more distant lexical ancestor can describe an external name, outside the current DATA/CODE: there the immediate caller place may be selected transparently, or lexical resolution retains an active outer DATA owner’s place; only source fallback without that owner supplies an own working value ([DATA frames](#retained-data-frame)). Moving that declaration into current DATA or CODE gives an own formal/local under the same rules. Contextual lookup never extends a place's lifetime.
 
-Explicit arguments, lexical access, node and graph paths retain their contracts. The original `context` receiver stays in the clean graph; a physical path through its record is `S\context\x`. There is no separate source export flag or second graph of permission flags. Source `context` permits direct contextual writes only; it does not filter ordinary contextual reads or own-place filling. New inner declarations determine their own receiving policy; permission does not spread by spelling or by copying a value. Native and interpreted execution must preserve these same choices.
+Explicit arguments, lexical access through `\` and graph paths retain their contracts. The original `context` receiver stays in the clean graph; a physical path through its record is `S\context\x`. There is no separate source export flag or second graph of permission flags. Source `context` permits direct contextual writes only; it does not filter ordinary contextual reads or own-place filling. New inner declarations determine their own receiving policy; permission does not spread by spelling or by copying a value. Native and interpreted execution must preserve these same choices.
 
 **Write permission.** Receiving `context` permits lookup through callers. A direct contextual write additionally requires the selected source place to be declared `context`. Normal type admission, `const`/`immutable`, initialization, and lifetime conditions also apply. If the write is forbidden, the operation fails.
 

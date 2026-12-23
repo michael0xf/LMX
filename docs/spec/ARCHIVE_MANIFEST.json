@@ -138,13 +138,13 @@
     },
     {
       "path": "L1_spec_en.md",
-      "bytes": 52621,
-      "sha256": "aa7d16d6551d6e545abacddd3f142c8aed2674b85a64dc2dea1d4104c33cca95"
+      "bytes": 52634,
+      "sha256": "c3e8424838608bda1bc9331f9d3424a42587647be1602aaf49d32146a137c705"
     },
     {
       "path": "L1_spec_ru.md",
-      "bytes": 88565,
-      "sha256": "1e5f523fbee1d15c5f71afbab77b32f355485bdb6b1bdecba20c2c869acd6ec1"
+      "bytes": 88590,
+      "sha256": "3850a0f5df7ec767101d8200840b1ec1284e15f705b179e2347fb11474cc018e"
     },
     {
       "path": "L2_L3_CODING_INSTRUCTION.md",

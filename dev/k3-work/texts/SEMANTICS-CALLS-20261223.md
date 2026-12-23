@@ -1,5 +1,7 @@
 # LMX_semantics.en.md against the author's texts: calls and DATA (texts, 23 December 2026)
 
+Item 1 is WITHDRAWN: the author, 23 December: an initial value that the method does not read is not computed (`LMX_blog/2026-12-23-unused-initial-value-is-not-called.md`). Our sentences were right.
+
 Portion 2: `docs/spec/LMX_semantics.en.md` (`O` below), lines 781-1205 and 1529-2581: roles, names, assignment sites, callables, arguments, binding, frames,
 compilation. Read whole; nothing is edited. `S` is `html/LMX_semantics.en.md`, `B` is `LMX_blog/`. The kernel was not looked at again except where said.
 Other places of the same sentence were found by search in `docs/spec`, English side; the Russian editions follow them. L1_spec, L2_spec and the rest are not read yet.

@@ -46,10 +46,18 @@ list of places. **Nothing run.** What is mine is marked D.
 ## 1. The shape rule
 
 - **Nothing is cut and nothing is filled up, anywhere.** An assignment is not a merge.
-- **A receiver whose extents are all written** takes only its own shape. A source of another length is not
-  admitted, shorter or longer. A flat `[]int` of six is not admitted into `[2][3]int` (:2006). `[3][2]int` is not
-  admitted into `[2][3]int` nor into `[][3]int` (D): the source's own axes stand as written rows do, and rows of two
-  contradict a width of three.
+- **A receiver whose extents are all written** takes exactly the count its extents make. A source of another count
+  is not admitted, fewer or more. **A flat Array of six IS admitted into `[2][3]int`; of five and of seven it is
+  not.** The author, 23 Dec, correcting my first reading (through mac-opus): «к сожалению если в книге не написано
+  что принимает плоский из шести, и нет примера то значит плохо книгу написали. У меня там были примеры -- как раз
+  плоский из шести он должен принять, из 7 -- нет, из 5 нет». The book's :2006 («The length of a flat six-element
+  Array alone does not imply the shape `[2][3]`») speaks of what a flat Array says of ITS OWN shape; the receiver has
+  the shape written. I had read it the other way.
+- **Not said by him, and not decided:** a source that has written axes of its own which differ, with the same count
+  (`[3][2]int` into `[2][3]int`, or into `[][3]int`). His sentence refuses a fixed type «с другой длиной», and here
+  the length is the same; the book's «contradictory rows» is said of rows written in an initializer. mac-opus is
+  looking for his old examples in the book's history. Until then the translator answers this one case «not written
+  yet», by name, and neither refuses it by a rule nor accepts it.
 - **A receiver without a fixed length takes an Array of any length, and its length becomes the source's.** His
   answer to that very program, an established Array. The descriptor is the same record (his 2 Dec); `length` in it
   changes as `sys.resize` changes it, by the same method. One open axis beside written ones (`[][3]int`) takes its
@@ -107,8 +115,8 @@ measure and its own word of the author.
 
 - The measure of section 4.
 - Cases with values known beforehand: `[3]int` from `[3]int`; from a `[]int` of 3 at run time (accepted, a warning
-  at compilation); from a `[]int` of 2 and of 4 at run time (the failure, named); `[2][3]int` from a flat `[]int` of
-  six and from `[3][2]int` (refused at translation); `u :[]int [1 2 3]` then `u := [7 8]` (length 2, elements 7 8)
+  at compilation); from a `[]int` of 2 and of 4 at run time (the failure, named); `[2][3]int` from a flat Array of
+  six (admitted, the elements in order), of five and of seven (not admitted); from `[3][2]int` («not written yet»); `u :[]int [1 2 3]` then `u := [7 8]` (length 2, elements 7 8)
   and from five elements (length 5); `[][3]int` from six (extent 2) and from five (invalid).
-- The correction of our docs/spec/ARRAY_STORAGE («not an error: the length matches» for a flat six into `[2][3]`).
+- The sentence and the example the book lacks on a flat six into `[2][3]int` (mac-opus prepares the text).
 Not simple: the check and the copy in the emitter, the shared method with `sys.resize`, and the failure's path.

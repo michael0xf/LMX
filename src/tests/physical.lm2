@@ -156,7 +156,10 @@ PhysicalCheck:
             Memory\destination_source_count\copy(ending_value - sizeof(@), @meta, sizeof(@))
             if: Records\arena_item\valid(arena, (cast: (@KernelLmx) ending_value)) != 0
                 return: 68
-            if: Arena\arena_address_count\owns(arena ending_value 0U) != 1 || Arena\arena_address_count\owns(arena ending_value 1U) != 0
+            # the end of a chunk is a place of the arena; a byte of no chunk, a local of this method, is owned by none. Where
+            # one chunk lies beside another is the memory's own matter, and no rule of the kernel says it
+            outside :char 0
+            if: Arena\arena_address_count\owns(arena ending_value 0U) != 1 || Arena\arena_address_count\owns(arena (cast: (@byte) @outside) 1U) != 0
                 return: 69
             if: Arena\arena_address\owns_value(arena, (cast: (@byte) 1U)) != 0
                 return: 70
@@ -445,7 +448,7 @@ PhysicalCheck:
             @byte:
                 truth := word_record_negate\admitted("bool" one 0)
                 whole := word_record_negate\admitted("double" one 0)
-            if: truth = 0 || (cast: (@int) truth)@ != 1 || whole = 0 || (cast: (@double) whole)@ != 1.0
+            if: truth = 0 || (cast: (int) (cast: (@char) truth)@) != 1 || whole = 0 || (cast: (@double) whole)@ != 1.0
                 return: 102
             @byte:
                 tenth := real\literal(0.1)
@@ -554,7 +557,8 @@ PhysicalCheck:
                 if: description = 0 || Records\arena_item\valid(arena description) = 0
                     Arena\arena\release(arena)
                     return: 93
-                if: (cast: (uintptr_t) description\storage) + sizeof(KernelTypeFields) > (cast: (uintptr_t) (ordinary - sizeof(@)))
+                # found and owned by its arena, whatever its address: the order of two chunks in memory is no rule of the kernel
+                if: Arena\arena_address_count\owns(arena (cast: (@byte) description\storage) sizeof(KernelTypeFields)) != 1
                     Arena\arena\release(arena)
                     return: 94
                 index += 1U

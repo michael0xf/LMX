@@ -4,9 +4,6 @@ include: "<string.h>"
 # shared map covers all sources and fields … Required copied ancestors do not become extra visible result fields»): what is reached from a value is copied by one map, found
 # by address; a Structure met only as an ancestor is a link of the chain, holding of its cells what the copy holds already and nothing else. One method that carries a
 # native body brings its chain whole, since what a body reads of it is not seen.
-# It is NOT the copier of kernel/graph_part.lm2, with which it shares the rule of the link. They differ in four things: here what is copied is what a VALUE reaches, there
-# what static PATHS name, chosen before copying; here are two arenas and a TYPE the destination owns is kept, there is one arena and a TYPE naming a copied Structure is
-# interned again; here a reference that leaves the copied material is followed or shared, there it is an error; here a native body is carried, there none is.
 immutable:
     GraphTransfer:
         import: @layout
@@ -37,7 +34,7 @@ immutable:
                     return: canonical
                 return: 0
             ---
-        # WHAT AN ADDRESS REFERS TO in the arena that owns it, asked in one place by this copier and by the part of kernel/graph_part.lm2: 1 a place of the storage of an
+        # WHAT AN ADDRESS REFERS TO in the arena that owns it, asked in one place by this copier: 1 a place of the storage of an
         # Array (object@ the Array, offset@ from the start of its storage, one past its end too), 2 a record (object@ itself), 0 nothing the arena holds as a value
         arena_address_object_offset_to_int:
             owner :@KernelArena
@@ -119,7 +116,7 @@ immutable:
                     item := RuntimeRecords\arena_parent_count\create_shape(scratch, scratch\root, sizeof(TransferFields) / sizeof(@))
                     pairs := RuntimeRecords\arena_parent_count\create_array(scratch item 0U)
                 places :@KernelLmx RuntimeRecords\arena_parent_count\create_array(scratch item 0U)
-                table :@GraphToolTable (cast: (@GraphToolTable) Memory\count_size\allocate(1U sizeof(GraphToolTable)))
+                table :@AddressTableFields (cast: (@AddressTableFields) Memory\count_size\allocate(1U sizeof(AddressTableFields)))
                 if: item = 0 || pairs = 0 || places = 0 || table = 0
                     Memory\address\free(table)
                     return: 0
@@ -148,7 +145,7 @@ immutable:
                 if: context = 0
                     return: 0
                 fields :@TransferFields (cast: (@TransferFields) context\storage)
-                table :@GraphToolTable (cast: (@GraphToolTable) (fields\map)@)
+                table :@AddressTableFields (cast: (@AddressTableFields) (fields\map)@)
                 if: table != 0
                     Memory\address\free(table\met)
                     Memory\address\free(table\table)
@@ -163,8 +160,8 @@ immutable:
             # the row of the map for exactly this address, 0 where it holds none
             exact:
                 fields :@TransferFields (cast: (@TransferFields) context\storage)
-                table :@GraphToolTable (cast: (@GraphToolTable) (fields\map)@)
-                at :int GraphTool\table_address\find(table (cast: (@) source))
+                table :@AddressTableFields (cast: (@AddressTableFields) (fields\map)@)
+                at :int AddressTable\table_address\find(table (cast: (@) source))
                 if: at < 0
                     return: 0
                 places :@KernelLmx (cast: (@KernelLmx) (fields\places)@)
@@ -316,12 +313,12 @@ immutable:
                         return: 1
                     rows :@@ (cast: (@@) pairs\storage)
                     rows[index] := row
-                    table :@GraphToolTable (cast: (@GraphToolTable) (fields\map)@)
-                    if: GraphTool\table_address\find(table (cast: (@) source)) >= 0
+                    table :@AddressTableFields (cast: (@AddressTableFields) (fields\map)@)
+                    if: AddressTable\table_address\find(table (cast: (@) source)) >= 0
                         return: 0
                     places :@KernelLmx (cast: (@KernelLmx) (fields\places)@)
                     number :size_t table\met_count
-                    if: Arrays\arena_item_count\resize(scratch places number + 1U) != 0 || GraphTool\table_address\put(table (cast: (@) source)) != 0
+                    if: Arrays\arena_item_count\resize(scratch places number + 1U) != 0 || AddressTable\table_address\put(table (cast: (@) source)) != 0
                         return: 1
                     numbered :@@ (cast: (@@) places\storage)
                     numbered[number] := row

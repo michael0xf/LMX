@@ -698,9 +698,11 @@ immutable:
                 word :@KernelLmx Names\arena_slot\lookup(arena slot)
                 actuals :@KernelLmx holder
                 callee :@KernelLmx 0
-                # `(cast: (T) x)` is no call
+                # `(cast: (T) x)` and `sizeof(T)` are no calls
                 if: Printer\arena_name_word\equals(arena word "cast") != 0
                     return: casted()
+                if: Printer\arena_name_word\equals(arena word "sizeof") != 0
+                    return: sized()
                 if: Printer\arena_name_word\equals(arena word "\\") != 0
                     steps :@@ (cast: (@@) holder\storage)
                     if: length(holder) < 2U
@@ -798,6 +800,32 @@ immutable:
                 Memory\address\free(present)
                 state\top := from
                 return: flow
+            # `sizeof(T)`: the bytes a value of TYPE T takes, of the TYPE size_t, for a system TYPE and a pointer (C99 6.5.3.4); a record's C size is not modelled
+            sized:
+                arena :@KernelArena state\arena
+                holder :@KernelLmx (cast: (@KernelLmx) slot@)
+                if: length(holder) != 1U
+                    return: Interpreter\state_rule_to_int\refuse(state "a sizeof of this form is not interpreted yet")
+                kind :@KernelLmx Interpreter\state_slot_to_ref_lmx\spelled(state (cast: (@@) holder\storage))
+                width :size_t 0U
+                if: kind != 0
+                    if: Interpreter\state_type_to_int\pointered(state kind) != 0
+                        width := sizeof(@)
+                    else:
+                        if: Static\arena_type_to_int\scalar(arena kind) != 0
+                            width := Types\item\bytes(kind)
+                        ---
+                    ---
+                if: width = 0U
+                    return: Interpreter\state_rule_to_int\refuse(state "a sizeof of what is no system TYPE and no pointer is not interpreted yet")
+                answer :@StaticValue state\answer
+                answer\state := Static\states\known
+                answer\negative := 0
+                answer\floating := 0
+                answer\exponent := 0
+                answer\magnitude := (cast: (ulonglong) width)
+                answer\type := Interpreter\state_word_to_ref_lmx\typed(state Names\arena_bytes_count\intern(arena "size_t" 6U))
+                return: Interpreter\flows\next
             # `(cast: (T) x)`: the value of x as one of TYPE T: a pointer keeps its address under the new pointer TYPE, an integer keeps the low bits (:209), and an
             # address read as an integer is its number
             casted:

@@ -245,7 +245,7 @@ immutable:
         TransferFields:
             source :@@, destination :@@, scratch :@@, pairs :@@, eternal_roots :@@, eternal_records :@@
             error :@int, external :@int, materialize :@int
-            # the map by address of one copy (GraphToolTable, kernel/graph_tool.lm2) and the row of each address met, at its number
+            # the map by address of one copy (AddressTableFields, kernel/address_table.lm2) and the row of each address met, at its number
             map :@@, places :@@
         TransferPairFields:
             source :@@, value :@@, description :@@
@@ -426,12 +426,11 @@ immutable:
             pending :@@
         # a table of the addresses a tool met (kernel/graph_tool.lm2): each once, in the order of its first meeting, and the table that finds one
         # (the number of an address and one; 0 an empty place)
-        GraphToolTable:
+        AddressTableFields:
             met :@@
             met_count :size_t, met_room :size_t
             table :@size_t
             table_room :size_t
-        # the state of the part of a graph in the making (kernel/graph_part.lm2): the graph and the places asked, the Structures held whole and those that hold one of
         # the class of the commands (GraphPut, kernel/graph_put.lm2): a record of the name of a class hides its groups from the walk
         GraphPutState:
             arena :@KernelArena
@@ -464,8 +463,8 @@ immutable:
             commands :size_t
             bound :size_t
             deepest :size_t
-            cells :@GraphToolTable
-            held :@GraphToolTable
+            cells :@AddressTableFields
+            held :@AddressTableFields
             numbers :@size_t
             slots :@size_t
             depth :size_t, room :size_t
@@ -488,8 +487,8 @@ immutable:
         # the comparer of the tool at work (kernel/graph_tool.lm2): the arenas of the two graphs, on each side the addresses met (two of one
         # number are a pair), how many pairs are made, what differs in the pair that differs, and where a pointer differs the two pointer records
         GraphToolPairs:
-            left :@GraphToolTable
-            right :@GraphToolTable
+            left :@AddressTableFields
+            right :@AddressTableFields
             arena :@KernelArena
             other :@KernelArena
             count :size_t
@@ -888,6 +887,11 @@ immutable:
             want_holder :@KernelLmx
             # the stand-in of the imprint where the asker names it (a module among the entries): its methods are written last, after its class takes its place; 0 none
             stand_in :@KernelLmx
+            # the C of the running program where its methods are taken as written (kernel/splice.lm2 held): the text, its bytes, the table of its pieces and their number
+            taken :@char
+            taken_size :size_t
+            taken_table :@size_t
+            taken_count :size_t
             # 1 where the declaration whose TYPE the walk could not tell is declared by a TYPE of C (a door: its TYPE is the adapter's), 0 where the TYPE word is none that the walk knows: kept_door is the answer of kept, unknown_door the one that find gives with its answer 2
             kept_door :int, unknown_door :int
             # the TYPE word of that declaration, carried beside the two

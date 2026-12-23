@@ -15,6 +15,12 @@ os:
 immutable:
     Platform:
         import: @layout
+        # THE STACK OF A THREAD: the kernel asks for its size itself, one for every platform, and does not take what the
+        # system would give by itself (8 MiB on Linux, 512 KiB on macOS, the executable's own on Windows). 8 MiB is what
+        # the main thread of a program has on Linux and macOS, so a Thread goes as deep as the main one; it is a
+        # reservation of addresses and not of memory
+        thread_stack:
+            bytes :size_t 8388608U
         text:
             text :@char
             line:
@@ -298,7 +304,7 @@ immutable:
                     start:
                         slot :@c.HANDLE (cast: (@c.HANDLE) carrier)
                         Callback\packet\arm(callback)
-                        slot@ := c.CreateThread(c.NULL 0U @(Callback\thread_entry_to_ulong\win32) callback 0U c.NULL)
+                        slot@ := c.CreateThread(c.NULL Platform\thread_stack\bytes @(Callback\thread_entry_to_ulong\win32) callback c.STACK_SIZE_PARAM_IS_A_RESERVATION c.NULL)
                         created :@ (cast: (@) slot@)
                         if: created = 0
                             Callback\packet\disarm(callback)
@@ -315,6 +321,12 @@ immutable:
                     return: @char
                     current:
                         return: c._getcwd(buffer, (cast: (int) size))
+                    # the running binary, as the system knows it, with its closing zero; 0 where it says none or the buffer does not take it
+                    binary:
+                        got :ulong c.GetModuleFileNameA(0, buffer, (cast: (ulong) size))
+                        if: got = 0 || (cast: (size_t) got) >= size
+                            return: 0
+                        return: buffer
                     ---
                 tls_key:
                     return: int
@@ -451,7 +463,16 @@ immutable:
                     start:
                         handle :@c.pthread_t (cast: (@c.pthread_t) carrier)
                         Callback\packet\arm(callback)
-                        status :int c.pthread_create(handle c.NULL @(Callback\thread_entry\posix) callback)
+                        attributes :c.pthread_attr_t sys.c\zero(c.pthread_attr_t)
+                        chosen :@c.pthread_attr_t 0
+                        if: c.pthread_attr_init(@attributes) = 0
+                            chosen := @attributes
+                            # a refused size leaves the attributes as the system made them: the Thread starts, and it is said
+                            if: c.pthread_attr_setstacksize(chosen Platform\thread_stack\bytes) != 0
+                                c.fputs("lmx: the system refuses the stack the kernel asks for a Thread; it has what the system gives\n" c.stderr)
+                        status :int c.pthread_create(handle chosen @(Callback\thread_entry\posix) callback)
+                        if: chosen != 0
+                            c.pthread_attr_destroy(chosen)
                         # the thread is detached at its start: the kernel never joins it (CORE §7, mail-only-synchronization)
                         if: status = 0
                             c.pthread_detach(handle@)
@@ -467,6 +488,16 @@ immutable:
                     return: @char
                     current:
                         return: c.getcwd(buffer size)
+                    # the running binary, as the system knows it, with its closing zero; 0 where it says none or the buffer does not take it
+                    # (the system's own call of macOS, _NSGetExecutablePath, takes its branch here when the targets hold it)
+                    binary:
+                        if: size = 0U
+                            return: 0
+                        got :long c.readlink("/proc/self/exe", buffer, size - 1U)
+                        if: got <= 0 || (cast: (size_t) got) >= size - 1U
+                            return: 0
+                        buffer[got] := 0
+                        return: buffer
                     ---
                 tls_key:
                     return: int

@@ -227,7 +227,7 @@ immutable:
                     if: Records\value\type_of((cast: (@byte) here@)) != Types\arena_to_ref_lmx\structure(arena)
                         continue
                     name :@KernelLmx Names\arena_slot\lookup(arena here)
-                    if: (Printer\arena_name_word\equals(arena name "layout") != 0 || Printer\arena_name_word\equals(arena name "tls") != 0 || Printer\arena_name_word\equals(arena name "prototype") != 0) && UnitDeclarations\arena_holder_to_int\holds_methods(arena (cast: (@KernelLmx) here@)) = 0
+                    if: ((Printer\arena_name_word\equals(arena name "layout") != 0 || Printer\arena_name_word\equals(arena name "tls") != 0) && UnitDeclarations\arena_holder_to_int\holds_methods(arena (cast: (@KernelLmx) here@)) = 0) || (Printer\arena_name_word\equals(arena name "prototype") != 0 && UnitDeclarations\arena_holder_to_int\holds_prototypes(arena (cast: (@KernelLmx) here@)) != 0)
                         if: Printer\arena_name_word\equals(arena name "layout") != 0
                             written :int UnitDeclarations\arena_holder_out_to_int\records(arena (cast: (@KernelLmx) here@) out)
                             if: written != 0
@@ -254,6 +254,23 @@ immutable:
                         return: 1
                     at := at + 1U
                 return: 0
+            # whether a Structure holds prototype lines only. A line may declare the result of its function, and `return:`
+            # there is a declaration and no statement; any other statement makes its Structure a method, and the holder a group
+            holds_prototypes:
+                lines :@@ (cast: (@@) holder\storage)
+                line :size_t 0U
+                while: line < length(holder)
+                    if: lines[line] != 0 && UnitDeclarations\arena_slot_to_int\is_method(arena lines + line) != 0
+                        held :@KernelLmx lines[line]
+                        cells :@@ (cast: (@@) held\storage)
+                        at :size_t 0U
+                        while: at < length(held)
+                            name :@KernelLmx Names\arena_slot\lookup(arena cells + at)
+                            if: UnitDeclarations\arena_slot_to_int\is_data(arena cells + at) = 0 && (name = 0 || (Printer\arena_name_word\equals(arena name "return") = 0 && Walk\lmx_text_to_int\among(name "if else while break continue") != 0))
+                                return: 0
+                            at := at + 1U
+                    line := line + 1U
+                return: 1
             ---
         # whether a cell is a method: a Structure with CODE. CODE is a cell that is no field: an unnamed Structure (an operation statement), a
         # Structure named by a path (a call), or one named by a word of control; the cells of a record are fields, each named by a word. The

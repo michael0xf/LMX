@@ -614,88 +614,99 @@ immutable:
             # x86-64 (the condition of the branch): a move of an aligned scalar of at most eight bytes is one machine move, and the
             # processor makes no reordering that a relaxed or acquire load, or a relaxed or release store, forbids; TinyCC keeps the
             # order of the source. The exchange is the platform's Interlocked one (a locked instruction)
-            win: flag(
-                flag :@int,
-                return: int,
-                load: return(flag@),
-                acquire: return(flag@)
-            ) flag_value(
-                flag :@int,
-                value :int,
-                store: flag@ := value,
-                release: flag@ := value
-            ) flag_value_to_int(
-                flag :@int,
-                value :int,
-                return: int,
-                exchange: return((cast((int), c.InterlockedExchange((cast((@c.LONG), flag)), value))))
-            ) counter(
-                counter :@size_t,
-                return: size_t,
-                load: return(counter@)
-            ) counter_value(
-                counter :@size_t,
-                value :size_t,
-                store: counter@ := value
-            ) cell(
-                cell :@,
-                return: @,
-                load:
-                    held :@@ (cast((@@), cell))
-                    return: held@,
-                acquire:
-                    held :@@ (cast((@@), cell))
-                    return: held@
-            ) cell_value(@(cell, value), release(held :@@ (cast((@@), cell)), held@ := value))
-            default:
-                # Supply the providers with the actual size, aligned place, and typed local buffers.
+            win:
+                # The twins of the two width methods of `default:`, which the translator asks for. They do nothing of their
+                # own: each is the way this branch already reads and writes a counter or a flag.
+                size_place_order:
+                    size :size_t
+                    place :@
+                    order :int
+                    return: uint64_t
+                    load: if(size = 8U, (return((cast((uint64_t), Memory\counter\load((cast((@size_t), place)))))))) return((cast((uint64_t), Memory\flag\load((cast((@int), place))))))
+                size_place_value_order:
+                    size :size_t
+                    place :@
+                    value :uint64_t
+                    order :int
+                    store: if(size = 8U, (Memory\counter_value\store((cast((@size_t), place)), (cast((size_t), value))))) else(Memory\flag_value\store((cast((@int), place)), (cast((int), value))))
                 flag:
                     flag :@int
                     return: int
-                    load:
-                        loaded :int 0
-                        c.__atomic_load: sizeof(int) flag @loaded orders\relaxed
-                        return: loaded
-                    acquire:
-                        loaded :int 0
-                        c.__atomic_load: sizeof(int) flag @loaded orders\acquire
-                        return: loaded
+                    load: return(flag@)
+                    acquire: return(flag@)
                 flag_value:
                     flag :@int
                     value :int
-                    store: c.__atomic_store(sizeof(int), flag, @value, orders\relaxed)
-                    release: c.__atomic_store(sizeof(int), flag, @value, orders\release)
+                    store: flag@ := value
+                    release: flag@ := value
                 flag_value_to_int:
                     flag :@int
                     value :int
                     return: int
-                    exchange:
-                        previous :int 0
-                        c.__atomic_exchange: sizeof(int) flag @value @previous orders\acquire
-                        return: previous
+                    exchange: return((cast((int), c.InterlockedExchange((cast((@c.LONG), flag)), value))))
                 counter:
                     counter :@size_t
                     return: size_t
-                    load:
-                        loaded :size_t 0U
-                        c.__atomic_load: sizeof(size_t) counter @loaded orders\relaxed
-                        return: loaded
+                    load: return(counter@)
                 counter_value:
                     counter :@size_t
                     value :size_t
-                    store: c.__atomic_store(sizeof(size_t), counter, @value, orders\relaxed)
+                    store: counter@ := value
                 cell:
                     cell :@
                     return: @
                     load:
-                        loaded :@ 0
-                        c.__atomic_load: sizeof(@) (cast((@@), cell)) @loaded orders\relaxed
-                        return: loaded
+                        held :@@ (cast((@@), cell))
+                        return: held@
                     acquire:
-                        loaded :@ 0
-                        c.__atomic_load: sizeof(@) (cast((@@), cell)) @loaded orders\acquire
-                        return: loaded
-                cell_value: @(cell, value) release(c.__atomic_store(sizeof(@), (cast((@@), cell)), @value, orders\release))
+                        held :@@ (cast((@@), cell))
+                        return: held@
+                cell_value: @(cell, value) release(held :@@ (cast((@@), cell)), held@ := value)
+            default:
+                # The atomic functions of a fixed size: a value goes in and out, and no name is a builtin of a newer TinyCC with
+                # another form. An int is four bytes on every target; a count and an address take the width of the target, so the
+                # one method that reads and the one that writes choose it by the size given: the C is one text for all of them.
+                size_place_order:
+                    size :size_t
+                    place :@
+                    order :int
+                    return: uint64_t
+                    load: if(size = 8U, (return(c.__atomic_load_8(place, order)))) return((cast((uint64_t), c.__atomic_load_4(place, order))))
+                size_place_value_order:
+                    size :size_t
+                    place :@
+                    value :uint64_t
+                    order :int
+                    store: if(size = 8U, (c.__atomic_store_8(place, value, order))) else(c.__atomic_store_4(place, (cast((uint), value)), order))
+                flag:
+                    flag :@int
+                    return: int
+                    load: return((cast((int), c.__atomic_load_4(flag, orders\relaxed))))
+                    acquire: return((cast((int), c.__atomic_load_4(flag, orders\acquire))))
+                flag_value:
+                    flag :@int
+                    value :int
+                    store: c.__atomic_store_4(flag, (cast((uint), value)), orders\relaxed)
+                    release: c.__atomic_store_4(flag, (cast((uint), value)), orders\release)
+                flag_value_to_int:
+                    flag :@int
+                    value :int
+                    return: int
+                    exchange: return((cast((int), c.__atomic_exchange_4(flag, (cast((uint), value)), orders\acquire))))
+                counter:
+                    counter :@size_t
+                    return: size_t
+                    load: return((cast((size_t), Memory\size_place_order\load(sizeof(size_t), counter, orders\relaxed))))
+                counter_value:
+                    counter :@size_t
+                    value :size_t
+                    store: Memory\size_place_value_order\store(sizeof(size_t), counter, (cast((uint64_t), value)), orders\relaxed)
+                cell:
+                    cell :@
+                    return: @
+                    load: return((cast((@), (cast((uintptr_t), Memory\size_place_order\load(sizeof(@), cell, orders\relaxed))))))
+                    acquire: return((cast((@), (cast((uintptr_t), Memory\size_place_order\load(sizeof(@), cell, orders\acquire))))))
+                cell_value: @(cell, value) release(Memory\size_place_value_order\store(sizeof(@), cell, (cast((uint64_t), (cast((uintptr_t), value)))), orders\release))
 immutable:
     Ownership:
         import: @layout
@@ -8179,6 +8190,52 @@ immutable:
                 while: text[i] != 0 (start :size_t i, while(text[i] != 0 && text[i] != ' ', (i := i + 1U)), if(i - start = count && Memory\left_right_count\compare(bytes, text + start, count) = 0, (return(1))), if(text[i] = ' ', (i := i + 1U)))
                 return: 0
 include: "<stddef.h>"
+# A TABLE OF ADDRESSES: each address met, numbered in the order of its meeting, and found by it. The copier asks it (kernel/graph_transfer.lm2) and the graph tool
+# (kernel/graph_tool.lm2): it is no part of either.
+immutable:
+    AddressTable:
+        import: @layout
+        table_room:
+            table :@AddressTableFields
+            room :size_t
+            return: int
+            # the table of the addresses met is made anew with room places (a power of two) and every address met is put back
+            remake:
+                made :@size_t (cast((@size_t), Memory\count_size\allocate(room, sizeof(size_t))))
+                if: made = 0 (return(1))
+                met :@@ table\met
+                i :size_t 0U
+                while: i < table\met_count (at :size_t (((cast((size_t), met[i])) >> 3U) * 2654435761U) & (room - 1U), while(made[at] != 0U, (at := at + 1U, if(at = room, (at := 0U)))), made[at] := i + 1U, i := i + 1U)
+                Memory\address\free(table\table)
+                table\table := made
+                table\table_room := room
+                return: 0
+        table_address:
+            table :@AddressTableFields
+            address :@
+            return: int
+            # the number of an address among those met, -1 where it is not met; an entry whose number is not below the count was taken back (its owner may take the newest numbers back, as the graph tool does)
+            find:
+                if: table = 0 || address = 0 || table\table_room = 0U (return(-1))
+                at :size_t (((cast((size_t), address)) >> 3U) * 2654435761U) & (table\table_room - 1U)
+                while: table\table[at] != 0U (if(table\table[at] <= table\met_count && table\met[table\table[at] - 1U] = address, (return((cast((int), table\table[at])) - 1))), at := at + 1U, if(at = table\table_room, (at := 0U)))
+                return: -1
+            # the address goes among those met with the next number, where it is not there; 0 done, 1 where memory is short
+            put:
+                if: table = 0 || address = 0 (return(1))
+                if: table\table_room = 0U || 2U * (table\met_count + 1U) > table\table_room (
+                    room :size_t 1024U,
+                    if: table\table_room != 0U (room := 2U * table\table_room),
+                    if: AddressTable\table_room\remake(table, room) != 0 (return(1))
+                )
+                if: table\met_count = table\met_room (wider :size_t 2U * table\met_room + 1024U, grown :@@ (cast((@@), Memory\count_size\allocate(wider, sizeof(@)))), if(grown = 0, (return(1))), if(table\met_count != 0U, (Memory\destination_source_count\copy(grown, table\met, table\met_count * sizeof(@)))), Memory\address\free(table\met), table\met := grown, table\met_room := wider)
+                at :size_t (((cast((size_t), address)) >> 3U) * 2654435761U) & (table\table_room - 1U)
+                while: table\table[at] != 0U (at := at + 1U, if(at = table\table_room, (at := 0U)))
+                table\met[table\met_count] := address
+                table\table[at] := table\met_count + 1U
+                table\met_count := table\met_count + 1U
+                return: 0
+include: "<stddef.h>"
 # The translator's admission of what a declaration writes into its TYPE (design stage-2-parser, PORT: the record rule is
 # compilability). A declaration is a record only where the translator would admit its value: the builder of the clean
 # graph and the translator at reception call these same functions, one for each family. Each answers the record, or 0
@@ -10819,46 +10876,6 @@ immutable:
             return: @char
             # the words of a refusal
             word: if(refusal = GraphTool\refusal\name, (return("the name of the cell is neither a spelling nor a Structure of the arena"))) if(refusal = GraphTool\refusal\type, (return("the TYPE of the cell has a template or a marker, is not a description the kernel interns, or holds an axis that is another record than a size"))) if(refusal = GraphTool\refusal\parent, (return("the parent of an object is neither 0, the root of the arena nor a Structure of the arena"))) if(refusal = GraphTool\refusal\empty, (return("a Structure met by another route than a slot holds a cell that is 0"))) if(refusal = GraphTool\refusal\array, (return("an Array whose element is neither a scalar nor a pointer, or an element of no bytes"))) if(refusal = GraphTool\refusal\pointer, (return("a pointer into the memory of the arena that is neither a record, an object, nor the storage of an Array of it"))) if(refusal = GraphTool\refusal\value, (return("a record of a TYPE the tool does not write"))) if(refusal = GraphTool\refusal\wide, (return("a record that holds other bytes than its TYPE says"))) if(refusal = GraphTool\refusal\target, (return("a TYPE of the graph points at what the class cannot make before its TYPEs: it is no system TYPE, no description of the class and no Structure of the graph"))) return("memory is short")
-        table_room:
-            table :@GraphToolTable
-            room :size_t
-            return: int
-            # the table of the addresses met is made anew with room places (a power of two) and every address met is put back
-            remake:
-                made :@size_t (cast((@size_t), Memory\count_size\allocate(room, sizeof(size_t))))
-                if: made = 0 (return(1))
-                met :@@ table\met
-                i :size_t 0U
-                while: i < table\met_count (at :size_t (((cast((size_t), met[i])) >> 3U) * 2654435761U) & (room - 1U), while(made[at] != 0U, (at := at + 1U, if(at = room, (at := 0U)))), made[at] := i + 1U, i := i + 1U)
-                Memory\address\free(table\table)
-                table\table := made
-                table\table_room := room
-                return: 0
-        table_address:
-            table :@GraphToolTable
-            address :@
-            return: int
-            # the number of an address among those met, -1 where it is not met; an entry whose number is not below the count was taken back (a row of words that memory cut short takes its numbers back)
-            find:
-                if: table = 0 || address = 0 || table\table_room = 0U (return(-1))
-                at :size_t (((cast((size_t), address)) >> 3U) * 2654435761U) & (table\table_room - 1U)
-                while: table\table[at] != 0U (if(table\table[at] <= table\met_count && table\met[table\table[at] - 1U] = address, (return((cast((int), table\table[at])) - 1))), at := at + 1U, if(at = table\table_room, (at := 0U)))
-                return: -1
-            # the address goes among those met with the next number, where it is not there; 0 done, 1 where memory is short
-            put:
-                if: table = 0 || address = 0 (return(1))
-                if: table\table_room = 0U || 2U * (table\met_count + 1U) > table\table_room (
-                    room :size_t 1024U,
-                    if: table\table_room != 0U (room := 2U * table\table_room),
-                    if: GraphTool\table_room\remake(table, room) != 0 (return(1))
-                )
-                if: table\met_count = table\met_room (wider :size_t 2U * table\met_room + 1024U, grown :@@ (cast((@@), Memory\count_size\allocate(wider, sizeof(@)))), if(grown = 0, (return(1))), if(table\met_count != 0U, (Memory\destination_source_count\copy(grown, table\met, table\met_count * sizeof(@)))), Memory\address\free(table\met), table\met := grown, table\met_room := wider)
-                at :size_t (((cast((size_t), address)) >> 3U) * 2654435761U) & (table\table_room - 1U)
-                while: table\table[at] != 0U (at := at + 1U, if(at = table\table_room, (at := 0U)))
-                table\met[table\met_count] := address
-                table\table[at] := table\met_count + 1U
-                table\met_count := table\met_count + 1U
-                return: 0
         state_release:
             state :@GraphToolState
             # the memory of a state at work is given back: the texts of its methods, the tables, the queue, the text of a row, the walk, the stack and the state
@@ -10981,7 +10998,7 @@ immutable:
             index:
                 kind :int GraphTool\arena_item\kind(state\arena, type)
                 if: kind >= 0 (return(kind))
-                met :int GraphTool\table_address\find(state\held, type)
+                met :int AddressTable\table_address\find(state\held, type)
                 if: met >= 0 (return(met + 100))
                 room :size_t 4U
                 chain :@@ (cast((@@), Memory\count_size\allocate(room, sizeof(@))))
@@ -11003,20 +11020,20 @@ immutable:
                                 if: GraphTool\arena_lmx\held(state\arena, (cast((@KernelLmx), (fields\axes)@))) = -1 (failed := GraphTool\refusal\type)
                                 over := (cast((@KernelLmx), (fields\target)@))
                                 # a system TYPE is named by its number: it is no description to number
-                                if: over = 0 || GraphTool\arena_item\kind(state\arena, over) >= 0 || GraphTool\table_address\find(state\held, over) >= 0 (over := 0)
+                                if: over = 0 || GraphTool\arena_item\kind(state\arena, over) >= 0 || AddressTable\table_address\find(state\held, over) >= 0 (over := 0)
                                 else: if(GraphTool\arena_item_type\family(state\arena, Records\value\type_of((cast((@byte), over)))) != 33, (over := 0))
                     )
                 )
                 # the innermost first; each must be a description the kernel interns, by the key of the interner
                 i :size_t count
-                while: i > 0U && failed = 0 (i := i - 1U, one :@KernelLmx (cast((@KernelLmx), chain[i])), own :@KernelTypeFields (cast((@KernelTypeFields), one\storage)), if(Types\arena_family_bytes_alignment_target_shape_requirements_template_rank\find(state\arena, own\family, (own\bytes)@, (own\alignment)@, (cast((@KernelLmx), (own\target)@)), (cast((@KernelLmx), (own\axes)@)), 0, 0, 0) = 0, (failed := GraphTool\refusal\type)), else(if(GraphTool\table_address\put(state\held, one) != 0, (failed := GraphTool\refusal\memory))))
+                while: i > 0U && failed = 0 (i := i - 1U, one :@KernelLmx (cast((@KernelLmx), chain[i])), own :@KernelTypeFields (cast((@KernelTypeFields), one\storage)), if(Types\arena_family_bytes_alignment_target_shape_requirements_template_rank\find(state\arena, own\family, (own\bytes)@, (own\alignment)@, (cast((@KernelLmx), (own\target)@)), (cast((@KernelLmx), (own\axes)@)), 0, 0, 0) = 0, (failed := GraphTool\refusal\type)), else(if(AddressTable\table_address\put(state\held, one) != 0, (failed := GraphTool\refusal\memory))))
                 Memory\address\free(chain)
                 if: failed != 0 (state\refused := failed, state\refused_at := (cast((@KernelLmx), state\at)), return(-1))
                 # a Structure the TYPE describes, where the target is one (a Structure is an object whose TYPE is the structure TYPE of the size
                 # of a link), is an object of the graph: met as every object is; the target of a pointer TYPE, a system TYPE, is none
                 whole :@KernelTypeFields (cast((@KernelTypeFields), type\storage))
                 target :@KernelLmx (cast((@KernelLmx), (whole\target)@))
-                if: target != 0 && GraphTool\table_address\find(state\held, target) < 0 (target_type :@KernelLmx Records\value\type_of((cast((@byte), target))), if(GraphTool\arena_item_type\family(state\arena, target_type) = 32, (if(Types\item\bytes(target_type) = sizeof(KernelLmx), (if(GraphTool\state_address\meet(state, (cast((@), target))) < 0, (return(-1))))))))
+                if: target != 0 && AddressTable\table_address\find(state\held, target) < 0 (target_type :@KernelLmx Records\value\type_of((cast((@byte), target))), if(GraphTool\arena_item_type\family(state\arena, target_type) = 32, (if(Types\item\bytes(target_type) = sizeof(KernelLmx), (if(GraphTool\state_address\meet(state, (cast((@), target))) < 0, (return(-1))))))))
                 return: ((cast((int), state\held\met_count)) + 99)
         arena_lmx:
             arena :@KernelArena
@@ -11037,7 +11054,7 @@ immutable:
             return: int
             pointed:
                 i :size_t 0U
-                while: i < state\held\met_count (type :@KernelLmx (cast((@KernelLmx), state\held\met[i])), fields :@KernelTypeFields (cast((@KernelTypeFields), type\storage)), target :@KernelLmx (cast((@KernelLmx), (fields\target)@)), if(target != 0 && GraphTool\arena_item\kind(state\arena, target) < 0 && GraphTool\table_address\find(state\held, target) < 0, (return(1))), i := i + 1U)
+                while: i < state\held\met_count (type :@KernelLmx (cast((@KernelLmx), state\held\met[i])), fields :@KernelTypeFields (cast((@KernelTypeFields), type\storage)), target :@KernelLmx (cast((@KernelLmx), (fields\target)@)), if(target != 0 && GraphTool\arena_item\kind(state\arena, target) < 0 && AddressTable\table_address\find(state\held, target) < 0, (return(1))), i := i + 1U)
                 return: 0
             # the commands that make the targets, each a Structure in no slot after those above it, and then the call that fills the TYPEs, with the state
             premade:
@@ -11057,7 +11074,7 @@ immutable:
                 if: kept = 0 (return(0))
                 count :size_t 0U
                 i :size_t 0U
-                while: i < state\held\met_count (type :@KernelLmx (cast((@KernelLmx), state\held\met[i])), fields :@KernelTypeFields (cast((@KernelTypeFields), type\storage)), target :@KernelLmx (cast((@KernelLmx), (fields\target)@)), if(target != 0 && GraphTool\arena_item\kind(arena, target) < 0 && GraphTool\table_address\find(state\held, target) < 0, (if(Records\value\type_of((cast((@byte), target))) = Types\arena_to_ref_lmx\structure(arena), (
+                while: i < state\held\met_count (type :@KernelLmx (cast((@KernelLmx), state\held\met[i])), fields :@KernelTypeFields (cast((@KernelTypeFields), type\storage)), target :@KernelLmx (cast((@KernelLmx), (fields\target)@)), if(target != 0 && GraphTool\arena_item\kind(arena, target) < 0 && AddressTable\table_address\find(state\held, target) < 0, (if(Records\value\type_of((cast((@byte), target))) = Types\arena_to_ref_lmx\structure(arena), (
                     above :@KernelLmx target,
                     while: above != 0 && above != state\root (above := above\parent),
                     at :size_t 0U,
@@ -11083,11 +11100,11 @@ immutable:
                 if: type = 0 (return(LowerOut\text_char_to_int\put(text, '0')))
                 number :int GraphTool\arena_item\kind(state\arena, type)
                 if: number < 0 (
-                    number := GraphTool\table_address\find(state\held, type),
+                    number := AddressTable\table_address\find(state\held, type),
                     if: number < 0 (
                         # a Structure of the graph, made before the TYPEs: its object by its number
                         placed :int -1,
-                        if: state\targets != 0 (placed := GraphTool\table_address\find(state\cells, (cast((@), type)))),
+                        if: state\targets != 0 (placed := AddressTable\table_address\find(state\cells, (cast((@), type)))),
                         if: placed < 0 (return(1)),
                         if: LowerOut\text_word_to_int\add(text, "GraphPut\\put_number_to_ref_lmx\\object(put ") != 0 || LowerOut\text_number_to_int\write(text, (cast((size_t), placed))) != 0 (return(1)),
                         return: LowerOut\text_word_to_int\add(text, "U)")
@@ -11167,7 +11184,7 @@ immutable:
             return: int
             # the cell whose command was just written (state\at is the cell) takes the next number of the code, and, where its name is a
             # Structure, is bound to the copy of it
-            numbered: if(GraphTool\table_address\put(state\cells, (cast((@), state\at))) != 0, (state\refused := GraphTool\refusal\memory, state\refused_at := (cast((@KernelLmx), state\at)), return(1))) return(GraphTool\state_number\named(state, state\cells\met_count - 1U))
+            numbered: if(AddressTable\table_address\put(state\cells, (cast((@), state\at))) != 0, (state\refused := GraphTool\refusal\memory, state\refused_at := (cast((@KernelLmx), state\at)), return(1))) return(GraphTool\state_number\named(state, state\cells\met_count - 1U))
         state_open:
             state :@GraphToolState
             number :size_t
@@ -11366,7 +11383,7 @@ immutable:
                     one :@ (cast((@), cells[i])),
                     if: one = 0 (return(0)),
                     if: Records\value\type_of((cast((@byte), one))) != Types\arena_to_ref_lmx\name(state\arena) (return(0)),
-                    if: GraphTool\table_address\find(state\cells, one) >= 0 (return(0)),
+                    if: AddressTable\table_address\find(state\cells, one) >= 0 (return(0)),
                     word :@KernelLmx Names\arena_address\lookup(state\arena, one),
                     if: word = 0 || Printer\arena_name\composite(state\arena, word) != 0 (return(0)),
                     if: GraphTool\arena_item\kind(state\arena, Records\value\type_of((cast((@byte), word)))) != 42 || length(word) = 0U (return(0)),
@@ -11393,9 +11410,9 @@ immutable:
                 if: LowerOut\text_char_to_int\put(text, '"') != 0 (return(-1))
                 if: GraphTool\text_end\end(state) != 0 (return(-1))
                 number :size_t state\cells\met_count
-                if: GraphTool\table_address\put(state\cells, (cast((@), object))) != 0 (state\refused := GraphTool\refusal\memory, return(-1))
+                if: AddressTable\table_address\put(state\cells, (cast((@), object))) != 0 (state\refused := GraphTool\refusal\memory, return(-1))
                 i := 0U
-                while: i < length(object) (if(GraphTool\table_address\put(state\cells, (cast((@), cells[i]))) != 0, (state\refused := GraphTool\refusal\memory, return(-1))), i := i + 1U)
+                while: i < length(object) (if(AddressTable\table_address\put(state\cells, (cast((@), cells[i]))) != 0, (state\refused := GraphTool\refusal\memory, return(-1))), i := i + 1U)
                 if: GraphTool\state_number\named(state, number) != 0 (return(-1))
                 return: 1
         state_word:
@@ -11413,7 +11430,7 @@ immutable:
                 if: GraphTool\arena_item\kind(state\arena, Records\value\type_of((cast((@byte), name)))) != 42 || length(name) = 0U (return(0))
                 i :size_t 0U
                 while: i < length(name) (if(((cast((@char), name\storage)) + i)@ = ' ', (return(0))), i := i + 1U)
-                if: GraphTool\table_address\find(state\cells, one) >= 0 (return(0))
+                if: AddressTable\table_address\find(state\cells, one) >= 0 (return(0))
                 return: 1
             # a row of words, cells of the Structure open, in one command (64 words at most): the walk steps over every word of it; the step
             # the walk stands at last is answered, -1 where memory is short
@@ -11429,7 +11446,7 @@ immutable:
                     if: words != 0U (failed := LowerOut\text_char_to_int\put(state\run, ' ')),
                     if: failed = 0 (failed := GraphTool\text_bytes_count\shown(state\run, (cast((@char), name\storage)), length(name))),
                     # the word takes its number as the code numbers it
-                    if: failed = 0 (if(GraphTool\table_address\put(state\cells, one) != 0, (failed := 1, state\refused := GraphTool\refusal\memory))),
+                    if: failed = 0 (if(AddressTable\table_address\put(state\cells, one) != 0, (failed := 1, state\refused := GraphTool\refusal\memory))),
                     if: failed = 0 (words := words + 1U, if(words = 64U, (more := 0)), if(more != 0, (step := GraphWalk\walk_to_int\step(state\walk), if(step <= 0, (more := 0)))))
                 )
                 if: failed != 0 (state\body\used := began, state\cells\met_count := taken, return(-1))
@@ -11533,7 +11550,7 @@ immutable:
                 if: GraphTool\text_end\end(state) != 0 (return(1))
                 # the Array takes its number before the commands of its elements, which may make the objects they point at
                 number :size_t state\cells\met_count
-                if: GraphTool\table_address\put(state\cells, (cast((@), state\at))) != 0 (state\refused := GraphTool\refusal\memory, state\refused_at := object, return(1))
+                if: AddressTable\table_address\put(state\cells, (cast((@), state\at))) != 0 (state\refused := GraphTool\refusal\memory, state\refused_at := object, return(1))
                 if: GraphTool\state_size_t\elements(state, number) != 0 (return(1))
                 return: GraphTool\state_number\named(state, number)
             # a record: a word; a real by its bytes; a pointer by what it points at; an integer by its value; a literal by what it holds
@@ -11608,7 +11625,7 @@ immutable:
             # the object or the record at address, by its number: met before, the number it took; met the first time, it is made now, after
             # the ancestors it has that are not met yet; -1 where the tool refuses it or memory is short
             meet:
-                met :int GraphTool\table_address\find(state\cells, address)
+                met :int AddressTable\table_address\find(state\cells, address)
                 if: met >= 0 (return(met))
                 if: Arena\arena_address\owns_value(state\arena, (cast((@byte), address))) = 0 (state\refused := GraphTool\refusal\pointer, state\refused_at := (cast((@KernelLmx), state\at)), return(-1))
                 type :@KernelLmx Records\value\type_of((cast((@byte), address)))
@@ -11624,7 +11641,7 @@ immutable:
             # an object that is a Structure: met before, it keeps the number it took; else the ancestors of it that are not met yet are made
             # first, the outermost first (the chain is walked, not recursed), then the object
             chain:
-                met :int GraphTool\table_address\find(state\cells, (cast((@), object)))
+                met :int AddressTable\table_address\find(state\cells, (cast((@), object)))
                 if: met >= 0 (return(met))
                 room :size_t 64U
                 elders :@@ (cast((@@), Memory\count_size\allocate(room, sizeof(@))))
@@ -11633,7 +11650,7 @@ immutable:
                 over :@KernelLmx object\parent
                 failed :int 0
                 arena :@KernelArena state\arena
-                while: over != 0 && failed = 0 (if(over = arena\root || GraphTool\table_address\find(state\cells, (cast((@), over))) >= 0, (over := 0)), else(if(count = room, (wider :size_t 2U * room, grown :@@ (cast((@@), Memory\count_size\allocate(wider, sizeof(@)))), if(grown = 0, (failed := GraphTool\refusal\memory)), else(Memory\destination_source_count\copy(grown, elders, count * sizeof(@)), Memory\address\free(elders), elders := grown, room := wider))), if(failed = 0, (elders[count] := (cast((@), over)), count := count + 1U, if(Arena\arena_address\owns_value(arena, (cast((@byte), over))) = 0, (failed := GraphTool\refusal\parent)), else(over_type :@KernelLmx Records\value\type_of((cast((@byte), over))), if(GraphTool\arena_item_type\family(arena, over_type) != 32 || Types\item\bytes(over_type) != sizeof(KernelLmx), (failed := GraphTool\refusal\parent))), if(failed != 0, (state\refused_at := over)), over := over\parent))))
+                while: over != 0 && failed = 0 (if(over = arena\root || AddressTable\table_address\find(state\cells, (cast((@), over))) >= 0, (over := 0)), else(if(count = room, (wider :size_t 2U * room, grown :@@ (cast((@@), Memory\count_size\allocate(wider, sizeof(@)))), if(grown = 0, (failed := GraphTool\refusal\memory)), else(Memory\destination_source_count\copy(grown, elders, count * sizeof(@)), Memory\address\free(elders), elders := grown, room := wider))), if(failed = 0, (elders[count] := (cast((@), over)), count := count + 1U, if(Arena\arena_address\owns_value(arena, (cast((@byte), over))) = 0, (failed := GraphTool\refusal\parent)), else(over_type :@KernelLmx Records\value\type_of((cast((@byte), over))), if(GraphTool\arena_item_type\family(arena, over_type) != 32 || Types\item\bytes(over_type) != sizeof(KernelLmx), (failed := GraphTool\refusal\parent))), if(failed != 0, (state\refused_at := over)), over := over\parent))))
                 i :size_t count
                 while: i > 0U && failed = 0 (i := i - 1U, if(GraphTool\state_lmx\kept(state, (cast((@KernelLmx), elders[i]))) < 0, (failed := -1)))
                 Memory\address\free(elders)
@@ -11669,7 +11686,7 @@ immutable:
                 above :int GraphTool\state_parent\number(state, object\parent)
                 if: above = -1 (return(-1))
                 state\apart := 1
-                if: GraphTool\arena_item_type\family(state\arena, type) = 32 && Types\item\bytes(type) = sizeof(KernelLmx) (if(GraphTool\state_apart\taken(state, above) != 0, (return(-1))), text :@LowerText state\body, if(LowerOut\text_word_to_int\add(text, "            GraphPut\\put_int_type_count_name\\apart(put ") != 0, (return(-1))), if(GraphTool\text_int\given(text, above) != 0, (return(-1))), if(LowerOut\text_char_to_int\put(text, ' ') != 0 || LowerOut\text_number_to_int\write(text, (cast((size_t), index))) != 0, (return(-1))), if(LowerOut\text_word_to_int\add(text, "U ") != 0 || LowerOut\text_number_to_int\write(text, length(object)) != 0, (return(-1))), if(LowerOut\text_word_to_int\add(text, "U ") != 0 || GraphTool\state_text_name\written(state, text, state\named) != 0, (return(-1))), if(GraphTool\text_end\end(state) != 0, (return(-1))), number :size_t state\cells\met_count, if(GraphTool\table_address\put(state\cells, (cast((@), object))) != 0, (state\refused := GraphTool\refusal\memory, return(-1))), if(GraphTool\state_number\named(state, number) != 0, (return(-1))), if(GraphTool\state_size_t\queue(state, number) != 0, (state\refused := GraphTool\refusal\memory, return(-1))), return((cast((int), number))))
+                if: GraphTool\arena_item_type\family(state\arena, type) = 32 && Types\item\bytes(type) = sizeof(KernelLmx) (if(GraphTool\state_apart\taken(state, above) != 0, (return(-1))), text :@LowerText state\body, if(LowerOut\text_word_to_int\add(text, "            GraphPut\\put_int_type_count_name\\apart(put ") != 0, (return(-1))), if(GraphTool\text_int\given(text, above) != 0, (return(-1))), if(LowerOut\text_char_to_int\put(text, ' ') != 0 || LowerOut\text_number_to_int\write(text, (cast((size_t), index))) != 0, (return(-1))), if(LowerOut\text_word_to_int\add(text, "U ") != 0 || LowerOut\text_number_to_int\write(text, length(object)) != 0, (return(-1))), if(LowerOut\text_word_to_int\add(text, "U ") != 0 || GraphTool\state_text_name\written(state, text, state\named) != 0, (return(-1))), if(GraphTool\text_end\end(state) != 0, (return(-1))), number :size_t state\cells\met_count, if(AddressTable\table_address\put(state\cells, (cast((@), object))) != 0, (state\refused := GraphTool\refusal\memory, return(-1))), if(GraphTool\state_number\named(state, number) != 0, (return(-1))), if(GraphTool\state_size_t\queue(state, number) != 0, (state\refused := GraphTool\refusal\memory, return(-1))), return((cast((int), number))))
                 if: GraphTool\state_size_t_int\written(state, index) != 0 (return(-1))
                 return: (cast((int), (state\cells\met_count - 1U)))
         state_byte:
@@ -11730,7 +11747,7 @@ immutable:
                             # cell is met before or now
                             state\at := (cast((@byte), one)),
                             state\named := Names\arena_address\lookup(state\arena, one),
-                            met :int GraphTool\table_address\find(state\cells, one),
+                            met :int AddressTable\table_address\find(state\cells, one),
                             if: met >= 0 (if(GraphTool\state_int_size_t\met(state, met) != 0 && state\refused = 0, (state\refused := GraphTool\refusal\memory))),
                             else: if(one = 0, (state\refused := GraphTool\refusal\empty, state\refused_at := object)) else(if(GraphTool\state_int\cell(state, 0) != 0 && state\refused = 0, (state\refused := GraphTool\refusal\memory)))
                         ),
@@ -11762,7 +11779,7 @@ immutable:
                 if: LowerOut\text_word_to_int\add(text, "U ") != 0 || LowerOut\text_number_to_int\write(text, length(state\root)) != 0 (return(1))
                 if: LowerOut\text_word_to_int\add(text, "U ") != 0 || GraphTool\state_text_name\written(state, text, state\named) != 0 (return(1))
                 if: GraphTool\text_end\end(state) != 0 (return(1))
-                if: GraphTool\table_address\put(state\cells, (cast((@), state\root))) != 0 (state\refused := GraphTool\refusal\memory, return(1))
+                if: AddressTable\table_address\put(state\cells, (cast((@), state\root))) != 0 (state\refused := GraphTool\refusal\memory, return(1))
                 if: GraphTool\state_number\named(state, 0U) != 0 (return(1))
                 return: GraphTool\state_open\open(state, 0U)
         arena_structure_name_bound_out_refused:
@@ -11808,8 +11825,8 @@ immutable:
                 if: state\bound = 0U (state\bound := 1000U)
                 state\body_room := 64U
                 state\bodies := (cast((@@), Memory\count_size\allocate(state\body_room, sizeof(@))))
-                state\cells := (cast((@GraphToolTable), Memory\count_size\allocate(1U, sizeof(GraphToolTable))))
-                state\held := (cast((@GraphToolTable), Memory\count_size\allocate(1U, sizeof(GraphToolTable))))
+                state\cells := (cast((@AddressTableFields), Memory\count_size\allocate(1U, sizeof(AddressTableFields))))
+                state\held := (cast((@AddressTableFields), Memory\count_size\allocate(1U, sizeof(AddressTableFields))))
                 state\queue := (cast((@size_t), Memory\count_size\allocate(1024U, sizeof(size_t))))
                 state\queue_room := 1024U
                 state\run := LowerOut\to_ref_text\new()
@@ -11838,7 +11855,7 @@ immutable:
                                 # the registers of the cell: its address and its name, whether the cell is met before or now
                                 state\at := state\walk\value,
                                 state\named := state\walk\name,
-                                met :int GraphTool\table_address\find(state\cells, (cast((@), state\walk\place))),
+                                met :int AddressTable\table_address\find(state\cells, (cast((@), state\walk\place))),
                                 if: met >= 0 (
                                     # met before, by the walk or by another route: the copy of it goes into the slot; a Structure is not walked into again
                                     if: GraphTool\state_int_size_t\met(state, met) != 0 && state\refused = 0 (state\refused := GraphTool\refusal\memory),
@@ -12007,10 +12024,10 @@ immutable:
             # not a pair; met by neither, they take the next number; -1 where memory is short
             pair:
                 if: left = 0 || right = 0 (if(left != right, (return(0))), return(1))
-                met :int GraphTool\table_address\find(pairs\left, (cast((@), left)))
-                if: met >= 0 (if(GraphTool\table_address\find(pairs\right, (cast((@), right))) != met, (return(0))), return(1))
-                if: GraphTool\table_address\find(pairs\right, (cast((@), right))) >= 0 (return(0))
-                if: GraphTool\table_address\put(pairs\left, (cast((@), left))) != 0 || GraphTool\table_address\put(pairs\right, (cast((@), right))) != 0 (return(-1))
+                met :int AddressTable\table_address\find(pairs\left, (cast((@), left)))
+                if: met >= 0 (if(AddressTable\table_address\find(pairs\right, (cast((@), right))) != met, (return(0))), return(1))
+                if: AddressTable\table_address\find(pairs\right, (cast((@), right))) >= 0 (return(0))
+                if: AddressTable\table_address\put(pairs\left, (cast((@), left))) != 0 || AddressTable\table_address\put(pairs\right, (cast((@), right))) != 0 (return(-1))
                 pairs\count := pairs\count + 1U
                 return: 1
         arena_pairs_object_object:
@@ -12127,8 +12144,8 @@ immutable:
                 pairs\other := other
                 pairs\held_one := 0
                 pairs\held_two := 0
-                pairs\left := (cast((@GraphToolTable), Memory\count_size\allocate(1U, sizeof(GraphToolTable))))
-                pairs\right := (cast((@GraphToolTable), Memory\count_size\allocate(1U, sizeof(GraphToolTable))))
+                pairs\left := (cast((@AddressTableFields), Memory\count_size\allocate(1U, sizeof(AddressTableFields))))
+                pairs\right := (cast((@AddressTableFields), Memory\count_size\allocate(1U, sizeof(AddressTableFields))))
                 answer :int -1
                 if: pairs\left != 0 && pairs\right != 0 (
                     answer := GraphTool\arena_pairs_left_right\pair(pairs, left, right),
@@ -15849,6 +15866,8 @@ immutable:
             errors :@KernelLmx
             declarations :@LowerText
             methods :@LowerText
+            taken :@char
+            taken_size :size_t
             return: @KernelLmx
             answer:
                 made :@KernelLmx 0
@@ -15877,7 +15896,7 @@ immutable:
                 first\l1 := Translator\arena_parent_bytes_count\text(arena, made, whole\bytes, whole\used)
                 LowerOut\text_to_int\release(whole)
                 if: first\l1 = 0 (return(0))
-                if: phase = 1 (return(Translator\arena_made_declarations_methods_to_ref_lmx\compiled(arena, made, declarations, methods)))
+                if: phase = 1 (return(Translator\arena_made_declarations_methods_to_ref_lmx\compiled(arena, made, declarations, methods, taken, taken_size)))
                 return: made
         # THE NEXT PHASE: the two texts read by the Reader into this arena, and the unit printed. A text the Reader refuses, or a
         # unit L1Unit refuses, is told by `errors` and leaves no `c`. 0 where memory is short
@@ -15886,6 +15905,8 @@ immutable:
             made :@KernelLmx
             declarations :@LowerText
             methods :@LowerText
+            taken :@char
+            taken_size :size_t
             return: @KernelLmx
             compiled:
                 detail :@char 0
@@ -15898,6 +15919,8 @@ immutable:
                 if: status = 1 (refused :@KernelLmx 0, if(detail != 0, (refused := Translator\arena_made_rule_node_to_ref_lmx\refused(arena, made, detail, 0), Memory\address\free(detail))), if(refused = 0, (refused := Translator\arena_made_rule_node_to_ref_lmx\refused(arena, made, "the L1 text of the unit is refused by the reader and names no rule", 0))), return(refused))
                 printed :@char L1Unit\write(arena := arena, declarations := declaration_graph, methods := method_graph, source := "R0", refused_rule := @detail, refused_node := @culprit, every := 1)
                 if: printed = 0 (if(detail != 0, (return(Translator\arena_made_rule_node_to_ref_lmx\refused(arena, made, detail, culprit)))), return(Translator\arena_made_rule_node_to_ref_lmx\refused(arena, made, "the unit is refused and names no rule", 0)))
+                # the methods taken as written stand in the running program's C: they are joined in before the check of what the unit calls (kernel/splice.lm2)
+                if: taken_size != 0U (joined :@LowerText LowerOut\to_ref_text\new(), if(joined = 0, (Memory\address\free(printed), return(0))), if(Splice\taken_count_product_count_out_to_int\join(taken, taken_size, printed, Memory\text\measure(printed), joined) != 0, (LowerOut\text_to_int\release(joined), Memory\address\free(printed), return(Translator\arena_made_rule_node_to_ref_lmx\refused(arena, made, "the C of the unit and the C of the running program are not joined", 0)))), Memory\address\free(printed), printed := (cast((@char), Memory\count_size\allocate(joined\used + 1U, 1U))), if(printed = 0, (LowerOut\text_to_int\release(joined), return(0))), Memory\destination_source_count\copy(printed, joined\bytes, joined\used), LowerOut\text_to_int\release(joined))
                 # the methods that the C calls and does not declare (the lead, 20 December: a method that is called in the unit and not written is a refusal with its name, whatever the cause): the translator
                 # refuses it here, so that sys.compile says it and not only the tool
                 lost_first :size_t 0U
@@ -16027,7 +16050,9 @@ immutable:
                 # the checks of the build are listed for compile, whose asker runs them after the C is made; translate alone executes none and so refuses a source that needs one
                 asked :@@KernelLmx 0
                 if: phase = 1 (asked := @tests)
-                walked :int Unit\arena_entries_declarations_methods_errors_to_int\write(arena, entries, declarations, methods, @errors, @unwritten, asked)
+                taken :@char 0
+                taken_size :size_t 0U
+                walked :int Unit\arena_entries_declarations_methods_errors_to_int\write(arena, entries, declarations, methods, @errors, @unwritten, asked, @taken, @taken_size)
                 answer :@KernelLmx 0
                 if: walked = 0 || walked = 1 (
                     pending :int (cast((int), (unwritten != 0 && length(unwritten) != 0U))),
@@ -16041,10 +16066,11 @@ immutable:
                         answer := RuntimeRecords\arena_parent_count\create_shape(arena, 0, sizeof(SysCompileFields) / sizeof(@)),
                         if: answer != 0 (empty_fields :@SysCompileFields (cast((@SysCompileFields), answer\storage)), empty_fields\errors := RuntimeRecords\arena_parent_count\create_array(arena, answer, 0U), empty_fields\l1 := 0, empty_fields\c := 0, empty_fields\tests := 0)
                     ),
-                    else: answer := Translator\arena_phase_errors_declarations_methods_to_ref_lmx\answer(arena, phase, errors, declarations, methods),
+                    else: answer := Translator\arena_phase_errors_declarations_methods_to_ref_lmx\answer(arena, phase, errors, declarations, methods, taken, taken_size),
                     if: answer != 0 && phase = 1 (with_unwritten :@SysCompileFields (cast((@SysCompileFields), answer\storage)), with_unwritten\unwritten := unwritten)
                 )
                 if: answer != 0 && phase = 1 (with_tests :@SysCompileFields (cast((@SysCompileFields), answer\storage)), with_tests\tests := tests)
+                Memory\address\free(taken)
                 LowerOut\text_to_int\release(declarations)
                 LowerOut\text_to_int\release(methods)
                 return: answer
@@ -16083,8 +16109,12 @@ immutable:
             errors :@@KernelLmx
             unwritten :@@KernelLmx
             tests :@@KernelLmx
+            taken :@@char
+            taken_size :@size_t
             return: int
             write:
+                taken@ := 0
+                taken_size@ := 0U
                 errors@ := 0
                 unwritten@ := 0
                 state :@WalkState Walk\arena_to_ref_state\open(arena)
@@ -16126,6 +16156,8 @@ immutable:
                     at := at + 1U
                 )
                 state\callee := 0
+                # what of this graph the running program's C holds already is not walked (kernel/splice.lm2 held)
+                if: outcome = 0 && root != 0 && Splice\arena_root_text_size_table_count_to_int\held(arena, root, @(state\taken), @(state\taken_size), @(state\taken_table), @(state\taken_count)) != 0 (outcome := 2)
                 main_text :@LowerText 0
                 if: outcome = 0 && state\r0 != 0 (
                     # THE ENTRY of the program is written BEFORE the walk writes the unit: its calls reach the methods of the stub (kernel/stub.lm2),
@@ -16184,6 +16216,12 @@ immutable:
                     )
                 )
                 if: outcome = 1 (errors@ := state\refused, unwritten@ := state\unwritten)
+                if: outcome = 0 (taken@ := state\taken, taken_size@ := state\taken_size)
+                else: Memory\address\free(state\taken)
+                Memory\address\free(state\taken_table)
+                state\taken := 0
+                state\taken_table := 0
+                state\taken_count := 0U
                 LowerOut\text_to_int\release(key)
                 Walk\state_to_int\release(state)
                 return: outcome
@@ -16636,6 +16674,8 @@ immutable:
                     if: at > copied && LowerOut\text_bytes_count_to_int\add(made, text\bytes + copied, at - copied) != 0 (return(1)),
                     after :size_t at + 1U,
                     if: after + 1U < text\used && text\bytes[after] = 'H' && text\bytes[after + 1U] = '\001' (if(head != 0 && LowerOut\text_word_to_int\add(made, "        lm0_graph :@KernelLmx\n") != 0, (return(1))), at := after + 2U, copied := at, continue),
+                    # the hole of a call of a method taken as written, which takes the pointer
+                    if: after + 1U < text\used && text\bytes[after] = 'T' && text\bytes[after + 1U] = '\001' (after := after + 2U, if(after >= text\used || text\bytes[after] != '(' || has = 0, (Unit\arena_refused_word_node_to_int\note(state\arena, @(state\unwritten), "a method that reads the program graph is called where no pointer to it stands", state\wanted), return(1))), if(LowerOut\text_word_to_int\add(made, "(lm0_graph") != 0, (return(1))), after := after + 1U, if(after >= text\used || text\bytes[after] != ')', (if(LowerOut\text_word_to_int\add(made, ", ") != 0, (return(1))))), at := after, copied := after, continue),
                     number :size_t 0U,
                     while: after < text\used && text\bytes[after] >= '0' && text\bytes[after] <= '9' (number := number * 10U + (cast((size_t), (text\bytes[after] - '0'))), after := after + 1U),
                     if: after >= text\used || text\bytes[after] != '\001' || number = 0U || number >= state\reads_graph_room (
@@ -17476,7 +17516,7 @@ immutable:
             # them by its own route; a Structure so named that holds methods is a group and no registry. 0 written, 1 where memory is short, 2 where a field has no spelling
             registries:
                 item :size_t 0U
-                while: Walk\arena_rooted_to_ref_ref\group_at(arena, top, item) != 0 (here :@@ Walk\arena_rooted_to_ref_ref\group_at(arena, top, item), item := item + 1U, if(Records\value\type_of((cast((@byte), here@))) != Types\arena_to_ref_lmx\structure(arena), (continue)), name :@KernelLmx Names\arena_slot\lookup(arena, here), if((Printer\arena_name_word\equals(arena, name, "layout") != 0 || Printer\arena_name_word\equals(arena, name, "tls") != 0 || Printer\arena_name_word\equals(arena, name, "prototype") != 0) && UnitDeclarations\arena_holder_to_int\holds_methods(arena, (cast((@KernelLmx), here@))) = 0, (if(Printer\arena_name_word\equals(arena, name, "layout") != 0, (written :int UnitDeclarations\arena_holder_out_to_int\records(arena, (cast((@KernelLmx), here@)), out), if(written != 0, (return(written))))), if(Printer\arena_name_word\equals(arena, name, "tls") != 0 || Printer\arena_name_word\equals(arena, name, "prototype") != 0, (spelled :@KernelLmx WalkText\arena_slot_to_lmx\item(arena, here), if(spelled = 0 || LowerOut\text_lmx_to_int\add(out, spelled) != 0, (return(1))), if(out\bytes[out\used - 1U] != '\n' && LowerOut\text_char_to_int\put(out, '\n') != 0, (return(1))))))))
+                while: Walk\arena_rooted_to_ref_ref\group_at(arena, top, item) != 0 (here :@@ Walk\arena_rooted_to_ref_ref\group_at(arena, top, item), item := item + 1U, if(Records\value\type_of((cast((@byte), here@))) != Types\arena_to_ref_lmx\structure(arena), (continue)), name :@KernelLmx Names\arena_slot\lookup(arena, here), if(((Printer\arena_name_word\equals(arena, name, "layout") != 0 || Printer\arena_name_word\equals(arena, name, "tls") != 0) && UnitDeclarations\arena_holder_to_int\holds_methods(arena, (cast((@KernelLmx), here@))) = 0) || (Printer\arena_name_word\equals(arena, name, "prototype") != 0 && UnitDeclarations\arena_holder_to_int\holds_prototypes(arena, (cast((@KernelLmx), here@))) != 0), (if(Printer\arena_name_word\equals(arena, name, "layout") != 0, (written :int UnitDeclarations\arena_holder_out_to_int\records(arena, (cast((@KernelLmx), here@)), out), if(written != 0, (return(written))))), if(Printer\arena_name_word\equals(arena, name, "tls") != 0 || Printer\arena_name_word\equals(arena, name, "prototype") != 0, (spelled :@KernelLmx WalkText\arena_slot_to_lmx\item(arena, here), if(spelled = 0 || LowerOut\text_lmx_to_int\add(out, spelled) != 0, (return(1))), if(out\bytes[out\used - 1U] != '\n' && LowerOut\text_char_to_int\put(out, '\n') != 0, (return(1))))))))
                 return: 0
         # whether a Structure holds methods: one of its cells is a method (arena_slot_to_int is_method). The rule the walk reads a group by:
         # a group that holds methods is a group, whatever its name; a registry holds records only. 1 where it holds one, 0 where it holds none
@@ -17489,6 +17529,18 @@ immutable:
                 at :size_t 0U
                 while: at < length(holder) (if(UnitDeclarations\arena_slot_to_int\is_method(arena, cells + at) != 0, (return(1))), at := at + 1U)
                 return: 0
+            # whether a Structure holds prototype lines only. A line may declare the result of its function, and `return:`
+            # there is a declaration and no statement; any other statement makes its Structure a method, and the holder a group
+            holds_prototypes:
+                lines :@@ (cast((@@), holder\storage))
+                line :size_t 0U
+                while: line < length(holder) (if(lines[line] != 0 && UnitDeclarations\arena_slot_to_int\is_method(arena, lines + line) != 0, (
+                    held :@KernelLmx lines[line],
+                    cells :@@ (cast((@@), held\storage)),
+                    at :size_t 0U,
+                    while: at < length(held) (name :@KernelLmx Names\arena_slot\lookup(arena, cells + at), if(UnitDeclarations\arena_slot_to_int\is_data(arena, cells + at) = 0 && (name = 0 || (Printer\arena_name_word\equals(arena, name, "return") = 0 && Walk\lmx_text_to_int\among(name, "if else while break continue") != 0)), (return(0))), at := at + 1U)
+                )), line := line + 1U)
+                return: 1
         # whether a cell is a method: a Structure with CODE. CODE is a cell that is no field: an unnamed Structure (an operation statement), a
         # Structure named by a path (a call), or one named by a word of control; the cells of a record are fields, each named by a word. The
         # cells of a field are not read: a declaration is no method whatever it holds
@@ -17642,6 +17694,8 @@ immutable:
                 state\need_room := 0U
                 return: 0
             # the call of the method in state reached_number by the method whose text is written: 0, or 1 where memory is short
+            # the method whose text is written reads the graph: 0, or 1 where memory is short
+            reading: if(state\writing = 0U, (return(0))) if(state\writing >= state\reads_graph_room, (wide :size_t state\writing * 2U + 256U, bytes_made :@ Walk\address_size_to_ref\wider((cast((@), state\reads_graph)), state\reads_graph_room, wide), if(bytes_made = 0, (return(1))), state\reads_graph := (cast((@char), bytes_made)), state\reads_graph_room := wide)) state\reads_graph[state\writing] := 1 return(0)
             calls: if(state\call_count >= state\call_room, (room :size_t state\call_room * 2U + 256U, from_made :@ Walk\address_size_to_ref\wider((cast((@), state\call_from)), state\call_count * sizeof(size_t), room * sizeof(size_t)), if(from_made = 0, (return(1))), state\call_from := (cast((@size_t), from_made)), to_made :@ Walk\address_size_to_ref\wider((cast((@), state\call_to)), state\call_count * sizeof(size_t), room * sizeof(size_t)), if(to_made = 0, (return(1))), state\call_to := (cast((@size_t), to_made)), state\call_room := room)) state\call_from[state\call_count] := state\writing state\call_to[state\call_count] := state\reached_number state\call_count := state\call_count + 1U return(0)
             # the method in state callee is put on the work list of the unit, once: the unit is the methods that the calls reach from its start, so that no method is written that no call names (flat mode); 0, 1 where
             # memory is short
@@ -23102,9 +23156,18 @@ immutable:
                 c_name :@char L1CName\name(path := scratch\bytes, path_count := scratch\used)
                 LowerOut\text_to_int\release(scratch)
                 if: c_name = 0 (return(2))
+                # a method the running program's C holds is not walked: its name is written as any, and where it takes the graph, the pointer is asked for at once (kernel/splice.lm2)
+                held :size_t 0U
+                if: state\taken_count != 0U (
+                    held := Splice\text_table_count_name_length_to_size_t\found(state\taken, state\taken_table, state\taken_count, c_name, Memory\text\measure(c_name)),
+                    # the root's code is the product's own, and walked
+                    if: held != 0U && Splice\text_row_to_int\own(state\taken, state\taken_table + (held - 1U) * (cast((size_t), Splice\word\width))) != 0 (held := 0U)
+                )
                 added :int LowerOut\text_word_to_int\add(text, c_name)
                 Memory\address\free(c_name)
-                if: added != 0 || Walk\state_to_int\reached(state) != 0 (return(2))
+                if: added != 0 (return(2))
+                if: held != 0U (held_row :@size_t state\taken_table + (held - 1U) * (cast((size_t), Splice\word\width)), if(state\holes != 0 && state\flat != 0 && held_row[Splice\word\graph] != 0U, (if(LowerOut\text_char_to_int\put(text, '\001') != 0 || LowerOut\text_char_to_int\put(text, 'T') != 0 || LowerOut\text_char_to_int\put(text, '\001') != 0, (return(2))), if(Walk\state_to_int\reading(state) != 0, (return(2))))), return(0))
+                if: Walk\state_to_int\reached(state) != 0 (return(2))
                 if: state\holes != 0 && state\flat != 0 (
                     # THE HOLE after the name: the mark, the callee's number, the mark. The assembly of the unit fills it: the pointer to the graph is given to the call where the callee's group needs it
                     if: LowerOut\text_char_to_int\put(text, '\001') != 0 || LowerOut\text_number_to_int\write(text, state\reached_number) != 0 || LowerOut\text_char_to_int\put(text, '\001') != 0 (return(2)),
@@ -24542,8 +24605,9 @@ immutable:
                 word :@KernelLmx Names\arena_slot\lookup(arena, slot)
                 actuals :@KernelLmx holder
                 callee :@KernelLmx 0
-                # `(cast: (T) x)` is no call
+                # `(cast: (T) x)` and `sizeof(T)` are no calls
                 if: Printer\arena_name_word\equals(arena, word, "cast") != 0 (return(casted()))
+                if: Printer\arena_name_word\equals(arena, word, "sizeof") != 0 (return(sized()))
                 if: Printer\arena_name_word\equals(arena, word, "\\") != 0 (
                     steps :@@ (cast((@@), holder\storage)),
                     if: length(holder) < 2U (return(Interpreter\state_rule_to_int\refuse(state, "a path of one step is not interpreted yet"))),
@@ -24587,6 +24651,23 @@ immutable:
                 Memory\address\free(present)
                 state\top := from
                 return: flow
+            # `sizeof(T)`: the bytes a value of TYPE T takes, of the TYPE size_t, for a system TYPE and a pointer (C99 6.5.3.4); a record's C size is not modelled
+            sized:
+                arena :@KernelArena state\arena
+                holder :@KernelLmx (cast((@KernelLmx), slot@))
+                if: length(holder) != 1U (return(Interpreter\state_rule_to_int\refuse(state, "a sizeof of this form is not interpreted yet")))
+                kind :@KernelLmx Interpreter\state_slot_to_ref_lmx\spelled(state, (cast((@@), holder\storage)))
+                width :size_t 0U
+                if: kind != 0 (if(Interpreter\state_type_to_int\pointered(state, kind) != 0, (width := sizeof(@))), else(if(Static\arena_type_to_int\scalar(arena, kind) != 0, (width := Types\item\bytes(kind)))))
+                if: width = 0U (return(Interpreter\state_rule_to_int\refuse(state, "a sizeof of what is no system TYPE and no pointer is not interpreted yet")))
+                answer :@StaticValue state\answer
+                answer\state := Static\states\known
+                answer\negative := 0
+                answer\floating := 0
+                answer\exponent := 0
+                answer\magnitude := (cast((ulonglong), width))
+                answer\type := Interpreter\state_word_to_ref_lmx\typed(state, Names\arena_bytes_count\intern(arena, "size_t", 6U))
+                return: Interpreter\flows\next
             # `(cast: (T) x)`: the value of x as one of TYPE T: a pointer keeps its address under the new pointer TYPE, an integer keeps the low bits (:209), and an
             # address read as an integer is its number
             casted:
@@ -28918,7 +28999,8 @@ immutable:
             kind :int 2
             name :int 3
             named :int 4
-            width :int 5
+            graph :int 5
+            width :int 6
         kind_to_ref_char:
             kind :int
             return: @char
@@ -28941,6 +29023,139 @@ immutable:
                 if: LowerOut\text_word_to_int\add(out, "/*@ ") = 0 && LowerOut\text_word_to_int\add(out, Splice\kind_to_ref_char\spelled(kind)) = 0 && (count = 0U || (LowerOut\text_char_to_int\put(out, ' ') = 0 && LowerOut\text_bytes_count_to_int\add(out, name, count) = 0)) && (graph = 0 || LowerOut\text_word_to_int\add(out, " graph") = 0) && LowerOut\text_word_to_int\add(out, "*/\n") = 0 (made := (cast((@char), Memory\count_size\allocate(out\used + 1U, 1U))), if(made != 0, (Memory\destination_source_count\copy(made, out\bytes, out\used))))
                 LowerOut\text_to_int\release(out)
                 return: made
+        text_count_start_word_to_int:
+            text :@char
+            size_t: count start
+            word :@char
+            return: int
+            # 1 where the bytes at start begin with word
+            begins:
+                length :size_t Memory\text\measure(word)
+                if: start + length > count (return(0))
+                return: (cast((int), (Memory\left_right_count\compare(text + start, word, length) = 0)))
+        text_table_count_name_length_to_size_t:
+            text :@char
+            table :@size_t
+            count :size_t
+            name :@char
+            length :size_t
+            return: size_t
+            # the row, one more than its place, of the piece that defines the function of that name; 0 where none does
+            found:
+                i :size_t 0U
+                while: i < count (row :@size_t table + i * (cast((size_t), Splice\word\width)), if(row[Splice\word\kind] = (cast((size_t), Splice\kind\definition)) && row[Splice\word\named] = length && Memory\left_right_count\compare(text + row[Splice\word\name], name, length) = 0, (return(i + 1U))), i := i + 1U)
+                return: 0U
+        text_count_items_to_ref_char:
+            text :@char
+            size_t: count items
+            return: @char
+            # the first line a tool writes into the C of a product: the length and the FNV-1a of the text of the product's graph, written beside it, and how many items of its root
+            # are not the program file's; a piece of text with its mark. A new C text, or 0 where memory is short
+            headline:
+                out :@LowerText LowerOut\to_ref_text\new()
+                if: out = 0 (return(0))
+                made :@char 0
+                hashed :uint64_t L1CName\fnv\hash(text, count)
+                k :size_t 0U
+                if: LowerOut\text_word_to_int\add(out, Splice\kind_to_ref_char\textual()) = 0 && LowerOut\text_word_to_int\add(out, "/* text ") = 0 && LowerOut\text_number_to_int\write(out, count) = 0 && LowerOut\text_char_to_int\put(out, ' ') = 0 (while(k < 16U, (nibble :int (cast((int), ((hashed >> (60U - 4U * (cast((uint), k)))) & 15ULL))), digit :char (cast((char), (48 + nibble))), if(nibble > 9, (digit := (cast((char), (87 + nibble))))), if(LowerOut\text_char_to_int\put(out, digit) != 0, (break)), k := k + 1U)))
+                if: k = 16U && LowerOut\text_char_to_int\put(out, ' ') = 0 && LowerOut\text_number_to_int\write(out, items) = 0 && LowerOut\text_word_to_int\add(out, " */\n") = 0 (made := (cast((@char), Memory\count_size\allocate(out\used + 1U, 1U))), if(made != 0, (Memory\destination_source_count\copy(made, out\bytes, out\used))))
+                LowerOut\text_to_int\release(out)
+                return: made
+        text_count_start_to_size_t_item:
+            text :@char
+            size_t: count start
+            return: size_t
+            # the place behind the item of the root that begins at start: its line, the lines that stand under it (they begin with a space, a tab or a line break) and the
+            # lines that close its brackets at the first column
+            item:
+                at :size_t Splice\text_count_start_to_size_t\line(text, count, start)
+                while: at < count && (text[at] = ' ' || text[at] = '\t' || text[at] = '\n' || text[at] = '\r' || text[at] = ')') (at := Splice\text_count_start_to_size_t\line(text, count, at))
+                return: at
+        text_count_to_size_t:
+            text :@char
+            count :size_t
+            return: size_t
+            # the items of the root in the text
+            counted:
+                items :size_t 0U
+                at :size_t 0U
+                while: at < count (at := Splice\text_count_start_to_size_t_item\item(text, count, at), items := items + 1U)
+                return: items
+        left_count_right_count_items_to_int:
+            left :@char
+            left_count :size_t
+            right :@char
+            right_count :size_t
+            items :size_t
+            return: int
+            # 1 where the first items items of the root are the same in both texts, byte for byte
+            same:
+                i :size_t 0U
+                size_t: a := 0U b := 0U
+                while: i < items (if(a >= left_count || b >= right_count, (return(0))), next_a :size_t Splice\text_count_start_to_size_t_item\item(left, left_count, a), next_b :size_t Splice\text_count_start_to_size_t_item\item(right, right_count, b), if(next_a - a != next_b - b || Memory\left_right_count\compare(left + a, right + b, next_a - a) != 0, (return(0))), a := next_a, b := next_b, i := i + 1U)
+                return: 1
+        arena_root_text_size_table_count_to_int:
+            arena :@KernelArena
+            root :@KernelLmx
+            text :@@char
+            size :@size_t
+            table :@@size_t
+            count :@size_t
+            return: int
+            # WHAT OF THE GRAPH AT root THE C OF THE RUNNING PROGRAM HOLDS ALREADY. Every condition of taking a method as written stands here. The C and the text stand beside the
+            # program under its name (the ending .c and .lmx); the first line of the C says the length and the FNV-1a of that text and how many items of its root are not the program
+            # file's; the graph's text has those same cells first, and is not that whole text; it takes
+            # nothing. Where all holds, the C through text and size and the table of its pieces through table and count (the asker frees both); elsewhere count is 0, and where
+            # the C is there and a condition fails, one line says which. 0, or 1 where memory is short
+            held:
+                text@ := 0
+                size@ := 0U
+                table@ := 0
+                count@ := 0U
+                thread :@KernelLmx Thread\ref_lmx\current()
+                if: thread = 0 (return(0))
+                record :@KernelLmx Thread\item_to_ref_lmx\launch(thread)
+                if: record = 0 (return(0))
+                settings :@ExecutorSettingsFields (cast((@ExecutorSettingsFields), record\storage))
+                arguments :@KernelLmx settings\mainArgs
+                if: arguments = 0 || length(arguments) = 0U (return(0))
+                slots :@@ (cast((@@), arguments\storage))
+                first :@KernelLmx (cast((@KernelLmx), slots[0]))
+                if: first = 0 || length(first) = 0U (return(0))
+                text_name :@char Stub\program_bytes_count\name((cast((@char), first\storage)), length(first))
+                if: text_name = 0 (return(1))
+                named :size_t Memory\text\measure(text_name)
+                c_name :@char (cast((@char), Memory\count_size\allocate(named + 1U, 1U)))
+                if: c_name = 0 (Memory\address\free(text_name), return(1))
+                Memory\destination_source_count\copy(c_name, text_name, named - 3U)
+                c_name[named - 3U] := 'c'
+                size_t: c_size := 0U stored_size := 0U
+                c :@char Platform\path_out_count\read(c_name, @c_size)
+                stored :@char Platform\path_out_count\read(text_name, @stored_size)
+                Memory\address\free(c_name)
+                Memory\address\free(text_name)
+                if: c = 0 || stored = 0 (Platform\text\line("every method is walked, for: the program has no C and text of its own beside it"), Memory\address\free(c), Memory\address\free(stored), return(0))
+                why :@char 0
+                items :size_t 0U
+                begun :size_t Memory\text\measure(Splice\kind_to_ref_char\textual())
+                if: why = 0 && (c_size < begun + 8U || Splice\text_count_start_word_to_int\begins(c, c_size, begun, "/* text ") = 0) (why := "the C beside the program does not say which text it was written with")
+                if: why = 0 (at :size_t begun + 8U, while(at < c_size && c[at] != ' ', (at := at + 1U)), at := at + 17U, while(at + 1U < c_size && c[at + 1U] >= '0' && c[at + 1U] <= '9', (items := items * 10U + (cast((size_t), (c[at + 1U] - '0'))), at := at + 1U)), head :@char Splice\text_count_items_to_ref_char\headline(stored, stored_size, items), if(head = 0, (Memory\address\free(c), Memory\address\free(stored), return(1))), if(Splice\text_count_start_word_to_int\begins(c, c_size, 0U, head) = 0, (why := "the C beside the program is not of its text")), Memory\address\free(head))
+                if: why = 0 (written :@KernelLmx Writer\arena_structure\text(arena, root), if(written = 0, (why := "the graph has no text to compare")), else(graph_text :@char (cast((@char), written\storage)), if(length(written) = stored_size && Memory\left_right_count\compare(graph_text, stored, stored_size) = 0, (why := "the program is the tool itself")), if(why = 0 && Splice\left_count_right_count_items_to_int\same(stored, stored_size, graph_text, length(written), items) = 0, (why := "the kernel of the graph is not the program's own"))))
+                Memory\address\free(stored)
+                if: why = 0 (
+                    made :@size_t (cast((@size_t), Memory\count_size\allocate(Splice\text_count_to_int\lines(c, c_size) * (cast((size_t), Splice\word\width)), sizeof(size_t)))),
+                    if: made = 0 (Memory\address\free(c), return(1)),
+                    rows :size_t 0U,
+                    # a C of the tool ends with its main: one that was cut off, or whose marks were lost, does not
+                    marked :int 0,
+                    if: Splice\text_count_table_to_int\pieces(c, c_size, made, @rows) = 0 && rows != 0U (last_row :@size_t made + (rows - 1U) * (cast((size_t), Splice\word\width)), marked := (cast((int), (last_row[Splice\word\kind] = (cast((size_t), Splice\kind\main_body)))))),
+                    if: marked = 0 (why := "the C beside the program is not marked to its end", Memory\address\free(made)),
+                    else: text@ := c size@ := c_size table@ := made count@ := rows return(0)
+                )
+                Platform\text\line("every method is walked, for:")
+                Platform\text\line(why)
+                Memory\address\free(c)
+                return: 0
         text_count_start_to_size_t:
             text :@char
             size_t: count start
@@ -28994,8 +29209,9 @@ immutable:
                 row[Splice\word\kind] := (cast((size_t), kind))
                 row[Splice\word\name] := 0U
                 row[Splice\word\named] := 0U
+                row[Splice\word\graph] := 0U
                 at := at + length
-                if: at < count && text[at] = ' ' (at := at + 1U, row[Splice\word\name] := at, row[Splice\word\named] := Splice\text_end_at_to_size_t\word(text, count, at))
+                if: at < count && text[at] = ' ' (at := at + 1U, row[Splice\word\name] := at, row[Splice\word\named] := Splice\text_end_at_to_size_t\word(text, count, at), at := at + row[Splice\word\named], if(Splice\text_count_start_word_to_int\begins(text, count, at, " graph") != 0, (row[Splice\word\graph] := 1U)))
                 return: 0
         text_row_to_int:
             text :@char
@@ -29091,28 +29307,33 @@ immutable:
                 Memory\address\free(left)
                 Memory\address\free(right)
                 return: failed
-# The atomic operations as ordinary C doors (UNIT-DECLARATIONS 6.1; L2_L3_CODING_INSTRUCTION:302): the three
+# The atomic operations as ordinary C doors (UNIT-DECLARATIONS 6.1; L2_L3_CODING_INSTRUCTION:302): the five
 # prototypes of the calls memory.lm2 makes, standing as records so that the unit prints them by its own route
 # (L1EmitHeader parts\prototypes); the hand-written receiver text is gone. A file of its own, because the
 # bootstrap requires one top-level package Structure per input and Memory is already one. libatomic declares
 # the pointer arguments const volatile; a prototype states @, and the machine call is the same (volatile is a
 # difference of spelling only).
-immutable: prototype(__atomic_load(
-    size :size_t,
+immutable: prototype(__atomic_load_4(
     place :@,
-    result :@,
-    order :int
-), __atomic_store(
-    size :size_t,
+    order :int,
+    return: uint
+), __atomic_load_8(
     place :@,
-    value :@,
-    order :int
-), __atomic_exchange(
-    size :size_t,
+    order :int,
+    return: uint64_t
+), __atomic_store_4(
     place :@,
-    value :@,
-    result :@,
+    value :uint,
     order :int
+), __atomic_store_8(
+    place :@,
+    value :uint64_t,
+    order :int
+), __atomic_exchange_4(
+    place :@,
+    value :uint,
+    order :int,
+    return: uint
 ))
 # The LMX side of the native callback carrier (design note design/stage-3-translator/P2-CALLBACK-CARRIER.md, decisions Q1-Q7).
 # A packet belongs to the selected current Thread's arena. A temporary execution root keeps it alive until a synchronous
@@ -29803,7 +30024,7 @@ immutable:
             error :@int
             external :@int
             materialize :@int
-            # the map by address of one copy (GraphToolTable, kernel/graph_tool.lm2) and the row of each address met, at its number
+            # the map by address of one copy (AddressTableFields, kernel/address_table.lm2) and the row of each address met, at its number
             map :@@
             places :@@
         TransferPairFields:
@@ -30073,13 +30294,12 @@ immutable:
             pending :@@
         # a table of the addresses a tool met (kernel/graph_tool.lm2): each once, in the order of its first meeting, and the table that finds one
         # (the number of an address and one; 0 an empty place)
-        GraphToolTable:
+        AddressTableFields:
             met :@@
             met_count :size_t
             met_room :size_t
             table :@size_t
             table_room :size_t
-        # the state of the part of a graph in the making (kernel/graph_part.lm2): the graph and the places asked, the Structures held whole and those that hold one of
         # the class of the commands (GraphPut, kernel/graph_put.lm2): a record of the name of a class hides its groups from the walk
         GraphPutState:
             arena :@KernelArena
@@ -30113,8 +30333,8 @@ immutable:
             commands :size_t
             bound :size_t
             deepest :size_t
-            cells :@GraphToolTable
-            held :@GraphToolTable
+            cells :@AddressTableFields
+            held :@AddressTableFields
             numbers :@size_t
             slots :@size_t
             depth :size_t
@@ -30139,8 +30359,8 @@ immutable:
         # the comparer of the tool at work (kernel/graph_tool.lm2): the arenas of the two graphs, on each side the addresses met (two of one
         # number are a pair), how many pairs are made, what differs in the pair that differs, and where a pointer differs the two pointer records
         GraphToolPairs:
-            left :@GraphToolTable
-            right :@GraphToolTable
+            left :@AddressTableFields
+            right :@AddressTableFields
             arena :@KernelArena
             other :@KernelArena
             count :size_t
@@ -30623,6 +30843,11 @@ immutable:
             want_holder :@KernelLmx
             # the stand-in of the imprint where the asker names it (a module among the entries): its methods are written last, after its class takes its place; 0 none
             stand_in :@KernelLmx
+            # the C of the running program where its methods are taken as written (kernel/splice.lm2 held): the text, its bytes, the table of its pieces and their number
+            taken :@char
+            taken_size :size_t
+            taken_table :@size_t
+            taken_count :size_t
             # 1 where the declaration whose TYPE the walk could not tell is declared by a TYPE of C (a door: its TYPE is the adapter's), 0 where the TYPE word is none that the walk knows: kept_door is the answer of kept, unknown_door the one that find gives with its answer 2
             kept_door :int
             unknown_door :int
@@ -30690,6 +30915,12 @@ os: win(include("<windows.h>"), include("<direct.h>")) default(include("<dirent.
 immutable:
     Platform:
         import: @layout
+        # THE STACK OF A THREAD: the kernel asks for its size itself, one for every platform, and does not take what the
+        # system would give by itself (8 MiB on Linux, 512 KiB on macOS, the executable's own on Windows). 8 MiB is what
+        # the main thread of a program has on Linux and macOS, so a Thread goes as deep as the main one; it is a
+        # reservation of addresses and not of memory
+        thread_stack:
+            bytes :size_t 8388608U
         text:
             text :@char
             line: c.puts(text)
@@ -30844,7 +31075,7 @@ immutable:
                     start:
                         slot :@c.HANDLE (cast((@c.HANDLE), carrier))
                         Callback\packet\arm(callback)
-                        slot@ := c.CreateThread(c.NULL, 0U, @(Callback\thread_entry_to_ulong\win32), callback, 0U, c.NULL)
+                        slot@ := c.CreateThread(c.NULL, Platform\thread_stack\bytes, @(Callback\thread_entry_to_ulong\win32), callback, c.STACK_SIZE_PARAM_IS_A_RESERVATION, c.NULL)
                         created :@ (cast((@), slot@))
                         if: created = 0 (Callback\packet\disarm(callback))
                         # the thread is detached at its start: the kernel never joins it, and its handle is closed here (the thread runs on)
@@ -30855,6 +31086,11 @@ immutable:
                     size :size_t
                     return: @char
                     current: return(c._getcwd(buffer, (cast((int), size))))
+                    # the running binary, as the system knows it, with its closing zero; 0 where it says none or the buffer does not take it
+                    binary:
+                        got :ulong c.GetModuleFileNameA(0, buffer, (cast((ulong), size)))
+                        if: got = 0 || (cast((size_t), got)) >= size (return(0))
+                        return: buffer
                 tls_key:
                     return: int
                     # the key of the block of thread-local places: made once, by the start of the binary, while the process has one
@@ -30935,7 +31171,15 @@ immutable:
                     start:
                         handle :@c.pthread_t (cast((@c.pthread_t), carrier))
                         Callback\packet\arm(callback)
-                        status :int c.pthread_create(handle, c.NULL, @(Callback\thread_entry\posix), callback)
+                        attributes :c.pthread_attr_t sys.c\zero(c.pthread_attr_t)
+                        chosen :@c.pthread_attr_t 0
+                        if: c.pthread_attr_init(@attributes) = 0 (
+                            chosen := @attributes,
+                            # a refused size leaves the attributes as the system made them: the Thread starts, and it is said
+                            if: c.pthread_attr_setstacksize(chosen, Platform\thread_stack\bytes) != 0 (c.fputs("lmx: the system refuses the stack the kernel asks for a Thread; it has what the system gives\n", c.stderr))
+                        )
+                        status :int c.pthread_create(handle, chosen, @(Callback\thread_entry\posix), callback)
+                        if: chosen != 0 (c.pthread_attr_destroy(chosen))
                         # the thread is detached at its start: the kernel never joins it (CORE §7, mail-only-synchronization)
                         if: status = 0 (c.pthread_detach(handle@))
                         if: status != 0 (Callback\packet\disarm(callback))
@@ -30945,6 +31189,14 @@ immutable:
                     size :size_t
                     return: @char
                     current: return(c.getcwd(buffer, size))
+                    # the running binary, as the system knows it, with its closing zero; 0 where it says none or the buffer does not take it
+                    # (the system's own call of macOS, _NSGetExecutablePath, takes its branch here when the targets hold it)
+                    binary:
+                        if: size = 0U (return(0))
+                        got :long c.readlink("/proc/self/exe", buffer, size - 1U)
+                        if: got <= 0 || (cast((size_t), got)) >= size - 1U (return(0))
+                        buffer[got] := 0
+                        return: buffer
                 tls_key: return(int) make(if(c.pthread_key_create(@c.lm_tls_key, c.NULL) != 0, (return(1))), return(0))
                 tls_slot_to_ref: return(@) read(return(c.pthread_getspecific(c.lm_tls_key)))
                 tls_ref_to_int:
@@ -32202,9 +32454,6 @@ include: "<string.h>"
 # shared map covers all sources and fields … Required copied ancestors do not become extra visible result fields»): what is reached from a value is copied by one map, found
 # by address; a Structure met only as an ancestor is a link of the chain, holding of its cells what the copy holds already and nothing else. One method that carries a
 # native body brings its chain whole, since what a body reads of it is not seen.
-# It is NOT the copier of kernel/graph_part.lm2, with which it shares the rule of the link. They differ in four things: here what is copied is what a VALUE reaches, there
-# what static PATHS name, chosen before copying; here are two arenas and a TYPE the destination owns is kept, there is one arena and a TYPE naming a copied Structure is
-# interned again; here a reference that leaves the copied material is followed or shared, there it is an error; here a native body is carried, there none is.
 immutable:
     GraphTransfer:
         import: @layout
@@ -32221,7 +32470,7 @@ immutable:
                 canonical :@KernelArena Types\arena_to_ref_KernelArena\canonical(arena)
                 if: Arena\arena_address\owns_address(canonical, address) != 0 || Arena\arena_address\owns_value(canonical, address) != 0 (return(canonical))
                 return: 0
-        # WHAT AN ADDRESS REFERS TO in the arena that owns it, asked in one place by this copier and by the part of kernel/graph_part.lm2: 1 a place of the storage of an
+        # WHAT AN ADDRESS REFERS TO in the arena that owns it, asked in one place by this copier: 1 a place of the storage of an
         # Array (object@ the Array, offset@ from the start of its storage, one past its end too), 2 a record (object@ itself), 0 nothing the arena holds as a value
         arena_address_object_offset_to_int:
             owner :@KernelArena
@@ -32271,7 +32520,7 @@ immutable:
                 if: sets = 0 (return(0))
                 @KernelLmx(item := RuntimeRecords\arena_parent_count\create_shape(scratch, scratch\root, sizeof(TransferFields) / sizeof(@)), pairs := RuntimeRecords\arena_parent_count\create_array(scratch, item, 0U))
                 places :@KernelLmx RuntimeRecords\arena_parent_count\create_array(scratch, item, 0U)
-                table :@GraphToolTable (cast((@GraphToolTable), Memory\count_size\allocate(1U, sizeof(GraphToolTable))))
+                table :@AddressTableFields (cast((@AddressTableFields), Memory\count_size\allocate(1U, sizeof(AddressTableFields))))
                 if: item = 0 || pairs = 0 || places = 0 || table = 0 (Memory\address\free(table), return(0))
                 fields :@TransferFields (cast((@TransferFields), item\storage))
                 fields\map := RuntimeRecords\arena_value_to_ref_ref\make(scratch, table)
@@ -32294,7 +32543,7 @@ immutable:
             close:
                 if: context = 0 (return(0))
                 fields :@TransferFields (cast((@TransferFields), context\storage))
-                table :@GraphToolTable (cast((@GraphToolTable), (fields\map)@))
+                table :@AddressTableFields (cast((@AddressTableFields), (fields\map)@))
                 if: table != 0 (Memory\address\free(table\met), Memory\address\free(table\table), Memory\address\free(table), (fields\map)@ := 0)
                 return: 0
         context_row:
@@ -32304,8 +32553,8 @@ immutable:
             # the row of the map for exactly this address, 0 where it holds none
             exact:
                 fields :@TransferFields (cast((@TransferFields), context\storage))
-                table :@GraphToolTable (cast((@GraphToolTable), (fields\map)@))
-                at :int GraphTool\table_address\find(table, (cast((@), source)))
+                table :@AddressTableFields (cast((@AddressTableFields), (fields\map)@))
+                at :int AddressTable\table_address\find(table, (cast((@), source)))
                 if: at < 0 (return(0))
                 places :@KernelLmx (cast((@KernelLmx), (fields\places)@))
                 rows :@@ (cast((@@), places\storage))
@@ -32419,11 +32668,11 @@ immutable:
                     if: RuntimeRecords\item\complete(row) = 0 || Arrays\arena_item_count\resize(scratch, pairs, index + 1U) != 0 (return(1))
                     rows :@@ (cast((@@), pairs\storage))
                     rows[index] := row
-                    table :@GraphToolTable (cast((@GraphToolTable), (fields\map)@))
-                    if: GraphTool\table_address\find(table, (cast((@), source))) >= 0 (return(0))
+                    table :@AddressTableFields (cast((@AddressTableFields), (fields\map)@))
+                    if: AddressTable\table_address\find(table, (cast((@), source))) >= 0 (return(0))
                     places :@KernelLmx (cast((@KernelLmx), (fields\places)@))
                     number :size_t table\met_count
-                    if: Arrays\arena_item_count\resize(scratch, places, number + 1U) != 0 || GraphTool\table_address\put(table, (cast((@), source))) != 0 (return(1))
+                    if: Arrays\arena_item_count\resize(scratch, places, number + 1U) != 0 || AddressTable\table_address\put(table, (cast((@), source))) != 0 (return(1))
                     numbered :@@ (cast((@@), places\storage))
                     numbered[number] := row
                     return: 0
@@ -34607,7 +34856,7 @@ include: "<stddef.h>"
 # The stub of the first build (dev/k3-actors/fable/BUILD-TOOL-20261218.md, section (f) as the lead decided on 20 December): the work of
 # the `main` of the product in ordinary methods of the kernel, which the walk writes like every method and names as it names the
 # others. `open` gives the arena; `main` then has the graph of the program in it — the ONE graph of the program (the author, 23
-# December: one clean graph in memory, no part of it and no second one), read from its text by `load`.
+# December: one clean graph in memory, no part of it and no second one), read from the text beside the binary by `load`.
 # `begin` makes the Thread the program runs on: one Message with
 # its arena, that graph as its root, the bare Thread on it (a Thread record and nothing of the mail, the schedule or the manager),
 # and the launch record {mainArgs, environment} — the arguments of the program and its environment — written into the slot `launch`
@@ -34663,7 +34912,7 @@ immutable:
             arena :@KernelArena
             program :@char
             return: @KernelLmx
-            # the graph of the program from the text beside it, the program started under the name `program`: that text is what sys.toLmx
+            # the graph of the program from the text beside it, `program` the path of its binary: that text is what sys.toLmx
             # wrote of the graph that was translated, and it is read as sys.fromLmx reads — the Reader, then the Builder (the one method,
             # kernel/l1_graph.lm2: the start says why where the reader refuses, which the operator does not). The root of the graph; 0 where
             # the text is not read or the reader refuses it: said on the output, and the program does not start
@@ -34685,14 +34934,17 @@ immutable:
             argc :int
             argv :@@char
             return: @KernelLmx
-            # the graph of a program in the arena `open` gave: the text beside the binary, under the name the binary was started by, read by the parser (the Reader, then
-            # the Builder) once, before its native code runs. 0 where there is none, said on the output: `begin` then releases and `main` answers 70
+            # the graph of a program in the arena `open` gave: the text beside the binary, which the system names (Platform: not argv[0], which is only the word the
+            # binary was started by), read by the parser (the Reader, then the Builder) once, before its native code runs. 0 where there is none, said on the output:
+            # `begin` then releases and `main` answers 70. The launch words are not read here: `main` hands them to `load` as to `begin`
             graph:
                 if: arena = 0 (return(0))
-                program :@char 0
-                if: argc > 0 (program := argv[0])
-                if: program = 0 (Platform\text\line("the program does not start: it was started under no name, and its text stands beside the program under that name"), return(0))
-                return: Stub\program_to_ref_lmx\read(arena, program)
+                path :@char (cast((@char), Memory\count_size\allocate(4096U, 1U)))
+                if: path = 0 (return(0))
+                if: Platform\buffer_size\binary(path, 4096U) = 0 (Platform\text\line("the program does not start: the system does not say where it runs from, and its text stands beside it"), Memory\address\free(path), return(0))
+                root :@KernelLmx Stub\program_to_ref_lmx\read(arena, path)
+                Memory\address\free(path)
+                return: root
         open:
             return: @KernelArena
             # the arena the program runs in, with its canonical one, and what the first thread needs before anything reads a thread-local place; 0 where it cannot begin
@@ -35920,13 +36172,35 @@ immutable:
                 answer :@SysCompileFields 0
                 if: result = 0 (answer := (cast((@SysCompileFields), made\storage)))
                 # 4. THE PRODUCT
-                if: result = 0 (c :@KernelLmx answer\c, if(c = 0 || Platform\folder_name_bytes_count\write(product_folder, product, (cast((@char), c\storage)), length(c)) != 0, (result := 12)))
+                # the first line of the C says which text the product is written with and how many cells of its root are not the program file's (kernel/splice.lm2)
+                said :@KernelLmx 0
+                if: result = 0 (
+                    c :@KernelLmx answer\c,
+                    said := sys.toLmx(arena, root),
+                    program_count :size_t 0U,
+                    program_text :@char Platform\path_out_count\read(program_path, @program_count),
+                    program_refusal :@P0Document 0,
+                    program_root :@KernelLmx 0,
+                    if: program_text != 0 (program_root := L1Graph\arena_bytes_count_refusal\read(arena, program_text, program_count, @program_refusal)),
+                    head :@char 0,
+                    program_said :@KernelLmx 0,
+                    if: program_root != 0 (program_said := sys.toLmx(arena, program_root)),
+                    if: said != 0 && program_said != 0 (whole :size_t Splice\text_count_to_size_t\counted((cast((@char), said\storage)), length(said)), last :size_t Splice\text_count_to_size_t\counted((cast((@char), program_said\storage)), length(program_said)), if(whole >= last, (head := Splice\text_count_items_to_ref_char\headline((cast((@char), said\storage)), length(said), whole - last)))),
+                    headed :@LowerText LowerOut\to_ref_text\new(),
+                    if: c = 0 || headed = 0 (result := 12),
+                    if: result = 0 && head != 0 && LowerOut\text_word_to_int\add(headed, head) != 0 (result := 3),
+                    if: result = 0 && LowerOut\text_bytes_count_to_int\add(headed, (cast((@char), c\storage)), length(c)) != 0 (result := 3),
+                    if: result = 0 && Platform\folder_name_bytes_count\write(product_folder, product, headed\bytes, headed\used) != 0 (result := 12),
+                    if: headed != 0 (LowerOut\text_to_int\release(headed)),
+                    Memory\address\free(head),
+                    Memory\address\free(program_text)
+                )
                 # what a C compiler needs beside the C, from the rows of the recipe's `targets`: lmx.build
                 if: result = 0 && targets != 0 (rows :@LowerText LowerOut\to_ref_text\new(), if(rows = 0, (result := 3)), if(result = 0 && Tool\arena_targets_text_to_int\lines(arena, targets, rows) != 0, (Platform\text\line("tool: the recipe: a row of `targets` holds fields, and a field texts"), result := 6)), if(result = 0 && Platform\folder_name_bytes_count\write(product_folder, Names\arena_bytes_count\intern(arena, "lmx.build", 9U), rows\bytes, rows\used) != 0, (result := 12)), if(rows != 0, (LowerOut\text_to_int\release(rows))))
                 # THE TEXT OF THE PROGRAM beside the C (the author, 20 December: the live graph is saved by toLmx and restored by fromLmx; the program is its graph and its
                 # binary): what sys.toLmx answers of the graph that was translated, under the name of the product with the ending changed to `.lmx` (`lmx.c` gives `lmx.lmx`),
                 # which is the name the stub reads beside the binary (Stub\program_bytes_count\name: the same rule). A graph that has no spelling is no program: the tool says so
-                if: result = 0 (text :@KernelLmx sys.toLmx(arena, root), text_name :@char Stub\program_bytes_count\name((cast((@char), product\storage)), length(product)), named :@KernelLmx 0, if(text_name != 0, (named := Names\arena_bytes_count\intern(arena, text_name, Memory\text\measure(text_name)), Memory\address\free(text_name))), if(text = 0 || named = 0, (Platform\text\line("tool: the graph of the program has no spelling in the base grammar (sys.toLmx refused it), or memory is short: no text of the program is written"), result := 13)), if(result = 0 && Platform\folder_name_bytes_count\write(product_folder, named, (cast((@char), text\storage)), length(text)) != 0, (result := 13)))
+                if: result = 0 (text :@KernelLmx said, text_name :@char Stub\program_bytes_count\name((cast((@char), product\storage)), length(product)), named :@KernelLmx 0, if(text_name != 0, (named := Names\arena_bytes_count\intern(arena, text_name, Memory\text\measure(text_name)), Memory\address\free(text_name))), if(text = 0 || named = 0, (Platform\text\line("tool: the graph of the program has no spelling in the base grammar (sys.toLmx refused it), or memory is short: no text of the program is written"), result := 13)), if(result = 0 && Platform\folder_name_bytes_count\write(product_folder, named, (cast((@char), text\storage)), length(text)) != 0, (result := 13)))
                 # THE BUILD'S CHECKS, after everything of the product is written (a check may write the graph): the program's arena goes to the interpreter's Thread, and the
                 # tool touches nothing of it any more
                 if: result = 0 && answer\tests != 0 (result := Interpreter\arena_tests_to_int\checked(arena, answer\tests))

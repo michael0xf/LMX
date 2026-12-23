@@ -3,7 +3,7 @@ include: "<stddef.h>"
 # The stub of the first build (dev/k3-actors/fable/BUILD-TOOL-20261218.md, section (f) as the lead decided on 20 December): the work of
 # the `main` of the product in ordinary methods of the kernel, which the walk writes like every method and names as it names the
 # others. `open` gives the arena; `main` then has the graph of the program in it — the ONE graph of the program (the author, 23
-# December: one clean graph in memory, no part of it and no second one), read from its text by `load`.
+# December: one clean graph in memory, no part of it and no second one), read from the text beside the binary by `load`.
 # `begin` makes the Thread the program runs on: one Message with
 # its arena, that graph as its root, the bare Thread on it (a Thread record and nothing of the mail, the schedule or the manager),
 # and the launch record {mainArgs, environment} — the arguments of the program and its environment — written into the slot `launch`
@@ -70,7 +70,7 @@ immutable:
             arena :@KernelArena
             program :@char
             return: @KernelLmx
-            # the graph of the program from the text beside it, the program started under the name `program`: that text is what sys.toLmx
+            # the graph of the program from the text beside it, `program` the path of its binary: that text is what sys.toLmx
             # wrote of the graph that was translated, and it is read as sys.fromLmx reads — the Reader, then the Builder (the one method,
             # kernel/l1_graph.lm2: the start says why where the reader refuses, which the operator does not). The root of the graph; 0 where
             # the text is not read or the reader refuses it: said on the output, and the program does not start
@@ -103,18 +103,22 @@ immutable:
             argc :int
             argv :@@char
             return: @KernelLmx
-            # the graph of a program in the arena `open` gave: the text beside the binary, under the name the binary was started by, read by the parser (the Reader, then
-            # the Builder) once, before its native code runs. 0 where there is none, said on the output: `begin` then releases and `main` answers 70
+            # the graph of a program in the arena `open` gave: the text beside the binary, which the system names (Platform: not argv[0], which is only the word the
+            # binary was started by), read by the parser (the Reader, then the Builder) once, before its native code runs. 0 where there is none, said on the output:
+            # `begin` then releases and `main` answers 70. The launch words are not read here: `main` hands them to `load` as to `begin`
             graph:
                 if: arena = 0
                     return: 0
-                program :@char 0
-                if: argc > 0
-                    program := argv[0]
-                if: program = 0
-                    Platform\text\line("the program does not start: it was started under no name, and its text stands beside the program under that name")
+                path :@char (cast: (@char) Memory\count_size\allocate(4096U 1U))
+                if: path = 0
                     return: 0
-                return: Stub\program_to_ref_lmx\read(arena program)
+                if: Platform\buffer_size\binary(path 4096U) = 0
+                    Platform\text\line("the program does not start: the system does not say where it runs from, and its text stands beside it")
+                    Memory\address\free(path)
+                    return: 0
+                root :@KernelLmx Stub\program_to_ref_lmx\read(arena path)
+                Memory\address\free(path)
+                return: root
         ---
         open:
             return: @KernelArena

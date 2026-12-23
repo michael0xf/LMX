@@ -407,6 +407,29 @@ immutable:
             # processor makes no reordering that a relaxed or acquire load, or a relaxed or release store, forbids; TinyCC keeps the
             # order of the source. The exchange is the platform's Interlocked one (a locked instruction)
             win:
+                # The twins of the two width methods of `default:`, which the translator asks for. They do nothing of their
+                # own: each is the way this branch already reads and writes a counter or a flag.
+                size_place_order:
+                    size :size_t
+                    place :@
+                    order :int
+                    return: uint64_t
+                    load:
+                        if: size = 8U
+                            return: (cast: (uint64_t) Memory\counter\load((cast: (@size_t) place)))
+                        return: (cast: (uint64_t) Memory\flag\load((cast: (@int) place)))
+                    ---
+                size_place_value_order:
+                    size :size_t
+                    place :@
+                    value :uint64_t
+                    order :int
+                    store:
+                        if: size = 8U
+                            Memory\counter_value\store((cast: (@size_t) place) (cast: (size_t) value))
+                        else:
+                            Memory\flag_value\store((cast: (@int) place) (cast: (int) value))
+                    ---
                 flag:
                     flag :@int
                     return: int
@@ -459,63 +482,74 @@ immutable:
                         held@ := value
                     ---
             default:
-                # Supply the providers with the actual size, aligned place, and typed local buffers.
+                # The atomic functions of a fixed size: a value goes in and out, and no name is a builtin of a newer TinyCC with
+                # another form. An int is four bytes on every target; a count and an address take the width of the target, so the
+                # one method that reads and the one that writes choose it by the size given: the C is one text for all of them.
+                size_place_order:
+                    size :size_t
+                    place :@
+                    order :int
+                    return: uint64_t
+                    load:
+                        if: size = 8U
+                            return: c.__atomic_load_8(place order)
+                        return: (cast: (uint64_t) c.__atomic_load_4(place order))
+                    ---
+                size_place_value_order:
+                    size :size_t
+                    place :@
+                    value :uint64_t
+                    order :int
+                    store:
+                        if: size = 8U
+                            c.__atomic_store_8(place value order)
+                        else:
+                            c.__atomic_store_4(place (cast: (uint) value) order)
+                    ---
                 flag:
                     flag :@int
                     return: int
                     load:
-                        loaded :int 0
-                        c.__atomic_load(sizeof(int) flag @loaded orders\relaxed)
-                        return: loaded
+                        return: (cast: (int) c.__atomic_load_4(flag orders\relaxed))
                     acquire:
-                        loaded :int 0
-                        c.__atomic_load(sizeof(int) flag @loaded orders\acquire)
-                        return: loaded
+                        return: (cast: (int) c.__atomic_load_4(flag orders\acquire))
                     ---
                 flag_value:
                     flag :@int
                     value :int
                     store:
-                        c.__atomic_store(sizeof(int) flag @value orders\relaxed)
+                        c.__atomic_store_4(flag (cast: (uint) value) orders\relaxed)
                     release:
-                        c.__atomic_store(sizeof(int) flag @value orders\release)
+                        c.__atomic_store_4(flag (cast: (uint) value) orders\release)
                     ---
                 flag_value_to_int:
                     flag :@int
                     value :int
                     return: int
                     exchange:
-                        previous :int 0
-                        c.__atomic_exchange(sizeof(int) flag @value @previous orders\acquire)
-                        return: previous
+                        return: (cast: (int) c.__atomic_exchange_4(flag (cast: (uint) value) orders\acquire))
                     ---
                 counter:
                     counter :@size_t
                     return: size_t
                     load:
-                        loaded :size_t 0
-                        c.__atomic_load(sizeof(size_t) counter @loaded orders\relaxed)
-                        return: loaded
+                        return: (cast: (size_t) Memory\size_place_order\load(sizeof(size_t) counter orders\relaxed))
                     ---
                 counter_value:
                     counter :@size_t
                     value :size_t
                     store:
-                        c.__atomic_store(sizeof(size_t) counter @value orders\relaxed)
+                        Memory\size_place_value_order\store(sizeof(size_t) counter (cast: (uint64_t) value) orders\relaxed)
                     ---
                 cell:
                     cell :@
                     return: @
                     load:
-                        loaded :@ 0
-                        c.__atomic_load(sizeof(@) (cast: (@@) cell) @loaded orders\relaxed)
-                        return: loaded
+                        return: (cast: (@) (cast: (uintptr_t) Memory\size_place_order\load(sizeof(@) cell orders\relaxed)))
                     acquire:
-                        loaded :@ 0
-                        c.__atomic_load(sizeof(@) (cast: (@@) cell) @loaded orders\acquire)
-                        return: loaded
+                        return: (cast: (@) (cast: (uintptr_t) Memory\size_place_order\load(sizeof(@) cell orders\acquire)))
                     ---
                 cell_value:
                     @: cell value
                     release:
-                        c.__atomic_store(sizeof(@) (cast: (@@) cell) @value orders\release)
+                        Memory\size_place_value_order\store(sizeof(@) cell (cast: (uint64_t) (cast: (uintptr_t) value)) orders\release)

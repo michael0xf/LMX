@@ -16,7 +16,7 @@ IndexPaths:
     ---
     return: int
     run:
-        b :@WalkState (cast: (@WalkState) Memory\count_size\allocate(sizeof(WalkState)))
+        b :@WalkState (cast: (@WalkState) Memory\count_size\allocate(1U sizeof(WalkState)))
         if: b = 0
             return: 1
         cells :@size_t (cast: (@size_t) Memory\count_size\allocate(64U sizeof(size_t)))

@@ -107,6 +107,9 @@ InterpreterCheck:
         failed := failed + InterpreterCheck\text_expected_rule_to_int\program("r:\n    int: a b\n    @int: p\n    return: int\n    sum:\n        return: a * 10 + b + p@\nmain:\n    return: int\n    run:\n        x :int 100\n        return: r\\sum(2, 3, @x)\n" 123 0)
         failed := failed + InterpreterCheck\text_expected_rule_to_int\program("r:\n    int: a b\n    @int: p\n    return: int\n    sum:\n        return: a * 10 + b + p@\nmain:\n    return: int\n    run:\n        x :int 100\n        return: r\\sum(b := 3, a := 2, p := @x)\n" 123 0)
         failed := failed + InterpreterCheck\text_expected_rule_to_int\program("r:\n    int: a b\n    @int: p\n    return: int\n    sum:\n        return: a * 10 + b + p@\nmain:\n    return: int\n    run:\n        x :int 100\n        return: r\\sum(2, 3)\n" 0 "an input with no value is not interpreted yet")
+        # sizeof of a system TYPE and of a pointer is what C says; of anything else it is told as not written
+        failed := failed + InterpreterCheck\text_value_rule_to_int\one("return: (cast: (int) (sizeof(int) + sizeof(@) * 100 + sizeof(size_t) * 10000 + sizeof(@@int) * 1000000))" 8080804 0 "" 0 0)
+        failed := failed + InterpreterCheck\text_value_rule_to_int\one("x :int 5\n        return: (cast: (int) sizeof(x))" 0 "a sizeof of what is no system TYPE and no pointer is not interpreted yet" "" 0 0)
         # a cast is no call; a method under a modifier's block is found as the walk finds it
         failed := failed + InterpreterCheck\text_value_rule_to_int\one("x :int 300\n        y :int (cast: (uint) x)\n        return: (cast: (int) y) + 1" 301 0 "" 0 0)
         failed := failed + InterpreterCheck\text_value_rule_to_int\one("x :int 5\n        p :@int @x\n        q :@uint (cast: (@uint) p)\n        if: (cast: (@int) q) = p\n            return: 1\n        return: 2" 1 0 "" 0 0)

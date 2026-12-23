@@ -34,8 +34,12 @@ immutable:
             errors :@@KernelLmx
             unwritten :@@KernelLmx
             tests :@@KernelLmx
+            taken :@@char
+            taken_size :@size_t
             return: int
             write:
+                taken@ := 0
+                taken_size@ := 0U
                 errors@ := 0
                 unwritten@ := 0
                 state :@WalkState Walk\arena_to_ref_state\open(arena)
@@ -84,6 +88,9 @@ immutable:
                                 outcome := 2
                     at := at + 1U
                 state\callee := 0
+                # what of this graph the running program's C holds already is not walked (kernel/splice.lm2 held)
+                if: outcome = 0 && root != 0 && Splice\arena_root_text_size_table_count_to_int\held(arena root @(state\taken) @(state\taken_size) @(state\taken_table) @(state\taken_count)) != 0
+                    outcome := 2
                 main_text :@LowerText 0
                 if: outcome = 0 && state\r0 != 0
                     # THE ENTRY of the program is written BEFORE the walk writes the unit: its calls reach the methods of the stub (kernel/stub.lm2),
@@ -176,6 +183,15 @@ immutable:
                 if: outcome = 1
                     errors@ := state\refused
                     unwritten@ := state\unwritten
+                if: outcome = 0
+                    taken@ := state\taken
+                    taken_size@ := state\taken_size
+                else:
+                    Memory\address\free(state\taken)
+                Memory\address\free(state\taken_table)
+                state\taken := 0
+                state\taken_table := 0
+                state\taken_count := 0U
                 LowerOut\text_to_int\release(key)
                 Walk\state_to_int\release(state)
                 return: outcome
@@ -834,6 +850,21 @@ immutable:
                             return: 1
                         at := after + 2U
                         copied := at
+                        continue
+                    # the hole of a call of a method taken as written, which takes the pointer
+                    if: after + 1U < text\used && text\bytes[after] = 'T' && text\bytes[after + 1U] = '\001'
+                        after := after + 2U
+                        if: after >= text\used || text\bytes[after] != '(' || has = 0
+                            Unit\arena_refused_word_node_to_int\note(state\arena @(state\unwritten) "a method that reads the program graph is called where no pointer to it stands" state\wanted)
+                            return: 1
+                        if: LowerOut\text_word_to_int\add(made "(lm0_graph") != 0
+                            return: 1
+                        after := after + 1U
+                        if: after >= text\used || text\bytes[after] != ')'
+                            if: LowerOut\text_word_to_int\add(made ", ") != 0
+                                return: 1
+                        at := after
+                        copied := after
                         continue
                     number :size_t 0U
                     while: after < text\used && text\bytes[after] >= '0' && text\bytes[after] <= '9'

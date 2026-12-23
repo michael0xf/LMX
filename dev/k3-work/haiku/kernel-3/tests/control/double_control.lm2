@@ -394,44 +394,13 @@ DoubleFamily:
             return: 6
         return: 111
     d056:
-        d :double 6.5 ** 2.0
-        if: d = 42.25
-            return: 6
-        return: 112
-    d057:
-        opa :double 6.5
-        opb :double 2.0
-        d :double opa ** opb
-        if: d = 42.25
-            return: 6
-        return: 112
-    d058:
-        opa :double
-        opb :double
-        return: int
-        form:
-            d :double opa ** opb
-            if: d = 42.25
-                return: 6
-            return: 112
-    d059:
-        d :double DoubleFamily\holder\fa ** DoubleFamily\holder\fb
-        if: d = 42.25
-            return: 6
-        return: 112
-    d060:
-        d :double DoubleFamily\getA\value() ** DoubleFamily\getB\value()
-        if: d = 42.25
-            return: 6
-        return: 112
-    d061:
         t :int 0
         if: 6.5 = 6.5
             t := 1
         if: t = 1
             return: 6
         return: 113
-    d062:
+    d057:
         opa :double 6.5
         opb :double 2.0
         t :int 0
@@ -440,7 +409,7 @@ DoubleFamily:
         if: t = 1
             return: 6
         return: 113
-    d063:
+    d058:
         opa :double
         opb :double
         return: int
@@ -451,28 +420,28 @@ DoubleFamily:
             if: t = 1
                 return: 6
             return: 113
-    d064:
+    d059:
         t :int 0
         if: DoubleFamily\holder\fa = 6.5
             t := 1
         if: t = 1
             return: 6
         return: 113
-    d065:
+    d060:
         t :int 0
         if: DoubleFamily\getA\value() = 6.5
             t := 1
         if: t = 1
             return: 6
         return: 113
-    d066:
+    d061:
         t :int 0
         if: 6.5 != 2.0
             t := 1
         if: t = 1
             return: 6
         return: 114
-    d067:
+    d062:
         opa :double 6.5
         opb :double 2.0
         t :int 0
@@ -481,7 +450,7 @@ DoubleFamily:
         if: t = 1
             return: 6
         return: 114
-    d068:
+    d063:
         opa :double
         opb :double
         return: int
@@ -492,28 +461,28 @@ DoubleFamily:
             if: t = 1
                 return: 6
             return: 114
-    d069:
+    d064:
         t :int 0
         if: DoubleFamily\holder\fa != DoubleFamily\holder\fb
             t := 1
         if: t = 1
             return: 6
         return: 114
-    d070:
+    d065:
         t :int 0
         if: DoubleFamily\getA\value() != DoubleFamily\getB\value()
             t := 1
         if: t = 1
             return: 6
         return: 114
-    d071:
+    d066:
         t :int 0
         if: 2.0 < 6.5
             t := 1
         if: t = 1
             return: 6
         return: 115
-    d072:
+    d067:
         opa :double 6.5
         opb :double 2.0
         t :int 0
@@ -522,7 +491,7 @@ DoubleFamily:
         if: t = 1
             return: 6
         return: 115
-    d073:
+    d068:
         opa :double
         opb :double
         return: int
@@ -533,28 +502,28 @@ DoubleFamily:
             if: t = 1
                 return: 6
             return: 115
-    d074:
+    d069:
         t :int 0
         if: DoubleFamily\holder\fb < DoubleFamily\holder\fa
             t := 1
         if: t = 1
             return: 6
         return: 115
-    d075:
+    d070:
         t :int 0
         if: DoubleFamily\getB\value() < DoubleFamily\getA\value()
             t := 1
         if: t = 1
             return: 6
         return: 115
-    d076:
+    d071:
         t :int 0
         if: 2.0 <= 6.5
             t := 1
         if: t = 1
             return: 6
         return: 116
-    d077:
+    d072:
         opa :double 6.5
         opb :double 2.0
         t :int 0
@@ -563,7 +532,7 @@ DoubleFamily:
         if: t = 1
             return: 6
         return: 116
-    d078:
+    d073:
         opa :double
         opb :double
         return: int
@@ -574,28 +543,28 @@ DoubleFamily:
             if: t = 1
                 return: 6
             return: 116
-    d079:
+    d074:
         t :int 0
         if: DoubleFamily\holder\fb <= DoubleFamily\holder\fa
             t := 1
         if: t = 1
             return: 6
         return: 116
-    d080:
+    d075:
         t :int 0
         if: DoubleFamily\getB\value() <= DoubleFamily\getA\value()
             t := 1
         if: t = 1
             return: 6
         return: 116
-    d081:
+    d076:
         t :int 0
         if: 6.5 > 2.0
             t := 1
         if: t = 1
             return: 6
         return: 117
-    d082:
+    d077:
         opa :double 6.5
         opb :double 2.0
         t :int 0
@@ -604,7 +573,7 @@ DoubleFamily:
         if: t = 1
             return: 6
         return: 117
-    d083:
+    d078:
         opa :double
         opb :double
         return: int
@@ -615,28 +584,28 @@ DoubleFamily:
             if: t = 1
                 return: 6
             return: 117
-    d084:
+    d079:
         t :int 0
         if: DoubleFamily\holder\fa > DoubleFamily\holder\fb
             t := 1
         if: t = 1
             return: 6
         return: 117
-    d085:
+    d080:
         t :int 0
         if: DoubleFamily\getA\value() > DoubleFamily\getB\value()
             t := 1
         if: t = 1
             return: 6
         return: 117
-    d086:
+    d081:
         t :int 0
         if: 6.5 >= 2.0
             t := 1
         if: t = 1
             return: 6
         return: 118
-    d087:
+    d082:
         opa :double 6.5
         opb :double 2.0
         t :int 0
@@ -645,7 +614,7 @@ DoubleFamily:
         if: t = 1
             return: 6
         return: 118
-    d088:
+    d083:
         opa :double
         opb :double
         return: int
@@ -656,33 +625,33 @@ DoubleFamily:
             if: t = 1
                 return: 6
             return: 118
-    d089:
+    d084:
         t :int 0
         if: DoubleFamily\holder\fa >= DoubleFamily\holder\fb
             t := 1
         if: t = 1
             return: 6
         return: 118
-    d090:
+    d085:
         t :int 0
         if: DoubleFamily\getA\value() >= DoubleFamily\getB\value()
             t := 1
         if: t = 1
             return: 6
         return: 118
-    d091:
+    d086:
         d :double (6.5 > 2.0) ? 6.5 : 2.0
         if: d = 6.5
             return: 6
         return: 119
-    d092:
+    d087:
         opa :double 6.5
         opb :double 2.0
         d :double (opa > opb) ? opa : opb
         if: d = 6.5
             return: 6
         return: 119
-    d093:
+    d088:
         opa :double
         opb :double
         return: int
@@ -691,23 +660,23 @@ DoubleFamily:
             if: d = 6.5
                 return: 6
             return: 119
-    d094:
+    d089:
         d :double (DoubleFamily\holder\fa > DoubleFamily\holder\fb) ? DoubleFamily\holder\fa : DoubleFamily\holder\fb
         if: d = 6.5
             return: 6
         return: 119
-    d095:
+    d090:
         d :double (DoubleFamily\getA\value() > DoubleFamily\getB\value()) ? DoubleFamily\getA\value() : DoubleFamily\getB\value()
         if: d = 6.5
             return: 6
         return: 119
-    d096:
+    d091:
         t :int 1
         t := !6.5
         if: t = 0
             return: 6
         return: 120
-    d097:
+    d092:
         opa :double 6.5
         opb :double 2.0
         t :int 1
@@ -715,7 +684,7 @@ DoubleFamily:
         if: t = 0
             return: 6
         return: 120
-    d098:
+    d093:
         opa :double
         opb :double
         return: int
@@ -725,26 +694,26 @@ DoubleFamily:
             if: t = 0
                 return: 6
             return: 120
-    d099:
+    d094:
         t :int 1
         t := !DoubleFamily\holder\fa
         if: t = 0
             return: 6
         return: 120
-    d100:
+    d095:
         t :int 1
         t := !DoubleFamily\getA\value()
         if: t = 0
             return: 6
         return: 120
-    d101:
+    d096:
         t :int 0
         if: 6.5 && 2.0
             t := 1
         if: t = 1
             return: 6
         return: 121
-    d102:
+    d097:
         opa :double 6.5
         opb :double 2.0
         t :int 0
@@ -753,7 +722,7 @@ DoubleFamily:
         if: t = 1
             return: 6
         return: 121
-    d103:
+    d098:
         opa :double
         opb :double
         return: int
@@ -764,28 +733,28 @@ DoubleFamily:
             if: t = 1
                 return: 6
             return: 121
-    d104:
+    d099:
         t :int 0
         if: DoubleFamily\holder\fa && DoubleFamily\holder\fb
             t := 1
         if: t = 1
             return: 6
         return: 121
-    d105:
+    d100:
         t :int 0
         if: DoubleFamily\getA\value() && DoubleFamily\getB\value()
             t := 1
         if: t = 1
             return: 6
         return: 121
-    d106:
+    d101:
         t :int 0
         if: 6.5 || 2.0
             t := 1
         if: t = 1
             return: 6
         return: 122
-    d107:
+    d102:
         opa :double 6.5
         opb :double 2.0
         t :int 0
@@ -794,7 +763,7 @@ DoubleFamily:
         if: t = 1
             return: 6
         return: 122
-    d108:
+    d103:
         opa :double
         opb :double
         return: int
@@ -805,14 +774,14 @@ DoubleFamily:
             if: t = 1
                 return: 6
             return: 122
-    d109:
+    d104:
         t :int 0
         if: DoubleFamily\holder\fa || DoubleFamily\holder\fb
             t := 1
         if: t = 1
             return: 6
         return: 122
-    d110:
+    d105:
         t :int 0
         if: DoubleFamily\getA\value() || DoubleFamily\getB\value()
             t := 1
@@ -1044,221 +1013,201 @@ DoubleFamily:
             failed := failed + 1
         value := DoubleFamily\d056()
         if: value != 6
-            Platform\text_code\line("differs d_dpow_L", value)
+            Platform\text_code\line("differs d_deq_L", value)
             failed := failed + 1
         value := DoubleFamily\d057()
         if: value != 6
-            Platform\text_code\line("differs d_dpow_V", value)
+            Platform\text_code\line("differs d_deq_V", value)
             failed := failed + 1
         value := DoubleFamily\d058\form(6.5, 2.0)
         if: value != 6
-            Platform\text_code\line("differs d_dpow_I", value)
+            Platform\text_code\line("differs d_deq_I", value)
             failed := failed + 1
         value := DoubleFamily\d059()
         if: value != 6
-            Platform\text_code\line("differs d_dpow_F", value)
+            Platform\text_code\line("differs d_deq_F", value)
             failed := failed + 1
         value := DoubleFamily\d060()
         if: value != 6
-            Platform\text_code\line("differs d_dpow_C", value)
+            Platform\text_code\line("differs d_deq_C", value)
             failed := failed + 1
         value := DoubleFamily\d061()
         if: value != 6
-            Platform\text_code\line("differs d_deq_L", value)
+            Platform\text_code\line("differs d_dne_L", value)
             failed := failed + 1
         value := DoubleFamily\d062()
         if: value != 6
-            Platform\text_code\line("differs d_deq_V", value)
+            Platform\text_code\line("differs d_dne_V", value)
             failed := failed + 1
         value := DoubleFamily\d063\form(6.5, 2.0)
         if: value != 6
-            Platform\text_code\line("differs d_deq_I", value)
+            Platform\text_code\line("differs d_dne_I", value)
             failed := failed + 1
         value := DoubleFamily\d064()
         if: value != 6
-            Platform\text_code\line("differs d_deq_F", value)
+            Platform\text_code\line("differs d_dne_F", value)
             failed := failed + 1
         value := DoubleFamily\d065()
         if: value != 6
-            Platform\text_code\line("differs d_deq_C", value)
+            Platform\text_code\line("differs d_dne_C", value)
             failed := failed + 1
         value := DoubleFamily\d066()
         if: value != 6
-            Platform\text_code\line("differs d_dne_L", value)
+            Platform\text_code\line("differs d_dlt_L", value)
             failed := failed + 1
         value := DoubleFamily\d067()
         if: value != 6
-            Platform\text_code\line("differs d_dne_V", value)
+            Platform\text_code\line("differs d_dlt_V", value)
             failed := failed + 1
         value := DoubleFamily\d068\form(6.5, 2.0)
         if: value != 6
-            Platform\text_code\line("differs d_dne_I", value)
+            Platform\text_code\line("differs d_dlt_I", value)
             failed := failed + 1
         value := DoubleFamily\d069()
         if: value != 6
-            Platform\text_code\line("differs d_dne_F", value)
+            Platform\text_code\line("differs d_dlt_F", value)
             failed := failed + 1
         value := DoubleFamily\d070()
         if: value != 6
-            Platform\text_code\line("differs d_dne_C", value)
+            Platform\text_code\line("differs d_dlt_C", value)
             failed := failed + 1
         value := DoubleFamily\d071()
         if: value != 6
-            Platform\text_code\line("differs d_dlt_L", value)
+            Platform\text_code\line("differs d_dle_L", value)
             failed := failed + 1
         value := DoubleFamily\d072()
         if: value != 6
-            Platform\text_code\line("differs d_dlt_V", value)
+            Platform\text_code\line("differs d_dle_V", value)
             failed := failed + 1
         value := DoubleFamily\d073\form(6.5, 2.0)
         if: value != 6
-            Platform\text_code\line("differs d_dlt_I", value)
+            Platform\text_code\line("differs d_dle_I", value)
             failed := failed + 1
         value := DoubleFamily\d074()
         if: value != 6
-            Platform\text_code\line("differs d_dlt_F", value)
+            Platform\text_code\line("differs d_dle_F", value)
             failed := failed + 1
         value := DoubleFamily\d075()
         if: value != 6
-            Platform\text_code\line("differs d_dlt_C", value)
+            Platform\text_code\line("differs d_dle_C", value)
             failed := failed + 1
         value := DoubleFamily\d076()
         if: value != 6
-            Platform\text_code\line("differs d_dle_L", value)
+            Platform\text_code\line("differs d_dgt_L", value)
             failed := failed + 1
         value := DoubleFamily\d077()
         if: value != 6
-            Platform\text_code\line("differs d_dle_V", value)
+            Platform\text_code\line("differs d_dgt_V", value)
             failed := failed + 1
         value := DoubleFamily\d078\form(6.5, 2.0)
         if: value != 6
-            Platform\text_code\line("differs d_dle_I", value)
+            Platform\text_code\line("differs d_dgt_I", value)
             failed := failed + 1
         value := DoubleFamily\d079()
         if: value != 6
-            Platform\text_code\line("differs d_dle_F", value)
+            Platform\text_code\line("differs d_dgt_F", value)
             failed := failed + 1
         value := DoubleFamily\d080()
         if: value != 6
-            Platform\text_code\line("differs d_dle_C", value)
+            Platform\text_code\line("differs d_dgt_C", value)
             failed := failed + 1
         value := DoubleFamily\d081()
         if: value != 6
-            Platform\text_code\line("differs d_dgt_L", value)
+            Platform\text_code\line("differs d_dge_L", value)
             failed := failed + 1
         value := DoubleFamily\d082()
         if: value != 6
-            Platform\text_code\line("differs d_dgt_V", value)
+            Platform\text_code\line("differs d_dge_V", value)
             failed := failed + 1
         value := DoubleFamily\d083\form(6.5, 2.0)
         if: value != 6
-            Platform\text_code\line("differs d_dgt_I", value)
+            Platform\text_code\line("differs d_dge_I", value)
             failed := failed + 1
         value := DoubleFamily\d084()
         if: value != 6
-            Platform\text_code\line("differs d_dgt_F", value)
+            Platform\text_code\line("differs d_dge_F", value)
             failed := failed + 1
         value := DoubleFamily\d085()
         if: value != 6
-            Platform\text_code\line("differs d_dgt_C", value)
+            Platform\text_code\line("differs d_dge_C", value)
             failed := failed + 1
         value := DoubleFamily\d086()
         if: value != 6
-            Platform\text_code\line("differs d_dge_L", value)
+            Platform\text_code\line("differs d_dcond_L", value)
             failed := failed + 1
         value := DoubleFamily\d087()
         if: value != 6
-            Platform\text_code\line("differs d_dge_V", value)
+            Platform\text_code\line("differs d_dcond_V", value)
             failed := failed + 1
         value := DoubleFamily\d088\form(6.5, 2.0)
         if: value != 6
-            Platform\text_code\line("differs d_dge_I", value)
+            Platform\text_code\line("differs d_dcond_I", value)
             failed := failed + 1
         value := DoubleFamily\d089()
         if: value != 6
-            Platform\text_code\line("differs d_dge_F", value)
+            Platform\text_code\line("differs d_dcond_F", value)
             failed := failed + 1
         value := DoubleFamily\d090()
         if: value != 6
-            Platform\text_code\line("differs d_dge_C", value)
+            Platform\text_code\line("differs d_dcond_C", value)
             failed := failed + 1
         value := DoubleFamily\d091()
         if: value != 6
-            Platform\text_code\line("differs d_dcond_L", value)
+            Platform\text_code\line("differs d_dnot_L", value)
             failed := failed + 1
         value := DoubleFamily\d092()
         if: value != 6
-            Platform\text_code\line("differs d_dcond_V", value)
+            Platform\text_code\line("differs d_dnot_V", value)
             failed := failed + 1
         value := DoubleFamily\d093\form(6.5, 2.0)
         if: value != 6
-            Platform\text_code\line("differs d_dcond_I", value)
+            Platform\text_code\line("differs d_dnot_I", value)
             failed := failed + 1
         value := DoubleFamily\d094()
         if: value != 6
-            Platform\text_code\line("differs d_dcond_F", value)
+            Platform\text_code\line("differs d_dnot_F", value)
             failed := failed + 1
         value := DoubleFamily\d095()
         if: value != 6
-            Platform\text_code\line("differs d_dcond_C", value)
+            Platform\text_code\line("differs d_dnot_C", value)
             failed := failed + 1
         value := DoubleFamily\d096()
         if: value != 6
-            Platform\text_code\line("differs d_dnot_L", value)
+            Platform\text_code\line("differs d_dland_L", value)
             failed := failed + 1
         value := DoubleFamily\d097()
         if: value != 6
-            Platform\text_code\line("differs d_dnot_V", value)
+            Platform\text_code\line("differs d_dland_V", value)
             failed := failed + 1
         value := DoubleFamily\d098\form(6.5, 2.0)
         if: value != 6
-            Platform\text_code\line("differs d_dnot_I", value)
+            Platform\text_code\line("differs d_dland_I", value)
             failed := failed + 1
         value := DoubleFamily\d099()
         if: value != 6
-            Platform\text_code\line("differs d_dnot_F", value)
+            Platform\text_code\line("differs d_dland_F", value)
             failed := failed + 1
         value := DoubleFamily\d100()
         if: value != 6
-            Platform\text_code\line("differs d_dnot_C", value)
+            Platform\text_code\line("differs d_dland_C", value)
             failed := failed + 1
         value := DoubleFamily\d101()
         if: value != 6
-            Platform\text_code\line("differs d_dland_L", value)
+            Platform\text_code\line("differs d_dlor_L", value)
             failed := failed + 1
         value := DoubleFamily\d102()
         if: value != 6
-            Platform\text_code\line("differs d_dland_V", value)
+            Platform\text_code\line("differs d_dlor_V", value)
             failed := failed + 1
         value := DoubleFamily\d103\form(6.5, 2.0)
         if: value != 6
-            Platform\text_code\line("differs d_dland_I", value)
+            Platform\text_code\line("differs d_dlor_I", value)
             failed := failed + 1
         value := DoubleFamily\d104()
         if: value != 6
-            Platform\text_code\line("differs d_dland_F", value)
-            failed := failed + 1
-        value := DoubleFamily\d105()
-        if: value != 6
-            Platform\text_code\line("differs d_dland_C", value)
-            failed := failed + 1
-        value := DoubleFamily\d106()
-        if: value != 6
-            Platform\text_code\line("differs d_dlor_L", value)
-            failed := failed + 1
-        value := DoubleFamily\d107()
-        if: value != 6
-            Platform\text_code\line("differs d_dlor_V", value)
-            failed := failed + 1
-        value := DoubleFamily\d108\form(6.5, 2.0)
-        if: value != 6
-            Platform\text_code\line("differs d_dlor_I", value)
-            failed := failed + 1
-        value := DoubleFamily\d109()
-        if: value != 6
             Platform\text_code\line("differs d_dlor_F", value)
             failed := failed + 1
-        value := DoubleFamily\d110()
+        value := DoubleFamily\d105()
         if: value != 6
             Platform\text_code\line("differs d_dlor_C", value)
             failed := failed + 1

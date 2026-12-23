@@ -1,14 +1,18 @@
 # dev/k3-work/haiku/family/gen_matrix_double.py (haiku, 23 Dec 2026): the acceptance family of the DOUBLE matrix, and its control.
-# The rows and columns come from gen_pointer_double.py (DBL_ROWS, DBL_COLS, DBL_NOT, dbl_operands, dbl_graph); the cell bodies
-# and checks are those of dbl_cell. ONE program holds the whole matrix: the graph of dbl_graph() once, then one method per cell.
-# The I column is a group with its form method, as dbl_cell gives it, because the formals of form are the DATA of that group.
+# The rows and columns come from gen_pointer_double.py (DBL_ROWS, DBL_COLS, DBL_NOT, DBL_REFUSED, dbl_operands, dbl_graph); the
+# cell bodies and checks are those of dbl_cell. ONE program holds the matrix: the graph of dbl_graph() once, then one method per
+# cell. The I column is a group with its form method, as dbl_cell gives it, because the formals of form are the DATA of that group.
 # The run calls each cell, prints the name of each cell that differs and returns 1 when one differs, else 0.
 # The control is the same program with the expected value of the first cell (CONTROL_CELL) changed by +1: its run must print
 # one difference and return 1. Each double cell returns 6 when its checks hold, else the number of its row; the expected value
-# of every d.* row is the 6 that main() of gen_pointer_double.py writes. A cell with a refusal as its expected value would be
-# listed in excluded; none is. The rows of DBL_NOT are not cells and are skipped silently.
+# of every d.* row is the 6 that main() of gen_pointer_double.py writes.
+# The rows of DBL_REFUSED (dpow: the power form ** waits for the author's answer, as the int pow row does) leave the family:
+# each of their cells is listed in excluded. One of them, dpow in column L, is written as a single row
+# (single/double_dpow_L.lm2), a cell program that the translator must refuse (refused:15).
+# The rows of DBL_NOT are not cells and are skipped silently.
 #   python -I -B gen_matrix_double.py <tests folder>
-# writes <tests folder>/family/double_family.lm2 and <tests folder>/control/double_control.lm2, and prints one line.
+#   writes <tests folder>/family/double_family.lm2, <tests folder>/control/double_control.lm2 and
+#   <tests folder>/single/double_dpow_L.lm2, and prints: cells: N, excluded: M, then one line per excluded cell.
 import io
 import os
 import sys
@@ -21,6 +25,7 @@ KEY = 'double'
 ROOT = 'DoubleFamily'
 CONTROL_CELL = 'd001'
 EXPECTED = 6
+SINGLE = ('dpow', 'L')
 
 
 def family_text(text):
@@ -53,16 +58,21 @@ def cell_lines(name, col, check):
 
 
 def cell_items():
-    """(name, key, lines, call, expected) of every cell, in the order of the table: the rows, then the columns"""
+    """the family cells (name, key, lines, call, expected) in the order of the table, rows then columns, and the excluded
+    cells (row, column, expected) of the refused rows"""
     items = []
+    excluded = []
     for row, _what, check in P.DBL_ROWS:
         if row in P.DBL_NOT:
             continue
         for col, _cw in P.DBL_COLS:
+            if row in P.DBL_REFUSED:
+                excluded.append((row, col, P.DBL_REFUSED[row]))
+                continue
             name = 'd%03d' % (len(items) + 1)
             lines, call = cell_lines(name, col, check)
             items.append((name, 'd_%s_%s' % (row, col), lines, call, EXPECTED))
-    return items
+    return items, excluded
 
 
 def program(items, control):
@@ -82,24 +92,36 @@ def program(items, control):
     return '\n'.join(lines)
 
 
+def table_row(key):
+    for row, what, check in P.DBL_ROWS:
+        if row == key:
+            return what, check
+    raise KeyError(key)
+
+
+def write(path, text):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with io.open(path, 'w', encoding='utf-8', newline='\n') as f:
+        f.write(text)
+
+
 def main():
     if len(sys.argv) != 2:
         sys.exit('usage: python -I -B gen_matrix_double.py <tests folder>')
     tests = sys.argv[1]
-    items = cell_items()
+    items, excluded = cell_items()
     names = [it[0] for it in items]
     assert len(names) == len(set(names)), 'the cell names must be unique'
     assert CONTROL_CELL in names
-    excluded = []  # no cell of the double matrix has a refusal as its expected value
-    fam = os.path.join(tests, 'family')
-    ctl = os.path.join(tests, 'control')
-    os.makedirs(fam, exist_ok=True)
-    os.makedirs(ctl, exist_ok=True)
-    with io.open(os.path.join(fam, KEY + '_family.lm2'), 'w', encoding='utf-8', newline='\n') as f:
-        f.write(program(items, control=False))
-    with io.open(os.path.join(ctl, KEY + '_control.lm2'), 'w', encoding='utf-8', newline='\n') as f:
-        f.write(program(items, control=True))
+    write(os.path.join(tests, 'family', KEY + '_family.lm2'), program(items, control=False))
+    write(os.path.join(tests, 'control', KEY + '_control.lm2'), program(items, control=True))
+    what, check = table_row(SINGLE[0])
+    single_path = os.path.join(tests, 'single', '%s_%s_%s.lm2' % (KEY, SINGLE[0], SINGLE[1]))
+    write(single_path, P.dbl_cell(SINGLE[0], SINGLE[1], what, check))
     print('cells: %d, excluded: %d' % (len(items), len(excluded)))
+    for row, col, exp in excluded:
+        print('excluded: %s, column %s, expected %s (the power form waits for the author)' % (row, col, exp))
+    print('single row: %s' % single_path)
 
 
 if __name__ == '__main__':

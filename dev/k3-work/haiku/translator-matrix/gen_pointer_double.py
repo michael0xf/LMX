@@ -114,6 +114,9 @@ DBL_ROWS = [
 ]
 # not in the double matrix (integer operators of the books): bnot, band, bor, bxor, shl, shr, mod, and the call row
 DBL_NOT = ['bnot', 'band', 'bor', 'bxor', 'shl', 'shr', 'mod', 'call']
+# the power form ** waits for the author's answer (LMX_blog/q/current/power-numeric-contract-20261222.md): as the int pow row
+# (gen_cells.py), its expected value is the refusal; the double family leaves these cells out (gen_matrix_double.py)
+DBL_REFUSED = {'dpow': 'refused:15'}
 
 def dbl_operands(col):
     if col == 'L':
@@ -196,7 +199,7 @@ def main():
             os.makedirs(os.path.join(cells_dir, sub), exist_ok=True)
             name = sub + '/cell.lm2'
             io.open(os.path.join(cells_dir, name), 'w', encoding='utf-8', newline='\n').write(dbl_cell(row, col, what, check))
-            rows.append(('d.' + row, col, '6', name, 'RUN', what))
+            rows.append(('d.' + row, col, DBL_REFUSED.get(row, '6'), name, 'RUN', what))
     for row in DBL_NOT:
         for col, _cw in DBL_COLS:
             rows.append(('d.' + row, col, '', '', 'NA', 'not in the double matrix (integer operator of the books, or the call row)'))

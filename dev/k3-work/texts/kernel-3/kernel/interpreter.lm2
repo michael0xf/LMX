@@ -605,6 +605,9 @@ immutable:
                     return: Interpreter\flows\broken
                 if: word != 0 && Printer\arena_name_word\equals(arena word "continue") != 0
                     return: Interpreter\flows\continued
+                # a block with no name, `---`: its statements in their order, as the translator writes them
+                if: Printer\arena_place\field(arena slot) = Printer\field\group
+                    return: Interpreter\state_structure_to_int\walked(state (cast: (@KernelLmx) slot@))
                 # a bare `return` leaves a procedure with no value
                 if: word != 0 && Printer\arena_place\field(arena slot) = Printer\field\atom && Printer\arena_name_word\equals(arena word "return") != 0 && state\frame\procedure != 0
                     Memory\destination_value_count\fill(state\result 0 sizeof(StaticValue))

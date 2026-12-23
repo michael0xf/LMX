@@ -1,0 +1,38 @@
+# The translator asks the platforms of the product, not its own machine: the plan (texts, 23 December 2026)
+
+The rule: `dev/k3-actors/fable/ONE-TEXT-MANY-MACHINES-20261223.md` (fable_pc). The trial and the programs: `../l1-and-c/ONE-TEXT-MANY-MACHINES.md`. The places: `dev/k3-work/mac-finder/ASKS-THE-MACHINE.md`,
+24 of them. Read, not written yet.
+
+## What differs between the platforms we have
+
+`long` and `ulong` (8 and 4 bytes), `wchar_t` (4 and 2, and its sign), `ldouble`, and the sign of `char` (ARM Linux). The rest of the system TYPEs is to be the same on all; the profiles that mac-haiku and
+haiku print say whether it is. **Known and left:** the row `default` of `os:` holds Linux on x86 and on ARM, which differ in the sign of `char`. Nothing in the walk asks it today but the spelling
+of a constant. On the day something does, `default` is two profiles.
+
+## The set of platforms
+
+- The recipe's rows of `targets` name them; no `targets` means every platform. The tool puts the set beside `system_end` in the arena's record. Nothing put there: the own machine alone
+  (`sys.compile` in a running program makes code for the machine it runs on).
+- The widths of the profiles are data of the kernel, one small table. A record of this process keeps its own size: `Types\item\bytes` stays as it is for the arena, `Records`, the interpreter's places.
+
+## The decisions, by what they do to the C
+
+1. **Two TYPEs are one** (`Admission\...\same`, 24): one on every platform of the set, else two. It decides a pointer's target, a branch of `choose`, the two sides of `?:`. A difference is a refusal
+   by the rule that stands there already.
+2. **The TYPE of an operation** (`Static` `promoted`, `arithmetic`; `walk` `promoted` for `wchar_t`: 1, 2, 3). **An operation by itself decides nothing:** `a + b` is `a + b` in the C on every machine. The
+   kernel itself adds `size_t` and `ulong`, whose sum has another NAME of TYPE on Windows. So the walk keeps the TYPE of this machine and marks it as VARYING, and only who takes a decision by the TYPE
+   refuses it: `choose(type(…))`, a place whose TYPE is taken from the value, `same`, a TYPE written into the C for a temporary.
+3. **A number and its TYPE** (4, 5, 11, 23): `x :long 3000000000` holds here and not where `long` has 4 bytes. It must fit on every platform.
+4. **A constant that the translator counts** (6 to 10): counted in `long`, it may have another value on each. Where the values differ, the constant is not counted but left to C, as an operation is.
+5. **The spelling of a constant** (14 to 17): the suffix. `2L` and `2` in a `long` mean one thing. Left; the kernel's C must not move by a byte.
+6. **Characters above 0xFFFF in a wide literal** (12): refused where some platform of the set has a `wchar_t` of 2 bytes. After the others, it is met by nobody yet.
+7. The interpreter (19, 20) runs on this machine, and a build test answers for it alone. Not touched; to be said where the tests of a build are described.
+
+## Slices
+
+1. The set, the table, and `same` (1). Cases: `pointer_long` refused with no `targets`, taken with `mac` alone; `choose` of a `uint` before `ulong`.
+2. VARYING (2). Case: `choose(type(uint + long))`.
+3. Numbers and constants (3, 4).
+
+**Proof for each:** the kernel's C byte for byte; the acceptance; the three programs; and the tool with a `long` of 4 bytes (`cases_by_machine.sh`) writes the same C as the plain one for every case: that is
+the rule itself, said as a test.

@@ -1,0 +1,301 @@
+--- join145/walk.lm2
++++ mended/walk.lm2
+@@ -1617,6 +1617,222 @@
+                 state\want_name := 0
+                 return: 0
+         ---
++        # A LOCAL DECLARED WITH NO VALUE HOLDS NOTHING (LMX_semantics :3522, :3644): a read before anything in the method's text gives it a value is refused by its name. A plain `x := v`, `@x` and a
++        # write into a field or an element of it give it one; where only some paths write it, native code is unchecked
++        state_unset_to_int:
++            state :@WalkState
++            slot :@@
++            names :@@
++            count :@size_t
++            actual :int
++            return: int
++            cell:
++                arena :@KernelArena state\arena
++                field :int Printer\arena_place\field(arena slot)
++                label :@KernelLmx Names\arena_slot\lookup(arena slot)
++                if: field = Printer\field\literal || field = Printer\field\comment || field = Printer\field\skip || field = Printer\field\string_mark
++                    return: 0
++                if: field = Printer\field\atom
++                    if: label != 0
++                        at :size_t 0U
++                        while: at < count@
++                            if: (cast: (@byte) names[at]) = (cast: (@byte) label)
++                                state\wanted := label
++                                return: Walk\state_rule_to_int\refuse(state "the local is read before anything gives it a value")
++                            at := at + 1U
++                    return: 0
++                if: field = Printer\field\record
++                    held :@byte Printer\arena_slot_to_ref_byte\recorded(arena slot)
++                    if: held = 0
++                        return: 0
++                    if: Printer\arena_value_to_int\written(arena held) != 0
++                        # the written value of a record is a text: a name in it is a read (`b :int a`)
++                        given_text :@KernelLmx Printer\arena_record_part_to_ref_lmx\text(arena held Printer\part\value 0U)
++                        if: given_text != 0
++                            seen_at :size_t 0U
++                            while: seen_at < count@
++                                pending :@KernelLmx (cast: (@KernelLmx) names[seen_at])
++                                if: length(pending) = length(given_text) && Memory\left_right_count\compare((cast: (@char) pending\storage) (cast: (@char) given_text\storage) length(pending)) = 0
++                                    state\wanted := pending
++                                    return: Walk\state_rule_to_int\refuse(state "the local is read before anything gives it a value")
++                                seen_at := seen_at + 1U
++                        return: 0
++                    if: label != 0
++                        held_type :@KernelLmx Records\value\type_of(held)
++                        head_text :@KernelLmx Printer\arena_record_part_to_ref_lmx\text(arena held Printer\part\type 0U)
++                        if: held_type != 0 && Walk\arena_type_to_int\array(arena held_type) = 0 && Walk\state_unset_to_int\arrayed(state (cast: (@@) head_text) names count actual) = 0
++                            if: count@ >= 64U
++                                return: Walk\state_form_to_int\note(state "more than sixty-four locals declared with no value in one method")
++                            names[count@] := (cast: (@) label)
++                            count@ := count@ + 1U
++                    return: 0
++                if: field != Printer\field\frame && field != Printer\field\group && field != Printer\field\square && field != Printer\field\declaration && field != Printer\field\depth
++                    return: 0
++                holder :@KernelLmx (cast: (@KernelLmx) slot@)
++                cells :@@ (cast: (@@) holder\storage)
++                if: field = Printer\field\declaration
++                    parts :size_t 0U
++                    last :@@ 0
++                    squared :int 0
++                    part :size_t 0U
++                    while: part < length(holder)
++                        if: Printer\arena_place\field(arena cells + part) = Printer\field\square
++                            squared := 1
++                        if: Printer\arena_place\field(arena cells + part) != Printer\field\string_mark
++                            parts := parts + 1U
++                            last := cells + part
++                        part := part + 1U
++                    if: parts = 3U && last != 0
++                        return: Walk\state_unset_to_int\cell(state last names count 1)
++                    # the head as the declaration's writer reads it, a composite one (`[2]@Model`) too
++                    head_owner :@KernelLmx 0
++                    typed_head :@KernelLmx Builder\arena_place_declared_to_ref_lmx\head(arena slot @head_owner)
++                    if: parts = 2U && squared = 0 && label != 0 && Walk\state_unset_to_int\arrayed(state (cast: (@@) typed_head) names count actual) = 0
++                        if: count@ >= 64U
++                            return: Walk\state_form_to_int\note(state "more than sixty-four locals declared with no value in one method")
++                        names[count@] := (cast: (@) label)
++                        count@ := count@ + 1U
++                    return: 0
++                if: label != 0 && Printer\arena_name\composite(arena label) = 0
++                    if: Walk\lmx_text_to_int\among(label "sizeof type sys.alignof satisfies") != 0
++                        return: 0
++                    if: length(label) = 1U && ((cast: (@char) label\storage))@ = '\\'
++                        step_at :size_t 0U
++                        while: step_at < length(holder)
++                            if: step_at = 0U
++                                base_answer :int Walk\state_unset_to_int\cell(state cells names count 1)
++                                if: base_answer != 0
++                                    return: base_answer
++                            else:
++                                step_field :int Printer\arena_place\field(arena cells + step_at)
++                                if: step_field = Printer\field\frame || step_field = Printer\field\square || step_field = Printer\field\group
++                                    step_holder :@KernelLmx (cast: (@KernelLmx) (cells + step_at)@)
++                                    step_cells :@@ (cast: (@@) step_holder\storage)
++                                    under :size_t 0U
++                                    while: under < length(step_holder)
++                                        under_answer :int Walk\state_unset_to_int\cell(state (step_cells + under) names count 1)
++                                        if: under_answer != 0
++                                            return: under_answer
++                                        under := under + 1U
++                            step_at := step_at + 1U
++                        return: 0
++                    if: Walk\lmx_text_to_int\among(label ":=") != 0 && length(holder) = 2U && actual != 0
++                        return: Walk\state_unset_to_int\cell(state (cells + 1U) names count 1)
++                    if: Walk\lmx_text_to_int\among(label ":=") != 0 && length(holder) = 2U
++                        value_answer :int Walk\state_unset_to_int\cell(state (cells + 1U) names count 1)
++                        if: value_answer != 0
++                            return: value_answer
++                        Walk\state_unset_to_int\given(state cells names count 0)
++                        return: 0
++                    if: actual != 0 && Walk\lmx_text_to_int\among(label "@") != 0 && length(holder) = 1U
++                        Walk\state_unset_to_int\given(state cells names count 0)
++                        return: 0
++                    # a declaration holds no statements of the method: its names are places of its own (the same things `statement` passes over)
++                    if: actual = 0 && field = Printer\field\frame
++                        if: Walk\lmx_text_to_int\among(label "include end import os layout tls prototype ::") != 0 || Modifiers\arena_name_to_int\modifier(arena label) != 0
++                            return: 0
++                        # in the code of the root such a declaration is told by its name; in a method it also has fields among its cells, and a control word declares nothing
++                        if: Walk\lmx_text_to_int\among(label "if else while until case return") = 0
++                            declares_fields :int (cast: (int) (state\r0 != 0 && state\method\parent = 0))
++                            field_at :size_t 0U
++                            while: declares_fields = 0 && field_at < length(holder)
++                                member_kind :int Printer\arena_place\field(arena cells + field_at)
++                                if: member_kind = Printer\field\record || member_kind = Printer\field\declaration
++                                    declares_fields := 1
++                                field_at := field_at + 1U
++                            declared_here :@KernelLmx Walk\state_holder_name_to_ref_lmx\level(state state\method label)
++                            if: declares_fields != 0 && state\named = 1 && declared_here = holder
++                                return: 0
++                    # a statement under `@` alone holds the block or the write it heads (`@: callback := v`, `@int: a b`)
++                    if: actual = 0 && Walk\lmx_text_to_int\among(label "@") != 0 && length(holder) = 1U
++                        return: Walk\state_unset_to_int\cell(state cells names count 0)
++                    # a block of a TYPE (`int: missing seen := missing`) declares: a bare name has no value, `x := v` reads v and gives x its value
++                    if: actual = 0 && field = Printer\field\frame
++                        typed_status :int 0
++                        typed :@KernelLmx Walk\state_view_to_ref_lmx\classify(state label @typed_status 0 0 Walk\state_head_to_ref_lmx\base(state label))
++                        if: typed != 0 && typed_status = 0
++                            member :size_t 0U
++                            while: member < length(holder)
++                                member_name :@KernelLmx Names\arena_slot\lookup(arena cells + member)
++                                if: Printer\arena_place\field(arena cells + member) = Printer\field\atom && member_name != 0
++                                    if: count@ >= 64U
++                                        return: Walk\state_form_to_int\note(state "more than sixty-four locals declared with no value in one method")
++                                    names[count@] := (cast: (@) member_name)
++                                    count@ := count@ + 1U
++                                else:
++                                    member_answer :int Walk\state_unset_to_int\cell(state (cells + member) names count 0)
++                                    if: member_answer != 0
++                                        return: member_answer
++                                member := member + 1U
++                            return: 0
++                    # a call by the name of a variable reads it (`p(...)`, `p[i]`)
++                    bytes :@char (cast: (@char) label\storage)
++                    size :size_t length(label)
++                    bare :size_t size
++                    if: size > 1U && bytes[size - 1U] = '['
++                        bare := size - 1U
++                    at_name :size_t 0U
++                    while: at_name < count@
++                        known :@KernelLmx (cast: (@KernelLmx) names[at_name])
++                        if: length(known) = bare && Memory\left_right_count\compare((cast: (@char) known\storage) bytes bare) = 0
++                            state\wanted := known
++                            return: Walk\state_rule_to_int\refuse(state "the local is read before anything gives it a value")
++                        at_name := at_name + 1U
++                # the cells of a block are statements, those of any other head are expressions; a group keeps what it stands in
++                under_actual :int actual
++                if: label != 0 && Printer\arena_name\composite(arena label) = 0
++                    under_actual := 1
++                    if: Walk\lmx_text_to_int\among(label "if else while until case") != 0
++                        under_actual := 0
++                inner :size_t 0U
++                while: inner < length(holder)
++                    step_answer :int Walk\state_unset_to_int\cell(state (cells + inner) names count under_actual)
++                    if: step_answer != 0
++                        return: step_answer
++                    inner := inner + 1U
++                return: 0
++            # 1 where the head names an Array TYPE, whatever its element: such a place has its descriptor from the start (LMX_semantics :1506) and is no unset one. The classification the
++            # declaration's own writer uses, with the Structure the walk resolved; the cell is the head itself here
++            arrayed:
++                arena :@KernelArena state\arena
++                if: slot = 0
++                    return: 0
++                given_head :@KernelLmx (cast: (@KernelLmx) slot)
++                status :int 0
++                kind :@KernelLmx Builder\arena_head_status_to_ref_lmx\classify(arena given_head @status 0 0 Walk\state_head_to_ref_lmx\base(state given_head))
++                return: (cast: (int) (kind != 0 && status = 0 && Walk\arena_type_to_int\array(arena kind) != 0 && Walk\arena_type_to_int\pointer(arena kind) = 0))
++            # the cell is the place of a write or of an address: the local it names, or the base of the path or of the element it writes, holds a value from here on
++            given:
++                arena :@KernelArena state\arena
++                field :int Printer\arena_place\field(arena slot)
++                label :@KernelLmx Names\arena_slot\lookup(arena slot)
++                if: field != Printer\field\atom
++                    if: field != Printer\field\frame && field != Printer\field\group && field != Printer\field\square && field != Printer\field\depth
++                        return: 0
++                    holder :@KernelLmx (cast: (@KernelLmx) slot@)
++                    cells :@@ (cast: (@@) holder\storage)
++                    if: length(holder) != 0U
++                        Walk\state_unset_to_int\given(state cells names count 0)
++                if: label = 0 || Printer\arena_name\composite(arena label) != 0
++                    return: 0
++                bytes :@char (cast: (@char) label\storage)
++                size :size_t length(label)
++                bare :size_t size
++                if: size > 1U && bytes[size - 1U] = '['
++                    bare := size - 1U
++                at :size_t 0U
++                while: at < count@
++                    known :@KernelLmx (cast: (@KernelLmx) names[at])
++                    if: length(known) = bare && Memory\left_right_count\compare((cast: (@char) known\storage) bytes bare) = 0
++                        rest :size_t at + 1U
++                        while: rest < count@
++                            names[rest - 1U] := names[rest]
++                            rest := rest + 1U
++                        count@ := count@ - 1U
++                        return: 0
++                    at := at + 1U
++                return: 0
++        ---
+         state_data_to_ref_lmx:
+             state :@WalkState
+             slot :@@
+@@ -1842,9 +2058,8 @@
+             text :@LowerText
+             return: int
+             # ONE METHOD FOR EVERY RECEIVING PLACE (an actual, a `return:`, an assignment and a declared value): where the
+-            # walk admits a number into a pointer, an address into a number, or a pointer of one TYPE into a place of another,
+-            # C takes none of them without a cast, so the cast of the place is opened here; a pointer whose C TYPE is the
+-            # place's own needs none. The number of `)` to write after the value: 0 where no cast is needed, -1 memory
++            # conversion table admits a number into a pointer or an address into a number, C takes neither without a cast, so
++            # the cast is opened here. The number of `)` to write after the value: 0 where no cast is needed, -1 memory
+             opening:
+                 arena :@KernelArena state\arena
+                 if: into = 0
+@@ -1873,12 +2088,6 @@
+                 given :@KernelTypeFields (cast: (@KernelTypeFields) from\storage)
+                 number_in :int (cast: (int) (wanted\family = Types\arena_to_ref_lmx\pointer(arena) && Types\item_to_ref_lmx\numeric(from) != 0))
+                 address_in :int (cast: (int) (given\family = Types\arena_to_ref_lmx\pointer(arena) && Types\item_to_ref_lmx\numeric(into) != 0))
+-                if: wanted\family = Types\arena_to_ref_lmx\pointer(arena) && given\family = Types\arena_to_ref_lmx\pointer(arena)
+-                    if: Walk\state_model_text_to_int\alike(state into 0 from) != 0
+-                        return: 0
+-                    if: LowerOut\text_word_to_int\add(text "(cast: (") != 0 || Walk\state_model_text_to_int\spelled(state into text) != 0 || LowerOut\text_word_to_int\add(text ") ") != 0
+-                        return: -1
+-                    return: 1
+                 if: number_in = 0 && address_in = 0
+                     return: 0
+                 if: LowerOut\text_word_to_int\add(text "(cast: (") != 0 || Walk\state_model_text_to_int\spelled(state into text) != 0 || LowerOut\text_word_to_int\add(text ") ") != 0
+@@ -1894,20 +2103,7 @@
+             state :@WalkState
+             type :@KernelLmx
+             text :@LowerText
+-            other :@KernelLmx
+             return: int
+-            # 1 where the TYPEs type and other have one C spelling; 0 where they differ or one cannot be spelled. `alike(state into 0 other)`
+-            alike:
+-                first :@LowerText LowerOut\to_ref_text\new()
+-                second :@LowerText LowerOut\to_ref_text\new()
+-                if: first = 0 || second = 0
+-                    return: 0
+-                same :int 0
+-                if: Walk\state_model_text_to_int\spelled(state type first) = 0 && Walk\state_model_text_to_int\spelled(state other second) = 0
+-                    same := (cast: (int) (first\used = second\used && Memory\left_right_count\compare(first\bytes second\bytes first\used) = 0))
+-                LowerOut\text_to_int\release(first)
+-                LowerOut\text_to_int\release(second)
+-                return: same
+             # the C spelling of a TYPE read at a place: `@Model` of a data Structure is the header's address, `@KernelLmx`, no typedef declares it; any other TYPE as WalkText writes it
+             spelled:
+                 # a pointer, or more, over a pointer to a Structure of the source is written as that pointer with a `@` for each level: `[]@Model` reads its storage as `@@KernelLmx`
+@@ -3562,6 +3758,16 @@
+                 inner :@@ (cast: (@@) body\storage)
+                 at :size_t 0U
+                 # the code of the root answers a value: its last expression, or 0 where it ends with none
++                looking :int 0
++                if: body != 0 && body = state\method
++                    if: state\unset_names = 0
++                        state\unset_names := (cast: (@@) Memory\count_size\allocate(64U sizeof(@)))
++                    if: state\unset_count = 0
++                        state\unset_count := (cast: (@size_t) Memory\count_size\allocate(1U sizeof(size_t)))
++                    if: state\unset_names != 0 && state\unset_count != 0
++                        count_held :@size_t state\unset_count
++                        count_held@ := 0U
++                        looking := 1
+                 root_code :int (cast: (int) (state\r0 != 0 && body = state\method && state\method\parent = 0))
+                 if: root_code != 0
+                     state\ret_done := 0
+@@ -3579,6 +3785,12 @@
+                     if: Walk\state_cell_check_to_int\form(state inner + at) != 0
+                         state\wanted := 0
+                         return: Walk\state_form_to_int\note(state "test (a check that the build-test phase would execute)")
++                    # a statement of the method is looked at before it is written: a local read before anything gives it a value is refused by its name, and the statement is named
++                    if: looking != 0
++                        state\statement_cell := inner + at
++                        unset_answer :int Walk\state_unset_to_int\cell(state (inner + at) state\unset_names state\unset_count 0)
++                        if: unset_answer != 0
++                            return: unset_answer
+                     outcome :int Walk\state_slot_indent_text_to_int\statement(state inner + at indent text)
+                     state\ret_word := 0
+                     if: outcome != 0

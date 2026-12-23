@@ -36,6 +36,17 @@ ControlCalls:
         calc:
             return: (1)x
     ---
+    Hval:
+        return: int
+        value:
+            return: 4
+    ---
+    Ct:
+        j :int Hval\value()
+        return: int
+        calc:
+            return: j
+    ---
     return: int
     c01:
         t :int 0
@@ -89,6 +100,10 @@ ControlCalls:
         return: Gl\calc(a := 9)
     c13:
         return: Gv\x
+    c14:
+        return: Ct\calc()
+    c15:
+        return: Ct\calc(j := 9)
     c16:
         return: Dup\(1)x
     c17:
@@ -139,6 +154,14 @@ ControlCalls:
         value := ControlCalls\c13()
         if: value != 5
             Platform\text_code\line("differs control_calls_graph_value", value)
+            failed := failed + 1
+        value := ControlCalls\c14()
+        if: value != 4
+            Platform\text_code\line("differs control_calls_computed_declared_left_out", value)
+            failed := failed + 1
+        value := ControlCalls\c15()
+        if: value != 9
+            Platform\text_code\line("differs control_calls_computed_declared_supplied", value)
             failed := failed + 1
         value := ControlCalls\c16()
         if: value != 3

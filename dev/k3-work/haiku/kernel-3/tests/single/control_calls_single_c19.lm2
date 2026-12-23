@@ -13,8 +13,8 @@ ControlCalls:
     ---
     return: int
     c19:
-        p :@ @M1\value
-        p := @M2\value
+        p :@ @(M1\value)
+        p := @(M2\value)
         return: p()
     run:
         value :int ControlCalls\c19()

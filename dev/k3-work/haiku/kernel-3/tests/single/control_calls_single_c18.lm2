@@ -8,7 +8,7 @@ ControlCalls:
     ---
     return: int
     c18:
-        p :@ @M1\value
+        p :@ @(M1\value)
         return: p()
     run:
         value :int ControlCalls\c18()

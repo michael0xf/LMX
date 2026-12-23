@@ -5,6 +5,7 @@ ControlCalls:
     c21:
         n :int 0
         s :int 0
+        ---
             n := n + 1
             if: n = 2
                 continue

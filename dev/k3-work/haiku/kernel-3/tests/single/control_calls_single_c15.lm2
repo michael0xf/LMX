@@ -7,7 +7,7 @@ ControlCalls:
             return: 4
     ---
     Ct:
-        j :int Hval()
+        j :int Hval\value()
         return: int
         calc:
             return: j

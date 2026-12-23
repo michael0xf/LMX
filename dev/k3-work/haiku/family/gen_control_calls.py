@@ -15,9 +15,9 @@ KEY = 'control_calls'
 ROOT = 'ControlCalls'
 CONTROL = 'c01'
 
-# the forms the tool does not write yet, one row each (refused), and c15, which holds only as a single row:
-# its family refuses at the group Hval (name int), while the row of c15 alone translates and prints 9
-SINGLE = {'c04', 'c09', 'c14', 'c15', 'c18', 'c19', 'c20', 'c21', 'c22'}
+# the forms the tool does not write yet, one row each (refused):
+# c14 and c15 hold in the family, since Hval is called through its method value
+SINGLE = {'c04', 'c09', 'c18', 'c19', 'c20', 'c21', 'c22', 'c23', 'c24'}
 
 # the named Structures of the program, in the order of the file; each with its name
 GROUPS = [
@@ -29,21 +29,24 @@ GROUPS = [
     ('Gv', ['    Gv:', '        x :int 5', '        return: int', '        calc:', '            return: x', '    ---']),
     ('Dup', ['    Dup:', '        x :int 2', '        x :int 3', '        return: int', '        calc:', '            return: (1)x', '    ---']),
     ('Hval', ['    Hval:', '        return: int', '        value:', '            return: 4', '    ---']),
-    ('Ct', ['    Ct:', '        j :int Hval()', '        return: int', '        calc:', '            return: j', '    ---']),
+    ('Ct', ['    Ct:', '        j :int Hval\\value()', '        return: int', '        calc:', '            return: j', '    ---']),
     ('M1', ['    M1:', '        return: int', '        value:', '            return: 1', '    ---']),
     ('M2', ['    M2:', '        return: int', '        value:', '            return: 2', '    ---']),
     # a named Structure with an until postcondition: its body is the loop, an ordinary call executes it (LMX_semantics 1618);
     # the body is the deeper block after the scalar `return: int`, closed by `until:` at the level of the block (LMX_grammar 459, 557, 593)
-    ('Upto', ['    Upto:', '        n :int 0', '        return: int', '            n := n + 1', '        until: n > 2', '        return: n',
+    ('Upto', ['    Upto:', '        q :@int', '        step:', '            q@ := q@ + 1', '            until: q@ > 2',
               '    ---']),
     ('Dupin', ['    Dupin:', '        a :int 1', '        a :int 2', '        return: int', '        calc:',
                '            return: (0)a * 10 + (1)a', '    ---']),
+    ('Order', ['    Order:', '        a :int 4', '        b :int a + 1', '        return: int', '        calc:', '            return: a * 10 + b', '    ---']),
+    # an unread initial value leaves no trace: Mark keeps a pointer input and an unread declared value that would write it
+    ('Mark', ['    Mark:', '        q :@int', '        one:', '            q@ := q@ + 1', '            return: 1', '        j :int one()', '        return: int', '        calc:', '            return: 7', '    ---']),
 ]
 
 # the groups each cell needs: a group is written only when a cell of the program uses it
 NEEDS = {
     'c08': ['Tri'], 'c10': ['Abc'], 'c11': ['Gl'], 'c12': ['Gl'], 'c13': ['Gv'], 'c16': ['Dup'], 'c17': ['Dup'],
-    'c14': ['Hval', 'Ct'], 'c15': ['Hval', 'Ct'], 'c18': ['M1'], 'c19': ['M1', 'M2'], 'c20': ['Upto'], 'c22': ['Dupin'],
+    'c14': ['Hval', 'Ct'], 'c15': ['Hval', 'Ct'], 'c18': ['M1'], 'c19': ['M1', 'M2'], 'c20': ['Upto'], 'c22': ['Dupin'], 'c23': ['Order'], 'c24': ['Mark'],
 }
 
 # (method, form, statements of the method at 8 spaces, expected value)
@@ -52,7 +55,7 @@ CELLS = [
     ('c02', 'conditional_nested', ['return: 1 ? 0 ? 7 : 8 : 9'], 8),
     ('c03', 'while_zero', ['n :int 0', 'while: 0 < 0', '    n := n + 1', 'return: n'], 0),
     # an anonymous until body: the deeper block after the scalar `n :int 0`, closed by `until:` at its level
-    ('c04', 'until_once', ['n :int 0', '    n := n + 1', 'until: n > 0', 'return: n'], 1),
+    ('c04', 'until_once', ['n :int 0', '---', '    n := n + 1', 'until: n > 0', 'return: n'], 1),
     ('c05', 'break_nearest', ['s :int 0', 'i :int 0', 'while: i < 3', '    j :int 0', '    while: j < 5', '        if: j = 2',
                               '            break', '        j := j + 1', '    s := s + j', '    i := i + 1', 'return: s'], 6),
     ('c06', 'continue_skip', ['i :int 0', 's :int 0', 'while: i < 5', '    i := i + 1', '    if: i = 3', '        continue',
@@ -69,12 +72,15 @@ CELLS = [
     ('c15', 'computed_declared_supplied', ['return: Ct\\calc(j := 9)'], 9),
     ('c16', 'i_name_one', ['return: Dup\\(1)x'], 3),
     ('c17', 'i_name_zero', ['return: Dup\\(0)x'], 2),
-    ('c18', 'callable_pointer_first', ['p :@ @M1\\value', 'return: p()'], 1),
-    ('c19', 'callable_pointer_retarget', ['p :@ @M1\\value', 'p := @M2\\value', 'return: p()'], 2),
-    ('c20', 'until_named_callable', ['return: Upto()'], 3),
-    ('c21', 'continue_in_until', ['n :int 0', 's :int 0', '    n := n + 1', '    if: n = 2', '        continue', '    s := s + n',
+    ('c18', 'callable_pointer_first', ['p :@ @(M1\\value)', 'return: p()'], 1),
+    ('c19', 'callable_pointer_retarget', ['p :@ @(M1\\value)', 'p := @(M2\\value)', 'return: p()'], 2),
+    ('c20', 'until_named_callable', ['n :int 0', 'Upto\\step(@n)', 'return: n'], 3),
+    ('c21', 'continue_in_until', ['n :int 0', 's :int 0', '---', '    n := n + 1', '    if: n = 2', '        continue', '    s := s + n',
                                   'until: n > 3', 'return: s'], 8),
     ('c22', 'i_name_named_actual', ['return: Dupin\\calc((1)a := 9)'], 19),
+    ('c23', 'left_out_names_first', ['return: Order\\calc()'], 45),
+    # an unread left-out input whose initial value would leave a trace: not computed (the author's ruling, 23 December, 10:21)
+    ('c24', 'unread_left_out_no_trace', ['n :int 0', 'Mark\\calc(@n)', 'return: n'], 0),
 ]
 
 

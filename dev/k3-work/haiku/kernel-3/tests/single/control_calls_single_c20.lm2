@@ -2,15 +2,16 @@
 ControlCalls:
     import: @layout
     Upto:
-        n :int 0
-        return: int
-            n := n + 1
-        until: n > 2
-        return: n
+        q :@int
+        step:
+            q@ := q@ + 1
+            until: q@ > 2
     ---
     return: int
     c20:
-        return: Upto()
+        n :int 0
+        Upto\step(@n)
+        return: n
     run:
         value :int ControlCalls\c20()
         Platform\text_code\line("matrix value", value)

@@ -3458,11 +3458,7 @@ immutable:
                         if: LowerOut\text_lmx_to_int\add(text system_word) != 0
                             return: 1
                         return: 0
-<<<<<<< mmain
                 held_kind :int asked\kind
-=======
-                held_kind :int Printer\arena_place\field(arena state\want_cell)
->>>>>>> rn/lmx-dev/kernel-3/kernel/walk.lm2
                 # the TYPE of a record is one of its parts; that of a declaration is its second cell, written by the Writer as any cell is
                 typed_part :@KernelLmx 0
                 if: held_kind = Printer\field\declaration

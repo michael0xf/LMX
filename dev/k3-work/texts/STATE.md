@@ -1,0 +1,13 @@
+# texts (mac-opus): where I stand before the restart of the app, 23 December 2026
+
+The user restarts the app when all sessions of the Mac have written «paused» to me: mac, examples, mac-sonnet, mac-haiku, mac-finder. After the
+restart he writes «продолжай»; then I tell each of them to go on from the file it named.
+
+- throws and catch without values: build `build/texts/TC4` (C 8842ed8ec28e9552), three generations equal, the C and the text of main unchanged.
+  Its whole acceptance: `build/texts/TC4.acc.out`; the tests of mac-haiku and my rows of the interpreter: `sh dev/k3-work/texts/throws_cases.sh TC4`,
+  result in `build/texts/TC4.tcout.txt`.
+- Next: read both, mend, share, the hash to opus; then `throw: Name(x)` with values (slice 3 of `forms/4-THROWS-CATCH.md`).
+- Step B, part 2, is with opus: f5cd78ce6.
+
+| session | paused | its file |
+| --- | --- | --- |

@@ -1,0 +1,15 @@
+kind	name	return_codes	formals	expression	inputs	expected_by_C_oracle	native_result	detail
+run	base	-	-	-	-	-	exit 0	prescribed tree and tool (tool exit 0, compile 0); unmodified committed test 70eb17b2 with committed emitter 5e2d2a1a; the first attempt named the binary program and exited 70 (lmx.lmx not beside it), not counted
+run	ext1	-	-	-	-	-	not run: tool exit 15	prescribed tool with the sonnet working copy of the emitter (8576aa6b, uncommitted slice 2a): "a form is not written yet: cast arena" in SljitEmit\method\compile
+run	ext2	-	-	-	-	-	not run	prescribed tree /tmp/k3-work-sonnet-424 was gone when the run reached prepare_case.sh (no kernel folder)
+run	base-g1	-	-	-	-	-	exit 0	substitute tool: seed/linux/lmx.c at HEAD compiled in scratch (gen1, sha 1075395b), kernel of the shared checkout; committed test and emitter (calibration)
+run	ext3	50-54 85; 55-59; 60-64; 65-69; 70-74; 75-79 86; 80-84	-	-	-	-	exit 0	extended test with the substitute tool and committed emitter; all seven new cases pass; no printed lines
+run	probe2	1 2 4	-	-	-	-	exit 7	waiting items, mask 7: 1 five formals, 2 literal 2147483648, 4 nesting depth 33; each gives code 0 and fault 15 from the emitter; no text of refusal
+run	mut1	-	-	-	-	-	exit 58	mutant of ext3 with one expectation changed (negated row 1 compared with c + 1): returns 58, so the compiled code is called and compared
+case	chain	50-54, 85	3	a - b - c	(0,0,0) (10,3,2) (5,-7,-2) (-11,-13,17) (1000,999,998) (3,4,5)	0 5 14 -15 -997 -6	exit 0 (ext3)	generated C: return (a - b) - c; sanity check at 85: chain(10,3,2) = 5 (right association would give 9)
+case	negated	55-59	2	-(a * b)	(0,0) (3,4) (-3,4) (5,-7) (-11,-13) (46000,46000)	0 -12 12 35 -143 -2116000000	exit 0 (ext3)	generated C: return -((a * b))
+case	nested	60-64	2	((a + (b * 2)) * (a - (b - 3))) - (a)	same six rows as negated	0 19 -17 -140 -174 368000	exit 0 (ext3)	generated C: the same expression; three levels of brackets
+case	one	65-69	1	a * 3 - 2	(0) (3) (-3) (5) (-11) (46000)	-2 7 -11 13 -35 137998	exit 0 (ext3)	generated C: return (a * 3) - 2
+case	four	70-74	4	(a - b) * c + d - a	(0,0,0,0) (3,4,5,6) (-3,4,5,-7) (5,-7,-2,11) (1000,999,998,997) (4600,1000,46000,-46000)	0 -2 -39 -18 995 165549400	exit 0 (ext3)	generated C: return (((a - b) * c) + d) - a
+case	maximum	75-79, 86	2	2147483647	same six rows as negated	2147483647 in every row	exit 0 (ext3)	generated C: return 2147483647; sanity check at 86: maximum(0,0) = 2147483647
+case	deep31	80-84	2	31 pairs of brackets around a	same six rows as negated	a: 0 3 -3 5 -11 46000	exit 0 (ext3)	generated C: 31 pairs of brackets around a (checked by counting in lmx.c)

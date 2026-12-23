@@ -1,0 +1,16 @@
+include: "<stdio.h>"
+
+# The numerals of a program: 0x10 for a double place and 0x20 for a float place. A hexadecimal numeral needs no binary exponent
+# (C99 7.20.1.3 makes it optional). Run prints the value of each place and returns 0 where they are 16 and 32; otherwise 1.
+HexLiteralCheck:
+    import: @layout
+    return: int
+    run:
+        x :double 0x10
+        y :float 0x20
+        c.printf("x = %.17g\n" x)
+        c.printf("y = %.17g\n" (cast: (double) y))
+        if: x != 16.0 || y != 32.0
+            return: 1
+        return: 0
+    ---

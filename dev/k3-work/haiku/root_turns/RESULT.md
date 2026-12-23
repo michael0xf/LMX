@@ -36,14 +36,19 @@ Tree: main at 8289933db (the commit of 20:23) with fifth's kernel files `dev/k3-
 | interpreter_check | 0 | PASS |
 | turn_lent | 0 | PASS |
 | turn_lent_root | 0 | PASS |
-| mail_admit_ends | 0 | **FAIL exit 1** |
+| mail_admit_ends (the original test) | 0 | **FAIL exit 1**; the state version below passes |
 
 `mail_admit_ends` (`tests/mail_admit.lm2`, method `arena_payload_model_answer\ends`): `sys.endturn()` at line 71, then `return: 1` at line 72.
-Under the new turns the next turn runs the method again and returns 1; the test expects 0 (the turn that ended). It needs the same state treatment
-as the two endturn tests. The test is not this folder's and is not changed here.
+Under the new turns the next turn runs the method again and returns 1; the test expects 0 (the turn that ended).
+
+Fixed here with the same state treatment (fifth's request): `mail_admit.lm2` in this folder is the base file of 8289933db with two insertions made by
+`make_mail_admit_state.py`: the module `MailAdmitEndsState` (outside `immutable:`, one place `turns`) and three lines at the entry `ends`. The first turn
+is as before (its question and the `sys.endturn()` of the asked method); the second turn answers 0 at once. Its four rows PASS on the same tree and tool
+(`mail_admit_run.txt`): `mail_admit_ends`, `mail_admit_posts`, `mail_admit_takes`, `mail_admit_skips`, all expected 0.
 
 ## Files
 
 - `endturn_deep.lm2`, `endturn_past_catch.lm2`, `root_turns_three.lm2`: the tests (the two endturn tests are the originals with the state added).
 - `acceptance_rows.tsv`: the three rows.
 - `rt_setup.sh`: makes the tree and the generation-1 tool folder in WSL.
+- `mail_admit.lm2` (the state version of `tests/mail_admit.lm2`), `make_mail_admit_state.py` (makes it from the base), `mail_admit_run.txt` (the four rows run).

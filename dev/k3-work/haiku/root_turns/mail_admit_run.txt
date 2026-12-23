@@ -1,0 +1,8 @@
+# acceptance of the four rows of tests/mail_admit.lm2 (the state version, mail_admit.lm2 of this folder) on the root-turns tree (generation 3 of rt202311)
+=== the acceptance by the tool: /tmp/k3-coder-fast-rt202311/generations/b/3/lmx (dc600006da00ca45…); the sources: /tmp/k3-rt-rt202311/tree/lmx-dev/kernel-3 (99 files of the kernel); 4 cases; 2 at once
+mail_admit_ends            | PASS
+mail_admit_posts           | PASS
+mail_admit_skips           | PASS
+mail_admit_takes           | PASS
+=== 4 of 4 PASS; 0 ran with another exit; 0 not built by TinyCC; 0 refused by the tool; 0 known red; 0 not applicable; the translator's own fault: 0
+RTMA-END

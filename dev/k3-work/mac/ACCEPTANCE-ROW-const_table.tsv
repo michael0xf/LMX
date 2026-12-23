@@ -1,0 +1,3 @@
+const_table_sum	const_table_sum.lm2	ConstTableSumCheck\run	0	file-scope const table of three numbers read in a loop by the L1 run, which returns 0 when the sum is right; L1 text, syntax check only (the form is not written yet)
+const_table_call	const_table_call.lm2	ConstTableCallCheck\run	0	file-scope const table with a function name in a row (Clock ticks read by its C name), called through the table; syntax check only
+const_table_refused	const_table_refused.lm2	ConstTableRefusedCheck\run	15	file-scope const table with a string cell: refused 15 by name; the rule text is a placeholder until the form names it; syntax check only

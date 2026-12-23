@@ -1,0 +1,1 @@
+signature_aliases	signature_aliases.lm2	SignatureAliases\run	0	any number of signature declarations at the root of a file, a name declared twice among them

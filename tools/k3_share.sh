@@ -28,6 +28,9 @@ done
 # the shared checkout follows main: what changed there is taken, what is changed or new here stays as it is
 H=$(git rev-parse HEAD)
 git diff --name-only HEAD | sort > "$T.here"
+# a file changed here AND on main keeps its form of the disk: a later commit of it would take the others' new lines out
+git diff --name-only --no-renames "$H" "$C" | sort | comm -12 - "$T.here" > "$T.both"
+[ -s "$T.both" ] && { echo "CHANGED HERE AND ON MAIN, merge before you commit them:"; sed 's/^/  /' "$T.both"; }
 git diff --name-only --no-renames "$H" "$C" | sort | comm -23 - "$T.here" > "$T.take"
 g reset -q --mixed "$C"
 while IFS= read -r f; do

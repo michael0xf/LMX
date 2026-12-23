@@ -40,3 +40,26 @@
 - `c22` — именованный актуал в пути вызова.
 
 После join125 полная программа (23 ячейки) переводится заново на паре того же коммита.
+
+## Пара ad7049901 (инструмент ad7049901, корень k3-root-haiku-ad7049901-100728; 10:07–10:09)
+
+Семья, 13 ячеек (c01 c02 c03 c05 c06 c07 c08 c10 c11 c12 c13 c16 c17): перевод exit 0, прогон exit 0, расхождений нет.
+Контроль (c01 +1): перевод exit 0, прогон exit 1, одна строка `control_calls_if_else 2`.
+
+Одиночные строки — отказы инструмента, слова:
+
+| строка | exit | слова инструмента |
+|---|---|---|
+| c04 | 11 | a single declaration has one value n (ControlCalls\c04); L1Unit: a cast TYPE that is not one system TYPE name is not written in this slice (at the name cast) |
+| c21 | 11 | a single declaration has one value s (ControlCalls\c21); та же строка L1Unit |
+| c09 | 15 | a form is not written yet: call_method inner (ControlCalls\c09) |
+| c14 | 15 | a form is not written yet: name int (ControlCalls\Hval) |
+| c15 | 15 | a form is not written yet: name int (ControlCalls\Hval) |
+| c18 | 15 | an operation whose operands only a conversion joins p (ControlCalls\c18) |
+| c19 | 15 | то же (ControlCalls\c19) |
+| c20 | 11 | return: takes one value; several are written as a group n (ControlCalls\Upto); та же строка L1Unit |
+| c22 | 15 | operand_field calc (ControlCalls\c22) |
+
+Изменение относительно пары 95a739610 с инструментом 7f54b4715: строка c15 там переводилась и печатала `matrix value 9` (прогон 10:02:02, до смены инструмента в 10:03:44); на ad7049901 отказана в Hval (name int). Остальные отказы совпадают на обоих инструментах (старый прогон семьи 10:00:55).
+
+Прогоны pr2 и pr3 (1004 и 1006) шли на корне 95a739610 с инструментом ad7049901: это не пара, их не учитывать.

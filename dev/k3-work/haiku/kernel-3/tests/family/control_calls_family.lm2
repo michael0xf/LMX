@@ -51,11 +51,6 @@ ControlCalls:
         while: 0 < 0
             n := n + 1
         return: n
-    c04:
-        n :int 0
-            n := n + 1
-        until: n > 0
-        return: n
     c05:
         s :int 0
         i :int 0
@@ -86,11 +81,6 @@ ControlCalls:
         return: 0
     c08:
         return: Tri\tri(3)
-    c09:
-        t :int 3
-        inner:
-            return: t
-        return: inner()
     c10:
         return: Abc\calc(a := 1, 2, 3)
     c11:
@@ -103,15 +93,6 @@ ControlCalls:
         return: Dup\(1)x
     c17:
         return: Dup\(0)x
-    c21:
-        n :int 0
-        s :int 0
-            n := n + 1
-            if: n = 2
-                continue
-            s := s + n
-        until: n > 3
-        return: s
     run:
         value :int 0
         failed :int 0
@@ -126,10 +107,6 @@ ControlCalls:
         value := ControlCalls\c03()
         if: value != 0
             Platform\text_code\line("differs control_calls_while_zero", value)
-            failed := failed + 1
-        value := ControlCalls\c04()
-        if: value != 1
-            Platform\text_code\line("differs control_calls_until_once", value)
             failed := failed + 1
         value := ControlCalls\c05()
         if: value != 6
@@ -146,10 +123,6 @@ ControlCalls:
         value := ControlCalls\c08()
         if: value != 6
             Platform\text_code\line("differs control_calls_recursion", value)
-            failed := failed + 1
-        value := ControlCalls\c09()
-        if: value != 3
-            Platform\text_code\line("differs control_calls_nested_owner_places", value)
             failed := failed + 1
         value := ControlCalls\c10()
         if: value != 123
@@ -174,10 +147,6 @@ ControlCalls:
         value := ControlCalls\c17()
         if: value != 2
             Platform\text_code\line("differs control_calls_i_name_zero", value)
-            failed := failed + 1
-        value := ControlCalls\c21()
-        if: value != 8
-            Platform\text_code\line("differs control_calls_continue_in_until", value)
             failed := failed + 1
         if: failed > 0
             return: 1

@@ -15,8 +15,9 @@ KEY = 'control_calls'
 ROOT = 'ControlCalls'
 CONTROL = 'c01'
 
-# the forms the tool does not write yet: one row each, refused
-SINGLE = {'c14', 'c15', 'c18', 'c19', 'c20', 'c22'}
+# the forms the tool does not write yet, one row each (refused), and c15, which holds only as a single row:
+# its family refuses at the group Hval (name int), while the row of c15 alone translates and prints 9
+SINGLE = {'c04', 'c09', 'c14', 'c15', 'c18', 'c19', 'c20', 'c21', 'c22'}
 
 # the named Structures of the program, in the order of the file; each with its name
 GROUPS = [

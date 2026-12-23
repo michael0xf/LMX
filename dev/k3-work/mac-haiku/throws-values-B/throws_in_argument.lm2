@@ -1,0 +1,53 @@
+include: "<stddef.h>"
+# throws_in_argument (dev/k3-work/texts/forms/4-THROWS-VALUES-TESTS.md, section B, row throws_in_argument): a failing call as the argument of another call, x := twice(read()), under a catch.
+# Rule: a failing call does not return its ordinary result (html/LMX_semantics.en.md:1694), and a failure enters the selected handler point without adding an ordinary call activation (:1723), so twice is not called.
+# Expected: with mode 1, read gives 21, twice gives 42, x = 42 and twice has been called once; with mode 0, read fails, twice is not called (its count stays 1), the handler runs once and x keeps -7.
+# run returns 0 when every check holds; 1 to 6 name the first check that does not.
+ThrowsInArgument:
+    Source:
+        mode :int 1
+        return: int
+        read:
+            throws: Unavailable
+            if: mode = 0
+                throw: Unavailable()
+            return: 21
+    Doubler:
+        value :int
+        calls :int 0
+        return: int
+        twice:
+            calls := calls + 1
+            return: value * 2
+    return: int
+    run:
+        int: x := -7, handled := 0
+        ---
+            Source\mode := 1
+            Doubler\calls := 0
+            x := Doubler\twice(Source\read())
+            catch:
+                Unavailable:
+                    handled := handled + 1
+        ---
+        if: x != 42
+            return: 1
+        if: Doubler\calls != 1
+            return: 2
+        if: handled != 0
+            return: 3
+        x := -7
+        ---
+            Source\mode := 0
+            x := Doubler\twice(Source\read())
+            catch:
+                Unavailable:
+                    handled := handled + 1
+        ---
+        if: Doubler\calls != 1
+            return: 4
+        if: handled != 1
+            return: 5
+        if: x != -7
+            return: 6
+        return: 0

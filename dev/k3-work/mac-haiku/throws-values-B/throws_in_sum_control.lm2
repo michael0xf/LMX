@@ -1,0 +1,40 @@
+include: "<stddef.h>"
+# throws_in_sum_control: the control of throws_in_sum.lm2 with the throws, throw and catch lines taken out. throw is the return of the marker -1 in read; the call is held in r, the handler body runs under an ordinary if: on the marker, and x := read() + 1 runs under an ordinary if: on r not being the marker (the model: throws_propagate_control.lm2).
+# Expected: the same as throws_in_sum.lm2; run returns 0 when every check holds; 1 to 4 name the first check that does not.
+ThrowsInSumControl:
+    Source:
+        mode :int 1
+        return: int
+        read:
+            if: mode = 0
+                return: -1
+            return: 41
+    return: int
+    run:
+        int: x := -7, handled := 0, r := 0
+        ---
+            Source\mode := 1
+            r := Source\read()
+            if: r = -1
+                handled := handled + 1
+            if: r != -1
+                x := r + 1
+        ---
+        if: x != 42
+            return: 1
+        if: handled != 0
+            return: 2
+        x := -7
+        ---
+            Source\mode := 0
+            r := Source\read()
+            if: r = -1
+                handled := handled + 1
+            if: r != -1
+                x := r + 1
+        ---
+        if: handled != 1
+            return: 3
+        if: x != -7
+            return: 4
+        return: 0

@@ -1,0 +1,56 @@
+# tests/throws_value_taken.lm2: throws_value.lm2 with first := -3 (texts' page 4, section A, row 2). The first call fails with SkipGreeting(-3); the outer handler stores the payload in observed, a place of the group, and the second block is not reached.
+# Expected from the rule: observed is -3 and reached is 0.
+# run returns 0 when both hold; 1 if observed is not -3, 2 if reached is not 0.
+include: "<stddef.h>"
+
+GreetingFailures:
+    RetryGreeting
+    SkipGreeting
+
+Greeting:
+    value :int
+    return: int
+    checkedGreeting:
+        throws: copy(@GreetingFailures)
+        if: value = 0
+            throw: RetryGreeting()
+        if: value < 0
+            throw: SkipGreeting(value)
+        return: value
+
+Hello:
+    observed :int 0
+    reached :int 0
+    return: int
+    run:
+        int: first := -3, second := 0
+        ---
+            catch:
+                RetryGreeting:
+                    first := 1
+            ---
+            Greeting\checkedGreeting(first)
+        ---
+            catch:
+                RetryGreeting:
+                    second := 2
+            ---
+            reached := 1
+            Greeting\checkedGreeting(second)
+        catch:
+            badValue :int
+            SkipGreeting:
+                observed := badValue
+        return: first * 10 + second
+
+ThrowsValueTaken:
+    import: @layout
+    return: int
+    run:
+        got :int 0
+        got := Hello\run()
+        if: Hello\observed != -3
+            return: 1
+        if: Hello\reached != 0
+            return: 2
+        return: 0

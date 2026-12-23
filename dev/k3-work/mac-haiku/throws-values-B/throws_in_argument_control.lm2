@@ -1,0 +1,52 @@
+include: "<stddef.h>"
+# throws_in_argument_control: the control of throws_in_argument.lm2 with the throws, throw and catch lines taken out. throw is the return of the marker -1 in read; the call is held in r, and twice is called only under an ordinary if: on r not being the marker (the model: throws_propagate_control.lm2).
+# Expected: the same as throws_in_argument.lm2; run returns 0 when every check holds; 1 to 6 name the first check that does not.
+ThrowsInArgumentControl:
+    Source:
+        mode :int 1
+        return: int
+        read:
+            if: mode = 0
+                return: -1
+            return: 21
+    Doubler:
+        value :int
+        calls :int 0
+        return: int
+        twice:
+            calls := calls + 1
+            return: value * 2
+    return: int
+    run:
+        int: x := -7, handled := 0, r := 0
+        ---
+            Source\mode := 1
+            Doubler\calls := 0
+            r := Source\read()
+            if: r = -1
+                handled := handled + 1
+            if: r != -1
+                x := Doubler\twice(r)
+        ---
+        if: x != 42
+            return: 1
+        if: Doubler\calls != 1
+            return: 2
+        if: handled != 0
+            return: 3
+        x := -7
+        ---
+            Source\mode := 0
+            r := Source\read()
+            if: r = -1
+                handled := handled + 1
+            if: r != -1
+                x := Doubler\twice(r)
+        ---
+        if: Doubler\calls != 1
+            return: 4
+        if: handled != 1
+            return: 5
+        if: x != -7
+            return: 6
+        return: 0

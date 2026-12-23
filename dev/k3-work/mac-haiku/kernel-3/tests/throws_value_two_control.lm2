@@ -1,0 +1,31 @@
+# throws_value_two_control: the control of throws_value_two.lm2 with the throw and catch lines taken out. fail stores its two values in places of its group and returns the marker -1; the catch is an ordinary if: on the marker.
+# Expected, the ordinary way: 10 for value * 2 and 4U for count + 1U, each in its own place. run returns 0 when both hold; 1 if the int place is not 10, 2 if the size_t place is not 4U.
+include: "<stddef.h>"
+
+TwoValuesSourceControl:
+    value :int 5
+    count :size_t 3U
+    failFirst :int 0
+    failSecond :size_t 0U
+    return: int
+    fail:
+        failFirst := value * 2
+        failSecond := count + 1U
+        return: -1
+
+ThrowsValueTwoControl:
+    import: @layout
+    return: int
+    run:
+        gotFirst :int 0
+        gotSecond :size_t 0U
+        marker :int 0
+        marker := TwoValuesSourceControl\fail()
+        if: marker = -1
+            gotFirst := TwoValuesSourceControl\failFirst
+            gotSecond := TwoValuesSourceControl\failSecond
+        if: gotFirst != 10
+            return: 1
+        if: gotSecond != 4U
+            return: 2
+        return: 0

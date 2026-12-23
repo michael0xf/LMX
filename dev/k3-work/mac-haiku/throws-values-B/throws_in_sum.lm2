@@ -1,0 +1,41 @@
+include: "<stddef.h>"
+# throws_in_sum (dev/k3-work/texts/forms/4-THROWS-VALUES-TESTS.md, section B, row throws_in_sum): a failing call inside an expression, x := read() + 1, under a catch.
+# Rule: a failing call does not return its ordinary result (html/LMX_semantics.en.md:1694); a delivered failure selects only its handler, and normal completion continues after the whole catch container (:1696).
+# Expected: with mode 1, read gives 41, x = 42 and the handler does not run; with mode 0, read fails, the handler runs once and x keeps -7.
+# run returns 0 when every check holds; 1 to 4 name the first check that does not.
+ThrowsInSum:
+    Source:
+        mode :int 1
+        return: int
+        read:
+            throws: Unavailable
+            if: mode = 0
+                throw: Unavailable()
+            return: 41
+    return: int
+    run:
+        int: x := -7, handled := 0
+        ---
+            Source\mode := 1
+            x := Source\read() + 1
+            catch:
+                Unavailable:
+                    handled := handled + 1
+        ---
+        if: x != 42
+            return: 1
+        if: handled != 0
+            return: 2
+        x := -7
+        ---
+            Source\mode := 0
+            x := Source\read() + 1
+            catch:
+                Unavailable:
+                    handled := handled + 1
+        ---
+        if: handled != 1
+            return: 3
+        if: x != -7
+            return: 4
+        return: 0

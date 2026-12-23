@@ -1,0 +1,34 @@
+# tests/throws_value_two.lm2: a failure with two values of different TYPEs, int and size_t, given as expressions (texts' page 4, section A, row 3).
+# The page writes the payload as `value * 2 count + 1U`; it is read here as two arguments, (value * 2) and (count + 1U), in the call form of f((1), (2)).
+# Expected from the rule: each value goes to its own place, in the order of the declarations: 10 (value 5 times 2) and 4U (count 3U plus 1U).
+# run returns 0 when both hold; 1 if the int place is not 10, 2 if the size_t place is not 4U.
+include: "<stddef.h>"
+
+TwoValuesSource:
+    value :int 5
+    count :size_t 3U
+    return: int
+    fail:
+        throws: Bad
+        throw: Bad((value * 2), (count + 1U))
+
+ThrowsValueTwo:
+    import: @layout
+    return: int
+    run:
+        gotFirst :int 0
+        gotSecond :size_t 0U
+        ---
+            catch:
+                first :int
+                second :size_t
+                Bad:
+                    gotFirst := first
+                    gotSecond := second
+            ---
+            TwoValuesSource\fail()
+        if: gotFirst != 10
+            return: 1
+        if: gotSecond != 4U
+            return: 2
+        return: 0

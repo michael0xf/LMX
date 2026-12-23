@@ -1,0 +1,59 @@
+# throws_value_taken_control: the control of throws_value_taken.lm2 with the throws, throw and catch lines taken out. As in throws_value_control.lm2, a failure is a marker (-1 for RetryGreeting; -2 for SkipGreeting, with the value in failValue). Each catch is an ordinary if:; the outer one stores the value in observed.
+# Expected, the ordinary way: observed -3 and reached 0. run returns 0 when both hold; 1 if observed is not -3, 2 if reached is not 0.
+include: "<stddef.h>"
+
+GreetingControl:
+    value :int
+    failValue :int 0
+    return: int
+    checkedGreeting:
+        if: value = 0
+            return: -1
+        if: value < 0
+            failValue := value
+            return: -2
+        return: value
+
+HelloControl:
+    observed :int 0
+    reached :int 0
+    return: int
+    run:
+        first :int 0
+        second :int 0
+        skipped :int 0
+        skipValue :int 0
+        got :int 0
+        first := -3
+        ---
+            got := GreetingControl\checkedGreeting(first)
+            if: got = -1
+                first := 1
+                got := GreetingControl\checkedGreeting(first)
+            if: got = -2
+                skipped := 1
+                skipValue := GreetingControl\failValue
+        ---
+        ---
+            if: skipped = 0
+                reached := 1
+                got := GreetingControl\checkedGreeting(second)
+                if: got = -1
+                    second := 2
+                    got := GreetingControl\checkedGreeting(second)
+        ---
+        if: skipped = 1
+            observed := skipValue
+        return: first * 10 + second
+
+ThrowsValueTakenControl:
+    import: @layout
+    return: int
+    run:
+        got :int 0
+        got := HelloControl\run()
+        if: HelloControl\observed != -3
+            return: 1
+        if: HelloControl\reached != 0
+            return: 2
+        return: 0

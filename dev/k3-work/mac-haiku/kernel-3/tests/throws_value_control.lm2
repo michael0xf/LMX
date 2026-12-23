@@ -1,0 +1,51 @@
+# throws_value_control: the control of throws_value.lm2 with the throws, throw and catch lines taken out. A failure is a marker: checkedGreeting returns -1 for RetryGreeting and, for SkipGreeting, stores the value in failValue and returns -2. Each catch becomes an ordinary if: on the marker.
+# Expected, the ordinary way: 12, from the same four calls with each handler once. run returns 0 when Hello gives 12, else 1.
+include: "<stddef.h>"
+
+GreetingControl:
+    value :int
+    failValue :int 0
+    return: int
+    checkedGreeting:
+        if: value = 0
+            return: -1
+        if: value < 0
+            failValue := value
+            return: -2
+        return: value
+
+HelloControl:
+    return: int
+    run:
+        first :int 0
+        second :int 0
+        skipped :int 0
+        got :int 0
+        ---
+            got := GreetingControl\checkedGreeting(first)
+            if: got = -1
+                first := 1
+                got := GreetingControl\checkedGreeting(first)
+            if: got = -2
+                skipped := 1
+        ---
+        ---
+            if: skipped = 0
+                got := GreetingControl\checkedGreeting(second)
+                if: got = -1
+                    second := 2
+                    got := GreetingControl\checkedGreeting(second)
+                if: got = -2
+                    skipped := 1
+        ---
+        return: first * 10 + second
+
+ThrowsValueControl:
+    import: @layout
+    return: int
+    run:
+        got :int 0
+        got := HelloControl\run()
+        if: got != 12
+            return: 1
+        return: 0

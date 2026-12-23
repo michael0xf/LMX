@@ -1,0 +1,15 @@
+throws_value	throws_value.lm2	ThrowsValue\run	0	book block 98 with Hello giving first * 10 + second: 12, each handler once, each call twice
+throws_value_control	throws_value_control.lm2	ThrowsValueControl\run	0	the control of throws_value: markers in place of throws, throw and catch; 12
+throws_value_taken	throws_value_taken.lm2	ThrowsValueTaken\run	0	first := -3: observed is -3 through the outer handler, and the second block is not reached
+throws_value_taken_control	throws_value_taken_control.lm2	ThrowsValueTakenControl\run	0	the control of throws_value_taken: observed -3, reached 0
+throws_value_two	throws_value_two.lm2	ThrowsValueTwo\run	0	an int and a size_t payload, each in its own place in the order of the declarations: 10 and 4U
+throws_value_two_control	throws_value_two_control.lm2	ThrowsValueTwoControl\run	0	the control of throws_value_two: 10 and 4U
+throws_value_before_exit	throws_value_before_exit.lm2	ThrowsValueBeforeExit\run	0	the payload is the local's value at the throw, 7: the arguments are evaluated before the activation is exited
+throws_value_before_exit_control	throws_value_before_exit_control.lm2	ThrowsValueBeforeExitControl\run	0	the control of throws_value_before_exit: 7
+throws_value_depth	throws_value_depth.lm2	ThrowsValueDepth\run	0	the value goes through a method that only declares the name; the outermost catch gets 9
+throws_value_depth_control	throws_value_depth_control.lm2	ThrowsValueDepthControl\run	0	the control of throws_value_depth: 9
+throws_value_rethrow	throws_value_rethrow.lm2	ThrowsValueRethrow\run	0	the inner handler rethrows Bad(badValue + 1); the caller gets 6; the inner handler runs once
+throws_value_rethrow_control	throws_value_rethrow_control.lm2	ThrowsValueRethrowControl\run	0	the control of throws_value_rethrow: innerHandled 1, got 6
+throws_value_shared	throws_value_shared.lm2	ThrowsValueShared\run	0	one place and three handlers: First gets 5, Second gets 7, Third runs with no value
+throws_value_shared_control	throws_value_shared_control.lm2	ThrowsValueSharedControl\run	0	the control of throws_value_shared: 5, 7, 1
+refused_throws_value_many	refused_throws_value_many.lm2	RefusedThrowsValueMany\run	refused:11	a throw with two values into a catch with one place: refused into errors

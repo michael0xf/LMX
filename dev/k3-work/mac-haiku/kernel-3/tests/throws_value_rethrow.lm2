@@ -1,0 +1,40 @@
+# tests/throws_value_rethrow.lm2: a handler that writes throw: of its own name with a value, throw: Bad(badValue + 1); its method declares the name; the caller catches it (texts' page 4, section A, row 6; S 10.3.2, line 1705).
+# Expected from the rule: the caller's place holds 6 (the 5 of the first throw plus 1), and the inner handler runs once (innerHandled is 1), since throwing the same name again proceeds to the enclosing calling context.
+# run returns 0 when both hold; 1 if innerHandled is not 1, 2 if got is not 6.
+include: "<stddef.h>"
+
+RethrowSource:
+    return: int
+    step:
+        throws: Bad
+        throw: Bad(5)
+
+ThrowsValueRethrow:
+    innerHandled :int 0
+    Relay:
+        return: int
+        forward:
+            throws: Bad
+            ---
+                RethrowSource\step()
+                catch:
+                    badValue :int
+                    Bad:
+                        innerHandled := innerHandled + 1
+                        throw: Bad(badValue + 1)
+            ---
+    return: int
+    run:
+        got :int 0
+        ---
+            catch:
+                value :int
+                Bad:
+                    got := value
+            ---
+            Relay\forward()
+        if: innerHandled != 1
+            return: 1
+        if: got != 6
+            return: 2
+        return: 0

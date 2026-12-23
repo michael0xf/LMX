@@ -1,0 +1,51 @@
+# tests/throws_value.lm2: the book's S 10.3.3 example (block 98: GreetingFailures, Greeting, Hello), with Hello giving first * 10 + second (texts' page 4, section A, row 1).
+# Expected from the rule: 12. Each call made with 0 reaches its block's RetryGreeting handler, which sets the local; the call then starts again with the new actual. So each handler runs once and each call is made twice.
+# run returns 0 when Hello gives 12, else 1.
+include: "<stddef.h>"
+
+GreetingFailures:
+    RetryGreeting
+    SkipGreeting
+
+Greeting:
+    value :int
+    return: int
+    checkedGreeting:
+        throws: copy(@GreetingFailures)
+        if: value = 0
+            throw: RetryGreeting()
+        if: value < 0
+            throw: SkipGreeting(value)
+        return: value
+
+Hello:
+    return: int
+    run:
+        int: first := 0, second := 0
+        ---
+            catch:
+                RetryGreeting:
+                    first := 1
+            ---
+            Greeting\checkedGreeting(first)
+        ---
+            catch:
+                RetryGreeting:
+                    second := 2
+            ---
+            Greeting\checkedGreeting(second)
+        catch:
+            badValue :int
+            SkipGreeting:
+                observed :int badValue
+        return: first * 10 + second
+
+ThrowsValue:
+    import: @layout
+    return: int
+    run:
+        got :int 0
+        got := Hello\run()
+        if: got != 12
+            return: 1
+        return: 0

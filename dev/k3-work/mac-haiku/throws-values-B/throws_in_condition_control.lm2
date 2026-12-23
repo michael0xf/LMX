@@ -1,0 +1,68 @@
+include: "<stddef.h>"
+# throws_in_condition_control: the control of throws_in_condition.lm2 with the throws, throw and catch lines taken out. The call is held in r; the if: on the condition runs only when r is not the marker -1, and the handler body runs under an ordinary if: on the marker (the model: throws_propagate_control.lm2).
+# Expected: the same as throws_in_condition.lm2; run returns 0 when every check holds; 1 to 9 name the first check that does not.
+ThrowsInConditionControl:
+    Source:
+        mode :int 1
+        level :int 3
+        return: int
+        read:
+            if: mode = 0
+                return: -1
+            return: level
+    return: int
+    run:
+        int: taken := 0, other := 0, handled := 0, r := 0
+        ---
+            Source\mode := 1
+            Source\level := 3
+            r := Source\read()
+            if: r = -1
+                handled := handled + 1
+            if: r != -1
+                if: r > 2
+                    taken := taken + 1
+                else:
+                    other := other + 1
+        ---
+        if: taken != 1
+            return: 1
+        if: other != 0
+            return: 2
+        if: handled != 0
+            return: 3
+        ---
+            Source\level := 1
+            r := Source\read()
+            if: r = -1
+                handled := handled + 1
+            if: r != -1
+                if: r > 2
+                    taken := taken + 1
+                else:
+                    other := other + 1
+        ---
+        if: taken != 1
+            return: 4
+        if: other != 1
+            return: 5
+        if: handled != 0
+            return: 6
+        ---
+            Source\mode := 0
+            r := Source\read()
+            if: r = -1
+                handled := handled + 1
+            if: r != -1
+                if: r > 2
+                    taken := taken + 1
+                else:
+                    other := other + 1
+        ---
+        if: taken != 1
+            return: 7
+        if: other != 1
+            return: 8
+        if: handled != 1
+            return: 9
+        return: 0

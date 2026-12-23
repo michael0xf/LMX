@@ -138,7 +138,7 @@ CatalogueRows:
         # a number after a tab
         append:
             Printer\state_bytes_count\write(line "\t" 1U)
-            Printer\state_number\decimal(line (cast: (ulonglong) value))
+            Printer\state_number\base_ten(line (cast: (ulonglong) value))
             return: 0
     printer_int:
         field :@PrinterState
@@ -180,7 +180,7 @@ CatalogueRows:
             if: value = Printer\field\composite
                 word := "composite"
             if: word = 0
-                Printer\state_number\decimal(field (cast: (ulonglong) value))
+                Printer\state_number\base_ten(field (cast: (ulonglong) value))
                 return: 0
             Printer\state_bytes_count\write(field word Memory\text\measure(word))
             return: 0

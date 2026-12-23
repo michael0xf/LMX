@@ -33,8 +33,8 @@ CWords:
             return: 4
         if: Rec\register + Rec\static != 6
             return: 5
-        real :int 1
-        decimal :int 2
-        if: real + decimal != 3
+        complex :int 1
+        imaginary :int 2
+        if: complex + imaginary != 3
             return: 6
         return: 0

@@ -166,7 +166,7 @@ immutable:
                     at := at + 1U
                 if: text[at] = '0' && (text[at + 1U] = 'x' || text[at + 1U] = 'X')
                     return: Memory\text_mantissa_scale_to_int\hexadecimal(text + at + 2U mantissa scale)
-                return: Memory\text_mantissa_scale_to_int\decimal(text + at mantissa scale)
+                return: Memory\text_mantissa_scale_to_int\base_ten(text + at mantissa scale)
             ---
         text_mantissa_scale_to_int:
             text :@char
@@ -174,7 +174,7 @@ immutable:
             scale :int
             return: int
             # the spelling is decimal: the exact decimal digits of mantissa * 2^scale stand against its digits
-            decimal:
+            base_ten:
                 digits :@char (cast: (@char) Memory\count_size\allocate(1200U 1U))
                 if: digits = 0
                     return: 0

@@ -36,7 +36,7 @@ GraphDump:
             if: out = 0
                 return: 0
             word\add("structure fields=")
-            decimal\add((cast: (ulonglong) counted\fields(structure)))
+            base_ten\add((cast: (ulonglong) counted\fields(structure)))
             word\add("\n")
             return: walk()
         # The Structures open, each with its next slot and the indent of its lines, on a stack that grows
@@ -130,10 +130,10 @@ GraphDump:
                     character\add(glyphs[(cast: (size_t) (value / scale % radix))])
                     scale := scale / radix
         ---
-        decimal:
-            decimal :ulonglong
+        base_ten:
+            base_ten :ulonglong
             add:
-                value_radix\digits(decimal 10)
+                value_radix\digits(base_ten 10)
         ---
         indent:
             indent :size_t
@@ -231,7 +231,7 @@ GraphDump:
                     word\add("MIX at ")
                     bytes_count\add((cast: (@char) name\storage) + 1U, length(name) - 1U)
                     word\add(" structure fields=")
-                    decimal\add((cast: (ulonglong) counted\fields(tree)))
+                    base_ten\add((cast: (ulonglong) counted\fields(tree)))
                     word\add("\n"),
                     indent_at@ := indent_at@ + 2U
                     return: tree
@@ -249,7 +249,7 @@ GraphDump:
                     bare :@KernelLmx (cast: (@KernelLmx) value)
                     indent\add(indent_at@)
                     word\add("atom parts=")
-                    decimal\add((cast: (ulonglong) counted\fields(bare)))
+                    base_ten\add((cast: (ulonglong) counted\fields(bare)))
                     word\add("\n"),
                     indent_at@ := indent_at@ + 1U
                     return: bare
@@ -270,7 +270,7 @@ GraphDump:
                                 word\add("\" body=structure fields=")
                             ---
                         ---
-                    decimal\add((cast: (ulonglong) counted\fields(body)))
+                    base_ten\add((cast: (ulonglong) counted\fields(body)))
                     word\add("\n"),
                     indent_at@ := indent_at@ + 1U
                     return: body
@@ -297,7 +297,7 @@ GraphDump:
                 word\add("frame head=\"")
                 type_text\add(head)
                 word\add("\" body=structure fields=")
-                decimal\add((cast: (ulonglong) (1U + atoms)))
+                base_ten\add((cast: (ulonglong) (1U + atoms)))
                 word\add("\n")
                 indent\add(indent_at@ + 1U)
                 word\add("atom \"")
@@ -394,9 +394,9 @@ GraphDump:
                 indent\add(at_indent)
                 word\add("Square structure fields=")
                 if: depth > 1U
-                    decimal\add((cast: (ulonglong) extents[0]))
+                    base_ten\add((cast: (ulonglong) extents[0]))
                 else:
-                    decimal\add((cast: (ulonglong) array_first_count\printed(array 0U length(array))))
+                    base_ten\add((cast: (ulonglong) array_first_count\printed(array 0U length(array))))
                 word\add("\n")
                 i :size_t 0U
                 while: i < length(array)
@@ -408,9 +408,9 @@ GraphDump:
                             indent\add(at_indent + d)
                             word\add("Square structure fields=")
                             if: d + 1U < depth
-                                decimal\add((cast: (ulonglong) extents[d]))
+                                base_ten\add((cast: (ulonglong) extents[d]))
                             else:
-                                decimal\add((cast: (ulonglong) array_first_count\printed(array i block)))
+                                base_ten\add((cast: (ulonglong) array_first_count\printed(array i block)))
                             word\add("\n")
                         ---
                         d := d + 1U
@@ -491,7 +491,7 @@ GraphDump:
                 if: Types\item_to_ref_lmx\numeric(typed) = Types\arena_to_ref_lmx\signed_class(arena) && record_width\negative(place width) != 0
                     all :ulonglong ((cast: (ulonglong) -1) >> (64U - 8U * width))
                     magnitude := ((cast: (ulonglong) 0) - magnitude) & all
-                decimal\add(magnitude)
+                base_ten\add(magnitude)
         ---
         record_width:
             record :@byte
@@ -681,7 +681,7 @@ GraphDump:
                         if: Types\item_to_ref_lmx\numeric(target) = Types\arena_to_ref_lmx\signed_class(arena) && record_width\negative(literal bytes) != 0
                             word\add("-")
                             value := ((cast: (ulonglong) 0) - value) & ((cast: (ulonglong) -1) >> (64U - 8U * bytes))
-                        decimal\add(value)
+                        base_ten\add(value)
                     ---
                 suffix()
             suffix:
@@ -755,7 +755,7 @@ GraphDump:
                         while: i < length(shape)
                             word\add("[")
                             if: Records\value\type_of((cast: (@byte) axes[i])) = Types\arena_to_ref_lmx\size(arena)
-                                decimal\add((cast: (ulonglong) (cast: (@size_t) axes[i])@))
+                                base_ten\add((cast: (ulonglong) (cast: (@size_t) axes[i])@))
                             word\add("]")
                             i := i + 1U
                         current := (cast: (@KernelLmx) (type_fields\target)@)

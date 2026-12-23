@@ -625,7 +625,7 @@ immutable:
             return: int
             descriptors:
                 @KernelLmx:
-                    decimal := Types\arena_to_ref_lmx\written_decimal(arena)
+                    base_ten := Types\arena_to_ref_lmx\written_decimal(arena)
                     hex := Types\arena_to_ref_lmx\hex(arena)
                     octal := Types\arena_to_ref_lmx\octal(arena)
                     quoted := Types\arena_to_ref_lmx\quoted(arena)
@@ -635,12 +635,12 @@ immutable:
                 i :size_t 0U
                 while: i < 6U
                     whole :@KernelLmx Literal\arena_spelled\system(arena Literal\integer_spelling\of(i))
-                    missing := missing || Types\arena_family_target\literal(arena decimal whole) = 0 || Types\arena_family_target\literal(arena hex whole) = 0 || Types\arena_family_target\literal(arena octal whole) = 0
+                    missing := missing || Types\arena_family_target\literal(arena base_ten whole) = 0 || Types\arena_family_target\literal(arena hex whole) = 0 || Types\arena_family_target\literal(arena octal whole) = 0
                     i := i + 1U
                 i := 0U
                 while: i < 3U
                     floating :@KernelLmx Literal\arena_spelled\system(arena Literal\floating_spelling\of(i))
-                    missing := missing || Types\arena_family_target\literal(arena decimal floating) = 0 || Types\arena_family_target\literal(arena hex floating) = 0
+                    missing := missing || Types\arena_family_target\literal(arena base_ten floating) = 0 || Types\arena_family_target\literal(arena hex floating) = 0
                     i := i + 1U
                 return: missing || Types\arena_family_target\literal(arena, quoted, Types\arena_to_ref_lmx\character(arena)) = 0 || Types\arena_family_target\literal(arena, quoted, Literal\arena_spelled\system(arena "wchar_t")) = 0 || Literal\arena_to_ref_lmx\wide_characters(arena) = 0
         ---

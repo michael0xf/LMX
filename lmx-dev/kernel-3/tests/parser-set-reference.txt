@@ -819,7 +819,7 @@ tests/parser/imported/02-lingvamyxa/tests/l1/p0_mix_string_boundary.lmxstructure
       atom "survives"
   frame head="end" body=structure fields=1
     atom "root"
-== 128 48 3626 0 0 0 0 0 0
+== 128 48 3605 0 0 0 0 0 0
 tests/parser/imported/01-old-worked/tests/t0.lmxstructure fields=6
   MIX structure fields=1
     frame head="style" body=structure fields=1
@@ -894,9 +894,8 @@ tests/parser/imported/01-old-worked/tests/t0.lmxstructure fields=6
             atom ":"
             atom "real"
         structure fields=1
-          frame head="moisture" body=structure fields=2
-            atom ":"
-            atom "decimal"
+          frame head="decimal" body=structure fields=1
+            atom "moisture"
       frame head="rows" body=structure fields=20
         atom "1"
         atom "`north field`"
@@ -926,7 +925,7 @@ tests/parser/imported/01-old-worked/tests/t0.lmxstructure fields=6
   MIX structure fields=1
     frame head="end" body=structure fields=1
       atom "system"
-== 129 51 3487 0 0 0 0 0 0
+== 129 51 3466 0 0 0 0 0 0
 tests/parser/imported/01-old-worked/tests/test4.lmxstructure fields=6
   MIX structure fields=1
     frame head="style" body=structure fields=1
@@ -993,9 +992,8 @@ tests/parser/imported/01-old-worked/tests/test4.lmxstructure fields=6
             atom ":"
             atom "real"
         structure fields=1
-          frame head="moisture" body=structure fields=2
-            atom ":"
-            atom "decimal"
+          frame head="decimal" body=structure fields=1
+            atom "moisture"
       MIX structure fields=1
         frame head="end" body=structure fields=1
           atom "green"

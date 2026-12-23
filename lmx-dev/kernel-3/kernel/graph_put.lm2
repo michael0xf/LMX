@@ -12,7 +12,7 @@ include: "<stdint.h>"
 # route than a slot (a parent, a pointer, a name) is made where it is met, after GraphPut\put_above\met, and stands in no slot; a cell whose
 # parent is not the Structure open is made after GraphPut\put_above\under. A parent is given by a number: -2 none, -3 the root of the arena,
 # else the object of that number. A TYPE is a number: 0..32 the TYPE at that offset of the namespace of the system TYPEs, in the canonical
-# order of its spellings; 33..61 a primary, in the order of arena_held_index below; from 100, the description the code holds at that number
+# order of its spellings; 33..61 a primary, in the order of arena_held_index below; 62 the TYPE at offset 33 (`decimal`) and 63 its numeric class; from 100, the description the code holds at that number
 # less 100. A command that fails counts one in the failed of the state and changes nothing else; the code asks the count once, at its end.
 # The state itself is the record GraphPutState. A command is named by its act, never by a word that names a system TYPE.
 # The cell is made by the constructors of the kernel alone (Records, Graph, Names, Types, Arrays, Memory): a command stands here for what no
@@ -174,6 +174,11 @@ immutable:
                     return: Types\arena_to_ref_lmx\floating_class(arena)
                 if: index = 61U
                     return: Types\arena_to_ref_lmx\opaque_class(arena)
+                if: index = 62U
+                    spelled_roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
+                    return: Types\system_types_offset\description(spelled_roots\types 33U)
+                if: index = 63U
+                    return: Types\arena_to_ref_lmx\decimal_class(arena)
                 if: index < 100U
                     return: 0
                 return: (cast: (@KernelLmx) held[index - 100U])

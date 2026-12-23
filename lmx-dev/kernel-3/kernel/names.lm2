@@ -100,6 +100,10 @@ immutable:
             intern:
                 if: arena = 0 || arena\root = 0 || (bytes = 0 && count != 0U)
                     return: 0
+                # the word of the system TYPE `decimal`, met: the roots remember it (layout.lm2, decimal_written)
+                if: count = 7U && bytes[0] = 'd' && bytes[1] = 'e' && bytes[2] = 'c' && bytes[3] = 'i' && bytes[4] = 'm' && bytes[5] = 'a' && bytes[6] = 'l'
+                    met :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
+                    met\decimal_written := met\decimal_class
                 found :@KernelLmx find()
                 if: found != 0
                     return: found

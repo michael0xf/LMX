@@ -115,9 +115,9 @@ SyntaxCheck:
             if: state\digits = 0
                 Memory\address\free(state)
                 return: 1
-            Printer\state_number\decimal(state (cast: (ulonglong) document\line))
+            Printer\state_number\base_ten(state (cast: (ulonglong) document\line))
             Printer\state_bytes_count\write(state ":" 1U)
-            Printer\state_number\decimal(state (cast: (ulonglong) document\column))
+            Printer\state_number\base_ten(state (cast: (ulonglong) document\column))
             Printer\state_bytes_count\write(state ": " 2U)
             message :@char document\message
             if: message != 0

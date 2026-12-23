@@ -304,10 +304,10 @@ immutable:
                     return: Numbers\text_count_exact_to_int\hexadecimal(text count negative coefficient exponent)
                 if: kind != 4 && kind != 5
                     return: 0
-                return: Numbers\text_count_exact_to_int\decimal(text count negative coefficient exponent)
+                return: Numbers\text_count_exact_to_int\base_ten(text count negative coefficient exponent)
             # a decimal fraction or exponent form, exactly: the digits with a point or an exponent, a minus
             # before them read too, for the value form of a result that a computation made negative
-            decimal:
+            base_ten:
                 negative@ := 0
                 coefficient@ := 0ULL
                 exponent@ := 0

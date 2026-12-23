@@ -1,0 +1,6 @@
+translation exit 15 in 13 s
+REFUSED-15: test (a check that the build-test phase would execute) tool: exit 15 
+===TOOLOUT
+test (a check that the build-test phase would execute)
+tool: exit 15
+===END

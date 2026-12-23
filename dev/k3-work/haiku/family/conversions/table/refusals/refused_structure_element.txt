@@ -1,0 +1,7 @@
+translation exit 15 in 33 s
+REFUSED-15: a form is not written yet: a copy into an element of an Array of Structures held by value takes a declared Structure or another element 0 in RefusedStructureElement\run 
+===TOOLOUT
+a form is not written yet: a copy into an element of an Array of Structures held by value takes a declared Structure or another element 0
+in RefusedStructureElement\run
+tool: exit 15
+===END

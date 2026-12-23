@@ -1,0 +1,7 @@
+translation exit 15 in 47 s
+REFUSED-15: a form is not written yet: a counted step of a value p in WalkV3RefusedP2Pointer\run 
+===TOOLOUT
+a form is not written yet: a counted step of a value p
+in WalkV3RefusedP2Pointer\run
+tool: exit 15
+===END

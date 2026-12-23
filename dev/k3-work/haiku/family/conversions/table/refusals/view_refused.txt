@@ -1,0 +1,7 @@
+translation exit 15 in 15 s
+REFUSED-15: a form is not written yet: a view is taken of a Structure or an Array x in ViewRefused\run 
+===TOOLOUT
+a form is not written yet: a view is taken of a Structure or an Array x
+in ViewRefused\run
+tool: exit 15
+===END

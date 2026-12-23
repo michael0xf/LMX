@@ -1,0 +1,7 @@
+translation exit 15 in 12 s
+REFUSED-15: a form is not written yet: a field behind a returned pointer n in PointerReturnField\run 
+===TOOLOUT
+a form is not written yet: a field behind a returned pointer n
+in PointerReturnField\run
+tool: exit 15
+===END

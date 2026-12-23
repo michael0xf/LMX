@@ -1,0 +1,7 @@
+translation exit 15 in 11 s
+REFUSED-15: a form is not written yet: array_of_structure pp in Cell\calc 
+===TOOLOUT
+a form is not written yet: array_of_structure pp
+in Cell\calc
+tool: exit 15
+===END

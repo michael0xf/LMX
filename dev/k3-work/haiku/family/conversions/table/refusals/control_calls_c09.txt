@@ -1,0 +1,7 @@
+translation exit 15 in 12 s
+REFUSED-15: a form is not written yet: call_method inner in ControlCalls\c09 
+===TOOLOUT
+a form is not written yet: call_method inner
+in ControlCalls\c09
+tool: exit 15
+===END

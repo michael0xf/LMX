@@ -1,0 +1,7 @@
+translation exit 15 in 13 s
+REFUSED-15: a form is not written yet: throws expression (a call that can fail inside a larger expression) fail in RefusedThrowsExpression\run 
+===TOOLOUT
+a form is not written yet: throws expression (a call that can fail inside a larger expression) fail
+in RefusedThrowsExpression\run
+tool: exit 15
+===END

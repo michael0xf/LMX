@@ -1,0 +1,7 @@
+translation exit 15 in 12 s
+REFUSED-15: a form is not written yet: an Array field with a written value in a Structure held by value is not filled yet name in RefusedArrayFieldText\run 
+===TOOLOUT
+a form is not written yet: an Array field with a written value in a Structure held by value is not filled yet name
+in RefusedArrayFieldText\run
+tool: exit 15
+===END

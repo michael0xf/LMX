@@ -1,0 +1,7 @@
+translation exit 15 in 12 s
+REFUSED-15: a form is not written yet: an operation whose operands only a conversion joins p in ControlCalls\c18 
+===TOOLOUT
+a form is not written yet: an operation whose operands only a conversion joins p
+in ControlCalls\c18
+tool: exit 15
+===END

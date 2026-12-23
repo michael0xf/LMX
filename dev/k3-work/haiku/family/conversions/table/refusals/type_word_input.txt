@@ -1,0 +1,7 @@
+translation exit 15 in 14 s
+REFUSED-15: an input of the group has no TYPE text for the header of its functions at the name short 
+===TOOLOUT
+an input of the group has no TYPE text for the header of its functions
+at the name short
+tool: exit 15
+===END

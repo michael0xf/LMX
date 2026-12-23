@@ -1,0 +1,7 @@
+translation exit 15 in 16 s
+REFUSED-15: a form is not written yet: call_method run in the root of the file: the code of the root, R0 
+===TOOLOUT
+a form is not written yet: call_method run
+in the root of the file: the code of the root, R0
+tool: exit 15
+===END

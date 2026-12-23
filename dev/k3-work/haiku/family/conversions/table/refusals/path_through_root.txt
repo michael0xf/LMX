@@ -1,0 +1,7 @@
+translation exit 15 in 11 s
+REFUSED-15: a form is not written yet: a path through a pointer field of the graph a in PathThroughRoot\run 
+===TOOLOUT
+a form is not written yet: a path through a pointer field of the graph a
+in PathThroughRoot\run
+tool: exit 15
+===END

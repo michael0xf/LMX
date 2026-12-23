@@ -1,0 +1,7 @@
+translation exit 15 in 12 s
+REFUSED-15: a form is not written yet: the field is a declaration that is not one record link in PointerFieldInitial\run 
+===TOOLOUT
+a form is not written yet: the field is a declaration that is not one record link
+in PointerFieldInitial\run
+tool: exit 15
+===END

@@ -1,5 +1,34 @@
 # haiku state note (22 December 2026, after the random source group)
 
+## 23 December 2026, pause for the move (state for the next session)
+
+Opus asked for READY with the hash, then GO ON. Nothing of mine runs; no WSL process of mine is alive.
+
+Shared on main (mine, today): 8d07dd348 (arithmetic rule instead of the 76 rows of the conversion table; generations equal; child, conversion_rule, conversions PASS on the rule root; arena memory at start 69961 -> 63225 bytes); c617237ad (matrix over all ordered pairs, 1200 cells, 0 differs, control catches a wrong cell; places on 06613c4ca; the refusals of 36 acceptance rows with refused:15). The hash of the latest share is in the READY line.
+
+Done today:
+- Matrix over all pairs on the rule tool: family/conversions/table/matrix/out-rule-tool (summary.tsv and every full output); control in out-control (differs=1).
+- On the shared tool 06613c4ca the matrix is refused («no route»), as expected: the rule is not in the common tree yet.
+- Places on 06613c4ca: family/conversions/results/places-06613c4ca (19 ok; 4 wrong: PArrInPos, PArrInName, PArrInFrame, PArrResult; 27 refused by name).
+- Refusals of the 36 acceptance rows with refused:15 on 06613c4ca: family/conversions/table/refusals-06613c4ca.tsv and refusals/<case>.txt (the translator's own words per row).
+- NUMBERS-A (for mac-numbers): 16 compiles (decContext, decQuad, decNumber, decimal128; Linux TinyCC 0.9.27 and the win32 cross TinyCC; plain and -Wall), all exit 0, no messages. Sent; delivery not confirmed by the bridge.
+- Memory red (tests/memory.lm2 exit 139): reproduced on the rule tool (run /tmp/k3-family/mem-rule-141153: lmx, lmx.c, lmx.lmx, run.err). An instrumented copy (trace at each function head) did not fail: it was stopped by the 300 s timeout at 3.9 GB of trace, mostly text parsing. My earlier reading of a loop was wrong; the trace does not show the place.
+
+Found by reading (Opus): width_rank (int) is a bare number among the cells of a TYPE record; every cell of such a record is a pointer for the ownership walk (ownership.lm2:245-263), so 64 or 128 is taken as an address: 139 in memory and in the other arena-opening cases; join_index: exit 6.
+
+Not done (the mend, after GO ON; about 40 minutes with the checks):
+- (1) layout.lm2: width_rank :@int, as bytes :@size_t beside it.
+- (2) types.lm2 fill (the maker around line 579 of 06613c4ca) and the maker around line 233: fields\width_rank set to a cell that holds 0; check frame_types.lm2:44 (a record made by Records...create).
+- (3) spelled_numeric\mark: write the int into an arena cell (Records\arena_description_source\write with an int type) only where the rank is not 0.
+- (4) arithmetic_rank: 0 where the pointer is 0 (or the cell holds 0), else the cell's int.
+- Check who copies a TYPE record field by field: ownership.lm2:241-310, graph_transfer.lm2:230-242.
+- Then join_index first; generations; cases memory, refused_test_no_input, refused_test_of_requirement, test_of_requirement, child, conversions, conversion_rule, collect*, retention*, physical, pair. Then share and send the hash to Opus.
+- Opus's list «not written yet»: table dev/k3-work/haiku/NOT-WRITTEN-YET-20261223.md. Inputs: refusals-06613c4ca.tsv (36 rows); finder's note(state) list dev/k3-work/finder/NOTE-STATE-LIST.md (289 calls: walk 278, unit 11, unit_declarations 0); EXAMPLES-LM2-LIST.md (129 .lm2: kernel-3 15, programs 114). The reading of the book's sentence is mine.
+
+WSL runs kept (VM, /tmp): /tmp/k3-family/mem-rule-141153 (the 139 product); /tmp/k3-coder-fast-haiku-rule3-135555 (generations of the rule tool, b/3 = the matrix tool, FAST-DONE, acceptance 3 of 3); /tmp/k3-root-haiku-rule2-134756 (main 06613c4ca plus my rule files); /tmp/k3-root-haiku-main-140258 (main 06613c4ca).
+Removed today: the run folders rp-, rr-, mx-, mem-base/new, and the 3.9 GB trace folder.
+Older roots /tmp/k3-root-haiku-* (about 40, from 22 December and earlier) remain; each comes from git archive and can be removed on request.
+
 Shared on main (mine): 182a57643 (parser_service, definition_collision_check, parser_stream); 5f63afbc8 (builder_pair); dfef8f097 (p0_right_tail); b910df996 (13 colon records); 68530b1cc (parser_random with the restored literals and the diagnostic block, red; colon_14_type_T); 6476a2b89 (colon_02_assign, colon_03_double_colon); 3365691e4 (this note); ba69d9024 (parser_parallel Reader version, RED: exit 4, fifth has it; and the p0_colon copy named as held); f791ebe56 (colon_e9_call, colon_e12_comma; source: group in parser_random, red).
 
 Held in my folder, not on the kernel tree:

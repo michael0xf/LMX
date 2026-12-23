@@ -1,0 +1,7 @@
+translation exit 15 in 15 s
+REFUSED-15: a registry that holds a method beside a declaration line in immutable\prototype 
+===TOOLOUT
+a registry that holds a method beside a declaration line
+in immutable\prototype
+tool: exit 15
+===END

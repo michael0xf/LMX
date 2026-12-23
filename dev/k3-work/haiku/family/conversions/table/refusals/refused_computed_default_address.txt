@@ -1,0 +1,7 @@
+translation exit 15 in 11 s
+REFUSED-15: a form is not written yet: the address of a method whose input has a computed declared value: a reference does not pass the mask of the inputs left out yet total in RefusedComputedDefaultAddress\run 
+===TOOLOUT
+a form is not written yet: the address of a method whose input has a computed declared value: a reference does not pass the mask of the inputs left out yet total
+in RefusedComputedDefaultAddress\run
+tool: exit 15
+===END

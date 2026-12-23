@@ -1,0 +1,7 @@
+translation exit 15 in 47 s
+REFUSED-15: a form is not written yet: call_method first in MethodTableByPath\run 
+===TOOLOUT
+a form is not written yet: call_method first
+in MethodTableByPath\run
+tool: exit 15
+===END

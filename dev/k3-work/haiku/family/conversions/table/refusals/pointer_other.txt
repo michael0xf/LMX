@@ -1,0 +1,7 @@
+translation exit 15 in 15 s
+REFUSED-15: a form is not written yet: a pointer place takes a target of its Model's own layout: this one is not told to be one a in PointerOther\run 
+===TOOLOUT
+a form is not written yet: a pointer place takes a target of its Model's own layout: this one is not told to be one a
+in PointerOther\run
+tool: exit 15
+===END

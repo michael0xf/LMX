@@ -1,0 +1,7 @@
+translation exit 15 in 30 s
+REFUSED-15: a form is not written yet: a pointer place takes a target of its Model's own layout: this one is not told to be one Same in RefusedSameFieldsReturn\g\go 
+===TOOLOUT
+a form is not written yet: a pointer place takes a target of its Model's own layout: this one is not told to be one Same
+in RefusedSameFieldsReturn\g\go
+tool: exit 15
+===END

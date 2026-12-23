@@ -16,3 +16,5 @@ dl_18_dyn_assign_five	dl_18_dyn_assign_five.lm2	DeclDynAssignFive\run	0	nested r
 in_07_2d_same	in_07_2d_same.lm2	InTwoDSame\run	0	nested rows and a written list
 array_list_self	array_list_self.lm2	ArrayListSelf\run	0	a list reads the Array it assigns
 nested_whole	nested_whole.lm2	NestedWhole\run	0	nested Structures assigned whole by a path
+group_fill	group_fill.lm2	GroupFill\run	0	a single value fills an Array place of a group
+nested_count	nested_count.lm2	NestedCount\run	refused:11	different numbers of fields

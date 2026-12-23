@@ -1422,6 +1422,9 @@ immutable:
                 arena :@KernelArena state\arena
                 into :@KernelLmx Walk\state_data_to_ref_lmx\node(state cell)
                 from :@KernelLmx Walk\state_data_to_ref_lmx\node(state cell + 1U)
+                # «Place count, shape and admission are checked before writing» (LMX_semantics #group-assign)
+                if: into != 0 && from != 0 && length(into) != length(from)
+                    return: Walk\state_rule_to_int\refuse(state "the two Structures have different numbers of fields")
                 if: into = 0 || from = 0 || Walk\state_layout_to_int\differs(state into from) != 0
                     return: Walk\state_form_to_int\note(state "a Structure assigned whole by a path")
                 duplicate :@KernelLmx Walk\state_text_text_to_ref_lmx\library(state "Arrays" "duplicate_fields_to_ref_lmx")
@@ -1839,9 +1842,28 @@ immutable:
                     if: done = 5
                         arrays[i] := 3
                         done := 0
+                    if: done = 6
+                        arrays[i] := 4
+                        done := 0
                     i := i + 1U
                 i := 0U
                 while: i < places && done = 0
+                    if: arrays[i] = 4
+                        filled_found :@KernelLmx state\found
+                        filled_wanted :@KernelLmx state\wanted
+                        filled_type :@KernelLmx 0
+                        state\wanted := Names\arena_slot\lookup(state\arena (cast: (@@) slots[i]))
+                        state\found := 0
+                        if: state\wanted != 0 && Walk\state_to_int\find(state) = 1
+                            filled_type := state\found
+                        state\wanted := filled_wanted
+                        state\found := filled_found
+                        if: filled_type = 0
+                            done := Walk\state_form_to_int\note(state "group_place_type")
+                        else:
+                            done := Walk\state_array_fill_to_int\filled(state filled_type (cast: (@@) slots[i]) (cast: (@@) slots[places + i]) base + i + 1U indent text)
+                        i := i + 1U
+                        continue
                     if: arrays[i] = 3
                         kept_found :@KernelLmx state\found
                         kept_wanted :@KernelLmx state\wanted
@@ -1919,7 +1941,11 @@ immutable:
                 place_type :@KernelLmx shown\type
                 if: Walk\state_route_into_to_int\routed_into(state place_type value) = 0
                     if: Walk\state_route_into_to_int\filling(state place_type value) != 0
-                        return: Walk\state_form_to_int\note(state "a value at the right of an Array fills it")
+                        # a single value for an Array place is held before the first store and fills it then
+                        kept_one :int Walk\state_array_fill_to_int\held(state place_type place value serial indent text)
+                        if: kept_one != 0
+                            return: kept_one
+                        return: 6
                     return: Walk\state_rule_to_int\refuse(state "the conversion table has no route from the TYPE of the value to the TYPE of the place")
                 if: Walk\arena_type_to_int\array(arena place_type) != 0 && Walk\arena_type_to_int\pointer(arena place_type) = 0
                     fields :@KernelTypeFields (cast: (@KernelTypeFields) place_type\storage)
@@ -1936,7 +1962,10 @@ immutable:
                         state\wanted := wanted
                         state\found := value_found
                         if: Walk\state_array_scalar_to_int\written(state value value_type) != 0
-                            return: Walk\state_form_to_int\note(state "a value at the right of an Array fills it")
+                            kept_word :int Walk\state_array_fill_to_int\held(state place_type place value serial indent text)
+                            if: kept_word != 0
+                                return: kept_word
+                            return: 6
                     asked :int 0
                     converted :int 0
                     # the lengths are of the DECLARED TYPEs of the two names

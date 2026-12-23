@@ -155,7 +155,7 @@ immutable:
                 if: index = 51U
                     return: Types\arena_to_ref_lmx\name(arena)
                 if: index = 52U
-                    return: Types\arena_to_ref_lmx\decimal(arena)
+                    return: Types\arena_to_ref_lmx\written_decimal(arena)
                 if: index = 53U
                     return: Types\arena_to_ref_lmx\hex(arena)
                 if: index = 54U

@@ -1,0 +1,94 @@
+# failures that carry values (html LMX_semantics, 10.3.2 and 10.3.3, block 98): the arguments of `throw:` go into the places declared in the DATA of the catch, in their order. The program returns the number of the first thing that does not hold
+ValuesGreetingFailures:
+    RetryGreeting
+    SkipGreeting
+
+ValuesGreeting:
+    value :int
+    return: int
+    checkedGreeting:
+        throws: copy(@ValuesGreetingFailures)
+        if: value = 0
+            throw: RetryGreeting()
+        if: value < 0
+            throw: SkipGreeting(value)
+        return: value
+
+# the program of the book; what it observed is given back
+ValuesHello:
+    start :int
+    return: int
+    run:
+        int: first := start, second := 0, seen := 0
+        ---
+            catch:
+                RetryGreeting:
+                    first := 1
+            ---
+            ValuesGreeting\checkedGreeting(first)
+        ---
+            catch:
+                RetryGreeting:
+                    second := 2
+            ---
+            ValuesGreeting\checkedGreeting(second)
+        seen := first * 10 + second
+        catch:
+            badValue :int
+            SkipGreeting:
+                observed :int badValue
+                seen := observed
+        return: seen
+
+# two values of different TYPEs, computed at the throw
+ValuesPair:
+    amount :int
+    count :size_t
+    return: int
+    check:
+        throws: Bad
+        doubled :int amount * 2
+        if: amount > 3
+            doubled := doubled + 1
+            throw: Bad(doubled count + 1U)
+        return: amount
+
+# a method that only declares the failure hands its value on
+ValuesMiddle:
+    amount :int
+    return: int
+    pass:
+        throws: copy(@(ValuesPair\check\throws))
+        return: ValuesPair\check(amount 7U)
+
+ThrowsValues:
+    import: @layout
+    return: int
+    run:
+        if: ValuesHello\run(0) != 12
+            return: 1
+        if: ValuesHello\run(-3) != -3
+            return: 2
+        left :int 0
+        right :size_t 0U
+        kept :int 5
+        kept := ValuesPair\check(4 2U)
+        catch:
+            shown :int
+            many :size_t
+            Bad:
+                left := shown
+                right := many
+        if: left != 9 || right != 3U || kept != 5
+            return: 3
+        ---
+            kept := ValuesMiddle\pass(10)
+            catch:
+                deep :int
+                deepest :size_t
+                Bad:
+                    left := deep
+                    right := deepest
+        if: left != 21 || right != 8U || kept != 5
+            return: 4
+        return: 0

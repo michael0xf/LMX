@@ -1,0 +1,82 @@
+include: "<stddef.h>"
+# throws_in_two_control: the control of throws_in_two.lm2 with the throws, throw and catch lines taken out. Each throw is the return of the marker -1 in its method. first is called into a; second is called only when a is not the marker, into b; each handler body runs under an ordinary if: on its marker (the model: throws_propagate_control.lm2).
+# The states, firstMode and secondMode, are in ThrowsInTwoControlState, a Structure of its own without methods, as in throws_in_two.lm2.
+# Expected: the same as throws_in_two.lm2: x = 42 with nothing failing; with first failing, FirstFailed's body runs once and x keeps -7; with second failing, SecondFailed's body runs once and x keeps -7. run returns 0 when every check holds; 1 to 9 name the first check that does not.
+ThrowsInTwoControlState:
+    firstMode :int 1
+    secondMode :int 1
+
+ThrowsInTwoControl:
+    return: int
+    Source:
+        return: int
+        first:
+            if: ThrowsInTwoControlState\firstMode = 0
+                return: -1
+            return: 20
+        second:
+            if: ThrowsInTwoControlState\secondMode = 0
+                return: -1
+            return: 22
+    run:
+        int: x := -7, firstHandled := 0, secondHandled := 0, a := 0, b := 0
+        ---
+            ThrowsInTwoControlState\firstMode := 1
+            ThrowsInTwoControlState\secondMode := 1
+            a := Source\first()
+            if: a = -1
+                firstHandled := firstHandled + 1
+            if: a != -1
+                b := Source\second()
+                if: b = -1
+                    secondHandled := secondHandled + 1
+                if: b != -1
+                    x := a + b
+        ---
+        if: x != 42
+            return: 1
+        if: firstHandled != 0
+            return: 2
+        if: secondHandled != 0
+            return: 3
+        x := -7
+        ---
+            ThrowsInTwoControlState\firstMode := 0
+            ThrowsInTwoControlState\secondMode := 1
+            a := Source\first()
+            if: a = -1
+                firstHandled := firstHandled + 1
+            if: a != -1
+                b := Source\second()
+                if: b = -1
+                    secondHandled := secondHandled + 1
+                if: b != -1
+                    x := a + b
+        ---
+        if: firstHandled != 1
+            return: 4
+        if: secondHandled != 0
+            return: 5
+        if: x != -7
+            return: 6
+        x := -7
+        ---
+            ThrowsInTwoControlState\firstMode := 1
+            ThrowsInTwoControlState\secondMode := 0
+            a := Source\first()
+            if: a = -1
+                firstHandled := firstHandled + 1
+            if: a != -1
+                b := Source\second()
+                if: b = -1
+                    secondHandled := secondHandled + 1
+                if: b != -1
+                    x := a + b
+        ---
+        if: firstHandled != 1
+            return: 7
+        if: secondHandled != 1
+            return: 8
+        if: x != -7
+            return: 9
+        return: 0

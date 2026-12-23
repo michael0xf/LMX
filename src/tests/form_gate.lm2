@@ -899,7 +899,7 @@ FormGate:
                 return: 3
             if: Records\value\type_of(value) = Types\arena_to_ref_lmx\literal_spelling(arena)
                 return: 4
-            if: Records\value\type_of(value) = Types\arena_to_ref_lmx\decimal(arena)
+            if: Records\value\type_of(value) = Types\arena_to_ref_lmx\written_decimal(arena)
                 return: 5
             if: Records\value\type_of(value) = Types\arena_to_ref_lmx\hex(arena)
                 return: 6

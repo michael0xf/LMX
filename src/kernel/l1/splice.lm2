@@ -121,6 +121,44 @@ immutable:
                 LowerOut\text_to_int\release(out)
                 return: made
         ---
+        arena_to_size_t:
+            arena :@KernelArena
+            return: size_t
+            # THE ITEMS OF THE RUNNING PROGRAM'S ROOT THAT ARE NOT ITS PROGRAM FILE'S, as the first line of its C says them (headline); the C stands beside
+            # the binary under its name with the ending .c. 0 where it is not there or does not say
+            own_items:
+                path :@char (cast: (@char) Memory\count_size\allocate(4096U 1U))
+                if: path = 0
+                    return: 0U
+                if: Platform\buffer_size\binary(path 4096U) = 0
+                    Memory\address\free(path)
+                    return: 0U
+                named :@char Stub\program_bytes_count\name(path Memory\text\measure(path))
+                Memory\address\free(path)
+                if: named = 0
+                    return: 0U
+                size :size_t Memory\text\measure(named)
+                # `<name>.lmx` gives `<name>.c`
+                named[size - 3U] := 'c'
+                named[size - 2U] := 0
+                count :size_t 0U
+                text :@char Platform\path_out_count\read(named @count)
+                Memory\address\free(named)
+                if: text = 0
+                    return: 0U
+                items :size_t 0U
+                begun :size_t Memory\text\measure(Splice\kind_to_ref_char\textual())
+                if: count >= begun + 8U && Splice\text_count_start_word_to_int\begins(text count begun "/* text ") != 0
+                    at :size_t begun + 8U
+                    while: at < count && text[at] != ' '
+                        at := at + 1U
+                    at := at + 17U
+                    while: at + 1U < count && text[at + 1U] >= '0' && text[at + 1U] <= '9'
+                        items := items * 10U + (cast: (size_t) (text[at + 1U] - '0'))
+                        at := at + 1U
+                Memory\address\free(text)
+                return: items
+        ---
         text_count_start_to_size_t_item:
             text :@char
             size_t: count start

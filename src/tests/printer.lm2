@@ -898,7 +898,7 @@ PrinterCheck:
             if: family = Types\arena_to_ref_lmx\pointer(arena)
                 return: pointers()
             sized :@KernelLmx type
-            if: family = Types\arena_to_ref_lmx\quoted(arena) || family = Types\arena_to_ref_lmx\decimal(arena) || family = Types\arena_to_ref_lmx\hex(arena) || family = Types\arena_to_ref_lmx\octal(arena)
+            if: family = Types\arena_to_ref_lmx\quoted(arena) || family = Types\arena_to_ref_lmx\written_decimal(arena) || family = Types\arena_to_ref_lmx\hex(arena) || family = Types\arena_to_ref_lmx\octal(arena)
                 sized := (cast: (@KernelLmx) (fields\target)@)
             return: Memory\left_right_count\compare(left right Types\item\bytes(sized)) = 0
         # two pointers: the same string where one points at the first character of an Array, else the same address

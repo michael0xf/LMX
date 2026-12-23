@@ -1,0 +1,17 @@
+include: "<stddef.h>"
+
+# tests/call_result_no_argument.lm2: `Identity\identity()` with no argument (texts, 1-CALL-RESULT.md, the table "Cases", block 69,
+# and "Refused by name"). No argument fills an input of the TYPE T and the call does not name T, so the call is refused into errors.
+# The block is html/LMX_semantics.en.md near :414, as written there.
+Identity:
+    T :lmx
+    arg :T
+    return: T
+    identity:
+        return: arg
+CallResultNoArgument:
+    import: @layout
+    return: int
+    run:
+        got :int Identity\identity()
+        return: 0

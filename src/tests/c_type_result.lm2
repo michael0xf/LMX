@@ -1,0 +1,52 @@
+include: "<stddef.h>"
+include: "<time.h>"
+
+# tests/c_type_result.lm2 (examples, 23 December 2026): a place of a TYPE of C as a RESULT, by value (Made, `return: c.timespec`) and as a
+# POINTER (CTypeResultSame, `return: @c.timespec`), in the shape of numbers' probes place_result.lm2 and place_result_ptr.lm2 (mac-numbers).
+# The result is received by a declaration, by `:=`, and passed straight into another method as its actual, `Other\take(Made\make(5))`.
+# run returns 0 where all four checks hold, else the number of the first check that does not hold.
+
+Made:
+    seconds :int
+    return: c.timespec
+    make:
+        t :c.timespec sys.c\zero(c.timespec)
+        t\tv_sec := seconds
+        return: t
+
+Other:
+    given :c.timespec
+    return: int
+    take:
+        return: (cast: (int) (given\tv_sec != 5))
+
+CTypeResultSame:
+    given :@c.timespec
+    return: @c.timespec
+    take:
+        return: given
+
+CTypeResult:
+    import: @layout
+    return: int
+    run:
+        # 1: received by a declaration
+        a :c.timespec Made\make(3)
+        if: a\tv_sec != 3
+            return: 1
+        # 2: received by `:=`
+        b :c.timespec sys.c\zero(c.timespec)
+        b := Made\make(4)
+        if: b\tv_sec != 4
+            return: 2
+        # 3: passed straight into another method as its actual
+        mismatch :int Other\take(Made\make(5))
+        if: mismatch != 0
+            return: 3
+        # 4: the POINTER result, received by a declaration
+        target :c.timespec sys.c\zero(c.timespec)
+        target\tv_sec := 7
+        back :@c.timespec CTypeResultSame\take(@target)
+        if: back\tv_sec != 7
+            return: 4
+        return: 0

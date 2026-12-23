@@ -1,0 +1,58 @@
+include: "<stddef.h>"
+
+Identity:
+    T :lmx
+    arg :T
+    return: T
+    identity:
+        return: arg
+Pointed:
+    T :lmx
+    p :@T
+    return: T
+    read:
+        return: p@
+Sum:
+    T :lmx
+    T:
+        a
+        b
+    return: T
+    add:
+        return: a + b
+Twice:
+    T :lmx
+    v :T
+    return: T
+    twice:
+        kept :T v
+        return: Identity\identity(kept) + Identity\identity(v)
+CallResultMore:
+    import: @layout
+    return: int
+    run:
+        c :char 'x'
+        kc :char Identity\identity(c)
+        if: kc != c
+            return: 1
+        n :int 7
+        r :int Pointed\read(@n)
+        if: r != 7
+            return: 2
+        d :double 1.25
+        s :double Sum\add(d, n)
+        if: s != 8.25
+            return: 3
+        t :int Twice\twice(21)
+        if: t != 42
+            return: 4
+        u :double Twice\twice(d)
+        if: u != 2.5
+            return: 5
+        w :int Identity\identity(Identity\identity(9))
+        if: w != 9
+            return: 6
+        z :int Sum\add(a := 2, b := 3)
+        if: z != 5
+            return: 8
+        return: 0

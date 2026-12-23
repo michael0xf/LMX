@@ -1,0 +1,20 @@
+include: "<stddef.h>"
+
+Held:
+    T :lmx
+    context: x :T
+    return: T
+    fromCaller:
+        return: x
+ContextType:
+    import: @layout
+    return: int
+    run:
+        x :int 21
+        got :int Held\fromCaller()
+        if: got != 21
+            return: 1
+        supplied :int Held\fromCaller(x := 5)
+        if: supplied != 5
+            return: 2
+        return: 0

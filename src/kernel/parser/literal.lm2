@@ -302,7 +302,7 @@ immutable:
                 suffix :int 0
                 if: Literal\text_count_radix_value_suffix\integer(text count @radix @value @suffix) != 1
                     return: literal
-                family :@KernelLmx Types\arena_to_ref_lmx\decimal(arena)
+                family :@KernelLmx Types\arena_to_ref_lmx\written_decimal(arena)
                 if: radix = 16U
                     family := Types\arena_to_ref_lmx\hex(arena)
                 if: radix = 8U
@@ -338,7 +338,7 @@ immutable:
                     else:
                         twice := (cast: (double) value)
                     ---
-                family :@KernelLmx Types\arena_to_ref_lmx\decimal(arena)
+                family :@KernelLmx Types\arena_to_ref_lmx\written_decimal(arena)
                 if: count > 1U && text[0] = '0' && (text[1] = 'x' || text[1] = 'X')
                     family := Types\arena_to_ref_lmx\hex(arena)
                 return: Literal\arena_family_type_source\record(arena family type source)
@@ -351,7 +351,7 @@ immutable:
                     return: 0
                 if: read != 1
                     return: literal
-                family :@KernelLmx Types\arena_to_ref_lmx\decimal(arena)
+                family :@KernelLmx Types\arena_to_ref_lmx\written_decimal(arena)
                 if: count > 1U && text[0] = '0' && (text[1] = 'x' || text[1] = 'X')
                     family := Types\arena_to_ref_lmx\hex(arena)
                 return: Literal\arena_family_type_source\record(arena family Literal\arena_spelled\system(arena "ldouble") @value)
@@ -625,7 +625,7 @@ immutable:
             return: int
             descriptors:
                 @KernelLmx:
-                    decimal := Types\arena_to_ref_lmx\decimal(arena)
+                    decimal := Types\arena_to_ref_lmx\written_decimal(arena)
                     hex := Types\arena_to_ref_lmx\hex(arena)
                     octal := Types\arena_to_ref_lmx\octal(arena)
                     quoted := Types\arena_to_ref_lmx\quoted(arena)

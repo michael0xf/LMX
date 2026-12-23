@@ -229,6 +229,31 @@ immutable:
                     return: 0
                 return: found
         ---
+        # THE FIELD THAT A NUMBER OF THE RUN NAMES, `S\(i)field` (html LMX_semantics 13.1.1: «The index counts all same-name physical fields of the owner in storage order»): the record of the index-th cell of a
+        # written Structure whose name is `name`, read by the names the graph holds. Native L2 checks no range (the author: native L2 checks nothing): 0 where there is none
+        owner_name_index_to_ref:
+            owner :@KernelLmx
+            name :@char
+            index :size_t
+            return: @
+            read:
+                thread :@KernelLmx Thread\ref_lmx\current()
+                if: owner = 0 || thread = 0
+                    return: 0
+                arena :@KernelArena Thread\item_to_ref_KernelArena\arena(thread)
+                wanted :size_t Memory\text\measure(name)
+                cells :@@ (cast: (@@) owner\storage)
+                seen :size_t 0U
+                k :size_t 0U
+                while: k < length(owner)
+                    label :@KernelLmx Names\arena_slot\held(arena cells + k)
+                    if: label != 0 && length(label) = wanted && Memory\left_right_count\compare((cast: (@char) label\storage) name wanted) = 0
+                        if: seen = index
+                            return: cells[k]
+                        seen := seen + 1U
+                    k := k + 1U
+                return: 0
+        ---
         # the place that was read, or where none was, the one that holds the declared value
         place_declared_to_ref:
             @: place declared

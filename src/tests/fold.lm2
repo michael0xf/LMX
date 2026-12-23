@@ -122,7 +122,7 @@ FoldCheck:
             shown :@KernelLmx kind
             fields :@KernelTypeFields (cast: (@KernelTypeFields) kind\storage)
             family :@KernelLmx fields\family
-            if: family = Types\arena_to_ref_lmx\decimal(arena) || family = Types\arena_to_ref_lmx\hex(arena) || family = Types\arena_to_ref_lmx\octal(arena) || family = Types\arena_to_ref_lmx\quoted(arena)
+            if: family = Types\arena_to_ref_lmx\written_decimal(arena) || family = Types\arena_to_ref_lmx\hex(arena) || family = Types\arena_to_ref_lmx\octal(arena) || family = Types\arena_to_ref_lmx\quoted(arena)
                 # an automatic record: its TYPE says how the number is written, the carrier only the width
                 used := FoldCheck\arena_family_written_used\word(arena family written used)
                 written[used] := ' '
@@ -144,7 +144,7 @@ FoldCheck:
         return: size_t
         # the word of a numeral family: how the number is written
         word:
-            if: family = Types\arena_to_ref_lmx\decimal(arena)
+            if: family = Types\arena_to_ref_lmx\written_decimal(arena)
                 return: FoldCheck\written_used_text\add(written used "decimal")
             if: family = Types\arena_to_ref_lmx\hex(arena)
                 return: FoldCheck\written_used_text\add(written used "hex")
@@ -184,7 +184,7 @@ FoldCheck:
                 return: FoldCheck\written_used_text\add(written used "char")
             if: type = Literal\arena_spelled\system(arena "size_t")
                 return: FoldCheck\written_used_text\add(written used "size_t")
-            if: type = Types\arena_to_ref_lmx\decimal(arena)
+            if: type = Types\arena_to_ref_lmx\written_decimal(arena)
                 return: FoldCheck\written_used_text\add(written used "decimal")
             return: FoldCheck\written_used_text\add(written used "?")
     ---

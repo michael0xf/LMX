@@ -1,0 +1,33 @@
+include: "<stddef.h>"
+# throws_value_two_control: the control of throws_value_two.lm2 with the throw and catch lines taken out. fail stores its two values in TwoControlSeen, a Structure of its own without methods, and returns the marker -1; the catch is an ordinary if: on the marker (mac-opus, 23 December 2026: a place beside a method is that method's input).
+# Expected, the ordinary way: 10 for value * 2 and 4U for count + 1U, each in its own place. run returns 0 when both hold; 1 if the int place is not 10, 2 if the size_t place is not 4U.
+
+TwoValuesSourceControl:
+    value :int 5
+    count :size_t 3U
+    return: int
+    fail:
+        TwoControlSeen\failFirst := value * 2
+        TwoControlSeen\failSecond := count + 1U
+        return: -1
+
+TwoControlSeen:
+    failFirst :int 0
+    failSecond :size_t 0U
+
+ThrowsValueTwoControl:
+    import: @layout
+    return: int
+    run:
+        gotFirst :int 0
+        gotSecond :size_t 0U
+        marker :int 0
+        marker := TwoValuesSourceControl\fail()
+        if: marker = -1
+            gotFirst := TwoControlSeen\failFirst
+            gotSecond := TwoControlSeen\failSecond
+        if: gotFirst != 10
+            return: 1
+        if: gotSecond != 4U
+            return: 2
+        return: 0

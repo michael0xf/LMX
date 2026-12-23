@@ -1,0 +1,15 @@
+include: "<stddef.h>"
+
+# block 109: the same S, read at occurrence 2, which S does not have. expect: refused (no such occurrence)
+GroupOccurrenceMissing:
+    import: @layout
+    return: int
+    run:
+        S :@ (
+            field :int 10
+            7
+            field :int 20
+            7
+        )
+        selected :int S\(2)field
+        return: 0

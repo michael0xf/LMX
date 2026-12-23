@@ -1478,7 +1478,7 @@ immutable:
                 if: target = 0
                     return: 0
                 numbers :@KernelLmx Types\item_to_ref_lmx\numeric(target)
-                if: numbers = Types\arena_to_ref_lmx\decimal(arena) || numbers = Types\arena_to_ref_lmx\floating_class(arena)
+                if: numbers = Types\arena_to_ref_lmx\written_decimal(arena) || numbers = Types\arena_to_ref_lmx\floating_class(arena)
                     return: 0
                 text :@char (cast: (@char) name\storage)
                 negative :size_t 0U

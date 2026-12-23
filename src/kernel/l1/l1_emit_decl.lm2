@@ -512,7 +512,7 @@ immutable:
                 if: vtype = 0
                     return: 1
                 literal :@KernelTypeFields (cast: (@KernelTypeFields) vtype\storage)
-                if: literal\family != Types\arena_to_ref_lmx\decimal(arena) && literal\family != Types\arena_to_ref_lmx\hex(arena) && literal\family != Types\arena_to_ref_lmx\octal(arena)
+                if: literal\family != Types\arena_to_ref_lmx\written_decimal(arena) && literal\family != Types\arena_to_ref_lmx\hex(arena) && literal\family != Types\arena_to_ref_lmx\octal(arena)
                     return: 1
                 # the target TYPE of a literal: the family TYPE holds a cell whose first word is the address of its TYPE (a family
                 # TYPE carries no numeric class of its own, so the target gives the class and the width)

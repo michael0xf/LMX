@@ -166,16 +166,17 @@ immutable:
                 return: 0
         ---
         # the include lines of the branches named word of every `os:` of the file, added to out; 0 done, 1 memory
-        arena_module_word_to_int:
+        arena_groups_count_word_to_int:
             arena :@KernelArena
-            top :@KernelLmx
+            groups :@@
+            count :size_t
             word :@char
             return: int
             # 1 where some `os:` of the file writes a branch named word
             branch_written:
                 item :size_t 0U
-                while: Walk\arena_rooted_to_ref_ref\group_at(arena top item) != 0
-                    here :@@ Walk\arena_rooted_to_ref_ref\group_at(arena top item)
+                while: item < count
+                    here :@@ (cast: (@@) groups[item])
                     item := item + 1U
                     if: Records\value\type_of((cast: (@byte) here@)) != Types\arena_to_ref_lmx\structure(arena)
                         continue
@@ -190,16 +191,17 @@ immutable:
                         branch := branch + 1U
                 return: 0
         ---
-        arena_module_word_out_to_int:
+        arena_groups_count_word_out_to_int:
             arena :@KernelArena
-            top :@KernelLmx
+            groups :@@
+            count :size_t
             word :@char
             out :@LowerText
             return: int
             branch_lines:
                 item :size_t 0U
-                while: Walk\arena_rooted_to_ref_ref\group_at(arena top item) != 0
-                    here :@@ Walk\arena_rooted_to_ref_ref\group_at(arena top item)
+                while: item < count
+                    here :@@ (cast: (@@) groups[item])
                     item := item + 1U
                     if: Records\value\type_of((cast: (@byte) here@)) != Types\arena_to_ref_lmx\structure(arena)
                         continue
@@ -226,9 +228,12 @@ immutable:
                 return: 0
             ---
         ---
-        arena_module_target_out_to_int:
+        # in includes and registries top is the root, and groups and count are its groups (Walk\arena_rooted_to_ref_ref\groups)
+        arena_module_groups_count_target_out_to_int:
             arena :@KernelArena
             top :@KernelLmx
+            groups :@@
+            count :size_t
             target :@KernelLmx
             out :@LowerText
             return: int
@@ -241,7 +246,7 @@ immutable:
                 # declarations, which the header writer prints as branches of the C preprocessor (one C text for every platform)
                 above :size_t out\used
                 # the branches that are there, each a name the table knows; and whether any of them adds a line
-                if: UnitDeclarations\arena_holder_to_int\targets_known(arena top) = 0
+                if: UnitDeclarations\arena_groups_count_to_int\targets_known(arena groups count) = 0
                     return: 2
                 pass :size_t 0U
                 found :int 0
@@ -254,7 +259,7 @@ immutable:
                     lines_of :@LowerText LowerOut\to_ref_text\new()
                     if: lines_of = 0 || LowerOut\text_bytes_count_to_int\add(lines_of out\bytes above) != 0
                         return: 1
-                    if: UnitDeclarations\arena_module_word_out_to_int\branch_lines(arena top word lines_of) != 0
+                    if: UnitDeclarations\arena_groups_count_word_out_to_int\branch_lines(arena groups count word lines_of) != 0
                         return: 1
                     if: lines_of\used > above
                         found := 1
@@ -275,9 +280,9 @@ immutable:
                     lines_of :@LowerText LowerOut\to_ref_text\new()
                     if: lines_of = 0 || LowerOut\text_bytes_count_to_int\add(lines_of out\bytes above) != 0
                         return: 1
-                    if: UnitDeclarations\arena_module_word_out_to_int\branch_lines(arena top word lines_of) != 0
+                    if: UnitDeclarations\arena_groups_count_word_out_to_int\branch_lines(arena groups count word lines_of) != 0
                         return: 1
-                    if: UnitDeclarations\arena_module_word_to_int\branch_written(arena top word) != 0 || pass = 0U || done != 0
+                    if: UnitDeclarations\arena_groups_count_word_to_int\branch_written(arena groups count word) != 0 || pass = 0U || done != 0
                         if: LowerOut\text_word_to_int\add(out "    ") != 0 || LowerOut\text_word_to_int\add(out word) != 0 || LowerOut\text_word_to_int\add(out ":\n") != 0 || UnitDeclarations\text_above_out_to_int\indented(lines_of above out) != 0
                             return: 1
                     LowerOut\text_to_int\release(lines_of)
@@ -288,8 +293,8 @@ immutable:
             # them by its own route; a Structure so named that holds methods is a group and no registry. 0 written, 1 where memory is short, 2 where a field has no spelling
             registries:
                 item :size_t 0U
-                while: Walk\arena_rooted_to_ref_ref\group_at(arena top item) != 0
-                    here :@@ Walk\arena_rooted_to_ref_ref\group_at(arena top item)
+                while: item < count
+                    here :@@ (cast: (@@) groups[item])
                     item := item + 1U
                     if: Records\value\type_of((cast: (@byte) here@)) != Types\arena_to_ref_lmx\structure(arena)
                         continue
@@ -321,11 +326,28 @@ immutable:
                         return: 1
                     at := at + 1U
                 return: 0
+            # whether a Structure holds prototype lines only. A line may declare the result of its function, and `return:`
+            # there is a declaration and no statement; any other statement makes its Structure a method, and the holder a group
+            holds_prototypes:
+                lines :@@ (cast: (@@) holder\storage)
+                line :size_t 0U
+                while: line < length(holder)
+                    if: lines[line] != 0 && UnitDeclarations\arena_slot_to_int\is_method(arena lines + line) != 0
+                        if: UnitDeclarations\arena_slot_to_int\is_prototype_line(arena lines + line) = 0
+                            return: 0
+                    line := line + 1U
+                return: 1
+            ---
+        arena_groups_count_to_int:
+            arena :@KernelArena
+            groups :@@
+            count :size_t
+            return: int
             # 1 where every branch of every `os:` of the file is `default` or a row of the table of targets
             targets_known:
                 item :size_t 0U
-                while: Walk\arena_rooted_to_ref_ref\group_at(arena holder item) != 0
-                    here :@@ Walk\arena_rooted_to_ref_ref\group_at(arena holder item)
+                while: item < count
+                    here :@@ (cast: (@@) groups[item])
                     item := item + 1U
                     if: Records\value\type_of((cast: (@byte) here@)) != Types\arena_to_ref_lmx\structure(arena)
                         continue
@@ -341,28 +363,18 @@ immutable:
                                 return: 0
                         branch := branch + 1U
                 return: 1
-            # whether a Structure holds prototype lines only. A line may declare the result of its function, and `return:`
-            # there is a declaration and no statement; any other statement makes its Structure a method, and the holder a group
-            holds_prototypes:
-                lines :@@ (cast: (@@) holder\storage)
-                line :size_t 0U
-                while: line < length(holder)
-                    if: lines[line] != 0 && UnitDeclarations\arena_slot_to_int\is_method(arena lines + line) != 0
-                        if: UnitDeclarations\arena_slot_to_int\is_prototype_line(arena lines + line) = 0
-                            return: 0
-                    line := line + 1U
-                return: 1
-            ---
-        arena_holder_to_ref_lmx:
+        ---
+        arena_groups_count_to_ref_lmx:
             arena :@KernelArena
-            holder :@KernelLmx
+            groups :@@
+            count :size_t
             return: @KernelLmx
             # A registry that holds methods is a group, whatever its name; one that holds a declaration line beside them is
             # neither, and is refused by its name: it would be taken for a group and its lines written nowhere
             mixed:
                 item :size_t 0U
-                while: Walk\arena_rooted_to_ref_ref\group_at(arena holder item) != 0
-                    here :@@ Walk\arena_rooted_to_ref_ref\group_at(arena holder item)
+                while: item < count
+                    here :@@ (cast: (@@) groups[item])
                     item := item + 1U
                     if: Records\value\type_of((cast: (@byte) here@)) != Types\arena_to_ref_lmx\structure(arena)
                         continue

@@ -112,6 +112,9 @@ immutable:
                         outcome := 1
                 if: outcome = 0 && main_text != 0 && Unit\state_text_head_to_int\fill(state main_text 0 0) != 0
                     outcome := 2
+                    # a refusal said its sentence: the diagnostics, not short memory
+                    if: length(state\unwritten) != 0U
+                        outcome := 1
                 if: outcome = 0 && main_text != 0
                     if: LowerOut\text_bytes_count_to_int\add(methods main_text\bytes main_text\used) != 0
                         outcome := 2

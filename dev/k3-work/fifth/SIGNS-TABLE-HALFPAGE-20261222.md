@@ -119,3 +119,16 @@ it to find who HOLDS a Structure, so a method or a data group under `independent
 translate). `graph_place` by holders is one of these climbs, not the whole. Ways: (A) sort every climb into holding and naming, with a way to a cut Structure's holder (the
 walk's own descent, or a search from the program root; no back-link exists); (B) the translator's graph keeps `parent` as the holding link and its name lookup stops at an
 `independent` block, the cut made in the graph that runs (the product's builder and the imprint).
+
+## Stopped before the table lands: the Reader cannot take its table from the program graph as things start today (fifth, 23 Dec)
+
+The 48 rows are written and translate; `Operations table` reading them does not. The new tool says (after the mend below): «a method that reads the program graph is
+called where no call of it is recorded», `in immutable\Stub\start\run`: the stub's start reads the program's TEXT with the Reader, so the Reader would read its table from
+the graph it is about to build. Source held: `probe/operations-table-20261223.lm2.held`.
+- **Two forms not written, found on the way:** an input default that reads the graph, `@(Operations\signs)`, left out by a caller of another module (the translator fails
+  with no word); a default that calls a method, left out likewise (exit 15, `input_source_named`). Inside one module both work.
+- **Silent failure mended** (`unit.lm2`): the three refusals of the graph pointer made after the walk were answered as «memory is short» (exit 10, nothing printed);
+  each now says its sentence and the method.
+- **D, to be decided:** the graph must exist before the text is read, as the page's «the part, then the text»: (1) every product carries its part, `imprint:` in the recipe or
+  not; (2) `main` builds the part first and declares the graph pointer it then hands to `start`, as R0 declares its own; a child keeps passing its copy as an input. Without
+  (1) and (2) the table stays built by calls.

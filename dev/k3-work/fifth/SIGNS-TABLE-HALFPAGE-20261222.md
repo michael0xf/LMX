@@ -87,3 +87,14 @@ is not dropped. Opus had answered «yes» to the root slot; fable_pc's «no» is
   `DfltPath\Data\rows` (the flat route; sonnet's step (iii) removes it).
 - Refused form 2, `probe/refused/return_of_address.lm2`: `return: @(rows)` in a method of `return: @KernelLmx` → exit 11 «the conversion table has no route from the TYPE of
   the value to the TYPE of the result»; the same value through `held :@KernelLmx @(rows)` / `return: held` passes (returned addresses; coder's step, f70d5bec1).
+
+## Step 0, done: `imprint:` forced on every case (shared tool, main; forced, a product reads NO text)
+
+223 cases: 216 pass. All seven others (and `data_rows`) pass with the same tool and sources without the forced line.
+- **The part cannot be made (tool exit 14, no reason told): 3.** `holder_field`, `pointer_field`, `pointer_field_zero` (graph fields of a Structure without methods, and
+  `:@Model 0`).
+- **Made, red at run: 4.** `pointer_return` (134), `walk_v3_p1_explicit` and its negative control (134): «the graph holds a skipped position where a value is read» — a
+  field reached through an ADDRESS of a graph Structure is not in the part. `running` (50): walks the whole program graph. With the text read after the part, all four have
+  their graph; a binary without a text keeps the first gap.
+- **Cost, `data_rows`:** C 716540 → 776708 bytes (+8%), TinyCC 22 → 23 ms, the part's class 693 lines: 673 commands, 669 of them empty slots.
+**So before the table:** the 3 are mended in the imprint (every product will carry the part); the gap of a field read through an address is mended or told at build.

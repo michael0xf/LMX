@@ -338,7 +338,7 @@ Resizing is explicit: `sys.resize(S,n)` changes dynamic length within the origin
 
 A dynamic Array's reserve is proportional to the written axes; the language prescribes no numerical multiplier. When capacity equals length, a separate reserve entry may be omitted and its query returns length. A dynamic resize may move the storage while retaining the descriptor and TypeRef.
 
-Ordinary assignment does not resize. It obtains the right-hand side first, validates the exact shape and copies elements into existing storage. The destination's descriptor, parent, type, length and storage pointer remain unchanged.
+Ordinary assignment obtains the right-hand side first and copies its elements. A destination of a fixed length takes an Array of exactly that length. A destination without a fixed length takes any Array and gets its length ([rule of lengths](ARRAY_STORAGE.en.md#array-lengths)). The destination's descriptor, parent and type remain unchanged.
 
 `type(arr)` returns an `lmx` reference to the shared descriptor of the Array’s declared type.
 Reserving storage, admitted resizing and copying elements preserve the reference.

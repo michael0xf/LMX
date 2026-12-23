@@ -46,7 +46,7 @@ When all axis sizes are specified, materialization allocates storage for their p
 
 Only dynamic Arrays support `sys.capacity`, `sys.reserve`, and admitted resizing. When capacity equals length, the extra reserve entry may be absent. The Array remains dynamic. [Declaration and storage](ARRAY_STORAGE.en.md#array-declaration).
 
-`A := B` copies elements into A's existing storage. Exact shape and element admission are checked before writes; the necessary right-side values are retained so overlapping Arrays cannot change the result. The destination header, parent, TypeRef, length, and storage address remain in place. Resizing is separate. [Element assignment](ARRAY_STORAGE.en.md#mutation).
+`A := B` copies elements into A's storage. The [rule of lengths](ARRAY_STORAGE.en.md#array-lengths) and element admission are checked before writes; the necessary right-side values are retained so overlapping Arrays cannot change the result. The destination header, parent, and TypeRef remain in place. [Element assignment](ARRAY_STORAGE.en.md#mutation).
 
 Assignment to a pointer depends on the type of the right side, obtained once. A pointer value assigns the pointer itself. A number is treated as an address: bare `@` admits every numeric address, while a typed pointer checks the address against its target requirement. Zero passes the same check and resets the pointer. Failed admission ends the operation.
 
@@ -246,7 +246,7 @@ The selected CODE’s actual `parent(C)` supplies DATA. A zero parent supplies n
 
 Suppose a common header contains `x :int 1`. Method `outer` sets `x := 5` and calls `change()`. The input `x` of `change` can receive 5 from the active frame. The alternative `change(5)` supplies that value explicitly. In either case `x := 10` in `change` leaves 5 in `outer`. If a nested method has no `x` of its own and its free name binds to that outer place, the same assignment leaves 10 in `outer`. In both cases the graph holds 1.
 
-Assignment to an established Array copies elements into its storage after checking shape. Pointers can share a target. Returning performs no input write-back. Storage for returned local data is provided automatically, including `return: @x` and `return: @(right@ / 2)`. Evaluation occurs once and references to the same returned place retain their shared target.
+Assignment to an established Array copies elements into its storage by the [rule of lengths](ARRAY_STORAGE.en.md#array-lengths). Pointers can share a target. Returning performs no input write-back. Storage for returned local data is provided automatically, including `return: @x` and `return: @(right@ / 2)`. Evaluation occurs once and references to the same returned place retain their shared target.
 
 Active outer lexical DATA owners are retained at arbitrary depth and across descendant branches. Own declarations still shadow farther owners; inactive intermediate DATA is not initialized. A saved CODE reference does not keep an ended frame alive, and an independent later call does not reuse an ended activation. A free name in nested CODE can resolve to an already reached local place in an active lexical frame, including a CODE declaration. This lexical access requires no `context`; a same-named own declaration in the callee retains its own place. Explicit values/references/addresses and passed RAW/body source contexts keep their established contracts. See the [full DATA-frame rule](LMX_semantics.en.md#retained-data-frame) and [paired witness](examples/data_frames/README.md#own-and-retained-outer).
 

@@ -167,10 +167,10 @@ equals length, but it remains dynamic. Fixed Arrays do not obtain synthetic capa
 from length. Rank/axis constraints belong to the complete TYPE; reserve and access/lifetime
 context belong to the instance and do not create a reserve-specific TYPE.
 
-Array `:=` copies elements into the existing destination storage. Exact shape,
-element admission and the pre-write RHS snapshot remain required. Descriptor,
-parent, TypeRef, length and storage pointer remain the destination's. Resize is
-separate; passing the same Array by reference uses pointers. All ordinary pointer types support admitted target operations transparently.
+Array `:=` copies elements into the destination storage. The [rule of lengths](ARRAY_STORAGE.en.md#array-lengths),
+element admission and the pre-write RHS snapshot are required. Descriptor,
+parent and TypeRef remain the destination's.
+Passing the same Array by reference uses pointers. All ordinary pointer types support admitted target operations transparently.
 For assignment, obtain RHS once and use its type and the existing conversion/
 `satisfies` contract. A pointer RHS assigns the pointer itself under its pointer
 TYPE admission. A numeric RHS is an address candidate: bare `@` accepts every

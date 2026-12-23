@@ -285,13 +285,13 @@ Every Array object has its primary Lmx instance descriptor in value, with parent
 
 Ordinary pointer RHS and numeric address candidates use existing pointer admission through the conversion table and satisfies; Array RHS through an Array pointer copies into target storage. Address 0 passes ordinary admission, with no special assignment branch.
 
-Array value assignment copies into existing target storage and changes none of descriptor, parent, TypeRef, length or storage pointer. Exact shape and snapshot-before-writes still apply.
+Array value assignment copies into target storage and changes none of descriptor, parent or TypeRef. The [rule of lengths](ARRAY_STORAGE.en.md#array-lengths) and snapshot-before-writes apply.
 
 The complete axis requirements select fixed storage with no capacity or dynamic storage with capacity. Only a dynamic instance may omit its optional reserve entry at capacity=length, when `sys.capacity` returns length; fixed capacity/reserve queries are inapplicable. No hidden shape prefix or Lmx field is introduced.
 
 A View's system-parent access context remains separate from the primary instance descriptor, shared TYPE and optional dynamic reserve.
 
-The type of a constructor result is determined only by its normalized complete left requirement. A permanent requirement uses a shared immutable description. A computed one is resolved anew in the current frame's local type descriptor; TypeRef addresses that description. Initializer dimensions, names and dynamic reserve do not specialize it. Admission checks compatibility; it does not itself copy or retag a source. Assignment into an existing Array separately copies admitted elements after exact-shape validation. To retain an existing Array's identity and actual TYPE, pass a pointer to it. [Type identity and compatibility](ARRAY_STORAGE.en.md#array-profiles) retain directed admission.
+The type of a constructor result is determined only by its normalized complete left requirement. A permanent requirement uses a shared immutable description. A computed one is resolved anew in the current frame's local type descriptor; TypeRef addresses that description. Initializer dimensions, names and dynamic reserve do not specialize it. Admission checks compatibility; it does not itself copy or retag a source. Assignment into an existing Array separately copies admitted elements by the [rule of lengths](ARRAY_STORAGE.en.md#array-lengths). To retain an existing Array's identity and actual TYPE, pass a pointer to it. [Type identity and compatibility](ARRAY_STORAGE.en.md#array-profiles) retain directed admission.
 
 `[arr2]` gives one ordinary anonymous Array element referring to arr2, without
 copying its elements, flattening the singleton, or broadcasting it. A ready
@@ -561,7 +561,7 @@ length-two Array of int references. The formal `p :@[2]int` describes a pointer 
 
 ### Admission, shape inference, and the indexing distinction
 
-Constructing `[]T` gives one open axis and dynamic storage. Its TYPE requirement can admit a more specific compatible flat Array, including a matrix, but type admission alone is not an assignment or alias. With `p :@[]int @matrix` for a `[2][3]int` matrix, p retains the existing target identity and TypeRef and `length(p)` is 6. Assigning the matrix value into an existing Array instead copies elements after the destination's exact-shape checks; its descriptor and type remain its own. A flat `[]int` of length 6 does not establish a `[2][3]int` shape merely through length. [Directed Array admission](ARRAY_STORAGE.en.md#array-admission).
+Constructing `[]T` gives one open axis and dynamic storage. Its TYPE requirement can admit a more specific compatible flat Array, including a matrix, but type admission alone is not an assignment or alias. With `p :@[]int @matrix` for a `[2][3]int` matrix, p retains the existing target identity and TypeRef and `length(p)` is 6. Assigning the matrix value into an existing Array instead copies elements by the [rule of lengths](ARRAY_STORAGE.en.md#array-lengths); its descriptor and type remain its own. A flat `[]int` of length 6 does not establish a `[2][3]int` shape merely through length. [Directed Array admission](ARRAY_STORAGE.en.md#array-admission).
 
 Explicit size constraints belong to the complete derived requirement. They
 refine its unsized counterpart: a conforming `[2]T` satisfies `[]T`, while

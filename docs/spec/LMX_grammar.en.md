@@ -1331,7 +1331,7 @@ Generic methods obtain the type argument automatically under the common call rul
 
 ### Assignment and exact names
 
-`:=` performs ordinary elementwise assignment, including permitted scalar filling. An array on the right requires the destination's exact shape. `.:` assigns to a slice with **broadcasting**, matching right-hand axes to the destination shape. Right-hand axes align from the right. Each right-hand axis length must match its corresponding destination axis or equal 1.
+`:=` performs ordinary elementwise assignment, including permitted scalar filling. An array assigned to an array follows the [rule of lengths](ARRAY_STORAGE.en.md#array-lengths); a selected slice requires its exact shape. `.:` assigns to a slice with **broadcasting**, matching right-hand axes to the destination shape. Right-hand axes align from the right. Each right-hand axis length must match its corresponding destination axis or equal 1.
 
 ```lmx
 (a b c) := (b c a)

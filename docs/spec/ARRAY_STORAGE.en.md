@@ -2,7 +2,7 @@
 
 An array has a **shape**, the lengths of its axes, and **storage** for its elements. Two rows of three numbers occupy six cells. Finding a cell takes both the coordinates and the shape.
 
-Constructing an array value creates a **descriptor**, a record describing that particular array. Even an explicitly empty array has a descriptor. A declared place receives its value under the ordinary argument/default rules; the declaration alone does not invent an empty array. Many arrays with a constant type can share its description (TYPE); computed types have frame-local descriptions. Array assignment `destination := source` copies elements from `source` storage to `destination` storage. It preserves the destination descriptor, parent, type, length, and storage address. C does not permit assigning one array to another with `=`.
+Constructing an array value creates a **descriptor**, a record describing that particular array. Even an explicitly empty array has a descriptor. A declared place receives its value under the ordinary argument/default rules; the declaration alone does not invent an empty array. Many arrays with a constant type can share its description (TYPE); computed types have frame-local descriptions. Array assignment `destination := source` copies elements from `source` storage to `destination` storage. It preserves the destination descriptor, parent, and type; the lengths follow [one rule](#array-lengths). C does not permit assigning one array to another with `=`.
 
 <a id="rank"></a>
 <a id="array-declaration"></a>
@@ -192,8 +192,8 @@ the binary assignment operator `:=`, with whitespace on both sides.
 `Struct[2]:= [a b]` is invalid. A computed type keeps its full written head;
 its resolved extent does not rename that head. The assignment
 selects index 2 of an existing VALUE named Struct. If that place is an Array,
-`[a b]` supplies elements to its existing storage under the ordinary exact-shape
-and admission rules; the target descriptor is not replaced. It neither declares a type nor
+`[a b]` supplies elements to its existing storage under the [rule of lengths](#array-lengths)
+and element admission; the target descriptor is not replaced. It neither declares a type nor
 declares an Array of length 2. Ordinary index bounds and target compatibility
 still apply. Capitalization does not decide the role, and the contents of the
 initializer are not trial-executed to choose a parse.
@@ -340,11 +340,11 @@ replace an Array instance or change its TypeRef.
 | `[]int` of length 6 | `[2][3]int` | Not an error: the length matches. L3 and the L2 interpreter accept it; L2 native does not check; compilation warns. |
 | `[3][2]int` | `[2][3]int` | Refused: axis order and constraints differ. |
 
-An assignment into an existing Array has the additional ordinary exact-shape and
-element-admission checks. It obtains the RHS snapshot before writes, copies its
-elements into destination storage, and preserves destination identity, parent,
-TypeRef, length and storage pointer. Type compatibility alone is not permission
-to resize, retag, or replace that destination. The source remains its own instance.
+An assignment into an existing Array follows the [rule of lengths](#array-lengths) and
+element admission. It obtains the RHS snapshot before writes, copies its
+elements into destination storage, and preserves destination identity, parent and
+TypeRef. Type compatibility alone is not permission
+to retag or replace that destination. The source remains its own instance.
 
 ```lmx
 destination :[]int [1 2 3]
@@ -733,13 +733,25 @@ This addition supplies no new catchable shape-error family.
 ## 5. Element assignment and explicit size operations
 
 `destination := source` copies elements from the storage of Array `source` into the
-existing storage of Array `destination` under the ordinary shape and element admission
-rules. Obtain and retain the needed RHS values before the first store, including
-when source and destination overlap. Preserve the destination descriptor, parent,
-TypeRef, length and storage pointer. This operation does not rebind a reference,
-resize the Array or transplant the source header. A field declared `entries :lmx` receives a pointer to the Array itself.
+storage of Array `destination` under the rule of lengths below and element admission.
+Obtain and retain the needed RHS values before the first store, including
+when source and destination overlap. Preserve the destination descriptor, parent and
+TypeRef. This operation does not rebind a reference or transplant the source header. A field declared `entries :lmx` receives a pointer to the Array itself.
 A field declared `entries :[]@` receives a copy of the elements in its own storage. Indexed and explicit slice writes use the same admitted element
 places; `.:` retains its separate selected-slice broadcasting contract.
+
+<a id="array-lengths"></a>
+**Lengths.** Assignment to an Array does what its initialization does ([the author, 23 December 2026](../../LMX_blog/2026-12-23-array-lengths-of-receiver-and-source.md)).
+
+- A receiver of a fixed length takes an Array of exactly that length. Any other length, shorter or longer, is refused.
+- A receiver without a fixed length takes an Array of any length, and its length becomes the length of the source.
+
+These follow from the [rules of initialization](../../html/LMX_semantics.en.md#sized-array-requirements) and are not the author's words about assignment:
+
+- Every written extent has to hold exactly. An unspecified extent is found by exact division: `[][3]int` takes six elements and refuses five. Nothing is cut and nothing is filled up.
+- The change of length and backing is the one `sys.resize` makes; the descriptor stays the same.
+
+The translator refuses a wrong length where it knows both. L3 and the L2 interpreter check a length that is known only when the program runs. Native L2 checks nothing.
 
 If allocating storage for an Array copy fails, the operation raises the system failure `OutOfMemory()` with no arguments. During call preparation this happens before the argument is written to DATA. The caller handles `OutOfMemory` with an ordinary `catch` or declares it in its own `throws` to propagate it. [Failure handling](LMX_semantics.en.md#exceptions)
 

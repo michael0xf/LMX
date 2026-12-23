@@ -46,7 +46,7 @@ Storage depends on the value's type. A Structure holds addresses of typed arena 
 
 `parent` denotes the structural parent. Passing a reference retains that address. When a Structure `C` executes as code, its parent supplies the call's data ([§11](#call-receivers)). The source structure determines its fields and `length`; its written material remains accessible through storage and the records addressed there.
 
-Array assignment copies elements into existing storage. The destination's header, parent, type, length, and storage address remain in place. An Array with every size specified (**fixed**) has an immutable length. An Array with unspecified sizes (**dynamic**) may change length through a separate operation and retain spare capacity. When capacity equals length, the extra reserve entry may be absent; the Array remains dynamic. [Resizing and capacity](#array-capacity).
+Array assignment copies elements by the [rule of lengths](ARRAY_STORAGE.en.md#array-lengths). The destination's header, parent, and type remain in place. An Array with every size specified (**fixed**) has an immutable length. An Array with unspecified sizes (**dynamic**) may change length, by assignment or by a separate operation, and retain spare capacity. When capacity equals length, the extra reserve entry may be absent; the Array remains dynamic. [Resizing and capacity](#array-capacity).
 
 Native implementations are associated with Structures through the arena table “Structure address → native implementation description”. Compilation adds no service fields to an executable Structure or `catch`. A signature declared with `::` describes a call but has no body or native entry of its own. [Compilation contract](LMX_semantics.en.md#explicit-compilation).
 
@@ -303,7 +303,7 @@ equals length, but it remains dynamic. Fixed Arrays do not obtain synthetic capa
 from length. Rank/axis constraints belong to shared TYPE; reserve and access/lifetime
 context belong to the instance and do not create a reserve-specific TYPE.
 
-`A := B` copies elements into A's existing storage. L3 and interpreted L2 check exact shape and element admission first; native L2 does not check them. The necessary right-side values are retained before the first write. The destination's header, parent, TypeRef, length, and storage address remain in place. Resizing is separate; passing the Array itself by reference uses a pointer.
+`A := B` copies elements into A's storage. L3 and interpreted L2 check the [rule of lengths](ARRAY_STORAGE.en.md#array-lengths) and element admission first; native L2 does not check them. The necessary right-side values are retained before the first write. The destination's header, parent, and TypeRef remain in place. Passing the Array itself by reference uses a pointer.
 
 A pointer supports its target's admitted operations. Assignment obtains the right side once, then uses its actual type to determine the action. A pointer value assigns the pointer; a number is treated as an address. Bare `@` admits every numeric address. In L3 and interpreted L2 a typed pointer checks the target through conversions and `satisfies`; native L2 stores the address as it is. The target TypeRef is stored before its value at a stable address.
 

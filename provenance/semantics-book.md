@@ -228,8 +228,8 @@ An ordinary callable Structure is named like other fields. `Name :: DATA` declar
 | --- | --- |
 | Место обычного указателя; RHS обычного указательного типа, включая `@ptr` | Допустить указатель и записать/перепривязать адрес. RHS не разыменовывается ради другого прочтения. |
 | Место обычного указателя; числовой RHS | Рассмотреть число как кандидат адреса и применить обычный указательный допуск через таблицу конверсий. `satisfies` проверяет адрес по требованию принимающего указателя. |
-| Указатель на Array; RHS Array | Присвоить цели копированием элементов в её существующий storage: допуск, точная форма, сохранение RHS до записей. |
-| Место Array; RHS Array | Скопировать в существующий storage, сохранив дескриптор, parent, TypeRef, length и указатель storage. |
+| Указатель на Array; RHS Array | Присвоить цели копированием элементов в её storage: допуск, соответствие [правилу длин](ARRAY_STORAGE.ru.md#array-lengths), сохранение RHS до записей. |
+| Место Array; RHS Array | Скопировать в его storage по [правилу длин](ARRAY_STORAGE.ru.md#array-lengths), сохранив дескриптор, parent и TypeRef. |
 
 | Голое имя объявленной структуры; группа или имя другой структуры в RHS | Групповое присваивание: значения в существующие места по позиции. |
 
@@ -254,7 +254,7 @@ Half:
 
 Экземпляр Array появляется при обычном заполнении объявленного места. Явный аргумент заменяет собственный default; неиспользуемый default не выполняется. Вычисляемый тип определяется в кадре до материализации хранилища. При отсутствии аргумента, доступного лексического/контекстного источника или допустимого инициализатора обязательное заполнение завершается общей ошибкой аргументов. Явно пустой массив — существующее значение. Материализованный Array содержит свой дескриптор в `value`; payload `uninit:Array` не вводится. Наличие дескриптора не обещает неявных нулей примитивных элементов.
 
-Присваивание массивов `destination := source` копирует элементы из `storage` массива `source` в `storage` массива `destination`. Дескриптор назначения, `parent`, TypeRef, `length` и адрес `storage` сохраняются. В C присваивание одного массива другому оператором `=` запрещено. Изменение размера — отдельная явная операция. Первичное создание Array-поля DATA отличается от передачи в уже активное поле: последующие Array actuals копируются в его storage по тому же допуску и проверке формы. Для передачи ссылки/alias используется указательный формал. Пропуск actual не отменяет уже созданный дескриптор Array.
+Присваивание массивов `destination := source` копирует элементы из `storage` массива `source` в `storage` массива `destination`. Дескриптор назначения, `parent` и TypeRef сохраняются. Длины подчиняются [правилу длин](ARRAY_STORAGE.ru.md#array-lengths). В C присваивание одного массива другому оператором `=` запрещено. Первичное создание Array-поля DATA отличается от передачи в уже активное поле: последующие Array actuals копируются в его storage по тому же допуску и тому же правилу. Для передачи ссылки/alias используется указательный формал. Пропуск actual не отменяет уже созданный дескриптор Array.
 
 <a id="header-receivers"></a>
 <a id="system-receivers"></a>
@@ -428,8 +428,8 @@ The assignment consumer resolves its destination and obtains the demanded RHS on
 | --- | --- |
 | Ordinary pointer place; ordinary pointer RHS, including `@ptr` | Admit the pointer and store/rebind its address. Do not dereference the RHS merely to force another interpretation. |
 | Ordinary pointer place; numeric RHS | Treat the number as an address candidate and apply pointer admission through the existing conversion table. `satisfies` checks the address against the receiving pointer requirement. |
-| Pointer to Array; Array RHS | Assign to the target Array by element copy into its existing storage, with admission, exact shape and snapshot-before-writes. |
-| Array place; Array RHS | Copy into the existing destination storage; preserve descriptor, parent, TypeRef, length and storage pointer. |
+| Pointer to Array; Array RHS | Assign to the target Array by element copy into its storage, with admission, the [rule of lengths](ARRAY_STORAGE.en.md#array-lengths) and snapshot-before-writes. |
+| Array place; Array RHS | Copy into its storage by the [rule of lengths](ARRAY_STORAGE.en.md#array-lengths); preserve descriptor, parent and TypeRef. |
 
 | Declared Structure name; group or another Structure name RHS | The group assignment: values into the existing places, by position. |
 
@@ -454,7 +454,7 @@ Half:
 
 An Array instance arises under the common place-filling rules. A supplied actual replaces its own default; an unused default is not evaluated. A computed type first receives a description in the frame’s local type descriptor. A missing required value source gives the ordinary argument error. An explicitly empty Array is a value; a materialized Array has its own descriptor in `value`, not an `uninit:Array` payload. Declaring a pointer creates its place and required type descriptions, not a target Array instance.
 
-Array assignment `destination := source` copies elements from `source` storage to `destination` storage. It preserves the destination descriptor, `parent`, TypeRef, `length`, and storage address. C does not permit assigning one array to another with `=`. Resizing is explicit and separate. Initial construction of a new Array DATA field is distinct from reception into an existing active DATA field: later Array actuals copy into that field under the same admission and shape contract. A pointer formal is used for reference/alias transfer. An omitted actual does not undo the already constructed Array descriptor.
+Array assignment `destination := source` copies elements from `source` storage to `destination` storage. It preserves the destination descriptor, `parent`, and TypeRef. The lengths follow the [rule of lengths](ARRAY_STORAGE.en.md#array-lengths). C does not permit assigning one array to another with `=`. Initial construction of a new Array DATA field is distinct from reception into an existing active DATA field: later Array actuals copy into that field under the same admission and the same rule. A pointer formal is used for reference/alias transfer. An omitted actual does not undo the already constructed Array descriptor.
 
 <a id="header-receivers"></a>
 <a id="system-receivers"></a>
@@ -5259,7 +5259,7 @@ Producer inputs are fixed when its activation begins. A later `next` caller does
 
 Готовые примитивы, указатели и массивы используют общие описания типов, доступные до компиляции. Вычисляемый тип сохраняет исходное структурное выражение; каждое вычисление создаёт описание в локальном дескрипторе типов кадра. Такое описание — обычная структура, проверяемая через `satisfies`; оно не интернируется автоматически в общую таблицу. Описание указательного типа ссылается на описание цели, но не создаёт её экземпляр. Пользовательская структура сама служит типом.
 
-Присваивание массивов `destination := source` копирует допущенные элементы из `storage` массива `source` в существующий `storage` массива `destination`. Оно не заменяет дескриптор, parent, TypeRef, length или указатель storage назначения. Для Array справа действует прежнее точное совпадение форм; нужные значения RHS сохраняются до первой записи. Изменение размера — отдельная явная операция. Для сохранения другого Array как alias передаётся/хранится указатель, например `p :@[]int @arr`; присваивание нового указателя p меняет цель p, не присваивая и не копируя целевой Array. Существующие ссылки сохраняют фактических лексических родителей. Copy по-прежнему поверхностно копирует хранимые адреса, а merge глубоко копирует граф с перенаправлением внутренних ссылок и parent.
+Присваивание массивов `destination := source` копирует допущенные элементы из `storage` массива `source` в `storage` массива `destination`. Оно не заменяет дескриптор, parent или TypeRef назначения. Array справа принимается по [правилу длин](ARRAY_STORAGE.ru.md#array-lengths); нужные значения RHS сохраняются до первой записи. Для сохранения другого Array как alias передаётся/хранится указатель, например `p :@[]int @arr`; присваивание нового указателя p меняет цель p, не присваивая и не копируя целевой Array. Существующие ссылки сохраняют фактических лексических родителей. Copy по-прежнему поверхностно копирует хранимые адреса, а merge глубоко копирует граф с перенаправлением внутренних ссылок и parent.
 
 Владеющий массив имеет единый непрерывный прямоугольный блок элементов. Вложенные размерности не означают отдельно выделенные строки. Для формы `[d0, …, dN−1]` число элементов равно произведению размерностей, последний индекс меняется быстрее остальных. Массив ссылок на другие массивы — другое значение, не замена прямоугольного многомерного массива. Структурный элемент вложен в Array; примитивный элемент находится в его хранилище, но не приобретает отдельного поля `parent`.
 
@@ -5359,7 +5359,7 @@ TYPE массива без следующего типа элемента — п
 
 Канонические дескрипторы этих TYPE существуют при их упоминании, также за указателем. Void не означает `[]@` и не навязывает плотному actual хранение сырых указателей. `[](3): volume` создаёт dynamic-дескриптор экземпляра, а не uninit:Array; его байтовое хранилище и первичное построение следуют обычным правилам Array. Последующее присваивание не специализирует объявленный тип.
 
-Для отдельных `u :[]int [1 2 3]` и `b :[3]int [0 0 0]` запись `u := b` копирует три элемента; тип `u` остаётся `[]int`. `b := u` не ошибка: длина 3 совпала с `[3]int`. L3 и интерпретатор L2 это пропускают, `L2 native` не проверяет, компиляция всех трёх даёт только `warning`. Дескриптор, parent, TypeRef, length и указатель storage не меняются; нужные значения правой части сохраняются до копирования.
+Для отдельных `u :[]int [1 2 3]` и `b :[3]int [0 0 0]` запись `u := b` копирует три элемента; тип `u` остаётся `[]int`. `b := u` не ошибка: длина 3 совпала с `[3]int`. L3 и интерпретатор L2 это пропускают, `L2 native` не проверяет, компиляция всех трёх даёт только `warning`. Дескриптор, parent и TypeRef не меняются; нужные значения правой части сохраняются до копирования.
 
 Для передачи существующего объекта с его фактической TypeRef `[3]int` и идентичностью передают `@b` совместимому pointer-формалу, например `@[]int`; Array-формал не объявляется alias своего actual. Первичная инициализация Array-формала — построение, последующий приём в активное Array DATA использует тот же договор копирующей записи. [Полные формы](TYPE_DECLARATION_FORMS.md#omitted-array-element-type) ·
 [Допуск Array](ARRAY_STORAGE.ru.md#array-admission) ·
@@ -5378,7 +5378,7 @@ TYPE массива без следующего типа элемента — п
 | `[5]int` и `[]int` | Разные TypeRef: заданный и незаданный размер — разные требования. |
 | `[N]int` с одинаковым полученным N | Каждое исполнение создаёт локальное описание; совпадающие требования проверяются обычным допуском. |
 
-Совместимость остаётся прежним направленным допуском между полными описаниями. Идентичность TypeRef доказывает тождество канонических типов, но не заменяет совместимость и точную проверку формы назначения при записи. Совместимый pointer-формал `a :@[]int` может удерживать адрес экземпляра `[2][3]int` с исходными типом и осями этой цели; `length(a)` равно 6. Копирование Array actual в Array DATA — другое действие: оно пишет в существующее storage назначения, сохраняя его TYPE и дескриптор. Плоский `[]int` длины 6 не доказывает форму `[2][3]`. [Допуск Array](ARRAY_STORAGE.ru.md#array-admission).
+Совместимость остаётся прежним направленным допуском между полными описаниями. Идентичность TypeRef доказывает тождество канонических типов, но не заменяет совместимость и проверку длин при записи по [правилу длин](ARRAY_STORAGE.ru.md#array-lengths). Совместимый pointer-формал `a :@[]int` может удерживать адрес экземпляра `[2][3]int` с исходными типом и осями этой цели; `length(a)` равно 6. Копирование Array actual в Array DATA — другое действие: оно пишет в существующее storage назначения, сохраняя его TYPE и дескриптор. Плоский `[]int` длины 6 не доказывает форму `[2][3]`. [Допуск Array](ARRAY_STORAGE.ru.md#array-admission).
 
 Доступные размеры следуют только из TYPE и текущей length. Незаданный размер
 единственной оси равен length. Одна неизвестная ось выводится точным делением
@@ -5543,7 +5543,7 @@ A supplied initializer is consumed by the initial construction contract. `[]T: [
 
 Ready static primitive, pointer and Array descriptions are shared across the process. A computed description retains the complete source expression and its lexical context, and each evaluation creates it in the frame’s local type descriptor. It is an ordinary Structure checked through `satisfies`, not automatically interned into the shared table. A pointer type description refers to its target description without creating that target instance. A user Structure is its own type.
 
-Array assignment `destination := source` copies admitted elements from the storage of Array `source` to the existing storage of Array `destination`. It does not replace the destination descriptor, parent, TypeRef, length, or storage pointer. An Array RHS must satisfy the existing exact-shape contract; required RHS values are saved before the first write. Resizing is a separate explicit operation. To retain another Array as an alias, pass/store a pointer, for example `p :@[]int @arr`; assigning a new pointer value to p changes p's target, without assigning or copying that target Array. Existing references retain their actual lexical parents. Copy remains shallow copying of stored addresses; merge retains its deep graph-copy and internal-parent remapping contract.
+Array assignment `destination := source` copies admitted elements from the storage of Array `source` to the storage of Array `destination`. It does not replace the destination descriptor, parent, or TypeRef. An Array RHS follows the [rule of lengths](ARRAY_STORAGE.en.md#array-lengths); required RHS values are saved before the first write. To retain another Array as an alias, pass/store a pointer, for example `p :@[]int @arr`; assigning a new pointer value to p changes p's target, without assigning or copying that target Array. Existing references retain their actual lexical parents. Copy remains shallow copying of stored addresses; merge retains its deep graph-copy and internal-parent remapping contract.
 
 An owning Array has one contiguous rectangular block of elements. Nested dimensions do not mean separately allocated rows. For shape `[d0, …, dN−1]`, element count is the product of dimensions, with the last index varying fastest. An Array of references to other Arrays is a different value, not a replacement for a rectangular multidimensional Array. A structural element is nested under the Array; a primitive element occupies its storage but acquires no separate `parent` field.
 
@@ -5640,7 +5640,7 @@ An Array TYPE with no following element type is a complete void Array requiremen
 
 These TYPEs have canonical descriptors when mentioned, including behind a pointer. Void is not `[]@` and does not prescribe raw-pointer storage for a dense actual. `[](3): volume` creates a dynamic instance descriptor, not uninit:Array; its byte storage and initial construction follow the ordinary Array rules. A later assignment does not specialize its declared type.
 
-For separate `u :[]int [1 2 3]` and `b :[3]int [0 0 0]`, `u := b` copies three elements; the type of `u` stays `[]int`. `b := u` is not an error: length 3 matches `[3]int`. L3 and the L2 interpreter accept it, `L2 native` does not check, and compilation of all three emits only a `warning`. The destination descriptor, parent, TypeRef, length and storage pointer stay unchanged; the needed right-hand values are kept before the copy.
+For separate `u :[]int [1 2 3]` and `b :[3]int [0 0 0]`, `u := b` copies three elements; the type of `u` stays `[]int`. `b := u` is not an error: length 3 matches `[3]int`. L3 and the L2 interpreter accept it, `L2 native` does not check, and compilation of all three emits only a `warning`. The destination descriptor, parent and TypeRef stay unchanged; the needed right-hand values are kept before the copy.
 
 To pass the existing object with its actual `[3]int` TypeRef and identity, pass `@b` to a compatible pointer formal such as `@[]int`, rather than claiming that an Array formal aliases its actual. Array formal initialization is initial construction; later reception into active Array DATA uses the same copying write contract. [Complete forms](TYPE_DECLARATION_FORMS.md#omitted-array-element-type) ·
 [Array admission](ARRAY_STORAGE.en.md#array-admission) ·
@@ -5659,7 +5659,7 @@ Each Array keeps its principal Lmx with parent/length/storage. For a constant co
 | `[5]int` and `[]int` | Different TypeRefs: a fixed size and an unspecified size are different requirements. |
 | `[N]int` with the same obtained N | Each execution creates a local description; matching requirements use ordinary admission. |
 
-Compatibility remains the existing directed admission between complete descriptions. TypeRef identity proves identical canonical types but does not replace compatibility or the destination's exact-shape write checks. A compatible pointer formal `a :@[]int` can retain the address of a `[2][3]int` instance with that target's original type and axes; `length(a)` is 6. Copying Array actuals into Array DATA is different: it writes the existing destination storage and retains the destination TYPE and descriptor. A flat `[]int` of length 6 does not prove shape `[2][3]`. [Array admission](ARRAY_STORAGE.en.md#array-admission).
+Compatibility remains the existing directed admission between complete descriptions. TypeRef identity proves identical canonical types but does not replace compatibility or the [rule of lengths](ARRAY_STORAGE.en.md#array-lengths) at a write. A compatible pointer formal `a :@[]int` can retain the address of a `[2][3]int` instance with that target's original type and axes; `length(a)` is 6. Copying Array actuals into Array DATA is different: it writes the existing destination storage and retains the destination TYPE and descriptor. A flat `[]int` of length 6 does not prove shape `[2][3]`. [Array admission](ARRAY_STORAGE.en.md#array-admission).
 
 Available dimensions come only from TYPE plus current length. An unspecified
 rank-one extent equals length. One missing axis is uniquely derivable by exact

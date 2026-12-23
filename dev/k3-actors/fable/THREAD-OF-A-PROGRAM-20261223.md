@@ -1,0 +1,75 @@
+# What a program writes to have a second Thread of its own (fable_pc, 23 December 2026; for Opus)
+
+Sources: finder, `dev/k3-work/finder/THREAD-OF-A-PROGRAM.md` (2d44011bc); the book's 15.4-15.11 and 17.7, read by
+me; docs/spec/LMX_semantics.en.md :3294-3298 (ours), read by me; both journals searched. **Nothing run yet:** the
+three programs at the end are with haiku. D marks what is mine.
+
+## The finding first
+
+**The book does not say how a program makes a Thread.** It says that it is done by an operation and never names it:
+- the book, :2869: «Receiving it does not start execution: a separate operation creates a new Thread.»
+- our contract, docs/spec :3294: «Launching a separate child requires an explicit operation.»
+There is no block of code in 15.4-15.11 at all (finder: 0), no form `lmx_thread`, `lmx_message` or `receive` in the
+grammar, and the only code with `send:` is the root telling its parent the result (the guide :1463). Neither the
+current journal nor the removed one has a word of the author's for that operation (searched by finder and by me).
+A complete example, a client and a Message that answers, exists only in OUR patterns (docs/spec/patterns
+`061_active_object.lm3`), which the book does not have.
+**So «by the book's forms alone» the page cannot be finished: one form is the author's to give.**
+
+## What the book does give (the forms that are written)
+
+| Part | The book | What a program writes |
+| --- | --- | --- |
+| what a Thread is | 15.4 «A Message owns an isolated graph. A **Thread** is a Message that executes» | a Structure: its DATA and methods are the Thread's own graph |
+| what it is given | 15.5 «Other data and references … are supplied explicitly when creating `lmx_message` or `lmx_thread`» | actuals of the creating operation |
+| its box | 15.5.1 «An executing Message has FIFO mail and at most one active turn» | nothing: it comes with the Thread |
+| a turn | 15.5.1 «A turn consumes at most one admitted input»; 15.11.3 «The recipient executes the incoming call» | the method that the letter calls |
+| a call to it | 15.11: `post` with `ask`, `answer`, `timeout`, `undelivered`, `unanswered`, `catch` | `post:` with `ask: worker\method(…)` and `answer: place\method` |
+| mail by hand | 15.11.3 «`post`, `send`, and `receive` share one inbox … its `0` end marker» | `send`, `receive` |
+| the end of a turn | 17.7 `sys.endturn()`; «If another turn is scheduled, it begins at the ordinary entry» | `sys.endturn()` |
+| its end | 15.9 «only user code sets `success` … `success = 1` is sufficient to stop the Thread at the end of the turn» | `success := 1` |
+| a stop from above | 15.9 «`running = 0` may be a stop request» | the parent's act |
+| its children | 15.5.2 «listed in the reference Array `Thread.children`» | read by the parent |
+
+## The one form that is missing, and what I would put to the author (D, a proposal, not a decision)
+
+By his own rule new operators go into `sys` (7 December). So: an operation of `sys` that takes the Structure which
+is to be the new Thread's graph and what the child is given, makes the Thread with a copy of that Structure as its
+isolated graph, adds it to the maker's `Thread.children`, and answers the reference by which `post` addresses it.
+Its name and the spelling of its inputs are his. Nothing else is asked of him here: the rest is in the book.
+
+## What the kernel takes today (finder's reading; the three programs will say the rest)
+
+- `sys.endturn()` is taken by the translator and the interpreter (six tests).
+- Threads, boxes and letters exist, but only through the kernel's own methods (`Thread\arena_graph_limit\create`,
+  `Calls\arena_graph_body\put`, `Thread\arena_parent_child\add`, `RunningLane\arena_schedule\start`,
+  `ThreadMail\…\accept`): `tests/turn_lent.lm2` makes two Threads that way. No test writes `post:`, `send:`,
+  `receive`, `timeout:` as a form of a program.
+- The words `post`, `send`, `receive`, `ask`, `answer` are not among the forms the translator names as «not written
+  yet». What it does with a `post:` block in a method's body could not be told by reading.
+- A written program is one turn on a bare Thread with no box (`stub.lm2`).
+
+## Three small programs (with haiku; each translated and interpreted; the answer or the refusal by its name)
+
+1. **Turns of the root.** Root code adds 1 to a place of its graph and calls `sys.endturn()` until the place is 3,
+   then returns it. By the book the turn after `endturn` begins at the entry, so the answer is 3. It tells whether a
+   written program gets a second turn at all.
+2. **A `post` in a method's body.** `post:` with `ask: Service\compute(value := 6)` and `answer: Sink\accept`, both
+   Structures of the same graph. It tells what the translator does with the form.
+3. **`send` to the parent,** the guide's own example: `send: exit(exit_code: a; stdout: ""; stderr: "")` with a = 7.
+
+## The slices, as far as they can be named before the form is given
+
+1. **Waiting for a letter** (WAITING-FOR-A-LETTER-20261223.md): without it a Thread with a box sleeps and looks.
+2. **The root has turns and a box:** `main` starts the root as an ordinary Thread; `sys.endturn()` leads to a next
+   turn; `success := 1` ends it; the end of the program is the end of the root Thread (program 1).
+3. **`post` with `ask` and `answer` between two Threads that the kernel's methods made** (as `turn_lent` makes
+   them): the program's forms over the mail that exists.
+4. **The creating operation,** when the author has given its form: a program with a second Thread of its own, by
+   the language alone. The agents' door then needs no line in the program.
+5. `timeout`, `undelivered`, `unanswered`; `send` and `receive` by hand.
+
+**Simple parts (haiku, helper, finder):** the three programs; the list of the kernel's methods that `turn_lent`
+calls to make a Thread, with their inputs (it is what the creating operation will do inside); our patterns that use
+`post` sorted by which forms each needs.
+Not simple: slices 2 and 3.

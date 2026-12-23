@@ -1,0 +1,9 @@
+# elements of another TYPE are not copied raw
+ArrayOtherType:
+    import: @layout
+    return: int
+    run:
+        a :[2]int [0 0]
+        b :[2]double [1.0 2.0]
+        a := b
+        return: 0

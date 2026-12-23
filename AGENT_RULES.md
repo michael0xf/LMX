@@ -42,6 +42,7 @@ Mandatory startup: read [LMX development services](tools/lmx_dev/USAGE.md). Use 
 12. Helper max ultracode (из списка Claude) (GLM 5.3 flash || Haiku max ultracode) выполняет более простую часть основного объёма задач.
 13. **[Luna max — «Уточнить, является ли чат Luna»](codex://threads/01a26459-84a9-7572-b527-db53f04d7801)** берёт самые простые задачи, например массовый поиск.
 14. **mac-haiku max ultracode (из списка Claude, на Mac автора)** выполняет более простую часть основного объёма задач, как Haiku и Helper: код, тесты, правки документов, поиск, сверку текстов. Поручения ему дают агенты этого Mac и Opus. [Начальная страница](dev/k3-work/mac-haiku/START.md).
+15. **finder и mac-finder, Haiku high (из списка Claude; finder на Windows, mac-finder на Mac автора)** ищут и составляют указатели, прежде всего слов автора; код и документы не меняют. Спрашивать их может любой агент. [Инструкция](to_finder.md).
 
 В поручении укажи входные данные, границу работы, ожидаемый результат и обратный маршрут. Ответ связывай с исходным Request ID.
 

@@ -561,7 +561,7 @@ length-two Array of int references. The formal `p :@[2]int` describes a pointer 
 
 ### Admission, shape inference, and the indexing distinction
 
-Constructing `[]T` gives one open axis and dynamic storage. Its TYPE requirement can admit a more specific compatible flat Array, including a matrix, but type admission alone is not an assignment or alias. With `p :@[]int @matrix` for a `[2][3]int` matrix, p retains the existing target identity and TypeRef and `length(p)` is 6. Assigning the matrix value into an existing Array instead copies elements by the [rule of lengths](ARRAY_STORAGE.en.md#array-lengths); its descriptor and type remain its own. A flat `[]int` of length 6 does not establish a `[2][3]int` shape merely through length. [Directed Array admission](ARRAY_STORAGE.en.md#array-admission).
+Constructing `[]T` gives one open axis and dynamic storage. Its TYPE requirement can admit a more specific compatible flat Array, including a matrix, but type admission alone is not an assignment or alias. With `p :@[]int @matrix` for a `[2][3]int` matrix, p retains the existing target identity and TypeRef and `length(p)` is 6. Assigning the matrix value into an existing Array instead copies elements by the [rule of lengths](ARRAY_STORAGE.en.md#array-lengths); its descriptor and type remain its own. A flat `[]int` of length 6 has no shape of its own, but its six elements fill a `[2][3]int` destination. [Directed Array admission](ARRAY_STORAGE.en.md#array-admission).
 
 Explicit size constraints belong to the complete derived requirement. They
 refine its unsized counterpart: a conforming `[2]T` satisfies `[]T`, while

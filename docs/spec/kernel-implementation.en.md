@@ -331,7 +331,7 @@ available; only an operation needing missing dimensions diagnoses them.
 
 Type admission is directed and does not retag an actual value. It is separate
 from copying elements into an existing Array, which additionally checks its
-prepared destination shape and keeps its destination TYPE. `[2][3]int` satisfies flat `[]int`. A flat `[]int` of length 6 does not go into `[2][3]int`: its length alone does not imply that shape. `[]int` of length 3 goes into `[3]int`; compilation emits a `warning`, and the program is accepted. [Rule of lengths](ARRAY_STORAGE.en.md#array-lengths). Pointer passing preserves the original object. Neither admission
+prepared destination shape and keeps its destination TYPE. `[2][3]int` satisfies flat `[]int`. A flat `[]int` of length 6 goes into `[2][3]int`, and one of length 5 or 7 does not. Compilation emits a `warning`, and the program is accepted. [Rule of lengths](ARRAY_STORAGE.en.md#array-lengths). Pointer passing preserves the original object. Neither admission
 nor assignment replaces an Array header.
 
 Copy preserves stored addresses in distinct graph slots without cloning their

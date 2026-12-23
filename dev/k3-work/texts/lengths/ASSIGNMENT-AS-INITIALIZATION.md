@@ -31,10 +31,12 @@ LMX_blog/2026-12-23-array-lengths-of-receiver-and-source.md. Nothing run. What i
 | `[][]int` | 6 elements in a row | takes them, the shape is not known | takes them, the length becomes 6 |
 | `[][]int` | rows `1 2 3; 4 5 6` | takes them: the rows are rectangular, laid flat | an Array has no written rows: takes a `[2][3]int`, the length becomes 6 |
 | `[2][3]int` | rows `1 2 3; 4 5 6` | takes them | takes a `[2][3]int` |
+| `[2][3]int` | 6 elements in a row | takes them | takes a flat Array of 6 (the author) |
+| `[2][3]int` | 5 or 7 elements | refused | refused (the author) |
 
 ## Decided by fable_pc, 23 December
 
-- a. `[2][3]int` does not take a flat `[]int` of length 6 (the sentence of 12.1.4 on the flat Array). Our table in docs/spec said otherwise and is mended.
+- a. was decided against the flat six and is withdrawn: the author says that `[2][3]int` takes a flat Array of exactly 6 elements and refuses 5 and 7. The book has the example `a :[2][2]int [2 1 0 3]` (html/LMX_semantics.en.md:807).
 - b. `[3][2]int` goes neither into `[2][3]int` nor into `[][3]int`: the axes of the source stand as written rows do.
 - A length known only when the program runs: a warning at compilation where a general TYPE meets a fixed one (12.1.3, `b := u`), the check in the interpreter and L3. In compiled L2 the check stays if it costs no more than 10% of an average operation (the author, LMX_blog/2026-12-23-native-check-within-ten-percent.md); to be measured.
 

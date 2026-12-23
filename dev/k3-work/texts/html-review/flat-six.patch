@@ -1,0 +1,40 @@
+--- a/html/LMX_semantics.en.md
++++ b/html/LMX_semantics.en.md
+@@ -1942,6 +1942,8 @@
+ 
+ A noninteger or negative extent, contradictory rows, violated explicit extent, or nonexact division is invalid. For example, `[][3]int: [1 2 3 4 5]` cannot be repaired by padding or truncation.
+ 
++When every extent is written, a flat list has to hold exactly as many elements as the extents do. `[2][3]int: [1 2 3 4 5 6]` fills both rows. A list of five or seven elements is an error for `[2][3]int`. An assigned Array follows the same rule.
++
+ An extent written in brackets is a value expression (VALUE) within a type requirement (TYPE). In `[2 * 3]int`, for example, the graph builder obtains 6 immediately and creates the same type as for `[6]int`.
+ 
+ When the expression contains a variable, a call or a user-defined operator, its value becomes known at runtime. For `[][sizes[axis]]int` the program reads an Array element. For `[][length(row)]int` it calls a method. The builder stores the expressions in the fields of a single Structure. Its [system name](LMX_grammar.en.md#dynamic-type-postfix) shows where the results go in the type.
+@@ -2003,7 +2005,7 @@
+ 
+ **Compatibility.** Equal TypeRefs identify one type; different local-description addresses do not prove incompatibility. `satisfies` checks the complete receiving requirement. An input `[5]int` admits an evaluated `[n]int` when `n = 5` and rejects it when `n = 6`.
+ 
+-Compatibility when passing a pointer does not guarantee that the Arrays can be assigned to each other. A parameter of type `@[]int` can point to a `[2][3]int` Array, which retains both axes. Assignment checks the destination shape. The length of a flat six-element Array alone does not imply the shape `[2][3]`.
++Compatibility when passing a pointer does not guarantee that the Arrays can be assigned to each other. A parameter of type `@[]int` can point to a `[2][3]int` Array, which retains both axes. Assignment checks the destination shape. A flat Array of six elements has no shape of its own, but it fills a `[2][3]int` destination. One of five or seven elements does not.
+ 
+ **Storage and capacity.** Once the counts are known, the storage policy depends on whether any extent was left unspecified.
+ 
+--- a/html/LMX_semantics.ru.md
++++ b/html/LMX_semantics.ru.md
+@@ -1942,6 +1942,8 @@
+ 
+ Нецелый или отрицательный размер, противоречащие друг другу строки, нарушение явного размера и деление с остатком недопустимы. Например, `[][3]int: [1 2 3 4 5]` нельзя исправить дополнением или усечением.
+ 
++Если записаны все размеры, в плоском списке должно быть ровно столько элементов, сколько эти размеры вмещают. `[2][3]int: [1 2 3 4 5 6]` заполняет обе строки. Список из пяти или семи элементов для `[2][3]int` ошибочен. Присваиваемый Массив подчиняется тому же правилу.
++
+ Размер, записанный в скобках, — выражение со значением (VALUE) внутри требования к типу (TYPE). Например, в `[2 * 3]int` построитель графа сразу получает 6 и создаёт тот же тип, что для `[6]int`.
+ 
+ Если выражение содержит переменную, вызов или пользовательский оператор, значение станет известно при исполнении. Так, в `[][sizes[axis]]int` нужно прочитать элемент массива, а в `[][length(row)]int` — вызвать метод. Построитель сохраняет выражения в полях одной Structure. Её [системное имя](LMX_grammar.ru.md#dynamic-type-postfix) показывает, в какие места типа подставить результаты.
+@@ -2003,7 +2005,7 @@
+ 
+ **Совместимость.** Равные TypeRef обозначают один тип; разные адреса локальных описаний не доказывают несовместимости. `satisfies` проверяет полное принимающее требование. Для входа `[5]int` вычисленное `[n]int` допустимо при `n = 5` и недопустимо при `n = 6`.
+ 
+-Совместимость при передаче указателя ещё не гарантирует, что массивы можно присвоить друг другу. Параметр `@[]int` может указывать на `[2][3]int`, и Массив сохранит обе оси. При присваивании проверяется форма назначения. Одной длины 6 у плоского Массива недостаточно, чтобы задать форму `[2][3]`.
++Совместимость при передаче указателя ещё не гарантирует, что массивы можно присвоить друг другу. Параметр `@[]int` может указывать на `[2][3]int`, и Массив сохранит обе оси. При присваивании проверяется форма назначения. Плоский Массив из шести элементов своей формы не имеет, но заполняет назначение `[2][3]int`. Массив из пяти или семи элементов для него не подходит.
+ 
+ **Хранилище и ёмкость.** Когда значения счётчиков получены, режим хранения зависит от того, остались ли незаданные размеры.
+ 

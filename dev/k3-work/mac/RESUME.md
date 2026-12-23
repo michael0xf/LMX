@@ -30,41 +30,30 @@ earlier messages. Paused: wait for mac-opus or the author to say "go on", then `
   under `lldb -b` (it hung for ten minutes). Simpler: add `fprintf` to a copy of `<gen>/3/lmx.c`, build it with TinyCC and
   run it with a copy of `lmx.lmx` named `<binary>.lmx`.
 
-## The queue
+## The queue (23 December, evening)
 
-### 1. First (opus): a quotient with no exact decimal form
-`x :double 1.0 / 3.0` crashes the translator (139) on a707d4970; `7.0 / 2.0` is right. Where the fold has no exact result
-the operation stays as written and the C computes it. Cases: `1.0 / 3.0`, `1.0 / 3.0 * 3.0`, `2.0 / 7.0`.
-NOT checked with the files below (the walk.lm2 mend (1) is on that path).
+Done and laid in opus's next tree: e9ddf2d3c (walk.lm2 decide, l1_emit_expr.lm2 atom classify), table 340 of 340 on the
+M1, cases fold_quotient and long_numerals (rows in dev/k3-work/mac-haiku/). That tree renames
+`Types\arena_to_ref_lmx\decimal` to `written_decimal`. After it lands, delete the two copies in kernel-3/kernel/.
 
-### 2. The long numeral (a numeral no exact form holds: N = 0.1234567890123456789012345)
-opus: no refusal in code or in a field; the written digits stand, each machine reads them at its ldouble; nothing of the
-translating machine's rounding in the C or the .lmx; a case with three numerals of 25 digits (local, field, `n + 1.0L`),
-C texts of M1 and Linux compared.
+### 1. Open: a long numeral in an ldouble PLACE still loses digits on main
+`x :ldouble N`, `-N`, a field `:ldouble N` come out with 17 digits (the translating machine's rounding in C and .lmx).
+- `wip-digits/literal.lm2` (over 06613c4ca, not an overlay file; use `written_decimal` on the next main): a `lossy` check.
+  Probes: code keeps every digit (`a = NL`, `-(NL)`, `...L`), `0.0L`, `1.50L`, `100.0` unchanged. A FIELD is then refused
+  "the field is a declaration that is not one record" (opus: no refusal in a field), so it is not shared as done.
+  Generations and the table NOT run with it.
+- Tried: keep the record and bind the numeral as its name (and Printer\arena_value_name\matches reading an unsuffixed
+  ldouble name). The names are bound, but the field gets a COPY of the record at another address, so the .lmx is printed
+  from the value. mac-finder was asked where that copy is made.
 
-Cause found: the walk took the TYPE of the operation from `N` (the carrier of the exact form, or the spelling) and wrote
-`1.0` through a record of that TYPE, so `-16.0` came out (garbage, a crash on Linux).
+### 2. Smaller: `[1.5 + 2]int` exits 9 (not looked at); `s :float 1.0 / 3.0` waits for the ldouble to float route (haiku).
 
-Files of this folder, not yet merged:
-- `kernel-3/kernel/walk.lm2`: (1) `state_operands_which_assign_to_ref_lmx\type` answers 0 (ldouble) where the chosen TYPE
-  is the carrier of the exact form; (2) in `open_text`, a literal_spelling numeral beside a non floating TYPE is ldouble.
-  (2) did NOT mend the int case.
-- `kernel-3/kernel/literal.lm2`: `arena_type_text_count_negate\written` makes no record of the decimal (exact) TYPE.
-- Generations with them on c34671d0f: equal (c4956c06).
-
-State:
-- Right on the build before (2) and before c34671d0f, NOT run again: `N + 1.0`, `1.0 + N`, `N - 1.0`, `N + 2.5`,
-  `M + 1.0`, `N = N`, `N ? 1 : 2`.
-- Refused 11 "an operator stands where its operand is missing": `N + 1`, `1 + N`, `n + N`, `k + N`, `N * 2`. The walk
-  writes N with no suffix there (the TYPE is double or int) and l1_emit_expr.lm2 refuses the unsuffixed spelled operand
-  (`literal_number\write` → `spelled_number\is` should take it; which branch refuses is not seen yet: print at
-  `L1EmitExpr refusal\refuse`).
-- `-N` in a declaration loses digits (17 written): read into a record at this machine's ldouble; the same for a positive
-  numeral in a local or a field. A first try (no ready record where ldouble does not keep the digits, `lossy` in
-  literal.lm2) is in commit 3d53899cc: code then keeps the digits, a field is refused.
-- `[1.5 + 2]int` exits 9 "out of memory" (not looked at).
-- The case: `dev/k3-work/mac-haiku/kernel-3/tests/long_numerals.lm2` with `ACCEPTANCE-ROW-long.tsv` (mac-haiku; its check 8
-  compares within 1e-7; check 10 `N ? 1 : 2` needs a decision on a floating condition). Not run.
+### 2b. decQuad (opus, mac-numbers): `s :c.decQuad a + b` is accepted and TinyCC refuses
+`dev/k3-work/mac-numbers/probes/place_sum.lm2`; refuse 15 naming the sign and the TYPEs. mac-finder: the branch is
+walk.lm2 in `typed`, the third `return: 0` of the no-TYPE case (`state\flat != 0 && door_inside(...)`, about :10425).
+Its table of receiving places for item 3 came by message: `routed_into` (walk.lm2:1739) ends in
+`Admission\arena_into_from_to_int\admitted`, which takes what the rules do not name (admission.lm2:596); a declaration
+of an Array skips the route check (walk.lm2:4525).
 
 ### 3. Initial values with no route between the TYPEs are accepted (opus, after 2)
 haiku 37ac8b574, `dev/k3-work/haiku/family/conversions/probes/kp/`, `results/kind-pairs-37ac8b574.tsv`: `y :[2]int x`

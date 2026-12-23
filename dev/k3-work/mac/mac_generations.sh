@@ -18,6 +18,8 @@ mkdir -p "$OUT/sources" "$OUT/1" "$OUT/2" "$OUT/3" "$OUT/4" || exit 2
 OUT=$(cd "$OUT" && pwd)
 SHIM=$(pwd)/$MINE/mac_shim.h
 cp -R lmx-dev/kernel-3/. "$OUT/sources/" || exit 2
+# EXTRA=<a kernel-3 folder of another agent> is laid under mine: a try on a state that is not merged yet
+[ -z "${EXTRA:-}" ] || cp -R "$EXTRA/." "$OUT/sources/" || exit 2
 [ ! -d "$MINE/kernel-3" ] || cp -R "$MINE/kernel-3/." "$OUT/sources/" || exit 2
 
 build() {  # <the C> <the binary>; macOS has no libatomic: the atomic functions are in TinyCC's own libtcc1

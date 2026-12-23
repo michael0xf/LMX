@@ -510,16 +510,8 @@ immutable:
                 value\magnitude := 0ULL
                 value\exponent := 0
                 return: 0
-            # 1 where the value may go into a place of the floating TYPE type, and it is made one: an exact literal, an integer, the same TYPE, float to double and double to
-            # float; another pair (ldouble with a narrower one) is not taken
+            # 1 where the value may go into a place of the floating TYPE type, and it is made one: an exact literal, an integer, a floating value of any TYPE
             placed:
-                arena :@KernelArena state\arena
-                if: value\floating = 2 && value\type != type
-                    real_single :@KernelLmx Literal\arena_spelled\system(arena "float")
-                    real_double :@KernelLmx Literal\arena_spelled\system(arena "double")
-                    if: (value\type != real_single && value\type != real_double) || (type != real_single && type != real_double)
-                        return: 0
-                    ---
                 return: (cast: (int) (Interpreter\state_value_type_to_int\converted(state value type) = 0))
             # 1 where a floating value is a whole number that an integer place takes as it is: an exact literal with no fraction, made that integer
             whole:
@@ -2291,6 +2283,7 @@ immutable:
                 state\top := 0U
                 state\margin := Platform\stack_left\read() / 8U
                 flow :int Interpreter\flows\memory
+                failure :@char 0
                 if: state\list != 0 && state\answer != 0 && state\values != 0
                     flow := Interpreter\flows\next
                     count :size_t 0U
@@ -2308,7 +2301,13 @@ immutable:
                     if: flow = Interpreter\flows\next
                         flow := Interpreter\state_group_method_from_count_to_int\entered(state group method 0U count 0)
                         if: flow = Interpreter\flows\thrown
+                            # the name of the failure goes back in the result, for the build to say it
+                            if: state\thrown != 0
+                                failure := (cast: (@char) Memory\count_size\allocate(length(state\thrown) + 1U, 1U))
+                                if: failure != 0
+                                    Memory\destination_source_count\copy(failure state\thrown\storage length(state\thrown))
                             flow := Interpreter\state_rule_to_int\refuse(state "a failure that no caller handles left the method that was started")
+                result\rule := failure
                 rule@ := state\rule
                 if: state\names != 0
                     Walk\state_to_int\release(state\names)
@@ -2403,8 +2402,10 @@ immutable:
                         LowerOut\text_word_to_int\add(line "tool: the check of the build ")
                         LowerOut\text_lmx_to_int\add(line name)
                         if: code = 16
-                            LowerOut\text_word_to_int\add(line " returned 0: the build stops")
-                        else:
+                            LowerOut\text_word_to_int\add(line " ")
+                            LowerOut\text_lmx_to_int\add(line (cast: (@KernelLmx) answered[3]))
+                            LowerOut\text_word_to_int\add(line ": the build stops")
+                        if: code != 16
                             LowerOut\text_word_to_int\add(line " did not run: ")
                             LowerOut\text_lmx_to_int\add(line rule)
                         Platform\text_count\line(line\bytes line\used)
@@ -2454,14 +2455,56 @@ immutable:
                     item :@KernelLmx (cast: (@KernelLmx) items[at])
                     parts :@@ (cast: (@@) item\storage)
                     said :@char 0
+                    # what the check did, where it is no success: «returned 2», «threw Halt»
+                    verdict :@LowerText 0
+                    # one the build has no value for (kernel/walk.lm2): not run, and said; no refusal and no silence
+                    if: length(item) > 4U && parts[4] != 0
+                        passed :@KernelLmx Names\arena_address\lookup(arena (cast: (@) parts[1]))
+                        missing :@KernelLmx (cast: (@KernelLmx) parts[4])
+                        told :@LowerText LowerOut\to_ref_text\new()
+                        if: told != 0
+                            LowerOut\text_word_to_int\add(told "tool: a check of the build was not run: that of ")
+                            if: passed != 0
+                                LowerOut\text_lmx_to_int\add(told passed)
+                            LowerOut\text_word_to_int\add(told ", for the value of `")
+                            LowerOut\text_lmx_to_int\add(told missing)
+                            LowerOut\text_word_to_int\add(told "` is not known when the program is built")
+                            Platform\text_count\line(told\bytes told\used)
+                            LowerOut\text_to_int\release(told)
+                        at := at + 1U
+                        continue
                     flow :int Interpreter\arena_group_method_arguments_result_rule_to_int\run(arena (cast: (@KernelLmx) parts[1]) (cast: (@KernelLmx) parts[2]) (cast: (@KernelLmx) parts[3]) value @said)
                     if: flow != Interpreter\flows\returned
-                        code := 17
-                        if: said != 0
-                            rule := said
-                    else:
-                        if: value\magnitude = 0ULL
+                        # an uncaught failure does not become a successful check (LMX_semantics :1466): the build stops as at a 0, the failure named
+                        if: value\rule != 0
                             code := 16
+                            verdict := LowerOut\to_ref_text\new()
+                            if: verdict != 0
+                                LowerOut\text_word_to_int\add(verdict "threw ")
+                                LowerOut\text_word_to_int\add(verdict value\rule)
+                        else:
+                            code := 17
+                            if: said != 0
+                                rule := said
+                            ---
+                    else:
+                        # «success requires every test to return 1» (LMX_semantics :1466): +1 alone
+                        if: value\floating != 0 || value\negative != 0 || value\magnitude != 1ULL
+                            code := 16
+                            verdict := LowerOut\to_ref_text\new()
+                            if: verdict != 0
+                                if: value\floating != 0
+                                    LowerOut\text_word_to_int\add(verdict "returned a value that is not 1")
+                                else:
+                                    LowerOut\text_word_to_int\add(verdict "returned ")
+                                    if: value\negative != 0 && value\magnitude != 0ULL
+                                        LowerOut\text_char_to_int\put(verdict '-')
+                                    LowerOut\text_number_to_int\write(verdict (cast: (size_t) value\magnitude))
+                                ---
+                    if: code = 16
+                        rule := "did not return 1"
+                        if: verdict != 0
+                            rule := verdict\bytes
                     if: code != 0
                         name := Names\arena_address\lookup(arena (cast: (@) parts[1]))
                     at := at + 1U

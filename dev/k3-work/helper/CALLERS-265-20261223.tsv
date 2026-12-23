@@ -19,8 +19,8 @@ builder.lm2	820	arena_square_to_int	words	nobody	0	0	left over: removable by the
 callback.lm2	8	Callback	arguments	nobody	0	0	has live caller (stricter search: code or test reference)	
 calls.lm2	6	Calls	body_data	nobody	0	0	waits for a slice	UNIT-DECLARATIONS-20261218.md
 calls.lm2	11	Calls	host_data	nobody	0	0	waits for a slice	UNIT-DECLARATIONS-20261218.md
-cdoor_records.lm2	12	stdout	value	nobody	0	0	unclear, to decide (lmx-dev/kernel-3/kernel/cdoor_records.lm2:5 # never a struct. stdout and stderr are records of the pointer type `@c.FILE`; each value is read from C by its): Design comment says this method reads the door value; no caller exists in this tree.	
-cdoor_records.lm2	16	stderr	value	nobody	0	0	unclear, to decide (lmx-dev/kernel-3/kernel/cdoor_records.lm2:6 # `value` method, because a declaration without a value is uninitialized and a door value is not a DATA initializer.): Design comment says this method reads the door value; no caller exists in this tree.	
+cdoor_records.lm2	12	stdout	value	nobody	0	0	kept: the C door offered to programs (value); nobody inside the kernel calls it (Opus, 23 Dec: not a question for the author)	
+cdoor_records.lm2	16	stderr	value	nobody	0	0	kept: the C door offered to programs (value); nobody inside the kernel calls it (Opus, 23 Dec: not a question for the author)	
 clock.lm2	29	uint64_t	now	nobody	0	0	has live caller (stricter search: code or test reference)	
 clock.lm2	32	start	read	nobody	0	0	"a word equal to the name, not a call (lmx-dev/kernel-3/tests/kernel_lines_check.lm2:81 Platform\text_code\line(""read"" (cast: (int) stats[1]))): Nothing calls start\read; ""read"" is a printed label in a check."	
 collection.lm2	487	arena_address_count	find	nobody	0	0	has live caller (stricter search: code or test reference)	

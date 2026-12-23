@@ -1,0 +1,4 @@
+# case	test file	entry	expected exit	note
+refused_test_override	refused_test_override.lm2	CheckPositive\run	refused:16	declared 3, the call gives 0: the test checks the candidate 0 and refuses it
+test_override_rev	test_override_rev.lm2	CheckPositive\run	3	declared 0, the call gives 3: the candidate 3 passes; the program answers 3
+refused_test_two_calls	refused_test_two_calls.lm2	CheckPositive\run	refused:16	one method called with 3 (passes) and with 0 (refused)

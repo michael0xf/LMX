@@ -1,0 +1,21 @@
+# a candidate the build has no value for: its check is not run at the build, and the build says so (LMX_semantics :1339); the program answers the value
+CheckUnknown:
+    import: @layout
+    source:
+        return: int
+        get:
+            return: 3
+    positive:
+        x :int
+        return: int
+        run:
+            return: x < 0
+    counted:
+        value :int CheckUnknown\source\get()
+        test: value @CheckUnknown\positive\run
+        return: int
+        take:
+            return: value
+    return: int
+    run:
+        return: counted\take()

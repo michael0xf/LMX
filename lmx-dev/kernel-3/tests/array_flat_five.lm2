@@ -1,0 +1,9 @@
+# a written [2][3] refuses a flat five
+ArrayFlatFive:
+    import: @layout
+    return: int
+    run:
+        a :[2][3]int
+        b :[5]int [1 2 3 4 5]
+        a := b
+        return: 0

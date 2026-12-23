@@ -102,7 +102,7 @@ def starter(path):
     base = os.path.basename(path)
     stem = os.path.splitext(base)[0]
     refs = defaultdict(list)
-    pats = [re.escape(path), re.escape(base)]
+    pats = [path, base]
     for other, text in corpus.items():
         if other == path:
             continue
@@ -136,7 +136,7 @@ for p in nondev:
     alive = "alive: named by " + str(len(names)) + " living file(s)" if names else "left over? nothing living names it"
     rows.append([p, lines, purpose(text), st, needs_of(p, text), h, d, alive])
 
-with open(os.path.join(OUT, "SCRIPTS-INVENTORY-20261223.tsv"), "w", encoding="utf-8", newline="\n") as fh:
+with open(os.path.join(OUT, "SCRIPTS-TO-LM3.tsv"), "w", encoding="utf-8", newline="\n") as fh:
     fh.write("\t".join(["path", "lines", "what it does (5 words)", "started by", "needs", "last commit", "date", "alive"]) + "\n")
     for r in rows:
         fh.write("\t".join(str(x).replace("\t", " ") for x in r) + "\n")
@@ -154,7 +154,7 @@ for folder in sorted(dev_by, key=lambda f: -len(dev_by[f])):
     ext = Counter(os.path.splitext(p)[1] for p in ps)
     dev_lines.append((folder, len(ps), tot, newest, ", ".join(f"{e} {c}" for e, c in ext.most_common())))
 
-with open(os.path.join(OUT, "SCRIPTS-INVENTORY-DEV-COUNTS.tsv"), "w", encoding="utf-8", newline="\n") as fh:
+with open(os.path.join(OUT, "SCRIPTS-TO-LM3-DEV-COUNTS.tsv"), "w", encoding="utf-8", newline="\n") as fh:
     fh.write("\t".join(["folder", "scripts", "lines", "newest commit", "by extension"]) + "\n")
     for r in dev_lines:
         fh.write("\t".join(str(x) for x in r) + "\n")

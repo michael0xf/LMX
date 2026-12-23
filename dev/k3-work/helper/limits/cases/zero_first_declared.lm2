@@ -1,0 +1,9 @@
+include: "<stddef.h>"
+
+# expect: 0 (the zero comes first: zero elements, nothing multiplied)
+LimZeroFirst:
+    import: @layout
+    return: int
+    run:
+        a :[0][1099511627776][1099511627776]int
+        return: 0

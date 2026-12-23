@@ -82,7 +82,8 @@ immutable:
                             if: built != 0
                                 steps[count]\declaring := 2
                             else:
-                                steps[count]\declaring := Builder\arena_slot_to_int\declaring(arena slot)
+                                # whether it declares is told by its name, which this step has looked up already (the cell is a Structure here)
+                                steps[count]\declaring := Builder\arena_name_to_int\coloned(arena name)
                             count := count + 1U
                         continue
                     count := count - 1U
@@ -308,8 +309,8 @@ immutable:
                 slots :@@ (cast: (@@) structure\storage)
                 i :size_t 0U
                 while: i < length(structure)
-                    name :@KernelLmx Names\arena_slot\lookup(arena @slots[i])
-                    if: name = 0 || Records\value\type_of((cast: (@byte) slots[i])) != Types\arena_to_ref_lmx\structure(arena)
+                    # the TYPE of the cell is asked first: only a Structure may be the Frame of a pair, and only its name is looked up
+                    if: Records\value\type_of((cast: (@byte) slots[i])) != Types\arena_to_ref_lmx\structure(arena) || Names\arena_slot\lookup(arena @slots[i]) = 0
                         i := i + 1U
                         continue
                     # the single declaration `name :T value`: the Frame the colon names, read with the field before it

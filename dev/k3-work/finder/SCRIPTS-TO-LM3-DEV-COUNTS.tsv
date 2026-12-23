@@ -1,0 +1,27 @@
+folder	scripts	lines	newest commit	by extension
+dev/k3-work	345	32140	2026-12-23	.py 211, .sh 134
+dev/test_migration	167	13190	2026-12-04	.py 166, .js 1
+dev/mixa_sandbox	91	23560	2026-12-01	.ps1 82, .py 5, .sh 3, .bat 1
+dev/script_ports	91	8957	2026-12-01	.py 78, .ps1 7, .sh 6
+dev/pointer_forms	85	7178	2026-12-11	.py 62, .sh 23
+dev/k3-actors	63	4205	2026-12-22	.py 39, .sh 24
+dev/structural_call	50	5042	2026-12-01	.py 40, .sh 10
+dev/linux_bootstrap	37	6272	2026-12-04	.py 28, .sh 9
+dev/physical_write	32	4120	2026-12-01	.py 20, .sh 12
+dev/k3-frames	19	1507	2026-12-17	.py 17, .sh 1, .ps1 1
+dev/acceptance	16	1172	2026-12-11	.sh 8, .py 7, .ps1 1
+dev/p0mix_a4	11	1517	2026-12-01	.py 10, .sh 1
+dev/wsl_acceptance	10	743	2026-12-13	.sh 6, .py 4
+dev/acceptance_speed	6	1007	2026-12-11	.py 6
+dev/fence-probe	5	193	2026-12-18	.py 3, .sh 2
+dev/k3-message	4	334	2026-12-18	.sh 2, .py 2
+dev/path_step	4	378	2026-12-01	.py 3, .sh 1
+dev/double_kernel	3	116	2026-12-01	.py 3
+dev/k3-r8-child	3	67	2026-12-15	.sh 3
+dev/history_rewrite	2	584	2026-12-11	.py 2
+dev/names_p1_2	2	207	2026-12-01	.py 2
+dev/plan-lead	2	32	2026-12-12	.sh 2
+dev/application_sandboxes	1	214	2026-12-13	.py 1
+dev/current_step	1	103	2026-12-04	.py 1
+dev/docs_pointer_wording	1	237	2026-12-01	.py 1
+dev/repo_audit	1	71	2026-12-04	.py 1

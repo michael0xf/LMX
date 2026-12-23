@@ -4,6 +4,12 @@ include: "<decContext.h>"
 include: "<decQuad.h>"
 
 # The library's operations of `decimal`, by direct calls: the values are known beforehand.
+# Check 1 is the one that stood here: 0.10 + 0.20 is 0.30. Then four checks through the wrappers of the model, each with a value
+# known beforehand, each returning its own number where it fails (mac-haiku, 23 December 2026, for mac-numbers):
+#   2: 1 / 3 is 0.3333333333333333333333333333333333 (34 digits, the precision of decimal);
+#   3: 0.1 * 3 is equal to 0.3, so Decimal\left_right_to_int\equal answers 1;
+#   4: 1 / 0 is Infinity (no trap is set: the special value);
+#   5: NaN = NaN is false, so Decimal\left_right_to_int\equal answers 0 for a NaN operand.
 NumbersDecimalOps:
     return: int
     run:
@@ -18,4 +24,29 @@ NumbersDecimalOps:
         c.decQuadToString((cast: (@c.decQuad) @sum) @text[0])
         if: c.strcmp(@text[0] "0.30") != 0
             return: 1
+        oneValue :decimal
+        c.decQuadFromString((cast: (@c.decQuad) @oneValue) "1" @set)
+        threeValue :decimal
+        c.decQuadFromString((cast: (@c.decQuad) @threeValue) "3" @set)
+        third :decimal Decimal\left_right_to_decimal\divide(oneValue threeValue)
+        c.decQuadToString((cast: (@c.decQuad) @third) @text[0])
+        if: c.strcmp(@text[0] "0.3333333333333333333333333333333333") != 0
+            return: 2
+        tenth :decimal
+        c.decQuadFromString((cast: (@c.decQuad) @tenth) "0.1" @set)
+        point :decimal
+        c.decQuadFromString((cast: (@c.decQuad) @point) "0.3" @set)
+        product :decimal Decimal\left_right_to_decimal\multiply(tenth threeValue)
+        if: Decimal\left_right_to_int\equal(product point) != 1
+            return: 3
+        zeroValue :decimal
+        c.decQuadFromString((cast: (@c.decQuad) @zeroValue) "0" @set)
+        infinite :decimal Decimal\left_right_to_decimal\divide(oneValue zeroValue)
+        c.decQuadToString((cast: (@c.decQuad) @infinite) @text[0])
+        if: c.strcmp(@text[0] "Infinity") != 0
+            return: 4
+        nanValue :decimal
+        c.decQuadFromString((cast: (@c.decQuad) @nanValue) "NaN" @set)
+        if: Decimal\left_right_to_int\equal(nanValue nanValue) != 0
+            return: 5
         return: 0

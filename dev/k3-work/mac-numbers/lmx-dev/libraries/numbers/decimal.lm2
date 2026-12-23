@@ -18,6 +18,24 @@ Decimal:
             made :decimal
             c.decQuadAdd((cast: (@c.decQuad) @made) (cast: (@c.decQuad) @left) (cast: (@c.decQuad) @right) @set)
             return: made
+        subtract:
+            set :c.decContext sys.c\zero(c.decContext)
+            c.decContextDefault(@set c.DEC_INIT_DECQUAD)
+            made :decimal
+            c.decQuadSubtract((cast: (@c.decQuad) @made) (cast: (@c.decQuad) @left) (cast: (@c.decQuad) @right) @set)
+            return: made
+        multiply:
+            set :c.decContext sys.c\zero(c.decContext)
+            c.decContextDefault(@set c.DEC_INIT_DECQUAD)
+            made :decimal
+            c.decQuadMultiply((cast: (@c.decQuad) @made) (cast: (@c.decQuad) @left) (cast: (@c.decQuad) @right) @set)
+            return: made
+        divide:
+            set :c.decContext sys.c\zero(c.decContext)
+            c.decContextDefault(@set c.DEC_INIT_DECQUAD)
+            made :decimal
+            c.decQuadDivide((cast: (@c.decQuad) @made) (cast: (@c.decQuad) @left) (cast: (@c.decQuad) @right) @set)
+            return: made
     left_right_to_int:
         left :decimal
         right :decimal
@@ -29,3 +47,46 @@ Decimal:
             order :decimal
             c.decQuadCompare((cast: (@c.decQuad) @order) (cast: (@c.decQuad) @left) (cast: (@c.decQuad) @right) @set)
             return: (cast: (int) (c.decQuadIsNegative((cast: (@c.decQuad) @order)) != 0 && c.decQuadIsNaN((cast: (@c.decQuad) @order)) = 0))
+        # 1 where left equals right; 0 where it does not, and where one of them is a NaN, as `==` of two `double`s answers
+        equal:
+            set :c.decContext sys.c\zero(c.decContext)
+            c.decContextDefault(@set c.DEC_INIT_DECQUAD)
+            order :decimal
+            c.decQuadCompare((cast: (@c.decQuad) @order) (cast: (@c.decQuad) @left) (cast: (@c.decQuad) @right) @set)
+            return: (cast: (int) (c.decQuadIsNaN((cast: (@c.decQuad) @order)) = 0 && c.decQuadIsZero((cast: (@c.decQuad) @order)) != 0))
+        # 1 where left differs from right, and where one of them is a NaN, as `!=` of two `double`s answers
+        not_equal:
+            set :c.decContext sys.c\zero(c.decContext)
+            c.decContextDefault(@set c.DEC_INIT_DECQUAD)
+            order :decimal
+            c.decQuadCompare((cast: (@c.decQuad) @order) (cast: (@c.decQuad) @left) (cast: (@c.decQuad) @right) @set)
+            return: (cast: (int) (c.decQuadIsNaN((cast: (@c.decQuad) @order)) != 0 || c.decQuadIsZero((cast: (@c.decQuad) @order)) = 0))
+        # 1 where left is less than right or equal to it; 0 where it is not, and where one of them is a NaN
+        less_or_equal:
+            set :c.decContext sys.c\zero(c.decContext)
+            c.decContextDefault(@set c.DEC_INIT_DECQUAD)
+            order :decimal
+            c.decQuadCompare((cast: (@c.decQuad) @order) (cast: (@c.decQuad) @left) (cast: (@c.decQuad) @right) @set)
+            return: (cast: (int) (c.decQuadIsNaN((cast: (@c.decQuad) @order)) = 0 && (c.decQuadIsNegative((cast: (@c.decQuad) @order)) != 0 || c.decQuadIsZero((cast: (@c.decQuad) @order)) != 0)))
+        # 1 where left is greater than right; 0 where it is not, and where one of them is a NaN
+        greater:
+            set :c.decContext sys.c\zero(c.decContext)
+            c.decContextDefault(@set c.DEC_INIT_DECQUAD)
+            order :decimal
+            c.decQuadCompare((cast: (@c.decQuad) @order) (cast: (@c.decQuad) @left) (cast: (@c.decQuad) @right) @set)
+            return: (cast: (int) (c.decQuadIsNaN((cast: (@c.decQuad) @order)) = 0 && c.decQuadIsNegative((cast: (@c.decQuad) @order)) = 0 && c.decQuadIsZero((cast: (@c.decQuad) @order)) = 0))
+        # 1 where left is greater than right or equal to it; 0 where it is not, and where one of them is a NaN
+        greater_or_equal:
+            set :c.decContext sys.c\zero(c.decContext)
+            c.decContextDefault(@set c.DEC_INIT_DECQUAD)
+            order :decimal
+            c.decQuadCompare((cast: (@c.decQuad) @order) (cast: (@c.decQuad) @left) (cast: (@c.decQuad) @right) @set)
+            return: (cast: (int) (c.decQuadIsNaN((cast: (@c.decQuad) @order)) = 0 && (c.decQuadIsNegative((cast: (@c.decQuad) @order)) = 0 || c.decQuadIsZero((cast: (@c.decQuad) @order)) != 0)))
+    value_to_decimal:
+        value :decimal
+        return: decimal
+        # one operation on one value: decQuadCopyNegate takes no context, so none is set up here, and no status is made
+        negate:
+            made :decimal
+            c.decQuadCopyNegate((cast: (@c.decQuad) @made) (cast: (@c.decQuad) @value))
+            return: made

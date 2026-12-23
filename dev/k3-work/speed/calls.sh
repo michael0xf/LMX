@@ -16,4 +16,5 @@ python3 "$HERE/../helper/sampler/instrument_counts.py" "$T/lmx.c" "$W/c.c" > /de
 cp "$T/lmx.lmx" "$W/c.lmx" && mkdir "$W/out" || exit 2
 ulimit -s 524288
 CT_OUT="$W/counts" "$W/c" "$K/recipe.lm2" "$K" "$K/tool-program.lm2" "$W/out" > "$W/log" 2>&1 || { echo "the translation failed:" >&2; tail -3 "$W/log" >&2; exit 2; }
+[ -z "${KEEP:-}" ] || cp "$W/counts" "$KEEP"
 awk 'NR > 1 { all += $1; if ($2 ~ /^l_Records_value_type_of_/) t += $1 } END { printf "calls %d value_type_of %d\n", all, t }' "$W/counts"

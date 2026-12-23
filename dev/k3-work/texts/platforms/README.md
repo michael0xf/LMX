@@ -38,3 +38,11 @@ of a constant. On the day something does, `default` is two profiles.
 
 **Proof for each:** the kernel's C byte for byte; the acceptance; the three programs; and the tool with a `long` of 4 bytes (`cases_by_machine.sh`) writes the same C as the plain one for every case: that is
 the rule itself, said as a test.
+
+## The number (23 December, 447 cases of main at e356eeb3c)
+
+Every case translated by two tools, long of 8 and of 4 bytes (`../l1-and-c/cases_by_machine.sh`, the short way, nothing compiled): **no case is taken by the one and refused by the other.** 432 have the same C;
+13 differ in the suffix of constants alone; two differ in a constant that the translator counted in `long` or `ulong` (decision 4): `signed_numbers` (`-9223372036854775807L - 1L`: the least long, and 0) and
+`fold_bases` (a `longlong` that is -1, and 4294967295). So no case mixes `long` and `longlong` where it matters, and none has to name a platform in its recipe.
+
+What the trial cannot see: a pair that is one TYPE for both tools and two for a third set. By the profiles there is none.

@@ -500,6 +500,28 @@ immutable:
                 root_out@ := root
                 return: 0
         ---
+        arena_targets_to_int:
+            arena :@KernelArena
+            targets :@KernelLmx
+            return: int
+            # the platforms the product is written for, the bits of Static platforms: the rows of `targets` by their names, which are the branches of `os:`; a recipe without rows is for every one
+            platforms:
+                if: targets = 0 || L1Graph\slots\count(targets) = 0U
+                    return: Static\platforms\every
+                named :int 0
+                at :size_t 0U
+                while: at < L1Graph\slots\count(targets)
+                    name :@KernelLmx L1Graph\cell_name\lookup(arena L1Graph\slot_at\address(targets at))
+                    if: name != 0
+                        platform :int Static\platforms\standard
+                        if: Printer\arena_name_word\equals(arena name "win") != 0
+                            platform := Static\platforms\win
+                        if: Printer\arena_name_word\equals(arena name "mac") != 0
+                            platform := Static\platforms\mac
+                        named := named | platform
+                    at := at + 1U
+                return: named
+        ---
         # the lines of lmx.build: `row.field=values` for every field of every row of `targets`, in the recipe's order, the values of
         # a field spaced; 0 written, 1 where a row, a field or a value has another shape, or memory is short
         arena_targets_text_to_int:
@@ -652,6 +674,7 @@ immutable:
                 # 3. THE PROGRAM COMPILED, once. Its graph at run time is the one graph, read from its text (the stub)
                 made_read :@ 0
                 if: result = 0
+                    home\platforms := Tool\arena_targets_to_int\platforms(arena targets)
                     result := Tool\arena_root_made\compile(home root unchanged @made_read)
                 made :@KernelLmx (cast: (@KernelLmx) made_read)
                 answer :@SysCompileFields 0
@@ -727,7 +750,15 @@ immutable:
                 # THE BUILD'S CHECKS, after everything of the product is written (a check may write the graph): the program's arena goes to the interpreter's Thread, and the
                 # tool touches nothing of it any more
                 if: result = 0 && answer\tests != 0
-                    result := Interpreter\arena_tests_to_int\checked(home answer\tests)
+                    # the checks run in a Thread of the interpreter made on the program's arena, and an arena takes one owner: without `components` the program stands
+                    # in the arena of the tool's own Thread
+                    if: components = 0
+                        Platform\text\line("tool: the checks of the build do not run for a recipe without `components`: the program stands in the arena of the tool's own Thread; name the components")
+                        result := 3
+                    else:
+                        result := Interpreter\arena_tests_to_int\checked(home answer\tests)
+                        if: result = 3
+                            Platform\text\line("tool: the checks of the build could not run: the interpreter's Thread could not be made or gave no answer")
                 # the tool says its exit code itself once: the place of a refused text was printed above, by the step that found it
                 if: result != 0
                     Platform\text_code\line("tool: exit", result)

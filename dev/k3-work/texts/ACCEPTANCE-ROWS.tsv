@@ -1,18 +1,8 @@
 # rows of the cases that are not on main yet: the columns of tools/lmx_dev/acceptance_cases.tsv
-unset_locals_63	unset_locals_63.lm2	UnsetLocals63\run	0	63 locals declared with no value in one method: no ceiling
-unset_locals_64	unset_locals_64.lm2	UnsetLocals64\run	0	64 locals declared with no value in one method: no ceiling
-unset_locals_65	unset_locals_65.lm2	UnsetLocals65\run	0	65 locals declared with no value in one method: no ceiling
-unset_locals_96	unset_locals_96.lm2	UnsetLocals96\run	0	96 locals declared with no value in one method: no ceiling
-refused_unset_locals_65	refused_unset_locals_65.lm2	RefusedUnsetLocals65\run	refused:11	the sixty-fifth local declared with no value is watched too
-endturn_deep	endturn_deep.lm2	EndturnDeep\run	0	sys.endturn three calls deep ends the turn, no statement after the calls is reached
-endturn_past_catch	endturn_past_catch.lm2	EndturnPastCatch\run	0	an ordinary catch does not meet sys.endturn
-endturn_not_reached	endturn_not_reached.lm2	EndturnNotReached\run	9	a method that does not reach its sys.endturn answers as any other
-running_endless	running_endless.lm2	RunningEndless\run	0	an endless loop is left once the Thread is asked to stop
-running_continue	running_continue.lm2	RunningContinue\run	0	the same with continue
-running_nested	running_nested.lm2	RunningNested\run	0	the same with a loop in the loop
-running_operation	running_operation.lm2	RunningOperation\run	0	a stop comes after an operation of the system, not in it
-running_answer	running_answer.lm2	RunningAnswer\run	0	loops that end by themselves answer as before
 mail_admit_ends	mail_admit.lm2	MailAdmit\ends	0	the method asked at a receive ends the turn, no lock is held
 mail_admit_posts	mail_admit.lm2	MailAdmit\posts	0	the method asked at a receive posts to the same box
 mail_admit_takes	mail_admit.lm2	MailAdmit\takes	0	the method asked at a receive takes a letter of the same box
 mail_admit_skips	mail_admit.lm2	MailAdmit\skips	0	the method asked at a receive takes a letter and refuses the one shown: the next is still asked about
+platforms_same	platforms_same.lm2	PlatformsSame\run	0	two system TYPEs are one where they are one on every platform of the product
+refused_pointer_long	refused_pointer_long.lm2	RefusedPointerLong\run	refused:11	a pointer to a longlong takes no address of a long in a product for every platform
+choose_uint_or_ulong	choose_uint_or_ulong.lm2	ChooseUintOrUlong\run	0	a uint takes its own branch and not that of a ulong before it

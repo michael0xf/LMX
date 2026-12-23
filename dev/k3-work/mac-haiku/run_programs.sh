@@ -2,10 +2,12 @@
 # dev/k3-work/mac-haiku/run_programs.sh (mac-haiku, 23 December 2026): runs the programs of tables A and B, their controls and the
 # nested pair (tests/throws_value_rethrow_nested.lm2 and its control) with the tool that main's kernel makes (build/mac-haiku/tool/2),
 # through examples' runner. Each program is copied to a folder of its own (LMX_PROGRAMS) with its top unit renamed to the runner's
-# upper-case entry, so no other program joins its case; the sources are not changed. Output: build/mac-haiku/programs-run/logs/<name>.txt,
-# the runner's line and the exit code: VALUE (0), DIFFERS (1), ENDED with the exit code (a check number), REFUSED, TCC.
-#   sh dev/k3-work/mac-haiku/run_programs.sh      (from anywhere; inside window.py)
+# upper-case entry, so no other program joins its case; the sources are not changed. The copies stay in SCRATCH, a folder outside the
+# checkout (AGENTS: no agent files in build/). Output: build/mac-haiku/programs-run/logs/<name>.txt, the runner's line and the exit
+# code: VALUE (0), DIFFERS (1), ENDED with the exit code (a check number), REFUSED, TCC.
+#   SCRATCH=<folder outside the checkout> sh dev/k3-work/mac-haiku/run_programs.sh     (from anywhere; inside window.py)
 set -u
+SCRATCH=${SCRATCH:?a folder outside the checkout, for the copies of the programs}
 R=$(cd "$(dirname "$0")/../../.." && pwd) || exit 2
 cd "$R" || exit 2
 MINE=dev/k3-work/mac-haiku
@@ -13,10 +15,11 @@ TOOL=$R/build/mac-haiku/tool
 BASE=$R/build/mac-haiku/programs-run
 OUT=$BASE/work
 LOGS=$BASE/logs
+PROG=$SCRATCH/programs-run
 [ -f "$TOOL/2/lmx" ] && [ -d "$TOOL/sources" ] || { echo "no tool at $TOOL/2 (lmx and sources)"; exit 2; }
 [ -d "$TOOL/2/sources" ] || cp -R "$TOOL/sources" "$TOOL/2/sources" || exit 2
 export LMX_TOOL=$TOOL/2
-mkdir -p "$OUT" "$LOGS" || exit 2
+mkdir -p "$OUT" "$LOGS" "$PROG" || exit 2
 for spec in \
     kernel-3/tests/throws_value.lm2:ThrowsValue \
     kernel-3/tests/throws_value_taken.lm2:ThrowsValueTaken \
@@ -50,7 +53,7 @@ do
     file=$(basename "$rel")
     name=${file%.lm2}
     upper=$(printf '%s' "$name" | tr '[:lower:]' '[:upper:]')
-    dir=$BASE/$name
+    dir=$PROG/$name
     mkdir -p "$dir" || exit 2
     sed "s/^$top:/$upper:/" "$MINE/$rel" > "$dir/$file" || exit 2
     LMX_PROGRAMS=$dir sh dev/k3-work/examples/run_examples.sh "$OUT" "$name" > "$LOGS/$name.txt" 2>&1

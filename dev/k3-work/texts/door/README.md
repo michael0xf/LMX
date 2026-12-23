@@ -26,7 +26,7 @@ The way: `sys.fromLmx(text)`; `sys.changeParent(graph, root)`, so that the names
 | the interpreter on the program's graph | stands for whole numbers; a value of another TYPE, an Array or a Structure as the answer: by `sys.toLmx` of its record, to be written | mine, with mac-sonnet |
 | the reader's refusal with its line and words | stands in the kernel (`L1Graph\arena_bytes_count_refusal`), `sys.fromLmx` drops it | mine |
 | ONE method of the kernel, a text in and a text out | to be written: the probe's `answer` | mine |
-| reading a stream | **nothing**: no line of the kernel reads standard input | mac (platform.lm2), one method: a line, or the end |
+| reading a stream | written, 23 December (below) | texts |
 | a lane that waits at the stream, so that the program does not | the lanes stand (`RunningLane`); the reader's body is new | mine |
 | a mailbox of the Thread that is asked | **a written program has none**: `main` starts a bare Thread (stub.lm2) and it has ONE turn, all of its run | the question below |
 | the mark that ends a document | open in fable_pc's page | the question below |
@@ -48,7 +48,12 @@ Over cd3ae8d89 with mac-sonnet's 0f5c0f9f5 (the interpreter returns double, floa
 same document included; an inner one by its path; `value :double 0.25`, `value :float 0.1f`. `lmx` that is 0 is refused with those words, and an address of anything else too («an address has no text; a Structure is shown by `return: lmx`»).
 The writer spells a block of one Structure as `show: Counter(n :int 3, …)` and not as nested lines: its general way, one graph by the grammar; not asked of anyone whether an agent would like it otherwise.
 
-`door.lm2` of this folder needs, to go into the kernel: the line of the input (mac), mac-sonnet's interpreter, `apply_layout.py`.
+## The whole door in the kernel (21:05), over f472c8b6b
+
+`kernel-3/kernel/door.lm2`, `platform.lm2` (`bytes_count_to_longlong input`: the bytes of the standard input by read and ReadFile, not by the stream, whose lock the end of the program would wait for), `layout.lm2`. Three generations equal (C acecea08f1c668d1), main's C and
+text byte for byte: a program with no `Door\answered()` pays nothing. 51 of 51 cases; new: door_input. By hand on the Mac, `programs/edges.py` with counts.lm2 made: a line of 100000 bytes, CR LF, a last line with no end, a text that comes byte by byte, two hundred documents at once, a NUL.
+With mac-sonnet's 8eb345393 beside it: answers by a Structure and by floating values (`programs/answers.lm2`). Without it these are refused in words.
+Not run: Linux, Windows.
 
 ## The two questions
 

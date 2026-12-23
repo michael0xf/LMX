@@ -8,15 +8,6 @@ Counter:
     inner:
         a :int 1
         b :long -7
-# not used here: the program is asked from within
-DoorLine:
-    import: @layout
-    out_count:
-        out :@size_t
-        return: @char
-        read:
-            return: 0
----
 Asked:
     import: @layout
     source :@char

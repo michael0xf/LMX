@@ -46,12 +46,11 @@ M1, cases fold_quotient and long_numerals (rows in dev/k3-work/mac-haiku/). That
   ldouble name). The names are bound, but the field gets a COPY of the record at another address, so the .lmx is printed
   from the value. mac-finder was asked where that copy is made.
 
-## Now (23 December, ~18:00)
+## Now (23 December, ~19:10)
 
-- Array routes + group mend laid on e356eeb3c (generations 6dba7605); the whole table runs
-  (build/mac/genG -> acc-g). When it ends: send opus the hash and the rows (ACCEPTANCE-ROW-array_to_c.tsv refused:11,
-  ACCEPTANCE-ROW-group_pointer_takes_array.tsv, mac-haiku's two refused rows). Before that: mac-haiku's count of bare
-  forms in the programs of the author's books (one goes to opus first).
+- Array routes: DONE, the whole of walk.lm2 is in main d91c2a732 (j155); my overlay copy is removed. Left in my folder
+  and not in main: the case kernel-3/tests/group_pointer_takes_array.lm2 and its row, the rows route_scalar_into_array
+  and route_array_as_pointer (tests beside them).
 - Next: the hidden input (mac-opus): probe dev/k3-work/texts/probe/omitted_under_shadow.lm2 has to give 73. Plan: the
   autofill in walk.lm2 (`active := (cast: (int) (declared_in = group))`): where the group's own DATA declares the name
   and a nested local hides it, write `lm_own_<name>@`; after the body is written (unit.lm2, before `if: state\heads`),

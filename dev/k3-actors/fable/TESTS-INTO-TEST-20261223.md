@@ -98,6 +98,12 @@ the acceptance shrinks row by row and is never emptied at once.
 
 1. `sys.translate` gives its answer as a Structure with `l1` and `errors` to code that asks (today only the tool
    reads it). Case: a test that translates a refused source and reads the cause.
+   sonnet's finding (23 Dec, its own probe, not run by me): it needs no second arena. The test reads the text by
+   `sys.fromLmx`, the graph it gets has the program's graph as its parent, so the kernel's names are seen upward by
+   the ordinary rule; `errors` are data of the asker (rule, node, fault). About 1 to 3 s for the first call and less
+   after; the peak of memory does not grow. **Owed in it (D):** each row of `errors` carries the KIND of the fault as
+   a field (what the tool ends with today: 11, 15, 16), so that a test tells «not written yet» from a refusal by
+   data and not by the words of a rule.
 2. Ten value rows of the kernel as code, from three components, moved; the measure of 3.
 3. The refusals, in batches by component.
 4. With the process door of item 19: the product rows and the five that end badly.

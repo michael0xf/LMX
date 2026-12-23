@@ -1,0 +1,25 @@
+include: "<stddef.h>"
+
+DfltCall:
+    import: @layout
+    Data:
+        rows:
+            ("+" 3)
+            ("*" 1)
+        ---
+        own:
+            return: @KernelLmx
+            table:
+                return: @(rows)
+    taken:
+        given :@KernelLmx Data\own\table()
+        return: int
+        count:
+            return: (cast: (int) length(given))
+    return: int
+    run:
+        if: taken\count() != 2
+            return: 1
+        if: taken\count(Data\own\table()) != 2
+            return: 2
+        return: 0

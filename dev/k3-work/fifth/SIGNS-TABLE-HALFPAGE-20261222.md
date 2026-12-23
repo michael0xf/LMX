@@ -77,3 +77,13 @@ is not dropped. Opus had answered «yes» to the root slot; fable_pc's «no» is
   `serve`, `answer`, `reply`; the interpreter's `serve`, `answer`, `run`; `Reader sound` asks its state's own list. No mirror method, no absent slots, no node under a root.
 - Found by trial with the shared tool: a default written as a path through a module's name into a group of literals is refused (`statement_literal`, the flat route); a method
   of `Operations` that returns the rows through a local (`held :@KernelLmx @(signs)`, `return: held`; `return: @(signs)` itself is refused, no route) works as that default.
+
+## Conditions (fable_pc), and the two refused forms
+
+- The default must never run in a child: every call of `read` and of `table` reachable from a child's entry fills the input; the kept listing (compiled graph reads reached
+  from each child entry: none) proves it. It reads the product's C, where a call that leaves the input out IS a call of the default's method, so defaults are followed.
+- The method of `Operations` returns the rows through a local, and one comment line there says the local stands for a form not written yet.
+- Refused form 1, `probe/refused/path_into_literals.lm2`: `given :@KernelLmx @(DfltPath\Data\rows)` → exit 15 «a form is not written yet: statement_literal» in
+  `DfltPath\Data\rows` (the flat route; sonnet's step (iii) removes it).
+- Refused form 2, `probe/refused/return_of_address.lm2`: `return: @(rows)` in a method of `return: @KernelLmx` → exit 11 «the conversion table has no route from the TYPE of
+  the value to the TYPE of the result»; the same value through `held :@KernelLmx @(rows)` / `return: held` passes (returned addresses; coder's step, f70d5bec1).

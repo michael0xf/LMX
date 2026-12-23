@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 # dev/k3-work/mac-haiku/make_group_types.py (mac-haiku, 23 December 2026, for examples): writes the dense-group matrix of examples'
-# request into dev/k3-work/examples/kernel-3/tests/ (group_<type>.lm2 for eight TYPEs, and the two additions group_bare_name.lm2 and
-# group_computed.lm2) and the rows ACCEPTANCE-ROW-<case>.tsv into dev/k3-work/examples/. Nothing is translated or run here.
+# request into dev/k3-work/examples/kernel-3/tests/ (group_<type>.lm2 for eight TYPEs, and the additions group_bare_name.lm2,
+# group_contiguous.lm2 and group_mixed.lm2; group_computed.lm2 is removed: a computed member is no refusal any more) and the rows
+# ACCEPTANCE-ROW-<case>.tsv into dev/k3-work/examples/. Nothing is translated or run here.
 #   python3 -B dev/k3-work/mac-haiku/make_group_types.py
 import os
 
@@ -37,21 +38,31 @@ GroupTypeBareName:
         return: GroupTypeBareNamePack\a
 """
 
-COMPUTED = r"""# group_computed.lm2 (examples' addition, 23 December 2026; written by mac-haiku): a dense group whose second value is the result of
-# a method, `int: a := 7, b := g()`. The kernel does not write this form yet, so the row expects refused:15; the checks give 0 once it does.
-GroupTypeComputedPack:
-    int: a := 7, b := g()
-    return: int
-    g:
-        return: 8
-GroupTypeComputed:
+CONTIGUOUS = r"""# group_contiguous.lm2 (examples, 23 December 2026; written by mac-haiku from examples' request, the dense group as fable_pc decided it):
+# the members of a dense group are contiguous, so the address of the first member, indexed by 1, is the second member: (@(S\int\a))[1] is 8.
+# run returns 1 where it is not 8, and 0 where it is.
+S:
+    int: a := 7, b := 8
+GroupTypeContiguous:
     import: @layout
     return: int
     run:
-        if: GroupTypeComputedPack\(0)int\a != 7
+        if: (@(S\int\a))[1] != 8
             return: 1
-        if: GroupTypeComputedPack\(0)int\b != 8
-            return: 2
+        return: 0
+"""
+
+MIXED = r"""# group_mixed.lm2 (examples, 23 December 2026; written by mac-haiku from examples' request, the dense group as fable_pc decided it):
+# `int: a b c := 1` in S declares three members of one group, and only c has a value: a and b have none and are not read here.
+# run returns 1 where S\int\c is not 1, and 0 where it is.
+S:
+    int: a b c := 1
+GroupTypeMixed:
+    import: @layout
+    return: int
+    run:
+        if: S\int\c != 1
+            return: 1
         return: 0
 """
 
@@ -106,8 +117,10 @@ def main():
         cases.append((case, "GroupType" + suffix, "0", text, note))
     cases.append(("bare_name", "GroupTypeBareName", "refused:11", BARE_NAME,
                   "a bare name of a member of a type group: refused at translation"))
-    cases.append(("computed", "GroupTypeComputed", "refused:15", COMPUTED,
-                  "a type group whose second value comes from a method: not written in the kernel yet"))
+    cases.append(("contiguous", "GroupTypeContiguous", "0", CONTIGUOUS,
+                  "dense group of int: the address of a, indexed by 1, is b (8): the members are contiguous"))
+    cases.append(("mixed", "GroupTypeMixed", "0", MIXED,
+                  "dense group of int with one value: a and b have no value and are not read; S\\int\\c is 1"))
     for case, unit, expected, text, note in cases:
         with open(os.path.join(TESTS, f"group_{case}.lm2"), "w", encoding="utf-8") as handle:
             handle.write(text)

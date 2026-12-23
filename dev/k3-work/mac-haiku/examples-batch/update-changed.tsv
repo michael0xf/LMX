@@ -1,0 +1,62 @@
+kind	program	before	after	status
+changed	p_e067_remaining (блок 67)	11	значение	update agent's claim, not verified
+changed	p_e076_normal (блок 76)	14	значение	update agent's claim, not verified
+changed	p_e079_path (блок 79)	8	значение	update agent's claim, not verified
+changed	p_e080_nocall (блок 80)	7, то есть 5 и 2 верны	значение	update agent's claim, not verified
+changed	e091 (блок 91)	15 `dereference -1` в `stream\next`	значение	update agent's claim, not verified
+changed	e096 (блок 96)	15 `call_method throws`	значение	update agent's claim, not verified
+changed	e099 (блок 99)	15 `group_of_many` (в моей строке (a b c) := …, не довод о примере)	11 «the two sides of a group assignment have different numbers of places»	update agent's claim, not verified
+changed	p_e099_inside (блок 99)	15 `call_method throws`	15 «throws list (what is copied is no list and no method of the program) copy»	update agent's claim, not verified
+changed	p_e099_elements (блок 99)	элементы 8, 99, 99 верны	значение	update agent's claim, not verified
+changed	e109 (блок 109)	15 `group_of_many`	15 «a counted step of a value S»	update agent's claim, not verified
+changed	p_e109_alone (блок 109)	15 `group_of_many`	15 «a counted step of a value S»	update agent's claim, not verified
+changed	e110 (блок 110)	15 `group_of_many 3`	значение	update agent's claim, not verified
+changed	e111 (блок 111)	15 `name A` (`A := B`)	значение	update agent's claim, not verified
+changed	e119 (блок 119)	C не собирается (TinyCC: «too many arguments to function»)	значение	update agent's claim, not verified
+changed	e120 (блок 120)	15 `context_chain`	15 `context_chain 1`	update agent's claim, not verified
+changed	e123 (блок 123)	15 `dereference x` в `C`	значение	update agent's claim, not verified
+changed	p_e124_f (блок 124)	7, 7, 0	значение	update agent's claim, not verified
+changed	e069 (блок 69)	15 `call_result identity`	значение	update agent's claim, not verified
+changed	e070 (блок 70)	15 `call_result calculate`	значение	update agent's claim, not verified
+changed	e071 (блок 71)	15 `call_result identity`	значение	update agent's claim, not verified
+changed	e072 (блок 72)	C не собирается: «'Holder' undeclared»	15 «a path through a pointer field of the graph a»	update agent's claim, not verified
+changed	p_e072_alone (блок 72)	переводится	значение	update agent's claim, not verified
+changed	e073 (блок 73)	переводится и исполняется	значение	update agent's claim, not verified
+changed	e074 (блок 74)	15 `call_result acceleration`	11 «the name is not declared nil»	update agent's claim, not verified
+changed	e075 (блок 75)	переводится	значение	update agent's claim, not verified
+changed	e077 (блок 77)	15 `call_method throws`	15 «throws list (what is copied is no list and no method of the program) copy»	update agent's claim, not verified
+changed	e078 (блок 78)	15 `call_method throws`	15 «throws list (what is copied is no list and no method of the program) copy»	update agent's claim, not verified
+changed	p_e081_alone (блок 81)	переводится	значение	update agent's claim, not verified
+changed	p_e081_noconst (блок 81)	7	значение	update agent's claim, not verified
+changed	e082 (блок 82)	15 `sign`	значение	update agent's claim, not verified
+changed	e083 (блок 83)	переводится	значение	update agent's claim, not verified
+changed	e084 (блок 84)	15 `sign`	значение	update agent's claim, not verified
+changed	e088 (блок 88)	15 `sign`	значение	update agent's claim, not verified
+changed	e089 (блок 89)	15 `dereference total` в `numbers\demo`	15 `declaration iterate` в `numbers\demo`	update agent's claim, not verified
+changed	e090 (блок 90)	15 `dereference total`	15 `declaration iteration`	update agent's claim, not verified
+changed	e095 (блок 95)	переводится	значение	update agent's claim, not verified
+changed	e097 (блок 97)	переводится	значение	update agent's claim, not verified
+changed	e098 (блок 98)	15 `call_method catch`	15 «throws payload (a place of a catch for the values of a failure) badValue»	update agent's claim, not verified
+changed	e105 (блок 105)	15 `path_noname light`	15 `name pixel`	update agent's claim, not verified
+changed	e106 (блок 106)	15 `path_level double`	значение	update agent's claim, not verified
+changed	p_e106_alone (блок 106)	переводится	значение	update agent's claim, not verified
+changed	p_e112_alone (блок 112)	переводится	значение	update agent's claim, not verified
+changed	p_e115_alone (блок 115)	переводится	значение	update agent's claim, not verified
+changed	r122 (блок 122)	переводится и исполняется (должен быть отказ)	**значение** (должен быть отказ)	update agent's claim, not verified
+changed	p_e122_given (блок 122)	переводится и исполняется	значение	update agent's claim, not verified
+changed	g001 (блок 1)	15 `dereference place`	15 `path_level place`	update agent's claim, not verified
+changed	e105 (блок 58)	15 `path_noname light`	15 `name pixel`	update agent's claim, not verified
+changed	g009 (блок 9)	`physicalline break`	значение	update agent's claim, not verified
+changed	g014 (блок 14)	три строки	значение	update agent's claim, not verified
+changed	g024 (блок 24)	4 и 5	значение	update agent's claim, not verified
+changed	g030 (блок 30)	`D\y` = 2, `D\Point\Inner\x` = 4	значение	update agent's claim, not verified
+changed	g031 (блок 31)	9 от 3	значение	update agent's claim, not verified
+changed	g034 (блок 34)	переводится	значение	update agent's claim, not verified
+changed	p_g042_call (блок 42)	15 `call_result addPercent`	значение	update agent's claim, not verified
+changed	p_g044_value (блок 44)	5 и 5	значение	update agent's claim, not verified
+changed	p_g047_values (блок 47)	`values[2]` = 3, длина 3	значение	update agent's claim, not verified
+changed	g060 (блок 60)	5	значение	update agent's claim, not verified
+changed	g061 (блок 61)	3 с `include: "<math.h>"`	значение	update agent's claim, not verified
+not_in_table	k069alone: назван в таблице (блок 69), нет ни в (a), ни в (b)			update agent's claim, not verified
+not_in_table	e092: есть в (a) (VALUE), в таблице не назван (блок 92 называет только p_e092_checked)			update agent's claim, not verified
+not_in_table	r106_short: есть в (a) (REFUSED 11), в таблице не назван (блок 106)			update agent's claim, not verified

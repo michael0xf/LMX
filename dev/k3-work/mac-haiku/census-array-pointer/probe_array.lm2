@@ -1,0 +1,9 @@
+# dev/k3-work/mac-haiku/census-array-pointer/probe_array.lm2 (mac-haiku, 23 December 2026): the probe of the census. An Array written
+# bare into a pointer to its element: the translator refuses it (exit 15) with the words "an Array is no pointer to its element";
+# the census checks this first and stops when the probe does not give the refusal.
+ProbeArray:
+    return: int
+    run:
+        x :[3]int
+        p :@int x
+        return: 0

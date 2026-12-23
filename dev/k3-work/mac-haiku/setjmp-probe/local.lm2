@@ -1,0 +1,38 @@
+# local.lm2 (mac-haiku, 23 December 2026, for mac-opus's probe of the C door, RUNNING-CHECK-TODAY): Local keeps x in its own local place,
+# 1 before c.setjmp, and changes it to 9 between the setjmp and the leap (Hops1, Hops2, Hops3, where Hops3 does c.longjmp(where, 1)).
+# After the landing Local prints what x holds. C99 does not fix the value of a non-volatile local changed after setjmp; this shows
+# what TinyCC gives.
+include: "<setjmp.h>"
+
+Hops3:
+    where :@c.jmp_buf
+    return: int
+    run:
+        c.longjmp(where@, 1)
+        return: 1
+
+Hops2:
+    where :@c.jmp_buf
+    return: int
+    run:
+        Hops3\run(where)
+        return: 1
+
+Hops1:
+    where :@c.jmp_buf
+    return: int
+    run:
+        Hops2\run(where)
+        return: 1
+
+Local:
+    return: int
+    run:
+        buf :c.jmp_buf
+        x :int 1
+        if: c.setjmp((cast: (@) @buf)) = 0
+            x := 9
+            Hops1\run(@buf)
+            return: 0
+        Platform\text_code\line("x after the landing" (cast: (int) (x)))
+        return: 0

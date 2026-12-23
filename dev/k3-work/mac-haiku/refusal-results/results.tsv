@@ -1,59 +1,59 @@
 program	kind	exit	first message	named in batch	single run agrees	note
-refused_add.lm2	refusal	11	no row for this sign and these TYPEs: decimal + in NumbersRefusedAdd\run	yes	yes	word 1 (no row for this sign); single run: tool exit 11
-refused_add_assign.lm2	refusal	11	no row for this sign and these TYPEs: decimal += in NumbersRefusedAddAssign\run	yes	not checked	word 1 (no row for this sign)
-refused_and.lm2	refusal	11	no row for this sign and these TYPEs: decimal && in NumbersRefusedAnd\run	yes	not checked	word 1 (no row for this sign)
-refused_and_assign.lm2	refusal	11	no row for this sign and these TYPEs: decimal &= in NumbersRefusedAndAssign\run	yes	not checked	word 1 (no row for this sign)
-refused_assign_from_double.lm2	refusal	11	the conversion table has no route from the TYPE of the value to the TYPE of the place 0 in NumbersRefusedAssignFromDouble\run	yes	not checked	word not one of the three
-refused_assign_from_int.lm2	refusal	11	the conversion table has no route from the TYPE of the value to the TYPE of the place 0 in NumbersRefusedAssignFromInt\run	yes	not checked	word not one of the three
-refused_assign_int.lm2	refusal	15	a form is not written yet: local_is_a_word decimal in immutable\Literal\arena_to_int\descriptors	no	not checked	single run prepared over main's kernel (run.sh default lmx-dev/kernel-3, LMX_KERNEL3 not set): not a check of this form; rerun with LMX_KERNEL3 set to mac-numbers' sources at their tool ready
-refused_assign_literal.lm2	refusal	15	a form is not written yet: local_is_a_word decimal in immutable\Literal\arena_to_int\descriptors	no	not checked	single run prepared over main's kernel (run.sh default lmx-dev/kernel-3, LMX_KERNEL3 not set): not a check of this form; rerun with LMX_KERNEL3 set to mac-numbers' sources at their tool ready
-refused_bit_and.lm2	refusal	11	no row for this sign and these TYPEs: decimal & in NumbersRefusedBitAnd\run	yes	not checked	word 1 (no row for this sign)
-refused_bit_not.lm2	refusal	11	no row for this sign and these TYPEs: decimal a in NumbersRefusedBitNot\run	yes	not checked	word 1 (no row for this sign)
-refused_bit_or.lm2	refusal	11	no row for this sign and these TYPEs: decimal | in NumbersRefusedBitOr\run	yes	not checked	word 1 (no row for this sign)
-refused_bit_xor.lm2	refusal	11	no row for this sign and these TYPEs: decimal ^ in NumbersRefusedBitXor\run	yes	not checked	word 1 (no row for this sign)
-refused_cast_decimal.lm2	refusal	11	no row of the conversion table for these TYPEs: decimal 1 in NumbersRefusedCastDecimal\run	yes	not checked	word 2 (no row of the conversion table)
-refused_cast_double.lm2	refusal	11	no row of the conversion table for these TYPEs: decimal a in NumbersRefusedCastDouble\run	yes	not checked	word 2 (no row of the conversion table)
-refused_cast_int.lm2	refusal	11	no row of the conversion table for these TYPEs: decimal a in NumbersRefusedCastInt\run	yes	not checked	word 2 (no row of the conversion table)
-refused_decl_decimal_int.lm2	refusal	11	the unit as the walk left it is refused by L1Unit: a character, string, hexadecimal, octal or floating literal is not written in this slice at the name l_NumbersRefusedDeclDecimalInt_NumbersRefu_25828ac20a4572ca	yes	not checked	word not one of the three
-refused_decl_decimal_literal.lm2	refusal	15	a form is not written yet: local_is_a_word decimal in immutable\Literal\arena_to_int\descriptors	no	not checked	single run prepared over main's kernel (run.sh default lmx-dev/kernel-3, LMX_KERNEL3 not set): not a check of this form; rerun with LMX_KERNEL3 set to mac-numbers' sources at their tool ready
-refused_decl_from_int.lm2	refusal	11	the conversion table has no route from the TYPE of the initial value to the declared TYPE n in NumbersRefusedDeclFromInt\run	yes	not checked	word not one of the three
-refused_div.lm2	refusal	11	no row for this sign and these TYPEs: decimal / in NumbersRefusedDiv\run	yes	not checked	word 1 (no row for this sign)
-refused_div_assign.lm2	refusal	11	no row for this sign and these TYPEs: decimal /= in NumbersRefusedDivAssign\run	yes	not checked	word 1 (no row for this sign)
-refused_eq.lm2	refusal	11	no row for this sign and these TYPEs: decimal = in NumbersRefusedEq\run	yes	not checked	word 1 (no row for this sign)
-refused_ge.lm2	refusal	11	no row for this sign and these TYPEs: decimal >= in NumbersRefusedGe\run	yes	not checked	word 1 (no row for this sign)
-refused_gt.lm2	refusal	11	no row for this sign and these TYPEs: decimal > in NumbersRefusedGt\run	yes	not checked	word 1 (no row for this sign)
-refused_if_decimal.lm2	refusal	0		no	yes	single run: translated; TinyCC: lmx.c:58431: error: invalid operand types for binary operation; not named in batch batch2
-refused_le.lm2	refusal	11	no row for this sign and these TYPEs: decimal <= in NumbersRefusedLe\run	yes	not checked	word 1 (no row for this sign)
-refused_lt.lm2	refusal	11	no row for this sign and these TYPEs: decimal < in NumbersRefusedLt\run	yes	not checked	word 1 (no row for this sign)
-refused_mul.lm2	refusal	11	no row for this sign and these TYPEs: decimal * in NumbersRefusedMul\run	yes	not checked	word 1 (no row for this sign)
-refused_mul_assign.lm2	refusal	11	no row for this sign and these TYPEs: decimal *= in NumbersRefusedMulAssign\run	yes	not checked	word 1 (no row for this sign)
-refused_ne.lm2	refusal	11	no row for this sign and these TYPEs: decimal != in NumbersRefusedNe\run	yes	not checked	word 1 (no row for this sign)
-refused_neg.lm2	refusal	11	no row for this sign and these TYPEs: decimal a in NumbersRefusedNeg\run	yes	not checked	word 1 (no row for this sign)
-refused_not.lm2	refusal	11	no row for this sign and these TYPEs: decimal a in NumbersRefusedNot\run	yes	not checked	word 1 (no row for this sign)
-refused_or.lm2	refusal	11	no row for this sign and these TYPEs: decimal || in NumbersRefusedOr\run	yes	not checked	word 1 (no row for this sign)
-refused_or_assign.lm2	refusal	11	no row for this sign and these TYPEs: decimal |= in NumbersRefusedOrAssign\run	yes	not checked	word 1 (no row for this sign)
-refused_pass_as_int.lm2	refusal	11	the conversion table has no route from the TYPE of the actual to the TYPE of the input n in NumbersRefusedPassAsInt\run	yes	not checked	word not one of the three
-refused_plus.lm2	refusal	11	no row for this sign and these TYPEs: decimal a in NumbersRefusedPlus\run	yes	not checked	word 1 (no row for this sign)
-refused_post_dec.lm2	refusal	11	no row for this sign and these TYPEs: decimal a in NumbersRefusedPostDec\run	yes	not checked	word 1 (no row for this sign)
-refused_post_inc.lm2	refusal	11	no row for this sign and these TYPEs: decimal a in NumbersRefusedPostInc\run	yes	not checked	word 1 (no row for this sign)
-refused_pow.lm2	refusal	11	a form is not written yet: sign 0 in NumbersRefusedPow\run	yes	not checked	word not one of the three
-refused_pre_dec.lm2	refusal	11	no row for this sign and these TYPEs: decimal a in NumbersRefusedPreDec\run	yes	not checked	word 1 (no row for this sign)
-refused_pre_inc.lm2	refusal	11	no row for this sign and these TYPEs: decimal a in NumbersRefusedPreInc\run	yes	not checked	word 1 (no row for this sign)
-refused_rem.lm2	refusal	11	no row for this sign and these TYPEs: decimal % in NumbersRefusedRem\run	yes	not checked	word 1 (no row for this sign)
-refused_rem_assign.lm2	refusal	11	no row for this sign and these TYPEs: decimal %= in NumbersRefusedRemAssign\run	yes	not checked	word 1 (no row for this sign)
-refused_return_as_int.lm2	refusal	11	the conversion table has no route from the TYPE of the value to the TYPE of the result a in NumbersRefusedReturnAsInt\run	yes	not checked	word not one of the three
-refused_shl.lm2	refusal	11	no row for this sign and these TYPEs: decimal << in NumbersRefusedShl\run	yes	not checked	word 1 (no row for this sign)
-refused_shl_assign.lm2	refusal	11	no row for this sign and these TYPEs: decimal <<= in NumbersRefusedShlAssign\run	yes	not checked	word 1 (no row for this sign)
-refused_shr.lm2	refusal	11	no row for this sign and these TYPEs: decimal >> in NumbersRefusedShr\run	yes	not checked	word 1 (no row for this sign)
-refused_shr_assign.lm2	refusal	11	no row for this sign and these TYPEs: decimal >>= in NumbersRefusedShrAssign\run	yes	not checked	word 1 (no row for this sign)
-refused_sub.lm2	refusal	11	no row for this sign and these TYPEs: decimal - in NumbersRefusedSub\run	yes	not checked	word 1 (no row for this sign)
-refused_sub_assign.lm2	refusal	11	no row for this sign and these TYPEs: decimal -= in NumbersRefusedSubAssign\run	yes	not checked	word 1 (no row for this sign)
-refused_ternary.lm2	refusal	11	no common TYPE in the table: decimal 1 in NumbersRefusedTernary\run	yes	not checked	word 3 (no common TYPE)
-refused_while_decimal.lm2	refusal	15	a form is not written yet: local_is_a_word decimal in immutable\Literal\arena_to_int\descriptors	no	not checked	single run prepared over main's kernel (run.sh default lmx-dev/kernel-3, LMX_KERNEL3 not set): not a check of this form; rerun with LMX_KERNEL3 set to mac-numbers' sources at their tool ready
-refused_xor_assign.lm2	refusal	11	no row for this sign and these TYPEs: decimal ^= in NumbersRefusedXorAssign\run	yes	not checked	word 1 (no row for this sign)
-control_assign.lm2	control	0		no	yes	single run: translated, built, run: exit 0; not named in batch batch1
-control_pointer.lm2	control	0		no	yes	single run: translated, built, run: exit 0; not named in batch batch1
-control_return.lm2	control	0		no	yes	single run: translated, built, run: exit 0; not named in batch batch1
+control_assign.lm2	control	0		no (translated in the batch)	yes	controls translate in the batch; no named refusal; single: translated, built, run: exit 0
+refused_add.lm2	refusal	15	a form is not written yet: no row for this sign and these TYPEs: decimal +	check	yes	named by the batch; the batch as a whole is refused (expected); single: not translated, the tool's exit 15: a form is not written yet: no row for this s
+refused_if_decimal.lm2	refusal	15	a form is not written yet: no row for this sign and these TYPEs: decimal set	check	yes	named by the batch; the batch as a whole is refused (expected); single: not translated, the tool's exit 15: a form is not written yet: no row for this s
+control_pointer.lm2	control	0		no (translated in the batch)	not run yet	controls translate in the batch; no named refusal
+control_return.lm2	control	0		no (translated in the batch)	not run yet	controls translate in the batch; no named refusal
+refused_add_assign.lm2	refusal	15	a form is not written yet: no row for this sign and these TYPEs: decimal +=	batch1	not run yet	named by the batch; the batch as a whole is refused (expected)
+refused_and.lm2	refusal	15	a form is not written yet: no row for this sign and these TYPEs: decimal &&	batch1	not run yet	named by the batch; the batch as a whole is refused (expected)
+refused_and_assign.lm2	refusal	15	a form is not written yet: no row for this sign and these TYPEs: decimal &=	batch1	not run yet	named by the batch; the batch as a whole is refused (expected)
+refused_assign_from_double.lm2	refusal	11	the conversion table has no route from the TYPE of the value to the TYPE of the place set	batch1	not run yet	named by the batch; the batch as a whole is refused (expected)
+refused_assign_from_int.lm2	refusal	11	the conversion table has no route from the TYPE of the value to the TYPE of the place set	batch1	not run yet	named by the batch; the batch as a whole is refused (expected)
+refused_assign_int.lm2	refusal	?		no	not run yet	no named refusal in the batch
+refused_assign_literal.lm2	refusal	?		no	not run yet	no named refusal in the batch
+refused_bit_and.lm2	refusal	15	a form is not written yet: no row for this sign and these TYPEs: decimal &	batch1	not run yet	named by the batch; the batch as a whole is refused (expected)
+refused_bit_not.lm2	refusal	15	a form is not written yet: no row for this sign and these TYPEs: decimal a	batch1	not run yet	named by the batch; the batch as a whole is refused (expected)
+refused_bit_or.lm2	refusal	15	a form is not written yet: no row for this sign and these TYPEs: decimal |	batch1	not run yet	named by the batch; the batch as a whole is refused (expected)
+refused_bit_xor.lm2	refusal	15	a form is not written yet: no row for this sign and these TYPEs: decimal ^	batch1	not run yet	named by the batch; the batch as a whole is refused (expected)
+refused_cast_decimal.lm2	refusal	15	a form is not written yet: no row of the conversion table for these TYPEs: decimal 1	batch1	not run yet	named by the batch; the batch as a whole is refused (expected)
+refused_cast_double.lm2	refusal	15	a form is not written yet: no row of the conversion table for these TYPEs: decimal a	batch1	not run yet	named by the batch; the batch as a whole is refused (expected)
+refused_cast_int.lm2	refusal	15	a form is not written yet: no row of the conversion table for these TYPEs: decimal a	batch1	not run yet	named by the batch; the batch as a whole is refused (expected)
+refused_decl_decimal_int.lm2	refusal	11	the unit as the walk left it is refused by L1Unit: a character, string, hexadecimal, octal or floating literal is not written in this slice / at the name l_NumbersRefusedDeclDecimalInt_NumbersRefu_25828ac20a4572ca	batch1	not run yet	named by the batch; the batch as a whole is refused (expected)
+refused_decl_decimal_literal.lm2	refusal	?		no	not run yet	no named refusal in the batch
+refused_decl_from_int.lm2	refusal	11	the conversion table has no route from the TYPE of the initial value to the declared TYPE n	batch2	not run yet	named by the batch; the batch as a whole is refused (expected)
+refused_div.lm2	refusal	15	a form is not written yet: no row for this sign and these TYPEs: decimal /	batch2	not run yet	named by the batch; the batch as a whole is refused (expected)
+refused_div_assign.lm2	refusal	15	a form is not written yet: no row for this sign and these TYPEs: decimal /=	batch2	not run yet	named by the batch; the batch as a whole is refused (expected)
+refused_eq.lm2	refusal	15	a form is not written yet: no row for this sign and these TYPEs: decimal =	batch2	not run yet	named by the batch; the batch as a whole is refused (expected)
+refused_ge.lm2	refusal	15	a form is not written yet: no row for this sign and these TYPEs: decimal >=	batch2	not run yet	named by the batch; the batch as a whole is refused (expected)
+refused_gt.lm2	refusal	15	a form is not written yet: no row for this sign and these TYPEs: decimal >	batch2	not run yet	named by the batch; the batch as a whole is refused (expected)
+refused_le.lm2	refusal	15	a form is not written yet: no row for this sign and these TYPEs: decimal <=	batch2	not run yet	named by the batch; the batch as a whole is refused (expected)
+refused_lt.lm2	refusal	15	a form is not written yet: no row for this sign and these TYPEs: decimal <	batch2	not run yet	named by the batch; the batch as a whole is refused (expected)
+refused_mul.lm2	refusal	15	a form is not written yet: no row for this sign and these TYPEs: decimal *	batch2	not run yet	named by the batch; the batch as a whole is refused (expected)
+refused_mul_assign.lm2	refusal	15	a form is not written yet: no row for this sign and these TYPEs: decimal *=	batch2	not run yet	named by the batch; the batch as a whole is refused (expected)
+refused_ne.lm2	refusal	15	a form is not written yet: no row for this sign and these TYPEs: decimal !=	batch2	not run yet	named by the batch; the batch as a whole is refused (expected)
+refused_neg.lm2	refusal	15	a form is not written yet: no row for this sign and these TYPEs: decimal a	batch2	not run yet	named by the batch; the batch as a whole is refused (expected)
+refused_not.lm2	refusal	15	a form is not written yet: no row for this sign and these TYPEs: decimal a	batch2	not run yet	named by the batch; the batch as a whole is refused (expected)
+refused_or.lm2	refusal	15	a form is not written yet: no row for this sign and these TYPEs: decimal ||	batch2	not run yet	named by the batch; the batch as a whole is refused (expected)
+refused_or_assign.lm2	refusal	15	a form is not written yet: no row for this sign and these TYPEs: decimal |=	batch2	not run yet	named by the batch; the batch as a whole is refused (expected)
+refused_pass_as_int.lm2	refusal	11	the conversion table has no route from the TYPE of the actual to the TYPE of the input n	batch2	not run yet	named by the batch; the batch as a whole is refused (expected)
+refused_plus.lm2	refusal	15	a form is not written yet: no row for this sign and these TYPEs: decimal a	batch3	not run yet	named by the batch; the batch as a whole is refused (expected)
+refused_post_dec.lm2	refusal	15	a form is not written yet: no row for this sign and these TYPEs: decimal a	batch3	not run yet	named by the batch; the batch as a whole is refused (expected)
+refused_post_inc.lm2	refusal	15	a form is not written yet: no row for this sign and these TYPEs: decimal a	batch3	not run yet	named by the batch; the batch as a whole is refused (expected)
+refused_pow.lm2	refusal	15	a form is not written yet: sign set	batch3	not run yet	named by the batch; the batch as a whole is refused (expected)
+refused_pre_dec.lm2	refusal	15	a form is not written yet: no row for this sign and these TYPEs: decimal a	batch3	not run yet	named by the batch; the batch as a whole is refused (expected)
+refused_pre_inc.lm2	refusal	15	a form is not written yet: no row for this sign and these TYPEs: decimal a	batch3	not run yet	named by the batch; the batch as a whole is refused (expected)
+refused_rem.lm2	refusal	15	a form is not written yet: no row for this sign and these TYPEs: decimal %	batch3	not run yet	named by the batch; the batch as a whole is refused (expected)
+refused_rem_assign.lm2	refusal	15	a form is not written yet: no row for this sign and these TYPEs: decimal %=	batch3	not run yet	named by the batch; the batch as a whole is refused (expected)
+refused_return_as_int.lm2	refusal	11	the conversion table has no route from the TYPE of the value to the TYPE of the result set	batch3	not run yet	named by the batch; the batch as a whole is refused (expected)
+refused_shl.lm2	refusal	15	a form is not written yet: no row for this sign and these TYPEs: decimal <<	batch3	not run yet	named by the batch; the batch as a whole is refused (expected)
+refused_shl_assign.lm2	refusal	15	a form is not written yet: no row for this sign and these TYPEs: decimal <<=	batch3	not run yet	named by the batch; the batch as a whole is refused (expected)
+refused_shr.lm2	refusal	15	a form is not written yet: no row for this sign and these TYPEs: decimal >>	batch3	not run yet	named by the batch; the batch as a whole is refused (expected)
+refused_shr_assign.lm2	refusal	15	a form is not written yet: no row for this sign and these TYPEs: decimal >>=	batch3	not run yet	named by the batch; the batch as a whole is refused (expected)
+refused_sub.lm2	refusal	15	a form is not written yet: no row for this sign and these TYPEs: decimal -	batch3	not run yet	named by the batch; the batch as a whole is refused (expected)
+refused_sub_assign.lm2	refusal	15	a form is not written yet: no row for this sign and these TYPEs: decimal -=	batch3	not run yet	named by the batch; the batch as a whole is refused (expected)
+refused_ternary.lm2	refusal	15	a form is not written yet: no common TYPE in the table: decimal 1	batch3	not run yet	named by the batch; the batch as a whole is refused (expected)
+refused_while_decimal.lm2	refusal	15	a form is not written yet: no row for this sign and these TYPEs: decimal set	batch3	not run yet	named by the batch; the batch as a whole is refused (expected)
+refused_xor_assign.lm2	refusal	15	a form is not written yet: no row for this sign and these TYPEs: decimal ^=	batch3	not run yet	named by the batch; the batch as a whole is refused (expected)
 type_words_char.lm2	type-word	15	a form is not written yet: call_method char in NumbersWordsChar\run	yes	not checked	word not one of the three; 2 refusals
 type_words_decimal.lm2	type-word	15	a form is not written yet: call_method decimal in NumbersWordsDecimal\run	yes	not checked	word not one of the three
 type_words_double.lm2	type-word	15	a form is not written yet: call_method double in NumbersWordsDouble\run	yes	not checked	word not one of the three

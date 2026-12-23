@@ -1,0 +1,45 @@
+# door.lm2 (mac-haiku, 23 December 2026, for mac-opus's probe of the C door, RUNNING-CHECK-TODAY): the buffer is a local of Enter,
+# a c.jmp_buf by value. Enter calls c.setjmp on it; with 0 it calls Deep1, which calls Deep2, which calls Deep3, and Deep3 does
+# c.longjmp(where, 1). The statement after the deep call in Deep2 sets Holder\reached; it must stay unset. After the landing Enter
+# answers 0 when reached is 0 and the second value of setjmp is 1; 1 when reached was set; 2 when the second value is not 1.
+include: "<setjmp.h>"
+
+Holder:
+    reached :int 0
+
+Deep3:
+    where :@c.jmp_buf
+    return: int
+    run:
+        c.longjmp(where@, 1)
+        return: 1
+
+Deep2:
+    where :@c.jmp_buf
+    return: int
+    run:
+        Deep3\run(where)
+        Holder\reached := 1
+        return: 1
+
+Deep1:
+    where :@c.jmp_buf
+    return: int
+    run:
+        Deep2\run(where)
+        return: 1
+
+Enter:
+    return: int
+    run:
+        buf :c.jmp_buf
+        got :int 0
+        got := c.setjmp((cast: (@) @buf))
+        if: got = 0
+            Deep1\run(@buf)
+            return: 9
+        if: Holder\reached != 0
+            return: 1
+        if: got != 1
+            return: 2
+        return: 0

@@ -1,0 +1,49 @@
+include: "<setjmp.h>"
+
+# setjmp_v3.lm2 (haiku, 23 December 2026): v2 with the address cast to a bare pointer for setjmp: the C of v2 gave
+# `setjmp(&buf)` against the parameter of setjmp (incompatible pointer type, TinyCC -Werror); a bare pointer converts to it.
+# setjmp_v2.lm2 (the address of buf to setjmp instead of buf: v1 was refused by the read-before-value rule)
+# setjmp_v1.lm2 (haiku, 23 December 2026, Opus's variant (1) and (2)): no field of the TYPE @c.jmp_buf. The address of the buffer
+# goes as an input through the three methods (One, Two, Three); Land calls c.setjmp(buf) on its local buffer; Three calls
+# c.longjmp(where@, 1). Holder keeps only the int fields stage and reached. Expected Case\run: 42.
+
+Holder:
+    stage :int 0
+    reached :int 0
+
+Three:
+    where :@c.jmp_buf
+    return: int
+    run:
+        c.longjmp(where@, 1)
+        return: 1
+
+Two:
+    where :@c.jmp_buf
+    return: int
+    run:
+        Three\run(where)
+        Holder\reached := 1
+        return: 1
+
+One:
+    where :@c.jmp_buf
+    return: int
+    run:
+        Two\run(where)
+        return: 1
+
+Land:
+    return: int
+    run:
+        buf :c.jmp_buf
+        if: c.setjmp((cast: (@) @buf)) = 0
+            Holder\stage := 7
+            One\run(@buf)
+            return: 0
+        return: Holder\stage * 6 + Holder\reached
+
+Case:
+    return: int
+    run:
+        return: Land\run()

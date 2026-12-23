@@ -36,8 +36,12 @@ immutable:
             arena :@KernelArena
             thread :@KernelLmx
             return: int
-            # the parser of arena's context, a child of thread on its own lane from now on
+            # the service of arena's context, a child of thread (its root) on its own lane from now on. The one method that starts it: where it runs already, it is
+            # that one
             start:
+                roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
+                if: (roots\parser)@ != 0
+                    return: 0
                 own :@KernelArena Message\canonical_chunk_size\open(Types\arena_to_ref_KernelArena\canonical(arena), arena\chunk_size)
                 if: own = 0
                     return: 1
@@ -51,7 +55,6 @@ immutable:
                     ThreadMail\arena_item\close(own service)
                     Ownership\arena\release(own)
                     return: 1
-                roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
                 (roots\parser)@ := service
                 schedule :@KernelLmx Thread\item_to_ref_lmx\schedule(service)
                 if: Schedule\item_now\wait(schedule Clock\ulong\now()) != 0
@@ -236,9 +239,17 @@ immutable:
             exchanged:
                 asker :@KernelLmx Thread\ref_lmx\current()
                 fields :@ThreadFields Thread\item_to_ref_ThreadFields\fields(asker)
-                roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
+                if: fields = 0
+                    return: 0
+                # the service of the asker's context: the reference at the root of its own arena. The root of a context (it has no parent) starts it at its first
+                # ask; an executor context has started it at its open
+                home :@KernelArena Thread\item_to_ref_KernelArena\arena(asker)
+                roots :@KernelRootFields (cast: (@KernelRootFields) home\root\storage)
+                if: (roots\parser)@ = 0 && (fields\parent)@ = 0
+                    ParserService\arena_thread\start(home asker)
                 service :@KernelLmx (cast: (@KernelLmx) (roots\parser)@)
-                if: fields = 0 || service = 0
+                if: service = 0
+                    Platform\text\line("no service of reading in this context")
                     return: 0
                 (fields\requests)@ += 1U
                 number :size_t (fields\requests)@

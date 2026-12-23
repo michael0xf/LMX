@@ -1,0 +1,125 @@
+include: "<stddef.h>"
+
+# coder: the comparer of the tool on TYPEs of two arenas, GraphToolTypes\check. A TYPE is compared as a TYPE wherever it stands, the
+# target of a pointer TYPE or a cell, never by its bytes, which are addresses of its own arena. 0 where the four answers are as said.
+GraphToolTypes:
+    import: @layout
+    return: int
+    check:
+        one :@KernelArena Arena\chunk_size\create(4096U)
+        two :@KernelArena Arena\chunk_size\create(4096U)
+        if: one = 0 || two = 0
+            return: 2
+        if: Types\arena_to_int\start(one) != 0 || Types\arena_to_int\start(two) != 0
+            return: 2
+        # in each arena a pointer TYPE to int, one to char, a pointer TYPE to each, and a null pointer of that
+        near_int :@KernelLmx GraphToolTypes\arena_lmx\pointer(one Types\arena_to_ref_lmx\integer(one))
+        far_int :@KernelLmx GraphToolTypes\arena_lmx\pointer(two Types\arena_to_ref_lmx\integer(two))
+        far_char :@KernelLmx GraphToolTypes\arena_lmx\pointer(two Types\arena_to_ref_lmx\character(two))
+        if: near_int = 0 || far_int = 0 || far_char = 0
+            return: 3
+        near_int_deep :@KernelLmx GraphToolTypes\arena_lmx\pointer(one near_int)
+        far_int_deep :@KernelLmx GraphToolTypes\arena_lmx\pointer(two far_int)
+        far_char_deep :@KernelLmx GraphToolTypes\arena_lmx\pointer(two far_char)
+        if: near_int_deep = 0 || far_int_deep = 0 || far_char_deep = 0
+            return: 3
+        near :@KernelLmx GraphToolTypes\arena_lmx\empty(one near_int_deep)
+        same :@KernelLmx GraphToolTypes\arena_lmx\empty(two far_int_deep)
+        other :@KernelLmx GraphToolTypes\arena_lmx\empty(two far_char_deep)
+        if: near = 0 || same = 0 || other = 0
+            return: 3
+        failed :int 0
+        said :int GraphToolTypes\arena_arena_left_right\alike(one two near same)
+        Platform\text_code\line("a null int@@@ of each arena: alike is 1" said)
+        if: said != 1
+            failed := 1
+        said := GraphToolTypes\arena_arena_left_right\alike(one two near other)
+        Platform\text_code\line("a null int@@@ and a null char@@@: alike is 0" said)
+        if: said != 0
+            failed := 1
+        said := GraphToolTypes\arena_arena_left_right\alike(one two near_int far_int)
+        Platform\text_code\line("the TYPE int@ of each arena, itself compared: alike is 1" said)
+        if: said != 1
+            failed := 1
+        said := GraphToolTypes\arena_arena_left_right\alike(one two near_int far_char)
+        Platform\text_code\line("the TYPE int@ and the TYPE char@: alike is 0" said)
+        if: said != 0
+            failed := 1
+        # a pointer TYPE whose target is a record, neither a TYPE nor a Structure: the writer of a class cannot make it before its TYPEs, and says so
+        value :int 7
+        record :@KernelLmx (cast: (@KernelLmx) Records\arena_description_source\write(one Types\arena_to_ref_lmx\integer(one) @value))
+        holds :@KernelLmx Graph\arena_parent_count\create(one 0 1U)
+        if: record = 0 || holds = 0
+            return: 3
+        aimed :@KernelLmx GraphToolTypes\arena_lmx\empty(one GraphToolTypes\arena_lmx\pointer(one record))
+        if: aimed = 0 || Graph\arena_owner_index_value\put(one holds 0U (cast: (@byte) aimed)) != 0
+            return: 3
+        text :@LowerText LowerOut\to_ref_text\new()
+        refused :@ 0
+        code :int GraphTool\arena_structure_name_bound_out_refused\write(one holds "Aimed" 1000U text @refused)
+        Platform\text_code\line("a TYPE that points at a record: the writer refuses with 10" code)
+        Platform\text\line(GraphTool\refusal_to_ref_char\word(code))
+        if: code != GraphTool\refusal\target
+            failed := 1
+        # a pointer TYPE whose target is a Structure of the graph written: the class makes that Structure before its TYPEs. One whose target stands outside that graph is
+        # refused by the same words, and nothing of what stands above it is written
+        whole :@KernelLmx Graph\arena_parent_count\create(one 0 2U)
+        outer :@KernelLmx Graph\arena_parent_count\create(one 0 1U)
+        if: whole = 0 || outer = 0
+            return: 3
+        inner :@KernelLmx Graph\arena_parent_count\create(one whole 1U)
+        apart :@KernelLmx Graph\arena_parent_count\create(one outer 1U)
+        if: inner = 0 || apart = 0
+            return: 3
+        of_inner :@KernelLmx GraphToolTypes\arena_lmx\empty(one GraphToolTypes\arena_lmx\pointer(one inner))
+        of_apart :@KernelLmx GraphToolTypes\arena_lmx\empty(one GraphToolTypes\arena_lmx\pointer(one apart))
+        if: of_inner = 0 || of_apart = 0
+            return: 3
+        if: Graph\arena_owner_index_value\put(one inner 0U (cast: (@byte) record)) != 0 || Graph\arena_owner_index_value\put(one apart 0U (cast: (@byte) record)) != 0
+            return: 3
+        if: Graph\arena_owner_index_value\put(one outer 0U (cast: (@byte) apart)) != 0
+            return: 3
+        if: Graph\arena_owner_index_value\put(one whole 0U (cast: (@byte) inner)) != 0 || Graph\arena_owner_index_value\put(one whole 1U (cast: (@byte) of_inner)) != 0
+            return: 3
+        inside :@LowerText LowerOut\to_ref_text\new()
+        code := GraphTool\arena_structure_name_bound_out_refused\write(one whole "Held" 1000U inside @refused)
+        Platform\text_code\line("a TYPE that points at a Structure of the graph: written, 0" code)
+        if: code != 0
+            failed := 1
+        if: Graph\arena_owner_index_value\put(one whole 1U (cast: (@byte) of_apart)) != 0
+            return: 3
+        outside :@LowerText LowerOut\to_ref_text\new()
+        code := GraphTool\arena_structure_name_bound_out_refused\write(one whole "Held" 1000U outside @refused)
+        Platform\text_code\line("a TYPE that points at a Structure outside the graph: refused with 10" code)
+        if: code != GraphTool\refusal\target
+            failed := 1
+        if: failed = 0
+            Platform\text\line("graph tool types: PASS")
+        c.fflush(c.NULL)
+        return: failed
+    ---
+    arena_lmx:
+        arena :@KernelArena
+        item :@KernelLmx
+        return: @KernelLmx
+        # the pointer TYPE to item, interned by the arena
+        pointer:
+            return: Types\arena_family_bytes_alignment_target_shape_requirements_template_rank\intern(arena Types\arena_to_ref_lmx\pointer(arena) sizeof(@) sys.alignof(@) item 0 0 0 0)
+        # a null pointer of the TYPE item
+        empty:
+            held :@ 0
+            return: (cast: (@KernelLmx) Records\arena_description_source\write(arena item @held))
+    ---
+    arena_arena_left_right:
+        arena :@KernelArena
+        other :@KernelArena
+        left :@KernelLmx
+        right :@KernelLmx
+        return: int
+        alike:
+            stopped :size_t 0U
+            why :int 0
+            first :@ 0
+            second :@ 0
+            return: GraphTool\arena_left_arena_right\alike(arena other left right @stopped @why @first @second)
+    ---

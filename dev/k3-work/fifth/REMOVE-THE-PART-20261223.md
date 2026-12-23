@@ -60,3 +60,7 @@ the table (row `graph_part` out, `graph_copy_bytes` in); `docs/spec/CORE.md`, `k
 
 The seed's second file, `seed/linux/lmx.lmx`, comes from step B's own self-build, beside its `lmx.c`.
 
+**PASSED (09:42), on 8bfd70b30:** generations from the standing tool equal (product 1 = product 2 = product 3); 19 cases by the second product (`graph_tool_types` after
+a third caller of the writer was renamed); `build_from_seed.sh` on a seed of `lmx.c` (2,655,426 bytes), `lmx.lmx` (2,883,029 bytes) and `lmx.build` reproduces
+itself. The tool's peak went from 187 to 247 MiB with the text read at its start. **Then laid on 95a739610** (`walk.lm2` changed there, in other lines): not rerun.
+

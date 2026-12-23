@@ -1,0 +1,18 @@
+# a branch stands under its `case`, and a path names it: `math\case\double\half` (LMX_grammar :1093; LMX_semantics :945-951)
+RefusedStepOverCase:
+    import: @layout
+    math:
+        case:
+            double:
+                x :double
+                return: double
+                half:
+                    return: x / 2.0
+            ---
+        ---
+    ---
+    return: int
+    run:
+        if: math\double\half(4.0) != 2.0
+            return: 1
+        return: 0

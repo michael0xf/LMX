@@ -1,0 +1,24 @@
+include: "<stddef.h>"
+
+# tests/signature_aliases.lm2: a file may declare as many signatures as it has names («The operator `Name :: description` declares a constant name for a signature», html/LMX_semantics.en.md :973): the
+# declarations of the book's 7.4 and 7.5.2 (:979, :1005, :1097) stand in one file, which translates and runs; a name declared twice stands twice (:2118, «Repeated declarations are allowed»)
+SumSignature :: (int: a b; return: int)
+SameSignature :: (int: first := 7, second := computeDefault(); return: int)
+f :: (int -> (int int))
+g :: int -> (int int)
+h :: int -> int
+fFlat :: int -> (int int)
+f3 :: int -> (int int int)
+fNested :: int -> (int -> int)
+f0 :: (return: int)
+SumData:
+    int: a b
+    return: int
+
+Named :: @SumData
+Named :: int -> int
+SignatureAliases:
+    import: @layout
+    return: int
+    run:
+        return: 0

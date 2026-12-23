@@ -37,7 +37,12 @@ FloatPrinterCheck:
                 wrong := 1
             Numbers\buffer_value_to_int\hexadecimal(ours value)
             c.snprintf(theirs 96U "%La" value)
-            if: c.strcmp(ours theirs) != 0
+            # The kernel writes the x87 form of %La on every machine. C99 leaves the digit before the point to the
+            # platform, so the texts are compared where ldouble is that format; elsewhere the text must read back
+            differs :int (cast: (int) (c.strcmp(ours theirs) != 0))
+            if: Memory\ldouble_format\digits() != 64
+                differs := (cast: (int) (c.strtold(ours c.NULL) != value))
+            if: differs != 0
                 c.printf("hex: ours %s, printf %s\n", ours, theirs)
                 wrong := 1
             Memory\address\free(ours)
@@ -75,20 +80,28 @@ FloatPrinterCheck:
                 i := i + 1
             # ldouble: a mantissa with its first bit set, the exponent over a thousand powers of two on both sides of one
             i := 0
+            widest :int Memory\ldouble_format\digits()
             while: i < 300 && wrong < 100
                 mantissa :ulonglong FloatPrinterCheck\seed_to_ulonglong\next(@seed) | 9223372036854775808ULL
                 field :ulonglong 15383ULL + FloatPrinterCheck\seed_to_ulonglong\next(@seed) % 2000ULL
                 held :ldouble
                 c.memset(@held 0 sizeof(ldouble))
-                c.memcpy(@held @mantissa 8U)
-                c.memcpy((cast: (@byte) @held) + 8U @field 2U)
-                wrong := wrong + FloatPrinterCheck\one\run(held 64)
+                if: widest = 64
+                    c.memcpy(@held @mantissa 8U)
+                    c.memcpy((cast: (@byte) @held) + 8U @field 2U)
+                else:
+                    # ldouble is a double: its random patterns, the finite ones
+                    pattern :double
+                    c.memcpy(@pattern @mantissa sizeof(double))
+                    if: pattern - pattern = pattern - pattern
+                        held := (cast: (ldouble) pattern)
+                wrong := wrong + FloatPrinterCheck\one\run(held widest)
                 i := i + 1
             # the edges: the smallest subnormals, the largest values, one, powers of two, a tenth and a third
             @char: edges := "0 1 0x1p-149 0x1.fffffcp-127 0x1p-126 0x1.fffffep127 16777216 16777217 0.1 0.33333334"
             wrong := wrong + FloatPrinterCheck\list\run(edges 24)
             wrong := wrong + FloatPrinterCheck\list\run("0 1 -1 0x1p-1074 0x0.fffffffffffffp-1022 0x1p-1022 0x1.fffffffffffffp1023 0.1 100 1e21 1e22 1e23 18446744073709551616 5e-324 2.2250738585072014e-308 123456789012345678" 53)
-            wrong := wrong + FloatPrinterCheck\list\run("0 1 18446744073709551616 0x1p-16445 0x1p-16382 0x1.fffffffffffffffep16383 0.1 1e19 1e20 3.4028235e38 -2.5" 64)
+            wrong := wrong + FloatPrinterCheck\list\run("0 1 18446744073709551616 0x1p-16445 0x1p-16382 0x1.fffffffffffffffep16383 0.1 1e19 1e20 3.4028235e38 -2.5" widest)
             return: wrong
         ---
     list:

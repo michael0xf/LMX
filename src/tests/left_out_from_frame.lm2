@@ -1,0 +1,29 @@
+include: "<stddef.h>"
+
+# An input that a call leaves out takes the value of the active frame of the caller, a method of the same group, though the
+# graph place has no value (the author, LMX_blog/2026-12-05-required-explicit-actual.md: «f() # f получило a=1»). Returns 0, or
+# the number of the check.
+Holder:
+    int: a
+    return: int
+    f:
+        return: a
+    f2:
+        a := 1
+        return: f()
+    deep:
+        a := 4
+        if: a = 4
+            return: f() + f(a := 10)
+        return: 0
+LeftOutFromFrame:
+    import: @layout
+    return: int
+    run:
+        if: Holder\f2() != 1
+            return: 1
+        if: Holder\deep() != 14
+            return: 2
+        if: Holder\f(a := 7) != 7
+            return: 3
+        return: 0

@@ -355,8 +355,10 @@ immutable:
         # the answers of sys.translate and sys.compile (kernel-implementation.en.md:1092-1101), ordinary Structures in the arena of
         # the Thread: the L1 text of the unit of the entry and an Array of its diagnostics, empty where the source stands; compile
         # adds `c`, the C text. With a diagnostic `l1` holds 0 and no `c` is made. A diagnostic names the rule refused and the node
+        # it refuses, and whose fault it is: `fault` 1 where the translator wrote a unit that its own reader refuses (a fault of the
+        # translator: the tool exits 14), 0 where a rule of the program refuses
         SysDiagnosticFields:
-            rule :@KernelLmx, node :@KernelLmx
+            rule :@KernelLmx, node :@KernelLmx, fault :int
         SysTranslateFields:
             l1 :@KernelLmx, errors :@KernelLmx
         SysCompileFields:
@@ -860,6 +862,9 @@ immutable:
             held_elements :int
             # 1 while a word is asked for as a TYPE: what only points at it declares nothing
             type_asked :int
+            # the methods under the look of «what does it read», and how many: a ring is not looked at twice
+            reads_ring :@@
+            reads_depth :size_t
             # 1 where the last search of a level met a second entry of the name
             twice :int
             # the registries of C (`layout:`), the kernel's and a program's, found once: their aliases are C function TYPEs

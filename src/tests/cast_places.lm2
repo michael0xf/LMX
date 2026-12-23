@@ -84,4 +84,10 @@ CastPlaces:
             return: 11
         if: CastPlaces\low\half(p) != half
             return: 12
+        @int: first := a, second := a
+        if: first@ != 3 || second@ != 3
+            return: 13
+        int: third := p, fourth := p
+        if: third != half || fourth != half
+            return: 14
         return: 0

@@ -190,7 +190,7 @@ immutable:
             # production consumer that needs a reason calls classify with status.
             type:
                 status :int 0
-                return: Builder\arena_head_status_to_ref_lmx\classify(arena head @status 0 0)
+                return: Builder\arena_head_status_to_ref_lmx\classify(arena head @status 0 0 0)
         ---
         arena_head_status_to_ref_lmx:
             arena :@KernelArena
@@ -444,7 +444,7 @@ immutable:
                 if: marker = 0
                     status@ := SquareParts\status\allocation
                     return: 0
-                return: Builder\arena_head_status_to_ref_lmx\classify(arena head status (cast: (@@) marker) slot)
+                return: Builder\arena_head_status_to_ref_lmx\classify(arena head status (cast: (@@) marker) slot 0)
         ---
         arena_slot_to_ref_lmx:
             arena :@KernelArena
@@ -497,15 +497,19 @@ immutable:
             pointed:
                 depth@ := 0U
                 at :@@ slot
-                while: Printer\arena_place\field(arena at) = Printer\field\frame
+                # the record of the cell at, filled for each cell the chain asks: its kind and its name, once per cell
+                asked :c.CellAsked sys.c\zero(c.CellAsked)
+                Graph\cell_asked\fill(arena at @asked)
+                while: asked\kind = Printer\field\frame
                     body :@KernelLmx (cast: (@KernelLmx) at@)
-                    if: Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena at) "@") = 0 || length(body) != 1U
+                    if: Printer\arena_name_word\equals(arena asked\name "@") = 0 || length(body) != 1U
                         return: 0
                     depth@ := depth@ + 1U
                     at := (cast: (@@) body\storage)
-                if: depth@ = 0U || Printer\arena_place\field(arena at) != Printer\field\atom
+                    Graph\cell_asked\fill(arena at @asked)
+                if: depth@ = 0U || asked\kind != Printer\field\atom
                     return: 0
-                return: Names\arena_slot\lookup(arena at)
+                return: asked\name
         ---
         arena_slot_to_size_t:
             arena :@KernelArena
@@ -1194,7 +1198,7 @@ immutable:
                 head :@KernelLmx Builder\arena_structure_index_pair_to_ref_lmx\head(arena structure index @declared)
                 record :@byte 0
                 if: head != 0
-                    type :@KernelLmx Builder\arena_head_status_to_ref_lmx\classify(arena head status 0 0)
+                    type :@KernelLmx Builder\arena_head_status_to_ref_lmx\classify(arena head status 0 0 0)
                     if: status@ != 0
                         return: 3
                     if: type != 0

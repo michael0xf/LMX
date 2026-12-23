@@ -1,0 +1,16 @@
+# no branch of the `case` has the TYPE: a computed step must yield a pointer when its result continues navigation (LMX_grammar :1120), and there is none
+RefusedChooseBranch:
+    import: @layout
+    light:
+        case:
+            int:
+                return: int
+                white:
+                    return: 255
+            ---
+        ---
+    ---
+    return: int
+    run:
+        pixel :double 0.0
+        return: light\(choose(type(pixel)))\white()

@@ -157,10 +157,13 @@ immutable:
                         return: GraphWalk\step\short
                     walk\slot := cells + at
                     walk\place := cell
-                    walk\kind := Printer\arena_place\field(walk\arena walk\slot)
-                    walk\name := Names\arena_slot\lookup(walk\arena walk\slot)
+                    # the record of the cell, filled once for this visit: its kind, its name and its TYPE are what the fill reads
+                    asked :c.CellAsked sys.c\zero(c.CellAsked)
+                    Graph\cell_asked\fill(walk\arena walk\slot @asked)
+                    walk\kind := asked\kind
+                    walk\name := asked\name
                     walk\value := (cast: (@byte) cell)
-                    walk\type := Records\value\type_of(walk\value)
+                    walk\type := asked\type
                     if: GraphWalk\walk_address\met(walk cell) = 0
                         return: GraphWalk\step\short
                     if: walk\type != walk\structure

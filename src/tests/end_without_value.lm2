@@ -1,0 +1,42 @@
+include: "<stddef.h>"
+
+# A method with a result whose body completes without a `return` is lawful («ordinary completion of the body likewise
+# leaves the call without a return value», html/LMX_semantics :1265): it is called for its effect. So is a bare `return`
+# in it. Its C says the same, and the C compiler takes it with its switches. Returns 0, or the number of the check.
+Ends:
+    done :int 0
+    return: int
+    falls:
+        Ends\done := 1
+    one_branch:
+        if: Ends\done = 1
+            return: 1
+        Ends\done := 2
+    bare:
+        Ends\done := 3
+        return
+Model:
+    x :int 0
+Held:
+    return: @Model
+    falls:
+        x :int 0
+EndWithoutValue:
+    import: @layout
+    return: int
+    run:
+        Ends\falls()
+        if: Ends\done != 1
+            return: 1
+        Ends\one_branch()
+        if: Ends\done != 1
+            return: 2
+        Ends\done := 0
+        Ends\one_branch()
+        if: Ends\done != 2
+            return: 3
+        Ends\bare()
+        if: Ends\done != 3
+            return: 4
+        held :@Model Held\falls()
+        return: 0

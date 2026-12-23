@@ -81,7 +81,7 @@ ExtentsCheck:
                 else:
                     written :@LowerText LowerOut\to_ref_text\new()
                     status :int 0
-                    type :@KernelLmx Builder\arena_head_status_to_ref_lmx\classify(arena Names\arena_slot\lookup(arena block) @status 0 0)
+                    type :@KernelLmx Builder\arena_head_status_to_ref_lmx\classify(arena Names\arena_slot\lookup(arena block) @status 0 0 0)
                     # a case that expects a refusal (`refused…` first): the Builder's status for the head is the refusal, E18 (an extent that is never given a value: `[1 / 0]`) or E20 (a negative one: `[0 - 1]`)
                     wants_refusal :int (cast: (int) (expected_bytes >= 7U && Memory\left_right_count\compare(expected "refused" 7U) = 0))
                     # a case whose extent is an expression known at runtime (LMX_semantics 12.1.2: a call, a variable or a user operator) has no static

@@ -73,3 +73,28 @@ do you see one that is there already?
    (`:2847`: «old machine addresses are not copied»); the table belongs to the Thread's arena (`:2830`). A node with no entry
    called in a native Thread stops aloud with the node's name (`:3384`); no fallback to an address.
 4. Cases: `method_table_by_path` turns to 0; beside it, `\first := @(M\other)` at run, then a call through `first` calls `other`.
+
+## fable_pc's answer (23 December) and the uses, listed before any sweep
+
+Allowed: the alias as written today, moved into the registry (`CallbackEntry :: @(Callback\arguments)` among its items is the C
+function TYPE; in ordinary DATA it is the LMX callable). Formals and result are never written twice. The C typedef names stay
+exactly as printed today. One alias first, bytes proven, then the other eight in one commit.
+
+To keep the typedef name `Callback_Entry`, the registry item is written `Callback_Entry :: @(Callback\arguments)` and the unit
+prints a registry alias by its own name; the uses then change text only:
+
+| alias | uses in its module | uses as a path `Module\Alias` |
+|---|---|---|
+| Callback Entry | callback.lm2 6 | tests/callback.lm2 6 |
+| Calls Body | calls.lm2 3 | thread.lm2 1, walk.lm2 3, tests/executor_mail.lm2 1, tests/running.lm2 1 |
+| Calls Host | calls.lm2 1 | executor.lm2 2, graph_transfer.lm2 1, reader.lm2 3, thread.lm2 5, walk.lm2 3, writer.lm2 1 |
+| Post OwnedMatch | post.lm2 1 | none |
+| ProcessDeadline Entry | process_deadline.lm2 1 | none |
+| RunningWork Call | running_work.lm2 3 | none |
+| RunningWork Bridge | running_work.lm2 1 | none |
+| Thread Enter | thread.lm2 1 | none |
+| ThreadMail ReceiveAdmit | thread_mail.lm2 1 | none |
+
+Code in the unit: the records writer of the registry passes over `::`; the alias writer and `typedef` take a registry alias's own
+name. One thing that may move bytes and will be measured: the unit prints the typedefs in the order of the modules, and a
+registry stands in another place than the module the alias leaves.

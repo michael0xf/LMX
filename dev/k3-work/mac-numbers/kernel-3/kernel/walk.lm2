@@ -5170,6 +5170,11 @@ immutable:
                             LowerOut\text_to_int\release(element_text)
                             Memory\address\free(element_cells)
                             return: 2
+                        # a `decimal` element takes a written value by a row of the table only, as a single `decimal` place does
+                        if: Types\arena_type_to_int\decimal_cell(arena element) != 0 && Walk\state_route_into_to_int\routed_into(state element (cast: (@@) element_cells[stored])) = 0
+                            LowerOut\text_to_int\release(element_text)
+                            Memory\address\free(element_cells)
+                            return: Walk\state_rule_to_int\refuse(state "the conversion table has no route from the TYPE of the value to the TYPE of the elements")
                         element_outcome :int Walk\state_slot_text_to_int\node(state (cast: (@@) element_cells[stored]) text)
                         if: element_outcome != 0
                             LowerOut\text_to_int\release(element_text)

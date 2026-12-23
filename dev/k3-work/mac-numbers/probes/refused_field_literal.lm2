@@ -1,0 +1,11 @@
+include: "<stddef.h>"
+
+# numbers: a written number as the value of a field of TYPE decimal; no row of the conversion table, so it is refused.
+Holder:
+    d :decimal 1
+
+NumbersRefusedFieldLiteral:
+    return: int
+    run:
+        h :Holder
+        return: 0

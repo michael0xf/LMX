@@ -1,0 +1,10 @@
+include: "<stddef.h>"
+
+# numbers: an Array of int assigned to an Array of decimal; no row of the conversion table, so it is refused.
+NumbersRefusedArrayFromInt:
+    return: int
+    run:
+        ys :[2]int [1 2]
+        xs :[2]decimal
+        xs := ys
+        return: 0

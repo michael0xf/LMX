@@ -1,0 +1,1 @@
+call_result_no_argument	call_result_no_argument.lm2	CallResultNoArgument\run	refused:11	no argument fills the input of the TYPE T and the call does not name T: identity() is refused into errors

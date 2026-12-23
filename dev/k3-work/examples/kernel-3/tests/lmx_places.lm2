@@ -9,6 +9,8 @@ include: "<stddef.h>"
 # The checks: 1 p :@ ptr, with ptr :lmx @S, gives p = @S; 2 ptr = @S; 3 Taker take: the input q :lmx given ptr, inside p2 :@ q, p2 = @S;
 # 4 q :lmx H g(), with return: @S, gives q = @S; 5 ptr := @U, then ptr = @U; 6 then ptr != @S; 7 pp :@@ @ptr gives pp@ = @S.
 # Check 7 runs before checks 5 and 6: after ptr := @U the place of ptr holds @U, so pp@ would be @U there.
+# Checks 8 to 10: a pointer of one TYPE that a place of another pointer TYPE receives is written with the cast of the place, so that C takes it: 8 an assignment to pa :@@, 9 an actual of an input z :@@,
+# 10 the result of a method with `return: @@`.
 
 S:
     a :int 1
@@ -31,6 +33,20 @@ H:
     return: lmx
     g:
         return: @S
+
+Raw:
+    z :@@
+    return: int
+    see:
+        if: z = 0
+            return: 9
+        return: 0
+
+Same:
+    w :@lmx
+    return: @@
+    give:
+        return: w
 
 LmxPlaces:
     import: @layout
@@ -56,4 +72,14 @@ LmxPlaces:
             return: 5
         if: ptr = @S
             return: 6
+        pa :@@ 0
+        pa := @ptr
+        if: pa = 0
+            return: 8
+        seen :int Raw\see(@ptr)
+        if: seen != 0
+            return: 9
+        given :@@ Same\give(@ptr)
+        if: given != pa
+            return: 10
         return: 0

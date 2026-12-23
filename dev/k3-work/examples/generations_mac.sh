@@ -22,9 +22,9 @@ translate() {  # <the tool> <the folder of the product> <what>
 }
 build() {  # <the folder of a product>: the shim only for a C that has no branch for this system
     if grep -q -E '^#(el)?if defined\(__APPLE__\)' "$1/lmx.c"; then
-        "$TCC" -pthread -D_GNU_SOURCE -o "$1/lmx" "$1/lmx.c" || { echo "not built: $1"; exit 2; }
+        "$TCC" -pthread -D_GNU_SOURCE -Wimplicit-function-declaration -Werror -o "$1/lmx" "$1/lmx.c" || { echo "not built: $1"; exit 2; }
     else
-        "$TCC" -pthread -D_GNU_SOURCE -include "$SHIM" -o "$1/lmx" "$1/lmx.c" || { echo "not built: $1"; exit 2; }
+        "$TCC" -pthread -D_GNU_SOURCE -Wimplicit-function-declaration -Werror -include "$SHIM" -o "$1/lmx" "$1/lmx.c" || { echo "not built: $1"; exit 2; }
     fi
 }
 translate "$M/lmx" "$OUT/1" "product 1, by mac's tool"

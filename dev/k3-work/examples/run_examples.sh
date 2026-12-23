@@ -26,7 +26,7 @@ for name in "$@"; do
         printf '%s REFUSED %s: %s\n' "$name" "$told" "$(cat "$W/tool.out" "$W/tool.err" | grep -v '^ *$' | head -n 2 | grep -v '^tool: exit' | tr '\n' ' ' | cut -c1-260)"
         continue
     fi
-    if ! "$TCC" -pthread -D_GNU_SOURCE -include "$R/dev/k3-work/mac/mac_shim.h" -o "$W/product/lmx" "$W/product/lmx.c" > "$W/cc.out" 2>&1; then
+    if ! "$TCC" -pthread -D_GNU_SOURCE -Wimplicit-function-declaration -Werror -include "$R/dev/k3-work/mac/mac_shim.h" -o "$W/product/lmx" "$W/product/lmx.c" > "$W/cc.out" 2>&1; then
         printf '%s TCC: %s\n' "$name" "$(grep -m 2 -v '^ *$' "$W/cc.out" | grep -v '^tool: exit' | tr '\n' ' ' | cut -c1-260)"
         continue
     fi

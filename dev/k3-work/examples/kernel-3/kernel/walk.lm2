@@ -1805,8 +1805,9 @@ immutable:
             text :@LowerText
             return: int
             # ONE METHOD FOR EVERY RECEIVING PLACE (an actual, a `return:`, an assignment and a declared value): where the
-            # conversion table admits a number into a pointer or an address into a number, C takes neither without a cast, so
-            # the cast is opened here. The number of `)` to write after the value: 0 where no cast is needed, -1 memory
+            # walk admits a number into a pointer, an address into a number, or a pointer of one TYPE into a place of another,
+            # C takes none of them without a cast, so the cast of the place is opened here; a pointer whose C TYPE is the
+            # place's own needs none. The number of `)` to write after the value: 0 where no cast is needed, -1 memory
             opening:
                 arena :@KernelArena state\arena
                 if: into = 0
@@ -1835,6 +1836,12 @@ immutable:
                 given :@KernelTypeFields (cast: (@KernelTypeFields) from\storage)
                 number_in :int (cast: (int) (wanted\family = Types\arena_to_ref_lmx\pointer(arena) && Types\item_to_ref_lmx\numeric(from) != 0))
                 address_in :int (cast: (int) (given\family = Types\arena_to_ref_lmx\pointer(arena) && Types\item_to_ref_lmx\numeric(into) != 0))
+                if: wanted\family = Types\arena_to_ref_lmx\pointer(arena) && given\family = Types\arena_to_ref_lmx\pointer(arena)
+                    if: Walk\state_model_text_to_int\alike(state into 0 from) != 0
+                        return: 0
+                    if: LowerOut\text_word_to_int\add(text "(cast: (") != 0 || Walk\state_model_text_to_int\spelled(state into text) != 0 || LowerOut\text_word_to_int\add(text ") ") != 0
+                        return: -1
+                    return: 1
                 if: number_in = 0 && address_in = 0
                     return: 0
                 if: LowerOut\text_word_to_int\add(text "(cast: (") != 0 || Walk\state_model_text_to_int\spelled(state into text) != 0 || LowerOut\text_word_to_int\add(text ") ") != 0
@@ -1850,7 +1857,20 @@ immutable:
             state :@WalkState
             type :@KernelLmx
             text :@LowerText
+            other :@KernelLmx
             return: int
+            # 1 where the TYPEs type and other have one C spelling; 0 where they differ or one cannot be spelled. `alike(state into 0 other)`
+            alike:
+                first :@LowerText LowerOut\to_ref_text\new()
+                second :@LowerText LowerOut\to_ref_text\new()
+                if: first = 0 || second = 0
+                    return: 0
+                same :int 0
+                if: Walk\state_model_text_to_int\spelled(state type first) = 0 && Walk\state_model_text_to_int\spelled(state other second) = 0
+                    same := (cast: (int) (first\used = second\used && Memory\left_right_count\compare(first\bytes second\bytes first\used) = 0))
+                LowerOut\text_to_int\release(first)
+                LowerOut\text_to_int\release(second)
+                return: same
             # the C spelling of a TYPE read at a place: `@Model` of a data Structure is the header's address, `@KernelLmx`, no typedef declares it; any other TYPE as WalkText writes it
             spelled:
                 # a pointer, or more, over a pointer to a Structure of the source is written as that pointer with a `@` for each level: `[]@Model` reads its storage as `@@KernelLmx`

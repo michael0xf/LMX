@@ -212,6 +212,9 @@ immutable:
                 if: arena = 0
                     return: 0
                 canonical :@KernelArena Types\arena_to_ref_KernelArena\canonical(arena)
+                # the platforms of the program, which main said to this arena: from the canonical one every arena of its Threads takes them (message.lm2)
+                if: canonical != 0
+                    canonical\platforms := arena\platforms
                 if: root = 0
                     Ownership\arena\release(arena)
                     Ownership\arena\release(canonical)

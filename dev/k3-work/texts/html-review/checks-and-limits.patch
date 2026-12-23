@@ -1,0 +1,76 @@
+--- a/html/LMX_semantics.ru.md
++++ b/html/LMX_semantics.ru.md
+@@ -1432,7 +1432,7 @@
+ | Явный `satisfies` | Проверяет указанное требование и возвращает 1 или 0. |
+ 
+ <a id="automatic-check-limit"></a>
+-**Предел автоматических проверок.** Нативный L2 автоматически не проверяет ничего. Интерпретатор L2 и L3 проверяют не больше, чем проверяет JVM; это и есть максимум.
++**Предел автоматических проверок.** Проверки нативного L2 при исполнении должны быть дешёвыми. Он сравнивает длины при присваивании массивов и читает признак остановки `running`. Остального он автоматически не проверяет. Интерпретатор L2 и L3 проверяют не больше, чем проверяет JVM; это и есть максимум.
+ 
+ - При выполнении операция проверяет только свои операнды и на своём месте: нулевой указатель, индекс массива, неподходящий тип при приведении или при записи элемента в массив, целочисленное деление на ноль, отрицательный размер массива, исчерпание стека или памяти.
+ - Типы операндов, чтение локального места, которому ещё не дали значения, доступ и запись в константу по имени компилируемый L3 проверяет один раз, при компиляции. Интерпретатора графа в JVM нет, в этом и отличие: он проверяет это, когда доходит до операции.
+@@ -1827,7 +1827,7 @@
+ 
+ Типизированные указатели на структурные данные поддерживают операции своей цели: указатель на массив допускает индексацию, указатель на вызываемый объект — вызов. Присваивание следует отдельному [правилу присваивания указателя](#pointer-assignment), учитывающему фактический тип правой части. Доступ через указатель сохраняет тип цели и границы группы или массива.
+ 
+-Глубина указателя и ранг массива — независимые конечные величины без фиксированного предела языка. Путь `S[i]\[j]\[k]` проходит через последовательные объекты графа. Он отличается от прямоугольных измерений одного плоского массива, например `[][][]int`.
++Глубина указателя и ранг массива — независимые конечные величины. Глубину указателя язык не ограничивает. Осей у массива не больше `sizeof(size_t) * CHAR_BIT - 1`: 63 при 64-битном `size_t`, 31 при 32-битном. Путь `S[i]\[j]\[k]` проходит через последовательные объекты графа. Он отличается от прямоугольных измерений одного плоского массива, например `[][][]int`.
+ 
+ <a id="pointer-assignment"></a>
+ ### 11.3. Что копирует присваивание
+@@ -1978,7 +1978,7 @@
+ 
+ `u := b` копирует три элемента. Тип `u` остаётся `[]int`.
+ 
+-`b := u` не ошибка: длина 3 совпала с `[3]int`. L3 и интерпретатор L2 это пропускают. `L2 native` — скомпилированный L2 — не проверяет. Компиляция всех трёх даёт только `warning`: сообщение компилятора, после которого программа принимается.
++`b := u` не ошибка: длина 3 совпала с `[3]int`. Длина `u` может меняться, поэтому её сравнивают во время присваивания: в L3, в интерпретаторе L2 и в скомпилированном L2. Компиляция всех трёх даёт только `warning`: сообщение компилятора, после которого программа принимается.
+ 
+ Для сохранения тождества существующего массива передайте совместимый указатель, например `@b` во вход `@[]int`. Конструирование собственного массива вызова отличается от присваивания уже созданному массиву. Последнее копирует элементы с проверкой формы.
+ 
+@@ -2345,7 +2345,7 @@
+ 
+ Итоговые значения: `A\x` = 7 и `A\y` = 8; `B` не меняется.
+ 
+-Присваивание массиву или срезу записывает значения в существующее хранилище. Размер назначения и его дескриптор сохраняются, а форма и допустимость значений проверяются до первой записи. Скалярное заполнение и присваивание одноэлементного массива — разные операции.
++Присваивание массиву или срезу записывает значения в хранилище назначения. Его дескриптор сохраняется, а форма и допустимость значений проверяются до первой записи. Размер среза и массива с фиксированной длиной не меняется. Массив без фиксированной длины получает длину источника. Скалярное заполнение и присваивание одноэлементного массива — разные операции.
+ 
+ При точном присваивании `:=` формы должны совпадать. Запись `.:` разрешает **broadcasting** — повторение значений вдоль подходящих осей. Оси правой части сопоставляются с осями назначения справа налево; каждый размер должен совпадать или равняться 1. Например, строку длины 3 можно повторить в матрице размера `(2, 3)`. [Правила срезов](../docs/spec/TERNARY_AND_SLICES.ru.md#slice-values) объясняют также отсутствующие ведущие оси и нулевые размеры.
+ 
+--- a/html/LMX_semantics.en.md
++++ b/html/LMX_semantics.en.md
+@@ -1432,7 +1432,7 @@
+ | Explicit `satisfies` | Check the stated requirement and return 1 or 0. |
+ 
+ <a id="automatic-check-limit"></a>
+-**The limit of automatic checks.** Native L2 checks nothing automatically. Interpreted L2 and L3 check no more than the JVM does; this is the maximum.
++**The limit of automatic checks.** The checks that native L2 makes while running must be cheap. It compares the lengths when Arrays are assigned and reads the stop flag `running`. It checks nothing else automatically. Interpreted L2 and L3 check no more than the JVM does; this is the maximum.
+ 
+ - While running, an operation checks only its own operands, at its own place: a null pointer, an array index, a type that does not fit in a cast or in an element written to an array, integer division by zero, a negative array size, and the end of the stack or memory.
+ - The types of operands, reading a local place that has no value yet, access, and writing to a constant by name are checked by compiled L3 once, when the code is compiled. The JVM has no interpreter of the graph; this is the difference. The interpreter checks them when it reaches the operation.
+@@ -1827,7 +1827,7 @@
+ 
+ Typed pointers to structural data support their target's operations: an Array pointer can be indexed and a callable pointer can be called. Assignment follows the separate [pointer-assignment rule](#pointer-assignment), including the actual type of its right side. Access through the pointer preserves the target's type and group or Array boundaries.
+ 
+-Pointer depth and Array rank are independent finite quantities with no language-wide fixed limit. A graph path such as `S[i]\[j]\[k]` follows successive objects. It is different from the rectangular dimensions of one flat Array, such as `[][][]int`.
++Pointer depth and Array rank are independent finite quantities. The language does not limit pointer depth. An Array has at most `sizeof(size_t) * CHAR_BIT - 1` axes: 63 with a 64-bit `size_t`, 31 with a 32-bit one. A graph path such as `S[i]\[j]\[k]` follows successive objects. It is different from the rectangular dimensions of one flat Array, such as `[][][]int`.
+ 
+ <a id="pointer-assignment"></a>
+ ### 11.3. What assignment copies
+@@ -1978,7 +1978,7 @@
+ 
+ `u := b` copies three elements. The type of `u` stays `[]int`.
+ 
+-`b := u` is not an error: length 3 matches `[3]int`. L3 and the L2 interpreter accept it. `L2 native`, compiled L2, does not check. Compilation of all three emits only a `warning`: a compiler message after which the program is still accepted.
++`b := u` is not an error: length 3 matches `[3]int`. The length of `u` can change, so it is compared during the assignment: in L3, in the L2 interpreter and in compiled L2. Compilation of all three emits only a `warning`: a compiler message after which the program is still accepted.
+ 
+ To retain an existing Array’s identity, pass a compatible pointer such as `@b` to an `@[]int` input. Constructing an Array for the new call differs from assigning to an established Array. The latter copies elements after checking shape.
+ 
+@@ -2345,7 +2345,7 @@
+ 
+ The final values are `A\x` = 7 and `A\y` = 8; `B` is unchanged.
+ 
+-Assignment to an Array or slice writes values into existing storage. The destination extent and descriptor remain unchanged, and shape and value admission are checked before the first store. Filling with a scalar and assigning a one-element Array are different operations.
++Assignment to an Array or slice writes values into the destination storage. Its descriptor remains, and shape and value admission are checked before the first store. The size of a slice and of an Array of a fixed length does not change. An Array without a fixed length gets the length of the source. Filling with a scalar and assigning a one-element Array are different operations.
+ 
+ Exact assignment, `:=`, requires matching shapes. The `.:` form permits **broadcasting**: repeating values along compatible axes. Right-hand axes are matched to destination axes from the right; each extent must match or equal 1. For example, a length-3 row can be repeated across a `(2, 3)` matrix. The [slice rules](../docs/spec/TERNARY_AND_SLICES.en.md#slice-values) also explain missing leading axes and zero extents.
+ 

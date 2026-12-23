@@ -1,3 +1,6 @@
-# rows for tools/lmx_dev/acceptance_cases.tsv, with the tests of dev/k3-work/texts/kernel-3/tests; a row of a name that the table has replaces it
-throws_chain	throws_chain.lm2	ThrowsChain\run	0	a failure and its value through 80 methods that only declare it
-refused_throws_ring	refused_throws_ring.lm2	RefusedThrowsRing\run	refused:15	two lists of failures that copy each other
+# rows of the cases that are not on main yet: the columns of tools/lmx_dev/acceptance_cases.tsv
+unset_locals_63	unset_locals_63.lm2	UnsetLocals63\run	0	63 locals declared with no value in one method: no ceiling
+unset_locals_64	unset_locals_64.lm2	UnsetLocals64\run	0	64 locals declared with no value in one method: no ceiling
+unset_locals_65	unset_locals_65.lm2	UnsetLocals65\run	0	65 locals declared with no value in one method: no ceiling
+unset_locals_96	unset_locals_96.lm2	UnsetLocals96\run	0	96 locals declared with no value in one method: no ceiling
+refused_unset_locals_65	refused_unset_locals_65.lm2	RefusedUnsetLocals65\run	refused:11	the sixty-fifth local declared with no value is watched too

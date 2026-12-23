@@ -1819,10 +1819,17 @@ immutable:
                 state\callee := kept_callee
                 state\wanted := kept_wanted
                 from :@KernelLmx shown\type
-                # a number as written is given its TYPE by the place (`p := 0` is the null pointer of C)
-                if: outcome != 0 || from = 0 || shown\open != 0 || shown\bare != 0 || shown\integer != 0
+                if: outcome != 0 || from = 0 || shown\open != 0
                     return: 0
                 wanted :@KernelTypeFields (cast: (@KernelTypeFields) into\storage)
+                # a number as written is given its TYPE by the place: beside a pointer it is an address candidate (html/LMX_semantics, 11.1: «Check the number as an address candidate for the receiving pointer
+                # type»), which C takes by a cast; 0 is the null pointer of C and needs none
+                if: shown\bare != 0 || shown\integer != 0
+                    if: wanted\family != Types\arena_to_ref_lmx\pointer(arena) || shown\magnitude = 0ULL
+                        return: 0
+                    if: LowerOut\text_word_to_int\add(text "(cast: (") != 0 || Walk\state_model_text_to_int\spelled(state into text) != 0 || LowerOut\text_word_to_int\add(text ") ") != 0
+                        return: -1
+                    return: 1
                 given :@KernelTypeFields (cast: (@KernelTypeFields) from\storage)
                 number_in :int (cast: (int) (wanted\family = Types\arena_to_ref_lmx\pointer(arena) && Types\item_to_ref_lmx\numeric(from) != 0))
                 address_in :int (cast: (int) (given\family = Types\arena_to_ref_lmx\pointer(arena) && Types\item_to_ref_lmx\numeric(into) != 0))

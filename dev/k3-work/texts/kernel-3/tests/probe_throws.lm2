@@ -1,0 +1,56 @@
+Unselected:
+    return: int
+    fail:
+        throws: NotChosen
+        throw: NotChosen()
+
+LazyConditional:
+    return: int
+    run:
+        throws: copy(@(Unselected\fail\throws))
+        return: 1 ? 42 : Unselected\fail()
+
+Chosen:
+    return: int
+    run:
+        throws: copy(@(Unselected\fail\throws))
+        return: 0 ? 42 : Unselected\fail()
+
+Again:
+    value :int
+    return: int
+    ask:
+        throws: Retry
+        if: value = 0
+            throw: Retry()
+        return: value * 10
+
+ProbeThrows:
+    import: @layout
+    return: int
+    run:
+        got :int 5
+        times :int 0
+        catch:
+            NotChosen:
+                times := times + 1
+        if: times = 0
+            got := LazyConditional\run()
+            if: got != 42
+                return: 1
+            got := Chosen\run()
+            return: 2
+        if: times != 1 || got != 42
+            return: 3
+        input :int 0
+        calls :int 0
+        ---
+            catch:
+                Retry:
+                    input := 1
+            ---
+            calls := calls + 1
+            got := Again\ask(input)
+        if: calls != 2 || got != 10
+            return: 4
+        return: 0

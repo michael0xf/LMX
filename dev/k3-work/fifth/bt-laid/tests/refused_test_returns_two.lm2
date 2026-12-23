@@ -1,0 +1,17 @@
+# a check succeeds by 1 alone (LMX_semantics :1466): 2 is no success
+CheckTwo:
+    import: @layout
+    positive:
+        x :int
+        return: int
+        run:
+            return: x - 1
+    counted:
+        value :int 3
+        test: value @CheckTwo\positive\run
+        return: int
+        take:
+            return: value
+    return: int
+    run:
+        return: counted\take()

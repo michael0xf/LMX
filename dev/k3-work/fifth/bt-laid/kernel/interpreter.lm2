@@ -2401,10 +2401,8 @@ immutable:
                     if: line != 0
                         LowerOut\text_word_to_int\add(line "tool: the check of the build ")
                         LowerOut\text_lmx_to_int\add(line name)
-                        if: code = 16 && length((cast: (@KernelLmx) answered[3])) = 0U
-                            LowerOut\text_word_to_int\add(line " returned 0: the build stops")
-                        if: code = 16 && length((cast: (@KernelLmx) answered[3])) != 0U
-                            LowerOut\text_word_to_int\add(line " threw ")
+                        if: code = 16
+                            LowerOut\text_word_to_int\add(line " ")
                             LowerOut\text_lmx_to_int\add(line (cast: (@KernelLmx) answered[3]))
                             LowerOut\text_word_to_int\add(line ": the build stops")
                         if: code != 16
@@ -2457,6 +2455,8 @@ immutable:
                     item :@KernelLmx (cast: (@KernelLmx) items[at])
                     parts :@@ (cast: (@@) item\storage)
                     said :@char 0
+                    # what the check did, where it is no success: «returned 2», «threw Halt»
+                    verdict :@LowerText 0
                     # one the build has no value for (kernel/walk.lm2): not run, and said; no refusal and no silence
                     if: length(item) > 4U && parts[4] != 0
                         passed :@KernelLmx Names\arena_address\lookup(arena (cast: (@) parts[1]))
@@ -2478,15 +2478,33 @@ immutable:
                         # an uncaught failure does not become a successful check (LMX_semantics :1466): the build stops as at a 0, the failure named
                         if: value\rule != 0
                             code := 16
-                            rule := value\rule
+                            verdict := LowerOut\to_ref_text\new()
+                            if: verdict != 0
+                                LowerOut\text_word_to_int\add(verdict "threw ")
+                                LowerOut\text_word_to_int\add(verdict value\rule)
                         else:
                             code := 17
                             if: said != 0
                                 rule := said
                             ---
                     else:
-                        if: value\magnitude = 0ULL
+                        # «success requires every test to return 1» (LMX_semantics :1466): +1 alone
+                        if: value\floating != 0 || value\negative != 0 || value\magnitude != 1ULL
                             code := 16
+                            verdict := LowerOut\to_ref_text\new()
+                            if: verdict != 0
+                                if: value\floating != 0
+                                    LowerOut\text_word_to_int\add(verdict "returned a value that is not 1")
+                                else:
+                                    LowerOut\text_word_to_int\add(verdict "returned ")
+                                    if: value\negative != 0 && value\magnitude != 0ULL
+                                        LowerOut\text_char_to_int\put(verdict '-')
+                                    LowerOut\text_number_to_int\write(verdict (cast: (size_t) value\magnitude))
+                                ---
+                    if: code = 16
+                        rule := "did not return 1"
+                        if: verdict != 0
+                            rule := verdict\bytes
                     if: code != 0
                         name := Names\arena_address\lookup(arena (cast: (@) parts[1]))
                     at := at + 1U

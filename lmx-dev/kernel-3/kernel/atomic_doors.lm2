@@ -1,4 +1,4 @@
-# The atomic operations as ordinary C doors (UNIT-DECLARATIONS 6.1; L2_L3_CODING_INSTRUCTION:302): the three
+# The atomic operations as ordinary C doors (UNIT-DECLARATIONS 6.1; L2_L3_CODING_INSTRUCTION:302): the five
 # prototypes of the calls memory.lm2 makes, standing as records so that the unit prints them by its own route
 # (L1EmitHeader parts\prototypes); the hand-written receiver text is gone. A file of its own, because the
 # bootstrap requires one top-level package Structure per input and Memory is already one. libatomic declares
@@ -6,19 +6,24 @@
 # difference of spelling only).
 immutable:
     prototype:
-        __atomic_load:
-            size :size_t
+        __atomic_load_4:
             place :@
-            result :@
             order :int
-        __atomic_store:
-            size :size_t
+            return: uint
+        __atomic_load_8:
             place :@
-            value :@
             order :int
-        __atomic_exchange:
-            size :size_t
+            return: uint64_t
+        __atomic_store_4:
             place :@
-            value :@
-            result :@
+            value :uint
             order :int
+        __atomic_store_8:
+            place :@
+            value :uint64_t
+            order :int
+        __atomic_exchange_4:
+            place :@
+            value :uint
+            order :int
+            return: uint

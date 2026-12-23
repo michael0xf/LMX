@@ -1432,7 +1432,7 @@ The address mapping refers to particular fields. It does not track graph changes
 | Explicit `satisfies` | Check the stated requirement and return 1 or 0. |
 
 <a id="automatic-check-limit"></a>
-**The limit of automatic checks.** Native L2 checks nothing automatically. Interpreted L2 and L3 check no more than the JVM does; this is the maximum.
+**The limit of automatic checks.** The checks that native L2 makes while running must be cheap. It compares the lengths once when an Array is assigned or passed, and it reads [`running`](#thread-poll-native), the flag by which a Thread is asked to stop, at intervals and not at every operation. Interpreted L2 and L3 check no more than the JVM does; this is the maximum.
 
 - While running, an operation checks only its own operands, at its own place: a null pointer, an array index, a type that does not fit in a cast or in an element written to an array, integer division by zero, a negative array size, and the end of the stack or memory.
 - The types of operands, reading a local place that has no value yet, access, and writing to a constant by name are checked by compiled L3 once, when the code is compiled. The JVM has no interpreter of the graph; this is the difference. The interpreter checks them when it reaches the operation.
@@ -1827,7 +1827,7 @@ Arrays store elements of their declared type directly. `[]int` stores integers, 
 
 Typed pointers to structural data support their target's operations: an Array pointer can be indexed and a callable pointer can be called. Assignment follows the separate [pointer-assignment rule](#pointer-assignment), including the actual type of its right side. Access through the pointer preserves the target's type and group or Array boundaries.
 
-Pointer depth and Array rank are independent finite quantities with no language-wide fixed limit. A graph path such as `S[i]\[j]\[k]` follows successive objects. It is different from the rectangular dimensions of one flat Array, such as `[][][]int`.
+Pointer depth and Array rank are independent finite quantities. The language does not limit pointer depth. An Array has at most `sizeof(size_t) * CHAR_BIT - 1` axes: 63 with a 64-bit `size_t`, 31 with a 32-bit one. A graph path such as `S[i]\[j]\[k]` follows successive objects. It is different from the rectangular dimensions of one flat Array, such as `[][][]int`.
 
 <a id="pointer-assignment"></a>
 ### 11.3. What assignment copies
@@ -1978,7 +1978,7 @@ For typed Arrays, assignment copies admitted elements into destination storage. 
 
 `u := b` copies three elements. The type of `u` stays `[]int`.
 
-`b := u` is not an error: length 3 matches `[3]int`. L3 and the L2 interpreter accept it. `L2 native`, compiled L2, does not check. Compilation of all three emits only a `warning`: a compiler message after which the program is still accepted.
+`b := u` is not an error: length 3 matches `[3]int`. The length of `u` can change, so it is compared during the assignment: in L3, in the L2 interpreter and in compiled L2. With any other length the assignment fails with the implicit `interpreter` failure, as an index out of range does. Compilation of all three emits only a `warning`: a compiler message after which the program is still accepted.
 
 To retain an existing Array’s identity, pass a compatible pointer such as `@b` to an `@[]int` input. Constructing an Array for the new call differs from assigning to an established Array. The latter copies elements after checking shape.
 
@@ -2345,9 +2345,11 @@ A := B
 
 The final values are `A\x` = 7 and `A\y` = 8; `B` is unchanged.
 
-Assignment to an Array or slice writes values into existing storage. The destination extent and descriptor remain unchanged, and shape and value admission are checked before the first store. Filling with a scalar and assigning a one-element Array are different operations.
+Assignment to an Array or slice writes values into the destination storage. The destination keeps its descriptor, and shape and value admission are checked before the first store.
 
-Exact assignment, `:=`, requires matching shapes. The `.:` form permits **broadcasting**: repeating values along compatible axes. Right-hand axes are matched to destination axes from the right; each extent must match or equal 1. For example, a length-3 row can be repeated across a `(2, 3)` matrix. The [slice rules](../docs/spec/TERNARY_AND_SLICES.en.md#slice-values) also explain missing leading axes and zero extents.
+A slice and an Array of a fixed length keep their size. An Array without a fixed length gets the length of the source. Filling with a scalar and assigning a one-element Array are different operations.
+
+Exact assignment, `:=`, requires a source that fits the destination under the [axis requirements](#sized-array-requirements); nothing is repeated. The `.:` form permits **broadcasting**: repeating values along compatible axes. Right-hand axes are matched to destination axes from the right; each extent must match or equal 1. For example, a length-3 row can be repeated across a `(2, 3)` matrix. The [slice rules](../docs/spec/TERNARY_AND_SLICES.en.md#slice-values) also explain missing leading axes and zero extents.
 
 Optimization preserves these guarantees. The [fuse](../docs/spec/FUSION.en.md) profile combines computations without intermediate Arrays and obtains the complete result before storing. Streaming and in-place computation require their own explicit contracts.
 

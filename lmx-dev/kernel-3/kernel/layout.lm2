@@ -732,6 +732,16 @@ immutable:
             family :@KernelLmx
             kind :int
             head :@KernelLmx
+        # the binding of the actuals of ONE call as it is written: a local of the method that writes the call, given by address, so that a call among the actuals has its own (WALK-STATE-IN-THE-FRAME, A).
+        # The names and the cells of the inputs of the actual parent of the method in the order of their declaration, the cell of the actual that each took (0 where none), whether each is `required`
+        # (and 2 more where it is `context`): four buffers of count entries; the group of the call
+        CallBinding:
+            names :@@
+            cells :@@
+            values :@@
+            required :@int
+            count :size_t
+            group :@KernelLmx
         WalkState:
             arena :@KernelArena
             ops :@OperationList
@@ -875,14 +885,9 @@ immutable:
             # the head of the typed block that declares the input found by want_at, and the number of the @ over it (`@KernelLmx: a b` is the head KernelLmx and 1): 0 for a record or a declaration, which holds its own TYPE
             want_head :@KernelLmx
             want_levels :size_t
-            # the binding of the actuals of the call being written (emit): the names and the cells of the inputs of the actual parent of the method in the order of their declaration, and the cell of the actual that each took (0 where none): three buffers of bind_count entries, the method and the group of the call
-            bind_names :@@
-            bind_cells :@@
-            bind_values :@@
-            bind_count :size_t
+            # the method that the call being written calls
             bind_callee :@KernelLmx
-            bind_group :@KernelLmx
-            # whether the input found by want_at stands under `required:` (want_required), and while a modifier block is being read, whether it is the one (mod_required); bind_required: the same for each input of the call being written
+            # whether the input found by want_at stands under `required:` (want_required), and while a modifier block is being read, whether it is the one (mod_required)
             want_required :int, mod_required :int
             # the same for a `const:` block: the input is a constant, which is its own number (html LMX_semantics, const)
             want_const :int, mod_const :int
@@ -902,7 +907,6 @@ immutable:
             # the TYPE word of that declaration, carried beside the two
             kept_word :@KernelLmx
             unknown_word :@KernelLmx
-            bind_required :@int
             # the locals at the head of the method being written (lm_h1 ...): a place of another module that the call must give its address is held there at its declared source; the serial numbers them
             heads :@LowerText
             heads_serial :size_t

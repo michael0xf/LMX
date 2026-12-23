@@ -748,17 +748,26 @@ immutable:
                     plain := 1
                 # the suffix of the C TYPE of a number: none for int, the letters for the others (a plain number of a type below int has none too)
                 suffix_text :@char integer_suffix\of("int" 3U)
+                # One question to the TYPE's own record: is it an integer, of what sign and width. A free numeral takes the TYPE
+                # of its place for every integer TYPE alike (int64_t, ssize_t and the others are no list of their own)
                 if: sized = 0 && plain = 0
-                    target_name :@KernelLmx Types\arena_type_to_ref_lmx\system_name(arena target)
-                    if: target_name = 0
+                    class_of :@KernelLmx Types\item_to_ref_lmx\numeric(target)
+                    unsigned_one :int (cast: (int) (class_of = Types\arena_to_ref_lmx\unsigned_class(arena)))
+                    if: unsigned_one = 0 && class_of != Types\arena_to_ref_lmx\signed_class(arena)
                         return: refusal\refuse(rule\literal_type(), 0)
-                    spelled :@char L1Text\ctype\of((cast: (@char) target_name\storage) length(target_name))
-                    if: spelled = 0
-                        return: refusal\refuse(rule\literal_type(), 0)
-                    spelled_n :size_t Memory\text\measure(spelled)
-                    suffix_text := integer_suffix\of(spelled spelled_n)
-                    if: suffix_text = 0
-                        return: refusal\refuse(rule\literal_type(), 0)
+                    if: Types\item\bytes(target) <= sizeof(int)
+                        if: unsigned_one != 0
+                            suffix_text := "U"
+                    else:
+                        # `long` keeps its L; every other TYPE wider than an int is written LL, which holds it on every platform
+                        if: Static\arena_type_to_int\rank(arena target) = 2
+                            suffix_text := "L"
+                            if: unsigned_one != 0
+                                suffix_text := "UL"
+                        else:
+                            suffix_text := "LL"
+                            if: unsigned_one != 0
+                                suffix_text := "ULL"
                 # the bytes of the record, least significant first
                 ulonglong: number := 0ULL, place := 1ULL
                 width :size_t Types\item\bytes(target)

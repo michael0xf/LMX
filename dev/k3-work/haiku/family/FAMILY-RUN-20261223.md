@@ -38,3 +38,20 @@
 | `tests/single/double_dpow_L.lm2` | Cell | REFUSED-15, 9 с | не запускалась | `a form is not written yet: sign 112 in Cell\calc` (ожидалось refused:15) |
 
 Из семьи исключены пять ячеек dpow (L, V, I, F, C) как строки `DBL_REFUSED` в `gen_pointer_double.py` (ожидание `refused:15`); генератор пишет их в `excluded`. Ожидаемые значения остальных ячеек не менялись.
+
+## Восемь строк (решение Опуса: три семьи, три контроля, две одиночные строки)
+
+Корни: `6d6c412bb-082506` (double, dpow), `8515ee497-083112` (pow); семьи int, pointer и их контроли — `b7e65946e-080827`; инструмент 3635e48b2 везде.
+
+| файл | группа | перевод | прогон | расхождения |
+|---|---|---|---|---|
+| `tests/family/int_family.lm2` (163 ячейки) | IntFamily | exit 0, 12 с | exit 0 | нет |
+| `tests/control/int_control.lm2` | IntFamily | exit 0, 10 с | exit 1 | `int_return_L 6` (контроль ждёт 7) |
+| `tests/family/pointer_family.lm2` (38) | PointerFamily | exit 0, 9 с | exit 0 | нет |
+| `tests/control/pointer_control.lm2` | PointerFamily | exit 0, 10 с | exit 1 | `pointer_pread_V 6` (контроль ждёт 7) |
+| `tests/family/double_family.lm2` (105) | DoubleFamily | exit 0, 12 с | exit 0 | нет |
+| `tests/control/double_control.lm2` | DoubleFamily | exit 0, 13 с | exit 1 | `d_dvalue_L 6` (контроль ждёт 7) |
+| `tests/single/int_pow_L.lm2` | Cell | REFUSED-15, 7 с | не запускалась | `a form is not written yet: sign 0 in Cell\calc` (ожидалось refused:15) |
+| `tests/single/double_dpow_L.lm2` | Cell | REFUSED-15, 9 с | не запускалась | `a form is not written yet: sign 112 in Cell\calc` (ожидалось refused:15) |
+
+Итог: 306 ячеек семей (163 + 38 + 105) без расхождений; каждый контроль даёт ровно одну строку; обе одиночные строки отвергнуты переводчиком.

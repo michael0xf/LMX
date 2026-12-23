@@ -1,0 +1,139 @@
+include: "<stddef.h>"
+
+# sizeof_mixed_record.lm2 (mac-haiku, 23 December 2026; for mac-sonnet, the case for fable_pc's sizeof work of the native rows, item 4 of
+# its plan): a record with its own `layout:` and fields of mixed widths (char, int, double, a pointer, char). The native road writes the
+# fields, reads them back and takes sizeof(MixedRecord): it returns 100 where the values read are not the ones written, and 99 where the
+# size is smaller than the fields need (1 + 4 + 8 + 8 + 1). The interpreter road is six probes: each text writes the same fields and
+# returns one value (the sizeof, then the five fields), which must equal the native value of that place; the exit counts the probes that
+# do not. Until the interpreter knows the size of a record (interpreter.lm2, `sized:`, which refuses «a sizeof of what is no system TYPE
+# and no pointer is not interpreted yet»), the probes refuse and the helper prints them. The expected exit is 0. Offsets are not read
+# directly: the sizeof comparison is the check of the layout (padding included), and the probes check the values each field holds.
+layout:
+    MixedRecord:
+        first :char
+        count :int
+        weight :double
+        link :@int
+        last :char
+---
+MixedRecordCase:
+    import: @layout
+    return: int
+    run:
+        failed :int 0
+        m :MixedRecord
+        target :int 41
+        m\first := (cast: (char) 97)
+        m\count := 41
+        m\weight := 2.5
+        m\link := @target
+        m\last := (cast: (char) 98)
+        nativeSize :int (cast: (int) sizeof(MixedRecord))
+        nativeFirst :int (cast: (int) m\first)
+        nativeCount :int m\count
+        nativeWeight :int (cast: (int) m\weight)
+        nativeLinked :int m\link@
+        nativeLast :int (cast: (int) m\last)
+        if: nativeFirst != 97 || nativeCount != 41 || nativeWeight != 2 || nativeLinked != 41 || nativeLast != 98
+            return: 100
+        if: nativeSize < 22
+            return: 99
+        failed := failed + MixedRecordCase\text_value_rule_to_int\one("m :MixedRecord\n        target :int 41\n        m\\first := (cast: (char) 97)\n        m\\count := 41\n        m\\weight := 2.5\n        m\\link := @target\n        m\\last := (cast: (char) 98)\n        return: sizeof(MixedRecord)" nativeSize 0 "" 0 0)
+        failed := failed + MixedRecordCase\text_value_rule_to_int\one("m :MixedRecord\n        target :int 41\n        m\\first := (cast: (char) 97)\n        m\\count := 41\n        m\\weight := 2.5\n        m\\link := @target\n        m\\last := (cast: (char) 98)\n        return: (cast: (int) m\\first)" nativeFirst 0 "" 0 0)
+        failed := failed + MixedRecordCase\text_value_rule_to_int\one("m :MixedRecord\n        target :int 41\n        m\\first := (cast: (char) 97)\n        m\\count := 41\n        m\\weight := 2.5\n        m\\link := @target\n        m\\last := (cast: (char) 98)\n        return: m\\count" nativeCount 0 "" 0 0)
+        failed := failed + MixedRecordCase\text_value_rule_to_int\one("m :MixedRecord\n        target :int 41\n        m\\first := (cast: (char) 97)\n        m\\count := 41\n        m\\weight := 2.5\n        m\\link := @target\n        m\\last := (cast: (char) 98)\n        return: (cast: (int) m\\weight)" nativeWeight 0 "" 0 0)
+        failed := failed + MixedRecordCase\text_value_rule_to_int\one("m :MixedRecord\n        target :int 41\n        m\\first := (cast: (char) 97)\n        m\\count := 41\n        m\\weight := 2.5\n        m\\link := @target\n        m\\last := (cast: (char) 98)\n        return: m\\link@" nativeLinked 0 "" 0 0)
+        failed := failed + MixedRecordCase\text_value_rule_to_int\one("m :MixedRecord\n        target :int 41\n        m\\first := (cast: (char) 97)\n        m\\count := 41\n        m\\weight := 2.5\n        m\\link := @target\n        m\\last := (cast: (char) 98)\n        return: (cast: (int) m\\last)" nativeLast 0 "" 0 0)
+        return: failed
+    text_value_rule_to_int:
+        statements :@char
+        expected :int
+        rule :@char
+        inputs :@char
+        count :int
+        argument :int
+        return: int
+        # 0 where the case gives what is expected, 1 where it does not (said)
+        one:
+            head :@char "small:\n"
+            middle :@char "    return: int\n    run:\n        "
+            start_bytes :size_t Memory\text\measure(head)
+            inputs_bytes :size_t Memory\text\measure(inputs)
+            middle_bytes :size_t Memory\text\measure(middle)
+            head_bytes :size_t start_bytes + inputs_bytes + middle_bytes
+            tail_bytes :size_t Memory\text\measure(statements)
+            text :@char (cast: (@char) Memory\count_size\allocate(head_bytes + tail_bytes + 2U, 1U))
+            own :@KernelArena Arena\chunk_size\create(4096U)
+            if: text = 0 || own = 0 || Types\arena_to_int\start(own) != 0
+                return: 1
+            Memory\destination_source_count\copy(text head start_bytes)
+            Memory\destination_source_count\copy(text + start_bytes inputs inputs_bytes)
+            Memory\destination_source_count\copy(text + start_bytes + inputs_bytes middle middle_bytes)
+            Memory\destination_source_count\copy(text + head_bytes statements tail_bytes)
+            text[head_bytes + tail_bytes] := '\n'
+            document :@P0Document Reader\arena_source_count\read(own text head_bytes + tail_bytes + 1U)
+            if: document = 0 || document\code != 0 || Builder\arena_root\graph(own document\root) != 0
+                Platform\text\line("the source of a case is refused:")
+                Platform\text\line(statements)
+                return: 1
+            group :@KernelLmx MixedRecordCase\arena_structure_word_to_ref_lmx\named(own document\root "small")
+            method :@KernelLmx 0
+            if: group != 0
+                method := MixedRecordCase\arena_structure_word_to_ref_lmx\named(own group "run")
+            result :@StaticValue (cast: (@StaticValue) Memory\count_size\allocate(1U sizeof(StaticValue)))
+            if: method = 0 || result = 0
+                Platform\text\line("no small and run in the graph")
+                return: 1
+            arguments :@KernelLmx 0
+            if: count != 0
+                arguments := Graph\arena_parent_count\create(own 0 1U)
+                if: arguments = 0
+                    return: 1
+                slots :@@ (cast: (@@) arguments\storage)
+                slots[0] := Types\arena_type_negative_magnitude_to_ref_byte\kept(own Literal\arena_spelled\system(own "int") 0 (cast: (ulonglong) argument))
+            said :@char 0
+            flow :int Interpreter\arena_group_method_arguments_result_rule_to_int\run(own group method arguments result @said)
+            good :int 0
+            if: rule = 0
+                if: flow = Interpreter\flows\returned
+                    value :longlong (cast: (longlong) result\magnitude)
+                    if: result\negative != 0
+                        value := 0 - value
+                    good := (cast: (int) (value = (cast: (longlong) expected)))
+                    if: good = 0
+                        Platform\text_code\line("another value:" (cast: (int) value))
+                ---
+            else:
+                if: flow = Interpreter\flows\refused && said != 0
+                    size :size_t Memory\text\measure(rule)
+                    if: Memory\text\measure(said) = size && Memory\left_right_count\compare(said rule size) = 0
+                        good := 1
+            if: good = 0
+                Platform\text\line("failed case:")
+                Platform\text\line(statements)
+                if: said != 0
+                    Platform\text\line(said)
+                Platform\text_code\line("flow" flow)
+            Memory\address\free(result)
+            Memory\address\free(text)
+            Document\document\close(document)
+            if: good != 0
+                return: 0
+            return: 1
+    ---
+    arena_structure_word_to_ref_lmx:
+        arena :@KernelArena
+        structure :@KernelLmx
+        word :@char
+        return: @KernelLmx
+        # the Frame of structure whose head is word, 0 where there is none
+        named:
+            cells :@@ (cast: (@@) structure\storage)
+            at :size_t 0U
+            while: at < length(structure)
+                name :@KernelLmx Names\arena_slot\lookup(arena cells + at)
+                if: name != 0 && Printer\arena_name_word\equals(arena name word) != 0
+                    return: (cast: (@KernelLmx) cells[at])
+                at := at + 1U
+            return: 0
+end: MixedRecordCase

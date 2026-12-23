@@ -25,7 +25,10 @@ RUN_BATCH = HERE / "examples-batch/run_batch.sh"
 WINDOW = ROOT / "dev/k3-work/texts/window/window.py"
 TOOLS = ROOT / "build/mac-haiku/routes-tool"
 RUNS = ROOT / "build/mac-haiku/routes-run"
-CHECK = ["route_int_int_decl", "control_int_double_call", "route_int_ptr_decl"]
+# the three known-answer programs of the batch check: each must RUN alone on the tool (a refused program makes the whole check batch refused,
+# so the check says nothing per program). route_int_ptr_decl was here until 23 December 2026; genG refuses it alone (no route from int to a
+# declared pointer, its conversion table), so it is no check program on genG.
+CHECK = ["route_int_int_decl", "control_int_double_call", "control_int_double_assign"]
 BATCHES = 5
 
 spec = importlib.util.spec_from_file_location("make_route_batches", ROUTES / "make_route_batches.py")

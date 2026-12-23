@@ -70,7 +70,7 @@ Processes: 2. Run time: 1040 s.
 
 | case | entry | outcome | words or value |
 | --- | --- | --- | --- |
-| running_answer | `RunningAnswer\run` | hang | `no outcome line within 20 s` |
+| running_answer | `RunningAnswer\run` | hang | `no outcome line within 20 s`; SLOW, not waiting: alone with a 200 s limit it ends in 30 s with `RESULT running_answer value state=1 negative=0 magnitude=0`, the expected 0 (same) |
 | control_calls_c23 | `ControlCalls\run` | note | `a call of what is not one method of the program is not interpreted yet` |
 | control_calls_c24 | `ControlCalls\run` | note | `a call of what is not one method of the program is not interpreted yet` |
 | disabled_places | `DisabledPlaces\run` | note | `a call of what is not one method of the program is not interpreted yet` |
@@ -360,3 +360,10 @@ Processes: 2. Run time: 1040 s.
 
 - the seven rows that 1cf999044 added with expected 0: `array_block_copy` same 0; `mail_admit_ends` note «a sizeof of what is no system TYPE and no pointer is not interpreted yet»; `mail_admit_posts` note «a sizeof of what is no system TYPE and no pointer is not interpreted yet»; `mail_admit_takes` note «a sizeof of what is no system TYPE and no pointer is not interpreted yet»; `mail_admit_skips` note «a sizeof of what is no system TYPE and no pointer is not interpreted yet»; `turn_lent` note «a pointer to what the interpreter holds no record of»; `translate_asked` note «a pointer to what the interpreter holds no record of». Counts: note 6, same 1.
 - haiku's eight programs (c.lmx_thread_current, for fifth), expected 0: `parser_service` note «a pointer to what the interpreter holds no record of»; `running` note «a pointer to what the interpreter holds no record of»; `executor` note «a pointer to what the interpreter holds no record of»; `executor_mail` note «a pointer to what the interpreter holds no record of»; `executor_close_deferred` note «a pointer to what the interpreter holds no record of»; `enter_probe` note «a pointer to what the interpreter holds no record of»; `branch_copy` note «a pointer to what the interpreter holds no record of»; `service_text` note «a pointer to what the interpreter holds no record of». Counts: note 8.
+
+## running_answer, alone, 200 s limit (mac-opus's word, 23 December 2026)
+
+- The 20 s limit of the table run ended the case with no outcome line (the row above, `hang`). The same case was then run once, alone, through the wrapper of this pin (generation 3 of d91c2a732, `components: kernel test`), with a 200 s limit (`perl alarm`).
+- Result: exit 0, 30 seconds, the output line `RESULT running_answer value state=1 negative=0 magnitude=0`. The value is 0, the expected exit 0: `same`.
+- Verdict: SLOW, not waiting. Its time alone is 30 s; the table's 20 s limit is shorter than that. No method stands in a wait.
+- The counts of the table above are the 20 s run and stay as they are: same 89, note 195, different 0, crash 0, hang 1, not-run 0.

@@ -112,3 +112,31 @@ not handed as a caller place: it is somebody's lexical source. All three example
    caller the translation refuses.
 4. A chain of three with a middle method that names nothing. Proof: a case of ours on :3576, both «B owns a copy» and
    «B refers to A's place».
+
+## Checked against the author's own words (mac-sonnet, `dev/k3-work/mac-sonnet/CONTEXT-CHAIN-quotes-20261223.md`)
+
+`html/` is not verbatim speech of his: «caller's available namespace» entered with commit dd9d407fa and the `context`
+wording with 57d36ea7a; no quote of his has these words. His own:
+- LMX_blog/2026-12-13-closed-calls.md:7 «если вы сможете доказать что других вызовов быть не может -- можно и собирать
+  в целях оптимизации,  в других целях пока не надо закладывать потмоу что ихсодная моя идея -- все возможные не собрать».
+  The closure of needs over known calls is therefore an optimisation he allowed, as the page takes it.
+- From the journal removed on 2 December at his request as outdated (so no ground, only a direction): «мы их передаем
+  скрытыми аргументами» (hidden arguments are his own mechanism); «динамическое связывание относится к той части
+  скрытых аргументов которые подставляет вызывающий как свои поля которые ожидал вызываемый»; «вызываемый видит поля
+  вызвающего вместо полей своего node». These speak of the CALLER'S OWN FIELDS, which is my narrower reading of the
+  open point; it stays D, not answered in so many words.
+- The same removed journal has «динамическое связывание тоже не даёт права менять источник», against html :3504,
+  which allows the write where the source declaration is `context` too. No current quote of his gives that
+  permission. Step 3 (the write) therefore waits for one line from him; steps 1 and 2 do not.
+- «Refused» for a call through a reference would contradict html :3578 as a rule of the language; the page says «not
+  written yet», which is what is meant.
+
+## The author's answer on the write (23 Dec)
+
+Verbatim: «да, запись разрешена если у обоих context, вы потеряли переход: отмена неявного динамического связывания +
+private -> dynamic ->context ,  устаревшие записи в журнале убирайте и дополняйте доки».
+So html :3504 stands: the write through a selected caller place is allowed where both declarations have `context`.
+Step 3 is no longer on hold. The older sentences («динамическое связывание тоже не даёт права менять источник») belong
+to the implicit dynamic binding, which was cancelled; the modifier's name went `private` → `dynamic` → `context`.
+Asked of Opus: the entry in LMX_blog, a line in the documents on the transition, one search of the current journal for
+entries that still state the cancelled rule.

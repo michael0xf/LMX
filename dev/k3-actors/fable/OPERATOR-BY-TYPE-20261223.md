@@ -109,3 +109,37 @@ checked against the examples' table); `decimal`, `real`, `bigint` as TYPEs with 
 4. `sys.operators`: the book's `acceleration` (:593).
 5. `decimal` as a TYPE with its rows; the fold of bare fractions goes through them and `static.lm2` loses its own
    fraction arithmetic. `bigint` and `real` after.
+
+## The author's answer on the common type (23 Dec, in my chat)
+
+Verbatim: «мое мнение opus предлагает костыль. Общий тип это lmx -- дескриптор любого общего типа. Так же мы можем
+выбирать общий при вычислении рукописных выражений, к примеру если нецелое то наиболее вместительный нецелый,но в
+конкретных выражениях нам достаточно опираться на имеющиеся типы и на таблицу конвертации. Таблицы подобных таблице
+конвретации вы можете создавать сколько надо -- я же не могу писать весь код за вас»; then «то есть я не вижу тут вообще
+нужды в типе "any"».
+So my «could not find 2» was no gap: withdrawn. The common type of a pair is an `lmx` descriptor READ FROM A TABLE OF
+PAIRS, ordinary LMX data beside the conversion table: C99's usual conversions are the rows the kernel brings for
+machine TYPEs; rows for `decimal`, `real`, `bigint` are ours to author; a pair with no row is refused until a row is
+written. No rule of the language decides it and none ends in «the programmer writes the conversion». No type «any»
+stands anywhere in this design (html :422 «no `any` type is introduced»). «Could not find 3» was answered by :590
+(Opus); «1» stands as Opus put it, not yet answered by him.
+
+## Checked against the author's own words (mac-sonnet, `dev/k3-work/mac-sonnet/OPERATOR-BY-TYPE-quotes-20261223.md`)
+
+`html/` is not verbatim speech of his; these are, and they were missing above:
+- LMX_blog/2026-12-13-choose-ordered-types.md:6-8, selection by TWO types, his written form:
+  `struct\choose(type(a))\choose(type(b))\field`, `struct\choose(type(a) type(b))\field`,
+  `struct\choose(type(a b))\field # type(a b) возвращает (t1 t2)`.
+  So the key of an implementation may be the ORDERED TYPEs of the operands themselves, not only one common T: a
+  branch may stand for a pair. The table of pairs gives T where no branch stands for the pair.
+- LMX_blog/2026-12-08-square-operation-first.md:30 «все операторы мы будем делать расширяемыми»: a program's own
+  implementation of a sign the kernel has is intended; it answers my «could not find 1».
+- LMX_blog/2026-12-12-type-counts-template-structure.md:105 «все встроенные математические операторы имеют привелегию
+  которую не имеют кастомные операторы. Построитель графа знает встроенные в ядро операторы (причем все, без исключений
+  …)»: the ground for «a machine row is the C operation, the base case, not a method».
+- LMX_blog/2026-12-17-author-numbers-table-overflow.md:38 «тут нет диллемы выбора типа так как тип определяется
+  выражением».
+Marked mine by the check and standing as D: that the BRANCH says the result TYPE; `choose(T)` done at translation;
+one method with that signature; bare fractions as the `decimal` branch of `+`; a SIGN C lacks as a library method.
+The record of `sys.operators` holds the address of a METHOD (html :590), not of a Structure of branches: how a sign's
+branches are reached from its record is to be said on mac-opus's page 3, from his form above.

@@ -372,6 +372,20 @@ immutable:
                     return: 1
                 return: 0
         ---
+        # whether a Structure holds code: a `test:` form is not of it, «A stored `test:` form remains data» (LMX_semantics :1468), though the path of its reference reads as a call
+        state_holder_to_int:
+            state :@WalkState
+            holder :@KernelLmx
+            return: int
+            holds_code:
+                cells :@@ (cast: (@@) holder\storage)
+                at :size_t 0U
+                while: at < length(holder)
+                    if: Walk\state_cell_check_to_int\form(state cells + at) = 0 && UnitDeclarations\arena_slot_to_int\is_method(state\arena cells + at) != 0
+                        return: 1
+                    at := at + 1U
+                return: 0
+        ---
         # A CHECK LISTED FOR THE BUILD: the Frame `test` at cell in the DATA of holder. Its one reference is the checking method, called as any call; every other field is the
         # name of a place of holder whose declared source is the argument (the candidate of the call that is compiled). 0 listed, or listed before; 1 where a part of the form
         # is not written yet; 2 where memory is short
@@ -821,7 +835,7 @@ immutable:
                 if: target = 0 || Walk\arena_type_to_int\pointer(arena target) != 0 || Walk\state_type_to_int\bare(state type) = 0
                     return: 0
                 owner :@KernelLmx (cast: (@KernelLmx) ((cast: (@KernelTypeFields) target\storage)\target)@)
-                if: UnitDeclarations\arena_holder_to_int\holds_methods(arena owner) != 0
+                if: Walk\state_holder_to_int\holds_code(state owner) != 0
                     return: 0
                 return: owner
             # the Model that the record or kept declaration at cell requires; 0 where it requires none
@@ -888,7 +902,7 @@ immutable:
                 state\wanted := name
                 state\named := 0
                 found :@KernelLmx Walk\state_name_to_ref_lmx\structure(state name)
-                if: found = 0 || state\named != 1 || found\parent = 0 || Walk\state_group_to_int\declares_result(state found) != 0 || UnitDeclarations\arena_holder_to_int\holds_methods(arena found) != 0
+                if: found = 0 || state\named != 1 || found\parent = 0 || Walk\state_group_to_int\declares_result(state found) != 0 || Walk\state_holder_to_int\holds_code(state found) != 0
                     return: 0
                 if: steps != 0U
                     held_cells :@@ (cast: (@@) found\storage)
@@ -1059,16 +1073,6 @@ immutable:
                 word :@KernelLmx Names\arena_slot\lookup(arena value)
                 if: word != 0 && length(word) = 1U && Printer\arena_name_word\equals(arena word "0") != 0 && Printer\arena_place\field(arena value) != Printer\field\frame
                     return: 1
-                # a `test:` of the requirement runs with the candidate that is admitted (LMX_semantics :1466 «`test` belongs to Consumer, or to `requirement` when Consumer
-                # is omitted»): the build lists the checks of a method's DATA only, so such an admission is told as not written, never passed over
-                needed_cells :@@ (cast: (@@) model\storage)
-                needed_at :size_t 0U
-                while: needed_at < length(model)
-                    if: Walk\state_cell_check_to_int\form(state needed_cells + needed_at) != 0
-                        state\wanted := Names\arena_address\lookup(arena (cast: (@) model))
-                        Walk\state_form_to_int\note(state "test of a requirement (a check that the build-test phase would execute)")
-                        return: 0
-                    needed_at := needed_at + 1U
                 shown :@WalkType Walk\state_to_ref_type\cell(state)
                 if: shown = 0
                     return: 0
@@ -1080,7 +1084,27 @@ immutable:
                 state\wanted := kept_wanted
                 if: outcome != 0
                     return: 0
-                return: (cast: (int) (Walk\state_model_to_ref_lmx\of_type(state shown\type 0) = model))
+                if: Walk\state_model_to_ref_lmx\of_type(state shown\type 0) != model
+                    return: 0
+                # a `test:` of the requirement runs with the candidate that is admitted (LMX_semantics :1466 «`test` belongs to Consumer, or to `requirement` when Consumer
+                # is omitted»). A value of requirement `@Model` comes from `@Model` itself or is 0, so the candidate is the Structure Model: its checks are listed for the
+                # build as a method's own are, their arguments its own places
+                needed_cells :@@ (cast: (@@) model\storage)
+                needed_at :size_t 0U
+                while: needed_at < length(model)
+                    if: Walk\state_cell_check_to_int\form(state needed_cells + needed_at) != 0
+                        listing :int 1
+                        if: state\tests_wanted != 0
+                            listing := Walk\state_holder_cell_to_int\listed(state model needed_cells + needed_at)
+                        if: listing != 0
+                            state\wanted := Names\arena_address\lookup(arena (cast: (@) model))
+                            Walk\state_form_to_int\note(state "test of a requirement (a check that the build-test phase would execute)")
+                            return: 0
+                        ---
+                    needed_at := needed_at + 1U
+                state\callee := kept_callee
+                state\wanted := kept_wanted
+                return: 1
         ---
         state_record_to_int:
             state :@WalkState
@@ -1142,6 +1166,9 @@ immutable:
                     return: 0
                 word :@KernelLmx Names\arena_bytes_count\intern(arena bytes + at stop - at)
                 if: word = 0
+                    return: 0
+                # for a local declaration an alias of a signature is asked too (`Body :: @Shape`): it names a TYPE and declares no place
+                if: state\type_asked != 0 && Walk\state_name_to_ref_lmx\aliased(state word) != 0
                     return: 0
                 return: Walk\state_word_to_int\undeclared(state word)
         ---
@@ -1209,6 +1236,9 @@ immutable:
                         status :int 0
                         if: node_head != 0 && length(node_head) != 0U && Walk\state_view_to_ref_lmx\classify(state node_head @status 0 0 Walk\state_head_to_ref_lmx\base(state node_head)) != 0
                             typed := 1
+                        # asked for a TYPE word, the sign `@` before a word declares nothing: a TYPE is not declared by being pointed at (`:@Widget` would declare Widget by the very place that names it)
+                        if: typed != 0 && state\type_asked != 0 && Operations\list_node_to_int\usage(state\ops node) = 2
+                            typed := 0
                         cells :@@ (cast: (@@) node\storage)
                         at :size_t 0U
                         while: found = 0 && at < length(node)
@@ -1284,58 +1314,34 @@ immutable:
             # before testing type or callability» (LMX_grammar :1095). `frames` 1: only the Structures are counted (a block that only declares is none); 2: only the records and declarations. With node the answer is the number of the member
             # whose cell holds it (0 where none does); else the count stops at the member number `wanted`, whose holder and place are then given
             occurrence:
-                arena :@KernelArena state\arena
                 count :size_t 0U
                 if: holder = 0
                     return: 0U
-                cells :@@ (cast: (@@) holder\storage)
-                at :size_t 0U
-                while: at < length(holder)
-                    here :@@ cells + at
-                    here_asked :c.CellAsked sys.c\zero(c.CellAsked)
-                    Graph\cell_asked\fill(arena here @here_asked)
-                    if: Walk\state_asked_to_int\disabled(state @here_asked) != 0
-                        at := at + 1U
-                        continue
-                    named :@KernelLmx here_asked\name
-                    owner :@KernelLmx holder
-                    owner_at :size_t at
-                    inner_at :size_t 0U
-                    inner_length :size_t 1U
-                    modifier :int 0
-                    if: named != 0 && here_asked\kind = Printer\field\frame && Modifiers\arena_name_to_int\modifier(arena named) != 0
-                        owner := (cast: (@KernelLmx) here@)
-                        modifier := 1
-                        inner_length := length(owner)
-                    while: inner_at < inner_length
-                        cell :@@ here
-                        cell_asked :c.CellAsked sys.c\zero(c.CellAsked)
-                        cell_ref :@CellAsked @here_asked
-                        if: modifier != 0
-                            cell := (cast: (@@) owner\storage) + inner_at
-                            owner_at := inner_at
-                            Graph\cell_asked\fill(arena cell @cell_asked)
-                            cell_ref := @cell_asked
-                        called :@KernelLmx cell_ref\name
-                        if: called != 0 && (cast: (@byte) called) = (cast: (@byte) name)
-                            counted :int 1
-                            if: frames = 2
-                                kind :int cell_ref\kind
-                                counted := (cast: (int) (kind = Printer\field\record || kind = Printer\field\declaration))
-                            if: frames = 1
-                                counted := 0
-                                if: cell_ref\kind = Printer\field\frame
-                                    counted := (cast: (int) (Walk\state_frame_to_int\declaring(state (cast: (@KernelLmx) cell@)) = 0))
-                            if: counted != 0
-                                if: node != 0 && (cast: (@byte) cell@) = (cast: (@byte) node)
-                                    return: count
-                                if: node = 0 && count = wanted && found != 0
-                                    found[0] := owner
-                                    found_at[0] := owner_at
-                                    return: count
-                                count := count + 1U
-                        inner_at := inner_at + 1U
-                    at := at + 1U
+                place_names :@PlaceList Walk\state_places_names_ensure\ensure(state holder)
+                if: place_names = 0
+                    return: 0U
+                index :size_t 0U
+                while: index < place_names\names_count
+                    entry :@PlaceName (place_names\names + index)
+                    called :@KernelLmx entry\name
+                    cell :@@ entry\cell
+                    if: entry\role = 1 && called != 0 && (cast: (@byte) called) = (cast: (@byte) name)
+                        counted :int 1
+                        if: frames = 2
+                            counted := (cast: (int) (entry\kind = Printer\field\record || entry\kind = Printer\field\declaration))
+                        if: frames = 1
+                            counted := 0
+                            if: entry\kind = Printer\field\frame
+                                counted := (cast: (int) (Walk\state_frame_to_int\declaring(state (cast: (@KernelLmx) cell@)) = 0))
+                        if: counted != 0
+                            if: node != 0 && (cast: (@byte) cell@) = (cast: (@byte) node)
+                                return: count
+                            if: node = 0 && count = wanted && found != 0
+                                found[0] := entry\owner
+                                found_at[0] := entry\position
+                                return: count
+                            count := count + 1U
+                    index := index + 1U
                 if: node != 0
                     return: 0U
                 return: count
@@ -1989,6 +1995,10 @@ immutable:
                 row\room := 0U
                 row\ready := 1
                 row\checked := 0
+                row\names := 0
+                row\names_count := 0U
+                row\names_room := 0U
+                row\names_built := 0
                 state\places[at] := (cast: (@) row)
                 state\places_count := state\places_count + 1U
                 return: row
@@ -2062,81 +2072,6 @@ immutable:
                 slot\member_flag := member_flag
                 list\count := list\count + 1U
                 return: 0
-        state_places_build:
-            state :@WalkState
-            container :@KernelLmx
-            list :@PlaceList
-            flag_required :int
-            flag_const :int
-            flag_context :int
-            return: int
-            # the places of container in their order, appended to list: the enumeration of before, with the same tests in the same
-            # order. The members of a modifier's block above a frame are appended here too (the flags of a modifier are its own
-            # arguments; the top call starts with 0). The traces the calls leave are put back by the caller, not here
-            build:
-                arena :@KernelArena state\arena
-                if: container = 0
-                    return: 0
-                slots :@@ (cast: (@@) container\storage)
-                i :size_t 0U
-                while: i < length(container)
-                    here :@@ (slots + i)
-                    asked :c.CellAsked sys.c\zero(c.CellAsked)
-                    Graph\cell_asked\fill(arena here @asked)
-                    if: Walk\state_asked_to_int\disabled(state @asked) != 0
-                        i := i + 1U
-                        continue
-                    field :int asked\kind
-                    if: field = Printer\field\record || field = Printer\field\declaration
-                        status :int Walk\state_places_add\add(list asked\name here container 0 flag_required flag_const flag_context 0U 0)
-                        if: status != 0
-                            return: status
-                    if: field = Printer\field\frame
-                        above :@@ here
-                        levels :size_t 0U
-                        block :@KernelLmx (cast: (@KernelLmx) above@)
-                        while: asked\kind = Printer\field\frame && asked\name = state\ops\address && length(block) = 1U
-                            levels := levels + 1U
-                            above := (cast: (@@) block\storage)
-                            block := (cast: (@KernelLmx) above@)
-                            Graph\cell_asked\fill(arena above @asked)
-                        head :@KernelLmx 0
-                        if: asked\kind = Printer\field\frame
-                            head := asked\name
-                        if: head != 0 && levels = 0U && Modifiers\arena_name_to_int\modifier(arena head) != 0
-                            inner_required :int flag_required
-                            inner_const :int flag_const
-                            inner_context :int flag_context
-                            if: Printer\arena_name_word\equals(arena head "required") != 0
-                                inner_required := 1
-                            if: Printer\arena_name_word\equals(arena head "const") != 0
-                                inner_const := 1
-                            if: Printer\arena_name_word\equals(arena head "context") != 0
-                                inner_context := 1
-                            inside :int Walk\state_places_build\build(state block list inner_required inner_const inner_context)
-                            if: inside != 0
-                                return: inside
-                        if: head != 0 && (levels != 0U || Modifiers\arena_name_to_int\modifier(arena head) = 0)
-                            head_status :int 0
-                            type :@KernelLmx Walk\state_view_to_ref_lmx\classify(state head @head_status 0 0 Walk\state_head_to_ref_lmx\base(state head))
-                            if: type = 0 && head_status = 0
-                                if: levels != 0U
-                                    type := Walk\state_head_to_ref_lmx\structure(state head)
-                                else:
-                                    type := Walk\state_head_to_ref_lmx\pointed(state head)
-                            if: (type != 0 && head_status = 0) || levels != 0U
-                                inner :@@ (cast: (@@) block\storage)
-                                at :size_t 0U
-                                while: at < length(block)
-                                    cell_at :@@ (inner + at)
-                                    named :@KernelLmx Walk\state_member_to_ref_lmx\declared(state cell_at)
-                                    if: named != 0
-                                        status_member :int Walk\state_places_add\add(list named cell_at block head flag_required flag_const flag_context levels 1)
-                                        if: status_member != 0
-                                            return: status_member
-                                    at := at + 1U
-                    i := i + 1U
-                return: 0
         state_places_ensure:
             state :@WalkState
             container :@KernelLmx
@@ -2150,10 +2085,13 @@ immutable:
                     return: 0
                 if: list\built != 0
                     return: list
+                names :@PlaceList Walk\state_places_names_ensure\ensure(state container)
+                if: names = 0
+                    return: 0
                 saved_named :int state\named
                 saved_rule :@char state\rule
                 saved_ambiguous :int state\ambiguous
-                status_built :int Walk\state_places_build\build(state container list 0 0 0)
+                status_built :int Walk\state_places_view_build\build(state list names)
                 state\named := saved_named
                 state\rule := saved_rule
                 state\ambiguous := saved_ambiguous
@@ -2216,6 +2154,235 @@ immutable:
                 Platform\stream_bytes_count\write(c.stderr text\bytes text\used)
                 LowerOut\text_to_int\release(text)
                 return: 0
+        state_places_names_ensure:
+            state :@WalkState
+            holder :@KernelLmx
+            return: @PlaceList
+            # the names of the places of holder (state_places_names_collect and state_places_names_scan), made where they are first asked and kept with the list of
+            # its places. No TYPE is asked while they are made, so occurrence may read them while the places of the holder are being made; 0 where memory is short
+            ensure:
+                row :@PlaceList Walk\state_places_get\get(state holder)
+                if: row = 0
+                    Walk\state_places_memory\note(state holder)
+                    return: 0
+                if: row\names_built != 0
+                    return: row
+                row\names_count := 0U
+                status :int Walk\state_places_names_collect\collect(state holder row 0 0 0)
+                if: status = 0
+                    status := Walk\state_places_names_scan\scan(state holder row)
+                if: status != 0
+                    Walk\state_places_memory\note(state holder)
+                    return: 0
+                row\names_built := 1
+                return: row
+        state_places_names_collect:
+            state :@WalkState
+            container :@KernelLmx
+            list :@PlaceList
+            flag_required :int
+            flag_const :int
+            flag_context :int
+            return: int
+            # the names of the places of container, in the order the builder of the places met them. A record or a declaration is one entry (role 2, gate 0). A Frame that
+            # heads a place (a head that is no modifier with no levels, or any head with levels) is one entry (role 2, gate 1), and its members follow it at once (role 3,
+            # each with its declared name): the view takes them where the TYPE test of the Frame is open. A modifier with no levels is read in place, its cells as cells of
+            # the container with the flags of the modifier. No TYPE is asked here; the gate is asked by the view
+            collect:
+                arena :@KernelArena state\arena
+                if: container = 0
+                    return: 0
+                slots :@@ (cast: (@@) container\storage)
+                i :size_t 0U
+                while: i < length(container)
+                    here :@@ (slots + i)
+                    asked :c.CellAsked sys.c\zero(c.CellAsked)
+                    Graph\cell_asked\fill(arena here @asked)
+                    if: Walk\state_asked_to_int\disabled(state @asked) != 0
+                        i := i + 1U
+                        continue
+                    field :int asked\kind
+                    if: field = Printer\field\record || field = Printer\field\declaration
+                        status :int Walk\state_places_names_add\add(list 2 asked\name here container i field 0 0U 0 flag_required flag_const flag_context)
+                        if: status != 0
+                            return: status
+                    if: field = Printer\field\frame
+                        above :@@ here
+                        levels :size_t 0U
+                        block :@KernelLmx (cast: (@KernelLmx) above@)
+                        while: asked\kind = Printer\field\frame && asked\name = state\ops\address && length(block) = 1U
+                            levels := levels + 1U
+                            above := (cast: (@@) block\storage)
+                            block := (cast: (@KernelLmx) above@)
+                            Graph\cell_asked\fill(arena above @asked)
+                        head :@KernelLmx 0
+                        if: asked\kind = Printer\field\frame
+                            head := asked\name
+                        if: head != 0 && levels = 0U && Modifiers\arena_name_to_int\modifier(arena head) != 0
+                            inner_required :int flag_required
+                            inner_const :int flag_const
+                            inner_context :int flag_context
+                            if: Printer\arena_name_word\equals(arena head "required") != 0
+                                inner_required := 1
+                            if: Printer\arena_name_word\equals(arena head "const") != 0
+                                inner_const := 1
+                            if: Printer\arena_name_word\equals(arena head "context") != 0
+                                inner_context := 1
+                            inside :int Walk\state_places_names_collect\collect(state block list inner_required inner_const inner_context)
+                            if: inside != 0
+                                return: inside
+                        if: head != 0 && (levels != 0U || Modifiers\arena_name_to_int\modifier(arena head) = 0)
+                            status_gate :int Walk\state_places_names_add\add(list 2 head here container i field head levels 1 flag_required flag_const flag_context)
+                            if: status_gate != 0
+                                return: status_gate
+                            inner :@@ (cast: (@@) block\storage)
+                            at :size_t 0U
+                            while: at < length(block)
+                                cell_at :@@ (inner + at)
+                                named :@KernelLmx Walk\state_member_to_ref_lmx\declared(state cell_at)
+                                if: named != 0
+                                    status_member :int Walk\state_places_names_add\add(list 3 named cell_at block at 0 head levels 0 flag_required flag_const flag_context)
+                                    if: status_member != 0
+                                        return: status_member
+                                at := at + 1U
+                    i := i + 1U
+                return: 0
+        state_places_names_scan:
+            state :@WalkState
+            holder :@KernelLmx
+            list :@PlaceList
+            return: int
+            # the names that occurrence counts (role 1), in its order: every cell of holder that is not disabled, and the cells of the block of a modifier among them
+            # (a Frame named by a modifier word), disabled or not, as occurrence has always read them. Each cell is read once, here
+            scan:
+                arena :@KernelArena state\arena
+                if: holder = 0
+                    return: 0
+                cells :@@ (cast: (@@) holder\storage)
+                at :size_t 0U
+                while: at < length(holder)
+                    here :@@ cells + at
+                    here_asked :c.CellAsked sys.c\zero(c.CellAsked)
+                    Graph\cell_asked\fill(arena here @here_asked)
+                    if: Walk\state_asked_to_int\disabled(state @here_asked) = 0
+                        named :@KernelLmx here_asked\name
+                        if: named != 0 && here_asked\kind = Printer\field\frame && Modifiers\arena_name_to_int\modifier(arena named) != 0
+                            owner :@KernelLmx (cast: (@KernelLmx) here@)
+                            inner_at :size_t 0U
+                            while: inner_at < length(owner)
+                                inner :@@ (cast: (@@) owner\storage) + inner_at
+                                inner_asked :c.CellAsked sys.c\zero(c.CellAsked)
+                                Graph\cell_asked\fill(arena inner @inner_asked)
+                                status_inner :int Walk\state_places_names_add\add(list 1 inner_asked\name inner owner inner_at inner_asked\kind 0 0U 0 0 0 0)
+                                if: status_inner != 0
+                                    return: status_inner
+                                inner_at := inner_at + 1U
+                        else:
+                            status_here :int Walk\state_places_names_add\add(list 1 named here holder at here_asked\kind 0 0U 0 0 0 0)
+                            if: status_here != 0
+                                return: status_here
+                    at := at + 1U
+                return: 0
+        state_places_names_add:
+            list :@PlaceList
+            role :int
+            name :@KernelLmx
+            cell :@@
+            owner :@KernelLmx
+            position :size_t
+            kind :int
+            head :@KernelLmx
+            levels :size_t
+            gate :int
+            flag_required :int
+            flag_const :int
+            flag_context :int
+            return: int
+            # one entry at the end of the names of the list, in the order they are met; the array grows by doubling
+            add:
+                if: list\names_count >= list\names_room
+                    room :size_t list\names_room * 2U + 8U
+                    grown :@PlaceName (cast: (@PlaceName) Memory\count_size\allocate(room sizeof(PlaceName)))
+                    if: grown = 0
+                        return: 1
+                    at :size_t 0U
+                    while: at < list\names_count
+                        source :@PlaceName (list\names + at)
+                        target :@PlaceName (grown + at)
+                        target\role := source\role
+                        target\name := source\name
+                        target\cell := source\cell
+                        target\owner := source\owner
+                        target\position := source\position
+                        target\kind := source\kind
+                        target\head := source\head
+                        target\levels := source\levels
+                        target\gate := source\gate
+                        target\flag_required := source\flag_required
+                        target\flag_const := source\flag_const
+                        target\flag_context := source\flag_context
+                        at := at + 1U
+                    Memory\address\free(list\names)
+                    list\names := grown
+                    list\names_room := room
+                slot :@PlaceName (list\names + list\names_count)
+                slot\role := role
+                slot\name := name
+                slot\cell := cell
+                slot\owner := owner
+                slot\position := position
+                slot\kind := kind
+                slot\head := head
+                slot\levels := levels
+                slot\gate := gate
+                slot\flag_required := flag_required
+                slot\flag_const := flag_const
+                slot\flag_context := flag_context
+                list\names_count := list\names_count + 1U
+                return: 0
+        state_places_view_gate:
+            state :@WalkState
+            head :@KernelLmx
+            levels :size_t
+            return: int
+            # whether the places of a Frame that heads them are read: its head names a Structure (a pointer to one, for a head with no levels), or the Frame has levels.
+            # The same test as the builder of the places made, now made from the names (the TYPE tests are asked here, after the names exist)
+            gate:
+                head_status :int 0
+                type :@KernelLmx Walk\state_view_to_ref_lmx\classify(state head @head_status 0 0 Walk\state_head_to_ref_lmx\base(state head))
+                if: type = 0 && head_status = 0
+                    if: levels != 0U
+                        type := Walk\state_head_to_ref_lmx\structure(state head)
+                    else:
+                        type := Walk\state_head_to_ref_lmx\pointed(state head)
+                if: (type != 0 && head_status = 0) || levels != 0U
+                    return: 1
+                return: 0
+        state_places_view_build:
+            state :@WalkState
+            list :@PlaceList
+            names :@PlaceList
+            return: int
+            # the places of the list, made from its names in their order: a record or a declaration is a place; a member of a Frame is a place where the gate of the
+            # Frame is open. The list is the same as the builder's (the check build compares them where it runs)
+            build:
+                gate_open :int 0
+                index :size_t 0U
+                while: index < names\names_count
+                    entry :@PlaceName (names\names + index)
+                    if: entry\role = 2
+                        if: entry\gate = 0
+                            status :int Walk\state_places_add\add(list entry\name entry\cell entry\owner 0 entry\flag_required entry\flag_const entry\flag_context 0U 0)
+                            if: status != 0
+                                return: status
+                        else:
+                            gate_open := Walk\state_places_view_gate\gate(state entry\head entry\levels)
+                    if: entry\role = 3 && gate_open != 0
+                        status_member :int Walk\state_places_add\add(list entry\name entry\cell entry\owner entry\head entry\flag_required entry\flag_const entry\flag_context entry\levels 1)
+                        if: status_member != 0
+                            return: status_member
+                    index := index + 1U
+                return: 0
         state_places_forget:
             state :@WalkState
             return: int
@@ -2228,6 +2395,7 @@ immutable:
                     if: state\places[at] != 0
                         row :@PlaceList (cast: (@PlaceList) state\places[at])
                         Memory\address\free(row\entries)
+                        Memory\address\free(row\names)
                         Memory\address\free((cast: (@) row))
                     at := at + 1U
                 Memory\address\free(state\places)
@@ -3297,6 +3465,7 @@ immutable:
                 # declarations of the unit (the one level of the alias: semantics, the fourth example of the signatures, «S :: @SumData … passes a reference to the whole Structure»), so the word is written as S
                 if: local_model != 0
                     word := Names\arena_bytes_count\intern(arena "@KernelLmx" 10U)
+                plain_word :@KernelLmx word
                 word_ats :size_t Builder\word\ats(word)
                 if: word_ats != 0U && word_ats < length(word)
                     alias_tail :@KernelLmx Names\arena_bytes_count\intern(arena (cast: (@char) word\storage) + word_ats length(word) - word_ats)
@@ -3309,6 +3478,22 @@ immutable:
                         while: word_ats > 0U
                             LowerOut\text_char_to_int\put(text '@')
                             word_ats := word_ats - 1U
+                # a TYPE word that names nothing is refused by the name, not left to the C compiler (`p :@Widget 0`)
+                if: local_model = 0 && word = plain_word
+                    # the question leaves the walk's own fields as they were
+                    kept_wanted :@KernelLmx state\wanted
+                    kept_found :@KernelLmx state\found
+                    kept_named :int state\named
+                    kept_alias :@KernelLmx state\alias_owner
+                    state\type_asked := 1
+                    nothing :int Walk\state_type_word_to_int\names_nothing(state word)
+                    state\type_asked := 0
+                    if: nothing != 0
+                        return: Walk\state_rule_to_int\refuse(state "the TYPE of the place names nothing")
+                    state\wanted := kept_wanted
+                    state\found := kept_found
+                    state\named := kept_named
+                    state\alias_owner := kept_alias
                 LowerOut\text_lmx_to_int\add(text word)
                 if: body_cells = 3U
                     LowerOut\text_char_to_int\put(text ' ')

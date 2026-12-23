@@ -833,3 +833,37 @@ of 15 MB; its translation did not finish in 600 s (559 MB), against 18-50 s for 
   part brings its target (html/LMX_semantics.en.md:2422). Asked fifth for the fact.
 
 **Lesson.** Before ruling «give it the whole», ask how large the whole is. I ruled B without the number of cells.
+
+## 18m. The hole in the part, confirmed (fifth, 23 Dec)
+
+graph_part.lm2 `arena_cell_to_int\closed` answers 0 for any non-null pointer cell, so `name :@char "abc"` inside a
+path-read Structure refuses the whole part. Ruling (D, mine, on html/LMX_semantics.en.md:2422 «including required
+references»): a pointer inside the part brings its target as a reference to a Structure does; no kind is refused that
+the writer writes. It is the question the one copier answers too, so both ask it in one place. Order: Opus's.
+
+## 22. Helper's cost page (23 Dec): verdict
+
+`dev/k3-work/helper/PROGRAM-COST-DATA-ROWS-20261223.md`: 19.3 s for a 17-line program, 0 % in its own functions.
+- Place 2 (system TYPE getters «search by name»): not so; types.lm2:1354-1445 are field reads. The cost is the number
+  of calls. Nothing to build.
+- Place 3 (names of cells): no name fixed in the cell (one table address->name, the author 18 Dec; no shadow
+  structures, 7 Dec). The cure is WALK-ONE-QUESTION steps 2-4. No guard «read the list only if it is not being built»:
+  the making of the list must not call a query that reads it.
+- Place 1: see KERNEL-TRANSLATED-ONCE-20261223.md.
+- Asked: ten heaviest functions by self time with self %, inclusive %, calls, and the graph's cell count.
+
+**Lesson.** A page's cause («each call searches by name») is checked against the code before its cure is weighed.
+
+## 18n. One canonical for the process (23 Dec, answer to fifth)
+
+`Executor … open` makes a canonical of its own (executor.lm2:62); the rows of the signs' table are in the program's
+arena; the one copier refuses two canonicals (graph_transfer.lm2:92), rightly.
+Ground: html/LMX_semantics.en.md:221 «The translator and interpreter run in separate L3 Threads and use the
+process-wide type tables.» A canonical is those tables. The author, 18 Dec: no actor becomes «независимое приложение
+в котором "все свое"».
+Ruling (D, mine): the canonical is made at the process's start (stub.lm2:29) and given to `Executor open`; who makes
+releases, so the Executor's close releases its two arenas only. Asked: how two lanes create a name or a TYPE in one
+canonical today; the opener's Thread comes under the same discipline.
+Not built: a copier across canonicals (one kind of interaction only). Another process is reached by toLmx and fromLmx
+(html :143, «Restoration in another context finds or creates shared canonical type descriptions»). Rows handed over
+unread cannot work: their TypeRefs point into the other canonical.

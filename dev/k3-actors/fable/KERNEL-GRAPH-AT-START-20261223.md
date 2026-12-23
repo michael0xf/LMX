@@ -92,3 +92,15 @@ every cell the builder can make from any text.
 - The proof, one for any graph: built from the text and built from the commands print the same bytes by toLmx. No
   case does it today; it is written on a small program before the `graph_part` cases leave.
 Helper is asked to sample the translation of the shape at N and 2N `part` methods.
+
+## 9. The first measure of the class (helper, 23 Dec; the full numbers are in helper's message to Opus)
+
+Real class cut to 20 and 40 `part` methods: 20,749 and 40,253 commands. Translation (with all 101 kernel modules in the
+same pass, so the constant part is not yet taken off): 92-105 s and 124-129 s. C written: 2.50 and 3.99 MB. TinyCC:
+0.07 and 0.12 s. Calls a cell rise with the size (`Records value type_of` 2,917 → 3,825). Heaviest by self: the
+lookup of a name by address 17 %, reading a TYPE's value 6 %; the fill of the record of a cell 63 % inclusive.
+My reading, to be corrected by the baseline (an empty class, helper's next run):
+- about 1.4 ms a command at the upper size; 325,628 commands are over 450 s by that alone. Near linear, and slow.
+- something is asked more often as the class grows: to be found by the callers' chain for one command line.
+- ESTIMATES for the kernel's whole graph: about 25 MB of C beside today's 2.6 MB of the seed (76 bytes a command);
+  TinyCC under a second more. The size goes to the author: a smaller imprint is his lever on it.

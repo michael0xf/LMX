@@ -24,7 +24,7 @@ do not parse source or group expressions again.
 
 All profiles, numeric policies, access plans, state factories and capabilities
 are ordinary LMX structures. They contain actual method references and values,
-use existing parent and dynamic binding, and compose with copy/merge. An inventory
+use existing parent and `context` binding, and compose with copy/merge. An inventory
 JSON is build-time documentation, not an operator-name registry. No per-operator
 loop is generated into the public library.
 

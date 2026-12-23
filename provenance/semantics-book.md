@@ -4017,6 +4017,8 @@ The key observations B01–B08, B11–B15, B18–B21 and C01/C17 are checked for
 
 @@ context | Контекстное связывание и рабочее состояние | Context binding and working state | 7.3.1–7.4.3; 21.1–21.8; 21.10–21.12
 [RU]
+`context` заменил прежнее неявное динамическое связывание и прежние имена модификатора `private:` и `dynamic:`; запись в место вызывающего требует `context` на обеих сторонах.
+
 Запись графа, переменная кадра и место вызывающего могут содержать одно и то же значение. Запись в каждое из этих мест имеет свой адресат. При передаче изменяемого примитива копируется его значение, при передаче ссылки сохраняется её цель. Для неизменяемых значений действуют [правила квалификации](#qualification).
 
 <a id="binding-places"></a>
@@ -4474,6 +4476,8 @@ C-сигнатуры выводятся из реальных вызовов. Р
 
 У нативной локальной переменной нет обязательного префикса TypeRef перед её адресом. Её логический тип, инициализация и способ доступа задаются местом и договором вызова. Служебный мост или диспетчер не подменяет программного вызывающего своими локальными переменными; сырой C-стек не является словарём имён. Скрытая передача адреса сама по себе не разрешает предположение `restrict`.
 [EN]
+`context` replaced the former implicit dynamic binding and the earlier modifier names `private:` and `dynamic:`; a write to a caller's place requires `context` on both sides.
+
 A graph record, a frame variable and a caller place can hold the same value. A write to each of them has its own destination. Passing a mutable primitive copies its value. Passing a reference preserves its target. Immutable values follow the [qualification rules](#qualification).
 
 <a id="binding-places"></a>

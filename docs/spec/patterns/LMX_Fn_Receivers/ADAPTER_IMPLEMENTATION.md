@@ -211,4 +211,4 @@ The remaining work is to connect and test the five phase hooks, generated input-
 
 ## Canonical form publication
 
-[PUBLICATION_CONTRACT.md](PUBLICATION_CONTRACT.md) specifies the existing actor/translator hook for adaptive whole-value constructors, semantic overload families, TYPE roles and exact pipeline/retry results. It runs before default admission where capture is required. Ordinary and operand forms preserve the same owner, dynamic binding, finite effects and true result, including void; generic VALUE adapters cannot replace RAW/FORM/PLACE routes.
+[PUBLICATION_CONTRACT.md](PUBLICATION_CONTRACT.md) specifies the existing actor/translator hook for adaptive whole-value constructors, semantic overload families, TYPE roles and exact pipeline/retry results. It runs before default admission where capture is required. Ordinary and operand forms preserve the same owner, `context` binding, finite effects and true result, including void; generic VALUE adapters cannot replace RAW/FORM/PLACE routes.

@@ -2120,6 +2120,8 @@ The key observations B01–B08, B11–B15, B18–B21 and C01/C17 are checked for
 <a id="context"></a>
 ## 12. Context binding and working state
 
+`context` replaced the former implicit dynamic binding and the earlier modifier names `private:` and `dynamic:`; a write to a caller's place requires `context` on both sides.
+
 A graph record, a frame variable and a caller place can hold the same value. A write to each of them has its own destination. Passing a mutable primitive copies its value. Passing a reference preserves its target. Immutable values follow the [qualification rules](#qualification).
 
 <a id="binding-places"></a>

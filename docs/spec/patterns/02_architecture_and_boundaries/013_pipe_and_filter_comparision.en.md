@@ -36,7 +36,7 @@ Filters:
         return: pipeline(-3)
 ```
 
-pipe applies stages to the actual value and preserves the final stage's exact result; its operand and ordinary forms use one core algorithm. The normalize/double/offset stages in this domain example accept int, but the general traversal is not restricted to that type. Each stage is called once in order; unknown free names retain ordinary dynamic binding. compose separately constructs a function. The prepared input and full error contract are reflected in throws.
+pipe applies stages to the actual value and preserves the final stage's exact result; its operand and ordinary forms use one core algorithm. The normalize/double/offset stages in this domain example accept int, but the general traversal is not restricted to that type. Each stage is called once in order; unknown free names retain ordinary lexical binding; a caller's name is found only through `context`. compose separately constructs a function. The prepared input and full error contract are reflected in throws.
 
 [Separate listing](examples/lmx/013_pipe_and_filter.lm3)
 

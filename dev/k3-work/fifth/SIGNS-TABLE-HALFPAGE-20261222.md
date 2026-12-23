@@ -24,7 +24,9 @@ immutable branches of the maker that its entry reads»; its list is one branch t
 
 **The child's shell and its graph pointer** (fable_pc's (b) and two points; read in the generated C, nothing run). A child is given the path only: a root and an `Operations`
 with as many fields as the maker's, `signs` at its own number as the original `independent: immutable` reference, names bound, every other slot the ABSENCE record.
-One method walks the maker's own graph along the path and builds it; the parser's service calls it.
+One method builds it; it takes the graph to mirror and the arena that will own the shell, and knows nothing of who the parent Thread
+is: the graph is that of the Thread whose code RUNS the making (in the tool its own, not the asker host's, whose graph is empty). The parser's service and the
+interpreter's call it.
 (1) Today a general entry computes `lm0_graph = Calls\lexical_graph\root(lexical)`, and `lexical` is the parent of the node the body is bound to
 (`Calls arena_graph_result invoke`); `ParserService start` binds `serve` to a root, so the pointer is 0. **D**: the maker makes the child's graph as a node UNDER the shell
 root and binds the body to it: `lexical` is the shell root, and so is `lm0_graph`. The stub's R0 reads its Thread's graph directly and needs nothing. The node is the child's

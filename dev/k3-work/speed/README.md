@@ -36,6 +36,12 @@ address_other_layout_refused (11), and on the kernel itself (equals product 3). 
 13.4 -> 11.8, running 15.6 -> 12.1. **Not done:** the whole table by both ways (haiku's script); the second `toLmx`
 (Splice still compares texts) has not gone; a case with build checks was not tried on the short way.
 
+**`owed` finds a TYPE name as the walk does** (fable_pc, TYPE-NAME-ONE-LOOKUP): after a level's own cells, that level's
+`import:`; a name found there is settled and the declaration stays as written (`builder.lm2`). Generations equal (C
+f2d144d32a008d12), product 1 = product 2; 10 named cases pass. Waiting declarations in the tool's graph 228 -> **1**: `chosen
+:@c.pthread_attr_t` (platform.lm2:497), a C name, which no Structure of a program bears. Not done: haiku's six programs of
+the capture as cases; the whole table.
+
 ## Measured (23 December, tool of a707d4970, load 12-13: shares, not quiet times)
 
 `measure.sh` + `counts.sh` + helper's `instrument_edges.py`; every sampled, counted and edged product equals the plain one.

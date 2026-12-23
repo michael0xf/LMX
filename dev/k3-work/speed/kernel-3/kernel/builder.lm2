@@ -206,6 +206,10 @@ immutable:
                         seen := seen + 1U
                     if: matches > 1U
                         return: 0
+                    # after its own cells a level has the names its `import:` brings, and a nearer level shadows an outer one (dev/k3-actors/fable/TYPE-NAME-ONE-LOOKUP-20261223.md),
+                    # as the walk reads a level: a name found there is settled, and the declaration stays as written for the walk
+                    if: target = 0 && Builder\arena_level_name_to_int\imported(arena level word) != 0
+                        return: 0
                     level := level\parent
                 if: target = 0
                     return: 0
@@ -221,6 +225,67 @@ immutable:
                 slot@ := record
                 if: Names\arena_slot_record\rename(arena slot declared) != 0
                     return: 1
+                return: 0
+        ---
+        arena_level_name_to_int:
+            arena :@KernelArena
+            level :@KernelLmx
+            name :@KernelLmx
+            return: int
+            # 1 where an `import:` among the cells of level exposes a Structure of that name: an operand `@X` is the Structure X of the root of the tree, under its
+            # modifiers too, and what it exposes is the Structures among its cells (the walk's reading: Walk\state_slot_name_to_ref_lmx\exposed)
+            imported:
+                cells :@@ (cast: (@@) level\storage)
+                at :size_t 0U
+                while: at < length(level)
+                    label :@KernelLmx Names\arena_slot\lookup(arena cells + at)
+                    if: label != 0 && length(label) = 6U && Records\value\type_of((cast: (@byte) cells[at])) = Types\arena_to_ref_lmx\structure(arena) && Printer\arena_name_word\equals(arena label "import") != 0
+                        given :@KernelLmx (cast: (@KernelLmx) cells[at])
+                        operands :@@ (cast: (@@) given\storage)
+                        k :size_t 0U
+                        while: k < length(given)
+                            if: Builder\arena_level_slot_name_to_int\exposed(arena level operands + k name) != 0
+                                return: 1
+                            k := k + 1U
+                    at := at + 1U
+                return: 0
+        ---
+        arena_level_slot_name_to_int:
+            arena :@KernelArena
+            level :@KernelLmx
+            slot :@@
+            name :@KernelLmx
+            return: int
+            # 1 where the operand at slot of an `import` of level exposes a Structure of that name
+            exposed:
+                source :@KernelLmx Names\arena_slot\lookup(arena slot)
+                if: source = 0
+                    return: 0
+                if: Printer\arena_name_word\equals(arena source "@") != 0 && Records\value\type_of((cast: (@byte) slot@)) = Types\arena_to_ref_lmx\structure(arena)
+                    prefixed :@KernelLmx (cast: (@KernelLmx) slot@)
+                    if: length(prefixed) != 1U
+                        return: 0
+                    source := Names\arena_slot\lookup(arena (cast: (@@) prefixed\storage))
+                else:
+                    ats :size_t Builder\word\ats(source)
+                    if: ats = 0U || ats >= length(source)
+                        return: 0
+                    source := Names\arena_bytes_count\intern(arena (cast: (@char) source\storage) + ats length(source) - ats)
+                if: source = 0
+                    return: 0
+                top :@KernelLmx level
+                while: top\parent != 0
+                    top := top\parent
+                found :@@ Walk\arena_named_to_ref_ref\found(arena top source)
+                if: found = 0 || Records\value\type_of((cast: (@byte) found@)) != Types\arena_to_ref_lmx\structure(arena)
+                    return: 0
+                owner :@KernelLmx (cast: (@KernelLmx) found@)
+                cells :@@ (cast: (@@) owner\storage)
+                at :size_t 0U
+                while: at < length(owner)
+                    if: Names\arena_slot\lookup(arena cells + at) = name && Records\value\type_of((cast: (@byte) cells[at])) = Types\arena_to_ref_lmx\structure(arena)
+                        return: 1
+                    at := at + 1U
                 return: 0
         ---
         arena_structure:

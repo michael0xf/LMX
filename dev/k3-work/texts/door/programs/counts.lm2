@@ -1,0 +1,36 @@
+include: "<stdio.h>"
+include: "<unistd.h>"
+
+Counter:
+    n :int 0
+# for the trial only, till platform.lm2 has the line of the input: one byte at a time
+DoorLine:
+    import: @layout
+    out_count:
+        out :@size_t
+        return: @char
+        read:
+            line :@char (cast: (@char) Memory\count_size\allocate(4096U 1U))
+            used :size_t 0U
+            while: used < 4095U
+                got :int (cast: (int) c.read(0 line + used 1U))
+                if: got <= 0
+                    break
+                used := used + 1U
+                if: line[used - 1U] = 10
+                    break
+            if: used = 0U
+                Memory\address\free(line)
+                return: 0
+            out@ := used
+            return: line
+---
+count_up:
+    return: int
+    run:
+        while: Counter\n >= 0 && Counter\n < 2000000000
+            Counter\n := Counter\n + 1
+            Door\answered()
+        c.printf("the program ends at %d\n" Counter\n)
+        return: 0
+count_up\run()

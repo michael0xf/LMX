@@ -31,6 +31,17 @@ The way: `sys.fromLmx(text)`; `sys.changeParent(graph, root)`, so that the names
 | a mailbox of the Thread that is asked | **a written program has none**: `main` starts a bare Thread (stub.lm2) and it has ONE turn, all of its run | the question below |
 | the mark that ends a document | open in fable_pc's page | the question below |
 
+## It runs (23 December, 20:15): `programs/counts.lm2`, spoken with by `programs/talk.py` through a pipe
+
+`door.lm2` here is ahead of the one in kernel-3: `Door\answered()`, the lane at the input, the gathering of documents. The reading of a line is a stand-in inside the program till platform.lm2 has it (mac). On the Mac, by the tool of RN8:
+
+- the program counts by millions and answers a look in 0.5 to 2 ms, a refusal in 0.2 ms; a change to 5 is seen by the program at once; `Counter\n := -5` ends its loop, and it exits 0;
+- blank lines and comments between documents are passed over; a line that begins no block is refused by itself, and the next document is right;
+- an `end: inner` inside a block ends nothing; an input that ends in the middle of a document: refused as cut short, not run; with no input at all the program goes on;
+- the first answer waits for the start of the program (about 1.4 s here: it reads its text).
+
+Not tried: Linux, Windows, a program that ends while a document is on its way.
+
 ## The two questions
 
 **1. When does the owner answer?** The book says on the owner's lane, in its own turn; opus says the turn is lent. A Thread with turns can lend one (`turn_lent`). But a written program today is one turn from its first line to its last,

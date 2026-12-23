@@ -1,0 +1,259 @@
+include: "<stddef.h>"
+
+# THE KERNEL TRANSLATED ONCE, the join of two C texts (dev/k3-actors/fable/KERNEL-TRANSLATED-ONCE-20261223.md). A method of the kernel is taken as the C the tool was compiled
+# from has it: every function that text defines stands in the product as written there, in its order, except the product's own, R0 and the module Carried; a function it does
+# not define stands as the product's translation has it. A text is read by its chunks of the top level: a line that does not begin with a space, a tab or a brace begins
+# one, and a platform block (from its #if to its #endif) is one chunk.
+immutable:
+    Splice:
+        import: @layout
+        # the words of a chunk in the table of the chunks: where it begins and ends, its kind, where the name of its function begins and the bytes of it
+        word:
+            start :int 0
+            end :int 1
+            kind :int 2
+            name :int 3
+            named :int 4
+            width :int 5
+        kind:
+            preamble :int 0
+            prototype :int 1
+            definition :int 2
+            main_head :int 3
+            main_body :int 4
+        ---
+        text_count_start_to_size_t:
+            text :@char
+            size_t: count start
+            return: size_t
+            # the place behind the line that begins at start: behind its line break, or count
+            line:
+                at :size_t start
+                while: at < count && text[at] != '\n'
+                    at := at + 1U
+                if: at < count
+                    at := at + 1U
+                return: at
+        ---
+        text_count_start_word_to_int:
+            text :@char
+            size_t: count start
+            word :@char
+            return: int
+            # 1 where the bytes at start begin with word
+            begins:
+                length :size_t Memory\text\measure(word)
+                if: start + length > count
+                    return: 0
+                return: (cast: (int) (Memory\left_right_count\compare(text + start word length) = 0))
+        ---
+        text_end_at_to_size_t:
+            text :@char
+            size_t: end at
+            return: size_t
+            # the bytes of the name of a function of the unit that begins at at — `l_`, the path, `_`, sixteen hexadecimal digits, then ( — or 0 where none does
+            name:
+                if: at + 2U >= end || text[at] != 'l' || text[at + 1U] != '_'
+                    return: 0
+                if: at != 0U && Text\value\is_word_byte(text[at - 1U]) != 0
+                    return: 0
+                past :size_t at
+                while: past < end && Text\value\is_word_byte(text[past]) != 0
+                    past := past + 1U
+                if: past >= end || text[past] != '(' || past - at < 19U || text[past - 17U] != '_'
+                    return: 0
+                k :size_t past - 16U
+                while: k < past
+                    if: (text[k] < '0' || text[k] > '9') && (text[k] < 'a' || text[k] > 'f')
+                        return: 0
+                    k := k + 1U
+                return: past - at
+        ---
+        text_count_table_to_size_t:
+            text :@char
+            count :size_t
+            table :@size_t
+            return: size_t
+            # the chunks of the text into table (word width words for each; the table has a row for every line); their number
+            chunks:
+                made :size_t 0U
+                depth :int 0
+                at :size_t 0U
+                while: at < count
+                    next :size_t Splice\text_count_start_to_size_t\line(text count at)
+                    first :char text[at]
+                    if: depth = 0 && first != ' ' && first != '\t' && first != '{' && first != '}' && first != '\n' && first != '\r'
+                        row :@size_t table + made * (cast: (size_t) Splice\word\width)
+                        row[Splice\word\start] := at
+                        made := made + 1U
+                    if: Splice\text_count_start_word_to_int\begins(text count at "#if") != 0
+                        depth := depth + 1
+                    if: Splice\text_count_start_word_to_int\begins(text count at "#endif") != 0
+                        depth := depth - 1
+                    at := next
+                i :size_t 0U
+                while: i < made
+                    one :@size_t table + i * (cast: (size_t) Splice\word\width)
+                    stop :size_t count
+                    if: i + 1U < made
+                        stop := table[(i + 1U) * (cast: (size_t) Splice\word\width)]
+                    one[Splice\word\end] := stop
+                    Splice\text_count_row_to_int\told(text count one)
+                    i := i + 1U
+                return: made
+        ---
+        text_count_row_to_int:
+            text :@char
+            count :size_t
+            row :@size_t
+            return: int
+            # the kind of a chunk and the name of its function, into its row
+            told:
+                start :size_t row[Splice\word\start]
+                end :size_t row[Splice\word\end]
+                row[Splice\word\name] := 0U
+                row[Splice\word\named] := 0U
+                braced :int 0
+                at :size_t start
+                while: at < end
+                    if: row[Splice\word\named] = 0U
+                        length :size_t Splice\text_end_at_to_size_t\name(text end at)
+                        if: length != 0U
+                            row[Splice\word\name] := at
+                            row[Splice\word\named] := length
+                    if: text[at] = '{' && (at = 0U || text[at - 1U] = '\n')
+                        braced := 1
+                    at := at + 1U
+                kind :int Splice\kind\preamble
+                if: Splice\text_count_start_word_to_int\begins(text count start "int main(") != 0
+                    kind := Splice\kind\main_head
+                    if: braced != 0
+                        kind := Splice\kind\main_body
+                else:
+                    if: row[Splice\word\named] != 0U
+                        kind := Splice\kind\prototype
+                        if: braced != 0
+                            kind := Splice\kind\definition
+                row[Splice\word\kind] := (cast: (size_t) kind)
+                return: 0
+        ---
+        text_row_to_int:
+            text :@char
+            row :@size_t
+            return: int
+            # 1 where the function of the chunk is the product's by nature: the root's code, or the module Carried
+            own:
+                length :size_t row[Splice\word\named]
+                at :size_t row[Splice\word\name]
+                if: length > 11U && Memory\left_right_count\compare(text + at "l_R0_R0_R0_" 11U) = 0
+                    return: 1
+                return: (cast: (int) (length > 10U && Memory\left_right_count\compare(text + at "l_Carried_" 10U) = 0))
+        ---
+        text_table_count_name_length_to_int:
+            text :@char
+            table :@size_t
+            count :size_t
+            name :@char
+            length :size_t
+            return: int
+            # 1 where a chunk of the table of text defines the function of that name
+            defines:
+                i :size_t 0U
+                while: i < count
+                    row :@size_t table + i * (cast: (size_t) Splice\word\width)
+                    if: row[Splice\word\kind] = (cast: (size_t) Splice\kind\definition) && row[Splice\word\named] = length && Memory\left_right_count\compare(text + row[Splice\word\name] name length) = 0
+                        return: 1
+                    i := i + 1U
+                return: 0
+        ---
+        text_table_count_part_length_to_int:
+            text :@char
+            table :@size_t
+            count :size_t
+            part :@char
+            length :size_t
+            return: int
+            # 1 where a preamble chunk of the table of text is these bytes
+            holds:
+                i :size_t 0U
+                while: i < count
+                    row :@size_t table + i * (cast: (size_t) Splice\word\width)
+                    start :size_t row[Splice\word\start]
+                    if: row[Splice\word\kind] = (cast: (size_t) Splice\kind\preamble) && row[Splice\word\end] - start = length && Memory\left_right_count\compare(text + start part length) = 0
+                        return: 1
+                    i := i + 1U
+                return: 0
+        ---
+        text_count_to_int:
+            text :@char
+            count :size_t
+            return: size_t
+            # the lines of a text, one more than its line breaks
+            lines:
+                made :size_t 1U
+                at :size_t 0U
+                while: at < count
+                    if: text[at] = '\n'
+                        made := made + 1U
+                    at := at + 1U
+                return: made
+        ---
+        taken_count_product_count_out_to_int:
+            taken :@char
+            taken_count :size_t
+            product :@char
+            product_count :size_t
+            out :@LowerText
+            return: int
+            # the product's C with every function the taken text defines in the place of its own, into out: 0, or 1 where memory is short
+            join:
+                width :size_t (cast: (size_t) Splice\word\width)
+                left :@size_t (cast: (@size_t) Memory\count_size\allocate(Splice\text_count_to_int\lines(taken taken_count) * width sizeof(size_t)))
+                right :@size_t (cast: (@size_t) Memory\count_size\allocate(Splice\text_count_to_int\lines(product product_count) * width sizeof(size_t)))
+                if: left = 0 || right = 0
+                    Memory\address\free(left)
+                    Memory\address\free(right)
+                    return: 1
+                lefts :size_t Splice\text_count_table_to_size_t\chunks(taken taken_count left)
+                rights :size_t Splice\text_count_table_to_size_t\chunks(product product_count right)
+                failed :int 0
+                # the order of the parts: the preambles, the prototypes, the head of main, the definitions, main
+                pass :int 0
+                while: pass < 8 && failed = 0
+                    from :@char taken
+                    table :@size_t left
+                    rows :size_t lefts
+                    wanted :int Splice\kind\preamble
+                    if: pass = 1 || pass = 3 || pass = 4 || pass = 6 || pass = 7
+                        from := product
+                        table := right
+                        rows := rights
+                    if: pass = 2 || pass = 3
+                        wanted := Splice\kind\prototype
+                    if: pass = 4
+                        wanted := Splice\kind\main_head
+                    if: pass = 5 || pass = 6
+                        wanted := Splice\kind\definition
+                    if: pass = 7
+                        wanted := Splice\kind\main_body
+                    i :size_t 0U
+                    while: i < rows && failed = 0
+                        row :@size_t table + i * width
+                        start :size_t row[Splice\word\start]
+                        length :size_t row[Splice\word\end] - start
+                        if: row[Splice\word\kind] = (cast: (size_t) wanted)
+                            write :int 1
+                            # the taken text gives all but the product's own; the product gives what the taken text does not have, and its own
+                            if: (pass = 2 || pass = 5) && Splice\text_row_to_int\own(from row) != 0
+                                write := 0
+                            if: pass = 1 && Splice\text_table_count_part_length_to_int\holds(taken left lefts product + start length) != 0
+                                write := 0
+                            if: (pass = 3 || pass = 6) && Splice\text_row_to_int\own(from row) = 0 && Splice\text_table_count_name_length_to_int\defines(taken left lefts product + row[Splice\word\name] row[Splice\word\named]) != 0
+                                write := 0
+                            if: write != 0 && LowerOut\text_bytes_count_to_int\add(out from + start length) != 0
+                                failed := 1
+                        i := i + 1U
+                    pass := pass + 1
+                Memory\address\free(left)
+                Memory\address\free(right)
+                return: failed

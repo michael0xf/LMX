@@ -128,15 +128,14 @@ immutable:
                     at := at + 1U
                 return: found
         ---
-        # A PLACE OF A FRAME. A declared value that is an expression and that the call did not supply is computed in the method's frame AT THE CALL (html/LMX_semantics
-        # :865, :1167; the author, 23 December), in the order of the declarations, the inputs all declared first. Its mark in the frame: 0 the place holds its value, 1 a
-        # declared value still to be computed at this call, 3 declared with no value. found is the address of the place's slot, met among the frames from `from` upwards
+        # A PLACE OF A FRAME whose initial value is made when it is needed (html/LMX_semantics :865 «the method evaluates it only when the initial value is needed», :1167-1169
+        # «It runs in the frame if the initial value of j is needed»): found is the address of the place's slot, met among the frames from `from` upwards
         state_from_found_to_int:
             state :@InterpreterState
             from :@InterpreterFrame
             found :@@
             return: int
-            # the value the place holds is read: a place that holds none is refused
+            # the value the place holds is read: where its initial value is not made, the expression of its declaration runs now, in the frame of the place
             needed:
                 owner :@InterpreterFrame from
                 position :size_t 0U
@@ -153,30 +152,26 @@ immutable:
                         owner := owner\parent
                 if: met = 0
                     return: Interpreter\flows\next
+                if: owner\unmade[position] = 0
+                    return: Interpreter\flows\next
                 if: owner\unmade[position] = 3
                     return: Interpreter\state_rule_to_int\refuse(state "a read of a place that holds no value")
-                if: owner\unmade[position] = 1
-                    return: Interpreter\state_rule_to_int\refuse(state "a declared value is named before it is computed at the call")
-                return: Interpreter\flows\next
-            # the declared values that the call left out, computed now, in the frame of the call, which is the current one
-            at_call:
-                position :size_t 0U
-                while: position < from\used
-                    if: from\unmade[position] = 1
-                        slots :@@ (cast: (@@) from\places\storage)
-                        declaring :@@ (cast: (@@) from\declarers[position])
-                        holder :@KernelLmx (cast: (@KernelLmx) declaring@)
-                        # the expression is the last cell: after the TYPE in `name :T value`, the value of `name := value` in a block
-                        flow :int Interpreter\state_slot_to_int\computed(state (cast: (@@) holder\storage) + (length(holder) - 1U))
-                        if: flow != Interpreter\flows\next
-                            return: flow
-                        from\unmade[position] := 0
-                        put_flow :int Interpreter\state_record_value_to_int\stored(state (cast: (@byte) slots[position]) state\answer)
-                        if: put_flow != Interpreter\flows\next
-                            return: put_flow
-                        ---
-                    position := position + 1U
-                return: Interpreter\flows\next
+                if: owner\unmade[position] != 1
+                    return: Interpreter\state_rule_to_int\refuse(state "an initial value that needs itself")
+                if: Interpreter\state_to_size_t\spent(state) != 0
+                    return: Interpreter\state_rule_to_int\refuse(state "the stack of the interpreter's Thread is at its end")
+                owner\unmade[position] := 2
+                declaring :@@ (cast: (@@) owner\declarers[position])
+                holder :@KernelLmx (cast: (@KernelLmx) declaring@)
+                caller :@InterpreterFrame state\frame
+                state\frame := owner
+                # the expression is the last cell: after the TYPE in `name :T value`, the value of `name := value` in a block
+                flow :int Interpreter\state_slot_to_int\computed(state (cast: (@@) holder\storage) + (length(holder) - 1U))
+                state\frame := caller
+                if: flow != Interpreter\flows\next
+                    return: flow
+                owner\unmade[position] := 0
+                return: Interpreter\state_record_value_to_int\stored(state (cast: (@byte) found@) state\answer)
             # the place is declared with no value: a read of it before a write is refused
             empty:
                 bare :@InterpreterFrame from
@@ -1366,10 +1361,10 @@ immutable:
                 # a group that describes no result is a procedure's
                 if: described_result = 0
                     state\frame\procedure := 1
-                    return: Interpreter\state_from_found_to_int\at_call(state state\frame 0)
+                    return: Interpreter\flows\next
                 if: state\frame\type = 0 || (Static\arena_type_to_int\scalar(arena state\frame\type) = 0 && Interpreter\state_type_to_int\pointered(state state\frame\type) = 0)
                     return: Interpreter\state_rule_to_int\refuse(state "a method whose group describes no integer result is not interpreted yet")
-                return: Interpreter\state_from_found_to_int\at_call(state state\frame 0)
+                return: Interpreter\flows\next
         ---
         # the place of an input declared in a block, of the block's TYPE
         state_slot_kind_same_position_from_count_to_int:
@@ -1396,7 +1391,7 @@ immutable:
                     if: held = 0
                         if: Printer\arena_place\field(arena slot) = Printer\field\atom
                             return: Interpreter\state_rule_to_int\refuse(state "an input with no value is not interpreted yet")
-                        # `name := value` in the block: computed at the call, as the value of a declaration with an expression is
+                        # `name := value` in the block: the value is made when needed, as the value of a declaration with an expression is
                         if: kind = 0
                             return: Interpreter\state_rule_to_int\refuse(state "a place of this TYPE is not interpreted yet")
                         answer\state := Static\states\known
@@ -1468,7 +1463,7 @@ immutable:
                     return: Interpreter\state_rule_to_int\refuse(state "a place of this TYPE is not interpreted yet")
                 return: Interpreter\state_slot_name_record_to_int\declare(state slot name record)
             # an input declared with an expression (`b :int a * 2`, `j :int f()`): the argument, else the place of the same group's active frame, else a place whose
-            # value is computed in this frame at the call, after the inputs are declared
+            # initial value is made in this frame when it is needed, and never where nothing needs it
             computed_source:
                 label :@KernelLmx 0
                 head :@KernelLmx Builder\arena_place_declared_to_ref_lmx\head(state\arena slot @label)

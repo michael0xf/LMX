@@ -337,6 +337,7 @@ replace an Array instance or change its TypeRef.
 | `[2][3]int` | `[]int` | Admitted as a flat int sequence. |
 | `[2][3]int` | `[6]int` | The complete actual TYPE proves a flat count of six. |
 | `[2][3]int` | `[][3]int` | The actual TYPE proves the second-axis length. |
+| `[][3]int` | `[2][3]int` | Admitted when the open axis is 2, that is, when the length is 6. This is checked when the program runs. |
 | `[]int` of length 3 | `[3]int` | Not an error: the length matches; compilation warns. |
 | `[]int` of length 6 | `[2][3]int` | Admitted: six elements fill the written extents. A length of 5 or 7 is refused. |
 | `[3][2]int` | `[2][3]int` | Refused: axis order and constraints differ. |

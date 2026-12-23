@@ -43,13 +43,13 @@
     },
     {
       "path": "ARRAY_STORAGE.en.md",
-      "bytes": 55844,
-      "sha256": "e55e995b60e43a92270fd58a782e4349f5cd21ead78b52d335082af50de7ffcd"
+      "bytes": 55979,
+      "sha256": "143366cfef0258bfe1d33fad115fe731ac1236eaae21a2736eedad59096d9d32"
     },
     {
       "path": "ARRAY_STORAGE.ru.md",
-      "bytes": 91801,
-      "sha256": "a562fb38a593923427e2d66c75589b2287f7f44a83cc016d8dfa10a6becca6e3"
+      "bytes": 92001,
+      "sha256": "883e213d1152b6ada21fa6f175a5ae12d55df7b089371dbdfe1f7e2d911c0e33"
     },
     {
       "path": "ARROW_EXAMPLES.md",
@@ -178,13 +178,13 @@
     },
     {
       "path": "LMX_semantics.en.md",
-      "bytes": 536383,
-      "sha256": "ba7975f95b798273534b64d166637ecf7305e3a8d5ac874ace95cb7450bd3768"
+      "bytes": 536404,
+      "sha256": "321abc6cd0bc92dca9c201c95301b6be60eb172dbfab9e8a017dfeae438a30eb"
     },
     {
       "path": "LMX_semantics.ru.md",
-      "bytes": 908520,
-      "sha256": "d4800d7a622ab6c23f1d8a3d457ba3d489420f8bf33440b7b03a5dc86f7d0db3"
+      "bytes": 908523,
+      "sha256": "b3fec233073355eb8886f0cf2f478241e7b5203f27ffbc7f4abe2f6514eeea9d"
     },
     {
       "path": "LMX_semantics_guide.en.md",

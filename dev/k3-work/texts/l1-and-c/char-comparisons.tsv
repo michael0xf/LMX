@@ -1,0 +1,50 @@
+# C line	method	text of the C
+7001	Tool_message_size_t_to_int_in_its_file	while (((to < count) && (message[to] >= '0')) && (message[to] <= '9')) {
+8767	Memory_text_mantissa_scale_to_int_hexade	while ((text[at] >= '0') && (text[at] <= '9')) {
+8871	Memory_text_mantissa_scale_to_int_decima	while (((text[at] >= '0') && (text[at] <= '9')) || ((text[at] == '.') && (after == 0))) {
+8899	Memory_text_mantissa_scale_to_int_decima	while ((text[at] >= '0') && (text[at] <= '9')) {
+8950	Memory_char_to_int_hexadecimal_digit	if ((value >= '0') && (value <= '9')) {
+8953	Memory_char_to_int_hexadecimal_digit	if ((value >= 'a') && (value <= 'f')) {
+8956	Memory_char_to_int_hexadecimal_digit	if ((value >= 'A') && (value <= 'F')) {
+11965	L1Graph_operation_use_use	if (((((first >= 'a') && (first <= 'z')) || ((first >= 'A') && (first <= 'Z'))) || ((first >= '0') && (first <= '9'))) || (first == '_')) {
+13265	Splice_arena_to_size_t_own_items	while ((((at + 1U) < count) && (text[at + 1U] >= '0')) && (text[at + 1U] <= '9')) {
+13424	Splice_arena_root_text_size_table_count_	while ((((at + 1U) < c_size) && (c[at + 1U] >= '0')) && (c[at + 1U] <= '9')) {
+21583	Reader_state_at_past_to_ref_lmx_square	while (((digit < shut_at) && (text[digit] >= '0')) && (text[digit] <= '9')) {
+24553	Writer_state_cell_cell	while (((digits_at < (state->walk->name->length)) && (spelled_chars[digits_at] >= '0')) && (spelled_chars[digits_at] <= '9')) {
+26085	Printer_state_value_literal	if ((ending >= '0') && (ending <= '9')) {
+27384	Literal_character_to_int_digit	if ((character >= '0') && (character <= '9')) {
+27387	Literal_character_to_int_digit	if ((character >= 'a') && (character <= 'f')) {
+27390	Literal_character_to_int_digit	if ((character >= 'A') && (character <= 'F')) {
+27689	Literal_text_end_index_universal_escape	if ((sign >= '0') && (sign <= '7')) {
+27692	Literal_text_end_index_universal_escape	while ((((taken < 3U) && (i < end_index)) && (text[i] >= '0')) && (text[i] <= '7')) {
+29038	Admission_arena_value_spelled	if (((lead >= count) || (text[lead] < '0')) || (text[lead] > '9')) {
+31503	Unit_state_text_head_to_int_fill	while (((after < (text->used)) && ((text->bytes[after]) >= '0')) && ((text->bytes[after]) <= '9')) {
+34178	Text_value_is_decimal_digit	return (value >= '0') && (value <= '9');
+35574	Walk_state_slot_text_to_int_input_named	left_word = ((((int)(((((left_char >= 'a') && (left_char <= 'z')) || ((left_char >= 'A') && (left_char <= 'Z'))) || ((left_char >= '0') && (left_char <= '9'))) || (left_char == '_')))));
+35578	Walk_state_slot_text_to_int_input_named	right_word = ((((int)(((((right_char >= 'a') && (right_char <= 'z')) || ((right_char >= 'A') && (right_char <= 'Z'))) || ((right_char >= '0') && (right_char <= '9'))) || (right_char == '_')))));
+37016	Walk_state_slot_indent_text_to_int_cells	if ((((first_byte == '\\') || ((first_byte >= 'a') && (first_byte <= 'z'))) || ((first_byte >= 'A') && (first_byte <= 'Z'))) || (first_byte == '_')) {
+37672	Walk_state_slot_indent_text_to_int_array	if ((((opening != '\"') && (opening != '\'')) && (opening != '-')) && ((opening < '0') || (opening > '9'))) {
+37732	Walk_state_slot_indent_text_to_int_array	while (((spelled_at + 2U) < (literal->length)) && ((((spelled_bytes[spelled_at + 1U] >= '0') && (spelled_bytes[spelled_at + 1U] <= '9')) || ((spelled_bytes[spelled_at + 1U] >= 'a') && (spelled_bytes[spelled_at + 1U] <= 'f'))) || ((spelled_bytes[spelled_at + 1U
+37737	Walk_state_slot_indent_text_to_int_array	while (((((spelled_bytes[spelled_at] >= '0') && (spelled_bytes[spelled_at] <= '7')) && (octals < 3)) && (spelled_bytes[spelled_at + 1U] >= '0')) && (spelled_bytes[spelled_at + 1U] <= '7')) {
+38988	Walk_state_text_to_int_written_type	if (!((((((((head_char >= 'a') && (head_char <= 'z')) || ((head_char >= 'A') && (head_char <= 'Z'))) || ((head_char >= '0') && (head_char <= '9'))) || (head_char == '_')) || (head_char == '.')) || (head_char == '@')))) {
+39207	Walk_lmx_to_int_kind	if (((((sign_first >= 'a') && (sign_first <= 'z')) || ((sign_first >= 'A') && (sign_first <= 'Z'))) || ((sign_first >= '0') && (sign_first <= '9'))) || (sign_first == '_')) {
+40787	Walk_state_slot_to_int_fold_number	return ((((int)((ending >= '0') && (ending <= '9')))));
+41730	Walk_state_holder_cell_to_int_listed	if ((digit < '0') || (digit > '9')) {
+41944	Walk_state_type_word_to_int_names_nothin	while ((stop < (head->length)) && (((((bytes[stop] >= 'a') && (bytes[stop] <= 'z')) || ((bytes[stop] >= 'A') && (bytes[stop] <= 'Z'))) || (bytes[stop] == '_')) || (((stop != at) && (bytes[stop] >= '0')) && (bytes[stop] <= '9')))) {
+42604	Walk_state_reads_to_int_cell	if (!((((((after >= 'a') && (after <= 'z')) || ((after >= 'A') && (after <= 'Z'))) || ((after >= '0') && (after <= '9'))) || (after == '_')))) {
+45076	Walk_state_word_to_int_undeclared	if (!((((((symbol >= 'a') && (symbol <= 'z')) || ((symbol >= 'A') && (symbol <= 'Z'))) || (symbol == '_')) || (((at != 0U) && (symbol >= '0')) && (symbol <= '9'))))) {
+45189	Walk_state_written_group_to_ref_lmx_grou	if ((((first >= 'a') && (first <= 'z')) || ((first >= 'A') && (first <= 'Z'))) || (first == '_')) {
+45636	Walk_state_table_to_int_scan	if (!((((((first >= 'a') && (first <= 'z')) || ((first >= 'A') && (first <= 'Z'))) || ((first >= '0') && (first <= '9'))) || (first == '_')))) {
+45641	Walk_state_table_to_int_scan	while ((stop < size) && (((((chars[stop] >= 'a') && (chars[stop] <= 'z')) || ((chars[stop] >= 'A') && (chars[stop] <= 'Z'))) || ((chars[stop] >= '0') && (chars[stop] <= '9'))) || (chars[stop] == '_'))) {
+47327	Walk_state_array_scalar_to_int_written	if ((first >= '0') && (first <= '9')) {
+48926	Walk_state_step_out_to_int_counted_numbe	if (((digit < '0') || (digit > '9')) || (number > 1000000)) {
+51968	Fold_text_count_value_to_int_real	if ((shown < '0') || (shown > '9')) {
+52011	Fold_text_count_value_to_int_real	if ((text[at] < '0') || (text[at] > '9')) {
+52262	Numbers_text_count_exact_to_int_hexadeci	if ((text[at] < '0') || (text[at] > '9')) {
+52341	Numbers_text_count_exact_to_int_decimal	if ((shown < '0') || (shown > '9')) {
+52384	Numbers_text_count_exact_to_int_decimal	if ((text[at] < '0') || (text[at] > '9')) {
+53150	Numbers_text_length_text_length_to_int_c	if (left[i] < right[i]) {
+53770	UnitCheck_letter_to_int_word	if (((((letter >= 'a') && (letter <= 'z')) || ((letter >= 'A') && (letter <= 'Z'))) || ((letter >= '0') && (letter <= '9'))) || (letter == '_')) {
+53783	UnitCheck_text_from_to_to_int_named	if (!((((text[digit] >= '0') && (text[digit] <= '9')) || ((text[digit] >= 'a') && (text[digit] <= 'f'))))) {
+62237	L1EmitExpr_spelled_number_is	if ((first != '.') && ((first < '0') || (first > '9'))) {
+62247	L1EmitExpr_spelled_number_is	if ((chars[i] < '0') || (chars[i] > '9')) {

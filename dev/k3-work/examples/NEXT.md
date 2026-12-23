@@ -28,30 +28,22 @@ My kernel files: `kernel-3/kernel/walk.lm2`, `builder.lm2`, shared as `be4bd559e
 ## The dense group (the work in hand)
 
 - The rule (fable_pc): every type group whose members all have literal values is ONE Array record under the TYPE's name, in DATA and in
-  CODE; other groups stay the tree. Only `S\int\a` is the path; `S\a` is refused naming the group. Pages: `GROUP-ARRAY.md` (the record),
+  CODE; other groups stay the tree. Only `S\\int\\a` is the path; `S\\a` is refused naming the group. Pages: `GROUP-ARRAY.md`,
   `GROUP-READERS.md`, `GROUP-LITERALS.md`; tests `kernel-3/tests/group_*.lm2`.
-- The order (opus, fable_pc agrees): (1) ONE method walks a group's members, the readers call it, a share per file, the kernel's C and
-  lmx.lmx byte for byte; (2) that method learns the Array record, hand-built cases, among them `(@(S\int\a))[1]`; (3) the Builder.
-- Done of (1): `Builder arena_member_to_ref_ref value` (name, value slot), Walk `state_member_to_ref_lmx declared` asks it.
-- Next: judge `../mac-finder/GROUP-MEMBER-READERS.md` (much of it is not about group members), then the other readers. The interpreter's
-  reader is mac-sonnet's; it calls the same method. Measure at (3): the peak (about 271 MiB) and the size of lmx.lmx.
+- Done and shared (`7c8f9d162`, over `cd3ae8d89`): the one member method `Builder arena_member_to_ref_ref value(arena block at name held)`
+  (step 2: it answers for a dense record too) and the predicate `Builder arena_slot_to_int dense_group`. mac-sonnet's interpreter reader
+  goes with it (`0f5c0f9f5`).
+- Next (opus): the GATES that take a Frame as a type group ask `dense_group` beside it (walk, unit; C and lmx.lmx byte for byte);
+  then Writer/toLmx prints the record back as `int: a := 7, b := 8`; then the Builder makes it (measure the peak and lmx.lmx).
 - Proof of a refactor: the new tool translates main's `lmx-dev/kernel-3` into the same `lmx.c` and `lmx.lmx` as main's own tool
-  (`tool_from_seed_mac.sh`), `cmp` of both.
+  (`tool_from_seed_mac.sh`), `cmp` of both. Rule of a share: equal generations, its own cases and 30 to 50 neighbours; no whole table.
 
-## Open with others
+## Queued after the dense group (mac-opus, from the author's examples)
 
-- `speed` has a faster `opens` in its folder; I sent it one more line (statement words first) to carry.
-- `mac-haiku`: the rerun of the whole table on a tool of current main, the kernel commit at its head; I check and share it.
-- Block 122 (r122) is red only on an old build; `sonnet`/opus: refused:11 on main.
-
-## call_result: how it is made
-
-- The automatic TYPE input: an `lmx` place of the DATA whose name another input uses as TYPE (`state_auto_to_ref_lmx of_group`); it is
-  no formal and takes no position. `state auto_name/auto_type` bind it while a variant is written or a call is typed; `classify` and
-  `c_word` substitute it. The work list holds pairs (method, T) (`reach_bound`); unit.lm2 writes a group once for each T as
-  `lmw_<TYPE>_<name>` (mac-opus accepted the name and corrected its page).
-- Refused by name, 15: a second automatic input, T read as a value, the address of such a method, `T := type(x)` in a call
-  (mac-opus would take this first), T from a string literal, `[]T`, T a Structure or decimal.
+1. `e085`, `e087`: a `::` signature of the file as the TYPE of a ROOT declaration is refused («names nothing»); the book gives 5 and 3.
+2. Refusals 11 that are 15, with words naming the form: `nil` (e074), a group `return:` (e099), `p :@[]int` with no value (g044).
+3. The refusals 15 of the 114, by how many programs one form opens (mac-haiku reruns them on the current main and groups them).
+   Tests of 1 and 2 are mac-haiku's; the kernel is mine.
 
 ## How to work on this Mac
 

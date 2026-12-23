@@ -1,0 +1,84 @@
+include: "<stddef.h>"
+
+# RefusalsH: 13 rows of the table that expect a refusal (refused:N), each test file as the whole source text with its entry called at the
+# end, asked of sys.translate by first\ask: at least one error, and the number of the FIRST error is the table's N (the count of error
+# lines is printed, not compared). Printed per row: the case and its N, then the count of errors, the first error's number and its rule.
+# The result is the number of rows that do not answer so (0 = all match). Nothing is adjusted to a result.
+RefusalsH:
+    import: @layout
+    first:
+        source :@char
+        number :int
+        return: int
+        ask:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            text :@KernelLmx (cast: (@KernelLmx) Literal\arena_bytes_count\text(arena source Memory\text\measure(source)))
+            graph :@KernelLmx sys.fromLmx(arena text)
+            if: graph = 0
+                Platform\text_code\line("  no graph", 0)
+                return: 0
+            made :@KernelLmx sys.translate(graph)
+            if: made = 0 || graph\parent != 0
+                Platform\text_code\line("  no translation", 0)
+                return: 0
+            answer :@SysTranslateFields (cast: (@SysTranslateFields) made\storage)
+            if: answer\l1 != 0
+                Platform\text_code\line("  l1 not zero", 0)
+                return: 0
+            count :size_t length(answer\errors)
+            Platform\text_code\line("  errors", (cast: (int) count))
+            if: count = 0U
+                return: 0
+            slots :@@ (cast: (@@) answer\errors\storage)
+            first_error :@SysDiagnosticFields (cast: (@SysDiagnosticFields) (cast: (@KernelLmx) slots[0])\storage)
+            Platform\text_code\line("  first number", (cast: (int) first_error\fault))
+            Platform\text_code\line("  first rule", (cast: (int) first_error\rule))
+            if: first_error\fault != number || first_error\rule = 0
+                return: 0
+            return: 1
+    ---
+    return: int
+    run:
+        bad :int 0
+
+        Platform\text_code\line("array_longer", 11)
+        if: RefusalsH\first\ask("# a receiver of a written shape refuses a longer source\nArrayLonger:\n    import: @layout\n    return: int\n    run:\n        a :[2]int [1 2]\n        b :[3]int [7 8 9]\n        a := b\n        return: 0\nArrayLonger\\run()\n", 11) != 1
+            bad := bad + 1
+        Platform\text_code\line("group_arrays_longer", 11)
+        if: RefusalsH\first\ask("# the same in a group\nGroupArraysLonger:\n    import: @layout\n    return: int\n    run:\n        a :[2]int [1 2]\n        b :[3]int [7 8 9]\n        n :int 5\n        (a n) := (b 6)\n        return: 0\nGroupArraysLonger\\run()\n", 11) != 1
+            bad := bad + 1
+        Platform\text_code\line("array_flat_five", 11)
+        if: RefusalsH\first\ask("# a written [2][3] refuses a flat five\nArrayFlatFive:\n    import: @layout\n    return: int\n    run:\n        a :[2][3]int\n        b :[5]int [1 2 3 4 5]\n        a := b\n        return: 0\nArrayFlatFive\\run()\n", 11) != 1
+            bad := bad + 1
+        Platform\text_code\line("array_other_axes", 11)
+        if: RefusalsH\first\ask("# the same count in other written axes is not said yet\nArrayOtherAxes:\n    import: @layout\n    return: int\n    run:\n        a :[2][3]int\n        b :[3][2]int\n        a := b\n        return: 0\nArrayOtherAxes\\run()\n", 11) != 1
+            bad := bad + 1
+        Platform\text_code\line("array_shape_contradicts", 11)
+        if: RefusalsH\first\ask("# groups of two against a written three\nArrayShapeContradicts:\n    import: @layout\n    return: int\n    run:\n        a :[][3]int\n        b :[3][2]int\n        a := b\n        return: 0\nArrayShapeContradicts\\run()\n", 11) != 1
+            bad := bad + 1
+        Platform\text_code\line("refused_array_declared_shorter", 11)
+        if: RefusalsH\first\ask("include: \"<stddef.h>\"\n\n# a declaration of a fixed length takes only its own count: a shorter Array is refused\nRefusedArrayDeclaredShorter:\n    import: @layout\n    return: int\n    run:\n        two :[2]int [1 2]\n        wide :[4]int two\n        return: wide[0]\nend: RefusedArrayDeclaredShorter\nRefusedArrayDeclaredShorter\\run()\n", 11) != 1
+            bad := bad + 1
+        Platform\text_code\line("refused_array_input_shorter", 11)
+        if: RefusalsH\first\ask("include: \"<stddef.h>\"\n\n# an input of a fixed length takes only its own count: a shorter Array is refused (the author, 23 December: a fixed length takes no other)\nTouch:\n    a :[3]int\n    return: int\n    calc:\n        return: a[0]\nRefusedArrayInputShorter:\n    import: @layout\n    return: int\n    run:\n        two :[2]int [1 2]\n        return: Touch\\calc(two)\nend: RefusedArrayInputShorter\nRefusedArrayInputShorter\\run()\n", 11) != 1
+            bad := bad + 1
+        Platform\text_code\line("refused_unset_void", 11)
+        if: RefusalsH\first\ask("include: \"<stddef.h>\"\n\n# the author's example 122 (LMX_semantics :3637) as it stands: a method without a result is looked at too\nWorker:\n    work:\n        x :int 5\n        if: x = 5\n            int: missing seen := missing\n\nRefusedUnsetVoid:\n    import: @layout\n    return: int\n    run:\n        differs :int 0\n        Worker\\work()\n        return: differs\nRefusedUnsetVoid\\run()\n", 11) != 1
+            bad := bad + 1
+        Platform\text_code\line("refused_unset_locals_65", 11)
+        if: RefusalsH\first\ask("include: \"<stddef.h>\"\n\n# the sixty-fifth local is watched like the first: read before anything gives it a value, it is refused by its name\nRefusedUnsetLocals65:\n    import: @layout\n    return: int\n    run:\n        v0 :int\n        v1 :int\n        v2 :int\n        v3 :int\n        v4 :int\n        v5 :int\n        v6 :int\n        v7 :int\n        v8 :int\n        v9 :int\n        v10 :int\n        v11 :int\n        v12 :int\n        v13 :int\n        v14 :int\n        v15 :int\n        v16 :int\n        v17 :int\n        v18 :int\n        v19 :int\n        v20 :int\n        v21 :int\n        v22 :int\n        v23 :int\n        v24 :int\n        v25 :int\n        v26 :int\n        v27 :int\n        v28 :int\n        v29 :int\n        v30 :int\n        v31 :int\n        v32 :int\n        v33 :int\n        v34 :int\n        v35 :int\n        v36 :int\n        v37 :int\n        v38 :int\n        v39 :int\n        v40 :int\n        v41 :int\n        v42 :int\n        v43 :int\n        v44 :int\n        v45 :int\n        v46 :int\n        v47 :int\n        v48 :int\n        v49 :int\n        v50 :int\n        v51 :int\n        v52 :int\n        v53 :int\n        v54 :int\n        v55 :int\n        v56 :int\n        v57 :int\n        v58 :int\n        v59 :int\n        v60 :int\n        v61 :int\n        v62 :int\n        v63 :int\n        v64 :int\n        v0 := 7\n        return: v0 + v64\nend: RefusedUnsetLocals65\nRefusedUnsetLocals65\\run()\n", 11) != 1
+            bad := bad + 1
+        Platform\text_code\line("refused_test_override", 16)
+        if: RefusalsH\first\ask("# refused_test_override.lm2 (haiku, 23 December 2026, for fifth; the cases ruled by fable_pc, dev/k3-actors/fable/BUILD-TESTS-STAGE-3-20261223.md)\n# A `test:` checks THE CANDIDATE OF THE CALL: the actual the call gives, and the declared value only where the call leaves the input out.\n# declared 3, the call gives 0: the check of 0 (x > 0) refuses it; expected refused:16 by the rule (Astra's probe testoverride gave 0 by the declared value).\nCheckPositive:\n    import: @layout\n    positive:\n        x :int\n        return: int\n        run:\n            return: x > 0\n    counted:\n        value :int 3\n        test: value @CheckPositive\\positive\\run\n        return: int\n        take:\n            return: value\n    return: int\n    run:\n        return: counted\\take(0)\nCheckPositive\\run()\n", 16) != 1
+            bad := bad + 1
+        Platform\text_code\line("refused_test_two_calls", 16)
+        if: RefusalsH\first\ask("# refused_test_two_calls.lm2 (haiku, 23 December 2026, for fifth; the cases ruled by fable_pc, dev/k3-actors/fable/BUILD-TESTS-STAGE-3-20261223.md)\n# A `test:` checks THE CANDIDATE OF THE CALL: the actual the call gives, and the declared value only where the call leaves the input out.\n# one method called twice: with 3 (passes) and with 0 (refused); expected refused:16 by the rule.\nCheckPositive:\n    import: @layout\n    positive:\n        x :int\n        return: int\n        run:\n            return: x > 0\n    counted:\n        value :int 3\n        test: value @CheckPositive\\positive\\run\n        return: int\n        take:\n            return: value\n    return: int\n    run:\n        first :int counted\\take(3)\n        return: counted\\take(0)\nCheckPositive\\run()\n", 16) != 1
+            bad := bad + 1
+        Platform\text_code\line("refused_valueless_path", 11)
+        if: RefusalsH\first\ask("include: \"<stddef.h>\"\n\n# a path reads a place of the graph: one declared without a value holds nothing to read\nPlain:\n    int: a\nRefusedValuelessPath:\n    import: @layout\n    return: int\n    run:\n        return: Plain\\a\nRefusedValuelessPath\\run()\n", 11) != 1
+            bad := bad + 1
+        Platform\text_code\line("refused_valueless_path_declared", 11)
+        if: RefusalsH\first\ask("include: \"<stddef.h>\"\n\n# a path reads a place of the graph: one declared without a value holds nothing to read\nPlain:\n    a :int\nRefusedValuelessPathDeclared:\n    import: @layout\n    return: int\n    run:\n        return: Plain\\a\nRefusedValuelessPathDeclared\\run()\n", 11) != 1
+            bad := bad + 1
+        return: bad
+end: RefusalsH

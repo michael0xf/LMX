@@ -1,0 +1,90 @@
+include: "<stddef.h>"
+
+# RefusalsC: 15 rows of the table that expect a refusal (refused:N), each test file as the whole source text with its entry called at the
+# end, asked of sys.translate by first\ask: at least one error, and the number of the FIRST error is the table's N (the count of error
+# lines is printed, not compared). Printed per row: the case and its N, then the count of errors, the first error's number and its rule.
+# The result is the number of rows that do not answer so (0 = all match). Nothing is adjusted to a result.
+RefusalsC:
+    import: @layout
+    first:
+        source :@char
+        number :int
+        return: int
+        ask:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            text :@KernelLmx (cast: (@KernelLmx) Literal\arena_bytes_count\text(arena source Memory\text\measure(source)))
+            graph :@KernelLmx sys.fromLmx(arena text)
+            if: graph = 0
+                Platform\text_code\line("  no graph", 0)
+                return: 0
+            made :@KernelLmx sys.translate(graph)
+            if: made = 0 || graph\parent != 0
+                Platform\text_code\line("  no translation", 0)
+                return: 0
+            answer :@SysTranslateFields (cast: (@SysTranslateFields) made\storage)
+            if: answer\l1 != 0
+                Platform\text_code\line("  l1 not zero", 0)
+                return: 0
+            count :size_t length(answer\errors)
+            Platform\text_code\line("  errors", (cast: (int) count))
+            if: count = 0U
+                return: 0
+            slots :@@ (cast: (@@) answer\errors\storage)
+            first_error :@SysDiagnosticFields (cast: (@SysDiagnosticFields) (cast: (@KernelLmx) slots[0])\storage)
+            Platform\text_code\line("  first number", (cast: (int) first_error\fault))
+            Platform\text_code\line("  first rule", (cast: (int) first_error\rule))
+            if: first_error\fault != number || first_error\rule = 0
+                return: 0
+            return: 1
+    ---
+    return: int
+    run:
+        bad :int 0
+
+        Platform\text_code\line("refused_same_fields_initial", 15)
+        if: RefusalsC\first\ask("# Same has the fields of Model: equal fields are one TYPE, so this is no missing route (11); the admission of it is not written yet (15)\nRefusedSameFieldsInitial:\n    import: @layout\n    Model:\n        n :int 7\n    Same:\n        n :int 7\n    Holder:\n        link :@Model 0\n    ---\n    return: int\n    run:\n        p :@Model @Same\n        return: p\\n - 7\nRefusedSameFieldsInitial\\run()\n", 15) != 1
+            bad := bad + 1
+        Platform\text_code\line("refused_step_over_modifier", 11)
+        if: RefusalsC\first\ask("# `D\\Inner` fails field selection where Inner stands under `const`: D has no direct physical field of that name (LMX_semantics :945-951)\nRefusedStepOverModifier:\n    import: @layout\n    D:\n        const:\n            x :int 3\n    ---\n    return: int\n    run:\n        v :int D\\x\n        return: v - 3\nRefusedStepOverModifier\\run()\n", 11) != 1
+            bad := bad + 1
+        Platform\text_code\line("modified_row_name", 11)
+        if: RefusalsC\first\ask("# the author's table (LMX_semantics :945-951), row: `Inner()`: find Inner by name, no result: its parent const has no result description\nModifiedRowName:\n    import: @layout\n    D:\n        return: int\n        const:\n            Inner(return: 7)\n        Call(return: Inner())\n    ---\n    return: int\n    run:\n        v :int D\\Call()\n        return: v - 7\nModifiedRowName\\run()\n", 11) != 1
+            bad := bad + 1
+        Platform\text_code\line("modified_row_path", 11)
+        if: RefusalsC\first\ask("# the author's table (LMX_semantics :945-951), row: `D\\Inner()`: fail field selection, D has no direct physical Inner field\nModifiedRowPath:\n    import: @layout\n    D:\n        return: int\n        const:\n            Inner(return: 7)\n        Call(return: D\\Inner())\n    ---\n    return: int\n    run:\n        v :int D\\Call()\n        return: v - 7\nModifiedRowPath\\run()\n", 11) != 1
+            bad := bad + 1
+        Platform\text_code\line("modified_row_named", 11)
+        if: RefusalsC\first\ask("# the author's table (LMX_semantics :945-951), row: `D\\const\\Inner()`: find the same Inner by path, no result for the same reason\nModifiedRowNamed:\n    import: @layout\n    D:\n        return: int\n        const:\n            Inner(return: 7)\n        Call(return: D\\const\\Inner())\n    ---\n    return: int\n    run:\n        v :int D\\Call()\n        return: v - 7\nModifiedRowNamed\\run()\n", 11) != 1
+            bad := bad + 1
+        Platform\text_code\line("refused_immutable_store", 11)
+        if: RefusalsC\first\ask("# nothing stores into a place under `immutable` (LMX_semantics :1548)\nimmutable:\n    Lib:\n        import: @layout\n        codes:\n            body :int 3\n            wide :ulonglong 40ULL\n---\nRefusedImmutableStore:\n    import: @layout\n    return: int\n    run:\n        Lib\\codes\\body := 5\n        return: 0\nRefusedImmutableStore\\run()\n", 11) != 1
+            bad := bad + 1
+        Platform\text_code\line("refused_immutable_step", 11)
+        if: RefusalsC\first\ask("# nor increments it\nimmutable:\n    Lib:\n        import: @layout\n        codes:\n            body :int 3\n            wide :ulonglong 40ULL\n---\nRefusedImmutableStep:\n    import: @layout\n    return: int\n    run:\n        Lib\\codes\\body++\n        return: 0\nRefusedImmutableStep\\run()\n", 11) != 1
+            bad := bad + 1
+        Platform\text_code\line("refused_immutable_address", 11)
+        if: RefusalsC\first\ask("# nor takes an address that would write it\nimmutable:\n    Lib:\n        import: @layout\n        codes:\n            body :int 3\n            wide :ulonglong 40ULL\n---\nRefusedImmutableAddress:\n    import: @layout\n    return: int\n    run:\n        p :@int @(Lib\\codes\\body)\n        return: 0\nRefusedImmutableAddress\\run()\n", 11) != 1
+            bad := bad + 1
+        Platform\text_code\line("refused_test_zero", 16)
+        if: RefusalsC\first\ask("# the check returns 0 for the candidate, the source of the place: the build stops and names the check (LMX_semantics :1443 «A required `test` returning 0 stops the build»)\nTestZero:\n    import: @layout\n    positive:\n        x :int\n        return: int\n        run:\n            return: x > 0\n    counted:\n        value :int 0\n        test: value @TestZero\\positive\\run\n        return: int\n        take:\n            return: value\n    return: int\n    run:\n        return: counted\\take()\nTestZero\\run()\n", 16) != 1
+            bad := bad + 1
+        Platform\text_code\line("refused_test_no_input", 17)
+        if: RefusalsC\first\ask("# a check that names a Structure with no input cannot take the candidate: a wrong arity is rejected before the target runs (LMX_semantics :926, :2644)\nTestNoInput:\n    import: @layout\n    positive:\n        return: int\n        run:\n            return: 1\n    counted:\n        value :int 3\n        test: value @TestNoInput\\positive\n        return: int\n        take:\n            return: value\n    return: int\n    run:\n        return: counted\\take()\nTestNoInput\\run()\n", 17) != 1
+            bad := bad + 1
+        Platform\text_code\line("losses_return_no_result", 11)
+        if: RefusalsC\first\ask("include: \"<stdio.h>\"\n\n# `return: x` in a method whose group declares no result. «`return: int` in DATA describes the requirement for an int result. Each activation obtains its own result when `return: value`\n# executes in CODE» (html LMX_semantics 1265) and a group with no result description gives none («No result can be obtained», :949). The method was emitted as a void function and the value was\n# dropped, the tool saying nothing. EXPECTED: the tool refuses this file, «a form is not written yet: return_no_result …  in LossesReturnNoResult\\silent\\give», exit 11; a program that runs\n# cannot hold the case, so the run is the refusal itself. Add `return: int` to the DATA of `silent` and it translates and prints «return result: PASS».\nLossesReturnNoResult:\n    silent:\n        give:\n            return: 5\n    ---\n    return: int\n    run:\n        silent\\give()\n        Platform\\text\\line(\"return result: PASS\")\n        return: 0\nLossesReturnNoResult\\run()\n", 11) != 1
+            bad := bad + 1
+        Platform\text_code\line("refused_test_of_requirement", 16)
+        if: RefusalsC\first\ask("# the check of a requirement returns 0 for the Structure admitted into it (LMX_semantics :1466): the build stops and names it\nTestOfRequirement:\n    import: @layout\n    Model:\n        n :int -3\n        test: n @TestOfRequirement\\positive\\run\n    positive:\n        x :int\n        return: int\n        run:\n            return: x > 0\n    get:\n        p :@Model\n        return: int\n        go:\n            return: p\\n\n    return: int\n    run:\n        a :@Model @Model\n        return: get\\go(a)\nTestOfRequirement\\run()\n", 16) != 1
+            bad := bad + 1
+        Platform\text_code\line("refused_structure_array", 15)
+        if: RefusalsC\first\ask("# a written list of elements for an Array of Structures held by value is not written yet (15)\nRefusedStructureArray:\n    import: @layout\n    Model:\n        n :int 7\n    return: int\n    run:\n        xs :[2]Model [0 0]\n        return: 0\nRefusedStructureArray\\run()\n", 15) != 1
+            bad := bad + 1
+        Platform\text_code\line("method_table_by_path", 15)
+        if: RefusalsC\first\ask("# a table of method references that is not `immutable`, read by a path and called: a method reference is a value known when the program starts, so its place is owed a record like every other; not written yet\nMethodTableByPath:\n    import: @layout\n    Op :: @(MethodTableByPath\\add_one)\n    bindings:\n        first :@Op @(MethodTableByPath\\add_one)\n    add_one:\n        n :int\n        return: int\n        of:\n            return: n + 1\n    ---\n    return: int\n    run:\n        if: MethodTableByPath\\bindings\\first(1) != 2\n            return: 1\n        return: 0\nMethodTableByPath\\run()\n", 15) != 1
+            bad := bad + 1
+        Platform\text_code\line("address_other_layout_refused", 11)
+        if: RefusalsC\first\ask("include: \"<stddef.h>\"\n\n# the address of a named Structure goes into a place `@KernelLmx` only: another TYPE of the C layouts takes none, at a declaration as at an assignment\nDfltCall:\n    import: @layout\n    Data:\n        rows:\n            (\"+\" 3)\n            (\"*\" 1)\n        ---\n        own:\n            return: @KernelLmx\n            table:\n                return: @(rows)\n        ---\n        kept:\n            return: @KernelLmx\n            give:\n                held :@KernelArena @(rows)\n                return: 0\n    taken:\n        given :@KernelLmx Data\\own\\table()\n        return: int\n        count:\n            return: (cast: (int) length(given))\n    return: int\n    run:\n        if: taken\\count() != 2\n            return: 1\n        if: taken\\count(Data\\own\\table()) != 2\n            return: 2\n        # the same value kept in a place and returned from it\n        if: taken\\count(Data\\kept\\give()) != 2\n            return: 3\n        return: 0\nDfltCall\\run()\n", 11) != 1
+            bad := bad + 1
+        return: bad
+end: RefusalsC

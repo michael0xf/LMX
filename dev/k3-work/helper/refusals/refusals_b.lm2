@@ -1,0 +1,90 @@
+include: "<stddef.h>"
+
+# RefusalsB: 15 rows of the table that expect a refusal (refused:N), each test file as the whole source text with its entry called at the
+# end, asked of sys.translate by first\ask: at least one error, and the number of the FIRST error is the table's N (the count of error
+# lines is printed, not compared). Printed per row: the case and its N, then the count of errors, the first error's number and its rule.
+# The result is the number of rows that do not answer so (0 = all match). Nothing is adjusted to a result.
+RefusalsB:
+    import: @layout
+    first:
+        source :@char
+        number :int
+        return: int
+        ask:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            text :@KernelLmx (cast: (@KernelLmx) Literal\arena_bytes_count\text(arena source Memory\text\measure(source)))
+            graph :@KernelLmx sys.fromLmx(arena text)
+            if: graph = 0
+                Platform\text_code\line("  no graph", 0)
+                return: 0
+            made :@KernelLmx sys.translate(graph)
+            if: made = 0 || graph\parent != 0
+                Platform\text_code\line("  no translation", 0)
+                return: 0
+            answer :@SysTranslateFields (cast: (@SysTranslateFields) made\storage)
+            if: answer\l1 != 0
+                Platform\text_code\line("  l1 not zero", 0)
+                return: 0
+            count :size_t length(answer\errors)
+            Platform\text_code\line("  errors", (cast: (int) count))
+            if: count = 0U
+                return: 0
+            slots :@@ (cast: (@@) answer\errors\storage)
+            first_error :@SysDiagnosticFields (cast: (@SysDiagnosticFields) (cast: (@KernelLmx) slots[0])\storage)
+            Platform\text_code\line("  first number", (cast: (int) first_error\fault))
+            Platform\text_code\line("  first rule", (cast: (int) first_error\rule))
+            if: first_error\fault != number || first_error\rule = 0
+                return: 0
+            return: 1
+    ---
+    return: int
+    run:
+        bad :int 0
+
+        Platform\text_code\line("os_branch_signature", 15)
+        if: RefusalsB\first\ask("include: \"<stddef.h>\"\n\n# A method written in both branches of `os:` is one C name with two bodies; branches that declare different signatures are not\n# written yet (15).\nOsBranchSignature:\n    import: @layout\n    return: int\n    os:\n        win:\n            pick:\n                return: long\n                run:\n                    return: 0\n            ---\n        default:\n            pick:\n                return: int\n                run:\n                    return: 0\n            ---\n    check:\n        return: int\n        main:\n            return: OsBranchSignature\\pick\\run()\nOsBranchSignature\\check\\main()\n", 15) != 1
+            bad := bad + 1
+        Platform\text_code\line("os_branch_other", 15)
+        if: RefusalsB\first\ask("include: \"<stddef.h>\"\n\n# A branch of `os:` that is neither `win:` nor `default:` has no place in the one C text of all platforms: its code would be left\n# out with no word, so the translator says it is not written yet (15).\nOsBranchOther:\n    import: @layout\n    return: int\n    os:\n        win:\n            pick:\n                return: int\n                run:\n                    return: 0\n            ---\n        default:\n            pick:\n                return: int\n                run:\n                    return: 0\n            ---\n        linux:\n            pick:\n                return: int\n                run:\n                    return: 0\n            ---\n    check:\n        return: int\n        main:\n            return: OsBranchOther\\pick\\run()\nOsBranchOther\\check\\main()\n", 15) != 1
+            bad := bad + 1
+        Platform\text_code\line("refused_static_incompatible", 11)
+        if: RefusalsB\first\ask("# \"A statically known incompatibility in a call's data is diagnosed when that call is compiled.\" (html/LMX_semantics.en.md:1712); expected refused:11 by the sentence\nRefusedStatic:\n    import: @layout\n    return: int\n    take:\n        x :int\n        return: int\n        go:\n            return: x\n    run:\n        return: take\\go(\"text\")\nRefusedStatic\\run()\n", 11) != 1
+            bad := bad + 1
+        Platform\text_code\line("refused_split_head", 11)
+        if: RefusalsB\first\ask("# \"Spaces in `[] @int` and `[n] @(N)T` split the head, so these forms are errors in a type description.\" (html/LMX_grammar.en.md:913); expected refused:11 by the sentence\nRefusedSplitHead:\n    import: @layout\n    return: int\n    run:\n        x :[] @int 5\n        return: 0\nRefusedSplitHead\\run()\n", 11) != 1
+            bad := bad + 1
+        Platform\text_code\line("refused_split_head_b", 11)
+        if: RefusalsB\first\ask("# \"Spaces in `[] @int` and `[n] @(N)T` split the head, so these forms are errors in a type description.\" (html/LMX_grammar.en.md:913); expected refused:11 by the sentence\nRefusedSplitHeadB:\n    import: @layout\n    return: int\n    run:\n        x :[2] @(1)int 5\n        return: 0\nRefusedSplitHeadB\\run()\n", 11) != 1
+            bad := bad + 1
+        Platform\text_code\line("refused_structure_zeros", 15)
+        if: RefusalsB\first\ask("# a list of numbers is no initial value of an Array of Structures: not written, never silent\nRefusedStructureZeros:\n    import: @layout\n    Model:\n        n :int 3\n    return: int\n    run:\n        xs :[2]Model [0 0]\n        return: 0\nRefusedStructureZeros\\run()\n", 15) != 1
+            bad := bad + 1
+        Platform\text_code\line("pointer_field_other", 11)
+        if: RefusalsB\first\ask("# a graph field `link :@Model 0` takes no address of a Structure with other fields: there is no conversion of it (11)\nPointerFieldOther:\n    import: @layout\n    Model:\n        n :int 3\n    Other:\n        k :int 5\n    S:\n        link :@Model 0\n        noop:\n            return: int\n            take:\n                return: 0\n    return: int\n    run:\n        S\\link := @Other\n        return: 0\nPointerFieldOther\\run()\n", 11) != 1
+            bad := bad + 1
+        Platform\text_code\line("refused_return_route", 11)
+        if: RefusalsB\first\ask("# an int has no route into a pointer in the conversion table, whose only row into an address is that of `size_t` (LMX_semantics :229)\nRefusedReturnRoute:\n    import: @layout\n    g:\n        return: @int\n        go:\n            x :int 3\n            return: x\n    return: int\n    run:\n        p :@int g\\go()\n        return: 0\nRefusedReturnRoute\\run()\n", 11) != 1
+            bad := bad + 1
+        Platform\text_code\line("refused_assign_route", 11)
+        if: RefusalsB\first\ask("# an int has no route into a pointer in the conversion table, whose only row into an address is that of `size_t` (LMX_semantics :229)\nRefusedAssignRoute:\n    import: @layout\n    return: int\n    run:\n        x :int 3\n        p :@int 0\n        p := x\n        return: 0\nRefusedAssignRoute\\run()\n", 11) != 1
+            bad := bad + 1
+        Platform\text_code\line("refused_initial_route", 11)
+        if: RefusalsB\first\ask("# an int has no route into a pointer in the conversion table, whose only row into an address is that of `size_t` (LMX_semantics :229)\nRefusedInitialRoute:\n    import: @layout\n    return: int\n    run:\n        x :int 3\n        p :@int x\n        return: 0\nRefusedInitialRoute\\run()\n", 11) != 1
+            bad := bad + 1
+        Platform\text_code\line("refused_address_as_value", 11)
+        if: RefusalsB\first\ask("# `@Rec\\y` is the value of y, not its address (LMX_grammar, `@(S\\p)` addresses the place): a longlong has no route into a pointer\nRefusedAddressAsValue:\n    import: @layout\n    return: int\n    Rec:\n        y :longlong 10\n    run:\n        pa :@longlong @Rec\\y\n        return: 0\nRefusedAddressAsValue\\run()\n", 11) != 1
+            bad := bad + 1
+        Platform\text_code\line("walk_v3_p1_decl", 11)
+        if: RefusalsB\first\ask("# walk_v3_p1_decl.lm2 (helper, 22 December 2026): family P1, a pointer declared to the VALUE of a field path:\n# pa :@longlong @V3Rec\\y has no parentheses, so @V3Rec\\y is the value of y, and a longlong value gives no route to an\n# address (html/LMX_grammar.en.md line 1116: the address of a selected place is written @(S\\p)). Expected: refused:11,\n# \"no route from longlong to an address\", once sonnet's work is in. Today the translator accepts the form and its C does\n# not compile (lmx.c:1947). The earlier note \"returned 0\" is withdrawn: that was the exit code of the translator, not a pass.\n# The declaration that means the address is walk_v3_p1_decl_paren.lm2.\nWalkV3P1Decl:\n    import: @layout\n    return: int\n    V3Rec:\n        y :longlong 10\n    run:\n        pa :@longlong @V3Rec\\y\n        if: pa@ != 10LL\n            return: 1\n        return: 0\nWalkV3P1Decl\\run()\n", 11) != 1
+            bad := bad + 1
+        Platform\text_code\line("walk_v3_p1_decl_negative_control", 11)
+        if: RefusalsB\first\ask("# walk_v3_p1_decl_negative_control.lm2 (helper, 22 December 2026): the control of walk_v3_p1_decl.lm2, the same refused\n# declaration pa :@longlong @V3Rec\\y. A refusal runs no program, so the expected answer is refused:11, as for its case. The\n# control of the passing form (expected exit 1) is walk_v3_p1_decl_paren_negative_control.lm2.\nWalkV3P1DeclControl:\n    import: @layout\n    return: int\n    V3Rec:\n        y :longlong 10\n    run:\n        pa :@longlong @V3Rec\\y\n        if: pa@ != 11LL\n            return: 1\n        return: 0\nWalkV3P1DeclControl\\run()\n", 11) != 1
+            bad := bad + 1
+        Platform\text_code\line("refused_same_fields_field", 15)
+        if: RefusalsB\first\ask("# Same has the fields of Model: equal fields are one TYPE, so this is no missing route (11); the admission of it is not written yet (15)\nRefusedSameFieldsField:\n    import: @layout\n    Model:\n        n :int 7\n    Same:\n        n :int 7\n    Holder:\n        link :@Model 0\n    ---\n    return: int\n    run:\n        Holder\\link := @Same\n        return: 0\nRefusedSameFieldsField\\run()\n", 15) != 1
+            bad := bad + 1
+        Platform\text_code\line("refused_same_fields_return", 15)
+        if: RefusalsB\first\ask("# Same has the fields of Model: equal fields are one TYPE, so this is no missing route (11); the admission of it is not written yet (15)\nRefusedSameFieldsReturn:\n    import: @layout\n    Model:\n        n :int 7\n    Same:\n        n :int 7\n    Holder:\n        link :@Model 0\n    ---\n    g:\n        return: @Model\n        go:\n            return: @Same\n    ---\n    return: int\n    run:\n        p :@Model g\\go()\n        return: 0\nRefusedSameFieldsReturn\\run()\n", 15) != 1
+            bad := bad + 1
+        return: bad
+end: RefusalsB

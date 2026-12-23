@@ -1,0 +1,90 @@
+include: "<stddef.h>"
+
+# RefusalsG: 15 rows of the table that expect a refusal (refused:N), each test file as the whole source text with its entry called at the
+# end, asked of sys.translate by first\ask: at least one error, and the number of the FIRST error is the table's N (the count of error
+# lines is printed, not compared). Printed per row: the case and its N, then the count of errors, the first error's number and its rule.
+# The result is the number of rows that do not answer so (0 = all match). Nothing is adjusted to a result.
+RefusalsG:
+    import: @layout
+    first:
+        source :@char
+        number :int
+        return: int
+        ask:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            text :@KernelLmx (cast: (@KernelLmx) Literal\arena_bytes_count\text(arena source Memory\text\measure(source)))
+            graph :@KernelLmx sys.fromLmx(arena text)
+            if: graph = 0
+                Platform\text_code\line("  no graph", 0)
+                return: 0
+            made :@KernelLmx sys.translate(graph)
+            if: made = 0 || graph\parent != 0
+                Platform\text_code\line("  no translation", 0)
+                return: 0
+            answer :@SysTranslateFields (cast: (@SysTranslateFields) made\storage)
+            if: answer\l1 != 0
+                Platform\text_code\line("  l1 not zero", 0)
+                return: 0
+            count :size_t length(answer\errors)
+            Platform\text_code\line("  errors", (cast: (int) count))
+            if: count = 0U
+                return: 0
+            slots :@@ (cast: (@@) answer\errors\storage)
+            first_error :@SysDiagnosticFields (cast: (@SysDiagnosticFields) (cast: (@KernelLmx) slots[0])\storage)
+            Platform\text_code\line("  first number", (cast: (int) first_error\fault))
+            Platform\text_code\line("  first rule", (cast: (int) first_error\rule))
+            if: first_error\fault != number || first_error\rule = 0
+                return: 0
+            return: 1
+    ---
+    return: int
+    run:
+        bad :int 0
+
+        Platform\text_code\line("refused_throws_expression", 11)
+        if: RefusalsG\first\ask("# a method declares NotChosen in throws: and throws it; run calls it inside the larger expression 1 + f() and neither catches nor declares NotChosen, so the translator refuses this file with 15 (S:1673, errors)\nRefusedThrowsExpression:\n    Failing:\n        return: int\n        fail:\n            throws: NotChosen\n            throw: NotChosen()\n    ---\n    return: int\n    run:\n        return: 1 + Failing\\fail()\nRefusedThrowsExpression\\run()\n", 11) != 1
+            bad := bad + 1
+        Platform\text_code\line("call_result_by_position", 11)
+        if: RefusalsG\first\ask("include: \"<stddef.h>\"\n\n# tests/call_result_by_position.lm2: an extra argument that would give T by position (texts, 1-CALL-RESULT.md, \"Refused by name\").\n# The automatic input T takes no position in an ordinary call, so the extra argument 3 would fill T by position: the call is\n# refused into errors. The block is html/LMX_semantics.en.md near :414, as written there.\nIdentity:\n    T :lmx\n    arg :T\n    return: T\n    identity:\n        return: arg\nCallResultByPosition:\n    import: @layout\n    return: int\n    run:\n        x :double 2.5\n        got :double Identity\\identity(x, 3)\n        return: 0\nCallResultByPosition\\run()\n", 11) != 1
+            bad := bad + 1
+        Platform\text_code\line("call_result_no_argument", 11)
+        if: RefusalsG\first\ask("include: \"<stddef.h>\"\n\n# tests/call_result_no_argument.lm2: `Identity\\identity()` with no argument (texts, 1-CALL-RESULT.md, the table \"Cases\", block 69,\n# and \"Refused by name\"). No argument fills an input of the TYPE T and the call does not name T, so the call is refused into errors.\n# The block is html/LMX_semantics.en.md near :414, as written there.\nIdentity:\n    T :lmx\n    arg :T\n    return: T\n    identity:\n        return: arg\nCallResultNoArgument:\n    import: @layout\n    return: int\n    run:\n        got :int Identity\\identity()\n        return: 0\nCallResultNoArgument\\run()\n", 11) != 1
+            bad := bad + 1
+        Platform\text_code\line("refused_array_input_length", 11)
+        if: RefusalsG\first\ask("include: \"<stddef.h>\"\n\n# a longer Array is no actual of an input of a fixed length\nTouch:\n    a :[2]int\n    return: int\n    calc:\n        return: a[0]\nRefusedArrayInputLength:\n    import: @layout\n    return: int\n    run:\n        three :[3]int [1 2 3]\n        return: Touch\\calc(three)\nend: RefusedArrayInputLength\nRefusedArrayInputLength\\run()\n", 11) != 1
+            bad := bad + 1
+        Platform\text_code\line("group_arrays_count", 11)
+        if: RefusalsG\first\ask("include: \"<stddef.h>\"\n\n# control: two Arrays at the left of a group assignment and one value at the right: the counts differ, refused\nGroupArraysCount:\n    import: @layout\n    return: int\n    run:\n        a :[3]int [1 2 3]\n        b :[3]int [4 5 6]\n        (a b) := (7)\n        return: 0\nGroupArraysCount\\run()\n", 11) != 1
+            bad := bad + 1
+        Platform\text_code\line("refused_array_assign_longer", 11)
+        if: RefusalsG\first\ask("include: \"<stddef.h>\"\n\n# a shorter Array does not take a longer one by assignment\nRefusedArrayAssignLonger:\n    import: @layout\n    return: int\n    run:\n        two :[2]int [1 2]\n        three :[3]int [3 4 5]\n        two := three\n        return: two[0]\nend: RefusedArrayAssignLonger\nRefusedArrayAssignLonger\\run()\n", 11) != 1
+            bad := bad + 1
+        Platform\text_code\line("refused_throws_ring", 15)
+        if: RefusalsG\first\ask("# two lists that copy each other have no end: refused by name, and the look for them ends\nRingFirst:\n    return: int\n    go:\n        throws: copy(@(RingSecond\\go\\throws))\n        return: 1\n\nRingSecond:\n    return: int\n    go:\n        throws: copy(@(RingFirst\\go\\throws))\n        return: 2\n\nRefusedThrowsRing:\n    import: @layout\n    return: int\n    run:\n        return: RingFirst\\go()\nRefusedThrowsRing\\run()\n", 15) != 1
+            bad := bad + 1
+        Platform\text_code\line("refused_test_in_code", 16)
+        if: RefusalsG\first\ask("# a `test:` among the statements that returns 0 stops the build\nCheckInCodeZero:\n    import: @layout\n    positive:\n        x :int\n        return: int\n        run:\n            return: x < 0\n    counted:\n        value :int 3\n        return: int\n        take:\n            test: value @CheckInCodeZero\\positive\\run\n            return: value\n    return: int\n    run:\n        return: counted\\take()\nCheckInCodeZero\\run()\n", 16) != 1
+            bad := bad + 1
+        Platform\text_code\line("refused_test_throws", 16)
+        if: RefusalsG\first\ask("# an uncaught failure does not become a successful check (LMX_semantics :1466): the build stops, the failure named\nCheckThrows:\n    import: @layout\n    positive:\n        x :int\n        throws: Halt\n        return: int\n        run:\n            if: x > 0\n                throw: Halt()\n            return: 1\n    counted:\n        value :int 3\n        test: value @CheckThrows\\positive\\run\n        return: int\n        take:\n            return: value\n    return: int\n    run:\n        return: counted\\take()\nCheckThrows\\run()\n", 16) != 1
+            bad := bad + 1
+        Platform\text_code\line("refused_test_returns_two", 16)
+        if: RefusalsG\first\ask("# a check succeeds by 1 alone (LMX_semantics :1466): 2 is no success\nCheckTwo:\n    import: @layout\n    positive:\n        x :int\n        return: int\n        run:\n            return: x - 1\n    counted:\n        value :int 3\n        test: value @CheckTwo\\positive\\run\n        return: int\n        take:\n            return: value\n    return: int\n    run:\n        return: counted\\take()\nCheckTwo\\run()\n", 16) != 1
+            bad := bad + 1
+        Platform\text_code\line("refused_test_returns_minus", 16)
+        if: RefusalsG\first\ask("# a check succeeds by 1 alone (LMX_semantics :1466): -1 is no success, though its magnitude is 1\nCheckMinus:\n    import: @layout\n    positive:\n        x :int\n        return: int\n        run:\n            return: x - 4\n    counted:\n        value :int 3\n        test: value @CheckMinus\\positive\\run\n        return: int\n        take:\n            return: value\n    return: int\n    run:\n        return: counted\\take()\nCheckMinus\\run()\n", 16) != 1
+            bad := bad + 1
+        Platform\text_code\line("refused_test_requirement_two", 16)
+        if: RefusalsG\first\ask("# a check succeeds by 1 alone (LMX_semantics :1466): 2 from the check of a requirement\nRequirementTwo:\n    import: @layout\n    Model:\n        n :int 3\n        test: n @RequirementTwo\\positive\\run\n    positive:\n        x :int\n        return: int\n        run:\n            return: x - 1\n    get:\n        p :@Model\n        return: int\n        go:\n            return: p\\n\n    return: int\n    run:\n        a :@Model @Model\n        return: get\\go(a)\nRequirementTwo\\run()\n", 16) != 1
+            bad := bad + 1
+        Platform\text_code\line("refused_test_requirement_minus", 16)
+        if: RefusalsG\first\ask("# a check succeeds by 1 alone (LMX_semantics :1466): -1 from the check of a requirement\nRequirementMinus:\n    import: @layout\n    Model:\n        n :int 3\n        test: n @RequirementMinus\\positive\\run\n    positive:\n        x :int\n        return: int\n        run:\n            return: x - 4\n    get:\n        p :@Model\n        return: int\n        go:\n            return: p\\n\n    return: int\n    run:\n        a :@Model @Model\n        return: get\\go(a)\nRequirementMinus\\run()\n", 16) != 1
+            bad := bad + 1
+        Platform\text_code\line("refused_test_second", 16)
+        if: RefusalsG\first\ask("# a check succeeds by 1 alone (LMX_semantics :1466): the second of two checks fails\nCheckSecond:\n    import: @layout\n    positive:\n        x :int\n        return: int\n        run:\n            return: x > 0\n    second:\n        x :int\n        return: int\n        run:\n            return: x - 1\n    counted:\n        value :int 3\n        test: value @CheckSecond\\positive\\run\n        test: value @CheckSecond\\second\\run\n        return: int\n        take:\n            return: value\n    return: int\n    run:\n        return: counted\\take()\nCheckSecond\\run()\n", 16) != 1
+            bad := bad + 1
+        Platform\text_code\line("array_shorter", 11)
+        if: RefusalsG\first\ask("# a receiver of a written shape refuses a shorter source\nArrayShorter:\n    import: @layout\n    return: int\n    run:\n        a :[3]int [1 2 3]\n        b :[2]int [7 8]\n        a := b\n        return: 0\nArrayShorter\\run()\n", 11) != 1
+            bad := bad + 1
+        return: bad
+end: RefusalsG

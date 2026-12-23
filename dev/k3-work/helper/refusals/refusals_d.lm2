@@ -1,0 +1,90 @@
+include: "<stddef.h>"
+
+# RefusalsD: 15 rows of the table that expect a refusal (refused:N), each test file as the whole source text with its entry called at the
+# end, asked of sys.translate by first\ask: at least one error, and the number of the FIRST error is the table's N (the count of error
+# lines is printed, not compared). Printed per row: the case and its N, then the count of errors, the first error's number and its rule.
+# The result is the number of rows that do not answer so (0 = all match). Nothing is adjusted to a result.
+RefusalsD:
+    import: @layout
+    first:
+        source :@char
+        number :int
+        return: int
+        ask:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            text :@KernelLmx (cast: (@KernelLmx) Literal\arena_bytes_count\text(arena source Memory\text\measure(source)))
+            graph :@KernelLmx sys.fromLmx(arena text)
+            if: graph = 0
+                Platform\text_code\line("  no graph", 0)
+                return: 0
+            made :@KernelLmx sys.translate(graph)
+            if: made = 0 || graph\parent != 0
+                Platform\text_code\line("  no translation", 0)
+                return: 0
+            answer :@SysTranslateFields (cast: (@SysTranslateFields) made\storage)
+            if: answer\l1 != 0
+                Platform\text_code\line("  l1 not zero", 0)
+                return: 0
+            count :size_t length(answer\errors)
+            Platform\text_code\line("  errors", (cast: (int) count))
+            if: count = 0U
+                return: 0
+            slots :@@ (cast: (@@) answer\errors\storage)
+            first_error :@SysDiagnosticFields (cast: (@SysDiagnosticFields) (cast: (@KernelLmx) slots[0])\storage)
+            Platform\text_code\line("  first number", (cast: (int) first_error\fault))
+            Platform\text_code\line("  first rule", (cast: (int) first_error\rule))
+            if: first_error\fault != number || first_error\rule = 0
+                return: 0
+            return: 1
+    ---
+    return: int
+    run:
+        bad :int 0
+
+        Platform\text_code\line("refused_structure_element", 15)
+        if: RefusalsD\first\ask("# a copy into an element of an Array of Structures held by value is not written yet (15)\nRefusedStructureElement:\n    import: @layout\n    Model:\n        n :int 7\n    return: int\n    run:\n        xs :[2]Model\n        xs[1] := @Model\n        return: 0\nRefusedStructureElement\\run()\n", 15) != 1
+            bad := bad + 1
+        Platform\text_code\line("refused_prefix_address_pointer", 11)
+        if: RefusalsD\first\ask("# the value of a path is the field's value, here an int, which has no route into `@int`\nRefusedPrefixAddressPointer:\n    import: @layout\n    Cell:\n        holder:\n            fa :int 6\n        ---\n    ---\n    return: int\n    run:\n        pa :@int @Cell\\holder\\fa\n        return: 0\nRefusedPrefixAddressPointer\\run()\n", 11) != 1
+            bad := bad + 1
+        Platform\text_code\line("refused_repeated_group", 11)
+        if: RefusalsD\first\ask("# two Structures of one name at one level: a path that names it without an occurrence is refused (LMX_semantics :2118), neither the first nor the last is chosen\nRefusedRepeatedGroup:\n    import: @layout\n    Pair:\n        x :int 1\n    ---\n    Pair:\n        x :int 2\n    ---\n    return: int\n    run:\n        return: Pair\\x\nRefusedRepeatedGroup\\run()\n", 11) != 1
+            bad := bad + 1
+        Platform\text_code\line("refused_repeated_module", 11)
+        if: RefusalsD\first\ask("# two modules of one name, each under its own `immutable:`, are still a repeated name: the modifier's word is not counted, the names under it are\nimmutable:\n    Mirror:\n        x :int 1\n---\nimmutable:\n    Mirror:\n        x :int 2\n---\nRefusedRepeatedModule:\n    import: @layout\n    return: int\n    run:\n        return: Mirror\\x\nRefusedRepeatedModule\\run()\n", 11) != 1
+            bad := bad + 1
+        Platform\text_code\line("refused_unknown_type_input", 11)
+        if: RefusalsD\first\ask("# a TYPE word that names nothing is refused by the name, not left to the C compiler\nRefusedUnknownTypeInput:\n    import: @layout\n    taken:\n        given :Widget\n        return: int\n        of:\n            return: 0\n    return: int\n    run:\n        return: taken\\of(1)\nRefusedUnknownTypeInput\\run()\n", 11) != 1
+            bad := bad + 1
+        Platform\text_code\line("refused_unknown_type_pointer", 11)
+        if: RefusalsD\first\ask("# a TYPE word that names nothing is refused by the name where a pointer local is written, not left to the C compiler\nRefusedUnknownTypePointer:\n    import: @layout\n    return: int\n    run:\n        p :@Widget 0\n        return: 0\nRefusedUnknownTypePointer\\run()\n", 11) != 1
+            bad := bad + 1
+        Platform\text_code\line("int_pow", 15)
+        if: RefusalsD\first\ask("# matrix cell: form pow (binary ** (compound sign): refused:15 until the author answers (LMX_blog/q/current/power-numeric-contract-20261222.md)), operand of the column L (a literal); int; generated by gen_cells.py\nCell:\n    import: @layout\n    return: int\n    holder:\n        fa :int 6\n        fb :int 4\n        fc :int 3\n        fi :int 2\n    getA:\n        return: int\n        value:\n            return: 6\n    getB:\n        return: int\n        value:\n            return: 4\n    getC:\n        return: int\n        value:\n            return: 3\n    getI:\n        return: int\n        value:\n            return: 2\n    id:\n        ida :int\n        return: int\n        form:\n            return: ida\n    calc:\n        return: 6 ** 4\n    run:\n        value :int Cell\\calc()\n        Platform\\text_code\\line(\"matrix value\" value)\n        return: 0\nCell\\run()\n", 15) != 1
+            bad := bad + 1
+        Platform\text_code\line("double_pow", 15)
+        if: RefusalsD\first\ask("# double matrix cell: form dpow (binary ** (42.25; the books have it for numbers)), operand of the column L (a literal); double; generated by gen_pointer_double.py\nCell:\n    import: @layout\n    return: int\n    holder:\n        fa :double 6.5\n        fb :double 2.0\n        fc :double 1.5\n        fi :double 2.0\n        tag:\n            return: int\n            value:\n                return: 1\n    getA:\n        return: double\n        value:\n            return: 6.5\n    getB:\n        return: double\n        value:\n            return: 2.0\n    getC:\n        return: double\n        value:\n            return: 1.5\n    getI:\n        return: double\n        value:\n            return: 2.0\n    id:\n        ida :int\n        return: int\n        form:\n            return: ida\n    calc:\n        d :double 6.5 ** 2.0\n        if: d = 42.25\n            return: 6\n        return: 112\n    run:\n        value :int Cell\\calc()\n        Platform\\text_code\\line(\"matrix value\" value)\n        return: 0\nCell\\run()\n", 15) != 1
+            bad := bad + 1
+        Platform\text_code\line("refused_computed_default_address", 15)
+        if: RefusalsD\first\ask("include: \"<stddef.h>\"\n\n# the address of a method whose input has a computed declared value is not written yet: a reference would have to pass the mask of the inputs left out\nLib:\n    import: @layout\n    Entry :: @(Lib\\signature)\n    signature:\n        return: int\n    ---\n    rows:\n        base :int 10\n        given :int (base + 1)\n        return: int\n        total:\n            return: given\n    ---\nRefusedComputedDefaultAddress:\n    import: @layout\n    return: int\n    run:\n        target :@Lib\\Entry @(Lib\\rows\\total)\n        return: 0\nRefusedComputedDefaultAddress\\run()\n", 15) != 1
+            bad := bad + 1
+        Platform\text_code\line("arrays_growth_int_m07", 11)
+        if: RefusalsD\first\ask("# single row of the forms of Arrays and Structures: refused by the translator: the sys operations are not written in this slice (section 7l); the translator must refuse it; generated by gen_forms_arrays.py (haiku, 23 Dec 2026)\nCell:\n    import: @layout\n    Model:\n        n :int 7\n        m :int 1\n    ---\n    return: int\n    calc:\n        arr :[]int [6 4 3]\n        sys.resize(arr,5)\n        return: length(arr)\n    run:\n        value :int Cell\\calc()\n        Platform\\text_code\\line(\"matrix value\" value)\n        return: 0\nCell\\run()\n", 11) != 1
+            bad := bad + 1
+        Platform\text_code\line("arrays_growth_pointer_m14", 11)
+        if: RefusalsD\first\ask("# single row of the forms of Arrays and Structures: refused by the translator: the sys operations are not written in this slice (section 7l); the translator must refuse it; generated by gen_forms_arrays.py (haiku, 23 Dec 2026)\nCell:\n    import: @layout\n    Model:\n        n :int 7\n        m :int 1\n    ---\n    return: int\n    calc:\n        arr :[]int [6 4 3]\n        p :@int @arr[1]\n        sys.resize(arr,5)\n        return: p@\n    run:\n        value :int Cell\\calc()\n        Platform\\text_code\\line(\"matrix value\" value)\n        return: 0\nCell\\run()\n", 11) != 1
+            bad := bad + 1
+        Platform\text_code\line("arrays_growth_structure_m20", 11)
+        if: RefusalsD\first\ask("# single row of the forms of Arrays and Structures: refused by the translator: the sys operations are not written in this slice (section 7l); the translator must refuse it; generated by gen_forms_arrays.py (haiku, 23 Dec 2026)\nCell:\n    import: @layout\n    Model:\n        n :int 7\n        m :int 1\n    ---\n    return: int\n    calc:\n        xs :[]Model\n        sys.resize(xs,2)\n        xs[0]\\n := 6\n        sys.resize(xs,3)\n        return: xs[0]\\n\n    run:\n        value :int Cell\\calc()\n        Platform\\text_code\\line(\"matrix value\" value)\n        return: 0\nCell\\run()\n", 11) != 1
+            bad := bad + 1
+        Platform\text_code\line("arrays_pointer_depth_m11", 15)
+        if: RefusalsD\first\ask("# single row of the forms of Arrays and Structures: refused by the translator: a form is not written yet: array_of_structure pp; the translator must refuse it; generated by gen_forms_arrays.py (haiku, 23 Dec 2026)\nCell:\n    import: @layout\n    Model:\n        n :int 7\n        m :int 1\n    ---\n    return: int\n    calc:\n        arr :[]int [6 4 3]\n        p :@int @arr[2]\n        pp :@(2)int @p\n        return: (pp@)@\n    run:\n        value :int Cell\\calc()\n        Platform\\text_code\\line(\"matrix value\" value)\n        return: 0\nCell\\run()\n", 15) != 1
+            bad := bad + 1
+        Platform\text_code\line("control_calls_c04", 15)
+        if: RefusalsD\first\ask("# single row of the control and call forms: until_once; generated by gen_control_calls.py (haiku, 23 Dec 2026)\nControlCalls:\n    import: @layout\n    return: int\n    c04:\n        n :int 0\n        ---\n            n := n + 1\n        until: n > 0\n        return: n\n    run:\n        value :int ControlCalls\\c04()\n        Platform\\text_code\\line(\"matrix value\", value)\n        if: value != 1\n            return: 1\n        return: 0\nControlCalls\\run()\n", 15) != 1
+            bad := bad + 1
+        Platform\text_code\line("control_calls_c09", 15)
+        if: RefusalsD\first\ask("# single row of the control and call forms: nested_owner_places; generated by gen_control_calls.py (haiku, 23 Dec 2026)\nControlCalls:\n    import: @layout\n    return: int\n    c09:\n        t :int 3\n        inner:\n            return: t\n        return: inner()\n    run:\n        value :int ControlCalls\\c09()\n        Platform\\text_code\\line(\"matrix value\", value)\n        if: value != 3\n            return: 1\n        return: 0\nControlCalls\\run()\n", 15) != 1
+            bad := bad + 1
+        return: bad
+end: RefusalsD

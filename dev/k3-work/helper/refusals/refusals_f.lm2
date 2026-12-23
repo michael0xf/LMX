@@ -1,0 +1,90 @@
+include: "<stddef.h>"
+
+# RefusalsF: 15 rows of the table that expect a refusal (refused:N), each test file as the whole source text with its entry called at the
+# end, asked of sys.translate by first\ask: at least one error, and the number of the FIRST error is the table's N (the count of error
+# lines is printed, not compared). Printed per row: the case and its N, then the count of errors, the first error's number and its rule.
+# The result is the number of rows that do not answer so (0 = all match). Nothing is adjusted to a result.
+RefusalsF:
+    import: @layout
+    first:
+        source :@char
+        number :int
+        return: int
+        ask:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            text :@KernelLmx (cast: (@KernelLmx) Literal\arena_bytes_count\text(arena source Memory\text\measure(source)))
+            graph :@KernelLmx sys.fromLmx(arena text)
+            if: graph = 0
+                Platform\text_code\line("  no graph", 0)
+                return: 0
+            made :@KernelLmx sys.translate(graph)
+            if: made = 0 || graph\parent != 0
+                Platform\text_code\line("  no translation", 0)
+                return: 0
+            answer :@SysTranslateFields (cast: (@SysTranslateFields) made\storage)
+            if: answer\l1 != 0
+                Platform\text_code\line("  l1 not zero", 0)
+                return: 0
+            count :size_t length(answer\errors)
+            Platform\text_code\line("  errors", (cast: (int) count))
+            if: count = 0U
+                return: 0
+            slots :@@ (cast: (@@) answer\errors\storage)
+            first_error :@SysDiagnosticFields (cast: (@SysDiagnosticFields) (cast: (@KernelLmx) slots[0])\storage)
+            Platform\text_code\line("  first number", (cast: (int) first_error\fault))
+            Platform\text_code\line("  first rule", (cast: (int) first_error\rule))
+            if: first_error\fault != number || first_error\rule = 0
+                return: 0
+            return: 1
+    ---
+    return: int
+    run:
+        bad :int 0
+
+        Platform\text_code\line("group_structure_count", 11)
+        if: RefusalsF\first\ask("include: \"<stddef.h>\"\n\n# the control of group_structure: a Structure of two fields takes no Structure of three\nGroupStructureCount:\n    import: @layout\n    A:\n        x :int 1\n        y :int 2\n    B:\n        x :int 7\n        y :int 8\n        z :int 9\n    return: int\n    run:\n        A := B\n        return: 0\nGroupStructureCount\\run()\n", 11) != 1
+            bad := bad + 1
+        Platform\text_code\line("refused_throw_undeclared", 11)
+        if: RefusalsF\first\ask("# a method lists Missing in throws: but throws NotChosen, which its list does not name; run catches Missing, so the call is not the fault and the translator refuses this file with 11 (S:1673, errors: a throw: of a name that is not in the method's throws)\nRefusedThrowUndeclared:\n    Failing:\n        return: int\n        fail:\n            throws: Missing\n            throw: NotChosen()\n    ---\n    return: int\n    run:\n        int: value := 0\n        catch:\n            Missing:\n                value := 1\n        Failing\\fail()\n        return: 42\nRefusedThrowUndeclared\\run()\n", 11) != 1
+            bad := bad + 1
+        Platform\text_code\line("refused_throws_unhandled", 11)
+        if: RefusalsF\first\ask("# a method declares NotChosen in throws: and throws it; run calls it and neither catches nor declares NotChosen, so the translator refuses this file with 11 (S:1673, errors)\nRefusedThrowsUnhandled:\n    Failing:\n        return: int\n        fail:\n            throws: NotChosen\n            throw: NotChosen()\n    ---\n    return: int\n    run:\n        Failing\\fail()\n        return: 42\nRefusedThrowsUnhandled\\run()\n", 11) != 1
+            bad := bad + 1
+        Platform\text_code\line("refused_catch_twice", 11)
+        if: RefusalsF\first\ask("# two catch containers, each with a handler of Missing, stand at one block level of run with no fence between them, so Missing has two handlers at that level; the translator refuses this file with 11 (S:1703, errors: two handlers of one name at one block level)\nRefusedCatchTwice:\n    Failing:\n        return: int\n        fail:\n            throws: Missing\n            throw: Missing()\n    ---\n    return: int\n    run:\n        int: value := 0\n        catch:\n            Missing:\n                value := 1\n        Failing\\fail()\n        catch:\n            Missing:\n                value := 2\n        return: value\nRefusedCatchTwice\\run()\n", 11) != 1
+            bad := bad + 1
+        Platform\text_code\line("refused_unset_local", 11)
+        if: RefusalsF\first\ask("include: \"<stddef.h>\"\n\n# a local declared with no value and read before anything gives it one is refused by its name (LMX_semantics :3522, :3644)\nRefusedUnsetLocal:\n    import: @layout\n    return: int\n    run:\n        a :int\n        b :int a\n        return: b\nRefusedUnsetLocal\\run()\n", 11) != 1
+            bad := bad + 1
+        Platform\text_code\line("refused_unset_group", 11)
+        if: RefusalsF\first\ask("include: \"<stddef.h>\"\n\n# the author's row (LMX_semantics :3637): a name of a type block with no value, read by the next one\nRefusedUnsetGroup:\n    import: @layout\n    return: int\n    run:\n        x :int 5\n        if: x = 5\n            int: missing seen := missing\n        return: x\nRefusedUnsetGroup\\run()\n", 11) != 1
+            bad := bad + 1
+        Platform\text_code\line("refused_unset_branch", 11)
+        if: RefusalsF\first\ask("include: \"<stddef.h>\"\n\n# a read of a local with no value inside a branch is a read: refused\nRefusedUnsetBranch:\n    import: @layout\n    return: int\n    run:\n        a :int\n        if: 1 = 1\n            return: a\n        return: 0\nRefusedUnsetBranch\\run()\n", 11) != 1
+            bad := bad + 1
+        Platform\text_code\line("group_occurrence_missing", 11)
+        if: RefusalsF\first\ask("include: \"<stddef.h>\"\n\n# block 109: the same S, read at occurrence 2, which S does not have. expect: refused (no such occurrence)\nGroupOccurrenceMissing:\n    import: @layout\n    return: int\n    run:\n        S :@ (\n            field :int 10\n            7\n            field :int 20\n            7\n        )\n        selected :int S\\(2)field\n        return: 0\nGroupOccurrenceMissing\\run()\n", 11) != 1
+            bad := bad + 1
+        Platform\text_code\line("group_occurrence_types", 15)
+        if: RefusalsF\first\ask("include: \"<stddef.h>\"\n\n# block 109: S has two fields `field` of different TYPEs (int, char) and the occurrence is a variable, so the TYPE is not known.\n# expect: not written yet (the exit of the forms that are not written yet)\nGroupOccurrenceTypes:\n    import: @layout\n    return: int\n    run:\n        S :@ (\n            field :int 10\n            field :char 'a'\n        )\n        i :size_t 1\n        selected :int S\\(i)field\n        return: 0\nGroupOccurrenceTypes\\run()\n", 15) != 1
+            bad := bad + 1
+        Platform\text_code\line("refused_throws_value_many", 11)
+        if: RefusalsF\first\ask("# tests/refused_throws_value_many.lm2: a throw with two values into a catch that has one place (texts' page 4, section A, row 8). S 10.3.2 maps the payload to the container's DATA as an ordinary call maps its arguments; more values than places is refused into errors: refused:11.\ninclude: \"<stddef.h>\"\n\nManyValues:\n    return: int\n    fail:\n        throws: Bad\n        throw: Bad((1), (2))\n\nRefusedThrowsValueMany:\n    import: @layout\n    return: int\n    run:\n        got :int 0\n        ---\n            catch:\n                value :int\n                Bad:\n                    got := value\n            ---\n            ManyValues\\fail()\n        return: 0\nRefusedThrowsValueMany\\run()\n", 11) != 1
+            bad := bad + 1
+        Platform\text_code\line("refused_throws_missing", 11)
+        if: RefusalsF\first\ask("# a handler that reads a place of its catch the failure gives no value to is refused (html LMX_semantics, 10.3.3: «`required` and actual use determine the obligation»)\nMissingSource:\n    return: int\n    fail:\n        throws: Empty\n        throw: Empty()\n\nRefusedThrowsMissing:\n    import: @layout\n    return: int\n    run:\n        seen :int 0\n        seen := MissingSource\\fail()\n        catch:\n            shown :int\n            Empty:\n                seen := shown\n        return: seen\nRefusedThrowsMissing\\run()\n", 11) != 1
+            bad := bad + 1
+        Platform\text_code\line("array_to_c", 11)
+        if: RefusalsF\first\ask("include: \"<stddef.h>\"\ninclude: \"<string.h>\"\n\n# tests/array_to_c.lm2 (examples, 23 December 2026): an ARRAY handed BARE to a C function, `text :[8]char \"abc\"` into `c.strcmp(text \"abc\")`.\n# The translator refuses it: exit 15 (refused:15). The decimal tests pass a char array to a C function as `@text[0]`, the pointer to its\n# first element. run returns 0 where the text is \"abc\", else 1 (not reached while the array is refused).\n\nArrayToC:\n    import: @layout\n    return: int\n    run:\n        text :[8]char \"abc\"\n        if: c.strcmp(text \"abc\") != 0\n            return: 1\n        return: 0\nArrayToC\\run()\n", 11) != 1
+            bad := bad + 1
+        Platform\text_code\line("refused_unset_after_block", 11)
+        if: RefusalsF\first\ask("include: \"<stddef.h>\"\n\n# the write of an inner place of the same name gives the outer place nothing\nRefusedUnsetAfterBlock:\n    import: @layout\n    ---\n    return: int\n    run:\n        a :int\n        if: 1 = 1\n            a :int\n            a := 2\n        return: a\nRefusedUnsetAfterBlock\\run()\n", 11) != 1
+            bad := bad + 1
+        Platform\text_code\line("refused_throws_while", 15)
+        if: RefusalsF\first\ask("include: \"<stddef.h>\"\n# refused_throws_while (texts' page 4, section B): a failing call in the condition of while:, while: read() > 0, stays refused with 15 for now, because the condition is computed again on every round (the design, dev/k3-work/texts/forms/4-THROWS-CATCH.md, Slices). Never run.\n# The state, left, is in ThrowsWhileState, a Structure of its own without methods (mac-opus, 23 December 2026).\n# Expected: refused:15 at the while: condition. The tool may name the throws and catch lines first, which are also unwritten today.\nThrowsWhileState:\n    left :int 3\n\nThrowsWhile:\n    return: int\n    Source:\n        return: int\n        read:\n            throws: Unavailable\n            if: ThrowsWhileState\\left = 0\n                throw: Unavailable()\n            return: ThrowsWhileState\\left\n    run:\n        int: count := 0\n        ---\n            while: Source\\read() > 0\n                count := count + 1\n                ThrowsWhileState\\left := ThrowsWhileState\\left - 1\n            catch:\n                Unavailable:\n                    count := count + 100\n        ---\n        return: count\nThrowsWhile\\run()\n", 15) != 1
+            bad := bad + 1
+        Platform\text_code\line("refused_throws_unsure", 15)
+        if: RefusalsF\first\ask("# a call that can fail where the expression may leave it uncomputed, on the right of `||`, is not written yet (dev/k3-work/texts/forms/4-THROWS-CATCH.md, slice 4); on the left of it, or as an operand that is always computed, it is\nUnsureSource:\n    return: int\n    fail:\n        throws: Lost\n        throw: Lost()\n\nRefusedThrowsUnsure:\n    import: @layout\n    return: int\n    run:\n        x :int 1\n        seen :int 0\n        x := x || UnsureSource\\fail()\n        catch:\n            Lost:\n                seen := 1\n        return: seen\nRefusedThrowsUnsure\\run()\n", 15) != 1
+            bad := bad + 1
+        return: bad
+end: RefusalsF

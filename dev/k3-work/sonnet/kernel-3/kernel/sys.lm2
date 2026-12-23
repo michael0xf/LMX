@@ -25,6 +25,10 @@ immutable:
             if: arena = 0 || operand = 0
                 return: 0
             return: Writer\arena_structure\text(arena operand)
+        # The end of the current turn (html/LMX_semantics 17.7): exits to the ordinary boundary of the turn through every nested call; no `catch` meets it, and the call does not return to its site.
+        endturn:
+            Thread\turn_to_int\end()
+            return: 0
         # `sys.translate(@S)` (LMX_semantics :3778): the diagnostics of the calls of the Structure S, an ordinary Structure with `l1` and `errors`; each row of `errors` holds rule, node and
         # its number (11 a refusal, 14 a fault of the translator, 15 not written yet). `l1` is empty in this slice. Written with S alone: the translator gives the arena of the current Thread
         # for `arena`. A refused source is told by `errors`, never by 0, and nothing is printed or run; 0 where no operand was given or memory is short (kernel/translator.lm2)

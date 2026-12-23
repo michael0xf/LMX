@@ -190,6 +190,9 @@ immutable:
             mark_first :@KernelChunk
             mark_used :size_t, mark_owned :size_t
             pages :@KernelPages
+            # how many cells of the root of the program compiled in this arena, from the first, are the system's: what `components` of its recipe gave (kernel/tool.lm2). 0: nobody told it, and no
+            # loop carries the check of `running`
+            system_end :size_t
             # the capacity of the last chunk of the arena's own size that was taken from the heap, 0 before the first: what the next one doubles (kernel/arena.lm2). A
             # chunk made for one large object does not count, nor does a joined chunk
             grown :size_t
@@ -278,6 +281,8 @@ immutable:
             requests :@size_t
             # the Thread that was current when this Thread was entered: leave gives it back, so no arena is released under a current Thread
             entered_from :@@
+            # the landing point of the turn that runs (a jmp_buf of the method that entered it), which sys.endturn leaps to; 0 between turns
+            landing :@@
             # the launch record of the first build (ExecutorSettingsFields: the arguments and the environment), which the stub sets
             # before it calls R0 and R0 reads. It is a runtime value, not an argument of the program and not a field of its graph:
             # when mail exists the same record comes as an ordinary Message and the field goes. The Thread may keep it to its end:

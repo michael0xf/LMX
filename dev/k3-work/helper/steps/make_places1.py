@@ -282,6 +282,7 @@ GROUPS = r'''    state_places_get:
         ensure:
             list :@PlaceList Walk\state_places_get\get(state container)
             if: list = 0
+                Walk\state_places_memory\print(state container)
                 return: 0
             if: list\built != 0
                 return: list
@@ -293,6 +294,7 @@ GROUPS = r'''    state_places_get:
             state\rule := saved_rule
             state\ambiguous := saved_ambiguous
             if: status_built != 0
+                Walk\state_places_memory\print(state container)
                 return: 0
             list\built := 1
             return: list
@@ -665,6 +667,15 @@ GROUPS = r'''    state_places_get:
                     state\places_mode := 2
             if: state\places_mode != 2
                 return: 0
+            entries_total :size_t 0U
+            bytes_total :size_t state\places_room * sizeof(@)
+            at :size_t 0U
+            while: at < state\places_room
+                if: state\places[at] != 0
+                    listed :@PlaceList (cast: (@PlaceList) state\places[at])
+                    entries_total := entries_total + listed\count
+                    bytes_total := bytes_total + listed\room * sizeof(PlaceEntry) + sizeof(PlaceList)
+                at := at + 1U
             text :@LowerText LowerOut\to_ref_text\new()
             if: text = 0
                 return: 0
@@ -680,7 +691,33 @@ GROUPS = r'''    state_places_get:
             LowerOut\text_number_to_int\write(text state\places_name_diffs)
             LowerOut\text_word_to_int\add(text ", traces ")
             LowerOut\text_number_to_int\write(text state\places_traces)
+            LowerOut\text_word_to_int\add(text "; rows ")
+            LowerOut\text_number_to_int\write(text state\places_count)
+            LowerOut\text_word_to_int\add(text ", entries ")
+            LowerOut\text_number_to_int\write(text entries_total)
+            LowerOut\text_word_to_int\add(text ", bytes ")
+            LowerOut\text_number_to_int\write(text bytes_total)
             LowerOut\text_word_to_int\add(text " (counted to the end of the walk)")
+            LowerOut\text_char_to_int\put(text '\n')
+            Platform\stream_bytes_count\write(c.stderr text\bytes text\used)
+            LowerOut\text_to_int\release(text)
+            return: 0
+    state_places_memory:
+        state :@WalkState
+        container :@KernelLmx
+        return: int
+        # one line on the error output when the list of the places of a container cannot be made for want of memory: the product
+        # too, so that a refusal of memory of the walk is told from every other one (fable_pc, 22 December)
+        print:
+            arena :@KernelArena state\arena
+            text :@LowerText LowerOut\to_ref_text\new()
+            if: text = 0
+                return: 0
+            LowerOut\text_word_to_int\add(text "places ")
+            name :@KernelLmx Names\arena_address\lookup(arena (cast: (@) container))
+            if: name != 0
+                LowerOut\text_lmx_to_int\add(text name)
+            LowerOut\text_word_to_int\add(text ": no memory for the list of places")
             LowerOut\text_char_to_int\put(text '\n')
             Platform\stream_bytes_count\write(c.stderr text\bytes text\used)
             LowerOut\text_to_int\release(text)

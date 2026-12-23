@@ -2149,6 +2149,7 @@ Walk:
         ensure:
             list :@PlaceList Walk\state_places_get\get(state container)
             if: list = 0
+                Walk\state_places_memory\print(state container)
                 return: 0
             if: list\built != 0
                 return: list
@@ -2160,6 +2161,7 @@ Walk:
             state\rule := saved_rule
             state\ambiguous := saved_ambiguous
             if: status_built != 0
+                Walk\state_places_memory\print(state container)
                 return: 0
             list\built := 1
             return: list
@@ -2195,6 +2197,26 @@ Walk:
             Memory\address\free(index\os_cells)
             Memory\address\free(index\import_cells)
             Memory\address\free((cast: (@) index))
+            return: 0
+    state_places_memory:
+        state :@WalkState
+        container :@KernelLmx
+        return: int
+        # one line on the error output when the list of the places of a container cannot be made for want of memory: the product
+        # too, so that a refusal of memory of the walk is told from every other one (fable_pc, 22 December)
+        print:
+            arena :@KernelArena state\arena
+            text :@LowerText LowerOut\to_ref_text\new()
+            if: text = 0
+                return: 0
+            LowerOut\text_word_to_int\add(text "places ")
+            name :@KernelLmx Names\arena_address\lookup(arena (cast: (@) container))
+            if: name != 0
+                LowerOut\text_lmx_to_int\add(text name)
+            LowerOut\text_word_to_int\add(text ": no memory for the list of places")
+            LowerOut\text_char_to_int\put(text '\n')
+            Platform\stream_bytes_count\write(c.stderr text\bytes text\used)
+            LowerOut\text_to_int\release(text)
             return: 0
     state_places_forget:
         state :@WalkState

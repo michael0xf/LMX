@@ -1,5 +1,0 @@
-tls:
-    lmx_thread_current :@ 0
-    # the lowest address of the stack of this thread of the system, asked once (Platform\stack_left)
-    lmx_stack_low :@ 0
-sys.c\tls:

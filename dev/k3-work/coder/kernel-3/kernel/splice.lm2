@@ -4,7 +4,7 @@ include: "<stddef.h>"
 # of a unit's C stands behind a mark, one comment line that the writer of the C writes before it: what the piece is, the name of its function, and whether the function
 # takes the pointer to the graph. A piece runs from its mark to the next. The join reads the marks only, nothing of the C. A method of the kernel is taken as the C the
 # tool was compiled from has it: every function that text defines stands in the product as written there, except the product's own, the root's code and the module
-# Carried; a function it does not define stands as the product's translation has it. The words of a mark are spelled here and nowhere else: the writer writes them by
+# Imprint; a function it does not define stands as the product's translation has it. The words of a mark are spelled here and nowhere else: the writer writes them by
 # this module and the join reads them by it.
 immutable:
     Splice:
@@ -134,31 +134,6 @@ immutable:
                     at := Splice\text_count_start_to_size_t\line(text count at)
                 return: at
         ---
-        text_count_to_int_alone:
-            text :@char
-            count :size_t
-            return: int
-            # 1 where the module Carried of the text answers 1: the part stands alone, and no text is read after it
-            alone:
-                at :size_t 0U
-                while: at < count
-                    next :size_t Splice\text_count_start_to_size_t_item\item(text count at)
-                    k :size_t at
-                    carried :int 0
-                    while: k + 7U <= next && k < at + 60U
-                        if: Memory\left_right_count\compare(text + k "Carried" 7U) = 0
-                            carried := 1
-                        k := k + 1U
-                    if: carried != 0
-                        k := at
-                        while: k + 9U <= next
-                            if: Memory\left_right_count\compare(text + k "return(1)" 9U) = 0 || Memory\left_right_count\compare(text + k "return: 1" 9U) = 0
-                                return: 1
-                            k := k + 1U
-                        return: 0
-                    at := next
-                return: 0
-        ---
         text_count_to_size_t:
             text :@char
             count :size_t
@@ -176,11 +151,11 @@ immutable:
             text :@char
             size_t: start end
             return: int
-            # 1 where the item is a module that stands in a product's place by nature: the module Carried or Imprint, named within its first sixty bytes
+            # TRANSITIONAL, while the recipe of the kernel's own binary names `imprint:`: 1 where the item is the module Imprint, the class in the tool and the stand-in in a product
             own_item:
                 at :size_t start
                 while: at + 7U <= end && at < start + 60U
-                    if: Memory\left_right_count\compare(text + at "Carried" 7U) = 0 || Memory\left_right_count\compare(text + at "Imprint" 7U) = 0
+                    if: Memory\left_right_count\compare(text + at "Imprint" 7U) = 0
                         return: 1
                     at := at + 1U
                 return: 0
@@ -192,7 +167,7 @@ immutable:
             right_count :size_t
             items :size_t
             return: int
-            # 1 where the first items items of the root are the same in both texts, byte for byte, the modules of a product's own apart: each stands in both, one item for one
+            # 1 where the first items items of the root are the same in both texts, byte for byte, the module Imprint apart: it stands in both, one item for one
             same:
                 i :size_t 0U
                 size_t: a := 0U, b := 0U
@@ -212,6 +187,7 @@ immutable:
         arena_root_text_size_table_count_to_int:
             arena :@KernelArena
             root :@KernelLmx
+            carries :int
             text :@@char
             size :@size_t
             table :@@size_t
@@ -219,7 +195,7 @@ immutable:
             return: int
             # WHAT OF THE GRAPH AT root THE C OF THE RUNNING PROGRAM HOLDS ALREADY. Every condition of taking a method as written stands here. The C and the text stand beside the
             # program under its name (the ending .c and .lmx); the first line of the C says the length and the FNV-1a of that text and how many items of its root are not the program
-            # file's; the graph's text has those same cells first, the modules Carried and Imprint apart, and is not that whole text; a product that stands on its part takes
+            # file's; the graph's text has those same cells first, the module Imprint apart, and is not that whole text; it takes
             # nothing. Where all holds, the C through text and size and the table of its pieces through table and count (the asker frees both); elsewhere count is 0, and where
             # the C is there and a condition fails, one line says which. 0, or 1 where memory is short
             held:
@@ -227,6 +203,11 @@ immutable:
                 size@ := 0U
                 table@ := 0
                 count@ := 0U
+                # a product that carries a part of its graph (its recipe names `imprint:`) has the part made from the reads of the walk: a method taken as written
+                # notes none, so nothing is taken. TRANSITIONAL: the recipe of the kernel's own binary alone names it, and with it this condition leaves
+                if: carries != 0
+                    Platform\text\line("every method is walked, for: the product carries a part of its graph")
+                    return: 0
                 thread :@KernelLmx Thread\ref_lmx\current()
                 if: thread = 0
                     return: 0
@@ -288,9 +269,7 @@ immutable:
                         why := "the graph has no text to compare"
                     else:
                         graph_text :@char (cast: (@char) written\storage)
-                        if: Splice\text_count_to_int_alone\alone(graph_text length(written)) != 0
-                            why := "the product stands on its part"
-                        if: why = 0 && length(written) = stored_size && Memory\left_right_count\compare(graph_text stored stored_size) = 0
+                        if: length(written) = stored_size && Memory\left_right_count\compare(graph_text stored stored_size) = 0
                             why := "the program is the tool itself"
                         if: why = 0 && Splice\left_count_right_count_items_to_int\same(stored stored_size graph_text length(written) items) = 0
                             why := "the kernel of the graph is not the program's own"
@@ -409,13 +388,13 @@ immutable:
             text :@char
             row :@size_t
             return: int
-            # 1 where the function of the piece is the product's by nature: the root's code, or the module Carried
+            # 1 where the function of the piece is the product's by nature: the root's code, or the module Imprint (TRANSITIONAL, as own_item above)
             own:
                 length :size_t row[Splice\word\named]
                 at :size_t row[Splice\word\name]
                 if: length > 11U && Memory\left_right_count\compare(text + at "l_R0_R0_R0_" 11U) = 0
                     return: 1
-                return: (cast: (int) (length > 10U && Memory\left_right_count\compare(text + at "l_Carried_" 10U) = 0))
+                return: (cast: (int) (length > 10U && Memory\left_right_count\compare(text + at "l_Imprint_" 10U) = 0))
         ---
         text_table_count_name_length_to_int:
             text :@char

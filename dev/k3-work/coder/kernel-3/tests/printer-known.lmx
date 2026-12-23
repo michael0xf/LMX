@@ -1,3 +1,0 @@
-# The sources whose graph the writer refuses, or whose written text the Reader refuses (tests/printer.lm2), one Structure for each kind: the form, the sentence that says
-# it is not written yet, and the sources. The check is red for a refusal that is not here and for a source that is no longer refused.
-known:

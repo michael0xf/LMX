@@ -49,3 +49,24 @@ Then count again with the kernel's modules in the graph, so that the 180 and the
 3. Strings, non-integer results and floats are expected to be ONE widening of `loaded` and `stored` by the TYPE's family and the conversion table. If they cannot be one,
    say why before writing the second.
 - «No value»: the words name the read of a place that holds no value; it stays a refusal at run (within the limit of :1435), not a form to write.
+
+## The second count (06:50, after steps 1 to 3; the kernel's modules joined to each file)
+
+**1488 bodies** (groups are no longer counted as bodies: the first count took a group that describes its result for one, about 1050 false bodies), **425 reach `return`**.
+
+| bodies | what stops there |
+| ---: | --- |
+| 214 | **formals declared as a block** (`@KernelLmx: service letter`) are not counted as inputs: «more arguments than the method has inputs» at a path call |
+| 183 | a place of this TYPE |
+| 167 | a dereference of a null pointer (the count's zero arguments, an artefact) |
+| 105 | a call into C or a built-in: `c.strlen` 42, `c.lmx_thread_current` 29, `c.getenv` 21, `length` 11, `c.strtod` 2 (slice 2, the native call) |
+| 69 | a write to what is no place of an activation |
+| 51 | a path call not found |
+| 45 | a result that is no integer and no pointer |
+| 34 | a path that names no one value |
+| 24 + 23 | a cast to this TYPE; a value that is no integer |
+| 16 + 14 | an address of this form; an operation of this sign |
+
+Written since the first count: comments, «no value», locals with no value, block declarations in CODE, imported TYPE names (the walk's lookup), strings, casts, callees and paths
+through `immutable:` blocks. **Next: the block formals.**
+

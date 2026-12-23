@@ -5195,7 +5195,21 @@ immutable:
                     if: graph_written != 0
                         LowerOut\text_to_int\release(element_text)
                         return: graph_written
-                    if: LowerOut\text_word_to_int\add(text ", ") != 0 || (by_value = 0 && (LowerOut\text_number_to_int\write(text levels) != 0 || LowerOut\text_word_to_int\add(text "U, ") != 0)) || LowerOut\text_word_to_int\add(text "lm_a") != 0 || LowerOut\text_number_to_int\write(text serial) != 0 || LowerOut\text_word_to_int\add(text ", ") != 0 || LowerOut\text_number_to_int\write(text count) != 0 || LowerOut\text_word_to_int\add(text "U)\n") != 0
+                    if: LowerOut\text_word_to_int\add(text ", ") != 0 || (by_value = 0 && (LowerOut\text_number_to_int\write(text levels) != 0 || LowerOut\text_word_to_int\add(text "U, ") != 0)) || LowerOut\text_word_to_int\add(text "lm_a") != 0 || LowerOut\text_number_to_int\write(text serial) != 0 || LowerOut\text_word_to_int\add(text ", ") != 0
+                        LowerOut\text_to_int\release(element_text)
+                        return: 2
+                    # an open extent of an Array declared from another takes its count when the program runs, from the source
+                    counted :int 0
+                    if: source_cell != 0 && count = 0U && unknown != 0U
+                        counted := Walk\state_slot_indent_text_to_int\expression(state source_cell indent text)
+                        if: counted = 0 && LowerOut\text_word_to_int\add(text "\\length") != 0
+                            counted := 2
+                    else:
+                        counted := LowerOut\text_number_to_int\write(text count)
+                    if: counted != 0
+                        LowerOut\text_to_int\release(element_text)
+                        return: counted
+                    if: LowerOut\text_word_to_int\add(text "U)\n") != 0
                         LowerOut\text_to_int\release(element_text)
                         return: 2
                 else:
@@ -5239,9 +5253,6 @@ immutable:
                         return: 2
                     state\callee := 0
                 if: source_cell != 0
-                    if: count = 0U
-                        LowerOut\text_to_int\release(element_text)
-                        return: Walk\state_form_to_int\note(state "an Array of an open extent declared from another Array")
                     elements_call :@KernelLmx Walk\state_text_text_to_ref_lmx\library(state "Arrays" "elements_destination_source_to_int")
                     if: elements_call = 0
                         LowerOut\text_to_int\release(element_text)

@@ -1,0 +1,13 @@
+include: "<stddef.h>"
+
+# expect: translate, exit 0 (ARRAY-LENGTHS-AT-ASSIGNMENT-20261223.md section 1, "filling a place": a receiver without a fixed length takes the source's length, here 5)
+DeclDynLonger:
+    import: @layout
+    return: int
+    run:
+        ys :[5]int [1 2 3 4 5]
+        x :[]int ys
+        if: length(x) != 5 || x[4] != 5
+            return: 1
+        return: 0
+end: DeclDynLonger

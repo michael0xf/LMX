@@ -3,3 +3,6 @@ array_other_type	array_other_type.lm2	ArrayOtherType\run	0	elements of another T
 array_fill	array_fill.lm2	ArrayFill\run	0	a single value fills every element, the length stays
 array_block_copy	array_block_copy.lm2	ArrayBlockCopy\run	0	a block copy
 array_longlong_from_long	array_longlong_from_long.lm2	ArrayLonglongFromLong\run	0	long into longlong
+dl_07_dyn_longer	dl_07_dyn_longer.lm2	DeclDynLonger\run	0	open Array declared from another
+dl_08_dyn_shorter	dl_08_dyn_shorter.lm2	DeclDynShorter\run	0	open Array declared from another
+dl_09_dyn_empty	dl_09_dyn_empty.lm2	DeclDynEmpty\run	0	open Array declared from another

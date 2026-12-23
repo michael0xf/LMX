@@ -34,8 +34,8 @@ CLI ниже следует за `python3 -B tools/lmx_dev/entry.py`.
 | `check_file`, phase translate | `check file.lm2 --phase translate --entry 'Area\run'` | Тот же прогон инструмента; сохраняются C, текст графа и список источников |
 | `check_doc_examples` | `check-doc-examples file.md` | Синтаксис LMX-блоков документа (`lmx`, `lm2`, `lm3`) нативным парсером kernel-3, страница за один вызов; без исполнения программы |
 | `check_docs_edit` | `check-docs-edit file.md` | Согласованность канонических документов, генераторов и каталога |
-| `catalogue_build` | `catalogue-build lmx-dev/kernel-3 --phase syntax` | Производителя нет: отвечает `unavailable` |
-| `query_catalogue` | `query-catalogue --query forms` | Производителя нет: отвечает `unavailable` |
+| `catalogue_build` | `catalogue-build lmx-dev/kernel-3 --phase syntax` | Нативный производитель kernel-3 читает `.lm2`, `.lm3`, `.lmx` и пишет каталог графа; только фаза `syntax` без entry, иначе `unavailable` |
+| `query_catalogue` | `query-catalogue --query forms` | Именованные запросы `definition`, `references`, `forms`, `diagnostics` или один SQL `SELECT` (только чтение); `symbol` отвечает `unavailable` |
 | `graph_diff` | `graph-diff REV_A REV_B files` | Производителя нет: отвечает `unavailable` |
 
 Наличие команды не означает наличия всех требуемых внешних producer. Обычный `check_file` не исполняет программу и не называет себя нормативным `sys.check`/`sys.translate`. Успешная проверка синтаксиса не подменяет перевод или запуск.
@@ -68,7 +68,19 @@ LMX-блоки документов (`check_doc_examples`) читает тот �
 <a id="source-catalogue"></a>
 ## Каталог фактов графа
 
-Инструменты `catalogue_build`, `query_catalogue` и `graph_diff` сейчас без производителя и отвечают `unavailable`: факты давал затравочный перевод на Python, удалённый вместе с прежними деревьями. Они вернутся на графе самого ядра (`dev/k3-actors/fable/AFTER-THE-BOOTSTRAP-20261221.md`, раздел 4).
+`catalogue_build <файл или каталог ...>` читает `.lm2`, `.lm3` и `.lmx` нативным производителем ядра kernel-3 (Reader, Builder, Printer). Исходник — `lmx-dev/kernel-3/tests/catalogue_rows.lm2`; он собирается и закрепляется так же, как парсер syntax ([проверки текущего кода](#source-checks)). Только фаза `syntax` без entry: другая фаза отвечает `unavailable`, потому что нужен обход entry. Читаются только изменившиеся файлы (по sha256). Строки лежат в `build/lmx_dev/catalogue/catalogue.sqlite`, в таблицах `file`, `node` и `diag`. Ничего не исполняется. Отвергнутые Reader файлы перечислены в `refused`. Имя файла или каталога берётся от корня проекта, а если там его нет — от дерева ядра: голое `tests` значит `tests/` репозитория, тесты ядра называют `lmx-dev/kernel-3/tests`. База другого формата (номер в `PRAGMA user_version`) делается заново.
+
+`query_catalogue` отвечает на именованные запросы `definition(name, file?)`, `references(name, file?)`, `forms(head, parentHead?, prevSiblingHead?, file?)`, `diagnostics(file?)` или на один SQL `SELECT` (только чтение). Запрос `symbol` отвечает `unavailable`: ему нужны C-имена транслятора.
+
+- `definition` — объявленное под этим именем.
+- `references` — атомы, пишущие это имя. У строк `definition` и `references` стоит `resolved=false`: по одному графу не видно, какое объявление значит каждое употребление.
+- `path` — список имён от корня файла (список, потому что имя может содержать обратную черту); `places` — номера мест.
+- В строках `node` нет строки и колонки, в `diag` они есть.
+- Ответ называет `staleFiles` — сколько файлов изменилось после чтения.
+
+`graph_diff` пока отвечает `unavailable` с причиной «not written yet» (ещё не написан); он вернётся на графе самого ядра (`dev/k3-actors/fable/AFTER-THE-BOOTSTRAP-20261221.md`, раздел 4).
+
+Размер по факту на Mac: ядро с тестами, 413 файлов, 619 тысяч узлов; первое чтение около 30 с, повтор без изменений меньше секунды.
 
 ## Деревья
 

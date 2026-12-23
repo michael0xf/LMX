@@ -1,0 +1,35 @@
+include: "<stddef.h>"
+
+# THE TIME OF sys\toLmx BY THE SIZE OF THE GRAPH: sources of 3 000, 30 000 and 100 000 declarations are read, and each graph is written by the service, from its copy.
+# The time of each is printed with the time of a thousand declarations: it is one number where the work grows as the graph does. Exit 0 where each graph is written.
+immutable:
+    CopyScaleCheck:
+        import: @layout
+        return: int
+        run:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            lines :[]size_t [3000U 30000U 100000U]
+            size :size_t 0U
+            while: size < 3U
+                source :@LowerText LowerOut\to_ref_text\new()
+                if: source = 0
+                    return: 3
+                i :size_t 0U
+                while: i < lines[size]
+                    if: LowerOut\text_word_to_int\add(source "x") != 0 || LowerOut\text_number_to_int\write(source i) != 0 || LowerOut\text_word_to_int\add(source " :int 7\n") != 0
+                        return: 3
+                    i := i + 1U
+                graph :@KernelLmx sys.fromLmx(arena (cast: (@KernelLmx) Literal\arena_bytes_count\text(arena, source\bytes, source\used)))
+                LowerOut\text_to_int\release(source)
+                if: graph = 0
+                    return: 1
+                began :size_t Clock\size_t\now()
+                written :@KernelLmx sys.toLmx(arena graph)
+                took :size_t Clock\size_t\now() - began
+                if: written = 0
+                    return: 2
+                c.printf("declarations %d, written bytes %d, ms %d, ms for 1000 declarations %d\n" (cast: (int) lines[size]) (cast: (int) length(written)) (cast: (int) took) (cast: (int) (took * 1000U / lines[size])))
+                c.fflush(c.NULL)
+                size := size + 1U
+            return: 0
+end: CopyScaleCheck

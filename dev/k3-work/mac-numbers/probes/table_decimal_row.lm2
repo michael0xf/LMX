@@ -1,0 +1,15 @@
+include: "<stddef.h>"
+
+# numbers: whether the kernel's conversion table takes a row that names `decimal`, which the library's rows need
+# (TABLES.md). The exit is what `add\row` answers: 0, the row is taken; 1, a spelling is no TYPE the table knows; 2 and 3,
+# the arena did not start.
+NumbersTableDecimal:
+    import: @layout
+    return: int
+    run:
+        arena :@KernelArena Arena\chunk_size\create(128U)
+        if: arena = 0
+            return: 2
+        if: Types\arena_to_int\start(arena) != 0
+            return: 3
+        return: ConversionTable\add\row(arena "int" "decimal")

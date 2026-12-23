@@ -48,6 +48,8 @@ case "$OUT" in
 esac
 [ -x "$TOOL" ] || { echo "no executable: $TOOL" >&2; exit 2; }
 SOURCES="$CHECKOUT/lmx-dev/kernel-3"
+# the folder of the libraries, for a case that names C files of them (`sources:`): the caller's, never a recipe's
+export LMX_LIBRARIES="${LMX_LIBRARIES:-$CHECKOUT/third_party/lmx_c99_compact/vendor}"
 # A checkout that holds only src/ (a clean clone: src/kernel/<component>/, src/tool/, src/tests/): the tests name their files under
 # lmx-dev/kernel-3/, so the run makes that view of src/ in its out folder, below, and runs in it
 LAID=

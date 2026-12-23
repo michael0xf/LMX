@@ -1,0 +1,2 @@
+numbers_power	../../libraries/numbers/tests/power_check.lm2	NumbersPowerCheck\run	0	`**` of int, double and ldouble by an integer power (libraries/numbers)
+numbers_decimal_values	../../libraries/numbers/tests/decimal_values.lm2	NumbersDecimalValues\run	0	the values of decimal by the C functions of decNumber

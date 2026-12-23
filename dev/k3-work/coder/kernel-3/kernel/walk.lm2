@@ -1411,6 +1411,72 @@ immutable:
                     return: 2
                 return: 0
         ---
+        state_array_list_to_int:
+            state :@WalkState
+            into :@KernelLmx
+            place :@@
+            value :@@
+            indent :size_t
+            text :@LowerText
+            return: int
+            # `u := [7 8]`: the values of a written list are held first, then the receiver takes their count and each element its value
+            assigned:
+                arena :@KernelArena state\arena
+                to_fields :@KernelTypeFields (cast: (@KernelTypeFields) into\storage)
+                element :@KernelLmx (cast: (@KernelLmx) (to_fields\target)@)
+                shape :@KernelLmx (cast: (@KernelLmx) (to_fields\axes)@)
+                if: element = 0 || shape = 0 || Walk\arena_type_to_int\pointer(arena element) != 0 || Walk\arena_type_to_int\structure(arena element) != 0 || Types\arena_type_to_ref_lmx\system_name(arena element) = 0
+                    return: Walk\state_form_to_int\note(state "array_element_type")
+                holder :@KernelLmx (cast: (@KernelLmx) value@)
+                cells :@@ (cast: (@@) holder\storage)
+                size_t: at := 0U, count := 0U
+                base :size_t state\array_serial + 1U
+                while: at < length(holder)
+                    kind :int Printer\arena_place\field(arena cells + at)
+                    if: kind = Printer\field\square || kind = Printer\field\group
+                        return: Walk\state_form_to_int\note(state "array_element")
+                    if: kind != Printer\field\string_mark && kind != Printer\field\comment
+                        if: Walk\state_route_into_to_int\routed_into(state element cells + at) = 0
+                            return: Walk\state_rule_to_int\refuse(state "the conversion table has no route from the TYPE of the value to the TYPE of the elements")
+                        LowerOut\text_count_to_int\spaces(text indent)
+                        if: LowerOut\text_word_to_int\add(text "lm_g") != 0 || LowerOut\text_number_to_int\write(text base + count) != 0 || LowerOut\text_word_to_int\add(text " :") != 0 || LowerOut\text_lmx_to_int\add(text Types\arena_type_to_ref_lmx\system_name(arena element)) != 0 || LowerOut\text_char_to_int\put(text ' ') != 0
+                            return: 2
+                        valued :int Walk\state_slot_indent_text_to_int\expression(state cells + at indent text)
+                        if: valued != 0
+                            return: valued
+                        if: LowerOut\text_char_to_int\put(text '\n') != 0
+                            return: 2
+                        count := count + 1U
+                    at := at + 1U
+                if: Arrays\array_shape_count_to_int\takes(arena shape count) = 0
+                    return: Walk\state_rule_to_int\refuse(state "the Array does not take that shape: its written extents and the source's differ")
+                state\array_serial := state\array_serial + count
+                sized :@KernelLmx Walk\state_text_text_to_ref_lmx\library(state "Arrays" "sized_count_destination_to_int")
+                if: sized = 0
+                    return: Walk\state_form_to_int\note(state "array_library_array")
+                LowerOut\text_count_to_int\spaces(text indent)
+                state\callee := sized
+                if: Walk\state_slot_text_to_int\named_path(state 0 text) != 0 || LowerOut\text_char_to_int\put(text '(') != 0
+                    return: 2
+                state\callee := 0
+                first :int Walk\state_slot_indent_text_to_int\expression(state place indent text)
+                if: first != 0
+                    return: first
+                if: LowerOut\text_word_to_int\add(text ", ") != 0 || LowerOut\text_number_to_int\write(text count) != 0 || LowerOut\text_word_to_int\add(text "U)\n") != 0
+                    return: 2
+                stored :size_t 0U
+                while: stored < count
+                    LowerOut\text_count_to_int\spaces(text indent)
+                    if: LowerOut\text_word_to_int\add(text "((cast: (@") != 0 || LowerOut\text_lmx_to_int\add(text Types\arena_type_to_ref_lmx\system_name(arena element)) != 0 || LowerOut\text_word_to_int\add(text ") ") != 0
+                        return: 2
+                    second :int Walk\state_slot_indent_text_to_int\expression(state place indent text)
+                    if: second != 0
+                        return: second
+                    if: LowerOut\text_word_to_int\add(text "\\storage))[") != 0 || LowerOut\text_number_to_int\write(text stored) != 0 || LowerOut\text_word_to_int\add(text "U] := lm_g") != 0 || LowerOut\text_number_to_int\write(text base + stored) != 0 || LowerOut\text_char_to_int\put(text '\n') != 0
+                        return: 2
+                    stored := stored + 1U
+                return: 0
+        ---
         state_array_fill_to_int:
             state :@WalkState
             into :@KernelLmx
@@ -1543,6 +1609,8 @@ immutable:
                     state\found := left_found
                     if: left_type != 0 && Walk\arena_type_to_int\array(arena left_type) != 0 && Walk\arena_type_to_int\pointer(arena left_type) = 0 && Walk\state_array_scalar_to_int\valued(state right) != 0
                         return: Walk\state_array_fill_to_int\assigned(state left_type cell cell + 1U 0U indent text)
+                    if: left_type != 0 && Walk\arena_type_to_int\array(arena left_type) != 0 && Walk\arena_type_to_int\pointer(arena left_type) = 0 && Printer\arena_place\field(arena right) = Printer\field\square
+                        return: Walk\state_array_list_to_int\assigned(state left_type cell right indent text)
                 right_field :int Printer\arena_place\field(arena right)
                 if: Printer\arena_place\field(arena cell) != Printer\field\atom || (right_field != Printer\field\atom && right_field != Printer\field\frame)
                     return: -1
@@ -4991,9 +5059,6 @@ immutable:
                             record_shape :@KernelLmx (cast: (@KernelLmx) (record_fields\axes)@)
                             listed := 1
                             # the elements of an Array of more than one axis stand in brackets of their own, which the walk does not write
-                            if: length(record_array) != 0U && length(record_shape) > 1U
-                                LowerOut\text_to_int\release(element_text)
-                                return: Walk\state_form_to_int\note(state "array_element")
                             while: elements < length(record_array)
                                 element_item :@KernelLmx Printer\arena_record_part_to_ref_lmx\text(arena record_value Printer\part\element elements)
                                 if: element_item = 0 || length(element_item) = 0U

@@ -10,3 +10,7 @@ dl_10_2d_open_six	dl_10_2d_open_six.lm2	DeclTwoDOpenSix\run	0	two axes indexed
 dl_13_2d_flat_six	dl_13_2d_flat_six.lm2	DeclTwoDFlatSix\run	0	two axes indexed
 in_08_2d_flat_six	in_08_2d_flat_six.lm2	InTwoDFlatSix\run	0	two axes indexed
 in_15_open_2d_from_six	in_15_open_2d_from_six.lm2	InOpenSix\run	0	two axes indexed
+dl_12_2d_same	dl_12_2d_same.lm2	DeclTwoDSame\run	0	nested rows and a written list
+dl_17_dyn_assign_two	dl_17_dyn_assign_two.lm2	DeclDynAssignTwo\run	0	nested rows and a written list
+dl_18_dyn_assign_five	dl_18_dyn_assign_five.lm2	DeclDynAssignFive\run	0	nested rows and a written list
+in_07_2d_same	in_07_2d_same.lm2	InTwoDSame\run	0	nested rows and a written list

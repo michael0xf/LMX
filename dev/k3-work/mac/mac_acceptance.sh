@@ -1,7 +1,7 @@
 #!/bin/sh
 # The acceptance by the tool on macOS: tools/lmx_dev/acceptance_by_tool_wsl.sh itself, with only what is Linux's replaced
 # in a copy made for the run: no `ulimit -v` (macOS refuses it), `timeout` and `sha256sum` given from the run's own bin,
-# TinyCC of this Mac with mac_shim.h and without libatomic, any out folder, and no cross check of win32.
+# TinyCC of this Mac without libatomic, any out folder, and no cross check of win32.
 #   sh dev/k3-work/mac/mac_acceptance.sh <a folder of mac_generations.sh> <out folder, not there yet> [--jobs N] [<case> …]
 # Run from the root of the checkout. The tool is product 2 of the generations; the kernel and the tests are its sources.
 set -u
@@ -30,7 +30,7 @@ sed -e 's/ulimit -v \$((1212 \* 1024)) && //g' \
     -e 's|\*) echo "the out folder is to stand under.*|*) ;;|' \
     -e "s|^export TCC=.*|export TCC=$TCC|" \
     -e "s|^export TCC_LIBDIR=.*|export TCC_LIBDIR=$(dirname "$TCC")/../lib/tcc|" \
-    -e "s|^export CFLAGS LIBS\$|CFLAGS=\"\$CFLAGS -include $ROOT/dev/k3-work/mac/mac_shim.h\"; LIBS=; export CFLAGS LIBS|" \
+    -e "s|^export CFLAGS LIBS\$|LIBS=; export CFLAGS LIBS|" \
     -e '/^sh "\$HERE\/win32_check\.sh"/,/"held_bytes=/c\
 true' \
     "$ROOT/tools/lmx_dev/acceptance_by_tool_wsl.sh" > "$WORK/driver.sh" || exit 2

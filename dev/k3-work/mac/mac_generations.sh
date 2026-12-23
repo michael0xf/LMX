@@ -21,7 +21,12 @@ cp -R lmx-dev/kernel-3/. "$OUT/sources/" || exit 2
 [ ! -d "$MINE/kernel-3" ] || cp -R "$MINE/kernel-3/." "$OUT/sources/" || exit 2
 
 build() {  # <the C> <the binary>; macOS has no libatomic: the atomic functions are in TinyCC's own libtcc1
-    "$TCC" -pthread -D_GNU_SOURCE -include "$SHIM" -o "$2" "$1" || { echo "not built: $1"; exit 2; }
+    # the shim is for a C written before `mac:` (an older seed): the C that has the branch needs none
+    if grep -q 'defined(__APPLE__)' "$1"; then
+        "$TCC" -pthread -D_GNU_SOURCE -o "$2" "$1" || { echo "not built: $1"; exit 2; }
+    else
+        "$TCC" -pthread -D_GNU_SOURCE -include "$SHIM" -o "$2" "$1" || { echo "not built: $1"; exit 2; }
+    fi
 }
 translate() {  # <the tool> <the folder of the product> <what> [<the sources; all of them>]
     from=${4:-$OUT/sources}

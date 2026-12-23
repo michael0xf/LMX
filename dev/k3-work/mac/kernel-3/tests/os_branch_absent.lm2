@@ -1,0 +1,18 @@
+include: "<stddef.h>"
+
+# A method that stands only in a named branch of `os:` and is called from outside it: a target without that branch has
+# no body for it, so the translator says it is not written yet (15).
+OsBranchAbsent:
+    import: @layout
+    return: int
+    os:
+        win:
+            pick:
+                return: int
+                run:
+                    return: 0
+            ---
+    check:
+        return: int
+        main:
+            return: OsBranchAbsent\pick\run()

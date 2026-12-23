@@ -1,1 +1,9 @@
+kernel/target.lm2
+kernel/unit.lm2
 kernel/unit_declarations.lm2
+kernel/l1_emit_header.lm2
+kernel/l1_headers.lm2
+kernel/l1_emit_fn.lm2
+kernel/l1_receivers.lm2
+kernel/cdoor_records.lm2
+kernel/walk.lm2

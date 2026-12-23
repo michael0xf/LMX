@@ -165,6 +165,67 @@ immutable:
                     at := at + 1U
                 return: 0
         ---
+        # the include lines of the branches named word of every `os:` of the file, added to out; 0 done, 1 memory
+        arena_module_word_to_int:
+            arena :@KernelArena
+            top :@KernelLmx
+            word :@char
+            return: int
+            # 1 where some `os:` of the file writes a branch named word
+            branch_written:
+                item :size_t 0U
+                while: Walk\arena_rooted_to_ref_ref\group_at(arena top item) != 0
+                    here :@@ Walk\arena_rooted_to_ref_ref\group_at(arena top item)
+                    item := item + 1U
+                    if: Records\value\type_of((cast: (@byte) here@)) != Types\arena_to_ref_lmx\structure(arena)
+                        continue
+                    if: Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena here) "os") = 0
+                        continue
+                    branches :@KernelLmx (cast: (@KernelLmx) here@)
+                    kept :@@ (cast: (@@) branches\storage)
+                    branch :size_t 0U
+                    while: branch < length(branches)
+                        if: Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena kept + branch) word) != 0
+                            return: 1
+                        branch := branch + 1U
+                return: 0
+        ---
+        arena_module_word_out_to_int:
+            arena :@KernelArena
+            top :@KernelLmx
+            word :@char
+            out :@LowerText
+            return: int
+            branch_lines:
+                item :size_t 0U
+                while: Walk\arena_rooted_to_ref_ref\group_at(arena top item) != 0
+                    here :@@ Walk\arena_rooted_to_ref_ref\group_at(arena top item)
+                    item := item + 1U
+                    if: Records\value\type_of((cast: (@byte) here@)) != Types\arena_to_ref_lmx\structure(arena)
+                        continue
+                    if: Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena here) "os") = 0
+                        continue
+                    branches :@KernelLmx (cast: (@KernelLmx) here@)
+                    kept :@@ (cast: (@@) branches\storage)
+                    chosen :@KernelLmx 0
+                    rest :@KernelLmx 0
+                    branch :size_t 0U
+                    while: branch < length(branches)
+                        if: Records\value\type_of((cast: (@byte) kept[branch])) = Types\arena_to_ref_lmx\structure(arena)
+                            name :@KernelLmx Names\arena_slot\lookup(arena kept + branch)
+                            if: Printer\arena_name_word\equals(arena name word) != 0
+                                chosen := (cast: (@KernelLmx) kept[branch])
+                            if: Printer\arena_name_word\equals(arena name "default") != 0
+                                rest := (cast: (@KernelLmx) kept[branch])
+                        branch := branch + 1U
+                    # a module that writes no branch of this name gives the lines of its `default:`
+                    if: chosen = 0
+                        chosen := rest
+                    if: chosen != 0 && UnitDeclarations\arena_holder_out_to_int\lines(arena chosen out) != 0
+                        return: 1
+                return: 0
+            ---
+        ---
         arena_module_target_out_to_int:
             arena :@KernelArena
             top :@KernelLmx
@@ -179,42 +240,48 @@ immutable:
                 # in another, each begun with the lines written above, so that a line stands once; they then stand under one `os:` of the
                 # declarations, which the header writer prints as branches of the C preprocessor (one C text for every platform)
                 above :size_t out\used
-                @LowerText: windows := LowerOut\to_ref_text\new(), others := LowerOut\to_ref_text\new()
-                if: windows = 0 || others = 0
-                    return: 1
-                if: LowerOut\text_bytes_count_to_int\add(windows out\bytes above) != 0 || LowerOut\text_bytes_count_to_int\add(others out\bytes above) != 0
-                    return: 1
-                item :size_t 0U
-                while: Walk\arena_rooted_to_ref_ref\group_at(arena top item) != 0
-                    here :@@ Walk\arena_rooted_to_ref_ref\group_at(arena top item)
-                    item := item + 1U
-                    if: Records\value\type_of((cast: (@byte) here@)) != Types\arena_to_ref_lmx\structure(arena)
-                        continue
-                    if: Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena here) "os") = 0
-                        continue
-                    branches :@KernelLmx (cast: (@KernelLmx) here@)
-                    kept :@@ (cast: (@@) branches\storage)
-                    branch :size_t 0U
-                    while: branch < length(branches)
-                        if: Records\value\type_of((cast: (@byte) kept[branch])) = Types\arena_to_ref_lmx\structure(arena)
-                            name :@KernelLmx Names\arena_slot\lookup(arena kept + branch)
-                            into :@LowerText 0
-                            if: Printer\arena_name_word\equals(arena name "win") != 0
-                                into := windows
-                            if: Printer\arena_name_word\equals(arena name "default") != 0
-                                into := others
-                            if: into = 0
-                                return: 2
-                            if: UnitDeclarations\arena_holder_out_to_int\lines(arena (cast: (@KernelLmx) kept[branch]) into) != 0
-                                return: 1
-                        branch := branch + 1U
-                if: windows\used > above || others\used > above
-                    if: LowerOut\text_word_to_int\add(out "os:\n    win:\n") != 0 || UnitDeclarations\text_above_out_to_int\indented(windows above out) != 0
+                # the branches that are there, each a name the table knows; and whether any of them adds a line
+                if: UnitDeclarations\arena_holder_to_int\targets_known(arena top) = 0
+                    return: 2
+                pass :size_t 0U
+                found :int 0
+                done :int 0
+                while: done = 0
+                    word :@char Target\row_column\cell(pass 0)
+                    if: word = 0
+                        word := "default"
+                        done := 1
+                    lines_of :@LowerText LowerOut\to_ref_text\new()
+                    if: lines_of = 0 || LowerOut\text_bytes_count_to_int\add(lines_of out\bytes above) != 0
                         return: 1
-                    if: LowerOut\text_word_to_int\add(out "    default:\n") != 0 || UnitDeclarations\text_above_out_to_int\indented(others above out) != 0
+                    if: UnitDeclarations\arena_module_word_out_to_int\branch_lines(arena top word lines_of) != 0
                         return: 1
-                LowerOut\text_to_int\release(windows)
-                LowerOut\text_to_int\release(others)
+                    if: lines_of\used > above
+                        found := 1
+                    LowerOut\text_to_int\release(lines_of)
+                    pass := pass + 1U
+                if: found = 0
+                    return: 0
+                # under one `os:`: the first row and `default:` always, another branch where it holds lines of its own
+                if: LowerOut\text_word_to_int\add(out "os:\n") != 0
+                    return: 1
+                pass := 0U
+                done := 0
+                while: done = 0
+                    word :@char Target\row_column\cell(pass 0)
+                    if: word = 0
+                        word := "default"
+                        done := 1
+                    lines_of :@LowerText LowerOut\to_ref_text\new()
+                    if: lines_of = 0 || LowerOut\text_bytes_count_to_int\add(lines_of out\bytes above) != 0
+                        return: 1
+                    if: UnitDeclarations\arena_module_word_out_to_int\branch_lines(arena top word lines_of) != 0
+                        return: 1
+                    if: UnitDeclarations\arena_module_word_to_int\branch_written(arena top word) != 0 || pass = 0U || done != 0
+                        if: LowerOut\text_word_to_int\add(out "    ") != 0 || LowerOut\text_word_to_int\add(out word) != 0 || LowerOut\text_word_to_int\add(out ":\n") != 0 || UnitDeclarations\text_above_out_to_int\indented(lines_of above out) != 0
+                            return: 1
+                    LowerOut\text_to_int\release(lines_of)
+                    pass := pass + 1U
                 return: 0
             # the registries that stand at the root of a module, written into the declarations as the printers read them: a layout, as the struct forms of its records, and a tls registry (the OS-thread-local
             # places) as it was written; a registry of prototypes (the C doors, kernel/atomic_doors.lm2) as it was written too, for the head of the unit prints
@@ -254,6 +321,26 @@ immutable:
                         return: 1
                     at := at + 1U
                 return: 0
+            # 1 where every branch of every `os:` of the file is `default` or a row of the table of targets
+            targets_known:
+                item :size_t 0U
+                while: Walk\arena_rooted_to_ref_ref\group_at(arena holder item) != 0
+                    here :@@ Walk\arena_rooted_to_ref_ref\group_at(arena holder item)
+                    item := item + 1U
+                    if: Records\value\type_of((cast: (@byte) here@)) != Types\arena_to_ref_lmx\structure(arena)
+                        continue
+                    if: Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena here) "os") = 0
+                        continue
+                    branches :@KernelLmx (cast: (@KernelLmx) here@)
+                    kept :@@ (cast: (@@) branches\storage)
+                    branch :size_t 0U
+                    while: branch < length(branches)
+                        name :@KernelLmx Names\arena_slot\lookup(arena kept + branch)
+                        if: name != 0 && Records\value\type_of((cast: (@byte) kept[branch])) = Types\arena_to_ref_lmx\structure(arena)
+                            if: Printer\arena_name_word\equals(arena name "default") = 0 && Target\name_count\condition((cast: (@char) name\storage) length(name)) = 0
+                                return: 0
+                        branch := branch + 1U
+                return: 1
             # whether a Structure holds prototype lines only. A line may declare the result of its function, and `return:`
             # there is a declaration and no statement; any other statement makes its Structure a method, and the holder a group
             holds_prototypes:
@@ -261,17 +348,46 @@ immutable:
                 line :size_t 0U
                 while: line < length(holder)
                     if: lines[line] != 0 && UnitDeclarations\arena_slot_to_int\is_method(arena lines + line) != 0
-                        held :@KernelLmx lines[line]
-                        cells :@@ (cast: (@@) held\storage)
-                        at :size_t 0U
-                        while: at < length(held)
-                            name :@KernelLmx Names\arena_slot\lookup(arena cells + at)
-                            if: UnitDeclarations\arena_slot_to_int\is_data(arena cells + at) = 0 && (name = 0 || (Printer\arena_name_word\equals(arena name "return") = 0 && Walk\lmx_text_to_int\among(name "if else while break continue") != 0))
-                                return: 0
-                            at := at + 1U
+                        if: UnitDeclarations\arena_slot_to_int\is_prototype_line(arena lines + line) = 0
+                            return: 0
                     line := line + 1U
                 return: 1
             ---
+        arena_holder_to_ref_lmx:
+            arena :@KernelArena
+            holder :@KernelLmx
+            return: @KernelLmx
+            # A registry that holds methods is a group, whatever its name; one that holds a declaration line beside them is
+            # neither, and is refused by its name: it would be taken for a group and its lines written nowhere
+            mixed:
+                item :size_t 0U
+                while: Walk\arena_rooted_to_ref_ref\group_at(arena holder item) != 0
+                    here :@@ Walk\arena_rooted_to_ref_ref\group_at(arena holder item)
+                    item := item + 1U
+                    if: Records\value\type_of((cast: (@byte) here@)) != Types\arena_to_ref_lmx\structure(arena)
+                        continue
+                    name :@KernelLmx Names\arena_slot\lookup(arena here)
+                    prototype :int Printer\arena_name_word\equals(arena name "prototype")
+                    if: prototype = 0 && Printer\arena_name_word\equals(arena name "layout") = 0 && Printer\arena_name_word\equals(arena name "tls") = 0
+                        continue
+                    registry :@KernelLmx (cast: (@KernelLmx) here@)
+                    cells :@@ (cast: (@@) registry\storage)
+                    at :size_t 0U
+                    int: lines := 0, methods := 0
+                    while: at < length(registry)
+                        if: cells[at] != 0
+                            if: UnitDeclarations\arena_slot_to_int\is_method(arena cells + at) = 0
+                                lines := 1
+                            else:
+                                if: prototype != 0 && UnitDeclarations\arena_slot_to_int\is_prototype_line(arena cells + at) != 0
+                                    lines := 1
+                                else:
+                                    methods := 1
+                        at := at + 1U
+                    if: lines != 0 && methods != 0
+                        return: registry
+                return: 0
+        ---
         # whether a cell is a method: a Structure with CODE. CODE is a cell that is no field: an unnamed Structure (an operation statement), a
         # Structure named by a path (a call), or one named by a word of control; the cells of a record are fields, each named by a word. The
         # cells of a field are not read: a declaration is no method whatever it holds
@@ -296,6 +412,22 @@ immutable:
                         return: 0
                     at := at + 1U
                 return: (cast: (int) (length(held) != 0U))
+            # whether a cell that reads as a method is a prototype line: its only statement is the declaration of its result
+            is_prototype_line:
+                if: cell = 0 || cell@ = 0
+                    return: 0
+                held :@KernelLmx cell@
+                cells :@@ (cast: (@@) held\storage)
+                at :size_t 0U
+                while: at < length(held)
+                    name :@KernelLmx Names\arena_slot\lookup(arena cells + at)
+                    if: UnitDeclarations\arena_slot_to_int\is_data(arena cells + at) = 0
+                        if: name = 0
+                            return: 0
+                        if: Printer\arena_name_word\equals(arena name "return") = 0 && (Walk\lmx_text_to_int\among(name "if else while break continue") != 0 || UnitDeclarations\arena_slot_to_int\is_method(arena cells + at) != 0)
+                            return: 0
+                    at := at + 1U
+                return: 1
             is_method:
                 if: cell = 0 || cell@ = 0
                     return: 0

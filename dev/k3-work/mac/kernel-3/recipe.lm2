@@ -1,0 +1,23 @@
+# The recipe of the first build, read by the group Tool (kernel/tool.lm2; the design: dev/k3-actors/fable/BUILD-TOOL-20261218.md).
+# components: the folders of the sources inside the folder of the components, in their order. lmx-dev/kernel-3 has one
+# folder today, kernel; in src/ the line names the folders of src/kernel/ in the order of CORE 0.4:
+#   components: arena types records names parser graph expression binding translator l1 cdoor thread
+# product: the one C unit of the program (the lead's decision of 18 December for the first self-translation).
+# targets: per platform branch of `os:` (its name), what a C compiler needs there that the one C text cannot say: the switches
+#   and the libraries, by name. The tool writes every row into lmx.build beside the product, and a script takes its own row from
+#   it; no script holds a switch. Where a compiler and a library's file are on a machine is no fact of the target.
+# checks: the executed checks of the build; the list of the first closure is empty (docs/spec/CORE.md:268-273).
+recipe:
+    components: kernel
+    product: "lmx.c"
+    targets:
+        default:
+            switches: "-pthread -D_GNU_SOURCE -Wimplicit-function-declaration -Werror"
+            libraries: "atomic"
+        win:
+            switches: "-Wimplicit-function-declaration -Werror"
+            libraries: ""
+        mac:
+            switches: "-pthread -D_GNU_SOURCE -Wimplicit-function-declaration -Werror"
+            libraries: ""
+    checks:

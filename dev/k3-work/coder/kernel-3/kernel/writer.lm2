@@ -1126,7 +1126,7 @@ immutable:
                         if: lowest != 0 && spelled_chars[length(state\walk\name) - 1U] = 'L'
                             Printer\state_value\literal(state\page state\walk\value)
                             return
-                        if: lowest != 0 || Printer\arena_value_name\matches(arena state\walk\value state\walk\name) != 0
+                        if: lowest != 0 || Printer\arena_value_name\matches(arena state\walk\value state\walk\name) != 0 || Writer\arena_value_name_to_int\digits(arena state\walk\value state\walk\name) != 0
                             Printer\state_bytes_count\write(state\page spelled_chars length(state\walk\name))
                             return
                     if: Writer\state_form_to_int\marked(state form) = 0
@@ -1341,8 +1341,8 @@ immutable:
                             # a disabled Structure stands on a line of its own
                             answer := 0
                             break
-                    if: step = GraphWalk\step\begin && walk\kind = Printer\field\string_mark
-                        # the tree of a mark inside a string is no comment of the form
+                    if: step = GraphWalk\step\begin && (walk\kind = Printer\field\string_mark || walk\kind = Printer\field\mark || walk\kind = Printer\field\disabled_mark)
+                        # the tree of a mark, of a node or inside a string, is no comment of the form: a comment there ends at the mark's brace
                         GraphWalk\walk\skip(walk)
                     step := GraphWalk\walk_to_int\step(walk)
                 if: step = GraphWalk\step\short
@@ -1404,6 +1404,40 @@ immutable:
                         return: at
                     at := at + 1U
                 return: at
+        ---
+        arena_value_name_to_int:
+            arena :@KernelArena
+            value :@byte
+            name :@KernelLmx
+            return: int
+            # whether the name spells the number the record holds, whatever its TYPE: the TYPE of a computed number is the one the fold gave it, not the one
+            # its spelling reads alone, and the numeral is still its name; a value written since is another number. A name that is no integer numeral spells none
+            digits:
+                if: name = 0 || length(name) = 0U
+                    return: 0
+                target :@KernelLmx Types\arena_record_to_ref_lmx\numeric(arena value)
+                if: target = 0
+                    return: 0
+                numbers :@KernelLmx Types\item_to_ref_lmx\numeric(target)
+                if: numbers = Types\arena_to_ref_lmx\decimal(arena) || numbers = Types\arena_to_ref_lmx\floating_class(arena)
+                    return: 0
+                text :@char (cast: (@char) name\storage)
+                negative :size_t 0U
+                if: text[0] = '-'
+                    negative := 1U
+                radix :uint 0U
+                magnitude :ulonglong 0ULL
+                suffix :int 0
+                if: Literal\text_count_radix_value_suffix\integer(text + negative length(name) - negative @radix @magnitude @suffix) != 1
+                    return: 0
+                width :size_t Types\item\bytes(target)
+                half :ulonglong ((cast: (ulonglong) 1) << (8U * width - 1U))
+                held :ulonglong Printer\source_width\read(value width)
+                signed_numbers :int (numbers = Types\arena_to_ref_lmx\signed_class(arena))
+                if: negative != 0U
+                    wanted :ulonglong ((0ULL - magnitude) & ((half - 1ULL) * 2ULL + 1ULL))
+                    return: (cast: (int) (signed_numbers != 0 && magnitude <= half && held = wanted))
+                return: (cast: (int) ((signed_numbers = 0 || magnitude < half) && held = magnitude))
         ---
         arena_slot_list_to_int:
             arena :@KernelArena

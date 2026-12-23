@@ -35,3 +35,6 @@ reader_check changed, and lexer-reference.txt did not change.
   writes a mark node now, so none of them is refused.
 - `tests/printer.lm2`, the checks `written` and `changed`: the expected texts are the Writer's, a mark's cells one by a
   line (`D` / `{1e2` / `0.50` / `0x10` / `7}`); the facts are the same, and a changed 7 prints 8.
+- `tests/pair-refused.lm2`: the kind «a mark of Mix outside a string: the writer refuses it, passed over» (96) is removed: those
+  sources are written and read back into an equal graph (all 1761 written texts of the run read back alike, no source is passed
+  over for a mark); no other kind and no refusal of the Reader moved. `pair.lm2` no longer knows that refusal.

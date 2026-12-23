@@ -1,0 +1,34 @@
+#!/bin/sh
+# The acceptance by the tool on macOS: tools/lmx_dev/acceptance_by_tool_wsl.sh itself, with only what is Linux's replaced
+# in a copy made for the run: no `ulimit -v` (macOS refuses it), `timeout` and `sha256sum` given from the run's own bin,
+# TinyCC of this Mac with mac_shim.h and without libatomic, any out folder, and no cross check of win32.
+#   sh dev/k3-work/mac/mac_acceptance.sh <a folder of mac_generations.sh> <out folder, not there yet> [--jobs N] [<case> …]
+# Run from the root of the checkout. The tool is product 2 of the generations; the kernel and the tests are its sources.
+set -u
+GEN=${1:-}
+OUT=${2:-}
+[ -x "$GEN/3/lmx" ] && [ -d "$GEN/sources/tests" ] && [ -n "$OUT" ] || { sed -n '5,6p' "$0"; exit 2; }
+shift 2
+[ -e "$OUT" ] || [ -e "$OUT.work" ] && { echo "the out folder is there already: $OUT"; exit 2; }
+TCC=${TCC:-$HOME/.local/opt/lmx-tcc-mac/bin/tcc}
+ROOT=$(pwd)
+GEN=$(cd "$GEN" && pwd)
+mkdir -p "$OUT.work/bin" "$OUT.work/checkout/lmx-dev" || exit 2
+WORK=$(cd "$OUT.work" && pwd)
+OUT="${WORK%.work}"
+cp -R "$GEN/sources" "$WORK/checkout/lmx-dev/kernel-3" || exit 2
+ln -s "$ROOT/tests" "$WORK/checkout/tests" || exit 2
+# timeout: the alarm lives through exec; a case that runs past it ends by SIGALRM, exit 142 where Linux says 124
+printf '#!/bin/sh\nexec perl -e '"'"'alarm shift; exec @ARGV or exit 127'"'"' "$@"\n' > "$WORK/bin/timeout"
+printf '#!/bin/sh\nexec shasum -a 256 "$@"\n' > "$WORK/bin/sha256sum"
+chmod +x "$WORK/bin/timeout" "$WORK/bin/sha256sum"
+sed -e 's/ulimit -v \$((1212 \* 1024)) && //g' \
+    -e "s|^HERE=.*|HERE=$ROOT/tools/lmx_dev|" \
+    -e 's|\*) echo "the out folder is to stand under.*|*) ;;|' \
+    -e "s|^export TCC=.*|export TCC=$TCC|" \
+    -e "s|^export TCC_LIBDIR=.*|export TCC_LIBDIR=$(dirname "$TCC")/../lib/tcc|" \
+    -e "s|^export CFLAGS LIBS\$|CFLAGS=\"\$CFLAGS -include $ROOT/dev/k3-work/mac/mac_shim.h\"; LIBS=; export CFLAGS LIBS|" \
+    -e '/^sh "\$HERE\/win32_check\.sh"/,/"held_bytes=/c\
+true' \
+    "$ROOT/tools/lmx_dev/acceptance_by_tool_wsl.sh" > "$WORK/driver.sh" || exit 2
+PATH="$WORK/bin:$PATH" exec bash "$WORK/driver.sh" "$WORK/checkout" "$GEN/3/lmx" "$OUT" "$@"

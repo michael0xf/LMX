@@ -407,6 +407,8 @@ immutable:
             # processor makes no reordering that a relaxed or acquire load, or a relaxed or release store, forbids; TinyCC keeps the
             # order of the source. The exchange is the platform's Interlocked one (a locked instruction)
             win:
+                # The twins of the two width methods of `default:`, which the translator asks for. They do nothing of their
+                # own: each is the way this branch already reads and writes a counter or a flag.
                 size_place_order:
                     size :size_t
                     place :@
@@ -414,10 +416,8 @@ immutable:
                     return: uint64_t
                     load:
                         if: size = 8U
-                            wide :@uint64_t (cast: (@uint64_t) place)
-                            return: wide@
-                        narrow :@uint (cast: (@uint) place)
-                        return: (cast: (uint64_t) narrow@)
+                            return: (cast: (uint64_t) Memory\counter\load((cast: (@size_t) place)))
+                        return: (cast: (uint64_t) Memory\flag\load((cast: (@int) place)))
                     ---
                 size_place_value_order:
                     size :size_t
@@ -426,11 +426,9 @@ immutable:
                     order :int
                     store:
                         if: size = 8U
-                            wide :@uint64_t (cast: (@uint64_t) place)
-                            wide@ := value
+                            Memory\counter_value\store((cast: (@size_t) place) (cast: (size_t) value))
                         else:
-                            narrow :@uint (cast: (@uint) place)
-                            narrow@ := (cast: (uint) value)
+                            Memory\flag_value\store((cast: (@int) place) (cast: (int) value))
                     ---
                 flag:
                     flag :@int

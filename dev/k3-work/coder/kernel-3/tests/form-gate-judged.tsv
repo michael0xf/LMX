@@ -1,0 +1,36 @@
+# The places the form gate cannot tell (row 6), judged to be no ceiling: the file name (a test as tests/<name>), the names of
+# the place as the gate says them, the reason. tools/lmx_dev/form_gate_wsl.sh reads it.
+fold.lm2	values	three fixed roles, the two operands and the result of one operation, reached as values, values + 1, values + 2
+numbers.lm2	source	the layout of one record: two ints and a ulonglong, written at fixed places
+walk.lm2	state scope_table	the hash table over the cache of the indexes of 64 containers: made again at each miss, so at most 64 of its 128 places are taken, and every index is masked by 127; the oldest container is evicted, none is refused
+tests/kernel_lines_check.lm2	stats	one place for each counter the test names and prints (haiku)
+tests/terra_arena_page_index.lm2	pages keys	the sixteen slots are the index the test lays by hand to look at probing: no data of the test needs more (haiku)
+tests/terra_arena_page_index.lm2	pages chunks	the same index, its other half (haiku)
+tests/pair.lm2	depth	two levels are the form of the TYPE description under test (haiku)
+tests/pair.lm2	census	a counter for each thing the test names (the cell kinds of the walk, its numbered counts, two tables of codes with an overflow place): no index leaves the 128 places
+tests/pair.lm2	rules	one counter for each of the four rules folded() answers, 0 to 3
+tests/parser_random.lm2	family_hits	the two fixed enumerations of the file: the kinds of the summary and the families of the generator; each place is one pair of them
+tests/parser_random.lm2	code_hits	one counter per code of the Reader, a code of 255 or more counted at place 255: no index leaves the table and none is dropped
+tests/parser_random.lm2	level	fifty levels are the depth of one generated source, chosen to test a deep nesting: a property of the input, no limit of what is read
+tests/parser_random.lm2	depth	how deep and wide the random generator draws its sources before it draws leaves only: a bound of the generated input, no limit of what is read
+tests/pair.lm2	check	the table of the places an index may pass, one per place, 4162 of them: its size is the count of those places, a property of the table, not a limit of what is read (haiku, for the next cycle)
+tests/fold_random_gen.lm2	nkind	node numbers: 0, or ncount - 1 after a writer stored the node at ncount; each writer returns 0 instead of writing where ncount >= 512, so every index is below 512, the size
+tests/fold_random_gen.lm2	nop	node numbers: 0, or ncount - 1 after a writer stored the node at ncount; each writer returns 0 instead of writing where ncount >= 512, so every index is below 512, the size
+tests/fold_random_gen.lm2	nleft	node numbers: 0, or ncount - 1 after a writer stored the node at ncount; each writer returns 0 instead of writing where ncount >= 512, so every index is below 512, the size
+tests/fold_random_gen.lm2	nright	node numbers: 0, or ncount - 1 after a writer stored the node at ncount; each writer returns 0 instead of writing where ncount >= 512, so every index is below 512, the size
+tests/fold_random_gen.lm2	ntype	node numbers: 0, or ncount - 1 after a writer stored the node at ncount; each writer returns 0 instead of writing where ncount >= 512, so every index is below 512, the size
+tests/fold_random_gen.lm2	nvalue	node numbers: 0, or ncount - 1 after a writer stored the node at ncount; each writer returns 0 instead of writing where ncount >= 512, so every index is below 512, the size
+tests/fold_random_gen.lm2	nbound	node numbers: 0, or ncount - 1 after a writer stored the node at ncount; each writer returns 0 instead of writing where ncount >= 512, so every index is below 512, the size
+tests/fold_random_gen.lm2	pool_value	the twelve pool values: pool_value[k] is read where the loop while k < 12U runs, and in build_leaf by a class_list value 0 to 11 (the static fill writes 0 to 11 only), so the index is below 12, the size
+tests/fold_random_gen.lm2	class_len	four classes: cur_class is pick_below(4), so 0 to 3, and the static fill writes the four entries 0 to 3, the size
+tests/fold_random_gen.lm2	class_list	four classes of stride 12: cur_class * 12 + j, where j is below class_len, which is at most 8; the index is at most 3 * 12 + 7 = 43, below 48 = 4 * 12, the size
+tests/walk_random_gen.lm2	pl	the four slots of the pair, tri, need, picker and term calls: every call gives a slot a literal 0 to 3, the literal indices are 0 to 2, the size is 4
+tests/walk_random_gen.lm2	pi	the four slots of the pair, tri, need, picker and term calls: every call gives a slot a literal 0 to 3, the literal indices are 0 to 2, the size is 4
+tests/walk_random_gen.lm2	psfx	the four slots of the pair, tri, need, picker and term calls: every call gives a slot a literal 0 to 3, the literal indices are 0 to 2, the size is 4
+tests/walk_random_gen.lm2	pv	the four slots of the pair, tri, need, picker and term calls: every call gives a slot a literal 0 to 3, the literal indices are 0 to 2, the size is 4
+tests/walk_random_gen.lm2	lv	the locals: target is 0 to 2 (tgt is pick_below 3) or 5 (the literal of lit make), which is 0 to 5; ip and iq are 3 or 0 to 2; i is below 3; the literal indices reach 6, so 0 to 6, the size 7
+tests/walk_random_gen.lm2	cells	the four cells: m runs 0 to 3 in its while loops (m < 4U), and every cell index is m, the size 4
+tests/walk_random_gen.lm2	ret	the statement places: k runs 1 to 10 in the body loop, j is k - 1 (0 to 9) in call and callee, and the literal place is 10, so 0 to 10, the size 11
+tests/walk_random_gen.lm2	argsa	the statement places: k runs 1 to 10 in the body loop, j is k - 1 (0 to 9) in call and callee, and the literal place is 10, so 0 to 10, the size 11
+tests/walk_random_gen.lm2	argsb	the statement places: k runs 1 to 10 in the body loop, j is k - 1 (0 to 9) in call and callee, and the literal place is 10, so 0 to 10, the size 11
+walk.lm2	state reads_ring	64 places for the methods of one ring under the look: the depth is tested against 64 before every store and index 0 is written at the start of a look, so no index passes it; a full ring answers «reads», which is lawful (one call of an initial value more, none lost)

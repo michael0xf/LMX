@@ -83,3 +83,16 @@ result and in an assignment; every sign and every conversion without a row refus
 condition of (5). Cases: mac-numbers' `place_local`, `place_input`, `place_result`, `place_dec` written with
 `decimal`, and `place_sum` as a refusal. Then the library's slices 1-3 of the first sheet go on by direct calls.
 `real` and the big integer are system TYPEs in the same way when their page is written.
+
+## The simple parts of this slice (to pass down at once: haiku, helper, mac-haiku)
+
+- The rename of the written form's accessor in the kernel (about forty places, mechanical; the proof is the C byte
+  for byte).
+- The cases: mac-numbers' `place_local`, `place_input`, `place_result`, `place_dec` rewritten with `decimal`, and
+  `place_sum` as a refusal; each with its expected value or exit.
+- The list for (5): the pairs the admission takes today where one side has no numeric class, from the matrix of
+  conversions.
+- The check that 16 bytes with alignment 8 can be handed to the backend's 128-bit type: its size and alignment on
+  the three hosts.
+Not simple, the taker's own: the new TYPE in `types.lm2` and its cell in the emitter, and the refusal of a sign or a
+conversion that has no row.

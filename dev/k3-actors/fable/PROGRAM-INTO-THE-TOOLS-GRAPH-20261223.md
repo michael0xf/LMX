@@ -76,3 +76,31 @@ ask of the fromLmx service, whose answer is published by the asker.
 2. The tool's short way and the request of (3); Splice's text comparison and the second `toLmx` go.
 Not here: the tool's own read of `lmx.lmx` at its start (22 %). It is the start of every program; the author's graph
 tool (the graph built by compiled commands, with no parsing) is the right he gave for it, and a later measure.
+
+## After speed's step 1 (42c0aa6f9: `Builder\arena_root_bytes_count_refusal\continued`; read, nothing run)
+
+- **Corrected:** the tool's own program in its root is its comment cells and its code cell, not the code alone. The
+  boundary is N of the line `text <length> <hash> <N>` in the tool's C, which Splice reads already: a fact the binary
+  carries about its own text; nothing new is recorded.
+- **The pass over the whole root:** the result is right (the graph of the two texts read as one: an earlier
+  declaration that waits for a Model takes it when the text brings it; the book :221), the means is wider than the
+  need. Only a declaration left waiting can change, so the whole pass goes over the new cells and the Builder's `owed`
+  step alone over the old ones; another step joins it only if speed names one. The byte proof decides.
+- **For the kernel's cells** a declaration that waits for a Model no kernel text brings would be taken by a
+  program's Structure of that name, by the long way today too. To be counted in the tool's own graph; 0 expected, and
+  then no kernel cell can be read differently because of a program's text.
+- **The folders of P that are not the kernel** (`components: kernel test`): the request says what P is, its folders in
+  order and its program file; `components:` stays the long way's word; the kernel is not told by a folder's name. The
+  word for P's folders is Opus's (`sources:` is taken by a library's C files).
+- **Step 0 ran, and it is YES** (speed, 23 Dec; not run by me): after a whole translation by the long way the tool's
+  own graph written by `sys.toLmx` is its `lmx.lmx` byte for byte: the kernel's self-translation (products 2 and 3)
+  and the cases data_rows, callback, running, layout_alias, signature_aliases. A refused translation ends before the
+  probe's line, so that route is not shown.
+
+## The simple parts (to pass down at once: haiku, helper)
+
+- The count of the declarations the tool's own graph leaves waiting, with their list if it is not empty.
+- The standing row of the proof: both ways for every case of the table, `lmx.c` and `lmx.lmx` compared byte for byte.
+- The measure of the Builder's share before and after the narrower pass.
+- The case of `continued` whose Builder fails after the new cells are in.
+Not simple, speed's own: the narrower pass itself, the tool's short way, the request with `program:`.

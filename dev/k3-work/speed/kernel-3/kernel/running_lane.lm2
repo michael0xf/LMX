@@ -1,0 +1,85 @@
+immutable:
+    RunningLane:
+        import: @layout
+        schedule:
+            schedule :@KernelLmx
+            return: int
+            ended:
+                slot :@ScheduleFields Schedule\item_to_ref_ScheduleFields\fields(schedule)
+                if: slot = 0 || (slot\lane)@ = 0
+                    return: 1
+                return: RunningWork\item\running((cast: (@KernelLmx) (slot\lane)@)) = 0
+            reap:
+                if: ended() = 0
+                    return: Manager\status\ok
+                return: join()
+            join:
+                slot :@ScheduleFields Schedule\item_to_ref_ScheduleFields\fields(schedule)
+                if: slot = 0 || (slot\lane)@ = 0
+                    return: Manager\status\ok
+                outcome :int RunningWork\item\join((cast: (@KernelLmx) (slot\lane)@))
+                if: outcome = RunningWork\status\deferred
+                    return: Manager\status\deferred
+                if: outcome != 0
+                    return: Manager\status\invalid
+                (slot\lane)@ := 0
+                return: Manager\status\ok
+            ---
+        arena_schedule:
+            arena :@KernelArena
+            schedule :@KernelLmx
+            return: int
+            start:
+                slot :@ScheduleFields Schedule\item_to_ref_ScheduleFields\fields(schedule)
+                if: slot = 0 || (slot\owner)@ = 0 || (slot\arena)@ != arena
+                    return: Manager\status\invalid
+                if: (slot\lane)@ != 0
+                    return: Manager\status\ok
+                owner :@KernelLmx (cast: (@KernelLmx) (slot\owner)@)
+                if: Thread\item_to_int\running(owner) = 0
+                    # the queued turn is dropped before any lane took it: no lane starts here; the parent's entry is retired, then the owner is given back
+                    if: Thread\item_to_int\retire(owner) != Thread\status\ok || Thread\item_to_int\relinquish(owner) != Thread\status\ok
+                        return: Manager\status\invalid
+                    return: Manager\status\ok
+                lane :@KernelLmx RunningWork\arena_entry_argument\prepare(arena @(payload\begin) schedule)
+                if: lane = 0
+                    return: Manager\status\invalid
+                if: Thread\item_value_to_int\member(owner Service\member\lane) != Thread\status\ok
+                    return: Manager\status\invalid
+                (slot\lane)@ := lane
+                if: RunningWork\item\launch(lane) != 0
+                    (slot\lane)@ := 0
+                    Thread\item_value_to_int\member(owner Service\member\stepped)
+                    return: Manager\status\invalid
+                return: Manager\status\ok
+            ---
+        payload:
+            payload :@
+            return: int
+            begin:
+                schedule :@KernelLmx
+                schedule := (cast: (@KernelLmx) payload)
+                slot :@ScheduleFields Schedule\item_to_ref_ScheduleFields\fields(schedule)
+                if: slot = 0 || (slot\owner)@ = 0
+                    return: Manager\status\invalid
+                owner :@KernelLmx (cast: (@KernelLmx) (slot\owner)@)
+                while: Thread\item_to_int\running(owner) != 0 && Schedule\item_to_int\read(schedule) = Schedule\state\waiting
+                    fields :@ThreadFields Thread\item_to_ref_ThreadFields\fields(owner)
+                    box :@KernelLmx 0
+                    if: fields != 0
+                        box := (cast: (@KernelLmx) (fields\mail)@)
+                    before :size_t 0U
+                    if: box != 0
+                        before := Post\box_to_size_t\head(box)
+                    Thread\item_ticks_now\step(owner 1U Clock\ulong\now())
+                    # the turn took a letter and more are waiting: the next turn has work, and no sleep stands before it. A turn that took none sleeps as before (a
+                    # Thread that leaves its letters lying does not spin)
+                    if: box != 0 && Thread\item_to_int\running(owner) != 0 && Post\box_to_size_t\head(box) != before && Post\box_to_size_t\inbox(box) != 0U
+                        continue
+                    Platform\ms\milliseconds(1U)
+                # the lane's last act concerning the child: when the child has ended, the lane gives it back (its own cell only, release order); a child
+                # still running is left to the parent, which steps or settles it
+                if: Thread\item_to_int\running(owner) = 0
+                    if: Thread\item_to_int\relinquish(owner) != Thread\status\ok
+                        return: Manager\status\invalid
+                return: Manager\status\ok

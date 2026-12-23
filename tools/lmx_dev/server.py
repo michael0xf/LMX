@@ -135,8 +135,9 @@ def create_server(runner) -> FastMCP:
                               tree_root: str = "lmx-dev/kernel-3") -> dict:
         """Read sources by the kernel's own Reader and Builder and store the rows of their clean graphs.
 
-        scope is files or folders of the project; only changed files are read again. phase syntax only, with no entry: what
-        needs the walk of an entry is not there yet and answers unavailable. Nothing of a source is executed.
+        scope is files or folders of the project; only changed files are read again. phase syntax: the rows of the files.
+        phase static: those, and the calls of the program of tree_root (tool-program.lm2), walked from its root and from the
+        methods `entry` names (`Group\\method`, spaced). Nothing of a source is executed.
         """
         return await graph_operation("catalogue_build", scope, phase, entry, offset, limit, tree_root)
 
@@ -144,10 +145,12 @@ def create_server(runner) -> FastMCP:
     async def query_catalogue(query: str = "", parameters: dict | None = None, sql: str = "",
                               offset: int = 0, limit: int = 100, timeout_ms: int = 1000,
                               tree_root: str = "lmx-dev/kernel-3") -> dict:
-        """Query the rows of the clean graphs: definition and references are by spelling (resolved=false), never a resolution.
+        """Query the rows of the clean graphs: definition and references are by spelling; after a walk (catalogue_build
+        phase=static) a reference that the walk binds to one declaration has resolved=true and that declaration.
 
         Named queries: definition(name, file?) what is declared under a name; references(name, file?) the atoms that spell
-        it; forms(head, parentHead?, prevSiblingHead?, file?); diagnostics(file?). Or one SELECT over file, node, diag on
+        it; forms(head, parentHead?, prevSiblingHead?, file?); diagnostics(file?); callers(name), callees(name) from the
+        last walk (catalogue_build phase=static). Or one SELECT over file, node, diag, walk, method, call, binding on
         a read-only connection with a time limit. Results report stale-file counts and explicit pagination; run
         catalogue_build first.
         """

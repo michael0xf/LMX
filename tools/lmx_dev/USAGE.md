@@ -44,7 +44,7 @@ Syntax использует нативный парсер ядра kernel-3 дл
 
 ## Каталог фактов графа
 
-Каталог фактов графа строит `catalogue_build`: передайте ему файлы или каталоги `.lm2`, `.lm3`, `.lmx`, например `catalogue-build lmx-dev/kernel-3 --phase syntax` в CLI (только фаза `syntax` без entry; читаются только изменившиеся файлы). Scope — путь от корня репозитория; обычный — `lmx-dev/kernel-3`. Затем `query_catalogue` отвечает на именованные запросы `definition`, `references`, `forms`, `diagnostics` или на один SQL `SELECT` только для чтения. Ничего не исполняется. В ответе смотрите `staleFiles` (сколько файлов изменилось после чтения); отвергнутые Reader файлы перечислены в `refused`. Подробности — в [README](README.md#source-catalogue).
+Каталог фактов графа строит `catalogue_build`: передайте ему файлы или каталоги `.lm2`, `.lm3`, `.lmx`, например `catalogue-build lmx-dev/kernel-3 --phase syntax` в CLI (читаются только изменившиеся файлы). С `--phase static` каталог ещё проходит программу `tool-program.lm2` дерева и отвечает на `callers` и `callees`, а у `references` отмечает `resolved: true`, где объявление одно. Scope — путь от корня репозитория; обычный — `lmx-dev/kernel-3`. Затем `query_catalogue` отвечает на именованные запросы `definition`, `references`, `forms`, `diagnostics` или на один SQL `SELECT` только для чтения. Ничего не исполняется. В ответе смотрите `staleFiles` (сколько файлов изменилось после чтения); отвергнутые Reader файлы перечислены в `refused`. Подробности — в [README](README.md#source-catalogue).
 
 ## Native
 

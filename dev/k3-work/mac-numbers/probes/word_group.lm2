@@ -1,0 +1,11 @@
+include: "<stddef.h>"
+
+# numbers, for fable_pc: reading A of `WORD:` with lines under it, where the word is a TYPE: a GROUP of declarations of
+# that TYPE. Exit 0 where `int:` with two names declares two int places.
+NumbersWordGroup:
+    return: int
+    run:
+        int:
+            a := 1
+            b := 2
+        return: (cast: (int) (a + b != 3))

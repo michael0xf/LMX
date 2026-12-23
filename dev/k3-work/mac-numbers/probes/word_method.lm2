@@ -1,0 +1,12 @@
+include: "<stddef.h>"
+
+# numbers, for fable_pc: reading B of `WORD:` with lines under it, where the word is a TYPE: a METHOD of that name, with a
+# statement under it. Exit 0 where `math\int()` calls it and gets 5.
+NumbersWordMethod:
+    return: int
+    math:
+        return: int
+        int:
+            return: 5
+    run:
+        return: (cast: (int) (NumbersWordMethod\math\int() != 5))

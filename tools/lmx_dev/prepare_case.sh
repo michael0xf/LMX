@@ -1,8 +1,7 @@
 #!/bin/sh
 # The folder the tool translates for one file: the kernel of <kernel-3>, the file with the files of its folder whose modules it
 # names, the recipe and the program file. The one preparation of the acceptance table and of the service's static and translate.
-#   sh prepare_case.sh <the kernel-3 folder> <the folder of sources, to make> <the source file> [<entry> [imprint]]
-# With `imprint` the recipe names the stand-in, and the binary carries the part of its graph that its C reads.
+#   sh prepare_case.sh <the kernel-3 folder> <the folder of sources, to make> <the source file> [<entry>]
 # With an entry the program file is one root line, `<entry>()`. Without one the file is the program itself, and it needs root code
 # of its own (a line at column 0 that is a call). Exit: 0 prepared; 20 nothing to translate (no entry, no root code); 2 cannot.
 set -u
@@ -10,7 +9,6 @@ KERNEL3=${1:?}
 SOURCES=${2:?}
 FILE=${3:?}
 ENTRY=${4:-}
-IMPRINT=${5:-}
 here=$(dirname "$0")
 [ -f "$FILE" ] && [ -d "$KERNEL3/kernel" ] || { echo "no such file or no kernel folder" >&2; exit 2; }
 if [ -z "$ENTRY" ] && ! grep -q '^[A-Za-z_][A-Za-z0-9_\\]*(' "$FILE"; then
@@ -33,7 +31,6 @@ if [ "$folder" != "$(cd "$KERNEL3/kernel" && pwd)" ]; then
 fi
 {
     printf 'recipe:\n    components: %s\n    product: "lmx.c"\n' "$components" &&
-    { [ -z "$IMPRINT" ] || printf '    imprint: "imprint.lm2"\n'; } &&
     printf '    checks:\n'
 } > "$SOURCES/recipe.lm2" || exit 2
 if [ -n "$ENTRY" ]; then

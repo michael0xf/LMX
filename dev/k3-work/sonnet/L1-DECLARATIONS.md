@@ -1,30 +1,38 @@
 # The declarations in the L1 of a selected Structure (sys.translate)
 
-sonnet, 23 December 2026, on opus's order («narrowing the declarations to what S needs is a piece of its own, after 2a,
-before 2c; the page on it says what L1Unit asks of them»). The code: `unit.lm2`, the group `declarations_text_to_int`.
+sonnet, 23 December 2026, on opus's order. The first way (a filter over the printed text) was not taken: it was a
+second parser of text beside the graph. This is the second way: the walk notes what it spells.
 
 ## What L1Unit asks of the declarations
 
 Read from `l1_emit_header.lm2` and `l1_headers.lm2`:
 
-- **every word of a TYPE that a kept item names is declared in the unit** (the closed set of the system words and the
-  unit's own `struct:`, `fnptr:` and alias names); the check runs after all items are registered, so order is free;
+- every word of a TYPE that a kept item names is declared in the unit (the closed set of the system words and the unit's
+  own `struct:`, `fnptr:` and alias names); the check runs after all items are registered, so order is free;
 - a `struct:` item gives both the forward declaration and the definition; definitions are ordered by their by-value
   dependencies, and a cycle by value is refused.
 
-So a subset is a lawful unit if it is closed over the words its kept items name. Nothing new is asked of L1Unit.
+So a subset is a lawful unit if it is closed over the words its items name. Nothing new is asked of L1Unit.
 
-## What is kept
+## How the records are chosen
 
-For a selected Structure only (a whole program is translated as before):
+The arena of the translation holds a list of names (`spelled_names` in `KernelArena`) while a selected Structure is
+translated, and none for a whole program.
 
-- a `struct:` or `fnptr:` block stays where its name stands as a whole word in the methods of the unit, in an item that
-  stays in any case (the prototype lines among them), or in a block that stays: repeated until nothing more stays;
-- every other item stays: `include:`, `os:`, the atomic `prototype:` group, `scalar:`, `tls:`, the prototype lines of the
-  program's methods.
+- **Where a name is noted:** where the walk writes a record's name (`WalkText\arena_type_text_to_int`, and the copy of a
+  declared head word in `arena_slot_to_int\type_text`), and where a field of a record being written names a shape. The
+  walk writes `KernelLmx` and `KernelArena` as plain words in many places, so these two are noted from the start.
+- **Where the records are written** (`unit_declarations.lm2`): a record is written once, and only if its name is noted.
+  Writing it notes the names its fields spell, so the registries are gone over again until a round notes nothing new.
+  A foreign scalar is written in any case. The closure is over the graph; no printed text is read back.
+- Function-pointer aliases, `include:`, `os:`, the atomic `prototype:` group, `tls:` and the prototype lines of the
+  program's methods are written as before.
 
-The filter is by name in the text. A comment inside a kept block can keep one block more than needed; it can never
-drop a block that is named.
+For a whole program nothing is noted and every record is written: with both tools walking everything, main's and this
+one write the same C byte for byte.
+
+A name the walk spelled by some other road and did not note would make L1Unit refuse the unit: `sys.translate` runs
+L1Unit on its own `l1`, so it would be a refusal of a lawful source, not a wrong text.
 
 ## Numbers
 
@@ -32,19 +40,16 @@ One source (an Array of two, `return: xs[0]`):
 
 | | whole | narrowed |
 | --- | --- | --- |
-| L1 | 1488 lines, 37 594 bytes | 633 lines, 18 595 bytes |
-| `struct:` | 90 | 10 |
+| L1 | 1488 lines, 37 594 bytes | 668 lines, 19 688 bytes |
+| `struct:` | 90 | 13 |
 
-A lawful call is printed by L1Unit, so it pays for the size: 0, 1 and 10 calls take 1.38 s, 1.66-1.84 s and 5.25 s of
-user time, about 0.39 s a call. Before the narrowing it was about 1.25 s a call against a start of 3.1 s, measured
-under another load: as a share of the program's own start, 0.4 then and 0.28 now. Memory does not grow with the calls
-(113 MiB). A refused call prints nothing and did not change.
+The call was measured with the first way (10 records): about 0.39 s of user time for a lawful call against a start of
+1.38 s. It was not measured again.
 
 ## Not narrowed
 
 - the `tls:` block still defines data of the running program in a second unit (a unit compiled apart would define it
   twice);
-- the prototype lines of the program's methods: they are what S calls;
-- `include:` and `os:` lines.
+- the function-pointer aliases (8) and the atomic prototypes.
 
 The guard: `translate_asked` asks that the L1 of a lawful source declare no `struct: P0Document`.

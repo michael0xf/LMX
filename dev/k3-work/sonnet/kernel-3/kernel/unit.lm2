@@ -88,6 +88,20 @@ immutable:
                 # what of this graph the running program's C holds already is not walked (kernel/splice.lm2 held)
                 # a selected Structure (sys.translate): a method of the running program it calls is compiled already and gets a prototype line, not a body
                 state\protos := 0
+                # of the records a selected Structure's unit declares only those it spells: KernelLmx and KernelArena are written by the walk as words
+                arena\spelled_names := 0
+                arena\spelled_count := 0U
+                if: outcome = 0 && state\code_root != 0 && state\code_root != root
+                    arena\spelled_names := (cast: (@@) Arena\arena_count_alignment\allocate(arena, 512U * sizeof(@), sys.alignof(@)))
+                    if: arena\spelled_names = 0
+                        outcome := 2
+                    else:
+                        clear :size_t 0U
+                        while: clear < 512U
+                            arena\spelled_names[clear] := 0
+                            clear := clear + 1U
+                        if: WalkText\arena_bytes_length_to_int\note(arena "KernelLmx" 9U) != 0 || WalkText\arena_bytes_length_to_int\note(arena "KernelArena" 11U) != 0
+                            outcome := 2
                 if: outcome = 0 && state\code_root != 0 && state\code_root != root
                     state\protos := LowerOut\to_ref_text\new()
                     if: state\protos = 0
@@ -253,10 +267,6 @@ immutable:
                                 outcome := 1
                 if: outcome = 0 && declarations != 0 && state\protos != 0 && state\protos\used != 0U
                     if: LowerOut\text_word_to_int\add(declarations "prototype:\n") != 0 || LowerOut\text_bytes_count_to_int\add(declarations state\protos\bytes state\protos\used) != 0
-                        outcome := 2
-                # a selected Structure: of the records and function-pointer aliases of the program only those its unit names stay
-                if: outcome = 0 && declarations != 0 && state\code_root != 0 && state\code_root != root
-                    if: Unit\declarations_text_to_int\narrow(declarations methods) != 0
                         outcome := 2
                 LowerOut\text_to_int\release(state\protos)
                 state\protos := 0
@@ -963,130 +973,6 @@ immutable:
                         at := end_at
                     at := at + 1U
                 return: 0
-        ---
-        # whether a byte may stand in a word
-        byte_value_to_int:
-            value :int
-            return: int
-            in_word:
-                if: (value >= 'a' && value <= 'z') || (value >= 'A' && value <= 'Z') || (value >= '0' && value <= '9') || value = '_'
-                    return: 1
-                return: 0
-        ---
-        # whether the name stands in the text as a whole word
-        text_name_to_int:
-            seen :@LowerText
-            name :@char
-            length :size_t
-            return: int
-            occurs:
-                bytes :@char seen\bytes
-                at :size_t 0U
-                while: at + length <= seen\used
-                    if: bytes[at] = name[0] && Memory\left_right_count\compare(bytes + at name length) = 0
-                        before :int 0
-                        if: at != 0U
-                            before := Unit\byte_value_to_int\in_word((cast: (int) bytes[at - 1U]))
-                        after :int 0
-                        if: at + length < seen\used
-                            after := Unit\byte_value_to_int\in_word((cast: (int) bytes[at + length]))
-                        if: before = 0 && after = 0
-                            return: 1
-                    at := at + 1U
-                return: 0
-        ---
-        # THE DECLARATIONS OF A SELECTED STRUCTURE (sys.translate): a `struct:` or `fnptr:` block of the program stays where its name is a word of the methods of the unit or of a block that
-        # stays; every other item stays as it is. Nothing new is asked of L1Unit: each word of a TYPE that a kept item names is declared in the unit. 1 where memory is lacking
-        declarations_text_to_int:
-            declarations :@LowerText
-            methods :@LowerText
-            return: int
-            narrow:
-                room :size_t 1024U
-                starts :@size_t (cast: (@size_t) Memory\count_size\allocate(room sizeof(size_t)))
-                stops :@size_t (cast: (@size_t) Memory\count_size\allocate(room sizeof(size_t)))
-                names :@size_t (cast: (@size_t) Memory\count_size\allocate(room sizeof(size_t)))
-                lengths :@size_t (cast: (@size_t) Memory\count_size\allocate(room sizeof(size_t)))
-                kept :@size_t (cast: (@size_t) Memory\count_size\allocate(room sizeof(size_t)))
-                whole :@LowerText LowerOut\to_ref_text\new()
-                seen :@LowerText LowerOut\to_ref_text\new()
-                lacking :int 0
-                if: starts = 0 || stops = 0 || names = 0 || lengths = 0 || kept = 0 || whole = 0 || seen = 0
-                    lacking := 1
-                if: lacking = 0 && (LowerOut\text_bytes_count_to_int\add(whole declarations\bytes declarations\used) != 0 || LowerOut\text_bytes_count_to_int\add(seen methods\bytes methods\used) != 0)
-                    lacking := 1
-                count :size_t 0U
-                if: lacking = 0
-                    bytes :@char whole\bytes
-                    at :size_t 0U
-                    open :int 0
-                    while: at < whole\used
-                        end_at :size_t at
-                        while: end_at < whole\used && bytes[end_at] != '\n'
-                            end_at := end_at + 1U
-                        if: end_at < whole\used
-                            end_at := end_at + 1U
-                        head :int 0
-                        skip :size_t 0U
-                        if: at + 8U < whole\used && Memory\left_right_count\compare(bytes + at "struct: " 8U) = 0
-                            head := 1
-                            skip := 8U
-                        if: at + 7U < whole\used && Memory\left_right_count\compare(bytes + at "fnptr: " 7U) = 0
-                            head := 1
-                            skip := 7U
-                        # a line that begins at the margin ends the item before it; a closing bracket and a comment continue it
-                        margin :int (cast: (int) (bytes[at] != ' ' && bytes[at] != '\n' && bytes[at] != ')' && bytes[at] != '#'))
-                        if: open != 0 && margin != 0
-                            stops[count - 1U] := at
-                            open := 0
-                        if: head != 0 && count < room
-                            starts[count] := at
-                            stops[count] := whole\used
-                            names[count] := at + skip
-                            stop :size_t at + skip
-                            while: stop < end_at && Unit\byte_value_to_int\in_word((cast: (int) bytes[stop])) != 0
-                                stop := stop + 1U
-                            lengths[count] := stop - (at + skip)
-                            kept[count] := 0U
-                            count := count + 1U
-                            open := 1
-                        else:
-                            if: open = 0
-                                if: LowerOut\text_bytes_count_to_int\add(seen bytes + at end_at - at) != 0
-                                    lacking := 1
-                        at := end_at
-                    grew :int 1
-                    while: grew != 0 && lacking = 0
-                        grew := 0
-                        one :size_t 0U
-                        while: one < count && lacking = 0
-                            if: kept[one] = 0U && lengths[one] != 0U && Unit\text_name_to_int\occurs(seen bytes + names[one] lengths[one]) != 0
-                                kept[one] := 1U
-                                grew := 1
-                                if: LowerOut\text_bytes_count_to_int\add(seen bytes + starts[one] stops[one] - starts[one]) != 0
-                                    lacking := 1
-                            one := one + 1U
-                    if: lacking = 0
-                        declarations\used := 0U
-                        from :size_t 0U
-                        next :size_t 0U
-                        while: next < count && lacking = 0
-                            if: LowerOut\text_bytes_count_to_int\add(declarations bytes + from starts[next] - from) != 0
-                                lacking := 1
-                            if: kept[next] != 0U && LowerOut\text_bytes_count_to_int\add(declarations bytes + starts[next] stops[next] - starts[next]) != 0
-                                lacking := 1
-                            from := stops[next]
-                            next := next + 1U
-                        if: lacking = 0 && LowerOut\text_bytes_count_to_int\add(declarations bytes + from whole\used - from) != 0
-                            lacking := 1
-                LowerOut\text_to_int\release(whole)
-                LowerOut\text_to_int\release(seen)
-                Memory\address\free(starts)
-                Memory\address\free(stops)
-                Memory\address\free(names)
-                Memory\address\free(lengths)
-                Memory\address\free(kept)
-                return: lacking
         ---
         state_sinks_wanted_out_to_int:
             state :@WalkState

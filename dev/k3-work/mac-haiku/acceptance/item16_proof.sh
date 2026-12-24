@@ -1,7 +1,7 @@
 #!/bin/sh
-# item16_proof.sh (mac-haiku, 24 December 2026; item 16 by mac-opus's order): the proof of the removal of three methods on kernel 515365346 with seed
-# e1d4a6e47 (the commit refreshed from it): the removed are Clock\start\read (clock.lm2), Thread\item_to_ref_lmx\first and the group
-# Thread\arena_item_graph_mail_schedule with its bind (thread.lm2). The kept ones are named in the report, not removed here.
+# item16_proof.sh (mac-haiku, 24 December 2026; item 16 by mac-opus's order, now on the last published kernel c3282ae20 with the seed 6ffb43f3e, the
+# commit refreshed from it): the proof of the removal of four methods: Clock\start\read (clock.lm2), Thread\item_to_ref_lmx\first, the group
+# Thread\arena_item_graph_mail_schedule with its bind and Thread\returned (thread.lm2). The kept ones are named in the report, not removed here.
 #   1. the baseline: generations of the kernel as it is (no overlay);
 #   2. the changed: the same generations with dev/k3-work/mac-haiku/kernel-3 (thread.lm2, clock.lm2) laid over;
 #   3. generations 3 and 4 equal in both; the product C of generation 3 is compared (ready C removed: lines and bytes);
@@ -9,8 +9,8 @@
 # Run from the root of the checkout: sh dev/k3-work/mac-haiku/acceptance/item16_proof.sh
 set -u
 R=$(pwd)
-K=515365346
-SEEDC=e1d4a6e47
+K=c3282ae20
+SEEDC=6ffb43f3e
 TAG=item16-$K
 S=/private/tmp/claude-501/s/431164140249/scratchpad
 P=$S/pin-$TAG
@@ -95,4 +95,36 @@ python3 -B "$W" run --jobs 1 --minutes 60 --mib 800 "mac-haiku: item 16: rows of
     sh -c "cd '$P' && python3 -B '$R/dev/k3-work/mac-haiku/acceptance/run_cases.py' '$WR/product/acceptance-run' '$RUNS' '$TABLE' --all --tsv '$ROWS' --gen-sources '$G1/sources' --cases '$CASES' --kernel '$K' --preparer tools/lmx_dev/prepare_case.sh" > "$S/rows-$TAG.log" 2>&1
 rc=$?
 echo "rows exit $rc $(date '+%H:%M:%S')"
+WRB=$S/wrap-$TAG-base
+CASESB=$S/acc-cases-$TAG-base
+RUNSB=$S/acc-runs-$TAG-base
+TABLEB=$R/dev/k3-work/mac-haiku/acceptance/TABLE-item16-$K-rows-base.md
+# the same twelve rows on the unchanged kernel: the outcomes of the two runs must be the same
+python3 -B "$W" run --jobs 1 --minutes 30 --mib 800 "mac-haiku: item 16 baseline: the acceptance wrapper on the unchanged generation" -- \
+    sh -c "cd '$R' && sh dev/k3-work/mac-haiku/acceptance/build_wrapper.sh '$G0' '$WRB'" > "$S/wrap-$TAG-base.log" 2>&1
+rc=$?
+echo "baseline wrapper exit $rc $(date '+%H:%M:%S')"
+[ "$rc" = 0 ] && [ -x "$WRB/product/acceptance-run" ] || { echo "no baseline wrapper: see $S/wrap-$TAG-base.log"; exit 6; }
+python3 -B "$W" run --jobs 1 --minutes 60 --mib 800 "mac-haiku: item 16 baseline: the same twelve rows on the unchanged kernel" -- \
+    sh -c "cd '$P' && python3 -B '$R/dev/k3-work/mac-haiku/acceptance/run_cases.py' '$WRB/product/acceptance-run' '$RUNSB' '$TABLEB' --all --tsv '$ROWS' --gen-sources '$G0/sources' --cases '$CASESB' --kernel '$K' --preparer tools/lmx_dev/prepare_case.sh" > "$S/rows-$TAG-base.log" 2>&1
+rc=$?
+echo "baseline rows exit $rc $(date '+%H:%M:%S')"
+python3 -B - "$TABLE" "$TABLEB" <<'PY'
+import sys
+def rows(path):
+    out = {}
+    for line in open(path, encoding="utf-8"):
+        if not line.startswith("| ") or line.startswith("| case") or line.startswith("| ---"):
+            continue
+        cells = [c.strip() for c in line.strip().strip("|").split("|")]
+        if len(cells) >= 4:
+            out[cells[0]] = (cells[2], cells[3])
+    return out
+a, b = rows(sys.argv[1]), rows(sys.argv[2])
+same = [n for n in a if n in b and a[n] == b[n]]
+print(f"rows: the changed kernel equals the unchanged one (outcome and words) in {len(same)} of {len(a)}")
+for n in a:
+    if n not in b or a[n] != b[n]:
+        print("  differs:", n, "| changed:", a.get(n), "| unchanged:", b.get(n))
+PY
 echo "item 16 proof done $(date '+%H:%M:%S')"

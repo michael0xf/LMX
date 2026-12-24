@@ -49,6 +49,7 @@ immutable:
                 # both sides exchange letters from now on: the maker may be asked without ever posting itself, and the calls left with the made one are answered when it ends (Exchange item_end)
                 arena\exchange := (cast: (@) @(Exchange\item_end\turned))
                 own\exchange := arena\exchange
+                own\main_due := InterpreterPost\arena_graph_to_int\main(own graph)
                 schedule :@KernelLmx Thread\item_to_ref_lmx\schedule(made)
                 if: Schedule\item_now\wait(schedule Clock\ulong\now()) != 0 || RunningLane\arena_schedule\start(own schedule) != 0
                     return: 0
@@ -62,7 +63,18 @@ immutable:
             letters:
                 made :@KernelLmx Thread\ref_lmx\current()
                 # a turn takes ONE letter (book 15.5.1), of those that are the exchange's (kernel/exchange.lm2); 2 from it fails the turn
-                outcome :int Exchange\item_to_int\served(made)
+                own :@KernelArena Thread\item_to_ref_KernelArena\arena(made)
+                due :int 0
+                if: own != 0
+                    due := own\main_due
+                outcome :int -1
+                if: due != 1
+                    outcome := Exchange\item_to_int\served(made)
+                    # a letter has had its turn: the main algorithm is next
+                    if: outcome >= 0 && due = 2
+                        own\main_due := 1
+                if: due = 1 || (due = 2 && outcome < 0)
+                    outcome := InterpreterPost\arena_item_to_int\turned(own made)
                 result@ := 0
                 if: outcome = 2
                     return: 1

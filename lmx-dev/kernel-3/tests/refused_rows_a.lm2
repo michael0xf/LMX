@@ -43,10 +43,6 @@ RefusedRowsA:
     return: int
     run:
         bad :int 0
-        if: RefusedRowsA\first\ask("# an input whose name is a system TYPE is not written yet: the unit's text cannot tell it from the TYPE (it is told as such, not as a fault of the text)\n# written, run returns 0: the input short takes the positional actual 0 (html/LMX_semantics.en.md:1129); the grammar has no reserved names and semantics sets a name's meaning (html/LMX_grammar.en.md:188)\nWordInput:\n    import: @layout\n    taken:\n        short :int\n        return: int\n        go:\n            return: short\n    return: int\n    run:\n        return: taken\\go(0)\nWordInput\\run()\n", 15, "an input of the group has no TYPE text for the header of its functions") != 1
-            if: bad = 0
-                Platform\text_code\line("the first row that differs: type_word_input", 0)
-            bad := bad + 1
         if: RefusedRowsA\first\ask("# a local that points to a data Structure through an alias has no C TYPE in the unit: told as not written, never left to the C compiler\n# written, run returns 0: n = 5 of ShapeLocal\\G\\g is read through the pointer a, which keeps its target's type (html/LMX_semantics.en.md:1823)\nShapeLocal:\n    import: @layout\n    Shape:\n        n :int 3\n    S :: @Shape\n    G:\n        g:\n            n :int 5\n    return: int\n    run:\n        a :@S @(ShapeLocal\\G\\g)\n        return: a\\n - 5\nShapeLocal\\run()\n", 15, "a form is not written yet: a pointer place takes a target of its Model's own layout: this one is not told to be one a") != 1
             if: bad = 0
                 Platform\text_code\line("the first row that differs: shape_local", 0)

@@ -1,0 +1,13 @@
+include: "<stddef.h>"
+
+# An Array named as a TYPE word (`signed`) is read and written by index in the program that declares it (24 December 2026)
+TypeArrayElement:
+    import: @layout
+    return: int
+    run:
+        []int: signed := [1 2]
+        signed[0] := signed[1] + 1
+        if: signed[0] != 3
+            return: 1
+        Platform\text\line("type array element: PASS")
+        return: 0

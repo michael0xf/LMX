@@ -159,10 +159,10 @@ immutable:
                 if: n >= 2U && name[0] = '`' && name[n - 1U] = '`'
                     start := 1U
                     n := n - 2U
-                # the platform rule reads the name the source writes, without its backquotes; the C99 rule reads the name as it is, as the base does
+                # the platform rule and the C99 rule read the name the source writes, without its backquotes: a backquoted `short` is the name, spelled lmw_short
                 prefix :@char L1Text\words\spelled_prefix\of(name + start, n, 1, 0)
                 if: Memory\text\measure(prefix) = 0U
-                    prefix := L1Text\words\spelled_prefix\of(name, size, 0, 1)
+                    prefix := L1Text\words\spelled_prefix\of(name + start, n, 0, 1)
                 if: bytes\add(prefix Memory\text\measure(prefix)) != 0
                     return: 1
                 return: bytes\add(name + start n)
@@ -176,7 +176,7 @@ immutable:
                 if: n >= 2U && name[0] = '`' && name[n - 1U] = '`'
                     start := 1U
                     n := n - 2U
-                prefix :@char L1Text\words\spelled_prefix\of(name, size, 0, 1)
+                prefix :@char L1Text\words\spelled_prefix\of(name + start, n, 0, 1)
                 if: bytes\add(prefix Memory\text\measure(prefix)) != 0
                     return: 1
                 return: bytes\add(name + start n)

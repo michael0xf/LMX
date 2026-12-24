@@ -1,0 +1,129 @@
+# A `post:` IN A METHOD THAT A LETTER CALLED, run by the interpreter (html/LMX_semantics 15.11): a Thread that was made asks its maker, with a number, a text and a named actual, and the answer comes to a method of the made Thread; a failure of
+# the maker's method goes to the `catch:` with its value; a refused call goes to `undelivered:`; a reply that is late lets `unanswered:` be called first; what the made Thread gathered is asked for at the end
+AskerWorker:
+    got :int 0
+    source:
+        x :int
+        return: int
+        value:
+            throws: Bad
+            if: x > 5
+                throw: Bad()
+            return: x
+    begin:
+        who :@
+        x :int
+        ask:
+            y :int x + 1
+            # an actual fails: the method's own `catch:` takes it, nothing is sent, and no wait stays (looked at from outside at the end)
+            ---
+                post:
+                    ask:
+                        who\AskedMaker\add\to(AskerWorker\source\value(9), 0, "a")
+                    answer:
+                        AskerWorker\take\accept
+                catch:
+                    Bad:
+                        AskerWorker\got := AskerWorker\got + 3000000
+            ---
+            post:
+                ask:
+                    who\AskedMaker\add\to(y, name := "ab", by := 100)
+                answer:
+                    AskerWorker\take\accept
+                catch:
+                    value :int
+                    tooBig:
+                        AskerWorker\got := AskerWorker\got + value
+            post:
+                ask:
+                    who\AskedMaker\add\to(50, 0, "a")
+                answer:
+                    AskerWorker\take\accept
+                catch:
+                    value :int
+                    tooBig:
+                        AskerWorker\got := AskerWorker\got + value * 10000
+            post:
+                ask:
+                    who\AskedMaker\nothing\there(1)
+                undelivered:
+                    AskerWorker\got := AskerWorker\got + 7
+            # long before the reply: `unanswered:` once, with a time and a computed setting; the late reply still comes
+            post:
+                ask:
+                    who\AskedMaker\slow\given(20)
+                answer:
+                    AskerWorker\take\accept
+                timeout:
+                    ms:
+                        time :int x * 5
+                unanswered:
+                    time :int
+                    if: time >= 20
+                        AskerWorker\got := AskerWorker\got + 1000000
+    take:
+        value :int
+        accept:
+            AskerWorker\got := AskerWorker\got + value
+    total:
+        return: int
+        of:
+            return: AskerWorker\got
+AskedMaker:
+    add:
+        x :int
+        by :int
+        name :@char
+        return: int
+        to:
+            throws: tooBig
+            if: x > 10
+                throw: tooBig(x)
+            return: x + by + name@
+    slow:
+        x :int
+        return: int
+        given:
+            # long enough to outlast 20 ms on any machine, for the interpreter steps it
+            i :int 0
+            while: i < 40000
+                i := i + 1
+            return: x
+AskedSeen:
+    total :int 0
+    take:
+        value :int
+        accept:
+            AskedSeen\total := value
+PostInterpreted:
+    import: @layout
+    turns :int 0
+    worker :@ 0
+    return: int
+    turn:
+        PostInterpreted\turns := PostInterpreted\turns + 1
+        if: PostInterpreted\turns > 4000
+            return: 9
+        if: PostInterpreted\turns = 1
+            worker :@KernelLmx sys.thread(@AskerWorker)
+            PostInterpreted\worker := worker
+            post:
+                ask:
+                    worker\begin\ask(Thread\ref_lmx\current(), 4)
+        # 5 + 100 + 'a', 50 * 10000, 7, 1000000, 20 and 3000000
+        if: AskedSeen\total != 4500229
+            if: PostInterpreted\turns % 50 = 0
+                asked :@ PostInterpreted\worker
+                post:
+                    ask:
+                        asked\total\of()
+                    answer:
+                        AskedSeen\take\accept
+            sys.endturn()
+        # the made Thread has answered all and stands between its turns: every wait of its own is closed
+        theirs :@KernelArena Thread\item_to_ref_KernelArena\arena((cast: (@KernelLmx) PostInterpreted\worker))
+        if: theirs\waits != 0
+            return: 3
+        return: 0
+end: PostInterpreted

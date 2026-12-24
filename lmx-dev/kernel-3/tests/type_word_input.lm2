@@ -1,5 +1,4 @@
-# an input whose name is a system TYPE is not written yet: the unit's text cannot tell it from the TYPE (it is told as such, not as a fault of the text)
-# written, run returns 0: the input short takes the positional actual 0 (html/LMX_semantics.en.md:1129); the grammar has no reserved names and semantics sets a name's meaning (html/LMX_grammar.en.md:188)
+# an input named as a TYPE word of C, `short`, takes the positional actual (LMX_semantics :1129, LMX_grammar :188); refused until 24 December
 WordInput:
     import: @layout
     taken:
@@ -9,4 +8,4 @@ WordInput:
             return: short
     return: int
     run:
-        return: taken\go(0)
+        return: taken\go(7) - 7

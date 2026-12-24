@@ -1,0 +1,18 @@
+include: "<stddef.h>"
+
+# Case C: a method declares a local value of type int from the input short and returns it
+TypeFormalLocal:
+    import: @layout
+    keep:
+        short :int
+        return: int
+        copy:
+            value :int short
+            return: value
+    ---
+    return: int
+    run:
+        if: keep\copy(short := 7) != 7
+            return: 1
+        Platform\text\line("type formal local: PASS")
+        return: 0

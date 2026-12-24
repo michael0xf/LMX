@@ -1,0 +1,21 @@
+include: "<stddef.h>"
+
+# Case A: a method of group pick reads its input short in an if line and returns 1 or 0
+TypeFormalCondition:
+    import: @layout
+    pick:
+        short :int
+        return: int
+        sign:
+            if: short > 3
+                return: 1
+            return: 0
+    ---
+    return: int
+    run:
+        if: pick\sign(short := 5) != 1
+            return: 1
+        if: pick\sign(short := 2) != 0
+            return: 2
+        Platform\text\line("type formal condition: PASS")
+        return: 0

@@ -1,0 +1,115 @@
+# A shared reference and a cycle in the text of `sys.toLmx` (fable_pc, 23 December 2026; for Opus)
+
+Sources: finder, `dev/k3-work/finder/SHARED-REFERENCES-IN-SAVED-TEXT.md` (6cd60cb12), read by me; the book's
+:174-200, 11.1, 14.3.1, 15.3.3, 15.3.4 and the grammar :1095, read by me; mac-sonnet's fact. **Nothing run; the
+Writer's behaviour is known by reading only** (finder), and mac-sonnet's small program
+(`dev/k3-work/mac-sonnet/probe/writer_copy.lm2`) is not run in that form. D marks what is mine.
+**What the author did not name:** nothing here is a new form. Every written form below is the book's.
+
+## The fault
+
+- The Writer does not tell its own child from another's Structure: it looks at the TYPE of the cell and pushes
+  every Structure it meets (`writer.lm2:264`, `graph_walk.lm2:167-173`). The walk does note a second meeting
+  (`walk\again`), and nobody reads it. So a Structure reached from two cells is written twice, and by the text a
+  cycle would not end.
+- A pointer that is no string is printed by `scalar` as a number of the TYPE's width (`writer.lm2:448-477`): by
+  reading, the machine address. finder could not follow it to the end; a run must say.
+- Of 27 tests that write a graph and read it back, none has a shared Structure, a cycle or a reference upward.
+
+## The sentences
+
+- The author, 17 November (the removed journal, 2026-11-17 section 9): «Только граф должен быть идеально чисиым!
+  Никаких скрытых данных, все данные в void * data, элементарно мэпятся toLmx, а length и parent логически
+  выводятся из того что сформировал toLmx. ВСЁ!»
+- The author, 2 December: «в графе все упоминания структуры это и есть ссылки». 23 December: «"link" в книге
+  должно было означать упоминание "Struct" как атома»; «Тип "lmx" переменная это вообще просто типизированный
+  указатель и не link».
+- The author, 20 December: «Live Graph сохраняетс toLmx и из него жевосстанавливается».
+- The book, 15.3.3: «The text preserves enough information to reconstruct the graph: field order, empty positions,
+  shared references, cycles, names, typed values …». 15.3.4: «References are relocated according to type category;
+  process addresses are not persistent type IDs» and «old machine addresses are not copied».
+- 11.1: «A **link** is a mention of a Structure in the text: its name, the atom `Struct`.» «In DATA, `S: Other`
+  retains the reference to `Other` with its original parent.» «`ptr :lmx @Struct` … `value` holds the target
+  address.»
+- 14.3.1: «Copy transfers the address held in each source slot … Copy leaves parents intact.»
+- :177: «For every assignment, initializer and supplied argument the graph builder stores all fully determined
+  primitives in `{type value}` records … The builder knows every kernel operator … When their operands are known
+  and the result is defined, it computes that result during construction.»
+- :199: two unnamed occurrences «can also be selected by `Numbers[0]` and `Numbers[1]`».
+
+## The rule (D: it only joins them)
+
+**`parent` is read from the text: what is written inside a Structure is its child.** So a Structure is written
+nested in exactly one place, under its parent, and every other cell that holds it must NOT nest it: a nested
+second writing gives the reader a second Structure with another parent. Hence, with forms that are read today:
+
+| What a cell holds | What the text has | The book's form |
+| --- | --- | --- |
+| a Structure whose `parent` is the one being written | the Structure, nested | as today |
+| a Structure whose `parent` is another | **a mention of it, by its path** | «In DATA, `S: Other` retains the reference to `Other`» |
+| a pointer place with a target | `name :TYPE @path` | `ptr :lmx @S`, `p :@Model @xs[1]`, `selected :@Sig @(Priorities\lookup)` |
+| a pointer place with no target | `name :TYPE 0` | `builder.lm2:196` reads it |
+| a Structure with `parent = 0` at its place of declaration | nested, under `independent:` | :1585 «`independent` constructs a root with parent = 0, retaining its fields and internal links» |
+
+**The path** is the one a program would write from that place: a first name that is visible back and up, then
+steps down; a name that stands several times at a level with its `(i)name`; a cell with no name by its position,
+`S[i]`. The root of what is saved is visible upward from every place inside it, so every Structure with a written
+step has a path, **whatever the order of the text**: a target written later is reached through the common
+ancestor, not as a bare later name.
+**So a cycle needs nothing of its own.** Each Structure is written once, where its parent is; A's cell on B and B's
+cell on A are two paths. A reference upward to the owner is the owner's name.
+
+## The Writer (the whole change of the writing side)
+
+1. Own or another's is told by `parent`, not by the TYPE of the cell.
+2. A pointer record with a target writes `@` and the target's path; never a number.
+3. The path of a target is found upward: its `parent` chain to the root of what is saved, the name of each step
+   from the names of the arena.
+4. With 1, the walk follows owned children only, so it is a tree and ends. `walk\again` is then not needed.
+
+## The reading side: one thing not written yet
+
+mac-sonnet's fact: `p :@T @A\b` in DATA is read into a Frame of a path and stays one. I called that «no fault»; **I
+was wrong.** By :177 the address of a Structure of the graph under construction is a fully determined primitive:
+`@` is a kernel operator and its operand is known. So the builder stores the finished record `{@T address}`, as it
+stores `{@Model 0}` for `0` today (`builder.lm2:196`). A target written later is known when the text is read to its
+end; such records are finished then. Without this, a kernel record whose pointer fields native code reads directly
+(a saved table of an arena) comes back holding an expression where an address must stand.
+The round trip is then exact: text → `{@T address}` → the same text, whatever the address.
+
+## Where `toLmx` cannot, it says so
+
+A target with no path in what is saved: outside the saved root, in another arena, in native memory, or a Structure
+that stands in no cell of its parent. **`toLmx` writes neither a copy nor a number: it stops and names the place
+(D).** Not a ban: a text that would restore another graph is not that graph's text. Three categories have their
+own relocation already and stay: a pointer to the characters of a string (written as the string), a native
+descriptor («bind to ready binary modules and named entries», 15.3.4), a shared description of a constant TYPE.
+
+## The cases first (red before any code; haiku, when its queue allows)
+
+For each: build the graph by a program, `toLmx`, `fromLmx`, `toLmx` again; the two texts equal, and the stated
+identity holds in the restored graph. And what today's Writer does with it, in its own words.
+1. **Two cells on one child:** `p` and `q` both set to `@X`; after restoring, `p@` and `q@` are one address.
+2. **A cycle of two:** `A\next := @B`, `B\next := @A`; after restoring, `A\next@\next@` is A.
+3. **A reference upward:** `Child\owner := @Parent`; after restoring it is the parent that holds Child.
+4. **A cell that holds another's Structure** (after `copy(@Source)`, which «leaves parents intact»): written once.
+5. **A pointer out of what is saved:** `toLmx` says which place.
+
+## The slices
+
+1. The Writer's pointer records to a named Structure or method inside what is saved (cases 1, 2, 3, 5).
+2. The builder finishes `@path` (the same cases read back as records).
+3. The Writer's cells with another's Structure, by `parent` (case 4).
+4. Positions (`S[i]`), a place inside a Structure, an element of an Array (`@xs[1]`).
+5. Then, and not before: the saved tables of an arena; `sys.thread` for Structures that share (GraphTransfer keeps
+   sharing and cycles by its map already, by finder's reading).
+
+**Simple parts:** the five cases; the count of pointer records in the kernel's own saved text that are written as
+numbers today. Not simple: 1 to 3.
+
+## Not decided here
+
+- A first name that a nearer Structure of the same name hides: the path needs a way up that is not a name. Until
+  it is found, such a place is said by `toLmx`, as above.
+- An address inside a record (not a whole record): which record holds it is the arena's to answer.
+- `sys.changeParent` can make two Structures each other's parent; then neither has a place to be nested.

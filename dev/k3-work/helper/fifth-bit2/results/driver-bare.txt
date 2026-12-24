@@ -1,0 +1,5 @@
+=== the acceptance by the tool: /tmp/k3-coder-fast-j189/generations/b/3/lmx (88d3f03dee1b2df4…); the sources: /tmp/k3-helper-fifth/checkout/lmx-dev/kernel-3 (107 files of the kernel); 1 cases; 8 at once
+tally_bare_place           | FAIL exit 3, expected 0
+--- what the tool refused, every first line once with its count:
+win32: 1 programs compiled and linked, not a word (1 s)
+=== 0 of 1 PASS; 1 ran with another exit; 0 not built by TinyCC; 0 refused by the tool; 0 known red; 0 not applicable; the translator's own fault: 0

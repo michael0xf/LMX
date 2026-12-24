@@ -289,7 +289,7 @@ immutable:
                 if: argc > 1
                     word :@char argv[1]
                     if: Memory\text\measure(word) = 15U
-                        doored := (cast: (int) (Memory\left_right_count\compare(word "Door\\answered()" 15U) = 0))
+                        doored := (cast: (int) (Memory\left_right_count\compare(word "Door.answered()" 15U) = 0))
                 # the launch record: the arguments of the program and its environment
                 record :@KernelLmx RuntimeRecords\arena_parent_count\create_shape(arena 0 sizeof(ExecutorSettingsFields) / sizeof(@))
                 @KernelLmx:

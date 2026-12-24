@@ -131,34 +131,26 @@ immutable:
                     Memory\flag_value\store(fields\running 0)
                 return: 2
         ---
-        arena_path_to_int:
+        arena_slot_to_int:
             arena :@KernelArena
-            path :@KernelLmx
+            slot :@@
             return: int
-            # whether the path is `Door\tell`, called or named
+            # whether the cell is `Door.tell`, named or called: a name of the kernel stands in a document by the dot, as in a program
             tells:
-                if: length(path) != 2U
+                word :@KernelLmx Names\arena_slot\lookup(arena slot)
+                if: word = 0
                     return: 0
-                steps :@@ (cast: (@@) path\storage)
-                if: Printer\arena_place\field(arena steps) != Printer\field\atom
-                    return: 0
-                if: Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena steps) "Door") = 0
-                    return: 0
-                return: Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena steps + 1U) "tell")
+                return: Printer\arena_name_word\equals(arena word "Door.tell")
         ---
-        state_path_to_int:
+        state_actuals_to_int:
             state :@InterpreterState
-            path :@KernelLmx
+            actuals :@KernelLmx
             return: int
-            # the statement `Door\tell(x)`: a value of any TYPE that has a text, a text as written, an Array
+            # the statement `Door.tell(x)`: a value of any TYPE that has a text, a text as written, an Array
             told:
                 arena :@KernelArena state\arena
-                call :@@ ((cast: (@@) path\storage) + 1U)
-                if: Printer\arena_place\field(arena call) != Printer\field\frame
-                    return: Interpreter\state_rule_to_int\refuse(state "Door\\tell takes one value")
-                actuals :@KernelLmx (cast: (@KernelLmx) call@)
                 if: length(actuals) != 1U
-                    return: Interpreter\state_rule_to_int\refuse(state "Door\\tell takes one value")
+                    return: Interpreter\state_rule_to_int\refuse(state "Door.tell takes one value")
                 valued :@@ (cast: (@@) actuals\storage)
                 written :@KernelLmx (cast: (@KernelLmx) valued@)
                 record :@byte 0
@@ -179,7 +171,7 @@ immutable:
                         else:
                             answer\type := Literal\arena_spelled\system(arena "longlong")
                 if: Door\state_value_record\tell(state answer record) != 0
-                    return: Interpreter\state_rule_to_int\refuse(state "Door\\tell: no document of an agent is served here")
+                    return: Interpreter\state_rule_to_int\refuse(state "Door.tell: no document of an agent is served here")
                 answer\type := 0
                 return: Interpreter\flows\next
         ---
@@ -323,19 +315,19 @@ immutable:
             row:
                 arena :@KernelArena state\arena
                 answer :int (cast: (int) (asking = 0))
+                # the agent whose document this is: the value goes out by the door
+                if: answer != 0 && InterpreterPost\arena_slot_to_int\tells(arena slot) != 0
+                    if: wait\document = 0
+                        return: Interpreter\state_rule_to_int\refuse(state "Door.tell: no document of an agent is served here")
+                    wait\door := 1
+                    input :@DoorInput (cast: (@DoorInput) arena\door)
+                    input\later := 1
+                    return: Interpreter\flows\next
                 if: Printer\arena_place\field(arena slot) != Printer\field\frame || Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena slot) "\\") = 0
                     return: Interpreter\state_rule_to_int\refuse(state "a row of a post: that is no path to a method")
                 path :@KernelLmx (cast: (@KernelLmx) slot@)
                 steps :@@ (cast: (@@) path\storage)
                 count :size_t length(path)
-                # the agent whose document this is: the value goes out by the door
-                if: answer != 0 && InterpreterPost\arena_path_to_int\tells(arena path) != 0
-                    if: wait\document = 0
-                        return: Interpreter\state_rule_to_int\refuse(state "Door\\tell: no document of an agent is served here")
-                    wait\door := 1
-                    input :@DoorInput (cast: (@DoorInput) arena\door)
-                    input\later := 1
-                    return: Interpreter\flows\next
                 from :size_t 1U
                 if: answer != 0
                     # an answer is found from the root of the Thread's graph when it is called: the first name is asked as that of a call is, and one that names the root itself is no step from it

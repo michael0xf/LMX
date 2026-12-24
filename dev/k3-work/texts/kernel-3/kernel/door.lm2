@@ -74,7 +74,7 @@ immutable:
             arena :@KernelArena
             wait :@ExchangeWait
             return: int
-            # a handler of a document's post runs: `Door\tell` in it speaks under the name of that document
+            # a handler of a document's post runs: `Door.tell` in it speaks under the name of that document
             begins:
                 input :@DoorInput (cast: (@DoorInput) arena\door)
                 if: input = 0
@@ -97,7 +97,7 @@ immutable:
             value :@StaticValue
             record :@byte
             return: int
-            # `Door\tell(x)` in a document or in a handler of its post: the value goes to the agent, under the name of the document; 1 where no document is served
+            # `Door.tell(x)` in a document or in a handler of its post: the value goes to the agent, under the name of the document; 1 where no document is served
             tell:
                 arena :@KernelArena state\arena
                 input :@DoorInput (cast: (@DoorInput) arena\door)
@@ -164,7 +164,7 @@ immutable:
                 said :@KernelLmx Door\arena_root_source_count\answer(arena Thread\item_to_ref_lmx\graph(thread) come\text come\count)
                 Memory\address\free(come\text)
                 come\text := 0
-                # a document that gave no value itself is answered by what `Door\tell` tells, at once or when a Thread has answered
+                # a document that gave no value itself is answered by what `Door.tell` tells, at once or when a Thread has answered
                 if: input\later = 0 || said = 0
                     Door\lmx_to_int\given(said)
                 input\later := 0

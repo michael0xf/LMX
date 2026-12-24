@@ -7,6 +7,6 @@ Give:
         while: i < 300000000
             i := i + 1
         Give\n := 8
-        Door\answered()
+        Door.answered()
         return: Give\n
 Give\of()

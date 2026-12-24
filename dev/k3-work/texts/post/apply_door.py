@@ -1,4 +1,4 @@
-# apply_door.py KERNELFOLDER [files]: A DOCUMENT OF AN AGENT IS A LETTER (dev/k3-work/texts/door/SECOND-SLICE.md): served at the boundary of the root's turn; the start knows one launch text, `Door\answered()`; `answer: Door\tell` in a
+# apply_door.py KERNELFOLDER [files]: A DOCUMENT OF AN AGENT IS A LETTER (dev/k3-work/texts/door/SECOND-SLICE.md): served at the boundary of the root's turn; the start knows one launch text, `Door.answered()`; `answer: Door.tell` in a
 # document gives the value to the agent (fable_pc, AGENT-API-20261223.md, its end). layout, door, stub, exchange, interpreter_post, interpreter; after apply_main.py
 import sys,os
 d=sys.argv[1]; only=sys.argv[2:]
@@ -12,7 +12,7 @@ lay('layout.lm2',[("""            block :@char
             from :size_t, held :size_t
 ""","""            block :@char
             from :size_t, held :size_t
-            # the name of the document that runs, or whose handler runs, 0 between them; 1 once a post of it waits for a value that the door gives out; how often `Door\tell` has told since
+            # the name of the document that runs, or whose handler runs, 0 between them; 1 once a post of it waits for a value that the door gives out; how often `Door.tell` has told since
             title :@KernelLmx
             later :int
             told :int
@@ -20,7 +20,7 @@ lay('layout.lm2',[("""            block :@char
             sent :int
 ""","""            # 1 since the boundary of the turn that made it: its letter has left
             sent :int
-            # the name of the document of an agent whose post it is, on the heap; 0 for a post of the program; and 1 where its answer is `Door\tell`: its outcome is given out by the door (kernel/door.lm2)
+            # the name of the document of an agent whose post it is, on the heap; 0 for a post of the program; and 1 where its answer is `Door.tell`: its outcome is given out by the door (kernel/door.lm2)
             document :@char
             door :int
 """)])
@@ -79,7 +79,7 @@ lay('door.lm2',[(r"""            done :int 0
             arena :@KernelArena
             wait :@ExchangeWait
             return: int
-            # a handler of a document's post runs: `Door\tell` in it speaks under the name of that document
+            # a handler of a document's post runs: `Door.tell` in it speaks under the name of that document
             begins:
                 input :@DoorInput (cast: (@DoorInput) arena\door)
                 if: input = 0
@@ -102,7 +102,7 @@ lay('door.lm2',[(r"""            done :int 0
             value :@StaticValue
             record :@byte
             return: int
-            # `Door\tell(x)` in a document or in a handler of its post: the value goes to the agent, under the name of the document; 1 where no document is served
+            # `Door.tell(x)` in a document or in a handler of its post: the value goes to the agent, under the name of the document; 1 where no document is served
             tell:
                 arena :@KernelArena state\arena
                 input :@DoorInput (cast: (@DoorInput) arena\door)
@@ -173,7 +173,7 @@ lay('door.lm2',[(r"""            done :int 0
                 c.fflush(c.stdout)
                 done := done + 1
             return: done
-""",r"""                # a document that gave no value itself is answered by what `Door\tell` tells, at once or when a Thread has answered
+""",r"""                # a document that gave no value itself is answered by what `Door.tell` tells, at once or when a Thread has answered
                 if: input\later = 0 || said = 0
                     Door\lmx_to_int\given(said)
                 input\later := 0
@@ -294,7 +294,7 @@ lay('stub.lm2',[(r"""                        return: 1
                 if: argc > 1
                     word :@char argv[1]
                     if: Memory\text\measure(word) = 15U
-                        doored := (cast: (int) (Memory\left_right_count\compare(word "Door\\answered()" 15U) = 0))
+                        doored := (cast: (int) (Memory\left_right_count\compare(word "Door.answered()" 15U) = 0))
                 # the launch record: the arguments of the program and its environment
 """),(r"""RuntimeRecords\arena_parent_count\create_array(arena record (cast: (size_t) argc))""",r"""RuntimeRecords\arena_parent_count\create_array(arena record (cast: (size_t) (argc - doored)))"""),(r"""                while: index < argc
                     bytes :@char argv[index]
@@ -403,48 +403,36 @@ lay('interpreter_post.lm2',[(r'''                    wait := Exchange\post_wait\
                     if: wait = 0
                         return: Interpreter\flows\memory
                     wait\document := Door\ref_char\serving()
-'''),(r'''                path :@KernelLmx (cast: (@KernelLmx) slot@)
-                steps :@@ (cast: (@@) path\storage)
-                count :size_t length(path)
-''',r'''                path :@KernelLmx (cast: (@KernelLmx) slot@)
-                steps :@@ (cast: (@@) path\storage)
-                count :size_t length(path)
+'''),(r'''                answer :int (cast: (int) (asking = 0))
+''',r'''                answer :int (cast: (int) (asking = 0))
                 # the agent whose document this is: the value goes out by the door
-                if: answer != 0 && InterpreterPost\arena_path_to_int\tells(arena path) != 0
+                if: answer != 0 && InterpreterPost\arena_slot_to_int\tells(arena slot) != 0
                     if: wait\document = 0
-                        return: Interpreter\state_rule_to_int\refuse(state "Door\\tell: no document of an agent is served here")
+                        return: Interpreter\state_rule_to_int\refuse(state "Door.tell: no document of an agent is served here")
                     wait\door := 1
                     input :@DoorInput (cast: (@DoorInput) arena\door)
                     input\later := 1
                     return: Interpreter\flows\next
-'''),('        lmx:\n            part :@KernelLmx\n',r'''        arena_path_to_int:
+'''),('        lmx:\n            part :@KernelLmx\n',r'''        arena_slot_to_int:
             arena :@KernelArena
-            path :@KernelLmx
+            slot :@@
             return: int
-            # whether the path is `Door\tell`, called or named
+            # whether the cell is `Door.tell`, named or called: a name of the kernel stands in a document by the dot, as in a program
             tells:
-                if: length(path) != 2U
+                word :@KernelLmx Names\arena_slot\lookup(arena slot)
+                if: word = 0
                     return: 0
-                steps :@@ (cast: (@@) path\storage)
-                if: Printer\arena_place\field(arena steps) != Printer\field\atom
-                    return: 0
-                if: Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena steps) "Door") = 0
-                    return: 0
-                return: Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena steps + 1U) "tell")
+                return: Printer\arena_name_word\equals(arena word "Door.tell")
         ---
-        state_path_to_int:
+        state_actuals_to_int:
             state :@InterpreterState
-            path :@KernelLmx
+            actuals :@KernelLmx
             return: int
-            # the statement `Door\tell(x)`: a value of any TYPE that has a text, a text as written, an Array
+            # the statement `Door.tell(x)`: a value of any TYPE that has a text, a text as written, an Array
             told:
                 arena :@KernelArena state\arena
-                call :@@ ((cast: (@@) path\storage) + 1U)
-                if: Printer\arena_place\field(arena call) != Printer\field\frame
-                    return: Interpreter\state_rule_to_int\refuse(state "Door\\tell takes one value")
-                actuals :@KernelLmx (cast: (@KernelLmx) call@)
                 if: length(actuals) != 1U
-                    return: Interpreter\state_rule_to_int\refuse(state "Door\\tell takes one value")
+                    return: Interpreter\state_rule_to_int\refuse(state "Door.tell takes one value")
                 valued :@@ (cast: (@@) actuals\storage)
                 written :@KernelLmx (cast: (@KernelLmx) valued@)
                 record :@byte 0
@@ -465,18 +453,16 @@ lay('interpreter_post.lm2',[(r'''                    wait := Exchange\post_wait\
                         else:
                             answer\type := Literal\arena_spelled\system(arena "longlong")
                 if: Door\state_value_record\tell(state answer record) != 0
-                    return: Interpreter\state_rule_to_int\refuse(state "Door\\tell: no document of an agent is served here")
+                    return: Interpreter\state_rule_to_int\refuse(state "Door.tell: no document of an agent is served here")
                 answer\type := 0
                 return: Interpreter\flows\next
         ---
         lmx:
             part :@KernelLmx
 ''')])
-lay('interpreter.lm2',[(r'''                if: Printer\arena_name_word\equals(arena word "\\") != 0
-                    steps :@@ (cast: (@@) holder\storage)
-                    # `\x`, a path of one step''',r'''                if: Printer\arena_name_word\equals(arena word "\\") != 0
-                    # the one word of a document to the agent that sent it (kernel/door.lm2)
-                    if: InterpreterPost\arena_path_to_int\tells(arena holder) != 0
-                        return: InterpreterPost\state_path_to_int\told(state holder)
-                    steps :@@ (cast: (@@) holder\storage)
-                    # `\x`, a path of one step''')])
+lay('interpreter.lm2',[(r'''                if: Printer\arena_name_word\equals(arena word "sys.endturn") != 0 && length(holder) = 0U
+''',r'''                # the one word of a document to the agent that sent it (kernel/door.lm2)
+                if: InterpreterPost\arena_slot_to_int\tells(arena slot) != 0
+                    return: InterpreterPost\state_actuals_to_int\told(state holder)
+                if: Printer\arena_name_word\equals(arena word "sys.endturn") != 0 && length(holder) = 0U
+''')])

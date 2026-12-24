@@ -198,7 +198,7 @@ immutable:
             # what was read of the input and not yet given out: a block of 4096 bytes, from `from` to `held`
             block :@char
             from :size_t, held :size_t
-            # the name of the document that runs, or whose handler runs, 0 between them; 1 once a post of it waits for a value that the door gives out; how often `Door	ell` has told since
+            # the name of the document that runs, or whose handler runs, 0 between them; 1 once a post of it waits for a value that the door gives out; how often `Door.tell` has told since
             title :@KernelLmx
             later :int
             told :int
@@ -225,7 +225,7 @@ immutable:
             ahead :size_t
             # 1 since the boundary of the turn that made it: its letter has left
             sent :int
-            # the name of the document of an agent whose post it is, on the heap; 0 for a post of the program; and 1 where its answer is `Door	ell`: its outcome is given out by the door (kernel/door.lm2)
+            # the name of the document of an agent whose post it is, on the heap; 0 for a post of the program; and 1 where its answer is `Door.tell`: its outcome is given out by the door (kernel/door.lm2)
             document :@char
             door :int
         # a letter that leaves at the end of the turn, if the turn ends well (LMX_semantics 15.8.2), with the arena it stands in
@@ -1140,6 +1140,8 @@ immutable:
             fault_inner :int
             held_slots :@@, held_serials :@size_t
             held_count :size_t, held_room :size_t, held_serial :size_t
+            # the cell of a written number that a `decimal` place takes: it is written as a C string of its own spelling (Walk state_into_value_text_to_int opening)
+            quoted :@@
             # the written literals given to Array inputs in the statement now written: their declarations, which go before it, and its indent plus one (0 outside a statement)
             literal_text :@LowerText, literal_indent :size_t
             # whether the input found by want_at stands under `required:` (want_required), and while a modifier block is being read, whether it is the one (mod_required)

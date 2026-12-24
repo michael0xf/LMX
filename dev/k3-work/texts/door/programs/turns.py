@@ -10,7 +10,7 @@ def start(args):
             if block[-1].startswith('end: '): q.put((time.time(),''.join(block))); block=[]
         q.put((time.time(),None))
     threading.Thread(target=rd,daemon=True).start(); return p,q
-bad=0; DOOR='Door\\answered()'
+bad=0; DOOR='Door.answered()'
 def say(what,ok,got,ms=None):
     global bad
     if not ok: bad+=1
@@ -24,8 +24,8 @@ def ask(p,q,name,body,want,what,ret='int',wait=8):
 p,q=start([DOOR])
 ask(p,q,'first',['return: Counter\\go'],'value :int 1','a look, no line in the program')
 ask(p,q,'more',['return: Counter\\go'],'value :int 1','a second look')
-post=lambda c:['asked :@ Turns\\worker','post:','    ask:','        asked\\'+c,'    answer:','        Door\\tell']
-ask(p,q,'far',post('state\\of(7)'),'value :int 71','the value of another Thread, by a post whose answer is Door\\tell',None)
+post=lambda c:['asked :@ Turns\\worker','post:','    ask:','        asked\\'+c,'    answer:','        Door.tell']
+ask(p,q,'far',post('state\\of(7)'),'value :int 71','the value of another Thread, by a post whose answer is Door.tell',None)
 ask(p,q,'far2',post('state\\of(7)'),'value :int 72','again, and its state is kept',None)
 ask(p,q,'nobody',post('state\\none(7)'),'refused','a method that is not there',None)
 ask(p,q,'none',['x :int 1'],'none:','a document that gives nothing',None)
@@ -35,11 +35,11 @@ ask(p,q,'mute',['asked :@ Turns\\worker','post:','    ask:','        asked\\stat
 try: got=q.get(timeout=1)[1]
 except queue.Empty: got='NOTHING'
 say('  and nothing is written for it',got=='NOTHING',got)
-ask(p,q,'own',post('ill\\bad()')+['    catch:','        Bad:','            Door\\tell("I have caught it")'],'I have caught it','`catch:` of the document tells the agent',None)
-ask(p,q,'lost',post('state\\none(7)')+['    undelivered:','        Door\\tell("it did not go")'],'it did not go','`undelivered:` tells the agent',None)
-ask(p,q,'tell',['Door\\tell(Counter\\go + 4)'],'value :int 5','a document that tells a number itself',None)
+ask(p,q,'own',post('ill\\bad()')+['    catch:','        Bad:','            Door.tell("I have caught it")'],'I have caught it','`catch:` of the document tells the agent',None)
+ask(p,q,'lost',post('state\\none(7)')+['    undelivered:','        Door.tell("it did not go")'],'it did not go','`undelivered:` tells the agent',None)
+ask(p,q,'tell',['Door.tell(Counter\\go + 4)'],'value :int 5','a document that tells a number itself',None)
 ask(p,q,'after',post('state\\of(1)'),'value :int 14','the Thread lives on, and the ask with no answer was run',None)
-ask(p,q,'late',post('slow\\of(60000)')+['    timeout:','        ms:','            time :int 20','    unanswered:','        time :int','        Door\\tell("no answer yet")'],'no answer yet','`unanswered:` tells the agent',None)
+ask(p,q,'late',post('slow\\of(60000)')+['    timeout:','        ms:','            time :int 20','    unanswered:','        time :int','        Door.tell("no answer yet")'],'no answer yet','`unanswered:` tells the agent',None)
 got=q.get(timeout=20)[1]; say('  and the late value comes after it',got.startswith('late:') and 'value :int 60000' in got,got)
 ask(p,q,'still',['return: Counter\\go'],'value :int 1','the program goes on')
 t=''.join('n%d:\n    return: int\n    run:\n        return: %d\nend: n%d\n'%(i,i,i) for i in range(100)); s=time.time(); p.stdin.write(t.encode()); p.stdin.flush()

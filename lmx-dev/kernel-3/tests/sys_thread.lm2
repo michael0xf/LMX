@@ -1,0 +1,13 @@
+# `sys.thread(@S)` for a Structure without CODE: a Thread is made with a copy of S as its graph, addressed, and ends with the program
+SysThreadCounter:
+    count :int 0
+SysThreadCheck:
+    import: @layout
+    return: int
+    run:
+        worker :@KernelLmx sys.thread(@SysThreadCounter)
+        if: worker = 0
+            return: 1
+        if: worker = Thread\ref_lmx\current()
+            return: 2
+        return: 0

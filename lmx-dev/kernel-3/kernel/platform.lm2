@@ -257,6 +257,34 @@ immutable:
             ---
         os:
             win:
+                # THE BELL (dev/k3-actors/fable/WAITING-FOR-A-LETTER-20261223.md): one bit and a way to sleep until it is set or a time comes. It guards no data: who rings makes the
+                # change first, and who has waited reads the state again. A ring when nobody sleeps is kept, and the next wait returns at once. Here it is an event that resets itself
+                bell_made:
+                    return: @
+                    open:
+                        return: (cast: (@) c.CreateEventA(c.NULL 0 0 c.NULL))
+                    ---
+                bell:
+                    bell :@
+                    return: int
+                    ring:
+                        return: (cast: (int) (c.SetEvent((cast: (c.HANDLE) bell)) = 0))
+                    close:
+                        return: (cast: (int) (c.CloseHandle((cast: (c.HANDLE) bell)) = 0))
+                    ---
+                bell_waiter:
+                    bell :@
+                    milliseconds :uint
+                    return: int
+                    # 1 rung, 0 the time came, -1 the system refused
+                    wait:
+                        got :c.DWORD c.WaitForSingleObject((cast: (c.HANDLE) bell) (cast: (c.DWORD) milliseconds))
+                        if: got = c.WAIT_OBJECT_0
+                            return: 1
+                        if: got = c.WAIT_TIMEOUT
+                            return: 0
+                        return: -1
+                    ---
                 stack_low:
                     return: uintptr_t
                     read:
@@ -430,6 +458,46 @@ immutable:
                 ---
             # macOS has all of `default:` but two calls: what is not written here is default's
             mac:
+                bell_made:
+                    return: @
+                    open:
+                        block :@byte (cast: (@byte) Memory\count_size\allocate(1U sizeof(c.pthread_mutex_t) + sizeof(c.pthread_cond_t) + sizeof(int)))
+                        if: block = 0
+                            return: 0
+                        if: c.pthread_mutex_init((cast: (@c.pthread_mutex_t) block) c.NULL) != 0
+                            Memory\address\free(block)
+                            return: 0
+                        if: c.pthread_cond_init((cast: (@c.pthread_cond_t) (block + sizeof(c.pthread_mutex_t))) c.NULL) != 0
+                            c.pthread_mutex_destroy((cast: (@c.pthread_mutex_t) block))
+                            Memory\address\free(block)
+                            return: 0
+                        rung :@int (cast: (@int) (block + sizeof(c.pthread_mutex_t) + sizeof(c.pthread_cond_t)))
+                        rung@ := 0
+                        return: (cast: (@) block)
+                    ---
+                bell_waiter:
+                    bell :@
+                    milliseconds :uint
+                    return: int
+                    # 1 rung, 0 the time came (or the system woke early: the caller reads the state again in any case), -1 the system refused
+                    wait:
+                        block :@byte (cast: (@byte) bell)
+                        lock :@c.pthread_mutex_t (cast: (@c.pthread_mutex_t) block)
+                        ringing :@c.pthread_cond_t (cast: (@c.pthread_cond_t) (block + sizeof(c.pthread_mutex_t)))
+                        rung :@int (cast: (@int) (block + sizeof(c.pthread_mutex_t) + sizeof(c.pthread_cond_t)))
+                        if: c.pthread_mutex_lock(lock) != 0
+                            return: -1
+                        if: rung@ = 0
+                            # there is no steady clock for a condition here: the time is given as a length
+                            c.timespec: span := sys.c\zero(c.timespec)
+                            span\tv_sec := (cast: (c.time_t) (milliseconds / 1000U))
+                            span\tv_nsec := (cast: (long) ((milliseconds % 1000U) * 1000000U))
+                            c.pthread_cond_timedwait_relative_np(ringing lock @span)
+                        answer :int rung@
+                        rung@ := 0
+                        c.pthread_mutex_unlock(lock)
+                        return: answer
+                    ---
                 stack_low:
                     return: uintptr_t
                     read:
@@ -452,6 +520,73 @@ immutable:
                         return: buffer
                     ---
             default:
+                bell_made:
+                    return: @
+                    open:
+                        block :@byte (cast: (@byte) Memory\count_size\allocate(1U sizeof(c.pthread_mutex_t) + sizeof(c.pthread_cond_t) + sizeof(int)))
+                        if: block = 0
+                            return: 0
+                        if: c.pthread_mutex_init((cast: (@c.pthread_mutex_t) block) c.NULL) != 0
+                            Memory\address\free(block)
+                            return: 0
+                        # the time of a wait is counted by the clock that does not step back
+                        attributes :c.pthread_condattr_t sys.c\zero(c.pthread_condattr_t)
+                        if: c.pthread_condattr_init(@attributes) != 0 || c.pthread_condattr_setclock(@attributes c.CLOCK_MONOTONIC) != 0 || c.pthread_cond_init((cast: (@c.pthread_cond_t) (block + sizeof(c.pthread_mutex_t))) @attributes) != 0
+                            c.pthread_mutex_destroy((cast: (@c.pthread_mutex_t) block))
+                            Memory\address\free(block)
+                            return: 0
+                        c.pthread_condattr_destroy(@attributes)
+                        rung :@int (cast: (@int) (block + sizeof(c.pthread_mutex_t) + sizeof(c.pthread_cond_t)))
+                        rung@ := 0
+                        return: (cast: (@) block)
+                    ---
+                bell:
+                    bell :@
+                    return: int
+                    ring:
+                        block :@byte (cast: (@byte) bell)
+                        lock :@c.pthread_mutex_t (cast: (@c.pthread_mutex_t) block)
+                        if: c.pthread_mutex_lock(lock) != 0
+                            return: 1
+                        rung :@int (cast: (@int) (block + sizeof(c.pthread_mutex_t) + sizeof(c.pthread_cond_t)))
+                        rung@ := 1
+                        c.pthread_cond_signal((cast: (@c.pthread_cond_t) (block + sizeof(c.pthread_mutex_t))))
+                        c.pthread_mutex_unlock(lock)
+                        return: 0
+                    close:
+                        block :@byte (cast: (@byte) bell)
+                        c.pthread_cond_destroy((cast: (@c.pthread_cond_t) (block + sizeof(c.pthread_mutex_t))))
+                        c.pthread_mutex_destroy((cast: (@c.pthread_mutex_t) block))
+                        Memory\address\free(block)
+                        return: 0
+                    ---
+                bell_waiter:
+                    bell :@
+                    milliseconds :uint
+                    return: int
+                    # 1 rung, 0 the time came (or the system woke early: the caller reads the state again in any case), -1 the system refused
+                    wait:
+                        block :@byte (cast: (@byte) bell)
+                        lock :@c.pthread_mutex_t (cast: (@c.pthread_mutex_t) block)
+                        ringing :@c.pthread_cond_t (cast: (@c.pthread_cond_t) (block + sizeof(c.pthread_mutex_t)))
+                        rung :@int (cast: (@int) (block + sizeof(c.pthread_mutex_t) + sizeof(c.pthread_cond_t)))
+                        if: c.pthread_mutex_lock(lock) != 0
+                            return: -1
+                        if: rung@ = 0
+                            c.timespec: until := sys.c\zero(c.timespec)
+                            c.clock_gettime(c.CLOCK_MONOTONIC @until)
+                            nano :long (until\tv_nsec + (cast: (long) ((milliseconds % 1000U) * 1000000U)))
+                            until\tv_sec := until\tv_sec + (cast: (c.time_t) (milliseconds / 1000U))
+                            if: nano >= 1000000000
+                                nano := nano - 1000000000
+                                until\tv_sec := until\tv_sec + 1
+                            until\tv_nsec := nano
+                            c.pthread_cond_timedwait(ringing lock @until)
+                        answer :int rung@
+                        rung@ := 0
+                        c.pthread_mutex_unlock(lock)
+                        return: answer
+                    ---
                 stack_low:
                     return: uintptr_t
                     read:

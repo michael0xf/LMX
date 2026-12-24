@@ -79,7 +79,7 @@ RefusedRowsF:
             if: bad = 0
                 Platform\text_code\line("the first row that differs: group_arrays_count", 0)
             bad := bad + 1
-        if: RefusedRowsF\first\ask("include: \"<stddef.h>\"\n\n# a shorter Array does not take a longer one by assignment\nRefusedArrayAssignLonger:\n    import: @layout\n    return: int\n    run:\n        two :[2]int [1 2]\n        three :[3]int [3 4 5]\n        two := three\n        return: two[0]\nend: RefusedArrayAssignLonger\nRefusedArrayAssignLonger\\run()\n", 11, "the Array does not take that shape: its written extents and the source's differ three") != 1
+        if: RefusedRowsF\first\ask("include: \"<stddef.h>\"\n\n# a shorter Array does not take a longer one by assignment\nRefusedArrayAssignLonger:\n    import: @layout\n    return: int\n    run:\n        two :[2]int [1 2]\n        three :[3]int [3 4 5]\n        two := three\n        return: two[0]\nend: RefusedArrayAssignLonger\nRefusedArrayAssignLonger\\run()\n", 11, "the Array does not take that shape: its written extents and the source's differ two") != 1
             if: bad = 0
                 Platform\text_code\line("the first row that differs: refused_array_assign_longer", 0)
             bad := bad + 1
@@ -87,11 +87,11 @@ RefusedRowsF:
             if: bad = 0
                 Platform\text_code\line("the first row that differs: refused_throws_ring", 0)
             bad := bad + 1
-        if: RefusedRowsF\first\ask("# a receiver of a written shape refuses a shorter source\nArrayShorter:\n    import: @layout\n    return: int\n    run:\n        a :[3]int [1 2 3]\n        b :[2]int [7 8]\n        a := b\n        return: 0\nArrayShorter\\run()\n", 11, "the Array does not take that shape: its written extents and the source's differ 0") != 1
+        if: RefusedRowsF\first\ask("# a receiver of a written shape refuses a shorter source\nArrayShorter:\n    import: @layout\n    return: int\n    run:\n        a :[3]int [1 2 3]\n        b :[2]int [7 8]\n        a := b\n        return: 0\nArrayShorter\\run()\n", 11, "the Array does not take that shape: its written extents and the source's differ a") != 1
             if: bad = 0
                 Platform\text_code\line("the first row that differs: array_shorter", 0)
             bad := bad + 1
-        if: RefusedRowsF\first\ask("# a receiver of a written shape refuses a longer source\nArrayLonger:\n    import: @layout\n    return: int\n    run:\n        a :[2]int [1 2]\n        b :[3]int [7 8 9]\n        a := b\n        return: 0\nArrayLonger\\run()\n", 11, "the Array does not take that shape: its written extents and the source's differ 0") != 1
+        if: RefusedRowsF\first\ask("# a receiver of a written shape refuses a longer source\nArrayLonger:\n    import: @layout\n    return: int\n    run:\n        a :[2]int [1 2]\n        b :[3]int [7 8 9]\n        a := b\n        return: 0\nArrayLonger\\run()\n", 11, "the Array does not take that shape: its written extents and the source's differ a") != 1
             if: bad = 0
                 Platform\text_code\line("the first row that differs: array_longer", 0)
             bad := bad + 1
@@ -99,7 +99,7 @@ RefusedRowsF:
             if: bad = 0
                 Platform\text_code\line("the first row that differs: group_arrays_longer", 0)
             bad := bad + 1
-        if: RefusedRowsF\first\ask("# a written [2][3] refuses a flat five\nArrayFlatFive:\n    import: @layout\n    return: int\n    run:\n        a :[2][3]int\n        b :[5]int [1 2 3 4 5]\n        a := b\n        return: 0\nArrayFlatFive\\run()\n", 11, "the Array does not take that shape: its written extents and the source's differ 0") != 1
+        if: RefusedRowsF\first\ask("# a written [2][3] refuses a flat five\nArrayFlatFive:\n    import: @layout\n    return: int\n    run:\n        a :[2][3]int\n        b :[5]int [1 2 3 4 5]\n        a := b\n        return: 0\nArrayFlatFive\\run()\n", 11, "the Array does not take that shape: its written extents and the source's differ a") != 1
             if: bad = 0
                 Platform\text_code\line("the first row that differs: array_flat_five", 0)
             bad := bad + 1

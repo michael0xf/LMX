@@ -1,0 +1,8 @@
+# an assignment to a declaration of the root is not written yet
+k :int 5
+RootWrite:
+    import: @layout
+    return: int
+    run:
+        k := 9
+        return: 0

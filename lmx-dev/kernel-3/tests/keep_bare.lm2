@@ -1,0 +1,17 @@
+include: "<stddef.h>"
+
+# (fifth's case 2, for opus) the same with the bare name: count is a place of the frame of run, so each turn starts again from its 0 (the
+# frame is not kept); the end is written through `\turns` (the module's place), after the second turn. The program should exit the bare value
+# the second turn read: 1 (the frame was not kept), not 2. Written and run on the j161 tree; the words of the translator, if it refuses, are the answer.
+KeepBare:
+    import: @layout
+    return: int
+    turns :int 0
+    run:
+        count :int 0
+        count := count + 1
+        \turns := \turns + 1
+        if: \turns < 2
+            sys.endturn()
+        return: count
+end: KeepBare

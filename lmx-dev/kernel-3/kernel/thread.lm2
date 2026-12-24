@@ -21,6 +21,57 @@ immutable:
                     return: 0
                 return: (cast: (@ThreadFields) item\storage)
             ---
+        # A THREAD A PROGRAM MAKES, by the one method every Thread is made by: an arena of its own, the copy of the Structure in it as its graph, the body put, the child
+        # added to the current Thread, its lane started. The body of one without CODE takes its letters, one turn at a time; what a letter carries is run when the
+        # form of the letter stands
+        made_to_ref_lmx:
+            structure :@KernelLmx
+            return: @KernelLmx
+            of:
+                maker :@KernelLmx Thread\ref_lmx\current()
+                arena :@KernelArena Thread\item_to_ref_KernelArena\arena(maker)
+                if: arena = 0
+                    return: 0
+                own :@KernelArena Message\canonical_chunk_size\open(Types\arena_to_ref_KernelArena\canonical(arena), arena\chunk_size)
+                if: own = 0
+                    return: 0
+                graph :@KernelLmx GraphTransfer\source_destination_graph_eternal_roots\copy(arena own structure 0)
+                if: graph = 0
+                    Ownership\arena\release(own)
+                    return: 0
+                made :@KernelLmx Thread\arena_graph_limit\create(own graph (cast: (ulong) -1))
+                if: made = 0
+                    Ownership\arena\release(own)
+                    return: 0
+                if: Calls\arena_graph_body\put(own graph @(Thread\arena_lexical_result\letters)) != 0 || Thread\arena_parent_child\add(arena maker made) != Thread\status\ok
+                    Ownership\arena\release(own)
+                    return: 0
+                schedule :@KernelLmx Thread\item_to_ref_lmx\schedule(made)
+                if: Schedule\item_now\wait(schedule Clock\ulong\now()) != 0 || RunningLane\arena_schedule\start(own schedule) != 0
+                    return: 0
+                return: made
+        ---
+        arena_lexical_result:
+            arena :@KernelArena
+            lexical :@KernelLmx
+            result :@int
+            return: int
+            letters:
+                made :@KernelLmx Thread\ref_lmx\current()
+                # a turn takes ONE letter (book 15.5.1) and gives it by its kind to the exchange (kernel/exchange.lm2); 2 from it fails the turn
+                letter :@KernelLmx ThreadMail\item_queue_to_ref_lmx\take(made Post\lane\inbox)
+                outcome :int 0
+                if: letter != 0
+                    kind :int Exchange\letter_to_int\kind(letter)
+                    if: kind = 1
+                        outcome := Exchange\call\run(letter)
+                    if: kind = 2
+                        outcome := Exchange\reply\run(letter)
+                result@ := 0
+                if: outcome = 2
+                    return: 1
+                return: 0
+        ---
         ref_lmx:
             return: @KernelLmx
             current:

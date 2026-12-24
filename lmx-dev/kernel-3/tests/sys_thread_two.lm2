@@ -1,0 +1,12 @@
+# two Threads of one Structure are two Threads, and the Structure of the maker is not written by the making
+SysThreadTwoCounter:
+    count :int 7
+SysThreadTwo:
+    import: @layout
+    return: int
+    run:
+        first :@KernelLmx sys.thread(@SysThreadTwoCounter)
+        second :@KernelLmx sys.thread(@SysThreadTwoCounter)
+        if: first = 0 || second = 0 || first = second
+            return: 1
+        return: SysThreadTwoCounter\count

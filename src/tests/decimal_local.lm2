@@ -2,7 +2,6 @@ include: "<stddef.h>"
 include: "<string.h>"
 include: "<decContext.h>"
 include: "<decQuad.h>"
-include: "<lmx_decquad.c>"
 
 # decimal, the system TYPE of the slice «decimal is a system TYPE» (cases by mac-haiku for mac-numbers, 23 December 2026), 1 of 5:
 # a decimal place BY VALUE as a LOCAL, and in `:=`. Model: numbers' probes/place_local.lm2, with decimal in place of c.timespec.

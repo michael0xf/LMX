@@ -2,7 +2,6 @@ include: "<stddef.h>"
 include: "<string.h>"
 include: "<decContext.h>"
 include: "<decQuad.h>"
-include: "<lmx_decquad.c>"
 
 # decimal, 2 of 5: a decimal place BY VALUE as an INPUT. Model: numbers' probes/place_input.lm2, with decimal in place of c.timespec.
 # The method reads its input (its text must be 0.10) and writes its own copy to 0.30; the write stays in the copy, so the caller

@@ -2,7 +2,6 @@ include: "<stddef.h>"
 include: "<string.h>"
 include: "<decContext.h>"
 include: "<decQuad.h>"
-include: "<lmx_decquad.c>"
 
 # decimal, 3 of 5: a decimal place BY VALUE as a RESULT, received by a declaration and by `:=`. Model: numbers' probes/place_result.lm2,
 # with decimal in place of c.timespec. The method made writes the decimal from its int input (c.decQuadFromInt32) and returns it by

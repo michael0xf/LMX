@@ -1,7 +1,6 @@
 include: "<stddef.h>"
 include: "<decContext.h>"
 include: "<decQuad.h>"
-include: "<lmx_decquad.c>"
 
 # decimal with double has no common TYPE in the table: the program writes the conversion
 RefusedNoCommonType:

@@ -14,6 +14,6 @@ P_E079_POSITION:
         differs :int 0
         first :int Model\read(5,8)
         if: first != 8
-            Platform\text_code\line("e079 read by position, book 8" (cast: (int) (first)))
+            Platform.text_code\line("e079 read by position, book 8" (cast: (int) (first)))
             differs := 1
         return: differs

@@ -16,6 +16,6 @@ E065:
         differs :int 0
         got :int Holder\anon()
         if: got != 4
-            Platform\text_code\line("e065 anon, book 4" (cast: (int) (got)))
+            Platform.text_code\line("e065 anon, book 4" (cast: (int) (got)))
             differs := 1
         return: differs

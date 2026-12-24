@@ -12,7 +12,7 @@ Caller:
         context: x :int 5
         Context\Worker\work()
         if: x != 9
-            Platform\text_code\line("e120 caller x, book 9" x)
+            Platform.text_code\line("e120 caller x, book 9" x)
             Seen\differs := 1
 
 Seen:

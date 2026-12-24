@@ -21,9 +21,9 @@ E118:
         differs :int 0
         outer :int Example\outer()
         if: outer != 10
-            Platform\text_code\line("e118 outer, book 10" (cast: (int) (outer)))
+            Platform.text_code\line("e118 outer, book 10" (cast: (int) (outer)))
             differs := 1
         if: Example\x != 1
-            Platform\text_code\line("e118 graph x, book 1" (cast: (int) (Example\x)))
+            Platform.text_code\line("e118 graph x, book 1" (cast: (int) (Example\x)))
             differs := 1
         return: differs

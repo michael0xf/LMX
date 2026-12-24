@@ -31,6 +31,6 @@ G001:
         differs :int 0
         code :int Holder\m()
         if: code != 0
-            Platform\text_code\line("g001 return, book 0" (cast: (int) (code)))
+            Platform.text_code\line("g001 return, book 0" (cast: (int) (code)))
             differs := 1
         return: differs

@@ -24,6 +24,6 @@ E115:
         differs :int 0
         got :int Use\get()
         if: got != 15
-            Platform\text_code\line("e115 limit width value, 10 2 3" (cast: (int) (got)))
+            Platform.text_code\line("e115 limit width value, 10 2 3" (cast: (int) (got)))
             differs := 1
         return: differs

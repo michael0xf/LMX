@@ -8,9 +8,9 @@ E076:
         differs :int 0
         int: normal := 2 + 3 * 4, sequential := linear(2 + 3 * 4)
         if: normal != 14
-            Platform\text_code\line("e076 normal, book 14" (cast: (int) (normal)))
+            Platform.text_code\line("e076 normal, book 14" (cast: (int) (normal)))
             differs := 1
         if: sequential != 20
-            Platform\text_code\line("e076 linear, book 20" (cast: (int) (sequential)))
+            Platform.text_code\line("e076 linear, book 20" (cast: (int) (sequential)))
             differs := 1
         return: differs

@@ -28,9 +28,9 @@ E093:
         differs :int 0
         got :int CoordinateProbe\run()
         if: got != 4797
-            Platform\text_code\line("e093 CoordinateProbe, book 4797" (cast: (int) (got)))
+            Platform.text_code\line("e093 CoordinateProbe, book 4797" (cast: (int) (got)))
             differs := 1
         if: Scrambled\x != 9
-            Platform\text_code\line("e093 Scrambled x after, book 9" (cast: (int) (Scrambled\x)))
+            Platform.text_code\line("e093 Scrambled x after, book 9" (cast: (int) (Scrambled\x)))
             differs := 1
         return: differs

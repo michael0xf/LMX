@@ -13,6 +13,6 @@ G060:
     run:
         differs :int 0
         if: Plain\value != 5
-            Platform\text_code\line("g060 Plain value" (cast: (int) (Plain\value)))
+            Platform.text_code\line("g060 Plain value" (cast: (int) (Plain\value)))
             differs := 1
         return: differs

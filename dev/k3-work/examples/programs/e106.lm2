@@ -23,6 +23,6 @@ E106:
         differs :int 0
         got :double math\case\double\sqrt(4.0)
         if: got != 2.0
-            Platform\text_code\line("e106 sqrt of 4" (cast: (int) (got)))
+            Platform.text_code\line("e106 sqrt of 4" (cast: (int) (got)))
             differs := 1
         return: differs

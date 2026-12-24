@@ -12,9 +12,9 @@ G044:
         arrayPtr :@[]int
         matrix :[][3]int
         if: value != 5
-            Platform\text_code\line("g044 value" (cast: (int) (value)))
+            Platform.text_code\line("g044 value" (cast: (int) (value)))
             differs := 1
         if: p@ != 5
-            Platform\text_code\line("g044 through p" (cast: (int) (p@)))
+            Platform.text_code\line("g044 through p" (cast: (int) (p@)))
             differs := 1
         return: differs

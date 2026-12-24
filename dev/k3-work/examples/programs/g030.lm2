@@ -14,9 +14,9 @@ G030:
     run:
         differs :int 0
         if: D\y != 2
-            Platform\text_code\line("g030 y beside end" (cast: (int) (D\y)))
+            Platform.text_code\line("g030 y beside end" (cast: (int) (D\y)))
             differs := 1
         if: D\Point\Inner\x != 4
-            Platform\text_code\line("g030 Inner x" (cast: (int) (D\Point\Inner\x)))
+            Platform.text_code\line("g030 Inner x" (cast: (int) (D\Point\Inner\x)))
             differs := 1
         return: differs

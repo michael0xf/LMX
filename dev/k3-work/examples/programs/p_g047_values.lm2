@@ -9,9 +9,9 @@ P_G047_VALUES:
         values :[]int [1 2 3]
         third :int values[2]
         if: third != 3
-            Platform\text_code\line("g047 values 2" (cast: (int) (third)))
+            Platform.text_code\line("g047 values 2" (cast: (int) (third)))
             differs := 1
         if: length(values) != 3
-            Platform\text_code\line("g047 length" (cast: (int) (length(values))))
+            Platform.text_code\line("g047 length" (cast: (int) (length(values))))
             differs := 1
         return: differs

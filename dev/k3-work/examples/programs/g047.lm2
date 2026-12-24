@@ -14,9 +14,9 @@ G047:
         values :[]int [1 2 3]
         []int: [1 2 3]
         if: values[2] != 3
-            Platform\text_code\line("g047 values 2" (cast: (int) (values[2])))
+            Platform.text_code\line("g047 values 2" (cast: (int) (values[2])))
             differs := 1
         if: length(values) != 3
-            Platform\text_code\line("g047 length" (cast: (int) (length(values))))
+            Platform.text_code\line("g047 length" (cast: (int) (length(values))))
             differs := 1
         return: differs

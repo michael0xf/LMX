@@ -22,6 +22,6 @@ E113:
         differs :int 0
         got :int SharingProbe\run()
         if: got != 2121
-            Platform\text_code\line("e113 SharingProbe, book 2121" (cast: (int) (got)))
+            Platform.text_code\line("e113 SharingProbe, book 2121" (cast: (int) (got)))
             differs := 1
         return: differs

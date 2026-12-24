@@ -6,7 +6,7 @@ Caller:
         x :int 5
         Callee\work()
         if: x != 5
-            Platform\text_code\line("e119 caller x, book 5" x)
+            Platform.text_code\line("e119 caller x, book 5" x)
             Seen\differs := 1
 
 Callee:

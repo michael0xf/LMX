@@ -15,13 +15,13 @@ E123:
         differs :int 0
         Main()
         if: E123\seen != 9
-            Platform\text_code\line("e123 seen after Main, book 9" (cast: (int) (E123\seen)))
+            Platform.text_code\line("e123 seen after Main, book 9" (cast: (int) (E123\seen)))
             differs := 1
         if: E123\x != 5
-            Platform\text_code\line("e123 graph x, book 5" (cast: (int) (E123\x)))
+            Platform.text_code\line("e123 graph x, book 5" (cast: (int) (E123\x)))
             differs := 1
         C(x := 12)
         if: E123\seen != 12
-            Platform\text_code\line("e123 seen after C with 12, book 12" (cast: (int) (E123\seen)))
+            Platform.text_code\line("e123 seen after C with 12, book 12" (cast: (int) (E123\seen)))
             differs := 1
         return: differs

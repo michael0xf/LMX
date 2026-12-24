@@ -26,9 +26,9 @@ E107:
         a :double math\(choose(T))\sqrt(x)
         b :double math\(choose(type(x)))\sqrt(x)
         if: a != 2.0
-            Platform\text_code\line("e107 through T" (cast: (int) (a)))
+            Platform.text_code\line("e107 through T" (cast: (int) (a)))
             differs := 1
         if: b != 2.0
-            Platform\text_code\line("e107 through type of x" (cast: (int) (b)))
+            Platform.text_code\line("e107 through type of x" (cast: (int) (b)))
             differs := 1
         return: differs

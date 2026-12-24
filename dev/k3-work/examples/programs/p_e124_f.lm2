@@ -14,14 +14,14 @@ P_E124_F:
         differs :int 0
         a :int F\f(7)
         if: a != 7
-            Platform\text_code\line("e124 f of 7, book 7" (cast: (int) (a)))
+            Platform.text_code\line("e124 f of 7, book 7" (cast: (int) (a)))
             differs := 1
         b :int F\f(a := 7)
         if: b != 7
-            Platform\text_code\line("e124 f of a 7, book 7" (cast: (int) (b)))
+            Platform.text_code\line("e124 f of a 7, book 7" (cast: (int) (b)))
             differs := 1
         c :int F\f(0)
         if: c != 0
-            Platform\text_code\line("e124 f of 0, book 0" (cast: (int) (c)))
+            Platform.text_code\line("e124 f of 0, book 0" (cast: (int) (c)))
             differs := 1
         return: differs

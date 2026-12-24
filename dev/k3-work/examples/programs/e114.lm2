@@ -18,9 +18,9 @@ E114:
     run:
         differs :int 0
         if: Combined\x != 5
-            Platform\text_code\line("e114 x of the model, 5" (cast: (int) (Combined\x)))
+            Platform.text_code\line("e114 x of the model, 5" (cast: (int) (Combined\x)))
             differs := 1
         if: Combined\y != 9
-            Platform\text_code\line("e114 y replaced, 9" (cast: (int) (Combined\y)))
+            Platform.text_code\line("e114 y replaced, 9" (cast: (int) (Combined\y)))
             differs := 1
         return: differs

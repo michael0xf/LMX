@@ -8,6 +8,6 @@ P_E076_NORMAL:
         differs :int 0
         int: normal := 2 + 3 * 4
         if: normal != 14
-            Platform\text_code\line("e076 normal, book 14" (cast: (int) (normal)))
+            Platform.text_code\line("e076 normal, book 14" (cast: (int) (normal)))
             differs := 1
         return: differs

@@ -10,6 +10,6 @@ G061:
         differs :int 0
         got :double c.sqrt(9)
         if: got != 3.0
-            Platform\text_code\line("g061 sqrt of 9 through C" (cast: (int) (got)))
+            Platform.text_code\line("g061 sqrt of 9 through C" (cast: (int) (got)))
             differs := 1
         return: differs

@@ -34,6 +34,6 @@ P_E092_CHECKED:
         differs :int 0
         code :int Holder\m()
         if: code != 0
-            Platform\text_code\line("e092 return, book 0" (cast: (int) (code)))
+            Platform.text_code\line("e092 return, book 0" (cast: (int) (code)))
             differs := 1
         return: differs

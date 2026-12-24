@@ -11,7 +11,7 @@ G016:
 ====
 =====
 ===
-        if: Memory\left_right_count\compare(s0 "===\n====" 9U) != 0
-            Platform\text\line("g016 book: the lines === and ====")
+        if: Memory.left_right_count\compare(s0 "===\n====" 9U) != 0
+            Platform.text\line("g016 book: the lines === and ====")
             differs := 1
         return: differs

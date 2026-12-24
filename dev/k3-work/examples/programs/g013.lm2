@@ -7,11 +7,11 @@ G013:
     run:
         differs :int 0
         s0 :@char """''''text"""
-        if: Memory\left_right_count\compare(s0 "''''text" 9U) != 0
-            Platform\text\line("g013 starts with single quotes")
+        if: Memory.left_right_count\compare(s0 "''''text" 9U) != 0
+            Platform.text\line("g013 starts with single quotes")
             differs := 1
         s1 :@char '''text""'''
-        if: Memory\left_right_count\compare(s1 "text\"\"" 7U) != 0
-            Platform\text\line("g013 ends with double quotes")
+        if: Memory.left_right_count\compare(s1 "text\"\"" 7U) != 0
+            Platform.text\line("g013 ends with double quotes")
             differs := 1
         return: differs

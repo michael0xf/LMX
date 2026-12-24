@@ -12,7 +12,7 @@ alpha
 === literal content
 beta
 ====
-        if: Memory\left_right_count\compare(s0 "alpha\n=== literal content\nbeta" 31U) != 0
-            Platform\text\line("g063 the fenced field")
+        if: Memory.left_right_count\compare(s0 "alpha\n=== literal content\nbeta" 31U) != 0
+            Platform.text\line("g063 the fenced field")
             differs := 1
         return: differs

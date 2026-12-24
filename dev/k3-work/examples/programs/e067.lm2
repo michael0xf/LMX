@@ -14,13 +14,13 @@ E067:
     run:
         differs :int 0
         if: Object\int\count != 1
-            Platform\text_code\line("e067 Object-int-count, book 1" (cast: (int) (Object\int\count)))
+            Platform.text_code\line("e067 Object-int-count, book 1" (cast: (int) (Object\int\count)))
             differs := 1
         if: Object\int\limit != 12
-            Platform\text_code\line("e067 Object-int-limit, book 12" (cast: (int) (Object\int\limit)))
+            Platform.text_code\line("e067 Object-int-limit, book 12" (cast: (int) (Object\int\limit)))
             differs := 1
         got :int Object\remaining()
         if: got != 11
-            Platform\text_code\line("e067 remaining, limit minus count" (cast: (int) (got)))
+            Platform.text_code\line("e067 remaining, limit minus count" (cast: (int) (got)))
             differs := 1
         return: differs

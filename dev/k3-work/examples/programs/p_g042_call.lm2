@@ -21,6 +21,6 @@ P_G042_CALL:
         differs :int 0
         got :int Percent\addPercent(200 5)
         if: got != 210
-            Platform\text_code\line("g042 ordinary call, book 210" (cast: (int) (got)))
+            Platform.text_code\line("g042 ordinary call, book 210" (cast: (int) (got)))
             differs := 1
         return: differs

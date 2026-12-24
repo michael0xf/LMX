@@ -13,6 +13,6 @@ P_E079_PATH:
     run:
         differs :int 0
         if: Model\(1)x != 8
-            Platform\text_code\line("e079 second x, 8 by S:272" (cast: (int) (Model\(1)x)))
+            Platform.text_code\line("e079 second x, 8 by S:272" (cast: (int) (Model\(1)x)))
             differs := 1
         return: differs

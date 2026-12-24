@@ -18,6 +18,6 @@ E070:
         differs :int 0
         got :int Arithmetic\calculate(2, 3, 4)
         if: got != 10
-            Platform\text_code\line("e070 2 times 3 plus 4" (cast: (int) (got)))
+            Platform.text_code\line("e070 2 times 3 plus 4" (cast: (int) (got)))
             differs := 1
         return: differs

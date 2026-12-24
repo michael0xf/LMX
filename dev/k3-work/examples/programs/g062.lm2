@@ -10,14 +10,14 @@ G062:
 ) # not syntax
 """" stays data
 b"""
-        if: Memory\left_right_count\compare(s0 "a\n) # not syntax\n\"\"\" stays data\nb" 33U) != 0
-            Platform\text\line("g062 first literal")
+        if: Memory.left_right_count\compare(s0 "a\n) # not syntax\n\"\"\" stays data\nb" 33U) != 0
+            Platform.text\line("g062 first literal")
             differs := 1
         s1 :@char '''c
 ( # not syntax
 '''' stays data
 d'''
-        if: Memory\left_right_count\compare(s1 "c\n( # not syntax\n''' stays data\nd" 33U) != 0
-            Platform\text\line("g062 second literal")
+        if: Memory.left_right_count\compare(s1 "c\n( # not syntax\n''' stays data\nd" 33U) != 0
+            Platform.text\line("g062 second literal")
             differs := 1
         return: differs

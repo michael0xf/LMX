@@ -138,10 +138,31 @@ if [ "$told" = 14 ]; then
     result "FAIL the translator's own fault: ${said:-the tool exited 14}"
     exit 0
 fi
-# refused:N - the source is one the translator must refuse with its exit N (15: a form this kernel does not translate, such as a check it would have to execute)
+# refused:N - the source is one the translator must refuse with its exit N (15: a form this kernel does not translate, such as a check it would have to execute).
+# A row may name the first words of the refusal after the number, and its `in Name\method` after those: `refused:15 a form is not
+# written yet: test in CheckExpression\run`. Then the tool's refusal (its output without the line `tool: exit N`, the lines joined by a
+# space) must hold the words, and ` in Name\method` where the row names one: the tool says other lines before and after them. A row with the number alone is told by
+# the number alone; the summary counts those.
 case "$expected" in
     refused:*)
-        if [ "$told" = "${expected#refused:}" ]; then result "PASS"; else result "FAIL the tool's exit $told, expected a refusal ${expected#refused:}"; fi
+        rest="${expected#refused:}"
+        num="${rest%% *}"
+        named=""
+        case "$rest" in *" "*) named="${rest#* }" ;; esac
+        if [ "$told" != "$num" ]; then result "FAIL the tool's exit $told, expected a refusal $num"; exit 0; fi
+        if [ -z "$named" ]; then result "PASS"; exit 0; fi
+        words="$named"
+        where=""
+        case "$named" in
+            *" in "*) tailname="${named##* in }"
+                      case "$tailname" in *\\*) where="$tailname"; words="${named% in *}" ;; esac ;;
+        esac
+        said=$(cat "$folder/tool.out" "$folder/tool.err" 2> /dev/null | grep -v '^tool: exit' | grep -v '^[[:space:]]*$' | tr '\n' ' ' | sed 's/  */ /g; s/ *$//')
+        ok=1
+        case "$said" in *"$words"*) ;; *) ok=0 ;; esac
+        if [ -n "$where" ]; then case "$said " in *" in $where "*) ;; *) ok=0 ;; esac; fi
+        if [ "$ok" = 1 ]; then result "PASS"
+        else result "FAIL the refusal says: $(printf '%s' "$said" | cut -c1-200); the row names: $words${where:+ in $where}"; fi
         exit 0 ;;
 esac
 if [ "$told" != 0 ] || [ ! -f "$folder/product/lmx.c" ]; then
@@ -250,4 +271,7 @@ sh "$HERE/win32_check.sh" "$OUT" "tool=$(dirname "$TOOL")/lmx.c" "callback=$OUT/
     "held_bytes=$OUT/held_bytes/product/lmx.c" "deadline_expiry=$OUT/deadline_expiry/product/lmx.c"
 win32=$?
 echo "=== $pass of $total PASS; $failed ran with another exit; $tccfail not built by TinyCC; $refused refused by the tool; $known known red; $na not applicable; the translator's own fault: $own"
+# the refusals a row checks by the number alone (no first words named): the table moves over them a row at a time
+numonly=$(tr -d '\r' < "$LIST" | awk -F'\t' '$4 ~ /^refused:[0-9]+$/ { n++ } END { print n + 0 }')
+echo "refusals told by the number alone: $numonly"
 [ "$pass" = "$((total - na))" ] && [ "$total" != 0 ] && [ "$win32" = 0 ]

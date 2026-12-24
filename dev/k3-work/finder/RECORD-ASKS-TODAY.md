@@ -9,7 +9,7 @@ What each reader needs of the record: VALUE = the bytes (the pointer value); TYP
 
 | file:line | method | what it asks | needs |
 |---|---|---|---|
-| interpreter.lm2:794 | `Interpreter\state_holder_…` (method `recorded`, :794) | a path through a record: `holder` and `steps`, the place stands standing | IDENTITY (the holder) and the steps; not the value by itself |
+| interpreter.lm2:794 | method `recorded` (enclosing group not checked) | a path through a record: `holder` and `steps`, the place stands standing | IDENTITY (the holder) and the steps; not the value by itself |
 | interpreter.lm2:390–402 | `pointer\target` → `of_aimed\target` | the Structure a pointer TYPE points to | TYPE (`pointer\target`, the registry record) |
 | interpreter.lm2:793 | path begins at a place holding a pointer to a registry record | the place of its last field into `state\target`, its TYPE into `state\aimed_type` | VALUE (the address held) and TYPE |
 | interpreter.lm2:3360–3366, 3420–3426 | refusals «a declaration of this form is not interpreted yet» | refuses a declaration of another form | none (refusal) |

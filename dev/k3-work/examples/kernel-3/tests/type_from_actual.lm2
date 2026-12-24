@@ -1,0 +1,43 @@
+include: "<stddef.h>"
+
+# type_from_actual.lm2 (examples, 24 December 2026): a method whose group has `T :lmx`, `value :T` takes T from the actual (LMX_semantics :607): a written
+# number with no suffix is a double, a Structure's address goes as the address, a field of DATA as its declared TYPE; one method for each TYPE. run returns 0, or
+# the number of the call that gave another value. The method gives its value back (Identity of the book, :414), so the TYPE of each instance shows. A Structure address is taken (giving it back as T is not written yet).
+Model:
+    n :int 3
+
+Keep:
+    n :int 7
+
+Same:
+    T :lmx
+    value :T
+    return: T
+    given:
+        return: value
+
+Taken:
+    T :lmx
+    value :T
+    return: int
+    seen:
+        return: 1
+
+TypeFromActual:
+    import: @layout
+    return: int
+    run:
+        x :double 2.5
+        if: Same\given(5) != 5
+            return: 1
+        half :double Same\given(0.5)
+        if: half != 0.5
+            return: 2
+        kept :double Same\given(x)
+        if: kept != 2.5
+            return: 3
+        if: Same\given(Keep\n) != 7
+            return: 4
+        if: Taken\seen(@Model) != 1
+            return: 5
+        return: 0

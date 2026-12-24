@@ -1,2 +1,2 @@
 # rows of the cases that are not on main yet: the columns of tools/lmx_dev/acceptance_cases.tsv
-post_form	post_form.lm2	PostForm\run	0	post: with ask and answer as a program writes it
+two_threads	two_threads.lm2	TwoThreads\turn	0	a program makes a Thread by sys.thread and asks it by post:

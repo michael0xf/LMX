@@ -73,3 +73,12 @@ lay('stub.lm2',[("""                fields :@ThreadFields Thread\\item_to_ref_Th
                 if: arena = 0
                     return: result
 """)])
+lay('thread.lm2',[("""                if: Schedule\\item_now\\wait(schedule Clock\\ulong\\now()) != 0 || RunningLane\\arena_schedule\\start(own schedule) != 0
+                    return: 0
+                return: made
+""","""                if: Schedule\\item_now\\wait(schedule Clock\\ulong\\now()) != 0 || RunningLane\\arena_schedule\\start(own schedule) != 0
+                    return: 0
+                # the maker may be asked by the Thread it made without ever posting itself: its turns take letters from now on (Exchange item_end)
+                arena\\exchange := (cast: (@) @(Exchange\\item_end\\turned))
+                return: made
+""")])

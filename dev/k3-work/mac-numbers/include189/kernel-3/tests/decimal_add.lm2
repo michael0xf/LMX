@@ -1,0 +1,34 @@
+include: "<stddef.h>"
+include: "<string.h>"
+include: "<decContext.h>"
+include: "<decQuad.h>"
+
+# decimal, 4 of 5: a method `add` with inputs left and right of TYPE decimal and `return: decimal`; 0.10 + 0.20 is 0.30. Model:
+# numbers' probes/place_dec.lm2, with decimal in place of c.decQuad. The sum is written by c.decQuadAdd on the places, cast to
+# @c.decQuad. A value is written and read only through the library.
+# exit: 1 where the sum is not 0.30, 0 where it is.
+NumbersDecimalAdd:
+    return: int
+    add:
+        left :decimal
+        right :decimal
+        return: decimal
+        make:
+            set :c.decContext sys.c\zero(c.decContext)
+            c.decContextDefault(@set c.DEC_INIT_DECQUAD)
+            sum :decimal
+            c.decQuadAdd((cast: (@c.decQuad) @sum) (cast: (@c.decQuad) @left) (cast: (@c.decQuad) @right) @set)
+            return: sum
+    check:
+        return: int
+        run:
+            set :c.decContext sys.c\zero(c.decContext)
+            c.decContextDefault(@set c.DEC_INIT_DECQUAD)
+            a :decimal
+            c.decQuadFromString((cast: (@c.decQuad) @a) "0.10" @set)
+            b :decimal
+            c.decQuadFromString((cast: (@c.decQuad) @b) "0.20" @set)
+            s :decimal NumbersDecimalAdd\add\make(a b)
+            text :[64]char
+            c.decQuadToString((cast: (@c.decQuad) @s) @text[0])
+            return: (cast: (int) (c.strcmp(@text[0] "0.30") != 0))

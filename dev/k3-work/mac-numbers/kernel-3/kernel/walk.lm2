@@ -680,6 +680,13 @@ immutable:
                 if: field != Printer\field\record && field != Printer\field\literal
                     return: 0
                 record :@byte (cast: (@byte) slot@)
+                # a settled decimal record (the graph holds it for `d :decimal 0.5`): the way back of the encoder gives its spelling, exactly
+                if: Types\arena_type_to_int\decimal_cell(arena Records\value\type_of(record)) != 0
+                    spelled_back :[48]char
+                    spelled_count :int Numbers\record_text_to_int\spelled(record @spelled_back[0])
+                    if: spelled_count <= 0
+                        return: 0
+                    return: Names\arena_bytes_count\intern(arena @spelled_back[0] (cast: (size_t) spelled_count))
                 if: Records\value\type_of(record) = Types\arena_to_ref_lmx\literal_spelling(arena)
                     held :@@ (cast: (@@) record)
                     return: (cast: (@KernelLmx) held@)

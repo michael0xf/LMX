@@ -21,9 +21,9 @@ immutable:
                 # a written number at a `decimal` place is encoded from its own spelling (Numbers, the one encoder): the record the graph holds, as of any other primitive. The spelling is that of a
                 # record of digits, or the name of the number's record (the name of a free numeric atom is its full spelling, so `0.10` keeps its nought); no character, no string
                 if: Types\arena_type_to_int\decimal_cell(arena type) != 0
-                    if: Admission\arena_value\number(arena literal) = 0
-                        return: 0
                     spelling :@KernelLmx 0
+                    if: Records\value\type_of(literal) != Types\arena_to_ref_lmx\literal_spelling(arena) && Admission\arena_value\number(arena literal) = 0
+                        return: 0
                     if: Records\value\type_of(literal) = Types\arena_to_ref_lmx\literal_spelling(arena)
                         digits_held :@@ (cast: (@@) literal)
                         spelling := (cast: (@KernelLmx) digits_held@)

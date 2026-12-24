@@ -1,0 +1,12 @@
+# bigint_into_pointer.lm2 (mac-haiku for mac-numbers, 24 December 2026; case 3): a data field of type bigint is read into a pointer place of an Array of
+# uint32_t (`p :@[]uint32_t Amounts\big`). The rule refuses it. The rule names no exit code for this refusal: 15 is written here as in case 1, to be confirmed
+# by mac-numbers
+BigintIntoPointer:
+    import: @layout
+    Amounts:
+        big :bigint 123456789012345678901234567890
+    ---
+    return: int
+    run:
+        p :@[]uint32_t Amounts\big
+        return: 0

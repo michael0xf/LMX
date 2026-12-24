@@ -107,6 +107,11 @@ immutable:
                 pointers :int 0
                 while: current != 0
                     fields :@KernelTypeFields (cast: (@KernelTypeFields) current\storage)
+                    # the TYPE `lmx`, a pointer to any Structure, is `@KernelLmx` of C
+                    if: current = Types\arena_to_ref_lmx\lmx_pointer(arena)
+                        if: LowerOut\text_word_to_int\add(text "@KernelLmx") != 0
+                            return: 1
+                        return: 0
                     if: fields\family = Types\arena_to_ref_lmx\pointer(arena)
                         if: LowerOut\text_char_to_int\put(text '@') != 0
                             return: 1

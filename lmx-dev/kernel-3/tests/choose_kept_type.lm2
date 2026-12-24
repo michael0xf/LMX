@@ -1,0 +1,35 @@
+include: "<stddef.h>"
+
+# choose_kept_type.lm2 (examples, 24 December 2026): `choose(T)` with `T :lmx type(y)` takes the branch of y's TYPE (LMX_semantics :946-948, e107): chosen at
+# translation where T is asked nowhere else. run returns 0, or the number of the choice that took another branch.
+math:
+    case:
+        double:
+            x :double
+            return: double
+            half:
+                return: x / 2.0
+        ---
+        float:
+            x :float
+            return: float
+            half:
+                return: x / 4.0F
+        ---
+    ---
+
+ChooseKeptType:
+    import: @layout
+    return: int
+    run:
+        x :double 5.0
+        y :float 5.0F
+        T :lmx type(x)
+        U :lmx type(y)
+        if: math\(choose(T))\half(x) != 2.5
+            return: 1
+        if: math\(choose(U))\half(y) != 1.25
+            return: 2
+        if: math\(choose(T))\half(x) != math\(choose(type(x)))\half(x)
+            return: 3
+        return: 0

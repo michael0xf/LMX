@@ -1,0 +1,27 @@
+include: "<stddef.h>"
+
+# nil_not_written.lm2 (mac-haiku, 23 December 2026, for examples): the program of e074 (LMX_semantics.en.md:593): an operator whose
+# first branch compares its left operand with `nil`, a word that the kernel does not write yet. The expected exit of its row is 15, the
+# refusal of a form that is not written yet. On d91c2a732 the name is refused 11 (the name is not declared nil in operators\acceleration).
+# When `nil` is written, the program returns 0: left 8 times 2 is 16.
+operators:
+    T :lmx
+    T: left right
+    return: T
+    acceleration:
+        if: left = nil
+            required: right
+            return: right / 2
+        else:
+            return: left * 2
+
+NilNotWritten:
+    import: @layout
+    return: int
+    run:
+        differs :int 0
+        got :int operators\acceleration(8, 3)
+        if: got != 16
+            Platform\text_code\line("nil_not_written left 8 times 2" (cast: (int) (got)))
+            differs := 1
+        return: differs

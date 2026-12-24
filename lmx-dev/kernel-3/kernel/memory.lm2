@@ -51,12 +51,183 @@ immutable:
             measure:
                 return: c.strlen(text)
             ---
+        # THE KERNEL'S OWN READER OF A HEXADECIMAL FLOATING TEXT, `0x1.8p+3`: msvcrt's strtod reads none. The digits are the binary value itself, so it is read exactly, no
+        # library: the first 64 bits of the digits and whether any bit after them is set, then ONE rounding, half to even, to `precision` bits (53 a double, 24 a float),
+        # fewer below the lowest exponent (subnormals), an infinity above the highest
+        text_end_precision_to_double:
+            text :@char
+            end :@@char
+            int: precision lowest highest
+            return: double
+            # 1 where the text, past its spaces and sign, is one that the kernel reads itself: 0x or 0X, or the words of the infinities and of no number (`inf`, `nan`, in any case),
+            # which the kernel writes and msvcrt does not read
+            own:
+                at :size_t 0U
+                while: text[at] = ' ' || (text[at] >= '\t' && text[at] <= '\r')
+                    at := at + 1U
+                if: text[at] = '+' || text[at] = '-'
+                    at := at + 1U
+                if: text[at] = '0' && (text[at + 1U] = 'x' || text[at + 1U] = 'X')
+                    return: 1.0
+                int: first := (cast: (int) text[at]) | 32, second := 0, third := 0
+                if: first = 'i' || first = 'n'
+                    second := (cast: (int) text[at + 1U]) | 32
+                if: second = 'n' || second = 'a'
+                    third := (cast: (int) text[at + 2U]) | 32
+                if: (first = 'i' && second = 'n' && third = 'f') || (first = 'n' && second = 'a' && third = 'n')
+                    return: 1.0
+                return: 0.0
+            read:
+                at :size_t 0U
+                while: text[at] = ' ' || (text[at] >= '\t' && text[at] <= '\r')
+                    at := at + 1U
+                minus :int 0
+                if: text[at] = '+' || text[at] = '-'
+                    minus := (cast: (int) (text[at] = '-'))
+                    at := at + 1U
+                # the infinities and no number, as C99 7.20.1.3 reads them: `inf`, `infinity`, `nan`, `nan(chars)`; the bits are written, for 0.0/0.0 has a sign of its own on x86
+                if: text[at] != '0'
+                    special :ulonglong 0x7FF0000000000000ULL
+                    if: ((cast: (int) text[at]) | 32) = 'n'
+                        special := 0x7FF8000000000000ULL
+                        at := at + 3U
+                        if: text[at] = '('
+                            past :size_t at + 1U
+                            while: (text[past] >= '0' && text[past] <= '9') || (((cast: (int) text[past]) | 32) >= 'a' && ((cast: (int) text[past]) | 32) <= 'z') || text[past] = '_'
+                                past := past + 1U
+                            if: text[past] = ')'
+                                at := past + 1U
+                    else:
+                        at := at + 3U
+                        rest :@char "inity"
+                        matched :size_t 0U
+                        while: matched < 5U && ((cast: (int) text[at + matched]) | 32) = (cast: (int) rest[matched])
+                            matched := matched + 1U
+                        if: matched = 5U
+                            at := at + 5U
+                    if: minus != 0
+                        special := special | 0x8000000000000000ULL
+                    if: end != 0
+                        end@ := text + at
+                    word :double 0.0
+                    Memory\destination_source_count\copy((cast: (@byte) @word) (cast: (@byte) @special) 8U)
+                    return: word
+                x_at :size_t at + 1U
+                at := at + 2U
+                mantissa :ulonglong 0ULL
+                int: sticky := 0, binary := 0, digits := 0, pointed := 0
+                while: 1
+                    letter :int (cast: (int) text[at])
+                    value :int -1
+                    if: letter >= '0' && letter <= '9'
+                        value := letter - '0'
+                    if: letter >= 'a' && letter <= 'f'
+                        value := letter - 'a' + 10
+                    if: letter >= 'A' && letter <= 'F'
+                        value := letter - 'A' + 10
+                    if: value < 0 && (letter != '.' || pointed != 0)
+                        break
+                    if: value < 0
+                        pointed := 1
+                        at := at + 1U
+                        continue
+                    digits := digits + 1
+                    if: (mantissa >> 60U) = 0ULL
+                        mantissa := mantissa * 16ULL + (cast: (ulonglong) value)
+                        if: pointed != 0
+                            binary := binary - 4
+                    else:
+                        if: value != 0
+                            sticky := 1
+                        if: pointed = 0
+                            binary := binary + 4
+                    at := at + 1U
+                # `0x` with no digit after it: the longest part that has the form is the `0` (C99 7.20.1.3), so it is a zero of the sign and the end stands at the `x`
+                if: digits = 0
+                    if: end != 0
+                        end@ := text + x_at
+                    lone :double 0.0
+                    if: minus != 0
+                        lone := lone * -1.0
+                    return: lone
+                if: text[at] = 'p' || text[at] = 'P'
+                    after :size_t at + 1U
+                    down :int 0
+                    if: text[after] = '+' || text[after] = '-'
+                        down := (cast: (int) (text[after] = '-'))
+                        after := after + 1U
+                    if: text[after] >= '0' && text[after] <= '9'
+                        power :int 0
+                        while: text[after] >= '0' && text[after] <= '9'
+                            if: power < 1000000
+                                power := power * 10 + (cast: (int) text[after]) - '0'
+                            after := after + 1U
+                        if: down != 0
+                            power := 0 - power
+                        binary := binary + power
+                        at := after
+                if: end != 0
+                    end@ := text + at
+                # made at run time: a constant division would be counted when the text is read
+                nought :double 0.0
+                if: mantissa = 0ULL
+                    if: minus != 0
+                        nought := nought * -1.0
+                    return: nought
+                while: (mantissa >> 63U) = 0ULL
+                    mantissa := mantissa << 1U
+                    binary := binary - 1
+                # the exponent of the highest bit, and how many bits the value keeps there
+                top :int binary + 63
+                keep :int precision
+                if: top < lowest
+                    keep := precision - (lowest - top)
+                kept :ulonglong 0ULL
+                if: keep < 0
+                    keep := 0
+                else:
+                    if: keep = 0
+                        # half of the smallest subnormal or more: above the half it is that subnormal, at the half it is the even nought
+                        if: mantissa > (1ULL << 63U) || sticky != 0
+                            kept := 1ULL
+                    else:
+                        shift :int 64 - keep
+                        kept := mantissa >> (cast: (uint) shift)
+                        half :ulonglong 1ULL << (cast: (uint) (shift - 1))
+                        rest :ulonglong mantissa & ((half << 1U) - 1ULL)
+                        if: rest > half || (rest = half && (sticky != 0 || (kept & 1ULL) != 0ULL))
+                            kept := kept + 1ULL
+                scale :int binary + 64 - keep
+                if: keep = 0
+                    scale := lowest - precision + 1
+                # beyond the highest exponent is an infinity, also where only the rounding reached it
+                whole :double (cast: (double) kept)
+                huge :int 0
+                if: kept != 0ULL && (top > highest || (top = highest && keep = precision && kept = (1ULL << (cast: (uint) precision))))
+                    huge := 1
+                if: huge != 0
+                    whole := 1.0e308
+                    whole := whole * 10.0
+                else:
+                    while: scale > 0
+                        whole := whole * 2.0
+                        scale := scale - 1
+                    while: scale < 0
+                        whole := whole * 0.5
+                        scale := scale + 1
+                # by a product, so that a value rounded to nought keeps its sign (`0.0 - 0.0` is the positive one)
+                if: minus != 0
+                    whole := whole * -1.0
+                return: whole
+        ---
         # a floating value written at the start of text, and where its spelling ends
         text_end_to_double:
             text :@char
             end :@@char
             return: double
             parse:
+                if: Memory\text_end_precision_to_double\own(text end 53 -1022 1023) != 0.0
+                    return: Memory\text_end_precision_to_double\read(text end 53 -1022 1023)
                 return: c.strtod(text end)
             ---
         text_end_to_float:
@@ -66,6 +237,9 @@ immutable:
             # the float nearest to the spelling, a tie to even, and no rounding twice: the double nearest to it is rounded to float,
             # and where that double is exactly the middle of two neighbouring floats the exact spelling says the side
             parse:
+                # a hexadecimal text is rounded once, to the float's own bits
+                if: Memory\text_end_precision_to_double\own(text end 24 -126 127) != 0.0
+                    return: (cast: (float) Memory\text_end_precision_to_double\read(text end 24 -126 127))
                 nought :int 0
                 wide :double c.strtod(text end)
                 closest :float (cast: (float) wide)
@@ -100,6 +274,8 @@ immutable:
                     end :@@char
                     return: ldouble
                     parse:
+                        if: Memory\text_end_precision_to_double\own(text end 53 -1022 1023) != 0.0
+                            return: Memory\text_end_precision_to_double\read(text end 53 -1022 1023)
                         return: c.strtod(text end)
                     ---
             default:

@@ -299,10 +299,12 @@ immutable:
                 roots :@KernelRootFields (cast: (@KernelRootFields) root\storage)
                 roots\thread_pointer := Types\arena_item\pointer(arena thread_type)
                 roots\message_pointer := Types\arena_item\pointer(arena message)
+                # «A variable of type `lmx` is a typed pointer … It has a place of its own»: its TYPE is the pointer whose target is a Structure
+                roots\lmx_pointer := Types\arena_item\pointer(arena structure)
                 roots\absent_pointer := Types\arena_item\absent(arena pointer)
                 axes :@KernelLmx Graph\arena_parent_count\create(arena root 1U)
                 unknown :@byte Records\arena_description\fresh(arena absent_size)
-                if: roots\thread_pointer = 0 || roots\message_pointer = 0 || roots\absent_pointer = 0 || axes = 0 || unknown = 0
+                if: roots\thread_pointer = 0 || roots\message_pointer = 0 || roots\lmx_pointer = 0 || roots\absent_pointer = 0 || axes = 0 || unknown = 0
                     return: 1
                 axis_slots :@@ (cast: (@@) axes\storage)
                 axis_slots[0] := unknown
@@ -383,7 +385,7 @@ immutable:
                 spelled_other\alias("byte" "uchar")
                 spelled_other\alias("sbyte" "schar")
                 spelled_other\alias("ssize_t" "ptrdiff_t")
-                spelled_description\put("lmx" roots\structure)
+                spelled_description\put("lmx" roots\lmx_pointer)
                 spelled_bytes_alignment\own("decimal" 16U 8U)
                 # every name of the set holds its description
                 i := 0U
@@ -718,7 +720,7 @@ immutable:
                 system_type :@KernelLmx Types\arena_spelling\system(arena word)
                 if: system_type = 0
                     return: 0
-                return: (cast: (int) (system_type = Types\arena_to_ref_lmx\structure(arena)))
+                return: (cast: (int) (system_type = Types\arena_to_ref_lmx\lmx_pointer(arena)))
         ---
         # A text name from any arena using the canonical type namespace.
         arena_spelling:
@@ -1454,6 +1456,9 @@ immutable:
             message_pointer:
                 roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
                 return: roots\message_pointer
+            lmx_pointer:
+                roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
+                return: roots\lmx_pointer
             absent_pointer:
                 roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
                 return: roots\absent_pointer

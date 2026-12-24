@@ -255,7 +255,7 @@ immutable:
                 said :@KernelLmx 0
                 if: value != 0 && state != 0
                     rule :@char 0
-                    flow :int Interpreter\arena_group_method_arguments_result_rule_to_int\run(arena group method 0 value @rule 0)
+                    flow :int Interpreter\arena_group_method_arguments_result_rule_to_int\run(arena group method 0 value @rule 0 0)
                     if: flow != Interpreter\flows\returned
                         if: rule = 0
                             rule := "the document could not be run"

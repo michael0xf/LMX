@@ -126,13 +126,6 @@ immutable:
                 place :@KernelLmx 0
                 Writer\arena_structure_to_int\refusal(arena structure @made @place 0)
                 return: made
-            # the text of a graph that is saved (sys.toLmx, html/LMX_semantics 15.3.3): a Structure nested elsewhere is written as the mention of it. The text of a
-            # tree the translator makes for its own use is not: there a cell may hold a Structure of another parent by construction
-            saved:
-                made :@KernelLmx 0
-                place :@KernelLmx 0
-                Writer\arena_structure_to_int\refusal(arena structure @made @place 1)
-                return: made
         ---
         arena_structure_to_int:
             arena :@KernelArena

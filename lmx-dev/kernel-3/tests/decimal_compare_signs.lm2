@@ -1,0 +1,39 @@
+include: "<stddef.h>"
+include: "<decContext.h>"
+include: "<decQuad.h>"
+include: "<string.h>"
+
+# comparisons of two decimals and the signs of one, by the library's methods (packages: numbers); a NaN compares as a double's does
+DecimalCompareSigns:
+    return: int
+    run:
+        set :c.decContext sys.c\zero(c.decContext)
+        c.decContextDefault(@set c.DEC_INIT_DECQUAD)
+        a :decimal
+        c.decQuadFromString((cast: (@c.decQuad) @a) "0.10" @set)
+        b :decimal
+        c.decQuadFromString((cast: (@c.decQuad) @b) "0.20" @set)
+        third :decimal
+        c.decQuadFromString((cast: (@c.decQuad) @third) "0.3" @set)
+        nan :decimal
+        c.decQuadFromString((cast: (@c.decQuad) @nan) "NaN" @set)
+        if: (a < b) != 1 || (b < a) != 0 || (a > b) != 0 || (b > a) != 1
+            return: 1
+        if: (a <= a) != 1 || (a >= b) != 0 || (a = a) != 1 || (a != b) != 1 || (a = b) != 0
+            return: 2
+        if: a + b = third
+            if: (nan = nan) != 0 || (nan != nan) != 1 || (nan < a) != 0 || (a >= nan) != 0
+                return: 3
+            text :[64]char
+            m :decimal -a
+            c.decQuadToString((cast: (@c.decQuad) @m) @text[0])
+            if: c.strcmp(@text[0] "-0.10") != 0
+                return: 4
+            p :decimal +b
+            c.decQuadToString((cast: (@c.decQuad) @p) @text[0])
+            if: c.strcmp(@text[0] "0.20") != 0
+                return: 5
+            if: -a < -b
+                return: 6
+            return: 0
+        return: 7

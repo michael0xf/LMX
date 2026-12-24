@@ -95,7 +95,8 @@ immutable:
                     start :size_t i
                     while: text[i] != 0 && text[i] != ' '
                         i := i + 1U
-                    if: i - start = count && Memory\left_right_count\compare(bytes text + start count) = 0
+                    # the length, then the first byte, decide before any call of compare: a word of another length or of another first byte costs no call
+                    if: i - start = count && (count = 0U || (text[start] = bytes[0] && Memory\left_right_count\compare(bytes text + start count) = 0))
                         return: 1
                     if: text[i] = ' '
                         i := i + 1U

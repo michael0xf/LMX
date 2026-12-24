@@ -42,6 +42,11 @@ immutable:
                             rest :@char bytes + past
                             if: NativeRows\arena_base_bytes_count_from_to_found_met\reached(arena under rest count - past 0U length(under) found met) != 0
                                 return: 1
+                    # a block of a modifier stands between a structure and the modules under it
+                    if: cells[each] != 0 && Names\arena_slot\lookup(arena cells + each) != 0 && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena cells + each) "immutable") != 0 && Records\value\type_of((cast: (@byte) cells[each])) = Types\arena_to_ref_lmx\structure(arena)
+                        inside :@KernelLmx (cast: (@KernelLmx) cells[each])
+                        if: NativeRows\arena_base_bytes_count_from_to_found_met\reached(arena inside bytes count 0U length(inside) found met) != 0
+                            return: 1
                     each := each + 1U
                 return: 0
         ---

@@ -4,8 +4,9 @@ include: "<stdlib.h>"
 include: "<string.h>"
 
 # The measure of the platform's own readers, by a branch of os: Linux and macOS read by C's strtof, strtod and strtold, the
-# measure of what is printed; win32 (msvcrt has no strtof, and its strtold is double) reads by the kernel's own readers, so on Windows
-# this test only shows that the same readers print and read the same digits, and says nothing about the platform's rounding.
+# measure of what is printed; win32 (msvcrt has no strtof, and its strtold is double) reads by the kernel's own readers. On
+# win32 the decimal text is therefore checked by reading it back to the same value, and its digits are checked for being
+# the shortest, not compared with msvcrt's printf, which rounds some last digits the other way (measured in the comment below).
 Measure:
     import: @layout
     os:
@@ -85,17 +86,49 @@ FloatPrinterCheck:
                 precision := precision + 1
             FloatPrinterCheck\c99_exponent\fix(theirs)
             wrong :int 0
-            if: c.strcmp(ours theirs) != 0
+            # The decimal text. On Linux (ldouble is the x87 form, 64 digits; glibc's printf and strto* round correctly) the
+            # text must be the printf text digit by digit. Elsewhere (win32: ldouble is double, 53 digits) msvcrt's %Lg does
+            # not round every last digit to the nearest, and it breaks exact ties upward. Measured on win32, 14 lines differed:
+            # eleven had the kernel's text nearer to the exact value than msvcrt's, two were exact ties that msvcrt rounds up,
+            # one was a subnormal (-6.17e-308: msvcrt gives 17 digits, the kernel 16). So there the kernel's text must read
+            # back to the same value through Measure's reader; that is the check of the text.
+            text_differs :int (cast: (int) (c.strcmp(ours theirs) != 0))
+            if: Memory\ldouble_format\digits() != 64
+                if: bits = 24
+                    text_differs := (cast: (int) (Measure\as_float\parse(ours 0) != (cast: (float) value)))
+                else:
+                    if: bits = 53
+                        text_differs := (cast: (int) (Measure\as_double\parse(ours 0) != (cast: (double) value)))
+                    else:
+                        text_differs := (cast: (int) (Measure\as_ldouble\parse(ours 0) != value))
+            if: text_differs != 0
                 c.printf("%d bits: ours %s, printf %s\n", bits, ours, theirs)
                 wrong := 1
+            # The shortest text: one digit fewer must not read back to the same value. On Linux the digit-by-digit comparison
+            # above already implies it; on win32 the same test is made here, with msvcrt's printf at one digit fewer as the
+            # candidate, so a read-back of it is a witness that the kernel's text is longer than the shortest.
+            n :int FloatPrinterCheck\significant\count(ours)
+            if: n >= 2
+                shorter :int n - 1
+                c.snprintf(theirs 96U "%.*Lg" shorter value)
+                readback :int 0
+                if: bits = 24
+                    readback := (cast: (int) (Measure\as_float\parse(theirs 0) = (cast: (float) value)))
+                else:
+                    if: bits = 53
+                        readback := (cast: (int) (Measure\as_double\parse(theirs 0) = (cast: (double) value)))
+                    else:
+                        readback := (cast: (int) (Measure\as_ldouble\parse(theirs 0) = value))
+                if: readback != 0
+                    c.printf("%d bits: ours %s has %d digits, one fewer reads back as %s\n", bits, ours, n, theirs)
+                    wrong := 1
             Numbers\buffer_value_to_int\hexadecimal(ours value)
             c.snprintf(theirs 96U "%La" value)
             # The kernel writes the x87 form of %La on every machine. C99 leaves the digit before the point to the
             # platform, so the texts are compared where ldouble is that format. Elsewhere (win32: ldouble is double, digits
             # 53) msvcrt's %La writes six digits after the point when no precision is given, which is not an exact
             # representation (C99 7.19.6.1), so the kernel's text must read back to the same value through Measure's
-            # ldouble reader. On win32 that reader is msvcrt's strtod, which reads no hexadecimal float: the check
-            # fails there until a reader of hexadecimal text exists on win32; the text itself is exact.
+            # ldouble reader, which on win32 is the kernel's own reader of hexadecimal text (memory.lm2, os: win).
             differs :int (cast: (int) (c.strcmp(ours theirs) != 0))
             if: Memory\ldouble_format\digits() != 64
                 differs := (cast: (int) (Measure\as_ldouble\parse(ours 0) != value))
@@ -119,6 +152,28 @@ FloatPrinterCheck:
                         k := k + 1
                 at := at + 1
             return: 0
+        ---
+    significant:
+        text :@char
+        return: int
+        count:
+            at :int 0
+            first :int -1
+            last :int -1
+            while: text[at] != '\0' && text[at] != 'e' && text[at] != 'E'
+                if: text[at] >= '1' && text[at] <= '9'
+                    if: first < 0
+                        first := at
+                    last := at
+                at := at + 1
+            n :int 0
+            if: first >= 0
+                at := first
+                while: at <= last
+                    if: text[at] >= '0' && text[at] <= '9'
+                        n := n + 1
+                    at := at + 1
+            return: n
         ---
     seed_to_ulonglong:
         seed :@ulonglong

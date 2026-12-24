@@ -1,0 +1,7 @@
+# a program writes a place of the kernel, which stands under `immutable`: a compound write by the backslash path
+KwBareCompound:
+    import: @layout
+    return: int
+    run:
+        Thread\status\ok += 1
+        return: 0

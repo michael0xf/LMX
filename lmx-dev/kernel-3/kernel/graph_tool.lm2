@@ -92,6 +92,12 @@ immutable:
                 if: item = 0
                     return: -1
                 roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
+                # the description of a Structure keeps the number 32, the family of every Structure; the TYPE `lmx`, the pointer to any Structure, which
+                # stands at that offset of the names, has 64
+                if: item = roots\structure
+                    return: 32
+                if: item = roots\lmx_pointer
+                    return: 64
                 i :size_t 0U
                 while: i < length(roots\types)
                     if: Types\system_types_offset\description(roots\types i) = item

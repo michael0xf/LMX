@@ -1,0 +1,21 @@
+include: "<stddef.h>"
+
+# a loop that does not end is left once the Thread is asked to stop: the turn ends, nothing after the loop is reached, and the program answers 0
+Stopper:
+    import: @layout
+    return: int
+    ask:
+        fields :@ThreadFields Thread.item_to_ref_ThreadFields\fields(Thread.ref_lmx\current())
+        Memory.flag_value\store(fields\running 0)
+        return: 0
+RunningEndless:
+    import: @layout
+    return: int
+    run:
+        n :size_t 0U
+        Stopper\ask()
+        while: 1 = 1
+            n := n + 1U
+        c.exit(5)
+        return: 6
+end: RunningEndless

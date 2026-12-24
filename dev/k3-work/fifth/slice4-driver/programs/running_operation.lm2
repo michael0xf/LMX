@@ -1,0 +1,25 @@
+include: "<stddef.h>"
+
+# a loop whose body calls an operation of the system that loops long: the operation is finished, the stop comes after it
+Stopper:
+    import: @layout
+    return: int
+    ask:
+        fields :@ThreadFields Thread.item_to_ref_ThreadFields\fields(Thread.ref_lmx\current())
+        Memory.flag_value\store(fields\running 0)
+        return: 0
+RunningOperation:
+    import: @layout
+    return: int
+    run:
+        from :[4000]int
+        into :[4000]int
+        from[3999] := 7
+        Stopper\ask()
+        while: 1 = 1
+            from[0] := from[0] + 1
+            into := from
+            if: into[0] != from[0] || into[3999] != 7
+                c.exit(5)
+        return: 6
+end: RunningOperation

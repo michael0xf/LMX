@@ -1,0 +1,28 @@
+include: "<stddef.h>"
+
+# e087: example 87 (LMX_semantics.en.md:1061)
+SelectSignature :: (count :int; text :[]char; return: int)
+
+First:
+    n :int
+    s :[]char
+    return: int
+    select:
+        return: n
+
+chosen :@SelectSignature @(First\select)
+
+E087:
+    import: @layout
+    return: int
+    run:
+        differs :int 0
+        byLabel :int chosen(text := "x", count := 3)
+        if: byLabel != 3
+            Platform\text_code\line("e087 chosen by public labels, book 3" (cast: (int) (byLabel)))
+            differs := 1
+        direct :int First\select(s := "x", n := 3)
+        if: direct != 3
+            Platform\text_code\line("e087 direct by its own names, book 3" (cast: (int) (direct)))
+            differs := 1
+        return: differs

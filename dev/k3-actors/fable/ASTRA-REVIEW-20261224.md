@@ -97,3 +97,18 @@ first, they remain in the current block»; :623 (a comment runs to «the current
 **To be told by helper before writing:** what the tool does today with a file that ends inside an open bracket (a
 case of two files); and whether the builder already continues a root from a second text (tests/builder_continue.lm2
 suggests it does). The change must leave the kernel's own graph and C the same: no kernel file ends inside a form.
+
+**helper's two facts and design (dev/k3-work/helper/fault1-design/DESIGN.md, 24 December; his runs).** (a) The join
+does lose a document's end: with the first file ending inside `return: (` WITHOUT a final line end and the second
+file's `7)` indented deeper, the two are READ AS ONE FORM; the first file alone is refused, «unclosed parenthesized
+form». And where a file ends with its line end the join's own new line makes a blank line that the file does not
+have, and the refusal names that line. (b) The builder continues a root from a second text already
+(`Builder\arena_root_bytes_count_refusal\continued`, builder.lm2:133; the acceptance row `builder_continue`), and the
+tool uses it for parts and for the program file. So reading file by file is the same entry called for each file;
+the fallback is not needed.
+**Decided for him (D):** the hash and the length stand in the `S` row, one row a file, with the path LAST as the rest
+of the line (`S number hash length path`), not in a second row keyed by the path: one fact of a file in one place.
+A row without them is of the old format and is never reported fresh. A refusal names the file's own line. The
+numbering restarts at each boundary, so a link to a Structure of another file comes out as today's rows have it;
+it is neither invented nor hidden by code of its own, and the count of such links in the kernel goes into his
+report. The proof is his check 2: the rows of every kernel file byte for byte as before.

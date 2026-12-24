@@ -101,8 +101,12 @@ Sqlite:
             copying :@c.sqlite3_backup c.sqlite3_backup_init((cast: (@c.sqlite3) to) "main" (cast: (@c.sqlite3) from) "main")
             if: copying = 0
                 return: c.sqlite3_errcode((cast: (@c.sqlite3) to))
-            c.sqlite3_backup_step(copying -1)
-            return: c.sqlite3_backup_finish(copying)
+            stepped :int c.sqlite3_backup_step(copying -1)
+            finished :int c.sqlite3_backup_finish(copying)
+            # the whole was copied where the step says `done`; where it could not go (a database that another connection holds closed) the clearing up still succeeds, and the step says why
+            if: stepped != c.SQLITE_DONE && finished = c.SQLITE_OK
+                return: stepped
+            return: finished
     # the value of the `?` number place, from 1: 0, or SQLite's code
     statement_place_int_to_int:
         statement :@

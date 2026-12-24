@@ -542,7 +542,6 @@ root_arrays	../programs/root_arrays.lm2	-	24	an Array declared in a root, read a
 root_return	../programs/root_return.lm2	-	0	a bare return ends the program
 root_turns	../programs/root_turns.lm2	-	35	sys.endturn() in a root: again from its first line, three turns
 root_for	../programs/root_for.lm2	-	7	for: in a root
-root_each	../programs/root_each.lm2	-	refused:15	each: in a root, not written yet
 root_until	../programs/root_until.lm2	-	7	until: in a root takes the block before it
 decimal_from_int	decimal_from_int.lm2	DecimalFromInt\run	0	packages: numbers; an int into a decimal place: initial value, assignment, actual, result, element
 decimal_from_double_refused	decimal_from_double_refused.lm2	DecimalFromDoubleRefused\run	refused:11	a double has no route into a decimal place
@@ -620,3 +619,22 @@ interpreter_records	interpreter_records.lm2	InterpreterRecords\run	0	a field of 
 interpreter_signatures	interpreter_signatures.lm2	InterpreterSignatures\run	0	a method called through a place of its signature in the interpreter, with the labels of the signature; the address of a Structure in a place @KernelLmx
 root_field_index	../programs/root_field_index.lm2	PArrField\run	0	an index on an Array field through a pointer to a Structure
 root_field_copy	../programs/root_field_copy.lm2	RootFieldCopy\run	0	an Array field takes the elements, not the address
+type_written	type_written.lm2	TypeWritten\run	0	a TYPE written as a value is the shared description that type(x) reads (:2054)
+sqlite_methods	../programs/sqlite_methods.lm2	SqliteMethods\run	0	packages: sqlite; one case for each method of the package on ":memory:"
+bigint_print	bigint_print.lm2	BigintPrintCheck\run	0	bigint fields of any length printed as their digits, read back the same
+bigint_method_local	bigint_method_local.lm2	BigintMethodLocal\run	refused:15	a method declares x :bigint 5: a bigint is not written in the code of a method yet
+bigint_into_int	bigint_into_int.lm2	BigintIntoInt\run	refused:15	a data field of type bigint read into an int place (n :int Amounts\big): refused, never an address; no row of the conversion table for these TYPEs
+bigint_into_pointer	bigint_into_pointer.lm2	BigintIntoPointer\run	refused:15	a data field of type bigint read into a pointer place of uint32_t Arrays (p :@[]uint32_t Amounts\big): refused; no row of the conversion table for these TYPEs
+type_block_of_structure	type_block_of_structure.lm2	TypeBlockOfStructure\run	0	T bound to pointers to a Structure in a block declaration: fields read by the target, C holds records
+root_cast_forms	root_cast_forms.lm2	RootCast\run	0	one cast in three writings
+atoms_in_graph	atoms_in_graph.lm2	Atoms\run	0	every atom and literal of the reader's material is found in the graph the Builder makes, counted by field and spelled text; the exceptions are only comment, fence and closing mark (dev/k3-work/helper/atoms-in-graph/README.md)
+interpreter_bare	interpreter_bare.lm2	InterpreterBare\run	0	the address of a method where its TYPE is lost, in the interpreter: its machine code, or a refusal by name; the address of a Structure as it stands
+interpreter_sizes	interpreter_sizes.lm2	InterpreterSizes\run	0	sizeof of a record of the registry of C in the interpreter: 22 records against C
+interpreter_reach	interpreter_reach.lm2	InterpreterReach\run	0	a Structure of an arena that the program opened itself, in the interpreter: its own text goes there, the text of an agent does not
+interpreter_zero	interpreter_zero.lm2	InterpreterZero\run	0	a record of the registry of C as a local place, sys.c\zero(c.T), in the interpreter; a refused declaration names its TYPE
+sqlite_backup_busy	../programs/backup_busy.lm2	-	0	packages: sqlite; a copy of a database that another connection holds closed gives the code of the step (5), and goes when it is let free
+each_forms	each_forms.lm2	EachForms\run	0	`each:` with its fields grouped and each on a line of its own, continue and break, an element converted
+each_by_value	each_by_value.lm2	EachByValue\run	refused:15	`each:` over an Array of Structures held by value is not written yet
+root_each	../programs/root_each.lm2	-	7	`each:` in the code of a root
+root_unresolved_dot	../programs/root_unresolved_dot.lm2	Try\run	refused:11	a name that was not resolved is refused by its name
+root_unresolved_dot_known	../programs/root_unresolved_dot_known.lm2	Try\run	refused:11	a name that was not resolved is refused by its name

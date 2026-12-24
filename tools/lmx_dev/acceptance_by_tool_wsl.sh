@@ -123,7 +123,9 @@ case "$expected" in
 esac
 if [ ! -f "$SOURCES/tests/$file" ]; then result "REFUSED no file tests/$file in the checkout"; exit 0; fi
 # the folder the tool translates: the one preparation of this table and of the service's static and translate (prepare_case.sh)
-sh "$PREPARE" "$SOURCES" "$folder/sources" "$SOURCES/tests/$file" "$entry" || exit 2
+# a case that could not be prepared is told as a red: without its line only the sum of the table would show that it is missing
+not_prepared() { cat "$folder/prepare.err" >&2; result "REFUSED not prepared: $(grep -m1 . "$folder/prepare.err" | cut -c1-200)"; }
+sh "$PREPARE" "$SOURCES" "$folder/sources" "$SOURCES/tests/$file" "$entry" 2> "$folder/prepare.err" || { not_prepared; exit 0; }
 if [ "$ENVLAUNCH" = 1 ]; then
     ( cd "$folder" && ulimit -v $((1212 * 1024)) && LMX_TOOL_RECIPE="$folder/sources/recipe.lm2" LMX_TOOL_SOURCES="$folder/sources" LMX_TOOL_PROGRAM="$folder/sources/program.lm2" LMX_TOOL_PRODUCT="$folder/product" exec timeout 900 "$TOOL" > "$folder/tool.out" 2> "$folder/tool.err" )
 else
@@ -189,7 +191,7 @@ case "$expected" in
         # the second source was printed by the first program: of a case of tests/ it is kernel code, built as the first one is
         kernel_case=
         case "$file" in */*) ;; *) kernel_case=1 ;; esac
-        LMX_CASE_KERNEL=$kernel_case sh "$PREPARE" "$SOURCES" "$folder/second/sources" "$folder/built/$second_file" "$second_entry" || exit 2
+        LMX_CASE_KERNEL=$kernel_case sh "$PREPARE" "$SOURCES" "$folder/second/sources" "$folder/built/$second_file" "$second_entry" 2> "$folder/prepare.err" || { not_prepared; exit 0; }
         ( cd "$folder" && ulimit -v $((1212 * 1024)) && exec timeout 900 "$TOOL" "$folder/second/sources/recipe.lm2" "$folder/second/sources" "$folder/second/sources/program.lm2" "$folder/second/product" > "$folder/second/tool.out" 2>&1 )
         second_told=$?
         if [ "$second_told" != 0 ]; then result "REFUSED the second build: the tool's exit $second_told: $(grep -v '^[[:space:]]*$' "$folder/second/tool.out" | head -n 1 | cut -c1-160)"; exit 0; fi

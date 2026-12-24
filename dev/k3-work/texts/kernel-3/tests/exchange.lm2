@@ -4,28 +4,46 @@ include: "<stddef.h>"
 # value back to the answers; a method that gives no value; a call whose outcome nobody wants; a method that is not there, an actual too many; two waits answered out of order; a reply to a wait that is gone
 ExchangeCheck:
     import: @layout
-    # the answers of a post, as the translator will write them: ordinary calls with the value as the one positional actual
-    answered:
-        graph :@KernelLmx
-        value :@byte
-        return: int
-        both:
-            # the two places of the asker's graph: how many replies came, and the value of the last, -1 where it had none
-            places :@@ (cast: (@@) graph\storage)
-            seen :@int (cast: (@int) places[0])
-            last :@int (cast: (@int) places[1])
-            seen@ := seen@ + 1
-            last@ := -1
-            if: value != 0
-                last@ := (cast: (@int) value)@
-            return: 0
     place:
         item :@KernelLmx
-        index :size_t
+        name :@char
         return: int
-        # what the asker's graph holds there
+        # what `Seen` of the asker's graph holds under the name
         held:
-            return: (cast: (@int) ((cast: (@@) Thread\item_to_ref_lmx\graph(item)\storage))[index])@
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(item)
+            seen :@@ Walk\arena_named_to_ref_ref\found(arena Thread\item_to_ref_lmx\graph(item) Names\arena_bytes_count\find(arena "Seen" 4U))
+            group :@KernelLmx (cast: (@KernelLmx) seen@)
+            slots :@@ (cast: (@@) group\storage)
+            at :size_t 0U
+            while: at < length(group)
+                if: Names\arena_slot\lookup(arena slots + at) = Names\arena_bytes_count\find(arena name Memory\text\measure(name))
+                    return: (cast: (@int) slots[at])@
+                at := at + 1U
+            return: -99
+    waiting:
+        item :@KernelLmx
+        return: ulonglong
+        # a wait with two answers: `take\accept(value)`, and `tick\once()` that takes nothing
+        two:
+            before :@KernelLmx Thread\ref_lmx\current()
+            Thread\item\make_current(item)
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(item)
+            wait :@ExchangeWait Exchange\arena\wait(arena)
+            first :@ExchangeAsk Exchange\arena_to_names_actuals\opened(arena item 2U 2U)
+            three :int 3
+            Exchange\ask\kept(first)
+            Exchange\ask_text\name(first "take")
+            Exchange\ask_text\name(first "accept")
+            Exchange\ask_type_place\given(first "int" @three)
+            second :@ExchangeAsk Exchange\arena_to_names_actuals\opened(arena item 2U 1U)
+            Exchange\ask\kept(second)
+            Exchange\ask_text\name(second "tick")
+            Exchange\ask_text\name(second "once")
+            number :ulonglong 0ULL
+            if: Exchange\wait_ask\answer(wait first) = 0 && Exchange\wait_ask\answer(wait second) = 0
+                number := wait\number
+            Thread\item\make_current(before)
+            return: number
     thread:
         canonical :@KernelArena
         source :@char
@@ -103,37 +121,36 @@ ExchangeCheck:
     return: int
     run:
         canonical :@KernelArena Message\chunk_size\open(4096U)
-        asker :@KernelLmx ExchangeCheck\thread\made(canonical "count :int 0\nlast :int 0\n")
+        asker :@KernelLmx ExchangeCheck\thread\made(canonical "Seen:\n    count :int 0\n    last :int 0\n    more :int 0\ntake:\n    value :int\n    extra :int 9\n    accept:\n        Seen\\last := value\n        Seen\\more := extra\ntick:\n    once:\n        Seen\\count := Seen\\count + 1\n")
         worker :@KernelLmx ExchangeCheck\thread\made(canonical "Box:\n    count :int 0\nadd:\n    by :int\n    return: int\n    to:\n        Box\\count := Box\\count + by\n        return: Box\\count\nclear:\n    run:\n        Box\\count := 0\n")
         if: asker = 0 || worker = 0
             return: 1
         arena :@KernelArena Thread\item_to_ref_KernelArena\arena(asker)
         if: Thread\arena_parent_child\add(arena asker worker) != Thread\status\ok
             return: 2
-        answers :@Exchange\Answers @(ExchangeCheck\answered\both)
         ulonglong:
-            one := Exchange\arena_answers\wait(arena answers)
-            two := Exchange\arena_answers\wait(arena answers)
-            three := Exchange\arena_answers\wait(arena answers)
+            one := ExchangeCheck\waiting\two(asker)
+            two := ExchangeCheck\waiting\two(asker)
+            three := ExchangeCheck\waiting\two(asker)
         if: one = 0ULL || two = one || three = two
             return: 3
         # a call and its value
         if: ExchangeCheck\ask\posted(asker worker "add" "to" 1 one) != 0 || ExchangeCheck\turn\one(worker) != 0 || ExchangeCheck\turn\one(asker) != 0
             return: 4
-        if: ExchangeCheck\place\held(asker 0U) != 1 || ExchangeCheck\place\held(asker 1U) != 5
+        if: ExchangeCheck\place\held(asker "count") != 1 || ExchangeCheck\place\held(asker "last") != 5 || ExchangeCheck\place\held(asker "more") != 3
             return: 5
         # nobody wants the outcome: the call is made, nothing comes back
         if: ExchangeCheck\ask\posted(asker worker "add" "to" 1 0ULL) != 0 || ExchangeCheck\turn\one(worker) != 0 || ExchangeCheck\turn\one(asker) != -1
             return: 6
-        # two waits, the later answered first: 15 for three, then clear, which gives no value, for two
+        # two waits, the later answered first: 15 for three; then clear, which gives no value: no answer is called, and the wait is closed
         if: ExchangeCheck\ask\posted(asker worker "add" "to" 1 three) != 0 || ExchangeCheck\ask\posted(asker worker "clear" "run" 0 two) != 0
             return: 7
-        if: ExchangeCheck\turn\one(worker) != 0 || ExchangeCheck\turn\one(asker) != 0 || ExchangeCheck\place\held(asker 0U) != 2 || ExchangeCheck\place\held(asker 1U) != 15
+        if: ExchangeCheck\turn\one(worker) != 0 || ExchangeCheck\turn\one(asker) != 0 || ExchangeCheck\place\held(asker "count") != 2 || ExchangeCheck\place\held(asker "last") != 15
             return: 8
-        if: ExchangeCheck\turn\one(worker) != 0 || ExchangeCheck\turn\one(asker) != 0 || ExchangeCheck\place\held(asker 0U) != 3 || ExchangeCheck\place\held(asker 1U) != -1
+        if: ExchangeCheck\turn\one(worker) != 0 || ExchangeCheck\turn\one(asker) != 0 || arena\waits != 0 || ExchangeCheck\place\held(asker "count") != 2 || ExchangeCheck\place\held(asker "last") != 15
             return: 9
         # the wait is gone: a late reply calls nothing
-        if: ExchangeCheck\ask\posted(asker worker "add" "to" 1 one) != 0 || ExchangeCheck\turn\one(worker) != 0 || ExchangeCheck\turn\one(asker) != 0 || ExchangeCheck\place\held(asker 0U) != 3
+        if: ExchangeCheck\ask\posted(asker worker "add" "to" 1 one) != 0 || ExchangeCheck\turn\one(worker) != 0 || ExchangeCheck\turn\one(asker) != 0 || ExchangeCheck\place\held(asker "count") != 2
             return: 10
         # what the recipient refuses: no such method, an actual too many, one too few; the Thread goes on
         if: ExchangeCheck\ask\posted(asker worker "add" "nobody" 1 one) != 0 || ExchangeCheck\turn\one(worker) != Exchange\served\refused
@@ -142,17 +159,17 @@ ExchangeCheck:
             return: 12
         if: ExchangeCheck\ask\posted(asker worker "add" "to" 0 one) != 0 || ExchangeCheck\turn\one(worker) != Exchange\served\refused
             return: 13
-        four :ulonglong Exchange\arena_answers\wait(arena answers)
-        if: ExchangeCheck\ask\posted(asker worker "add" "to" 1 four) != 0 || ExchangeCheck\turn\one(worker) != 0 || ExchangeCheck\turn\one(asker) != 0 || ExchangeCheck\place\held(asker 1U) != 10
+        four :ulonglong ExchangeCheck\waiting\two(asker)
+        if: ExchangeCheck\ask\posted(asker worker "add" "to" 1 four) != 0 || ExchangeCheck\turn\one(worker) != 0 || ExchangeCheck\turn\one(asker) != 0 || ExchangeCheck\place\held(asker "last") != 10
             return: 14
         # a turn that fails sends nothing, and its wait is gone with it; the next turn is whole
-        five :ulonglong Exchange\arena_answers\wait(arena answers)
+        five :ulonglong ExchangeCheck\waiting\two(asker)
         if: ExchangeCheck\ask\posted(asker worker "add" "to" 1 five 0) != 0 || ExchangeCheck\turn\ended(asker 1) != 0 || ExchangeCheck\turn\one(worker) != -1
             return: 15
         if: Exchange\arena_number\taken(arena five) != 0 || arena\leaving != 0
             return: 16
-        six :ulonglong Exchange\arena_answers\wait(arena answers)
-        if: ExchangeCheck\ask\posted(asker worker "add" "to" 1 six) != 0 || ExchangeCheck\turn\one(worker) != 0 || ExchangeCheck\turn\one(asker) != 0 || ExchangeCheck\place\held(asker 1U) != 15
+        six :ulonglong ExchangeCheck\waiting\two(asker)
+        if: ExchangeCheck\ask\posted(asker worker "add" "to" 1 six) != 0 || ExchangeCheck\turn\one(worker) != 0 || ExchangeCheck\turn\one(asker) != 0 || ExchangeCheck\place\held(asker "last") != 15
             return: 17
         Platform\text\line("exchange: PASS")
         return: 0

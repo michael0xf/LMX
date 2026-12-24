@@ -4,10 +4,11 @@ p=sys.argv[1]; t=open(p,encoding='utf-8').read()
 def r(o,n):
     global t
     assert t.count(o)==1,(t.count(o),o[:70]); t=t.replace(o,n)
-r("        KernelChunk:\n","""        # a `post:` that waits for the outcome of its call (kernel/exchange.lm2): its number and the method that makes the calls of its answers
+r("        KernelChunk:\n","""        # a `post:` that waits for the outcome of its call (kernel/exchange.lm2)
         ExchangeWait:
             next :@ExchangeWait
             number :ulonglong
+            # the calls that take the value, in their order, bound when the post was made (ExchangeAsk, each to the sender itself)
             answers :@
             # 1 since the boundary of the turn that made it: its letter has left
             sent :int
@@ -25,6 +26,7 @@ r("        KernelChunk:\n","""        # a `post:` that waits for the outcome of 
             inputs :@KernelLmx
             named :size_t, given :size_t
             failed :int
+            next :@
         KernelChunk:
 """)
 r("            platforms :int\n","            platforms :int\n            # the waits of the Thread of this arena (ExchangeWait) and the number given last, which never comes twice\n            waits :@\n            wait_last :ulonglong\n            # the letters that leave at the end of this turn (ExchangeLeaving), in their order\n            leaving :@\n            leaving_last :@\n")

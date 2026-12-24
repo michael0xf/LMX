@@ -190,10 +190,11 @@ immutable:
             # what was read of the input and not yet given out: a block of 4096 bytes, from `from` to `held`
             block :@char
             from :size_t, held :size_t
-        # a `post:` that waits for the outcome of its call (kernel/exchange.lm2): its number and the method that makes the calls of its answers
+        # a `post:` that waits for the outcome of its call (kernel/exchange.lm2)
         ExchangeWait:
             next :@ExchangeWait
             number :ulonglong
+            # the calls that take the value, in their order, bound when the post was made (ExchangeAsk, each to the sender itself)
             answers :@
             # 1 since the boundary of the turn that made it: its letter has left
             sent :int
@@ -211,6 +212,7 @@ immutable:
             inputs :@KernelLmx
             named :size_t, given :size_t
             failed :int
+            next :@
         KernelChunk:
             next :@KernelChunk
             capacity :size_t, used :size_t

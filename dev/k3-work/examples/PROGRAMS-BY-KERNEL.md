@@ -1,6 +1,6 @@
 # Programs by kernel
 
-Written by `dev/k3-work/examples/programs_by_kernel.py` from the run outputs of examples' programs (`build/mac-haiku/examples-<tag>/run.out`), not typed.
+Written by `dev/k3-work/examples/programs_by_kernel.py` from the run outputs of examples' programs (`build/mac-haiku/examples-<tag>/run.out`), not typed. A column whose run output is gone is kept from this table, the record.
 One row a program, one column a kernel, its commit at the head. A cell is `VALUE`, or the code and the words of a refusal (`15 <words>`, `11 <words>`), or blank where the program is not in that run. The judgement is read from `judgements.tsv` for a program that has an 11 or is listed there. A refusal whose judgement is `refused, as the book says` is counted apart, as `book`, in the counts.
 
 | program | d91c2a732 | c51e2fbb9 | f472c8b6b | 2716ce893 | 0d859c8d2 | 8355c3dd6 | a7bdfaeef | e1d4a6e47 | c81693b3d | 5fed73496 | judgement |
@@ -131,6 +131,6 @@ One row a program, one column a kernel, its commit at the head. A cell is `VALUE
 - 8355c3dd6: VALUE 71, 15 29, 11 6, book 7, other 2
 - a7bdfaeef: VALUE 74, 15 28, 11 4, book 7, other 2
 - e1d4a6e47: VALUE 77, 15 27, 11 3, book 7, other 1
-- c81693b3d: VALUE 80, 15 24, 11 3, book 7, other 1
-- 5fed73496: VALUE 80, 15 24, 11 3, book 7, other 1
+- c81693b3d: VALUE 80, 15 24, 11 3, book 7, other 1 (kept from the table: its run output is gone)
+- 5fed73496: VALUE 80, 15 24, 11 3, book 7, other 1 (kept from the table: its run output is gone)
 - reachable aim: 108 of 115 programs; the 7 refused as the book says are counted apart, as book

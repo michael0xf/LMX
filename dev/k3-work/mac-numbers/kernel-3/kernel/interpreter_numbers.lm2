@@ -167,10 +167,7 @@ immutable:
                 if: value\negative != 0
                     whole := (cast: (int) (0LL - (cast: (longlong) value\magnitude)))
                 actuals[0] := (cast: (@) @whole)
-                @char: widening := "int_to_decimal"
-                if: big != 0
-                    widening := "int_to_bigint"
-                turned :int InterpreterNumbers\state_module_group_method\called(state module widening "from" @actuals[0] (cast: (@) @made[0]))
+                turned :int InterpreterNumbers\state_module_group_method\called(state module "int_to_decimal" "from" @actuals[0] (cast: (@) @made[0]))
                 if: turned != Interpreter\flows\next
                     return: turned
                 return: InterpreterNumbers\type_cell_value_to_int\held(type @made[0] value)

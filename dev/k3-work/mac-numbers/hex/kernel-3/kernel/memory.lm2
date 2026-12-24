@@ -215,8 +215,9 @@ immutable:
                     while: scale < 0
                         whole := whole * 0.5
                         scale := scale + 1
+                # by a product, so that a value rounded to nought keeps its sign (`0.0 - 0.0` is the positive one)
                 if: minus != 0
-                    whole := 0.0 - whole
+                    whole := whole * -1.0
                 return: whole
         ---
         # a floating value written at the start of text, and where its spelling ends

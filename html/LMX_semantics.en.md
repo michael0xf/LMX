@@ -1619,6 +1619,21 @@ Range shorthands and other control families keep their own explicit contracts. A
 
 An iterator produces an element with `yield` and completes through declared `throw: Stop`. `None` may be a genuine element. Other declared failures propagate normally. A reference such as `words` and an explicit empty call `words()` have different roles.
 
+The first field of `each` declares the element, as the first field of `for` declares its variable; the second names the source. The body follows them:
+
+```lmx
+Total:
+    return: int
+    run:
+        numbers :[]int [3 5 7]
+        total :int 0
+        each: (item :int) numbers
+            total := total + item
+        return: total
+```
+
+`Total\run()` returns **15**. The round group only bounds the first field on one line; the same fields written each on a line of its own are the same loop.
+
 A transfer selects a **region** and one of two **actions** — finish or restart. The whole loop and the body of one iteration are distinct regions. To repeat a particular part of the work, enclose it in a [`retryable` block](#suspension).
 
 | Region | Finish | Restart |

@@ -954,9 +954,13 @@ immutable:
                     outcome := Exchange\served\done
                     if: value\type != 0
                         # an address of this Thread is nothing in another one, but that of a Structure, which goes as a copy, and that of a Thread
-                        if: Interpreter\state_type_to_int\pointered(state value\type) = 0
+                        # an Array, a text among them, goes as an Array goes with an ask: the value holds the address of its header
+                        listed :int Walk\arena_type_to_int\array(arena value\type)
+                        if: listed != 0
+                            record := Exchange\source_destination_value_to_ref_byte\carried(arena donor (cast: (@KernelLmx) (cast: (uintptr_t) value\magnitude)))
+                        if: listed = 0 && Interpreter\state_type_to_int\pointered(state value\type) = 0
                             record := Interpreter\state_type_value_to_ref_byte\record(state value\type value)
-                        else:
+                        if: listed = 0 && Interpreter\state_type_to_int\pointered(state value\type) != 0
                             if: Exchange\arena_type_to_int\travels(arena value\type) != 0
                                 record := Exchange\source_destination_value_to_ref_byte\carried(arena donor (cast: (@KernelLmx) (cast: (uintptr_t) value\magnitude)))
                         if: record = 0

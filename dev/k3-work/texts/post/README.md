@@ -184,6 +184,11 @@ that declares only these two gets no others. Once for a wait; the wait stays, an
 
 **An expired wait that never gets a reply stays until its Thread ends:** «Subsequent action is user policy» (15.11.2), and the act that drops a wait is the mail API's, not written. `arena_to_ulong nearest` gives the moment of the nearest expiry, for speed's method that will count the time of a wait; today everybody wakes each millisecond.
 
+## A slice of its own, not begun: a wait that is dropped by the program
+
+An expired wait that never gets a reply stays until its Thread ends. 15.11.2: «Expiry alone neither cancels work, deletes routes, suppresses a late answer, nor releases a live arena. Subsequent action is user policy», and «Delivery-state inspection uses the mail API»: the program must be able to see its waits and to drop one, by an act of the
+mail API that no book names yet. After the values of a throw, an Array as a result, and `post:` in the interpreter (opus).
+
 ## The order
 
 1. ~~The forms refused by their own names~~ Done already: 15, «call_method post», «call_method send», «call_method receive». The wrong words that haiku and coder saw came of the NAME `Service`, which is a Structure of the kernel at the same root (opus has it).

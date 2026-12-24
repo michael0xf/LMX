@@ -1,0 +1,54 @@
+# AN ARRAY AND A TEXT AS THE VALUE THAT COMES BACK FROM A `post:`, by a copy (html/LMX_semantics 15.5, 15.11.1)
+ArrayMaker:
+    kept :[]int [4 5 6]
+    numbers:
+        first :int
+        return: []int
+        made:
+            xs :[]int [1 2 3]
+            xs[0] := first
+            return: xs
+    text:
+        return: []char
+        said:
+            return: "abc"
+ArraySeen:
+    sum :int 0
+    calls :int 0
+    list:
+        xs :[]int
+        accept:
+            ArraySeen\sum := ArraySeen\sum + xs[0] * 100 + xs[1] * 10 + xs[2]
+            ArraySeen\calls := ArraySeen\calls + 1
+    word:
+        name :@char
+        accept:
+            ArraySeen\sum := ArraySeen\sum + name@ * 1000
+            ArraySeen\calls := ArraySeen\calls + 1
+PostArrayResult:
+    import: @layout
+    turns :int 0
+    return: int
+    turn:
+        PostArrayResult\turns := PostArrayResult\turns + 1
+        if: PostArrayResult\turns > 400
+            return: 9
+        if: PostArrayResult\turns = 1
+            worker :@KernelLmx sys.thread(@ArrayMaker)
+            post:
+                ask:
+                    worker\numbers\made(7)
+                answer:
+                    ArraySeen\list\accept
+            post:
+                ask:
+                    worker\text\said()
+                answer:
+                    ArraySeen\word\accept
+        if: ArraySeen\calls < 2
+            sys.endturn()
+        # 723 and 'a' * 1000
+        if: ArraySeen\sum != 97723
+            return: 2
+        return: 0
+end: PostArrayResult

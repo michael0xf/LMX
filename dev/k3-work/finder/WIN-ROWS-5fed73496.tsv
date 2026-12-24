@@ -1,9 +1,12 @@
 case	file	entry	expected	family	in_c81693b3d	changed	path_in_5fed73496
 index_paths	index_paths.lm2	IndexPaths\run	0	index	yes	no	lmx-dev/kernel-3/tests/index_paths.lm2
+turn_lent	turn_lent.lm2	TurnLentCheck\run	0	turn_lent	yes	no	lmx-dev/kernel-3/tests/turn_lent.lm2
+turn_lent_root	turn_lent_root.lm2	TurnLentRoot\run	0	turn_lent	yes	no	lmx-dev/kernel-3/tests/turn_lent_root.lm2
 sizeof_array	sizeof_array.lm2	SizeofArray\run	0	sizeof	yes	no	lmx-dev/kernel-3/tests/sizeof_array.lm2
 piece_call	piece_call.lm2	PieceCall\run	0	piece_call	yes	no	lmx-dev/kernel-3/tests/piece_call.lm2
 
-# rows in 5fed73496 whose case belongs to the families above and whose expected exit is 0: 3 (not in c81693b3d: 0; in c81693b3d: 3; changed: 0)
-# by family (all, not in c81): {'index': 1, 'sizeof': 1, 'piece_call': 1}
-# by family, new since c81693b3d only: {}
-# missing program files in 5fed73496 tree: 0
+# rows of the eight families (name prefix) with expected 0 in 5fed73496: 5; in c81693b3d: 5; new since c81693b3d: 0; changed: 0
+# by family: {'index': 1, 'turn_lent': 2, 'sizeof': 1, 'piece_call': 1}
+# families with NO row in acceptance_cases.tsv at 5fed73496 (step, heads, array_computed, level_wide): none of their case names exist; program files present: lmx-dev/kernel-3/tests/array_computed.lm2, lmx-dev/kernel-3/tests/interpreter_heads.lm2, lmx-dev/kernel-3/tests/interpreter_sizeof.lm2, lmx-dev/kernel-3/tests/interpreter_steps.lm2, lmx-dev/kernel-3/tests/level_wide.lm2, lmx-dev/kernel-3/tests/turn_lent_ground.lm2
+# program files named by the families but with no row (6): see line above
+# missing program files for rows: 0

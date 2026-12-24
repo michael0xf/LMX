@@ -1,0 +1,1 @@
+square_forms	square_forms.lm2	SquareForms\run	0	an anonymous Array value changes nothing; a group @[]@: a := @x, b := @y declares both and a[0] := b[0] moves an address between two Structures (LMX_semantics, the forms of Array and pointer declarations)

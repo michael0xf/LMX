@@ -18,3 +18,4 @@ interpreter_kept	interpreter_kept.lm2	InterpreterKept\run	0	machine code changes
 os_native_rows	os_native_rows.lm2	OsNativeRows\run	0	the native rows of the methods under os: go to the branch of the platform of the program, and to default where it lacks the name
 interpreter_owner	interpreter_owner.lm2	InterpreterOwner\run	0	a method in a group that no call has entered reads the inputs of the nearest active owner, a nearer name of the group between first; compared with the same text compiled
 interpreter_parent	interpreter_parent.lm2	InterpreterParent\run	0	sys.changeParent, after which a method reads the DATA of its new parent, and a field that a group declares with an address, in the interpreter
+interpreter_stopped	interpreter_stopped.lm2	InterpreterStopped\run	0	a run of the interpreter on a Thread that is stopped already is refused in words; one asked to stop on the way ends its turn and answers 0

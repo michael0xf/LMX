@@ -202,10 +202,16 @@ immutable:
                 if: kind = Operations\kinds\arithmetic || kind = Operations\kinds\bitwise || kind = Operations\kinds\comparison
                     answer\common := CommonTable\arena_left_right_to_ref_lmx\find(arena left right)
                 if: Walk\lmx_text_to_int\among(name ":=") = 0 && (Types\arena_type_to_int\decimal_cell(arena left) != 0 || Types\arena_type_to_int\decimal_cell(arena right) != 0)
+                    # a comparison of two decimals is a method of the library too, and answers an int
+                    # a row of the table of common TYPEs (decimal with decimal, decimal with int): the int goes to decimal by the library before the sign's method
+                    if: kind = Operations\kinds\comparison && answer\common != 0
+                        answer\rule := "a comparison of two decimals is computed by a method of the library"
+                        answer\result := Types\arena_to_ref_lmx\integer(arena)
+                        return: 0
                     # the signs a method of the library computes: `+ - * /` of two decimals answer a decimal (the walk writes the call, Walk state_slot_text_to_int infix)
-                    if: Walk\lmx_text_to_int\among(name "+ - * /") != 0 && Types\arena_type_to_int\decimal_cell(arena left) != 0 && Types\arena_type_to_int\decimal_cell(arena right) != 0
+                    if: Walk\lmx_text_to_int\among(name "+ - * /") != 0 && answer\common != 0
                         answer\rule := "a sign of two decimals is computed by a method of the library"
-                        answer\result := left
+                        answer\result := answer\common
                         return: 0
                     answer\rule := "no row for this sign and these TYPEs: decimal"
                     if: answer\common = 0 && (kind = Operations\kinds\arithmetic || kind = Operations\kinds\bitwise || kind = Operations\kinds\comparison)
@@ -283,6 +289,11 @@ immutable:
                 if: left = 0
                     answer\rule := "an operand that has no TYPE gives the operation none"
                     return: 1
+                # a minus of a decimal is the library's negate, a plus is the value itself (the walk writes them)
+                if: kind = Operations\kinds\arithmetic && Types\arena_type_to_int\decimal_cell(arena left) != 0
+                    answer\rule := "a sign of one decimal is its value or a method of the library"
+                    answer\result := left
+                    return: 0
                 if: kind != Operations\kinds\address && Types\arena_type_to_int\decimal_cell(arena left) != 0
                     answer\rule := "no row for this sign and these TYPEs: decimal"
                     return: 2

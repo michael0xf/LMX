@@ -291,6 +291,10 @@ immutable:
                 current :@KernelLmx (cast: (@KernelLmx) value)
                 while: current != 0
                     fields :@KernelTypeFields (cast: (@KernelTypeFields) current\storage)
+                    # the TYPE `lmx` is a pointer that has a name of its own
+                    if: current = Types\arena_to_ref_lmx\lmx_pointer(arena)
+                        Printer\state_word\write(state "lmx")
+                        return
                     if: fields\family = Types\arena_to_ref_lmx\pointer(arena)
                         Printer\state_word\write(state "@")
                         current := (cast: (@KernelLmx) (fields\target)@)

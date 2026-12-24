@@ -332,7 +332,7 @@ PhysicalCheck:
             @KernelLmx: int_type := spelled\system("int"), uchar_type := spelled\system("uchar")
             if: int_type != Types\arena_to_ref_lmx\integer(arena) || uchar_type = 0 || spelled\system("byte") != uchar_type
                 return: 80
-            if: spelled\system("int32_t") = int_type || spelled\system("lmx") != Types\arena_to_ref_lmx\structure(arena) || spelled\system("Model") != 0
+            if: spelled\system("int32_t") = int_type || spelled\system("lmx") != Types\arena_to_ref_lmx\lmx_pointer(arena) || Types\arena_to_ref_lmx\lmx_pointer(arena) = Types\arena_to_ref_lmx\structure(arena) || spelled\system("Model") != 0
                 return: 81
             float_type :@KernelLmx spelled\system("float")
             if: Types\item\bytes(float_type) != sizeof(float) || Types\item\bytes(spelled\system("longlong")) != sizeof(longlong) || Types\item\bytes(spelled\system("wchar_t")) != sizeof(wchar_t)

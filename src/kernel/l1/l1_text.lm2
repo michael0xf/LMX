@@ -14,7 +14,8 @@ immutable:
                 return: int
                 text:
                     n :size_t Memory\text\measure(word)
-                    return: count = n && Memory\left_right_count\compare(bytes word count) = 0
+                    # the first byte is asked before the comparison, as in among: a word of another first byte costs no call of compare
+                    return: count = n && (count = 0U || (bytes[0] = word[0] && Memory\left_right_count\compare(bytes word count) = 0))
             ---
             # the C reserved words (C99): a printed identifier that is one of them must not be written, so it is refused;
             # one text of words parted by single spaces, one bytes question (Text\words\among)

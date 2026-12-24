@@ -223,7 +223,8 @@ immutable:
             fnptr:
                 i :size_t 0U
                 while: i + 7U + size + 2U <= text\used
-                    if: Memory\left_right_count\compare(text\bytes + i "fnptr: " 7U) = 0 && Memory\left_right_count\compare(text\bytes + i + 7U word size) = 0 && text\bytes[i + 7U + size] = ' '
+                    # the first byte is asked before the comparison: `f` begins the keyword, so a position with any other byte costs no call of compare (the same answer)
+                    if: text\bytes[i] = 'f' && Memory\left_right_count\compare(text\bytes + i "fnptr: " 7U) = 0 && Memory\left_right_count\compare(text\bytes + i + 7U word size) = 0 && text\bytes[i + 7U + size] = ' '
                         return: 1
                     i := i + 1U
                 return: 0

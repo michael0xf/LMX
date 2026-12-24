@@ -61,6 +61,9 @@ ReferenceText:
             current :@KernelLmx type
             while: current != 0
                 fields :@KernelTypeFields (cast: (@KernelTypeFields) current\storage)
+                # the TYPE `lmx` is a pointer that has a name of its own, as the printer writes it (kernel/printer.lm2)
+                if: current = Types\arena_to_ref_lmx\lmx_pointer(arena)
+                    return: ReferenceText\written_used_text\add(written used "lmx")
                 # the description of a Structure of the source is written by the name of the Structure
                 if: Walk\arena_type_to_int\structure(arena current) != 0
                     return: ReferenceText\written_at_lmx\copy(written used Names\arena_address\lookup(arena (cast: (@) (fields\target)@)))

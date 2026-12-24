@@ -1,0 +1,37 @@
+include: "<stddef.h>"
+
+# group_return_not_written.lm2 (mac-haiku, 23 December 2026, for examples): the program of e099 (LMX_semantics.en.md:1857): a method that
+# returns a group of three places, which is assigned to a group of three locals, `(a b c) := ArrayCopyProbe\run()`, with a throws list on
+# the copy. The group return is not written yet. The expected exit of its row is 15, the refusal of a form that is not written yet; on
+# d91c2a732 the group assignment is refused 11 (the two sides have different numbers of places). When the form is written, run returns 0:
+# destination[0] is 8, source[0] and the reference's place are 99.
+ArrayCopyProbe:
+    return: @
+    run:
+        throws: copy(@`:=`\throws) ReceiverIndex
+        destination :[]int [1 2 3]
+        source :[3]int [8 13 21]
+        destination := source
+        reference :@[]int @source
+        reference[0] := 99
+        return: (destination[0] source[0] reference[0])
+
+GroupReturnNotWritten:
+    import: @layout
+    return: int
+    run:
+        differs :int 0
+        a :int 0
+        b :int 0
+        c :int 0
+        (a b c) := ArrayCopyProbe\run()
+        if: a != 8
+            Platform\text_code\line("group_return_not_written destination0, book 8" (cast: (int) (a)))
+            differs := 1
+        if: b != 99
+            Platform\text_code\line("group_return_not_written source0, book 99" (cast: (int) (b)))
+            differs := 1
+        if: c != 99
+            Platform\text_code\line("group_return_not_written reference0, book 99" (cast: (int) (c)))
+            differs := 1
+        return: differs

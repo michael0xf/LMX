@@ -159,6 +159,14 @@ Decimal:
             made :decimal
             c.decQuadFromString((cast: (@c.decQuad) @made) spelling @set)
             return: made
+    # a decimal's text, the other way from text_to_decimal: decQuadToString into `out`, which has at least 43 bytes (DECQUAD_String)
+    decimal_to_text:
+        value :decimal
+        out :@char
+        return: int
+        write:
+            c.decQuadToString((cast: (@c.decQuad) @value) out)
+            return: 0
     value_to_decimal:
         value :decimal
         return: decimal

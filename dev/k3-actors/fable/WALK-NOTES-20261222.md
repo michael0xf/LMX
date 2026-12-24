@@ -1032,3 +1032,10 @@ finder's dev/k3-work/finder/DUPLICATES-AND-ABSENCES.md (1d9abf4a4; parts B and C
   corpus of 1815 marks. It catches a loss in writing or reading. It cannot catch what the builder drops, for that is
   dropped both times. D: one more check for the second criterion: over the same sources, every atom and literal of
   the reader's material is found in the clean graph (a count by kind for each source is enough to begin).
+**The reader case of `return: cast:` is the grammar's own, no fault (finder, TWO-HEADS-ONE-LINE.md, 6c891568e; lines
+opened).** html/LMX_grammar.en.md:461: «Nested forms within a line do not change that line's own level. The next
+indentation is relative to that level, so extra colons do not allow a nesting level to be skipped»; :310 «After
+`a: b` an anonymous Structure containing the text sits beside `b`». The accepted record of the old P0 says the same:
+parser-stream-reference.txt `chain_empty`, `a: b:` with a deeper `c` gives `a[ b[], [c] ]`. So under `return: cast:`
+the deeper lines are `return`'s, beside the empty `cast`; under `y := cast:` the line has one head, and they are its
+body. The block writing of that return is `return:` / `cast:` / `int`, `x`, each one level deeper.

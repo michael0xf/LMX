@@ -335,3 +335,53 @@ reading resolves», which I wrote above, cannot be had from either side. I withd
 - The cost is the one measured and taken: about 3.6 % of a start for 1966 rows.
 **A fault of its own, for Opus, not for this slice:** the Writer's copy. The book, 15.3.3: «The text preserves
 enough information to reconstruct the graph: field order, empty positions, shared references, cycles …».
+
+## Astra's draft `docs/runtime_server/sljit` against this page (24 Dec; laid on main by the author's word, 6277946b4; read, nothing run by me)
+
+**What the draft is.** One method of a running program, `int: a b`, `return: int`, a body of one `return`. `shape\inspect`
+admits exactly that shape; `prepare\compile` takes the two formal names from the arena's names and gives the LIVE
+body to the existing emitter (`tests/sljit_emit.lm2`, `SljitEmit\block\written`); a `Slot` for an entry holds
+`active`, `body`, `pending`, `nextBody`, `held`; `boundary\publish` swaps at the boundary of turns and frees the old
+code; `call\invoke` answers 0 on a miss; `boundary\close` frees. Her run (Linux x86-64, GCC): 81 pairs with the
+interpreter, the built program and SLJIT equal; 25 becomes 12 after the publication; refusals; a method received as
+text at run compiled too.
+**Taken as it is:**
+1. **The life of native code for one entry**, as four acts: prepared during a turn (a failure leaves the current and
+   the earlier prepared code as they were); published at the boundary, the address and the body together, the old
+   code freed; a miss handed to the interpreter; closed. It is the author's «Нативный код знает только компиляцию
+   на endtrurn» and «удаляет старую нативную реализаию целиком», written as a contract.
+2. **Identity by the address of the body, never by a name that happens to agree** (`owner\body != method` is a miss).
+   It is :2239, «The body address identifies the Structure and retains its native descriptor».
+3. **Her own limit, in her words:** the direct use of the live body holds for this leaf only; «для остальных форм
+   нужен результат общего прохода ядра до развилки на принтер C и SLJIT. Дублировать семантические решения прохода
+   в этом модуле нельзя». That is section 1 of this page.
+4. **The check** (three paths equal, the replacement, the refusals, the release, a method received at run) as the
+   cases of slices 1 and 4, once it runs with our tool and TinyCC.
+**Where it differs from this page's order, and what holds:**
+- **The `Slot` beside the native row is two places for one address.** This page decided ONE table, the arena's native
+  table, a row kept by its Structure. In the kernel `active` is the row's entry, `body` is the row's own key and
+  needs no field, and `pending` with `nextBody` is what `sys.compile` has prepared for that row until the boundary.
+  No second record for an entry.
+- **`held`.** The publication is the kernel's at `endturn`, which does not return, so no frame of the Thread's own
+  calls stands across it and nothing is to be counted there. What CAN hold old code across a boundary is an
+  activation suspended by `yield` (:1789); the release of old code is tied to those (her «придётся связать с
+  размоткой кадров»). Slice 4's question, not a field a caller keeps by hand.
+- **The input.** The draft goes from the live graph round L1; the kernel has one input, L1 as a graph. She also
+  names a fact that matters more than the draft: today's test reaches SLJIT through `sys.translate` and a SECOND
+  READING OF THE L1 TEXT. In a running application that is not a path at all.
+- **The miss.** «On 0 the dispatcher may run the source by the interpreter» is the interpreter's own question in an
+  interpreted Thread (15.5.1: it «calls the native implementation of a method where one exists»). In a native
+  Thread there is no second path («there is no other path to retry»).
+- **Her scratch of 203 numbered cells** follows the head of `sljit_emit.lm2`; when the emitter leaves the tests for
+  the kernel, its state is a Structure with named places (row 6 of the form gate would find the 203).
+**What it needs from the kernel first, in order:**
+1. Supplied bodies and share 1 (Opus's condition), then the share «a reference to a method holds the address of its
+   Structure, and a call takes the entry from the Structure's row» (COMPILED-CODE-AND-THE-GRAPH, today). Without it
+   compiled callers hold the old C address and a publication does not reach them; her `invoke` reaches only a
+   caller that goes through the Slot.
+2. The walk hands L1 as a graph to the last module, with no text between (this page's «Not decided here»; Opus's).
+3. `sys.compile` in the kernel and the publication at `endturn`, with the release of old code (slice 4).
+4. The draft's check run with our tool and TinyCC on the three systems (her run is GCC on one); the rule for
+   memory that may be executed stands as written above.
+The slices keep their order. The draft is slices 1 and 4 for a leaf, shown together; nothing of it is to be
+copied into the kernel beside the row.

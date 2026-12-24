@@ -1,0 +1,13 @@
+# bigint_method_local.lm2 (mac-haiku for mac-numbers, 24 December 2026; case 1): a method declares `x :bigint 5`. A bigint is not written in the code of a
+# method yet, so the program is refused with exit 15 and the message «a bigint is not written in the code of a method yet»
+BigintMethodLocal:
+    import: @layout
+    return: int
+    Probe:
+        return: int
+        calc:
+            x :bigint 5
+            return: 0
+    ---
+    run:
+        return: Probe\calc()

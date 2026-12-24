@@ -1,5 +1,7 @@
 include: "<stddef.h>"
 
+# A RESULT OF EXACT ARITHMETIC KEEPS ITS QUANTUM (opus, 24 December; LMX_semantics :181), so two records of fold-reference.txt are written by it: `0.25 + 0.25` is `0.50`, and `0x1.8p1 + 0`,
+# whose operands have no decimal places, is `3e0` (without the `e` its digits would read as an integer).
 # The fold of the Reader over the operations of bare and typed numbers (opus's ruling of 20 December, the
 # one table of bare spellings): each case of fold-reference.txt is a source of its own that the one-pass
 # reader reads (Reader\arena_source_count\read — the fold runs where the reader makes the list), and the

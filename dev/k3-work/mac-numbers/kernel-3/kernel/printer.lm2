@@ -800,7 +800,10 @@ immutable:
                     return: 0
                 text :@char (cast: (@char) name\storage)
                 count :size_t length(name)
-                if: Scan\text_end_index_start_to_int\number_at(text count 0U) = 0
+                signed_at :size_t 0U
+                if: count > 1U && text[0] = '-'
+                    signed_at := 1U
+                if: Scan\text_end_index_start_to_int\number_at(text count signed_at) = 0
                     return: 0
                 type :@KernelLmx Records\value\type_of(value)
                 fields :@KernelTypeFields (cast: (@KernelTypeFields) type\storage)
@@ -811,7 +814,7 @@ immutable:
                 # family of a hexadecimal floating number is hex) whose exact form — a sign, a coefficient, a
                 # decimal exponent — is the form the record holds; a minus before the digits is the name's own
                 if: Types\item_to_ref_lmx\numeric(target) = Types\arena_to_ref_lmx\written_decimal(arena)
-                    exact_kind :int Numbers\text_count_to_int\row(text count)
+                    exact_kind :int Numbers\text_count_to_int\row(text + signed_at count - signed_at)
                     if: exact_kind < 4 || exact_kind > 6
                         return: 0
                     if: (exact_kind = 6) != (fields\family = Types\arena_to_ref_lmx\hex(arena))
@@ -819,14 +822,20 @@ immutable:
                     exact_negative :int 0
                     exact_coefficient :ulonglong 0ULL
                     exact_exponent :int 0
-                    if: Numbers\text_count_exact_to_int\spelling(text count @exact_negative @exact_coefficient @exact_exponent) = 0
+                    if: Numbers\text_count_exact_to_int\spelling(text + signed_at count - signed_at @exact_negative @exact_coefficient @exact_exponent) = 0
                         return: 0
+                    # a zero has no sign in the value form
+                    if: signed_at != 0U && exact_coefficient != 0ULL
+                        exact_negative := 1
                     record_negative :int 0
                     record_coefficient :ulonglong 0ULL
                     record_exponent :int 0
                     if: Numbers\arena_record_to_int\exact(arena value @record_negative @record_coefficient @record_exponent) = 0
                         return: 0
                     return: (cast: (int) (exact_negative = record_negative && exact_coefficient = record_coefficient && exact_exponent = record_exponent))
+                # every other record's name is matched as a bare numeral only
+                if: signed_at != 0U
+                    return: 0
                 if: Types\item_to_ref_lmx\numeric(target) = Types\arena_to_ref_lmx\floating_class(arena)
                     hex :int (count > 1U && text[0] = '0' && (text[1] = 'x' || text[1] = 'X'))
                     if: hex != (fields\family = Types\arena_to_ref_lmx\hex(arena))
@@ -886,8 +895,44 @@ immutable:
             return: int
             # what the field of a slot is
             field:
+                # THE ANSWER REMEMBERED (fable_pc and Opus, 24 December): the kind is a pure answer of the slot, the value in it, that value's TYPE, the relation of
+                # names (arena binds) and, for a Structure, its written head (its first cell and its length). An entry is used only while every one of them stands;
+                # nothing else reads the table, and without it every answer is the same. None in the canonical arena, which other Threads read.
+                # An entry holds plain words, not references: the collector neither follows nor judges it, no transfer copies the table, sys.toLmx never sees it
+                if: arena\memo = 0 && arena\root != 0
+                    if: Types\arena_to_ref_KernelArena\canonical(arena) != arena
+                        arena\memo := (cast: (@) Memory\count_size\allocate(1024U sizeof(KernelCellMemo)))
+                        if: arena\memo != 0
+                            Memory\destination_value_count\fill(arena\memo 0 1024U * sizeof(KernelCellMemo))
+                entry :@KernelCellMemo 0
+                value :@ place@
+                type :@ 0
+                first :@ 0
+                size :size_t 0U
+                if: arena\memo != 0 && value != 0
+                    of :@KernelLmx Records\value\type_of((cast: (@byte) value))
+                    type := (cast: (@) of)
+                    if: of = Types\arena_to_ref_lmx\structure(arena)
+                        body :@KernelLmx (cast: (@KernelLmx) value)
+                        size := length(body)
+                        if: size != 0U
+                            cells :@@ (cast: (@@) body\storage)
+                            first := cells[0]
+                    table :@KernelCellMemo (cast: (@KernelCellMemo) arena\memo)
+                    at :size_t (((cast: (uintptr_t) place) >> 3U) & 1023U)
+                    entry := @table[at]
+                    if: entry\place = (cast: (@) place) && entry\value = value && entry\type = type && entry\first = first && entry\size = size && entry\binds = arena\binds
+                        return: entry\kind
                 asked :c.CellAsked sys.c\zero(c.CellAsked)
                 Graph\cell_asked\fill(arena place @asked)
+                if: entry != 0
+                    entry\place := (cast: (@) place)
+                    entry\value := value
+                    entry\type := type
+                    entry\first := first
+                    entry\size := size
+                    entry\binds := arena\binds
+                    entry\kind := asked\kind
                 return: asked\kind
             # an operator, which keeps its neighbours on its line: a sign atom
             operator:

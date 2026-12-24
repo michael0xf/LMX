@@ -337,12 +337,26 @@ immutable:
             # the capacity of the last chunk of the arena's own size that was taken from the heap, 0 before the first: what the next one doubles (kernel/arena.lm2). A
             # chunk made for one large object does not count, nor does a joined chunk
             grown :size_t
+            # the steps of the relation of names (kernel/names.lm2 bind, forget, chain_attach): an answer read through a name holds while this number stands
+            binds :size_t
+            # the answers Printer arena_place field remembers (KernelCellMemo, a fixed table); no other code reads it, and dropping it changes no answer; 0: none
+            memo :@
         # The chunks of an arena by the 4 KiB pages their bytes cover, built and read by its one user: linear probing,
         # at least half of the slots empty
+        # one remembered answer of Printer arena_place field: the slot and everything the answer was read from, and the answer (kernel/printer.lm2)
+        KernelCellMemo:
+            place :@
+            value :@
+            type :@
+            first :@
+            size :size_t, binds :size_t
+            kind :int
         KernelPages:
             keys :@uintptr_t
             chunks :@@KernelChunk
             mask :size_t, count :size_t
+            # 64 less the bits of mask, for the slot of a page
+            shift :size_t
         # A set of addresses a collection keeps in its scratch: the members in the order added, and an open-addressed table
         KernelSet:
             items :@@
@@ -803,6 +817,8 @@ immutable:
             unmade :@byte
             # 1 where the group of the method describes no result: a procedure
             procedure :int
+            # whose text the group is, asked once and only where an address the arena does not hold is met: 0 not asked, 1 the program's own, 2 another (Interpreter owned)
+            own :int
             # the blocks: depth is that of the block that runs, the inputs' being 1 and every block inside it one more; level, at the number of a place, is the depth
             # of the block the place stands in, 0 once that block is left
             depth :int
@@ -926,6 +942,9 @@ immutable:
             # whether a method of the container has a `required` line in its CODE (Walk state_default_to_int asked): 0 not yet asked, 1 no, 2 yes. The code of a
             # group does not change while it is walked, and the answer is asked at every call of it
             asks :int
+            # the group's automatic word (Walk state_auto_to_ref_lmx of_group), asked of every word of a method's text: found once for the group; 0 for a group with none
+            automatic_known :int
+            automatic :@KernelLmx
         # the places of an owner that the groups below it NEED as hidden formals (the author, §558: «Операция получает те значения, которые действительно требуются её контракту»): a group needs the place of an
         # owner where a method of it names the place, or names a group (or a method) that needs it. The table of an owner is made as the groups are asked about: nodes are the Structures met, places the names
         # of the owner's places; for each node, words bit sets of places: masks the places that the names of a node itself give it (flags bit 1 says it was read), closure the places it needs together with all
@@ -1098,6 +1117,11 @@ immutable:
             protos :@LowerText
             # 1 once a method of the unit calls a supplied piece: the unit then declares the one signature of a piece
             piece_calls :int
+            # 1 once a head of the unit's methods is classified to the TYPE `decimal` (or an Array or pointer of it): the module `Decimal` then brings its include: lines with no method of it reached
+            decimal_met :int
+            # the methods a letter may name (`sys.thread(@S)`): `letters` once some were reached for that alone, `no_letters` in the second walk, which reaches none
+            letters :int
+            no_letters :int
             # THE CALLER'S SIDE OF A PIECE (Walk state_slot_indent_text_to_int_piece): the statement being written; the actual of it that is a piece (0: none) and its number in the
             # unit; the pieces written so far, each the text of a group of its own that the unit places after the methods
             piece_statement :@@
@@ -1105,6 +1129,10 @@ immutable:
             piece_call_count :size_t
             # 1 where the piece just written names the graph pointer
             piece_graph :int
+            # the transfers of the piece being written that leave it, the loops of its own that are open while they are gathered, and the inputs its pieces are handed to
+            piece_leaves :@@
+            piece_leave_count :size_t, piece_looped :size_t
+            piece_inputs :@@
             # the receiver of the pieces of the statement, and the receiver whose catches take the failures of the piece being written (0: none)
             piece_receiver :@KernelLmx
             piece_catches :@KernelLmx

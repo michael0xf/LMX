@@ -186,9 +186,23 @@ immutable:
             arena :@KernelArena
             type :@KernelLmx
             return: int
+            # 1 where the TYPE is wchar_t, asked without spelling anything for the TYPEs that most operations meet: none of those the roots hold is it, and neither is a TYPE wider
+            # than an int (a TYPE is asked by its spelling at the cost of a walk of the whole namespace)
+            wide:
+                if: type = 0 || type = Types\arena_to_ref_lmx\integer(arena) || type = Types\arena_to_ref_lmx\unsigned_integer(arena)
+                    return: 0
+                if: type = Types\arena_to_ref_lmx\long_integer(arena) || type = Types\arena_to_ref_lmx\real(arena) || type = Types\arena_to_ref_lmx\size(arena)
+                    return: 0
+                if: Types\item\bytes(type) > sizeof(int)
+                    return: 0
+                return: (cast: (int) (type = Literal\arena_spelled\system(arena "wchar_t")))
             # the rank of an integer TYPE among those of one width and sign, as C orders them: an int, a long, a long long; of a floating
             # TYPE among the three: a float, a double, a long double. Any other TYPE keeps the rank of an int
             rank:
+                if: type = Types\arena_to_ref_lmx\integer(arena) || type = Types\arena_to_ref_lmx\unsigned_integer(arena)
+                    return: 1
+                if: type = Types\arena_to_ref_lmx\long_integer(arena) || type = Types\arena_to_ref_lmx\real(arena)
+                    return: 2
                 if: type = Literal\arena_spelled\system(arena "double")
                     return: 2
                 if: type = Literal\arena_spelled\system(arena "ldouble")
@@ -1056,8 +1070,7 @@ immutable:
                 if: sign = 0
                     return: Static\outcomes\open
                 code :int Static\arena_name_to_int\operator(arena sign\name)
-                wide :@KernelLmx Literal\arena_spelled\system(arena "wchar_t")
-                if: code = Static\operators\none || left\type = wide || (right != 0 && right\type = wide)
+                if: code = Static\operators\none || Static\arena_type_to_int\wide(arena left\type) != 0 || (right != 0 && Static\arena_type_to_int\wide(arena right\type) != 0)
                     return: Static\outcomes\open
                 if: left\floating != 0 || (right != 0 && right\floating != 0)
                     return: floating()

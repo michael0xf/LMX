@@ -42,3 +42,8 @@ Each method copies the root declaration into a local C variable (`SumSignature s
 - By lines: 496 pointer declarations taken for DATA (130 kernel/, 22 programs/, 295 tests/, 47 site examples): 0 — 233, a Structure — 79, a method — 25, a PLACE — 154, not found — 5. haiku's count over the graph decides the sizes.
 - **The rule of point 1 is: an initializer the builder can compute.** This slice does 0 and the address of a Structure (a method is a Structure). The address of a PLACE (`p :@int @k`, `@arr[1]`) stays as today, with today's words: the named remainder of the same rule (a record holding an interior address needs the copier to map it; LMX_blog/q/interior-address-merge-20261217.md).
 - (a) has no existing example (every target in a file stands above its place): write a case with the target declared below the place, and one with the target in an included file.
+
+## Part 1: what stands in the way (coder, read, not run; join199)
+
+The builder's settle step (`arena_structure_index_status_to_int\settled`) types a declaration by `Builder\arena_head_status_to_ref_lmx\classify(head status marker structure)`, where `structure` is «the TYPE that the base word of the head names where it names a Structure of the source (the walk resolved it)»; settle passes 0. So for `:@Model 0` or `:@SumSignature @(…)` the builder gets no TYPE, `type = 0`, no record is made, and the pair stays one declaration cell (walk.lm2 about :18143).
+The rule therefore needs the Structure's (or signature's) TYPE at settle: either the builder resolves the word itself, or a second settle runs after the walk has resolved names. Which of the two is not decided. The readers of a local's declaration (fable_pc's check 3) are not listed yet.

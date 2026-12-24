@@ -1,0 +1,10 @@
+# rows of the cases that are not on main yet: the columns of tools/lmx_dev/acceptance_cases.tsv
+root_lines	../programs/root_lines.lm2	-	57	the first assignment, if/else, while, += of a root
+root_loops	../programs/root_loops.lm2	-	53	while with break, ++, a block with no name, in a root
+root_locals	../programs/root_locals.lm2	-	56	the locals of a root, ++, +=, a pointer given its address later, a write through it
+root_arrays	../programs/root_arrays.lm2	-	24	an Array declared in a root, read and written
+root_return	../programs/root_return.lm2	-	0	a bare return ends the program
+root_turns	../programs/root_turns.lm2	-	35	sys.endturn() in a root: again from its first line, three turns
+root_for	../programs/root_for.lm2	-	refused:15	for: in a root, not written yet
+root_each	../programs/root_each.lm2	-	refused:15	each: in a root, not written yet
+root_until	../programs/root_until.lm2	-	refused:15	until: in a root, not written yet

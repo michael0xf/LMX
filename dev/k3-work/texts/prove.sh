@@ -1,6 +1,6 @@
 # prove.sh NAME: three generations of dev/k3-work/texts over main, and the C and text of main by main's own tool and by the new one
 N=$1; cd /Users/mtk0xf/nyahska_planet/git/LMX; R=$PWD; S=$PWD/build/texts; W="python3 $R/dev/k3-work/texts/window/window.py run"; TCC=$HOME/.local/opt/lmx-tcc-mac/bin/tcc
-B=$(cut -c1-9 dev/k3-work/texts/BASE); M=$S/main-$B; D=$S/$N; rm -rf $D; mkdir -p $D/after
+B=$(cut -c1-9 "${TEXTS_FOLDER:-dev/k3-work/texts}/BASE"); M=$S/main-$B; D=$S/$N; rm -rf $D; mkdir -p $D/after
 one() { ( cd "$2" && $W --jobs 1 --minutes 1 --mib 320 "texts: main, $3" -- "$1" $M/src/recipe.lm2 $M/src $M/src/tool-program.lm2 "$2" > run.out 2>&1 ); }
 if [ ! -s $M/before/lmx.c ]; then ( rm -rf $M; mkdir -p $M/src $M/t $M/before; git archive $B lmx-dev/kernel-3 | tar -x -C $M && mv $M/lmx-dev/kernel-3/* $M/src/; mkdir -p $M/seed; cp seed/linux/lmx.lmx $M/seed/lmx.lmx; $TCC -pthread -D_GNU_SOURCE -o $M/seed/lmx seed/linux/lmx.c; one $M/seed/lmx $M/t "its own tool"; $TCC -pthread -D_GNU_SOURCE -o $M/t/lmx $M/t/lmx.c && one $M/t/lmx $M/before "by its own tool" ) & fi
 $W --jobs 1 --minutes 3 --mib 350 "texts: generations, $N" -- sh dev/k3-work/texts/texts_generations.sh $D/gen > $D/gen.out 2>&1

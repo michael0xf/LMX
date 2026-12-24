@@ -1,0 +1,14 @@
+# A ROOT WHOSE TURN ENDS BY `sys.endturn()` BEGINS AGAIN AT ITS FIRST LINE (html/LMX_semantics 17.7), its locals anew, the Structures of the graph as they were left: three turns, 3 * 10 + 5
+Box:
+    turns :int 0
+Give:
+    x :int
+    return: int
+    of:
+        return: x
+k :int 4
+Box\turns := Box\turns + 1
+k := k + 1
+if: Box\turns < 3
+    sys.endturn()
+Give\of(Box\turns * 10 + k)

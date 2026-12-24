@@ -10,7 +10,7 @@
 set -u
 OUT=${1:-}
 SEED=${2:-seed/linux}
-MINE=dev/k3-work/texts
+MINE=${TEXTS_FOLDER:-dev/k3-work/texts}   # a slice that goes alone stands in a folder of its own, with its BASE, kernel-3 and ACCEPTANCE-ROWS.tsv
 TCC=${TCC:-$HOME/.local/opt/lmx-tcc-mac/bin/tcc}
 [ -n "$OUT" ] && [ -d lmx-dev/kernel-3 ] && [ -f "$SEED/lmx.c" ] && [ -x "$TCC" ] || { sed -n '7,8p' "$0"; exit 2; }
 [ -e "$OUT" ] && { echo "the out folder is there already: $OUT"; exit 2; }

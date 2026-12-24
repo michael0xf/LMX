@@ -1,0 +1,11 @@
+# A BARE `return` IN A ROOT ends the program there: «R0 itself declares no result, so return at that entry is bare» (html/LMX_semantics 17.1). What stands behind it does not run, and the program says so: nothing is printed, the exit is 0 and not 9
+Box:
+    a :int 0
+Give:
+    x :int
+    return: int
+    of:
+        return: x
+if: Box\a = 0
+    return
+Give\of(9)

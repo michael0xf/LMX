@@ -10,7 +10,7 @@ BigintPrintCheck:
         if: arena = 0 || Types\arena_to_int\start(arena) != 0
             return: 1
         source :@char "Amounts:\n    f0 :bigint 0\n    f1 :bigint 7\n    f2 :bigint -1\n    f3 :bigint 18446744073709551615\n    f4 :bigint 18446744073709551616\n    f5 :bigint -18446744073709551616\n    f6 :bigint 1000000000000000000000000000000\n    f7 :bigint -123456789012345678901234567890123456789012345678901234567890\n    f8 :bigint 0xffffffffffffffffffffffffffffffffff\n    f9 :bigint 0777777777777777777777777777\n    f10 :bigint 4294967296\n    f11 :bigint 999999999999999999\n"
-        expected :@char "Amounts:\n    f0 :bigint 0\n    f1 :bigint 7\n    f2 :bigint -1\n    f3 :bigint 18446744073709551615\n    f4 :bigint 18446744073709551616\n    f5 :bigint -18446744073709551616\n    f6 :bigint 1000000000000000000000000000000\n    f7 :bigint -123456789012345678901234567890123456789012345678901234567890\n    f8 :bigint 87112285931760246646623899502532662132735\n    f9 :bigint 2417851639229258349412351\n    f10 :bigint 4294967296\n    f11 :bigint 999999999999999999\n"
+        expected :@char "Amounts:\n    f0 :bigint 0\n    f1 :bigint 7\n    f2 :bigint -1\n    f3 :bigint 18446744073709551615\n    f4 :bigint 18446744073709551616\n    f5 :bigint -18446744073709551616\n    f6 :bigint 1000000000000000000000000000000\n    f7 :bigint -123456789012345678901234567890123456789012345678901234567890\n    f8 :bigint 87112285931760246646623899502532662132735\n    f9 :bigint 2417851639229258349412351\n    f10 :bigint 4294967296\n    f11 :bigint 999999999999999999"
         one :@KernelLmx BigintPrintCheck\arena_source\built(arena source)
         if: one = 0
             return: 2
@@ -32,6 +32,24 @@ BigintPrintCheck:
         again :@KernelLmx Writer\arena_structure\text(arena two)
         if: again = 0 || length(again) != length(printed) || Memory\left_right_count\compare((cast: (@char) again\storage) (cast: (@char) printed\storage) length(printed)) != 0
             return: 7
+        # the graph copied into another arena of the same roots and the first one released: the values go with it, nothing hangs
+        canonical :@KernelArena Types\arena_to_ref_KernelArena\canonical(arena)
+        source_arena :@KernelArena Message\canonical_chunk_size\open(canonical 4096U)
+        other :@KernelArena Message\canonical_chunk_size\open(canonical 4096U)
+        if: source_arena = 0 || other = 0
+            return: 8
+        three :@KernelLmx BigintPrintCheck\arena_source\built(source_arena copied)
+        if: three = 0
+            return: 9
+        carried :@KernelLmx GraphTransfer\source_destination_graph_eternal_roots\copy(source_arena other three 0)
+        if: carried = 0
+            return: 10
+        Arena\arena\release(source_arena)
+        kept :@KernelLmx Writer\arena_structure\text(other carried)
+        if: kept = 0 || length(kept) != length(printed) || Memory\left_right_count\compare((cast: (@char) kept\storage) (cast: (@char) printed\storage) length(printed)) != 0
+            Platform\text\line("the copy differs")
+            return: 11
+        Arena\arena\release(other)
         Arena\arena\release(arena)
         return: 0
     arena_source:

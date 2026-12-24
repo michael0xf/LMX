@@ -358,3 +358,18 @@ ordinary group keep machine code called natively: `Body`, `Host` (calls.lm2:4-5)
 (exchange.lm2:39): they become function TYPEs of the layout. One bare `@`, `arena\exchange` (layout.lm2:325), gets
 that TYPE and its casts go. tool.lm2:831 is the address of an int place, no method. thread_mail.lm2:95 has no caller
 (Opus's). The five edits go in fifth's slice of the translator's rule, after coder's root_call_write.
+**A sixth edit, from Opus's fact:** thread_mail.lm2:92 `arena_item_model_admit_result\select` stays (the direct receive
+of the book :3033; the tests mail and mail_admit call it with a method of their own program). Its input
+`admit :@ThreadMail_ReceiveAdmit` takes a reference of the language, so that alias goes the other way: out of the
+layout, a signature of the graph; the place holds the Structure's address and `select` calls it by the one method of
+the call by a row (D). The count of point 1 is made twice (haiku over the graph, finder by reading).
+**The count, and the go for part 1 (24 Dec; haiku's and finder's work, nothing run by me).** haiku
+(dev/k3-work/haiku/pointer-cells/RESULT.md; over the sources with the highlighting parser, checked on a sample with a
+known answer): of 12,433 pointer declarations of the kernel on main the rule takes 43 DATA fields (all 0) and 497
+CODE locals (496 with 0, one address); the graph's text changes by 0.09 % at most. finder (POINTER-CELLS.tsv, by
+reading) agrees on the shared rows and shows a third kind, the address of a PLACE (154 rows): the same rule («an
+initializer the builder can compute») but not this slice, for a record holding an interior address needs the copier
+to map it; and no target stands below its place anywhere today, so that case is written new. **Go for part 1**, with
+three checks: the census over the graph before and after (about 545, then 0); the ready C of the methods unchanged
+outside the commands that build the graph; the readers of a local's declaration that do not take the record form
+named on coder's page before they change.

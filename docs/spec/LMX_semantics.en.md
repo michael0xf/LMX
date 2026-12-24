@@ -3111,6 +3111,8 @@ The author, 24 December 2026 ([the conversation](../../LMX_blog/2026-12-24-graph
 
 Drawn, not the author's wording (fable_pc): the stored graph is what was written, without formatting. `copy`, `merge`, `import` and `include` are stored operations: the written cell stays in the graph, and the result exists only in the frame of the call that uses it as its DATA. An explicit graph path reads the written cell.
 
+On `include` the author said the same day ([the entry](../../LMX_blog/2026-12-24-graph-is-as-written-results-in-the-frame.md)): «По поводу include -- пока делаем именно доступ из кадра потому что эттюо обычно библиотеки и не будем же мы в каждый актор их копировать чтобы мегять их граф.» (“As for include, for now we make just the access from the frame, for these are usually libraries, and we are not going to copy them into every actor so as to change their graph.”). It is the rule for now.
+
 <a id="import-copy-merge-identity"></a>
 Copy copies the **address stored in each source slot**, not the address of that slot. It does not duplicate the pointed `{type value}` record, copy a referenced subtree recursively or invent a new lexical parent for existing material. Two distinct slots can therefore refer to the same record. Replacing one slot leaves the other slot unchanged; a permitted write into the shared record is visible through both references. The name is read from the shared value address; copying the reference creates no separate name binding for the receiving slot.
 

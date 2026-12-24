@@ -1,0 +1,16 @@
+include: "<stddef.h>"
+
+# lmx-dev/libraries/sodium/sodium.lm2 (mac-haiku, 24 December 2026): libsodium 1.0.22 as a package, in the form of lmx-dev/libraries/sqlite.
+# Its C is the list sodium.sources (the portable sources, built by TinyCC; no vendor file is changed); its headers are the vendor's, and version.h
+# is in include/sodium of this folder. The methods bear the library's names without the `sodium_` prefix, grouped by their signatures. A product takes
+# the C only where a method here is reached. The rights check (docs/com.mtk.map/rights) calls the C names directly (`c.`) and reaches none of these.
+Sodium:
+    import: @layout
+    # written into a product only where a method here is reached
+    include: "<sodium.h>"
+    # the state of the library
+    start:
+        return: int
+        # sodium_init: 0 or 1 where the library is ready, -1 where it is not
+        init:
+            return: c.sodium_init()

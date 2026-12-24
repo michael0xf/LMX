@@ -156,6 +156,9 @@ immutable:
                 if: count = 7U && bytes[0] = 'd' && bytes[1] = 'e' && bytes[2] = 'c' && bytes[3] = 'i' && bytes[4] = 'm' && bytes[5] = 'a' && bytes[6] = 'l'
                     met :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
                     met\decimal_written := met\decimal_class
+                if: count = 6U && bytes[0] = 'b' && bytes[1] = 'i' && bytes[2] = 'g' && bytes[3] = 'i' && bytes[4] = 'n' && bytes[5] = 't'
+                    seen :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
+                    seen\bigint_written := seen\bigint_class
                 found :@KernelLmx find()
                 if: found != 0
                     return: found

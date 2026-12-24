@@ -1,0 +1,144 @@
+# bigint_add_sub.lm2 (mac-haiku, for mac-numbers, 24 December 2026): the signs of bigint under + and -, the op= forms += and -=, carries across the 32-bit limbs.
+# Written by gen_bigint_signs.py, which computes every expected value in Python (`/` and `%` truncate toward zero, as C;
+# `**` takes an int exponent). Each check returns its own number; 0 where all pass. NOT RUN: the tool with the signs of bigint is not built yet.
+
+BigintAddSub:
+    return: int
+    run:
+        x0 :bigint 5
+        y0 :bigint 3
+        ex0 :bigint 5
+        s0 :bigint x0 + y0
+        es0 :bigint 8
+        if: s0 != es0
+            return: 1
+        d0 :bigint x0 - y0
+        ed0 :bigint 2
+        if: d0 != ed0
+            return: 2
+        x0 += y0
+        if: x0 != es0
+            return: 3
+        x0 -= y0
+        if: x0 != ex0
+            return: 4
+        x1 :bigint -3
+        y1 :bigint 5
+        ex1 :bigint -3
+        s1 :bigint x1 + y1
+        es1 :bigint 2
+        if: s1 != es1
+            return: 5
+        d1 :bigint x1 - y1
+        ed1 :bigint -8
+        if: d1 != ed1
+            return: 6
+        x1 += y1
+        if: x1 != es1
+            return: 7
+        x1 -= y1
+        if: x1 != ex1
+            return: 8
+        x2 :bigint 3
+        y2 :bigint -5
+        ex2 :bigint 3
+        s2 :bigint x2 + y2
+        es2 :bigint -2
+        if: s2 != es2
+            return: 9
+        d2 :bigint x2 - y2
+        ed2 :bigint 8
+        if: d2 != ed2
+            return: 10
+        x2 += y2
+        if: x2 != es2
+            return: 11
+        x2 -= y2
+        if: x2 != ex2
+            return: 12
+        x3 :bigint -3
+        y3 :bigint -5
+        ex3 :bigint -3
+        s3 :bigint x3 + y3
+        es3 :bigint -8
+        if: s3 != es3
+            return: 13
+        d3 :bigint x3 - y3
+        ed3 :bigint 2
+        if: d3 != ed3
+            return: 14
+        x3 += y3
+        if: x3 != es3
+            return: 15
+        x3 -= y3
+        if: x3 != ex3
+            return: 16
+        x4 :bigint 4294967295
+        y4 :bigint 1
+        ex4 :bigint 4294967295
+        s4 :bigint x4 + y4
+        es4 :bigint 4294967296
+        if: s4 != es4
+            return: 17
+        d4 :bigint x4 - y4
+        ed4 :bigint 4294967294
+        if: d4 != ed4
+            return: 18
+        x4 += y4
+        if: x4 != es4
+            return: 19
+        x4 -= y4
+        if: x4 != ex4
+            return: 20
+        x5 :bigint -18446744073709551616
+        y5 :bigint 1
+        ex5 :bigint -18446744073709551616
+        s5 :bigint x5 + y5
+        es5 :bigint -18446744073709551615
+        if: s5 != es5
+            return: 21
+        d5 :bigint x5 - y5
+        ed5 :bigint -18446744073709551617
+        if: d5 != ed5
+            return: 22
+        x5 += y5
+        if: x5 != es5
+            return: 23
+        x5 -= y5
+        if: x5 != ex5
+            return: 24
+        x6 :bigint 1000000000000000000000000000007
+        y6 :bigint -1000000000000000000000000000007
+        ex6 :bigint 1000000000000000000000000000007
+        s6 :bigint x6 + y6
+        es6 :bigint 0
+        if: s6 != es6
+            return: 25
+        d6 :bigint x6 - y6
+        ed6 :bigint 2000000000000000000000000000014
+        if: d6 != ed6
+            return: 26
+        x6 += y6
+        if: x6 != es6
+            return: 27
+        x6 -= y6
+        if: x6 != ex6
+            return: 28
+        x7 :bigint 123456789012345678901234567890
+        y7 :bigint -987654321098765432109876543210
+        ex7 :bigint 123456789012345678901234567890
+        s7 :bigint x7 + y7
+        es7 :bigint -864197532086419753208641975320
+        if: s7 != es7
+            return: 29
+        d7 :bigint x7 - y7
+        ed7 :bigint 1111111110111111111011111111100
+        if: d7 != ed7
+            return: 30
+        x7 += y7
+        if: x7 != es7
+            return: 31
+        x7 -= y7
+        if: x7 != ex7
+            return: 32
+        return: 0

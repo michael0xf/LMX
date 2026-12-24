@@ -1,0 +1,30 @@
+include: "<stddef.h>"
+
+# array_three_axes.lm2 (examples, 24 December 2026; opus's question): three coordinates and more over an Array of as many axes are one flat index, row-major by
+# the extents (LMX_semantics :2038): constant and variable indexes, read and written, and as an actual; the lone index reads the same element. run returns 0,
+# or the number of the check that failed.
+Echo:
+    return: int
+    value :int
+    take:
+        return: value
+
+ArrayThreeAxes:
+    import: @layout
+    return: int
+    run:
+        m :[2][3][4]int
+        i :size_t 1U
+        m[1][2][3] := 7
+        if: m[23] != 7
+            return: 1
+        m[i][i][i] := 5
+        if: m[17] != 5 || m[i][1][1] != 5
+            return: 2
+        if: Echo\take(m[i][2][i + 2]) != 7
+            return: 3
+        q :[2][2][2][2]int
+        q[1][0][1][i] := 9
+        if: q[11] != 9
+            return: 4
+        return: 0

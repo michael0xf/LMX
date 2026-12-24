@@ -171,6 +171,9 @@ immutable:
                     return: "Lmx"
                 if: L1Text\words\equals\text(name count "decimal") != 0
                     return: "LmxDecimal"
+                # a `bigint` value in code is the reference to its immutable Array of limbs
+                if: L1Text\words\equals\text(name count "bigint") != 0
+                    return: "KernelLmx *"
                 return: 0
         ---
         # The paths of imports and includes, as texts with their counts: a bare name, the extensions .lm1 and .h.lm1 (ASCII

@@ -56,10 +56,35 @@ immutable:
                             continue
                         if: NativeThunks\arena_module_to_int\listed(arena module_name module_value declarations_text rows shapes @count) != 0
                             return: 1
+            # the lines that begin with `!` are the calls of C (kernel/walk.lm2), the others the methods of the walk
+            walked :@LowerText LowerOut\to_ref_text\new()
+            keys :@LowerText LowerOut\to_ref_text\new()
+            if: walked = 0 || keys = 0
+                return: 1
+            from :size_t 0U
+            seen :size_t 0U
+            while: native_names != 0 && seen < native_names\used
+                if: native_names\bytes[seen] != '\n'
+                    seen := seen + 1U
+                    continue
+                seen := seen + 1U
+                line :@char native_names\bytes + from
+                size :size_t seen - from
+                from := seen
+                if: line[0] = '!'
+                    if: LowerOut\text_bytes_count_to_int\add(keys line + 1U size - 1U) != 0
+                        return: 1
+                    continue
+                if: LowerOut\text_bytes_count_to_int\add(walked line size) != 0
+                    return: 1
             ordered :@LowerText LowerOut\to_ref_text\new()
-            if: ordered = 0 || NativeThunks\text_text_to_int\ordered(rows native_names ordered @count) != 0
+            if: ordered = 0 || NativeThunks\text_text_to_int\ordered(rows walked ordered @count) != 0
                 return: 1
             made :int NativeThunks\text_count_to_int\printed(shapes ordered count added_declarations added_methods program)
+            if: made = 0
+                made := NativeThunks\text_count_to_int\c_rows(keys ordered 0U added_declarations added_methods program)
+            LowerOut\text_to_int\release(walked)
+            LowerOut\text_to_int\release(keys)
             LowerOut\text_to_int\release(ordered)
             LowerOut\text_to_int\release(rows)
             LowerOut\text_to_int\release(shapes)
@@ -310,6 +335,37 @@ immutable:
                 LowerOut\text_to_int\release(thunks)
                 LowerOut\text_to_int\release(table)
                 return: 0
+            # THE ROWS OF THE CALLS OF C of a program, {name, key, thunk}, and their thunks: the body of each is the very call of its key (`shapes` is here the lines
+            # `name result actual…[ sign number]`). A whole unit has the table empty: the kernel's own calls get no rows
+            c_rows:
+                declarations :@LowerText added_declarations
+                methods :@LowerText added_methods
+                if: LowerOut\text_word_to_int\add(declarations "struct: lm_c_row\n    name :@char 0\n    key :@char 0\n    thunk :lm_native_thunk 0\n") != 0
+                    return: 1
+                thunks :@LowerText LowerOut\to_ref_text\new()
+                table :@LowerText LowerOut\to_ref_text\new()
+                if: thunks = 0 || table = 0
+                    return: 1
+                number :size_t 0U
+                start :size_t 0U
+                p :size_t 0U
+                while: program != 0 && p < shapes\used
+                    if: shapes\bytes[p] != '\n'
+                        p := p + 1U
+                        continue
+                    if: NativeThunks\text_bytes_count_number_to_int\c_thunk(shapes\bytes + start p - start number table thunks "LmProgramC") != 0
+                        return: 1
+                    number := number + 1U
+                    p := p + 1U
+                    start := p
+                if: number != 0U
+                    if: LowerOut\text_word_to_int\add(methods "LmProgramC:\n    thunk:\n        actuals :@@\n        result :@\n        failure :@\n        entry :@\n        graph :@\n        return: int\n") != 0 || LowerOut\text_bytes_count_to_int\add(methods thunks\bytes thunks\used) != 0
+                        return: 1
+                if: LowerOut\text_word_to_int\add(methods "const:\n    lm_program_c_rows :[]lm_c_row [") != 0 || LowerOut\text_bytes_count_to_int\add(methods table\bytes table\used) != 0 || LowerOut\text_word_to_int\add(methods "[0 0 0]]\n") != 0
+                    return: 1
+                LowerOut\text_to_int\release(thunks)
+                LowerOut\text_to_int\release(table)
+                return: 0
         ---
         text_text_to_int:
             lines :@LowerText
@@ -433,6 +489,86 @@ immutable:
                     return: 1
                 LowerOut\text_to_int\release(params)
                 LowerOut\text_to_int\release(actuals)
+                return: 0
+            # one key `name result actual…[ sign number]`: its row into `rows` (here the table) and its thunk sN into `thunks`; `declarations` holds nothing for it
+            c_thunk:
+                out :@LowerText declarations
+                call :@LowerText LowerOut\to_ref_text\new()
+                key :@LowerText LowerOut\to_ref_text\new()
+                if: call = 0 || key = 0
+                    return: 1
+                name :@char line
+                name_size :size_t 0U
+                result :@char line
+                result_size :size_t 0U
+                from :size_t 0U
+                at :size_t 0U
+                words :size_t 0U
+                index :size_t 0U
+                place :size_t 0U
+                tail :size_t 0U
+                while: at <= size
+                    if: at < size && line[at] != ' '
+                        at := at + 1U
+                        continue
+                    word :@char line + from
+                    word_size :size_t at - from
+                    at := at + 1U
+                    from := at
+                    words := words + 1U
+                    if: words = 1U
+                        name := word
+                        name_size := word_size
+                        continue
+                    if: words = 2U
+                        result := word
+                        result_size := word_size
+                        continue
+                    if: tail = 0U && (word[0] = '=' || word[0] = '!' || word[0] = '<' || word[0] = '>')
+                        tail := (cast: (size_t) (word - line))
+                    if: tail != 0U
+                        continue
+                    if: index != 0U && LowerOut\text_word_to_int\add(call ", ") != 0
+                        return: 1
+                    index := index + 1U
+                    if: word_size > 2U && word[0] = 'c' && word[1] = '.'
+                        if: LowerOut\text_bytes_count_to_int\add(call word word_size) != 0
+                            return: 1
+                        continue
+                    # a written zero, alone or `0:TYPE` under a cast
+                    if: word[0] >= '0' && word[0] <= '9'
+                        if: word_size > 2U && word[1] = ':'
+                            if: LowerOut\text_word_to_int\add(call "(cast: (") != 0 || LowerOut\text_bytes_count_to_int\add(call word + 2U word_size - 2U) != 0 || LowerOut\text_word_to_int\add(call ") 0)") != 0
+                                return: 1
+                        else:
+                            if: LowerOut\text_bytes_count_to_int\add(call word word_size) != 0
+                                return: 1
+                        continue
+                    if: LowerOut\text_word_to_int\add(call "(cast: (") != 0 || NativeThunks\text_bytes_count_stars_to_int\typed(call word word_size 1) != 0 || LowerOut\text_word_to_int\add(call ") actuals[") != 0 || LowerOut\text_number_to_int\write(call place) != 0 || LowerOut\text_word_to_int\add(call "U])[0U]") != 0
+                        return: 1
+                    place := place + 1U
+                if: LowerOut\text_word_to_int\add(thunks "        s") != 0 || LowerOut\text_number_to_int\write(thunks number) != 0 || LowerOut\text_word_to_int\add(thunks ":\n            ") != 0
+                    return: 1
+                if: result_size != 4U || Memory\left_right_count\compare(result "void" 4U) != 0
+                    if: LowerOut\text_word_to_int\add(thunks "lm_out :") != 0 || NativeThunks\text_bytes_count_stars_to_int\typed(thunks result result_size 1) != 0 || LowerOut\text_word_to_int\add(thunks " (cast: (") != 0 || NativeThunks\text_bytes_count_stars_to_int\typed(thunks result result_size 1) != 0 || LowerOut\text_word_to_int\add(thunks ") result)\n            lm_out[0U] := ") != 0
+                        return: 1
+                if: LowerOut\text_word_to_int\add(thunks "c.") != 0 || LowerOut\text_bytes_count_to_int\add(thunks name name_size) != 0 || LowerOut\text_char_to_int\put(thunks '(') != 0 || LowerOut\text_bytes_count_to_int\add(thunks call\bytes call\used) != 0 || LowerOut\text_char_to_int\put(thunks ')') != 0
+                    return: 1
+                if: tail != 0U && (LowerOut\text_char_to_int\put(thunks ' ') != 0 || LowerOut\text_bytes_count_to_int\add(thunks line + tail size - tail) != 0)
+                    return: 1
+                if: LowerOut\text_word_to_int\add(thunks "\n            return: 0\n") != 0
+                    return: 1
+                # the row: the name, the key (what follows the name), the C name of the thunk
+                path :@LowerText LowerOut\to_ref_text\new()
+                if: path = 0 || LowerOut\text_word_to_int\add(path shape_prefix) != 0 || LowerOut\text_word_to_int\add(path "\\thunk\\s") != 0 || LowerOut\text_number_to_int\write(path number) != 0
+                    return: 1
+                c_name :@char L1CName\name(0, 0U, 0U, path\bytes, path\used)
+                if: c_name = 0 || LowerOut\text_word_to_int\add(out "[\"") != 0 || LowerOut\text_bytes_count_to_int\add(out name name_size) != 0 || LowerOut\text_word_to_int\add(out "\" \"") != 0 || LowerOut\text_bytes_count_to_int\add(out line + name_size + 1U size - name_size - 1U) != 0 || LowerOut\text_word_to_int\add(out "\" ") != 0 || LowerOut\text_word_to_int\add(out c_name) != 0 || LowerOut\text_word_to_int\add(out "] ") != 0
+                    return: 1
+                Memory\address\free(c_name)
+                LowerOut\text_to_int\release(path)
+                LowerOut\text_to_int\release(call)
+                LowerOut\text_to_int\release(key)
                 return: 0
         ---
         text_bytes_count_stars_to_int:

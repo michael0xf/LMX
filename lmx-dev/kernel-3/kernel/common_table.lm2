@@ -58,4 +58,7 @@ immutable:
                 refused := refused + CommonTable\add\row(arena "decimal" "decimal" "decimal")
                 refused := refused + CommonTable\add\row(arena "decimal" "int" "decimal")
                 refused := refused + CommonTable\add\row(arena "int" "decimal" "decimal")
+                refused := refused + CommonTable\add\row(arena "bigint" "bigint" "bigint")
+                refused := refused + CommonTable\add\row(arena "bigint" "int" "bigint")
+                refused := refused + CommonTable\add\row(arena "int" "bigint" "bigint")
                 return: refused

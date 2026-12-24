@@ -40,6 +40,7 @@ immutable:
                 arena\rows_sealed := 0
                 arena\rows_older := 0
                 arena\natives_sealed := 0
+                arena\lent := 0
                 arena\natives_older := 0
                 arena\kernel_names := 0
                 arena\kernel_spellings := 0

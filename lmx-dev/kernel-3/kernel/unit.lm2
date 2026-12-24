@@ -616,8 +616,14 @@ immutable:
                     # the root is the method and no group: its own level is the cells of the root, once (a group as well would hold them a second time, and a name would be ambiguous, B5)
                     state\method := state\code_root
                     state\group := 0
-                    # R0 has no DATA and no user arguments, and the pointer to the graph is its local (CORE.md:66, :71): the graph of the Thread that its entry gives
-                    state\callee := Walk\state_text_text_text_to_ref_lmx\library(state "Thread" "item_to_ref_lmx" "graph")
+                    # R0 has no DATA and no user arguments, and the pointer to the graph is its local (CORE.md:66, :71): the graph of the Thread that its entry gives.
+                    # Under sys.translate the code of the root is a Structure S that stands in a graph: its pointer is S, and whoever runs the code hands it, an input of the entry
+                    selected :int 0
+                    if: state\code_root\parent != 0
+                        selected := 1
+                    state\callee := 0
+                    if: selected = 0
+                        state\callee := Walk\state_text_text_text_to_ref_lmx\library(state "Thread" "item_to_ref_lmx" "graph")
                     if: state\callee != 0
                         LowerOut\text_word_to_int\add(r0made "    lm0_graph :@KernelLmx ")
                         if: Walk\state_slot_text_to_int\named_path(state 0 r0made) != 0
@@ -680,7 +686,10 @@ immutable:
                                 Platform\text\line(r0line\bytes)
                                 LowerOut\text_to_int\release(r0line)
                         return: 1
-                    LowerOut\text_word_to_int\add(r0sink "R0:\n    R0:\n        thread :@KernelLmx\n        return: int\n")
+                    LowerOut\text_word_to_int\add(r0sink "R0:\n    R0:\n        thread :@KernelLmx\n")
+                    if: selected != 0
+                        LowerOut\text_word_to_int\add(r0sink "        lm0_graph :@KernelLmx\n")
+                    LowerOut\text_word_to_int\add(r0sink "        return: int\n")
                     UnitText\unit_text_to_int\lines(r0sink r0made\bytes r0made\used 8U)
                     LowerOut\text_to_int\release(r0made)
                 # the groups reached, each with its sink
@@ -1152,6 +1161,9 @@ immutable:
                         return: 2
                     Memory\address\free(c_name)
                     number := number + 1U
+                # the keys of the calls of C follow the names, each line begins with `!`
+                if: state\c_keys != 0 && state\c_keys\used != 0U && LowerOut\text_bytes_count_to_int\add(names state\c_keys\bytes state\c_keys\used) != 0
+                    return: 2
                 return: 0
         ---
         state_sinks_to_int:

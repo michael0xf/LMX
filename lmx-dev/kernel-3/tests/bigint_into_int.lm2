@@ -1,5 +1,5 @@
 # bigint_into_int.lm2 (mac-haiku for mac-numbers, 24 December 2026; case 2): a data field of type bigint is read into an int place (`n :int Amounts\big`).
-# The rule refuses it and never gives an address: exit 15, the refusal of an admission with no row of the conversion table for these TYPEs (mac-numbers confirmed).
+# The rule refuses it and never gives an address: exit 11, the conversion table has no route from bigint to int (LMX_semantics :229; mac-numbers, step 3).
 BigintIntoInt:
     import: @layout
     Amounts:

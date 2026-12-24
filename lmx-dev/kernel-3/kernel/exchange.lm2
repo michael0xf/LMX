@@ -967,7 +967,8 @@ immutable:
                     group := method
                 rule :@char 0
                 flow :int Interpreter\arena_group_method_arguments_result_rule_to_int\run(arena group method inputs value @rule 1 thrown)
-                if: flow = Interpreter\flows\returned
+                # where the method ended the turn there is no value: whoever waits gets the bare note that closes the wait and calls nothing, as from machine code (replied)
+                if: flow = Interpreter\flows\returned || flow = Interpreter\flows\ended
                     return: Exchange\served\done
                 words@ := rule
                 if: rule = 0

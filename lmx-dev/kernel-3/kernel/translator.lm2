@@ -483,6 +483,7 @@ immutable:
                 kept_parent :@KernelLmx structure\parent
                 if: kept_parent = 0
                     structure\parent := Thread\item_to_ref_lmx\graph(Thread\ref_lmx\current())
+                    arena\lent := structure
                 made :@KernelLmx 0
                 entries :@KernelLmx RuntimeRecords\arena_parent_count\create_array(arena 0 1U)
                 if: entries != 0
@@ -490,6 +491,7 @@ immutable:
                     slots[0] := (cast: (@) structure)
                     made := Translator\arena_entries_phase_to_ref_lmx\run(arena entries 0 0U)
                 structure\parent := kept_parent
+                arena\lent := 0
                 if: made != 0
                     answer :@SysTranslateFields (cast: (@SysTranslateFields) made\storage)
                     if: length(answer\errors) != 0U

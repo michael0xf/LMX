@@ -435,9 +435,9 @@ immutable:
                     if: input != 0
                         if: input\told != 0
                             input\later := 1
-                        if: flow != Interpreter\flows\returned || value\type != 0
+                        if: (flow != Interpreter\flows\returned && flow != Interpreter\flows\ended) || value\type != 0
                             input\later := 0
-                    if: flow != Interpreter\flows\returned
+                    if: flow != Interpreter\flows\returned && flow != Interpreter\flows\ended
                         if: rule = 0
                             rule := "the document could not be run"
                         said := Door\arena_name_record_words_line_column\document(arena name 0 rule 0U 0U)

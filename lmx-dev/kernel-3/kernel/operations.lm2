@@ -170,6 +170,55 @@ immutable:
                 refused := refused + Operations\arena_signs_count_text_uses_priority_rightward_threshold_to_int\rows(arena signs count "[**]" Operand\uses\infix 131 1 0 0)
                 return: refused != 0
         ---
+        arena_name_kind_left_right_answer_to_int:
+            arena :@KernelArena
+            name :@KernelLmx
+            kind :int
+            @KernelLmx: left right
+            answer :@OperationAnswer
+            return: int
+            # a sign of two with a `bigint` at a side: an int beside it goes to bigint (the table of common TYPEs), no other TYPE has a common one with it. As `typed` answers
+            unbounded:
+                left_big :int Types\arena_type_to_int\bigint_cell(arena left)
+                right_big :int Types\arena_type_to_int\bigint_cell(arena right)
+                answer\common := CommonTable\arena_left_right_to_ref_lmx\find(arena left right)
+                if: Walk\lmx_text_to_int\among(name "** **=") != 0
+                    if: left_big != 0 && right != 0 && Walk\arena_type_to_int\number(arena right) != 0 && Walk\arena_type_to_ref_lmx\promoted(arena right) = Types\arena_to_ref_lmx\integer(arena)
+                        answer\rule := "** is of the TYPE of its base with an int exponent"
+                        answer\result := left
+                        return: 0
+                    answer\rule := "a power with an exponent that is no int"
+                    return: 2
+                if: kind = Operations\kinds\assignment
+                    if: left_big = 0
+                        answer\rule := "a bigint is not taken by a place of the TYPE"
+                        answer\other := Types\arena_type_to_ref_lmx\system_name(arena left)
+                        return: 1
+                    if: answer\common = 0
+                        answer\rule := "there is no common TYPE for these two: bigint and"
+                        answer\other := Types\arena_type_to_ref_lmx\system_name(arena right)
+                        return: 1
+                    answer\rule := "an assignment is what its left side is"
+                    answer\result := left
+                    return: 0
+                if: answer\common = 0 && (kind = Operations\kinds\arithmetic || kind = Operations\kinds\bitwise || kind = Operations\kinds\comparison)
+                    answer\rule := "there is no common TYPE for these two: bigint and"
+                    if: left_big != 0
+                        answer\other := Types\arena_type_to_ref_lmx\system_name(arena right)
+                    else:
+                        answer\other := Types\arena_type_to_ref_lmx\system_name(arena left)
+                    return: 1
+                if: kind = Operations\kinds\comparison
+                    answer\rule := "a comparison of two bigints is computed by a method of the library"
+                    answer\result := Types\arena_to_ref_lmx\integer(arena)
+                    return: 0
+                if: Walk\lmx_text_to_int\among(name "+ - * / %") != 0 && answer\common != 0
+                    answer\rule := "a sign of two bigints is computed by a method of the library"
+                    answer\result := answer\common
+                    return: 0
+                answer\rule := "no row for this sign and these TYPEs: bigint"
+                return: 2
+        ---
         arena_name_kind_use_left_right_answer_to_int:
             arena :@KernelArena
             name :@KernelLmx
@@ -198,6 +247,9 @@ immutable:
             # pointer and an integer, `-` two numbers, a pointer and an integer or two pointers to one TYPE; the usual arithmetic conversions of the promoted operands give the TYPE of a number, and the pointer
             # of a pointer moved by an integer, a ptrdiff_t for two pointers. An operand that C does not allow gives none, and the text of the operation is refused
             infix:
+                # the signs of a `bigint` are methods of the library BigInt; its TYPE is a number's class, so it is asked before the rules of numbers
+                if: Walk\lmx_text_to_int\among(name ":=") = 0 && (Types\arena_type_to_int\bigint_cell(arena left) != 0 || Types\arena_type_to_int\bigint_cell(arena right) != 0)
+                    return: Operations\arena_name_kind_left_right_answer_to_int\unbounded(arena name kind left right answer)
                 # `**` (the author, 23 December: an operator takes the TYPE of its expression, no separate rule for the power): an int exponent, the TYPE of the base with it
                 if: Walk\lmx_text_to_int\among(name "**") != 0
                     if: Walk\arena_type_to_int\number(arena left) = 0 && Types\arena_type_to_int\decimal_cell(arena left) = 0
@@ -332,6 +384,14 @@ immutable:
                 if: left = 0
                     answer\rule := "an operand that has no TYPE gives the operation none"
                     return: 1
+                # one bigint: its value, the library's negate, or its place stepped by the library; `@` as of any place
+                if: kind != Operations\kinds\address && Types\arena_type_to_int\bigint_cell(arena left) != 0
+                    if: kind = Operations\kinds\increment || kind = Operations\kinds\arithmetic
+                        answer\rule := "a sign of one bigint is its value or a method of the library"
+                        answer\result := left
+                        return: 0
+                    answer\rule := "no row for this sign and these TYPEs: bigint"
+                    return: 2
                 # `++` and `--` of a decimal place are methods of the library too
                 if: kind = Operations\kinds\increment && Types\arena_type_to_int\decimal_cell(arena left) != 0
                     answer\rule := "an increment is of what it increments"

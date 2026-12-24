@@ -1,2 +1,2 @@
 common_table	common_table.lm2	CommonTableCheck\run	0	the table of common TYPEs: decimal with decimal and int; no row with double; machine pairs computed
-refused_no_common_type	refused_no_common_type.lm2	RefusedNoCommonType\run	refused:15	decimal + double: there is no common TYPE for these two
+refused_no_common_type	refused_no_common_type.lm2	RefusedNoCommonType\run	refused:11	decimal + double: there is no common TYPE for these two

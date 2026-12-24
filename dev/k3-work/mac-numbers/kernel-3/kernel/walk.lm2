@@ -3929,18 +3929,20 @@ immutable:
                     state\rule := state\answer\rule
                 if: told = 2
                     state\wanted := name
-                    if: state\answer\other != 0
-                        state\wanted := state\answer\other
                     Walk\state_form_to_int\note(state state\rule)
+                if: told = 1 && state\answer\other != 0
+                    state\wanted := state\answer\other
+                    Walk\state_rule_to_int\refuse(state state\rule)
                 return: state\answer\result
             conditional:
                 told :int Operations\arena_name_kind_use_left_right_answer_to_int\typed(state\arena 0 0 4 left right state\answer)
                 if: state\answer\rule != 0
                     state\rule := state\answer\rule
                 if: told = 2
-                    if: state\answer\other != 0
-                        state\wanted := state\answer\other
                     Walk\state_form_to_int\note(state state\rule)
+                if: told = 1 && state\answer\other != 0
+                    state\wanted := state\answer\other
+                    Walk\state_rule_to_int\refuse(state state\rule)
                 return: state\answer\result
         ---
         state_cell_pointer_to_int:

@@ -180,7 +180,7 @@ immutable:
             return: int
             # THE ONE QUESTION ABOUT AN OPERATION (dev/k3-work/texts/forms/OPERATION-QUESTION.md; step 2: the walk's rule as it was): the sign (its name and the kind of its row), the use as
             # Operations list_node_to_int usage numbers it (1 two-sided, 2 before, 3 after, 4 the conditional) and the TYPEs of the operands (one of one operand in left) give the TYPE of the
-            # result and the rule in words. It reads no graph, no slot and no value. 0 answered; 1 refused by a rule; 2 a form that is not written yet. The result is 0 where there is none
+            # result and the rule in words. It reads no graph, no slot and no value. 0 answered; 1 refused by a rule; 2 a form that is not written yet (a pair of no common TYPE is a rule: the table has no row by choice). The result is 0 where there is none
             typed:
                 answer\result := 0
                 answer\rule := 0
@@ -209,6 +209,7 @@ immutable:
                             answer\other := Types\arena_type_to_ref_lmx\system_name(arena right)
                         else:
                             answer\other := Types\arena_type_to_ref_lmx\system_name(arena left)
+                        return: 1
                     return: 2
                 if: kind = Operations\kinds\assignment
                     answer\rule := "an assignment is what its left side is"
@@ -339,6 +340,7 @@ immutable:
                             answer\other := Types\arena_type_to_ref_lmx\system_name(arena right)
                         else:
                             answer\other := Types\arena_type_to_ref_lmx\system_name(arena left)
+                        return: 1
                     return: 2
                 if: Walk\arena_type_to_int\number(arena left) != 0 && Walk\arena_type_to_int\number(arena right) != 0
                     answer\rule := "a conditional of two numbers is what the usual arithmetic conversions make of them"

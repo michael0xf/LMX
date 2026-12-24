@@ -57,3 +57,10 @@ What (b) becomes (Opus): the graph's cell holds the reference to the method's St
 ### Cause found (24 December, 03:50)
 
 `Holder\model\a` is 15 when `Holder` holds a method because the builder's `aimed` (builder.lm2) does not turn `model :@Model @Model` into a record inside a level that `is_method` answers for, so the field stays a declaration. Skipping the exclusion for a level that holds methods of its own makes the record (generations equal, root_through still passes), and then both cases stop at the next layer: «a cast TYPE that is not one system TYPE name … at the name cast», where the method reads the field as its own input and its TYPE is spelled from the record. So the mend is the two together. Cases: path_through_root, root_through_own.
+
+### The layers, with the builder's record on (24 December, 04:05)
+
+1. builder.lm2 `aimed`: skip its exclusion for a level that holds methods of its own — the record is made, generations equal.
+2. Then a path into `model` from ANOTHER group is written as plain C (`Holder->model->a`, the method takes no `lm0_graph`): the unit is no longer seen as one whose path goes through the graph (`state\flat`), so the pointer walk is not asked. TinyCC refuses.
+3. A call `Holder\own()` where `own` reads `model\a`: «a cast TYPE that is not one system TYPE name … at the name cast» (the input's default written from the record).
+Probes: scratchpad var.sh (variants: own without model, own reading model, with the call).

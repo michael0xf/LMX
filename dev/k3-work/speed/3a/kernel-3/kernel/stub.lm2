@@ -193,11 +193,20 @@ immutable:
                 if: sealing != 0
                     roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
                     older :@ (roots\names)@
+                    # the tables are made again inside the run, so that they lie in the sealed chain with the kernel's rows
+                    (roots\names_index)@ := 0
+                    (roots\spellings_index)@ := 0
                     kernel :@KernelLmx L1Graph\arena_bytes_count_refusal\read(arena text split @refusal)
+                    made_names :@KernelNameIndex Names\arena_to_ref_name_index\addresses(arena)
+                    made_spellings :@KernelNameIndex Names\arena_to_ref_name_index\spellings(arena)
                     Retention\arena_to_int\close(arena)
                     if: (roots\names)@ != older
                         arena\rows_sealed := (roots\names)@
                         arena\rows_older := older
+                        arena\kernel_names := (cast: (@) made_names)
+                        arena\kernel_spellings := (cast: (@) made_spellings)
+                        (roots\names_index)@ := 0
+                        (roots\spellings_index)@ := 0
                     if: kernel != 0
                         root := Graph\arena_parent_count\create(arena 0 length(kernel))
                     if: root != 0

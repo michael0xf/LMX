@@ -61,3 +61,9 @@ The builder keeps a TYPE block as the Frame it was written as (builder.lm2, `set
 
 - A: in each `a := 7` Frame the value cell becomes a record on element i of one dense `[n]int`, the names bound to the element addresses; Frames and names stay. The readers that now take a literal there read a record instead.
 - B: the whole block becomes the Array record; every reader moves in the same step (the former slice 2 joins slice 1).
+
+## Answer: (B) (24 December, read in records.lm2)
+
+`Records\value\type_of` is one load of the word before the address (records.lm2:117-121). An element inside `[n]int` has its neighbour there, not a head, and no lookup from an inner address to the owning Array exists. So an element cannot stand in a cell for (A) without every asker of a head learning it; it is (B) at once.
+
+The record of (B): one `[n]T` record in the block's place, its cell named by the TYPE word; each element's address bound to its name (`Names\arena_address_record\bind`). Readers that must learn it in one laying: walk `state_places_names_ensure\collect`, `state_default_to_ref\value`, the path steps (`graph_place`); interpreter `blocked:`; Writer; copier (graph_transfer) and toLmx. Only a block whose every value is determined becomes the record (LMX_semantics :177). The kernel's three all-valued blocks (input defaults) move with it.

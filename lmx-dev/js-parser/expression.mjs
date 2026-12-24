@@ -242,9 +242,9 @@ class ExpressionParser {
         if (op === "[" && left.kind === "array" && this.options.arrayElements) break;
         this.take();
         const contents = this.region(following);
+        // a square suffix takes one element (its index is one expression); the square call of a callable is no form of LMX
         if (op === "(") left = new Expr("call", null, [left, ...actuals(contents, this.options)], following);
-        else left = new Expr("square_apply", null,
-          [left, new Expr("array", null, regionFields(contents, {...this.options, arrayElements: true}), following)], following);
+        else left = new Expr("element", null, [left, parseExpression(contents, this.options)], following);
         continue;
       }
       if (op === "\\") {

@@ -74,13 +74,17 @@ test("computed type spelling is retained without expression placeholders", () =>
   assert.ok(node.args[0].written.length);
 });
 
-test("square application preserves one array argument and nested arrays", () => {
-  const node = expression("callable[[a b][c d]]");
-  assert.equal(node.kind, "square_apply");
+test("a square suffix after a name takes one element; a call of that element stays", () => {
+  const node = expression("table[i + 1]");
+  assert.equal(node.kind, "element");
   assert.equal(node.args.length, 2);
-  assert.equal(node.args[1].kind, "array");
-  assert.equal(node.args[1].args.length, 2);
+  assert.equal(node.args[0].kind, "name");
+  assert.equal(node.args[1].kind, "binary");
+  const called = expression("table[i](x)");
+  assert.equal(called.kind, "call");
+  assert.equal(called.args[0].kind, "element");
   assert.equal(expression("callable(one)").args.length, 2);
+  assert.throws(() => expression("callable[a b]"));
 });
 
 test("registered exact operators have explicit prefix, suffix and binary forms", () => {
@@ -180,10 +184,10 @@ test("signed stream items and cast type data do not imply a binary operation", (
   assert.equal(expression("cast: (@) wide").value, "@");
 });
 
-test("matrix operation remains distinct from adjacent square application", () => {
+test("matrix operation remains distinct from adjacent element taking", () => {
   assert.equal(expression("arr0 [+] arr1").kind, "matrix_operation");
   assert.equal(expression("matrix [*] vector").value, "[*]");
   assert.equal(expression("[-]A").value, "[-]");
   assert.throws(() => expression("[-] A"), /must adjoin/u);
-  assert.equal(expression("callable[one]").kind, "square_apply");
+  assert.equal(expression("callable[one]").kind, "element");
 });

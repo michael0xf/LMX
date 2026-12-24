@@ -8,4 +8,7 @@ grep -- '---\|===\|: C \|refus\|^in \|no C\|not built\|error' $D/gen.out | head 
 [ -x $D/gen/3/lmx ] || { sed -n '1,25p' $D/gen.out | cut -c1-220; wait; exit 1; }
 one $D/gen/3/lmx $D/after "by the tool of $N"; wait
 shasum -a 256 $M/before/lmx.c $D/after/lmx.c | cut -c1-16
-cmp $M/before/lmx.c $D/after/lmx.c && cmp $M/before/lmx.lmx $D/after/lmx.lmx && echo "MAIN: THE SAME C AND TEXT" || echo "MAIN: NOT THE SAME, OR NOT COMPARED"
+# the second line of the C ends with the sign of the kernel that wrote it: another kernel has another
+unsigned() { LC_ALL=C sed '2s/ [0-9a-f]* \*\/$/ *\//' "$1" > "$1.unsigned"; }
+unsigned $M/before/lmx.c; unsigned $D/after/lmx.c
+cmp $M/before/lmx.c.unsigned $D/after/lmx.c.unsigned && cmp $M/before/lmx.lmx $D/after/lmx.lmx && echo "MAIN: THE SAME C AND TEXT" || echo "MAIN: NOT THE SAME, OR NOT COMPARED"

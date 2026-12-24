@@ -798,6 +798,8 @@ immutable:
             appended :@KernelLmx
             # where the question marks that wait for their colon stand, the last on top, and where the last colon that parted a conditional stands: a refusal points there
             asks :@size_t, ask_count :size_t, ask_room :size_t, part :size_t
+            # 1 in the level of `linear(...)`: its operators compare as equals and group left to right (LMX_semantics :646; a nested group is a level of its own)
+            linear :int
         # what the walk gives a node (kernel/walk.lm2, dev/k3-frames/sonnet/ONE-PASS-DESIGN-1216.md 3.1 and 11): the TYPE its value has as P1 describes it, 0 where none is known; and what the
         # node is: a value, or a TYPE written as an operand (Expression sorts)
         WalkType:

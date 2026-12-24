@@ -43,6 +43,13 @@ One thunk per (name, shape) answers the three kinds: a builtin (`__atomic_*`) is
 list of actual classes that stands in the text; a plain function needs no header facts beyond the walk's actuals and what the result is taken as. The interpreter picks
 the thunk of the name whose shape equals the classes of its actuals after the conversions the compiled call makes; no equal shape is a refusal.
 
+THIRD CASE, after statements and declared places (opus by mac-opus, 24 December): where a call of C is one side of `=`, `!=`, `<`, `<=`, `>`, `>=` and the other side
+is a WRITTEN number, the thunk holds the whole comparison, `return: c.strcmp(a0 a1) != 0`, its result an int: C itself knows what it compares (a pointer against 0
+as good as a number), nothing is evaluated twice and no TYPE is told by hand. The key is (name, shape, sign, number); two places with one key share a thunk. The
+interpreter, at an operation of such a sign, first looks whether one side is a `c.name` call and the other a written number, and asks for that row; no row refuses in
+words. Everything else in an expression (`c.sqrt(x) * 2.0`, an actual of printf) stays «give the result of c.name a place of its TYPE». If the sign and number make
+the keys many, they are counted over the calls and said before going on.
+
 ## 3. The cost
 
 To be measured over three programs: one with no `c.`, one that prints and never interprets (both byte for byte as today), one that interprets and calls.

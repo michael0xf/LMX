@@ -311,6 +311,9 @@ immutable:
             turn_ended :int
             # the open text door of the program (DoorInput, kernel/door.lm2); 0 till its first `Door\answered()`
             door :@
+            # where the rows of the catalogue are wanted (kernel/catalogue.lm2): the text they go to, 0 where nobody asks; and 1 where the walk is to go over the kernel's methods too, though their C stands ready
+            catalogue :@LowerText
+            catalogue_whole :int
             # the one of them that a constant is being counted for (Fold agreed): the widths of the operation are that platform's. 0 at every other time: this machine's
             counting :int
             # the capacity of the last chunk of the arena's own size that was taken from the heap, 0 before the first: what the next one doubles (kernel/arena.lm2). A

@@ -331,6 +331,8 @@ immutable:
             # 1 in `turn_ended` where the turn that runs was ended by `sys.endturn()`
             main_due :int
             turn_ended :int
+            # how many runs of the interpreter stand in this arena: their places are records of it that no root holds
+            interpreted :int
             # the open text door of the program (DoorInput, kernel/door.lm2); 0 till its first `Door\answered()`
             door :@
             # where the rows of the catalogue are wanted (kernel/catalogue.lm2): the text they go to, 0 where nobody asks; and 1 where the walk is to go over the kernel's methods too, though their C stands ready

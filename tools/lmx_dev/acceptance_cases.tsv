@@ -678,3 +678,8 @@ refused_iterate_line	refused_iterate_line.lm2	RefusedIterateLine\run	refused:11 
 refused_iterate_seven	refused_iterate_seven.lm2	RefusedIterateSeven\run	refused:11 the call names an input the method does not have total in numbers\demo	`total := 7` as the one line of a block is the named actual, not a body
 owner_lent	owner_lent.lm2	OwnerLent\run	0	the parent of the translated text is only lent: a program place above it is refused by words
 owner_given	owner_given.lm2	OwnerGiven\run	0	the program gives the text its parent first: the l1, S an input of its R0
+interpreter_alias	interpreter_alias.lm2	InterpreterAlias\run	0	a TYPE named by a path or by an alias of a path, and a pointer of one signature given into a place of another, in the interpreter
+interpreter_live	interpreter_live.lm2	InterpreterLive\run	0	a method of the live graph with two actuals, by its machine code: its answer has no word of a TYPE before it (seen under guarded memory)
+interpreter_standing	interpreter_standing.lm2	InterpreterStanding\run	0	the arena of a run of the interpreter is not collected under it
+interpreter_turns_hold	interpreter_turns_hold.lm2	TurnsHold\run	0	a Thread whose interpreted algorithm ends each turn by sys.endturn() holds after 40 turns what it held after 2
+interpreter_bigint	../programs/interpreter_bigint.lm2	-	0	packages: numbers; bigint in the interpreter: locals, an input, a result, the signs, a made Thread

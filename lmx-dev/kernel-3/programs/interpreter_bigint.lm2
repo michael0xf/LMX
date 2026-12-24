@@ -1,0 +1,73 @@
+# `bigint` IN THE INTERPRETER (kernel/interpreter_numbers.lm2): the methods here are called by letters alone, so the interpreter runs them, and the program itself computes no bigint. Locals, an input, a result that a letter carries, the
+# signs and the comparisons, an int and a number as written beside a bigint, `+=`; the same in a Thread that is made, whose graph holds no library. Every number computed by Python. Each group adds a digit of its own
+Count:
+    good :int 0
+    add:
+        x :bigint
+        take:
+            if: x = 123456789012345678901234567890 || x + 1 = 123456789012345678901234567892
+                Count\good := Count\good + 500
+    check:
+        large:
+            total :bigint 123456789012345678901234567890 + 987654321098765432109876543210
+            other :bigint 1
+            i :int 1
+            while: i <= 30
+                other := other * i
+                i := i + 1
+            if: other = 265252859812191058636308480000000
+                Count\good := Count\good + 1
+            if: total = 1111111110111111111011111111100 && -other < 0 && total - other != 0 && total % 1000 = 100 && total / 1000 = 1111111110111111111011111111
+                Count\good := Count\good + 10
+            other += 1
+            if: other > 265252859812191058636308480000000 && other <= 265252859812191058636308480000001
+                Count\good := Count\good + 100
+    double:
+        d :bigint
+        return: bigint
+        of:
+            return: d * 2
+    got:
+        d :bigint
+        put:
+            if: d = 24691357802469135780246913578
+                Count\good := Count\good + 10000
+        twice:
+            if: d = 1000000000000000000
+                Count\good := Count\good + 20000
+Square:
+    of:
+        d :bigint
+        return: bigint
+        made:
+            return: d * d
+Counted:
+    n :int 0
+    worker :@ 0
+    return: int
+    go:
+        me :@ Thread.ref_lmx\current()
+        Counted\n := Counted\n + 1
+        if: Counted\n = 1
+            Counted\worker := sys.thread(@Square)
+            other :@ Counted\worker
+            post:
+                ask:
+                    me\Count\add\take(123456789012345678901234567890)
+                    me\Count\add\take(123456789012345678901234567891)
+                    me\Count\check\large()
+            post:
+                ask:
+                    me\Count\double\of(12345678901234567890123456789)
+                answer:
+                    Count\got\put
+            post:
+                ask:
+                    other\of\made(1000000000)
+                answer:
+                    Count\got\twice
+        if: Counted\n < 400 && Count\good != 31111
+            sys.endturn()
+        Platform.text_code\line("good", Count\good)
+        return: (cast: (int) (Count\good != 31111))
+Counted\go()

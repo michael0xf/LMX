@@ -1445,6 +1445,11 @@ immutable:
                     method :@KernelLmx Interpreter\state_type_to_ref_lmx_record\described(state given)
                     if: method = 0 || method\parent = 0
                         return: 0
+                    # a pointer whose TYPE is a signature itself, the value of another such place
+                    walking :@WalkState Interpreter\state_to_ref_WalkState\asked(state)
+                    a_method :int (cast: (int) (walking != 0 && UnitDeclarations\arena_slot_to_int\is_method(state\arena (cast: (@@) @method)) != 0 && Unit\state_slot_to_int\holds_method(walking (cast: (@@) @method)) = 0))
+                    if: a_method = 0 && Interpreter\state_type_to_ref_lmx_record\signature(state given) != 0
+                        return: (cast: (int) (Interpreter\state_group_label_to_size_t\inputs(state Interpreter\state_type_to_ref_lmx_record\signature(state place) 0) = Interpreter\state_group_label_to_size_t\inputs(state Interpreter\state_type_to_ref_lmx_record\signature(state given) 0)))
                     wanted :size_t Interpreter\state_group_label_to_size_t\inputs(state Interpreter\state_type_to_ref_lmx_record\signature(state place) 0)
                     return: (cast: (int) (wanted = Interpreter\state_group_label_to_size_t\inputs(state method\parent 0)))
                 # `lmx`, a pointer to any Structure, takes a pointer to a Structure of whatever TYPE; a pointer to anything else it does not
@@ -1473,13 +1478,109 @@ immutable:
                 status :int 0
                 read :@KernelLmx Walk\state_view_to_ref_lmx\classify(walking word @status 0 0 Walk\state_head_to_ref_lmx\base(walking word))
                 if: status != 0
-                    return: 0
+                    return: Interpreter\state_word_to_ref_lmx\by_path(state word)
                 if: read = 0
                     read := Walk\state_head_to_ref_lmx\pointed(walking word)
                 # a bare head that a Structure of the source bears: that Structure's TYPE
                 if: read = 0 && state\frame != 0
                     read := Walk\state_head_to_ref_lmx\structure(walking word)
+                if: read = 0
+                    read := Interpreter\state_word_to_ref_lmx\by_path(state word)
                 return: read
+            # a pointer to what a path names, `@Calls\Body`, which is the sign over the Frame of the path, or to what an alias that gives a path names, `@Host`; 0 for any other word
+            by_path:
+                arena :@KernelArena state\arena
+                walking :@WalkState state\names
+                if: word = 0 || walking = 0 || state\frame = 0 || length(word) = 0U
+                    return: 0
+                ats :size_t 0U
+                shape :@KernelLmx 0
+                stands :@KernelLmx walking\method
+                if: Records\value\type_of((cast: (@byte) word)) != Types\arena_to_ref_lmx\structure(arena)
+                    ats := Builder\word\ats(word)
+                    if: ats = 0U || ats >= length(word)
+                        return: 0
+                    shape := Interpreter\state_bytes_count_depth_to_ref_lmx\pathed(state (cast: (@char) word\storage) + ats length(word) - ats 0)
+                else:
+                    # the sign binds the first name: the Frame of the path holds the Frame of the sign over that name, then the steps
+                    only :@@ (cast: (@@) word\storage)
+                    if: length(word) != 1U || Printer\arena_place\field(arena only) != Printer\field\frame || Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena only) "\\") = 0
+                        return: 0
+                    way :@KernelLmx (cast: (@KernelLmx) only@)
+                    steps :@@ (cast: (@@) way\storage)
+                    joined :@LowerText LowerOut\to_ref_text\new()
+                    if: joined = 0
+                        return: 0
+                    at :size_t 0U
+                    whole :int 1
+                    while: at < length(way) && whole = 1
+                        cell :@@ steps + at
+                        if: at = 0U && Printer\arena_place\field(arena cell) = Printer\field\frame
+                            ats := Interpreter\word_to_size_t\raised(Names\arena_slot\lookup(arena cell))
+                            under :@KernelLmx (cast: (@KernelLmx) cell@)
+                            if: length(under) = 1U
+                                cell := (cast: (@@) under\storage)
+                        step :@KernelLmx Names\arena_slot\lookup(arena cell)
+                        if: step = 0 || Printer\arena_place\field(arena cell) != Printer\field\atom
+                            whole := 0
+                        else:
+                            if: at != 0U
+                                LowerOut\text_char_to_int\put(joined '\\')
+                            LowerOut\text_lmx_to_int\add(joined step)
+                        at := at + 1U
+                    if: whole = 1 && ats != 0U
+                        shape := Interpreter\state_bytes_count_depth_to_ref_lmx\pathed(state joined\bytes joined\used 0)
+                    LowerOut\text_to_int\release(joined)
+                walking\method := stands
+                if: shape = 0
+                    return: 0
+                described :@KernelLmx Walk\state_owner_to_ref_lmx\described(walking shape)
+                if: described = 0
+                    return: 0
+                return: Builder\arena_type_count\pointers(arena described ats 0)
+        ---
+        state_bytes_count_depth_to_ref_lmx:
+            state :@InterpreterState
+            bytes :@char
+            count :size_t
+            # how many aliases have been followed
+            depth :int
+            return: @KernelLmx
+            # the Structure that the steps in bytes lead to, `Calls\Body`, each a Structure of the one before or an alias that stands in it, `Body :: @(Calls\body_data)`; an alias is read from where it stands. 0 where there
+            # is none. The walk's place of asking (method) is moved by this and set back by who asks
+            pathed:
+                walking :@WalkState state\names
+                if: walking = 0 || depth > 16 || count = 0U
+                    return: 0
+                holder :@KernelLmx 0
+                at :size_t 0U
+                while: at < count
+                    past :size_t at
+                    while: past < count && bytes[past] != '\\'
+                        past := past + 1U
+                    step :@KernelLmx Names\arena_bytes_count\intern(state\arena bytes + at past - at)
+                    if: step = 0
+                        return: 0
+                    found :@KernelLmx 0
+                    if: holder = 0
+                        found := Walk\state_name_to_ref_lmx\structure(walking step)
+                    else:
+                        found := Walk\state_holder_name_to_ref_lmx\level(walking holder step)
+                    if: found = 0
+                        if: holder != 0
+                            walking\method := holder
+                        given :@KernelLmx Walk\state_name_to_ref_lmx\aliased(walking step)
+                        if: given = 0
+                            return: 0
+                        given_ats :size_t Builder\word\ats(given)
+                        if: given_ats >= length(given)
+                            return: 0
+                        found := Interpreter\state_bytes_count_depth_to_ref_lmx\pathed(state (cast: (@char) given\storage) + given_ats length(given) - given_ats depth + 1)
+                        if: found = 0
+                            return: 0
+                    holder := found
+                    at := past + 1U
+                return: holder
         ---
         # the TYPE that the cell at slot spells: a word, or the Frame `@` over one (`return: @int`)
         state_slot_to_ref_lmx:
@@ -1558,9 +1659,13 @@ immutable:
                 arena :@KernelArena state\arena
                 value\floating := 0
                 value\exponent := 0
+                # a TYPE that is given says that these are bytes with nothing before them, an element or what machine code answered; 0 says that the word of the TYPE stands before the record. The word is
+                # not looked for where it may not be: that is memory of someone else
+                worded :int 0
                 # an element of an Array of Structures is the instance, with the record's own TYPE
                 if: type = 0
                     type := Records\value\type_of(record)
+                    worded := 1
                 holding :@KernelTypeFields (cast: (@KernelTypeFields) type\storage)
                 if: holding\family = Types\arena_to_ref_lmx\absent_size(state\arena)
                     return: Interpreter\state_rule_to_int\refuse(state "a read of a place that holds no value")
@@ -1601,7 +1706,7 @@ immutable:
                         return: Interpreter\flows\next
                     value\real := ((cast: (@ldouble) record))@
                     return: Interpreter\flows\next
-                if: Records\value\type_of(record) = type
+                if: worded != 0
                     # a fraction as written, which a letter or a graph holds: its exact decimal, with no TYPE till a place gives it one (kernel/numbers.lm2)
                     if: Numbers\arena_record_to_int\exact(arena record @(value\negative) @(value\magnitude) @(value\exponent)) != 0
                         value\state := Static\states\known
@@ -1616,8 +1721,16 @@ immutable:
                         return: Interpreter\flows\memory
                     shelf[0] := (cast: (@) type)
                     Memory\destination_source_count\copy((cast: (@byte) (shelf + 1)) record Types\item\bytes(type))
-                    Static\arena_record_result_to_int\literal(arena (cast: (@byte) (shelf + 1)) value)
+                    exact :int Numbers\arena_record_to_int\exact(arena (cast: (@byte) (shelf + 1)) @(value\negative) @(value\magnitude) @(value\exponent))
+                    if: exact != 0
+                        value\state := Static\states\known
+                        value\floating := 1
+                        value\type := 0
+                    else:
+                        Static\arena_record_result_to_int\literal(arena (cast: (@byte) (shelf + 1)) value)
                     Memory\address\free(shelf)
+                    if: exact != 0
+                        return: Interpreter\flows\next
                 if: value\state != Static\states\known || value\floating != 0
                     return: Interpreter\state_rule_to_int\refuse(state "a value that is no integer is not interpreted yet")
                 return: Interpreter\flows\next
@@ -1631,12 +1744,17 @@ immutable:
                     if: value\floating != 0 || (Interpreter\state_type_to_int\pointered(state value\type) != 0 && Interpreter\state_type_type_to_int\passes(state type value\type) = 0 && value\magnitude != 0ULL)
                         return: Interpreter\state_rule_to_int\refuse(state "a pointer place takes a pointer of its TYPE or 0")
                     address :uintptr_t (cast: (uintptr_t) value\magnitude)
+                    lost :longlong Interpreter\state_type_value_to_longlong\bare(state type value)
+                    if: lost = -1LL
+                        return: Interpreter\state_rule_to_int\refuse(state "the address of a method that has no machine code here cannot go where its TYPE is lost")
+                    if: lost != 0LL
+                        address := (cast: (uintptr_t) lost)
                     Memory\destination_source_count\copy(record, (cast: (@byte) @address), sizeof(@))
                     return: Interpreter\flows\next
                 if: InterpreterNumbers\arena_type_to_ref_char\module(arena type) != 0
                     return: InterpreterNumbers\state_type_record_value_to_int\stored(state type record value)
                 if: value\floating = 3
-                    return: Interpreter\state_rule_to_int\refuse(state "a decimal is not taken by a place that is not a decimal")
+                    return: Interpreter\state_rule_to_int\refuse(state InterpreterNumbers\arena_value_words_words_to_ref_char\chosen(state\arena value "a decimal is not taken by a place that is not a decimal" "a bigint is not taken by a place that is not a bigint"))
                 # an integer place takes the address of a pointer as its number, as the compiled program casts it
                 if: Static\arena_type_to_int\scalar(arena type) = 0 || (Interpreter\state_type_to_int\pointered(state value\type) != 0 && Interpreter\state_type_to_int\floating(state type) != 0)
                     return: Interpreter\state_rule_to_int\refuse(state "a write into a place of this TYPE is not interpreted yet")
@@ -1680,7 +1798,7 @@ immutable:
             value :@StaticValue
             return: int
             loaded:
-                return: Interpreter\state_type_record_value_to_int\loaded(state Records\value\type_of(record) record value)
+                return: Interpreter\state_type_record_value_to_int\loaded(state 0 record value)
             stored:
                 return: Interpreter\state_type_record_value_to_int\stored(state Records\value\type_of(record) record value)
         ---
@@ -2797,6 +2915,11 @@ immutable:
                         if: literal\family = Types\arena_to_ref_lmx\characters(arena)
                             return: Interpreter\state_record_value_to_int\loaded(state held answer)
                         Fold\list_slot_value_to_int\known(state\list slot answer)
+                    # a whole number past the widest machine TYPE is a bigint, read by its spelling (the library's), in a program that writes the word
+                    if: (answer\state != Static\states\known || answer\floating = 2) && ((cast: (@KernelRootFields) state\arena\root\storage))\bigint_written != 0
+                        whole :int InterpreterNumbers\state_slot_value_to_int\whole(state slot answer)
+                        if: whole >= 0
+                            return: whole
                     if: answer\state != Static\states\known
                         return: Interpreter\state_rule_to_int\refuse(state "a value that is no number is not interpreted yet")
                     return: Interpreter\flows\next
@@ -2821,7 +2944,7 @@ immutable:
                     return: flow
                 answer :@StaticValue state\answer
                 if: answer\floating = 3
-                    return: Interpreter\state_rule_to_int\refuse(state "no row for this sign and these TYPEs: decimal")
+                    return: Interpreter\state_rule_to_int\refuse(state InterpreterNumbers\arena_value_words_words_to_ref_char\chosen(state\arena answer "no row for this sign and these TYPEs: decimal" "no row for this sign and these TYPEs: bigint"))
                 truth :int 0
                 if: answer\floating != 0
                     truth := (cast: (int) (answer\real != (cast: (ldouble) 0)))
@@ -2895,7 +3018,7 @@ immutable:
                     left :@StaticValue state\values + at
                     decided :int 0
                     if: left\floating = 3 && (code = Static\operators\logical_and || code = Static\operators\logical_or)
-                        return: Interpreter\state_rule_to_int\refuse(state "no row for this sign and these TYPEs: decimal")
+                        return: Interpreter\state_rule_to_int\refuse(state InterpreterNumbers\arena_value_words_words_to_ref_char\chosen(state\arena left "no row for this sign and these TYPEs: decimal" "no row for this sign and these TYPEs: bigint"))
                     if: code = Static\operators\logical_and && Interpreter\state_value_to_int\truth(state left) = 0
                         decided := 1
                     if: code = Static\operators\logical_or && Interpreter\state_value_to_int\truth(state left) != 0
@@ -3292,6 +3415,8 @@ immutable:
                 said :@char (cast: (@char) Memory\count_size\allocate(256U 1U))
                 # a TYPE that is a name is told; a composed one (`[2]Model`, `@@T`) is a Structure, no text
                 plain :int (cast: (int) (written != 0 && length(written) != 0U && length(written) < 180U))
+                if: plain != 0 && Records\value\type_of((cast: (@byte) written)) = Types\arena_to_ref_lmx\structure(state\arena)
+                    plain := 0
                 looked :size_t 0U
                 while: plain != 0 && looked < length(written)
                     if: ((cast: (@char) written\storage))[looked] < 33 || ((cast: (@char) written\storage))[looked] > 126
@@ -3950,7 +4075,7 @@ immutable:
                     return: flow
                 answer :@StaticValue state\answer
                 if: answer\floating = 3
-                    return: Interpreter\state_rule_to_int\refuse(state "no row for this sign and these TYPEs: decimal")
+                    return: Interpreter\state_rule_to_int\refuse(state InterpreterNumbers\arena_value_words_words_to_ref_char\chosen(state\arena answer "no row for this sign and these TYPEs: decimal" "no row for this sign and these TYPEs: bigint"))
                 if: Interpreter\state_value_to_int\truth(state answer) = 0
                     state\taken := 0
                     return: flow
@@ -4029,7 +4154,7 @@ immutable:
                         return: flow
                     answer :@StaticValue state\answer
                     if: answer\floating = 3
-                        return: Interpreter\state_rule_to_int\refuse(state "no row for this sign and these TYPEs: decimal")
+                        return: Interpreter\state_rule_to_int\refuse(state InterpreterNumbers\arena_value_words_words_to_ref_char\chosen(state\arena answer "no row for this sign and these TYPEs: decimal" "no row for this sign and these TYPEs: bigint"))
                     if: Interpreter\state_value_to_int\truth(state answer) = 0
                         return: Interpreter\flows\next
                     flow := Interpreter\state_structure_to_int\walked(state (cast: (@KernelLmx) cells[1]))
@@ -4075,7 +4200,7 @@ immutable:
                         return: taken
                     return: Interpreter\flows\returned
                 if: result\floating = 3
-                    return: Interpreter\state_rule_to_int\refuse(state "a decimal is not taken by a place that is not a decimal")
+                    return: Interpreter\state_rule_to_int\refuse(state InterpreterNumbers\arena_value_words_words_to_ref_char\chosen(state\arena result "a decimal is not taken by a place that is not a decimal" "a bigint is not taken by a place that is not a bigint"))
                 # a floating result takes an exact literal, an integer or a floating value, as a floating place does
                 if: Interpreter\state_type_to_int\floating(state type) != 0
                     if: Interpreter\state_value_type_to_int\placed(state result type) = 0
@@ -4421,7 +4546,7 @@ immutable:
                 if: described_result = 0
                     state\frame\procedure := 1
                     return: Interpreter\flows\next
-                if: state\frame\type = 0 || (Interpreter\state_type_to_ref_lmx\element(state state\frame\type) = 0 && Static\arena_type_to_int\scalar(arena state\frame\type) = 0 && Interpreter\state_type_to_int\pointered(state state\frame\type) = 0)
+                if: state\frame\type = 0 || (Types\arena_type_to_int\bigint_cell(arena state\frame\type) = 0 && Interpreter\state_type_to_ref_lmx\element(state state\frame\type) = 0 && Static\arena_type_to_int\scalar(arena state\frame\type) = 0 && Interpreter\state_type_to_int\pointered(state state\frame\type) = 0)
                     return: Interpreter\state_rule_to_int\refuse(state "a method whose group describes no integer result is not interpreted yet")
                 return: Interpreter\flows\next
         ---
@@ -5405,6 +5530,7 @@ immutable:
                 signed :size_t 0U
                 signs :@ExpressionSign Operations\arena_to_ref_sign\table(arena @signed)
                 state\arena := arena
+                arena\interpreted := arena\interpreted + 1
                 began :@KernelLmx Thread\ref_lmx\current()
                 state\own_top := 0
                 state\began := began
@@ -5517,6 +5643,7 @@ immutable:
                 Memory\address\free(state\values)
                 Memory\address\free(state\payload)
                 Memory\address\free(state)
+                arena\interpreted := arena\interpreted - 1
                 return: flow
         ---
         # THE CHECKS OF A BUILD, in a Thread of their own (the author, 18 December: «интерпретатор это сам отдельный L3 Thread»; LMX_semantics :1443, :1466): arena holds the

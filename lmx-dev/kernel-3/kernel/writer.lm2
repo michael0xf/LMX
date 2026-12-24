@@ -1834,7 +1834,8 @@ immutable:
                     above :@KernelLmx node
                     while: above != 0
                         named :@KernelLmx Names\arena_address\lookup(arena (cast: (@) above))
-                        if: named = straight
+                        # `linear(…)` holds one operand (the walk's own test); a group of statements named linear, a method among them, is none
+                        if: named = straight && length(above) = 1U
                             return: (cast: (int) (held > 0))
                         if: named = 0 || Operations\list_node_to_int\usage(list above) = 0
                             break

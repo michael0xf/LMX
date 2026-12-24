@@ -1,0 +1,58 @@
+include: "<stddef.h>"
+include: "<stdio.h>"
+
+# A METHOD OF THE PROGRAM'S OWN LIVE GRAPH, run by the interpreter with two actuals of the TYPE int, beside its machine code
+LiveJob:
+    original:
+        a :int
+        b :int
+        return: int
+        calculate:
+            return: a * 3 + b + 1
+InterpreterLive:
+    import: @layout
+    holder_word:
+        holder :@KernelLmx
+        word :@char
+        return: @KernelLmx
+        named:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            if: holder = 0
+                return: 0
+            cells :@@ (cast: (@@) holder\storage)
+            at :size_t 0U
+            while: at < length(holder)
+                if: Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena cells + at) word) != 0
+                    return: (cast: (@KernelLmx) cells[at])
+                at := at + 1U
+            return: 0
+    ---
+    return: int
+    run:
+        live :@KernelLmx Thread\item_to_ref_lmx\graph(Thread\ref_lmx\current())
+        arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+        group :@KernelLmx InterpreterLive\holder_word\named(InterpreterLive\holder_word\named(live "LiveJob") "original")
+        method :@KernelLmx InterpreterLive\holder_word\named(group "calculate")
+        if: method = 0
+            return: 3
+        c.printf("graph %d method %d\n" (cast: (int) (live != 0)) (cast: (int) (method != 0)))
+        x :int 0
+        while: x < 3
+            arguments :@KernelLmx Graph\arena_parent_count\create(arena 0 2U)
+            slots :@@ (cast: (@@) arguments\storage)
+            integer :@KernelLmx Literal\arena_spelled\system(arena "int")
+            slots[0] := Types\arena_type_negative_magnitude_to_ref_byte\kept(arena integer 0 (cast: (ulonglong) x))
+            slots[1] := Types\arena_type_negative_magnitude_to_ref_byte\kept(arena integer 0 (cast: (ulonglong) 7))
+            result :@StaticValue (cast: (@StaticValue) Memory\count_size\allocate(1U sizeof(StaticValue)))
+            rule :@char 0
+            flow :int Interpreter\arena_group_method_arguments_result_rule_to_int\run(arena group method arguments result @rule)
+            if: rule != 0
+                Platform\text\line(rule)
+            if: flow != Interpreter\flows\returned
+                return: 1
+            if: (cast: (int) result\magnitude) != LiveJob\original\calculate(x 7)
+                return: 2
+            Memory\address\free(result)
+            x := x + 1
+        return: 0
+end: InterpreterLive

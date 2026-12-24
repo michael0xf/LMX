@@ -3641,16 +3641,6 @@
     <xhtml:link rel="alternate" hreflang="ru" href="https://michael0xf.github.io/LMX/html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhelp%2Fknowledge_extra_pcre2.ru.md&amp;lang=ru" />
   </url>
   <url>
-    <loc>https://michael0xf.github.io/LMX/html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhelp%2Fmedia_TinySoundFont.md&amp;lang=en</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://michael0xf.github.io/LMX/html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhelp%2Fmedia_TinySoundFont.md&amp;lang=en" />
-    <xhtml:link rel="alternate" hreflang="ru" href="https://michael0xf.github.io/LMX/html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhelp%2Fmedia_TinySoundFont.ru.md&amp;lang=ru" />
-  </url>
-  <url>
-    <loc>https://michael0xf.github.io/LMX/html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhelp%2Fmedia_TinySoundFont.ru.md&amp;lang=ru</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://michael0xf.github.io/LMX/html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhelp%2Fmedia_TinySoundFont.md&amp;lang=en" />
-    <xhtml:link rel="alternate" hreflang="ru" href="https://michael0xf.github.io/LMX/html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhelp%2Fmedia_TinySoundFont.ru.md&amp;lang=ru" />
-  </url>
-  <url>
     <loc>https://michael0xf.github.io/LMX/html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhelp%2Fmedia_dr_flac.md&amp;lang=en</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://michael0xf.github.io/LMX/html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhelp%2Fmedia_dr_flac.md&amp;lang=en" />
     <xhtml:link rel="alternate" hreflang="ru" href="https://michael0xf.github.io/LMX/html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhelp%2Fmedia_dr_flac.ru.md&amp;lang=ru" />
@@ -3779,6 +3769,16 @@
     <loc>https://michael0xf.github.io/LMX/html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhelp%2Fmedia_pl_mpeg.ru.md&amp;lang=ru</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://michael0xf.github.io/LMX/html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhelp%2Fmedia_pl_mpeg.md&amp;lang=en" />
     <xhtml:link rel="alternate" hreflang="ru" href="https://michael0xf.github.io/LMX/html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhelp%2Fmedia_pl_mpeg.ru.md&amp;lang=ru" />
+  </url>
+  <url>
+    <loc>https://michael0xf.github.io/LMX/html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhelp%2Fmedia_TinySoundFont.md&amp;lang=en</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://michael0xf.github.io/LMX/html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhelp%2Fmedia_TinySoundFont.md&amp;lang=en" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://michael0xf.github.io/LMX/html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhelp%2Fmedia_TinySoundFont.ru.md&amp;lang=ru" />
+  </url>
+  <url>
+    <loc>https://michael0xf.github.io/LMX/html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhelp%2Fmedia_TinySoundFont.ru.md&amp;lang=ru</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://michael0xf.github.io/LMX/html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhelp%2Fmedia_TinySoundFont.md&amp;lang=en" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://michael0xf.github.io/LMX/html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhelp%2Fmedia_TinySoundFont.ru.md&amp;lang=ru" />
   </url>
   <url>
     <loc>https://michael0xf.github.io/LMX/html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhelp%2Fmicro_mlp_afan_neural_network.md&amp;lang=en</loc>

@@ -1,0 +1,1 @@
+path_through_root	../programs/path_through_root.lm2	PathThroughRoot\run	0	a path through a pointer field of a Structure that has a method too: read from another group and from its own method, written through the pointer

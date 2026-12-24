@@ -16,6 +16,7 @@ import json
 import os
 from pathlib import Path
 import re
+import shutil
 import signal
 import subprocess
 import sys
@@ -24,6 +25,7 @@ import time
 PLACE = Path(os.environ.get("LMX_WINDOW_DIR") or Path.home() / ".cache" / "lmx-window")
 CORES = int(os.environ.get("LMX_WINDOW_JOBS") or os.cpu_count() or 4)
 JOB_MIB, RESERVE_MIB, SHORT_MINUTES, PAUSE = 220, 512, 5, 2.0
+DISK_MIB = 3072
 # the most one run can ask for: half of the machine's memory, since the system and the sessions hold the rest. More would never fit
 MOST_MIB = os.sysconf("SC_PAGE_SIZE") * os.sysconf("SC_PHYS_PAGES") // (1024 * 1024) // 2
 
@@ -34,6 +36,11 @@ def free_mib():
     page = int(re.search(r"page size of (\d+)", text).group(1))
     pages = sum(int(re.search(rf"Pages {name}:\s+(\d+)", text).group(1)) for name in ("free", "speculative", "inactive"))
     return pages * page // (1024 * 1024)
+
+
+def disk_mib():
+    """What the disk of the checkout has left: on 23 December it ran full, and every build ended with «no C»."""
+    return shutil.disk_usage(os.path.dirname(os.path.abspath(__file__))).free // (1 << 20)
 
 
 def tree_mib(pid):
@@ -89,6 +96,9 @@ def write(path, record):
 
 def why_not(own, mine, all_tickets):
     """The reason the run may not start now, or None."""
+    disk = disk_mib()
+    if disk < DISK_MIB:
+        return f"the disk has {disk} MiB left and a run needs {DISK_MIB}: clear finished runs of your own"
     running = [r for p, r in all_tickets if r["state"] == "running"]
     # one that asks for more than can ever be free holds nobody up
     before = [r for p, r in all_tickets if r["state"] == "waiting" and p < own and r["mib"] <= MOST_MIB]
@@ -168,7 +178,7 @@ def run(args):
 def show(_args):
     with Desk():
         found = tickets()
-    print(f"{sum(r['jobs'] for _, r in found if r['state'] == 'running')} of {CORES} jobs are taken, {free_mib()} MiB are free")
+    print(f"{sum(r['jobs'] for _, r in found if r['state'] == 'running')} of {CORES} jobs are taken, {free_mib()} MiB are free, {disk_mib()} MiB on the disk")
     for _, r in found:
         since = time.time() - r.get("started", r["asked"])
         print(f"  {r['state']} {since / 60:.0f} min of about {r['minutes']}: {r['name']} (jobs {r['jobs']}, {r['mib']} MiB)")

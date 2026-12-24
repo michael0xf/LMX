@@ -1774,33 +1774,6 @@ immutable:
                     return: Interpreter\state_rule_to_int\refuse(state "a sizeof of this form is not interpreted yet")
                 # an Array, a value or a written Array TYPE: the size of its elements (LMX_semantics :105), as the translator writes it
                 cells :@@ (cast: (@@) holder\storage)
-                # a pointer to an Array is a pointer place (LMX_semantics :1920) that the reading takes for the Array: its size is refused by name, as the translator refuses it
-                declared_head :@KernelLmx 0
-                if: Printer\arena_place\field(arena cells) != Printer\field\atom
-                    declared_head := (cast: (@KernelLmx) cells[0])
-                else:
-                    operand_name :@KernelLmx Names\arena_slot\lookup(arena cells)
-                    frame_at :@InterpreterFrame state\frame
-                    while: frame_at != 0 && operand_name != 0
-                        stands :@@ Interpreter\frame_name_to_ref_ref\place(arena frame_at operand_name)
-                        if: stands != 0
-                            slots :@@ (cast: (@@) frame_at\places\storage)
-                            place_at :size_t 0U
-                            while: place_at < frame_at\used
-                                if: slots + place_at = stands && frame_at\declarers[place_at] != 0
-                                    declared_name :@KernelLmx 0
-                                    declared_head := Builder\arena_place_declared_to_ref_lmx\head(arena (cast: (@@) frame_at\declarers[place_at]) @declared_name)
-                                place_at := place_at + 1U
-                            break
-                        frame_at := frame_at\parent
-                walking :@WalkState Interpreter\state_to_ref_WalkState\asked(state)
-                if: declared_head != 0 && walking != 0
-                    reading :int 0
-                    read :@KernelLmx Builder\arena_head_status_to_ref_lmx\classify(arena declared_head @reading 0 0 Walk\state_head_to_ref_lmx\base(walking declared_head))
-                    if: read != 0 && reading = 0 && Walk\arena_type_to_int\pointer(arena read) != 0
-                        behind :@KernelLmx Walk\arena_type_to_ref_lmx\target(arena read)
-                        if: behind != 0 && Walk\arena_type_to_int\array(arena behind) != 0
-                            return: Interpreter\state_rule_to_int\refuse(state "sizeof of a pointer to an Array")
                 arrayed_type :@KernelLmx 0
                 counted :size_t 0U
                 measured :@byte Interpreter\state_slot_to_ref_byte\arrayed(state cells)

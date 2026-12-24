@@ -373,3 +373,24 @@ to map it; and no target stands below its place anywhere today, so that case is 
 three checks: the census over the graph before and after (about 545, then 0); the ready C of the methods unchanged
 outside the commands that build the graph; the readers of a local's declaration that do not take the record form
 named on coder's page before they change.
+
+**CORRECTION of the two paragraphs above (the same evening; mine).** I wrote point 1 («every pointer place … at any
+level becomes one record») and the «go for part 1» with its three checks without opening the builder and my own page
+TYPE-NAME-ONE-LOOKUP-20261223.md. coder's question (which way gives the builder the TYPE of a user word) made me
+open both:
+- The builder already has the step, run when the graph is whole (builder.lm2:105-116; Sonnet's 4bd35dad2 of 22
+  December): `owed` (`name :@Model 0` → `{@Model 0}`) and `aimed` (a DATA `name :@T @path` → `{@T address}`), with the
+  word found by the lexical levels. So the answer to coder: the builder resolves the word itself, never a second
+  settle after the walk (the graph is built before any consumer).
+- What stays a declaration has its reason: a C door name; a TYPE name that an `import:` brings and that is a C record
+  of the layout (my ruling of 23 December: «stays as written, for the walk»), which is most of haiku's 497; in
+  `aimed` a local in the code of a method. **None of the 540 cells changes.** Withdrawn: the wide rule, the census
+  before and after as a check, the list of readers of a local's declaration; haiku's count over the graph is stopped.
+- **Part 1 is one extension of `aimed`:** today the path must reach the very Structure the TYPE names (`reached !=
+  named_type` → 0); it also takes a TYPE word that names a signature of the graph with a path that reaches one
+  method. Admission stays the walk's one: the initial record and the write are refused by the same words.
+- Withdrawn too: a green case for a target written below its place. By the book :853, :856 and the author's «назад
+  и вверх» a DATA value may not look forward; the builder is lenient today, and that mend is the ordered work of the
+  23 December page.
+- Stands: `pair` with the printed path; the made Thread; points 2 to 5; the kernel's ready C compared before and
+  after.

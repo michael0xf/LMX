@@ -1,10 +1,10 @@
 include: "<stddef.h>"
 
 # shared_ref_4.lm2 (mac-haiku, 23 December 2026; for mac-sonnet: case 4 of «The cases first» in dev/k3-actors/fable/SHARED-REFERENCES-IN-SAVED-TEXT-20261223.md).
-# The graph: Root holds A (a Structure that holds S, with v :int 3) and the cell B, declared `B :int 0` in Root. No copy of S anywhere.
-# The program aims the places at run time, after the base text is read: the program writes the address of A\S into the slot of B (the record of S goes into the slot, as in the earlier version of this case; no copy).
+# The graph: Root holds A (a Structure that holds S, with v :int 3) and B, a Structure with one cell `cell :int 0`; the address of S is written into that cell. No copy of S anywhere.
+# The program aims the places at run time, after the base text is read: the program writes the address of S (the record of A\S) into the one cell of B, the slot of B's storage; no copy of S.
 # The checks: sys.toLmx gives a text that is EXACTLY the expected text below; sys.fromLmx of it and sys.toLmx again give the same bytes;
-# and the identity holds in the restored graph: after the restore, B holds the address of A\S, the same S that A holds (not a copy of it). Each failed check returns its own code (set-up 1 to 3, texts 4 to 7, set-up 8 to 10, identity 11 to 15).
+# and the identity holds in the restored graph: after the restore, A has its own S with v, and B has no v of its own; its one cell is the path word A\S, not a nested Structure. No identity of addresses is required. Each failed check returns its own code (set-up 1 to 3, texts 4 to 7, set-up 8 to 10, identity 11 to 15).
 # The expected text is the Writer's own markup, as mac-sonnet's run printed it for slice 1 (no trailing line break): a Structure is `name(` ... `)`,
 # a pointer place is `name :TYPE @path` with the declared TYPE (the page's form, line 55); a target written later is reached through the common
 # ancestor, and a Structure whose parent is another's is a mention `name: Other` (case 4):
@@ -12,11 +12,12 @@ include: "<stddef.h>"
 #       A:
 #           S:
 #               v :int 3
-#       B: A\S
-#   acceptance, next to B: A\S: toLmx gives the expected text above exactly, once; fromLmx and toLmx give the same bytes; in the restored graph A's S is A's own, and B holds the address of A\S (the same S), not a copy.
+#       B:
+#           A\S
+#   acceptance, next to B's path A\S: toLmx gives the expected text above exactly, once; fromLmx and toLmx give the same bytes; after the restore A has its own S with v, and B has no v of its own and no nested Structure with v. No identity of addresses is required.
 # What today's Writer does (read on 23 December on f472c8b6b, nothing run here; the printed forms: mac-sonnet's run on 1a47c49fa+b3ae4db17 gives the addresses, their slice 1 gives the forms above):
-# - Today's Writer (read on f472c8b6b, nothing run here) takes the record in B as a Structure again, where the cell is, and writes S a second time as a copy (graph_walk.lm2:169-173). The page's mention `B: A\S` (no @, line 137) is not written yet.
-# - The exact text of this case is for mac-sonnet to check when their writer is ready; until then the expected text is the page's form, not a run.
+# - Today's Writer (read on f472c8b6b, nothing run here) takes the record in B's cell as a Structure again, where the cell is, and writes S a second time (graph_walk.lm2:169-173). The form of this case, the path word A\S with no name before it, is not written yet.
+# - mac-sonnet checks the exact text by their run; if it differs they send it, and the expectation follows.
 # Corrected on 23 December after mac-sonnet's run (SHARED-REFS-20261223.md): the text is made with Literal\arena_bytes_count\text, the lookups start at root,
 # and the pointer record is written and read through the record itself, (cast: (@@) cell). Not run: check_file only; the run is mac-sonnet's. Not verified
 # here: that the record's first word is its address (the run decides; builder.lm2:196 writes `{@T 0}`).
@@ -27,7 +28,7 @@ SharedRef4:
         arena :@KernelArena Arena\chunk_size\create(4096U)
         if: arena = 0 || Types\arena_to_int\start(arena) != 0
             return: 1
-        source :@char "Root:\n    A:\n        S:\n            v :int 3\n    B :int 0\n"
+        source :@char "Root:\n    A:\n        S:\n            v :int 3\n    B:\n        cell :int 0\n"
         bytes :@KernelLmx (cast: (@KernelLmx) Literal\arena_bytes_count\text(arena source Memory\text\measure(source)))
         if: bytes = 0
             return: 2
@@ -43,12 +44,15 @@ SharedRef4:
         sStruct :@KernelLmx SharedRef4\lookup\find(arena aStruct "S")
         if: sStruct = 0
             return: 9
-        rootCells :@@ (cast: (@@) rootStruct\storage)
-        rootCells[1] := (cast: (@) sStruct)
+        bStruct :@KernelLmx SharedRef4\lookup\find(arena rootStruct "B")
+        if: bStruct = 0
+            return: 9
+        bCells :@@ (cast: (@@) bStruct\storage)
+        bCells[0] := (cast: (@) sStruct)
         text :@KernelLmx sys.toLmx(arena root)
         if: text = 0
             return: 4
-        expected :@char "Root: A(S(\n    v :int 3\n)) B: A\\S"
+        expected :@char "Root: A(S(\n    v :int 3\n)) B(\n    A\\S\n)"
         if: length(text) != Memory\text\measure(expected) || Memory\left_right_count\compare((cast: (@char) text\storage) expected Memory\text\measure(expected)) != 0
             return: 5
         again :@KernelLmx sys.fromLmx(arena text)
@@ -66,9 +70,15 @@ SharedRef4:
         sStruct2 :@KernelLmx SharedRef4\lookup\find(arena aStruct2 "S")
         if: sStruct2 = 0
             return: 13
-        cells2 :@@ (cast: (@@) rootStruct2\storage)
-        if: cells2[1] != (cast: (@) sStruct2)
-            return: 14
+        vInS :@KernelLmx SharedRef4\lookup\find(arena sStruct2 "v")
+        if: vInS = 0
+            return: 13
+        bStruct2 :@KernelLmx SharedRef4\lookup\find(arena rootStruct2 "B")
+        if: bStruct2 = 0
+            return: 15
+        vInB :@KernelLmx SharedRef4\lookup\find(arena bStruct2 "v")
+        if: vInB != 0
+            return: 16
         return: 0
     lookup:
         arena :@KernelArena

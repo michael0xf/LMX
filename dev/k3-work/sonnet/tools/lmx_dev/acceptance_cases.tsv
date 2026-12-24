@@ -588,5 +588,16 @@ post_ends_native	post_ends_native.lm2	PostEndsNative\turn	0	the same where the m
 post_ends_turn	post_ends_turn.lm2	PostEndsTurn\turn	0	a method called by a letter ends the turn: its asker's wait is closed
 pointer_field_initial	pointer_field_initial.lm2	PointerFieldInitial\run	0	a pointer field with the address of a Model for its initial value
 type_from_actual	type_from_actual.lm2	TypeFromActual\run	0	packages: numbers; T :lmx taken from the actual: 0.5 is decimal (:181), a Structure address, a field of DATA, an Array, a text; a method for each TYPE (:607)
+array_pointer	../programs/array_pointer.lm2	ArrayPointer\run	0	a pointer to an Array is a pointer place: rebound by @u, another pointer and 0, copied into by an Array value, an input @[]int shares
+array_pointer_refused	../programs/array_pointer_refused.lm2	ArrayPointerRefused\run	refused:11	an Array place takes no pointer to an Array
+collect_waits	collect_waits.lm2	CollectWaits\run	0	a post that waits keeps its handlers through a collection
+array_links_copy	array_links_copy.lm2	ArrayLinksCopy\run	0	a Structure named in a list of links is its graph node; an Array of Structures copied from another takes its length
 iterate_book	iterate_book.lm2	IterBookHeader\run	0	`cycles\iterate:` of the book: a declaration and a body handed to a method, `throw: Stop` from the declaration caught by its `catch:`
 iterate_twice	iterate_twice.lm2	IterTwiceHeader\run	0	the same called twice from one activation
+decimal_text	decimal_text.lm2	DecimalText\run	0	packages: numbers; a decimal to its text by the library
+decimal_field	decimal_field.lm2	DecimalField\run	0	packages: numbers; a written value of a decimal field is a record of the bytes decNumber makes, 60 spellings
+decimal_print	decimal_print.lm2	DecimalPrintCheck\run	0	a graph with decimal fields printed and read back to the same bytes, no library
+interpreter_decimal	../programs/interpreter_decimal.lm2	-	0	packages: numbers; decimal in the interpreter: locals, an input, a result, the signs, a made Thread
+interpreter_decimal_refused	../programs/interpreter_decimal_refused.lm2	-	0	packages: numbers; what a decimal does not take in the interpreter is refused in words
+interpreter_decimal_no_package	../programs/interpreter_decimal_no_package.lm2	-	0	a decimal in the interpreter with no package of numbers: refused by the library, the program goes on
+iterate_named	iterate_named.lm2	IterBookNamed\run	0	the book's named form `iteration := (item :int ...), body := (...)`: the same two arguments

@@ -1,0 +1,133 @@
+include: "<stddef.h>"
+
+# A CALL CARRIED BY A LETTER (kernel/exchange.lm2; html/LMX_semantics 15.11): two Threads made by hand, the asker and its child, on one lane, each current in its turn. A call by names with a positional actual and its
+# value back to the answers; a method that gives no value; a call whose outcome nobody wants; a method that is not there, an actual too many; two waits answered out of order; a reply to a wait that is gone
+ExchangeCheck:
+    import: @layout
+    # the answers of a post, as the translator will write them: ordinary calls with the value as the one positional actual
+    answered:
+        graph :@KernelLmx
+        value :@byte
+        return: int
+        both:
+            # the two places of the asker's graph: how many replies came, and the value of the last, -1 where it had none
+            places :@@ (cast: (@@) graph\storage)
+            seen :@int (cast: (@int) places[0])
+            last :@int (cast: (@int) places[1])
+            seen@ := seen@ + 1
+            last@ := -1
+            if: value != 0
+                last@ := (cast: (@int) value)@
+            return: 0
+    place:
+        item :@KernelLmx
+        index :size_t
+        return: int
+        # what the asker's graph holds there
+        held:
+            return: (cast: (@int) ((cast: (@@) Thread\item_to_ref_lmx\graph(item)\storage))[index])@
+    thread:
+        canonical :@KernelArena
+        source :@char
+        return: @KernelLmx
+        # a Thread on an arena of its own with the graph of the text
+        made:
+            own :@KernelArena Message\canonical_chunk_size\open(canonical 4096U)
+            if: own = 0
+                return: 0
+            graph :@KernelLmx L1Graph\arena_bytes_count\read(own source Memory\text\measure(source))
+            if: graph = 0
+                return: 0
+            return: Thread\arena_graph_limit\create(own graph (cast: (ulong) -1))
+    ask:
+        @KernelLmx: from to
+        first :@char
+        second :@char
+        actuals :int
+        wait :ulonglong
+        return: int
+        # the letter of `to\first\second(5 …)`, actuals of them
+        posted:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(from)
+            donor :@KernelArena Message\canonical_chunk_size\open(Types\arena_to_ref_KernelArena\canonical(arena), arena\chunk_size)
+            path :@KernelLmx Graph\arena_parent_count\create(donor 0 2U)
+            inputs :@KernelLmx Graph\arena_parent_count\create(donor 0 (cast: (size_t) actuals))
+            if: path = 0 || inputs = 0
+                return: 1
+            names :@@ (cast: (@@) path\storage)
+            names[0] := (cast: (@) Literal\arena_bytes_count\text(donor first Memory\text\measure(first)))
+            names[1] := (cast: (@) Literal\arena_bytes_count\text(donor second Memory\text\measure(second)))
+            given :@@ (cast: (@@) inputs\storage)
+            at :int 0
+            five :int 5
+            while: at < actuals
+                given[at] := (cast: (@) Records\arena_description_source\write(donor, Types\arena_to_ref_lmx\integer(donor), @five))
+                at := at + 1
+            return: Exchange\arena_from_to_payload_donor\posted(arena from to Exchange\arena_kind_wait_path_inputs_value\payload(donor Exchange\kinds\call wait path inputs 0) donor)
+    turn:
+        item :@KernelLmx
+        return: int
+        # one letter taken and served, as the turn of a Thread will do it; -1 where the box is empty
+        one:
+            before :@KernelLmx Thread\ref_lmx\current()
+            Thread\item\make_current(item)
+            letter :@KernelLmx ThreadMail\item_queue_to_ref_lmx\take(item Post\lane\inbox)
+            answer :int -1
+            if: letter != 0
+                kind :int Exchange\letter_to_int\kind(letter)
+                answer := -2
+                if: kind = Exchange\kinds\call
+                    answer := Exchange\call\run(letter)
+                if: kind = Exchange\kinds\reply
+                    answer := Exchange\reply\run(letter)
+            Thread\item\make_current(before)
+            return: answer
+    ---
+    return: int
+    run:
+        canonical :@KernelArena Message\chunk_size\open(4096U)
+        asker :@KernelLmx ExchangeCheck\thread\made(canonical "count :int 0\nlast :int 0\n")
+        worker :@KernelLmx ExchangeCheck\thread\made(canonical "Box:\n    count :int 0\nadd:\n    by :int\n    return: int\n    to:\n        Box\\count := Box\\count + by\n        return: Box\\count\nclear:\n    run:\n        Box\\count := 0\n")
+        if: asker = 0 || worker = 0
+            return: 1
+        arena :@KernelArena Thread\item_to_ref_KernelArena\arena(asker)
+        if: Thread\arena_parent_child\add(arena asker worker) != Thread\status\ok
+            return: 2
+        answers :@Exchange\Answers @(ExchangeCheck\answered\both)
+        ulonglong:
+            one := Exchange\arena_answers\wait(arena answers)
+            two := Exchange\arena_answers\wait(arena answers)
+            three := Exchange\arena_answers\wait(arena answers)
+        if: one = 0ULL || two = one || three = two
+            return: 3
+        # a call and its value
+        if: ExchangeCheck\ask\posted(asker worker "add" "to" 1 one) != 0 || ExchangeCheck\turn\one(worker) != 0 || ExchangeCheck\turn\one(asker) != 0
+            return: 4
+        if: ExchangeCheck\place\held(asker 0U) != 1 || ExchangeCheck\place\held(asker 1U) != 5
+            return: 5
+        # nobody wants the outcome: the call is made, nothing comes back
+        if: ExchangeCheck\ask\posted(asker worker "add" "to" 1 0ULL) != 0 || ExchangeCheck\turn\one(worker) != 0 || ExchangeCheck\turn\one(asker) != -1
+            return: 6
+        # two waits, the later answered first: 15 for three, then clear, which gives no value, for two
+        if: ExchangeCheck\ask\posted(asker worker "add" "to" 1 three) != 0 || ExchangeCheck\ask\posted(asker worker "clear" "run" 0 two) != 0
+            return: 7
+        if: ExchangeCheck\turn\one(worker) != 0 || ExchangeCheck\turn\one(asker) != 0 || ExchangeCheck\place\held(asker 0U) != 2 || ExchangeCheck\place\held(asker 1U) != 15
+            return: 8
+        if: ExchangeCheck\turn\one(worker) != 0 || ExchangeCheck\turn\one(asker) != 0 || ExchangeCheck\place\held(asker 0U) != 3 || ExchangeCheck\place\held(asker 1U) != -1
+            return: 9
+        # the wait is gone: a late reply calls nothing
+        if: ExchangeCheck\ask\posted(asker worker "add" "to" 1 one) != 0 || ExchangeCheck\turn\one(worker) != 0 || ExchangeCheck\turn\one(asker) != 0 || ExchangeCheck\place\held(asker 0U) != 3
+            return: 10
+        # what the recipient refuses: no such method, an actual too many, one too few; the Thread goes on
+        if: ExchangeCheck\ask\posted(asker worker "add" "nobody" 1 one) != 0 || ExchangeCheck\turn\one(worker) != Exchange\served\refused
+            return: 11
+        if: ExchangeCheck\ask\posted(asker worker "add" "to" 2 one) != 0 || ExchangeCheck\turn\one(worker) != Exchange\served\refused
+            return: 12
+        if: ExchangeCheck\ask\posted(asker worker "add" "to" 0 one) != 0 || ExchangeCheck\turn\one(worker) != Exchange\served\refused
+            return: 13
+        four :ulonglong Exchange\arena_answers\wait(arena answers)
+        if: ExchangeCheck\ask\posted(asker worker "add" "to" 1 four) != 0 || ExchangeCheck\turn\one(worker) != 0 || ExchangeCheck\turn\one(asker) != 0 || ExchangeCheck\place\held(asker 1U) != 10
+            return: 14
+        Platform\text\line("exchange: PASS")
+        return: 0
+end: ExchangeCheck

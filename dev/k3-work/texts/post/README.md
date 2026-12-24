@@ -80,6 +80,15 @@ A letter is what it is today: a Message on a donor arena whose graph is the enve
 4. The waits of a turn that failed go with its staging. The timeout starts at the boundary that publishes, not at the line of the `post:`.
 5. A Structure as an actual: refused by its name, not written yet, in the first slice.
 
+## Written (22:10): `kernel/exchange.lm2`, `tests/exchange.lm2`, `apply_layout.py`; run on the Mac over f472c8b6b, not yet in kernel-3
+
+Two Threads made by hand, each current in its turn on one lane: a call by names with an actual and its value back to the answers; a method with no value; a call whose outcome nobody wants, and nothing comes back; two waits answered out of order; a reply to a wait that is gone changes
+nothing; no such method, an actual too many, one missing: refused in words, and the Thread serves the next letter.
+
+- The answers get the graph of the sender as their first input: a method that reads the program's graph must be handed it, and its address could not be taken otherwise.
+- NOT YET: the native row (the call goes by the interpreter alone); actuals by name; the staging: the letter goes into the box at once and not at the boundary of the turn; `undelivered` (a refusal is said on the output of the recipient).
+- Found: the interpreter does not write to a bare name of an outer level, `count := count + by`; `Box\count := …` is right. For mac-sonnet.
+
 ## The order
 
 1. ~~The forms refused by their own names~~ Done already: 15, «call_method post», «call_method send», «call_method receive». The wrong words that haiku and coder saw came of the NAME `Service`, which is a Structure of the kernel at the same root (opus has it).

@@ -183,3 +183,41 @@ rows (one with the bit 1), post_form 10 (three with the bit 1), post_native_made
 both), book_e087 5 (one bit 2). **So the cost is small and the entries go in share 1 as one thing.**
 **A fact beside it, not judged here:** no row of the kernel has the bit 4 (a declared failure): no `takes` in the
 table is above 3. Whether a method that declares `throws` has a row at all is fifth's to look at.
+
+## A reference to a method: one identity, and where compiled code departs from it (24 Dec; from mac-opus's facts; D; nothing run)
+
+**The sentences.** html/LMX_semantics.en.md:1881 «`p :@ @method` declares a pointer to the known method Structure
+without calling it»; :869 «A pointer variable calls its stored target. Two pointers holding the same C address use
+the same parent»; :97 «A reference keeps the identity of its target»; :861 «A callable is an ordinary Structure
+selected for execution»; 15.3.3 (`sys.toLmx` «also saves that Thread arena's tables, including call tables and
+native descriptors»). The author, 20 December: «компилированные методы это просто проекция исполняемых частей графа».
+**So the language's rule:** a reference to a method holds the address of its Structure. Its native code is found
+FROM the Structure (its row); it is not what the reference holds.
+**Today (mac-opus's fact; walk.lm2 about :9806):** in compiled code a path that names a method without calling it is
+«written as the address of its C function», and a method with hidden formals as the address of its entry. The
+interpreter gave the node; the two share records, and compiled code jumped into the graph. mac-opus made the two
+agree by the TYPE of the pointer: a method or signature pointer that becomes `@` carries machine code, `@KernelLmx`
+carries the node. That stands as the state of today.
+**Why the compiled side is the one that departs (D):** with machine code in the cell, (1) `sys.toLmx` cannot spell
+the record that holds it without a table back from code to Structure; (2) a recompilation at `endturn` removes the
+old native code whole (the author, 20 December), and every stored address of it is dead, while the Structure's
+address stays; (3) one method has two addresses, by the TYPE through which it was taken, and which of the two a
+bare `@(G\take)` is must be GUESSED from the Structure's content (`is_method`, `holds_code`), though any Structure
+may be called (:861). With the Structure's address in the cell none of the three arises and nothing is guessed.
+**What it costs and when:** a call through a reference loads the entry from the Structure's row and then calls: one
+load more. A C door whose parameter is a function pointer takes the entry from the row at the call. This is the
+same table of rows that share 1 widens; it is a share of its own after share 1, and speed measures first (how many
+calls through a reference the kernel's ready C makes on a hot path, and what the load costs). Until then: both
+sides agree by the pointer's TYPE, and the guess that remains is a known gap, not a rule.
+
+## A lent turn: the rule restated (24 Dec; I had it too narrow)
+
+15.5.1 (:2891-2893): «at most one active turn»; «receive turns from its parent or platform … its turns do not
+overlap». The invariant is ONE WORKER IN AN ARENA AT A TIME, and a collection only at the end of a turn of the
+arena's own Thread. Two lawful shapes: (1) the borrower runs its own turn in its own arena on the lender's OS
+thread; (2) the lender hands over its arena WITH the turn and takes no step until both come back, which is the
+hand-over of an arena by a letter done in place, and is what an interpreter's double is to the actor it runs (the
+author, 18 December: «запускает много своих независимых дублей для кажого интерпретуемого актора»). The tool's short
+way to the interpreter (tool.lm2:818, interpreter.lm2:4253-4260, `ground` = the lender's arena) is shape (2) and is
+right as designed, given that the lent step ends without a collection. Withdrawn: my sentence «its runner never
+works in the lender's arena».

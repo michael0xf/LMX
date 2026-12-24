@@ -20,6 +20,30 @@ immutable:
             done :int 0
             refused :int 1
             memory :int 2
+        # THE TURNS OF THE ROOT. Every other Thread is stepped by its lane, whose Turn finish sends the letters and whose body takes one; the CODE of the root is called by `main` (stub.lm2), which asks this method through
+        # KernelArena exchange. end 1: the letters of the turn that is over leave. end 0: one letter of the box is served, a turn of its own (15.5.1), and what it laid leaves; 1 where there was one
+        Turned :: @(Exchange\item_end)
+        item_end:
+            item :@KernelLmx
+            end :int
+            return: int
+            turned:
+                arena :@KernelArena Thread\item_to_ref_KernelArena\arena(item)
+                if: end != 0
+                    Exchange\arena_item_success\boundary(arena item 1)
+                    return: 0
+                letter :@KernelLmx ThreadMail\item_queue_to_ref_lmx\take(item Post\lane\inbox)
+                if: letter = 0
+                    return: 0
+                outcome :int Exchange\served\done
+                kind :int Exchange\letter_to_int\kind(letter)
+                if: kind = Exchange\kinds\call
+                    outcome := Exchange\call\run(letter)
+                if: kind = Exchange\kinds\reply
+                    outcome := Exchange\reply\run(letter)
+                Exchange\arena_item_success\boundary(arena item (cast: (int) (outcome != Exchange\served\memory)))
+                return: 1
+        ---
         arena_kind_wait_path_inputs_value:
             arena :@KernelArena
             kind :int
@@ -54,6 +78,7 @@ immutable:
                 if: ask = 0
                     return: 0
                 ask\to := to
+                arena\exchange := (cast: (@) @(Exchange\item_end\turned))
                 ask\donor := Message\canonical_chunk_size\open(Types\arena_to_ref_KernelArena\canonical(arena), arena\chunk_size)
                 if: ask\donor != 0
                     ask\path := Graph\arena_parent_count\create(ask\donor 0 names)

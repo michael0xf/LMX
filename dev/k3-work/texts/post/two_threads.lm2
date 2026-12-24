@@ -1,7 +1,7 @@
-# A PROGRAM WITH A SECOND THREAD OF ITS OWN, by the language alone (html/LMX_semantics 15.5, 15.11, 17.7; the author, 23 December: `worker :@Thread sys.thread(@Counter)`): the program makes a Thread of Counter, asks it
-# twice in two turns and takes the answers. `\count` of the Thread lives over its two turns, for each letter is a turn of its own; the Counter of the program is not touched, for the Thread has a copy.
-# Exit 0: 6 and then 12 have come, and Counter\count here is still 0; else the number of the check
-Counter:
+# A PROGRAM WITH A SECOND THREAD OF ITS OWN, by the language alone (html/LMX_semantics 15.5, 15.11, 17.7; the author, 23 December: `worker :@Thread sys.thread(@Counter)`): the program makes a Thread of TwoCounter, asks it
+# twice and takes the answers in its next turns. `\count` of the Thread lives over its two turns, for each letter is a turn of its own; the TwoCounter of the program is not touched, for the Thread has a copy.
+# Exit 0: both answers have come, the last is 12, and TwoCounter\count here is still 0; else the number of the check
+TwoCounter:
     count :int 0
     add:
         by :int
@@ -9,44 +9,42 @@ Counter:
         to:
             \count := \count + by
             return: \count
-Shown:
+TwoShown:
     last :int 0
     calls :int 0
     take:
         value :int
         accept:
-            Shown\last := value
-            Shown\calls := Shown\calls + 1
-Main:
+            TwoShown\last := value
+            TwoShown\calls := TwoShown\calls + 1
+TwoThreads:
     import: @layout
-    asked :int 0
     turns :int 0
-    worker :@KernelLmx 0
     return: int
-    # one turn of the program: the first makes the Thread and asks, the next ones wait for the answer to the last question
+    # one turn of the program: the first makes the Thread and asks it twice, the next ones look whether both answers have come
     turn:
-        Main\turns := Main\turns + 1
-        if: Main\turns > 100000
+        TwoThreads\turns := TwoThreads\turns + 1
+        if: TwoThreads\turns > 100000
             return: 9
-        if: Main\asked = 0
-            Main\worker := sys.thread(@Counter)
-            if: Main\worker = 0
+        if: TwoThreads\turns = 1
+            worker :@KernelLmx sys.thread(@TwoCounter)
+            if: worker = 0
                 return: 1
-        if: Shown\calls = Main\asked && Main\asked < 2
             post:
                 ask:
-                    Main\worker\add\to(6)
+                    worker\add\to(6)
                 answer:
-                    Shown\take\accept
-            Main\asked := Main\asked + 1
-            if: Shown\calls = 1 && Shown\last != 6
-                return: 2
+                    TwoShown\take\accept
+            post:
+                ask:
+                    worker\add\to(6)
+                answer:
+                    TwoShown\take\accept
+        if: TwoShown\calls < 2
             sys.endturn()
-        if: Shown\calls < 2
-            sys.endturn()
-        if: Shown\last != 12
+        if: TwoShown\last != 12
             return: 3
-        if: Counter\count != 0
+        if: TwoCounter\count != 0
             return: 4
         return: 0
-Main\turn()
+end: TwoThreads

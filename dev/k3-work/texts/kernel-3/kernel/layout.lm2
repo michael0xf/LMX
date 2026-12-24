@@ -250,6 +250,8 @@ immutable:
             # the letters that leave at the end of this turn (ExchangeLeaving), in their order
             leaving :@
             leaving_last :@
+            # how the turns of the program's own Thread exchange letters (Exchange item_end turned), laid by its first `post:`: a program that writes none has 0 here, and nothing of the exchange is in it
+            exchange :@
             # the open text door of the program (DoorInput, kernel/door.lm2); 0 till its first `Door\answered()`
             door :@
             # the one of them that a constant is being counted for (Fold agreed): the widths of the operation are that platform's. 0 at every other time: this machine's

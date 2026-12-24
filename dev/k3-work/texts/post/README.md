@@ -110,10 +110,16 @@ call it; an actual whose TYPE is another on another platform.
 
 Not yet: the interpreter; the native row at the recipient; the Thread that is asked made by `sys.thread` (fifth, 90475958b).
 
-## The whole program: `two_threads.lm2` (written, NOT RUN: it needs sys.thread and `post:` in one tree, join163)
+## The whole program: `two_threads.lm2`; TWO REAL THREADS HAVE RUN (22:45)
 
-Three things it asks of the tree. 1. **Who takes a reply for a Thread that has CODE?** The root's CODE begins again at each turn, and a letter in its box is an input of a turn (15.5.1: «A turn consumes at most one admitted input»); I take it that a turn which finds a letter serves it, and the CODE begins at the next.
-Asked of fifth. 2. The first step of an `ask` that is itself a path, `Main\worker\add\to(6)`: my form takes the first name alone for the Thread; it has to take the longest path that ends in a place of a pointer TYPE. 3. A pointer kept in the graph between turns, `Main\worker`.
+The program makes a Thread of Counter, asks it twice in its first turn and takes the answers in the next ones: exit 0, the last answer 12, the program's own Counter still 0. On the Mac, over 2716ce893 with fifth's `Thread made_to_ref_lmx of` called by hand (`sys.thread(@Counter)` itself needs the tree of join163), and with
+the count under a path, `Box\count`: `\count := \count + by` is refused by the interpreter, «a path of one step is not interpreted yet», mac-sonnet has it.
+
+**The turns of the ROOT** (stub.lm2 `again` and `finish`, agreed with fifth): the letters of a turn that is over leave; then one letter of the box is served, a turn of its own; then the CODE at its entry. A root that returns or sets `success` sends what it laid and ends. The start knows nothing of the exchange: the first `post:`
+that is formed lays the method in KernelArena `exchange`, so a program that writes none carries neither the exchange nor the interpreter for it. `apply_root.py` lays the three files.
+
+Found, for others: a field of DATA that is a pointer with a first value, `worker :@KernelLmx 0`, is not written yet in the translator («the field is a declaration that is not one record»), so a Thread cannot be kept in the program's graph from turn to turn; the first step of an `ask` that is itself a path (`Main\worker\add\to(6)`)
+takes the first name alone for the Thread.
 
 ## The order
 

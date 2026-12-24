@@ -1,5 +1,5 @@
 """The files of a folder that a case needs: the file of its entry, and every file of the folder that defines a module that a file
-taken names (comment lines are no use). usage: case_closure.py <the folder> <the first file's name> [<the folder of a library, whose modules it takes too>]"""
+taken names (comment lines and strings are no use). usage: case_closure.py <the folder> <the first file's name> [<the folder of a library, whose modules it takes too>]"""
 import os
 import pathlib
 import re
@@ -11,7 +11,9 @@ MODIFIERS = ("const", "context", "required", "immutable", "independent", "uninit
 
 def code(path):
     text = path.read_text(encoding="utf-8", errors="replace")
-    return "\n".join(line for line in text.split("\n") if not line.lstrip().startswith("#"))
+    kept = "\n".join(line for line in text.split("\n") if not line.lstrip().startswith("#"))
+    # a source held as a string by a test is a value, not code: the modules it names are its own
+    return re.sub(r'"(?:[^"\\\n]|\\.)*"', '""', kept)
 
 
 def closure(folder, first, library=None):

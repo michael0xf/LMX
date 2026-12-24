@@ -1,3 +1,26 @@
+# The package `sqlite` (24 December 2026, by opus's order)
+
+A program names it in its recipe, `packages: sqlite`, and reaches it by the dot: `Sqlite.path_to_ref\opened("shop.db")`.
+
+**To lay:**
+
+- `libraries/sqlite/sqlite.lm2` into `lmx-dev/libraries/sqlite/`;
+- `vendor/lmx_sqlite3.c` into `third_party/lmx_c99_compact/vendor/sqlite3/`, beside the unchanged sqlite3.c, as lmx_decquad.c stands beside decNumber;
+- the three programs into `lmx-dev/kernel-3/programs/`, two rows from ACCEPTANCE-ROWS.tsv (`owner.lm2` has none yet, see below);
+- the acceptance and the tools: `-I$LMX_LIBRARIES/sqlite3` beside `-I$LMX_LIBRARIES/decnumber`, and `-lm` on Linux. The module takes its C by `include: "<lmx_sqlite3.c>"`, only where a method of it is reached, as `Decimal` does; so no `sources:` is needed.
+
+**The methods** (a group for each signature): `path_to_ref opened`; `db_to_int closed, changed, code`; `db_to_ref_char message`; `db_text_to_int run`; `db_text_to_ref prepared`; `statement_to_int next, again, finished, columns`; `statement_place_int|longlong|double|text_to_int bound`; `statement_column_to_int value, empty`; `statement_column_to_longlong|double|ref_char value`. A text comes back as a copy in the arena of the current Thread. A connection belongs to the Thread that opened it.
+
+**It leans on** the zero behind a text (../interpreted, join188): the copy is given as `@char`.
+
+**Tried on the Mac** over my sources of ../pointers: `purchases.lm2` 0. With fifth's native letters (c56df07eb) and one mend of theirs: `two_threads.lm2` 0, five times of five, 60 letters, the sum right. By the door an agent opens the database itself and counts its rows. Generations and the table were not run: no file of the kernel changes. Linux and Windows have run the C alone, not a program of LMX.
+
+**`owner.lm2`** is the shape wanted most: the Thread `Store` opens the connection and keeps it in its own Structure. It does not run yet: a copied method that reads its own Structure is interpreted, and there no name of the kernel or of a package is found. It waits for fifth's next step and is a case for it.
+
+**Not there**: a `decimal` or a blob as a value; the rows of a question by `for:`.
+
+---
+
 # SQLite by TinyCC (24 December 2026)
 
 The source: `third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c`, 3.54.1, as it is, nothing changed. `try.c DATABASE`: makes a database, writes two rows, closes it, opens it again and reads them. It removes the file DATABASE first.
@@ -21,10 +44,10 @@ The two last machines are haiku's: dev/k3-work/haiku/sqlite/RESULT.md, a012e250d
 
 **`lmx_sqlite3.c`** is what the package would compile: the unchanged sqlite3.c with every switch inside, and for Windows by TinyCC the missing names. The build then needs no switch:
 
-    tcc -I third_party/lmx_c99_compact/vendor/sqlite3 -c -o w.o dev/k3-work/texts/sqlite/lmx_sqlite3.c
+    tcc -I third_party/lmx_c99_compact/vendor/sqlite3 -c -o w.o dev/k3-work/texts/sqlite/vendor/lmx_sqlite3.c
     tcc -I third_party/lmx_c99_compact/vendor/sqlite3 -o try dev/k3-work/texts/sqlite/try.c w.o -lm
     ./try t.db
 
-On the Mac it gives threadsafe=2 and both rows, 0. On Windows it is not tried yet.
+On the Mac it gives threadsafe=2 and both rows, 0. Linux and Windows by haiku, f8c042674: built with no switch and run, threadsafe=2, both rows, 0 (Linux 1.69 s to compile, needs `-lm`; Windows 2.16 s, a program of 1 398 272 bytes, 0.10 s, 4.6 MiB).
 
 Proposed for the package: the second row. `THREADSAFE=2` lets several Threads use SQLite, each its own connection; a connection belongs to one Thread, as an arena does.

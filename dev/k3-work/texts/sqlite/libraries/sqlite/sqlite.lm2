@@ -1,0 +1,145 @@
+include: "<stddef.h>"
+
+# A DATABASE IN A FILE, SQLite 3.54.1 (third_party, unchanged; opus, 24 December 2026). `packages: sqlite` in a recipe; the C is taken into a product only where a method here is reached.
+# A connection belongs to the Thread that opened it, as an arena does: no other Thread uses it. A `db` and a `statement` are addresses that SQLite gives and takes back: `closed` and `finished` end them, and nothing collects them.
+# A question with values goes by `prepared` and `bound`, never by a text put together from them: a value is then a value whatever stands in it.
+Sqlite:
+    import: @layout
+    # written into a product only where a method here is reached
+    include: "<lmx_sqlite3.c>"
+    path_to_ref:
+        const: path :@char
+        return: @
+        # the database of the file path, made where there is none; 0 where it cannot be opened. ":memory:" is one that no file holds
+        opened:
+            db :@c.sqlite3 0
+            if: c.sqlite3_open(path @db) != c.SQLITE_OK
+                c.sqlite3_close(db)
+                return: 0
+            return: (cast: (@) db)
+    db_to_int:
+        db :@
+        return: int
+        # 0 where the connection is ended, else SQLite's code: a statement that is not finished keeps it open
+        closed:
+            return: c.sqlite3_close((cast: (@c.sqlite3) db))
+        # how many rows the last insert, update or delete touched
+        changed:
+            return: c.sqlite3_changes((cast: (@c.sqlite3) db))
+        # SQLite's code of the last failure
+        code:
+            return: c.sqlite3_errcode((cast: (@c.sqlite3) db))
+    db_to_ref_char:
+        db :@
+        return: @char
+        # what SQLite says of the last failure
+        message:
+            return: Sqlite\text_to_ref_char\kept((cast: (@char) c.sqlite3_errmsg((cast: (@c.sqlite3) db))))
+    # a copy of a text of SQLite's in the arena of the current Thread, for SQLite's own lives only until its next step; 0 where memory is short
+    text_to_ref_char:
+        const: text :@char
+        return: @char
+        kept:
+            if: text = 0
+                return: ""
+            count :size_t Memory\text\measure(text)
+            if: count = 0U
+                return: ""
+            held :@KernelLmx (cast: (@KernelLmx) Literal\arena_bytes_count\text(Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current()) text count))
+            if: held = 0
+                return: 0
+            return: (cast: (@char) held\storage)
+    db_text_to_int:
+        db :@
+        const: text :@char
+        return: int
+        # the statements of text run one after another, what they give is passed over: 0, or SQLite's code of the first that failed
+        run:
+            return: c.sqlite3_exec((cast: (@c.sqlite3) db) text 0 0 0)
+    db_text_to_ref:
+        db :@
+        const: text :@char
+        return: @
+        # one statement, whose `?` wait for their values; 0 where SQLite refuses it (db_to_ref_char message)
+        prepared:
+            statement :@c.sqlite3_stmt 0
+            if: c.sqlite3_prepare_v2((cast: (@c.sqlite3) db) text -1 @statement 0) != c.SQLITE_OK
+                return: 0
+            return: (cast: (@) statement)
+    statement_to_int:
+        statement :@
+        return: int
+        # to the next row: 1 where it stands on one, 0 where there is none any more, -1 where it failed
+        next:
+            code :int c.sqlite3_step((cast: (@c.sqlite3_stmt) statement))
+            if: code = c.SQLITE_ROW
+                return: 1
+            if: code = c.SQLITE_DONE
+                return: 0
+            return: -1
+        # to its beginning, with the values it was given, to be run again
+        again:
+            return: c.sqlite3_reset((cast: (@c.sqlite3_stmt) statement))
+        finished:
+            return: c.sqlite3_finalize((cast: (@c.sqlite3_stmt) statement))
+        columns:
+            return: c.sqlite3_column_count((cast: (@c.sqlite3_stmt) statement))
+    # the value of the `?` number place, from 1: 0, or SQLite's code
+    statement_place_int_to_int:
+        statement :@
+        place :int
+        value :int
+        return: int
+        bound:
+            return: c.sqlite3_bind_int((cast: (@c.sqlite3_stmt) statement) place value)
+    statement_place_longlong_to_int:
+        statement :@
+        place :int
+        value :longlong
+        return: int
+        bound:
+            return: c.sqlite3_bind_int64((cast: (@c.sqlite3_stmt) statement) place value)
+    statement_place_double_to_int:
+        statement :@
+        place :int
+        value :double
+        return: int
+        bound:
+            return: c.sqlite3_bind_double((cast: (@c.sqlite3_stmt) statement) place value)
+    statement_place_text_to_int:
+        statement :@
+        place :int
+        const: value :@char
+        return: int
+        # SQLite takes a copy
+        bound:
+            return: c.sqlite3_bind_text((cast: (@c.sqlite3_stmt) statement) place value -1 c.SQLITE_TRANSIENT)
+    # the value in the column, from 0, of the row it stands on
+    statement_column_to_int:
+        statement :@
+        column :int
+        return: int
+        value:
+            return: c.sqlite3_column_int((cast: (@c.sqlite3_stmt) statement) column)
+        # 1 where the column holds nothing, SQL's NULL
+        empty:
+            return: (cast: (int) (c.sqlite3_column_type((cast: (@c.sqlite3_stmt) statement) column) = c.SQLITE_NULL))
+    statement_column_to_longlong:
+        statement :@
+        column :int
+        return: longlong
+        value:
+            return: c.sqlite3_column_int64((cast: (@c.sqlite3_stmt) statement) column)
+    statement_column_to_double:
+        statement :@
+        column :int
+        return: double
+        value:
+            return: c.sqlite3_column_double((cast: (@c.sqlite3_stmt) statement) column)
+    statement_column_to_ref_char:
+        statement :@
+        column :int
+        return: @char
+        # its characters, a copy that stays; an empty text where the column holds nothing
+        value:
+            return: Sqlite\text_to_ref_char\kept((cast: (@char) c.sqlite3_column_text((cast: (@c.sqlite3_stmt) statement) column)))

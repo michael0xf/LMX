@@ -1,0 +1,90 @@
+include: "<stdio.h>"
+
+# AN ACTOR OWNS THE DATABASE: the Thread `Store` opens the connection in its own turn and alone uses it; the root sends it purchases by letters and gets the count and the sum back. 0 where the sum is right.
+# With `Door.answered()` first an agent asks the same: `Totals\of\count()`
+Store:
+    db :@ 0
+    opened:
+        return: int
+        now:
+            if: Store\db != 0
+                return: 0
+            Store\db := Sqlite.path_to_ref\opened(":memory:")
+            if: Store\db = 0
+                return: 1
+            return: Sqlite.db_text_to_int\run(Store\db "create table purchase(price integer)")
+    add:
+        price :int
+        return: int
+        of:
+            if: Store\opened\now() != 0
+                return: -1
+            put :@ Sqlite.db_text_to_ref\prepared(Store\db "insert into purchase values(?)")
+            if: put = 0
+                return: -2
+            Sqlite.statement_place_int_to_int\bound(put 1 price)
+            done :int Sqlite.statement_to_int\next(put)
+            Sqlite.statement_to_int\finished(put)
+            if: done != 0
+                return: -3
+            return: price
+    sum:
+        return: int
+        of:
+            all :@ Sqlite.db_text_to_ref\prepared(Store\db "select sum(price) from purchase")
+            if: all = 0
+                return: -1
+            given :int -2
+            if: Sqlite.statement_to_int\next(all) = 1
+                given := Sqlite.statement_column_to_int\value(all 0)
+            Sqlite.statement_to_int\finished(all)
+            return: given
+Totals:
+    count :int 0
+    sum :int 0
+    of:
+        return: int
+        seen:
+            return: Totals\count
+        total:
+            return: Totals\sum
+    added:
+        price :int
+        one:
+            Totals\count := Totals\count + 1
+    summed:
+        total :int
+        all:
+            Totals\sum := total
+Shop:
+    store :@ 0
+    turn :int 0
+    return: int
+    of:
+        Shop\turn := Shop\turn + 1
+        if: Shop\turn = 1
+            Shop\store := sys.thread(@Store)
+            asked :@ Shop\store
+            i :int 1
+            while: i <= 100
+                post:
+                    ask:
+                        asked\add\of(i)
+                    answer:
+                        Totals\added\one
+                i := i + 1
+            sys.endturn()
+        if: Totals\count = 100 && Totals\sum = 0
+            asked :@ Shop\store
+            post:
+                ask:
+                    asked\sum\of()
+                answer:
+                    Totals\summed\all
+        if: Totals\sum = 0 && Shop\turn < 3000
+            sys.endturn()
+        c.printf("%d purchases, %d in all\n" Totals\count Totals\sum)
+        if: Totals\sum != 5050
+            return: 1
+        return: 0
+Shop\of()

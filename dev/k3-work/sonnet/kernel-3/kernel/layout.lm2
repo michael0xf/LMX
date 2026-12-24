@@ -1064,8 +1064,10 @@ immutable:
             # THE CALLER'S SIDE OF A PIECE (Walk state_slot_indent_text_to_int_piece): the statement being written; the actual of it that is a piece (0: none) and its number in the
             # unit; the pieces written so far, each the text of a group of its own that the unit places after the methods
             piece_statement :@@
-            piece_actual :@@
-            piece_number :size_t
+            piece_actuals :@@
+            piece_call_count :size_t
+            # 1 where the piece just written names the graph pointer
+            piece_graph :int
             piece_texts :@@
             piece_modules :@@
             piece_count :size_t, piece_room :size_t

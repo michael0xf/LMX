@@ -8740,6 +8740,14 @@ immutable:
                 if: field = Printer\field\frame
                     return: framed()
                 if: field = Printer\field\declaration
+                    # a declaration among the actuals of a statement is a piece the call takes: typed as the record that will stand there
+                    if: state\piece_statement != 0
+                        piece_held :@KernelLmx Walk\state_head_to_ref_lmx\pointed(state Names\arena_bytes_count\intern(state\arena "@KernelLmx" 10U))
+                        if: piece_held != 0
+                            out\sort := Operations\sorts\value
+                            out\type := piece_held
+                            state\rule := "a declaration handed to a call is the piece it calls"
+                            return: 0
                     return: Walk\state_form_to_int\note(state "declaration")
                 if: field = Printer\field\square
                     # what the square stands after is told by the shadow (state wanted)
@@ -8943,7 +8951,7 @@ immutable:
             # a group that wraps one expression is that expression; a group of several or of none is a form that is not written yet
             grouped:
                 inner :@KernelLmx (cast: (@KernelLmx) slot@)
-                if: length(inner) != 1U
+                if: length(inner) != 1U || (state\piece_statement != 0 && Printer\arena_place\field(state\arena (cast: (@@) inner\storage)) = Printer\field\declaration)
                     # in a statement that may hand a piece, a group of statements is typed as a pointer (the record that will stand there); a call that does not
                     # call that input is refused where it is written
                     if: state\piece_statement != 0 && length(inner) != 0U
@@ -9805,9 +9813,10 @@ immutable:
                     return: 2
                 return: 0
         ---
-        # THE CALLER'S SIDE OF A PIECE (dev/k3-actors/fable/ITERATE-SUPPLIED-CODE-20261224.md; slice 1, the first share: one piece at a call that is a statement of its own,
-        # no failures). The statement is written; where a piece was among its actuals, the lines of the context and the record are put before it, and the piece itself
-        # becomes a group of its own in the caller's module, whose method takes (context, failure) and names the caller's places through `lm_cells:`
+        # THE CALLER'S SIDE OF A PIECE (dev/k3-actors/fable/ITERATE-SUPPLIED-CODE-20261224.md; slice 1: pieces at a call that is a statement of its own, no failures). The
+        # statement is written; where pieces were among its actuals, the lines of their contexts and records are put before it, and each piece becomes a group of its own in
+        # the caller's module, whose method takes (context, failure) and names the caller's places through `lm_cells:`. A DECLARATION handed to the call (`item :int next()`)
+        # takes its place in the caller's frame: the pieces of this call name it, and the declaration's piece writes it
         state_slot_indent_text_to_int_piece:
             state :@WalkState
             slot :@@
@@ -9825,66 +9834,118 @@ immutable:
                     if: part != 0
                         call_frame := part
                 state\piece_statement := call_frame
-                state\piece_actual := 0
+                state\piece_call_count := 0U
                 outcome :int Walk\state_slot_indent_text_to_int\statement(state slot indent text)
                 state\piece_statement := 0
-                if: outcome != 0 || state\piece_actual = 0
+                handed :size_t state\piece_call_count
+                state\piece_call_count := 0U
+                if: outcome != 0 || handed = 0U
                     return: outcome
-                actual :@@ state\piece_actual
-                state\piece_actual := 0
-                number :size_t state\piece_number
                 arena :@KernelArena state\arena
-                state\piece_name_count := 0U
-                refused :int Walk\state_slot_to_int_piece\names(state actual 0U)
-                if: refused != 0
-                    return: refused
-                count :size_t state\piece_name_count
-                # the C name of the piece's method: that of `p` in the group `lm_piece_<N>` of the caller's module
+                actuals :@@ (cast: (@@) Memory\count_size\allocate(4U sizeof(@)))
+                if: actuals = 0
+                    return: 2
+                k :size_t 0U
+                while: k < handed
+                    actuals[k] := state\piece_actuals[k]
+                    k := k + 1U
+                first_number :size_t state\pieces_written + 1U - handed
                 module :@KernelLmx Walk\method_group_to_ref_lmx\of(state state\method)
                 while: module != 0 && module\parent != 0 && Walk\arena_rooted_to_int\module_level(arena module) = 0
                     module := module\parent
                 if: module = 0
                     return: Walk\state_form_to_int\note(state "a piece in a method of no module")
-                scratch :@LowerText LowerOut\to_ref_text\new()
-                if: scratch = 0
-                    return: 2
-                if: Walk\state_module_text_to_int\printed(state module scratch) != 0 || LowerOut\text_word_to_int\add(scratch "\\lm_piece_") != 0 || LowerOut\text_number_to_int\write(scratch number) != 0 || LowerOut\text_word_to_int\add(scratch "\\p") != 0
-                    return: 2
-                c_name :@char L1CName\name(0, 0U, 0U, scratch\bytes, scratch\used)
-                LowerOut\text_to_int\release(scratch)
-                if: c_name = 0
-                    return: 2
-                written :int Walk\state_slot_indent_text_to_int_piece_block\block(state actual number module)
-                if: written != 0
-                    Memory\address\free(c_name)
-                    return: written
-                state\piece_calls := 1
                 before :@LowerText LowerOut\to_ref_text\new()
                 if: before = 0
                     return: 2
-                if: count > 16U
-                    Memory\address\free(c_name)
-                    return: Walk\state_form_to_int\note(state "a piece that names more than sixteen places of its caller")
-                i :size_t 0U
-                if: count != 0U
+                # the declaration handed to the call: its place in the caller's frame, named by the pieces of this call
+                declared_name :@KernelLmx 0
+                declared_type :@KernelLmx 0
+                declared_number :size_t 0U
+                scope :@KernelLmx 0
+                k := 0U
+                while: k < handed
+                    decl :@@ Walk\state_slot_to_ref_ref_piece\declaration(state (cast: (@@) actuals[k]))
+                    if: decl != 0
+                        if: declared_name != 0
+                            return: Walk\state_form_to_int\note(state "two declarations handed to one call (slice 1)")
+                        declared_name := Names\arena_slot\lookup(arena decl)
+                        holder :@KernelLmx (cast: (@KernelLmx) decl@)
+                        members :@@ (cast: (@@) holder\storage)
+                        if: length(holder) != 3U || Printer\arena_place\field(arena members + 1) != Printer\field\atom
+                            state\wanted := declared_name
+                            return: Walk\state_form_to_int\note(state "a declaration handed to a call with no plain TYPE and one initializer (slice 1)")
+                        declared_type := Names\arena_slot\lookup(arena members + 1)
+                        declared_number := first_number + k
+                        scope := (cast: (@KernelLmx) call_frame@)
+                        if: LowerOut\text_count_to_int\spaces(before indent) != 0 || LowerOut\text_word_to_int\add(before "lm_it") != 0 || LowerOut\text_number_to_int\write(before declared_number) != 0 || LowerOut\text_word_to_int\add(before " :") != 0 || LowerOut\text_lmx_to_int\add(before declared_type) != 0 || LowerOut\text_word_to_int\add(before " 0\n") != 0
+                            return: 2
+                    k := k + 1U
+                k := 0U
+                while: k < handed
+                    actual :@@ (cast: (@@) actuals[k])
+                    number :size_t first_number + k
+                    decl_cell :@@ Walk\state_slot_to_ref_ref_piece\declaration(state actual)
+                    state\piece_name_count := 0U
+                    named_from :@@ actual
+                    if: decl_cell != 0
+                        inside :@KernelLmx (cast: (@KernelLmx) decl_cell@)
+                        named_from := (cast: (@@) inside\storage) + 2
+                        added :int Walk\state_name_to_int_piece\add(state declared_name 0)
+                        if: added != 0
+                            return: added
+                    refused :int Walk\state_slot_to_int_piece\names(state named_from 0U declared_name)
+                    if: refused != 0
+                        return: refused
+                    count :size_t state\piece_name_count
+                    if: count > 15U
+                        return: Walk\state_form_to_int\note(state "a piece that names more than fifteen places of its caller")
+                    # the C name of the piece's method: that of `p` in the group `lm_piece_<N>` of the caller's module
+                    scratch :@LowerText LowerOut\to_ref_text\new()
+                    if: scratch = 0
+                        return: 2
+                    if: Walk\state_module_text_to_int\printed(state module scratch) != 0 || LowerOut\text_word_to_int\add(scratch "\\lm_piece_") != 0 || LowerOut\text_number_to_int\write(scratch number) != 0 || LowerOut\text_word_to_int\add(scratch "\\p") != 0
+                        return: 2
+                    c_name :@char L1CName\name(0, 0U, 0U, scratch\bytes, scratch\used)
+                    LowerOut\text_to_int\release(scratch)
+                    if: c_name = 0
+                        return: 2
+                    i :size_t 0U
                     if: LowerOut\text_count_to_int\spaces(before indent) != 0 || LowerOut\text_word_to_int\add(before "lm_cx") != 0 || LowerOut\text_number_to_int\write(before number) != 0 || LowerOut\text_word_to_int\add(before " :lm_context\n") != 0
                         return: 2
-                    if: LowerOut\text_count_to_int\spaces(before indent) != 0 || LowerOut\text_word_to_int\add(before "lm_cp") != 0 || LowerOut\text_number_to_int\write(before number) != 0 || LowerOut\text_word_to_int\add(before " :@lm_context @lm_cx") != 0 || LowerOut\text_number_to_int\write(before number) != 0 || LowerOut\text_char_to_int\put(before '\n') != 0
+                    if: LowerOut\text_count_to_int\spaces(before indent) != 0 || LowerOut\text_word_to_int\add(before "lm_cp") != 0 || LowerOut\text_number_to_int\write(before number) != 0 || LowerOut\text_word_to_int\add(before " :@lm_context @lm_cx") != 0 || LowerOut\text_number_to_int\write(before number) != 0 || LowerOut\text_word_to_int\add(before "\n") != 0
                         return: 2
-                while: i < count
-                    if: LowerOut\text_count_to_int\spaces(before indent) != 0 || LowerOut\text_word_to_int\add(before "lm_cp") != 0 || LowerOut\text_number_to_int\write(before number) != 0 || LowerOut\text_word_to_int\add(before "\\a") != 0 || LowerOut\text_number_to_int\write(before i) != 0 || LowerOut\text_word_to_int\add(before " := (cast: (@) @") != 0 || LowerOut\text_name_to_int\add(before (cast: (@KernelLmx) state\piece_names[i])) != 0 || LowerOut\text_word_to_int\add(before ")\n") != 0
+                    while: i < count
+                        held :@KernelLmx (cast: (@KernelLmx) state\piece_names[i])
+                        if: LowerOut\text_count_to_int\spaces(before indent) != 0 || LowerOut\text_word_to_int\add(before "lm_cp") != 0 || LowerOut\text_number_to_int\write(before number) != 0 || LowerOut\text_word_to_int\add(before "\\a") != 0 || LowerOut\text_number_to_int\write(before i) != 0 || LowerOut\text_word_to_int\add(before " := (cast: (@) @") != 0
+                            return: 2
+                        if: declared_name != 0 && (cast: (@byte) held) = (cast: (@byte) declared_name)
+                            if: LowerOut\text_word_to_int\add(before "lm_it") != 0 || LowerOut\text_number_to_int\write(before declared_number) != 0
+                                return: 2
+                        else:
+                            if: LowerOut\text_name_to_int\add(before held) != 0
+                                return: 2
+                        if: LowerOut\text_word_to_int\add(before ")\n") != 0
+                            return: 2
+                        i := i + 1U
+                    if: LowerOut\text_count_to_int\spaces(before indent) != 0 || LowerOut\text_word_to_int\add(before "lm_rec") != 0 || LowerOut\text_number_to_int\write(before number) != 0 || LowerOut\text_word_to_int\add(before " :lm_record\n") != 0
                         return: 2
-                    i := i + 1U
-                if: LowerOut\text_count_to_int\spaces(before indent) != 0 || LowerOut\text_word_to_int\add(before "lm_rec") != 0 || LowerOut\text_number_to_int\write(before number) != 0 || LowerOut\text_word_to_int\add(before " :lm_record\n") != 0
-                    return: 2
-                if: LowerOut\text_count_to_int\spaces(before indent) != 0 || LowerOut\text_word_to_int\add(before "lm_rp") != 0 || LowerOut\text_number_to_int\write(before number) != 0 || LowerOut\text_word_to_int\add(before " :@lm_record @lm_rec") != 0 || LowerOut\text_number_to_int\write(before number) != 0 || LowerOut\text_char_to_int\put(before '\n') != 0
-                    return: 2
-                if: LowerOut\text_count_to_int\spaces(before indent) != 0 || LowerOut\text_word_to_int\add(before "lm_rp") != 0 || LowerOut\text_number_to_int\write(before number) != 0 || LowerOut\text_word_to_int\add(before "\\entry := (cast: (@) @") != 0 || LowerOut\text_word_to_int\add(before c_name) != 0 || LowerOut\text_word_to_int\add(before ")\n") != 0
-                    return: 2
-                Memory\address\free(c_name)
-                if: count != 0U
+                    if: LowerOut\text_count_to_int\spaces(before indent) != 0 || LowerOut\text_word_to_int\add(before "lm_rp") != 0 || LowerOut\text_number_to_int\write(before number) != 0 || LowerOut\text_word_to_int\add(before " :@lm_record @lm_rec") != 0 || LowerOut\text_number_to_int\write(before number) != 0 || LowerOut\text_word_to_int\add(before "\n") != 0
+                        return: 2
+                    if: LowerOut\text_count_to_int\spaces(before indent) != 0 || LowerOut\text_word_to_int\add(before "lm_rp") != 0 || LowerOut\text_number_to_int\write(before number) != 0 || LowerOut\text_word_to_int\add(before "\\entry := (cast: (@) @") != 0 || LowerOut\text_word_to_int\add(before c_name) != 0 || LowerOut\text_word_to_int\add(before ")\n") != 0
+                        return: 2
+                    Memory\address\free(c_name)
                     if: LowerOut\text_count_to_int\spaces(before indent) != 0 || LowerOut\text_word_to_int\add(before "lm_rp") != 0 || LowerOut\text_number_to_int\write(before number) != 0 || LowerOut\text_word_to_int\add(before "\\context := (cast: (@) @lm_cx") != 0 || LowerOut\text_number_to_int\write(before number) != 0 || LowerOut\text_word_to_int\add(before ")\n") != 0
                         return: 2
+                    written :int Walk\state_slot_indent_text_to_int_piece_block\block(state actual number module decl_cell declared_name declared_type scope)
+                    if: written != 0
+                        return: written
+                    if: state\piece_graph != 0
+                        if: LowerOut\text_count_to_int\spaces(before indent) != 0 || LowerOut\text_word_to_int\add(before "lm_cp") != 0 || LowerOut\text_number_to_int\write(before number) != 0 || LowerOut\text_word_to_int\add(before "\\a") != 0 || LowerOut\text_number_to_int\write(before count) != 0 || LowerOut\text_word_to_int\add(before " := (cast: (@) lm0_graph)\n") != 0
+                            return: 2
+                    k := k + 1U
+                state\piece_calls := 1
+                Memory\address\free(actuals)
                 # the statement goes after the lines made for it
                 tail :@LowerText LowerOut\to_ref_text\new()
                 if: tail = 0 || LowerOut\text_bytes_count_to_int\add(tail text\bytes + kept text\used - kept) != 0
@@ -9896,12 +9957,67 @@ immutable:
                 LowerOut\text_to_int\release(tail)
                 return: 0
         ---
+        # the declaration that an actual hands over: the actual itself, or the one member of the group the named form wraps it in; 0 for any other actual
+        state_slot_to_ref_ref_piece:
+            state :@WalkState
+            slot :@@
+            return: @@
+            declaration:
+                arena :@KernelArena state\arena
+                if: Printer\arena_place\field(arena slot) = Printer\field\declaration
+                    return: slot
+                if: Printer\arena_place\field(arena slot) = Printer\field\group
+                    holder :@KernelLmx (cast: (@KernelLmx) slot@)
+                    if: length(holder) = 1U && Printer\arena_place\field(arena (cast: (@@) holder\storage)) = Printer\field\declaration
+                        return: (cast: (@@) holder\storage)
+                return: 0
+        ---
+        # one more place that a piece names, each once with its TYPE (0 for the declaration handed to the same call); 0, or the outcome of the refusal
+        state_name_to_int_piece:
+            state :@WalkState
+            name :@KernelLmx
+            type :@KernelLmx
+            return: int
+            add:
+                at :size_t 0U
+                while: at < state\piece_name_count && (cast: (@byte) state\piece_names[at]) != (cast: (@byte) name)
+                    at := at + 1U
+                if: at < state\piece_name_count
+                    return: 0
+                if: state\piece_names = 0
+                    state\piece_names := (cast: (@@) Memory\count_size\allocate(64U sizeof(@)))
+                    state\piece_types := (cast: (@@) Memory\count_size\allocate(64U sizeof(@)))
+                if: state\piece_names = 0 || state\piece_types = 0 || state\piece_name_count >= 64U
+                    return: Walk\state_form_to_int\note(state "a piece that names more places than the table holds")
+                state\piece_names[state\piece_name_count] := (cast: (@) name)
+                state\piece_types[state\piece_name_count] := (cast: (@) type)
+                state\piece_name_count := state\piece_name_count + 1U
+                return: 0
+        ---
+        # whether the written lines name the graph pointer: the word lm0_graph, or a mark of the unit's (a byte 1) that the unit fills with it
+        text_to_int_piece:
+            text :@LowerText
+            return: int
+            reads:
+                at :size_t 0U
+                while: at < text\used
+                    if: text\bytes[at] = '\001'
+                        return: 1
+                    if: at + 9U <= text\used && Memory\left_right_count\compare(text\bytes + at "lm0_graph" 9U) = 0
+                        return: 1
+                    at := at + 1U
+                return: 0
+        ---
         # the group of a piece as the unit's text: the module, the group, its formals and its method, whose body is the piece's statements
         state_slot_indent_text_to_int_piece_block:
             state :@WalkState
             actual :@@
             number :size_t
             module :@KernelLmx
+            decl_cell :@@
+            declared_name :@KernelLmx
+            declared_type :@KernelLmx
+            scope :@KernelLmx
             return: int
             block:
                 arena :@KernelArena state\arena
@@ -9913,15 +10029,19 @@ immutable:
                     return: 2
                 count :size_t state\piece_name_count
                 i :size_t 0U
-                if: count != 0U && LowerOut\text_word_to_int\add(made "    lm_c :@@ (cast: (@@) context)\n") != 0
+                if: LowerOut\text_word_to_int\add(made "    lm_c :@@ (cast: (@@) context)\n") != 0
                     return: 2
                 while: i < count
                     name :@KernelLmx (cast: (@KernelLmx) state\piece_names[i])
                     type :@KernelLmx (cast: (@KernelLmx) state\piece_types[i])
-                    if: LowerOut\text_word_to_int\add(made "    lm_rc_") != 0 || LowerOut\text_lmx_to_int\add(made name) != 0 || LowerOut\text_word_to_int\add(made " :@") != 0 || WalkText\arena_type_text_to_int\spelled(arena type made) != 0
-                        return: 2
-                    if: LowerOut\text_word_to_int\add(made " (cast: (@") != 0 || WalkText\arena_type_text_to_int\spelled(arena type made) != 0 || LowerOut\text_word_to_int\add(made ") lm_c[") != 0 || LowerOut\text_number_to_int\write(made i) != 0 || LowerOut\text_word_to_int\add(made "])\n") != 0
-                        return: 2
+                    if: declared_name != 0 && (cast: (@byte) name) = (cast: (@byte) declared_name)
+                        if: LowerOut\text_word_to_int\add(made "    lm_rc_") != 0 || LowerOut\text_lmx_to_int\add(made name) != 0 || LowerOut\text_word_to_int\add(made " :@") != 0 || LowerOut\text_lmx_to_int\add(made declared_type) != 0 || LowerOut\text_word_to_int\add(made " (cast: (@") != 0 || LowerOut\text_lmx_to_int\add(made declared_type) != 0 || LowerOut\text_word_to_int\add(made ") lm_c[") != 0 || LowerOut\text_number_to_int\write(made i) != 0 || LowerOut\text_word_to_int\add(made "])\n") != 0
+                            return: 2
+                    else:
+                        if: LowerOut\text_word_to_int\add(made "    lm_rc_") != 0 || LowerOut\text_lmx_to_int\add(made name) != 0 || LowerOut\text_word_to_int\add(made " :@") != 0 || WalkText\arena_type_text_to_int\spelled(arena type made) != 0
+                            return: 2
+                        if: LowerOut\text_word_to_int\add(made " (cast: (@") != 0 || WalkText\arena_type_text_to_int\spelled(arena type made) != 0 || LowerOut\text_word_to_int\add(made ") lm_c[") != 0 || LowerOut\text_number_to_int\write(made i) != 0 || LowerOut\text_word_to_int\add(made "])\n") != 0
+                            return: 2
                     i := i + 1U
                 if: count != 0U
                     if: LowerOut\text_word_to_int\add(made "    lm_cells:") != 0
@@ -9935,24 +10055,58 @@ immutable:
                         return: 2
                 # the statements of the piece: the actual itself, or the lines of a group
                 kind :int Printer\arena_place\field(arena actual)
-                heads_used :size_t 0U
-                if: state\heads != 0
-                    heads_used := state\heads\used
-                if: kind = Printer\field\group
-                    holder :@KernelLmx (cast: (@KernelLmx) actual@)
-                    cells :@@ (cast: (@@) holder\storage)
-                    at :size_t 0U
-                    while: at < length(holder)
-                        line :int Walk\state_slot_indent_text_to_int\statement(state cells + at 4U made)
-                        if: line != 0
-                            return: line
-                        at := at + 1U
+                # the piece has a head of its own: what its statements need read before them stands there, and not at the head of the method
+                kept_heads :@LowerText state\heads
+                state\heads := 0
+                # the name of the declaration that the call hands over is looked up from the call's own frame, where the declaration stands
+                kept_list :@KernelLmx state\list
+                kept_index :size_t state\index
+                if: scope != 0
+                    state\list := scope
+                    state\index := length(scope)
+                lines :@LowerText LowerOut\to_ref_text\new()
+                if: lines = 0
+                    return: 2
+                if: decl_cell != 0
+                    inside :@KernelLmx (cast: (@KernelLmx) decl_cell@)
+                    if: LowerOut\text_word_to_int\add(lines "    ") != 0 || LowerOut\text_name_to_int\add(lines declared_name) != 0 || LowerOut\text_word_to_int\add(lines " := ") != 0
+                        return: 2
+                    initial :int Walk\state_slot_text_to_int\written(state (cast: (@@) inside\storage) + 2 lines)
+                    if: initial != 0
+                        return: initial
+                    if: LowerOut\text_char_to_int\put(lines '\n') != 0
+                        return: 2
                 else:
-                    one :int Walk\state_slot_indent_text_to_int\statement(state actual 4U made)
-                    if: one != 0
-                        return: one
-                if: state\heads != 0 && state\heads\used != heads_used
-                    return: Walk\state_form_to_int\note(state "a piece that needs a line at the head of its method (slice 1)")
+                    if: kind = Printer\field\group
+                        holder :@KernelLmx (cast: (@KernelLmx) actual@)
+                        cells :@@ (cast: (@@) holder\storage)
+                        at :size_t 0U
+                        while: at < length(holder)
+                            line :int Walk\state_slot_indent_text_to_int\statement(state cells + at 4U lines)
+                            if: line != 0
+                                return: line
+                            at := at + 1U
+                    else:
+                        one :int Walk\state_slot_indent_text_to_int\statement(state actual 4U lines)
+                        if: one != 0
+                            return: one
+                # the graph the caller reads, where the piece's lines name it (a read, or a mark of a call that passes it)
+                state\piece_graph := Walk\text_to_int_piece\reads(lines)
+                if: state\heads != 0 && Walk\text_to_int_piece\reads(state\heads) != 0
+                    state\piece_graph := 1
+                if: state\piece_graph != 0
+                    if: LowerOut\text_word_to_int\add(made "    lm0_graph :@KernelLmx (cast: (@KernelLmx) lm_c[") != 0 || LowerOut\text_number_to_int\write(made count) != 0 || LowerOut\text_word_to_int\add(made "])\n") != 0
+                        return: 2
+                if: state\heads != 0
+                    if: LowerOut\text_bytes_count_to_int\add(made state\heads\bytes state\heads\used) != 0
+                        return: 2
+                    LowerOut\text_to_int\release(state\heads)
+                state\heads := kept_heads
+                state\list := kept_list
+                state\index := kept_index
+                if: LowerOut\text_bytes_count_to_int\add(made lines\bytes lines\used) != 0
+                    return: 2
+                LowerOut\text_to_int\release(lines)
                 if: LowerOut\text_word_to_int\add(made "    return: 0\n") != 0
                     return: 2
                 if: Walk\state_module_text_to_int\printed(state module sink) != 0 || LowerOut\text_word_to_int\add(sink ":\n    lm_piece_") != 0 || LowerOut\text_number_to_int\write(sink number) != 0 || LowerOut\text_word_to_int\add(sink ":\n        context :@\n        failure :@size_t\n        return: int\n") != 0
@@ -9978,6 +10132,7 @@ immutable:
             state :@WalkState
             slot :@@
             depth :size_t
+            declared_name :@KernelLmx
             return: int
             names:
                 arena :@KernelArena state\arena
@@ -9996,30 +10151,26 @@ immutable:
                         cut := cut + 1U
                     if: cut != 0U && cut < length(name)
                         name := Names\arena_bytes_count\intern(arena written_name cut)
-                if: name != 0 && kind = Printer\field\atom && Walk\state_scope_to_int\scoped(state name) != 0
-                    type :@KernelLmx state\found
-                    if: Walk\arena_type_to_int\array(arena type) != 0 && Walk\arena_type_to_int\pointer(arena type) = 0
-                        state\wanted := name
-                        return: Walk\state_form_to_int\note(state "a piece that names an Array of its caller (slice 1)")
-                    at :size_t 0U
-                    while: at < state\piece_name_count && (cast: (@byte) state\piece_names[at]) != (cast: (@byte) name)
-                        at := at + 1U
-                    if: at = state\piece_name_count
-                        if: state\piece_names = 0
-                            state\piece_names := (cast: (@@) Memory\count_size\allocate(64U sizeof(@)))
-                            state\piece_types := (cast: (@@) Memory\count_size\allocate(64U sizeof(@)))
-                        if: state\piece_names = 0 || state\piece_types = 0 || state\piece_name_count >= 64U
-                            return: Walk\state_form_to_int\note(state "a piece that names more places than the table holds")
-                        state\piece_names[state\piece_name_count] := (cast: (@) name)
-                        state\piece_types[state\piece_name_count] := (cast: (@) type)
-                        state\piece_name_count := state\piece_name_count + 1U
+                if: name != 0 && kind = Printer\field\atom && declared_name != 0 && (cast: (@byte) name) = (cast: (@byte) declared_name)
+                    own :int Walk\state_name_to_int_piece\add(state name 0)
+                    if: own != 0
+                        return: own
+                else:
+                    if: name != 0 && kind = Printer\field\atom && Walk\state_scope_to_int\scoped(state name) != 0
+                        type :@KernelLmx state\found
+                        if: Walk\arena_type_to_int\array(arena type) != 0 && Walk\arena_type_to_int\pointer(arena type) = 0
+                            state\wanted := name
+                            return: Walk\state_form_to_int\note(state "a piece that names an Array of its caller (slice 1)")
+                        kept_name :int Walk\state_name_to_int_piece\add(state name type)
+                        if: kept_name != 0
+                            return: kept_name
                 if: kind = Printer\field\frame || kind = Printer\field\group
                     holder :@KernelLmx (cast: (@KernelLmx) slot@)
                     if: holder != 0 && depth < 40U
                         cells :@@ (cast: (@@) holder\storage)
                         child :size_t 0U
                         while: child < length(holder)
-                            inner :int Walk\state_slot_to_int_piece\names(state cells + child depth + 1U)
+                            inner :int Walk\state_slot_to_int_piece\names(state cells + child depth + 1U declared_name)
                             if: inner != 0
                                 return: inner
                             child := child + 1U
@@ -14679,12 +14830,16 @@ immutable:
                         return: Walk\state_rule_to_int\refuse(state "the call does not supply a required input")
                     # an input that the callee CALLS takes a PIECE: the actual is code, not a value; its record is made before the statement (state_slot_indent_text_to_int_piece)
                     if: values[at] != 0 && Walk\state_group_name_to_int_piece\handed(state group state\bind_callee (cast: (@KernelLmx) names[at])) != 0
-                        if: state\piece_statement != slot || state\piece_actual != 0
-                            return: Walk\state_form_to_int\note(state "a piece at a call that is no statement of its own, or a second piece at one call (slice 1)")
+                        if: state\piece_statement != slot || state\piece_call_count >= 4U
+                            return: Walk\state_form_to_int\note(state "a piece at a call that is no statement of its own, or more than four pieces at one call (slice 1)")
+                        if: state\piece_actuals = 0
+                            state\piece_actuals := (cast: (@@) Memory\count_size\allocate(4U sizeof(@)))
+                            if: state\piece_actuals = 0
+                                return: 2
                         state\pieces_written := state\pieces_written + 1U
-                        state\piece_number := state\pieces_written
-                        state\piece_actual := (cast: (@@) values[at])
-                        if: LowerOut\text_word_to_int\add(text "(cast: (@) @lm_rec") != 0 || LowerOut\text_number_to_int\write(text state\piece_number) != 0 || LowerOut\text_char_to_int\put(text ')') != 0
+                        state\piece_actuals[state\piece_call_count] := (cast: (@) values[at])
+                        state\piece_call_count := state\piece_call_count + 1U
+                        if: LowerOut\text_word_to_int\add(text "(cast: (@) @lm_rec") != 0 || LowerOut\text_number_to_int\write(text state\pieces_written) != 0 || LowerOut\text_char_to_int\put(text ')') != 0
                             return: 2
                         at := at + 1U
                         continue

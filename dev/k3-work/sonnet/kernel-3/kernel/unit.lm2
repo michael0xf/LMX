@@ -92,7 +92,7 @@ immutable:
                 state\piece_count := 0U
                 state\pieces_written := 0U
                 state\piece_statement := 0
-                state\piece_actual := 0
+                state\piece_call_count := 0U
                 # of the records a selected Structure's unit declares only those it spells: KernelLmx and KernelArena are written by the walk as words
                 arena\spelled_names := 0
                 arena\spelled_count := 0U

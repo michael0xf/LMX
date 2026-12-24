@@ -1,0 +1,100 @@
+include: "<stddef.h>"
+include: "<stdio.h>"
+
+# AN INDEX AFTER AN EXPRESSION, `parent(p)` AND `sys.alignof(T)`, IN THE INTERPRETER (24 December 2026): `(cast: (@T) x)[i]` is read and written, and stands in front of a path. The number of the case that failed, 0 where all are right
+InterpreterIndex:
+    import: @layout
+    Held:
+        place :@ 0
+    text_first_second_expected:
+        text :@char
+        first :@
+        second :@
+        expected :ulonglong
+        # the words of a refusal, 0 where a value is expected
+        words :@char 0
+        # 1 where the text comes from outside
+        outside :int 0
+        return: int
+        # 1 where the text, in which %llu stands for the two addresses, gives what is expected
+        gives:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            written :@char (cast: (@char) Memory\count_size\allocate(2000U 1U))
+            value :@StaticValue (cast: (@StaticValue) Memory\count_size\allocate(1U sizeof(StaticValue)))
+            if: written = 0 || value = 0
+                return: 0
+            c.snprintf(written 2000U text (cast: (ulonglong) (cast: (uintptr_t) first)) (cast: (ulonglong) (cast: (uintptr_t) second)))
+            refused :@P0Document 0
+            graph :@KernelLmx L1Graph\arena_bytes_count_refusal\read(arena written Memory\text\measure(written) @refused)
+            if: graph = 0
+                return: 0
+            group :@KernelLmx (cast: (@KernelLmx) ((cast: (@@) graph\storage))[0])
+            method :@KernelLmx (cast: (@KernelLmx) ((cast: (@@) group\storage))[length(group) - 1U])
+            holder :@KernelLmx (cast: (@KernelLmx) @Held)
+            cells :@@ (cast: (@@) holder\storage)
+            before :@ cells[0]
+            group\parent := holder
+            if: outside = 0
+                cells[0] := (cast: (@) group)
+            rule :@char 0
+            flow :int Interpreter\arena_group_method_arguments_result_rule_to_int\run(arena group method 0 value @rule 0 0)
+            cells[0] := before
+            right :int 0
+            if: words = 0
+                right := (cast: (int) (flow = Interpreter\flows\returned && value\state = Static\states\known && value\magnitude = expected))
+            else:
+                right := (cast: (int) (rule != 0 && Memory\text\measure(rule) = Memory\text\measure(words) && Memory\left_right_count\compare(rule words Memory\text\measure(words)) = 0))
+            if: right = 0 && rule != 0
+                Platform\text\line(rule)
+            Memory\address\free(value)
+            Memory\address\free(written)
+            return: right
+    return: int
+    run:
+        arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+        three :@StaticValue (cast: (@StaticValue) Memory\count_size\allocate(3U sizeof(StaticValue)))
+        numbers :@int (cast: (@int) Memory\count_size\allocate(3U sizeof(int)))
+        pair :@@ (cast: (@@) Memory\count_size\allocate(2U sizeof(@)))
+        outer :@KernelLmx Graph\arena_parent_count\create(arena 0 1U)
+        if: three = 0 || numbers = 0 || pair = 0 || outer = 0
+            return: 20
+        inner :@KernelLmx Graph\arena_parent_count\create(arena outer 0U)
+        if: inner = 0
+            return: 20
+        Memory\destination_value_count\fill(three 0 3U * sizeof(StaticValue))
+        three[1]\exponent := 11
+        numbers[0] := 30
+        numbers[1] := 31
+        numbers[2] := 32
+        pair[0] := (cast: (@) three)
+        pair[1] := (cast: (@) numbers)
+        if: InterpreterIndex\text_first_second_expected\gives("main:\n    import: @layout\n    return: int\n    run:\n        return: (cast: (@StaticValue) %lluULL)[1]\\exponent\n" (cast: (@) three) (cast: (@) 0) 11ULL) = 0
+            return: 1
+        if: InterpreterIndex\text_first_second_expected\gives("main:\n    import: @layout\n    return: int\n    run:\n        p :@ (cast: (@) %lluULL)\n        i :int 2\n        return: (cast: (@int) (cast: (@@) p)[i - 1])[2]\n" (cast: (@) pair) (cast: (@) 0) 32ULL) = 0
+            return: 2
+        if: InterpreterIndex\text_first_second_expected\gives("main:\n    import: @layout\n    return: int\n    run:\n        p :@ (cast: (@) %lluULL)\n        ((cast: (@int) p))[1] := 70\n        (cast: (@int) p)[0] += 1\n        return: (cast: (@int) p)[0] + (cast: (@int) p)[1]\n" (cast: (@) numbers) (cast: (@) 0) 101ULL) = 0
+            return: 3
+        if: InterpreterIndex\text_first_second_expected\gives("main:\n    import: @layout\n    return: int\n    run:\n        a :@KernelLmx (cast: (@KernelLmx) %lluULL)\n        b :@KernelLmx (cast: (@KernelLmx) %lluULL)\n        return: (cast: (int) (parent(a) = b)) * 10 + (cast: (int) (parent(b) = 0))\n" (cast: (@) inner) (cast: (@) outer) 11ULL) = 0
+            return: 4
+        if: InterpreterIndex\text_first_second_expected\gives("main:\n    import: @layout\n    return: size_t\n    run:\n        return: sys.alignof(KernelLmx)\n" (cast: (@) 0) (cast: (@) 0) (cast: (ulonglong) sys.alignof(KernelLmx))) = 0
+            return: 5
+        if: InterpreterIndex\text_first_second_expected\gives("main:\n    import: @layout\n    return: size_t\n    run:\n        return: sys.alignof(StaticValue)\n" (cast: (@) 0) (cast: (@) 0) (cast: (ulonglong) sys.alignof(StaticValue))) = 0
+            return: 6
+        if: InterpreterIndex\text_first_second_expected\gives("main:\n    import: @layout\n    return: size_t\n    run:\n        return: sys.alignof(@int)\n" (cast: (@) 0) (cast: (@) 0) (cast: (ulonglong) sys.alignof(@int))) = 0
+            return: 7
+        if: InterpreterIndex\text_first_second_expected\gives("main:\n    import: @layout\n    return: size_t\n    run:\n        return: sys.alignof(int)\n" (cast: (@) 0) (cast: (@) 0) (cast: (ulonglong) sys.alignof(int))) = 0
+            return: 8
+        if: InterpreterIndex\text_first_second_expected\gives("main:\n    import: @layout\n    return: size_t\n    run:\n        return: sys.alignof(char)\n" (cast: (@) 0) (cast: (@) 0) (cast: (ulonglong) sys.alignof(char))) = 0
+            return: 9
+        # what is refused: an index of a number, and the same text from outside
+        if: InterpreterIndex\text_first_second_expected\gives("main:\n    import: @layout\n    return: int\n    run:\n        n :int 3\n        return: (n + 1)[0]\n" (cast: (@) 0) (cast: (@) 0) 0ULL "an index of an expression that gives no pointer is not interpreted yet") = 0
+            return: 10
+        if: InterpreterIndex\text_first_second_expected\gives("main:\n    import: @layout\n    return: int\n    run:\n        return: (cast: (@int) %lluULL)[0]\n" (cast: (@) numbers) (cast: (@) 0) 0ULL "a pointer to what the interpreter holds no record of" 1) = 0
+            return: 11
+        if: numbers[0] != 31 || numbers[1] != 70
+            return: 12
+        Memory\address\free(three)
+        Memory\address\free(numbers)
+        Memory\address\free(pair)
+        return: 0
+end: InterpreterIndex

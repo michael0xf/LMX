@@ -1,0 +1,2 @@
+# case	test file	entry	expected exit	note
+interpreter_steps	interpreter_steps.lm2	InterpreterSteps\run	0	steps over records of the registry of C in the interpreter: p + n, p[i]\field, an index inside of a path, a path that begins at a cast

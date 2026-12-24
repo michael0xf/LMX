@@ -1,0 +1,52 @@
+include: "<stddef.h>"
+
+# A BLOCK OF DECLARATIONS UNDER A POINTER TYPE OF ANY LEVEL, IN THE INTERPRETER (24 December 2026): `@@: a := x`, `@@int: q := y`, beside `@:` and `@int:`; and a text with braces in it. Each case is a text of its own. The number of the case that
+# failed, 0 where all are right
+InterpreterHeads:
+    import: @layout
+    text_expected:
+        text :@char
+        expected :ulonglong
+        # the words of a refusal, 0 where a value is expected
+        words :@char 0
+        return: int
+        # 1 where the text gives what is expected
+        gives:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            refused :@P0Document 0
+            graph :@KernelLmx L1Graph\arena_bytes_count_refusal\read(arena text Memory\text\measure(text) @refused)
+            if: graph = 0
+                return: 0
+            cells :@@ (cast: (@@) graph\storage)
+            group :@KernelLmx (cast: (@KernelLmx) cells[length(graph) - 1U])
+            method :@KernelLmx (cast: (@KernelLmx) ((cast: (@@) group\storage))[length(group) - 1U])
+            graph\parent := Thread\item_to_ref_lmx\graph(Thread\ref_lmx\current())
+            value :@StaticValue (cast: (@StaticValue) Memory\count_size\allocate(1U sizeof(StaticValue)))
+            if: value = 0
+                return: 0
+            rule :@char 0
+            flow :int Interpreter\arena_group_method_arguments_result_rule_to_int\run(arena group method 0 value @rule 0 0)
+            right :int 0
+            if: words = 0
+                right := (cast: (int) (flow = Interpreter\flows\returned && value\state = Static\states\known && value\magnitude = expected))
+            else:
+                right := (cast: (int) (rule != 0 && Memory\text\measure(rule) = Memory\text\measure(words) && Memory\left_right_count\compare(rule words Memory\text\measure(words)) = 0))
+            if: right = 0 && rule != 0
+                Platform\text\line(rule)
+            Memory\address\free(value)
+            return: right
+    return: int
+    run:
+        if: InterpreterHeads\text_expected\gives("main:\n    import: @layout\n    return: int\n    run:\n        n :int 7\n        p :@int @n\n        @@:\n            first := (cast: (@@) @p)\n            second := 0\n        return: (cast: (@int) first@)@ * 10 + (cast: (int) (second = 0))\n" 71ULL) = 0
+            return: 1
+        if: InterpreterHeads\text_expected\gives("main:\n    import: @layout\n    return: int\n    run:\n        n :int 7\n        p :@int @n\n        @@int: q := @p\n        return: q@@\n" 7ULL) = 0
+            return: 2
+        if: InterpreterHeads\text_expected\gives("main:\n    import: @layout\n    return: int\n    run:\n        n :int 7\n        @int: p := @n, r := 0\n        return: p@ + (cast: (int) (r = 0))\n" 8ULL) = 0
+            return: 3
+        if: InterpreterHeads\text_expected\gives("main:\n    import: @layout\n    return: int\n    run:\n        n :int 7\n        @: p := @n\n        return: (cast: (@int) p)@\n" 7ULL) = 0
+            return: 4
+        # braces in a text are its letters
+        if: InterpreterHeads\text_expected\gives("main:\n    import: @layout\n    return: int\n    run:\n        list :@char \"[]{}\"\n        return: (cast: (int) list[2])\n" 123ULL) = 0
+            return: 5
+        return: 0
+end: InterpreterHeads

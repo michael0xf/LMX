@@ -1,0 +1,2 @@
+# case	test file	entry	expected exit	note
+interpreter_index	interpreter_index.lm2	InterpreterIndex\run	0	an index after an expression, (cast: (@T) x)[i], parent(p) and sys.alignof(T) in the interpreter

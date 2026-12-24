@@ -37,9 +37,9 @@ InterpreterBare:
             return: right
     return: int
     run:
-        if: InterpreterBare\text_expected\gives("one:\n    a :int\n    return: int\n    same:\n        return: a\nmain:\n    return: int\n    run:\n        bare :@ (cast: (@) @(one\\same))\n        return: 1\n" 0ULL "the address of a method that has no machine code here cannot go where its TYPE is lost") = 0
+        if: InterpreterBare\text_expected\gives("one:\n    a :int\n    return: int\n    same:\n        return: a\nmain:\n    return: int\n    run:\n        bare :@ (cast: (@) @(one\\same))\n        return: 1\n" 0ULL "the running program holds no machine code of a method whose address is taken as `@`: same") = 0
             return: 1
-        if: InterpreterBare\text_expected\gives("one:\n    a :int\n    return: int\n    same:\n        return: a\nmain:\n    return: int\n    run:\n        bytes :@byte (cast: (@byte) @(one\\same))\n        return: 1\n" 0ULL "the address of a method that has no machine code here cannot go where its TYPE is lost") = 0
+        if: InterpreterBare\text_expected\gives("one:\n    a :int\n    return: int\n    same:\n        return: a\nmain:\n    return: int\n    run:\n        bytes :@byte (cast: (@byte) @(one\\same))\n        return: 1\n" 0ULL "the running program holds no machine code of a method whose address is taken as `@`: same") = 0
             return: 2
         # a method that this program holds compiled: the bare address is that of its C function, the same that compiled code takes
         if: InterpreterBare\text_expected\gives("main:\n    return: ulonglong\n    run:\n        bare :@ (cast: (@) @(Memory\\address\\free))\n        return: (cast: (ulonglong) (cast: (uintptr_t) bare))\n" (cast: (ulonglong) (cast: (uintptr_t) @(Memory\address\free)))) = 0

@@ -278,6 +278,10 @@ immutable:
             # The sealing of the kernel cuts here (dev/k3-actors/fable/KERNEL-NAMES-AND-PROGRAM-NAMES-20261223.md, its end): the kernel's items in the sealed chain, the root and
             # the program's cells in the mutable one; nothing is sealed yet
             kernel_end :size_t
+            # the rows of the name relation made while the run was open are one segment of its chain, from rows_sealed (the newest of them) up to, not with, rows_older:
+            # the collector jumps it, so that its work does not grow with the kernel. 0: none (kernel/stub.lm2 program_to_ref_lmx read)
+            rows_sealed :@
+            rows_older :@
             # the allocations the arena has served, a join that brought chunks among them; and, after a walk of the collector that ended well, that number and one:
             # while the two agree, nothing stands in the arena that the walk has not judged, and `collect` walks nothing (0: never walked)
             allocated :size_t
@@ -1061,6 +1065,18 @@ immutable:
             protos :@LowerText
             # 1 once a method of the unit calls a supplied piece: the unit then declares the one signature of a piece
             piece_calls :int
+            # THE CALLER'S SIDE OF A PIECE (Walk state_slot_indent_text_to_int_piece): the statement being written; the actual of it that is a piece (0: none) and its number in the
+            # unit; the pieces written so far, each the text of a group of its own that the unit places after the methods
+            piece_statement :@@
+            piece_actual :@@
+            piece_number :size_t
+            piece_texts :@@
+            piece_modules :@@
+            piece_count :size_t, piece_room :size_t
+            piece_names :@@
+            pieces_written :size_t
+            piece_types :@@
+            piece_name_count :size_t
             # the methods whose form the walk does not write: an Array (the seam opens it empty) that each such method is recorded in, the walk going on; 0 where none is kept
             refused :@KernelLmx
             # the branch of an `os:` Structure that the unit is built for (the interned name `win` or `linux`'s `default` where 0): the walk reads the cells of that branch as the cells of the level that holds the `os:`

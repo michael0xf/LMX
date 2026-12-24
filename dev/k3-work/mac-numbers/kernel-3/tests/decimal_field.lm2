@@ -1,0 +1,208 @@
+include: "<stddef.h>"
+include: "<decContext.h>"
+include: "<decQuad.h>"
+include: "<string.h>"
+include: "<stdio.h>"
+
+# a field of a data Structure with a written value is a record of the 16 bytes the kernel encodes from the spelling: equal to decNumber's own, byte for byte (packages: numbers)
+Amounts:
+    f0 :decimal 0.0
+    f1 :decimal -0.0
+    f2 :decimal 0.10
+    f3 :decimal 0.1
+    f4 :decimal 1234567890123456789012345678901234
+    f5 :decimal 9999999999999999999999999999999999
+    f6 :decimal 1e6111
+    f7 :decimal 9.999999999999999999999999999999999e6144
+    f8 :decimal 1e-6176
+    f9 :decimal 1E-6143
+    f10 :decimal 123456789
+    f11 :decimal 888888888
+    f12 :decimal 999999999
+    f13 :decimal 898989898
+    f14 :decimal 979797
+    f15 :decimal 800800800
+    f16 :decimal 8008008
+    f17 :decimal 80080080
+    f18 :decimal 99
+    f19 :decimal 18
+    f20 :decimal 81
+    f21 :decimal 0
+    f22 :decimal 1e6144
+    f23 :decimal -12345678901234567890.50
+    f24 :decimal 100
+    f25 :decimal 1.00
+    f26 :decimal 268019815908301661.318e-2343
+    f27 :decimal -9960e-3819
+    f28 :decimal 819.4898219
+    f29 :decimal -90937
+    f30 :decimal 54392893194875874.9118629527608
+    f31 :decimal -585979971914788108848.0
+    f32 :decimal 8507.529170394283669712768
+    f33 :decimal -0.865863212238307992e2758
+    f34 :decimal 289898880799.989866661e-4897
+    f35 :decimal -21590109281590.193962845957119
+    f36 :decimal 18584798.28
+    f37 :decimal 98.0
+    f38 :decimal 85259388985839999
+    f39 :decimal -38758009474.3895
+    f40 :decimal -137353799907859
+    f41 :decimal -9893726985198676818222029
+    f42 :decimal 85288200.98818826939930434839954e-204
+    f43 :decimal -698.2828809792909922279818058888799e-1463
+    f44 :decimal 878.0917
+    f45 :decimal -83884839.72616751836138491928885
+    f46 :decimal 6728932
+    f47 :decimal 355185058778065894811931.144e-3878
+    f48 :decimal 62889785140982614
+    f49 :decimal 0.993149
+    f50 :decimal -9208831240234848.93
+    f51 :decimal 40.0
+    f52 :decimal -737189868789684833539888265092018e-3326
+    f53 :decimal 9884938407.224704558530435
+    f54 :decimal -833890149126906044831989928899695
+    f55 :decimal 99888688.9
+    f56 :decimal 98.0
+    f57 :decimal -1002851.69780808
+    f58 :decimal -88818.0
+    f59 :decimal 94389.0
+
+DecimalField:
+    return: int
+    same:
+        value :decimal
+        spelled :@char
+        return: int
+        run:
+            set :c.decContext sys.c\zero(c.decContext)
+            c.decContextDefault(@set c.DEC_INIT_DECQUAD)
+            made :decimal
+            c.decQuadFromString((cast: (@c.decQuad) @made) spelled @set)
+            if: c.memcmp((cast: (@) @made) (cast: (@) @value) sizeof(decimal)) != 0
+                c.printf("differs %s\n" spelled)
+                return: 1
+            return: 0
+    run:
+        bad :int 0
+        x0 :decimal Amounts\f0
+        bad := bad + DecimalField\same\run(x0 "0.0")
+        x1 :decimal Amounts\f1
+        bad := bad + DecimalField\same\run(x1 "-0.0")
+        x2 :decimal Amounts\f2
+        bad := bad + DecimalField\same\run(x2 "0.10")
+        x3 :decimal Amounts\f3
+        bad := bad + DecimalField\same\run(x3 "0.1")
+        x4 :decimal Amounts\f4
+        bad := bad + DecimalField\same\run(x4 "1234567890123456789012345678901234")
+        x5 :decimal Amounts\f5
+        bad := bad + DecimalField\same\run(x5 "9999999999999999999999999999999999")
+        x6 :decimal Amounts\f6
+        bad := bad + DecimalField\same\run(x6 "1e6111")
+        x7 :decimal Amounts\f7
+        bad := bad + DecimalField\same\run(x7 "9.999999999999999999999999999999999e6144")
+        x8 :decimal Amounts\f8
+        bad := bad + DecimalField\same\run(x8 "1e-6176")
+        x9 :decimal Amounts\f9
+        bad := bad + DecimalField\same\run(x9 "1E-6143")
+        x10 :decimal Amounts\f10
+        bad := bad + DecimalField\same\run(x10 "123456789")
+        x11 :decimal Amounts\f11
+        bad := bad + DecimalField\same\run(x11 "888888888")
+        x12 :decimal Amounts\f12
+        bad := bad + DecimalField\same\run(x12 "999999999")
+        x13 :decimal Amounts\f13
+        bad := bad + DecimalField\same\run(x13 "898989898")
+        x14 :decimal Amounts\f14
+        bad := bad + DecimalField\same\run(x14 "979797")
+        x15 :decimal Amounts\f15
+        bad := bad + DecimalField\same\run(x15 "800800800")
+        x16 :decimal Amounts\f16
+        bad := bad + DecimalField\same\run(x16 "8008008")
+        x17 :decimal Amounts\f17
+        bad := bad + DecimalField\same\run(x17 "80080080")
+        x18 :decimal Amounts\f18
+        bad := bad + DecimalField\same\run(x18 "99")
+        x19 :decimal Amounts\f19
+        bad := bad + DecimalField\same\run(x19 "18")
+        x20 :decimal Amounts\f20
+        bad := bad + DecimalField\same\run(x20 "81")
+        x21 :decimal Amounts\f21
+        bad := bad + DecimalField\same\run(x21 "0")
+        x22 :decimal Amounts\f22
+        bad := bad + DecimalField\same\run(x22 "1e6144")
+        x23 :decimal Amounts\f23
+        bad := bad + DecimalField\same\run(x23 "-12345678901234567890.50")
+        x24 :decimal Amounts\f24
+        bad := bad + DecimalField\same\run(x24 "100")
+        x25 :decimal Amounts\f25
+        bad := bad + DecimalField\same\run(x25 "1.00")
+        x26 :decimal Amounts\f26
+        bad := bad + DecimalField\same\run(x26 "268019815908301661.318e-2343")
+        x27 :decimal Amounts\f27
+        bad := bad + DecimalField\same\run(x27 "-9960e-3819")
+        x28 :decimal Amounts\f28
+        bad := bad + DecimalField\same\run(x28 "819.4898219")
+        x29 :decimal Amounts\f29
+        bad := bad + DecimalField\same\run(x29 "-90937")
+        x30 :decimal Amounts\f30
+        bad := bad + DecimalField\same\run(x30 "54392893194875874.9118629527608")
+        x31 :decimal Amounts\f31
+        bad := bad + DecimalField\same\run(x31 "-585979971914788108848.0")
+        x32 :decimal Amounts\f32
+        bad := bad + DecimalField\same\run(x32 "8507.529170394283669712768")
+        x33 :decimal Amounts\f33
+        bad := bad + DecimalField\same\run(x33 "-0.865863212238307992e2758")
+        x34 :decimal Amounts\f34
+        bad := bad + DecimalField\same\run(x34 "289898880799.989866661e-4897")
+        x35 :decimal Amounts\f35
+        bad := bad + DecimalField\same\run(x35 "-21590109281590.193962845957119")
+        x36 :decimal Amounts\f36
+        bad := bad + DecimalField\same\run(x36 "18584798.28")
+        x37 :decimal Amounts\f37
+        bad := bad + DecimalField\same\run(x37 "98.0")
+        x38 :decimal Amounts\f38
+        bad := bad + DecimalField\same\run(x38 "85259388985839999")
+        x39 :decimal Amounts\f39
+        bad := bad + DecimalField\same\run(x39 "-38758009474.3895")
+        x40 :decimal Amounts\f40
+        bad := bad + DecimalField\same\run(x40 "-137353799907859")
+        x41 :decimal Amounts\f41
+        bad := bad + DecimalField\same\run(x41 "-9893726985198676818222029")
+        x42 :decimal Amounts\f42
+        bad := bad + DecimalField\same\run(x42 "85288200.98818826939930434839954e-204")
+        x43 :decimal Amounts\f43
+        bad := bad + DecimalField\same\run(x43 "-698.2828809792909922279818058888799e-1463")
+        x44 :decimal Amounts\f44
+        bad := bad + DecimalField\same\run(x44 "878.0917")
+        x45 :decimal Amounts\f45
+        bad := bad + DecimalField\same\run(x45 "-83884839.72616751836138491928885")
+        x46 :decimal Amounts\f46
+        bad := bad + DecimalField\same\run(x46 "6728932")
+        x47 :decimal Amounts\f47
+        bad := bad + DecimalField\same\run(x47 "355185058778065894811931.144e-3878")
+        x48 :decimal Amounts\f48
+        bad := bad + DecimalField\same\run(x48 "62889785140982614")
+        x49 :decimal Amounts\f49
+        bad := bad + DecimalField\same\run(x49 "0.993149")
+        x50 :decimal Amounts\f50
+        bad := bad + DecimalField\same\run(x50 "-9208831240234848.93")
+        x51 :decimal Amounts\f51
+        bad := bad + DecimalField\same\run(x51 "40.0")
+        x52 :decimal Amounts\f52
+        bad := bad + DecimalField\same\run(x52 "-737189868789684833539888265092018e-3326")
+        x53 :decimal Amounts\f53
+        bad := bad + DecimalField\same\run(x53 "9884938407.224704558530435")
+        x54 :decimal Amounts\f54
+        bad := bad + DecimalField\same\run(x54 "-833890149126906044831989928899695")
+        x55 :decimal Amounts\f55
+        bad := bad + DecimalField\same\run(x55 "99888688.9")
+        x56 :decimal Amounts\f56
+        bad := bad + DecimalField\same\run(x56 "98.0")
+        x57 :decimal Amounts\f57
+        bad := bad + DecimalField\same\run(x57 "-1002851.69780808")
+        x58 :decimal Amounts\f58
+        bad := bad + DecimalField\same\run(x58 "-88818.0")
+        x59 :decimal Amounts\f59
+        bad := bad + DecimalField\same\run(x59 "94389.0")
+        c.printf("differ %d\n" bad)
+        return: (cast: (int) (bad != 0))

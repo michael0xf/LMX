@@ -70,8 +70,7 @@ is compiled once.** Not the method written out at the place of each call.
 | it comes to its end | the call `body()` is over; the receiver goes on | 8.1 «ordinary completion of the body likewise leaves the call» |
 | `throw` | the failure goes to the receiver as from any call; e089's `catch: Stop:` takes it | 10.3 |
 | `break`, `continue` with no loop of the piece's own around them | they take the nearest ACTIVE loop, which is the receiver's `while` | :1634 |
-| bare `return` | ends the call of the piece, as its end does | 8 «ends the call» |
-| `return: value` | **no sentence**: the piece has no DATA that describes a result, and nothing says that it leaves the method it is written in | — |
+| `return`, bare or with a value | **leaves the method in which the body is written** (the author, 24 December; see «The author's answer» below). Withdrawn: my «ends the call of the piece» and «no sentence» | his words |
 
 So a piece answers its caller with how it ended (came to its end, broke, continued, threw), and the receiver's
 call of it acts on that where it stands. The interpreter has those answers already (`Interpreter\flows`).
@@ -86,8 +85,8 @@ call of it acts on that where it stands. The interpreter has those answers alrea
    twice from one activation; the same from a method that calls itself.
 2. `break` and `continue` in a supplied body.
 3. The interpreter: the same two programs, the same answers.
-**Refused until its slice, by its name:** `break`/`continue` in a supplied body (until 2); `return: value` in a
-supplied body (until the author or the book says what receives it); the receiver naming the declared place; a
+**Refused until its slice, by its name:** `break`/`continue` and `return` in a supplied body (until 2); the
+receiver naming the declared place; a
 piece kept and called after its activation has ended (native L2 cannot see it; checked L3 must).
 
 **Simple parts (haiku, mac-haiku):** the cases of slice 1 as programs with their expected values; the list of the
@@ -116,7 +115,8 @@ call through a bare `@` input.
    refusal of the same kind: an input that the receiver calls holds a piece's record and not the address that the
    book's `@S` is, so the receiver comparing it, storing it, or handing it on to an input not known to be called
    is refused by its name too.
-**The turn: `return` in a supplied piece is refused in BOTH forms until the author says.** I had written that a
+**(Settled by the author on 24 December, see the end of the page; kept as the record of the turn.)** The turn:
+`return` in a supplied piece is refused in BOTH forms until the author says. I had written that a
 bare `return` ends the call of the piece. The book has no sentence either way, and a reader who writes a body
 under `cycles\iterate:` may well mean to leave the method he writes in, as inside a `while`. A meaning given now
 would change under his word later; a refusal does not. So «how it ended» has three answers in slice 1 and 2: to
@@ -172,3 +172,34 @@ invalid call does not prevent the graph from being constructed»; :1339 «Unused
 a matter of a diagnostic and not of the language: the tool may list the root's Structures that hold no declaration
 and no Structure and that no record of the program names by name or by path. Whether that list is short enough to
 be of use is a count over the programs of the acceptance (the simple part: haiku), before anyone builds it.
+
+## The author's answer on `return`, and his measure applied to this page (24 Dec; the second look is D; nothing run)
+
+Opus asked him what `return` does inside a body handed to a method: (a) leaves the method in which the body is
+written, as in a plain `while:`, or (b) ends only that pass. The author (LMX_blog/2026-12-24-return-in-supplied-body.md),
+word for word: «1-- ну разумеется a, а вообще какая разница между структурой и "переданной структурой"?»
+**`return`, bare or with a value, leaves the method in which the body is written;** with a value it is that
+method's result. It is a transfer through the receiver: 10.2 «When a transfer leaves several nested scopes, the
+innermost one runs its actions first … This rule applies to normal completion, `return`, `throw`, `break`,
+`continue`», so the receiver's `finally` actions run as it passes; 10.3.3 speaks of «the surrounding `return`,
+`break`, and `continue` targets».
+**His question is the measure: what this page says of a supplied Structure that would not hold for the same
+Structure in its own place.** Line by line (D):
+- `break`, `continue`: the nearest active loop. The same in the body of a `while`. Holds.
+- `throw`: it goes up the calls; the receiver's `catch` takes it where the receiver has one for that name (e089).
+  Where it has none, the failure goes on to the method in which the body is written, as `return` does, and is
+  that method's to catch or to declare. **Withdrawn, mine:** «a name the receiver neither catches nor declares is
+  refused where the piece is written, for good». The body is the writer's code; a receiver cannot declare what
+  bodies it has not seen may throw, and a `while` does not.
+- The record {entry, context} is how a Structure of a running body is called from elsewhere; it is nothing of the
+  language. So the refusals of slice 1 (a method's address handed to an input that is called; such an input
+  compared, stored or handed on) are LIMITS OF THE SLICE and are to be called so. The language has one thing, a
+  Structure that is called; for one called after its activation has ended the book has the sentence (:3482: «It
+  cannot revive an ended activation … a later call creates new places from ordinary sources»).
+- The place of `item`: no difference arises.
+**For the one signature:** a piece ends in five ways: to its end; `break`; `continue`; LEFT, when the writer's
+method is being left (by `return`, its value already in the writer's result through the context; or by a failure
+that is the writer's, already in the writer's place for one); or a failure that the receiver catches, by its
+number among the receiver's `catch:` names. On LEFT the receiver runs its `finally` actions and goes back to its
+caller at once with the same answer, and the writer's call of the receiver acts on what its own places hold. So
+a method that calls an input must be able to say LEFT to its caller even where it declares no `throws`.

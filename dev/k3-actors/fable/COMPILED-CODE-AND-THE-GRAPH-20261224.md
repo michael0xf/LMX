@@ -137,3 +137,17 @@ file, in the order Opus sets.
   input is the walk's own.
 - Not decided: whether a declaration of the root read by many methods deserves more than «k loads a call»; share 0
   answers whether the question exists.
+
+## fifth's count after (c), and what it adds to share 1 (24 Dec; his run, c56df07eb)
+
+Of the four methods of the case's made Structure one is native by its row (`ends`, which touches no data). `bumps`,
+which writes the Structure's own `n`, takes the bit 2 (a hidden place of the owner) and is interpreted; `peek` and
+`through` read a place of the maker's root (bits 1 and 2), have no row in the copy, are interpreted and refused, «a
+path whose Structure is not found», as before. An interpreted method of a made Thread that names a root place does
+not find it either. A call of a kernel method by its name from there is not tried yet.
+**So nearly nothing that touches data is native in a made Thread until the owner is the base:** the urgency is
+shown. **And share 1 has one more line (D):** the bit 2 is the same disease as the bit 1. A hidden place of the
+owner is handed by a caller that has it; at a general entry (a row, a letter) there is no such caller, and the
+entry fills it from the graph, by the root. With the owner handed, the entry fills it from the owner: one read.
+Then a method that reads or writes its own Structure's data is native through its row, in the root's Thread and
+in a made one alike.

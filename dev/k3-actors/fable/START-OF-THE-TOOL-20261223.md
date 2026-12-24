@@ -112,3 +112,6 @@ is emptied in `Names forget`, which every collection, revert and join comes to, 
 compare of every hit with the long way is a script that patches a product's C (`speed/memo/check.py`), not code of
 the kernel. First build: generations equal; the tool with the memo switched off gives the same C and text apart
 from its hash line. Owed: the count of mismatches over the interpreter's cases and kept.lm2.
+**The count (speed, main ed0456ed0, in his folder; his run):** 0 mismatches in 9.4 million hits over the interpreted
+loop, kept.lm2, the interpreter's and the Door's cases, the control seen; the loop 31 % faster; nothing had to be
+widened beyond the four conditions.

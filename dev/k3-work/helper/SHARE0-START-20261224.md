@@ -20,10 +20,10 @@ is written. The product P1 is a hand-made copy of the start path, made from the 
 | P0: as the acceptance builds it today | 3 942 324 bytes, the kernel's 723 items, then the program's | 143 451 393 | 0 |
 | P1: hand-made copy, program's text only | 1 680 bytes (the program's items) | 114 381 | 0 |
 
-- P1 is made by `run/share0/cut.py` (scratch copy in `dev/k3-work/helper/share0/`): the text is cut after the first 723 items, with
-  the item rule of `kernel/splice.lm2` (`text_count_start_to_size_t_item`: a line, and the lines under it that begin with a space,
-  a tab, a line break or `)`). P1's main says `kernel_end = 0`, so the start reads the rest of the text as one graph (the else
-  branch of `program_to_ref_lmx read`, stub.lm2:224-225), with no sealed kernel chain.
+- P1 is made by `cut.py` (in `dev/k3-work/helper/share0/`): the text is cut after the first 723 items, with the item rule of
+  `kernel/splice.lm2` (`text_count_start_to_size_t_item`: a line, and the lines under it that begin with a space, a tab, a line break
+  or `)`). P1's main says `kernel_end = 0`, so the start reads the rest of the text as one graph (the else branch of
+  `program_to_ref_lmx read`, stub.lm2:224-225), with no sealed kernel chain.
 - In both counts `l_FoldBases_FoldBases_run` is called once: the program runs in P1.
 
 ## What share 3 brings at most, for this product
@@ -68,3 +68,25 @@ GNU time resolves 10 ms, so P1 reads 0,00 in each pair. Loops instead (`start-lo
 - Whether a program's text can refer to kernel cells by index was not checked beyond this one case: P1 runs, exits 0 and calls the
   program's function once. That is one case, not a proof.
 - The counts are of one start plus the run of the case (the run is one call of `FoldBases_run`).
+
+## Recipes without targets, the platform set, and what the fold test showed (corrected 24 December)
+
+- A recipe without `targets:` is for every platform: `Tool\arena_targets_to_int\platforms` returns `Static\platforms\every` when no
+  rows are named (tool.lm2:525–528). The kernel's own targets name standard, win and mac, which is the same set (1 | 2 | 4 = 7). So
+  the translator's arena has the same platforms with or without targets, and the folds, the admission (`as_wide`, admission.lm2:689)
+  and the walk (`parted`, walk.lm2:424 and 12386) ask every platform, not this machine. An earlier reading here, that they answer by
+  this machine's widths, assumed platforms 0, which a recipe does not give.
+- The fold test (F0 = main 9775d6709; F1 = F0 with the fold's agreement check and the conditional's common TYPE asked on every platform):
+  for the cases `width_left`, `width_folded`, `width_cond` and `fold_bases`, the definitions of the cases are the same in both products.
+  The translator keeps the typed operations as C (`long big = (65536L * 65536L) + 5L;`, `long pick = (1 ? (1L) : (2U));`) in both. In the
+  kernel's C exactly four definitions differ (the agreement check, the conditional's folding, and the two wrappers `as_wide` and
+  `parted`), and two are new (`Static\arena_type_other_platforms_to_int`). Nothing in the translation's answers changes, so the
+  change is inert for these products.
+- The driver question (targets copied into a case's recipe): the set of platforms stays 7, and the definitions of `width_folded` and
+  `fold_bases` do not change (0 of 2581 differ); only the target rows of `lmx.build` change.
+- Still host-dependent: the limit of an Array's extent (walk.lm2:5735, `Types\item\bytes(element)`). Input: `[]long` with an extent
+  product between `SIZE_MAX / 8` and `SIZE_MAX / 4` is refused on this 8-byte-long host and accepted where long has 4 bytes (read from
+  the code; not run on Windows).
+- The pointer widths at admission.lm2:50 and 145 are the same on both 64-bit hosts (8-byte pointers).
+- Not found yet: the place of the Windows difference of `sljit_wide` (check 505). It is not the recipe's platform set. A candidate, not
+  checked: the builders of typed numbers take a width from `Types\item\bytes` (this machine) when they make a value.

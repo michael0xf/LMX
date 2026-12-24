@@ -70,6 +70,12 @@ serve the `__atomic_*` (kernel/memory.lm2), `c.strcmp` (interpreter.lm2:2580) an
 nor `c.strstr` of l1_unit. The published count (dev/k3-work/haiku/count/RESULT-f9373e0f9-root.tsv) stops at other refusals first; the names come from mac-opus's
 later run (mac-finder, C-CALLS-ELEVEN.md).
 
+## Where the generator goes (walk.lm2, c81693b3d)
+
+The actuals' TYPEs are known where a `c.` call is typed (`foreign:` at :9908, each actual's `shown\type`); the typing gives no result TYPE. The result as taken is
+known at the sites that take it: the declaration of a place, an assignment, an input of a call, `return:`, `cast:`; a call as a statement (:7026) takes none. So the
+collection stands at those six sites, each asking `foreign:` for the shape; anything else is the refusal «give the result of c.name a place of its TYPE».
+
 ## Delegated
 
 mac-finder: the inventory (done, C-CALLS.md). mac-haiku: one test per shape once the answer to

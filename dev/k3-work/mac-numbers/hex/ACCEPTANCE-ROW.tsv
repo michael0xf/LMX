@@ -1,0 +1,1 @@
+hex_reader	hex_reader.lm2	HexReaderCheck\run	0	only: default mac; the kernel's own reader of hexadecimal floating texts against strtod and strtof, bit for bit: the edges and 20000 random doubles

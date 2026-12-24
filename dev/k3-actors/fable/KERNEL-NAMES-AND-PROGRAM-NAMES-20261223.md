@@ -170,3 +170,8 @@ program that writes `Platform\thread_stack\bytes` is refused at translation, exi
 nothing writes it». Left to check (mine, asked of speed): the four names of the kernel's root that do not stand
 under `immutable:` (`prototype`, `layout`, `sys`, `tls`): whether they hold a place a program can write, and
 whether they are in the sealed chain.
+**Closed (speed, from the sources of today and one run; not mine):** all four stand under `immutable:` today
+(atomic_doors.lm2 `prototype`, layout.lm2 `layout`, sys.lm2 `sys`, thread_tls.lm2 `tls`), so my «96 under
+`immutable:` and four not» of 23 December no longer holds: every kernel name of the root is under the word. Only
+`tls` holds places with a value, and a program that writes `tls\lmx_stack_low` is refused at translation, exit 11,
+«the place is immutable». No kernel name has a place a program can write; the sealing rests on the rule.

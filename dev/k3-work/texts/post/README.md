@@ -121,6 +121,8 @@ that is formed lays the method in KernelArena `exchange`, so a program that writ
 Found, for others: a field of DATA that is a pointer with a first value, `worker :@KernelLmx 0`, is not written yet in the translator («the field is a declaration that is not one record»), so a Thread cannot be kept in the program's graph from turn to turn; the first step of an `ask` that is itself a path (`Main\worker\add\to(6)`)
 takes the first name alone for the Thread.
 
+Proved (23:10): three generations equal over 2716ce893, C 174ecb22302c2cd5, main's C and text byte for byte, 59 of 59 cases, those of the root's turns, of `success`, of the lent turn and of mail among them.
+
 ## The order
 
 1. ~~The forms refused by their own names~~ Done already: 15, «call_method post», «call_method send», «call_method receive». The wrong words that haiku and coder saw came of the NAME `Service`, which is a Structure of the kernel at the same root (opus has it).

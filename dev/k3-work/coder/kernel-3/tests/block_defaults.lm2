@@ -1,0 +1,18 @@
+# two initializers of a block are two inputs with defaults, by position and by name (LMX_semantics :403-406)
+BlockDefaults:
+    import: @layout
+    F:
+        int: a := 1, b := 2
+        return: int
+        sum:
+            return: a + b
+    ---
+    return: int
+    run:
+        if: F\sum() != 3
+            return: 1
+        if: F\sum(5) != 7
+            return: 2
+        if: F\sum(b := 7) != 8
+            return: 3
+        return: 0

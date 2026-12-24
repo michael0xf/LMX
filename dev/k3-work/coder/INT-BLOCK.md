@@ -36,3 +36,9 @@ What the builder, the interpreter and `sys.toLmx` do with such a block today (th
 ## Laying order (mac-sonnet)
 
 The builder change does not go into main without the interpreter part: the interpreter's `blocked:` declares the names one by one and would stop finding them. Slice 1 stays in this folder; its hash and one case (e067 with its expected value) go to mac-sonnet, who reads elements by their address bindings.
+
+## The first case and what moves (23 December, 23:40)
+
+- `block_defaults` (3, 7, 8: `F\sum()`, `F\sum(5)`, `F\sum(b := 7)`) PASSES as the kernel stands (:403-406): it is the guard of the change.
+- A mixed block `int: a b c := 1` stays a tree for now; by :1472 («a grouped type head retains a dense named array») it belongs to the dense Array too, once an element without a value has its mark.
+- The kernel has three all-valued DATA blocks, all input defaults: l1_emit_fn.lm2:20-23 (`@KernelLmx:`), l1_emit_stmt.lm2:14-17 (`size_t:`), l1_path.lm2:10-14 (`@KernelLmx:`) (finder).

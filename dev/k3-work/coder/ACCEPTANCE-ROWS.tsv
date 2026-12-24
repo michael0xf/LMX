@@ -25,3 +25,4 @@ root_hidden	root_hidden.lm2	RootHidden\run	0	the active frame wins over the root
 book_e105	book_e105.lm2	E105\run	0	the author book program e105: a root declaration read from a method
 root_once	root_once.lm2	RootOnce\run	0	an address of the place, a write through it, a nearer local
 root_slot	root_slot.lm2	RootSlot\run	0	the source cell written and read by \\k; the place keeps its value
+block_defaults	block_defaults.lm2	BlockDefaults\run	0	two initializers of a block are two inputs with defaults

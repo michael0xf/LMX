@@ -2951,6 +2951,9 @@ immutable:
             @KernelLmx: group method arguments
             result :@StaticValue
             rule :@@char
+            # 1 where the arguments bear the names of the inputs they are for (a letter's actuals); a caller that hands records of DATA, which bear the names of
+            # their fields, leaves it out
+            named :int 0
             return: int
             run:
                 rule@ := 0
@@ -2981,7 +2984,7 @@ immutable:
                     # where an argument bears a name, each goes to the input of its name by the rule of a call; with no names the values stand in their order
                     bearing :int 0
                     at :size_t 0U
-                    while: at < count
+                    while: named != 0 && at < count
                         if: Interpreter\arena_place_to_ref_lmx\labelled(arena (cast: (@@) arguments\storage) + at) != 0
                             bearing := 1
                         at := at + 1U

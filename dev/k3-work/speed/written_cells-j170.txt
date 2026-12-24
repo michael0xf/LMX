@@ -1,0 +1,548 @@
+absent_places (exit 0): records 407058 written 0
+array_assign (exit 0): records 407038 written 0
+array_block_copy (exit 0): records 406959 written 0
+array_commit (exit 0): records 407625 written 0
+array_declared_from_array (exit 0): records 406951 written 0
+array_fill (exit 0): records 406974 written 0
+array_flat_six (exit 0): records 406929 written 0
+array_grown (exit 0): records 406983 written 0
+array_input (exit 0): records 407085 written 0
+array_list_self (exit 0): records 406942 written 0
+array_literal (exit 0): records 407082 written 0
+array_longlong_from_long (exit 0): records 406948 written 0
+array_of_model_pointers (exit 0): records 407107 written 1
+item 704: \ArrayOfModelPointers\Model\n  (a value)
+array_of_structures (exit 0): records 407135 written 0
+array_other_type (exit 0): records 406961 written 0
+array_resized (exit 0): records 406956 written 0
+array_result (exit 0): records 407058 written 0
+array_run_length_same (exit 0): records 406929 written 0
+Aborted
+array_run_length_short (exit 134): no report
+array_shape_parted (exit 0): records 406934 written 0
+array_snapshot (exit 0): records 419009 written 0
+array_snapshot_oom (exit 0): records 416349 written 0
+array_snapshot_reason (exit 0): records 416507 written 0
+arrays (exit 0): records 408782 written 0
+arrays_control (exit 1): records 407606 written 0
+arrays_family (exit 0): records 407606 written 0
+Aborted
+at_limit_declared (exit 134): no report
+axes_63_declared (exit 0): records 406919 written 0
+b4_array_input_emitter (exit 0): records 406946 written 0
+base (exit 0): records 407523 written 0
+bell (exit 0): records 407065 written 0
+block_defaults (exit 0): records 406962 written 0
+book_e067 (exit 0): records 407009 written 0
+book_e105 (exit 0): records 406970 written 0
+book_g023 (exit 0): records 406977 written 0
+branch_copy (exit 0): records 407500 written 0
+builder_continue (exit 0): records 407595 written 0
+builder_pair (exit 0): records 408806 written 0
+c4_unit_reader_refused (exit 0): records 406939 written 0
+c_call_one_actual (exit 7): records 406930 written 0
+c_type_result (exit 0): records 407060 written 0
+c_words (exit 0): records 407011 written 0
+call_result (exit 0): records 407023 written 0
+call_result_more (exit 0): records 407084 written 0
+callback (exit 0): records 409109 written 0
+cast_places (exit 0): records 407164 written 0
+catch_after_call (exit 0): records 407041 written 0
+catch_after_call_control (exit 0): records 407055 written 0
+catch_before_call (exit 0): records 406985 written 0
+catch_before_call_control (exit 0): records 406996 written 0
+catch_break: not built: In file included from /tmp/k3-written.18FPL6/catch_break.c:2586:
+catch_break_control: not built: In file included from /tmp/k3-written.18FPL6/catch_break_control.c:2586:
+catch_nested_blocks (exit 0): records 407042 written 0
+catch_nested_blocks_control (exit 0): records 407049 written 0
+catch_rethrow (exit 0): records 407007 written 0
+catch_rethrow_control (exit 0): records 407013 written 0
+char_array_text (exit 0): records 407053 written 0
+child (exit 0): records 407332 written 0
+choose_operation (exit 0): records 407064 written 0
+choose_type (exit 0): records 407091 written 0
+choose_uint_or_ulong (exit 0): records 406945 written 0
+climbed_parent (exit 0): records 406980 written 0
+collect_current (exit 0): records 407076 written 0
+collision_assertions (exit 0): records 430152 written 0
+common_table (exit 0): records 407063 written 0
+computed_default (exit 0): records 407002 written 0
+conditional (exit 0): records 407125 written 0
+const_table_call (exit 0): records 428839 written 0
+const_table_refused (exit 15): records 428845 written 0
+const_table_sum (exit 0): records 428839 written 0
+context_input (exit 0): records 406952 written 0
+context_type (exit 0): records 406958 written 0
+context_type_block (exit 0): records 406948 written 0
+control_calls_c23 (exit 0): records 406957 written 0
+control_calls_c24 (exit 0): records 406965 written 0
+control_calls_control (exit 1): records 407499 written 0
+control_calls_family (exit 0): records 407499 written 0
+conversion_memory (exit 0): records 407006 written 0
+conversion_rule (exit 0): records 407161 written 0
+conversions (exit 0): records 407855 written 0
+copy_address (exit 0): records 407196 written 0
+counted_calls (exit 0): records 407017 written 0
+data_rows (exit 0): records 406959 written 0
+Aborted
+deadline_expiry (exit 134): no report
+decimal_add: not built: In file included from /tmp/k3-written.18FPL6/decimal_add.c:2586:
+decimal_input: not built: In file included from /tmp/k3-written.18FPL6/decimal_input.c:2586:
+decimal_local: not built: In file included from /tmp/k3-written.18FPL6/decimal_local.c:2586:
+decimal_result: not built: In file included from /tmp/k3-written.18FPL6/decimal_result.c:2586:
+deep_pointer (exit 0): records 407027 written 0
+default_of_sibling (exit 0): records 406971 written 0
+definition_collision_check (exit 0): records 429136 written 0
+deliver_letter (exit 0): records 407178 written 0
+disabled_places (exit 0): records 407040 written 0
+dl_07_dyn_longer (exit 0): records 406940 written 0
+dl_08_dyn_shorter (exit 0): records 406940 written 0
+dl_09_dyn_empty (exit 0): records 406935 written 0
+dl_10_2d_open_six (exit 0): records 406944 written 0
+dl_12_2d_same (exit 0): records 406940 written 0
+dl_13_2d_flat_six (exit 0): records 406940 written 0
+dl_17_dyn_assign_two (exit 0): records 406944 written 0
+dl_18_dyn_assign_five (exit 0): records 406942 written 0
+doc_examples (exit 1): records 407886 written 0
+door_input (exit 0): records 407242 written 0
+door_text (exit 0): records 407240 written 1
+item 706: \DoorCounter\n  (a value)
+dot_call (exit 0): records 406926 written 0
+dot_import (exit 0): records 406920 written 0
+dot_own_thread (exit 0): records 406942 written 0
+double_control (exit 1): records 411326 written 0
+double_family (exit 0): records 411326 written 0
+element_copy (exit 0): records 407112 written 0
+element_list (exit 0): records 407120 written 0
+end_without_value (exit 0): records 407020 written 1
+item 707: \Ends\done  (a value)
+endturn_deep (exit 0): records 406972 written 1
+item 707: \EndturnState\turns  (a value)
+endturn_not_reached (exit 9): records 406942 written 0
+endturn_past_catch (exit 0): records 406964 written 1
+item 706: \EndturnPastState\turns  (a value)
+enter_array_probe (exit 0): records 406974 written 0
+enter_probe (exit 0): records 406988 written 0
+exchange (exit 0): records 408558 written 0
+exchange_loop (exit 0): records 408004 written 0
+executor (exit 0): records 414193 written 0
+executor_close_deferred (exit 0): records 414193 written 0
+executor_mail (exit 0): records 408526 written 0
+extents (exit 1): records 408315 written 0
+family_types (exit 0): records 418975 written 0
+family_types_control (exit 1): records 418975 written 0
+float_midpoint (exit 0): records 407418 written 0
+float_printer (exit 0): records 407615 written 0
+fold (exit 1): records 408679 written 0
+fold_bases (exit 0): records 407043 written 0
+fold_quotient (exit 0): records 407120 written 0
+fold_random (exit 0): records 419642 written 0
+fold_random_gen (exit 0): records 410114 written 0
+folded_field (exit 0): records 407161 written 1
+item 704: \FoldedField\S\x  (a value)
+forms (exit 1): records 429714 written 0
+graph_copy_bytes (exit 2): records 407114 written 0
+graph_tables (exit 0): records 407516 written 0
+graph_tool_types (exit 0): records 407739 written 0
+group_arrays (exit 0): records 406955 written 0
+group_arrays_mixed (exit 0): records 406962 written 0
+group_assign (exit 0): records 406957 written 0
+group_elements (exit 0): records 406991 written 0
+group_fill (exit 0): records 406957 written 0
+group_occurrence (exit 0): records 407186 written 0
+group_occurrence_written (exit 0): records 407190 written 1
+item 705: \GroupOccurrenceWritten\run\S\?\field  (a value)
+group_pointer (exit 0): records 407171 written 1
+item 705: \GroupPointer\run\S\?\a  (a value)
+group_pointer_takes_array (exit 0): records 406949 written 0
+Aborted
+group_run_length (exit 134): no report
+group_structure (exit 0): records 406967 written 2
+item 705: \GroupStructure\A\x  (a value)
+item 705: \GroupStructure\A\y  (a value)
+held_bytes (exit 0): records 407092 written 0
+holder_field (exit 0): records 407039 written 1
+item 704: \HolderField\Holder\link  (a value)
+immutable_frame_copy (exit 83): records 406944 written 0
+immutable_read (exit 0): records 406952 written 0
+implicit_declaration: not built: /tmp/k3-written.18FPL6/implicit_declaration.c:72095: warning: implicit declaration of function 'lmx_undeclared_probe'
+in_07_2d_same (exit 0): records 406953 written 0
+in_08_2d_flat_six (exit 0): records 406943 written 0
+in_15_open_2d_from_six (exit 0): records 406943 written 0
+include_inside (exit 0): records 406925 written 0
+include_unreached (exit 0): records 406931 written 0
+index_paths (exit 0): records 407122 written 0
+int_control (exit 1): records 412038 written 4
+item 704: \IntFamily\holder\f154a  (a value)
+item 704: \IntFamily\holder\f157a  (a value)
+item 704: \IntFamily\holder\f160a  (a value)
+item 704: \IntFamily\holder\f163a  (a value)
+int_family (exit 0): records 412038 written 4
+item 704: \IntFamily\holder\f154a  (a value)
+item 704: \IntFamily\holder\f157a  (a value)
+item 704: \IntFamily\holder\f160a  (a value)
+item 704: \IntFamily\holder\f163a  (a value)
+interpreter_check (exit 0): records 412344 written 0
+interpreter_random_s1 (exit 0): records 409501 written 0
+interpreter_random_s2 (exit 0): records 409595 written 0
+interpreter_random_s3 (exit 0): records 409375 written 0
+join_index (exit 0): records 407259 written 0
+keep_bare (exit 1): records 406943 written 1
+item 707: \KeepBare\turns  (a value)
+keep_count (exit 3): records 406937 written 1
+item 706: \KeepCount\count  (a value)
+keep_outer (exit 1): records 406943 written 1
+item 707: \KeepOuter\turns  (a value)
+kernel_lines (exit 1): records 414353 written 0
+l1_emit_decl (exit 0): records 430124 written 0
+l1_emit_expr (exit 0): records 429975 written 0
+l1_emit_fn (exit 0): records 429563 written 0
+Segmentation fault
+l1_emit_header (exit 139): no report
+l1_emit_stmt (exit 0): records 429791 written 0
+l1_graph (exit 0): records 429947 written 0
+l1_platform (exit 0): records 407151 written 0
+Segmentation fault
+l1_receivers (exit 139): no report
+l1_state (exit 0): records 430759 written 0
+l1_text (exit 0): records 407678 written 0
+l1_two_routes (exit 2): records 431169 written 0
+l1_unit (exit 0): records 430046 written 0
+layout_alias (exit 0): records 406949 written 0
+layout_scalar (exit 0): records 406922 written 0
+layout_scalar_wrong: not built: /tmp/k3-written.18FPL6/layout_scalar_wrong.c:2592: error: invalid array size
+left_out_from_frame (exit 0): records 406982 written 0
+left_out_unread (exit 0): records 406941 written 0
+lexer (exit 20): records 408339 written 0
+lexical_path (exit 0): records 407173 written 4
+item 707: \Area\seen  (a value)
+item 707: \Area\count  (a value)
+item 707: \Area\reads  (a value)
+item 707: \Area\d\v  (a value)
+literal_typed (exit 0): records 407636 written 0
+lmx_places (exit 0): records 407110 written 0
+local_array_init (exit 0): records 407055 written 0
+long_numerals (exit 0): records 407135 written 0
+losses (exit 0): records 406997 written 0
+losses_return_element (exit 0): records 406990 written 0
+losses_return_expression (exit 0): records 406946 written 0
+losses_return_input (exit 0): records 406943 written 0
+losses_return_local (exit 0): records 406943 written 0
+losses_return_local_array (exit 0): records 406951 written 0
+losses_type_groups (exit 0): records 406982 written 0
+mail (exit 0): records 410940 written 0
+mail_admit_ends (exit 0): records 407884 written 1
+item 708: \MailAdmitEndsState\turns  (a value)
+mail_admit_posts (exit 0): records 407884 written 0
+mail_admit_skips (exit 0): records 407884 written 0
+mail_admit_takes (exit 0): records 407884 written 0
+mail_own_word (exit 0): records 406938 written 0
+mark_byte (exit 0): records 406980 written 0
+memory (exit 0): records 411647 written 0
+modified_name (exit 0): records 406966 written 0
+modified_row_direct (exit 0): records 406933 written 0
+name_identity (exit 0): records 408533 written 0
+named_through (exit 0): records 406983 written 0
+names (exit 0): records 407171 written 0
+names_index (exit 0): records 407450 written 0
+native_row (exit 0): records 407616 written 0
+native_rows_call (exit 0): records 407857 written 0
+native_rows_check (exit 0): records 407620 written 0
+nested_same_name (exit 0): records 406947 written 0
+nested_whole (exit 0): records 417354 written 4
+item 709: \NestedWhole\Pair\left\x  (a value)
+item 709: \NestedWhole\Pair\left\y  (a value)
+item 709: \NestedWhole\Pair\right\x  (a value)
+item 709: \NestedWhole\Pair\right\y  (a value)
+number_in_record (exit 0): records 407063 written 0
+number_to_pointer (exit 0): records 407007 written 0
+numbers_pairs (exit 0): records 407734 written 0
+occurrences (exit 0): records 407209 written 1
+item 723: \Occurrences\S\x  (a value)
+omitted_under_shadow (exit 0): records 406952 written 0
+orphan_carry (exit 0): records 407367 written 0
+orphan_print_after_adopt (exit 0): records 407305 written 0
+own_service (exit 0): records 406927 written 0
+own_thread (exit 0): records 406955 written 0
+ownership (exit 0): records 415438 written 0
+p0_right_tail (exit 0): records 430478 written 0
+p0_square_terminal (exit 0): records 413766 written 0
+p6_address_dump (exit 0): records 415326 written 0
+pair (exit 2): records 417285 written 0
+parser_parallel (exit 0): records 412131 written 0
+parser_random (exit 0): records 429420 written 0
+parser_service (exit 0): records 412480 written 0
+parser_set (exit 1): records 415203 written 0
+parser_stream (exit 1): records 413303 written 0
+path_group_address (exit 0): records 406988 written 0
+path_into_literals (exit 0): records 406955 written 0
+path_store (exit 0): records 406994 written 2
+item 704: \PathStore\g\x  (a value)
+item 704: \PathStore\g\y  (a value)
+physical (exit 0): records 411568 written 0
+places (exit 0): records 407717 written 0
+places_context (exit 0): records 407137 written 0
+places_graph (exit 0): records 406992 written 1
+item 706: \PlacesGraphCheck\x\x  (a value)
+platform_file (exit 1): records 407535 written 0
+platform_names (exit 0): records 406977 written 0
+platforms_asked (exit 0): records 407096 written 0
+platforms_operation (exit 0): records 407162 written 0
+platforms_same (exit 0): records 407174 written 0
+pointer_control (exit 1): records 409105 written 2
+item 704: \PointerFamily\holder\f007a  (a value)
+item 704: \PointerFamily\holder\f011a  (a value)
+pointer_deref_field (exit 0): records 407024 written 2
+item 704: \PointerDerefField\Rec\x  (a value)
+item 704: \PointerDerefField\Rec\y  (a value)
+pointer_family (exit 0): records 409105 written 2
+item 704: \PointerFamily\holder\f007a  (a value)
+item 704: \PointerFamily\holder\f011a  (a value)
+pointer_field (exit 0): records 407367 written 4
+item 731: \PointerField\Model\n  (a value)
+item 731: \PointerField\Model\m  (a value)
+item 731: \PointerField\S\link  (a value)
+item 731: \PointerField\S\empty  (a value)
+pointer_field_zero (exit 0): records 407139 written 0
+pointer_model (exit 0): records 407166 written 2
+item 712: \PointerModel\Model\n  (a value)
+item 712: \PointerModel\Model\m  (a value)
+pointer_part (exit 0): records 407016 written 0
+pointer_return (exit 0): records 407009 written 1
+item 704: \PointerReturn\Model\m  (a value)
+post_form (exit 0): records 407311 written 3
+item 706: \PostSeen\last  (a value)
+item 706: \PostSeen\more  (a value)
+item 706: \PostSeen\calls  (a value)
+post_named (exit 0): records 407113 written 3
+item 706: \NamedShown\sum  (a value)
+item 706: \NamedShown\calls  (a value)
+item 707: \PostNamed\turns  (a value)
+post_values (exit 0): records 407106 written 4
+item 706: \ValueSeen\sum  (a value)
+item 706: \ValueSeen\calls  (a value)
+item 706: \ValueSeen\lost  (a value)
+item 707: \PostValues\turns  (a value)
+postfix_update (exit 0): records 407053 written 0
+prefix_address_path (exit 0): records 406977 written 0
+printer (exit 1): records 428581 written 0
+prototype_result (exit 0): records 406976 written 0
+reader_check (exit 1): records 419025 written 0
+recipe (exit 0): records 407370 written 0
+refused_rows_a (exit 0): records 407528 written 0
+refused_rows_b (exit 0): records 407528 written 0
+refused_rows_c (exit 0): records 407528 written 0
+refused_rows_d (exit 0): records 407528 written 0
+refused_rows_e (exit 0): records 407528 written 0
+refused_rows_f (exit 0): records 407528 written 0
+refused_rows_g (exit 0): records 407393 written 0
+refused_test_in_code (exit 3): records 406941 written 0
+refused_test_no_input (exit 3): records 406937 written 0
+refused_test_of_requirement (exit 253): records 406955 written 0
+refused_test_override (exit 0): records 406944 written 0
+refused_test_requirement_minus (exit 3): records 406955 written 0
+refused_test_requirement_two (exit 3): records 406955 written 0
+refused_test_returns_minus (exit 3): records 406941 written 0
+refused_test_returns_two (exit 3): records 406941 written 0
+refused_test_second (exit 3): records 406957 written 0
+refused_test_throws (exit 3): records 406948 written 0
+refused_test_two_calls (exit 0): records 406951 written 0
+refused_test_zero (exit 0): records 406941 written 0
+repair_graph (exit 0): records 407306 written 0
+required_missing (exit 16): records 406927 written 0
+required_supplied (exit 12): records 406947 written 0
+return_of_address (exit 0): records 407005 written 0
+returned_cell (exit 0): records 407197 written 0
+returned_local (exit 0): records 407106 written 0
+returned_value (exit 0): records 407076 written 0
+root_hidden (exit 0): records 406942 written 0
+root_int_block (exit 0): records 407161 written 0
+root_int_write (exit 0): records 407185 written 1
+item 723: \RootIntWrite\S\int\:=\4  (a value)
+root_once (exit 0): records 406976 written 0
+root_read (exit 0): records 406947 written 0
+root_service (exit 8): records 406928 written 0
+root_slot (exit 0): records 406970 written 1
+item 704: \k  (a value)
+root_turns_three (exit 3): records 406941 written 1
+item 706: \RootTurnsThree\n  (a value)
+root_write (exit 0): records 406947 written 0
+routed_actuals (exit 0): records 406949 written 0
+routed_places (exit 0): records 406999 written 0
+running (exit 0): records 410737 written 0
+running_answer (exit 0): records 406967 written 0
+running_continue (exit 0): records 406970 written 0
+running_endless (exit 0): records 406963 written 0
+running_message (exit 0): records 407044 written 0
+running_nested (exit 0): records 406972 written 0
+running_operation (exit 0): records 406985 written 0
+service_text (exit 2): records 408325 written 0
+shape_input (exit 0): records 406931 written 0
+shared_ref_1 (exit 0): records 407457 written 0
+shared_ref_2 (exit 0): records 407497 written 0
+shared_ref_3 (exit 0): records 407396 written 0
+shared_ref_5 (exit 0): records 407303 written 0
+signature_aliases (exit 0): records 407002 written 0
+signature_inline (exit 0): records 407086 written 0
+signature_literal (exit 0): records 406961 written 0
+signed_numbers (exit 0): records 407215 written 0
+signs_table (exit 0): records 407770 written 0
+sized_literals (exit 0): records 407360 written 0
+Aborted
+skip_read (exit 134): no report
+sljit_int: not built: In file included from /tmp/k3-written.18FPL6/sljit_int.c:2586:
+sljit_wide: not built: In file included from /tmp/k3-written.18FPL6/sljit_wide.c:2586:
+splice_check (exit 0): records 407306 written 0
+squares (exit 0): records 406946 written 0
+stack_left (exit 0): records 406998 written 0
+start_by_path (exit 0): records 407039 written 1
+item 704: \HolderField\Holder\link  (a value)
+static_rules (exit 0): records 409008 written 0
+step_names_modifier (exit 0): records 406928 written 0
+stored_no_operand (exit 0): records 406942 written 0
+struct_occurrence (exit 0): records 407168 written 1
+item 704: \StructOccurrence\D\field  (a value)
+success_local (exit 5): records 406920 written 0
+success_write (exit 0): records 406929 written 0
+sys_thread (exit 0): records 406942 written 0
+sys_thread_two (exit 7): records 406949 written 0
+target_branches (exit 0): records 406963 written 0
+terra_arena_page_index (exit 0): records 407606 written 0
+test_data_group (exit 0): records 406935 written 0
+test_in_code (exit 3): records 406941 written 0
+test_in_data (exit 3): records 406943 written 0
+test_of_requirement (exit 3): records 406956 written 0
+test_override_rev (exit 3): records 406944 written 0
+test_uncalled (exit 0): records 406952 written 0
+test_unknown_candidate (exit 3): records 406953 written 0
+thread (exit 0): records 409898 written 0
+thread_leave (exit 0): records 407151 written 0
+thread_methods (exit 0): records 407270 written 0
+thread_stack (exit 0): records 407096 written 0
+throws_chain (exit 0): records 408442 written 0
+throws_copy_operator (exit 21): records 406944 written 0
+throws_depth (exit 0): records 417485 written 0
+throws_depth_control (exit 0): records 407096 written 0
+throws_in_argument (exit 0): records 407060 written 2
+item 709: \ThrowsInArgumentState\mode  (a value)
+item 709: \ThrowsInArgumentState\calls  (a value)
+throws_in_argument_control (exit 0): records 407081 written 2
+item 707: \ThrowsInArgumentControlState\mode  (a value)
+item 707: \ThrowsInArgumentControlState\calls  (a value)
+throws_in_condition (exit 0): records 407112 written 2
+item 709: \ThrowsInConditionState\mode  (a value)
+item 709: \ThrowsInConditionState\level  (a value)
+throws_in_condition_control (exit 0): records 407144 written 2
+item 707: \ThrowsInConditionControlState\mode  (a value)
+item 707: \ThrowsInConditionControlState\level  (a value)
+throws_in_sum (exit 0): records 407016 written 1
+item 709: \ThrowsInSumState\mode  (a value)
+throws_in_sum_control (exit 0): records 407037 written 1
+item 707: \ThrowsInSumControlState\mode  (a value)
+throws_in_two (exit 0): records 407131 written 1
+item 709: \ThrowsInTwoState\secondMode  (a value)
+throws_in_two_control (exit 0): records 407200 written 1
+item 707: \ThrowsInTwoControlState\secondMode  (a value)
+throws_propagate (exit 0): records 407025 written 0
+throws_propagate_control (exit 0): records 407024 written 0
+throws_value (exit 0): records 407006 written 0
+throws_value_before_exit (exit 0): records 406952 written 0
+throws_value_before_exit_control (exit 0): records 406960 written 1
+item 707: \BeforeExitControlSeen\failValue  (a value)
+throws_value_control (exit 0): records 407034 written 0
+throws_value_depth (exit 0): records 406963 written 0
+throws_value_depth_control (exit 0): records 406976 written 1
+item 707: \DepthControlSeen\failValue  (a value)
+throws_value_rethrow (exit 0): records 406985 written 1
+item 711: \RethrowSeen\innerHandled  (a value)
+throws_value_rethrow_control (exit 0): records 407002 written 3
+item 708: \RethrowControlSeen\failValue  (a value)
+item 708: \RethrowControlSeen\innerHandled  (a value)
+item 708: \RethrowControlSeen\outerValue  (a value)
+throws_value_rethrow_control_nested (exit 0): records 407002 written 3
+item 708: \NestedRethrowControlSeen\failValue  (a value)
+item 708: \NestedRethrowControlSeen\innerHandled  (a value)
+item 708: \NestedRethrowControlSeen\outerValue  (a value)
+throws_value_rethrow_nested (exit 0): records 406983 written 1
+item 709: \NestedRethrowSeen\innerHandled  (a value)
+throws_value_shared (exit 0): records 407019 written 0
+throws_value_shared_control (exit 0): records 407011 written 1
+item 707: \SharedControlSeen\failValue  (a value)
+throws_value_taken (exit 0): records 407027 written 1
+item 710: \TakenSeen\observed  (a value)
+throws_value_taken_control (exit 0): records 407067 written 2
+item 708: \TakenControlSeen\observed  (a value)
+item 708: \TakenControlSeen\failValue  (a value)
+throws_value_two (exit 0): records 406970 written 0
+throws_value_two_control (exit 0): records 406981 written 2
+item 707: \TwoControlSeen\failFirst  (a value)
+item 707: \TwoControlSeen\failSecond  (a value)
+throws_values (exit 0): records 407139 written 0
+translate_asked (exit 0): records 407222 written 0
+turn_lent (exit 0): records 407781 written 0
+turn_lent_root (exit 0): records 407636 written 0
+two_threads (exit 0): records 407048 written 3
+item 707: \TwoShown\last  (a value)
+item 707: \TwoShown\calls  (a value)
+item 708: \TwoThreads\turns  (a value)
+type_of_array (exit 0): records 406971 written 0
+type_of_name (exit 0): records 407020 written 0
+type_word_names (exit 0): records 406968 written 0
+types_arenas (exit 0): records 414467 written 0
+unread_default (exit 0): records 407044 written 0
+unset_locals_63 (exit 0): records 406998 written 0
+unset_locals_64 (exit 0): records 406999 written 0
+unset_locals_65 (exit 0): records 407000 written 0
+unset_locals_96 (exit 0): records 407031 written 0
+unset_shadowed (exit 0): records 406939 written 0
+unset_then_written (exit 0): records 406970 written 0
+unset_void_written (exit 0): records 406938 written 0
+valued_path_read (exit 0): records 406924 written 0
+view_slots (exit 0): records 407209 written 2
+item 723: \ViewSlots\S  (a Structure)
+item 723: \ViewSlots\S\b  (a value)
+walk_check (exit 1): records 411142 written 0
+walk_random_c1 (exit 0): records 408351 written 0
+walk_random_c1_branch_control (exit 1): records 408353 written 0
+walk_random_c1_negative_control (exit 1): records 408353 written 0
+walk_random_c2 (exit 0): records 408416 written 0
+walk_random_c2_branch_control (exit 1): records 408418 written 0
+walk_random_c2_negative_control (exit 1): records 408418 written 0
+walk_random_c3 (exit 0): records 408534 written 0
+walk_random_c3_branch_control (exit 1): records 408536 written 0
+walk_random_c3_negative_control (exit 1): records 408536 written 0
+walk_random_gen (exit 0): records 413630 written 0
+walk_random_gen3 (exit 0): records 408764 written 0
+walk_random_s1 (exit 0): records 408454 written 0
+walk_random_s1_branch_control (exit 1): records 408456 written 0
+walk_random_s1_negative_control (exit 1): records 408456 written 0
+walk_random_s2 (exit 0): records 408571 written 0
+walk_random_s2_branch_control (exit 1): records 408573 written 0
+walk_random_s2_negative_control (exit 1): records 408573 written 0
+walk_random_s3 (exit 0): records 408587 written 0
+walk_random_s3_branch_control (exit 1): records 408589 written 0
+walk_random_s3_negative_control (exit 1): records 408589 written 0
+walk_v3_hand9 (exit 0): records 407345 written 0
+walk_v3_hand9_negative_control (exit 1): records 407347 written 0
+walk_v3_p1_decl_paren (exit 0): records 406937 written 0
+walk_v3_p1_decl_paren_negative_control (exit 1): records 406935 written 0
+walk_v3_p1_explicit (exit 0): records 406936 written 0
+walk_v3_p1_explicit_negative_control (exit 1): records 406938 written 0
+walk_v3_p5_slots (exit 0): records 406935 written 0
+walk_v3_p5_slots_negative_control (exit 1): records 406933 written 0
+walk_v3_refused_p2_pointer (exit 0): records 406966 written 0
+walk_v3_s1 (exit 0): records 407518 written 0
+walk_v3_s1_negative_control (exit 1): records 407519 written 0
+walk_v3_s2 (exit 0): records 407518 written 0
+walk_v3_s2_negative_control (exit 1): records 407519 written 0
+walk_v3_s3 (exit 0): records 407504 written 0
+walk_v3_s3_negative_control (exit 1): records 407505 written 0
+watchdog_deferred (exit 0): records 407223 written 0
+Aborted
+watchdog_past (exit 134): no report
+writer_marks (exit 1): records 429556 written 0
+zero_first_declared (exit 0): records 406919 written 0
+zero_first_value (exit 0): records 406919 written 0
+zero_last_declared (exit 0): records 406919 written 0
+zero_last_value (exit 0): records 406929 written 0
+zeroed_object (exit 0): records 407073 written 0

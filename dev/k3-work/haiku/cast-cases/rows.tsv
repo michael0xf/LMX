@@ -1,0 +1,4 @@
+cast_paren	cast_paren.lm2	CastParen\run	7	the round writing of cast: a double 7.0 cast to int is the exit 7
+cast_noparen	cast_noparen.lm2	CastNoparen\run	refused:15	the writing of cast without parentheses: not written yet
+cast_block_return	cast_block_return.lm2	CastBlockReturn\run	refused:11	the block writing of cast as the value of return: several values refused
+cast_block_assign	cast_block_assign.lm2	CastBlockAssign\run	refused:15	the block writing of cast as the value of an assignment: not written yet

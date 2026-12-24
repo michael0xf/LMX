@@ -1,0 +1,7 @@
+# the round writing of cast (cast: (int) x): a double 7.0 cast to int is 7, and the method returns it, so the expected exit is 7
+CastParen:
+    import: @layout
+    return: int
+    run:
+        x :double 7.0
+        return: cast: (int) x

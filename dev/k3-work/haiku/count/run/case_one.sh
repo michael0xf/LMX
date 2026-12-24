@@ -9,6 +9,10 @@ WRAP=$BASE/wrapper/product/acceptance-run
 POP=$BASE/population.tsv
 GEN=$BASE/gen
 KID=$(cat "$BASE/kernel-id")
+NOTE=$(awk -F'\t' -v I="$I" '$1 !~ /^#/ { if (n == I) { print $5; exit } n++ }' "$POP")
+PK=""
+case "$NOTE" in "packages: "*";"*) PK=${NOTE#packages: }; PK=${PK%%;*} ;; esac
+export LMX_CASE_PACKAGES="$PK"
 R=$FULL/runs/r$I; C=$FULL/cases/c$I
 mkdir -p "$R/built" "$C" "$FULL/tables" || exit 2
 cd "$TREE" || exit 2

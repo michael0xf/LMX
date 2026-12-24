@@ -1,0 +1,7 @@
+# the writing of cast without parentheses (cast: int x): the translator does not write that form yet, so the case expects its refusal (15)
+CastNoparen:
+    import: @layout
+    return: int
+    run:
+        x :double 7.0
+        return: cast: int x

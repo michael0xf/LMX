@@ -1,0 +1,9 @@
+# the block writing of cast, each field on its own line, as the value of return: the translator refuses it, several values written as a group (11)
+CastBlockReturn:
+    import: @layout
+    return: int
+    run:
+        x :double 7.0
+        return: cast:
+            int
+            x

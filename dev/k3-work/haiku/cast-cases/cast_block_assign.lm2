@@ -1,0 +1,11 @@
+# the block writing of cast, each field on its own line, as the value of an assignment: the translator does not write that form yet (15)
+CastBlockAssign:
+    import: @layout
+    return: int
+    run:
+        x :double 7.0
+        y :int 0
+        y := cast:
+            int
+            x
+        return: y

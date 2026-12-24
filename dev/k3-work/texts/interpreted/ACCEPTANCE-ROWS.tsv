@@ -1,0 +1,2 @@
+# rows of the cases that are not on main yet: the columns of tools/lmx_dev/acceptance_cases.tsv
+interpreter_inputs	interpreter_inputs.lm2	InterpreterInputs\run	0	strings given as a pointer end with a zero at any length, an empty one has an address; inputs under const: and in @: a b are counted, named and filled

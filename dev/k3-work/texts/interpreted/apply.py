@@ -128,3 +128,92 @@ lay('''                        if: Builder\\list_place_to_int\\cell(state\\list 
                             return: Interpreter\\flows\\next
 ''')
 open(p,'w',encoding='utf-8').write(t); print('interpreter.lm2 4')
+# 5. A string taken as a pointer ends with a zero, as the C literal of the compiled program does (records.lm2 create): an empty one has no storage, and a zero inside of one is a character of it
+t=open(p,encoding='utf-8').read()
+lay('''                    value\\magnitude := (cast: (ulonglong) (cast: (uintptr_t) text\\storage))
+                    return: Interpreter\\flows\\next
+                if: Interpreter\\state_type_to_int\\pointered(state type) != 0
+''','''                    value\\magnitude := (cast: (ulonglong) (cast: (uintptr_t) text\\storage))
+                    # an empty string has no storage, and its address is not 0
+                    if: text\\storage = 0
+                        empty :@char ""
+                        value\\magnitude := (cast: (ulonglong) (cast: (uintptr_t) empty))
+                    return: Interpreter\\flows\\next
+                if: Interpreter\\state_type_to_int\\pointered(state type) != 0
+''')
+lay('''(state characters (cast: (@byte) text\\storage) Memory\\text\\measure((cast: (@char) text\\storage)))''','''(state characters (cast: (@byte) text\\storage) length(text))''')
+open(p,'w',encoding='utf-8').write(t)
+p=os.path.join(sys.argv[1],'records.lm2'); t=open(p,encoding='utf-8').read()
+lay('''                    owner :@KernelLmx 0
+                    if: fields\\family = Types\\arena_to_ref_lmx\\characters(arena)
+                        owner := result
+                    backing := Arena\\arena_count_alignment_owner\\allocate(arena, count * element_size, element_alignment, owner)
+                    if: backing = 0
+                        return: 0
+                    ---
+''','''                    owner :@KernelLmx 0
+                    # characters end with a zero that their length does not count: the address of a string is given where C takes one (`@char`), and the compiled
+                    # program gives a C literal there. The size of an element is what is asked, that of char and that of wchar_t
+                    room :size_t count
+                    if: fields\\family = Types\\arena_to_ref_lmx\\characters(arena)
+                        owner := result
+                        if: (element_size = 1U || element_size = sizeof(wchar_t)) && count < (cast: (size_t) -1) / element_size
+                            room := count + 1U
+                        ---
+                    backing := Arena\\arena_count_alignment_owner\\allocate(arena, room * element_size, element_alignment, owner)
+                    if: backing = 0
+                        return: 0
+                    if: room != count
+                        Memory\\destination_value_count\\fill(backing + count * element_size, 0, element_size)
+                    ---
+''')
+open(p,'w',encoding='utf-8').write(t); print('interpreter.lm2 2, records.lm2 1')
+# 6. `@: a b := 0`, pointers with no TYPE told, among the inputs and among the locals
+p=os.path.join(sys.argv[1],'interpreter.lm2'); t=open(p,encoding='utf-8').read()
+lay('''                if: Printer\\arena_name_word\\equals(arena word "@") != 0
+                    if: length(holder) = 1U && Printer\\arena_place\\field(arena (cast: (@@) holder\\storage)) = Printer\\field\\frame
+                        return: (cast: (@KernelLmx) (cast: (@@) holder\\storage)@)
+                    return: 0
+                if: Printer\\arena_name_word\\equals(arena word "@@") != 0''','''                if: Printer\\arena_name_word\\equals(arena word "@") != 0
+                    # `@int: a b` is `@` over the Frame of its TYPE; `@: a b := 0` holds the names itself, pointers with no TYPE told
+                    if: untyped() != 0
+                        return: holder
+                    return: (cast: (@KernelLmx) (cast: (@@) holder\\storage)@)
+                if: Printer\\arena_name_word\\equals(arena word "@@") != 0''')
+lay('''                if: Printer\\arena_name_word\\equals(arena word "@") != 0
+                    holder :@KernelLmx (cast: (@KernelLmx) slot@)
+                    under :@KernelLmx Names\\arena_slot\\lookup(arena (cast: (@@) holder\\storage))
+                    pointee :@KernelLmx 0
+''','''                if: Printer\\arena_name_word\\equals(arena word "@") != 0
+                    if: untyped() != 0
+                        return: Types\\arena_to_ref_lmx\\pointer(arena)
+                    holder :@KernelLmx (cast: (@KernelLmx) slot@)
+                    under :@KernelLmx Names\\arena_slot\\lookup(arena (cast: (@@) holder\\storage))
+                    pointee :@KernelLmx 0
+''')
+lay('''            # the block of `const:` or `required:`, whose cells''','''            # the holder of a Frame `@` that names no TYPE under it: 0 where the one cell is the Frame of a TYPE
+            untyped:
+                names :@KernelLmx (cast: (@KernelLmx) slot@)
+                first :@@ (cast: (@@) names\\storage)
+                if: length(names) = 1U && Printer\\arena_place\\field(state\\arena first) = Printer\\field\\frame
+                    if: Printer\\arena_name_word\\equals(state\\arena Names\\arena_slot\\lookup(state\\arena first) ":=") = 0
+                        return: 0
+                    ---
+                return: names
+            # the block of `const:` or `required:`, whose cells''')
+lay('''                    if: length(holder) != 1U
+                        return: Interpreter\\state_rule_to_int\\refuse(state "a declaration of this form is not interpreted yet")
+                    under :@KernelLmx Names\\arena_slot\\lookup(arena (cast: (@@) holder\\storage))
+                    body := (cast: (@KernelLmx) (cast: (@@) holder\\storage)@)
+                    pointee :@KernelLmx 0
+                    if: under != 0
+                        pointee := Interpreter\\state_word_to_ref_lmx\\typed(state under)
+                    if: pointee != 0
+                        kind := Builder\\arena_type_count\\pointers(arena pointee 1U 0)
+                    ---
+''','''                    if: length(holder) = 0U
+                        return: Interpreter\\state_rule_to_int\\refuse(state "a declaration of this form is not interpreted yet")
+                    body := Interpreter\\state_block_to_ref_lmx\\body(state slot)
+                    kind := Interpreter\\state_block_to_ref_lmx\\kind(state slot)
+''')
+open(p,'w',encoding='utf-8').write(t); print('interpreter.lm2 4')

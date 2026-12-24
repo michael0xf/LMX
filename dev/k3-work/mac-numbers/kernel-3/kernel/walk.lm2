@@ -8184,7 +8184,8 @@ immutable:
                 ending :char (((cast: (@char) named\storage) + (length(named) - 1U))@)
                 return: (cast: (int) (ending >= '0' && ending <= '9'))
             # whether the node at slot is an open floating number as the text goes: one written without a suffix, a floating result of the fold, or a group of one or a prefix + - over one (OPEN-FLOAT-TEXT-1217)
-            # 1 where the value at slot is of the system TYPE `decimal`: typed for this question alone, what the typing could not say left as it was (asked only where the word was written)
+            # 1 where the value at slot is of the system TYPE `decimal`, 2 where it is an int (the other side of the table's row), 0 where neither: typed for this question alone,
+            # what the typing could not say left as it was (asked only where the word was written)
             decimal_value:
                 arena :@KernelArena state\arena
                 shown :@WalkType Walk\state_to_ref_type\cell(state)
@@ -8204,7 +8205,13 @@ immutable:
                 state\ruled := kept_ruled
                 state\callee := kept_callee
                 state\wanted := kept_wanted
-                return: (cast: (int) (outcome = 0 && Types\arena_type_to_int\decimal_cell(arena shown\type) != 0))
+                if: outcome != 0 || shown\type = 0
+                    return: 0
+                if: Types\arena_type_to_int\decimal_cell(arena shown\type) != 0
+                    return: 1
+                if: shown\type = Types\arena_to_ref_lmx\integer(arena)
+                    return: 2
+                return: 0
             open_operand:
                 arena :@KernelArena state\arena
                 if: Walk\state_slot_to_int\open_number(state slot) != 0 || Walk\state_slot_to_int\fold_number(state slot) != 0
@@ -13206,7 +13213,14 @@ immutable:
                 operands :@@ (cast: (@@) holder\storage)
                 # `+ - * /` of two decimals is the call of the library's method, by its path in the tree (the kernel brings the row, the library the method: `packages: numbers`)
                 signs_roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
-                if: signs_roots\decimal_written != 0 && Walk\lmx_text_to_int\among(name "+ - * / = != < <= > >=") != 0 && Walk\state_slot_to_int\decimal_value(state operands) != 0 && Walk\state_slot_to_int\decimal_value(state operands + 1U) != 0
+                sides :int 0
+                if: signs_roots\decimal_written != 0 && Walk\lmx_text_to_int\among(name "+ - * / = != < <= > >=") != 0
+                    left_side :int Walk\state_slot_to_int\decimal_value(state operands)
+                    right_side :int Walk\state_slot_to_int\decimal_value(state operands + 1U)
+                    # one decimal at least, the other a decimal or an int
+                    if: (left_side = 1 && right_side != 0) || (right_side = 1 && left_side != 0)
+                        sides := left_side * 4 + right_side
+                if: sides != 0
                     @char: group := "left_right_to_decimal", word := "add"
                     if: Walk\lmx_text_to_int\among(name "= != < <= > >=") != 0
                         group := "left_right_to_int"
@@ -13235,14 +13249,29 @@ immutable:
                     if: Walk\state_slot_text_to_int\named_path(state 0 text) != 0 || LowerOut\text_char_to_int\put(text '(') != 0
                         return: 2
                     state\callee := 0
-                    first_written :int Walk\state_slot_text_to_int\node(state operands text)
-                    if: first_written != 0
-                        return: first_written
-                    if: LowerOut\text_word_to_int\add(text ", ") != 0
-                        return: 2
-                    second_written :int Walk\state_slot_text_to_int\node(state operands + 1U text)
-                    if: second_written != 0
-                        return: second_written
+                    # an int side goes to decimal by the library's method first
+                    converter :@KernelLmx Walk\state_text_text_text_to_ref_lmx\library(state "Decimal" "int_to_decimal" "from")
+                    if: (sides / 4 = 2 || sides % 4 = 2) && converter = 0
+                        state\wanted := name
+                        return: Walk\state_rule_to_int\refuse(state "the library of this method is not among the components of the build (packages: numbers): Decimal")
+                    side :int 0
+                    while: side < 2
+                        int: whole := 0
+                        if: (side = 0 && sides / 4 = 2) || (side = 1 && sides % 4 = 2)
+                            whole := 1
+                        if: side = 1 && LowerOut\text_word_to_int\add(text ", ") != 0
+                            return: 2
+                        if: whole != 0
+                            state\callee := converter
+                            if: Walk\state_slot_text_to_int\named_path(state 0 text) != 0 || LowerOut\text_char_to_int\put(text '(') != 0
+                                return: 2
+                            state\callee := 0
+                        side_written :int Walk\state_slot_text_to_int\node(state operands + (cast: (size_t) side) text)
+                        if: side_written != 0
+                            return: side_written
+                        if: whole != 0 && LowerOut\text_char_to_int\put(text ')') != 0
+                            return: 2
+                        side := side + 1
                     if: LowerOut\text_char_to_int\put(text ')') != 0
                         return: 2
                     return: 0

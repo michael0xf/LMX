@@ -2061,7 +2061,7 @@ The meaning of each count depends on the brackets or parentheses around it.
 | `@(N)T` for positive integer N | N pointer levels. |
 | `[](sizes)T` for a nonempty one-dimensional integer Array | Exact outer-to-inner extents supplied by its elements; zero extents are permitted. |
 
-![[3]int has one axis of length 3. [](3)int has three axes of unspecified lengths.](figures/LMX_semantics-brackets.en.svg)
+![[3]int has one axis of length 3. \[\](3)int has three axes of unspecified lengths.](figures/LMX_semantics-brackets.en.svg)
 
 Given `sizes :[]int [2 2 3 3]`, reading `sizes` in `[](sizes)T` yields the same concrete type as `[2][2][3][3]T`. An individual extent may be zero. The number of axes and the pointer depth must be positive.
 

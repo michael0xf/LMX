@@ -817,7 +817,11 @@ immutable:
                     digits[written] := (cast: (char) ('0' + (cast: (int) (left % 10ULL))))
                     written := written + 1
                     left := left / 10ULL
-                made :[96]char
+                # plain memory: the fold asks this method while the graph is built, before any Thread
+                made :@char (cast: (@char) Memory\count_size\allocate(96U 1U))
+                if: made = 0
+                    Memory\address\free(digits)
+                    return: 0
                 int: at := 0, point := written + exponent
                 if: negative != 0
                     made[at] := '-'
@@ -868,10 +872,13 @@ immutable:
                         made[at] := digits[tail]
                         at := at + 1
                 Memory\address\free(digits)
+                int: length_of := at
                 if: (cast: (size_t) at) > count
-                    return: 0
-                Memory\destination_source_count\copy(buffer @made[0] (cast: (size_t) at))
-                return: at
+                    length_of := 0
+                else:
+                    Memory\destination_source_count\copy(buffer made (cast: (size_t) at))
+                Memory\address\free(made)
+                return: length_of
             # the canonical hexadecimal floating spelling of a dyadic value in the form: `0x`, the mantissa in
             # hex and `p` with its power of two, so that what is printed reads back to a record of the same
             # family. 0 where the value is no dyadic number of a 64-bit mantissa — the decimal digits spell it

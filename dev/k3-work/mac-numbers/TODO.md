@@ -98,3 +98,7 @@ dev/k3-work/mac-finder/POINTER-TO-ARRAY.md (c8c4be111); its point 1 («array() k
 
 24 December: a negative numeral (`-1.50`) reaches the walk folded by the reader: a decimal takes its value exactly, the trailing noughts (the decimal quantum) are lost.
 Keeping them needs the reader to keep the spelling of a negated numeral.
+
+24 December, bigint (opus: a TYPE of its own, value an immutable record of open length, the place a reference; `a := b` shares, `a += b` makes a new one;
+length and index refused). Order: (1) return of a run-time-length Array (`out :[n]T` then `return: out` is 15 «name out» today; a fixed `[4]T` returns fine);
+(2) TYPE word, record, written numbers; (3) signs, op=, ++/--, **; (4) int beside. Kernel places: dev/k3-work/mac-finder/DECIMAL-PLACES.md.

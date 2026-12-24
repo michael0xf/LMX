@@ -147,6 +147,63 @@ PieceCall:
                 ---
                 return: 0
     ---
+    counted:
+        @: body
+        return: int
+        run:
+            body()
+            body()
+            return: 2
+    ---
+    nested:
+        assigned:
+            return: int
+            run:
+                n :int 0
+                got :int 0
+                got := PieceCall\counted\run(n += 1)
+                return: 10 * got + n
+        returned:
+            return: int
+            run:
+                n :int 0
+                return: PieceCall\counted\run(n += 1) * 11
+        actual:
+            return: int
+            run:
+                n :int 0
+                m :int PieceCall\counted\run(n += 3) + PieceCall\counted\run(n += 4)
+                return: 100 * m + n
+        condition:
+            return: int
+            run:
+                n :int 0
+                if: PieceCall\counted\run(n += 1) = 2
+                    n += 10
+                    PieceCall\counted\run(n += 100)
+                return: n
+        lone:
+            return: int
+            run:
+                n :int 0
+                n := PieceCall\counted\run(return: 7)
+                return: n
+        passes:
+            return: int
+            run:
+                n :int 0
+                while: PieceCall\counted\run(n += 1) = 2
+                    if: n >= 5
+                        break
+                return: n
+        leaving:
+            return: int
+            run:
+                n :int 0
+                m :int 0
+                m := PieceCall\counted\run((n += 1, if: n = 2 (return: 40 + n)))
+                return: m + n
+    ---
     numbers:
         position :int 0
         return: int
@@ -282,6 +339,21 @@ PieceCall:
             return: 25
         if: PieceCall\calls\outer\run() != 7
             return: 26
+        # a call that is handed a body may stand anywhere in a statement; a `return` in the body still leaves the method it is written in
+        if: PieceCall\nested\assigned\run() != 22
+            return: 27
+        if: PieceCall\nested\returned\run() != 22
+            return: 28
+        if: PieceCall\nested\actual\run() != 414
+            return: 29
+        if: PieceCall\nested\condition\run() != 212
+            return: 30
+        if: PieceCall\nested\leaving\run() != 42
+            return: 31
+        if: PieceCall\nested\lone\run() != 7
+            return: 32
+        if: PieceCall\nested\passes\run() != 6
+            return: 33
         # `return` in a supplied body leaves the method the body is written in
         if: PieceCall\leaving\with_value\run() != 102
             return: 11

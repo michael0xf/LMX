@@ -58,3 +58,13 @@ Next: the reader of that record in the walk (`record_text`), then why pair diffe
 
 The author, verbatim (as fable_pc relayed): «Ты же не собираешься построителем графа выполнять операторы. Операторы выражений там где вычислянтся заранее -- ок, но граф ты даже не знаешь какрй будет runtime»; and on `copy`: «Граф лежит как написан только бещ форматирования».
 Whether the builder may put a record in place of a written `@(path)` (`aimed`, `owed`) is the author's to say; fable_pc asks. Part 1 (the extension of `aimed`, shared as de82ed855, NOT to lay) waits. The call by row (one method) and the cases go on. If the answer is «the frame»: the place's value is computed in the frame from the written initializer, and only an explicit store `\sumPtr := …` puts a record into the graph.
+
+## Part 1 CANCELLED (fable_pc, 24 December, evening)
+
+The author, verbatim (as fable_pc relayed): «Путь не должен никуда уходить. Путь остается как есть. То же самое -- зачем построителю графа нужны вообще типы-структуры? Что он от них хочет? Группировщик использует атомы-ссыоки на структуры потому что такие атомы это статичные ссылки в графе назад и вверх. А зачем построителю указатели?»
+The builder makes no record with an address and looks up no Structure for a TYPE; `sumPtr :@SumSignature @(SumContext\sum)` stays as written; `owed` and `aimed` go too, after their replacement; nothing new leans on them.
+Instead (fable_pc, D; a half page from coder and fifth before code):
+- the bare `sumPtr(…)`: the activation's own place, filled in the frame from the WRITTEN initializer (17.3.2, third source); `SumContext\sum` resolved back and up: in compiled code the owner's path of share 1 written into the method, no cell of the graph read. That alone should make root_call right.
+- the explicit store `\sumPtr := @(…)`: a write of the graph; from then on the cell holds a record (:2878), so a reader of the graph's place meets a written declaration or a record. How the store and that read are written: the half page.
+- points 2–5 stand; (b) `pair` holds by itself where nothing was stored.
+Opus places a count first: the acceptance with `owed` and `aimed` off.

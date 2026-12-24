@@ -66,3 +66,7 @@ Ready and waiting here (NOT to lay alone): kernel-3/kernel/builder.lm2 (the two 
 - **A** (11 «the name is declared more than once at this level» for Thread / Service): kw_bare, bare_thread_path, kw_bare_compound, dot_own_thread, own_thread, root_service; the first three expect 15 and get 11.
 - **D** (`sys.toLmx` returns 0 for `name :@X @X`): shared_ref_1, _2, _3 (exit 4), shared_ref_5 (exit 5) — the print needs the record.
 - **E**: native_rows_call (15 at line 171): no row NativeRowsCall\reads\run.
+
+## D is the tests, not the Writer (checked; Opus accepted)
+
+`aim\set` writes an address by raw memory into the first word of a cell it takes for a record; without `owed` the cell is a declaration and its `:` mark is overwritten. shared_ref_1, _2, _3, _5 change WITH the share that brings the store: the target set by `\x := v`, the expected text = as written for what was not stored, the record's for what was. In the share's note, for each of the four: what it asked before and what it asks now; they must still fail if `sys.toLmx` loses or doubles a reference.

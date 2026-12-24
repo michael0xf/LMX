@@ -1,0 +1,57 @@
+include: "<stddef.h>"
+include: "<stdio.h>"
+
+# forms_probe.lm2 (mac-haiku, 24 December 2026): each text run through the interpreter the way interpreter_bare.lm2 runs it, and the outcome printed;
+# printed, not judged: VALUE n, REFUSED words (the rule of the refusal), READ REFUSED (the text is not read), or FLOW f.
+FormsProbe:
+    import: @layout
+    show:
+        text :@char
+        return: int
+        run:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            refused :@P0Document 0
+            graph :@KernelLmx L1Graph\arena_bytes_count_refusal\read(arena text Memory\text\measure(text) @refused)
+            if: graph = 0
+                c.printf("READ REFUSED\n")
+                return: 0
+            cells :@@ (cast: (@@) graph\storage)
+            group :@KernelLmx (cast: (@KernelLmx) cells[length(graph) - 1U])
+            method :@KernelLmx (cast: (@KernelLmx) ((cast: (@@) group\storage))[length(group) - 1U])
+            graph\parent := Thread\item_to_ref_lmx\graph(Thread\ref_lmx\current())
+            value :@StaticValue (cast: (@StaticValue) Memory\count_size\allocate(1U sizeof(StaticValue)))
+            if: value = 0
+                return: 0
+            rule :@char 0
+            flow :int Interpreter\arena_group_method_arguments_result_rule_to_int\run(arena group method 0 value @rule 0 0)
+            if: flow = Interpreter\flows\returned && value\state = Static\states\known
+                c.printf("VALUE %lld\n" (cast: (longlong) value\magnitude))
+            else:
+                if: rule != 0
+                    c.printf("REFUSED %s\n" rule)
+                else:
+                    c.printf("FLOW %d\n" flow)
+            Memory\address\free(value)
+            return: 0
+    start:
+        return: int
+        run:
+            c.printf("CASE H1_assign_plus\n")
+            FormsProbe\show\run("main:\n    return: int\n    run:\n        x :int 1\n        t :ulonglong sizeof(x += 5)\n        return: (cast: (int) x)\n")
+            c.printf("CASE H2_assign_colon\n")
+            FormsProbe\show\run("main:\n    return: int\n    run:\n        x :int 1\n        t :ulonglong sizeof(x := 5)\n        return: (cast: (int) x)\n")
+            c.printf("CASE H3_postfix\n")
+            FormsProbe\show\run("main:\n    return: int\n    run:\n        x :int 1\n        t :ulonglong sizeof(x++)\n        return: (cast: (int) x)\n")
+            c.printf("CASE H4_prefix\n")
+            FormsProbe\show\run("main:\n    return: int\n    run:\n        x :int 1\n        t :ulonglong sizeof(--x)\n        return: (cast: (int) x)\n")
+            c.printf("CASE D1_div_zero\n")
+            FormsProbe\show\run("main:\n    return: ulonglong\n    run:\n        return: sizeof(1 / 0)\n")
+            c.printf("CASE D2_div_two\n")
+            FormsProbe\show\run("main:\n    return: ulonglong\n    run:\n        return: sizeof(8 / 2)\n")
+            c.printf("CASE D3_rem_three\n")
+            FormsProbe\show\run("main:\n    return: ulonglong\n    run:\n        return: sizeof(8 % 3)\n")
+            c.printf("CASE D4_div_by_name\n")
+            FormsProbe\show\run("main:\n    return: int\n    run:\n        x :int 2\n        t :ulonglong sizeof(8 / x)\n        return: (cast: (int) x)\n")
+            c.printf("CASE D5_div_zero_name\n")
+            FormsProbe\show\run("main:\n    return: int\n    run:\n        x :int 0\n        t :ulonglong sizeof(8 / x)\n        return: (cast: (int) x)\n")
+            return: 0

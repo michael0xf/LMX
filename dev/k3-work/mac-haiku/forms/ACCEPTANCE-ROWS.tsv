@@ -1,0 +1,1 @@
+interpreter_sizeof	interpreter_sizeof.lm2	InterpreterSizeof\run	0	the sizeof of an expression: computed for its TYPE where nothing changes, refused in words where it calls, a path, assigns, steps, or divides by what is not a written number other than zero

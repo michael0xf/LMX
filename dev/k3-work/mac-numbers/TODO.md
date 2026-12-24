@@ -108,3 +108,8 @@ haiku, 24 December: LibBF under TinyCC on Linux and Windows lacks __builtin_clz,
 
 mac-opus, 24 December: a field of a data Structure with a written value, `sum :decimal 0.0`, stays a declaration and its use is 15 («a declaration that is not one record»).
 Mine (decimal): the graph needs the record, so the kernel encodes the decimal128 bytes from the spelling itself (no decNumber in the kernel), or the value is made at run time.
+
+24 December, bigint step 1 (probed with the tool of 57205027f): the gap is not the return. A local Array whose length is known only at run is not written at all: `out :[n]uint32_t` then `out[0] := 7U` is 15 «name out»
+(`[n]char` too), and in the root a bare `out :[n]uint32_t` is 11 «a head that is no word (a group or a language Array) has no C header form». A fixed `[4]uint32_t` local returns fine, by `[4]T` and by `[]T`.
+The lookup (kernel/walk.lm2, the method `headed`) takes a declaration Frame only where the head classifies to a TYPE, and a head with a run-time extent gives none. Asked opus: (a) write run-time local Arrays in the walk,
+or (b) bigint's library allocates its magnitude through the Arrays library and needs no `[n]` local.

@@ -4246,6 +4246,28 @@ immutable:
                 state\wanted := word
                 return: 1
             # whether a cell of the graph declares the word: a record, a declaration or a Frame of that name, or an atom in a block whose head is a TYPE; 1 also where the graph cannot be walked
+            # a dotted word that is no name of C or Python and that nothing declares: it would be written into C as it stands
+            dotted:
+                if: word = 0 || length(word) < 3U || Walk\state_to_int\system_method(state) != 0
+                    return: 0
+                if: Printer\arena_name\composite(state\arena word) != 0
+                    return: 0
+                bytes :@char (cast: (@char) word\storage)
+                if: !((bytes[0] >= 'a' && bytes[0] <= 'z') || (bytes[0] >= 'A' && bytes[0] <= 'Z') || bytes[0] = '_') || Memory\left_right_count\compare(bytes "c." 2U) = 0
+                    return: 0
+                if: length(word) > 3U && Memory\left_right_count\compare(bytes "py." 3U) = 0
+                    return: 0
+                at :size_t 1U
+                while: at < length(word) && bytes[at] != '.'
+                    at := at + 1U
+                if: at = length(word)
+                    return: 0
+                state\wanted := word
+                state\found := 0
+                if: Walk\state_to_int\find(state) != 0
+                    return: 0
+                state\wanted := word
+                return: 1
             declared_anywhere:
                 arena :@KernelArena state\arena
                 # a parsed source that sys.translate looks at is only parent-linked to the program's graph: the search from the root of the program does not reach into it, so it is looked at second
@@ -10515,7 +10537,7 @@ immutable:
             return: int
             unlooped:
                 arena :@KernelArena state\arena
-                if: node = 0 || depth > 40U
+                if: node = 0
                     return: 0
                 cells :@@ (cast: (@@) node\storage)
                 at :size_t 0U
@@ -10587,7 +10609,7 @@ immutable:
             return: int
             returns:
                 arena :@KernelArena state\arena
-                if: depth > 40U
+                if: depth = (cast: (size_t) -1)
                     return: 0
                 field :int Printer\arena_place\field(arena slot)
                 if: field = Printer\field\atom || field = Printer\field\frame
@@ -10807,7 +10829,7 @@ immutable:
             return: int
             collect:
                 arena :@KernelArena state\arena
-                if: node = 0 || depth > 40U
+                if: node = 0
                     return: 0
                 word :@KernelLmx Names\arena_bytes_count\intern(arena "catch" 5U)
                 cells :@@ (cast: (@@) node\storage)
@@ -10826,12 +10848,16 @@ immutable:
                                         seen :size_t 0U
                                         while: seen < state\piece_caught_count && (cast: (@byte) state\piece_caught[seen]) != (cast: (@byte) held)
                                             seen := seen + 1U
-                                        if: seen = state\piece_caught_count && held != 0 && seen < 16U
-                                            if: state\piece_caught = 0
-                                                state\piece_caught := (cast: (@@) Memory\count_size\allocate(16U sizeof(@)))
-                                            if: state\piece_caught != 0
-                                                state\piece_caught[seen] := (cast: (@) held)
-                                                state\piece_caught_count := seen + 1U
+                                        if: seen = state\piece_caught_count && held != 0
+                                            if: seen >= state\piece_caught_room
+                                                wide :size_t state\piece_caught_room * 2U + 16U
+                                                more0 :@ Walk\address_size_to_ref\wider((cast: (@) state\piece_caught) seen * sizeof(@) wide * sizeof(@))
+                                                if: more0 = 0
+                                                    return: Walk\state_form_to_int\note(state "no memory for the catch names")
+                                                state\piece_caught := (cast: (@@) more0)
+                                                state\piece_caught_room := wide
+                                            state\piece_caught[seen] := (cast: (@) held)
+                                            state\piece_caught_count := seen + 1U
                                     body := body + 1U
                             else:
                                 Walk\state_slot_to_int_piece_catches\collect(state inner depth + 1U)
@@ -10883,12 +10909,15 @@ immutable:
                 if: outcome != 0 || handed = 0U
                     return: outcome
                 arena :@KernelArena state\arena
-                actuals :@@ (cast: (@@) Memory\count_size\allocate(4U sizeof(@)))
-                if: actuals = 0
+                # the pieces of this call are copied out: writing one of them may gather those of a call inside it
+                actuals :@@ (cast: (@@) Memory\count_size\allocate(handed sizeof(@)))
+                inputs_here :@@ (cast: (@@) Memory\count_size\allocate(handed sizeof(@)))
+                if: actuals = 0 || inputs_here = 0
                     return: 2
                 k :size_t 0U
                 while: k < handed
                     actuals[k] := state\piece_actuals[k]
+                    inputs_here[k] := state\piece_inputs[k]
                     k := k + 1U
                 first_number :size_t state\pieces_written + 1U - handed
                 receiver :@KernelLmx state\piece_receiver
@@ -10988,8 +11017,8 @@ immutable:
                             if: value_added != 0
                                 return: value_added
                     # a transfer goes to the receiver's loop: every call of this input there stands in one
-                    if: state\piece_leave_count != 0U && Walk\state_node_name_to_int_piece\unlooped(state receiver (cast: (@KernelLmx) state\piece_inputs[k]) 0 0U) != 0
-                        state\wanted := (cast: (@KernelLmx) state\piece_inputs[k])
+                    if: state\piece_leave_count != 0U && Walk\state_node_name_to_int_piece\unlooped(state receiver (cast: (@KernelLmx) inputs_here[k]) 0 0U) != 0
+                        state\wanted := (cast: (@KernelLmx) inputs_here[k])
                         return: Walk\state_rule_to_int\refuse(state "a break or continue in a piece that its receiver calls outside a loop")
                     # the C name of the piece's method: that of `p` in the group `lm_piece_<N>` of the caller's module
                     scratch :@LowerText LowerOut\to_ref_text\new()
@@ -11101,11 +11130,17 @@ immutable:
                     at := at + 1U
                 if: at < state\piece_name_count
                     return: 0
-                if: state\piece_names = 0
-                    state\piece_names := (cast: (@@) Memory\count_size\allocate(64U sizeof(@)))
-                    state\piece_types := (cast: (@@) Memory\count_size\allocate(64U sizeof(@)))
-                if: state\piece_names = 0 || state\piece_types = 0 || state\piece_name_count >= 64U
-                    return: Walk\state_form_to_int\note(state "a piece that names more places than the table holds")
+                if: state\piece_name_count >= state\piece_name_room
+                    wide :size_t state\piece_name_room * 2U + 16U
+                    more0 :@ Walk\address_size_to_ref\wider((cast: (@) state\piece_names) state\piece_name_count * sizeof(@) wide * sizeof(@))
+                    if: more0 = 0
+                        return: Walk\state_form_to_int\note(state "no memory for the places of a piece")
+                    state\piece_names := (cast: (@@) more0)
+                    more1 :@ Walk\address_size_to_ref\wider((cast: (@) state\piece_types) state\piece_name_count * sizeof(@) wide * sizeof(@))
+                    if: more1 = 0
+                        return: Walk\state_form_to_int\note(state "no memory for the places of a piece")
+                    state\piece_types := (cast: (@@) more1)
+                    state\piece_name_room := wide
                 state\piece_names[state\piece_name_count] := (cast: (@) name)
                 state\piece_types[state\piece_name_count] := (cast: (@) type)
                 state\piece_name_count := state\piece_name_count + 1U
@@ -11211,8 +11246,9 @@ immutable:
                             return: one
                 # the places are known only now: a call of the statements that takes an omitted input from the caller has added it
                 count :size_t state\piece_name_count
-                if: count > 63U
-                    return: Walk\state_form_to_int\note(state "a piece that names more than sixty-three places of its caller")
+                # the record that hands the places over has as many fields as the widest piece of the unit needs: its places, and the graph pointer after them
+                if: count + 1U > state\piece_widest
+                    state\piece_widest := count + 1U
                 i :size_t 0U
                 if: LowerOut\text_word_to_int\add(made "    lm_px :@@ (cast: (@@) context)\n") != 0
                     return: 2
@@ -11298,10 +11334,13 @@ immutable:
                         state\wanted := name
                         return: Walk\state_rule_to_int\refuse(state "a labelled transfer, redo and retry in a piece are not written in this slice")
                     if: state\piece_looped = 0U
-                        if: state\piece_leaves = 0
-                            state\piece_leaves := (cast: (@@) Memory\count_size\allocate(32U sizeof(@)))
-                        if: state\piece_leaves = 0 || state\piece_leave_count >= 32U
-                            return: Walk\state_form_to_int\note(state "a piece with more transfers than the table holds")
+                        if: state\piece_leave_count >= state\piece_leave_room
+                            wide :size_t state\piece_leave_room * 2U + 16U
+                            more0 :@ Walk\address_size_to_ref\wider((cast: (@) state\piece_leaves) state\piece_leave_count * sizeof(@) wide * sizeof(@))
+                            if: more0 = 0
+                                return: Walk\state_form_to_int\note(state "no memory for the transfers of a piece")
+                            state\piece_leaves := (cast: (@@) more0)
+                            state\piece_leave_room := wide
                         state\piece_leaves[state\piece_leave_count] := (cast: (@) slot)
                         state\piece_leave_count := state\piece_leave_count + 1U
                 if: kind = Printer\field\frame && name != 0 && Walk\lmx_text_to_int\among(name "while for until each") != 0
@@ -11331,10 +11370,13 @@ immutable:
                             state\wanted := name
                             return: Walk\state_rule_to_int\refuse(state "a name a piece reads of its caller and then declares is not written in this slice")
                         before_it := before_it + 1U
-                    if: state\piece_own = 0
-                        state\piece_own := (cast: (@@) Memory\count_size\allocate(64U sizeof(@)))
-                    if: state\piece_own = 0 || state\piece_own_count >= 64U
-                        return: Walk\state_form_to_int\note(state "a piece that declares more names than the table holds")
+                    if: state\piece_own_count >= state\piece_own_room
+                        wide :size_t state\piece_own_room * 2U + 16U
+                        more0 :@ Walk\address_size_to_ref\wider((cast: (@) state\piece_own) state\piece_own_count * sizeof(@) wide * sizeof(@))
+                        if: more0 = 0
+                            return: Walk\state_form_to_int\note(state "no memory for the names a piece declares")
+                        state\piece_own := (cast: (@@) more0)
+                        state\piece_own_room := wide
                     state\piece_own[state\piece_own_count] := (cast: (@) name)
                     state\piece_own_count := state\piece_own_count + 1U
                 if: name != 0 && kind = Printer\field\atom
@@ -11366,7 +11408,7 @@ immutable:
                 # a declaration in a piece is the piece's own, as one in the body of a loop is the body's; what it is given may name places of the caller
                 if: kind = Printer\field\frame || kind = Printer\field\group || kind = Printer\field\declaration || kind = Printer\field\square
                     holder :@KernelLmx (cast: (@KernelLmx) slot@)
-                    if: holder != 0 && depth < 40U
+                    if: holder != 0
                         cells :@@ (cast: (@@) holder\storage)
                         child :size_t 0U
                         while: child < length(holder)
@@ -11414,7 +11456,7 @@ immutable:
             return: int
             called:
                 arena :@KernelArena state\arena
-                if: node = 0 || depth > 40U
+                if: node = 0
                     return: 0
                 cells :@@ (cast: (@@) node\storage)
                 at :size_t 0U
@@ -14653,7 +14695,7 @@ immutable:
                         return: 0
                 if: seen = 0
                     # a name is written unresolved only on the far side of a door (`c.`); everywhere else a name nobody resolves is refused
-                    if: Walk\state_word_to_int\undeclared(state state\wanted) != 0
+                    if: Walk\state_word_to_int\undeclared(state state\wanted) != 0 || Walk\state_word_to_int\dotted(state state\wanted) != 0
                         return: Walk\state_rule_to_int\refuse(state "the name is not declared")
                     if: LowerOut\text_lmx_to_int\add(text state\wanted) != 0
                         return: 2
@@ -16789,19 +16831,22 @@ immutable:
                         return: Walk\state_rule_to_int\refuse(state "the call does not supply a required input")
                     # an input that the callee CALLS takes a PIECE: the actual is code, not a value; its record is made before the statement (state_slot_indent_text_to_int_piece)
                     if: values[at] != 0 && Walk\state_group_name_to_int_piece\handed(state group state\bind_callee (cast: (@KernelLmx) names[at])) != 0
-                        if: state\piece_statement != slot || state\piece_call_count >= 4U
-                            return: Walk\state_form_to_int\note(state "a piece at a call that is no statement of its own, or more than four pieces at one call (slice 1)")
-                        if: state\piece_actuals = 0
-                            state\piece_actuals := (cast: (@@) Memory\count_size\allocate(4U sizeof(@)))
-                            if: state\piece_actuals = 0
+                        if: state\piece_statement != slot
+                            return: Walk\state_form_to_int\note(state "a piece at a call that is no statement of its own (slice 1)")
+                        if: state\piece_call_count >= state\piece_call_room
+                            wide :size_t state\piece_call_room * 2U + 16U
+                            more0 :@ Walk\address_size_to_ref\wider((cast: (@) state\piece_actuals) state\piece_call_count * sizeof(@) wide * sizeof(@))
+                            if: more0 = 0
                                 return: 2
+                            state\piece_actuals := (cast: (@@) more0)
+                            more1 :@ Walk\address_size_to_ref\wider((cast: (@) state\piece_inputs) state\piece_call_count * sizeof(@) wide * sizeof(@))
+                            if: more1 = 0
+                                return: 2
+                            state\piece_inputs := (cast: (@@) more1)
+                            state\piece_call_room := wide
                         state\pieces_written := state\pieces_written + 1U
                         state\piece_receiver := state\bind_callee
                         state\piece_actuals[state\piece_call_count] := (cast: (@) values[at])
-                        if: state\piece_inputs = 0
-                            state\piece_inputs := (cast: (@@) Memory\count_size\allocate(4U sizeof(@)))
-                            if: state\piece_inputs = 0
-                                return: 2
                         state\piece_inputs[state\piece_call_count] := (cast: (@) names[at])
                         state\piece_call_count := state\piece_call_count + 1U
                         if: LowerOut\text_word_to_int\add(text "(cast: (@) @lm_rec") != 0 || LowerOut\text_number_to_int\write(text state\pieces_written) != 0 || LowerOut\text_char_to_int\put(text ')') != 0
@@ -18634,10 +18679,15 @@ immutable:
                     position :size_t Walk\state_method_name_to_size_t_piece\position(state state\piece_catches name)
                     # a failure the receiver does not catch is the writer's: the piece leaves with 3 and the writer makes this same `throw:` after the call
                     if: position = 0U
-                        if: state\piece_outs = 0
-                            state\piece_outs := (cast: (@@) Memory\count_size\allocate(16U sizeof(@)))
-                        if: state\piece_outs = 0 || state\piece_left = 0 || state\piece_out_count >= 16U
-                            return: Walk\state_form_to_int\note(state "more leaving failures than one call holds")
+                        if: state\piece_left = 0
+                            return: Walk\state_form_to_int\note(state "a throw: that leaves a piece has no flag of its writer")
+                        if: state\piece_out_count >= state\piece_out_room
+                            wide :size_t state\piece_out_room * 2U + 16U
+                            more0 :@ Walk\address_size_to_ref\wider((cast: (@) state\piece_outs) state\piece_out_count * sizeof(@) wide * sizeof(@))
+                            if: more0 = 0
+                                return: Walk\state_form_to_int\note(state "no memory for the throws of pieces")
+                            state\piece_outs := (cast: (@@) more0)
+                            state\piece_out_room := wide
                         state\piece_outs[state\piece_out_count] := (cast: (@) slot)
                         state\piece_out_count := state\piece_out_count + 1U
                         if: LowerOut\text_count_to_int\spaces(text indent) != 0 || LowerOut\text_name_to_int\add(text state\piece_left) != 0 || LowerOut\text_word_to_int\add(text " := ") != 0 || LowerOut\text_number_to_int\write(text state\piece_out_count + 1U) != 0 || LowerOut\text_word_to_int\add(text "\n") != 0 || LowerOut\text_count_to_int\spaces(text indent) != 0 || LowerOut\text_word_to_int\add(text "return: 3\n") != 0

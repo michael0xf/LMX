@@ -1140,6 +1140,9 @@ immutable:
             piece_call_count :size_t
             # 1 where the piece just written names the graph pointer
             piece_graph :int
+            # the rooms of the lists of the pieces, and the fields the widest context record needs
+            piece_caught_room :size_t, piece_name_room :size_t, piece_leave_room :size_t, piece_own_room :size_t
+            piece_out_room :size_t, piece_call_room :size_t, piece_widest :size_t
             # the `throw:`s of failures the receiver does not catch, which the pieces of the calls being written leave with; a piece's flag says which
             piece_outs :@@
             piece_out_count :size_t

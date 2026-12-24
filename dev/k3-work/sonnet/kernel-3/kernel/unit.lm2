@@ -92,6 +92,7 @@ immutable:
                 # a selected Structure (sys.translate): a method of the running program it calls is compiled already and gets a prototype line, not a body
                 state\protos := 0
                 state\piece_calls := 0
+                state\piece_widest := 0U
                 state\decimal_met := 0
                 state\piece_count := 0U
                 state\pieces_written := 0U
@@ -324,8 +325,15 @@ immutable:
                                 looked := looked + 1U
                             if: Unit\arena_refused_word_node_to_int\note(arena @(state\unwritten) "a record of the layout has a field with no spelling" registry) = 0
                                 outcome := 1
-                if: outcome = 0 && declarations != 0 && state\piece_calls != 0 && LowerOut\text_word_to_int\add(declarations "fnptr: lm_piece (context :@; failure :@size_t) int\nstruct: lm_record\n    entry :@ 0\n    context :@ 0\nstruct: lm_context\n    a0 :@ 0\n    a1 :@ 0\n    a2 :@ 0\n    a3 :@ 0\n    a4 :@ 0\n    a5 :@ 0\n    a6 :@ 0\n    a7 :@ 0\n    a8 :@ 0\n    a9 :@ 0\n    a10 :@ 0\n    a11 :@ 0\n    a12 :@ 0\n    a13 :@ 0\n    a14 :@ 0\n    a15 :@ 0\n    a16 :@ 0\n    a17 :@ 0\n    a18 :@ 0\n    a19 :@ 0\n    a20 :@ 0\n    a21 :@ 0\n    a22 :@ 0\n    a23 :@ 0\n    a24 :@ 0\n    a25 :@ 0\n    a26 :@ 0\n    a27 :@ 0\n    a28 :@ 0\n    a29 :@ 0\n    a30 :@ 0\n    a31 :@ 0\n    a32 :@ 0\n    a33 :@ 0\n    a34 :@ 0\n    a35 :@ 0\n    a36 :@ 0\n    a37 :@ 0\n    a38 :@ 0\n    a39 :@ 0\n    a40 :@ 0\n    a41 :@ 0\n    a42 :@ 0\n    a43 :@ 0\n    a44 :@ 0\n    a45 :@ 0\n    a46 :@ 0\n    a47 :@ 0\n    a48 :@ 0\n    a49 :@ 0\n    a50 :@ 0\n    a51 :@ 0\n    a52 :@ 0\n    a53 :@ 0\n    a54 :@ 0\n    a55 :@ 0\n    a56 :@ 0\n    a57 :@ 0\n    a58 :@ 0\n    a59 :@ 0\n    a60 :@ 0\n    a61 :@ 0\n    a62 :@ 0\n    a63 :@ 0\n") != 0
+                if: outcome = 0 && declarations != 0 && state\piece_calls != 0 && LowerOut\text_word_to_int\add(declarations "fnptr: lm_piece (context :@; failure :@size_t) int\nstruct: lm_record\n    entry :@ 0\n    context :@ 0\nstruct: lm_context\n") != 0
                     outcome := 2
+                if: outcome = 0 && declarations != 0 && state\piece_calls != 0
+                    # the context record has as many fields as the widest piece of the unit needs, one at least
+                    field_at :size_t 0U
+                    while: outcome = 0 && (field_at = 0U || field_at < state\piece_widest)
+                        if: LowerOut\text_word_to_int\add(declarations "    a") != 0 || LowerOut\text_number_to_int\write(declarations field_at) != 0 || LowerOut\text_word_to_int\add(declarations " :@ 0\n") != 0
+                            outcome := 2
+                        field_at := field_at + 1U
                 if: outcome = 0 && declarations != 0 && state\protos != 0 && state\protos\used != 0U
                     if: LowerOut\text_word_to_int\add(declarations "prototype:\n") != 0 || LowerOut\text_bytes_count_to_int\add(declarations state\protos\bytes state\protos\used) != 0
                         outcome := 2

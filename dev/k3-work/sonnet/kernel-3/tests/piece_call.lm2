@@ -100,6 +100,15 @@ PieceCall:
                 ---
                 return: 0
     ---
+    five:
+        @: a b c d e
+        run:
+            a()
+            b()
+            c()
+            d()
+            e()
+    ---
     numbers:
         position :int 0
         return: int
@@ -225,6 +234,11 @@ PieceCall:
             return: 21
         if: PieceCall\failing\past\run() != 1
             return: 22
+        # no number bounds the pieces of one call, their places, or how deep a body goes
+        o :int 0
+        PieceCall\five\run(o += 1, o *= 10, o += 2, o *= 10, o += 3)
+        if: o != 123
+            return: 24
         # `return` in a supplied body leaves the method the body is written in
         if: PieceCall\leaving\with_value\run() != 102
             return: 11

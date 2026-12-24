@@ -9447,7 +9447,7 @@ immutable:
                     # a compound assignment `a op= b` has a TYPE where `a op b` has one and the place takes it (html #compound-assign: it computes with the old value and the right side, then stores
                     # under the rules of :=; C99 6.5.16.2): the slice assignment, the power and the signature are forms not written yet, as ** is
                     if: kind = Operations\kinds\assignment && Walk\lmx_text_to_int\among(name ":=") = 0
-                        if: Walk\lmx_text_to_int\among(name ".: **= ::") != 0
+                        if: Walk\lmx_text_to_int\among(name ".: ::") != 0
                             outcome := Walk\state_form_to_int\note(state "sign")
                         else:
                             base :@KernelLmx Names\arena_bytes_count\intern(arena (cast: (@char) name\storage) length(name) - 1U)
@@ -13857,7 +13857,12 @@ immutable:
                 # `+ - * /` of two decimals is the call of the library's method, by its path in the tree (the kernel brings the row, the library the method: `packages: numbers`)
                 signs_roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
                 # `**` is the call of the library's branch of the TYPE of the expression (the kernel brings the row, the library the method: `packages: numbers`)
-                if: Walk\lmx_text_to_int\among(name "**") != 0
+                if: Walk\lmx_text_to_int\among(name "** **=") != 0
+                    # of `**=` the TYPE is the place's: the branch's `into` takes its address, so the place is computed once
+                    int: compound := (cast: (int) (Walk\lmx_text_to_int\among(name "**=") != 0))
+                    typed_cell :@@ slot
+                    if: compound != 0
+                        typed_cell := operands
                     raised :@WalkType Walk\state_to_ref_type\cell(state)
                     if: raised = 0
                         return: 2
@@ -13867,7 +13872,7 @@ immutable:
                     raised_ruled :int state\ruled
                     raised_callee :@KernelLmx state\callee
                     raised_wanted :@KernelLmx state\wanted
-                    raised_told :int Walk\state_slot_out_to_int\type(state slot raised)
+                    raised_told :int Walk\state_slot_out_to_int\type(state typed_cell raised)
                     state\top := state\top - 1U
                     state\form := raised_form
                     state\form_name := raised_form_name
@@ -13901,26 +13906,55 @@ immutable:
                     if: type_word = 0
                         state\wanted := name
                         return: Walk\state_form_to_int\note(state "a power of this TYPE")
-                    branch :@KernelLmx Walk\state_text_text_text_to_ref_lmx\library(state "Power" "case" type_word)
                     power_method :@KernelLmx 0
-                    if: branch != 0
-                        branch_cells :@@ (cast: (@@) branch\storage)
-                        branch_at :size_t 0U
-                        while: branch_at < length(branch)
-                            if: Printer\arena_place\field(arena branch_cells + branch_at) = Printer\field\frame && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena branch_cells + branch_at) "by") != 0
-                                power_method := (cast: (@KernelLmx) branch_cells[branch_at])
-                                break
-                            branch_at := branch_at + 1U
+                    if: compound != 0
+                        # the group `<T>_into` of the library: the place's address and the exponent
+                        @char: into_group := "int_into"
+                        if: Memory\left_right\compare(type_word "uint") = 0
+                            into_group := "uint_into"
+                        if: Memory\left_right\compare(type_word "long") = 0
+                            into_group := "long_into"
+                        if: Memory\left_right\compare(type_word "ulong") = 0
+                            into_group := "ulong_into"
+                        if: Memory\left_right\compare(type_word "longlong") = 0
+                            into_group := "longlong_into"
+                        if: Memory\left_right\compare(type_word "ulonglong") = 0
+                            into_group := "ulonglong_into"
+                        if: Memory\left_right\compare(type_word "float") = 0
+                            into_group := "float_into"
+                        if: Memory\left_right\compare(type_word "double") = 0
+                            into_group := "double_into"
+                        if: Memory\left_right\compare(type_word "ldouble") = 0
+                            into_group := "ldouble_into"
+                        if: Memory\left_right\compare(type_word "decimal") = 0
+                            into_group := "decimal_into"
+                        power_method := Walk\state_text_text_text_to_ref_lmx\library(state "Power" into_group "run")
+                    else:
+                        branch :@KernelLmx Walk\state_text_text_text_to_ref_lmx\library(state "Power" "case" type_word)
+                        if: branch != 0
+                            branch_cells :@@ (cast: (@@) branch\storage)
+                            branch_at :size_t 0U
+                            while: branch_at < length(branch)
+                                if: Printer\arena_place\field(arena branch_cells + branch_at) = Printer\field\frame && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena branch_cells + branch_at) "by") != 0
+                                    power_method := (cast: (@KernelLmx) branch_cells[branch_at])
+                                    break
+                                branch_at := branch_at + 1U
                     if: power_method = 0
                         state\wanted := name
                         return: Walk\state_rule_to_int\refuse(state "the library of this method is not among the components of the build (packages: numbers): Power")
+                    if: compound != 0 && state\flat != 0 && Walk\state_slot_text_to_int\empty_target(state operands text) != 0
+                        return: 1
                     state\callee := power_method
                     if: Walk\state_slot_text_to_int\named_path(state 0 text) != 0 || LowerOut\text_char_to_int\put(text '(') != 0
                         return: 2
                     state\callee := 0
+                    if: compound != 0 && LowerOut\text_word_to_int\add(text "@(") != 0
+                        return: 2
                     base_written :int Walk\state_slot_text_to_int\node(state operands text)
                     if: base_written != 0
                         return: base_written
+                    if: compound != 0 && LowerOut\text_char_to_int\put(text ')') != 0
+                        return: 2
                     if: LowerOut\text_word_to_int\add(text ", ") != 0
                         return: 2
                     exponent_written :int Walk\state_slot_text_to_int\node(state operands + 1U text)

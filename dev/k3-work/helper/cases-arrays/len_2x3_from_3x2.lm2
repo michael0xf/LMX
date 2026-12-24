@@ -1,6 +1,6 @@
 include: "<stddef.h>"
 
-# expect: refused 15, not written yet (ruling ARRAY-LENGTHS-AT-ASSIGNMENT-20261223, second edition §1: [3][2]int into [2][3]int, the same count with written axes that differ, is answered by name until fable_pc's shape algorithm; the list of simple parts)
+# expect: refused 11 (by the shape algorithm: the written axes on both sides that differ are refused; before the algorithm it was answered by name, ruling ARRAY-LENGTHS-AT-ASSIGNMENT-20261223, second edition §1)
 LenThreeTwoTo2x3:
     import: @layout
     return: int

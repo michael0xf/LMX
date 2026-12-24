@@ -1,6 +1,6 @@
 include: "<stddef.h>"
 
-# expect: refused 11 (a group: the element TYPE differs, int and double, with the length known: html/LMX_semantics.en.md:1848)
+# expect: 0 (the element TYPEs differ, int and double: the elements are converted by the scalar table, which has a conversion for this pair; the second ARRAY-SHAPE-ALGORITHM, step 5; coder and Opus, 23 December)
 GroupTypesIntDouble:
     import: @layout
     return: int

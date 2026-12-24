@@ -54,3 +54,9 @@ root_field_copy	../programs/root_field_copy.lm2	RootFieldCopy\run	0	an Array fie
 root_cast_forms	root_cast_forms.lm2	RootCast\run	0	one cast in three writings
 root_unresolved_dot	root_unresolved_dot.lm2	Try\run	refused:11	a name that was not resolved is refused by its name
 root_unresolved_dot_known	root_unresolved_dot_known.lm2	Try\run	refused:11	a name that was not resolved is refused by its name
+root_e099	root_e099.lm2	E099\run	refused:15	a returned group behind a call that throws, not written yet
+root_group_three	root_group_three.lm2	GroupReturnA\run	0	a group returned by a call, assigned to a group
+root_group_swap	root_group_swap.lm2	GroupReturnC\run	0	a group returned by a call, assigned to a group
+root_group_count	root_group_count.lm2	GroupReturnB\run	refused:11	a group returned by a call, assigned to a group
+root_group_twice	root_group_twice.lm2	GroupReturnD\run	refused:15	an operation whose operands only a conversion joins, not written yet
+root_group_next	root_group_next.lm2	GroupReturnE\run	refused:15	an operation whose operands only a conversion joins, not written yet

@@ -4,8 +4,8 @@
 
 ## 1. Цепочка ответа для одного оператора
 
-- `state_slot_indent_text_to_int\statement` (walk.lm2:5870–5900) вызывает `statement_told` (5878).
-- `statement_told` (≈5905–5935) вызывает `statement_calls` (`state_root_slot_unsure_indent_text_to_int`, 5928) → при 0 вызывает `statement_once` (5933).
+- `state_slot_indent_text_to_int\statement` (walk.lm2:≈5870–5900) вызывает `statement_told` (5878).
+- `statement_told` (≈5905–5935) вызывает `statement_calls` (`state_root_slot_unsure_indent_text_to_int`, 5928) → при 0 вызывает `statement_once` (5933); определение `statement_once` — 5913 (в заголовке блока) и далее.
 - `statement_once` (5937–6200) пишет текст, или отказ, или 0.
 - В `statement` (5878–5900) при `outcome = 0` и без текста литерала ничего не пишется: **тихий 0 = строка не записана**.
 
@@ -20,12 +20,12 @@
 
 | строка | условие | что попадает | вердикт |
 | --- | --- | --- | --- |
-| 5938–5939 | `state_slot_to_int\disabled(state slot) != 0` → 0 | отключённая строка (имя `#`) | D (намеренно, opus подтвердил) |
+| 5940–5941 | `state_slot_to_int\disabled(state slot) != 0` → 0 | отключённая строка (имя `#`) | D (намеренно, opus подтвердил) |
 | 5996–5997 | `field = group` → `cells` (текст) | группа | не тихо (пишет) |
 | 6011–6012 | `comment` или `skip` → 0 | комментарий, пропуск | D |
 | 6014–6015 | `mark`, `string_mark`, `disabled_mark` → 0 | метка Mix | D (грамматика 2.8.1: метки не код) |
 | 6016–6028 | `field != frame` (кроме известных) → **note** (`statement_square`, `statement_depth`, `statement_disabled`, `statement_literal`, `statement_field`) | прочее | не тихо (отказ) |
-| **5961–5963** | корень: запись-массив символов (текст файла) → 0 | комментарии файла | D (текст файла, не код) |
+| **5963–5964** | корень: запись-массив символов (текст файла) → 0 | комментарии файла | D (текст файла, не код) |
 | 6086, 6089, 6092, 6095, 6099 | `include end import os`; `layout tls prototype` без методов; `sys.c` реестры; группы под модификатором; `::` с двумя ячейками → 0 | объявления, реестры, импорт | D |
 | **6112** | `state\named = 1 && declared_cell = body && name != "\\" && dotted_line = 0` → 0 | **корневой оператор, чьё имя находит его же уровень** | **S** (см. раздел 4, программа P1) |
 | 6155 | конец ветки `return` (после записи `return` и `\n`) | написан текст | не тихо |

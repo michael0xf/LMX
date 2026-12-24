@@ -120,6 +120,53 @@ immutable:
                 prefix :@@ (cast: (@@) (value - sizeof(@)))
                 return: (cast: (@KernelLmx) prefix@)
             ---
+        # A row of the association of an address with a record (kernel/names.lm2 bind): the row Structure, its storage and its two pointer records, `key` and
+        # `next`, asked for as ONE block (a translation binds an address for every record, and each row was four requests). Each of the three stays a whole record
+        # with its own TYPE before it, so whoever reads or marks them sees what it saw; the two are NOT allocations of their own: they begin and end with the row
+        # (fable_pc, 24 December; a path that would replace `key` or `next` by another record leaves the old one dead inside the block)
+        arena_association:
+            arena :@KernelArena
+            parent :@KernelLmx
+            address :@
+            previous :@
+            return: @KernelLmx
+            row:
+                size_t:
+                    word := sizeof(@)
+                    header := sizeof(KernelLmx)
+                    held := sizeof(KernelAssociationFields)
+                size_t: total := word + header + held + 4U * word
+                base :@byte Arena\arena_count_alignment\allocate(arena, total, sys.alignof(KernelLmx))
+                if: base = 0
+                    return: 0
+                Memory\destination_value_count\fill(base 0 total)
+                value :@byte
+                value := base + word
+                prefix :@@ (cast: (@@) base)
+                prefix@ := Types\arena_to_ref_lmx\structure(arena)
+                result :@KernelLmx (cast: (@KernelLmx) value)
+                storage :@byte
+                storage := value + header
+                key :@byte
+                key := storage + held + word
+                prefix := (cast: (@@) (key - word))
+                prefix@ := Types\arena_to_ref_lmx\pointer(arena)
+                stored :@@ (cast: (@@) key)
+                stored@ := address
+                next :@byte
+                next := key + 2U * word
+                prefix := (cast: (@@) (next - word))
+                prefix@ := Types\arena_to_ref_lmx\pointer(arena)
+                stored := (cast: (@@) next)
+                stored@ := previous
+                sys.changeParent(result parent)
+                result\length := held / word
+                result\storage := storage
+                fields :@KernelAssociationFields (cast: (@KernelAssociationFields) storage)
+                fields\key := (cast: (@@) key)
+                fields\next := (cast: (@@) next)
+                return: result
+        ---
         arena_description_parent_count:
             arena :@KernelArena
             @KernelLmx: description parent
@@ -213,11 +260,23 @@ immutable:
                             return: (cast: (@KernelLmx) (fields\target)@)
                 return: held
         ---
+        # one step up from a Structure, for compiled code on its way from its owner to a place: no Structure has nothing above it (a body started with no lexical has no graph)
+        owner_above_to_ref:
+            owner :@KernelLmx
+            return: @KernelLmx
+            up:
+                if: owner = 0
+                    return: 0
+                return: owner\parent
+            ---
         owner_index_to_ref:
             owner :@KernelLmx
             index :size_t
             return: @
+            # no Structure holds no cell: a body started with no lexical has no graph, and the path to a callee's owner from it leads nowhere; a read of a place there fails as before
             read:
+                if: owner = 0
+                    return: 0
                 fields :@@ (cast: (@@) owner\storage)
                 return: fields[index]
             ---

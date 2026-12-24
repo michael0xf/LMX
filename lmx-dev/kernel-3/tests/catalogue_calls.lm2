@@ -52,15 +52,27 @@ CatalogueCalls:
             components :@KernelLmx Recipe\arena_root\components(arena recipe)
             if: components = 0
                 return: 6
-            @LowerText: whole := LowerOut\to_ref_text\new(), index := LowerOut\to_ref_text\new()
-            if: whole = 0 || index = 0
+            @LowerText: whole := LowerOut\to_ref_text\new(), index := LowerOut\to_ref_text\new(), layout := LowerOut\to_ref_text\new()
+            if: whole = 0 || index = 0 || layout = 0
                 return: 3
             root_read :@ 0
             settled :size_t 0U
             before :size_t 0U
-            result :int Tool\arena_components_folder_path_whole_index_root\read(arena arena components 0 0 sources_folder program_path whole index 0 @settled @before @root_read)
+            result :int Tool\arena_components_folder_path_whole_index_root\read(arena arena components 0 0 sources_folder program_path whole index layout 0 @settled @before @root_read)
             if: result != 0
                 return: result
+            # the program's own line of the index (the tool's translate adds it there too), then the rows S of the files the walk read, each
+            # with the CRC-32 and the length of its bytes as read: the importer takes the digest of the walk from them, before the walk's rows
+            if: LowerOut\text_word_to_int\add(index program_path) != 0 || LowerOut\text_char_to_int\put(index '\n') != 0
+                return: 3
+            @LowerText: source_rows := LowerOut\to_ref_text\new()
+            if: source_rows = 0
+                return: 3
+            if: Catalogue\index_text_to_int\files(index layout source_rows 0) != 0
+                return: 3
+            if: source_rows\used != 0U
+                Platform\text_count\line(source_rows\bytes source_rows\used - 1U)
+            LowerOut\text_to_int\release(source_rows)
             root :@KernelLmx (cast: (@KernelLmx) root_read)
             # the entries: the root of the program, then every method named at launch
             wanted :size_t length(arguments) - 4U

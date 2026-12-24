@@ -148,6 +148,7 @@ immutable:
             name :@KernelLmx
             text :@LowerText
             index :@LowerText
+            layout :@LowerText
             return: int
             # every source of the language (.lm2, .lm3, .lmx) of the folder folder/name, in the order of their names compared as
             # bytes, each followed by a line end, appended to text; and the path of each, one by line, appended to index, so that
@@ -227,6 +228,13 @@ immutable:
                         # the path of the file, one line of the index, in the order of the text
                         if: outcome = 0 && index != 0 && (LowerOut\text_word_to_int\add(index file) != 0 || LowerOut\text_char_to_int\put(index '\n') != 0)
                             outcome := 3
+                        # the CRC-32 and the length of the bytes AS READ (before the line end the join adds): one line a file of `layout`, in the
+                        # order of the index, `<crc><TAB><length>`; the row S of the rows writes it, with the path last. Only where `layout` is
+                        # made (the recipe asks for the rows, translate): a plain translation computes no CRC
+                        if: outcome = 0 && bytes != 0 && layout != 0
+                            crc :uint32_t 0U
+                            if: Catalogue\crc32\hash(bytes size @crc) != 0 || Catalogue\hex8\write(layout crc) != 0 || LowerOut\text_char_to_int\put(layout '\t') != 0 || LowerOut\text_number_to_int\write(layout size) != 0 || LowerOut\text_char_to_int\put(layout '\n') != 0
+                                outcome := 3
                         Memory\address\free(bytes)
                         Memory\address\free(file)
                     Memory\address\free(names[at])
@@ -422,7 +430,7 @@ immutable:
             packages :@KernelLmx
             folders :@KernelLmx
             @char: sources_folder program_path
-            @LowerText: whole index
+            @LowerText: whole index layout
             onto :@KernelLmx
             settled_out :@size_t
             before_out :@size_t
@@ -460,7 +468,7 @@ immutable:
                     at :size_t 0U
                     # a request without folders names its program file alone
                     while: named != 0 && at < length(named)
-                        gathered :int Tool\folder_name_text_index\sources(sources_folder, Names\arena_slot\lookup(listed, (cast: (@@) named\storage) + at), whole, index)
+                        gathered :int Tool\folder_name_text_index\sources(sources_folder, Names\arena_slot\lookup(listed, (cast: (@@) named\storage) + at), whole, index, layout)
                         if: gathered != 0
                             return: gathered
                         at := at + 1U
@@ -500,6 +508,12 @@ immutable:
                 program_text :@char Platform\path_out_count\read(program_path @count)
                 if: program_text = 0
                     return: 8
+                # the program's own line of `layout`, last as its line of the index is: the CRC-32 and the length of the bytes as read (only
+                # where `layout` is made, as for the sources)
+                if: layout != 0
+                    program_crc :uint32_t 0U
+                    if: Catalogue\crc32\hash(program_text count @program_crc) != 0 || Catalogue\hex8\write(layout program_crc) != 0 || LowerOut\text_char_to_int\put(layout '\t') != 0 || LowerOut\text_number_to_int\write(layout count) != 0 || LowerOut\text_char_to_int\put(layout '\n') != 0
+                        return: 3
                 own :@LowerText LowerOut\to_ref_text\new()
                 if: own = 0 || LowerOut\text_bytes_count_to_int\add(own program_text count) != 0 || LowerOut\text_char_to_int\put(own '\n') != 0
                     return: 3
@@ -629,8 +643,8 @@ immutable:
                 result :int 0
                 count :size_t 0U
                 # the one text of the sources, and the index of their paths (one by line, in the order of the text)
-                @LowerText: whole := LowerOut\to_ref_text\new(), index := LowerOut\to_ref_text\new()
-                if: whole = 0 || index = 0
+                @LowerText: whole := LowerOut\to_ref_text\new(), index := LowerOut\to_ref_text\new(), layout := LowerOut\to_ref_text\new()
+                if: whole = 0 || index = 0 || layout = 0
                     result := 3
                 # 1. THE RECIPE: read whole, parsed into the arena; its three fields; the check of `checks`
                 @KernelLmx: components := 0, product := 0, targets := 0, folders := 0, packages := 0
@@ -682,13 +696,18 @@ immutable:
                         result := 10
                     else:
                         onto\length := items
+                # the layout of the sources (their CRC-32 and lengths, which the rows of the catalogue read) is made only where the recipe asks
+                # for the rows: a plain translation passes no layout and computes no CRC
+                laid :@LowerText 0
+                if: result = 0 && Recipe\arena_root\catalogue(arena recipe) != 0
+                    laid := layout
                 # before the sources are read: the reader counts their constants
                 if: result = 0
                     home\platforms := Tool\arena_targets_to_int\platforms(arena targets)
                 if: result = 0 && components != 0
-                    result := Tool\arena_components_folder_path_whole_index_root\read(home arena components packages folders sources_folder program_path whole index 0 @settled @before @root_read)
+                    result := Tool\arena_components_folder_path_whole_index_root\read(home arena components packages folders sources_folder program_path whole index laid 0 @settled @before @root_read)
                 if: result = 0 && components = 0
-                    result := Tool\arena_components_folder_path_whole_index_root\read(home arena 0 packages folders sources_folder program_path whole index onto @settled @before @root_read)
+                    result := Tool\arena_components_folder_path_whole_index_root\read(home arena 0 packages folders sources_folder program_path whole index laid onto @settled @before @root_read)
                     # the tool's own cells keep their stored text where the new text changed none of them
                     if: result = 0 && settled = 0U
                         unchanged := items
@@ -801,9 +820,9 @@ immutable:
                 # the rows of the files, each read by itself as the producer of the catalogue reads it, behind those of the walk
                 if: result = 0 && catalogue != 0
                     # the program file is the last text of the graph and no line of the index
-                    LowerOut\text_word_to_int\add(index program_path)
-                    LowerOut\text_char_to_int\put(index '\n')
-                    if: Catalogue\index_text_to_int\files(index catalogue) != 0
+                    if: LowerOut\text_word_to_int\add(index program_path) != 0 || LowerOut\text_char_to_int\put(index '\n') != 0
+                        result := 3
+                    if: result = 0 && Catalogue\index_text_to_int\files(index layout catalogue 1) != 0
                         result := 3
                     if: result = 0 && Platform\folder_name_bytes_count\write(product_folder asked_name catalogue\bytes catalogue\used) != 0
                         result := 12
@@ -858,6 +877,8 @@ immutable:
                     LowerOut\text_to_int\release(whole)
                 if: index != 0
                     LowerOut\text_to_int\release(index)
+                if: layout != 0
+                    LowerOut\text_to_int\release(layout)
                 return: result
         ---
 ---

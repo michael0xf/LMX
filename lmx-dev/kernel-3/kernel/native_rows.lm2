@@ -47,6 +47,13 @@ immutable:
                         inside :@KernelLmx (cast: (@KernelLmx) cells[each])
                         if: NativeRows\arena_base_bytes_count_from_to_found_met\reached(arena inside bytes count 0U length(inside) found met) != 0
                             return: 1
+                    # the methods of an `os:` stand in its branches: the one of the platform this program is built for, or default's, by the name of this step
+                    if: cells[each] != 0 && Names\arena_slot\lookup(arena cells + each) != 0 && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena cells + each) "os") != 0 && Records\value\type_of((cast: (@byte) cells[each])) = Types\arena_to_ref_lmx\structure(arena)
+                        platform :@char Target\target\name()
+                        standing :@KernelLmx Modifiers\arena_os_target_name_to_ref_lmx\branch(arena (cast: (@KernelLmx) cells[each]) Names\arena_bytes_count\intern(arena platform Memory\text\measure(platform)) word)
+                        if: standing != 0
+                            if: NativeRows\arena_base_bytes_count_from_to_found_met\reached(arena standing bytes count 0U length(standing) found met) != 0
+                                return: 1
                     each := each + 1U
                 return: 0
         ---

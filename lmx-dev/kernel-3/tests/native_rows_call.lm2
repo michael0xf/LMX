@@ -260,7 +260,20 @@ NativeRowsCall:
         readCells :[1]@
         readCells[0] := (cast: (@) @add_one)
         readTable :@@ @readCells[0]
-        if: NativeRowsCall\through\call(readsEntry readTable (cast: (@) @sum_place) failurePlace (cast: (@) c.lm0_graph)) != 0
+        # the graph a row is handed is the OWNER of its method, the group `reads`: the cell of that name in this method's own owner
+        arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+        mine :@KernelLmx (cast: (@KernelLmx) c.lm0_graph)
+        held :@@ (cast: (@@) mine\storage)
+        readsOwner :@ 0
+        cell_at :size_t 0U
+        while: cell_at < length(mine)
+            called_as :@KernelLmx Names\arena_slot\lookup(arena held + cell_at)
+            if: called_as != 0 && Printer\arena_name_word\equals(arena called_as "reads") != 0
+                readsOwner := held[cell_at]
+            cell_at := cell_at + 1U
+        if: readsOwner = 0
+            return: 37
+        if: NativeRowsCall\through\call(readsEntry readTable (cast: (@) @sum_place) failurePlace readsOwner) != 0
             return: 26
         if: sum_place != 12
             return: 36

@@ -80,7 +80,11 @@ immutable:
             fill:
                 value :@byte (cast: (@byte) place@)
                 @KernelLmx: name := Names\arena_slot\lookup(arena place), type := Records\value\type_of(value)
-                family :@KernelLmx Types\value_to_ref_lmx\family(value)
+                # the family is read off the TYPE just asked (Types value_to_ref_lmx family would ask the value's TYPE again)
+                family :@KernelLmx 0
+                if: type != 0
+                    fields :@KernelTypeFields (cast: (@KernelTypeFields) type\storage)
+                    family := fields\family
                 asked\place := place
                 asked\value := value
                 asked\name := name

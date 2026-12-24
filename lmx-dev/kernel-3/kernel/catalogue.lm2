@@ -13,7 +13,7 @@ include: "<stddef.h>"
 #                                                       entry's own stub, and records an address taken as a call
 #   R <outcome> <errors> <unwritten> <methods> <calls>  one row at the end: 0 the walk went over everything, and what it refused
 #   T <from> <path>                                     a call of a kernel's method whose C was taken ready: what that one calls is not in these rows; `catalogue: "lmx.rows" whole` has all of it walked
-#   S <file> <path>                                     the file that the rows F, D, N of the number are of (the tool alone writes it)
+#   S <number> <hash> <length> <path>                                     the file that the rows F, D, N of the number are of (the tool alone writes it)
 #   B|module|group|method|name|kind|place|index;...     the names that the walk resolved in one root of a method
 immutable:
     Catalogue:
@@ -22,11 +22,23 @@ immutable:
             number :size_t
             path :@char
             sink :@LowerText
+            shown :int
             return: int
-            # the rows of one file, read in an arena of its own, so that a refusal of one does not touch the next: `F`, then `D` or its `N`
+            # the rows of one file, read in an arena of its own, so that a refusal of one does not touch the next: `F`, then `D` or its `N`.
+            # `shown` 1: the producer reads the file itself and its row S comes first, with the hash and the length of the bytes it read;
+            # 0: the tool wrote the row S from the bytes it read (kernel/tool.lm2), and this writes none
             told:
                 count :size_t 0U
                 text :@char Platform\path_out_count\read(path @count)
+                # the row S comes before the document (and its arena): a memory shortage of it gives the text back and 9, which is no row
+                # code (0 to 3); a producer that reads the file itself (shown 1, CatalogueRows) turns 9 into its own failure
+                if: shown != 0 && text != 0
+                    # the row S of a file this producer read: `S<TAB><number><TAB><hash><TAB><length><TAB><path>`, the CRC-32 of the bytes read
+                    # (8 hexadecimal digits, Catalogue\crc32) and their length
+                    read_crc :uint32_t 0U
+                    if: Catalogue\crc32\hash(text count @read_crc) != 0 || LowerOut\text_word_to_int\add(sink "S\t") != 0 || LowerOut\text_number_to_int\write(sink number) != 0 || LowerOut\text_char_to_int\put(sink '\t') != 0 || Catalogue\hex8\write(sink read_crc) != 0 || LowerOut\text_char_to_int\put(sink '\t') != 0 || LowerOut\text_number_to_int\write(sink count) != 0 || LowerOut\text_char_to_int\put(sink '\t') != 0 || LowerOut\text_word_to_int\add(sink path) != 0 || LowerOut\text_char_to_int\put(sink '\n') != 0
+                        Memory\address\free(text)
+                        return: 9
                 arena :@KernelArena 0
                 document :@P0Document 0
                 code :int 1
@@ -353,12 +365,23 @@ immutable:
             return: int
             # the names from the root to the node joined by `\`, the modifiers left out
             path:
-                chain :@@KernelLmx (cast: (@@KernelLmx) Memory\count_size\allocate(64U, sizeof(@)))
+                # the ancestors, from the node up, in a stack that grows by doubling as the depth stack of the rows does (kernel 225-290): no ceiling, so a deep name is written whole
+                capacity :size_t 64U
+                chain :@@KernelLmx (cast: (@@KernelLmx) Memory\count_size\allocate(capacity, sizeof(@)))
                 if: chain = 0
                     return: 1
                 at :@KernelLmx node
                 depth :size_t 0U
-                while: at != 0 && at\parent != 0 && depth < 64U
+                while: at != 0 && at\parent != 0
+                    if: depth = capacity
+                        wider :@@KernelLmx (cast: (@@KernelLmx) Memory\count_size\allocate(2U * capacity, sizeof(@)))
+                        if: wider = 0
+                            Memory\address\free(chain)
+                            return: 1
+                        Memory\destination_source_count\copy(wider chain depth * sizeof(@))
+                        Memory\address\free(chain)
+                        chain := wider
+                        capacity := 2U * capacity
                     chain[depth] := at
                     depth := depth + 1U
                     at := at\parent
@@ -374,14 +397,70 @@ immutable:
                 Memory\address\free(chain)
                 return: 0
         ---
+        # zlib's CRC-32 of count bytes of path: the reflected polynomial 0xEDB88320 (3988292384), the start 0xFFFFFFFF and the end XOR
+        # 0xFFFFFFFF, so that value is zlib.crc32 of the same bytes. A table of its 256 values is made for each call, and each byte is
+        # one look-up in it. The value goes to value@; 0, or 3 where memory is short (the value is then not written)
+        crc32:
+            path :@char
+            count :size_t
+            value :@uint32_t
+            return: int
+            hash:
+                table :@uint32_t (cast: (@uint32_t) Memory\count_size\allocate(256U sizeof(uint32_t)))
+                if: table = 0
+                    return: 3
+                k :size_t 0U
+                while: k < 256U
+                    entry :uint32_t (cast: (uint32_t) k)
+                    bit :size_t 0U
+                    while: bit < 8U
+                        if: (entry & 1U) != 0U
+                            entry := 3988292384U ^ (entry >> 1U)
+                        else:
+                            entry := entry >> 1U
+                        bit := bit + 1U
+                    table[k] := entry
+                    k := k + 1U
+                crc :uint32_t 4294967295U
+                n :size_t 0U
+                while: n < count
+                    crc := table[(crc ^ (cast: (uint32_t) ((cast: (@byte) path)[n]))) & 255U] ^ (crc >> 8U)
+                    n := n + 1U
+                value@ := crc ^ 4294967295U
+                Memory\address\free(table)
+                return: 0
+        ---
+        # the eight lowercase hexadecimal digits of value, the most significant first, at the end of sink; 0, or 1 where memory is short
+        hex8:
+            sink :@LowerText
+            value :uint32_t
+            return: int
+            write:
+                k :size_t 0U
+                while: k < 8U
+                    nibble :int (cast: (int) ((value >> (28U - 4U * (cast: (uint) k))) & 15U))
+                    digit :char (cast: (char) (48 + nibble))
+                    if: nibble > 9
+                        digit := (cast: (char) (87 + nibble))
+                    if: LowerOut\text_char_to_int\put(sink digit) != 0
+                        return: 1
+                    k := k + 1U
+                return: 0
+        ---
         index_text_to_int:
             index :@LowerText
+            layout :@LowerText
             sink :@LowerText
+            rows :int
             return: int
-            # the rows of every file that the tool has read, a path a line of its index, each under a row of its own that names it: `S <file> <path>`
+            # the rows of every file that the tool has read, a path a line of its index, each under a row of its own that names it:
+            # `S <number> <hash> <length> <path>`, the hash and the length taken from `layout` (one line a file, in the order of the index,
+            # written where the tool read the file: kernel/tool.lm2), and the path last. Where rows is not 0, the rows F, D and N of each
+            # file follow its row S (number_path_text); where it is 0, the row S alone is written (the calls producer's sources)
             files:
                 at :size_t 0U
                 number :size_t 0U
+                lat :size_t 0U
                 while: at < index\used
                     stop :size_t at
                     while: stop < index\used && index\bytes[stop] != '\n'
@@ -391,15 +470,28 @@ immutable:
                         return: 1
                     Memory\destination_source_count\copy(path index\bytes + at, stop - at)
                     number := number + 1U
+                    # the line of `layout` of this file: `<hash><TAB><length>`, up to its line end; there is one line for each line of the index
+                    if: lat >= layout\used
+                        return: 1
+                    line_end :size_t lat
+                    while: line_end < layout\used && layout\bytes[line_end] != '\n'
+                        line_end := line_end + 1U
                     LowerOut\text_char_to_int\put(sink 'S')
                     Catalogue\text_size_t\field(sink number)
                     LowerOut\text_char_to_int\put(sink '\t')
+                    LowerOut\text_bytes_count_to_int\add(sink layout\bytes + lat, line_end - lat)
+                    lat := line_end + 1U
+                    LowerOut\text_char_to_int\put(sink '\t')
                     LowerOut\text_word_to_int\add(sink path)
                     scarce :int LowerOut\text_char_to_int\put(sink '\n')
-                    Catalogue\number_path_text\told(number path sink)
+                    if: rows != 0
+                        Catalogue\number_path_text\told(number path sink 0)
                     Memory\address\free(path)
                     if: scarce != 0
                         return: 1
                     at := stop + 1U
+                # every line of the layout is the row of a line of the index: a layout with lines left over is no answer
+                if: lat != layout\used
+                    return: 1
                 return: 0
     end: Catalogue

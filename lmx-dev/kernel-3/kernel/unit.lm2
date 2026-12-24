@@ -1228,12 +1228,17 @@ immutable:
                         copied := at
                         continue
                     # the hole of a call of a method taken as written, which takes the pointer
-                    if: after + 1U < text\used && text\bytes[after] = 'T' && text\bytes[after + 1U] = '\001'
-                        after := after + 2U
+                    if: after + 1U < text\used && text\bytes[after] = 'T' && text\bytes[after + 1U] = '\002'
+                        # the owner of the word taken, as the caller reaches it, stands between the two bytes
+                        taken_at :size_t after + 2U
+                        taken_end :size_t taken_at
+                        while: taken_end < text\used && text\bytes[taken_end] != '\001'
+                            taken_end := taken_end + 1U
+                        after := taken_end + 1U
                         if: after >= text\used || text\bytes[after] != '(' || has = 0
                             Unit\arena_refused_word_node_to_int\note(state\arena @(state\unwritten) "a method that reads the program graph is called where no pointer to it stands" state\wanted)
                             return: 1
-                        if: LowerOut\text_word_to_int\add(made "(lm0_graph") != 0
+                        if: LowerOut\text_word_to_int\add(made "(") != 0 || LowerOut\text_bytes_count_to_int\add(made text\bytes + taken_at taken_end - taken_at) != 0
                             return: 1
                         after := after + 1U
                         if: after >= text\used || text\bytes[after] != ')'
@@ -1246,11 +1251,19 @@ immutable:
                     while: after < text\used && text\bytes[after] >= '0' && text\bytes[after] <= '9'
                         number := number * 10U + (cast: (size_t) (text\bytes[after] - '0'))
                         after := after + 1U
-                    if: after >= text\used || text\bytes[after] != '\001' || number = 0U || number >= state\reads_graph_room
+                    if: after >= text\used || text\bytes[after] != '\002' || number = 0U || number >= state\reads_graph_room
                         # said here, with its own sentence: a note of the walk made after the methods are written has no one to carry it into `unwritten`, and the empty list read as short memory
                         Unit\arena_refused_word_node_to_int\note(state\arena @(state\unwritten) "a text of a method holds a mark of the graph pointer that no method stands for" state\wanted)
                         return: 1
-                    after := after + 1U
+                    # the callee's owner, as the caller reaches it, stands between the two bytes
+                    owner_at :size_t after + 1U
+                    owner_end :size_t owner_at
+                    while: owner_end < text\used && text\bytes[owner_end] != '\001'
+                        owner_end := owner_end + 1U
+                    if: owner_end >= text\used
+                        Unit\arena_refused_word_node_to_int\note(state\arena @(state\unwritten) "a mark of the graph pointer that does not end" state\wanted)
+                        return: 1
+                    after := owner_end + 1U
                     if: state\reads_graph[number] != 0
                         if: after >= text\used || text\bytes[after] != '('
                             Unit\arena_refused_word_node_to_int\note(state\arena @(state\unwritten) "the address of a method that reads the program graph is taken: it cannot be handed the pointer to the graph" (cast: (@KernelLmx) state\reach[number - 1U]))
@@ -1259,7 +1272,7 @@ immutable:
                         if: has = 0
                             Unit\arena_refused_word_node_to_int\note(state\arena @(state\unwritten) "a method that reads the program graph is called where no call of it is recorded, so the pointer to the graph is not handed down" (cast: (@KernelLmx) state\reach[number - 1U]))
                             return: 1
-                        if: LowerOut\text_word_to_int\add(made "(lm0_graph") != 0
+                        if: LowerOut\text_word_to_int\add(made "(") != 0 || LowerOut\text_bytes_count_to_int\add(made text\bytes + owner_at owner_end - owner_at) != 0
                             return: 1
                         after := after + 1U
                         if: after >= text\used || text\bytes[after] != ')'

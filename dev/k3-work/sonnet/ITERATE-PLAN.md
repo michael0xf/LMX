@@ -45,3 +45,15 @@ haiku: `dev/k3-work/haiku/iterate/` (0618cb499), both forms, not yet run.
   hidden places at a call takes `callee\parent\parent`, walk.lm2 ~12822, and must take `callee\parent` there).
 - A simpler projection, not taken without opus: write the Structure's statements out at each call in a block of the same function (the
   places are the activation's own with no addresses; `return` becomes a jump to the end of that block; a self-call is refused).
+
+## State, 24 December, morning
+
+The receiver's side is in main (0b3e55819): `x()` on an `@:` input calls the record {entry, context} (Calls\piece_record_failure); test
+piece_call. group_of is in main too. Failure numbers (opus, fable_pc): one list per receiver, the names of its `catch:` containers in
+written order, each once; later its `throws:` names after them; a name in neither refused where the piece is written. A body declares no
+Structure (opus): iterate's pieces are the only code handed over.
+
+Next, the caller's side. Where it goes: the actuals of a call are written at walk.lm2 ~12665 (`values[at]` by
+state_slot_text_to_int\node), after binding (~12618-12657; a second writer ~13840-13960). A declaration or a group given to a called
+`@:` input must there become the record's address, with the piece function and the record written before the call statement; then the
+receiver's catch dispatch for failures.

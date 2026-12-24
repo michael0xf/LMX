@@ -87,7 +87,7 @@ GNU time resolves 10 ms, so P1 reads 0,00 in each pair. Loops instead (`start-lo
 - The limit of an Array's extent (walk.lm2:5735, `Types\item\bytes(element)`) was the one host-dependent answer. Input: `[]long` with an
   extent product between `SIZE_MAX / 8` and `SIZE_MAX / 4` was refused on this 8-byte-long host and accepted where long has 4 bytes
   (read from the code; not run on Windows). The mend in `dev/k3-work/helper/limit/` takes the widest platform of the product, the walk's
-  every-platform question, in one loop (BASE 00c5d27ec). On this Linux host the bound does not move; it is not translated yet: the
+  every-platform question, in one loop (rebased on main 6ffb43f3e, its BASE). On this Linux host the bound does not move; it is not translated yet: the
   check waits for WSL and the lead's generations.
 - The pointer widths at admission.lm2:50 and 145 are the same on both 64-bit hosts (8-byte pointers).
 - The Windows difference of `sljit_wide` (check 505) is not searched by me: Opus's word is that Sonnet's mend (4b7b1029f, every number

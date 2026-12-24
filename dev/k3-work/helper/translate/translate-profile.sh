@@ -26,8 +26,10 @@ echo "load before: $(cut -d' ' -f1-3 /proc/loadavg) free $(free -m | awk '/Mem:/
 echo "translation under the sampler: exit $? ; GNU time wall user sys maxrss_KiB minflt: $(tail -n 1 "$OUT/time.txt")" >> "$OUT/times.txt"
 echo "load after: $(cut -d' ' -f1-3 /proc/loadavg) free $(free -m | awk '/Mem:/{print $7}') MiB" >> "$OUT/times.txt"
 echo "samples: $(( $(wc -c < "$OUT/samples.bin") / 32 ))"
-python3 "$H/analyze.py" "$OUT/sampler/lmx_g" "$OUT/samples.bin" 30 > "$OUT/profile.txt" 2>&1
+python3 "$H/analyze.py" "$OUT/sampler/lmx_g" "$OUT/samples.bin" 200 > "$OUT/profile.txt" 2>&1
 echo "profile: $OUT/profile.txt"
+# for speed: the own and the inclusive (within three callers) share of the two functions speed asked about
+python3 "$H/inclusive.py" "$OUT/sampler/lmx_g" "$OUT/samples.bin" Printer_arena_place_field Graph_cell_asked_fill > "$OUT/inclusive.txt" 2>&1
 
 # the product of the sampled translation against the tool's own C (fixed point?)
 echo "product: $(wc -c < "$OUT/run/lmx.c" 2>/dev/null) bytes, second line: $(sed -n 2p "$OUT/run/lmx.c" 2>/dev/null | cut -c1-90)"
@@ -41,4 +43,6 @@ mkdir -p "$OUT/count/run" && cd "$OUT/count/run" && CT_OUT="$OUT/count/counts.tx
 echo "counting run exit $?"
 awk 'NR>1 && NF==2 {s+=$1} END {print "total calls " s+0}' "$OUT/count/counts.txt"
 awk 'NR>1 && NF==2' "$OUT/count/counts.txt" | sort -rn | head -n 20 | awk '{n=$2; sub(/^l_/,"",n); sub(/_[0-9a-f]+$/,"",n); printf "  %s %s\n", $1, substr(n,1,70)}'
+# what the address table would cost if a record's name were asked once per node (an estimate; see addr-estimate.py)
+python3 /mnt/c/Nyasha_Planet/LMX/dev/k3-work/helper/translate/addr-estimate.py "$OUT/profile.txt" "$OUT/count/counts.txt" > "$OUT/estimate.txt" 2>&1
 echo "translate-done"

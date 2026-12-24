@@ -1,0 +1,11 @@
+--- a/dev/k3-work/helper/j159/tests/refused_rows_b.lm2
++++ b/dev/k3-work/helper/j159/tests/refused_rows_b.lm2
+@@ -63,7 +63,7 @@
+             if: bad = 0
+                 Platform\text_code\line("the first row that differs: refused_return_route", 0)
+             bad := bad + 1
+-        if: RefusedRowsB\first\ask("# an int has no route into a pointer in the conversion table, whose only row into an address is that of `size_t` (LMX_semantics :229)\nRefusedAssignRoute:\n    import: @layout\n    return: int\n    run:\n        x :int 3\n        p :@int 0\n        p := x\n        return: 0\nRefusedAssignRoute\\run()\n", 11, "the conversion table has no route from the TYPE of the value to the TYPE of the place 0") != 1
++        if: RefusedRowsB\first\ask("# an int has no route into a pointer in the conversion table, whose only row into an address is that of `size_t` (LMX_semantics :229)\nRefusedAssignRoute:\n    import: @layout\n    return: int\n    run:\n        x :int 3\n        p :@int 0\n        p := x\n        return: 0\nRefusedAssignRoute\\run()\n", 11, "the conversion table has no route from the TYPE of the value to the TYPE of the place p") != 1
+             if: bad = 0
+                 Platform\text_code\line("the first row that differs: refused_assign_route", 0)
+             bad := bad + 1

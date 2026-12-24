@@ -1,0 +1,28 @@
+include: "<windows.h>"
+
+# the platform macro words max, far, interface and near as the names of a Structure, of a member typed by it, of a pointer, of a local and of an
+# exported method (decision of 23 December 2026): with windows.h included, near and far are macros and interface is a macro, so each must be spelled
+# lmwm_ in C where it is printed, and the same program as platform_names_linux.lm2 must run and return 0
+PlatformNamesWindows:
+    import: @layout
+    max:
+        n :int 3
+    far:
+        link :@max 0
+    external:
+        return: int
+        near:
+            return: 7
+    return: int
+    run:
+        m :@max 0
+        x :@far 0
+        interface :int 2
+        interface := interface + 1
+        max :int 4
+        max := max + 1
+        if: max != 5 || interface != 3
+            return: 1
+        if: x != 0 || m != 0
+            return: 2
+        return: 0

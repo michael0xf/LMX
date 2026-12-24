@@ -1,0 +1,2 @@
+# case	file	entry	expected	note
+refused_rows_b_all	refused_rows_b_all.lm2	RefusedRowsB\run	0	every differing row of b is named (helper, walk message)

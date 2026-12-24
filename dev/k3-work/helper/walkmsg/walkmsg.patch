@@ -1,0 +1,12 @@
+--- a/lmx-dev/kernel-3/kernel/walk.lm2
++++ b/lmx-dev/kernel-3/kernel/walk.lm2
+@@ -5876,6 +5876,9 @@
+                         if: place_outcome = 0 && Walk\state_route_into_to_int\routed_into(state place_type inner + 1U) = 0
+                             if: Walk\state_route_into_to_int\filling(state place_type inner + 1U) != 0
+                                 return: Walk\state_form_to_int\note(state "a value at the right of an Array fills it")
++                            # the name of the place as the source writes it (p), so the message does not copy the last literal left in state\wanted; a path place keeps its own name (S\link)
++                            if: place_word != 0
++                                state\wanted := place_word
+                             return: Walk\state_rule_to_int\refuse(state "the conversion table has no route from the TYPE of the value to the TYPE of the place")
+                 # a store into a place of requirement `@Model` that a path names, a field of the graph or behind a pointer, is an admission too
+                 if: Walk\lmx_text_to_int\among(name ":=") != 0 && length(body) = 2U && Printer\arena_place\field(arena inner) != Printer\field\atom

@@ -1,0 +1,584 @@
+include: "<stddef.h>"
+
+# Stage 2 of dev/k3-frames/sonnet/ONE-PASS-DESIGN-1216.md (section 11): the walk (kernel/walk.lm2) against the typing reference. Each record of typing-reference.txt is a source whose group probe
+# has the method run; the source is read here by the ONE-PASS READER, the walk gives each expression of run its TYPE, and the tree is written in the notation of the reference (a sign and its
+# operands in brackets, the TYPE of each node after it between < and >). The records whose expected text is the one tree of one expression are compared; the others hold lists of groups, frames or
+# squares, or a refusal, which the walk does not write yet, and are counted as such. An expression that holds a form the walk does not write yet is counted by that form. Every record that differs is
+# written with its source, what the reference says, what the walk says and the rule of Typing that the walk applied last. The program is a measure: its exit is 0 while nothing differs.
+# The typing reference is the reference of the old path as well (tests/typing.lm2 reads it and compares its text exactly), and stays as it is; a record that the old path writes in another notation than the
+# walk does, and that the own reference holds instead (the same name stands in both files), is not compared with the typing reference: it is counted, and the own reference says what the walk must write.
+# A record of the own reference (walk-own-reference.txt, written from the rules) is compared with no exception: the exit is 5 unless every one of its records is equal. It may say `nyw FORM` where the tree stands: the walk must not write the expression and must name that form first
+# (a name refused as ambiguous, an Array, a user Structure whose TYPE it does not know); and a last line `text TEXT` says the text that the walk writes for the expression, `refused` where it refuses
+# the operation, or `nyw FORM`. The expression that a record is about is the last of its method run, down through the blocks and the bodies it ends with. A record of the own reference that expects a
+# tree and whose expression the walk cannot write is a difference; only the typing reference counts such an expression as not written yet.
+WalkCheck:
+    import: @layout
+    return: int
+    run:
+        root :@char Platform\name\environment("LMX_KERNEL_TEST_ROOT")
+        if: root = 0
+            return: 1
+        first :int WalkCheck\root_path_to_int\file(root "lmx-dev/kernel-3/tests/typing-reference.txt" 0)
+        second :int WalkCheck\root_path_to_int\file(root "lmx-dev/kernel-3/tests/walk-own-reference.txt" 1)
+        if: first != 0
+            return: first
+        return: second
+    ---
+    root_path_to_int:
+        root :@char
+        path :@char
+        own :int
+        return: int
+        # one reference file: each record is read, walked and compared; the totals are written after it; 0, or the code of what went wrong (5 where a record differs). In the typing reference
+        # (own 0) a record is one statement, the first cell of its method run, and the sources that write a call by juxtaposition (`8 Actions\accelerate 2.5`, which are several cells to the
+        # reader) are left; in the own reference (own 1) the expression of a record is the last of its method, down through the blocks and the bodies it ends with
+        file:
+            Platform\text\line(path)
+            count :size_t 0U
+            reference :@char TestFile\root_path_out_count\read(root path @count)
+            if: reference = 0
+                return: 2
+            stats :@size_t (cast: (@size_t) Memory\count_size\allocate(16U sizeof(size_t)))
+            # one row per distinct form text: every row is an expression of the reference, and an expression takes a byte of it (CORE 0.1: sizes come from counts)
+            capacity :size_t 0U
+            capacity := count + 1U
+            forms :@@ (cast: (@@) Memory\count_size\allocate(capacity, sizeof(@)))
+            counts :@size_t (cast: (@size_t) Memory\count_size\allocate(capacity, sizeof(size_t)))
+            if: stats = 0 || forms = 0 || counts = 0
+                return: 3
+            stats[14] := (cast: (size_t) own)
+            # the names that the own reference holds: the records of the typing reference that carry one are not compared
+            owned_count :size_t 0U
+            owned :@char 0
+            if: own = 0
+                owned := TestFile\root_path_out_count\read(root "lmx-dev/kernel-3/tests/walk-own-reference.txt" @owned_count)
+            at :size_t 0U
+            # the head of the file: the lines that start with # say what the reference is, and are no record
+            while: at < count && reference[at] = '#'
+                while: at < count && reference[at] != '\n'
+                    at := at + 1U
+                at := at + 1U
+            while: at < count
+                # == name source-bytes expected-bytes
+                space :size_t (at + 3U)
+                while: reference[space] != ' '
+                    space := space + 1U
+                next :size_t (space + 1U)
+                source_bytes :size_t ReferenceText\reference_cursor\number(reference @next)
+                expected_bytes :size_t ReferenceText\reference_cursor\number(reference @next)
+                reference[space] := 0
+                taken :int 0
+                if: owned != 0 && WalkCheck\text_count_name_to_int\listed(owned, owned_count, reference + at + 3U) != 0
+                    taken := 1
+                    stats[0] := stats[0] + 1U
+                    stats[10] := stats[10] + 1U
+                if: taken = 0 && WalkCheck\source_expected_name_stats_to_int\walked(reference + next, source_bytes, reference + next + source_bytes, expected_bytes, reference + at + 3U, stats, forms, counts, capacity) != 0
+                    return: 4
+                at := next + source_bytes + expected_bytes
+            Platform\text_code\line("records" (cast: (int) stats[0]))
+            Platform\text_code\line("records whose expectation stands in the own reference, not compared" (cast: (int) stats[10]))
+            Platform\text_code\line("refusals that the reference expects, not walked" (cast: (int) stats[1]))
+            Platform\text_code\line("sources that the reader refuses" (cast: (int) stats[2]))
+            Platform\text_code\line("sources with no group probe or no method run (or, in the typing reference, of several cells)" (cast: (int) stats[3]))
+            Platform\text_code\line("expected texts that hold lists, not compared" (cast: (int) stats[4]))
+            Platform\text_code\line("expressions that hold a form not written yet" (cast: (int) stats[5]))
+            Platform\text_code\line("compared, equal" (cast: (int) stats[6]))
+            Platform\text_code\line("compared, different" (cast: (int) stats[7]))
+            Platform\text_code\line("texts compared, equal" (cast: (int) stats[8]))
+            Platform\text_code\line("texts compared, different" (cast: (int) stats[9]))
+            row :size_t 0U
+            while: row < stats[15]
+                Platform\text\line("form not written yet:")
+                Platform\text\line((cast: (@char) forms[row]))
+                Platform\text_code\line("  expressions" (cast: (int) counts[row]))
+                row := row + 1U
+            result :int 0
+            if: stats[7] != 0U || stats[9] != 0U
+                result := 5
+            # the own reference is written from the rules and every record of it is compared: one that the reader refuses, that has no method run, or that was left for any other reason is a failure
+            if: own != 0 && stats[6] != stats[0]
+                Platform\text_code\line("own records not compared equal" (cast: (int) (stats[0] - stats[6])))
+                result := 5
+            Memory\address\free(reference)
+            Memory\address\free(owned)
+            Memory\address\free(stats)
+            Memory\address\free(forms)
+            Memory\address\free(counts)
+            return: result
+    ---
+    source_expected_name_stats_to_int:
+        source :@char
+        source_bytes :size_t
+        expected :@char
+        expected_bytes :size_t
+        name :@char
+        stats :@size_t
+        forms :@@
+        counts :@size_t
+        capacity :size_t
+        return: int
+        # one record: the refusals and the texts that hold lists are counted and left; the others are read, walked and written, and compared with the one tree that the reference gives; 0, or
+        # 1 where memory is short
+        walked:
+            stats[0] := stats[0] + 1U
+            if: expected_bytes >= 7U && Memory\left_right_count\compare(expected "refused" 7U) = 0
+                stats[1] := stats[1] + 1U
+                return: 0
+            size_t: lines := 0U, tree_end := 0U, at := 0U
+            while: at < expected_bytes
+                if: expected[at] = '\n'
+                    lines := lines + 1U
+                    if: lines = 2U
+                        tree_end := at
+                at := at + 1U
+            # a record that holds other lists after its tree (`list frame`, `list square`, `list group`: the notation of the old path for actuals, squares and groups) is compared by its tree alone
+            if: lines > 2U && Memory\left_right_count\compare(expected + tree_end + 1U "list " 5U) = 0
+                lines := 2U
+            if: (lines != 2U && lines != 3U) || expected_bytes < 14U || Memory\left_right_count\compare(expected "list code\n  " 12U) != 0
+                stats[4] := stats[4] + 1U
+                return: 0
+            if: lines = 3U && Memory\left_right_count\compare(expected + tree_end + 1U "text " 5U) != 0
+                stats[4] := stats[4] + 1U
+                return: 0
+            own :@KernelArena Arena\chunk_size\create(4096U)
+            if: own = 0 || Types\arena_to_int\start(own) != 0
+                return: 1
+            document :@P0Document Reader\arena_source_count\read(own source source_bytes)
+            if: document = 0
+                Arena\arena\release(own)
+                return: 1
+            if: document\code != 0
+                stats[2] := stats[2] + 1U
+                if: stats[2] <= 6U
+                    Platform\text\line("the reader refuses:")
+                    Platform\text\line(name)
+                    Platform\text_code\line(document\message (cast: (int) document\code))
+                Document\document\close(document)
+                Arena\arena\release(own)
+                return: 0
+            probe :@KernelLmx WalkCheck\arena_lmx_text_to_ref_lmx\named(own document\root "probe")
+            method :@KernelLmx 0
+            if: probe != 0
+                method := WalkCheck\arena_lmx_text_to_ref_lmx\named(own probe "run")
+            if: method = 0 || length(method) = 0U || (stats[14] = 0U && length(method) != 1U)
+                stats[3] := stats[3] + 1U
+                Document\document\close(document)
+                Arena\arena\release(own)
+                return: 0
+            state :@WalkState Walk\arena_to_ref_state\open(own)
+            written :@char (cast: (@char) Memory\count_size\allocate(2048U 1U))
+            if: state = 0 || written = 0
+                return: 1
+            state\method := method
+            state\group := probe
+            slot :@@ (cast: (@@) method\storage)
+            state\list := method
+            state\index := 0U
+            if: stats[14] != 0U
+                slot := WalkCheck\state_method_to_ref_slot\leaf(state method)
+            cell :@WalkType Walk\state_to_ref_type\cell(state)
+            outcome :int Walk\state_slot_out_to_int\type(state slot cell)
+            state\top := 0U
+            # the tree of the record: where the reference says the expression is not written (`nyw FORM`), the form that the walk names first is compared; else the tree is
+            shown :@char (expected + 12U)
+            shown_bytes :size_t (tree_end - 12U)
+            says_nyw :int (cast: (int) (shown_bytes >= 4U && Memory\left_right_count\compare(shown "nyw " 4U) = 0))
+            if: says_nyw != 0
+                if: outcome != 0 && state\form != 0 && Memory\text\measure(state\form) = shown_bytes - 4U && Memory\left_right_count\compare(state\form shown + 4U shown_bytes - 4U) = 0
+                    stats[6] := stats[6] + 1U
+                else:
+                    stats[7] := stats[7] + 1U
+                    if: stats[7] <= 60U
+                        WalkCheck\source_bytes_name_to_int\differ(source source_bytes name)
+                        Platform\text\line("  expected: not written, the form")
+                        Platform\text_code\line("  the walk gave an outcome" outcome)
+                        if: state\form != 0
+                            Platform\text\line(state\form)
+            else:
+                if: outcome != 0 && stats[14] != 0U
+                    stats[7] := stats[7] + 1U
+                    if: stats[7] <= 60U
+                        WalkCheck\source_bytes_name_to_int\differ(source source_bytes name)
+                        Platform\text\line("  expected:")
+                        WalkCheck\text_bytes_to_int\line(shown shown_bytes)
+                        Platform\text\line("  walk says: a form not written yet")
+                        if: state\form != 0
+                            Platform\text\line(state\form)
+                if: outcome != 0 && stats[14] = 0U
+                    stats[5] := stats[5] + 1U
+                    Platform\text\line("RECORD")
+                    Platform\text\line((cast: (@char) name))
+                    if: state\form != 0
+                        Platform\text\line("FORM")
+                        Platform\text\line(state\form)
+                    if: WalkCheck\forms_counts_stats_to_int\note(forms counts stats state\form capacity) != 0
+                        return: 1
+                if: outcome = 0
+                    used :size_t WalkCheck\state_slot_written_used_given_to_size_t\tree(state slot written 0U 0)
+                    written[used] := 0
+                    if: used = shown_bytes && Memory\left_right_count\compare(written shown shown_bytes) = 0
+                        stats[6] := stats[6] + 1U
+                        if: lines = 3U
+                            WalkCheck\state_slot_text_name_stats_to_int\compared(state slot expected + tree_end + 6U expected_bytes - tree_end - 7U name stats)
+                    else:
+                        stats[7] := stats[7] + 1U
+                        if: stats[7] <= 60U
+                            WalkCheck\source_bytes_name_to_int\differ(source source_bytes name)
+                            Platform\text\line("  expected:")
+                            WalkCheck\text_bytes_to_int\line(shown shown_bytes)
+                            Platform\text\line("  walk says:")
+                            Platform\text\line(written)
+                            Platform\text\line("  rule applied last:")
+                            if: state\rule != 0
+                                Platform\text\line(state\rule)
+            Memory\address\free(written)
+            Walk\state_to_int\release(state)
+            Document\document\close(document)
+            Arena\arena\release(own)
+            return: 0
+    ---
+    source_bytes_name_to_int:
+        source :@char
+        source_bytes :size_t
+        name :@char
+        return: int
+        # a record that differs: its name, and the statement of its method run, which stands after the last `run:` of the source
+        differ:
+            Platform\text\line("different:")
+            Platform\text\line(name)
+            last :size_t 0U
+            at :size_t 0U
+            while: at + 4U <= source_bytes
+                if: Memory\left_right_count\compare(source + at "run:" 4U) = 0
+                    last := at
+                at := at + 1U
+            tail :@char (cast: (@char) Memory\count_size\allocate(source_bytes - last + 1U 1U))
+            if: tail = 0
+                return: 1
+            Memory\destination_source_count\copy(tail source + last source_bytes - last)
+            Platform\text\line(tail)
+            Memory\address\free(tail)
+            return: 0
+    ---
+    text_count_name_to_int:
+        text :@char
+        count :size_t
+        name :@char
+        return: int
+        # whether a record of that name stands in the text of a reference: a line `== name ` at the start of the text or after a line end
+        listed:
+            size :size_t Memory\text\measure(name)
+            at :size_t 0U
+            while: at + size + 4U <= count
+                if: (at = 0U || text[at - 1U] = '\n') && Memory\left_right_count\compare(text + at "== " 3U) = 0 && Memory\left_right_count\compare(text + at + 3U name size) = 0 && text[at + 3U + size] = ' '
+                    return: 1
+                at := at + 1U
+            return: 0
+    ---
+    forms_counts_stats_to_int:
+        forms :@@
+        counts :@size_t
+        stats :@size_t
+        form :@char
+        capacity :size_t
+        return: int
+        # one more expression that holds the form: counted by its text; 1 where the table is full
+        note:
+            row :size_t 0U
+            size :size_t Memory\text\measure(form)
+            while: row < stats[15] && (Memory\text\measure((cast: (@char) forms[row])) != size || Memory\left_right_count\compare((cast: (@char) forms[row]) form size) != 0)
+                row := row + 1U
+            if: row >= stats[15]
+                if: capacity <= stats[15]
+                    return: 1
+                forms[row] := (cast: (@) form)
+                counts[row] := 0U
+                stats[15] := stats[15] + 1U
+            counts[row] := counts[row] + 1U
+            return: 0
+    ---
+    arena_lmx_text_to_ref_lmx:
+        arena :@KernelArena
+        structure :@KernelLmx
+        text :@char
+        return: @KernelLmx
+        # the Structure named by text among the cells of structure; 0 where none is
+        named:
+            wanted :@KernelLmx Names\arena_bytes_count\intern(arena text Memory\text\measure(text))
+            if: wanted = 0 || structure = 0
+                return: 0
+            slots :@@ (cast: (@@) structure\storage)
+            at :size_t 0U
+            while: at < length(structure)
+                if: Names\arena_slot\lookup(arena slots + at) = wanted && Records\value\type_of((cast: (@byte) slots[at])) = Types\arena_to_ref_lmx\structure(arena)
+                    return: (cast: (@KernelLmx) slots[at])
+                at := at + 1U
+            return: 0
+    ---
+    state_slot_written_used_given_to_size_t:
+        state :@WalkState
+        slot :@@
+        written :@char
+        used :size_t
+        given :@KernelLmx
+        return: size_t
+        # the tree of the node at slot in the notation of the reference: a word or a literal as it is spelled, an operation as `(sign operands)` with `pre ` or `post ` before the sign of
+        # a prefix or a suffix operation, and after each node the TYPE the walk gave it, between < and >; the cell of the node stays on the stack while its operands are written. An open number
+        # shows the TYPE its operation gave it, which the parent says in given
+        tree:
+            arena :@KernelArena state\arena
+            shown_type :@KernelLmx given
+            cell :@WalkType Walk\state_to_ref_type\cell(state)
+            outcome :int Walk\state_slot_out_to_int\type(state slot cell)
+            if: shown_type != 0
+                cell\type := shown_type
+            if: Printer\arena_place\field(arena slot) = Printer\field\frame && outcome = 0 && Operations\list_name_to_ref_sign\row(state\ops Names\arena_slot\lookup(arena slot)) != 0
+                holder :@KernelLmx (cast: (@KernelLmx) slot@)
+                name :@KernelLmx Names\arena_slot\lookup(arena slot)
+                use :int Operations\list_node_to_int\usage(state\ops holder)
+                written[used] := '('
+                used := used + 1U
+                if: use = 2
+                    used := ReferenceText\written_used_text\add(written used "pre ")
+                if: use = 3
+                    used := ReferenceText\written_used_text\add(written used "post ")
+                if: use = 4
+                    used := ReferenceText\written_used_text\add(written used "?")
+                else:
+                    used := ReferenceText\written_at_lmx\copy(written used Operations\list_name_to_ref_lmx\sign(state\ops name))
+                inner :@@ (cast: (@@) holder\storage)
+                # an open number, and an integer taken as an address, are shown with the TYPE that the operation gives them: the two operands of an operation of two, the two branches of a conditional, are walked and decided here, a sign over
+                # an open number shows the TYPE of its own node
+                first_shown :@KernelLmx 0
+                second_shown :@KernelLmx 0
+                pushed :size_t 0U
+                if: use = 1 || use = 4
+                    side :size_t 0U
+                    if: use = 4
+                        side := 1U
+                    lc :@WalkType Walk\state_to_ref_type\cell(state)
+                    rc :@WalkType Walk\state_to_ref_type\cell(state)
+                    pushed := 2U
+                    Walk\state_slot_out_to_int\type(state inner + side lc)
+                    Walk\state_slot_out_to_int\type(state inner + side + 1U rc)
+                    before_left :@KernelLmx lc\type
+                    before_right :@KernelLmx rc\type
+                    if: use = 1 && Walk\lmx_text_to_int\among(name ":=") != 0
+                        Walk\state_left_right_to_int\placed(state lc rc)
+                    else:
+                        Walk\state_left_right_to_int\decide(state lc rc)
+                    sign :@ExpressionSign Operations\list_name_to_ref_sign\row(state\ops name)
+                    if: use = 4 || (use = 1 && sign != 0 && sign\kind = Operations\kinds\comparison)
+                        Walk\state_left_right_to_int\nulled(state lc rc)
+                    if: lc\open != 0 || lc\type != before_left
+                        first_shown := lc\type
+                    if: rc\open != 0 || rc\type != before_right
+                        second_shown := rc\type
+                # a path: the first operand is walked (a variable, or a Structure that a bare name selects), and each step after it is shown with the TYPE it has (a name: the member it selects; a call: the result description)
+                stepping :int 0
+                bc :@WalkType 0
+                if: use = 5
+                    bc := Walk\state_to_ref_type\cell(state)
+                    pushed := pushed + 1U
+                    stepping := Walk\state_slot_out_to_int\start(state inner bc)
+                at :size_t 0U
+                while: at < length(holder)
+                    written[used] := ' '
+                    used := used + 1U
+                    forcing :@KernelLmx 0
+                    if: use = 1 && at = 0U
+                        forcing := first_shown
+                    if: use = 1 && at = 1U
+                        forcing := second_shown
+                    if: use = 4 && at = 1U
+                        forcing := first_shown
+                    if: use = 4 && at = 2U
+                        forcing := second_shown
+                    if: use = 2 && cell\open != 0
+                        forcing := cell\type
+                    if: use = 5 && at >= 1U
+                        if: stepping = 0
+                            stepping := Walk\state_step_out_to_int\advance(state inner + at bc)
+                        used := ReferenceText\written_at_lmx\copy(written used Names\arena_slot\lookup(arena inner + at))
+                        # a step with an index closes its bracket (`link[]`), a call of a method has a colon
+                        stepname :@KernelLmx Names\arena_slot\lookup(arena inner + at)
+                        if: stepname != 0 && length(stepname) > 1U && ((cast: (@char) stepname\storage))[length(stepname) - 1U] = '['
+                            written[used] := ']'
+                            used := used + 1U
+                        else:
+                            if: Printer\arena_place\field(arena inner + at) = Printer\field\frame
+                                written[used] := ':'
+                                used := used + 1U
+                        written[used] := '<'
+                        used := used + 1U
+                        if: state\steptype != 0 && stepping = 0
+                            used := ReferenceText\arena_type_written_used\spelled(arena state\steptype written used)
+                        else:
+                            written[used] := '?'
+                            used := used + 1U
+                        written[used] := '>'
+                        used := used + 1U
+                    else:
+                        used := WalkCheck\state_slot_written_used_given_to_size_t\tree(state inner + at written used forcing)
+                    at := at + 1U
+                if: use = 5
+                    state\structures := 0
+                state\top := state\top - pushed
+                written[used] := ')'
+                used := used + 1U
+            else:
+                if: Names\arena_slot\lookup(arena slot) != 0
+                    used := ReferenceText\written_at_lmx\copy(written used Names\arena_slot\lookup(arena slot))
+                # a group is written by its spelling, as the typing reference writes it: `(a + b)<int>`; the line end of the printer is not part of it
+                # a literal that has no name (a character constant, `'a'`) is written by its spelling too
+                if: Printer\arena_place\field(arena slot) = Printer\field\group || (Printer\arena_place\field(arena slot) = Printer\field\literal && Names\arena_slot\lookup(arena slot) = 0)
+                    # as toLmx writes it, where an operation is written plainly (kernel/writer.lm2): `(a + b)`, not the form of the Printer `(+: a b)`, which reads as the same graph
+                    spelled_one :@KernelLmx Graph\arena_parent_count\create(arena 0 1U)
+                    spelling :@KernelLmx 0
+                    if: spelled_one != 0
+                        spelled_cells :@@ (cast: (@@) spelled_one\storage)
+                        spelled_cells[0] := slot@
+                        spelling := Writer\arena_structure\text(arena spelled_one)
+                    if: spelling != 0
+                        used := ReferenceText\written_at_lmx\copy(written used spelling)
+                        if: used > 0U && written[used - 1U] = '\n'
+                            used := used - 1U
+                # a call of a method by its name is written as the step of a path is: its name, a colon and its TYPE
+                # an index, `p[` and its closing bracket, is written so whether the reader made a Frame or a square field of it
+                if: Printer\arena_place\field(arena slot) = Printer\field\frame || Printer\arena_place\field(arena slot) = Printer\field\square
+                    callname :@KernelLmx Names\arena_slot\lookup(arena slot)
+                    lastchar :char 0
+                    if: callname != 0
+                        lastchar := ((cast: (@char) callname\storage))[length(callname) - 1U]
+                    if: lastchar = '['
+                        written[used] := ']'
+                        used := used + 1U
+                    else:
+                        if: Printer\arena_place\field(arena slot) = Printer\field\frame
+                            written[used] := ':'
+                            used := used + 1U
+            written[used] := '<'
+            used := used + 1U
+            if: cell\type != 0
+                used := ReferenceText\arena_type_written_used\spelled(arena cell\type written used)
+            else:
+                written[used] := '?'
+                used := used + 1U
+            written[used] := '>'
+            used := used + 1U
+            state\top := state\top - 1U
+            return: used
+    ---
+    text_bytes_to_int:
+        text :@char
+        bytes :size_t
+        return: int
+        # the bytes of a text that is not ended by a zero, written as one line
+        line:
+            copy :@char (cast: (@char) Memory\count_size\allocate(bytes + 1U 1U))
+            if: copy = 0
+                return: 1
+            Memory\destination_source_count\copy(copy text bytes)
+            copy[bytes] := 0
+            Platform\text\line(copy)
+            Memory\address\free(copy)
+            return: 0
+    ---
+    state_method_to_ref_slot:
+        state :@WalkState
+        method :@KernelLmx
+        return: @@
+        # the expression that a record is about: the last cell of the method, and where that cell is a Frame that is no sign of the table (an if, a block that declares) or a group (a body), its last cell
+        # in turn, down to an operation, a word or a literal; the list it stands in and its place in it are put in state list and index
+        leaf:
+            arena :@KernelArena state\arena
+            list :@KernelLmx method
+            slot :@@ ((cast: (@@) method\storage) + (length(method) - 1U))
+            held :@@ WalkCheck\state_slot_to_ref_slot\declared(state slot)
+            while: held != 0 || ((Printer\arena_place\field(arena slot) = Printer\field\group || (Printer\arena_place\field(arena slot) = Printer\field\frame && Operations\list_name_to_ref_sign\row(state\ops Names\arena_slot\lookup(arena slot)) = 0 && CDoor\arena_name_to_int\door(arena Names\arena_slot\lookup(arena slot)) = 0 && WalkCheck\state_slot_to_int\system_word(state slot) = 0)) && length((cast: (@KernelLmx) slot@)) != 0U)
+                if: held != 0
+                    slot := held
+                list := (cast: (@KernelLmx) slot@)
+                slot := (cast: (@@) list\storage) + (length(list) - 1U)
+                held := WalkCheck\state_slot_to_ref_slot\declared(state slot)
+            state\list := list
+            state\index := Records\arena_list_slot_to_size_t\index(arena list slot)
+            return: slot
+    ---
+    state_slot_to_ref_slot:
+        state :@WalkState
+        slot :@@
+        return: @@
+        # the block that a run of @ holds, where the Frame at slot is such a run (`@int: p := q`, which is the Frame @ over the Frame int; `@Rec: n := q`, where the TYPE is a Structure of the
+        # source): the slot of the block, which is a Frame that is no sign of the table and has cells; 0 where the Frame at slot is no run of @ over a block (`@a`, `@a@`, `@(a + b)`)
+        declared:
+            arena :@KernelArena state\arena
+            above :@@ slot
+            inner :@KernelLmx (cast: (@KernelLmx) above@)
+            while: Printer\arena_place\field(arena above) = Printer\field\frame && Names\arena_slot\lookup(arena above) = state\ops\address && length(inner) = 1U
+                above := (cast: (@@) inner\storage)
+                inner := (cast: (@KernelLmx) above@)
+            if: above = slot || Printer\arena_place\field(arena above) != Printer\field\frame || length(inner) = 0U
+                return: 0
+            if: Operations\list_name_to_ref_sign\row(state\ops Names\arena_slot\lookup(arena above)) != 0
+                return: 0
+            return: above
+    ---
+    state_slot_to_int:
+        state :@WalkState
+        slot :@@
+        return: int
+        # whether the Frame at slot is a call of an operator of sys, whose head is the one word `sys.name`: the cells are its actuals, and it is the expression that a record is about
+        system_word:
+            arena :@KernelArena state\arena
+            name :@KernelLmx Names\arena_slot\lookup(arena slot)
+            if: name = 0 || length(name) <= 4U
+                return: 0
+            return: (cast: (int) (Memory\left_right_count\compare((cast: (@char) name\storage) "sys." 4U) = 0))
+    ---
+    state_slot_text_name_stats_to_int:
+        state :@WalkState
+        slot :@@
+        expected :@char
+        bytes :size_t
+        name :@char
+        stats :@size_t
+        return: int
+        # the text that the walk writes for the expression, against the text of the record: the text itself, `refused` where the writer refuses the operation, or `nyw FORM` where a form of it is not
+        # written yet; counted, and where it differs written with what the record says; 0, or 1 where memory is short
+        compared:
+            text :@LowerText LowerOut\to_ref_text\new()
+            got :@char (cast: (@char) Memory\count_size\allocate(1024U 1U))
+            if: text = 0 || got = 0
+                return: 1
+            state\form := 0
+            state\top := 0U
+            outcome :int Walk\state_slot_text_to_int\written(state slot text)
+            used :size_t 0U
+            if: outcome = 0
+                used := text\used
+                if: used > 1000U
+                    used := 1000U
+                Memory\destination_source_count\copy(got text\bytes used)
+            if: outcome = 1 && state\form != 0
+                if: Memory\text\measure(state\form) >= 7U && Memory\left_right_count\compare(state\form "refused" 7U) = 0
+                    used := ReferenceText\written_used_text\add(got used "refused")
+                else:
+                    used := ReferenceText\written_used_text\add(got used "nyw ")
+                    used := ReferenceText\written_used_text\add(got used state\form)
+            got[used] := 0
+            if: used = bytes && Memory\left_right_count\compare(got expected bytes) = 0
+                stats[8] := stats[8] + 1U
+            else:
+                stats[9] := stats[9] + 1U
+                if: stats[9] <= 60U
+                    Platform\text\line("text different:")
+                    Platform\text\line(name)
+                    Platform\text\line("  expected:")
+                    WalkCheck\text_bytes_to_int\line(expected bytes)
+                    Platform\text\line("  walk says:")
+                    Platform\text\line(got)
+            LowerOut\text_to_int\release(text)
+            Memory\address\free(got)
+            return: 0
+end: WalkCheck

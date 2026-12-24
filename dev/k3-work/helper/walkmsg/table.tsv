@@ -1,0 +1,8 @@
+# case	file	entry	expected	note
+refused_rows_a	refused_rows_a.lm2	RefusedRowsA\run	0	rows of refusals, with the words of each row (helper, walk message)
+refused_rows_b	refused_rows_b.lm2	RefusedRowsB\run	0	rows of refusals, with the words of each row (helper, walk message)
+refused_rows_c	refused_rows_c.lm2	RefusedRowsC\run	0	rows of refusals, with the words of each row (helper, walk message)
+refused_rows_d	refused_rows_d.lm2	RefusedRowsD\run	0	rows of refusals, with the words of each row (helper, walk message)
+refused_rows_e	refused_rows_e.lm2	RefusedRowsE\run	0	rows of refusals, with the words of each row (helper, walk message)
+refused_rows_f	refused_rows_f.lm2	RefusedRowsF\run	0	rows of refusals, with the words of each row (helper, walk message)
+refused_rows_g	refused_rows_g.lm2	RefusedRowsG\run	0	rows of refusals, with the words of each row (helper, walk message)

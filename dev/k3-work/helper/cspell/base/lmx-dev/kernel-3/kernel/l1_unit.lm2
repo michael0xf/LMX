@@ -1,0 +1,258 @@
+# The unit of phase P2 (stage 3, P2-C-BODIES section 7p): the C text of one translator invocation, which emits one .c (L1_spec 17).
+# Its parts come in this order: the declarations (L1EmitHeader with guard 0: the preamble, the #include lines, the aliases, the
+# struct and enum declarations, and the prototype: groups); the prototypes of its CODE methods (L1EmitFn unit_text with
+# prototypes 1: one line each, static unless exported, so that every method is declared before its use, as -Wall needs for
+# implicit declarations); a blank line; and the functions in order (L1EmitFn unit_text). The caller gives two roots of one
+# translation: declarations holds the declaration items only, and methods holds the groups of CODE methods only. A refused
+# part makes the whole unit 0; its rule and the graph name of the node it refuses are written into the caller's records.
+immutable:
+    L1Unit:
+        import: @layout
+        arena :@KernelArena
+        @KernelLmx: declarations methods
+        source :@char
+        refused_rule :@@char 0
+        refused_node :@@KernelLmx 0
+        # the operations of the unit (L1Graph\operation): opened once at the start of write, given back at each exit
+        operations :@OperationList 0
+        # 1: every CODE member of a group of a module is a function of the unit (L1EmitFn every)
+        every :int 0
+        return: @char
+        # the text of the unit, or 0 when a part is refused (the refusal is in the caller's records)
+        write:
+            operations := L1Graph\operation_list\open(arena)
+            head :@char L1EmitHeader\write(arena := arena, unit := declarations, source := source, guard := 0, refused_rule := refused_rule, refused_node := refused_node)
+            if: head = 0
+                L1Graph\operation_release\release(operations)
+                return: 0
+            statics :@char L1EmitFn\unit_text(arena := arena, operations := operations, unit_body := methods, prototypes := 1, every := every, refused_rule := refused_rule, refused_node := refused_node)
+            if: statics = 0
+                Memory\address\free(head)
+                L1Graph\operation_release\release(operations)
+                return: 0
+            # the constant tables of the file stand after the prototypes, which name their functions, and before the functions, which read them
+            tabled :@char L1Unit\arena_methods_statics_to_ref_char\tables(arena methods statics refused_rule refused_node)
+            if: tabled = 0
+                Memory\address\free(head)
+                Memory\address\free(statics)
+                L1Graph\operation_release\release(operations)
+                return: 0
+            Memory\address\free(statics)
+            statics := tabled
+            tls_registry :@KernelLmx L1Headers\arena_unit\tls(arena declarations)
+            c_uses :c.L1CUses sys.c\zero(c.L1CUses)
+            functions :@char L1EmitFn\unit_text(arena := arena, operations := operations, unit_body := methods, unit_declarations := declarations, tls_registry := tls_registry, c_uses := @c_uses, every := every, refused_rule := refused_rule, refused_node := refused_node)
+            if: functions = 0
+                Memory\address\free(head)
+                Memory\address\free(statics)
+                L1Graph\operation_release\release(operations)
+                return: 0
+            # the place macro calls the platform's block method (kernel/platform.lm2): a unit that uses a place and holds no such method
+            # is refused here by name, so that no call of an undeclared function reaches the C compiler
+            if: c_uses\tls != 0
+                @KernelLmx: beside := Unit\arena_holder_name_to_ref_lmx\cell_of(arena methods Names\arena_bytes_count\intern(arena "Platform" 8U))
+                if: beside != 0
+                    beside := Unit\arena_holder_name_to_ref_lmx\cell_of(arena beside Names\arena_bytes_count\intern(arena "tls_block" 9U))
+                if: beside != 0
+                    beside := Unit\arena_holder_name_to_ref_lmx\cell_of(arena beside Names\arena_bytes_count\intern(arena "current" 7U))
+                if: beside = 0
+                    if: refused_rule != 0 && refused_rule@ = 0
+                        refused_rule@ := "a unit that uses the thread-local places needs the method Platform\\tls_block\\current beside it"
+                    Memory\address\free(head)
+                    Memory\address\free(statics)
+                    Memory\address\free(functions)
+                    L1Graph\operation_release\release(operations)
+                    return: 0
+            # the checks of the foreign scalars stand after the includes of the head
+            checks :@char L1Receivers\scalar_unit_text(arena := arena, unit := declarations, refused_rule := refused_rule, refused_node := refused_node)
+            if: checks = 0
+                Memory\address\free(head)
+                Memory\address\free(statics)
+                Memory\address\free(functions)
+                L1Graph\operation_release\release(operations)
+                return: 0
+            if: checks[0] != 0
+                headed :@char join\text(head := head places := checks statics := "" functions := "")
+                if: headed = 0
+                    Memory\address\free(checks)
+                    Memory\address\free(head)
+                    Memory\address\free(statics)
+                    Memory\address\free(functions)
+                    L1Graph\operation_release\release(operations)
+                    return: 0
+                Memory\address\free(head)
+                head := headed
+            places :@char 0
+            if: c_uses\tls != 0
+                places := L1Receivers\tls_unit_text(arena := arena, unit := declarations, refused_rule := refused_rule, refused_node := refused_node)
+            # the atomic doors stand as records in the unit (the prototype: group of kernel/atomic_doors.lm2); no hand-written text
+            unit_out :@char 0
+            if: c_uses\tls = 0 || places != 0
+                unit_out := join\text(head := head places := places statics := statics functions := functions)
+            if: c_uses\tls != 0 && places != 0
+                Memory\address\free(places)
+            Memory\address\free(head)
+            Memory\address\free(statics)
+            Memory\address\free(functions)
+            L1Graph\operation_release\release(operations)
+            return: unit_out
+        ---
+        arena_methods_statics_to_ref_char:
+            arena :@KernelArena
+            methods :@KernelLmx
+            statics :@char
+            refused_rule :@@char
+            refused_node :@@KernelLmx
+            return: @char
+            # THE CONSTANT TABLES OF THE FILE: `const:` over an Array of a record with its rows in brackets, `numbers :[]Row [[1 0] [2 0]]`, printed
+            # `static const Row numbers[2] = {{1, 0}, {2, 0}};`. A cell of a row is a number, the name of a function of the unit, or 0; anything else is refused by name. The answer is
+            # statics with the tables after it, 0 where a cell is refused or memory is short
+            tables:
+                out :@LowerText LowerOut\to_ref_text\new()
+                if: out = 0 || LowerOut\text_word_to_int\add(out statics) != 0
+                    return: 0
+                at :size_t 0U
+                while: at < L1Graph\slots\count(methods)
+                    top :@@ L1Graph\slot_at\address(methods at)
+                    at := at + 1U
+                    top_name :@KernelLmx L1Graph\cell_name\lookup(arena top)
+                    group :@KernelLmx top@
+                    if: top_name = 0 || group = 0 || L1Headers\heads\same(arena top_name "const" 5U) = 0 || Records\value\type_of((cast: (@byte) group)) != Types\arena_to_ref_lmx\structure(arena)
+                        continue
+                    one :size_t 0U
+                    while: one < L1Graph\slots\count(group)
+                        cell :@@ L1Graph\slot_at\address(group one)
+                        one := one + 1U
+                        # `name :[]Row [...]` is three parts: the `:`, the TYPE (a square and the name of the record) and the square of the rows
+                        element :@KernelLmx L1Unit\arena_cell_to_ref_lmx\table_element(arena cell)
+                        if: element = 0
+                            continue
+                        declared :@KernelLmx cell@
+                        named :@KernelLmx L1Graph\cell_name\lookup(arena cell)
+                        holder :@@ L1Graph\slot_at\address(declared 2U)
+                        rows :@KernelLmx holder@
+                        if: named = 0 || rows = 0 || Records\value\type_of((cast: (@byte) rows)) != Types\arena_to_ref_lmx\structure(arena)
+                            return: L1Unit\arena_refused_to_ref_char\refuse(arena out refused_rule refused_node declared)
+                        if: LowerOut\text_word_to_int\add(out "static const ") != 0 || LowerOut\text_lmx_to_int\add(out element) != 0 || LowerOut\text_char_to_int\put(out ' ') != 0
+                            return: 0
+                        if: LowerOut\text_lmx_to_int\add(out named) != 0 || LowerOut\text_char_to_int\put(out '[') != 0 || LowerOut\text_number_to_int\write(out L1Graph\slots\count(rows)) != 0 || LowerOut\text_word_to_int\add(out "] = {") != 0
+                            return: 0
+                        row :size_t 0U
+                        while: row < L1Graph\slots\count(rows)
+                            row_cell :@@ L1Graph\slot_at\address(rows row)
+                            cells :@KernelLmx row_cell@
+                            if: cells = 0 || Records\value\type_of((cast: (@byte) cells)) != Types\arena_to_ref_lmx\structure(arena)
+                                return: L1Unit\arena_refused_to_ref_char\refuse(arena out refused_rule refused_node rows)
+                            if: row != 0U && LowerOut\text_word_to_int\add(out ", ") != 0
+                                return: 0
+                            if: LowerOut\text_char_to_int\put(out '{') != 0
+                                return: 0
+                            k :size_t 0U
+                            while: k < L1Graph\slots\count(cells)
+                                held :@@ L1Graph\slot_at\address(cells k)
+                                value :@KernelLmx held@
+                                if: k != 0U && LowerOut\text_word_to_int\add(out ", ") != 0
+                                    return: 0
+                                word :@KernelLmx 0
+                                if: value = 0 || Records\value\type_of((cast: (@byte) value)) = Types\arena_to_ref_lmx\name(arena)
+                                    # the name of a function of the unit: its prototype stands above
+                                    word := L1Graph\cell_name\lookup(arena held)
+                                    if: word = 0 || L1Unit\lmx_text_to_int\declared(word statics) = 0
+                                        return: L1Unit\arena_refused_to_ref_char\refuse(arena out refused_rule refused_node cells)
+                                else:
+                                    word := Names\arena_address\lookup(arena (cast: (@) value))
+                                    if: word = 0 || length(word) = 0U || Records\value\type_of((cast: (@byte) value)) = Types\arena_to_ref_lmx\characters(arena)
+                                        return: L1Unit\arena_refused_to_ref_char\refuse(arena out refused_rule refused_node cells)
+                                    first :char ((cast: (@char) word\storage))[0]
+                                    if: first != '-' && (first < '0' || first > '9')
+                                        return: L1Unit\arena_refused_to_ref_char\refuse(arena out refused_rule refused_node cells)
+                                if: LowerOut\text_lmx_to_int\add(out word) != 0
+                                    return: 0
+                                k := k + 1U
+                            if: LowerOut\text_char_to_int\put(out '}') != 0
+                                return: 0
+                            row := row + 1U
+                        if: LowerOut\text_word_to_int\add(out "};\n") != 0
+                            return: 0
+                made :@char out\bytes
+                Memory\address\free(out)
+                return: made
+        ---
+        arena_cell_to_ref_lmx:
+            arena :@KernelArena
+            cell :@@
+            return: @KernelLmx
+            # the name of the record of a table declaration at cell, `name :[]Row [...]`: 0 where the cell is no such declaration
+            table_element:
+                declared :@KernelLmx cell@
+                if: declared = 0 || Records\value\type_of((cast: (@byte) declared)) != Types\arena_to_ref_lmx\structure(arena) || L1Graph\slots\count(declared) != 3U
+                    return: 0
+                typed_cell :@@ L1Graph\slot_at\address(declared 1U)
+                typed :@KernelLmx typed_cell@
+                if: typed = 0 || Records\value\type_of((cast: (@byte) typed)) != Types\arena_to_ref_lmx\structure(arena) || L1Graph\slots\count(typed) != 2U
+                    return: 0
+                square :@KernelLmx L1Graph\cell_name\lookup(arena L1Graph\slot_at\address(typed 0U))
+                if: square = 0 || length(square) = 0U || (cast: (@char) square\storage)[0] != '['
+                    return: 0
+                return: L1Graph\cell_name\lookup(arena L1Graph\slot_at\address(typed 1U))
+        ---
+        arena_refused_to_ref_char:
+            arena :@KernelArena
+            out :@LowerText
+            refused_rule :@@char
+            refused_node :@@KernelLmx
+            node :@KernelLmx
+            return: @char
+            refuse:
+                if: refused_rule != 0 && refused_rule@ = 0
+                    refused_rule@ := "a const table cell is a number, a function name or 0"
+                    if: refused_node != 0
+                        refused_node@ := node
+                LowerOut\text_to_int\release(out)
+                return: 0
+        ---
+        lmx_text_to_int:
+            word :@KernelLmx
+            text :@char
+            return: int
+            # whether the text declares a function of this name: the name between a space and its parameters
+            declared:
+                size_t: n := length(word), i := 1U, total := Memory\text\measure(text)
+                chars :@char (cast: (@char) word\storage)
+                while: i + n < total
+                    if: text[i - 1U] = ' ' && text[i + n] = '(' && Memory\left_right_count\compare(text + i chars n) = 0
+                        return: 1
+                    i := i + 1U
+                return: 0
+        ---
+        # Join the declarations and any required C providers before the prototypes and function bodies.
+        join:
+            @char:
+                head
+                places
+                statics
+                functions
+            return: @char
+            text:
+                size_t: head_size := Memory\text\measure(head), places_size := 0U
+                if: places != 0
+                    places_size := Memory\text\measure(places)
+                size_t:
+                    statics_size := Memory\text\measure(statics)
+                    functions_size := Memory\text\measure(functions)
+                    total := head_size + places_size + statics_size + 1U + functions_size
+                joined :@char (cast: (@char) Memory\count_size\allocate(total + 1U 1U))
+                if: joined = 0
+                    return: 0
+                Memory\destination_source_count\copy(joined head head_size)
+                Memory\destination_source_count\copy(joined + head_size places places_size)
+                after_places :size_t (head_size + places_size)
+                Memory\destination_source_count\copy(joined + after_places statics statics_size)
+                after_statics :size_t (after_places + statics_size)
+                joined[after_statics] := 10
+                Memory\destination_source_count\copy(joined + after_statics + 1U functions functions_size)
+                joined[total] := 0
+                return: joined
+            ---
+        ---
+---

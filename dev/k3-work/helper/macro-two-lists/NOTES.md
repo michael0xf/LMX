@@ -31,3 +31,16 @@ lmx-dev/kernel-3/kernel/l1_text.lm2 line 43). Product 2 of the generations, buil
 
 ## Status
 - Not implemented. The first mend (reserved_macro_words.patch) must not be shared.
+- The draft (walk_two_lists.patch, on 2716ce893) was checked by a separate agent (workflow wf_206035d4-163, 23 December). Verdict: not
+  viable as it stands. c_word sees only TYPE texts (six callers: walk.lm2 3135, 6213, 6413, 6594, 6683, 6866). Identifiers (locals, fields,
+  functions, struct names) are printed by ident_put / ident_operand / struct_name in L1, which asks only the C99 list. So the local `max`
+  and the names of macro_words.lm2 get no prefix.
+- Regressions by reading (not run): a Structure named as a platform word is defined raw (struct_name) but referenced prefixed (D2);
+  a member whose TYPE is renamed loses its Structure lookup (D3); @-marked TYPEs are not prefixed (D4); a Structure named lmwm_... breaks (D6).
+- macro_words cannot show the fix on Linux or WSL (no macro is active there), and the case is not registered in tools/ (V1, V2).
+- The 104-word literal is 897 characters; no length limit found in the reader (V3, to be proven by generation 1).
+- Correction: the `c.` door is NOT cut before c_word (the catalogue of finder was wrong on this point); door names reach c_word whole.
+- Recommendation sent to Opus (decision open): spell platform words once, in the printer, for every writer of an identifier or TYPE
+  (ident_put, ident_operand, struct_name, the TYPE writer at l1_emit_decl.lm2:165-180), without a refusal and without renaming graph names;
+  door tails excluded; one rule, injective (names beginning with lmwm_ prefixed too).
+- Windows checks for haiku when a change exists: a Structure named max used as a TYPE, a member with a TYPE, a declaration x :@far.

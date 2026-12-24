@@ -1,0 +1,4 @@
+kw_dot	../programs/kw_dot.lm2	KwDot\run	refused:11	by the dot
+kw_dot_compound	../programs/kw_dot_compound.lm2	KwDotCompound\run	refused:11	a compound write by the dot
+kw_bare	../programs/kw_bare.lm2	KwBare\run	refused:15	by the backslash path; the bare path is not a form of a program today (15), after slice 4 the name is not found
+kw_bare_compound	../programs/kw_bare_compound.lm2	KwBareCompound\run	refused:15	a compound write by the backslash path; the bare path is not a form of a program today (15), after slice 4 the name is not found

@@ -1,0 +1,7 @@
+# a program writes a place of the kernel, which stands under `immutable`: by the dot
+KwDot:
+    import: @layout
+    return: int
+    run:
+        Thread.status\ok := 5
+        return: 0

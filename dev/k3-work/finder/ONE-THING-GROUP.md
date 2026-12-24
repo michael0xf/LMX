@@ -15,10 +15,10 @@ main, 24 декабря 2026. Текст предложений — дослов
 - `docs/spec/LMX_grammar.en.md:926` — «An empty group inside the body is a separate field. Thus `f(())` has one argument, `f(a b)` has two occurrences, and `f((a b))` has one group of two fields.»
 - `docs/spec/LMX_grammar.en.md:940` — «During expression evaluation, single-element wrappers are removed: `(((1)))` yields `1`, while `(((1 2 3)))` yields the group `(1 2 3)`. An empty group remains.»
 - `docs/spec/LMX_grammar.en.md:1613` — «The graph retains every written group. Empty `f()`, `f:` and vertical forms have the same empty body; `f: ()` is `f(())`.»
-- `:148`, `:378`, `:388` (`;` и отступы) — «A semicolon closes only a short form opened on its own line; a line that a bracket continues is one line.» (`:388`); «a semicolon divides the contents into segments» (`:378`); для квадратной области — `:957` «a semicolon divides the region into anonymous Structures».
+- `html/LMX_grammar.en.md:148`, `:378`, `:388` (`;` и отступы) — «A semicolon closes only a short form opened on its own line; a line that a bracket continues is one line.» (`:388`); «a semicolon divides the contents into segments» (`:378`); для квадратной области — `html/LMX_grammar.en.md:957` «a semicolon divides the region into anonymous Structures».
 - `html/LMX_grammar.en.md:386` — «`f: a;` is the same as `f(a)`» (точка с запятой даёт то же, что круглые скобки, для одного элемента).
 
-Про одноэлементную группу сам парсер ничего не убирает: в грамматике — «The parser retains every group» (`docs/spec/LMX_grammar.en.md:1244` / `html/LMX_grammar.en.md:1244`).
+Про одноэлементную группу сам парсер ничего не убирает: в грамматике — «The parser retains every group» (`html/LMX_grammar.en.md:1244`).
 
 ## Часть 2. Семантика: кто убирает, когда; группа из одного элемента с собственным смыслом
 

@@ -61,7 +61,7 @@ measure() {  # <the file of the measures> <what the step is> <its exit>: one lin
     echo "step: $line" >> "$OUT/verdict.txt"
 }
 sha() { sha256sum "$1" | cut -d' ' -f1; }
-refuse() { echo "$1" >&2; echo "verdict=REFUSED: $1" >> "$OUT/verdict.txt" 2>/dev/null; exit 2; }
+refuse() { printf '%s\n' "$1" >&2; printf '%s\n' "verdict=REFUSED: $1" >> "$OUT/verdict.txt" 2>/dev/null; exit 2; }
 build() {  # <the C> <the binary> <the folder of the measures> <what>
     lmx_target "$(dirname "$1")/lmx.build" "$ATOMIC"
     ( ulimit -v $((1212 * 1024)) && exec /usr/bin/time -f "%M %e" -o "$3/compile.time" timeout 300 "$TCC" -B"$TCC_LIBDIR" $CFLAGS \
@@ -107,7 +107,7 @@ mkdir -p "$A/1" "$A/2" "$B/3" "$B/4" || exit 2
 if [ -n "$FROM" ]; then
     [ -x "$FROM" ] && [ -f "$FROM.lmx" ] || refuse "no tool at $FROM (a binary with $FROM.lmx beside it)"
     cp "$FROM" "$A/1/lmx" && cp "$FROM.lmx" "$A/1/lmx.lmx" || exit 2
-    echo "--- generation 1: the tool that stands, $FROM (sha256 $(sha "$A/1/lmx"))$([ -f "$(dirname "$FROM")/COMMIT" ] && echo ", the kernel of main $(cat "$(dirname "$FROM")/COMMIT")"); a tree older than that kernel may lack a method its C calls"
+    printf '%s\n' "--- generation 1: the tool that stands, $FROM (sha256 $(sha "$A/1/lmx"))$([ -f "$(dirname "$FROM")/COMMIT" ] && printf ', the kernel of main %s' "$(cat "$(dirname "$FROM")/COMMIT")"); a tree older than that kernel may lack a method its C calls"
     echo "generation1=$FROM $(sha "$A/1/lmx")" >> "$OUT/verdict.txt"
 else
     # the tool reads its graph at its start from the text beside it

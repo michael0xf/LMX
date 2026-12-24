@@ -151,20 +151,20 @@ def run(runner, operation: str, file: str, cancel, entry: str, keep_runs: int | 
 
 def answer(result: dict, code: int, run_dir: Path, root: Path, source: Path, entry: str, phase: str, sha) -> None:
     """The verdict of a finished run of the script, from the tool's exit it wrote."""
-    log = (run_dir / "output.log").read_text(encoding="utf-8", errors="replace").strip()
+    log = (run_dir / "output.log").read_bytes().decode("utf-8", errors="replace").replace("\r\n", "\n").strip()
     if code == 20 or code == 3:
         result.update(execution="unavailable", result="notRun", message=log[-600:] or f"exit {code}")
         return
     told = {}
     try:
-        for line in (run_dir / "result.txt").read_text(encoding="utf-8").splitlines():
+        for line in (run_dir / "result.txt").read_bytes().decode("utf-8").replace("\r\n", "\n").split("\n"):
             name, _, value = line.partition("=")
             told[name] = value
         tool_exit = int(told["tool_exit"])
     except (OSError, KeyError, ValueError):
         result.update(execution="protocolError", message=log[-600:] or f"the check script answered nothing, exit {code}")
         return
-    said = (run_dir / "tool.out").read_text(encoding="utf-8", errors="replace")
+    said = (run_dir / "tool.out").read_bytes().decode("utf-8", errors="replace").replace("\r\n", "\n")
     seed = root / "seed/linux/lmx.c"
     result.update(exitCode=tool_exit, toolSha256=told.get("tool_sha256"),
                   producer=sha(seed) if seed.is_file() else told.get("tool_sha256"))

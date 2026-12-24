@@ -419,7 +419,7 @@ def finish(root: Path, product: Product | None = None) -> dict:
     directory = root / BUILD_DIR / product.requests
     record = json.loads((directory / "request.json").read_text(encoding="utf-8"))
     result = {}
-    for line in (directory / "result.txt").read_text(encoding="utf-8").splitlines():
+    for line in (directory / "result.txt").read_bytes().decode("utf-8").replace("\r\n", "\n").split("\n"):
         key, _, value = line.partition("=")
         result[key] = value
     if result.get("request_id") != record["requestId"]:

@@ -32,14 +32,14 @@ check_lines() {
     out="$1/parser_random/run.out"
     if [ -f "$out" ]; then
         families=$(grep -a -m1 '^families of the generator: ' "$out" | sed 's/^families of the generator: //')
-        echo "- parser_random: ${families:+$families families, }$(grep -a -m1 -A1 '^parser random: ' "$out" | paste -sd' ' | sed 's/^parser random: //')"
-        echo "    - $(awk '/^refused \(every code/ { on = 1 } /^kind$/ { on = 0 } on' "$out" | paste -d' ' - - | paste -sd'|' | sed 's/|/; /g')"
+        printf '%s\n' "- parser_random: ${families:+$families families, }$(grep -a -m1 -A1 '^parser random: ' "$out" | paste -sd' ' | sed 's/^parser random: //')"
+        printf '%s\n' "    - $(awk '/^refused \(every code/ { on = 1 } /^kind$/ { on = 0 } on' "$out" | paste -d' ' - - | paste -sd'|' | sed 's/|/; /g')"
     else
         echo "- parser_random: no output"
     fi
     out="$1/doc_examples/run.out"
     if [ -f "$out" ]; then
-        echo "- $(grep -a '^doc_examples: ' "$out" | sed 's/^doc_examples: //' | paste -sd'|' | sed 's/|/; /g; s/^/doc_examples: /')"
+        printf '%s\n' "- $(grep -a '^doc_examples: ' "$out" | sed 's/^doc_examples: //' | paste -sd'|' | sed 's/|/; /g; s/^/doc_examples: /')"
     else
         echo "- doc_examples: no output"
     fi

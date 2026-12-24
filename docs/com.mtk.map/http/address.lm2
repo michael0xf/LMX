@@ -1,0 +1,69 @@
+include: "<stddef.h>"
+include: "<string.h>"
+
+# former_spec 19.28.10.3. Storage belongs to the caller. The terminating
+# zero is outside the spelling. No component is ever converted to an int.
+MixPath:
+    import: @layout
+    text:
+        p :@char
+        return: int
+        canonical:
+            read :size_t 0U
+            written :size_t 0U
+            while: 1
+                if: p[read] < '0' || p[read] > '9'
+                    return: 0
+                while: p[read] = '0' && p[read + 1U] >= '0' && p[read + 1U] <= '9'
+                    read := read + 1U
+                while: p[read] >= '0' && p[read] <= '9'
+                    p[written] := p[read]
+                    written := written + 1U
+                    read := read + 1U
+                if: p[read] = 0
+                    p[written] := 0
+                    return: 1
+                if: p[read] != '.'
+                    return: 0
+                p[written] := '.'
+                written := written + 1U
+                read := read + 1U
+            return: 0
+    pair:
+        prefix :@char
+        path :@char
+        return: int
+        # Both strings have passed canonical. A partial index is never a prefix.
+        covers:
+            n :size_t c.strlen(prefix)
+            if: n = 0U || c.strncmp(prefix path n) != 0
+                return: 0
+            if: path[n] = 0 || path[n] = '.'
+                return: 1
+            return: 0
+        # 2 = different bunch. -1 / 0 / 1 = numeric order within the bunch.
+        siblings:
+            a :size_t 0U
+            b :size_t 0U
+            i :size_t 0U
+            while: prefix[i] != 0
+                if: prefix[i] = '.'
+                    a := i + 1U
+                i := i + 1U
+            j :size_t 0U
+            while: path[j] != 0
+                if: path[j] = '.'
+                    b := j + 1U
+                j := j + 1U
+            if: a != b || c.strncmp(prefix path a) != 0
+                return: 2
+            if: i < j
+                return: -1
+            if: i > j
+                return: 1
+            delta :int c.strcmp(prefix path)
+            if: delta < 0
+                return: -1
+            if: delta > 0
+                return: 1
+            return: 0

@@ -1,0 +1,84 @@
+# The text belongs to the terminal. The two panels borrow its current
+# physical line and never move the terminal caret or insert blank lines.
+MixaShell:
+    import: @layout
+    screen:
+        Screen:
+            side :int 0
+            shown :int 1
+        ---
+        key :int
+        return: int
+        # 15 Ctrl+O, 9 Tab, 16 Ctrl+U (the provider swaps whole stacks).
+        # 0 consumed, 1 to the active list, 2 to the terminal, 3 exchange.
+        route:
+            if: key = 15
+                Screen\shown := 1 - Screen\shown
+                return: 0
+            if: Screen\shown = 0
+                return: 2
+            if: key = 9
+                Screen\side := 1 - Screen\side
+                return: 0
+            if: key = 16
+                Screen\side := 1 - Screen\side
+                return: 3
+            return: 1
+    caret:
+        first :int
+        linear :int
+        columns :int
+        rows :int
+        shown :int
+        return: int
+        # Adapted from mixa_cmdline_char_position. linear counts screen
+        # cells from the beginning of the prompt, including its prefix.
+        physical:
+            if: columns < 1 || linear < 0
+                return: -1
+            return: first + linear / columns
+        painted:
+            if: columns < 1 || rows < 3 || linear < 0
+                return: -1
+            if: shown != 0
+                return: rows - 2
+            row :int first + linear / columns
+            if: row < 0 || row >= rows
+                return: -1
+            return: row
+        column:
+            if: columns < 1 || linear < 0
+                return: -1
+            return: linear % columns
+    edit:
+        position :int
+        count :int
+        key :int
+        return: int
+        # 1 left, 2 right, 3 home, 4 end, 5 backspace, 6 delete, 7 insert
+        next:
+            if: key = 3
+                return: 0
+            if: key = 4
+                return: count
+            if: (key = 1 || key = 5) && position > 0
+                return: position - 1
+            if: key = 2 && position < count
+                return: position + 1
+            if: key = 7
+                return: position + 1
+            return: position
+    file:
+        action :int
+        editable :int
+        sameRevision :int
+        confirmed :int
+        return: int
+        # Confirmation must refer to the snapshot displayed by this side.
+        # 0 refused, 1 ask, 2 ready to post. No native file changes here.
+        plan:
+            if: action < 5 || action > 8 || editable = 0 || sameRevision = 0
+                return: 0
+            if: confirmed = 0
+                return: 1
+            return: 2

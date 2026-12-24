@@ -1,0 +1,43 @@
+# mixa_backend_win32.lm1 146-341, with GDI replaced by a metrics provider.
+# The provider enumerates families in order, then sizes 8..48. Each advance
+# uses the same fixed point unit. Cell extents use integer pixels.
+MixaFont:
+    sample:
+        a :int
+        i :int
+        w :int
+        dot :int
+        zero :int
+        return: int
+        fixed:
+            if: a <= 0 || a != i || a != w || a != dot || a != zero
+                return: 0
+            return: 1
+    candidate:
+        target :int
+        width :int
+        height :int
+        bestHeight :int
+        sameFace :int
+        return: int
+        prefer:
+            if: target <= 0 || width <= 0 || height <= 0
+                return: 0
+            if: bestHeight = 0
+                return: 1
+            if: sameFace = 0
+                return: 0
+            delta :int height - target
+            if: delta < 0
+                delta := 0 - delta
+            previous :int bestHeight - target
+            if: previous < 0
+                previous := 0 - previous
+            if: delta < previous
+                return: 1
+            return: 0
+    extent:
+        pixels :int
+        return: int
+        even:
+            return: ((pixels + 1) / 2) * 2

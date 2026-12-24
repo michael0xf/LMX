@@ -1,0 +1,9 @@
+message:
+    id: "out-42"
+    to:
+        route: "/reply"
+    correlation: "read-43"
+    expression:
+        failure:
+            path: "3.17.4.0.9"
+            reason: "missing"

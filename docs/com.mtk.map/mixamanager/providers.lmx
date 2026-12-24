@@ -1,0 +1,72 @@
+# Builder is an ordered LMX graph writer. append adds a child occurrence
+# named item. The payload stays intact even when the renderer ignores it.
+MixaSources:
+    builder :@
+    records :@
+    title :[]char
+    return: @
+    list:
+        throws: copy(@MapThrows)
+        doc :@ builder\document(title)
+        i :int 0
+        while: i < MapVector\size(records)
+            row :@ MapVector\get(records i)
+            builder\append(doc, key := row\key, caption := row\caption, payload := row\payload, action := row\action)
+            i += 1
+        return: doc
+    ---
+    builder :@
+    files :@
+    path :[]char
+    return: @
+    directory:
+        throws: copy(@MapThrows)
+        entries :@ files\snapshot(path)
+        doc :@ builder\document(path)
+        i :int 0
+        while: i < MapVector\size(entries)
+            file :@ MapVector\get(entries i)
+            builder\append(doc, key := file\path, caption := file\name, payload := file, action := files\openEntry)
+            i += 1
+        return: doc
+    ---
+    builder :@
+    text :[]char
+    title :[]char
+    return: @
+    paragraphs:
+        throws: copy(@MapThrows)
+        doc :@ builder\document(title)
+        start :int 0
+        i :int 0
+        while: i < length(text)
+            if: text[i] = '\n'
+                limit :int i
+                if: limit > start && text[limit - 1] = '\r'
+                    limit -= 1
+                builder\line(doc text start limit)
+                start := i + 1
+            i += 1
+        if: start < i
+            builder\line(doc text start i)
+        return: doc
+
+# Bind a new document to exactly one history. Pressing a history button
+# passes follow=0 to visit. Menus follow the same path as ordinary links.
+MixaFollow:
+    host :@
+    workspace :@
+    trail :@
+    edge :@
+    document :@
+    open:
+        throws: copy(@MapThrows)
+        restore :int 0
+        if: trail\index + 1 < MapVector\size(trail\entries)
+            saved :@ MapVector\get(trail\entries, trail\index + 1)
+            restore := host\sameEdge(saved\edge edge)
+        page :@ 0
+        if: restore = 0
+            page := MixaMount\page(document workspace\style host)
+            page\edge := edge
+        MixaHistory\visit(trail, 0, page, restore, 1)

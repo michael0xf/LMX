@@ -1,0 +1,84 @@
+# One host supplies glyph advances, family availability, ascent and height.
+# The requested face order AND target height are properties of the document.
+MixaPick:
+    font :@
+    metrics :@
+    return: @
+    choose:
+        throws: copy(@MapThrows)
+        i :int 0
+        while: i < MapVector\size(font\faces)
+            face :@ MapVector\get(font\faces i)
+            h :int 8
+            best :@ 0
+            bestHeight :int 0
+            while: h <= 48
+                m :@ metrics\measure(face, h, "AiW.0")
+                if: m != 0
+                    if: MixaFont\sample\fixed(m\a m\i m\w m\dot m\zero) != 0
+                        if: MixaFont\candidate\prefer(font\height m\width m\height bestHeight 1) != 0
+                            best := m
+                            bestHeight := m\height
+                h += 1
+            if: best != 0
+                best\cellWidth := MixaFont\extent\even(best\width)
+                best\cellHeight := MixaFont\extent\even(best\height)
+                return: best
+            i += 1
+        throw: MapFailure("no fixed pitch face in document")
+
+# Positions are logical rows. The surface maps a composite row to a rectangle.
+MixaControls:
+    trail :@
+    selected :int
+    jump:
+        throws: copy(@MapThrows)
+        MixaHistory\visit(trail selected 0 0 0)
+    ---
+    page :@
+    height :int
+    key :int
+    scroll:
+        throws: copy(@MapThrows)
+        page\top := MixaViewer\scroll\shift(MapVector\size(page\items), height, page\top, key)
+    ---
+    page :@
+    query :[]char
+    direction :int
+    height :int
+    index :@
+    find:
+        throws: copy(@MapThrows)
+        # index also knows the initial position at the edge of the viewport
+        # and can return another occurrence in the very same paragraph.
+        hits :@ index\matches(page query)
+        last :int index\previous(page query hits direction height)
+        sys.resize(page\query, length(query))
+        page\query := query
+        page\occurrence := MixaViewer\search\advance(MapVector\size(hits), last, direction)
+        if: page\occurrence >= 0
+            hit :@ MapVector\get(hits page\occurrence)
+            page\focus := hit\row
+            page\offset := index\visibleOffset(hit)
+            MixaPages\move(page height 9)
+    ---
+    workspace :@
+    trail :@
+    index :@
+    host :@
+    query :[]char
+    all:
+        throws: copy(@MapThrows)
+        result :@ index\documents(workspace\left workspace\right query)
+        MixaFollow\open(host, workspace, trail, index\edge(query), result)
+
+# A button posts the same key as the keyboard. The parent frame binds
+# target locally. Loading foreign data cannot supply a Message address.
+MixaButton:
+    owner :@
+    target :[]char
+    key :int
+    press:
+        post:
+            ask:
+                owner\press(target := target, key := key)

@@ -1,0 +1,254 @@
+<!doctype html>
+<!-- TEMPORARY — временная обвязка для проверки черновика Mix. -->
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MixaManager · LMX</title>
+<style>
+/*site*/
+*{box-sizing:border-box}
+body{margin:0;background:#02091d;color:#d2fbff}
+main{padding:10px;display:grid;gap:6px}
+button,input{font:inherit;background:none;color:inherit;border:none;cursor:pointer}
+button:hover,button:focus-visible{background:#74f9ff;color:#02091d}
+.bar{display:flex;flex-wrap:wrap;background:#0e405c;justify-content:space-around;gap:1px}
+.bar button{flex:1 1 auto;padding:3px 6px;color:#86ffff}
+.bar button:hover{background:#116387}
+b{color:#ffe26c;font-weight:normal}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.panel{background:#06245c;border:1px solid #2674a6;min-width:0;container-type:inline-size;display:flex;flex-direction:column}
+.panel.active{border-color:#60ffff}
+.trail{display:flex;overflow:auto;background:#051839;align-items:center}
+.trail button{white-space:nowrap;color:#b8e3fa;padding:3px 7px}
+.trail button:hover{background:#15577b}
+.trail .now{background:#71eded;color:#001546}
+.trail .future{color:#8291aa}
+.find-bar{background:#020c20}
+.find-bar input{cursor:text}
+@container (max-width:480px){
+.find-bar{gap:1px}
+.find-bar button{min-width:18px;padding:1px 2px;height:26px;font-size:12px}
+.find-bar input{padding:2px}
+.find-bar .language-switch{display:none}
+}
+@container (max-width:240px){.find-bar{flex-wrap:wrap}.find-bar input{flex-basis:50%}}
+.list{flex:1 1 auto;overflow:auto;scrollbar-color:#36a6bf #072044;min-height:calc(var(--rows)*var(--ch))}
+.line{display:flex;white-space:pre;min-height:var(--ch);align-items:baseline}
+.line:hover{background:#0b4376}
+.number{flex:none;color:#78b3dc;text-align:right;padding:0 6px;user-select:none}
+.caption{flex:auto;cursor:pointer}
+.detail{color:#a7d8ec;padding:0 8px}
+.selected{background:#164886}
+.active>.list>.selected{background:#47d1dd;color:#02143b}
+.active>.list>.selected span{color:inherit}
+.info{display:flex;justify-content:space-between;border-top:1px solid #236092;color:#76dbfa;gap:6px;padding:1px 6px}
+.info span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.info b{white-space:nowrap}
+.inset{margin:5px;border:1px solid #427390;background:#041332;padding:5px}
+.inset .find-bar{gap:2px;flex-wrap:wrap}
+.inset .find-bar button{min-width:18px;height:26px;padding:1px 3px;font-size:12px}
+.inset .find-bar input{padding:2px;flex-basis:52px}
+.inset .language-switch{display:none}
+.inset .panel{overflow:hidden}
+.panel>.list{overflow-x:hidden}
+.line{overflow:hidden}
+.line>.detail{flex:none}
+.inset .line{font-size:inherit}
+.term{white-space:pre;overflow:auto;padding:2px 6px;color:#c6efff;background:#02091d}
+.term div{min-height:var(--ch)}
+.caret{background:#f7d576;color:#02091d}
+mark{background:#ffda66;color:#101521}
+@media(max-width:720px){main{padding:3px}.pair{gap:2px}.inset{padding:1px;margin:1px}}
+</style>
+<template><!--form--></template>
+<main></main>
+<script>
+'use strict';
+const main=document.querySelector('main'), tpl=document.querySelector('template');
+let current, queue=Promise.resolve(), active, lastSize='';
+function replace(el,...items){el.textContent="";el.append(...items)}
+function node(tag,cls,text){
+  const el=document.createElement(tag);
+  el.className=cls;
+  if(text!==undefined) el.textContent=text;
+  return el;
+}
+function button(text,fn,cls=''){
+  const el=node('button',cls,text);
+  el.onclick=e=>{ e.stopPropagation(); fn(); };
+  return el;
+}
+function family(name){return name==='monospace'?name:JSON.stringify(name)}
+function metrics(spec){
+  const c=document.createElement('canvas').getContext('2d'), out=[];
+  for(const [index,face] of spec.item.entries()){
+    for(let size=8;size<=48;size++){
+      // Proportional fallback makes a missing named family fail the five probes.
+      c.font=size+'px '+family(face.caption)+', sans-serif';
+      const advances=Array.from('AiW.0',ch=>Math.round(c.measureText(ch).width*64));
+      const m=c.measureText('AiW.0gjЁ');
+      const ascent=Math.ceil(m.fontBoundingBoxAscent ?? m.actualBoundingBoxAscent);
+      out.push([index,size,advances,ascent+Math.ceil(m.fontBoundingBoxDescent ?? m.actualBoundingBoxDescent),ascent]);
+    }
+  }
+  return out;
+}
+function font(el,key){
+  const f=current.fonts[key];
+  el.style.font=f.size+'px/'+f.ch+'px '+family(f.name);
+  el.style.setProperty('--ch',f.ch+'px');
+  el.style.fontVariantLigatures='none';
+}
+async function post(data){
+  const response=await fetch('/turn',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
+  if(!response.ok) throw Error('LMX · '+response.status);
+  return response.json();
+}
+function send(data){
+  queue=queue.then(async()=>{
+    let state=await post(data);
+    const missing=Object.keys(state.styles).filter(k=>!state.fonts[k]);
+    if(missing.length) state=await post({metrics:Object.fromEntries(missing.map(k=>[k,metrics(state.styles[k])]))});
+    const old=document.activeElement, keep=old.dataset.find, draft=old.value;
+    current=state;
+    active=null;
+    font(main,state.font);
+    replace(main,...state.rows.map(r=>row(r,{path:r.path})));
+    for(const el of main.querySelectorAll('.now')) el.parentElement.scrollLeft=el.offsetLeft-el.parentElement.offsetLeft-el.parentElement.clientWidth/2;
+    if(keep && !('at' in data || 'index' in data || 'key' in data || data.direction===0)){
+      const input=Array.from(main.querySelectorAll('input')).find(i=>i.dataset.find===keep);
+      if(input){input.focus();input.value=draft;}
+    }
+    if(!('width' in data)) resize();
+  }).catch(error=>{main.textContent=String(error);console.error(error)});
+}
+function resize(){
+  if(!current)return;
+  const width=main.clientWidth-20, height=Math.max(5,Math.floor((innerHeight-207)/current.fonts[current.font].ch));
+  const size=[width,height].join(',');
+  if(size!==lastSize){lastSize=size;send({width,height})}
+}
+addEventListener('resize',resize);
+function row(r,where){
+  if(r.child) return workspace(r.child);
+  if(r.buttons){
+    const bar=node('div','bar');
+    for(const [key,label] of r.buttons){
+      const b=button('',()=>send({...where,key}));
+      if(/^F\d+$/.test(key)) b.append(node('b','',key.slice(1)+' '));
+      b.append(label);
+      bar.append(b);
+    }
+    return bar;
+  }
+  return node('div','line',r.caption);
+}
+function panel(p,a,side){
+  const where={path:a.path,side}, turn=data=>send({...where,...data});
+  const el=node('section','panel'+(active===a && side===a.active?' active':''));
+  font(el,p.font);
+  const trail=node('nav','trail');
+  for(const [at,title] of p.trail.entries()){
+    if(at)trail.append('›');
+    trail.append(button(title,()=>turn({at}),at===p.at?'now':at>p.at?'future':''));
+  }
+  const form=tpl.content.firstElementChild.cloneNode(true), input=form.querySelector('input');
+  for(const spec of current.header){
+    if(spec.kind==='history')continue;
+    const control=form.querySelector('[data-'+spec.key+']');
+    if(spec.kind==='button')control.textContent=spec.caption;
+    else control.placeholder=spec.caption;
+    form.append(control);
+  }
+  input.dataset.find=a.path+'#'+side;
+  input.value=p.query;
+  if(p.query&&!p.found)input.title='Нет совпадений';
+  input.setAttribute('aria-label','Поиск · '+p.title);
+  form.onsubmit=e=>{e.preventDefault();turn({search:input.value,direction:1})};
+  for(const [i,id] of ['prev-page','half-page-up','half-page-down','next-page'].entries())
+    form.querySelector('[data-'+id+']').onclick=()=>turn({step:i+1});
+  for(const [direction,id] of [[-1,'find-up'],[0,'search-all']])
+    form.querySelector('[data-'+id+']').onclick=()=>turn({search:input.value,direction});
+  const list=node('div','list');
+  list.style.setProperty('--rows',a.rows);
+  list.onwheel=e=>{
+    if(e.ctrlKey||!e.deltaY)return;
+    e.stopPropagation();
+    e.preventDefault();
+    turn({key:e.deltaY>0?'WHEELDOWN':'WHEELUP'});
+  };
+  for(const r of p.rows){
+    if(r.buttons || r.child){
+      const inside=row(r,where);
+      inside.classList.add('inset');
+      list.append(inside);
+      continue;
+    }
+    const line=node('div','line'+(p.focus===r.i?' selected':''));
+    const number=String(r.i+1).padStart(String(p.count).length);
+    line.append(node('span','number',number+(r.marked?'*':' ')));
+    const text=node('span','caption',r.caption);
+    if(r.hit && r.hit[0]>=0){
+      const [n,len]=r.hit, chars=Array.from(r.caption);
+      replace(text,chars.slice(0,n).join(''),node('mark','',chars.slice(n,n+len).join('')),chars.slice(n+len).join(''));
+    }
+    // The DOM is rebuilt after a turn. Detect double clicks by logical row.
+    line.onclick=()=>{
+      const id=[a.path,side,p.at,r.i].join(':'), now=performance.now();
+      const open=last.id===id && now-last.time<480;
+      last={id:open?'':id,time:now};
+      turn({index:r.i,open});
+    };
+    line.append(text,node('span','detail',r.detail));
+    list.append(line);
+  }
+  const foot=node('div','info');
+  foot.append(node('span','',p.title.split('/').pop()),node('b','',p.focus+1+' / '+p.count));
+  el.append(trail,form,list,foot);
+  return el;
+}
+let last={};
+function workspace(a){
+  const el=node('div','workspace');
+  el.dataset.path=a.path;
+  font(el,a.font);
+  if(current.focus===a.path)active=a;
+  if(!a.running){el.textContent='MixaManager · F10';return el}
+  if(a.shown){
+    const pair=node('div','pair');
+    pair.append(...a.panels.map((p,i)=>panel(p,a,i)));
+    el.append(pair);
+  }
+  const terminal=node('div','term');
+  font(terminal,a.terminal);
+  terminal.onclick=()=>send({path:a.path});
+  a.lines.forEach((text,i)=>{
+    const line=node('div','',text);
+    if(i===a.cursor && current.focus===a.path){
+      // Column is in display cells. The adapter also supplies the string index.
+      const chars=Array.from(text), col=a.index;
+      replace(line,chars.slice(0,col).join(''),node('span','caret',chars[col]||' '),chars.slice(col+1).join(''));
+    }
+    terminal.append(line);
+  });
+  el.append(terminal);
+  return el;
+}
+addEventListener('keydown',e=>{
+  if(!active || e.altKey || e.metaKey || e.isComposing)return;
+  if(e.target.tagName==='INPUT'){
+    if(e.key==='Escape')e.target.blur();
+    return;
+  }
+  let key=e.ctrlKey?({o:'TOGGLE',u:'SWAP',b:'BACK',f:'FORWARD',r:'REFRESH',g:'FIND'})[e.key.toLowerCase()]:
+    ({ArrowUp:'UP',ArrowDown:'DOWN',ArrowLeft:'LEFT',ArrowRight:'RIGHT',Tab:'TAB',Escape:'ESC',Enter:'ENTER',
+      Backspace:'BACKSPACE',Delete:'DELETE',Home:'HOME',End:'END',PageUp:'PGUP',PageDown:'PGDN',Insert:'INS'})[e.key]||
+      (/^F([1-9]|10)$/.test(e.key)||Array.from(e.key).length===1?e.key:null);
+  if(!key)return;
+  e.preventDefault();
+  if(key==='FIND')main.querySelector('[data-find="'+active.path+'#'+active.active+'"]')?.focus();
+  else send({path:active.path,key});
+});
+send({});
+</script>
+</html>

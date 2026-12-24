@@ -1,0 +1,99 @@
+# TEMPORARY — временная обвязка для проверки черновика Mix.
+"""Local test adapter. The algorithms run in the generated LMX program."""
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+
+ROOT = Path(__file__).resolve().parents[4]
+sys.path.insert(0, str(ROOT))
+from tools.lmx_dev import catalogue
+
+
+class Engine:
+    def __init__(self, folder):
+        root = Path(folder).resolve()
+        self.private = tempfile.TemporaryDirectory(prefix='map-read-')
+        self.file = Path(self.private.name).resolve() / 'wire.lmx'
+        if any(c.isspace() for c in str(self.file)):
+            raise ValueError('use a TMPDIR with no spaces')
+        self.process = subprocess.Popen([root / 'engine/lmx'], stdin=subprocess.PIPE,
+                                        stdout=subprocess.PIPE, text=True, encoding='utf-8')
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *_):
+        self.private.cleanup()
+        self.process.stdin.close()
+        self.process.stdout.close()
+        if self.process.wait(timeout=10):
+            raise RuntimeError('LMX engine stopped')
+
+    def exchange(self, request):
+        self.process.stdin.write(request + '\n')
+        self.process.stdin.flush()
+        line = self.process.stdout.readline()
+        if not line:
+            raise RuntimeError('no response from LMX')
+        return line.split()
+
+    def run(self, cmd, *args):
+        if cmd == 10 or not 2 <= cmd <= 15 or len(args) > 5 or any(abs(n) > 500_000_000 for n in args):
+            raise ValueError('out of range for the small terminal harness')
+        fields = [cmd, *args, *([0] * (5 - len(args)))]
+        return tuple(map(int, self.exchange(' '.join(str(int(n)) for n in fields))))
+
+    def pair(self, a, b):
+        # The transport's length limit has no bearing on Mix address widths.
+        for p in (a, b):
+            if not p or len(p) > 8192 or not p.isascii() or any(c.isspace() or c == '\0' for c in p):
+                raise ValueError('address token')
+        result = self.exchange('1 ' + a + ' ' + b)
+        if result == ['invalid']:
+            raise ValueError('address spelling')
+        p, q, covers, order = result
+        return p, q, int(covers), int(order)
+
+    def canonical(self, text):
+        return self.pair(text, text)[0]
+
+    def owner(self, path, table):
+        # Longest complete prefix. Reject duplicates even with different padding.
+        best = -1
+        chosen = None
+        known = set()
+        for candidate, owner in table:
+            key, _, covers, _ = self.pair(candidate, path)
+            if key in known:
+                raise ValueError('ambiguous binding')
+            known.add(key)
+            if covers and len(key) > best:
+                best, chosen = len(key), owner
+        return chosen
+
+    def neighbour(self, path, occupied, step):
+        if step not in (-1, 1):
+            raise ValueError('one neighbour at a time')
+        best = None
+        for other in occupied:
+            value, _, _, side = self.pair(other, path)
+            if side == step and (best is None or self.pair(best, value)[3] == step):
+                best = value
+        return best
+
+    def read(self, raw):
+        self.file.write_bytes(raw)
+        self.process.stdin.write('10 ' + str(self.file) + '\n')
+        self.process.stdin.flush()
+        data = []
+        for line in self.process.stdout:
+            if line == '.\n':
+                break
+            data.append(line)
+        else:
+            raise RuntimeError('Reader stopped')
+        rows = catalogue.parse(''.join(data), 1)[0]
+        if rows['code'] or rows['diag']:
+            raise ValueError(str(rows['diag'][:1]))
+        return rows['nodes']

@@ -1,0 +1,9 @@
+message:
+    id: "read-42"
+    to:
+        route: "/mix/%2Fcell"
+    replyTo:
+        route: "/reply"
+    expression:
+        snapshot:
+            path: "003.017.4.0.0002"

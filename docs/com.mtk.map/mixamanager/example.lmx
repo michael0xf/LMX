@@ -1,0 +1,53 @@
+document:
+    title: "Внутри документа"
+    item:
+        key: "intro"
+        caption: "Здесь обычная строка, за ней панель кнопок."
+        payload:
+            book:
+                volume: "2"
+                chapter: "11"
+    item:
+        key: "local"
+        caption: "local"
+        kind: "buttons"
+        payload:
+            item:
+                key: "F1"
+                caption: "Справка"
+            item:
+                key: "F2"
+                caption: "Меню"
+            item:
+                key: "BACK"
+                caption: "Назад"
+    item:
+        key: "inner"
+        caption: "Вложенная рабочая область"
+        kind: "workspace"
+        payload:
+            font:
+                height: "16"
+            left:
+                title: "Последние"
+                item:
+                    key: "a"
+                    caption: "Фотографии"
+                item:
+                    key: "b"
+                    caption: "Письма"
+            right:
+                title: "Черновик"
+                item:
+                    key: "c"
+                    caption: "Первая строка"
+                item:
+                    key: "d"
+                    caption: "Вторая строка"
+            terminal:
+                font:
+                    height: "18"
+                line: "echo Микс"
+    item:
+        key: "after"
+        caption: "Продолжение того же документа."

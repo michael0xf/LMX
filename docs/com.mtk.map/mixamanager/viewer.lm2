@@ -1,0 +1,54 @@
+# The two panels have independent trails. Selecting an entry never truncates
+# the trail. Only following another edge from the current location can do so.
+MixaViewer:
+    trail:
+        index :int
+        count :int
+        selected :int
+        sameNext :int
+        follow :int
+        return: int
+        # Nonnegative: restore this existing entry. Negative: append at
+        # -(answer+1), keeping the prefix ending at the current document.
+        choose:
+            if: follow = 0
+                if: selected >= 0 && selected < count
+                    return: selected
+                return: index
+            if: sameNext != 0 && index + 1 < count
+                return: index + 1
+            return: 0 - index - 2
+    scroll:
+        count :int
+        height :int
+        top :int
+        key :int
+        return: int
+        # html/navigation.js pageStep and screenStep, rounded to whole rows.
+        shift:
+            amount :int height
+            if: key = 2 || key = 3
+                amount := (height * 2 + 1) / 3
+            if: key = 1 || key = 2
+                amount := 0 - amount
+            next :int top + amount
+            if: next > count - height
+                next := count - height
+            if: next < 0
+                return: 0
+            return: next
+    search:
+        count :int
+        last :int
+        direction :int
+        return: int
+        advance:
+            if: count = 0
+                return: -1
+            if: direction < 0
+                if: last <= 0
+                    return: count - 1
+                return: last - 1
+            if: last + 1 >= count
+                return: 0
+            return: last + 1

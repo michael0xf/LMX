@@ -1,0 +1,52 @@
+# Проверка Mix и MixaManager на L2
+
+Запуск из корня LMX на Linux x86-64. Рабочий каталог создаётся вне репозитория. Нужны Bash и GCC. Исходники проверки и вычисляемые правила написаны на L2. Временный графический стенд и Python для этого запуска не нужны.
+
+## Получение Tool из seed
+
+Достаточно одного перехода. Если совместимый Tool уже собран, можно использовать каталог с его файлами `lmx`, `lmx.lmx` и `lmx.build` и начать со следующего блока.
+
+```bash
+set -eu
+export D="$(mktemp -d)"
+mkdir -p "$D/seed" "$D/tool"
+K=lmx-dev/kernel-3
+. tools/lmx_dev/target_row.sh
+cp seed/linux/lmx.{c,lmx,build} "$D/seed/"
+lmx_target "$D/seed/lmx.build" ""
+gcc $CFLAGS -O0 -o "$D/seed/lmx" "$D/seed/lmx.c" $LIBS
+"$D/seed/lmx" "$PWD/$K/recipe.lm2" "$PWD/$K" "$PWD/$K/tool-program.lm2" "$D/tool"
+lmx_target "$D/tool/lmx.build" ""
+gcc $CFLAGS -O0 -o "$D/tool/lmx" "$D/tool/lmx.c" $LIBS
+```
+
+## Запуск
+
+Пакет собирается из `.lm2`. Файлы данных загружаются по путям в момент запуска, поскольку Tool читает все исходники пакета вместе. Объединять несколько независимых документов с одинаковым корнем `document` не следует.
+
+```bash
+set -eu
+F=docs/com.mtk.map
+N="$F/validation/native"
+T="$D/tool"
+P="$(mktemp -d)"
+mkdir -p "$P/src/modules" "$P/out"
+cp "$F"/{http,mixamanager}/*.lm2 "$N/check.lm2" "$P/src/modules/"
+"$T/lmx" "$PWD/$N/recipe.lm2" "$P/src" "$PWD/$N/program.lm2" "$P/out"
+. tools/lmx_dev/target_row.sh
+lmx_target "$T/lmx.build" ""
+gcc $CFLAGS -O0 -o "$P/out/lmx" "$P/out/lmx.c" $LIBS
+"$P/out/lmx"
+```
+
+24 декабря, Linux x86-64, GCC 14.2. [Проверка](check.lm2) завершилась с кодом 0.
+
+```text
+bars 2, buttons 15, workspaces 1
+bars 1, buttons 3, workspaces 1
+Mix + MixaManager OK
+```
+
+Reader и Builder строят графы [корня](../../mixamanager/layout.lmx), [вложенного документа](../../mixamanager/example.lmx) и [письма](../../http/request.lmx). Проверка читает вхождения `item`, панель поиска и высоты, обращается к реализации адресов, допуска, выбора шрифта, прокрутки, каретки и истории. Ненулевой код 1–2 означает проблему чтения, 21–23 относится к письму, 31–39 к структуре документов, 41–46 к поведению. Окно, сокеты, обработка действий и владелец документа в этот запуск не входят.
+
+[Временная обвязка](../temporary/README.md) использует тот же Tool и отдельную программу обмена командами.

@@ -1,0 +1,73 @@
+# Source draft for composition with src/concurrency.lmx and src/transfer.lmx.
+# A delivery is created locally AFTER decoding, prefix resolution, policy
+# checks and reservation of the correlation. Never import a foreign handle.
+MapHttpDelivery:
+    id :[]char ""
+    replyRoute :[]char ""
+    path :[]char ""
+    documentId :int 0
+    mutating :int 0
+    edit :@ 0
+
+# One pending exchange per instance. The host creates the L3 Thread and binds
+# owner and outbound on its lane. A repeated delivery uses the saved outcome.
+MapHttpExchangeMessage:
+    owner :@
+    outbound :@
+    delivery :@
+    sent :int 0
+    finished :int 0
+    start:
+        if: \sent = 0
+            \sent := 1
+            if: delivery\mutating = 0
+                post:
+                    ask:
+                        owner\snapshot()
+                    answer:
+                        received
+            else:
+                post:
+                    ask:
+                        owner\apply(request := delivery\edit)
+                    answer:
+                        received
+    ---
+    receipt :@
+    received:
+        # The transport receives a serialization, never a pointer into an arena.
+        if: \finished = 0
+            \finished := 1
+            text :[]char sys.toLmx(receipt)
+            post:
+                ask:
+                    outbound\result(route := delivery\replyRoute, correlation := delivery\id, path := delivery\path, body := text)
+    ---
+    reason :[]char
+    failed:
+        if: \finished = 0
+            \finished := 1
+            post:
+                ask:
+                    outbound\failure(route := delivery\replyRoute, correlation := delivery\id, path := delivery\path, reason := reason)
+
+# The owner of an outgoing HTTP request. A 202 changes only admission.
+# resolved and expired are competing local turns. A late reply may be logged.
+MapHttpPendingMessage:
+    done :int 0
+    admitted :int 0
+    uncertain :int 0
+    target :@
+    accepted:
+        \admitted := 1
+    expired:
+        if: \done = 0
+            \uncertain := 1
+    ---
+    payload :@
+    resolved:
+        if: \done = 0
+            \done := 1
+            post:
+                ask:
+                    target\complete(payload := payload)

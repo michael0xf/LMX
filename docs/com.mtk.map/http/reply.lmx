@@ -1,0 +1,10 @@
+message:
+    id: "out-42"
+    to:
+        route: "/reply"
+    correlation: "read-42"
+    expression:
+        result:
+            path: "3.17.4.0.2"
+            revision: "7"
+            text: "Микс"

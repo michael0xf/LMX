@@ -1,0 +1,127 @@
+document:
+    title: "MixaManager"
+    header:
+        item:
+            key: "trail"
+            kind: "history"
+            caption: ""
+        item:
+            key: "prev-page"
+            kind: "button"
+            caption: "⎗"
+        item:
+            key: "half-page-up"
+            kind: "button"
+            caption: "↑▭"
+        item:
+            key: "find-up"
+            kind: "button"
+            caption: "↑🔍"
+        item:
+            key: "search-all"
+            kind: "button"
+            caption: "all"
+        item:
+            key: "find-input"
+            kind: "input"
+            caption: "Поиск"
+        item:
+            key: "find-down"
+            kind: "button"
+            caption: "🔎↓"
+        item:
+            key: "half-page-down"
+            kind: "button"
+            caption: "▭↓"
+        item:
+            key: "next-page"
+            kind: "button"
+            caption: "⎘"
+    font:
+        height: "20"
+        item:
+            caption: "MS Gothic"
+        item:
+            caption: "NSimSun"
+        item:
+            caption: "Consolas"
+        item:
+            caption: "Cascadia Mono"
+        item:
+            caption: "Lucida Console"
+        item:
+            caption: "Courier New"
+        item:
+            caption: "monospace"
+    item:
+        key: "menu"
+        caption: "menu"
+        kind: "buttons"
+        target: "root"
+        payload:
+            item:
+                key: "LEFTMENU"
+                caption: "Left"
+            item:
+                key: "FILES"
+                caption: "Files"
+            item:
+                key: "COMMANDS"
+                caption: "Commands"
+            item:
+                key: "OPTIONS"
+                caption: "Options"
+            item:
+                key: "RIGHTMENU"
+                caption: "Right"
+    item:
+        key: "root"
+        caption: "MixaManager"
+        kind: "workspace"
+        payload:
+            left:
+                source: "left"
+                menu: "F2"
+                select: "SAMPLE"
+            right:
+                source: "right"
+                open: "address.lm2"
+                find: "MixPath"
+            terminal:
+                line: ""
+    item:
+        key: "keys"
+        caption: "keys"
+        kind: "buttons"
+        target: "root"
+        payload:
+            item:
+                key: "F1"
+                caption: "Help"
+            item:
+                key: "F2"
+                caption: "Menu"
+            item:
+                key: "F3"
+                caption: "View"
+            item:
+                key: "F4"
+                caption: "Edit"
+            item:
+                key: "F5"
+                caption: "Copy"
+            item:
+                key: "F6"
+                caption: "RenMov"
+            item:
+                key: "F7"
+                caption: "MkDir"
+            item:
+                key: "F8"
+                caption: "Delete"
+            item:
+                key: "F9"
+                caption: "PullDn"
+            item:
+                key: "F10"
+                caption: "Quit"

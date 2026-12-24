@@ -1,0 +1,56 @@
+# One viewport for every provider. A position belongs to a list, not to
+# its panel. Source: mixa_app_fmpanel.lm1, clamp_view, key and wheel.
+MixaList:
+    import: @layout
+    View:
+        count :int 0
+        height :int 1
+        focus :int -1
+        top :int 0
+    move:
+        v :@View
+        key :int
+        return: int
+        # 0 redraw, 1 up, 2 down, 3/4 page, 5/6 home/end, 7/8 wheel,
+        # 9 reveal after a resize, 10 enter a different collection.
+        apply:
+            if: v\height < 1 || v\count < 0
+                return: 0
+            if: v\count = 0
+                v\focus := -1
+                v\top := 0
+                return: 1
+            if: key = 10
+                v\focus := 0
+                v\top := 0
+            if: key = 1
+                v\focus := v\focus - 1
+            if: key = 2
+                v\focus := v\focus + 1
+            if: key = 3
+                v\focus := v\focus - v\height
+            if: key = 4
+                v\focus := v\focus + v\height
+            if: key = 5
+                v\focus := 0
+            if: key = 6
+                v\focus := v\count - 1
+            if: key = 7
+                v\top := v\top - 3
+            if: key = 8
+                v\top := v\top + 3
+            if: v\focus < 0
+                v\focus := 0
+            if: v\focus >= v\count
+                v\focus := v\count - 1
+            # A redraw after a wheel event must not undo that event.
+            if: key != 0 && key != 7 && key != 8
+                if: v\focus < v\top
+                    v\top := v\focus
+                if: v\focus >= v\top + v\height
+                    v\top := v\focus - v\height + 1
+            if: v\top > v\count - v\height
+                v\top := v\count - v\height
+            if: v\top < 0
+                v\top := 0
+            return: 1

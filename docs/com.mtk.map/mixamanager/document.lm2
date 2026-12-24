@@ -1,0 +1,68 @@
+# Reader bridge for the data projection. All views borrow one live arena.
+# Named occurrences are siblings. A repeated item is never a last-write map.
+MixaData:
+    import: @layout
+    lookup:
+        arena :@KernelArena
+        node :@KernelLmx
+        name :@char
+        index :size_t
+        return: @KernelLmx
+        get:
+            if: node = 0
+                return: 0
+            slots :@@ (cast: (@@) node\storage)
+            i :size_t 0U
+            occurrence :size_t 0U
+            while: i < length(node)
+                asked :c.CellAsked sys.c\zero(c.CellAsked)
+                Graph\cell_asked\fill(arena slots + i @asked)
+                if: asked\kind = Printer\field\frame && Printer\arena_name_word\equals(arena asked\name name) != 0
+                    if: occurrence = index
+                        return: (cast: (@KernelLmx) slots[i])
+                    occurrence := occurrence + 1U
+                i := i + 1U
+            return: 0
+    string:
+        arena :@KernelArena
+        node :@KernelLmx
+        name :@char
+        return: @KernelLmx
+        get:
+            field :@KernelLmx MixaData\lookup\get(arena node name 0U)
+            if: field = 0 || length(field) != 1U
+                return: 0
+            asked :c.CellAsked sys.c\zero(c.CellAsked)
+            Graph\cell_asked\fill(arena (cast: (@@) field\storage) @asked)
+            if: asked\kind != Printer\field\literal || asked\family != Types\arena_to_ref_lmx\characters(arena)
+                return: 0
+            return: (cast: (@KernelLmx) asked\value)
+    word:
+        text :@KernelLmx
+        value :@char
+        return: int
+        same:
+            if: text = 0 || length(text) != Memory\text\measure(value)
+                return: 0
+            return: Memory\left_right_count\compare(text\storage value length(text)) = 0
+    style:
+        arena :@KernelArena
+        node :@KernelLmx
+        inherited :int
+        return: int
+        height:
+            font :@KernelLmx MixaData\lookup\get(arena node "font" 0U)
+            word :@KernelLmx MixaData\string\get(arena font "height")
+            if: word = 0
+                return: inherited
+            if: length(word) = 0U || length(word) > 4U
+                return: -1
+            bytes :@char (cast: (@char) word\storage)
+            value :int 0
+            i :size_t 0U
+            while: i < length(word)
+                if: bytes[i] < '0' || bytes[i] > '9'
+                    return: -1
+                value := value * 10 + (cast: (int) bytes[i]) - 48
+                i := i + 1U
+            return: value

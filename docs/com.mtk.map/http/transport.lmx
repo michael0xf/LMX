@@ -1,0 +1,115 @@
+# REST/LMX asynchronous profile. Context is private to a runtime.
+# transport.post takes a borrowed byte span for exactly one attempt.
+# route and endpoint are normalized separately, before this boundary.
+MixHttpTransport:
+    port :@
+    endpoint :[]char
+    route :[]char
+    message :@
+    return: int
+    send:
+        throws: copy(@MapThrows)
+        if: port\sameRoute(route message\to\route) = 0
+            throw: MapFailure("body route differs")
+        bytes :[]char sys.toLmx(message)
+        return: port\post(endpoint, route, "application/lmx", bytes, length(bytes))
+
+# HTTP receive owns the FIFO tail. No document mutation on the IO turn.
+# inspect returns a closed envelope of plain DATA or a local error.
+# acceptCopy checks the live lane again and copies the exact byte span.
+MixHttpIngress:
+    port :@
+    head :@
+    body :[]char
+    return: int
+    receive:
+        throws: copy(@MapThrows)
+        status :int MixHttp\frame\check(head\postMethod head\lengths head\transferEncoding head\media head\sizeStatus)
+        if: status != 0
+            return: status
+        if: head\valid = 0 || length(body) != head\length
+            return: 400
+        lane :@ port\byRawRoute(head\route)
+        if: lane = 0
+            return: 404
+        if: lane\opened = 0
+            return: 503
+        envelope :@ port\inspect(body)
+        if: envelope = 0
+            return: 400
+        if: port\sameRoute(head\route envelope\to\route) = 0
+            return: 400
+        if: port\allows(lane envelope) = 0
+            return: 403
+        return: lane\acceptCopy(body)
+
+# The consumer resolves the SECOND address, in the placement tree.
+# bindings are local, canonical, unique and live for this turn.
+MixHttpLookup:
+    paths :@
+    bindings :@
+    path :[]char
+    return: @
+    longest:
+        throws: copy(@MapThrows)
+        best :@ 0
+        used :int -1
+        i :int 0
+        while: i < MapVector\size(bindings)
+            entry :@ MapVector\get(bindings i)
+            if: length(entry\prefix) > used && paths\covers(entry\prefix path) != 0
+                best := entry
+                used := length(entry\prefix)
+            i += 1
+        return: best
+    ---
+    paths :@
+    occupied :@
+    path :[]char
+    direction :int
+    return: @
+    neighbour:
+        throws: copy(@MapThrows)
+        if: direction != 1 && direction != -1
+            throw: MapFailure("one neighbour")
+        best :@ 0
+        i :int 0
+        while: i < MapVector\size(occupied)
+            row :@ MapVector\get(occupied i)
+            if: paths\siblings(row\path path) = direction
+                if: best = 0 || paths\siblings(best\path row\path) = direction
+                    best := row
+            i += 1
+        return: best
+
+# This turn takes place only after the FIFO accepts a copy. resolve is
+# responsible for the path INSIDE the selected realm. A prefix is not a grant.
+MixHttpConsumerMessage:
+    registry :@
+    paths :@
+    policy :@
+    exchanges :@
+    request :@
+    return: int
+    deliver:
+        throws: copy(@MapThrows)
+        path :[]char paths\canonical(request\path)
+        binding :@ MixHttpLookup\longest(paths registry\entries path)
+        if: binding = 0
+            exchanges\reject(request, "missing")
+            return: 0
+        if: policy\admit(request binding path) = 0
+            exchanges\reject(request, "denied")
+            return: 0
+        cell :@ binding\resolve(path)
+        if: cell = 0
+            exchanges\reject(request, "missing")
+            return: 0
+        # reserve associates peer + id with the request digest. A duplicate
+        # joins the active attempt or gets the saved reply. Conflict fails.
+        exchange :@ exchanges\reserve(request cell path)
+        if: exchange != 0
+            post:
+                ask:
+                    exchange\start()
+        return: 1

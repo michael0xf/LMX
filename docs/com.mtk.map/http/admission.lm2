@@ -1,0 +1,57 @@
+# Code at the transport boundary. No invocation of a document method here.
+# The provider has already checked the HTTP syntax and counted raw bytes.
+MixHttp:
+    frame:
+        postMethod :int
+        lengths :int
+        transferEncoding :int
+        media :int
+        sizeStatus :int
+        return: int
+        check:
+            if: postMethod = 0
+                return: 405
+            if: lengths = 0 || transferEncoding != 0
+                return: 411
+            if: lengths != 1 || sizeStatus < 0
+                return: 400
+            if: sizeStatus > 0
+                return: 413
+            if: media = 0
+                return: 415
+            return: 0
+    route:
+        valid :int
+        bound :int
+        opened :int
+        admitted :int
+        copied :int
+        return: int
+        result:
+            if: valid = 0
+                return: 400
+            if: bound = 0
+                return: 404
+            if: opened = 0
+                return: 503
+            if: admitted = 0
+                return: 403
+            if: copied = 0
+                return: 500
+            return: 202
+    owner:
+        allowed :int
+        found :int
+        mutating :int
+        expected :int
+        revision :int
+        return: int
+        # Semantic dispositions. They never become HTTP status codes.
+        decide:
+            if: allowed = 0
+                return: 1
+            if: found = 0
+                return: 2
+            if: mutating != 0 && expected != revision
+                return: 3
+            return: 0

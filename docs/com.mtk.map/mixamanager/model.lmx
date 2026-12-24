@@ -1,0 +1,196 @@
+# A UI owner mounts ordinary data. The root and a panel use the same mount.
+# Document fields, actions and canvas are ports. No foreign code is evaluated.
+MixaItem:
+    key :[]char ""
+    caption :[]char ""
+    detail :[]char ""
+    payload :lmx
+    action :@ 0
+    child :@ 0
+    buttons :@ 0
+    marked :int 0
+    selectable :int 0
+
+MixaPage:
+    document :@
+    style :@
+    items :@
+    edge :@
+    focus :int -1
+    top :int 0
+    offset :int 0
+    query :[]char ""
+    occurrence :int -1
+
+MixaTrail:
+    entries :@
+    index :int 0
+
+MixaHistory:
+    initial :@
+    return: @
+    start:
+        throws: copy(@MapThrows)
+        t :@ (merge(@MixaTrail, ()))
+        t\entries := MapVector\create()
+        MapVector\push(t\entries initial)
+        return: t
+    ---
+    trail :@
+    return: @
+    current:
+        throws: copy(@MapThrows)
+        return: MapVector\get(trail\entries trail\index)
+    ---
+    trail :@
+    destination :int
+    next :@
+    sameEdge :int
+    follow :int
+    visit:
+        throws: copy(@MapThrows)
+        entries :@ trail\entries
+        position :int MixaViewer\trail\choose(trail\index, MapVector\size(entries), destination, sameEdge, follow)
+        if: position < 0
+            position := 0 - position - 1
+            while: MapVector\size(entries) > position
+                discarded :@ MapVector\pop(entries)
+            MapVector\push(entries next)
+        trail\index := position
+
+MixaMount:
+    document :@
+    inherited :@
+    host :@
+    return: @
+    page:
+        throws: copy(@MapThrows)
+        result :@ (merge(@MixaPage, ()))
+        result\document := document
+        result\style := host\font(inherited document)
+        result\items := MapVector\create()
+        i :int 0
+        while: i < host\countItems(document)
+            row :@ host\itemAt(document i)
+            item :@ host\bindRow(row)
+            if: host\isButtons(row)
+                item\buttons := host\bindKeys(row\payload)
+            if: host\isWorkspace(row)
+                item\child := MixaMount\workspace(row\payload result\style host)
+            MapVector\push(result\items item)
+            i += 1
+        if: i > 0
+            result\focus := 0
+        return: result
+    ---
+    data :@
+    inherited :@
+    host :@
+    return: @
+    workspace:
+        throws: copy(@MapThrows)
+        instance :@ (merge(@MixaWorkspace, ()))
+        instance\style := host\font(inherited data)
+        instance\left := MixaHistory\start(MixaMount\page(host\resolve(data\left), instance\style, host))
+        instance\right := MixaHistory\start(MixaMount\page(host\resolve(data\right), instance\style, host))
+        instance\terminal := host\terminal(data\terminal, host\font(instance\style data\terminal))
+        return: instance
+
+MixaWorkspace:
+    left :@
+    right :@
+    terminal :@
+    style :@
+    shown :int 1
+    side :int 0
+
+MixaPages:
+    page :@
+    height :int
+    key :int
+    move:
+        throws: copy(@MapThrows)
+        MixaList\View\count := MapVector\size(page\items)
+        MixaList\View\height := height
+        MixaList\View\focus := page\focus
+        MixaList\View\top := page\top
+        if: MixaList\move\apply(@(MixaList\View) key) != 0
+            page\focus := MixaList\View\focus
+            page\top := MixaList\View\top
+    ---
+    page :@
+    canvas :@
+    draw:
+        throws: copy(@MapThrows)
+        canvas\font(page\style)
+        i :int page\top
+        while: i < MapVector\size(page\items) && canvas\space() > 0
+            item :@ MapVector\get(page\items i)
+            if: item\child != 0
+                MixaPages\paint(item\child, canvas\region(item))
+            else:
+                if: item\buttons != 0
+                    canvas\bar(item\buttons)
+                else:
+                    canvas\row(number := i + 1, focus := i = page\focus, marked := item\marked, caption := item\caption, detail := item\detail, offset := page\offset)
+            i += 1
+    ---
+    trail :@
+    canvas :@
+    panel:
+        throws: copy(@MapThrows)
+        page :@ MixaHistory\current(trail)
+        canvas\header(page\document, trail\entries, trail\index, page\query, page\occurrence)
+        MixaPages\draw(page canvas)
+    ---
+    workspace :@
+    canvas :@
+    paint:
+        throws: copy(@MapThrows)
+        if: workspace\shown != 0
+            MixaPages\panel(workspace\left, canvas\half(0))
+            MixaPages\panel(workspace\right, canvas\half(1))
+            workspace\terminal\projectCurrentLine(canvas)
+        else:
+            workspace\terminal\paintAtCaret(canvas)
+
+MixaManagerMessage:
+    root :@ 0
+    host :@
+    canvas :@
+    ---
+    text :[]char
+    start:
+        throws: copy(@MapThrows)
+        data :@ sys.fromLmx(text)
+        \root := MixaMount\page(data\document, 0, host)
+        MixaPages\draw(\root canvas)
+    ---
+    target :[]char
+    key :int
+    press:
+        throws: copy(@MapThrows)
+        workspace :@ host\visibleWorkspace(\root target)
+        if: workspace = 0
+            throw: MapFailure("expired workspace")
+        MixaShell\screen\Screen\side := workspace\side
+        MixaShell\screen\Screen\shown := workspace\shown
+        where :int MixaShell\screen\route(key)
+        workspace\side := MixaShell\screen\Screen\side
+        workspace\shown := MixaShell\screen\Screen\shown
+        if: where = 3
+            held :@ workspace\left
+            workspace\left := workspace\right
+            workspace\right := held
+        if: where = 2
+            workspace\terminal\press(key)
+        if: where = 1
+            trail :@ workspace\left
+            if: workspace\side != 0
+                trail := workspace\right
+            page :@ MixaHistory\current(trail)
+            if: key >= 1 && key <= 8
+                MixaPages\move(page, canvas\height(page), key)
+            else:
+                host\press(workspace trail page key)
+        MixaPages\draw(\root canvas)

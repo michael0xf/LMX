@@ -1,0 +1,210 @@
+# TEMPORARY — временная обвязка для проверки черновика Mix.
+"""Loopback-only window adapter for an isolated copy of the examples."""
+from http.server import BaseHTTPRequestHandler, HTTPServer
+from pathlib import Path
+import json
+import sys
+import tempfile
+from engine import Engine, ROOT
+from manager import Manager, paragraphs, cells
+from document import DRAFT
+
+def choose_font(engine, samples, faces, target):
+    best = None
+    for face, size, advances, height, ascent in samples:
+        if not (0 <= face < len(faces) and 8 <= size <= 48 and len(advances) == 5):
+            raise ValueError('font metrics')
+        if engine.run(14, *advances) != (1,):
+            continue
+        width = (advances[0] + 63) // 64
+        take, cw, ch = engine.run(15, target, width, height, best['height'] if best else 0,
+                                 not best or face == best['face'])
+        if take:
+            best = dict(face=face, name=faces[face], size=size, height=height,
+                        ascent=ascent, cw=cw, ch=ch)
+    if not best:
+        raise ValueError('no fixed pitch font')
+    return best
+
+
+def window():
+    # Source of truth for the find controls lives on the site.
+    reader = (ROOT / 'html/reader.js').read_text()
+    start = reader.index('<form class="find-bar"')
+    form = reader[start:reader.index('</form>', start) + 7]
+    css = '\n'.join(line for line in (ROOT / 'html/viewer.css').read_text().splitlines()
+                    if line.startswith('.find-bar'))
+    return (Path(__file__).with_name('viewer.html').read_text().replace('/*site*/', css)
+            .replace('<!--form-->', form)).encode()
+
+
+class Session:
+    def __init__(self, engine, root):
+        left, right = root / 'MIX', root / 'LMX'
+        left.mkdir()
+        right.mkdir()
+        for file in ('example.lmx', 'layout.lmx', 'list.lm2', 'font.lm2', 'shell.lm2', 'viewer.lm2'):
+            (left / file).write_bytes((DRAFT / file).read_bytes())
+        for file in ('address.lm2', 'request.lmx', 'reply.lmx', 'owner.lmx'):
+            (right / file).write_bytes((DRAFT.parent / 'http' / file).read_bytes())
+        self.doc = Manager.load(engine, left, right, root)
+        self.apps = {row.key: row.payload for row in self.doc.items if row.kind == 'workspace'}
+        self.app = next(iter(self.apps.values()))
+        self.styles, self.fonts = {}, {}
+        self.default = self.style(self.doc.source['font'])
+        self.focus = '0'
+        self.targets = {}
+        self.width = 1024
+
+    def style(self, data, inherited=None):
+        spec = {**self.styles.get(inherited, {}), **data}
+        if spec not in self.styles.values():
+            self.styles[str(len(self.styles))] = spec
+        return next(k for k, v in self.styles.items() if v == spec)
+
+    def state(self, app, path, parent):
+        font = self.style(app.style, parent)
+        terminal = self.style(app.terminal_style, font)
+        info = self.fonts.get(font)
+        if info:
+            app.font_info = f"{info['name']} · {info['size']} px\n{info['cw']} × {info['ch']} px"
+        self.targets[path] = app
+        panels = []
+        for side, p in enumerate(app.pages):
+            style = self.style((p.source or {}).get('font', {}), font)
+            trail = app.trails[side]
+            rows = []
+            if app.shown:
+                for i in range(p.top, min(len(p.items), p.top + app.height)):
+                    item = p.items[i]
+                    row = dict(i=i, caption=item.caption[p.offset:], detail=item.detail,
+                               marked=item.marked, kind=item.kind)
+                    if p.match and p.match[0] == i:
+                        row['hit'] = [p.match[1] - p.offset, len(p.query)]
+                    if item.kind == 'buttons':
+                        row['buttons'] = item.payload
+                    if item.kind == 'workspace':
+                        child = item.payload
+                        if child.height != 4:
+                            child.resize(4)
+                        row['child'] = self.state(child, f'{path}/{side}.{i}', style)
+                    rows.append(row)
+            labels = [entry.label or (entry.folder.name if entry.folder else entry.title)
+                      for entry in trail.entries]
+            panels.append(dict(font=style, title=p.title, trail=labels, at=trail.at, rows=rows, focus=p.focus,
+                               count=len(p.items), query=p.query, found=p.match is not None, top=p.top))
+        width = self.width // (2 ** path.count('/')) - 32 * path.count('/')
+        cols = max(12, (width - 24) // self.fonts.get(terminal, {'cw': 10})['cw'])
+        log, actual, cursor, column = app.console.display(app.engine, cols, app.height + 5, app.shown)
+        index, advance = 0, 0
+        for char in log[actual]:
+            if advance >= column and cells(char):
+                break
+            index += 1
+            advance += cells(char)
+        return dict(path=path, panels=panels, active=app.side, shown=app.shown, rows=app.height,
+                    font=font, terminal=terminal, lines=[log[actual]] if app.shown else log,
+                    cursor=0 if app.shown else cursor, column=column, index=index, running=app.running)
+
+    def update(self, event):
+        if 'metrics' in event:
+            for key, samples in event['metrics'].items():
+                spec = self.styles[key]
+                self.fonts[key] = choose_font(self.app.engine, samples,
+                                              [i['caption'] for i in spec['item']], int(spec['height']))
+        elif 'width' in event:
+            self.width = max(160, min(5000, event['width']))
+            self.app.resize(min(80, max(4, event['height'])))
+        elif event:
+            path = event['path']
+            app = self.targets[path]
+            self.focus = path
+            side = event.get('side', app.side)
+            if app.shown and side in (0, 1):
+                app.side = side
+            try:
+                if 'at' in event:
+                    app.visit(event['at'])
+                elif 'step' in event:
+                    app.scroll(event['step'])
+                elif 'search' in event:
+                    if event['direction'] == 0:
+                        app.find_all(event['search'])
+                    else:
+                        app.find(event['search'], event['direction'])
+                elif 'index' in event:
+                    if 0 <= event['index'] < len(app.page.items):
+                        app.page.focus = event['index']
+                        if event.get('open'):
+                            app.activate(app.page.current)
+                elif 'key' in event:
+                    key = event['key']
+                    if key == 'F10' and path != '0':
+                        self.focus = path.rsplit('/', 1)[0]
+                    else:
+                        app.press(key)
+            except (OSError, ValueError) as exc:
+                app.push(paragraphs('Ошибка', str(exc)))
+        self.targets = {}
+        rows = []
+        paths = {key: str(i) for i, key in enumerate(self.apps)}
+        for row in self.doc.items:
+            if row.kind == 'workspace':
+                rows.append(dict(child=self.state(row.payload, paths[row.key], self.default)))
+            elif row.kind == 'buttons':
+                target = paths[row.target]
+                if self.apps[row.target].shown:
+                    rows.append(dict(buttons=row.payload, path=target))
+            else:
+                rows.append(dict(caption=row.caption))
+        if self.focus not in self.targets:
+            self.focus = '0'
+        return dict(rows=rows, focus=self.focus, styles=self.styles, fonts=self.fonts, font=self.default,
+                    header=self.doc.source['header']['item'])
+
+
+class Window(BaseHTTPRequestHandler):
+    def log_message(self, *args):
+        pass
+
+    def reply(self, content, media):
+        self.send_response(200)
+        self.send_header('Content-Type', media + '; charset=utf-8')
+        self.send_header('Content-Length', str(len(content)))
+        self.send_header('Cache-Control', 'no-store')
+        self.send_header('Content-Security-Policy', "default-src 'self'; script-src 'unsafe-inline'; "
+                         "style-src 'unsafe-inline'; frame-ancestors 'none'; form-action 'none'")
+        self.end_headers()
+        self.wfile.write(content)
+
+    def do_GET(self):
+        if self.path != '/' or self.headers.get('Host') != self.server.host:
+            return self.send_error(404)
+        self.reply(window(), 'text/html')
+
+    def do_POST(self):
+        if (self.path != '/turn' or self.headers.get('Host') != self.server.host or
+                self.headers.get('Origin') != 'http://' + self.server.host or
+                self.headers.get('Content-Type') != 'application/json'):
+            return self.send_error(403)
+        try:
+            size = int(self.headers['Content-Length'])
+            if not 0 < size < 100000:
+                raise ValueError()
+            event = json.loads(self.rfile.read(size))
+            result = self.server.session.update(event)
+        except (ValueError, TypeError, KeyError, IndexError, AttributeError):
+            return self.send_error(400)
+        self.reply(json.dumps(result).encode(), 'application/json')
+
+
+if __name__ == '__main__':
+    with tempfile.TemporaryDirectory() as tmp, Engine(sys.argv[1]) as lm:
+        with HTTPServer(('127.0.0.1', 0), Window) as server:
+            server.host = f'127.0.0.1:{server.server_port}'
+            server.session = Session(lm, Path(tmp))
+            print('http://' + server.host + '/', flush=True)
+            try:
+                server.serve_forever()
+            except KeyboardInterrupt:
+                pass

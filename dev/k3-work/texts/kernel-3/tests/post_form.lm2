@@ -1,7 +1,7 @@
 include: "<stddef.h>"
 
-# `post:` WITH `ask` AND `answer` AS A PROGRAM WRITES IT (html/LMX_semantics 15.11; kernel/walk.lm2, kernel/exchange.lm2): the program's own Thread is made current in place of a turn of its own, the Thread that is
-# asked is made by hand till `sys.thread` is there. The actuals are computed once, when the post is made; both answers are called with the one value, the second with an actual of its own beside it
+# `post:` WITH `ask` AND `answer` AS A PROGRAM WRITES IT (html/LMX_semantics 15.11; kernel/walk.lm2, kernel/exchange.lm2): the asker is the Thread of the program, its turns ended by hand; the Thread that is asked is made
+# by hand till `sys.thread` is there. The actuals are computed once, when the post is made; both answers are called with the one value, the second with an actual of its own beside it
 PostSeen:
     last :int 0
     more :int 0
@@ -61,20 +61,15 @@ PostForm:
     ---
     return: int
     run:
-        program :@KernelLmx Thread\ref_lmx\current()
-        canonical :@KernelArena Types\arena_to_ref_KernelArena\canonical(Thread\item_to_ref_KernelArena\arena(program))
-        # the asker: a whole Thread with a box, whose graph is the program's
-        own :@KernelArena Message\canonical_chunk_size\open(canonical 4096U)
-        asker :@KernelLmx Thread\arena_graph_limit\create(own Graph\arena_parent_count\create(own 0 0U) (cast: (ulong) -1))
+        # the asker is the Thread of the program itself
+        asker :@KernelLmx Thread\ref_lmx\current()
+        own :@KernelArena Thread\item_to_ref_KernelArena\arena(asker)
+        canonical :@KernelArena Types\arena_to_ref_KernelArena\canonical(own)
         other :@KernelArena Message\canonical_chunk_size\open(canonical 4096U)
         text :@char "Box:\n    count :int 0\nadd:\n    by :int\n    return: int\n    to:\n        Box\\count := Box\\count + by\n        return: Box\\count\nclear:\n    run:\n        Box\\count := 0\n"
         worker :@KernelLmx Thread\arena_graph_limit\create(other L1Graph\arena_bytes_count\read(other text Memory\text\measure(text)) (cast: (ulong) -1))
         if: asker = 0 || worker = 0 || Thread\arena_parent_child\add(own asker worker) != Thread\status\ok
             return: 1
-        fields :@ThreadFields Thread\item_to_ref_ThreadFields\fields(asker)
-        kept :@ (fields\graph)@
-        (fields\graph)@ := (cast: (@) Thread\item_to_ref_lmx\graph(program))
-        Thread\item\make_current(asker)
         PostForm\ask\sum(worker 3)
         if: PostForm\turn\one(asker 0) != -1 || PostForm\turn\one(worker) != 0 || PostForm\turn\one(asker) != 0
             return: 2
@@ -86,8 +81,6 @@ PostForm:
             return: 4
         if: PostSeen\last != 11 || PostSeen\more != 5 || PostSeen\calls != 2
             return: 5
-        (fields\graph)@ := kept
-        Thread\item\make_current(program)
         Platform\text\line("post_form: PASS")
         return: 0
 end: PostForm

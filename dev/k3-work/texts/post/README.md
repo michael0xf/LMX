@@ -90,20 +90,25 @@ answered out of order; a reply to a wait that is gone changes nothing; no such m
 - NOT YET: the native row (the call goes by the interpreter alone: Tables native_row, of mac); actuals by name; `undelivered` (a refusal is said on the output of the recipient); more than one lane.
 - A method of a Thread changes the Thread's graph by `\count := …` or by a path, `Box\count := …`. A bare `count := …` with no active owner is a working place of the one call (html LMX_semantics 17.3.4; I had asked mac-sonnet for the other reading, and opus set it right).
 
-## What the translator writes for a `post:` (D; the calls stand in exchange.lm2 since 21:40, the writing in walk.lm2 not yet)
+## `post:` in the translator (22:20, over 2716ce893): walk.lm2 `posted`, the case post_form
 
-```text
-wait := Exchange\arena_answers\wait(arena, @answers_7)          only where the post has an `answer`
-ask := Exchange\arena_to_names_actuals\opened(arena worker 2 1)   for each `ask: worker\add\to(by := 6)`
-Exchange\ask_text\name(ask "add"), name(ask "to")
-Exchange\ask_type_place\given(ask "int" @t1)                    t1 the actual, computed once, of the TYPE the expression has
-Exchange\arena_ask_wait\left(arena ask wait)
+Three generations equal (C c55c156c5c3b01dc), main's C and text byte for byte, 52 of 52 cases. For `ask: worker\add\to(by * 2 + 1)` with `answer: PostTake\accept(by)` it writes:
+
+```c
+ExchangeWait * lm_w0 = …post_wait_begun();
+int lm_p2 = by;
+ExchangeAsk * lm_k3 = …post_names_actuals_formed(2U, 1U);  name "PostTake", name "accept", given "int" &lm_p2;  …wait_ask_answer(lm_w0, lm_k3);
+int lm_p5 = (by * 2) + 1;
+ExchangeAsk * lm_k6 = …post_to_names_actuals_formed(worker, 2U, 1U);  name "add", name "to", given "int" &lm_p5;  …post_ask_wait_sent(lm_k6, lm_w0);
 ```
 
-and one method `answers_7` {graph, value}: for each `answer: P\m(…)` the ordinary call `P\m(v …)`, v the value read by the TYPE of that input. Every ask and every answer is looked at before the first line is written: what is refused, is refused before anything leaves (15.11.1). Several asks: one wait
-each, all with the same answers.
+**An answer is a call by names like the ask,** to the sender itself, with its first actual left for the value; so nothing of it is a function of C, and all of it is bound before the letter leaves (15.11.1). A method that gives no value makes no answer; its letter only closes the wait. A destination that takes nothing is called without the
+value (15.11.3).
 
-Two things to settle in the writing: the value comes with the TYPE the recipient gave it, and the input has its own, so `v` goes through the table of conversions at run time; and an actual by name needs its name in the letter.
+Refused by its own name, 15: an actual by its name; an actual that is no number; several asks with answers (their bound actuals would be computed again for each); a path of an answer that does not begin at the root; `timeout`, `undelivered`, `unanswered`, `catch`. Refused, 11: a `post:` with no ask; an ask that names a method and does not
+call it; an actual whose TYPE is another on another platform.
+
+Not yet: the interpreter; the native row at the recipient; the Thread that is asked made by `sys.thread` (fifth, 90475958b).
 
 ## The order
 

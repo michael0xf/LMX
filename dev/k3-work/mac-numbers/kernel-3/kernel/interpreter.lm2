@@ -783,7 +783,7 @@ immutable:
                 if: type = 0
                     return: 0
                 fields :@KernelTypeFields (cast: (@KernelTypeFields) type\storage)
-                return: (cast: (int) (fields\family = Types\arena_to_ref_lmx\pointer(state\arena)))
+                return: (cast: (int) (fields\family = Types\arena_to_ref_lmx\pointer(state\arena) && Types\arena_type_to_int\bigint_cell(state\arena type) = 0))
         ---
         # THE NAMES ARE ASKED OF THE TRANSLATOR'S WALK, never of a lookup of the interpreter's own (fable_pc, 23 December): from the group of the activation upward, what an
         # `import` of a level exposes with it (html/LMX_semantics, #reference-atoms and import). Its walk state is opened once a run, at the first name asked

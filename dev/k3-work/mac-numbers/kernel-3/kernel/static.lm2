@@ -201,7 +201,7 @@ immutable:
             # whether a TYPE holds one scalar that has a size of its own: a number, or a pointer; an Array, a Structure and the TYPEs of no
             # bytes are none
             scalar:
-                if: type = 0
+                if: type = 0 || Types\arena_type_to_int\bigint_cell(arena type) != 0
                     return: 0
                 fields :@KernelTypeFields (cast: (@KernelTypeFields) type\storage)
                 return: (cast: (int) (Types\item_to_ref_lmx\numeric(type) != 0 || fields\family = Types\arena_to_ref_lmx\pointer(arena)))

@@ -635,6 +635,9 @@ immutable:
             admitted:
                 if: into = 0 || from = 0 || Admission\arena_left_right_to_int\same(arena into from) != 0
                     return: 1
+                # `bigint` holds a reference and is no pointer and, yet, no number of the table: nothing else goes into it, and it goes into nothing else
+                if: Types\arena_type_to_int\bigint_cell(arena into) != 0 || Types\arena_type_to_int\bigint_cell(arena from) != 0
+                    return: 0
                 @KernelTypeFields:
                     wanted := (cast: (@KernelTypeFields) into\storage)
                     given := (cast: (@KernelTypeFields) from\storage)
@@ -699,7 +702,7 @@ immutable:
             same:
                 @KernelLmx: one := left, other := right
                 while: one != other
-                    if: one = 0 || other = 0
+                    if: one = 0 || other = 0 || Types\arena_type_to_int\bigint_cell(arena one) != 0 || Types\arena_type_to_int\bigint_cell(arena other) != 0
                         return: 0
                     @KernelTypeFields:
                         first := (cast: (@KernelTypeFields) one\storage)

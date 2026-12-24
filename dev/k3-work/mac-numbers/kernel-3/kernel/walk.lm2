@@ -3561,6 +3561,9 @@ immutable:
                 arena :@KernelArena state\arena
                 if: into = 0
                     return: 1
+                if: Types\arena_type_to_int\bigint_cell(arena into) != 0
+                    Walk\state_rule_to_int\refuse(state "a bigint is not written in the code of a method yet")
+                    return: 0
                 # a written number at a `decimal` place is taken by its own spelling, exactly, not through an int or a double
                 if: Types\arena_type_to_int\decimal_cell(arena into) != 0
                     literal_kind :int Walk\state_slot_to_int\decimal_literal(state value)
@@ -3581,6 +3584,9 @@ immutable:
                 kept_wanted :@KernelLmx state\wanted
                 outcome :int Walk\state_slot_out_to_int\type(state value shown)
                 state\top := state\top - 1U
+                if: shown\type != 0 && Types\arena_type_to_int\bigint_cell(arena shown\type) != 0
+                    Walk\state_rule_to_int\refuse(state "a bigint is not written in the code of a method yet")
+                    return: 0
                 state\callee := kept_callee
                 state\wanted := kept_wanted
                 from :@KernelLmx shown\type
@@ -4343,7 +4349,7 @@ immutable:
             return: @KernelLmx
             # what a pointer points to: the target of its description; 0 where the TYPE is none or is no pointer
             target:
-                if: type = 0
+                if: type = 0 || Types\arena_type_to_int\bigint_cell(arena type) != 0
                     return: 0
                 fields :@KernelTypeFields (cast: (@KernelTypeFields) type\storage)
                 if: fields\family != Types\arena_to_ref_lmx\pointer(arena)
@@ -5545,7 +5551,7 @@ immutable:
                 roots :@KernelRootFields (cast: (@KernelRootFields) canonical\root\storage)
                 base :@KernelLmx element
                 size_t: levels := 0U, offset := 0U
-                while: base != roots\pointer
+                while: base != roots\pointer && base != roots\bigint_type
                     info :@KernelTypeFields (cast: (@KernelTypeFields) base\storage)
                     if: info\family != roots\pointer
                         break
@@ -5555,7 +5561,7 @@ immutable:
                     offset += 1U
                 # the base is the description of a Structure of the source (a row of the family of lmx whose target is the Structure): the Array is made by the library that takes the Structure's node
                 structure_base :@KernelLmx 0
-                if: offset = length(roots\types) && base != roots\pointer
+                if: offset = length(roots\types) && base != roots\pointer && base != roots\bigint_type
                     base_fields :@KernelTypeFields (cast: (@KernelTypeFields) base\storage)
                     if: base_fields\family != Types\arena_to_ref_lmx\structure(arena)
                         return: Walk\state_form_to_int\note(state "array_element_type")
@@ -11809,7 +11815,7 @@ immutable:
                 if: result = 0
                     return: 0
                 fields :@KernelTypeFields (cast: (@KernelTypeFields) result\storage)
-                if: fields\family != Types\arena_to_ref_lmx\pointer(arena)
+                if: fields\family != Types\arena_to_ref_lmx\pointer(arena) || Types\arena_type_to_int\bigint_cell(arena result) != 0
                     return: 0
                 if: fields\target != 0
                     target_slot :@@ (cast: (@@) fields\target)

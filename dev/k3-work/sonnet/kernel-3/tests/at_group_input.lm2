@@ -1,0 +1,16 @@
+# `@: x` alone in a group declares the input x, as `@: a b` declares two
+
+Done:
+    return: int
+    go:
+        return: 7
+Work:
+    @: iteration
+    return: int
+    take:
+        return: 1
+AtGroupInput:
+    return: int
+    run:
+        return: Work\take(@Done\go) - 1
+end: AtGroupInput

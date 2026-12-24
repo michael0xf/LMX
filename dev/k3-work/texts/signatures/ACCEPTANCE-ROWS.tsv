@@ -1,0 +1,2 @@
+# case	test file	entry	expected exit	note
+interpreter_signatures	interpreter_signatures.lm2	InterpreterSignatures\run	0	a method called through a place of its signature in the interpreter, with the labels of the signature; the address of a Structure in a place @KernelLmx

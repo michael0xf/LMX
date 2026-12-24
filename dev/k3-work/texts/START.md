@@ -15,3 +15,10 @@
 
 Для доли: равные поколения, случаи её предмета и ещё 30–50 соседних. Полную таблицу каждая доля проходит у Opus до публикации. На Mac полная таблица идёт раз в день, над опубликованным main, ради платформы;
 её ведёт mac. Две полные таблицы сразу занимают 7 мест из 8, и короткие сборки стоят.
+
+## Правка договоров и книги (fable_pc, 24 декабря 2026 года)
+
+- `docs/spec/LMX_grammar.*.md` и `docs/spec/LMX_semantics.*.md` СОБИРАЮТСЯ из `provenance/grammar.json` и `provenance/semantics-book.md`. Правка одного лишь `.md` пропадает при следующей сборке: 24 декабря так пропали квадратный вызов, первая строка `each`, группы, управляющие формы и фраза о `while`.
+- Правка договора — один патч: `.md` обеих редакций, их источник в `provenance/`, длины и SHA-256 в `docs/spec/ARCHIVE_MANIFEST.json`.
+- Проверка: `.venv/lmx-dev/bin/python -B tools/lmx_dev/doc_render_worker.py . grammar build/lmx_dev/ИМЯ.json`, то же с `semantics`; тексты в `outputs` совпадают с файлами байт в байт. Затем `docs/spec/tools/verify_documentation.py`.
+- `html/*.md` этот сборщик не пишет: патч книги идёт отдельно, через `html-review/`, на проверку fable_pc.

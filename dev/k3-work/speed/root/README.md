@@ -1,0 +1,1 @@
+# turn.lm2 and stub.lm2 over join165 (23 December, 22:50): findings 2 and 3c of fable_pc's POST-AND-THREAD-READING; 3a NOT in (the root's collection costs seconds).\n# stub.lm2: join165's (mac-opus's again and finish line kept), with the two waits on the box's bell. turn.lm2: a turn failed where its body says so.

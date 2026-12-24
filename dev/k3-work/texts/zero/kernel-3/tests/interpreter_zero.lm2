@@ -1,0 +1,74 @@
+include: "<stddef.h>"
+include: "<stdio.h>"
+
+# A RECORD OF THE REGISTRY OF C AS A LOCAL PLACE, IN THE INTERPRETER (24 December 2026): `v :c.StaticValue sys.c\zero(c.StaticValue)` holds the record itself, its bytes 0; its fields are read and written, `@v` is its address, for compiled
+# code too. The number of the case that failed, 0 where all are right
+InterpreterZero:
+    import: @layout
+    Held:
+        place :@ 0
+    text_first_second_expected:
+        text :@char
+        first :@
+        second :@
+        expected :ulonglong
+        # the words of a refusal, 0 where a value is expected
+        words :@char 0
+        # 1 where the text comes from outside
+        outside :int 0
+        return: int
+        # 1 where the text, in which %llu stands for the two addresses, gives what is expected
+        gives:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            written :@char (cast: (@char) Memory\count_size\allocate(2000U 1U))
+            value :@StaticValue (cast: (@StaticValue) Memory\count_size\allocate(1U sizeof(StaticValue)))
+            if: written = 0 || value = 0
+                return: 0
+            c.snprintf(written 2000U text (cast: (ulonglong) (cast: (uintptr_t) first)) (cast: (ulonglong) (cast: (uintptr_t) second)))
+            refused :@P0Document 0
+            graph :@KernelLmx L1Graph\arena_bytes_count_refusal\read(arena written Memory\text\measure(written) @refused)
+            if: graph = 0
+                return: 0
+            group :@KernelLmx (cast: (@KernelLmx) ((cast: (@@) graph\storage))[0])
+            method :@KernelLmx (cast: (@KernelLmx) ((cast: (@@) group\storage))[length(group) - 1U])
+            holder :@KernelLmx (cast: (@KernelLmx) @Held)
+            cells :@@ (cast: (@@) holder\storage)
+            before :@ cells[0]
+            group\parent := holder
+            if: outside = 0
+                cells[0] := (cast: (@) group)
+            rule :@char 0
+            flow :int Interpreter\arena_group_method_arguments_result_rule_to_int\run(arena group method 0 value @rule 0 0)
+            cells[0] := before
+            right :int 0
+            if: words = 0
+                right := (cast: (int) (flow = Interpreter\flows\returned && value\state = Static\states\known && value\magnitude = expected))
+            else:
+                right := (cast: (int) (rule != 0 && Memory\text\measure(rule) = Memory\text\measure(words) && Memory\left_right_count\compare(rule words Memory\text\measure(words)) = 0))
+            if: right = 0 && rule != 0
+                Platform\text\line(rule)
+            Memory\address\free(value)
+            Memory\address\free(written)
+            return: right
+    return: int
+    run:
+        if: InterpreterZero\text_first_second_expected\gives("main:\n    import: @layout\n    return: longlong\n    run:\n        v :c.StaticValue sys.c\\zero(c.StaticValue)\n        return: v\\state + v\\exponent + (cast: (longlong) v\\magnitude)\n" 0 0 0ULL) = 0
+            return: 1
+        if: InterpreterZero\text_first_second_expected\gives("main:\n    import: @layout\n    return: longlong\n    run:\n        v :c.StaticValue sys.c\\zero(c.StaticValue)\n        v\\exponent := 4\n        v\\magnitude := 50ULL\n        return: v\\exponent + (cast: (longlong) v\\magnitude)\n" 0 0 54ULL) = 0
+            return: 2
+        # the address of the place is the address of the record
+        if: InterpreterZero\text_first_second_expected\gives("main:\n    import: @layout\n    return: int\n    run:\n        v :c.StaticValue sys.c\\zero(c.StaticValue)\n        p :@StaticValue @v\n        p\\exponent := 6\n        v\\exponent += 1\n        return: p\\exponent * 10 + v\\exponent\n" 0 0 77ULL) = 0
+            return: 3
+        if: InterpreterZero\text_first_second_expected\gives("main:\n    import: @layout\n    return: int\n    run:\n        v :c.StaticValue sys.c\\zero(c.StaticValue)\n        w :c.StaticValue sys.c\\zero(c.StaticValue)\n        v\\exponent := 3\n        return: w\\exponent * 10 + v\\exponent\n" 0 0 3ULL) = 0
+            return: 4
+        # compiled code writes into it
+        if: InterpreterZero\text_first_second_expected\gives("main:\n    import: @layout\n    return: int\n    run:\n        v :c.StaticValue sys.c\\zero(c.StaticValue)\n        Memory\\destination_value_count\\fill(@v 1 sizeof(StaticValue))\n        return: v\\state\n" 0 0 16843009ULL) = 0
+            return: 5
+        # the declaration runs at each pass and gives a record of zeros anew
+        if: InterpreterZero\text_first_second_expected\gives("main:\n    import: @layout\n    return: int\n    run:\n        i :int 0\n        total :int 0\n        while: i < 3\n            v :c.StaticValue sys.c\\zero(c.StaticValue)\n            total += v\\exponent\n            v\\exponent := 5\n            i += 1\n        return: total\n" 0 0 0ULL) = 0
+            return: 6
+        # a record that a header of C declares has no size here; the refusal names the TYPE
+        if: InterpreterZero\text_first_second_expected\gives("main:\n    import: @layout\n    return: int\n    run:\n        t :c.timespec sys.c\\zero(c.timespec)\n        return: 1\n" 0 0 0ULL "a place of this TYPE is not interpreted yet: c.timespec") = 0
+            return: 7
+        return: 0
+end: InterpreterZero

@@ -1,0 +1,2 @@
+# case	test file	entry	expected exit	note
+interpreter_reach	interpreter_reach.lm2	InterpreterReach\run	0	a Structure of an arena that the program opened itself, in the interpreter: its own text goes there, the text of an agent does not

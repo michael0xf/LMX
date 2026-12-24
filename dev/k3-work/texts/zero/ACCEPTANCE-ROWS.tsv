@@ -1,0 +1,2 @@
+# case	test file	entry	expected exit	note
+interpreter_zero	interpreter_zero.lm2	InterpreterZero\run	0	a record of the registry of C as a local place, sys.c\zero(c.T), in the interpreter; a refused declaration names its TYPE

@@ -7,6 +7,9 @@
 # value with the expected one. Until the interpreter gives the value of a c.* call, the run is refused: the harness prints the words of the refusal
 # ("a call of what is not one method of the program is not interpreted yet") and the test is red with them. The two comparisons are the first slice
 # of the generator with the operator calls: `c.strcmp(a b) != 0` and `c.strstr(a "zz") = 0`, both expected 1.
+# The harness reads three things after the run: the arena's turn_ended flag (a turn that ended is `ended`, never a value, whatever the interpreter
+# answers for it); the sign of the value (StaticValue keeps it in negative, so a -1 is not a 1); and, for a run that gives no value of the expected
+# one, its flow, state and magnitude, printed, so that a red test says what it got.
 #   python3 -B dev/k3-work/mac/c-calls/gen_c_calls.py
 # The tests run as tests of the tool (their files go into the tool's sources/tests, where a name such as Walk is declared for them).
 import pathlib
@@ -69,12 +72,22 @@ HARNESS = [
     "                return: 0",
     "            rule :@char 0",
     "            flow :int Interpreter\\arena_group_method_arguments_result_rule_to_int\\run(arena (cast: (@KernelLmx) group@) (cast: (@KernelLmx) method@) 0 value @rule 0 0)",
+    "            # a turn of the run that ended (sys.endturn, or a stop of the Thread) is `ended`, never a value: until the interpreter answers ended for it,",
+    "            # it answers returned with a known 0, and the arena's flag tells the turn apart",
+    "            if: arena\\turn_ended != 0",
+    "                flow := Interpreter\\flows\\ended",
     "            right :int (cast: (int) (flow = Interpreter\\flows\\returned && value\\state = Static\\states\\known && value\\magnitude = expected))",
+    "            # a value with a sign is not the expected one, whatever its magnitude: StaticValue keeps the sign apart, in negative",
+    "            if: right != 0 && value\\negative != 0",
+    "                right := 0",
+    "                Platform\\text\\line(\"the value is negative\")",
     "            if: right = 0",
     "                if: flow = Interpreter\\flows\\ended",
     "                    Platform\\text\\line(\"ended\")",
     "                if: rule != 0",
     "                    Platform\\text\\line(rule)",
+    "                if: rule = 0 && flow != Interpreter\\flows\\ended && value\\negative = 0",
+    "                    c.printf(\"no value of the expected one: flow %d, state %d, magnitude %llu, expected %llu\\n\" flow value\\state value\\magnitude expected)",
     "            Memory\\address\\free(value)",
     "            return: right",
 ]

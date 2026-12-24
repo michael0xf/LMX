@@ -23,6 +23,10 @@ CRowsForms:
         c.fprintf(c.stderr "%d\n" x)
         c.snprintf(@buf[0] 16U "n=%d" 7)
         c.fflush(c.stdout)
+        # a written zero at a pointer place and at an int place: C takes it as written
+        c.snprintf(0 0U "%d" 0)
+        c.strtol(a 0 10)
+        c.printf("%p\n" (cast: (@) 0))
         if: c.strcmp(@buf[0] "n=7") != 0
             return: 1
         if: c.strcmp(b a) != -1

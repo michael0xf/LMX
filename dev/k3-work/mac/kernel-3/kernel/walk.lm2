@@ -9010,6 +9010,19 @@ immutable:
                             LowerOut\text_to_int\release(line)
                             return: 2
                         continue
+                    # a written zero is a null pointer constant of C, which no variable holds: it stands in the wrapper as written and its word in the key; under a cast, the
+                    # TYPE of the cast goes with it
+                    zero :@@ Walk\state_grouped_to_ref_ref\left(state cell)
+                    casted :int 0
+                    if: Printer\arena_place\field(arena zero) = Printer\field\frame && Names\arena_slot\lookup(arena zero) != 0 && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena zero) "cast") != 0 && length((cast: (@KernelLmx) zero@)) = 2U
+                        casted := 1
+                        zero := Walk\state_grouped_to_ref_ref\left(state (cast: (@@) (cast: (@KernelLmx) zero@)\storage) + 1U)
+                    nought :int Walk\state_slot_to_int\written_zero(state zero)
+                    if: nought != 0 && casted = 0
+                        if: LowerOut\text_lmx_to_int\add(line Names\arena_slot\lookup(arena zero)) != 0
+                            LowerOut\text_to_int\release(line)
+                            return: 2
+                        continue
                     if: Walk\state_size_to_int\grown(state 1U) != 0
                         LowerOut\text_to_int\release(line)
                         return: 0
@@ -9026,7 +9039,7 @@ immutable:
                     if: typed != 0 || shown\type = 0
                         LowerOut\text_to_int\release(line)
                         return: 0
-                    if: Walk\arena_type_to_int\array(arena shown\type) != 0 || Walk\arena_type_to_int\pointer(arena shown\type) != 0
+                    if: (nought = 0 || casted = 0) && (Walk\arena_type_to_int\array(arena shown\type) != 0 || Walk\arena_type_to_int\pointer(arena shown\type) != 0)
                         if: LowerOut\text_char_to_int\put(line '@') != 0
                             LowerOut\text_to_int\release(line)
                             return: 2
@@ -9045,7 +9058,9 @@ immutable:
                         LowerOut\text_to_int\release(line)
                         return: 2
                     failed :int 0
-                    if: written\bytes[0] = '@'
+                    if: nought != 0 && casted != 0
+                        failed := (cast: (int) (LowerOut\text_word_to_int\add(line "0:") != 0 || LowerOut\text_bytes_count_to_int\add(line written\bytes written\used) != 0))
+                    else: if: written\bytes[0] = '@'
                         failed := LowerOut\text_char_to_int\put(line '@')
                     else:
                         if: Walk\lmx_text_to_int\among(spelling "char schar uchar int8_t uint8_t short ushort int16_t uint16_t bool") != 0
@@ -9447,6 +9462,21 @@ immutable:
                 if: length(inner) != 1U
                     return: 0
                 return: Walk\state_slot_to_int\base(state (cast: (@@) inner\storage))
+            # 1 where the cell at slot writes the integer constant zero, `0`, `0U`, `0x0L`
+            written_zero:
+                arena :@KernelArena state\arena
+                word :@KernelLmx Names\arena_slot\lookup(arena slot)
+                if: word = 0 || length(word) = 0U || Printer\arena_place\field(arena slot) = Printer\field\frame || Walk\state_slot_to_int\spelled(state slot) = 0
+                    return: 0
+                text :@char (cast: (@char) word\storage)
+                if: text[0] != '0'
+                    return: 0
+                i :size_t 1U
+                while: i < length(word)
+                    if: text[i] != '0' && text[i] != 'x' && text[i] != 'X' && text[i] != 'u' && text[i] != 'U' && text[i] != 'l' && text[i] != 'L'
+                        return: 0
+                    i := i + 1U
+                return: 1
             # whether the cell at slot holds a literal: a record whose name is its spelling, which begins with a digit, a quote or an apostrophe, or with a minus and a digit where it is a finished negative
             # number (the fold of the reader: a number that an operation of known integers made, named by its canonical spelling, `-5`)
             spelled:

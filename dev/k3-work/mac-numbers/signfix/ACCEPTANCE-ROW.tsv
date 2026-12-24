@@ -1,0 +1,1 @@
+decimal_int_sign	decimal_int_sign.lm2	DecimalIntSign\run	0	packages: numbers; a sign of an int and of a double stays C's where decimals are written, a decimal's is the library's

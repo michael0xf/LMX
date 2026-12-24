@@ -139,7 +139,7 @@ Proved (23:10): three generations equal over 2716ce893, C 174ecb22302c2cd5, main
 
 `worker\make\up(times := 4, plus := six - 3, by := 5)`, `(six, times := 3)`, and in an answer `NamedShown\take\accept(extra := 5, weight := 10)` beside the value. The translator writes `…ask_label_named(lm_k6, "by")` after the actual; the cell of the actual bears the name and the letter carries it; the recipient finds the input
 (mac-sonnet, `arena_group_method_arguments_result_rule_to_int run`), by the rule and the words of an ordinary call: an unknown name, one twice, an unnamed one after a named one of another position are refused there and said at the asker. A prepared answer is handed over to the Thread as a letter that has come is (`answered`): its names
-stood in the arena of its own, where nobody looked. NEEDS mac-sonnet's named arguments: with the entry of be50a6b6c the names would be passed over in silence and the values taken in their order.
+stood in the arena of its own, where nobody looked. NEEDS mac-sonnet's entry of da5751367, which takes names only where the caller says so (`named`, the letter passes 1): a record of DATA bears the name of its field, and the build's checks hand such records over (f49b6bf7e took them for names of inputs). Proved together, 23:20: 90 of 90, generations equal, main's C the same.
 
 ## The order
 

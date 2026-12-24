@@ -1548,7 +1548,14 @@ immutable:
                 next :size_t 0U
                 ordered :int 1
                 at := 0U
+                walking :@WalkState Interpreter\state_to_ref_WalkState\asked(state)
+                if: walking = 0
+                    flow := Interpreter\flows\memory
                 while: flow = Interpreter\flows\next && at < count
+                    # a disabled argument, `#(…)` or `#f(…)`, is no argument (the translator's own question)
+                    if: Walk\state_slot_to_int\disabled(walking cells + at) != 0
+                        at := at + 1U
+                        continue
                     target :size_t next
                     valued :@@ cells + at
                     label :@KernelLmx 0
@@ -2823,7 +2830,7 @@ immutable:
         ---
         # the working places of an activation for the names of the outer levels of its group that its text names (LMX_semantics, 17.3.4): a copy of the cell's value
         # as it stands at the entry; a graph write `\x` made later does not change it. A name that the method declares itself, an input, a name an active owner supplies,
-        # a Structure and an Array are left as they are
+        # a Structure and an Array are left as they are. Which places those are is found once for a method, at its first call
         state_group_method_to_int:
             state :@InterpreterState
             group :@KernelLmx
@@ -2831,44 +2838,150 @@ immutable:
             return: int
             started:
                 arena :@KernelArena state\arena
-                here :@KernelLmx group\parent
-                while: here != 0
-                    cells :@@ (cast: (@@) here\storage)
-                    at :size_t 0U
-                    while: at < length(here)
-                        label :@KernelLmx Names\arena_slot\lookup(arena cells + at)
-                        if: label != 0 && Printer\arena_place\field(arena cells + at) = Printer\field\record && Interpreter\state_name_to_ref_ref\visible(state label) = 0
-                            held :@byte (cast: (@byte) cells[at])
-                            of :@KernelLmx Records\value\type_of(held)
-                            if: Interpreter\state_type_to_ref_lmx\element(state of) = 0 && Interpreter\arena_code_name_to_int\named(arena method label) != 0 && Interpreter\arena_code_name_to_int\declared(arena method label) = 0
-                                own :@byte Records\arena_description_source\write(arena of (cast: (@) held))
-                                if: own = 0
-                                    return: Interpreter\flows\memory
-                                made :int Interpreter\state_slot_name_record_to_int\declare(state cells + at label own)
-                                if: made != Interpreter\flows\next
-                                    return: made
-                            ---
-                        at := at + 1U
-                    here := here\parent
+                head :@InterpreterHead Interpreter\state_group_method_to_ref_InterpreterHead\found(state group method)
+                if: head = 0
+                    return: Interpreter\flows\memory
+                at :size_t 0U
+                while: at < head\count
+                    label :@KernelLmx (cast: (@KernelLmx) head\labels[at])
+                    if: Interpreter\state_name_to_ref_ref\visible(state label) = 0
+                        slot :@@ (cast: (@@) head\slots[at])
+                        held :@byte (cast: (@byte) slot@)
+                        of :@KernelLmx Records\value\type_of(held)
+                        if: Interpreter\state_type_to_ref_lmx\element(state of) = 0
+                            own :@byte Records\arena_description_source\write(arena of (cast: (@) held))
+                            if: own = 0
+                                return: Interpreter\flows\memory
+                            made :int Interpreter\state_slot_name_record_to_int\declare(state slot label own)
+                            if: made != Interpreter\flows\next
+                                return: made
+                        ---
+                    at := at + 1U
                 return: Interpreter\flows\next
         ---
-        # whether the text of a code names a name, at any depth, and whether its own cells declare it
+        # THE LISTS OF THE METHODS DROPPED: each method is read again at its next call. A run of the interpreter writes values and changes no cell of a method, so the
+        # lists live as long as the run; where a call leaves the interpreter and its callee may change the graph (a native method that puts cells: graph_put,
+        # sys.fromLmx laid into the tree), this is called after it
+        state_heads_to_int:
+            state :@InterpreterState
+            return: int
+            dropped:
+                at :size_t 0U
+                while: at < state\head_count
+                    head :@InterpreterHead state\heads + at
+                    Memory\address\free(head\slots)
+                    Memory\address\free(head\labels)
+                    head\slots := 0
+                    head\labels := 0
+                    head\count := 0U
+                    head\room := 0U
+                    at := at + 1U
+                state\head_count := 0U
+                return: 0
+        ---
+        state_group_method_to_ref_InterpreterHead:
+            state :@InterpreterState
+            group :@KernelLmx
+            method :@KernelLmx
+            return: @InterpreterHead
+            # the list of a method, read from its text where the method has none or has been edited since; 0 where memory is short
+            found:
+                head :@InterpreterHead 0
+                at :size_t 0U
+                while: at < state\head_count && head = 0
+                    if: (state\heads + at)\method = method
+                        head := state\heads + at
+                    at := at + 1U
+                if: head != 0 && head\cells = method\storage && head\length = length(method)
+                    return: head
+                if: head = 0
+                    if: state\head_count = state\head_room
+                        wider :size_t 2U * state\head_room + 8U
+                        grown :@InterpreterHead (cast: (@InterpreterHead) Memory\count_size\allocate(wider sizeof(InterpreterHead)))
+                        if: grown = 0
+                            return: 0
+                        if: state\head_count != 0U
+                            Memory\destination_source_count\copy(grown state\heads state\head_count * sizeof(InterpreterHead))
+                        Memory\address\free(state\heads)
+                        state\heads := grown
+                        state\head_room := wider
+                    head := state\heads + state\head_count
+                    state\head_count := state\head_count + 1U
+                head\method := method
+                head\cells := method\storage
+                head\length := length(method)
+                head\count := 0U
+                if: Interpreter\state_group_method_code_head_to_int\gathered(state group method method head) != 0
+                    return: 0
+                return: head
+        ---
+        state_group_method_code_head_to_int:
+            state :@InterpreterState
+            group :@KernelLmx
+            method :@KernelLmx
+            code :@KernelLmx
+            head :@InterpreterHead
+            return: int
+            # every name of code, at any depth, that a record of an outer level bears (the nearest one) and that method does not declare: into the list. 0, or 1 where
+            # memory is short
+            gathered:
+                arena :@KernelArena state\arena
+                cells :@@ (cast: (@@) code\storage)
+                at :size_t 0U
+                while: at < length(code)
+                    label :@KernelLmx Names\arena_slot\lookup(arena cells + at)
+                    if: label != 0
+                        listed :int 0
+                        each :size_t 0U
+                        while: each < head\count && listed = 0
+                            if: (cast: (@KernelLmx) head\labels[each]) = label
+                                listed := 1
+                            each := each + 1U
+                        if: listed = 0 && Interpreter\arena_code_name_to_int\declared(arena method label) = 0
+                            record :@@ 0
+                            here :@KernelLmx group\parent
+                            while: here != 0 && record = 0
+                                held :@@ (cast: (@@) here\storage)
+                                seen :size_t 0U
+                                while: seen < length(here) && record = 0
+                                    if: Names\arena_slot\lookup(arena held + seen) = label && Printer\arena_place\field(arena held + seen) = Printer\field\record
+                                        record := held + seen
+                                    seen := seen + 1U
+                                here := here\parent
+                            if: record != 0
+                                if: head\count = head\room
+                                    more :size_t 2U * head\room + 8U
+                                    slots :@@ (cast: (@@) Memory\count_size\allocate(more sizeof(@)))
+                                    labels :@@ (cast: (@@) Memory\count_size\allocate(more sizeof(@)))
+                                    if: slots = 0 || labels = 0
+                                        Memory\address\free(slots)
+                                        Memory\address\free(labels)
+                                        return: 1
+                                    if: head\count != 0U
+                                        Memory\destination_source_count\copy(slots head\slots head\count * sizeof(@))
+                                        Memory\destination_source_count\copy(labels head\labels head\count * sizeof(@))
+                                    Memory\address\free(head\slots)
+                                    Memory\address\free(head\labels)
+                                    head\slots := slots
+                                    head\labels := labels
+                                    head\room := more
+                                head\slots[head\count] := (cast: (@) record)
+                                head\labels[head\count] := (cast: (@) label)
+                                head\count := head\count + 1U
+                            ---
+                        ---
+                    if: cells[at] != 0 && Records\value\type_of((cast: (@byte) cells[at])) = Types\arena_to_ref_lmx\structure(arena)
+                        if: Interpreter\state_group_method_code_head_to_int\gathered(state group method (cast: (@KernelLmx) cells[at]) head) != 0
+                            return: 1
+                    at := at + 1U
+                return: 0
+        ---
+        # whether the cells of a code declare a name themselves
         arena_code_name_to_int:
             arena :@KernelArena
             code :@KernelLmx
             name :@KernelLmx
             return: int
-            named:
-                cells :@@ (cast: (@@) code\storage)
-                at :size_t 0U
-                while: at < length(code)
-                    if: Names\arena_slot\lookup(arena cells + at) = name
-                        return: 1
-                    if: cells[at] != 0 && Records\value\type_of((cast: (@byte) cells[at])) = Types\arena_to_ref_lmx\structure(arena)
-                        if: Interpreter\arena_code_name_to_int\named(arena (cast: (@KernelLmx) cells[at]) name) != 0
-                            return: 1
-                    at := at + 1U
-                return: 0
             declared:
                 cells :@@ (cast: (@@) code\storage)
                 at :size_t 0U
@@ -2965,6 +3078,9 @@ immutable:
                 state\arena := arena
                 state\result := result
                 state\frame := 0
+                state\heads := 0
+                state\head_count := 0U
+                state\head_room := 0U
                 state\rule := 0
                 state\list := 0
                 if: signs != 0
@@ -3046,6 +3162,8 @@ immutable:
                 if: state\list != 0
                     Operations\list_to_int\release(state\list)
                 Memory\address\free(signs)
+                Interpreter\state_heads_to_int\dropped(state)
+                Memory\address\free(state\heads)
                 Memory\address\free(state\answer)
                 Memory\address\free(state\values)
                 Memory\address\free(state\payload)

@@ -3,14 +3,20 @@
 # the start, after the graph is built and before the program's first turn, each path is walked by its names, and the method it reaches gets its row in the arena's
 # native table: a Structure `{row :size_t N}`. Only then is the graph certainly the one the native code is the projection of. A path that reaches nothing, or more
 # than one Structure, binds nothing: that method is interpreted; it is no error of the start, and no neighbour is bound in its place.
+# A path of the program's own module begins with the word `lm_program__` (opus, 23 December): the word is taken off and the first step is looked for among the
+# program's cells of the root, from the arena's system_end; a path without it is looked for among the kernel's cells only, before system_end. So a program's
+# module never gets the kernel's row for the same name, nor the other way. Whoever calls at a start tells the arena where the system's cells end.
 immutable:
     NativeRows:
         import: @layout
-        arena_base_bytes_count_found_met:
+        arena_base_bytes_count_from_to_found_met:
             arena :@KernelArena
             base :@KernelLmx
             const: bytes :@char
             count :size_t
+            # the cells of base the first step is looked for in
+            from :size_t
+            to :size_t
             found :@@KernelLmx
             met :@size_t
             return: int
@@ -24,8 +30,8 @@ immutable:
                 if: word = 0
                     return: 1
                 cells :@@ (cast: (@@) base\storage)
-                each :size_t 0U
-                while: each < length(base)
+                each :size_t from
+                while: each < to && each < length(base)
                     if: Names\arena_slot\lookup(arena cells + each) = word && cells[each] != 0 && Records\value\type_of((cast: (@byte) cells[each])) = Types\arena_to_ref_lmx\structure(arena)
                         under :@KernelLmx (cast: (@KernelLmx) cells[each])
                         if: cut = count
@@ -34,7 +40,7 @@ immutable:
                         else:
                             past :size_t cut + 1U
                             rest :@char bytes + past
-                            if: NativeRows\arena_base_bytes_count_found_met\reached(arena under rest count - past found met) != 0
+                            if: NativeRows\arena_base_bytes_count_from_to_found_met\reached(arena under rest count - past 0U length(under) found met) != 0
                                 return: 1
                     each := each + 1U
                 return: 0
@@ -51,7 +57,20 @@ immutable:
             installed:
                 method :@KernelLmx 0
                 met :size_t 0U
-                if: NativeRows\arena_base_bytes_count_found_met\reached(arena root bytes count @method @met) != 0
+                # whose module the path names: the program's where it begins with the word, else the kernel's
+                word :@char "lm_program__"
+                lead :size_t 0U
+                while: lead < 12U && lead < count && bytes[lead] = word[lead]
+                    lead := lead + 1U
+                from :size_t 0U
+                to :size_t arena\system_end
+                if: lead = 12U
+                    from := arena\system_end
+                    to := length(root)
+                else:
+                    lead := 0U
+                rest :@char bytes + lead
+                if: NativeRows\arena_base_bytes_count_from_to_found_met\reached(arena root rest count - lead from to @method @met) != 0
                     return: 1
                 if: met != 1U
                     return: 0

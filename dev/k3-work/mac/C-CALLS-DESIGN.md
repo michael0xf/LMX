@@ -50,6 +50,9 @@ interpreter, at an operation of such a sign, first looks whether one side is a `
 words. Everything else in an expression (`c.sqrt(x) * 2.0`, an actual of printf) stays «give the result of c.name a place of its TYPE». If the sign and number make
 the keys many, they are counted over the calls and said before going on.
 
+Counted (mac-finder, on debbf87d8, by line text): 566 `c.` calls, 128 names; statements 318, declaration or assignment 49, `if:`/`while:` 65, `return:` 34, cast 1,
+inside an expression 99. Comparisons with a written number 109 (`!=` 63, `=` 46; the number 0 in 108, -1 in one; always on the right): 39 distinct keys — few.
+
 ## 3. The cost
 
 To be measured over three programs: one with no `c.`, one that prints and never interprets (both byte for byte as today), one that interprets and calls.

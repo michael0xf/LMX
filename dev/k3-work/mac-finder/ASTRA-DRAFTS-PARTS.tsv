@@ -1,0 +1,134 @@
+part (группа и метод)	вид	file:line	что делает (комментарий или README)	источник описания	библиотека или функция системы	вызовы C (c.*)	проверка, которая доходит (file:line)	пункт work_plan
+http	группа	docs/com.mtk.map/http/app/http.lm2:10	The application borrows the request ONLY until its handler returns.	комментарий в коде	dyad,libc/system,llhttp	calloc,dyad_addListener,dyad_close,dyad_end,dyad_getBytesReceived,dyad_getPort,dyad_getStreamCount,dyad_init,dyad_listenEx,dyad_newStream,dyad_setTimeout,dyad_shutdown,dyad_update,dyad_write,dyad_writ	docs/com.mtk.map/http/app/check/site.lm2:3	20
+http\Shape	метод	docs/com.mtk.map/http/app/http.lm2:12		нет комментария (описание не взято)	нет		none	20
+http\Request	метод	docs/com.mtk.map/http/app/http.lm2:16		нет комментария (описание не взято)	нет		none	20
+http\server	группа	docs/com.mtk.map/http/app/http.lm2:33		нет комментария (описание не взято)	dyad,libc/system,llhttp	calloc,dyad_addListener,dyad_getPort,dyad_init,dyad_listenEx,dyad_newStream,dyad_shutdown,free,llhttp_settings_init	none	20
+http\server\listen	метод	docs/com.mtk.map/http/app/http.lm2:37		нет комментария (описание не взято)	dyad,libc/system,llhttp	calloc,dyad_addListener,dyad_getPort,dyad_init,dyad_listenEx,dyad_newStream,dyad_shutdown,free,llhttp_settings_init	docs/com.mtk.map/http/app/check/site.lm2:56	20
+http\loop	группа	docs/com.mtk.map/http/app/http.lm2:59		нет комментария (описание не взято)	dyad,libc/system	dyad_close,dyad_getStreamCount,dyad_shutdown,dyad_update,free	none	20
+http\loop\poll	метод	docs/com.mtk.map/http/app/http.lm2:61		нет комментария (описание не взято)	dyad	dyad_close,dyad_getStreamCount,dyad_update	docs/com.mtk.map/http/app/check/site.lm2:61	20
+http\loop\close	метод	docs/com.mtk.map/http/app/http.lm2:69		нет комментария (описание не взято)	dyad,libc/system	dyad_shutdown,free	docs/com.mtk.map/http/app/check/site.lm2:63	20
+http\request	группа	docs/com.mtk.map/http/app/http.lm2:78		нет комментария (описание не взято)	нет		none	20
+http\request\read	метод	docs/com.mtk.map/http/app/http.lm2:81		нет комментария (описание не взято)	нет		docs/com.mtk.map/http/app/check/site.lm2:8	20
+http\control	группа	docs/com.mtk.map/http/app/http.lm2:83		нет комментария (описание не взято)	нет		none	20
+http\control\drain	метод	docs/com.mtk.map/http/app/http.lm2:85		нет комментария (описание не взято)	нет		docs/com.mtk.map/http/app/check/site.lm2:48	20
+http\route	группа	docs/com.mtk.map/http/app/http.lm2:87		нет комментария (описание не взято)	libc/system	strcmp,strlen,strncmp	none	20
+http\route\matches	метод	docs/com.mtk.map/http/app/http.lm2:91		нет комментария (описание не взято)	libc/system	strcmp	none	20
+http\route\get	метод	docs/com.mtk.map/http/app/http.lm2:95		нет комментария (описание не взято)	нет		docs/com.mtk.map/http/app/check/site.lm2:9	20
+http\route\getUnder	метод	docs/com.mtk.map/http/app/http.lm2:103	Require a trailing slash on the prefix and a nonempty next segment.	комментарий в коде	libc/system	strlen,strncmp	docs/com.mtk.map/http/app/check/site.lm2:18	20
+http\route\post	метод	docs/com.mtk.map/http/app/http.lm2:116		нет комментария (описание не взято)	нет		docs/com.mtk.map/http/app/check/site.lm2:21	20
+http\route\put	метод	docs/com.mtk.map/http/app/http.lm2:123		нет комментария (описание не взято)	нет		docs/com.mtk.map/http/app/check/site.lm2:38	20
+http\route\patch	метод	docs/com.mtk.map/http/app/http.lm2:130		нет комментария (описание не взято)	нет		docs/com.mtk.map/http/app/check/site.lm2:38	20
+http\route\delete	метод	docs/com.mtk.map/http/app/http.lm2:137		нет комментария (описание не взято)	нет		docs/com.mtk.map/http/app/check/site.lm2:40	20
+http\header	группа	docs/com.mtk.map/http/app/http.lm2:144		нет комментария (описание не взято)	libc/system	strcasecmp,strlen	none	20
+http\header\get	метод	docs/com.mtk.map/http/app/http.lm2:148		нет комментария (описание не взято)	libc/system	strcasecmp,strlen	docs/com.mtk.map/http/app/check/site.lm2:32	20
+http\nibble	группа	docs/com.mtk.map/http/app/http.lm2:156		нет комментария (описание не взято)	нет		none	20
+http\nibble\hex	метод	docs/com.mtk.map/http/app/http.lm2:159		нет комментария (описание не взято)	нет		none	20
+http\query	группа	docs/com.mtk.map/http/app/http.lm2:167		нет комментария (описание не взято)	libc/system	strlen	none	20
+http\query\get	метод	docs/com.mtk.map/http/app/http.lm2:173		нет комментария (описание не взято)	libc/system	strlen	docs/com.mtk.map/http/app/check/site.lm2:11	20
+http\form	группа	docs/com.mtk.map/http/app/http.lm2:177		нет комментария (описание не взято)	libc/system	strlen,strncasecmp	none	20
+http\form\get	метод	docs/com.mtk.map/http/app/http.lm2:183		нет комментария (описание не взято)	libc/system	strlen,strncasecmp	docs/com.mtk.map/http/app/check/site.lm2:23	20
+http\fields	группа	docs/com.mtk.map/http/app/http.lm2:197		нет комментария (описание не взято)	libc/system	memchr,memcmp,strlen	none	20
+http\fields\find	метод	docs/com.mtk.map/http/app/http.lm2:206	first occurrence wins. Validate the entire byte span before returning.	комментарий в коде	libc/system	memchr,memcmp,strlen	none	20
+http\response	группа	docs/com.mtk.map/http/app/http.lm2:258		нет комментария (описание не взято)	libc/system	strcasecmp,strcat,strlen,strpbrk,strspn	none	20
+http\response\header	метод	docs/com.mtk.map/http/app/http.lm2:263		нет комментария (описание не взято)	libc/system	strcasecmp,strcat,strlen,strpbrk,strspn	docs/com.mtk.map/http/app/check/site.lm2:14	20
+http\bytes	группа	docs/com.mtk.map/http/app/http.lm2:279		нет комментария (описание не взято)	dyad,libc/system	dyad_end,dyad_write,dyad_writef,strpbrk	none	20
+http\bytes\send	метод	docs/com.mtk.map/http/app/http.lm2:286		нет комментария (описание не взято)	dyad,libc/system	dyad_end,dyad_write,dyad_writef,strpbrk	docs/com.mtk.map/http/app/check/site.lm2:30	20
+http\reply	группа	docs/com.mtk.map/http/app/http.lm2:305		нет комментария (описание не взято)	libc/system	strlen	none	20
+http\reply\text	метод	docs/com.mtk.map/http/app/http.lm2:310		нет комментария (описание не взято)	libc/system	strlen	docs/com.mtk.map/http/app/check/site.lm2:13	20
+http\reply\document	метод	docs/com.mtk.map/http/app/http.lm2:312		нет комментария (описание не взято)	libc/system	strlen	docs/com.mtk.map/http/app/check/site.lm2:37	20
+http\reply\json	метод	docs/com.mtk.map/http/app/http.lm2:314	Split the validated HTTP/1.x message in its own contiguous buffer.	комментарий в коде	libc/system	strlen	docs/com.mtk.map/http/app/check/site.lm2:39	20
+http\message	группа	docs/com.mtk.map/http/app/http.lm2:318	Preserve raw path spelling, especially %2F. Only query.get decodes.	комментарий в коде	libc/system	memmove,strcasecmp,strchr,strlen,strstr	none	20
+http\message\split	метод	docs/com.mtk.map/http/app/http.lm2:323		нет комментария (описание не взято)	libc/system	memmove,strcasecmp,strchr,strlen,strstr	none	20
+http\frame	группа	docs/com.mtk.map/http/app/http.lm2:380		нет комментария (описание не взято)	llhttp	llhttp_get_http_major,llhttp_get_http_minor,llhttp_get_upgrade	none	20
+http\frame\head	метод	docs/com.mtk.map/http/app/http.lm2:383		нет комментария (описание не взято)	llhttp	llhttp_get_http_major,llhttp_get_http_minor,llhttp_get_upgrade	none	20
+http\frame\complete	метод	docs/com.mtk.map/http/app/http.lm2:389		нет комментария (описание не взято)	нет		none	20
+http\method	группа	docs/com.mtk.map/http/app/http.lm2:391		нет комментария (описание не взято)	libc/system	strcat	none	20
+http\method\refused	метод	docs/com.mtk.map/http/app/http.lm2:393		нет комментария (описание не взято)	libc/system	strcat	none	20
+http\failure	группа	docs/com.mtk.map/http/app/http.lm2:411		нет комментария (описание не взято)	dyad	dyad_end,dyad_writef	none	20
+http\failure\send	метод	docs/com.mtk.map/http/app/http.lm2:414		нет комментария (описание не взято)	dyad	dyad_end,dyad_writef	none	20
+http\event	группа	docs/com.mtk.map/http/app/http.lm2:417		нет комментария (описание не взято)	dyad,libc/system,llhttp	dyad_addListener,dyad_getBytesReceived,dyad_setTimeout,free,llhttp_execute,llhttp_get_error_pos,llhttp_get_method,llhttp_init,malloc,memcpy	none	20
+http\event\accept	метод	docs/com.mtk.map/http/app/http.lm2:419		нет комментария (описание не взято)	dyad,libc/system,llhttp	dyad_addListener,dyad_setTimeout,llhttp_init,malloc	none	20
+http\event\release	метод	docs/com.mtk.map/http/app/http.lm2:430		нет комментария (описание не взято)	libc/system	free	none	20
+http\event\data	метод	docs/com.mtk.map/http/app/http.lm2:432		нет комментария (описание не взято)	dyad,libc/system,llhttp	dyad_getBytesReceived,llhttp_execute,llhttp_get_error_pos,llhttp_get_method,memcpy	none	20
+MixaSessions	группа	docs/com.mtk.map/mixamanager/terminals.lmx:3	A saved path is a provider value. It contains no trail, source side or cursor.	комментарий в коде	нет		none (папки check/ нет)	24 (README: черновик для 21, 23, 24)
+MixaSessions\create	метод	docs/com.mtk.map/mixamanager/terminals.lmx:13		нет комментария (описание не взято)	нет		none (папки check/ нет)	24 (README: черновик для 21, 23, 24)
+MixaSessions\save	метод	docs/com.mtk.map/mixamanager/terminals.lmx:23		нет комментария (описание не взято)	нет		none (папки check/ нет)	24 (README: черновик для 21, 23, 24)
+MixaSessions\document	метод	docs/com.mtk.map/mixamanager/terminals.lmx:40		нет комментария (описание не взято)	нет		none (папки check/ нет)	24 (README: черновик для 21, 23, 24)
+MixaSessions\choose	метод	docs/com.mtk.map/mixamanager/terminals.lmx:66		нет комментария (описание не взято)	нет		none (папки check/ нет)	24 (README: черновик для 21, 23, 24)
+MixaSessions\intercept	метод	docs/com.mtk.map/mixamanager/terminals.lmx:93		нет комментария (описание не взято)	нет		none (папки check/ нет)	24 (README: черновик для 21, 23, 24)
+MixaProcess	группа	docs/com.mtk.map/mixamanager/terminals.lmx:123	Events carry only the owner's id and bytes. The font belongs to the workspace.	комментарий в коде	нет		none (папки check/ нет)	24 (README: черновик для 21, 23, 24)
+MixaProcess\submit	метод	docs/com.mtk.map/mixamanager/terminals.lmx:126		нет комментария (описание не взято)	нет		none (папки check/ нет)	24 (README: черновик для 21, 23, 24)
+MixaProcess\start	метод	docs/com.mtk.map/mixamanager/terminals.lmx:141		нет комментария (описание не взято)	нет		none (папки check/ нет)	24 (README: черновик для 21, 23, 24)
+MixaProcess\receive	метод	docs/com.mtk.map/mixamanager/terminals.lmx:156		нет комментария (описание не взято)	нет		none (папки check/ нет)	24 (README: черновик для 21, 23, 24)
+MixaTerminal	группа	docs/com.mtk.map/mixamanager/terminal.lm2:3	Owner identity belongs to the invocation. Bookmarks contain only a path.	комментарий в коде	нет		none (папки check/ нет)	24 (README: черновик для 21, 23, 24)
+MixaTerminal\layout	группа	docs/com.mtk.map/mixamanager/terminal.lm2:4		нет комментария (описание не взято)	нет		none (папки check/ нет)	24 (README: черновик для 21, 23, 24)
+MixaTerminal\layout\columns	метод	docs/com.mtk.map/mixamanager/terminal.lm2:9		нет комментария (описание не взято)	нет		none (папки check/ нет)	24 (README: черновик для 21, 23, 24)
+MixaTerminal\layout\leading	метод	docs/com.mtk.map/mixamanager/terminal.lm2:15	Keep the first row's half-cell gap and reset it at the wrap.	комментарий в коде	нет		none (папки check/ нет)	24 (README: черновик для 21, 23, 24)
+MixaTerminal\input	группа	docs/com.mtk.map/mixamanager/terminal.lm2:19		нет комментария (описание не взято)	нет		none (папки check/ нет)	24 (README: черновик для 21, 23, 24)
+MixaTerminal\input\route	метод	docs/com.mtk.map/mixamanager/terminal.lm2:25	0 switcher, 1 manager, 2 editable line, 3 PTY/ConPTY.	комментарий в коде	нет		none (папки check/ нет)	24 (README: черновик для 21, 23, 24)
+MixaTerminal\pick	группа	docs/com.mtk.map/mixamanager/terminal.lm2:33		нет комментария (описание не взято)	нет		none (папки check/ нет)	24 (README: черновик для 21, 23, 24)
+MixaTerminal\pick\target	метод	docs/com.mtk.map/mixamanager/terminal.lm2:40	A returned side always refers to the invoking workspace.	комментарий в коде	нет		none (папки check/ нет)	24 (README: черновик для 21, 23, 24)
+MixaTerminal\command	группа	docs/com.mtk.map/mixamanager/terminal.lm2:50		нет комментария (описание не взято)	нет		none (папки check/ нет)	24 (README: черновик для 21, 23, 24)
+MixaTerminal\command\take	метод	docs/com.mtk.map/mixamanager/terminal.lm2:55	0.1.2 sends only the prefix preceding the caret.	комментарий в коде	нет		none (папки check/ нет)	24 (README: черновик для 21, 23, 24)
+MixaVTerm	группа	docs/com.mtk.map/mixamanager/ports/vterm.lm2:4	The canvas and the child never share an address or an OS handle.	комментарий в коде	libvterm	vterm_free,vterm_input_write,vterm_keyboard_key,vterm_keyboard_unichar,vterm_new,vterm_obtain_screen,vterm_obtain_state,vterm_output_read,vterm_screen_enable_altscreen,vterm_screen_flush_damage,vterm_	none (папки check/ нет)	24 (README: черновик для 21, 23, 24)
+MixaVTerm\size	группа	docs/com.mtk.map/mixamanager/ports/vterm.lm2:5		нет комментария (описание не взято)	libvterm	vterm_free,vterm_new,vterm_obtain_screen,vterm_screen_enable_altscreen,vterm_screen_reset,vterm_set_size,vterm_set_utf8	none (папки check/ нет)	24 (README: черновик для 21, 23, 24)
+MixaVTerm\size\fit	метод	docs/com.mtk.map/mixamanager/ports/vterm.lm2:10		нет комментария (описание не взято)	libvterm	vterm_free,vterm_new,vterm_obtain_screen,vterm_screen_enable_altscreen,vterm_screen_reset,vterm_set_size,vterm_set_utf8	none (папки check/ нет)	24 (README: черновик для 21, 23, 24)
+MixaVTerm\transfer	группа	docs/com.mtk.map/mixamanager/ports/vterm.lm2:27		нет комментария (описание не взято)	libvterm	vterm_input_write,vterm_obtain_screen,vterm_output_read,vterm_screen_flush_damage	none (папки check/ нет)	24 (README: черновик для 21, 23, 24)
+MixaVTerm\transfer\received	метод	docs/com.mtk.map/mixamanager/ports/vterm.lm2:32		нет комментария (описание не взято)	libvterm	vterm_input_write,vterm_obtain_screen,vterm_screen_flush_damage	none (папки check/ нет)	24 (README: черновик для 21, 23, 24)
+MixaVTerm\transfer\outgoing	метод	docs/com.mtk.map/mixamanager/ports/vterm.lm2:36		нет комментария (описание не взято)	libvterm	vterm_output_read	none (папки check/ нет)	24 (README: черновик для 21, 23, 24)
+MixaVTerm\keyboard	группа	docs/com.mtk.map/mixamanager/ports/vterm.lm2:38		нет комментария (описание не взято)	libvterm	vterm_keyboard_key,vterm_keyboard_unichar	none (папки check/ нет)	24 (README: черновик для 21, 23, 24)
+MixaVTerm\keyboard\send	метод	docs/com.mtk.map/mixamanager/ports/vterm.lm2:43		нет комментария (описание не взято)	libvterm	vterm_keyboard_key,vterm_keyboard_unichar	none (папки check/ нет)	24 (README: черновик для 21, 23, 24)
+MixaVTerm\line	группа	docs/com.mtk.map/mixamanager/ports/vterm.lm2:48		нет комментария (описание не взято)	libvterm	vterm_obtain_screen,vterm_screen_get_text	none (папки check/ нет)	24 (README: черновик для 21, 23, 24)
+MixaVTerm\line\read	метод	docs/com.mtk.map/mixamanager/ports/vterm.lm2:55		нет комментария (описание не взято)	libvterm	vterm_obtain_screen,vterm_screen_get_text	none (папки check/ нет)	24 (README: черновик для 21, 23, 24)
+MixaVTerm\cursor	группа	docs/com.mtk.map/mixamanager/ports/vterm.lm2:61		нет комментария (описание не взято)	libvterm	vterm_obtain_state,vterm_state_get_cursorpos	none (папки check/ нет)	24 (README: черновик для 21, 23, 24)
+MixaVTerm\cursor\read	метод	docs/com.mtk.map/mixamanager/ports/vterm.lm2:65		нет комментария (описание не взято)	libvterm	vterm_obtain_state,vterm_state_get_cursorpos	none (папки check/ нет)	24 (README: черновик для 21, 23, 24)
+MixaVTerm\release	группа	docs/com.mtk.map/mixamanager/ports/vterm.lm2:70		нет комментария (описание не взято)	libvterm	vterm_free	none (папки check/ нет)	24 (README: черновик для 21, 23, 24)
+MixaVTerm\release\close	метод	docs/com.mtk.map/mixamanager/ports/vterm.lm2:72		нет комментария (описание не взято)	libvterm	vterm_free	none (папки check/ нет)	24 (README: черновик для 21, 23, 24)
+MixaSyntax	группа	docs/com.mtk.map/mixamanager/syntax.lm2:5	trivia and partial text that can still be useful while editing.	комментарий в коде	нет		none (папки check/ нет)	24 (README: черновик для 21, 23, 24)
+MixaSyntax\word	группа	docs/com.mtk.map/mixamanager/syntax.lm2:7		нет комментария (описание не взято)	нет		none (папки check/ нет)	24 (README: черновик для 21, 23, 24)
+MixaSyntax\word\role	метод	docs/com.mtk.map/mixamanager/syntax.lm2:14	Display hints from html's highlightSource. No name resolution.	комментарий в коде	нет		none (папки check/ нет)	24 (README: черновик для 21, 23, 24)
+MixaSyntax\range	группа	docs/com.mtk.map/mixamanager/syntax.lm2:32		нет комментария (описание не взято)	нет		none (папки check/ нет)	24 (README: черновик для 21, 23, 24)
+MixaSyntax\range\mark	метод	docs/com.mtk.map/mixamanager/syntax.lm2:36		нет комментария (описание не взято)	нет		none (папки check/ нет)	24 (README: черновик для 21, 23, 24)
+MixaSyntax\source	группа	docs/com.mtk.map/mixamanager/syntax.lm2:93		нет комментария (описание не взято)	нет		none (папки check/ нет)	24 (README: черновик для 21, 23, 24)
+MixaSyntax\source\paint	метод	docs/com.mtk.map/mixamanager/syntax.lm2:102	text even if Reader removes carriage returns in its own arena.	комментарий в коде	нет		none (папки check/ нет)	24 (README: черновик для 21, 23, 24)
+MixaSources	группа	docs/com.mtk.map/mixamanager/providers.lmx:3	named item. The payload stays intact even when the renderer ignores it.	комментарий в коде	нет		none (папки check/ нет)	24 (README: черновик для 21, 23, 24)
+MixaSources\list	метод	docs/com.mtk.map/mixamanager/providers.lmx:8		нет комментария (описание не взято)	нет		none (папки check/ нет)	24 (README: черновик для 21, 23, 24)
+MixaSources\directory	метод	docs/com.mtk.map/mixamanager/providers.lmx:22		нет комментария (описание не взято)	нет		none (папки check/ нет)	24 (README: черновик для 21, 23, 24)
+MixaSources\paragraphs	метод	docs/com.mtk.map/mixamanager/providers.lmx:37		нет комментария (описание не взято)	нет		none (папки check/ нет)	24 (README: черновик для 21, 23, 24)
+MixaSources\highlighted	метод	docs/com.mtk.map/mixamanager/providers.lmx:61		нет комментария (описание не взято)	нет		none (папки check/ нет)	24 (README: черновик для 21, 23, 24)
+MixaFollow	группа	docs/com.mtk.map/mixamanager/providers.lmx:82	passes follow=0 to visit. Menus follow the same path as ordinary links.	комментарий в коде	нет		none (папки check/ нет)	24 (README: черновик для 21, 23, 24)
+MixaFollow\open	метод	docs/com.mtk.map/mixamanager/providers.lmx:88		нет комментария (описание не взято)	нет		none (папки check/ нет)	24 (README: черновик для 21, 23, 24)
+MixaActions	группа	docs/com.mtk.map/mixamanager/actions.lmx:3	supply provenance, a selection handle or a previously reviewed continuation.	комментарий в коде	нет		none (папки check/ нет)	24 (README: черновик для 21, 23, 24)
+MixaActions\press	метод	docs/com.mtk.map/mixamanager/actions.lmx:9		нет комментария (описание не взято)	нет		none (папки check/ нет)	24 (README: черновик для 21, 23, 24)
+MixaFiles	группа	docs/com.mtk.map/mixamanager/actions.lmx:111	the selection, the pending command, and all handles into the November ABI.	комментарий в коде	нет		none (папки check/ нет)	24 (README: черновик для 21, 23, 24)
+MixaFiles\hasRoots	метод	docs/com.mtk.map/mixamanager/actions.lmx:118		нет комментария (описание не взято)	нет		none (папки check/ нет)	24 (README: черновик для 21, 23, 24)
+MixaFiles\collection	метод	docs/com.mtk.map/mixamanager/actions.lmx:123		нет комментария (описание не взято)	нет		none (папки check/ нет)	24 (README: черновик для 21, 23, 24)
+MixaFiles\edit	метод	docs/com.mtk.map/mixamanager/actions.lmx:142	The local port translates a bound action into 2, 3 or 4.	комментарий в коде	нет		none (папки check/ нет)	24 (README: черновик для 21, 23, 24)
+MixaFiles\view	метод	docs/com.mtk.map/mixamanager/actions.lmx:151	A document view of an LMX data file takes precedence. Source view	комментарий в коде	нет		none (папки check/ нет)	24 (README: черновик для 21, 23, 24)
+MixaFiles\plan	метод	docs/com.mtk.map/mixamanager/actions.lmx:163		нет комментария (описание не взято)	нет		none (папки check/ нет)	24 (README: черновик для 21, 23, 24)
+MixaFiles\execute	метод	docs/com.mtk.map/mixamanager/actions.lmx:175		нет комментария (описание не взято)	нет		none (папки check/ нет)	24 (README: черновик для 21, 23, 24)
+RuntimeSljit	группа	docs/runtime_server/sljit/runtime.lm2:3	The three return conventions all receive the same two pointers.	комментарий в коде	sljit	SLJIT_ARG_RETURN,SLJIT_ARG_VALUE,SLJIT_MEM1,sljit_create_compiler,sljit_emit_enter,sljit_emit_op1,sljit_emit_return,sljit_free_code,sljit_free_compiler,sljit_generate_code	docs/runtime_server/sljit/check/check.lm2:25	20
+RuntimeSljit\IntFrame	метод	docs/runtime_server/sljit/runtime.lm2:6	The three return conventions all receive the same two pointers.	комментарий в коде	нет		none	20
+RuntimeSljit\LongFrame	метод	docs/runtime_server/sljit/runtime.lm2:11		нет комментария (описание не взято)	нет		none	20
+RuntimeSljit\PointerFrame	метод	docs/runtime_server/sljit/runtime.lm2:16		нет комментария (описание не взято)	нет		none	20
+RuntimeSljit\Slot	метод	docs/runtime_server/sljit/runtime.lm2:21		нет комментария (описание не взято)	нет		none	20
+RuntimeSljit\formal	группа	docs/runtime_server/sljit/runtime.lm2:32		нет комментария (описание не взято)	нет		none	20
+RuntimeSljit\formal\bind	метод	docs/runtime_server/sljit/runtime.lm2:38		нет комментария (описание не взято)	нет		none	20
+RuntimeSljit\declaration	группа	docs/runtime_server/sljit/runtime.lm2:50	A single declaration without a default can also be a record.	комментарий в коде	нет		none	20
+RuntimeSljit\declaration\bind	метод	docs/runtime_server/sljit/runtime.lm2:55		нет комментария (описание не взято)	нет		none	20
+RuntimeSljit\shape	группа	docs/runtime_server/sljit/runtime.lm2:110		нет комментария (описание не взято)	нет		none	20
+RuntimeSljit\shape\inspect	метод	docs/runtime_server/sljit/runtime.lm2:117		нет комментария (описание не взято)	нет		none	20
+RuntimeSljit\native	группа	docs/runtime_server/sljit/runtime.lm2:171	replaces S0 last. S4 always holds the address of the remaining budget.	комментарий в коде	sljit	SLJIT_ARG_RETURN,SLJIT_ARG_VALUE,SLJIT_MEM1,sljit_emit_enter,sljit_emit_op1,sljit_emit_return,sljit_generate_code	none	20
+RuntimeSljit\native\emit	метод	docs/runtime_server/sljit/runtime.lm2:178	Null result TYPE designates a procedure. Its machine entry	комментарий в коде	sljit	SLJIT_ARG_RETURN,SLJIT_ARG_VALUE,SLJIT_MEM1,sljit_emit_enter,sljit_emit_op1,sljit_emit_return,sljit_generate_code	none	20
+RuntimeSljit\build	группа	docs/runtime_server/sljit/runtime.lm2:213		нет комментария (описание не взято)	sljit	sljit_create_compiler,sljit_free_code,sljit_free_compiler	none	20
+RuntimeSljit\build\compile	метод	docs/runtime_server/sljit/runtime.lm2:219		нет комментария (описание не взято)	sljit	sljit_create_compiler,sljit_free_code,sljit_free_compiler	none	20
+RuntimeSljit\prepare	группа	docs/runtime_server/sljit/runtime.lm2:248		нет комментария (описание не взято)	нет		docs/runtime_server/sljit/check/check.lm2:72	20
+RuntimeSljit\prepare\compile	метод	docs/runtime_server/sljit/runtime.lm2:253		нет комментария (описание не взято)	нет		docs/runtime_server/sljit/check/check.lm2:72	20
+RuntimeSljit\prepare\extended	метод	docs/runtime_server/sljit/runtime.lm2:255		нет комментария (описание не взято)	нет		docs/runtime_server/sljit/check/coverage.lm2:174	20
+RuntimeSljit\boundary	группа	docs/runtime_server/sljit/runtime.lm2:258		нет комментария (описание не взято)	sljit	sljit_free_code	docs/runtime_server/sljit/check/check.lm2:74	20
+RuntimeSljit\boundary\publish	метод	docs/runtime_server/sljit/runtime.lm2:261		нет комментария (описание не взято)	sljit	sljit_free_code	docs/runtime_server/sljit/check/check.lm2:74	20
+RuntimeSljit\boundary\close	метод	docs/runtime_server/sljit/runtime.lm2:278		нет комментария (описание не взято)	sljit	sljit_free_code	docs/runtime_server/sljit/check/check.lm2:92	20
+RuntimeSljit\frame	группа	docs/runtime_server/sljit/runtime.lm2:299	The owner supplies places of admitted actuals, just as for a native row.	комментарий в коде	нет		docs/runtime_server/sljit/check/coverage.lm2:208	20
+RuntimeSljit\frame\invoke	метод	docs/runtime_server/sljit/runtime.lm2:309		нет комментария (описание не взято)	нет		docs/runtime_server/sljit/check/coverage.lm2:208	20
+RuntimeSljit\call	группа	docs/runtime_server/sljit/runtime.lm2:351		нет комментария (описание не взято)	нет		docs/runtime_server/sljit/check/check.lm2:74	20
+RuntimeSljit\call\invoke	метод	docs/runtime_server/sljit/runtime.lm2:357		нет комментария (описание не взято)	нет		docs/runtime_server/sljit/check/check.lm2:74	20

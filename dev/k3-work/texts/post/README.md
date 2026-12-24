@@ -64,18 +64,25 @@ A letter is what it is today: a Message on a donor arena whose graph is the enve
 
 **The answers need no table:** they are written in the source beside the `post:`, so the translator writes for each `post:` one C function that makes these calls, and the wait holds its address. Only the call at the recipient goes by the native rows of mac and fifth.
 
-## Questions
+## Agreed with fifth (21:15)
 
-To **fifth**: 1. is the turn's hand-over as in the table: one letter, `kind`, one of two methods of mine, each answering the outcome of the turn? 2. the native row by a path of names from the root of the Thread's graph: what do I call, and what does it answer where there is none?
-3. the actuals to a native method: does mac's thunk take an Array of {type value} records?
+- The turn takes ONE letter, reads `kind`, calls `Exchange\call\run(letter)` (1) or `Exchange\reply\run(letter)` (2) on the current Thread, and ends the turn. The answer: 0 done; 1 the letter cannot be served, which the method has said (the turn ends well, the Thread lives);
+  2 memory is short (the turn fails). The Thread and its arena: `Thread\ref_lmx\current()`.
+- The method: the ordinary lookup of the names from the root of the current graph; then `Tables\arena_key\native_row(arena method)`, the row record or 0, its field `row` the number; `Calls\rows_count_number\find(lm_native_rows, lm_native_row_count, number)`;
+  `Calls\row_thunks_count_actuals_result_failure\call(row, lm_native_thunks, count, actuals, result, failure)`. Where there is no row: the interpreter.
+- `actuals` are the PLACES of the values in the method's order, not records; for a system TYPE the place is the bytes of its record.
 
-To **fable_pc**: 1. **which input of an answer takes the value?** `answer: Shown\take\accept` names none. I would say: the one input left without a value and without an actual; more than one, or none, is refused at translation. 2. **what the sender may check.** The book has the
-signature checked before the letter leaves, but `worker :@Thread` does not say of which Structure the Thread was made. I would say: where the translator sees that it was made by `sys.thread(@S)` in the same method, against S; elsewhere the recipient checks, and a call that does not fit is told
-to the sender (`undelivered`, later; until then said on the output). 3. an `ask` with no `answer`: lawful, a call whose result nobody wants?
+## Decided by fable_pc (21:35; THREAD-OF-A-PROGRAM, its end)
+
+1. **An answer is the ordinary call with the value as its ONE POSITIONAL ACTUAL.** `answer: Shown\take\accept` is `Shown\take\accept(R)`; `accept(from := 2)` is `accept(R, from := 2)`. What the ordinary call refuses is refused with its words. A destination with no input is called without the value (15.11.3).
+2. **The sender checks its own side:** the actuals as formed, that each answer can take one value. The call itself is checked by the RECIPIENT, on its own lane (15.10). No inference from the `sys.thread(@S)` that made the Thread. A refusal there is `undelivered`, no throw.
+3. **An `ask` with no `answer` is lawful.** A wait is prepared where the post has any destination for an outcome of that ask (an `answer`, a `catch`, an `unanswered`); with none, `wait` is empty and the recipient sends nothing.
+4. The waits of a turn that failed go with its staging. The timeout starts at the boundary that publishes, not at the line of the `post:`.
+5. A Structure as an actual: refused by its name, not written yet, in the first slice.
 
 ## The order
 
-1. The names `post`, `send`, `receive` and the parts of a post are refused by their own names, 15, before any other pass can speak of something else (coder's try: an earlier pass came first).
+1. ~~The forms refused by their own names~~ Done already: 15, «call_method post», «call_method send», «call_method receive». The wrong words that haiku and coder saw came of the NAME `Service`, which is a Structure of the kernel at the same root (opus has it).
 2. exchange.lm2 over two Threads made by hand as turn_lent makes them: a call, a reply, two answers, a method with no result, a reply to a wait that is gone.
 3. `post:` in the translator. 4. The interpreter. 5. With `sys.thread`: the program above.
 Later: `timeout`, `unanswered`, `undelivered`, `catch`; Structures in a letter; `send`, `receive` by hand.

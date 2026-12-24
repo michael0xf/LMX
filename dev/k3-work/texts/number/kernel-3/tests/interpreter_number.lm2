@@ -1,0 +1,59 @@
+include: "<stddef.h>"
+
+# THE ADDRESS OF A METHOD AS A NUMBER, AND BESIDE A BARE `@`, IN THE INTERPRETER (24 December 2026): cast to an integer, stored into one, compared with an `@`, it is the machine code of the method, as in the compiled program; refused in words where the
+# running program holds none. The number of the case that failed, 0 where all are right
+InterpreterNumber:
+    import: @layout
+    text_expected:
+        text :@char
+        expected :ulonglong
+        # the words of a refusal, 0 where a value is expected
+        words :@char 0
+        return: int
+        # 1 where the text gives what is expected
+        gives:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            refused :@P0Document 0
+            graph :@KernelLmx L1Graph\arena_bytes_count_refusal\read(arena text Memory\text\measure(text) @refused)
+            if: graph = 0
+                return: 0
+            cells :@@ (cast: (@@) graph\storage)
+            group :@KernelLmx (cast: (@KernelLmx) cells[length(graph) - 1U])
+            method :@KernelLmx (cast: (@KernelLmx) ((cast: (@@) group\storage))[length(group) - 1U])
+            graph\parent := Thread\item_to_ref_lmx\graph(Thread\ref_lmx\current())
+            value :@StaticValue (cast: (@StaticValue) Memory\count_size\allocate(1U sizeof(StaticValue)))
+            if: value = 0
+                return: 0
+            rule :@char 0
+            flow :int Interpreter\arena_group_method_arguments_result_rule_to_int\run(arena group method 0 value @rule 0 0)
+            right :int 0
+            if: words = 0
+                right := (cast: (int) (flow = Interpreter\flows\returned && value\state = Static\states\known && value\magnitude = expected))
+            else:
+                right := (cast: (int) (rule != 0 && Memory\text\measure(rule) = Memory\text\measure(words) && Memory\left_right_count\compare(rule words Memory\text\measure(words)) = 0))
+            if: right = 0 && rule != 0
+                Platform\text\line(rule)
+            Memory\address\free(value)
+            return: right
+    return: int
+    run:
+        if: InterpreterNumber\text_expected\gives("main:\n    import: @layout\n    return: int\n    run:\n        code :@ (cast: (@) @(Memory\\address\\free))\n        n :uintptr_t (cast: (uintptr_t) @(Memory\\address\\free))\n        return: (cast: (int) (n = (cast: (uintptr_t) code)))\n" 1ULL) = 0
+            return: 1
+        if: InterpreterNumber\text_expected\gives("main:\n    import: @layout\n    return: int\n    run:\n        code :@ (cast: (@) @(Memory\\address\\free))\n        n :uintptr_t 0\n        n := @(Memory\\address\\free)\n        return: (cast: (int) (n = (cast: (uintptr_t) code)))\n" 1ULL) = 0
+            return: 2
+        if: InterpreterNumber\text_expected\gives("main:\n    import: @layout\n    return: int\n    run:\n        code :@ (cast: (@) @(Memory\\address\\free))\n        return: (cast: (int) (@(Memory\\address\\free) = code)) * 10 + (cast: (int) (code = @(Memory\\address\\free)))\n" 11ULL) = 0
+            return: 3
+        if: InterpreterNumber\text_expected\gives("main:\n    import: @layout\n    return: int\n    run:\n        code :@ (cast: (@) @(Memory\\address\\free))\n        return: (cast: (int) (@(Memory\\text\\measure) = code)) * 10 + (cast: (int) (@(Memory\\text\\measure) != code))\n" 1ULL) = 0
+            return: 4
+        if: InterpreterNumber\text_expected\gives("main:\n    import: @layout\n    return: int\n    run:\n        return: (cast: (int) (cast: (bool) @(Memory\\address\\free)))\n" 1ULL) = 0
+            return: 5
+        # a method of the text itself has no machine code: refused in words, and no address of a node goes out as a number
+        if: InterpreterNumber\text_expected\gives("main:\n    import: @layout\n    add:\n        a :int\n        return: int\n        of:\n            return: a + 1\n    ---\n    return: int\n    run:\n        n :uintptr_t (cast: (uintptr_t) @(add\\of))\n        return: (cast: (int) (n != 0))\n" 0ULL "the running program holds no machine code of a method whose address is taken as `@`: of") = 0
+            return: 6
+        if: InterpreterNumber\text_expected\gives("main:\n    import: @layout\n    add:\n        a :int\n        return: int\n        of:\n            return: a + 1\n    ---\n    return: int\n    run:\n        return: (cast: (int) (cast: (bool) @(add\\of)))\n" 1ULL) = 0
+            return: 7
+        # `bool` of an integer, of a negative one and of 0
+        if: InterpreterNumber\text_expected\gives("main:\n    return: int\n    run:\n        a :int 6\n        b :int -2\n        z :int 0\n        return: (cast: (int) (cast: (bool) a)) * 100 + (cast: (int) (cast: (bool) b)) * 10 + (cast: (int) (cast: (bool) z))\n" 110ULL) = 0
+            return: 8
+        return: 0
+end: InterpreterNumber

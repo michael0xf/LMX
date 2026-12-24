@@ -80,3 +80,7 @@ packages: numbers shared (d7bb92a3d). Next: the signs (rows naming library metho
 
 haiku (24 December): on win32 msvcrt strtod reads no hex floats (memory.lm2 os: win, text_end_to_long): read the hex form ourselves,
 decimal by strtod; prove on the Mac against its strtod; haiku runs dev/k3-work/haiku/float_printer_fix/float_printer.lm2 on Windows.
+
+DEBT of the walk (opus, 24 December): LMX_semantics :1920, «`p :@[]int` | A pointer place and its type descriptions, without constructing the pointed Array». The walk reads
+`@[]T` and `@[N]T` as the Array TYPE (walk.lm2, classify of a head), so a pointer to an Array and the Array are one TYPE there: wider than sizeof (which places tell the two apart,
+what a pointer to a pointer to an Array is). Until then sizeof refuses by name («sizeof of a pointer to an Array»); a field path `s\p` declared so is not asked yet.

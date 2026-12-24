@@ -216,6 +216,8 @@ InterpreterCheck:
         failed := failed + InterpreterCheck\text_value_rule_to_int\one("b :[3]int\n        return: (cast: (int) sizeof(b))" 12 0 "" 0 0)
         failed := failed + InterpreterCheck\text_value_rule_to_int\one("m :[2][3]int\n        return: (cast: (int) sizeof(m))" 24 0 "" 0 0)
         failed := failed + InterpreterCheck\text_value_rule_to_int\one("return: (cast: (int) (sizeof([64]char) * 100 + sizeof([2][3]int)))" 6424 0 "" 0 0)
+        failed := failed + InterpreterCheck\text_value_rule_to_int\one("b :[3]int\n        p :@[]int @b\n        return: (cast: (int) sizeof(p))" 0 "sizeof of a pointer to an Array" "" 0 0)
+        failed := failed + InterpreterCheck\text_value_rule_to_int\one("return: (cast: (int) sizeof(@[3]int))" 0 "sizeof of a pointer to an Array" "" 0 0)
         failed := failed + InterpreterCheck\text_value_rule_to_int\one("b :[3]int\n        u :[]int b\n        return: (cast: (int) sizeof(u))" 12 0 "" 0 0)
         # a cast is no call; a method under a modifier's block is found as the walk finds it
         failed := failed + InterpreterCheck\text_value_rule_to_int\one("x :int 300\n        y :int (cast: (uint) x)\n        return: (cast: (int) y) + 1" 301 0 "" 0 0)

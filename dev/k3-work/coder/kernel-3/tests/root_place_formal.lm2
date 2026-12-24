@@ -1,0 +1,16 @@
+include: "<stddef.h>"
+
+Holder:
+    f :int 1
+RootPlaceFormal:
+    import: @layout
+    return: int
+    T:
+        h :Holder
+        return: int
+        g:
+            return: h\f
+    ---
+    run:
+        h :@Holder @Holder
+        return: RootPlaceFormal\T\g(h@)

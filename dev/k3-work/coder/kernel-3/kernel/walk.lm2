@@ -6867,7 +6867,7 @@ immutable:
                     return: 0
                 if: Walk\state_name_to_ref_lmx\structure_typed(state head) != 0
                     state\wanted := declared_name
-                    return: Walk\state_form_to_int\note(state "a place of the TYPE of a Structure")
+                    return: Walk\state_rule_to_int\refuse(state "a Structure declares no variables of its own TYPE: write a pointer (h :@Holder) or lmx (LMX_grammar :136, LMX_semantics :408)")
                 # a declaration of an Array of the language (`source :[]int [1 2 3]`, `d :[]int`): the head classifies as the TYPE of the Array, and the local is made by the library (array_local)
                 array_status :int 0
                 local_model :@KernelLmx Walk\state_model_to_ref_lmx\of_cell(state 0 slot)
@@ -7238,7 +7238,7 @@ immutable:
                     return: 2
                 if: Walk\state_name_to_ref_lmx\structure_typed(state typed_part) != 0
                     state\wanted := state\want_name
-                    Walk\state_form_to_int\note(state "a place of the TYPE of a Structure")
+                    Walk\state_rule_to_int\refuse(state "a Structure declares no variables of its own TYPE: write a pointer (h :@Holder) or lmx (LMX_grammar :136, LMX_semantics :408)")
                     return: 2
                 if: LowerOut\text_lmx_to_int\add(text typed_part) != 0
                     return: 1
@@ -7375,7 +7375,7 @@ immutable:
                             state\origin := 0
                             if: of_structure != 0
                                 state\wanted := state\want_name
-                                Walk\state_form_to_int\note(state "a place of the TYPE of a Structure")
+                                Walk\state_rule_to_int\refuse(state "a Structure declares no variables of its own TYPE: write a pointer (h :@Holder) or lmx (LMX_grammar :136, LMX_semantics :408)")
                                 return: 1
                             if: header_head = 0 || header_typed = 0 || length(header_typed) = 0U
                                 state\wanted := state\want_name

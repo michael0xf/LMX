@@ -47,3 +47,5 @@ root_block_length	root_block_length.lm2	RootBlockLength\run	refused:15	length of
 root_list_call	root_list_call.lm2	RootList\run	0	a call among the elements of a written list, computed once before the statement
 root_array_literal_call_and	root_array_literal_call_and.lm2	ArrayLiteralCallAnd\run	refused:15	stays: where C decides
 root_array_literal_call_loop	root_array_literal_call_loop.lm2	ArrayLiteralCallLoop\run	refused:15	stays: where C decides
+root_place_local	root_place_local.lm2	RootPlaceLocal\run	refused:11	a Structure declares no variables of its TYPE
+root_place_formal	root_place_formal.lm2	RootPlaceFormal\run	refused:11	a Structure declares no variables of its TYPE

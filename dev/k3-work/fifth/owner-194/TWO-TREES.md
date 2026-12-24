@@ -41,3 +41,10 @@ is looked at, and given back after — by design, so that its names are seen upw
 ## The path is counted from `code_root` (fable_pc's ruling: from the nearest common ancestor): 71 of 71
 HOLE, not mended: code of S (under `sys.translate`) that calls a method of the PROGRAM which has a hidden place, whose owner stands above `code_root` by S's `parent`.
 I have not found or written a case for it, and have not checked what path is written there.
+
+## The hole, read in the l1 (owner-main/tests/owner_root.lm2, on join199)
+The text is `r :int OwnerRoot\Outer\calc()` (with the module's name; `Outer\calc()` alone is refused 15 «name Outer», the same
+without share 1; haiku's text declared `Probe\run` and nothing of it was lowered). sys.translate: no errors. In the l1:
+- R0 takes `lm0_graph :@KernelLmx Thread\item_to_ref_lmx\graph(thread)`, the program's graph ROOT;
+- the path to the hidden place is written `…(…(…(owner_above_to_ref(lm0_graph), 711U), 1U), 0U)`: one step UP first, as from S.
+From the root that step gives 0. So the path and the pointer of this l1 disagree: the path is counted from S, R0 holds the root.

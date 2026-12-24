@@ -231,3 +231,18 @@ numbers\next()`, a declaration executed anew each pass, is 7.7.1's `cycles\itera
 iterator that yields it would call the source anew at every pass.
 **Not settled by any sentence of today: the head line itself** (the order of the item and the source, the word `in`,
 whether the item is a bare name or a declaration). One question to the author, with his old form as the default.
+
+## The author's answer on the head line of `each:` (24 December, in my chat, word for word)
+
+To my three written variants: «Элемент объявлением, по образцу for:: each: (item :int) numbers.»
+**So the form is** `each: (item :int) numbers` and the body under it: two fields on the head line, as `for:` has
+three: the first a declaration of the element in a round group, the second the source.
+**What follows, ours to draw (D), nothing new:**
+- the source is what :1616 and :1620 say: a container (`numbers`), or an iterator given by its reference (`words`)
+  or by an explicit empty call (`words()`); no word `in`;
+- the element's place is declared by that declaration and is `for:`'s first field in every respect: where it
+  lives, what a written value in it means, how the body names it;
+- each pass the next element is stored into it by the ordinary rules of assignment, so an element whose TYPE the
+  declared TYPE does not take is refused as any such assignment is;
+- an iterator ends by its declared `throw: Stop`, which `each` takes; `break`, `continue`, `redo` take its loop.
+Withdrawn with it: my default (the old `each: item in source`). The old specification's forms are history.

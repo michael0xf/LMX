@@ -263,3 +263,7 @@ collection is 3-4 ms (it was 26-38 ms at the end of the run); lookups that ask f
 and answers unchanged. The acceptance: 567 cases pass in his tree; 19 did not run for files his tree lacks. A
 byte-for-byte compare of `sys.toLmx` against the old tool was not made separately; the cases that print it pass.
 Owed: the 19 cases in a whole tree.
+**The count over the whole acceptance (speed, join190, 555 programs; haiku ran it):** 44 programs drop rows; 7 that
+post seemed to ask for dropped ones, and all of those asks were at addresses already given out again to new
+records (his counter never forgot a dropped address); with that mended all 7 ask 0, the control seen. So no holder
+of a dead record's address: the count is 0.

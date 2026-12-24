@@ -1,0 +1,2451 @@
+{
+  "tested": "0681d1bd0a7acc309fb52dd04ec69d279c343669",
+  "kernel": "f9373e0f9aca0db10327c4d558d0f9381bd5d088",
+  "comparison": "../23-Dec-2026/results.json#probes.main",
+  "sha256": {
+    "seed/lmx.c": "4aad70e217f9a4561a0d5d95cc49ef6d27253e2e8c0ccdc1a548450598df761e",
+    "seed/lmx.lmx": "12d00e9100d5cf3ede1a71ae143ad5472993609d2f6dafde5a358d1b7526536b",
+    "tool/lmx.c": "f4a004d325c94d32950fd81b60121fd1d634e4353aae5fef9b619b3ad4546ebc",
+    "tool/lmx.lmx": "972114008f34b47daeeb4606c250bccd3d76db1a2afcef8c46cc78b6607c595c",
+    "table/places_graph/product/lmx": "ae2fc4fff2610efc6c705f5715e153aef33899a4fb7453c17813544530c41004"
+  },
+  "runtime_places_graph": [
+    0,
+    1,
+    0,
+    70,
+    0
+  ],
+  "table": {
+    "array_fill": {
+      "tool": 0,
+      "gcc": 0,
+      "program": 0,
+      "expected": "0"
+    },
+    "array_flat_six": {
+      "tool": 0,
+      "gcc": 0,
+      "program": 0,
+      "expected": "0"
+    },
+    "array_other_type": {
+      "tool": 0,
+      "gcc": 0,
+      "program": 0,
+      "expected": "0"
+    },
+    "array_resized": {
+      "tool": 0,
+      "gcc": 0,
+      "program": 0,
+      "expected": "0"
+    },
+    "array_result": {
+      "tool": 0,
+      "gcc": 0,
+      "program": 0,
+      "expected": "0"
+    },
+    "array_run_length_short": {
+      "tool": 0,
+      "gcc": 0,
+      "program": 134,
+      "expected": "134",
+      "stderr": "lmx: an assignment of an Array: the source has 2 elements, the receiver's written extents make 3\nlmx: the failure interpreter: an Array assignment of a length the receiver does not admit"
+    },
+    "array_shape_parted": {
+      "tool": 0,
+      "gcc": 0,
+      "program": 0,
+      "expected": "0"
+    },
+    "catalogue_calls_start": {
+      "tool": 0,
+      "gcc": 0,
+      "program": 0,
+      "expected": "0"
+    },
+    "catalogue_text": {
+      "tool": 0,
+      "gcc": 0,
+      "program": 0,
+      "expected": "0"
+    },
+    "doc_examples": {
+      "tool": 0,
+      "gcc": 0,
+      "program": 0,
+      "expected": "0",
+      "stdout": [
+        "doc_examples: blocks of html/LMX_grammar.en.md 63",
+        "doc_examples: blocks of html/LMX_semantics.en.md 61",
+        "doc_examples: accepted 124",
+        "doc_examples: refused (red) 0"
+      ]
+    },
+    "interpreter_decimal": {
+      "tool": 0,
+      "gcc": 0,
+      "program": 0,
+      "expected": "0"
+    },
+    "iterate_book": {
+      "tool": 0,
+      "gcc": 0,
+      "program": 0,
+      "expected": "0"
+    },
+    "operator_branches": {
+      "tool": 0,
+      "gcc": 0,
+      "program": 0,
+      "expected": "0"
+    },
+    "parser_set": {
+      "tool": 0,
+      "gcc": 0,
+      "program": 0,
+      "expected": "0"
+    },
+    "places_graph": {
+      "tool": 0,
+      "gcc": 0,
+      "program": 0,
+      "expected": "0"
+    },
+    "post_interpreted": {
+      "tool": 0,
+      "gcc": 0,
+      "program": 0,
+      "expected": "0"
+    },
+    "post_main": {
+      "tool": 0,
+      "gcc": 0,
+      "program": 0,
+      "expected": "0"
+    },
+    "post_native_made": {
+      "tool": 0,
+      "gcc": 0,
+      "program": 0,
+      "expected": "0"
+    },
+    "power_check": {
+      "tool": 0,
+      "gcc": 0,
+      "program": 0,
+      "expected": "0"
+    },
+    "power_real": {
+      "tool": 0,
+      "gcc": 0,
+      "program": 0,
+      "expected": "0"
+    },
+    "power_signs": {
+      "tool": 0,
+      "gcc": 0,
+      "program": 0,
+      "expected": "0"
+    },
+    "reader_check": {
+      "tool": 0,
+      "gcc": 0,
+      "program": 0,
+      "expected": "0",
+      "stdout": [
+        "records 1083",
+        "equal 886",
+        "operations, not compared 0",
+        "leaves the list 0",
+        "refused as expected 197",
+        "wrong 0",
+        "stream",
+        "cases 150",
+        "equal 123",
+        "operations, not compared 0",
+        "leaves the list 0",
+        "refused as expected 27",
+        "wrong 0",
+        "bytes of reader-own-reference.txt 65724",
+        "own",
+        "cases 352",
+        "equal 286",
+        "operations, not compared 0",
+        "leaves the list 0",
+        "refused as expected 66",
+        "wrong 0",
+        "own numbers",
+        "cases 139",
+        "equal 139",
+        "operations, not compared 0",
+        "leaves the list 0",
+        "refused as expected 0",
+        "wrong 0"
+      ]
+    },
+    "refused_test_two_calls": {
+      "tool": 16,
+      "gcc": null,
+      "program": null,
+      "expected": "refused:16",
+      "diagnostic": "tool: text: 0 bytes taken as stored, 4061187 written\ntool: the check of the build positive returned 0: the build stops\ntool: exit 16"
+    },
+    "sqlite_examples": {
+      "tool": 0,
+      "gcc": 0,
+      "program": 0,
+      "expected": "0",
+      "stdout": [
+        "invoice total: 42",
+        "balance after rollback: 50",
+        "snapshot value: 7"
+      ]
+    },
+    "sqlite_purchases": {
+      "tool": 0,
+      "gcc": 0,
+      "program": 0,
+      "expected": "0",
+      "stdout": [
+        "1 tea, 'green' 2.25 4",
+        "2 хлеб 1.50 5000000000",
+        "no such column: colour"
+      ]
+    },
+    "sqlite_two_threads": {
+      "tool": 0,
+      "gcc": 0,
+      "program": 0,
+      "expected": "0",
+      "stdout": [
+        "60 answers, 0 failed, 1830 in all"
+      ]
+    },
+    "test_override_rev": {
+      "tool": 0,
+      "gcc": 0,
+      "program": 3,
+      "expected": "3"
+    },
+    "type_of_value": {
+      "tool": 0,
+      "gcc": 0,
+      "program": 0,
+      "expected": "0"
+    },
+    "unset_locals_65": {
+      "tool": 0,
+      "gcc": 0,
+      "program": 0,
+      "expected": "0"
+    }
+  },
+  "probes": {
+    "axesOpen": {
+      "tool": 11,
+      "gcc": null,
+      "program": null,
+      "changed": true,
+      "previous": {
+        "tool": 0,
+        "gcc": 0,
+        "program": 40
+      },
+      "diagnostic": "the Array does not take that shape: its written extents and the source's differ a\nin Probe\\run\nthe unit as the walk left it is refused by L1Unit: a cast TYPE that is not one system TYPE name is not written in this slice\nat the name cast\ntool: exit 11"
+    },
+    "axis": {
+      "tool": 11,
+      "gcc": null,
+      "program": null,
+      "changed": true,
+      "previous": {
+        "tool": 0,
+        "gcc": 0,
+        "program": 0
+      },
+      "diagnostic": "the Array does not take that shape: its written extents and the source's differ a\nin Probe\\run\nthe unit as the walk left it is refused by L1Unit: a cast TYPE that is not one system TYPE name is not written in this slice\nat the name cast\ntool: exit 11"
+    },
+    "double_same": {
+      "tool": 0,
+      "gcc": 0,
+      "program": 0,
+      "changed": false,
+      "previous": {
+        "tool": 0,
+        "gcc": 0,
+        "program": 0
+      }
+    },
+    "dynamic": {
+      "tool": 0,
+      "gcc": 0,
+      "program": 0,
+      "changed": true,
+      "previous": {
+        "tool": 0,
+        "gcc": 0,
+        "program": 42
+      }
+    },
+    "dynamic_group": {
+      "tool": 0,
+      "gcc": 0,
+      "program": 0,
+      "changed": true,
+      "previous": {
+        "tool": 0,
+        "gcc": 0,
+        "program": 42
+      }
+    },
+    "equal": {
+      "tool": 0,
+      "gcc": 0,
+      "program": 0,
+      "changed": false,
+      "previous": {
+        "tool": 0,
+        "gcc": 0,
+        "program": 0
+      }
+    },
+    "fiveOpen": {
+      "tool": 11,
+      "gcc": null,
+      "program": null,
+      "changed": true,
+      "previous": {
+        "tool": 0,
+        "gcc": 0,
+        "program": 40
+      },
+      "diagnostic": "the Array does not take that shape: its written extents and the source's differ a\nin Probe\\run\nthe unit as the walk left it is refused by L1Unit: a cast TYPE that is not one system TYPE name is not written in this slice\nat the name cast\ntool: exit 11"
+    },
+    "fixed": {
+      "tool": 11,
+      "gcc": null,
+      "program": null,
+      "changed": false,
+      "previous": {
+        "tool": 11,
+        "gcc": null,
+        "program": null
+      },
+      "diagnostic": "the Array does not take that shape: its written extents and the source's differ a\nin Probe\\run\nthe unit as the walk left it is refused by L1Unit: a cast TYPE that is not one system TYPE name is not written in this slice\nat the name cast\ntool: exit 11"
+    },
+    "group": {
+      "tool": 11,
+      "gcc": null,
+      "program": null,
+      "changed": true,
+      "previous": {
+        "tool": 0,
+        "gcc": 0,
+        "program": 42
+      },
+      "diagnostic": "the Array does not take that shape: its written extents and the source's differ a\nin Probe\\run\nthe unit as the walk left it is refused by L1Unit: a cast TYPE that is not one system TYPE name is not written in this slice\nat the name cast\ntool: exit 11"
+    },
+    "growFromEmpty": {
+      "tool": 0,
+      "gcc": 0,
+      "program": 0,
+      "changed": true,
+      "previous": {
+        "tool": 0,
+        "gcc": 0,
+        "program": 51
+      }
+    },
+    "inputThree": {
+      "tool": 0,
+      "gcc": 0,
+      "program": 43,
+      "changed": false,
+      "previous": {
+        "tool": 0,
+        "gcc": 0,
+        "program": 43
+      }
+    },
+    "inputTwo": {
+      "tool": 0,
+      "gcc": 0,
+      "program": 134,
+      "changed": true,
+      "previous": {
+        "tool": 0,
+        "gcc": 0,
+        "program": 43
+      },
+      "stderr": "lmx: an assignment of an Array: the source has 2 elements, the receiver's written extents make 3\nlmx: the failure interpreter: an Array assignment of a length the receiver does not admit"
+    },
+    "localAssign": {
+      "tool": 0,
+      "gcc": 0,
+      "program": 0,
+      "changed": true,
+      "previous": {
+        "tool": 15,
+        "gcc": null,
+        "program": null
+      }
+    },
+    "locals64": {
+      "tool": 0,
+      "gcc": 0,
+      "program": 7,
+      "changed": false,
+      "previous": {
+        "tool": 0,
+        "gcc": 0,
+        "program": 7
+      }
+    },
+    "locals65": {
+      "tool": 0,
+      "gcc": 0,
+      "program": 7,
+      "changed": true,
+      "previous": {
+        "tool": 15,
+        "gcc": null,
+        "program": null
+      }
+    },
+    "locals65ready": {
+      "tool": 0,
+      "gcc": 0,
+      "program": 7,
+      "changed": false,
+      "previous": {
+        "tool": 0,
+        "gcc": 0,
+        "program": 7
+      }
+    },
+    "locals96": {
+      "tool": 0,
+      "gcc": 0,
+      "program": 7,
+      "changed": true,
+      "previous": {
+        "tool": 15,
+        "gcc": null,
+        "program": null
+      }
+    },
+    "number_array": {
+      "tool": 0,
+      "gcc": 0,
+      "program": 0,
+      "changed": true,
+      "previous": {
+        "tool": 0,
+        "gcc": 1,
+        "program": null
+      }
+    },
+    "pairD": {
+      "tool": 0,
+      "gcc": 0,
+      "program": 0,
+      "changed": true,
+      "previous": {
+        "tool": 0,
+        "gcc": 0,
+        "program": 42
+      }
+    },
+    "pairG": {
+      "tool": 11,
+      "gcc": null,
+      "program": null,
+      "changed": true,
+      "previous": {
+        "tool": 0,
+        "gcc": 0,
+        "program": 42
+      },
+      "diagnostic": "the Array does not take that shape: its written extents and the source's differ a\nin Probe\\run\nthe unit as the walk left it is refused by L1Unit: a cast TYPE that is not one system TYPE name is not written in this slice\nat the name cast\ntool: exit 11"
+    },
+    "pairOK": {
+      "tool": 0,
+      "gcc": 0,
+      "program": 0,
+      "changed": false,
+      "previous": {
+        "tool": 0,
+        "gcc": 0,
+        "program": 0
+      }
+    },
+    "pairREV": {
+      "tool": 11,
+      "gcc": null,
+      "program": null,
+      "changed": true,
+      "previous": {
+        "tool": 0,
+        "gcc": 0,
+        "program": 0
+      },
+      "diagnostic": "the Array does not take that shape: its written extents and the source's differ a\nin Probe\\run\nthe unit as the walk left it is refused by L1Unit: a cast TYPE that is not one system TYPE name is not written in this slice\nat the name cast\ntool: exit 11"
+    },
+    "pairS": {
+      "tool": 11,
+      "gcc": null,
+      "program": null,
+      "changed": false,
+      "previous": {
+        "tool": 11,
+        "gcc": null,
+        "program": null
+      },
+      "diagnostic": "the Array does not take that shape: its written extents and the source's differ a\nin Probe\\run\nthe unit as the walk left it is refused by L1Unit: a cast TYPE that is not one system TYPE name is not written in this slice\nat the name cast\ntool: exit 11"
+    },
+    "reqNegative": {
+      "tool": 16,
+      "gcc": null,
+      "program": null,
+      "changed": true,
+      "previous": {
+        "tool": 0,
+        "gcc": 0,
+        "program": 3
+      },
+      "diagnostic": "tool: text: 0 bytes taken as stored, 4060753 written\ntool: the check of the build positive returned -1: the build stops\ntool: exit 16"
+    },
+    "reqOne": {
+      "tool": 0,
+      "gcc": 0,
+      "program": 3,
+      "changed": false,
+      "previous": {
+        "tool": 0,
+        "gcc": 0,
+        "program": 3
+      }
+    },
+    "reqTwo": {
+      "tool": 16,
+      "gcc": null,
+      "program": null,
+      "changed": true,
+      "previous": {
+        "tool": 0,
+        "gcc": 0,
+        "program": 3
+      },
+      "diagnostic": "tool: text: 0 bytes taken as stored, 4060752 written\ntool: the check of the build positive returned 2: the build stops\ntool: exit 16"
+    },
+    "reqZero": {
+      "tool": 16,
+      "gcc": null,
+      "program": null,
+      "changed": false,
+      "previous": {
+        "tool": 16,
+        "gcc": null,
+        "program": null
+      },
+      "diagnostic": "tool: text: 0 bytes taken as stored, 4060752 written\ntool: the check of the build positive returned 0: the build stops\ntool: exit 16"
+    },
+    "shortDecl": {
+      "tool": 11,
+      "gcc": null,
+      "program": null,
+      "changed": true,
+      "previous": {
+        "tool": 0,
+        "gcc": 0,
+        "program": 44
+      },
+      "diagnostic": "an Array of a written shape takes exactly the count of its extents a\nin Probe\\run\nthe unit as the walk left it is refused by L1Unit: a cast TYPE that is not one system TYPE name is not written in this slice\nat the name cast\ntool: exit 11"
+    },
+    "shortInput": {
+      "tool": 11,
+      "gcc": null,
+      "program": null,
+      "changed": true,
+      "previous": {
+        "tool": 0,
+        "gcc": 0,
+        "program": 129
+      },
+      "diagnostic": "an Array of a written shape takes exactly the count of its extents a\nin Probe\\run\nthe unit as the walk left it is refused by L1Unit: a cast TYPE that is not one system TYPE name is not written in this slice\nat the name cast\ntool: exit 11"
+    },
+    "shortSingle": {
+      "tool": 11,
+      "gcc": null,
+      "program": null,
+      "changed": true,
+      "previous": {
+        "tool": 0,
+        "gcc": 0,
+        "program": 0
+      },
+      "diagnostic": "the Array does not take that shape: its written extents and the source's differ a\nin Probe\\run\nthe unit as the walk left it is refused by L1Unit: a cast TYPE that is not one system TYPE name is not written in this slice\nat the name cast\ntool: exit 11"
+    },
+    "shrink": {
+      "tool": 0,
+      "gcc": 0,
+      "program": 0,
+      "changed": true,
+      "previous": {
+        "tool": 0,
+        "gcc": 0,
+        "program": 43
+      }
+    },
+    "shrinkElements": {
+      "tool": 0,
+      "gcc": 0,
+      "program": 0,
+      "changed": true,
+      "previous": {
+        "tool": 0,
+        "gcc": 0,
+        "program": 43
+      }
+    },
+    "sixFlat": {
+      "tool": 0,
+      "gcc": 0,
+      "program": 46,
+      "changed": false,
+      "previous": {
+        "tool": 0,
+        "gcc": 0,
+        "program": 46
+      }
+    },
+    "sixOpen": {
+      "tool": 0,
+      "gcc": 0,
+      "program": 46,
+      "changed": true,
+      "previous": {
+        "tool": 0,
+        "gcc": 0,
+        "program": 40
+      }
+    },
+    "testnegative": {
+      "tool": 16,
+      "gcc": null,
+      "program": null,
+      "changed": true,
+      "previous": {
+        "tool": 0,
+        "gcc": 0,
+        "program": 3
+      },
+      "diagnostic": "tool: text: 0 bytes taken as stored, 4060769 written\ntool: the check of the build positive returned -1: the build stops\ntool: exit 16"
+    },
+    "testoverrev": {
+      "tool": 0,
+      "gcc": 0,
+      "program": 3,
+      "changed": true,
+      "previous": {
+        "tool": 16,
+        "gcc": null,
+        "program": null
+      }
+    },
+    "testoverride": {
+      "tool": 16,
+      "gcc": null,
+      "program": null,
+      "changed": true,
+      "previous": {
+        "tool": 0,
+        "gcc": 0,
+        "program": 0
+      },
+      "diagnostic": "tool: text: 0 bytes taken as stored, 4060773 written\ntool: the check of the build positive returned 0: the build stops\ntool: exit 16"
+    },
+    "testpass": {
+      "tool": 0,
+      "gcc": 0,
+      "program": 3,
+      "changed": false,
+      "previous": {
+        "tool": 0,
+        "gcc": 0,
+        "program": 3
+      }
+    },
+    "testtwo": {
+      "tool": 16,
+      "gcc": null,
+      "program": null,
+      "changed": true,
+      "previous": {
+        "tool": 0,
+        "gcc": 0,
+        "program": 3
+      },
+      "diagnostic": "tool: text: 0 bytes taken as stored, 4060768 written\ntool: the check of the build positive returned 2: the build stops\ntool: exit 16"
+    },
+    "testzero": {
+      "tool": 16,
+      "gcc": null,
+      "program": null,
+      "changed": false,
+      "previous": {
+        "tool": 16,
+        "gcc": null,
+        "program": null
+      },
+      "diagnostic": "tool: text: 0 bytes taken as stored, 4060768 written\ntool: the check of the build positive returned 0: the build stops\ntool: exit 16"
+    },
+    "twoChecks": {
+      "tool": 16,
+      "gcc": null,
+      "program": null,
+      "changed": false,
+      "previous": {
+        "tool": 16,
+        "gcc": null,
+        "program": null
+      },
+      "diagnostic": "tool: text: 0 bytes taken as stored, 4060869 written\ntool: the check of the build alwaysZero returned 0: the build stops\ntool: exit 16"
+    },
+    "type": {
+      "tool": 0,
+      "gcc": 0,
+      "program": 0,
+      "changed": true,
+      "previous": {
+        "tool": 0,
+        "gcc": 0,
+        "program": 27
+      }
+    },
+    "typeBytes": {
+      "tool": 0,
+      "gcc": 0,
+      "program": 0,
+      "changed": true,
+      "previous": {
+        "tool": 0,
+        "gcc": 0,
+        "program": 28
+      }
+    },
+    "wideFromScalar": {
+      "tool": 0,
+      "gcc": 0,
+      "program": 0,
+      "changed": true,
+      "previous": {
+        "tool": 0,
+        "gcc": 1,
+        "program": null
+      }
+    }
+  },
+  "reads": {
+    "watch-long-absent": {
+      "programOpens": 1,
+      "lmx.c": "a027502f85aefeb78645f23c723b5e3a7ce40f8f6fef7f3312b6fb48215e0683",
+      "lmx.lmx": "8aeb75934fd60ddbc01b60d014d3717ef0c56f14e6d75ba29c847c39f36ff793"
+    },
+    "watch-long-plus": {
+      "programOpens": 1,
+      "lmx.c": "a027502f85aefeb78645f23c723b5e3a7ce40f8f6fef7f3312b6fb48215e0683",
+      "lmx.lmx": "8aeb75934fd60ddbc01b60d014d3717ef0c56f14e6d75ba29c847c39f36ff793"
+    },
+    "watch-long-same": {
+      "programOpens": 1,
+      "lmx.c": "a027502f85aefeb78645f23c723b5e3a7ce40f8f6fef7f3312b6fb48215e0683",
+      "lmx.lmx": "8aeb75934fd60ddbc01b60d014d3717ef0c56f14e6d75ba29c847c39f36ff793"
+    },
+    "watch-short-absent": {
+      "programOpens": 1,
+      "lmx.c": "a027502f85aefeb78645f23c723b5e3a7ce40f8f6fef7f3312b6fb48215e0683",
+      "lmx.lmx": "8aeb75934fd60ddbc01b60d014d3717ef0c56f14e6d75ba29c847c39f36ff793"
+    },
+    "watch-short-plus": {
+      "programOpens": 1,
+      "lmx.c": "a027502f85aefeb78645f23c723b5e3a7ce40f8f6fef7f3312b6fb48215e0683",
+      "lmx.lmx": "8aeb75934fd60ddbc01b60d014d3717ef0c56f14e6d75ba29c847c39f36ff793"
+    },
+    "watch-short-same": {
+      "programOpens": 1,
+      "lmx.c": "a027502f85aefeb78645f23c723b5e3a7ce40f8f6fef7f3312b6fb48215e0683",
+      "lmx.lmx": "8aeb75934fd60ddbc01b60d014d3717ef0c56f14e6d75ba29c847c39f36ff793"
+    }
+  },
+  "rows_watch": [
+    {
+      "lmx.lmx": "be25786a087074179d225c3e999875827841c7fb7cbc6b0aa593c3fe9c2030fd",
+      "lmx.c": "46a6341c32d5ab918f22f8da1aa61481109febc99945ccbe1727620c4444faba",
+      "lmx.rows": "e994c2b60dc22ffedb4ff9421685863214dce8178cb69d4df82520acfff87d1e",
+      "how": "same",
+      "nodes": 9,
+      "extraReported": [],
+      "extraGraph": false,
+      "staleFiles": 0
+    },
+    {
+      "lmx.lmx": "be25786a087074179d225c3e999875827841c7fb7cbc6b0aa593c3fe9c2030fd",
+      "lmx.c": "46a6341c32d5ab918f22f8da1aa61481109febc99945ccbe1727620c4444faba",
+      "lmx.rows": "2c1fa1ccee727d689915c407d210637ce01b0fed178a8427125a25fc0bf580e1",
+      "how": "plus",
+      "nodes": 11,
+      "extraReported": [
+        {
+          "name": "ExtraForSecondRead"
+        }
+      ],
+      "extraGraph": false,
+      "staleFiles": 0
+    }
+  ],
+  "application": {
+    "original": {
+      "source_hash": "90d763656f87b843c3f85c9ff5a7602dc7ed84bbb9b9ad8a7149170cae60665a",
+      "database_hash": {
+        "result": "passed",
+        "staleFiles": 0,
+        "items": [
+          {
+            "path": "sources/program.lm2",
+            "sha256": "90d763656f87b843c3f85c9ff5a7602dc7ed84bbb9b9ad8a7149170cae60665a"
+          }
+        ],
+        "producerSha256": "a759e1521d708759cbad94a23c848f8919178aa9fee64b1c51ca3e5887173c8b"
+      },
+      "value": {
+        "result": "passed",
+        "staleFiles": 0,
+        "items": [
+          {
+            "value": "23"
+          }
+        ],
+        "producerSha256": "a759e1521d708759cbad94a23c848f8919178aa9fee64b1c51ca3e5887173c8b"
+      },
+      "edge": {
+        "result": "passed",
+        "stale": false,
+        "items": [
+          {
+            "method": "Cart\\total",
+            "callee": "Apples\\count",
+            "sites": 1
+          }
+        ],
+        "matched": [
+          "Cart\\total"
+        ],
+        "producerSha256": "a759e1521d708759cbad94a23c848f8919178aa9fee64b1c51ca3e5887173c8b"
+      }
+    },
+    "version_check": [
+      {
+        "start": 3,
+        "before": 17,
+        "error": "UNIQUE constraint failed: node.file, node.id",
+        "after": 17,
+        "finish": 3
+      },
+      {
+        "start": 2,
+        "before": 17,
+        "error": "UNIQUE constraint failed: node.file, node.id",
+        "after": 0,
+        "finish": 3
+      }
+    ],
+    "fixture": {
+      "sample": [
+        [
+          "00_validate",
+          "rows",
+          0,
+          0,
+          true
+        ],
+        [
+          "01_publication",
+          "snapshot",
+          "fixture-snapshot-1",
+          "fixture-snapshot-1",
+          true
+        ],
+        [
+          "01_publication",
+          "basis",
+          "compile-input",
+          "compile-input",
+          true
+        ],
+        [
+          "02_name",
+          "keys",
+          [
+            "n:total"
+          ],
+          [
+            "n:total"
+          ],
+          true
+        ],
+        [
+          "02_name",
+          "keys",
+          [],
+          [],
+          true
+        ],
+        [
+          "03_type",
+          "keys",
+          [
+            "n:acc",
+            "n:value3",
+            "n:value5"
+          ],
+          [
+            "n:acc",
+            "n:value3",
+            "n:value5"
+          ],
+          true
+        ],
+        [
+          "04_callers",
+          "callers",
+          [
+            "n:total",
+            "n:callback"
+          ],
+          [
+            "n:total",
+            "n:callback"
+          ],
+          true
+        ],
+        [
+          "04_callers",
+          "evidence",
+          [
+            "resolved-for-this-compilation",
+            "runtime-observed"
+          ],
+          [
+            "resolved-for-this-compilation",
+            "runtime-observed"
+          ],
+          true
+        ],
+        [
+          "05_callees",
+          "callees",
+          [
+            "n:reduce",
+            null
+          ],
+          [
+            "n:reduce",
+            null
+          ],
+          true
+        ],
+        [
+          "05_callees",
+          "evidence",
+          [
+            "resolved-for-this-compilation",
+            "dynamic-unresolved"
+          ],
+          [
+            "resolved-for-this-compilation",
+            "dynamic-unresolved"
+          ],
+          true
+        ],
+        [
+          "06_impact",
+          "keys",
+          [
+            "n:reduce",
+            "n:test",
+            "n:total"
+          ],
+          [
+            "n:reduce",
+            "n:test",
+            "n:total"
+          ],
+          true
+        ],
+        [
+          "06_impact",
+          "unresolved_count",
+          1,
+          1,
+          true
+        ],
+        [
+          "07_native_exports",
+          "entries",
+          [
+            "lmx_total_fixture"
+          ],
+          [
+            "lmx_total_fixture"
+          ],
+          true
+        ],
+        [
+          "07_native_exports",
+          "native_state",
+          "not-linked",
+          "not-linked",
+          true
+        ],
+        [
+          "08_related_tests",
+          "tests",
+          [
+            "n:test"
+          ],
+          [
+            "n:test"
+          ],
+          true
+        ],
+        [
+          "08_related_tests",
+          "status",
+          "not-run",
+          "not-run",
+          true
+        ],
+        [
+          "09_documentation",
+          "subjects",
+          [
+            "n:total"
+          ],
+          [
+            "n:total"
+          ],
+          true
+        ],
+        [
+          "10_ordered_fields",
+          "names",
+          [
+            "value",
+            "value",
+            "value",
+            null
+          ],
+          [
+            "value",
+            "value",
+            "value",
+            null
+          ],
+          true
+        ],
+        [
+          "10_ordered_fields",
+          "targets",
+          [
+            "n:value3",
+            "n:value5",
+            "n:value3",
+            null
+          ],
+          [
+            "n:value3",
+            "n:value5",
+            "n:value3",
+            null
+          ],
+          true
+        ],
+        [
+          "10_ordered_fields",
+          "ordinals",
+          [
+            0,
+            1,
+            2,
+            3
+          ],
+          [
+            0,
+            1,
+            2,
+            3
+          ],
+          true
+        ],
+        [
+          "10_ordered_fields",
+          "slot_kinds",
+          [
+            "node",
+            "node",
+            "node",
+            "null-slot"
+          ],
+          [
+            "node",
+            "node",
+            "node",
+            "null-slot"
+          ],
+          true
+        ],
+        [
+          "10_ordered_fields",
+          "names",
+          [
+            "shared"
+          ],
+          [
+            "shared"
+          ],
+          true
+        ],
+        [
+          "10_ordered_fields",
+          "targets",
+          [
+            "n:shared"
+          ],
+          [
+            "n:shared"
+          ],
+          true
+        ],
+        [
+          "10_ordered_fields",
+          "ordinals",
+          [
+            0
+          ],
+          [
+            0
+          ],
+          true
+        ],
+        [
+          "10_ordered_fields",
+          "realparents",
+          [
+            "n:root"
+          ],
+          [
+            "n:root"
+          ],
+          true
+        ],
+        [
+          "11_signatures",
+          "rows",
+          6,
+          6,
+          true
+        ],
+        [
+          "11_signatures",
+          "default_lmx",
+          "int: initial 0",
+          "int: initial 0",
+          true
+        ],
+        [
+          "12_unresolved",
+          "facts",
+          [
+            "r:total-dynamic"
+          ],
+          [
+            "r:total-dynamic"
+          ],
+          true
+        ],
+        [
+          "13_graph_cycle",
+          "cycle",
+          1,
+          1,
+          true
+        ],
+        [
+          "13_graph_cycle",
+          "cycle",
+          0,
+          0,
+          true
+        ],
+        [
+          "14_admit_key",
+          "admission_status",
+          "ok",
+          "ok",
+          true
+        ],
+        [
+          "14_admit_key",
+          "admission_status",
+          "catalogue-stale",
+          "catalogue-stale",
+          true
+        ],
+        [
+          "14_admit_key",
+          "admission_status",
+          "catalogue-key-not-found",
+          "catalogue-key-not-found",
+          true
+        ],
+        [
+          "14_admit_key",
+          "admission_status",
+          "catalogue-snapshot-required",
+          "catalogue-snapshot-required",
+          true
+        ]
+      ],
+      "same_sql_on_application": [
+        [
+          "00_validate",
+          "no such table: lmx_catalogue"
+        ],
+        [
+          "01_publication",
+          "no such table: lmx_catalogue"
+        ],
+        [
+          "02_name",
+          "no such table: lmx_catalogue"
+        ],
+        [
+          "02_name",
+          "no such table: lmx_catalogue"
+        ],
+        [
+          "03_type",
+          "no such table: lmx_catalogue"
+        ],
+        [
+          "04_callers",
+          "no such table: lmx_catalogue"
+        ],
+        [
+          "05_callees",
+          "no such table: lmx_catalogue"
+        ],
+        [
+          "06_impact",
+          "no such table: lmx_catalogue"
+        ],
+        [
+          "07_native_exports",
+          "no such table: lmx_catalogue"
+        ],
+        [
+          "08_related_tests",
+          "no such table: lmx_catalogue"
+        ],
+        [
+          "09_documentation",
+          "no such table: lmx_catalogue"
+        ],
+        [
+          "10_ordered_fields",
+          "no such table: lmx_catalogue"
+        ],
+        [
+          "10_ordered_fields",
+          "no such table: lmx_catalogue"
+        ],
+        [
+          "11_signatures",
+          "no such table: lmx_catalogue"
+        ],
+        [
+          "12_unresolved",
+          "no such table: lmx_catalogue"
+        ],
+        [
+          "13_graph_cycle",
+          "no such table: lmx_catalogue"
+        ],
+        [
+          "13_graph_cycle",
+          "no such table: lmx_catalogue"
+        ],
+        [
+          "14_admit_key",
+          "no such table: lmx_catalogue"
+        ],
+        [
+          "14_admit_key",
+          "no such table: lmx_catalogue"
+        ],
+        [
+          "14_admit_key",
+          "no such table: lmx_catalogue"
+        ],
+        [
+          "14_admit_key",
+          "no such table: lmx_catalogue"
+        ]
+      ]
+    },
+    "current": {
+      "exact": {
+        "result": "passed",
+        "staleFiles": 0,
+        "items": [
+          {
+            "file": "sources/program.lm2",
+            "path": [
+              "Cart",
+              "total"
+            ],
+            "places": [
+              1,
+              1
+            ],
+            "kind": "frame",
+            "name": "total",
+            "type": "",
+            "value": "",
+            "resolved": false
+          }
+        ],
+        "producerSha256": "a759e1521d708759cbad94a23c848f8919178aa9fee64b1c51ca3e5887173c8b"
+      },
+      "case": {
+        "result": "passed",
+        "staleFiles": 0,
+        "items": [],
+        "producerSha256": "a759e1521d708759cbad94a23c848f8919178aa9fee64b1c51ca3e5887173c8b"
+      },
+      "caller": {
+        "result": "passed",
+        "stale": false,
+        "items": [
+          {
+            "method": "Apples\\count",
+            "caller": "Cart\\total",
+            "sites": 1
+          }
+        ],
+        "matched": [
+          "Apples\\count"
+        ],
+        "producerSha256": "a759e1521d708759cbad94a23c848f8919178aa9fee64b1c51ca3e5887173c8b"
+      },
+      "type": {
+        "result": "passed",
+        "staleFiles": 0,
+        "items": [
+          {
+            "n": 0
+          }
+        ],
+        "producerSha256": "a759e1521d708759cbad94a23c848f8919178aa9fee64b1c51ca3e5887173c8b"
+      },
+      "int_atoms": {
+        "result": "passed",
+        "staleFiles": 0,
+        "items": [
+          {
+            "n": 2
+          }
+        ],
+        "producerSha256": "a759e1521d708759cbad94a23c848f8919178aa9fee64b1c51ca3e5887173c8b"
+      },
+      "order": {
+        "result": "passed",
+        "staleFiles": 0,
+        "items": [
+          {
+            "idx": 0,
+            "name": "return"
+          },
+          {
+            "idx": 1,
+            "name": "total"
+          }
+        ],
+        "producerSha256": "a759e1521d708759cbad94a23c848f8919178aa9fee64b1c51ca3e5887173c8b"
+      },
+      "symbol": {
+        "result": "notRun",
+        "message": "needs the translator's C names: they are not rows of the catalogue"
+      }
+    },
+    "editAfter": {
+      "source_hash": "0113b140ec2f9ba07906c4c9c7b86f608180256cfaea771e51a6d19f42491906",
+      "database_hash": {
+        "result": "passed",
+        "staleFiles": 1,
+        "items": [
+          {
+            "path": "sources/program.lm2",
+            "sha256": "90d763656f87b843c3f85c9ff5a7602dc7ed84bbb9b9ad8a7149170cae60665a"
+          }
+        ],
+        "producerSha256": "a759e1521d708759cbad94a23c848f8919178aa9fee64b1c51ca3e5887173c8b"
+      },
+      "value": {
+        "result": "passed",
+        "staleFiles": 1,
+        "items": [
+          {
+            "value": "23"
+          }
+        ],
+        "producerSha256": "a759e1521d708759cbad94a23c848f8919178aa9fee64b1c51ca3e5887173c8b"
+      },
+      "edge": {
+        "result": "passed",
+        "stale": true,
+        "items": [
+          {
+            "method": "Cart\\total",
+            "callee": "Apples\\count",
+            "sites": 1
+          }
+        ],
+        "matched": [
+          "Cart\\total"
+        ],
+        "producerSha256": "a759e1521d708759cbad94a23c848f8919178aa9fee64b1c51ca3e5887173c8b"
+      }
+    },
+    "editBefore": {
+      "source_hash": "0113b140ec2f9ba07906c4c9c7b86f608180256cfaea771e51a6d19f42491906",
+      "database_hash": {
+        "result": "passed",
+        "staleFiles": 0,
+        "items": [
+          {
+            "path": "sources/program.lm2",
+            "sha256": "0113b140ec2f9ba07906c4c9c7b86f608180256cfaea771e51a6d19f42491906"
+          }
+        ],
+        "producerSha256": "a759e1521d708759cbad94a23c848f8919178aa9fee64b1c51ca3e5887173c8b"
+      },
+      "value": {
+        "result": "passed",
+        "staleFiles": 0,
+        "items": [
+          {
+            "value": "23"
+          }
+        ],
+        "producerSha256": "a759e1521d708759cbad94a23c848f8919178aa9fee64b1c51ca3e5887173c8b"
+      },
+      "edge": {
+        "result": "passed",
+        "stale": false,
+        "items": [
+          {
+            "method": "Cart\\total",
+            "callee": "Apples\\count",
+            "sites": 1
+          }
+        ],
+        "matched": [
+          "Cart\\total"
+        ],
+        "producerSha256": "a759e1521d708759cbad94a23c848f8919178aa9fee64b1c51ca3e5887173c8b"
+      }
+    }
+  },
+  "catalog_cross": {
+    "index": {
+      "data_groups": 22292,
+      "default_choices": 84,
+      "entries": 32707,
+      "package_files": 26,
+      "prefixed_aliases": 162,
+      "source_candidates": 33256,
+      "unavailable": 549
+    },
+    "availability": {
+      "declared_source_profile_not_link_checked": 28087,
+      "not_built_in_target_graphics_api": 3360,
+      "outside_selected_profile": 517,
+      "header_declaration_build_subset_review": 97,
+      "selected_cpu_symbol_observed": 213,
+      "event_loop_header_adapter": 107,
+      "header_only_not_in_selected_sokol_target": 83,
+      "application_implementation_required": 146,
+      "explicit_instrumentation_target": 5,
+      "outside_selected_portable_profile": 68,
+      "not_built_tls_profile": 7,
+      "outside_selected_tensor_profile": 8,
+      "native_selected_profile_link_checked": 7,
+      "outside_selected_header_facade": 2
+    },
+    "distinct_components": 181,
+    "id_join": 32707,
+    "no_binding": 22263,
+    "unavailable_join": 549,
+    "adapters_files": 26,
+    "sqlite": {
+      "rows": 359,
+      "unique_symbols": 359,
+      "active_calls": [
+        "sqlite3_backup_finish",
+        "sqlite3_backup_init",
+        "sqlite3_backup_step",
+        "sqlite3_bind_double",
+        "sqlite3_bind_int",
+        "sqlite3_bind_int64",
+        "sqlite3_bind_text",
+        "sqlite3_changes",
+        "sqlite3_close",
+        "sqlite3_column_count",
+        "sqlite3_column_double",
+        "sqlite3_column_int",
+        "sqlite3_column_int64",
+        "sqlite3_column_text",
+        "sqlite3_column_type",
+        "sqlite3_errcode",
+        "sqlite3_errmsg",
+        "sqlite3_exec",
+        "sqlite3_finalize",
+        "sqlite3_get_autocommit",
+        "sqlite3_open",
+        "sqlite3_prepare_v2",
+        "sqlite3_reset",
+        "sqlite3_step"
+      ],
+      "active_overlap": [
+        "sqlite3_backup_finish",
+        "sqlite3_backup_init",
+        "sqlite3_backup_step",
+        "sqlite3_bind_double",
+        "sqlite3_bind_int",
+        "sqlite3_bind_int64",
+        "sqlite3_bind_text",
+        "sqlite3_changes",
+        "sqlite3_close",
+        "sqlite3_column_count",
+        "sqlite3_column_double",
+        "sqlite3_column_int",
+        "sqlite3_column_int64",
+        "sqlite3_column_text",
+        "sqlite3_column_type",
+        "sqlite3_errcode",
+        "sqlite3_errmsg",
+        "sqlite3_exec",
+        "sqlite3_finalize",
+        "sqlite3_get_autocommit",
+        "sqlite3_open",
+        "sqlite3_prepare_v2",
+        "sqlite3_reset",
+        "sqlite3_step"
+      ],
+      "active_other": [],
+      "db_calls": 359
+    },
+    "text_checks": {
+      "exact_header": 32707,
+      "native_symbol_near": 32707
+    },
+    "operators": {
+      "names": 216,
+      "variants": 228,
+      "public": 216,
+      "same_names": true,
+      "source_checks": {
+        "exists": 228,
+        "sha_matches": 228,
+        "literal_target_line": 228
+      },
+      "source_kinds": {
+        "BODY_WITH_BRIDGE": 228
+      }
+    }
+  },
+  "host_import": {
+    "status": "HOST_SQLITE_CATALOG_PASS",
+    "table": "adapters",
+    "snapshot_id": "d71b8366de34d7f579aee5b2559f78531a133ea6b8cce15cefcc12aa55159ad9",
+    "source_digest": "356beb1864f5a1a7aa456a309319c70b9812008a444fe5e94cb007c81b3f7662",
+    "counts": {
+      "files": 1481,
+      "components": 181,
+      "symbols": 54970,
+      "parameters": 141770,
+      "types": 10854,
+      "type_uses": 178594,
+      "headers": 1596,
+      "adapter_plans": 54970,
+      "callable_adapter_plans": 33256,
+      "adapter_parameters": 196740,
+      "abi_descriptors": 11058,
+      "facts": 393661
+    },
+    "coverage": {
+      "scope": "canonical generated C API metadata plus exact LMX source files",
+      "source_bytes": "complete",
+      "api_metadata_fields": "complete",
+      "source_code_ast": "unavailable",
+      "runtime_graph": "unavailable",
+      "metadata_search_graph": "partial: component/entry/parameter order only",
+      "execution": "NOT_RUN",
+      "reader": "existing build_c_catalog.NativeReader",
+      "component_filter": null,
+      "adapter_plans_requested": true,
+      "reader_sha256": "a977b75700ebe56f59f675a44d2347cff56b6f0aef5f49010297c50341a458f6",
+      "importer_sha256": "aa1f84f0be3f906fadd088e114a3cee31848883ede105e17ac5b13cebdf258d2"
+    },
+    "sqlite_version": "3.55.0",
+    "integrity_check": "ok",
+    "foreign_key_check": "ok",
+    "database_bytes": 1153421312,
+    "adapter_plan_roundtrip": "PASS_ALL_FIELDS",
+    "lmx_execution": "NOT_RUN",
+    "native_c_bridge_execution": "separate report"
+  },
+  "native": {
+    "status": "NATIVE_SQLITE_C99_PASS",
+    "assertions": 104,
+    "failures": 0,
+    "sqlite_version": "3.54.1",
+    "lmx_execution": "NOT_RUN",
+    "compiler": "C99 -Wall -Wextra -Werror (gate/probe)",
+    "sqlite_source_sha256": "0c657666d819f261cc4007526ad57e1669de9949df7a8ea847aa284a2bf0ee52",
+    "gate_sha256": "6474c84da59ec179a9c767ee4a1b43e9a695a04ea5c24bcb1de44b703314e46e",
+    "schema_sha256": "e9c18b7d64533a66fc0df969c1666cf59b212d9116e5843e5ed1616d77970440",
+    "inputs_sha256": {
+      "third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c": "0c657666d819f261cc4007526ad57e1669de9949df7a8ea847aa284a2bf0ee52",
+      "third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h": "d6c84557261893439b341d2e6c35187ae3ea24fbfd843ad94616f72d89242b8c",
+      "docs/core_catalog/bridge/lmx_catalog_bridge.c": "50c0d9cae50c36ecd05a6a6bf9f2ecd34d98a0405b492ba3900eea69300f97d2",
+      "docs/core_catalog/bridge/lmx_catalog_bridge.h": "d94bb21cff01ef1da2aae27a067c7bb68bb71cfe0f792d6b7f210e90bfb1c53c",
+      "docs/core_catalog/sqlite_catalog/native/sqlite_catalog.c": "6474c84da59ec179a9c767ee4a1b43e9a695a04ea5c24bcb1de44b703314e46e",
+      "docs/core_catalog/sqlite_catalog/native/sqlite_catalog.h": "8491ce99e9191ac078d615378307dc4b48f17ec61f2346713d31db85958085dc",
+      "docs/core_catalog/sqlite_catalog/native/schema_generated.inc": "5306f37cbbe12192f5235d762fb05559d39e02bd6ce944cd6a449c6badf92c7b",
+      "docs/core_catalog/sqlite_catalog/schema.sql": "e9c18b7d64533a66fc0df969c1666cf59b212d9116e5843e5ed1616d77970440",
+      "docs/core_catalog/sqlite_catalog/validation/native_probe.c": "85bc08a8c7e4e418f34a95a8e192c76e7130e1f5f67624d91da02bef8fc8147c"
+    }
+  },
+  "readers": {
+    "bindings": [
+      {
+        "file": "docs/core_catalog/bindings/archive.lm2",
+        "code": 0,
+        "nodes": 48718
+      },
+      {
+        "file": "docs/core_catalog/bindings/astro.lm2",
+        "code": 0,
+        "nodes": 13065
+      },
+      {
+        "file": "docs/core_catalog/bindings/audio.lm2",
+        "code": 0,
+        "nodes": 189013
+      },
+      {
+        "file": "docs/core_catalog/bindings/code.lm2",
+        "code": 0,
+        "nodes": 11578
+      },
+      {
+        "file": "docs/core_catalog/bindings/control.lm2",
+        "code": 0,
+        "nodes": 113
+      },
+      {
+        "file": "docs/core_catalog/bindings/crypto.lm2",
+        "code": 0,
+        "nodes": 81567
+      },
+      {
+        "file": "docs/core_catalog/bindings/db.lm2",
+        "code": 0,
+        "nodes": 100592
+      },
+      {
+        "file": "docs/core_catalog/bindings/document.lm2",
+        "code": 0,
+        "nodes": 391657
+      },
+      {
+        "file": "docs/core_catalog/bindings/fs.lm2",
+        "code": 0,
+        "nodes": 13718
+      },
+      {
+        "file": "docs/core_catalog/bindings/geo.lm2",
+        "code": 0,
+        "nodes": 17420
+      },
+      {
+        "file": "docs/core_catalog/bindings/hash.lm2",
+        "code": 0,
+        "nodes": 9033
+      },
+      {
+        "file": "docs/core_catalog/bindings/image.lm2",
+        "code": 0,
+        "nodes": 266736
+      },
+      {
+        "file": "docs/core_catalog/bindings/io.lm2",
+        "code": 0,
+        "nodes": 16063
+      },
+      {
+        "file": "docs/core_catalog/bindings/math.lm2",
+        "code": 0,
+        "nodes": 147611
+      },
+      {
+        "file": "docs/core_catalog/bindings/ml.lm2",
+        "code": 0,
+        "nodes": 26499
+      },
+      {
+        "file": "docs/core_catalog/bindings/net.lm2",
+        "code": 0,
+        "nodes": 105450
+      },
+      {
+        "file": "docs/core_catalog/bindings/number.lm2",
+        "code": 0,
+        "nodes": 65117
+      },
+      {
+        "file": "docs/core_catalog/bindings/orbit.lm2",
+        "code": 0,
+        "nodes": 865
+      },
+      {
+        "file": "docs/core_catalog/bindings/os.lm2",
+        "code": 0,
+        "nodes": 43444
+      },
+      {
+        "file": "docs/core_catalog/bindings/random.lm2",
+        "code": 0,
+        "nodes": 13179
+      },
+      {
+        "file": "docs/core_catalog/bindings/sensor.lm2",
+        "code": 0,
+        "nodes": 3409
+      },
+      {
+        "file": "docs/core_catalog/bindings/seq.lm2",
+        "code": 0,
+        "nodes": 23590
+      },
+      {
+        "file": "docs/core_catalog/bindings/standard.lm2",
+        "code": 0,
+        "nodes": 431
+      },
+      {
+        "file": "docs/core_catalog/bindings/tensor.lm2",
+        "code": 0,
+        "nodes": 8364
+      },
+      {
+        "file": "docs/core_catalog/bindings/text.lm2",
+        "code": 0,
+        "nodes": 37923
+      },
+      {
+        "file": "docs/core_catalog/bindings/ui.lm2",
+        "code": 0,
+        "nodes": 49761
+      },
+      {
+        "file": "docs/core_catalog/bindings/video.lm2",
+        "code": 0,
+        "nodes": 12865
+      }
+    ],
+    "core": [
+      {
+        "file": "docs/core_catalog/core/array_expression_forms.lmx",
+        "code": 0,
+        "nodes": 745
+      },
+      {
+        "file": "docs/core_catalog/core/inventory.lmx",
+        "code": 0,
+        "nodes": 8656
+      },
+      {
+        "file": "docs/core_catalog/core/kernel_bridges.lmx",
+        "code": 0,
+        "nodes": 203
+      },
+      {
+        "file": "docs/core_catalog/core/language_forms.lmx",
+        "code": 0,
+        "nodes": 213
+      },
+      {
+        "file": "docs/core_catalog/core/profile_roles.lmx",
+        "code": 0,
+        "nodes": 300
+      },
+      {
+        "file": "docs/core_catalog/core/publication.lmx",
+        "code": 0,
+        "nodes": 3655
+      },
+      {
+        "file": "docs/core_catalog/core/selfbuild_index.lmx",
+        "code": 0,
+        "nodes": 112715
+      },
+      {
+        "file": "docs/core_catalog/core/system_receivers.lmx",
+        "code": 0,
+        "nodes": 375
+      },
+      {
+        "file": "docs/core_catalog/core/values.lmx",
+        "code": 0,
+        "nodes": 171
+      },
+      {
+        "file": "docs/core_catalog/core/wrapper_examples.lm2",
+        "code": 0,
+        "nodes": 46
+      }
+    ],
+    "receivers": [
+      {
+        "file": "docs/spec/patterns/LMX_Fn_Receivers/src/adapter_frames.lmx",
+        "code": 0,
+        "nodes": 1019
+      },
+      {
+        "file": "docs/spec/patterns/LMX_Fn_Receivers/src/array_expression_ops.lmx",
+        "code": 0,
+        "nodes": 1442
+      },
+      {
+        "file": "docs/spec/patterns/LMX_Fn_Receivers/src/collections.lmx",
+        "code": 0,
+        "nodes": 1106
+      },
+      {
+        "file": "docs/spec/patterns/LMX_Fn_Receivers/src/containers.lmx",
+        "code": 0,
+        "nodes": 365
+      },
+      {
+        "file": "docs/spec/patterns/LMX_Fn_Receivers/src/coreComparisonExamples.lmx",
+        "code": 0,
+        "nodes": 118
+      },
+      {
+        "file": "docs/spec/patterns/LMX_Fn_Receivers/src/coreComparisonGroups.lmx",
+        "code": 0,
+        "nodes": 1436
+      },
+      {
+        "file": "docs/spec/patterns/LMX_Fn_Receivers/src/coreGenericOperations.lmx",
+        "code": 0,
+        "nodes": 658
+      },
+      {
+        "file": "docs/spec/patterns/LMX_Fn_Receivers/src/corePerlExamples.lmx",
+        "code": 0,
+        "nodes": 377
+      },
+      {
+        "file": "docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardFunctional.lmx",
+        "code": 0,
+        "nodes": 2057
+      },
+      {
+        "file": "docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardLisp.lmx",
+        "code": 0,
+        "nodes": 1330
+      },
+      {
+        "file": "docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardNumeric.lmx",
+        "code": 0,
+        "nodes": 626
+      },
+      {
+        "file": "docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardObjects.lmx",
+        "code": 0,
+        "nodes": 694
+      },
+      {
+        "file": "docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardText.lmx",
+        "code": 0,
+        "nodes": 1254
+      },
+      {
+        "file": "docs/spec/patterns/LMX_Fn_Receivers/src/failures.lmx",
+        "code": 0,
+        "nodes": 149
+      },
+      {
+        "file": "docs/spec/patterns/LMX_Fn_Receivers/src/fill.lmx",
+        "code": 0,
+        "nodes": 42
+      },
+      {
+        "file": "docs/spec/patterns/LMX_Fn_Receivers/src/fn_operand.lmx",
+        "code": 0,
+        "nodes": 199
+      },
+      {
+        "file": "docs/spec/patterns/LMX_Fn_Receivers/src/generic_combinators.lmx",
+        "code": 0,
+        "nodes": 1431
+      },
+      {
+        "file": "docs/spec/patterns/LMX_Fn_Receivers/src/generic_functions.lmx",
+        "code": 0,
+        "nodes": 1505
+      },
+      {
+        "file": "docs/spec/patterns/LMX_Fn_Receivers/src/generic_runtime.lmx",
+        "code": 0,
+        "nodes": 595
+      },
+      {
+        "file": "docs/spec/patterns/LMX_Fn_Receivers/src/generic_wrappers.lmx",
+        "code": 0,
+        "nodes": 898
+      },
+      {
+        "file": "docs/spec/patterns/LMX_Fn_Receivers/src/kernel_contracts.lmx",
+        "code": 0,
+        "nodes": 261
+      },
+      {
+        "file": "docs/spec/patterns/LMX_Fn_Receivers/src/last.lmx",
+        "code": 0,
+        "nodes": 33
+      },
+      {
+        "file": "docs/spec/patterns/LMX_Fn_Receivers/src/lowerBound.lmx",
+        "code": 0,
+        "nodes": 118
+      },
+      {
+        "file": "docs/spec/patterns/LMX_Fn_Receivers/src/monadic_forms.lmx",
+        "code": 0,
+        "nodes": 172
+      },
+      {
+        "file": "docs/spec/patterns/LMX_Fn_Receivers/src/operation_forms.lmx",
+        "code": 0,
+        "nodes": 147
+      },
+      {
+        "file": "docs/spec/patterns/LMX_Fn_Receivers/src/operator_registration.lmx",
+        "code": 0,
+        "nodes": 115
+      },
+      {
+        "file": "docs/spec/patterns/LMX_Fn_Receivers/src/public.lmx",
+        "code": 0,
+        "nodes": 1517
+      },
+      {
+        "file": "docs/spec/patterns/LMX_Fn_Receivers/src/public_families.lmx",
+        "code": 0,
+        "nodes": 3674
+      },
+      {
+        "file": "docs/spec/patterns/LMX_Fn_Receivers/src/public_operands.lmx",
+        "code": 0,
+        "nodes": 2930
+      },
+      {
+        "file": "docs/spec/patterns/LMX_Fn_Receivers/src/public_registrations.lmx",
+        "code": 0,
+        "nodes": 148
+      },
+      {
+        "file": "docs/spec/patterns/LMX_Fn_Receivers/src/reflection.lmx",
+        "code": 0,
+        "nodes": 68
+      },
+      {
+        "file": "docs/spec/patterns/LMX_Fn_Receivers/src/reflection_bridges.lmx",
+        "code": 0,
+        "nodes": 151
+      },
+      {
+        "file": "docs/spec/patterns/LMX_Fn_Receivers/src/regex/combinators.lmx",
+        "code": 0,
+        "nodes": 1627
+      },
+      {
+        "file": "docs/spec/patterns/LMX_Fn_Receivers/src/regex/operands.lmx",
+        "code": 0,
+        "nodes": 196
+      },
+      {
+        "file": "docs/spec/patterns/LMX_Fn_Receivers/src/regex/operations.lmx",
+        "code": 0,
+        "nodes": 1370
+      },
+      {
+        "file": "docs/spec/patterns/LMX_Fn_Receivers/src/regex/primitives.lmx",
+        "code": 0,
+        "nodes": 1490
+      },
+      {
+        "file": "docs/spec/patterns/LMX_Fn_Receivers/src/regex/source.lmx",
+        "code": 0,
+        "nodes": 656
+      },
+      {
+        "file": "docs/spec/patterns/LMX_Fn_Receivers/src/regex/support.lmx",
+        "code": 0,
+        "nodes": 563
+      },
+      {
+        "file": "docs/spec/patterns/LMX_Fn_Receivers/src/regex/text.lmx",
+        "code": 0,
+        "nodes": 519
+      },
+      {
+        "file": "docs/spec/patterns/LMX_Fn_Receivers/src/regex/values.lmx",
+        "code": 0,
+        "nodes": 661
+      },
+      {
+        "file": "docs/spec/patterns/LMX_Fn_Receivers/src/sequence_profiles.lmx",
+        "code": 0,
+        "nodes": 378
+      },
+      {
+        "file": "docs/spec/patterns/LMX_Fn_Receivers/src/sequences.lmx",
+        "code": 0,
+        "nodes": 967
+      },
+      {
+        "file": "docs/spec/patterns/LMX_Fn_Receivers/src/sequences_core.lmx",
+        "code": 0,
+        "nodes": 411
+      },
+      {
+        "file": "docs/spec/patterns/LMX_Fn_Receivers/src/sequences_mutation.lmx",
+        "code": 0,
+        "nodes": 383
+      },
+      {
+        "file": "docs/spec/patterns/LMX_Fn_Receivers/src/sequences_selection.lmx",
+        "code": 0,
+        "nodes": 574
+      },
+      {
+        "file": "docs/spec/patterns/LMX_Fn_Receivers/src/structures.lmx",
+        "code": 0,
+        "nodes": 590
+      }
+    ],
+    "joint": [
+      {
+        "file": "docs/spec/patterns/LMX_Fn_Receivers/LMX_Receivers.lmx",
+        "code": 0,
+        "nodes": 42624
+      }
+    ],
+    "sqlite_catalog": [
+      {
+        "file": "docs/core_catalog/sqlite_catalog/src/catalogue.lm2",
+        "code": 0,
+        "nodes": 471
+      },
+      {
+        "file": "docs/core_catalog/sqlite_catalog/src/models.lmx",
+        "code": 0,
+        "nodes": 547
+      },
+      {
+        "file": "docs/core_catalog/sqlite_catalog/src/native.lm2",
+        "code": 0,
+        "nodes": 506
+      }
+    ],
+    "agent": [
+      {
+        "file": "docs/runtime_server/src/agent.lmx",
+        "code": 0,
+        "nodes": 707
+      },
+      {
+        "file": "docs/runtime_server/src/boundaries.lmx",
+        "code": 0,
+        "nodes": 140
+      },
+      {
+        "file": "docs/runtime_server/src/catalogue.lmx",
+        "code": 0,
+        "nodes": 752
+      },
+      {
+        "file": "docs/runtime_server/src/core.lmx",
+        "code": 0,
+        "nodes": 448
+      },
+      {
+        "file": "docs/runtime_server/src/models.lmx",
+        "code": 0,
+        "nodes": 136
+      },
+      {
+        "file": "docs/runtime_server/src/ports.lmx",
+        "code": 0,
+        "nodes": 289
+      }
+    ],
+    "signature": [
+      {
+        "file": "docs/core_catalog/signature_adapters/base_sqlite3.lm2",
+        "code": 0,
+        "nodes": 13259
+      },
+      {
+        "file": "docs/core_catalog/bindings/native/base_sqlite3.lmx",
+        "code": 0,
+        "nodes": 5777
+      },
+      {
+        "file": "docs/core_catalog/bindings/source/plans/base_sqlite3.lmx",
+        "code": 0,
+        "nodes": 160224
+      },
+      {
+        "file": "docs/core_catalog/bindings/source/catalog/base_sqlite3.lmx",
+        "code": 0,
+        "nodes": 26753
+      }
+    ],
+    "live": [
+      {
+        "file": "lmx-dev/libraries/numbers/decimal.lm2",
+        "code": 0,
+        "nodes": 1048
+      },
+      {
+        "file": "lmx-dev/libraries/numbers/power.lm2",
+        "code": 0,
+        "nodes": 1004
+      },
+      {
+        "file": "lmx-dev/libraries/sqlite/sqlite.lm2",
+        "code": 0,
+        "nodes": 500
+      }
+    ],
+    "docs_sqlite": [
+      {
+        "file": "docs/core_catalog/examples/data_sqlite_bound_total.lm3",
+        "code": 0,
+        "nodes": 244
+      },
+      {
+        "file": "docs/core_catalog/examples/data_sqlite_rollback.lm3",
+        "code": 0,
+        "nodes": 196
+      },
+      {
+        "file": "docs/core_catalog/examples/data_sqlite_snapshot.lm3",
+        "code": 0,
+        "nodes": 222
+      }
+    ]
+  },
+  "mcp": {
+    "catalogue_build": {
+      "operation": "catalogue_build",
+      "execution": "unavailable",
+      "result": "notRun",
+      "message": "the producer is not there (missing): no pin: the checker has not been built; the checker could not be built: no TinyCC"
+    },
+    "query_catalogue": {
+      "operation": "query_catalogue",
+      "execution": "unavailable",
+      "result": "notRun",
+      "message": "there is no catalogue yet: run catalogue_build"
+    }
+  },
+  "trials": {
+    "backup_ok": {
+      "packages": [
+        "lmx-dev/libraries/sqlite/sqlite.lm2"
+      ],
+      "program": "include: \"<stdio.h>\"\nTry:\n    return: int\n    run:\n        original :@ Sqlite.path_to_ref\\open(\":memory:\")\n        kept :@ Sqlite.path_to_ref\\open(\":memory:\")\n        if: original = 0 || kept = 0\n            return: 1\n        if: Sqlite.db_text_to_int\\exec(original \"CREATE TABLE counter(value INT); INSERT INTO counter VALUES(7)\") != 0\n            return: 2\n        if: Sqlite.db_text_to_int\\exec(kept \"CREATE TABLE counter(value INT); INSERT INTO counter VALUES(42)\") != 0\n            return: 3\n        if: Sqlite.db_text_to_int\\exec(original \"UPDATE counter SET value=99\") != 0\n            return: 4\n        status :int Sqlite.from_to_to_int\\backup(original kept)\n        q :@ Sqlite.db_text_to_ref\\prepare(kept \"SELECT value FROM counter\")\n        if: q = 0 || Sqlite.statement_to_int\\step(q) != Sqlite.code\\row()\n            return: 5\n        saved :int Sqlite.statement_column_to_int\\column(q 0)\n        c.printf(\"backup=%d value=%d\\n\" status saved)\n        Sqlite.statement_to_int\\finalize(q)\n        Sqlite.db_to_int\\close(kept)\n        Sqlite.db_to_int\\close(original)\n        if: status = 0 && saved = 42\n            return: 6\n        return: 0\nTry\\run()\n",
+      "tool": 0,
+      "gcc": 0,
+      "exit": 0,
+      "stdout": [
+        "backup=0 value=99"
+      ]
+    },
+    "backup_busy": {
+      "packages": [
+        "lmx-dev/libraries/sqlite/sqlite.lm2"
+      ],
+      "program": "include: \"<stdio.h>\"\nTry:\n    return: int\n    run:\n        original :@ Sqlite.path_to_ref\\open(\":memory:\")\n        kept :@ Sqlite.path_to_ref\\open(\":memory:\")\n        if: original = 0 || kept = 0\n            return: 1\n        if: Sqlite.db_text_to_int\\exec(original \"CREATE TABLE counter(value INT); INSERT INTO counter VALUES(7)\") != 0\n            return: 2\n        if: Sqlite.db_text_to_int\\exec(kept \"CREATE TABLE counter(value INT); INSERT INTO counter VALUES(42)\") != 0\n            return: 3\n        if: Sqlite.db_text_to_int\\exec(original \"BEGIN IMMEDIATE; UPDATE counter SET value=99\") != 0\n            return: 4\n        status :int Sqlite.from_to_to_int\\backup(original kept)\n        q :@ Sqlite.db_text_to_ref\\prepare(kept \"SELECT value FROM counter\")\n        if: q = 0 || Sqlite.statement_to_int\\step(q) != Sqlite.code\\row()\n            return: 5\n        saved :int Sqlite.statement_column_to_int\\column(q 0)\n        c.printf(\"backup=%d value=%d\\n\" status saved)\n        Sqlite.statement_to_int\\finalize(q)\n        Sqlite.db_text_to_int\\exec(original \"ROLLBACK\")\n        Sqlite.db_to_int\\close(kept)\n        Sqlite.db_to_int\\close(original)\n        if: status = 0 && saved = 42\n            return: 6\n        return: 0\nTry\\run()\n",
+      "tool": 0,
+      "gcc": 0,
+      "exit": 0,
+      "stdout": [
+        "backup=5 value=42"
+      ]
+    },
+    "backup_steps": {
+      "packages": [
+        "lmx-dev/libraries/sqlite/sqlite.lm2"
+      ],
+      "program": "include: \"<stdio.h>\"\nTry:\n    return: int\n    run:\n        original :@ Sqlite.path_to_ref\\open(\":memory:\")\n        kept :@ Sqlite.path_to_ref\\open(\":memory:\")\n        if: original = 0 || kept = 0\n            return: 1\n        if: Sqlite.db_text_to_int\\exec(original \"CREATE TABLE counter(value INT); INSERT INTO counter VALUES(7)\") != 0\n            return: 2\n        if: Sqlite.db_text_to_int\\exec(kept \"CREATE TABLE counter(value INT); INSERT INTO counter VALUES(42)\") != 0\n            return: 3\n        if: Sqlite.db_text_to_int\\exec(original \"BEGIN IMMEDIATE; UPDATE counter SET value=99\") != 0\n            return: 4\n        copying :@c.sqlite3_backup c.sqlite3_backup_init((cast: (@c.sqlite3) kept) \"main\" (cast: (@c.sqlite3) original) \"main\")\n        if: copying = 0\n            return: 7\n        status :int c.sqlite3_backup_step(copying -1)\n        finished :int c.sqlite3_backup_finish(copying)\n        c.printf(\"step=%d finish=%d\\n\" status finished)\n        q :@ Sqlite.db_text_to_ref\\prepare(kept \"SELECT value FROM counter\")\n        if: q = 0 || Sqlite.statement_to_int\\step(q) != Sqlite.code\\row()\n            return: 5\n        saved :int Sqlite.statement_column_to_int\\column(q 0)\n        c.printf(\"backup=%d value=%d\\n\" status saved)\n        Sqlite.statement_to_int\\finalize(q)\n        Sqlite.db_text_to_int\\exec(original \"ROLLBACK\")\n        Sqlite.db_to_int\\close(kept)\n        Sqlite.db_to_int\\close(original)\n        if: status = 0 && saved = 42\n            return: 6\n        return: 0\nTry\\run()\n",
+      "tool": 0,
+      "gcc": 0,
+      "exit": 0,
+      "stdout": [
+        "step=5 finish=5",
+        "backup=5 value=42"
+      ]
+    },
+    "array_literal": {
+      "packages": [],
+      "program": "Try:\n    return: int\n    run:\n        a :[3]int [1 2 3]\n        a := 4\n        return: a[0] + a[1] + a[2]\nTry\\run()\n",
+      "tool": 0,
+      "gcc": 0,
+      "exit": 12
+    },
+    "array_variable": {
+      "packages": [],
+      "program": "Try:\n    return: int\n    run:\n        a :[3]int [1 2 3]\n        v :int 7\n        a := v\n        return: a[0] + a[1] + a[2]\nTry\\run()\n",
+      "tool": 0,
+      "gcc": 0,
+      "exit": 21
+    },
+    "array_plus": {
+      "packages": [],
+      "program": "Try:\n    return: int\n    run:\n        a :[2]int [1 2]\n        b :[2]int [3 4]\n        a := a + b\n        return: a[0] + a[1]\nTry\\run()\n",
+      "tool": 15,
+      "gcc": null,
+      "exit": null,
+      "diagnostic": "a form is not written yet: array b\nin Try\\run\ntool: exit 15"
+    },
+    "db_aliased": {
+      "packages": [
+        "docs/core_catalog/bindings/db.lm2"
+      ],
+      "program": "Try:\n    return: int\n    run:\n        return: db.sql\\libversion_number()\nTry\\run()\n",
+      "tool": 15,
+      "gcc": null,
+      "exit": null,
+      "diagnostic": "a form is not written yet: call_method libversion_number\nin Try\\run\ntool: exit 15"
+    },
+    "db_body": {
+      "packages": [
+        "docs/core_catalog/bindings/db.lm2"
+      ],
+      "program": "Try:\n    return: int\n    run:\n        return: db.sql\\sqlite3\\case\\none\\empty_to_int\\libversion_number()\nTry\\run()\n",
+      "tool": 15,
+      "gcc": null,
+      "exit": null,
+      "diagnostic": "a form is not written yet: a declared value that names another input, to be computed in the method's frame activate_cerod\nin Try\\run\ntool: exit 15"
+    },
+    "db_total": {
+      "packages": [
+        "docs/core_catalog/bindings/standard.lm2",
+        "docs/core_catalog/bindings/db.lm2",
+        "docs/core_catalog/bindings/extensions/sqlite3.lm2"
+      ],
+      "program": "include: \"../bindings/standard.lm2\"\ninclude: \"../bindings/db.lm2\"\ninclude: \"../bindings/extensions/sqlite3.lm2\"\n\nSqliteBoundTotal:\n    return: int\n    run:\n        []char:\n            databasePath := \":memory:\\0\"\n            createItemsSql := \"CREATE TABLE item(quantity INT, price INT)\\0\"\n            insertItemSql := \"INSERT INTO item VALUES(?1, ?2)\\0\"\n            selectTotalSql := \"SELECT sum(quantity * price) FROM item\\0\"\n        connection :@db.sql\\sqlite3\\sqlite3 0\n        statement :@db.sql\\sqlite3\\sqlite3_stmt 0\n        Standard\\assert(db.sql\\open(@databasePath[0], @connection) = SqliteNative.SQLITE_OK())\n        Standard\\assert(db.sql\\exec(connection, @createItemsSql[0], 0, 0, 0) = SqliteNative.SQLITE_OK())\n        Standard\\assert(db.sql\\prepare_v2(connection, @insertItemSql[0], -1, @statement, 0) = SqliteNative.SQLITE_OK())\n        Standard\\assert(db.sql\\bind_int(statement, 1, 3) = SqliteNative.SQLITE_OK())\n        Standard\\assert(db.sql\\bind_int(statement, 2, 8) = SqliteNative.SQLITE_OK())\n        Standard\\assert(db.sql\\step(statement) = SqliteNative.SQLITE_DONE())\n        Standard\\assert(db.sql\\reset(statement) = SqliteNative.SQLITE_OK())\n        Standard\\assert(db.sql\\bind_int(statement, 1, 2) = SqliteNative.SQLITE_OK())\n        Standard\\assert(db.sql\\bind_int(statement, 2, 9) = SqliteNative.SQLITE_OK())\n        Standard\\assert(db.sql\\step(statement) = SqliteNative.SQLITE_DONE())\n        Standard\\assert(db.sql\\finalize(statement) = SqliteNative.SQLITE_OK())\n        statement := 0\n        Standard\\assert(db.sql\\prepare_v2(connection, @selectTotalSql[0], -1, @statement, 0) = SqliteNative.SQLITE_OK())\n        Standard\\assert(db.sql\\step(statement) = SqliteNative.SQLITE_ROW())\n        total :int db.sql\\column_int(statement, 0)\n        Standard\\assert(total = 42)\n        Standard\\assert(db.sql\\step(statement) = SqliteNative.SQLITE_DONE())\n        Standard\\assert(db.sql\\finalize(statement) = SqliteNative.SQLITE_OK())\n        Standard\\assert(db.sql\\close(connection) = SqliteNative.SQLITE_OK())\n        Standard\\assert(total = 42)\n        Standard\\puts(\"invoice total: 42\")\n        return: 0\nSqliteBoundTotal\\run()\n",
+      "tool": 15,
+      "gcc": null,
+      "exit": null,
+      "diagnostic": "a form is not written yet: square 0\nin SqliteBoundTotal\\run\ntool: exit 15"
+    },
+    "db_ext": {
+      "packages": [
+        "docs/core_catalog/bindings/extensions/sqlite3.lm2"
+      ],
+      "program": "Try:\n    return: int\n    run:\n        return: SqliteNative.SQLITE_OKValue\\get()\nTry\\run()\n",
+      "tool": 11,
+      "gcc": null,
+      "exit": null,
+      "diagnostic": "an include or foreign path is a header name in angle brackets\nat the name sqlite3.h\ntool: exit 11"
+    },
+    "db_ext_fixed": {
+      "packages": [
+        "docs/core_catalog/bindings/extensions/sqlite3.lm2"
+      ],
+      "program": "Try:\n    return: int\n    run:\n        return: SqliteNative.SQLITE_OKValue\\get()\nTry\\run()\n",
+      "tool": 0,
+      "gcc": 1,
+      "exit": null,
+      "replace_in_copy": [
+        "include: \"sqlite3.h\"",
+        "include: \"<sqlite3.h>\""
+      ],
+      "compiler": "3104:63: error: unknown type name ‘SQLITE_OKValueSignature’"
+    },
+    "sql_actual": {
+      "packages": [
+        "lmx-dev/libraries/sqlite/sqlite.lm2"
+      ],
+      "program": "Try:\n    return: int\n    run:\n        return: Sqlite.code\\ok()\nTry\\run()\n",
+      "tool": 0,
+      "gcc": 0,
+      "exit": 0
+    },
+    "fx_slice": {
+      "packages": [],
+      "program": "FxIdentity:\n    T :lmx\n    arg :T\n    return: T\n    identity:\n        return: arg\nTry:\n    return: int\n    run:\n        return: FxIdentity\\identity(5)\nTry\\run()\n\n",
+      "tool": 0,
+      "gcc": 0,
+      "exit": 5
+    },
+    "joint_path": {
+      "packages": [
+        "docs/spec/patterns/LMX_Fn_Receivers/LMX_Receivers.lmx"
+      ],
+      "program": "FxIdentity\\identity(5)\n",
+      "tool": 15,
+      "gcc": null,
+      "exit": null,
+      "diagnostic": "a form is not written yet: frame_nogroup independent\nin the root of the file: the code of the root, R0\ntool: exit 15"
+    },
+    "register_path": {
+      "packages": [
+        "docs/spec/patterns/LMX_Fn_Receivers/LMX_Receivers.lmx"
+      ],
+      "program": "RegisterPublicOperators\\register()\n",
+      "tool": 15,
+      "gcc": null,
+      "exit": null,
+      "diagnostic": "a form is not written yet: frame_nogroup independent\nin the root of the file: the code of the root, R0\ntool: exit 15"
+    },
+    "full_operator": {
+      "packages": [
+        "docs/spec/patterns/LMX_Fn_Receivers/src/operator_registration.lmx"
+      ],
+      "program": "Try:\n    return: int\n    run:\n        n :size_t length(sys.operators)\n        return: cast: (int) n\nTry\\run()\n",
+      "tool": 0,
+      "gcc": 1,
+      "exit": null,
+      "compiler": "8689:16: error: ‘sys’ undeclared (first use in this function)"
+    },
+    "oper_method": {
+      "packages": [],
+      "program": "Try:\n    return: int\n    run:\n        return: (cast: (int) length(sys.operators))\nTry\\run()\n",
+      "tool": 0,
+      "gcc": 1,
+      "exit": null,
+      "compiler": "8689:21: error: ‘sys’ undeclared (first use in this function)"
+    },
+    "oper_local": {
+      "packages": [],
+      "program": "Try:\n    return: int\n    run:\n        at :size_t length(sys.operators)\n        return: cast: (int) at\nTry\\run()\n",
+      "tool": 0,
+      "gcc": 1,
+      "exit": null,
+      "compiler": "8689:17: error: ‘sys’ undeclared (first use in this function)"
+    },
+    "oper_control": {
+      "packages": [],
+      "program": "Try:\n    return: int\n    run:\n        a :[3]int [2 4 8]\n        at :size_t length(a)\n        return: cast: (int) at\nTry\\run()\n",
+      "tool": 0,
+      "gcc": 0,
+      "exit": 3
+    },
+    "oper_unknown": {
+      "packages": [],
+      "program": "Try:\n    return: int\n    run:\n        return: (cast: (int) length(sys.noSuchTable))\nTry\\run()\n",
+      "tool": 0,
+      "gcc": 1,
+      "exit": null,
+      "compiler": "8689:21: error: ‘sys’ undeclared (first use in this function)"
+    },
+    "power_no": {
+      "packages": [],
+      "program": "Try:\n    return: int\n    run:\n        t :int 2\n        return: t ** 3\nTry\\run()\n",
+      "tool": 11,
+      "gcc": null,
+      "exit": null,
+      "diagnostic": "the library of this method is not among the components of the build (packages: numbers): Power **\nin Try\\run\nthe unit as the walk left it is refused by L1Unit: a cast TYPE that is not one system TYPE name is not written in this slice\nat the name cast\ntool: exit 11"
+    },
+    "power_pkg": {
+      "packages": [
+        "lmx-dev/libraries/numbers/decimal.lm2",
+        "lmx-dev/libraries/numbers/power.lm2"
+      ],
+      "program": "Try:\n    return: int\n    run:\n        t :int 2\n        return: t ** 3\nTry\\run()\n",
+      "tool": 0,
+      "gcc": 0,
+      "exit": 8
+    },
+    "acc_both": {
+      "packages": [],
+      "program": "operators:\n    T :lmx\n    T: left right\n    return: T\n    acceleration:\n        if: left = nil\n            required: right\n            return: right / 2\n        else:\n            return: left * 2\noperators\\acceleration(8 3)\n",
+      "tool": 15,
+      "gcc": null,
+      "exit": null,
+      "diagnostic": "a form is not written yet: name nil\nin operators\\acceleration\ntool: exit 15"
+    },
+    "acc_right": {
+      "packages": [],
+      "program": "operators:\n    T :lmx\n    T: left right\n    return: T\n    acceleration:\n        if: left = nil\n            required: right\n            return: right / 2\n        else:\n            return: left * 2\noperators\\acceleration(right := 8)\n",
+      "tool": 11,
+      "gcc": null,
+      "exit": null,
+      "diagnostic": "the call leaves out an input that the method reads and that has no value left\nin the root of the file: the code of the root, R0\nL1Unit prints the unit as the walk left it, without the methods the walk refused\ntool: exit 11"
+    }
+  },
+  "host_tests": {
+    "store": 14,
+    "catalogue_and_rows": 42,
+    "import_original": "ModuleNotFoundError: lmx_declarations",
+    "import_with_extended_fixture": {
+      "status": "HOST_SQLITE_IMPORT_PASS",
+      "assertions": 49,
+      "component": "genann:genann",
+      "counts": {
+        "files": 6,
+        "components": 1,
+        "symbols": 17,
+        "parameters": 31,
+        "types": 9,
+        "type_uses": 47,
+        "headers": 1,
+        "adapter_plans": 17,
+        "callable_adapter_plans": 15,
+        "adapter_parameters": 48,
+        "abi_descriptors": 10,
+        "facts": 97
+      },
+      "exact_source_export": "PASS",
+      "all_entry_fields": "PASS",
+      "all_plan_fields": "PASS",
+      "lmx_execution": "NOT_RUN",
+      "schema_sha256": "e9c18b7d64533a66fc0df969c1666cf59b212d9116e5843e5ed1616d77970440"
+    }
+  }
+}

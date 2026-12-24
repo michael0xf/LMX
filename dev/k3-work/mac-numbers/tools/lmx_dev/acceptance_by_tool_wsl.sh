@@ -21,6 +21,8 @@
 #        `case | N/A <why>` — then the refusals counted by their first line, then one summary. Files: OUT/results.tsv (the lines), OUT/<case>/ (every
 #        output of the case).
 # Exit: 0 where every case that can run PASSED (N/A cases are counted apart); 1 otherwise; 2 a wrong call.
+# the count of the jobs below (jobs -rp) is bash's: under sh it is always 0, and every case of the table would start at once (23 December: it took the whole machine down)
+[ -n "${BASH_VERSION:-}" ] || exec bash "$0" "$@"
 set -u
 CHECKOUT="${1:-}"
 TOOL="${2:-}"
@@ -75,6 +77,7 @@ if [ -n "$LAID" ]; then
     # the modules of the tool stand in the program file of src/tool; a test that names one takes them, without the root lines
     grep -v '^[A-Za-z_][A-Za-z0-9_\\]*(' "$LAID/tool/tool-program.lm2" > "$view/lmx-dev/kernel-3/kernel/tool_modules.lm2" || exit 2
     if [ -d "$CHECKOUT/tests" ]; then ln -s "$(cd "$CHECKOUT/tests" && pwd)" "$view/tests" || exit 2; fi
+    if [ -d "$CHECKOUT/third_party" ]; then ln -s "$(cd "$CHECKOUT/third_party" && pwd)" "$view/third_party" || exit 2; fi
     CHECKOUT=$view
     SOURCES="$view/lmx-dev/kernel-3"
 fi
@@ -89,11 +92,19 @@ export ATOMIC=/usr/lib/x86_64-linux-gnu/libatomic.so.1.2.0
 . "$HERE/target_row.sh"
 lmx_target "$(dirname "$TOOL")/lmx.build" "$ATOMIC"
 export CFLAGS LIBS LMX_CSOURCES HERE
+# a third-party library a case includes: where it stands is no fact of the target (plan 20, SLJIT)
+[ -d "$CHECKOUT/third_party/sljit/sljit_src" ] && CFLAGS="$CFLAGS -I$CHECKOUT/third_party/sljit/sljit_src"
+[ -d "$LMX_LIBRARIES/decnumber" ] && CFLAGS="$CFLAGS -I$LMX_LIBRARIES/decnumber"
+export CFLAGS LIBS
 
-# one case: arguments name file entry expected
+# one case: arguments name file entry expected note
 cat > "$OUT/one.sh" <<'SH'
 #!/bin/sh
 name="$1"; file="$2"; entry="$3"; expected="$4"
+# a row whose note begins `packages: numbers;` builds the case with those packages (prepare_case.sh)
+LMX_CASE_PACKAGES=
+case "${5:-}" in "packages: "*";"*) LMX_CASE_PACKAGES=${5#packages: }; LMX_CASE_PACKAGES=${LMX_CASE_PACKAGES%%;*} ;; esac
+export LMX_CASE_PACKAGES
 folder="$OUT/$name"
 mkdir -p "$folder/sources" "$folder/product" || exit 2
 result() { printf '%s\t%s\n' "$name" "$1" > "$folder/result.tsv"; }
@@ -214,7 +225,7 @@ while IFS="$TAB" read -r name file entry expected note; do
     expected=$(printf '%s' "$expected" | tr -d '\r')
     entry=$(printf '%s' "$entry" | tr -d '\r')
     while [ "$(jobs -rp | wc -l)" -ge "$JOBS" ] || { [ "$(jobs -rp | wc -l)" -gt 0 ] && [ "$(awk '/^MemAvailable/ {print int($2/1024)}' /proc/meminfo)" -lt 1200 ]; }; do sleep 0.3; done
-    "$OUT/one.sh" "$name" "$file" "$entry" "$expected" &
+    "$OUT/one.sh" "$name" "$file" "$entry" "$expected" "$note" &
 done < "$LIST"
 wait
 cat "$OUT"/*/result.tsv 2> /dev/null | sort > "$OUT/results.tsv"

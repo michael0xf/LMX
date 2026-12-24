@@ -1,3 +1,6 @@
-decimal_sum	decimal_sum.lm2	NumbersDecimalSum\check\run	refused:11	a + b on two decimals without the library among the components: refused by its true cause, the method and the way to name it
-# decimal_signs needs `packages: numbers` in its recipe: after the recipe writers write it (the library in lmx-dev/libraries/numbers)
-decimal_signs	decimal_signs.lm2	DecimalSigns\run	0	+ - * / of two decimals by the library's methods; 1/3 is 34 threes
+decimal_signs	decimal_signs.lm2	DecimalSigns\run	0	packages: numbers; + - * / of two decimals by the library's methods; 1/3 is 34 threes
+decimal_ops	../../libraries/numbers/tests/decimal_ops.lm2	NumbersDecimalOps\run	0	packages: numbers; the library of decimal: every method, a value known beforehand
+decimal_values	../../libraries/numbers/tests/decimal_values.lm2	NumbersDecimalValues\run	0	decNumber through the C door on values of TYPE decimal
+decimal_compare	../../libraries/numbers/tests/decimal_compare.lm2	NumbersDecimalCompare\run	0	decQuad compare against double: 0.1 + 0.2 = 0.3 in decimal
+power_check	../../libraries/numbers/tests/power_check.lm2	NumbersPowerCheck\run	0	packages: numbers; ** of a machine TYPE with an integer power
+operator_branches	../../libraries/numbers/tests/operator_branches.lm2	NumbersOperatorBranches\run	0	packages: numbers; the case branches of + and < by the TYPE, chosen by choose

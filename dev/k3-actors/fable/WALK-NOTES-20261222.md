@@ -962,3 +962,40 @@ that keeps both sentences (the author, 20 December: «я не запрещал �
 **What the cells hold (D):** what the expressions gave at the `return`: for a primitive its value in a record of its
 own, not the callee's local (the book's `(8 99 99)`, :1873); for a Structure or an Array result its reference
 («preserves exact reference identity»).
+
+## 22. An anonymous Structure of one thing: who removes it, and the places that ask how a field was written (24 Dec; asked by Opus; nothing run)
+
+finder's tables: dev/k3-work/finder/GROUP-KIND-BRANCHES.tsv (774a97463, 76 places outside the reader),
+ONE-THING-GROUP.md and ONE-THING-EXCERPTS.txt (1d3e163f5). I opened the lines quoted here.
+
+**The author, 24 December, in my chat, word for word:** «в чистом графе это все лежит в общем структурном виде, только
+класс случаев со сложной головой отличается тем что в голове хранится она "как есть" и в ее структуре уже идут
+ожидаемые поля -- но опять в том же структурном виде»; «группировщик и вычислитель expression как может не снимать
+что-то?»; «то есть он ведет себя как всегда по общим правилам поэтому я не понимаю вопроса».
+**The books:** grammar (html/LMX_grammar.en.md) :352 «A group stays one field even when it is the only field
+supplied to a Frame»; :723 «The runtime removes single-element wrappers … it does not change the source graph»;
+:1244 «The parser retains every group». Semantics :118, :513, :624 (step 5), :1138 «The grouper processes each
+actual expression within its own region and removes single-element wrappers»; :575 «A declaration supplied as the
+actual form is instead retained as DATA»; :1850 «`held :@ (group)` … creates a pointer to the written anonymous
+Structure»; 6.2.1 «The selected method determines whether to obtain a value, select a place, read fields or retain
+an expression».
+**So, with no new rule:** the graph keeps every written anonymous Structure; the builder folds none (finder, part
+4: it does not). Removal is the grouper's, when an expression is evaluated; a consumer that keeps a written
+Structure as DATA (`:@ (…)`, a signature written in place, the left side of a group assignment, a piece handed to
+a call) does not ask for it.
+**In the code:** the general path does it (walk.lm2 `grouped`, about :9349, and its twin in the text pass). The
+method at walk.lm2:2450 is NOT the general one: it is the `name :@ (…)` declaration's and keeps a declaration by
+design. D: one method «the field as grouping leaves it» (step 5: until an atom, an empty or a multi-field
+anonymous Structure), called by every consumer that takes a field as CODE.
+
+| Place | What it does | Judgement |
+| --- | --- | --- |
+| finder's class (a), 17 rows, and walk.lm2:11924, :12228 | remove one level (or all) by hand; two of them refuse a second level | faults of implementation: call the one method |
+| walk.lm2:313 | the lookup of names looks into the first cell of a container when it is an anonymous Structure, «the init of `for: (i :int 0)`» | fault: a branch for one form; goes when the scan of declarations made by statements takes each field through the method |
+| `cast`: interpreter.lm2:2233, walk.lm2:9661, :14275 | demand that the TYPE field BE an anonymous Structure; `cast: int x` is refused | fault: a consumer that asks how a field was written; the TYPE is the first field as grouping leaves it |
+| walk.lm2:12836, interpreter.lm2:273 | a path step that is an anonymous Structure is a computed slot (semantics :2108) | no fault: a name against an expression, not a writing |
+| builder.lm2:524, :548 | `@(3)`, `[](2)`: a count inside a TYPE head | no fault: the author's «сложная голова как есть» (semantics :1962, :2056) |
+| walk.lm2:7616 | a signature written where its alias stands | no fault: a written Structure as DATA against a name |
+| builder.lm2:1013; interpreter_post.lm2:88; unit_declarations.lm2:440, :470; walk.lm2:2692; the rows marked «membership» | walk an anonymous Structure as the holder of its members | no fault |
+| writer.lm2:926 and the Writer's other rows | choose how an anonymous Structure is written out | no fault: the writing is the Writer's |
+| walk.lm2:11791 | no test of the kind | not a row |

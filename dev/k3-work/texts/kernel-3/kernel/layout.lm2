@@ -232,6 +232,8 @@ immutable:
         PostParts:
             asks :@KernelLmx, answers :@KernelLmx
             losses :@KernelLmx, catches :@KernelLmx, lates :@KernelLmx, limits :@KernelLmx
+            # the asks that the interpreter has formed and not sent yet, in their order (ExchangeAsk)
+            formed :@, formed_last :@
         ExchangeAsk:
             donor :@KernelArena
             to :@KernelLmx

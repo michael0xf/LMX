@@ -680,6 +680,73 @@ immutable:
                     Platform\text\line("a post could not be formed: its Thread is none, or memory is short")
                 return: failed
         ---
+        # SEVERAL ASKS IN ONE POST are independent, and the value of each goes to every answer (15.11.1): each has a wait of its own, with the prepared calls of the post copied before any of them is used
+        post_ask_twin:
+            ask :@ExchangeAsk
+            wait :@ExchangeWait
+            return: int
+            # the ask leaves with a twin of the wait, which stays for the asks behind it
+            sent:
+                twin :@ExchangeWait Exchange\wait_to_ref_ExchangeWait\twin(wait)
+                if: twin = 0
+                    Exchange\ask\released(ask)
+                    Platform\text\line("a post could not be formed: memory is short")
+                    return: 1
+                return: Exchange\post_ask_wait\sent(ask twin)
+        ---
+        wait_to_ref_ExchangeWait:
+            wait :@ExchangeWait
+            return: @ExchangeWait
+            twin:
+                made :@ExchangeWait Exchange\post_wait\begun()
+                if: made = 0
+                    return: 0
+                scarce :int 0
+                made\caught := wait\caught
+                made\limit := wait\limit
+                made\answers := Exchange\ask_scarce_to_ref_ExchangeAsk\twins((cast: (@ExchangeAsk) wait\answers) @scarce)
+                made\lost := Exchange\ask_scarce_to_ref_ExchangeAsk\twins((cast: (@ExchangeAsk) wait\lost) @scarce)
+                made\late := Exchange\ask_scarce_to_ref_ExchangeAsk\twins((cast: (@ExchangeAsk) wait\late) @scarce)
+                if: scarce = 0
+                    return: made
+                left :@ExchangeWait Exchange\arena_number\taken(Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current()) made\number)
+                if: left != 0
+                    Exchange\wait_to_int\released(left)
+                return: 0
+        ---
+        ask_scarce_to_ref_ExchangeAsk:
+            ask :@ExchangeAsk
+            scarce :@int
+            return: @ExchangeAsk
+            # the prepared calls of a wait, each on an arena of its own, with the names that its actuals bear; scarce@ is 1 where memory was
+            twins:
+                arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+                first :@ExchangeAsk 0
+                last :@ExchangeAsk 0
+                each :@ExchangeAsk ask
+                while: each != 0 && scarce@ = 0
+                    made :@ExchangeAsk Exchange\arena_to_names_actuals\opened(arena each\to 0U 0U)
+                    if: made = 0
+                        scarce@ := 1
+                    else:
+                        if: first = 0
+                            first := made
+                        else:
+                            last\next := made
+                        last := made
+                        made\handler := each\handler
+                        made\lost := each\lost
+                        made\named := each\named
+                        made\given := each\given
+                        if: made\failed = 0
+                            made\path := GraphTransfer\source_destination_graph_eternal_roots\copy(each\donor made\donor each\path 0)
+                            made\inputs := GraphTransfer\source_destination_graph_eternal_roots\copy(each\donor made\donor each\inputs 0)
+                        if: made\failed != 0 || made\path = 0 || made\inputs = 0
+                            made\failed := 1
+                            scarce@ := 1
+                    each := (cast: (@ExchangeAsk) each\next)
+                return: first
+        ---
         # THE WAITS of the sender, a list in its arena, each under a number that never comes twice
         arena:
             arena :@KernelArena

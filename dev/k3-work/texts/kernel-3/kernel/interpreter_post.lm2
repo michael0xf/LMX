@@ -43,8 +43,6 @@ immutable:
                 waits :int 0
                 if: InterpreterPost\lmx\written(parts\answers) != 0 || InterpreterPost\lmx\written(parts\losses) != 0 || InterpreterPost\lmx\written(parts\catches) != 0 || InterpreterPost\lmx\written(parts\lates) != 0
                     waits := 1
-                if: waits != 0 && length(parts\asks) != 1U
-                    return: Interpreter\state_rule_to_int\refuse(state "a post: of several asks with answers is not interpreted yet")
                 wait :@ExchangeWait 0
                 if: waits != 0
                     wait := Exchange\post_wait\begun()
@@ -52,7 +50,7 @@ immutable:
                         return: Interpreter\flows\memory
                 flow :int Interpreter\flows\next
                 if: waits != 0
-                    flow := InterpreterPost\state_part_wait_to_int\rows(state parts\answers wait 1)
+                    flow := InterpreterPost\state_part_wait_to_int\rows(state parts\answers wait 0)
                     if: flow = Interpreter\flows\next && InterpreterPost\lmx\written(parts\losses) != 0
                         if: Exchange\wait_lost_ask\undelivered(wait Exchange\post_lmx\formed(parts\losses)) != 0
                             flow := Interpreter\flows\memory
@@ -64,13 +62,43 @@ immutable:
                     if: flow = Interpreter\flows\next && parts\limits != 0
                         flow := InterpreterPost\state_limits_wait_to_int\limited(state parts\limits wait)
                 if: flow = Interpreter\flows\next
-                    flow := InterpreterPost\state_part_wait_to_int\rows(state parts\asks wait 0)
+                    flow := InterpreterPost\state_part_wait_to_int\rows(state parts\asks wait parts)
+                # all is formed before the first of them leaves (15.11.1)
+                if: flow = Interpreter\flows\next
+                    flow := InterpreterPost\parts_wait_to_int\left(parts wait)
+                InterpreterPost\parts_wait_to_int\dropped(parts wait)
                 # what did not come to be sent leaves no wait behind
                 if: flow != Interpreter\flows\next && wait != 0
                     left :@ExchangeWait Exchange\arena_number\taken(state\arena wait\number)
                     if: left != 0
                         Exchange\wait_to_int\released(left)
                 return: flow
+        ---
+        parts_wait_to_int:
+            parts :@PostParts
+            wait :@ExchangeWait
+            return: int
+            # the asks leave, the last with the wait of the post, those before it each with a twin
+            left:
+                while: parts\formed != 0
+                    ask :@ExchangeAsk (cast: (@ExchangeAsk) parts\formed)
+                    parts\formed := ask\next
+                    ask\next := 0
+                    failed :int 0
+                    if: wait != 0 && parts\formed != 0
+                        failed := Exchange\post_ask_twin\sent(ask wait)
+                    else:
+                        failed := Exchange\post_ask_wait\sent(ask wait)
+                    if: failed != 0
+                        return: Interpreter\flows\memory
+                return: Interpreter\flows\next
+            # those that did not come to leave are given back
+            dropped:
+                while: parts\formed != 0
+                    kept :@ExchangeAsk (cast: (@ExchangeAsk) parts\formed)
+                    parts\formed := kept\next
+                    Exchange\ask\released(kept)
+                return: 0
         ---
         state_limits_wait_to_int:
             state :@InterpreterState
@@ -109,8 +137,8 @@ immutable:
             state :@InterpreterState
             part :@KernelLmx
             wait :@ExchangeWait
-            # 1 for `answer:`, 0 for `ask:`
-            answer :int
+            # 0 for `answer:`; for `ask:` the parts, which hold the asks that are formed
+            asking :@PostParts
             return: int
             rows:
                 if: part = 0
@@ -120,21 +148,22 @@ immutable:
                 while: at < length(part)
                     field :int Printer\arena_place\field(state\arena cells + at)
                     if: field != Printer\field\comment && field != Printer\field\skip
-                        flow :int InterpreterPost\state_slot_wait_answer_to_int\row(state cells + at wait answer)
+                        flow :int InterpreterPost\state_slot_wait_asking_to_int\row(state cells + at wait asking)
                         if: flow != Interpreter\flows\next
                             return: flow
                     at := at + 1U
                 return: Interpreter\flows\next
         ---
-        state_slot_wait_answer_to_int:
+        state_slot_wait_asking_to_int:
             state :@InterpreterState
             slot :@@
             wait :@ExchangeWait
-            answer :int
+            asking :@PostParts
             return: int
             # one row, a path of names that ends in a call; of an ask the first step is the Thread that is asked
             row:
                 arena :@KernelArena state\arena
+                answer :int (cast: (int) (asking = 0))
                 if: Printer\arena_place\field(arena slot) != Printer\field\frame || Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena slot) "\\") = 0
                     return: Interpreter\state_rule_to_int\refuse(state "a row of a post: that is no path to a method")
                 path :@KernelLmx (cast: (@KernelLmx) slot@)
@@ -183,7 +212,12 @@ immutable:
                 if: answer != 0
                     failed := Exchange\wait_ask\answer(wait ask)
                 else:
-                    failed := Exchange\post_ask_wait\sent(ask wait)
+                    if: asking\formed = 0
+                        asking\formed := ask
+                    else:
+                        behind :@ExchangeAsk (cast: (@ExchangeAsk) asking\formed_last)
+                        behind\next := ask
+                    asking\formed_last := ask
                 if: failed != 0
                     return: Interpreter\flows\memory
                 return: Interpreter\flows\next

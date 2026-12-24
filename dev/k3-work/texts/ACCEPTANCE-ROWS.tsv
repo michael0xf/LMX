@@ -3,3 +3,4 @@ post_interpreted	post_interpreted.lm2	PostInterpreted\turn	0	a post: in a method
 post_actual_fails	post_actual_fails.lm2	PostActualFails\turn	0	an actual of a post that fails: the method's catch takes it, nothing is sent, no wait stays
 post_open_wait	post_open_wait.lm2	PostOpenWait\turn	0	a program ends although the answers of three Threads never came
 memory_returned	memory_returned.lm2	MemoryReturned\run	0	what a call by a letter takes is given back: 8000 walks and 1000 waits do not make the program grow; POSIX
+post_several	post_several.lm2	PostSeveral\turn	0	several asks in one post, every value to every answer; by the translator and by the interpreter

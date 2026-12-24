@@ -198,6 +198,20 @@ immutable:
             # pointer and an integer, `-` two numbers, a pointer and an integer or two pointers to one TYPE; the usual arithmetic conversions of the promoted operands give the TYPE of a number, and the pointer
             # of a pointer moved by an integer, a ptrdiff_t for two pointers. An operand that C does not allow gives none, and the text of the operation is refused
             infix:
+                # `**` (the author, 23 December: an operator takes the TYPE of its expression, no separate rule for the power): an int exponent, the TYPE of the base with it
+                if: Walk\lmx_text_to_int\among(name "**") != 0
+                    if: Walk\arena_type_to_int\number(arena left) = 0 && Types\arena_type_to_int\decimal_cell(arena left) = 0
+                        answer\rule := "the base of ** is a number"
+                        return: 1
+                    if: Walk\arena_type_to_int\number(arena right) = 0 || Walk\arena_type_to_ref_lmx\promoted(arena right) != Types\arena_to_ref_lmx\integer(arena)
+                        answer\rule := "a power with an exponent that is no int"
+                        return: 2
+                    answer\rule := "** is of the TYPE of its base with an int exponent"
+                    if: Types\arena_type_to_int\decimal_cell(arena left) != 0
+                        answer\result := left
+                    else:
+                        answer\result := Static\arena_left_right_to_ref_lmx\arithmetic(arena Walk\arena_type_to_ref_lmx\promoted(arena left) Walk\arena_type_to_ref_lmx\promoted(arena right))
+                    return: 0
                 # the table of common TYPEs first, for every pair that a sign brings to one TYPE
                 if: kind = Operations\kinds\arithmetic || kind = Operations\kinds\bitwise || kind = Operations\kinds\comparison
                     answer\common := CommonTable\arena_left_right_to_ref_lmx\find(arena left right)

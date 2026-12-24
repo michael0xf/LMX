@@ -278,6 +278,10 @@ immutable:
             # The sealing of the kernel cuts here (dev/k3-actors/fable/KERNEL-NAMES-AND-PROGRAM-NAMES-20261223.md, its end): the kernel's items in the sealed chain, the root and
             # the program's cells in the mutable one; nothing is sealed yet
             kernel_end :size_t
+            # the rows of the name relation made while the run was open are one segment of its chain, from rows_sealed (the newest of them) up to, not with, rows_older:
+            # the collector jumps it, so that its work does not grow with the kernel. 0: none (kernel/stub.lm2 program_to_ref_lmx read)
+            rows_sealed :@
+            rows_older :@
             # the allocations the arena has served, a join that brought chunks among them; and, after a walk of the collector that ended well, that number and one:
             # while the two agree, nothing stands in the arena that the walk has not judged, and `collect` walks nothing (0: never walked)
             allocated :size_t
@@ -298,6 +302,10 @@ immutable:
             leaving_last :@
             # how the turns of the program's own Thread exchange letters (Exchange item_end turned), laid by its first `post:`: a program that writes none has 0 here, and nothing of the exchange is in it
             exchange :@
+            # the main algorithm of a made Thread, the CODE of its own Structure: 1 its turn is due, 2 due when the box is empty (the last turn was its own, and the letters go between), 0 there is none, or it has returned; and
+            # 1 in `turn_ended` where the turn that runs was ended by `sys.endturn()`
+            main_due :int
+            turn_ended :int
             # the open text door of the program (DoorInput, kernel/door.lm2); 0 till its first `Door\answered()`
             door :@
             # the one of them that a constant is being counted for (Fold agreed): the widths of the operation are that platform's. 0 at every other time: this machine's
@@ -1057,6 +1065,18 @@ immutable:
             protos :@LowerText
             # 1 once a method of the unit calls a supplied piece: the unit then declares the one signature of a piece
             piece_calls :int
+            # THE CALLER'S SIDE OF A PIECE (Walk state_slot_indent_text_to_int_piece): the statement being written; the actual of it that is a piece (0: none) and its number in the
+            # unit; the pieces written so far, each the text of a group of its own that the unit places after the methods
+            piece_statement :@@
+            piece_actual :@@
+            piece_number :size_t
+            piece_texts :@@
+            piece_modules :@@
+            piece_count :size_t, piece_room :size_t
+            piece_names :@@
+            pieces_written :size_t
+            piece_types :@@
+            piece_name_count :size_t
             # the methods whose form the walk does not write: an Array (the seam opens it empty) that each such method is recorded in, the walk going on; 0 where none is kept
             refused :@KernelLmx
             # the branch of an `os:` Structure that the unit is built for (the interned name `win` or `linux`'s `default` where 0): the walk reads the cells of that branch as the cells of the level that holds the `os:`
@@ -1129,6 +1149,8 @@ immutable:
             fault_inner :int
             held_slots :@@, held_serials :@size_t
             held_count :size_t, held_room :size_t, held_serial :size_t
+            # the cell of a written number that a `decimal` place takes: it is written as a C string of its own spelling (Walk state_into_value_text_to_int opening)
+            quoted :@@
             # the written literals given to Array inputs in the statement now written: their declarations, which go before it, and its indent plus one (0 outside a statement)
             literal_text :@LowerText, literal_indent :size_t
             # whether the input found by want_at stands under `required:` (want_required), and while a modifier block is being read, whether it is the one (mod_required)

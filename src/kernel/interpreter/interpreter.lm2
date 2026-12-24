@@ -1450,6 +1450,9 @@ immutable:
                     if: slot >= own_cells && slot < own_cells + length(state\frame\group)
                         if: Builder\list_place_to_int\cell(state\list slot) = Builder\cells\declaration || Interpreter\state_block_to_ref_lmx\body(state slot) != 0
                             return: Interpreter\flows\next
+                        # the main algorithm of a Thread stands among the Structures of its graph, as the CODE of a root does: the same rule tells them apart
+                        if: InterpreterPost\state_group_slot_to_int\declares(state state\frame\group slot) != 0
+                            return: Interpreter\flows\next
                 if: word != 0 && Printer\arena_name_word\equals(arena word "break") != 0
                     return: Interpreter\flows\broken
                 if: word != 0 && Printer\arena_name_word\equals(arena word "continue") != 0
@@ -1661,6 +1664,7 @@ immutable:
                 if: Printer\arena_name_word\equals(arena word "sys.thread") != 0 && length(holder) = 1U
                     return: InterpreterPost\state_holder_to_int\made(state holder)
                 if: Printer\arena_name_word\equals(arena word "sys.endturn") != 0 && length(holder) = 0U
+                    arena\turn_ended := 1
                     return: Interpreter\flows\ended
                 if: Printer\arena_name_word\equals(arena word "length") != 0 && length(holder) = 1U
                     measured :@byte Interpreter\state_slot_to_ref_byte\arrayed(state (cast: (@@) holder\storage))

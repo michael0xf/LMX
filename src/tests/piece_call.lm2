@@ -1,34 +1,43 @@
 include: "<stddef.h>"
 
-# THE RECEIVER OF A SUPPLIED PIECE (iterate, slice 1): a call through an input `@:` calls what the record {entry, context} it was handed holds. Here the record is made by hand
-# over a method of the piece's signature; the walk does not make records yet
+# A PIECE HANDED TO A CALL (iterate, slice 1): the actual of an input `@:` that the method calls is code, run where the method calls it, on the live places of
+# the caller: one statement, a group of two, a pointer of the caller, an input of the caller
 PieceCall:
     import: @layout
-    target:
-        context :@
-        failure :@size_t
-        return: int
-        add:
-            at :@int (cast: (@int) context)
-            at[0] := at[0] + 1
-            return: 0
-    ---
     receiver:
         @: piece
         twice:
             piece()
             piece()
     ---
+    outer:
+        start :int
+        return: int
+        run:
+            total :int 100
+            PieceCall\receiver\twice:
+                total += start
+            return: total
+    ---
     return: int
     run:
         counter :int 5
-        record :@@ (cast: (@@) Memory\count_size\allocate(2U sizeof(@)))
-        if: record = 0
-            return: 2
-        record[0] := (cast: (@) @PieceCall\target\add)
-        record[1] := (cast: (@) @counter)
-        PieceCall\receiver\twice((cast: (@) record))
+        PieceCall\receiver\twice:
+            counter += 1
         if: counter != 7
             return: 1
+        first :int 1
+        second :int 10
+        PieceCall\receiver\twice((first += 2, second += first))
+        if: first != 5 || second != 18
+            return: 2
+        pointed :int 3
+        at :@int @pointed
+        PieceCall\receiver\twice:
+            at@ := at@ * 3
+        if: pointed != 27
+            return: 3
+        if: PieceCall\outer\run(7) != 114
+            return: 4
         return: 0
 end: PieceCall

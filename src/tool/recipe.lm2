@@ -9,7 +9,7 @@
 # The SLJIT macros: for a unit that includes third_party/sljit (plan 20; one Thread uses it, so no lock of its own); they say nothing to a unit that does not.
 # checks: the executed checks of the build; the list of the first closure is empty (docs/spec/CORE.md:268-273).
 recipe:
-    components: arena types records names parser graph expression binding translator interpreter l1 cdoor thread
+    components: arena types records names parser graph expression binding translator interpreter l1 cdoor thread tool
     product: "lmx.c"
     targets:
         default:

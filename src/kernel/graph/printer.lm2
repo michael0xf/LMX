@@ -295,6 +295,15 @@ immutable:
                     if: current = Types\arena_to_ref_lmx\lmx_pointer(arena)
                         Printer\state_word\write(state "lmx")
                         return
+                    # the description that a Thread's record, a message's record, carries has a name of the language
+                    thread_of :@KernelTypeFields (cast: (@KernelTypeFields) (Types\arena_to_ref_lmx\thread_pointer(arena))\storage)
+                    message_of :@KernelTypeFields (cast: (@KernelTypeFields) (Types\arena_to_ref_lmx\message_pointer(arena))\storage)
+                    if: (cast: (@byte) current) = (cast: (@byte) (thread_of\target)@)
+                        Printer\state_word\write(state "Thread")
+                        return
+                    if: (cast: (@byte) current) = (cast: (@byte) (message_of\target)@)
+                        Printer\state_word\write(state "Message")
+                        return
                     if: fields\family = Types\arena_to_ref_lmx\pointer(arena)
                         Printer\state_word\write(state "@")
                         current := (cast: (@KernelLmx) (fields\target)@)

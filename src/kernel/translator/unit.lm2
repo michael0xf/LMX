@@ -89,6 +89,10 @@ immutable:
                 # a selected Structure (sys.translate): a method of the running program it calls is compiled already and gets a prototype line, not a body
                 state\protos := 0
                 state\piece_calls := 0
+                state\piece_count := 0U
+                state\pieces_written := 0U
+                state\piece_statement := 0
+                state\piece_actual := 0
                 # of the records a selected Structure's unit declares only those it spells: KernelLmx and KernelArena are written by the walk as words
                 arena\spelled_names := 0
                 arena\spelled_count := 0U
@@ -277,7 +281,7 @@ immutable:
                                 looked := looked + 1U
                             if: Unit\arena_refused_word_node_to_int\note(arena @(state\unwritten) "a record of the layout has a field with no spelling" registry) = 0
                                 outcome := 1
-                if: outcome = 0 && declarations != 0 && state\piece_calls != 0 && LowerOut\text_word_to_int\add(declarations "fnptr: lm_piece (context :@; failure :@size_t) int\n") != 0
+                if: outcome = 0 && declarations != 0 && state\piece_calls != 0 && LowerOut\text_word_to_int\add(declarations "fnptr: lm_piece (context :@; failure :@size_t) int\nstruct: lm_record\n    entry :@ 0\n    context :@ 0\nstruct: lm_context\n    a0 :@ 0\n    a1 :@ 0\n    a2 :@ 0\n    a3 :@ 0\n    a4 :@ 0\n    a5 :@ 0\n    a6 :@ 0\n    a7 :@ 0\n    a8 :@ 0\n    a9 :@ 0\n    a10 :@ 0\n    a11 :@ 0\n    a12 :@ 0\n    a13 :@ 0\n    a14 :@ 0\n    a15 :@ 0\n") != 0
                     outcome := 2
                 if: outcome = 0 && declarations != 0 && state\protos != 0 && state\protos\used != 0U
                     if: LowerOut\text_word_to_int\add(declarations "prototype:\n") != 0 || LowerOut\text_bytes_count_to_int\add(declarations state\protos\bytes state\protos\used) != 0
@@ -635,12 +639,13 @@ immutable:
                 groups :size_t 0U
                 done :size_t 0U
                 entry_at :size_t 0U
+                piece_at :size_t 0U
                 entry_kind :@char (cast: (@char) Memory\count_size\allocate(group_room 1U))
                 if: entry_kind = 0
                     return: 1
                 # the methods of the work list, and once they are written the entries of the methods whose address is taken where their group has hidden formals, one group each; an entry reads the graph, so
                 # that it may put methods on the work list, which are written before the next entry
-                while: done < state\reach_count || entry_at < state\entry_count
+                while: done < state\reach_count || entry_at < state\entry_count || piece_at < state\piece_count
                     # one more group at most in a turn: the three tables grow with the count (CORE 0.1 row 7)
                     if: groups >= group_room
                         wider_room :size_t group_room * 2U
@@ -661,6 +666,15 @@ immutable:
                             return: 1
                         entry_kind := (cast: (@char) kinds_made)
                         group_room := wider_room
+                    # the pieces that the walk made, each the text of its group, placed as the entries are
+                    if: done >= state\reach_count && entry_at >= state\entry_count && piece_at < state\piece_count
+                        gnodes[groups] := state\piece_modules[piece_at]
+                        gbound[groups] := (cast: (@) 0)
+                        gsinks[groups] := state\piece_texts[piece_at]
+                        entry_kind[groups] := 1
+                        groups := groups + 1U
+                        piece_at := piece_at + 1U
+                        continue
                     if: done >= state\reach_count && entry_at < state\entry_count
                         entry_method :@KernelLmx (cast: (@KernelLmx) state\entries[entry_at])
                         entry_at := entry_at + 1U

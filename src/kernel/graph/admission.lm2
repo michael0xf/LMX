@@ -637,6 +637,11 @@ immutable:
                     # `@lmx`, a pointer to a variable of the TYPE lmx, points to lmx too
                     if: aimed = Types\arena_to_ref_lmx\lmx_pointer(arena) || given_aim = Types\arena_to_ref_lmx\lmx_pointer(arena)
                         return: 1
+                    # «A Thread is admitted wherever a Message is required» (LMX_semantics 15.5)
+                    thread_of :@KernelTypeFields (cast: (@KernelTypeFields) (Types\arena_to_ref_lmx\thread_pointer(arena))\storage)
+                    message_of :@KernelTypeFields (cast: (@KernelTypeFields) (Types\arena_to_ref_lmx\message_pointer(arena))\storage)
+                    if: (cast: (@byte) aimed) = (cast: (@byte) (message_of\target)@) && (cast: (@byte) given_aim) = (cast: (@byte) (thread_of\target)@)
+                        return: 1
                     return: 0
                 return: 1
         ---

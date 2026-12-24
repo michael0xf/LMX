@@ -1,0 +1,1 @@
+array_pointer_null	../programs/array_pointer_null.lm2	ArrayPointerNull\run	16	an Array copied through a null pointer place stops with the failure interpreter

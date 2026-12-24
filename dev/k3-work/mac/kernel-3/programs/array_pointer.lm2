@@ -13,6 +13,12 @@ ArrayPointer:
             a[0] := 7
             return: a[1]
     ---
+    Back:
+        a :@[]int
+        return: @[]int
+        of:
+            return: a
+    ---
     run:
         u :[]int [1 2 3]
         b :[3]int
@@ -48,5 +54,14 @@ ArrayPointer:
         got := ArrayPointer\Take\of(s)
         if: got != 5 || length(s) != 2
             return: 8
+        r :@[]int ArrayPointer\Back\of(@v)
+        r[1] := 6
+        if: v[1] != 6
+            return: 9
+        later := ArrayPointer\Back\of(@u)
+        if: later[0] != u[0]
+            return: 10
+        if: sizeof(r) != sizeof(@) || sizeof(later) != sizeof(@) || sizeof(b) != 3 * sizeof(int)
+            return: 11
         return: 0
     ---

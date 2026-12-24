@@ -1,0 +1,69 @@
+include: "<stddef.h>"
+include: "<string.h>"
+
+# THE BUILDER'S RESULT KEEPS THE QUANTUM (opus, 24 December; LMX_semantics :181): a subexpression of written numbers folded while the graph is built is the number decimal arithmetic
+# gives, its exponent too (packages: numbers). Each place is compared, byte for byte, with the same number read by decNumber from its spelling
+Sums:
+    a :decimal -1.50
+    b :decimal 1.25 + 0.25
+    c :decimal 1.5 * 1.0
+    d :decimal 1.00 - 1.0
+    e :decimal 6.0 / 2
+    f :decimal 1.0 / 4
+    g :decimal -0.10
+    h :decimal -9960e-3819
+    i :decimal 100 * 1.5
+    j :decimal 1e2 + 1e2
+    k :decimal 0.00 * -3.5
+    l :decimal -150e-2
+    m :decimal 100.0 / 4.0
+
+FoldQuantum:
+    return: int
+    same:
+        value :decimal
+        spelled :@char
+        return: int
+        run:
+            text :[43]char
+            Decimal\decimal_to_text\write(value @text[0])
+            if: c.strcmp(@text[0] spelled) != 0
+                c.printf("%s is %s\n" spelled @text[0])
+                return: 1
+            return: 0
+    run:
+        bad :int 0
+        a :decimal Sums\a
+        bad := bad + FoldQuantum\same\run(a "-1.50")
+        b :decimal Sums\b
+        bad := bad + FoldQuantum\same\run(b "1.50")
+        c :decimal Sums\c
+        bad := bad + FoldQuantum\same\run(c "1.50")
+        d :decimal Sums\d
+        bad := bad + FoldQuantum\same\run(d "0.00")
+        e :decimal Sums\e
+        bad := bad + FoldQuantum\same\run(e "3.0")
+        f :decimal Sums\f
+        bad := bad + FoldQuantum\same\run(f "0.25")
+        g :decimal Sums\g
+        bad := bad + FoldQuantum\same\run(g "-0.10")
+        h :decimal Sums\h
+        bad := bad + FoldQuantum\same\run(h "-9.960E-3816")
+        i :decimal Sums\i
+        bad := bad + FoldQuantum\same\run(i "150.0")
+        j :decimal Sums\j
+        bad := bad + FoldQuantum\same\run(j "2E+2")
+        k :decimal Sums\k
+        bad := bad + FoldQuantum\same\run(k "-0.000")
+        l :decimal Sums\l
+        bad := bad + FoldQuantum\same\run(l "-1.50")
+        m :decimal Sums\m
+        bad := bad + FoldQuantum\same\run(m "25")
+        # a place of another TYPE sees no difference: the whole number with zeros after its point is that number
+        whole :int 2.50 + 1.50
+        wide :double 1.25 + 0.25
+        if: whole != 4 || wide != 1.5
+            c.printf("another TYPE: %d %g\n" whole wide)
+            bad := bad + 1
+        c.printf("bad %d\n" bad)
+        return: (cast: (int) (bad != 0))

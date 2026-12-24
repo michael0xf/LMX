@@ -1,0 +1,1346 @@
+include: "<stddef.h>"
+
+# The integers that a translator knows before the program runs (design/stage-3-translator/P4-EXPRESSIONS.md, section 8): a number or a
+# character written, the size and the alignment of a TYPE, and what the operations of C make of integers that are static. One static
+# integer is a sign and a magnitude, which is the exact value, and the TYPE it is a value of, an integer or a logical one of P1, or no TYPE
+# at all: a number that is written without a suffix, a character constant and a result of operations on such numbers are OPEN, no TYPE has
+# chosen them (OPEN-NUMBER-1217; the author, 22 November: «Никаких привязок ни к какому int!»). An operation of open numbers is computed
+# exactly, in the sign and the 64-bit magnitude, and its result is open; an operation with a side of a TYPE is made in the TYPE that the usual
+# arithmetic conversions of C99 (6.3.1.8) give it, an open side taking the first TYPE that holds its value, and every conversion and every
+# result keeps the low bits (LMX_semantics 2.6; the author, 17 December: «переполнение используется в алгоритмах везде»). What is not defined
+# is a division by zero, a shift by a count below zero or not below the width of the promoted left side (a shift of an open number: above 63),
+# and a result of an open operation that the 64 bits do not hold, which a static place refuses (E18). Where an operand is not static the
+# operation is not. The rules are written once, here; the typing of the nodes of an expression gives each node its value by them, whether the
+# expression has names (Typing) or is made of records alone (Extent). Nothing here reads a name of the program, but the spelling of a number
+# that its record keeps for a name, which says whether the number was written with a suffix.
+immutable:
+    Static:
+        import: @layout
+        # what a static integer is: none, where it is not one known before the program runs, a value, or a constant expression whose
+        # evaluation is not defined
+        states:
+            none :int 0
+            known :int 1
+            undefined :int 2
+        ---
+        # the operations of integers that Static evaluates, each by the sign that spells it; a sign that is both bilateral and prefix has one
+        operators:
+            none :int 0
+            add :int 1
+            subtract :int 2
+            multiply :int 3
+            divide :int 4
+            remainder :int 5
+            shift_left :int 6
+            shift_right :int 7
+            less :int 8
+            less_equal :int 9
+            greater :int 10
+            greater_equal :int 11
+            equal :int 12
+            not_equal :int 13
+            bit_and :int 14
+            bit_xor :int 15
+            bit_or :int 16
+            logical_and :int 17
+            logical_or :int 18
+            complement :int 19
+            negation :int 20
+            # `**` with an int exponent (the author, 23 December: an operator takes the TYPE of its expression)
+            power :int 21
+        ---
+        arena_name_to_int:
+            arena :@KernelArena
+            name :@KernelLmx
+            return: int
+            # the operation of integers that the sign at a name spells, one of the operators; none for any other word
+            operator:
+                if: name = 0
+                    return: Static\operators\none
+                if: Printer\arena_name_word\equals(arena name "+") != 0
+                    return: Static\operators\add
+                if: Printer\arena_name_word\equals(arena name "-") != 0
+                    return: Static\operators\subtract
+                if: Printer\arena_name_word\equals(arena name "*") != 0
+                    return: Static\operators\multiply
+                if: Printer\arena_name_word\equals(arena name "**") != 0
+                    return: Static\operators\power
+                if: Printer\arena_name_word\equals(arena name "/") != 0
+                    return: Static\operators\divide
+                if: Printer\arena_name_word\equals(arena name "%") != 0
+                    return: Static\operators\remainder
+                if: Printer\arena_name_word\equals(arena name "<<") != 0
+                    return: Static\operators\shift_left
+                if: Printer\arena_name_word\equals(arena name ">>") != 0
+                    return: Static\operators\shift_right
+                if: Printer\arena_name_word\equals(arena name "<") != 0
+                    return: Static\operators\less
+                if: Printer\arena_name_word\equals(arena name "<=") != 0
+                    return: Static\operators\less_equal
+                if: Printer\arena_name_word\equals(arena name ">") != 0
+                    return: Static\operators\greater
+                if: Printer\arena_name_word\equals(arena name ">=") != 0
+                    return: Static\operators\greater_equal
+                if: Printer\arena_name_word\equals(arena name "=") != 0
+                    return: Static\operators\equal
+                if: Printer\arena_name_word\equals(arena name "!=") != 0
+                    return: Static\operators\not_equal
+                if: Printer\arena_name_word\equals(arena name "&") != 0
+                    return: Static\operators\bit_and
+                if: Printer\arena_name_word\equals(arena name "^") != 0
+                    return: Static\operators\bit_xor
+                if: Printer\arena_name_word\equals(arena name "|") != 0
+                    return: Static\operators\bit_or
+                if: Printer\arena_name_word\equals(arena name "&&") != 0
+                    return: Static\operators\logical_and
+                if: Printer\arena_name_word\equals(arena name "||") != 0
+                    return: Static\operators\logical_or
+                if: Printer\arena_name_word\equals(arena name "~") != 0
+                    return: Static\operators\complement
+                if: Printer\arena_name_word\equals(arena name "!") != 0
+                    return: Static\operators\negation
+                return: Static\operators\none
+        ---
+        arena_type_to_ref_lmx:
+            arena :@KernelArena
+            type :@KernelLmx
+            return: @KernelLmx
+            # the unsigned TYPE of a signed one of the same rank: of an int, a long and a long long; none for any other
+            unsigned_of:
+                if: type = Types\arena_to_ref_lmx\integer(arena)
+                    return: Types\arena_to_ref_lmx\unsigned_integer(arena)
+                if: type = Literal\arena_spelled\system(arena "long")
+                    return: Types\arena_to_ref_lmx\long_integer(arena)
+                if: type = Literal\arena_spelled\system(arena "longlong")
+                    return: Literal\arena_spelled\system(arena "ulonglong")
+                return: 0
+            # what a number of TYPE type is promoted to: an int where it is narrower, itself where it is not; none for what is no number
+            promoted:
+                if: type = 0 || Types\item_to_ref_lmx\numeric(type) = 0
+                    return: 0
+                if: Types\item_to_ref_lmx\numeric(type) = Types\arena_to_ref_lmx\floating_class(arena)
+                    return: type
+                if: Types\item\bytes(type) < Types\item\bytes(Types\arena_to_ref_lmx\integer(arena))
+                    return: Types\arena_to_ref_lmx\integer(arena)
+                return: type
+        ---
+        arena_left_right_to_ref_lmx:
+            arena :@KernelArena
+            @KernelLmx: left right
+            return: @KernelLmx
+            # the usual arithmetic conversions of C99 (6.3.1.8) on two numbers, on the machine this tool runs on, or on the platform a constant is being counted for
+            arithmetic:
+                return: Static\arena_left_right_platform_to_ref_lmx\arithmetic(arena left right arena\counting)
+        ---
+        arena_left_right_platform_to_ref_lmx:
+            arena :@KernelArena
+            @KernelLmx: left right
+            platform :int
+            return: @KernelLmx
+            # the same on a platform (Static platforms; 0 is this machine): the floating one of the higher rank, else the wider integer one after
+            # the promotions, the unsigned one where both are as wide; none where one is no number
+            arithmetic:
+                if: left = 0 || right = 0 || Types\item_to_ref_lmx\numeric(left) = 0 || Types\item_to_ref_lmx\numeric(right) = 0
+                    return: 0
+                floating :@KernelLmx Types\arena_to_ref_lmx\floating_class(arena)
+                int:
+                    left_floating := (cast: (int) (Types\item_to_ref_lmx\numeric(left) = floating))
+                    right_floating := (cast: (int) (Types\item_to_ref_lmx\numeric(right) = floating))
+                if: left_floating != 0 || right_floating != 0
+                    if: left_floating = 0
+                        return: right
+                    if: right_floating = 0
+                        return: left
+                    # by the rank and not by the width: ldouble is above double where both are as wide (C99 6.3.1.8)
+                    if: Static\arena_type_to_int\rank(arena right) > Static\arena_type_to_int\rank(arena left)
+                        return: right
+                    return: left
+                @KernelLmx:
+                    wide := Static\arena_type_to_ref_lmx\promoted(arena left)
+                    other := Static\arena_type_to_ref_lmx\promoted(arena right)
+                if: wide = other
+                    return: wide
+                size_t: wide_bytes := arena_type_platform_to_size_t\bytes(arena wide platform), other_bytes := arena_type_platform_to_size_t\bytes(arena other platform)
+                if: wide_bytes > other_bytes
+                    return: wide
+                if: other_bytes > wide_bytes
+                    return: other
+                # as wide, of one sign: the one of the higher rank
+                if: Types\item_to_ref_lmx\numeric(wide) = Types\item_to_ref_lmx\numeric(other)
+                    if: Static\arena_type_to_int\rank(arena other) > Static\arena_type_to_int\rank(arena wide)
+                        return: other
+                    return: wide
+                # as wide, of two signs: the unsigned one where its rank is not lower, else the unsigned of the signed one
+                @KernelLmx: unsigned_one := wide, signed_one := other
+                if: Types\item_to_ref_lmx\numeric(wide) != Types\arena_to_ref_lmx\unsigned_class(arena)
+                    unsigned_one := other
+                    signed_one := wide
+                if: Static\arena_type_to_int\rank(arena unsigned_one) >= Static\arena_type_to_int\rank(arena signed_one)
+                    return: unsigned_one
+                counterpart :@KernelLmx Static\arena_type_to_ref_lmx\unsigned_of(arena signed_one)
+                if: counterpart != 0
+                    return: counterpart
+                return: unsigned_one
+        ---
+        arena_type_to_int:
+            arena :@KernelArena
+            type :@KernelLmx
+            return: int
+            # the rank of an integer TYPE among those of one width and sign, as C orders them: an int, a long, a long long; of a floating
+            # TYPE among the three: a float, a double, a long double. Any other TYPE keeps the rank of an int
+            rank:
+                if: type = Literal\arena_spelled\system(arena "double")
+                    return: 2
+                if: type = Literal\arena_spelled\system(arena "ldouble")
+                    return: 3
+                if: type = Literal\arena_spelled\system(arena "long") || type = Literal\arena_spelled\system(arena "ulong")
+                    return: 2
+                if: type = Literal\arena_spelled\system(arena "longlong") || type = Literal\arena_spelled\system(arena "ulonglong")
+                    return: 3
+                return: 1
+            # whether a TYPE holds one scalar that has a size of its own: a number, or a pointer; an Array, a Structure and the TYPEs of no
+            # bytes are none
+            scalar:
+                if: type = 0
+                    return: 0
+                fields :@KernelTypeFields (cast: (@KernelTypeFields) type\storage)
+                return: (cast: (int) (Types\item_to_ref_lmx\numeric(type) != 0 || fields\family = Types\arena_to_ref_lmx\pointer(arena)))
+        ---
+        # the platforms of `os:` that have a profile, a bit for each. `standard` is the row `default`: Linux, on x86 and on ARM. The two differ in the sign of `char`, which no decision of the walk
+        # asks today; on the day one does, `standard` is two profiles
+        platforms:
+            standard :int 1
+            win :int 2
+            mac :int 4
+            every :int 7
+        arena_to_platform:
+            arena :@KernelArena
+            return: int
+            # the platform that gives a written number its TYPE, one for the product whatever machine the tool runs on: where long has 8 bytes if there is such a one, else the one there is; 0 where the
+            # product is for this machine
+            foremost:
+                if: (arena\platforms & platforms\standard) != 0
+                    return: platforms\standard
+                if: (arena\platforms & platforms\mac) != 0
+                    return: platforms\mac
+                return: arena\platforms
+        ---
+        arena_type_platform_to_size_t:
+            arena :@KernelArena
+            type :@KernelLmx
+            platform :int
+            return: size_t
+            # the bytes of a system TYPE on a platform, measured on each (dev/k3-work/mac-haiku/profile): four TYPEs differ, every other has the bytes it has here
+            bytes:
+                if: platform = 0
+                    return: Types\item\bytes(type)
+                # the TYPEs that most operations meet are none of the four: told by the address of the descriptor, before any of the four is spelled and searched for
+                if: type = Types\arena_to_ref_lmx\integer(arena) || type = Types\arena_to_ref_lmx\size(arena) || type = Types\arena_to_ref_lmx\unsigned_integer(arena) || type = Types\arena_to_ref_lmx\character(arena)
+                    return: Types\item\bytes(type)
+                if: type = Literal\arena_spelled\system(arena "long") || type = Literal\arena_spelled\system(arena "ulong")
+                    if: platform = platforms\win
+                        return: 4U
+                    return: 8U
+                if: type = Literal\arena_spelled\system(arena "wchar_t")
+                    if: platform = platforms\win
+                        return: 2U
+                    return: 4U
+                if: type = Literal\arena_spelled\system(arena "ldouble")
+                    if: platform = platforms\standard
+                        return: 16U
+                    return: 8U
+                return: Types\item\bytes(type)
+        ---
+        arena_type_other_to_int:
+            arena :@KernelArena
+            @KernelLmx: type other
+            return: int
+            # whether two system TYPEs have as many bytes on every platform of the product
+            as_wide:
+                if: arena\platforms = 0
+                    return: (cast: (int) (Types\item\bytes(type) = Types\item\bytes(other)))
+                platform :int 1
+                while: platform < platforms\every
+                    if: (arena\platforms & platform) != 0 && arena_type_platform_to_size_t\bytes(arena type platform) != arena_type_platform_to_size_t\bytes(arena other platform)
+                        return: 0
+                    platform := platform * 2
+                return: 1
+            # whether the usual arithmetic conversions of the two, promoted already, give one TYPE on one platform of the product and another on another
+            parted:
+                if: arena\platforms = 0 || type = 0 || other = 0
+                    return: 0
+                first :@KernelLmx 0
+                platform :int 1
+                while: platform < platforms\every
+                    if: (arena\platforms & platform) != 0
+                        made :@KernelLmx Static\arena_left_right_platform_to_ref_lmx\arithmetic(arena type other platform)
+                        if: made = 0
+                            return: 0
+                        if: first = 0
+                            first := made
+                        if: made != first && (Types\item_to_ref_lmx\numeric(made) != Types\item_to_ref_lmx\numeric(first) || Static\arena_type_other_to_int\as_wide(arena made first) = 0)
+                            return: 1
+                    platform := platform * 2
+                return: 0
+        ---
+        arena_type_magnitude_to_int:
+            arena :@KernelArena
+            type :@KernelLmx
+            magnitude :ulonglong
+            return: int
+            # whether a written integer that is a long or a ulong here is a longlong or a ulonglong on another platform of the product, by its size (C99 6.4.4.1)
+            parted:
+                if: (arena\platforms & platforms\win) = 0 || arena\platforms = platforms\win
+                    return: 0
+                if: type = Literal\arena_spelled\system(arena "long")
+                    return: (cast: (int) (magnitude > 2147483647ULL))
+                if: type = Literal\arena_spelled\system(arena "ulong")
+                    return: (cast: (int) (magnitude > 4294967295ULL))
+                return: 0
+        ---
+        arena_type_negative_magnitude_to_int:
+            arena :@KernelArena
+            type :@KernelLmx
+            negative :int
+            magnitude :ulonglong
+            return: int
+            # whether the integer of a sign and a magnitude is a value of the TYPE: 1 where type is an integer or a logical one and holds it,
+            # 0 where it does not hold it, or is no such TYPE
+            fits:
+                if: type = 0
+                    return: 0
+                numeric :@KernelLmx Types\item_to_ref_lmx\numeric(type)
+                if: numeric = 0 || numeric = Types\arena_to_ref_lmx\floating_class(arena) || numeric = Types\arena_to_ref_lmx\opaque_class(arena)
+                    return: 0
+                width :size_t Static\arena_type_platform_to_size_t\bytes(arena type arena\counting)
+                if: width = 0U || width > sizeof(ulonglong)
+                    return: 0
+                greatest :ulonglong ((cast: (ulonglong) -1) >> (64U - 8U * width))
+                if: numeric = Types\arena_to_ref_lmx\logical_class(arena)
+                    greatest := (cast: (ulonglong) 1)
+                if: numeric = Types\arena_to_ref_lmx\signed_class(arena)
+                    greatest := greatest >> 1U
+                if: negative != 0 && magnitude != 0ULL
+                    return: (cast: (int) (numeric = Types\arena_to_ref_lmx\signed_class(arena) && magnitude <= greatest + (cast: (ulonglong) 1)))
+                return: (cast: (int) (magnitude <= greatest))
+        ---
+        arena_type_negative_magnitude_to_ulonglong:
+            arena :@KernelArena
+            type :@KernelLmx
+            negative :int
+            magnitude :ulonglong
+            return: ulonglong
+            # the bits of an integer in a TYPE of the width of type, two's complement: the magnitude, or what it makes with zero where it is
+            # negative
+            bits:
+                mask :ulonglong ((cast: (ulonglong) -1) >> (64U - 8U * Static\arena_type_platform_to_size_t\bytes(arena type arena\counting)))
+                if: negative != 0 && magnitude != 0ULL
+                    return: ((cast: (ulonglong) 0) - magnitude) & mask
+                return: magnitude & mask
+        ---
+        arena_negative_magnitude_to_ref_lmx:
+            arena :@KernelArena
+            negative :int
+            magnitude :ulonglong
+            return: @KernelLmx
+            # the first TYPE of int, long, long long, and unsigned long long above the greatest long long, that holds the integer of a sign and a magnitude, by the widths of the target: the TYPE that the
+            # digits of the number give it in C where no suffix is written (C99 6.4.4.1); 0 where no TYPE holds it (a negative number below the least long long)
+            holding:
+                if: Static\arena_type_negative_magnitude_to_int\fits(arena Types\arena_to_ref_lmx\integer(arena) negative magnitude) != 0
+                    return: Types\arena_to_ref_lmx\integer(arena)
+                # a number that a long has no room for on one platform of the product is a longlong on each
+                if: Static\arena_type_negative_magnitude_to_int\fits(arena Literal\arena_spelled\system(arena "long") negative magnitude) != 0 && Static\arena_type_magnitude_to_int\parted(arena Literal\arena_spelled\system(arena "long") magnitude) = 0
+                    return: Literal\arena_spelled\system(arena "long")
+                if: Static\arena_type_negative_magnitude_to_int\fits(arena Literal\arena_spelled\system(arena "longlong") negative magnitude) != 0
+                    return: Literal\arena_spelled\system(arena "longlong")
+                if: Static\arena_type_negative_magnitude_to_int\fits(arena Literal\arena_spelled\system(arena "ulonglong") negative magnitude) != 0
+                    return: Literal\arena_spelled\system(arena "ulonglong")
+                return: 0
+        ---
+        arena_type_bits_to_ulonglong:
+            arena :@KernelArena
+            type :@KernelLmx
+            bits :ulonglong
+            return: ulonglong
+            # the bits of an integer of the TYPE taken to 64 bits as the TYPE says the number is: sign-extended where the TYPE is signed and its top bit is set, zero-extended where it is not
+            extended:
+                width :size_t Static\arena_type_platform_to_size_t\bytes(arena type arena\counting)
+                ulonglong:
+                    mask := (cast: (ulonglong) -1) >> (64U - 8U * width)
+                    top := (cast: (ulonglong) 1) << (8U * width - 1U)
+                    kept := bits & mask
+                if: Types\item_to_ref_lmx\numeric(type) = Types\arena_to_ref_lmx\signed_class(arena) && (kept & top) != 0ULL
+                    return: kept | ~mask
+                return: kept
+        ---
+        arena_type_bits_result_to_int:
+            arena :@KernelArena
+            type :@KernelLmx
+            bits :ulonglong
+            result :@StaticValue
+            return: int
+            # the integer that bits are in a TYPE of the width of type: a negative one where the TYPE is signed and its top bit is set. 0
+            stored:
+                width :size_t Static\arena_type_platform_to_size_t\bytes(arena type arena\counting)
+                ulonglong:
+                    mask := (cast: (ulonglong) -1) >> (64U - 8U * width)
+                    top := (cast: (ulonglong) 1) << (8U * width - 1U)
+                result\negative := 0
+                result\magnitude := bits & mask
+                if: Types\item_to_ref_lmx\numeric(type) = Types\arena_to_ref_lmx\signed_class(arena) && (result\magnitude & top) != 0ULL
+                    result\negative := 1
+                    result\magnitude := ((cast: (ulonglong) 0) - result\magnitude) & mask
+                return: 0
+        ---
+        left_right_result_to_int:
+            @StaticValue: left right result
+            return: int
+            # the exact result of an operation on two integers of a sign and a magnitude, in the sign and the magnitude of result: 0, or 1
+            # where the magnitude does not fit 64 bits
+            sum:
+                if: left\negative = right\negative
+                    result\magnitude := left\magnitude + right\magnitude
+                    if: result\magnitude < left\magnitude
+                        return: 1
+                    result\negative := left\negative
+                else:
+                    if: left\magnitude >= right\magnitude
+                        result\magnitude := left\magnitude - right\magnitude
+                        result\negative := left\negative
+                    else:
+                        result\magnitude := right\magnitude - left\magnitude
+                        result\negative := right\negative
+                if: result\magnitude = 0ULL
+                    result\negative := 0
+                return: 0
+            # the difference is the sum with the right side of the other sign, which is put back
+            difference:
+                kept :int right\negative
+                right\negative := 0
+                if: right\magnitude != 0ULL
+                    right\negative := 1 - kept
+                outcome :int sum()
+                right\negative := kept
+                return: outcome
+            # x ** n, n an integer: the product of n factors by squaring; a negative n is 1 / x ** -n as C divides integers (0 but for x of magnitude 1), and nought to it has no value
+            raised:
+                result\negative := 0
+                result\magnitude := 1ULL
+                size_t: odd := (cast: (size_t) (right\magnitude & 1ULL))
+                if: right\negative != 0 && right\magnitude != 0ULL
+                    if: left\magnitude = 0ULL
+                        return: 1
+                    if: left\magnitude != 1ULL
+                        result\magnitude := 0ULL
+                    result\negative := (cast: (int) (left\negative != 0 && odd != 0U && left\magnitude = 1ULL))
+                    return: 0
+                ulonglong:
+                    count := right\magnitude
+                    factor := left\magnitude
+                while: count != 0ULL
+                    if: (count & 1ULL) != 0ULL
+                        if: factor != 0ULL && result\magnitude > (cast: (ulonglong) -1) / factor
+                            return: 1
+                        result\magnitude := result\magnitude * factor
+                    count := count >> 1U
+                    if: count != 0ULL
+                        if: factor != 0ULL && factor > (cast: (ulonglong) -1) / factor
+                            return: 1
+                        factor := factor * factor
+                result\negative := (cast: (int) (left\negative != 0 && odd != 0U && result\magnitude != 0ULL))
+                return: 0
+            product:
+                result\negative := 0
+                result\magnitude := 0ULL
+                if: left\magnitude = 0ULL || right\magnitude = 0ULL
+                    return: 0
+                if: left\magnitude > (cast: (ulonglong) -1) / right\magnitude
+                    return: 1
+                result\magnitude := left\magnitude * right\magnitude
+                result\negative := (cast: (int) (left\negative != right\negative))
+                return: 0
+            # the quotient rounds toward zero, the remainder has the sign of the dividend, as in C; the divisor is not zero
+            quotient:
+                result\magnitude := left\magnitude / right\magnitude
+                result\negative := (cast: (int) (left\negative != right\negative))
+                if: result\magnitude = 0ULL
+                    result\negative := 0
+                return: 0
+            leftover:
+                result\magnitude := left\magnitude % right\magnitude
+                result\negative := left\negative
+                if: result\magnitude = 0ULL
+                    result\negative := 0
+                return: 0
+            # whether left is below, equal to or above right: -1, 0 or 1
+            order:
+                if: left\negative != right\negative
+                    if: left\negative != 0
+                        return: -1
+                    return: 1
+                if: left\magnitude = right\magnitude
+                    return: 0
+                below :int (cast: (int) (left\magnitude < right\magnitude))
+                if: left\negative != 0
+                    below := 1 - below
+                if: below != 0
+                    return: -1
+                return: 1
+        ---
+        code_order_to_int:
+            code :int
+            order :int
+            return: int
+            # whether the comparison that code is holds for two numbers that stand in the order -1, 0 or 1 (below, equal, above): 1 where it does, 0 where it does not or where code is no comparison
+            holds:
+                if: code = Static\operators\less
+                    return: (cast: (int) (order < 0))
+                if: code = Static\operators\less_equal
+                    return: (cast: (int) (order <= 0))
+                if: code = Static\operators\greater
+                    return: (cast: (int) (order > 0))
+                if: code = Static\operators\greater_equal
+                    return: (cast: (int) (order >= 0))
+                if: code = Static\operators\equal
+                    return: (cast: (int) (order = 0))
+                if: code = Static\operators\not_equal
+                    return: (cast: (int) (order != 0))
+                return: 0
+        ---
+        arena_record_result_to_int:
+            arena :@KernelArena
+            record :@byte
+            result :@StaticValue
+            return: int
+            # the value of a number or a character written, whose record holds it: its TYPE and its integer; none for what holds none, a
+            # floating number or a string
+            literal:
+                result\state := Static\states\none
+                result\negative := 0
+                result\magnitude := 0ULL
+                source :@KernelLmx Types\arena_record_to_ref_lmx\numeric(arena record)
+                if: source = 0
+                    return: result\state
+                negative :int 0
+                magnitude :ulonglong 0ULL
+                if: Types\arena_record_to_int\integer(arena record @negative @magnitude) != 0
+                    return: result\state
+                result\type := source
+                result\negative := negative
+                result\magnitude := magnitude
+                result\state := Static\states\known
+                if: Static\arena_record_to_int\open(arena record) != 0
+                    result\type := 0
+                return: result\state
+        ---
+        arena_record_to_int:
+            arena :@KernelArena
+            record :@byte
+            return: int
+            # whether the number of a record is an open one (OPEN-NUMBER-1217): the spelling that the record keeps for its name is an integer written without a suffix (a minus before it, where a fold made it
+            # negative), or a character constant of the narrow kind. A number that a suffix chose, a number that a declaration holds or a constant is named by what it is and is of its TYPE
+            open:
+                name :@KernelLmx Names\arena_address\lookup(arena (cast: (@) record))
+                if: name = 0 || length(name) = 0U
+                    return: 0
+                text :@char (cast: (@char) name\storage)
+                count :size_t length(name)
+                if: text[0] = '\''
+                    return: 1
+                at :size_t 0U
+                if: text[0] = '-'
+                    at := 1U
+                if: at >= count || Scan\text_end_index_start_to_int\number_at(text + at count - at 0U) = 0
+                    return: 0
+                radix :uint 0U
+                digits :ulonglong 0
+                ending :int 0
+                if: Literal\text_count_radix_value_suffix\integer(text + at count - at @radix @digits @ending) != 1
+                    return: 0
+                # a number written in base 8 or 16 has the TYPE of its base (C99 6.4.4.1) and is not open; the lone `0` is the zero
+                return: (cast: (int) (ending = 0 && (radix = 10U || count - at = 1U)))
+        ---
+        arena_type_result_to_int:
+            arena :@KernelArena
+            type :@KernelLmx
+            result :@StaticValue
+            return: int
+        ---
+        arena_type_operand_result_to_int:
+            arena :@KernelArena
+            type :@KernelLmx
+            @StaticValue: operand result
+            return: int
+            # an integer of the TYPE type that a cast makes of a static one: the same value where the TYPE holds it, its low bits where an integer TYPE does not; none for a TYPE that is no integer one
+            converted:
+                result\state := Static\states\none
+                result\negative := 0
+                result\magnitude := 0ULL
+                result\type := type
+                if: operand\state != Static\states\known
+                    result\state := operand\state
+                    return: result\state
+                # an integer TYPE holds the low bits of the number (the built-in conversion, LMX_semantics 2.6): the value of the cast is the number in that TYPE
+                if: type != 0 && Types\arena_type_to_int\integral(arena type) != 0
+                    pattern :ulonglong Static\arena_type_negative_magnitude_to_ulonglong\bits(arena type operand\negative operand\magnitude)
+                    Static\arena_type_bits_result_to_int\stored(arena type pattern result)
+                    result\state := Static\states\known
+                    return: result\state
+                if: Static\arena_type_negative_magnitude_to_int\fits(arena type operand\negative operand\magnitude) = 0
+                    return: result\state
+                result\negative := operand\negative
+                result\magnitude := operand\magnitude
+                result\state := Static\states\known
+                return: result\state
+        ---
+        arena_condition_first_second_result_to_int:
+            arena :@KernelArena
+            @StaticValue: condition first second result
+            return: int
+            # the value of a conditional: the arm the condition chooses, the other is not read. Where both arms are open the value is open; else it is the value of the arm in the TYPE of the result, which is that of both
+            # arms, by its low bits
+            chosen:
+                result\state := Static\states\none
+                result\negative := 0
+                result\magnitude := 0ULL
+                if: condition\state != Static\states\known
+                    result\state := condition\state
+                    return: result\state
+                taken :@StaticValue first
+                if: condition\magnitude = 0ULL
+                    taken := second
+                if: taken\state != Static\states\known
+                    result\state := taken\state
+                    return: result\state
+                if: first\state = Static\states\known && first\type = 0 && second\state = Static\states\known && second\type = 0
+                    result\type := 0
+                    result\negative := taken\negative
+                    result\magnitude := taken\magnitude
+                    result\state := Static\states\known
+                    return: result\state
+                if: result\type = 0
+                    return: result\state
+                if: Types\arena_type_to_int\integral(arena result\type) != 0
+                    pattern :ulonglong Static\arena_type_negative_magnitude_to_ulonglong\bits(arena result\type taken\negative taken\magnitude)
+                    Static\arena_type_bits_result_to_int\stored(arena result\type pattern result)
+                    result\state := Static\states\known
+                    return: result\state
+                if: Static\arena_type_negative_magnitude_to_int\fits(arena result\type taken\negative taken\magnitude) = 0
+                    return: result\state
+                result\negative := taken\negative
+                result\magnitude := taken\magnitude
+                result\state := Static\states\known
+                return: result\state
+        ---
+        arena_code_operand_result_to_int:
+            arena :@KernelArena
+            code :int
+            @StaticValue: operand result
+            return: int
+            # the value of an operation with one argument: + - ~ in the TYPE of the result, which is the promoted one of the argument, ! an int, by the low bits (the argument of a TYPE), or exactly where the argument is an
+            # open number, whose result is open
+            unary:
+                result\state := Static\states\none
+                result\negative := 0
+                result\magnitude := 0ULL
+                if: operand\state != Static\states\known
+                    result\state := operand\state
+                    return: result\state
+                if: operand\type = 0
+                    result\type := 0
+                    return: exact()
+                result\type := Static\arena_type_to_ref_lmx\promoted(arena operand\type)
+                if: code = Static\operators\negation
+                    result\type := Types\arena_to_ref_lmx\integer(arena)
+                Static\arena_code_operand_result_to_int\wrapped(arena code operand result)
+                if: code = Static\operators\negation
+                    result\type := 0
+                return: result\state
+            # the value of an operation with one argument on a number that no TYPE has chosen (OPEN-NUMBER-1217): it has no width, so nothing is tested against one; + - ~ in the sign and the 64-bit magnitude,
+            # ! as 0 or 1. The state of result is none where the argument is not static or the sign is none of these, undefined where the result does not fit 64 bits
+            exact:
+                result\state := Static\states\none
+                result\negative := 0
+                result\magnitude := 0ULL
+                if: operand\state != Static\states\known
+                    result\state := operand\state
+                    return: result\state
+                if: code = Static\operators\negation
+                    if: operand\magnitude = 0ULL
+                        result\magnitude := (cast: (ulonglong) 1)
+                    result\state := Static\states\known
+                    return: result\state
+                if: code != Static\operators\add && code != Static\operators\subtract && code != Static\operators\complement
+                    return: result\state
+                result\negative := operand\negative
+                result\magnitude := operand\magnitude
+                if: code = Static\operators\subtract && result\magnitude != 0ULL
+                    result\negative := 1 - result\negative
+                if: code = Static\operators\complement
+                    # ~x is -x - 1
+                    if: operand\negative != 0 && operand\magnitude != 0ULL
+                        result\negative := 0
+                        result\magnitude := operand\magnitude - (cast: (ulonglong) 1)
+                    else:
+                        if: operand\magnitude = (cast: (ulonglong) -1)
+                            result\state := Static\states\undefined
+                            return: result\state
+                        result\negative := 1
+                        result\magnitude := operand\magnitude + (cast: (ulonglong) 1)
+                if: result\magnitude = 0ULL
+                    result\negative := 0
+                result\state := Static\states\known
+                return: result\state
+            # the value of an operation with one argument of an integer TYPE, as C computes it once every result keeps the low bits (OPEN-NUMBER-1217): result holds the TYPE of the operation, the
+            # promoted one of the argument, an int for !; the argument is taken as the bits of that TYPE, the operation is made on the bits and the result is stored in the TYPE
+            wrapped:
+                result\state := Static\states\none
+                result\negative := 0
+                result\magnitude := 0ULL
+                if: operand\state != Static\states\known
+                    result\state := operand\state
+                    return: result\state
+                if: code = Static\operators\negation
+                    if: operand\magnitude = 0ULL
+                        result\magnitude := (cast: (ulonglong) 1)
+                    result\state := Static\states\known
+                    return: result\state
+                if: result\type = 0 || (code != Static\operators\add && code != Static\operators\subtract && code != Static\operators\complement)
+                    return: result\state
+                ulonglong:
+                    pattern := Static\arena_type_negative_magnitude_to_ulonglong\bits(arena result\type operand\negative operand\magnitude)
+                    joined := pattern
+                if: code = Static\operators\subtract
+                    joined := (cast: (ulonglong) 0) - pattern
+                if: code = Static\operators\complement
+                    joined := ~pattern
+                Static\arena_type_bits_result_to_int\stored(arena result\type joined result)
+                result\state := Static\states\known
+                return: result\state
+        ---
+        arena_code_left_right_result_to_int:
+            arena :@KernelArena
+            code :int
+            @StaticValue: left right result
+            return: int
+            # the value of an operation with two arguments. result holds the TYPE the caller gave it, the one of the operation: that of the
+            # usual arithmetic conversions of its two sides, the promoted left side for a shift, an int for a comparison and the logical
+            # operations. The state of result is none where a side is not static, undefined where the operation is not defined for the values,
+            # known where it is
+            binary:
+                result\state := Static\states\none
+                result\negative := 0
+                result\magnitude := 0ULL
+                if: code = Static\operators\logical_and || code = Static\operators\logical_or
+                    return: logical()
+                if: left\state = Static\states\none || right\state = Static\states\none
+                    return: result\state
+                if: left\state = Static\states\undefined || right\state = Static\states\undefined
+                    result\state := Static\states\undefined
+                    return: result\state
+                if: left\type = 0 && right\type = 0
+                    result\type := 0
+                    return: exact()
+                return: typed()
+            # an operation with a side of a TYPE (OPEN-NUMBER-1217): an open side is of the first TYPE that holds its value, the operation is made in the TYPE of the usual arithmetic conversions of the two sides, the
+            # promoted left side for a shift, an int for a comparison, and every conversion and the result keep the low bits (wrapped); a comparison is open, a number of no TYPE, as a logical operation is
+            typed:
+                one :@KernelLmx left\type
+                other :@KernelLmx right\type
+                if: one = 0
+                    one := Static\arena_negative_magnitude_to_ref_lmx\holding(arena left\negative left\magnitude)
+                if: other = 0
+                    other := Static\arena_negative_magnitude_to_ref_lmx\holding(arena right\negative right\magnitude)
+                if: one = 0 || other = 0
+                    return: result\state
+                made :@KernelLmx Types\arena_to_ref_lmx\integer(arena)
+                if: code = Static\operators\shift_left || code = Static\operators\shift_right || code = Static\operators\power
+                    made := Static\arena_type_to_ref_lmx\promoted(arena one)
+                if: code = Static\operators\add || code = Static\operators\subtract || code = Static\operators\multiply || code = Static\operators\divide || code = Static\operators\remainder || code = Static\operators\bit_and || code = Static\operators\bit_xor || code = Static\operators\bit_or
+                    made := Static\arena_left_right_to_ref_lmx\arithmetic(arena one other)
+                if: made = 0
+                    return: result\state
+                was_left :@KernelLmx left\type
+                was_right :@KernelLmx right\type
+                left\type := one
+                right\type := other
+                result\type := made
+                Static\arena_code_left_right_result_to_int\wrapped(arena code left right result)
+                left\type := was_left
+                right\type := was_right
+                if: code = Static\operators\less || code = Static\operators\less_equal || code = Static\operators\greater || code = Static\operators\greater_equal || code = Static\operators\equal || code = Static\operators\not_equal
+                    result\type := 0
+                return: result\state
+            # && and ||: the left side decides where it can, and then the right one is not read, as in C
+            logical:
+                if: left\state = Static\states\none
+                    return: result\state
+                if: left\state = Static\states\undefined
+                    result\state := Static\states\undefined
+                    return: result\state
+                said :int (cast: (int) (left\magnitude != 0ULL))
+                if: code = Static\operators\logical_and && said = 0
+                    result\state := Static\states\known
+                    return: result\state
+                if: code = Static\operators\logical_or && said != 0
+                    result\magnitude := (cast: (ulonglong) 1)
+                    result\state := Static\states\known
+                    return: result\state
+                if: right\state != Static\states\known
+                    result\state := right\state
+                    return: result\state
+                result\magnitude := (cast: (ulonglong) (right\magnitude != 0ULL))
+                result\state := Static\states\known
+                return: result\state
+            # the value of an operation with two open numbers: a number that no TYPE has chosen has no width, so nothing is tested against one. The value is the exact result in the sign and the 64-bit
+            # magnitude of result; the state is none where a side is not static or the operation is a bit operation on a negative number (not written yet), undefined where it has no value in them
+            # (a division by zero, a shift by a count below zero or above 63, a result of more than 64 bits), known where it has one
+            exact:
+                result\state := Static\states\none
+                result\negative := 0
+                result\magnitude := 0ULL
+                if: code = Static\operators\logical_and || code = Static\operators\logical_or
+                    return: logical()
+                if: left\state = Static\states\none || right\state = Static\states\none
+                    return: result\state
+                if: left\state = Static\states\undefined || right\state = Static\states\undefined
+                    result\state := Static\states\undefined
+                    return: result\state
+                if: code = Static\operators\shift_left || code = Static\operators\shift_right
+                    return: exact_shift()
+                if: code = Static\operators\less || code = Static\operators\less_equal || code = Static\operators\greater || code = Static\operators\greater_equal || code = Static\operators\equal || code = Static\operators\not_equal
+                    order :int Static\left_right_result_to_int\order(left right result)
+                    result\magnitude := (cast: (ulonglong) Static\code_order_to_int\holds(code order))
+                    result\state := Static\states\known
+                    return: result\state
+                return: exact_arithmetic()
+            # + - * / % & ^ | of two open numbers
+            exact_arithmetic:
+                if: (code = Static\operators\divide || code = Static\operators\remainder) && right\magnitude = 0ULL
+                    result\state := Static\states\undefined
+                    return: result\state
+                overflow :int 0
+                if: code = Static\operators\add
+                    overflow := Static\left_right_result_to_int\sum(left right result)
+                if: code = Static\operators\subtract
+                    overflow := Static\left_right_result_to_int\difference(left right result)
+                if: code = Static\operators\multiply
+                    overflow := Static\left_right_result_to_int\product(left right result)
+                if: code = Static\operators\power
+                    overflow := Static\left_right_result_to_int\raised(left right result)
+                if: code = Static\operators\divide
+                    overflow := Static\left_right_result_to_int\quotient(left right result)
+                if: code = Static\operators\remainder
+                    overflow := Static\left_right_result_to_int\leftover(left right result)
+                if: code = Static\operators\bit_and || code = Static\operators\bit_xor || code = Static\operators\bit_or
+                    # the bits of the two's complement, as C and the JVM make them of signed numbers (LMX_semantics :2312 «the result keeps the low bits»): the low 64 bits of
+                    # each side, and the sign that the operation makes of the two signs; a negative result of which the low 64 bits are zero is beyond the magnitude
+                    minus_left :int (cast: (int) (left\negative != 0 && left\magnitude != 0ULL))
+                    minus_right :int (cast: (int) (right\negative != 0 && right\magnitude != 0ULL))
+                    ulonglong:
+                        one := left\magnitude
+                        two := right\magnitude
+                        joined := (cast: (ulonglong) 0)
+                    if: minus_left != 0
+                        one := (cast: (ulonglong) 0) - one
+                    if: minus_right != 0
+                        two := (cast: (ulonglong) 0) - two
+                    below :int (cast: (int) (minus_left != 0 && minus_right != 0))
+                    joined := one & two
+                    if: code = Static\operators\bit_xor
+                        joined := one ^ two
+                        below := (cast: (int) (minus_left != minus_right))
+                    if: code = Static\operators\bit_or
+                        joined := one | two
+                        below := (cast: (int) (minus_left != 0 || minus_right != 0))
+                    result\negative := below
+                    result\magnitude := joined
+                    if: below != 0
+                        result\magnitude := (cast: (ulonglong) 0) - joined
+                        if: joined = (cast: (ulonglong) 0)
+                            overflow := 1
+                if: overflow != 0
+                    result\state := Static\states\undefined
+                    return: result\state
+                result\state := Static\states\known
+                return: result\state
+            # a shift of an open number by a count of 0 to 63: left is exact where its magnitude holds, right rounds toward minus infinity
+            exact_shift:
+                if: (right\negative != 0 && right\magnitude != 0ULL) || right\magnitude > (cast: (ulonglong) 63)
+                    result\state := Static\states\undefined
+                    return: result\state
+                count :size_t (cast: (size_t) right\magnitude)
+                result\negative := left\negative
+                if: code = Static\operators\shift_left
+                    if: left\magnitude > ((cast: (ulonglong) -1) >> count)
+                        result\state := Static\states\undefined
+                        return: result\state
+                    result\magnitude := left\magnitude << count
+                else:
+                    result\magnitude := left\magnitude >> count
+                    if: left\negative != 0 && count != 0U && (left\magnitude & (((cast: (ulonglong) 1) << count) - (cast: (ulonglong) 1))) != 0ULL
+                        result\magnitude := result\magnitude + (cast: (ulonglong) 1)
+                if: result\magnitude = 0ULL
+                    result\negative := 0
+                result\state := Static\states\known
+                return: result\state
+            # the value of an operation with two arguments of integer TYPEs, as C computes it once every conversion and every result keeps the low bits (OPEN-NUMBER-1217; the documents: «the result keeps
+            # the low bits»): result holds the TYPE of the operation, which the caller gave it (the usual arithmetic conversions of the two sides, the promoted left side of a shift, an int for a comparison
+            # and for the logical operations); each side is taken as the bits of that TYPE, the operation is made on the bits and the result is stored in the TYPE. The state of result is none where a side
+            # is not static, undefined where the operation has no value (a division by zero, a shift by a count below zero or not below the width), known where it has one
+            wrapped:
+                result\state := Static\states\none
+                result\negative := 0
+                result\magnitude := 0ULL
+                if: code = Static\operators\logical_and || code = Static\operators\logical_or
+                    return: logical()
+                if: left\state = Static\states\none || right\state = Static\states\none || result\type = 0
+                    return: result\state
+                if: left\state = Static\states\undefined || right\state = Static\states\undefined
+                    result\state := Static\states\undefined
+                    return: result\state
+                if: code = Static\operators\shift_left || code = Static\operators\shift_right
+                    return: wrapped_shift()
+                if: code = Static\operators\less || code = Static\operators\less_equal || code = Static\operators\greater || code = Static\operators\greater_equal || code = Static\operators\equal || code = Static\operators\not_equal
+                    return: wrapped_compared()
+                return: wrapped_arithmetic()
+            # + - * / % & ^ | on the bits of the TYPE of the result; a quotient and a remainder are made of the numbers that the bits are in the TYPE, as C makes them, and the one quotient that no
+            # long long holds (the least value by minus one) is the negation, which does not trap
+            wrapped_arithmetic:
+                if: (code = Static\operators\divide || code = Static\operators\remainder) && right\magnitude = 0ULL
+                    result\state := Static\states\undefined
+                    return: result\state
+                ulonglong:
+                    one := Static\arena_type_negative_magnitude_to_ulonglong\bits(arena result\type left\negative left\magnitude)
+                    other := Static\arena_type_negative_magnitude_to_ulonglong\bits(arena result\type right\negative right\magnitude)
+                    joined := (cast: (ulonglong) 0)
+                if: code = Static\operators\add
+                    joined := one + other
+                if: code = Static\operators\subtract
+                    joined := one - other
+                if: code = Static\operators\multiply
+                    joined := one * other
+                if: code = Static\operators\power
+                    # the exponent is an int (Operations typed): the product of its magnitude, and for a negative one 1 divided by that in the TYPE, as the library does it when run
+                    joined := (cast: (ulonglong) 1)
+                    ulonglong:
+                        count := right\magnitude
+                        factor := one
+                    while: count != (cast: (ulonglong) 0)
+                        if: (count & (cast: (ulonglong) 1)) != (cast: (ulonglong) 0)
+                            joined := joined * factor
+                        factor := factor * factor
+                        count := count >> 1U
+                    if: right\negative != 0 && right\magnitude != 0ULL
+                        divided :ulonglong Static\arena_type_bits_to_ulonglong\extended(arena result\type joined)
+                        if: divided = (cast: (ulonglong) 0)
+                            result\state := Static\states\undefined
+                            return: result\state
+                        joined := (cast: (ulonglong) (divided = (cast: (ulonglong) 1)))
+                        if: divided = (cast: (ulonglong) -1) && Types\item_to_ref_lmx\numeric(result\type) = Types\arena_to_ref_lmx\signed_class(arena)
+                            joined := (cast: (ulonglong) -1)
+                if: code = Static\operators\bit_and
+                    joined := one & other
+                if: code = Static\operators\bit_xor
+                    joined := one ^ other
+                if: code = Static\operators\bit_or
+                    joined := one | other
+                if: code = Static\operators\divide || code = Static\operators\remainder
+                    ulonglong:
+                        dividend := Static\arena_type_bits_to_ulonglong\extended(arena result\type one)
+                        divisor := Static\arena_type_bits_to_ulonglong\extended(arena result\type other)
+                    if: divisor = (cast: (ulonglong) 0)
+                        result\state := Static\states\undefined
+                        return: result\state
+                    if: Types\item_to_ref_lmx\numeric(result\type) = Types\arena_to_ref_lmx\signed_class(arena)
+                        if: divisor = (cast: (ulonglong) -1)
+                            joined := (cast: (ulonglong) 0) - dividend
+                            if: code = Static\operators\remainder
+                                joined := (cast: (ulonglong) 0)
+                        else:
+                            longlong:
+                                above := (cast: (longlong) dividend)
+                                below := (cast: (longlong) divisor)
+                            if: code = Static\operators\divide
+                                joined := (cast: (ulonglong) (above / below))
+                            else:
+                                joined := (cast: (ulonglong) (above % below))
+                    else:
+                        if: code = Static\operators\divide
+                            joined := dividend / divisor
+                        else:
+                            joined := dividend % divisor
+                Static\arena_type_bits_result_to_int\stored(arena result\type joined result)
+                result\state := Static\states\known
+                return: result\state
+            # a shift of the promoted left side, taken as the bits of its TYPE, by a count of 0 to the width less one; a right shift of a negative number of a signed TYPE fills with the sign
+            wrapped_shift:
+                ulonglong:
+                    width_bits := (cast: (ulonglong) (8U * Static\arena_type_platform_to_size_t\bytes(arena result\type arena\counting)))
+                    one := Static\arena_type_negative_magnitude_to_ulonglong\bits(arena result\type left\negative left\magnitude)
+                    joined := (cast: (ulonglong) 0)
+                if: (right\negative != 0 && right\magnitude != 0ULL) || right\magnitude >= width_bits
+                    result\state := Static\states\undefined
+                    return: result\state
+                count :size_t (cast: (size_t) right\magnitude)
+                if: code = Static\operators\shift_left
+                    joined := one << count
+                else:
+                    seen :ulonglong Static\arena_type_bits_to_ulonglong\extended(arena result\type one)
+                    if: Types\item_to_ref_lmx\numeric(result\type) = Types\arena_to_ref_lmx\signed_class(arena) && (seen >> 63U) != 0ULL
+                        joined := ~((~seen) >> count)
+                    else:
+                        joined := seen >> count
+                Static\arena_type_bits_result_to_int\stored(arena result\type joined result)
+                result\state := Static\states\known
+                return: result\state
+            # a comparison of two integers, each converted to the TYPE that the usual arithmetic conversions make of both, by the low bits where that TYPE does not hold it, as C compares them
+            wrapped_compared:
+                common :@KernelLmx Static\arena_left_right_to_ref_lmx\arithmetic(arena left\type right\type)
+                if: common = 0
+                    return: result\state
+                ulonglong:
+                    one := Static\arena_type_bits_to_ulonglong\extended(arena common Static\arena_type_negative_magnitude_to_ulonglong\bits(arena common left\negative left\magnitude))
+                    other := Static\arena_type_bits_to_ulonglong\extended(arena common Static\arena_type_negative_magnitude_to_ulonglong\bits(arena common right\negative right\magnitude))
+                order :int 0
+                if: Types\item_to_ref_lmx\numeric(common) = Types\arena_to_ref_lmx\signed_class(arena)
+                    longlong:
+                        above := (cast: (longlong) one)
+                        below := (cast: (longlong) other)
+                    if: above < below
+                        order := -1
+                    if: above > below
+                        order := 1
+                else:
+                    if: one < other
+                        order := -1
+                    if: one > other
+                        order := 1
+                result\magnitude := (cast: (ulonglong) Static\code_order_to_int\holds(code order))
+                result\state := Static\states\known
+                return: result\state
+        ---
+        arena_value_to_ref_byte:
+            arena :@KernelArena
+            value :@StaticValue
+            return: @byte
+            # the record {type value} of a static integer, which a TYPE or a place holds as written; 0 where it is none or its TYPE does not hold it
+            record:
+                if: value\state != Static\states\known
+                    return: 0
+                return: Types\arena_type_negative_magnitude_to_ref_byte\written(arena value\type value\negative value\magnitude)
+        ---
+        # THE RULES OF AN OPERATION ON VALUES (LMX_semantics :181: «The builder computes an expression with the same grouper and the same operation rules as the
+        # interpreter»). A sign's row and the records of its operands in, the record of the result out, or no value with the reason. No list, no slot and no walk: the
+        # builder's fold and the interpreter both call this. `right` is 0 for an operation of one operand
+        outcomes:
+            known :int 0
+            undefined :int 1
+            unheld :int 2
+            open :int 3
+        ---
+        arena_sign_left_right_result_to_int:
+            arena :@KernelArena
+            sign :@ExpressionSign
+            @StaticValue: left right result
+            return: int
+            # 0 and the value in result; undefined where C defines none (a division by zero, a shift by a count out of range); unheld where no TYPE holds an open
+            # value; open where these rules do not say (a sign that computes nothing, a wchar_t, a floating number beside one of a TYPE, an operation that floating numbers lack)
+            applied:
+                result\state := Static\states\none
+                result\negative := 0
+                result\magnitude := 0ULL
+                result\type := 0
+                result\floating := 0
+                result\exponent := 0
+                if: sign = 0
+                    return: Static\outcomes\open
+                code :int Static\arena_name_to_int\operator(arena sign\name)
+                wide :@KernelLmx Literal\arena_spelled\system(arena "wchar_t")
+                if: code = Static\operators\none || left\type = wide || (right != 0 && right\type = wide)
+                    return: Static\outcomes\open
+                if: left\floating != 0 || (right != 0 && right\floating != 0)
+                    return: floating()
+                if: right = 0
+                    if: left\type = 0
+                        Static\arena_code_operand_result_to_int\exact(arena code left result)
+                    else:
+                        # the TYPE of the operation is the one question's answer, as the walk asks it (Operations typed)
+                        asked :@OperationAnswer (cast: (@OperationAnswer) Memory\count_size\allocate(1U sizeof(OperationAnswer)))
+                        if: asked = 0
+                            return: Static\outcomes\unheld
+                        asked_refused :int Operations\arena_name_kind_use_left_right_answer_to_int\typed(arena sign\name sign\kind 2 left\type 0 asked)
+                        result\type := asked\result
+                        Memory\address\free(asked)
+                        if: asked_refused != 0
+                            return: Static\outcomes\open
+                        Static\arena_code_operand_result_to_int\wrapped(arena code left result)
+                else:
+                    if: left\type = 0 && right\type = 0
+                        Static\arena_code_left_right_result_to_int\exact(arena code left right result)
+                    else:
+                        # an open number beside a typed one is of the first TYPE that holds its value
+                        if: left\type = 0
+                            left\type := Static\arena_value_to_ref_lmx\carrier(arena left)
+                        if: right\type = 0
+                            right\type := Static\arena_value_to_ref_lmx\carrier(arena right)
+                        if: left\type = 0 || right\type = 0
+                            return: Static\outcomes\unheld
+                        # the TYPE of the operation (an int for a comparison and a logical sign, the promoted left side for a shift, else the usual arithmetic conversions) is the one
+                        # question's answer (Operations typed)
+                        both :@OperationAnswer (cast: (@OperationAnswer) Memory\count_size\allocate(1U sizeof(OperationAnswer)))
+                        if: both = 0
+                            return: Static\outcomes\unheld
+                        both_refused :int Operations\arena_name_kind_use_left_right_answer_to_int\typed(arena sign\name sign\kind 1 left\type right\type both)
+                        result\type := both\result
+                        Memory\address\free(both)
+                        if: both_refused != 0
+                            return: Static\outcomes\open
+                        Static\arena_code_left_right_result_to_int\wrapped(arena code left right result)
+                if: result\state = Static\states\undefined
+                    return: Static\outcomes\undefined
+                if: result\state != Static\states\known
+                    return: Static\outcomes\open
+                # an open value that no TYPE holds (a negative one below the least long long) has no record
+                if: result\type = 0 && Static\arena_value_to_ref_lmx\carrier(arena result) = 0
+                    return: Static\outcomes\unheld
+                return: Static\outcomes\known
+            # an operand is a floating number (FLOAT-FOLD-1217): every operand must be open, a floating one or an integer with no TYPE. + - * / and the prefix + -
+            # give an open floating number, a comparison and ! && || an open integer, 0 or 1; the rest, and what has no exact value, the rules do not say
+            floating:
+                code :int Static\arena_name_to_int\operator(arena sign\name)
+                result\floating := 0
+                if: left\type != 0 || (right != 0 && right\type != 0)
+                    return: Static\outcomes\open
+                Static\value_to_int\base_ten(left)
+                if: right = 0
+                    if: code = Static\operators\negation
+                        result\magnitude := (cast: (ulonglong) (left\magnitude = 0ULL))
+                        result\state := Static\states\known
+                    if: code = Static\operators\add
+                        Memory\destination_source_count\copy(result left sizeof(StaticValue))
+                    if: code = Static\operators\subtract && left\magnitude != 0ULL
+                        Memory\destination_source_count\copy(result left sizeof(StaticValue))
+                        result\negative := 1 - left\negative
+                else:
+                    Static\value_to_int\base_ten(right)
+                    Static\code_left_right_result_to_int\real(code left right result)
+                if: result\state != Static\states\known
+                    return: Static\outcomes\open
+                return: Static\outcomes\known
+        ---
+        arena_value_to_ref_lmx:
+            arena :@KernelArena
+            value :@StaticValue
+            return: @KernelLmx
+            # the TYPE that holds the value, as its digits give it in C (arena_negative_magnitude_to_ref_lmx holding): the TYPE of the record of an open number; 0 where none does
+            carrier:
+                return: Static\arena_negative_magnitude_to_ref_lmx\holding(arena value\negative value\magnitude)
+        ---
+        value_to_int:
+            value :@StaticValue
+            return: int
+            # an integer that no TYPE has chosen, as a floating number: the same sign and magnitude and an exponent of 0, the quantum of an integer in decimal arithmetic; a number that is floating already
+            # stays. 0
+            base_ten:
+                if: value\floating != 0
+                    return: 0
+                value\floating := 1
+                value\exponent := 0
+                return: 0
+            # the coefficient without its trailing zeros, which are the exponent's; zero is coefficient 0 and exponent 0, with no sign: the form of a number where only its value counts. 0
+            normalized:
+                if: value\magnitude = 0ULL
+                    value\exponent := 0
+                    value\negative := 0
+                    return: 0
+                while: value\magnitude % 10ULL = 0ULL
+                    value\magnitude := value\magnitude / 10ULL
+                    value\exponent := value\exponent + 1
+                return: 0
+        ---
+        magnitude_count_to_int:
+            magnitude :@ulonglong
+            count :int
+            return: int
+            # the magnitude times 10 to the count, in place: 0, or 1 where the product does not fit 64 bits
+            scaled:
+                left :int count
+                while: left > 0
+                    if: magnitude@ > (cast: (ulonglong) -1) / 10ULL
+                        return: 1
+                    magnitude@ := magnitude@ * 10ULL
+                    left := left - 1
+                return: 0
+        ---
+        code_left_right_result_to_int:
+            code :int
+            @StaticValue: left right result
+            return: int
+            # the value of an operation of two floating numbers, exactly: each is a sign, a coefficient and a decimal exponent (an integer was made one by Fold value_to_int decimal). result is a floating number for + - * /,
+            # an open integer, 0 or 1, for a comparison and for && ||. Its state is none where the operation stays (a division by zero, a quotient that is no finite decimal, a coefficient beyond 64 bits, an operation that is
+            # no operation of numbers: % << >> & ^ | ~), known where it has a value
+            real:
+                result\state := Static\states\none
+                result\negative := 0
+                result\magnitude := 0ULL
+                result\exponent := 0
+                result\floating := 1
+                result\type := 0
+                if: code = Static\operators\add || code = Static\operators\subtract
+                    return: sum()
+                if: code = Static\operators\multiply
+                    return: product()
+                if: code = Static\operators\divide
+                    return: quotient()
+                result\floating := 0
+                if: code = Static\operators\logical_and
+                    result\magnitude := (cast: (ulonglong) (left\magnitude != 0ULL && right\magnitude != 0ULL))
+                    result\state := Static\states\known
+                    return: result\state
+                if: code = Static\operators\logical_or
+                    result\magnitude := (cast: (ulonglong) (left\magnitude != 0ULL || right\magnitude != 0ULL))
+                    result\state := Static\states\known
+                    return: result\state
+                if: code = Static\operators\less || code = Static\operators\less_equal || code = Static\operators\greater || code = Static\operators\greater_equal || code = Static\operators\equal || code = Static\operators\not_equal
+                    order :int ordered()
+                    if: order = 2
+                        return: result\state
+                    result\magnitude := (cast: (ulonglong) Static\code_order_to_int\holds(code order))
+                    result\state := Static\states\known
+                    return: result\state
+                return: result\state
+            # THE RESULT IS THE ONE DECIMAL ARITHMETIC GIVES (LMX_semantics :181: the builder's result is the one the same expression gives after translation; in a decimal the exponent is part of the
+            # value): no trailing zero is dropped. + and -: the lesser exponent of the two (1.25 + 0.25 is 1.50), the other number scaled to it
+            sum:
+                one :ulonglong left\magnitude
+                other :ulonglong right\magnitude
+                one_negative :int left\negative
+                other_negative :int right\negative
+                if: code = Static\operators\subtract
+                    other_negative := 1 - other_negative
+                exponent :int left\exponent
+                if: right\exponent < exponent
+                    exponent := right\exponent
+                if: Static\magnitude_count_to_int\scaled(@one left\exponent - exponent) != 0 || Static\magnitude_count_to_int\scaled(@other right\exponent - exponent) != 0
+                    return: result\state
+                if: one_negative = other_negative
+                    if: one > (cast: (ulonglong) -1) - other
+                        return: result\state
+                    result\magnitude := one + other
+                    result\negative := one_negative
+                else:
+                    if: one >= other
+                        result\magnitude := one - other
+                        result\negative := one_negative
+                    else:
+                        result\magnitude := other - one
+                        result\negative := other_negative
+                    # x + (-x) is +0
+                    if: result\magnitude = 0ULL
+                        result\negative := 0
+                result\exponent := exponent
+                result\state := Static\states\known
+                return: result\state
+            # *: the coefficients are multiplied, the exponents added (1.5 * 1.0 is 1.50)
+            product:
+                if: right\magnitude != 0ULL && left\magnitude > (cast: (ulonglong) -1) / right\magnitude
+                    return: result\state
+                result\magnitude := left\magnitude * right\magnitude
+                result\negative := (cast: (int) (left\negative != right\negative))
+                result\exponent := left\exponent + right\exponent
+                result\state := Static\states\known
+                return: result\state
+            # /: the quotient of the coefficients, with the common factor gone, is a finite decimal where what is left of the divisor is made of 2 and 5 only; its digits are those of the dividend times
+            # the powers that make the divisor a power of 10 (a quotient that is none, such as 1 / 3.0, stays as read). Its exponent is the ideal one, the dividend's less the divisor's, or, where that
+            # one cannot hold the value exactly, the nearest below it that does
+            quotient:
+                if: right\magnitude = 0ULL
+                    return: result\state
+                ideal :int left\exponent - right\exponent
+                result\negative := (cast: (int) (left\negative != right\negative))
+                if: left\magnitude = 0ULL
+                    result\exponent := ideal
+                    result\state := Static\states\known
+                    return: result\state
+                numerator :ulonglong left\magnitude
+                denominator :ulonglong right\magnitude
+                a :ulonglong numerator
+                b :ulonglong denominator
+                while: b != 0ULL
+                    rest :ulonglong a % b
+                    a := b
+                    b := rest
+                numerator := numerator / a
+                denominator := denominator / a
+                twos :int 0
+                fives :int 0
+                while: denominator % 2ULL = 0ULL
+                    denominator := denominator / 2ULL
+                    twos := twos + 1
+                while: denominator % 5ULL = 0ULL
+                    denominator := denominator / 5ULL
+                    fives := fives + 1
+                if: denominator != 1ULL
+                    return: result\state
+                powers :int twos
+                if: fives > powers
+                    powers := fives
+                made :ulonglong numerator
+                more :int powers - twos
+                while: more > 0
+                    if: made > (cast: (ulonglong) -1) / 2ULL
+                        return: result\state
+                    made := made * 2ULL
+                    more := more - 1
+                more := powers - fives
+                while: more > 0
+                    if: made > (cast: (ulonglong) -1) / 5ULL
+                        return: result\state
+                    made := made * 5ULL
+                    more := more - 1
+                exponent :int ideal - powers
+                while: exponent < ideal && made % 10ULL = 0ULL
+                    made := made / 10ULL
+                    exponent := exponent + 1
+                if: exponent > ideal
+                    if: Static\magnitude_count_to_int\scaled(@made exponent - ideal) != 0
+                        return: result\state
+                    exponent := ideal
+                result\magnitude := made
+                result\exponent := exponent
+                result\state := Static\states\known
+                return: result\state
+            # the order of the two numbers, -1, 0 or 1; 2 where it is not told, because the coefficients scaled to one exponent do not fit 64 bits
+            ordered:
+                if: left\magnitude = 0ULL && right\magnitude = 0ULL
+                    return: 0
+                if: left\magnitude = 0ULL
+                    if: right\negative != 0
+                        return: 1
+                    return: -1
+                if: right\magnitude = 0ULL
+                    if: left\negative != 0
+                        return: -1
+                    return: 1
+                if: left\negative != right\negative
+                    if: left\negative != 0
+                        return: -1
+                    return: 1
+                one :ulonglong left\magnitude
+                other :ulonglong right\magnitude
+                exponent :int left\exponent
+                if: right\exponent < exponent
+                    exponent := right\exponent
+                if: Static\magnitude_count_to_int\scaled(@one left\exponent - exponent) != 0 || Static\magnitude_count_to_int\scaled(@other right\exponent - exponent) != 0
+                    return: 2
+                order :int 0
+                if: one < other
+                    order := -1
+                if: one > other
+                    order := 1
+                if: left\negative != 0
+                    order := 0 - order
+                return: order
+        ---
+    end: Static

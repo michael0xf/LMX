@@ -782,7 +782,10 @@ immutable:
                     return: 0
                 text :@char (cast: (@char) name\storage)
                 count :size_t length(name)
-                if: Scan\text_end_index_start_to_int\number_at(text count 0U) = 0
+                signed_at :size_t 0U
+                if: count > 1U && text[0] = '-'
+                    signed_at := 1U
+                if: Scan\text_end_index_start_to_int\number_at(text count signed_at) = 0
                     return: 0
                 type :@KernelLmx Records\value\type_of(value)
                 fields :@KernelTypeFields (cast: (@KernelTypeFields) type\storage)
@@ -793,7 +796,7 @@ immutable:
                 # family of a hexadecimal floating number is hex) whose exact form — a sign, a coefficient, a
                 # decimal exponent — is the form the record holds; a minus before the digits is the name's own
                 if: Types\item_to_ref_lmx\numeric(target) = Types\arena_to_ref_lmx\written_decimal(arena)
-                    exact_kind :int Numbers\text_count_to_int\row(text count)
+                    exact_kind :int Numbers\text_count_to_int\row(text + signed_at count - signed_at)
                     if: exact_kind < 4 || exact_kind > 6
                         return: 0
                     if: (exact_kind = 6) != (fields\family = Types\arena_to_ref_lmx\hex(arena))
@@ -809,6 +812,9 @@ immutable:
                     if: Numbers\arena_record_to_int\exact(arena value @record_negative @record_coefficient @record_exponent) = 0
                         return: 0
                     return: (cast: (int) (exact_negative = record_negative && exact_coefficient = record_coefficient && exact_exponent = record_exponent))
+                # every other record's name is matched as a bare numeral only
+                if: signed_at != 0U
+                    return: 0
                 if: Types\item_to_ref_lmx\numeric(target) = Types\arena_to_ref_lmx\floating_class(arena)
                     hex :int (count > 1U && text[0] = '0' && (text[1] = 'x' || text[1] = 'X'))
                     if: hex != (fields\family = Types\arena_to_ref_lmx\hex(arena))

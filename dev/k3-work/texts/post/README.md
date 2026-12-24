@@ -110,6 +110,11 @@ call it; an actual whose TYPE is another on another platform.
 
 Not yet: the interpreter; the native row at the recipient; the Thread that is asked made by `sys.thread` (fifth, 90475958b).
 
+## The whole program: `two_threads.lm2` (written, NOT RUN: it needs sys.thread and `post:` in one tree, join163)
+
+Three things it asks of the tree. 1. **Who takes a reply for a Thread that has CODE?** The root's CODE begins again at each turn, and a letter in its box is an input of a turn (15.5.1: «A turn consumes at most one admitted input»); I take it that a turn which finds a letter serves it, and the CODE begins at the next.
+Asked of fifth. 2. The first step of an `ask` that is itself a path, `Main\worker\add\to(6)`: my form takes the first name alone for the Thread; it has to take the longest path that ends in a place of a pointer TYPE. 3. A pointer kept in the graph between turns, `Main\worker`.
+
 ## The order
 
 1. ~~The forms refused by their own names~~ Done already: 15, «call_method post», «call_method send», «call_method receive». The wrong words that haiku and coder saw came of the NAME `Service`, which is a Structure of the kernel at the same root (opus has it).

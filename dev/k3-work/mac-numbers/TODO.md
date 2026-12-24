@@ -77,3 +77,6 @@ Library: dev/k3-work/mac-numbers/lmx-dev/libraries/numbers (decimal.lm2: include
 takes it).
 
 packages: numbers shared (d7bb92a3d). Next: the signs (rows naming library methods by path); the recipe writers add `packages:` from one list when the library moves to lmx-dev/libraries/numbers.
+
+haiku (24 December): on win32 msvcrt strtod reads no hex floats (memory.lm2 os: win, text_end_to_long): read the hex form ourselves,
+decimal by strtod; prove on the Mac against its strtod; haiku runs dev/k3-work/haiku/float_printer_fix/float_printer.lm2 on Windows.

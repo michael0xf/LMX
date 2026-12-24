@@ -7,15 +7,25 @@
 # starts with BOOK is counted apart, as `book`, in the counts: the reachable aim is the programs minus those. A run output that is not there
 # yet gives an empty column, marked so.
 #   python3 -B dev/k3-work/examples/programs_by_kernel.py [--run RUN_OUT ...] [--out PATH] [--judgements PATH]
-# From the root of the checkout. The default runs are the columns of the table, in this order: d91c2a732, then c51e2fbb9 (the rerun
-# on a commit that contains cd3ae8d89), then f472c8b6b (the accepted kernel, for coder; a column that is not run yet stays empty).
+# From the root of the checkout. The default runs are the columns of the table, in the order of DEFAULT_RUNS below.
 import argparse
 import pathlib
 import re
 
 HERE = pathlib.Path(__file__).resolve().parent
-DEFAULT_RUNS = ["build/mac-haiku/examples-d91c2a732/run.out", "build/mac-haiku/examples-c51e2fbb9/run.out",
-                "build/mac-haiku/examples-f472c8b6b/run.out", "build/mac-haiku/examples-2716ce893/run.out"]
+# the columns of the table, in its order; a run that is not there yet leaves its column empty
+DEFAULT_RUNS = [
+    "build/mac-haiku/examples-d91c2a732/run.out",
+    "build/mac-haiku/examples-c51e2fbb9/run.out",
+    "build/mac-haiku/examples-f472c8b6b/run.out",
+    "build/mac-haiku/examples-2716ce893/run.out",
+    "build/mac-haiku/examples-0d859c8d2/run.out",
+    "build/mac-haiku/examples-8355c3dd6/run.out",
+    "build/mac-haiku/examples-420db3690/run.out",
+    "build/mac-haiku/examples-515365346/run.out",
+    "build/mac-haiku/examples-c81693b3d/run.out",
+    "build/mac-haiku/examples-5fed73496/run.out",
+]
 # the judgement of a refusal that the book itself states (judgements.tsv): counted apart from 15 and 11
 BOOK = "refused, as the book says"
 HEADER = re.compile(r"^examples on commit (\S+)")

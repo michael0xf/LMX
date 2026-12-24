@@ -509,3 +509,10 @@ LMX_pointer}`») contradicts the book and :163; mac-opus mends it.
 **On `include`, his word:** «пока делаем именно доступ из кадра потому что эттюо обычно библиотеки и не будем же мы в
 каждый актор их копировать чтобы мегять их граф». The book's patch stands; for THE-START it is share 3's own line: a
 library reached by `include` is no part of the including actor's graph.
+**A correction of «filled at the head» (fifth's work, 29162d7f7; the book opened).** 7.6.2: «In `j :int f()` the
+graph retains the call `f()`. Entering the method does not trigger it. It runs in the frame if the initial value of
+`j` is needed.» So the own place of a declaration that stands as written is filled when its value is first needed,
+once per activation, into the activation's frame at the declaration's level. fifth's interpreter fills at first
+naming (91 of 92, his run); its fault is that a fill made inside a block is dropped with the block: it may be laid
+once the fill lands in the activation's frame. Compiled code may fill at the head only where that cannot be seen
+(no call and no store before the first naming), else a mark that the place is filled.

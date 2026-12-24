@@ -1110,3 +1110,27 @@ from the graph», with «Why can `if` omit these brackets?» and the guide's «W
 assignment?». The rest is wording, links, figures, examples. Two sentences left without a twin, neither a rule of
 its own: «the stream itself is not one expression»; «No universal type exists for every numeric spelling». Line
 numbers moved by up to 120: quotes of the book by line on my pages before this hour carry the old numbers.
+
+## 27. `arr :[]Model [@Model @Model]`: which Structure stands in the Array (24 Dec, late; mac-opus's question; nothing run)
+
+**The book decides:** html/LMX_semantics_guide.en.md 6.2, under that very line: «References to Model retain the same
+target». So `arr[0]\n := 5` changes `Model\n`; nothing for the author. No contradiction with «An ordinary `[]T`
+stores values of T directly» (html/LMX_semantics.en.md:2008): for a Structure T the value in a slot is the Structure,
+held by its address as every slot holds a child; `[]@Model` has a pointer as its element, a place that can be turned.
+**The reading (mac-opus's, taken):** an element of `[]Model` is a Structure of the TYPE Model; the written list says
+which: `@Model`, that very Structure (no copy, no new parent); `Model` bare, a new instance from the group of its
+contents (the kernel today: 5, 7, Model 7); no list, new instances. `arr[0] := Other` is a group assignment into the
+element, so in `[]Model [@Model @Model]` it writes into Model itself; in `[]@Model` it turns the pointer. Today
+`[@Model @Model]` for `[]Model` answers 15, «not written yet».
+
+## 28. The count before `owed` and `aimed` leave, and a judgement of mine turned (24 Dec, late; helper's runs)
+
+helper's trial tool without the two steps: 68 of 68 named rows pass; the C of a method's own pointer declaration is
+the same on both tools; the shapes are the same 336 signatures numbered in another order; two prototypes of the
+`owed` fallback for Thread and Message go. decl_zero_root (`link :@Model 0` in DATA, `return: link\value`): refused 15
+today, a stop at run with the trial. **I called that «worse» from helper's one line without opening the case; Opus
+was right:** it is a read through a null pointer, which the book checks at the operation, while running; today's 15
+was the missing form and only the trial's words are wrong. **The order (Opus's, taken):** the two steps leave the
+builder in one share with the ordinary words of a null pointer, after the whole run shows no new red (refusals
+compared by words); the store `\x := v` and the read of either kind follow as their own share, a store into such a
+field answering «not written yet» until then.

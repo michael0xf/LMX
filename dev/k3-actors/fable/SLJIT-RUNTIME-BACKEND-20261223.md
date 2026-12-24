@@ -385,3 +385,15 @@ text at run compiled too.
    memory that may be executed stands as written above.
 The slices keep their order. The draft is slices 1 and 4 for a leaf, shown together; nothing of it is to be
 copied into the kernel beside the row.
+
+## sonnet's first slice, read (24 Dec, late; dev/k3-work/sonnet/SLJIT-FIRST.md, 04ab1e6ef; nothing run)
+
+Agrees with this page: the first thing replaced is the C function of one method of a program, from the same L1,
+entered by the arena's native row; the kernel stays C. **The census first, yes:** the emitter over the L1 of every
+method of the acceptance programs and of the kernel, «written» or the first form not written, counts by form; it
+changes no kernel file. Three conditions: (1) the census is a measure and says so where it reaches the emitter by
+L1 read as text a second time; (2) the proof by the acceptance table run twice must show the mechanism was used: a
+count of entries into SLJIT-written code per case, and 0 is «not proved», since a direct C caller never reaches the
+new code before the share of references; (3) the list of «not compared» is by the book, not by C: integer division
+by zero is checked at the operation by the book, so the three paths must agree there; only what the book leaves
+undefined is listed, each with its sentence.

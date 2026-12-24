@@ -12283,6 +12283,54 @@ immutable:
                     return: 2
                 return: 0
         ---
+        state_pointer_place_to_ref_lmx:
+            state :@WalkState
+            slot :@@
+            return: @KernelLmx
+            # the head of the declaration of the name at slot, found by the levels of the method and of the groups above it; 0 where none, or more than one at its level
+            head:
+                arena :@KernelArena state\arena
+                holder :@KernelLmx state\origin
+                if: holder = 0
+                    holder := state\method
+                named :@KernelLmx Names\arena_slot\lookup(arena slot)
+                found_head :@KernelLmx 0
+                kept_sought :@KernelLmx state\wanted
+                kept_seen :@KernelLmx state\found
+                while: holder != 0 && named != 0
+                    state\wanted := named
+                    state\found := 0
+                    met :c.NameHit sys.c\zero(c.NameHit)
+                    met\level := 2
+                    Walk\state_container_limit_into_to_int\scan(state holder (cast: (size_t) -1) @met)
+                    if: met\hits != 0
+                        if: met\hits = 1 && met\cell != 0
+                            declared_name :@KernelLmx 0
+                            found_head := Builder\arena_place_declared_to_ref_lmx\head(arena met\cell @declared_name)
+                        break
+                    holder := holder\parent
+                state\wanted := kept_sought
+                state\found := kept_seen
+                return: found_head
+        ---
+        state_pointer_place_head_to_ref_lmx:
+            state :@WalkState
+            declared_head :@KernelLmx
+            return: @KernelLmx
+            # the TYPE of a pointer to an Array that a written head names (`@[]T`, `@[N]T`): a pointer place (LMX_semantics :1920, «`p :@[]int` | A pointer place and its type
+            # descriptions»), though the walk reads the VALUE of such a place as the Array's. 0 where the head writes no such pointer
+            written:
+                if: declared_head = 0
+                    return: 0
+                reading :int 0
+                read :@KernelLmx Builder\arena_head_status_to_ref_lmx\classify(state\arena declared_head @reading 0 0 Walk\state_head_to_ref_lmx\base(state declared_head))
+                if: read = 0 || reading != 0 || Walk\arena_type_to_int\pointer(state\arena read) = 0
+                    return: 0
+                behind :@KernelLmx Walk\arena_type_to_ref_lmx\target(state\arena read)
+                if: behind = 0 || Walk\arena_type_to_int\array(state\arena behind) = 0
+                    return: 0
+                return: read
+        ---
         state_slot_text_to_int:
             state :@WalkState
             slot :@@
@@ -13183,35 +13231,11 @@ immutable:
                         held := shown\type
                     # the name's declaration is looked up only now, when its TYPE is an Array
                     if: held != 0 && Printer\arena_place\field(arena slot) = Printer\field\atom
-                        holder :@KernelLmx state\origin
-                        if: holder = 0
-                            holder := state\method
-                        operand_name :@KernelLmx Names\arena_slot\lookup(arena slot)
-                        kept_sought :@KernelLmx state\wanted
-                        kept_seen :@KernelLmx state\found
-                        while: holder != 0 && operand_name != 0
-                            state\wanted := operand_name
-                            state\found := 0
-                            met :c.NameHit sys.c\zero(c.NameHit)
-                            met\level := 2
-                            Walk\state_container_limit_into_to_int\scan(state holder (cast: (size_t) -1) @met)
-                            if: met\hits != 0
-                                if: met\hits = 1 && met\cell != 0
-                                    declared_name :@KernelLmx 0
-                                    declared_head := Builder\arena_place_declared_to_ref_lmx\head(arena met\cell @declared_name)
-                                break
-                            holder := holder\parent
-                        state\wanted := kept_sought
-                        state\found := kept_seen
+                        declared_head := Walk\state_pointer_place_to_ref_lmx\head(state slot)
                 # a pointer to an Array is a pointer place (LMX_semantics :1920, «`p :@[]int` | A pointer place and its type descriptions»), and the walk reads its TYPE as the Array's: its
-                # size would be a wrong number, so the form is named. The `@` before the square is asked of the Builder's own reading of the written TYPE or of the name's declaration
-                if: declared_head != 0
-                    reading :int 0
-                    read :@KernelLmx Builder\arena_head_status_to_ref_lmx\classify(arena declared_head @reading 0 0 Walk\state_head_to_ref_lmx\base(state declared_head))
-                    if: read != 0 && reading = 0 && Walk\arena_type_to_int\pointer(arena read) != 0
-                        behind :@KernelLmx Walk\arena_type_to_ref_lmx\target(arena read)
-                        if: behind != 0 && Walk\arena_type_to_int\array(arena behind) != 0
-                            return: Walk\state_form_to_int\note(state "sizeof of a pointer to an Array")
+                # size would be a wrong number, so the form is named
+                if: Walk\state_pointer_place_head_to_ref_lmx\written(state declared_head) != 0
+                    return: Walk\state_form_to_int\note(state "sizeof of a pointer to an Array")
                 if: held = 0
                     return: -1
                 fields :@KernelTypeFields (cast: (@KernelTypeFields) held\storage)

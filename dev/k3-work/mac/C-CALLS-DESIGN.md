@@ -191,3 +191,23 @@ same and C converts it back to the parameter's TYPE, so nobody has to know where
 header facts). The format string plays no part and is never read: it is an actual like any other; two calls of one key
 share a thunk. The interpreter converts each actual to the class in the key and calls; no row of the key: refused. No
 `_Generic`, no `__typeof__`, no thunk that takes a list at run time.
+
+## 7. The counted programs that stop at a call of C (mac-finder, C-CALLS-KEYS.md; count RESULT-f9373e0f9-root.tsv)
+
+No list of ten was found; that run has ELEVEN: writer_marks (fprintf), decimal_result (decQuadToString), include_inside
+(isdigit), hex_reader, float_printer (memcpy), memory_returned (getrusage), decimal_field, decimal_field_minus,
+decimal_fold_quantum (printf), graph_tool_types (fflush), float_midpoint (strtof). Their own files hold these calls
+(methods of other files not followed); the lines were read, and each falls under a form:
+
+| how the result is taken | names, as the programs write them | thunk body |
+| --- | --- | --- |
+| not taken (statement) | printf, snprintf, fprintf, memcpy, memset, fflush, getrusage, decContextDefault, decQuadFromString, decQuadFromInt32, decQuadToString | the call |
+| compared with a written number | memcmp `!= 0`, strcmp `!= 0`, isdigit `= 0` | `lm_out[0U] := c.f(…) != 0` |
+| a declared place | strtof into `:float`, strtod into `:double` | `lm_out :@float`, `:@double` |
+| `return:` of a method | strtof, strtod, strtold | by the method's TYPE |
+| an input of a method | strlen (hex_reader:168) | by the parameter's TYPE |
+
+Written `c.X` actuals among them, which go into the thunk as written (section 5, proposed): `c.stderr`, `c.NULL`,
+`c.RUSAGE_SELF`, `c.DEC_INIT_DECQUAD`. So slice 1 (statements) does not alone free all eleven: nine of them also need a
+comparison or a taken value. Other actuals are values the walk knows (`@x`, a cast to a pointer is `@`, `sizeof` a size_t,
+`ldouble` keeps its own name).

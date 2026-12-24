@@ -173,7 +173,24 @@ immutable:
             count :size_t
             negate :int
             return: @byte
+            # the scratch of the encoding is plain memory: a local Array takes the Thread's arena, and the graph of a program is built before any Thread
             encoded:
+                scratch :@int (cast: (@int) Memory\count_size\allocate(96U sizeof(int)))
+                if: scratch = 0
+                    return: 0
+                made :@byte Numbers\arena_type_text_count_scratch_to_ref_byte\made(arena type text count negate scratch)
+                Memory\address\free(scratch)
+                return: made
+        ---
+        arena_type_text_count_scratch_to_ref_byte:
+            arena :@KernelArena
+            type :@KernelLmx
+            text :@char
+            count :size_t
+            negate :int
+            scratch :@int
+            return: @byte
+            made:
                 if: arena = 0 || type = 0 || text = 0 || count = 0U
                     return: 0
                 at :size_t 0U
@@ -183,7 +200,7 @@ immutable:
                     at := 1U
                 if: negate != 0
                     minus := 1 - minus
-                digits :[40]int
+                digits :@int scratch
                 int: kept := 0, any := 0, after := 0, pointed := 0
                 while: at < count && ((text[at] >= '0' && text[at] <= '9') || (text[at] = '.' && pointed = 0))
                     if: text[at] = '.'
@@ -234,7 +251,7 @@ immutable:
                 if: exponent > 6111 || exponent < -6176
                     return: 0
                 # 34 digits, the most significant first
-                full :[34]int
+                full :@int scratch + 40
                 i :int 0
                 while: i < 34
                     full[i] := 0
@@ -269,10 +286,10 @@ immutable:
                             low := low | (bits << (cast: (uint) shift))
                             high := high | (bits >> (cast: (uint) (64 - shift)))
                     declet := declet + 1
-                held :[2]ulonglong
+                held :@ulonglong (cast: (@ulonglong) (scratch + 80))
                 held[0] := low
                 held[1] := high
-                return: Records\arena_description_source\write(arena type (cast: (@byte) @held[0]))
+                return: Records\arena_description_source\write(arena type (cast: (@byte) held))
         ---
         # the 10 bits of three decimal digits (densely packed decimal, Cowlishaw): the digits 8 and 9 take the small forms
         left_middle_right_to_uint:
@@ -323,8 +340,21 @@ immutable:
             out :@char
             return: int
             spelled:
-                held :[2]ulonglong
-                Memory\destination_source_count\copy((cast: (@byte) @held[0]) record 16U)
+                scratch :@int (cast: (@int) Memory\count_size\allocate(48U sizeof(int)))
+                if: scratch = 0
+                    return: 0
+                length_of :int Numbers\record_text_scratch_to_int\written(record out scratch)
+                Memory\address\free(scratch)
+                return: length_of
+        ---
+        record_text_scratch_to_int:
+            record :@byte
+            out :@char
+            scratch :@int
+            return: int
+            written:
+                held :@ulonglong (cast: (@ulonglong) scratch)
+                Memory\destination_source_count\copy((cast: (@byte) held) record 16U)
                 ulonglong: low := held[0], high := held[1]
                 combination :uint (cast: (uint) (high >> 58U)) & 31U
                 if: combination >= 30U
@@ -334,7 +364,7 @@ immutable:
                     top := (combination >> 1U) & 3U
                     first := 8U + (combination & 1U)
                 exponent :int (cast: (int) ((top << 12U) | (cast: (uint) ((high >> 46U) & 4095ULL)))) - 6176
-                digits :[34]int
+                digits :@int scratch + 8
                 digits[0] := (cast: (int) first)
                 declet :int 10
                 while: declet >= 0

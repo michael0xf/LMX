@@ -204,5 +204,8 @@ DecimalField:
         bad := bad + DecimalField\same\run(x58 "-88818.0")
         x59 :decimal Amounts\f59
         bad := bad + DecimalField\same\run(x59 "94389.0")
+        # a field read back takes part in arithmetic as any decimal does
+        twice :decimal x2 + x2
+        bad := bad + DecimalField\same\run(twice "0.20")
         c.printf("differ %d\n" bad)
         return: (cast: (int) (bad != 0))

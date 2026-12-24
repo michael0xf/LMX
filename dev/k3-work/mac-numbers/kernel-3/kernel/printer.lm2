@@ -359,12 +359,15 @@ immutable:
                     return
                 # a decimal is written by the way back of the one encoder (Numbers), the spelling that reads back to the same bytes; an infinity or no number is refused (no spelling reads as them)
                 if: Types\arena_type_to_int\decimal_cell(arena type) != 0
-                    decimal_place :[48]char
-                    written :int Numbers\record_text_to_int\spelled(value @decimal_place[0])
+                    decimal_place :@char (cast: (@char) Memory\count_size\allocate(48U 1U))
+                    int: written := 0
+                    if: decimal_place != 0
+                        written := Numbers\record_text_to_int\spelled(value decimal_place)
                     if: written <= 0
                         state\failed := 1
-                        return
-                    Printer\state_bytes_count\write(state @decimal_place[0] (cast: (size_t) written))
+                    else:
+                        Printer\state_bytes_count\write(state decimal_place (cast: (size_t) written))
+                    Memory\address\free(decimal_place)
                     return
                 fields :@KernelTypeFields (cast: (@KernelTypeFields) type\storage)
                 family :@KernelLmx fields\family
@@ -473,12 +476,15 @@ immutable:
                 arena :@KernelArena state\arena
                 type_fields :@KernelTypeFields (cast: (@KernelTypeFields) type\storage)
                 if: Types\arena_type_to_int\decimal_cell(arena type) != 0
-                    decimal_text :[48]char
-                    decimal_count :int Numbers\record_text_to_int\spelled(place @decimal_text[0])
+                    decimal_text :@char (cast: (@char) Memory\count_size\allocate(48U 1U))
+                    int: decimal_count := 0
+                    if: decimal_text != 0
+                        decimal_count := Numbers\record_text_to_int\spelled(place decimal_text)
                     if: decimal_count <= 0
                         state\failed := 1
-                        return
-                    Printer\state_bytes_count\write(state @decimal_text[0] (cast: (size_t) decimal_count))
+                    else:
+                        Printer\state_bytes_count\write(state decimal_text (cast: (size_t) decimal_count))
+                    Memory\address\free(decimal_text)
                     return
                 if: type_fields\family = Types\arena_to_ref_lmx\pointer(arena)
                     pointed :@@ (cast: (@@) place)

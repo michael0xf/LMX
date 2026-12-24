@@ -9,7 +9,7 @@ M=$R/dev/k3-work/mac-numbers
 mkdir -p "$S/lmx-dev" "$S/third_party/lmx_c99_compact/vendor"
 for d in tests html docs dev build seed; do ln -s "$R/$d" "$S/$d"; done
 cp -R "$R/tools" "$S/tools"
-cp -R "$M/tools/lmx_dev/." "$S/tools/lmx_dev/"
+[ ! -d "$M/tools/lmx_dev" ] || cp -R "$M/tools/lmx_dev/." "$S/tools/lmx_dev/"
 cp -R "$R/lmx-dev/libraries" "$S/lmx-dev/libraries"
 cp -R "$M/libraries/." "$S/lmx-dev/libraries/"
 ln -s "$R/third_party/sljit" "$S/third_party/sljit"

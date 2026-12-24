@@ -1,0 +1,336 @@
+include: "<stddef.h>"
+
+# The stub of the first build (dev/k3-actors/fable/BUILD-TOOL-20261218.md, section (f) as the lead decided on 20 December): the work of
+# the `main` of the product in ordinary methods of the kernel, which the walk writes like every method and names as it names the
+# others. `open` gives the arena; `main` then has the graph of the program in it — the ONE graph of the program (the author, 23
+# December: one clean graph in memory, no part of it and no second one), read from the text beside the binary by `load`.
+# `begin` makes the Thread the program runs on: one Message with
+# its arena, that graph as its root, the bare Thread on it (a Thread record and nothing of the mail, the schedule or the manager),
+# and the launch record {mainArgs, environment} — the arguments of the program and its environment — written into the slot `launch`
+# of the Thread. Where it cannot begin, it releases what was taken and answers 0, and `main` answers 70. finish releases what was
+# taken and answers the exit value of the program. Between the two, `main` calls the function of R0 with the Thread as its one
+# runtime parameter; begin enters the Thread, so that it is the current one while R0 runs, and finish leaves it before the arena is
+# released.
+#
+# The `main` of C itself is not here: the seam of the unit writes it (kernel/unit.lm2, Unit\arena_state_root_to_out\entry) with the
+# three calls, and reaches these two methods as a call reaches its callee. The entry of generation 1 stands apart, in the test file
+# tests/tool_entry.lm2: the bootstrap prints a `main` of its own.
+immutable:
+    Stub:
+        import: @layout
+        # the landing point of the turn of R0, set by the written `main` before it calls R0 (sys.endturn leaps to it); 0 where it is set
+        landing:
+            thread :@KernelLmx
+            point :@
+            return: int
+            set:
+                return: Thread\item_landing_to_int\set(thread point)
+            ---
+        # ANOTHER TURN OF THE ROOT (PROGRAM-INTO-THE-TOOLS-GRAPH-20261223.md, the last section): the written `main` asks after each turn of R0. 0 where the turn was not
+        # lent: the program ends as ever. Else the letter goes to the runner, the turn is waited for until the runner gives it back, and 1: R0 starts again at its entry
+        # and reads from its own graph where it stands
+        another:
+            thread :@KernelLmx
+            return: int
+            turn:
+                schedule :@KernelLmx Thread\item_to_ref_lmx\schedule(thread)
+                if: schedule = 0
+                    return: 0
+                slot :@ScheduleFields Schedule\item_to_ref_ScheduleFields\fields(schedule)
+                if: slot = 0
+                    return: 0
+                runner :@KernelLmx (cast: (@KernelLmx) Memory\cell\acquire(slot\runner))
+                if: runner = 0
+                    return: 0
+                letter :@KernelLmx (cast: (@KernelLmx) (slot\letter)@)
+                if: letter != 0
+                    donor :@KernelArena (cast: (@KernelArena) (slot\donor)@)
+                    (slot\letter)@ := 0,
+                    (slot\donor)@ := 0
+                    if: ThreadMail\arena_item_target_donor_queue\accept(Thread\item_to_ref_KernelArena\arena(runner), runner, letter, donor, Post\lane\inbox) != Post\status\ok
+                        Ownership\arena\release(donor)
+                        Memory\cell_value\release(slot\runner 0)
+                        Platform\text\line("the lent turn of the program could not be sent to its runner: the program ends")
+                        return: 0
+                    ---
+                while: Memory\cell\acquire(slot\runner) != 0
+                    # a root that is stopped waits no more (its `running` is 0): the program ends
+                    if: Thread\item_to_int\running(thread) = 0
+                        return: 0
+                    # the give-back rings the bell of the box (kernel/schedule.lm2 returned)
+                    mine :@ThreadFields Thread\item_to_ref_ThreadFields\fields(thread)
+                    if: mine = 0
+                        return: 0
+                    Post\box_milliseconds_to_int\await((cast: (@KernelLmx) (mine\mail)@) 1U)
+                return: 1
+        ---
+        # AFTER A TURN THAT `sys.endturn()` ENDED (THREAD-OF-A-PROGRAM, slice 2; fable_pc, 23 December): 1 where the root gets its next turn, at the entry (book
+        # 17.7); 0 where it stops: `success` is set (15.9, the exit is 0) or `running` is 0. A turn that was lent is run first
+        again:
+            thread :@KernelLmx
+            return: int
+            turn:
+                if: Stub\another\turn(thread) != 0
+                    return: 1
+                fields :@ThreadFields Thread\item_to_ref_ThreadFields\fields(thread)
+                if: fields = 0
+                    return: 0
+                arena :@KernelArena Thread\item_to_ref_KernelArena\arena(thread)
+                turned :@Exchange\Turned 0
+                if: arena != 0
+                    turned := (cast: (@Exchange\Turned) arena\exchange)
+                # the turn of the root ends as every Thread's does (kernel/turn.lm2; the author, 21 December: «в арене на endturn в любом случае должен запускаться сборщик
+                # мусора»): what it staged leaves or is dropped, its letters are sent, its children are polled and its arena is collected. The kernel's items are sealed
+                # and the collector does not judge them (kernel/stub.lm2 program_to_ref_lmx read)
+                if: (fields\mail)@ != 0
+                    if: Turn\item_now_body_status\finish(thread Clock\ulong\now() (fields\body_status)@) != 0
+                        Platform\text\line("the boundary of the turn of the program refused: the program ends")
+                        return: 0
+                else:
+                    if: turned != 0
+                        turned(thread, 1)
+                if: Memory\flag\load(fields\success) != 0 || Thread\item_to_int\running(thread) = 0
+                    return: 0
+                # one letter of the box, one turn, then the CODE at its entry, so that neither starves the other
+                if: turned != 0
+                    if: turned(thread, 0) != 0
+                        if: Memory\flag\load(fields\success) != 0 || Thread\item_to_int\running(thread) = 0
+                            return: 0
+                        return: 1
+                # «на endturn он засыпает но не на долго» (the author, 17 December: LMX_blog/2026-12-17-waiting-endturn-short-sleep-no-wake.md): look and sleep shortly; a letter that comes wakes it (the bell of the box)
+                Post\box_milliseconds_to_int\await((cast: (@KernelLmx) (fields\mail)@) 1U)
+                return: 1
+        ---
+        finish:
+            thread :@KernelLmx
+            result :int
+            return: int
+            run:
+                # the arena of the Thread and the canonical arena start opened; the Thread stands in the first, so both are released
+                # here and nowhere before
+                # the Thread is not the current one from here: its arena is released below, and no current Thread may be read whose
+                # arena is gone
+                arena :@KernelArena Thread\item_to_ref_KernelArena\arena(thread)
+                # a root that returns has ended its last turn well: what it laid leaves before the program ends
+                if: arena != 0
+                    if: arena\exchange != 0
+                        turned :@Exchange\Turned (cast: (@Exchange\Turned) arena\exchange)
+                        turned(thread, 2)
+                Thread\item_to_int\leave(thread)
+                if: arena = 0
+                    return: result
+                canonical :@KernelArena Types\arena_to_ref_KernelArena\canonical(arena)
+                # the Threads the root still holds are stopped and settled before the arenas they stand in go
+                if: Settle\item_arena_deadline\one_level(thread arena Clock\size_t\now() + 10000U) != 0 || ThreadMail\arena_item\close(arena thread) != 0
+                    Platform\text\line("the program ends with a Thread of its own still at work: its memory is not given back")
+                    return: result
+                Ownership\arena\release(arena)
+                if: canonical != 0
+                    Ownership\arena\release(canonical)
+                # the first thread passes no thread entry: its block of thread-local places is given back here, after the last read
+                Platform\tls_release\run()
+                return: result
+            ---
+        program_bytes_count:
+            program :@char
+            count :size_t
+            return: @char
+            # the name of the TEXT of the program on a heap block with a closing zero (the caller frees it): the name of the program with the
+            # ending of its last part changed to `.lmx` (`lmx` gives `lmx.lmx`, `a/lmx.exe` gives `a/lmx.lmx`); the folder stays. 0 where
+            # memory is short. The tool names the file it writes the same way (kernel/tool.lm2, Tool\arena_lmx_to_ref_lmx\text_name)
+            name:
+                # kept: the bytes of the name before the ending of its last part (the whole name where it has none); the folder stays.
+                # (Until 12:15 a name without an ending, as every binary of ours — `lmx` — kept only its folder.)
+                kept :size_t count
+                at :size_t count
+                stop :int 0
+                while: at > 0U && stop = 0
+                    at := at - 1U
+                    if: program[at] = 47 || program[at] = 92
+                        stop := 1
+                    else:
+                        if: program[at] = 46 && kept = count
+                            kept := at
+                made :@char (cast: (@char) Memory\count_size\allocate(kept + 5U, 1U))
+                if: made = 0
+                    return: 0
+                Memory\destination_source_count\copy(made program kept)
+                Memory\destination_source_count\copy(made + kept ".lmx" 4U)
+                return: made
+            ---
+        program_to_ref_lmx:
+            arena :@KernelArena
+            program :@char
+            return: @KernelLmx
+            # the graph of the program from the text beside it, `program` the path of its binary: that text is what sys.toLmx
+            # wrote of the graph that was translated, and it is read as sys.fromLmx reads — the Reader, then the Builder (the one method,
+            # kernel/l1_graph.lm2: the start says why where the reader refuses, which the operator does not). The root of the graph; 0 where
+            # the text is not read or the reader refuses it: said on the output, and the program does not start
+            read:
+                name :@char Stub\program_bytes_count\name(program Memory\text\measure(program))
+                if: name = 0
+                    return: 0
+                count :size_t 0U
+                text :@char Platform\path_out_count\read(name @count)
+                if: text = 0
+                    Platform\path_line_text_detail\report(program 0U "the program does not start: the text of the program is not read beside it, under its name with the ending .lmx: " name)
+                    Memory\address\free(name)
+                    return: 0
+                root :@KernelLmx 0
+                refusal :@P0Document 0
+                # THE KERNEL'S ITEMS ARE READ INTO THE SEALED CHAIN, which the collector does not judge (dev/k3-actors/fable/KERNEL-NAMES-AND-PROGRAM-NAMES-20261223.md, its
+                # end): the first arena\kernel_end items of the text, with the run open. The root stays one and mutable, as today: its record and list are made again in the
+                # mutable chain before anything else, the kernel's Structures take it for their `parent`, and the program's text continues it
+                split :size_t 0U
+                item :size_t 0U
+                while: item < arena\kernel_end && split < count
+                    split := Splice\text_count_start_to_size_t_item\item(text count split)
+                    item := item + 1U
+                sealing :int 0
+                if: split != 0U && split < count
+                    if: Retention\arena_to_int\open(arena) = 0
+                        sealing := 1
+                if: sealing != 0
+                    kernel :@KernelLmx L1Graph\arena_bytes_count_refusal\read(arena text split @refusal)
+                    Retention\arena_to_int\close(arena)
+                    if: kernel != 0
+                        root := Graph\arena_parent_count\create(arena 0 length(kernel))
+                    if: root != 0
+                        Memory\destination_source_count\copy(root\storage kernel\storage length(kernel) * sizeof(@))
+                        cells :@@ (cast: (@@) root\storage)
+                        at :size_t 0U
+                        while: at < length(root)
+                            if: Records\value\type_of((cast: (@byte) cells[at])) = Types\arena_to_ref_lmx\structure(arena)
+                                child :@KernelLmx (cast: (@KernelLmx) cells[at])
+                                if: child\parent = kernel
+                                    child\parent := root
+                            at := at + 1U
+                        settled :size_t 0U
+                        if: Builder\arena_root_bytes_count_refusal\continued(arena root text + split count - split @refusal @settled) != 0
+                            root := 0
+                else:
+                    root := L1Graph\arena_bytes_count_refusal\read(arena text count @refusal)
+                if: root = 0
+                    if: refusal = 0
+                        Platform\text\line("the program does not start: no memory to read the graph of the program")
+                    else:
+                        Platform\path_line_text_detail\report(name refusal\line refusal\message "")
+                        Document\document\close(refusal)
+                Memory\address\free(text)
+                Memory\address\free(name)
+                return: root
+            ---
+        ---
+        load:
+            arena :@KernelArena
+            argc :int
+            argv :@@char
+            return: @KernelLmx
+            # the graph of a program in the arena `open` gave: the text beside the binary, which the system names (Platform: not argv[0], which is only the word the
+            # binary was started by), read by the parser (the Reader, then the Builder) once, before its native code runs. 0 where there is none, said on the output:
+            # `begin` then releases and `main` answers 70. The launch words are not read here: `main` hands them to `load` as to `begin`
+            graph:
+                if: arena = 0
+                    return: 0
+                path :@char (cast: (@char) Memory\count_size\allocate(4096U 1U))
+                if: path = 0
+                    return: 0
+                if: Platform\buffer_size\binary(path 4096U) = 0
+                    Platform\text\line("the program does not start: the system does not say where it runs from, and its text stands beside it")
+                    Memory\address\free(path)
+                    return: 0
+                root :@KernelLmx Stub\program_to_ref_lmx\read(arena path)
+                Memory\address\free(path)
+                return: root
+        ---
+        open:
+            return: @KernelArena
+            # the arena the program runs in, with its canonical one, and what the first thread needs before anything reads a thread-local place; 0 where it cannot begin
+            run:
+                # THE KEY OF THE THREAD-LOCAL PLACES is made here, before anything reads one, while the process has one thread; every
+                # later thread only reads it. The block of this first thread is made with it
+                if: Platform\tls_key\make() != 0
+                    return: 0
+                if: Platform\tls_block\current() = 0
+                    return: 0
+                canonical :@KernelArena Message\chunk_size\open(4096U)
+                if: canonical = 0
+                    return: 0
+                arena :@KernelArena Message\canonical_chunk_size\open(canonical 4096U)
+                if: arena = 0
+                    Ownership\arena\release(canonical)
+                    return: 0
+                return: arena
+        ---
+        begin:
+            arena :@KernelArena
+            root :@KernelLmx
+            argc :int
+            argv :@@char
+            return: @KernelLmx
+            # the program started on the arena `open` gave, with its graph that `main` has in it and holds: the root of the Thread. 0, with everything released, where it
+            # cannot begin, the graph not there among the reasons
+            run:
+                if: arena = 0
+                    return: 0
+                canonical :@KernelArena Types\arena_to_ref_KernelArena\canonical(arena)
+                # the platforms of the program, which main said to this arena: from the canonical one every arena of its Threads takes them (message.lm2)
+                if: canonical != 0
+                    canonical\platforms := arena\platforms
+                if: root = 0
+                    Ownership\arena\release(arena)
+                    Ownership\arena\release(canonical)
+                    return: 0
+                # THE ROOT IS AN ORDINARY THREAD (THREAD-OF-A-PROGRAM-20261223.md, slice 2): made by the method that makes every Thread, with its box, its schedule and
+                # its Thread.children, so a turn of it may be lent, letters may come to it and finish settles what it started
+                thread :@KernelLmx Thread\arena_graph_limit\create(arena root 3600000U)
+                # the launch record: the arguments of the program and its environment
+                record :@KernelLmx RuntimeRecords\arena_parent_count\create_shape(arena 0 sizeof(ExecutorSettingsFields) / sizeof(@))
+                @KernelLmx:
+                    arguments := RuntimeRecords\arena_parent_count\create_array(arena record (cast: (size_t) argc))
+                    environment := ExecutorMail\arena\create(arena)
+                if: thread = 0 || record = 0 || arguments = 0 || environment = 0
+                    Ownership\arena\release(arena)
+                    Ownership\arena\release(canonical)
+                    return: 0
+                fields :@ThreadFields Thread\item_to_ref_ThreadFields\fields(thread)
+                # THE ARENA OF THE THREAD: the kernel reads it from the schedule slot of the Thread (Thread\item_to_ref_KernelArena\arena),
+                # and the root code asks the Thread for it (tool-program.lm2). The bare Thread has an empty slot, and so answered no arena:
+                # the Thread of the first build gets one record of a schedule that holds the arena, and nothing more of the schedule (no
+                # mailbox, no manager, no clock); the limit stands for the one nobody reads (generation 2, 20 December)
+                if: fields = 0
+                    Ownership\arena\release(arena)
+                    Ownership\arena\release(canonical)
+                    return: 0
+                # one entry of the record for each argument of the program
+                slots :@@ (cast: (@@) arguments\storage)
+                index :int 0
+                while: index < argc
+                    bytes :@char argv[index]
+                    argument :@KernelLmx ExecutorMail\arena_parent_bytes_count\create(arena arguments bytes Memory\text\measure(bytes))
+                    if: argument = 0
+                        Ownership\arena\release(arena)
+                        Ownership\arena\release(canonical)
+                        return: 0
+                    slots[index] := argument
+                    index += 1
+                settings :@ExecutorSettingsFields (cast: (@ExecutorSettingsFields) record\storage)
+                settings\mainArgs := arguments
+                settings\environment := environment
+                # the write goes through the pointer field by its index: the dereference of the language as the writers of the flat unit take
+                # the target of an assignment. The cell of the bare Thread is made already and empty: the ADDRESS of the record goes into it —
+                # not what RuntimeRecords\arena_value_to_ref_ref\make answers, which is the address of another cell that holds the record
+                # (generation 2 read the record's fields at that cell: a fault at once; 20 December)
+                fields\launch[0] := record
+                # the Thread is the current one from here to finish: what R0 reads through the current Thread (the arena of the program,
+                # a local Array of the language) asks for it, and a Thread that was never entered answers nothing
+                if: Thread\item_to_int\enter(thread) != Thread\status\ok
+                    Ownership\arena\release(arena)
+                    Ownership\arena\release(canonical)
+                    return: 0
+                # the native rows of the methods, bound by their paths now that the graph is here (kernel/native_rows.lm2); short memory binds less, the methods are
+                # walked then
+                NativeRows\arena_root_from_to_to_int\bound(arena root 0U length(root))
+                return: thread
+            ---
+    end: Stub

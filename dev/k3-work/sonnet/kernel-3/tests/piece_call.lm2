@@ -204,6 +204,44 @@ PieceCall:
                 m := PieceCall\counted\run((n += 1, if: n = 2 (return: 40 + n)))
                 return: m + n
     ---
+    deep:
+        returned:
+            return: int
+            run:
+                k :int 0
+                m :int 0
+                PieceCall\thrice\run: @k
+                    PieceCall\receiver\twice((m += 1, if: m = 3 (return: 100 + m)))
+                return: m
+        thrown:
+            run:
+                throws: Other
+                n :int 0
+                PieceCall\thrice\run: @n
+                    PieceCall\receiver\twice((n += 1, throw: Other()))
+        past:
+            return: int
+            run:
+                PieceCall\deep\thrown\run()
+                catch:
+                    Other:
+                        return: 1
+                ---
+                return: 0
+        failed:
+            return: int
+            run:
+                total :int 0
+                i :int 0
+                PieceCall\thrice\run: @total
+                    PieceCall\receiver\twice((i += 1, PieceCall\calls\fail\run(i - 3)))
+                catch:
+                    got :int
+                    Bad:
+                        return: 10 * got + i
+                ---
+                return: 0
+    ---
     numbers:
         position :int 0
         return: int
@@ -354,6 +392,13 @@ PieceCall:
             return: 32
         if: PieceCall\nested\passes\run() != 6
             return: 33
+        # a body inside a body: what leaves the inner one leaves the outer one too
+        if: PieceCall\deep\returned\run() != 103
+            return: 34
+        if: PieceCall\deep\past\run() != 1
+            return: 35
+        if: PieceCall\deep\failed\run() != 14
+            return: 36
         # `return` in a supplied body leaves the method the body is written in
         if: PieceCall\leaving\with_value\run() != 102
             return: 11

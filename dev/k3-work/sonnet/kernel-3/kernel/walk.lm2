@@ -586,7 +586,7 @@ immutable:
                                 digits :@KernelLmx 0
                                 if: Printer\arena_place\field(arena written_at) = Printer\field\atom || Printer\arena_place\field(arena written_at) = Printer\field\literal
                                     digits := Names\arena_slot\lookup(arena written_at)
-                                if: digits != 0 && length(digits) != 0U && length(digits) < 19U
+                                if: digits != 0 && Printer\arena_name\composite(arena digits) = 0 && length(digits) != 0U && length(digits) < 19U
                                     spelled_bytes :@char (cast: (@char) digits\storage)
                                     magnitude :ulonglong 0ULL
                                     whole :int 1
@@ -1714,7 +1714,7 @@ immutable:
                         return: 1
                     return: 0
                 word :@KernelLmx Names\arena_slot\lookup(arena cell)
-                if: word = 0 || length(word) = 0U
+                if: word = 0 || Printer\arena_name\composite(arena word) != 0 || length(word) = 0U
                     return: 0
                 first :char ((cast: (@char) word\storage))[0]
                 if: first >= '0' && first <= '9'
@@ -2543,7 +2543,7 @@ immutable:
                     return: written
                 if: Printer\arena_place\field(arena only) = Printer\field\record
                     named :@KernelLmx Names\arena_slot\lookup(arena only)
-                    if: named != 0 && length(named) != 0U
+                    if: named != 0 && Printer\arena_name\composite(arena named) = 0 && length(named) != 0U
                         first :char ((cast: (@char) named\storage))[0]
                         if: (first >= 'a' && first <= 'z') || (first >= 'A' && first <= 'Z') || first = '_'
                             return: written
@@ -7473,7 +7473,7 @@ immutable:
                 if: Printer\arena_place\field(arena cursor) = Printer\field\frame
                     step_holder :@KernelLmx (cast: (@KernelLmx) cursor@)
                     step_name :@KernelLmx Names\arena_slot\lookup(arena cursor)
-                    if: step_name != 0 && length(step_name) = 1U && ((cast: (@char) step_name\storage))[0] = '\\' && length(step_holder) = 2U
+                    if: step_name != 0 && Printer\arena_name\composite(arena step_name) = 0 && length(step_name) = 1U && ((cast: (@char) step_name\storage))[0] = '\\' && length(step_holder) = 2U
                         step_cells :@@ (cast: (@@) step_holder\storage)
                         # the @ of `@Calls\Body` binds the name before the step: `\`(`@`(Calls), Body)
                         first_cell :@@ step_cells
@@ -7805,7 +7805,7 @@ immutable:
                                 return: 1
                             # the name of an input that L1 reads as a system TYPE (`long`, `short`) is written in backquotes, the rest of its header text (the colon) after it
                             hdr_name :@KernelLmx Names\arena_slot\lookup(arena state\want_cell)
-                            if: hdr_name != 0 && L1Text\ctype\of((cast: (@char) hdr_name\storage) length(hdr_name)) != 0
+                            if: hdr_name != 0 && Printer\arena_name\composite(arena hdr_name) = 0 && L1Text\ctype\of((cast: (@char) hdr_name\storage) length(hdr_name)) != 0
                                 hdr_bytes :@char (cast: (@char) hdr_name\storage)
                                 hdr_count :size_t length(hdr_name)
                                 hdr_head :@char (cast: (@char) header_head\storage)
@@ -8467,7 +8467,7 @@ immutable:
                     cells :@@ (cast: (@@) cells_node\storage)
                     here :@@ cells + position
                     cell_name :@KernelLmx Names\arena_slot\lookup(arena here)
-                    if: cell_name != 0 && length(cell_name) != 0U
+                    if: cell_name != 0 && Printer\arena_name\composite(arena cell_name) = 0 && length(cell_name) != 0U
                         chars :@char (cast: (@char) cell_name\storage)
                         size :size_t length(cell_name)
                         start :size_t 0U
@@ -8495,7 +8495,7 @@ immutable:
                                     # method is `copy` finds that method, and the places the called one reads are not due (the C then names a place the header does not declare)
                                     if: position > 0U && start = 0U && path_node != 0
                                         path_name :@KernelLmx Names\arena_address\lookup(arena (cast: (@) cells_node))
-                                        if: path_name != 0 && length(path_name) = 1U && ((cast: (@char) path_name\storage))[0] = '\\'
+                                        if: path_name != 0 && Printer\arena_name\composite(arena path_name) = 0 && length(path_name) = 1U && ((cast: (@char) path_name\storage))[0] = '\\'
                                             found := Walk\state_holder_name_to_ref_lmx\level(state path_node word)
                                     level_node :@KernelLmx node
                                     while: found = 0 && level_node != 0
@@ -9828,7 +9828,7 @@ immutable:
                 arena :@KernelArena state\arena
                 holder :@KernelLmx (cast: (@KernelLmx) slot@)
                 label :@KernelLmx Names\arena_slot\lookup(arena slot)
-                if: length(holder) != 1U || label = 0 || length(label) < 2U
+                if: length(holder) != 1U || label = 0 || Printer\arena_name\composite(arena label) != 0 || length(label) < 2U
                     return: Walk\state_form_to_int\note(state "square")
                 base :@KernelLmx Names\arena_bytes_count\intern(arena (cast: (@char) label\storage) length(label) - 1U)
                 if: base = 0
@@ -10974,7 +10974,8 @@ immutable:
                 state\piece_out_callees[state\piece_out_count] := (cast: (@) callee)
                 state\piece_out_serials[state\piece_out_count] := writer_serial
                 state\piece_out_count := state\piece_out_count + 1U
-                if: LowerOut\text_count_to_int\spaces(text indent) != 0 || LowerOut\text_word_to_int\add(text "if: lm_c = ") != 0 || LowerOut\text_number_to_int\write(text index) != 0 || LowerOut\text_word_to_int\add(text "U\n") != 0
+                # index 0: the failure was already asked for, the lines stand where the asking put them
+                if: index != 0U && (LowerOut\text_count_to_int\spaces(text indent) != 0 || LowerOut\text_word_to_int\add(text "if: lm_c = ") != 0 || LowerOut\text_number_to_int\write(text index) != 0 || LowerOut\text_word_to_int\add(text "U\n") != 0)
                     return: 2
                 values :c.FailureValues sys.c\zero(c.FailureValues)
                 outcome :int Walk\state_group_values_to_int\gathered(state Walk\method_group_to_ref_lmx\of(state callee) @values)
@@ -11009,9 +11010,14 @@ immutable:
                 name :@KernelLmx (cast: (@KernelLmx) state\piece_out_names[entry])
                 callee :@KernelLmx (cast: (@KernelLmx) state\piece_out_callees[entry])
                 serial :size_t state\piece_out_serials[entry]
+                # inside an outer piece: its receiver's catch takes the failure, or it goes on to the writer of that one
                 if: state\piece_catches != 0
-                    state\wanted := name
-                    return: Walk\state_form_to_int\note(state "a failure that leaves a piece inside a piece (slice 1)")
+                    position :size_t Walk\state_method_name_to_size_t_piece\position(state state\piece_catches name)
+                    if: position != 0U
+                        if: LowerOut\text_count_to_int\spaces(text indent) != 0 || LowerOut\text_word_to_int\add(text "failure@ := ") != 0 || LowerOut\text_number_to_int\write(text position) != 0 || LowerOut\text_word_to_int\add(text "U\n") != 0 || LowerOut\text_count_to_int\spaces(text indent) != 0 || LowerOut\text_word_to_int\add(text "return: 0\n") != 0
+                            return: 2
+                        return: 0
+                    return: Walk\state_word_name_callee_serial_to_int_piece\carried(state name callee serial 0U indent - 4U text)
                 taker :@KernelLmx Walk\state_name_list_to_ref_lmx\handler(state name state\list)
                 own :c.FailureList sys.c\zero(c.FailureList)
                 outcome :int Walk\state_method_faults_to_int\listed(state state\method @own)
@@ -11309,6 +11315,32 @@ immutable:
                     numbers_here[k] := state\piece_numbers[base + k]
                     k := k + 1U
                 state\piece_call_count := base
+                # inside an outer piece, the lists of the outer one are still being gathered: they are put aside while these pieces are written
+                outer_piece :int (cast: (int) (state\piece_catches != 0))
+                aside :@@ 0
+                aside_names :size_t state\piece_name_count
+                aside_own :size_t state\piece_own_count
+                aside_leaves :size_t state\piece_leave_count
+                aside_looped :size_t state\piece_looped
+                aside_returns :int state\piece_returns
+                aside_receiver :@KernelLmx state\piece_receiver
+                if: outer_piece != 0
+                    aside := (cast: (@@) Memory\count_size\allocate(2U * aside_names + aside_own + aside_leaves + 1U sizeof(@)))
+                    if: aside = 0
+                        return: 2
+                    moved :size_t 0U
+                    while: moved < aside_names
+                        aside[2U * moved] := state\piece_names[moved]
+                        aside[2U * moved + 1U] := state\piece_types[moved]
+                        moved := moved + 1U
+                    moved := 0U
+                    while: moved < aside_own
+                        aside[2U * aside_names + moved] := state\piece_own[moved]
+                        moved := moved + 1U
+                    moved := 0U
+                    while: moved < aside_leaves
+                        aside[2U * aside_names + aside_own + moved] := state\piece_leaves[moved]
+                        moved := moved + 1U
                 module :@KernelLmx Walk\method_group_to_ref_lmx\of(state state\method)
                 while: module != 0 && module\parent != 0 && Walk\arena_rooted_to_int\module_level(arena module) = 0
                     module := module\parent
@@ -11425,8 +11457,10 @@ immutable:
                     if: c_name = 0
                         return: 2
                     pending_base :size_t state\piece_pending_count
+                    catches_before :@KernelLmx state\piece_catches
                     written :int Walk\state_slot_indent_text_to_int_piece_block\block(state actual number module decl_cell declared_name declared_type scope receiver)
                     if: written != 0
+                        state\piece_catches := catches_before
                         return: written
                     # the places the body asked the writer for: a flag and the values of the failures it carries out
                     asked_at :size_t pending_base
@@ -11476,25 +11510,65 @@ immutable:
                 tail :@LowerText LowerOut\to_ref_text\new()
                 if: tail = 0 || LowerOut\text_bytes_count_to_int\add(tail text\bytes + kept text\used - kept) != 0
                     return: 2
+                if: outer_piece != 0
+                    back :size_t 0U
+                    while: back < aside_names
+                        state\piece_names[back] := aside[2U * back]
+                        state\piece_types[back] := aside[2U * back + 1U]
+                        back := back + 1U
+                    back := 0U
+                    while: back < aside_own
+                        state\piece_own[back] := aside[2U * aside_names + back]
+                        back := back + 1U
+                    back := 0U
+                    while: back < aside_leaves
+                        state\piece_leaves[back] := aside[2U * aside_names + aside_own + back]
+                        back := back + 1U
+                    state\piece_name_count := aside_names
+                    state\piece_own_count := aside_own
+                    state\piece_leave_count := aside_leaves
+                    state\piece_looped := aside_looped
+                    state\piece_returns := aside_returns
+                    state\piece_receiver := aside_receiver
+                    Memory\address\free(aside)
                 text\used := kept
                 # what is asked after a call whose pieces left
                 checks :@LowerText LowerOut\to_ref_text\new()
                 if: checks = 0
                     return: 2
+                # the pieces of an outer call may hold this statement: what leaves these pieces then leaves that one too
+                in_piece :int (cast: (int) (state\piece_catches != 0))
+                left_here :@KernelLmx state\piece_left
                 if: leaving != 0
-                    if: LowerOut\text_count_to_int\spaces(checks indent) != 0 || LowerOut\text_word_to_int\add(checks "if: ") != 0 || LowerOut\text_lmx_to_int\add(checks left_name) != 0 || LowerOut\text_word_to_int\add(checks " = 1\n") != 0 || LowerOut\text_count_to_int\spaces(checks indent + 4U) != 0
+                    if: LowerOut\text_count_to_int\spaces(checks indent) != 0 || LowerOut\text_word_to_int\add(checks "if: ") != 0 || LowerOut\text_lmx_to_int\add(checks left_here) != 0 || LowerOut\text_word_to_int\add(checks " = 1\n") != 0 || LowerOut\text_count_to_int\spaces(checks indent + 4U) != 0
                         return: 2
-                    if: value_type != 0
-                        if: LowerOut\text_word_to_int\add(checks "return: ") != 0 || LowerOut\text_lmx_to_int\add(checks value_name) != 0 || LowerOut\text_char_to_int\put(checks '\n') != 0
+                    if: in_piece != 0
+                        if: outer_left = 0 || (value_type != 0 && outer_value = 0)
+                            return: Walk\state_form_to_int\note(state "a return: in a body inside a body whose outer call hands no place for it")
+                        if: value_type != 0
+                            if: LowerOut\text_name_to_int\add(checks outer_value) != 0 || LowerOut\text_word_to_int\add(checks " := ") != 0 || LowerOut\text_lmx_to_int\add(checks value_name) != 0 || LowerOut\text_char_to_int\put(checks '\n') != 0 || LowerOut\text_count_to_int\spaces(checks indent + 4U) != 0
+                                return: 2
+                        if: LowerOut\text_name_to_int\add(checks outer_left) != 0 || LowerOut\text_word_to_int\add(checks " := 1\n") != 0 || LowerOut\text_count_to_int\spaces(checks indent + 4U) != 0 || LowerOut\text_word_to_int\add(checks "return: 3\n") != 0
                             return: 2
                     else:
-                        if: LowerOut\text_word_to_int\add(checks "return\n") != 0
-                            return: 2
-                # the list grows while a `throw:` is made inside a piece of an outer call, so its length is taken first
+                        if: value_type != 0
+                            if: LowerOut\text_word_to_int\add(checks "return: ") != 0 || LowerOut\text_lmx_to_int\add(checks value_name) != 0 || LowerOut\text_char_to_int\put(checks '\n') != 0
+                                return: 2
+                        else:
+                            if: LowerOut\text_word_to_int\add(checks "return\n") != 0
+                                return: 2
+                state\piece_left := outer_left
+                state\piece_value := outer_value
+                state\piece_value_type := outer_value_type
+                # the list grows while a `throw:` or a failure is passed on inside a piece of an outer call, so its length is taken first; what is passed on stays
+                # for the outer call, and what was asked here is struck out
                 outs_end :size_t state\piece_out_count
                 out_at :size_t outs_base
                 while: out_at < outs_end
-                    if: LowerOut\text_count_to_int\spaces(checks indent) != 0 || LowerOut\text_word_to_int\add(checks "if: ") != 0 || LowerOut\text_lmx_to_int\add(checks state\piece_left) != 0 || LowerOut\text_word_to_int\add(checks " = ") != 0 || LowerOut\text_number_to_int\write(checks out_at + 2U) != 0 || LowerOut\text_word_to_int\add(checks "\n") != 0
+                    if: state\piece_outs[out_at] = 0 && state\piece_out_names[out_at] = 0
+                        out_at := out_at + 1U
+                        continue
+                    if: LowerOut\text_count_to_int\spaces(checks indent) != 0 || LowerOut\text_word_to_int\add(checks "if: ") != 0 || LowerOut\text_lmx_to_int\add(checks left_here) != 0 || LowerOut\text_word_to_int\add(checks " = ") != 0 || LowerOut\text_number_to_int\write(checks out_at + 2U) != 0 || LowerOut\text_word_to_int\add(checks "\n") != 0
                         return: 2
                     if: state\piece_outs[out_at] = 0
                         raised :int Walk\state_size_indent_text_to_int_piece\raised(state out_at indent + 4U checks)
@@ -11504,7 +11578,12 @@ immutable:
                         thrown_again :int Walk\state_slot_indent_text_to_int_faults\thrown(state (cast: (@@) state\piece_outs[out_at]) indent + 4U checks)
                         if: thrown_again != 0
                             return: thrown_again
+                    if: in_piece != 0
+                        state\piece_outs[out_at] := (cast: (@) 0)
+                        state\piece_out_names[out_at] := (cast: (@) 0)
                     out_at := out_at + 1U
+                if: in_piece != 0
+                    outer_left := state\piece_left
                 placed :@LowerText LowerOut\to_ref_text\new()
                 if: placed = 0
                     return: 2
@@ -11515,7 +11594,8 @@ immutable:
                     return: 2
                 LowerOut\text_to_int\release(checks)
                 LowerOut\text_to_int\release(placed)
-                state\piece_out_count := outs_base
+                if: in_piece = 0
+                    state\piece_out_count := outs_base
                 state\piece_left := outer_left
                 state\piece_value := outer_value
                 state\piece_value_type := outer_value_type
@@ -11658,12 +11738,12 @@ immutable:
                             if: declares != 0
                                 state\list := holder
                                 state\index := at
-                            line :int Walk\state_slot_indent_text_to_int\statement(state cells + at 4U lines)
+                            line :int Walk\state_slot_indent_text_to_int_piece\statement(state cells + at 4U lines)
                             if: line != 0
                                 return: line
                             at := at + 1U
                     else:
-                        one :int Walk\state_slot_indent_text_to_int\statement(state actual 4U lines)
+                        one :int Walk\state_slot_indent_text_to_int_piece\statement(state actual 4U lines)
                         if: one != 0
                             return: one
                 # the places are known only now: a call of the statements that takes an omitted input from the caller has added it
@@ -12678,7 +12758,7 @@ immutable:
                 at :size_t from
                 while: at < to && at < length(root)
                     label :@KernelLmx Names\arena_slot\held(arena cells + at)
-                    if: label != 0 && length(label) = length(name) && Memory\left_right_count\compare((cast: (@char) label\storage) (cast: (@char) name\storage) length(name)) = 0 && cells[at] != 0 && Records\value\type_of((cast: (@byte) cells[at])) = Types\arena_to_ref_lmx\structure(arena)
+                    if: label != 0 && Printer\arena_name\composite(arena label) = 0 && length(label) = length(name) && Memory\left_right_count\compare((cast: (@char) label\storage) (cast: (@char) name\storage) length(name)) = 0 && cells[at] != 0 && Records\value\type_of((cast: (@byte) cells[at])) = Types\arena_to_ref_lmx\structure(arena)
                         found := (cast: (@KernelLmx) cells[at])
                         count := count + 1U
                     at := at + 1U
@@ -13910,7 +13990,7 @@ immutable:
                 if: length(numbered) != 1U
                     return: -1
                 digits :@KernelLmx Names\arena_slot\lookup(arena (cast: (@@) numbered\storage))
-                if: digits = 0 || length(digits) = 0U
+                if: digits = 0 || Printer\arena_name\composite(arena digits) != 0 || length(digits) = 0U
                     return: -1
                 number :int 0
                 at :size_t 0U
@@ -14492,7 +14572,7 @@ immutable:
                     # `Calls\Body`: a name in another module: the module is the place the name is looked up from
                     path_name :@KernelLmx Names\arena_slot\lookup(arena described)
                     path_holder :@KernelLmx (cast: (@KernelLmx) described@)
-                    if: path_name = 0 || length(path_name) != 1U || ((cast: (@char) path_name\storage))[0] != '\\' || length(path_holder) != 2U
+                    if: path_name = 0 || Printer\arena_name\composite(arena path_name) != 0 || length(path_name) != 1U || ((cast: (@char) path_name\storage))[0] != '\\' || length(path_holder) != 2U
                         return: 0
                     path_cells :@@ (cast: (@@) path_holder\storage)
                     # the @ of `@Calls\Body` binds the name before the step: `\`(`@`(Calls), Body); the runs are the pointers of the TYPE
@@ -15370,7 +15450,7 @@ immutable:
                         stepped :@KernelLmx (cast: (@KernelLmx) operands@)
                         if: length(stepped) > 1U && Printer\arena_place\field(arena (cast: (@@) stepped\storage) + (length(stepped) - 1U)) = Printer\field\atom
                             last_word :@KernelLmx Names\arena_slot\lookup(arena (cast: (@@) stepped\storage) + (length(stepped) - 1U))
-                            if: last_word != 0 && Types\arena_bytes_description\get(arena (cast: (@char) last_word\storage) length(last_word)) != 0
+                            if: last_word != 0 && Printer\arena_name\composite(arena last_word) = 0 && Types\arena_bytes_description\get(arena (cast: (@char) last_word\storage) length(last_word)) != 0
                                 state\wanted := last_word
                                 return: Walk\state_form_to_int\note(state "a block of a TYPE as a value")
                     wrap :int (cast: (int) (Walk\state_slot_to_int\strength(state operands) < 150))
@@ -15541,7 +15621,7 @@ immutable:
                 if: use = 2 && length(holder) = 1U && Printer\arena_name_word\equals(arena name "@") != 0
                     # `@xs[k]` of an Array of Structures held by value is the address of that element's instance: the address the storage holds, no `&` over it
                     element_word :@KernelLmx Names\arena_slot\lookup(arena (cast: (@@) holder\storage))
-                    if: element_word != 0 && length(element_word) > 1U && ((cast: (@char) element_word\storage))[length(element_word) - 1U] = '['
+                    if: element_word != 0 && Printer\arena_name\composite(arena element_word) = 0 && length(element_word) > 1U && ((cast: (@char) element_word\storage))[length(element_word) - 1U] = '['
                         state\wanted := Names\arena_bytes_count\intern(arena (cast: (@char) element_word\storage) length(element_word) - 1U)
                         state\found := 0
                         if: state\wanted != 0 && Walk\state_to_int\find(state) = 1 && state\found != 0 && Walk\arena_type_to_int\array(arena state\found) != 0
@@ -16066,7 +16146,7 @@ immutable:
                     name :@KernelLmx Names\arena_slot\lookup(arena here)
                     if: name != 0 && name = wanted
                         named := 1
-                    if: name != 0 && named = 0 && length(name) > length(wanted)
+                    if: name != 0 && Printer\arena_name\composite(arena name) = 0 && named = 0 && length(name) > length(wanted)
                         # a name that holds the input as a word of its own: a path `input\x`, a pointer step `input@`, an address `@input`, a subscript `input[i]`
                         name_chars :@char (cast: (@char) name\storage)
                         start :size_t 0U
@@ -16340,7 +16420,7 @@ immutable:
                             # another module's declaration whose value is a reference along a path (`@(G\take)`, `@G\take`): C would name the module from the caller, which does not see it. The
                             # graph is asked, the declaration's value cell as grouping leaves it. By LMX_semantics :97 and :1881 a reference to a method holds the address of its Structure;
                             # that form is not written yet
-                            if: Printer\arena_place\field(state\arena held_cell) = 14
+                            if: Printer\arena_place\field(state\arena held_cell) = Printer\field\declaration
                                 held_parts :@KernelLmx (cast: (@KernelLmx) held_cell@)
                                 value_cell :@@ Walk\state_grouped_to_ref_ref\left(state (cast: (@@) held_parts\storage) + (length(held_parts) - 1U))
                                 referred :int 0
@@ -16455,7 +16535,7 @@ immutable:
                         return: 0
                     reference_cells :@@ (cast: (@@) reference_body\storage)
                     reference_head :@KernelLmx Names\arena_slot\lookup(arena reference_cells + 2U)
-                    if: Printer\arena_place\field(arena reference_cells + 2U) != Printer\field\frame || reference_head = 0 || length(reference_head) != 1U || ((cast: (@char) reference_head\storage))[0] != '@'
+                    if: Printer\arena_place\field(arena reference_cells + 2U) != Printer\field\frame || reference_head = 0 || Printer\arena_name\composite(arena reference_head) != 0 || length(reference_head) != 1U || ((cast: (@char) reference_head\storage))[0] != '@'
                         return: 0
                     if: Walk\state_slot_text_to_int\node(state reference_cells + 2U text) != 0
                         return: 2
@@ -16514,7 +16594,7 @@ immutable:
                             return: Walk\state_slot_owner_text_to_int\pointed_field(state slot pointed_model text)
                     # `xs[k]\field` of an Array of pointers to a Structure of the source reads through the address the element holds
                     indexed_word :@KernelLmx Names\arena_slot\lookup(arena operands)
-                    if: indexed_word != 0 && (Printer\arena_place\field(arena operands) = Printer\field\frame || Printer\arena_place\field(arena operands) = Printer\field\square) && length(indexed_word) > 1U && ((cast: (@char) indexed_word\storage))[length(indexed_word) - 1U] = '['
+                    if: indexed_word != 0 && Printer\arena_name\composite(arena indexed_word) = 0 && (Printer\arena_place\field(arena operands) = Printer\field\frame || Printer\arena_place\field(arena operands) = Printer\field\square) && length(indexed_word) > 1U && ((cast: (@char) indexed_word\storage))[length(indexed_word) - 1U] = '['
                         state\wanted := Names\arena_bytes_count\intern(arena (cast: (@char) indexed_word\storage) length(indexed_word) - 1U)
                         state\found := 0
                         if: state\wanted != 0 && Walk\state_to_int\find(state) = 1 && state\found != 0 && Walk\arena_type_to_int\array(arena state\found) != 0
@@ -16585,14 +16665,14 @@ immutable:
                     while: scan_step > 1U && wrap_to = 0U
                         scan_step := scan_step - 1U
                         scan_name :@KernelLmx Names\arena_slot\lookup(arena operands + scan_step)
-                        if: scan_name != 0 && length(scan_name) > 1U && ((cast: (@char) scan_name\storage))[length(scan_name) - 1U] = '['
+                        if: scan_name != 0 && Printer\arena_name\composite(arena scan_name) = 0 && length(scan_name) > 1U && ((cast: (@char) scan_name\storage))[length(scan_name) - 1U] = '['
                             if: scan_step + 1U < length(holder) && Names\arena_bytes_count\intern(arena (cast: (@char) scan_name\storage) length(scan_name) - 1U) = element_name
                                 wrap_to := scan_step
                             scan_step := 0U
                 # the same where the first operand of the path is the indexed word itself, `steps[0]\structure` with `steps :@BuilderStep`
                 wrap_head :int 0
                 head_name :@KernelLmx Names\arena_slot\lookup(arena operands)
-                if: element_value != 0 && element_name != 0 && wrap_to = 0U && head_name != 0 && length(head_name) > 1U && ((cast: (@char) head_name\storage))[length(head_name) - 1U] = '['
+                if: element_value != 0 && element_name != 0 && wrap_to = 0U && head_name != 0 && Printer\arena_name\composite(arena head_name) = 0 && length(head_name) > 1U && ((cast: (@char) head_name\storage))[length(head_name) - 1U] = '['
                     if: Names\arena_bytes_count\intern(arena (cast: (@char) head_name\storage) length(head_name) - 1U) = element_name
                         wrap_head := 1
                 if: wrap_head != 0 && LowerOut\text_word_to_int\add(text "(@(") != 0
@@ -16619,7 +16699,7 @@ immutable:
                 while: at < length(holder)
                     # a step with an index, `fields[at]`: the member by its name, then the index in square brackets (L1 spells it as C does)
                     step_name :@KernelLmx Names\arena_slot\lookup(arena operands + at)
-                    if: (Printer\arena_place\field(arena operands + at) = Printer\field\frame || Printer\field\square = Printer\arena_place\field(arena operands + at)) && step_name != 0 && length(step_name) >= 2U && (cast: (@char) step_name\storage)[length(step_name) - 1U] = '['
+                    if: (Printer\arena_place\field(arena operands + at) = Printer\field\frame || Printer\field\square = Printer\arena_place\field(arena operands + at)) && step_name != 0 && Printer\arena_name\composite(arena step_name) = 0 && length(step_name) >= 2U && (cast: (@char) step_name\storage)[length(step_name) - 1U] = '['
                         stepped :@KernelLmx (cast: (@KernelLmx) (operands + at)@)
                         if: length(stepped) != 1U
                             return: Walk\state_form_to_int\note(state "path_step")
@@ -17992,7 +18072,7 @@ immutable:
                                                 head_cell := (cast: (@@) ((cast: (@KernelLmx) head_cell@))\storage)
                                             sign_name :@KernelLmx Names\arena_slot\lookup(arena head_cell)
                                             # the sign stands with its backticks
-                                            if: sign_name != 0 && length(sign_name) > 2U && ((cast: (@char) sign_name\storage))[0] = '`'
+                                            if: sign_name != 0 && Printer\arena_name\composite(arena sign_name) = 0 && length(sign_name) > 2U && ((cast: (@char) sign_name\storage))[0] = '`'
                                                 sign_name := Names\arena_bytes_count\intern(arena (cast: (@char) sign_name\storage) + 1U length(sign_name) - 2U)
                                             if: sign_name != 0 && Operations\list_name_to_ref_sign\row(state\ops sign_name) != 0 && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena signed + 1) "throws") != 0
                                                 empty_sign := 1

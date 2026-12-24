@@ -48,6 +48,8 @@ def decimal_of(value):
 def cases():
     out = ['0', '-0', '0.0', '-0.0', '1', '-1', '0.1', '-0.1', '1.5', '3.14159265358979323846264338327950288',
            '1e-99999', '-1e-99999', '1e99999', '-1e99999', '123456789012345678901234567890', '1e22', '1e23', '2.5', '1e-4966']
+    # TINY / 2 and TINY * 5 / 2 (exact halves over an even neighbour, both signs) FAIL where the numeral is read by bf_atof alone (probe128.c built with
+    # -DPROBE_PLAIN_ATOF): that is why the reading goes past the format and rounds once. TINY * 3 / 2 (over an odd neighbour) guards against mending it downwards
     for v in (TINY, TINY / 2, TINY * Fraction(3, 2), TINY * 2, TINY * Fraction(5, 2),
               Fraction(2) ** EMIN, Fraction(2) ** EMIN - TINY, Fraction(2) ** EMIN - TINY / 2,
               HUGE, HUGE + Fraction(2) ** (EMAX - P), HUGE + Fraction(2) ** (EMAX - P) - 1, Fraction(2) ** (EMAX + 1)):

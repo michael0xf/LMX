@@ -81,6 +81,14 @@ static quad probe_read(bf_context_t *context, const char *text)
     const char *end = 0;
     int status;
     bf_init(context, &x);
+#ifdef PROBE_PLAIN_ATOF
+    /* the fault shown: bf_atof with the format's own flags, as one would write it first; probe128.py then reports wrong reads at the halves of subnormals */
+    (void)sticky; (void)status;
+    bf_atof(&x, text, &end, 10, 113, QUAD_FLAGS);
+    q = probe_pack(&x);
+    bf_delete(&x);
+    return q;
+#endif
     /* bf_atof rounds a subnormal wrong at exactly half (its own flag does not reach the shortened precision): read past the format, toward zero, over the whole
      * exponent range; where that lost anything, say so by a bit far below (rounding to odd); then round once into the format */
     status = bf_atof(&x, text, &end, 10, 130, (bf_flags_t)BF_RNDZ | BF_FLAG_EXT_EXP);

@@ -1,0 +1,9 @@
+# name	file	entry	expected	note
+c_call_strcmp	c_call_strcmp.lm2	CCallStrcmp\run	0	mac-haiku: the form strcmp of the c.* calls; the words of the refusal given
+c_call_strstr	c_call_strstr.lm2	CCallStrstr\run	0	mac-haiku: the form strstr of the c.* calls; the words of the refusal given
+c_call_printf_int	c_call_printf_int.lm2	CCallPrintfInt\run	0	mac-haiku: the form printf_int of the c.* calls; the words of the refusal given
+c_call_printf_char	c_call_printf_char.lm2	CCallPrintfChar\run	0	mac-haiku: the form printf_char of the c.* calls; the words of the refusal given
+c_call_snprintf	c_call_snprintf.lm2	CCallSnprintf\run	0	mac-haiku: the form snprintf of the c.* calls; the words of the refusal given
+c_call_fflush	c_call_fflush.lm2	CCallFflush\run	0	mac-haiku: the form fflush of the c.* calls; the words of the refusal given
+c_call_atomic_store_4	c_call_atomic_store_4.lm2	CCallAtomicStore4\run	0	mac-haiku: the form atomic_store_4 of the c.* calls; the words of the refusal given
+c_call_atomic_load_4	c_call_atomic_load_4.lm2	CCallAtomicLoad4\run	0	mac-haiku: the form atomic_load_4 of the c.* calls; the words of the refusal given

@@ -1,0 +1,11 @@
+base: counting run exit 0
+base: total calls 3694141356
+base: Names_arena_slot_lookup 107900760
+base: Names_arena_address_lookup 115276219
+base: walk state_step_modified_to_int calls 345446
+mod: counting run exit 0
+mod: total calls 3694091551
+mod: Names_arena_slot_lookup 107895266
+mod: Names_arena_address_lookup 115270678
+mod: walk state_step_modified_to_int calls 345446
+askword-count done

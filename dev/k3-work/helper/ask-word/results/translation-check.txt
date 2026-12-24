@@ -1,0 +1,14 @@
+base: translate exit 0; C 4362197 bytes; writer line: /* text 4076334 ed55fbed840e75a1 733 92113a8364907de1 */
+mod: translate exit 0; C 4362034 bytes; writer line: /* text 4076166 f11352a027317366 733 92113a8364907de1 */
+mod product built by TinyCC: exit 0 (warnings 0)
+== base against mod, definitions:
+definitions: 2649 2649 common: 2649 same: 2645 differ: 4 only first: 0 only second: 0 repeated names: 0 0
+prototypes: 2649 2649 differ: 3
+differ:
+   l_Walk_state_slot_out_to_int_path_d8728b1a1b5cc43c
+   l_Walk_state_step_modified_to_int_branched_e48041886296f84d
+   l_Walk_state_step_modified_to_int_held_10d29c9380adc55b
+   l_Walk_state_step_modified_to_int_passed_o_bc224288cf5d3cf3
+only first: []
+only second: []
+askword-check done

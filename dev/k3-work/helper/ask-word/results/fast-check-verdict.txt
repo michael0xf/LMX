@@ -1,0 +1,15 @@
+checkout=/tmp/k3-helper-askword/checkout
+commit=none
+tcc_sha256=fb07d3c3d5d2ee7fbc5821dbe870c7651aea8f41dc38c089c5dcbb266f62ba89
+libatomic_sha256=d4a3c900a38ad280bb34003fbf8326fff53229d4bc4fc368bd48783b74680a36
+generation1=/home/mtk/k3-tool/lmx 8eba3951b3cd77f9a745936dde61c8394b251d9adf58bc05fd4d390682cf303f
+step: --- product 1, by generation 1: exit 0, the greatest resident set 352080 KiB, 82.41 s
+step: --- product 1 built by TinyCC (0 warnings): exit 0, the greatest resident set 11600 KiB, 0.21 s
+step: --- product 2, by product 1: exit 0, the greatest resident set 352072 KiB, 82.29 s
+step: --- product 2 built by TinyCC (0 warnings): exit 0, the greatest resident set 11500 KiB, 0.19 s
+step: --- product 3, by product 2: exit 0, the greatest resident set 343536 KiB, 63.31 s
+a/2: C 56010ceb47ff77409d02d5fba25a3c20d31425abe2f51a4a95f458562aa85bf5 (4362034 bytes), text 5ce304f754a9a7ab485cd979d875142d2d6c4d5b26f5c20cf101e67a8867ed18 (4076166 bytes)
+b/3: C a159296f1b252fbb21e2658a5612d17317dec832f8d6ebf62d7ce678fcbfdb32 (4362034 bytes), text 5ce304f754a9a7ab485cd979d875142d2d6c4d5b26f5c20cf101e67a8867ed18 (4076166 bytes)
+b/4: C a159296f1b252fbb21e2658a5612d17317dec832f8d6ebf62d7ce678fcbfdb32 (4362034 bytes), text 5ce304f754a9a7ab485cd979d875142d2d6c4d5b26f5c20cf101e67a8867ed18 (4076166 bytes)
+product 1 differs from product 2: the change alters what the translator writes; lines of the C that differ: 2
+verdict=GENERATIONS EQUAL

@@ -1,0 +1,41 @@
+=== the generations of /tmp/k3-helper-askword/checkout
+the commit: none
+--- generation 1: the tool that stands, /home/mtk/k3-tool/lmx (sha256 8eba3951b3cd77f9a745936dde61c8394b251d9adf58bc05fd4d390682cf303f), the kernel of main 4bc257d23; a tree older than that kernel may lack a method its C calls
+--- product 1, by generation 1: exit 0, the greatest resident set 352080 KiB, 82.41 s
+every method is walked, for: the program has no C and text of its own beside it
+tool: text: 0 bytes taken as stored, 4076166 written
+tool: the C and the text of the tool are not both beside it: the C of this product carries no mark of its writer, and no tool takes it as written
+--- product 1 built by TinyCC (0 warnings): exit 0, the greatest resident set 11600 KiB, 0.21 s
+--- product 2, by product 1: exit 0, the greatest resident set 352072 KiB, 82.29 s
+every method is walked, for:
+the C beside the program was written by another kernel
+tool: text: 0 bytes taken as stored, 4076166 written
+--- product 2 built by TinyCC (0 warnings): exit 0, the greatest resident set 11500 KiB, 0.19 s
+--- product 3, by product 2: exit 0, the greatest resident set 343536 KiB, 63.31 s
+every method is walked, for:
+the program is the tool itself
+tool: text: 0 bytes taken as stored, 4076166 written
+a/2: C 56010ceb47ff77409d02d5fba25a3c20d31425abe2f51a4a95f458562aa85bf5 (4362034 bytes), text 5ce304f754a9a7ab485cd979d875142d2d6c4d5b26f5c20cf101e67a8867ed18 (4076166 bytes)
+b/3: C a159296f1b252fbb21e2658a5612d17317dec832f8d6ebf62d7ce678fcbfdb32 (4362034 bytes), text 5ce304f754a9a7ab485cd979d875142d2d6c4d5b26f5c20cf101e67a8867ed18 (4076166 bytes)
+b/4: C a159296f1b252fbb21e2658a5612d17317dec832f8d6ebf62d7ce678fcbfdb32 (4362034 bytes), text 5ce304f754a9a7ab485cd979d875142d2d6c4d5b26f5c20cf101e67a8867ed18 (4076166 bytes)
+product 1 differs from product 2: the change alters what the translator writes; lines of the C that differ: 2
+=== GENERATIONS EQUAL
+=== the acceptance by the tool: /tmp/k3-coder-fast-askword/generations/b/3/lmx (cae90487fb1f6edb…); the sources: /tmp/k3-helper-askword/checkout/lmx-dev/kernel-3 (107 files of the kernel); 13 cases; 8 at once
+choose_type                | PASS
+const_table_call           | PASS
+immutable_read             | PASS
+index_paths                | PASS
+lexical_path               | PASS
+modified_name              | PASS
+modified_row_direct        | PASS
+nested_same_name           | PASS
+path_group_address         | PASS
+path_store                 | PASS
+physical                   | PASS
+step_names_modifier        | PASS
+valued_path_read           | PASS
+--- what the tool refused, every first line once with its count:
+win32: 1 programs compiled and linked, not a word (0 s)
+=== 13 of 13 PASS; 0 ran with another exit; 0 not built by TinyCC; 0 refused by the tool; 0 known red; 0 not applicable; the translator's own fault: 0
+exit 0
+FAST-DONE

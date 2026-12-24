@@ -1,0 +1,72 @@
+include: "<stddef.h>"
+
+# WHAT STANDS OUTSIDE OF THE ARENA AND POINTS INTO IT IS A ROOT OF ITS COLLECTION (the author: «в арене на endturn в любом случае должен запускаться сборщик мусора»): a post that waits is a record on the heap, and its handlers, `undelivered:`, `unanswered:`, `catch:`, may stand
+# in the document of an agent, which nothing in the graph of the program names; and the packet of the lane that reads the door's input. A collection that lets them go gives their memory to others while the call is still to come
+CollectWaits:
+    import: @layout
+    prepared:
+        arena :@KernelArena
+        text :@char
+        return: int
+        queue:
+            input :@DoorInput (cast: (@DoorInput) Memory\count_size\allocate(1U sizeof(DoorInput)))
+            if: input = 0
+                return: 1
+            arena\door := input
+            said :@KernelLmx Door\arena_root_source_count\answer(arena Thread\item_to_ref_lmx\graph(Thread\ref_lmx\current()) text Memory\text\measure(text))
+            # the record of the door was only for the name of the document
+            Platform\text_code\line("said_nonzero", (cast: (int) (said != 0)))
+            refusal_probe :@P0Document 0
+            read_probe :@KernelLmx L1Graph\arena_bytes_count_refusal\read(arena text Memory\text\measure(text) @refusal_probe)
+            Platform\text_code\line("read_graph_nonzero", (cast: (int) (read_probe != 0)))
+            Platform\text_code\line("read_refusal_nonzero", (cast: (int) (refusal_probe != 0)))
+            probe_block :@@ Door\arena_graph_to_ref_ref\block(arena read_probe)
+            Platform\text_code\line("block_nonzero", (cast: (int) (probe_block != 0)))
+            if: probe_block != 0
+                Platform\text_code\line("ended_nonzero", (cast: (int) (Door\arena_graph_to_ref_ref\ended(arena read_probe probe_block) != 0)))
+                probe_group :@KernelLmx (cast: (@KernelLmx) probe_block@)
+                probe_method :@@ 0
+                if: length(probe_group) != 0U
+                    probe_method := (cast: (@@) probe_group\storage) + (length(probe_group) - 1U)
+                Platform\text_code\line("method_nonzero", (cast: (int) (probe_method != 0)))
+                if: probe_method != 0
+                    Platform\text_code\line("method_frame", (cast: (int) (Printer\arena_place\field(arena probe_method) = Printer\field\frame)))
+            arena\door := 0
+            Memory\address\free(input)
+            return: (cast: (int) (said = 0))
+    seen:
+        arena :@KernelArena
+        thread :@KernelLmx
+        value :@
+        return: int
+        by_the_walk:
+            scratch :@KernelArena Message\canonical_chunk_size\open(Types\arena_to_ref_KernelArena\canonical(arena) 8192U)
+            none :@ 0
+            state :@KernelLmx Collection\arena_handed_count_scratch\reach(arena @none 0U scratch)
+            if: state = 0
+                return: -1
+            context :@CollectionFields (cast: (@CollectionFields) state\storage)
+            held :int Collection\set_value\contains((cast: (@KernelSet) (context\visited)@) value)
+            Ownership\arena\release(scratch)
+            return: held
+    return: int
+    run:
+        thread :@KernelLmx Thread\ref_lmx\current()
+        arena :@KernelArena Thread\item_to_ref_KernelArena\arena(thread)
+        if: CollectWaits\prepared\queue(arena "asks:\n    run:\n        asked :@ Thread\\ref_lmx\\current()\n        post:\n            ask:\n                asked\\CollectWaits\\none\\of(7)\n            timeout:\n                ms:\n                    time :int 60000\n            unanswered:\n                Door.tell(\"late\")\n            catch:\n                Bad:\n                    Door.tell(\"caught\")\nend: asks\n") != 0
+            return: 1
+        wait :@ExchangeWait (cast: (@ExchangeWait) arena\waits)
+        Platform\text_code\line("waits_nonzero", (cast: (int) (arena\waits != 0)))
+        if: wait = 0
+            return: 2
+        late :@ExchangeAsk (cast: (@ExchangeAsk) wait\late)
+        if: late = 0 || wait\caught = 0
+            return: 3
+        if: late\handler = 0
+            return: 4
+        if: CollectWaits\seen\by_the_walk(arena thread (cast: (@) late\handler)) != 1
+            return: 5
+        if: CollectWaits\seen\by_the_walk(arena thread (cast: (@) wait\caught)) != 1
+            return: 6
+        return: 0
+end: CollectWaits

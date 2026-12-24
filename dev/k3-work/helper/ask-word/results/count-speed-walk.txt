@@ -1,0 +1,6 @@
+speed tool: translate exit 0 ; C 4362496 bytes
+speed: counting run exit 0
+speed: total calls 3048050495
+speed: Names_arena_slot_lookup 107790842
+speed: Names_arena_address_lookup 115142232
+askword-speed done

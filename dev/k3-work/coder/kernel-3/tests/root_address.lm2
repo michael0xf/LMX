@@ -1,0 +1,26 @@
+# `@S\x` is the address of the value the path reaches, read and written through (a field of TYPE `@`, `:int`, `:@int`)
+include: "<stddef.h>"
+Holder:
+    worker :@ 0
+    plain :int 5
+    ptr :@int 0
+RootAddress:
+    import: @layout
+    return: int
+    run:
+        p :@@ @Holder\worker
+        if: p@ != Holder\worker
+            return: 1
+        q :@int @Holder\plain
+        if: q@ != 5
+            return: 2
+        q@ := 7
+        if: Holder\plain != 7
+            return: 3
+        r :@@int @Holder\ptr
+        if: r@ != Holder\ptr
+            return: 4
+        s :@@ @(Holder\worker)
+        if: s != p
+            return: 5
+        return: 0

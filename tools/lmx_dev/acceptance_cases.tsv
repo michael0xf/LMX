@@ -582,4 +582,9 @@ control_calls_c20	single/control_calls_single_c20.lm2	ControlCalls\run	0	until: 
 control_calls_c21	single/control_calls_single_c21.lm2	ControlCalls\run	0	until: with continue in its block
 decimal_bare_operands	decimal_bare_operands.lm2	DecimalBareOperands\run	0	packages: numbers; a number as written beside a decimal is a decimal of its spelling, every sign, both sides
 power_exponent_refused	power_exponent_refused.lm2	PowerExponentRefused\run	refused:15	packages: numbers; ** with a decimal exponent is not written yet
+catalogue_text	catalogue_text.lm2	CatalogueText\run	0	the rows of the catalogue as the tool writes them: cells, methods, calls
+post_bare_number	post_bare_number.lm2	PostBareNumber\turn	0	a number as written in a letter: 0.1 at a double input, integers by the first TYPE that holds them
+post_ends_native	post_ends_native.lm2	PostEndsNative\turn	0	the same where the method has C of its own
+post_ends_turn	post_ends_turn.lm2	PostEndsTurn\turn	0	a method called by a letter ends the turn: its asker's wait is closed
 pointer_field_initial	pointer_field_initial.lm2	PointerFieldInitial\run	0	a pointer field with the address of a Model for its initial value
+type_from_actual	type_from_actual.lm2	TypeFromActual\run	0	packages: numbers; T :lmx taken from the actual: 0.5 is decimal (:181), a Structure address, a field of DATA, an Array, a text; a method for each TYPE (:607)

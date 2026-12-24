@@ -1,13 +1,13 @@
 include: "<stddef.h>"
 
-# A method named long whose body is an assignment and then a return: the return: is a statement, so the frame is the method though an assignment stands beside it (24 December 2026)
+# A method named long whose body is a typed local and then a return: the return: is a statement, so the frame is the method though a declaration stands beside it (24 December 2026)
 TypeMethodAssign:
     import: @layout
     give:
         n :int
         return: int
         long:
-            x := n + 1
+            x :long n + 1
             return: x
     ---
     return: int

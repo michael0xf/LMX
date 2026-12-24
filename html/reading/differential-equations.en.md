@@ -132,7 +132,7 @@ In an implicit step, the unknown new state participates in the derivative, which
 
 <a id="reading-example-differential-equations-lmx-1"></a>
 
-### Supply the rate and tolerances
+### What do we know before the first step?
 
 context and options are zeroed. Initial state=[1] is supplied at time=0; rtol=[10⁻⁹] and atol=[10⁻¹¹] set relative and absolute tolerances.
 
@@ -146,7 +146,9 @@ options\atol := @atol[0]
 Standard\assert(math.ode\lsoda_prepare(@context @options))
 ```
 
-decayDerivative supplies y′=−y. Preparation connects the rule, state and settings; time has not advanced yet.
+The function `decayDerivative` supplies the rule `y′ = −y`. At the initial `y = 1` the slope is `−1`. When the value falls to `0.5` the slope will be `−0.5`. We can already predict that the decay will slow down.
+
+So far we have completed [setup](../read.html?doc=html/operators/math-ode.en.md&lang=en#purpose-setup). Finding the value at a specified time takes the next step, [integration](../read.html?doc=html/operators/math-ode.en.md&lang=en#purpose-integration).
 
 Full example: [more\_science\_exponential\_decay.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_exponential_decay.lm3&lang=en#line-16).
 

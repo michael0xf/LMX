@@ -1,6 +1,6 @@
 include: "<stddef.h>"
 
-# e077: example 77 (LMX_semantics.en.md:783)
+# e077: example 77 (LMX_semantics.en.md:822)
 FlatDepth:
     return: @
     run:

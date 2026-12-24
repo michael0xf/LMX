@@ -73,7 +73,7 @@ Encoder — способ получить представление целог�
 перевод [Превращает…](https://keras.io/api/layers/core_layers/embedding/#embedding-class).
 
 
-## Усреднить, но понять, что потерялось
+## Что теряется при усреднении векторов
 
 Mean pooling усредняет vectors по каждой координате. Для (3, 0) и (0, 3) получается (1.5, 1.5). Normalization здесь приводит длину к 1, сохраняя направление: результат равен (1/√2, 1/√2). Для нулевого vector такая операция требует отдельного соглашения.
 
@@ -91,7 +91,7 @@ Mean pooling усредняет vectors по каждой координате. 
 
 <a id="reading-example-embeddings-lmx-1"></a>
 
-### Усреднить и normalize два tokens
+### Как усреднить векторы двух токенов и нормировать результат
 
 table содержит два vectors (3, 0) и (0, 3), ids=[0, 1] выбирает оба. Dimension равна 2, включено усреднение с normalization.
 
@@ -132,7 +132,7 @@ Vector database хранит представления и помогает ис
 
 <a id="reading-example-embeddings-lmx-2"></a>
 
-### Distance внутри SQLite
+### Как вычислить расстояние в SQLite
 
 Создаётся SQLite database в памяти, к ней подключается sqlite-vec. Query запрашивает L2 distance для двух заданных vectors.
 
@@ -163,7 +163,7 @@ L2 distance между (1,2) и (4,6) равен 5.
 
 <a id="reading-example-embeddings-lmx-3"></a>
 
-### Length и direction отдельно
+### Длина и направление вектора
 
 start=(1, 2, 3), target=(4, 6, 3). difference, direction и step выделены для последовательных результатов.
 
@@ -175,7 +175,9 @@ math.linear\linmath\vec3_norm(direction difference)
 math.linear\linmath\vec3_scale(step direction 2.0)
 ```
 
-Положительная длина разрешает normalization; step затем задаёт перемещение длиной 2 в найденном направлении.
+Вычитаем координаты и получаем `(3, 4, 0)`. Длина [вектора](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru#reading-content) равна 5. После деления на 5 и умножения на 2 шаг будет `(6/5, 8/5, 0)`. Проверьте его длину по квадратам координат. Их сумма равна `(36 + 64) / 25 = 4`, значит длина равна 2.
+
+Если начало и цель совпадают, длина разности равна нулю. Именно здесь нужна проверка перед делением.
 
 Полный пример: [linmath-unit-direction.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Flinmath-unit-direction.lm3&lang=ru#line-13).
 

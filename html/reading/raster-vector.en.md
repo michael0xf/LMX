@@ -95,6 +95,15 @@ Triangles provide a common unit for converting model surfaces into covered scree
 [individual polygons are triangulated…](https://en.wikipedia.org/w/index.php?title=Rasterisation&oldid=1369020811#Triangle_rasterization).
 
 
+<a id="reading-quote-5"></a>
+
+> uppercase means absolute coordinates, lowercase means relative coordinates
+
+[uppercase means…](https://www.w3.org/TR/SVG2/paths.html#:~:text=uppercase%20means%20absolute%20coordinates%2C%20lowercase%20means%20relative%20coordinates).
+
+In [SVG](../read.html?doc=html/operators/image-svg.en.md&lang=en#purpose-operations) the path `M 10 20 l 5 0` starts at (10, 20). Lowercase `l` adds an offset of (5, 0), ending the segment at (15, 20). Change it to `L` and the destination is given directly. The line now runs to (5, 0). Here we have both a [point and a vector](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en#reading-content) in one line.
+
+
 ## Where an edge crosses a cell
 
 A rasterizer—the part of the system that performs rasterization—matches the shape to the screen grid. Along a sloping boundary, some cells are fully covered and others only partly. Antialiasing accounts for intermediate situations so that edge steps are less conspicuous. Methods estimate coverage differently; none turns a finite grid into an infinitely precise surface.
@@ -119,6 +128,28 @@ Coverage and colour calculation are distinct concerns, even when they belong to 
 
 [the mapping from scene geometry to pixels…](https://en.wikipedia.org/w/index.php?title=Rasterisation&oldid=1369020811#3D_images).
 
+
+<a id="reading-example-measure-raster-vector"></a>
+
+### How much of a cell is covered?
+
+Test four points within a pixel. Three fall inside the shape. What percentage does this sample give?
+
+```lmx
+covered :int 3
+samples :int 4
+return: 100 * covered / samples
+```
+
+Estimated coverage is 75%.
+
+Full example: [reading\_measurements.lm2](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Freading_measurements.lm2&lang=en#line-25).
+
+<a id="reading-figure-7"></a>
+
+![One of four samples falls outside](images/raster-vector-7.en.svg)
+
+Solid points lie inside the green shape. The estimate stays the same until the edge crosses a sample point.
 
 ## Rendering involves several decisions
 
@@ -346,6 +377,10 @@ Sources, translations and rights
 
 4. SVG 2 — The painters model — [SVG uses…](https://www.w3.org/TR/SVG2/render.html#:~:text=SVG%20uses%20a%20%22painters%20model%22%20of%20rendering).
 
+<a id="reading-source-5"></a>
+
+5. SVG 2 — Paths — [uppercase means…](https://www.w3.org/TR/SVG2/paths.html#:~:text=uppercase%20means%20absolute%20coordinates%2C%20lowercase%20means%20relative%20coordinates).
+
 <details>
 <summary>Related materials (56)</summary>
 
@@ -414,5 +449,7 @@ Wikipedia contributors: [Rasterisation — contributors and revision history](ht
 W3C: [SVG 2: coordinate systems](https://www.w3.org/TR/SVG2/coords.html). [Source terms](https://www.w3.org/TR/SVG2/coords.html#Introduction).
 
 W3C: [SVG 2 — The painters model](https://www.w3.org/TR/SVG2/render.html).
+
+W3C: [SVG 2 — Paths](https://www.w3.org/TR/SVG2/paths.html). [Source terms](https://www.w3.org/copyright/document-license/).
 
 This page's text, translations and illustrations were created for LMX and are available under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). When redistributing, credit this page, link the licence and identify your changes.

@@ -41,7 +41,7 @@ Heading — заголовок раздела, list — список однор�
 перевод [Другой ключевой целью проектирования была readability: язык должен…](https://en.wikipedia.org/wiki/Markdown#:~:text=Another%20key%20design%20goal%20was%20readability).
 
 
-## Dialect определяет возможности
+## Что зависит от варианта Markdown
 
 Dialect — конкретный вариант правил Markdown. CommonMark задаёт подробную спецификацию таких правил. Extension расширяет их, например добавляя tables, таблицы, или footnotes, сноски. Parser разбирает source, исходный текст, по выбранным правилам; renderer строит из результата HTML или другой формат. Processor на рисунке — инструмент такой обработки. Поэтому красивый preview, предварительный просмотр, в одном редакторе не обещает такой же страницы на сайте. Проверять нужно тем же parser и с теми же options, настройками, которые использует публикация. Особенно это заметно на lists, tables и встроенных HTML blocks.
 
@@ -94,10 +94,12 @@ Block parsing сначала выделяет paragraphs и code blocks — аб
 
 перевод [Любая последовательность characters является допустимым CommonMark document…](https://spec.commonmark.org/0.31.2/#characters-and-lines).
 
+Сравните `# Луна` и `#Луна`. В первом случае после решётки есть пробел и CommonMark распознаёт заголовок. Во втором получится обычный абзац. Если оглавление пропустило строку, посмотрите, какой [узел разметки](../read.html?doc=html/operators/document-markup.ru.md&lang=ru#purpose-nodes) получился при разборе.
+
 
 <a id="reading-example-markdown-emphasis"></a>
 
-### Вывести emphasis
+### Как выделенное слово выглядит в HTML
 
 source содержит шесть bytes *moon*; output_callback принимает output chunks, userdata — его живой context.
 

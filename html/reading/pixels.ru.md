@@ -749,6 +749,15 @@
 перевод [В основе raster data model лежит разбиение плоскости…](https://en.wikipedia.org/w/index.php?title=Raster_graphics&oldid=1389936472#Data_model).
 
 
+<a id="reading-quote-4"></a>
+
+> Данные хранятся в одномерном массиве в порядке RGBA.
+
+перевод [Данные…](https://developer.mozilla.org/en-US/docs/Web/API/ImageData/data#:~:text=Data%20is%20stored%20as%20a%20one%2Ddimensional%20array%20in%20the%20RGBA%20order.).
+
+Посмотрим на `ImageData.data` у холста шириной три точки. Первая строка займёт 12 элементов [массива](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru#reading-content). Во второй строке красная составляющая первой точки окажется под номером 12, второй — 16, а её непрозрачность — 19. Здесь мы считаем элементы с нуля. Чтобы перейти к байтам, понадобится [размер элемента](../read.html?doc=html/LMX_semantics.ru.md&lang=ru#arrays).
+
+
 ## Увеличение не возвращает подробности
 
 Теперь увеличим картинку. Новые клетки нужно чем-то заполнить. Nearest-neighbour scaling выбирает значение ближайшего исходного pixel: у персонажа в стиле pixel art, где рисунок намеренно строят из заметных клеток, это сохраняет чёткие ступеньки. Interpolation вычисляет промежуточные значения по соседним samples — исходным отсчётам сетки. Край может стать мягче, но утраченные подробности фотографии от этого не возвращаются. Если исходник хранится в файле, перед этими действиями нужен decoder, программа восстановления изображения.
@@ -806,7 +815,7 @@
 
 <a id="reading-example-pixels-lmx-1"></a>
 
-### Все RGBA bytes возвращаются
+### Сохранились ли все байты RGBA?
 
 Три RGBA pixels образуют ряд 3 × 1. QOI descriptor, запись параметров изображения, сообщает эти размеры и число channels: четыре.
 
@@ -828,7 +837,7 @@ Round trip сравнивает все двенадцать bytes, включа�
 
 Сравниваются двенадцать bytes, включая RGB прозрачного pixel.
 
-## Три цвета и три разных alpha
+## Три цвета с разной степенью прозрачности
 
 Вернёмся к alpha из первого примера: значения 255, 128 и 0 обозначают непрозрачный, примерно наполовину непрозрачный и полностью прозрачный pixel в выбранном восьмибитном RGBA. Последнее значение не стирает RGB: сохранённый синий цвет просто не вносит вклад при обычном наложении. В PNG это правило сформулировано прямо в спецификации.
 
@@ -843,7 +852,7 @@ Round trip сравнивает все двенадцать bytes, включа�
 
 <a id="reading-example-pixels-lmx-2"></a>
 
-### Из gray получается RGBA
+### От оттенков серого к RGBA
 
 В png и size уже находятся данные PNG и их размер. Изображение содержит gray [0, 85, 170, 255]; переменные для возвращаемых адресов и размеров объявлены заранее.
 
@@ -877,7 +886,7 @@ Canvas — область изображения, в которой рисуем
 
 <a id="reading-example-pixels-lmx-3"></a>
 
-### Ровно четыре окрашенных pixels
+### Ровно четыре закрашенных пикселя
 
 Canvas уже располагает памятью для двенадцати 32-bit pixels. В этой библиотеке stride задаётся числом pixels между началами строк.
 
@@ -897,6 +906,29 @@ image.olive\olivec_rect(canvas, -1, 1, 3, 2, 0xff0000ff)
 ![Ровно четыре окрашенных pixels](images/pixels-6.ru.svg)
 
 За левым краем rectangle обрезается до двух колонок.
+
+<a id="reading-example-measure-pixels"></a>
+
+### С какого байта начинается вторая строка?
+
+У картинки по два пикселя RGB в строке. После каждых шести байтов цвета оставим два байта выравнивания.
+
+```lmx
+width :int 2
+channels :int 3
+padding :int 2
+return: width * channels + padding
+```
+
+Первая строка занимает байты с 0 по 7. Красная компонента следующей строки начинается в байте 8.
+
+Полный пример: [reading\_measurements.lm2](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Freading_measurements.lm2&lang=ru#line-3).
+
+<a id="reading-figure-7"></a>
+
+![Два пикселя и отступ](images/pixels-7.ru.svg)
+
+Внизу указаны смещения байтов от начала строки. Два последних байта в цвет не входят.
 
 <a id="reading-navigation-bottom"></a>
 
@@ -2711,6 +2743,10 @@ image.olive\olivec_rect(canvas, -1, 1, 3, 2, 0xff0000ff)
 
 3. PNG Specification: alpha — перевод [Alpha 0 означает полную прозрачность…](https://www.w3.org/TR/png-3/#:~:text=An%20alpha%20value%20of%200%20means%20fully%20transparent.).
 
+<a id="reading-source-4"></a>
+
+4. ImageData.data — MDN Web Docs — перевод [Данные…](https://developer.mozilla.org/en-US/docs/Web/API/ImageData/data#:~:text=Data%20is%20stored%20as%20a%20one%2Ddimensional%20array%20in%20the%20RGBA%20order.).
+
 <details>
 <summary>Связанные материалы (673)</summary>
 
@@ -3394,5 +3430,7 @@ image.olive\olivec_rect(canvas, -1, 1, 3, 2, 0xff0000ff)
 Wikipedia contributors: [Raster graphics — авторы и история изменений](https://en.wikipedia.org/wiki/Raster_graphics?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 W3C: [PNG Specification: alpha](https://www.w3.org/TR/png-3/). [Условия источника](https://www.w3.org/TR/png-3/).
+
+MDN contributors (CC BY-SA 4.0): [ImageData.data — MDN Web Docs](https://developer.mozilla.org/en-US/docs/Web/API/ImageData/data). [Условия источника](https://creativecommons.org/licenses/by-sa/4.0/).
 
 текст, переводы и рисунки этой страницы созданы для проекта LMX и доступны по [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). При распространении указывайте эту страницу, лицензию и собственные изменения.

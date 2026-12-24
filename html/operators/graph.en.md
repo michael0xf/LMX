@@ -4,7 +4,7 @@
 
 Group: `graph`.
 
-A graph consists of structures, fields and links. These methods locate and compare fields, inspect types and build compositions; parent operations separately control structural ancestry. A path selects the place on which an operation acts.
+A structure holds fields. A [path](#base-field-paths) selects a field, and `parent` leads to its parent structure. When several fields lead to one target, check [what remains shared after a copy](#operator-copy) before making changes.
 
 ## Standard methods
 
@@ -98,7 +98,14 @@ A graph consists of structures, fields and links. These methods locate and compa
 
 Without an argument, `parent()` and `length()` use the current call’s DATA. The path `S\int\length` selects the field `length` inside `int`.
 
-Permanent primitive, Array and pointer types have shared descriptions; computed descriptions are frame-local. A user Structure is its own type. `type(@double)` gives `@double` and `type@(@double)` gives `double`. `S\T` names field T. `S\(choose(T))\method(args)` obtains a branch pointer; choose resolves in the current frame. `switch(names)` selects by names. `dispatch(methods, code, args)` returns the invoked method's result. These selectors preserve single values and arrays of values.
+Primitive, array and pointer types share constant type descriptors across calls. Computed descriptors belong to the call frame. A user structure is its own type. Compare `type(../reading/double.en.md#reading-content)` and `type@(../reading/double.en.md#reading-content)`. The first query gives `@double`, the second follows the pointer to `double`.
+
+The path `S\T` selects field T. In `S\(choose(T))\method(args)`, the name `choose` resolves in the current frame and the call yields a branch pointer. `switch(names)` selects by name, and `dispatch(methods, code, args)` returns the result of a call. The selectors preserve both scalar and array values.
+
+<a id="operator-copy"></a>
+### What changes after a copy?
+
+`Original` has two individual fields, `Original\x` and `Original\y`. To take both, pass the [whole structure](../LMX_semantics.en.md#import-copy-merge-identity).
 
 ```lmx
 Original:
@@ -106,11 +113,30 @@ Original:
     y :int 8
 
 Copied:
-    copy(@(Original\int))
+    copy(@Original)
 ```
 
-`Copied` has new slots containing the addresses of `Original`'s records. Their target objects remain shared.
+The source graph retains the call. When the enclosing structure consumes the result of `copy`, `Copied` gets its own slots holding the same addresses as `Original`. Simply [reading the graph](../LMX_semantics_guide.en.md#field-streams) does not make a copy.
+
+![The two x slots share one target. The two y slots share another.](../figures/graph-slots.en.svg)
 
 [Copy, merge and import](../LMX_semantics.en.md#composition) · [Instance header](../LMX_semantics.en.md#header-receivers) · [Type description](../LMX_semantics.en.md#get-type-descriptor)
+
+Picture two lists of addresses. Replacing an address in the second list leaves the first list intact. Following a shared address and changing the object there affects what both readers see.
+
+Try a [shallow copy of a Python list](https://docs.python.org/3/library/copy.html). Each inner list acts as a shared target.
+
+```python
+from copy import copy
+
+original = [[5], [8]]
+copied = copy(original)
+copied[0][0] = 9
+copied[1] = [10]
+print(original)
+print(copied)
+```
+
+The first line prints `[[9], [8]]`, the second `[[9], [10]]`. Both lists see the 9. Replacing the second address affects only the copy. Compare [two LMX fields sharing a target](../LMX_semantics.en.md#copy-shared-target-example) and [passing an array by address](../LMX_semantics.en.md#array-copy-reference-example). For the lifetime of a list and its elements, see [memory](../reading/memory.en.md#reading-content).
 
 [All operator groups](../operators.en.md)

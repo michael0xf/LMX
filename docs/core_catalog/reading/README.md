@@ -2,7 +2,7 @@
 
 The full reference and **Reading for the Curious / Занимательное чтение** point
 to the same 71 bilingual topic leaves in `html/reading/`. The introduction places
-the reading index immediately before its final author link. The index groups
+the reading index immediately after LMX Commander. The index groups
 the leaves into eight categories and 24 subcategories.
 
 ## Authored inputs
@@ -16,6 +16,10 @@ the leaves into eight categories and 24 subcategories.
 | `art/` | Original CC0 character parts, derived sprites, original licence files and checksummed provenance. |
 | `index-prototypes/` | Approved full-size originals and hashes for the 16 unchanged index miniatures; these remain independent of later topic layout changes. |
 | `reference_context.json.gz` | Generated record of every direct reference origin and its original related sources, including declaration provenance omitted from the reading pages. Retained source URLs and labels remain inputs on later runs. |
+
+A quotation may carry an optional bilingual `note` object with `ru` and `en` keys.
+The reader sees this original commentary after the final passage and its source link.
+Keep commentary and cross-references outside the quoted words.
 
 Technical terms retain their English spelling in Russian prose. In both Russian
 and English, explain an unfamiliar term at its first substantive use on each
@@ -53,7 +57,7 @@ list. Do not invent a permalink,
 silently turn a paraphrase into a quotation, or copy an unrelated image merely
 because it looks attractive.
 
-Each topic has six meaningful diagrams and three short LMX examples. Figure `after_section` values place
+Each topic has at least six diagrams and at least three short LMX examples. Figure `after_section` values place
 them beside the explanation they illustrate, independently of their file number.
 The SVG drawings are generated from original shapes in
 `../tools/reading_illustrations.py`. Their arrows and positions express the
@@ -127,7 +131,7 @@ aspect ratio. Compact topic layouts can move the decorations to free space,
 but must not shrink, stretch, clip or replace them.
 Individual sprites share the selection pool proportionally, so a small source
 pack is not repeated on every page. A topic does not repeat a character across
-its six figures. Stable seeds keep both language editions consistent and
+its figures. Stable seeds keep both language editions consistent and
 prevent regeneration from randomly rearranging the cast. Across the topic
 figures each count occurs equally often. Characters do not encode data values
 and must not obstruct labels, arrows or meaningful shapes.
@@ -217,6 +221,30 @@ caption containment, paired examples, all 262 decorations,
 two-to-seven decorations per main figure and identical selection in both
 language editions. Video sources for H.264, MPEG-1 and WebM lead to the video
 topic; audio coding retains its own page.
+
+## Examples and figures shared with other chapters
+
+The twelve numerical examples in `../examples/reading_measurements.lm2`
+have a common entry `ReadingMeasurements.run()`. Zero means all answers
+agree. Failure indices start at one in the order shown in `run`. Each
+article links to its own method so readers can check the calculation or
+change an input. Keep each displayed body identical to the linked method.
+
+The operators, semantics and textbook use the same layout engine. Their
+artwork is independent of the six original illustrations per reading topic.
+Edit `../tools/build_lesson_figures.py` and keep the corresponding Markdown
+image descriptions in sync. From the repository root, run
+
+```bash
+python3 docs/core_catalog/tools/build_lesson_figures.py --write
+python3 docs/core_catalog/tools/build_lesson_figures.py --check
+```
+
+The check compares all assets in `html/figures` with a fresh rendering,
+checks the placement of every illustration and verifies the embedded
+bounds, fonts, alternative text and artwork credits.
+
+## Standalone preview
 
 For a single-file reading copy, run:
 

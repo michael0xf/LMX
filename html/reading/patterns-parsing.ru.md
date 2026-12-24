@@ -87,7 +87,7 @@
 
 В журнале нужно найти номер заказа, а в выражении — понять, к чему относятся скобки. Первая задача ищет подходящий фрагмент текста, вторая восстанавливает связи между его частями. Они часто встречаются рядом, но требуют разных результатов.
 
-## Pattern описывает совпадение
+## Как образец задаёт условия совпадения
 
 Regular expression, или regex, — запись образца текста, pattern. Literal обозначает сам символ, а metacharacter задаёт действие вроде повторения или группировки. Character class выбирает один символ из набора: [0-9] — одну десятичную цифру, знак + после него — одно или больше повторений. Regex engine — программа, которая сопоставляет pattern с target string, проверяемой строкой. Lexer выделяет tokens, единицы вроде имени, числа и разделителя; regex может помогать в этой работе. Значение сокращений вроде \d уточняют по engine и её режимам. Grammar — правила допустимых конструкций — затем связывает tokens между собой.
 
@@ -108,7 +108,7 @@ Regular expression, или regex, — запись образца текста, 
 перевод [Regex pattern сопоставляется с target string. Pattern состоит…](https://en.wikipedia.org/wiki/Regular_expression#:~:text=A%20regex%20pattern%20matches%20a%20target%20string.).
 
 
-## Tokens получают отношения
+## Как связаны части выражения
 
 Parser, программа разбора, применяет grammar к последовательности tokens. В арифметике он учитывает скобки и precedence, приоритет операций: умножение связывает части выражения раньше сложения. Parse tree сохраняет эти отношения в дереве. Найти слова и числа недостаточно, чтобы получить такое дерево. Поэтому для вложенного документа выбирают parser его формата, а regex оставляют подходящую ему часть задачи. Следующая выдержка возвращает нас к небольшим строительным деталям самого pattern.
 
@@ -141,7 +141,7 @@ Parser, программа разбора, применяет grammar к пос�
 перевод [Character class — самое базовое понятие regex после…](https://en.wikipedia.org/wiki/Regular_expression#:~:text=The%20character%20class%20is%20the%20most%20basic%20regex%20concept).
 
 
-## Ошибка должна показать следующий ожидаемый шаг
+## Как объяснить, где разбор прервался и почему
 
 После tokens 2 и + parser ждёт значение. Если вместо него пришла закрывающая скобка, полезная ошибка указывает именно это место и ожидаемую конструкцию. В regex есть другая цена неудачи: backtracking возвращается к прежнему выбору и пробует альтернативу. На некоторых patterns неудачный поиск требует много такой работы. Поэтому проверяют и неподходящие входы, а ограничения по длине и времени выбирают вместе с engine. [Как PCRE2 перебирает варианты](https://www.pcre.org/current/doc/html/pcre2matching.html#SEC3).
 
@@ -155,9 +155,13 @@ Parser, программа разбора, применяет grammar к пос�
 
 В условном арифметическом выражении после + требуется значение, а встречается закрывающая скобка. Отметка у конкретного token вместе с ожидаемой конструкцией помогает исправить ввод лучше, чем общее сообщение о неудаче.
 
-## Search находит часть строки
+## Поиск совпадения внутри строки
 
-Search ищет совпадающий участок: [0-9]+ находит 42 внутри moon42. Capture group сохраняет найденную часть для последующего использования. Atomic group решает другую задачу: запрещает возврат внутрь уже законченной группы при backtracking. Эти возможности есть не у каждой engine; PCRE2 и tiny-regex-c поддерживают разные наборы. В примерах выбран tiny-regex-c: compiled pattern — подготовленное представление образца, offset — позиция совпадения от начала, length — его длина. В этих ASCII strings, строках из базовой латиницы, оба числа измеряются в bytes. C string заканчивается NUL, нулевым byte; pointer передаёт адрес места для результата.
+В строке `moon42` выражение `[0-9]+` находит `42`. Такой [поиск совпадения](../read.html?doc=html/operators/text-regex.ru.md&lang=ru#purpose-matching) называют search. В примерах tiny-regex-c работает с compiled pattern, подготовленным образцом. Результат задают два числа. Offset отсчитывает от начала четыре байта до первой цифры. Length сообщает, что совпали два байта. Здесь у каждого знака ASCII, в том числе у букв и цифр, ровно один байт.
+
+Строка C (C string) заканчивается нулевым байтом NUL. Чтобы получить длину совпадения, вызывающий код даёт библиотеке pointer, адрес для записи результата.
+
+У другой библиотеки, PCRE2, есть группы. Capture group запоминает совпавший фрагмент. При переборе вариантов (backtracking) программа может вернуться к прежнему выбору. Atomic group запрещает такой возврат внутрь уже пройденной группы. Оба свойства полезно различать, когда читаешь справку PCRE2.
 
 <a id="reading-connection-base64"></a>
 
@@ -172,7 +176,7 @@ Search ищет совпадающий участок: [0-9]+ находит 42 
 
 <a id="reading-example-patterns-parsing-compile"></a>
 
-### Подготовить pattern цифр
+### Подготовить образец для поиска цифр
 
 digits — C string [0-9]+. Этот pattern принадлежит поддерживаемому tiny-regex-c подмножеству.
 
@@ -211,9 +215,22 @@ text.tiny_regex_c\re_matchp(compiled @sourceText[0] @length)
 
 Offset отсчитывается с нуля; длина найденного участка равна двум bytes ASCII.
 
-## Проверка целого задаёт другой вопрос
+## Как проверить строку целиком
 
-Anchors закрепляют положение совпадения: в показанном простом pattern ^ и $ требуют начала и конца строки. Поэтому ^[0-9]+$ не принимает moon42. Это validation формы всего ввода. После неё остаётся смысл: помещается ли число в допустимый диапазон и подходит ли оно остальным полям? Отдельно учитывается lifetime — срок пригодности подготовленного pattern: tiny-regex-c хранит его во внутренней памяти и перезаписывает следующим compile или match. Успешное распознавание не продлевает жизнь этой памяти.
+В примере tiny-regex-c символы `^` и `$` задают начало и конец строки. Такие ограничения позиции называют anchors. Образец `^[0-9]+$` примет `42` и отклонит `moon42`. В LMX можно по отдельности спросить, [есть ли совпадение у начала или у конца](../read.html?doc=html/LMX_semantics.ru.md&lang=ru#pattern-boundary-predicates).
+
+Даже строка `999` из одних цифр может оказаться плохой настройкой, если [громкость задана в процентах](../read.html?doc=html/reading/configuration.ru.md&lang=ru#reading-content). Проверка формы — первый этап validation, проверки входных данных. Затем проверяют диапазон.
+
+У подготовленного образца есть [срок жизни](../read.html?doc=html/reading/memory.ru.md&lang=ru#reading-content). В tiny-regex-c вызов `re_compile` заново заполняет внутреннее хранилище. Учитывайте это и при вызове `re_match`, который сам вызывает `re_compile`.
+
+<a id="reading-quote-4"></a>
+
+> Если вся строка соответствует этому регулярному выражению
+
+перевод [Если вся…](https://docs.python.org/3/library/re.html#:~:text=If%20the%20whole%20string%20matches%20this%20regular%20expression).
+
+В Python сравним два вызова для `p = re.compile("[0-9]+")`. Вызов `p.search("moon42")` найдёт цифры. Вызов `p.fullmatch("moon42")` вернёт `None`, признак отсутствия совпадения. Образец остался тем же, поменялся вопрос.
+
 
 <a id="reading-example-patterns-parsing-whole"></a>
 
@@ -854,6 +871,10 @@ text.tiny_regex_c\re_match(@whole[0] @sourceText[0] @length)
 
 3. PCRE2 pattern syntax — Atomic grouping — перевод [Atomic groups не являются capture groups…](https://www.pcre.org/current/doc/html/pcre2pattern.html#:~:text=Atomic%20groups%20are%20not%20capture%20groups.).
 
+<a id="reading-source-4"></a>
+
+4. Python — re.fullmatch — перевод [Если вся…](https://docs.python.org/3/library/re.html#:~:text=If%20the%20whole%20string%20matches%20this%20regular%20expression).
+
 <details>
 <summary>Связанные материалы (38)</summary>
 
@@ -902,5 +923,7 @@ text.tiny_regex_c\re_match(@whole[0] @sourceText[0] @length)
 Wikipedia contributors: [Regular expression — авторы и история изменений](https://en.wikipedia.org/wiki/Regular_expression?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 PCRE2 contributors: [PCRE2 pattern syntax — Atomic grouping](https://www.pcre.org/current/doc/html/pcre2pattern.html). [Условия источника](https://www.pcre.org/current/doc/html/pcre2pattern.html).
+
+Python Software Foundation: [Python — re.fullmatch](https://docs.python.org/3/library/re.html). [Условия источника](https://docs.python.org/3/license.html).
 
 текст, переводы и рисунки этой страницы созданы для проекта LMX и доступны по [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). При распространении указывайте эту страницу, лицензию и собственные изменения.

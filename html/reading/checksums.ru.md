@@ -194,7 +194,7 @@ Incremental calculation — вычисление с продолжением —
 
 <a id="reading-example-checksums-adler"></a>
 
-### Начать Adler-32
+### Вычислить контрольную сумму Adler-32
 
 `data` содержит четыре bytes `MOON`. Число `1` — начальное состояние нового Adler-32 в zlib.
 
@@ -213,7 +213,7 @@ archive.zlib\adler32(1 @data[0] 4)
 
 <a id="reading-example-checksums-crc"></a>
 
-### Начать CRC-32
+### Проверить те же данные с помощью CRC-32
 
 Проверим те же bytes `MOON` другим алгоритмом. Новый zlib CRC-32 начинается со значения `0`.
 
@@ -245,7 +245,7 @@ archive.zlib\crc32(0 @data[0] 4)
 
 <a id="reading-example-checksums-combine"></a>
 
-### Собрать checksum из двух частей
+### Как объединить контрольные суммы двух частей
 
 Первые две буквы `MO` и последние `ON` проверяются отдельно. Третий аргумент combine равен `2`, длине второй части.
 
@@ -258,7 +258,7 @@ second_crc :archive.zlib\uLong archive.zlib\crc32(0 @second[0] 2)
 archive.zlib\crc32_combine(first_crc second_crc 2)
 ```
 
-Результат соответствует проверке `MOON` одним проходом. Combine учитывает порядок и длину; простое XOR двух значений не выполняет эту операцию.
+Проверочное значение для `MOON` в zlib равно `0xD579AA5C`. Разрежем строку в другом месте — `M` и `OON`. Теперь в последний аргумент `crc32_combine` нужно передать 3. Результат останется прежним. Положение разреза изменилось, а [порядок байтов](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru#reading-content) сохранился.
 
 <a id="reading-figure-6"></a>
 

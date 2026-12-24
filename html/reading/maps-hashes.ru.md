@@ -816,7 +816,7 @@ Hash сужает поиск, но окончательное совпадени
 перевод [В associative array связь между key и value…](https://en.wikipedia.org/wiki/Associative_array#:~:text=In%20an%20associative%20array%2C%20the%20association%20between).
 
 
-## Что считается одним key
+## Когда два ключа считаются одинаковыми
 
 Equality — выбранное правило равенства keys. Если key состоит из строки и номера, правило должно учитывать нужные части одинаково при сравнении и вычислении hash. Разные keys могут получить одинаковый hash: это collision. Таблица сохраняет обе записи и различает их полным сравнением. При этом сам договор map можно расширить: multimap допускает несколько values у одного key, а bidirectional map позволяет искать и в обратную сторону. Следующая выдержка различает эти варианты; способ разрешения collision — уже вопрос их реализации.
 
@@ -841,15 +841,26 @@ Collision требует различить записи внутри выбра
 перевод [Multimap обобщает associative array, позволяя связывать с одним…](https://en.wikipedia.org/wiki/Associative_array#:~:text=A%20multimap%20generalizes%20an%20associative%20array).
 
 
-## Нужен ли порядок
+## В каком порядке обходить записи
 
-Hash table обычно не обещает обход по возрастанию keys. Ordered tree — дерево, которое хранит отношения порядка, — удобно, когда нужны соседние значения или диапазон. Iterator отмечает текущее место обхода и умеет переходить дальше. Рост коллекции может переместить элементы или перестроить связи, поэтому надо знать, сохраняются ли iterators и адреса после изменения. Нельзя незаметно поменять key уже размещённой записи: её место могло быть выбрано по прежнему значению.
+Пусть ворота добавляли в порядке «Юг», «Север», «Запад». По имени удобно узнать, где стоят конкретные ворота. Для вопроса «что идёт в алфавитном указателе сразу после Запада?» полезно ordered tree, дерево с заданным порядком ключей. Для журнала строительства важен третий порядок — очерёдность добавления.
+
+Iterator отмечает текущее место обхода и умеет переходить дальше. При росте [таблицы](../read.html?doc=html/operators/seq.ru.md&lang=ru#purpose-hash) записи могут переместиться. Важно заранее выяснить, останутся ли действительными итератор и адрес записи. Если изменится сам ключ, запись придётся заново поместить туда, где её будут искать.
 
 <a id="reading-figure-3"></a>
 
 ![Порядок ключей делает диапазон видимым](images/maps-hashes-3.ru.svg)
 
 В этом ordered tree ключи слева меньше родительского, а справа больше. Выбранный диапазон даёт последовательность 20, 30, 40, 50: соседство по ключу имеет смысл, которого обычный hash table не обязан обещать.
+
+<a id="reading-quote-4"></a>
+
+> Словари сохраняют порядок вставки.
+
+перевод [Словари сохраняют порядок…](https://docs.python.org/3/builtins/stdtypes.html#:~:text=Dictionaries%20preserve%20insertion%20order.).
+
+Это обещание даёт конкретный тип `dict` в Python. Изменим высоту южных ворот, и они останутся первыми. Удалим запись и добавим заново — южные ворота окажутся последними. Чтобы получить [упорядоченный результат запроса](../read.html?doc=html/reading/sql.ru.md&lang=ru#reading-content), порядок задают отдельно.
+
 
 ## Вычисление должно быть воспроизводимым
 
@@ -864,7 +875,7 @@ Hash table обычно не обещает обход по возрастани
 
 <a id="reading-example-maps-hashes-one-shot"></a>
 
-### Hash трёх bytes
+### Вычисляем хеш трёх байтов
 
 data содержит ровно три bytes abc. Seed, начальное значение выбранного hash algorithm, здесь равен нулю.
 
@@ -900,7 +911,7 @@ Reset начинает новый hash, а не добавляет bytes к пр
 
 Reset отделяет новое сообщение от предыдущего.
 
-## Одно сообщение, несколько кусков
+## Как обработать сообщение по частям
 
 Streaming hash сохраняет state между поступающими кусками данных; после последнего update можно получить итог. Поэтому abc можно передать целиком или как a и bc: при тех же настройках результат совпадёт с one-shot, вычислением за один вызов. Меняются границы подачи, но не последовательность bytes. Это полезно для большого файла, который читают частями; отдельная задача authentication, проверки подлинности сообщения, требует предназначенного для неё механизма.
 
@@ -910,7 +921,7 @@ Streaming hash сохраняет state между поступающими ку
 
 <a id="reading-example-maps-hashes-stream"></a>
 
-### Те же данные в двух кусках
+### Разделим те же данные на две части
 
 state успешно сброшен с seed 0; first содержит a, second — bc.
 
@@ -1864,6 +1875,10 @@ hash.xxhash_modern\XXH32_digest(state)
 
 3. xxHash — Choosing a variant — перевод [Все variants стабильны…](https://xxhash.com/#choosing-a-variant).
 
+<a id="reading-source-4"></a>
+
+4. Python — Mapping Types, dict — перевод [Словари сохраняют порядок…](https://docs.python.org/3/builtins/stdtypes.html#:~:text=Dictionaries%20preserve%20insertion%20order.).
+
 <details>
 <summary>Связанные материалы (734)</summary>
 
@@ -2608,5 +2623,7 @@ hash.xxhash_modern\XXH32_digest(state)
 Wikipedia contributors: [Associative array — авторы и история изменений](https://en.wikipedia.org/wiki/Associative_array?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 Yann Collet and xxHash contributors: [xxHash — Choosing a variant](https://xxhash.com/). [Условия источника](https://xxhash.com/#choosing-a-variant).
+
+Python Software Foundation: [Python — Mapping Types, dict](https://docs.python.org/3/builtins/stdtypes.html). [Условия источника](https://docs.python.org/3/license.html).
 
 текст, переводы и рисунки этой страницы созданы для проекта LMX и доступны по [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). При распространении указывайте эту страницу, лицензию и собственные изменения.

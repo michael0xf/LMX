@@ -4,7 +4,7 @@
 
 Group: `message`.
 
-Messaging separates sending a request from receiving its outcome. A post description specifies an addressed call, reply destinations, and delivery or timeout handlers. The isolated Message graph retains the exchange data.
+Sending a request and receiving its reply are separate actions. A `post` describes whom to call, where to put the result and how to handle a missing recipient or a late reply. The isolated [Message](../LMX_semantics.en.md#messages) graph holds the exchange data.
 
 ## Standard methods
 
@@ -33,5 +33,36 @@ A Message owns an isolated graph; an executing Message is called a Thread. Posta
 | `independent: msg newParent` | Prepare a Message transfer by copying used branches whose owners would leave the new ancestor chain. |
 
 [Post and exchange outcomes](../LMX_semantics.en.md#thread-message-api) · [Ownership and transfer](../LMX_semantics.en.md#eternal)
+
+<a id="operator-reply"></a>
+### Two paths for a single request
+
+Ask another worker to add [three numbers](basic.en.md#operator-loop). The outgoing request carries 3, 5 and 7. The reply carries one number, 15. In Python we can use two [queues](../reading/arrays-lists.en.md#reading-content), one for each direction.
+
+![One queue carries 3, 5 and 7 to the worker. The other carries 15 back.](../figures/message-reply.en.svg)
+
+```python
+from queue import Queue
+from threading import Thread
+
+requests = Queue()
+answers = Queue()
+
+def worker():
+    numbers = requests.get()
+    answers.put(sum(numbers))
+
+thread = Thread(target=worker)
+thread.start()
+requests.put((3, 5, 7))
+print(answers.get())
+thread.join()
+```
+
+The [description of `get`](https://docs.python.org/3/library/queue.html#queue.Queue.get) says “Remove and return an item from the queue.” One call takes a job and the other takes a reply. Each waits if its queue is empty.
+
+In LMX, [`ask` and `answer`](../LMX_semantics.en.md#thread-message-api) specify the call and the result destination. Waiting can have a deadline. If delivery fails before execution, `undelivered` handles the failure. If the reply deadline expires, `unanswered` runs. In the latter case, the recipient may already have done the work.
+
+The queues illustrate the two directions of transfer. For the other parts of the model, see [who owns the graph](../LMX_semantics.en.md#one-owner-one-active-turn) and how [an event loop](../reading/events-async.en.md#reading-content) returns to waiting code.
 
 [All operator groups](../operators.en.md)

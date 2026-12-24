@@ -89,7 +89,7 @@ Both rows differ from the correct value by 0.01. That is 0.01% of 100 but 100% o
 
 <a id="reading-example-special-functions-lmx-1"></a>
 
-### Gamma between integers
+### Why Γ(6) equals 5!
 
 Check gamma at an integer and a fractional input; double can represent an approximation to √π.
 
@@ -101,7 +101,9 @@ Standard\assert(orders = 120.0)
 Standard\assert(math.fabs(half - math.sqrt(3.14159265358979323846)) < 1e-12)
 ```
 
-Γ(6) is checked by exact comparison, while Γ(1/2) allows a small representation error.
+For a positive integer argument `Γ(n) = (n − 1)!`. So `Γ(6) = 5 × 4 × 3 × 2 × 1 = 120`. That shift by one is easy to miss.
+
+For `Γ(1/2)` the test compares two [approximate values](../read.html?doc=html/reading/floating-point.en.md&lang=en#reading-content). The condition `< 1e-12` requires the absolute difference from the computed `√π` to be smaller than one trillionth.
 
 Full example: [cephes-gamma-factorial.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fcephes-gamma-factorial.lm3&lang=en#line-7).
 

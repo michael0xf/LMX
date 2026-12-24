@@ -275,7 +275,7 @@ DBF может существовать и как самостоятельная
 
 <a id="reading-example-geodata-lmx-1"></a>
 
-### Сохранить attribute HEIGHT
+### Запись атрибута HEIGHT
 
 Создаётся отдельный временный attributes.dbf. HEIGHT имеет width 10 и precision 2, что позволяет записать 31.25.
 
@@ -309,7 +309,7 @@ Field width 10 и precision 2 позволяют сохранить 31.25.
 
 <a id="reading-example-geodata-lmx-2"></a>
 
-### Открыть тот же attribute снова
+### Как прочитать сохранённый атрибут
 
 Откроем созданный файл заново, чтобы проверка читала сохранённые данные.
 
@@ -322,7 +322,9 @@ geo.DBFClose(table)
 Standard\assert(Standard\remove("attributes.dbf") = 0)
 ```
 
-Проверяются одна строка, один field и значение 31.25. После закрытия временный файл удаляется.
+В файле одна запись с одним полем. Вот откуда два нуля в вызове чтения. Первый выбирает запись, второй — поле `HEIGHT`. Повторное открытие файла позволяет сравнить сохранённое значение 31,25 с исходным.
+
+Только после этой проверки таблицу закрывают и удаляют временный файл. Так же можно проверять [ячейки электронной таблицы](../read.html?doc=html/reading/spreadsheets.ru.md&lang=ru#reading-content).
 
 Полный пример: [more\_science\_attribute\_table\_roundtrip.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_attribute_table_roundtrip.lm3&lang=ru#line-12).
 
@@ -344,7 +346,7 @@ Latitude и longitude — широта и долгота — измеряют у
 
 <a id="reading-example-geodata-lmx-3"></a>
 
-### Получить metres из coordinates
+### Как по координатам найти расстояние в метрах
 
 earth и выходные переменные объявлены; первая строка задаёт параметры WGS84 ellipsoid, входные координаты указаны в degrees.
 

@@ -514,7 +514,9 @@ Standard\assert(Standard\memcmp(@message[0] @restored[0] 247) = 0)
 code.channel\libcorrect\correct_reed_solomon_destroy(codec)
 ```
 
-Two encoded-block bytes are changed. Comparison requires exact recovery of all 247 data bytes in this checked case.
+Eight check bytes accompany 247 data bytes, giving a block of `247 + 8 = 255` bytes. Two positions, 1 and 249, change between encoding and [decoding](../read.html?doc=html/operators/code-channel.en.md&lang=en#purpose-decoding).
+
+Why keep both final checks? The first confirms the recovered length. The second compares all 247 bytes with the original input. A message of the right length still needs a content check.
 
 Full example: [more\_systems\_reed\_solomon\_repair.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_reed_solomon_repair.lm3&lang=en#line-17).
 

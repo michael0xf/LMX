@@ -308,7 +308,7 @@ After a partial read, [buffer capacity](../read.html?doc=html/reading/memory.en.
 
 <a id="reading-example-ssh-files-read"></a>
 
-### Read up to 1024 bytes
+### What came back in the 1024-byte buffer?
 
 `handle` identifies an already open SFTP file. `buffer` provides 1024 bytes: the upper limit of one read, not a promised result size.
 
@@ -317,7 +317,9 @@ buffer :[1024]char
 net.ssh\libssh2\sftp_read(handle @buffer[0] 1024)
 ```
 
-A positive result is the number of bytes actually received; zero means end of file. `EAGAIN` requires continuation when communication is ready; other negative results mean errors.
+If the call returns 300, there are 300 new bytes in the [buffer](../read.html?doc=html/reading/memory.en.md&lang=en#reading-content). Process those bytes and keep reading. A short read alone does not establish that we reached the end of the file. A zero result does.
+
+On `EAGAIN` try again after a [readiness notification](../read.html?doc=html/reading/events-async.en.md&lang=en#reading-content). Other negative results indicate errors.
 
 <a id="reading-figure-4"></a>
 

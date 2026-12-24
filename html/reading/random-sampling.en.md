@@ -634,7 +634,7 @@ If one program branch makes an extra call, its later values shift. Reproducibili
 
 <a id="reading-example-random-sampling-lmx-2"></a>
 
-### Two identical streams
+### Two copies of a sequence
 
 first and second are separate states with matching settings. sequence retains six results from the first.
 
@@ -648,7 +648,9 @@ while: i < 6
     i := i + 1
 ```
 
-Equality is checked at every step, demonstrating repeated continuation rather than a single matching initial value.
+Each [PCG generator](../read.html?doc=html/operators/random.en.md&lang=en#scenario-pcg-repeatable-sequence) state advances once per loop iteration. After six iterations the program has obtained 12 numbers and compared them in pairs.
+
+Draw one number from `second` alone before the loop and the first pair will already refer to different positions in the sequence. We would then be testing a different question.
 
 Full example: [pcg-repeatable-sequence.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fpcg-repeatable-sequence.lm3&lang=en#line-9).
 

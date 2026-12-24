@@ -1,6 +1,6 @@
 include: "<stddef.h>"
 
-# p_e124_f (part: the block without G): example 126 (LMX_semantics.en.md:3744)
+# p_e124_f (part: the block without G): example 126 (LMX_semantics.en.md:3864)
 F:
     required: a :int 5
     return: int

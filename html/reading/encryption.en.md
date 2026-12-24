@@ -250,7 +250,9 @@ if: status != 0
     return: status
 ```
 
-`status = 0` permits further use of the plaintext. Any other result ends the operation before those bytes are used as a message.
+Notice the two lengths. Four bytes of `header` belong to the header, while the 14 bytes of `message` hold the text. The recovered text takes 14 bytes. The header remains a separate part of the [record](../read.html?doc=html/reading/binary-messages.en.md&lang=en#reading-content).
+
+Use the result only if `status = 0`. For other values the [early return](../read.html?doc=html/LMX_semantics.en.md&lang=en#early-return-example) ends the operation before any read of `plaintext`.
 
 <a id="reading-figure-5"></a>
 

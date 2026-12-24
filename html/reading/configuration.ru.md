@@ -227,9 +227,11 @@ Configuration, или config, — набор параметров работы �
 перевод [INI file — это configuration file для компьютерной…](https://en.wikipedia.org/wiki/INI_file#:~:text=An%20INI%20file%20is%20a%20configuration%20file).
 
 
-## Успешный разбор ещё не принятие
+## Какое значение примет программа
 
-Parser читает файл по синтаксическим правилам; parsing — сам разбор. Затем приложение проверяет types, диапазоны и совместимость параметров. Integer — целое число, string — текстовая строка: 10 и "10" могут требовать разной обработки. Даже целое 10 ничего не говорит о секундах или количестве попыток без договора приложения. Ошибка должна назвать поле, место и ожидаемое условие. Platform-agnostic в следующей выдержке означает, что формат применим на разных платформах; одинаковый текст при этом ещё нуждается в одинаковых правилах interpretation, его толкования.
+Программа разбора (parser) проверяет, как записана настройка. Дальше приложение выясняет, что она означает. Например, `volume = 10` можно прочитать как целое число (integer) или как строку (string) из двух цифр. Слово platform-agnostic в отрывке ниже говорит о переносимости самого формата.
+
+Для громкости выберем шкалу от 0 до 100. Тогда, прочитав `volume = 101`, программа уже может подсказать и место, и причину ошибки. Для надписи на кнопке те же три цифры вполне подошли бы.
 
 <a id="reading-connection-patterns-parsing"></a>
 
@@ -252,6 +254,15 @@ Parser читает файл по синтаксическим правилам;
 перевод [Помимо программ для Windows, этот формат могут использовать…](https://en.wikipedia.org/wiki/INI_file#:~:text=Besides%20Windows%20software%2C%20platform-agnostic%20software).
 
 
+<a id="reading-quote-4"></a>
+
+> всегда храня их внутри в виде строк
+
+перевод [всегда храня их…](https://docs.python.org/3/library/configparser.html#:~:text=always%20storing%20them%20internally%20as%20strings).
+
+Так поступает `ConfigParser` при чтении INI в Python. Для `mute = false` обычное преобразование непустой строки `bool("false")` даст `True`. Метод `getboolean` знает, что в файле означает слово `false`. При [чтении настроек](../read.html?doc=html/operators/document-config.ru.md&lang=ru#purpose-lookup) полезно проверить и значение, и способ его получения.
+
+
 ## Несколько источников дают одно значение
 
 Config layers — слои настроек из разных источников: встроенные значения, общий файл, файл пользователя и параметры запуска. Precedence определяет, какой слой побеждает при совпадении key. Порядок показывают явно и сохраняют происхождение итогового значения. Live reload обновляет настройки работающей программы: сначала разбирают и проверяют весь новый набор, затем согласованно применяют его. Так одна часть программы не успеет жить с новым набором, пока другая ещё использует старый.
@@ -266,7 +277,7 @@ Config layers — слои настроек из разных источнико
 
 Показан возможный порядок перекрытия; конкретная программа должна документировать свой.
 
-## Отсутствующий key и незаконченная запись
+## Чем пропущенный ключ отличается от незаконченной записи
 
 Default — значение, выбранное для оговорённого случая, обычно отсутствующего key. Это не то же самое, что строка `retries =` без значения: такая запись синтаксически недопустима в TOML, о чём говорит выдержка. В примерах сначала проверяется наличие retries, затем чтение integer и его диапазон. TOML table — именованная группа параметров — сохраняет эту разницу между отсутствием, ошибочным type и проверенным value. В YAML aliases, ссылки на ранее названные элементы, добавляют свои правила; один и тот же внешний вид не делает форматы взаимозаменяемыми.
 
@@ -574,6 +585,10 @@ document.config\tomlc99\toml_string_in(settings @keyName[0])
 
 3. TOML v1.0.0 — Key/Value Pair — перевод [Неуказанные значения недопустимы…](https://toml.io/en/v1.0.0#keyvalue-pair).
 
+<a id="reading-source-4"></a>
+
+4. Python — ConfigParser, Supported Datatypes — перевод [всегда храня их…](https://docs.python.org/3/library/configparser.html#:~:text=always%20storing%20them%20internally%20as%20strings).
+
 <details>
 <summary>Связанные материалы (192)</summary>
 
@@ -776,5 +791,7 @@ document.config\tomlc99\toml_string_in(settings @keyName[0])
 Wikipedia contributors: [INI file — авторы и история изменений](https://en.wikipedia.org/wiki/INI_file?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 TOML authors and contributors: [TOML v1.0.0 — Key/Value Pair](https://toml.io/en/v1.0.0). [Условия источника](https://toml.io/en/v1.0.0#keyvalue-pair).
+
+Python Software Foundation: [Python — ConfigParser, Supported Datatypes](https://docs.python.org/3/library/configparser.html). [Условия источника](https://docs.python.org/3/license.html).
 
 текст, переводы и рисунки этой страницы созданы для проекта LMX и доступны по [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). При распространении указывайте эту страницу, лицензию и собственные изменения.

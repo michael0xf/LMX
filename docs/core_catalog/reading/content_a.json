@@ -9,12 +9,12 @@
       "sections": [
         {
           "heading": {
-            "ru": "Allocation и lifetime",
+            "ru": "Выделение памяти и время жизни объекта",
             "en": "Allocation and lifetime"
           },
           "body": {
-            "ru": "Allocation — выделение участка памяти; lifetime — время, в течение которого объект существует и к нему разрешено обращаться. Объём участка измеряют в bytes. Pointer хранит адрес, по которому находят объект, но сохранённый адрес не продлевает его жизнь. Owner — часть программы, отвечающая за завершение этой жизни; ownership называют само распределение такой ответственности. В определении ниже memory management объединяет получение памяти и её последующее освобождение: обе половины относятся к одному объекту.",
-            "en": "Allocation obtains a region of memory; lifetime is the period during which an object exists and may be used. The region is measured in bytes. A pointer holds an address used to locate the object, but keeping an address does not extend its life. The owner is the part of the program responsible for ending that life; ownership describes how this responsibility is assigned. In the definition below, memory management brings allocation and later release together: both concern the same object."
+            "ru": "Для модели дерева нужно найти место. Выделение участка памяти называют allocation, а время, в течение которого объект существует и к нему можно обращаться, — lifetime. Размер участка измеряют в bytes, байтах.\n\nАдрес модели можно оставить сразу в двух очередях. Каждая хранит pointer, указатель на объект. Кто теперь вправе освободить память? Того, кто отвечает за её освобождение, называют owner, а распределение этой ответственности — ownership. В LMX этот вопрос возникает при [передаче данных между сообщениями](../read.html?doc=html/LMX_semantics.ru.md&lang=ru#memory).",
+            "en": "The tree model needs somewhere to live. Obtaining a region of memory is called allocation. The time during which the object exists and can be used is its lifetime. We measure the size of the region in bytes.\n\nTwo queues can each hold a pointer, an address that locates the same model. Who can release its memory now? The party responsible for releasing it is the owner. How a program assigns that responsibility is called ownership. In LMX this question arises when [messages exchange data](../read.html?doc=html/LMX_semantics.en.md&lang=en#memory)."
           }
         },
         {
@@ -33,8 +33,8 @@
             "en": "What changes when storage grows"
           },
           "body": {
-            "ru": "Когда array вырастает из своего участка, allocator может выделить новый и перенести элементы. Capacity — число мест, для которых выделена память; length — число значимых элементов. Данные переехали, а ранее сохранённые pointers остались прежними. Поэтому рядом с операцией роста нужны правила обновления обращений. Есть и требование к началу участка: alignment задаёт, каким числам должен быть кратен адрес. Buffer — участок для временного хранения данных — приходится выбирать с учётом размера, alignment и lifetime одновременно. На рисунке важно проследить именно адрес, а не только перенесённые значения.",
-            "en": "When an array outgrows its region, the allocator may obtain a new one and move the elements. Capacity is the number of slots for which storage has been allocated; length is the number of meaningful elements. The data has moved, while previously saved pointers still hold the old addresses. A growth operation therefore needs rules for updating references. The beginning of the region has a constraint too: alignment specifies which multiples are valid addresses. A buffer, a region used to hold data temporarily, must meet size, alignment and lifetime requirements together. In the diagram, follow the address as well as the values being moved."
+            "ru": "У [массива](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru#reading-content) из трёх моделей может быть место для четырёх. Первое число называют length, длиной, второе — capacity, вместимостью. Для пятого дерева allocator, программа, которая выдаёт память, может подобрать новый участок и перенести туда все модели.\n\nЕсли очередь запомнила адрес третьего дерева, после переезда этот адрес уже негоден. А номер 2 при отсчёте с нуля по-прежнему указывает на третью модель, пока порядок не менялся. Её новый адрес можно вычислить от нового начала массива.\n\nПри [выделении памяти](../read.html?doc=html/operators/os-memory.ru.md&lang=ru#purpose-allocation) учитывают и alignment, выравнивание. Оно задаёт, какому числу должен быть кратен начальный адрес. Для buffer, участка временного хранения, важны и размер, и выравнивание, и время жизни.",
+            "en": "An [array](../read.html?doc=html/reading/arrays-lists.en.md&lang=en#reading-content) of three models might have room for four. The first number is its length, the second its capacity. To make room for a fifth tree, the allocator, the part of the program that supplies memory, may move all the models to a new region.\n\nIf the queue stored the address of the third tree, that address is now stale. Its zero-based position, 2, still identifies the third model as long as the order has stayed the same. We can calculate its new address from the new start of the array.\n\n[Allocating memory](../read.html?doc=html/operators/os-memory.en.md&lang=en#purpose-allocation) also involves alignment, a requirement that the starting address be a multiple of a particular number. A buffer, a temporary storage region, needs the right size, alignment and lifetime."
           }
         },
         {
@@ -49,8 +49,8 @@
         },
         {
           "heading": {
-            "ru": "Место получено; данные ещё надо создать",
-            "en": "Storage obtained; data still needs to be created"
+            "ru": "Что лежит в только что выделенной памяти",
+            "en": "What is in newly allocated memory?"
           },
           "body": {
             "ru": "У array из восьми мест с тремя записями capacity равна 8, а length — 3. Получение участка само по себе не заполняет его осмысленными данными: например, документация malloc отдельно оговаривает отсутствие initialization, то есть начального заполнения. Теперь история дерева замыкается: проверить allocation, создать модель, дождаться конца всех обращений и вернуть участок тому allocator, который его выдал. Освобождение завершает lifetime, но не стирает все копии адреса.",
@@ -808,7 +808,7 @@
         {
           "id": "memory-release",
           "title": {
-            "ru": "Одна точка освобождения",
+            "ru": "Где освобождать память",
             "en": "One release point"
           },
           "lead": {
@@ -856,7 +856,7 @@
         },
         {
           "heading": {
-            "ru": "У возможности есть источник",
+            "ru": "Где описаны доступные операции",
             "en": "Every capability has a source"
           },
           "body": {
@@ -866,7 +866,7 @@
         },
         {
           "heading": {
-            "ru": "Как объявление встречается с реализацией",
+            "ru": "Как связаны объявление и реализация",
             "en": "How a declaration meets its implementation"
           },
           "body": {
@@ -876,7 +876,7 @@
         },
         {
           "heading": {
-            "ru": "Почему пять букв занимают шесть bytes",
+            "ru": "Почему пять букв занимают шесть байтов",
             "en": "Why five letters occupy six bytes"
           },
           "body": {
@@ -1654,8 +1654,8 @@
         {
           "id": "portable-c-length",
           "title": {
-            "ru": "Считаем bytes до NUL",
-            "en": "Count bytes before NUL"
+            "ru": "Сколько байтов до конца строки?",
+            "en": "How many bytes precede the terminator?"
           },
           "lead": {
             "ru": "word указывает на C string «orbit»: пять ASCII bytes и завершающий NUL byte.",
@@ -1663,8 +1663,8 @@
           },
           "code": "word :[]char \"orbit\"\ntext.ea_libc\\lmx_ea_strlen(@word[0])",
           "explanation": {
-            "ru": "Длина равна 5, хотя buffer занимает хотя бы 6 bytes. Эта операция не считает Unicode graphemes — воспринимаемые читателем символы.",
-            "en": "The length is 5 although the buffer occupies at least 6 bytes. This operation does not count Unicode graphemes, the characters perceived by a reader."
+            "ru": "Счёт останавливается перед первым нулевым байтом. Для `orbit` получим 5, хотя на строку вместе с NUL требуется 6 байтов. А если первым идёт сам NUL, длина равна нулю.\n\nУ буквы `é` в [UTF-8](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru#reading-content) может быть два байта даже при записи одним кодом `U+00E9`. Для такой строки функция вернёт 2.",
+            "en": "Counting stops before the first zero byte. For `orbit` we get 5, though storing the string with its NUL takes 6 bytes. If the very first byte is NUL, the length is zero.\n\nThe single letter `é` in [UTF-8](../read.html?doc=html/reading/unicode-text.en.md&lang=en#reading-content) takes two bytes even when written as one code point, `U+00E9`. The function returns 2 for that string."
           },
           "after_section": 3,
           "sources": [
@@ -1774,7 +1774,7 @@
         },
         {
           "heading": {
-            "ru": "Код должен договориться с вызывающим",
+            "ru": "Как вызвать сгенерированную функцию",
             "en": "Generated code must agree with its caller"
           },
           "body": {
@@ -1784,7 +1784,7 @@
         },
         {
           "heading": {
-            "ru": "Что сообщает успешная генерация",
+            "ru": "Что проверять после генерации кода",
             "en": "What successful generation establishes"
           },
           "body": {
@@ -1794,7 +1794,7 @@
         },
         {
           "heading": {
-            "ru": "Два ресурса заканчивают жизнь отдельно",
+            "ru": "Когда освобождать компилятор и готовый код",
             "en": "Two resources have separate lifetimes"
           },
           "body": {
@@ -2357,7 +2357,7 @@
         {
           "id": "jit-executables-code-size",
           "title": {
-            "ru": "Измеряем выпущенный код",
+            "ru": "Измеряем размер машинного кода",
             "en": "Measure generated code"
           },
           "lead": {
@@ -2366,8 +2366,8 @@
           },
           "code": "compiler :@code.jit\\sljit\\struct_sljit_compiler code.jit\\sljit\\sljit_create_compiler(0)\ncode.jit\\sljit\\sljit_emit_enter(compiler 0 SljitNative.MORE_SYSTEMS_SUM_SIGNATURE() 1 2 0)\ncode.jit\\sljit\\sljit_emit_return(compiler SljitNative.SLJIT_MOV() SljitNative.SLJIT_R0() 0)\ncode.jit\\sljit\\sljit_generate_code(compiler 0 0)\ncode.jit\\sljit\\sljit_get_generated_code_size(compiler)",
           "explanation": {
-            "ru": "Результат — размер сгенерированного кода в bytes. Он отличается от размера входного bytecode и от объёма всех временных структур compiler.",
-            "en": "The result is generated-code size in bytes. It differs from input bytecode size and from the size of all temporary compiler structures."
+            "ru": "После успешной генерации последний вызов сообщает, сколько байтов занимает [машинный код](../read.html?doc=html/operators/code-jit.ru.md&lang=ru#purpose-code). У двух строк, задающих вход и возврат из функции, нет заранее известного размера в байтах. Он зависит в том числе от процессора, для которого строится код.\n\nУ компилятора есть и временные данные. [Их время жизни](../read.html?doc=html/reading/memory.ru.md&lang=ru#reading-content) и объём учитывают отдельно.",
+            "en": "After successful generation the final call reports the size of the [machine code](../read.html?doc=html/operators/code-jit.en.md&lang=en#purpose-code) in bytes. The two lines requesting function entry and return have no fixed byte count. The size depends in part on the target processor.\n\nThe compiler also needs temporary data. Account for [its lifetime](../read.html?doc=html/reading/memory.en.md&lang=en#reading-content) and size separately."
           },
           "after_section": 3,
           "sources": [
@@ -2388,7 +2388,7 @@
         {
           "id": "jit-executables-workspace",
           "title": {
-            "ru": "Завершаем работу compiler",
+            "ru": "Завершаем работу компилятора",
             "en": "Finish with the compiler workspace"
           },
           "lead": {
@@ -2430,8 +2430,8 @@
             "en": "An index becomes an address"
           },
           "body": {
-            "ru": "Array — последовательность элементов одинакового размера в памяти. Index задаёт положение элемента; по нему и размеру элемента вычисляют адрес. В цитате такое обозначение элемента также называется key — ключом выбора. Для таблицы нужны два числа — row и column, номер строки и столбца. Такой упорядоченный набор чисел называется tuple; в цитате index tuple обобщает один номер на несколько измерений. Dynamic array умеет расти: length обозначает число элементов, capacity — вместимость выделенного участка. Пока запас не исчерпан, новый элемент помещается без переноса всего набора.",
-            "en": "An array is a sequence of equally sized elements in memory. An index specifies an element’s position; its address is calculated from that index and the element size. The quotation also calls this identifier a key, the value used to select an element. A table needs two numbers, a row and a column. An ordered group of numbers is a tuple; the quotation uses index tuple to generalize one position number to several dimensions. A dynamic array can grow: length counts elements, while capacity measures allocated room. Until that room is exhausted, another element fits without moving the whole collection."
+            "ru": "В простейшем array, массиве, элементы одного размера лежат подряд. Пусть первый начинается по адресу 1000 и каждый занимает четыре байта. До элемента с номером 3 надо пропустить три элемента. Его адрес равен `1000 + 3 × 4 = 1012`. Счёт начинается с нуля.\n\nНомер позиции называют index. В таблице для выбора элемента нужны row и column, номера строки и столбца. Такую упорядоченную пару называют tuple, кортежем. В цитате ниже key — это всё, что требуется для выбора элемента, включая такой набор индексов.\n\nУ растущего массива, dynamic array, есть длина (length) и вместимость (capacity). Разница между ними показывает, сколько элементов ещё поместится [до возможного переезда](../read.html?doc=html/reading/memory.ru.md&lang=ru#reading-content). Отдельный вопрос для LMX — [что происходит при копировании массива](../read.html?doc=html/LMX_semantics.ru.md&lang=ru#array-copy-reference-example).",
+            "en": "In a simple array, equal-sized elements occupy consecutive locations. Suppose the first starts at address 1000 and each takes four bytes. To reach element 3 we skip three elements. Its address is `1000 + 3 × 4 = 1012`. Counting starts at zero.\n\nA position number is an index. In a table we need both a row and a column. Such an ordered pair is a tuple. In the quotation below a key is whatever selects an element, including a tuple of indices.\n\nA dynamic array can grow. Its length counts the elements in use, its capacity the places available. The difference tells us how many elements we can add [before a possible move](../read.html?doc=html/reading/memory.en.md&lang=en#reading-content). LMX poses a separate question about [what happens when we copy an array](../read.html?doc=html/LMX_semantics.en.md&lang=en#array-copy-reference-example)."
           }
         },
         {
@@ -2440,8 +2440,8 @@
             "en": "Links instead of adjacency"
           },
           "body": {
-            "ru": "Linked list хранит элементы вместе с переходами к соседям. Tree хранит отношения parent и child — родителя и потомка, как у папок. Близость в такой структуре не требует соседства в памяти: приходится следовать по links, связям между узлами. Queue описывает порядок работы: добавлять с одного конца, получать с другого. Внутри queue может быть linked list или ring buffer, array с циклическим переходом от конца к началу. Один и тот же порядок обслуживания допускает разные устройства памяти.",
-            "en": "A linked list stores elements together with links to their neighbors. A tree stores parent and child relationships, as folders do. Nearby positions in these structures need not be adjacent in memory: access follows links between nodes. A queue specifies an order of work, adding at one end and taking from the other. Its implementation might use a linked list or a ring buffer, an array that wraps from its end to its beginning. The same service order can therefore have different memory layouts."
+            "ru": "Узлы linked list, связного списка, могут лежать далеко друг от друга. К следующему узлу ведёт link, сохранённая связь. В дереве (tree) такие связи ведут от родительской папки (parent) к дочерним (children).\n\n[Очередь](../read.html?doc=html/operators/seq.ru.md&lang=ru#purpose-queues) (queue) задаёт порядок обслуживания. Первый пришедший уйдёт первым. Для этого годится и связный список, и ring buffer — массив, в котором за последней ячейкой снова идёт первая.",
+            "en": "The nodes of a linked list can be far apart. A link stored in one node leads to its neighbour. In a tree, links can lead from a parent folder to its children.\n\nA [queue](../read.html?doc=html/operators/seq.en.md&lang=en#purpose-queues) specifies a service order. Whoever arrives first leaves first. Both a linked list and a ring buffer can provide this behaviour. In a ring buffer, the first slot of an array follows its last slot."
           }
         },
         {
@@ -3184,6 +3184,136 @@
               }
             ]
           }
+        },
+        {
+          "kind": "scene",
+          "variant": "measure_arrays_lists",
+          "example_id": "measure-arrays-lists",
+          "after_section": 0,
+          "title": {
+            "ru": "Вверху числа, внизу их индексы",
+            "en": "Values above, indices below"
+          },
+          "labels": {
+            "ru": [
+              "1",
+              "4",
+              "9",
+              "16",
+              "25",
+              "0",
+              "2",
+              "3"
+            ],
+            "en": [
+              "1",
+              "4",
+              "9",
+              "16",
+              "25",
+              "0",
+              "2",
+              "3"
+            ]
+          },
+          "caption": {
+            "ru": "Индекс считает, сколько элементов надо пропустить от начала массива. Для первого пропускать нечего, поэтому его индекс равен нулю.",
+            "en": "An index here counts entries skipped from the beginning. The first entry requires no skips, so its index is zero."
+          },
+          "scene": {
+            "elements": [
+              {
+                "op": "box",
+                "x": 0,
+                "y": 0,
+                "w": 96,
+                "h": 76,
+                "fill": 0,
+                "label": 0
+              },
+              {
+                "op": "box",
+                "x": 102,
+                "y": 0,
+                "w": 96,
+                "h": 76,
+                "fill": 0,
+                "label": 1
+              },
+              {
+                "op": "box",
+                "x": 204,
+                "y": 0,
+                "w": 96,
+                "h": 76,
+                "fill": 1,
+                "label": 2
+              },
+              {
+                "op": "box",
+                "x": 306,
+                "y": 0,
+                "w": 96,
+                "h": 76,
+                "fill": 0,
+                "label": 3
+              },
+              {
+                "op": "box",
+                "x": 408,
+                "y": 0,
+                "w": 96,
+                "h": 76,
+                "fill": 0,
+                "label": 4
+              },
+              {
+                "op": "box",
+                "x": 0,
+                "y": 90,
+                "w": 96,
+                "h": 76,
+                "fill": 2,
+                "label": 5
+              },
+              {
+                "op": "box",
+                "x": 102,
+                "y": 90,
+                "w": 96,
+                "h": 76,
+                "fill": 2,
+                "label": 0
+              },
+              {
+                "op": "box",
+                "x": 204,
+                "y": 90,
+                "w": 96,
+                "h": 76,
+                "fill": 1,
+                "label": 6
+              },
+              {
+                "op": "box",
+                "x": 306,
+                "y": 90,
+                "w": 96,
+                "h": 76,
+                "fill": 2,
+                "label": 7
+              },
+              {
+                "op": "box",
+                "x": 408,
+                "y": 90,
+                "w": 96,
+                "h": 76,
+                "fill": 2,
+                "label": 1
+              }
+            ]
+          }
         }
       ],
       "quotes": [
@@ -3220,13 +3350,30 @@
           "rights_url": "https://github.com/y-256/libdivsufsort/blob/master/LICENSE",
           "checked_at": "2026-12-15",
           "after_section": 3
+        },
+        {
+          "en": "from either side of the deque",
+          "ru": "с обоих концов очереди",
+          "source_url": "https://docs.python.org/3/library/collections.html#:~:text=from%20either%20side%20of%20the%20deque",
+          "title": "Python — collections.deque",
+          "license": "source-terms",
+          "source_kind": "documentation",
+          "author": "Python Software Foundation",
+          "rights_url": "https://docs.python.org/3/license.html",
+          "checked_at": "2026-12-24",
+          "after_section": 1,
+          "label_words": 3,
+          "note": {
+            "ru": "В Python у `deque`, двусторонней очереди, можно выбирать конец для каждой операции. Пусть в очереди стоят А и Б. Добавим В справа и заберём А слева. Если теперь вернуть А в начало, получится прежняя очередь с В в конце. Для обычной очереди достаточно двух операций из четырёх.",
+            "en": "Python’s double-ended queue, `deque`, lets us choose an end for each operation. Start with A and B, append C on the right and take A from the left. Put A back at the front and we have the original queue with C at the end. A regular queue only needs two of the four operations."
+          }
         }
       ],
       "examples": [
         {
           "id": "arrays-lists-suffix-sort",
           "title": {
-            "ru": "Сортируем начала suffixes",
+            "ru": "Строим массив суффиксов для слова «banana»",
             "en": "Sort suffix starting positions"
           },
           "lead": {
@@ -3257,7 +3404,7 @@
         {
           "id": "arrays-lists-suffix-check",
           "title": {
-            "ru": "Проверяем построенный index",
+            "ru": "Проверяем порядок суффиксов",
             "en": "Check the constructed index"
           },
           "lead": {
@@ -3315,6 +3462,30 @@
               "line": 9227
             }
           ]
+        },
+        {
+          "id": "measure-arrays-lists",
+          "title": {
+            "ru": "Почему третьему числу досталась двойка?",
+            "en": "Why does the third value have index two?"
+          },
+          "lead": {
+            "ru": "Запишем квадраты первых пяти положительных целых чисел. Прочитаем третий элемент.",
+            "en": "Store the squares of the first five positive integers. Read the third entry."
+          },
+          "code": "squares :[]int [1 4 9 16 25]\nreturn: squares[2]",
+          "explanation": {
+            "ru": "В `squares[2]` лежит 9. Сравните [выбор одного элемента и срез](../read.html?doc=html/operators/seq.ru.md&lang=ru#operator-index).",
+            "en": "The value at `squares[2]` is 9. Compare [one element with a slice](../read.html?doc=html/operators/seq.en.md&lang=en#operator-index)."
+          },
+          "after_section": 0,
+          "sources": [
+            {
+              "path": "docs/core_catalog/examples/reading_measurements.lm2",
+              "symbol": "ReadingMeasurements\\ThirdItem",
+              "line": 29
+            }
+          ]
         }
       ]
     },
@@ -3336,7 +3507,7 @@
         },
         {
           "heading": {
-            "ru": "Что считается одним key",
+            "ru": "Когда два ключа считаются одинаковыми",
             "en": "What counts as one key"
           },
           "body": {
@@ -3346,12 +3517,12 @@
         },
         {
           "heading": {
-            "ru": "Нужен ли порядок",
+            "ru": "В каком порядке обходить записи",
             "en": "Does order matter?"
           },
           "body": {
-            "ru": "Hash table обычно не обещает обход по возрастанию keys. Ordered tree — дерево, которое хранит отношения порядка, — удобно, когда нужны соседние значения или диапазон. Iterator отмечает текущее место обхода и умеет переходить дальше. Рост коллекции может переместить элементы или перестроить связи, поэтому надо знать, сохраняются ли iterators и адреса после изменения. Нельзя незаметно поменять key уже размещённой записи: её место могло быть выбрано по прежнему значению.",
-            "en": "A hash table generally does not promise traversal in increasing key order. An ordered tree, a tree maintaining ordering relationships, is useful for neighboring values or ranges. An iterator records a traversal position and can advance from it. Growth may move elements or rebuild links, so the caller needs to know whether iterators and addresses survive a change. A stored key cannot be silently changed: its position may have been selected using the old value."
+            "ru": "Пусть ворота добавляли в порядке «Юг», «Север», «Запад». По имени удобно узнать, где стоят конкретные ворота. Для вопроса «что идёт в алфавитном указателе сразу после Запада?» полезно ordered tree, дерево с заданным порядком ключей. Для журнала строительства важен третий порядок — очерёдность добавления.\n\nIterator отмечает текущее место обхода и умеет переходить дальше. При росте [таблицы](../read.html?doc=html/operators/seq.ru.md&lang=ru#purpose-hash) записи могут переместиться. Важно заранее выяснить, останутся ли действительными итератор и адрес записи. Если изменится сам ключ, запись придётся заново поместить туда, где её будут искать.",
+            "en": "Suppose we added South, North and West gates in that order. A name lets us look up one particular gate. To ask what follows North in an alphabetical index, an ordered tree, which keeps the keys in a defined order, can help. A construction log calls for yet another order, the order of insertion.\n\nAn iterator records the current position in a traversal and lets us move forward. As a [table](../read.html?doc=html/operators/seq.en.md&lang=en#purpose-hash) grows, records may move. We need to know whether an iterator and a record address remain valid. If the key itself changes, the record must be placed where a lookup will now find it."
           }
         },
         {
@@ -3366,7 +3537,7 @@
         },
         {
           "heading": {
-            "ru": "Одно сообщение, несколько кусков",
+            "ru": "Как обработать сообщение по частям",
             "en": "One message, several chunks"
           },
           "body": {
@@ -4042,13 +4213,30 @@
           "rights_url": "https://xxhash.com/#choosing-a-variant",
           "checked_at": "2026-12-15",
           "after_section": 3
+        },
+        {
+          "en": "Dictionaries preserve insertion order.",
+          "ru": "Словари сохраняют порядок вставки.",
+          "source_url": "https://docs.python.org/3/builtins/stdtypes.html#:~:text=Dictionaries%20preserve%20insertion%20order.",
+          "title": "Python — Mapping Types, dict",
+          "license": "source-terms",
+          "source_kind": "documentation",
+          "author": "Python Software Foundation",
+          "rights_url": "https://docs.python.org/3/license.html",
+          "checked_at": "2026-12-24",
+          "after_section": 2,
+          "label_words": 3,
+          "note": {
+            "ru": "Это обещание даёт конкретный тип `dict` в Python. Изменим высоту южных ворот, и они останутся первыми. Удалим запись и добавим заново — южные ворота окажутся последними. Чтобы получить [упорядоченный результат запроса](../read.html?doc=html/reading/sql.ru.md&lang=ru#reading-content), порядок задают отдельно.",
+            "en": "Python makes this promise for its `dict` type. Change the height of South gate and it stays first. Delete its entry and insert it again, and South comes last. An [ordered query result](../read.html?doc=html/reading/sql.en.md&lang=en#reading-content) calls for a separate ordering rule."
+          }
         }
       ],
       "examples": [
         {
           "id": "maps-hashes-one-shot",
           "title": {
-            "ru": "Hash трёх bytes",
+            "ru": "Вычисляем хеш трёх байтов",
             "en": "Hash three bytes"
           },
           "lead": {
@@ -4110,7 +4298,7 @@
         {
           "id": "maps-hashes-stream",
           "title": {
-            "ru": "Те же данные в двух кусках",
+            "ru": "Разделим те же данные на две части",
             "en": "The same data in two chunks"
           },
           "lead": {
@@ -4168,7 +4356,7 @@
         },
         {
           "heading": {
-            "ru": "Защищать надо всё правило",
+            "ru": "Какие действия защищать вместе",
             "en": "Protect the whole rule"
           },
           "body": {
@@ -4178,17 +4366,17 @@
         },
         {
           "heading": {
-            "ru": "Проснуться — ещё не значит получить данные",
-            "en": "Waking up does not mean data is ready"
+            "ru": "Кто забрал единственное письмо?",
+            "en": "Who took the only letter?"
           },
           "body": {
-            "ru": "Condition variable позволяет ждать изменения условия, например появления элемента в queue, очереди сообщений. Ожидающий thread освобождает mutex на время ожидания; возвращаясь, снова получает его и проверяет условие. Notification, уведомление, лишь даёт повод посмотреть: другой участник мог уже забрать элемент, а пробуждение бывает и без полезного изменения. Поэтому POSIX, стандарт системных интерфейсов, требует повторной проверки. В правила ожидания включают и остановку: иначе закрытая queue может оставить кого-то ждать навсегда.",
-            "en": "A condition variable lets a thread wait for a condition to change, such as an item appearing in a message queue. The waiting thread releases the mutex while waiting, then reacquires it before returning and checks the condition again. A notification, a signal to a waiter, is a reason to look: another participant may already have taken the item, and a wakeup may occur without a useful change. POSIX, a standard for system interfaces, therefore requires reevaluation. Waiting rules must include shutdown too, or a closed queue can leave someone waiting forever."
+            "ru": "Два работника ждут писем. Приходит одно письмо, просыпаются оба. Первый забирает его, второй видит пустой ящик. Пробуждение даёт повод проверить ящик ещё раз.\n\nДля такого ожидания служит [condition variable](../read.html?doc=html/operators/os-thread.ru.md&lang=ru#purpose-conditions), условная переменная. На время ожидания thread освобождает mutex, а перед проверкой снова захватывает его. Само условие называют predicate. В стандартных системных интерфейсах POSIX его проверяют после каждого пробуждения.\n\nПусть очередь можно закрыть, а письма из неё нужно дочитать. Тогда продолжаем ждать, пока очередь пуста и открыта. Если она пуста и закрыта, пора уходить. Для сравнения посмотрите, как [Message в LMX читает свою почту](../read.html?doc=html/LMX_semantics.ru.md&lang=ru#one-owner-one-active-turn) за один ход.",
+            "en": "Two workers are waiting for letters. One letter arrives and both wake up. The first takes it. The second finds an empty mailbox. Waking up is a reason to check the box again.\n\nA [condition variable](../read.html?doc=html/operators/os-thread.en.md&lang=en#purpose-conditions) supports this kind of wait. A thread releases the mutex while waiting and takes it again before checking. The condition being tested is the predicate. Under the POSIX system interface rules, the thread checks it after every wake-up.\n\nSuppose we can close the queue but must finish reading any letters still in it. We wait while the queue is empty and open. If it is empty and closed, we can leave. Compare [how an LMX Message reads its mail](../read.html?doc=html/LMX_semantics.en.md&lang=en#one-owner-one-active-turn) in a single turn."
           }
         },
         {
           "heading": {
-            "ru": "Atomic относится к определённому действию",
+            "ru": "Какое действие должно быть неделимым",
             "en": "Atomic describes a particular action"
           },
           "body": {
@@ -4757,7 +4945,7 @@
         {
           "id": "threads-locks-mutex",
           "title": {
-            "ru": "Открыть и закрыть protected region",
+            "ru": "Защищаем общий счётчик с помощью мьютекса",
             "en": "Enter and leave a protected region"
           },
           "lead": {
@@ -4891,13 +5079,13 @@
             "en": "Who needs a late result?"
           },
           "body": {
-            "ru": "Пользователь может закрыть окно до конца загрузки. Lifetime — срок существования объекта — поэтому становится частью ожидания: поздний callback не должен обращаться к уже уничтоженному окну. Cancellation означает отмену, но её договор нужно уточнить: прекращается сама работа или только использование результата? Queue, очередь ожидающих событий, тоже требует предела; иначе быстрая доставка при медленной обработке постепенно займёт память. Ответы на эти вопросы связывают начало операции с её завершением.",
-            "en": "The user may close the window before the download finishes. Lifetime, the period an object exists, therefore becomes part of waiting: a late callback must not access a destroyed window. Cancellation means stopping something, but its contract needs precision: does the work stop, or only the use of its result? The queue of pending events needs a limit as well, or fast arrival with slow handling will gradually consume memory. These answers connect an operation’s start to its eventual end."
+            "ru": "Пользователь выбрал фотографию А, затем Б. Первой загрузилась Б. Если оба обработчика просто меняют картинку в окне, запоздавший ответ А вернёт нас к прежнему выбору.\n\nПрисвоим запросам номера 7 и 8. Окно помнит последний номер 8. Когда придёт ответ 7, его можно оставить в памяти для будущего просмотра, а менять изображение в окне уже поздно.\n\nКак быть, если пользователь закрыл окно? Прежде чем обращаться к нему, нужно проверить его [lifetime, время жизни](../read.html?doc=html/reading/memory.ru.md&lang=ru#reading-content). Cancellation, отмена, иногда прекращает саму работу, иногда лишь снимает интерес к результату. В обоих случаях у queue, очереди событий, нужен предел. Иначе отправитель может заполнить память быстрее, чем окно успеет обработать ответы.",
+            "en": "The user chooses photo A, then B. B finishes loading first. If both handlers simply replace the picture in the window, the late reply for A takes us back to the previous choice.\n\nGive the requests numbers 7 and 8. The window remembers 8 as its latest choice. When reply 7 arrives, we can keep it for a later visit, but its turn on screen has passed.\n\nWhat if the user has closed the window? Before using it we must check its [lifetime](../read.html?doc=html/reading/memory.en.md&lang=en#reading-content), the period during which it exists. Cancellation may stop work or merely withdraw interest in the result. Either way the event queue, the list of pending events, needs a limit. Otherwise the sender may fill memory faster than the window can process replies."
           }
         },
         {
           "heading": {
-            "ru": "Loop должен снова получать управление",
+            "ru": "Когда управление вернётся к циклу событий",
             "en": "The loop must regain control"
           },
           "body": {
@@ -4907,7 +5095,7 @@
         },
         {
           "heading": {
-            "ru": "Закрытие завершает ту же историю",
+            "ru": "Что происходит при закрытии соединения",
             "en": "Closing completes the same story"
           },
           "body": {
@@ -5496,13 +5684,30 @@
           "rights_url": "https://github.com/rxi/dyad/blob/master/LICENSE",
           "checked_at": "2026-12-15",
           "after_section": 3
+        },
+        {
+          "en": "allowing other tasks to run",
+          "ru": "позволяя выполняться другим задачам",
+          "source_url": "https://docs.python.org/3/library/asyncio-task.html#:~:text=allowing%20other%20tasks%20to%20run",
+          "title": "Python — asyncio.sleep",
+          "license": "source-terms",
+          "source_kind": "documentation",
+          "author": "Python Software Foundation",
+          "rights_url": "https://docs.python.org/3/license.html",
+          "checked_at": "2026-12-24",
+          "after_section": 3,
+          "label_words": 3,
+          "note": {
+            "ru": "В Python вызов `await asyncio.sleep(0)` даёт другим задачам возможность продолжить работу. Даже с нулевой задержкой в этой строке может поменяться [состояние окна](../read.html?doc=html/reading/gui.ru.md&lang=ru#reading-content). После паузы стоит сверить номер запроса ещё раз.",
+            "en": "In Python, `await asyncio.sleep(0)` gives other tasks a chance to run. Even with a zero delay, the [window state](../read.html?doc=html/reading/gui.en.md&lang=en#reading-content) can change at this line. Check the request number again on resuming."
+          }
         }
       ],
       "examples": [
         {
           "id": "events-async-turn",
           "title": {
-            "ru": "Дать events один ход",
+            "ru": "Выполнить один проход цикла событий",
             "en": "Give events a turn"
           },
           "lead": {
@@ -5533,7 +5738,7 @@
         {
           "id": "events-async-timeout",
           "title": {
-            "ru": "Ограничить ожидание неактивного stream",
+            "ru": "Ограничить время ожидания при отсутствии данных",
             "en": "Limit waiting on an idle stream"
           },
           "lead": {
@@ -5564,7 +5769,7 @@
         {
           "id": "events-async-drain",
           "title": {
-            "ru": "Закончить после отправки накопленного",
+            "ru": "Закрыть соединение после отправки всех данных",
             "en": "Finish after draining queued output"
           },
           "lead": {
@@ -5606,8 +5811,8 @@
             "en": "A character, its number and its drawing"
           },
           "body": {
-            "ru": "Unicode — стандарт кодирования символов разных письменностей. Code point — числовая позиция в его пространстве кодов; в тексте такие номера обозначают символы. Encoding задаёт их запись в памяти: UTF-8 использует последовательности bytes, UTF-16 — 16-bit code units, единицы хранения. Font задаёт рисунки знаков, но не меняет их коды. Grapheme cluster объединяет последовательность code points в единицу для пользовательской обработки, например e и combining acute accent, отдельно записанное ударение. В выдержке repertoire означает набор символов, а scripts — письменности.",
-            "en": "Unicode is a standard for encoding characters from different writing systems. A code point is a numeric position in its code space; text uses these numbers to identify characters. An encoding specifies their storage: UTF-8 uses byte sequences, while UTF-16 uses 16-bit code units, its storage units. A font supplies character drawings without changing the codes. A grapheme cluster groups code points into a unit for user-facing processing, such as e followed by a combining acute accent stored separately. In the passage, repertoire means a character collection and scripts means writing systems."
+            "ru": "В слове `café` букву `é` можно записать одним номером `U+00E9`. Можно и двумя — `U+0065` для `e` и `U+0301` для ударения над предыдущей буквой (combining acute accent). Все три номера взяты из Unicode, общего стандарта для символов разных письменностей. Номер позиции в нём называют code point. В отрывке ниже repertoire означает набор символов, scripts — письменности.\n\nКак записать такой номер в памяти, определяет encoding, кодировка. Минимальную единицу записи называют code unit. В UTF-8 это один байт, в UTF-16 — 16 бит. В UTF-8 для первого варианта `é` нужны два байта `C3 A9`, для второго — три, `65 CC 81`. Здесь числа записаны в шестнадцатеричной системе.\n\nПользователь обычно ждёт, что нажатие стрелки передвинет курсор сразу через всю букву. Для таких операций несколько code points объединяют в grapheme cluster. А [как нарисовать эту букву](../read.html?doc=html/reading/fonts.ru.md&lang=ru#reading-content), решают с помощью шрифта (font).",
+            "en": "In `café` we can write `é` with a single number, `U+00E9`. We can also use two, `U+0065` for `e` and `U+0301` for the accent over the preceding letter (combining acute accent). All three numbers come from Unicode, a shared standard for characters across writing systems. A numbered position in it is a code point. The passage below calls the set of characters a repertoire and the writing systems scripts.\n\nAn encoding specifies how to store a number in memory. Its basic unit of storage is a code unit. In UTF-8 this is one byte, in UTF-16 it is 16 bits. In UTF-8 the first spelling of `é` takes two bytes, `C3 A9`, and the second takes three, `65 CC 81`. These numbers are in hexadecimal.\n\nWhen we press an arrow key, we usually expect the cursor to cross the whole letter in one step. A grapheme cluster groups code points for operations like this. A font helps decide [how to draw that letter](../read.html?doc=html/reading/fonts.en.md&lang=en#reading-content)."
           }
         },
         {
@@ -5622,7 +5827,7 @@
         },
         {
           "heading": {
-            "ru": "Равное написание можно привести к одной форме",
+            "ru": "Как привести разные записи одной буквы к общей форме",
             "en": "Equivalent spellings can share a form"
           },
           "body": {
@@ -6188,7 +6393,11 @@
           "author": "Unicode Consortium",
           "rights_url": "https://www.unicode.org/license.txt",
           "checked_at": "2026-12-15",
-          "after_section": 3
+          "after_section": 3,
+          "note": {
+            "ru": "Положим обе записи `é` в [словарь](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru#reading-content). Сравнение по байтам различит два ключа. Если ключи должны совпадать, приведём их [к одной форме](../read.html?doc=html/operators/text-unicode.ru.md&lang=ru#purpose-normalization) и при записи, и при поиске. Само имя можно по-прежнему показывать так, как его ввели.",
+            "en": "Put both spellings of `é` in a [dictionary](../read.html?doc=html/reading/maps-hashes.en.md&lang=en#reading-content). Byte comparison gives two keys. If the keys should match, [normalize them](../read.html?doc=html/operators/text-unicode.en.md&lang=en#purpose-normalization) both when storing and when looking up a name. We can still display the name as it was typed."
+          }
         },
         {
           "en": "equivalent strings have a unique binary representation.",
@@ -6208,7 +6417,7 @@
         {
           "id": "unicode-text-validate",
           "title": {
-            "ru": "Проверяем UTF-8 до подсчёта",
+            "ru": "Проверяем кодировку UTF-8 перед подсчётом",
             "en": "Validate UTF-8 before counting"
           },
           "lead": {
@@ -6239,7 +6448,7 @@
         {
           "id": "unicode-text-codepoints",
           "title": {
-            "ru": "Два code points, один grapheme",
+            "ru": "Две кодовые точки, одна буква",
             "en": "Two code points, one grapheme"
           },
           "lead": {
@@ -6308,7 +6517,7 @@
       "sections": [
         {
           "heading": {
-            "ru": "Pattern описывает совпадение",
+            "ru": "Как образец задаёт условия совпадения",
             "en": "A pattern describes a match"
           },
           "body": {
@@ -6318,7 +6527,7 @@
         },
         {
           "heading": {
-            "ru": "Tokens получают отношения",
+            "ru": "Как связаны части выражения",
             "en": "Tokens acquire relationships"
           },
           "body": {
@@ -6328,7 +6537,7 @@
         },
         {
           "heading": {
-            "ru": "Ошибка должна показать следующий ожидаемый шаг",
+            "ru": "Как объяснить, где разбор прервался и почему",
             "en": "An error should show the next expected step"
           },
           "body": {
@@ -6338,22 +6547,22 @@
         },
         {
           "heading": {
-            "ru": "Search находит часть строки",
+            "ru": "Поиск совпадения внутри строки",
             "en": "Search finds part of a string"
           },
           "body": {
-            "ru": "Search ищет совпадающий участок: [0-9]+ находит 42 внутри moon42. Capture group сохраняет найденную часть для последующего использования. Atomic group решает другую задачу: запрещает возврат внутрь уже законченной группы при backtracking. Эти возможности есть не у каждой engine; PCRE2 и tiny-regex-c поддерживают разные наборы. В примерах выбран tiny-regex-c: compiled pattern — подготовленное представление образца, offset — позиция совпадения от начала, length — его длина. В этих ASCII strings, строках из базовой латиницы, оба числа измеряются в bytes. C string заканчивается NUL, нулевым byte; pointer передаёт адрес места для результата.",
-            "en": "Search finds a matching region: [0-9]+ locates 42 inside moon42. A capture group records a matched part for later use. An atomic group serves a different purpose: it prevents backtracking into a group that has already completed. Not every engine supports these features; PCRE2 and tiny-regex-c offer different sets. The examples use tiny-regex-c: a compiled pattern is its prepared representation, offset is the match’s position from the start, and length is its size. In these ASCII strings, text using basic Latin characters, both numbers are measured in bytes. A C string ends with NUL, a zero byte; a pointer supplies the address of result storage."
+            "ru": "В строке `moon42` выражение `[0-9]+` находит `42`. Такой [поиск совпадения](../read.html?doc=html/operators/text-regex.ru.md&lang=ru#purpose-matching) называют search. В примерах tiny-regex-c работает с compiled pattern, подготовленным образцом. Результат задают два числа. Offset отсчитывает от начала четыре байта до первой цифры. Length сообщает, что совпали два байта. Здесь у каждого знака ASCII, в том числе у букв и цифр, ровно один байт.\n\nСтрока C (C string) заканчивается нулевым байтом NUL. Чтобы получить длину совпадения, вызывающий код даёт библиотеке pointer, адрес для записи результата.\n\nУ другой библиотеки, PCRE2, есть группы. Capture group запоминает совпавший фрагмент. При переборе вариантов (backtracking) программа может вернуться к прежнему выбору. Atomic group запрещает такой возврат внутрь уже пройденной группы. Оба свойства полезно различать, когда читаешь справку PCRE2.",
+            "en": "In `moon42` the expression `[0-9]+` finds `42`. We call this [searching for a match](../read.html?doc=html/operators/text-regex.en.md&lang=en#purpose-matching). In the examples tiny-regex-c uses a compiled pattern, one prepared for matching. Two numbers describe the result. The offset counts four bytes from the start to the first digit. The length tells us that two bytes matched. Each ASCII character here, including each letter and digit, takes one byte.\n\nA C string ends in a zero byte called NUL. To receive the match length, the caller supplies a pointer, the address where the library can write the result.\n\nAnother library, PCRE2, supports groups. A capture group remembers a matched fragment. A search can revisit an earlier choice to try alternatives, a process called backtracking. An atomic group prevents that return into a completed group. It helps to keep those properties separate when reading the PCRE2 manual."
           }
         },
         {
           "heading": {
-            "ru": "Проверка целого задаёт другой вопрос",
+            "ru": "Как проверить строку целиком",
             "en": "Whole-input checking asks another question"
           },
           "body": {
-            "ru": "Anchors закрепляют положение совпадения: в показанном простом pattern ^ и $ требуют начала и конца строки. Поэтому ^[0-9]+$ не принимает moon42. Это validation формы всего ввода. После неё остаётся смысл: помещается ли число в допустимый диапазон и подходит ли оно остальным полям? Отдельно учитывается lifetime — срок пригодности подготовленного pattern: tiny-regex-c хранит его во внутренней памяти и перезаписывает следующим compile или match. Успешное распознавание не продлевает жизнь этой памяти.",
-            "en": "Anchors constrain match position: in this simple pattern, ^ and $ require the start and end of the string. Thus ^[0-9]+$ rejects moon42. This validates the shape of the whole input. Meaning still remains: does the number fit the allowed range and agree with other fields? The prepared pattern also has a lifetime, the period it remains usable: tiny-regex-c stores it internally and overwrites it on the next compile or match. Successful recognition does not extend that storage’s life."
+            "ru": "В примере tiny-regex-c символы `^` и `$` задают начало и конец строки. Такие ограничения позиции называют anchors. Образец `^[0-9]+$` примет `42` и отклонит `moon42`. В LMX можно по отдельности спросить, [есть ли совпадение у начала или у конца](../read.html?doc=html/LMX_semantics.ru.md&lang=ru#pattern-boundary-predicates).\n\nДаже строка `999` из одних цифр может оказаться плохой настройкой, если [громкость задана в процентах](../read.html?doc=html/reading/configuration.ru.md&lang=ru#reading-content). Проверка формы — первый этап validation, проверки входных данных. Затем проверяют диапазон.\n\nУ подготовленного образца есть [срок жизни](../read.html?doc=html/reading/memory.ru.md&lang=ru#reading-content). В tiny-regex-c вызов `re_compile` заново заполняет внутреннее хранилище. Учитывайте это и при вызове `re_match`, который сам вызывает `re_compile`.",
+            "en": "In the tiny-regex-c example `^` and `$` specify the start and end of the string. Such position constraints are called anchors. The pattern `^[0-9]+$` accepts `42` and rejects `moon42`. LMX can ask separately [whether a match touches the start or the end](../read.html?doc=html/LMX_semantics.en.md&lang=en#pattern-boundary-predicates).\n\nEven `999`, all digits, can be a bad setting if [volume is a percentage](../read.html?doc=html/reading/configuration.en.md&lang=en#reading-content). Checking the shape of the input is one form of validation. Its range needs a separate check.\n\nA compiled pattern has a [lifetime](../read.html?doc=html/reading/memory.en.md&lang=en#reading-content). In tiny-regex-c each call to `re_compile` refills internal storage. Keep that in mind when calling `re_match` too, since it calls `re_compile` itself."
           }
         }
       ],
@@ -6941,13 +7150,30 @@
           "rights_url": "https://www.pcre.org/current/doc/html/pcre2pattern.html",
           "checked_at": "2026-12-15",
           "after_section": 3
+        },
+        {
+          "en": "If the whole string matches this regular expression",
+          "ru": "Если вся строка соответствует этому регулярному выражению",
+          "source_url": "https://docs.python.org/3/library/re.html#:~:text=If%20the%20whole%20string%20matches%20this%20regular%20expression",
+          "title": "Python — re.fullmatch",
+          "license": "source-terms",
+          "source_kind": "documentation",
+          "author": "Python Software Foundation",
+          "rights_url": "https://docs.python.org/3/license.html",
+          "checked_at": "2026-12-24",
+          "after_section": 4,
+          "label_words": 2,
+          "note": {
+            "ru": "В Python сравним два вызова для `p = re.compile(\"[0-9]+\")`. Вызов `p.search(\"moon42\")` найдёт цифры. Вызов `p.fullmatch(\"moon42\")` вернёт `None`, признак отсутствия совпадения. Образец остался тем же, поменялся вопрос.",
+            "en": "Compare two Python calls for `p = re.compile(\"[0-9]+\")`. The call `p.search(\"moon42\")` finds the digits. The call `p.fullmatch(\"moon42\")` returns `None`, signalling no match. We kept the pattern and changed the question."
+          }
         }
       ],
       "examples": [
         {
           "id": "patterns-parsing-compile",
           "title": {
-            "ru": "Подготовить pattern цифр",
+            "ru": "Подготовить образец для поиска цифр",
             "en": "Prepare a digit pattern"
           },
           "lead": {
@@ -7051,13 +7277,13 @@
             "en": "Small pieces form a record"
           },
           "body": {
-            "ru": "Object объединяет пары name–value, имя и значение; array сохраняет последовательность элементов. String хранит текст, number — число, boolean — true или false, а null обозначает специальное пустое значение. Из этих частей строятся вложенные objects и arrays. Serialization — запись данных в передаваемую форму; deserialization восстанавливает их представление в программе. JSON задаёт форму этой записи, но имя moons только подсказывает человеку смысл: формат сам не устанавливает, что число означает количество спутников.",
-            "en": "An object groups name–value pairs; an array preserves a sequence of elements. A string stores text, a number a numeric value, a boolean true or false, and null a special empty value. These pieces form nested objects and arrays. Serialization writes data into a transferable form; deserialization reconstructs its program representation. JSON specifies the notation, but the name moons merely suggests a meaning to a person: the format itself does not establish that the number counts satellites."
+            "ru": "Возьмём одну запись из каталога планет.\n\n`{\"name\":\"Mars\",\"moons\":2}`\n\nФигурные скобки собирают object, набор пар «имя — значение». У поля `name` значение строковое (string), у `moons` — числовое (number). Есть ещё логические значения (boolean) `true` и `false` и особое значение `null`. Несколько таких записей можно поместить в [массив](../read.html?doc=html/operators/document-json.ru.md&lang=ru#purpose-arrays) (array), сохранив их очерёдность.\n\nПреобразование данных в текст для передачи или хранения называют serialization, обратный переход — deserialization. Почему `2` означает число спутников? Об этом договорились авторы обеих программ. А как отделить одну запись от другой, если они приходят по очереди?",
+            "en": "Take one entry from a catalogue of planets.\n\n`{\"name\":\"Mars\",\"moons\":2}`\n\nThe braces enclose an object, a collection of name–value pairs. The value of `name` is a string of text, and the value of `moons` is a number. JSON also offers two logical values, the booleans `true` and `false`, and a special value `null`. Put several records into an [array](../read.html?doc=html/operators/document-json.en.md&lang=en#purpose-arrays) to preserve their order.\n\nWriting the values as text for storage or transmission is serialization. Reading them back is deserialization. Why does `2` mean a count of moons? The authors of both programs agreed on that. How will they tell the records apart if they arrive one at a time?"
           }
         },
         {
           "heading": {
-            "ru": "Прочитать, затем проверить договор",
+            "ru": "Что проверять после чтения JSON",
             "en": "Read, then check the agreement"
           },
           "body": {
@@ -7071,23 +7297,23 @@
             "en": "Written digits and the received number"
           },
           "body": {
-            "ru": "JSON сохраняет десятичную запись number, но программа выбирает собственный числовой тип. Floating-point — представление с ограниченным числом значащих цифр — может округлить большое целое, как на рисунке. Поэтому отправитель и получатель согласуют диапазон и точность. Даты, двоичные данные и связи с общими objects тоже требуют соглашений поверх JSON. Изменяя формат, полезно сохранить смысл прежних полей: новое имя не должно незаметно менять старую единицу измерения.",
-            "en": "JSON retains a number’s decimal spelling, but a program chooses its own numeric type. Floating-point, a representation with a limited number of significant digits, may round a large integer, as the diagram shows. Sender and receiver therefore agree on range and precision. Dates, binary data and references to shared objects also need conventions beyond JSON. When a format evolves, existing fields should keep their meaning: a new name should not silently change an old unit of measurement."
+            "ru": "JSON передаёт число десятичными цифрами. Программа может прочитать его как [число с плавающей точкой](../read.html?doc=html/reading/floating-point.ru.md&lang=ru#reading-content). В распространённом формате binary64 целое `9007199254740992` представимо точно, а следующее за ним `9007199254740993` при обычном округлении попадёт в ту же точку.\n\nДля номера заказа потерять единицу означает показать чужой заказ. Если номер нужен только как имя, договоримся передавать его строкой. Если с числом будут считать, согласуем диапазон и при необходимости выберем [длинные целые](../read.html?doc=html/reading/big-integers.ru.md&lang=ru#reading-content).",
+            "en": "JSON transmits a number as decimal digits. A program can read it as a [floating-point number](../read.html?doc=html/reading/floating-point.en.md&lang=en#reading-content). In the common binary64 format, `9007199254740992` is exact. The next integer, `9007199254740993`, rounds to that same value under the usual rounding rule.\n\nLosing one unit in an order number can bring up someone else’s order. If the number only serves as a name, agree to send a string. For arithmetic, agree on a range and use [big integers](../read.html?doc=html/reading/big-integers.en.md&lang=en#reading-content) if needed."
           }
         },
         {
           "heading": {
-            "ru": "Отсутствие, null и ноль различаются",
+            "ru": "Чем различаются пропущенное поле, null и ноль",
             "en": "Absence, null and zero differ"
           },
           "body": {
-            "ru": "Moons может отсутствовать, содержать null или number 0. Это три разных состояния: «не сообщено», «явно пусто» и «известный ноль» — если приложение выбрало именно такие значения. В примерах cJSON строит parse tree, дерево результата разбора, в памяти. Root — его корень; lookup ищет поле по имени. Сначала проверяют успех parsing, затем наличие и тип поля, затем диапазон. Buffer хранит исходные bytes, pointer указывает на элемент дерева, а C string с именем поля заканчивается нулевым byte. Memory leak возникает, когда выделенная дереву память больше не нужна, но не освобождена.",
-            "en": "Moons may be absent, contain null, or contain the number 0. These are three states: “not supplied,” “explicitly empty” and “known zero,” if those are the meanings the application chooses. The cJSON examples build a parse tree, the in-memory result of parsing. Its root is the top element; lookup finds a field by name. Check parsing success first, then field presence and type, then range. A buffer holds input bytes, a pointer addresses a tree element, and the field-name C string ends with a zero byte. A memory leak occurs when allocated tree storage is no longer needed but is not released."
+            "ru": "Сравните `{}`, `{\"moons\":null}` и `{\"moons\":0}`. В нашем каталоге первая запись ничего не сообщает о спутниках. Во второй автор явно оставил значение пустым. В третьей известно, что спутников нет.\n\nБиблиотека cJSON строит в памяти parse tree, дерево разбора. Поиск поля (lookup) начинается у корня (root). Сначала проверяем, удалось ли прочитать документ, затем ищем поле, проверяем [тип его значения](../read.html?doc=html/operators/document-json.ru.md&lang=ru#purpose-values) и только потом диапазон числа.\n\nВ примерах buffer хранит исходные байты, pointer указывает на элемент дерева, а имя поля передано строкой C с нулевым байтом в конце. Если после работы забыть освободить дерево, возникнет утечка памяти (memory leak).",
+            "en": "Compare `{}`, `{\"moons\":null}` and `{\"moons\":0}`. In our catalogue the first record says nothing about moons. In the second the author explicitly left the value empty. In the third we know there are no moons.\n\nThe cJSON library builds a parse tree in memory. Field lookup begins at the root of the tree. First check that the document was read successfully, then look for the field, check its [value type](../read.html?doc=html/operators/document-json.en.md&lang=en#purpose-values) and finally test the numeric range.\n\nIn the examples a buffer holds the input bytes, a pointer locates a node of the tree, and the field name is a C string ending in a zero byte. Forgetting to release the tree after use causes a memory leak."
           }
         },
         {
           "heading": {
-            "ru": "Найденное поле живёт вместе с деревом",
+            "ru": "Когда найденное поле перестаёт быть доступным",
             "en": "A found field lives with its tree"
           },
           "body": {
@@ -7587,6 +7813,23 @@
           "source_kind": "documentation",
           "checked_at": "2026-12-20",
           "label_words": 2
+        },
+        {
+          "en": "JSON is not a framed protocol",
+          "ru": "JSON не задаёт границ сообщений",
+          "source_url": "https://docs.python.org/3/library/json.html#:~:text=JSON%20is%20not%20a%20framed%20protocol",
+          "title": "Python — json.dump",
+          "license": "source-terms",
+          "source_kind": "documentation",
+          "author": "Python Software Foundation",
+          "rights_url": "https://docs.python.org/3/license.html",
+          "checked_at": "2026-12-24",
+          "after_section": 0,
+          "label_words": 3,
+          "note": {
+            "ru": "Стоит записать подряд два числа `1` и `2` без разделителя, и читатель получит одно число `12`. Для общего документа подойдёт `[1,2]`. В потоке можно договориться о длине каждой записи, как в [двоичных сообщениях](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru#reading-content).",
+            "en": "Write `1` and `2` in succession without a separator and the reader gets one number, `12`. For one document, use `[1,2]`. In a stream, we can agree to send the length of each record, as in [binary messages](../read.html?doc=html/reading/binary-messages.en.md&lang=en#reading-content)."
+          }
         }
       ],
       "examples": [
@@ -7624,7 +7867,7 @@
         {
           "id": "json-field",
           "title": {
-            "ru": "Найти поле и проверить type",
+            "ru": "Найти поле и проверить тип значения",
             "en": "Find a member and check its type"
           },
           "lead": {
@@ -7717,8 +7960,8 @@
             "en": "Data takes a transferable form"
           },
           "body": {
-            "ru": "Serialization переводит значения и связи между ними в последовательность bytes для хранения или передачи. Serializer выполняет этот перевод; deserialization восстанавливает данные на другой стороне. В рисунке эти две стороны названы encoder и decoder — кодирующая и восстанавливающая части. Простая копия памяти обычно не годится: pointer, адрес объекта, имеет смысл в своей программе, а другой процесс разместит объект иначе. Формат задаёт wire format — представление, которое действительно отправляется. В нём должны восстанавливаться числа, strings — строки текста, arrays — последовательности элементов — и вложенные записи.",
-            "en": "Serialization turns values and their relationships into bytes for storage or transfer. A serializer performs that conversion; deserialization reconstructs data at the other end. The diagram calls these parts encoder and decoder: the part that creates the representation and the part that reconstructs it. Simply copying memory is generally unsuitable: a pointer, an object’s address, makes sense in its own program, while another process will place the object elsewhere. The format defines a wire format, the representation actually transmitted. It must reconstruct numbers, strings of text, arrays of elements and nested records."
+            "ru": "Как отправить запись с именем датчика и тремя измерениями? В памяти рядом с числами может лежать pointer, адрес имени. Для другой программы такой адрес бесполезен. Ей понадобятся сами буквы и способ найти конец строки.\n\nОбговорим wire format, вид записи при передаче. Например, сначала длина строки в байтах, затем её текст в [UTF-8](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru#reading-content) и наконец три числа. В таком соглашении важно определить даже порядок байтов в числе (byte order).\n\nПревращение данных в последовательность байтов называют serialization, обратный переход — deserialization. Программу, которая готовит запись, называют serializer. На рисунке обе стороны обозначены как encoder и decoder, то есть кодирующая и восстанавливающая части. В LMX есть похожая пара операций [для записи и восстановления графа](../read.html?doc=html/LMX_semantics.ru.md&lang=ru#source-codec).",
+            "en": "How can we send a sensor name and three readings? The numbers in memory may sit beside a pointer, the address of the name. Another program has no use for that address. It needs the letters themselves and a way to find the end of the string.\n\nAgree on a wire format, the record as transmitted. We could send the string length in bytes, then its text in [UTF-8](../read.html?doc=html/reading/unicode-text.en.md&lang=en#reading-content) and finally three numbers. The agreement must specify even the order of the bytes in each number.\n\nTurning data into bytes is serialization. Recovering it is deserialization. The program that prepares the record is a serializer. The diagram calls the two sides the encoder and decoder. LMX has a similar pair of operations [for writing and restoring a graph](../read.html?doc=html/LMX_semantics.en.md&lang=en#source-codec)."
           }
         },
         {
@@ -7743,7 +7986,7 @@
         },
         {
           "heading": {
-            "ru": "Header обещает следующие значения",
+            "ru": "Сколько значений обещает заголовок",
             "en": "A header promises the following values"
           },
           "body": {
@@ -8309,13 +8552,30 @@
           "checked_at": "2026-12-20",
           "after_section": 2,
           "label_words": 2
+        },
+        {
+          "en": "Specify the exact byte order, size, and alignment.",
+          "ru": "Точно задайте порядок байтов, размер и выравнивание.",
+          "source_url": "https://docs.python.org/3/library/struct.html#:~:text=Specify%20the%20exact%20byte%20order%2C%20size%2C%20and%20alignment.",
+          "title": "Python — struct, Applications",
+          "license": "source-terms",
+          "source_kind": "documentation",
+          "author": "Python Software Foundation",
+          "rights_url": "https://docs.python.org/3/license.html",
+          "checked_at": "2026-12-24",
+          "after_section": 0,
+          "label_words": 2,
+          "note": {
+            "ru": "Пусть длина занимает два байта, а текст начинается сразу за ними, без отступа для выравнивания (alignment). Если старший байт идёт первым, `00 03` означает длину 3. Если первым идёт младший, та же пара обещает 768 байт. Расхождение обнаружится уже при чтении имени.",
+            "en": "Let the length occupy two bytes, with the text immediately after it and no padding for alignment. With the high byte first, `00 03` means a length of 3. With the low byte first, the same pair promises 768 bytes. The readers will disagree before they finish the name."
+          }
         }
       ],
       "examples": [
         {
           "id": "binary-messages-array",
           "title": {
-            "ru": "Объявить два элемента MessagePack array",
+            "ru": "Объявить массив из двух элементов в MessagePack",
             "en": "Declare two MessagePack array elements"
           },
           "lead": {
@@ -8346,7 +8606,7 @@
         {
           "id": "binary-messages-values",
           "title": {
-            "ru": "Записать два числа после header",
+            "ru": "Записать два числа после заголовка",
             "en": "Write two numbers after the header"
           },
           "lead": {
@@ -8377,7 +8637,7 @@
         {
           "id": "binary-messages-read",
           "title": {
-            "ru": "Прочитать значение ожидаемого type",
+            "ru": "Прочитать значение ожидаемого типа",
             "en": "Read a value of the expected type"
           },
           "lead": {
@@ -8425,12 +8685,12 @@
         },
         {
           "heading": {
-            "ru": "Успешный разбор ещё не принятие",
-            "en": "Successful parsing is not acceptance"
+            "ru": "Какое значение примет программа",
+            "en": "Which value will the program accept?"
           },
           "body": {
-            "ru": "Parser читает файл по синтаксическим правилам; parsing — сам разбор. Затем приложение проверяет types, диапазоны и совместимость параметров. Integer — целое число, string — текстовая строка: 10 и \"10\" могут требовать разной обработки. Даже целое 10 ничего не говорит о секундах или количестве попыток без договора приложения. Ошибка должна назвать поле, место и ожидаемое условие. Platform-agnostic в следующей выдержке означает, что формат применим на разных платформах; одинаковый текст при этом ещё нуждается в одинаковых правилах interpretation, его толкования.",
-            "en": "A parser reads the file according to syntax rules; parsing is that reading process. The application then checks types, ranges and relationships between settings. An integer is a whole number and a string is text: 10 and \"10\" may need different treatment. Even integer 10 says nothing about seconds or retry counts without the application’s agreement. An error should name the field, position and expected condition. Platform-agnostic in the next passage means usable on different platforms; identical text still needs consistent interpretation rules."
+            "ru": "Программа разбора (parser) проверяет, как записана настройка. Дальше приложение выясняет, что она означает. Например, `volume = 10` можно прочитать как целое число (integer) или как строку (string) из двух цифр. Слово platform-agnostic в отрывке ниже говорит о переносимости самого формата.\n\nДля громкости выберем шкалу от 0 до 100. Тогда, прочитав `volume = 101`, программа уже может подсказать и место, и причину ошибки. Для надписи на кнопке те же три цифры вполне подошли бы.",
+            "en": "A parser checks how a setting is written. The application then works out its meaning. For instance, `volume = 10` might yield an integer or a string of two digits. The term platform-agnostic below refers to the portability of the format itself.\n\nChoose a volume scale of 0 to 100. On reading `volume = 101`, the program can now point to the setting and explain the error. Those same three digits could make a perfectly good button label."
           }
         },
         {
@@ -8445,7 +8705,7 @@
         },
         {
           "heading": {
-            "ru": "Отсутствующий key и незаконченная запись",
+            "ru": "Чем пропущенный ключ отличается от незаконченной записи",
             "en": "A missing key and an unfinished entry"
           },
           "body": {
@@ -8944,6 +9204,23 @@
           "rights_url": "https://toml.io/en/v1.0.0#keyvalue-pair",
           "checked_at": "2026-12-15",
           "after_section": 3
+        },
+        {
+          "en": "always storing them internally as strings",
+          "ru": "всегда храня их внутри в виде строк",
+          "source_url": "https://docs.python.org/3/library/configparser.html#:~:text=always%20storing%20them%20internally%20as%20strings",
+          "title": "Python — ConfigParser, Supported Datatypes",
+          "license": "source-terms",
+          "source_kind": "documentation",
+          "author": "Python Software Foundation",
+          "rights_url": "https://docs.python.org/3/license.html",
+          "checked_at": "2026-12-24",
+          "after_section": 1,
+          "label_words": 3,
+          "note": {
+            "ru": "Так поступает `ConfigParser` при чтении INI в Python. Для `mute = false` обычное преобразование непустой строки `bool(\"false\")` даст `True`. Метод `getboolean` знает, что в файле означает слово `false`. При [чтении настроек](../read.html?doc=html/operators/document-config.ru.md&lang=ru#purpose-lookup) полезно проверить и значение, и способ его получения.",
+            "en": "This is how Python’s `ConfigParser` reads INI values. For `mute = false`, converting a nonempty string with `bool(\"false\")` yields `True`. The `getboolean` method understands the word `false` in the file. When [reading a setting](../read.html?doc=html/operators/document-config.en.md&lang=en#purpose-lookup), check both the value and how it was obtained."
+          }
         }
       ],
       "examples": [
@@ -9662,14 +9939,18 @@
           "author": "W3C XML Working Group",
           "rights_url": "https://www.w3.org/copyright/document-license/",
           "checked_at": "2026-12-15",
-          "after_section": 3
+          "after_section": 3,
+          "note": {
+            "ru": "Элемент `<title>Луна</title>` может остаться тем же самым после перехода с UTF-8 на UTF-16. Физическая запись изменится. Эту разницу можно проверить, сравнив [кодировки](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru#reading-content), а затем прочитав оба документа и сравнив тексты заголовков.",
+            "en": "The element `<title>Moon</title>` can remain the same after a change from UTF-8 to UTF-16. Its physical representation changes. Compare the [encodings](../read.html?doc=html/reading/unicode-text.en.md&lang=en#reading-content), then read both documents and compare their title text."
+          }
         }
       ],
       "examples": [
         {
           "id": "xml-child",
           "title": {
-            "ru": "Найти первый вложенный element",
+            "ru": "Найти первый вложенный элемент",
             "en": "Find the first nested element"
           },
           "lead": {
@@ -9700,7 +9981,7 @@
         {
           "id": "xml-attribute",
           "title": {
-            "ru": "Прочитать attribute найденного element",
+            "ru": "Прочитать атрибут найденного элемента",
             "en": "Read an attribute of the found element"
           },
           "lead": {
@@ -9731,7 +10012,7 @@
         {
           "id": "xml-parse-error",
           "title": {
-            "ru": "Прочитать parser diagnostic",
+            "ru": "Узнать причину ошибки разбора",
             "en": "Read the parser diagnostic"
           },
           "lead": {
@@ -9799,7 +10080,7 @@
         },
         {
           "heading": {
-            "ru": "Source text и дерево не совпадают построчно",
+            "ru": "Почему строки исходного текста не совпадают с узлами дерева",
             "en": "Source text and the tree do not match line by line"
           },
           "body": {
@@ -10295,7 +10576,11 @@
           "author": "WHATWG contributors",
           "rights_url": "https://whatwg.org/ipr-policy#copyrights",
           "checked_at": "2026-12-15",
-          "after_section": 3
+          "after_section": 3,
+          "note": {
+            "ru": "Пусть внутри `article` идут `h1` и `p`, а внутри `h1` — `em`. При [обходе дерева](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru#reading-content) выпишем только элементы. Получится `article, h1, em, p`. Мы закончили заголовок со всем его содержимым, прежде чем перейти к абзацу.",
+            "en": "Suppose `article` contains `h1` followed by `p`, with `em` inside `h1`. Record just the elements in a [tree traversal](../read.html?doc=html/reading/arrays-lists.en.md&lang=en#reading-content). We get `article, h1, em, p`. We finish the heading and everything inside it before moving on to the paragraph."
+          }
         }
       ],
       "examples": [
@@ -10333,7 +10618,7 @@
         {
           "id": "html-dom-tag",
           "title": {
-            "ru": "Распознать имя HTML tag",
+            "ru": "Распознать имя тега HTML",
             "en": "Recognize an HTML tag name"
           },
           "lead": {
@@ -10364,7 +10649,7 @@
         {
           "id": "html-dom-tree-lifetime",
           "title": {
-            "ru": "Закончить работу с HTML tree",
+            "ru": "Освободить дерево HTML",
             "en": "Finish with the HTML tree"
           },
           "lead": {
@@ -10412,7 +10697,7 @@
         },
         {
           "heading": {
-            "ru": "Dialect определяет возможности",
+            "ru": "Что зависит от варианта Markdown",
             "en": "The dialect determines the features"
           },
           "body": {
@@ -11004,14 +11289,18 @@
           "author": "John MacFarlane and CommonMark contributors",
           "rights_url": "https://creativecommons.org/licenses/by-sa/4.0/",
           "checked_at": "2026-12-15",
-          "after_section": 3
+          "after_section": 3,
+          "note": {
+            "ru": "Сравните `# Луна` и `#Луна`. В первом случае после решётки есть пробел и CommonMark распознаёт заголовок. Во втором получится обычный абзац. Если оглавление пропустило строку, посмотрите, какой [узел разметки](../read.html?doc=html/operators/document-markup.ru.md&lang=ru#purpose-nodes) получился при разборе.",
+            "en": "Compare `# Moon` with `#Moon`. A space follows the hash in the first case and CommonMark recognizes a heading. The second gives an ordinary paragraph. If a line is missing from a table of contents, inspect the [markup node](../read.html?doc=html/operators/document-markup.en.md&lang=en#purpose-nodes) produced by the parser."
+          }
         }
       ],
       "examples": [
         {
           "id": "markdown-emphasis",
           "title": {
-            "ru": "Вывести emphasis",
+            "ru": "Как выделенное слово выглядит в HTML",
             "en": "Render emphasis"
           },
           "lead": {
@@ -11141,7 +11430,7 @@
         },
         {
           "heading": {
-            "ru": "Point задаёт измерение страницы",
+            "ru": "Как измеряют страницу в пунктах",
             "en": "A point provides a page measurement"
           },
           "body": {
@@ -11848,8 +12137,8 @@
           },
           "code": "pdf :@document.pdf\\pdfgen\\struct_pdf_doc document.pdf\\pdfgen\\pdf_create(200 100 0)\npage :@document.pdf\\pdfgen\\struct_pdf_object document.pdf\\pdfgen\\pdf_append_page(pdf)\ndocument.pdf\\pdfgen\\pdf_add_line(pdf page 50.0 40.0 150.0 40.0 2.0 PdfgenNative.PDF_BLACK())",
           "explanation": {
-            "ru": "Получается горизонтальный отрезок длиной 100 points и толщиной 2 points. Оба конца имеют одинаковый y = 40.",
-            "en": "This draws a horizontal line 100 points long and 2 points thick. Both endpoints have y = 40."
+            "ru": "У обоих концов `y = 40`, поэтому [отрезок](../read.html?doc=html/operators/document-pdf.ru.md&lang=ru#purpose-drawing) горизонтальный. Его длина равна `150 − 50 = 100` пунктам, ровно половине ширины страницы. До каждого бокового края остаётся по 50 пунктов. Параметр `2.0` задаёт толщину линии.",
+            "en": "Both ends have `y = 40`, so the [line segment](../read.html?doc=html/operators/document-pdf.en.md&lang=en#purpose-drawing) is horizontal. Its length is `150 − 50 = 100` points, exactly half the page width. Each endpoint is 50 points from the nearer side of the page. The `2.0` argument sets the line thickness."
           },
           "after_section": 3,
           "sources": [
@@ -11870,7 +12159,7 @@
         {
           "id": "pdf-print-save",
           "title": {
-            "ru": "Записать подготовленный document",
+            "ru": "Сохранить готовый документ",
             "en": "Save the prepared document"
           },
           "lead": {
@@ -11918,7 +12207,7 @@
         },
         {
           "heading": {
-            "ru": "Formula связывает исходные данные с результатом",
+            "ru": "Как формула связывает данные и результат",
             "en": "A formula connects inputs to a result"
           },
           "body": {
@@ -11928,17 +12217,17 @@
         },
         {
           "heading": {
-            "ru": "Workbook хранит больше одной сетки",
+            "ru": "Что хранит книга помимо самих ячеек",
             "en": "A workbook holds more than one grid"
           },
           "body": {
-            "ru": "XLSX — формат spreadsheet в семействе Office Open XML — упаковывает связанные XML parts, отдельные файлы разметки, вместе со styles и другими ресурсами. XML обозначает структуру именованными элементами. CSV (comma-separated values) передаёт гораздо более простую таблицу текстовых полей с разделителями и обычно не сохраняет формулы, оформление и несколько worksheets как одну книгу. Перед обменом выбирают, что требуется: values, formulas, внешний вид или всё вместе. Открытие результата проверяет то, чего не видно по одному факту записи файла.",
-            "en": "XLSX, the spreadsheet format in Office Open XML, packages related XML parts, individual markup files, with styles and other resources. XML represents structure through named elements. CSV (comma-separated values) transfers a much simpler table of delimited text fields and generally does not retain formulas, formatting and several worksheets as one workbook. Before exchanging files, decide what is needed: values, formulas, appearance or all of them. Opening the result checks things that successful file writing alone cannot show."
+            "ru": "XLSX хранит книгу в виде [архива](../read.html?doc=html/reading/archives.ru.md&lang=ru#reading-content). Внутри лежат связанные друг с другом файлы [XML](../read.html?doc=html/reading/xml.ru.md&lang=ru#reading-content), в которых именованные элементы описывают листы, оформление и другие части книги. Этот способ записи относится к семейству Office Open XML.\n\nЧтобы передать только значения одного листа, часто хватает CSV (comma-separated values), текстовых полей с разделителями. Проверим, что потеряется при таком обмене. Пусть в ячейке стояла формула `=2*3`. Если передать только результат `6`, его можно будет прочитать, но восстановить множители по нему уже нельзя.",
+            "en": "XLSX stores a workbook in an [archive](../read.html?doc=html/reading/archives.en.md&lang=en#reading-content). Inside, linked [XML](../read.html?doc=html/reading/xml.en.md&lang=en#reading-content) files use named elements to describe worksheets, styles and other parts of the book. This representation belongs to the Office Open XML family.\n\nTo send just the values of a single sheet, CSV (comma-separated values), a format of delimited text fields, is often enough. Try to work out what gets lost. Suppose a cell held the formula `=2*3`. Send just the result, `6`, and we can read it back but can no longer recover the original factors."
           }
         },
         {
           "heading": {
-            "ru": "Пустая cell всё ещё имеет координату",
+            "ru": "У пустой ячейки тоже есть адрес",
             "en": "An empty cell still has a coordinate"
           },
           "body": {
@@ -12595,13 +12884,30 @@
           "rights_url": "https://brechtsanders.github.io/xlsxio/",
           "checked_at": "2026-12-15",
           "after_section": 3
+        },
+        {
+          "en": "is returned as a list of strings",
+          "ru": "возвращается в виде списка строк",
+          "source_url": "https://docs.python.org/3/library/csv.html#:~:text=is%20returned%20as%20a%20list%20of%20strings",
+          "title": "Python — csv.reader",
+          "license": "source-terms",
+          "source_kind": "documentation",
+          "author": "Python Software Foundation",
+          "rights_url": "https://docs.python.org/3/license.html",
+          "checked_at": "2026-12-24",
+          "after_section": 2,
+          "label_words": 3,
+          "note": {
+            "ru": "Так [читается строка таблицы](../read.html?doc=html/operators/document-table.ru.md&lang=ru#purpose-reading) в Python при обычных настройках `csv.reader`. Для строки `007,6` это удобно. Первый столбец — код товара, и ведущие нули нужны. Второй — количество, его можно преобразовать в число для подсчёта суммы.",
+            "en": "That is how Python’s `csv.reader` [reads a table row](../read.html?doc=html/operators/document-table.en.md&lang=en#purpose-reading) with its default settings. Consider `007,6`. The first column holds a product code and we want its leading zeros. The second is a quantity that we can convert to a number for summation."
+          }
         }
       ],
       "examples": [
         {
           "id": "spreadsheets-next-row",
           "title": {
-            "ru": "Перейти к очередной row",
+            "ru": "Перейти к следующей строке",
             "en": "Advance to the next row"
           },
           "lead": {
@@ -12632,7 +12938,7 @@
         {
           "id": "spreadsheets-integer-cell",
           "title": {
-            "ru": "Прочитать integer из текущей row",
+            "ru": "Прочитать целое число из текущей строки",
             "en": "Read an integer from the current row"
           },
           "lead": {
@@ -12711,7 +13017,7 @@
       "sections": [
         {
           "heading": {
-            "ru": "Lossless: вернуть исходные данные",
+            "ru": "Когда исходные данные нужно восстановить без потерь",
             "en": "Lossless: recovering the original data"
           },
           "body": {
@@ -12721,7 +13027,7 @@
         },
         {
           "heading": {
-            "ru": "Lossy: какие детали можно потерять",
+            "ru": "Какими деталями можно пожертвовать при сжатии",
             "en": "Lossy: deciding which details may be lost"
           },
           "body": {
@@ -13375,7 +13681,7 @@
         {
           "id": "compression-bound",
           "title": {
-            "ru": "Оценить запас output buffer",
+            "ru": "Оценить размер буфера для результата",
             "en": "Find an output-buffer bound"
           },
           "lead": {
@@ -13406,7 +13712,7 @@
         {
           "id": "compression-compress",
           "title": {
-            "ru": "Сжать block в готовый buffer",
+            "ru": "Записать сжатый блок в подготовленный буфер",
             "en": "Compress a block into an allocated buffer"
           },
           "lead": {
@@ -13415,8 +13721,8 @@
           },
           "code": "compressed_size :int archive.lz4\\compress_default(source compressed source_size capacity)\nif: compressed_size = 0\n    return: 1",
           "explanation": {
-            "ru": "После проверки `compressed_size` сообщает фактическую длину. Сохраняют эту длину и соответствующие bytes, а не весь незаполненный хвост buffer.",
-            "en": "After the check, `compressed_size` gives the actual length. Store that length and those bytes, not the unused tail of the buffer."
+            "ru": "Пусть в [буфере](../read.html?doc=html/reading/memory.ru.md&lang=ru#reading-content) есть место для 128 байтов, а вызов вернул 73. Для записи в [архив](../read.html?doc=html/reading/archives.ru.md&lang=ru#reading-content) берём первые 73 байта. Оставшиеся 55 байтов пригодятся при следующем сжатии. При нулевом результате срабатывает показанный выше выход с ошибкой.",
+            "en": "Suppose the [buffer](../read.html?doc=html/reading/memory.en.md&lang=en#reading-content) has room for 128 bytes and the call returns 73. Write the first 73 bytes to the [archive](../read.html?doc=html/reading/archives.en.md&lang=en#reading-content). The remaining 55 bytes are spare capacity for a later operation. A zero result takes the error exit shown above."
           },
           "after_section": 3,
           "sources": [
@@ -13437,7 +13743,7 @@
         {
           "id": "compression-decompress",
           "title": {
-            "ru": "Восстановить block в ограниченном buffer",
+            "ru": "Распаковать блок в буфер заданного размера",
             "en": "Restore a block into a bounded buffer"
           },
           "lead": {
@@ -13475,7 +13781,7 @@
       "sections": [
         {
           "heading": {
-            "ru": "Из чего складывается archive",
+            "ru": "Из чего складывается архив",
             "en": "What an archive contains"
           },
           "body": {
@@ -14033,7 +14339,7 @@
         {
           "id": "archives-member",
           "title": {
-            "ru": "Объявить файл внутри tar",
+            "ru": "Указать имя и размер файла в архиве tar",
             "en": "Declare a file inside tar"
           },
           "lead": {
@@ -14064,7 +14370,7 @@
         {
           "id": "archives-payload",
           "title": {
-            "ru": "Записать обещанные bytes",
+            "ru": "Записать ровно пять байтов",
             "en": "Write the promised bytes"
           },
           "lead": {
@@ -14073,8 +14379,8 @@
           },
           "code": "tar :archive.microtar\\mtar_t\npayload :[]char \"hello\"\narchive.microtar\\mtar_open(@tar \"notes.tar\" \"w\")\narchive.microtar\\mtar_write_file_header(@tar \"moon.txt\" 5)\narchive.microtar\\mtar_write_data(@tar @payload[0] 5)",
           "explanation": {
-            "ru": "Tar дополняет запись до границы block. При извлечении вернутся только пять заявленных bytes; padding не добавляет пробелы или нули к файлу.",
-            "en": "Tar pads the entry to a block boundary. Extraction returns only the five declared bytes; padding does not add spaces or zeros to the file."
+            "ru": "Число `5` встречается дважды. В заголовке это размер файла `moon.txt`, а в вызове записи — число переданных байтов. При счёте с нуля завершающий байт NUL в [строке C](../read.html?doc=html/reading/portable-c.ru.md&lang=ru#reading-content) занимает позицию 5. В файл попадут только позиции от 0 до 4.\n\nTar добавит заполнение до границы блока. После извлечения в файле останется ровно `hello`.",
+            "en": "The number `5` appears twice. In the header it is the size of `moon.txt`. In the write call it counts the bytes supplied. The terminating zero of the [C string](../read.html?doc=html/reading/portable-c.en.md&lang=en#reading-content) is at index 5, counting from zero. Only positions 0 through 4 enter the file.\n\nTar adds padding up to a block boundary. After extraction the file contains exactly `hello`."
           },
           "after_section": 3,
           "sources": [
@@ -14095,7 +14401,7 @@
         {
           "id": "archives-finish",
           "title": {
-            "ru": "Поставить конец archive",
+            "ru": "Обозначить конец архива",
             "en": "Mark the end of the archive"
           },
           "lead": {
@@ -14666,7 +14972,7 @@
         {
           "id": "checksums-adler",
           "title": {
-            "ru": "Начать Adler-32",
+            "ru": "Вычислить контрольную сумму Adler-32",
             "en": "Start Adler-32"
           },
           "lead": {
@@ -14697,7 +15003,7 @@
         {
           "id": "checksums-crc",
           "title": {
-            "ru": "Начать CRC-32",
+            "ru": "Проверить те же данные с помощью CRC-32",
             "en": "Start CRC-32"
           },
           "lead": {
@@ -14728,7 +15034,7 @@
         {
           "id": "checksums-combine",
           "title": {
-            "ru": "Собрать checksum из двух частей",
+            "ru": "Как объединить контрольные суммы двух частей",
             "en": "Combine checksums of two parts"
           },
           "lead": {
@@ -14737,8 +15043,8 @@
           },
           "code": "[]uchar:\n    first := [77 79]\n    second := [79 78]\nfirst_crc :archive.zlib\\uLong archive.zlib\\crc32(0 @first[0] 2)\nsecond_crc :archive.zlib\\uLong archive.zlib\\crc32(0 @second[0] 2)\narchive.zlib\\crc32_combine(first_crc second_crc 2)",
           "explanation": {
-            "ru": "Результат соответствует проверке `MOON` одним проходом. Combine учитывает порядок и длину; простое XOR двух значений не выполняет эту операцию.",
-            "en": "The result matches checking `MOON` in one pass. Combine accounts for order and length; simply XORing the two values does not perform that operation."
+            "ru": "Проверочное значение для `MOON` в zlib равно `0xD579AA5C`. Разрежем строку в другом месте — `M` и `OON`. Теперь в последний аргумент `crc32_combine` нужно передать 3. Результат останется прежним. Положение разреза изменилось, а [порядок байтов](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru#reading-content) сохранился.",
+            "en": "The zlib check value for `MOON` is `0xD579AA5C`. Split the string elsewhere, into `M` and `OON`. The last argument to `crc32_combine` must now be 3. The result stays the same. We moved the split while preserving the [sequence of bytes](../read.html?doc=html/reading/binary-messages.en.md&lang=en#reading-content)."
           },
           "after_section": 4,
           "sources": [
@@ -14776,7 +15082,7 @@
         },
         {
           "heading": {
-            "ru": "Где находятся bytes после write",
+            "ru": "Где находятся данные после вызова write",
             "en": "Where bytes are after a write"
           },
           "body": {
@@ -14796,7 +15102,7 @@
         },
         {
           "heading": {
-            "ru": "Что можно узнать из одной строки path",
+            "ru": "Что можно узнать по записи пути",
             "en": "What a path string alone can tell you"
           },
           "body": {
@@ -15299,13 +15605,30 @@
           "rights_url": "https://github.com/likle/cwalk/blob/master/LICENSE.md",
           "checked_at": "2026-12-15",
           "after_section": 3
+        },
+        {
+          "en": "If the argument is an absolute path, the previous path is ignored.",
+          "ru": "Если аргумент — абсолютный путь, предыдущий путь игнорируется.",
+          "source_url": "https://docs.python.org/3/library/pathlib.html#:~:text=If%20the%20argument%20is%20an%20absolute%20path%2C%20the%20previous%20path%20is%20ignored.",
+          "title": "Python — pathlib, Operators",
+          "license": "source-terms",
+          "source_kind": "documentation",
+          "author": "Python Software Foundation",
+          "rights_url": "https://docs.python.org/3/license.html",
+          "checked_at": "2026-12-24",
+          "after_section": 3,
+          "label_words": 1,
+          "note": {
+            "ru": "Проверим [соединение путей](../read.html?doc=html/operators/os-path.ru.md&lang=ru#purpose-compose) для имён в стиле Unix. В Python `PurePosixPath(\"/sky\") / \"moon.txt\"` даёт `/sky/moon.txt`, а `PurePosixPath(\"/sky\") / \"/moon.txt\"` даёт `/moon.txt`. Единственный знак перед именем изменил точку отсчёта. Оба пути можно получить, даже если такого файла нигде нет.",
+            "en": "Try [joining paths](../read.html?doc=html/operators/os-path.en.md&lang=en#purpose-compose) in Unix notation. In Python `PurePosixPath(\"/sky\") / \"moon.txt\"` gives `/sky/moon.txt`, while `PurePosixPath(\"/sky\") / \"/moon.txt\"` gives `/moon.txt`. A single character before the name changed the starting point. We can get both paths without the file existing anywhere."
+          }
         }
       ],
       "examples": [
         {
           "id": "files-paths-absolute",
           "title": {
-            "ru": "Распознать absolute path",
+            "ru": "Распознать абсолютный путь",
             "en": "Recognize an absolute path"
           },
           "lead": {
@@ -15336,7 +15659,7 @@
         {
           "id": "files-paths-join",
           "title": {
-            "ru": "Соединить directory и имя",
+            "ru": "Соединить путь к папке с именем файла",
             "en": "Join a directory and a name"
           },
           "lead": {
@@ -15367,7 +15690,7 @@
         {
           "id": "files-paths-normalize",
           "title": {
-            "ru": "Упростить запись path",
+            "ru": "Упростить запись пути",
             "en": "Normalize path spelling"
           },
           "lead": {
@@ -15409,8 +15732,8 @@
             "en": "A query describes a result"
           },
           "body": {
-            "ru": "Relational database организует данные в таблицы: row — одна строка записи, column — её именованное поле. Query, запрос, выбирает нужные строки и столбцы по условиям. Например, можно попросить имена всех спутников, чей радиус больше заданного числа.\n\nDatabase engine — часть системы, выполняющая запросы, — выбирает способ поиска. Index, вспомогательная поисковая структура, может сократить просмотр данных, но занимает место и обновляется при записи. Цитаты ниже описывают именно это разделение: программа называет нужный результат, а engine решает, как его получить.",
-            "en": "A relational database organises data in tables: a row is one record, and a column is a named field. A query selects the required rows and columns under conditions. For example, it can ask for the names of every moon whose radius exceeds a chosen number.\n\nThe database engine, the component executing queries, chooses a lookup strategy. An index, an auxiliary search structure, can reduce scanning but occupies space and needs updating on writes. The passages below describe this separation: the program specifies its desired result, and the engine decides how to obtain it."
+            "ru": "Relational database организует данные в таблицы: row — одна строка записи, column — её именованное поле. Query, запрос, выбирает нужные строки и столбцы по условиям. Например, можно попросить имена всех спутников, чей радиус больше заданного числа.\n\nDatabase engine — часть системы, выполняющая запросы, — выбирает способ поиска. Index, вспомогательная поисковая структура, может сократить просмотр данных, но занимает место и обновляется при записи. Цитаты ниже описывают именно это разделение: программа называет нужный результат, а engine решает, как его получить.\n\nПопросим [подготовить запрос](../read.html?doc=html/operators/db-sql.ru.md&lang=ru#purpose-statements) `SELECT name FROM moons LIMIT 1`. Что означает «первая» строка, если подходят несколько, а порядок мы не указали? В документации SQLite есть уточнение для результатов из нескольких строк без `ORDER BY`.",
+            "en": "A relational database organises data in tables: a row is one record, and a column is a named field. A query selects the required rows and columns under conditions. For example, it can ask for the names of every moon whose radius exceeds a chosen number.\n\nThe database engine, the component executing queries, chooses a lookup strategy. An index, an auxiliary search structure, can reduce scanning but occupies space and needs updating on writes. The passages below describe this separation: the program specifies its desired result, and the engine decides how to obtain it.\n\nLet us [prepare the query](../read.html?doc=html/operators/db-sql.en.md&lang=en#purpose-statements) `SELECT name FROM moons LIMIT 1`. Which row is “first” if several qualify and we gave no ordering rule? SQLite spells out the rule for multi-row results without `ORDER BY`."
           }
         },
         {
@@ -15929,13 +16252,30 @@
           "checked_at": "2026-12-20",
           "after_section": 3,
           "label_words": 2
+        },
+        {
+          "en": "the order in which the rows are returned is undefined.",
+          "ru": "порядок возврата строк не определён.",
+          "source_url": "https://www.sqlite.org/lang_select.html#:~:text=the%20order%20in%20which%20the%20rows%20are%20returned%20is%20undefined.",
+          "title": "SQLite — SELECT, The ORDER BY clause",
+          "license": "public-domain",
+          "source_kind": "documentation",
+          "author": "SQLite",
+          "rights_url": "https://www.sqlite.org/copyright.html",
+          "checked_at": "2026-12-24",
+          "after_section": 0,
+          "label_words": 2,
+          "note": {
+            "ru": "Чтобы найти самый большой спутник, запишем `SELECT name FROM moons ORDER BY radius DESC, name ASC LIMIT 1`. Сначала идёт наибольший радиус. Если радиусы равны, выбираем первое имя в порядке сравнения текста. В [сортировке массива](../read.html?doc=html/operators/seq.ru.md&lang=ru#purpose-sorting) такое же правило понадобится при равенстве двух ключей.",
+            "en": "To find the largest moon, write `SELECT name FROM moons ORDER BY radius DESC, name ASC LIMIT 1`. The largest radius comes first. For equal radii we take the first name under the text comparison rule. [Sorting an array](../read.html?doc=html/operators/seq.en.md&lang=en#purpose-sorting) needs a similar rule when two keys tie."
+          }
         }
       ],
       "examples": [
         {
           "id": "sql-prepare",
           "title": {
-            "ru": "Подготовить query с параметром",
+            "ru": "Подготовить запрос с параметром",
             "en": "Prepare a parameterized query"
           },
           "lead": {
@@ -15966,7 +16306,7 @@
         {
           "id": "sql-bind",
           "title": {
-            "ru": "Передать число отдельно от SQL",
+            "ru": "Передать значение отдельно от текста SQL-запроса",
             "en": "Pass a number separately from SQL"
           },
           "lead": {
@@ -15997,7 +16337,7 @@
         {
           "id": "sql-step",
           "title": {
-            "ru": "Получать rows до завершения",
+            "ru": "Прочитать все строки результата",
             "en": "Obtain rows until completion"
           },
           "lead": {
@@ -16035,7 +16375,7 @@
       "sections": [
         {
           "heading": {
-            "ru": "Что обещает поиск по key",
+            "ru": "Что даёт поиск по ключу",
             "en": "What lookup by key promises"
           },
           "body": {
@@ -16661,7 +17001,7 @@
         {
           "id": "key-value-argv",
           "title": {
-            "ru": "Передать command как arguments",
+            "ru": "Передать команду и ключ отдельными аргументами",
             "en": "Pass a command as arguments"
           },
           "lead": {
@@ -16692,8 +17032,8 @@
         {
           "id": "key-value-queue",
           "title": {
-            "ru": "Поставить два commands подряд",
-            "en": "Queue two commands in order"
+            "ru": "Два запроса до первого ответа",
+            "en": "Two commands before the first reply"
           },
           "lead": {
             "ru": "После успешного соединения в очередь ставятся два запроса: `GET moon:name` и `GET moon:radius`. Между ними программа не читает ответы.",
@@ -16701,8 +17041,8 @@
           },
           "code": "connection := db.redis\\hiredis\\redisConnect(\"127.0.0.1\" 6379)\nget :[]uchar [71 69 84]\nnameKey :[]uchar [109 111 111 110 58 110 97 109 101]\nradiusKey :[]uchar [109 111 111 110 58 114 97 100 105 117 115]\nfirstArgv :[2]@uchar [@get[0] @nameKey[0]]\nsecondArgv :[2]@uchar [@get[0] @radiusKey[0]]\nfirstLengths :[2]size_t [3 9]\nsecondLengths :[2]size_t [3 11]\ndb.redis\\hiredis\\redisAppendCommandArgv(connection 2 @firstArgv[0] @firstLengths[0])\ndb.redis\\hiredis\\redisAppendCommandArgv(connection 2 @secondArgv[0] @secondLengths[0])",
           "explanation": {
-            "ru": "После двух успешных appends нужны два чтения reply. Pipeline сокращает ожидание, но не обещает согласованный snapshot двух значений.",
-            "en": "Two successful appends require two reply reads. The pipeline reduces waiting but does not promise a consistent snapshot of the two values."
+            "ru": "У обоих [запросов](../read.html?doc=html/operators/db-redis.ru.md&lang=ru#purpose-commands) первое слово `GET` занимает три байта. Для второго аргумента нужны разные длины. У `moon:name` это `4 + 1 + 4 = 9`, у `moon:radius` — `4 + 1 + 6 = 11`.\n\nПосле двух успешных добавлений читаем [два ответа](../read.html?doc=html/operators/db-redis.ru.md&lang=ru#purpose-replies). Такая отправка экономит время ожидания. Между запросами значения всё ещё могут измениться.",
+            "en": "The first word `GET` takes three bytes in both [commands](../read.html?doc=html/operators/db-redis.en.md&lang=en#purpose-commands). Their second arguments need different lengths. Count `4 + 1 + 4 = 9` for `moon:name` and `4 + 1 + 6 = 11` for `moon:radius`.\n\nAfter two successful appends read [two replies](../read.html?doc=html/operators/db-redis.en.md&lang=en#purpose-replies). Sending the commands together saves waiting time. The values can still change between commands."
           },
           "after_section": 3,
           "sources": [
@@ -16723,7 +17063,7 @@
         {
           "id": "key-value-reply",
           "title": {
-            "ru": "Получить очередной reply",
+            "ru": "Получить следующий ответ",
             "en": "Receive the next reply"
           },
           "lead": {
@@ -17329,17 +17669,17 @@
         {
           "id": "document-database-find",
           "title": {
-            "ru": "Описать query и получить cursor",
+            "ru": "Задать запрос и получить курсор",
             "en": "Describe a query and obtain a cursor"
           },
           "lead": {
-            "ru": "Client обращается к MongoDB на этом компьютере (`127.0.0.1`), выбирает collection `moons` в базе `sky` и передаёт пустой filter, без условий отбора. Последние `0` не добавляют настройки.",
-            "en": "The client addresses MongoDB on this computer (`127.0.0.1`), selects collection `moons` in database `sky` and supplies an empty filter with no selection conditions. The final zeros add no settings."
+            "ru": "Драйвер MongoDB уже инициализирован. В базе `sky` открыли коллекцию `moons` и проверили полученную переменную `collection`. Подготовили пустой фильтр `filter`, который пропускает все документы. Для результата заранее отвели место `cursor` типа `@mongoc_cursor_t`.",
+            "en": "The MongoDB driver is initialised. We have opened the `moons` collection in the `sky` database and checked the resulting `collection` handle. An empty `filter` accepts every document. Declare `cursor` with type `@mongoc_cursor_t` for the result."
           },
-          "code": "db.document\\mongo_c_driver\\mongoc_init()\nclient := db.document\\mongo_c_driver\\mongoc_client_new(\"mongodb://127.0.0.1\")\ndbName :[]char \"sky\\0\"\ncollName :[]char \"moons\\0\"\ncollection := db.document\\mongo_c_driver\\mongoc_client_get_collection(client @dbName[0] @collName[0])\nfilter := document.bson\\mongo_c_driver\\bson_new()\ndb.document\\mongo_c_driver\\mongoc_collection_find_with_opts(collection filter 0 0)",
+          "code": "cursor := db.document\\mongo_c_driver\\mongoc_collection_find_with_opts(collection filter 0 0)",
           "explanation": {
-            "ru": "После проверок получается cursor. Его создание ещё не означает завершённый запрос: данные и возможная ошибка могут прийти при дальнейшем обходе.",
-            "en": "After checking results, the program obtains a cursor. Creating it does not mean the query has finished; data and possible errors can arrive during iteration."
+            "ru": "Два нуля оставляют дополнительные параметры и настройки чтения по умолчанию. Результат вызова — курсор `cursor`. Чтобы получить первый документ, нужно продвинуть курсор. Именно тогда может обнаружиться ошибка запроса. Пока курсор нужен, оставьте клиент открытым. По окончании обхода освободите курсор вызовом `mongoc_cursor_destroy`.",
+            "en": "The two zeros leave options and read preferences at their defaults. The call returns a cursor. Advance it to retrieve the first document. A query error can surface at this point. Keep the client alive for the lifetime of the cursor. Release the cursor with `mongoc_cursor_destroy` after iteration."
           },
           "after_section": 3,
           "sources": [
@@ -17360,7 +17700,7 @@
         {
           "id": "document-database-next",
           "title": {
-            "ru": "Получить следующий document",
+            "ru": "Прочитать следующий документ",
             "en": "Obtain the next document"
           },
           "lead": {
@@ -17400,8 +17740,8 @@
           },
           "code": "error :document.bson\\mongo_c_driver\\bson_error_t\ndb.document\\mongo_c_driver\\mongoc_cursor_error(cursor @error)",
           "explanation": {
-            "ru": "Если ошибки нет, результаты закончились. Если она есть, запрос не завершился нормально: уже прочитанные documents не доказывают полноту набора.",
-            "en": "Without an error, results are exhausted. With an error, the query did not finish normally; previously read documents do not establish that the set is complete."
+            "ru": "Пусть [курсор](../read.html?doc=html/operators/db-document.ru.md&lang=ru#purpose-cursor) сразу вернул `false` при попытке прочитать первый документ. Если `mongoc_cursor_error` тоже вернёт `false`, выборка пуста. При `true` причину отказа ищем в `error`.\n\nТа же проверка нужна после десятого документа. При ошибке уже полученные десять записей могут оказаться лишь частью ответа.",
+            "en": "Suppose the [cursor](../read.html?doc=html/operators/db-document.en.md&lang=en#purpose-cursor) returns `false` on the first attempt to read a document. If `mongoc_cursor_error` also returns `false`, the result is empty. If it returns `true`, look in `error` for the cause.\n\nMake the same check after the tenth document. In the event of an error, the ten records already received may be only part of the answer."
           },
           "after_section": 4,
           "sources": [
@@ -17439,7 +17779,7 @@
         },
         {
           "heading": {
-            "ru": "Зачем делить большой массив на chunks",
+            "ru": "Зачем делить большой массив на блоки",
             "en": "Why a large array is divided into chunks"
           },
           "body": {
@@ -17469,7 +17809,7 @@
         },
         {
           "heading": {
-            "ru": "Как сохранить общий договор между программами",
+            "ru": "Как две программы понимают один файл",
             "en": "How programs preserve a shared agreement"
           },
           "body": {
@@ -18102,7 +18442,7 @@
         {
           "id": "scientific-arrays-variable",
           "title": {
-            "ru": "Найти variable по имени",
+            "ru": "Найти переменную по имени",
             "en": "Find a variable by name"
           },
           "lead": {
@@ -18142,8 +18482,8 @@
           },
           "code": "file_id :int\ndocument.netcdf\\netcdf\\nc_open(\"readings.nc\" NetcdfNative.NC_NOWRITE() @file_id)\nname :[]char \"temperature\\0\"\nvariable_id :int\ndocument.netcdf\\netcdf\\nc_inq_varid(file_id @name[0] @variable_id)\nstart :[3]size_t [2 0 0]\ncount :[3]size_t [1 2 3]\noutput :[6]double\ndocument.netcdf\\netcdf\\nc_get_vara_double(file_id variable_id @start[0] @count[0] @output[0])",
           "explanation": {
-            "ru": "После успешных вызовов получен слой с time index `2`: две строки и три столбца. Чтение участка не преобразует units и само не отбрасывает missing-value markers.",
-            "en": "After successful calls, the result is the layer at time index `2`, with two rows and three columns. Selecting a region does not convert units or automatically remove missing-value markers."
+            "ru": "Начало `[2,0,0]` выбирает третий момент времени при счёте с нуля. Размер участка `[1,2,3]` даёт `1 × 2 × 3 = 6` значений. Первая точка слоя имеет [индексы](../read.html?doc=html/LMX_semantics.ru.md&lang=ru#arrays) `[2,0,0]`, последняя — `[2,1,2]`.\n\nПосле чтения ещё предстоит разобрать единицы измерения и принятые в файле обозначения пропусков.",
+            "en": "The start `[2,0,0]` selects the third time instant, counting from zero. The extent `[1,2,3]` gives `1 × 2 × 3 = 6` values. The first point in the layer has [indices](../read.html?doc=html/LMX_semantics.en.md&lang=en#arrays) `[2,0,0]`, the last `[2,1,2]`.\n\nAfter reading, we still need to interpret the units and the file’s markers for missing observations."
           },
           "after_section": 3,
           "sources": [
@@ -18164,7 +18504,7 @@
         {
           "id": "scientific-arrays-close",
           "title": {
-            "ru": "Закрыть dataset после чтения",
+            "ru": "Закрыть набор данных после чтения",
             "en": "Close the dataset after reading"
           },
           "lead": {
@@ -18232,7 +18572,7 @@
         },
         {
           "heading": {
-            "ru": "Как library продолжает обмен между вызовами",
+            "ru": "Как библиотека поддерживает обмен между вызовами",
             "en": "How a library advances communication between calls"
           },
           "body": {
@@ -18886,7 +19226,7 @@
         {
           "id": "sockets-service",
           "title": {
-            "ru": "Обслужить transport без ожидания",
+            "ru": "Проверить сетевые события без ожидания",
             "en": "Service transport without waiting"
           },
           "lead": {
@@ -18917,7 +19257,7 @@
         {
           "id": "sockets-packet",
           "title": {
-            "ru": "Собрать одно application message",
+            "ru": "Собрать одно сообщение приложения",
             "en": "Build one application message"
           },
           "lead": {
@@ -18926,8 +19266,8 @@
           },
           "code": "payload :[]uchar [80 73 78 71]\nnet.enet\\enet_packet_create(@payload[0] 4 0)",
           "explanation": {
-            "ru": "После проверки ненулевого результата packet можно передать ENet. Граница сообщения задана этой library; в обычном TCP stream её пришлось бы обозначить собственным framing.",
-            "en": "After checking for a non-null result, the packet can be handed to ENet. This library defines the message boundary; an ordinary TCP stream would need application framing."
+            "ru": "После проверки ненулевого результата пакет готов к передаче через ENet. Здесь перечислены все четыре байта `PING`. Завершающего нуля [строки C](../read.html?doc=html/reading/portable-c.ru.md&lang=ru#reading-content) среди них нет.\n\nКак различить два таких сообщения в потоке TCP? Если договориться, что каждое занимает четыре байта, после первых шести у нас будет одно полное сообщение и половина следующего. Для переменной длины нужно другое [правило разделения](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru#reading-content).",
+            "en": "Once we have checked for a non-null result, the packet is ready to send through ENet. All four bytes of `PING` are present. There is no [C string](../read.html?doc=html/reading/portable-c.en.md&lang=en#reading-content) terminator among them.\n\nHow could we distinguish two such messages in a TCP stream? If we agree that each occupies four bytes, the first six give us a complete message and half the next one. Variable lengths need another [framing rule](../read.html?doc=html/reading/binary-messages.en.md&lang=en#reading-content)."
           },
           "after_section": 3,
           "sources": [
@@ -18948,7 +19288,7 @@
         {
           "id": "sockets-send",
           "title": {
-            "ru": "Передать packet в channel",
+            "ru": "Отправить пакет по выбранному каналу",
             "en": "Queue a packet on a channel"
           },
           "lead": {
@@ -19016,7 +19356,7 @@
         },
         {
           "heading": {
-            "ru": "Какая часть ссылки отправляется в DNS",
+            "ru": "Какая часть ссылки попадает в запрос DNS",
             "en": "Which part of a link goes to DNS"
           },
           "body": {
@@ -19534,7 +19874,7 @@
         {
           "id": "names-addresses-parse-address",
           "title": {
-            "ru": "Прочитать literal IPv6 address",
+            "ru": "Прочитать адрес IPv6 из строки",
             "en": "Parse a literal IPv6 address"
           },
           "lead": {
@@ -19565,7 +19905,7 @@
         {
           "id": "names-addresses-format-address",
           "title": {
-            "ru": "Вернуть address в текстовую форму",
+            "ru": "Преобразовать адрес обратно в текст",
             "en": "Render an address as text"
           },
           "lead": {
@@ -19574,8 +19914,8 @@
           },
           "code": "address :[]uchar [0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1]\nwritten :[64]char\nnet.dns\\cares\\ares_inet_ntop(family @address[0] @written[0] 64)",
           "explanation": {
-            "ru": "Сначала проверяется результат вызова, затем читается текст. Formatter — функция записи значения в текст — может выбрать короткое написание того же адреса; нового domain name при этом не появляется.",
-            "en": "Check the call result before reading the text. A formatter, a function that writes a value as text, may choose a shorter spelling of the same address; it creates no new domain name."
+            "ru": "После успешной [записи адреса в текст](../read.html?doc=html/operators/net-dns.ru.md&lang=ru#purpose-addresses) можно получить `::1`. У строки `0:0:0:0:0:0:0:1` те же 16 байтов адреса. Прочитайте обе записи обратно и сравните полученные массивы. Обращаться за именем узла для такой проверки не требуется.",
+            "en": "After a successful [conversion to text](../read.html?doc=html/operators/net-dns.en.md&lang=en#purpose-addresses) we may get `::1`. The spelling `0:0:0:0:0:0:0:1` represents the same 16 address bytes. Parse both strings and compare the resulting arrays. This check needs no lookup of a host name."
           },
           "after_section": 3,
           "sources": [
@@ -19596,17 +19936,17 @@
         {
           "id": "names-addresses-resolve",
           "title": {
-            "ru": "Запросить addresses для name",
+            "ru": "Найти адреса узла по имени",
             "en": "Request addresses for a name"
           },
           "lead": {
-            "ru": "После инициализации `channel`, объекта c-ares для запросов, передаются имя `example.org` и service `443`, номер нужного port. `hints` задаёт условия поиска; callback и его context готовят заранее.",
-            "en": "After initialising `channel`, the c-ares object managing queries, pass the name `example.org` and service `443`, the requested port number. `hints` supplies lookup preferences; prepare the callback and its context beforehand."
+            "ru": "Возьмём открытый канал `channel` библиотеки c-ares и попросим найти адреса `example.org` для порта 443. В `hints` зададим условия поиска. Заранее подготовим функцию обратного вызова `callback` и данные `context`, с которыми она будет работать.",
+            "en": "Start with an open c-ares channel, `channel`, and look up addresses for `example.org` on port 443. Supply lookup preferences in `hints`. Prepare the callback function and its `context` data before making the call."
           },
-          "code": "channel :@net.dns\\cares\\ares_channel_t\nnet.dns\\cares\\ares_init(@channel)\nnode :[]char \"example.org\\0\"\nservice :[]char \"443\\0\"\nnet.dns\\cares\\ares_getaddrinfo(channel @node[0] @service[0] hints callback context)",
+          "code": "node :[]char \"example.org\\0\"\nservice :[]char \"443\\0\"\nnet.dns\\cares\\ares_getaddrinfo(channel @node[0] @service[0] hints callback context)",
           "explanation": {
-            "ru": "Callback может сработать сразу или при последующем обслуживании channel. Он получает результат поиска либо ошибку; при успехе список может содержать несколько адресов.",
-            "en": "The callback may run immediately or during later channel servicing. It receives lookup results or an error; a successful list may contain several addresses."
+            "ru": "Функция обратного вызова может получить ответ сразу или позже, при обработке событий канала. Она получит список адресов либо сообщение об ошибке.",
+            "en": "The callback can run immediately or later when the channel processes events. It receives a list of addresses or an error."
           },
           "after_section": 4,
           "sources": [
@@ -19634,7 +19974,7 @@
       "sections": [
         {
           "heading": {
-            "ru": "Как просьба становится request",
+            "ru": "Из чего состоит запрос HTTP",
             "en": "How a request expresses what is wanted"
           },
           "body": {
@@ -20253,7 +20593,7 @@
         {
           "id": "http-handle",
           "title": {
-            "ru": "Создать easy handle",
+            "ru": "Создать объект для запроса в libcurl",
             "en": "Create an easy handle"
           },
           "lead": {
@@ -20284,7 +20624,7 @@
         {
           "id": "http-transfer",
           "title": {
-            "ru": "Выполнить настроенный transfer",
+            "ru": "Выполнить запрос с выбранными настройками",
             "en": "Run the configured transfer"
           },
           "lead": {
@@ -20293,8 +20633,8 @@
           },
           "code": "net.curl\\curl_global_init(0)\ntransfer := net.curl\\curl_easy_init()\nnet.curl\\curl_easy_perform(transfer)",
           "explanation": {
-            "ru": "Easy interface выполняет blocking transfer: вызывающая программа ждёт возвращения функции. Затем отдельно проверяются CURLcode, HTTP status и содержимое ответа.",
-            "en": "The easy interface performs a blocking transfer: the calling program waits for the function to return. Afterwards, check CURLcode, HTTP status and response content separately."
+            "ru": "Вызов `perform` блокирует вызывающий поток до завершения передачи или ошибки. Если этот поток ещё и [обслуживает окно](../read.html?doc=html/reading/events-async.ru.md&lang=ru#reading-content), обработка следующего щелчка может задержаться.\n\nПроверим три вещи. Завершилась ли передача успешно по `CURLcode`? Какой статус вернул сервер? Что пришло в теле [ответа](../read.html?doc=html/operators/net-http.ru.md&lang=ru#purpose-messages)? При обычных настройках можно успешно получить страницу с кодом `404`.",
+            "en": "The `perform` call blocks the calling thread until the transfer finishes or fails. If the same thread [handles window events](../read.html?doc=html/reading/events-async.en.md&lang=en#reading-content), the next click may have to wait.\n\nCheck three things. Did `CURLcode` report a successful transfer? What status did the server return? What was in the [response](../read.html?doc=html/operators/net-http.en.md&lang=en#purpose-messages) body? With the usual settings we can successfully receive a page with status `404`."
           },
           "after_section": 3,
           "sources": [
@@ -20315,7 +20655,7 @@
         {
           "id": "http-cleanup",
           "title": {
-            "ru": "Освободить завершённый transfer",
+            "ru": "Освободить ресурсы после передачи",
             "en": "Release the completed transfer"
           },
           "lead": {
@@ -20393,7 +20733,7 @@
         },
         {
           "heading": {
-            "ru": "Закрытие завершает отдельную удалённую операцию",
+            "ru": "Почему закрытие файла требует ответа сервера",
             "en": "Closing completes a distinct remote operation"
           },
           "body": {
@@ -20937,8 +21277,8 @@
         {
           "id": "ssh-files-read",
           "title": {
-            "ru": "Прочитать до 1024 bytes",
-            "en": "Read up to 1024 bytes"
+            "ru": "Что вернуло чтение в буфер на 1024 байта?",
+            "en": "What came back in the 1024-byte buffer?"
           },
           "lead": {
             "ru": "`handle` обозначает уже открытый SFTP file. `buffer` предоставляет 1024 bytes: это верхний предел одного чтения, а не обещанный размер результата.",
@@ -20946,8 +21286,8 @@
           },
           "code": "buffer :[1024]char\nnet.ssh\\libssh2\\sftp_read(handle @buffer[0] 1024)",
           "explanation": {
-            "ru": "Положительный результат — фактическое число полученных bytes, ноль — конец файла. `EAGAIN` требует продолжить после готовности обмена; остальные отрицательные результаты означают ошибки.",
-            "en": "A positive result is the number of bytes actually received; zero means end of file. `EAGAIN` requires continuation when communication is ready; other negative results mean errors."
+            "ru": "Если вызов вернул 300, в [буфере](../read.html?doc=html/reading/memory.ru.md&lang=ru#reading-content) появились 300 новых байтов. Обрабатываем их и продолжаем чтение. Короткая порция сама по себе ещё не означает конец файла. Об этом сообщит ноль.\n\nПри `EAGAIN` повторяют попытку после [сигнала готовности](../read.html?doc=html/reading/events-async.ru.md&lang=ru#reading-content). Остальные отрицательные результаты означают ошибку.",
+            "en": "If the call returns 300, there are 300 new bytes in the [buffer](../read.html?doc=html/reading/memory.en.md&lang=en#reading-content). Process those bytes and keep reading. A short read alone does not establish that we reached the end of the file. A zero result does.\n\nOn `EAGAIN` try again after a [readiness notification](../read.html?doc=html/reading/events-async.en.md&lang=en#reading-content). Other negative results indicate errors."
           },
           "after_section": 3,
           "sources": [
@@ -20999,7 +21339,7 @@
         {
           "id": "ssh-files-close",
           "title": {
-            "ru": "Подтвердить закрытие remote handle",
+            "ru": "Проверить, закрылся ли удалённый файл",
             "en": "Complete closure of the remote handle"
           },
           "lead": {
@@ -21590,7 +21930,7 @@
         {
           "id": "mqtt-packet-id",
           "title": {
-            "ru": "Получить packet identifier",
+            "ru": "Получить идентификатор пакета",
             "en": "Obtain a packet identifier"
           },
           "lead": {
@@ -21599,8 +21939,8 @@
           },
           "code": "context :net.mqtt\\coremqtt\\MQTTContext_t\nnet.mqtt\\coremqtt\\MQTT_GetPacketId(@context)",
           "explanation": {
-            "ru": "Ненулевой packet identifier принадлежит текущему обмену протокола. Для длительного учёта уже выполненных команд приложение выбирает отдельный event ID.",
-            "en": "The nonzero packet identifier belongs to the current protocol exchange. Long-lived tracking of completed commands needs a separate application event ID."
+            "ru": "Ненулевой номер помогает связать [публикацию](../read.html?doc=html/operators/net-mqtt.ru.md&lang=ru#purpose-messages) с её подтверждением. Представьте, что журнал нужно читать и завтра. Для поиска команды «включить лампу» приложение может сохранить отдельный номер события вместе со временем. Так запись останется узнаваемой и после завершения обмена.",
+            "en": "The nonzero number links a [publication](../read.html?doc=html/operators/net-mqtt.en.md&lang=en#purpose-messages) to its acknowledgement. Suppose we need to read the log tomorrow. To look up the command “turn the light on”, an application can store its own event ID with the time. The entry stays identifiable after the exchange ends."
           },
           "after_section": 3,
           "sources": [
@@ -21621,7 +21961,7 @@
         {
           "id": "mqtt-publish",
           "title": {
-            "ru": "Отправить подготовленную publication",
+            "ru": "Опубликовать подготовленное сообщение",
             "en": "Send a prepared publication"
           },
           "lead": {
@@ -21652,7 +21992,7 @@
         {
           "id": "mqtt-process",
           "title": {
-            "ru": "Продолжать protocol после publish",
+            "ru": "Как продолжить обмен после публикации",
             "en": "Continue protocol processing after publishing"
           },
           "lead": {
@@ -21700,7 +22040,7 @@
         },
         {
           "heading": {
-            "ru": "Как bytes получают общий смысл",
+            "ru": "Как устройства договариваются о значении байтов",
             "en": "How bytes acquire shared meaning"
           },
           "body": {
@@ -21720,7 +22060,7 @@
         },
         {
           "heading": {
-            "ru": "Что лежит по адресу register",
+            "ru": "Что хранится в регистре",
             "en": "What a register address contains"
           },
           "body": {
@@ -22312,7 +22652,7 @@
         {
           "id": "fieldbus-registers",
           "title": {
-            "ru": "Прочитать два соседних registers",
+            "ru": "Прочитать два соседних регистра",
             "en": "Read two adjacent registers"
           },
           "lead": {
@@ -22321,8 +22661,8 @@
           },
           "code": "device :net.modbus\\nanomodbus\\nmbs_t\nregisters :[2]uint16_t\nnet.modbus\\nanomodbus\\nmbs_read_holding_registers(@device 10 2 @registers[0])",
           "explanation": {
-            "ru": "После успешного результата читается array. В учебном register map первый элемент — count, второй — capacity; реальное устройство требует собственной таблицы значений.",
-            "en": "Read the array after a successful result. In this teaching register map, the first entry is count and the second capacity; a real device needs its own value map."
+            "ru": "Вызов [читает два регистра](../read.html?doc=html/operators/net-modbus.ru.md&lang=ru#purpose-read) начиная с адреса 10. В массиве результат начинается с нуля. Значит, `registers[0]` соответствует адресу 10, а `registers[1]` — адресу 11.\n\nПо нашей учебной таблице это занятые места (count) и вместимость (capacity). Если получим 7 и 10, свободны ещё три места. Смысл регистров конкретного прибора задаёт его собственная таблица.",
+            "en": "The call [reads two registers](../read.html?doc=html/operators/net-modbus.en.md&lang=en#purpose-read) starting at address 10. The array starts at index zero. So `registers[0]` corresponds to address 10 and `registers[1]` to address 11.\n\nIn our example map these are the occupied places (count) and total places (capacity). Readings of 7 and 10 leave three places free. An actual device defines the meanings in its own map."
           },
           "after_section": 3,
           "sources": [
@@ -22374,7 +22714,7 @@
         {
           "id": "fieldbus-timeout",
           "title": {
-            "ru": "Настроить предел read wait",
+            "ru": "Ограничить время ожидания при чтении",
             "en": "Set the read-wait limit"
           },
           "lead": {
@@ -22452,7 +22792,7 @@
         },
         {
           "heading": {
-            "ru": "Как закончить работу с key",
+            "ru": "Как завершить работу с ключом",
             "en": "How to finish using a key"
           },
           "body": {
@@ -22998,7 +23338,7 @@
         {
           "id": "encryption-seal",
           "title": {
-            "ru": "Зашифровать message и связать header",
+            "ru": "Зашифровать сообщение и защитить заголовок от подмены",
             "en": "Encrypt a message and bind its header"
           },
           "lead": {
@@ -23029,7 +23369,7 @@
         {
           "id": "encryption-open",
           "title": {
-            "ru": "Принять plaintext только после проверки",
+            "ru": "Прочитать сообщение после успешной проверки",
             "en": "Accept plaintext only after verification"
           },
           "lead": {
@@ -23038,8 +23378,8 @@
           },
           "code": "key :[32]uint8_t\nnonce :[24]uint8_t\ntag :[16]uint8_t\n[]uint8_t:\n    header := [1 0 2 0]\n    message := [108 97 117 110 99 104 32 97 116 32 100 97 119 110]\n[14]uint8_t: ciphertext plaintext\ni :size_t 0\nwhile: i < 32\n    key[i] := i\n    i += 1\ni := 0\nwhile: i < 24\n    nonce[i] := 80 + i\n    i += 1\ncrypto.monocypher\\crypto_aead_lock(@ciphertext[0] @tag[0] @key[0] @nonce[0] @header[0] 4 @message[0] 14)\nstatus :int crypto.monocypher\\crypto_aead_unlock(@plaintext[0] @tag[0] @key[0] @nonce[0] @header[0] 4 @ciphertext[0] 14)\nif: status != 0\n    return: status",
           "explanation": {
-            "ru": "`status = 0` разрешает дальнейшее использование plaintext. Любой другой результат завершает операцию до чтения этих bytes как сообщения.",
-            "en": "`status = 0` permits further use of the plaintext. Any other result ends the operation before those bytes are used as a message."
+            "ru": "Посмотрите на две длины. Четыре байта `header` относятся к заголовку, 14 байтов `message` — к тексту. В восстановленном тексте будет 14 байтов. Заголовок остаётся отдельной частью [записи](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru#reading-content).\n\nПрочитать результат можно только при `status = 0`. Для остальных значений [ранний возврат](../read.html?doc=html/LMX_semantics.ru.md&lang=ru#early-return-example) завершает операцию до чтения `plaintext`.",
+            "en": "Notice the two lengths. Four bytes of `header` belong to the header, while the 14 bytes of `message` hold the text. The recovered text takes 14 bytes. The header remains a separate part of the [record](../read.html?doc=html/reading/binary-messages.en.md&lang=en#reading-content).\n\nUse the result only if `status = 0`. For other values the [early return](../read.html?doc=html/LMX_semantics.en.md&lang=en#early-return-example) ends the operation before any read of `plaintext`."
           },
           "after_section": 3,
           "sources": [
@@ -23060,7 +23400,7 @@
         {
           "id": "encryption-wipe",
           "title": {
-            "ru": "Стереть больше не нужную secret copy",
+            "ru": "Стереть ненужную копию секрета",
             "en": "Wipe an unneeded secret copy"
           },
           "lead": {
@@ -23108,7 +23448,7 @@
         },
         {
           "heading": {
-            "ru": "Какая задача у signature",
+            "ru": "Для чего нужна цифровая подпись",
             "en": "What a signature is for"
           },
           "body": {
@@ -23118,7 +23458,7 @@
         },
         {
           "heading": {
-            "ru": "Назначение и формат хранятся вместе с key",
+            "ru": "Почему важны назначение и формат ключа",
             "en": "A key’s purpose and format belong together"
           },
           "body": {
@@ -23128,7 +23468,7 @@
         },
         {
           "heading": {
-            "ru": "Что именно проверяет verify",
+            "ru": "Что можно узнать при проверке подписи",
             "en": "What verify actually checks"
           },
           "body": {
@@ -23138,7 +23478,7 @@
         },
         {
           "heading": {
-            "ru": "Как обновлять ключи без потери договора",
+            "ru": "Как согласовать смену ключей",
             "en": "Updating keys while preserving the agreement"
           },
           "body": {
@@ -23719,7 +24059,7 @@
         {
           "id": "public-key-keypair",
           "title": {
-            "ru": "Получить Ed25519 keypair из secret seed",
+            "ru": "Получить пару ключей Ed25519 из секретного начального значения",
             "en": "Derive an Ed25519 keypair from a secret seed"
           },
           "lead": {
@@ -23750,7 +24090,7 @@
         {
           "id": "public-key-sign",
           "title": {
-            "ru": "Подписать bytes без изменения message",
+            "ru": "Сохранить подпись отдельно от сообщения",
             "en": "Sign bytes without changing the message"
           },
           "lead": {
@@ -23781,7 +24121,7 @@
         {
           "id": "public-key-verify",
           "title": {
-            "ru": "Проверить signature доверенным public key",
+            "ru": "Проверить подпись доверенным открытым ключом",
             "en": "Verify with a trusted public key"
           },
           "lead": {
@@ -23790,8 +24130,8 @@
           },
           "code": "crypto.libsodium\\init()\npublicKey :[32]uchar\nsecretKey :[64]uchar\nseed :[32]uchar\ni :size_t 0\nwhile: i < 32\n    seed[i] := i\n    i += 1\ncrypto.libsodium\\crypto_sign_seed_keypair(@publicKey[0] @secretKey[0] @seed[0])\nmessage :[]uchar [77 111 111 110]\nsignature :[64]uchar\nsignatureSize :ulonglong 0\ncrypto.libsodium\\crypto_sign_detached(@signature[0] @signatureSize @message[0] 4 @secretKey[0])\ncrypto.libsodium\\crypto_sign_verify_detached(@signature[0] @message[0] 4 @publicKey[0])",
           "explanation": {
-            "ru": "Результат `0` означает успешную проверку этих bytes с данным key. Связь key с нужным владельцем приложение устанавливает отдельно.",
-            "en": "Result `0` means these bytes verify successfully with this key. The application separately establishes the key’s relationship to the intended owner."
+            "ru": "В `message` четыре байта, от `77` до последнего `110`. И при подписании, и при проверке передана длина 4. Подпись хранится отдельно, так что [длина сообщения](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru#reading-content) остаётся прежней.\n\nНулевой результат последнего вызова означает успешную проверку этих байтов с данным ключом. Связь ключа с нужным владельцем приложение устанавливает отдельно.",
+            "en": "The four bytes of `message` run from the initial `77` to the last `110`. Both signing and verification receive a length of 4. Keeping the signature separately leaves the [message length](../read.html?doc=html/reading/arrays-lists.en.md&lang=en#reading-content) unchanged.\n\nA zero result from the last call means these bytes verified with this key. The application establishes the link between the key and its intended owner separately."
           },
           "after_section": 4,
           "sources": [
@@ -23819,7 +24159,7 @@
       "sections": [
         {
           "heading": {
-            "ru": "Digest описывает конкретные bytes",
+            "ru": "Какие байты вошли в расчёт хеша",
             "en": "A digest concerns particular bytes"
           },
           "body": {
@@ -23829,7 +24169,7 @@
         },
         {
           "heading": {
-            "ru": "MAC проверяется вместе с key",
+            "ru": "Как проверить код подлинности сообщения с помощью ключа",
             "en": "A MAC is verified with a key"
           },
           "body": {
@@ -23839,7 +24179,7 @@
         },
         {
           "heading": {
-            "ru": "Какой API соответствует задаче",
+            "ru": "Как выбрать подходящий API",
             "en": "Which API matches the task"
           },
           "body": {
@@ -23859,7 +24199,7 @@
         },
         {
           "heading": {
-            "ru": "Кто разделяет ответственность за shared key",
+            "ru": "Кто отвечает за общий ключ",
             "en": "Who shares responsibility for a shared key"
           },
           "body": {
@@ -24490,7 +24830,7 @@
         {
           "id": "hash-authentication-mac",
           "title": {
-            "ru": "Добавить authentication tag",
+            "ru": "Добавить метку подлинности",
             "en": "Add an authentication tag"
           },
           "lead": {
@@ -24521,7 +24861,7 @@
         {
           "id": "hash-authentication-verify",
           "title": {
-            "ru": "Проверить tag без ручного сравнения",
+            "ru": "Поручить библиотеке проверку метки",
             "en": "Verify a tag without a manual comparison"
           },
           "lead": {
@@ -24552,7 +24892,7 @@
         {
           "id": "hash-authentication-keyed-hash",
           "title": {
-            "ru": "Получить hash для отдельной задачи",
+            "ru": "Вычислить хеш с отдельным ключом",
             "en": "Compute a hash for a separate purpose"
           },
           "lead": {
@@ -24561,8 +24901,8 @@
           },
           "code": "hashKey :[32]uchar\ni :size_t 0\nwhile: i < 32\n    hashKey[i] := 32 + i\n    i += 1\nmessage :[]uchar [77 111 111 110]\ndigest :[32]uchar\ncrypto.libsodium\\crypto_generichash(@digest[0] 32 @message[0] 4 @hashKey[0] 32)",
           "explanation": {
-            "ru": "Это keyed BLAKE2b через generic-hash API. Key, алгоритм и размер результата относятся к конкретному договору вызова; они не подменяют параметры другого MAC.",
-            "en": "This is keyed BLAKE2b through the generic-hash API. Key, algorithm and output size belong to this call’s contract and do not substitute for another MAC’s parameters."
+            "ru": "Проследите за аргументами `crypto_generichash`. Первое число 32 задаёт размер результата `digest`, число 4 — длину `message`, второе 32 — длину `hashKey`. Два равных числа отвечают за разные [массивы](../read.html?doc=html/LMX_semantics.ru.md&lang=ru#arrays).\n\nВ этом вызове используется BLAKE2b с ключом. У другого способа вычисления кода подлинности могут быть свои требования к ключу и размеру результата.",
+            "en": "Follow the arguments to `crypto_generichash`. The first 32 specifies the size of `digest`, 4 the length of `message` and the second 32 the length of `hashKey`. The two equal numbers refer to different [arrays](../read.html?doc=html/LMX_semantics.en.md&lang=en#arrays).\n\nThis call uses keyed BLAKE2b. A different message authentication algorithm may have its own requirements on key and output size."
           },
           "after_section": 4,
           "sources": [
@@ -24600,7 +24940,7 @@
         },
         {
           "heading": {
-            "ru": "Получить отдельные keys для отдельных задач",
+            "ru": "Как получить свой ключ для каждой задачи",
             "en": "Deriving separate keys for separate purposes"
           },
           "body": {
@@ -24630,7 +24970,7 @@
         },
         {
           "heading": {
-            "ru": "Сохранить параметры и убрать ненужные copies",
+            "ru": "Какие параметры сохранить и какие копии стереть",
             "en": "Keeping parameters and clearing unneeded copies"
           },
           "body": {
@@ -25282,7 +25622,7 @@
         {
           "id": "keys-randomness-random-buffer",
           "title": {
-            "ru": "Получить secret material",
+            "ru": "Заполнить буфер случайными байтами",
             "en": "Obtain secret material"
           },
           "lead": {
@@ -25313,8 +25653,8 @@
         {
           "id": "keys-randomness-uniform",
           "title": {
-            "ru": "Выбрать один из шести индексов",
-            "en": "Choose one of six indices"
+            "ru": "Индекс картинки и число на кубике",
+            "en": "Picture index and number on the die"
           },
           "lead": {
             "ru": "После инициализации library выбирается index для шести элементов. Верхняя граница `6` в `randombytes_uniform` не входит в результат.",
@@ -25322,8 +25662,8 @@
           },
           "code": "index :uint32_t random.libsodium\\randombytes_uniform(6)\nface :uint32_t (index + 1)",
           "explanation": {
-            "ru": "Возможны `0, 1, 2, 3, 4, 5`. Следующая строка прибавляет единицу и даёт обычные faces кубика от `1` до `6`.",
-            "en": "The possibilities are `0, 1, 2, 3, 4, 5`. The next line adds one to produce ordinary die faces from `1` to `6`."
+            "ru": "Проверим крайние случаи. При `index = 0` на кубике выпадает 1, при `index = 5` выпадает 6. Если рисунки всех граней сохранены в [массиве](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru#reading-content), выбирать картинку удобно по `index`, а показывать игроку число `face`.",
+            "en": "Check the endpoints. With `index = 0` the die shows 1. With `index = 5` it shows 6. If we store all six pictures in an [array](../read.html?doc=html/reading/arrays-lists.en.md&lang=en#reading-content), we can select the picture using `index` and show the player the number `face`."
           },
           "after_section": 3,
           "sources": [
@@ -25344,7 +25684,7 @@
         {
           "id": "keys-randomness-erase",
           "title": {
-            "ru": "Завершить lifetime secret buffer",
+            "ru": "Очистить буфер с секретными данными",
             "en": "End a secret buffer’s lifetime"
           },
           "lead": {
@@ -25382,7 +25722,7 @@
       "sections": [
         {
           "heading": {
-            "ru": "От bytes к печатным знакам",
+            "ru": "От байтов к печатным знакам",
             "en": "From bytes to printable characters"
           },
           "body": {
@@ -25422,7 +25762,7 @@
         },
         {
           "heading": {
-            "ru": "После decode остаётся проверить содержимое",
+            "ru": "Что проверить после декодирования",
             "en": "After decoding, the content still needs checking"
           },
           "body": {
@@ -26023,6 +26363,159 @@
               }
             ]
           }
+        },
+        {
+          "kind": "scene",
+          "variant": "measure_base64",
+          "example_id": "measure-base64",
+          "after_section": 1,
+          "title": {
+            "ru": "Hello в Base64",
+            "en": "Hello in Base64"
+          },
+          "labels": {
+            "ru": [
+              "H",
+              "e",
+              "l",
+              "o"
+            ],
+            "en": [
+              "H",
+              "e",
+              "l",
+              "o"
+            ]
+          },
+          "caption": {
+            "ru": "Первые четыре знака кодируют `Hel`, последние четыре — `lo` с заполнением. Знак `=` занимает свободное место.",
+            "en": "The first four characters encode `Hel`. The last four encode `lo` with `=` as padding."
+          },
+          "scene": {
+            "elements": [
+              {
+                "op": "text",
+                "x": 74,
+                "y": 0,
+                "width": 110,
+                "label": 0
+              },
+              {
+                "op": "text",
+                "x": 200,
+                "y": 0,
+                "width": 110,
+                "label": 1
+              },
+              {
+                "op": "text",
+                "x": 326,
+                "y": 0,
+                "width": 110,
+                "label": 2
+              },
+              {
+                "op": "text",
+                "x": 494,
+                "y": 0,
+                "width": 110,
+                "label": 2
+              },
+              {
+                "op": "text",
+                "x": 620,
+                "y": 0,
+                "width": 110,
+                "label": 3
+              },
+              {
+                "op": "box",
+                "x": 0,
+                "y": 113,
+                "w": 98,
+                "h": 85,
+                "fill": 0,
+                "value": "S"
+              },
+              {
+                "op": "box",
+                "x": 105,
+                "y": 113,
+                "w": 98,
+                "h": 85,
+                "fill": 0,
+                "value": "G"
+              },
+              {
+                "op": "box",
+                "x": 210,
+                "y": 113,
+                "w": 98,
+                "h": 85,
+                "fill": 0,
+                "value": "V"
+              },
+              {
+                "op": "box",
+                "x": 315,
+                "y": 113,
+                "w": 98,
+                "h": 85,
+                "fill": 0,
+                "value": "s"
+              },
+              {
+                "op": "box",
+                "x": 420,
+                "y": 113,
+                "w": 98,
+                "h": 85,
+                "fill": 2,
+                "value": "b"
+              },
+              {
+                "op": "box",
+                "x": 525,
+                "y": 113,
+                "w": 98,
+                "h": 85,
+                "fill": 2,
+                "value": "G"
+              },
+              {
+                "op": "box",
+                "x": 630,
+                "y": 113,
+                "w": 98,
+                "h": 85,
+                "fill": 2,
+                "value": "8"
+              },
+              {
+                "op": "box",
+                "x": 735,
+                "y": 113,
+                "w": 98,
+                "h": 85,
+                "fill": 1,
+                "value": "="
+              },
+              {
+                "op": "arrow",
+                "x1": 204,
+                "y1": 25,
+                "x2": 204,
+                "y2": 95
+              },
+              {
+                "op": "arrow",
+                "x1": 624,
+                "y1": 25,
+                "x2": 624,
+                "y2": 95
+              }
+            ]
+          }
         }
       ],
       "quotes": [
@@ -26065,7 +26558,7 @@
         {
           "id": "base64-encoded-size",
           "title": {
-            "ru": "Вычислить размер output buffer",
+            "ru": "Рассчитать размер буфера для результата",
             "en": "Compute output-buffer size"
           },
           "lead": {
@@ -26074,8 +26567,8 @@
           },
           "code": "input :[]uchar [77 97 110]\ncrypto.libsodium\\base64_encoded_len(3 1)",
           "explanation": {
-            "ru": "Результат равен пяти: четыре characters и завершающий NUL. Это capacity output buffer; длина передаваемого текста равна четырём.",
-            "en": "The result is five: four characters and a terminating NUL. This is output-buffer capacity; the transmitted text length is four."
+            "ru": "Из трёх байтов `Man` получатся четыре знака `TWFu`. В [строке C](../read.html?doc=html/reading/portable-c.ru.md&lang=ru#reading-content) для них нужны позиции с 0 по 3, а для завершающего NUL ещё одна позиция. Поэтому функция вернёт 5. По сети достаточно передать четыре знака, если длина текста уже известна получателю.",
+            "en": "The three bytes of `Man` give four characters, `TWFu`. In a [C string](../read.html?doc=html/reading/portable-c.en.md&lang=en#reading-content) these occupy positions 0 to 3 and the final NUL takes one more place. That is why the function returns 5. Sending just four characters suffices if the recipient already knows the text length."
           },
           "after_section": 3,
           "sources": [
@@ -26096,7 +26589,7 @@
         {
           "id": "base64-encode",
           "title": {
-            "ru": "Записать Man как TWFu",
+            "ru": "Как из «Man» получается «TWFu»",
             "en": "Encode Man as TWFu"
           },
           "lead": {
@@ -26127,7 +26620,7 @@
         {
           "id": "base64-decode",
           "title": {
-            "ru": "Получить исходные bytes и их длину",
+            "ru": "Восстановить исходные байты и узнать их количество",
             "en": "Obtain original bytes and their length"
           },
           "lead": {
@@ -26152,6 +26645,30 @@
               "path": "docs/core_catalog/bindings/crypto.lm2",
               "symbol": "crypto\\libsodium\\base642bin",
               "line": 9146
+            }
+          ]
+        },
+        {
+          "id": "measure-base64",
+          "title": {
+            "ru": "Сколько знаков займут пять байтов?",
+            "en": "How many characters encode five bytes?"
+          },
+          "lead": {
+            "ru": "Возьмём Base64 с заполнением до полной четвёрки. Каждой тройке входных байтов, даже неполной, соответствуют четыре знака.",
+            "en": "Use padded Base64. Each input group of three bytes, even an incomplete final group, produces four characters."
+          },
+          "code": "bytes :int 5\ngroups :int (bytes + 2) / 3\nreturn: groups * 4",
+          "explanation": {
+            "ru": "У слова `Hello` пять байтов. Целочисленное деление `(5 + 2) / 3` даёт две группы. На выходе восемь знаков.",
+            "en": "The word `Hello` occupies five bytes. Integer division `(5 + 2) / 3` gives two groups and the output takes eight characters."
+          },
+          "after_section": 1,
+          "sources": [
+            {
+              "path": "docs/core_catalog/examples/reading_measurements.lm2",
+              "symbol": "ReadingMeasurements\\BaseLength",
+              "line": 46
             }
           ]
         }

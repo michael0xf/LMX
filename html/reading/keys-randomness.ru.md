@@ -90,7 +90,7 @@ Entropy здесь означает неопределённость исход�
 перевод [Cryptographically secure pseudorandom number generator, CSPRNG, или cryptographic…](https://en.wikipedia.org/wiki/Cryptographically_secure_pseudorandom_number_generator#:~:text=A%20cryptographically%20secure%20pseudorandom%20number%20generator%20%28CSPRNG%29).
 
 
-## Получить отдельные keys для отдельных задач
+## Как получить свой ключ для каждой задачи
 
 KDF, key derivation function, получает keys из исходного материала по заданным правилам. Master key — исходный секрет — может служить основой для нескольких subkeys, производных ключей. Context, метка назначения, различает, например, отправку данных и хранение файла. Так назначение становится частью входа функции.
 
@@ -151,7 +151,7 @@ Uniform distribution означает одинаковую вероятност�
 
 <a id="reading-example-keys-randomness-random-buffer"></a>
 
-### Получить secret material
+### Заполнить буфер случайными байтами
 
 После успешной инициализации libsodium выделяется `key` на 32 bytes. `randombytes_buf` получает его адрес и точную длину.
 
@@ -171,7 +171,7 @@ Binary key хранится с явной длиной и может содер�
 
 <a id="reading-example-keys-randomness-uniform"></a>
 
-### Выбрать один из шести индексов
+### Индекс картинки и число на кубике
 
 После инициализации library выбирается index для шести элементов. Верхняя граница `6` в `randombytes_uniform` не входит в результат.
 
@@ -180,7 +180,7 @@ index :uint32_t random.libsodium\randombytes_uniform(6)
 face :uint32_t (index + 1)
 ```
 
-Возможны `0, 1, 2, 3, 4, 5`. Следующая строка прибавляет единицу и даёт обычные faces кубика от `1` до `6`.
+Проверим крайние случаи. При `index = 0` на кубике выпадает 1, при `index = 5` выпадает 6. Если рисунки всех граней сохранены в [массиве](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru#reading-content), выбирать картинку удобно по `index`, а показывать игроку число `face`.
 
 <a id="reading-figure-5"></a>
 
@@ -188,7 +188,7 @@ face :uint32_t (index + 1)
 
 Все шесть indices равноправны; для faces 1–6 нужен отдельный сдвиг.
 
-## Сохранить параметры и убрать ненужные copies
+## Какие параметры сохранить и какие копии стереть
 
 Для воспроизводимого derivation нужны согласованные параметры: схема KDF, salt, context и размер результата. Для password KDF дополнительно выбирают предусмотренные library параметры работы и памяти. PBKDF2 и HKDF начинают с разных условий и не заменяют друг друга по совпадению длины output.
 
@@ -200,7 +200,7 @@ face :uint32_t (index + 1)
 
 <a id="reading-example-keys-randomness-erase"></a>
 
-### Завершить lifetime secret buffer
+### Очистить буфер с секретными данными
 
 Учебное заполнение отмечает конкретный writable buffer на 32 bytes. Затем `memzero` очищает именно эту область, когда её прежнее содержимое больше не нужно.
 

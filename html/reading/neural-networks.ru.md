@@ -1325,7 +1325,7 @@ Convolution применяет одни weights к соседним локаль
 
 <a id="reading-example-neural-networks-lmx-1"></a>
 
-### Один neuron: 2×3+1
+### Как один нейрон вычисляет 2 × 3 + 1
 
 net создан с linear activation, input=[3]. Weight и bias назначаются явно, чтобы увидеть каждое действие.
 
@@ -1337,7 +1337,7 @@ Standard\assert(net\layers[1]\neurons[0]\output = 7)
 ml.free_network(net)
 ```
 
-Forward pass вычисляет 2 × 3 + 1 = 7. После проверки память сети освобождается.
+Прямой проход даёт `2 × 3 + 1 = 7`. Как отдельно проверить смещение (bias)? При нулевом входе от произведения ничего не останется и выход должен быть равен 1. Это следует из выбранной здесь [линейной активации](../read.html?doc=html/operators/ml.ru.md&lang=ru#purpose-activation). После проверок память сети освобождают.
 
 Полный пример: [more\_science\_linear\_neuron.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_linear_neuron.lm3&lang=ru#line-11).
 
@@ -1366,7 +1366,7 @@ Forward pass даёт 7; weights здесь заданы вручную.
 
 <a id="reading-example-neural-networks-lmx-2"></a>
 
-### Один learning step
+### Один шаг обучения нейронной сети
 
 У network один input, один linear output и нет hidden layers. Начальные weights равны нулю; desired=[4] задаёт цель для input=[2].
 
@@ -1391,7 +1391,7 @@ genann_train выполняет одно обновление. Новый отв
 
 Prediction меняется 0 → 2; это локальное улучшение одного примера.
 
-## Activation меняет значения по известному правилу
+## Как функция активации преобразует значения
 
 ReLU, rectified linear unit, возвращает max(0, x): положительное значение сохраняется, отрицательное заменяется нулём. Правило применяется element-wise, отдельно к каждому элементу tensor. Поэтому форма выхода сохраняется, а [-2, 0, 3, -0.5] превращается в [0, 0, 3, 0].
 
@@ -1410,7 +1410,7 @@ ReLU, rectified linear unit, возвращает max(0, x): положител�
 
 <a id="reading-example-neural-networks-lmx-3"></a>
 
-### ReLU работает над tensor
+### Применение функции ReLU к тензору
 
 operation связывает входной float tensor [-2, 0, 3, -0.5] и выход с shape [4], то есть четырьмя элементами.
 

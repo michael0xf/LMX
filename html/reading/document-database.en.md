@@ -543,19 +543,13 @@ A borrowed document’s lifetime follows [memory ownership](../read.html?doc=htm
 
 ### Describe a query and obtain a cursor
 
-The client addresses MongoDB on this computer (`127.0.0.1`), selects collection `moons` in database `sky` and supplies an empty filter with no selection conditions. The final zeros add no settings.
+The MongoDB driver is initialised. We have opened the `moons` collection in the `sky` database and checked the resulting `collection` handle. An empty `filter` accepts every document. Declare `cursor` with type `@mongoc_cursor_t` for the result.
 
 ```lmx
-db.document\mongo_c_driver\mongoc_init()
-client := db.document\mongo_c_driver\mongoc_client_new("mongodb://127.0.0.1")
-dbName :[]char "sky\0"
-collName :[]char "moons\0"
-collection := db.document\mongo_c_driver\mongoc_client_get_collection(client @dbName[0] @collName[0])
-filter := document.bson\mongo_c_driver\bson_new()
-db.document\mongo_c_driver\mongoc_collection_find_with_opts(collection filter 0 0)
+cursor := db.document\mongo_c_driver\mongoc_collection_find_with_opts(collection filter 0 0)
 ```
 
-After checking results, the program obtains a cursor. Creating it does not mean the query has finished; data and possible errors can arrive during iteration.
+The two zeros leave options and read preferences at their defaults. The call returns a cursor. Advance it to retrieve the first document. A query error can surface at this point. Keep the client alive for the lifetime of the cursor. Release the cursor with `mongoc_cursor_destroy` after iteration.
 
 <a id="reading-figure-4"></a>
 
@@ -603,7 +597,9 @@ error :document.bson\mongo_c_driver\bson_error_t
 db.document\mongo_c_driver\mongoc_cursor_error(cursor @error)
 ```
 
-Without an error, results are exhausted. With an error, the query did not finish normally; previously read documents do not establish that the set is complete.
+Suppose the [cursor](../read.html?doc=html/operators/db-document.en.md&lang=en#purpose-cursor) returns `false` on the first attempt to read a document. If `mongoc_cursor_error` also returns `false`, the result is empty. If it returns `true`, look in `error` for the cause.
+
+Make the same check after the tenth document. In the event of an error, the ten records already received may be only part of the answer.
 
 <a id="reading-figure-6"></a>
 

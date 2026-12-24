@@ -47,6 +47,28 @@ Setpoint — желаемое значение, measurement — измеренн
 перевод [Proportional–integral–derivative (PID) controller, или three-term controller, — механизм…](https://en.wikipedia.org/w/index.php?title=PID_controller&oldid=1385048010#mw-content-text).
 
 
+<a id="reading-example-measure-feedback-control"></a>
+
+### Насколько холоднее, чем нужно?
+
+В оранжерее 18 градусов. Хотим поддерживать 21. Сначала найдём ошибку, то есть разность заданной и измеренной температур.
+
+```lmx
+target :int 21
+actual :int 18
+return: target - actual
+```
+
+Сейчас ошибка равна +3.
+
+Полный пример: [reading\_measurements.lm2](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Freading_measurements.lm2&lang=ru#line-21).
+
+<a id="reading-figure-7"></a>
+
+![Вверху температура, внизу ошибка](images/feedback-control-7.ru.svg)
+
+При 22 градусах знак меняется. Отрицательное значение сообщает, что температура уже выше заданной.
+
 ## Три взгляда на одну ошибку
 
 PID означает proportional–integral–derivative. Proportional term усиливает текущую error. Integral term накапливает её за время и помогает убрать steady-state error — остаточное отклонение после установления режима. Derivative term реагирует на скорость изменения; в некоторых реализациях он берётся по measurement, чтобы скачок setpoint не давал резкого толчка.
@@ -91,7 +113,7 @@ Anti-windup ограничивает или исправляет накопле�
 
 <a id="reading-example-feedback-control-lmx-1"></a>
 
-### Задать gains, период и limits
+### Коэффициенты, период и пределы регулятора
 
 pid обнулён, поэтому Ki=Kd=0. Зададим Kp=2, sampling period T=1 и предел output от 0 до 8.
 
@@ -116,7 +138,7 @@ control.PIDController_Init(@pid)
 
 Kp=2, период T=1, output ограничен диапазоном 0…8.
 
-## Посчитать ответ на большом отклонении
+## Как регулятор реагирует на большое отклонение
 
 Для setpoint 25 и measurement 20 получаем error 5. При Kp = 2 запрос равен 10, но разрешённый output ограничен 8. Возвращённое число 8 означает применимую команду, а не температуру, которой прибор уже достиг.
 
@@ -132,7 +154,7 @@ Kp=2, период T=1, output ограничен диапазоном 0…8.
 
 <a id="reading-example-feedback-control-lmx-2"></a>
 
-### Большая error достигает limit
+### Почему при большой ошибке регулятор выдаёт предельное значение
 
 Подготовленный controller получает цель 25 и измерение 20.
 
@@ -140,7 +162,9 @@ Kp=2, период T=1, output ограничен диапазоном 0…8.
 Standard\assert(control.PIDController_Update(@pid 25 20) = 8)
 ```
 
-Запрос 2 × (25 − 20) = 10 ограничивается до 8. Проверяется именно команда на выходе.
+Расчёт даёт `2 × (25 − 20) = 10`, на выходе получаем предельные 8. Теперь мысленно заменим измерение 20 на 21 при тех же начальных условиях. Запрос станет равен 8, и на выходе снова будут 8.
+
+Одно и то же показание на выходе получилось при двух разных отклонениях. Поэтому для разбора работы регулятора полезно сохранить и [входное измерение](../read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru#reading-content).
 
 Полный пример: [more\_science\_bounded\_heater\_control.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_bounded_heater_control.lm3&lang=ru#line-17).
 
@@ -150,7 +174,7 @@ Standard\assert(control.PIDController_Update(@pid 25 20) = 8)
 
 Request 2×5=10 ограничивается до 8.
 
-## Память controller связана со временем
+## Как время влияет на память регулятора
 
 Sampling period — промежуток между updates — участвует в integral и derivative. Если вызовы стали реже, прежнее значение периода уже не описывает опыт. State controller хранит накопление и предыдущие значения; reset очищает эту память и меняет последующую реакцию. Разным PID нужны отдельные состояния.
 
@@ -165,7 +189,7 @@ Sampling period — промежуток между updates — участвуе
 
 <a id="reading-example-feedback-control-lmx-3"></a>
 
-### У цели output уменьшается
+### Как меняется сигнал регулятора при приближении к цели
 
 Цель остаётся 25; новое измерение 24 ближе к ней.
 

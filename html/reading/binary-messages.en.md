@@ -1347,7 +1347,11 @@ A sensor sends a thousand records with the same structure. Long field names need
 
 ## Data takes a transferable form
 
-Serialization turns values and their relationships into bytes for storage or transfer. A serializer performs that conversion; deserialization reconstructs data at the other end. The diagram calls these parts encoder and decoder: the part that creates the representation and the part that reconstructs it. Simply copying memory is generally unsuitable: a pointer, an object’s address, makes sense in its own program, while another process will place the object elsewhere. The format defines a wire format, the representation actually transmitted. It must reconstruct numbers, strings of text, arrays of elements and nested records.
+How can we send a sensor name and three readings? The numbers in memory may sit beside a pointer, the address of the name. Another program has no use for that address. It needs the letters themselves and a way to find the end of the string.
+
+Agree on a wire format, the record as transmitted. We could send the string length in bytes, then its text in [UTF-8](../read.html?doc=html/reading/unicode-text.en.md&lang=en#reading-content) and finally three numbers. The agreement must specify even the order of the bytes in each number.
+
+Turning data into bytes is serialization. Recovering it is deserialization. The program that prepares the record is a serializer. The diagram calls the two sides the encoder and decoder. LMX has a similar pair of operations [for writing and restoring a graph](../read.html?doc=html/LMX_semantics.en.md&lang=en#source-codec).
 
 <a id="reading-connection-portable-c"></a>
 
@@ -1374,6 +1378,15 @@ Serialization and deserialization are opposite directions across the same repres
 > extracting a data structure from a series of bytes
 
 [extracting a data structure from a series of…](https://en.wikipedia.org/wiki/Serialization#:~:text=This%20process%20of%20serializing%20an%20object%20is%20also%20called).
+
+
+<a id="reading-quote-5"></a>
+
+> Specify the exact byte order, size, and alignment.
+
+[Specify the…](https://docs.python.org/3/library/struct.html#:~:text=Specify%20the%20exact%20byte%20order%2C%20size%2C%20and%20alignment.).
+
+Let the length occupy two bytes, with the text immediately after it and no padding for alignment. With the high byte first, `00 03` means a length of 3. With the low byte first, the same pair promises 768 bytes. The readers will disagree before they finish the name.
 
 
 ## Where knowledge of the fields lives
@@ -3629,6 +3642,10 @@ Sources, translations and rights
 
 4. Protocol Buffers — Don’t Re-use a Tag Number — [Never re-use…](https://protobuf.dev/best-practices/dos-donts/#dont-re-use-a-tag-number).
 
+<a id="reading-source-5"></a>
+
+5. Python — struct, Applications — [Specify the…](https://docs.python.org/3/library/struct.html#:~:text=Specify%20the%20exact%20byte%20order%2C%20size%2C%20and%20alignment.).
+
 <details>
 <summary>Related materials (1276)</summary>
 
@@ -4917,5 +4934,7 @@ Wikipedia contributors: [Serialization — contributors and revision history](ht
 Charles Gunyon and CMP contributors: [CMP — MessagePack implementation](https://github.com/camgunz/cmp). [Source terms](https://github.com/camgunz/cmp#readme).
 
 Protocol Buffers contributors: [Protocol Buffers — Don’t Re-use a Tag Number](https://protobuf.dev/best-practices/dos-donts/). [Source terms](https://developers.google.com/terms/site-policies).
+
+Python Software Foundation: [Python — struct, Applications](https://docs.python.org/3/library/struct.html). [Source terms](https://docs.python.org/3/license.html).
 
 This page's text, translations and illustrations were created for LMX and are available under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). When redistributing, credit this page, link the licence and identify your changes.

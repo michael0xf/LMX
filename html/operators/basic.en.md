@@ -8,6 +8,8 @@ Look up a sign in the tables. The links below them lead to its rules and example
 
 ## 1. Expressions and numeric operations
 
+Compare `2 ** 3 ** 2` with `(2 ** 3) ** 2`. The first starts with `3 ** 2`, the second with `2 ** 3`. The results are 512 and 64. [The same pair in JavaScript](math.en.md#operator-power) shows where parentheses matter.
+
 [Expressions and numeric operations](math.en.md#base-arithmetic)
 
 ## 2. Addresses, places and assignment
@@ -19,6 +21,64 @@ Look up a sign in the tables. The links below them lead to its rules and example
 | `place := value` | Write to the selected place and return the written value. |
 | `places := values` | Match a group of places to a group of values; obtain all values and check the count before the first write. |
 
+<a id="operator-swap"></a>
+### Swapping two numbers
+
+Start with `a` equal to 3 and `b` equal to 7. If you write `a := b` followed by `b := a`, both numbers end up as sevens. To keep the three, put both pairs in the same assignment.
+
+```lmx
+Swap:
+    return: int
+    run:
+        a :int 3
+        b :int 7
+        (a b) := (b a)
+        return: 10 * a + b
+```
+
+`Swap.run()` returns 73. The tens digit shows the new `a`, the units digit the new `b`. In a [group assignment](../LMX_semantics.en.md#group-assign), LMX saves and checks both right-hand values before the first write.
+
+![Sequential writes leave two sevens. A simultaneous swap leaves 7 and 3.](../figures/basic-swap.en.svg)
+
+The [Python reference](https://docs.python.org/3/reference/simple_stmts.html#assignment-statements) gives the swap as `a, b = b, a`. Try the complete example with the same numbers.
+
+```python
+a, b = 3, 7
+a, b = b, a
+print(10 * a + b)
+```
+
+### Changing a number through a pointer
+
+In `@x`, the sign before the name gives the address. In `p@`, the same sign after the name selects the place at that address.
+
+```lmx
+Write:
+    return: int
+    run:
+        x :int 5
+        p :@int @x
+        p@ := 7
+        return: x
+```
+
+After the write, `Write.run()` returns 7. [C++](https://eel.is/c++draft/expr.unary.op) spells these operations `&x` and `*p`.
+
+![Writing 7 to the address of x changes x itself.](../figures/basic-store.en.svg)
+
+```cpp
+#include <iostream>
+
+int main() {
+    int x = 5;
+    int* p = &x;
+    *p = 7;
+    std::cout << x << '\n';
+}
+```
+
+Reading `x` now shows the value written through the pointer. For arrays, compare [copying elements and passing an address](../LMX_semantics.en.md#array-copy-reference-example).
+
 - [Field paths](graph.en.md#base-field-paths)
 - [Indexing, slices and broadcasting](seq.en.md#base-array-access)
 - [Compound assignment, increment and decrement](math.en.md#base-updates)
@@ -26,6 +86,8 @@ Look up a sign in the tables. The links below them lead to its rules and example
 [Addresses and assignment](../LMX_semantics.en.md#lmx-link)
 
 ## 3. Array and matrix forms
+
+Use an [index](seq.en.md#operator-index) for one element or a slice for part of an array. For a whole-array operation, check which axes it combines. Given two matrices, `A * B` multiplies corresponding elements and `A [*] B` performs [matrix multiplication](../LMX_semantics.en.md#matrix-operations). For a geometric application, see [coordinate transforms](../reading/vectors-transforms.en.md#reading-content).
 
 [Array and matrix forms](math.en.md#base-array-operations)
 
@@ -37,7 +99,7 @@ Look up a sign in the tables. The links below them lead to its rules and example
 | --- | --- |
 | `name :T value` | Declare one named place using descriptor variable T. |
 | `name :int value` | Declare one named primitive leaf; reach it as `S\name`. |
-| `name :T` | Declare a formal place filled by common argument/default rules. |
+| `name :T` | Declare an input filled by the [call rules](../LMX_semantics.en.md#selection-examples). |
 | `int: a := 1, b := 2` | Declare a named dense `[2]int` group; reach fields through `S\int\a`. |
 | `p :@T value` | Declare and initialize a typed pointer. |
 | `values :[]T source` | Declare an Array under its complete requirement. |
@@ -45,17 +107,29 @@ Look up a sign in the tables. The links below them lead to its rules and example
 | `case: int: fields` | Declare an ordinary branch named int, not int variables. |
 | `nil: T` | Represent absence under the receiving contract. |
 
-Ordinary user Structures do not declare variables. A supplied argument skips its default; an unfilled required place is an error. An explicit empty Array is a value with a descriptor. Constant types have shared descriptions; computed types are resolved anew in a frame-local descriptor. Published storage uses single declarations; other multi-variable series retain their group.
+### Filling a method input
+
+`factor :int 2` has an initial value. Passing `factor := 0` gives the method zero. The [complete call example](call.en.md#operator-default) shows what happens when the argument is omitted. An unfilled required place is an error. An empty array is a value with its own descriptor.
+
+A [typed form](../LMX_semantics.en.md#colon-declares) declares a variable. Ordinary user Structures do not declare variables by themselves. Compare the paths in the table. A single declaration gives `S\name`. A group retains the `int` step in `S\int\a`.
+
+Calls share a [constant type descriptor](../LMX_semantics.en.md#get-type-descriptor). A computed type gets a descriptor in the current call frame. Use single declarations for published storage.
 
 Returned local values and computed results receive storage automatically, for example `return: @(right / 2)`.
 
-**User operator.** Unary and binary forms are registered in `sys.operators`; unary registration selects its attachment side. User operators have the highest expression-operator priority. Generic `T` is supplied automatically under the common call contract, also for ordinary calls. A field named `operatorPriority` does not separate DATA. `required` checks the supplied inputs; an admitted absent side is `nil`, while explicit zero is a value. Only a written depth modifier adds named `depth := n`. [Grouping rules](../LMX_semantics.en.md#operand-receiver).
+### How a method becomes an operator
 
-The library example stores `operation :@` and `template :lmx` in `FxOperatorRegistration`. `FxOperatorTemplates\prefix`, `\suffix` and `\binary` contain `left :int` and `right :int` with values `0/1`, `1/0` and `1/1`; `0/0` is invalid. Type and depth arguments do not count as operands. One method may have several registrations. `FxRegisterOperator\register(operation template)` and `FxAsOperand\asOperand(operation template)` return the same method. These are ordinary LMX library names. [Registration source](../../docs/spec/patterns/LMX_Fn_Receivers/src/operator_registration.lmx).
+Registration in `sys.operators` specifies the side on which a method expects an operand. One method can have several registrations. In the [library example](../../docs/spec/patterns/LMX_Fn_Receivers/src/operator_registration.lmx), `FxOperatorRegistration` stores the method `operation :@` and its template `template :lmx`. Read the two template fields as answers to “Is there an operand on the left?” and “On the right?”
 
-[Signatures and calls](call.en.md#base-call-forms)
+| Template in `FxOperatorTemplates` | `left` | `right` | Sign position |
+| --- | --- | --- | --- |
+| `prefix` | 0 | 1 | Before the operand |
+| `suffix` | 1 | 0 | After the operand |
+| `binary` | 1 | 1 | Between operands |
 
-[Declarations](../LMX_semantics.en.md#receiver-args-only)
+At least one operand is required. Type and depth do not count as operands. Generic `T` is supplied automatically as in an [ordinary call](call.en.md#base-call-forms). An explicit depth modifier adds `depth := n`. A permitted absent side receives `nil`, while explicit zero retains its value. [`required`](../LMX_semantics.en.md#required-receiver) checks whether an input was supplied.
+
+User operators have [the highest precedence](../LMX_semantics.en.md#operand-receiver). A field called `operatorPriority` in the [DATA description of inputs](../LMX_semantics.en.md#receiver-args-only) does not register an operator on its own. Both example methods, `FxRegisterOperator\register(operation template)` and `FxAsOperand\asOperand(operation template)`, return the original method.
 
 ## 5. Conditions, loops and exits
 
@@ -82,6 +156,63 @@ An unlabelled transfer selects the nearest eligible region. A label can select a
 
 [Control methods](../LMX_semantics.en.md#branches) · [Exits](../LMX_semantics.en.md#exits) · [Retry and suspension](../LMX_semantics.en.md#suspension)
 
+### Choosing a price
+
+Members pay 2 and guests pay 10. With `member = 1`, `Price.run()` returns 2. The expression after the colon is never evaluated. This matters when that branch contains [a call that could fail](../LMX_semantics.en.md#lazy-conditional-example).
+
+```lmx
+Price:
+    return: int
+    run:
+        member :int 1
+        return: (member = 1) ? 2 : 10
+```
+
+In [MDN’s JavaScript example](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Conditional_operator) the function returns a formatted price. Here are the function and two of its calls.
+
+```javascript
+function getFee(isMember) {
+  return isMember ? "$2.00" : "$10.00";
+}
+console.log(getFee(true));
+console.log(getFee(false));
+```
+
+<a id="operator-loop"></a>
+### Adding up the elements
+
+Start with a [sequence](seq.en.md#base-array-access). For each element, `each` runs the same body. The values of `total` after successive iterations are 3, 8 and 15.
+
+```lmx
+Total:
+    return: int
+    run:
+        numbers :[]int [3 5 7]
+        total :int 0
+        each: (item :int) numbers
+            total := total + item
+        return: total
+```
+
+The control method `each` reads `total := total + item` as an action in the loop body. In a call to a [user-defined iterator](../LMX_semantics.en.md#declaration-arguments), a lone assignment in that position looks like an argument named `total`. To pass the action itself, use brackets as in `[total := total + item]`.
+
+![Starting from 0, adding 3, 5 and 7 gives 3, 8 and 15.](../figures/basic-sum.en.svg)
+
+In a [C++ range-based loop](https://eel.is/c++draft/stmt.ranged), `item` receives the next number from `numbers` on each iteration. The program prints 15, the same number returned by `Total.run()`.
+
+```cpp
+#include <iostream>
+
+int main() {
+    int numbers[] = {3, 5, 7};
+    int total = 0;
+    for (int item : numbers) {
+        total += item;
+    }
+    std::cout << total << '\n';
+}
+```
+
 ## 6. Requirements and qualifiers
 
 | Method | Action |
@@ -90,11 +221,11 @@ An unlabelled transfer selects the nearest eligible region. A label can select a
 | `test` | Define an analytical check of a value or behavior to run during `satisfies`. |
 | `required` | Check explicit supply of an input in this call. DATA checks before CODE begins, CODE checks when the line is reached. |
 | `context` | Accept a value from the caller. Supply a type, e.g. `context: x :int` or `context: x :T` after `T :lmx`. |
-| `const` | Protect a binding against assignment. |
+| `const` | Prevent assignment through this binding. |
 | `immutable` | Protect a value through every reference to it. |
 | `independent` | Construct an independent structural root with `parent = 0`. |
 
-Modifiers are arena address sets containing only true entries; absence means false. `const` and `case` affect direct children. Native L2 performs no implicit runtime modifier or name lookup. Each actor has a conversion table inherited by child actors. Compiled L2 calls `satisfies` explicitly; the interpreter and L3 perform the specified automatic checks.
+Each actor has a [conversion table](../LMX_semantics.en.md#conversion-context) inherited by its children. Compiled L2 calls `satisfies` explicitly. The interpreter and L3 perform some [checks automatically](../LMX_semantics.en.md#automatic-check-limit).
 
 [Requirements and complete T01](../LMX_semantics.en.md#three-argument-satisfies) · [Qualifiers](../LMX_semantics.en.md#qualification) · [`context`](../LMX_semantics.en.md#context-binding)
 
@@ -123,7 +254,9 @@ L2 machine types retain the representation of their corresponding C99 types on t
 
 ## 10. Structural notation
 
-These forms describe the graph's structure. In Expression, parentheses, short forms and block forms provide the same grouping; square forms retain Array operations.
+Look at what precedes the brackets. In `a[i]` they select [an array element](seq.en.md#operator-index). In `f([1 2 3])` the call receives [one whole group](../LMX_semantics.en.md#whole-arguments). In `A [*] B` they belong to the [array operation](../LMX_semantics.en.md#whole-indexed-square-operations).
+
+In an expression, parenthesized, short and block forms give [the same grouping](../LMX_semantics.en.md#expression-structural-grouping).
 
 | Form | Grammatical role |
 | --- | --- |

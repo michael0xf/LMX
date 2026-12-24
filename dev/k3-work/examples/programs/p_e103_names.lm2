@@ -1,6 +1,6 @@
 include: "<stddef.h>"
 
-# p_e103_names: example 105 (LMX_semantics.en.md:2103), the block's `short` (a word of C99) named `brief`
+# p_e103_names: example 105 (LMX_semantics.en.md:2177), the block's `short` (a word of C99) named `brief`
 P_E103_NAMES:
     import: @layout
     return: int

@@ -73,6 +73,8 @@ Knots and their multiplicities control how curve pieces join, while basis functi
 
 [Piecewise cubic…](https://docs.scipy.org/doc/scipy/reference/generated/scipy.interpolate.CubicSpline.html#scipy.interpolate.CubicSpline).
 
+For a cubic curve with `C2` continuity, the value and the first two derivatives match from both sides of a join. Put time on the horizontal axis and a [character’s](../read.html?doc=html/reading/sprites.en.md&lang=en#reading-content) position on the vertical axis. Both velocity and acceleration then agree at the join. Check by [evaluating the derivatives](../read.html?doc=html/operators/math-spline.en.md&lang=en#purpose-derivatives) on either side.
+
 
 ## Shape and travel speed are separate choices
 

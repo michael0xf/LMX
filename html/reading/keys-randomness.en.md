@@ -175,7 +175,7 @@ A binary key has an explicit length and may include zero bytes.
 
 <a id="reading-example-keys-randomness-uniform"></a>
 
-### Choose one of six indices
+### Picture index and number on the die
 
 After library initialisation, choose an index for six elements. The upper bound `6` in `randombytes_uniform` is excluded.
 
@@ -184,7 +184,7 @@ index :uint32_t random.libsodium\randombytes_uniform(6)
 face :uint32_t (index + 1)
 ```
 
-The possibilities are `0, 1, 2, 3, 4, 5`. The next line adds one to produce ordinary die faces from `1` to `6`.
+Check the endpoints. With `index = 0` the die shows 1. With `index = 5` it shows 6. If we store all six pictures in an [array](../read.html?doc=html/reading/arrays-lists.en.md&lang=en#reading-content), we can select the picture using `index` and show the player the number `face`.
 
 <a id="reading-figure-5"></a>
 

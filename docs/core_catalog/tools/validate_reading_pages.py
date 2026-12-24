@@ -134,11 +134,13 @@ def validate_introduction(markdown, language):
     items = re.findall(r"(?m)^([0-9]+)\. (.+)$", markdown)
     selected = [index for index, (_number, text) in enumerate(items)
                 if "html/reading/index." in text]
-    if selected != [len(items) - 2]:
-        raise ValueError("The reading item is not the unique penultimate introduction item")
+    expected = next((i + 1 for i, (_, text) in enumerate(items) if "doc=commander&" in text),
+                    len(items) - 2)
+    if selected != [expected]:
+        raise ValueError("Expected one reading link immediately after Commander")
     link = routes.reader_url("html/reading/index." + language + ".md", language,
                              from_document="html/introduction." + language + ".md")
-    if "](" + link + ")" not in items[-2][1]:
+    if "](" + link + ")" not in items[expected][1]:
         raise ValueError("Introduction reading link uses the wrong language or document")
     numbers = [int(number) for number, _text in items]
     if numbers != list(range(numbers[0], numbers[0] + len(numbers))):
@@ -408,7 +410,7 @@ def validate_reading_pages(project_root, *, expected_topics=71, expected_origins
 
         intro_document = "html/introduction." + language + ".md"
         intro = (project / intro_document).read_text(encoding="utf-8")
-        checked["penultimate_introduction_items"] += validate_introduction(intro, language)
+        checked["reading_introduction_items"] += validate_introduction(intro, language)
         targets += reader_targets(intro, intro_document)
         operator_document = "html/operators." + language + ".md"
         operator_index = (project / operator_document).read_text(encoding="utf-8")

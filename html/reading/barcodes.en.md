@@ -343,6 +343,8 @@ A larger message needs more room within the symbol. In the next example, the fir
 
 [A dark or light pixel in a QR…](https://www.nayuki.io/page/qr-code-generator-library#terminology).
 
+Reduce the scale from four to two [pixels](../read.html?doc=html/reading/pixels.en.md&lang=en#reading-content) per side of a module. A version 1 symbol without its margin now takes `42 × 42` in place of `84 × 84`. When [reading the code](../read.html?doc=html/operators/image-barcode.en.md&lang=en#purpose-decoding) we want to recover the 21 rows of modules at either image size.
+
 
 <a id="reading-example-barcodes-lmx-2"></a>
 

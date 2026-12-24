@@ -4,7 +4,7 @@
 
 Group: `pattern`.
 
-A Pattern describes which input elements to accept and how to associate them with a result. Simple patterns combine into sequences, alternatives and repetitions; search methods apply a completed Pattern to a text or array source.
+A `Pattern` describes which elements to accept and what to keep from the match. Combine sequences, alternatives and repetitions, then decide whether to [find a fragment or match the entire string](#operator-match).
 
 ## Standard methods
 
@@ -89,5 +89,27 @@ A Pattern describes which input elements to accept and how to associate them wit
 | `match` | Select a branch under the chosen Pattern family's contract. |
 
 [Branch selection](../LMX_semantics.en.md#branches)
+
+<a id="operator-match"></a>
+### We found a digit. Did we find a number?
+
+A search for digits in `7x` finds the seven. A [repeat count](result.en.md#operator-error) needs a stronger test. The match must cover the whole input.
+
+- `pattern.find` searches for the first match.
+- `pattern.matches` checks the entire source.
+- `pattern.wholeMatch` returns the match inside a [`Maybe`](maybe.en.md#operator-absence) when the pattern covers the entire source.
+
+The [Python documentation](https://docs.python.org/3/library/re.html#re.fullmatch) gives the condition for `fullmatch` as “If the whole string matches”. Compare search and full matching on the same inputs.
+
+```python
+import re
+
+for text in ("7x", "7", "x"):
+    found = re.search("[0-9]+", text)
+    whole = re.fullmatch("[0-9]+", text)
+    print(text, bool(found), bool(whole))
+```
+
+The results are `True False` for `7x`, `True True` for `7` and `False False` for `x`. The [boundary rules](../LMX_semantics.en.md#pattern-boundary-predicates) cover two more cases, the start and the end of the string. See [patterns and parsing](../reading/patterns-parsing.en.md#reading-content) for the next step from recognising a fragment to parsing a structure.
 
 [All operator groups](../operators.en.md)

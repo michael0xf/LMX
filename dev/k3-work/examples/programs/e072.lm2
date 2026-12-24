@@ -1,6 +1,6 @@
 include: "<stddef.h>"
 
-# e072: example 72 (LMX_semantics.en.md:455)
+# e072: example 72 (LMX_semantics.en.md:476)
 Model:
     a :int 1
 Holder:

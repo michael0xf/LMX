@@ -799,6 +799,28 @@ Linear algebra’s shared structure applies beyond geometric arrows.
 [Linear algebra is concerned with the properties of…](https://en.wikipedia.org/w/index.php?title=Linear_algebra&oldid=1381075036#Vector_spaces).
 
 
+<a id="reading-example-measure-vectors-transforms"></a>
+
+### Can the pen reach the point?
+
+The target is three cells right and four down. The pen can travel five cells. Compare squared distances.
+
+```lmx
+dx :int 3
+dy :int 4
+return: dx * dx + dy * dy
+```
+
+The squared distance is 25. A range of five cells is just enough.
+
+Full example: [reading\_measurements.lm2](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Freading_measurements.lm2&lang=en#line-37).
+
+<a id="reading-figure-7"></a>
+
+![Two offsets and one straight path](images/vectors-transforms-7.en.svg)
+
+The right triangle has sides 3, 4 and 5. Going straight saves two cells compared with following the legs.
+
 ## Matrices change the description
 
 A matrix—a rectangular table of numbers—describes a coordinate transformation. It can rotate or stretch a shape. Translation, a displacement, can use the same multiplication when homogeneous coordinates add a component of one for a point and zero for a direction. Translation therefore moves a point without changing an arrow’s direction. Multiplication order specifies operation order; the illustration below shows how swapping rotation and translation changes the result.
@@ -891,6 +913,8 @@ Sine, cosine and their units are explained with [elementary functions, basic mat
 > euclidean norm (magnitude), also called L2 norm
 
 [euclidean norm (magnitude), also called L2 norm…](https://cglm.readthedocs.io/en/latest/vec3.html#c.glm_vec3_norm).
+
+The displacement (3, 4) has length 5. Divide both components by 5 to obtain the unit direction (0.6, 0.8). A quarter turn counterclockwise takes the original vector to (−4, 3). Its length stays 5. This gives us a useful check on a [matrix product in LMX](../read.html?doc=html/LMX_semantics.en.md&lang=en#matrix-operations).
 
 
 <a id="reading-example-vectors-transforms-lmx-2"></a>

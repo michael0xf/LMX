@@ -408,7 +408,7 @@ For [Base64, a textual representation of binary data](../read.html?doc=html/read
 
 <a id="reading-example-portable-c-length"></a>
 
-### Count bytes before NUL
+### How many bytes precede the terminator?
 
 word points to the C string “orbit”: five ASCII bytes followed by a NUL byte.
 
@@ -417,7 +417,9 @@ word :[]char "orbit"
 text.ea_libc\lmx_ea_strlen(@word[0])
 ```
 
-The length is 5 although the buffer occupies at least 6 bytes. This operation does not count Unicode graphemes, the characters perceived by a reader.
+Counting stops before the first zero byte. For `orbit` we get 5, though storing the string with its NUL takes 6 bytes. If the very first byte is NUL, the length is zero.
+
+The single letter `é` in [UTF-8](../read.html?doc=html/reading/unicode-text.en.md&lang=en#reading-content) takes two bytes even when written as one code point, `U+00E9`. The function returns 2 for that string.
 
 <a id="reading-figure-4"></a>
 

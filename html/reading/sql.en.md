@@ -402,6 +402,8 @@ A relational database organises data in tables: a row is one record, and a colum
 
 The database engine, the component executing queries, chooses a lookup strategy. An index, an auxiliary search structure, can reduce scanning but occupies space and needs updating on writes. The passages below describe this separation: the program specifies its desired result, and the engine decides how to obtain it.
 
+Let us [prepare the query](../read.html?doc=html/operators/db-sql.en.md&lang=en#purpose-statements) `SELECT name FROM moons LIMIT 1`. Which row is “first” if several qualify and we gave no ordering rule? SQLite spells out the rule for multi-row results without `ORDER BY`.
+
 <a id="reading-connection-spreadsheets"></a>
 
 A [spreadsheet](../read.html?doc=html/reading/spreadsheets.en.md&lang=en#reading-content) also shows rows and columns, but cell coordinates and formulas define a different data model.
@@ -444,6 +446,15 @@ Set-oriented commands separate the requested result from the engine’s access s
 > accessing many records with one single command
 
 [accessing many records with one single command…](https://en.wikipedia.org/wiki/SQL#:~:text=Introduced%20in%20the%201970s%2C%20SQL%20offered%20two%20main%20advantages).
+
+
+<a id="reading-quote-5"></a>
+
+> the order in which the rows are returned is undefined.
+
+[the order…](https://www.sqlite.org/lang_select.html#:~:text=the%20order%20in%20which%20the%20rows%20are%20returned%20is%20undefined.).
+
+To find the largest moon, write `SELECT name FROM moons ORDER BY radius DESC, name ASC LIMIT 1`. The largest radius comes first. For equal radii we take the first name under the text comparison rule. [Sorting an array](../read.html?doc=html/operators/seq.en.md&lang=en#purpose-sorting) needs a similar rule when two keys tie.
 
 
 ## Several changes as one operation
@@ -1905,6 +1916,10 @@ Sources, translations and rights
 
 4. SQLite — Binding Values To Prepared Statements — [The leftmost…](https://www.sqlite.org/c3ref/bind_blob.html).
 
+<a id="reading-source-5"></a>
+
+5. SQLite — SELECT, The ORDER BY clause — [the order…](https://www.sqlite.org/lang_select.html#:~:text=the%20order%20in%20which%20the%20rows%20are%20returned%20is%20undefined.).
+
 <details>
 <summary>Related materials (339)</summary>
 
@@ -2256,5 +2271,7 @@ Wikipedia contributors: [SQL — contributors and revision history](https://en.w
 SQLite authors: [SQLite — Transactions](https://www.sqlite.org/lang_transaction.html). [Source terms](https://www.sqlite.org/lang_transaction.html).
 
 SQLite authors: [SQLite — Binding Values To Prepared Statements](https://www.sqlite.org/c3ref/bind_blob.html). [Source terms](https://www.sqlite.org/copyright.html).
+
+SQLite: [SQLite — SELECT, The ORDER BY clause](https://www.sqlite.org/lang_select.html). [Public domain](https://www.sqlite.org/copyright.html).
 
 This page's text, translations and illustrations were created for LMX and are available under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). When redistributing, credit this page, link the licence and identify your changes.

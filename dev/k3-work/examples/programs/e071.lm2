@@ -1,6 +1,6 @@
 include: "<stddef.h>"
 
-# e071: example 71 (LMX_semantics.en.md:439)
+# e071: example 71 (LMX_semantics.en.md:460)
 LikeSample:
     sample :double
     arg :type(sample)

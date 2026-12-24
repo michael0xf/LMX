@@ -276,12 +276,16 @@ Readable text depends on coordinated choices of letter forms, size and spacing.
 
 [HarfBuzz is…](https://harfbuzz.github.io/what-is-harfbuzz.html#:~:text=HarfBuzz%20is%20a%20text-shaping%20engine).
 
+The letters `f` and `i` can share a single shape called a ligature. Searching the source [text](../read.html?doc=html/reading/unicode-text.en.md&lang=en#reading-content) for `fi` still finds both letters. Counting the [glyphs prepared for display](../read.html?doc=html/operators/text-font.en.md&lang=en#purpose-glyphs) may give just one at that position.
+
 
 ## A line has geometry
 
-A line has its own geometry. The baseline is an imaginary guide for letter placement. The pen position is the current placement point; advance is the distance it moves towards the next glyph. Metrics collect these measurements. A letter’s visible outline can extend beyond its advance, while a space can have advance without a visible drawing.
+Imagine a pen writing along a baseline, the reference line for the row of text. The pen position is where we start drawing a glyph. After each glyph the pen moves a distance called its advance. Measurements like these are known as metrics.
 
-Kerning adjusts particular pairs, for example allowing sloping letter edges to sit closer. Line width therefore cannot be calculated merely by adding visible-image widths. This reveals the distinction in the next passage: type design creates the shapes, while typography arranges selected shapes for reading.
+Suppose one letter has an advance of 7, a space 3 and the next letter 8. Without further adjustments the pen travels 18 units. The space takes three units even though we draw nothing. A slanted letter can extend beyond its own advance.
+
+A font can adjust the spacing of particular pairs of letters, a process called kerning. Selecting a typeface and arranging the text on a page is the typographer’s work. Creating the letterforms themselves is called type design.
 
 <a id="reading-figure-2"></a>
 
@@ -297,6 +301,29 @@ Arranging existing letter forms and designing those forms are related but distin
 
 [most typographers do not design typefaces…](https://en.wikipedia.org/w/index.php?title=Typography&oldid=1384007042#mw-content-text).
 
+
+<a id="reading-example-measure-fonts"></a>
+
+### Where does the third letter start?
+
+Start at position 10. Move the pen by 8 units after the first letter and 9 after the second. There is no extra adjustment between pairs.
+
+```lmx
+origin :int 10
+first :int 8
+second :int 9
+return: origin + first + second
+```
+
+The third letter starts at 27.
+
+Full example: [reading\_measurements.lm2](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Freading_measurements.lm2&lang=en#line-32).
+
+<a id="reading-figure-7"></a>
+
+![Three pen positions](images/fonts-7.en.svg)
+
+The numbers below the letters show the pen position before each glyph.
 
 ## Outlines become screen images
 

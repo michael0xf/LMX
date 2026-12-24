@@ -45,6 +45,8 @@ Definite integral — накопленное значение между зад�
 
 перевод [В analysis numerical integration объединяет большое семейство algorithms…](https://en.wikipedia.org/w/index.php?title=Numerical_integration&oldid=1388403696#mw-content-text).
 
+Пусть скорость за две секунды равномерно растёт от 0 до 6 метров в секунду. Под графиком скорости получился треугольник с основанием 2 и высотой 6. Его площадь `2 × 6 / 2 = 6` даёт путь в метрах. С такого ответа удобно начинать проверку [численного интегрирования](../read.html?doc=html/operators/math-integrate.ru.md&lang=ru#purpose-quadrature) скорости вдоль [траектории](../read.html?doc=html/reading/splines.ru.md&lang=ru#reading-content).
+
 
 <a id="reading-quote-2"></a>
 
@@ -94,7 +96,7 @@ Tensor grid — полный набор сочетаний nodes по всем �
 
 <a id="reading-example-integration-lmx-1"></a>
 
-### Три nodes для x⁴
+### Три узла для интегрирования x⁴
 
 x содержит три nodes, w — соответствующие weights; накопители value и mass начинаются с нуля.
 
@@ -131,7 +133,7 @@ value приближает integral x⁴, а mass отдельно провер�
 
 <a id="reading-example-integration-lmx-2"></a>
 
-### Integral по square
+### Интеграл по квадрату
 
 nodes содержит координаты четырёх двумерных точек, weights — их веса. integral и mass изначально равны нулю.
 
@@ -175,7 +177,7 @@ Callback — функция, которую библиотека вызывае�
 
 <a id="reading-example-integration-lmx-3"></a>
 
-### Бесконечный interval, конечный integral
+### Конечный интеграл на бесконечном промежутке
 
 Callback exponentialIntegrand возвращает exp(−x); границы задают область от 0 до +∞.
 

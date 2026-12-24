@@ -549,7 +549,9 @@ payload :[]uchar [80 73 78 71]
 net.enet\enet_packet_create(@payload[0] 4 0)
 ```
 
-After checking for a non-null result, the packet can be handed to ENet. This library defines the message boundary; an ordinary TCP stream would need application framing.
+Once we have checked for a non-null result, the packet is ready to send through ENet. All four bytes of `PING` are present. There is no [C string](../read.html?doc=html/reading/portable-c.en.md&lang=en#reading-content) terminator among them.
+
+How could we distinguish two such messages in a TCP stream? If we agree that each occupies four bytes, the first six give us a complete message and half the next one. Variable lengths need another [framing rule](../read.html?doc=html/reading/binary-messages.en.md&lang=en#reading-content).
 
 <a id="reading-figure-5"></a>
 

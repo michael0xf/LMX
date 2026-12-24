@@ -751,6 +751,15 @@ The same grid idea can represent a camera image, an artistic canvas or a geograp
 [a two-dimensional array of squares, each called a…](https://en.wikipedia.org/w/index.php?title=Raster_graphics&oldid=1389936472#Data_model).
 
 
+<a id="reading-quote-4"></a>
+
+> Data is stored as a one-dimensional array in the RGBA order.
+
+[Data…](https://developer.mozilla.org/en-US/docs/Web/API/ImageData/data#:~:text=Data%20is%20stored%20as%20a%20one%2Ddimensional%20array%20in%20the%20RGBA%20order.).
+
+Consider `ImageData.data` on a canvas three pixels wide. The first row takes 12 [array](../read.html?doc=html/reading/arrays-lists.en.md&lang=en#reading-content) elements. In the second row the first red component is at index 12, the next at 16 and the second pixel’s opacity at 19. We are counting elements from zero. Converting to bytes requires the [element size](../read.html?doc=html/LMX_semantics.en.md&lang=en#arrays).
+
+
 ## Enlargement cannot recover detail
 
 Now enlarge the image. The new cells need values. Nearest-neighbour scaling chooses the closest original pixel: this preserves crisp steps in pixel art, where visible cells are deliberately part of the drawing. Interpolation calculates intermediate values from neighbouring samples, the original grid measurements. The edge may become softer, but lost photographic detail does not return. If the original is stored in a file, these operations first need a decoder, a program that reconstructs the image.
@@ -901,6 +910,29 @@ Full example: [more\_systems\_olive\_clipped\_rect.lm3](../read.html?doc=docs%2F
 ![Exactly four coloured pixels](images/pixels-6.en.svg)
 
 Clipping at the left edge leaves two coloured columns.
+
+<a id="reading-example-measure-pixels"></a>
+
+### Where does row two start?
+
+Each row contains two RGB pixels. Leave two padding bytes after the six colour bytes.
+
+```lmx
+width :int 2
+channels :int 3
+padding :int 2
+return: width * channels + padding
+```
+
+The first row occupies bytes 0 through 7. The red component of the next row begins at byte 8.
+
+Full example: [reading\_measurements.lm2](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Freading_measurements.lm2&lang=en#line-3).
+
+<a id="reading-figure-7"></a>
+
+![Two pixels and padding](images/pixels-7.en.svg)
+
+Offsets run along the bottom. The final two bytes carry no colour information.
 
 <a id="reading-navigation-bottom"></a>
 
@@ -2715,6 +2747,10 @@ Sources, translations and rights
 
 3. PNG Specification: alpha — [An alpha value of 0 means fully transparent…](https://www.w3.org/TR/png-3/#:~:text=An%20alpha%20value%20of%200%20means%20fully%20transparent.).
 
+<a id="reading-source-4"></a>
+
+4. ImageData.data — MDN Web Docs — [Data…](https://developer.mozilla.org/en-US/docs/Web/API/ImageData/data#:~:text=Data%20is%20stored%20as%20a%20one%2Ddimensional%20array%20in%20the%20RGBA%20order.).
+
 <details>
 <summary>Related materials (673)</summary>
 
@@ -3398,5 +3434,7 @@ Sources, translations and rights
 Wikipedia contributors: [Raster graphics — contributors and revision history](https://en.wikipedia.org/wiki/Raster_graphics?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 W3C: [PNG Specification: alpha](https://www.w3.org/TR/png-3/). [Source terms](https://www.w3.org/TR/png-3/).
+
+MDN contributors (CC BY-SA 4.0): [ImageData.data — MDN Web Docs](https://developer.mozilla.org/en-US/docs/Web/API/ImageData/data). [Source terms](https://creativecommons.org/licenses/by-sa/4.0/).
 
 This page's text, translations and illustrations were created for LMX and are available under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). When redistributing, credit this page, link the licence and identify your changes.

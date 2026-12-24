@@ -999,7 +999,7 @@ if: compressed_size = 0
     return: 1
 ```
 
-After the check, `compressed_size` gives the actual length. Store that length and those bytes, not the unused tail of the buffer.
+Suppose the [buffer](../read.html?doc=html/reading/memory.en.md&lang=en#reading-content) has room for 128 bytes and the call returns 73. Write the first 73 bytes to the [archive](../read.html?doc=html/reading/archives.en.md&lang=en#reading-content). The remaining 55 bytes are spare capacity for a later operation. A zero result takes the error exit shown above.
 
 <a id="reading-figure-5"></a>
 

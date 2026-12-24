@@ -1509,7 +1509,7 @@ In this schematic time-frequency view, each column represents the next window. A
 
 <a id="reading-example-fourier-lmx-1"></a>
 
-### Find a pure tone’s bin
+### Where does a frequency appear in the spectrum?
 
 input contains [1,0,−1,0,1,0,−1,0]. The real FFT has a preallocated spectrum of five complex bins.
 
@@ -1522,7 +1522,9 @@ Standard\assert(inverse != 0)
 math.transform\kiss_fftr(forward @input[0] @spectrum[0])
 ```
 
-For this real FFT, bin two has real coefficient four.
+The group `[1,0,−1,0]` occurs twice. That gives us spectral bin 2. With a [sample rate](../read.html?doc=html/reading/digital-audio.en.md&lang=en#reading-content) of 8000 Hz the spacing between bins is `8000 / 8 = 1000` Hz, so bin `k = 2` corresponds to 2000 Hz.
+
+In this [transform](../read.html?doc=html/operators/math-transform.en.md&lang=en#purpose-fft) the real part of the coefficient there is 4. The bin index, frequency and coefficient value are three different numbers.
 
 Full example: [kissfft-real-tone.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fkissfft-real-tone.lm3&lang=en#line-11).
 

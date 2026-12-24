@@ -324,7 +324,9 @@ geo.DBFClose(table)
 Standard\assert(Standard\remove("attributes.dbf") = 0)
 ```
 
-The checks establish one row, one field and the value 31.25. The temporary file is removed after closing.
+The file contains one record with one field. That explains the two zeros in the read call. The first selects the record, the second the `HEIGHT` field. Reopening the file lets us compare the stored value of 31.25 with the original.
+
+Only after this check do we close the table and remove the temporary file. A similar test works for [spreadsheet cells](../read.html?doc=html/reading/spreadsheets.en.md&lang=en#reading-content).
 
 Full example: [more\_science\_attribute\_table\_roundtrip.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_attribute_table_roundtrip.lm3&lang=en#line-12).
 

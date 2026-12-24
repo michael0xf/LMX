@@ -1,6 +1,8 @@
 # Mathematical operators
 
-Mathematical operators — the Cephes, Embedded Artistry libc, SDL 3 and stb libraries.
+Start with [basic operations](#base-arithmetic) to read an expression. Try [moving parentheses in a chain of powers](#operator-power). For matrix calculations, see [whole-array operations](#base-array-operations).
+
+The tables cover methods from Cephes, Embedded Artistry libc, SDL 3 and stb.
 
 [All operator groups](../operators.en.md)
 
@@ -6369,6 +6371,29 @@ int: normal := 2 + 3 * 4, sequential := linear(2 + 3 * 4)
 Here `normal = 14` and `sequential = 20`. Nested groups retain their own boundaries in both cases.
 
 [Expression and precedence](../LMX_semantics.en.md#assignment-inside-expression) · [Operation-form contracts](../../docs/spec/OPERATION_FORMS.md)
+
+<a id="operator-power"></a>
+#### What gets raised to a power?
+
+In `2 ** 3 ** 2` the rightmost pair `3 ** 2` gives 9. Two to the ninth power is 512. Parentheses around the first pair change the order.
+
+```lmx
+Power:
+    return: int
+    run:
+        return: (2 ** 3) ** 2
+```
+
+That is why `Power.run()` returns 64. Remove the parentheses around the first pair to restore [right association](../LMX_semantics.en.md#power-priority). Compare these two complete statements from [MDN’s JavaScript reference](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Exponentiation).
+
+![Grouping powers from the right gives 512. Grouping from the left gives 64.](../figures/math-power.en.svg)
+
+```javascript
+console.log(2 ** (3 ** 2));
+console.log((2 ** 3) ** 2);
+```
+
+The first line prints 512, the second 64. When moving from integer to [floating-point arithmetic](../reading/floating-point.en.md#reading-content), check the precision of the result too. See [elementary functions](../reading/elementary-functions.en.md#reading-content) for the connection between powers and logarithms.
 
 <a id="base-updates"></a>
 ### Updating operations

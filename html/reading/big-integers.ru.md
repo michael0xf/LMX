@@ -364,6 +364,8 @@ Big integer — целое число, для которого библиоте�
 
 перевод [В computer science arbitrary-precision arithmetic, также называемая bignum…](https://en.wikipedia.org/w/index.php?title=Arbitrary-precision_arithmetic&oldid=1388917992#mw-content-text).
 
+Сколько разрядов добавит единица к числу `999999`? Десятичная запись вырастет на один знак, двоичная сохранит 20 разрядов. Проверьте, между какими степенями двойки лежат оба числа. Поэтому при [преобразовании числа в текст](../read.html?doc=html/operators/number-bigint.ru.md&lang=ru#purpose-conversion) размер строки и размер числа в памяти вычисляют по-разному.
+
 
 ## Остаток задаёт повторяющийся счёт
 
@@ -406,7 +408,7 @@ Modular arithmetic сохраняет остаток от деления на mo
 
 <a id="reading-example-big-integers-lmx-1"></a>
 
-### Построить 2¹⁰⁰
+### Как вычислить 2¹⁰⁰
 
 Фрагмент инициализирует mp_int, объект большого целого, и выделяет buffer для его десятичной записи.
 
@@ -435,6 +437,8 @@ Rational number — дробь, представленная целыми numera
 
 Чтобы сократить результат, находят GCD, greatest common divisor, — наибольший общий положительный делитель числителя и знаменателя. Normalization приводит запись к согласованному виду. Это упрощает сравнение дробей и не меняет их значение.
 
+У [рациональных чисел](../read.html?doc=html/operators/number-bigint.ru.md&lang=ru#family-rational) можно увидеть, где именно возникла погрешность. Если восстановить дробь из ближайшего к одной десятой числа binary64, в знаменателе получится `36028797018963968`, то есть `2⁵⁵`. Значит, даже при точной последующей арифметике мы уже считаем с [приближённым исходным числом](../read.html?doc=html/reading/floating-point.ru.md&lang=ru#reading-content).
+
 <a id="reading-quote-3"></a>
 
 > Int представляет signed integer произвольной точности.
@@ -444,7 +448,7 @@ Rational number — дробь, представленная целыми numera
 
 <a id="reading-example-big-integers-lmx-2"></a>
 
-### Сложить fractions без rounding
+### Сложение дробей без округления
 
 a, b и sum созданы через mp_rat_alloc как объекты точных дробей. Для текста отведены 32 bytes.
 
@@ -485,7 +489,7 @@ Standard\assert(Standard\strcmp(@text[0] "1/2") = 0)
 
 <a id="reading-example-big-integers-lmx-3"></a>
 
-### Вывести число и освободить части
+### Как вывести число и освободить память
 
 value уже инициализирован; text вмещает 32 bytes и получает отдельную текстовую запись.
 

@@ -649,7 +649,7 @@ Lossless compression позволяет точно восстановить ис
 
 <a id="reading-example-audio-formats-lmx-1"></a>
 
-### WAV round trip в памяти
+### Запись и чтение WAV в памяти
 
 Подготовлены четыре mono PCM16 samples [−1000,0,1000,2000] при sample rate 8 kHz. Они служат исходной точкой для записи и обратного чтения.
 
@@ -673,7 +673,7 @@ Writer и reader сохраняют все восемь bytes исходного
 
 Writer и reader сохраняют все восемь bytes исходного PCM.
 
-## Сравнивать нужно decoded samples
+## Как сравнить отсчёты после декодирования
 
 Теперь те же четыре значения [−1000, 0, 1000, 2000] приходят из FLAC fixture — заранее подготовленного файла примера. Sample rate 8 kHz означает 8 000 samples каждого channel за секунду. Совпавший decoded PCM, восстановленная последовательность значений, подтверждает сохранение звука независимо от упаковки и metadata.
 
@@ -688,7 +688,7 @@ Audio frame содержит по одному sample каждого channel з�
 
 <a id="reading-example-audio-formats-lmx-2"></a>
 
-### FLAC возвращает те же samples
+### Сохранил ли FLAC исходные отсчёты?
 
 SystemsFixtures предоставляет маленький FLAC с теми же samples. Результат его чтения можно сравнить с предыдущим WAV round trip.
 
@@ -712,7 +712,7 @@ audio.dr_flac\drflac_close(decoder)
 
 После четырёх frames следующий read возвращает 0: данные закончились.
 
-## Формат результата тоже часть decoding
+## Как при декодировании выбрать выходной формат
 
 Формат внутри codec и формат результата decoder тоже могут различаться. Float samples используют числа с плавающей точкой; signed integer PCM — целые со знаком. Decoder может выдать float даже тогда, когда исходное содержание описывается целочисленными значениями. Для FLAC документация отдельно уточняет ограничение самого формата: floating-point samples он не хранит. Это не запрещает приложению представить восстановленные числа как float.
 
@@ -727,7 +727,7 @@ audio.dr_flac\drflac_close(decoder)
 
 <a id="reading-example-audio-formats-lmx-3"></a>
 
-### Output decoder имеет формат
+### Какие числа помещаются в PCM16?
 
 Фрагмент отдельно переводит уже имеющиеся float samples в PCM16. Полный MP3 decoder здесь не запускается.
 
@@ -739,7 +739,9 @@ Standard\assert(pcm[0] = -32768 && pcm[1] = -16384 && pcm[2] = 0)
 Standard\assert(pcm[3] = 16384 && pcm[4] = 32767)
 ```
 
-Преобразование representation — отдельная операция после decoding.
+Обратите внимание на крайние точки. Для PCM16 в этом вызове `−1` переходит в `−32768`, а `+1` — в `32767`. Для положительного числа `32768` места уже нет. Между тем половинные значения здесь дают точно противоположные результаты `−16384` и `16384`.
+
+Так можно проверить [представление отсчётов](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru#reading-content) отдельно от чтения файла.
 
 Полный пример: [more\_systems\_mp3\_pcm\_quantize.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_mp3_pcm_quantize.lm3&lang=ru#line-7).
 

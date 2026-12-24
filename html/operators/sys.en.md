@@ -2,9 +2,9 @@
 
 [All operator groups](../operators.en.md)
 
-The `sys\` group contains methods for inspecting, changing, checking and executing the graph. Below, S denotes a supplied Array or Structure reference; a whole named Structure is passed as `@S`.
+The `sys` group works with the program graph itself. Start by inspecting [types and fields](graph.en.md#base-graph-composition). To save the state, convert the graph to text. Before executing code, [check its requirements](../LMX_semantics.en.md#system-receivers).
 
-System methods access LMX’s own representation: types, headers, storage and the recorded graph. Some return information or addresses of existing fields; others resize data, check code or convert a graph to text.
+In the tables, `S` denotes an array or a structure reference. Pass a whole named structure as `@S`.
 
 ## 1. Values, types and headers
 
@@ -86,6 +86,23 @@ Checking follows calls and their data requirements. Preliminary `check`, `checkL
 For an L3 Thread, serialization includes its arena tables and native descriptors. Restoration links native descriptions to compatible binary modules and named entries. An ordinary Structure retains its own graph.
 
 [Serialization](../LMX_semantics.en.md#source-codec) · [Restoration](../LMX_semantics.en.md#from-lmx-contract)
+
+<a id="operator-read"></a>
+### What did reading the string produce?
+
+Return to the [counter](../operators.en.md#operator-paths). In Python, [`json.loads`](https://docs.python.org/3/library/json.html) reads the record. The [`get` method](https://docs.python.org/3/library/stdtypes.html#dict.get) selects a field and supplies a fallback if the field is missing.
+
+```python
+import json
+
+for source in ('{"count":0}', '{}'):
+    record = json.loads(source)
+    print(record.get("count", 42))
+```
+
+The program prints 0 and 42. Reading a [JSON document](../reading/json.en.md#reading-content) gives us data to inspect. The input language for `sys.fromLmx` is LMX text. Here too we can [inspect the result as data](../LMX_semantics.en.md#pure-graph-and-execution). Even if the graph contains a call, parsing alone does not run it.
+
+If several references [share a target](graph.en.md#operator-copy), saving that relationship may matter. Compare [what `sys.toLmx` records](../LMX_semantics.en.md#source-codec) with [binary message representation](../reading/binary-messages.en.md#reading-content).
 
 ## 6. Execution and diagnostics
 

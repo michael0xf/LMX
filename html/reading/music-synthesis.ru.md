@@ -95,7 +95,7 @@ Note On и Note Off отмечены между границами одного 
 
 <a id="reading-example-music-synthesis-lmx-1"></a>
 
-### Note-on и note-off разделены временем
+### Полсекунды между нажатием и отпусканием клавиши
 
 SystemsFixtures предоставляет MIDI с одной нотой. Сначала читаются события её начала и отпускания.
 
@@ -132,7 +132,7 @@ TinySoundFont из следующей цитаты как раз выполня�
 
 <a id="reading-example-music-synthesis-lmx-2"></a>
 
-### Посчитать события и длительность
+### Число событий и длительность ноты
 
 first указывает на загруженный MIDI list, последовательность событий. Counters и переменные времени уже объявлены для подсчёта её свойств.
 
@@ -142,7 +142,7 @@ Standard\assert(channels = 1 && notes = 1 && start = 0 && duration = 500)
 audio.TinySoundFont\tml_free(first)
 ```
 
-Один channel, одна нота и 500 ms описывают score, а не audio samples.
+Проверяются сведения о событиях. В списке один канал, одна нота, начало в момент 0 и длительность 500 миллисекунд. Тот же промежуток при частоте 48 000 [кадров в секунду](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru#reading-content) занял бы 24 000 кадров. Чтобы узнать это число, пришлось отдельно выбрать частоту.
 
 Полный пример: [more\_systems\_midi\_note\_duration.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_midi_note_duration.lm3&lang=ru#line-21).
 
@@ -152,7 +152,7 @@ audio.TinySoundFont\tml_free(first)
 
 Один channel, одна нота и 500 ms описывают score, а не audio samples.
 
-## Note-off и окончание звука — разные моменты
+## Почему звук продолжается после отпускания клавиши
 
 Release — участок затухания envelope после Note Off — объясняет, почему отпускание клавиши не обязано сразу прекращать звук. Voice остаётся активным, пока его звучание нужно инструменту. При остановке программы следует учитывать и такие voices, и sustain, удержание нот педалью или соответствующим событием.
 
@@ -160,7 +160,7 @@ Release — участок затухания envelope после Note Off — �
 
 <a id="reading-example-music-synthesis-lmx-3"></a>
 
-### SoundFont превращает note в PCM
+### Как получить отсчёты PCM по ноте и банку звуков SoundFont
 
 font — загруженный tsf с существующим preset 0. Заранее выбран mono output 44 100 Hz; фрагмент готовит звук в этой конфигурации.
 

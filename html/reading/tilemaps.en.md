@@ -41,6 +41,29 @@ The map is assembled from repeated graphical units, though a player need not not
 [tiles laid out in a grid…](https://en.wikipedia.org/w/index.php?title=Tile-based_video_game&oldid=1304626311#mw-content-text).
 
 
+<a id="reading-example-measure-tilemaps"></a>
+
+### Which entry holds column three?
+
+Store two rows of four tiles in a flat array. Number rows and columns from zero.
+
+```lmx
+columns :int 4
+row :int 1
+column :int 2
+return: row * columns + column
+```
+
+Skip four tiles of the first row and two of the second. Use the same calculation for [matrix coordinates](../read.html?doc=html/LMX_semantics_guide.en.md&lang=en#linear-index-example).
+
+Full example: [reading\_measurements.lm2](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Freading_measurements.lm2&lang=en#line-16).
+
+<a id="reading-figure-7"></a>
+
+![Two rows of one map](images/tilemaps-7.en.svg)
+
+Index 6 selects the third tile of row two. Move one tile further and check that you are still inside the map.
+
 ## Layers separate roles
 
 A layer groups map elements with a shared role: ground, walls or decoration. An object layer stores positioned objects and properties, such as a spawn point, the place where a character appears. A collision layer describes movement obstacles. A visible bush need not block movement, while an invisible boundary may do so.
@@ -129,6 +152,8 @@ The selected tile images can themselves be packed into a texture atlas, a shared
 > A GID of 0 in a layer means that cell is empty.
 
 [A GID of 0 in a layer means…](https://doc.mapeditor.org/en/stable/reference/global-tile-ids/#mapping-a-gid-to-a-local-tile-id).
+
+Try setting the second cell of the layer to `0`. One occurrence of the image disappears. The image stays on the [shared sheet](../read.html?doc=html/reading/sprites.en.md&lang=en#reading-content) and all the other cells carrying its number still look the same.
 
 
 <a id="reading-example-tilemaps-lmx-2"></a>

@@ -135,10 +135,12 @@ Root — корень дерева, parent — родительский node, ch
 
 перевод [XML document имеет логическую и физическую структуру…](https://www.w3.org/TR/xml/#sec-well-formed).
 
+Элемент `<title>Луна</title>` может остаться тем же самым после перехода с UTF-8 на UTF-16. Физическая запись изменится. Эту разницу можно проверить, сравнив [кодировки](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru#reading-content), а затем прочитав оба документа и сравнив тексты заголовков.
+
 
 <a id="reading-example-xml-child"></a>
 
-### Найти первый вложенный element
+### Найти первый вложенный элемент
 
 root — разобранный XML element `<sky><moon name="Io"/></sky>`; child_name — C string moon.
 
@@ -159,7 +161,7 @@ Child lookup выбирает прямого child, а не произвольн
 
 <a id="reading-example-xml-attribute"></a>
 
-### Прочитать attribute найденного element
+### Прочитать атрибут найденного элемента
 
 moon — ненулевой child из предыдущего шага; attribute_name — C string name.
 
@@ -194,7 +196,7 @@ document.markup\ezxml\ezxml_attr(moon @attribute_name[0])
 
 <a id="reading-example-xml-parse-error"></a>
 
-### Прочитать parser diagnostic
+### Узнать причину ошибки разбора
 
 root — handle, возвращённый parser; проверка ошибок выполняется до использования содержимого дерева.
 

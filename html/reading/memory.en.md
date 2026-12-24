@@ -174,7 +174,9 @@ A tree has disappeared from the game world, but the impact sound and rendering q
 
 ## Allocation and lifetime
 
-Allocation obtains a region of memory; lifetime is the period during which an object exists and may be used. The region is measured in bytes. A pointer holds an address used to locate the object, but keeping an address does not extend its life. The owner is the part of the program responsible for ending that life; ownership describes how this responsibility is assigned. In the definition below, memory management brings allocation and later release together: both concern the same object.
+The tree model needs somewhere to live. Obtaining a region of memory is called allocation. The time during which the object exists and can be used is its lifetime. We measure the size of the region in bytes.
+
+Two queues can each hold a pointer, an address that locates the same model. Who can release its memory now? The party responsible for releasing it is the owner. How a program assigns that responsibility is called ownership. In LMX this question arises when [messages exchange data](../read.html?doc=html/LMX_semantics.en.md&lang=en#memory).
 
 <a id="reading-connection-events-async"></a>
 
@@ -232,7 +234,11 @@ Heap allocation chooses an available region from a pool whose occupied and free 
 
 ## What changes when storage grows
 
-When an array outgrows its region, the allocator may obtain a new one and move the elements. Capacity is the number of slots for which storage has been allocated; length is the number of meaningful elements. The data has moved, while previously saved pointers still hold the old addresses. A growth operation therefore needs rules for updating references. The beginning of the region has a constraint too: alignment specifies which multiples are valid addresses. A buffer, a region used to hold data temporarily, must meet size, alignment and lifetime requirements together. In the diagram, follow the address as well as the values being moved.
+An [array](../read.html?doc=html/reading/arrays-lists.en.md&lang=en#reading-content) of three models might have room for four. The first number is its length, the second its capacity. To make room for a fifth tree, the allocator, the part of the program that supplies memory, may move all the models to a new region.
+
+If the queue stored the address of the third tree, that address is now stale. Its zero-based position, 2, still identifies the third model as long as the order has stayed the same. We can calculate its new address from the new start of the array.
+
+[Allocating memory](../read.html?doc=html/operators/os-memory.en.md&lang=en#purpose-allocation) also involves alignment, a requirement that the starting address be a multiple of a particular number. A buffer, a temporary storage region, needs the right size, alignment and lifetime.
 
 <a id="reading-connection-arrays-lists"></a>
 
@@ -305,7 +311,7 @@ The allocator may round the size. This number describes the allocated block; it 
 
 This illustrative array distinguishes the concepts; it does not promise a particular TLSF block size.
 
-## Storage obtained; data still needs to be created
+## What is in newly allocated memory?
 
 An eight-slot array holding three records has capacity 8 and length 3. Obtaining storage does not by itself fill it with meaningful data: for example, the malloc documentation explicitly excludes initialization, the initial setting of contents. The tree’s story now comes full circle: check allocation, create the model, finish every use and return the region to the allocator that supplied it. Release ends the lifetime but does not erase every copy of the address.
 

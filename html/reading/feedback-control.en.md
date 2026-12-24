@@ -49,6 +49,28 @@ PID places repeated measurement and adjustment within a feedback loop.
 [continuous control and automatic adjustment…](https://en.wikipedia.org/w/index.php?title=PID_controller&oldid=1385048010#mw-content-text).
 
 
+<a id="reading-example-measure-feedback-control"></a>
+
+### How far below the target?
+
+A greenhouse is at 18 degrees. We want 21. First find the error, the target temperature minus the measured temperature.
+
+```lmx
+target :int 21
+actual :int 18
+return: target - actual
+```
+
+The error is +3.
+
+Full example: [reading\_measurements.lm2](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Freading_measurements.lm2&lang=en#line-21).
+
+<a id="reading-figure-7"></a>
+
+![Temperature above, error below](images/feedback-control-7.en.svg)
+
+At 22 degrees it changes sign. A negative error tells us that the greenhouse is above the target.
+
 ## Three views of the same error
 
 PID stands for proportional–integral–derivative. The proportional term scales the current error. The integral term accumulates it over time and helps remove steady-state error, the residual discrepancy after the response settles. The derivative term responds to the rate of change; some implementations use the measurement so a setpoint jump does not produce a sharp kick.
@@ -144,7 +166,9 @@ The prepared controller receives target 25 and measurement 20.
 Standard\assert(control.PIDController_Update(@pid 25 20) = 8)
 ```
 
-The request 2 × (25 − 20) = 10 is clipped to eight. The check concerns the output command.
+The calculation gives `2 × (25 − 20) = 10` and the output reaches its limit of 8. Now replace the measurement 20 with 21 under the same initial conditions. The requested value becomes 8 and the output is again 8.
+
+Two different errors produced the same output. To understand the controller’s behaviour, it helps to record the [input measurement](../read.html?doc=html/reading/sensor-fusion.en.md&lang=en#reading-content) too.
 
 Full example: [more\_science\_bounded\_heater\_control.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_bounded_heater_control.lm3&lang=en#line-17).
 

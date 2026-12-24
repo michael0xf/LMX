@@ -366,6 +366,8 @@ Precision can grow with storage instead of being fixed by one hardware word.
 
 [limited only by the available memory of the…](https://en.wikipedia.org/w/index.php?title=Arbitrary-precision_arithmetic&oldid=1388917992#mw-content-text).
 
+How many digits does adding one to `999999` cost? The decimal representation gains one digit, while the binary one still has 20. Check which powers of two bracket both values. When [converting a number to text](../read.html?doc=html/operators/number-bigint.en.md&lang=en#purpose-conversion), the string length and memory size of the number require different calculations.
+
 
 ## Remainders describe repeating counts
 
@@ -438,6 +440,8 @@ Its decimal representation needs 31 digits plus a terminating buffer byte.
 A rational number is a fraction represented by an integer numerator and a nonzero integer denominator. For example, 1/6 + 1/3 gives exactly 1/2, without first approximating each fraction by decimal digits.
 
 Reduction uses the GCD, greatest common divisor: the largest positive integer dividing both numerator and denominator. Normalization puts the representation into an agreed form. This makes fractions easier to compare without changing their value.
+
+With [rational numbers](../read.html?doc=html/operators/number-bigint.en.md&lang=en#family-rational) we can locate the source of an error. Recover the fraction from the nearest binary64 value to one tenth and its denominator is `36028797018963968`, or `2⁵⁵`. Even if all later arithmetic is exact, we are calculating with an [approximate input](../read.html?doc=html/reading/floating-point.en.md&lang=en#reading-content).
 
 <a id="reading-quote-3"></a>
 

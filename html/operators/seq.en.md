@@ -1,6 +1,8 @@
 # Sequences
 
-Sequences — the Apache APR, Apache APR-util, Embedded Artistry libc, gb, klib, netCDF, SDL 3, stb and STC libraries.
+If you know the position, [select an element by index](#operator-index). For several adjacent elements, specify [slice boundaries](#base-array-access). When choosing a storage layout, compare [arrays, lists and queues](../reading/arrays-lists.en.md#reading-content).
+
+The tables cover methods from Apache APR, Apache APR-util, Embedded Artistry libc, gb, klib, netCDF, SDL 3, stb and STC.
 
 [All operator groups](../operators.en.md)
 
@@ -5357,5 +5359,35 @@ ScalarFill:
 `ScalarFill\run()` returns `[7 8 7]`. [Source example](../../docs/spec/examples/assignment_forms/005_scalar_fill.lm3).
 
 [Arrays](../LMX_semantics.en.md#arrays) · [Slices](../../docs/spec/TERNARY_AND_SLICES.en.md#slice-values)
+
+<a id="operator-index"></a>
+### One number or three?
+
+Counting starts at zero. The square of three is the third item, so its index is 2.
+
+```lmx
+Find:
+    return: int
+    run:
+        squares :[]int [1 4 9 16 25]
+        return: squares[2]
+```
+
+`Find.run()` returns 9. A slice `squares[2:5]` instead of `squares[2]` would select indices 2, 3 and 4. Returning three numbers would require a different [result type](../LMX_semantics.en.md#return-in-data).
+
+![squares[2] selects 9. The slice from 2 up to but excluding 5 gives 9, 16, 25.](../figures/seq-slice.en.svg)
+
+The [Python tutorial](https://docs.python.org/3/tutorial/introduction.html#lists) uses the same squares to select the final three numbers. The list definition and the expression `squares[-3:]` come from the tutorial. Add output to check both boundaries.
+
+```python
+squares = [1, 4, 9, 16, 25]
+print(squares[2])
+print(squares[2:5])
+print(squares[-3:])
+```
+
+After 9 the program prints `[9, 16, 25]` twice. Append 36. Now only the last line moves its boundary with the end of the list.
+
+How does [array storage](../LMX_semantics.en.md#array-capacity) work, when would you use a [list or queue](../reading/arrays-lists.en.md#reading-content), and how do you [visit every element](basic.en.md#operator-loop)?
 
 [All operator groups](../operators.en.md)

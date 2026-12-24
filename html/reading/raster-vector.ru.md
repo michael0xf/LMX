@@ -93,6 +93,15 @@
 перевод [Polygons широко используются для представления цифровых 3D models…](https://en.wikipedia.org/w/index.php?title=Rasterisation&oldid=1369020811#Triangle_rasterization).
 
 
+<a id="reading-quote-5"></a>
+
+> прописные буквы означают абсолютные координаты, строчные — относительные
+
+перевод [прописные буквы…](https://www.w3.org/TR/SVG2/paths.html#:~:text=uppercase%20means%20absolute%20coordinates%2C%20lowercase%20means%20relative%20coordinates).
+
+В [SVG](../read.html?doc=html/operators/image-svg.ru.md&lang=ru#purpose-operations) путь `M 10 20 l 5 0` начинается в точке (10, 20). Строчная `l` прибавляет смещение (5, 0), конец отрезка — (15, 20). Заменим её на `L`. Теперь точка назначения задана прямо, и отрезок уйдёт к (5, 0). Так в одной строке встретились [точка и вектор](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru#reading-content).
+
+
 ## Где край пересекает клетку
 
 Rasterizer — часть системы, выполняющая rasterization, — сопоставляет фигуру с экранной сеткой. Вдоль наклонной границы одни клетки покрыты полностью, другие лишь частично. Antialiasing учитывает такие промежуточные ситуации, чтобы ступеньки на краю были менее заметны. Разные методы оценивают покрытие по-разному; ни один не превращает ограниченную сетку в бесконечно точную поверхность.
@@ -115,6 +124,28 @@ Rasterizer — часть системы, выполняющая rasterization, 
 
 перевод [Rasterization — один из типичных способов rendering 3D…](https://en.wikipedia.org/w/index.php?title=Rasterisation&oldid=1369020811#3D_images).
 
+
+<a id="reading-example-measure-raster-vector"></a>
+
+### Какая часть клетки закрашена?
+
+Проверим четыре точки внутри одного пикселя. Три попали в фигуру. Какую долю в процентах даст эта проба?
+
+```lmx
+covered :int 3
+samples :int 4
+return: 100 * covered / samples
+```
+
+Оценка покрытия равна 75 %.
+
+Полный пример: [reading\_measurements.lm2](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Freading_measurements.lm2&lang=ru#line-25).
+
+<a id="reading-figure-7"></a>
+
+![Одна из четырёх проб за краем](images/raster-vector-7.ru.svg)
+
+Чёрные точки попали внутрь зелёной фигуры. Пока её граница не пересечёт ни одной точки, оценка останется прежней.
 
 ## Рисование состоит из нескольких решений
 
@@ -145,7 +176,7 @@ Compositing соединяет новую фигуру с уже нарисов�
 
 <a id="reading-example-raster-vector-lmx-1"></a>
 
-### SVG становится одним path
+### Один контур из файла SVG
 
 svgSource описывает rectangle с началом (1, 2), шириной 10 и высотой 20 внутри SVG 100 × 50. Сейчас извлекается описание формы для дальнейшего рисования.
 
@@ -183,7 +214,7 @@ ViewBox задаёт логическую область координат SVG,
 
 <a id="reading-example-raster-vector-lmx-2"></a>
 
-### Geometry обрезается по canvas
+### Отсечение фигуры по краям холста
 
 Перед вызовом canvas заполнен одним цветом, поэтому изменившиеся pixels легко отличить от фона.
 
@@ -216,7 +247,7 @@ image.olive\olivec_rect(canvas, -1, 1, 3, 2, 0xff0000ff)
 
 <a id="reading-example-raster-vector-lmx-3"></a>
 
-### Square превращается в triangles
+### Как разбить квадрат на треугольники
 
 Contour, замкнутый контур, перечисляет четыре угла квадрата 2 × 2. Его нужно представить простыми triangles без изменения общей области.
 
@@ -342,6 +373,10 @@ Tessellator возвращает две triangles; полная программ
 
 4. SVG 2 — The painters model — перевод [SVG использует…](https://www.w3.org/TR/SVG2/render.html#:~:text=SVG%20uses%20a%20%22painters%20model%22%20of%20rendering).
 
+<a id="reading-source-5"></a>
+
+5. SVG 2 — Paths — перевод [прописные буквы…](https://www.w3.org/TR/SVG2/paths.html#:~:text=uppercase%20means%20absolute%20coordinates%2C%20lowercase%20means%20relative%20coordinates).
+
 <details>
 <summary>Связанные материалы (56)</summary>
 
@@ -410,5 +445,7 @@ Wikipedia contributors: [Rasterisation — авторы и история изм
 W3C: [SVG 2: coordinate systems](https://www.w3.org/TR/SVG2/coords.html). [Условия источника](https://www.w3.org/TR/SVG2/coords.html#Introduction).
 
 W3C: [SVG 2 — The painters model](https://www.w3.org/TR/SVG2/render.html).
+
+W3C: [SVG 2 — Paths](https://www.w3.org/TR/SVG2/paths.html). [Условия источника](https://www.w3.org/copyright/document-license/).
 
 текст, переводы и рисунки этой страницы созданы для проекта LMX и доступны по [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). При распространении указывайте эту страницу, лицензию и собственные изменения.

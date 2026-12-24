@@ -1,6 +1,6 @@
 include: "<stddef.h>"
 
-# e067: example 67 (LMX_semantics.en.md:391)
+# e067: example 67 (LMX_semantics.en.md:412)
 Object:
     int:
         count := 1

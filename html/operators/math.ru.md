@@ -1,6 +1,8 @@
 # Математические операторы
 
-Математические операторы — библиотеки Cephes, Embedded Artistry libc, SDL 3 и stb.
+Как прочитать выражение, показывают [базовые операции](#base-arithmetic). Для начала попробуйте [поменять скобки в цепочке степеней](#operator-power). Для вычислений с матрицами перейдите к [операциям над массивами](#base-array-operations).
+
+В таблицах собраны методы из библиотек Cephes, Embedded Artistry libc, SDL 3 и stb.
 
 [Все группы операторов](../operators.ru.md)
 
@@ -6224,6 +6226,29 @@ int: normal := 2 + 3 * 4, sequential := linear(2 + 3 * 4)
 Здесь `normal = 14`, `sequential = 20`. Вложенные группы в обоих случаях сохраняют собственные границы.
 
 [Expression и приоритеты](../LMX_semantics.ru.md#assignment-inside-expression) · [Контракты форм операций](../../docs/spec/OPERATION_FORMS.md)
+
+<a id="operator-power"></a>
+#### Что возводится в степень
+
+В `2 ** 3 ** 2` крайняя справа пара `3 ** 2` даёт 9. Два в девятой степени — 512. Скобки вокруг первой пары меняют порядок действий.
+
+```lmx
+Power:
+    return: int
+    run:
+        return: (2 ** 3) ** 2
+```
+
+Поэтому `Power.run()` возвращает 64. Если убрать пару скобок, получится [степень с правой группировкой](../LMX_semantics.ru.md#power-priority). Для сравнения — две законченные строки из [справочника MDN по JavaScript](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Exponentiation).
+
+![Степени справа налево дают 512. Группировка слева даёт 64.](../figures/math-power.ru.svg)
+
+```javascript
+console.log(2 ** (3 ** 2));
+console.log((2 ** 3) ** 2);
+```
+
+Первая строка печатает 512, вторая — 64. Перенося вычисления с целых на [вещественные числа](../reading/floating-point.ru.md#reading-content), проверьте ещё и точность результата. О связи степени и логарифма читайте в [элементарных функциях](../reading/elementary-functions.ru.md#reading-content).
 
 <a id="base-updates"></a>
 ### Операции с присваиванием

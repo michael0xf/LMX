@@ -120,7 +120,7 @@
 
 Elementary functions связывают знакомые величины: степень описывает масштаб, exponential — рост, sine и cosine — положение на окружности. Сначала разберём смысл этих зависимостей, затем посмотрим, как получить от библиотеки именно тот результат, который нужен задаче.
 
-## Рост и обратный вопрос
+## Как связаны рост и логарифм
 
 У exponential function скорость изменения пропорциональна текущей величине: больше накопилось — больше прибавляется за то же время. Производная описывает мгновенную скорость изменения. Для exp(x), то есть eˣ, она равна самой функции.
 
@@ -177,6 +177,8 @@ Floating-point хранит ограниченное число значащих
 
 перевод [log1p(x) = log(1+x)…](https://netlib.org/cephes/doubldoc.html#unity).
 
+Возьмём `x = 2⁻⁵⁴`. В [binary64](../read.html?doc=html/reading/floating-point.ru.md&lang=ru#reading-content) при округлении к ближайшему `1 + x` превратится в `1`. Тогда `log(1 + x)` даст ноль. Передав саму прибавку в [функцию](../read.html?doc=html/operators/math.ru.md&lang=ru#purpose-transcendental) `log1p`, получим положительное число, очень близкое к `x`.
+
 
 <a id="reading-quote-3"></a>
 
@@ -187,7 +189,7 @@ Floating-point хранит ограниченное число значащих
 
 <a id="reading-example-elementary-functions-lmx-1"></a>
 
-### Сохранить малое изменение
+### Как сохранить малую прибавку
 
 relativeChange равен 10⁻¹². Все значения имеют тип double, обычный 64-bit floating-point формат.
 
@@ -222,7 +224,7 @@ Standard\assert(math.fabs(recovered - relativeChange) < 1e-27)
 
 <a id="reading-example-elementary-functions-lmx-2"></a>
 
-### Вычислить calibration polynomial
+### Вычисление калибровочного полинома
 
 Массив [2, −3, 5] задаёт 2x² − 3x + 5 в порядке от старшей степени.
 
@@ -258,7 +260,7 @@ Domain — область допустимых аргументов — и ед�
 
 <a id="reading-example-elementary-functions-lmx-3"></a>
 
-### Проверить единицы angle
+### В каких единицах задан угол?
 
 axis = (0, 0, 1), direction = (1, 0, 0); turned заранее выделен для результата поворота.
 

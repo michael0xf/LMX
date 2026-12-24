@@ -232,7 +232,13 @@ A character list must travel from an editor to a game. JSON (JavaScript Object N
 
 ## Small pieces form a record
 
-An object groups name–value pairs; an array preserves a sequence of elements. A string stores text, a number a numeric value, a boolean true or false, and null a special empty value. These pieces form nested objects and arrays. Serialization writes data into a transferable form; deserialization reconstructs its program representation. JSON specifies the notation, but the name moons merely suggests a meaning to a person: the format itself does not establish that the number counts satellites.
+Take one entry from a catalogue of planets.
+
+`{"name":"Mars","moons":2}`
+
+The braces enclose an object, a collection of name–value pairs. The value of `name` is a string of text, and the value of `moons` is a number. JSON also offers two logical values, the booleans `true` and `false`, and a special value `null`. Put several records into an [array](../read.html?doc=html/operators/document-json.en.md&lang=en#purpose-arrays) to preserve their order.
+
+Writing the values as text for storage or transmission is serialization. Reading them back is deserialization. Why does `2` mean a count of moons? The authors of both programs agreed on that. How will they tell the records apart if they arrive one at a time?
 
 <a id="reading-connection-maps-hashes"></a>
 
@@ -259,6 +265,15 @@ A small set of textual data forms can carry nested records between independent p
 > human-readable text to store and transmit data objects
 
 [human-readable text to store and transmit data objects…](https://en.wikipedia.org/wiki/JSON#:~:text=JSON%20%28JavaScript%20Object%20Notation).
+
+
+<a id="reading-quote-5"></a>
+
+> JSON is not a framed protocol
+
+[JSON is not…](https://docs.python.org/3/library/json.html#:~:text=JSON%20is%20not%20a%20framed%20protocol).
+
+Write `1` and `2` in succession without a separator and the reader gets one number, `12`. For one document, use `[1,2]`. In a stream, we can agree to send the length of each record, as in [binary messages](../read.html?doc=html/reading/binary-messages.en.md&lang=en#reading-content).
 
 
 ## Read, then check the agreement
@@ -301,7 +316,9 @@ A schema adds explicit expectations to a representation whose syntax alone leave
 
 ## Written digits and the received number
 
-JSON retains a number’s decimal spelling, but a program chooses its own numeric type. Floating-point, a representation with a limited number of significant digits, may round a large integer, as the diagram shows. Sender and receiver therefore agree on range and precision. Dates, binary data and references to shared objects also need conventions beyond JSON. When a format evolves, existing fields should keep their meaning: a new name should not silently change an old unit of measurement.
+JSON transmits a number as decimal digits. A program can read it as a [floating-point number](../read.html?doc=html/reading/floating-point.en.md&lang=en#reading-content). In the common binary64 format, `9007199254740992` is exact. The next integer, `9007199254740993`, rounds to that same value under the usual rounding rule.
+
+Losing one unit in an order number can bring up someone else’s order. If the number only serves as a name, agree to send a string. For arithmetic, agree on a range and use [big integers](../read.html?doc=html/reading/big-integers.en.md&lang=en#reading-content) if needed.
 
 <a id="reading-connection-configuration"></a>
 
@@ -323,7 +340,11 @@ In this numeric example, a receiver with insufficient precision rounds 900719925
 
 ## Absence, null and zero differ
 
-Moons may be absent, contain null, or contain the number 0. These are three states: “not supplied,” “explicitly empty” and “known zero,” if those are the meanings the application chooses. The cJSON examples build a parse tree, the in-memory result of parsing. Its root is the top element; lookup finds a field by name. Check parsing success first, then field presence and type, then range. A buffer holds input bytes, a pointer addresses a tree element, and the field-name C string ends with a zero byte. A memory leak occurs when allocated tree storage is no longer needed but is not released.
+Compare `{}`, `{"moons":null}` and `{"moons":0}`. In our catalogue the first record says nothing about moons. In the second the author explicitly left the value empty. In the third we know there are no moons.
+
+The cJSON library builds a parse tree in memory. Field lookup begins at the root of the tree. First check that the document was read successfully, then look for the field, check its [value type](../read.html?doc=html/operators/document-json.en.md&lang=en#purpose-values) and finally test the numeric range.
+
+In the examples a buffer holds the input bytes, a pointer locates a node of the tree, and the field name is a C string ending in a zero byte. Forgetting to release the tree after use causes a memory leak.
 
 <a id="reading-quote-3"></a>
 
@@ -652,6 +673,10 @@ Sources, translations and rights
 
 4. RFC 8259 — Objects — [The names…](https://www.rfc-editor.org/rfc/rfc8259.html#section-4).
 
+<a id="reading-source-5"></a>
+
+5. Python — json.dump — [JSON is not…](https://docs.python.org/3/library/json.html#:~:text=JSON%20is%20not%20a%20framed%20protocol).
+
 <details>
 <summary>Related materials (169)</summary>
 
@@ -833,5 +858,7 @@ Wikipedia contributors: [JSON — contributors and revision history](https://en.
 Dave Gamble and cJSON contributors: [cJSON — Working with the data structure](https://github.com/DaveGamble/cJSON). [Source terms](https://github.com/DaveGamble/cJSON#working-with-the-data-structure).
 
 Tim Bray, editor; IETF: [RFC 8259 — Objects](https://www.rfc-editor.org/rfc/rfc8259.html). [Source terms](https://trustee.ietf.org/license-info/).
+
+Python Software Foundation: [Python — json.dump](https://docs.python.org/3/library/json.html). [Source terms](https://docs.python.org/3/license.html).
 
 This page's text, translations and illustrations were created for LMX and are available under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). When redistributing, credit this page, link the licence and identify your changes.

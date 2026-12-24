@@ -1,6 +1,6 @@
 include: "<stddef.h>"
 
-# e090: example 89 (LMX_semantics.en.md:1205); example 90 (LMX_semantics.en.md:1250)
+# e090: example 89 (LMX_semantics.en.md:1258); example 90 (LMX_semantics.en.md:1303)
 cycles:
     @: iteration body
     iterate:

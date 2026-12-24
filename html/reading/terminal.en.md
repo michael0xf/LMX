@@ -320,9 +320,11 @@ The cursor is at row zero, column one, where the next write begins.
 
 ## UTF-8 positions and screen columns differ
 
-Unicode assigns code points, numerical character positions, while UTF-8 stores them in sequences of varying lengths. In `Aé猫`, the respective lengths are one, two and three bytes. An offset is a displacement from the start of a buffer, a memory region; the boundaries are therefore zero, one, three and six. These numbers help read complete code points but do not measure displayed line width.
+In `Aé猫` we have three characters. [Unicode](../read.html?doc=html/reading/unicode-text.en.md&lang=en#reading-content) gives each one here a number called a code point. UTF-8 stores them in one, two and three bytes respectively. Measuring the offset from the beginning of a memory region, or buffer, gives boundaries at 0, 1, 3 and 6.
 
-A glyph, a visible character form, may combine several code points. A combining mark adds a sign to a preceding letter, while a grapheme cluster groups such a sequence as one perceived sign. Some signs occupy two terminal columns. UTF-8 traversal, grapheme-cluster editing and screen-width calculation therefore need separate rules even when they operate on the same text.
+Suppose our terminal assigns one column each to `A` and `é` and two to `猫`. The screen boundaries are at 0, 1, 2 and 4. Starting at position 2, the [cursor](../read.html?doc=html/operators/ui-terminal.en.md&lang=en#purpose-cursor) crosses the last character in two columns while the pointer in memory advances three bytes.
+
+Now write `é` with two code points, a letter and an accent (a combining mark). We can edit the pair as one unit called a grapheme cluster. A [drawn shape](../read.html?doc=html/reading/fonts.en.md&lang=en#reading-content), or glyph, can also correspond to several code points. Moving through memory, editing and displaying text each need their own rules.
 
 <a id="reading-connection-unicode-text"></a>
 

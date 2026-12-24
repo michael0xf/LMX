@@ -315,7 +315,7 @@ Q16.16 задаёт постоянный шаг чисел; [floating-point ме
 
 <a id="reading-example-sensor-fusion-lmx-1"></a>
 
-### Prediction 10 встречает measurement 14
+### Что делать, если прогноз равен 10, а измерение даёт 14?
 
 В Q16.16 заданы x=10 и P=4 — прогноз и его variance; z=14 и R=4 — измерение и его variance. H=1 связывает измерение с той же величиной состояния.
 
@@ -326,7 +326,9 @@ Standard\assert(math.fabs(number.fixed\fix16_to_dbl(filter\x\data[0][0]) - 12) <
 Standard\assert(math.fabs(number.fixed\fix16_to_dbl(filter\P\data[0][0]) - 2) < 0.001)
 ```
 
-После correction получаются x=12 и P=2. Середина следует из заданной модели и равных variances, а не из общего правила усреднять любые sensors.
+Измерение выше прогноза на `14 − 10 = 4`. В этой модели вес поправки равен `4 / (4 + 4) = 1/2`. Прибавим к прогнозу половину расхождения и получим `10 + 2 = 12`. Дисперсия после поправки тоже вычисляется через этот вес, `(1 − 1/2) × 4 = 2`.
+
+Если увеличить дисперсию измерения, [фильтр](../read.html?doc=html/operators/sensor.ru.md&lang=ru#purpose-fusion) даст ему меньший вес и результат окажется ближе к прогнозу.
 
 Полный пример: [more\_science\_scalar\_measurement\_update.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_scalar_measurement_update.lm3&lang=ru#line-17).
 
@@ -348,7 +350,7 @@ Quaternion q = (√0.5, 0, 0, √0.5) записан в порядке (w, x, y,
 
 <a id="reading-example-sensor-fusion-lmx-2"></a>
 
-### Quaternion показывает yaw
+### Как определить угол рыскания по кватерниону
 
 q уже содержит quaternion (w, x, y, z) = (√0.5, 0, 0, √0.5). Проверим представление того же поворота в Euler angles.
 
@@ -377,7 +379,7 @@ Linear transform получает новые координаты как взв�
 
 <a id="reading-example-sensor-fusion-lmx-3"></a>
 
-### Согласовать масштабы двух axes
+### Как согласовать масштабы по двум осям
 
 a = diag(2, 3) и b = (4, 5) подготовлены в Q16.16; out обнулён.
 

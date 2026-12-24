@@ -286,6 +286,29 @@ A digital filter alters selected signal properties through operations on sampled
 [reduce or enhance certain aspects of that signal…](https://en.wikipedia.org/w/index.php?title=Digital_filter&oldid=1373886481#mw-content-text).
 
 
+<a id="reading-example-measure-filters"></a>
+
+### Where did the peak go?
+
+The centre of a short pulse is 12. Both neighbours are 3. Replace the centre with the mean of all three samples.
+
+```lmx
+a :int 3
+b :int 12
+c :int 3
+return: (a + b + c) / 3
+```
+
+The mean is 6.
+
+Full example: [reading\_measurements.lm2](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Freading_measurements.lm2&lang=en#line-41).
+
+<a id="reading-figure-7"></a>
+
+![Mean of three samples](images/filters-7.en.svg)
+
+Slide the window one sample to the right. The next mean needs the original 12 and 3 as well as a new sample. Keep the original centre available.
+
 ## Feedback adds memory
 
 IIR, infinite impulse response, also uses previous output values. Feedback through saved state can produce a long response with relatively few coefficients. State matters: excessive gain, rounding or incorrect initialization can change the expected behaviour.
@@ -337,7 +360,7 @@ Changing the time grid includes filtering and calculation of output values.
 
 <a id="reading-example-filters-lmx-1"></a>
 
-### Three taps give four
+### Why is the result four?
 
 The fragment computes one dot product at one sliding-window position. Moving the window along the stream is a subsequent step.
 
@@ -353,7 +376,7 @@ Standard\assert(result = 4)
 Standard\assert(audio.dsp\dotprod_rrrf_destroy(filter) = LiquidDspNative.okay())
 ```
 
-Weights [0.25,0.5,0.25] give 0.5 + 2 + 1.5 = 4.
+The weighted sum for `[2,4,6]` is `0.5 + 2 + 1.5 = 4`. Imagine putting 7 in all three positions. The output would also be 7 because the weights add up to one. This gives us a quick check that the [filter](../read.html?doc=html/operators/math-filter.en.md&lang=en#purpose-processing) preserves a constant signal away from the edges.
 
 Full example: [more\_science\_three\_tap\_smoothing.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_three_tap_smoothing.lm3&lang=en#line-7).
 

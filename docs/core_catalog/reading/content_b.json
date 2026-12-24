@@ -39,7 +39,7 @@
         },
         {
           "heading": {
-            "ru": "Три цвета и три разных alpha",
+            "ru": "Три цвета с разной степенью прозрачности",
             "en": "Three colours, three alpha values"
           },
           "body": {
@@ -1211,6 +1211,190 @@
               }
             ]
           }
+        },
+        {
+          "kind": "scene",
+          "variant": "measure_pixels",
+          "example_id": "measure-pixels",
+          "after_section": 4,
+          "title": {
+            "ru": "Два пикселя и отступ",
+            "en": "Two pixels and padding"
+          },
+          "labels": {
+            "ru": [
+              "R",
+              "G",
+              "B",
+              "–",
+              "0",
+              "1",
+              "2",
+              "3"
+            ],
+            "en": [
+              "R",
+              "G",
+              "B",
+              "–",
+              "0",
+              "1",
+              "2",
+              "3"
+            ]
+          },
+          "caption": {
+            "ru": "Внизу указаны смещения байтов от начала строки. Два последних байта в цвет не входят.",
+            "en": "Offsets run along the bottom. The final two bytes carry no colour information."
+          },
+          "scene": {
+            "elements": [
+              {
+                "op": "box",
+                "x": 0,
+                "y": 0,
+                "w": 96,
+                "h": 76,
+                "fill": 1,
+                "label": 0
+              },
+              {
+                "op": "box",
+                "x": 102,
+                "y": 0,
+                "w": 96,
+                "h": 76,
+                "fill": 2,
+                "label": 1
+              },
+              {
+                "op": "box",
+                "x": 204,
+                "y": 0,
+                "w": 96,
+                "h": 76,
+                "fill": 0,
+                "label": 2
+              },
+              {
+                "op": "box",
+                "x": 306,
+                "y": 0,
+                "w": 96,
+                "h": 76,
+                "fill": 1,
+                "label": 0
+              },
+              {
+                "op": "box",
+                "x": 408,
+                "y": 0,
+                "w": 96,
+                "h": 76,
+                "fill": 2,
+                "label": 1
+              },
+              {
+                "op": "box",
+                "x": 510,
+                "y": 0,
+                "w": 96,
+                "h": 76,
+                "fill": 0,
+                "label": 2
+              },
+              {
+                "op": "box",
+                "x": 612,
+                "y": 0,
+                "w": 96,
+                "h": 76,
+                "fill": "blank",
+                "label": 3
+              },
+              {
+                "op": "box",
+                "x": 714,
+                "y": 0,
+                "w": 96,
+                "h": 76,
+                "fill": "blank",
+                "label": 3
+              },
+              {
+                "op": "box",
+                "x": 0,
+                "y": 90,
+                "w": 96,
+                "h": 76,
+                "fill": 2,
+                "label": 4
+              },
+              {
+                "op": "box",
+                "x": 102,
+                "y": 90,
+                "w": 96,
+                "h": 76,
+                "fill": 2,
+                "label": 5
+              },
+              {
+                "op": "box",
+                "x": 204,
+                "y": 90,
+                "w": 96,
+                "h": 76,
+                "fill": 2,
+                "label": 6
+              },
+              {
+                "op": "box",
+                "x": 306,
+                "y": 90,
+                "w": 96,
+                "h": 76,
+                "fill": 2,
+                "label": 7
+              },
+              {
+                "op": "box",
+                "x": 408,
+                "y": 90,
+                "w": 96,
+                "h": 76,
+                "fill": 2,
+                "value": "4"
+              },
+              {
+                "op": "box",
+                "x": 510,
+                "y": 90,
+                "w": 96,
+                "h": 76,
+                "fill": 2,
+                "value": "5"
+              },
+              {
+                "op": "box",
+                "x": 612,
+                "y": 90,
+                "w": 96,
+                "h": 76,
+                "fill": 2,
+                "value": "6"
+              },
+              {
+                "op": "box",
+                "x": 714,
+                "y": 90,
+                "w": 96,
+                "h": 76,
+                "fill": 2,
+                "value": "7"
+              }
+            ]
+          }
         }
       ],
       "quotes": [
@@ -1257,13 +1441,30 @@
           "translation_scope": "excerpt",
           "astra_space_addition": true,
           "verification_ref": "turn803552657view4"
+        },
+        {
+          "en": "Data is stored as a one-dimensional array in the RGBA order.",
+          "ru": "Данные хранятся в одномерном массиве в порядке RGBA.",
+          "source_url": "https://developer.mozilla.org/en-US/docs/Web/API/ImageData/data#:~:text=Data%20is%20stored%20as%20a%20one%2Ddimensional%20array%20in%20the%20RGBA%20order.",
+          "title": "ImageData.data — MDN Web Docs",
+          "license": "CC-BY-SA-4.0",
+          "source_kind": "documentation",
+          "author": "MDN contributors (CC BY-SA 4.0)",
+          "rights_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "checked_at": "2026-12-24",
+          "after_section": 0,
+          "label_words": 1,
+          "note": {
+            "ru": "Посмотрим на `ImageData.data` у холста шириной три точки. Первая строка займёт 12 элементов [массива](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru#reading-content). Во второй строке красная составляющая первой точки окажется под номером 12, второй — 16, а её непрозрачность — 19. Здесь мы считаем элементы с нуля. Чтобы перейти к байтам, понадобится [размер элемента](../read.html?doc=html/LMX_semantics.ru.md&lang=ru#arrays).",
+            "en": "Consider `ImageData.data` on a canvas three pixels wide. The first row takes 12 [array](../read.html?doc=html/reading/arrays-lists.en.md&lang=en#reading-content) elements. In the second row the first red component is at index 12, the next at 16 and the second pixel’s opacity at 19. We are counting elements from zero. Converting to bytes requires the [element size](../read.html?doc=html/LMX_semantics.en.md&lang=en#arrays)."
+          }
         }
       ],
       "examples": [
         {
           "id": "pixels-lmx-1",
           "title": {
-            "ru": "Все RGBA bytes возвращаются",
+            "ru": "Сохранились ли все байты RGBA?",
             "en": "Every RGBA byte returns"
           },
           "lead": {
@@ -1298,7 +1499,7 @@
         {
           "id": "pixels-lmx-2",
           "title": {
-            "ru": "Из gray получается RGBA",
+            "ru": "От оттенков серого к RGBA",
             "en": "Gray becomes RGBA"
           },
           "lead": {
@@ -1328,7 +1529,7 @@
         {
           "id": "pixels-lmx-3",
           "title": {
-            "ru": "Ровно четыре окрашенных pixels",
+            "ru": "Ровно четыре закрашенных пикселя",
             "en": "Exactly four coloured pixels"
           },
           "lead": {
@@ -1362,6 +1563,30 @@
               "path": "docs/core_catalog/bindings/image.lm2",
               "symbol": "image.olive\\olivec_rect",
               "line": 70413
+            }
+          ]
+        },
+        {
+          "id": "measure-pixels",
+          "title": {
+            "ru": "С какого байта начинается вторая строка?",
+            "en": "Where does row two start?"
+          },
+          "lead": {
+            "ru": "У картинки по два пикселя RGB в строке. После каждых шести байтов цвета оставим два байта выравнивания.",
+            "en": "Each row contains two RGB pixels. Leave two padding bytes after the six colour bytes."
+          },
+          "code": "width :int 2\nchannels :int 3\npadding :int 2\nreturn: width * channels + padding",
+          "explanation": {
+            "ru": "Первая строка занимает байты с 0 по 7. Красная компонента следующей строки начинается в байте 8.",
+            "en": "The first row occupies bytes 0 through 7. The red component of the next row begins at byte 8."
+          },
+          "after_section": 4,
+          "sources": [
+            {
+              "path": "docs/core_catalog/examples/reading_measurements.lm2",
+              "symbol": "ReadingMeasurements\\PixelRow",
+              "line": 3
             }
           ]
         }
@@ -2112,6 +2337,118 @@
               }
             ]
           }
+        },
+        {
+          "kind": "scene",
+          "variant": "measure_raster_vector",
+          "example_id": "measure-raster-vector",
+          "after_section": 1,
+          "title": {
+            "ru": "Одна из четырёх проб за краем",
+            "en": "One of four samples falls outside"
+          },
+          "labels": {
+            "ru": [
+              "3 / 4",
+              "75 %"
+            ],
+            "en": [
+              "3 / 4",
+              "75 %"
+            ]
+          },
+          "caption": {
+            "ru": "Чёрные точки попали внутрь зелёной фигуры. Пока её граница не пересечёт ни одной точки, оценка останется прежней.",
+            "en": "Solid points lie inside the green shape. The estimate stays the same until the edge crosses a sample point."
+          },
+          "scene": {
+            "elements": [
+              {
+                "op": "rect",
+                "x": 0,
+                "y": 0,
+                "w": 320,
+                "h": 320,
+                "radius": 0,
+                "width": 4,
+                "fill": "blank"
+              },
+              {
+                "op": "path",
+                "points": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    320,
+                    0
+                  ],
+                  [
+                    320,
+                    80
+                  ],
+                  [
+                    80,
+                    320
+                  ],
+                  [
+                    0,
+                    320
+                  ]
+                ],
+                "close": true,
+                "fill": 2,
+                "width": 4
+              },
+              {
+                "op": "circle",
+                "x": 80,
+                "y": 80,
+                "r": 14,
+                "fill": "ink",
+                "width": 4
+              },
+              {
+                "op": "circle",
+                "x": 240,
+                "y": 80,
+                "r": 14,
+                "fill": "ink",
+                "width": 4
+              },
+              {
+                "op": "circle",
+                "x": 80,
+                "y": 240,
+                "r": 14,
+                "fill": "ink",
+                "width": 4
+              },
+              {
+                "op": "circle",
+                "x": 240,
+                "y": 240,
+                "r": 14,
+                "fill": "blank",
+                "width": 4
+              },
+              {
+                "op": "text",
+                "x": 510,
+                "y": 130,
+                "width": 260,
+                "label": 0
+              },
+              {
+                "op": "text",
+                "x": 510,
+                "y": 210,
+                "width": 260,
+                "label": 1
+              }
+            ]
+          }
         }
       ],
       "quotes": [
@@ -2170,13 +2507,30 @@
           "checked_at": "2026-12-20",
           "after_section": 2,
           "label_words": 2
+        },
+        {
+          "en": "uppercase means absolute coordinates, lowercase means relative coordinates",
+          "ru": "прописные буквы означают абсолютные координаты, строчные — относительные",
+          "source_url": "https://www.w3.org/TR/SVG2/paths.html#:~:text=uppercase%20means%20absolute%20coordinates%2C%20lowercase%20means%20relative%20coordinates",
+          "title": "SVG 2 — Paths",
+          "license": "source-terms",
+          "source_kind": "documentation",
+          "author": "W3C",
+          "rights_url": "https://www.w3.org/copyright/document-license/",
+          "checked_at": "2026-12-24",
+          "after_section": 0,
+          "label_words": 2,
+          "note": {
+            "ru": "В [SVG](../read.html?doc=html/operators/image-svg.ru.md&lang=ru#purpose-operations) путь `M 10 20 l 5 0` начинается в точке (10, 20). Строчная `l` прибавляет смещение (5, 0), конец отрезка — (15, 20). Заменим её на `L`. Теперь точка назначения задана прямо, и отрезок уйдёт к (5, 0). Так в одной строке встретились [точка и вектор](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru#reading-content).",
+            "en": "In [SVG](../read.html?doc=html/operators/image-svg.en.md&lang=en#purpose-operations) the path `M 10 20 l 5 0` starts at (10, 20). Lowercase `l` adds an offset of (5, 0), ending the segment at (15, 20). Change it to `L` and the destination is given directly. The line now runs to (5, 0). Here we have both a [point and a vector](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en#reading-content) in one line."
+          }
         }
       ],
       "examples": [
         {
           "id": "raster-vector-lmx-1",
           "title": {
-            "ru": "SVG становится одним path",
+            "ru": "Один контур из файла SVG",
             "en": "SVG becomes one path"
           },
           "lead": {
@@ -2211,7 +2565,7 @@
         {
           "id": "raster-vector-lmx-2",
           "title": {
-            "ru": "Geometry обрезается по canvas",
+            "ru": "Отсечение фигуры по краям холста",
             "en": "Geometry clips to the canvas"
           },
           "lead": {
@@ -2251,7 +2605,7 @@
         {
           "id": "raster-vector-lmx-3",
           "title": {
-            "ru": "Square превращается в triangles",
+            "ru": "Как разбить квадрат на треугольники",
             "en": "A square becomes triangles"
           },
           "lead": {
@@ -2290,6 +2644,30 @@
               "path": "docs/core_catalog/bindings/geo.lm2",
               "symbol": "geo.tessellation\\tessGetElementCount",
               "line": 5428
+            }
+          ]
+        },
+        {
+          "id": "measure-raster-vector",
+          "title": {
+            "ru": "Какая часть клетки закрашена?",
+            "en": "How much of a cell is covered?"
+          },
+          "lead": {
+            "ru": "Проверим четыре точки внутри одного пикселя. Три попали в фигуру. Какую долю в процентах даст эта проба?",
+            "en": "Test four points within a pixel. Three fall inside the shape. What percentage does this sample give?"
+          },
+          "code": "covered :int 3\nsamples :int 4\nreturn: 100 * covered / samples",
+          "explanation": {
+            "ru": "Оценка покрытия равна 75 %.",
+            "en": "Estimated coverage is 75%."
+          },
+          "after_section": 1,
+          "sources": [
+            {
+              "path": "docs/core_catalog/examples/reading_measurements.lm2",
+              "symbol": "ReadingMeasurements\\Coverage",
+              "line": 25
             }
           ]
         }
@@ -2343,7 +2721,7 @@
         },
         {
           "heading": {
-            "ru": "Fragment может не стать видимым pixel",
+            "ru": "Почему фрагмент может не попасть на экран",
             "en": "A fragment may never become visible"
           },
           "body": {
@@ -3315,13 +3693,30 @@
           "checked_at": "2026-12-20",
           "after_section": 4,
           "label_words": 2
+        },
+        {
+          "en": "Source is placed over the destination.",
+          "ru": "Источник помещается поверх назначения.",
+          "source_url": "https://www.w3.org/TR/compositing-1/#:~:text=Source%20is%20placed%20over%20the%20destination.",
+          "title": "Compositing and Blending Level 1 — source-over",
+          "license": "source-terms",
+          "source_kind": "documentation",
+          "author": "W3C",
+          "rights_url": "https://www.w3.org/copyright/document-license/",
+          "checked_at": "2026-12-24",
+          "after_section": 4,
+          "label_words": 3,
+          "note": {
+            "ru": "В правиле `source-over` источник — новая картинка, назначение — уже нарисованный фон. Наложим на непрозрачный фон две [картинки](../read.html?doc=html/reading/sprites.ru.md&lang=ru#reading-content) с непрозрачностью ½. Верхняя даст половину результата, нижняя — четверть. Ещё четверть придётся на фон. Переставим картинки и заметим, чей цвет стал сильнее.",
+            "en": "In the `source-over` rule the source is the incoming image and the destination is what we already drew. Place two [sprites](../read.html?doc=html/reading/sprites.en.md&lang=en#reading-content) at half opacity over an opaque background. The top one contributes half the result, the lower one a quarter. The background supplies the remaining quarter. Swap the sprites and see which colour grows stronger."
+          }
         }
       ],
       "examples": [
         {
           "id": "graphics-pipeline-lmx-1",
           "title": {
-            "ru": "Indices собирают одну грань",
+            "ru": "Как индексы задают грань",
             "en": "Indices form one face"
           },
           "lead": {
@@ -3356,7 +3751,7 @@
         {
           "id": "graphics-pipeline-lmx-2",
           "title": {
-            "ru": "Node добавляет translation",
+            "ru": "Как узел сцены смещает объект",
             "en": "A node adds translation"
           },
           "lead": {
@@ -3401,7 +3796,7 @@
         {
           "id": "graphics-pipeline-lmx-3",
           "title": {
-            "ru": "Точка проходит туда и обратно",
+            "ru": "Прямое и обратное преобразование точки",
             "en": "A point travels out and back"
           },
           "lead": {
@@ -3458,7 +3853,7 @@
         },
         {
           "heading": {
-            "ru": "Matrix меняет систему описания",
+            "ru": "Как матрица меняет координаты",
             "en": "Matrices change the description"
           },
           "body": {
@@ -3468,7 +3863,7 @@
         },
         {
           "heading": {
-            "ru": "Файл сцены переносит договорённости",
+            "ru": "Как заданы координаты в файле сцены",
             "en": "Scene files carry conventions"
           },
           "body": {
@@ -3478,7 +3873,7 @@
         },
         {
           "heading": {
-            "ru": "Две стороны задают площадь и normal",
+            "ru": "Как найти площадь и нормаль по двум сторонам",
             "en": "Two sides determine area and normal"
           },
           "body": {
@@ -3488,7 +3883,7 @@
         },
         {
           "heading": {
-            "ru": "Quaternion хранит поворот, а не положение",
+            "ru": "Как кватернион задаёт поворот",
             "en": "A quaternion stores orientation, not position"
           },
           "body": {
@@ -4356,6 +4751,163 @@
               }
             ]
           }
+        },
+        {
+          "kind": "scene",
+          "variant": "measure_vectors_transforms",
+          "example_id": "measure-vectors-transforms",
+          "after_section": 0,
+          "title": {
+            "ru": "Два смещения и один прямой путь",
+            "en": "Two offsets and one straight path"
+          },
+          "labels": {
+            "ru": [
+              "3",
+              "4",
+              "5"
+            ],
+            "en": [
+              "3",
+              "4",
+              "5"
+            ]
+          },
+          "caption": {
+            "ru": "У прямоугольного треугольника стороны 3, 4 и 5. Путь по прямой на две клетки короче пути вдоль катетов.",
+            "en": "The right triangle has sides 3, 4 and 5. Going straight saves two cells compared with following the legs."
+          },
+          "scene": {
+            "elements": [
+              {
+                "op": "line",
+                "x1": 0,
+                "y1": 0,
+                "x2": 0,
+                "y2": 280,
+                "width": 2,
+                "dash": true
+              },
+              {
+                "op": "line",
+                "x1": 70,
+                "y1": 0,
+                "x2": 70,
+                "y2": 280,
+                "width": 2,
+                "dash": true
+              },
+              {
+                "op": "line",
+                "x1": 140,
+                "y1": 0,
+                "x2": 140,
+                "y2": 280,
+                "width": 2,
+                "dash": true
+              },
+              {
+                "op": "line",
+                "x1": 210,
+                "y1": 0,
+                "x2": 210,
+                "y2": 280,
+                "width": 2,
+                "dash": true
+              },
+              {
+                "op": "line",
+                "x1": 0,
+                "y1": 0,
+                "x2": 210,
+                "y2": 0,
+                "width": 2,
+                "dash": true
+              },
+              {
+                "op": "line",
+                "x1": 0,
+                "y1": 70,
+                "x2": 210,
+                "y2": 70,
+                "width": 2,
+                "dash": true
+              },
+              {
+                "op": "line",
+                "x1": 0,
+                "y1": 140,
+                "x2": 210,
+                "y2": 140,
+                "width": 2,
+                "dash": true
+              },
+              {
+                "op": "line",
+                "x1": 0,
+                "y1": 210,
+                "x2": 210,
+                "y2": 210,
+                "width": 2,
+                "dash": true
+              },
+              {
+                "op": "line",
+                "x1": 0,
+                "y1": 280,
+                "x2": 210,
+                "y2": 280,
+                "width": 2,
+                "dash": true
+              },
+              {
+                "op": "arrow",
+                "x1": 0,
+                "y1": 0,
+                "x2": 210,
+                "y2": 0,
+                "width": 7
+              },
+              {
+                "op": "arrow",
+                "x1": 210,
+                "y1": 0,
+                "x2": 210,
+                "y2": 280,
+                "width": 7
+              },
+              {
+                "op": "arrow",
+                "x1": 0,
+                "y1": 0,
+                "x2": 210,
+                "y2": 280,
+                "width": 8,
+                "color": 1
+              },
+              {
+                "op": "text",
+                "label": 0,
+                "x": 105,
+                "y": -30,
+                "width": 250
+              },
+              {
+                "op": "text",
+                "label": 1,
+                "x": 260,
+                "y": 150,
+                "width": 250
+              },
+              {
+                "op": "text",
+                "label": 2,
+                "x": 40,
+                "y": 180,
+                "width": 250
+              }
+            ]
+          }
         }
       ],
       "quotes": [
@@ -4401,14 +4953,18 @@
           "after_section": 3,
           "translation_scope": "excerpt",
           "astra_space_addition": true,
-          "verification_ref": "turn257033575view3"
+          "verification_ref": "turn257033575view3",
+          "note": {
+            "ru": "Для смещения (3, 4) длина равна 5. Разделим обе координаты на 5 и получим единичное направление с координатами 0,6 и 0,8. При повороте на четверть оборота против часовой стрелки исходный вектор станет (−4, 3). Длина останется равной 5. Это удобная проверка [матричного произведения в LMX](../read.html?doc=html/LMX_semantics.ru.md&lang=ru#matrix-operations).",
+            "en": "The displacement (3, 4) has length 5. Divide both components by 5 to obtain the unit direction (0.6, 0.8). A quarter turn counterclockwise takes the original vector to (−4, 3). Its length stays 5. This gives us a useful check on a [matrix product in LMX](../read.html?doc=html/LMX_semantics.en.md&lang=en#matrix-operations)."
+          }
         }
       ],
       "examples": [
         {
           "id": "vectors-transforms-lmx-1",
           "title": {
-            "ru": "Направление отдельно от длины",
+            "ru": "Как отделить направление от длины вектора",
             "en": "Direction separated from length"
           },
           "lead": {
@@ -4431,7 +4987,7 @@
             {
               "path": "docs/core_catalog/bindings/math.lm2",
               "symbol": "math.linear\\linmath\\vec3_sub",
-              "line": 25681
+              "line": 33557
             },
             {
               "path": "docs/core_catalog/bindings/math.lm2",
@@ -4441,19 +4997,19 @@
             {
               "path": "docs/core_catalog/bindings/math.lm2",
               "symbol": "math.linear\\linmath\\vec3_norm",
-              "line": 26166
+              "line": 33504
             },
             {
               "path": "docs/core_catalog/bindings/math.lm2",
               "symbol": "math.linear\\linmath\\vec3_scale",
-              "line": 20642
+              "line": 33517
             }
           ]
         },
         {
           "id": "vectors-transforms-lmx-2",
           "title": {
-            "ru": "Площадь и normal одного triangle",
+            "ru": "Площадь и нормаль треугольника",
             "en": "Area and normal of one triangle"
           },
           "lead": {
@@ -4476,7 +5032,7 @@
             {
               "path": "docs/core_catalog/bindings/math.lm2",
               "symbol": "math.linear\\linmath\\vec3_sub",
-              "line": 25681
+              "line": 33557
             },
             {
               "path": "docs/core_catalog/bindings/math.lm2",
@@ -4491,14 +5047,14 @@
             {
               "path": "docs/core_catalog/bindings/math.lm2",
               "symbol": "math.linear\\linmath\\vec3_norm",
-              "line": 26166
+              "line": 33504
             }
           ]
         },
         {
           "id": "vectors-transforms-lmx-3",
           "title": {
-            "ru": "Quarter turn вокруг z",
+            "ru": "Поворот на четверть оборота вокруг оси z",
             "en": "A quarter turn around z"
           },
           "lead": {
@@ -4521,7 +5077,7 @@
             {
               "path": "docs/core_catalog/bindings/math.lm2",
               "symbol": "math.linear\\linmath\\quat_rotate",
-              "line": 18111
+              "line": 33369
             },
             {
               "path": "docs/core_catalog/bindings/math.lm2",
@@ -4531,7 +5087,31 @@
             {
               "path": "docs/core_catalog/bindings/math.lm2",
               "symbol": "math.fabs",
-              "line": 326
+              "line": 36711
+            }
+          ]
+        },
+        {
+          "id": "measure-vectors-transforms",
+          "title": {
+            "ru": "Дотянется ли перо до точки?",
+            "en": "Can the pen reach the point?"
+          },
+          "lead": {
+            "ru": "От начала до цели три клетки вправо и четыре вниз. У пера запас хода пять клеток. Сравним квадраты расстояний.",
+            "en": "The target is three cells right and four down. The pen can travel five cells. Compare squared distances."
+          },
+          "code": "dx :int 3\ndy :int 4\nreturn: dx * dx + dy * dy",
+          "explanation": {
+            "ru": "Квадрат расстояния равен 25. Запаса на пять клеток хватит в точности.",
+            "en": "The squared distance is 25. A range of five cells is just enough."
+          },
+          "after_section": 0,
+          "sources": [
+            {
+              "path": "docs/core_catalog/examples/reading_measurements.lm2",
+              "symbol": "ReadingMeasurements\\DistanceSquared",
+              "line": 37
             }
           ]
         }
@@ -4545,7 +5125,7 @@
       "sections": [
         {
           "heading": {
-            "ru": "Broad phase: отсеять лишние пары",
+            "ru": "Предварительная проверка пар объектов",
             "en": "Start with a broad test"
           },
           "body": {
@@ -4555,7 +5135,7 @@
         },
         {
           "heading": {
-            "ru": "Narrow phase: проверить точную форму",
+            "ru": "Точная проверка формы объектов",
             "en": "Then inspect the actual shape"
           },
           "body": {
@@ -4565,7 +5145,7 @@
         },
         {
           "heading": {
-            "ru": "Столкновение имеет время и последствия",
+            "ru": "Когда столкнутся объекты и что произойдёт дальше",
             "en": "Contact has timing and consequences"
           },
           "body": {
@@ -4585,7 +5165,7 @@
         },
         {
           "heading": {
-            "ru": "Расстояние и triangulation дают другие ответы",
+            "ru": "Когда нужны расстояние и триангуляция",
             "en": "Distance and triangulation answer other questions"
           },
           "body": {
@@ -5235,6 +5815,319 @@
               }
             ]
           }
+        },
+        {
+          "kind": "scene",
+          "variant": "measure_collisions",
+          "example_id": "measure-collisions",
+          "after_section": 1,
+          "title": {
+            "ru": "Общие столбцы 3 и 4",
+            "en": "Shared columns 3 and 4"
+          },
+          "labels": {
+            "ru": [
+              "0",
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "[0, 5)"
+            ],
+            "en": [
+              "0",
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "[0, 5)"
+            ]
+          },
+          "caption": {
+            "ru": "Если начало правой сдвинуть в 5, фигуры только соприкоснутся. При дальнейшем сдвиге отрицательный результат покажет зазор.",
+            "en": "Move the start of the right rectangle to 5 and the shapes just touch. A further shift gives a negative result indicating a gap."
+          },
+          "scene": {
+            "elements": [
+              {
+                "op": "rect",
+                "x": 0,
+                "y": 0,
+                "w": 105,
+                "h": 132,
+                "radius": 0,
+                "width": 3,
+                "fill": 0
+              },
+              {
+                "op": "text",
+                "x": 52,
+                "y": 221,
+                "width": 87,
+                "label": 0
+              },
+              {
+                "op": "rect",
+                "x": 105,
+                "y": 0,
+                "w": 105,
+                "h": 132,
+                "radius": 0,
+                "width": 3,
+                "fill": 0
+              },
+              {
+                "op": "text",
+                "x": 157,
+                "y": 221,
+                "width": 87,
+                "label": 1
+              },
+              {
+                "op": "rect",
+                "x": 210,
+                "y": 0,
+                "w": 105,
+                "h": 132,
+                "radius": 0,
+                "width": 3,
+                "fill": 0
+              },
+              {
+                "op": "text",
+                "x": 262,
+                "y": 221,
+                "width": 87,
+                "label": 2
+              },
+              {
+                "op": "rect",
+                "x": 315,
+                "y": 0,
+                "w": 105,
+                "h": 132,
+                "radius": 0,
+                "width": 3,
+                "fill": 1
+              },
+              {
+                "op": "text",
+                "x": 367,
+                "y": 221,
+                "width": 87,
+                "label": 3
+              },
+              {
+                "op": "rect",
+                "x": 420,
+                "y": 0,
+                "w": 105,
+                "h": 132,
+                "radius": 0,
+                "width": 3,
+                "fill": 1
+              },
+              {
+                "op": "text",
+                "x": 472,
+                "y": 221,
+                "width": 87,
+                "label": 4
+              },
+              {
+                "op": "rect",
+                "x": 525,
+                "y": 0,
+                "w": 105,
+                "h": 132,
+                "radius": 0,
+                "width": 3,
+                "fill": 2
+              },
+              {
+                "op": "text",
+                "x": 577,
+                "y": 221,
+                "width": 87,
+                "label": 5
+              },
+              {
+                "op": "rect",
+                "x": 630,
+                "y": 0,
+                "w": 105,
+                "h": 132,
+                "radius": 0,
+                "width": 3,
+                "fill": 2
+              },
+              {
+                "op": "text",
+                "x": 682,
+                "y": 221,
+                "width": 87,
+                "label": 6
+              },
+              {
+                "op": "line",
+                "x1": 0,
+                "y1": 140,
+                "x2": 0,
+                "y2": 158,
+                "width": 3,
+                "dash": false,
+                "color": "ink"
+              },
+              {
+                "op": "line",
+                "x1": 105,
+                "y1": 140,
+                "x2": 105,
+                "y2": 158,
+                "width": 3,
+                "dash": false,
+                "color": "ink"
+              },
+              {
+                "op": "line",
+                "x1": 210,
+                "y1": 140,
+                "x2": 210,
+                "y2": 158,
+                "width": 3,
+                "dash": false,
+                "color": "ink"
+              },
+              {
+                "op": "line",
+                "x1": 315,
+                "y1": 140,
+                "x2": 315,
+                "y2": 158,
+                "width": 3,
+                "dash": false,
+                "color": "ink"
+              },
+              {
+                "op": "line",
+                "x1": 420,
+                "y1": 140,
+                "x2": 420,
+                "y2": 158,
+                "width": 3,
+                "dash": false,
+                "color": "ink"
+              },
+              {
+                "op": "line",
+                "x1": 525,
+                "y1": 140,
+                "x2": 525,
+                "y2": 158,
+                "width": 3,
+                "dash": false,
+                "color": "ink"
+              },
+              {
+                "op": "line",
+                "x1": 630,
+                "y1": 140,
+                "x2": 630,
+                "y2": 158,
+                "width": 3,
+                "dash": false,
+                "color": "ink"
+              },
+              {
+                "op": "line",
+                "x1": 735,
+                "y1": 140,
+                "x2": 735,
+                "y2": 158,
+                "width": 3,
+                "dash": false,
+                "color": "ink"
+              },
+              {
+                "op": "line",
+                "x1": 0,
+                "y1": -43,
+                "x2": 525,
+                "y2": -43,
+                "width": 5,
+                "dash": false,
+                "color": "ink"
+              },
+              {
+                "op": "line",
+                "x1": 0,
+                "y1": -57,
+                "x2": 0,
+                "y2": -29,
+                "width": 4,
+                "dash": false,
+                "color": "ink"
+              },
+              {
+                "op": "line",
+                "x1": 525,
+                "y1": -57,
+                "x2": 525,
+                "y2": -29,
+                "width": 4,
+                "dash": false,
+                "color": "ink"
+              },
+              {
+                "op": "text",
+                "x": 262.5,
+                "y": -66,
+                "width": 160,
+                "label": 7
+              },
+              {
+                "op": "line",
+                "x1": 315,
+                "y1": -124,
+                "x2": 735,
+                "y2": -124,
+                "width": 5,
+                "dash": false,
+                "color": "ink"
+              },
+              {
+                "op": "line",
+                "x1": 315,
+                "y1": -138,
+                "x2": 315,
+                "y2": -110,
+                "width": 4,
+                "dash": false,
+                "color": "ink"
+              },
+              {
+                "op": "line",
+                "x1": 735,
+                "y1": -138,
+                "x2": 735,
+                "y2": -110,
+                "width": 4,
+                "dash": false,
+                "color": "ink"
+              },
+              {
+                "op": "text",
+                "x": 525.0,
+                "y": -147,
+                "width": 160,
+                "value": "[3, 7)"
+              }
+            ]
+          }
         }
       ],
       "quotes": [
@@ -5280,7 +6173,11 @@
           "after_section": 3,
           "translation_scope": "excerpt",
           "astra_space_addition": true,
-          "verification_ref": "turn803552657view1"
+          "verification_ref": "turn803552657view1",
+          "note": {
+            "ru": "Первый прямоугольник занимает по горизонтали от 0 до 6, второй — от 4 до 9. Если оба идут от 0 до 3 по вертикали, ширина [пересечения](../read.html?doc=html/operators/geo-collision.ru.md&lang=ru#purpose-intersection) равна 2, а площадь — 6. По той же схеме можно узнать, какая часть [картинки](../read.html?doc=html/reading/sprites.ru.md&lang=ru#reading-content) попадёт в окно.",
+            "en": "One rectangle spans 0 to 6 horizontally and the other 4 to 9. If both run from 0 to 3 vertically, the [intersection](../read.html?doc=html/operators/geo-collision.en.md&lang=en#purpose-intersection) has width 2 and area 6. The same calculation tells us how much of a [sprite](../read.html?doc=html/reading/sprites.en.md&lang=en#reading-content) lies inside a window."
+          }
         },
         {
           "en": "Polygons are solid and never hollow.",
@@ -5299,7 +6196,7 @@
         {
           "id": "collisions-lmx-1",
           "title": {
-            "ru": "Overlap меняется после переноса",
+            "ru": "Как смещение меняет область перекрытия",
             "en": "Moving changes the overlap"
           },
           "lead": {
@@ -5334,7 +6231,7 @@
         {
           "id": "collisions-lmx-2",
           "title": {
-            "ru": "Ближайшая точка под объектом",
+            "ru": "Ближайшая точка на отрезке",
             "en": "The closest point below an object"
           },
           "lead": {
@@ -5367,7 +6264,7 @@
             {
               "path": "docs/core_catalog/bindings/math.lm2",
               "symbol": "math.fabs",
-              "line": 326
+              "line": 36711
             },
             {
               "path": "docs/core_catalog/bindings/geo.lm2",
@@ -5389,7 +6286,7 @@
         {
           "id": "collisions-lmx-3",
           "title": {
-            "ru": "Подготовить polygon к проверкам",
+            "ru": "Как подготовить многоугольник к проверкам",
             "en": "Prepare a polygon for later tests"
           },
           "lead": {
@@ -5430,6 +6327,30 @@
               "line": 5428
             }
           ]
+        },
+        {
+          "id": "measure-collisions",
+          "title": {
+            "ru": "Какова ширина перекрытия?",
+            "en": "How wide is the overlap?"
+          },
+          "lead": {
+            "ru": "Левый прямоугольник занимает столбцы от 0 до 5, правый от 3 до 7. Правую границу каждого исключаем. По высоте прямоугольники совпадают.",
+            "en": "The left rectangle spans columns 0 to 5 and the right one spans 3 to 7. Exclude each right endpoint. The rectangles have the same vertical extent."
+          },
+          "code": "leftEnd :int 5\nrightStart :int 3\nreturn: leftEnd - rightStart",
+          "explanation": {
+            "ru": "Обеим фигурам принадлежат столбцы 3 и 4.",
+            "en": "Columns 3 and 4 belong to both shapes."
+          },
+          "after_section": 1,
+          "sources": [
+            {
+              "path": "docs/core_catalog/examples/reading_measurements.lm2",
+              "symbol": "ReadingMeasurements\\Overlap",
+              "line": 50
+            }
+          ]
         }
       ]
     },
@@ -5451,7 +6372,7 @@
         },
         {
           "heading": {
-            "ru": "Texture atlas собирает картинки вместе",
+            "ru": "Зачем собирать изображения в атлас текстур",
             "en": "An atlas groups images"
           },
           "body": {
@@ -5461,7 +6382,7 @@
         },
         {
           "heading": {
-            "ru": "Партия не отменяет порядок",
+            "ru": "Почему при пакетной отрисовке важен порядок",
             "en": "Batching still respects order"
           },
           "body": {
@@ -5471,7 +6392,7 @@
         },
         {
           "heading": {
-            "ru": "Как картинки помещаются в atlas",
+            "ru": "Как разместить изображения в атласе",
             "en": "How pictures fit into an atlas"
           },
           "body": {
@@ -6140,7 +7061,11 @@
           "after_section": 3,
           "translation_scope": "excerpt",
           "astra_space_addition": true,
-          "verification_ref": "turn803552657view2"
+          "verification_ref": "turn803552657view2",
+          "note": {
+            "ru": "У [упаковки](../read.html?doc=html/operators/image-sprite.ru.md&lang=ru#purpose-packing) есть простая проверка. Прямоугольник 3 × 5 занимает всего 15 ячеек, а на листе 5 × 4 их 20. И всё же он не поместится без поворота. Даже для одной картинки общей площади недостаточно, чтобы принять решение.",
+            "en": "Try this check on [packing](../read.html?doc=html/operators/image-sprite.en.md&lang=en#purpose-packing). A 3 × 5 rectangle uses only 15 cells and a 5 × 4 sheet offers 20. Yet it cannot fit without rotation. Even for a single image, total area alone cannot settle the question."
+          }
         },
         {
           "en": "A node that displays a 2D texture.",
@@ -6159,7 +7084,7 @@
         {
           "id": "sprites-lmx-1",
           "title": {
-            "ru": "Три instances, одна texture",
+            "ru": "Одна текстура для трёх экземпляров",
             "en": "Three instances, one texture"
           },
           "lead": {
@@ -6199,7 +7124,7 @@
         {
           "id": "sprites-lmx-2",
           "title": {
-            "ru": "Четыре rectangles в atlas",
+            "ru": "Четыре прямоугольника в атласе",
             "en": "Four rectangles in an atlas"
           },
           "lead": {
@@ -6234,7 +7159,7 @@
         {
           "id": "sprites-lmx-3",
           "title": {
-            "ru": "Frame хранит собственное время",
+            "ru": "У каждого кадра своя длительность",
             "en": "A frame stores its own timing"
           },
           "lead": {
@@ -6306,7 +7231,7 @@
         },
         {
           "heading": {
-            "ru": "Число в layer выбирает tile",
+            "ru": "Как число в слое карты указывает на плитку",
             "en": "A layer number chooses a tile"
           },
           "body": {
@@ -7270,6 +8195,118 @@
               }
             ]
           }
+        },
+        {
+          "kind": "scene",
+          "variant": "measure_tilemaps",
+          "example_id": "measure-tilemaps",
+          "after_section": 0,
+          "title": {
+            "ru": "Две строки одной карты",
+            "en": "Two rows of one map"
+          },
+          "labels": {
+            "ru": [
+              "0",
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7"
+            ],
+            "en": [
+              "0",
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7"
+            ]
+          },
+          "caption": {
+            "ru": "Индекс 6 указывает на третью клетку второй строки. Перейдите к следующей и проверьте, что ещё не вышли за край.",
+            "en": "Index 6 selects the third tile of row two. Move one tile further and check that you are still inside the map."
+          },
+          "scene": {
+            "elements": [
+              {
+                "op": "box",
+                "x": 0,
+                "y": 0,
+                "w": 96,
+                "h": 76,
+                "fill": 0,
+                "label": 0
+              },
+              {
+                "op": "box",
+                "x": 102,
+                "y": 0,
+                "w": 96,
+                "h": 76,
+                "fill": 0,
+                "label": 1
+              },
+              {
+                "op": "box",
+                "x": 204,
+                "y": 0,
+                "w": 96,
+                "h": 76,
+                "fill": 0,
+                "label": 2
+              },
+              {
+                "op": "box",
+                "x": 306,
+                "y": 0,
+                "w": 96,
+                "h": 76,
+                "fill": 0,
+                "label": 3
+              },
+              {
+                "op": "box",
+                "x": 0,
+                "y": 90,
+                "w": 96,
+                "h": 76,
+                "fill": 2,
+                "label": 4
+              },
+              {
+                "op": "box",
+                "x": 102,
+                "y": 90,
+                "w": 96,
+                "h": 76,
+                "fill": 2,
+                "label": 5
+              },
+              {
+                "op": "box",
+                "x": 204,
+                "y": 90,
+                "w": 96,
+                "h": 76,
+                "fill": 1,
+                "label": 6
+              },
+              {
+                "op": "box",
+                "x": 306,
+                "y": 90,
+                "w": 96,
+                "h": 76,
+                "fill": 2,
+                "label": 7
+              }
+            ]
+          }
         }
       ],
       "quotes": [
@@ -7315,7 +8352,11 @@
           "after_section": 3,
           "translation_scope": "excerpt",
           "astra_space_addition": true,
-          "verification_ref": "turn803552657view0"
+          "verification_ref": "turn803552657view0",
+          "note": {
+            "ru": "Попробуйте заменить вторую ячейку слоя на `0`. Исчезнет одно вхождение картинки. Сама картинка останется на [общем листе](../read.html?doc=html/reading/sprites.ru.md&lang=ru#reading-content), и все остальные ячейки с её номером сохранят прежний вид.",
+            "en": "Try setting the second cell of the layer to `0`. One occurrence of the image disappears. The image stays on the [shared sheet](../read.html?doc=html/reading/sprites.en.md&lang=en#reading-content) and all the other cells carrying its number still look the same."
+          }
         },
         {
           "en": "The map you create will have an infinite canvas.",
@@ -7334,7 +8375,7 @@
         {
           "id": "tilemaps-lmx-1",
           "title": {
-            "ru": "Прочитать две клетки",
+            "ru": "Что записано в двух клетках карты",
             "en": "Read two cells"
           },
           "lead": {
@@ -7369,7 +8410,7 @@
         {
           "id": "tilemaps-lmx-2",
           "title": {
-            "ru": "Tiles можно собрать в atlas",
+            "ru": "Атлас для набора плиток",
             "en": "Tiles can share an atlas"
           },
           "lead": {
@@ -7404,7 +8445,7 @@
         {
           "id": "tilemaps-lmx-3",
           "title": {
-            "ru": "Проверить видимую область",
+            "ru": "Как проверить видимую область карты",
             "en": "Check the visible region"
           },
           "lead": {
@@ -7433,6 +8474,30 @@
               "path": "docs/core_catalog/bindings/image.lm2",
               "symbol": "image.sdl\\HasRectIntersection",
               "line": 73193
+            }
+          ]
+        },
+        {
+          "id": "measure-tilemaps",
+          "title": {
+            "ru": "Какой элемент нужен для третьего столбца?",
+            "en": "Which entry holds column three?"
+          },
+          "lead": {
+            "ru": "Развернём две строки карты по четыре клетки в один массив. Будем считать строки и столбцы с нуля.",
+            "en": "Store two rows of four tiles in a flat array. Number rows and columns from zero."
+          },
+          "code": "columns :int 4\nrow :int 1\ncolumn :int 2\nreturn: row * columns + column",
+          "explanation": {
+            "ru": "Пропускаем четыре клетки первой строки и две во второй. Такой же расчёт работает для [координат матрицы](../read.html?doc=html/LMX_semantics_guide.ru.md&lang=ru#linear-index-example).",
+            "en": "Skip four tiles of the first row and two of the second. Use the same calculation for [matrix coordinates](../read.html?doc=html/LMX_semantics_guide.en.md&lang=en#linear-index-example)."
+          },
+          "after_section": 0,
+          "sources": [
+            {
+              "path": "docs/core_catalog/examples/reading_measurements.lm2",
+              "symbol": "ReadingMeasurements\\TileNumber",
+              "line": 16
             }
           ]
         }
@@ -7466,7 +8531,7 @@
         },
         {
           "heading": {
-            "ru": "Понятное действие имеет обратную связь",
+            "ru": "Как показать пользователю, что команда принята",
             "en": "Actions need feedback"
           },
           "body": {
@@ -7476,7 +8541,7 @@
         },
         {
           "heading": {
-            "ru": "От text input к редактируемому тексту",
+            "ru": "Как введённый текст попадает в редактор",
             "en": "From text input to editable text"
           },
           "body": {
@@ -7486,7 +8551,7 @@
         },
         {
           "heading": {
-            "ru": "Mouse, touch и controller выражают намерение по-разному",
+            "ru": "Как передать одну команду мышью, касанием или геймпадом",
             "en": "Mouse, touch and controllers express intent differently"
           },
           "body": {
@@ -8341,13 +9406,30 @@
           "checked_at": "2026-12-20",
           "after_section": 3,
           "label_words": 2
+        },
+        {
+          "en": "Keys and characters do not map 1:1.",
+          "ru": "Клавиши и символы не соответствуют друг другу один к одному.",
+          "source_url": "https://www.glfw.org/docs/latest/input_guide.html#:~:text=Keys%20and%20characters%20do%20not%20map%201%3A1.",
+          "title": "GLFW — Input guide, Text input",
+          "license": "source-terms",
+          "source_kind": "documentation",
+          "author": "GLFW contributors",
+          "rights_url": "https://www.glfw.org/license.html",
+          "checked_at": "2026-12-24",
+          "after_section": 4,
+          "label_words": 2,
+          "note": {
+            "ru": "На раскладке с отдельной клавишей ударения можно сначала набрать ударение, затем `e` и получить `é`. Сочетание для сохранения документа удобнее распознавать по [событиям клавиатуры](../read.html?doc=html/operators/ui-window.ru.md&lang=ru#purpose-events), а в редактируемую строку вставлять готовый [текст](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru#reading-content). Иначе одна буква рискует попасть туда дважды.",
+            "en": "On a layout with a separate accent key, we can type the accent and then `e` to enter `é`. Recognize a shortcut for saving the document through [keyboard events](../read.html?doc=html/operators/ui-window.en.md&lang=en#purpose-events) and insert the resulting [text](../read.html?doc=html/reading/unicode-text.en.md&lang=en#reading-content) into the field. Inserting from both sources risks duplicating a letter."
+          }
         }
       ],
       "examples": [
         {
           "id": "gui-lmx-1",
           "title": {
-            "ru": "Text и modifiers идут отдельно",
+            "ru": "Как различить введённый текст и состояние клавиш-модификаторов",
             "en": "Text and modifiers arrive separately"
           },
           "lead": {
@@ -8392,7 +9474,7 @@
         {
           "id": "gui-lmx-2",
           "title": {
-            "ru": "Удалить é целиком",
+            "ru": "Как удалить букву é целиком",
             "en": "Delete the entire é"
           },
           "lead": {
@@ -8447,7 +9529,7 @@
         {
           "id": "gui-lmx-3",
           "title": {
-            "ru": "Предпочтение dialog можно восстановить",
+            "ru": "Как восстановить настройку диалогового окна",
             "en": "Restore a dialog preference"
           },
           "lead": {
@@ -8489,7 +9571,7 @@
       "sections": [
         {
           "heading": {
-            "ru": "Символ и glyph решают разные задачи",
+            "ru": "Чем символ отличается от глифа",
             "en": "Characters and glyphs serve different roles"
           },
           "body": {
@@ -8503,8 +9585,8 @@
             "en": "A line has geometry"
           },
           "body": {
-            "ru": "У строки есть своя геометрия. Baseline — воображаемая опорная линия — задаёт положение букв. Pen position обозначает текущую точку размещения; advance — расстояние, на которое эта точка сдвигается к следующему glyph. Metrics объединяют такие измерения. Видимый контур буквы может выходить за свой advance, а пробел — иметь advance без видимого рисунка.\n\nKerning корректирует промежуток для отдельных пар, например когда наклонные края букв позволяют поставить их ближе. Поэтому ширину строки нельзя получить простым сложением ширин видимых картинок. Здесь и проявляется различие из следующей выдержки: type design создаёт сами формы, а typography располагает уже выбранные формы так, чтобы текст читался.",
-            "en": "A line has its own geometry. The baseline is an imaginary guide for letter placement. The pen position is the current placement point; advance is the distance it moves towards the next glyph. Metrics collect these measurements. A letter’s visible outline can extend beyond its advance, while a space can have advance without a visible drawing.\n\nKerning adjusts particular pairs, for example allowing sloping letter edges to sit closer. Line width therefore cannot be calculated merely by adding visible-image widths. This reveals the distinction in the next passage: type design creates the shapes, while typography arranges selected shapes for reading."
+            "ru": "Представьте, что строку выводят пером. Оно движется вдоль baseline, опорной линии. Pen position — место, откуда рисуют очередной знак. После каждого знака перо смещается на определённое расстояние, advance. Такие измерения называют metrics.\n\nПусть у буквы шаг 7, у пробела 3, у следующей буквы 8. Если нет дополнительных поправок, перо пройдёт 18 единиц. Пробел занял три единицы, хотя рисовать его не пришлось. А наклонная буква может выступать за границу своего шага.\n\nДля некоторых пар букв шрифт задаёт поправку к расстоянию (kerning). Подобрать шрифт и разложить текст на странице — работа типографа. Создание самих форм букв называют type design.",
+            "en": "Imagine a pen writing along a baseline, the reference line for the row of text. The pen position is where we start drawing a glyph. After each glyph the pen moves a distance called its advance. Measurements like these are known as metrics.\n\nSuppose one letter has an advance of 7, a space 3 and the next letter 8. Without further adjustments the pen travels 18 units. The space takes three units even though we draw nothing. A slanted letter can extend beyond its own advance.\n\nA font can adjust the spacing of particular pairs of letters, a process called kerning. Selecting a typeface and arranging the text on a page is the typographer’s work. Creating the letterforms themselves is called type design."
           }
         },
         {
@@ -8519,7 +9601,7 @@
         },
         {
           "heading": {
-            "ru": "Как font units превращаются в pixels",
+            "ru": "Как перевести единицы шрифта в пиксели",
             "en": "How font units become pixels"
           },
           "body": {
@@ -8529,7 +9611,7 @@
         },
         {
           "heading": {
-            "ru": "Что сообщает advance одной буквы",
+            "ru": "Как узнать шаг буквы",
             "en": "What a letter’s advance tells us"
           },
           "body": {
@@ -9163,6 +10245,156 @@
               }
             ]
           }
+        },
+        {
+          "kind": "scene",
+          "variant": "measure_fonts",
+          "example_id": "measure-fonts",
+          "after_section": 1,
+          "title": {
+            "ru": "Три положения пера",
+            "en": "Three pen positions"
+          },
+          "labels": {
+            "ru": [
+              "A",
+              "10",
+              "B",
+              "18",
+              "C",
+              "27",
+              "+8",
+              "+9"
+            ],
+            "en": [
+              "A",
+              "10",
+              "B",
+              "18",
+              "C",
+              "27",
+              "+8",
+              "+9"
+            ]
+          },
+          "caption": {
+            "ru": "Числа под буквами обозначают положения пера перед началом каждого знака.",
+            "en": "The numbers below the letters show the pen position before each glyph."
+          },
+          "scene": {
+            "elements": [
+              {
+                "op": "line",
+                "x1": 0,
+                "y1": 0,
+                "x2": 680,
+                "y2": 0,
+                "width": 3,
+                "dash": false,
+                "color": "ink"
+              },
+              {
+                "op": "line",
+                "x1": 0,
+                "y1": -124,
+                "x2": 0,
+                "y2": 20,
+                "width": 3,
+                "dash": true,
+                "color": "ink"
+              },
+              {
+                "op": "text",
+                "x": 50,
+                "y": -44,
+                "width": 100,
+                "label": 0
+              },
+              {
+                "op": "text",
+                "x": 0,
+                "y": 77,
+                "width": 122,
+                "label": 1
+              },
+              {
+                "op": "line",
+                "x1": 264,
+                "y1": -124,
+                "x2": 264,
+                "y2": 20,
+                "width": 3,
+                "dash": true,
+                "color": "ink"
+              },
+              {
+                "op": "text",
+                "x": 314,
+                "y": -44,
+                "width": 100,
+                "label": 2
+              },
+              {
+                "op": "text",
+                "x": 264,
+                "y": 77,
+                "width": 122,
+                "label": 3
+              },
+              {
+                "op": "line",
+                "x1": 561,
+                "y1": -124,
+                "x2": 561,
+                "y2": 20,
+                "width": 3,
+                "dash": true,
+                "color": "ink"
+              },
+              {
+                "op": "text",
+                "x": 611,
+                "y": -44,
+                "width": 100,
+                "label": 4
+              },
+              {
+                "op": "text",
+                "x": 561,
+                "y": 77,
+                "width": 122,
+                "label": 5
+              },
+              {
+                "op": "arrow",
+                "x1": 5,
+                "y1": -152,
+                "x2": 258,
+                "y2": -152
+              },
+              {
+                "op": "text",
+                "x": 132.0,
+                "y": -189,
+                "width": 160,
+                "label": 6
+              },
+              {
+                "op": "arrow",
+                "x1": 269,
+                "y1": -152,
+                "x2": 555,
+                "y2": -152
+              },
+              {
+                "op": "text",
+                "x": 412.5,
+                "y": -189,
+                "width": 160,
+                "label": 7
+              }
+            ]
+          }
         }
       ],
       "quotes": [
@@ -9220,14 +10452,18 @@
           "source_kind": "documentation",
           "checked_at": "2026-12-20",
           "after_section": 0,
-          "label_words": 2
+          "label_words": 2,
+          "note": {
+            "ru": "Две буквы `f` и `i` могут получить один общий рисунок, лигатуру. Если поискать `fi` в исходном [тексте](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru#reading-content), найдутся обе буквы. Если сосчитать [подготовленные к выводу формы](../read.html?doc=html/operators/text-font.ru.md&lang=ru#purpose-glyphs), в этом месте их может оказаться всего одна.",
+            "en": "The letters `f` and `i` can share a single shape called a ligature. Searching the source [text](../read.html?doc=html/reading/unicode-text.en.md&lang=en#reading-content) for `fi` still finds both letters. Counting the [glyphs prepared for display](../read.html?doc=html/operators/text-font.en.md&lang=en#purpose-glyphs) may give just one at that position."
+          }
         }
       ],
       "examples": [
         {
           "id": "fonts-lmx-1",
           "title": {
-            "ru": "Метрики относительно baseline",
+            "ru": "Метрики шрифта относительно базовой линии",
             "en": "Metrics relative to the baseline"
           },
           "lead": {
@@ -9257,7 +10493,7 @@
         {
           "id": "fonts-lmx-2",
           "title": {
-            "ru": "Выбрать высоту в pixels",
+            "ru": "Как задать высоту шрифта в пикселях",
             "en": "Choose a pixel height"
           },
           "lead": {
@@ -9287,7 +10523,7 @@
         {
           "id": "fonts-lmx-3",
           "title": {
-            "ru": "Advance для буквы A",
+            "ru": "На сколько сдвинуться после буквы A?",
             "en": "Advance for the letter A"
           },
           "lead": {
@@ -9311,6 +10547,30 @@
               "path": "docs/core_catalog/bindings/text.lm2",
               "symbol": "text.font\\stbtt_GetCodepointHMetrics",
               "line": 2159
+            }
+          ]
+        },
+        {
+          "id": "measure-fonts",
+          "title": {
+            "ru": "Где начнётся третья буква?",
+            "en": "Where does the third letter start?"
+          },
+          "lead": {
+            "ru": "Начинаем в точке 10. После первой буквы сдвигаем перо на 8 единиц, после второй на 9. Дополнительной поправки между парами нет.",
+            "en": "Start at position 10. Move the pen by 8 units after the first letter and 9 after the second. There is no extra adjustment between pairs."
+          },
+          "code": "origin :int 10\nfirst :int 8\nsecond :int 9\nreturn: origin + first + second",
+          "explanation": {
+            "ru": "Начало третьей буквы окажется в точке 27.",
+            "en": "The third letter starts at 27."
+          },
+          "after_section": 1,
+          "sources": [
+            {
+              "path": "docs/core_catalog/examples/reading_measurements.lm2",
+              "symbol": "ReadingMeasurements\\Advance",
+              "line": 32
             }
           ]
         }
@@ -9354,7 +10614,7 @@
         },
         {
           "heading": {
-            "ru": "Где продолжится следующий вывод",
+            "ru": "Где появится следующий символ",
             "en": "Where output continues next"
           },
           "body": {
@@ -9364,12 +10624,12 @@
         },
         {
           "heading": {
-            "ru": "Позиция в UTF-8 и колонка экрана различаются",
+            "ru": "Как связаны позиция в строке UTF-8 и столбец на экране",
             "en": "UTF-8 positions and screen columns differ"
           },
           "body": {
-            "ru": "Unicode задаёт code points, числовые позиции символов, а UTF-8 записывает их последовательностями разной длины. В `Aé猫` они занимают соответственно один, два и три bytes. Offset — смещение от начала buffer, области памяти, — поэтому проходит границы 0, 1, 3 и 6. Эти числа помогают читать целые code points, но не измеряют ширину строки на экране.\n\nGlyph — видимая форма символа — может объединять несколько code points. Combining mark добавляет знак к предыдущей букве, а grapheme cluster группирует такую последовательность как один воспринимаемый знак. Некоторые знаки занимают две terminal columns. Поэтому переход по UTF-8, редактирование grapheme clusters и расчёт экранной ширины требуют отдельных правил, хотя работают с одним текстом.",
-            "en": "Unicode assigns code points, numerical character positions, while UTF-8 stores them in sequences of varying lengths. In `Aé猫`, the respective lengths are one, two and three bytes. An offset is a displacement from the start of a buffer, a memory region; the boundaries are therefore zero, one, three and six. These numbers help read complete code points but do not measure displayed line width.\n\nA glyph, a visible character form, may combine several code points. A combining mark adds a sign to a preceding letter, while a grapheme cluster groups such a sequence as one perceived sign. Some signs occupy two terminal columns. UTF-8 traversal, grapheme-cluster editing and screen-width calculation therefore need separate rules even when they operate on the same text."
+            "ru": "В строке `Aé猫` три символа. [Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru#reading-content) задаёт каждому здесь свой номер (code point), а UTF-8 записывает их одним, двумя и тремя байтами соответственно. Если отсчитывать смещение (offset) от начала участка памяти (buffer), границы проходят в позициях 0, 1, 3 и 6.\n\nПусть в нашем терминале `A` и `é` занимают по колонке, а `猫` — две. Тогда границы на экране пройдут в позициях 0, 1, 2 и 4. Из позиции 2 [курсор](../read.html?doc=html/operators/ui-terminal.ru.md&lang=ru#purpose-cursor) пройдёт через последнюю букву на две колонки, а указатель в памяти — на три байта.\n\nТеперь запишем `é` двумя кодами, буквой и ударением (combining mark). Такое сочетание можно редактировать как одну единицу, grapheme cluster. [Нарисованная форма](../read.html?doc=html/reading/fonts.ru.md&lang=ru#reading-content) (glyph) тоже может соответствовать нескольким кодам. Для перехода по памяти, редактирования и вывода у нас получились три разных правила.",
+            "en": "In `Aé猫` we have three characters. [Unicode](../read.html?doc=html/reading/unicode-text.en.md&lang=en#reading-content) gives each one here a number called a code point. UTF-8 stores them in one, two and three bytes respectively. Measuring the offset from the beginning of a memory region, or buffer, gives boundaries at 0, 1, 3 and 6.\n\nSuppose our terminal assigns one column each to `A` and `é` and two to `猫`. The screen boundaries are at 0, 1, 2 and 4. Starting at position 2, the [cursor](../read.html?doc=html/operators/ui-terminal.en.md&lang=en#purpose-cursor) crosses the last character in two columns while the pointer in memory advances three bytes.\n\nNow write `é` with two code points, a letter and an accent (a combining mark). We can edit the pair as one unit called a grapheme cluster. A [drawn shape](../read.html?doc=html/reading/fonts.en.md&lang=en#reading-content), or glyph, can also correspond to several code points. Moving through memory, editing and displaying text each need their own rules."
           }
         }
       ],
@@ -10065,7 +11325,7 @@
         {
           "id": "terminal-lmx-1",
           "title": {
-            "ru": "Пять bytes меняют экран",
+            "ru": "Как пять байтов меняют экран",
             "en": "Five bytes change the screen"
           },
           "lead": {
@@ -10110,7 +11370,7 @@
         {
           "id": "terminal-lmx-2",
           "title": {
-            "ru": "Cursor останавливается после X",
+            "ru": "Где остановится курсор после вывода X?",
             "en": "The cursor stops after X"
           },
           "lead": {
@@ -10150,7 +11410,7 @@
         {
           "id": "terminal-lmx-3",
           "title": {
-            "ru": "Шагать по UTF-8 boundaries",
+            "ru": "Границы кодовых точек в строке UTF-8",
             "en": "Follow UTF-8 boundaries"
           },
           "lead": {
@@ -10217,7 +11477,7 @@
         },
         {
           "heading": {
-            "ru": "Module и pixel задают разные размеры",
+            "ru": "Чем размер модуля отличается от размера пикселя",
             "en": "Modules and pixels set different sizes"
           },
           "body": {
@@ -11578,7 +12838,11 @@
           "after_section": 3,
           "translation_scope": "excerpt",
           "astra_space_addition": true,
-          "verification_ref": "turn707590038view4"
+          "verification_ref": "turn707590038view4",
+          "note": {
+            "ru": "Уменьшим масштаб с четырёх до двух [пикселей](../read.html?doc=html/reading/pixels.ru.md&lang=ru#reading-content) на сторону модуля. У кода версии 1 сама сетка без полей займёт `42 × 42` вместо `84 × 84`. При [чтении кода](../read.html?doc=html/operators/image-barcode.ru.md&lang=ru#purpose-decoding) в обоих случаях нужно восстановить одну и ту же сетку из 21 ряда модулей.",
+            "en": "Reduce the scale from four to two [pixels](../read.html?doc=html/reading/pixels.en.md&lang=en#reading-content) per side of a module. A version 1 symbol without its margin now takes `42 × 42` in place of `84 × 84`. When [reading the code](../read.html?doc=html/operators/image-barcode.en.md&lang=en#purpose-decoding) we want to recover the 21 rows of modules at either image size."
+          }
         },
         {
           "en": "QR Code has error correction capability…",
@@ -11597,7 +12861,7 @@
         {
           "id": "barcodes-lmx-1",
           "title": {
-            "ru": "QR version 1 имеет 21 клетку по стороне",
+            "ru": "QR-код первой версии размером 21 × 21",
             "en": "QR version one has 21 modules per side"
           },
           "lead": {
@@ -11637,7 +12901,7 @@
         {
           "id": "barcodes-lmx-2",
           "title": {
-            "ru": "Больший payload расширяет QR",
+            "ru": "Как объём данных влияет на размер QR-кода",
             "en": "A larger payload expands QR"
           },
           "lead": {
@@ -11672,7 +12936,7 @@
         {
           "id": "barcodes-lmx-3",
           "title": {
-            "ru": "Та же идея в Data Matrix",
+            "ru": "Как записать сообщение в код Data Matrix",
             "en": "A Data Matrix message"
           },
           "lead": {
@@ -11739,7 +13003,7 @@
         },
         {
           "heading": {
-            "ru": "Buffer даёт время на работу",
+            "ru": "Сколько времени даёт звуковой буфер",
             "en": "Buffers provide working time"
           },
           "body": {
@@ -11749,7 +13013,7 @@
         },
         {
           "heading": {
-            "ru": "Frame собирает channels одного момента",
+            "ru": "В одном кадре собраны отсчёты всех каналов",
             "en": "A frame groups channels at one instant"
           },
           "body": {
@@ -11759,7 +13023,7 @@
         },
         {
           "heading": {
-            "ru": "Loop и quantization можно услышать в числах",
+            "ru": "Как увидеть повтор и квантование в числах",
             "en": "Loops and quantization can be read as numbers"
           },
           "body": {
@@ -12597,6 +13861,112 @@
               }
             ]
           }
+        },
+        {
+          "kind": "scene",
+          "variant": "measure_digital_audio",
+          "example_id": "measure-digital-audio",
+          "after_section": 2,
+          "title": {
+            "ru": "Четыре равные порции по 120 кадров",
+            "en": "Four equal batches of 120 frames"
+          },
+          "labels": {
+            "ru": [
+              "120",
+              "2.5",
+              "5",
+              "7.5",
+              "10"
+            ],
+            "en": [
+              "120",
+              "2.5",
+              "5",
+              "7.5",
+              "10"
+            ]
+          },
+          "caption": {
+            "ru": "Нижний ряд показывает, сколько миллисекунд отыграно к концу каждой порции. Десять миллисекунд — срок подготовки следующего буфера.",
+            "en": "The bottom row shows elapsed milliseconds at the end of each batch. The next buffer must be ready by the ten-millisecond mark."
+          },
+          "scene": {
+            "elements": [
+              {
+                "op": "box",
+                "x": 0,
+                "y": 0,
+                "w": 96,
+                "h": 76,
+                "fill": 0,
+                "label": 0
+              },
+              {
+                "op": "box",
+                "x": 102,
+                "y": 0,
+                "w": 96,
+                "h": 76,
+                "fill": 0,
+                "label": 0
+              },
+              {
+                "op": "box",
+                "x": 204,
+                "y": 0,
+                "w": 96,
+                "h": 76,
+                "fill": 0,
+                "label": 0
+              },
+              {
+                "op": "box",
+                "x": 306,
+                "y": 0,
+                "w": 96,
+                "h": 76,
+                "fill": 0,
+                "label": 0
+              },
+              {
+                "op": "box",
+                "x": 0,
+                "y": 90,
+                "w": 96,
+                "h": 76,
+                "fill": 2,
+                "label": 1
+              },
+              {
+                "op": "box",
+                "x": 102,
+                "y": 90,
+                "w": 96,
+                "h": 76,
+                "fill": 2,
+                "label": 2
+              },
+              {
+                "op": "box",
+                "x": 204,
+                "y": 90,
+                "w": 96,
+                "h": 76,
+                "fill": 2,
+                "label": 3
+              },
+              {
+                "op": "box",
+                "x": 306,
+                "y": 90,
+                "w": 96,
+                "h": 76,
+                "fill": 2,
+                "label": 4
+              }
+            ]
+          }
         }
       ],
       "quotes": [
@@ -12649,8 +14019,8 @@
         {
           "id": "digital-audio-lmx-1",
           "title": {
-            "ru": "Четыре mono frames",
-            "en": "Four mono frames"
+            "ru": "Сколько места займут четыре кадра монофонической записи?",
+            "en": "How much space do four mono frames take?"
           },
           "lead": {
             "ru": "WAV writer настроен на mono PCM16 и sample rate 8000 Hz. Четыре значения [−1000,0,1000,2000] уже подготовлены для записи.",
@@ -12658,8 +14028,8 @@
           },
           "code": "Standard\\assert(audio.dr_wav\\drwav_init_memory_write(@writer @bytes @size @format 0))\nStandard\\assert(audio.dr_wav\\drwav_write_pcm_frames(@writer 4 @samples[0]) = 4)\nStandard\\assert(audio.dr_wav\\drwav_uninit(@writer) = DrWavNative.DRWAV_SUCCESS())\nStandard\\assert(audio.dr_wav\\drwav_init_memory(@reader bytes size 0))\nStandard\\assert(reader\\channels = 1 && reader\\sampleRate = 8000 && reader\\totalPCMFrameCount = 4)\nStandard\\assert(audio.dr_wav\\drwav_read_pcm_frames_s16(@reader 4 @restored[0]) = 4)\nStandard\\assert(Standard\\memcmp(@samples[0] @restored[0] 8) = 0)",
           "explanation": {
-            "ru": "Четыре frames занимают восемь PCM bytes; WAV header сюда не входит.",
-            "en": "Four frames occupy eight PCM bytes, excluding the WAV header."
+            "ru": "Четыре кадра при 8000 кадрах в секунду займут `4 / 8000 = 0,0005` секунды, то есть половину миллисекунды. В каждом кадре один 16-битный отсчёт. Поэтому последнее сравнение охватывает `4 × 2 = 8` байтов. Заголовок [файла WAV](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru#reading-content) туда не входит.",
+            "en": "At 8000 frames per second, four frames last `4 / 8000 = 0.0005` seconds, or half a millisecond. Each frame holds one 16-bit sample. That is why the last comparison covers `4 × 2 = 8` bytes. The [WAV file](../read.html?doc=html/reading/audio-formats.en.md&lang=en#reading-content) header lies outside that comparison."
           },
           "after_section": 2,
           "sources": [
@@ -12699,7 +14069,7 @@
         {
           "id": "digital-audio-lmx-2",
           "title": {
-            "ru": "Повторить четыре samples",
+            "ru": "Как зациклить четыре отсчёта",
             "en": "Loop four samples"
           },
           "lead": {
@@ -12734,7 +14104,7 @@
         {
           "id": "digital-audio-lmx-3",
           "title": {
-            "ru": "Float становится PCM16",
+            "ru": "От чисел с плавающей точкой к отсчётам PCM16",
             "en": "Float becomes PCM16"
           },
           "lead": {
@@ -12758,6 +14128,30 @@
               "path": "docs/core_catalog/bindings/audio.lm2",
               "symbol": "audio.dr_mp3\\drmp3dec_f32_to_s16",
               "line": 2279
+            }
+          ]
+        },
+        {
+          "id": "measure-digital-audio",
+          "title": {
+            "ru": "На сколько хватит запаса звука?",
+            "en": "How much time is in the buffer?"
+          },
+          "lead": {
+            "ru": "Устройство читает 48 000 звуковых кадров в секунду. Приготовим 480 кадров. В каждом уже учтены оба стереоканала.",
+            "en": "A device plays 48,000 audio frames per second. Queue 480 frames, each containing both stereo channels."
+          },
+          "code": "rate :int 48000\nframes :int 480\nreturn: frames * 1000 / rate",
+          "explanation": {
+            "ru": "Запаса хватит на 10 миллисекунд.",
+            "en": "The buffer lasts 10 milliseconds."
+          },
+          "after_section": 2,
+          "sources": [
+            {
+              "path": "docs/core_catalog/examples/reading_measurements.lm2",
+              "symbol": "ReadingMeasurements\\AudioDelay",
+              "line": 8
             }
           ]
         }
@@ -12801,7 +14195,7 @@
         },
         {
           "heading": {
-            "ru": "Сравнивать нужно decoded samples",
+            "ru": "Как сравнить отсчёты после декодирования",
             "en": "Compare decoded samples"
           },
           "body": {
@@ -12811,7 +14205,7 @@
         },
         {
           "heading": {
-            "ru": "Формат результата тоже часть decoding",
+            "ru": "Как при декодировании выбрать выходной формат",
             "en": "The output format is part of decoding"
           },
           "body": {
@@ -13865,7 +15259,7 @@
         {
           "id": "audio-formats-lmx-1",
           "title": {
-            "ru": "WAV round trip в памяти",
+            "ru": "Запись и чтение WAV в памяти",
             "en": "A WAV round trip in memory"
           },
           "lead": {
@@ -13915,7 +15309,7 @@
         {
           "id": "audio-formats-lmx-2",
           "title": {
-            "ru": "FLAC возвращает те же samples",
+            "ru": "Сохранил ли FLAC исходные отсчёты?",
             "en": "FLAC returns the same samples"
           },
           "lead": {
@@ -13955,8 +15349,8 @@
         {
           "id": "audio-formats-lmx-3",
           "title": {
-            "ru": "Output decoder имеет формат",
-            "en": "Decoder output has a format"
+            "ru": "Какие числа помещаются в PCM16?",
+            "en": "Which numbers fit in PCM16?"
           },
           "lead": {
             "ru": "Фрагмент отдельно переводит уже имеющиеся float samples в PCM16. Полный MP3 decoder здесь не запускается.",
@@ -13964,8 +15358,8 @@
           },
           "code": "samples :[]float [-1.0, -0.5, 0.0, 0.5, 1.0]\npcm :[5]short\naudio.dr_mp3\\drmp3dec_f32_to_s16(@samples[0] @pcm[0] 5)\nStandard\\assert(pcm[0] = -32768 && pcm[1] = -16384 && pcm[2] = 0)\nStandard\\assert(pcm[3] = 16384 && pcm[4] = 32767)",
           "explanation": {
-            "ru": "Преобразование representation — отдельная операция после decoding.",
-            "en": "Changing sample representation is a separate operation after decoding."
+            "ru": "Обратите внимание на крайние точки. Для PCM16 в этом вызове `−1` переходит в `−32768`, а `+1` — в `32767`. Для положительного числа `32768` места уже нет. Между тем половинные значения здесь дают точно противоположные результаты `−16384` и `16384`.\n\nТак можно проверить [представление отсчётов](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru#reading-content) отдельно от чтения файла.",
+            "en": "Look at the endpoints. In this PCM16 conversion `−1` becomes `−32768` and `+1` becomes `32767`. The positive value `32768` lies just outside the range. The half-scale inputs here give exact opposites, `−16384` and `16384`.\n\nThis lets us check the [sample representation](../read.html?doc=html/reading/digital-audio.en.md&lang=en#reading-content) independently of reading a file."
           },
           "after_section": 4,
           "sources": [
@@ -14032,7 +15426,7 @@
         },
         {
           "heading": {
-            "ru": "Note-off и окончание звука — разные моменты",
+            "ru": "Почему звук продолжается после отпускания клавиши",
             "en": "Note-off need not mean instant silence"
           },
           "body": {
@@ -14662,7 +16056,7 @@
         {
           "id": "music-synthesis-lmx-1",
           "title": {
-            "ru": "Note-on и note-off разделены временем",
+            "ru": "Полсекунды между нажатием и отпусканием клавиши",
             "en": "Note-on and note-off have timestamps"
           },
           "lead": {
@@ -14692,7 +16086,7 @@
         {
           "id": "music-synthesis-lmx-2",
           "title": {
-            "ru": "Посчитать события и длительность",
+            "ru": "Число событий и длительность ноты",
             "en": "Count events and duration"
           },
           "lead": {
@@ -14701,8 +16095,8 @@
           },
           "code": "Standard\\assert(audio.TinySoundFont\\tml_get_info(first @channels @programs @notes @start @duration) = 1)\nStandard\\assert(channels = 1 && notes = 1 && start = 0 && duration = 500)\naudio.TinySoundFont\\tml_free(first)",
           "explanation": {
-            "ru": "Один channel, одна нота и 500 ms описывают score, а не audio samples.",
-            "en": "One channel, one note and 500 ms describe the score, not audio samples."
+            "ru": "Проверяются сведения о событиях. В списке один канал, одна нота, начало в момент 0 и длительность 500 миллисекунд. Тот же промежуток при частоте 48 000 [кадров в секунду](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru#reading-content) занял бы 24 000 кадров. Чтобы узнать это число, пришлось отдельно выбрать частоту.",
+            "en": "The checks concern events. The list has one channel and one note, starting at time 0 with a duration of 500 milliseconds. That interval at 48,000 [frames per second](../read.html?doc=html/reading/digital-audio.en.md&lang=en#reading-content) would occupy 24,000 frames. To obtain that count we had to choose a sample rate separately."
           },
           "after_section": 3,
           "sources": [
@@ -14727,7 +16121,7 @@
         {
           "id": "music-synthesis-lmx-3",
           "title": {
-            "ru": "SoundFont превращает note в PCM",
+            "ru": "Как получить отсчёты PCM по ноте и банку звуков SoundFont",
             "en": "A SoundFont turns a note into PCM"
           },
           "lead": {
@@ -14799,7 +16193,7 @@
         },
         {
           "heading": {
-            "ru": "Восемь samples, два полных периода",
+            "ru": "Два полных периода в восьми отсчётах",
             "en": "Eight samples, two complete cycles"
           },
           "body": {
@@ -14809,7 +16203,7 @@
         },
         {
           "heading": {
-            "ru": "Window и wavelet отвечают на разные вопросы",
+            "ru": "Когда выбрать окно, а когда вейвлет",
             "en": "Windows and wavelets answer different questions"
           },
           "body": {
@@ -16072,8 +17466,8 @@
         {
           "id": "fourier-lmx-1",
           "title": {
-            "ru": "Узнать bin чистого тона",
-            "en": "Find a pure tone’s bin"
+            "ru": "Где искать частоту в спектре?",
+            "en": "Where does a frequency appear in the spectrum?"
           },
           "lead": {
             "ru": "input содержит [1,0,−1,0,1,0,−1,0]. Для real FFT заранее выделен spectrum на пять complex bins.",
@@ -16081,8 +17475,8 @@
           },
           "code": "math.transform\\kissfft\\kiss_fftr_cfg:\n    forward := math.transform\\kiss_fftr_alloc(8 0 0 0)\n    inverse := math.transform\\kiss_fftr_alloc(8 1 0 0)\nStandard\\assert(forward != 0)\nStandard\\assert(inverse != 0)\nmath.transform\\kiss_fftr(forward @input[0] @spectrum[0])",
           "explanation": {
-            "ru": "Для этой real FFT bin 2 получает real coefficient 4.",
-            "en": "For this real FFT, bin two has real coefficient four."
+            "ru": "Четвёрка `[1,0,−1,0]` повторяется дважды. Отсюда номер ячейки спектра — 2. При [частоте отсчётов](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru#reading-content) 8000 Гц шаг между ячейками равен `8000 / 8 = 1000` Гц, и вторая по номеру ячейка (`k = 2`) отвечает за 2000 Гц.\n\nВ этом [преобразовании](../read.html?doc=html/operators/math-transform.ru.md&lang=ru#purpose-fft) вещественная часть коэффициента в ней равна 4. Номер ячейки, частота и значение коэффициента — три разных числа.",
+            "en": "The group `[1,0,−1,0]` occurs twice. That gives us spectral bin 2. With a [sample rate](../read.html?doc=html/reading/digital-audio.en.md&lang=en#reading-content) of 8000 Hz the spacing between bins is `8000 / 8 = 1000` Hz, so bin `k = 2` corresponds to 2000 Hz.\n\nIn this [transform](../read.html?doc=html/operators/math-transform.en.md&lang=en#purpose-fft) the real part of the coefficient there is 4. The bin index, frequency and coefficient value are three different numbers."
           },
           "after_section": 2,
           "sources": [
@@ -16107,7 +17501,7 @@
         {
           "id": "fourier-lmx-2",
           "title": {
-            "ru": "Вернуть amplitudes после inverse",
+            "ru": "Как восстановить амплитуды обратным преобразованием",
             "en": "Recover amplitudes after the inverse"
           },
           "lead": {
@@ -16135,14 +17529,14 @@
             {
               "path": "docs/core_catalog/bindings/math.lm2",
               "symbol": "math.fabs",
-              "line": 326
+              "line": 36711
             }
           ]
         },
         {
           "id": "fourier-lmx-3",
           "title": {
-            "ru": "Сохранить сигнал через Haar",
+            "ru": "Восстановление сигнала после преобразования Хаара",
             "en": "Preserve a signal through Haar"
           },
           "lead": {
@@ -16194,7 +17588,7 @@
       "sections": [
         {
           "heading": {
-            "ru": "Соседние samples дают новый sample",
+            "ru": "Как получить новый отсчёт из соседних",
             "en": "Neighbours produce a new sample"
           },
           "body": {
@@ -16214,7 +17608,7 @@
         },
         {
           "heading": {
-            "ru": "Сменить сетку времени аккуратно",
+            "ru": "Как изменить частоту дискретизации",
             "en": "Change the time grid carefully"
           },
           "body": {
@@ -16224,7 +17618,7 @@
         },
         {
           "heading": {
-            "ru": "Convolution можно вычислять через частоты",
+            "ru": "Как вычислить свёртку по спектрам",
             "en": "Convolution can be calculated through frequencies"
           },
           "body": {
@@ -17013,6 +18407,174 @@
               }
             ]
           }
+        },
+        {
+          "kind": "scene",
+          "variant": "measure_filters",
+          "example_id": "measure-filters",
+          "after_section": 0,
+          "title": {
+            "ru": "Среднее трёх отсчётов",
+            "en": "Mean of three samples"
+          },
+          "labels": {
+            "ru": [
+              "3",
+              "12",
+              "6",
+              "(3 + 12 + 3) / 3 = 6"
+            ],
+            "en": [
+              "3",
+              "12",
+              "6",
+              "(3 + 12 + 3) / 3 = 6"
+            ]
+          },
+          "caption": {
+            "ru": "Сместим окно вправо на один отсчёт. Для следующего среднего понадобятся прежние 12 и 3, а также новый отсчёт. Поэтому исходную середину пока стоит сохранить.",
+            "en": "Slide the window one sample to the right. The next mean needs the original 12 and 3 as well as a new sample. Keep the original centre available."
+          },
+          "scene": {
+            "elements": [
+              {
+                "op": "line",
+                "x1": 0,
+                "y1": 240,
+                "x2": 340,
+                "y2": 240,
+                "width": 4,
+                "dash": false,
+                "color": "ink"
+              },
+              {
+                "op": "rect",
+                "x": 20,
+                "y": 186,
+                "w": 80,
+                "h": 54,
+                "radius": 0,
+                "width": 4,
+                "fill": 0
+              },
+              {
+                "op": "text",
+                "x": 60,
+                "y": 156,
+                "width": 115,
+                "label": 0
+              },
+              {
+                "op": "rect",
+                "x": 130,
+                "y": 24,
+                "w": 80,
+                "h": 216,
+                "radius": 0,
+                "width": 4,
+                "fill": 0
+              },
+              {
+                "op": "text",
+                "x": 170,
+                "y": -6,
+                "width": 115,
+                "label": 1
+              },
+              {
+                "op": "rect",
+                "x": 240,
+                "y": 186,
+                "w": 80,
+                "h": 54,
+                "radius": 0,
+                "width": 4,
+                "fill": 0
+              },
+              {
+                "op": "text",
+                "x": 280,
+                "y": 156,
+                "width": 115,
+                "label": 0
+              },
+              {
+                "op": "line",
+                "x1": 440,
+                "y1": 240,
+                "x2": 780,
+                "y2": 240,
+                "width": 4,
+                "dash": false,
+                "color": "ink"
+              },
+              {
+                "op": "rect",
+                "x": 460,
+                "y": 186,
+                "w": 80,
+                "h": 54,
+                "radius": 0,
+                "width": 4,
+                "fill": 2
+              },
+              {
+                "op": "text",
+                "x": 500,
+                "y": 156,
+                "width": 115,
+                "label": 0
+              },
+              {
+                "op": "rect",
+                "x": 570,
+                "y": 132,
+                "w": 80,
+                "h": 108,
+                "radius": 0,
+                "width": 4,
+                "fill": 2
+              },
+              {
+                "op": "text",
+                "x": 610,
+                "y": 102,
+                "width": 115,
+                "label": 2
+              },
+              {
+                "op": "rect",
+                "x": 680,
+                "y": 186,
+                "w": 80,
+                "h": 54,
+                "radius": 0,
+                "width": 4,
+                "fill": 2
+              },
+              {
+                "op": "text",
+                "x": 720,
+                "y": 156,
+                "width": 115,
+                "label": 0
+              },
+              {
+                "op": "arrow",
+                "x1": 346,
+                "y1": 154,
+                "x2": 430,
+                "y2": 154
+              },
+              {
+                "op": "text",
+                "x": 386,
+                "y": 333,
+                "width": 655,
+                "label": 3
+              }
+            ]
+          }
         }
       ],
       "quotes": [
@@ -17077,8 +18639,8 @@
         {
           "id": "filters-lmx-1",
           "title": {
-            "ru": "Три tap дают 4",
-            "en": "Three taps give four"
+            "ru": "Почему результат равен четырём?",
+            "en": "Why is the result four?"
           },
           "lead": {
             "ru": "Ниже вычисляется один dot product для одного положения sliding window. Перемещение окна вдоль всего потока остаётся следующим шагом.",
@@ -17086,8 +18648,8 @@
           },
           "code": "[3]float:\n    weights := [0.25, 0.5, 0.25]\n    samples := [2, 4, 6]\nresult :float\nfilter :audio.dsp\\liquid_dsp\\dotprod_rrrf audio.dsp\\dotprod_rrrf_create(@weights[0] 3)\nStandard\\assert(filter != 0)\nStandard\\assert(audio.dsp\\dotprod_rrrf_execute(filter @samples[0] @result) = LiquidDspNative.okay())\nStandard\\assert(result = 4)\nStandard\\assert(audio.dsp\\dotprod_rrrf_destroy(filter) = LiquidDspNative.okay())",
           "explanation": {
-            "ru": "Weights [0.25,0.5,0.25] дают 0.5 + 2 + 1.5 = 4.",
-            "en": "Weights [0.25,0.5,0.25] give 0.5 + 2 + 1.5 = 4."
+            "ru": "Взвешенная сумма для `[2,4,6]` равна `0,5 + 2 + 1,5 = 4`. Попробуем мысленно поставить во все три позиции одно и то же число 7. Результат тоже будет 7, потому что веса в сумме дают единицу. Так легко проверить, сохранит ли [фильтр](../read.html?doc=html/operators/math-filter.ru.md&lang=ru#purpose-processing) постоянный уровень сигнала вдали от краёв.",
+            "en": "The weighted sum for `[2,4,6]` is `0.5 + 2 + 1.5 = 4`. Imagine putting 7 in all three positions. The output would also be 7 because the weights add up to one. This gives us a quick check that the [filter](../read.html?doc=html/operators/math-filter.en.md&lang=en#purpose-processing) preserves a constant signal away from the edges."
           },
           "after_section": 2,
           "sources": [
@@ -17117,7 +18679,7 @@
         {
           "id": "filters-lmx-2",
           "title": {
-            "ru": "Convolution через frequency domain",
+            "ru": "Свёртка в частотной области",
             "en": "Convolution in the frequency domain"
           },
           "lead": {
@@ -17147,7 +18709,7 @@
         {
           "id": "filters-lmx-3",
           "title": {
-            "ru": "Конец buffer не продолжает сигнал",
+            "ru": "Что произойдёт при чтении за границей буфера?",
             "en": "A buffer ending does not continue the signal"
           },
           "lead": {
@@ -17183,6 +18745,30 @@
               "line": 50945
             }
           ]
+        },
+        {
+          "id": "measure-filters",
+          "title": {
+            "ru": "Куда делась вершина?",
+            "en": "Where did the peak go?"
+          },
+          "lead": {
+            "ru": "У короткого импульса посередине значение 12, у обоих соседей по 3. Заменим середину средним трёх отсчётов.",
+            "en": "The centre of a short pulse is 12. Both neighbours are 3. Replace the centre with the mean of all three samples."
+          },
+          "code": "a :int 3\nb :int 12\nc :int 3\nreturn: (a + b + c) / 3",
+          "explanation": {
+            "ru": "Получится 6.",
+            "en": "The mean is 6."
+          },
+          "after_section": 0,
+          "sources": [
+            {
+              "path": "docs/core_catalog/examples/reading_measurements.lm2",
+              "symbol": "ReadingMeasurements\\Smooth",
+              "line": 41
+            }
+          ]
         }
       ]
     },
@@ -17194,7 +18780,7 @@
       "sections": [
         {
           "heading": {
-            "ru": "Bits становятся различимыми состояниями",
+            "ru": "Как различить биты по состояниям сигнала",
             "en": "Bits become distinguishable states"
           },
           "body": {
@@ -17204,7 +18790,7 @@
         },
         {
           "heading": {
-            "ru": "Приёмник сначала находит ритм",
+            "ru": "Как приёмник находит ритм передачи",
             "en": "The receiver first finds timing"
           },
           "body": {
@@ -17224,7 +18810,7 @@
         },
         {
           "heading": {
-            "ru": "Сообщение можно прогнать через PCM buffer",
+            "ru": "Как передать сообщение через буфер PCM",
             "en": "A message can travel through a PCM buffer"
           },
           "body": {
@@ -17986,7 +19572,7 @@
         {
           "id": "modems-lmx-1",
           "title": {
-            "ru": "Передать три bytes encoder",
+            "ru": "Три байта на входе кодера",
             "en": "Send three bytes to the encoder"
           },
           "lead": {
@@ -18036,7 +19622,7 @@
         {
           "id": "modems-lmx-2",
           "title": {
-            "ru": "Получить сообщение после PCM",
+            "ru": "Как извлечь сообщение из отсчётов PCM",
             "en": "Receive the message after PCM"
           },
           "lead": {
@@ -18081,7 +19667,7 @@
         {
           "id": "modems-lmx-3",
           "title": {
-            "ru": "Исправить два повреждения",
+            "ru": "Как исправить две ошибки в блоке данных",
             "en": "Repair two corruptions"
           },
           "lead": {
@@ -18090,8 +19676,8 @@
           },
           "code": "Standard\\assert(code.channel\\libcorrect\\correct_reed_solomon_encode(codec @message[0] 247 @encoded[0]) = 255)\nencoded[1] := encoded[1] ^ 0x55\nencoded[249] := encoded[249] ^ 0xa3\nStandard\\assert(code.channel\\libcorrect\\correct_reed_solomon_decode(codec @encoded[0] 255 @restored[0]) = 247)\nStandard\\assert(Standard\\memcmp(@message[0] @restored[0] 247) = 0)\ncode.channel\\libcorrect\\correct_reed_solomon_destroy(codec)",
           "explanation": {
-            "ru": "В закодированном блоке изменены два bytes. Сравнение требует точного возврата всех 247 data bytes в этом проверяемом случае.",
-            "en": "Two encoded-block bytes are changed. Comparison requires exact recovery of all 247 data bytes in this checked case."
+            "ru": "К 247 байтам добавлено восемь проверочных. В полном блоке `247 + 8 = 255` байтов. Между записью и [восстановлением](../read.html?doc=html/operators/code-channel.ru.md&lang=ru#purpose-decoding) изменены две позиции, 1 и 249.\n\nЗачем нужны две последние проверки? Первая подтверждает длину восстановленного сообщения. Вторая сравнивает все 247 байтов с исходными. Даже при правильной длине содержимое нужно проверить.",
+            "en": "Eight check bytes accompany 247 data bytes, giving a block of `247 + 8 = 255` bytes. Two positions, 1 and 249, change between encoding and [decoding](../read.html?doc=html/operators/code-channel.en.md&lang=en#purpose-decoding).\n\nWhy keep both final checks? The first confirms the recovered length. The second compares all 247 bytes with the original input. A message of the right length still needs a content check."
           },
           "after_section": 4,
           "sources": [
@@ -18172,8 +19758,8 @@
             "en": "Decimal fractions and range limits"
           },
           "body": {
-            "ru": "Decimal arithmetic использует десятичное основание. При достаточной точности она сохраняет 0.10, 0.20 и их сумму 0.30 точно. Context — набор настроек арифметики — определяет точность, округление и обработку особых результатов.\n\nУ каждого конечного формата остаются границы диапазона. Overflow означает, что результат вышел за верхний предел представления. Поэтому выбирают и нужный шаг, и наибольшую ожидаемую величину. В документации NumPy верхняя граница описана так:",
-            "en": "Decimal arithmetic uses base ten. With sufficient precision, it represents 0.10, 0.20 and their sum 0.30 exactly. A context is the collection of settings governing precision, rounding and exceptional results.\n\nEvery finite format still has range limits. Overflow means a result has exceeded the available upper range. Choose both the necessary spacing and the largest expected magnitude. NumPy describes that upper limit as follows:"
+            "ru": "Почему десятые доли ведут себя иначе, чем половинки? Достаточно один раз разделить единицу пополам, чтобы получить 0,5. Сколько бы раз мы ни делили единицу пополам, из целого числа таких долей ровно 0,1 не сложить. У знаменателя 10 есть множитель 5, которого нет ни у одной степени двойки.\n\nУ десятичной арифметики (decimal arithmetic) основание 10. Настройки вычислений, или context, задают точность, способ [округления](../read.html?doc=html/operators/math.ru.md&lang=ru#purpose-rounding) и обработку особых результатов.\n\nДаже когда хватает значащих цифр, можно выйти за пределы диапазона. Такое переполнение называют overflow. В документации NumPy верхний предел конечных значений описан одной фразой.",
+            "en": "Why do tenths behave differently from halves? Halving a unit once gives 0.5. No matter how many times we halve it, no whole number of the resulting pieces adds up to exactly 0.1. The denominator 10 has a factor of 5 that no power of two contains.\n\nDecimal arithmetic uses base 10. Its settings, called a context, govern precision, [rounding](../read.html?doc=html/operators/math.en.md&lang=en#purpose-rounding) and the handling of exceptional results.\n\nEven when there are enough significant digits, a result can exceed the available range. This is called overflow. NumPy describes the upper bound for finite values in a single phrase."
           }
         }
       ],
@@ -18759,7 +20345,11 @@
           "after_section": 1,
           "translation_scope": "excerpt",
           "astra_space_addition": true,
-          "verification_ref": "turn155443630view4"
+          "verification_ref": "turn155443630view4",
+          "note": {
+            "ru": "Отсчитаем от единицы соседние значения `1`, `1 + 2⁻⁵²` и `1 + 2 × 2⁻⁵²`. Первая середина округлится вниз, следующая вверх. В обоих случаях младший разряд выбранного числа чётный. Когда прибавка исчезает при таком округлении, пригодятся [функции для малых изменений](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru#reading-content).",
+            "en": "Starting at one, mark the neighbours `1`, `1 + 2⁻⁵²` and `1 + 2 × 2⁻⁵²`. The first midpoint rounds down, the next one up. In both cases the chosen number has an even last digit. When rounding swallows an increment, [functions for small changes](../read.html?doc=html/reading/elementary-functions.en.md&lang=en#reading-content) can help."
+          }
         },
         {
           "en": "The largest representable number.",
@@ -18773,13 +20363,30 @@
           "after_section": 4,
           "translation_scope": "excerpt",
           "label_words": 4
+        },
+        {
+          "en": "Decimal numbers can be represented exactly.",
+          "ru": "Десятичные числа можно представить точно.",
+          "source_url": "https://docs.python.org/3/library/decimal.html#:~:text=Decimal%20numbers%20can%20be%20represented%20exactly.",
+          "title": "Python — decimal",
+          "license": "source-terms",
+          "source_kind": "documentation",
+          "author": "Python Software Foundation",
+          "rights_url": "https://docs.python.org/3/license.html",
+          "checked_at": "2026-12-24",
+          "after_section": 4,
+          "label_words": 3,
+          "note": {
+            "ru": "Попробуйте в Python после `from decimal import Decimal` сравнить `Decimal(\"0.1\")` и `Decimal(0.1)`. Первая запись задаёт ровно одну десятую. Вторая точно переносит уже округлённое двоичное число, и сравнение на равенство даст `False`. Важно, как мы [прочли число](../read.html?doc=html/reading/json.ru.md&lang=ru#reading-content) ещё до начала арифметики.",
+            "en": "In Python, after `from decimal import Decimal` compare `Decimal(\"0.1\")` with `Decimal(0.1)`. The first specifies one tenth exactly. The second exactly converts a binary number that was already rounded, so equality gives `False`. How we [read the number](../read.html?doc=html/reading/json.en.md&lang=en#reading-content) matters before arithmetic even starts."
+          }
         }
       ],
       "examples": [
         {
           "id": "floating-point-lmx-1",
           "title": {
-            "ru": "Половина ULP теряется с флагом",
+            "ru": "Как обнаружить округление на половину шага",
             "en": "Half an ULP rounds with a flag"
           },
           "lead": {
@@ -18809,7 +20416,7 @@
         {
           "id": "floating-point-lmx-2",
           "title": {
-            "ru": "1.5 помещается в binary16 точно",
+            "ru": "Точная запись числа 1,5 в формате binary16",
             "en": "1.5 fits binary16 exactly"
           },
           "lead": {
@@ -18844,7 +20451,7 @@
         {
           "id": "floating-point-lmx-3",
           "title": {
-            "ru": "Сложить decimal fractions",
+            "ru": "Сложение десятичных дробей",
             "en": "Add decimal fractions"
           },
           "lead": {
@@ -18930,8 +20537,8 @@
             "en": "Two integers preserve an exact fraction"
           },
           "body": {
-            "ru": "Rational number — дробь, представленная целыми numerator и denominator: числителем и ненулевым знаменателем. Например, 1/6 + 1/3 даёт ровно 1/2. Не нужно сначала приближать каждую дробь десятичными цифрами.\n\nЧтобы сократить результат, находят GCD, greatest common divisor, — наибольший общий положительный делитель числителя и знаменателя. Normalization приводит запись к согласованному виду. Это упрощает сравнение дробей и не меняет их значение.",
-            "en": "A rational number is a fraction represented by an integer numerator and a nonzero integer denominator. For example, 1/6 + 1/3 gives exactly 1/2, without first approximating each fraction by decimal digits.\n\nReduction uses the GCD, greatest common divisor: the largest positive integer dividing both numerator and denominator. Normalization puts the representation into an agreed form. This makes fractions easier to compare without changing their value."
+            "ru": "Rational number — дробь, представленная целыми numerator и denominator: числителем и ненулевым знаменателем. Например, 1/6 + 1/3 даёт ровно 1/2. Не нужно сначала приближать каждую дробь десятичными цифрами.\n\nЧтобы сократить результат, находят GCD, greatest common divisor, — наибольший общий положительный делитель числителя и знаменателя. Normalization приводит запись к согласованному виду. Это упрощает сравнение дробей и не меняет их значение.\n\nУ [рациональных чисел](../read.html?doc=html/operators/number-bigint.ru.md&lang=ru#family-rational) можно увидеть, где именно возникла погрешность. Если восстановить дробь из ближайшего к одной десятой числа binary64, в знаменателе получится `36028797018963968`, то есть `2⁵⁵`. Значит, даже при точной последующей арифметике мы уже считаем с [приближённым исходным числом](../read.html?doc=html/reading/floating-point.ru.md&lang=ru#reading-content).",
+            "en": "A rational number is a fraction represented by an integer numerator and a nonzero integer denominator. For example, 1/6 + 1/3 gives exactly 1/2, without first approximating each fraction by decimal digits.\n\nReduction uses the GCD, greatest common divisor: the largest positive integer dividing both numerator and denominator. Normalization puts the representation into an agreed form. This makes fractions easier to compare without changing their value.\n\nWith [rational numbers](../read.html?doc=html/operators/number-bigint.en.md&lang=en#family-rational) we can locate the source of an error. Recover the fraction from the nearest binary64 value to one tenth and its denominator is `36028797018963968`, or `2⁵⁵`. Even if all later arithmetic is exact, we are calculating with an [approximate input](../read.html?doc=html/reading/floating-point.en.md&lang=en#reading-content)."
           }
         },
         {
@@ -19560,7 +21167,11 @@
           "license": "CC-BY-SA-4.0",
           "checked_at": "2026-12-15",
           "after_section": 0,
-          "translation_scope": "paragraph"
+          "translation_scope": "paragraph",
+          "note": {
+            "ru": "Сколько разрядов добавит единица к числу `999999`? Десятичная запись вырастет на один знак, двоичная сохранит 20 разрядов. Проверьте, между какими степенями двойки лежат оба числа. Поэтому при [преобразовании числа в текст](../read.html?doc=html/operators/number-bigint.ru.md&lang=ru#purpose-conversion) размер строки и размер числа в памяти вычисляют по-разному.",
+            "en": "How many digits does adding one to `999999` cost? The decimal representation gains one digit, while the binary one still has 20. Check which powers of two bracket both values. When [converting a number to text](../read.html?doc=html/operators/number-bigint.en.md&lang=en#purpose-conversion), the string length and memory size of the number require different calculations."
+          }
         },
         {
           "en": "these implementations typically use variable-length arrays of digits",
@@ -19611,7 +21222,7 @@
         {
           "id": "big-integers-lmx-1",
           "title": {
-            "ru": "Построить 2¹⁰⁰",
+            "ru": "Как вычислить 2¹⁰⁰",
             "en": "Construct 2¹⁰⁰"
           },
           "lead": {
@@ -19651,7 +21262,7 @@
         {
           "id": "big-integers-lmx-2",
           "title": {
-            "ru": "Сложить fractions без rounding",
+            "ru": "Сложение дробей без округления",
             "en": "Add fractions without rounding"
           },
           "lead": {
@@ -19691,7 +21302,7 @@
         {
           "id": "big-integers-lmx-3",
           "title": {
-            "ru": "Вывести число и освободить части",
+            "ru": "Как вывести число и освободить память",
             "en": "Format the number and release its parts"
           },
           "lead": {
@@ -19738,7 +21349,7 @@
       "sections": [
         {
           "heading": {
-            "ru": "Рост и обратный вопрос",
+            "ru": "Как связаны рост и логарифм",
             "en": "Growth and the reverse question"
           },
           "body": {
@@ -20606,7 +22217,11 @@
           "after_section": 2,
           "translation_scope": "excerpt",
           "astra_space_addition": true,
-          "verification_ref": "turn424267738view3"
+          "verification_ref": "turn424267738view3",
+          "note": {
+            "ru": "Возьмём `x = 2⁻⁵⁴`. В [binary64](../read.html?doc=html/reading/floating-point.ru.md&lang=ru#reading-content) при округлении к ближайшему `1 + x` превратится в `1`. Тогда `log(1 + x)` даст ноль. Передав саму прибавку в [функцию](../read.html?doc=html/operators/math.ru.md&lang=ru#purpose-transcendental) `log1p`, получим положительное число, очень близкое к `x`.",
+            "en": "Take `x = 2⁻⁵⁴`. With [binary64](../read.html?doc=html/reading/floating-point.en.md&lang=en#reading-content) rounding to nearest, `1 + x` becomes `1`. Then `log(1 + x)` gives zero. Pass the increment itself to the [function](../read.html?doc=html/operators/math.en.md&lang=en#purpose-transcendental) `log1p` and we get a positive number very close to `x`."
+          }
         },
         {
           "en": "Compute `exp(x) - 1`.",
@@ -20626,7 +22241,7 @@
         {
           "id": "elementary-functions-lmx-1",
           "title": {
-            "ru": "Сохранить малое изменение",
+            "ru": "Как сохранить малую прибавку",
             "en": "Preserve a small change"
           },
           "lead": {
@@ -20659,14 +22274,14 @@
             {
               "path": "docs/core_catalog/bindings/math.lm2",
               "symbol": "math.fabs",
-              "line": 326
+              "line": 36711
             }
           ]
         },
         {
           "id": "elementary-functions-lmx-2",
           "title": {
-            "ru": "Вычислить calibration polynomial",
+            "ru": "Вычисление калибровочного полинома",
             "en": "Evaluate a calibration polynomial"
           },
           "lead": {
@@ -20696,7 +22311,7 @@
         {
           "id": "elementary-functions-lmx-3",
           "title": {
-            "ru": "Проверить единицы angle",
+            "ru": "В каких единицах задан угол?",
             "en": "Check angle units"
           },
           "lead": {
@@ -20719,7 +22334,7 @@
             {
               "path": "docs/core_catalog/bindings/math.lm2",
               "symbol": "math.linear\\linmath\\quat_rotate",
-              "line": 18111
+              "line": 33369
             },
             {
               "path": "docs/core_catalog/bindings/math.lm2",
@@ -20729,7 +22344,7 @@
             {
               "path": "docs/core_catalog/bindings/math.lm2",
               "symbol": "math.fabs",
-              "line": 326
+              "line": 36711
             }
           ]
         }
@@ -22288,8 +23903,8 @@
         {
           "id": "special-functions-lmx-1",
           "title": {
-            "ru": "Gamma между integers",
-            "en": "Gamma between integers"
+            "ru": "Почему значение Γ(6) равно факториалу пяти?",
+            "en": "Why Γ(6) equals 5!"
           },
           "lead": {
             "ru": "Проверим gamma на целом и дробном аргументах; тип double позволяет сохранить приближённое значение √π.",
@@ -22297,8 +23912,8 @@
           },
           "code": "double:\n    orders := math.gamma(6.0)\n    half := math.gamma(0.5)\nStandard\\assert(orders = 120.0)\nStandard\\assert(math.fabs(half - math.sqrt(3.14159265358979323846)) < 1e-12)",
           "explanation": {
-            "ru": "Γ(6) проверяется точным сравнением, а для Γ(1/2) допускается небольшая ошибка представления.",
-            "en": "Γ(6) is checked by exact comparison, while Γ(1/2) allows a small representation error."
+            "ru": "При положительном целом аргументе `Γ(n) = (n − 1)!`. Отсюда `Γ(6) = 5 × 4 × 3 × 2 × 1 = 120`. Сдвиг на единицу легко упустить.\n\nДля `Γ(1/2)` сравниваются два [приближённых числа](../read.html?doc=html/reading/floating-point.ru.md&lang=ru#reading-content). Условие `< 1e-12` требует, чтобы модуль разности с вычисленным значением `√π` был меньше одной триллионной.",
+            "en": "For a positive integer argument `Γ(n) = (n − 1)!`. So `Γ(6) = 5 × 4 × 3 × 2 × 1 = 120`. That shift by one is easy to miss.\n\nFor `Γ(1/2)` the test compares two [approximate values](../read.html?doc=html/reading/floating-point.en.md&lang=en#reading-content). The condition `< 1e-12` requires the absolute difference from the computed `√π` to be smaller than one trillionth."
           },
           "after_section": 2,
           "sources": [
@@ -22316,19 +23931,19 @@
             {
               "path": "docs/core_catalog/bindings/math.lm2",
               "symbol": "math.fabs",
-              "line": 326
+              "line": 36711
             },
             {
               "path": "docs/core_catalog/bindings/math.lm2",
               "symbol": "math.sqrt",
-              "line": 441
+              "line": 36753
             }
           ]
         },
         {
           "id": "special-functions-lmx-2",
           "title": {
-            "ru": "Найти 95% threshold",
+            "ru": "Как найти 95-й процентиль нормального распределения",
             "en": "Find a 95% threshold"
           },
           "lead": {
@@ -22356,7 +23971,7 @@
             {
               "path": "docs/core_catalog/bindings/math.lm2",
               "symbol": "math.fabs",
-              "line": 326
+              "line": 36711
             },
             {
               "path": "docs/core_catalog/bindings/math.lm2",
@@ -22368,7 +23983,7 @@
         {
           "id": "special-functions-lmx-3",
           "title": {
-            "ru": "Первый ноль Bessel function",
+            "ru": "Первый нуль функции Бесселя J₀",
             "en": "The first zero of a Bessel function"
           },
           "lead": {
@@ -22396,7 +24011,7 @@
             {
               "path": "docs/core_catalog/bindings/math.lm2",
               "symbol": "math.fabs",
-              "line": 326
+              "line": 36711
             }
           ]
         }
@@ -22430,7 +24045,7 @@
         },
         {
           "heading": {
-            "ru": "Форма и скорость движения — разные выборы",
+            "ru": "Как задать скорость движения вдоль кривой",
             "en": "Shape and travel speed are separate choices"
           },
           "body": {
@@ -22440,7 +24055,7 @@
         },
         {
           "heading": {
-            "ru": "Прямая делает вычисление видимым",
+            "ru": "Сплайн на примере прямой",
             "en": "A straight line makes evaluation visible"
           },
           "body": {
@@ -23925,14 +25540,18 @@
           "checked_at": "2026-12-20",
           "after_section": 1,
           "translation_scope": "excerpt",
-          "label_words": 2
+          "label_words": 2,
+          "note": {
+            "ru": "У кубической кривой с гладкостью `C2` в месте стыка совпадают значение и первые две производные с обеих сторон. Представьте, что по горизонтали отложено время, по вертикали — положение [персонажа](../read.html?doc=html/reading/sprites.ru.md&lang=ru#reading-content). Тогда на стыке сохраняются и скорость, и ускорение. Их можно проверить, [вычислив производные](../read.html?doc=html/operators/math-spline.ru.md&lang=ru#purpose-derivatives) по обе стороны стыка.",
+            "en": "For a cubic curve with `C2` continuity, the value and the first two derivatives match from both sides of a join. Put time on the horizontal axis and a [character’s](../read.html?doc=html/reading/sprites.en.md&lang=en#reading-content) position on the vertical axis. Both velocity and acceleration then agree at the join. Check by [evaluating the derivatives](../read.html?doc=html/operators/math-spline.en.md&lang=en#purpose-derivatives) on either side."
+          }
         }
       ],
       "examples": [
         {
           "id": "splines-lmx-1",
           "title": {
-            "ru": "Два control points",
+            "ru": "Две управляющие точки",
             "en": "Two control points"
           },
           "lead": {
@@ -23977,7 +25596,7 @@
         {
           "id": "splines-lmx-2",
           "title": {
-            "ru": "Четверть parameter",
+            "ru": "Точка сплайна при значении параметра 0,25",
             "en": "A quarter of the parameter"
           },
           "lead": {
@@ -24010,7 +25629,7 @@
             {
               "path": "docs/core_catalog/bindings/math.lm2",
               "symbol": "math.fabs",
-              "line": 326
+              "line": 36711
             },
             {
               "path": "docs/core_catalog/bindings/math.lm2",
@@ -25401,7 +27020,11 @@
           "license": "CC-BY-SA-4.0",
           "checked_at": "2026-12-15",
           "after_section": 0,
-          "translation_scope": "paragraph"
+          "translation_scope": "paragraph",
+          "note": {
+            "ru": "Пусть скорость за две секунды равномерно растёт от 0 до 6 метров в секунду. Под графиком скорости получился треугольник с основанием 2 и высотой 6. Его площадь `2 × 6 / 2 = 6` даёт путь в метрах. С такого ответа удобно начинать проверку [численного интегрирования](../read.html?doc=html/operators/math-integrate.ru.md&lang=ru#purpose-quadrature) скорости вдоль [траектории](../read.html?doc=html/reading/splines.ru.md&lang=ru#reading-content).",
+            "en": "Suppose speed increases uniformly from 0 to 6 metres per second over two seconds. The graph encloses a triangle with base 2 and height 6. Its area, `2 × 6 / 2 = 6`, gives the distance in metres. This is a handy first check on [numerical integration](../read.html?doc=html/operators/math-integrate.en.md&lang=en#purpose-quadrature) of speed along a [path](../read.html?doc=html/reading/splines.en.md&lang=en#reading-content)."
+          }
         },
         {
           "en": "finding a square with the same area as a given plane figure",
@@ -25452,7 +27075,7 @@
         {
           "id": "integration-lmx-1",
           "title": {
-            "ru": "Три nodes для x⁴",
+            "ru": "Три узла для интегрирования x⁴",
             "en": "Three nodes for x⁴"
           },
           "lead": {
@@ -25480,14 +27103,14 @@
             {
               "path": "docs/core_catalog/bindings/math.lm2",
               "symbol": "math.fabs",
-              "line": 326
+              "line": 36711
             }
           ]
         },
         {
           "id": "integration-lmx-2",
           "title": {
-            "ru": "Integral по square",
+            "ru": "Интеграл по квадрату",
             "en": "An integral over a square"
           },
           "lead": {
@@ -25522,7 +27145,7 @@
         {
           "id": "integration-lmx-3",
           "title": {
-            "ru": "Бесконечный interval, конечный integral",
+            "ru": "Конечный интеграл на бесконечном промежутке",
             "en": "An infinite interval, a finite integral"
           },
           "lead": {
@@ -25550,7 +27173,7 @@
             {
               "path": "docs/core_catalog/bindings/math.lm2",
               "symbol": "math.fabs",
-              "line": 326
+              "line": 36711
             }
           ]
         }
@@ -25594,7 +27217,7 @@
         },
         {
           "heading": {
-            "ru": "Подбор прямой возвращает параметры",
+            "ru": "Как найти параметры прямой по точкам",
             "en": "Fitting a line returns parameters"
           },
           "body": {
@@ -26564,14 +28187,18 @@
           "checked_at": "2026-12-20",
           "after_section": 2,
           "translation_scope": "excerpt",
-          "label_words": 5
+          "label_words": 5,
+          "note": {
+            "ru": "Ограничим [поиск минимума](../read.html?doc=html/operators/math-optimize.ru.md&lang=ru#purpose-operations) функции `(x − 3)²` отрезком от 0 до 2. Правильный ответ `x = 2` лежит на границе. Наклон там ещё отрицательный, но следующий шаг вправо уже запрещён. Поэтому вместе с причиной остановки стоит проверить, какие шаги были допустимы.",
+            "en": "Restrict the [search for a minimum](../read.html?doc=html/operators/math-optimize.en.md&lang=en#purpose-operations) of `(x − 3)²` to the interval from 0 to 2. The correct answer, `x = 2`, lies on the boundary. The slope is still negative, but another step to the right is forbidden. Check which steps were available alongside the reported reason for stopping."
+          }
         }
       ],
       "examples": [
         {
           "id": "optimization-lmx-1",
           "title": {
-            "ru": "Найти minimum bowl",
+            "ru": "Как найти минимум суммы двух квадратов",
             "en": "Find a bowl’s minimum"
           },
           "lead": {
@@ -26604,7 +28231,7 @@
             {
               "path": "docs/core_catalog/bindings/math.lm2",
               "symbol": "math.fabs",
-              "line": 326
+              "line": 36711
             },
             {
               "path": "docs/core_catalog/bindings/math.lm2",
@@ -26616,7 +28243,7 @@
         {
           "id": "optimization-lmx-2",
           "title": {
-            "ru": "Подобрать slope и intercept",
+            "ru": "Как подобрать наклон прямой и свободный член",
             "en": "Fit a slope and intercept"
           },
           "lead": {
@@ -26644,7 +28271,7 @@
             {
               "path": "docs/core_catalog/bindings/math.lm2",
               "symbol": "math.fabs",
-              "line": 326
+              "line": 36711
             }
           ],
           "local_roots": [
@@ -26654,7 +28281,7 @@
         {
           "id": "optimization-lmx-3",
           "title": {
-            "ru": "Решить residual = 0",
+            "ru": "При каком значении невязка обращается в ноль?",
             "en": "Solve residual = 0"
           },
           "lead": {
@@ -26682,12 +28309,12 @@
             {
               "path": "docs/core_catalog/bindings/math.lm2",
               "symbol": "math.fabs",
-              "line": 326
+              "line": 36711
             },
             {
               "path": "docs/core_catalog/bindings/math.lm2",
               "symbol": "math.sqrt",
-              "line": 441
+              "line": 36753
             }
           ]
         }
@@ -27841,8 +29468,8 @@
         {
           "id": "differential-equations-lmx-1",
           "title": {
-            "ru": "Задать rate и tolerance",
-            "en": "Supply the rate and tolerances"
+            "ru": "Что известно до первого шага?",
+            "en": "What do we know before the first step?"
           },
           "lead": {
             "ru": "context и options обнулены. Начальное state=[1] задано при time=0; rtol=[10⁻⁹] и atol=[10⁻¹¹] задают относительный и абсолютный допуски.",
@@ -27850,8 +29477,8 @@
           },
           "code": "context\\function := LsodaNative.decayDerivative()\ncontext\\neq := 1\ncontext\\state := 1\noptions\\itask := 1\noptions\\rtol := @rtol[0]\noptions\\atol := @atol[0]\nStandard\\assert(math.ode\\lsoda_prepare(@context @options))",
           "explanation": {
-            "ru": "decayDerivative сообщает y′=−y. Подготовка связывает правило, состояние и настройки; время ещё не продвигается.",
-            "en": "decayDerivative supplies y′=−y. Preparation connects the rule, state and settings; time has not advanced yet."
+            "ru": "Функция `decayDerivative` задаёт правило `y′ = −y`. При начальном `y = 1` наклон равен `−1`. Когда значение уменьшится до `0,5`, наклон станет `−0,5`. Так можно заранее предсказать, что убывание замедлится.\n\nПока выполнена только [подготовка](../read.html?doc=html/operators/math-ode.ru.md&lang=ru#purpose-setup). Чтобы узнать значение в заданный момент времени, нужен следующий шаг — [интегрирование](../read.html?doc=html/operators/math-ode.ru.md&lang=ru#purpose-integration).",
+            "en": "The function `decayDerivative` supplies the rule `y′ = −y`. At the initial `y = 1` the slope is `−1`. When the value falls to `0.5` the slope will be `−0.5`. We can already predict that the decay will slow down.\n\nSo far we have completed [setup](../read.html?doc=html/operators/math-ode.en.md&lang=en#purpose-setup). Finding the value at a specified time takes the next step, [integration](../read.html?doc=html/operators/math-ode.en.md&lang=en#purpose-integration)."
           },
           "after_section": 2,
           "sources": [
@@ -27871,7 +29498,7 @@
         {
           "id": "differential-equations-lmx-2",
           "title": {
-            "ru": "Продвинуться до t = 2",
+            "ru": "Как вычислить состояние к моменту t = 2",
             "en": "Advance to t = 2"
           },
           "lead": {
@@ -27899,12 +29526,12 @@
             {
               "path": "docs/core_catalog/bindings/math.lm2",
               "symbol": "math.fabs",
-              "line": 326
+              "line": 36711
             },
             {
               "path": "docs/core_catalog/bindings/math.lm2",
               "symbol": "math.exp",
-              "line": 306
+              "line": 36704
             },
             {
               "path": "docs/core_catalog/bindings/math.lm2",
@@ -27916,7 +29543,7 @@
         {
           "id": "differential-equations-lmx-3",
           "title": {
-            "ru": "Площадь под тем же decay",
+            "ru": "Площадь под кривой затухания",
             "en": "Area under the same decay"
           },
           "lead": {
@@ -27944,7 +29571,7 @@
             {
               "path": "docs/core_catalog/bindings/math.lm2",
               "symbol": "math.fabs",
-              "line": 326
+              "line": 36711
             }
           ]
         }
@@ -28750,7 +30377,7 @@
         {
           "id": "random-sampling-lmx-1",
           "title": {
-            "ru": "Повторить шесть throws",
+            "ru": "Как повторить шесть бросков игральной кости",
             "en": "Repeat six dice throws"
           },
           "lead": {
@@ -28785,8 +30412,8 @@
         {
           "id": "random-sampling-lmx-2",
           "title": {
-            "ru": "Два одинаковых stream",
-            "en": "Two identical streams"
+            "ru": "Две копии одной последовательности",
+            "en": "Two copies of a sequence"
           },
           "lead": {
             "ru": "first и second — отдельные состояния с одинаковыми настройками. sequence сохраняет шесть результатов первого.",
@@ -28794,8 +30421,8 @@
           },
           "code": "random.pcg_setseq_64_srandom_r(@first 42 54)\nrandom.pcg_setseq_64_srandom_r(@second 42 54)\ni :int 0\nwhile: i < 6\n    sequence[i] := random.pcg_setseq_64_xsh_rr_32_random_r(@first)\n    Standard\\assert(sequence[i] = random.pcg_setseq_64_xsh_rr_32_random_r(@second))\n    i := i + 1",
           "explanation": {
-            "ru": "Совпадение проверяется на каждом шаге, поэтому видно, что повторяется продолжение, а не единственное начальное значение.",
-            "en": "Equality is checked at every step, demonstrating repeated continuation rather than a single matching initial value."
+            "ru": "Каждое из двух состояний [генератора PCG](../read.html?doc=html/operators/random.ru.md&lang=ru#scenario-pcg-repeatable-sequence) продвигается на один шаг за оборот цикла. После шести оборотов программа получила 12 чисел и сравнила их попарно.\n\nЕсли до цикла взять одно число только у `second`, уже в первой паре окажутся разные позиции последовательности. Сравнение тогда будет отвечать на другой вопрос.",
+            "en": "Each [PCG generator](../read.html?doc=html/operators/random.en.md&lang=en#scenario-pcg-repeatable-sequence) state advances once per loop iteration. After six iterations the program has obtained 12 numbers and compared them in pairs.\n\nDraw one number from `second` alone before the loop and the first pair will already refer to different positions in the sequence. We would then be testing a different question."
           },
           "after_section": 3,
           "sources": [
@@ -28820,7 +30447,7 @@
         {
           "id": "random-sampling-lmx-3",
           "title": {
-            "ru": "Четыре Sobol points",
+            "ru": "Четыре точки последовательности Соболя",
             "en": "Four Sobol points"
           },
           "lead": {
@@ -29613,8 +31240,8 @@
         {
           "id": "geodesy-lmx-1",
           "title": {
-            "ru": "Один degree longitude",
-            "en": "One degree of longitude"
+            "ru": "Длина одного градуса на экваторе",
+            "en": "The length of one degree on the equator"
           },
           "lead": {
             "ru": "earth получает радиус экватора и flattening, меру сплюснутости WGS84 ellipsoid. Выходные double переменные заранее объявлены; координаты заданы в degrees.",
@@ -29622,8 +31249,8 @@
           },
           "code": "geo.geod_init(@earth 6378137.0 1.0 / 298.257223563)\ngeo.geod_inverse(@earth 0.0 0.0 0.0 1.0 @distance @bearing @endBearing)\nStandard\\assert(math.fabs(distance - 111319.49079327357) < 1e-6)\nStandard\\assert(math.fabs(bearing - 90.0) < 1e-12)",
           "explanation": {
-            "ru": "Изменение longitude на 1° вдоль экватора даёт около 111 319.491 m. Направление 90° соответствует востоку.",
-            "en": "A 1° longitude change along the equator gives about 111,319.491 m. The 90° direction points east."
+            "ru": "Вдоль экватора результат можно проверить по окружности. Умножим радиус 6 378 137 метров на `2π` и разделим на 360. Получатся те же 111 319,491 метра с округлением до миллиметра. Направление 90° соответствует востоку.\n\nДля другой широты этот расчёт уже не годится. При работе с [геоданными](../read.html?doc=html/reading/geodata.ru.md&lang=ru#reading-content) важно знать, на какой параллели поставлены точки.",
+            "en": "On the equator we can check the result using the circumference. Multiply the radius of 6,378,137 metres by `2π` and divide by 360. We get the same 111,319.491 metres rounded to the nearest millimetre. The bearing of 90° means east.\n\nAt another latitude this calculation no longer applies. When working with [geographic data](../read.html?doc=html/reading/geodata.en.md&lang=en#reading-content) we need to know which parallel the points lie on."
           },
           "after_section": 2,
           "sources": [
@@ -29646,14 +31273,14 @@
             {
               "path": "docs/core_catalog/bindings/math.lm2",
               "symbol": "math.fabs",
-              "line": 326
+              "line": 36711
             }
           ]
         },
         {
           "id": "geodesy-lmx-2",
           "title": {
-            "ru": "Вернуться к конечной точке",
+            "ru": "Как восстановить конечную точку маршрута",
             "en": "Recover the endpoint"
           },
           "lead": {
@@ -29681,14 +31308,14 @@
             {
               "path": "docs/core_catalog/bindings/math.lm2",
               "symbol": "math.fabs",
-              "line": 326
+              "line": 36711
             }
           ]
         },
         {
           "id": "geodesy-lmx-3",
           "title": {
-            "ru": "Прочитать NMEA coordinates",
+            "ru": "Как прочитать координаты из сообщения NMEA",
             "en": "Read NMEA coordinates"
           },
           "lead": {
@@ -29721,7 +31348,7 @@
             {
               "path": "docs/core_catalog/bindings/math.lm2",
               "symbol": "math.fabs",
-              "line": 326
+              "line": 36711
             },
             {
               "path": "docs/core_catalog/bindings/geo.lm2",
@@ -29780,7 +31407,7 @@
         },
         {
           "heading": {
-            "ru": "Из кандидата получить геометрический результат",
+            "ru": "Как проверить геометрию после отбора",
             "en": "Turning a candidate into a geometric result"
           },
           "body": {
@@ -30542,7 +32169,7 @@
         {
           "id": "spatial-index-lmx-1",
           "title": {
-            "ru": "Найти rectangle A",
+            "ru": "Как найти прямоугольник A",
             "en": "Find rectangle A"
           },
           "lead": {
@@ -30551,8 +32178,8 @@
           },
           "code": "Standard\\assert(geo.rtree_insert(tree @amin[0] @amax[0] @first))\nStandard\\assert(geo.rtree_insert(tree @bmin[0] @bmax[0] @second))\nStandard\\assert(geo.rtree_count(tree) = 2)\ngeo.rtree_search(tree @qmin[0] @qmax[0] RtreeNative.collectMatchedIds() @result[0])\nStandard\\assert(result[0] = 1 && result[1] = 7)\ngeo.rtree_free(tree)",
           "explanation": {
-            "ru": "Найден один match, совпадение с объектом A, чей ID равен 7. Затем дерево освобождается.",
-            "en": "There is one match: object A, whose ID is seven. The tree is then released."
+            "ru": "В дереве два объекта, запрос нашёл один. В `result[0]` записано число совпадений, а в `result[1]` — номер найденного объекта, 7. Если бы поиск ничего не нашёл, достаточно было бы прочитать счётчик. Номер объекта в этом случае брать неоткуда.\n\nПосле проверки дерево освобождают. Сами [условия пересечения прямоугольников](../read.html?doc=html/reading/collisions.ru.md&lang=ru#reading-content) можно проверить и без дерева.",
+            "en": "There are two objects in the tree and one match. The count is in `result[0]` and the matching object’s ID, 7, is in `result[1]`. An empty result would require reading only the count. There would be no matching ID to read.\n\nThe tree is released after the check. We can also test [rectangle intersection](../read.html?doc=html/reading/collisions.en.md&lang=en#reading-content) independently of the tree."
           },
           "after_section": 2,
           "sources": [
@@ -30587,7 +32214,7 @@
         {
           "id": "spatial-index-lmx-2",
           "title": {
-            "ru": "Сменить уровень H3",
+            "ru": "Переход к более крупной ячейке H3",
             "en": "Change H3 resolution"
           },
           "lead": {
@@ -30637,7 +32264,7 @@
         {
           "id": "spatial-index-lmx-3",
           "title": {
-            "ru": "Уточнить расстояние после отбора",
+            "ru": "Как уточнить расстояние после отбора",
             "en": "Refine distance after candidate selection"
           },
           "lead": {
@@ -30670,7 +32297,7 @@
             {
               "path": "docs/core_catalog/bindings/math.lm2",
               "symbol": "math.fabs",
-              "line": 326
+              "line": 36711
             },
             {
               "path": "docs/core_catalog/bindings/geo.lm2",
@@ -31435,7 +33062,7 @@
         {
           "id": "geodata-lmx-1",
           "title": {
-            "ru": "Сохранить attribute HEIGHT",
+            "ru": "Запись атрибута HEIGHT",
             "en": "Store a HEIGHT attribute"
           },
           "lead": {
@@ -31480,7 +33107,7 @@
         {
           "id": "geodata-lmx-2",
           "title": {
-            "ru": "Открыть тот же attribute снова",
+            "ru": "Как прочитать сохранённый атрибут",
             "en": "Reopen the same attribute"
           },
           "lead": {
@@ -31489,8 +33116,8 @@
           },
           "code": "table := geo.DBFOpen(\"attributes.dbf\" \"rb\")\nStandard\\assert(table != 0)\nStandard\\assert(geo.DBFGetRecordCount(table) = 1 && geo.DBFGetFieldCount(table) = 1)\nStandard\\assert(geo.DBFReadDoubleAttribute(table 0 0) = 31.25)\ngeo.DBFClose(table)\nStandard\\assert(Standard\\remove(\"attributes.dbf\") = 0)",
           "explanation": {
-            "ru": "Проверяются одна строка, один field и значение 31.25. После закрытия временный файл удаляется.",
-            "en": "The checks establish one row, one field and the value 31.25. The temporary file is removed after closing."
+            "ru": "В файле одна запись с одним полем. Вот откуда два нуля в вызове чтения. Первый выбирает запись, второй — поле `HEIGHT`. Повторное открытие файла позволяет сравнить сохранённое значение 31,25 с исходным.\n\nТолько после этой проверки таблицу закрывают и удаляют временный файл. Так же можно проверять [ячейки электронной таблицы](../read.html?doc=html/reading/spreadsheets.ru.md&lang=ru#reading-content).",
+            "en": "The file contains one record with one field. That explains the two zeros in the read call. The first selects the record, the second the `HEIGHT` field. Reopening the file lets us compare the stored value of 31.25 with the original.\n\nOnly after this check do we close the table and remove the temporary file. A similar test works for [spreadsheet cells](../read.html?doc=html/reading/spreadsheets.en.md&lang=en#reading-content)."
           },
           "after_section": 3,
           "sources": [
@@ -31530,7 +33157,7 @@
         {
           "id": "geodata-lmx-3",
           "title": {
-            "ru": "Получить metres из coordinates",
+            "ru": "Как по координатам найти расстояние в метрах",
             "en": "Get metres from coordinates"
           },
           "lead": {
@@ -31563,7 +33190,7 @@
             {
               "path": "docs/core_catalog/bindings/math.lm2",
               "symbol": "math.fabs",
-              "line": 326
+              "line": 36711
             }
           ]
         }
@@ -31607,7 +33234,7 @@
         },
         {
           "heading": {
-            "ru": "Вернуть календарь и сохранить смысл",
+            "ru": "Как вернуться к календарной дате",
             "en": "Recovering the calendar without losing meaning"
           },
           "body": {
@@ -32382,7 +34009,7 @@
         {
           "id": "astronomy-lmx-1",
           "title": {
-            "ru": "Calendar становится Julian date",
+            "ru": "От календарной даты к юлианской",
             "en": "A calendar becomes a Julian date"
           },
           "lead": {
@@ -32391,8 +34018,8 @@
           },
           "code": "double: base day fraction\nint: year month date\nStandard\\assert(astro.eraCal2jd(2000 1 1 @base @day) = 0)\nStandard\\assert(base + day = 2451544.5)",
           "explanation": {
-            "ru": "Две возвращённые части в сумме дают 2451544.5, соответствующее полуночи этой даты.",
-            "en": "The two returned parts sum to 2451544.5, representing midnight on this date."
+            "ru": "У [юлианской даты](../read.html?doc=html/operators/astro.ru.md&lang=ru#purpose-time) целое число приходится на полдень. Поэтому сумма `2451544,5` соответствует полуночи 1 января 2000 года. Прибавьте половину суток и получите `2451545,0`. Если в обратной проверке вместо полуночи вышел полдень, прежде всего проверьте эту половину.",
+            "en": "A [Julian date](../read.html?doc=html/operators/astro.en.md&lang=en#purpose-time) reaches a whole number at noon. The sum `2451544.5` therefore corresponds to midnight at the start of 1 January 2000. Add half a day to get `2451545.0`. If a reverse conversion yields noon when you expected midnight, check that half-day first."
           },
           "after_section": 2,
           "sources": [
@@ -32412,7 +34039,7 @@
         {
           "id": "astronomy-lmx-2",
           "title": {
-            "ru": "Восстановить calendar date",
+            "ru": "Обратный переход к календарной дате",
             "en": "Recover the calendar date"
           },
           "lead": {
@@ -32442,7 +34069,7 @@
         {
           "id": "astronomy-lmx-3",
           "title": {
-            "ru": "Orbit state в epoch fixture",
+            "ru": "Положение и скорость спутника в начальный момент",
             "en": "Orbit state at the fixture epoch"
           },
           "lead": {
@@ -33322,7 +34949,7 @@
         {
           "id": "sensor-fusion-lmx-1",
           "title": {
-            "ru": "Prediction 10 встречает measurement 14",
+            "ru": "Что делать, если прогноз равен 10, а измерение даёт 14?",
             "en": "Prediction ten meets measurement fourteen"
           },
           "lead": {
@@ -33331,8 +34958,8 @@
           },
           "code": "math.filter\\kalman_correct(@filter @observation)\nStandard\\assert(filter\\x\\errors = 0 && filter\\P\\errors = 0)\nStandard\\assert(math.fabs(number.fixed\\fix16_to_dbl(filter\\x\\data[0][0]) - 12) < 0.001)\nStandard\\assert(math.fabs(number.fixed\\fix16_to_dbl(filter\\P\\data[0][0]) - 2) < 0.001)",
           "explanation": {
-            "ru": "После correction получаются x=12 и P=2. Середина следует из заданной модели и равных variances, а не из общего правила усреднять любые sensors.",
-            "en": "Correction gives x=12 and P=2. The midpoint follows from the chosen model and equal variances, not a universal rule to average arbitrary sensors."
+            "ru": "Измерение выше прогноза на `14 − 10 = 4`. В этой модели вес поправки равен `4 / (4 + 4) = 1/2`. Прибавим к прогнозу половину расхождения и получим `10 + 2 = 12`. Дисперсия после поправки тоже вычисляется через этот вес, `(1 − 1/2) × 4 = 2`.\n\nЕсли увеличить дисперсию измерения, [фильтр](../read.html?doc=html/operators/sensor.ru.md&lang=ru#purpose-fusion) даст ему меньший вес и результат окажется ближе к прогнозу.",
+            "en": "The measurement exceeds the prediction by `14 − 10 = 4`. In this model the correction weight is `4 / (4 + 4) = 1/2`. Add half the discrepancy to the prediction to get `10 + 2 = 12`. The updated variance uses the same weight, `(1 − 1/2) × 4 = 2`.\n\nGive the measurement a larger variance and the [filter](../read.html?doc=html/operators/sensor.en.md&lang=en#purpose-fusion) will assign it less weight, moving the result closer to the prediction."
           },
           "after_section": 2,
           "sources": [
@@ -33350,7 +34977,7 @@
             {
               "path": "docs/core_catalog/bindings/math.lm2",
               "symbol": "math.fabs",
-              "line": 326
+              "line": 36711
             },
             {
               "path": "docs/core_catalog/bindings/number.lm2",
@@ -33362,7 +34989,7 @@
         {
           "id": "sensor-fusion-lmx-2",
           "title": {
-            "ru": "Quaternion показывает yaw",
+            "ru": "Как определить угол рыскания по кватерниону",
             "en": "A quaternion reveals yaw"
           },
           "lead": {
@@ -33397,7 +35024,7 @@
         {
           "id": "sensor-fusion-lmx-3",
           "title": {
-            "ru": "Согласовать масштабы двух axes",
+            "ru": "Как согласовать масштабы по двум осям",
             "en": "Scale two axes consistently"
           },
           "lead": {
@@ -33464,7 +35091,7 @@
         },
         {
           "heading": {
-            "ru": "Посчитать ответ на большом отклонении",
+            "ru": "Как регулятор реагирует на большое отклонение",
             "en": "Calculating the response to a large error"
           },
           "body": {
@@ -33474,7 +35101,7 @@
         },
         {
           "heading": {
-            "ru": "Память controller связана со временем",
+            "ru": "Как время влияет на память регулятора",
             "en": "Controller memory is tied to time"
           },
           "body": {
@@ -34220,6 +35847,136 @@
               }
             ]
           }
+        },
+        {
+          "kind": "scene",
+          "variant": "measure_feedback_control",
+          "example_id": "measure-feedback-control",
+          "after_section": 0,
+          "title": {
+            "ru": "Вверху температура, внизу ошибка",
+            "en": "Temperature above, error below"
+          },
+          "labels": {
+            "ru": [
+              "18",
+              "19",
+              "20",
+              "21",
+              "22",
+              "+3",
+              "+2",
+              "+1"
+            ],
+            "en": [
+              "18",
+              "19",
+              "20",
+              "21",
+              "22",
+              "+3",
+              "+2",
+              "+1"
+            ]
+          },
+          "caption": {
+            "ru": "При 22 градусах знак меняется. Отрицательное значение сообщает, что температура уже выше заданной.",
+            "en": "At 22 degrees it changes sign. A negative error tells us that the greenhouse is above the target."
+          },
+          "scene": {
+            "elements": [
+              {
+                "op": "box",
+                "x": 0,
+                "y": 0,
+                "w": 96,
+                "h": 76,
+                "fill": 0,
+                "label": 0
+              },
+              {
+                "op": "box",
+                "x": 102,
+                "y": 0,
+                "w": 96,
+                "h": 76,
+                "fill": 0,
+                "label": 1
+              },
+              {
+                "op": "box",
+                "x": 204,
+                "y": 0,
+                "w": 96,
+                "h": 76,
+                "fill": 0,
+                "label": 2
+              },
+              {
+                "op": "box",
+                "x": 306,
+                "y": 0,
+                "w": 96,
+                "h": 76,
+                "fill": 1,
+                "label": 3
+              },
+              {
+                "op": "box",
+                "x": 408,
+                "y": 0,
+                "w": 96,
+                "h": 76,
+                "fill": 0,
+                "label": 4
+              },
+              {
+                "op": "box",
+                "x": 0,
+                "y": 90,
+                "w": 96,
+                "h": 76,
+                "fill": 2,
+                "label": 5
+              },
+              {
+                "op": "box",
+                "x": 102,
+                "y": 90,
+                "w": 96,
+                "h": 76,
+                "fill": 2,
+                "label": 6
+              },
+              {
+                "op": "box",
+                "x": 204,
+                "y": 90,
+                "w": 96,
+                "h": 76,
+                "fill": 2,
+                "label": 7
+              },
+              {
+                "op": "box",
+                "x": 306,
+                "y": 90,
+                "w": 96,
+                "h": 76,
+                "fill": 1,
+                "value": "0"
+              },
+              {
+                "op": "box",
+                "x": 408,
+                "y": 90,
+                "w": 96,
+                "h": 76,
+                "fill": 2,
+                "value": "−1"
+              }
+            ]
+          }
         }
       ],
       "quotes": [
@@ -34285,7 +36042,7 @@
         {
           "id": "feedback-control-lmx-1",
           "title": {
-            "ru": "Задать gains, период и limits",
+            "ru": "Коэффициенты, период и пределы регулятора",
             "en": "Set gains, period and limits"
           },
           "lead": {
@@ -34315,7 +36072,7 @@
         {
           "id": "feedback-control-lmx-2",
           "title": {
-            "ru": "Большая error достигает limit",
+            "ru": "Почему при большой ошибке регулятор выдаёт предельное значение",
             "en": "A large error reaches the limit"
           },
           "lead": {
@@ -34324,8 +36081,8 @@
           },
           "code": "Standard\\assert(control.PIDController_Update(@pid 25 20) = 8)",
           "explanation": {
-            "ru": "Запрос 2 × (25 − 20) = 10 ограничивается до 8. Проверяется именно команда на выходе.",
-            "en": "The request 2 × (25 − 20) = 10 is clipped to eight. The check concerns the output command."
+            "ru": "Расчёт даёт `2 × (25 − 20) = 10`, на выходе получаем предельные 8. Теперь мысленно заменим измерение 20 на 21 при тех же начальных условиях. Запрос станет равен 8, и на выходе снова будут 8.\n\nОдно и то же показание на выходе получилось при двух разных отклонениях. Поэтому для разбора работы регулятора полезно сохранить и [входное измерение](../read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru#reading-content).",
+            "en": "The calculation gives `2 × (25 − 20) = 10` and the output reaches its limit of 8. Now replace the measurement 20 with 21 under the same initial conditions. The requested value becomes 8 and the output is again 8.\n\nTwo different errors produced the same output. To understand the controller’s behaviour, it helps to record the [input measurement](../read.html?doc=html/reading/sensor-fusion.en.md&lang=en#reading-content) too."
           },
           "after_section": 3,
           "sources": [
@@ -34345,7 +36102,7 @@
         {
           "id": "feedback-control-lmx-3",
           "title": {
-            "ru": "У цели output уменьшается",
+            "ru": "Как меняется сигнал регулятора при приближении к цели",
             "en": "Output decreases near the target"
           },
           "lead": {
@@ -34369,6 +36126,30 @@
               "path": "docs/core_catalog/bindings/control.lm2",
               "symbol": "control.PIDController_Update",
               "line": 27
+            }
+          ]
+        },
+        {
+          "id": "measure-feedback-control",
+          "title": {
+            "ru": "Насколько холоднее, чем нужно?",
+            "en": "How far below the target?"
+          },
+          "lead": {
+            "ru": "В оранжерее 18 градусов. Хотим поддерживать 21. Сначала найдём ошибку, то есть разность заданной и измеренной температур.",
+            "en": "A greenhouse is at 18 degrees. We want 21. First find the error, the target temperature minus the measured temperature."
+          },
+          "code": "target :int 21\nactual :int 18\nreturn: target - actual",
+          "explanation": {
+            "ru": "Сейчас ошибка равна +3.",
+            "en": "The error is +3."
+          },
+          "after_section": 0,
+          "sources": [
+            {
+              "path": "docs/core_catalog/examples/reading_measurements.lm2",
+              "symbol": "ReadingMeasurements\\Temperature",
+              "line": 21
             }
           ]
         }
@@ -34422,7 +36203,7 @@
         },
         {
           "heading": {
-            "ru": "Activation меняет значения по известному правилу",
+            "ru": "Как функция активации преобразует значения",
             "en": "An activation follows a specific rule"
           },
           "body": {
@@ -35356,7 +37137,7 @@
         {
           "id": "neural-networks-lmx-1",
           "title": {
-            "ru": "Один neuron: 2×3+1",
+            "ru": "Как один нейрон вычисляет 2 × 3 + 1",
             "en": "One neuron: 2×3+1"
           },
           "lead": {
@@ -35365,8 +37146,8 @@
           },
           "code": "net\\layers[1]\\neurons[0]\\weights[0] := 2\nnet\\layers[1]\\neurons[0]\\bias := 1\nml.forward_propagation(net @input[0])\nStandard\\assert(net\\layers[1]\\neurons[0]\\output = 7)\nml.free_network(net)",
           "explanation": {
-            "ru": "Forward pass вычисляет 2 × 3 + 1 = 7. После проверки память сети освобождается.",
-            "en": "The forward pass computes 2 × 3 + 1 = 7. The network’s storage is released after checking."
+            "ru": "Прямой проход даёт `2 × 3 + 1 = 7`. Как отдельно проверить смещение (bias)? При нулевом входе от произведения ничего не останется и выход должен быть равен 1. Это следует из выбранной здесь [линейной активации](../read.html?doc=html/operators/ml.ru.md&lang=ru#purpose-activation). После проверок память сети освобождают.",
+            "en": "The forward pass gives `2 × 3 + 1 = 7`. How can we check the bias on its own? With zero input the product vanishes and the output should be 1. This follows from the [linear activation](../read.html?doc=html/operators/ml.en.md&lang=en#purpose-activation) chosen here. The network’s memory is released after the checks."
           },
           "after_section": 2,
           "sources": [
@@ -35394,7 +37175,7 @@
         {
           "id": "neural-networks-lmx-2",
           "title": {
-            "ru": "Один learning step",
+            "ru": "Один шаг обучения нейронной сети",
             "en": "One learning step"
           },
           "lead": {
@@ -35427,14 +37208,14 @@
             {
               "path": "docs/core_catalog/bindings/math.lm2",
               "symbol": "math.fabs",
-              "line": 326
+              "line": 36711
             }
           ]
         },
         {
           "id": "neural-networks-lmx-3",
           "title": {
-            "ru": "ReLU работает над tensor",
+            "ru": "Применение функции ReLU к тензору",
             "en": "ReLU operates on a tensor"
           },
           "lead": {
@@ -35501,7 +37282,7 @@
         },
         {
           "heading": {
-            "ru": "Усреднить, но понять, что потерялось",
+            "ru": "Что теряется при усреднении векторов",
             "en": "Averaging while noticing what is lost"
           },
           "body": {
@@ -36297,7 +38078,7 @@
         {
           "id": "embeddings-lmx-1",
           "title": {
-            "ru": "Усреднить и normalize два tokens",
+            "ru": "Как усреднить векторы двух токенов и нормировать результат",
             "en": "Average and normalize two tokens"
           },
           "lead": {
@@ -36332,7 +38113,7 @@
         {
           "id": "embeddings-lmx-2",
           "title": {
-            "ru": "Distance внутри SQLite",
+            "ru": "Как вычислить расстояние в SQLite",
             "en": "Distance inside SQLite"
           },
           "lead": {
@@ -36392,7 +38173,7 @@
         {
           "id": "embeddings-lmx-3",
           "title": {
-            "ru": "Length и direction отдельно",
+            "ru": "Длина и направление вектора",
             "en": "Length and direction separately"
           },
           "lead": {
@@ -36401,8 +38182,8 @@
           },
           "code": "math.linear\\linmath\\vec3_sub(difference target start)\ndistance :float math.linear\\vec3_len(difference)\nStandard\\assert(distance > 0.0)\nmath.linear\\linmath\\vec3_norm(direction difference)\nmath.linear\\linmath\\vec3_scale(step direction 2.0)",
           "explanation": {
-            "ru": "Положительная длина разрешает normalization; step затем задаёт перемещение длиной 2 в найденном направлении.",
-            "en": "The positive length permits normalization; step then represents a movement of length two in the resulting direction."
+            "ru": "Вычитаем координаты и получаем `(3, 4, 0)`. Длина [вектора](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru#reading-content) равна 5. После деления на 5 и умножения на 2 шаг будет `(6/5, 8/5, 0)`. Проверьте его длину по квадратам координат. Их сумма равна `(36 + 64) / 25 = 4`, значит длина равна 2.\n\nЕсли начало и цель совпадают, длина разности равна нулю. Именно здесь нужна проверка перед делением.",
+            "en": "Subtract the coordinates to get `(3, 4, 0)`. The [vector](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en#reading-content) has length 5. Divide by 5 and multiply by 2 to obtain a step of `(6/5, 8/5, 0)`. Check the length by squaring the components. Their sum is `(36 + 64) / 25 = 4`, giving length 2.\n\nIf start and target coincide, the difference has zero length. This is where the check before division matters."
           },
           "after_section": 4,
           "sources": [
@@ -36415,7 +38196,7 @@
             {
               "path": "docs/core_catalog/bindings/math.lm2",
               "symbol": "math.linear\\linmath\\vec3_sub",
-              "line": 25681
+              "line": 33557
             },
             {
               "path": "docs/core_catalog/bindings/math.lm2",
@@ -36425,12 +38206,12 @@
             {
               "path": "docs/core_catalog/bindings/math.lm2",
               "symbol": "math.linear\\linmath\\vec3_norm",
-              "line": 26166
+              "line": 33504
             },
             {
               "path": "docs/core_catalog/bindings/math.lm2",
               "symbol": "math.linear\\linmath\\vec3_scale",
-              "line": 20642
+              "line": 33517
             }
           ]
         }

@@ -1,6 +1,6 @@
 include: "<stddef.h>"
 
-# e093: example 94 (LMX_semantics.en.md:1371); example 95 (LMX_semantics.en.md:1405)
+# e093: example 94 (LMX_semantics.en.md:1429); example 95 (LMX_semantics.en.md:1463)
 CoordinateModel:
     x :int
     y :int

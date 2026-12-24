@@ -161,7 +161,11 @@ In this illustrative arithmetic expression, a value is required after + but a cl
 
 ## Search finds part of a string
 
-Search finds a matching region: [0-9]+ locates 42 inside moon42. A capture group records a matched part for later use. An atomic group serves a different purpose: it prevents backtracking into a group that has already completed. Not every engine supports these features; PCRE2 and tiny-regex-c offer different sets. The examples use tiny-regex-c: a compiled pattern is its prepared representation, offset is the match’s position from the start, and length is its size. In these ASCII strings, text using basic Latin characters, both numbers are measured in bytes. A C string ends with NUL, a zero byte; a pointer supplies the address of result storage.
+In `moon42` the expression `[0-9]+` finds `42`. We call this [searching for a match](../read.html?doc=html/operators/text-regex.en.md&lang=en#purpose-matching). In the examples tiny-regex-c uses a compiled pattern, one prepared for matching. Two numbers describe the result. The offset counts four bytes from the start to the first digit. The length tells us that two bytes matched. Each ASCII character here, including each letter and digit, takes one byte.
+
+A C string ends in a zero byte called NUL. To receive the match length, the caller supplies a pointer, the address where the library can write the result.
+
+Another library, PCRE2, supports groups. A capture group remembers a matched fragment. A search can revisit an earlier choice to try alternatives, a process called backtracking. An atomic group prevents that return into a completed group. It helps to keep those properties separate when reading the PCRE2 manual.
 
 <a id="reading-connection-base64"></a>
 
@@ -217,7 +221,20 @@ The offset is zero-based; the matching region is two ASCII bytes long.
 
 ## Whole-input checking asks another question
 
-Anchors constrain match position: in this simple pattern, ^ and $ require the start and end of the string. Thus ^[0-9]+$ rejects moon42. This validates the shape of the whole input. Meaning still remains: does the number fit the allowed range and agree with other fields? The prepared pattern also has a lifetime, the period it remains usable: tiny-regex-c stores it internally and overwrites it on the next compile or match. Successful recognition does not extend that storage’s life.
+In the tiny-regex-c example `^` and `$` specify the start and end of the string. Such position constraints are called anchors. The pattern `^[0-9]+$` accepts `42` and rejects `moon42`. LMX can ask separately [whether a match touches the start or the end](../read.html?doc=html/LMX_semantics.en.md&lang=en#pattern-boundary-predicates).
+
+Even `999`, all digits, can be a bad setting if [volume is a percentage](../read.html?doc=html/reading/configuration.en.md&lang=en#reading-content). Checking the shape of the input is one form of validation. Its range needs a separate check.
+
+A compiled pattern has a [lifetime](../read.html?doc=html/reading/memory.en.md&lang=en#reading-content). In tiny-regex-c each call to `re_compile` refills internal storage. Keep that in mind when calling `re_match` too, since it calls `re_compile` itself.
+
+<a id="reading-quote-4"></a>
+
+> If the whole string matches this regular expression
+
+[If the…](https://docs.python.org/3/library/re.html#:~:text=If%20the%20whole%20string%20matches%20this%20regular%20expression).
+
+Compare two Python calls for `p = re.compile("[0-9]+")`. The call `p.search("moon42")` finds the digits. The call `p.fullmatch("moon42")` returns `None`, signalling no match. We kept the pattern and changed the question.
+
 
 <a id="reading-example-patterns-parsing-whole"></a>
 
@@ -858,6 +875,10 @@ Sources, translations and rights
 
 3. PCRE2 pattern syntax — Atomic grouping — [Atomic groups are not capture groups…](https://www.pcre.org/current/doc/html/pcre2pattern.html#:~:text=Atomic%20groups%20are%20not%20capture%20groups.).
 
+<a id="reading-source-4"></a>
+
+4. Python — re.fullmatch — [If the…](https://docs.python.org/3/library/re.html#:~:text=If%20the%20whole%20string%20matches%20this%20regular%20expression).
+
 <details>
 <summary>Related materials (38)</summary>
 
@@ -906,5 +927,7 @@ Sources, translations and rights
 Wikipedia contributors: [Regular expression — contributors and revision history](https://en.wikipedia.org/wiki/Regular_expression?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 PCRE2 contributors: [PCRE2 pattern syntax — Atomic grouping](https://www.pcre.org/current/doc/html/pcre2pattern.html). [Source terms](https://www.pcre.org/current/doc/html/pcre2pattern.html).
+
+Python Software Foundation: [Python — re.fullmatch](https://docs.python.org/3/library/re.html). [Source terms](https://docs.python.org/3/license.html).
 
 This page's text, translations and illustrations were created for LMX and are available under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). When redistributing, credit this page, link the licence and identify your changes.

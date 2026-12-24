@@ -405,13 +405,15 @@
 
 # How frames, a codec and timestamps create moving pictures
 
-A small planet rolls across the screen. A player, a video-playback program, must prepare the images and present each at its intended moment. It reads file bytes, reconstructs frames—the sequence’s individual pictures—and turns their data into screen pixels. Reconstruction order and display order may differ.
+A little planet rolls across the screen. Pause the video and you have a single still picture, a frame. It tells you where the planet is. How does the player know when to show it in its next position?
 
 ## Frames, frame rate and time
 
-Frame rate specifies frames per second, abbreviated fps. At a constant twenty-five fps, neighbouring presentation times are forty milliseconds apart. A decoder reconstructs images from compressed data and may prepare frames in advance. Its processing time is not the duration for which an image should remain on screen.
+Frame rate counts frames per second (fps). At a constant 25 fps, divide one second into 25 equal parts. Each frame lasts 40 milliseconds (ms). If the first picture appears at time zero, the second appears at 40 ms and the third at 80 ms.
 
-A presentation timestamp, or PTS, specifies when a particular frame should appear on a shared timeline. Variable frame rate has unequal intervals, which a single 1 / fps formula cannot describe. The example below therefore calculates only a constant-rate period. PTS belongs to the presentation schedule, not decoder speed. [WebCodecs: timestamp](https://www.w3.org/TR/webcodecs/#dom-videoframe-timestamp).
+A decoder reconstructs pictures from encoded data. Suppose it takes just 6 ms to prepare the second picture. Should the player show it immediately? The planet would jump ahead 34 ms too soon.
+
+A presentation timestamp (PTS) tells the player when to show a picture. At a variable frame rate, subtract successive timestamps in presentation order to find the interval between them.
 
 <a id="reading-connection-audio-formats"></a>
 
@@ -425,11 +427,20 @@ An [event loop](../read.html?doc=html/reading/events-async.en.md&lang=en#reading
 
 [Sprite animation](../read.html?doc=html/reading/sprites.en.md&lang=en#reading-content), changing small character pictures, uses a similar distinction: frame data describes appearance, while duration locates it in time.
 
+<a id="reading-quote-3"></a>
+
+> the timestamp of the video in microseconds
+
+[the timestamp…](https://developer.mozilla.org/en-US/docs/Web/API/VideoFrame/timestamp#:~:text=the%20timestamp%20of%20the%20video%20in%20microseconds).
+
+The `VideoFrame.timestamp` unit is one thousandth of a millisecond. Timestamps of 40,000 and 100,000 are 60,000 microseconds apart, or 60 ms.
+
+
 <a id="reading-example-video-frame-period"></a>
 
 ### How long one frame occupies
 
-player is an already opened PL_MPEG decoder with an available video header; creation and result checks belong to the surrounding code. This fragment computes the period of a constant frame rate.
+Read the frame rate from the header of the recording already open in `player`. How do we convert it to seconds per frame?
 
 ```lmx
 fps :double video.pl_mpeg\plm_get_framerate(player)
@@ -437,7 +448,7 @@ if: fps > 0
     framePeriod :double 1.0 / fps
 ```
 
-At fps = 25, framePeriod is 0.04 seconds. The check prevents division by zero; it does not measure decoder speed or replace PTS for variable frame rate video.
+At 25 fps the period is 0.04 seconds. If the rate is unknown and the method returns zero, the division is skipped.
 
 <a id="reading-figure-1"></a>
 
@@ -445,11 +456,35 @@ At fps = 25, framePeriod is 0.04 seconds. The check prevents division by zero; i
 
 The green object moves between frames. Labels mark presentation times at a constant 25 fps, not time spent decoding.
 
+<a id="reading-example-measure-video-frames"></a>
+
+### When does the picture change?
+
+Take three timestamps in microseconds, 0, 40,000 and 100,000. How many milliseconds separate the last two?
+
+```lmx
+first :int 40000
+second :int 100000
+return: (second - first) / 1000
+```
+
+The second picture lasts 60 ms.
+
+Full example: [reading\_measurements.lm2](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Freading_measurements.lm2&lang=en#line-12).
+
+<a id="reading-figure-7"></a>
+
+![Two cells for frame A, three for B](images/video-frames-7.en.svg)
+
+Each cell spans 20 ms. The lower row gives elapsed milliseconds at the end of each interval.
+
 ## Reference frames: reuse what is already known
 
-Neighbouring pictures are often similar. A codec—a set of rules for encoding and reconstructing media—can exploit that similarity by predicting a region from a reference frame, a previously reconstructed picture. A motion vector identifies the region’s displacement, while a residual stores the remaining difference. Once reconstructed, the residual is added to the prediction: twenty-four plus one gives twenty-five. A complete codec also uses transforms, changes of representation, and quantization, rounding to a selected value grid; the illustration shows only the final addition. [PL_MPEG: prediction](https://github.com/phoboslab/pl_mpeg/blob/master/pl_mpeg.h#L3286).
+The planet has moved but the stars behind it have stayed put. Video [compression](../read.html?doc=html/reading/compression.en.md&lang=en#reading-content) can use a previously reconstructed picture, called a reference frame. A motion vector tells the decoder where to look in that picture for a similar patch.
 
-A reference picture may occur later in presentation time, so it must be prepared early. In the illustrated MPEG sequence, an I-frame is reconstructed independently, a P-frame uses an earlier reference, and B-frames use both sides. Display order I0, B1, B2, P3 becomes decode order I0, P3, B1, B2. Names and constraints depend on the codec; the Matroska quotation explains the general dependency-aware storage rule.
+The match need not be perfect. If the patch predicts 24 and the new value is 25, the correction is just +1. The decoder adds the reconstructed difference, called the residual, to the prediction. Here is [that last step in PL_MPEG](https://github.com/phoboslab/pl_mpeg/blob/master/pl_mpeg.h#L3286).
+
+A codec specifies how to encode and reconstruct the pictures. Take four MPEG frames. We can reconstruct I0 independently and predict P3 from I0. For the intervening pictures B1 and B2, use both I0 and P3 as references. Which frame should we decode second?
 
 <a id="reading-connection-compression"></a>
 
@@ -473,12 +508,16 @@ The residual supplies a difference from the prediction. These numbers illustrate
 
 [Frames using references SHOULD be stored in “coding…](https://www.matroska.org/technical/notes.html#cluster-blocks).
 
+Decode P3 second. The decoder receives I0, P3, B1, B2. The audience sees I0, B1, B2, P3.
+
 
 ## YCbCr: separate light detail from colour detail
 
-A reconstructed picture may still use a representation different from the screen’s. YCbCr separates it into Y′, or luma, and two chroma components, Cb and Cr. Luma describes the brightness-related component of nonlinearly represented RGB—red, green and blue—while chroma carries colour differences. Here a sample is one stored component value. With 4:2:0, a 2 × 2 region contains four luma samples and one each of Cb and Cr: six values instead of twelve RGB components. This saves data by reducing colour detail.
+We can describe a point with three RGB values, one for red, one for green and one for blue. Video often uses a different triple, Y′CbCr. Y′ (luma) carries brightness detail. Cb and Cr (chroma) carry colour differences.
 
-Planes, separate component-value regions, must be converted to the output format using the correct ranges. In PL_MPEG, Cb = Cr = 128 gives neutral colours; Y = 16 and 235 becomes black and near-white. Stride is the byte distance between the starts of output rows. Two RGB pixels of three bytes each give a stride of six. [Microsoft: YUV sampling](https://learn.microsoft.com/en-us/windows/win32/medfound/recommended-8-bit-yuv-formats-for-video-rendering#yuv-sampling).
+How many numbers describe a two-by-two square? RGB takes twelve. With [4:2:0 sampling](https://learn.microsoft.com/en-us/windows/win32/medfound/recommended-8-bit-yuv-formats-for-video-rendering#yuv-sampling), each point keeps its own Y′ but all four share a single pair of Cb and Cr. That makes six numbers. Fine colour details may be lost.
+
+The decoder converts these components to the display format. In RGB, [two neighbouring pixels](../read.html?doc=html/reading/pixels.en.md&lang=en#reading-content) take three bytes each, six in all. If the row ends with two padding bytes, the distance between successive row starts, called the stride, is eight bytes.
 
 <a id="reading-connection-pixels"></a>
 
@@ -507,15 +546,17 @@ This 2 × 2 teaching frame uses 4:2:0 and neutral chroma. Each right-hand number
 
 ## Containers group streams; codecs reconstruct media
 
-How does the decoder learn which data belong to it? A container is a shared packaging format for streams, sequences of media data such as video, audio and subtitles, together with timing and descriptive information. A demuxer separates the package into those streams, and each decoder receives data for its codec. A track identifies a particular contained stream. [Matroska: container](https://www.matroska.org/what_is_matroska.html#what-is-a-container).
+The planet also has a [soundtrack](../read.html?doc=html/reading/digital-audio.en.md&lang=en#reading-content). How can we match the thud as it lands to the right picture? Sound and pictures occupy separate tracks. A [container](https://www.matroska.org/what_is_matroska.html#what-is-a-container) specifies how to package those tracks and place them on a common timeline.
 
-WebM uses EBML, a structured representation of elements with identifiers and sizes. Its DocType field names the document type. The miniature header below contains that marker; a field’s payload is its contents. Recognizing `webm` does not validate the whole file, locate every track or reconstruct a frame. Library capabilities are similarly distinct: PL_MPEG reads MPEG-1 video and MP2 audio in MPEG-PS, while H.264 is another codec. [PL_MPEG](https://github.com/phoboslab/pl_mpeg#pl_mpeg).
+A demultiplexer, or demuxer, separates the streams and hands each one to its decoder. Two questions follow. How is the file organised? Which codec was used to encode the pictures?
+
+A WebM header has a field called `DocType`. The example below finds four letters in that field, `webm`. These identify the container format. Discovering the tracks inside it takes another step.
 
 <a id="reading-example-video-webm-header"></a>
 
 ### Recognize WebM by DocType
 
-The self-contained header from the catalog example includes the EBML ID and DocType webm. It shows why the first four bytes alone are insufficient. The surrounding code imports the package with `import: video.*`.
+WebM stores elements with identifiers and sizes following EBML (Extensible Binary Meta Language). The first four bytes identify an EBML header. Look for `119 101 98 109` in the rest of the header. These are the codes for `webm`. The surrounding code imports `video.*`.
 
 ```lmx
 header :[]uchar [0x1a 0x45 0xdf 0xa3 0x87 0x42 0x82 0x84 119 101 98 109]
@@ -535,9 +576,9 @@ Full example: [more\_systems\_webm\_signature.lm3](../read.html?doc=docs%2Fcore_
 
 ## Seeking: reconstruct the route to the target frame
 
-Now imagine jumping into the middle of the recording. Seek means selecting a new playback time. If the target frame depends on others, the player finds a suitable entry point and reconstructs the required frames along the way. A key frame needs no other frames for reconstruction, although codec configuration must still be known. A chunk in the WebCodecs quotation is a portion of encoded data. Frequent entry points usually simplify seeking but may reduce the benefit of temporal compression.
+Drag the playhead to the instant of impact. This jump to a chosen time is called a seek. If the picture depends on other frames, the player finds an earlier entry point and reconstructs the chain of pictures it needs. A key frame can provide that starting point. In WebCodecs, a chunk is a unit of encoded data.
 
-Buffers, temporary stores, serve several stages: incoming bytes, reference frames and the display queue. Each has a lifetime, a period of valid use. In PL_MPEG, a plm_decode_video result remains available until the next such call or decoder destruction. Keeping a picture longer requires retaining its data separately. Dependencies determine what to prepare, PTS when to show it, and lifetime how long the prepared result can be used. [PL_MPEG: decoding and seeking](https://github.com/phoboslab/pl_mpeg/blob/master/pl_mpeg.h#L424).
+The reference frames and the display queue need temporary storage, called a buffer. Each picture has a [lifetime](../read.html?doc=html/reading/memory.en.md&lang=en#reading-content). For example, [PL_MPEG](https://github.com/phoboslab/pl_mpeg/blob/master/pl_mpeg.h#L424) lets you use the result of `plm_decode_video` until the next such call or the destruction of the decoder. To keep a still picture for the rest of the film, copy its data while it is valid.
 
 <a id="reading-connection-memory"></a>
 
@@ -554,6 +595,8 @@ In this simple chain, each P-frame uses the previous frame. Seeking to 80 ms fir
 > An encoded chunk that does not depend on any other frames for decoding.
 
 [An encoded chunk that does not depend on…](https://www.w3.org/TR/webcodecs/#key-chunk).
+
+Our I0 needs no other picture. The decoder still needs the codec settings.
 
 
 <a id="reading-navigation-bottom"></a>
@@ -1128,6 +1171,10 @@ Sources, translations and rights
 
 2. WebCodecs — Key Chunk — [An encoded chunk that does not depend on…](https://www.w3.org/TR/webcodecs/#key-chunk).
 
+<a id="reading-source-3"></a>
+
+3. VideoFrame: timestamp property — [the timestamp…](https://developer.mozilla.org/en-US/docs/Web/API/VideoFrame/timestamp#:~:text=the%20timestamp%20of%20the%20video%20in%20microseconds).
+
 <details>
 <summary>Related materials (362)</summary>
 
@@ -1500,5 +1547,7 @@ Sources, translations and rights
 Matroska contributors: [Matroska — Cluster Blocks](https://www.matroska.org/technical/notes.html). [Source terms](https://www.matroska.org/license.html).
 
 W3C Media Working Group: [WebCodecs — Key Chunk](https://www.w3.org/TR/webcodecs/). [Source terms](https://www.w3.org/copyright/software-license-2023/).
+
+MDN contributors: [VideoFrame: timestamp property](https://developer.mozilla.org/en-US/docs/Web/API/VideoFrame/timestamp). [Source terms](https://developer.mozilla.org/en-US/docs/MDN/Writing_guidelines/Attrib_copyright_license).
 
 This page's text, translations and illustrations were created for LMX and are available under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). When redistributing, credit this page, link the licence and identify your changes.

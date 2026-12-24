@@ -1,6 +1,6 @@
 include: "<stddef.h>"
 
-# e069: example 69 (LMX_semantics.en.md:414)
+# e069: example 69 (LMX_semantics.en.md:435)
 Identity:
     T :lmx
     arg :T

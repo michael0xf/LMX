@@ -76,6 +76,28 @@ Text compatibility adds storage overhead rather than compressing the payload or 
 [Base64 encoding increases the size by 33%…](https://en.wikipedia.org/wiki/Base64#:~:text=When%20comparing%20the%20original%20data%20to%20the%20resulting%20encoded%20data).
 
 
+<a id="reading-example-measure-base64"></a>
+
+### How many characters encode five bytes?
+
+Use padded Base64. Each input group of three bytes, even an incomplete final group, produces four characters.
+
+```lmx
+bytes :int 5
+groups :int (bytes + 2) / 3
+return: groups * 4
+```
+
+The word `Hello` occupies five bytes. Integer division `(5 + 2) / 3` gives two groups and the output takes eight characters.
+
+Full example: [reading\_measurements.lm2](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Freading_measurements.lm2&lang=en#line-46).
+
+<a id="reading-figure-7"></a>
+
+![Hello in Base64](images/base64-7.en.svg)
+
+The first four characters encode `Hel`. The last four encode `lo` with `=` as padding.
+
 ## Choosing a compatible variant
 
 Standard Base64 uses `+` and `/` for the alphabet’s last two values. Base64url replaces them with `-` and `_`, which are convenient in URLs, web-resource addresses. The diagram shows that difference. Padding, permitted spaces and line breaks are agreed separately.
@@ -120,7 +142,7 @@ input :[]uchar [77 97 110]
 crypto.libsodium\base64_encoded_len(3 1)
 ```
 
-The result is five: four characters and a terminating NUL. This is output-buffer capacity; the transmitted text length is four.
+The three bytes of `Man` give four characters, `TWFu`. In a [C string](../read.html?doc=html/reading/portable-c.en.md&lang=en#reading-content) these occupy positions 0 to 3 and the final NUL takes one more place. That is why the function returns 5. Sending just four characters suffices if the recipient already knows the text length.
 
 <a id="reading-figure-4"></a>
 

@@ -426,7 +426,7 @@ File handle представляет уже открытый доступ к ф�
 перевод [Computer file — именованная коллекция данных, которую управляющая…](https://en.wikipedia.org/wiki/Computer_file#:~:text=A%20computer%20file%20is%20a%20named%20collection%20of%20data).
 
 
-## Где находятся bytes после write
+## Где находятся данные после вызова write
 
 Данные могут сначала попасть в buffer программы, область временного хранения, затем в cache операционной системы, промежуточное хранилище, и позже на носитель. Поэтому успешный write не всегда означает, что результат уже переживёт потерю питания. API — набор операций системы — отдельно описывает, как дождаться нужного сохранения. [Пример: fsync в Linux](https://man7.org/linux/man-pages/man2/fsync.2.html#DESCRIPTION).
 
@@ -489,7 +489,7 @@ File handle представляет уже открытый доступ к ф�
 
 Пример показывает atomic name replacement, если целевая система её гарантирует: имя указывает сначала на целые старые данные, затем на целые новые. Подготовка temporary file происходит до переключения; durability после сбоя проверяется отдельно.
 
-## Что можно узнать из одной строки path
+## Что можно узнать по записи пути
 
 Lexical operation обрабатывает запись пути как текст: соединяет segments, части между разделителями, выделяет имя или убирает лишний separator. Normalization приводит такую запись к выбранной форме. Например, `/sky/./moon.txt` можно записать как `/sky/moon.txt`.
 
@@ -506,9 +506,18 @@ Lexical operation обрабатывает запись пути как текс
 перевод [UNIX и Windows path styles поддерживаются на всех…](https://github.com/likle/cwalk#libcwalk---path-library-for-cc).
 
 
+<a id="reading-quote-4"></a>
+
+> Если аргумент — абсолютный путь, предыдущий путь игнорируется.
+
+перевод [Если…](https://docs.python.org/3/library/pathlib.html#:~:text=If%20the%20argument%20is%20an%20absolute%20path%2C%20the%20previous%20path%20is%20ignored.).
+
+Проверим [соединение путей](../read.html?doc=html/operators/os-path.ru.md&lang=ru#purpose-compose) для имён в стиле Unix. В Python `PurePosixPath("/sky") / "moon.txt"` даёт `/sky/moon.txt`, а `PurePosixPath("/sky") / "/moon.txt"` даёт `/moon.txt`. Единственный знак перед именем изменил точку отсчёта. Оба пути можно получить, даже если такого файла нигде нет.
+
+
 <a id="reading-example-files-paths-absolute"></a>
 
-### Распознать absolute path
+### Распознать абсолютный путь
 
 Для cwalk выбран UNIX path style, правила записи путей UNIX. `path` содержит `/sky/moon.txt` с завершающим нулевым байтом.
 
@@ -527,7 +536,7 @@ is_absolute не открывает файл.
 
 <a id="reading-example-files-paths-join"></a>
 
-### Соединить directory и имя
+### Соединить путь к папке с именем файла
 
 К основе `/sky` присоединяется имя `moon.txt`. `output` — buffer с capacity 64 bytes; строки для C API должны иметь требуемое завершение нулём.
 
@@ -554,7 +563,7 @@ os.path\cwalk\cwk_path_join(@base[0] @leaf[0] @output[0] 64)
 
 <a id="reading-example-files-paths-normalize"></a>
 
-### Упростить запись path
+### Упростить запись пути
 
 Исходная запись — `/sky/./moon.txt`. После успешного выделения 64 bytes устанавливается UNIX style и выполняется normalization.
 
@@ -1307,6 +1316,10 @@ os.path\cwk_path_normalize(@path[0] output 64)
 
 3. cwalk — README — перевод [UNIX и Windows path styles поддерживаются на всех…](https://github.com/likle/cwalk#libcwalk---path-library-for-cc).
 
+<a id="reading-source-4"></a>
+
+4. Python — pathlib, Operators — перевод [Если…](https://docs.python.org/3/library/pathlib.html#:~:text=If%20the%20argument%20is%20an%20absolute%20path%2C%20the%20previous%20path%20is%20ignored.).
+
 <details>
 <summary>Связанные материалы (342)</summary>
 
@@ -1659,5 +1672,7 @@ os.path\cwk_path_normalize(@path[0] output 64)
 Wikipedia contributors: [Computer file — авторы и история изменений](https://en.wikipedia.org/wiki/Computer_file?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 likle and cwalk contributors: [cwalk — README](https://github.com/likle/cwalk). [Условия источника](https://github.com/likle/cwalk/blob/master/LICENSE.md).
+
+Python Software Foundation: [Python — pathlib, Operators](https://docs.python.org/3/library/pathlib.html). [Условия источника](https://docs.python.org/3/license.html).
 
 текст, переводы и рисунки этой страницы созданы для проекта LMX и доступны по [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). При распространении указывайте эту страницу, лицензию и собственные изменения.

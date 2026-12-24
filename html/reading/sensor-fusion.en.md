@@ -328,7 +328,9 @@ Standard\assert(math.fabs(number.fixed\fix16_to_dbl(filter\x\data[0][0]) - 12) <
 Standard\assert(math.fabs(number.fixed\fix16_to_dbl(filter\P\data[0][0]) - 2) < 0.001)
 ```
 
-Correction gives x=12 and P=2. The midpoint follows from the chosen model and equal variances, not a universal rule to average arbitrary sensors.
+The measurement exceeds the prediction by `14 − 10 = 4`. In this model the correction weight is `4 / (4 + 4) = 1/2`. Add half the discrepancy to the prediction to get `10 + 2 = 12`. The updated variance uses the same weight, `(1 − 1/2) × 4 = 2`.
+
+Give the measurement a larger variance and the [filter](../read.html?doc=html/operators/sensor.en.md&lang=en#purpose-fusion) will assign it less weight, moving the result closer to the prediction.
 
 Full example: [more\_science\_scalar\_measurement\_update.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_scalar_measurement_update.lm3&lang=en#line-17).
 

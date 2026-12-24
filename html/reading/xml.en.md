@@ -139,6 +139,8 @@ A borrowed attribute follows [memory and ownership](../read.html?doc=html/readin
 
 [Each XML document has both a logical and…](https://www.w3.org/TR/xml/#sec-well-formed).
 
+The element `<title>Moon</title>` can remain the same after a change from UTF-8 to UTF-16. Its physical representation changes. Compare the [encodings](../read.html?doc=html/reading/unicode-text.en.md&lang=en#reading-content), then read both documents and compare their title text.
+
 
 <a id="reading-example-xml-child"></a>
 

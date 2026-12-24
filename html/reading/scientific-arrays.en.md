@@ -233,7 +233,9 @@ output :[6]double
 document.netcdf\netcdf\nc_get_vara_double(file_id variable_id @start[0] @count[0] @output[0])
 ```
 
-After successful calls, the result is the layer at time index `2`, with two rows and three columns. Selecting a region does not convert units or automatically remove missing-value markers.
+The start `[2,0,0]` selects the third time instant, counting from zero. The extent `[1,2,3]` gives `1 × 2 × 3 = 6` values. The first point in the layer has [indices](../read.html?doc=html/LMX_semantics.en.md&lang=en#arrays) `[2,0,0]`, the last `[2,1,2]`.
+
+After reading, we still need to interpret the units and the file’s markers for missing observations.
 
 <a id="reading-figure-5"></a>
 

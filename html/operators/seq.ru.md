@@ -1,6 +1,8 @@
 # Последовательности
 
-Последовательности — библиотеки Apache APR, Apache APR-util, Embedded Artistry libc, gb, klib, netCDF, SDL 3, stb и STC.
+Если известен номер, выберите [элемент по индексу](#operator-index). Если нужны несколько соседних элементов, укажите [границы среза](#base-array-access). Чтобы решить, как хранить данные, сравните [массив, список и очередь](../reading/arrays-lists.ru.md#reading-content).
+
+В таблицах собраны методы из библиотек Apache APR, Apache APR-util, Embedded Artistry libc, gb, klib, netCDF, SDL 3, stb и STC.
 
 [Все группы операторов](../operators.ru.md)
 
@@ -5286,5 +5288,35 @@ ScalarFill:
 `ScalarFill\run()` возвращает `[7 8 7]`. [Исходный пример](../../docs/spec/examples/assignment_forms/005_scalar_fill.lm3).
 
 [Массивы](../LMX_semantics.ru.md#arrays) · [Срезы](../../docs/spec/TERNARY_AND_SLICES.ru.md#slice-values)
+
+<a id="operator-index"></a>
+### Одно число или три
+
+Счёт начинается с нуля. У квадрата тройки индекс 2, хотя стоит он на третьем месте.
+
+```lmx
+Find:
+    return: int
+    run:
+        squares :[]int [1 4 9 16 25]
+        return: squares[2]
+```
+
+`Find.run()` возвращает 9. Если вместо `squares[2]` выбрать срез `squares[2:5]`, в него войдут элементы с индексами 2, 3 и 4. Для результата из трёх чисел потребуется другой [тип результата](../LMX_semantics.ru.md#return-in-data).
+
+![squares[2] выбирает 9. Срез от 2 до 5 без правой границы даёт 9, 16, 25.](../figures/seq-slice.ru.svg)
+
+В [учебнике Python](https://docs.python.org/3/tutorial/introduction.html#lists) тот же ряд квадратов служит примером выбора трёх последних чисел. Определение списка и выражение `squares[-3:]` взяты из учебника. Добавим вывод для проверки обеих границ.
+
+```python
+squares = [1, 4, 9, 16, 25]
+print(squares[2])
+print(squares[2:5])
+print(squares[-3:])
+```
+
+После 9 программа дважды печатает `[9, 16, 25]`. Добавьте в конец 36. Теперь только последняя строка сдвинет границу вместе с концом списка.
+
+Как устроено [хранилище массива](../LMX_semantics.ru.md#array-capacity), когда полезны [список и очередь](../reading/arrays-lists.ru.md#reading-content) и как [пройти по всем элементам](basic.ru.md#operator-loop)?
 
 [Все группы операторов](../operators.ru.md)

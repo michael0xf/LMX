@@ -477,7 +477,11 @@
 
 ## Номер превращается в адрес
 
-Array — последовательность элементов одинакового размера в памяти. Index задаёт положение элемента; по нему и размеру элемента вычисляют адрес. В цитате такое обозначение элемента также называется key — ключом выбора. Для таблицы нужны два числа — row и column, номер строки и столбца. Такой упорядоченный набор чисел называется tuple; в цитате index tuple обобщает один номер на несколько измерений. Dynamic array умеет расти: length обозначает число элементов, capacity — вместимость выделенного участка. Пока запас не исчерпан, новый элемент помещается без переноса всего набора.
+В простейшем array, массиве, элементы одного размера лежат подряд. Пусть первый начинается по адресу 1000 и каждый занимает четыре байта. До элемента с номером 3 надо пропустить три элемента. Его адрес равен `1000 + 3 × 4 = 1012`. Счёт начинается с нуля.
+
+Номер позиции называют index. В таблице для выбора элемента нужны row и column, номера строки и столбца. Такую упорядоченную пару называют tuple, кортежем. В цитате ниже key — это всё, что требуется для выбора элемента, включая такой набор индексов.
+
+У растущего массива, dynamic array, есть длина (length) и вместимость (capacity). Разница между ними показывает, сколько элементов ещё поместится [до возможного переезда](../read.html?doc=html/reading/memory.ru.md&lang=ru#reading-content). Отдельный вопрос для LMX — [что происходит при копировании массива](../read.html?doc=html/LMX_semantics.ru.md&lang=ru#array-copy-reference-example).
 
 <a id="reading-figure-1"></a>
 
@@ -499,9 +503,32 @@ Array — последовательность элементов одинако
 перевод [Array хранится так, что положение, то есть адрес…](https://en.wikipedia.org/wiki/Array_(data_structure)#:~:text=An%20array%20is%20stored%20such%20that%20the%20position).
 
 
+<a id="reading-example-measure-arrays-lists"></a>
+
+### Почему третьему числу досталась двойка?
+
+Запишем квадраты первых пяти положительных целых чисел. Прочитаем третий элемент.
+
+```lmx
+squares :[]int [1 4 9 16 25]
+return: squares[2]
+```
+
+В `squares[2]` лежит 9. Сравните [выбор одного элемента и срез](../read.html?doc=html/operators/seq.ru.md&lang=ru#operator-index).
+
+Полный пример: [reading\_measurements.lm2](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Freading_measurements.lm2&lang=ru#line-29).
+
+<a id="reading-figure-7"></a>
+
+![Вверху числа, внизу их индексы](images/arrays-lists-7.ru.svg)
+
+Индекс считает, сколько элементов надо пропустить от начала массива. Для первого пропускать нечего, поэтому его индекс равен нулю.
+
 ## Связи вместо соседства
 
-Linked list хранит элементы вместе с переходами к соседям. Tree хранит отношения parent и child — родителя и потомка, как у папок. Близость в такой структуре не требует соседства в памяти: приходится следовать по links, связям между узлами. Queue описывает порядок работы: добавлять с одного конца, получать с другого. Внутри queue может быть linked list или ring buffer, array с циклическим переходом от конца к началу. Один и тот же порядок обслуживания допускает разные устройства памяти.
+Узлы linked list, связного списка, могут лежать далеко друг от друга. К следующему узлу ведёт link, сохранённая связь. В дереве (tree) такие связи ведут от родительской папки (parent) к дочерним (children).
+
+[Очередь](../read.html?doc=html/operators/seq.ru.md&lang=ru#purpose-queues) (queue) задаёт порядок обслуживания. Первый пришедший уйдёт первым. Для этого годится и связный список, и ring buffer — массив, в котором за последней ячейкой снова идёт первая.
 
 <a id="reading-connection-memory"></a>
 
@@ -512,6 +539,15 @@ Linked list хранит элементы вместе с переходами �
 ![У элемента есть связи](images/arrays-lists-2.ru.svg)
 
 Tree хранит отношения; путь к узлу определяется переходами, а не одним index.
+
+<a id="reading-quote-4"></a>
+
+> с обоих концов очереди
+
+перевод [с обоих концов…](https://docs.python.org/3/library/collections.html#:~:text=from%20either%20side%20of%20the%20deque).
+
+В Python у `deque`, двусторонней очереди, можно выбирать конец для каждой операции. Пусть в очереди стоят А и Б. Добавим В справа и заберём А слева. Если теперь вернуть А в начало, получится прежняя очередь с В в конце. Для обычной очереди достаточно двух операций из четырёх.
+
 
 ## Упорядочить сейчас, чтобы найти потом
 
@@ -548,7 +584,7 @@ Suffix — остаток строки, начинающийся в выбран
 
 <a id="reading-example-arrays-lists-suffix-sort"></a>
 
-### Сортируем начала suffixes
+### Строим массив суффиксов для слова «banana»
 
 text — шесть bytes banana; suffixes — writable array из шести saidx_t. Завершающий NUL не входит в n.
 
@@ -568,7 +604,7 @@ text.search\libdivsufsort\divsufsort((cast: (const: @(text.search\libdivsufsort\
 
 <a id="reading-example-arrays-lists-suffix-check"></a>
 
-### Проверяем построенный index
+### Проверяем порядок суффиксов
 
 text и suffixes — тот же текст и уже заполненный suffix array. Последний аргумент выключает подробный вывод.
 
@@ -1486,6 +1522,10 @@ text.search\libdivsufsort\sa_search((cast: (const: @(text.search\libdivsufsort\s
 
 3. libdivsufsort — Introduction — перевод [libdivsufsort реализует компактный algorithm построения suffix array…](https://github.com/y-256/libdivsufsort#introduction).
 
+<a id="reading-source-4"></a>
+
+4. Python — collections.deque — перевод [с обоих концов…](https://docs.python.org/3/library/collections.html#:~:text=from%20either%20side%20of%20the%20deque).
+
 <details>
 <summary>Связанные материалы (461)</summary>
 
@@ -1957,5 +1997,7 @@ text.search\libdivsufsort\sa_search((cast: (const: @(text.search\libdivsufsort\s
 Wikipedia contributors: [Array (data structure) — авторы и история изменений](https://en.wikipedia.org/wiki/Array_(data_structure)?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 Yuta Mori and libdivsufsort contributors: [libdivsufsort — Introduction](https://github.com/y-256/libdivsufsort). [Условия источника](https://github.com/y-256/libdivsufsort/blob/master/LICENSE).
+
+Python Software Foundation: [Python — collections.deque](https://docs.python.org/3/library/collections.html). [Условия источника](https://docs.python.org/3/license.html).
 
 текст, переводы и рисунки этой страницы созданы для проекта LMX и доступны по [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). При распространении указывайте эту страницу, лицензию и собственные изменения.

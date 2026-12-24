@@ -89,7 +89,7 @@ Row — строка, column — столбец; адрес C4 находит ce
 перевод [Microsoft Excel обладает базовыми возможностями spreadsheets: использует grid…](https://en.wikipedia.org/wiki/Microsoft_Excel#:~:text=Microsoft%20Excel%20has%20the%20basic%20features%20of%20all%20spreadsheets).
 
 
-## Formula связывает исходные данные с результатом
+## Как формула связывает данные и результат
 
 Formula — выражение, вычисляющее значение по другим cells. Relative reference меняет адрес при копировании, а absolute reference закрепляет выбранную координату. Зависимости образуют цепочку; замкнутая цепочка требует особого режима вычисления или ошибки. Для обзора большого набора полезна PivotTable, сводная таблица: она группирует записи по выбранным fields, полям данных, и считает итоги. Scenario manager хранит наборы входных значений для сравнения вариантов. Эти инструменты опираются на смысл данных, а не только на их позиции.
 
@@ -106,9 +106,11 @@ Formula — выражение, вычисляющее значение по д�
 перевод [Excel позволяет разбивать данные на части, чтобы рассматривать…](https://en.wikipedia.org/wiki/Microsoft_Excel#:~:text=It%20allows%20sectioning%20of%20data%20to%20view%20its%20dependencies).
 
 
-## Workbook хранит больше одной сетки
+## Что хранит книга помимо самих ячеек
 
-XLSX — формат spreadsheet в семействе Office Open XML — упаковывает связанные XML parts, отдельные файлы разметки, вместе со styles и другими ресурсами. XML обозначает структуру именованными элементами. CSV (comma-separated values) передаёт гораздо более простую таблицу текстовых полей с разделителями и обычно не сохраняет формулы, оформление и несколько worksheets как одну книгу. Перед обменом выбирают, что требуется: values, formulas, внешний вид или всё вместе. Открытие результата проверяет то, чего не видно по одному факту записи файла.
+XLSX хранит книгу в виде [архива](../read.html?doc=html/reading/archives.ru.md&lang=ru#reading-content). Внутри лежат связанные друг с другом файлы [XML](../read.html?doc=html/reading/xml.ru.md&lang=ru#reading-content), в которых именованные элементы описывают листы, оформление и другие части книги. Этот способ записи относится к семейству Office Open XML.
+
+Чтобы передать только значения одного листа, часто хватает CSV (comma-separated values), текстовых полей с разделителями. Проверим, что потеряется при таком обмене. Пусть в ячейке стояла формула `=2*3`. Если передать только результат `6`, его можно будет прочитать, но восстановить множители по нему уже нельзя.
 
 <a id="reading-connection-sql"></a>
 
@@ -128,7 +130,16 @@ XLSX — формат spreadsheet в семействе Office Open XML — уп
 
 Большая рамка объединяет части workbook и связи между ними. CSV в правой рамке передаёт гораздо более простую таблицу значений; при обмене нужно заранее решить, какие формулы, оформление и связанные части следует сохранить.
 
-## Пустая cell всё ещё имеет координату
+<a id="reading-quote-4"></a>
+
+> возвращается в виде списка строк
+
+перевод [возвращается в виде…](https://docs.python.org/3/library/csv.html#:~:text=is%20returned%20as%20a%20list%20of%20strings).
+
+Так [читается строка таблицы](../read.html?doc=html/operators/document-table.ru.md&lang=ru#purpose-reading) в Python при обычных настройках `csv.reader`. Для строки `007,6` это удобно. Первый столбец — код товара, и ведущие нули нужны. Второй — количество, его можно преобразовать в число для подсчёта суммы.
+
+
+## У пустой ячейки тоже есть адрес
 
 Reader, программа чтения, может пропускать пустые cells. Тогда третий полученный value не обязательно относится к column C. Нужен договор о сохранении координат и empty cells. Schema таблицы описывает ожидаемые columns, types и допустимость пустоты; по ней number 12 становится количеством предметов, а не частью даты. В примерах XLSXIO handle обозначает открытый worksheet, pointer — адрес места для результата. Сначала проверяют успешное чтение row или cell, затем используют value.
 
@@ -149,7 +160,7 @@ Reader, программа чтения, может пропускать пус�
 
 <a id="reading-example-spreadsheets-next-row"></a>
 
-### Перейти к очередной row
+### Перейти к следующей строке
 
 sheet — открытый XLSXIO read handle; приложение обходит worksheet по rows.
 
@@ -173,7 +184,7 @@ document.sheet\xlsxio\xlsxioread_sheet_next_row(sheet)
 
 <a id="reading-example-spreadsheets-integer-cell"></a>
 
-### Прочитать integer из текущей row
+### Прочитать целое число из текущей строки
 
 Следующая cell содержит 12; amount указывает на writable int64_t.
 
@@ -431,6 +442,10 @@ String освобождается после использования. Осв�
 
 3. XLSX I/O — Documentation — перевод [Library не требует установленного Microsoft Excel…](https://brechtsanders.github.io/xlsxio/#:~:text=This%20library%20does%20not%20require%20Microsoft%28R%29%20Excel%28TM%29%20to%20be%20installed.).
 
+<a id="reading-source-4"></a>
+
+4. Python — csv.reader — перевод [возвращается в виде…](https://docs.python.org/3/library/csv.html#:~:text=is%20returned%20as%20a%20list%20of%20strings).
+
 <details>
 <summary>Связанные материалы (7)</summary>
 
@@ -448,5 +463,7 @@ String освобождается после использования. Осв�
 Wikipedia contributors: [Microsoft Excel — авторы и история изменений](https://en.wikipedia.org/wiki/Microsoft_Excel?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 Brecht Sanders and XLSXIO contributors: [XLSX I/O — Documentation](https://brechtsanders.github.io/xlsxio/). [Условия источника](https://brechtsanders.github.io/xlsxio/).
+
+Python Software Foundation: [Python — csv.reader](https://docs.python.org/3/library/csv.html). [Условия источника](https://docs.python.org/3/license.html).
 
 текст, переводы и рисунки этой страницы созданы для проекта LMX и доступны по [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). При распространении указывайте эту страницу, лицензию и собственные изменения.

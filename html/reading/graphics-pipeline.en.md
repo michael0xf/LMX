@@ -1901,6 +1901,15 @@ The final example checks the earliest step separately from drawing. Homogeneous 
 [If the…](https://wikis.khronos.org/opengl/Depth_Test#:~:text=If%20the%20test%20fails%2C%20the%20fragment%20is%20discarded).
 
 
+<a id="reading-quote-5"></a>
+
+> Source is placed over the destination.
+
+[Source is placed…](https://www.w3.org/TR/compositing-1/#:~:text=Source%20is%20placed%20over%20the%20destination.).
+
+In the `source-over` rule the source is the incoming image and the destination is what we already drew. Place two [sprites](../read.html?doc=html/reading/sprites.en.md&lang=en#reading-content) at half opacity over an opaque background. The top one contributes half the result, the lower one a quarter. The background supplies the remaining quarter. Swap the sprites and see which colour grows stronger.
+
+
 <a id="reading-example-graphics-pipeline-lmx-3"></a>
 
 ### A point travels out and back
@@ -9583,6 +9592,10 @@ Sources, translations and rights
 
 4. OpenGL Wiki — Depth Test — [If the…](https://wikis.khronos.org/opengl/Depth_Test#:~:text=If%20the%20test%20fails%2C%20the%20fragment%20is%20discarded).
 
+<a id="reading-source-5"></a>
+
+5. Compositing and Blending Level 1 — source-over — [Source is placed…](https://www.w3.org/TR/compositing-1/#:~:text=Source%20is%20placed%20over%20the%20destination.).
+
 <details>
 <summary>Related materials (1738)</summary>
 
@@ -11333,5 +11346,7 @@ Wikipedia contributors: [Graphics pipeline — contributors and revision history
 Khronos Group: [Vulkan Specification: pipelines](https://docs.vulkan.org/spec/latest/chapters/pipelines.html). [Source terms](https://docs.vulkan.org/spec/latest/chapters/pipelines.html).
 
 Khronos Group and OpenGL Wiki contributors: [OpenGL Wiki — Depth Test](https://wikis.khronos.org/opengl/Depth_Test).
+
+W3C: [Compositing and Blending Level 1 — source-over](https://www.w3.org/TR/compositing-1/). [Source terms](https://www.w3.org/copyright/document-license/).
 
 This page's text, translations and illustrations were created for LMX and are available under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). When redistributing, credit this page, link the licence and identify your changes.

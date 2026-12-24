@@ -4,7 +4,7 @@
 
 Группа: `call`.
 
-Эти методы строят и вызывают другие методы: связывают аргументы, соединяют вычисления, управляют повторами и временем жизни ресурсов. Выбирайте их по изменению контракта: compose связывает результаты, partial фиксирует входы, apply передаёт готовый набор аргументов.
+Начните с [обычного вызова](#base-call-forms). Когда один метод должен подготовить вызов другого, выберите нужную операцию. `partial` заранее заполняет часть входов, `apply` передаёт готовый набор аргументов, а `compose` направляет результат одного метода на вход следующего.
 
 ## Стандартные методы
 
@@ -122,5 +122,42 @@ SumSignature :: @SumData
 `SumSignature` описывает два входа `int` и результат `int`. Структурное описание `SumData` передано целиком через `@SumData`.
 
 [Сигнатуры](../LMX_semantics.ru.md#fn-signature) · [Вызов](../LMX_semantics.ru.md#structural-call)
+
+<a id="operator-default"></a>
+### Какой множитель выбрал метод
+
+У метода `multiply` два входа. Число `value` передаёт вызывающий. Для `factor` в шапке `Default` записано начальное значение 2. Сравните два вызова одного метода.
+
+```lmx
+Default:
+    value :int
+    factor :int 2
+    return: int
+    multiply:
+        return: value * factor
+
+ScaleBy:
+    return: int
+    run:
+        return: Default.multiply(7) + Default.multiply(factor := 0, value := 7)
+```
+
+- В `Default.multiply(7)` пропущен второй аргумент. Результат равен 14.
+- В `Default.multiply(factor := 0, value := 7)` ноль задан явно. Результат равен 0. Входы перечислены в обратном порядке, поэтому [оба названы](../LMX_semantics.ru.md#named-actuals).
+
+![По умолчанию 7 умножается на 2. Явный нуль даёт нуль.](../figures/call-multiply.ru.svg)
+
+`ScaleBy.run()` возвращает 14. В Python при [передаче по имени](https://docs.python.org/3/tutorial/controlflow.html#keyword-arguments) используется форма `kwarg=value`. Вот та же пара вычислений.
+
+```python
+def multiply(value, factor=2):
+    return value * factor
+
+print(multiply(7) + multiply(factor=0, value=7))
+```
+
+Особенно интересно заменить 2 вызовом функции. В [учебнике Python](https://docs.python.org/3/tutorial/controlflow.html#default-argument-values) сказано “The default value is evaluated only once.” Значение вычисляется при определении функции. В LMX у нового собственного места [сохранённый вызов начального значения](../LMX_semantics.ru.md#selection-examples) выполняется, когда это значение потребуется. Явный аргумент позволяет пропустить вычисление.
+
+Похожий выбор возникает при чтении [настроек](../reading/configuration.ru.md#reading-content), когда [значение отсутствует или явно равно нулю](maybe.ru.md#operator-absence).
 
 [Все группы операторов](../operators.ru.md)

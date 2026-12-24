@@ -4,7 +4,9 @@
 
 Group: `maybe`.
 
-Maybe stores a presence flag and a value. some creates a present value and none represents absence; zero and an empty string can be present values. mapOption transforms the contents, while bind continues with a method that itself returns Maybe.
+`Maybe` holds a presence flag and a value. `some` marks a value as present and `none` records absence. Zero and the empty string can be [explicit values](#operator-absence).
+
+Use `mapOption` to transform the contents. If the next method itself returns a `Maybe`, connect the steps with `bind`.
 
 ## Standard methods
 
@@ -29,5 +31,28 @@ Maybe stores a presence flag and a value. some creates a present value and none 
 | `maybe.orElseOption` | `orElseOption(input, fallback)` | Return the present Maybe or the Maybe produced by a fallback call. |
 
 [Complete method contracts](../../docs/core_catalog/core/inventory.lmx)
+
+<a id="operator-absence"></a>
+## When the counter is zero
+
+Consider the [string with a `count` field](../operators.en.md#operator-paths). The counter has never been incremented, so it contains zero. An older version of the program had no such field. Use 42 only when the field is missing.
+
+| Input | Arguments to `maybe.orElse` | Result |
+| --- | --- | --- |
+| `{"count":0}` | `maybe.some(0)` and 42 | 0 |
+| `{}` | `maybe.none()` and 42 | 42 |
+
+![The fallback applies only when the field is absent.](../figures/maybe-some.en.svg)
+
+Compare two lines from [MDN’s JavaScript example of `??`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Nullish_coalescing). The program prints 0.
+
+```javascript
+const baz = 0 ?? 42;
+console.log(baz);
+```
+
+The analogy stops at `null`. In JavaScript, `null ?? 42` yields 42. `Maybe` stores presence separately, so `some(null)` retains the supplied value.
+
+If the fallback requires reading a [configuration file](../reading/configuration.en.md#reading-content), supply a reader method to `orElseGet`. Only a missing field requires that call. If [parsing JSON](../reading/json.en.md#reading-example-json-parse) fails, keep [the reason for failure](result.en.md#operator-error).
 
 [All operator groups](../operators.en.md)

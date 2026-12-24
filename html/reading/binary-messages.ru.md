@@ -1347,7 +1347,11 @@
 
 ## Данные получают форму для передачи
 
-Serialization переводит значения и связи между ними в последовательность bytes для хранения или передачи. Serializer выполняет этот перевод; deserialization восстанавливает данные на другой стороне. В рисунке эти две стороны названы encoder и decoder — кодирующая и восстанавливающая части. Простая копия памяти обычно не годится: pointer, адрес объекта, имеет смысл в своей программе, а другой процесс разместит объект иначе. Формат задаёт wire format — представление, которое действительно отправляется. В нём должны восстанавливаться числа, strings — строки текста, arrays — последовательности элементов — и вложенные записи.
+Как отправить запись с именем датчика и тремя измерениями? В памяти рядом с числами может лежать pointer, адрес имени. Для другой программы такой адрес бесполезен. Ей понадобятся сами буквы и способ найти конец строки.
+
+Обговорим wire format, вид записи при передаче. Например, сначала длина строки в байтах, затем её текст в [UTF-8](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru#reading-content) и наконец три числа. В таком соглашении важно определить даже порядок байтов в числе (byte order).
+
+Превращение данных в последовательность байтов называют serialization, обратный переход — deserialization. Программу, которая готовит запись, называют serializer. На рисунке обе стороны обозначены как encoder и decoder, то есть кодирующая и восстанавливающая части. В LMX есть похожая пара операций [для записи и восстановления графа](../read.html?doc=html/LMX_semantics.ru.md&lang=ru#source-codec).
 
 <a id="reading-connection-portable-c"></a>
 
@@ -1372,6 +1376,15 @@ Serialization переводит значения и связи между ни�
 > Процесс serialization объекта в некоторых случаях также называют marshalling. Обратная операция — извлечение data structure из последовательности bytes — называется deserialization, а также unserialization или unmarshalling.
 
 перевод [Процесс serialization объекта в некоторых случаях также называют…](https://en.wikipedia.org/wiki/Serialization#:~:text=This%20process%20of%20serializing%20an%20object%20is%20also%20called).
+
+
+<a id="reading-quote-5"></a>
+
+> Точно задайте порядок байтов, размер и выравнивание.
+
+перевод [Точно задайте…](https://docs.python.org/3/library/struct.html#:~:text=Specify%20the%20exact%20byte%20order%2C%20size%2C%20and%20alignment.).
+
+Пусть длина занимает два байта, а текст начинается сразу за ними, без отступа для выравнивания (alignment). Если старший байт идёт первым, `00 03` означает длину 3. Если первым идёт младший, та же пара обещает 768 байт. Расхождение обнаружится уже при чтении имени.
 
 
 ## Где хранится знание о полях
@@ -1428,7 +1441,7 @@ Header — служебная начальная часть записи; payloa
 перевод [Никогда не…](https://protobuf.dev/best-practices/dos-donts/#dont-re-use-a-tag-number).
 
 
-## Header обещает следующие значения
+## Сколько значений обещает заголовок
 
 CMP — библиотека C для MessagePack. В её примере writer хранит состояние записи, а write callback — переданная библиотеке функция — доставляет bytes в output buffer, участок памяти для результата. Header array обещает два элемента, но не записывает их за приложение. Только после успешной записи 42 и 7 получается законченный array [42,7]. Ошибка callback тоже важна: правильно выбранный формат не помогает, если часть bytes не дошла до места назначения. CMP хранит этот договор отдельно от самого транспорта.
 
@@ -1441,7 +1454,7 @@ CMP — библиотека C для MessagePack. В её примере writer
 
 <a id="reading-example-binary-messages-array"></a>
 
-### Объявить два элемента MessagePack array
+### Объявить массив из двух элементов в MessagePack
 
 writer — cmp_ctx_t с настроенным write callback и живым output buffer.
 
@@ -1462,7 +1475,7 @@ Header задаёт договор для следующего чтения; о�
 
 <a id="reading-example-binary-messages-values"></a>
 
-### Записать два числа после header
+### Записать два числа после заголовка
 
 Для writer уже успешно записан header array длины 2.
 
@@ -1505,7 +1518,7 @@ Reader, механизм чтения, движется по той же зап�
 
 <a id="reading-example-binary-messages-read"></a>
 
-### Прочитать значение ожидаемого type
+### Прочитать значение ожидаемого типа
 
 reader настроен на тот же MessagePack stream; header уже прочитан. value указывает на writable uint32_t.
 
@@ -3625,6 +3638,10 @@ document.binary\cmp\cmp_read_u32(@reader @value)
 
 4. Protocol Buffers — Don’t Re-use a Tag Number — перевод [Никогда не…](https://protobuf.dev/best-practices/dos-donts/#dont-re-use-a-tag-number).
 
+<a id="reading-source-5"></a>
+
+5. Python — struct, Applications — перевод [Точно задайте…](https://docs.python.org/3/library/struct.html#:~:text=Specify%20the%20exact%20byte%20order%2C%20size%2C%20and%20alignment.).
+
 <details>
 <summary>Связанные материалы (1276)</summary>
 
@@ -4913,5 +4930,7 @@ Wikipedia contributors: [Serialization — авторы и история изм
 Charles Gunyon and CMP contributors: [CMP — MessagePack implementation](https://github.com/camgunz/cmp). [Условия источника](https://github.com/camgunz/cmp#readme).
 
 Protocol Buffers contributors: [Protocol Buffers — Don’t Re-use a Tag Number](https://protobuf.dev/best-practices/dos-donts/). [Условия источника](https://developers.google.com/terms/site-policies).
+
+Python Software Foundation: [Python — struct, Applications](https://docs.python.org/3/library/struct.html). [Условия источника](https://docs.python.org/3/license.html).
 
 текст, переводы и рисунки этой страницы созданы для проекта LMX и доступны по [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). При распространении указывайте эту страницу, лицензию и собственные изменения.

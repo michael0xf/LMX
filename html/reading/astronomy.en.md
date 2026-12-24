@@ -131,7 +131,7 @@ Standard\assert(astro.eraCal2jd(2000 1 1 @base @day) = 0)
 Standard\assert(base + day = 2451544.5)
 ```
 
-The two returned parts sum to 2451544.5, representing midnight on this date.
+A [Julian date](../read.html?doc=html/operators/astro.en.md&lang=en#purpose-time) reaches a whole number at noon. The sum `2451544.5` therefore corresponds to midnight at the start of 1 January 2000. Add half a day to get `2451545.0`. If a reverse conversion yields noon when you expected midnight, check that half-day first.
 
 Full example: [more\_science\_calendar\_julian\_day.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_calendar_julian_day.lm3&lang=en#line-7).
 

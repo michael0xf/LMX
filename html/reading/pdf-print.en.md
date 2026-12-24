@@ -546,7 +546,7 @@ page :@document.pdf\pdfgen\struct_pdf_object document.pdf\pdfgen\pdf_append_page
 document.pdf\pdfgen\pdf_add_line(pdf page 50.0 40.0 150.0 40.0 2.0 PdfgenNative.PDF_BLACK())
 ```
 
-This draws a horizontal line 100 points long and 2 points thick. Both endpoints have y = 40.
+Both ends have `y = 40`, so the [line segment](../read.html?doc=html/operators/document-pdf.en.md&lang=en#purpose-drawing) is horizontal. Its length is `150 − 50 = 100` points, exactly half the page width. Each endpoint is 50 points from the nearer side of the page. The `2.0` argument sets the line thickness.
 
 <a id="reading-figure-5"></a>
 

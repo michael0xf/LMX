@@ -128,7 +128,7 @@ Stiffness возникает, когда некоторые методы вын�
 
 <a id="reading-example-differential-equations-lmx-1"></a>
 
-### Задать rate и tolerance
+### Что известно до первого шага?
 
 context и options обнулены. Начальное state=[1] задано при time=0; rtol=[10⁻⁹] и atol=[10⁻¹¹] задают относительный и абсолютный допуски.
 
@@ -142,7 +142,9 @@ options\atol := @atol[0]
 Standard\assert(math.ode\lsoda_prepare(@context @options))
 ```
 
-decayDerivative сообщает y′=−y. Подготовка связывает правило, состояние и настройки; время ещё не продвигается.
+Функция `decayDerivative` задаёт правило `y′ = −y`. При начальном `y = 1` наклон равен `−1`. Когда значение уменьшится до `0,5`, наклон станет `−0,5`. Так можно заранее предсказать, что убывание замедлится.
+
+Пока выполнена только [подготовка](../read.html?doc=html/operators/math-ode.ru.md&lang=ru#purpose-setup). Чтобы узнать значение в заданный момент времени, нужен следующий шаг — [интегрирование](../read.html?doc=html/operators/math-ode.ru.md&lang=ru#purpose-integration).
 
 Полный пример: [more\_science\_exponential\_decay.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_exponential_decay.lm3&lang=ru#line-16).
 
@@ -168,7 +170,7 @@ Callback задаёт y′=−y; подготовка solver ещё не про�
 
 <a id="reading-example-differential-equations-lmx-2"></a>
 
-### Продвинуться до t = 2
+### Как вычислить состояние к моменту t = 2
 
 Продолжим подготовленную задачу от y(0)=1 до момента t=2.
 
@@ -201,7 +203,7 @@ Numeric result сравнивается с exp(−2), затем resources ос�
 
 <a id="reading-example-differential-equations-lmx-3"></a>
 
-### Площадь под тем же decay
+### Площадь под кривой затухания
 
 Callback exponentialIntegrand вычисляет ту же exp(−t), но теперь нужны все её вклады от 0 до +∞.
 

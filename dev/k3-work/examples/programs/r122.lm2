@@ -1,6 +1,6 @@
 include: "<stddef.h>"
 
-# r122: example 124 (LMX_semantics.en.md:3678)
+# r122: example 124 (LMX_semantics.en.md:3798)
 Worker:
     work:
         x :int 5

@@ -179,6 +179,8 @@ In this decimal teaching example, the inputs are first rounded to seven decimal 
 
 [log1p(x) = log(1+x)…](https://netlib.org/cephes/doubldoc.html#unity).
 
+Take `x = 2⁻⁵⁴`. With [binary64](../read.html?doc=html/reading/floating-point.en.md&lang=en#reading-content) rounding to nearest, `1 + x` becomes `1`. Then `log(1 + x)` gives zero. Pass the increment itself to the [function](../read.html?doc=html/operators/math.en.md&lang=en#purpose-transcendental) `log1p` and we get a positive number very close to `x`.
+
 
 <a id="reading-quote-3"></a>
 

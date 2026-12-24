@@ -85,7 +85,7 @@ Absolute error — величина отклонения от правильно
 
 <a id="reading-example-special-functions-lmx-1"></a>
 
-### Gamma между integers
+### Почему значение Γ(6) равно факториалу пяти?
 
 Проверим gamma на целом и дробном аргументах; тип double позволяет сохранить приближённое значение √π.
 
@@ -97,7 +97,9 @@ Standard\assert(orders = 120.0)
 Standard\assert(math.fabs(half - math.sqrt(3.14159265358979323846)) < 1e-12)
 ```
 
-Γ(6) проверяется точным сравнением, а для Γ(1/2) допускается небольшая ошибка представления.
+При положительном целом аргументе `Γ(n) = (n − 1)!`. Отсюда `Γ(6) = 5 × 4 × 3 × 2 × 1 = 120`. Сдвиг на единицу легко упустить.
+
+Для `Γ(1/2)` сравниваются два [приближённых числа](../read.html?doc=html/reading/floating-point.ru.md&lang=ru#reading-content). Условие `< 1e-12` требует, чтобы модуль разности с вычисленным значением `√π` был меньше одной триллионной.
 
 Полный пример: [cephes-gamma-factorial.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fcephes-gamma-factorial.lm3&lang=ru#line-7).
 
@@ -119,7 +121,7 @@ CDF и quantile связывают пороги с вероятностями. �
 
 <a id="reading-example-special-functions-lmx-2"></a>
 
-### Найти 95% threshold
+### Как найти 95-й процентиль нормального распределения
 
 Сначала ndtri находит quantile стандартного normal distribution с mean 0 и standard deviation 1. Затем результат переносится в шкалу 100 + 15z.
 
@@ -156,7 +158,7 @@ Zero функции — аргумент, в котором её значени�
 
 <a id="reading-example-special-functions-lmx-3"></a>
 
-### Первый ноль Bessel function
+### Первый нуль функции Бесселя J₀
 
 J₀ описывает зависимость от радиального расстояния в ряде моделей колебаний; node хранит известное приближение к её первому положительному нулю.
 

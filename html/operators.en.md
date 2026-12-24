@@ -16,6 +16,17 @@ Choose a task and open its group. The name above the table gives the path to its
 
 The basic forms define the structure of a program. The remaining sections group methods by the data they work with.
 
+<a id="operator-paths"></a>
+## From a string to a value
+
+Suppose a program receives the string `{"count":0}`. We need to know whether the sender included `count`, even when its value is zero. Follow the steps in order.
+
+1. [Parse the string](reading/json.en.md#reading-example-json-parse) and look up the result of the [parsing method](operators/document-json.en.md). [Check the result in Python](operators/sys.en.md#operator-read).
+2. [Distinguish absence from zero](operators/maybe.en.md#operator-absence). If the input is malformed, keep the [reason for failure](operators/result.en.md#base-failures).
+3. Decide where the result belongs. [Assignment](operators/basic.en.md#operator-swap) changes a selected place. To pass the result to another worker, use [messages](operators/message.en.md#base-message-operations).
+
+![Parsing the string yields a count field containing 0.](figures/operators-counter.en.svg)
+
 ## Contents
 
 - [Structures, calls and data processing](#theme-core)
@@ -34,41 +45,55 @@ The basic forms define the structure of a program. The remaining sections group 
 
 `call` · Named operations: 36.
 
-[Signatures and calls](operators/call.en.md#base-call-forms)
+Where does the second argument go? Compare [named arguments](LMX_semantics.en.md#named-actuals) with [passing parameters in C](reading/portable-c.en.md#reading-content).
+
+[Signatures and calls](operators/call.en.md#base-call-forms) · [Default arguments in LMX and Python](operators/call.en.md#operator-default)
 
 ### [Structures and graph](operators/graph.en.md)
 
 `graph` · Named operations: 26.
 
-[Basic graph operations](operators/graph.en.md#base-graph-operations) · [`type`, `type@`, `choose`](operators/graph.en.md#base-graph-composition)
+After a [copy](LMX_semantics.en.md#copy-shared-target-example), two fields may still refer to the same object. Trace [its lifetime](reading/memory.en.md#reading-content).
+
+[Basic graph operations](operators/graph.en.md#base-graph-operations) · [`type`, `type@`, `choose`](operators/graph.en.md#base-graph-composition) · [Copying a shared reference](operators/graph.en.md#operator-copy)
 
 ### [Optional values](operators/maybe.en.md)
 
 `maybe` · Named operations: 10.
 
+A missing [configuration](reading/configuration.en.md#reading-content) field and an explicit zero can call for different actions.
+
 ### [Messages](operators/message.en.md)
 
 `message` · Named operations: 1.
 
-[Message exchange and ownership](operators/message.en.md#base-message-operations)
+Follow a [request](LMX_semantics.en.md#thread-message-api) to the [event that lets work resume](reading/events-async.en.md#reading-content).
+
+[Message exchange and ownership](operators/message.en.md#base-message-operations) · [A request and reply with two queues](operators/message.en.md#operator-reply)
 
 ### [Text patterns](operators/pattern.en.md)
 
 `pattern` · Named operations: 41.
 
-[Selecting a branch with Pattern](operators/pattern.en.md#base-match)
+To pick out a span of text and examine its structure, start with [patterns and parsing](reading/patterns-parsing.en.md#reading-content).
+
+[Selecting a branch with Pattern](operators/pattern.en.md#base-match) · [A whole string or a fragment](operators/pattern.en.md#operator-match)
 
 ### [Results and failures](operators/result.en.md)
 
 `result` · Named operations: 8.
 
-[Named failures and handlers](operators/result.en.md#base-failures)
+If a [file](reading/files-paths.en.md#reading-content) fails to open, what reaches the caller? See [failures and handlers](LMX_semantics.en.md#exceptions).
+
+[Named failures and handlers](operators/result.en.md#base-failures) · [Parsing a number in C++](operators/result.en.md#operator-error)
 
 ### [Sequences](operators/seq.en.md)
 
 `seq` · Named operations: 541.
 
-[Indexing, slices and broadcasting](operators/seq.en.md#base-array-access)
+Compare [arrays, lists and queues](reading/arrays-lists.en.md#reading-content) by looking at indexed access and appending.
+
+[Indexing, slices and broadcasting](operators/seq.en.md#base-array-access) · [Slices in LMX and Python](operators/seq.en.md#operator-index)
 
 | Section | Operations |
 | --- | ---: |
@@ -79,6 +104,8 @@ The basic forms define the structure of a program. The remaining sections group 
 ### [Text](operators/text.en.md)
 
 `text` · Named operations: 294.
+
+Follow a line of [Markdown](reading/markdown.en.md#reading-content) from source text to a heading with a link.
 
 ### [Regular expressions](operators/text-regex.en.md)
 
@@ -92,6 +119,8 @@ The basic forms define the structure of a program. The remaining sections group 
 
 `text.unicode` · Named operations: 125.
 
+What counts as the next character? [Unicode](reading/unicode-text.en.md#reading-content) distinguishes bytes, code points and graphemes.
+
 <a id="theme-math"></a>
 ## Mathematics, numbers and computation
 
@@ -99,13 +128,19 @@ The basic forms define the structure of a program. The remaining sections group 
 
 `astro` · Named operations: 254.
 
+Why does [locating a star](reading/astronomy.en.md#reading-content) require both coordinates and time?
+
 ### [Geometry and coordinates](operators/geo.en.md)
 
 `geo` · Named operations: 212.
 
+A [map feature](reading/geodata.en.md#reading-content) has geometry and attributes. A [spatial index](reading/spatial-index.en.md#reading-content) finds neighbours, and [geodesy](reading/geodesy.en.md#reading-content) measures distances on Earth.
+
 ### [Intersections and collisions](operators/geo-collision.en.md)
 
 `geo.collision` · Named operations: 119.
+
+How can we tell whether [two outlines intersect](reading/collisions.en.md#reading-content)?
 
 ### [Tessellation](operators/geo-tessellation.en.md)
 
@@ -115,11 +150,15 @@ The basic forms define the structure of a program. The remaining sections group 
 
 `math` · Named operations: 225.
 
-[Basic mathematical operators](operators/math.en.md#base-operators)
+What does a method compute? Explore [elementary](reading/elementary-functions.en.md#reading-content) and [special functions](reading/special-functions.en.md#reading-content). For grouping within an argument, see [operator precedence](LMX_semantics.en.md#expression-priority).
+
+[Basic mathematical operators](operators/math.en.md#base-operators) · [Powers in LMX and JavaScript](operators/math.en.md#operator-power)
 
 ### [Filters](operators/math-filter.en.md)
 
 `math.filter` · Named operations: 31.
+
+How can we [reduce noise](reading/filters.en.md#reading-content) and see [which frequencies remain](reading/fourier.en.md#reading-content)?
 
 ### [Curve fitting](operators/math-fit.en.md)
 
@@ -129,9 +168,13 @@ The basic forms define the structure of a program. The remaining sections group 
 
 `math.integrate` · Named operations: 367.
 
+Use [numerical integration](reading/integration.en.md#reading-content) to estimate distance from speed readings.
+
 ### [Linear algebra](operators/math-linear.en.md)
 
 `math.linear` · Named operations: 2474.
+
+Read about [coordinate transforms](reading/vectors-transforms.en.md#reading-content) alongside the [matrix multiplication rules](LMX_semantics.en.md#matrix-operations).
 
 | Section | Operations |
 | --- | ---: |
@@ -152,13 +195,19 @@ The basic forms define the structure of a program. The remaining sections group 
 
 `math.ode` · Named operations: 7.
 
+If speed itself depends on position, [compute the next state of the system](reading/differential-equations.en.md#reading-content).
+
 ### [Optimization](operators/math-optimize.en.md)
 
 `math.optimize` · Named operations: 5.
 
+How do we choose parameters to [reduce the error](reading/optimization.en.md#reading-content)?
+
 ### [Splines](operators/math-spline.en.md)
 
 `math.spline` · Named operations: 89.
+
+What happens to a [curve](reading/splines.en.md#reading-content) when one control point moves?
 
 ### [Signal transforms](operators/math-transform.en.md)
 
@@ -168,9 +217,13 @@ The basic forms define the structure of a program. The remaining sections group 
 
 `ml` · Named operations: 398.
 
+Trace the path from input to prediction through the [layers of a network](reading/neural-networks.en.md#reading-content).
+
 ### [Embeddings](operators/ml-embedding.en.md)
 
 `ml.embedding` · Named operations: 2.
+
+How can a vector represent a word and [lead to similar words](reading/embeddings.en.md#reading-content)?
 
 ### [Neural-network computation](operators/ml-nnabla.en.md)
 
@@ -179,6 +232,8 @@ The basic forms define the structure of a program. The remaining sections group 
 ### [Arbitrary-precision integers](operators/number-bigint.en.md)
 
 `number.bigint` · Named operations: 284.
+
+Where does a carry go when an [integer](reading/big-integers.en.md#reading-content) spans several machine words?
 
 ### [Decimal arithmetic](operators/number-decimal.en.md)
 
@@ -199,6 +254,8 @@ The basic forms define the structure of a program. The remaining sections group 
 
 `number.float` · Named operations: 232.
 
+How does representation affect [numeric precision](reading/floating-point.en.md#reading-content)?
+
 ### [Real arithmetic](operators/number-real.en.md)
 
 `number.real` · Named operations: 206.
@@ -211,6 +268,8 @@ The basic forms define the structure of a program. The remaining sections group 
 
 `random` · Named operations: 329.
 
+Estimate an area by [sampling points in a rectangle](reading/random-sampling.en.md#reading-content) and counting the fraction inside the shape.
+
 ### [Tensors](operators/tensor.en.md)
 
 `tensor` · Named operations: 154.
@@ -221,6 +280,8 @@ The basic forms define the structure of a program. The remaining sections group 
 ### [Archives and compression](operators/archive.en.md)
 
 `archive` · Named operations: 964.
+
+An [archive](reading/archives.en.md#reading-content) stores file names and contents. [Compression](reading/compression.en.md#reading-content) affects how much space the data takes.
 
 | Section | Operations |
 | --- | ---: |
@@ -238,6 +299,8 @@ The basic forms define the structure of a program. The remaining sections group 
 ### [Document databases](operators/db-document.en.md)
 
 `db.document` · Named operations: 936.
+
+How do we [find a document by a nested field](reading/document-database.en.md#reading-content)?
 
 | Section | Operations |
 | --- | ---: |
@@ -257,9 +320,13 @@ The basic forms define the structure of a program. The remaining sections group 
 
 `db.redis` · Named operations: 305.
 
+Compare looking up a key [in memory](reading/maps-hashes.en.md#reading-content) and [in a separate store](reading/key-value.en.md#reading-content).
+
 ### [SQL databases](operators/db-sql.en.md)
 
 `db.sql` · Named operations: 592.
+
+See how to [prepare a parameterized SQL query](reading/sql.en.md#reading-example-sql-prepare).
 
 | Section | Operations |
 | --- | ---: |
@@ -275,6 +342,8 @@ The basic forms define the structure of a program. The remaining sections group 
 ### [Binary data formats](operators/document-binary.en.md)
 
 `document.binary` · Named operations: 1170.
+
+How do we pack fields into a [binary message](reading/binary-messages.en.md#reading-content) and send it [through a text channel](reading/base64.en.md#reading-content)?
 
 | Section | Operations |
 | --- | ---: |
@@ -297,6 +366,8 @@ The basic forms define the structure of a program. The remaining sections group 
 
 `document.hdf5` · Named operations: 1016.
 
+In [scientific datasets](reading/scientific-arrays.en.md#reading-content), an array can also carry axis names and units.
+
 | Section | Operations |
 | --- | ---: |
 | [Files and drivers](operators/document-hdf5--files.en.md) | 197 |
@@ -308,6 +379,8 @@ The basic forms define the structure of a program. The remaining sections group 
 ### [JSON data](operators/document-json.en.md)
 
 `document.json` · Named operations: 214.
+
+Start with [parsing JSON](reading/json.en.md#reading-example-json-parse), then compare selecting a field by name and [by occurrence](LMX_semantics.en.md#graph-field-occurrences).
 
 ### [Map data](operators/document-map.en.md)
 
@@ -341,6 +414,8 @@ The basic forms define the structure of a program. The remaining sections group 
 
 `document.pdf` · Named operations: 247.
 
+How do we preserve [the positions of text and graphics on a page](reading/pdf-print.en.md#reading-content)?
+
 ### [Data schemas](operators/document-schema.en.md)
 
 `document.schema` · Named operations: 99.
@@ -349,6 +424,8 @@ The basic forms define the structure of a program. The remaining sections group 
 
 `document.sheet` · Named operations: 67.
 
+When one [spreadsheet](reading/spreadsheets.en.md#reading-content) cell changes, which formulas need to run again?
+
 ### [Tabular data](operators/document-table.en.md)
 
 `document.table` · Named operations: 19.
@@ -356,6 +433,8 @@ The basic forms define the structure of a program. The remaining sections group 
 ### [XML documents](operators/document-xml.en.md)
 
 `document.xml` · Named operations: 1073.
+
+How do we get from the root of an [XML tree](reading/xml.en.md#reading-content) to a particular child?
 
 | Section | Operations |
 | --- | ---: |
@@ -376,12 +455,16 @@ The basic forms define the structure of a program. The remaining sections group 
 
 `hash` · Named operations: 173.
 
+Compare a [checksum](reading/checksums.en.md#reading-content) with [message authentication](reading/hash-authentication.en.md#reading-content).
+
 <a id="theme-media"></a>
 ## Graphics, audio and interfaces
 
 ### [Audio](operators/audio.en.md)
 
 `audio` · Named operations: 1275.
+
+[Samples and channels](reading/digital-audio.en.md#reading-content) describe a signal. A [codec and container](reading/audio-formats.en.md#reading-content) describe how to store it. Where do samples come from in [sound synthesis](reading/music-synthesis.en.md#reading-content)?
 
 | Section | Operations |
 | --- | ---: |
@@ -422,6 +505,8 @@ The basic forms define the structure of a program. The remaining sections group 
 
 `audio.modem` · Named operations: 82.
 
+How do we send [a message over a noisy channel](reading/modems.en.md#reading-content)?
+
 ### [CSS styles](operators/document-css.en.md)
 
 `document.css` · Named operations: 162.
@@ -429,6 +514,8 @@ The basic forms define the structure of a program. The remaining sections group 
 ### [DOM document trees](operators/document-dom.en.md)
 
 `document.dom` · Named operations: 790.
+
+Follow [page markup as it becomes a tree of nodes](reading/html-dom.en.md#reading-content).
 
 | Section | Operations |
 | --- | ---: |
@@ -446,6 +533,8 @@ The basic forms define the structure of a program. The remaining sections group 
 
 `image` · Named operations: 655.
 
+How does [a line turn into pixels](reading/raster-vector.en.md#reading-content), and [what determines each pixel’s colour](reading/pixels.en.md#reading-content)?
+
 | Section | Operations |
 | --- | ---: |
 | [Decoding and reading](operators/image--decoding.en.md) | 112 |
@@ -460,6 +549,8 @@ The basic forms define the structure of a program. The remaining sections group 
 
 `image.barcode` · Named operations: 81.
 
+Where does the data in a [QR code](reading/barcodes.en.md#reading-content) begin?
+
 ### [Image capture](operators/image-capture.en.md)
 
 `image.capture` · Named operations: 15.
@@ -471,6 +562,8 @@ The basic forms define the structure of a program. The remaining sections group 
 ### [Graphics and GPU](operators/image-gpu.en.md)
 
 `image.gpu` · Named operations: 4018.
+
+What happens to a [scene on its way to the screen](reading/graphics-pipeline.en.md#reading-content)?
 
 | Section | Operations |
 | --- | ---: |
@@ -508,6 +601,8 @@ The basic forms define the structure of a program. The remaining sections group 
 
 `image.sprite` · Named operations: 16.
 
+Compare [moving objects](reading/sprites.en.md#reading-content) with [a map made of repeated tiles](reading/tilemaps.en.md#reading-content).
+
 ### [SVG vector images](operators/image-svg.en.md)
 
 `image.svg` · Named operations: 3.
@@ -520,9 +615,13 @@ The basic forms define the structure of a program. The remaining sections group 
 
 `text.font` · Named operations: 64.
 
+How does [Unicode text](reading/unicode-text.en.md#reading-content) become [a row of glyphs](reading/fonts.en.md#reading-content)?
+
 ### [User interfaces](operators/ui.en.md)
 
 `ui` · Named operations: 702.
+
+What happens between a button click and [a window update](reading/gui.en.md#reading-content)?
 
 | Section | Operations |
 | --- | ---: |
@@ -540,12 +639,16 @@ The basic forms define the structure of a program. The remaining sections group 
 
 `video` · Named operations: 251.
 
+When should the [next frame](reading/video-frames.en.md#reading-content) appear?
+
 <a id="theme-network"></a>
 ## Networking and cryptography
 
 ### [Cryptography](operators/crypto.en.md)
 
 `crypto` · Named operations: 1610.
+
+From [key preparation](reading/keys-randomness.en.md#reading-content), follow the path to [protecting a message](reading/encryption.en.md#reading-content) or [verifying a signature](reading/public-key.en.md#reading-content).
 
 | Section | Operations |
 | --- | ---: |
@@ -570,6 +673,8 @@ The basic forms define the structure of a program. The remaining sections group 
 
 `net` · Named operations: 868.
 
+Start with a [socket](reading/sockets.en.md#reading-content) and compare a stream of bytes with an individual datagram.
+
 | Section | Operations |
 | --- | ---: |
 | [Addresses and name resolution](operators/net--address.en.md) | 84 |
@@ -585,6 +690,8 @@ The basic forms define the structure of a program. The remaining sections group 
 
 `net.can` · Named operations: 26.
 
+How can several controllers [share a bus](reading/fieldbus.en.md#reading-content)?
+
 ### [Network service discovery](operators/net-discovery.en.md)
 
 `net.discovery` · Named operations: 44.
@@ -593,9 +700,13 @@ The basic forms define the structure of a program. The remaining sections group 
 
 `net.dns` · Named operations: 139.
 
+How does [a service name resolve to an address](reading/names-addresses.en.md#reading-content)?
+
 ### [Network events](operators/net-event.en.md)
 
 `net.event` · Named operations: 479.
+
+How much work happens in [one turn of an event loop](reading/events-async.en.md#reading-example-events-async-turn)?
 
 | Section | Operations |
 | --- | ---: |
@@ -608,6 +719,8 @@ The basic forms define the structure of a program. The remaining sections group 
 
 `net.http` · Named operations: 38.
 
+Trace an [HTTP request and response](reading/http.en.md#reading-content) from client to server and back.
+
 ### [Modbus communication](operators/net-modbus.en.md)
 
 `net.modbus` · Named operations: 29.
@@ -616,9 +729,13 @@ The basic forms define the structure of a program. The remaining sections group 
 
 `net.mqtt` · Named operations: 108.
 
+How does [a topic subscription](reading/mqtt.en.md#reading-content) connect a sender with its recipients?
+
 ### [SSH connections](operators/net-ssh.en.md)
 
 `net.ssh` · Named operations: 138.
+
+How do we [read a file on another machine](reading/ssh-files.en.md#reading-example-ssh-files-read)?
 
 ### [TLS connections](operators/net-tls.en.md)
 
@@ -635,6 +752,8 @@ The basic forms define the structure of a program. The remaining sections group 
 
 `code.jit` · Named operations: 96.
 
+What lies between [intermediate operations and machine code](reading/jit-executables.en.md#reading-content)?
+
 ### [Program testing](operators/code-test.en.md)
 
 `code.test` · Named operations: 75.
@@ -643,9 +762,13 @@ The basic forms define the structure of a program. The remaining sections group 
 
 `control` · Named operations: 2.
 
+How can [feedback](reading/feedback-control.en.md#reading-content) keep the temperature at a target value?
+
 ### [Files and directories](operators/fs.en.md)
 
 `fs` · Named operations: 264.
+
+How do we go from [a file name to reading data](reading/files-paths.en.md#reading-content)?
 
 ### [Input and output](operators/io.en.md)
 
@@ -669,6 +792,8 @@ The basic forms define the structure of a program. The remaining sections group 
 
 `os.memory` · Named operations: 158.
 
+Who allocates and releases [a buffer](reading/memory.en.md#reading-example-memory-allocate)?
+
 ### [Filesystem paths](operators/os-path.en.md)
 
 `os.path` · Named operations: 42.
@@ -676,6 +801,8 @@ The basic forms define the structure of a program. The remaining sections group 
 ### [Threads and synchronization](operators/os-thread.en.md)
 
 `os.thread` · Named operations: 327.
+
+Compare [locking shared memory](reading/threads-locks.en.md#reading-content) with [owning a message graph](LMX_semantics.en.md#one-owner-one-active-turn).
 
 [L2 structural synchronization](operators/os-thread.en.md#base-synchronized)
 
@@ -687,9 +814,13 @@ The basic forms define the structure of a program. The remaining sections group 
 
 `sensor` · Named operations: 70.
 
+How can [readings from several sensors](reading/sensor-fusion.en.md#reading-content) yield one position estimate?
+
 ### [Terminal](operators/ui-terminal.en.md)
 
 `ui.terminal` · Named operations: 156.
+
+How does a [terminal](reading/terminal.en.md#reading-content) display an input line and handle keystrokes?
 
 <a id="c-adapter-use"></a>
 <a id="adapter-use"></a>

@@ -299,9 +299,13 @@ Shared process state makes coordination necessary even when the individual execu
 [the threads of a process share its executable…](https://en.wikipedia.org/wiki/Thread_(computing)#:~:text=The%20multiple%20threads%20of%20a%20given%20process).
 
 
-## Waking up does not mean data is ready
+## Who took the only letter?
 
-A condition variable lets a thread wait for a condition to change, such as an item appearing in a message queue. The waiting thread releases the mutex while waiting, then reacquires it before returning and checks the condition again. A notification, a signal to a waiter, is a reason to look: another participant may already have taken the item, and a wakeup may occur without a useful change. POSIX, a standard for system interfaces, therefore requires reevaluation. Waiting rules must include shutdown too, or a closed queue can leave someone waiting forever.
+Two workers are waiting for letters. One letter arrives and both wake up. The first takes it. The second finds an empty mailbox. Waking up is a reason to check the box again.
+
+A [condition variable](../read.html?doc=html/operators/os-thread.en.md&lang=en#purpose-conditions) supports this kind of wait. A thread releases the mutex while waiting and takes it again before checking. The condition being tested is the predicate. Under the POSIX system interface rules, the thread checks it after every wake-up.
+
+Suppose we can close the queue but must finish reading any letters still in it. We wait while the queue is empty and open. If it is empty and closed, we can leave. Compare [how an LMX Message reads its mail](../read.html?doc=html/LMX_semantics.en.md&lang=en#one-owner-one-active-turn) in a single turn.
 
 <a id="reading-connection-portable-c"></a>
 

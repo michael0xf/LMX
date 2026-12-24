@@ -357,7 +357,7 @@ context :net.mqtt\coremqtt\MQTTContext_t
 net.mqtt\coremqtt\MQTT_GetPacketId(@context)
 ```
 
-The nonzero packet identifier belongs to the current protocol exchange. Long-lived tracking of completed commands needs a separate application event ID.
+The nonzero number links a [publication](../read.html?doc=html/operators/net-mqtt.en.md&lang=en#purpose-messages) to its acknowledgement. Suppose we need to read the log tomorrow. To look up the command “turn the light on”, an application can store its own event ID with the time. The entry stays identifiable after the exchange ends.
 
 <a id="reading-figure-4"></a>
 

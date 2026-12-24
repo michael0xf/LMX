@@ -112,7 +112,9 @@ A pivot table reorganises a dataset for comparison without making one fixed view
 
 ## A workbook holds more than one grid
 
-XLSX, the spreadsheet format in Office Open XML, packages related XML parts, individual markup files, with styles and other resources. XML represents structure through named elements. CSV (comma-separated values) transfers a much simpler table of delimited text fields and generally does not retain formulas, formatting and several worksheets as one workbook. Before exchanging files, decide what is needed: values, formulas, appearance or all of them. Opening the result checks things that successful file writing alone cannot show.
+XLSX stores a workbook in an [archive](../read.html?doc=html/reading/archives.en.md&lang=en#reading-content). Inside, linked [XML](../read.html?doc=html/reading/xml.en.md&lang=en#reading-content) files use named elements to describe worksheets, styles and other parts of the book. This representation belongs to the Office Open XML family.
+
+To send just the values of a single sheet, CSV (comma-separated values), a format of delimited text fields, is often enough. Try to work out what gets lost. Suppose a cell held the formula `=2*3`. Send just the result, `6`, and we can read it back but can no longer recover the original factors.
 
 <a id="reading-connection-sql"></a>
 
@@ -131,6 +133,15 @@ In XLSX, separate document parts are combined in an [archive](../read.html?doc=h
 ![A workbook stores more than cell values](images/spreadsheets-3.en.svg)
 
 The large frame contains workbook parts and their relationships. CSV on the right conveys a much simpler value table; an exchange must decide in advance which formulas, presentation and related parts need preserving.
+
+<a id="reading-quote-4"></a>
+
+> is returned as a list of strings
+
+[is returned as…](https://docs.python.org/3/library/csv.html#:~:text=is%20returned%20as%20a%20list%20of%20strings).
+
+That is how Python’s `csv.reader` [reads a table row](../read.html?doc=html/operators/document-table.en.md&lang=en#purpose-reading) with its default settings. Consider `007,6`. The first column holds a product code and we want its leading zeros. The second is a quantity that we can convert to a number for summation.
+
 
 ## An empty cell still has a coordinate
 
@@ -435,6 +446,10 @@ Sources, translations and rights
 
 3. XLSX I/O — Documentation — [This library does not require Microsoft(R) Excel(TM) to…](https://brechtsanders.github.io/xlsxio/#:~:text=This%20library%20does%20not%20require%20Microsoft%28R%29%20Excel%28TM%29%20to%20be%20installed.).
 
+<a id="reading-source-4"></a>
+
+4. Python — csv.reader — [is returned as…](https://docs.python.org/3/library/csv.html#:~:text=is%20returned%20as%20a%20list%20of%20strings).
+
 <details>
 <summary>Related materials (7)</summary>
 
@@ -452,5 +467,7 @@ Sources, translations and rights
 Wikipedia contributors: [Microsoft Excel — contributors and revision history](https://en.wikipedia.org/wiki/Microsoft_Excel?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 Brecht Sanders and XLSXIO contributors: [XLSX I/O — Documentation](https://brechtsanders.github.io/xlsxio/). [Source terms](https://brechtsanders.github.io/xlsxio/).
+
+Python Software Foundation: [Python — csv.reader](https://docs.python.org/3/library/csv.html). [Source terms](https://docs.python.org/3/license.html).
 
 This page's text, translations and illustrations were created for LMX and are available under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). When redistributing, credit this page, link the licence and identify your changes.

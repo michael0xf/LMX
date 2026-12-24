@@ -262,7 +262,7 @@ second_crc :archive.zlib\uLong archive.zlib\crc32(0 @second[0] 2)
 archive.zlib\crc32_combine(first_crc second_crc 2)
 ```
 
-The result matches checking `MOON` in one pass. Combine accounts for order and length; simply XORing the two values does not perform that operation.
+The zlib check value for `MOON` is `0xD579AA5C`. Split the string elsewhere, into `M` and `OON`. The last argument to `crc32_combine` must now be 3. The result stays the same. We moved the split while preserving the [sequence of bytes](../read.html?doc=html/reading/binary-messages.en.md&lang=en#reading-content).
 
 <a id="reading-figure-6"></a>
 

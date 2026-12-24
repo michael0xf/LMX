@@ -2277,7 +2277,7 @@ Event — сообщение о произошедшем действии — п
 перевод [Действия в GUI обычно выполняются непосредственным манипулированием графическими…](https://en.wikipedia.org/w/index.php?title=Graphical_user_interface&oldid=1391448599#mw-content-text).
 
 
-## Понятное действие имеет обратную связь
+## Как показать пользователю, что команда принята
 
 Видимое выделение focus помогает понять, куда попадёт следующая буква; положение мыши само по себе этого не определяет. Modifier keys — Shift, Ctrl и подобные клавиши — меняют смысл команд, но их состояние нужно отличать от уже составленного текста.
 
@@ -2291,7 +2291,7 @@ Event — сообщение о произошедшем действии — п
 
 <a id="reading-example-gui-lmx-1"></a>
 
-### Text и modifiers идут отдельно
+### Как различить введённый текст и состояние клавиш-модификаторов
 
 Сначала создаётся MicroUI context, в котором будут собраны текст и состояния клавиш из примера.
 
@@ -2315,7 +2315,7 @@ Text становится hello; Ctrl остаётся held, а Shift отпущ
 
 Text становится hello; Ctrl остаётся held, а Shift отпущен.
 
-## От text input к редактируемому тексту
+## Как введённый текст попадает в редактор
 
 Полученный текст нужно ещё правильно хранить и редактировать. Unicode задаёт code points, числовые позиции в общей системе символов. UTF-8 записывает один code point одним или несколькими bytes. Поэтому «AéB» занимает четыре bytes, хотя содержит три code points: удаление одного byte внутри «é» испортило бы запись. Пример Nuklear удаляет весь этот code point и получает «AB».
 
@@ -2345,7 +2345,7 @@ Text становится hello; Ctrl остаётся held, а Shift отпущ
 
 <a id="reading-example-gui-lmx-2"></a>
 
-### Удалить é целиком
+### Как удалить букву é целиком
 
 Nuklear string получает buffer, область памяти на 32 bytes. В ней достаточно места для текста и операций примера.
 
@@ -2370,7 +2370,7 @@ AéB занимает 4 bytes и 3 code points; после удаления по
 
 AéB занимает 4 bytes и 3 code points; после удаления получается AB.
 
-## Mouse, touch и controller выражают намерение по-разному
+## Как передать одну команду мышью, касанием или геймпадом
 
 Mouse и touch дают pointer, управляемую позицию, а controller часто передвигает focus от одного control к другому. Оба пути должны приводить к тем же действиям. Clipboard — системный обмен данными между программами — переносит выбранное содержимое; file dialog — окно выбора файла — возвращает выбор или отмену. Отмена тоже полноценный результат, после которого прежнее состояние обычно остаётся доступным.
 
@@ -2380,9 +2380,18 @@ Mouse и touch дают pointer, управляемую позицию, а contr
 
 Поле интерфейса часто меняет [configuration](../read.html?doc=html/reading/configuration.ru.md&lang=ru#reading-content). Проверка диапазона и согласованное применение набора нужны и при вводе мышью или клавиатурой.
 
+<a id="reading-quote-5"></a>
+
+> Клавиши и символы не соответствуют друг другу один к одному.
+
+перевод [Клавиши и…](https://www.glfw.org/docs/latest/input_guide.html#:~:text=Keys%20and%20characters%20do%20not%20map%201%3A1.).
+
+На раскладке с отдельной клавишей ударения можно сначала набрать ударение, затем `e` и получить `é`. Сочетание для сохранения документа удобнее распознавать по [событиям клавиатуры](../read.html?doc=html/operators/ui-window.ru.md&lang=ru#purpose-events), а в редактируемую строку вставлять готовый [текст](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru#reading-content). Иначе одна буква рискует попасть туда дважды.
+
+
 <a id="reading-example-gui-lmx-3"></a>
 
-### Предпочтение dialog можно восстановить
+### Как восстановить настройку диалогового окна
 
 Фрагмент временно меняет настройку tinyfiledialogs. Само окно выбора здесь не открывается: проверяется сохранение и восстановление предпочтения.
 
@@ -6100,6 +6109,10 @@ Standard\assert(ui.tinyfiledialogs\tinyfd_setGlobalInt("tinyfd_forceConsole" ori
 
 4. GLFW — Character callback — перевод [Character callback…](https://www.glfw.org/docs/latest/group__input.html#:~:text=The%20character%20callback%20is%20intended%20for%20Unicode%20text%20input).
 
+<a id="reading-source-5"></a>
+
+5. GLFW — Input guide, Text input — перевод [Клавиши и…](https://www.glfw.org/docs/latest/input_guide.html#:~:text=Keys%20and%20characters%20do%20not%20map%201%3A1.).
+
 <details>
 <summary>Связанные материалы (2182)</summary>
 
@@ -8294,5 +8307,7 @@ Wikipedia contributors: [Graphical user interface — авторы и истор
 rxi: [MicroUI](https://github.com/rxi/microui). [Условия источника](https://github.com/rxi/microui/blob/master/LICENSE).
 
 GLFW contributors: [GLFW — Character callback](https://www.glfw.org/docs/latest/group__input.html).
+
+GLFW contributors: [GLFW — Input guide, Text input](https://www.glfw.org/docs/latest/input_guide.html). [Условия источника](https://www.glfw.org/license.html).
 
 текст, переводы и рисунки этой страницы созданы для проекта LMX и доступны по [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). При распространении указывайте эту страницу, лицензию и собственные изменения.

@@ -2384,6 +2384,15 @@ The final example does not open a dialog. It temporarily changes a tinyfiledialo
 
 An interface field often changes [configuration](../read.html?doc=html/reading/configuration.en.md&lang=en#reading-content). Range validation and consistent application are still needed when input comes from a mouse or keyboard.
 
+<a id="reading-quote-5"></a>
+
+> Keys and characters do not map 1:1.
+
+[Keys and…](https://www.glfw.org/docs/latest/input_guide.html#:~:text=Keys%20and%20characters%20do%20not%20map%201%3A1.).
+
+On a layout with a separate accent key, we can type the accent and then `e` to enter `é`. Recognize a shortcut for saving the document through [keyboard events](../read.html?doc=html/operators/ui-window.en.md&lang=en#purpose-events) and insert the resulting [text](../read.html?doc=html/reading/unicode-text.en.md&lang=en#reading-content) into the field. Inserting from both sources risks duplicating a letter.
+
+
 <a id="reading-example-gui-lmx-3"></a>
 
 ### Restore a dialog preference
@@ -6104,6 +6113,10 @@ Sources, translations and rights
 
 4. GLFW — Character callback — [The character…](https://www.glfw.org/docs/latest/group__input.html#:~:text=The%20character%20callback%20is%20intended%20for%20Unicode%20text%20input).
 
+<a id="reading-source-5"></a>
+
+5. GLFW — Input guide, Text input — [Keys and…](https://www.glfw.org/docs/latest/input_guide.html#:~:text=Keys%20and%20characters%20do%20not%20map%201%3A1.).
+
 <details>
 <summary>Related materials (2182)</summary>
 
@@ -8298,5 +8311,7 @@ Wikipedia contributors: [Graphical user interface — contributors and revision 
 rxi: [MicroUI](https://github.com/rxi/microui). [Source terms](https://github.com/rxi/microui/blob/master/LICENSE).
 
 GLFW contributors: [GLFW — Character callback](https://www.glfw.org/docs/latest/group__input.html).
+
+GLFW contributors: [GLFW — Input guide, Text input](https://www.glfw.org/docs/latest/input_guide.html). [Source terms](https://www.glfw.org/license.html).
 
 This page's text, translations and illustrations were created for LMX and are available under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). When redistributing, credit this page, link the licence and identify your changes.

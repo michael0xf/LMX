@@ -402,6 +402,8 @@ Relational database организует данные в таблицы: row —
 
 Database engine — часть системы, выполняющая запросы, — выбирает способ поиска. Index, вспомогательная поисковая структура, может сократить просмотр данных, но занимает место и обновляется при записи. Цитаты ниже описывают именно это разделение: программа называет нужный результат, а engine решает, как его получить.
 
+Попросим [подготовить запрос](../read.html?doc=html/operators/db-sql.ru.md&lang=ru#purpose-statements) `SELECT name FROM moons LIMIT 1`. Что означает «первая» строка, если подходят несколько, а порядок мы не указали? В документации SQLite есть уточнение для результатов из нескольких строк без `ORDER BY`.
+
 <a id="reading-connection-spreadsheets"></a>
 
 [Spreadsheet](../read.html?doc=html/reading/spreadsheets.ru.md&lang=ru#reading-content) тоже показывает строки и колонки, но координаты ячеек и формулы задают другой способ работы с данными.
@@ -440,6 +442,15 @@ Database engine — часть системы, выполняющая запро
 > Появившийся в 1970-х SQL предложил два основных преимущества перед более ранними read–write APIs вроде ISAM и VSAM. Во-первых, он ввёл доступ ко многим records одной командой. Во-вторых, устранил необходимость указывать, как добраться до record — например, с index или без него.
 
 перевод [Появившийся в 1970-х SQL предложил два основных преимущества…](https://en.wikipedia.org/wiki/SQL#:~:text=Introduced%20in%20the%201970s%2C%20SQL%20offered%20two%20main%20advantages).
+
+
+<a id="reading-quote-5"></a>
+
+> порядок возврата строк не определён.
+
+перевод [порядок возврата…](https://www.sqlite.org/lang_select.html#:~:text=the%20order%20in%20which%20the%20rows%20are%20returned%20is%20undefined.).
+
+Чтобы найти самый большой спутник, запишем `SELECT name FROM moons ORDER BY radius DESC, name ASC LIMIT 1`. Сначала идёт наибольший радиус. Если радиусы равны, выбираем первое имя в порядке сравнения текста. В [сортировке массива](../read.html?doc=html/operators/seq.ru.md&lang=ru#purpose-sorting) такое же правило понадобится при равенстве двух ключей.
 
 
 ## Несколько изменений как одна работа
@@ -496,7 +507,7 @@ Statement handle, объект доступа к подготовленному 
 
 <a id="reading-example-sql-prepare"></a>
 
-### Подготовить query с параметром
+### Подготовить запрос с параметром
 
 Фрагмент показывает открытие базы и подготовку запроса с `?1`. Для успешного prepare между ними нужно создать и заполнить таблицу `moons`; здесь этот шаг опущен.
 
@@ -519,7 +530,7 @@ Grammar фиксируется при prepare, а значение приход�
 
 <a id="reading-example-sql-bind"></a>
 
-### Передать число отдельно от SQL
+### Передать значение отдельно от текста SQL-запроса
 
 Предполагается успешно подготовленный запрос по существующей таблице `moons`. Параметр `?1` получает число `100`.
 
@@ -557,7 +568,7 @@ SQLite выполняется внутри процесса приложения
 
 <a id="reading-example-sql-step"></a>
 
-### Получать rows до завершения
+### Прочитать все строки результата
 
 После создания таблицы, успешного prepare и bind один `step` продвигает выполнение запроса. Предыдущие вызовы в схеме показывают порядок подготовки.
 
@@ -1901,6 +1912,10 @@ db.sql\sqlite3\step(stmt)
 
 4. SQLite — Binding Values To Prepared Statements — перевод [Первый слева…](https://www.sqlite.org/c3ref/bind_blob.html).
 
+<a id="reading-source-5"></a>
+
+5. SQLite — SELECT, The ORDER BY clause — перевод [порядок возврата…](https://www.sqlite.org/lang_select.html#:~:text=the%20order%20in%20which%20the%20rows%20are%20returned%20is%20undefined.).
+
 <details>
 <summary>Связанные материалы (339)</summary>
 
@@ -2252,5 +2267,7 @@ Wikipedia contributors: [SQL — авторы и история изменени
 SQLite authors: [SQLite — Transactions](https://www.sqlite.org/lang_transaction.html). [Условия источника](https://www.sqlite.org/lang_transaction.html).
 
 SQLite authors: [SQLite — Binding Values To Prepared Statements](https://www.sqlite.org/c3ref/bind_blob.html). [Условия источника](https://www.sqlite.org/copyright.html).
+
+SQLite: [SQLite — SELECT, The ORDER BY clause](https://www.sqlite.org/lang_select.html). [Public domain](https://www.sqlite.org/copyright.html).
 
 текст, переводы и рисунки этой страницы созданы для проекта LMX и доступны по [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). При распространении указывайте эту страницу, лицензию и собственные изменения.

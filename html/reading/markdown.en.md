@@ -98,6 +98,8 @@ Separating blocks and inline parts is a concrete case of [grammar-based parsing]
 
 [Any sequence of characters is a valid CommonMark…](https://spec.commonmark.org/0.31.2/#characters-and-lines).
 
+Compare `# Moon` with `#Moon`. A space follows the hash in the first case and CommonMark recognizes a heading. The second gives an ordinary paragraph. If a line is missing from a table of contents, inspect the [markup node](../read.html?doc=html/operators/document-markup.en.md&lang=en#purpose-nodes) produced by the parser.
+
 
 <a id="reading-example-markdown-emphasis"></a>
 

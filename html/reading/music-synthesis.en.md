@@ -146,7 +146,7 @@ Standard\assert(channels = 1 && notes = 1 && start = 0 && duration = 500)
 audio.TinySoundFont\tml_free(first)
 ```
 
-One channel, one note and 500 ms describe the score, not audio samples.
+The checks concern events. The list has one channel and one note, starting at time 0 with a duration of 500 milliseconds. That interval at 48,000 [frames per second](../read.html?doc=html/reading/digital-audio.en.md&lang=en#reading-content) would occupy 24,000 frames. To obtain that count we had to choose a sample rate separately.
 
 Full example: [more\_systems\_midi\_note\_duration.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_midi_note_duration.lm3&lang=en#line-21).
 

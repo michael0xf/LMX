@@ -842,7 +842,7 @@
       for (const image of section.querySelectorAll("img")) {
         const url = new URL(image.getAttribute("src"), source);
         if (key === "commander") image.classList.add("commander-figure");
-        if (/\/reading\/images\/[^/]+\.svg$/i.test(url.pathname)) {
+        if (/\/(?:reading\/images|figures)\/[^/]+\.svg$/i.test(url.pathname)) {
           // Cancel the relative src from innerHTML before the first paint can
           // commit a 0-height box, then restore after the size is known.
           image.removeAttribute("src");

@@ -229,9 +229,11 @@ INI organises named settings into sections while remaining directly editable as 
 [syntax comprising key–value pairs organized in sections…](https://en.wikipedia.org/wiki/INI_file#:~:text=An%20INI%20file%20is%20a%20configuration%20file).
 
 
-## Successful parsing is not acceptance
+## Which value will the program accept?
 
-A parser reads the file according to syntax rules; parsing is that reading process. The application then checks types, ranges and relationships between settings. An integer is a whole number and a string is text: 10 and "10" may need different treatment. Even integer 10 says nothing about seconds or retry counts without the application’s agreement. An error should name the field, position and expected condition. Platform-agnostic in the next passage means usable on different platforms; identical text still needs consistent interpretation rules.
+A parser checks how a setting is written. The application then works out its meaning. For instance, `volume = 10` might yield an integer or a string of two digits. The term platform-agnostic below refers to the portability of the format itself.
+
+Choose a volume scale of 0 to 100. On reading `volume = 101`, the program can now point to the setting and explain the error. Those same three digits could make a perfectly good button label.
 
 <a id="reading-connection-patterns-parsing"></a>
 
@@ -254,6 +256,15 @@ The format trades structural ambition for straightforward reading and parsing of
 > INI is human-readable and simple to parse
 
 [INI is human-readable and simple to parse…](https://en.wikipedia.org/wiki/INI_file#:~:text=Besides%20Windows%20software%2C%20platform-agnostic%20software).
+
+
+<a id="reading-quote-4"></a>
+
+> always storing them internally as strings
+
+[always storing them…](https://docs.python.org/3/library/configparser.html#:~:text=always%20storing%20them%20internally%20as%20strings).
+
+This is how Python’s `ConfigParser` reads INI values. For `mute = false`, converting a nonempty string with `bool("false")` yields `True`. The `getboolean` method understands the word `false` in the file. When [reading a setting](../read.html?doc=html/operators/document-config.en.md&lang=en#purpose-lookup), check both the value and how it was obtained.
 
 
 ## Several sources produce one value
@@ -578,6 +589,10 @@ Sources, translations and rights
 
 3. TOML v1.0.0 — Key/Value Pair — [Unspecified values are invalid…](https://toml.io/en/v1.0.0#keyvalue-pair).
 
+<a id="reading-source-4"></a>
+
+4. Python — ConfigParser, Supported Datatypes — [always storing them…](https://docs.python.org/3/library/configparser.html#:~:text=always%20storing%20them%20internally%20as%20strings).
+
 <details>
 <summary>Related materials (192)</summary>
 
@@ -780,5 +795,7 @@ Sources, translations and rights
 Wikipedia contributors: [INI file — contributors and revision history](https://en.wikipedia.org/wiki/INI_file?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 TOML authors and contributors: [TOML v1.0.0 — Key/Value Pair](https://toml.io/en/v1.0.0). [Source terms](https://toml.io/en/v1.0.0#keyvalue-pair).
+
+Python Software Foundation: [Python — ConfigParser, Supported Datatypes](https://docs.python.org/3/library/configparser.html). [Source terms](https://docs.python.org/3/license.html).
 
 This page's text, translations and illustrations were created for LMX and are available under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). When redistributing, credit this page, link the licence and identify your changes.

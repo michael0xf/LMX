@@ -537,21 +537,15 @@ Cursor — объект последовательного обхода result s
 
 <a id="reading-example-document-database-find"></a>
 
-### Описать query и получить cursor
+### Задать запрос и получить курсор
 
-Client обращается к MongoDB на этом компьютере (`127.0.0.1`), выбирает collection `moons` в базе `sky` и передаёт пустой filter, без условий отбора. Последние `0` не добавляют настройки.
+Драйвер MongoDB уже инициализирован. В базе `sky` открыли коллекцию `moons` и проверили полученную переменную `collection`. Подготовили пустой фильтр `filter`, который пропускает все документы. Для результата заранее отвели место `cursor` типа `@mongoc_cursor_t`.
 
 ```lmx
-db.document\mongo_c_driver\mongoc_init()
-client := db.document\mongo_c_driver\mongoc_client_new("mongodb://127.0.0.1")
-dbName :[]char "sky\0"
-collName :[]char "moons\0"
-collection := db.document\mongo_c_driver\mongoc_client_get_collection(client @dbName[0] @collName[0])
-filter := document.bson\mongo_c_driver\bson_new()
-db.document\mongo_c_driver\mongoc_collection_find_with_opts(collection filter 0 0)
+cursor := db.document\mongo_c_driver\mongoc_collection_find_with_opts(collection filter 0 0)
 ```
 
-После проверок получается cursor. Его создание ещё не означает завершённый запрос: данные и возможная ошибка могут прийти при дальнейшем обходе.
+Два нуля оставляют дополнительные параметры и настройки чтения по умолчанию. Результат вызова — курсор `cursor`. Чтобы получить первый документ, нужно продвинуть курсор. Именно тогда может обнаружиться ошибка запроса. Пока курсор нужен, оставьте клиент открытым. По окончании обхода освободите курсор вызовом `mongoc_cursor_destroy`.
 
 <a id="reading-figure-4"></a>
 
@@ -561,7 +555,7 @@ db.document\mongo_c_driver\mongoc_collection_find_with_opts(collection filter 0 
 
 <a id="reading-example-document-database-next"></a>
 
-### Получить следующий document
+### Прочитать следующий документ
 
 `cursor` уже создан. `documentOut` получает borrowed pointer — временную ссылку на текущий document, памятью которого управляет driver.
 
@@ -599,7 +593,9 @@ error :document.bson\mongo_c_driver\bson_error_t
 db.document\mongo_c_driver\mongoc_cursor_error(cursor @error)
 ```
 
-Если ошибки нет, результаты закончились. Если она есть, запрос не завершился нормально: уже прочитанные documents не доказывают полноту набора.
+Пусть [курсор](../read.html?doc=html/operators/db-document.ru.md&lang=ru#purpose-cursor) сразу вернул `false` при попытке прочитать первый документ. Если `mongoc_cursor_error` тоже вернёт `false`, выборка пуста. При `true` причину отказа ищем в `error`.
+
+Та же проверка нужна после десятого документа. При ошибке уже полученные десять записей могут оказаться лишь частью ответа.
 
 <a id="reading-figure-6"></a>
 

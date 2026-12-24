@@ -250,7 +250,9 @@ digest :[32]uchar
 crypto.libsodium\crypto_generichash(@digest[0] 32 @message[0] 4 @hashKey[0] 32)
 ```
 
-This is keyed BLAKE2b through the generic-hash API. Key, algorithm and output size belong to this call’s contract and do not substitute for another MAC’s parameters.
+Follow the arguments to `crypto_generichash`. The first 32 specifies the size of `digest`, 4 the length of `message` and the second 32 the length of `hashKey`. The two equal numbers refer to different [arrays](../read.html?doc=html/LMX_semantics.en.md&lang=en#arrays).
+
+This call uses keyed BLAKE2b. A different message authentication algorithm may have its own requirements on key and output size.
 
 <a id="reading-figure-6"></a>
 

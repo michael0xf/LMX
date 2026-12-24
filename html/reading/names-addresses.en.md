@@ -233,7 +233,7 @@ written :[64]char
 net.dns\cares\ares_inet_ntop(family @address[0] @written[0] 64)
 ```
 
-Check the call result before reading the text. A formatter, a function that writes a value as text, may choose a shorter spelling of the same address; it creates no new domain name.
+After a successful [conversion to text](../read.html?doc=html/operators/net-dns.en.md&lang=en#purpose-addresses) we may get `::1`. The spelling `0:0:0:0:0:0:0:1` represents the same 16 address bytes. Parse both strings and compare the resulting arrays. This check needs no lookup of a host name.
 
 <a id="reading-figure-5"></a>
 
@@ -255,17 +255,15 @@ For an [asynchronous operation](../read.html?doc=html/reading/events-async.en.md
 
 ### Request addresses for a name
 
-After initialising `channel`, the c-ares object managing queries, pass the name `example.org` and service `443`, the requested port number. `hints` supplies lookup preferences; prepare the callback and its context beforehand.
+Start with an open c-ares channel, `channel`, and look up addresses for `example.org` on port 443. Supply lookup preferences in `hints`. Prepare the callback function and its `context` data before making the call.
 
 ```lmx
-channel :@net.dns\cares\ares_channel_t
-net.dns\cares\ares_init(@channel)
 node :[]char "example.org\0"
 service :[]char "443\0"
 net.dns\cares\ares_getaddrinfo(channel @node[0] @service[0] hints callback context)
 ```
 
-The callback may run immediately or during later channel servicing. It receives lookup results or an error; a successful list may contain several addresses.
+The callback can run immediately or later when the channel processes events. It receives a list of addresses or an error.
 
 <a id="reading-figure-6"></a>
 

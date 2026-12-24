@@ -121,7 +121,7 @@ HDF5 и netCDF — форматы и libraries для хранения подо�
 перевод [HDF является self-describing: приложение может интерпретировать структуру и…](https://en.wikipedia.org/wiki/Hierarchical_Data_Format#:~:text=HDF%20is%20self-describing%2C%20allowing%20an%20application%20to%20interpret).
 
 
-## Зачем делить большой массив на chunks
+## Зачем делить большой массив на блоки
 
 Chunking разбивает dataset на chunks, части, которые хранятся и могут сжиматься отдельно. Чтобы показать один пространственный слой, не обязательно читать весь эксперимент. Но ради маленького выбранного участка иногда приходится загрузить и восстановить из сжатого вида целый chunk.
 
@@ -191,7 +191,7 @@ Variable в netCDF — именованный array, привязанный к d
 
 <a id="reading-example-scientific-arrays-variable"></a>
 
-### Найти variable по имени
+### Найти переменную по имени
 
 Открывается `readings.nc` для чтения. По имени `temperature` ищется variable, а `variable_out` принимает её identifier.
 
@@ -229,7 +229,9 @@ output :[6]double
 document.netcdf\netcdf\nc_get_vara_double(file_id variable_id @start[0] @count[0] @output[0])
 ```
 
-После успешных вызовов получен слой с time index `2`: две строки и три столбца. Чтение участка не преобразует units и само не отбрасывает missing-value markers.
+Начало `[2,0,0]` выбирает третий момент времени при счёте с нуля. Размер участка `[1,2,3]` даёт `1 × 2 × 3 = 6` значений. Первая точка слоя имеет [индексы](../read.html?doc=html/LMX_semantics.ru.md&lang=ru#arrays) `[2,0,0]`, последняя — `[2,1,2]`.
+
+После чтения ещё предстоит разобрать единицы измерения и принятые в файле обозначения пропусков.
 
 <a id="reading-figure-5"></a>
 
@@ -237,7 +239,7 @@ document.netcdf\netcdf\nc_get_vara_double(file_id variable_id @start[0] @count[0
 
 Произведение count равно шести; time dimension выбирает один слой.
 
-## Как сохранить общий договор между программами
+## Как две программы понимают один файл
 
 В модели netCDF variables связаны с dimensions и attributes, описательными свойствами; некоторые форматы netCDF используют HDF5 для хранения. Эти понятия согласуют до передачи файла другой программе.
 
@@ -253,7 +255,7 @@ Parallel I/O — совместное чтение или запись неск�
 
 <a id="reading-example-scientific-arrays-close"></a>
 
-### Закрыть dataset после чтения
+### Закрыть набор данных после чтения
 
 Когда чтение закончено, открытый `file_id` закрывается. Этот фрагмент показывает начало и конец срока доступа к файлу.
 

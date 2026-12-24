@@ -847,13 +847,24 @@ Related collection contracts vary whether one key has several values and whether
 
 ## Does order matter?
 
-A hash table generally does not promise traversal in increasing key order. An ordered tree, a tree maintaining ordering relationships, is useful for neighboring values or ranges. An iterator records a traversal position and can advance from it. Growth may move elements or rebuild links, so the caller needs to know whether iterators and addresses survive a change. A stored key cannot be silently changed: its position may have been selected using the old value.
+Suppose we added South, North and West gates in that order. A name lets us look up one particular gate. To ask what follows North in an alphabetical index, an ordered tree, which keeps the keys in a defined order, can help. A construction log calls for yet another order, the order of insertion.
+
+An iterator records the current position in a traversal and lets us move forward. As a [table](../read.html?doc=html/operators/seq.en.md&lang=en#purpose-hash) grows, records may move. We need to know whether an iterator and a record address remain valid. If the key itself changes, the record must be placed where a lookup will now find it.
 
 <a id="reading-figure-3"></a>
 
 ![Key order makes a range visible](images/maps-hashes-3.en.svg)
 
 In this ordered tree, left keys are smaller than their parent and right keys are larger. The selected range yields 20, 30, 40, 50: key neighbourhood has a meaning that an ordinary hash table need not promise.
+
+<a id="reading-quote-4"></a>
+
+> Dictionaries preserve insertion order.
+
+[Dictionaries preserve insertion…](https://docs.python.org/3/builtins/stdtypes.html#:~:text=Dictionaries%20preserve%20insertion%20order.).
+
+Python makes this promise for its `dict` type. Change the height of South gate and it stays first. Delete its entry and insert it again, and South comes last. An [ordered query result](../read.html?doc=html/reading/sql.en.md&lang=en#reading-content) calls for a separate ordering rule.
+
 
 ## The calculation must be repeatable
 
@@ -1868,6 +1879,10 @@ Sources, translations and rights
 
 3. xxHash — Choosing a variant — [All variants are stable…](https://xxhash.com/#choosing-a-variant).
 
+<a id="reading-source-4"></a>
+
+4. Python — Mapping Types, dict — [Dictionaries preserve insertion…](https://docs.python.org/3/builtins/stdtypes.html#:~:text=Dictionaries%20preserve%20insertion%20order.).
+
 <details>
 <summary>Related materials (734)</summary>
 
@@ -2612,5 +2627,7 @@ Sources, translations and rights
 Wikipedia contributors: [Associative array — contributors and revision history](https://en.wikipedia.org/wiki/Associative_array?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 Yann Collet and xxHash contributors: [xxHash — Choosing a variant](https://xxhash.com/). [Source terms](https://xxhash.com/#choosing-a-variant).
+
+Python Software Foundation: [Python — Mapping Types, dict](https://docs.python.org/3/builtins/stdtypes.html). [Source terms](https://docs.python.org/3/license.html).
 
 This page's text, translations and illustrations were created for LMX and are available under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). When redistributing, credit this page, link the licence and identify your changes.

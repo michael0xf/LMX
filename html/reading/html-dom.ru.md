@@ -682,7 +682,7 @@ DOM задаёт путь события по элементам, а [event loop
 
 Вложенные рамки показывают Document, Panel и Button. Event начинается на Button и может пройти через предков; поэтому handler на окружающем узле может реагировать на действие внутри него.
 
-## Source text и дерево не совпадают построчно
+## Почему строки исходного текста не совпадают с узлами дерева
 
 HTML parser строит дерево по правилам языка, включая допустимые пропуски tags и восстановление структуры. Implied element — элемент, который возникает из этих правил, хотя его tag не был явно написан. Siblings — nodes с одним parent. В примере два li становятся siblings внутри ul: начало второго li завершает первый. Tree order обходит parent перед его children, потомками, и проходит одну ветвь в глубину перед следующей. C string хранит вход до NUL, нулевого byte; enum — именованный числовой код, которым Gumbo обозначает распознанный tag.
 
@@ -691,6 +691,8 @@ HTML parser строит дерево по правилам языка, вклю
 > Tree order — обход дерева в глубину с посещением parent перед children.
 
 перевод [Tree order — обход дерева в глубину с…](https://dom.spec.whatwg.org/#trees).
+
+Пусть внутри `article` идут `h1` и `p`, а внутри `h1` — `em`. При [обходе дерева](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru#reading-content) выпишем только элементы. Получится `article, h1, em, p`. Мы закончили заголовок со всем его содержимым, прежде чем перейти к абзацу.
 
 
 <a id="reading-example-html-dom-html-tree"></a>
@@ -714,7 +716,7 @@ HTML правила закрывают первый li перед вторым.
 
 <a id="reading-example-html-dom-tag"></a>
 
-### Распознать имя HTML tag
+### Распознать имя тега HTML
 
 name — NUL-terminated C string li.
 
@@ -737,7 +739,7 @@ Gumbo возвращает результат разбора HTML, а не по�
 
 <a id="reading-example-html-dom-tree-lifetime"></a>
 
-### Закончить работу с HTML tree
+### Освободить дерево HTML
 
 output — ранее возвращённый GumboOutput; options указывает на те же default options, с которыми выполнялся gumbo_parse.
 

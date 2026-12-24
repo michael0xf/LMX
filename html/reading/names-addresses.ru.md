@@ -180,7 +180,7 @@ TTL ограничивает повторное использование от�
 
 Вопрос адресован группе соседних устройств внутри локальной сети. Показан один ответ подходящего устройства; это иной маршрут, чем запрос обычному DNS resolver, и сам ответ ещё не доказывает личность участника.
 
-## Какая часть ссылки отправляется в DNS
+## Какая часть ссылки попадает в запрос DNS
 
 URI, Uniform Resource Identifier, — структурированная запись, обозначающая ресурс. В `https://moon.example/tiles?id=3#layer` часть `https` — scheme, способ обращения; `moon.example` — host, имя сетевого участника; `/tiles` — path, путь ресурса; `id=3` — query, параметры запроса; `layer` — fragment, указание места внутри результата. DNS получает имя host, а не всю ссылку. [Части URI](https://www.rfc-editor.org/rfc/rfc3986.html#section-3).
 
@@ -199,7 +199,7 @@ URI, Uniform Resource Identifier, — структурированная зап�
 
 <a id="reading-example-names-addresses-parse-address"></a>
 
-### Прочитать literal IPv6 address
+### Прочитать адрес IPv6 из строки
 
 `literal` — строка `::1`, завершённая нулевым байтом, как требует C API. `address` вмещает 16 bytes, а `family` содержит значение `AF_INET6` для выбранной платформы.
 
@@ -219,7 +219,7 @@ IPv6 address имеет фиксированный binary size, хотя дли�
 
 <a id="reading-example-names-addresses-format-address"></a>
 
-### Вернуть address в текстовую форму
+### Преобразовать адрес обратно в текст
 
 `address` содержит 16 bytes адреса `::1`; `written` предоставляет 64 bytes для текста. `family` снова указывает `AF_INET6`.
 
@@ -229,7 +229,7 @@ written :[64]char
 net.dns\cares\ares_inet_ntop(family @address[0] @written[0] 64)
 ```
 
-Сначала проверяется результат вызова, затем читается текст. Formatter — функция записи значения в текст — может выбрать короткое написание того же адреса; нового domain name при этом не появляется.
+После успешной [записи адреса в текст](../read.html?doc=html/operators/net-dns.ru.md&lang=ru#purpose-addresses) можно получить `::1`. У строки `0:0:0:0:0:0:0:1` те же 16 байтов адреса. Прочитайте обе записи обратно и сравните полученные массивы. Обращаться за именем узла для такой проверки не требуется.
 
 <a id="reading-figure-5"></a>
 
@@ -249,19 +249,17 @@ net.dns\cares\ares_inet_ntop(family @address[0] @written[0] 64)
 
 <a id="reading-example-names-addresses-resolve"></a>
 
-### Запросить addresses для name
+### Найти адреса узла по имени
 
-После инициализации `channel`, объекта c-ares для запросов, передаются имя `example.org` и service `443`, номер нужного port. `hints` задаёт условия поиска; callback и его context готовят заранее.
+Возьмём открытый канал `channel` библиотеки c-ares и попросим найти адреса `example.org` для порта 443. В `hints` зададим условия поиска. Заранее подготовим функцию обратного вызова `callback` и данные `context`, с которыми она будет работать.
 
 ```lmx
-channel :@net.dns\cares\ares_channel_t
-net.dns\cares\ares_init(@channel)
 node :[]char "example.org\0"
 service :[]char "443\0"
 net.dns\cares\ares_getaddrinfo(channel @node[0] @service[0] hints callback context)
 ```
 
-Callback может сработать сразу или при последующем обслуживании channel. Он получает результат поиска либо ошибку; при успехе список может содержать несколько адресов.
+Функция обратного вызова может получить ответ сразу или позже, при обработке событий канала. Она получит список адресов либо сообщение об ошибке.
 
 <a id="reading-figure-6"></a>
 

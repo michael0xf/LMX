@@ -247,7 +247,9 @@ registers :[2]uint16_t
 net.modbus\nanomodbus\nmbs_read_holding_registers(@device 10 2 @registers[0])
 ```
 
-Read the array after a successful result. In this teaching register map, the first entry is count and the second capacity; a real device needs its own value map.
+The call [reads two registers](../read.html?doc=html/operators/net-modbus.en.md&lang=en#purpose-read) starting at address 10. The array starts at index zero. So `registers[0]` corresponds to address 10 and `registers[1]` to address 11.
+
+In our example map these are the occupied places (count) and total places (capacity). Readings of 7 and 10 leave three places free. An actual device defines the meanings in its own map.
 
 <a id="reading-figure-4"></a>
 

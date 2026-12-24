@@ -657,7 +657,11 @@ The screen shows one letter é, while a program may count one text unit, two num
 
 ## A character, its number and its drawing
 
-Unicode is a standard for encoding characters from different writing systems. A code point is a numeric position in its code space; text uses these numbers to identify characters. An encoding specifies their storage: UTF-8 uses byte sequences, while UTF-16 uses 16-bit code units, its storage units. A font supplies character drawings without changing the codes. A grapheme cluster groups code points into a unit for user-facing processing, such as e followed by a combining acute accent stored separately. In the passage, repertoire means a character collection and scripts means writing systems.
+In `café` we can write `é` with a single number, `U+00E9`. We can also use two, `U+0065` for `e` and `U+0301` for the accent over the preceding letter (combining acute accent). All three numbers come from Unicode, a shared standard for characters across writing systems. A numbered position in it is a code point. The passage below calls the set of characters a repertoire and the writing systems scripts.
+
+An encoding specifies how to store a number in memory. Its basic unit of storage is a code unit. In UTF-8 this is one byte, in UTF-16 it is 16 bits. In UTF-8 the first spelling of `é` takes two bytes, `C3 A9`, and the second takes three, `65 CC 81`. These numbers are in hexadecimal.
+
+When we press an arrow key, we usually expect the cursor to cross the whole letter in one step. A grapheme cluster groups code points for operations like this. A font helps decide [how to draw that letter](../read.html?doc=html/reading/fonts.en.md&lang=en#reading-content).
 
 <a id="reading-figure-1"></a>
 
@@ -763,6 +767,8 @@ For [embeddings, numerical text representations](../read.html?doc=html/reading/e
 > The process of boundary determination is also called segmentation.
 
 [The process of boundary determination is also called…](https://www.unicode.org/reports/tr29/#Introduction).
+
+Put both spellings of `é` in a [dictionary](../read.html?doc=html/reading/maps-hashes.en.md&lang=en#reading-content). Byte comparison gives two keys. If the keys should match, [normalize them](../read.html?doc=html/operators/text-unicode.en.md&lang=en#purpose-normalization) both when storing and when looking up a name. We can still display the name as it was typed.
 
 
 <a id="reading-example-unicode-text-validate"></a>

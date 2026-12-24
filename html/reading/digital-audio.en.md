@@ -359,7 +359,7 @@ All illustrated blocks have equal duration, and the new sound is at the queue's 
 
 <a id="reading-example-digital-audio-lmx-1"></a>
 
-### Four mono frames
+### How much space do four mono frames take?
 
 The WAV writer is configured for mono PCM16 at an 8000 Hz sample rate. Four values [−1000,0,1000,2000] are ready to write.
 
@@ -373,7 +373,7 @@ Standard\assert(audio.dr_wav\drwav_read_pcm_frames_s16(@reader 4 @restored[0]) =
 Standard\assert(Standard\memcmp(@samples[0] @restored[0] 8) = 0)
 ```
 
-Four frames occupy eight PCM bytes, excluding the WAV header.
+At 8000 frames per second, four frames last `4 / 8000 = 0.0005` seconds, or half a millisecond. Each frame holds one 16-bit sample. That is why the last comparison covers `4 × 2 = 8` bytes. The [WAV file](../read.html?doc=html/reading/audio-formats.en.md&lang=en#reading-content) header lies outside that comparison.
 
 Full example: [more\_systems\_wav\_memory.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_wav_memory.lm3&lang=en#line-19).
 
@@ -382,6 +382,28 @@ Full example: [more\_systems\_wav\_memory.lm3](../read.html?doc=docs%2Fcore_cata
 ![Four mono frames](images/digital-audio-4.en.svg)
 
 Four frames occupy eight PCM bytes, excluding the WAV header.
+
+<a id="reading-example-measure-digital-audio"></a>
+
+### How much time is in the buffer?
+
+A device plays 48,000 audio frames per second. Queue 480 frames, each containing both stereo channels.
+
+```lmx
+rate :int 48000
+frames :int 480
+return: frames * 1000 / rate
+```
+
+The buffer lasts 10 milliseconds.
+
+Full example: [reading\_measurements.lm2](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Freading_measurements.lm2&lang=en#line-8).
+
+<a id="reading-figure-7"></a>
+
+![Four equal batches of 120 frames](images/digital-audio-7.en.svg)
+
+The bottom row shows elapsed milliseconds at the end of each batch. The next buffer must be ready by the ten-millisecond mark.
 
 ## A frame groups channels at one instant
 

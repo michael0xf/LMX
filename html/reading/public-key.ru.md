@@ -124,7 +124,7 @@ Key agreement — согласование ключевого материала
 перевод [Diffie–Hellman key exchange, или DH, — математический способ…](https://en.wikipedia.org/wiki/Diffie%E2%80%93Hellman_key_exchange#:~:text=Diffie%E2%80%93Hellman%20%28DH%29%20key%20exchange%20is%20a%20mathematical%20method).
 
 
-## Какая задача у signature
+## Для чего нужна цифровая подпись
 
 Digital signature — подпись данных — создаётся с private key и проверяется соответствующим public key. Сообщение при этом может оставаться открытым. Например, получатель программы может проверить, что её bytes соответствуют подписи с заранее доверенным ключом издателя.
 
@@ -147,7 +147,7 @@ Digital signature — подпись данных — создаётся с priv
 перевод [Традиционно защищённый encrypted exchange требовал предварительно обменяться keys…](https://en.wikipedia.org/wiki/Diffie%E2%80%93Hellman_key_exchange#:~:text=Traditionally%2C%20secure%20encrypted%20communication%20between%20two%20parties).
 
 
-## Назначение и формат хранятся вместе с key
+## Почему важны назначение и формат ключа
 
 Encoding — способ записи ключа в bytes — входит в договор API. Два блока одной длины могут предназначаться для разных операций. Поэтому рядом с ключом сохраняют имя схемы и роль: например, key agreement или signing, создание signature.
 
@@ -167,7 +167,7 @@ Encoding — способ записи ключа в bytes — входит в �
 
 Два блока одинаковой длины снабжены разными назначениями и передаются соответствующим операциям. Совпадение числа bytes не делает ключи взаимозаменяемыми: encoding, параметры и проверки задаются каждым API.
 
-## Что именно проверяет verify
+## Что можно узнать при проверке подписи
 
 Detached signature хранится отдельно от message. Получатель передаёт в verify её bytes, точное сообщение и public key. Если изменить encoding текста или newline, запись окончания строки, вход уже будет другим. Поэтому подписывается и передаётся определённая последовательность bytes, а не только её внешний вид.
 
@@ -194,7 +194,7 @@ Detached signature хранится отдельно от message. Получа�
 
 <a id="reading-example-public-key-keypair"></a>
 
-### Получить Ed25519 keypair из secret seed
+### Получить пару ключей Ed25519 из секретного начального значения
 
 Это воспроизводимый учебный keypair: seed заполняется `0..31`. Места для результата имеют размеры Ed25519 API: publicKey — 32 bytes, secretKey — 64.
 
@@ -220,7 +220,7 @@ crypto.libsodium\crypto_sign_seed_keypair(@publicKey[0] @secretKey[0] @seed[0])
 
 <a id="reading-example-public-key-sign"></a>
 
-### Подписать bytes без изменения message
+### Сохранить подпись отдельно от сообщения
 
 `message` — четыре bytes `Moon`; `signature` вмещает 64 bytes. `secretKey` должен быть ранее созданным Ed25519 secret key.
 
@@ -239,7 +239,7 @@ crypto.libsodium\crypto_sign_detached(@signature[0] @signatureSize @message[0] 4
 
 Message остаётся открытым; signature добавляет проверяемую связь с key.
 
-## Как обновлять ключи без потери договора
+## Как согласовать смену ключей
 
 Key lifecycle — порядок хранения, использования и замены — продолжается после создания пары. Private key и seed доступны только тем операциям, которым они нужны. Public key можно распространять, но получателю важно знать, какой ключ действителен для выбранной задачи.
 
@@ -247,7 +247,7 @@ Key lifecycle — порядок хранения, использования и
 
 <a id="reading-example-public-key-verify"></a>
 
-### Проверить signature доверенным public key
+### Проверить подпись доверенным открытым ключом
 
 Учебный фрагмент создаёт пару из seed `0..31`, подписывает `Moon` и передаёт signature, исходные bytes и publicKey в verify.
 
@@ -268,7 +268,9 @@ crypto.libsodium\crypto_sign_detached(@signature[0] @signatureSize @message[0] 4
 crypto.libsodium\crypto_sign_verify_detached(@signature[0] @message[0] 4 @publicKey[0])
 ```
 
-Результат `0` означает успешную проверку этих bytes с данным key. Связь key с нужным владельцем приложение устанавливает отдельно.
+В `message` четыре байта, от `77` до последнего `110`. И при подписании, и при проверке передана длина 4. Подпись хранится отдельно, так что [длина сообщения](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru#reading-content) остаётся прежней.
+
+Нулевой результат последнего вызова означает успешную проверку этих байтов с данным ключом. Связь ключа с нужным владельцем приложение устанавливает отдельно.
 
 <a id="reading-figure-6"></a>
 

@@ -280,7 +280,11 @@ A reusable loop handles dispatch, while application-specific handlers decide wha
 
 ## Who needs a late result?
 
-The user may close the window before the download finishes. Lifetime, the period an object exists, therefore becomes part of waiting: a late callback must not access a destroyed window. Cancellation means stopping something, but its contract needs precision: does the work stop, or only the use of its result? The queue of pending events needs a limit as well, or fast arrival with slow handling will gradually consume memory. These answers connect an operation’s start to its eventual end.
+The user chooses photo A, then B. B finishes loading first. If both handlers simply replace the picture in the window, the late reply for A takes us back to the previous choice.
+
+Give the requests numbers 7 and 8. The window remembers 8 as its latest choice. When reply 7 arrives, we can keep it for a later visit, but its turn on screen has passed.
+
+What if the user has closed the window? Before using it we must check its [lifetime](../read.html?doc=html/reading/memory.en.md&lang=en#reading-content), the period during which it exists. Cancellation may stop work or merely withdraw interest in the result. Either way the event queue, the list of pending events, needs a limit. Otherwise the sender may fill memory faster than the window can process replies.
 
 <a id="reading-connection-memory"></a>
 
@@ -313,6 +317,15 @@ In Dyad, a stream is a network communication object; dyad_update advances its ev
 > Dyad.c is an asynchronous networking library which aims to be lightweight, portable and easy to use.
 
 [Dyad.c is an asynchronous networking library which aims…](https://github.com/rxi/dyad#dyadc).
+
+
+<a id="reading-quote-4"></a>
+
+> allowing other tasks to run
+
+[allowing other tasks…](https://docs.python.org/3/library/asyncio-task.html#:~:text=allowing%20other%20tasks%20to%20run).
+
+In Python, `await asyncio.sleep(0)` gives other tasks a chance to run. Even with a zero delay, the [window state](../read.html?doc=html/reading/gui.en.md&lang=en#reading-content) can change at this line. Check the request number again on resuming.
 
 
 <a id="reading-example-events-async-turn"></a>
@@ -1245,6 +1258,10 @@ Sources, translations and rights
 
 3. Dyad.c — README — [Dyad.c is an asynchronous networking library which aims…](https://github.com/rxi/dyad#dyadc).
 
+<a id="reading-source-4"></a>
+
+4. Python — asyncio.sleep — [allowing other tasks…](https://docs.python.org/3/library/asyncio-task.html#:~:text=allowing%20other%20tasks%20to%20run).
+
 <details>
 <summary>Related materials (147)</summary>
 
@@ -1402,5 +1419,7 @@ Sources, translations and rights
 Wikipedia contributors: [Event-driven programming — contributors and revision history](https://en.wikipedia.org/wiki/Event-driven_programming?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 rxi and Dyad contributors: [Dyad.c — README](https://github.com/rxi/dyad). [Source terms](https://github.com/rxi/dyad/blob/master/LICENSE).
+
+Python Software Foundation: [Python — asyncio.sleep](https://docs.python.org/3/library/asyncio-task.html). [Source terms](https://docs.python.org/3/license.html).
 
 This page's text, translations and illustrations were created for LMX and are available under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). When redistributing, credit this page, link the licence and identify your changes.

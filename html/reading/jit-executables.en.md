@@ -307,7 +307,9 @@ code.jit\sljit\sljit_generate_code(compiler 0 0)
 code.jit\sljit\sljit_get_generated_code_size(compiler)
 ```
 
-The result is generated-code size in bytes. It differs from input bytecode size and from the size of all temporary compiler structures.
+After successful generation the final call reports the size of the [machine code](../read.html?doc=html/operators/code-jit.en.md&lang=en#purpose-code) in bytes. The two lines requesting function entry and return have no fixed byte count. The size depends in part on the target processor.
+
+The compiler also needs temporary data. Account for [its lifetime](../read.html?doc=html/reading/memory.en.md&lang=en#reading-content) and size separately.
 
 <a id="reading-figure-5"></a>
 

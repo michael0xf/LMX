@@ -477,7 +477,11 @@ A passenger queue, a shelf of numbered boxes and a folder tree organize collecti
 
 ## An index becomes an address
 
-An array is a sequence of equally sized elements in memory. An index specifies an element’s position; its address is calculated from that index and the element size. The quotation also calls this identifier a key, the value used to select an element. A table needs two numbers, a row and a column. An ordered group of numbers is a tuple; the quotation uses index tuple to generalize one position number to several dimensions. A dynamic array can grow: length counts elements, while capacity measures allocated room. Until that room is exhausted, another element fits without moving the whole collection.
+In a simple array, equal-sized elements occupy consecutive locations. Suppose the first starts at address 1000 and each takes four bytes. To reach element 3 we skip three elements. Its address is `1000 + 3 × 4 = 1012`. Counting starts at zero.
+
+A position number is an index. In a table we need both a row and a column. Such an ordered pair is a tuple. In the quotation below a key is whatever selects an element, including a tuple of indices.
+
+A dynamic array can grow. Its length counts the elements in use, its capacity the places available. The difference tells us how many elements we can add [before a possible move](../read.html?doc=html/reading/memory.en.md&lang=en#reading-content). LMX poses a separate question about [what happens when we copy an array](../read.html?doc=html/LMX_semantics.en.md&lang=en#array-copy-reference-example).
 
 <a id="reading-figure-1"></a>
 
@@ -503,9 +507,32 @@ Regular layout turns an index into a location instead of requiring a walk throug
 [can be computed from its index tuple by…](https://en.wikipedia.org/wiki/Array_(data_structure)#:~:text=An%20array%20is%20stored%20such%20that%20the%20position).
 
 
+<a id="reading-example-measure-arrays-lists"></a>
+
+### Why does the third value have index two?
+
+Store the squares of the first five positive integers. Read the third entry.
+
+```lmx
+squares :[]int [1 4 9 16 25]
+return: squares[2]
+```
+
+The value at `squares[2]` is 9. Compare [one element with a slice](../read.html?doc=html/operators/seq.en.md&lang=en#operator-index).
+
+Full example: [reading\_measurements.lm2](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Freading_measurements.lm2&lang=en#line-29).
+
+<a id="reading-figure-7"></a>
+
+![Values above, indices below](images/arrays-lists-7.en.svg)
+
+An index here counts entries skipped from the beginning. The first entry requires no skips, so its index is zero.
+
 ## Links instead of adjacency
 
-A linked list stores elements together with links to their neighbors. A tree stores parent and child relationships, as folders do. Nearby positions in these structures need not be adjacent in memory: access follows links between nodes. A queue specifies an order of work, adding at one end and taking from the other. Its implementation might use a linked list or a ring buffer, an array that wraps from its end to its beginning. The same service order can therefore have different memory layouts.
+The nodes of a linked list can be far apart. A link stored in one node leads to its neighbour. In a tree, links can lead from a parent folder to its children.
+
+A [queue](../read.html?doc=html/operators/seq.en.md&lang=en#purpose-queues) specifies a service order. Whoever arrives first leaves first. Both a linked list and a ring buffer can provide this behaviour. In a ring buffer, the first slot of an array follows its last slot.
 
 <a id="reading-connection-memory"></a>
 
@@ -516,6 +543,15 @@ Choosing between a contiguous array and separate nodes changes [allocation and l
 ![Each element has relationships](images/arrays-lists-2.en.svg)
 
 A tree stores relationships; reaching a node follows links rather than a single array index.
+
+<a id="reading-quote-4"></a>
+
+> from either side of the deque
+
+[from either side…](https://docs.python.org/3/library/collections.html#:~:text=from%20either%20side%20of%20the%20deque).
+
+Python’s double-ended queue, `deque`, lets us choose an end for each operation. Start with A and B, append C on the right and take A from the left. Put A back at the front and we have the original queue with C at the end. A regular queue only needs two of the four operations.
+
 
 ## Arrange now to find later
 
@@ -1490,6 +1526,10 @@ Sources, translations and rights
 
 3. libdivsufsort — Introduction — [libdivsufsort is a software library that implements a…](https://github.com/y-256/libdivsufsort#introduction).
 
+<a id="reading-source-4"></a>
+
+4. Python — collections.deque — [from either side…](https://docs.python.org/3/library/collections.html#:~:text=from%20either%20side%20of%20the%20deque).
+
 <details>
 <summary>Related materials (461)</summary>
 
@@ -1961,5 +2001,7 @@ Sources, translations and rights
 Wikipedia contributors: [Array (data structure) — contributors and revision history](https://en.wikipedia.org/wiki/Array_(data_structure)?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 Yuta Mori and libdivsufsort contributors: [libdivsufsort — Introduction](https://github.com/y-256/libdivsufsort). [Source terms](https://github.com/y-256/libdivsufsort/blob/master/LICENSE).
+
+Python Software Foundation: [Python — collections.deque](https://docs.python.org/3/library/collections.html). [Source terms](https://docs.python.org/3/license.html).
 
 This page's text, translations and illustrations were created for LMX and are available under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). When redistributing, credit this page, link the licence and identify your changes.

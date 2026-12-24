@@ -353,7 +353,9 @@ transfer := net.curl\curl_easy_init()
 net.curl\curl_easy_perform(transfer)
 ```
 
-The easy interface performs a blocking transfer: the calling program waits for the function to return. Afterwards, check CURLcode, HTTP status and response content separately.
+The `perform` call blocks the calling thread until the transfer finishes or fails. If the same thread [handles window events](../read.html?doc=html/reading/events-async.en.md&lang=en#reading-content), the next click may have to wait.
+
+Check three things. Did `CURLcode` report a successful transfer? What status did the server return? What was in the [response](../read.html?doc=html/operators/net-http.en.md&lang=en#purpose-messages) body? With the usual settings we can successfully receive a page with status `404`.
 
 <a id="reading-figure-5"></a>
 

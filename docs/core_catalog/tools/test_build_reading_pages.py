@@ -86,6 +86,31 @@ class ReadingEntryTests(unittest.TestCase):
                     (root / name).write_bytes(data)
                 self.assertEqual(build.entry_pages(root, language), first)
 
+    def test_reading_follows_commander_even_with_a_book_and_two_more_links(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "html").mkdir()
+            for lang in ("en", "ru"):
+                intro = f"html/introduction.{lang}.md"
+                (root / intro).write_text(f"1. [LMX Commander](read.html?doc=commander&lang={lang})\n"
+                                          "2. Book\n3. Author\n4. Repository\n")
+                (root / f"html/operators.{lang}.md").write_text("# Operators\n\nOverview.\n")
+                first = build.entry_pages(root, lang)[intro].decode()
+                self.assertEqual(validation.validate_introduction(first, lang), 1)
+                self.assertIn("\n3. Book\n4. Author\n5. Repository\n", first)
+                (root / intro).write_text(first)
+                self.assertEqual(build.entry_pages(root, lang)[intro].decode(), first)
+                with self.assertRaises(ValueError):
+                    validation.validate_introduction(first + first, lang)
+
+    def test_author_note_follows_the_last_source_and_is_not_quoted(self):
+        quote = checked_quote()
+        quote["note"] = {"en": "A worked example.", "ru": "Разберём пример."}
+        for lang, note in quote["note"].items():
+            text = build.quote_block(quote, 1, lang)
+            self.assertTrue(text.endswith(build.source_url(quote) + ").\n\n" + note + "\n"))
+            self.assertEqual(text.count(note), 1)
+
     def test_each_quote_paragraph_has_its_own_immediate_revision_and_section_link(self):
         quote = checked_quote()
         for language in ("en", "ru"):

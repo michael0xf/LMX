@@ -299,7 +299,7 @@ QR, quick-response code, и Data Matrix — разные форматы двум
 
 <a id="reading-example-barcodes-lmx-1"></a>
 
-### QR version 1 имеет 21 клетку по стороне
+### QR-код первой версии размером 21 × 21
 
 payload содержит текст. Два buffers, области памяти work и code, выделены по qrcodegen_BUFFER_LEN_MAX: один нужен для работы, другой для результата.
 
@@ -323,7 +323,7 @@ if: image.code\qrcodegen_getModule(@code[0] 1 1) != 0 || image.code\qrcodegen_ge
 
 Проверяются размер и несколько modules finder pattern.
 
-## Module и pixel задают разные размеры
+## Чем размер модуля отличается от размера пикселя
 
 Module относится к самому знаку, а pixel — к сетке изображения на экране или в файле. Если каждый module version 1 нарисовать квадратом 4 × 4 pixels, полезная сетка займёт 84 × 84 pixels; quiet zone добавляется вокруг неё. Между modules не нужны отдельные зазоры. Целый масштаб сохраняет ровные границы, тогда как сглаживание и дробное увеличение могут сделать их неоднозначными для камеры. В выдержке Nayuki слово pixel означает клетку самого QR; при выводе она может занимать много экранных pixels.
 
@@ -339,10 +339,12 @@ Module относится к самому знаку, а pixel — к сетке
 
 перевод [Тёмная или светлая клетка символа QR Code…](https://www.nayuki.io/page/qr-code-generator-library#terminology).
 
+Уменьшим масштаб с четырёх до двух [пикселей](../read.html?doc=html/reading/pixels.ru.md&lang=ru#reading-content) на сторону модуля. У кода версии 1 сама сетка без полей займёт `42 × 42` вместо `84 × 84`. При [чтении кода](../read.html?doc=html/operators/image-barcode.ru.md&lang=ru#purpose-decoding) в обоих случаях нужно восстановить одну и ту же сетку из 21 ряда модулей.
+
 
 <a id="reading-example-barcodes-lmx-2"></a>
 
-### Больший payload расширяет QR
+### Как объём данных влияет на размер QR-кода
 
 data и code — разные buffers ёмкостью qrcodegen_BUFFER_LEN_MAX. Только первые 40 bytes data являются сообщением; оставшаяся ёмкость нужна операции encoding.
 
@@ -375,7 +377,7 @@ Data Matrix проходит похожий путь, но по своим пр�
 
 <a id="reading-example-barcodes-lmx-3"></a>
 
-### Та же идея в Data Matrix
+### Как записать сообщение в код Data Matrix
 
 input содержит шесть bytes строки `box-42`. Этот payload теперь записывается по правилам Data Matrix.
 

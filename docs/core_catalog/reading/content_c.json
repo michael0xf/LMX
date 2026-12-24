@@ -3,58 +3,58 @@
   "topics": {
     "video-frames": {
       "intro": {
-        "ru": "Маленькая планета прокатывается по экрану. Player, программа воспроизведения video, должен подготовить изображения и показать каждое в свой момент. Для этого он читает bytes файла, восстанавливает frames — отдельные картинки последовательности — и превращает их данные в pixels экрана. Порядок восстановления и порядок показа могут при этом различаться.",
-        "en": "A small planet rolls across the screen. A player, a video-playback program, must prepare the images and present each at its intended moment. It reads file bytes, reconstructs frames—the sequence’s individual pictures—and turns their data into screen pixels. Reconstruction order and display order may differ."
+        "ru": "Маленькая планета катится по экрану. Остановите запись, и перед вами останется один кадр (frame). По нему видно, где планета находится сейчас. А как узнать, когда показать её на следующем месте?",
+        "en": "A little planet rolls across the screen. Pause the video and you have a single still picture, a frame. It tells you where the planet is. How does the player know when to show it in its next position?"
       },
       "sections": [
         {
           "heading": {
-            "ru": "Frame, frame rate и время",
+            "ru": "Как связан темп показа со временем",
             "en": "Frames, frame rate and time"
           },
           "body": {
-            "ru": "Frame rate задаёт число frames в секунду; fps означает frames per second. При постоянных 25 fps соседние моменты показа разделены 40 ms. Decoder — программа восстановления изображения из сжатых данных — может готовить frames заранее. Время его работы не равно длительности, на которую картинка должна остаться на экране.\n\nPresentation timestamp, или PTS, указывает момент показа конкретного frame на общей шкале времени. При переменном frame rate интервалы различаются, и одной формулы 1 / fps уже недостаточно. Поэтому пример ниже вычисляет только период постоянного темпа. Сам PTS относится к расписанию показа, а не к скорости decoder. [WebCodecs: timestamp](https://www.w3.org/TR/webcodecs/#dom-videoframe-timestamp).",
-            "en": "Frame rate specifies frames per second, abbreviated fps. At a constant twenty-five fps, neighbouring presentation times are forty milliseconds apart. A decoder reconstructs images from compressed data and may prepare frames in advance. Its processing time is not the duration for which an image should remain on screen.\n\nA presentation timestamp, or PTS, specifies when a particular frame should appear on a shared timeline. Variable frame rate has unequal intervals, which a single 1 / fps formula cannot describe. The example below therefore calculates only a constant-rate period. PTS belongs to the presentation schedule, not decoder speed. [WebCodecs: timestamp](https://www.w3.org/TR/webcodecs/#dom-videoframe-timestamp)."
+            "ru": "Частоту кадров (frame rate) измеряют в кадрах в секунду, по-английски frames per second, или fps. При постоянной частоте 25 fps делим секунду на 25 равных частей. Получаем 40 миллисекунд (ms) на кадр. Если первый кадр появился в момент 0, второй появится через 40 ms, третий через 80 ms.\n\nЗа подготовку картинки отвечает декодер (decoder). Допустим, на восстановление второго кадра ушло всего 6 ms. Можно ли сразу показать его? Тогда планета прыгнет вперёд на 34 ms раньше срока.\n\nМомент показа задаёт метка времени (presentation timestamp, PTS). Когда кадры сменяют друг друга через разные промежутки, длительность интервала можно получить, вычитая соседние метки в порядке показа.",
+            "en": "Frame rate counts frames per second (fps). At a constant 25 fps, divide one second into 25 equal parts. Each frame lasts 40 milliseconds (ms). If the first picture appears at time zero, the second appears at 40 ms and the third at 80 ms.\n\nA decoder reconstructs pictures from encoded data. Suppose it takes just 6 ms to prepare the second picture. Should the player show it immediately? The planet would jump ahead 34 ms too soon.\n\nA presentation timestamp (PTS) tells the player when to show a picture. At a variable frame rate, subtract successive timestamps in presentation order to find the interval between them."
           }
         },
         {
           "heading": {
-            "ru": "Reference frame: переиспользовать знакомое",
+            "ru": "Зачем кадру опора",
             "en": "Reference frames: reuse what is already known"
           },
           "body": {
-            "ru": "Соседние картинки часто похожи. Codec — набор правил кодирования и восстановления media — может использовать это сходство: предсказывать участок новой картинки по reference frame, уже восстановленной опорной. Motion vector указывает смещение нужного участка, а residual хранит оставшуюся разницу. После восстановления residual его добавляют к prediction, предсказанию: 24 + 1 даёт 25. В полном codec работают также transforms, смена представления данных, и quantization, округление до выбранной сетки значений; рисунок показывает только финальное сложение. [PL_MPEG: prediction](https://github.com/phoboslab/pl_mpeg/blob/master/pl_mpeg.h#L3286).\n\nОпорная картинка иногда расположена позже по времени показа, поэтому её готовят заранее. В показанной последовательности MPEG I-frame восстанавливается самостоятельно, P-frame использует прошлую опору, B-frame — обе стороны. Display order I0, B1, B2, P3 становится decode order I0, P3, B1, B2. Названия и ограничения зависят от codec; цитата Matroska объясняет общее правило хранения с учётом зависимостей.",
-            "en": "Neighbouring pictures are often similar. A codec—a set of rules for encoding and reconstructing media—can exploit that similarity by predicting a region from a reference frame, a previously reconstructed picture. A motion vector identifies the region’s displacement, while a residual stores the remaining difference. Once reconstructed, the residual is added to the prediction: twenty-four plus one gives twenty-five. A complete codec also uses transforms, changes of representation, and quantization, rounding to a selected value grid; the illustration shows only the final addition. [PL_MPEG: prediction](https://github.com/phoboslab/pl_mpeg/blob/master/pl_mpeg.h#L3286).\n\nA reference picture may occur later in presentation time, so it must be prepared early. In the illustrated MPEG sequence, an I-frame is reconstructed independently, a P-frame uses an earlier reference, and B-frames use both sides. Display order I0, B1, B2, P3 becomes decode order I0, P3, B1, B2. Names and constraints depend on the codec; the Matroska quotation explains the general dependency-aware storage rule."
+            "ru": "Планета сдвинулась, а звёзды на заднем плане остались на месте. При [сжатии](../read.html?doc=html/reading/compression.ru.md&lang=ru#reading-content) можно сослаться на уже восстановленную картинку, опорный кадр (reference frame). Вектор движения (motion vector) указывает, где в ней искать похожий участок.\n\nСовпадение бывает неполным. Если по образцу предсказали значение 24, а получилось 25, достаточно передать поправку +1. Декодер складывает предсказание (prediction) и восстановленную разность (residual). Так выглядит [последний шаг в PL_MPEG](https://github.com/phoboslab/pl_mpeg/blob/master/pl_mpeg.h#L3286).\n\nПравила кодирования и восстановления задаёт кодек (codec). Возьмём четыре кадра MPEG. Первый, I0, можно восстановить самостоятельно. Для P3 хватит I0. Для двух промежуточных кадров B1 и B2 возьмём обе опоры, I0 и P3. Какой кадр декодировать вторым?",
+            "en": "The planet has moved but the stars behind it have stayed put. Video [compression](../read.html?doc=html/reading/compression.en.md&lang=en#reading-content) can use a previously reconstructed picture, called a reference frame. A motion vector tells the decoder where to look in that picture for a similar patch.\n\nThe match need not be perfect. If the patch predicts 24 and the new value is 25, the correction is just +1. The decoder adds the reconstructed difference, called the residual, to the prediction. Here is [that last step in PL_MPEG](https://github.com/phoboslab/pl_mpeg/blob/master/pl_mpeg.h#L3286).\n\nA codec specifies how to encode and reconstruct the pictures. Take four MPEG frames. We can reconstruct I0 independently and predict P3 from I0. For the intervening pictures B1 and B2, use both I0 and P3 as references. Which frame should we decode second?"
           }
         },
         {
           "heading": {
-            "ru": "YCbCr: подробности света и цвета",
+            "ru": "Как записывают яркость и цвет",
             "en": "YCbCr: separate light detail from colour detail"
           },
           "body": {
-            "ru": "Восстановленная картинка тоже может храниться иначе, чем ожидает экран. YCbCr разделяет её на Y′, или luma, и два chroma-компонента, Cb и Cr. Luma описывает яркостную составляющую нелинейно представленного RGB — red, green, blue, — а chroma передаёт цветовые различия. Sample здесь означает одно сохранённое значение компонента. В схеме 4:2:0 участок 2 × 2 содержит четыре luma samples и по одному Cb и Cr: шесть значений вместо двенадцати RGB-компонентов. Экономия достигается уменьшением цветовой детализации.\n\nPlanes — отдельные области значений компонентов — нужно преобразовать в формат вывода с правильными диапазонами. В PL_MPEG Cb = Cr = 128 дают нейтральные цвета; Y = 16 и 235 превращаются в чёрный и почти белый. Stride — расстояние в bytes между началами соседних строк результата. У двух RGB pixels по три bytes оно равно шести. [Microsoft: YUV sampling](https://learn.microsoft.com/en-us/windows/win32/medfound/recommended-8-bit-yuv-formats-for-video-rendering#yuv-sampling).",
-            "en": "A reconstructed picture may still use a representation different from the screen’s. YCbCr separates it into Y′, or luma, and two chroma components, Cb and Cr. Luma describes the brightness-related component of nonlinearly represented RGB—red, green and blue—while chroma carries colour differences. Here a sample is one stored component value. With 4:2:0, a 2 × 2 region contains four luma samples and one each of Cb and Cr: six values instead of twelve RGB components. This saves data by reducing colour detail.\n\nPlanes, separate component-value regions, must be converted to the output format using the correct ranges. In PL_MPEG, Cb = Cr = 128 gives neutral colours; Y = 16 and 235 becomes black and near-white. Stride is the byte distance between the starts of output rows. Two RGB pixels of three bytes each give a stride of six. [Microsoft: YUV sampling](https://learn.microsoft.com/en-us/windows/win32/medfound/recommended-8-bit-yuv-formats-for-video-rendering#yuv-sampling)."
+            "ru": "Цвет каждой точки можно записать тремя числами RGB — долями красного, зелёного и синего. В видео часто используют другую тройку, Y′CbCr. Компонента Y′ (luma) передаёт яркостную деталь, а Cb и Cr (chroma) — различия в цвете.\n\nПосчитаем, сколько чисел нужно для квадрата 2 × 2. В RGB их двенадцать. В [схеме 4:2:0](https://learn.microsoft.com/en-us/windows/win32/medfound/recommended-8-bit-yuv-formats-for-video-rendering#yuv-sampling) все четыре точки сохраняют собственную Y′, но делят одну пару Cb и Cr. Получается шесть чисел. При этом мелкие цветовые подробности могут потеряться.\n\nПеред выводом декодер преобразует компоненты в нужный экрану формат. У [двух соседних пикселей](../read.html?doc=html/reading/pixels.ru.md&lang=ru#reading-content) RGB по три байта на точку. Вплотную они займут шесть байтов. Если каждую строку дополнить двумя байтами до восьми, расстояние между началами строк (stride) станет равным восьми.",
+            "en": "We can describe a point with three RGB values, one for red, one for green and one for blue. Video often uses a different triple, Y′CbCr. Y′ (luma) carries brightness detail. Cb and Cr (chroma) carry colour differences.\n\nHow many numbers describe a two-by-two square? RGB takes twelve. With [4:2:0 sampling](https://learn.microsoft.com/en-us/windows/win32/medfound/recommended-8-bit-yuv-formats-for-video-rendering#yuv-sampling), each point keeps its own Y′ but all four share a single pair of Cb and Cr. That makes six numbers. Fine colour details may be lost.\n\nThe decoder converts these components to the display format. In RGB, [two neighbouring pixels](../read.html?doc=html/reading/pixels.en.md&lang=en#reading-content) take three bytes each, six in all. If the row ends with two padding bytes, the distance between successive row starts, called the stride, is eight bytes."
           }
         },
         {
           "heading": {
-            "ru": "Container хранит вместе, codec восстанавливает",
+            "ru": "Как соединить изображение со звуком",
             "en": "Containers group streams; codecs reconstruct media"
           },
           "body": {
-            "ru": "Откуда decoder узнаёт, какие данные ему предназначены? Container — формат общей упаковки — хранит streams, последовательности media-данных, например video, audio и subtitles, вместе с временем и служебным описанием. Demuxer разделяет упаковку на эти потоки, после чего каждый decoder получает данные своего codec. Track обозначает выбранную дорожку внутри container. [Matroska: container](https://www.matroska.org/what_is_matroska.html#what-is-a-container).\n\nWebM основан на EBML, структурированной записи элементов с идентификаторами и размерами. Поле DocType называет тип документа. Миниатюрный header, заголовок, ниже содержит этот признак; payload поля означает его содержимое. Узнать `webm` ещё не значит проверить весь файл, найти все tracks или восстановить frame. Так же различаются возможности библиотек: PL_MPEG читает MPEG-1 video и MP2 audio в MPEG-PS, а H.264 — другой codec. [PL_MPEG](https://github.com/phoboslab/pl_mpeg#pl_mpeg).",
-            "en": "How does the decoder learn which data belong to it? A container is a shared packaging format for streams, sequences of media data such as video, audio and subtitles, together with timing and descriptive information. A demuxer separates the package into those streams, and each decoder receives data for its codec. A track identifies a particular contained stream. [Matroska: container](https://www.matroska.org/what_is_matroska.html#what-is-a-container).\n\nWebM uses EBML, a structured representation of elements with identifiers and sizes. Its DocType field names the document type. The miniature header below contains that marker; a field’s payload is its contents. Recognizing `webm` does not validate the whole file, locate every track or reconstruct a frame. Library capabilities are similarly distinct: PL_MPEG reads MPEG-1 video and MP2 audio in MPEG-PS, while H.264 is another codec. [PL_MPEG](https://github.com/phoboslab/pl_mpeg#pl_mpeg)."
+            "ru": "У планеты есть и [звуковая дорожка](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru#reading-content). Как совместить удар о землю с нужной картинкой? Изображение и звук хранятся в отдельных дорожках (tracks), а [контейнер](https://www.matroska.org/what_is_matroska.html#what-is-a-container) задаёт способ упаковки дорожек и их привязку к общей шкале времени.\n\nПрограмма разбора контейнера (demuxer) разделяет потоки данных и отправляет каждый своему декодеру. Поэтому полезно различать два вопроса. Как устроен файл? Каким кодеком записано изображение?\n\nВ заголовке WebM есть поле `DocType`. В примере ниже его содержимое — четыре буквы `webm`. По ним можно узнать формат упаковки. Какие именно дорожки лежат внутри, придётся выяснять отдельно.",
+            "en": "The planet also has a [soundtrack](../read.html?doc=html/reading/digital-audio.en.md&lang=en#reading-content). How can we match the thud as it lands to the right picture? Sound and pictures occupy separate tracks. A [container](https://www.matroska.org/what_is_matroska.html#what-is-a-container) specifies how to package those tracks and place them on a common timeline.\n\nA demultiplexer, or demuxer, separates the streams and hands each one to its decoder. Two questions follow. How is the file organised? Which codec was used to encode the pictures?\n\nA WebM header has a field called `DocType`. The example below finds four letters in that field, `webm`. These identify the container format. Discovering the tracks inside it takes another step."
           }
         },
         {
           "heading": {
-            "ru": "Seek: сначала восстановить путь к нужному frame",
+            "ru": "Что нужно для перехода к середине записи",
             "en": "Seeking: reconstruct the route to the target frame"
           },
           "body": {
-            "ru": "Теперь представим переход к середине записи. Seek означает выбор нового момента воспроизведения. Если целевой frame зависит от других, player ищет подходящую точку входа и восстанавливает необходимые frames по пути. Key frame можно восстановить без других frames, хотя настройки codec всё равно должны быть известны. Chunk в цитате WebCodecs — порция закодированных данных. Частые точки входа обычно упрощают seek, но могут уменьшать выигрыш от временного сжатия.\n\nBuffer — временное хранилище — нужен на нескольких этапах: для входных bytes, reference frames и очереди показа. У каждого есть lifetime, время допустимого использования. В PL_MPEG результат plm_decode_video доступен до следующего такого вызова или уничтожения decoder. Чтобы удержать картинку дольше, сохраняют её данные отдельно. Зависимости определяют, что подготовить, PTS — когда показать, а lifetime — как долго можно пользоваться подготовленным результатом. [PL_MPEG: decoding and seeking](https://github.com/phoboslab/pl_mpeg/blob/master/pl_mpeg.h#L424).",
-            "en": "Now imagine jumping into the middle of the recording. Seek means selecting a new playback time. If the target frame depends on others, the player finds a suitable entry point and reconstructs the required frames along the way. A key frame needs no other frames for reconstruction, although codec configuration must still be known. A chunk in the WebCodecs quotation is a portion of encoded data. Frequent entry points usually simplify seeking but may reduce the benefit of temporal compression.\n\nBuffers, temporary stores, serve several stages: incoming bytes, reference frames and the display queue. Each has a lifetime, a period of valid use. In PL_MPEG, a plm_decode_video result remains available until the next such call or decoder destruction. Keeping a picture longer requires retaining its data separately. Dependencies determine what to prepare, PTS when to show it, and lifetime how long the prepared result can be used. [PL_MPEG: decoding and seeking](https://github.com/phoboslab/pl_mpeg/blob/master/pl_mpeg.h#L424)."
+            "ru": "Перетащим ползунок к моменту удара. Такой переход к заданному времени называют seek. Если картинка зависит от соседних, проигрыватель находит более раннюю точку входа и восстанавливает нужную цепочку кадров. Отправной точкой может служить ключевой кадр (key frame). В WebCodecs порцию закодированных данных называют chunk.\n\nДля опорных кадров и очереди показа нужна временная память, буфер (buffer). У каждой картинки есть [срок жизни](../read.html?doc=html/reading/memory.ru.md&lang=ru#reading-content). Например, [PL_MPEG](https://github.com/phoboslab/pl_mpeg/blob/master/pl_mpeg.h#L424) позволяет пользоваться результатом `plm_decode_video` до следующего такого вызова или уничтожения декодера. Чтобы сохранить стоп-кадр на всё время просмотра, скопируйте его данные, пока они доступны.",
+            "en": "Drag the playhead to the instant of impact. This jump to a chosen time is called a seek. If the picture depends on other frames, the player finds an earlier entry point and reconstructs the chain of pictures it needs. A key frame can provide that starting point. In WebCodecs, a chunk is a unit of encoded data.\n\nThe reference frames and the display queue need temporary storage, called a buffer. Each picture has a [lifetime](../read.html?doc=html/reading/memory.en.md&lang=en#reading-content). For example, [PL_MPEG](https://github.com/phoboslab/pl_mpeg/blob/master/pl_mpeg.h#L424) lets you use the result of `plm_decode_video` until the next such call or the destruction of the decoder. To keep a still picture for the rest of the film, copy its data while it is valid."
           }
         }
       ],
@@ -84,7 +84,7 @@
             ]
           },
           "caption": {
-            "ru": "Зелёный объект меняет место между frames. Подписи задают моменты показа при постоянных 25 fps, а не время, затраченное decoder.",
+            "ru": "Зелёная планета меняет положение каждые 40 миллисекунд. По меткам виден темп показа в 25 кадров в секунду. Время работы декодера по ним определить нельзя.",
             "en": "The green object moves between frames. Labels mark presentation times at a constant 25 fps, not time spent decoding."
           },
           "scene": {
@@ -915,7 +915,7 @@
           "variant": "video_seek_decode_path",
           "after_section": 4,
           "title": {
-            "ru": "Путь к нужному frame",
+            "ru": "Путь к нужному кадру",
             "en": "Reconstruct the route to a frame"
           },
           "labels": {
@@ -1026,6 +1026,134 @@
               }
             ]
           }
+        },
+        {
+          "kind": "scene",
+          "variant": "measure_video_frames",
+          "example_id": "measure-video-frames",
+          "after_section": 0,
+          "title": {
+            "ru": "Первый кадр занимает две клетки, второй три",
+            "en": "Two cells for frame A, three for B"
+          },
+          "labels": {
+            "ru": [
+              "A",
+              "B",
+              "20",
+              "40",
+              "60",
+              "80",
+              "100"
+            ],
+            "en": [
+              "A",
+              "B",
+              "20",
+              "40",
+              "60",
+              "80",
+              "100"
+            ]
+          },
+          "caption": {
+            "ru": "Каждая клетка занимает 20 ms. Числа под клетками — время от начала записи до конца интервала.",
+            "en": "Each cell spans 20 ms. The lower row gives elapsed milliseconds at the end of each interval."
+          },
+          "scene": {
+            "elements": [
+              {
+                "op": "box",
+                "x": 0,
+                "y": 0,
+                "w": 96,
+                "h": 76,
+                "fill": 0,
+                "label": 0
+              },
+              {
+                "op": "box",
+                "x": 102,
+                "y": 0,
+                "w": 96,
+                "h": 76,
+                "fill": 0,
+                "label": 0
+              },
+              {
+                "op": "box",
+                "x": 204,
+                "y": 0,
+                "w": 96,
+                "h": 76,
+                "fill": 1,
+                "label": 1
+              },
+              {
+                "op": "box",
+                "x": 306,
+                "y": 0,
+                "w": 96,
+                "h": 76,
+                "fill": 1,
+                "label": 1
+              },
+              {
+                "op": "box",
+                "x": 408,
+                "y": 0,
+                "w": 96,
+                "h": 76,
+                "fill": 1,
+                "label": 1
+              },
+              {
+                "op": "box",
+                "x": 0,
+                "y": 90,
+                "w": 96,
+                "h": 76,
+                "fill": 0,
+                "label": 2
+              },
+              {
+                "op": "box",
+                "x": 102,
+                "y": 90,
+                "w": 96,
+                "h": 76,
+                "fill": 0,
+                "label": 3
+              },
+              {
+                "op": "box",
+                "x": 204,
+                "y": 90,
+                "w": 96,
+                "h": 76,
+                "fill": 1,
+                "label": 4
+              },
+              {
+                "op": "box",
+                "x": 306,
+                "y": 90,
+                "w": 96,
+                "h": 76,
+                "fill": 1,
+                "label": 5
+              },
+              {
+                "op": "box",
+                "x": 408,
+                "y": 90,
+                "w": 96,
+                "h": 76,
+                "fill": 1,
+                "label": 6
+              }
+            ]
+          }
         }
       ],
       "quotes": [
@@ -1040,7 +1168,11 @@
           "author": "Matroska contributors",
           "rights_url": "https://www.matroska.org/license.html",
           "checked_at": "2026-12-15",
-          "after_section": 1
+          "after_section": 1,
+          "note": {
+            "ru": "Итак, вторым нужен P3. Декодер получит I0, P3, B1, B2, а зритель увидит I0, B1, B2, P3.",
+            "en": "Decode P3 second. The decoder receives I0, P3, B1, B2. The audience sees I0, B1, B2, P3."
+          }
         },
         {
           "en": "An encoded chunk that does not depend on any other frames for decoding.",
@@ -1053,24 +1185,46 @@
           "author": "W3C Media Working Group",
           "rights_url": "https://www.w3.org/copyright/software-license-2023/",
           "checked_at": "2026-12-15",
-          "after_section": 4
+          "after_section": 4,
+          "note": {
+            "ru": "Для нашего I0 не понадобятся другие картинки. Параметры кодека всё равно нужны.",
+            "en": "Our I0 needs no other picture. The decoder still needs the codec settings."
+          }
+        },
+        {
+          "en": "the timestamp of the video in microseconds",
+          "ru": "метка времени видео в микросекундах",
+          "title": "VideoFrame: timestamp property",
+          "source_url": "https://developer.mozilla.org/en-US/docs/Web/API/VideoFrame/timestamp",
+          "section_anchor": ":~:text=the%20timestamp%20of%20the%20video%20in%20microseconds",
+          "license": "source-terms",
+          "rights_url": "https://developer.mozilla.org/en-US/docs/MDN/Writing_guidelines/Attrib_copyright_license",
+          "author": "MDN contributors",
+          "checked_at": "2026-12-24",
+          "source_kind": "documentation",
+          "after_section": 0,
+          "label_words": 2,
+          "note": {
+            "ru": "У свойства `VideoFrame.timestamp` единица измерения в тысячу раз мельче миллисекунды. Метки 40 000 и 100 000 дают промежуток 60 000 микросекунд, то есть 60 ms.",
+            "en": "The `VideoFrame.timestamp` unit is one thousandth of a millisecond. Timestamps of 40,000 and 100,000 are 60,000 microseconds apart, or 60 ms."
+          }
         }
       ],
       "examples": [
         {
           "id": "video-frame-period",
           "title": {
-            "ru": "Сколько времени занимает один frame",
+            "ru": "Сколько времени занимает один кадр",
             "en": "How long one frame occupies"
           },
           "lead": {
-            "ru": "player — уже открытый PL_MPEG decoder с доступным заголовком video; его создание и проверка результата остаются в окружающем коде. Этот фрагмент вычисляет период постоянного frame rate.",
-            "en": "player is an already opened PL_MPEG decoder with an available video header; creation and result checks belong to the surrounding code. This fragment computes the period of a constant frame rate."
+            "ru": "Из заголовка уже открытой записи `player` получим её частоту кадров. Как перевести частоту в секунды на кадр?",
+            "en": "Read the frame rate from the header of the recording already open in `player`. How do we convert it to seconds per frame?"
           },
           "code": "fps :double video.pl_mpeg\\plm_get_framerate(player)\nif: fps > 0\n    framePeriod :double 1.0 / fps",
           "explanation": {
-            "ru": "При fps = 25 получаем framePeriod = 0.04 секунды. Проверка защищает деление от нуля; она не измеряет скорость decoder и не заменяет PTS у video с переменным темпом.",
-            "en": "At fps = 25, framePeriod is 0.04 seconds. The check prevents division by zero; it does not measure decoder speed or replace PTS for variable frame rate video."
+            "ru": "При 25 fps получаем 0,04 секунды. Если частота неизвестна и метод вернул нуль, ветвь с делением пропускается.",
+            "en": "At 25 fps the period is 0.04 seconds. If the rate is unknown and the method returns zero, the division is skipped."
           },
           "after_section": 0,
           "sources": [
@@ -1091,16 +1245,16 @@
         {
           "id": "video-ycbcr-rgb",
           "title": {
-            "ru": "Две строки RGB из трёх planes",
+            "ru": "Две строки RGB из трёх компонент",
             "en": "Two RGB rows from three planes"
           },
           "lead": {
-            "ru": "В полном примере frame имеет размер 2 × 2: luma = [16 235 16 235], cb = [128], cr = [128]. Все три planes — отдельные области samples — уже подключены, rgb содержит место для 12 bytes. Ниже только вызов conversion.",
+            "ru": "У кадра `frame` размером 2 × 2 яркостная плоскость содержит четыре значения `[16 235 16 235]`. В каждой цветовой плоскости по одному числу 128. Все три плоскости (planes) подключены к кадру. Для результата `rgb` отведено 12 байтов.",
             "en": "In the full example, frame is 2 × 2: luma = [16 235 16 235], cb = [128], cr = [128]. The three planes, separate sample regions, are already connected, and rgb has space for 12 bytes. Only the conversion call is shown below."
           },
           "code": "stride :int 2 * 3\nvideo.pl_mpeg\\plm_frame_to_rgb(@frame @rgb[0] stride)",
           "explanation": {
-            "ru": "Два pixels по три bytes дают stride = 6. У соседней строки другой адрес, но такой же порядок R, G, B. Исходный пример проверяет все компоненты: чёрный равен 0, почти белый — 254 из-за целочисленной conversion.",
+            "ru": "В строке два пикселя по три байта, поэтому `stride` равен шести. Слева в обеих строках получается чёрный пиксель, справа почти белый. Из-за целочисленного преобразования каждая его компонента равна 254.",
             "en": "Two pixels at three bytes each give stride = 6. The next row starts at another address with the same R, G, B order. The source example checks every component: black is 0 and near-white is 254 because of the integer conversion."
           },
           "after_section": 2,
@@ -1126,16 +1280,16 @@
         {
           "id": "video-webm-header",
           "title": {
-            "ru": "Узнать WebM по DocType",
+            "ru": "По каким байтам узнать WebM",
             "en": "Recognize WebM by DocType"
           },
           "lead": {
-            "ru": "Небольшой самодостаточный header из примера каталога содержит EBML ID и DocType webm. Он показывает, почему первых четырёх bytes недостаточно. В окружающем коде пакет подключён через `import: video.*`.",
-            "en": "The self-contained header from the catalog example includes the EBML ID and DocType webm. It shows why the first four bytes alone are insufficient. The surrounding code imports the package with `import: video.*`."
+            "ru": "WebM хранит элементы с обозначением и размером по правилам EBML (Extensible Binary Meta Language). Первые четыре байта указывают на заголовок EBML. Во второй половине заголовка найдите `119 101 98 109`. Это коды букв `webm`. В примере пакет подключён через `import: video.*`.",
+            "en": "WebM stores elements with identifiers and sizes following EBML (Extensible Binary Meta Language). The first four bytes identify an EBML header. Look for `119 101 98 109` in the rest of the header. These are the codes for `webm`. The surrounding code imports `video.*`."
           },
           "code": "header :[]uchar [0x1a 0x45 0xdf 0xa3 0x87 0x42 0x82 0x84 119 101 98 109]\nfull :int video.nestegg\\nestegg_sniff_webm(@header[0] 12)\nprefix :int video.nestegg\\nestegg_sniff_webm(@header[0] 4)",
           "explanation": {
-            "ru": "Исходный тест ожидает full = 1 и prefix = 0. Это ответ распознавателя заголовка: он ничего не утверждает о числе tracks, длительности, codec или возможности восстановить frame из остального файла.",
+            "ru": "Для полного заголовка ожидается `full = 1`. У первых четырёх байтов ещё нет поля `DocType`, поэтому `prefix = 0`. Сможет ли проигрыватель показать кадр, по одному заголовку не узнать.",
             "en": "The source test expects full = 1 and prefix = 0. This is a header recognizer result: it says nothing about track count, duration, codec or whether the rest of the file yields a decoded frame."
           },
           "after_section": 3,
@@ -1155,6 +1309,30 @@
               "path": "docs/core_catalog/bindings/video.lm2",
               "symbol": "video\\nestegg\\nestegg_sniff_webm",
               "line": 2376
+            }
+          ]
+        },
+        {
+          "id": "measure-video-frames",
+          "title": {
+            "ru": "Когда сменится картинка?",
+            "en": "When does the picture change?"
+          },
+          "lead": {
+            "ru": "Возьмём три метки времени в микросекундах — 0, 40 000 и 100 000. Сколько миллисекунд от второй до третьей?",
+            "en": "Take three timestamps in microseconds, 0, 40,000 and 100,000. How many milliseconds separate the last two?"
+          },
+          "code": "first :int 40000\nsecond :int 100000\nreturn: (second - first) / 1000",
+          "explanation": {
+            "ru": "Второй кадр держится 60 ms.",
+            "en": "The second picture lasts 60 ms."
+          },
+          "after_section": 0,
+          "sources": [
+            {
+              "path": "docs/core_catalog/examples/reading_measurements.lm2",
+              "symbol": "ReadingMeasurements\\FrameGap",
+              "line": 12
             }
           ]
         }

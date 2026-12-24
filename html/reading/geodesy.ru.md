@@ -184,7 +184,7 @@ Quality indicators можно использовать при [sensor fusion —
 
 <a id="reading-example-geodesy-lmx-1"></a>
 
-### Один degree longitude
+### Длина одного градуса на экваторе
 
 earth получает радиус экватора и flattening, меру сплюснутости WGS84 ellipsoid. Выходные double переменные заранее объявлены; координаты заданы в degrees.
 
@@ -195,7 +195,9 @@ Standard\assert(math.fabs(distance - 111319.49079327357) < 1e-6)
 Standard\assert(math.fabs(bearing - 90.0) < 1e-12)
 ```
 
-Изменение longitude на 1° вдоль экватора даёт около 111 319.491 m. Направление 90° соответствует востоку.
+Вдоль экватора результат можно проверить по окружности. Умножим радиус 6 378 137 метров на `2π` и разделим на 360. Получатся те же 111 319,491 метра с округлением до миллиметра. Направление 90° соответствует востоку.
+
+Для другой широты этот расчёт уже не годится. При работе с [геоданными](../read.html?doc=html/reading/geodata.ru.md&lang=ru#reading-content) важно знать, на какой параллели поставлены точки.
 
 Полный пример: [geodesic-equator-roundtrip.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fgeodesic-equator-roundtrip.lm3&lang=ru#line-15).
 
@@ -217,7 +219,7 @@ Standard\assert(math.fabs(bearing - 90.0) < 1e-12)
 
 <a id="reading-example-geodesy-lmx-2"></a>
 
-### Вернуться к конечной точке
+### Как восстановить конечную точку маршрута
 
 Берём distance и bearing, найденные предыдущим inverse calculation, и ту же модель earth.
 
@@ -245,7 +247,7 @@ NMEA sentence — текстовое сообщение навигационно
 
 <a id="reading-example-geodesy-lmx-3"></a>
 
-### Прочитать NMEA coordinates
+### Как прочитать координаты из сообщения NMEA
 
 sentence содержит подготовленное RMC-сообщение со временем 12:35:19 и признаком valid fix.
 

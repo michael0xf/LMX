@@ -1341,7 +1341,7 @@ Standard\assert(net\layers[1]\neurons[0]\output = 7)
 ml.free_network(net)
 ```
 
-The forward pass computes 2 × 3 + 1 = 7. The network’s storage is released after checking.
+The forward pass gives `2 × 3 + 1 = 7`. How can we check the bias on its own? With zero input the product vanishes and the output should be 1. This follows from the [linear activation](../read.html?doc=html/operators/ml.en.md&lang=en#purpose-activation) chosen here. The network’s memory is released after the checks.
 
 Full example: [more\_science\_linear\_neuron.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_linear_neuron.lm3&lang=en#line-11).
 

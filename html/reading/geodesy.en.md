@@ -188,7 +188,7 @@ The numbers on the right contain many digits, while the circle schematically rep
 
 <a id="reading-example-geodesy-lmx-1"></a>
 
-### One degree of longitude
+### The length of one degree on the equator
 
 earth receives the equatorial radius and flattening, the measure of WGS84 ellipsoid flattening. Output double variables are declared; coordinates use degrees.
 
@@ -199,7 +199,9 @@ Standard\assert(math.fabs(distance - 111319.49079327357) < 1e-6)
 Standard\assert(math.fabs(bearing - 90.0) < 1e-12)
 ```
 
-A 1° longitude change along the equator gives about 111,319.491 m. The 90° direction points east.
+On the equator we can check the result using the circumference. Multiply the radius of 6,378,137 metres by `2π` and divide by 360. We get the same 111,319.491 metres rounded to the nearest millimetre. The bearing of 90° means east.
+
+At another latitude this calculation no longer applies. When working with [geographic data](../read.html?doc=html/reading/geodata.en.md&lang=en#reading-content) we need to know which parallel the points lie on.
 
 Full example: [geodesic-equator-roundtrip.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fgeodesic-equator-roundtrip.lm3&lang=en#line-15).
 

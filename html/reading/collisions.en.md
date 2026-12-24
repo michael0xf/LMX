@@ -182,6 +182,28 @@ Pair selection, geometric testing and physical response solve different problems
 [Polygons are…](https://box2d.org/documentation/md_collision.html#:~:text=Polygons%20are%20solid%20and%20never%20hollow).
 
 
+<a id="reading-example-measure-collisions"></a>
+
+### How wide is the overlap?
+
+The left rectangle spans columns 0 to 5 and the right one spans 3 to 7. Exclude each right endpoint. The rectangles have the same vertical extent.
+
+```lmx
+leftEnd :int 5
+rightStart :int 3
+return: leftEnd - rightStart
+```
+
+Columns 3 and 4 belong to both shapes.
+
+Full example: [reading\_measurements.lm2](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Freading_measurements.lm2&lang=en#line-50).
+
+<a id="reading-figure-7"></a>
+
+![Shared columns 3 and 4](images/collisions-7.en.svg)
+
+Move the start of the right rectangle to 5 and the shapes just touch. A further shift gives a negative result indicating a gap.
+
 ## Contact has timing and consequences
 
 Even an exact test of one instant can miss a meeting. A fast ball is before a thin wall in one frame—a scene state for a step—and beyond it in the next. Continuous collision detection considers motion over the interval and seeks a contact between those states. Finding contact still does not choose the response: stopping, sliding or bouncing.
@@ -230,6 +252,8 @@ Distance is another useful question before contact occurs. In the next fragment,
 > Calculate the intersection of two rectangles.
 
 [Calculate the intersection of two rectangles…](https://wiki.libsdl.org/SDL3/SDL_GetRectIntersection#:~:text=Calculate%20the%20intersection%20of%20two%20rectangles.).
+
+One rectangle spans 0 to 6 horizontally and the other 4 to 9. If both run from 0 to 3 vertically, the [intersection](../read.html?doc=html/operators/geo-collision.en.md&lang=en#purpose-intersection) has width 2 and area 6. The same calculation tells us how much of a [sprite](../read.html?doc=html/reading/sprites.en.md&lang=en#reading-content) lies inside a window.
 
 
 <a id="reading-example-collisions-lmx-2"></a>

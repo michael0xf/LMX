@@ -1,6 +1,6 @@
 include: "<stddef.h>"
 
-# p_e092_checked (the cell result points to is read before `return: 0`): example 93 (LMX_semantics.en.md:1322)
+# p_e092_checked (the cell result points to is read before `return: 0`): example 93 (LMX_semantics.en.md:1378)
 Item:
     length :size_t 5
 

@@ -4,7 +4,7 @@
 
 Group: `call`.
 
-These methods build and invoke other methods: bind arguments, compose computations, control retries and manage resources. Choose by the contract transformation: compose connects results, partial fixes inputs, and apply supplies an existing argument collection.
+Start with an [ordinary call](#base-call-forms). When one method prepares a call to another, choose an operation by what it does with the arguments. `partial` fixes some inputs in advance, `apply` passes a prepared set, and `compose` feeds the result of one method into the next.
 
 ## Standard methods
 
@@ -122,5 +122,42 @@ SumSignature :: @SumData
 `SumSignature` describes two `int` inputs and an `int` result. The structural description `SumData` is supplied whole through `@SumData`.
 
 [Signatures](../LMX_semantics.en.md#fn-signature) · [Calls](../LMX_semantics.en.md#structural-call)
+
+<a id="operator-default"></a>
+### Which multiplier does the method use?
+
+`multiply` takes two inputs. The caller supplies `value`. The header of `Default` gives `factor` an initial value of 2. Compare the two calls.
+
+```lmx
+Default:
+    value :int
+    factor :int 2
+    return: int
+    multiply:
+        return: value * factor
+
+ScaleBy:
+    return: int
+    run:
+        return: Default.multiply(7) + Default.multiply(factor := 0, value := 7)
+```
+
+- `Default.multiply(7)` omits the second argument. The result is 14.
+- `Default.multiply(factor := 0, value := 7)` supplies an explicit zero. The result is 0. The inputs appear in reverse order, so [both have names](../LMX_semantics.en.md#named-actuals).
+
+![The default factor doubles 7. An explicit factor of zero gives zero.](../figures/call-multiply.en.svg)
+
+`ScaleBy.run()` returns 14. Python uses the form `kwarg=value` for [keyword arguments](https://docs.python.org/3/tutorial/controlflow.html#keyword-arguments). Here are the same two calculations.
+
+```python
+def multiply(value, factor=2):
+    return value * factor
+
+print(multiply(7) + multiply(factor=0, value=7))
+```
+
+What if we replace 2 with a function call? The [Python tutorial](https://docs.python.org/3/tutorial/controlflow.html#default-argument-values) says “The default value is evaluated only once.” That happens at function definition time. In LMX, a fresh local place runs a [stored initializer call](../LMX_semantics.en.md#selection-examples) when it needs the initial value. An explicit argument skips the computation.
+
+A similar choice arises when reading [configuration](../reading/configuration.en.md#reading-content) with [a missing value or an explicit zero](maybe.en.md#operator-absence).
 
 [All operator groups](../operators.en.md)

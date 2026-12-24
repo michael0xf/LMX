@@ -1505,7 +1505,7 @@ FFT, fast Fourier transform, — семейство быстрых способ�
 
 <a id="reading-example-fourier-lmx-1"></a>
 
-### Узнать bin чистого тона
+### Где искать частоту в спектре?
 
 input содержит [1,0,−1,0,1,0,−1,0]. Для real FFT заранее выделен spectrum на пять complex bins.
 
@@ -1518,7 +1518,9 @@ Standard\assert(inverse != 0)
 math.transform\kiss_fftr(forward @input[0] @spectrum[0])
 ```
 
-Для этой real FFT bin 2 получает real coefficient 4.
+Четвёрка `[1,0,−1,0]` повторяется дважды. Отсюда номер ячейки спектра — 2. При [частоте отсчётов](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru#reading-content) 8000 Гц шаг между ячейками равен `8000 / 8 = 1000` Гц, и вторая по номеру ячейка (`k = 2`) отвечает за 2000 Гц.
+
+В этом [преобразовании](../read.html?doc=html/operators/math-transform.ru.md&lang=ru#purpose-fft) вещественная часть коэффициента в ней равна 4. Номер ячейки, частота и значение коэффициента — три разных числа.
 
 Полный пример: [kissfft-real-tone.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fkissfft-real-tone.lm3&lang=ru#line-11).
 
@@ -1528,7 +1530,7 @@ math.transform\kiss_fftr(forward @input[0] @spectrum[0])
 
 Для этой real FFT bin 2 получает real coefficient 4.
 
-## Восемь samples, два полных периода
+## Два полных периода в восьми отсчётах
 
 Для sample rate — числа samples за секунду — и N входных значений частота bin k равна k × sample_rate / N. У нашего ряда заметен bin 2: его real coefficient равен 4. Это коэффициент в соглашении данной FFT, а не автоматически амплитуда 4 у исходной волны. Исходная волна достигала только +1 и −1.
 
@@ -1547,7 +1549,7 @@ Normalization задаёт множитель преобразования. Kiss
 
 <a id="reading-example-fourier-lmx-2"></a>
 
-### Вернуть amplitudes после inverse
+### Как восстановить амплитуды обратным преобразованием
 
 inverse — готовый plan, а spectrum получен из восьми исходных samples. Теперь проверяется обратное восстановление с учётом масштаба.
 
@@ -1569,7 +1571,7 @@ while: i < 8
 
 Деление на 8 компенсирует scaling этого KissFFT round trip.
 
-## Window и wavelet отвечают на разные вопросы
+## Когда выбрать окно, а когда вейвлет
 
 Последний пример показывает ещё одну обратимую смену представления: один level, шаг, Haar wavelet decomposition. В основе Haar — сравнение соседних значений через их общую часть и различие. Обратная операция собирает исходный ряд; схема ниже показывает именно восстановленные sample positions, моменты исходной сетки.
 
@@ -1577,7 +1579,7 @@ while: i < 8
 
 <a id="reading-example-fourier-lmx-3"></a>
 
-### Сохранить сигнал через Haar
+### Восстановление сигнала после преобразования Хаара
 
 input содержит [1,2,3,4,5,6,7,8]. Output располагает памятью для восьми double, чисел с плавающей точкой выбранной точности.
 

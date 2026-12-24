@@ -696,6 +696,8 @@ An HTML parser builds the tree according to language rules, including permitted 
 
 [In tree order is preorder, depth-first traversal of…](https://dom.spec.whatwg.org/#trees).
 
+Suppose `article` contains `h1` followed by `p`, with `em` inside `h1`. Record just the elements in a [tree traversal](../read.html?doc=html/reading/arrays-lists.en.md&lang=en#reading-content). We get `article, h1, em, p`. We finish the heading and everything inside it before moving on to the paragraph.
+
 
 <a id="reading-example-html-dom-html-tree"></a>
 

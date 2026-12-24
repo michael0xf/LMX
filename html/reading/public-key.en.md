@@ -272,7 +272,9 @@ crypto.libsodium\crypto_sign_detached(@signature[0] @signatureSize @message[0] 4
 crypto.libsodium\crypto_sign_verify_detached(@signature[0] @message[0] 4 @publicKey[0])
 ```
 
-Result `0` means these bytes verify successfully with this key. The application separately establishes the key’s relationship to the intended owner.
+The four bytes of `message` run from the initial `77` to the last `110`. Both signing and verification receive a length of 4. Keeping the signature separately leaves the [message length](../read.html?doc=html/reading/arrays-lists.en.md&lang=en#reading-content) unchanged.
+
+A zero result from the last call means these bytes verified with this key. The application establishes the link between the key and its intended owner separately.
 
 <a id="reading-figure-6"></a>
 

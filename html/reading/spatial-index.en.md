@@ -329,7 +329,9 @@ Standard\assert(result[0] = 1 && result[1] = 7)
 geo.rtree_free(tree)
 ```
 
-There is one match: object A, whose ID is seven. The tree is then released.
+There are two objects in the tree and one match. The count is in `result[0]` and the matching object’s ID, 7, is in `result[1]`. An empty result would require reading only the count. There would be no matching ID to read.
+
+The tree is released after the check. We can also test [rectangle intersection](../read.html?doc=html/reading/collisions.en.md&lang=en#reading-content) independently of the tree.
 
 Full example: [more\_science\_rectangle\_search.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_rectangle_search.lm3&lang=en#line-20).
 

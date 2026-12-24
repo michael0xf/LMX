@@ -510,6 +510,15 @@ Names that look alike can have different [Unicode representations](../read.html?
 [It supports UNIX and Windows path styles on…](https://github.com/likle/cwalk#libcwalk---path-library-for-cc).
 
 
+<a id="reading-quote-4"></a>
+
+> If the argument is an absolute path, the previous path is ignored.
+
+[If…](https://docs.python.org/3/library/pathlib.html#:~:text=If%20the%20argument%20is%20an%20absolute%20path%2C%20the%20previous%20path%20is%20ignored.).
+
+Try [joining paths](../read.html?doc=html/operators/os-path.en.md&lang=en#purpose-compose) in Unix notation. In Python `PurePosixPath("/sky") / "moon.txt"` gives `/sky/moon.txt`, while `PurePosixPath("/sky") / "/moon.txt"` gives `/moon.txt`. A single character before the name changed the starting point. We can get both paths without the file existing anywhere.
+
+
 <a id="reading-example-files-paths-absolute"></a>
 
 ### Recognize an absolute path
@@ -1311,6 +1320,10 @@ Sources, translations and rights
 
 3. cwalk — README — [It supports UNIX and Windows path styles on…](https://github.com/likle/cwalk#libcwalk---path-library-for-cc).
 
+<a id="reading-source-4"></a>
+
+4. Python — pathlib, Operators — [If…](https://docs.python.org/3/library/pathlib.html#:~:text=If%20the%20argument%20is%20an%20absolute%20path%2C%20the%20previous%20path%20is%20ignored.).
+
 <details>
 <summary>Related materials (342)</summary>
 
@@ -1663,5 +1676,7 @@ Sources, translations and rights
 Wikipedia contributors: [Computer file — contributors and revision history](https://en.wikipedia.org/wiki/Computer_file?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 likle and cwalk contributors: [cwalk — README](https://github.com/likle/cwalk). [Source terms](https://github.com/likle/cwalk/blob/master/LICENSE.md).
+
+Python Software Foundation: [Python — pathlib, Operators](https://docs.python.org/3/library/pathlib.html). [Source terms](https://docs.python.org/3/license.html).
 
 This page's text, translations and illustrations were created for LMX and are available under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). When redistributing, credit this page, link the licence and identify your changes.

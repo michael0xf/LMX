@@ -1,6 +1,6 @@
 include: "<stddef.h>"
 
-# p_e067_remaining (part: the two cells by the path Object\int are not compared): example 67 (LMX_semantics.en.md:391)
+# p_e067_remaining (part: the two cells by the path Object\int are not compared): example 67 (LMX_semantics.en.md:412)
 Object:
     int:
         count := 1

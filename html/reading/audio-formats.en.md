@@ -731,7 +731,7 @@ The final example performs a separate conversion of numerical representation, fl
 
 <a id="reading-example-audio-formats-lmx-3"></a>
 
-### Decoder output has a format
+### Which numbers fit in PCM16?
 
 This fragment separately converts existing float samples to PCM16. It does not run a complete MP3 decoder.
 
@@ -743,7 +743,9 @@ Standard\assert(pcm[0] = -32768 && pcm[1] = -16384 && pcm[2] = 0)
 Standard\assert(pcm[3] = 16384 && pcm[4] = 32767)
 ```
 
-Changing sample representation is a separate operation after decoding.
+Look at the endpoints. In this PCM16 conversion `−1` becomes `−32768` and `+1` becomes `32767`. The positive value `32768` lies just outside the range. The half-scale inputs here give exact opposites, `−16384` and `16384`.
+
+This lets us check the [sample representation](../read.html?doc=html/reading/digital-audio.en.md&lang=en#reading-content) independently of reading a file.
 
 Full example: [more\_systems\_mp3\_pcm\_quantize.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_mp3_pcm_quantize.lm3&lang=en#line-7).
 

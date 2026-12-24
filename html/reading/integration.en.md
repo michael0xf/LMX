@@ -47,6 +47,8 @@ The terminology varies, but the common task is estimating a definite accumulated
 
 [calculating the numerical value of a definite integral…](https://en.wikipedia.org/w/index.php?title=Numerical_integration&oldid=1388403696#mw-content-text).
 
+Suppose speed increases uniformly from 0 to 6 metres per second over two seconds. The graph encloses a triangle with base 2 and height 6. Its area, `2 × 6 / 2 = 6`, gives the distance in metres. This is a handy first check on [numerical integration](../read.html?doc=html/operators/math-integrate.en.md&lang=en#purpose-quadrature) of speed along a [path](../read.html?doc=html/reading/splines.en.md&lang=en#reading-content).
+
 
 <a id="reading-quote-2"></a>
 

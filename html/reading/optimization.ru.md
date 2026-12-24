@@ -141,10 +141,12 @@ Local minimum лучше соседних вариантов; global minimum л�
 
 перевод [Причина завершения алгоритма…](https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.least_squares.html#:~:text=The%20reason%20for%20algorithm%20termination).
 
+Ограничим [поиск минимума](../read.html?doc=html/operators/math-optimize.ru.md&lang=ru#purpose-operations) функции `(x − 3)²` отрезком от 0 до 2. Правильный ответ `x = 2` лежит на границе. Наклон там ещё отрицательный, но следующий шаг вправо уже запрещён. Поэтому вместе с причиной остановки стоит проверить, какие шаги были допустимы.
+
 
 <a id="reading-example-optimization-lmx-1"></a>
 
-### Найти minimum bowl
+### Как найти минимум суммы двух квадратов
 
 x создан через lbfgs_malloc(2) и начинается с (0, 0). Callback — вызываемая solver функция — сообщает objective (x₀−3)²+(x₁+2)² и его gradient.
 
@@ -168,7 +170,7 @@ math.optimize\lbfgs_free(x)
 
 Получается (3,−2); маленький objective проверяется отдельно от success status.
 
-## Подбор прямой возвращает параметры
+## Как найти параметры прямой по точкам
 
 В calibration line y = a + bx число a — intercept, значение при x = 0; b — slope, изменение y при увеличении x на единицу. Solver меняет a и b, а отдельный residual оценивает каждое наблюдение.
 
@@ -199,7 +201,7 @@ Calibration может предшествовать [sensor fusion — объе�
 
 <a id="reading-example-optimization-lmx-2"></a>
 
-### Подобрать slope и intercept
+### Как подобрать наклон прямой и свободный член
 
 calibrationResidual вычисляет четыре отклонения для наблюдений из полной программы; параметры начинаются с [0, 0].
 
@@ -231,7 +233,7 @@ Root, или zero, функции — аргумент, при котором о
 
 <a id="reading-example-optimization-lmx-3"></a>
 
-### Решить residual = 0
+### При каком значении невязка обращается в ноль?
 
 Callback squareRootResidual задаёт x² − 2; начальное предположение x = 1 выбирает положительную сторону.
 

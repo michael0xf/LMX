@@ -1824,7 +1824,7 @@ OpenGL и Vulkan — программные интерфейсы управле�
 
 <a id="reading-example-graphics-pipeline-lmx-1"></a>
 
-### Indices собирают одну грань
+### Как индексы задают грань
 
 Файл triangle.obj уже содержит vertices (0,0,0), (2,0,0), (0,3,0). Чтение связывает их в одну грань по сохранённым indices.
 
@@ -1861,7 +1861,7 @@ image.scene\fast_obj_destroy(mesh)
 
 <a id="reading-example-graphics-pipeline-lmx-2"></a>
 
-### Node добавляет translation
+### Как узел сцены смещает объект
 
 JSON, текстовое описание данных, задаёт один node с translation [2, 3, 4]. Options предварительно обнулены, память для итоговой matrix выделена.
 
@@ -1884,7 +1884,7 @@ World matrix содержит translation в элементах 12, 13 и 14.
 
 World matrix содержит translation в элементах 12, 13 и 14.
 
-## Fragment может не стать видимым pixel
+## Почему фрагмент может не попасть на экран
 
 Вернёмся к fragment: даже правильно преобразованный triangle может оказаться закрытым другим. Depth buffer хранит глубины, с которыми сравнивают новые кандидаты. При обычной настройке depth test сохраняет видимую ближайшую поверхность; фактическое правило сравнения задаёт приложение. С полупрозрачностью этого недостаточно: blending и порядок рисования определяют смешанный цвет. [OpenGL: depth test](https://wikis.khronos.org/opengl/Depth_Test).
 
@@ -1897,9 +1897,18 @@ World matrix содержит translation в элементах 12, 13 и 14.
 перевод [Если проверка…](https://wikis.khronos.org/opengl/Depth_Test#:~:text=If%20the%20test%20fails%2C%20the%20fragment%20is%20discarded).
 
 
+<a id="reading-quote-5"></a>
+
+> Источник помещается поверх назначения.
+
+перевод [Источник помещается поверх…](https://www.w3.org/TR/compositing-1/#:~:text=Source%20is%20placed%20over%20the%20destination.).
+
+В правиле `source-over` источник — новая картинка, назначение — уже нарисованный фон. Наложим на непрозрачный фон две [картинки](../read.html?doc=html/reading/sprites.ru.md&lang=ru#reading-content) с непрозрачностью ½. Верхняя даст половину результата, нижняя — четверть. Ещё четверть придётся на фон. Переставим картинки и заметим, чей цвет стал сильнее.
+
+
 <a id="reading-example-graphics-pipeline-lmx-3"></a>
 
-### Точка проходит туда и обратно
+### Прямое и обратное преобразование точки
 
 Точка local записана homogeneous coordinates (1, 2, 3, 1). Matrices и output vectors, принимающие результаты, уже объявлены.
 
@@ -9579,6 +9588,10 @@ Translation (10, −2, 5) даёт world (11, 0, 8); inverse восстанав�
 
 4. OpenGL Wiki — Depth Test — перевод [Если проверка…](https://wikis.khronos.org/opengl/Depth_Test#:~:text=If%20the%20test%20fails%2C%20the%20fragment%20is%20discarded).
 
+<a id="reading-source-5"></a>
+
+5. Compositing and Blending Level 1 — source-over — перевод [Источник помещается поверх…](https://www.w3.org/TR/compositing-1/#:~:text=Source%20is%20placed%20over%20the%20destination.).
+
 <details>
 <summary>Связанные материалы (1738)</summary>
 
@@ -11329,5 +11342,7 @@ Wikipedia contributors: [Graphics pipeline — авторы и история и
 Khronos Group: [Vulkan Specification: pipelines](https://docs.vulkan.org/spec/latest/chapters/pipelines.html). [Условия источника](https://docs.vulkan.org/spec/latest/chapters/pipelines.html).
 
 Khronos Group and OpenGL Wiki contributors: [OpenGL Wiki — Depth Test](https://wikis.khronos.org/opengl/Depth_Test).
+
+W3C: [Compositing and Blending Level 1 — source-over](https://www.w3.org/TR/compositing-1/). [Условия источника](https://www.w3.org/copyright/document-license/).
 
 текст, переводы и рисунки этой страницы созданы для проекта LMX и доступны по [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). При распространении указывайте эту страницу, лицензию и собственные изменения.

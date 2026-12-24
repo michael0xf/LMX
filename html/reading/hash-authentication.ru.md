@@ -93,7 +93,7 @@
 
 Для файла удобно хранить fingerprint — короткое значение, рассчитанное по его содержимому. Для подтверждения сообщения участником с secret key нужен другой договор. Разделим hash, MAC и проверку результата, чтобы каждый вызов library отвечал на нужный вопрос.
 
-## Digest описывает конкретные bytes
+## Какие байты вошли в расчёт хеша
 
 Hash function вычисляет digest — компактный результат — из входной последовательности bytes. В unkeyed варианте secret key не участвует: каждый, кто читает те же bytes, может выполнить тот же вызов и получить тот же результат. Cryptographic hash — семейство функций с договором для криптографических применений.
 
@@ -120,7 +120,7 @@ Hash не использует secret key и сам по себе не дока�
 перевод [Cryptographic hash function, или CHF, — hash algorithm…](https://en.wikipedia.org/wiki/Cryptographic_hash_function#:~:text=A%20cryptographic%20hash%20function%20%28CHF%29%20is%20a%20hash%20algorithm).
 
 
-## MAC проверяется вместе с key
+## Как проверить код подлинности сообщения с помощью ключа
 
 MAC, message authentication code, создаёт tag, проверочную запись, по сообщению и shared secret key — общему секрету участников. Получатель вызывает предусмотренную library функцию verify с сообщением, tag и тем же key. Успешный результат позволяет принять данные в рамках этого договора.
 
@@ -147,7 +147,7 @@ HMAC — конкретный способ построения MAC на осн�
 перевод [Эта операция не шифрует message…](https://doc.libsodium.org/secret-key_cryptography/secret-key_authentication#:~:text=This%20operation%20does%20not%20encrypt%20the%20message.).
 
 
-## Какой API соответствует задаче
+## Как выбрать подходящий API
 
 Fingerprint файла, проверка сообщения и хранение password, пароля, используют разные APIs. Для пароля предусмотрен password KDF, key derivation function: функция со своими salt, дополнительным входом записи, и параметрами работы и памяти. Эти параметры сохраняются, чтобы позже выполнить документированную проверку. На рисунке условные blocks обозначают объём работы такой операции.
 
@@ -167,7 +167,7 @@ SHA-1 и SHA-2 — названия разных hash families; SHA-256 и SHA-5
 
 <a id="reading-example-hash-authentication-mac"></a>
 
-### Добавить authentication tag
+### Добавить метку подлинности
 
 Учебный `authKey` заполняется `0..31`; message содержит четыре bytes `Moon`, tag вмещает 32 bytes. Все размеры относятся к этому API.
 
@@ -193,7 +193,7 @@ crypto.libsodium\crypto_auth(@tag[0] @message[0] 4 @authKey[0])
 
 <a id="reading-example-hash-authentication-verify"></a>
 
-### Проверить tag без ручного сравнения
+### Поручить библиотеке проверку метки
 
 Фрагмент вычисляет MAC для `Moon` с учебным authKey, затем передаёт те же входы в специальную функцию проверки. Инициализация library выполняется заранее.
 
@@ -217,7 +217,7 @@ crypto.libsodium\crypto_auth_verify(@tag[0] @message[0] 4 @authKey[0])
 
 Проверка относится к точным message bytes и выбранному key.
 
-## Кто разделяет ответственность за shared key
+## Кто отвечает за общий ключ
 
 При symmetric authentication отправитель и получатель знают один secret key: оба могут создавать и проверять tags. Поэтому MAC не разделяет эти роли между ними. Public-key signature делает это иначе: private key подписывает, public key проверяет. Для выбора нужно знать, кому разрешено создавать подтверждаемые сообщения.
 
@@ -233,7 +233,7 @@ Key lifecycle — правила доступа, смены и освобожд�
 
 <a id="reading-example-hash-authentication-keyed-hash"></a>
 
-### Получить hash для отдельной задачи
+### Вычислить хеш с отдельным ключом
 
 Отдельный учебный `hashKey` заполняется значениями `32..63`. Для digest выделены 32 bytes; длина message равна четырём.
 
@@ -248,7 +248,9 @@ digest :[32]uchar
 crypto.libsodium\crypto_generichash(@digest[0] 32 @message[0] 4 @hashKey[0] 32)
 ```
 
-Это keyed BLAKE2b через generic-hash API. Key, алгоритм и размер результата относятся к конкретному договору вызова; они не подменяют параметры другого MAC.
+Проследите за аргументами `crypto_generichash`. Первое число 32 задаёт размер результата `digest`, число 4 — длину `message`, второе 32 — длину `hashKey`. Два равных числа отвечают за разные [массивы](../read.html?doc=html/LMX_semantics.ru.md&lang=ru#arrays).
+
+В этом вызове используется BLAKE2b с ключом. У другого способа вычисления кода подлинности могут быть свои требования к ключу и размеру результата.
 
 <a id="reading-figure-6"></a>
 

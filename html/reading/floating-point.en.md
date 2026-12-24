@@ -464,6 +464,8 @@ Finite representation introduces rounding into ordinary arithmetic operations.
 
 [round to nearest, with ties to even…](https://www.jhauser.us/arithmetic/SoftFloat-3/doc/SoftFloat.html#section_6_1).
 
+Starting at one, mark the neighbours `1`, `1 + 2⁻⁵²` and `1 + 2 × 2⁻⁵²`. The first midpoint rounds down, the next one up. In both cases the chosen number has an even last digit. When rounding swallows an increment, [functions for small changes](../read.html?doc=html/reading/elementary-functions.en.md&lang=en#reading-content) can help.
+
 
 ## Choosing a useful step
 
@@ -553,15 +555,26 @@ Hex 0x3E00 represents 1.5; not every float value survives conversion exactly.
 
 ## Decimal fractions and range limits
 
-Decimal arithmetic uses base ten. With sufficient precision, it represents 0.10, 0.20 and their sum 0.30 exactly. A context is the collection of settings governing precision, rounding and exceptional results.
+Why do tenths behave differently from halves? Halving a unit once gives 0.5. No matter how many times we halve it, no whole number of the resulting pieces adds up to exactly 0.1. The denominator 10 has a factor of 5 that no power of two contains.
 
-Every finite format still has range limits. Overflow means a result has exceeded the available upper range. Choose both the necessary spacing and the largest expected magnitude. NumPy describes that upper limit as follows:
+Decimal arithmetic uses base 10. Its settings, called a context, govern precision, [rounding](../read.html?doc=html/operators/math.en.md&lang=en#purpose-rounding) and the handling of exceptional results.
+
+Even when there are enough significant digits, a result can exceed the available range. This is called overflow. NumPy describes the upper bound for finite values in a single phrase.
 
 <a id="reading-quote-4"></a>
 
 > The largest representable number.
 
 [The largest representable number…](https://numpy.org/doc/stable/reference/generated/numpy.finfo.html#:~:text=The%20largest%20representable%20number.).
+
+
+<a id="reading-quote-5"></a>
+
+> Decimal numbers can be represented exactly.
+
+[Decimal numbers can…](https://docs.python.org/3/library/decimal.html#:~:text=Decimal%20numbers%20can%20be%20represented%20exactly.).
+
+In Python, after `from decimal import Decimal` compare `Decimal("0.1")` with `Decimal(0.1)`. The first specifies one tenth exactly. The second exactly converts a binary number that was already rounded, so equality gives `False`. How we [read the number](../read.html?doc=html/reading/json.en.md&lang=en#reading-content) matters before arithmetic even starts.
 
 
 <a id="reading-example-floating-point-lmx-3"></a>
@@ -2721,6 +2734,10 @@ Sources, translations and rights
 
 4. NumPy: floating-point limits — [The largest representable number…](https://numpy.org/doc/stable/reference/generated/numpy.finfo.html#:~:text=The%20largest%20representable%20number.).
 
+<a id="reading-source-5"></a>
+
+5. Python — decimal — [Decimal numbers can…](https://docs.python.org/3/library/decimal.html#:~:text=Decimal%20numbers%20can%20be%20represented%20exactly.).
+
 <details>
 <summary>Related materials (343)</summary>
 
@@ -3076,5 +3093,7 @@ Wikipedia contributors: [Floating-point arithmetic — contributors and revision
 John R. Hauser: [SoftFloat: rounding modes](https://www.jhauser.us/arithmetic/SoftFloat-3/doc/SoftFloat.html). [Source terms](https://www.jhauser.us/arithmetic/SoftFloat-3/doc/SoftFloat.html#section_6_1).
 
 NumPy Developers: [NumPy: floating-point limits](https://numpy.org/doc/stable/reference/generated/numpy.finfo.html).
+
+Python Software Foundation: [Python — decimal](https://docs.python.org/3/library/decimal.html). [Source terms](https://docs.python.org/3/license.html).
 
 This page's text, translations and illustrations were created for LMX and are available under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). When redistributing, credit this page, link the licence and identify your changes.

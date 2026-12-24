@@ -460,6 +460,8 @@ Rounding — округление — выбирает представимое 
 
 перевод [Округление к ближайшему; при равенстве — к чётному…](https://www.jhauser.us/arithmetic/SoftFloat-3/doc/SoftFloat.html#section_6_1).
 
+Отсчитаем от единицы соседние значения `1`, `1 + 2⁻⁵²` и `1 + 2 × 2⁻⁵²`. Первая середина округлится вниз, следующая вверх. В обоих случаях младший разряд выбранного числа чётный. Когда прибавка исчезает при таком округлении, пригодятся [функции для малых изменений](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru#reading-content).
+
 
 ## Заранее выбрать нужный шаг
 
@@ -487,7 +489,7 @@ Fixed-point встречается в [sensor fusion — объединении 
 
 <a id="reading-example-floating-point-lmx-1"></a>
 
-### Половина ULP теряется с флагом
+### Как обнаружить округление на половину шага
 
 SoftFloat выполняет floating-point операции программно. Пример сохраняет настройки округления, очищает признаки предыдущих операций и выбирает ties-to-even.
 
@@ -526,7 +528,7 @@ Binary16, или half precision, занимает 16 bits — двоичных �
 
 <a id="reading-example-floating-point-lmx-2"></a>
 
-### 1.5 помещается в binary16 точно
+### Точная запись числа 1,5 в формате binary16
 
 Библиотека fp16 переводит значение из binary32 в binary16 и обратно.
 
@@ -549,9 +551,11 @@ Hex 0x3E00 представляет 1.5; не все float values пережив
 
 ## Десятичные доли и границы диапазона
 
-Decimal arithmetic использует десятичное основание. При достаточной точности она сохраняет 0.10, 0.20 и их сумму 0.30 точно. Context — набор настроек арифметики — определяет точность, округление и обработку особых результатов.
+Почему десятые доли ведут себя иначе, чем половинки? Достаточно один раз разделить единицу пополам, чтобы получить 0,5. Сколько бы раз мы ни делили единицу пополам, из целого числа таких долей ровно 0,1 не сложить. У знаменателя 10 есть множитель 5, которого нет ни у одной степени двойки.
 
-У каждого конечного формата остаются границы диапазона. Overflow означает, что результат вышел за верхний предел представления. Поэтому выбирают и нужный шаг, и наибольшую ожидаемую величину. В документации NumPy верхняя граница описана так:
+У десятичной арифметики (decimal arithmetic) основание 10. Настройки вычислений, или context, задают точность, способ [округления](../read.html?doc=html/operators/math.ru.md&lang=ru#purpose-rounding) и обработку особых результатов.
+
+Даже когда хватает значащих цифр, можно выйти за пределы диапазона. Такое переполнение называют overflow. В документации NumPy верхний предел конечных значений описан одной фразой.
 
 <a id="reading-quote-4"></a>
 
@@ -560,9 +564,18 @@ Decimal arithmetic использует десятичное основание.
 перевод [Наибольшее представимое число…](https://numpy.org/doc/stable/reference/generated/numpy.finfo.html#:~:text=The%20largest%20representable%20number.).
 
 
+<a id="reading-quote-5"></a>
+
+> Десятичные числа можно представить точно.
+
+перевод [Десятичные числа можно…](https://docs.python.org/3/library/decimal.html#:~:text=Decimal%20numbers%20can%20be%20represented%20exactly.).
+
+Попробуйте в Python после `from decimal import Decimal` сравнить `Decimal("0.1")` и `Decimal(0.1)`. Первая запись задаёт ровно одну десятую. Вторая точно переносит уже округлённое двоичное число, и сравнение на равенство даст `False`. Важно, как мы [прочли число](../read.html?doc=html/reading/json.ru.md&lang=ru#reading-content) ещё до начала арифметики.
+
+
 <a id="reading-example-floating-point-lmx-3"></a>
 
-### Сложить decimal fractions
+### Сложение десятичных дробей
 
 Настройки ctx и значения decDouble a, b, total подготовлены; text — buffer, область для 25 bytes выходного текста.
 
@@ -2717,6 +2730,10 @@ Decimal context сохраняет сумму 0.10 + 0.20 как 0.30.
 
 4. NumPy: floating-point limits — перевод [Наибольшее представимое число…](https://numpy.org/doc/stable/reference/generated/numpy.finfo.html#:~:text=The%20largest%20representable%20number.).
 
+<a id="reading-source-5"></a>
+
+5. Python — decimal — перевод [Десятичные числа можно…](https://docs.python.org/3/library/decimal.html#:~:text=Decimal%20numbers%20can%20be%20represented%20exactly.).
+
 <details>
 <summary>Связанные материалы (343)</summary>
 
@@ -3072,5 +3089,7 @@ Wikipedia contributors: [Floating-point arithmetic — авторы и исто�
 John R. Hauser: [SoftFloat: rounding modes](https://www.jhauser.us/arithmetic/SoftFloat-3/doc/SoftFloat.html). [Условия источника](https://www.jhauser.us/arithmetic/SoftFloat-3/doc/SoftFloat.html#section_6_1).
 
 NumPy Developers: [NumPy: floating-point limits](https://numpy.org/doc/stable/reference/generated/numpy.finfo.html).
+
+Python Software Foundation: [Python — decimal](https://docs.python.org/3/library/decimal.html). [Условия источника](https://docs.python.org/3/license.html).
 
 текст, переводы и рисунки этой страницы созданы для проекта LMX и доступны по [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). При распространении указывайте эту страницу, лицензию и собственные изменения.

@@ -177,7 +177,9 @@ math.linear\linmath\vec3_norm(direction difference)
 math.linear\linmath\vec3_scale(step direction 2.0)
 ```
 
-The positive length permits normalization; step then represents a movement of length two in the resulting direction.
+Subtract the coordinates to get `(3, 4, 0)`. The [vector](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en#reading-content) has length 5. Divide by 5 and multiply by 2 to obtain a step of `(6/5, 8/5, 0)`. Check the length by squaring the components. Their sum is `(36 + 64) / 25 = 4`, giving length 2.
+
+If start and target coincide, the difference has zero length. This is where the check before division matters.
 
 Full example: [linmath-unit-direction.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Flinmath-unit-direction.lm3&lang=en#line-13).
 

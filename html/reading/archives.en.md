@@ -285,7 +285,9 @@ archive.microtar\mtar_write_file_header(@tar "moon.txt" 5)
 archive.microtar\mtar_write_data(@tar @payload[0] 5)
 ```
 
-Tar pads the entry to a block boundary. Extraction returns only the five declared bytes; padding does not add spaces or zeros to the file.
+The number `5` appears twice. In the header it is the size of `moon.txt`. In the write call it counts the bytes supplied. The terminating zero of the [C string](../read.html?doc=html/reading/portable-c.en.md&lang=en#reading-content) is at index 5, counting from zero. Only positions 0 through 4 enter the file.
+
+Tar adds padding up to a block boundary. After extraction the file contains exactly `hello`.
 
 <a id="reading-figure-5"></a>
 

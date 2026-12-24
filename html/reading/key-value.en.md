@@ -393,7 +393,7 @@ Length means byte count, not the argument-array length.
 
 <a id="reading-example-key-value-queue"></a>
 
-### Queue two commands in order
+### Two commands before the first reply
 
 After a successful connection, queue `GET moon:name` and `GET moon:radius`. The program does not read a reply between them.
 
@@ -410,7 +410,9 @@ db.redis\hiredis\redisAppendCommandArgv(connection 2 @firstArgv[0] @firstLengths
 db.redis\hiredis\redisAppendCommandArgv(connection 2 @secondArgv[0] @secondLengths[0])
 ```
 
-Two successful appends require two reply reads. The pipeline reduces waiting but does not promise a consistent snapshot of the two values.
+The first word `GET` takes three bytes in both [commands](../read.html?doc=html/operators/db-redis.en.md&lang=en#purpose-commands). Their second arguments need different lengths. Count `4 + 1 + 4 = 9` for `moon:name` and `4 + 1 + 6 = 11` for `moon:radius`.
+
+After two successful appends read [two replies](../read.html?doc=html/operators/db-redis.en.md&lang=en#purpose-replies). Sending the commands together saves waiting time. The values can still change between commands.
 
 <a id="reading-figure-5"></a>
 

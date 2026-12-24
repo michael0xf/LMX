@@ -132,6 +132,8 @@ A shared atlas needs a shared [lifetime](../read.html?doc=html/reading/memory.en
 
 [Useful for e.g. packing rectangular textures into an…](https://github.com/nothings/stb/blob/master/stb_rect_pack.h#L1-L13).
 
+Try this check on [packing](../read.html?doc=html/operators/image-sprite.en.md&lang=en#purpose-packing). A 3 × 5 rectangle uses only 15 cells and a 5 × 4 sheet offers 20. Yet it cannot fit without rotation. Even for a single image, total area alone cannot settle the question.
+
 
 <a id="reading-example-sprites-lmx-2"></a>
 

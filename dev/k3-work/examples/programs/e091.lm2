@@ -1,6 +1,6 @@
 include: "<stddef.h>"
 
-# e091: example 92 (LMX_semantics.en.md:1302)
+# e091: example 92 (LMX_semantics.en.md:1358)
 stream:
     reads :int 0
     return: int

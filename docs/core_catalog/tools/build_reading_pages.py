@@ -86,6 +86,10 @@ def validate_content(taxonomy, content, root=ROOT):
                 raise ValueError('Review the new quotation licence before rendering: '+ident)
             if not quote['source_url'].startswith('https://'):
                 raise ValueError('A quotation needs its checked source URL: '+ident)
+            if 'note' in quote and (not isinstance(quote['note'], dict) or not all(
+                    isinstance(quote['note'].get(lang), str) and quote['note'][lang].strip()
+                    for lang in ('en', 'ru'))):
+                raise ValueError('A quotation note needs both language editions: '+ident)
             label_words = quote.get('label_words', 8)
             if type(label_words) is not int or not 1 <= label_words <= 8:
                 raise ValueError('A quotation label needs 1 to 8 opening words: '+ident)
@@ -149,6 +153,8 @@ def quote_block(quote, number, language):
         lines += ['> '+line if line else '>' for line in paragraph.splitlines()]
         prefix='перевод ' if language=='ru' else ''
         lines += ['', prefix+'['+md_text(passage_label(paragraph, quote.get('label_words', 8)))+']('+source_url(quote)+').', '']
+    if 'note' in quote:
+        lines += [quote['note'][language].strip(), '']
     return '\n'.join(lines)
 
 
@@ -354,9 +360,12 @@ def render_topic(leaf, topic, context, taxonomy, language, connections=()):
         # Six figures per topic distribute counts 2..7 evenly. Both language
         # editions share artwork and the same stable seed.
         leaf_number=next(index for index,row in enumerate(taxonomy['leaves']) if row['id']==ident)
+        # Rotate additional figures across all six counts, preserving the
+        # existing artwork (including the index miniatures) byte for byte.
+        offset=leaf_number*3 if number<6 else leaf_number
         outputs['html/reading/images/'+name]=render_figure(
             spec,language,seed=f'{ident}:{number+1}',
-            creature_count=2+(leaf_number*3+number)%6).encode()
+            creature_count=2+(offset+number)%6).encode()
         return ['<a id="reading-figure-'+str(number+1)+'"></a>', '',
                 '!['+md_text(spec['title'][language])+'](images/'+name+')','',
                 spec['caption'][language].strip(),'']
@@ -449,10 +458,18 @@ def entry_pages(root,language):
     if old:
         source=source[:old.start()]+old[0].split('.',1)[0]+'. '+entry+source[old.end():]
     else:
-        last=numbered[-1]
-        number=int(last[0].split('.',1)[0])
-        replacement=str(number)+'. '+entry+'\n'+str(number+1)+'.'+last[0].split('.',1)[1]
-        source=source[:last.start()]+replacement+source[last.end():]
+        commander=next((i for i,m in enumerate(numbered) if 'doc=commander&' in m[0]),None)
+        index=commander+1 if commander is not None else len(numbered)-1
+        number=int(numbered[0][0].split('.',1)[0])+index
+        for match in reversed(numbered[index:]):
+            n=int(match[0].split('.',1)[0])
+            source=source[:match.start()]+str(n+1)+'.'+match[0].split('.',1)[1]+source[match.end():]
+        if commander is not None:
+            pos=numbered[commander].end()
+            source=source[:pos]+'\n'+str(number)+'. '+entry+source[pos:]
+        else:
+            pos=numbered[index].start()
+            source=source[:pos]+str(number)+'. '+entry+'\n'+source[pos:]
     operator_path='html/operators.'+language+'.md'
     operators=(root/operator_path).read_text()
     marker='<a id="reading-index-link"></a>'

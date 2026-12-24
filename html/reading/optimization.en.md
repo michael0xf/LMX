@@ -145,6 +145,8 @@ Two illustrative descent paths end in different valleys. The right endpoint has 
 
 [The reason for algorithm termination…](https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.least_squares.html#:~:text=The%20reason%20for%20algorithm%20termination).
 
+Restrict the [search for a minimum](../read.html?doc=html/operators/math-optimize.en.md&lang=en#purpose-operations) of `(x − 3)²` to the interval from 0 to 2. The correct answer, `x = 2`, lies on the boundary. The slope is still negative, but another step to the right is forbidden. Check which steps were available alongside the reported reason for stopping.
+
 
 <a id="reading-example-optimization-lmx-1"></a>
 

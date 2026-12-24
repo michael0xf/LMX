@@ -18,7 +18,7 @@ RootThrough:
         Holder\model\a := 5
         if: Model\a != 5
             return: 2
-        p :@int @Holder\model\a
+        p :@int @(Holder\model\a)
         p@ := 8
         if: Holder\model\a != 8
             return: 3

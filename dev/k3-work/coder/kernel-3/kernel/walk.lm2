@@ -494,13 +494,6 @@ immutable:
             state :@WalkState
             holder :@KernelLmx
             return: int
-            # 1 where the first step of the path is written with one at-sign, `@S\x`
-            addressed:
-                if: holder = 0 || length(holder) = 0U || Printer\arena_place\field(state\arena (cast: (@@) holder\storage)) != Printer\field\frame
-                    return: 0
-                sign :@KernelLmx Names\arena_slot\lookup(state\arena (cast: (@@) holder\storage))
-                first :@KernelLmx (cast: (@KernelLmx) (cast: (@@) holder\storage)@)
-                return: (cast: (int) (sign != 0 && Printer\arena_name_word\equals(state\arena sign "@") != 0 && length(first) = 1U && Printer\arena_place\field(state\arena (cast: (@@) first\storage)) = Printer\field\atom))
             # whether it holds a method itself: a group of it, whose methods stand one level lower, is none
             holds_own_code:
                 own_cells :@@ (cast: (@@) holder\storage)
@@ -1796,9 +1789,13 @@ immutable:
                 operands :@@ (cast: (@@) holder\storage)
                 if: Printer\arena_place\field(arena operands) = Printer\field\atom
                     return: Names\arena_slot\lookup(arena operands)
-                if: Walk\state_holder_to_int\addressed(state holder) = 0
+                # `@S\x` is `(@S)\x` (LMX_grammar :745): the at-sign stands on the first step, and the path is that of S
+                if: Printer\arena_place\field(arena operands) != Printer\field\frame
                     return: 0
+                sign :@KernelLmx Names\arena_slot\lookup(arena operands)
                 signed :@KernelLmx (cast: (@KernelLmx) operands@)
+                if: sign = 0 || Printer\arena_name_word\equals(arena sign "@") = 0 || length(signed) != 1U || Printer\arena_place\field(arena (cast: (@@) signed\storage)) != Printer\field\atom
+                    return: 0
                 return: Names\arena_slot\lookup(arena (cast: (@@) signed\storage))
         ---
         state_through_text_to_int:
@@ -1827,15 +1824,10 @@ immutable:
                     if: met\hits != 1 || met\type = 0
                         return: -1
                     if: Printer\arena_place\field(arena met\cell) = Printer\field\record && Walk\arena_type_to_int\pointer(arena met\type) != 0
-                        taken :int Walk\state_holder_to_int\addressed(state holder)
-                        if: taken != 0 && LowerOut\text_word_to_int\add(text "(@(") != 0
-                            return: 2
                         pointed :@KernelLmx Walk\state_model_to_ref_lmx\of_type(state met\type 0)
                         if: pointed = 0
                             return: -1
                         outcome :int Walk\state_through_fields_text_to_int\written(state holder length(holder) - 1U i pointed structure met\cell met\type text)
-                        if: outcome = 0 && taken != 0 && LowerOut\text_word_to_int\add(text "))") != 0
-                            return: 2
                         return: outcome
                     if: Printer\arena_place\field(arena met\cell) != Printer\field\frame
                         return: -1
@@ -9252,13 +9244,6 @@ immutable:
                 if: outcome = 0
                     out\sort := Operations\sorts\value
                     out\type := current
-                    # `@S\x`: the at-sign stands on the first step of the path and takes the address of the value the whole path reaches; a place of the graph has no C name that would spell it
-                    if: current != 0 && Walk\state_holder_to_int\addressed(state holder) != 0
-                        signed :@KernelLmx (cast: (@KernelLmx) (cast: (@@) holder\storage)@)
-                        state\wanted := Names\arena_slot\lookup(arena (cast: (@@) signed\storage))
-                        state\found := 0
-                        if: state\wanted != 0 && Walk\state_name_to_ref_lmx\structure(state state\wanted) != 0
-                            out\type := Types\arena_item\pointer(arena current)
                     if: current = 0
                         state\rule := "a member of a path has the TYPE of its declaration in the Structure that the path has reached (semantics, paths); where there is none the path has none"
                 state\top := state\top - 1U
@@ -13365,17 +13350,7 @@ immutable:
                         if: Walk\arena_place_to_int\unwritable(state\arena graph_cell\path_cell) != 0
                             return: Walk\state_rule_to_int\refuse(state "the place has no value to be read: it is declared without one (LMX_semantics :3522)")
                         state\graph_type := graph_cell\type
-                        taken_address :int 0
-                        if: Walk\state_to_int\system_method(state) = 0
-                            taken_address := Walk\state_holder_to_int\addressed(state holder)
-                        if: taken_address != 0
-                            state\graph_type := Walk\arena_type_to_ref_lmx\target(arena graph_cell\type)
-                            if: LowerOut\text_word_to_int\add(text "(@(") != 0
-                                return: 2
-                        placed :int Walk\state_owner_leaf_text_to_int\graph_place(state graph_cell\path_owner graph_cell\path_cell text)
-                        if: placed = 0 && taken_address != 0 && LowerOut\text_word_to_int\add(text "))") != 0
-                            return: 2
-                        return: placed
+                        return: Walk\state_owner_leaf_text_to_int\graph_place(state graph_cell\path_owner graph_cell\path_cell text)
                     element_value := state\byvalue
                     element_name := state\byvalue_name
                 # where a step follows an element of an array of records by value (`grouping\lists[0]\count`, `lists :@BindingList`), the address of the element is taken, `(@(grouping\lists[0]))\count`, so that every

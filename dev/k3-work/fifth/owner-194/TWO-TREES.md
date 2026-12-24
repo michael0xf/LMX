@@ -34,3 +34,6 @@ before any further change.
 `graph_owner` is asked for the owner of the callee `ShapeLocal\run` (a numbered call; ShapeLocal is the text the program's translator reads and translates, not the program
 itself). Climbing its ancestors it meets a Structure of 4 cells whose `parent` is the root of 717 cells, and NO cell of that root (nor of a modifier's block directly
 under it) holds it. The method being written and the failing Structure have the same top (the 717-cell root); state.group is 0 there.
+Holders, measured (exit inside graph_owner): root 717 cells; ShapeLocal\run (2) → parent (6) → parent (4) → parent = root; neither is reached from the root by its
+cells. Who set that parent: translator.lm2, `arena_structure_to_ref_lmx\selected` (sys.translate): a Structure S with no parent is given the program's graph while it
+is looked at, and given back after — by design, so that its names are seen upward; it gets no cell in that graph.

@@ -2,3 +2,4 @@
 sqlite_purchases	../programs/purchases.lm2	-	0	packages: sqlite; a database made, rows written, closed, opened again and read; a statement that SQLite refuses is told by its words
 sqlite_two_threads	../programs/two_threads.lm2	-	0	packages: sqlite; a made Thread writes by a connection of its own while the root reads by another
 sqlite_examples	../programs/astra_examples.lm2	-	0	packages: sqlite; three programs of the catalogue (docs/core_catalog/examples/data_sqlite_*): bound values 42, a rollback 50, a snapshot 7
+sqlite_backup_busy	../programs/backup_busy.lm2	-	0	packages: sqlite; a copy of a database that another connection holds closed gives the code of the step (5), and goes when it is let free

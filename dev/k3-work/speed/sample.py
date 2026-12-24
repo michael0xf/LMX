@@ -31,10 +31,22 @@ for line in subprocess.run(["nm", "-n", binary], capture_output=True, text=True)
     if len(parts) == 3 and parts[1] in "tTwW":
         table.append((int(parts[0], 16), re.sub(r"_[0-9a-f]{16}$", "", parts[2])))
 starts = [address for address, _ in table]
-counted = collections.Counter()
-for address in samples:
-    at = bisect.bisect_right(starts, address) - 1
-    counted[table[at][1] if at >= 0 and address < starts[-1] + 65536 else "(a library or the kernel)"] += 1
-print("samples", len(samples))
-for name, count in counted.most_common(int(sys.argv[2]) if len(sys.argv) > 2 else 24):
-    print(f"{100 * count / max(1, len(samples)):5.1f}% {name}")
+
+
+def tell(title, some):
+    counted = collections.Counter()
+    for address in some:
+        at = bisect.bisect_right(starts, address) - 1
+        counted[table[at][1] if at >= 0 and address < starts[-1] + 65536 else "(a library or the kernel)"] += 1
+    print(title, "samples", len(some))
+    for name, count in counted.most_common(int(sys.argv[2]) if len(sys.argv) > 2 else 24):
+        print(f"{100 * count / max(1, len(some)):5.1f}% {count:6d} {name}")
+
+
+# SAMPLE_PARTS: the second quarter of the run and the last quarter apart, for what grows with the run
+if os.environ.get("SAMPLE_PARTS"):
+    quarter = len(samples) // 4
+    tell("second quarter:", samples[quarter:2 * quarter])
+    tell("last quarter:", samples[3 * quarter:])
+else:
+    tell("all:", samples)

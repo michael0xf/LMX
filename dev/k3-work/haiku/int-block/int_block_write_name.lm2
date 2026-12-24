@@ -1,0 +1,14 @@
+# a write to a dense int block by name, read back by name: H\int\b := 9, H\int\b is 9 and H\int\a stays 7 (LMX_semantics :274); expected 0
+IntBlockWriteNameOnly:
+    import: @layout
+    H:
+        int: a := 7, b := 8
+    ---
+    return: int
+    run:
+        H\int\b := 9
+        if: H\int\b != 9
+            return: 1
+        if: H\int\a != 7
+            return: 2
+        return: 0

@@ -1,0 +1,13 @@
+# a dense int block read by index: H\int[0] and H\int[1] (a[i] selects an Array element, LMX_semantics :2117); expected 0
+IntBlockReadIndex:
+    import: @layout
+    H:
+        int: a := 7, b := 8
+    ---
+    return: int
+    run:
+        if: H\int[0] != 7
+            return: 1
+        if: H\int[1] != 8
+            return: 2
+        return: 0

@@ -1,0 +1,7 @@
+# case	test file	entry	expected exit	note
+int_block_read_name	int_block_read_name.lm2	IntBlockReadName\run	0	a dense int block read by name: H\int\a, H\int\b
+int_block_read_bare	int_block_read_bare.lm2	IntBlockReadBare\run	0	the bare names a and b in the methods of the group
+int_block_read_index	int_block_read_index.lm2	IntBlockReadIndex\run	0	a dense int block read by index: H\int[0], H\int[1] [translator: refused, exit 15: path_other int]
+int_block_length	int_block_length.lm2	IntBlockLength\run	0	length(H\int) is the element count, 2 [translator: the C does not build, lvalue expected]
+int_block_write_name_read_index	int_block_write_name_read_index.lm2	IntBlockWriteName\run	0	write by name H\int\b := 9, read by index H\int[1] [translator: refused, exit 15: path_other int]
+int_block_write_name	int_block_write_name.lm2	IntBlockWriteNameOnly\run	0	write by name H\int\b := 9, read back by name H\int\b and H\int\a

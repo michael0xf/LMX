@@ -1,0 +1,18 @@
+# a dense int block read by the bare names a and b in the methods of its group (block_defaults.lm2 pattern); expected 0
+IntBlockReadBare:
+    import: @layout
+    H:
+        int: a := 7, b := 8
+        return: int
+        first:
+            return: a
+        second:
+            return: b
+    ---
+    return: int
+    run:
+        if: H\first() != 7
+            return: 1
+        if: H\second() != 8
+            return: 2
+        return: 0

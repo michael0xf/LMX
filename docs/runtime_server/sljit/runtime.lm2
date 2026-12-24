@@ -27,6 +27,8 @@ RuntimeSljit:
         nextBody :@ 0
         nextTypes :@ 0
         nextCount :int 0
+        dependencies :@ 0
+        nextDependencies :@ 0
         held :int 0
     ---
     formal:
@@ -58,6 +60,13 @@ RuntimeSljit:
             name :@KernelLmx Names\arena_slot\lookup(arena slot)
             if: slot@ = 0 || name = 0
                 return: 15
+            if: field = Printer\field\declaration
+                decl :@KernelLmx (cast: (@KernelLmx) slot@)
+                if: length(decl) != 2U
+                    return: 15
+                parts :@@ (cast: (@@) decl\storage)
+                formal :@KernelLmx SljitEmit\written_type\read(parts + 1U)
+                return: RuntimeSljit\formal\bind(s n name formal)
             if: field = Printer\field\record
                 recorded :@KernelLmx Records\value\type_of((cast: (@byte) slot@))
                 if: recorded = 0
@@ -86,6 +95,12 @@ RuntimeSljit:
                 type := Literal\arena_spelled\system(arena "int")
             if: Printer\arena_name_word\equals(arena name "long") != 0
                 type := Literal\arena_spelled\system(arena "long")
+            if: Printer\arena_name_word\equals(arena name "float") != 0
+                type := Literal\arena_spelled\system(arena "float")
+            if: Printer\arena_name_word\equals(arena name "double") != 0
+                type := Literal\arena_spelled\system(arena "double")
+            if: type = 0 && depth > 0U
+                type := SljitStructures\model\find(arena row name)
             while: depth > 0U && type != 0
                 type := Types\arena_item\pointer(arena type)
                 depth := depth - 1U
@@ -164,6 +179,8 @@ RuntimeSljit:
             n[2] := 0U
             n[3] := 0U
             n[4] := 1U
+            n[5] := 0U
+            s[203] := 0
             return: 0
     ---
     # S0 is initially the array of places. Read it backwards so slot zero
@@ -185,7 +202,10 @@ RuntimeSljit:
                 s[1] := Literal\arena_spelled\system(arena "int")
             kind :int SljitEmit\kind\held((cast: (@KernelLmx) s[1]))
             types :int c.SLJIT_ARG_RETURN(SljitEmit\passed\code(kind)) | c.SLJIT_ARG_VALUE(c.SLJIT_ARG_TYPE_P 1) | c.SLJIT_ARG_VALUE(c.SLJIT_ARG_TYPE_P 2)
-            if: c.sljit_emit_enter(s[0] 0 types 3 5 768) != 0
+            frameSize :int 896
+            if: s[203] != 0
+                frameSize := 4992
+            if: c.sljit_emit_enter(s[0], 0, types, SljitEmit\scratch\registers(), 5, frameSize) != 0
                 return: 16
             c.sljit_emit_op1(s[0] c.SLJIT_MOV_P c.SLJIT_S4 0 c.SLJIT_S1 0)
             i :size_t n[0]
@@ -212,6 +232,7 @@ RuntimeSljit:
     ---
     build:
         owner :@Slot
+        root :@KernelLmx
         group :@KernelLmx
         method :@KernelLmx
         strict :int
@@ -219,10 +240,15 @@ RuntimeSljit:
         compile:
             if: owner = 0
                 return: 15
-            s :[203]@
-            n :[5]size_t
+            s :[212]@
+            n :[10]size_t
             if: RuntimeSljit\shape\inspect(@s[0] @n[0] group method strict) != 0
                 return: 15
+            unit :[6]@
+            unit[2] := 0
+            if: root != 0
+                RuntimeLinks\state\init(@unit[0] root group method)
+                s[203] := @unit[0]
             count :size_t n[0]
             signature :@@ (cast: (@@) Memory\count_size\allocate((count + 1U) sizeof(@KernelLmx)))
             if: signature = 0
@@ -234,11 +260,17 @@ RuntimeSljit:
                 fault := RuntimeSljit\native\emit(@s[0] @n[0] method signature @code)
                 c.sljit_free_compiler(s[0])
             if: code = 0
+                RuntimeLinks\table\release(unit[2])
                 Memory\address\free(signature)
                 return: fault
+            if: root != 0 && unit[5] != 0
+                backEdge :@@ (cast: (@@) unit[5])
+                backEdge[2] := code
             if: owner\pending != 0
                 c.sljit_free_code(owner\pending 0)
                 Memory\address\free(owner\nextTypes)
+                RuntimeLinks\table\release(owner\nextDependencies)
+            owner\nextDependencies := unit[2]
             owner\pending := code
             owner\nextBody := (cast: (@) method)
             owner\nextTypes := (cast: (@) signature)
@@ -251,9 +283,20 @@ RuntimeSljit:
         method :@KernelLmx
         return: int
         compile:
-            return: RuntimeSljit\build\compile(owner group method 1)
+            return: RuntimeSljit\build\compile(owner 0 group method 1)
         extended:
-            return: RuntimeSljit\build\compile(owner group method 0)
+            return: RuntimeSljit\build\compile(owner 0 group method 0)
+    ---
+    linked:
+        owner :@Slot
+        root :@KernelLmx
+        group :@KernelLmx
+        method :@KernelLmx
+        return: int
+        compile:
+            if: root = 0
+                return: 15
+            return: RuntimeSljit\build\compile(owner root group method 0)
     ---
     boundary:
         owner :@Slot
@@ -263,6 +306,8 @@ RuntimeSljit:
                 return: 0
             old :@ owner\active
             types :@ owner\types
+            dependencies :@ owner\dependencies
+            owner\dependencies := owner\nextDependencies
             owner\active := owner\pending
             owner\body := owner\nextBody
             owner\types := owner\nextTypes
@@ -271,9 +316,11 @@ RuntimeSljit:
             owner\nextBody := 0
             owner\nextTypes := 0
             owner\nextCount := 0
+            owner\nextDependencies := 0
             if: old != 0
                 c.sljit_free_code(old 0)
                 Memory\address\free(types)
+                RuntimeLinks\table\release(dependencies)
             return: 1
         close:
             if: owner = 0 || owner\held != 0
@@ -281,9 +328,12 @@ RuntimeSljit:
             if: owner\pending != 0
                 c.sljit_free_code(owner\pending 0)
                 Memory\address\free(owner\nextTypes)
+                RuntimeLinks\table\release(owner\nextDependencies)
             if: owner\active != 0
                 c.sljit_free_code(owner\active 0)
                 Memory\address\free(owner\types)
+                RuntimeLinks\table\release(owner\dependencies)
+            owner\dependencies := 0
             owner\active := 0
             owner\body := 0
             owner\types := 0
@@ -292,6 +342,7 @@ RuntimeSljit:
             owner\nextBody := 0
             owner\nextTypes := 0
             owner\nextCount := 0
+            owner\nextDependencies := 0
             return: 1
     ---
     # A miss (0) means no code ran. A fault (<0) must not be replayed.
@@ -322,30 +373,36 @@ RuntimeSljit:
                     return: 0
                 i := i + 1
             arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
-            remaining :int budget
+            # Independent limits for loop tests, call depth and total calls.
+            remaining :[3]int
+            remaining[0] := budget
+            remaining[1] := 64
+            remaining[2] := 1000000
             owner\held := owner\held + 1
-            if: resultType = 0 || resultType = Literal\arena_spelled\system(arena "int")
+            if: resultType = 0 || resultType = Literal\arena_spelled\system(arena "int") || resultType = Literal\arena_spelled\system(arena "float")
                 f :@IntEntry owner\active
-                small :int f(places @remaining)
-                if: remaining >= 0 && resultType != 0
-                    out :@int (cast: (@int) result)
-                    out@ := small
+                small :int f(places @remaining[0])
+                if: remaining[0] >= 0 && resultType != 0
+                    Memory\destination_source_count\copy((cast: (@byte) result) (cast: (@byte) @small) sizeof(int))
             else:
                 if: resultType = Literal\arena_spelled\system(arena "long")
                     g :@LongEntry owner\active
-                    wide :long g(places @remaining)
-                    if: remaining >= 0
+                    wide :long g(places @remaining[0])
+                    if: remaining[0] >= 0
                         out :@long (cast: (@long) result)
                         out@ := wide
                 else:
                     h :@PointerEntry owner\active
-                    address :size_t h(places @remaining)
-                    if: remaining >= 0
-                        out :@@ (cast: (@@) result)
-                        out@ := (cast: (@) address)
+                    address :size_t h(places @remaining[0])
+                    if: remaining[0] >= 0
+                        if: resultType = Literal\arena_spelled\system(arena "double")
+                            Memory\destination_source_count\copy((cast: (@byte) result) (cast: (@byte) @address) sizeof(double))
+                        else:
+                            out :@@ (cast: (@@) result)
+                            out@ := (cast: (@) address)
             owner\held := owner\held - 1
-            if: remaining < 0
-                return: remaining
+            if: remaining[0] < 0
+                return: remaining[0]
             return: 1
     ---
     call:

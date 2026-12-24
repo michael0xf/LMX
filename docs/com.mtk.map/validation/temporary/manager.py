@@ -1,5 +1,5 @@
 # TEMPORARY — временная обвязка для проверки черновика Mix.
-"""Provider harness for the MixaManager draft. Only the local November fixture can copy files."""
+"""Provider harness for the LMX Commander draft. Only the local November fixture can copy files."""
 from dataclasses import dataclass, field
 from pathlib import Path
 import re
@@ -128,7 +128,7 @@ def listing(engine, path):
 
 @dataclass
 class Console:
-    log: list = field(default_factory=lambda: ['MixaManager   ·   F1 помощь   ·   Ctrl+O терминал'])
+    log: list = field(default_factory=lambda: ['LMX Commander   ·   F1 помощь   ·   Ctrl+O терминал'])
     text: str = ''
     pos: int = 0
 
@@ -1077,7 +1077,7 @@ Ctrl+B / Ctrl+F назад и вперёд. Ctrl+G поиск.\nF10 заверш
 
 # Host-only ports are explicit, never implicit desktop permissions.
 INFO = {
-    'ABOUT': ('MixaManager', 'Mix · документ LMX\nДва списка и терминал · F1'),
+    'ABOUT': ('LMX Commander', 'Mix · документ LMX\nДва списка и терминал · F1'),
     'PROTECTED': ('Выбранные данные', 'Выберите идентификатор поля у владельца Mix.\nКлючи остаются у владельца.'),
     'GRANTS': ('Передача прав', 'Выдача действует только на выбранное поле.\nСрок и права ограничены родительским билетом.'),
     'REVOKE': ('Отзыв', 'Отзыв предка закрывает доступ по всей ветви. Требуется владелец Mix.'),

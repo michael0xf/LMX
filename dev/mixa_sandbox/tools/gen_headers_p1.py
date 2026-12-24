@@ -1,5 +1,5 @@
 from pathlib import Path
-DST = Path(r"C:\Nyasha_Planet\L1\dev\mixa_migration\mixa_manager")
+DST = Path(r"C:\Nyasha_Planet\L1\dev\mixa_migration\lmx_commander")
 
 def w(name, text):
     p = DST / name

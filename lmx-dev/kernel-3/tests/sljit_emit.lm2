@@ -12,7 +12,8 @@ include: "<sljitLir.c>"
 # logic and the conditional. The widths of int and long are the running machine's.
 # In the guarded ABI, S4 points to the remaining loop-test budget. Negative values
 # report exhaustion or an error to the caller before it can use a result. This
-# permits division, remainder, integer power, variable shifts and pointer offsets.
+# permits integer division, remainder, power, variable shifts and pointer offsets.
+# The live ABI also carries float/double as bits and checks real-to-integer casts.
 # Plain calls can only shift by a checked literal. The caller owns the storage,
 # bounds and lifetime of any pointer. The loop budget is separate from the running
 # flag required for kernel integration.
@@ -23,6 +24,9 @@ include: "<sljitLir.c>"
 # s holds the compiler (0), return TYPE (1), nearest loop label (2), names (3..70),
 # open breaks (71..134) and TYPEs (135..202). n holds scope size (0), formal count
 # (1), loop depth (2), pending break count (3) and the guarded ABI flag (4).
+# Only linked.compile sets s[203] to a private linker context. n[5] counts
+# outgoing arguments under construction. The linker owns the area after byte
+# 895 and two additional status words after the loop counter in S4.
 SljitEmit:
     import: @layout
     # the Frame of node whose head is word, 0 where there is none
@@ -112,7 +116,7 @@ SljitEmit:
             c.sljit_emit_op1(s[0], moved, c.SLJIT_MEM1(c.SLJIT_SP), at, reg, 0)
             return: 0
     ---
-    # what the machine holds of a value of TYPE type: 1 a number of 4 bytes, 2 of 8, 3 a pointer; 0 a TYPE this module does not write (it writes int, long and pointers to them)
+    # what the machine holds of a value of TYPE type: 1/2 signed integer of 4/8 bytes, 3 pointer, 4 float, 5 double, 0 unsupported
     kind:
         type :@KernelLmx
         return: int
@@ -120,6 +124,10 @@ SljitEmit:
             arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
             if: type = 0
                 return: 0
+            if: type = Literal\arena_spelled\system(arena "float") && sizeof(float) = 4U && c.sljit_has_cpu_feature(c.SLJIT_HAS_FPU) != 0 && c.sljit_has_cpu_feature(c.SLJIT_HAS_COPY_F32) != 0
+                return: 4
+            if: type = Literal\arena_spelled\system(arena "double") && sizeof(double) = 8U && sizeof(size_t) = 8U && c.sljit_has_cpu_feature(c.SLJIT_HAS_FPU) != 0 && c.sljit_has_cpu_feature(c.SLJIT_HAS_COPY_F64) != 0
+                return: 5
             if: type = Literal\arena_spelled\system(arena "int") || type = Literal\arena_spelled\system(arena "long") || type = Literal\arena_spelled\system(arena "ptrdiff_t")
                 if: Types\item\bytes(type) = 8U
                     return: 2
@@ -127,16 +135,37 @@ SljitEmit:
             fields :@KernelTypeFields (cast: (@KernelTypeFields) type\storage)
             if: fields\family != Types\arena_to_ref_lmx\pointer(arena)
                 return: 0
+            if: Walk\arena_type_to_int\structure(arena (cast: (@KernelLmx) (fields\target)@)) != 0
+                return: 3
             if: SljitEmit\kind\held((cast: (@KernelLmx) (fields\target)@)) = 0
                 return: 0
             return: 3
+    ---
+    # The standalone L1 test ABI excludes real places, including locals
+    # and their addresses. The live ABI carries their bits across calls.
+    admitted:
+        n :@size_t
+        type :@KernelLmx
+        return: int
+        kind:
+            held :int SljitEmit\kind\held(type)
+            if: n[4] = 1U
+                return: held
+            leaf :int held
+            while: leaf = 3
+                fields :@KernelTypeFields (cast: (@KernelTypeFields) type\storage)
+                type := (cast: (@KernelLmx) (fields\target)@)
+                leaf := SljitEmit\kind\held(type)
+            if: leaf = 4 || leaf = 5
+                return: 0
+            return: held
     ---
     # the move of a value of that kind
     move:
         kind :int
         return: int
         of:
-            if: kind = 1
+            if: kind = 1 || kind = 4
                 return: c.SLJIT_MOV32
             if: kind = 3
                 return: c.SLJIT_MOV_P
@@ -151,7 +180,7 @@ SljitEmit:
             name :@KernelLmx Names\arena_slot\lookup(arena slot)
             return: (cast: (int) (Printer\arena_place\field(arena slot) = Printer\field\literal && name != 0 && Printer\arena_name_word\equals(arena name "0") != 0))
     ---
-    # the TYPE a declaration of the graph writes: the word int or long, or the frame `@` around it (a pointer to it, one for each sign); 0 for another
+    # the TYPE a declaration of the graph writes: a scalar name or the frame `@` around it (a pointer to it, one for each sign); 0 for another
     written_type:
         slot :@@
         return: @KernelLmx
@@ -165,6 +194,10 @@ SljitEmit:
                     return: Literal\arena_spelled\system(arena "int")
                 if: Printer\arena_name_word\equals(arena name "long") != 0
                     return: Literal\arena_spelled\system(arena "long")
+                if: Printer\arena_name_word\equals(arena name "float") != 0
+                    return: Literal\arena_spelled\system(arena "float")
+                if: Printer\arena_name_word\equals(arena name "double") != 0
+                    return: Literal\arena_spelled\system(arena "double")
                 return: 0
             if: Printer\arena_place\field(arena slot) != Printer\field\frame
                 return: 0
@@ -178,6 +211,8 @@ SljitEmit:
             if: SljitEmit\node_cells\carried((cast: (@KernelLmx) slot@) @under @spare) != 1U
                 return: 0
             made :@KernelLmx SljitEmit\written_type\read(under)
+            if: made = 0 && Printer\arena_place\field(arena under) = Printer\field\atom
+                made := SljitStructures\model\find(arena (cast: (@KernelLmx) slot@) Names\arena_slot\lookup(arena under))
             while: made != 0 && count > 0U
                 made := Types\arena_item\pointer(arena made)
                 count := count - 1U
@@ -206,6 +241,19 @@ SljitEmit:
                 return: 0
             if: held = 3
                 return: 15
+            if: wanted = 4 || wanted = 5
+                if: held = wanted
+                    return: 0
+                if: held = 5 && wanted = 4
+                    decimal :@byte SljitEmit\decimal\exact(slot)
+                    if: decimal != 0
+                        return: SljitEmit\real_record\emit(s decimal to reg)
+                SljitEmit\unpack\into(s held wanted reg c.SLJIT_FR0)
+                SljitEmit\pack\bits(s wanted reg)
+                return: 0
+            if: held = 4 || held = 5
+                # A typed real needs an explicit cast to an integer place.
+                return: 15
             if: held = 1 && wanted = 2
                 c.sljit_emit_op1(s[0], c.SLJIT_MOV_S32, reg, 0, reg, 0)
             if: held = 2 && wanted = 1
@@ -219,6 +267,8 @@ SljitEmit:
         asked :int
         return: @
         jumped:
+            if: kind = 4 || kind = 5
+                return: SljitEmit\real_test\jumped(s kind asked)
             wide :int asked
             if: kind = 1
                 wide := asked | c.SLJIT_32
@@ -252,6 +302,8 @@ SljitEmit:
                 return: 15
             field :int Printer\arena_place\field(arena slot)
             name :@KernelLmx Names\arena_slot\lookup(arena slot)
+            if: name != 0 && field = Printer\field\frame && Printer\arena_name_word\equals(arena name "\\") != 0
+                return: SljitStructures\path\address(s n (cast: (@KernelLmx) slot@) element)
             if: name = 0 || (field != Printer\field\square && field != Printer\field\frame)
                 return: 15
             node :@KernelLmx (cast: (@KernelLmx) slot@)
@@ -279,6 +331,8 @@ SljitEmit:
                         return: 15
                     pointed_type :@KernelTypeFields (cast: (@KernelTypeFields) holds\storage)
                     element@ := (cast: (@KernelLmx) (pointed_type\target)@)
+                    if: SljitEmit\kind\held(element@) = 0
+                        return: 15
                     SljitEmit\base\check(s n c.SLJIT_R0)
                     return: 0
                 if: carried != 2U || Printer\arena_name_word\equals(arena name "var[]") = 0
@@ -308,7 +362,7 @@ SljitEmit:
             if: number = 1
                 c.sljit_emit_op1(s[0], c.SLJIT_MOV_S32, c.SLJIT_R0, 0, c.SLJIT_R0, 0)
             shift :long 2
-            if: sized = 2 || (sized = 3 && sizeof(@KernelLmx) = 8U)
+            if: sized = 2 || sized = 5 || (sized = 3 && sizeof(@KernelLmx) = 8U)
                 shift := 3
             c.sljit_emit_op2(s[0], c.SLJIT_SHL, c.SLJIT_R0, 0, c.SLJIT_R0, 0, c.SLJIT_IMM, shift)
             if: base < 0
@@ -318,6 +372,237 @@ SljitEmit:
             SljitEmit\base\check(s n c.SLJIT_R1)
             c.sljit_emit_op2(s[0], c.SLJIT_ADD, c.SLJIT_R0, 0, c.SLJIT_R1, 0, c.SLJIT_R0, 0)
             return: 0
+    ---
+    # Signature and spill slots keep the bit pattern in an integer register.
+    # FR0/FR1 live for one operation only, never across a call or branch body.
+    scratch:
+        return: int
+        registers:
+            if: c.sljit_has_cpu_feature(c.SLJIT_HAS_FPU) = 0
+                return: 3
+            return: 3 | c.SLJIT_ENTER_FLOAT(2)
+    ---
+    real:
+        kind :int
+        return: int
+        narrow:
+            if: kind = 4
+                return: c.SLJIT_32
+            return: 0
+    ---
+    # Input reg is either signed integer or already the bits of a real.
+    # Output fr is a native float or double of the requested precision.
+    unpack:
+        s :@@
+        int: held wanted reg fr
+        into:
+            if: held = 1 || held = 2
+                op :int c.SLJIT_CONV_F64_FROM_SW
+                if: held = 1
+                    op := c.SLJIT_CONV_F64_FROM_S32
+                c.sljit_emit_fop1(s[0], op | SljitEmit\real\narrow(wanted), fr, 0, reg, 0)
+            else:
+                c.sljit_emit_fcopy(s[0], c.SLJIT_COPY_TO_F64 | SljitEmit\real\narrow(held), fr, reg)
+                if: held != wanted
+                    c.sljit_emit_fop1(s[0], c.SLJIT_CONV_F64_FROM_F32 | SljitEmit\real\narrow(wanted), fr, 0, fr, 0)
+    ---
+    pack:
+        s :@@
+        int: kind reg
+        bits:
+            c.sljit_emit_fcopy(s[0], c.SLJIT_COPY_FROM_F64 | SljitEmit\real\narrow(kind), c.SLJIT_FR0, reg)
+    ---
+    # A written decimal is still open. Read its exact record at float precision
+    # where a float operand selects the working precision.
+    decimal:
+        slot :@@
+        return: @byte
+        exact:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            # As in Walk.open_operand, a single group or unary sign leaves
+            # the precision open. Never evaluate a nested expression twice.
+            negate :int 0
+            depth :int 0
+            while: slot != 0 && slot@ != 0
+                form :int Printer\arena_place\field(arena slot)
+                if: form = Printer\field\literal
+                    break
+                if: form = Printer\field\frame
+                    word :@KernelLmx Names\arena_slot\lookup(arena slot)
+                    if: word = 0 || Walk\lmx_text_to_int\among(word "+ -") = 0
+                        return: 0
+                    if: Printer\arena_name_word\equals(arena word "-") != 0
+                        negate := 1 - negate
+                else:
+                    if: form != Printer\field\group
+                        return: 0
+                @@: one := 0, spare := 0
+                if: depth >= 32 || SljitEmit\node_cells\carried((cast: (@KernelLmx) slot@) @one @spare) != 1U
+                    return: 0
+                slot := one
+                depth := depth + 1
+            record :@byte SljitEmit\literal\record(arena slot)
+            negative :int 0
+            coefficient :ulonglong 0ULL
+            exponent :int 0
+            if: Numbers\arena_record_to_int\exact(arena record @negative @coefficient @exponent) = 0
+                return: 0
+            if: negate = 0
+                return: record
+            return: Numbers\arena_family_negative_magnitude_exponent_to_ref_byte\exact(arena Types\value_to_ref_lmx\family(record) (1 - negative) coefficient exponent)
+    ---
+    real_record:
+        s :@@
+        record :@byte
+        type :@KernelLmx
+        reg :int
+        return: int
+        emit:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            kind :int SljitEmit\kind\held(type)
+            if: kind != 4 && kind != 5
+                return: 15
+            if: Types\arena_record_to_ref_lmx\numeric(arena record) != type
+                record := Types\arena_type_record_negate\admitted(arena type record 0)
+                if: record = 0
+                    return: 15
+            bits :ulonglong Types\byte_size_t_to_ulonglong\read(record Types\item\bytes(type))
+            c.sljit_emit_op1(s[0], SljitEmit\move\of(kind), reg, 0, c.SLJIT_IMM, (cast: (longlong) bits))
+            return: 0
+    ---
+    # A cast truncates towards zero. Test the source first so NaN, infinities
+    # and out-of-range results cannot depend on the host conversion instruction.
+    truncate:
+        s :@@
+        int: held wanted
+        emit:
+            SljitEmit\unpack\into(s held held c.SLJIT_R0 c.SLJIT_FR0)
+            narrow :int SljitEmit\real\narrow(held)
+            op :int c.SLJIT_CONV_S32_FROM_F64
+            limit :double 2147483648.0
+            if: wanted = 2
+                op := c.SLJIT_CONV_SW_FROM_F64
+                limit := 9223372036854775808.0
+            if: held = 4
+                c.sljit_emit_fset32(s[0], c.SLJIT_FR1, (cast: (float) limit))
+            else:
+                c.sljit_emit_fset64(s[0], c.SLJIT_FR1, limit)
+            below :@ c.sljit_emit_fcmp(s[0], c.SLJIT_ORDERED_LESS | narrow, c.SLJIT_FR0, 0, c.SLJIT_FR1, 0)
+            SljitEmit\fault\leave(s, -8)
+            c.sljit_set_label(below, c.sljit_emit_label(s[0]))
+            # Only double -> int can represent values strictly between MIN-1 and MIN.
+            lower :int c.SLJIT_ORDERED_GREATER_EQUAL
+            if: held = 5 && wanted = 1
+                lower := c.SLJIT_ORDERED_GREATER
+                c.sljit_emit_fset64(s[0], c.SLJIT_FR1, -2147483649.0)
+            else:
+                c.sljit_emit_fop1(s[0], c.SLJIT_NEG_F64 | narrow, c.SLJIT_FR1, 0, c.SLJIT_FR1, 0)
+            above :@ c.sljit_emit_fcmp(s[0], lower | narrow, c.SLJIT_FR0, 0, c.SLJIT_FR1, 0)
+            SljitEmit\fault\leave(s, -8)
+            c.sljit_set_label(above, c.sljit_emit_label(s[0]))
+            c.sljit_emit_fop1(s[0], op | narrow, c.SLJIT_R0, 0, c.SLJIT_FR0, 0)
+    ---
+    # Both +0 and -0 are false, NaN is true.
+    real_test:
+        s :@@
+        int: kind asked
+        return: @
+        jumped:
+            SljitEmit\unpack\into(s kind kind c.SLJIT_R0 c.SLJIT_FR0)
+            if: kind = 4
+                c.sljit_emit_fset32(s[0], c.SLJIT_FR1, 0.0f)
+            else:
+                c.sljit_emit_fset64(s[0], c.SLJIT_FR1, 0.0)
+            predicate :int c.SLJIT_ORDERED_EQUAL
+            if: asked = c.SLJIT_NOT_EQUAL
+                predicate := c.SLJIT_UNORDERED_OR_NOT_EQUAL
+            return: c.sljit_emit_fcmp(s[0], predicate | SljitEmit\real\narrow(kind), c.SLJIT_FR0, 0, c.SLJIT_FR1, 0)
+    ---
+    real_step:
+        s :@@
+        int: kind operation
+        emit:
+            SljitEmit\unpack\into(s kind kind c.SLJIT_R0 c.SLJIT_FR0)
+            if: kind = 4
+                c.sljit_emit_fset32(s[0], c.SLJIT_FR1, 1.0f)
+            else:
+                c.sljit_emit_fset64(s[0], c.SLJIT_FR1, 1.0)
+            op :int c.SLJIT_ADD_F64
+            if: operation = c.SLJIT_SUB
+                op := c.SLJIT_SUB_F64
+            c.sljit_emit_fop2(s[0], op | SljitEmit\real\narrow(kind), c.SLJIT_FR0, 0, c.SLJIT_FR0, 0, c.SLJIT_FR1, 0)
+            SljitEmit\pack\bits(s kind c.SLJIT_R1)
+    ---
+    real_binary:
+        s :@@
+        n :@size_t
+        code :int
+        left_type :@KernelLmx
+        other_type :@KernelLmx
+        left :@@
+        right :@@
+        kept :long
+        typed :@@KernelLmx
+        return: int
+        emit:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            a :int SljitEmit\kind\held(left_type)
+            b :int SljitEmit\kind\held(other_type)
+            if: a = 3 || b = 3 || a = 0 || b = 0
+                return: 15
+            common :@KernelLmx Static\arena_left_right_to_ref_lmx\arithmetic(arena left_type other_type)
+            c.sljit_emit_op1(s[0], SljitEmit\move\of(a), c.SLJIT_R1, 0, c.SLJIT_MEM1(c.SLJIT_SP), kept)
+            if: a = 4 && b = 5
+                exact :@byte SljitEmit\decimal\exact(right)
+                if: exact != 0
+                    common := left_type
+                    if: SljitEmit\real_record\emit(s exact common c.SLJIT_R0) != 0
+                        return: 15
+                    b := 4
+            if: a = 5 && b = 4
+                exact :@byte SljitEmit\decimal\exact(left)
+                if: exact != 0
+                    common := other_type
+                    if: SljitEmit\real_record\emit(s exact common c.SLJIT_R1) != 0
+                        return: 15
+                    a := 4
+            kind :int SljitEmit\kind\held(common)
+            if: kind != 4 && kind != 5
+                return: 15
+            SljitEmit\unpack\into(s a kind c.SLJIT_R1 c.SLJIT_FR0)
+            SljitEmit\unpack\into(s b kind c.SLJIT_R0 c.SLJIT_FR1)
+            narrow :int SljitEmit\real\narrow(kind)
+            op :int 0
+            if: code = Static\operators\add
+                op := c.SLJIT_ADD_F64
+            if: code = Static\operators\subtract
+                op := c.SLJIT_SUB_F64
+            if: code = Static\operators\multiply
+                op := c.SLJIT_MUL_F64
+            if: code = Static\operators\divide
+                op := c.SLJIT_DIV_F64
+            if: op != 0
+                typed@ := common
+                c.sljit_emit_fop2(s[0], op | narrow, c.SLJIT_FR0, 0, c.SLJIT_FR0, 0, c.SLJIT_FR1, 0)
+                SljitEmit\pack\bits(s kind c.SLJIT_R0)
+                return: 0
+            if: code = Static\operators\equal
+                op := c.SLJIT_ORDERED_EQUAL
+            if: code = Static\operators\not_equal
+                op := c.SLJIT_UNORDERED_OR_NOT_EQUAL
+            if: code = Static\operators\less
+                op := c.SLJIT_ORDERED_LESS
+            if: code = Static\operators\less_equal
+                op := c.SLJIT_ORDERED_LESS_EQUAL
+            if: code = Static\operators\greater
+                op := c.SLJIT_ORDERED_GREATER
+            if: code = Static\operators\greater_equal
+                op := c.SLJIT_ORDERED_GREATER_EQUAL
+            if: op = 0
+                return: 15
+            typed@ := Types\arena_to_ref_lmx\integer(arena)
+            taken :@ c.sljit_emit_fcmp(s[0], op | narrow, c.SLJIT_FR0, 0, c.SLJIT_FR1, 0)
+            return: SljitEmit\flag\made(s n taken)
     ---
     # Guarded ABI only. S4 holds the address of a signed int, initially non-negative.
     # The caller rejects a negative status before publishing the placeholder result.
@@ -484,6 +769,42 @@ SljitEmit:
             typed@ := common
             return: 0
     ---
+    linkData:
+        state :@@
+        counters :@size_t
+        path :@KernelLmx
+        depth :int
+        typed :@@KernelLmx
+        return: int
+    LinkEmitter :: @linkData
+    ---
+    # Only the live ABI may supply a compilation hook. A field path ends
+    # with an atom, a call path ends with a Frame holding the actuals.
+    link:
+        s :@@
+        n :@size_t
+        slot :@@
+        depth :int
+        typed :@@KernelLmx
+        return: int
+        emit:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            name :@KernelLmx Names\arena_slot\lookup(arena slot)
+            if: slot@ = 0 || name = 0 || Printer\arena_name_word\equals(arena name "\\") = 0
+                return: -1
+            path :@KernelLmx (cast: (@KernelLmx) slot@)
+            tail :size_t length(path)
+            fields :@@ (cast: (@@) path\storage)
+            while: tail > 0U
+                tail := tail - 1U
+                if: SljitEmit\cell_of\real(fields + tail) != 0
+                    if: Printer\arena_place\field(arena fields + tail) != Printer\field\frame
+                        return: -1
+                    context :@@ (cast: (@@) s[203])
+                    send :@LinkEmitter (cast: (@LinkEmitter) context[0])
+                    return: send(s n path depth typed)
+            return: -1
+    ---
     # one expression into R0, its TYPE into typed: 0 written, 15 a form this module does not write. The left operand of a binary operation waits in the frame at its depth
     expression:
         s :@@
@@ -499,6 +820,10 @@ SljitEmit:
             number_type :@KernelLmx Literal\arena_spelled\system(arena "int")
             field :int Printer\arena_place\field(arena slot)
             name :@KernelLmx Names\arena_slot\lookup(arena slot)
+            if: n[4] = 1U && s[203] != 0 && field = Printer\field\frame
+                linked :int SljitEmit\link\emit(s n slot depth typed)
+                if: linked >= 0
+                    return: linked
             if: field = Printer\field\atom
                 if: name = 0
                     return: 15
@@ -511,6 +836,14 @@ SljitEmit:
                 record :@byte SljitEmit\literal\record(arena slot)
                 negative :int 0
                 magnitude :ulonglong 0ULL
+                real_type :@KernelLmx Types\arena_record_to_ref_lmx\numeric(arena record)
+                if: real_type = Types\arena_to_ref_lmx\written_decimal(arena)
+                    real_type := Literal\arena_spelled\system(arena "double")
+                if: real_type != 0 && Types\item_to_ref_lmx\numeric(real_type) = Types\arena_to_ref_lmx\floating_class(arena)
+                    if: n[4] != 1U
+                        return: 15
+                    typed@ := real_type
+                    return: SljitEmit\real_record\emit(s record real_type c.SLJIT_R0)
                 if: record = 0 || Types\arena_record_to_int\integer(arena record @negative @magnitude) != 0
                     return: 15
                 made :@KernelLmx Types\arena_record_to_ref_lmx\numeric(arena record)
@@ -523,7 +856,7 @@ SljitEmit:
                 typed@ := made
                 c.sljit_emit_op1(s[0], SljitEmit\move\of(wide), c.SLJIT_R0, 0, c.SLJIT_IMM, (cast: (longlong) bits))
                 return: 0
-            if: field = Printer\field\square || (field = Printer\field\frame && name != 0 && Walk\lmx_text_to_int\among(name "var[] var@") != 0)
+            if: field = Printer\field\square || (field = Printer\field\frame && name != 0 && (Walk\lmx_text_to_int\among(name "var[] var@") != 0 || Printer\arena_name_word\equals(arena name "\\") != 0))
                 element :@KernelLmx 0
                 reached :int SljitEmit\address\found(s n slot depth @element)
                 if: reached != 0
@@ -554,6 +887,8 @@ SljitEmit:
                 # Only an existing indirect place can escape, never a spill.
                 if: n[4] != 1U
                     return: 15
+                if: Printer\arena_place\field(arena left) = Printer\field\atom
+                    return: SljitStructures\named\address(s n node left typed)
                 under :@KernelLmx 0
                 pointed :int SljitEmit\address\found(s n left (depth + 1) @under)
                 if: pointed != 0
@@ -569,13 +904,20 @@ SljitEmit:
                 if: SljitEmit\node_cells\carried((cast: (@KernelLmx) left@) @written_type @extra) != 1U
                     return: 15
                 wanted :@KernelLmx SljitEmit\written_type\read(written_type)
-                if: wanted = 0 || SljitEmit\kind\held(wanted) = 3
+                if: SljitEmit\admitted\kind(n wanted) = 0 || SljitEmit\kind\held(wanted) = 3
                     return: 15
                 input_type :@KernelLmx 0
                 status :int SljitEmit\expression\written(s n right (depth + 1) @input_type)
                 if: status != 0
                     return: status
                 typed@ := wanted
+                source :int SljitEmit\kind\held(input_type)
+                target :int SljitEmit\kind\held(wanted)
+                if: (source = 4 || source = 5) && (target = 1 || target = 2)
+                    if: n[4] != 1U
+                        return: 15
+                    SljitEmit\truncate\emit(s source target)
+                    return: 0
                 return: SljitEmit\turn\made(s input_type wanted right c.SLJIT_R0)
             if: operands = 1U && Walk\lmx_text_to_int\among(name "++var --var var++ var--") != 0
                 return: SljitEmit\update\written(s n name left 0 depth typed)
@@ -606,6 +948,13 @@ SljitEmit:
                     return: 15
                 typed@ := negated
                 if: code = Static\operators\add
+                    return: 0
+                if: held = 4 || held = 5
+                    if: invert != 0
+                        return: 15
+                    SljitEmit\unpack\into(s held held c.SLJIT_R0 c.SLJIT_FR0)
+                    c.sljit_emit_fop1(s[0], c.SLJIT_NEG_F64 | SljitEmit\real\narrow(held), c.SLJIT_FR0, 0, c.SLJIT_FR0, 0)
+                    SljitEmit\pack\bits(s held c.SLJIT_R0)
                     return: 0
                 if: invert != 0
                     flip :int c.SLJIT_XOR
@@ -667,6 +1016,10 @@ SljitEmit:
         return: int
         emit:
             arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            held :int SljitEmit\kind\held(left_type)
+            waiting :int SljitEmit\kind\held(other_type)
+            if: held = 4 || held = 5 || waiting = 4 || waiting = 5
+                return: SljitEmit\real_binary\emit(s n code left_type other_type left right kept typed)
             operation :int 0
             compare :int 0 - 1
             unsigned_compare :int 0 - 1
@@ -713,8 +1066,6 @@ SljitEmit:
                 unsigned_compare := c.SLJIT_GREATER_EQUAL
             if: operation = 0 && compare < 0 && divide = 0 && power = 0
                 return: 15
-            held :int SljitEmit\kind\held(left_type)
-            waiting :int SljitEmit\kind\held(other_type)
             if: held = 0 || waiting = 0
                 return: 15
             both_type :@KernelLmx 0
@@ -779,7 +1130,7 @@ SljitEmit:
             here :int (cast: (int) n[0])
             if: Printer\arena_place\field(arena slot) = Printer\field\record
                 type :@KernelLmx WalkText\arena_slot_to_lmx\recorded(arena slot)
-                sized :int SljitEmit\kind\held(type)
+                sized :int SljitEmit\admitted\kind(n type)
                 if: sized = 0
                     return: 15
                 told :@KernelLmx L1Graph\declaration_type\record(arena slot)
@@ -809,7 +1160,7 @@ SljitEmit:
                 return: 15
             parts :@@ (cast: (@@) node\storage)
             type_of_it :@KernelLmx SljitEmit\written_type\read(parts + 1)
-            if: type_of_it = 0
+            if: SljitEmit\admitted\kind(n type_of_it) = 0
                 return: 15
             from :@KernelLmx 0
             written :int SljitEmit\expression\written(s n (parts + 2) 0 @from)
@@ -982,6 +1333,10 @@ SljitEmit:
             arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
             field :int Printer\arena_place\field(arena slot)
             name :@KernelLmx Names\arena_slot\lookup(arena slot)
+            if: n[4] = 1U && s[203] != 0 && other = 0 && field = Printer\field\frame
+                linked :int SljitEmit\link\emit(s n slot 0 0)
+                if: linked >= 0
+                    return: linked
             if: field = Printer\field\record || field = Printer\field\declaration
                 if: other != 0
                     return: 15
@@ -1093,6 +1448,8 @@ SljitEmit:
         bytes:
             fields :@KernelTypeFields (cast: (@KernelTypeFields) pointer\storage)
             element :@KernelLmx (cast: (@KernelLmx) (fields\target)@)
+            if: SljitEmit\kind\held(element) = 0
+                return: 0
             if: SljitEmit\kind\held(element) = 3
                 return: (cast: (long) sizeof(@KernelLmx))
             return: (cast: (long) Types\item\bytes(element))
@@ -1207,7 +1564,10 @@ SljitEmit:
                     operation := operation | c.SLJIT_32
                 if: kind = 3
                     SljitEmit\base\check(s n c.SLJIT_R0)
-                c.sljit_emit_op2(s[0], operation, c.SLJIT_R1, 0, c.SLJIT_R0, 0, c.SLJIT_IMM, step_by)
+                if: kind = 4 || kind = 5
+                    SljitEmit\real_step\emit(s kind operation)
+                else:
+                    c.sljit_emit_op2(s[0], operation, c.SLJIT_R1, 0, c.SLJIT_R0, 0, c.SLJIT_IMM, step_by)
                 if: target < 0
                     c.sljit_emit_op1(s[0], move, c.SLJIT_MEM1(c.SLJIT_R2), 0, c.SLJIT_R1, 0)
                 else:
@@ -1262,8 +1622,8 @@ SljitEmit:
             fault@ := 15
             if: group = 0 || body = 0
                 return: 0
-            s :@@ (cast: (@@) Memory\count_size\allocate(203U sizeof(@KernelLmx)))
-            n :@size_t (cast: (@size_t) Memory\count_size\allocate(5U sizeof(size_t)))
+            s :@@ (cast: (@@) Memory\count_size\allocate(212U sizeof(@KernelLmx)))
+            n :@size_t (cast: (@size_t) Memory\count_size\allocate(10U sizeof(size_t)))
             code :@ 0
             compiler :@ 0
             if: s = 0 || n = 0
@@ -1273,13 +1633,15 @@ SljitEmit:
                 n[2] := 0U
                 n[3] := 0U
                 n[4] := 0U
+                n[5] := 0U
+                s[203] := 0
                 cells :@@ (cast: (@@) group\storage)
                 at :size_t 0U
                 taken :int 1
                 while: at < length(group)
                     if: Printer\arena_place\field(arena cells + at) = Printer\field\record
                         formal :@KernelLmx WalkText\arena_slot_to_lmx\recorded(arena cells + at)
-                        if: n[0] >= 4U || SljitEmit\kind\held(formal) = 0
+                        if: n[0] >= 4U || SljitEmit\admitted\kind(n formal) = 0
                             taken := 0
                         else:
                             s[3U + n[0]] := (cast: (@) Names\arena_slot\lookup(arena cells + at))
@@ -1292,7 +1654,7 @@ SljitEmit:
                 @@: typed := 0, spare := 0
                 if: result != 0 && SljitEmit\node_cells\carried(result @typed @spare) = 1U
                     result_type := SljitEmit\written_type\read(typed)
-                if: SljitEmit\kind\held(result_type) = 0
+                if: SljitEmit\admitted\kind(n result_type) = 0
                     taken := 0
                 if: taken != 0
                     s[1] := (cast: (@) result_type)
@@ -1328,9 +1690,269 @@ SljitEmit:
         kind :int
         return: int
         code:
-            if: kind = 1
+            if: kind = 1 || kind = 4
                 return: c.SLJIT_ARG_TYPE_32
             if: kind = 3
                 return: c.SLJIT_ARG_TYPE_P
             return: c.SLJIT_ARG_TYPE_W
 end: SljitEmit
+
+# Graph DATA. A named Structure is its own template for field positions.
+# No C layout is inferred. The in-memory value is a KernelLmx and each
+# field position is an address, exactly as for Records\...\read.
+SljitStructures:
+    import: @layout
+    model:
+        arena :@KernelArena
+        start :@KernelLmx
+        name :@KernelLmx
+        return: @KernelLmx
+        find:
+            if: start = 0 || name = 0
+                return: 0
+            owner :@KernelLmx start\parent
+            up :size_t 0U
+            while: owner != 0 && up < 64U
+                cells :@@ (cast: (@@) owner\storage)
+                i :size_t 0U
+                found :@KernelLmx 0
+                while: i < length(owner)
+                    slot :@@ cells + i
+                    i := i + 1U
+                    if: Names\arena_slot\lookup(arena slot) = name && Printer\arena_place\field(arena slot) = Printer\field\frame
+                        child :@KernelLmx (cast: (@KernelLmx) slot@)
+                        if: child != start
+                            if: found != 0
+                                return: 0
+                            found := child
+                if: found != 0
+                    return: SljitStructures\template\descriptor(arena found)
+                owner := owner\parent
+                up := up + 1U
+            return: 0
+    ---
+    template:
+        arena :@KernelArena
+        model :@KernelLmx
+        return: @KernelLmx
+        descriptor:
+            if: SljitStructures\fields\data(arena model 0) = 0
+                return: 0
+            return: Types\arena_family_bytes_alignment_target_shape_requirements_template_rank\intern(arena Types\arena_to_ref_lmx\structure(arena) sizeof(KernelLmx) sys.alignof(KernelLmx) model 0 0 0 0)
+        pointer:
+            held :@KernelLmx SljitStructures\template\descriptor(arena model)
+            if: held = 0
+                return: 0
+            return: Types\arena_item\pointer(arena held)
+    ---
+    fields:
+        arena :@KernelArena
+        model :@KernelLmx
+        depth :int
+        return: int
+        data:
+            if: model = 0 || depth >= 32
+                return: 0
+            cells :@@ (cast: (@@) model\storage)
+            i :size_t 0U
+            present :int 0
+            while: i < length(model)
+                slot :@@ cells + i
+                i := i + 1U
+                if: SljitEmit\cell_of\real(slot) = 0
+                    continue
+                if: slot@ = 0 || Names\arena_slot\lookup(arena slot) = 0
+                    return: 0
+                field :int Printer\arena_place\field(arena slot)
+                if: field = Printer\field\frame
+                    if: SljitStructures\fields\data(arena (cast: (@KernelLmx) slot@) (depth + 1)) = 0
+                        return: 0
+                else:
+                    if: field != Printer\field\record
+                        return: 0
+                    held :@KernelLmx Records\value\type_of((cast: (@byte) slot@))
+                    if: held = 0 || Types\item\bytes(held) = 0U
+                        return: 0
+                present := 1
+            return: present
+    ---
+    # Called by the emitted code. Both Structures belong to this Thread.
+    # Compare the name and actual record TYPE at the selected position.
+    member:
+        instance :@KernelLmx
+        index :size_t
+        model :@KernelLmx
+        return: @
+        checked:
+            if: instance = 0 || model = 0 || index >= length(instance) || index >= length(model)
+                return: 0
+            actual :@@ (cast: (@@) instance\storage) + index
+            expected :@@ (cast: (@@) model\storage) + index
+            if: actual@ = 0 || expected@ = 0
+                return: 0
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            field :int Printer\arena_place\field(arena expected)
+            if: Printer\arena_place\field(arena actual) != field
+                return: 0
+            if: Names\arena_slot\lookup(arena actual) != Names\arena_slot\lookup(arena expected)
+                return: 0
+            # A nested Frame is followed as a KernelLmx. Only records
+            # have a TYPE prefix to inspect here.
+            if: field = Printer\field\record
+                if: Records\value\type_of((cast: (@byte) actual@)) != Records\value\type_of((cast: (@byte) expected@))
+                    return: 0
+            return: actual@
+    ---
+    # p, p@ and p[0] denote the same graph object at the head of a path.
+    # A row of KernelLmx headers would have a different ABI.
+    first:
+        arena :@KernelArena
+        steps :@@
+        return: @KernelLmx
+        name:
+            word :@KernelLmx Names\arena_slot\lookup(arena steps)
+            field :int Printer\arena_place\field(arena steps)
+            if: word = 0 || field = Printer\field\atom
+                return: word
+            if: steps@ = 0 || (field != Printer\field\frame && field != Printer\field\square)
+                return: 0
+            body :@KernelLmx (cast: (@KernelLmx) steps@)
+            if: length(body) != 1U
+                return: 0
+            inner :@@ (cast: (@@) body\storage)
+            if: field = Printer\field\frame && Printer\arena_name_word\equals(arena word "var@") != 0 && Printer\arena_place\field(arena inner) = Printer\field\atom
+                return: Names\arena_slot\lookup(arena inner)
+            if: field = Printer\field\square && length(word) >= 2U && SljitEmit\zero_cell\literal(inner) != 0
+                data :@char (cast: (@char) word\storage)
+                if: data[length(word) - 1U] = '['
+                    return: Names\arena_bytes_count\intern(arena data length(word) - 1U)
+            return: 0
+    ---
+    # @Point yields the address of the named graph object, never a spill.
+    named:
+        s :@@
+        n :@size_t
+        node :@KernelLmx
+        atom :@@
+        typed :@@KernelLmx
+        return: int
+        address:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            word :@KernelLmx Names\arena_slot\lookup(arena atom)
+            if: word = 0 || SljitEmit\scope\found(s n word) >= 0
+                return: 15
+            held :@KernelLmx SljitStructures\model\find(arena node word)
+            if: held = 0
+                return: 15
+            typed@ := Types\arena_item\pointer(arena held)
+            if: typed@ = 0
+                return: 15
+            target :@KernelTypeFields (cast: (@KernelTypeFields) held\storage)
+            c.sljit_emit_op1(s[0], c.SLJIT_MOV_P, c.SLJIT_R0, 0, c.SLJIT_IMM, (cast: (size_t) (target\target)@))
+            return: 0
+    ---
+    # As in Walk, (0)x selects the first x and bare x must be unique.
+    selector:
+        arena :@KernelArena
+        model :@KernelLmx
+        step :@@
+        return: size_t
+        position:
+            end :size_t length(model)
+            word :@KernelLmx Names\arena_slot\lookup(arena step)
+            if: word = 0
+                return: end
+            kind :int Printer\arena_place\field(arena step)
+            occurrence :int 0 - 1
+            if: kind = Printer\field\composite
+                if: length(word) != 2U
+                    return: end
+                parts :@@ (cast: (@@) word\storage)
+                if: Printer\arena_place\field(arena parts + 1U) != Printer\field\atom
+                    return: end
+                word := Names\arena_slot\lookup(arena parts + 1U)
+                if: word = 0
+                    return: end
+                state :@WalkState Walk\arena_to_ref_state\open(arena)
+                if: state = 0
+                    return: end
+                occurrence := Walk\state_step_out_to_int\counted_number(state step (cast: (@WalkType) 0))
+                Walk\state_to_int\release(state)
+                if: occurrence < 0
+                    return: end
+            else:
+                if: kind != Printer\field\atom
+                    return: end
+            cells :@@ (cast: (@@) model\storage)
+            found :size_t end
+            i :size_t 0U
+            while: i < end
+                if: Names\arena_slot\lookup(arena cells + i) = word && SljitEmit\cell_of\real(cells + i) != 0
+                    if: occurrence = 0
+                        return: i
+                    if: occurrence > 0
+                        occurrence := occurrence - 1
+                    else:
+                        if: found != end
+                            return: end
+                        found := i
+                i := i + 1U
+            return: found
+    ---
+    path:
+        s :@@
+        n :@size_t
+        chain :@KernelLmx
+        element :@@KernelLmx
+        return: int
+        address:
+            if: n[4] != 1U || chain = 0 || length(chain) < 2U || length(chain) > 33U
+                return: 15
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            steps :@@ (cast: (@@) chain\storage)
+            root :@KernelLmx SljitStructures\first\name(arena steps)
+            if: root = 0
+                return: 15
+            index :int SljitEmit\scope\found(s n root)
+            type :@KernelLmx 0
+            if: index < 0
+                if: Printer\arena_place\field(arena steps) != Printer\field\atom || SljitStructures\named\address(s n chain steps @type) != 0
+                    return: 15
+            else:
+                type := (cast: (@KernelLmx) s[135U + (cast: (size_t) index)])
+                SljitEmit\place\load(s n index c.SLJIT_R0)
+            if: Walk\arena_type_to_int\pointer(arena type) = 0
+                return: 15
+            under :@KernelLmx Walk\arena_type_to_ref_lmx\target(arena type)
+            if: Walk\arena_type_to_int\structure(arena under) = 0
+                return: 15
+            model :@KernelLmx (cast: (@KernelLmx) ((cast: (@KernelTypeFields) under\storage)\target)@)
+            at :size_t 1U
+            while: at < length(chain)
+                if: model = 0
+                    return: 15
+                field :size_t SljitStructures\selector\position(arena model steps + at)
+                if: field >= length(model)
+                    return: 15
+                at := at + 1U
+                slot :@@ (cast: (@@) model\storage) + field
+                args :int c.SLJIT_ARG_RETURN(c.SLJIT_ARG_TYPE_P) | c.SLJIT_ARG_VALUE(c.SLJIT_ARG_TYPE_P 1) | c.SLJIT_ARG_VALUE(c.SLJIT_ARG_TYPE_W 2) | c.SLJIT_ARG_VALUE(c.SLJIT_ARG_TYPE_P 3)
+                c.sljit_emit_op1(s[0], c.SLJIT_MOV, c.SLJIT_R1, 0, c.SLJIT_IMM, field)
+                c.sljit_emit_op1(s[0], c.SLJIT_MOV_P, c.SLJIT_R2, 0, c.SLJIT_IMM, (cast: (size_t) model))
+                target :@ (cast: (@) @(SljitStructures\member\checked))
+                if: c.sljit_emit_icall(s[0], c.SLJIT_CALL, args, c.SLJIT_IMM, (cast: (size_t) target)) != 0
+                    return: 16
+                SljitEmit\base\check(s n c.SLJIT_R0)
+                if: at = length(chain)
+                    if: Printer\arena_place\field(arena slot) != Printer\field\record
+                        return: 15
+                    leaf :@KernelLmx Records\value\type_of((cast: (@byte) slot@))
+                    if: SljitEmit\kind\held(leaf) = 0
+                        return: 15
+                    element@ := leaf
+                    return: 0
+                if: Printer\arena_place\field(arena slot) != Printer\field\frame
+                    return: 15
+                model := (cast: (@KernelLmx) slot@)
+            return: 15
+end: SljitStructures

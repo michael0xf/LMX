@@ -23,7 +23,7 @@ AUTHORED per directory (counts from `s2.sh`):
 
 | directory | authored .lm1 | notes / notable names |
 |---|---|---|
-| `dev/mixa_sandbox/` | 434 | the Mixa application (`mixa_manager/*.lm1` + `mixa_manager/tests/*.lm1`), Windows app |
+| `dev/mixa_sandbox/` | 434 | the Mixa application (`lmx_commander/*.lm1` + `lmx_commander/tests/*.lm1`), Windows app |
 | `dev/l2src_sandbox/` | 278 | sandbox corpus; 160 under `dev/l2src_sandbox/tests/` |
 | `l2src/tests/` | 123 | 24 `.h.lm1` headers + 99 bodies (`lmx_*_selftest.lm1`, `l2_c_*_driver.lm1`, `unit_*`, `repro_*`) |
 | `seed/linux/base/` | 49 | hand-written base-stage units — see Section 2 |

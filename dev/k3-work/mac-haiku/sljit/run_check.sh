@@ -1,6 +1,6 @@
 #!/bin/sh
 # dev/k3-work/mac-haiku/sljit/run_check.sh (mac-haiku, 24 December 2026): the SLJIT check of docs/runtime_server/sljit (its README's steps, on this Mac):
-# the modules sljit_emit.lm2 (kernel tests), runtime.lm2 and every module of check/ (check, coverage, compound) are translated by the Tool folder
+# the modules sljit_emit.lm2 (kernel tests), those of docs/runtime_server/sljit and every module of check/ (check, coverage, compound) are translated by the Tool folder
 # given as the argument (round 3: c81693b3d; round 4: c61f5eb98) with check/recipe.lm2 and check/program.lm2; the product's C is compiled by TinyCC
 # with the Mac switches of that Tool's lmx.build and the SLJIT folder as include folder. The README's allocator define is set on Linux only: on
 # macOS the Apple allocator of sljit_src is used (the define does not compile on this Mac: implicit declaration of secure_getenv, not checked
@@ -17,7 +17,7 @@ TCC=${TCC:-$HOME/.local/opt/lmx-tcc-mac/bin/tcc}
 J=docs/runtime_server/sljit
 K=lmx-dev/kernel-3
 mkdir -p "$P/src/modules" "$P/out" || exit 2
-cp "$K/tests/sljit_emit.lm2" "$J/runtime.lm2" "$P/src/modules/" || exit 2
+cp "$K/tests/sljit_emit.lm2" "$J/"*.lm2 "$P/src/modules/" || exit 2
 # every module of check/ (check, coverage, compound; the round before had only check): program.lm2 and recipe.lm2 are not modules
 for m in "$J"/check/*.lm2; do
     case "$m" in */program.lm2|*/recipe.lm2) ;; *) cp "$m" "$P/src/modules/" || exit 2 ;; esac

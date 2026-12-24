@@ -1,7 +1,7 @@
-/* mixa_backend.h - the one seam between Mixa Manager and a platform.
+/* mixa_backend.h - the one seam between LMX Commander and a platform.
  *
- * Design: mixa_manager/BACKEND_SEAM.txt. Distribution model:
- * Mixa_Manager_DISTRIBUTION_MODEL.txt section 5.
+ * Design: lmx_commander/BACKEND_SEAM.txt. Distribution model:
+ * LMX_Commander_DISTRIBUTION_MODEL.txt section 5.
  *
  * Every target reimplements exactly what is declared here and nothing else, so
  * this file is the whole porting cost. Keep it small.
@@ -38,7 +38,7 @@
  * shape.
  *
  * What does follow, and is the reason run_mixa.ps1 reports translator identity:
- * mixa_manager builds against a translator it does not own and cannot pin. Any
+ * lmx_commander builds against a translator it does not own and cannot pin. Any
  * change to that floor, coordinated or not, lands here as a suite result, so
  * the suite has to stay fast, complete, and explicit about what produced a
  * green run.
@@ -47,7 +47,7 @@
 #define MIXA_BACKEND_H
 
 #include <stddef.h>
-#include "mixa_manager/mixa_overlay.h"   /* MixaU8 */
+#include "lmx_commander/mixa_overlay.h"   /* MixaU8 */
 
 /* The backend owns its own state, including its own allocation. Callers hold a
  * pointer to this base and never see a platform handle.
@@ -304,7 +304,7 @@ void mixa_backend_close(MixaBackend *backend);
 
 /* Seventh seam operation: one glyph at the font's NATIVE size.
  *
- * Design: BACKEND_SEAM.txt section 9.4 / Mixa_Manager_RENDERING_DOCTRINE.txt.
+ * Design: BACKEND_SEAM.txt section 9.4 / LMX_Commander_RENDERING_DOCTRINE.txt.
  * Returns an 8-bit alpha COVERAGE bitmap - never scaled - plus bearing to place
  * it in the cell and advance width so the application can detect a WIDE glyph
  * (two cells). The backend reports; the application decides.
@@ -387,7 +387,7 @@ struct MixaBackendVTable {
  * Verified on the stable translator and on Grok's iso_033430 candidate:
  * compatible with the prototype below under -Werror, writes to a slot and
  * writes through a slot both rejected, reads unaffected. Fixtures in
- * mixa_manager/tests/l1_gaps.
+ * lmx_commander/tests/l1_gaps.
  *
  * This is a WORKAROUND with a name, not a design choice. Proposed by Codex,
  * 2026-09-10. It exists so the registry can be ordinary L1 instead of a

@@ -1,0 +1,235 @@
+# These are live groups. Their C bodies are the reference for the same inputs.
+RealJob:
+    pair:
+        float: a b
+        return: float
+        run:
+            part :float 0.25f
+            v :float a * b + part
+            v -= 1
+            v /= 2.0f
+            return: -v
+    mixed:
+        float: a
+        double: b
+        int: i
+        long: n
+        double: c
+        return: double
+        run:
+            result :double a + b * i
+            result += n
+            return: result / c
+    compare:
+        double: a b
+        return: int
+        run:
+            return: (a = b) + (a != b) * 2 + (a > b) * 4 + (a >= b) * 8 + (a < b) * 16 + (a <= b) * 32
+    select:
+        double: a
+        float: b
+        return: double
+        run:
+            if: !a && b
+                return: +b
+            return: a ? a + b : -1
+    convert:
+        double: a
+        return: int
+        run:
+            return: (cast: (int) a)
+    large:
+        float: a
+        return: long
+        run:
+            return: (cast: (long) a)
+    narrow:
+        double: a
+        return: float
+        run:
+            v :float (cast: (float) a)
+            return: v + 0.5
+    elements:
+        @double: p
+        @float: q
+        return: double
+        run:
+            p[1] *= 2.0
+            q[1] += 0.5f
+            return: p[1] + q[1]
+    bump:
+        float: a
+        double: b
+        return: double
+        run:
+            old :float a++
+            now :double --b
+            return: old * a + now
+    precision:
+        float: x
+        return: double
+        run:
+            return: (x - (0.1)) + (0.1 - x) * 3 + ((-0.1) + x) * 7
+    linked:
+        float: a
+        double: b
+        return: double
+        run:
+            return: b + RealJob\bump\run(RealJob\pair\run(a 2.0f) b)
+
+RealCheck:
+    import: @layout
+    import: @RuntimeSljit
+    start:
+        return: int
+        run:
+            live :@KernelLmx Thread\item_to_ref_lmx\graph(Thread\ref_lmx\current())
+            job :@KernelLmx SljitEmit\node_word\named(live "RealJob")
+            if: job = 0
+                return: 160
+            slot :@Slot @Slot
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            single :@KernelLmx Literal\arena_spelled\system(arena "float")
+            twice :@KernelLmx Literal\arena_spelled\system(arena "double")
+            integer :@KernelLmx Literal\arena_spelled\system(arena "int")
+            wide :@KernelLmx Literal\arena_spelled\system(arena "long")
+            types :[5]@
+            places :[5]@
+            x :float 4.5f
+            y :float -3.125f
+            small :float 0
+            types[0] := single
+            types[1] := single
+            places[0] := @x
+            places[1] := @y
+            if: LiveCases\load\select(slot job "pair") != 1
+                return: 161
+            if: RuntimeSljit\frame\invoke(slot slot\body 2 @types[0] @places[0] single @small 10) != 1 || small != RealJob\pair\run(x y)
+                return: 162
+            # Both return and argument TYPE identities are checked before entry.
+            a :double 12.5
+            b :double -2.0
+            i :int -3
+            n :long -21
+            result :double 77.0
+            if: RuntimeSljit\frame\invoke(slot slot\body 2 @types[0] @places[0] twice @result 10) != 0 || result != 77.0
+                return: 163
+            types[1] := twice
+            places[1] := @a
+            if: RuntimeSljit\frame\invoke(slot slot\body 2 @types[0] @places[0] single @small 10) != 0
+                return: 164
+            types[2] := integer
+            types[3] := wide
+            types[4] := twice
+            places[2] := @i
+            places[3] := @n
+            places[4] := @b
+            if: LiveCases\load\select(slot job "mixed") != 1
+                return: 165
+            if: RuntimeSljit\frame\invoke(slot slot\body 5 @types[0] @places[0] twice @result 10) != 1 || result != RealJob\mixed\run(x a i n b)
+                return: 166
+            if: LiveCases\load\select(slot job "bump") != 1
+                return: 167
+            if: RuntimeSljit\frame\invoke(slot slot\body 2 @types[0] @places[0] twice @result 10) != 1 || result != RealJob\bump\run(x a)
+                return: 168
+            types[0] := twice
+            places[0] := @a
+            places[1] := @b
+            bits :ulonglong 0x7ff8000000000001ULL
+            quiet :double 0
+            Memory\destination_source_count\copy((cast: (@byte) @quiet) (cast: (@byte) @bits) sizeof(double))
+            bits := 0x8000000000000000ULL
+            minusZero :double 0
+            Memory\destination_source_count\copy((cast: (@byte) @minusZero) (cast: (@byte) @bits) sizeof(double))
+            if: LiveCases\load\select(slot job "compare") != 1
+                return: 169
+            value :int 0
+            trial :int 0
+            while: trial < 5
+                if: trial = 1
+                    a := b
+                if: trial = 2
+                    a := b - 1.0
+                if: trial = 3
+                    a := quiet
+                if: trial = 4
+                    a := minusZero
+                    b := 0.0
+                if: RuntimeSljit\frame\invoke(slot slot\body 2 @types[0] @places[0] integer @value 10) != 1 || value != RealJob\compare\run(a b)
+                    return: 170
+                trial++
+            types[1] := single
+            places[1] := @x
+            if: LiveCases\load\select(slot job "select") != 1
+                return: 171
+            if: RuntimeSljit\frame\invoke(slot slot\body 2 @types[0] @places[0] twice @result 10) != 1 || result != x
+                return: 172
+            x := 0.0f
+            if: RuntimeSljit\frame\invoke(slot slot\body 2 @types[0] @places[0] twice @result 10) != 1 || result != -1.0
+                return: 173
+            a := quiet
+            if: RuntimeSljit\frame\invoke(slot slot\body 2 @types[0] @places[0] twice @result 10) != 1 || result = result
+                return: 174
+            if: LiveCases\load\select(slot job "convert") != 1
+                return: 175
+            value := 77
+            if: RuntimeSljit\frame\invoke(slot slot\body 1 @types[0] @places[0] integer @value 10) != -8 || value != 77
+                return: 176
+            a := 2147483648.0
+            if: RuntimeSljit\frame\invoke(slot slot\body 1 @types[0] @places[0] integer @value 10) != -8 || value != 77
+                return: 177
+            a := -2147483649.0
+            if: RuntimeSljit\frame\invoke(slot slot\body 1 @types[0] @places[0] integer @value 10) != -8 || value != 77
+                return: 177
+            a := -2147483648.75
+            if: RuntimeSljit\frame\invoke(slot slot\body 1 @types[0] @places[0] integer @value 10) != 1 || value != RealJob\convert\run(a)
+                return: 178
+            a := -2.875
+            if: RuntimeSljit\frame\invoke(slot slot\body 1 @types[0] @places[0] integer @value 10) != 1 || value != -2
+                return: 179
+            if: LiveCases\load\select(slot job "narrow") != 1
+                return: 180
+            if: RuntimeSljit\frame\invoke(slot slot\body 1 @types[0] @places[0] single @small 10) != 1 || small != RealJob\narrow\run(a)
+                return: 181
+            types[0] := single
+            places[0] := @x
+            x := -34.75f
+            if: LiveCases\load\select(slot job "large") != 1
+                return: 182
+            if: RuntimeSljit\frame\invoke(slot slot\body 1 @types[0] @places[0] wide @n 10) != 1 || n != RealJob\large\run(x)
+                return: 183
+            doubles :[2]double [7.0 3.25]
+            floats :[2]float [8.0f -1.5f]
+            p :@double @doubles[0]
+            q :@float @floats[0]
+            types[0] := Types\arena_item\pointer(arena twice)
+            types[1] := Types\arena_item\pointer(arena single)
+            places[0] := @p
+            places[1] := @q
+            if: LiveCases\load\select(slot job "elements") != 1
+                return: 184
+            if: RuntimeSljit\frame\invoke(slot slot\body 2 @types[0] @places[0] twice @result 10) != 1 || result != 5.5
+                return: 185
+            if: doubles[0] != 7.0 || doubles[1] != 6.5 || floats[0] != 8.0f || floats[1] != -1.0f
+                return: 186
+            types[0] := single
+            types[1] := twice
+            places[0] := @x
+            places[1] := @a
+            x := 0.1f
+            if: LiveCases\load\select(slot job "precision") != 1
+                return: 187
+            if: RuntimeSljit\frame\invoke(slot slot\body 1 @types[0] @places[0] twice @result 10) != 1 || result != 0.0
+                return: 188
+            group :@KernelLmx SljitEmit\node_word\named(job "linked")
+            if: group = 0
+                return: 189
+            body :@KernelLmx SljitEmit\node_word\named(group "run")
+            if: RuntimeSljit\linked\compile(slot live group body) != 0 || RuntimeSljit\boundary\publish(slot) != 1
+                return: 190
+            x := 1.25f
+            if: RuntimeSljit\frame\invoke(slot body 2 @types[0] @places[0] twice @result 10) != 1 || result != RealJob\linked\run(x a)
+                return: 191
+            if: RuntimeSljit\boundary\close(slot) != 1
+                return: 192
+            return: 0

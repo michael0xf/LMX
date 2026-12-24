@@ -31,8 +31,8 @@
  * no branching on which backend is in use anywhere in this seam. */
 
 #include <stddef.h>
-#include "mixa_manager/mixa_backend.h"
-#include "mixa_manager/mixa_core.h"
+#include "lmx_commander/mixa_backend.h"
+#include "lmx_commander/mixa_core.h"
 
 typedef struct MixaAppController MixaAppController;
 typedef struct MixaFm MixaFm;

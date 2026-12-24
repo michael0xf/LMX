@@ -1,5 +1,5 @@
 ﻿from pathlib import Path
-DST = Path(r"C:\Nyasha_Planet\L1\dev\mixa_migration\mixa_manager")
+DST = Path(r"C:\Nyasha_Planet\L1\dev\mixa_migration\lmx_commander")
 def w(name, text):
     p = DST / name
     p.write_text(text.lstrip("\n"), encoding="utf-8", newline="\n")
@@ -7,8 +7,8 @@ def w(name, text):
 
 w("mixa_app_controller.h.lm1", """
 include: "<stddef.h>"
-predef: "mixa_manager/mixa_backend.h.lm1"
-predef: "mixa_manager/mixa_core.h.lm1"
+predef: "lmx_commander/mixa_backend.h.lm1"
+predef: "lmx_commander/mixa_core.h.lm1"
 
 define: MIXA_APP_CONTROLLER_OK 0
 define: MIXA_APP_CONTROLLER_ERR_ARG 1
@@ -38,14 +38,14 @@ end: prototype
 """)
 
 w("mixa_app_controller_impl.h.lm1", """
-predef: "mixa_manager/mixa_app_controller.h.lm1"
-predef: "mixa_manager/mixa_file.h.lm1"
-predef: "mixa_manager/mixa_help.h.lm1"
-predef: "mixa_manager/mixa_cmdline.h.lm1"
-predef: "mixa_manager/mixa_cmdline_dispatch.h.lm1"
-predef: "mixa_manager/mixa_backend.h.lm1"
-predef: "mixa_manager/mixa_core.h.lm1"
-predef: "mixa_manager/mixa_overlay.h.lm1"
+predef: "lmx_commander/mixa_app_controller.h.lm1"
+predef: "lmx_commander/mixa_file.h.lm1"
+predef: "lmx_commander/mixa_help.h.lm1"
+predef: "lmx_commander/mixa_cmdline.h.lm1"
+predef: "lmx_commander/mixa_cmdline_dispatch.h.lm1"
+predef: "lmx_commander/mixa_backend.h.lm1"
+predef: "lmx_commander/mixa_core.h.lm1"
+predef: "lmx_commander/mixa_overlay.h.lm1"
 include: "<stddef.h>"
 
 # Forward tags only (incomplete until their own headers are predef'd by the unit).
@@ -90,7 +90,7 @@ end: MixaAppController
 
 w("mixa_app_fmpanel.h.lm1", """
 include: "<stddef.h>"
-predef: "mixa_manager/mixa_core.h.lm1"
+predef: "lmx_commander/mixa_core.h.lm1"
 
 define: MIXA_APP_FMPANEL_OK 0
 define: MIXA_APP_FMPANEL_ERR_ARG 1
@@ -116,9 +116,9 @@ end: prototype
 """)
 
 w("mixa_app_fmpanel_impl.h.lm1", """
-predef: "mixa_manager/mixa_app_fmpanel.h.lm1"
-predef: "mixa_manager/mixa_highlight.h.lm1"
-predef: "mixa_manager/mixa_core.h.lm1"
+predef: "lmx_commander/mixa_app_fmpanel.h.lm1"
+predef: "lmx_commander/mixa_highlight.h.lm1"
+predef: "lmx_commander/mixa_core.h.lm1"
 include: "<stddef.h>"
 
 define: MIXA_APP_FMPANEL_PATH_MAX 1024
@@ -165,7 +165,7 @@ end: MixaAppFmPanel
 """)
 
 w("mixa_backend_win32.h.lm1", """
-predef: "mixa_manager/mixa_backend.h.lm1"
+predef: "lmx_commander/mixa_backend.h.lm1"
 include: "<stddef.h>"
 include: "<windows.h>"
 

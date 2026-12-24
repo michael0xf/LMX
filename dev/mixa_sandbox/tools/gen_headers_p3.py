@@ -1,5 +1,5 @@
 ﻿from pathlib import Path
-DST = Path(r"C:\Nyasha_Planet\L1\dev\mixa_migration\mixa_manager")
+DST = Path(r"C:\Nyasha_Planet\L1\dev\mixa_migration\lmx_commander")
 def w(name, text):
     p = DST / name
     p.write_text(text.lstrip("\n"), encoding="utf-8", newline="\n")
@@ -28,9 +28,9 @@ end: prototype
 """)
 
 w("mixa_process_win32.h.lm1", """
-predef: "mixa_manager/mixa_process.h.lm1"
+predef: "lmx_commander/mixa_process.h.lm1"
 include: "<stddef.h>"
-include: "mixa_manager/mixa_file_win32_l2_win.h"
+include: "lmx_commander/mixa_file_win32_l2_win.h"
 
 # Concrete Win32 MixaProcess. HANDLEs as @: void.
 
@@ -48,8 +48,8 @@ end: MixaProcess
 
 w("mixa_help.h.lm1", """
 include: "<stddef.h>"
-predef: "mixa_manager/mixa_file.h.lm1"
-predef: "mixa_manager/mixa_backend.h.lm1"
+predef: "lmx_commander/mixa_file.h.lm1"
+predef: "lmx_commander/mixa_backend.h.lm1"
 
 define: MIXA_HELP_OK 0
 define: MIXA_HELP_ERR_ARG 1
@@ -110,7 +110,7 @@ end: prototype
 
 w("mixa_cmdline_dispatch.h.lm1", """
 include: "<stddef.h>"
-predef: "mixa_manager/mixa_file.h.lm1"
+predef: "lmx_commander/mixa_file.h.lm1"
 
 define: MIXA_CMD_DISPATCH_OK 0
 define: MIXA_CMD_DISPATCH_ERR_ARG 1
@@ -131,9 +131,9 @@ end: prototype
 """)
 
 w("mixa_cmdline_dispatch_impl.h.lm1", """
-predef: "mixa_manager/mixa_cmdline_dispatch.h.lm1"
-predef: "mixa_manager/mixa_process.h.lm1"
-predef: "mixa_manager/mixa_file.h.lm1"
+predef: "lmx_commander/mixa_cmdline_dispatch.h.lm1"
+predef: "lmx_commander/mixa_process.h.lm1"
+predef: "lmx_commander/mixa_file.h.lm1"
 include: "<stddef.h>"
 
 # Concrete MixaCmdDispatch. MixaProcessMarkerScanner is forward-only here.

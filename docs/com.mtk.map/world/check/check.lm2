@@ -1,0 +1,300 @@
+include: "<stdio.h>"
+
+# The consumer sees a value only after the policy and authentication pass.
+# Use the actual Commander reader and two repeated items from one source.
+WorldConsumer:
+    import: @layout
+    projection:
+        text :@char
+        n :size_t
+        return: int
+        check:
+            arena :@KernelArena Arena\chunk_size\create(4096U)
+            ok :int 0
+            if: arena != 0 && Types\arena_to_int\start(arena) = 0
+                source :@P0Document Reader\arena_source_count\read(arena text n)
+                if: source != 0
+                    if: source\code = 0 && Builder\arena_root\graph(arena source\root) = 0
+                        page :@KernelLmx MixaData\lookup\get(arena source\root "document" 0U)
+                        left :@KernelLmx MixaData\lookup\get(arena page "item" 0U)
+                        right :@KernelLmx MixaData\lookup\get(arena page "item" 1U)
+                        if: MixaData\word\same(MixaData\string\get(arena left "caption") "Mix") && MixaData\word\same(MixaData\string\get(arena right "caption") "LMX")
+                            ok := 1
+                    Document\document\close(source)
+            if: arena != 0
+                Arena\arena\release(arena)
+            return: ok
+
+WorldCheck:
+    import: @MixWorld
+    import: @MixAuthority
+    import: @MixWorldData
+    tree:
+        directory :@Directory
+        doc :@Document
+        return: int
+        test:
+            root :@Node MixWorld\attach\bind(directory doc "003.017.04" 0)
+            if: root = 0 || root\binding != doc || doc\primary != root
+                return: 11
+            if: MixWorld\path\seek(directory "3.17.4" 0) != root
+                return: 12
+            if: MixWorld\path\seek(directory "3.17.4.0.2" 2) != root || MixWorld\path\seek(directory "3.17.40" 2) != 0
+                return: 13
+            if: MixWorld\path\seek(directory "3.17..4" 2) != 0 || MixWorld\path\seek(directory "" 2) != 0
+                return: 14
+            if: MixWorld\attach\bind(directory doc "3.17.6" 0) != 0 || MixWorld\attach\bind(directory doc "3.17.004" 1) != 0
+                return: 15
+            last :@Node MixWorld\attach\bind(directory doc "3.17.100000000000000000000000" 1)
+            first :@Node MixWorld\attach\bind(directory doc "3.17.0" 1)
+            after :@Node MixWorld\attach\bind(directory doc "3.17.5" 1)
+            if: first = 0 || after = 0 || last = 0 || first\previous != 0 || last\next != 0
+                return: 16
+            if: first\next != root || root\previous != first || root\next != after || after\previous != root || after\next != last
+                return: 17
+            if: MixWorld\path\seek(directory "3.17.5.2" 2) != 0 || MixWorld\attach\bind(directory doc "3.17.5.0" 1) != 0
+                return: 18
+            up :@Node (cast: (@Node) root\up)
+            if: up\first != first || MixWorld\path\seek(directory "3.17" 0) != up
+                return: 19
+            spelling :[32]char
+            if: MixWorld\cursor\spell(root @spelling[0] 7U) = 0 || c.strcmp(@spelling[0] "3.17.4") != 0
+                return: 20
+            if: MixWorld\cursor\spell(root @spelling[0] 6U) != 0
+                return: 21
+            return: 0
+    depth:
+        directory :@Directory
+        doc :@Document
+        return: int
+        test:
+            path :[8192]char
+            spelling :[8192]char
+            at :int 0
+            while: at < 4096
+                path[at] := '9'
+                path[at + 1] := '.'
+                at += 2
+            path[4096] := '0'
+            path[4097] := 0
+            deep :@Node MixWorld\attach\bind(directory doc @path[0] 1)
+            if: deep = 0 || MixWorld\cursor\spell(deep @spelling[0] 8192U) = 0
+                return: 22
+            if: c.strcmp(@path[0] @spelling[0]) != 0 || MixWorld\path\seek(directory @path[0] 0) != deep
+                return: 23
+            c.puts("2049 levels, sparse siblings, canonical paths, stable cursor OK")
+            return: 0
+    nested:
+        directory :@Directory
+        outer :@Document
+        local :@Document
+        duplicate :@Document
+        plain :@Field
+        secret :@Field
+        header :@Image
+        body :@Image
+        return: int
+        test:
+            local\issuer := outer\issuer
+            local\serial := 107
+            local\protection := 1
+            duplicate\issuer := local\issuer
+            duplicate\serial := local\serial
+            bound :@Node MixWorld\attach\bind(directory local "3.17.4.0" 0)
+            if: bound = 0 || bound\up != outer\primary || MixWorld\path\seek(directory "3.17.4.00.2" 2) != bound
+                return: 51
+            if: MixWorld\attach\bind(directory duplicate "3.99" 0) != 0 || MixWorld\path\seek(directory "3.99" 0) != 0
+                return: 52
+            if: MixWorld\attach\bind(directory duplicate "3.17.4.0" 1) != 0
+                return: 53
+            plain\doc := local
+            plain\objectId := 41
+            plain\primary := header
+            secret\doc := local
+            secret\objectId := 42
+            secret\selected := 1
+            secret\keyGeneration := 1
+            secret\primary := body
+            data :@byte (cast: (@byte) "header")
+            if: MixWorldData\mutation\commit(plain bound 0 12 0 0 data 6U) != 0
+                return: 54
+            if: MixWorldData\mutation\commit(plain bound 0 local\issuer 0 0 data 6U) = 0 || header\size != 6U || c.memcmp(header\bytes data 6U) != 0
+                return: 55
+            result :[16]byte
+            n :size_t 0U
+            if: MixWorldData\read\current(plain bound header 0 12 0 @result[0] 16U @n) != 1 || n != 6U || c.memcmp(@result[0] data 6U) != 0
+                return: 56
+            if: MixWorldData\read\current(secret bound header 0 12 0 @result[0] 16U @n) != 0 || n != 0U
+                return: 57
+            if: MixWorldData\read\current(plain (cast: (@Node) outer\primary) header 0 12 0 @result[0] 16U @n) != 0
+                return: 58
+            c.puts("nested document, exact binding, duplicate identity and public projection OK")
+            return: 0
+    packet:
+        directory :@Directory
+        doc :@Document
+        asset :@Field
+        sink :@Image
+        secret :@Field
+        body :@Image
+        key :@byte
+        return: int
+        test:
+            route :@Node MixWorld\path\seek(directory "3.17.4" 0)
+            replica :@Node MixWorld\path\seek(directory "3.17.5" 0)
+            primary :@Image (cast: (@Image) asset\primary)
+            if: route = 0 || replica = 0 || replica\binding != route\binding
+                return: 31
+            authority :@Chain @Chain
+            authority\count := 1
+            authority\owner := doc\issuer
+            authority\epoch := 1
+            authority\clock := 5
+            asset\authority := authority
+            asset\keyGeneration := 7
+            asset\objectId := doc\serial
+            asset\doc := doc
+            tickets :[2]Ticket
+            root :@Ticket @tickets[0]
+            leaf :@Ticket @tickets[1]
+            asset\grantRoot := root
+            root\issuer := doc\issuer
+            root\subject := 11
+            root\objectId := asset\objectId
+            root\mask := 7
+            root\ceiling := 7
+            root\epoch := 1
+            root\until := 90
+            leaf\slot := 1
+            leaf\ancestor := root
+            leaf\issuer := 11
+            leaf\subject := 12
+            leaf\epoch := 1
+            leaf\objectId := asset\objectId
+            leaf\mask := 1
+            leaf\ceiling := 1
+            leaf\until := 80
+            if: MixAuthority\grant\narrow(authority root 11 leaf) = 0
+                return: 32
+            authority\count := 2
+            source :@byte (cast: (@byte) "document:\n    title: \"World\"\n    item:\n        caption: \"Mix\"\n    item:\n        caption: \"LMX\"\n")
+            n :size_t c.strlen((cast: (@char) source))
+            out :[128]byte
+            count :size_t 0U
+            # A sealed document can never be sent by the plain path.
+            if: MixWorldData\mutation\commit(asset route root 11 0 key source n) != 0
+                return: 33
+            asset\selected := 1
+            if: MixWorldData\mutation\commit(asset route root 11 0 0 source n) != 0
+                return: 34
+            if: MixWorldData\mutation\commit(asset route root 11 0 key source n) = 0 || primary\size != n + 40U
+                return: 35
+            if: MixWorldData\mirror\catchUp(asset replica sink) = 0 || sink\bytes = primary\bytes || c.memcmp(sink\bytes primary\bytes primary\size) != 0
+                return: 36
+            if: MixWorldData\read\current(asset replica sink leaf 12 0 @out[0] 128U @count) != 0 || count != 0U
+                return: 37
+            if: MixWorldData\read\current(asset replica sink leaf 12 key @out[0] 128U @count) != 1 || count != n || c.memcmp(@out[0] source n) != 0
+                return: 38
+            if: WorldConsumer\projection\check((cast: (@char) @out[0]) count) = 0
+                return: 66
+            c.puts("decrypted bytes -> Reader -> Builder -> LMX Commander (two items) OK")
+            if: MixWorldData\mutation\commit(asset replica root 11 1 key source n) != 0 || MixWorldData\mutation\commit(asset route leaf 12 1 key source n) != 0
+                return: 39
+            if: MixWorldData\mutation\commit(asset route root 11 0 key source n) != 0 || asset\revision != 1
+                return: 40
+            if: MixWorldData\mutation\commit(asset route root 11 1 key source n) = 0 || asset\revision != 2
+                return: 41
+            if: MixWorldData\read\current(asset replica sink leaf 12 key @out[0] 128U @count) != 0 || count != 0U || c.sodium_is_zero(@out[0] 128U) != 1
+                return: 42
+            if: MixWorldData\mirror\catchUp(asset replica sink) != 1 || MixWorldData\mirror\catchUp(asset replica sink) != 0
+                return: 43
+            if: MixWorldData\read\current(asset replica sink leaf 12 key @out[0] 128U @count) != 1
+                return: 44
+            root\revoked := 1
+            if: MixWorldData\read\current(asset route primary leaf 12 key @out[0] 128U @count) != 0 || MixWorldData\read\current(asset replica sink leaf 12 key @out[0] 128U @count) != 0
+                return: 45
+            if: MixWorld\path\seek(directory "003.17.04" 0) != route || route\binding != doc
+                return: 46
+            root\revoked := 0
+            asset\keyGeneration := 8
+            if: MixWorldData\read\current(asset replica sink leaf 12 key @out[0] 128U @count) != 0
+                return: 47
+            asset\keyGeneration := 7
+            altered :@byte (cast: (@byte) sink\bytes)
+            altered[24] := altered[24] ^ 1
+            if: MixWorldData\read\current(asset replica sink leaf 12 key @out[0] 128U @count) != 0 || c.sodium_is_zero(@out[0] 128U) != 1
+                return: 48
+            if: MixWorldData\read\current(asset route primary leaf 12 key @out[0] 128U @count) != 1 || c.memcmp(@out[0] source n) != 0
+                return: 49
+            # A selected field and the encrypted root are distinct objects
+            # even with the same issuer and a duplicated local ticket ID.
+            other :@Node MixWorld\path\seek(directory "3.17.4.0" 0)
+            secret\authority := authority
+            secret\grantRoot := root
+            if: MixWorldData\mutation\commit(secret other root 11 0 key source n) != 0
+                return: 60
+            twin :[1]Ticket
+            foreign :@Ticket @twin[0]
+            foreign\issuer := doc\issuer
+            foreign\subject := 11
+            foreign\objectId := asset\objectId
+            foreign\mask := 7
+            foreign\ceiling := 7
+            foreign\epoch := 1
+            foreign\until := 90
+            if: MixWorldData\read\current(asset route primary foreign 11 key @out[0] 128U @count) != 0
+                return: 61
+            foreign\objectId := secret\objectId
+            secret\grantRoot := foreign
+            if: MixWorldData\mutation\commit(secret other foreign 11 0 key source 0U) != 1 || body\size != 40U
+                return: 62
+            if: MixWorldData\read\current(secret other body foreign 11 key @out[0] 0U @count) != 1 || count != 0U
+                return: 63
+            if: MixWorldData\read\current(secret other body leaf 12 key @out[0] 128U @count) != 0
+                return: 64
+            secret\selected := 0
+            if: MixWorldData\read\current(secret other body 0 12 0 @out[0] 128U @count) != 0
+                return: 65
+            secret\selected := 1
+            c.sodium_memzero(@out[0] 128U)
+            c.puts("opaque placement, encrypted byte copy, delegation, revoke, stale mirror and authenticated read OK")
+            return: 0
+    start:
+        return: int
+        run:
+            dir :@Directory @Directory
+            asset :@Field @Field
+            images :[4]Image
+            children :[2]Document
+            values :[2]Field
+            doc :@Document @Document
+            doc\issuer := 10
+            doc\serial := 55
+            doc\protection := 2
+            if: MixWorld\start\open(dir) = 0
+                return: 1
+            result :int WorldCheck\tree\test(dir doc)
+            if: result = 0
+                result := WorldCheck\depth\test(dir doc)
+            if: result = 0
+                result := WorldCheck\nested\test(dir doc @children[0] @children[1] @values[0] @values[1] @images[2] @images[3])
+            if: result = 0 && MixSodium\start\ready() = 0
+                result := 3
+            if: result = 0
+                key :@byte MixSodium\keys\create()
+                if: key = 0
+                    return: 4
+                asset\primary := @images[0]
+                result := WorldCheck\packet\test(dir doc asset @images[1] @values[1] @images[3] key)
+                MixWorldData\memory\drop(@images[0])
+                MixWorldData\memory\drop(@images[1])
+                MixSodium\release\drop(key)
+            MixWorldData\memory\drop(@images[2])
+            MixWorldData\memory\drop(@images[3])
+            MixWorld\lifetime\close(dir)
+            if: result != 0
+                return: result
+            if: doc\primary != 0 || dir\sentinel != 0
+                return: 2
+            c.puts("World Wide Mix OK")
+            return: 0

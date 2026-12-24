@@ -1,4 +1,4 @@
-# build_mixa.ps1 -- translate mixa_manager under dev\mixa_sandbox to C and compile.
+# build_mixa.ps1 -- translate lmx_commander under dev\mixa_sandbox to C and compile.
 # Modeled on tools\build_l2src.ps1. All inputs -- translator, L2 core sources,
 # kernel headers, and lm1/build -- must be local to this LMX repository tree. There is NO runtime
 # fallback to C:\Nyasha_Planet\L1 or any other external path: absent local inputs, the
@@ -233,7 +233,7 @@ $headers = Join-Path $OutDir 'headers'
 $objDir = Join-Path $OutDir 'obj'
 $binDir = Join-Path $OutDir 'bin'
 $logDir = Join-Path $OutDir 'logs'
-foreach ($d in @($headers, (Join-Path $headers 'mixa_manager'), (Join-Path $headers 'mixa_manager\tests\l1_gaps'), $objDir, $binDir, $logDir)) {
+foreach ($d in @($headers, (Join-Path $headers 'lmx_commander'), (Join-Path $headers 'lmx_commander\tests\l1_gaps'), $objDir, $binDir, $logDir)) {
     New-Item -ItemType Directory -Force -Path $d | Out-Null
 }
 $gcc = (Get-Command gcc -ErrorAction Stop).Source
@@ -242,11 +242,11 @@ $winrtSdk = 'C:\Program Files (x86)\Windows Kits\10\Include\10.0.26100.0\winrt'
 $flags = @('-std=c99', '-Wall', '-Wextra', '-Wpedantic',
            '-I', $migRoot, '-I', $l1Root, '-I', (Join-Path $lm1Root 'lm1\build'), '-I', $headers,
            # THE VENDORED HOST-INGRESS SEAM (49D).  Its own MANIFEST says how it is meant to be
-           # reached: "-I mixa_manager/vendor/lmx_msg_host_ingress_v0 so #include
+           # reached: "-I lmx_commander/vendor/lmx_msg_host_ingress_v0 so #include
            # \"l2src/lmx_message.h\" resolves here".  That file is a HAND-WRITTEN C header carrying
            # LmxMsgRuntime/LmxMsgEnv, and it is NOT the kernel's generated lmx_message.lm1.h: the
            # two answer to different names on purpose, so both include roots can stand side by side.
-           '-I', (Join-Path $migRoot 'mixa_manager\vendor\lmx_msg_host_ingress_v0'),
+           '-I', (Join-Path $migRoot 'lmx_commander\vendor\lmx_msg_host_ingress_v0'),
            '-Werror=incompatible-pointer-types', '-Werror=discarded-qualifiers',
            '-Werror=implicit-function-declaration', '-Werror=implicit-int')
 # WinRT headers for mixa_share_win32 (must be -idirafter, not -I — see mixa_share.txt)
@@ -382,7 +382,7 @@ Write-Output "build_mixa: resolved translator $Translator sha256 $($translatorHa
 Write-Output "build_mixa: resolved kernelRoot $kernelRoot | lm1Root $lm1Root"
 Write-Output "build_mixa: evidence $OutDir"
 
-$sourceDir = Join-Path $migRoot 'mixa_manager'
+$sourceDir = Join-Path $migRoot 'lmx_commander'
 
 # WHERE `predef: "l2src/..."` RESOLVES.  The translator resolves predefs ITSELF, FROM THE WORKING
 # DIRECTORY -- gcc's -I does not enter into it (the same rule that cost the kernel gate 28 probes).
@@ -466,7 +466,7 @@ if ($RunOnly) {
 # duplicate-main error rather than a manager.
 if ($ManagerLinkOnly) {
     if (-not $ReuseStamp) {
-        Write-Output 'build_mixa: -ManagerLinkOnly requires -ReuseStamp <exact directory>. There is no default: the newest stamp may be the empty husk of a killed run.'
+        Write-Output 'build_LMXCommanderLinkOnly requires -ReuseStamp <exact directory>. There is no default: the newest stamp may be the empty husk of a killed run.'
         exit 2
     }
     if (-not (Test-Path -LiteralPath $ReuseStamp)) { Write-Output "build_mixa: -ReuseStamp does not exist: $ReuseStamp"; exit 2 }
@@ -480,7 +480,7 @@ if ($ManagerLinkOnly) {
     if (-not (Test-Path -LiteralPath $poolMain)) { Write-Output "build_mixa: the reused pool has no mixa_app_main.o: $poolMain"; exit 3 }
     $poolObjects = @(Get-ChildItem -LiteralPath $poolObjDir -Filter '*.o' -File | Sort-Object Name | ForEach-Object { $_.FullName })
     $sel = @(Resolve-Link $poolMain $poolObjects)
-    Write-Output ('build_mixa: ManagerLinkOnly; HEAD ' + ((git rev-parse HEAD) -join '').Substring(0,8) + '; pin ' + $pinChecked)
+    Write-Output ('build_LMXCommanderLinkOnly; HEAD ' + ((git rev-parse HEAD) -join '').Substring(0,8) + '; pin ' + $pinChecked)
     Write-Output ('build_mixa: reused pool ' + $reuseFull + ' (' + $poolObjects.Count + ' objects); selected ' + $sel.Count)
     foreach ($o in $sel) { Write-Output ('  selected ' + (Split-Path -Leaf $o)) }
     if ($sel -contains (Join-Path $poolObjDir 'mixa_app_main_msg.o')) {
@@ -491,7 +491,7 @@ if ($ManagerLinkOnly) {
     $linkArgs = @($poolMain) + $sel + @('-o', $outExe, '-lkernel32', '-luser32', '-lgdi32', '-lwinmm', '-lole32', '-luuid', '-lshell32')
     $code = Invoke-Captured 'exe:mixa_app_main' $gcc $linkArgs 'exe_mixa_app_main_linkonly'
     if ($code -ne 0 -or -not (Test-Path -LiteralPath $outExe)) {
-        Write-Output ('build_mixa: ManagerLinkOnly LINK FAILED, gcc exit ' + $code + '; log ' + $logDir)
+        Write-Output ('build_LMXCommanderLinkOnly LINK FAILED, gcc exit ' + $code + '; log ' + $logDir)
         exit 5
     }
     $outItem = Get-Item -LiteralPath $outExe
@@ -508,7 +508,7 @@ foreach ($h in $hdrFiles) {
     $rel = $h.FullName.Substring($migRoot.Length + 1).Replace('\','/')
     $baseRel = $rel -replace '\.h\.lm1$','.lm1.h'
     $target = Join-Path $headers ($baseRel -replace '/','\')
-    $label = 'header:' + ($rel -replace '^mixa_manager/','' -replace '\.h\.lm1$','')
+    $label = 'header:' + ($rel -replace '^lmx_commander/','' -replace '\.h\.lm1$','')
     if (Convert-Source $label $rel $target) { Add-Row 'OK' $label '' }
 }
 
@@ -543,7 +543,7 @@ $unitFiles = @(Get-ChildItem -LiteralPath $sourceDir -Filter '*.lm1' -File -Recu
     } | Sort-Object FullName)
 foreach ($u in $unitFiles) {
     $rel = $u.FullName.Substring($migRoot.Length + 1).Replace('\','/')
-    $safe = ($rel -replace '^mixa_manager/','' -replace '[\\/]','_' -replace '\.lm1$','')
+    $safe = ($rel -replace '^lmx_commander/','' -replace '[\\/]','_' -replace '\.lm1$','')
     $cFile = Join-Path $objDir "$safe.c"
     $objFile = Join-Path $objDir "$safe.o"
     $label = "unit:$safe"
@@ -563,7 +563,7 @@ foreach ($u in $unitFiles) {
 foreach ($fp in @(Get-ChildItem -LiteralPath $sourceDir -Filter '*_fixture*.lm1' -File -Recurse |
     Where-Object { $_.FullName -notmatch '\\vendor\\|\\recovery_' } | Sort-Object FullName)) {
     $rel = $fp.FullName.Substring($migRoot.Length + 1).Replace('\','/')
-    $safe = ($rel -replace '^mixa_manager/','' -replace '[\\/]','_' -replace '\.lm1$','')
+    $safe = ($rel -replace '^lmx_commander/','' -replace '[\\/]','_' -replace '\.lm1$','')
     $staged = ($safe -replace '^tests_','')
     $fixtureObj = Join-Path $objDir "$safe.o"
     if (-not (Test-Path -LiteralPath $fixtureObj)) { continue }
@@ -614,7 +614,7 @@ $probeArgv = @{
 # LINK SCOPING IS NOT DONE HERE.  Both seam objects join the SAME pool the units join, and the
 # existing Resolve-Link (:351, :419) already picks an object only when a program's undefined
 # symbols name it -- so a probe that never touches the seam does not get it linked in.
-$vendorRoot = Join-Path $migRoot 'mixa_manager\vendor\lmx_msg_host_ingress_v0'
+$vendorRoot = Join-Path $migRoot 'lmx_commander\vendor\lmx_msg_host_ingress_v0'
 if (-not (Test-Path -LiteralPath (Join-Path $vendorRoot 'l2src\lmx_message.lm1'))) {
     Add-Row 'FAIL' 'vendor:seam' "the pinned host-ingress seam is MISSING at $vendorRoot -- mixa_event_source and the ingress harness cannot compile without it (types and constants live there, not in the kernel)"
 } else {
@@ -713,7 +713,7 @@ $selftests = @(Get-ChildItem -LiteralPath $sourceDir -Filter '*_selftest.lm1' -F
     Where-Object { $_.FullName -notmatch '\\vendor\\|\\recovery_' } | Sort-Object FullName)
 foreach ($t in $selftests) {
     $rel = $t.FullName.Substring($migRoot.Length + 1).Replace('\','/')
-    $safe = ($rel -replace '^mixa_manager/','' -replace '[\\/]','_' -replace '\.lm1$','')
+    $safe = ($rel -replace '^lmx_commander/','' -replace '[\\/]','_' -replace '\.lm1$','')
     $cFile = Join-Path $objDir "$safe.c"
     $testObj = Join-Path $objDir "$safe.selftest.o"
     $exe = Join-Path $binDir "$safe.exe"

@@ -37,7 +37,7 @@ Do **not** open migration batches until those interpreter-gate items are closed.
 | `l2src/*.lm1` | 159 | Published L2 kernel snapshot |
 | `dev/l2src_sandbox/**/*.lm1` | 71 | Live L2 sandbox + selftests |
 | `dev/l3_interp/**` | admit/exec/path/recv/thread + tests | Interpreter in progress |
-| `dev/mixa_sandbox/mixa_manager/**` | port modules (mtk_*, mixa_*) | Port gate measured separately |
+| `dev/mixa_sandbox/lmx_commander/**` | port modules (mtk_*, mixa_*) | Port gate measured separately |
 
 L1 self-build line is independent of the interpreter gate (`steps/core-self-build.md`: PASS seed chain reported; portable loop still open).
 
@@ -101,7 +101,7 @@ Still missing or incomplete for safe migration (details live in linked docs, not
 
 **Source of the nine:** DeepSeek goal note `dev/mixa_sandbox/FINAL_TARGET_AND_STAGE_IMPLICATIONS.md` — port `RED 9 of 363`, all nine called translator gaps (`mixa_event_source`, `mtk_array`, `mtk_int_array`, `mtk_long_array`, `mtk_int_table`, `mtk_table`, `mtk_bytes` + two headers), **unowned** as of 2026-09-20. Same note: `mixa_event_source` is **probably not language** (import layout).
 
-**Evidence gate (frozen logs, do not invent):** `C:\Nyasha_Planet\L1\dev\mixa_sandbox\build\20260920_061946\logs\` (same errors in `20260920_055129`). Working tree copies under `LMX/dev/mixa_sandbox/mixa_manager/` match paths below.
+**Evidence gate (frozen logs, do not invent):** `C:\Nyasha_Planet\L1\dev\mixa_sandbox\build\20260920_061946\logs\` (same errors in `20260920_055129`). Working tree copies under `LMX/dev/mixa_sandbox/lmx_commander/` match paths below.
 
 **Emit sites for shared language classes** (for owners fixing translator, not port):
 
@@ -116,14 +116,14 @@ Still missing or incomplete for safe migration (details live in linked docs, not
 
 | # | Ticket id (assignable) | Path | Exact error (20260920_061946) | Queue |
 |---|---|---|---|---|
-| 1 | `LMX-MIG-GAP-LAYOUT-mixa_event_source` | `mixa_manager/mixa_event_source` (unit **and** header logs) | `cannot read import l2src/lmx_message.h.lm1` | **Layout / import resolution** — **not** language queue |
-| 2 | `LMX-MIG-GAP-mtk_array` | `mixa_manager/mtk_array.lm1:108:5` | `declaration expects a name` | Language / translator |
-| 3 | `LMX-MIG-GAP-mtk_int_array` | `mixa_manager/mtk_int_array.lm1:197:5` | `unsupported statement atom` | Language / translator |
-| 4 | `LMX-MIG-GAP-mtk_long_array` | `mixa_manager/mtk_long_array.lm1:190:5` | `unsupported statement atom` | Language / translator |
-| 5 | `LMX-MIG-GAP-mtk_int_table` | `mixa_manager/mtk_int_table.lm1:120:5` | `declaration expects a name` | Language / translator |
-| 6 | `LMX-MIG-GAP-mtk_table` | `mixa_manager/mtk_table.lm1:122:5` | `declaration expects a name` | Language / translator |
-| 7 | `LMX-MIG-GAP-mtk_bytes` | `mixa_manager/mtk_bytes.lm1` (parse 11 at 476:1) | `parser node already has a trailer` | Language / translator |
-| 8 | `LMX-MIG-GAP-mtk_bytes_h` | `mixa_manager/mtk_bytes.h.lm1:44:46` | `qualifier parameter has extra fields; write const: … qualifier last` | Language / translator (header of the pair) |
+| 1 | `LMX-MIG-GAP-LAYOUT-mixa_event_source` | `lmx_commander/mixa_event_source` (unit **and** header logs) | `cannot read import l2src/lmx_message.h.lm1` | **Layout / import resolution** — **not** language queue |
+| 2 | `LMX-MIG-GAP-mtk_array` | `lmx_commander/mtk_array.lm1:108:5` | `declaration expects a name` | Language / translator |
+| 3 | `LMX-MIG-GAP-mtk_int_array` | `lmx_commander/mtk_int_array.lm1:197:5` | `unsupported statement atom` | Language / translator |
+| 4 | `LMX-MIG-GAP-mtk_long_array` | `lmx_commander/mtk_long_array.lm1:190:5` | `unsupported statement atom` | Language / translator |
+| 5 | `LMX-MIG-GAP-mtk_int_table` | `lmx_commander/mtk_int_table.lm1:120:5` | `declaration expects a name` | Language / translator |
+| 6 | `LMX-MIG-GAP-mtk_table` | `lmx_commander/mtk_table.lm1:122:5` | `declaration expects a name` | Language / translator |
+| 7 | `LMX-MIG-GAP-mtk_bytes` | `lmx_commander/mtk_bytes.lm1` (parse 11 at 476:1) | `parser node already has a trailer` | Language / translator |
+| 8 | `LMX-MIG-GAP-mtk_bytes_h` | `lmx_commander/mtk_bytes.h.lm1:44:46` | `qualifier parameter has extra fields; write const: … qualifier last` | Language / translator (header of the pair) |
 | 9 | *(second header in the RED-9 count)* | `header_mixa_event_source` | same import error as #1 | **Fold into ticket #1** (layout); counts as the second “header” in DeepSeek’s nine |
 
 Owner: **unassigned** (DeepSeek note). Do not start migration code from these tickets; each is independently assignable for a **translator or layout fix** only.

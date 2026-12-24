@@ -18,8 +18,8 @@
  * a scanner sees that complete definition, this header never needs to.
  */
 
-#include "mixa_manager/mixa_cmdline_dispatch.h"
-#include "mixa_manager/mixa_process.h"
+#include "lmx_commander/mixa_cmdline_dispatch.h"
+#include "lmx_commander/mixa_process.h"
 
 struct MixaCmdDispatch {
     MixaProcess *proc;

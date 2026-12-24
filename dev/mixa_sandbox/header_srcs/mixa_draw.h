@@ -1,7 +1,7 @@
 #ifndef MIXA_DRAW_H
 #define MIXA_DRAW_H
 
-#include "mixa_manager/mixa_core.h"
+#include "lmx_commander/mixa_core.h"
 
 /* Single drawing API (DRAWING.txt). Draws into a MixaTextRect cell surface.
  * Does not know which layer the surface belongs to.

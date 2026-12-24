@@ -65,7 +65,7 @@
   `dev/l2src_sandbox/l2trans.lm1:46971`: комментарии о фикстурах.
 - Заметки по подсистемам: `dev/l2src_sandbox/*.txt` и `l2src/*.txt` (FABLE_GRAPH_ABI, PARSER_L2_PORT, LMX_ETERNAL_STORE,
   FABLE_MERGE и др.), `dev/l2src_sandbox/README.txt:43`, `l2src/README.txt:22`.
-- `dev/mixa_sandbox/mixa_manager/*.lm2` (комментарии): ссылки на `stg/l1_baseline/l2src/tests/unit_ptr_pass.lm2`.
+- `dev/mixa_sandbox/lmx_commander/*.lm2` (комментарии): ссылки на `stg/l1_baseline/l2src/tests/unit_ptr_pass.lm2`.
 - `tmp_emstop_reply.txt:10`, `optimization_design_from_fable.md:1350`, `plan_critical_graph_bug_critical_pointer_to_struct_bug_fix.md:61`.
 - `tests/BINDING_REVISION_2026-11-29.md:134`, `tests/l2/*` (комментарии о `l2src/…`, не `l2src/tests`).
 

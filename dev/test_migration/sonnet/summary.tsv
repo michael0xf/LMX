@@ -2,8 +2,8 @@ root	group	files	source	L1	golden	list	text	other	to_change	registered_sources	r
 dev/l2src_sandbox/tests	.	3036	2831	160	0	0	1	44	2714	1	1	2231	106	0	0	85	0	2339
 dev/l2src_sandbox/tests	generated	1	0	0	0	0	1	0	0	0	0	0	0	0	0	0	0	0
 dev/l3_interp/tests	.	11	0	11	0	0	0	0	0	0	0	0	0	0	0	0	0	0
-dev/mixa_sandbox/mixa_manager/tests	.	167	0	167	0	0	0	0	0	0	0	0	0	0	0	0	0	0
-dev/mixa_sandbox/mixa_manager/tests	l1_gaps	8	0	1	0	0	2	5	0	0	0	0	0	0	0	0	0	0
+dev/mixa_sandbox/lmx_commander/tests	.	167	0	167	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+dev/mixa_sandbox/lmx_commander/tests	l1_gaps	8	0	1	0	0	2	5	0	0	0	0	0	0	0	0	0	0
 docs/spec/examples	array_expressions	11	8	0	0	2	1	0	0	0	0	0	0	0	0	0	0	0
 docs/spec/examples	array_storage	23	20	0	0	2	1	0	0	0	0	0	0	0	0	0	0	0
 docs/spec/examples	assignment_forms	26	23	0	0	2	1	0	0	0	0	0	0	0	0	0	0	0

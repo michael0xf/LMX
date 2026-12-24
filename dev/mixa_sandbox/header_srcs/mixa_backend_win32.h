@@ -7,7 +7,7 @@
 #define MIXA_BACKEND_WIN32_H
 
 #include <windows.h>
-#include "mixa_manager/mixa_backend.h"
+#include "lmx_commander/mixa_backend.h"
 
 /* Per-backend glyph cache entry: keyed by (codepoint, layer). */
 typedef struct MixaWin32GlyphEntry {

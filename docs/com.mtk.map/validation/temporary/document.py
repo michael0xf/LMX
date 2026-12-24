@@ -5,7 +5,7 @@ import ast
 import json
 from pathlib import Path
 
-DRAFT = Path(__file__).resolve().parents[2] / "mixamanager"
+DRAFT = Path(__file__).resolve().parents[2] / "lmx_commander"
 
 
 def literal(text):

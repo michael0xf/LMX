@@ -150,7 +150,7 @@ folder's README, which I opened.
 | --- | ---: | ---: | --- | --- |
 | `dev/l2src_sandbox/` | 3 256 | 10.99 | the sources of the former L2 line themselves: «`dev/l2src_sandbox/` — поддерживаемые 35 runtime-модулей L2, P0/compiler helpers и полный driver L2», and «`l2src/` в корне LMX — копия `dev/l2src_sandbox/` на старом месте» (`dev/README.md:9-10`). 3 037 of the files are its `tests/` | **leaves**, by the sentence that names `l2src/` (`CORE.md` 0.3): the copy is named there, and this is its original |
 | `dev/l1src_sandbox/` | 3 | 0.23 | «a development copy of the stable `l1src/parser.lm1`» (its README) | **leaves** with `l1src/`, by the same sentence |
-| `dev/mixa_sandbox/` | 996 | 8.26 | not of the kernel: «active C→L1 migration workspace for mixa_manager» (its README, September 2026); 822 of the files are the C sources of that application | **stays.** No sentence names it, nothing of the removal reads it, and it holds an application's sources. It is said to the author in my report, with no question: he removes it by a word if he wants |
+| `dev/mixa_sandbox/` | 996 | 8.26 | not of the kernel: «active C→L1 migration workspace for lmx_commander» (its README, September 2026); 822 of the files are the C sources of that application | **stays.** No sentence names it, nothing of the removal reads it, and it holds an application's sources. It is said to the author in my report, with no question: he removes it by a word if he wants |
 
 Named by, among what stays: for `dev/l2src_sandbox` the former-line tools of section 2 (they leave),
 `.gitignore:9`, `to_codex.md`, `to_openrouter.md`, `dev/README.md`; for `dev/l1src_sandbox`

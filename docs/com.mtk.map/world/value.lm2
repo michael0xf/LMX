@@ -1,0 +1,212 @@
+include: "<string.h>"
+include: "<stdio.h>"
+include: "<stdlib.h>"
+
+# A reference lane for one issuer. The directory has no back edge to this
+# storage. A packet can be transported without reading a single value.
+MixWorldData:
+    import: @layout
+    import: @MixWorld
+    import: @MixAuthority
+    Field:
+        doc :@ 0
+        objectId :int 0
+        selected :int 0
+        authority :@ 0
+        grantRoot :@ 0
+        keyGeneration :int 0
+        revision :int 0
+        primary :@ 0
+    Image:
+        originField :@ 0
+        sealed :int 0
+        location :@ 0
+        revision :int 0
+        bytes :@ 0
+        size :size_t 0U
+    ---
+    # Trusted state only. In mode 2 the one selected object is the whole
+    # opaque document. In mode 1 each selected asset has its own ticket.
+    policy:
+        asset :@Field
+        ticket :@Ticket
+        actor :int
+        operation :int
+        return: int
+        allows:
+            if: asset = 0 || asset\objectId <= 0 || actor <= 0 || asset\doc = 0
+                return: 0
+            doc :@Document (cast: (@Document) asset\doc)
+            if: doc\primary = 0 || doc\protection < 0 || doc\protection > 2
+                return: 0
+            if: operation != 1 && operation != 2
+                return: 0
+            if: asset\selected = 0
+                if: doc\protection = 2
+                    return: 0
+                return: operation = 1 || actor = doc\issuer
+            if: doc\protection = 0 || asset\selected != 1 || asset\keyGeneration <= 0
+                return: 0
+            if: doc\protection = 2 && asset\objectId != doc\serial
+                return: 0
+            chain :@Chain (cast: (@Chain) asset\authority)
+            if: chain = 0 || chain\owner != doc\issuer
+                return: 0
+            if: MixAuthority\check\allowed(chain ticket actor asset\objectId operation) = 0
+                return: 0
+            # Two registries can use the same field number. Match the
+            # trusted root of this particular object, never a wire index.
+            ancestor :@Ticket ticket
+            while: ancestor\ancestor != 0
+                ancestor := (cast: (@Ticket) ancestor\ancestor)
+            return: ancestor = asset\grantRoot
+    ---
+    # All components come from trusted state, not from the incoming packet.
+    # The issuer and serial are stable across changes of route and carrier.
+    boundData:
+        asset :@Field
+        revision :int
+        buffer :@char
+        return: size_t
+        format:
+            doc :@Document (cast: (@Document) asset\doc)
+            n :int c.snprintf(buffer 128U "world1/%d/%d/%d/%d/%d/%d" doc\issuer doc\serial doc\protection asset\objectId asset\keyGeneration revision)
+            if: n <= 0 || n >= 128
+                return: 0U
+            return: (cast: (size_t) n)
+    ---
+    memory:
+        image :@Image
+        drop:
+            if: image\bytes != 0
+                c.sodium_memzero(image\bytes image\size)
+                c.free(image\bytes)
+            image\bytes := 0
+            image\size := 0U
+            image\revision := 0
+            image\originField := 0
+            image\sealed := 0
+            image\location := 0
+    ---
+    # No in-place replacement until the candidate is complete. An empty
+    # clear body still has an allocation and a revision.
+    mutation:
+        asset :@Field
+        location :@Node
+        ticket :@Ticket
+        actor :int
+        expected :int
+        key :@byte
+        src :@byte
+        n :size_t
+        return: int
+        commit:
+            if: MixWorldData\policy\allows(asset ticket actor 2) = 0 || src = 0
+                return: 0
+            doc :@Document (cast: (@Document) asset\doc)
+            if: location != doc\primary || location\replica != 0 || location\binding != doc
+                return: 0
+            image :@Image (cast: (@Image) asset\primary)
+            if: image = 0 || image\revision != expected || expected != asset\revision || expected < 0 || expected >= 2147483647
+                return: 0
+            if: image\originField != 0 && image\originField != asset
+                return: 0
+            if: n + 40U < n
+                return: 0
+            size :size_t n
+            if: asset\selected = 1
+                if: key = 0
+                    return: 0
+                size := n + 40U
+            capacity :size_t size
+            if: capacity = 0U
+                capacity := 1U
+            packet :@byte (cast: (@byte) c.malloc(capacity))
+            if: packet = 0
+                return: 0
+            if: asset\selected = 1
+                boundData :[128]char
+                lengthBytes :size_t MixWorldData\boundData\format(asset expected + 1 @boundData[0])
+                if: MixSodium\field\seal(key packet src n (cast: (@byte) @boundData[0]) lengthBytes (packet + 24U) (size - 24U)) = 0
+                    c.free(packet)
+                    return: 0
+            else:
+                c.memcpy(packet src n)
+            MixWorldData\memory\drop(image)
+            image\location := location
+            image\originField := asset
+            image\sealed := asset\selected
+            image\bytes := packet
+            image\size := size
+            image\revision := expected + 1
+            asset\revision := expected + 1
+            return: 1
+    ---
+    # A pre-authorized exact asset mirror. Copy only bytes and a revision.
+    # The destination rebuilds its own local binding. No secret or ticket.
+    mirror:
+        asset :@Field
+        at :@Node
+        image :@Image
+        return: int
+        catchUp:
+            if: asset = 0 || image = 0 || at = 0 || at\replica != 1 || at\binding != asset\doc
+                return: 0
+            primary :@Image (cast: (@Image) asset\primary)
+            if: primary = 0 || primary = image || primary\bytes = 0 || primary\originField != asset || primary\sealed != asset\selected || primary\revision != asset\revision
+                return: 0
+            if: image\originField != 0 && (image\originField != asset || image\location != at)
+                return: 0
+            if: image\revision >= primary\revision
+                return: 0
+            size :size_t primary\size
+            if: size = 0U
+                size := 1U
+            copy :@byte (cast: (@byte) c.malloc(size))
+            if: copy = 0
+                return: 0
+            c.memcpy(copy primary\bytes primary\size)
+            MixWorldData\memory\drop(image)
+            image\originField := asset
+            image\sealed := asset\selected
+            image\location := at
+            image\revision := primary\revision
+            image\bytes := copy
+            image\size := primary\size
+            return: 1
+    ---
+    read:
+        asset :@Field
+        at :@Node
+        image :@Image
+        ticket :@Ticket
+        actor :int
+        key :@byte
+        out :@byte
+        room :size_t
+        written :@size_t
+        return: int
+        current:
+            if: written = 0 || out = 0
+                return: 0
+            written@ := 0U
+            c.sodium_memzero(out room)
+            if: MixWorldData\policy\allows(asset ticket actor 1) = 0 || at = 0 || image = 0
+                return: 0
+            if: at\binding != asset\doc || image\originField != asset || image\location != at || image\sealed != asset\selected || image\bytes = 0 || image\revision != asset\revision
+                return: 0
+            packet :@byte (cast: (@byte) image\bytes)
+            if: asset\selected = 0
+                if: room < image\size
+                    return: 0
+                c.memcpy(out packet image\size)
+                written@ := image\size
+                return: 1
+            if: image\size < 40U || key = 0
+                return: 0
+            boundData :[128]char
+            n :size_t MixWorldData\boundData\format(asset asset\revision @boundData[0])
+            if: MixSodium\field\open(key packet (packet + 24U) (image\size - 24U) (cast: (@byte) @boundData[0]) n out room) = 0
+                return: 0
+            written@ := image\size - 40U
+            return: 1

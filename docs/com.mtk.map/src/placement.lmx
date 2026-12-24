@@ -1,0 +1,69 @@
+# Every scope is a branch, every document in it a child. The anonymous
+# handle is private until a realm binds its durable prefix. A raw archive
+# and an encrypted body can enter the registry before a reader exists.
+MapWorldAnchorModel:
+    prefix :@ MapNil
+    authority :@ MapNil
+    generation :int 0
+
+MapWorldPlaceModel:
+    anchor :@ MapNil
+    ordinal :int 0
+
+MapWorldLocal:
+    scope :@
+    document :@
+    register:
+        throws: copy(@MapThrows)
+        if: scope = MapNil || document\scope != scope || document\id <= 0 || document\placement != MapNil
+            throw: MapFailure("invalid document placement")
+        if: scope\home = MapNil
+            scope\home := merge(@MapWorldAnchorModel, ())
+        place :@ (merge(@MapWorldPlaceModel, ()))
+        place\anchor := scope\home
+        place\ordinal := document\id
+        document\placement := place
+        MapVector\push(scope\documents, document)
+    ---
+    scope :@
+    allocator :@
+    reservation :@
+    bind:
+        throws: copy(@MapThrows)
+        # resolveLocal checks issuer, generation and exclusive ownership.
+        # The allocator may consume a durable offline reservation.
+        anchor :@ scope\home
+        if: anchor = MapNil || anchor\prefix != MapNil
+            throw: MapFailure("branch already bound or absent")
+        lease :@ allocator\resolveLocal(scope reservation)
+        if: lease = MapNil || lease\generation <= 0 || lease\prefix = MapNil
+            throw: MapFailure("invalid realm placement")
+        anchor\authority := allocator
+        anchor\generation := lease\generation
+        anchor\prefix := lease\prefix
+    ---
+    document :@
+    return: @
+    address:
+        throws: copy(@MapThrows)
+        place :@ document\placement
+        if: place = MapNil || place\anchor != document\scope\home
+            throw: MapFailure("unplaced document")
+        anchor :@ place\anchor
+        if: anchor\prefix = MapNil
+            throw: MapFailure("private placement has no exportable address")
+        # Append one complete decimal component after revalidating the lease.
+        return: anchor\authority\path(anchor\prefix anchor\generation place\ordinal)
+    ---
+    scope :@
+    ordinal :int
+    return: @
+    local:
+        throws: copy(@MapThrows)
+        i :int 0
+        while: i < MapVector\size(scope\documents)
+            child :@ MapVector\get(scope\documents i)
+            if: child\placement\anchor = scope\home && child\placement\ordinal = ordinal
+                return: child
+            i += 1
+        return: MapNil

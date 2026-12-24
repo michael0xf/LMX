@@ -14,7 +14,7 @@ set -u
 SANDBOX=/c/Nyasha_Planet/L1/dev/mixa_sandbox
 L1ROOT=/c/Nyasha_Planet/L1
 WORKDIR="$SANDBOX"
-MIXA="$SANDBOX/mixa_manager"
+MIXA="$SANDBOX/lmx_commander"
 L2SRC_PARENT="$L1ROOT/dev/l2src_sandbox"
 L2SRC="$L2SRC_PARENT/l2src"
 L1T="$L1ROOT/bin/l1trans.exe"
@@ -23,7 +23,7 @@ OBJ=/tmp/mixa_obj
 THIN=/tmp/mixa_thin
 set -e
 cd "$WORKDIR"
-mkdir -p "$HDR/mixa_manager" "$HDR/l2src" "$HDR/l2src_kernel" "$OBJ" "$THIN"
+mkdir -p "$HDR/lmx_commander" "$HDR/l2src" "$HDR/l2src_kernel" "$OBJ" "$THIN"
 
 if [ ! -x "$L1T" ] && [ ! -f "$L1T" ]; then
   echo "ERROR: l1trans not found at $L1T" >&2
@@ -45,7 +45,7 @@ echo "=== 1. Generate headers ==="
 for h in "$MIXA"/*.h.lm1; do
   [ -f "$h" ] || continue
   n=$(basename "$h" .h.lm1)
-  (cd "$WORKDIR" && "$L1T" "mixa_manager/$n.h.lm1" "$HDR/mixa_manager/$n.lm1.h") 2>/dev/null || true
+  (cd "$WORKDIR" && "$L1T" "lmx_commander/$n.h.lm1" "$HDR/lmx_commander/$n.lm1.h") 2>/dev/null || true
 done
 # Kernel headers: cwd=l2src_sandbox so predef "l2src/..." resolves.
 # Emit into l2src_kernel/ for mixa_app_message.h.lm1 includes; mirror to l2src/.
@@ -57,7 +57,7 @@ for h in "$L2SRC"/*.h.lm1; do
     cp -f "$HDR/l2src_kernel/$n.lm1.h" "$HDR/l2src/$n.lm1.h"
   fi
 done
-echo "headers: $(ls "$HDR/mixa_manager/"*.lm1.h "$HDR/l2src_kernel/"*.lm1.h 2>/dev/null | wc -l)"
+echo "headers: $(ls "$HDR/lmx_commander/"*.lm1.h "$HDR/l2src_kernel/"*.lm1.h 2>/dev/null | wc -l)"
 
 # Modules excluded from BOTH translation and compilation — skipping translation
 # avoids WARN spam for modules that can't resolve predef/include from cwd.
@@ -79,7 +79,7 @@ for m in "$MIXA"/*.lm1; do
   skip=0
   for ex in $EXCLUDE_EXACT; do [ "$n" = "$ex" ] && skip=1; done
   [ $skip -eq 1 ] && continue
-  (cd "$WORKDIR" && "$L1T" "mixa_manager/$n.lm1" "$OBJ/$n.c") 2>"$OBJ/$n.log" || echo "WARN: $n failed"
+  (cd "$WORKDIR" && "$L1T" "lmx_commander/$n.lm1" "$OBJ/$n.c") 2>"$OBJ/$n.log" || echo "WARN: $n failed"
 done
 # ALL kernel lmx_*.lm1 impls (not *.h.lm1, not *_selftest.lm1).
 for m in "$L2SRC"/lmx_*.lm1; do

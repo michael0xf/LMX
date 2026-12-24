@@ -34,8 +34,8 @@
  */
 
 #include <stddef.h>
-#include "mixa_manager/mixa_file.h"
-#include "mixa_manager/mixa_backend.h"
+#include "lmx_commander/mixa_file.h"
+#include "lmx_commander/mixa_backend.h"
 
 #define MIXA_HELP_OK 0
 #define MIXA_HELP_ERR_ARG 1

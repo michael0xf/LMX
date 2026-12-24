@@ -15,7 +15,7 @@ L1 tree was **not deleted**.
 
 ## Consult (deepseek via `lmx_uds`)
 
-Request `GROK-DS-SNAP-20260920`. deepseek stated he did **not** implement the L2 core (his line is `mixa_manager`); core line `l1-98` was not in the live session list. Measurements:
+Request `GROK-DS-SNAP-20260920`. deepseek stated he did **not** implement the L2 core (his line is `lmx_commander`); core line `l1-98` was not in the live session list. Measurements:
 
 1. HEAD as above.
 2. `l1src` — only root `L1\l1src`, 16 files; pin `L1_PIN.txt` = `4E0B7F5D942C291AFD4C2CEB8FBBA5B20EECC44BF7B455A40D8E564846D80DE7` matches `bin/l1trans.exe` on that host.

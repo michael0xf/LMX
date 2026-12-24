@@ -1,5 +1,5 @@
 ﻿from pathlib import Path
-DST = Path(r"C:\Nyasha_Planet\L1\dev\mixa_migration\mixa_manager")
+DST = Path(r"C:\Nyasha_Planet\L1\dev\mixa_migration\lmx_commander")
 def w(name, text):
     p = DST / name
     p.write_text(text.lstrip("\n"), encoding="utf-8", newline="\n")
@@ -32,9 +32,9 @@ end: prototype
 """)
 
 w("mixa_file_win32.h.lm1", """
-predef: "mixa_manager/mixa_file.h.lm1"
+predef: "lmx_commander/mixa_file.h.lm1"
 include: "<stddef.h>"
-include: "mixa_manager/mixa_file_win32_l2_win.h"
+include: "lmx_commander/mixa_file_win32_l2_win.h"
 
 # Concrete Win32 MixaFile. HANDLE as @: void (ABI-identical PVOID).
 # WIN32_LEAN_AND_MEAN + windows.h via the tiny C adapter (L1 cannot emit #define before #include).
@@ -86,7 +86,7 @@ end: prototype
 
 w("mixa_draw.h.lm1", """
 include: "<stddef.h>"
-predef: "mixa_manager/mixa_core.h.lm1"
+predef: "lmx_commander/mixa_core.h.lm1"
 
 define: MIXA_DRAW_OK 0
 define: MIXA_DRAW_ERR 1
@@ -106,8 +106,8 @@ end: prototype
 
 w("mixa_tiles.h.lm1", """
 include: "<stddef.h>"
-predef: "mixa_manager/mixa_core.h.lm1"
-predef: "mixa_manager/mixa_overlay.h.lm1"
+predef: "lmx_commander/mixa_core.h.lm1"
+predef: "lmx_commander/mixa_overlay.h.lm1"
 
 define: MIXA_TILE_BASE 0xE000U
 define: MIXA_TILE_LAST 0xE00FU
@@ -139,8 +139,8 @@ end: prototype
 
 w("mixa_buttons.h.lm1", """
 include: "<stddef.h>"
-predef: "mixa_manager/mixa_core.h.lm1"
-predef: "mixa_manager/mixa_tiles.h.lm1"
+predef: "lmx_commander/mixa_core.h.lm1"
+predef: "lmx_commander/mixa_tiles.h.lm1"
 
 # UI button panel. NOTE: C mixa_backend.h also typedef-enums MixaButton for mouse
 # bits — name collision with this struct (documented defect; fmpanel avoids both).

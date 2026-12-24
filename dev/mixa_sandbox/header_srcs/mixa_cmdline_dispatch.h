@@ -41,7 +41,7 @@
  * drain already uses. It never blocks waiting for output. */
 
 #include <stddef.h>
-#include "mixa_manager/mixa_file.h"
+#include "lmx_commander/mixa_file.h"
 
 typedef struct MixaCmdDispatch MixaCmdDispatch;
 

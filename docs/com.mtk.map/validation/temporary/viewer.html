@@ -3,7 +3,7 @@
 <html lang="ru">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MixaManager · LMX</title>
+<title>LMX Commander · LMX</title>
 <style>
 /*site*/
 *{box-sizing:border-box}
@@ -351,7 +351,7 @@ function workspace(a){
   el.dataset.path=a.path;
   font(el,a.font);
   if(current.focus===a.path)active=a;
-  if(!a.running){el.textContent='MixaManager · F10';return el}
+  if(!a.running){el.textContent='LMX Commander · F10';return el}
   if(a.shown){
     const pair=node('div','pair');
     if(a.full)pair.classList.add('single');

@@ -11,8 +11,8 @@
  * keeps this header from needing to include it itself).
  */
 
-#include "mixa_manager/mixa_app_fmpanel.h"
-#include "mixa_manager/mixa_highlight.h"
+#include "lmx_commander/mixa_app_fmpanel.h"
+#include "lmx_commander/mixa_highlight.h"
 
 #define MIXA_APP_FMPANEL_PATH_MAX 1024
 

@@ -114,10 +114,10 @@ MixaCheck:
     start:
         return: int
         run:
-            result :int MixaCheck\source\test("docs/com.mtk.map/mixamanager/layout.lmx" 0)
+            result :int MixaCheck\source\test("docs/com.mtk.map/lmx_commander/layout.lmx" 0)
             if: result != 0
                 return: result
-            result := MixaCheck\source\test("docs/com.mtk.map/mixamanager/example.lmx" 1)
+            result := MixaCheck\source\test("docs/com.mtk.map/lmx_commander/example.lmx" 1)
             if: result != 0
                 return: result
             result := MixaCheck\source\test("docs/com.mtk.map/http/request.lmx" 2)
@@ -154,5 +154,5 @@ MixaCheck:
             result := MixaCheck\syntax\test()
             if: result != 0
                 return: result
-            c.puts("Mix + MixaManager OK")
+            c.puts("Mix + LMX Commander OK")
             return: 0

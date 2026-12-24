@@ -5,7 +5,7 @@ import subprocess
 import tempfile
 
 SOURCE = (Path(__file__).resolve().parents[4] /
-          'dev/mixa_sandbox/mixa_manager/clearshell_reference/ClearShell/app/src/main/java')
+          'dev/mixa_sandbox/lmx_commander/clearshell_reference/ClearShell/app/src/main/java')
 ORIGINAL = (SOURCE / 'com/mtk/shell/FSync.java').read_text()
 
 

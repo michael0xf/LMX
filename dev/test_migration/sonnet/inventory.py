@@ -22,7 +22,7 @@ REVISION = subprocess.run(["git", "-C", str(REPO), "rev-parse", sys.argv[2] if l
                           capture_output=True, check=True).stdout.decode().strip()
 
 # corpus roots: the folders the standard lists read, and the other test folders of the project
-ROOTS = ["tests", "selfbuild/tests", "l2src/tests", "dev/l2src_sandbox/tests", "dev/mixa_sandbox/mixa_manager/tests",
+ROOTS = ["tests", "selfbuild/tests", "l2src/tests", "dev/l2src_sandbox/tests", "dev/mixa_sandbox/lmx_commander/tests",
          "dev/l3_interp/tests", "tools/lmx_dev/tests", "docs/spec/examples", "docs/spec/patterns"]
 DOC_PART = re.compile(r"/(doc_examples|tests)/")
 SOURCES = (".lm2", ".lm3", ".lmx")

@@ -1,0 +1,30 @@
+# A directory projection for its owner. No field values or ticket bytes.
+world:
+    primary:
+        path: "3.17.4"
+        issuer: 10
+        serial: 55
+        protection: 2
+        opaqueId: 55
+        revision: 2
+    primary:
+        path: "3.17.4.0"
+        issuer: 10
+        serial: 107
+        protection: 1
+        field:
+            objectId: 41
+            selected: 0
+        field:
+            objectId: 42
+            selected: 1
+    mirror:
+        path: "3.17.5"
+        origin: "3.17.4"
+        projection: 55
+        seen: 1
+    read:
+        path: "003.017.004"
+        objectId: 55
+        operation: 1
+        generation: 8

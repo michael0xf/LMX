@@ -2,8 +2,8 @@
 #define MIXA_HIGHLIGHT_H
 
 #include <stddef.h>
-#include "mixa_manager/mixa_core.h"
-#include "mixa_manager/mixa_draw.h"
+#include "lmx_commander/mixa_core.h"
+#include "lmx_commander/mixa_draw.h"
 
 /* One moving double-box focus frame (DRAWING.txt 5.4 / PORT_OF_CLEARSHELL 2.8).
  * Overlays outermost cells; restores them when focus moves or clears.

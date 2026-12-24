@@ -134,4 +134,13 @@ RuntimeCheck:
             coverage :int LiveCases\start\run()
             if: coverage != 0
                 return: coverage
-            return: CompoundCheck\start\run()
+            coverage := CompoundCheck\start\run()
+            if: coverage != 0
+                return: coverage
+            coverage := RealCheck\start\run()
+            if: coverage != 0
+                return: coverage
+            coverage := StructureCases\start\run()
+            if: coverage != 0
+                return: coverage
+            return: CallCheck\start\run()

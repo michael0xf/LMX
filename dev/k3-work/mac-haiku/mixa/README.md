@@ -1,4 +1,4 @@
-# Проверка Mix и MixaManager на Mac: инструмент и TinyCC
+# Проверка Mix и LMX Commander на Mac: инструмент и TinyCC
 
 Это команды [проверки](../../../docs/com.mtk.map/validation/native/README.md), переписанные для этого Mac (mac-haiku, 24 декабря 2026). Отличия от исходного README: компилятор TinyCC вместо GCC, инструмент собирается из seed того коммита, который проверяется, а сам запуск выполняется скриптами этой папки. Документы и исходники проверки не меняются, временный стенд (`validation/temporary`, окно и HTTP-адаптеры на Python) не запускается.
 
@@ -20,15 +20,15 @@ sh dev/k3-work/mac-haiku/tools/build_commit_tool.sh c81693b3d c81693b3d
 sh dev/k3-work/mac-haiku/mixa/run_native_check.sh build/mac-haiku/tool-c81693b3d/b "$W"
 ```
 
-`$W` — каталог вне репозитория. Скрипт переводит пакет `modules` (девять `.lm2`: `http/`, `mixamanager/` верхнего уровня и `check.lm2`), компилирует `lmx.c` TinyCC с ключами строки `mac` из `lmx.build` и запускает программу. Ожидаемо: `translate exit 0`, `compile … exit 0`, `run: exit 0` и три строки:
+`$W` — каталог вне репозитория. Скрипт переводит пакет `modules` (девять `.lm2`: `http/`, `lmx_commander/` верхнего уровня и `check.lm2`), компилирует `lmx.c` TinyCC с ключами строки `mac` из `lmx.build` и запускает программу. Ожидаемо: `translate exit 0`, `compile … exit 0`, `run: exit 0` и три строки:
 
 ```text
 bars 2, buttons 15, workspaces 1
 bars 1, buttons 3, workspaces 1
-Mix + MixaManager OK
+Mix + LMX Commander OK
 ```
 
-Проверка читает три документа по путям при запуске: `mixamanager/layout.lmx`, `mixamanager/example.lmx`, `http/request.lmx`.
+Проверка читает три документа по путям при запуске: `lmx_commander/layout.lmx`, `lmx_commander/example.lmx`, `http/request.lmx`.
 
 ## 2. Методы, которых проверка не вызывает
 
@@ -43,14 +43,14 @@ sh dev/k3-work/mac-haiku/mixa/run_package.sh build/mac-haiku/tool-c81693b3d/b "$
 Покрытие по C проверки и по C драйвера вместе (`coverage.py`):
 
 ```bash
-python3 -B dev/k3-work/mac-haiku/mixa/coverage.py "$W/out/lmx.c" "$W2/out/lmx.c" docs/com.mtk.map/http/*.lm2 docs/com.mtk.map/mixamanager/*.lm2 docs/com.mtk.map/validation/native/check.lm2
+python3 -B dev/k3-work/mac-haiku/mixa/coverage.py "$W/out/lmx.c" "$W2/out/lmx.c" docs/com.mtk.map/http/*.lm2 docs/com.mtk.map/lmx_commander/*.lm2 docs/com.mtk.map/validation/native/check.lm2
 ```
 
 Ожидаемо: `not reached` только у `MixaShell\screen\Screen` — это тип, а не метод.
 
 ## 3. Читатель и построитель для `.lmx`
 
-Четырнадцать документов: десять из раунда 1 и четыре новых (`mixamanager/actions.lmx`, `mixamanager/menus.lmx`, `rights/example.lmx`, `rights/owner.lmx`). Все читаются тем же `Reader` и `Builder`, что и в проверке, по одной строке на документ:
+Четырнадцать документов: десять из раунда 1 и четыре новых (`lmx_commander/actions.lmx`, `lmx_commander/menus.lmx`, `rights/example.lmx`, `rights/owner.lmx`). Все читаются тем же `Reader` и `Builder`, что и в проверке, по одной строке на документ:
 
 ```bash
 sh dev/k3-work/mac-haiku/mixa/run_package.sh build/mac-haiku/tool-c81693b3d/b "$W3" dev/k3-work/mac-haiku/mixa/read_program.lm2 dev/k3-work/mac-haiku/mixa/readdrive.lm2 --run
@@ -78,7 +78,7 @@ Libsodium на этом Mac нет, поэтому скрипт не скачи�
 
 Покрытие права: `python3 -B dev/k3-work/mac-haiku/mixa/coverage.py "$W5/off/out/lmx.c" docs/com.mtk.map/rights/access.lm2 docs/com.mtk.map/rights/sodium.lm2 docs/com.mtk.map/rights/check/check.lm2` — 12 из 12.
 
-## 6. Порты (`docs/com.mtk.map/mixamanager/ports`), только перевод
+## 6. Порты (`docs/com.mtk.map/lmx_commander/ports`), только перевод
 
 ```bash
 sh dev/k3-work/mac-haiku/mixa/run_ports.sh build/mac-haiku/tool-c81693b3d/b "$W6"

@@ -1,5 +1,5 @@
 ﻿from pathlib import Path
-DST = Path(r"C:\Nyasha_Planet\L1\dev\mixa_migration\mixa_manager")
+DST = Path(r"C:\Nyasha_Planet\L1\dev\mixa_migration\lmx_commander")
 def w(name, text):
     p = DST / name
     p.write_text(text.lstrip("\n"), encoding="utf-8", newline="\n")
@@ -9,9 +9,9 @@ def w(name, text):
 # collision with struct MixaButton (C defect: mixa_backend.h:126 vs mixa_buttons.h:16)
 w("mixa_backend.h.lm1", """
 include: "<stddef.h>"
-predef: "mixa_manager/mixa_overlay.h.lm1"
+predef: "lmx_commander/mixa_overlay.h.lm1"
 
-# mixa_backend.h.lm1 - the one seam between Mixa Manager and a platform.
+# mixa_backend.h.lm1 - the one seam between LMX Commander and a platform.
 # L1 rename: enum MixaButton (mouse bits) -> MixaMouseButton; enumerator
 # names MIXA_BUTTON_* unchanged. C headers collide on the bare typedef name
 # with struct MixaButton in mixa_buttons.h (mixa_backend.h:126 / mixa_buttons.h:16).
@@ -148,7 +148,7 @@ end: prototype
 
 w("mixa_event_fifo.h.lm1", """
 include: "<stddef.h>"
-predef: "mixa_manager/mixa_backend.h.lm1"
+predef: "lmx_commander/mixa_backend.h.lm1"
 
 struct: MixaEventFifo
     @: MixaEvent items
@@ -169,8 +169,8 @@ end: prototype
 
 w("mixa_pump.h.lm1", """
 include: "<stddef.h>"
-predef: "mixa_manager/mixa_backend.h.lm1"
-predef: "mixa_manager/mixa_event_fifo.h.lm1"
+predef: "lmx_commander/mixa_backend.h.lm1"
+predef: "lmx_commander/mixa_event_fifo.h.lm1"
 
 struct: MixaPump
     MixaEventFifo: inbox
@@ -187,8 +187,8 @@ end: prototype
 """)
 
 w("mixa_backend_headless.h.lm1", """
-predef: "mixa_manager/mixa_backend.h.lm1"
-predef: "mixa_manager/mixa_event_fifo.h.lm1"
+predef: "lmx_commander/mixa_backend.h.lm1"
+predef: "lmx_commander/mixa_event_fifo.h.lm1"
 
 struct: MixaHeadless
     const: @: MixaBackendVTable vt
@@ -256,7 +256,7 @@ end: prototype
 
 w("mixa_highlight.h.lm1", """
 include: "<stddef.h>"
-predef: "mixa_manager/mixa_core.h.lm1"
+predef: "lmx_commander/mixa_core.h.lm1"
 
 struct: MixaHighlight
     int: is_open

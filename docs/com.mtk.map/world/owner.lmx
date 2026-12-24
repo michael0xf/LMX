@@ -1,0 +1,77 @@
+# L3 draft. A local input port maps authenticated deliveries to owner turns.
+# Wire DATA has no provider handles, native pointers, keys or trust flags.
+WorldMixRequest:
+    path :[]char ""
+    objectId :int 0
+    operation :int 1
+    expected :int 0
+    generation :int 0
+    packet :@ MapNil
+
+WorldMixOwnerMessage:
+    directory :@
+    policy :@
+    sessions :@
+    bindings :@
+    reservations :@
+    replicaStore :@
+    ---
+    admission :int
+    request :@
+    return: @
+    resolve:
+        throws: copy(@MapThrows)
+        principal :@ sessions\verified(admission request)
+        if: principal = MapNil
+            throw: MapFailure("unavailable")
+        # Match complete decimal components. A failed narrower binding
+        # never retries at a public ancestor.
+        hit :@ directory\longest(request\path)
+        if: hit = MapNil || policy\locate(principal hit request) = 0
+            throw: MapFailure("unavailable")
+        if: hit\generation != request\generation
+            throw: MapFailure("unavailable")
+        if: request\operation != 1 && request\operation != 2 && request\operation != 4
+            throw: MapFailure("unavailable")
+        if: hit\mirror && (request\operation != 1 || hit\exact = 0)
+            throw: MapFailure("unavailable")
+        if: hit\protection = 2 && (hit\exact = 0 || request\objectId != hit\opaqueId)
+            throw: MapFailure("unavailable")
+        if: hit\protection < 0 || hit\protection > 2
+            throw: MapFailure("unavailable")
+        # Bind identity to a trusted target, never take it from a payload.
+        subject :@ bindings\exact(hit request\objectId)
+        if: subject = MapNil || policy\accept(principal subject request) = 0
+            throw: MapFailure("unavailable")
+        if: request\operation != 1
+            if: reservations\current(hit principal request) = 0 || subject\revision != request\expected
+                throw: MapFailure("stale edit")
+        if: hit\mirror
+            if: replicaStore\current(hit subject) = 0
+                throw: MapFailure("stale mirror")
+            # Recipient authorization is repeated on every delivery.
+            return: replicaStore\forRecipient(principal hit subject request)
+        if: hit\protection = 0
+            if: request\operation = 4
+                throw: MapFailure("unavailable")
+            return: bindings\publicProjection(subject request)
+        # The owner-local adapter supplies documentId and resolves the exact
+        # grant using the session. No raw snapshot for projection or seal.
+        command :@ bindings\fieldRequest(subject request)
+        return: subject\fieldOwner\field(admission command)
+    ---
+    admission :int
+    route :@
+    return: @
+    replicate:
+        throws: copy(@MapThrows)
+        peer :@ sessions\verified(admission route)
+        if: peer = MapNil
+            throw: MapFailure("unavailable")
+        target :@ directory\exact(route\path)
+        if: target = MapNil || target\mirror || target\generation != route\generation
+            throw: MapFailure("unavailable")
+        if: policy\copyPacket(peer target route) = 0
+            throw: MapFailure("unavailable")
+        # An explicit opaque replication grant is distinct from read access.
+        return: replicaStore\ownedPacket(target route)

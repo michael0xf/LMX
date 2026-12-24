@@ -41,7 +41,7 @@
  */
 
 #include <stddef.h>
-#include "mixa_manager/mixa_core.h"
+#include "lmx_commander/mixa_core.h"
 
 typedef struct MixaFm MixaFm;
 typedef struct MixaAppFmPanel MixaAppFmPanel;

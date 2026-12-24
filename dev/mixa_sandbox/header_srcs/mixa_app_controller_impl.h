@@ -18,11 +18,11 @@
  * translation unit.
  */
 
-#include "mixa_manager/mixa_app_controller.h"
-#include "mixa_manager/mixa_file.h"
-#include "mixa_manager/mixa_help.h"
-#include "mixa_manager/mixa_cmdline.h"
-#include "mixa_manager/mixa_cmdline_dispatch.h"
+#include "lmx_commander/mixa_app_controller.h"
+#include "lmx_commander/mixa_file.h"
+#include "lmx_commander/mixa_help.h"
+#include "lmx_commander/mixa_cmdline.h"
+#include "lmx_commander/mixa_cmdline_dispatch.h"
 
 struct MixaAppController {
     char *root;

@@ -24,23 +24,23 @@ Path A manager ports.
 
 **Hard non-claim:** Path A core smoke (`tools/run_vm_patha_smoke.ps1` fixtures
 printTree / own / parser / l1trans) proves **executable C99 seeds** on MIR /
-WASM-linear / RISC-V user-mode. It does **NOT** prove myxa_manager UI, PTY/ConPTY,
+WASM-linear / RISC-V user-mode. It does **NOT** prove lmx_commander UI, PTY/ConPTY,
 filesystem workspace identity, or overlay rendering on any profile.
 See [vm-patha-canonical-fixtures.md](vm-patha-canonical-fixtures.md),
 [vm-porting.md](vm-porting.md).
 
 ## 2. Existing manager seams (primary contracts)
 
-Inspected under `dev/mixa_sandbox/mixa_manager/`:
+Inspected under `dev/mixa_sandbox/lmx_commander/`:
 
 | Document | Role |
 | --- | --- |
-| [BACKEND_SEAM.txt](../dev/mixa_sandbox/mixa_manager/BACKEND_SEAM.txt) | Display/input ABI (`mixa_backend.h`; §§11.2/11.5 per-handle dispatch) |
-| [FILE_SEAM.txt](../dev/mixa_sandbox/mixa_manager/FILE_SEAM.txt) | Names/bytes; console scrollback **is** a file |
-| [PROCESS_SEAM.txt](../dev/mixa_sandbox/mixa_manager/PROCESS_SEAM.txt) | Child lifetime; spawn/read/write/status/kill/close |
-| [CONVERSION.md](../dev/mixa_sandbox/mixa_manager/CONVERSION.md) | C→L1 conversion status; names headless + Win32 units |
+| [BACKEND_SEAM.txt](../dev/mixa_sandbox/lmx_commander/BACKEND_SEAM.txt) | Display/input ABI (`mixa_backend.h`; §§11.2/11.5 per-handle dispatch) |
+| [FILE_SEAM.txt](../dev/mixa_sandbox/lmx_commander/FILE_SEAM.txt) | Names/bytes; console scrollback **is** a file |
+| [PROCESS_SEAM.txt](../dev/mixa_sandbox/lmx_commander/PROCESS_SEAM.txt) | Child lifetime; spawn/read/write/status/kill/close |
+| [CONVERSION.md](../dev/mixa_sandbox/lmx_commander/CONVERSION.md) | C→L1 conversion status; names headless + Win32 units |
 
-`Mixa_Manager_DISTRIBUTION_MODEL.txt` was **absent** in this tree when inspected
+`LMX_Commander_DISTRIBUTION_MODEL.txt` was **absent** in this tree when inspected
 (BACKEND_SEAM still cites it) — **REF-TO-VERIFY** if it returns.
 
 **Already present (OBSERVED in seam docs + CONVERSION):**
@@ -129,11 +129,11 @@ adapters without assuming full Linux.
 
 ## 5. Evidence map (Path A vs manager)
 
-| Claim class | Where recorded | Status for myxa_manager |
+| Claim class | Where recorded | Status for lmx_commander |
 | --- | --- | --- |
 | MIR / WASM-linear / RISC-V user-mode execute of tracked C seeds | [vm-patha-canonical-fixtures.md](vm-patha-canonical-fixtures.md), [vm-mir-smoke.md](vm-mir-smoke.md), [vm-wasm-linear-smoke.md](vm-wasm-linear-smoke.md), [vm-riscv-smoke.md](vm-riscv-smoke.md) | Path A **OBSERVED**; manager product **NOT PROVEN** |
-| Manager sources + seams in this repo | `dev/mixa_sandbox/mixa_manager/` (BACKEND/FILE/PROCESS + CONVERSION) | Tree **OBSERVED** present here |
-| Real product entry / run | [mixa-manager-run-audit.md](mixa-manager-run-audit.md) | `mixa_app_main` source exists; **product executable/run not proven**; gate evidence is selftests / controller e2e proxy |
+| Manager sources + seams in this repo | `dev/mixa_sandbox/lmx_commander/` (BACKEND/FILE/PROCESS + CONVERSION) | Tree **OBSERVED** present here |
+| Real product entry / run | [lmx-commander-run-audit.md](lmx-commander-run-audit.md) | `mixa_app_main` source exists; **product executable/run not proven**; gate evidence is selftests / controller e2e proxy |
 | JVM L3 smoke notes | [vm-jvm-l3-smoke.md](vm-jvm-l3-smoke.md) | Partial L3 smoke only — **not** a full JVM compiler or manager |
 | CIL L3 smoke notes | [vm-cil-l3-smoke.md](vm-cil-l3-smoke.md) | Baseline PE/Eval smoke (GROK-BOT-CIL-L3-BASELINE-20260921-101) — not a full CIL compiler or manager |
 | Path A queue vs four external L3 VMs | [vm-porting.md](vm-porting.md), §6 below | Path A = MIR → WASM-linear → RISC-V (**separate**). Four L3 targets = JVM classfile → .NET CIL → WASM GC → Lua 5.4. Native binary-graph L3 interpreter = **semantic oracle**, not a fifth target. **Java/JVM is the first L3 candidate** (not excluded). |
@@ -169,7 +169,7 @@ Manager/UI complexity dominates. Re-evaluate totals by splitting:
 - L3 frontend: binary-graph → walk/plan/roles against the existing interpreter
 - Runtime/identity: occurrence identity, fixed len, physical role refs
 - Message / turn / mail / mode semantics (oracle = native binary-graph L3)
-- myxa_manager **application/UI** code expressed on BACKEND/FILE/PROCESS
+- lmx_commander **application/UI** code expressed on BACKEND/FILE/PROCESS
   (headless oracle; 0.1.2 pipes today; 0.1.1 later) — not rewritten per VM
 - Acceptance criteria and Message ingress for foreign callbacks
 
@@ -190,7 +190,7 @@ Axes (unchanged names, clarified meaning):
 
 - **A — Kernel / bring-up:** get an executable image onto the target (Path A C
   seeds today).
-- **B — Full myxa_manager product:** seams + UI/overlay + 0.1.2 / later 0.1.1.
+- **B — Full lmx_commander product:** seams + UI/overlay + 0.1.2 / later 0.1.1.
 
 | Backend / profile | A | B | Notes / uncertainty |
 | --- | --- | --- | --- |
@@ -239,7 +239,7 @@ The four L3 targets are **defensibly cheaper** when **all** of the following
 hold:
 
 1. **Shared stack exists or is committed once:** L3 frontend + native oracle
-   semantics + myxa_manager UI on BACKEND/FILE/PROCESS are paid **once**, not
+   semantics + lmx_commander UI on BACKEND/FILE/PROCESS are paid **once**, not
    per VM.
 2. **Manager/UI dominates:** product effort is mostly overlay, files, process,
    0.1.1 terminal — not tiny kernel bring-up (Path A **A** is already Low–Medium).

@@ -15,7 +15,7 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
-#include "mixa_manager/mixa_process.h"
+#include "lmx_commander/mixa_process.h"
 
 struct MixaProcess {
     HANDLE h_process;

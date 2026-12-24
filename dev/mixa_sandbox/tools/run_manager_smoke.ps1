@@ -70,7 +70,7 @@ if (-not (Test-Path -LiteralPath $managerExe)) {
     Write-Log "BLOCKER: missing manager shell product: $managerExe"
     Write-Log "first_missing_target=dev/mixa_sandbox/build/$Stamp/bin/mixa_app_main.exe"
     Write-Log "expose: Test-Path '$managerExe'  -> False"
-    Write-Log "see steps/mixa-manager-run-audit.md"
+    Write-Log "see steps/lmx-commander-run-audit.md"
 
     if ($AllowControllerE2EProxy) {
         $e2e = Join-Path $binDir "tests_mixa_app_controller_e2e_selftest.exe"

@@ -374,12 +374,12 @@ RESOLVES `predef:` ITSELF, FROM THE WORKING DIRECTORY"*). Все 8
    (а не как обычную зависимость потребителя), нет ни для одного модуля.
 2. `grep -r` по всему репозиторию на `_win32.lm1`/`_posix.lm1`-подобные
    имена: единственные совпадения — в `dev/mixa_sandbox/` (не LMX, а
-   отдельный проект `mixa_manager`, C→L1-миграция файлового менеджера,
+   отдельный проект `lmx_commander`, C→L1-миграция файлового менеджера,
    `dev/mixa_sandbox/README.md:1,3`: *"active C→L1 migration workspace for
-   mixa_manager"*, чужой проект, вне тикета). И там это НЕ прецедент
+   lmx_commander"*, чужой проект, вне тикета). И там это НЕ прецедент
    «общий заголовок / разные тела»: `mixa_process_win32.lm1` предefефает
    СВОЙ ЖЕ одноимённый `mixa_process_win32.h.lm1`
-   (`dev/mixa_sandbox/mixa_manager/mixa_process_win32.lm1:1`), а не общий
+   (`dev/mixa_sandbox/lmx_commander/mixa_process_win32.lm1:1`), а не общий
    `mixa_process.h.lm1` (тот принадлежит другому, непортированному
    модулю — `mixa_process_marker`). То есть в mixa и заголовок, и тело
    несут суффикс `_win32` — это просто отдельная платформенная пара

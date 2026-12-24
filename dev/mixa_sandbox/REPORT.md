@@ -4,18 +4,18 @@
 
 Работа перенесена из `C:\Nyasha_Planet\L1\dev\mixa_migration\` в существующий
 `C:\Nyasha_Planet\L1\dev\mixa_sandbox\`. Каталог `mixa_migration` удалён.
-Publish target после зелёной сборки: `C:\Nyasha_Planet\L1\mixa_manager\` (корень проекта,
-не `L1\dev\mixa_manager\`). Синхронизация туда ещё не делалась (build RED).
+Publish target после зелёной сборки: `C:\Nyasha_Planet\L1\lmx_commander\` (корень проекта,
+не `L1\dev\lmx_commander\`). Синхронизация туда ещё не делалась (build RED).
 
 ## Пути после merge
 
 | роль | путь |
 | --- | --- |
 | Work dir | `C:\Nyasha_Planet\L1\dev\mixa_sandbox\` |
-| Source of truth | `sandbox\mixa_manager\` |
-| Publish (после green) | `C:\Nyasha_Planet\L1\mixa_manager\` |
+| Source of truth | `sandbox\lmx_commander\` |
+| Publish (после green) | `C:\Nyasha_Planet\L1\lmx_commander\` |
 | L2 core | `C:\Nyasha_Planet\L1\l2src` (не трогать) |
-| wtb5 conflict copies | `sandbox\conflicts_wtb5_snapshot\mixa_manager\` (47 файлов) |
+| wtb5 conflict copies | `sandbox\conflicts_wtb5_snapshot\lmx_commander\` (47 файлов) |
 | lingvamyxa | frozen |
 
 ## Числа (из прежнего REPORT 073447 — не пересчитывались)
@@ -28,7 +28,7 @@ Publish target после зелёной сборки: `C:\Nyasha_Planet\L1\mixa
 | `build_l2src` до | **GREEN 115**, evidence `build\l2src\20260917_073736` |
 | Новый пин L1 | `32F3018CD0261E4CAC97B3E6D02C84673A2E9D17F46C8498D0148572E11B2576` |
 | Self-build | PASS, `build\self_build\20260917_075202_514` |
-| Файлов в sandbox\mixa_manager после merge | 689 |
+| Файлов в sandbox\lmx_commander после merge | 689 |
 
 ## DEFECT / QUESTION — 47 content conflicts (wtb5 snapshot vs migration)
 
@@ -36,10 +36,10 @@ Sandbox до merge: 130 файлов (снимок wtb5_l2trans_cand). Migration
 (frozen-tree C→L1). Все 130 путей пересекались; **47 имели разный SHA256**.
 
 **Решение при merge:** версии из migration установлены как working tree; копии wtb5
-сохранены в `conflicts_wtb5_snapshot\mixa_manager\`. Peers: решить, нужно ли
+сохранены в `conflicts_wtb5_snapshot\lmx_commander\`. Peers: решить, нужно ли
 повторно накатить какие-либо дельты wtb5 поверх migration-версии.
 
-Список (относительные имена под `mixa_manager\`):
+Список (относительные имена под `lmx_commander\`):
 
 mixa_app_controller.lm1
 mixa_app_controller_l2.h.lm1
@@ -99,9 +99,9 @@ mixa_tiles.lm1
 
 1. Починить build_mixa из sandbox (`tools\build_mixa.ps1`).
 2. Peers: просмотреть 47 conflicts — re-apply wtb5 deltas если нужны.
-3. Продолжить C→L1; после green — sync только в `C:\Nyasha_Planet\L1\mixa_manager\`.
+3. Продолжить C→L1; после green — sync только в `C:\Nyasha_Planet\L1\lmx_commander\`.
 4. `go.sh` может ссылаться на старые wtb5 paths — пересмотреть.
-5. Не создавать `L1\dev\mixa_manager\`.
+5. Не создавать `L1\dev\lmx_commander\`.
 ## Decision — ticket 20260917-081239 (Mikhail / peer 08)
 
 **No conflict diff** over the 47 wtb5-vs-migration content conflicts. Migration tree wins as the working tree; `conflicts_wtb5_snapshot\` remains archive-only. Do not raise or re-apply a wtb5 delta pass unless a later ticket explicitly authorizes it. Recorded 2026-09-17 08:20:46 (ticket 20260917-081239).
@@ -112,8 +112,8 @@ mixa_tiles.lm1
 - Verdict: **RED 42 of 282** (was RED 70/282 on `build\20260917_075522`)
 - Delta this run: skip handC when `.lm1` twin exists; skip `mixa_event_source.c` pending convert; tableref forward-decl already in tree → backend/console/pump/help/fm_copy family largely greened.
 - Remaining blockers (top): `duplicate type name in header unit` (`mixa_app_controller_l2` / controller / fmpanel / cmdline family); `mixa_share_win32` / `mixa_file_win32` / `mixa_highlight` / `mixa_process_win32` compile; cascading selftest link/run fails.
-- Counts under `mixa_manager` (excl. vendor/recovery): .c=42 .h=29 .lm1=279
-- **Not published** to `L1\mixa_manager\` (not green).
+- Counts under `lmx_commander` (excl. vendor/recovery): .c=42 .h=29 .lm1=279
+- **Not published** to `L1\lmx_commander\` (not green).
 
 ## Ticket 20260917-083000 (Mikhail lifted no-diff ban)
 
@@ -127,7 +127,7 @@ mixa_tiles.lm1
 - Recommendation: keep migration; do **not** re-apply wtb5.
 
 ### C→L1 greening work this ticket
-Fixes in `mixa_sandbox\mixa_manager` (+ `tools\build_mixa.ps1` idirafter for WinRT):
+Fixes in `mixa_sandbox\lmx_commander` (+ `tools\build_mixa.ps1` idirafter for WinRT):
 1. Duplicate-type: removed colliding `type:` forwards; same-file `type:`+`struct:` completion in `*_impl` / `*_win32.h.lm1` (l1trans drops struct bodies across predef).
 2. `mixa_app_fmpanel.h.lm1`: predef file_manager; sync `open()` arity with `.lm1`.
 3. `mixa_highlight.h.lm1`: `MIXA_HIGHLIGHT_OK/ERR`; `mixa_highlight.lm1` predefs `mixa_draw.h.lm1`.
@@ -145,7 +145,7 @@ Fixes in `mixa_sandbox\mixa_manager` (+ `tools\build_mixa.ps1` idirafter for Win
 
 ## Ticket 20260917-103358 (guard) — 2026-09-17 11:18
 
-**Five rules absorbed.** Build still **RED** — **NOT published** to root `L1\mixa_manager` (no delete/overwrite of Mikhail's restore).
+**Five rules absorbed.** Build still **RED** — **NOT published** to root `L1\lmx_commander` (no delete/overwrite of Mikhail's restore).
 
 ### Progress this ticket
 - `tests/mixa_console_window_minimal_test.lm1`: `MixaU8 buf` (peer) / prior `unsigned char` fix — unit greened on run1.
@@ -172,7 +172,7 @@ Fixes in `mixa_sandbox\mixa_manager` (+ `tools\build_mixa.ps1` idirafter for Win
 
 ## Ticket 20260917-103358 (guard — five hard rules)
 
-- Rules absorbed; root `L1\mixa_manager` not deleted; no git clean; no publish (not green).
+- Rules absorbed; root `L1\lmx_commander` not deleted; no git clean; no publish (not green).
 - MODULE_PLAN.md already identical in root+dev; future publish = file-by-file (+ new `mixa_text_rect.h.lm1` / `mixa_composite.h.lm1`).
 - Best build: RED **21/284** evidence `build\20260917_111845` (was RED 29/282). Log `build_mixa_103358_runC.txt`.
 - Wins: minimal_test unit OK; all 8 fmpanel e2e selftests ran exit 0; console/window/panel/draw/composite units compile after body→header predef thin.

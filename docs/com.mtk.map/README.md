@@ -1,6 +1,8 @@
 # com.mtk.map — перенос на LMX, DRAFT
 
-**24 декабря 2026.** Рядом с библиотекой появились [HTTP API Message и адреса Mix](http/README.md), [MixaManager как документ LMX](mixamanager/README.md) и [права на выбранные данные](rights/README.md). [Проверка ядром на L2](validation/native/README.md) запускается отдельно. [Временную обвязку](validation/temporary/README.md) можно удалить целиком без изменения исходников библиотеки. Статус самой библиотеки ниже сохранён.
+**24 декабря 2026.** [World Wide Mix](world/README.md) связывает все документы, включая зашифрованные, в одном дереве. [Фабрика](src/storage.lmx) выделяет место каждому документу через [реестр области](src/placement.lmx). [Исполняемая проверка L2](world/check/check.lm2) проходит от размещения до выдачи проекции LMX Commander.
+
+Рядом с библиотекой появились [HTTP API Message и адреса Mix](http/README.md), [LMX Commander как документ LMX](lmx_commander/README.md) и [права на выбранные данные](rights/README.md). [Проверка ядром на L2](validation/native/README.md) запускается отдельно. [Временную обвязку](validation/temporary/README.md) можно удалить целиком без изменения исходников библиотеки. Далее приведён статус основной библиотеки.
 
 **Редакция LMX · 14 декабря 2026.** Модели, методы и примеры перенесены на текущие объявления, пути, разыменование и обычные вызовы. [Статус и границы проверок](CURRENT_RULES_STATUS.md) отличают source-only миграцию от исполнения: production LMX остаётся NOT_RUN. Java и прежние runtime-расписки сохранены.
 

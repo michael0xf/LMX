@@ -2,8 +2,8 @@
 #define MIXA_TILES_H
 
 #include <stddef.h>
-#include "mixa_manager/mixa_core.h"
-#include "mixa_manager/mixa_overlay.h"
+#include "lmx_commander/mixa_core.h"
+#include "lmx_commander/mixa_overlay.h"
 
 /* Nine-slice button tiles at private-use U+E000..U+E00F (DRAWING.txt section 5).
  * Low 4 bits are gap flags: left/right/top/bottom. Compositor recognises the

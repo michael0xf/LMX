@@ -1,5 +1,5 @@
 #!/bin/sh
-# dev/k3-work/mac-haiku/mixa/run_package.sh (mac-haiku, 24 December 2026): the Mix drafts (docs/com.mtk.map/http/*.lm2, mixamanager/*.lm2 and
+# dev/k3-work/mac-haiku/mixa/run_package.sh (mac-haiku, 24 December 2026): the Mix drafts (docs/com.mtk.map/http/*.lm2, lmx_commander/*.lm2 and
 # validation/native/check.lm2) plus one extra module and an entry program, both of this folder, translated by the Tool as one package with the
 # same recipe as the native check; TinyCC compiles the product with the switches of the Mac row of the Tool's lmx.build. The run is made only
 # with --run, from the root of the checkout, because the check reads the documents by paths from there. Nothing under docs/ is changed.
@@ -16,7 +16,7 @@ case "$P" in "$ROOT"|"$ROOT"/*) echo "the work folder must be outside the reposi
 TCC=${TCC:-$HOME/.local/opt/lmx-tcc-mac/bin/tcc}
 N=docs/com.mtk.map/validation/native
 mkdir -p "$P/src/modules" "$P/out" || exit 2
-cp docs/com.mtk.map/http/*.lm2 docs/com.mtk.map/mixamanager/*.lm2 "$N/check.lm2" "$EXTRA" "$P/src/modules/" || exit 2
+cp docs/com.mtk.map/http/*.lm2 docs/com.mtk.map/lmx_commander/*.lm2 "$N/check.lm2" "$EXTRA" "$P/src/modules/" || exit 2
 echo "modules: $(ls "$P/src/modules" | wc -l | tr -d ' ') .lm2 files in the package"
 ( cd "$P/out" && "$T/lmx" "$ROOT/$N/recipe.lm2" "$P/src" "$PROG" "$P/out" ) > "$P/translate.out" 2> "$P/translate.err"
 t=$?

@@ -1,2 +1,0 @@
-# case	test file	entry	expected exit	note
-interpreter_stopped	interpreter_stopped.lm2	InterpreterStopped\run	0	a run of the interpreter on a Thread that is stopped already is refused in words; one asked to stop on the way ends its turn and answers 0

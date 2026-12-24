@@ -33,7 +33,7 @@ MapStorageDocument:
         document\keys := MapVector\create()
         document\entries := MapVector\create()
         document\properties := MapVector\create()
-        MapVector\push(scope\documents, document)
+        MapWorldLocal\register(scope document)
         return: document
 
 MapStorageNewNode:

@@ -1,0 +1,248 @@
+include: "<stdlib.h>"
+include: "<string.h>"
+include: "<stddef.h>"
+
+# Owner-local directory. No key, body, user name or URL is stored in a Node.
+# Up/next/previous are internal cursor operations, not an enumeration API.
+MixWorld:
+    import: @layout
+    Node:
+        digit :@char 0
+        up :@ 0
+        first :@ 0
+        previous :@ 0
+        next :@ 0
+        binding :@ 0
+        replica :int 0
+    Document:
+        issuer :int 0
+        serial :int 0
+        protection :int 0
+        primary :@ 0
+        older :@ 0
+    Directory:
+        sentinel :@ 0
+        documents :@ 0
+    ---
+    # A native L2 Structure lives in the owner's arena. Copy the records and
+    # names of the template. Only the decimal digit strings need c.free.
+    entry:
+        return: @Node
+        empty:
+            model :@KernelLmx (cast: (@KernelLmx) @Node)
+            return: (cast: (@Node) Arrays\duplicate_fields_to_ref_lmx\made(model))
+    # Detach and discard a whole branch including all its siblings. Iterative
+    # postorder works at arbitrary depths. Never follow a document/alias.
+    forest:
+        first :@Node
+        discard:
+            node :@Node first
+            while: node != 0
+                if: node\first != 0
+                    child :@Node (cast: (@Node) node\first)
+                    node\first := 0
+                    node := child
+                else:
+                    after :@Node (cast: (@Node) node\next)
+                    if: after = 0
+                        after := (cast: (@Node) node\up)
+                    c.free(node\digit)
+                    node\digit := 0
+                    node\binding := 0
+                    node\up := 0
+                    node\next := 0
+                    node\previous := 0
+                    node := after
+    lifetime:
+        directory :@Directory
+        close:
+            doc :@Document (cast: (@Document) directory\documents)
+            while: doc != 0
+                doc\primary := 0
+                older :@Document (cast: (@Document) doc\older)
+                doc\older := 0
+                doc := older
+            directory\documents := 0
+            MixWorld\forest\discard((cast: (@Node) directory\sentinel))
+            directory\sentinel := 0
+    start:
+        directory :@Directory
+        return: int
+        open:
+            if: directory = 0 || directory\sentinel != 0
+                return: 0
+            directory\sentinel := MixWorld\entry\empty()
+            return: directory\sentinel != 0
+    ---
+    # Build the missing suffix off-tree. One splice after the last allocation.
+    extension:
+        parent :@Node
+        before :@Node
+        after :@Node
+        rest :@char
+        return: @Node
+        splice:
+            head :@Node 0
+            tail :@Node 0
+            p :@char rest
+            while: 1
+                n :size_t 0U
+                while: p[n] != 0 && p[n] != '.'
+                    n += 1U
+                fresh :@Node MixWorld\entry\empty()
+                if: fresh = 0
+                    MixWorld\forest\discard(head)
+                    return: 0
+                fresh\digit := (cast: (@char) c.malloc(n + 1U))
+                if: fresh\digit = 0
+                    MixWorld\forest\discard(head)
+                    return: 0
+                c.memcpy(fresh\digit p n)
+                digits :@char fresh\digit
+                digits[n] := 0
+                fresh\up := tail
+                if: tail = 0
+                    head := fresh
+                else:
+                    tail\first := fresh
+                tail := fresh
+                if: p[n] = 0
+                    break
+                p := p + n + 1U
+            head\up := parent
+            head\previous := before
+            head\next := after
+            if: before = 0
+                parent\first := head
+            else:
+                before\next := head
+            if: after != 0
+                after\previous := head
+            return: tail
+    ---
+    # mode 0 exact, 1 provisional insertion by registry, 2 longest binding.
+    # 'p' is a writable canonical copy, private to this walk.
+    walk:
+        root :@Node
+        p :@char
+        mode :int
+        return: @Node
+        find:
+            parent :@Node root
+            closest :@Node 0
+            index :@char p
+            while: 1
+                if: parent\replica != 0
+                    return: 0
+                n :size_t 0U
+                while: index[n] != 0 && index[n] != '.'
+                    n += 1U
+                stop :char index[n]
+                index[n] := 0
+                before :@Node 0
+                at :@Node (cast: (@Node) parent\first)
+                order :int -1
+                while: at != 0
+                    order := MixPath\pair\siblings(at\digit index)
+                    if: order >= 0
+                        break
+                    before := at
+                    at := (cast: (@Node) at\next)
+                index[n] := stop
+                if: at = 0 || order != 0
+                    if: mode = 1
+                        return: MixWorld\extension\splice(parent before at index)
+                    if: mode = 2
+                        return: closest
+                    return: 0
+                if: at\binding != 0
+                    closest := at
+                if: stop = 0
+                    if: mode = 2
+                        return: closest
+                    return: at
+                index := index + n + 1U
+                parent := at
+            return: 0
+    ---
+    path:
+        directory :@Directory
+        path :@char
+        mode :int
+        return: @Node
+        seek:
+            if: directory = 0 || directory\sentinel = 0 || path = 0 || mode < 0 || mode > 2
+                return: 0
+            size :size_t c.strlen(path) + 1U
+            copy :@char (cast: (@char) c.malloc(size))
+            if: copy = 0
+                return: 0
+            c.memcpy(copy path size)
+            node :@Node 0
+            if: MixPath\text\canonical(copy) = 1
+                node := MixWorld\walk\find((cast: (@Node) directory\sentinel) copy mode)
+            c.free(copy)
+            return: node
+    ---
+    # Only the owner may call this after validating a placement reservation.
+    # Even an entirely sealed value is attached before its bytes are read.
+    attach:
+        directory :@Directory
+        doc :@Document
+        path :@char
+        replica :int
+        return: @Node
+        bind:
+            if: directory = 0 || doc = 0 || doc\issuer <= 0 || doc\serial <= 0
+                return: 0
+            if: doc\protection < 0 || doc\protection > 2 || (replica != 0 && replica != 1)
+                return: 0
+            known :@Document (cast: (@Document) directory\documents)
+            while: known != 0
+                if: known\issuer = doc\issuer && known\serial = doc\serial
+                    break
+                known := (cast: (@Document) known\older)
+            if: replica = 0
+                if: known != 0 || doc\primary != 0
+                    return: 0
+            else:
+                if: known != doc || doc\primary = 0
+                    return: 0
+            node :@Node MixWorld\path\seek(directory path 1)
+            if: node = 0 || node\binding != 0 || (replica = 1 && node\first != 0)
+                return: 0
+            node\binding := doc
+            node\replica := replica
+            if: replica = 0
+                doc\primary := node
+                doc\older := directory\documents
+                directory\documents := doc
+            return: node
+    ---
+    # A node remains stable through insertions. Render without a fixed stack
+    # or an absolute path cached in each ancestor.
+    cursor:
+        node :@Node
+        out :@char
+        room :size_t
+        return: int
+        spell:
+            if: node = 0 || node\digit = 0 || out = 0 || room < 2U
+                return: 0
+            pos :size_t room - 1U
+            out[pos] := 0
+            at :@Node node
+            while: at\digit != 0
+                count :size_t c.strlen(at\digit)
+                if: count > pos
+                    return: 0
+                pos := pos - count
+                c.memcpy(out + pos at\digit count)
+                at := (cast: (@Node) at\up)
+                if: at\digit != 0
+                    if: pos = 0U
+                        return: 0
+                    pos := pos - 1U
+                    out[pos] := '.'
+            c.memmove(out out + pos room - pos)
+            return: 1

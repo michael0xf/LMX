@@ -1,5 +1,5 @@
-# dev/k3-work/mac-haiku/mixa/ports_reach.lm2 (mac-haiku, 24 December 2026): one call of each method of docs/com.mtk.map/mixamanager/ports/ (november.lm2 and
-# relative.lm2). No check reaches the ports: the native package takes only the top-level .lm2 of http/ and mixamanager/. The header <november.h> is not
+# dev/k3-work/mac-haiku/mixa/ports_reach.lm2 (mac-haiku, 24 December 2026): one call of each method of docs/com.mtk.map/lmx_commander/ports/ (november.lm2 and
+# relative.lm2). No check reaches the ports: the native package takes only the top-level .lm2 of http/ and lmx_commander/. The header <november.h> is not
 # in the repository, so this is a translation only; nothing is compiled or run from it. A pointer parameter gets the null constant.
 MixaPortsReach:
     start:

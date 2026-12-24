@@ -1,0 +1,198 @@
+include: "<stdio.h>"
+ShapeJob:
+    import: @layout
+    Sample:
+        x :float 1.25f
+        total :double 0.25
+    scale:
+        p :@Sample
+        factor :double
+        return: double
+        run:
+            p\x += 0.5f
+            p\total := p\total + p\x * factor
+            return: p\total
+    via:
+        p :@Sample
+        factor :double
+        return: double
+        run:
+            v :double ShapeJob\scale\run(p factor)
+            return: v + p\x
+    Point:
+        x :int 3
+        y :int 9
+    move:
+        p :@Point
+        dx :int
+        return: int
+        run:
+            p\x += dx
+            p\y := p\x + p\y
+            return: p\y
+    forward:
+        p :@Point
+        dx :int
+        return: int
+        run:
+            return: ShapeJob\move\run(p dx) + p\x
+StructureCases:
+    import: @layout
+    import: @ShapeJob
+    import: @RuntimeSljit
+    refused:
+        owner :@Slot
+        root :@KernelLmx
+        name :@char
+        return: int
+        test:
+            group :@KernelLmx SljitEmit\node_word\named(root name)
+            if: group = 0
+                return: 0
+            body :@KernelLmx SljitEmit\node_word\named(group "run")
+            if: body = 0 || RuntimeSljit\prepare\extended(owner group body) != 15
+                return: 0
+            return: 1
+    ---
+    start:
+        return: int
+        run:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            live :@KernelLmx Thread\item_to_ref_lmx\graph(Thread\ref_lmx\current())
+            job :@KernelLmx SljitEmit\node_word\named(live "ShapeJob")
+            model :@KernelLmx SljitEmit\node_word\named(job "Point")
+            group :@KernelLmx SljitEmit\node_word\named(job "move")
+            body :@KernelLmx SljitEmit\node_word\named(group "run")
+            owner :@Slot @Slot
+            if: RuntimeSljit\prepare\extended(owner group body) != 0
+                return: 1
+            if: RuntimeSljit\boundary\publish(owner) = 0
+                return: 2
+            integer :@KernelLmx Literal\arena_spelled\system(arena "int")
+            types :[2]@
+            places :[2]@
+            n :int 4
+            ShapeJob\Point\x := 3
+            ShapeJob\Point\y := 9
+            expected :int ShapeJob\move\run(@(ShapeJob\Point) n)
+            if: expected != 16 || ShapeJob\Point\x != 7 || ShapeJob\Point\y != 16
+                return: 17
+            ShapeJob\Point\x := 3
+            ShapeJob\Point\y := 9
+            actual :@KernelLmx model
+            out :int 0
+            types[0] := SljitStructures\template\pointer(arena model)
+            types[1] := integer
+            places[0] := (cast: (@) @actual)
+            places[1] := (cast: (@) @n)
+            status :int RuntimeSljit\frame\invoke(owner body 2 @types[0] @places[0] integer @out 20)
+            if: status != 1 || out != expected || ShapeJob\Point\x != 7 || ShapeJob\Point\y != 16
+                c.printf("structure status %d, out %d\n" status out)
+                return: 3
+            out := 100
+            actual := 0
+            if: RuntimeSljit\frame\invoke(owner body 2 @types[0] @places[0] integer @out 20) != (0 - 5) || out != 100
+                return: 4
+            types[0] := integer
+            if: RuntimeSljit\frame\invoke(owner body 2 @types[0] @places[0] integer @out 20) != 0 || out != 100
+                return: 5
+            types[0] := SljitStructures\template\pointer(arena model)
+            # The received graph supplies another Point, two malformed
+            # actuals and nested records with different TYPEs named z.
+            source :@char "Point:\n    x :int 1\n    y :int 3\nWrongName:\n    a :int 1\n    y :int 3\nWrongType:\n    x :long 1\n    y :int 3\nPair:\n    x :int 4\n    y :int 3\n    inner:\n        z :int 6\n        z :long 1\nSecond:\n    x :int 1\n    y :int 2\n    inner:\n        z :int 3\n        z :long 4\nMove:\n    @Pair: p\n    return: int\n    run:\n        q :@Pair p\n        q\\inner\\(0)z += p\\x\n        addr :@int @(p\\inner\\(0)z)\n        addr@ += q@\\y\n        q\\inner\\(1)z += 4\n        return: p[0]\\inner\\(0)z + q\\inner\\(1)z\nBad:\n    p :@Pair\n    return: int\n    run:\n        return: p\\notFound\nAmbiguous:\n    return: int\n    run:\n        return: Pair\\inner\\z\nNoSlot:\n    return: int\n    run:\n        return: Pair\\inner\\(2)z\nDirect:\n    return: int\n    run:\n        q :@Pair @Pair\n        Pair\\inner\\(0)z += 2\n        return: q\\inner\\(0)z\nIdentity:\n    p :@Pair\n    return: @Pair\n    run:\n        return: p\n"
+            text :@KernelLmx (cast: (@KernelLmx) Literal\arena_bytes_count\text(arena source Memory\text\measure(source)))
+            root :@KernelLmx sys.fromLmx(arena text)
+            if: root = 0
+                return: 6
+            actual := SljitEmit\node_word\named(root "WrongName")
+            if: actual = 0 || RuntimeSljit\frame\invoke(owner body 2 @types[0] @places[0] integer @out 20) != (0 - 5) || out != 100
+                return: 7
+            actual := SljitEmit\node_word\named(root "WrongType")
+            if: actual = 0 || RuntimeSljit\frame\invoke(owner body 2 @types[0] @places[0] integer @out 20) != (0 - 5) || out != 100
+                return: 8
+            actual := SljitEmit\node_word\named(root "Point")
+            if: actual = 0
+                return: 22
+            # Identical fields under a different template address still
+            # constitute a different TYPE. Calling with that TYPE misses.
+            types[0] := SljitStructures\template\pointer(arena actual)
+            if: RuntimeSljit\frame\invoke(owner body 2 @types[0] @places[0] integer @out 20) != 0 || out != 100
+                return: 23
+            types[0] := SljitStructures\template\pointer(arena model)
+            if: RuntimeSljit\frame\invoke(owner body 2 @types[0] @places[0] integer @out 20) != 1 || out != 8 || ShapeJob\Point\x != 7 || ShapeJob\Point\y != 16
+                return: 9
+            # The callee takes the same canonical @Point as its caller.
+            group := SljitEmit\node_word\named(job "forward")
+            body := SljitEmit\node_word\named(group "run")
+            if: RuntimeSljit\linked\compile(owner live group body) != 0 || RuntimeSljit\boundary\publish(owner) = 0
+                return: 20
+            if: RuntimeSljit\frame\invoke(owner body 2 @types[0] @places[0] integer @out 20) != 1 || out != 26
+                return: 21
+            model := SljitEmit\node_word\named(root "Pair")
+            group := SljitEmit\node_word\named(root "Move")
+            body := SljitEmit\node_word\named(group "run")
+            status := RuntimeSljit\prepare\extended(owner group body)
+            if: status != 0 || RuntimeSljit\boundary\publish(owner) = 0
+                c.printf("nested structure compile %d\n" status)
+                return: 10
+            actual := model
+            types[0] := SljitStructures\template\pointer(arena model)
+            status := RuntimeSljit\frame\invoke(owner body 1 @types[0] @places[0] integer @out 20)
+            if: status != 1 || out != 18
+                c.printf("nested structure status %d, out %d\n" status out)
+                return: 11
+            inner :@KernelLmx SljitEmit\node_word\named(actual "inner")
+            cells :@@ (cast: (@@) inner\storage)
+            z :@int (cast: (@int) cells[0])
+            other :@long (cast: (@long) cells[1])
+            if: z@ != 13 || other@ != 5
+                return: 12
+            actual := SljitEmit\node_word\named(root "Second")
+            if: RuntimeSljit\frame\invoke(owner body 1 @types[0] @places[0] integer @out 20) != 1 || out != 14 || z@ != 13 || other@ != 5
+                return: 24
+            actual := model
+            if: StructureCases\refused\test(owner root "Bad") = 0 || StructureCases\refused\test(owner root "Ambiguous") = 0 || StructureCases\refused\test(owner root "NoSlot") = 0
+                return: 13
+            group := SljitEmit\node_word\named(root "Direct")
+            body := SljitEmit\node_word\named(group "run")
+            if: RuntimeSljit\prepare\extended(owner group body) != 0 || RuntimeSljit\boundary\publish(owner) = 0
+                return: 18
+            if: RuntimeSljit\frame\invoke(owner body 0 0 0 integer @out 20) != 1 || out != 15 || z@ != 15 || other@ != 5
+                return: 19
+            group := SljitEmit\node_word\named(root "Identity")
+            body := SljitEmit\node_word\named(group "run")
+            if: RuntimeSljit\prepare\extended(owner group body) != 0 || RuntimeSljit\boundary\publish(owner) = 0
+                return: 14
+            received :@KernelLmx 0
+            status := RuntimeSljit\frame\invoke(owner body 1 @types[0] @places[0] (cast: (@KernelLmx) types[0]) @received 20)
+            if: status != 1 || received != actual
+                return: 15
+            # One live graph exercises all three paths at once. The callee
+            # changes two differently typed fields. The caller observes both.
+            model := SljitEmit\node_word\named(job "Sample")
+            group := SljitEmit\node_word\named(job "via")
+            body := SljitEmit\node_word\named(group "run")
+            factor :double 2.0
+            ShapeJob\Sample\x := 1.25f
+            ShapeJob\Sample\total := 0.25
+            reference :double ShapeJob\via\run(@(ShapeJob\Sample) factor)
+            if: reference != 5.5 || ShapeJob\Sample\x != 1.75f || ShapeJob\Sample\total != 3.75
+                return: 41
+            ShapeJob\Sample\x := 1.25f
+            ShapeJob\Sample\total := 0.25
+            if: RuntimeSljit\linked\compile(owner live group body) != 0 || RuntimeSljit\boundary\publish(owner) = 0
+                return: 42
+            actual := model
+            types[0] := SljitStructures\template\pointer(arena model)
+            types[1] := Literal\arena_spelled\system(arena "double")
+            places[0] := (cast: (@) @actual)
+            places[1] := (cast: (@) @factor)
+            answer :double 0.0
+            status := RuntimeSljit\frame\invoke(owner body 2 @types[0] @places[0] (cast: (@KernelLmx) types[1]) @answer 20)
+            if: status != 1 || answer != reference || ShapeJob\Sample\x != 1.75f || ShapeJob\Sample\total != 3.75
+                return: 43
+            c.puts("linked call + float/double fields: 1.75f, 3.75, return 5.5 OK")
+            if: RuntimeSljit\boundary\close(owner) = 0
+                return: 16
+            c.puts("structures OK")
+            return: 0

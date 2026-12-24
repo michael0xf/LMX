@@ -10,7 +10,7 @@ mkdir -p "$out"
 src=$(mktemp -d "$out/sources.XXXXXXXX")
 mkdir "$src/modules"
 python3 -B "$base/validation/temporary/oldkit.py" "$src/kit"
-cp "$base/mixamanager/ports/"*.lm2 "$base/http/"*.lm2 "$base/mixamanager/"*.lm2 "$base/validation/temporary/engine.lm2" "$src/modules/"
+cp "$base/lmx_commander/ports/"*.lm2 "$base/http/"*.lm2 "$base/lmx_commander/"*.lm2 "$base/validation/temporary/engine.lm2" "$src/modules/"
 printf 'recipe:\n    packages: modules\n    product: "lmx.c"\n    checks:\n' > "$src/recipe.lm2"
 echo 'MixExercise.start\run()' > "$src/program.lm2"
 . tools/lmx_dev/target_row.sh

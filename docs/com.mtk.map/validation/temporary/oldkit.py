@@ -12,7 +12,7 @@ import sys
 import tempfile
 
 ROOT = Path(__file__).resolve().parents[4]
-SOURCE = ROOT / 'dev/mixa_sandbox/mixa_manager'
+SOURCE = ROOT / 'dev/mixa_sandbox/lmx_commander'
 UNITS = ['selection', 'selection_walk', 'copy', 'calculator_syntax']
 
 

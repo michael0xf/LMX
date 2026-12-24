@@ -2,8 +2,8 @@
 #define MIXA_BUTTONS_H
 
 #include <stddef.h>
-#include "mixa_manager/mixa_core.h"
-#include "mixa_manager/mixa_tiles.h"
+#include "lmx_commander/mixa_core.h"
+#include "lmx_commander/mixa_tiles.h"
 
 /* Application button panel — ClearShell freshLayout / normalize rules
  * (UI_MODEL.txt section 5). Sizes in CELLS. Micro-gap is a tile concern.

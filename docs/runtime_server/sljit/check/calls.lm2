@@ -1,0 +1,283 @@
+include: "<stdio.h>"
+# Call targets come only from these application nodes. Their compiled
+# addresses belong to the same transaction as the outer method.
+CallJob:
+    sum:
+        int: x y
+        return: int
+        run:
+            return: x + y
+    twice:
+        int: x
+        return: int
+        run:
+            return: CallJob\sum\run(x x)
+    chained:
+        int: a b
+        return: int
+        run:
+            return: a * 3 + CallJob\sum\run(CallJob\twice\run(a), CallJob\sum\run(b 5)) - b
+    leaf:
+        int: x
+        return: int
+        run:
+            i :int 0
+            while: i < x
+                i := i + 1
+            return: i
+    both:
+        int: a b
+        return: int
+        run:
+            return: CallJob\leaf\run(a) + CallJob\leaf\run(b)
+    bump:
+        @int: p
+        run:
+            p[0] := p[0] + 1
+    mark:
+        @int: p
+        return: int
+        run:
+            CallJob\bump\run(p)
+            return: p[0]
+    digits:
+        int: a b
+        return: int
+        run:
+            return: a * 10 + b
+    ordered:
+        @int: p
+        return: int
+        run:
+            return: CallJob\digits\run(CallJob\mark\run(p), CallJob\mark\run(p))
+    repeat:
+        int: count
+        @int: p
+        return: int
+        run:
+            i :int 0
+            while: i < count
+                CallJob\bump\run(p)
+                i := i + 1
+            return: p[0]
+    quotient:
+        int: x y
+        return: int
+        run:
+            return: x / y
+    divide:
+        @int: p
+        int: y
+        return: int
+        run:
+            CallJob\bump\run(p)
+            result :int CallJob\quotient\run(p[0] y)
+            CallJob\bump\run(p)
+            return: result
+    effect:
+        @int: p
+        int: y
+        return: int
+        run:
+            value :int CallJob\divide\run(p y)
+            CallJob\bump\run(p)
+            return: value + p[0]
+    fifth:
+        int: a b c d e
+        return: int
+        run:
+            return: e + a * b + c - d
+    wide:
+        float: a
+        double: b
+        int: n
+        return: double
+        run:
+            return: a * b + n
+    mixed:
+        int: x y
+        return: int
+        run:
+            number :double CallJob\wide\run(1.5f, 2.0, CallJob\fifth\run(2 3 4 5 y))
+            return: (cast: (int) number) + x
+end: CallJob
+CallCheck:
+    import: @layout
+    import: @RuntimeSljit
+    start:
+        return: int
+        run:
+            live :@KernelLmx Thread\item_to_ref_lmx\graph(Thread\ref_lmx\current())
+            job :@KernelLmx SljitEmit\node_word\named(live "CallJob")
+            if: job = 0
+                return: 100
+            group :@KernelLmx SljitEmit\node_word\named(job "chained")
+            if: group = 0
+                return: 101
+            body :@KernelLmx SljitEmit\node_word\named(group "run")
+            slot :@Slot @Slot
+            if: RuntimeSljit\linked\compile(slot live group body) != 0
+                return: 102
+            if: RuntimeSljit\boundary\publish(slot) != 1
+                return: 103
+            result :int 0
+            if: RuntimeSljit\call\invoke(slot body 7 4 @result) != 1 || result != CallJob\chained\run(7 4)
+                return: 104
+            deps :@@ (cast: (@@) slot\dependencies)
+            if: deps = 0
+                return: 106
+            next :@@ (cast: (@@) deps[0])
+            if: next = 0 || next[0] != 0
+                return: 107
+            x :int 0
+            while: x < 9
+                y :int 0
+                while: y < 9
+                    if: RuntimeSljit\call\invoke(slot body x y @result) != 1 || result != CallJob\chained\run(x y)
+                        return: 108
+                    read :int 0
+                    if: RuntimeCheck\interpret\compare(group body x y @read) = 0 || read != result
+                        return: 143
+                    y := y + 1
+                x := x + 1
+            nextGroup :@KernelLmx SljitEmit\node_word\named(job "mixed")
+            nextBody :@KernelLmx SljitEmit\node_word\named(nextGroup "run")
+            if: RuntimeSljit\linked\compile(slot live nextGroup nextBody) != 0
+                return: 109
+            slot\held := 1
+            if: RuntimeSljit\boundary\publish(slot) != 0 || RuntimeSljit\boundary\close(slot) != 0
+                return: 110
+            slot\held := 0
+            # Compiling with the wrong root must not discover a global name.
+            if: RuntimeSljit\linked\compile(slot job group body) != 15
+                return: 111
+            if: RuntimeSljit\call\invoke(slot body 1 2 @result) != 1 || result != 10
+                return: 112
+            if: RuntimeSljit\boundary\publish(slot) != 1
+                return: 113
+            if: RuntimeSljit\call\invoke(slot nextBody 2 7 @result) != 1 || result != CallJob\mixed\run(2 7)
+                return: 114
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            integer :@KernelLmx Types\arena_to_ref_lmx\integer(arena)
+            types :[2]@
+            places :[2]@
+            a :int 2
+            b :int 3
+            types[0] := integer
+            types[1] := integer
+            places[0] := @a
+            places[1] := @b
+            group := SljitEmit\node_word\named(job "both")
+            body := SljitEmit\node_word\named(group "run")
+            if: RuntimeSljit\linked\compile(slot live group body) != 0 || RuntimeSljit\boundary\publish(slot) != 1
+                return: 115
+            # Two children use three and four loop tests, respectively.
+            result := 190
+            if: RuntimeSljit\frame\invoke(slot body 2 @types[0] @places[0] integer @result 6) != -1 || result != 190
+                return: 116
+            if: RuntimeSljit\frame\invoke(slot body 2 @types[0] @places[0] integer @result 7) != 1 || result != 5
+                return: 117
+            group := SljitEmit\node_word\named(job "effect")
+            body := SljitEmit\node_word\named(group "run")
+            if: RuntimeSljit\linked\compile(slot live group body) != 0 || RuntimeSljit\boundary\publish(slot) != 1
+                return: 118
+            p :@int @a
+            types[0] := Types\arena_item\pointer(arena integer)
+            places[0] := @p
+            b := 0
+            if: RuntimeSljit\frame\invoke(slot body 2 @types[0] @places[0] integer @result 8) != -3 || result != 5 || a != 3
+                return: 119
+            b := 2
+            if: RuntimeSljit\frame\invoke(slot body 2 @types[0] @places[0] integer @result 8) != 1 || result != 8 || a != 6
+                return: 120
+            # First argument must be saved before the second mutates p[0].
+            ordered :@KernelLmx SljitEmit\node_word\named(job "ordered")
+            order :@KernelLmx SljitEmit\node_word\named(ordered "run")
+            if: RuntimeSljit\linked\compile(slot live ordered order) != 0 || RuntimeSljit\boundary\publish(slot) != 1
+                return: 138
+            a := 0
+            if: RuntimeSljit\frame\invoke(slot order 1 @types[0] @places[0] integer @result 0) != 1 || a != 2 || result != 12
+                return: 139
+            timer :@KernelLmx SljitEmit\node_word\named(job "repeat")
+            loop :@KernelLmx SljitEmit\node_word\named(timer "run")
+            if: RuntimeSljit\linked\compile(slot live timer loop) != 0 || RuntimeSljit\boundary\publish(slot) != 1
+                return: 135
+            types[0] := integer
+            places[0] := @b
+            types[1] := Types\arena_item\pointer(arena integer)
+            places[1] := @p
+            b := 1000000
+            a := 0
+            if: RuntimeSljit\frame\invoke(slot loop 2 @types[0] @places[0] integer @result 1000002) != 1 || result != b || a != b
+                return: 136
+            b := 1000001
+            a := 4
+            if: RuntimeSljit\frame\invoke(slot loop 2 @types[0] @places[0] integer @result 1000002) != -6 || result != 1000000 || a != 1000004
+                return: 137
+            # These methods exist only on the received graph. A wrong arity
+            # after a good first call discards the incomplete dependency list.
+            source :@char "Local:\n    Value:\n        return: int\n        run:\n            return: 37\n    Valid:\n        return: int\n        run:\n            return: Local\\Value\\run() + 5\n    Arity:\n        return: int\n        run:\n            return: Local\\Value\\run() + Local\\Value\\run(1)\n    Observe:\n        @int: p\n        return: int\n        run:\n            return: p[0]\n    BadType:\n        return: int\n        run:\n            return: Local\\Observe\\run(1)\n    Write:\n        @int: p\n        run:\n            p[0] := 0\n    BadResult:\n        return: int\n        run:\n            return: Local\\Write\\run(0)\n    Shadow:\n        int: Local\n        return: int\n        run:\n            return: Local\\Value\\run()\n    Cycle:\n        int: n\n        return: int\n        run:\n            if: n = 0\n                return: 0\n            return: n + Local\\Cycle\\run(n - 1)\n"
+            pairs :@char "Pair:\n    Start:\n        int: n\n        return: int\n        run:\n            return: Pair\\Even\\run(n) + Pair\\Odd\\run(n)\n    Even:\n        int: n\n        return: int\n        run:\n            if: n = 0\n                return: 1\n            return: Pair\\Odd\\run(n - 1) + 1\n    Odd:\n        int: n\n        return: int\n        run:\n            if: n = 0\n                return: 0\n            return: Pair\\Even\\run(n - 1) + 1\n"
+            text :@KernelLmx (cast: (@KernelLmx) Literal\arena_bytes_count\text(arena source Memory\text\measure(source)))
+            root :@KernelLmx sys.fromLmx(arena text)
+            if: root = 0
+                return: 121
+            local :@KernelLmx SljitEmit\node_word\named(root "Local")
+            if: local = 0
+                return: 122
+            target :@KernelLmx SljitEmit\node_word\named(local "Valid")
+            called :@KernelLmx SljitEmit\node_word\named(target "run")
+            if: RuntimeSljit\linked\compile(slot root target called) != 0
+                return: 123
+            bad :@KernelLmx SljitEmit\node_word\named(local "Arity")
+            if: RuntimeSljit\linked\compile(slot root bad SljitEmit\node_word\named(bad "run")) != 15
+                return: 124
+            bad := SljitEmit\node_word\named(local "BadType")
+            if: RuntimeSljit\linked\compile(slot root bad SljitEmit\node_word\named(bad "run")) != 15
+                return: 140
+            bad := SljitEmit\node_word\named(local "BadResult")
+            if: RuntimeSljit\linked\compile(slot root bad SljitEmit\node_word\named(bad "run")) != 15
+                return: 141
+            bad := SljitEmit\node_word\named(local "Shadow")
+            if: RuntimeSljit\linked\compile(slot root bad SljitEmit\node_word\named(bad "run")) != 15
+                return: 142
+            cyclic :@KernelLmx SljitEmit\node_word\named(local "Cycle")
+            if: RuntimeSljit\boundary\publish(slot) != 1 || RuntimeSljit\frame\invoke(slot called 0 0 0 integer @result 0) != 1 || result != 42
+                return: 126
+            recur :@KernelLmx SljitEmit\node_word\named(cyclic "run")
+            if: RuntimeSljit\linked\compile(slot root cyclic recur) != 0 || RuntimeSljit\boundary\publish(slot) != 1
+                return: 125
+            # An exact fit, then one extra call. The rejected result stays put.
+            types[0] := integer
+            places[0] := @a
+            a := 64
+            if: RuntimeSljit\frame\invoke(slot recur 1 @types[0] @places[0] integer @result 0) != 1 || result != 2080
+                return: 129
+            a := 65
+            if: RuntimeSljit\frame\invoke(slot recur 1 @types[0] @places[0] integer @result 0) != -6 || result != 2080
+                return: 130
+            pairText :@KernelLmx (cast: (@KernelLmx) Literal\arena_bytes_count\text(arena pairs Memory\text\measure(pairs)))
+            pairRoot :@KernelLmx sys.fromLmx(arena pairText)
+            if: pairRoot = 0
+                return: 131
+            pair :@KernelLmx SljitEmit\node_word\named(pairRoot "Pair")
+            top :@KernelLmx SljitEmit\node_word\named(pair "Start")
+            start :@KernelLmx SljitEmit\node_word\named(top "run")
+            if: RuntimeSljit\linked\compile(slot pairRoot top start) != 0 || RuntimeSljit\boundary\publish(slot) != 1
+                return: 132
+            # Two chains of 64 calls must both fit. This also checks that
+            # the call bound is restored, rather than spent like loop fuel.
+            a := 63
+            if: RuntimeSljit\frame\invoke(slot start 1 @types[0] @places[0] integer @result 0) != 1 || result != 127
+                return: 133
+            a := 64
+            if: RuntimeSljit\frame\invoke(slot start 1 @types[0] @places[0] integer @result 0) != -6 || result != 127
+                return: 134
+            c.puts("direct and mutual recursion: 64 nested calls OK, 65 refused, total calls bounded at 1000000")
+            # Replace a pending unit, then release both active and pending code.
+            if: RuntimeSljit\linked\compile(slot root target called) != 0 || RuntimeSljit\linked\compile(slot live group body) != 0
+                return: 127
+            if: RuntimeSljit\boundary\close(slot) != 1 || slot\dependencies != 0 || slot\nextDependencies != 0
+                return: 128
+            c.puts("81 linked calls: interpreter = AOT = SLJIT, ordered nested actuals, spills, float/double, shared budget, no replay, received graph = 42")
+            return: 0

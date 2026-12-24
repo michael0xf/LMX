@@ -1,8 +1,8 @@
-# Статус mixa_manager — 19 сентября 2026
+# Статус lmx_commander — 19 сентября 2026
 
 ## ФАКТ: C→L1 миграция завершена
 
-Ноль .c-исходников в mixa_manager source. 367 .lm1, 158 .lm1 в tests/.
+Ноль .c-исходников в lmx_commander source. 367 .lm1, 158 .lm1 в tests/.
 Две .h без .h.lm1 двойника — обе с объяснением в шапке:
 - mixa_backend_tableref.h — нужен (l1trans печатает include: раньше тела структур)
 - mixa_file_win32_l2_win.h — нужен (#define WIN32_LEAN_AND_MEAN перед <windows.h>)

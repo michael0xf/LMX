@@ -1,10 +1,10 @@
-# Mix: части MixaManager, новейший исходник и что берут черновики Astra (ac33968d0, 24 декабря)
+# Mix: части LMX Commander, новейший исходник и что берут черновики Astra (ac33968d0, 24 декабря)
 
-Поиск по `dev/mixa_sandbox/mixa_manager` (все файлы одного импорта, коммит 96289d2d8, 1 декабря 2026; по файлам даты нет, «новейший» здесь = форма `.lm2` при её наличии, по правилу L2). README Astra: `docs/com.mtk.map/mixamanager/README.md`, `docs/com.mtk.map/http/README.md`.
+Поиск по `dev/mixa_sandbox/lmx_commander` (все файлы одного импорта, коммит 96289d2d8, 1 декабря 2026; по файлам даты нет, «новейший» здесь = форма `.lm2` при её наличии, по правилу L2). README Astra: `docs/com.mtk.map/lmx_commander/README.md`, `docs/com.mtk.map/http/README.md`.
 
 1. **Путь и модель документа** — старый: `mixa_app_path.lm2` (67 строк), `mtk_named`, `mtk_table`, `mtk_array`. Astra берёт модель: `model.lmx`, `document.lm2`, одна форма данных (`document.title`, `revision`, `item`, `key`, `payload`). Путь как отдельная часть не переносится; место записи в дереве даёт `key` и позиция среди соседей.
 2. **Панель** — старый: `mixa_app_fmpanel.lm2` (998 строк, новейший по объёму), `mixa_app_panel.lm2` (246). Astra берёт: `layout.lmx`, `list.lm2`, `controls.lmx`; список файлов, меню и диалог — обычные строки (`kind`: строка, `buttons`, `workspace`).
-3. **История** — старого исходника со словом «history» в `mixa_manager/*.lm2` нет (единственное совпадение в `mixa_share_win32.lm2` — о QueryInterface). Astra берёт полностью: `viewer.lm2` (`MixaViewer\trail\choose`), раздел «История и шапка»: у каждой стороны свои `entries` и `index`.
+3. **История** — старого исходника со словом «history» в `lmx_commander/*.lm2` нет (единственное совпадение в `mixa_share_win32.lm2` — о QueryInterface). Astra берёт полностью: `viewer.lm2` (`MixaViewer\trail\choose`), раздел «История и шапка»: у каждой стороны свои `entries` и `index`.
 4. **Курсор (caret)** — слова `caret` и `курсор` в старых `.lm2` не найдены. Astra берёт курсор списка и строку терминала: `list.lm2` (перемещение отдельно от колёсика), `shell.lm2` (строка терминала независима от экрана).
 5. **Шрифт** — старый: `mixa_backend_win32.lm2`, `mixa_backend_headless.lm2` (слово `font`); алгоритм ноябрьского `mixa_win32_pick_font` описан в Astra. Astra берёт: `font.lm2`, `controls.lmx`, поле `font` в документе; размеры подбираются от 8 до 48.
 6. **Файлы** — старый: `mixa_file_manager.lm2` (519), `mixa_fm_copy.lm2` (247), `mixa_fm_remove.lm2`, `mixa_dir_win32.lm2`, `mixa_fileio_win32.lm2`. Astra берёт список каталога и переход (строка «Снимок каталога», Enter открывает дочерний каталог) и клавиши F5–F8 как команды с полем `action`. Сами операции копирования и удаления в черновиках Astra не написаны.

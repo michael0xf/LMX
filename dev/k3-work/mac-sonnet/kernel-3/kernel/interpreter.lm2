@@ -1262,7 +1262,7 @@ immutable:
             type :@KernelLmx
             value :@StaticValue
             return: @byte
-            # the record of an input's place, from the value the caller handed: an Array stands in the place itself, not a copy of it (the caller's own, or the
+            # the record of an input's place, from the value the caller handed: an Array input takes a copy of the elements (of the caller's own, or of the
             # letter's); a pointer handed to a `lmx` input keeps the pointer's own TYPE; every other value is written as a value of the input's TYPE
             place:
                 arena :@KernelArena state\arena
@@ -1275,11 +1275,10 @@ immutable:
                             return: 0
                         if: Arrays\array_shape_count_to_int\takes(arena Interpreter\state_type_to_ref_lmx\shape(state type) length((cast: (@KernelLmx) object))) = 0
                             return: 0
-                        # a header of the input's own over the same elements: a name is bound to the address of what it names, so the caller's header keeps its name
-                        view :@KernelLmx Arrays\arena_description_parent_count_source\create(arena Records\value\type_of(object) 0 length((cast: (@KernelLmx) object)) 0)
+                        # the input's Array is its own, with a copy of the elements, as the translator has it (Arrays source_to_ref_lmx copied); `@[]T` is the input that shares
+                        view :@KernelLmx Arrays\arena_description_parent_count_source\create(arena Records\value\type_of(object) 0 length((cast: (@KernelLmx) object)) ((cast: (@KernelLmx) object))\storage)
                         if: view = 0
                             return: 0
-                        Memory\destination_source_count\copy((cast: (@byte) view) object sizeof(KernelLmx))
                         return: (cast: (@byte) view)
                     # an Array handed to a place that is no Array is read as its value is: the address of its first element
                     if: Interpreter\state_record_value_to_int\loaded(state object value) != Interpreter\flows\next

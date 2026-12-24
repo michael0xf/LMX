@@ -13463,6 +13463,14 @@ immutable:
                 if: Walk\lmx_text_to_int\among(name "length parent") != 0
                     if: length(holder) != 1U
                         return: Walk\state_form_to_int\note(state "frame_arity")
+                    # `length(H\int)`: the block of a TYPE has no value of its own yet; C would take the Structure for it
+                    if: Printer\arena_place\field(arena operands) = Printer\field\frame && Names\arena_slot\lookup(arena operands) != 0 && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena operands) "\\") != 0
+                        stepped :@KernelLmx (cast: (@KernelLmx) operands@)
+                        if: length(stepped) > 1U && Printer\arena_place\field(arena (cast: (@@) stepped\storage) + (length(stepped) - 1U)) = Printer\field\atom
+                            last_word :@KernelLmx Names\arena_slot\lookup(arena (cast: (@@) stepped\storage) + (length(stepped) - 1U))
+                            if: last_word != 0 && Types\arena_bytes_description\get(arena (cast: (@char) last_word\storage) length(last_word)) != 0
+                                state\wanted := last_word
+                                return: Walk\state_form_to_int\note(state "a block of a TYPE as a value")
                     wrap :int (cast: (int) (Walk\state_slot_to_int\strength(state operands) < 150))
                     if: wrap != 0 && LowerOut\text_char_to_int\put(text '(') != 0
                         return: 2

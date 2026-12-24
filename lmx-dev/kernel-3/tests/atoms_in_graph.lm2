@@ -1,0 +1,660 @@
+include: "<stddef.h>"
+
+# The check atoms in graph (the coordinator, 24 December 2026; fable_pc's point 6 of dev/k3-actors/fable/WALK-NOTES-20261222.md, section 23): every
+# atom and literal of the Reader's material of a source is found in the graph that the Builder makes of the same source, counted by field. The
+# entry is Atoms\run (the case atoms_in_graph of the acceptance table, expected exit 0). The sources are read as the pair and the parser set read
+# them: the 171 sources of lmx-dev/kernel-3/tests/pair-sources.txt (each after ==, continued on its =+ lines, a line that is no marker passed over,
+# as pair.lm2 reads them) and the cases of lmx-dev/kernel-3/tests/parser-set-reference.txt, each source under tests/parser/... read whole (as
+# parser_set.lm2 reads them). Each source is read by Reader\arena_source_count\read in an arena of its own.
+#
+# The reader's material is walked BEFORE the Builder, because Builder\arena_root\graph changes the document in place: GraphWalk over the document
+# root (GraphWalk\arena_structure\open, GraphWalk\walk_to_int\step), where a begin step and a leaf step are one cell, and the cell's field is the
+# Printer field that Graph\cell_asked\fill gives (graph.lm2). Then the Builder runs on the same root, and the root is walked again: the graph the
+# Builder makes. The walks visit the cells of Structures in order; a Structure that is named by a composite name is one cell, its parts are not walked.
+#
+# Counted: the cells of field atom (a name; its spelled text is the name bound to the cell) and of field literal (a numeral or a string; its
+# spelled text is the name bound to the cell). A cell whose name is bound to nothing is unnamed: it has the empty text and is counted apart.
+# Matching: a reader atom or literal is found where the graph holds a cell of the same field and the same spelled text, the bytes of the name, with
+# no canonicalising of numerals: the spelling of each side is taken as the side holds it. A match consumes one cell. The reader's material is
+# matched in its own order, so the first missing atom is the first in reader order. A missing atom whose text the graph holds as the other field
+# is counted apart (a diagnostic; it is still missing).
+#
+# Exceptions: only the words that are not data. Each is named here with its sentence of html/LMX_grammar.en.md (line numbers in the README):
+#   comment       a cell of field comment is no atom and no literal; it is counted by name only (grammar line 623: the comment stays in the retained graph for source printing)
+#   fence         an atom or literal of 3 to 80 dashes, the marker `---` (grammar line 518 and line 1652: a marker is a spelling and is not retained)
+#   closing mark  an atom or literal `)`, `]` or `}` (grammar line 516 and line 1652: a matching bracket is a spelling and is not retained)
+# `end` is NOT an exception: grammar line 510 and line 1730 keep written end as an ordinary field, so a bare `end` is counted like any atom.
+#
+# Exit: 0 where every source is read, built and matched with no missing atom and equal counts by field, the refused sources passed over and
+# counted; 1 where a source has a missing atom or unequal counts, or the Builder refuses a source the Reader read; 2 where there is no root and
+# no file of the two sets; 3 where memory is short, an arena among it (an arena is made for each source).
+Atoms:
+    import: @layout
+    return: int
+    run:
+        root :@char Platform\name\environment("LMX_KERNEL_TEST_ROOT")
+        if: root = 0
+            Platform\text\line("Atoms: no root in LMX_KERNEL_TEST_ROOT")
+            return: 2
+        # the totals, each in its place (the census prints them in this order): 0 sources checked; 1 refused by the Reader; 2 of them not
+        # written yet (code 99); 3 refused by the Builder; 4 and 5 the reader's atoms and literals counted; 6 and 7 the graph's; 8 matched; 9
+        # missing; 10 missing whose text the graph holds as the other field; 11 missing and absent from the graph; 12 to 14 the reader's
+        # exceptions (comment, fence, closing mark); 15 to 17 the graph's; 18 and 19 unnamed atoms and literals (reader, graph); 20 red
+        # sources; 21 red with a missing atom; 22 red with unequal counts; 23 missing literals; 24 missing atoms that spell a number; 25 green
+        totals :@size_t (cast: (@size_t) Memory\count_size\allocate(32U, sizeof(size_t)))
+        if: totals = 0
+            return: 3
+        slot :size_t 0U
+        while: slot < 32U
+            totals[slot] := 0U
+            slot := slot + 1U
+        summary :@LowerText LowerOut\to_ref_text\new()
+        if: summary = 0
+            return: 3
+        outcome :int 0
+        verdict :int Atoms\pair_sources\run(root totals summary)
+        if: verdict = 2 || verdict = 3
+            return: verdict
+        if: verdict != 0
+            outcome := 1
+        verdict := Atoms\parser_set\run(root totals summary)
+        if: verdict = 2 || verdict = 3
+            return: verdict
+        if: verdict != 0
+            outcome := 1
+        Atoms\census\say(totals summary)
+        if: outcome = 0
+            Platform\text\line("atoms in graph: PASS")
+        else:
+            Platform\text\line("atoms in graph: RED, see the red sources above")
+        return: outcome
+    ---
+    pair_sources:
+        root :@char
+        totals :@size_t
+        summary :@LowerText
+        return: int
+        run:
+            count :size_t 0U
+            bytes :@char TestFile\root_path_out_count\read(root "lmx-dev/kernel-3/tests/pair-sources.txt" @count)
+            if: bytes = 0
+                Platform\text\line("Atoms: no file of the pair sources under the root")
+                return: 2
+            source :@char (cast: (@char) Memory\count_size\allocate(count + 2U, 1U))
+            if: source = 0
+                return: 3
+            at :size_t 0U
+            number :size_t 0U
+            size :size_t 0U
+            stop :size_t 0U
+            verdict :int 0
+            outcome :int 0
+            while: at < count
+                if: Atoms\reference_count_at_mark\marked(bytes count at "== ")
+                    number := number + 1U
+                    stop := Atoms\reference_count_at\line_end(bytes count at)
+                    size := stop - at - 3U
+                    Memory\destination_source_count\copy(source, bytes + at + 3U, size)
+                    at := stop + 1U
+                    while: Atoms\reference_count_at_mark\marked(bytes count at "=+ ")
+                        source[size] := '\n'
+                        size := size + 1U
+                        stop := Atoms\reference_count_at\line_end(bytes count at)
+                        Memory\destination_source_count\copy(source + size, bytes + at + 3U, stop - at - 3U)
+                        size := size + stop - at - 3U
+                        at := stop + 1U
+                    verdict := Atoms\one_source\check(source, size, 0, number, "", totals, summary)
+                    if: verdict = 3
+                        return: 3
+                    if: verdict != 0
+                        outcome := 1
+                else:
+                    at := Atoms\reference_count_at\line_end(bytes count at) + 1U
+            Memory\address\free(source)
+            Memory\address\free(bytes)
+            return: outcome
+    ---
+    parser_set:
+        root :@char
+        totals :@size_t
+        summary :@LowerText
+        return: int
+        # the cases of the parser set as parser_set.lm2 reads them: `== record path-bytes expected-bytes` and six more numbers, then the path
+        # and the expected text, the record's next case beginning after the expected text
+        run:
+            count :size_t 0U
+            reference :@char TestFile\root_path_out_count\read(root "lmx-dev/kernel-3/tests/parser-set-reference.txt" @count)
+            if: reference = 0
+                Platform\text\line("Atoms: no parser-set reference under the root")
+                return: 2
+            at :size_t 0U
+            cursor :size_t 0U
+            record :size_t 0U
+            path_bytes :size_t 0U
+            expected_bytes :size_t 0U
+            skipped :size_t 0U
+            size :size_t 0U
+            number :size_t 0U
+            path :@char 0
+            source :@char 0
+            verdict :int 0
+            outcome :int 0
+            while: at < count
+                cursor := at + 3U
+                record := Atoms\numbers\digits(reference, @cursor)
+                path_bytes := Atoms\numbers\digits(reference, @cursor)
+                expected_bytes := Atoms\numbers\digits(reference, @cursor)
+                skipped := 0U
+                while: skipped < 6U
+                    Atoms\numbers\digits(reference, @cursor)
+                    skipped := skipped + 1U
+                path := (cast: (@char) Memory\count_size\allocate(path_bytes + 1U, 1U))
+                if: path = 0
+                    return: 3
+                Memory\destination_source_count\copy(path, reference + cursor, path_bytes)
+                path[path_bytes] := 0
+                size := 0U
+                source := TestFile\root_path_out_count\read(root path @size)
+                if: source = 0
+                    Platform\text\line("Atoms: a source of the parser set is not under the root:")
+                    Platform\text\line(path)
+                    return: 2
+                number := record
+                verdict := Atoms\one_source\check(source, size, 1, number, path, totals, summary)
+                Memory\address\free(source)
+                Memory\address\free(path)
+                if: verdict = 3
+                    return: 3
+                if: verdict != 0
+                    outcome := 1
+                at := cursor + path_bytes + expected_bytes
+            Memory\address\free(reference)
+            return: outcome
+    ---
+    numbers:
+        reference :@char
+        cursor :@size_t
+        return: size_t
+        # a decimal number at cursor, then one separator (parser_set.lm2 place\number)
+        digits:
+            value :size_t 0U
+            while: reference[cursor@] >= '0' && reference[cursor@] <= '9'
+                value := value * 10U + (cast: (size_t) (reference[cursor@] - '0'))
+                cursor@ := cursor@ + 1U
+            cursor@ := cursor@ + 1U
+            return: value
+    ---
+    reference_count_at:
+        reference :@char
+        count :size_t
+        at :size_t
+        return: size_t
+        # the newline that ends the line at at, or count (pair.lm2 reference_count_at)
+        line_end:
+            i :size_t at
+            while: i < count && reference[i] != '\n'
+                i := i + 1U
+            return: i
+    ---
+    reference_count_at_mark:
+        reference :@char
+        count :size_t
+        at :size_t
+        mark :@char
+        return: int
+        # whether the line at at starts with the 3 bytes of mark (pair.lm2 reference_count_at_mark)
+        marked:
+            return: at + 3U <= count && Memory\left_right_count\compare(reference + at, mark, 3U) = 0
+    ---
+    one_source:
+        source :@char
+        size :size_t
+        which :int
+        number :size_t
+        path :@char
+        totals :@size_t
+        summary :@LowerText
+        return: int
+        # one source, read and checked: 0 where it is green or passed over (refused by the Reader); 1 where it is red; 3 where memory is short
+        check:
+            own :@KernelArena Arena\chunk_size\create(4096U)
+            if: own = 0 || Types\arena_to_int\start(own) != 0
+                return: 3
+            document :@P0Document Reader\arena_source_count\read(own, source, size)
+            if: document = 0
+                return: 3
+            if: document\code != 0
+                totals[1] := totals[1] + 1U
+                if: document\code = 99
+                    totals[2] := totals[2] + 1U
+                refused_line :@LowerText Atoms\label\start(which, number, path)
+                if: refused_line = 0
+                    return: 3
+                LowerOut\text_word_to_int\add(refused_line " refused by the Reader, code ")
+                LowerOut\text_number_to_int\write(refused_line (cast: (size_t) document\code))
+                LowerOut\text_word_to_int\add(refused_line ": passed over")
+                Platform\text_count\line(refused_line\bytes refused_line\used)
+                LowerOut\text_to_int\release(refused_line)
+                Document\document\close(document)
+                Arena\arena\release(own)
+                return: 0
+            totals[0] := totals[0] + 1U
+            # the reader's material: walked before the Builder changes the document
+            reader_items :size_t 0U
+            reader_bytes :size_t 0U
+            if: Atoms\measure_items\count(own, document\root, @reader_items, @reader_bytes) != 0
+                return: 3
+            kinds_r :@int (cast: (@int) Memory\count_size\allocate(reader_items + 1U, sizeof(int)))
+            excs_r :@int (cast: (@int) Memory\count_size\allocate(reader_items + 1U, sizeof(int)))
+            offs_r :@size_t (cast: (@size_t) Memory\count_size\allocate(reader_items + 1U, sizeof(size_t)))
+            lens_r :@size_t (cast: (@size_t) Memory\count_size\allocate(reader_items + 1U, sizeof(size_t)))
+            text_r :@char (cast: (@char) Memory\count_size\allocate(reader_bytes + 1U, 1U))
+            side_r :@size_t (cast: (@size_t) Memory\count_size\allocate(8U, sizeof(size_t)))
+            if: kinds_r = 0 || excs_r = 0 || offs_r = 0 || lens_r = 0 || text_r = 0 || side_r = 0
+                return: 3
+            if: Atoms\fill_items\fill(own, document\root, kinds_r, excs_r, offs_r, lens_r, text_r) != 0
+                return: 3
+            Atoms\tally\count(kinds_r, excs_r, lens_r, reader_items, side_r)
+            # the graph the Builder makes of the same root, and its walk
+            built :int 1
+            if: Builder\arena_root\graph(own, document\root) != 0
+                built := 0
+            graph_items :size_t 0U
+            graph_bytes :size_t 0U
+            if: built != 0 && Atoms\measure_items\count(own, document\root, @graph_items, @graph_bytes) != 0
+                return: 3
+            kinds_g :@int (cast: (@int) Memory\count_size\allocate(graph_items + 1U, sizeof(int)))
+            excs_g :@int (cast: (@int) Memory\count_size\allocate(graph_items + 1U, sizeof(int)))
+            offs_g :@size_t (cast: (@size_t) Memory\count_size\allocate(graph_items + 1U, sizeof(size_t)))
+            lens_g :@size_t (cast: (@size_t) Memory\count_size\allocate(graph_items + 1U, sizeof(size_t)))
+            text_g :@char (cast: (@char) Memory\count_size\allocate(graph_bytes + 1U, 1U))
+            side_g :@size_t (cast: (@size_t) Memory\count_size\allocate(8U, sizeof(size_t)))
+            used_g :@int (cast: (@int) Memory\count_size\allocate(graph_items + 1U, sizeof(int)))
+            if: kinds_g = 0 || excs_g = 0 || offs_g = 0 || lens_g = 0 || text_g = 0 || side_g = 0 || used_g = 0
+                return: 3
+            if: built != 0 && Atoms\fill_items\fill(own, document\root, kinds_g, excs_g, offs_g, lens_g, text_g) != 0
+                return: 3
+            Atoms\tally\count(kinds_g, excs_g, lens_g, graph_items, side_g)
+            used_at :size_t 0U
+            while: used_at < graph_items
+                used_g[used_at] := 0
+                used_at := used_at + 1U
+            # the matching: the reader's material in its order, each atom or literal to one cell of the graph of the same field and text
+            matched :size_t 0U
+            missing :size_t 0U
+            seen_other :size_t 0U
+            missing_literals :size_t 0U
+            missing_numerals :size_t 0U
+            first :size_t reader_items
+            first_seen :int 0
+            i :size_t 0U
+            j :size_t 0U
+            k :size_t 0U
+            hit :int 0
+            other :int 0
+            while: built != 0 && i < reader_items
+                if: excs_r[i] = 0 && (kinds_r[i] = 1 || kinds_r[i] = 2)
+                    hit := 0
+                    j := 0U
+                    while: j < graph_items && hit = 0
+                        if: used_g[j] = 0 && excs_g[j] = 0 && kinds_g[j] = kinds_r[i] && lens_g[j] = lens_r[i] && Memory\left_right_count\compare(text_g + offs_g[j], text_r + offs_r[i], lens_r[i]) = 0
+                            used_g[j] := 1
+                            hit := 1
+                        j := j + 1U
+                    if: hit != 0
+                        matched := matched + 1U
+                    else:
+                        missing := missing + 1U
+                        other := 0
+                        k := 0U
+                        while: k < graph_items && other = 0
+                            if: lens_g[k] = lens_r[i] && kinds_g[k] != kinds_r[i] && Memory\left_right_count\compare(text_g + offs_g[k], text_r + offs_r[i], lens_r[i]) = 0
+                                other := 1
+                            k := k + 1U
+                        if: other != 0
+                            seen_other := seen_other + 1U
+                        if: kinds_r[i] = 2
+                            missing_literals := missing_literals + 1U
+                        if: Atoms\spelling\numeral(text_r + offs_r[i], lens_r[i]) != 0
+                            missing_numerals := missing_numerals + 1U
+                        if: first = reader_items
+                            first := i
+                            first_seen := other
+                i := i + 1U
+            # the verdict of the source: red where the Builder refuses it, where an atom or literal is missing, or where the counts by field differ
+            missing_red :int 0
+            counts_red :int 0
+            if: missing != 0
+                missing_red := 1
+            if: side_r[0] != side_g[0] || side_r[1] != side_g[1]
+                counts_red := 1
+            red :int 0
+            if: built = 0 || missing_red != 0 || counts_red != 0
+                red := 1
+            # the totals
+            if: built = 0
+                totals[3] := totals[3] + 1U
+            totals[4] := totals[4] + side_r[0]
+            totals[5] := totals[5] + side_r[1]
+            totals[6] := totals[6] + side_g[0]
+            totals[7] := totals[7] + side_g[1]
+            totals[8] := totals[8] + matched
+            totals[9] := totals[9] + missing
+            totals[10] := totals[10] + seen_other
+            totals[11] := totals[11] + (missing - seen_other)
+            totals[12] := totals[12] + side_r[2]
+            totals[13] := totals[13] + side_r[3]
+            totals[14] := totals[14] + side_r[4]
+            totals[15] := totals[15] + side_g[2]
+            totals[16] := totals[16] + side_g[3]
+            totals[17] := totals[17] + side_g[4]
+            totals[18] := totals[18] + side_r[5]
+            totals[19] := totals[19] + side_g[5]
+            totals[23] := totals[23] + missing_literals
+            totals[24] := totals[24] + missing_numerals
+            if: red != 0
+                totals[20] := totals[20] + 1U
+                if: missing_red != 0
+                    totals[21] := totals[21] + 1U
+                if: counts_red != 0
+                    totals[22] := totals[22] + 1U
+            else:
+                totals[25] := totals[25] + 1U
+            # the line of the source
+            line :@LowerText Atoms\label\start(which, number, path)
+            if: line = 0
+                return: 3
+            LowerOut\text_word_to_int\add(line " | reader atoms ")
+            LowerOut\text_number_to_int\write(line side_r[0])
+            LowerOut\text_word_to_int\add(line " literals ")
+            LowerOut\text_number_to_int\write(line side_r[1])
+            LowerOut\text_word_to_int\add(line " | graph atoms ")
+            LowerOut\text_number_to_int\write(line side_g[0])
+            LowerOut\text_word_to_int\add(line " literals ")
+            LowerOut\text_number_to_int\write(line side_g[1])
+            LowerOut\text_word_to_int\add(line " | comment fence closing reader ")
+            LowerOut\text_number_to_int\write(line side_r[2])
+            LowerOut\text_char_to_int\put(line '/')
+            LowerOut\text_number_to_int\write(line side_r[3])
+            LowerOut\text_char_to_int\put(line '/')
+            LowerOut\text_number_to_int\write(line side_r[4])
+            LowerOut\text_word_to_int\add(line " graph ")
+            LowerOut\text_number_to_int\write(line side_g[2])
+            LowerOut\text_char_to_int\put(line '/')
+            LowerOut\text_number_to_int\write(line side_g[3])
+            LowerOut\text_char_to_int\put(line '/')
+            LowerOut\text_number_to_int\write(line side_g[4])
+            LowerOut\text_word_to_int\add(line " | matched ")
+            LowerOut\text_number_to_int\write(line matched)
+            LowerOut\text_word_to_int\add(line " missing ")
+            LowerOut\text_number_to_int\write(line missing)
+            if: built = 0
+                LowerOut\text_word_to_int\add(line " | RED: refused by the Builder")
+            else:
+                if: red = 0
+                    LowerOut\text_word_to_int\add(line " | green")
+                else:
+                    LowerOut\text_word_to_int\add(line " | RED")
+                if: missing_red != 0
+                    LowerOut\text_word_to_int\add(line ", first missing ")
+                    if: kinds_r[first] = 2
+                        LowerOut\text_word_to_int\add(line "literal ")
+                    else:
+                        LowerOut\text_word_to_int\add(line "atom ")
+                    LowerOut\text_char_to_int\put(line '"')
+                    LowerOut\text_bytes_count_to_int\add(line text_r + offs_r[first], lens_r[first])
+                    LowerOut\text_char_to_int\put(line '"')
+                    if: first_seen != 0
+                        LowerOut\text_word_to_int\add(line " (the graph holds the text as the other field)")
+                    else:
+                        LowerOut\text_word_to_int\add(line " (absent from the graph)")
+                if: counts_red != 0
+                    LowerOut\text_word_to_int\add(line ", counts differ: atoms ")
+                    LowerOut\text_number_to_int\write(line side_r[0])
+                    LowerOut\text_char_to_int\put(line '/')
+                    LowerOut\text_number_to_int\write(line side_g[0])
+                    LowerOut\text_word_to_int\add(line " literals ")
+                    LowerOut\text_number_to_int\write(line side_r[1])
+                    LowerOut\text_char_to_int\put(line '/')
+                    LowerOut\text_number_to_int\write(line side_g[1])
+            Platform\text_count\line(line\bytes line\used)
+            if: red != 0
+                LowerOut\text_bytes_count_to_int\add(summary line\bytes line\used)
+                LowerOut\text_char_to_int\put(summary '\n')
+            LowerOut\text_to_int\release(line)
+            Memory\address\free(kinds_r)
+            Memory\address\free(excs_r)
+            Memory\address\free(offs_r)
+            Memory\address\free(lens_r)
+            Memory\address\free(text_r)
+            Memory\address\free(side_r)
+            Memory\address\free(kinds_g)
+            Memory\address\free(excs_g)
+            Memory\address\free(offs_g)
+            Memory\address\free(lens_g)
+            Memory\address\free(text_g)
+            Memory\address\free(side_g)
+            Memory\address\free(used_g)
+            Document\document\close(document)
+            Arena\arena\release(own)
+            if: red != 0
+                return: 1
+            return: 0
+    ---
+    label:
+        which :int
+        number :size_t
+        path :@char
+        return: @LowerText
+        # the start of the line of a source: `pair source N` or `parser case N path`
+        start:
+            line :@LowerText LowerOut\to_ref_text\new()
+            if: line = 0
+                return: 0
+            if: which = 0
+                LowerOut\text_word_to_int\add(line "pair source ")
+                LowerOut\text_number_to_int\write(line number)
+            else:
+                LowerOut\text_word_to_int\add(line "parser case ")
+                LowerOut\text_number_to_int\write(line number)
+                LowerOut\text_char_to_int\put(line ' ')
+                LowerOut\text_word_to_int\add(line path)
+            return: line
+    ---
+    measure_items:
+        arena :@KernelArena
+        root :@KernelLmx
+        items :@size_t
+        bytes :@size_t
+        return: int
+        # the number of cells of field atom, literal or comment that the walk of root gives, and the bytes of their names (a comment holds none)
+        count:
+            walk :@GraphWalkState GraphWalk\arena_structure\open(arena root)
+            if: walk = 0
+                return: 3
+            items@ := 0U
+            bytes@ := 0U
+            step :int GraphWalk\walk_to_int\step(walk)
+            while: step != GraphWalk\step\over && step != GraphWalk\step\short
+                if: step = GraphWalk\step\begin || step = GraphWalk\step\leaf
+                    klass :int Atoms\cell_class\of(walk\kind)
+                    if: klass != 0
+                        items@ := items@ + 1U
+                        if: walk\name != 0 && klass != 3
+                            bytes@ := bytes@ + length(walk\name)
+                step := GraphWalk\walk_to_int\step(walk)
+            GraphWalk\walk\close(walk)
+            if: step = GraphWalk\step\short
+                return: 3
+            return: 0
+    ---
+    fill_items:
+        arena :@KernelArena
+        root :@KernelLmx
+        kinds :@int
+        excs :@int
+        offsets :@size_t
+        lengths :@size_t
+        text :@char
+        return: int
+        # the same cells in the same order: the field (1 atom, 2 literal, 3 comment), the exception (0 none), the place and the length of the name
+        fill:
+            walk :@GraphWalkState GraphWalk\arena_structure\open(arena root)
+            if: walk = 0
+                return: 3
+            at :size_t 0U
+            used :size_t 0U
+            step :int GraphWalk\walk_to_int\step(walk)
+            while: step != GraphWalk\step\over && step != GraphWalk\step\short
+                if: step = GraphWalk\step\begin || step = GraphWalk\step\leaf
+                    klass :int Atoms\cell_class\of(walk\kind)
+                    if: klass != 0
+                        named :@KernelLmx walk\name
+                        len :size_t 0U
+                        if: named != 0 && klass != 3
+                            len := length(named)
+                            Memory\destination_source_count\copy(text + used, named\storage, len)
+                        kinds[at] := klass
+                        excs[at] := Atoms\cell_exception\of(klass, named)
+                        offsets[at] := used
+                        lengths[at] := len
+                        used := used + len
+                        at := at + 1U
+                step := GraphWalk\walk_to_int\step(walk)
+            GraphWalk\walk\close(walk)
+            if: step = GraphWalk\step\short
+                return: 3
+            return: 0
+    ---
+    cell_class:
+        kind :int
+        return: int
+        # 1 for the field atom, 2 for literal, 3 for comment, 0 for any other field (not counted)
+        of:
+            if: kind = Printer\field\atom
+                return: 1
+            if: kind = Printer\field\literal
+                return: 2
+            if: kind = Printer\field\comment
+                return: 3
+            return: 0
+    ---
+    cell_exception:
+        klass :int
+        named :@KernelLmx
+        return: int
+        # 0 where the cell is data; 1 a fence of 3 to 80 dashes; 2 a closing mark `)`, `]` or `}`; 3 a comment
+        of:
+            if: klass = 3
+                return: 3
+            if: klass = 0 || named = 0
+                return: 0
+            count :size_t length(named)
+            bytes :@char (cast: (@char) named\storage)
+            if: count = 1U && (bytes[0] = ')' || bytes[0] = ']' || bytes[0] = '}')
+                return: 2
+            if: count < 3U || count > 80U
+                return: 0
+            i :size_t 0U
+            while: i < count
+                if: bytes[i] != '-'
+                    return: 0
+                i := i + 1U
+            return: 1
+    ---
+    tally:
+        kinds :@int
+        excs :@int
+        lengths :@size_t
+        items :size_t
+        side :@size_t
+        # the counts of one side: side[0] atoms, side[1] literals (data only); side[2] comments, side[3] fences, side[4] closing marks; side[5] unnamed atoms and literals
+        count:
+            i :size_t 0U
+            while: i < 8U
+                side[i] := 0U
+                i := i + 1U
+            i := 0U
+            while: i < items
+                if: kinds[i] = 1 && excs[i] = 0
+                    side[0] := side[0] + 1U
+                if: kinds[i] = 2 && excs[i] = 0
+                    side[1] := side[1] + 1U
+                if: kinds[i] = 3
+                    side[2] := side[2] + 1U
+                if: excs[i] = 1
+                    side[3] := side[3] + 1U
+                if: excs[i] = 2
+                    side[4] := side[4] + 1U
+                if: (kinds[i] = 1 || kinds[i] = 2) && excs[i] = 0 && lengths[i] = 0U
+                    side[5] := side[5] + 1U
+                i := i + 1U
+    ---
+    spelling:
+        text :@char
+        count :size_t
+        return: int
+        # 1 where the text is a numeral: an optional sign, then a digit, or a point and a digit (the numerals of the Reader, LMX_grammar 1.5 and 2.4)
+        numeral:
+            if: count = 0U
+                return: 0
+            i :size_t 0U
+            if: text[0] = '-' || text[0] = '+'
+                i := 1U
+            if: i >= count
+                return: 0
+            if: text[i] >= '0' && text[i] <= '9'
+                return: 1
+            if: text[i] = '.' && i + 1U < count && text[i + 1U] >= '0' && text[i + 1U] <= '9'
+                return: 1
+            return: 0
+    ---
+    figure:
+        label :@char
+        value :size_t
+        # one line of the census: the label and the number
+        number:
+            line :@LowerText LowerOut\to_ref_text\new()
+            if: line = 0
+                return
+            LowerOut\text_word_to_int\add(line label)
+            LowerOut\text_char_to_int\put(line ' ')
+            LowerOut\text_number_to_int\write(line value)
+            Platform\text_count\line(line\bytes line\used)
+            LowerOut\text_to_int\release(line)
+    ---
+    census:
+        totals :@size_t
+        summary :@LowerText
+        # the census of the run: the totals in their places (see run), then the red sources with the first missing atom of each
+        say:
+            Platform\text\line("census of both sets (the refused cases are passed over and counted):")
+            Atoms\figure\number("sources checked", totals[0])
+            Atoms\figure\number("refused by the Reader", totals[1])
+            Atoms\figure\number("  of them not written yet, code 99", totals[2])
+            Atoms\figure\number("refused by the Builder (red)", totals[3])
+            Atoms\figure\number("reader atoms counted", totals[4])
+            Atoms\figure\number("reader literals counted", totals[5])
+            Atoms\figure\number("graph atoms counted", totals[6])
+            Atoms\figure\number("graph literals counted", totals[7])
+            Atoms\figure\number("matched", totals[8])
+            Atoms\figure\number("missing", totals[9])
+            Atoms\figure\number("  missing, the graph holds the text as the other field", totals[10])
+            Atoms\figure\number("  missing, absent from the graph", totals[11])
+            Atoms\figure\number("exceptions of the reader: comment", totals[12])
+            Atoms\figure\number("exceptions of the reader: fence", totals[13])
+            Atoms\figure\number("exceptions of the reader: closing mark", totals[14])
+            Atoms\figure\number("exceptions of the graph: comment", totals[15])
+            Atoms\figure\number("exceptions of the graph: fence", totals[16])
+            Atoms\figure\number("exceptions of the graph: closing mark", totals[17])
+            Atoms\figure\number("unnamed reader atoms and literals", totals[18])
+            Atoms\figure\number("unnamed graph atoms and literals", totals[19])
+            Atoms\figure\number("red sources", totals[20])
+            Atoms\figure\number("  red with a missing atom", totals[21])
+            Atoms\figure\number("  red with unequal counts by field", totals[22])
+            Atoms\figure\number("missing literals", totals[23])
+            Atoms\figure\number("missing atoms that spell a numeral", totals[24])
+            Atoms\figure\number("green sources", totals[25])
+            Platform\text\line("red sources, with the first missing atom of each:")
+            if: summary\used != 0U
+                Platform\text_count\line(summary\bytes summary\used)

@@ -104,6 +104,9 @@ immutable:
                         # the 34th name, `decimal`, has the number 62: 33 and after are the primaries', which do not move
                         if: i = 33U
                             return: 62
+                        # the 35th, `bigint`, has 65 (64 is `lmx`)
+                        if: i = 34U
+                            return: 65
                         return: (cast: (int) i)
                     i := i + 1U
                 if: item = roots\meta
@@ -164,6 +167,8 @@ immutable:
                     return: 60
                 if: item = roots\decimal_class
                     return: 63
+                if: item = roots\bigint_class
+                    return: 66
                 return: -1
             ---
         arena_item_type:

@@ -64,7 +64,7 @@ InterpreterSignatures:
         # the method given to another as an input
         if: InterpreterSignatures\text_expected\gives("two:\n    int: a b\n    return: int\n    plus:\n        return: a + b\nS :: @two\nuses:\n    op :@S\n    n :int\n    return: int\n    of:\n        return: op(n, n)\nmain:\n    return: int\n    run:\n        return: uses\\of(@(two\\plus) 21)\n" 42ULL) = 0
             return: 4
-        if: InterpreterSignatures\text_expected\gives("one:\n    a :int\n    return: int\n    same:\n        return: a\nS :: (a :int; b :int; return: int)\nmain:\n    return: int\n    run:\n        op :@S @(one\\same)\n        return: op(1, 2)\n" 0ULL "a place of this TYPE is not interpreted yet") = 0
+        if: InterpreterSignatures\text_expected\gives("one:\n    a :int\n    return: int\n    same:\n        return: a\nS :: (a :int; b :int; return: int)\nmain:\n    return: int\n    run:\n        op :@S @(one\\same)\n        return: op(1, 2)\n" 0ULL "a place of this TYPE is not interpreted yet: @S") = 0
             return: 5
         if: InterpreterSignatures\text_expected\gives("S :: (a :int; b :int; return: int)\nmain:\n    return: int\n    run:\n        op :@S 0\n        return: op(1, 2)\n" 0ULL "a call through a null pointer") = 0
             return: 6

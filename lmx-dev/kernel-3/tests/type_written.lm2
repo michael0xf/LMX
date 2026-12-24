@@ -1,0 +1,25 @@
+include: "<stddef.h>"
+
+# type_written.lm2 (examples, 24 December 2026): a TYPE written as a value in the CODE of a method is a constant, the shared description that `type(x)` reads of a
+# place of that TYPE (LMX_semantics :2054). `sizeof(int)` stays the size. run returns 0, or the number of the check that failed.
+TypeWritten:
+    import: @layout
+    return: int
+    run:
+        a :int 3
+        c :double 1.5
+        T :lmx int
+        D :lmx double
+        if: T != type(a)
+            return: 1
+        if: D != type(c)
+            return: 2
+        if: T = D
+            return: 3
+        if: (cast: (int) (sizeof(int))) != (cast: (int) (sizeof(a)))
+            return: 4
+        W :lmx type(a)
+        W := type(c)
+        if: W != D
+            return: 5
+        return: 0

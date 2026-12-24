@@ -1,0 +1,85 @@
+include: "<stddef.h>"
+
+# THE SIZE OF A RECORD OF THE REGISTRY OF C, IN THE INTERPRETER (24 December 2026): `sizeof(KernelLmx)` is computed from the declaration, by the sizes and the alignments of the fields; what the compiled program has, C says. The number of the
+# record whose size differs, 0 where all are the same
+InterpreterSizes:
+    import: @layout
+    text_expected:
+        text :@char
+        expected :ulonglong
+        # the words of a refusal, 0 where a value is expected
+        words :@char 0
+        return: int
+        # 1 where the text gives what is expected
+        gives:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            refused :@P0Document 0
+            graph :@KernelLmx L1Graph\arena_bytes_count_refusal\read(arena text Memory\text\measure(text) @refused)
+            if: graph = 0
+                return: 0
+            cells :@@ (cast: (@@) graph\storage)
+            group :@KernelLmx (cast: (@KernelLmx) cells[length(graph) - 1U])
+            method :@KernelLmx (cast: (@KernelLmx) ((cast: (@@) group\storage))[length(group) - 1U])
+            graph\parent := Thread\item_to_ref_lmx\graph(Thread\ref_lmx\current())
+            value :@StaticValue (cast: (@StaticValue) Memory\count_size\allocate(1U sizeof(StaticValue)))
+            if: value = 0
+                return: 0
+            rule :@char 0
+            flow :int Interpreter\arena_group_method_arguments_result_rule_to_int\run(arena group method 0 value @rule 0 0)
+            right :int 0
+            if: words = 0
+                right := (cast: (int) (flow = Interpreter\flows\returned && value\state = Static\states\known && value\magnitude = expected))
+            else:
+                right := (cast: (int) (rule != 0 && Memory\text\measure(rule) = Memory\text\measure(words) && Memory\left_right_count\compare(rule words Memory\text\measure(words)) = 0))
+            if: right = 0 && rule != 0
+                Platform\text\line(rule)
+            Memory\address\free(value)
+            return: right
+    return: int
+    run:
+        if: InterpreterSizes\text_expected\gives("main:\n    import: @layout\n    return: size_t\n    run:\n        return: sizeof(KernelLmx)\n" (cast: (ulonglong) sizeof(KernelLmx))) = 0
+            return: 1
+        if: InterpreterSizes\text_expected\gives("main:\n    import: @layout\n    return: size_t\n    run:\n        return: sizeof(StaticValue)\n" (cast: (ulonglong) sizeof(StaticValue))) = 0
+            return: 2
+        if: InterpreterSizes\text_expected\gives("main:\n    import: @layout\n    return: size_t\n    run:\n        return: sizeof(KernelTypeFields)\n" (cast: (ulonglong) sizeof(KernelTypeFields))) = 0
+            return: 3
+        if: InterpreterSizes\text_expected\gives("main:\n    import: @layout\n    return: size_t\n    run:\n        return: sizeof(KernelRootFields)\n" (cast: (ulonglong) sizeof(KernelRootFields))) = 0
+            return: 4
+        if: InterpreterSizes\text_expected\gives("main:\n    import: @layout\n    return: size_t\n    run:\n        return: sizeof(KernelAssociationFields)\n" (cast: (ulonglong) sizeof(KernelAssociationFields))) = 0
+            return: 5
+        if: InterpreterSizes\text_expected\gives("main:\n    import: @layout\n    return: size_t\n    run:\n        return: sizeof(RunningWorkFields)\n" (cast: (ulonglong) sizeof(RunningWorkFields))) = 0
+            return: 6
+        if: InterpreterSizes\text_expected\gives("main:\n    import: @layout\n    return: size_t\n    run:\n        return: sizeof(InterpreterState)\n" (cast: (ulonglong) sizeof(InterpreterState))) = 0
+            return: 7
+        if: InterpreterSizes\text_expected\gives("main:\n    import: @layout\n    return: size_t\n    run:\n        return: sizeof(AddressTableFields)\n" (cast: (ulonglong) sizeof(AddressTableFields))) = 0
+            return: 8
+        if: InterpreterSizes\text_expected\gives("main:\n    import: @layout\n    return: size_t\n    run:\n        return: sizeof(PrinterState)\n" (cast: (ulonglong) sizeof(PrinterState))) = 0
+            return: 9
+        if: InterpreterSizes\text_expected\gives("main:\n    import: @layout\n    return: size_t\n    run:\n        return: sizeof(PostFields)\n" (cast: (ulonglong) sizeof(PostFields))) = 0
+            return: 10
+        if: InterpreterSizes\text_expected\gives("main:\n    import: @layout\n    return: size_t\n    run:\n        return: sizeof(NativeEntryFields)\n" (cast: (ulonglong) sizeof(NativeEntryFields))) = 0
+            return: 11
+        if: InterpreterSizes\text_expected\gives("main:\n    import: @layout\n    return: size_t\n    run:\n        return: sizeof(KernelOwned)\n" (cast: (ulonglong) sizeof(KernelOwned))) = 0
+            return: 12
+        if: InterpreterSizes\text_expected\gives("main:\n    import: @layout\n    return: size_t\n    run:\n        return: sizeof(KernelLinkFields)\n" (cast: (ulonglong) sizeof(KernelLinkFields))) = 0
+            return: 13
+        if: InterpreterSizes\text_expected\gives("main:\n    import: @layout\n    return: size_t\n    run:\n        return: sizeof(KernelChunk)\n" (cast: (ulonglong) sizeof(KernelChunk))) = 0
+            return: 14
+        if: InterpreterSizes\text_expected\gives("main:\n    import: @layout\n    return: size_t\n    run:\n        return: sizeof(DoorInput)\n" (cast: (ulonglong) sizeof(DoorInput))) = 0
+            return: 15
+        if: InterpreterSizes\text_expected\gives("main:\n    import: @layout\n    return: size_t\n    run:\n        return: sizeof(DoorDocument)\n" (cast: (ulonglong) sizeof(DoorDocument))) = 0
+            return: 16
+        if: InterpreterSizes\text_expected\gives("main:\n    import: @layout\n    return: size_t\n    run:\n        return: sizeof(WriterState)\n" (cast: (ulonglong) sizeof(WriterState))) = 0
+            return: 17
+        if: InterpreterSizes\text_expected\gives("main:\n    import: @layout\n    return: size_t\n    run:\n        return: sizeof(WriterForm)\n" (cast: (ulonglong) sizeof(WriterForm))) = 0
+            return: 18
+        if: InterpreterSizes\text_expected\gives("main:\n    import: @layout\n    return: size_t\n    run:\n        return: sizeof(ThreadFields)\n" (cast: (ulonglong) sizeof(ThreadFields))) = 0
+            return: 19
+        if: InterpreterSizes\text_expected\gives("main:\n    import: @layout\n    return: size_t\n    run:\n        return: sizeof(KernelArena)\n" (cast: (ulonglong) sizeof(KernelArena))) = 0
+            return: 20
+        if: InterpreterSizes\text_expected\gives("main:\n    import: @layout\n    return: size_t\n    run:\n        return: sizeof(PlaceEntry)\n" (cast: (ulonglong) sizeof(PlaceEntry))) = 0
+            return: 21
+        if: InterpreterSizes\text_expected\gives("main:\n    import: @layout\n    return: size_t\n    run:\n        return: sizeof(KernelNativeRow)\n" (cast: (ulonglong) sizeof(KernelNativeRow))) = 0
+            return: 22
+        return: 0
+end: InterpreterSizes

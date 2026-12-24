@@ -1,4 +1,4 @@
-# `each:` in the code of a root is not written yet, as in a method: refused, and not left out without a word (as it was from 19 to 24 December)
+# `each:` in the code of a root
 Box:
     a :int 1
 Give:
@@ -7,6 +7,6 @@ Give:
     of:
         return: x
 xs :[]int [1 2 3]
-each: x xs
+each: (x :int) xs
     Box\a := Box\a + x
 Give\of(Box\a)

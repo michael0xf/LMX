@@ -92,6 +92,7 @@ immutable:
                 # a selected Structure (sys.translate): a method of the running program it calls is compiled already and gets a prototype line, not a body
                 state\protos := 0
                 state\piece_calls := 0
+                state\decimal_met := 0
                 state\piece_count := 0U
                 state\pieces_written := 0U
                 state\piece_statement := 0
@@ -281,24 +282,11 @@ immutable:
                                 above := above\parent
                             written_at := written_at + 1U
                     # THE TYPE ALONE BRINGS THE MODULE'S LINES (opus, 24 December): a program that writes `decimal` values and calls decNumber itself reaches no method of the module `Decimal`, and yet its
-                    # C needs what the module includes; a program names the package and nothing of its C. The bodies written name the TYPE by its word, `decimal` (the C name comes later)
-                    if: outcome = 0
+                    # C needs what the module includes; a program names the package and nothing of its C. The walk marks the TYPE where it classifies a head (WalkState decimal_met)
+                    if: outcome = 0 && state\decimal_met != 0
                         decimal_module :@@ Walk\arena_named_to_ref_ref\found(arena root Names\arena_bytes_count\intern(arena "Decimal" 7U))
                         if: decimal_module != 0 && Printer\arena_place\field(arena decimal_module) = Printer\field\frame
-                            seen :int 0
-                            looked :size_t 0U
-                            written :@char methods\bytes
-                            while: seen = 0 && looked + 7U <= methods\used
-                                if: Memory\left_right_count\compare(written + looked "decimal" 7U) = 0
-                                    int: before := 0, after := 0
-                                    if: looked > 0U && Text\value\is_word_byte(written[looked - 1U]) != 0
-                                        before := 1
-                                    if: looked + 7U < methods\used && Text\value\is_word_byte(written[looked + 7U]) != 0
-                                        after := 1
-                                    if: before = 0 && after = 0
-                                        seen := 1
-                                looked := looked + 1U
-                            if: seen != 0 && UnitDeclarations\arena_holder_out_to_int\lines(arena (cast: (@KernelLmx) decimal_module@) declarations) != 0
+                            if: UnitDeclarations\arena_holder_out_to_int\lines(arena (cast: (@KernelLmx) decimal_module@) declarations) != 0
                                 outcome := 2
                     # the signatures that the aliases of the modules name (`S :: @Shape`): the typedefs `fnptr: S (…) result` of the declarations
                     if: outcome = 0

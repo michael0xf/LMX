@@ -32,6 +32,7 @@ immutable:
                 arena\pages := 0
                 arena\grown := 0U
                 arena\binds := 0U
+                arena\prototyped := 0
                 arena\memo := 0
                 arena\allocated := 0U
                 arena\collected := 0U

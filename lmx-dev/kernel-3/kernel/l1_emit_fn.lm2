@@ -502,6 +502,11 @@ immutable:
                     piece :@char 0
                     if: prototypes != 0
                         piece := prototype_of\text(arena := arena, data := fn_parent, name := text_name, exported := is_exported)
+                        if: arena\prototyped != 0
+                            noted :@KernelLmx Names\arena_bytes_count\intern(arena (cast: (@char) text_name\storage) length(text_name))
+                            if: noted = 0 || Collection\arena_set_value\add(arena (cast: (@KernelSet) arena\prototyped) (cast: (@) noted)) != 0
+                                record\release\run(unit)
+                                return: 0
                     else:
                         piece := method_text\text(arena := arena, data := fn_parent, code := fnode, name := text_name, exported := is_exported)
                     out := held_out_again

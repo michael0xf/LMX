@@ -1,8 +1,9 @@
-# apply_bare.py KERNELFOLDER: A NUMBER AS WRITTEN THAT LEAVES ITS PLACE (opus, 24 December; the author's table of bare numbers, kernel/numbers.lm2): in a letter, in a throw, in `Door.tell` a fraction is the exact decimal that it was written as, and no double;
+# apply_bare.py KERNELFOLDER [files]: A NUMBER AS WRITTEN THAT LEAVES ITS PLACE (opus, 24 December; the author's table of bare numbers, kernel/numbers.lm2): in a letter, in a throw, in `Door.tell` a fraction is the exact decimal that it was written as, and no double;
 # an integer is the first TYPE of row 1 that holds it. One place says it, Exchange `travelled`; the input that receives it converts it to its own TYPE. exchange, interpreter_post, walk, interpreter, door; after apply_door.py
 import sys,os
-d=sys.argv[1]
+d=sys.argv[1]; only=sys.argv[2:]
 def lay(name,prs):
+    if only and name not in only: return
     p=os.path.join(d,name); t=open(p,encoding='utf-8').read()
     for o,n in prs:
         # laid already, by a share of mac-sonnet that holds the same place

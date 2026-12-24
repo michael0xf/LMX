@@ -190,8 +190,13 @@ immutable:
                     if: Retention\arena_to_int\open(arena) = 0
                         sealing := 1
                 if: sealing != 0
+                    roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
+                    older :@ (roots\names)@
                     kernel :@KernelLmx L1Graph\arena_bytes_count_refusal\read(arena text split @refusal)
                     Retention\arena_to_int\close(arena)
+                    if: (roots\names)@ != older
+                        arena\rows_sealed := (roots\names)@
+                        arena\rows_older := older
                     if: kernel != 0
                         root := Graph\arena_parent_count\create(arena 0 length(kernel))
                     if: root != 0

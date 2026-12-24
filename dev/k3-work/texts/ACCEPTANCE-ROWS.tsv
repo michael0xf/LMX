@@ -4,3 +4,6 @@ catalogue_text	catalogue_text.lm2	CatalogueText\run	0	the rows of the catalogue 
 post_bare_number	post_bare_number.lm2	PostBareNumber\turn	0	a number as written in a letter: 0.1 at a double input, integers by the first TYPE that holds them
 post_ends_turn	post_ends_turn.lm2	PostEndsTurn\turn	0	a method called by a letter ends the turn: its asker's wait is closed
 post_ends_native	post_ends_native.lm2	PostEndsNative\turn	0	the same where the method has C of its own
+interpreter_decimal	../programs/interpreter_decimal.lm2	-	0	packages: numbers; decimal in the interpreter: locals, an input, a result, the signs, a made Thread
+interpreter_decimal_refused	../programs/interpreter_decimal_refused.lm2	-	0	packages: numbers; what a decimal does not take in the interpreter is refused in words
+interpreter_decimal_no_package	../programs/interpreter_decimal_no_package.lm2	-	0	a decimal in the interpreter with no package of numbers: refused by the library, the program goes on

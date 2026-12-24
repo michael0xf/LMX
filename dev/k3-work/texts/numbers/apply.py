@@ -16,8 +16,46 @@ lay('layout.lm2',[('''            # floating 2 (the interpreter): a value of the
             # floating 3 (the interpreter): a value of the TYPE `type` whose operations a library has, `decimal` (kernel/interpreter_numbers.lm2): its cell, 16 bytes in these two
             cell_low :ulonglong
             cell_high :ulonglong
+'''),('''        InterpreterState:
+            arena :@KernelArena
+''','''        InterpreterState:
+            arena :@KernelArena
+            # why a library of numbers refused, 0 where none did (kernel/interpreter_numbers.lm2)
+            library_rule :@char
 ''')])
-lay('interpreter.lm2',[(r'''                arena :@KernelArena state\arena
+lay('interpreter.lm2',[(r'''                answer :@StaticValue state\answer
+                if: Interpreter\state_value_to_int\truth(state answer) = 0
+''',r'''                answer :@StaticValue state\answer
+                if: answer\floating = 3
+                    return: Interpreter\state_rule_to_int\refuse(state "no row for this sign and these TYPEs: decimal")
+                if: Interpreter\state_value_to_int\truth(state answer) = 0
+'''),(r'''                    answer :@StaticValue state\answer
+                    if: Interpreter\state_value_to_int\truth(state answer) = 0
+''',r'''                    answer :@StaticValue state\answer
+                    if: answer\floating = 3
+                        return: Interpreter\state_rule_to_int\refuse(state "no row for this sign and these TYPEs: decimal")
+                    if: Interpreter\state_value_to_int\truth(state answer) = 0
+'''),(r'''                    if: code = Static\operators\logical_and && Interpreter\state_value_to_int\truth(state left) = 0
+''',r'''                    if: left\floating = 3 && (code = Static\operators\logical_and || code = Static\operators\logical_or)
+                        return: Interpreter\state_rule_to_int\refuse(state "no row for this sign and these TYPEs: decimal")
+                    if: code = Static\operators\logical_and && Interpreter\state_value_to_int\truth(state left) = 0
+'''),
+(r'''                # a floating result takes an exact literal, an integer or a floating value, as a floating place does
+''',r'''                if: InterpreterNumbers\arena_type_to_ref_char\module(state\arena type) != 0
+                    taken :int InterpreterNumbers\state_type_value_to_int\placed(state type result)
+                    if: taken != Interpreter\flows\next
+                        return: taken
+                    return: Interpreter\flows\returned
+                if: result\floating = 3
+                    return: Interpreter\state_rule_to_int\refuse(state "a decimal is not taken by a place that is not a decimal")
+                # a floating result takes an exact literal, an integer or a floating value, as a floating place does
+'''),(r'''            refuse:
+                state\rule := rule
+''',r'''            refuse:
+                state\rule := rule
+                if: state\library_rule != 0
+                    state\rule := state\library_rule
+'''),(r'''                arena :@KernelArena state\arena
                 on_floating :int (cast:''',r'''                arena :@KernelArena state\arena
                 # a TYPE that C does not have: its library's method (kernel/interpreter_numbers.lm2)
                 if: left\floating = 3 || (right != 0 && right\floating = 3)

@@ -11,13 +11,22 @@ immutable:
             arena :@KernelArena
             type :@KernelLmx
             return: @char
-            # the module of the library whose methods are the operations of the TYPE; 0 where they are C's. A program that writes no such TYPE is asked one word
+            # the module of the library whose methods are the operations of the TYPE; 0 where they are C's
             module:
-                if: type = 0 || ((cast: (@KernelRootFields) arena\root\storage))\decimal_written = 0
+                if: type = 0
                     return: 0
                 if: Types\arena_type_to_int\decimal_cell(arena type) != 0
                     return: "Decimal"
                 return: 0
+        ---
+        state_rule_to_int:
+            state :@InterpreterState
+            rule :@char
+            return: int
+            # why the library did not do it: these words stand, whatever the place that asked says after them
+            refuse:
+                state\library_rule := rule
+                return: Interpreter\state_rule_to_int\refuse(state rule)
         ---
         path_to_ref_row:
             path :@char
@@ -55,7 +64,7 @@ immutable:
                 c.snprintf(@path[0] 128U "%s\\%s\\%s" module group method)
                 row :@KernelNativeRow InterpreterNumbers\path_to_ref_row\ready(@path[0])
                 if: row = 0
-                    return: Interpreter\state_rule_to_int\refuse(state "the library of this method is not among the components of the build (packages: numbers): Decimal")
+                    return: InterpreterNumbers\state_rule_to_int\refuse(state "the library of this method is not among the components of the build (packages: numbers): Decimal")
                 thunks :@@ (cast: (@@) c.lm_native_thunks)
                 thunk_count :size_t ((cast: (@size_t) c.lm_native_thunk_count))@
                 own :@KernelNativeRow (cast: (@KernelNativeRow) c.lm_program_rows)
@@ -66,7 +75,7 @@ immutable:
                 failed :[64]byte
                 graph :@KernelLmx Thread\item_to_ref_lmx\graph(Thread\ref_lmx\current())
                 if: Calls\row_thunks_count_actuals_result_failure_graph\call(row thunks thunk_count actuals result (cast: (@) @failed[0]) (cast: (@) graph)) != 0
-                    return: Interpreter\state_rule_to_int\refuse(state "a method of a library of numbers could not be called")
+                    return: InterpreterNumbers\state_rule_to_int\refuse(state "a method of a library of numbers could not be called")
                 return: Interpreter\flows\next
         ---
         state_type_value_to_int:
@@ -84,7 +93,7 @@ immutable:
                 actuals :[2]@
                 if: value\type = 0
                     if: value\state != Static\states\known
-                        return: Interpreter\state_rule_to_int\refuse(state "the call of a method whose group describes no result gives no value")
+                        return: InterpreterNumbers\state_rule_to_int\refuse(state "the call of a method whose group describes no result gives no value")
                     # the digits, as the exact value has them
                     numeral :[64]char
                     sign :@char ""
@@ -103,7 +112,7 @@ immutable:
                         return: flow
                     return: InterpreterNumbers\type_cell_value_to_int\held(type @made[0] value)
                 if: value\type != Types\arena_to_ref_lmx\integer(arena) || value\floating != 0
-                    return: Interpreter\state_rule_to_int\refuse(state "no row of the conversion table for these TYPEs: decimal")
+                    return: InterpreterNumbers\state_rule_to_int\refuse(state "no row of the conversion table for these TYPEs: decimal")
                 whole :int (cast: (int) value\magnitude)
                 if: value\negative != 0
                     whole := (cast: (int) (0LL - (cast: (longlong) value\magnitude)))
@@ -190,7 +199,7 @@ immutable:
                             method := "greater_or_equal"
                         named := 1
                 if: method = 0
-                    return: Interpreter\state_rule_to_int\refuse(state "no row for this sign and these TYPEs: decimal")
+                    return: InterpreterNumbers\state_rule_to_int\refuse(state "no row for this sign and these TYPEs: decimal")
                 flow :int InterpreterNumbers\state_type_value_to_int\placed(state type left)
                 if: flow = Interpreter\flows\next && right != 0
                     flow := InterpreterNumbers\state_type_value_to_int\placed(state type right)
@@ -248,7 +257,14 @@ immutable:
             # the methods reached; 0, or 1 where memory is short
             reached:
                 arena :@KernelArena state\arena
-                if: ((cast: (@KernelRootFields) arena\root\storage))\decimal_written = 0 || Walk\state_text_text_text_to_ref_lmx\library(state "Decimal" "left_right_to_decimal" "add") = 0
+                if: ((cast: (@KernelRootFields) arena\root\storage))\decimal_written = 0
+                    return: 0
+                # the library is looked for from the method whose text is written, and none is yet: the root stands for it
+                kept_method :@KernelLmx state\method
+                state\method := root
+                there :@KernelLmx Walk\state_text_text_text_to_ref_lmx\library(state "Decimal" "left_right_to_decimal" "add")
+                state\method := kept_method
+                if: there = 0
                     return: 0
                 cells :@@ (cast: (@@) root\storage)
                 at :size_t arena\system_end
@@ -260,6 +276,7 @@ immutable:
                 if: written = 0
                     return: 0
                 kept :@KernelLmx state\callee
+                state\method := root
                 pairs :[26]@char ["left_right_to_decimal" "add" "left_right_to_decimal" "subtract" "left_right_to_decimal" "multiply" "left_right_to_decimal" "divide" "left_right_to_int" "less" "left_right_to_int" "equal" "left_right_to_int" "not_equal" "left_right_to_int" "less_or_equal" "left_right_to_int" "greater" "left_right_to_int" "greater_or_equal" "int_to_decimal" "from" "text_to_decimal" "from" "value_to_decimal" "negate"]
                 pair :size_t 0U
                 while: pair < 26U
@@ -267,8 +284,10 @@ immutable:
                     if: method != 0
                         state\callee := method
                         if: Walk\state_to_int\reached(state) != 0
+                            state\method := kept_method
                             return: 1
                     pair := pair + 2U
                 state\callee := kept
+                state\method := kept_method
                 return: 0
     end: InterpreterNumbers

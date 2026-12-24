@@ -1,0 +1,25 @@
+# THE SAME PROGRAM WITH NO PACKAGE OF NUMBERS in its recipe: what computes a decimal is refused by the library's name, and the program goes on
+Bare:
+    good :int 0
+    one:
+        sum:
+            d :decimal 0.5
+            if: d + 1 = 1.5
+                Bare\good := 100
+        after:
+            Bare\good := Bare\good + 1
+Counted:
+    n :int 0
+    return: int
+    go:
+        me :@ Thread.ref_lmx\current()
+        Counted\n := Counted\n + 1
+        if: Counted\n = 1
+            post:
+                ask:
+                    me\Bare\one\sum()
+                    me\Bare\one\after()
+        if: Counted\n < 12
+            sys.endturn()
+        return: (cast: (int) (Bare\good != 1))
+Counted\go()

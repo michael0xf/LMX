@@ -90,16 +90,11 @@ immutable:
                         Names\arena_row_to_int\spelling(arena found)
                         return: 0
                     if: free != 0
-                        made :@KernelLmx Records\arena_description_parent_count\create(arena Types\arena_to_ref_lmx\structure(arena) arena\root sizeof(KernelAssociationFields) / sizeof(@))
+                        made :@KernelLmx Records\arena_association\row(arena arena\root address (roots\names)@)
                         if: made = 0
                             return: 1
                         made_fields :@KernelAssociationFields (cast: (@KernelAssociationFields) made\storage)
-                        made_previous :@ (roots\names)@
-                        made_fields\key := (cast: (@@) Records\arena_description_source\write(arena Types\arena_to_ref_lmx\pointer(arena) @address))
                         made_fields\value := record
-                        made_fields\next := (cast: (@@) Records\arena_description_source\write(arena Types\arena_to_ref_lmx\pointer(arena) @made_previous))
-                        if: made_fields\key = 0 || made_fields\next = 0
-                            return: 1
                         (roots\names)@ := made
                         table\slots[2U * at] := address
                         table\slots[2U * at + 1U] := made
@@ -114,16 +109,11 @@ immutable:
                     # a row that now holds a spelling is found by its text as well (a table already made keeps the row it has)
                     Names\arena_row_to_int\put(arena row)
                     return: 0
-                row := Records\arena_description_parent_count\create(arena Types\arena_to_ref_lmx\structure(arena) arena\root sizeof(KernelAssociationFields) / sizeof(@))
+                row := Records\arena_association\row(arena arena\root address (roots\names)@)
                 if: row = 0
                     return: 1
                 fields :@KernelAssociationFields (cast: (@KernelAssociationFields) row\storage)
-                previous :@ (roots\names)@
-                fields\key := (cast: (@@) Records\arena_description_source\write(arena Types\arena_to_ref_lmx\pointer(arena) @address))
                 fields\value := record
-                fields\next := (cast: (@@) Records\arena_description_source\write(arena Types\arena_to_ref_lmx\pointer(arena) @previous))
-                if: fields\key = 0 || fields\next = 0
-                    return: 1
                 (roots\names)@ := row
                 Names\arena_row_to_int\put(arena row)
                 return: 0

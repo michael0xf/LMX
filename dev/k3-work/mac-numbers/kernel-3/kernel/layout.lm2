@@ -781,10 +781,18 @@ immutable:
             slots :@@
             labels :@@
             count :size_t, room :size_t
+            # what the list was read from: the print of the cells, and that of their names, with the count of the names bound in the arena when it was taken; and the age of the run at which
+            # both were last found to stand
+            binds :size_t
+            print :ulonglong
+            named :ulonglong
+            age :size_t
         InterpreterState:
             arena :@KernelArena
             # why a library of numbers refused, 0 where none did (kernel/interpreter_numbers.lm2)
             library_rule :@char
+            # how many calls of machine code have come back: each may have changed the graph (Interpreter state_heads_to_int aged)
+            age :size_t
             # the top of the graph of the Thread that began this run: a program may make another Thread current, and its text stays its own (Interpreter owned)
             own_top :@KernelLmx
             heads :@InterpreterHead
@@ -1135,6 +1143,8 @@ immutable:
             # the methods a letter may name (`sys.thread(@S)`): `letters` once some were reached for that alone, `no_letters` in the second walk, which reaches none
             letters :int
             no_letters :int
+            # 1 while the path to a callee's owner is written into the mark of a call: the kernel's read that the path calls is marked with no path of its own
+            owner_marking :int
             # THE CALLER'S SIDE OF A PIECE (Walk state_slot_indent_text_to_int_piece): the statement being written; the actual of it that is a piece (0: none) and its number in the
             # unit; the pieces written so far, each the text of a group of its own that the unit places after the methods
             piece_statement :@@
@@ -1142,6 +1152,9 @@ immutable:
             piece_call_count :size_t
             # 1 where the piece just written names the graph pointer
             piece_graph :int
+            # the body of a piece that declares, and the group beside it that declares what the call hands over
+            piece_body :@KernelLmx
+            piece_also :@KernelLmx
             # the pieces of a statement: the call, receiver and record number of each; the statement being written, and the nested calls marked in its text
             piece_root :@@
             piece_frames :@@

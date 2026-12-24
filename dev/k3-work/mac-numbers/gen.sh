@@ -11,7 +11,7 @@ TCC=${TCC:-$HOME/.local/opt/lmx-tcc-mac/bin/tcc}
 mkdir -p "$OUT/sources" "$OUT/1" "$OUT/2" "$OUT/3" "$OUT/4" || exit 2
 OUT=$(cd "$OUT" && pwd)
 SHIM=$(pwd)/dev/k3-work/mac/mac_shim.h
-cp -R lmx-dev/kernel-3/. "$OUT/sources/" || exit 2
+cp -R "${KSNAP:-lmx-dev/kernel-3}/." "$OUT/sources/" || exit 2
 [ ! -d "$MINE/kernel-3" ] || cp -R "$MINE/kernel-3/." "$OUT/sources/" || exit 2
 
 build() {  # <the C> <the binary>; macOS has no libatomic: the atomic functions are in TinyCC's own libtcc1

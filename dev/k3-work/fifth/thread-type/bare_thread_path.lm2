@@ -1,0 +1,6 @@
+# slice 4: `Thread` is a TYPE the language gives a program; the kernel's group of methods is reached by the dot, never by the bare path
+BareThreadPath:
+    return: int
+    run:
+        n :int Thread\status\ok
+        return: n

@@ -1,0 +1,36 @@
+--- /c/Nyasha_Planet/worktrees/join182/lmx-dev/kernel-3/kernel/walk.lm2	2026-12-24 05:15:29.964717800 -0300
++++ dev/k3-work/fifth/thread-type/walk-join182.lm2	2026-12-24 05:35:13.084080100 -0300
+@@ -3915,8 +3915,11 @@
+                 marks :size_t 0U
+                 while: marks < length(given) && word_chars[marks] = '@'
+                     marks := marks + 1U
+-                if: marks > 0U && marks < length(given) && Walk\state_kernel_word_to_int\hides(state Names\arena_bytes_count\intern(state\arena word_chars + marks length(given) - marks)) != 0
+-                    return: 1
++                if: marks > 0U && marks < length(given)
++                    typed_word :@KernelLmx Names\arena_bytes_count\intern(state\arena word_chars + marks length(given) - marks)
++                    # `Thread` and `Message` behind `@` are TYPE names the language gives every program
++                    if: Walk\lmx_text_to_int\among(typed_word "Thread Message") = 0 && Walk\state_kernel_word_to_int\hides(state typed_word) != 0
++                        return: 1
+                 return: Walk\state_word_to_int\undeclared(state given)
+         ---
+         # whether a word is held by no declaration, method, group, TYPE or door of the graph (LMX_semantics: a position that needs a typed value and a word that gives none, WALK-NOTES-20261222.md, section 11)
+@@ -10330,7 +10333,7 @@
+                         return: own
+                 # A PROGRAM SEES NO KERNEL NAME BARE (slice 4): a Structure of the kernel's root is reached by the dot, `K.member`; bare it is not declared. `layout`
+                 # `sys`, the modifiers and the other words of the root are the language's own for every program
+-                if: first != 0 && state\twice = 0 && state\named = 1 && holder\parent = 0 && state\arena\system_end != 0U && Walk\state_to_int\system_method(state) = 0 && !(state\method != 0 && state\method\parent = 0 && state\index < state\arena\system_end) && Walk\lmx_text_to_int\among(name "layout sys tls prototype include import end os external") = 0 && Modifiers\arena_name_to_int\modifier(state\arena name) = 0
++                if: first != 0 && state\twice = 0 && state\named = 1 && holder\parent = 0 && state\arena\system_end != 0U && Walk\state_to_int\system_method(state) = 0 && !(state\method != 0 && state\method\parent = 0 && state\index < state\arena\system_end) && Walk\lmx_text_to_int\among(name "layout sys tls prototype include import end os external Thread Message") = 0 && Modifiers\arena_name_to_int\modifier(state\arena name) = 0
+                     if: Walk\state_kernel_to_int\holds(state holder first) != 0
+                         state\named := 0
+                         state\twice := 0
+@@ -11034,6 +11037,10 @@
+                             return: 0
+                         if: current = 0
+                             current := Walk\state_name_to_ref_lmx\structure(state part)
++                            # `Thread\…` and `Message\…` in a program: the names are the language's TYPEs, the kernel's groups of methods are reached by the dot
++                            if: current != 0 && Walk\lmx_text_to_int\among(part "Thread Message") != 0 && Walk\state_kernel_word_to_int\hides(state part) != 0
++                                state\named := 0
++                                return: 0
+                         else:
+                             current := Walk\state_holder_name_to_ref_lmx\level(state current part)
+                             if: state\named != 1

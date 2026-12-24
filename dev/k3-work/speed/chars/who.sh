@@ -1,0 +1,2 @@
+R=/mnt/c/Nyasha_Planet/LMX; D=/tmp/k3-speed-ch; rm -rf $D; mkdir -p $D; ulimit -s 524288; TCC=/home/mtk/.local/opt/lmx-tcc-jammy/root; G=/tmp/k3-coder-fast-j200/generations/b/3
+for f in Text_value_is_line_break Text_value_is_word_byte; do python3 -I $R/dev/k3-work/speed/chars/sites.py $G/lmx.c $D/c.c $f && $TCC/usr/bin/tcc -B$TCC/usr/lib/x86_64-linux-gnu/tcc -D_GNU_SOURCE -pthread -o $D/c $D/c.c /usr/lib/x86_64-linux-gnu/libatomic.so.1.2.0 || exit 1; cp $G/lmx.lmx $D/c.lmx; echo "== $f"; $D/c >/dev/null 2>$D/e; grep ^from $D/e | sort -k2 -rn | head -7; done

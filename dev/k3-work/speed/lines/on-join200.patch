@@ -1,0 +1,23 @@
+--- a/lmx-dev/kernel-3/kernel/scan.lm2
++++ b/lmx-dev/kernel-3/kernel/scan.lm2
+@@ -101,7 +101,8 @@
+             # the end of the physical line that holds start
+             find_physical_line_end:
+                 i :size_t start
+-                while: i < end_index && Text\value\is_line_break(text[i]) = 0
++                # the two bytes of Text value is_line_break, written out: this loop and the closer's (reader.lm2) read most bytes of a source
++                while: i < end_index && text[i] != '\n' && text[i] != '\r'
+                     i := i + 1U
+                 return: i
+             # the length of the series of the byte at start
+--- a/lmx-dev/kernel-3/kernel/reader.lm2
++++ b/lmx-dev/kernel-3/kernel/reader.lm2
+@@ -3127,7 +3127,7 @@
+                 if: text[at] = '('
+                     sign := ')'
+                 size_t: depth := 0U, j := at
+-                while: j < stop && Text\value\is_line_break(text[j]) = 0
++                while: j < stop && text[j] != '\n' && text[j] != '\r'
+                     # a bracket inside a quoted text or an exact name closes nothing
+                     if: text[j] = '"' || text[j] = '\'' || text[j] = '`'
+                         quoted_past :size_t Reader\state_at_stop_to_size_t\quoted_end(state j stop)

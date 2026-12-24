@@ -193,16 +193,24 @@ immutable:
                 if: sealing != 0
                     roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
                     older :@ (roots\names)@
+                    older_native :@ (roots\native)@
                     # the tables are made again inside the run, so that they lie in the sealed chain with the kernel's rows
                     (roots\names_index)@ := 0
                     (roots\spellings_index)@ := 0
                     kernel :@KernelLmx L1Graph\arena_bytes_count_refusal\read(arena text split @refusal)
+                    # the native rows of the kernel's methods, by the kernel's own list; the program's are bound at `begin`
+                    if: kernel != 0
+                        NativeRows\arena_root_from_to_to_int\bound(arena kernel 0U length(kernel) arena\system_end)
                     made_names :@KernelNameIndex Names\arena_to_ref_name_index\addresses(arena)
                     made_spellings :@KernelNameIndex Names\arena_to_ref_name_index\spellings(arena)
                     Retention\arena_to_int\close(arena)
                     if: (roots\names)@ != older
                         arena\rows_sealed := (roots\names)@
                         arena\rows_older := older
+                        if: (roots\native)@ != older_native
+                            arena\natives_sealed := (roots\native)@
+                            arena\natives_older := older_native
+                            (roots\native_index)@ := 0
                         arena\kernel_names := (cast: (@) made_names)
                         arena\kernel_spellings := (cast: (@) made_spellings)
                         (roots\names_index)@ := 0
@@ -347,7 +355,10 @@ immutable:
                 system_items :size_t arena\system_end
                 # main said it for the binding alone: a source translated in this arena later has no system cells (sys.translate, walk.lm2)
                 arena\system_end := 0U
-                NativeRows\arena_root_from_to_to_int\bound(arena root 0U length(root) system_items)
+                bound_already :size_t 0U
+                if: arena\natives_sealed != 0
+                    bound_already := arena\kernel_end
+                NativeRows\arena_root_from_to_to_int\bound(arena root bound_already length(root) system_items)
                 return: thread
             ---
     end: Stub

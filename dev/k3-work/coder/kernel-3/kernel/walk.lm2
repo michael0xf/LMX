@@ -2109,169 +2109,6 @@ immutable:
         # раскрытия, потом присваивание -- без каких-либо доп запретов и костылей»). Both sides are unfolded to places and values: a group gives its members, a bare name of a declared Structure the fields of
         # its group, and a member that is itself one of these unfolds again. Every value is obtained and held in a temporary of its place's TYPE before the first store (the section: «It obtains and retains
         # every demanded RHS value, then checks count, shape and admission before the first store»); the places are then written in order, by their position and never by their names
-        state_group_cell_to_ref_lmx:
-            state :@WalkState
-            method :@KernelLmx
-            slot :@@
-            return: @KernelLmx
-            # the TYPE of one cell of a returned group, asked in the scope of the method that returns it (the caller and that method's own writing read the same answer); 0 where none is told
-            typed:
-                shown :@WalkType Walk\state_to_ref_type\cell(state)
-                if: shown = 0
-                    return: 0
-                kept_method :@KernelLmx state\method
-                kept_group :@KernelLmx state\group
-                kept_list :@KernelLmx state\list
-                kept_index :size_t state\index
-                state\method := method
-                state\group := Walk\method_group_to_ref_lmx\of(state method)
-                # the names of that method's own statements are declared there: all of them stand before its `return`
-                state\list := method
-                state\index := length(method)
-                outcome :int Walk\state_slot_out_to_int\type(state slot shown)
-                state\method := kept_method
-                state\group := kept_group
-                state\list := kept_list
-                state\index := kept_index
-                state\top := state\top - 1U
-                if: outcome != 0
-                    return: 0
-                return: shown\type
-        ---
-        state_group_maker_to_ref_byte:
-            state :@WalkState
-            type :@KernelLmx
-            return: @char
-            # the maker of a record of a value of this TYPE (RuntimeRecords); 0 where a returned group of it is not written yet
-            name:
-                arena :@KernelArena state\arena
-                if: type = 0
-                    return: 0
-                if: type = Literal\arena_spelled\system(arena "int")
-                    return: "arena_value_to_ref_int"
-                if: type = Literal\arena_spelled\system(arena "uint")
-                    return: "arena_value_to_ref_uint"
-                if: type = Literal\arena_spelled\system(arena "ulong")
-                    return: "arena_value_to_ref_ulong"
-                if: type = Literal\arena_spelled\system(arena "size_t")
-                    return: "arena_value_to_ref_size_t"
-                return: 0
-        ---
-        state_group_return_text_to_int:
-            state :@WalkState
-            inner :@@
-            indent :size_t
-            text :@LowerText
-            return: int
-            # `return: (x y …)`: one Structure made when the expression is evaluated, a record a cell, handed over by reference (LMX_semantics :1270, :1886)
-            written:
-                arena :@KernelArena state\arena
-                group :@KernelLmx (cast: (@KernelLmx) inner@)
-                cells :@@ (cast: (@@) group\storage)
-                state\heads_serial := state\heads_serial + 1U
-                serial :size_t state\heads_serial
-                made_call :@KernelLmx Walk\state_text_text_text_to_ref_lmx\library(state "RuntimeRecords" "arena_parent_count" "create_shape")
-                arena_get :@KernelLmx Walk\state_text_text_text_to_ref_lmx\library(state "Thread" "item_to_ref_KernelArena" "arena")
-                current_get :@KernelLmx Walk\state_text_text_text_to_ref_lmx\library(state "Thread" "ref_lmx" "current")
-                if: made_call = 0 || arena_get = 0 || current_get = 0
-                    return: Walk\state_form_to_int\note(state "a returned group in a program without the Thread library")
-                kept_to :@KernelLmx state\callee
-                LowerOut\text_count_to_int\spaces(text indent)
-                if: LowerOut\text_word_to_int\add(text "lm_g") != 0 || LowerOut\text_number_to_int\write(text serial) != 0 || LowerOut\text_word_to_int\add(text " :@KernelLmx ") != 0
-                    return: 2
-                state\callee := made_call
-                if: Walk\state_slot_text_to_int\named_path(state 0 text) != 0 || LowerOut\text_char_to_int\put(text '(') != 0
-                    return: 2
-                state\callee := arena_get
-                if: Walk\state_slot_text_to_int\named_path(state 0 text) != 0 || LowerOut\text_char_to_int\put(text '(') != 0
-                    return: 2
-                state\callee := current_get
-                if: Walk\state_slot_text_to_int\named_path(state 0 text) != 0 || LowerOut\text_word_to_int\add(text "()), 0, ") != 0 || LowerOut\text_number_to_int\write(text length(group)) != 0 || LowerOut\text_word_to_int\add(text "U)\n") != 0
-                    return: 2
-                at :size_t 0U
-                while: at < length(group)
-                    type :@KernelLmx Walk\state_group_cell_to_ref_lmx\typed(state state\method cells + at)
-                    maker_name :@char Walk\state_group_maker_to_ref_byte\name(state type)
-                    if: maker_name = 0
-                        state\wanted := 0
-                        return: Walk\state_form_to_int\note(state "a returned group with a value of this TYPE")
-                    maker :@KernelLmx Walk\state_text_text_text_to_ref_lmx\library(state "RuntimeRecords" maker_name "make")
-                    if: maker = 0
-                        return: Walk\state_form_to_int\note(state "a returned group in a program without the Thread library")
-                    LowerOut\text_count_to_int\spaces(text indent)
-                    if: LowerOut\text_word_to_int\add(text "((cast: (@@) lm_g") != 0 || LowerOut\text_number_to_int\write(text serial) != 0 || LowerOut\text_word_to_int\add(text "\\storage))[") != 0 || LowerOut\text_number_to_int\write(text at) != 0 || LowerOut\text_word_to_int\add(text "U] := (cast: (@) ") != 0
-                        return: 2
-                    state\callee := maker
-                    if: Walk\state_slot_text_to_int\named_path(state 0 text) != 0 || LowerOut\text_char_to_int\put(text '(') != 0
-                        return: 2
-                    state\callee := arena_get
-                    if: Walk\state_slot_text_to_int\named_path(state 0 text) != 0 || LowerOut\text_char_to_int\put(text '(') != 0
-                        return: 2
-                    state\callee := current_get
-                    if: Walk\state_slot_text_to_int\named_path(state 0 text) != 0 || LowerOut\text_word_to_int\add(text "()), ") != 0
-                        return: 2
-                    state\callee := kept_to
-                    part :int Walk\state_slot_indent_text_to_int\expression(state cells + at indent text)
-                    if: part != 0
-                        return: part
-                    if: LowerOut\text_word_to_int\add(text "))\n") != 0
-                        return: 2
-                    at := at + 1U
-                state\callee := kept_to
-                LowerOut\text_count_to_int\spaces(text indent)
-                if: LowerOut\text_word_to_int\add(text "return: lm_g") != 0 || LowerOut\text_number_to_int\write(text serial) != 0 || LowerOut\text_char_to_int\put(text '\n') != 0
-                    return: 2
-                return: 0
-        ---
-        state_group_assign_text_to_int:
-            state :@WalkState
-            cell :@@
-            answering :@KernelLmx
-            returned :@KernelLmx
-            places :size_t
-            indent :size_t
-            text :@LowerText
-            return: int
-            # `(a b c) := f()`: the result is kept, its cells are counted against the places and each TYPE is told (in the scope of the method that returns) before the first store; then read by position
-            assigned:
-                arena :@KernelArena state\arena
-                if: length(returned) != places
-                    return: Walk\state_rule_to_int\refuse(state "the two sides of a group assignment have different numbers of places (html #group-assign: count is checked before the first store)")
-                slots :@@ (cast: (@@) Memory\count_size\allocate(places * 2U sizeof(@)))
-                if: slots = 0
-                    return: 2
-                filled :size_t 0U
-                counted :int Walk\state_many_slot_to_int\unfolded(state cell slots @filled)
-                if: counted != 0
-                    return: counted
-                cells :@@ (cast: (@@) returned\storage)
-                state\heads_serial := state\heads_serial + 1U
-                serial :size_t state\heads_serial
-                LowerOut\text_count_to_int\spaces(text indent)
-                if: LowerOut\text_word_to_int\add(text "lm_g") != 0 || LowerOut\text_number_to_int\write(text serial) != 0 || LowerOut\text_word_to_int\add(text " :@KernelLmx ") != 0
-                    return: 2
-                state\callee := 0
-                called :int Walk\state_slot_indent_text_to_int\expression(state cell + 1U indent text)
-                if: called != 0
-                    return: called
-                if: LowerOut\text_char_to_int\put(text '\n') != 0
-                    return: 2
-                at :size_t 0U
-                while: at < places
-                    place :@@ (cast: (@@) slots[at])
-                    type :@KernelLmx Walk\state_group_cell_to_ref_lmx\typed(state answering cells + at)
-                    into :@KernelLmx Walk\state_group_cell_to_ref_lmx\typed(state state\method place)
-                    if: type = 0 || type != into || Walk\state_group_maker_to_ref_byte\name(state type) = 0
-                        return: Walk\state_form_to_int\note(state "a returned group into a place of another TYPE")
-                    LowerOut\text_count_to_int\spaces(text indent)
-                    put :int Walk\state_slot_indent_text_to_int\expression(state place indent text)
-                    if: put != 0
-                        return: put
-                    if: LowerOut\text_word_to_int\add(text " := ((cast: (@") != 0 || Walk\state_model_text_to_int\spelled(state type text) != 0 || LowerOut\text_word_to_int\add(text ") ((cast: (@@) lm_g") != 0 || LowerOut\text_number_to_int\write(text serial) != 0 || LowerOut\text_word_to_int\add(text "\\storage))[") != 0 || LowerOut\text_number_to_int\write(text at) != 0 || LowerOut\text_word_to_int\add(text "U]))@\n") != 0
-                        return: 2
-                    at := at + 1U
-                return: 0
-        ---
         state_many_text_to_int:
             state :@WalkState
             cell :@@
@@ -2308,8 +2145,7 @@ immutable:
                                 if: Printer\arena_place\field(arena statements + statement_at) = Printer\field\frame && Names\arena_slot\lookup(arena statements + statement_at) != 0 && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena statements + statement_at) "return") != 0
                                     answer_frame :@KernelLmx (cast: (@KernelLmx) (statements + statement_at)@)
                                     if: length(answer_frame) = 1U && Printer\arena_place\field(arena (cast: (@@) answer_frame\storage)) = Printer\field\group
-                                        returned :@KernelLmx (cast: (@KernelLmx) (cast: (@@) answer_frame\storage)@)
-                                        return: Walk\state_group_assign_text_to_int\assigned(state cell answering returned places indent text)
+                                        return: Walk\state_form_to_int\note(state "a group returned by a call, assigned to a group")
                                 statement_at := statement_at + 1U
                     return: Walk\state_rule_to_int\refuse(state "the two sides of a group assignment have different numbers of places (html #group-assign: count is checked before the first store)")
                 if: places = 0U
@@ -6927,9 +6763,6 @@ immutable:
                     # refused with its name until that storage is built. The address of an element of heap storage (`@slots[i]`) or a field through a pointer is no such case
                     # a result that is an Array is returned as its descriptor in the arena of the Thread: the receiver copies the elements (LMX_blog/2026-12-02-arrays-lmx-link.md). A written list is
                     # built as a local Array first
-                    if: length(body) = 1U && state\method != 0 && Walk\state_to_int\system_method(state) = 0 && Printer\arena_place\field(arena inner) = Printer\field\group && length((cast: (@KernelLmx) inner@)) > 1U
-                        state\ret_done := 1
-                        return: Walk\state_group_return_text_to_int\written(state inner indent text)
                     if: length(body) = 1U && state\group != 0
                         result_listed :@KernelLmx Walk\state_array_of_to_ref_lmx\result(state (cast: (@@) state\group))
                         if: result_listed != 0

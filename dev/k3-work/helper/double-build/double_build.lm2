@@ -1,0 +1,464 @@
+include: "<stddef.h>"
+
+# helper, 24 December 2026: THE DOUBLE BUILD. Opus's design (one process; per program a fresh arena), fable_pc's additions (the kinds of
+# the cells of each build, the settled count of continued, the kernel's cells that a program changed, the named cells x, worker and letter),
+# and Opus's measure (the copy of builder.lm2 in double-build/measure/ prints one MEASURE line when owed or aimed finds its target among the
+# kernel's cells: it needs arena\kernel_end, which this driver sets to the kernel's length before the program is built upon it).
+# The printer is not asked of two kinds of cell, which the driver counts apart: kind 16, a cell with NO value (a declared pointer that the builder
+# binds later: `name :@T 0`); kind 17, a cell whose content is a small integer below 65536 and not a record (the printer's memo path reads the
+# TYPE of its content: Records value type_of, which dereferences content minus 8). Both crashed the first runs: the printer read them as records.
+# Per program, in a fresh arena: (1) the program alone on an empty root, before any kernel name is in the arena, with the kinds of its cells;
+# the controls (the same text built again: alike; the text with one value changed: differs); (2) the kernel built from its text, with the
+# kinds of its cells before the program; (3) the program continued upon the kernel's root: the settled count, the kernel's cells that changed,
+# the kinds of the program's cells upon the kernel; (4) pair's comparer (Pair\arena_left_right_rules\equal) on the program's range against (1).
+# Nothing is translated or compiled here. The kernel's root is built again for each program: a program's build can change the kernel's cells.
+# Entry: DoubleBuild\kernel\run. Environment: LMX_KERNEL_TEST_ROOT names the folder that holds kernel_all.lm2 (the kernel's text), jobs.txt (one
+# program text a line, relative to the folder; a line that starts with # is passed over) and the probe text of DOUBLE_BUILD_PROBE (a path, optional).
+# Exit: 0 where every program is alike; 1 where one differs or is refused; 2 where there is no root, no kernel text or no list; 3 where memory is short.
+DoubleBuild:
+    import: @layout
+    kernel:
+        return: int
+        run:
+            root :@char Platform\name\environment("LMX_KERNEL_TEST_ROOT")
+            if: root = 0
+                Platform\text\line("DoubleBuild: no root in LMX_KERNEL_TEST_ROOT")
+                return: 2
+            return: DoubleBuild\lists\run(root)
+    ---
+    lists:
+        root :@char
+        return: int
+        run:
+            kcount :size_t 0U
+            kernel :@char TestFile\root_path_out_count\read(root, "kernel_all.lm2", @kcount)
+            if: kernel = 0
+                Platform\text\line("DoubleBuild: no kernel_all.lm2 under the root")
+                return: 2
+            jcount :size_t 0U
+            jobs :@char TestFile\root_path_out_count\read(root, "jobs.txt", @jcount)
+            if: jobs = 0
+                Platform\text\line("DoubleBuild: no jobs.txt under the root")
+                return: 2
+            outcome :int 0
+            at :size_t 0U
+            while: at < jcount
+                stop :size_t at
+                while: stop < jcount && jobs[stop] != '\n'
+                    stop := stop + 1U
+                if: stop > at && jobs[at] != '#'
+                    path :@char (cast: (@char) Memory\count_size\allocate(stop - at + 1U, 1U))
+                    if: path = 0
+                        return: 3
+                    Memory\destination_source_count\copy(path, jobs + at, stop - at)
+                    path[stop - at] := 0
+                    verdict :int DoubleBuild\job\run(root, path, kernel, kcount)
+                    Memory\address\free(path)
+                    if: verdict = 3
+                        return: 3
+                    if: verdict != 0
+                        outcome := 1
+                at := stop + 1U
+            Memory\address\free(jobs)
+            Memory\address\free(kernel)
+            return: outcome
+    ---
+    job:
+        root :@char
+        path :@char
+        kernel :@char
+        kcount :size_t
+        return: int
+        run:
+            pcount :size_t 0U
+            text :@char TestFile\root_path_out_count\read(root, path, @pcount)
+            Platform\text\line("@@ program")
+            Platform\text\line(path)
+            if: text = 0
+                Platform\text\line("refused: the program is not under the root")
+                return: 1
+            arena :@KernelArena Arena\chunk_size\create(4096U)
+            if: arena = 0 || Types\arena_to_int\start(arena) != 0
+                return: 3
+            # (1) the program alone, on an empty root, built before the kernel: the arena holds no kernel name yet
+            alone_doc :@P0Document Reader\arena_source_count\read(arena, text, pcount)
+            if: alone_doc = 0
+                return: 3
+            if: alone_doc\code != 0
+                Platform\text\line("refused alone by the Reader:")
+                Platform\text\line(alone_doc\message)
+                return: 1
+            alone :@KernelLmx alone_doc\root
+            if: Builder\arena_root\graph(arena, alone) != 0
+                Platform\text\line("refused alone by the Builder")
+                return: 1
+            alone_count :size_t length(alone)
+            alone_cells :@@ (cast: (@@) alone\storage)
+            Platform\text_code\line("PROGRAM_CELLS_ALONE", (cast: (int) alone_count))
+            alone_counts :@size_t (cast: (@size_t) Memory\count_size\allocate(18U, sizeof(size_t)))
+            if: alone_counts = 0
+                return: 3
+            k :size_t 0U
+            while: k < 18U
+                alone_counts[k] := 0U
+                k := k + 1U
+            DoubleBuild\kinds\walk(arena, 0, alone_cells, alone_count, alone_counts, "alone")
+            DoubleBuild\shown\table(alone_counts, "alone")
+            # the controls, built alone in the same arena before the kernel: the same text built again must come out alike, and a probe text
+            # (DOUBLE_BUILD_PROBE: the same program with one value changed) must come out different; the comparer is trusted only after both
+            control_doc :@P0Document Reader\arena_source_count\read(arena, text, pcount)
+            if: control_doc = 0 || control_doc\code != 0
+                return: 3
+            control :@KernelLmx control_doc\root
+            if: Builder\arena_root\graph(arena, control) != 0
+                return: 3
+            control_rules :@int (cast: (@int) Memory\count_size\allocate(4U, sizeof(int)))
+            if: control_rules = 0
+                return: 3
+            control_rules[0] := 0
+            control_rules[1] := 0
+            control_rules[2] := 0
+            control_rules[3] := 0
+            if: Pair\arena_left_right_rules\equal(arena, alone, control, control_rules) != 0
+                Platform\text\line("control self: alike")
+            else:
+                Platform\text\line("control self: DIFFERS")
+            probe_path :@char Platform\name\environment("DOUBLE_BUILD_PROBE")
+            if: probe_path != 0
+                probe_count :size_t 0U
+                probe_text :@char TestFile\root_path_out_count\read(root, probe_path, @probe_count)
+                if: probe_text = 0
+                    Platform\text\line("control probe: the probe text is not under the root")
+                    return: 3
+                probe_doc :@P0Document Reader\arena_source_count\read(arena, probe_text, probe_count)
+                if: probe_doc = 0 || probe_doc\code != 0
+                    Platform\text\line("control probe: refused by the Reader")
+                    return: 3
+                probe_root :@KernelLmx probe_doc\root
+                if: Builder\arena_root\graph(arena, probe_root) != 0
+                    Platform\text\line("control probe: refused by the Builder")
+                    return: 3
+                if: Pair\arena_left_right_rules\equal(arena, alone, probe_root, control_rules) = 0
+                    Platform\text\line("control probe: DIFFERS (as it must)")
+                else:
+                    Platform\text\line("control probe: alike (the comparer missed a changed value)")
+            # (2) the kernel, from its text, in the same arena; its cells before the program are the kinds snapshot
+            kdoc :@P0Document Reader\arena_source_count\read(arena, kernel, kcount)
+            if: kdoc = 0 || kdoc\code != 0
+                Platform\text\line("DoubleBuild: the kernel text is refused by the Reader")
+                return: 3
+            root_k :@KernelLmx kdoc\root
+            if: Builder\arena_root\graph(arena, root_k) != 0
+                Platform\text\line("DoubleBuild: the kernel is refused by the Builder")
+                return: 3
+            old :size_t length(root_k)
+            arena\kernel_end := old
+            pre_cells :@@ (cast: (@@) root_k\storage)
+            pre_kinds :@int (cast: (@int) Memory\count_size\allocate(old + 1U, sizeof(int)))
+            if: pre_kinds = 0
+                return: 3
+            i :size_t 0U
+            while: i < old
+                if: pre_cells[i] = 0
+                    pre_kinds[i] := 16
+                else:
+                    if: (cast: (size_t) pre_cells[i]) < 65536U || (cast: (size_t) pre_cells[i]) >= 140737488355328U
+                        pre_kinds[i] := 17
+                    else:
+                        pre_kinds[i] := Printer\arena_place\field(arena, pre_cells + i)
+                i := i + 1U
+            # (3) the program's text continued upon the kernel's root
+            refusal :@P0Document 0
+            settled :size_t 0U
+            status :int Builder\arena_root_bytes_count_refusal\continued(arena, root_k, text, pcount, @refusal, @settled)
+            if: status = 2
+                Platform\text\line("refused upon the kernel by the Reader:")
+                Platform\text\line(refusal\message)
+                return: 1
+            if: status != 0
+                Platform\text\line("refused upon the kernel by the Builder")
+                return: 1
+            made :size_t length(root_k)
+            post_cells :@@ (cast: (@@) root_k\storage)
+            Platform\text_code\line("KERNEL_CELLS", (cast: (int) old))
+            Platform\text_code\line("PROGRAM_CELLS_UPON_KERNEL", (cast: (int) (made - old)))
+            Platform\text_code\line("SETTLED_OUT", (cast: (int) settled))
+            changed :size_t 0U
+            i := 0U
+            while: i < old
+                now :int 16
+                if: post_cells[i] != 0
+                    if: (cast: (size_t) post_cells[i]) < 65536U || (cast: (size_t) post_cells[i]) >= 140737488355328U
+                        now := 17
+                    else:
+                        now := Printer\arena_place\field(arena, post_cells + i)
+                if: now != pre_kinds[i]
+                    changed := changed + 1U
+                    DoubleBuild\changed\show(arena, root_k, pre_cells, post_cells, i, pre_kinds[i], now, made)
+                i := i + 1U
+            Platform\text_code\line("KERNEL_CELLS_CHANGED", (cast: (int) changed))
+            program_counts :@size_t (cast: (@size_t) Memory\count_size\allocate(18U, sizeof(size_t)))
+            if: program_counts = 0
+                return: 3
+            k := 0U
+            while: k < 18U
+                program_counts[k] := 0U
+                k := k + 1U
+            DoubleBuild\kinds\walk(arena, root_k, post_cells + old, made - old, program_counts, "kernel")
+            DoubleBuild\shown\table(program_counts, "kernel")
+            # (4) the comparer on the program's range of the kernel's root against the program alone
+            rules :@int (cast: (@int) Memory\count_size\allocate(4U, sizeof(int)))
+            if: rules = 0
+                return: 3
+            rules[0] := 0
+            rules[1] := 0
+            rules[2] := 0
+            rules[3] := 0
+            root_k\storage := (cast: (@byte) (post_cells + old))
+            root_k\length := made - old
+            same :int Pair\arena_left_right_rules\equal(arena, root_k, alone, rules)
+            if: same != 0
+                Platform\text\line("alike")
+                Memory\address\free(text)
+                Memory\address\free(rules)
+                return: 0
+            Platform\text\line("differs: the program's cells upon the kernel's root, against the same cells alone:")
+            alone_cells_base :@@ (cast: (@@) alone\storage)
+            cell_at :size_t 0U
+            while: cell_at < alone_count && cell_at < made - old
+                alone\storage := (cast: (@byte) (alone_cells_base + cell_at))
+                alone\length := 1U
+                root_k\storage := (cast: (@byte) (post_cells + old + cell_at))
+                root_k\length := 1U
+                cell_same :int Pair\arena_left_right_rules\equal(arena, root_k, alone, rules)
+                if: cell_same = 0
+                    Platform\text\line("  a top-level cell of the program differs (above: the comparer's first difference)")
+                cell_at := cell_at + 1U
+            Memory\address\free(text)
+            Memory\address\free(rules)
+            return: 1
+    ---
+    kinds:
+        arena :@KernelArena
+        root :@KernelLmx
+        slots :@@
+        count :size_t
+        counts :@size_t
+        label :@char
+        return: int
+        walk:
+            frames :@@ (cast: (@@) Memory\count_size\allocate(64U, sizeof(@)))
+            lens :@size_t (cast: (@size_t) Memory\count_size\allocate(64U, sizeof(size_t)))
+            next :@size_t (cast: (@size_t) Memory\count_size\allocate(64U, sizeof(size_t)))
+            if: frames = 0 || lens = 0 || next = 0
+                return: 1
+            frames[0] := slots
+            lens[0] := count
+            next[0] := 0U
+            depth :size_t 1U
+            visits :size_t 0U
+            while: depth > 0U
+                visits := visits + 1U
+                if: visits > 3000000U
+                    Platform\text\line("@walk capped at 3000000 steps: the rest is not counted")
+                    return: 1
+                d :size_t depth - 1U
+                if: next[d] >= lens[d]
+                    depth := depth - 1U
+                    continue
+                # the cell at index next[d] of the storage at frames[d]: the step is one cell, a pointer of sizeof(@) bytes (frames[d] + n is a BYTE step for @)
+                slot :@@ (cast: (@@) ((cast: (@byte) frames[d]) + next[d] * sizeof(@)))
+                next[d] := next[d] + 1U
+                # a cell with no value is counted apart (kind 16); so is a cell whose content is a small integer, not a record (kind 17)
+                if: slot[0] = 0
+                    counts[16U] := counts[16U] + 1U
+                    continue
+                if: (cast: (size_t) slot[0]) < 65536U || (cast: (size_t) slot[0]) >= 140737488355328U
+                    Platform\text_code\line("@walk content not a record (small, or not a canonical address), high 32 bits", (cast: (int) ((cast: (size_t) slot[0]) >> 32U)))
+                    Platform\text\line(Builder\measure_name\text(Names\arena_slot\lookup(arena, slot)))
+                    counts[17U] := counts[17U] + 1U
+                    continue
+                Platform\text_code\line("@walk kind of slot", (cast: (int) next[d]))
+                kind :int Printer\arena_place\field(arena, slot)
+                Platform\text_code\line("@walk kind is", kind)
+                if: kind >= 0 && kind < 16
+                    counts[(cast: (size_t) kind)] := counts[(cast: (size_t) kind)] + 1U
+                name :@KernelLmx Names\arena_slot\lookup(arena, slot)
+                if: name != 0 && DoubleBuild\wanted\is(name) != 0
+                    DoubleBuild\named\show(arena, root, label, name, kind, slot)
+                value :@byte (cast: (@byte) slot[0])
+                type :@KernelLmx Records\value\type_of(value)
+                if: type != 0 && depth < 64U
+                    fields :@KernelTypeFields (cast: (@KernelTypeFields) type\storage)
+                    if: fields\family = Types\arena_to_ref_lmx\structure(arena)
+                        s :@KernelLmx (cast: (@KernelLmx) slot[0])
+                        frames[depth] := (cast: (@@) s\storage)
+                        lens[depth] := length(s)
+                        next[depth] := 0U
+                        depth := depth + 1U
+            return: 0
+    ---
+    shown:
+        counts :@size_t
+        label :@char
+        return: int
+        table:
+            k :size_t 0U
+            while: k < 18U
+                buf :@char (cast: (@char) Memory\count_size\allocate(256U, 1U))
+                if: buf = 0
+                    return: 1
+                pos :size_t Builder\measure_put\put(buf, 0U, "KIND ")
+                pos := Builder\measure_put\put(buf, pos, label)
+                pos := Builder\measure_put\put(buf, pos, " ")
+                pos := Builder\measure_put\put(buf, pos, DoubleBuild\kindname\text((cast: (int) k)))
+                Platform\text_code\line(buf, (cast: (int) counts[k]))
+                k := k + 1U
+            return: 0
+    ---
+    kindname:
+        code :int
+        return: @char
+        text:
+            if: code = 0
+                return: "atom"
+            if: code = 1
+                return: "literal"
+            if: code = 2
+                return: "skip"
+            if: code = 3
+                return: "comment"
+            if: code = 4
+                return: "record"
+            if: code = 5
+                return: "group"
+            if: code = 6
+                return: "square"
+            if: code = 7
+                return: "mark"
+            if: code = 8
+                return: "string_mark"
+            if: code = 9
+                return: "disabled_group"
+            if: code = 10
+                return: "disabled_square"
+            if: code = 11
+                return: "disabled_mark"
+            if: code = 12
+                return: "depth"
+            if: code = 13
+                return: "frame"
+            if: code = 14
+                return: "declaration"
+            if: code = 15
+                return: "composite"
+            if: code = 16
+                return: "null (no value; not asked of the printer)"
+            if: code = 17
+                return: "small content, not a record (not asked of the printer)"
+            return: "other"
+    ---
+    wanted:
+        name :@KernelLmx
+        return: int
+        is:
+            count :size_t length(name)
+            bytes :@char (cast: (@char) name\storage)
+            if: count = 1U && Memory\left_right_count\compare(bytes, "x", 1U) = 0
+                return: 1
+            if: count = 6U && Memory\left_right_count\compare(bytes, "worker", 6U) = 0
+                return: 1
+            if: count = 6U && Memory\left_right_count\compare(bytes, "letter", 6U) = 0
+                return: 1
+            return: 0
+    ---
+    target:
+        arena :@KernelArena
+        root :@KernelLmx
+        object :@KernelLmx
+        return: @char
+        name:
+            if: root = 0 || object = 0
+                return: "-"
+            cells :@@ (cast: (@@) root\storage)
+            at :size_t 0U
+            while: at < length(root)
+                if: (cast: (@byte) cells[at]) = (cast: (@byte) object)
+                    return: Builder\measure_name\text(Names\arena_slot\lookup(arena, cells + at))
+                at := at + 1U
+            return: "not a cell of the root"
+    ---
+    named:
+        arena :@KernelArena
+        root :@KernelLmx
+        label :@char
+        name :@KernelLmx
+        kind :int
+        slot :@@
+        return: int
+        show:
+            buf :@char (cast: (@char) Memory\count_size\allocate(512U, 1U))
+            if: buf = 0
+                return: 1
+            pos :size_t Builder\measure_put\put(buf, 0U, "NAMED ")
+            pos := Builder\measure_put\put(buf, pos, label)
+            pos := Builder\measure_put\put(buf, pos, " ")
+            pos := Builder\measure_put\put(buf, pos, Builder\measure_name\text(name))
+            Platform\text_code\line(buf, kind)
+            if: kind = 4 && root != 0
+                value :@byte (cast: (@byte) slot[0])
+                type :@KernelLmx Records\value\type_of(value)
+                if: type != 0
+                    fields :@KernelTypeFields (cast: (@KernelTypeFields) type\storage)
+                    tb :@char (cast: (@char) Memory\count_size\allocate(512U, 1U))
+                    if: tb = 0
+                        return: 1
+                    tpos :size_t Builder\measure_put\put(tb, 0U, "  record names the structure ")
+                    if: fields\target != 0
+                        tpos := Builder\measure_put\put(tb, tpos, DoubleBuild\target\name(arena, root, (cast: (@KernelLmx) fields\target[0])))
+                    else:
+                        tpos := Builder\measure_put\put(tb, tpos, "none: the record is of a primitive TYPE")
+                    Platform\text\line(tb)
+            return: 0
+    ---
+    changed:
+        arena :@KernelArena
+        root :@KernelLmx
+        pre_cells :@@
+        post_cells :@@
+        index :size_t
+        before :int
+        after :int
+        made :size_t
+        return: int
+        show:
+            name :@KernelLmx Names\arena_slot\lookup(arena, pre_cells + index)
+            buf :@char (cast: (@char) Memory\count_size\allocate(512U, 1U))
+            if: buf = 0
+                return: 1
+            pos :size_t Builder\measure_put\put(buf, 0U, "KERNEL CHANGED ")
+            pos := Builder\measure_put\put(buf, pos, Builder\measure_name\text(name))
+            Platform\text\line(buf)
+            ab :@char (cast: (@char) Memory\count_size\allocate(256U, 1U))
+            if: ab = 0
+                return: 1
+            apos :size_t Builder\measure_put\put(ab, 0U, "  before ")
+            apos := Builder\measure_put\put(ab, apos, DoubleBuild\kindname\text(before))
+            apos := Builder\measure_put\put(ab, apos, " after ")
+            apos := Builder\measure_put\put(ab, apos, DoubleBuild\kindname\text(after))
+            Platform\text\line(ab)
+            if: after = 4
+                value :@byte (cast: (@byte) post_cells[index])
+                type :@KernelLmx Records\value\type_of(value)
+                if: type != 0
+                    fields :@KernelTypeFields (cast: (@KernelTypeFields) type\storage)
+                    tb :@char (cast: (@char) Memory\count_size\allocate(512U, 1U))
+                    if: tb = 0
+                        return: 1
+                    tpos :size_t Builder\measure_put\put(tb, 0U, "  the record takes the structure ")
+                    if: fields\target != 0
+                        tpos := Builder\measure_put\put(tb, tpos, DoubleBuild\target\name(arena, root, (cast: (@KernelLmx) fields\target[0])))
+                    else:
+                        tpos := Builder\measure_put\put(tb, tpos, "none: the record is of a primitive TYPE")
+                    Platform\text\line(tb)
+            return: 0

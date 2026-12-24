@@ -1,0 +1,38 @@
+# CONTROL for (b) (helper, for fifth, 24 December 2026): the shape of copy_path_outside with NO pointer: the copied method returns `Outside\cell`, a
+# name OUTSIDE the copied part, written as a path. Expected: not answered (exit 2). Its words show whether the refusal is for any outer path or only
+# for a pointer path (copy_path_outside gives "a name that no place of the method has is not interpreted yet" on today's tool).
+Outside:
+    cell :int 6
+Shared:
+    read:
+        return: int
+        one:
+            return: Outside\cell
+Heard:
+    done :int 0
+    a:
+        note:
+            Heard\done := Heard\done + 1
+PostCtlBOuter:
+    import: @layout
+    turns :int 0
+    worker :@ 0
+    return: int
+    turn:
+        PostCtlBOuter\turns := PostCtlBOuter\turns + 1
+        me :@KernelLmx Thread\ref_lmx\current()
+        arena :@KernelArena Thread\item_to_ref_KernelArena\arena(me)
+        if: PostCtlBOuter\turns = 1
+            PostCtlBOuter\worker := sys.thread(@Shared)
+            asked :@ PostCtlBOuter\worker
+            post:
+                ask:
+                    asked\read\one()
+                answer:
+                    Heard\a\note
+        if: PostCtlBOuter\turns < 400 && arena\waits != 0
+            sys.endturn()
+        if: Heard\done != 1
+            return: 2
+        return: (cast: (int) (arena\waits != 0))
+end: PostCtlBOuter

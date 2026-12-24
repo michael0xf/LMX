@@ -1,0 +1,68 @@
+include: "<stddef.h>"
+include: "<stdio.h>"
+
+# INTERPRETED POINTER PATHS (helper, for fifth, 24 December 2026; not in the table). The harness `gives` is the one of tests/interpreter_pointers.lm2,
+# copied as it stands. Two texts, each a program of its own (`main:` with `run:`), given to the interpreter:
+#   T2 (ii)    the root's `p :@int @(Data\cell)`; a value read through it (6)
+#   T4 (iii-b) `p :@int @(Data\cell)` declared INSIDE the method; a value read through it (6)
+# (The declared null pointers `link :@Model 0` are not here: owed makes them a NULL pointer of Model's TYPE, so reading through them must refuse;
+# their compiled versions are decl_zero_root.lm2 and decl_zero_method.lm2.)
+# Each line of the run: `T<n> right <0|1>`; a refusal of the interpreter prints its words (the rule) on the line before it.
+# Exit: the number of the texts that did not give their value.
+InterpCases:
+    import: @layout
+    text_expected:
+        text :@char
+        expected :ulonglong
+        # the words of a refusal, 0 where a value is expected
+        words :@char 0
+        # 1 where the text is the graph of the Thread while it runs, the program's own; 0 where it came from outside and is given its parent only
+        own :int 0
+        return: int
+        # 1 where the text gives what is expected
+        gives:
+            thread :@KernelLmx Thread\ref_lmx\current()
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(thread)
+            root :@KernelLmx Thread\item_to_ref_lmx\graph(thread)
+            refused :@P0Document 0
+            graph :@KernelLmx L1Graph\arena_bytes_count_refusal\read(arena text Memory\text\measure(text) @refused)
+            if: graph = 0
+                return: 0
+            cells :@@ (cast: (@@) graph\storage)
+            group :@KernelLmx (cast: (@KernelLmx) cells[length(graph) - 1U])
+            method :@KernelLmx (cast: (@KernelLmx) ((cast: (@@) group\storage))[length(group) - 1U])
+            graph\parent := root
+            value :@StaticValue (cast: (@StaticValue) Memory\count_size\allocate(1U sizeof(StaticValue)))
+            if: value = 0
+                return: 0
+            fields :@ThreadFields Thread\item_to_ref_ThreadFields\fields(thread)
+            if: own != 0
+                (fields\graph)@ := (cast: (@) graph)
+                graph\parent := 0
+            rule :@char 0
+            flow :int Interpreter\arena_group_method_arguments_result_rule_to_int\run(arena group method 0 value @rule 0 0)
+            (fields\graph)@ := (cast: (@) root)
+            right :int 0
+            if: words = 0
+                right := (cast: (int) (flow = Interpreter\flows\returned && value\state = Static\states\known && value\magnitude = expected))
+            else:
+                right := (cast: (int) (rule != 0 && Memory\text\measure(rule) = Memory\text\measure(words) && Memory\left_right_count\compare(rule words Memory\text\measure(words)) = 0))
+            if: right = 0 && rule != 0
+                Platform\text\line(rule)
+            Memory\address\free(value)
+            return: right
+    return: int
+    run:
+        failed :int 0
+        if: InterpCases\text_expected\gives("Data:\n    cell :int 6\nmain:\n    p :@int @(Data\\cell)\n    return: int\n    run:\n        return: p@\n" 6ULL 0 0) = 0
+            Platform\text\line("T2 right 0")
+            failed := failed + 1
+        else:
+            Platform\text\line("T2 right 1")
+        if: InterpCases\text_expected\gives("Data:\n    cell :int 6\nmain:\n    return: int\n    run:\n        p :@int @(Data\\cell)\n        return: p@\n" 6ULL 0 0) = 0
+            Platform\text\line("T4 right 0")
+            failed := failed + 1
+        else:
+            Platform\text\line("T4 right 1")
+        return: failed
+end: InterpCases

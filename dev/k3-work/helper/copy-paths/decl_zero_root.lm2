@@ -1,0 +1,10 @@
+# COMPILED (helper, for fifth and coder, 24 December 2026): the same text as the interpreter's T1, compiled: the root's `link :@Model 0`, read through.
+# Today's builder (owed) makes `link` a NULL pointer of Model's TYPE; the trial builder leaves `0` as written. Expected: 5 (not a fault would be 5).
+Model:
+    value :int 5
+DeclZeroRoot:
+    link :@Model 0
+    return: int
+    run:
+        return: link\value
+end: DeclZeroRoot

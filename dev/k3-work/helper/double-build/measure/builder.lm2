@@ -1,0 +1,1694 @@
+include: "<stddef.h>"
+
+# The pass of sys\fromLmx over the graph the parser read: the context's spellings, the typed records of the literals,
+# then value or tree. The builder of the clean graph analyses the primitive types, arrays of primitives included (the
+# author, 8 December): a literal as written takes its record, a Frame whose head writes a system TYPE and whose body
+# that TYPE admits becomes the record of its value under the declared name, and other structures keep their original
+# slots. A link to the parent suffices for an unambiguous reverse lookup. The parser itself knows no TYPE.
+# THE LIMIT: the graph of a program is built before any Thread, so a method that runs while it is built (here, in the
+# reader, the fold, the admission) declares no local Array: a local Array takes the arena of its Thread, and there is
+# none yet, which ends the process. Such a method takes plain memory (Memory\count_size\allocate) and frees it.
+immutable:
+    Builder:
+        import: @layout
+        arena_root:
+            arena :@KernelArena
+            root :@KernelLmx
+            return: int
+            # every Structure after those inside it, its values and composite names alike, walked on a stack so that no depth
+            # of the graph overflows; 0 when done
+            graph:
+                settled :size_t 0U
+                return: Builder\arena_root_from\graph(arena root 0U @settled)
+        ---
+        arena_root_from:
+            arena :@KernelArena
+            root :@KernelLmx
+            from :size_t
+            settled_out :@size_t
+            return: int
+            # the same over a root whose cells before `from` this pass has built already. Under those only a declaration that waits for its Model can change when a
+            # name arrives, so they are walked for that step alone (`owed`; the step says 2 where it declares); the cells from `from` take the whole pass, and the
+            # root itself is settled and asked for its records whole. 0 when done
+            graph:
+                if: arena = 0 || root = 0
+                    return: 1
+                capacity :size_t 64U
+                steps :@BuilderStep (cast: (@BuilderStep) Memory\count_size\allocate(capacity sizeof(BuilderStep)))
+                if: steps = 0
+                    return: 1
+                steps[0]\structure := root
+                steps[0]\next := 0U
+                steps[0]\declaring := 0
+                steps[0]\declares := 0
+                count :size_t 1U
+                failed :int 0
+                while: count != 0U && failed = 0
+                    step :@BuilderStep (steps + (count - 1U))
+                    at :@KernelLmx step\structure
+                    if: step\next < length(at)
+                        declaring :int step\declaring
+                        built :int (cast: (int) (declaring = 2 || (count = 1U && step\next < from)))
+                        slot :@@ ((cast: (@@) at\storage) + step\next)
+                        step\next := step\next + 1U
+                        parent :size_t count - 1U
+                        if: count + 2U > capacity
+                            grown :@BuilderStep (cast: (@BuilderStep) Memory\count_size\allocate(2U * capacity, sizeof(BuilderStep)))
+                            if: grown = 0
+                                failed := 1
+                                continue
+                            Memory\destination_source_count\copy(grown steps count * sizeof(BuilderStep))
+                            Memory\address\free(steps)
+                            steps := grown
+                            capacity := 2U * capacity
+                        ---
+                        name :@KernelLmx Names\arena_slot\lookup(arena slot)
+                        if: name != 0
+                            if: Records\value\type_of((cast: (@byte) name)) = Types\arena_to_ref_lmx\structure(arena)
+                                steps[count]\structure := name
+                                steps[count]\next := 0U
+                                steps[count]\declaring := 2 * built
+                                steps[count]\declares := 0
+                                count := count + 1U
+                            else:
+                                # a spelling the parser service read is this context's from here on
+                                if: built = 0
+                                    spelled :@KernelLmx Names\arena_bytes_count\intern(arena, (cast: (@char) name\storage), length(name))
+                                    if: spelled = 0 || (spelled != name && Names\arena_slot_record\rename(arena slot spelled) != 0)
+                                        failed := 1
+                                    ---
+                                ---
+                            ---
+                        # the literals in the body of `name :T value` stay as written: the declaration reads their digits for the TYPE of its place
+                        if: Records\value\type_of((cast: (@byte) slot@)) = Types\arena_to_ref_lmx\literal_spelling(arena) && declaring = 0 && built = 0
+                            failed := Builder\arena_structure_slot\literal(arena at slot)
+                        # a cell this pass does not build may declare: it is not asked here
+                        if: built != 0
+                            steps[parent]\declares := 1
+                        if: Records\value\type_of((cast: (@byte) slot@)) = Types\arena_to_ref_lmx\structure(arena)
+                            steps[count]\structure := (cast: (@KernelLmx) slot@)
+                            steps[count]\next := 0U
+                            steps[count]\declares := 0
+                            if: built != 0
+                                steps[count]\declaring := 2
+                            else:
+                                # whether it declares is told by its name, which this step has looked up already (the cell is a Structure here)
+                                steps[count]\declaring := Builder\arena_name_to_int\coloned(arena name)
+                                if: steps[count]\declaring != 0
+                                    steps[parent]\declares := 1
+                            count := count + 1U
+                        continue
+                    count := count - 1U
+                    # settle reads the pairs only at a cell that declares: where the walk met none, it is not asked to look at every cell a second time
+                    if: step\declaring != 2 && step\declares != 0
+                        failed := Builder\arena_structure\settle(arena at)
+                    # the graph is whole here: a declaration `name :@Model 0` whose Model it holds takes its value record
+                    declared_at :size_t 0U
+                    while: failed = 0 && declared_at < length(at)
+                        # a cell that stood before `from` and takes a record here is a change of what was built: it is counted
+                        old :int (cast: (int) (step\declaring = 2 || (count = 0U && declared_at < from)))
+                        before :@ ((cast: (@@) at\storage) + declared_at)@
+                        failed := Builder\arena_structure_at_to_int\owed(arena at declared_at)
+                        if: failed = 0
+                            failed := Builder\arena_structure_at_to_int\aimed(arena at declared_at)
+                        if: old != 0 && ((cast: (@@) at\storage) + declared_at)@ != before
+                            settled_out@ := settled_out@ + 1U
+                        declared_at := declared_at + 1U
+                Memory\address\free(steps)
+                return: failed
+        ---
+        arena_root_bytes_count_refusal:
+            arena :@KernelArena
+            root :@KernelLmx
+            const: bytes :@char
+            count :size_t
+            refusal :@@P0Document
+            settled_out :@size_t
+            return: int
+            # CONTINUE THIS ROOT WITH A TEXT: the graph at root, built already, takes the cells of the text behind its own, and the graph is the one that the two
+            # texts give read as one, the text of root first (dev/k3-actors/fable/PROGRAM-INTO-THE-TOOLS-GRAPH-20261223.md). The Reader reads the text into the
+            # same arena, so a spelling is the one the root's cells have; its cells move under root and the pass of the Builder goes over them, and over the cells
+            # root held before it takes the one step a new name can change (arena_root_from). 0; 1 where memory is short or the Builder fails; 2 where the Reader
+            # refuses the text: its document stands in refusal@, left open for the caller as L1Graph leaves it, and root is as it was. In settled_out@ the number of the cells root held before that took a record from the new text. Where the Builder fails, which is where memory is short, root has its own cells again
+            continued:
+                refusal@ := 0
+                settled_out@ := 0U
+                if: arena = 0 || root = 0 || Names\arena\own_spellings(arena) != 0
+                    return: 1
+                document :@P0Document Reader\arena_source_count\read(arena bytes count)
+                if: document = 0
+                    return: 1
+                if: document\code != 0
+                    refusal@ := document
+                    return: 2
+                more :@KernelLmx document\root
+                Document\document\close(document)
+                if: more = 0
+                    return: 1
+                if: length(more) = 0U
+                    return: 0
+                size_t: old := length(root), made := length(root) + length(more)
+                cells :@@ (cast: (@@) Arena\arena_count_alignment\allocate(arena made * sizeof(@) sys.alignof(@)))
+                if: cells = 0
+                    return: 1
+                if: old != 0U
+                    Memory\destination_source_count\copy(cells root\storage old * sizeof(@))
+                Memory\destination_source_count\copy(cells + old more\storage (made - old) * sizeof(@))
+                held :@byte root\storage
+                root\storage := (cast: (@byte) cells)
+                root\length := made
+                at :size_t old
+                while: at < made
+                    type :@KernelLmx Records\value\type_of((cast: (@byte) cells[at]))
+                    fields :@KernelTypeFields (cast: (@KernelTypeFields) type\storage)
+                    if: fields\family = Types\arena_to_ref_lmx\structure(arena) || fields\family = Types\arena_to_ref_lmx\characters(arena)
+                        sys.changeParent((cast: (@KernelLmx) cells[at]) root)
+                    at := at + 1U
+                if: Builder\arena_root_from\graph(arena root old settled_out) != 0
+                    # the root has its own cells again; a record a waiting declaration of them took stays
+                    root\storage := held
+                    root\length := old
+                    return: 1
+                return: 0
+        ---
+        arena_structure_slot:
+            arena :@KernelArena
+            structure :@KernelLmx
+            slot :@@
+            return: int
+            # a literal the parser left as written takes the record of its value, or stays where no TYPE holds it; 0 when done
+            literal:
+                spelling :@KernelLmx Names\arena_slot\lookup(arena slot)
+                made :@byte Literal\arena_literal\typed(arena, (cast: (@byte) slot@))
+                if: made = 0
+                    return: 1
+                slot@ := made
+                if: spelling != 0 && Names\arena_address_record\bind(arena made spelling) != 0
+                    return: 1
+                # the Array of a wide string is a field of its Structure
+                type :@KernelLmx Records\value\type_of(made)
+                fields :@KernelTypeFields (cast: (@KernelTypeFields) type\storage)
+                if: fields\family = Types\arena_to_ref_lmx\characters(arena)
+                    sys.changeParent((cast: (@KernelLmx) made) structure)
+                return: 0
+        ---
+        arena_structure_at_to_int:
+            arena :@KernelArena
+            structure :@KernelLmx
+            at :size_t
+            return: int
+            # «For every assignment, initializer and supplied argument the graph builder stores all fully determined primitives in `{type value}` records», «the builder … creates the destination's value record»
+            # (LMX_semantics :179, :197): a declaration `name :@Model 0` whose Model is a Structure of this graph, found by the lexical levels of the declaration, becomes the record `{@Model 0}`, a null
+            # pointer of that TYPE. Any other cell stays. 0, or 1 where memory is short
+            owed:
+                slot :@@ (cast: (@@) structure\storage) + at
+                if: Records\value\type_of((cast: (@byte) slot@)) != Types\arena_to_ref_lmx\structure(arena)
+                    return: 0
+                # the number of the cells first: a declaration that waits has three, and the name of a cell is looked up only for such a one
+                body :@KernelLmx (cast: (@KernelLmx) slot@)
+                if: length(body) != 3U
+                    return: 0
+                declared :@KernelLmx 0
+                if: Builder\arena_place_declared_to_ref_lmx\head(arena slot @declared) = 0
+                    return: 0
+                cells :@@ (cast: (@@) body\storage)
+                marks :size_t 0U
+                word :@KernelLmx Builder\arena_slot_depth_to_ref_lmx\pointed(arena cells + 1U @marks)
+                # a name of the C door, `c.pthread_attr_t`, is no name of the lexical tree: no Structure bears it, and the declaration waits for none
+                if: word = 0 || marks = 0U || CDoor\arena_name_to_int\door(arena word) != 0
+                    return: 0
+                zero :@KernelLmx Names\arena_slot\lookup(arena cells + 2U)
+                if: zero = 0 || Printer\arena_name\composite(arena zero) != 0 || length(zero) != 1U || ((cast: (@char) zero\storage))[0] != '0'
+                    return: 0
+                target :@KernelLmx 0
+                level :@KernelLmx structure
+                while: level != 0 && target = 0
+                    held :@@ (cast: (@@) level\storage)
+                    seen :size_t 0U
+                    matches :size_t 0U
+                    while: seen < length(level)
+                        if: Records\value\type_of((cast: (@byte) held[seen])) = Types\arena_to_ref_lmx\structure(arena) && Names\arena_slot\lookup(arena held + seen) = word && Builder\arena_place_declared_to_ref_lmx\head(arena held + seen 0) = 0
+                            target := (cast: (@KernelLmx) (held + seen)@)
+                            matches := matches + 1U
+                        seen := seen + 1U
+                    if: matches > 1U
+                        return: 0
+                    # after its own cells a level has the names its `import:` brings, and a nearer level shadows an outer one (dev/k3-actors/fable/TYPE-NAME-ONE-LOOKUP-20261223.md),
+                    # as the walk reads a level: a name found there is settled, and the declaration stays as written for the walk
+                    if: target = 0 && Builder\arena_level_name_to_int\imported(arena level word) != 0
+                        return: 0
+                    level := level\parent
+                # THE MEASURE: owed found its target among the kernel's cells
+                if: target != 0 && Builder\kernel_part\holds(arena structure target) != 0
+                    Builder\measure_line\print(arena, structure, "MEASURE owed", slot, word, target)
+                type :@KernelLmx 0
+                if: target = 0
+                    # no Structure of the levels bears the name: `Thread` and `Message` then denote the language's description of their records
+                    # (KERNEL-NAMES-AND-PROGRAM-NAMES-20261223.md, slice 1a), and the declaration takes the null pointer of it
+                    named :@KernelLmx 0
+                    if: Printer\arena_name_word\equals(arena word "Thread") != 0
+                        named := Types\arena_to_ref_lmx\thread_pointer(arena)
+                    if: Printer\arena_name_word\equals(arena word "Message") != 0
+                        named := Types\arena_to_ref_lmx\message_pointer(arena)
+                    if: named = 0
+                        return: 0
+                    named_fields :@KernelTypeFields (cast: (@KernelTypeFields) named\storage)
+                    type := Builder\arena_type_count\pointers(arena (cast: (@KernelLmx) (named_fields\target)@) marks 0)
+                else:
+                    row :@KernelLmx Types\arena_family_bytes_alignment_target_shape_requirements_template_rank\intern(arena Types\arena_to_ref_lmx\structure(arena) sizeof(KernelLmx) sys.alignof(KernelLmx) target 0 0 0 0)
+                    if: row = 0
+                        return: 1
+                    type := Builder\arena_type_count\pointers(arena row marks 0)
+                if: type = 0
+                    return: 1
+                record :@byte Admission\arena_type_literal_negate\record(arena type (cast: (@byte) cells[2]) 0)
+                if: record = 0
+                    return: 0
+                slot@ := record
+                if: Names\arena_slot_record\rename(arena slot declared) != 0
+                    return: 1
+                return: 0
+            # «… the builder … computes that result during construction» (LMX_semantics :177): a declaration of DATA, `name :@T @path`, whose path reaches the
+            # Structure T of this graph becomes the record `{@T address}`, as `0` becomes `{@T 0}` above. A declaration in the code of a method, a path that reaches no
+            # one Structure, and a path that reaches another Structure than the TYPE names stay the expression they are. 0, or 1 where memory is short
+            aimed:
+                slot :@@ (cast: (@@) structure\storage) + at
+                if: Records\value\type_of((cast: (@byte) slot@)) != Types\arena_to_ref_lmx\structure(arena)
+                    return: 0
+                body :@KernelLmx (cast: (@KernelLmx) slot@)
+                if: length(body) != 3U
+                    return: 0
+                declared :@KernelLmx 0
+                if: Builder\arena_place_declared_to_ref_lmx\head(arena slot @declared) = 0
+                    return: 0
+                cells :@@ (cast: (@@) body\storage)
+                marks :size_t 0U
+                word :@KernelLmx Builder\arena_slot_depth_to_ref_lmx\pointed(arena cells + 1U @marks)
+                if: word = 0 || marks != 1U || CDoor\arena_name_to_int\door(arena word) != 0
+                    return: 0
+                # the value: the Frame `@` over one name, or over the path of several steps `@(a\b)`
+                if: Printer\arena_place\field(arena cells + 2U) != Printer\field\frame || Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena cells + 2U) "@") = 0
+                    return: 0
+                over :@KernelLmx (cast: (@KernelLmx) cells[2])
+                if: length(over) != 1U
+                    return: 0
+                # the code of a method computes its own values, and the translator writes them: only DATA takes the finished record
+                level :@KernelLmx structure
+                while: level != 0 && level\parent != 0
+                    held_level :@ (cast: (@) level)
+                    # a level that holds a method of its own is data, whatever result it declares: its fields are built here
+                    if: UnitDeclarations\arena_slot_to_int\is_method(arena @held_level) != 0 && Builder\arena_level_to_int\holds_method(arena level) = 0
+                        return: 0
+                    level := level\parent
+                inner :@@ (cast: (@@) over\storage)
+                first :@@ inner
+                count :size_t 1U
+                if: Printer\arena_place\field(arena inner) = Printer\field\frame
+                    if: Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena inner) "\\") = 0
+                        return: 0
+                    steps :@KernelLmx (cast: (@KernelLmx) inner[0])
+                    first := (cast: (@@) steps\storage)
+                    count := length(steps)
+                # the first step is a Structure of that name, by the lexical levels of the declaration, the only one of its level
+                label :@KernelLmx Names\arena_slot\lookup(arena first)
+                if: label = 0
+                    return: 0
+                reached :@KernelLmx Builder\arena_level_name_to_ref_lmx\upward(arena structure label)
+                step :size_t 1U
+                while: reached != 0 && step < count
+                    reached := Builder\arena_level_name_to_ref_lmx\only(arena reached Names\arena_slot\lookup(arena first + step))
+                    step := step + 1U
+                # the TYPE `@T` names the Structure that the path reaches, by the same levels
+                named_type :@KernelLmx Builder\arena_level_name_to_ref_lmx\upward(arena structure word)
+                if: reached = 0 || reached != named_type
+                    return: 0
+                # THE MEASURE: aimed found its target among the kernel's cells
+                if: Builder\kernel_part\holds(arena structure reached) != 0
+                    Builder\measure_line\print(arena, structure, "MEASURE aimed", slot, word, reached)
+                row :@KernelLmx Types\arena_family_bytes_alignment_target_shape_requirements_template_rank\intern(arena Types\arena_to_ref_lmx\structure(arena) sizeof(KernelLmx) sys.alignof(KernelLmx) reached 0 0 0 0)
+                if: row = 0
+                    return: 1
+                type :@KernelLmx Builder\arena_type_count\pointers(arena row marks 0)
+                if: type = 0
+                    return: 1
+                address :@KernelLmx reached
+                record :@byte Records\arena_description_source\write(arena type (cast: (@) @address))
+                if: record = 0
+                    return: 1
+                slot@ := (cast: (@) record)
+                return: Names\arena_slot_record\rename(arena slot declared)
+        ---
+        char_to_int:
+            first :char
+            return: int
+            # 1 where a name that begins with first is a word of letters, not a sign
+            word:
+                return: (cast: (int) (first = '_' || (first >= 'a' && first <= 'z') || (first >= 'A' && first <= 'Z')))
+        ---
+        arena_level_to_int:
+            arena :@KernelArena
+            level :@KernelLmx
+            return: int
+            # 1 where a cell of level is a method: a Structure under a name (no statement block, no sign) that has a `return:` of its own
+            holds_method:
+                cells :@@ (cast: (@@) level\storage)
+                at :size_t 0U
+                while: at < length(level)
+                    if: Printer\arena_place\field(arena cells + at) = Printer\field\frame
+                        name :@KernelLmx Names\arena_slot\lookup(arena cells + at)
+                        if: name != 0 && length(name) != 0U && Builder\char_to_int\word(((cast: (@char) name\storage))[0]) != 0 && Walk\lmx_text_to_int\among(name "return if else while break continue throws throw catch post test os import") = 0
+                            child :@KernelLmx (cast: (@KernelLmx) (cells + at)@)
+                            inner :@@ (cast: (@@) child\storage)
+                            i :size_t 0U
+                            while: i < length(child)
+                                if: Printer\arena_place\field(arena inner + i) = Printer\field\frame && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena inner + i) "return") != 0
+                                    return: 1
+                                i := i + 1U
+                    at := at + 1U
+                return: 0
+        ---
+        arena_level_name_to_ref_lmx:
+            arena :@KernelArena
+            level :@KernelLmx
+            name :@KernelLmx
+            return: @KernelLmx
+            # the one Structure that bears name among the cells of level, 0 where there is none or more than one
+            only:
+                if: level = 0 || name = 0
+                    return: 0
+                held :@@ (cast: (@@) level\storage)
+                found :@KernelLmx 0
+                matches :size_t 0U
+                seen :size_t 0U
+                while: seen < length(level)
+                    if: Records\value\type_of((cast: (@byte) held[seen])) = Types\arena_to_ref_lmx\structure(arena) && Names\arena_slot\lookup(arena held + seen) = name
+                        found := (cast: (@KernelLmx) held[seen])
+                        matches := matches + 1U
+                    seen := seen + 1U
+                if: matches != 1U
+                    return: 0
+                return: found
+            # as only, at level and then at every level above it
+            upward:
+                here :@KernelLmx level
+                found :@KernelLmx 0
+                while: here != 0 && found = 0
+                    found := Builder\arena_level_name_to_ref_lmx\only(arena here name)
+                    here := here\parent
+                return: found
+        ---
+        arena_level_name_to_int:
+            arena :@KernelArena
+            level :@KernelLmx
+            name :@KernelLmx
+            return: int
+            # 1 where an `import:` among the cells of level exposes a Structure of that name: an operand `@X` is the Structure X of the root of the tree, under its
+            # modifiers too, and what it exposes is the Structures among its cells (the walk's reading: Walk\state_slot_name_to_ref_lmx\exposed)
+            imported:
+                cells :@@ (cast: (@@) level\storage)
+                at :size_t 0U
+                while: at < length(level)
+                    label :@KernelLmx Names\arena_slot\lookup(arena cells + at)
+                    if: label != 0 && length(label) = 6U && Records\value\type_of((cast: (@byte) cells[at])) = Types\arena_to_ref_lmx\structure(arena) && Printer\arena_name_word\equals(arena label "import") != 0
+                        given :@KernelLmx (cast: (@KernelLmx) cells[at])
+                        operands :@@ (cast: (@@) given\storage)
+                        k :size_t 0U
+                        while: k < length(given)
+                            if: Builder\arena_level_slot_name_to_int\exposed(arena level operands + k name) != 0
+                                return: 1
+                            k := k + 1U
+                    at := at + 1U
+                return: 0
+        ---
+        arena_level_slot_name_to_int:
+            arena :@KernelArena
+            level :@KernelLmx
+            slot :@@
+            name :@KernelLmx
+            return: int
+            # 1 where the operand at slot of an `import` of level exposes a Structure of that name
+            exposed:
+                source :@KernelLmx Names\arena_slot\lookup(arena slot)
+                if: source = 0
+                    return: 0
+                if: Printer\arena_name_word\equals(arena source "@") != 0 && Records\value\type_of((cast: (@byte) slot@)) = Types\arena_to_ref_lmx\structure(arena)
+                    prefixed :@KernelLmx (cast: (@KernelLmx) slot@)
+                    if: length(prefixed) != 1U
+                        return: 0
+                    source := Names\arena_slot\lookup(arena (cast: (@@) prefixed\storage))
+                else:
+                    ats :size_t Builder\word\ats(source)
+                    if: ats = 0U || ats >= length(source)
+                        return: 0
+                    source := Names\arena_bytes_count\intern(arena (cast: (@char) source\storage) + ats length(source) - ats)
+                if: source = 0
+                    return: 0
+                top :@KernelLmx level
+                while: top\parent != 0
+                    top := top\parent
+                found :@@ Walk\arena_named_to_ref_ref\found(arena top source)
+                if: found = 0 || Records\value\type_of((cast: (@byte) found@)) != Types\arena_to_ref_lmx\structure(arena)
+                    return: 0
+                owner :@KernelLmx (cast: (@KernelLmx) found@)
+                cells :@@ (cast: (@@) owner\storage)
+                at :size_t 0U
+                while: at < length(owner)
+                    if: Names\arena_slot\lookup(arena cells + at) = name && Records\value\type_of((cast: (@byte) cells[at])) = Types\arena_to_ref_lmx\structure(arena)
+                        return: 1
+                    at := at + 1U
+                return: 0
+        ---
+        arena_structure:
+            arena :@KernelArena
+            structure :@KernelLmx
+            return: int
+            # the slots of a Structure whose inner ones are done: the single declaration `name :T value` its TYPE admits becomes its record under the
+            # declared name; every other Structure, a group `int: a := 1, b` among them, stays in its original slot as written
+            settle:
+                slots :@@ (cast: (@@) structure\storage)
+                i :size_t 0U
+                while: i < length(structure)
+                    # the TYPE of the cell is asked first: only a Structure may be the Frame of a pair, and only its name is looked up, once: a cell whose name carries no
+                    # colon declares nothing, and the pair is not read at it
+                    if: Records\value\type_of((cast: (@byte) slots[i])) != Types\arena_to_ref_lmx\structure(arena) || Builder\arena_name_to_int\coloned(arena Names\arena_slot\lookup(arena @slots[i])) = 0
+                        i := i + 1U
+                        continue
+                    # the single declaration `name :T value`: the Frame the colon names, read with the field before it
+                    pair_status :int 0
+                    pair :int Builder\arena_structure_index_status_to_int\settled(arena structure i @pair_status)
+                    if: pair = 3
+                        return: pair_status
+                    if: pair = 1
+                        continue
+                    if: pair = 2
+                        i := i + 1U
+                        continue
+                    # a Frame headed by a TYPE is a declaration group (`int: a := 1, b`): it stays the tree it was written as, whatever its names and values; the one
+                    # reading of Binding takes its NAMEs from it. `int: x 5`, with no :=, is no declaration with a value and is no longer made into the record x = 5
+                    i := i + 1U
+                return: 0
+        ---
+        arena_head:
+            arena :@KernelArena
+            head :@KernelLmx
+            return: @KernelLmx
+            # Compatibility only: 0 conflates an unknown TYPE with an error. A
+            # production consumer that needs a reason calls classify with status.
+            type:
+                status :int 0
+                return: Builder\arena_head_status_to_ref_lmx\classify(arena head @status 0 0 0)
+        ---
+        arena_head_status_to_ref_lmx:
+            arena :@KernelArena
+            head :@KernelLmx
+            status :@int
+            @@: marker template
+            structure :@KernelLmx
+            return: @KernelLmx
+            # `structure` is the TYPE that the base word of the head names where it names a Structure of the source (the walk resolved it, the pointers of the word over it, 0 where the head has none): it is the base then
+            # 0 for a known or genuinely unknown TYPE; 2 invalid square and 3
+            # failure to allocate the terminal's base. The caller must not treat
+            # either nonzero status as an unknown TYPE.
+            classify:
+                if: status = 0
+                    return: 0
+                status@ := 0
+                # a head that already IS the description of a TYPE (bound at the start of a program, LMX_semantics :221) is its own answer
+                if: head != 0 && Records\value\type_of((cast: (@byte) head)) = Types\arena_to_ref_lmx\meta(arena)
+                    return: head
+                if: Records\value\type_of((cast: (@byte) head)) != Types\arena_to_ref_lmx\structure(arena)
+                    return: Builder\arena_word\base(arena head)
+                if: length(head) = 0U
+                    return: 0
+                slots :@@ (cast: (@@) head\storage)
+                i :size_t (length(head) - 1U)
+                made :@KernelLmx 0
+                baseless :int 0
+                # A head that ends in a counted depth has no base of its own: [](2)@(3)
+                # is [][]@@@ by value, and the walk starts from the bare pointer. In
+                # the common square form the base is the word, the last part of the head.
+                if: Printer\arena_place\field(arena @slots[i]) = Printer\field\group
+                    baseless := 1
+                    i := length(head)
+                else:
+                    # a head that ends in a square has no base
+                    if: Builder\arena_slot_to_size_t\type_square(arena @slots[i]) = 0U
+                        # a Frame in the place of the base is a computed TYPE (LMX_grammar :850): a Frame `@` over a word is a pointer to what the word names (:745,
+                        # :1116: only the atom `@` is the TYPE `@`); over anything else, as any other Frame, it names no base here
+                        if: Printer\arena_place\field(arena slots + i) = Printer\field\frame
+                            depth :size_t 0U
+                            word :@KernelLmx Builder\arena_slot_depth_to_ref_lmx\pointed(arena slots + i @depth)
+                            if: word != 0
+                                made := Builder\arena_word\base(arena word)
+                            if: made != 0
+                                made := Builder\arena_type_count\pointers(arena made depth 0)
+                        else:
+                            made := Builder\arena_word\base(arena Names\arena_slot\lookup(arena @slots[i]))
+                        if: made = 0 && structure != 0
+                            made := structure
+                while: i > 0U && (made != 0 || baseless != 0)
+                    # a counted group by value: a depth @(k) is k pointers over what
+                    # stands right of it, a rank [](k) is one unwritten axis per count
+                    # (the norm: [](3)int equals [][][]int). N is positive; a count that
+                    # is none, not an integer, negative or zero gives no TYPE, as today.
+                    if: Printer\arena_place\field(arena @slots[i - 1U]) = Printer\field\group
+                        if: i < 2U
+                            return: 0
+                        # the prefix of the count: a depth after the atom @, a rank after an empty square
+                        depth :int 0
+                        if: Printer\arena_place\field(arena @slots[i - 2U]) = Printer\field\atom && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena @slots[i - 2U]) "@") != 0
+                            depth := 1
+                        else:
+                            if: baseless = 0 && Builder\arena_slot_to_size_t\type_square(arena @slots[i - 2U]) = 1U && SquareParts\arena_square_to_size_t\index_count(arena, (cast: (@KernelLmx) slots[i - 2U])) = 0U
+                                depth := 2
+                        if: depth = 0
+                            return: 0
+                        counted :@byte Builder\arena_square\extent(arena, (cast: (@KernelLmx) slots[i - 1U]))
+                        if: counted = 0
+                            # a counter with a word: no TYPE on the plain walk; on the template walk the count computed
+                            # when the declaration runs is the marker - in requirements for a depth, in rank for a rank
+                            if: marker = 0
+                                return: 0
+                            if: depth = 1
+                                base :@KernelLmx made
+                                if: baseless != 0
+                                    base := Types\arena_to_ref_lmx\pointer(arena)
+                                    baseless := 0
+                                made := Types\arena_family_bytes_alignment_target_shape_requirements_template_rank\intern(arena Types\arena_to_ref_lmx\pointer(arena) sizeof(@) sys.alignof(@) base 0 (cast: (@KernelLmx) marker) template 0)
+                            else:
+                                made := Types\arena_family_bytes_alignment_target_shape_requirements_template_rank\intern(arena Types\arena_to_ref_lmx\characters(arena) sizeof(KernelLmx) sys.alignof(KernelLmx) made 0 0 template (cast: (@KernelLmx) marker))
+                            i := i - 2U
+                            continue
+                        negative :int 0
+                        magnitude :ulonglong 0ULL
+                        if: Types\arena_record_to_int\integer(arena counted @negative @magnitude) != 0
+                            return: 0
+                        if: negative != 0 || magnitude = 0ULL
+                            return: 0
+                        k :size_t (cast: (size_t) magnitude)
+                        if: depth = 1
+                            if: baseless != 0
+                                made := Builder\arena_type_count\pointers(arena Types\arena_to_ref_lmx\pointer(arena) k - 1U template)
+                                baseless := 0
+                            else:
+                                made := Builder\arena_type_count\pointers(arena made k template)
+                        else:
+                            made := Builder\arena_element_count_to_ref_lmx\array(arena made k template)
+                            baseless := 0
+                        i := i - 2U
+                        continue
+                    # @[m]T is a pointer to an Array of m T. Keep this part's
+                    # pointer operation outside its own Array, then continue left.
+                    square_kind :size_t Builder\arena_slot_to_size_t\type_square(arena @slots[i - 1U])
+                    if: square_kind > 1U
+                        # a square refused as an extent (a negative integer, or an operator over written numbers: `1 / 0`) gives no TYPE
+                        if: Builder\arena_square_refusal\refusal(arena, (cast: (@KernelLmx) slots[i - 1U])) != 0
+                            status@ := SquareParts\status\invalid
+                            return: 0
+                        made := Builder\arena_element_slots_count\array(arena made @slots[i - 1U] 1U marker template)
+                        if: made != 0
+                            made := Builder\arena_type_count\pointers(arena made square_kind - 1U template)
+                        i := i - 1U
+                        continue
+                    ats :size_t Builder\word\ats(Names\arena_slot\lookup(arena @slots[i - 1U]))
+                    if: ats != 0U
+                        made := Builder\arena_type_count\pointers(arena made ats template)
+                        i := i - 1U
+                        continue
+                    # adjacent squares are the axes of one Array
+                    first :size_t i
+                    while: first > 0U && Admission\arena_value_name\square(arena, (cast: (@byte) slots[first - 1U]), Names\arena_slot\lookup(arena @slots[first - 1U])) != 0
+                        first := first - 1U
+                    if: first = i
+                        return: 0
+                    refused_at :size_t first
+                    while: refused_at < i
+                        if: Builder\arena_square_refusal\refusal(arena, (cast: (@KernelLmx) slots[refused_at])) != 0
+                            status@ := SquareParts\status\invalid
+                            return: 0
+                        refused_at := refused_at + 1U
+                    made := Builder\arena_element_slots_count\array(arena, made, @slots[first], i - first marker, template)
+                    i := first
+                return: made
+        ---
+        # the classification of the counters of a composite head: 1 where a counter is an expression (a
+        # counter with a word, a call or a custom operator, or the counted rank `[](n)` over a word) and the
+        # form takes the template Structure, 0 where every counter is a literal by value (one number token, or
+        # an expression of records alone that the Reader folded to a number, or that it could not fold: E18 where the
+        # operation is undefined, E20 for a floating token), -1 where the
+        # memory is short or the head is invalid (the status says which). The parts after the last one are the
+        # base; the walk reads them right to left, the pass reads them left to right, one classification
+        arena_head_status_to_int:
+            arena :@KernelArena
+            head :@KernelLmx
+            status :@int
+            return: int
+        ---
+        # a character, a word or a number in decimal written into a text at used: the length written, or 255 where it does
+        # not fit in the 255 characters the text holds - nothing is written then, so that a text never fills past its last byte
+        text_char_used_to_size_t:
+            text :@char
+            c :char
+            used :size_t
+            return: size_t
+            put:
+                if: used >= 255U
+                    return: 255U
+                text[used] := c
+                return: used + 1U
+        ---
+        text_word_used_to_size_t:
+            text :@char
+            word :@KernelLmx
+            used :size_t
+            return: size_t
+            write:
+                if: used + length(word) >= 255U
+                    return: 255U
+                bytes :@char (cast: (@char) word\storage)
+                w :size_t 0U
+                while: w < length(word)
+                    text[used] := bytes[w]
+                    used := used + 1U
+                    w := w + 1U
+                return: used
+        ---
+        text_number_used_to_size_t:
+            text :@char
+            size_t: number used
+            return: size_t
+            write:
+                size_t: digits := 1U, scale := number
+                while: scale >= 10U
+                    scale := scale / 10U
+                    digits := digits + 1U
+                if: used + digits >= 255U
+                    return: 255U
+                size_t: pos := used + digits, v := number
+                while: pos > used
+                    pos := pos - 1U
+                    text[pos] := (cast: (char) (48 + (cast: (int) (v % 10U))))
+                    v := v / 10U
+                return: used + digits
+        ---
+        # Keep the complete written type expression. Never rename counters n0/e0,
+        # intern an expression by spelling, or evaluate it in the builder's scope.
+        # The descriptor is local recipe data; materialization belongs to a frame.
+        arena_head_status_template_to_ref_lmx:
+            arena :@KernelArena
+            head :@KernelLmx
+            status :@int
+            return: @KernelLmx
+        ---
+        arena_slot_to_ref_lmx:
+            arena :@KernelArena
+            slot :@@
+            return: @KernelLmx
+            # the word `@…@word` of the value at slot that is one Frame `@` for each mark over a word; 0 for anything else, and where memory is short
+            marked:
+                marks :size_t 0U
+                word :@KernelLmx Builder\arena_slot_depth_to_ref_lmx\pointed(arena slot @marks)
+                if: word = 0 || length(word) = 0U
+                    return: 0
+                made :@char (cast: (@char) Memory\count_size\allocate(marks + length(word) 1U))
+                if: made = 0
+                    return: 0
+                filled :size_t 0U
+                while: filled < marks
+                    made[filled] := '@'
+                    filled := filled + 1U
+                Memory\destination_source_count\copy(made + marks word\storage length(word))
+                answer :@KernelLmx Names\arena_bytes_count\intern(arena made marks + length(word))
+                Memory\address\free(made)
+                return: answer
+            # a kept declaration whose TYPE is such a chain, as a copy whose TYPE is the word, for the writers of its text; 0 for any other cell
+            plain:
+                declared :@KernelLmx 0
+                if: Builder\arena_place_declared_to_ref_lmx\head(arena slot @declared) = 0
+                    return: 0
+                body :@KernelLmx (cast: (@KernelLmx) slot@)
+                if: length(body) < 2U
+                    return: 0
+                cells :@@ (cast: (@@) body\storage)
+                word :@KernelLmx Builder\arena_slot_to_ref_lmx\marked(arena cells + 1U)
+                if: word = 0
+                    return: 0
+                copy :@KernelLmx Graph\arena_parent_count\create(arena 0 length(body))
+                value :@byte Records\arena_description\fresh(arena Types\arena_to_ref_lmx\name(arena))
+                if: copy = 0 || value = 0 || Names\arena_address_record\bind(arena value word) != 0
+                    return: 0
+                made_cells :@@ (cast: (@@) copy\storage)
+                Memory\destination_source_count\copy(made_cells cells length(body) * sizeof(@))
+                made_cells[1] := value
+                return: copy
+        ---
+        arena_slot_depth_to_ref_lmx:
+            arena :@KernelArena
+            slot :@@
+            depth :@size_t
+            return: @KernelLmx
+            # the word under the Frames `@` at slot, with their number through depth; 0 where the slot is no such chain over a word
+            pointed:
+                depth@ := 0U
+                at :@@ slot
+                # an atom is told by its TYPE alone and a link of the chain by its name `@`: the kind is asked only of a cell so named, and most words are no chain
+                while: 1 = 1
+                    if: Records\value\type_of((cast: (@byte) at@)) = Types\arena_to_ref_lmx\name(arena)
+                        if: depth@ = 0U
+                            return: 0
+                        return: Names\arena_slot\lookup(arena at)
+                    label :@KernelLmx Names\arena_slot\lookup(arena at)
+                    if: label = 0 || Printer\arena_name_word\equals(arena label "@") = 0 || Printer\arena_place\field(arena at) != Printer\field\frame
+                        return: 0
+                    body :@KernelLmx (cast: (@KernelLmx) at@)
+                    if: length(body) != 1U
+                        return: 0
+                    depth@ := depth@ + 1U
+                    at := (cast: (@@) body\storage)
+                return: 0
+        ---
+        arena_slot_to_size_t:
+            arena :@KernelArena
+            slot :@@
+            return: size_t
+            # One plus pointer count, only for the confirmed [ and @[ forms.
+            type_square:
+                if: Printer\arena_place_square\square(arena slot) = 0
+                    return: 0U
+                name :@KernelLmx Names\arena_slot\lookup(arena slot)
+                if: name = 0 || Records\value\type_of((cast: (@byte) name)) != Types\arena_to_ref_lmx\characters(arena)
+                    return: 0U
+                ats :size_t Builder\word\ats(name)
+                if: ats > 1U || length(name) != ats + 1U || ((cast: (@char) name\storage)[ats]) != '['
+                    return: 0U
+                return: ats + 1U
+        ---
+        arena_word:
+            arena :@KernelArena
+            word :@KernelLmx
+            return: @KernelLmx
+            # a head word as a TYPE: the @s it starts with are pointers to the system TYPE it goes on with, and a run of @
+            # alone is a bare pointer taken as often as written
+            base:
+                if: word = 0
+                    return: 0
+                ats :size_t Builder\word\ats(word)
+                if: ats = 0U
+                    return: Types\arena_spelling\system(arena word)
+                if: ats = length(word)
+                    return: Builder\arena_type_count\pointers(arena, Types\arena_to_ref_lmx\pointer(arena), ats - 1U, 0)
+                named :@KernelLmx Names\arena_bytes_count\intern(arena, (cast: (@char) word\storage) + ats, length(word) - ats)
+                if: named = 0
+                    return: 0
+                return: Builder\arena_type_count\pointers(arena Types\arena_spelling\system(arena named) ats 0)
+        ---
+        word:
+            word :@KernelLmx
+            return: size_t
+            # the number of @ a word starts with
+            ats:
+                if: word = 0
+                    return: 0U
+                bytes :@char (cast: (@char) word\storage)
+                i :size_t 0U
+                while: i < length(word) && bytes[i] = '@'
+                    i := i + 1U
+                return: i
+        ---
+        arena_type_count:
+            arena :@KernelArena
+            type :@KernelLmx
+            count :size_t
+            template :@@
+            return: @KernelLmx
+            # count pointers to type, each a row of the descriptions interned with the template where there is one; a pointer
+            # to void is the bare @, one canonical form for one type
+            pointers:
+                made :@KernelLmx type
+                left :size_t count
+                if: left != 0U && made = Literal\arena_spelled\system(arena "void")
+                    made := Types\arena_to_ref_lmx\pointer(arena)
+                    left := left - 1U
+                while: made != 0 && left != 0U
+                    made := Types\arena_family_bytes_alignment_target_shape_requirements_template_rank\intern(arena Types\arena_to_ref_lmx\pointer(arena) sizeof(@) sys.alignof(@) made 0 0 template 0)
+                    left := left - 1U
+                return: made
+        ---
+        arena_element_slots_count:
+            arena :@KernelArena
+            element :@KernelLmx
+            squares :@@
+            count :size_t
+            @@: marker template
+            return: @KernelLmx
+            # the Array of element with the axes of count squares, each empty (an unwritten extent) or one integer: a literal, or an
+            # expression of records alone that Extent reads
+            array:
+                axes :@KernelLmx Graph\arena_parent_count\create(arena 0 count)
+                if: axes = 0
+                    return: 0
+                extents :@@ (cast: (@@) axes\storage)
+                i :size_t 0U
+                while: i < count
+                    extents[i] := Builder\arena_square\extent(arena, (cast: (@KernelLmx) squares[i]))
+                    if: extents[i] = 0
+                        if: marker = 0
+                            return: 0
+                        extents[i] := marker
+                    i := i + 1U
+                return: Types\arena_family_bytes_alignment_target_shape_requirements_template_rank\intern(arena Types\arena_to_ref_lmx\characters(arena) sizeof(KernelLmx) sys.alignof(KernelLmx) element axes 0 template 0)
+        ---
+        arena_element_count_to_ref_lmx:
+            arena :@KernelArena
+            element :@KernelLmx
+            count :size_t
+            template :@@
+            return: @KernelLmx
+            # the Array of element with count unwritten axes: the counted rank
+            # [](k) by value, one Array per count, each axis the record the empty
+            # square gives today; the row carries the template where the walk has one
+            array:
+                axes :@KernelLmx Graph\arena_parent_count\create(arena 0 count)
+                if: axes = 0
+                    return: 0
+                extents :@@ (cast: (@@) axes\storage)
+                i :size_t 0U
+                while: i < count
+                    extents[i] := Records\arena_description\fresh(arena Types\arena_to_ref_lmx\absent_size(arena))
+                    i := i + 1U
+                return: Types\arena_family_bytes_alignment_target_shape_requirements_template_rank\intern(arena Types\arena_to_ref_lmx\characters(arena) sizeof(KernelLmx) sys.alignof(KernelLmx) element axes 0 template 0)
+        ---
+        arena_square:
+            arena :@KernelArena
+            square :@KernelLmx
+            return: @byte
+            extent:
+                count :size_t SquareParts\arena_square_to_size_t\index_count(arena square)
+                if: count = 0U
+                    return: Records\arena_description\fresh(arena Types\arena_to_ref_lmx\absent_size(arena))
+                # the Reader folds an expression of records alone when its list closes ([2 * 3] is the record 6 by then, html LMX_semantics 179: «when their operands are known and the result
+                # is defined, it computes that result during construction»): a square that still holds more than one cell, or one that is no number, is an extent that is not static here
+                # (`[sizeof(int)]char`: the width of a TYPE is the C compiler's of the target, an extent obtained when the declaration runs; `[1 / 0]`: undefined, never given a value)
+                if: count != 1U
+                    return: 0
+                only :@@ (cast: (@@) square\storage)
+                written :@byte (cast: (@byte) only[0])
+                if: Admission\arena_value\number(arena written) = 0
+                    return: 0
+                literal :@KernelLmx Types\arena_record_to_ref_lmx\numeric(arena written)
+                # an exact number is known at construction: a whole nonnegative one is the extent of its value (ARRAY_STORAGE 1.2); the negative and
+                # the noninteger ones are refused before this (arena_square_refusal)
+                if: literal != 0 && Types\item_to_ref_lmx\numeric(literal) = Types\arena_to_ref_lmx\written_decimal(arena)
+                    exact_negative :int 0
+                    exact_magnitude :ulonglong 0ULL
+                    if: Builder\arena_exact_whole\whole(arena written @exact_negative @exact_magnitude) != 1 || exact_negative != 0
+                        return: 0
+                    return: Types\arena_type_negative_magnitude_to_ref_byte\written(arena Types\arena_to_ref_lmx\size(arena) 0 exact_magnitude)
+                # a floating number keeps the extent for the run, where the book's rule of the extent decides it (12.1.2)
+                if: literal = 0 || Types\item_to_ref_lmx\numeric(literal) = Types\arena_to_ref_lmx\floating_class(arena)
+                    return: 0
+                return: Types\arena_type_record_negate\admitted(arena Types\arena_to_ref_lmx\size(arena) written 0)
+        ---
+        arena_exact_whole:
+            arena :@KernelArena
+            record :@byte
+            negative :@int
+            magnitude :@ulonglong
+            return: int
+            whole:
+                exact_negative :int 0
+                coefficient :ulonglong 0ULL
+                exponent :int 0
+                if: Numbers\arena_record_to_int\exact(arena record @exact_negative @coefficient @exponent) = 0
+                    return: -1
+                while: exponent < 0 && coefficient != 0ULL && coefficient % 10ULL = 0ULL
+                    coefficient := coefficient / 10ULL
+                    exponent := exponent + 1
+                if: coefficient != 0ULL && exponent < 0
+                    return: 0
+                value :ulonglong coefficient
+                while: exponent > 0
+                    if: value > (cast: (ulonglong) -1) / 10ULL
+                        return: -1
+                    value := value * 10ULL
+                    exponent := exponent - 1
+                magnitude@ := value
+                negative@ := 0
+                if: value != 0ULL
+                    negative@ := exact_negative
+                return: 1
+        ---
+        arena_square_refusal:
+            arena :@KernelArena
+            square :@KernelLmx
+            return: int
+            # 1 where the square is refused as an extent: a folded exact number that is noninteger or negative, or a negative integer (`[2.5]`, `[-2.5]`,
+            # `[0 - 1]`: the -1 the Reader folds), or a square that
+            # holds no name at any depth and folds to no value (`[1 / 0]`, `[(1 / 0) + 2]`, `[-(1 / 0)]`: undefined, never given a value). A word, a call,
+            # sys.priority or sizeof is a runtime extent; a floating or a decimal number keeps its extent for the run (12.1.2)
+            refusal:
+                count :size_t SquareParts\arena_square_to_size_t\index_count(arena square)
+                # one cell: the square of the Reader's fold. A square of several cells is the representation the Typing reads, its refusal is its own (E18)
+                if: count != 1U
+                    return: 0
+                only :@@ (cast: (@@) square\storage)
+                written :@byte (cast: (@byte) only[0])
+                if: Admission\arena_value\number(arena written) != 0
+                    literal :@KernelLmx Types\arena_record_to_ref_lmx\numeric(arena written)
+                    if: literal != 0 && Types\item_to_ref_lmx\numeric(literal) = Types\arena_to_ref_lmx\written_decimal(arena)
+                        exact_negative :int 0
+                        exact_magnitude :ulonglong 0ULL
+                        exact :int Builder\arena_exact_whole\whole(arena written @exact_negative @exact_magnitude)
+                        if: exact = 0
+                            return: 1
+                        if: exact = 1 && exact_negative != 0
+                            return: 1
+                        return: 0
+                    if: literal = 0 || Types\item_to_ref_lmx\numeric(literal) != Types\arena_to_ref_lmx\signed_class(arena)
+                        return: 0
+                    negative :int 0
+                    magnitude :ulonglong 0ULL
+                    if: Types\arena_record_to_int\integer(arena written @negative @magnitude) != 0
+                        return: 0
+                    return: negative
+                # an expression (a Frame: an operator, a call, sys.priority) that holds no name at any depth and folds to no value; a string or a TYPE word
+                # is not an expression, its refusal is the Typing's (E21, E15)
+                if: Printer\arena_place\field(arena only) != Printer\field\frame
+                    return: 0
+                return: Builder\arena_square_names\walk(arena square 1) = 0
+        ---
+        arena_square_names:
+            arena :@KernelArena
+            square :@KernelLmx
+            # 0 for the classification of the words of a head (an operator is a call there, sys.priority is records alone); 1 for the refusal of an extent
+            operators :int
+            return: int
+            # whether the square holds a field that no expression of records alone has (a word of the program: a variable, a named constant, a call's head;
+            # a string; a square), 1 where it does; 0 where it holds records alone (numbers, characters, signs, the words of the system TYPEs, sys; sizeof and
+            # alignof are the C compiler's: a field that is none), -1 where memory is short. With operators 1, an operator (a Frame named by a sign) holds its
+            # operands, read as a group's are, and sys.priority is a name. The fields of the square, and of each group or body it opens, are read from a stack
+            # of lists, so that no depth of the expression overflows
+            walk:
+                end :size_t SquareParts\arena_square_to_size_t\index_count(arena square)
+                room :size_t 8U
+                lists :@@ (cast: (@@) Memory\count_size\allocate(room sizeof(@)))
+                nexts :@size_t (cast: (@size_t) Memory\count_size\allocate(room sizeof(size_t)))
+                if: lists = 0 || nexts = 0
+                    Memory\address\free(lists)
+                    Memory\address\free(nexts)
+                    return: -1
+                lists[0] := square
+                nexts[0] := 0U
+                depth :size_t 1U
+                answer :int 0
+                while: depth != 0U && answer = 0
+                    top :size_t depth - 1U
+                    list :@KernelLmx (cast: (@KernelLmx) lists[top])
+                    limit :size_t length(list)
+                    if: depth = 1U
+                        limit := end
+                    if: nexts[top] >= limit
+                        depth := depth - 1U
+                        continue
+                    cells :@@ (cast: (@@) list\storage)
+                    at :size_t nexts[top]
+                    nexts[top] := at + 1U
+                    kind :int Printer\arena_place\field(arena cells + at)
+                    name :@KernelLmx Names\arena_slot\lookup(arena cells + at)
+                    opens :int 0
+                    if: kind = Printer\field\comment || kind = Printer\field\skip || kind = Printer\field\literal
+                        continue
+                    if: kind = Printer\field\group
+                        opens := 1
+                    else:
+                        if: kind = Printer\field\frame
+                            # sizeof and alignof are the C compiler's of the target (an extent obtained when the declaration runs): they are no record of the Reader's, so the square is no extent of records
+                            # alone; sys.priority takes a sign, a list of its own (with operators, the refusal of an extent, it is a name: a runtime extent)
+                            if: name != 0 && Printer\arena_name\composite(arena name) = 0 && length(name) = 12U && Memory\left_right_count\compare((cast: (@char) name\storage) "sys.priority" 12U) = 0
+                                if: operators = 0
+                                    opens := 1
+                                else:
+                                    answer := 1
+                            else:
+                                # an operator (`1 / 0`, `-(1 / 0)`) holds its operands: with operators they are walked as a group's are
+                                if: operators != 0 && name != 0 && Printer\arena_name\composite(arena name) = 0 && length(name) != 0U && Text\value\is_sign(((cast: (@char) name\storage))@) != 0
+                                    opens := 1
+                                else:
+                                    answer := 1
+                        else:
+                            if: kind != Printer\field\atom
+                                answer := 1
+                            else:
+                                if: Printer\arena_place\operator(arena cells + at) = 0 && Printer\arena_name_word\equals(arena name "sys") = 0 && Builder\arena_word\base(arena name) = 0
+                                    answer := 1
+                    if: opens != 0 && answer = 0
+                        if: depth = room
+                            wider :size_t room * 2U
+                            grown_lists :@@ (cast: (@@) Memory\count_size\allocate(wider sizeof(@)))
+                            grown_nexts :@size_t (cast: (@size_t) Memory\count_size\allocate(wider sizeof(size_t)))
+                            if: grown_lists = 0 || grown_nexts = 0
+                                Memory\address\free(grown_lists)
+                                Memory\address\free(grown_nexts)
+                                Memory\address\free(lists)
+                                Memory\address\free(nexts)
+                                return: -1
+                            Memory\destination_source_count\copy(grown_lists lists room * sizeof(@))
+                            Memory\destination_source_count\copy(grown_nexts nexts room * sizeof(size_t))
+                            Memory\address\free(lists)
+                            Memory\address\free(nexts)
+                            lists := grown_lists
+                            nexts := grown_nexts
+                            room := wider
+                        lists[depth] := (cast: (@) cells[at])
+                        nexts[depth] := 0U
+                        depth := depth + 1U
+                Memory\address\free(lists)
+                Memory\address\free(nexts)
+                return: answer
+        ---
+        arena_square_to_int:
+            arena :@KernelArena
+            square :@KernelLmx
+            return: int
+        ---
+        arena_value_name:
+            arena :@KernelArena
+            value :@byte
+            name :@KernelLmx
+            return: int
+            # a declared name is any word, bare or exact (grammar, identifiers); the portable form of the names of compiled
+            # methods is a check of compilation
+            declared_name:
+                if: name = 0 || Records\value\type_of(value) != Types\arena_to_ref_lmx\name(arena)
+                    return: 0
+                if: Records\value\type_of((cast: (@byte) name)) != Types\arena_to_ref_lmx\characters(arena) || length(name) = 0U
+                    return: 0
+                first :char ((cast: (@char) name\storage))@
+                return: first = '`' || Scan\character\is_word_start_byte(first) != 0
+        ---
+        arena_slots_count_type:
+            arena :@KernelArena
+            slots :@@
+            count :size_t
+            type :@KernelLmx
+            return: @byte
+            # The record of TYPE that what a declaration writes after its name is: nothing (uninitialized), one value (a literal, or the elements of
+            # an Array in [...] or in a group, which ARRAY_STORAGE 4.3 does not tell apart), or a minus and a literal; admitted by the translator's
+            # own functions (Admission), 0 keeps the tree. At an integer place, the built-in conversion keeps low bits (LMX_semantics :209).
+            value:
+                if: count = 0U
+                    return: Admission\arena_type\uninitialized(arena type)
+                if: count > 2U
+                    return: 0
+                written :size_t 0U
+                written_name :@KernelLmx Names\arena_slot\lookup(arena slots)
+                if: count = 1U
+                    type_fields :@KernelTypeFields (cast: (@KernelTypeFields) type\storage)
+                    listed :int Admission\arena_value_name\square(arena, (cast: (@byte) slots[written]), written_name)
+                    if: listed = 0 && type_fields\family = Types\arena_to_ref_lmx\characters(arena) && written_name = 0
+                        listed := Records\value\type_of((cast: (@byte) slots[written])) = Types\arena_to_ref_lmx\structure(arena)
+                    if: listed != 0
+                        return: Admission\arena_type_square\elements(arena, type, (cast: (@KernelLmx) slots[written]))
+                    ---
+                negate :int 0
+                if: count = 2U
+                    if: Admission\arena_value_name\minus(arena, (cast: (@byte) slots[written]), written_name) = 0
+                        return: 0
+                    negate := 1
+                    written += 1U
+                    written_name := Names\arena_slot\lookup(arena @slots[written])
+                ---
+                tail :@byte (cast: (@byte) slots[written])
+                # the minus that the one-pass reader builds as an operation (`-5`) holds its literal: the literal, negated
+                if: count = 1U
+                    operand :@byte Admission\arena_value_name_to_ref_byte\negated(arena tail written_name)
+                    if: operand != 0
+                        negate := 1
+                        tail := operand
+                        written_name := Names\arena_address\lookup(arena (cast: (@) operand))
+                if: Records\value\type_of(tail) = Types\arena_to_ref_lmx\literal_spelling(arena)
+                    held :@@ (cast: (@@) tail)
+                    digits :@KernelLmx (cast: (@KernelLmx) held@)
+                    if: Scan\text_end_index_start_to_int\number_at((cast: (@char) digits\storage), length(digits), 0U) != 0
+                        if: Types\item_to_ref_lmx\numeric(type) = Types\arena_to_ref_lmx\floating_class(arena)
+                            return: Literal\arena_type_text_count_negate\written(arena, type, (cast: (@char) digits\storage), length(digits), negate)
+                    # a `decimal` place encodes the spelling itself (Numbers, the one encoder): a machine TYPE would not hold its digits
+                    if: Types\arena_type_to_int\decimal_cell(arena type) != 0 || Types\arena_type_to_int\bigint_cell(arena type) != 0
+                        return: Admission\arena_type_literal_negate\record(arena type tail negate)
+                    # a character or a string takes the record the walk would have given it
+                    # A non-floating numeral is typed too, then the integer place path reads its exact record and keeps low bits.
+                    tail := Literal\arena_literal\typed(arena tail)
+                    if: tail = 0
+                        return: 0
+                literal :@byte Builder\arena_value_name_negate\literal_value(arena, tail, written_name, @negate)
+                if: literal = 0
+                    return: 0
+                return: Builder\arena_type_written_number\record(arena type literal negate)
+        ---
+        arena_type_written_number:
+            arena :@KernelArena
+            type :@KernelLmx
+            value :@byte
+            negate :int
+            return: @byte
+            # A number written into an integer place keeps low bits, whether it reached the Builder as a spelling, a Reader
+            # constructor or a typed machine record. Logical, floating and pointer places keep their own rules.
+            record:
+                if: arena = 0 || type = 0 || value = 0
+                    return: 0
+                numeric :@KernelLmx Types\item_to_ref_lmx\numeric(type)
+                fields :@KernelTypeFields (cast: (@KernelTypeFields) type\storage)
+                if: numeric = Types\arena_to_ref_lmx\floating_class(arena) || (fields\family != Types\arena_to_ref_lmx\pointer(arena) && numeric != Types\arena_to_ref_lmx\signed_class(arena) && numeric != Types\arena_to_ref_lmx\unsigned_class(arena) && numeric != Types\arena_to_ref_lmx\logical_class(arena))
+                    return: Admission\arena_type_literal_negate\record(arena type value negate)
+                source :@KernelLmx Types\arena_record_to_ref_lmx\numeric(arena value)
+                if: source = 0
+                    return: Admission\arena_type_literal_negate\record(arena type value negate)
+                source_numeric :@KernelLmx Types\item_to_ref_lmx\numeric(source)
+                negative :int 0
+                magnitude :ulonglong 0ULL
+                if: source_numeric = Types\arena_to_ref_lmx\written_decimal(arena)
+                    if: Builder\arena_exact_whole\whole(arena value @negative @magnitude) != 1
+                        return: 0
+                else:
+                    if: source_numeric = Types\arena_to_ref_lmx\floating_class(arena) || Types\arena_record_to_int\integer(arena value @negative @magnitude) != 0
+                        return: 0
+                if: negate != 0 && magnitude != 0ULL
+                    negative := 1 - negative
+                if: fields\family = Types\arena_to_ref_lmx\pointer(arena)
+                    if: negative != 0
+                        return: 0
+                    width :size_t Types\item\bytes(type)
+                    if: width = 0U || width > sizeof(ulonglong)
+                        return: 0
+                    greatest :ulonglong ((cast: (ulonglong) -1) >> (64U - 8U * width))
+                    if: magnitude > greatest
+                        return: 0
+                    return: Admission\arena_type_literal_negate\record(arena type value negate)
+                if: numeric = Types\arena_to_ref_lmx\signed_class(arena) || numeric = Types\arena_to_ref_lmx\unsigned_class(arena)
+                    return: Types\arena_type_negative_magnitude_to_ref_byte\kept(arena type negative magnitude)
+                return: Types\arena_type_negative_magnitude_to_ref_byte\written(arena type negative magnitude)
+        ---
+        # THE MEMBERS OF A TYPE GROUP, `int: a := 7, b`: one method answers for a cell of a block that declares the name it declares and the place of its value; no Structure is made (opus, 23 December:
+        # the readers of a group ask it and look into no `:=` cell themselves, so that the dense Array record can come to stand under the same question). The TYPE of a member is that of the head of its
+        # block, which the asker holds
+        arena_member_to_ref_ref:
+            arena :@KernelArena
+            block :@KernelLmx
+            at :size_t
+            name :@@KernelLmx
+            held :@@
+            return: @@
+            # the member at of the group block: block is the Frame of a block that declares, whose cells are its members, or the dense Array record that stands for a group of literals, whose elements are
+            # its members and whose names are bound to their addresses. An atom declares its own name and has no value; `a := v` declares a, whose value stands in the slot returned; an element of the
+            # record has its name and its value, which is written into the slot held as a record of the element's TYPE (where held is 0 no record is made and 0 is returned). Through name the name
+            # declared, 0 where the cell declares none or the left of `:=` is no word
+            value:
+                name@ := 0
+                if: Records\value\type_of((cast: (@byte) block)) != Types\arena_to_ref_lmx\structure(arena)
+                    return: element()
+                member :@@ (cast: (@@) block\storage) + at
+                field :int Printer\arena_place\field(arena member)
+                if: field = Printer\field\atom
+                    name@ := Names\arena_slot\lookup(arena member)
+                    return: 0
+                if: field = Printer\field\frame && Walk\lmx_text_to_int\among(Names\arena_slot\lookup(arena member) ":=") != 0
+                    operation :@KernelLmx (cast: (@KernelLmx) member@)
+                    if: length(operation) = 2U
+                        # a left that is no word declares no name; its value stands all the same
+                        if: Printer\arena_place\field(arena (cast: (@@) operation\storage)) = Printer\field\atom
+                            name@ := Names\arena_slot\lookup(arena (cast: (@@) operation\storage))
+                        return: (cast: (@@) operation\storage) + 1U
+                return: 0
+            # the element at of a dense Array record; 0 where the record is no dense Array or memory is short
+            element:
+                target :@KernelLmx Arrays\arena_description\dense(arena Records\value\type_of((cast: (@byte) block)))
+                if: target = 0
+                    return: 0
+                place :@byte (cast: (@byte) block\storage) + at * Types\item\bytes(target)
+                name@ := Names\arena_address\lookup(arena (cast: (@) place))
+                if: held = 0
+                    return: 0
+                record :@byte Records\arena_description_source\write(arena target place)
+                if: record = 0
+                    return: 0
+                held@ := (cast: (@) record)
+                return: held
+        ---
+        arena_slot_to_int:
+            arena :@KernelArena
+            slot :@@
+            return: int
+            # 1 where the slot holds a Frame the colon names (arena_name_to_int\coloned says it of the name)
+            declaring:
+                if: Records\value\type_of((cast: (@byte) slot@)) != Types\arena_to_ref_lmx\structure(arena)
+                    return: 0
+                return: Builder\arena_name_to_int\coloned(arena Names\arena_slot\lookup(arena slot))
+            # 1 where the slot holds the dense Array record of a type group, `int: a := 7, b := 8` laid as one Array: its elements have their names at their addresses (the author: «его элементы именованы в
+            # address->name для транслятора и интерпретатора»). An Array of the language has none, whether it is named as a whole or made while the program ran. A gate that takes a Frame as a type group
+            # asks this beside it; the members are read by arena_member_to_ref_ref
+            dense_group:
+                kind :@KernelLmx Records\value\type_of((cast: (@byte) slot@))
+                if: kind = Types\arena_to_ref_lmx\structure(arena)
+                    return: 0
+                if: Walk\arena_type_to_int\array(arena kind) = 0 || Walk\arena_type_to_int\pointer(arena kind) != 0
+                    return: 0
+                record :@KernelLmx (cast: (@KernelLmx) slot@)
+                if: length(record) = 0U || record\storage = 0
+                    return: 0
+                return: (cast: (int) (Names\arena_address\lookup(arena (cast: (@) record\storage)) != 0))
+        ---
+        # WHAT A CELL OF CODE IS, told once for every walk of a method: the translator's and the interpreter's
+        cells:
+            value :int 0
+            declaration :int 1
+            block :int 2
+            operation :int 3
+            call :int 4
+            word_return :int 5
+            word_if :int 6
+            word_else :int 7
+            word_while :int 8
+            word_other :int 9
+        ---
+        arena_word_to_int:
+            arena :@KernelArena
+            name :@KernelLmx
+            return: int
+            # the word of a statement that a head is, 0 (Builder cells value) where it is none
+            statement:
+                if: name = 0
+                    return: 0
+                if: Printer\arena_name_word\equals(arena name "return") != 0
+                    return: Builder\cells\word_return
+                if: Printer\arena_name_word\equals(arena name "if") != 0
+                    return: Builder\cells\word_if
+                if: Printer\arena_name_word\equals(arena name "else") != 0
+                    return: Builder\cells\word_else
+                if: Printer\arena_name_word\equals(arena name "while") != 0
+                    return: Builder\cells\word_while
+                if: Printer\arena_name_word\equals(arena name "until") != 0 || Printer\arena_name_word\equals(arena name "break") != 0 || Printer\arena_name_word\equals(arena name "continue") != 0 || Printer\arena_name_word\equals(arena name "os") != 0 || Printer\arena_name_word\equals(arena name "default") != 0
+                    return: Builder\cells\word_other
+                return: 0
+        ---
+        list_place_to_int:
+            list :@OperationList
+            place :@@
+            return: int
+            # what the cell at place is: a declaration (one cell, or a record that bears a declared name), a block, a Frame of a statement's word, of a sign or a call, else a value
+            cell:
+                arena :@KernelArena list\arena
+                kind :int Printer\arena_place\field(arena place)
+                if: kind = Printer\field\declaration
+                    return: Builder\cells\declaration
+                name :@KernelLmx Names\arena_slot\lookup(arena place)
+                if: kind = Printer\field\record && name != 0 && Records\value\type_of((cast: (@byte) name)) = Types\arena_to_ref_lmx\characters(arena)
+                    first :char ((cast: (@char) name\storage))@
+                    if: first = '`' || Scan\character\is_word_start_byte(first) != 0
+                        return: Builder\cells\declaration
+                if: kind = Printer\field\group
+                    return: Builder\cells\block
+                if: kind != Printer\field\frame
+                    return: Builder\cells\value
+                word :int Builder\arena_word_to_int\statement(arena name)
+                if: word != 0
+                    return: word
+                if: Operations\list_name_to_ref_sign\row(list name) != 0
+                    return: Builder\cells\operation
+                return: Builder\cells\call
+        ---
+        arena_name_to_int:
+            arena :@KernelArena
+            name :@KernelLmx
+            return: int
+            # 1 where the name is the name of a Frame the colon names: the colon takes the first word of its head, so `:int` is one word, `:@a[1]` the Structure of
+            # the parts [`:@a` `[1]`], and `:[2]int` the Structure of the parts [`:` `[2]` `int`], the colon alone where a square or a group follows it; never `::`
+            # or `:=`
+            coloned:
+                if: name = 0 || length(name) < 2U
+                    return: 0
+                if: Records\value\type_of((cast: (@byte) name)) = Types\arena_to_ref_lmx\characters(arena)
+                    bytes :@char (cast: (@char) name\storage)
+                    return: bytes[0] = ':' && bytes[1] != ':' && bytes[1] != '='
+                if: Records\value\type_of((cast: (@byte) name)) != Types\arena_to_ref_lmx\structure(arena)
+                    return: 0
+                parts :@@ (cast: (@@) name\storage)
+                first :@KernelLmx Names\arena_slot\lookup(arena parts)
+                if: first = 0 || length(first) = 0U || Records\value\type_of((cast: (@byte) first)) != Types\arena_to_ref_lmx\characters(arena)
+                    return: 0
+                bytes :@char (cast: (@char) first\storage)
+                if: bytes[0] != ':'
+                    return: 0
+                if: length(first) = 1U
+                    return: 1
+                return: bytes[1] != ':' && bytes[1] != '='
+        ---
+        # whether the name is a word made only of `@` signs, of any count (`@`, `@@`, `@@@`): one pointer mark, and a TYPE made only of them is a pointer
+        # of that depth (the L2 spec: pointer depth is unrestricted). Every reader of a pointer-only TYPE asks this question; a depth cap is the writer's
+        arena_pointer_marks_to_int:
+            arena :@KernelArena
+            name :@KernelLmx
+            return: int
+            only:
+                if: name = 0 || length(name) = 0U || Records\value\type_of((cast: (@byte) name)) != Types\arena_to_ref_lmx\characters(arena)
+                    return: 0
+                bytes :@char (cast: (@char) name\storage)
+                at :size_t 0U
+                while: at < length(name)
+                    if: bytes[at] != '@'
+                        return: 0
+                    at := at + 1U
+                return: 1
+        ---
+        arena_name_to_ref_lmx:
+            arena :@KernelArena
+            name :@KernelLmx
+            return: @KernelLmx
+            # the TYPE head a colon name writes, the colon taken off: a word (`int`, `@Model`) where the name is one, else the Structure of its parts, whose first is
+            # the word that held the colon without it (`@a` of `:@a`) or, where the colon stood alone, gone; 0 where the name is no colon name
+            head:
+                if: Builder\arena_name_to_int\coloned(arena name) = 0
+                    return: 0
+                if: Records\value\type_of((cast: (@byte) name)) = Types\arena_to_ref_lmx\characters(arena)
+                    return: Names\arena_bytes_count\intern(arena, (cast: (@char) name\storage) + 1U, length(name) - 1U)
+                parts :@@ (cast: (@@) name\storage)
+                first :@KernelLmx Names\arena_slot\lookup(arena parts)
+                skipped :size_t 0U
+                if: length(first) = 1U
+                    skipped := 1U
+                rest :@KernelLmx Graph\arena_parent_count\create(arena 0 length(name) - skipped)
+                if: rest = 0
+                    return: 0
+                kept :@@ (cast: (@@) rest\storage)
+                at :size_t 0U
+                if: skipped = 0U
+                    word :@byte Records\arena_description\fresh(arena Types\arena_to_ref_lmx\name(arena))
+                    if: word = 0 || Names\arena_address_record\bind(arena word Names\arena_bytes_count\intern(arena, (cast: (@char) first\storage) + 1U, length(first) - 1U)) != 0
+                        return: 0
+                    kept[0] := word
+                    at := 1U
+                while: at + skipped < length(name)
+                    kept[at] := parts[at + skipped]
+                    at := at + 1U
+                return: rest
+        ---
+        arena_structure_index_pair_to_ref_lmx:
+            arena :@KernelArena
+            structure :@KernelLmx
+            index :size_t
+            declared :@@KernelLmx
+            return: @KernelLmx
+            # The pair P0 writes for a single declaration `name :T value`: the slot at index is the Frame the colon names, the slot before it holds the
+            # declared name, and the body of the Frame is what is written after the head. It gives the TYPE head, the colon taken off: a word (`int`,
+            # `@Model`), or the Structure of the parts after the colon; the declared name through declared. 0 where the two slots are no such pair. Only the
+            # settle step below reads the pair; whatever follows it reads the ONE cell it makes (arena_structure_index_declared_to_ref_lmx).
+            head:
+                if: index = 0U || index >= length(structure)
+                    return: 0
+                slots :@@ (cast: (@@) structure\storage)
+                if: Builder\arena_slot_to_int\declaring(arena @slots[index]) = 0
+                    return: 0
+                before :@KernelLmx Names\arena_slot\lookup(arena @slots[index - 1U])
+                if: Builder\arena_value_name\declared_name(arena, (cast: (@byte) slots[index - 1U]), before) = 0
+                    return: 0
+                declared@ := before
+                return: Builder\arena_name_to_ref_lmx\head(arena Names\arena_slot\lookup(arena @slots[index]))
+        ---
+        arena_place_declared_to_ref_lmx:
+            arena :@KernelArena
+            place :@@
+            declared :@@KernelLmx
+            return: @KernelLmx
+            # THE reader of a single declaration `name :T value` the Builder did not settle, for every pass that reads it after the Builder. It is ONE cell: a
+            # Structure named by the declared name (the table, by its address), whose cells are the colon `:`, the TYPE as ONE value (a word, a composite
+            # named by itself, or the one Frame or square it is) and then what was written after the head. The declared name comes from the table, never from
+            # an atom beside the value. It gives the TYPE head: the word, the composite, or for a TYPE of one Structure the Structure of that one part; the
+            # declared name through declared; the tail is the cells from the third. 0 where the cell at place is no such Structure (a record of a system TYPE
+            # is read as a record). Where declared is 0 it only says whether the cell is such a declaration: the result is then no head.
+            head:
+                if: Records\value\type_of((cast: (@byte) place@)) != Types\arena_to_ref_lmx\structure(arena)
+                    return: 0
+                name :@KernelLmx Names\arena_slot\lookup(arena place)
+                return: Builder\arena_place_named_declared_to_ref_lmx\head(arena place name declared)
+        ---
+        # the reader above for a place whose name the caller has looked up already: name is Names\arena_slot\lookup(arena place), and the
+        # name is not looked up a second time (the printer's field has it); the rest is the reader above, unchanged
+        arena_place_named_declared_to_ref_lmx:
+            arena :@KernelArena
+            place :@@
+            name :@KernelLmx
+            declared :@@KernelLmx
+            return: @KernelLmx
+            head:
+                if: Records\value\type_of((cast: (@byte) place@)) != Types\arena_to_ref_lmx\structure(arena)
+                    return: 0
+                return: Builder\arena_place_named_declared_to_ref_lmx\head_known(arena place name declared)
+            # the same reader without its TYPE test: a caller that holds the record of the cell has the TYPE of its value there (graph.lm2, the fill), and asks
+            # no second time; the result is the same as head's wherever the value is a Structure, and head gives 0 where it is not
+            head_known:
+                if: name = 0 || length(name) = 0U || Records\value\type_of((cast: (@byte) name)) != Types\arena_to_ref_lmx\characters(arena)
+                    return: 0
+                first :char ((cast: (@char) name\storage))@
+                if: first != '`' && Scan\character\is_word_start_byte(first) = 0
+                    return: 0
+                # `values[:hi]` is an item's index, not the word: a declared name is a word
+                if: ((cast: (@char) name\storage))[length(name) - 1U] = '['
+                    return: 0
+                body :@KernelLmx (cast: (@KernelLmx) place@)
+                if: length(body) < 2U
+                    return: 0
+                cells :@@ (cast: (@@) body\storage)
+                if: Records\value\type_of((cast: (@byte) cells[0])) != Types\arena_to_ref_lmx\name(arena)
+                    return: 0
+                colon :@KernelLmx Names\arena_slot\lookup(arena @cells[0])
+                if: colon = 0 || Records\value\type_of((cast: (@byte) colon)) != Types\arena_to_ref_lmx\characters(arena) || length(colon) != 1U || ((cast: (@char) colon\storage))@ != ':'
+                    return: 0
+                if: declared = 0
+                    return: colon
+                declared@ := name
+                # a TYPE cell that already is a description is handed on as it stands
+                if: Records\value\type_of((cast: (@byte) cells[1])) = Types\arena_to_ref_lmx\meta(arena)
+                    return: (cast: (@KernelLmx) cells[1])
+                written :@KernelLmx Names\arena_slot\lookup(arena @cells[1])
+                if: Records\value\type_of((cast: (@byte) cells[1])) = Types\arena_to_ref_lmx\name(arena) || (cast: (@) written) = cells[1]
+                    return: written
+                # a TYPE `@Model` is kept as the Frame `@`[Model]; the reader of the head gives it back as the word, with its marks
+                marked_word :@KernelLmx Builder\arena_slot_to_ref_lmx\marked(arena @cells[1])
+                if: marked_word != 0
+                    return: marked_word
+                one :@KernelLmx Graph\arena_parent_count\create(arena 0 1U)
+                if: one = 0
+                    return: 0
+                held :@@ (cast: (@@) one\storage)
+                held[0] := cells[1]
+                return: one
+        ---
+        arena_structure_index_declared_to_ref_lmx:
+            arena :@KernelArena
+            structure :@KernelLmx
+            index :size_t
+            declared :@@KernelLmx
+            return: @KernelLmx
+            # the cell at index of a Structure, read by the reader of a place above
+            head:
+                if: index >= length(structure)
+                    return: 0
+                slots :@@ (cast: (@@) structure\storage)
+                return: Builder\arena_place_declared_to_ref_lmx\head(arena slots + index declared)
+        ---
+        arena_structure_index_status_to_int:
+            arena :@KernelArena
+            structure :@KernelLmx
+            index :size_t
+            status :@int
+            return: int
+            # The single declaration at index of a Structure, in the pair P0 writes: 0 where the slot is no Frame the colon names; else after it was read, 1
+            # where the pair became ONE cell (a record under the declared name where the TYPE admits what is written, else a Structure named by it that holds
+            # the head and the tail; the slot of the Frame is gone, those after it moved up), 2 where the Frame stands alone (no declared name before it; the
+            # literals written in it take the records the walk would have given them), 3 where memory is short or the TYPE invalid (status says which).
+            settled:
+                slots :@@ (cast: (@@) structure\storage)
+                if: Builder\arena_slot_to_int\declaring(arena @slots[index]) = 0
+                    return: 0
+                frame :@KernelLmx (cast: (@KernelLmx) slots[index])
+                declared :@KernelLmx 0
+                head :@KernelLmx Builder\arena_structure_index_pair_to_ref_lmx\head(arena structure index @declared)
+                record :@byte 0
+                if: head != 0
+                    type :@KernelLmx Builder\arena_head_status_to_ref_lmx\classify(arena head status 0 0 0)
+                    if: status@ != 0
+                        return: 3
+                    if: type != 0
+                        record := Builder\arena_slots_count_type\value(arena, (cast: (@@) frame\storage), length(frame), type)
+                if: record = 0
+                    inner :@@ (cast: (@@) frame\storage)
+                    at :size_t 0U
+                    while: at < length(frame)
+                        if: Records\value\type_of((cast: (@byte) inner[at])) = Types\arena_to_ref_lmx\literal_spelling(arena) && Builder\arena_structure_slot\literal(arena frame @inner[at]) != 0
+                            status@ := 1
+                            return: 3
+                        at := at + 1U
+                    if: head = 0
+                        return: 2
+                    # a declaration the TYPE does not admit is ONE cell as well: a Structure named by the declared name (the table, by its address), whose
+                    # cells are the colon, the TYPE as one value and then what the Frame held. The pair exists in the output of P0 only.
+                    made :@KernelLmx Graph\arena_parent_count\create(arena structure length(frame) + 2U)
+                    mark :@byte Records\arena_description\fresh(arena Types\arena_to_ref_lmx\name(arena))
+                    if: made = 0 || mark = 0 || Names\arena_address_record\bind(arena mark Names\arena_bytes_count\intern(arena ":" 1U)) != 0 || Names\arena_address_record\bind(arena made declared) != 0
+                        status@ := 1
+                        return: 3
+                    fields :@@ (cast: (@@) made\storage)
+                    fields[0] := mark
+                    # the TYPE: a word as its atom, a TYPE of one Structure (a path) as that Structure, a composite as the value named by itself
+                    if: Records\value\type_of((cast: (@byte) head)) != Types\arena_to_ref_lmx\structure(arena)
+                        word :@byte Records\arena_description\fresh(arena Types\arena_to_ref_lmx\name(arena))
+                        if: word = 0 || Names\arena_address_record\bind(arena word head) != 0
+                            status@ := 1
+                            return: 3
+                        fields[1] := word
+                    else:
+                        if: length(head) = 1U
+                            fields[1] := ((cast: (@@) head\storage))@
+                        else:
+                            if: Names\arena_address_record\bind(arena head head) != 0
+                                status@ := 1
+                                return: 3
+                            fields[1] := head
+                        if: Records\value\type_of((cast: (@byte) fields[1])) = Types\arena_to_ref_lmx\structure(arena)
+                            sys.changeParent((cast: (@KernelLmx) fields[1]) made)
+                    at := 0U
+                    while: at < length(frame)
+                        fields[at + 2U] := inner[at]
+                        if: Records\value\type_of((cast: (@byte) inner[at])) = Types\arena_to_ref_lmx\structure(arena)
+                            sys.changeParent((cast: (@KernelLmx) inner[at]) made)
+                        at := at + 1U
+                    slots[index - 1U] := made
+                    if: Graph\arena_source_source_index_destination_destination_index_count\copy_slots(arena, structure, index + 1U, structure, index, length(structure) - index - 1U) != 0
+                        status@ := 1
+                        return: 3
+                    structure\length := length(structure) - 1U
+                    return: 1
+                slots[index - 1U] := record
+                if: Names\arena_slot_record\rename(arena @slots[index - 1U] declared) != 0
+                    status@ := 1
+                    return: 3
+                made :@KernelLmx Records\value\type_of(record)
+                made_fields :@KernelTypeFields (cast: (@KernelTypeFields) made\storage)
+                if: made_fields\family = Types\arena_to_ref_lmx\structure(arena) || made_fields\family = Types\arena_to_ref_lmx\characters(arena)
+                    sys.changeParent((cast: (@KernelLmx) record) structure)
+                if: Graph\arena_source_source_index_destination_destination_index_count\copy_slots(arena, structure, index + 1U, structure, index, length(structure) - index - 1U) != 0
+                    status@ := 1
+                    return: 3
+                structure\length := length(structure) - 1U
+                return: 1
+        ---
+        arena_value_name_negate:
+            arena :@KernelArena
+            value :@byte
+            name :@KernelLmx
+            negate :@int
+            return: @byte
+            # the literal a value writes: a literal record, or one inside a group (which is transparent), after one minus at
+            # most
+            literal_value:
+                written :@byte value
+                written_name :@KernelLmx name
+                # into the groups, one by one
+                while: written_name = 0 || Admission\arena_value\number(arena written) != 0
+                    type :@KernelLmx Records\value\type_of(written)
+                    type_fields :@KernelTypeFields (cast: (@KernelTypeFields) type\storage)
+                    if: Admission\arena_value\number(arena written) != 0 || type_fields\family = Types\arena_to_ref_lmx\characters(arena)
+                        return: written
+                    if: type_fields\family != Types\arena_to_ref_lmx\structure(arena)
+                        break
+                    group :@KernelLmx (cast: (@KernelLmx) written)
+                    if: length(group) = 0U || length(group) > 2U
+                        break
+                    slots :@@ (cast: (@@) group\storage)
+                    at :size_t 0U
+                    if: length(group) = 2U
+                        if: negate@ != 0 || Admission\arena_value_name\minus(arena, (cast: (@byte) slots[0]), Names\arena_slot\lookup(arena @slots[0])) = 0
+                            break
+                        negate@ := 1
+                        at := 1U
+                    ---
+                    written := (cast: (@byte) slots[at])
+                    written_name := Names\arena_slot\lookup(arena @slots[at])
+                return: 0
+        ---
+        # THE MEASURE (a copy of builder.lm2 for the measure only; it prints and changes nothing else): kernel_part\holds is 1 where a target
+        # is one of the first arena\kernel_end cells of the root that holds the structure of the declaration, the kernel's part
+        kernel_part:
+            arena :@KernelArena
+            structure :@KernelLmx
+            target :@KernelLmx
+            return: int
+            holds:
+                top :@KernelLmx structure
+                while: top != 0 && top\parent != 0
+                    top := top\parent
+                if: top = 0 || target = 0
+                    return: 0
+                # the top-level cell that holds the target: the child of the root above it (a target nested in a kernel Structure is a kernel cell)
+                child :@KernelLmx target
+                while: child != 0 && child\parent != top && child\parent != 0
+                    child := child\parent
+                if: child = 0 || child\parent != top
+                    return: 0
+                cells :@@ (cast: (@@) top\storage)
+                at :size_t 0U
+                while: at < arena\kernel_end && at < length(top)
+                    if: (cast: (@byte) cells[at]) = (cast: (@byte) child)
+                        return: 1
+                    at := at + 1U
+                return: 0
+        ---
+        measure_put:
+            buf :@char
+            pos :size_t
+            text :@char
+            return: size_t
+            put:
+                at :size_t 0U
+                while: text[at] != 0 && pos + at < 500U
+                    buf[pos + at] := text[at]
+                    at := at + 1U
+                buf[pos + at] := 0
+                return: pos + at
+        ---
+        measure_name:
+            name :@KernelLmx
+            return: @char
+            text:
+                if: name = 0
+                    return: "?"
+                count :size_t length(name)
+                bytes :@char (cast: (@char) name\storage)
+                out :@char (cast: (@char) Memory\count_size\allocate(count + 1U, 1U))
+                if: out = 0
+                    return: "?"
+                Memory\destination_source_count\copy(out bytes count)
+                out[count] := 0
+                return: out
+        ---
+        measure_line:
+            arena :@KernelArena
+            structure :@KernelLmx
+            kind :@char
+            slot :@@
+            word :@KernelLmx
+            target :@KernelLmx
+            return: int
+            print:
+                buf :@char (cast: (@char) Memory\count_size\allocate(512U, 1U))
+                if: buf = 0
+                    return: 1
+                pos :size_t Builder\measure_put\put(buf 0U kind)
+                pos := Builder\measure_put\put(buf pos " place=")
+                pos := Builder\measure_put\put(buf pos Builder\measure_name\text(Names\arena_slot\lookup(arena slot)))
+                pos := Builder\measure_put\put(buf pos " word=")
+                pos := Builder\measure_put\put(buf pos Builder\measure_name\text(word))
+                pos := Builder\measure_put\put(buf pos " target=")
+                pos := Builder\measure_put\put(buf pos Builder\measure_name\text(target))
+                Platform\text\line(buf)
+                return: 0
+    end: Builder

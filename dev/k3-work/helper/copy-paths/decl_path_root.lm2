@@ -1,0 +1,9 @@
+# COMPILED (helper, 24 December 2026): the same text as the interpreter's T2, compiled: the root's `p :@int @(Data\cell)`, read through. Expected: 6.
+Data:
+    cell :int 6
+DeclPathRoot:
+    p :@int @(Data\cell)
+    return: int
+    run:
+        return: p@
+end: DeclPathRoot

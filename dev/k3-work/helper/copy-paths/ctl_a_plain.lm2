@@ -1,0 +1,40 @@
+# CONTROL for (a) (helper, for fifth, 24 December 2026): the shape of copy_path_inside with NO pointer place. The copy writes its own place (`cell := 11`)
+# and returns it. Expected: 0 (answered; the maker's cell stays 6). If this refuses by "a name that no place of the method has", the refusal is not
+# about pointers.
+Shared:
+    cell :int 6
+    write:
+        return: int
+        one:
+            cell := 11
+            return: cell
+Heard:
+    done :int 0
+    a:
+        note:
+            Heard\done := Heard\done + 1
+PostCtlAPlain:
+    import: @layout
+    turns :int 0
+    worker :@ 0
+    return: int
+    turn:
+        PostCtlAPlain\turns := PostCtlAPlain\turns + 1
+        me :@KernelLmx Thread\ref_lmx\current()
+        arena :@KernelArena Thread\item_to_ref_KernelArena\arena(me)
+        if: PostCtlAPlain\turns = 1
+            PostCtlAPlain\worker := sys.thread(@Shared)
+            asked :@ PostCtlAPlain\worker
+            post:
+                ask:
+                    asked\write\one()
+                answer:
+                    Heard\a\note
+        if: PostCtlAPlain\turns < 400 && arena\waits != 0
+            sys.endturn()
+        if: Heard\done != 1
+            return: 2
+        if: Shared\cell != 6
+            return: 3
+        return: (cast: (int) (arena\waits != 0))
+end: PostCtlAPlain

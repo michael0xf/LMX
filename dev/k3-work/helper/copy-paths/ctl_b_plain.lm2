@@ -1,0 +1,36 @@
+# CONTROL for (b) (helper, for fifth, 24 December 2026): the shape of copy_path_outside with NO pointer and with its own place: the copied method returns
+# `cell`, a place of Shared (inside the copied part). Expected: 0 (answered). Shows the made Thread reads its own places.
+Shared:
+    cell :int 6
+    read:
+        return: int
+        one:
+            return: cell
+Heard:
+    done :int 0
+    a:
+        note:
+            Heard\done := Heard\done + 1
+PostCtlBPlain:
+    import: @layout
+    turns :int 0
+    worker :@ 0
+    return: int
+    turn:
+        PostCtlBPlain\turns := PostCtlBPlain\turns + 1
+        me :@KernelLmx Thread\ref_lmx\current()
+        arena :@KernelArena Thread\item_to_ref_KernelArena\arena(me)
+        if: PostCtlBPlain\turns = 1
+            PostCtlBPlain\worker := sys.thread(@Shared)
+            asked :@ PostCtlBPlain\worker
+            post:
+                ask:
+                    asked\read\one()
+                answer:
+                    Heard\a\note
+        if: PostCtlBPlain\turns < 400 && arena\waits != 0
+            sys.endturn()
+        if: Heard\done != 1
+            return: 2
+        return: (cast: (int) (arena\waits != 0))
+end: PostCtlBPlain

@@ -1,0 +1,10 @@
+# COMPILED (helper, 24 December 2026): the same text as the interpreter's T4, compiled: `p :@int @(Data\cell)` declared INSIDE the method, read through.
+# Expected: 6.
+Data:
+    cell :int 6
+DeclPathMethod:
+    return: int
+    run:
+        p :@int @(Data\cell)
+        return: p@
+end: DeclPathMethod

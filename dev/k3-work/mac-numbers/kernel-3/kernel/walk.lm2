@@ -19891,9 +19891,17 @@ immutable:
                     LowerOut\text_lmx_to_int\add(text word)
                     if: LowerOut\text_char_to_int\put(text ' ') != 0
                         return: 2
+                    # a written whole number that travels as a bigint (one past the widest machine TYPE) is made by the library before the letter takes it
+                    closing :int 0
+                    if: kind != 0 && Types\arena_type_to_int\bigint_cell(arena kind) != 0 && Walk\state_slot_to_int\bigint_literal(state valued) != 0
+                        closing := Walk\state_into_value_text_to_int\opening(state kind valued text)
+                        if: closing < 0
+                            return: 2
                     part :int Walk\state_slot_indent_text_to_int\expression(state valued indent text)
                     if: part != 0
                         return: part
+                    if: closing != 0 && LowerOut\text_char_to_int\put(text ')') != 0
+                        return: 2
                     if: LowerOut\text_char_to_int\put(text '\n') != 0
                         return: 2
                     at := at + 1U

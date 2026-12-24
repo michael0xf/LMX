@@ -1,5 +1,10 @@
 # Pointer places that change under ROOT-CALL-WRITE point 1 (haiku, 24 December 2026)
 
+**The rule counted below was withdrawn by fable_pc on 24 December 2026.** The builder already makes the record for `name :@Model 0` and for a
+DATA `name :@T @path` (its steps `owed` and `aimed`), and a TYPE name that an `import:` brings and that is a C record of the layout stays a
+declaration by fable_pc's ruling of 23 December. So the numbers below count the wider rule as it was first stated; they are not a change to
+make. The graph census that was to check part 1 is stopped.
+
 Rule counted (as Opus and fable_pc state it): every pointer place, any level (`@`, `@@`, `@KernelLmx`, `@char`, `@byte`...), whose initializer is
 `0` (0, 0U, 0UL, 0L) or the address of a Structure, `@( ... )`, becomes ONE record with an address, no longer a declaration. The address is
 also tested against the groups of the sources read: `inside` = yes when its first path segment names a group of the same set.

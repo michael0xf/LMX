@@ -1,0 +1,12 @@
+# case	file	entry	expected	note (haiku, 24 December 2026): the Windows rows of 5fed73496 (kernel 196): five acceptance rows of the families of Opus's list, which exist at c81693b3d too (finder: no new one), and six program files of the same families that have no row (each returns 0 where all is right, by its own header)
+index_paths	index_paths.lm2	IndexPaths\run	0	acceptance row (index)
+turn_lent	turn_lent.lm2	TurnLentCheck\run	0	acceptance row (turn_lent)
+turn_lent_root	turn_lent_root.lm2	TurnLentRoot\run	0	acceptance row (turn_lent)
+sizeof_array	sizeof_array.lm2	SizeofArray\run	0	acceptance row (sizeof)
+piece_call	piece_call.lm2	PieceCall\run	0	acceptance row (piece_call)
+array_computed	array_computed.lm2	ArrayComputed\run	0	no row; run returns 0 or the number of the check that differs
+level_wide	level_wide.lm2	LevelWide\run	0	no row; the sum of the locals is 34453
+turn_lent_ground	turn_lent_ground.lm2	TurnLentGroundCheck\run	0	no row
+interpreter_steps	interpreter_steps.lm2	InterpreterSteps\run	0	no row; 0 where all are right
+interpreter_heads	interpreter_heads.lm2	InterpreterHeads\run	0	no row; 0 where all are right
+interpreter_sizeof	interpreter_sizeof.lm2	InterpreterSizeof\run	0	no row; the number of the case that failed, 0 where all are right

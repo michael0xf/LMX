@@ -8421,8 +8421,8 @@ immutable:
                 arena :@KernelArena state\arena
                 group :@KernelLmx Walk\method_group_to_ref_lmx\of(state method)
                 # a sink of the unit begins with the line of its module, which the assembly writes once for all the groups of the module
-                # the pointer to the graph of an entry is its `lexical`, the owner of the method: the group
-                state\group := group
+                # the pointer to the graph of an entry is the root: it is written from the root, so that the mark of its call hands the method its owner
+                state\group := 0
                 module :@KernelLmx group
                 while: module != 0 && module\parent != 0 && Walk\arena_rooted_to_int\module_level(arena module) = 0
                     module := module\parent
@@ -17649,12 +17649,31 @@ immutable:
                     level := level + 1U
                     above := above\parent
                 skip@ := level
+                climbed :size_t up
+                if: up != 0U
+                    kept_method :@KernelLmx state\method
+                    kept_callee :@KernelLmx state\callee
+                    kept_marking :int state\owner_marking
+                    if: state\method = 0
+                        state\method := owner
+                    above_call :@KernelLmx Walk\state_text_text_to_ref_lmx\library(state "Records" "owner_above_to_ref")
+                    state\method := kept_method
+                    if: above_call = 0
+                        return: Walk\state_form_to_int\note(state "graph_place_read")
+                    state\owner_marking := 1
+                    while: climbed != 0U
+                        state\callee := above_call
+                        if: Walk\state_slot_text_to_int\named_path(state 0 text) != 0 || LowerOut\text_char_to_int\put(text '(') != 0
+                            return: 2
+                        climbed := climbed - 1U
+                    state\callee := kept_callee
+                    state\owner_marking := kept_marking
                 if: LowerOut\text_word_to_int\add(text "lm0_graph") != 0
                     return: 2
-                while: up != 0U
-                    if: LowerOut\text_word_to_int\add(text "\\parent") != 0
+                while: climbed != up
+                    if: LowerOut\text_char_to_int\put(text ')') != 0
                         return: 2
-                    up := up - 1U
+                    climbed := climbed + 1U
                 return: 0
         ---
         state_owner_text_text_to_int:

@@ -8,11 +8,11 @@ PArrInPos:
     import: @layout
     return: int
     run:
-        Platform\text_code\line("cell", 33)
+        Platform.text_code\line("cell", 33)
         x :[2]int [1 2]
         r :[2]int Take\calc(x)
         e :int 2
         if: r[1] != e
-            Platform\text_code\line("differs", 33)
+            Platform.text_code\line("differs", 33)
         return: 0
 end: PArrInPos

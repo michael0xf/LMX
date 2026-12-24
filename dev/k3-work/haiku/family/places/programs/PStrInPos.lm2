@@ -10,11 +10,11 @@ PStrInPos:
     import: @layout
     return: int
     run:
-        Platform\text_code\line("cell", 43)
+        Platform.text_code\line("cell", 43)
         m :Model
         r :Model Take\calc(m)
         e :int 3
         if: r\n != e
-            Platform\text_code\line("differs", 43)
+            Platform.text_code\line("differs", 43)
         return: 0
 end: PStrInPos

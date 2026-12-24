@@ -1,16 +1,16 @@
 include: "<stddef.h>"
 Holder:
-    f :int
+    f :int 0
 PIntPath:
     import: @layout
     return: int
     run:
-        Platform\text_code\line("cell", 8)
+        Platform.text_code\line("cell", 8)
         x :int 300
         s :@Holder @Holder
         s\f := x
         e :int 300
         if: s\f != e
-            Platform\text_code\line("differs", 8)
+            Platform.text_code\line("differs", 8)
         return: 0
 end: PIntPath

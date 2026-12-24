@@ -8,11 +8,11 @@ PIntInPos:
     import: @layout
     return: int
     run:
-        Platform\text_code\line("cell", 3)
+        Platform.text_code\line("cell", 3)
         x :int 300
         r :int Take\calc(x)
         e :int 300
         if: r != e
-            Platform\text_code\line("differs", 3)
+            Platform.text_code\line("differs", 3)
         return: 0
 end: PIntInPos

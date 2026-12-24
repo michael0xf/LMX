@@ -1,0 +1,7 @@
+every method is walked, for:
+the kernel of the graph is not the program's own
+the call gives more actuals than the method has inputs 1
+in Gap3B\run
+the unit as the walk left it is refused by L1Unit: a cast TYPE that is not one system TYPE name is not written in this slice
+at the name cast
+tool: exit 11

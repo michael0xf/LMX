@@ -10,11 +10,11 @@ PStrInName:
     import: @layout
     return: int
     run:
-        Platform\text_code\line("cell", 44)
+        Platform.text_code\line("cell", 44)
         m :Model
         r :Model Take\calc(a := m)
         e :int 3
         if: r\n != e
-            Platform\text_code\line("differs", 44)
+            Platform.text_code\line("differs", 44)
         return: 0
 end: PStrInName

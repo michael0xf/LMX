@@ -10,10 +10,10 @@ PStrResult:
     import: @layout
     return: int
     run:
-        Platform\text_code\line("cell", 46)
+        Platform.text_code\line("cell", 46)
         r :int Make\calc()
         e :int 3
         if: r != e
-            Platform\text_code\line("differs", 46)
+            Platform.text_code\line("differs", 46)
         return: 0
 end: PStrResult

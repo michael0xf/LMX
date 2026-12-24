@@ -3,13 +3,13 @@ PArrGroup:
     import: @layout
     return: int
     run:
-        Platform\text_code\line("cell", 40)
+        Platform.text_code\line("cell", 40)
         x :[2]int [1 2]
         ga :[2]int
         gb :[2]int
         (ga; gb) := (x; x)
         e :int 2
         if: gb[1] != e
-            Platform\text_code\line("differs", 40)
+            Platform.text_code\line("differs", 40)
         return: 0
 end: PArrGroup

@@ -8,13 +8,13 @@ PPtrInFrame:
     import: @layout
     return: int
     run:
-        Platform\text_code\line("cell", 25)
+        Platform.text_code\line("cell", 25)
         v :int 5
         x :@int @v
         a :@int x
         r :@int Take\calc()
         e :int 5
         if: r@ != e
-            Platform\text_code\line("differs", 25)
+            Platform.text_code\line("differs", 25)
         return: 0
 end: PPtrInFrame

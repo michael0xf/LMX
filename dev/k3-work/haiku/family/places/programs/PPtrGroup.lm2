@@ -3,7 +3,7 @@ PPtrGroup:
     import: @layout
     return: int
     run:
-        Platform\text_code\line("cell", 30)
+        Platform.text_code\line("cell", 30)
         v :int 5
         x :@int @v
         ga :@int
@@ -11,6 +11,6 @@ PPtrGroup:
         (ga; gb) := (x; x)
         e :int 5
         if: gb@ != e
-            Platform\text_code\line("differs", 30)
+            Platform.text_code\line("differs", 30)
         return: 0
 end: PPtrGroup

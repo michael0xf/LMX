@@ -8,11 +8,11 @@ PDblInPos:
     import: @layout
     return: int
     run:
-        Platform\text_code\line("cell", 13)
+        Platform.text_code\line("cell", 13)
         x :double 2.75
         r :double Take\calc(x)
         e :double 2.75
         if: r != e
-            Platform\text_code\line("differs", 13)
+            Platform.text_code\line("differs", 13)
         return: 0
 end: PDblInPos

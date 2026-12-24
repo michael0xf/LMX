@@ -8,12 +8,12 @@ PPtrInPos:
     import: @layout
     return: int
     run:
-        Platform\text_code\line("cell", 23)
+        Platform.text_code\line("cell", 23)
         v :int 5
         x :@int @v
         r :@int Take\calc(x)
         e :int 5
         if: r@ != e
-            Platform\text_code\line("differs", 23)
+            Platform.text_code\line("differs", 23)
         return: 0
 end: PPtrInPos

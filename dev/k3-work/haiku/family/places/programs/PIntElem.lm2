@@ -3,12 +3,12 @@ PIntElem:
     import: @layout
     return: int
     run:
-        Platform\text_code\line("cell", 7)
+        Platform.text_code\line("cell", 7)
         x :int 300
         arr :[2]int
         arr[1] := x
         e :int 300
         if: arr[1] != e
-            Platform\text_code\line("differs", 7)
+            Platform.text_code\line("differs", 7)
         return: 0
 end: PIntElem

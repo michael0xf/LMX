@@ -7,12 +7,12 @@ PStrField:
     import: @layout
     return: int
     run:
-        Platform\text_code\line("cell", 42)
+        Platform.text_code\line("cell", 42)
         m :Model
         h :@Holder @Holder
         h\f := m
         e :int 3
         if: h\f\n != e
-            Platform\text_code\line("differs", 42)
+            Platform.text_code\line("differs", 42)
         return: 0
 end: PStrField

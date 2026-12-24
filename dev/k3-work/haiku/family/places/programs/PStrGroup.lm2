@@ -5,13 +5,13 @@ PStrGroup:
     import: @layout
     return: int
     run:
-        Platform\text_code\line("cell", 50)
+        Platform.text_code\line("cell", 50)
         m :Model
         ga :Model
         gb :Model
         (ga; gb) := (m; m)
         e :int 3
         if: gb\n != e
-            Platform\text_code\line("differs", 50)
+            Platform.text_code\line("differs", 50)
         return: 0
 end: PStrGroup

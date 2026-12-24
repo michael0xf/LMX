@@ -1,0 +1,9 @@
+id	variant	what	translator_exit	refusal_text	location	program_exit
+gap1-a	a	base: declaration item :int 2 and total += item in the lines of run itself, no piece handed to a call	0	-	-	0
+gap1-b	b	declaration item :int 2 inside the body handed through @: to holder\apply (apply: piece())	15	a form is not written yet: declaration item	in Gap1B\run	-
+gap2-a	a	base: Array values :[3]int declared in run; values[0] := values[0] + 10 in the lines of run itself	0	-	-	0
+gap2-b	b	the body handed through @: to holder\apply names the Array values that run declares	0	-	C, not a refusal: lmx.c:8663 in l_Gap2B_lm_piece_1_p_50a13f1bf1b3d6a3, tcc error 'values' undeclared (not built)	-
+gap3-a	a	base: sixteen places p01..p16 of run, each increased once, in the lines of run itself	0	-	-	0
+gap3-b	b	the body handed through @: to holder\apply uses sixteen places p01..p16 of run	11	the call gives more actuals than the method has inputs 1	in Gap3B\run; L1Unit: a cast TYPE that is not one system TYPE name is not written in this slice; at the name cast	-
+gap4-a	a	base: y += 1 as its own statement, then x := Gap4A\holder\run() with no piece	0	-	-	0
+gap4-b	b	x := Gap4B\holder\run((y += 1)): the piece is inside a call that is an expression	15	a form is not written yet: a piece at a call that is no statement of its own, or more than four pieces at one call (slice 1) 1	in Gap4B\run	-

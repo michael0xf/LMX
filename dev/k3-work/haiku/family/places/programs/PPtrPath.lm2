@@ -1,17 +1,17 @@
 include: "<stddef.h>"
 Holder:
-    f :@int
+    f :@int 0
 PPtrPath:
     import: @layout
     return: int
     run:
-        Platform\text_code\line("cell", 28)
+        Platform.text_code\line("cell", 28)
         v :int 5
         x :@int @v
         s :@Holder @Holder
         s\f := x
         e :int 5
         if: s\f@ != e
-            Platform\text_code\line("differs", 28)
+            Platform.text_code\line("differs", 28)
         return: 0
 end: PPtrPath

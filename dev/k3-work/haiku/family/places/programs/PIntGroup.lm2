@@ -3,13 +3,13 @@ PIntGroup:
     import: @layout
     return: int
     run:
-        Platform\text_code\line("cell", 10)
+        Platform.text_code\line("cell", 10)
         x :int 300
         ga :int
         gb :int
         (ga; gb) := (x; x)
         e :int 300
         if: gb != e
-            Platform\text_code\line("differs", 10)
+            Platform.text_code\line("differs", 10)
         return: 0
 end: PIntGroup

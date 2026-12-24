@@ -1,17 +1,17 @@
 include: "<stddef.h>"
 Holder:
-    f :[2]int
+    f :[2]int [0 0]
 PArrPtr:
     import: @layout
     return: int
     run:
-        Platform\text_code\line("cell", 39)
+        Platform.text_code\line("cell", 39)
         x :[2]int [1 2]
         s :@Holder @Holder
         p :@Holder s
         p\f := x
         e :int 2
         if: p\f[1] != e
-            Platform\text_code\line("differs", 39)
+            Platform.text_code\line("differs", 39)
         return: 0
 end: PArrPtr

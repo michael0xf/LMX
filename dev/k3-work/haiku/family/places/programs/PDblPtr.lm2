@@ -1,17 +1,17 @@
 include: "<stddef.h>"
 Holder:
-    f :double
+    f :double 0.0
 PDblPtr:
     import: @layout
     return: int
     run:
-        Platform\text_code\line("cell", 19)
+        Platform.text_code\line("cell", 19)
         x :double 2.75
         s :@Holder @Holder
         p :@Holder s
         p\f := x
         e :double 2.75
         if: p\f != e
-            Platform\text_code\line("differs", 19)
+            Platform.text_code\line("differs", 19)
         return: 0
 end: PDblPtr

@@ -7,10 +7,10 @@ PDblResult:
     import: @layout
     return: int
     run:
-        Platform\text_code\line("cell", 16)
+        Platform.text_code\line("cell", 16)
         r :double Make\calc()
         e :double 2.75
         if: r != e
-            Platform\text_code\line("differs", 16)
+            Platform.text_code\line("differs", 16)
         return: 0
 end: PDblResult

@@ -1,0 +1,5 @@
+every method is walked, for:
+the kernel of the graph is not the program's own
+a form is not written yet: a piece at a call that is no statement of its own, or more than four pieces at one call (slice 1) 1
+in Gap4B\run
+tool: exit 15

@@ -3,12 +3,12 @@ PDblElem:
     import: @layout
     return: int
     run:
-        Platform\text_code\line("cell", 17)
+        Platform.text_code\line("cell", 17)
         x :double 2.75
         arr :[2]double
         arr[1] := x
         e :double 2.75
         if: arr[1] != e
-            Platform\text_code\line("differs", 17)
+            Platform.text_code\line("differs", 17)
         return: 0
 end: PDblElem

@@ -8,7 +8,9 @@ import os
 HERE = os.path.dirname(os.path.abspath(__file__))
 PROGRAMS = os.path.join(HERE, "programs")
 BS = "\\"  # the LMX path operator; a constant keeps the forms below readable
-PRINT = "Platform" + BS + "text_code" + BS + "line"
+# the kernel's printing method: a program names the kernel through the dot (Opus, 24 December 2026; the book's programs
+# kernel-3/programs/book_e085.lm2 print with `Platform.text_code\line(...)`)
+PRINT = "Platform.text_code" + BS + "line"
 COLUMNS = ["id", "kind", "place", "cell", "value_literal", "readback", "expected", "form_note"]
 STR_NOTE = "attempt: Str form not written in this slice; expected refusal"
 
@@ -30,10 +32,17 @@ PLACES = ["Local", "Field", "InPos", "InName", "InFrame", "Result", "Elem", "Pat
 MODEL = ["Model:", "    n :int 3"]
 
 
+# the zero value of a holder field of each kind: a field that a pointer reaches must hold a value, because an uninitialized
+# primitive leaf has no value cell to receive a write through a pointer (LMX_semantics: "An uninitialized primitive leaf has no
+# value cell to receive such a write"); the Str kind's field is a Structure and keeps its form
+HOLDER_VALUE = {"int": "0", "double": "0.0", "[2]int": "[0 0]", "@int": "0"}  # 0: the null pointer of its TYPE
+
+
 def holder(t):
     # a Structure is not declared as a variable of its own type (LMX_semantics: `model :@Model @Model`):
     # the holder place is a typed pointer to the Holder group itself
-    return ["Holder:", f"    f :{t}"]
+    value = HOLDER_VALUE.get(t)
+    return ["Holder:", f"    f :{t}" + (f" {value}" if value is not None else "")]
 
 
 def take(t):

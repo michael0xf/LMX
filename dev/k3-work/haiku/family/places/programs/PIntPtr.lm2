@@ -1,17 +1,17 @@
 include: "<stddef.h>"
 Holder:
-    f :int
+    f :int 0
 PIntPtr:
     import: @layout
     return: int
     run:
-        Platform\text_code\line("cell", 9)
+        Platform.text_code\line("cell", 9)
         x :int 300
         s :@Holder @Holder
         p :@Holder s
         p\f := x
         e :int 300
         if: p\f != e
-            Platform\text_code\line("differs", 9)
+            Platform.text_code\line("differs", 9)
         return: 0
 end: PIntPtr

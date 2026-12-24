@@ -5,11 +5,11 @@ PStrLocal:
     import: @layout
     return: int
     run:
-        Platform\text_code\line("cell", 41)
+        Platform.text_code\line("cell", 41)
         m :Model
         y :Model m
         e :int 3
         if: y\n != e
-            Platform\text_code\line("differs", 41)
+            Platform.text_code\line("differs", 41)
         return: 0
 end: PStrLocal

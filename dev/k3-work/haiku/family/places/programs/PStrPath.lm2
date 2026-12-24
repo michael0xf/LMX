@@ -7,12 +7,12 @@ PStrPath:
     import: @layout
     return: int
     run:
-        Platform\text_code\line("cell", 48)
+        Platform.text_code\line("cell", 48)
         m :Model
         s :@Holder @Holder
         s\f := m
         e :int 3
         if: s\f\n != e
-            Platform\text_code\line("differs", 48)
+            Platform.text_code\line("differs", 48)
         return: 0
 end: PStrPath

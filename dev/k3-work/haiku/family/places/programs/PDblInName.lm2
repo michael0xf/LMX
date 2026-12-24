@@ -8,11 +8,11 @@ PDblInName:
     import: @layout
     return: int
     run:
-        Platform\text_code\line("cell", 14)
+        Platform.text_code\line("cell", 14)
         x :double 2.75
         r :double Take\calc(a := x)
         e :double 2.75
         if: r != e
-            Platform\text_code\line("differs", 14)
+            Platform.text_code\line("differs", 14)
         return: 0
 end: PDblInName

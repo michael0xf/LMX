@@ -479,4 +479,5 @@ book_g023	book_g023.lm2	G023\run	0	book g023
 root_int_block	root_int_block.lm2	RootIntBlock\run	0	a path through a TYPE block and a bare name
 dot_import	dot_import.lm2	DotImport\run	0	import: K.* of a kernel package
 root_int_write	root_int_write.lm2	RootIntWrite\run	0	write into a name of a block
+at_group_input	at_group_input.lm2	AtGroupInput\run	0	`@: x` alone in a group is an input
 rows_interpreted	rows_interpreted.lm2	RowsInterpreted\run	0	the interpreter calls kernel methods by their rows

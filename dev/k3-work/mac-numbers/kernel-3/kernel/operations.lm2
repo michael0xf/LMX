@@ -205,7 +205,8 @@ immutable:
                     # `+= -= *= /=` of a decimal place by a decimal or an int (the same table): the walk writes the library's method over the place's address
                     if: kind = Operations\kinds\assignment && Walk\lmx_text_to_int\among(name "+= -= *= /=") != 0
                         if: Types\arena_type_to_int\decimal_cell(arena left) = 0
-                            answer\rule := "a decimal is not taken by a place that is not a decimal"
+                            answer\rule := "a decimal is not taken by a place of the TYPE"
+                            answer\other := Types\arena_type_to_ref_lmx\system_name(arena left)
                             return: 1
                         if: CommonTable\arena_left_right_to_ref_lmx\find(arena left right) != 0
                             answer\rule := "an assignment is what its left side is"
@@ -347,6 +348,10 @@ immutable:
                 if: kind = Operations\kinds\address
                     answer\rule := "a dereference is what the pointer points to"
                     answer\result := Walk\arena_type_to_ref_lmx\target(arena left)
+                    return: 0
+                if: kind = Operations\kinds\increment && Types\arena_type_to_int\decimal_cell(arena left) != 0
+                    answer\rule := "an increment is of what it increments"
+                    answer\result := left
                     return: 0
                 if: Types\arena_type_to_int\decimal_cell(arena left) != 0
                     answer\rule := "no row for this sign and these TYPEs: decimal"

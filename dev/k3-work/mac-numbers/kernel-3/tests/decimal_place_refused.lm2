@@ -1,4 +1,6 @@
 include: "<stddef.h>"
+include: "<decContext.h>"
+include: "<decQuad.h>"
 
 # a decimal is added by `+=` to a decimal place only: an int place does not take it
 DecimalPlaceRefused:
@@ -6,5 +8,6 @@ DecimalPlaceRefused:
     run:
         n :int 1
         d :decimal
+        c.decQuadFromInt32((cast: (@c.decQuad) @d) 2)
         n += d
         return: n

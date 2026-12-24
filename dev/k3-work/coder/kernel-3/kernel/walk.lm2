@@ -5947,7 +5947,7 @@ immutable:
                 # a block that an `until` after it takes as its body is written by that `until`
                 if: state\list != 0 && state\index + 1U < length(state\list) && (cast: (@@) state\list\storage) + state\index = slot
                     later :@@ (cast: (@@) state\list\storage) + (state\index + 1U)
-                    if: Printer\arena_place\field(state\arena later) = Printer\field\frame && Printer\arena_name_word\equals(state\arena Names\arena_slot\lookup(state\arena later) "until") != 0
+                    if: Printer\arena_place\field(state\arena later) = Printer\field\frame && Printer\arena_name_word\equals(state\arena Names\arena_slot\lookup(state\arena later) "until") != 0 && Walk\state_closed_to_int\block(state slot) != 0
                         return: 0
                 if: Walk\state_slot_to_int\disabled(state slot) != 0
                     return: 0
@@ -6256,11 +6256,10 @@ immutable:
                 # provenance/semantics-sources/l1.txt 19.4). The block is written here, not where it stands
                 if: name != 0 && Printer\arena_name_word\equals(arena name "until") != 0
                     if: length(body) != 1U || state\list = 0 || state\index = 0U
-                        return: Walk\state_form_to_int\note(state "until with no block before it")
+                        return: Walk\state_rule_to_int\refuse(state "until closes no block")
                     siblings :@@ (cast: (@@) state\list\storage) + (state\index - 1U)
-                    sibling_field :int Printer\arena_place\field(arena siblings)
-                    if: sibling_field != Printer\field\frame && sibling_field != Printer\field\group
-                        return: Walk\state_form_to_int\note(state "until with no block before it")
+                    if: Walk\state_closed_to_int\block(state siblings) = 0
+                        return: Walk\state_rule_to_int\refuse(state "until closes no block")
                     repeated :@KernelLmx (cast: (@KernelLmx) siblings@)
                     repeated_cells :@@ (cast: (@@) repeated\storage)
                     state\array_serial := state\array_serial + 1U
@@ -11058,6 +11057,35 @@ immutable:
                     holder := holder\parent
                 state\wanted := saved
                 return: 0
+        ---
+        state_closed_to_int:
+            state :@WalkState
+            slot :@@
+            return: int
+            # 1 where the cell is a block that `until:` may take: an anonymous Structure, or a head that names nothing with its body (`readLoop:`); a call, an operation and a keyword are none
+            block:
+                arena :@KernelArena state\arena
+                field :int Printer\arena_place\field(arena slot)
+                if: field = Printer\field\group
+                    return: 1
+                if: field != Printer\field\frame
+                    return: 0
+                head :@KernelLmx Names\arena_slot\lookup(arena slot)
+                if: head = 0 || Operations\list_name_to_ref_sign\row(state\ops head) != 0 || Walk\lmx_text_to_int\among(head "if else while for until return break continue := throw catch") != 0
+                    return: 0
+                # a head that names a method the program sees is its call: the levels of the method up to the root, the root's own cells past the kernel's; the block itself is no method of its name
+                level :@KernelLmx state\method
+                while: level != 0
+                    cells :@@ (cast: (@@) level\storage)
+                    at :size_t 0U
+                    if: level\parent = 0
+                        at := state\arena\system_end
+                    while: at < length(level)
+                        if: cells + at != slot && Printer\arena_place\field(arena cells + at) = Printer\field\frame && Names\arena_slot\lookup(arena cells + at) = head && UnitDeclarations\arena_slot_to_int\is_method(state\arena cells + at) != 0
+                            return: 0
+                        at := at + 1U
+                    level := level\parent
+                return: 1
         ---
         state_block_to_int:
             state :@WalkState

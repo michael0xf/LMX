@@ -40,3 +40,5 @@ root_through	root_through.lm2	RootThrough\run	0	read, write, address, two pointe
 root_through_own	root_through_own.lm2	RootThroughOwn\run	refused:15	a method of the owner itself, not written yet
 root_until_forms	root_until_forms.lm2	RootUntil\run	0	until: at least once, break, continue, nested, at the root
 root_for_forms	root_for_forms.lm2	RootFor\run	refused:15	for: the name declared by the init is not seen yet
+root_until_none	root_until_none.lm2	RootNone\run	refused:11	until closes no block
+root_until_call	root_until_call.lm2	RootCall\run	refused:11	a call is not taken as a loop body

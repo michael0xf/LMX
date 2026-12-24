@@ -1,0 +1,23 @@
+name	как пишется в книге	что делает ядро (файл:строка)	статус для «section 7l»
+fromLmx	sys.fromLmx	kernel-3/kernel/sys.lm2:17–23 (метод, через L1Graph\arena_bytes_count\read); builder.lm2:3 (комментарий «the pass of sys\fromLmx»)	реализовано (не отказ); в L1-писателе `sys\fromLmx` отказан (l1_emit_expr.lm2:1119)
+toLmx	sys.toLmx	kernel-3/kernel/sys.lm2:24–33 (через Writer\arena_structure_to_int\refusal)	реализовано; в L1-писателе отказан `sys\toLmx` (l1_emit_expr.lm2:1119)
+thread	sys.thread (в книгах нет)	sys.lm2:34–37 (Thread\made_to_ref_lmx\of); interpreter.lm2:3073 (`sys.thread` голова, длина holder 1); walk.lm2:3792 (адресация `@` как один операнд); walk.lm2:18277–18290 (`own_arena`, письма made Thread)	реализовано в интерпретаторе и в walk; в L1-писателе отказан (l1_emit_expr.lm2:1119)
+endturn	sys.endturn()	sys.lm2:38–40 (Thread\turn_to_int\end); interpreter.lm2:3078–3081 (`sys.endturn`, длина holder 0); interpreter.lm2:5412, :5616 (длинный прыжок)	реализовано; в L1-писателе отказан
+translate	sys.translate(@S)	sys.lm2:45–49 (Translator\arena_structure_to_ref_lmx\selected); walk.lm2:18277–18290, :18388 («sys.translate without the Thread library»)	реализовано; в L1-писателе отказан
+compile	sys.compile([@S])	sys.lm2:51–54 (Translator\arena_entries_to_ref_lmx\compile)	реализовано; в L1-писателе отказан
+changeParent	sys.changeParent(@S @P)	interpreter.lm2:3067–3068 (moved_under, 2 операнда); interpreter.lm2:2572 (комментарий); builder.lm2:165, :192, :1551, :1556, :1571 (kernel-вызовы)	в L1-писателе принят при 2 операндах (l1_emit_expr.lm2:1113–1116, операция вида 8); при другом числе — отказ (:1118–1119)
+alignof	sys.alignof(T) (в книгах нет)	interpreter.lm2:3065–3066; walk.lm2:16484–16490 (запись `sys\alignof`); l1_emit_expr.lm2:1419–1492 (sys_form, sys_write); collection.lm2, names.lm2, builder.lm2:151 (использование)	принят (`alignof`, `zero`, `callback` — не отказ)
+c	sys.c\layout, sys.c\zero(c.T)	sys.c\zero: walk.lm2:10615–10618 (правило типа), walk.lm2:17571–17575 (запись `sys\c\zero(`), exchange.lm2:559, fold.lm2:513, platform.lm2:300–682 (использование в ядре); sys.c\layout: layout.lm2:1367 (объявление структуры, не операция)	`zero` принят (sys_call, l1_emit_expr.lm2:1448); `callback` отказан своим правилом `native_callback` (l1_emit_expr.lm2:99–100, :1492–1493: «needs the callback runtime»); прочие `sys\c\X` — отказ «section 7l» (:1118–1119)
+name	sys.name	interpreter.lm2:4910 (пропуск слова `sys.name` в пути: возвращает 0)	в L1-писателе отказан
+priority	sys.priority	builder.lm2:1019–1024 (знак в квадратной форме, длина 12, `sys.priority`)	в L1-писателе отказан (не разобрано отдельно)
+operators	sys.operators	в kernel-3/kernel не найдено как строка и как путь	в L1-писателе отказан
+descriptor	sys.descriptor	в kernel-3/kernel не найдено	в L1-писателе отказан
+native	sys.native	в kernel-3/kernel не найдено как `sys.native`	в L1-писателе отказан
+storage	sys.storage	в kernel-3/kernel не найдено как `sys.storage` (есть метод `storage:` в graph_tool.lm2:2263, не sys)	в L1-писателе отказан
+capacity	sys.capacity	не найдено	в L1-писателе отказан
+resize	sys.resize	не найдено (есть метод `resize:` arrays.lm2:234, не sys)	в L1-писателе отказан
+reserve	sys.reserve	не найдено (есть `reserve:` arrays.lm2:198, child.lm2:38 — не sys)	в L1-писателе отказан
+indexof	sys.indexof	не найдено	в L1-писателе отказан
+eval	sys.eval	не найдено	в L1-писателе отказан
+assert	sys.assert	не найдено	в L1-писателе отказан
+check	sys.check, sys.checkL3	не найдено как sys-операция (есть `check:` в l1_emit_*.lm2 — методы writer'а)	в L1-писателе отказан (для `sys\check`)

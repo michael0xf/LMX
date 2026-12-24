@@ -1,0 +1,25 @@
+файл:строка	метод / место	что делает с sys-операцией
+lmx-dev/kernel-3/kernel/l1_emit_expr.lm2:76	rule: sys_path	текст отказа «the sys operations are not written in this slice (section 7l)»
+lmx-dev/kernel-3/kernel/l1_emit_expr.lm2:934	отказ при шаге после sys-имени (was_sys)	вызывает sys_path, когда после `sys` идёт шаг `\`
+lmx-dev/kernel-3/kernel/l1_emit_expr.lm2:1109–1120	путь `sys\...` (named_cell sys / sys.c)	разбор последнего слова: changeParent (2 операнда) → operation_write kind 8; alignof/zero/callback → sys_write; иначе → refuse(sys_path) (:1119)
+lmx-dev/kernel-3/kernel/l1_emit_expr.lm2:1113–1116	changeParent	запись `parent_cell` как операция вида 8, только если parent — Structure с 2 ячейками
+lmx-dev/kernel-3/kernel/l1_emit_expr.lm2:1419–1450	sys_form (of, dotted и slash)	распознаёт `sys.alignof`, `sys\alignof`, `sys.c\zero`, `sys.c\callback`; возвращает позицию вызова
+lmx-dev/kernel-3/kernel/l1_emit_expr.lm2:1470–1493	sys_call / sys_write (текст)	alignof → offsetof(struct { char c; T v; }, v); zero → компаунд-литерал; callback → refuse(native_callback)
+lmx-dev/kernel-3/kernel/l1_emit_expr.lm2:1553–1556	цикл записи выражения	вызывает sys_form\of и sys_write\write на месте вызова; пропускает ячейки до вызова
+lmx-dev/kernel-3/kernel/l1_emit_expr.lm2:99–100, 1492–1493	native_callback	отказ `sys\c\callback` своим текстом
+lmx-dev/kernel-3/kernel/l1_emit_expr.lm2:97–104 (zero_type)	zero_type	«sys\c\zero takes one foreign object TYPE c.T»
+lmx-dev/kernel-3/kernel/l1_emit_expr.lm2:409–410	sys_name	слово `sys` выставляет флаг sys_name (для следующего шага)
+lmx-dev/kernel-3/kernel/sys.lm2:17–54	immutable sys: fromLmx, toLmx, thread, endturn, translate, compile	реализация операций ядра (вызовы Translator, L1Graph, Writer, Thread)
+lmx-dev/kernel-3/kernel/interpreter.lm2:3065–3078	интерпретатор: голова-слово	sys.alignof (1 операнд), sys.changeParent (2 операнда), sys.thread (1 операнд), sys.endturn (0 операндов)
+lmx-dev/kernel-3/kernel/interpreter.lm2:3449	путь sys.c	разбор пути `sys.c`
+lmx-dev/kernel-3/kernel/interpreter.lm2:4906–4910	пропуск слов	`sys.name` и `satisfies` возвращают 0 в одном месте разбора
+lmx-dev/kernel-3/kernel/interpreter.lm2:5412, :5616	sys.endturn	длинный прыжок к началу хода; признак turn_ended
+lmx-dev/kernel-3/kernel/walk.lm2:3792	addressed	`sys.thread` как один операнд даёт адресацию 2
+lmx-dev/kernel-3/kernel/walk.lm2:10615–10618	правило типа sys.c\zero	запрещает и задаёт тип c.T
+lmx-dev/kernel-3/kernel/walk.lm2:16484–16490	lowering alignof	пишет `sys\alignof(T)` в текст
+lmx-dev/kernel-3/kernel/walk.lm2:17571–17575	lowering sys.c\zero	пишет `sys\c\zero(` в текст
+lmx-dev/kernel-3/kernel/walk.lm2:18277–18290	translate / thread с собственной arena	`sys.translate(@S)` и `sys.thread(@S)` — own_arena, letter не вызов
+lmx-dev/kernel-3/kernel/walk.lm2:18388	sys.translate без Thread library	отказ-примечание
+lmx-dev/kernel-3/kernel/builder.lm2:1019–1024	sys.priority в квадратной форме	знак с собственным списком; без операторов — имя, т. е. extent во время выполнения
+lmx-dev/kernel-3/kernel/builder.lm2:165, :192, :1551, :1556, :1571	sys.changeParent как вызов в C-коде ядра	записи parent при построении
+lmx-dev/kernel-3/tests/single/arrays_growth_int_m07.lm2:1 (и _pointer_m14, _structure_m20)	тесты	строки-примеры, которые переводчик отказывает тем же текстом «section 7l»

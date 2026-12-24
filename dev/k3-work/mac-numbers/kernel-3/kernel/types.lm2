@@ -326,6 +326,8 @@ immutable:
                 bigint_fields :@KernelTypeFields (cast: (@KernelTypeFields) roots\bigint_type\storage)
                 bigint_fields\family := Types\arena_to_ref_lmx\pointer(arena)
                 (bigint_fields\target)@ := roots\bigint_limbs
+                # the word `bigint` was met here by the kernel itself: the mark is of the program's text
+                roots\bigint_written := 0
                 # this arena is complete here, and the arenas that are derived from it read it (the descriptors and their names) and never write it (CORE 7 #post-between-threads: «An `independent: immutable`
                 # operator cannot change its graph, and every L3 Thread may use it at the same time»): its two name indexes and its index of the TYPE rows by target are made now, by its own Thread,
                 # so that no read of it makes one
@@ -468,7 +470,6 @@ immutable:
                     return: 1
                 # the roots named the system TYPEs above; no source was read yet
                 roots\decimal_written := 0
-                roots\bigint_written := 0
                 return: 0
             # The spellings of the closed set of system TYPEs, in canonical offset order.
             spelling_at:

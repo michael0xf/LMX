@@ -1,0 +1,528 @@
+file	line	text	place	TYPE kind	TYPE as written	initializer kind	target name	target stands
+lmx-dev/kernel-3/kernel/admission.lm2	10	import: @layout @numbers	import	signature of a method	@layout	address of a place (declared value)	numbers	other file (not ordered)
+lmx-dev/kernel-3/kernel/builder.lm2	388	found :@KernelLmx 0	found	Structure	@KernelLmx	0		-
+lmx-dev/kernel-3/kernel/builder.lm2	720	declared :@KernelLmx 0	declared	Structure	@KernelLmx	0		-
+lmx-dev/kernel-3/kernel/catalogue.lm2	30	arena :@KernelArena 0	arena	Structure	@KernelArena	0		-
+lmx-dev/kernel-3/kernel/catalogue.lm2	31	document :@P0Document 0	document	Structure	@P0Document	0		-
+lmx-dev/kernel-3/kernel/catalogue.lm2	106	word :@char 0	word	plain pointer (primitive)	@char	0		-
+lmx-dev/kernel-3/kernel/door.lm2	134	said :@KernelLmx 0	said	Structure	@KernelLmx	0		-
+lmx-dev/kernel-3/kernel/door.lm2	181	title :@KernelLmx 0	title	Structure	@KernelLmx	0		-
+lmx-dev/kernel-3/kernel/door.lm2	264	made :@char 0	made	plain pointer (primitive)	@char	0		-
+lmx-dev/kernel-3/kernel/door.lm2	430	said :@KernelLmx 0	said	Structure	@KernelLmx	0		-
+lmx-dev/kernel-3/kernel/door.lm2	460	said :@KernelLmx 0	said	Structure	@KernelLmx	0		-
+lmx-dev/kernel-3/kernel/exchange.lm2	88	found :@ExchangeWait 0	found	Structure	@ExchangeWait	0		-
+lmx-dev/kernel-3/kernel/exchange.lm2	661	container :@KernelLmx 0	container	Structure	@KernelLmx	0		-
+lmx-dev/kernel-3/kernel/exchange.lm2	704	container :@KernelLmx 0	container	Structure	@KernelLmx	0		-
+lmx-dev/kernel-3/kernel/exchange.lm2	761	first :@ExchangeAsk 0	first	Structure	@ExchangeAsk	0		-
+lmx-dev/kernel-3/kernel/exchange.lm2	762	last :@ExchangeAsk 0	last	Structure	@ExchangeAsk	0		-
+lmx-dev/kernel-3/kernel/exchange.lm2	808	before :@ExchangeWait 0	before	Structure	@ExchangeWait	0		-
+lmx-dev/kernel-3/kernel/exchange.lm2	1035	donor :@KernelArena 0	donor	Structure	@KernelArena	0		-
+lmx-dev/kernel-3/kernel/exchange.lm2	1175	record :@byte 0	record	plain pointer (primitive)	@byte	0		-
+lmx-dev/kernel-3/kernel/graph_put.lm2	335	parent :@KernelLmx 0	parent	Structure	@KernelLmx	0		-
+lmx-dev/kernel-3/kernel/graph_put.lm2	350	parent :@KernelLmx 0	parent	Structure	@KernelLmx	0		-
+lmx-dev/kernel-3/kernel/graph_put.lm2	366	parent :@KernelLmx 0	parent	Structure	@KernelLmx	0		-
+lmx-dev/kernel-3/kernel/graph_put.lm2	381	parent :@KernelLmx 0	parent	Structure	@KernelLmx	0		-
+lmx-dev/kernel-3/kernel/graph_put.lm2	425	parent :@KernelLmx 0	parent	Structure	@KernelLmx	0		-
+lmx-dev/kernel-3/kernel/graph_put.lm2	497	empty :@ 0	empty	@ (bare)	@	0		-
+lmx-dev/kernel-3/kernel/graph_put.lm2	510	empty :@ 0	empty	@ (bare)	@	0		-
+lmx-dev/kernel-3/kernel/graph_put.lm2	575	parent :@KernelLmx 0	parent	Structure	@KernelLmx	0		-
+lmx-dev/kernel-3/kernel/graph_put.lm2	966	parent :@KernelLmx 0	parent	Structure	@KernelLmx	0		-
+lmx-dev/kernel-3/kernel/graph_tool.lm2	1786	found :@KernelLmx 0	found	Structure	@KernelLmx	0		-
+lmx-dev/kernel-3/kernel/graph_transfer.lm2	594	spelled :@KernelLmx 0	spelled	Structure	@KernelLmx	0		-
+lmx-dev/kernel-3/kernel/interpreter.lm2	83	found :@@ 0	found	@ (bare)	@@	0		-
+lmx-dev/kernel-3/kernel/interpreter.lm2	213	found :@KernelLmx 0	found	Structure	@KernelLmx	0		-
+lmx-dev/kernel-3/kernel/interpreter.lm2	560	last :@KernelLmx 0	last	Structure	@KernelLmx	0		-
+lmx-dev/kernel-3/kernel/interpreter.lm2	1026	taken :@KernelLmx 0	taken	Structure	@KernelLmx	0		-
+lmx-dev/kernel-3/kernel/interpreter.lm2	2487	callee :@KernelLmx 0	callee	Structure	@KernelLmx	0		-
+lmx-dev/kernel-3/kernel/interpreter.lm2	2682	described :@KernelLmx 0	described	Structure	@KernelLmx	0		-
+lmx-dev/kernel-3/kernel/interpreter.lm2	2939	name :@KernelLmx 0	name	Structure	@KernelLmx	0		-
+lmx-dev/kernel-3/kernel/interpreter.lm2	2978	name :@KernelLmx 0	name	Structure	@KernelLmx	0		-
+lmx-dev/kernel-3/kernel/interpreter.lm2	2979	type :@KernelLmx 0	type	Structure	@KernelLmx	0		-
+lmx-dev/kernel-3/kernel/interpreter.lm2	3048	kind :@KernelLmx 0	kind	Structure	@KernelLmx	0		-
+lmx-dev/kernel-3/kernel/interpreter.lm2	3321	under :@KernelLmx 0	under	Structure	@KernelLmx	0		-
+lmx-dev/kernel-3/kernel/interpreter.lm2	4010	held :@@ 0	held	@ (bare)	@@	0		-
+lmx-dev/kernel-3/kernel/interpreter.lm2	4091	label :@KernelLmx 0	label	Structure	@KernelLmx	0		-
+lmx-dev/kernel-3/kernel/interpreter.lm2	4108	held :@@ 0	held	@ (bare)	@@	0		-
+lmx-dev/kernel-3/kernel/interpreter.lm2	4484	head :@InterpreterHead 0	head	Structure	@InterpreterHead	0		-
+lmx-dev/kernel-3/kernel/l1_cname.lm2	7	out :@char 0	out	plain pointer (primitive)	@char	0		-
+lmx-dev/kernel-3/kernel/l1_cname.lm2	10	path :@char 0	path	plain pointer (primitive)	@char	0		-
+lmx-dev/kernel-3/kernel/l1_emit_decl.lm2	19	signature_name :@KernelLmx 0	signature_name	Structure	@KernelLmx	0		-
+lmx-dev/kernel-3/kernel/l1_emit_decl.lm2	21	declared_cell :@@ 0	declared_cell	@ (bare)	@@	0		-
+lmx-dev/kernel-3/kernel/l1_emit_decl.lm2	24	noted :@LowerText 0	noted	Structure	@LowerText	0		-
+lmx-dev/kernel-3/kernel/l1_emit_decl.lm2	25	out :@char 0	out	plain pointer (primitive)	@char	0		-
+lmx-dev/kernel-3/kernel/l1_emit_decl.lm2	27	refused_rule :@@char 0	refused_rule	@ (bare)	@@char	0		-
+lmx-dev/kernel-3/kernel/l1_emit_decl.lm2	28	refused_node :@@KernelLmx 0	refused_node	@ (bare)	@@KernelLmx	0		-
+lmx-dev/kernel-3/kernel/l1_emit_decl.lm2	251	name :@KernelLmx 0	name	Structure	@KernelLmx	0		-
+lmx-dev/kernel-3/kernel/l1_emit_expr.lm2	19	refused_rule :@@char 0	refused_rule	@ (bare)	@@char	0		-
+lmx-dev/kernel-3/kernel/l1_emit_expr.lm2	20	refused_node :@@KernelLmx 0	refused_node	@ (bare)	@@KernelLmx	0		-
+lmx-dev/kernel-3/kernel/l1_emit_expr.lm2	22	out :@char 0	out	plain pointer (primitive)	@char	0		-
+lmx-dev/kernel-3/kernel/l1_emit_expr.lm2	24	literal_value :@KernelLmx 0	literal_value	Structure	@KernelLmx	0		-
+lmx-dev/kernel-3/kernel/l1_emit_expr.lm2	27	jobs :@L1ExprJob 0	jobs	Structure	@L1ExprJob	0		-
+lmx-dev/kernel-3/kernel/l1_emit_expr.lm2	1319	text :@char 0	text	plain pointer (primitive)	@char	0		-
+lmx-dev/kernel-3/kernel/l1_emit_fn.lm2	12	out :@char 0	out	plain pointer (primitive)	@char	0		-
+lmx-dev/kernel-3/kernel/l1_emit_fn.lm2	14	refused_rule :@@char 0	refused_rule	@ (bare)	@@char	0		-
+lmx-dev/kernel-3/kernel/l1_emit_fn.lm2	15	refused_node :@@KernelLmx 0	refused_node	@ (bare)	@@KernelLmx	0		-
+lmx-dev/kernel-3/kernel/l1_emit_header.lm2	18	refused_rule :@@char 0	refused_rule	@ (bare)	@@char	0		-
+lmx-dev/kernel-3/kernel/l1_emit_header.lm2	19	refused_node :@@KernelLmx 0	refused_node	@ (bare)	@@KernelLmx	0		-
+lmx-dev/kernel-3/kernel/l1_emit_header.lm2	21	out :@char 0	out	plain pointer (primitive)	@char	0		-
+lmx-dev/kernel-3/kernel/l1_emit_header.lm2	162	params :@KernelLmx 0	params	Structure	@KernelLmx	0		-
+lmx-dev/kernel-3/kernel/l1_graph.lm2	81	refusal :@P0Document 0	refusal	Structure	@P0Document	0		-
+lmx-dev/kernel-3/kernel/l1_platform.lm2	83	buffer :@char 0	buffer	plain pointer (primitive)	@char	0		-
+lmx-dev/kernel-3/kernel/l1_text.lm2	293	out :@char 0	out	plain pointer (primitive)	@char	0		-
+lmx-dev/kernel-3/kernel/native_rows.lm2	227	method :@KernelLmx 0	method	Structure	@KernelLmx	0		-
+lmx-dev/kernel-3/kernel/numbers.lm2	1208	bytes :@uchar (cast: (@uchar) @held)	bytes	plain pointer (primitive)	@uchar	address of a place (declared value)	held	above (declared earlier)
+lmx-dev/kernel-3/kernel/operations.lm2	645	head :@KernelLmx 0	head	Structure	@KernelLmx	0		-
+lmx-dev/kernel-3/kernel/ownership.lm2	352	head :@KernelLmx 0	head	Structure	@KernelLmx	0		-
+lmx-dev/kernel-3/kernel/ownership.lm2	353	last :@KernelLinkFields 0	last	Structure	@KernelLinkFields	0		-
+lmx-dev/kernel-3/kernel/parser_service.lm2	151	made :@KernelLmx 0	made	Structure	@KernelLmx	0		-
+lmx-dev/kernel-3/kernel/parser_service.lm2	152	place :@KernelLmx 0	place	Structure	@KernelLmx	0		-
+lmx-dev/kernel-3/kernel/printer.lm2	903	reader :@KernelArena 0	reader	Structure	@KernelArena	0		-
+lmx-dev/kernel-3/kernel/reader.lm2	3317	literal :@byte 0	literal	plain pointer (primitive)	@byte	0		-
+lmx-dev/kernel-3/kernel/reader.lm2	3481	expression :@KernelLmx 0	expression	Structure	@KernelLmx	0		-
+lmx-dev/kernel-3/kernel/reader.lm2	3999	head :@KernelLmx 0	head	Structure	@KernelLmx	0		-
+lmx-dev/kernel-3/kernel/tables.lm2	168	body :@ 0	body	@ (bare)	@	0		-
+lmx-dev/kernel-3/kernel/thread_tls.lm2	3	lmx_thread_current :@ 0	lmx_thread_current	@ (bare)	@	0		-
+lmx-dev/kernel-3/kernel/thread_tls.lm2	5	lmx_stack_low :@ 0	lmx_stack_low	@ (bare)	@	0		-
+lmx-dev/kernel-3/kernel/tool.lm2	439	refusal :@P0Document 0	refusal	Structure	@P0Document	0		-
+lmx-dev/kernel-3/kernel/translator.lm2	77	made :@KernelLmx 0	made	Structure	@KernelLmx	0		-
+lmx-dev/kernel-3/kernel/translator.lm2	151	detail :@char 0	detail	plain pointer (primitive)	@char	0		-
+lmx-dev/kernel-3/kernel/translator.lm2	152	culprit :@KernelLmx 0	culprit	Structure	@KernelLmx	0		-
+lmx-dev/kernel-3/kernel/types.lm2	1842	row :@KernelLmx 0	row	Structure	@KernelLmx	0		-
+lmx-dev/kernel-3/kernel/unit.lm2	381	open :@KernelLmx 0	open	Structure	@KernelLmx	0		-
+lmx-dev/kernel-3/kernel/unit.lm2	382	begin :@KernelLmx 0	begin	Structure	@KernelLmx	0		-
+lmx-dev/kernel-3/kernel/unit.lm2	383	finish :@KernelLmx 0	finish	Structure	@KernelLmx	0		-
+lmx-dev/kernel-3/kernel/unit.lm2	384	load :@KernelLmx 0	load	Structure	@KernelLmx	0		-
+lmx-dev/kernel-3/kernel/unit.lm2	385	landing :@KernelLmx 0	landing	Structure	@KernelLmx	0		-
+lmx-dev/kernel-3/kernel/unit.lm2	386	another :@KernelLmx 0	another	Structure	@KernelLmx	0		-
+lmx-dev/kernel-3/kernel/unit.lm2	387	again :@KernelLmx 0	again	Structure	@KernelLmx	0		-
+lmx-dev/kernel-3/kernel/unit_declarations.lm2	17	header :@KernelLmx 0	header	Structure	@KernelLmx	0		-
+lmx-dev/kernel-3/kernel/unit_declarations.lm2	18	kind :@KernelLmx 0	kind	Structure	@KernelLmx	0		-
+lmx-dev/kernel-3/kernel/walk.lm2	565	given_here :@@ 0	given_here	@ (bare)	@@	0		-
+lmx-dev/kernel-3/kernel/walk.lm2	854	found :@KernelLmx 0	found	Structure	@KernelLmx	0		-
+lmx-dev/kernel-3/kernel/walk.lm2	1204	declared :@KernelLmx 0	declared	Structure	@KernelLmx	0		-
+lmx-dev/kernel-3/kernel/walk.lm2	1831	given :@@ 0	given	@ (bare)	@@	0		-
+lmx-dev/kernel-3/kernel/walk.lm2	2526	declared :@KernelLmx 0	declared	Structure	@KernelLmx	0		-
+lmx-dev/kernel-3/kernel/walk.lm2	2701	found_in :@KernelLmx 0	found_in	Structure	@KernelLmx	0		-
+lmx-dev/kernel-3/kernel/walk.lm2	3573	made :@KernelLmx 0	made	Structure	@KernelLmx	0		-
+lmx-dev/kernel-3/kernel/walk.lm2	3608	above :@KernelLmx 0	above	Structure	@KernelLmx	0		-
+lmx-dev/kernel-3/kernel/walk.lm2	3631	name :@KernelLmx 0	name	Structure	@KernelLmx	0		-
+lmx-dev/kernel-3/kernel/walk.lm2	3632	first :@KernelLmx 0	first	Structure	@KernelLmx	0		-
+lmx-dev/kernel-3/kernel/walk.lm2	3975	into :@KernelLmx 0	into	Structure	@KernelLmx	0		-
+lmx-dev/kernel-3/kernel/walk.lm2	5440	type_entry :@PlaceName 0	type_entry	Structure	@PlaceName	0		-
+lmx-dev/kernel-3/kernel/walk.lm2	7140	before :@@ 0	before	@ (bare)	@@	0		-
+lmx-dev/kernel-3/kernel/walk.lm2	7207	declared :@KernelLmx 0	declared	Structure	@KernelLmx	0		-
+lmx-dev/kernel-3/kernel/walk.lm2	7518	name :@KernelLmx 0	name	Structure	@KernelLmx	0		-
+lmx-dev/kernel-3/kernel/walk.lm2	12147	found :@KernelLmx 0	found	Structure	@KernelLmx	0		-
+lmx-dev/kernel-3/kernel/walk.lm2	12311	held :@KernelLmx 0	held	Structure	@KernelLmx	0		-
+lmx-dev/kernel-3/kernel/walk.lm2	12989	current :@KernelLmx 0	current	Structure	@KernelLmx	0		-
+lmx-dev/kernel-3/kernel/walk.lm2	14798	read :@KernelLmx 0	read	Structure	@KernelLmx	0		-
+lmx-dev/kernel-3/kernel/walk.lm2	14802	declared_name :@KernelLmx 0	declared_name	Structure	@KernelLmx	0		-
+lmx-dev/kernel-3/kernel/walk.lm2	15830	held :@KernelLmx 0	held	Structure	@KernelLmx	0		-
+lmx-dev/kernel-3/kernel/walk.lm2	15831	declared_head :@KernelLmx 0	declared_head	Structure	@KernelLmx	0		-
+lmx-dev/kernel-3/kernel/walk.lm2	15917	generic :@KernelLmx 0	generic	Structure	@KernelLmx	0		-
+lmx-dev/kernel-3/kernel/walk.lm2	18034	passed :@KernelLmx 0	passed	Structure	@KernelLmx	0		-
+lmx-dev/kernel-3/kernel/walk.lm2	18263	callee :@KernelLmx 0	callee	Structure	@KernelLmx	0		-
+lmx-dev/kernel-3/kernel/walk.lm2	19375	unit_name :@KernelLmx 0	unit_name	Structure	@KernelLmx	0		-
+lmx-dev/kernel-3/kernel/writer.lm2	125	made :@KernelLmx 0	made	Structure	@KernelLmx	0		-
+lmx-dev/kernel-3/kernel/writer.lm2	126	place :@KernelLmx 0	place	Structure	@KernelLmx	0		-
+lmx-dev/kernel-3/kernel/writer.lm2	557	written :@KernelLmx 0	written	Structure	@KernelLmx	0		-
+lmx-dev/kernel-3/kernel/writer.lm2	558	failing :@KernelLmx 0	failing	Structure	@KernelLmx	0		-
+lmx-dev/kernel-3/kernel/writer.lm2	622	label :@KernelLmx 0	label	Structure	@KernelLmx	0		-
+lmx-dev/kernel-3/kernel/writer.lm2	1302	hashed :@KernelLmx 0	hashed	Structure	@KernelLmx	0		-
+lmx-dev/kernel-3/programs/array_pointer_null.lm2	10	p :@[]int 0	p	name not found in the scanned files	@[]int	0		-
+lmx-dev/kernel-3/programs/bare_type.lm2	5	x :@Exchange 0	x	signature of a method	@Exchange	0		-
+lmx-dev/kernel-3/programs/book_e085.lm2	12	sumPtr :@SumSignature @(SumContext\sum)	sumPtr	signature alias (name ::)	@SumSignature	address of a method (path)	sum	above (declared earlier)
+lmx-dev/kernel-3/programs/book_e087.lm2	13	chosen :@SelectSignature @(First\select)	chosen	signature alias (name ::)	@SelectSignature	address of a method (path)	select	above (declared earlier)
+lmx-dev/kernel-3/programs/interpreter_decimal.lm2	46	worker :@ 0	worker	@ (bare)	@	0		-
+lmx-dev/kernel-3/programs/layout_import.lm2	6	x :@KernelLmx 0	x	Structure	@KernelLmx	0		-
+lmx-dev/kernel-3/programs/path_through_root.lm2	10	model :@Model @Model	model	signature of a method	@Model	address of a Structure	Model	above (declared earlier)
+lmx-dev/kernel-3/programs/root_book_e072.lm2	7	model :@Model @Model	model	signature of a method	@Model	address of a Structure	Model	above (declared earlier)
+lmx-dev/kernel-3/programs/root_call.lm2	13	sumPtr :@SumSignature @(SumContext\sum)	sumPtr	signature alias (name ::)	@SumSignature	address of a method (path)	sum	above (declared earlier)
+lmx-dev/kernel-3/programs/root_field_copy.lm2	11	h :@Holder @Holder	h	signature of a method	@Holder	address of a Structure	Holder	above (declared earlier)
+lmx-dev/kernel-3/programs/root_field_copy.lm2	15	h :@Holder @Holder	h	signature of a method	@Holder	address of a Structure	Holder	above (declared earlier)
+lmx-dev/kernel-3/programs/root_kernel_name.lm2	10	chosen :@PickSignature @(Pick\sum)	chosen	signature alias (name ::)	@PickSignature	address of a method (path)	sum	above (declared earlier)
+lmx-dev/kernel-3/programs/root_locals.lm2	11	p :@int 0	p	plain pointer (primitive)	@int	0		-
+lmx-dev/kernel-3/programs/root_once.lm2	17	p :@int @k	p	plain pointer (primitive)	@int	address of a place (declared value)	k	above (declared earlier)
+lmx-dev/kernel-3/programs/root_through.lm2	7	inner :@Model @Model	inner	signature of a method	@Model	address of a Structure	Model	above (declared earlier)
+lmx-dev/kernel-3/programs/root_through.lm2	9	model :@Model @Model	model	signature of a method	@Model	address of a Structure	Model	above (declared earlier)
+lmx-dev/kernel-3/programs/root_through.lm2	10	outer :@Outer @Outer	outer	signature of a method	@Outer	address of a Structure	Outer	above (declared earlier)
+lmx-dev/kernel-3/programs/root_through_own.lm2	6	model :@Model @Model	model	signature of a method	@Model	address of a Structure	Model	above (declared earlier)
+lmx-dev/kernel-3/programs/sqlite_two_threads.lm2	26	db :@ 0	db	@ (bare)	@	0		-
+lmx-dev/kernel-3/programs/thread_names.lm2	9	worker :@Thread 0	worker	Structure	@Thread	0		-
+lmx-dev/kernel-3/programs/thread_names.lm2	10	letter :@Message 0	letter	Structure	@Message	0		-
+lmx-dev/kernel-3/programs/thread_names.lm2	12	kept :@Thread 0	kept	Structure	@Thread	0		-
+lmx-dev/kernel-3/tests/address_other_layout_refused.lm2	19	held :@KernelArena @(rows)	held	Structure	@KernelArena	address of a Structure	rows	above (declared earlier)
+lmx-dev/kernel-3/tests/branch_copy.lm2	17	rows :@KernelLmx @(signs)	rows	Structure	@KernelLmx	address of a Structure	signs	above (declared earlier)
+lmx-dev/kernel-3/tests/callback.lm2	28	target :@Callback_Entry @(probe\inner)	target	signature alias (name ::)	@Callback_Entry	address of a method (path)	inner	above (declared earlier)
+lmx-dev/kernel-3/tests/callback.lm2	36	target :@Callback_Entry @(probe\outer)	target	signature alias (name ::)	@Callback_Entry	address of a method (path)	outer	above (declared earlier)
+lmx-dev/kernel-3/tests/callback.lm2	51	target :@Callback_Entry @(probe\run)	target	signature alias (name ::)	@Callback_Entry	address of a method (path)	run	above (declared earlier)
+lmx-dev/kernel-3/tests/climbed_parent.lm2	14	inner :@KernelLmx @(Outer\Inner)	inner	Structure	@KernelLmx	address of a Structure (path)	Inner	above (declared earlier)
+lmx-dev/kernel-3/tests/collect_waits.lm2	40	none :@ 0	none	@ (bare)	@	0		-
+lmx-dev/kernel-3/tests/control/arrays_control.lm2	49	reference :@[]int @arr	reference	name not found in the scanned files	@[]int	address of a place (declared value)	arr	above (declared earlier)
+lmx-dev/kernel-3/tests/control/arrays_control.lm2	53	p :@int @arr[1]	p	plain pointer (primitive)	@int	address of a place (declared value)	arr	above (declared earlier)
+lmx-dev/kernel-3/tests/control/arrays_control.lm2	57	p :@int @arr[1]	p	plain pointer (primitive)	@int	address of a place (declared value)	arr	above (declared earlier)
+lmx-dev/kernel-3/tests/control/arrays_control.lm2	62	p :@int @arr[0]	p	plain pointer (primitive)	@int	address of a place (declared value)	arr	above (declared earlier)
+lmx-dev/kernel-3/tests/control/pointer_control.lm2	35	p :@int @opa	p	plain pointer (primitive)	@int	address of a place (declared value)	opa	above (declared earlier)
+lmx-dev/kernel-3/tests/control/pointer_control.lm2	36	qs :@int @opa	qs	plain pointer (primitive)	@int	address of a place (declared value)	opa	above (declared earlier)
+lmx-dev/kernel-3/tests/control/pointer_control.lm2	37	q :@int @opb	q	plain pointer (primitive)	@int	address of a place (declared value)	opb	above (declared earlier)
+lmx-dev/kernel-3/tests/control/pointer_control.lm2	47	p :@int @(PointerFamily\holder\f003a)	p	plain pointer (primitive)	@int	address of a place (declared value) (path)	f003a	above (declared earlier)
+lmx-dev/kernel-3/tests/control/pointer_control.lm2	48	qs :@int @(PointerFamily\holder\f003a)	qs	plain pointer (primitive)	@int	address of a place (declared value) (path)	f003a	above (declared earlier)
+lmx-dev/kernel-3/tests/control/pointer_control.lm2	49	q :@int @(PointerFamily\holder\f003b)	q	plain pointer (primitive)	@int	address of a place (declared value) (path)	f003b	above (declared earlier)
+lmx-dev/kernel-3/tests/control/pointer_control.lm2	64	p :@int @opa	p	plain pointer (primitive)	@int	address of a place (declared value)	opa	above (declared earlier)
+lmx-dev/kernel-3/tests/control/pointer_control.lm2	65	qs :@int @opa	qs	plain pointer (primitive)	@int	address of a place (declared value)	opa	above (declared earlier)
+lmx-dev/kernel-3/tests/control/pointer_control.lm2	66	q :@int @opb	q	plain pointer (primitive)	@int	address of a place (declared value)	opb	above (declared earlier)
+lmx-dev/kernel-3/tests/control/pointer_control.lm2	78	p :@int @(PointerFamily\holder\f007a)	p	plain pointer (primitive)	@int	address of a place (declared value) (path)	f007a	above (declared earlier)
+lmx-dev/kernel-3/tests/control/pointer_control.lm2	79	qs :@int @(PointerFamily\holder\f007a)	qs	plain pointer (primitive)	@int	address of a place (declared value) (path)	f007a	above (declared earlier)
+lmx-dev/kernel-3/tests/control/pointer_control.lm2	80	q :@int @(PointerFamily\holder\f007b)	q	plain pointer (primitive)	@int	address of a place (declared value) (path)	f007b	above (declared earlier)
+lmx-dev/kernel-3/tests/control/pointer_control.lm2	97	p :@int @opa	p	plain pointer (primitive)	@int	address of a place (declared value)	opa	above (declared earlier)
+lmx-dev/kernel-3/tests/control/pointer_control.lm2	98	qs :@int @opa	qs	plain pointer (primitive)	@int	address of a place (declared value)	opa	above (declared earlier)
+lmx-dev/kernel-3/tests/control/pointer_control.lm2	99	q :@int @opb	q	plain pointer (primitive)	@int	address of a place (declared value)	opb	above (declared earlier)
+lmx-dev/kernel-3/tests/control/pointer_control.lm2	111	p :@int @(PointerFamily\holder\f011a)	p	plain pointer (primitive)	@int	address of a place (declared value) (path)	f011a	above (declared earlier)
+lmx-dev/kernel-3/tests/control/pointer_control.lm2	112	qs :@int @(PointerFamily\holder\f011a)	qs	plain pointer (primitive)	@int	address of a place (declared value) (path)	f011a	above (declared earlier)
+lmx-dev/kernel-3/tests/control/pointer_control.lm2	113	q :@int @(PointerFamily\holder\f011b)	q	plain pointer (primitive)	@int	address of a place (declared value) (path)	f011b	above (declared earlier)
+lmx-dev/kernel-3/tests/control/pointer_control.lm2	130	p :@int @opa	p	plain pointer (primitive)	@int	address of a place (declared value)	opa	above (declared earlier)
+lmx-dev/kernel-3/tests/control/pointer_control.lm2	131	qs :@int @opa	qs	plain pointer (primitive)	@int	address of a place (declared value)	opa	above (declared earlier)
+lmx-dev/kernel-3/tests/control/pointer_control.lm2	132	q :@int @opb	q	plain pointer (primitive)	@int	address of a place (declared value)	opb	above (declared earlier)
+lmx-dev/kernel-3/tests/control/pointer_control.lm2	142	p :@int @(PointerFamily\holder\f015a)	p	plain pointer (primitive)	@int	address of a place (declared value) (path)	f015a	above (declared earlier)
+lmx-dev/kernel-3/tests/control/pointer_control.lm2	143	qs :@int @(PointerFamily\holder\f015a)	qs	plain pointer (primitive)	@int	address of a place (declared value) (path)	f015a	above (declared earlier)
+lmx-dev/kernel-3/tests/control/pointer_control.lm2	144	q :@int @(PointerFamily\holder\f015b)	q	plain pointer (primitive)	@int	address of a place (declared value) (path)	f015b	above (declared earlier)
+lmx-dev/kernel-3/tests/control/pointer_control.lm2	159	p :@int @opa	p	plain pointer (primitive)	@int	address of a place (declared value)	opa	above (declared earlier)
+lmx-dev/kernel-3/tests/control/pointer_control.lm2	160	qs :@int @opa	qs	plain pointer (primitive)	@int	address of a place (declared value)	opa	above (declared earlier)
+lmx-dev/kernel-3/tests/control/pointer_control.lm2	161	q :@int @opb	q	plain pointer (primitive)	@int	address of a place (declared value)	opb	above (declared earlier)
+lmx-dev/kernel-3/tests/control/pointer_control.lm2	171	p :@int @(PointerFamily\holder\f019a)	p	plain pointer (primitive)	@int	address of a place (declared value) (path)	f019a	above (declared earlier)
+lmx-dev/kernel-3/tests/control/pointer_control.lm2	172	qs :@int @(PointerFamily\holder\f019a)	qs	plain pointer (primitive)	@int	address of a place (declared value) (path)	f019a	above (declared earlier)
+lmx-dev/kernel-3/tests/control/pointer_control.lm2	173	q :@int @(PointerFamily\holder\f019b)	q	plain pointer (primitive)	@int	address of a place (declared value) (path)	f019b	above (declared earlier)
+lmx-dev/kernel-3/tests/control/pointer_control.lm2	188	p :@int @opa	p	plain pointer (primitive)	@int	address of a place (declared value)	opa	above (declared earlier)
+lmx-dev/kernel-3/tests/control/pointer_control.lm2	189	qs :@int @opa	qs	plain pointer (primitive)	@int	address of a place (declared value)	opa	above (declared earlier)
+lmx-dev/kernel-3/tests/control/pointer_control.lm2	190	q :@int @opb	q	plain pointer (primitive)	@int	address of a place (declared value)	opb	above (declared earlier)
+lmx-dev/kernel-3/tests/control/pointer_control.lm2	200	p :@int @(PointerFamily\holder\f023a)	p	plain pointer (primitive)	@int	address of a place (declared value) (path)	f023a	above (declared earlier)
+lmx-dev/kernel-3/tests/control/pointer_control.lm2	201	qs :@int @(PointerFamily\holder\f023a)	qs	plain pointer (primitive)	@int	address of a place (declared value) (path)	f023a	above (declared earlier)
+lmx-dev/kernel-3/tests/control/pointer_control.lm2	202	q :@int @(PointerFamily\holder\f023b)	q	plain pointer (primitive)	@int	address of a place (declared value) (path)	f023b	above (declared earlier)
+lmx-dev/kernel-3/tests/control/pointer_control.lm2	217	p :@int @opa	p	plain pointer (primitive)	@int	address of a place (declared value)	opa	above (declared earlier)
+lmx-dev/kernel-3/tests/control/pointer_control.lm2	218	qs :@int @opa	qs	plain pointer (primitive)	@int	address of a place (declared value)	opa	above (declared earlier)
+lmx-dev/kernel-3/tests/control/pointer_control.lm2	219	q :@int @opb	q	plain pointer (primitive)	@int	address of a place (declared value)	opb	above (declared earlier)
+lmx-dev/kernel-3/tests/control/pointer_control.lm2	229	p :@int @(PointerFamily\holder\f027a)	p	plain pointer (primitive)	@int	address of a place (declared value) (path)	f027a	above (declared earlier)
+lmx-dev/kernel-3/tests/control/pointer_control.lm2	230	qs :@int @(PointerFamily\holder\f027a)	qs	plain pointer (primitive)	@int	address of a place (declared value) (path)	f027a	above (declared earlier)
+lmx-dev/kernel-3/tests/control/pointer_control.lm2	231	q :@int @(PointerFamily\holder\f027b)	q	plain pointer (primitive)	@int	address of a place (declared value) (path)	f027b	above (declared earlier)
+lmx-dev/kernel-3/tests/control/pointer_control.lm2	246	p :@int @opa	p	plain pointer (primitive)	@int	address of a place (declared value)	opa	above (declared earlier)
+lmx-dev/kernel-3/tests/control/pointer_control.lm2	247	qs :@int @opa	qs	plain pointer (primitive)	@int	address of a place (declared value)	opa	above (declared earlier)
+lmx-dev/kernel-3/tests/control/pointer_control.lm2	248	q :@int @opb	q	plain pointer (primitive)	@int	address of a place (declared value)	opb	above (declared earlier)
+lmx-dev/kernel-3/tests/control/pointer_control.lm2	258	p :@int @(PointerFamily\holder\f031a)	p	plain pointer (primitive)	@int	address of a place (declared value) (path)	f031a	above (declared earlier)
+lmx-dev/kernel-3/tests/control/pointer_control.lm2	259	qs :@int @(PointerFamily\holder\f031a)	qs	plain pointer (primitive)	@int	address of a place (declared value) (path)	f031a	above (declared earlier)
+lmx-dev/kernel-3/tests/control/pointer_control.lm2	260	q :@int @(PointerFamily\holder\f031b)	q	plain pointer (primitive)	@int	address of a place (declared value) (path)	f031b	above (declared earlier)
+lmx-dev/kernel-3/tests/control/pointer_control.lm2	275	p :@int @opa	p	plain pointer (primitive)	@int	address of a place (declared value)	opa	above (declared earlier)
+lmx-dev/kernel-3/tests/control/pointer_control.lm2	276	qs :@int @opa	qs	plain pointer (primitive)	@int	address of a place (declared value)	opa	above (declared earlier)
+lmx-dev/kernel-3/tests/control/pointer_control.lm2	277	q :@int @opb	q	plain pointer (primitive)	@int	address of a place (declared value)	opb	above (declared earlier)
+lmx-dev/kernel-3/tests/control/pointer_control.lm2	287	p :@int @(PointerFamily\holder\f035a)	p	plain pointer (primitive)	@int	address of a place (declared value) (path)	f035a	above (declared earlier)
+lmx-dev/kernel-3/tests/control/pointer_control.lm2	288	qs :@int @(PointerFamily\holder\f035a)	qs	plain pointer (primitive)	@int	address of a place (declared value) (path)	f035a	above (declared earlier)
+lmx-dev/kernel-3/tests/control/pointer_control.lm2	289	q :@int @(PointerFamily\holder\f035b)	q	plain pointer (primitive)	@int	address of a place (declared value) (path)	f035b	above (declared earlier)
+lmx-dev/kernel-3/tests/data_rows.lm2	13	table :@KernelLmx @(signs)	table	Structure	@KernelLmx	address of a Structure	signs	above (declared earlier)
+lmx-dev/kernel-3/tests/data_rows.lm2	14	other :@KernelLmx @(words)	other	Structure	@KernelLmx	address of a Structure	words	above (declared earlier)
+lmx-dev/kernel-3/tests/deep_pointer.lm2	4	four :@@@@int 0	four	@ (bare)	@@@@int	0		-
+lmx-dev/kernel-3/tests/deep_pointer.lm2	5	five :@@@@@int 0	five	@ (bare)	@@@@@int	0		-
+lmx-dev/kernel-3/tests/enter_array_probe.lm2	10	first :@int @source[0]	first	plain pointer (primitive)	@int	address of a place (declared value)	source	above (declared earlier)
+lmx-dev/kernel-3/tests/executor.lm2	9	awaited :@Host @(ExecutorCheck\lexical\awaited)	awaited	signature alias (name ::)	@Host	address of a place (declared value) (path)	awaited	above (declared earlier)
+lmx-dev/kernel-3/tests/executor.lm2	10	refusing :@Body @(ExecutorCheck\arena_lexical_result\refusing)	refusing	signature alias (name ::)	@Body	address of a place (declared value) (path)	refusing	above (declared earlier)
+lmx-dev/kernel-3/tests/extents.lm2	131	found :@@ 0	found	@ (bare)	@@	0		-
+lmx-dev/kernel-3/tests/family/arrays_family.lm2	49	reference :@[]int @arr	reference	name not found in the scanned files	@[]int	address of a place (declared value)	arr	above (declared earlier)
+lmx-dev/kernel-3/tests/family/arrays_family.lm2	53	p :@int @arr[1]	p	plain pointer (primitive)	@int	address of a place (declared value)	arr	above (declared earlier)
+lmx-dev/kernel-3/tests/family/arrays_family.lm2	57	p :@int @arr[1]	p	plain pointer (primitive)	@int	address of a place (declared value)	arr	above (declared earlier)
+lmx-dev/kernel-3/tests/family/arrays_family.lm2	62	p :@int @arr[0]	p	plain pointer (primitive)	@int	address of a place (declared value)	arr	above (declared earlier)
+lmx-dev/kernel-3/tests/family/pointer_family.lm2	35	p :@int @opa	p	plain pointer (primitive)	@int	address of a place (declared value)	opa	above (declared earlier)
+lmx-dev/kernel-3/tests/family/pointer_family.lm2	36	qs :@int @opa	qs	plain pointer (primitive)	@int	address of a place (declared value)	opa	above (declared earlier)
+lmx-dev/kernel-3/tests/family/pointer_family.lm2	37	q :@int @opb	q	plain pointer (primitive)	@int	address of a place (declared value)	opb	above (declared earlier)
+lmx-dev/kernel-3/tests/family/pointer_family.lm2	47	p :@int @(PointerFamily\holder\f003a)	p	plain pointer (primitive)	@int	address of a place (declared value) (path)	f003a	above (declared earlier)
+lmx-dev/kernel-3/tests/family/pointer_family.lm2	48	qs :@int @(PointerFamily\holder\f003a)	qs	plain pointer (primitive)	@int	address of a place (declared value) (path)	f003a	above (declared earlier)
+lmx-dev/kernel-3/tests/family/pointer_family.lm2	49	q :@int @(PointerFamily\holder\f003b)	q	plain pointer (primitive)	@int	address of a place (declared value) (path)	f003b	above (declared earlier)
+lmx-dev/kernel-3/tests/family/pointer_family.lm2	64	p :@int @opa	p	plain pointer (primitive)	@int	address of a place (declared value)	opa	above (declared earlier)
+lmx-dev/kernel-3/tests/family/pointer_family.lm2	65	qs :@int @opa	qs	plain pointer (primitive)	@int	address of a place (declared value)	opa	above (declared earlier)
+lmx-dev/kernel-3/tests/family/pointer_family.lm2	66	q :@int @opb	q	plain pointer (primitive)	@int	address of a place (declared value)	opb	above (declared earlier)
+lmx-dev/kernel-3/tests/family/pointer_family.lm2	78	p :@int @(PointerFamily\holder\f007a)	p	plain pointer (primitive)	@int	address of a place (declared value) (path)	f007a	above (declared earlier)
+lmx-dev/kernel-3/tests/family/pointer_family.lm2	79	qs :@int @(PointerFamily\holder\f007a)	qs	plain pointer (primitive)	@int	address of a place (declared value) (path)	f007a	above (declared earlier)
+lmx-dev/kernel-3/tests/family/pointer_family.lm2	80	q :@int @(PointerFamily\holder\f007b)	q	plain pointer (primitive)	@int	address of a place (declared value) (path)	f007b	above (declared earlier)
+lmx-dev/kernel-3/tests/family/pointer_family.lm2	97	p :@int @opa	p	plain pointer (primitive)	@int	address of a place (declared value)	opa	above (declared earlier)
+lmx-dev/kernel-3/tests/family/pointer_family.lm2	98	qs :@int @opa	qs	plain pointer (primitive)	@int	address of a place (declared value)	opa	above (declared earlier)
+lmx-dev/kernel-3/tests/family/pointer_family.lm2	99	q :@int @opb	q	plain pointer (primitive)	@int	address of a place (declared value)	opb	above (declared earlier)
+lmx-dev/kernel-3/tests/family/pointer_family.lm2	111	p :@int @(PointerFamily\holder\f011a)	p	plain pointer (primitive)	@int	address of a place (declared value) (path)	f011a	above (declared earlier)
+lmx-dev/kernel-3/tests/family/pointer_family.lm2	112	qs :@int @(PointerFamily\holder\f011a)	qs	plain pointer (primitive)	@int	address of a place (declared value) (path)	f011a	above (declared earlier)
+lmx-dev/kernel-3/tests/family/pointer_family.lm2	113	q :@int @(PointerFamily\holder\f011b)	q	plain pointer (primitive)	@int	address of a place (declared value) (path)	f011b	above (declared earlier)
+lmx-dev/kernel-3/tests/family/pointer_family.lm2	130	p :@int @opa	p	plain pointer (primitive)	@int	address of a place (declared value)	opa	above (declared earlier)
+lmx-dev/kernel-3/tests/family/pointer_family.lm2	131	qs :@int @opa	qs	plain pointer (primitive)	@int	address of a place (declared value)	opa	above (declared earlier)
+lmx-dev/kernel-3/tests/family/pointer_family.lm2	132	q :@int @opb	q	plain pointer (primitive)	@int	address of a place (declared value)	opb	above (declared earlier)
+lmx-dev/kernel-3/tests/family/pointer_family.lm2	142	p :@int @(PointerFamily\holder\f015a)	p	plain pointer (primitive)	@int	address of a place (declared value) (path)	f015a	above (declared earlier)
+lmx-dev/kernel-3/tests/family/pointer_family.lm2	143	qs :@int @(PointerFamily\holder\f015a)	qs	plain pointer (primitive)	@int	address of a place (declared value) (path)	f015a	above (declared earlier)
+lmx-dev/kernel-3/tests/family/pointer_family.lm2	144	q :@int @(PointerFamily\holder\f015b)	q	plain pointer (primitive)	@int	address of a place (declared value) (path)	f015b	above (declared earlier)
+lmx-dev/kernel-3/tests/family/pointer_family.lm2	159	p :@int @opa	p	plain pointer (primitive)	@int	address of a place (declared value)	opa	above (declared earlier)
+lmx-dev/kernel-3/tests/family/pointer_family.lm2	160	qs :@int @opa	qs	plain pointer (primitive)	@int	address of a place (declared value)	opa	above (declared earlier)
+lmx-dev/kernel-3/tests/family/pointer_family.lm2	161	q :@int @opb	q	plain pointer (primitive)	@int	address of a place (declared value)	opb	above (declared earlier)
+lmx-dev/kernel-3/tests/family/pointer_family.lm2	171	p :@int @(PointerFamily\holder\f019a)	p	plain pointer (primitive)	@int	address of a place (declared value) (path)	f019a	above (declared earlier)
+lmx-dev/kernel-3/tests/family/pointer_family.lm2	172	qs :@int @(PointerFamily\holder\f019a)	qs	plain pointer (primitive)	@int	address of a place (declared value) (path)	f019a	above (declared earlier)
+lmx-dev/kernel-3/tests/family/pointer_family.lm2	173	q :@int @(PointerFamily\holder\f019b)	q	plain pointer (primitive)	@int	address of a place (declared value) (path)	f019b	above (declared earlier)
+lmx-dev/kernel-3/tests/family/pointer_family.lm2	188	p :@int @opa	p	plain pointer (primitive)	@int	address of a place (declared value)	opa	above (declared earlier)
+lmx-dev/kernel-3/tests/family/pointer_family.lm2	189	qs :@int @opa	qs	plain pointer (primitive)	@int	address of a place (declared value)	opa	above (declared earlier)
+lmx-dev/kernel-3/tests/family/pointer_family.lm2	190	q :@int @opb	q	plain pointer (primitive)	@int	address of a place (declared value)	opb	above (declared earlier)
+lmx-dev/kernel-3/tests/family/pointer_family.lm2	200	p :@int @(PointerFamily\holder\f023a)	p	plain pointer (primitive)	@int	address of a place (declared value) (path)	f023a	above (declared earlier)
+lmx-dev/kernel-3/tests/family/pointer_family.lm2	201	qs :@int @(PointerFamily\holder\f023a)	qs	plain pointer (primitive)	@int	address of a place (declared value) (path)	f023a	above (declared earlier)
+lmx-dev/kernel-3/tests/family/pointer_family.lm2	202	q :@int @(PointerFamily\holder\f023b)	q	plain pointer (primitive)	@int	address of a place (declared value) (path)	f023b	above (declared earlier)
+lmx-dev/kernel-3/tests/family/pointer_family.lm2	217	p :@int @opa	p	plain pointer (primitive)	@int	address of a place (declared value)	opa	above (declared earlier)
+lmx-dev/kernel-3/tests/family/pointer_family.lm2	218	qs :@int @opa	qs	plain pointer (primitive)	@int	address of a place (declared value)	opa	above (declared earlier)
+lmx-dev/kernel-3/tests/family/pointer_family.lm2	219	q :@int @opb	q	plain pointer (primitive)	@int	address of a place (declared value)	opb	above (declared earlier)
+lmx-dev/kernel-3/tests/family/pointer_family.lm2	229	p :@int @(PointerFamily\holder\f027a)	p	plain pointer (primitive)	@int	address of a place (declared value) (path)	f027a	above (declared earlier)
+lmx-dev/kernel-3/tests/family/pointer_family.lm2	230	qs :@int @(PointerFamily\holder\f027a)	qs	plain pointer (primitive)	@int	address of a place (declared value) (path)	f027a	above (declared earlier)
+lmx-dev/kernel-3/tests/family/pointer_family.lm2	231	q :@int @(PointerFamily\holder\f027b)	q	plain pointer (primitive)	@int	address of a place (declared value) (path)	f027b	above (declared earlier)
+lmx-dev/kernel-3/tests/family/pointer_family.lm2	246	p :@int @opa	p	plain pointer (primitive)	@int	address of a place (declared value)	opa	above (declared earlier)
+lmx-dev/kernel-3/tests/family/pointer_family.lm2	247	qs :@int @opa	qs	plain pointer (primitive)	@int	address of a place (declared value)	opa	above (declared earlier)
+lmx-dev/kernel-3/tests/family/pointer_family.lm2	248	q :@int @opb	q	plain pointer (primitive)	@int	address of a place (declared value)	opb	above (declared earlier)
+lmx-dev/kernel-3/tests/family/pointer_family.lm2	258	p :@int @(PointerFamily\holder\f031a)	p	plain pointer (primitive)	@int	address of a place (declared value) (path)	f031a	above (declared earlier)
+lmx-dev/kernel-3/tests/family/pointer_family.lm2	259	qs :@int @(PointerFamily\holder\f031a)	qs	plain pointer (primitive)	@int	address of a place (declared value) (path)	f031a	above (declared earlier)
+lmx-dev/kernel-3/tests/family/pointer_family.lm2	260	q :@int @(PointerFamily\holder\f031b)	q	plain pointer (primitive)	@int	address of a place (declared value) (path)	f031b	above (declared earlier)
+lmx-dev/kernel-3/tests/family/pointer_family.lm2	275	p :@int @opa	p	plain pointer (primitive)	@int	address of a place (declared value)	opa	above (declared earlier)
+lmx-dev/kernel-3/tests/family/pointer_family.lm2	276	qs :@int @opa	qs	plain pointer (primitive)	@int	address of a place (declared value)	opa	above (declared earlier)
+lmx-dev/kernel-3/tests/family/pointer_family.lm2	277	q :@int @opb	q	plain pointer (primitive)	@int	address of a place (declared value)	opb	above (declared earlier)
+lmx-dev/kernel-3/tests/family/pointer_family.lm2	287	p :@int @(PointerFamily\holder\f035a)	p	plain pointer (primitive)	@int	address of a place (declared value) (path)	f035a	above (declared earlier)
+lmx-dev/kernel-3/tests/family/pointer_family.lm2	288	qs :@int @(PointerFamily\holder\f035a)	qs	plain pointer (primitive)	@int	address of a place (declared value) (path)	f035a	above (declared earlier)
+lmx-dev/kernel-3/tests/family/pointer_family.lm2	289	q :@int @(PointerFamily\holder\f035b)	q	plain pointer (primitive)	@int	address of a place (declared value) (path)	f035b	above (declared earlier)
+lmx-dev/kernel-3/tests/float_printer.lm2	240	end :@char 0	end	plain pointer (primitive)	@char	0		-
+lmx-dev/kernel-3/tests/graph_dump.lm2	15	out :@char 0	out	plain pointer (primitive)	@char	0		-
+lmx-dev/kernel-3/tests/graph_tool_types.lm2	110	held :@ 0	held	@ (bare)	@	0		-
+lmx-dev/kernel-3/tests/graph_tool_types.lm2	122	first :@ 0	first	@ (bare)	@	0		-
+lmx-dev/kernel-3/tests/graph_tool_types.lm2	123	second :@ 0	second	@ (bare)	@	0		-
+lmx-dev/kernel-3/tests/group_pointer_takes_array.lm2	12	h :@KernelLmx 0	h	Structure	@KernelLmx	0		-
+lmx-dev/kernel-3/tests/group_return_not_written.lm2	15	reference :@[]int @source	reference	name not found in the scanned files	@[]int	address of a place (declared value)	source	above (declared earlier)
+lmx-dev/kernel-3/tests/hex_reader.lm2	42	end :@char 0	end	plain pointer (primitive)	@char	0		-
+lmx-dev/kernel-3/tests/interpreter_bare.lm2	11	words :@char 0	words	plain pointer (primitive)	@char	0		-
+lmx-dev/kernel-3/tests/interpreter_bare.lm2	16	refused :@P0Document 0	refused	Structure	@P0Document	0		-
+lmx-dev/kernel-3/tests/interpreter_heads.lm2	11	words :@char 0	words	plain pointer (primitive)	@char	0		-
+lmx-dev/kernel-3/tests/interpreter_heads.lm2	16	refused :@P0Document 0	refused	Structure	@P0Document	0		-
+lmx-dev/kernel-3/tests/interpreter_index.lm2	15	words :@char 0	words	plain pointer (primitive)	@char	0		-
+lmx-dev/kernel-3/tests/interpreter_inputs.lm2	11	words :@char 0	words	plain pointer (primitive)	@char	0		-
+lmx-dev/kernel-3/tests/interpreter_inputs.lm2	16	refused :@P0Document 0	refused	Structure	@P0Document	0		-
+lmx-dev/kernel-3/tests/interpreter_pointers.lm2	12	words :@char 0	words	plain pointer (primitive)	@char	0		-
+lmx-dev/kernel-3/tests/interpreter_pointers.lm2	21	refused :@P0Document 0	refused	Structure	@P0Document	0		-
+lmx-dev/kernel-3/tests/interpreter_reach.lm2	16	words :@char 0	words	plain pointer (primitive)	@char	0		-
+lmx-dev/kernel-3/tests/interpreter_records.lm2	16	words :@char 0	words	plain pointer (primitive)	@char	0		-
+lmx-dev/kernel-3/tests/interpreter_signatures.lm2	27	words :@char 0	words	plain pointer (primitive)	@char	0		-
+lmx-dev/kernel-3/tests/interpreter_signatures.lm2	32	refused :@P0Document 0	refused	Structure	@P0Document	0		-
+lmx-dev/kernel-3/tests/interpreter_sizeof.lm2	14	words :@char 0	words	plain pointer (primitive)	@char	0		-
+lmx-dev/kernel-3/tests/interpreter_sizeof.lm2	19	refused :@P0Document 0	refused	Structure	@P0Document	0		-
+lmx-dev/kernel-3/tests/interpreter_sizes.lm2	11	words :@char 0	words	plain pointer (primitive)	@char	0		-
+lmx-dev/kernel-3/tests/interpreter_sizes.lm2	16	refused :@P0Document 0	refused	Structure	@P0Document	0		-
+lmx-dev/kernel-3/tests/interpreter_steps.lm2	16	words :@char 0	words	plain pointer (primitive)	@char	0		-
+lmx-dev/kernel-3/tests/interpreter_zero.lm2	16	words :@char 0	words	plain pointer (primitive)	@char	0		-
+lmx-dev/kernel-3/tests/layout_alias.lm2	15	f :@Doubling @(LayoutAlias\shape\twice)	f	signature alias (name ::)	@Doubling	address of a method (path)	twice	above (declared earlier)
+lmx-dev/kernel-3/tests/lexer.lm2	68	text :@char 0	text	plain pointer (primitive)	@char	0		-
+lmx-dev/kernel-3/tests/mail.lm2	105	donor :@KernelArena 0	donor	Structure	@KernelArena	0		-
+lmx-dev/kernel-3/tests/mail.lm2	169	donor :@KernelArena 0	donor	Structure	@KernelArena	0		-
+lmx-dev/kernel-3/tests/mail.lm2	196	other_arena :@KernelArena 0	other_arena	Structure	@KernelArena	0		-
+lmx-dev/kernel-3/tests/mail_admit.lm2	27	arena :@KernelArena 0	arena	Structure	@KernelArena	0		-
+lmx-dev/kernel-3/tests/mail_admit.lm2	43	arena :@KernelArena 0	arena	Structure	@KernelArena	0		-
+lmx-dev/kernel-3/tests/mail_admit.lm2	57	arena :@KernelArena 0	arena	Structure	@KernelArena	0		-
+lmx-dev/kernel-3/tests/named_through.lm2	15	less :@S @(NamedThrough\minus\take)	less	signature alias (name ::)	@S	address of a method (path)	take	above (declared earlier)
+lmx-dev/kernel-3/tests/native_row.lm2	61	doubler :@Callee_Entry @(Doubler\run)	doubler	signature alias (name ::)	@Callee_Entry	address of a method (path)	run	above (declared earlier)
+lmx-dev/kernel-3/tests/native_row.lm2	62	tripler :@Callee_Entry @(Doubler\triple)	tripler	signature alias (name ::)	@Callee_Entry	address of a method (path)	triple	above (declared earlier)
+lmx-dev/kernel-3/tests/native_row.lm2	63	apply_thunk :@Thunk_Entry @(Thunks\apply)	apply_thunk	signature alias (name ::)	@Thunk_Entry	address of a method (path)	apply	above (declared earlier)
+lmx-dev/kernel-3/tests/native_row.lm2	64	fail_thunk :@Thunk_Entry @(Thunks\fail)	fail_thunk	signature alias (name ::)	@Thunk_Entry	address of a method (path)	fail	above (declared earlier)
+lmx-dev/kernel-3/tests/native_rows_call.lm2	140	p :@int @four	p	plain pointer (primitive)	@int	address of a place (declared value)	four	above (declared earlier)
+lmx-dev/kernel-3/tests/native_rows_call.lm2	141	q :@int @two	q	plain pointer (primitive)	@int	address of a place (declared value)	two	above (declared earlier)
+lmx-dev/kernel-3/tests/number_in_record.lm2	24	p :@int 0	p	plain pointer (primitive)	@int	0		-
+lmx-dev/kernel-3/tests/number_in_record.lm2	46	k :@int 0	k	plain pointer (primitive)	@int	0		-
+lmx-dev/kernel-3/tests/number_to_pointer.lm2	15	k :@int 0	k	plain pointer (primitive)	@int	0		-
+lmx-dev/kernel-3/tests/path_group_address.lm2	14	given :@KernelLmx @(PathGroupAddress\g)	given	Structure	@KernelLmx	address of a Structure (path)	g	above (declared earlier)
+lmx-dev/kernel-3/tests/path_group_address.lm2	20	p :@KernelLmx @(PathGroupAddress\g)	p	Structure	@KernelLmx	address of a Structure (path)	g	above (declared earlier)
+lmx-dev/kernel-3/tests/path_into_literals.lm2	12	given :@KernelLmx @(DfltPath\Data\rows)	given	Structure	@KernelLmx	address of a Structure (path)	rows	above (declared earlier)
+lmx-dev/kernel-3/tests/platform_names_linux.lm2	20	m :@max 0	m	Structure	@max	0		-
+lmx-dev/kernel-3/tests/platform_names_linux.lm2	21	x :@far 0	x	Structure	@far	0		-
+lmx-dev/kernel-3/tests/pointer_deref_field.lm2	9	p :@Rec @Rec	p	Structure	@Rec	address of a Structure	Rec	above (declared earlier)
+lmx-dev/kernel-3/tests/pointer_model.lm2	20	a :@Model @Model	a	signature of a method	@Model	address of a Structure	Model	above (declared earlier)
+lmx-dev/kernel-3/tests/pointer_other.lm2	12	a :@Model @Other	a	signature of a method	@Model	address of a Structure	Other	above (declared earlier)
+lmx-dev/kernel-3/tests/pointer_part.lm2	15	held :@KernelLmx @(PointerPart\Holder)	held	Structure	@KernelLmx	address of a Structure (path)	Holder	above (declared earlier)
+lmx-dev/kernel-3/tests/post_ends_native.lm2	25	worker :@ 0	worker	@ (bare)	@	0		-
+lmx-dev/kernel-3/tests/post_ends_turn.lm2	25	worker :@ 0	worker	@ (bare)	@	0		-
+lmx-dev/kernel-3/tests/post_interpreted.lm2	104	worker :@ 0	worker	@ (bare)	@	0		-
+lmx-dev/kernel-3/tests/post_made_inside.lm2	6	maker :@ 0	maker	@ (bare)	@	0		-
+lmx-dev/kernel-3/tests/post_main.lm2	34	worker :@ 0	worker	@ (bare)	@	0		-
+lmx-dev/kernel-3/tests/post_main_fails.lm2	40	worker :@ 0	worker	@ (bare)	@	0		-
+lmx-dev/kernel-3/tests/post_native_made.lm2	41	worker :@ 0	worker	@ (bare)	@	0		-
+lmx-dev/kernel-3/tests/post_nine.lm2	39	camera :@ 0	camera	@ (bare)	@	0		-
+lmx-dev/kernel-3/tests/post_several.lm2	76	worker :@ 0	worker	@ (bare)	@	0		-
+lmx-dev/kernel-3/tests/refused_address_as_value.lm2	8	pa :@longlong @Rec\y	pa	signature of a method	@longlong	address of a place (declared value)	y	above (declared earlier)
+lmx-dev/kernel-3/tests/refused_assign_route.lm2	7	p :@int 0	p	plain pointer (primitive)	@int	0		-
+lmx-dev/kernel-3/tests/refused_computed_default_address.lm2	21	target :@Lib\Entry @(Lib\rows\total)	target	Structure	@Lib\Entry	address of a method (path)	total	above (declared earlier)
+lmx-dev/kernel-3/tests/refused_immutable_address.lm2	13	p :@int @(Lib\codes\body)	p	plain pointer (primitive)	@int	address of a place (declared value) (path)	body	above (declared earlier)
+lmx-dev/kernel-3/tests/refused_pointer_long.lm2	8	p :@longlong @a	p	signature of a method	@longlong	address of a place (declared value)	a	above (declared earlier)
+lmx-dev/kernel-3/tests/refused_prefix_address_pointer.lm2	11	pa :@int @Cell\holder\fa	pa	plain pointer (primitive)	@int	address of a place (declared value)	fa	above (declared earlier)
+lmx-dev/kernel-3/tests/refused_same_fields_initial.lm2	13	p :@Model @Same	p	signature of a method	@Model	address of a Structure	Same	above (declared earlier)
+lmx-dev/kernel-3/tests/refused_test_of_requirement.lm2	19	a :@Model @Model	a	signature of a method	@Model	address of a Structure	Model	above (declared earlier)
+lmx-dev/kernel-3/tests/refused_test_requirement_minus.lm2	19	a :@Model @Model	a	signature of a method	@Model	address of a Structure	Model	above (declared earlier)
+lmx-dev/kernel-3/tests/refused_test_requirement_two.lm2	19	a :@Model @Model	a	signature of a method	@Model	address of a Structure	Model	above (declared earlier)
+lmx-dev/kernel-3/tests/refused_unknown_type_pointer.lm2	6	p :@Widget 0	p	name not found in the scanned files	@Widget	0		-
+lmx-dev/kernel-3/tests/return_of_address.lm2	19	held :@KernelLmx 0	held	Structure	@KernelLmx	0		-
+lmx-dev/kernel-3/tests/returned_local.lm2	13	p :@int @x	p	plain pointer (primitive)	@int	address of a place (declared value)	x	above (declared earlier)
+lmx-dev/kernel-3/tests/root_call_write.lm2	13	sumPtr :@SumSignature @(SumContext\sum)	sumPtr	signature alias (name ::)	@SumSignature	address of a method (path)	sum	above (declared earlier)
+lmx-dev/kernel-3/tests/root_place_formal.lm2	15	h :@Holder @Holder	h	signature of a method	@Holder	address of a Structure	Holder	above (declared earlier)
+lmx-dev/kernel-3/tests/routed_places.lm2	12	p :@int 0	p	plain pointer (primitive)	@int	0		-
+lmx-dev/kernel-3/tests/running.lm2	379	chunk :@KernelChunk 0	chunk	Structure	@KernelChunk	0		-
+lmx-dev/kernel-3/tests/shape_local.lm2	13	a :@S @(ShapeLocal\G\g)	a	signature alias (name ::)	@S	address of a Structure (path)	g	above (declared earlier)
+lmx-dev/kernel-3/tests/signature_inline.lm2	36	held :@SumSignature @(SumContext\sum)	held	signature alias (name ::)	@SumSignature	address of a method (path)	sum	above (declared earlier)
+lmx-dev/kernel-3/tests/signature_literal.lm2	19	measured :@WordSignature @(Words\measure)	measured	signature alias (name ::)	@WordSignature	address of a method (path)	measure	above (declared earlier)
+lmx-dev/kernel-3/tests/single/arrays_growth_pointer_m14.lm2	11	p :@int @arr[1]	p	plain pointer (primitive)	@int	address of a place (declared value)	arr	above (declared earlier)
+lmx-dev/kernel-3/tests/single/arrays_pointer_depth_m11.lm2	11	p :@int @arr[2]	p	plain pointer (primitive)	@int	address of a place (declared value)	arr	above (declared earlier)
+lmx-dev/kernel-3/tests/single/control_calls_single_c18.lm2	11	p :@ @(M1\value)	p	@ (bare)	@	address of a method (path)	value	above (declared earlier)
+lmx-dev/kernel-3/tests/single/control_calls_single_c19.lm2	16	p :@ @(M1\value)	p	@ (bare)	@	address of a method (path)	value	above (declared earlier)
+lmx-dev/kernel-3/tests/sizeof_pointed.lm2	8	pointed :@[]int @three	pointed	name not found in the scanned files	@[]int	address of a place (declared value)	three	above (declared earlier)
+lmx-dev/kernel-3/tests/sljit_emit.lm2	767	check :@KernelLmx 0	check	Structure	@KernelLmx	0		-
+lmx-dev/kernel-3/tests/sljit_emit.lm2	1259	entry :@ 0	entry	@ (bare)	@	0		-
+lmx-dev/kernel-3/tests/sljit_emit.lm2	1354	sole :@@ 0	sole	@ (bare)	@@	0		-
+lmx-dev/kernel-3/tests/sljit_emit.lm2	1597	place_type :@KernelLmx 0	place_type	Structure	@KernelLmx	0		-
+lmx-dev/kernel-3/tests/sljit_emit.lm2	2222	target :@ 0	target	@ (bare)	@	0		-
+lmx-dev/kernel-3/tests/sljit_wide.lm2	52	z :@int 0	z	plain pointer (primitive)	@int	0		-
+lmx-dev/kernel-3/tests/sljit_wide.lm2	122	q :@int @p[i]	q	plain pointer (primitive)	@int	address of a place (declared value)	p	other file (not ordered)
+lmx-dev/kernel-3/tests/static_rules.lm2	329	expected :@KernelLmx 0	expected	Structure	@KernelLmx	0		-
+lmx-dev/kernel-3/tests/syntax_check.lm2	46	arena :@KernelArena 0	arena	Structure	@KernelArena	0		-
+lmx-dev/kernel-3/tests/syntax_check.lm2	47	document :@P0Document 0	document	Structure	@P0Document	0		-
+lmx-dev/kernel-3/tests/test_of_requirement.lm2	20	a :@Model @Model	a	signature of a method	@Model	address of a Structure	Model	above (declared earlier)
+lmx-dev/kernel-3/tests/thread.lm2	238	arena :@KernelArena 0	arena	Structure	@KernelArena	0		-
+lmx-dev/kernel-3/tests/view_refused.lm2	7	p :@[]@ @x	p	name not found in the scanned files	@[]	address of a name not found in the scanned files	@x	unresolved
+lmx-dev/kernel-3/tests/walk_v3_hand9.lm2	87	p :@V3Rec @V3Rec	p	Structure	@V3Rec	address of a Structure	V3Rec	above (declared earlier)
+lmx-dev/kernel-3/tests/walk_v3_hand9.lm2	94	p :@V3Rec @V3Rec	p	Structure	@V3Rec	address of a Structure	V3Rec	above (declared earlier)
+lmx-dev/kernel-3/tests/walk_v3_hand9.lm2	103	p :@V3Rec @V3Rec	p	Structure	@V3Rec	address of a Structure	V3Rec	above (declared earlier)
+lmx-dev/kernel-3/tests/walk_v3_hand9.lm2	118	p :@V3Rec @V3Rec	p	Structure	@V3Rec	address of a Structure	V3Rec	above (declared earlier)
+lmx-dev/kernel-3/tests/walk_v3_hand9.lm2	119	q :@V3Rec 0	q	Structure	@V3Rec	0		-
+lmx-dev/kernel-3/tests/walk_v3_hand9.lm2	129	p :@V3Rec @V3Rec	p	Structure	@V3Rec	address of a Structure	V3Rec	above (declared earlier)
+lmx-dev/kernel-3/tests/walk_v3_hand9_negative_control.lm2	89	p :@V3Rec @V3Rec	p	Structure	@V3Rec	address of a Structure	V3Rec	above (declared earlier)
+lmx-dev/kernel-3/tests/walk_v3_hand9_negative_control.lm2	96	p :@V3Rec @V3Rec	p	Structure	@V3Rec	address of a Structure	V3Rec	above (declared earlier)
+lmx-dev/kernel-3/tests/walk_v3_hand9_negative_control.lm2	105	p :@V3Rec @V3Rec	p	Structure	@V3Rec	address of a Structure	V3Rec	above (declared earlier)
+lmx-dev/kernel-3/tests/walk_v3_hand9_negative_control.lm2	120	p :@V3Rec @V3Rec	p	Structure	@V3Rec	address of a Structure	V3Rec	above (declared earlier)
+lmx-dev/kernel-3/tests/walk_v3_hand9_negative_control.lm2	121	q :@V3Rec 0	q	Structure	@V3Rec	0		-
+lmx-dev/kernel-3/tests/walk_v3_hand9_negative_control.lm2	131	p :@V3Rec @V3Rec	p	Structure	@V3Rec	address of a Structure	V3Rec	above (declared earlier)
+lmx-dev/kernel-3/tests/walk_v3_p1_decl.lm2	13	pa :@longlong @V3Rec\y	pa	signature of a method	@longlong	address of a place (declared value)	y	above (declared earlier)
+lmx-dev/kernel-3/tests/walk_v3_p1_decl_negative_control.lm2	10	pa :@longlong @V3Rec\y	pa	signature of a method	@longlong	address of a place (declared value)	y	above (declared earlier)
+lmx-dev/kernel-3/tests/walk_v3_p1_decl_paren.lm2	11	pa :@longlong @(V3Rec\y)	pa	signature of a method	@longlong	address of a place (declared value) (path)	y	above (declared earlier)
+lmx-dev/kernel-3/tests/walk_v3_p1_decl_paren_negative_control.lm2	9	pa :@longlong @(V3Rec\y)	pa	signature of a method	@longlong	address of a place (declared value) (path)	y	above (declared earlier)
+lmx-dev/kernel-3/tests/walk_v3_p1_explicit.lm2	10	p :@V3Rec @V3Rec	p	Structure	@V3Rec	address of a Structure	V3Rec	above (declared earlier)
+lmx-dev/kernel-3/tests/walk_v3_p1_explicit_negative_control.lm2	12	p :@V3Rec @V3Rec	p	Structure	@V3Rec	address of a Structure	V3Rec	above (declared earlier)
+lmx-dev/kernel-3/tests/walk_v3_refused_p2_pointer.lm2	13	p :@V3Rec @V3Rec	p	Structure	@V3Rec	address of a Structure	V3Rec	above (declared earlier)
+lmx-dev/kernel-3/tests/walk_v3_s1.lm2	76	p :@V3Rec @V3Rec	p	Structure	@V3Rec	address of a Structure	V3Rec	above (declared earlier)
+lmx-dev/kernel-3/tests/walk_v3_s1.lm2	87	p :@V3Rec @V3Rec	p	Structure	@V3Rec	address of a Structure	V3Rec	above (declared earlier)
+lmx-dev/kernel-3/tests/walk_v3_s1.lm2	98	p :@V3Rec @V3Rec	p	Structure	@V3Rec	address of a Structure	V3Rec	above (declared earlier)
+lmx-dev/kernel-3/tests/walk_v3_s1.lm2	118	p :@V3Rec @V3Rec	p	Structure	@V3Rec	address of a Structure	V3Rec	above (declared earlier)
+lmx-dev/kernel-3/tests/walk_v3_s1.lm2	119	q :@V3Rec 0	q	Structure	@V3Rec	0		-
+lmx-dev/kernel-3/tests/walk_v3_s1.lm2	161	p :@V3Rec @V3Rec	p	Structure	@V3Rec	address of a Structure	V3Rec	above (declared earlier)
+lmx-dev/kernel-3/tests/walk_v3_s1_negative_control.lm2	77	p :@V3Rec @V3Rec	p	Structure	@V3Rec	address of a Structure	V3Rec	above (declared earlier)
+lmx-dev/kernel-3/tests/walk_v3_s1_negative_control.lm2	88	p :@V3Rec @V3Rec	p	Structure	@V3Rec	address of a Structure	V3Rec	above (declared earlier)
+lmx-dev/kernel-3/tests/walk_v3_s1_negative_control.lm2	99	p :@V3Rec @V3Rec	p	Structure	@V3Rec	address of a Structure	V3Rec	above (declared earlier)
+lmx-dev/kernel-3/tests/walk_v3_s1_negative_control.lm2	119	p :@V3Rec @V3Rec	p	Structure	@V3Rec	address of a Structure	V3Rec	above (declared earlier)
+lmx-dev/kernel-3/tests/walk_v3_s1_negative_control.lm2	120	q :@V3Rec 0	q	Structure	@V3Rec	0		-
+lmx-dev/kernel-3/tests/walk_v3_s1_negative_control.lm2	162	p :@V3Rec @V3Rec	p	Structure	@V3Rec	address of a Structure	V3Rec	above (declared earlier)
+lmx-dev/kernel-3/tests/walk_v3_s2.lm2	76	p :@V3Rec @V3Rec	p	Structure	@V3Rec	address of a Structure	V3Rec	above (declared earlier)
+lmx-dev/kernel-3/tests/walk_v3_s2.lm2	87	p :@V3Rec @V3Rec	p	Structure	@V3Rec	address of a Structure	V3Rec	above (declared earlier)
+lmx-dev/kernel-3/tests/walk_v3_s2.lm2	98	p :@V3Rec @V3Rec	p	Structure	@V3Rec	address of a Structure	V3Rec	above (declared earlier)
+lmx-dev/kernel-3/tests/walk_v3_s2.lm2	118	p :@V3Rec @V3Rec	p	Structure	@V3Rec	address of a Structure	V3Rec	above (declared earlier)
+lmx-dev/kernel-3/tests/walk_v3_s2.lm2	119	q :@V3Rec 0	q	Structure	@V3Rec	0		-
+lmx-dev/kernel-3/tests/walk_v3_s2.lm2	150	p :@V3Rec @V3Rec	p	Structure	@V3Rec	address of a Structure	V3Rec	above (declared earlier)
+lmx-dev/kernel-3/tests/walk_v3_s2_negative_control.lm2	77	p :@V3Rec @V3Rec	p	Structure	@V3Rec	address of a Structure	V3Rec	above (declared earlier)
+lmx-dev/kernel-3/tests/walk_v3_s2_negative_control.lm2	88	p :@V3Rec @V3Rec	p	Structure	@V3Rec	address of a Structure	V3Rec	above (declared earlier)
+lmx-dev/kernel-3/tests/walk_v3_s2_negative_control.lm2	99	p :@V3Rec @V3Rec	p	Structure	@V3Rec	address of a Structure	V3Rec	above (declared earlier)
+lmx-dev/kernel-3/tests/walk_v3_s2_negative_control.lm2	119	p :@V3Rec @V3Rec	p	Structure	@V3Rec	address of a Structure	V3Rec	above (declared earlier)
+lmx-dev/kernel-3/tests/walk_v3_s2_negative_control.lm2	120	q :@V3Rec 0	q	Structure	@V3Rec	0		-
+lmx-dev/kernel-3/tests/walk_v3_s2_negative_control.lm2	151	p :@V3Rec @V3Rec	p	Structure	@V3Rec	address of a Structure	V3Rec	above (declared earlier)
+lmx-dev/kernel-3/tests/walk_v3_s3.lm2	76	p :@V3Rec @V3Rec	p	Structure	@V3Rec	address of a Structure	V3Rec	above (declared earlier)
+lmx-dev/kernel-3/tests/walk_v3_s3.lm2	87	p :@V3Rec @V3Rec	p	Structure	@V3Rec	address of a Structure	V3Rec	above (declared earlier)
+lmx-dev/kernel-3/tests/walk_v3_s3.lm2	98	p :@V3Rec @V3Rec	p	Structure	@V3Rec	address of a Structure	V3Rec	above (declared earlier)
+lmx-dev/kernel-3/tests/walk_v3_s3.lm2	118	p :@V3Rec @V3Rec	p	Structure	@V3Rec	address of a Structure	V3Rec	above (declared earlier)
+lmx-dev/kernel-3/tests/walk_v3_s3.lm2	119	q :@V3Rec 0	q	Structure	@V3Rec	0		-
+lmx-dev/kernel-3/tests/walk_v3_s3.lm2	140	p :@V3Rec @V3Rec	p	Structure	@V3Rec	address of a Structure	V3Rec	above (declared earlier)
+lmx-dev/kernel-3/tests/walk_v3_s3.lm2	141	q :@V3Rec 0	q	Structure	@V3Rec	0		-
+lmx-dev/kernel-3/tests/walk_v3_s3.lm2	151	p :@V3Rec @V3Rec	p	Structure	@V3Rec	address of a Structure	V3Rec	above (declared earlier)
+lmx-dev/kernel-3/tests/walk_v3_s3.lm2	162	p :@V3Rec @V3Rec	p	Structure	@V3Rec	address of a Structure	V3Rec	above (declared earlier)
+lmx-dev/kernel-3/tests/walk_v3_s3.lm2	163	q :@V3Rec 0	q	Structure	@V3Rec	0		-
+lmx-dev/kernel-3/tests/walk_v3_s3_negative_control.lm2	77	p :@V3Rec @V3Rec	p	Structure	@V3Rec	address of a Structure	V3Rec	above (declared earlier)
+lmx-dev/kernel-3/tests/walk_v3_s3_negative_control.lm2	88	p :@V3Rec @V3Rec	p	Structure	@V3Rec	address of a Structure	V3Rec	above (declared earlier)
+lmx-dev/kernel-3/tests/walk_v3_s3_negative_control.lm2	99	p :@V3Rec @V3Rec	p	Structure	@V3Rec	address of a Structure	V3Rec	above (declared earlier)
+lmx-dev/kernel-3/tests/walk_v3_s3_negative_control.lm2	119	p :@V3Rec @V3Rec	p	Structure	@V3Rec	address of a Structure	V3Rec	above (declared earlier)
+lmx-dev/kernel-3/tests/walk_v3_s3_negative_control.lm2	120	q :@V3Rec 0	q	Structure	@V3Rec	0		-
+lmx-dev/kernel-3/tests/walk_v3_s3_negative_control.lm2	141	p :@V3Rec @V3Rec	p	Structure	@V3Rec	address of a Structure	V3Rec	above (declared earlier)
+lmx-dev/kernel-3/tests/walk_v3_s3_negative_control.lm2	142	q :@V3Rec 0	q	Structure	@V3Rec	0		-
+lmx-dev/kernel-3/tests/walk_v3_s3_negative_control.lm2	152	p :@V3Rec @V3Rec	p	Structure	@V3Rec	address of a Structure	V3Rec	above (declared earlier)
+lmx-dev/kernel-3/tests/walk_v3_s3_negative_control.lm2	163	p :@V3Rec @V3Rec	p	Structure	@V3Rec	address of a Structure	V3Rec	above (declared earlier)
+lmx-dev/kernel-3/tests/walk_v3_s3_negative_control.lm2	164	q :@V3Rec 0	q	Structure	@V3Rec	0		-
+lmx-dev/libraries/sqlite/sqlite.lm2	25	db :@c.sqlite3 0	db	name not found in the scanned files	@c.sqlite3	0		-
+lmx-dev/libraries/sqlite/sqlite.lm2	78	statement :@c.sqlite3_stmt 0	statement	name not found in the scanned files	@c.sqlite3_stmt	0		-
+tests/doc_examples/site/examples/array_storage__004_ordinary_structure_paths.lm3	13	named :@ @(struct\struct2\field)	named	@ (bare)	@	address of a Structure (path)	field	above (declared earlier)
+tests/doc_examples/site/examples/expression_slices__007_pointer_neighbor.lm3	6	p :@int @values[1]	p	plain pointer (primitive)	@int	address of a place (declared value)	values	above (declared earlier)
+tests/doc_examples/site/examples/signatures__usage.lm2	5	highest :@C99Signatures_base_sobol\Facades\lmx_sobol_i4_bit_hi1 @(random\sobol\case\int\n\lmx_sobol_i4_bit_hi1)	highest	name not found in the scanned files	@C99Signatures_base_sobol\Facades\lmx_sobol_i4_bit_hi1	address of a name not found in the scanned files	lmx_sobol_i4_bit_hi1	unresolved
+tests/doc_examples/site/examples/signatures__usage.lm2	14	operation :@C99Signatures_platform_extra_sdl3\Facades\SDL_sqrt @(math\sdl\case\double\x\sqrt)	operation	Structure	@C99Signatures_platform_extra_sdl3\Facades\SDL_sqrt	address of a method (path)	sqrt	other file (not ordered)
+tests/doc_examples/site/examples/signatures__usage.lm2	17	operation :@C99Signatures_platform_extra_sdl3\Facades\SDL_atan @(math\sdl\case\double\x\atan)	operation	Structure	@C99Signatures_platform_extra_sdl3\Facades\SDL_atan	address of a method (path)	atan	other file (not ordered)
+tests/doc_examples/site/examples/signatures__usage.lm2	28	linear :@C99Signatures_genann_genann\Facades\genann_act_linear @(ml\genann\case\mixed_ref_const_genann_double\ann_a_to_double\genann_act_linear)	linear	name not found in the scanned files	@C99Signatures_genann_genann\Facades\genann_act_linear	address of a name not found in the scanned files	genann_act_linear	unresolved
+tests/doc_examples/site/fragments/GROUPED_ADAPTERS_47be347e96f2.lm2	15	sqrt :@SDL_double_x @(math\sdl\case\double\x\sqrt)	sqrt	signature alias (name ::)	@SDL_double_x	address of a place (declared value) (path)	sqrt	above (declared earlier)
+tests/doc_examples/site/fragments/GROUPED_ADAPTERS_47be347e96f2.lm2	16	atan :@SDL_double_x @(math\sdl\case\double\x\atan)	atan	signature alias (name ::)	@SDL_double_x	address of a place (declared value) (path)	atan	above (declared earlier)
+tests/doc_examples/site/fragments/GROUPED_ADAPTERS_47be347e96f2.lm2	18	sqrt :@math\sdl\SDL_double_x @(math\sdl\case\double\x\sqrt)	sqrt	Structure	@math\sdl\SDL_double_x	address of a place (declared value) (path)	sqrt	above (declared earlier)
+tests/doc_examples/site/fragments/GROUPED_ADAPTERS_47be347e96f2.lm2	19	atan :@math\sdl\SDL_double_x @(math\sdl\case\double\x\atan)	atan	Structure	@math\sdl\SDL_double_x	address of a place (declared value) (path)	atan	above (declared earlier)
+tests/doc_examples/site/fragments/L2_L3_CODING_INSTRUCTION_5feb3b083368.lm2	2	sqrt :@SDL_double_x @(math\sdl\case\double\x\sqrt)	sqrt	signature alias (name ::)	@SDL_double_x	address of a place (declared value) (path)	sqrt	above (declared earlier)
+tests/doc_examples/site/fragments/TERNARY_AND_SLICES_f75b0a084c34.lmx	3	p :@int @values[1]	p	plain pointer (primitive)	@int	address of a place (declared value)	values	above (declared earlier)
+tests/doc_examples/site/fragments/db-redis_26ad7334369c.lm3	9	decoded :@ 0	decoded	@ (bare)	@	0		-
+tests/doc_examples/site/fragments/db-sql--connection_f9d238a04bfa.lm3	8	error :@char 0	error	plain pointer (primitive)	@char	0		-
+tests/doc_examples/site/fragments/db-sql-vector_812e7857a0eb.lm3	8	database :@db\sql\sqlite3\sqlite3 0	database	Structure	@db\sql\sqlite3\sqlite3	0		-
+tests/doc_examples/site/fragments/db-sql-vector_812e7857a0eb.lm3	9	query :@db\sql\sqlite3\sqlite3_stmt 0	query	Structure	@db\sql\sqlite3\sqlite3_stmt	0		-
+tests/doc_examples/site/fragments/document-binary--write-02_258fcf8fca5c.lm3	12	data :@char 0	data	plain pointer (primitive)	@char	0		-
+tests/doc_examples/site/fragments/image--encoding_f14cd8386ac5.lm3	8	encoded :@uchar 0	encoded	plain pointer (primitive)	@uchar	0		-
+tests/doc_examples/site/fragments/math_787765bd2dfc.lmx	15	sqrt :@ @(sqrtContext\sqrt)	sqrt	@ (bare)	@	address of a place (declared value) (path)	sqrt	above (declared earlier)
+tests/doc_examples/site/fragments/text_76636eb64e39.lm3	8	cursor :@text\utf8\utf8_int8_t @cursorBytes[0]	cursor	signature of a method	@text\utf8\utf8_int8_t	address of a place (declared value)	cursorBytes	above (declared earlier)
+tests/doc_examples/site/groups/graphics_sokol/sokol_main.lm2	3	argv :@[]@char	argv	name not found in the scanned files	@[]	address of a place (declared value)	char	other file (not ordered)
+tests/doc_examples/site/language/LMX_grammar_575e7581e1d0.lmx	2	p :@int @value	p	plain pointer (primitive)	@int	address of a place (declared value)	value	above (declared earlier)
+tests/doc_examples/site/language/LMX_semantics_34dc81464ae8.lmx	10	chosen :@SelectSignature @(First\select)	chosen	signature alias (name ::)	@SelectSignature	address of a method (path)	select	above (declared earlier)
+tests/doc_examples/site/language/LMX_semantics_3690d040e61a.lmx	14	view :@CoordinateModel @Scrambled	view	Structure	@CoordinateModel	address of a Structure	Scrambled	above (declared earlier)
+tests/doc_examples/site/language/LMX_semantics_392fdb841415.lmx	8	reference :@[]int @source	reference	name not found in the scanned files	@[]int	address of a place (declared value)	source	above (declared earlier)
+tests/doc_examples/site/language/LMX_semantics_77921fdabb51.lmx	4	model :@Model @Model	model	signature of a method	@Model	address of a Structure	Model	above (declared earlier)
+tests/doc_examples/site/language/LMX_semantics_b514ce5977bc.lmx	14	view :@CoordinateModel @Scrambled	view	Structure	@CoordinateModel	address of a Structure	Scrambled	above (declared earlier)
+tests/doc_examples/site/language/LMX_semantics_guide_0d92beb04ef5.lmx	5	model :@Model @Model	model	signature of a method	@Model	address of a place (declared value)	Model	above (declared earlier)
+tests/doc_examples/site/language/LMX_semantics_guide_73845bc3a58d.lmx	9	sumPtr :@SumSignature @(SumContext\sum)	sumPtr	signature alias (name ::)	@SumSignature	address of a method (path)	sum	above (declared earlier)
+tests/doc_examples/site/language/LMX_semantics_guide_868861b0497e.lmx	13	priorityCall :@PrioritySignature @(PriorityProvider\lookup)	priorityCall	signature alias (name ::)	@PrioritySignature	address of a method (path)	lookup	above (declared earlier)
+tests/doc_examples/site/language/LMX_semantics_guide_8c04bcde8cfe.lmx	1	state :@ @closed	state	@ (bare)	@	address of a method	closed	other file (not ordered)
+tests/doc_examples/site/language/LMX_semantics_guide_93f4ef44cf3b.lmx	2	ptr :@ 0	ptr	@ (bare)	@	0		-
+tests/doc_examples/site/language/LMX_semantics_guide_93f4ef44cf3b.lmx	3	ptr :@ @myModel	ptr	@ (bare)	@	address of a name not found in the scanned files	myModel	unresolved
+tests/doc_examples/site/language/LMX_semantics_guide_93f4ef44cf3b.lmx	4	ptr :@Model @myModel	ptr	signature of a method	@Model	address of a name not found in the scanned files	myModel	unresolved
+tests/doc_examples/site/paired/data_mpack_binary.lm3	12	data :@char 0	data	plain pointer (primitive)	@char	0		-
+tests/doc_examples/site/paired/data_utf8_walk.lm3	8	cursor :@text\utf8\utf8_int8_t @cursorBytes[0]	cursor	signature of a method	@text\utf8\utf8_int8_t	address of a place (declared value)	cursorBytes	above (declared earlier)
+tests/doc_examples/site/paired/more_data_hiredis_resp.lm3	9	decoded :@ 0	decoded	@ (bare)	@	0		-
+tests/doc_examples/site/paired/more_data_libpq_conninfo.lm3	8	error :@char 0	error	plain pointer (primitive)	@char	0		-
+tests/doc_examples/site/paired/more_data_sqlite_vec_distance.lm3	8	database :@db\sql\sqlite3\sqlite3 0	database	Structure	@db\sql\sqlite3\sqlite3	0		-
+tests/doc_examples/site/paired/more_data_sqlite_vec_distance.lm3	9	query :@db\sql\sqlite3\sqlite3_stmt 0	query	Structure	@db\sql\sqlite3\sqlite3_stmt	0		-
+tests/doc_examples/site/paired/more_systems_webp_lossless.lm3	8	encoded :@uchar 0	encoded	plain pointer (primitive)	@uchar	0		-
+tests/doc_examples/site/patterns/LMX_Fn_Receivers__array_storage_revision.lmx	36	descriptor :@[]int @target	descriptor	name not found in the scanned files	@[]int	address of a place (declared value)	target	above (declared earlier)
+tests/doc_examples/site/patterns/LMX_Fn_Receivers__array_storage_revision.lmx	47	descriptor :@[]int @target	descriptor	name not found in the scanned files	@[]int	address of a place (declared value)	target	above (declared earlier)
+tests/doc_examples/site/patterns/LMX_Fn_Receivers__array_storage_revision.lmx	74	pointer :@ @FxArrayRevisionLinkTarget	pointer	@ (bare)	@	address of a Structure	FxArrayRevisionLinkTarget	above (declared earlier)
+tests/doc_examples/site/patterns/LMX_Fn_Receivers__array_storage_revision.lmx	81	pointer :@ 0	pointer	@ (bare)	@	0		-
+tests/doc_examples/site/patterns/LMX_Fn_Receivers__array_storage_revision.lmx	91	pointer :@int 0	pointer	plain pointer (primitive)	@int	0		-
+tests/doc_examples/site/patterns/LMX_Fn_Receivers__fn_and_assignment.lmx	14	reference :@ 0	reference	@ (bare)	@	0		-
+
+# SUMS (rows): 496 declarations; by file group: {'lmx-dev/kernel-3': 447, 'lmx-dev/libraries': 2, 'tests/doc_examples': 47}
+# By TYPE kind: {'signature of a method': 29, 'Structure': 202, 'plain pointer (primitive)': 172, '@ (bare)': 53, 'name not found in the scanned files': 15, 'signature alias (name ::)': 25}
+# By initializer kind: {'place': 154, '0': 233, 'method': 25, 'Structure': 79, 'name not found': 5}
+# Target stands: {'other file (not ordered)': 6, '-': 233, 'above (declared earlier)': 252, 'unresolved': 5}
+# By TYPE kind x initializer kind:
+#   138  Structure | 0
+#   128  plain pointer (primitive) | place
+#   59  Structure | Structure
+#   46  @ (bare) | 0
+#   44  plain pointer (primitive) | 0
+#   19  signature alias (name ::) | method
+#   17  signature of a method | Structure
+#   10  signature of a method | place
+#   8  name not found in the scanned files | place
+#   5  signature alias (name ::) | place
+#   4  name not found in the scanned files | 0
+#   3  Structure | method
+#   3  @ (bare) | method
+#   3  name not found in the scanned files | name not found
+#   2  @ (bare) | Structure
+#   2  Structure | place
+#   1  signature of a method | 0
+#   1  signature alias (name ::) | Structure
+#   1  @ (bare) | place
+#   1  @ (bare) | name not found
+#   1  signature of a method | name not found
+# LIMITS: DATA = a declaration of a method before its first statement or heading (a method is a heading with a return: child or a run/calc/check/... heading); a declaration under a plain group or Structure heading counts as DATA; a procedure without return: is not seen as a method, so its CODE declarations may count as DATA.
+# LIMITS: 'BELOW'/'above' compares line numbers only within the same file; other files are 'other file (not ordered)'; a path @(X\y) is resolved by its last component y; the initializer kind of a place is its declared value.
+# LIMITS: TYPE 'name not found' means the name is not declared in the scanned files (for example a C type, or a name generated elsewhere).
+# Scope: lmx-dev/kernel-3/kernel, lmx-dev/kernel-3/tests, lmx-dev/kernel-3/programs, recipe.lm2, tool-program.lm2, lmx-dev/libraries, tests/doc_examples/site (the site's examples).

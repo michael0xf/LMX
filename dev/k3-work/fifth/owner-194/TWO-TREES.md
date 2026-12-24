@@ -29,3 +29,8 @@ before any further change.
   whose cell 40 the caller then reads.
 - Not yet known: which Structures the 14- and 11-cell nodes are (name lookup through the Thread's and the canonical arena answered nothing), and what the translator
   holds at [736][10]. My point 3 (positions cell by cell) is still not done.
+
+## The 11 translator-in-program cases, measured (refused_rows_a, share over 2e15fd470)
+`graph_owner` is asked for the owner of the callee `ShapeLocal\run` (a numbered call; ShapeLocal is the text the program's translator reads and translates, not the program
+itself). Climbing its ancestors it meets a Structure of 4 cells whose `parent` is the root of 717 cells, and NO cell of that root (nor of a modifier's block directly
+under it) holds it. The method being written and the failing Structure have the same top (the 717-cell root); state.group is 0 there.

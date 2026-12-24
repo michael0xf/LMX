@@ -15507,21 +15507,23 @@ immutable:
                         Catalogue\state_outcome_text\ready(state 0 arena\catalogue)
                     held_row :@size_t state\taken_table + (held - 1U) * (cast: (size_t) Splice\word\width)
                     if: state\holes != 0 && state\flat != 0 && held_row[Splice\word\graph] != 0U
-                        if: LowerOut\text_char_to_int\put(text '\001') != 0 || LowerOut\text_char_to_int\put(text 'T') != 0 || LowerOut\text_char_to_int\put(text '\002') != 0
-                            return: 2
-                        taken_node :@KernelLmx state\callee
-                        taken_callee :@KernelLmx state\callee
-                        taken_marking :int state\owner_marking
-                        taken_number :size_t state\reached_number
-                        state\owner_marking := 1
-                        taken_outcome :int Walk\state_owner_text_text_to_int\graph_owner(state taken_node\parent text)
-                        state\owner_marking := taken_marking
-                        state\callee := taken_callee
-                        state\reached_number := taken_number
-                        if: taken_outcome != 0
-                            return: taken_outcome
-                        if: LowerOut\text_char_to_int\put(text '\001') != 0
-                            return: 2
+                        # no mark inside the path to a callee's owner, as for a numbered one
+                        if: state\owner_marking = 0
+                            if: LowerOut\text_char_to_int\put(text '\001') != 0 || LowerOut\text_char_to_int\put(text 'T') != 0 || LowerOut\text_char_to_int\put(text '\002') != 0
+                                return: 2
+                            taken_node :@KernelLmx state\callee
+                            taken_callee :@KernelLmx state\callee
+                            taken_marking :int state\owner_marking
+                            taken_number :size_t state\reached_number
+                            state\owner_marking := 1
+                            taken_outcome :int Walk\state_owner_text_text_to_int\graph_owner(state taken_node\parent text)
+                            state\owner_marking := taken_marking
+                            state\callee := taken_callee
+                            state\reached_number := taken_number
+                            if: taken_outcome != 0
+                                return: taken_outcome
+                            if: LowerOut\text_char_to_int\put(text '\001') != 0
+                                return: 2
                         if: Walk\state_to_int\reading(state) != 0
                             return: 2
                     return: 0

@@ -39,4 +39,4 @@ A line of the list is not an input: no actual fills it and no signature names it
 - Another consumer (`Other\use(Copied)`) and `copy` in CODE (`copied :@ (copy(@Pair))`): 15 now. None of these may give 0 silently or read another field: a row of the table for each refusal.
 - The words and code of the refusal of an explicit path `Copied\x` from outside: asked of fable_pc.
 
-Cases (fable_pc): `Copied` with `sum: return: x + y` gives 13, and 14 after `Original\x := 6`; `Combined` gives 14 and still 14; the graph printed by `sys.toLmx` is the written text before and after.
+Cases (fable_pc): `Copied` with `sum: return: x + y` gives 13, and 14 after `Original\x := 6`; `Combined` gives 14, and after that store **14 or 15 — not settled**: fable_pc wrote «still 14 (its own copies)», mac-opus's term 2 (the value is read from the source's record at entry) gives 15; the graph printed by `sys.toLmx` is the written text before and after.

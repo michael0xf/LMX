@@ -10,4 +10,4 @@ Over 72a6c2f31 (201) with ../number: `apply.py KERNELFOLDER`, layout.lm2 and int
 
 Refused with 15, not guessed: an Array filled from the caller's place, or linked to one declared without `context:`; a name of a TYPE block under `context:` of an outer level that no caller has; and the end of the search in a run that machine code began, for its caller is not known here.
 
-Test interpreter_context, sixteen cases (the kernel before: 1). With every expected answer spoiled, all sixteen fail.
+Test interpreter_context, nineteen cases (the kernel before: 1). With every expected answer of the first sixteen spoiled, all sixteen fail; 17 to 19 came of a comparison with the compiled side (sonnet).

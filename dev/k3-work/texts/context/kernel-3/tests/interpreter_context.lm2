@@ -85,5 +85,14 @@ InterpreterContext:
         # a block of a TYPE under the word
         if: InterpreterContext\text_expected\gives("Reader:\n    return: int\n    both:\n        context: int: x y\n        return: x * 10 + y\n---\nmain:\n    return: int\n    run:\n        x :int 3\n        y :int 8\n        return: Reader\\both()\n" 38ULL) = 0
             return: 16
+        # A calls B calls C, and B has no such name: C writes A's own place
+        if: InterpreterContext\text_expected\gives("Context:\n    context: x :int\n    Worker:\n        work:\n            x := 9\n    ---\n---\nMiddle:\n    through:\n        Context\\Worker\\work()\n---\nmain:\n    return: int\n    run:\n        context: x :int 5\n        Middle\\through()\n        return: x\n" 9ULL) = 0
+            return: 17
+        # a line in the code of C takes the value of A through B
+        if: InterpreterContext\text_expected\gives("Library:\n    x :int 10\n    Reader:\n        return: int\n        fromCaller:\n            context: x :int\n            return: x\n    ---\n---\nMiddle:\n    return: int\n    through:\n        return: Library\\Reader\\fromCaller()\n---\nmain:\n    return: int\n    run:\n        x :int 21\n        return: Middle\\through()\n" 21ULL) = 0
+            return: 18
+        # a line with no value whose name no caller has: a place that holds nothing, never the lexical 10
+        if: InterpreterContext\text_expected\gives("Library:\n    x :int 10\n    Reader:\n        return: int\n        fromCaller:\n            context: x :int\n            return: x\n    ---\n---\nmain:\n    return: int\n    run:\n        return: Library\\Reader\\fromCaller()\n" 0ULL "a read of a place that holds no value") = 0
+            return: 19
         return: 0
 end: InterpreterContext

@@ -40,20 +40,20 @@
 Порядок — по выполнению. Все ссылки — `lmx-dev/kernel-3/kernel/`.
 
 1. Сгенерированный `main` (unit.lm2:374–422): пишет вызовы по порядку `open` (374), `load` (395), `begin` (399), `landing` (404), затем `finish` (422). Ключ: `state\callee := …` + `named_path`.
-2. `open` — stub.lm2:263–277: `Message\chunk_size\open(4096U)` (269, канонический арена), затем `Message\canonical_chunk_size\open(canonical 4096U)` (272, рабочая арена). Каждая арена стартует через `Types\arena_to_int\start` (message.lm2:11) и `Types\arena_canonical\start` (message.lm2:…).
-3. `load` — stub.lm2:246–257: `Platform\buffer_size\binary(path 4096U)` (251) берёт путь бинарника; вызывает `program_to_ref_lmx\read(arena path)` (255).
-4. `program_to_ref_lmx\read` — stub.lm2:154–226:
+2. `open` — stub.lm2:259–277: `Message\chunk_size\open(4096U)` (269, канонический арена), затем `Message\canonical_chunk_size\open(canonical 4096U)` (272, рабочая арена). Каждая арена стартует через `Types\arena_to_int\start` (message.lm2:11) и `Types\arena_canonical\start` (message.lm2:32; метод в types.lm2:1322).
+3. `load` — stub.lm2:237–258: `Platform\buffer_size\binary(path 4096U)` (251) берёт путь бинарника; вызывает `program_to_ref_lmx\read(arena path)` (255).
+4. `program_to_ref_lmx\read` — stub.lm2:160–236:
    - 167 — `Platform\path_out_count\read(name @count)`: читает `<бинарник>.lmx` (имя — `program_bytes_count\name`, 127–153, `.lmx`).
    - 180–186 — `Splice\text_count_start_to_size_t_item\item` с `arena\kernel_end`: граница ядра `split`.
    - 190–201 — `Retention\arena_to_int\open`/`close`: запечатывание ядра (sealing).
    - 198 — `L1Graph\arena_bytes_count_refusal\read(arena text split …)`: читает ядро, байты `[0, split)` (первое чтение).
-   - 203–213 — корень `Graph\arena_parent_count\create` (ядро), `child\parent := root` для детей ядра.
+   - 196–213 — корень `Graph\arena_parent_count\create` (ядро), `child\parent := root` для детей ядра (проверено грепом: строки 196–201 по текущей копии, точные номера — см. stub.lm2).
    - 222 — `Builder\arena_root_bytes_count_refusal\continued(arena root text+split, count−split …)`: второе чтение — программа (продолжение корня).
    - 225 — без ядра отдельно: `L1Graph\arena_bytes_count_refusal\read(arena text count …)` — весь текст одним куском.
 5. `components` и `kernel_end` в этот момент: `kernel_end` — граница ядра, записана в `arena\kernel_end` при генерации `main` (unit.lm2:390–392, константа «how many of the graph's cells are the kernel's»); `components` — рецепт, из которого дан `kernel_end`/`system_end` (layout.lm2:281–287: «what `components` of its recipe gave (kernel/tool.lm2)»). Значение `components` в самом старте не читается: читается только `arena\kernel_end`.
 6. Имена (адрес → имя) — при старте: `Names\arena_address_record\bind` (names.lm2:56–70) вызывается из Builder при построении (builder.lm2:183, 696, 1338, 1486–1502); таблица адресов создаётся по требованию (`arena_to_ref_name_index\addresses`, names.lm2:485–505). Какие именно ячейки связываются на старте — **не прослежено полностью** (указаны вызовы, не список ячеек).
 7. Нативные строки `{row N}` — `NativeRows\arena_root_from_to_to_int\bound(arena root 0U length(root) system_items)` (stub.lm2:359) в `begin`; установка `arena_root_bytes_count_number\installed` (native_rows.lm2:196–216).
-8. `begin` — stub.lm2:286–360: `Thread\arena_graph_limit\create(arena root 3600000U)` (299) создаёт корневой Thread на графе; launch-запись `{mainArgs, environment}` (307–347) — из аргументов командной строки и окружения (`Platform`): это `argv`/`environment`, не переменная среды и не рецепт.
+8. `begin` — stub.lm2:278–360: `Thread\arena_graph_limit\create(arena root 3600000U)` (299) создаёт корневой Thread на графе; launch-запись `{mainArgs, environment}` (307–347) — из аргументов командной строки и окружения (`Platform`): это `argv`/`environment`, не переменная среды и не рецепт.
 9. Сделанный Thread: `Thread\arena_graph_limit\create` — «THE ROOT IS AN ORDINARY THREAD» (stub.lm2 комментарий 32–33); его граф — корень, созданный в шаге 4; копия графа не делается (`2026-12-20-kernel-graph-built-by-commands.md:6`, слова автора).
 10. Переменные окружения и рецепт в старте: `LMX_WALK_SOURCE`, `LMX_FLAT_STUB`, `LMX_FLAT_GROUPS` — в `unit.lm2:13–14` (меры тени, не старт); `LMX_FLAT_START` — `unit.lm2:499–504` (тесты достижимости). В самом старте продукта переменных окружения нет; рецепт (`components`, `packages`) — в `kernel/tool.lm2` (не читал здесь).
 

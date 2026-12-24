@@ -1,0 +1,2 @@
+each: (item :int) words()
+    sum := sum + 1

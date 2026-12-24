@@ -1,0 +1,8 @@
+Cast:
+    return: int
+    run:
+        x :double 7.0
+        return: cast:
+            int
+            x
+Cast\run()

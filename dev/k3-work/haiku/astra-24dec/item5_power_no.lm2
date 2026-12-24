@@ -1,0 +1,6 @@
+Try:
+    return: int
+    run:
+        t :int 2
+        return: t ** 3
+Try\run()

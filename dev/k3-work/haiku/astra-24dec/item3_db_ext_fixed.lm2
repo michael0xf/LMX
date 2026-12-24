@@ -1,0 +1,5 @@
+Try:
+    return: int
+    run:
+        return: SqliteNative.SQLITE_OKValue\get()
+Try\run()

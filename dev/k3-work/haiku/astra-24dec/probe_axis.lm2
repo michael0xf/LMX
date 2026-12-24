@@ -1,0 +1,9 @@
+include: "<stddef.h>"
+Probe:
+    import: @layout
+    return: int
+    run:
+        a :[2][3]int
+        b :[3][2]int
+        a := b
+        return: 0

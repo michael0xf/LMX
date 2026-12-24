@@ -1,0 +1,573 @@
+# Counts of the interpreted count (c3282ae20): 481 rows
+
+- same: 171
+- note: 287
+- different: 1
+- crash: 0
+- hang: 9
+- not-run: 13
+
+## Note words, most frequent first
+
+- 85 x `a pointer to what the interpreter holds no record of`
+- 39 x `a place of this TYPE is not interpreted yet`
+- 15 x `a call of what is not one method of the program is not interpreted yet`
+- 15 x `a path through a pointer to no Structure is not interpreted yet`
+- 10 x `a path that names no one value is not interpreted yet`
+- 9 x `a sizeof of what is no system TYPE and no pointer is not interpreted yet`
+- 7 x `a path whose Structure is not found is not interpreted yet`
+- 7 x `a write to what is no place of an activation is not interpreted yet`
+- 6 x `a value that is no number is not interpreted yet`
+- 6 x `a pointer place takes a pointer of its TYPE or 0`
+- 6 x `a conditional whose other branch has no TYPE that is told without evaluating it is not interpreted yet`
+- 6 x `a method whose group describes no integer result is not interpreted yet`
+- 6 x `a call of what is not one method of the program is not interpreted yet: sys.c\zero (also: c.decContextDefault, c.decQuadFromString, c.decQuadToString, c.strcmp)`
+- 5 x `the library of this method is not among the components of the build (packages: numbers): Decimal`
+- 5 x `a statement of this form is not interpreted yet`
+- 4 x `a call of what is not one method of the program is not interpreted yet: Platform.text_code\line`
+- 4 x `a value that is no Array where an Array is wanted is not interpreted yet`
+- 4 x `a name that no place of the method has is not interpreted yet`
+- 3 x `a group of several expressions has no one value`
+- 3 x `an operation of this sign on a floating value is not interpreted yet`
+- 3 x `an expression of this form is not interpreted yet`
+- 3 x `a call of what is not one method of the program is not interpreted yet: c.printf`
+- 2 x `an address of this form is not interpreted yet`
+- 2 x `a method that ends without return: is not interpreted yet`
+- 2 x `a read of a place that holds no value`
+- 2 x `an assignment between Arrays of different TYPEs is not interpreted yet`
+- 2 x `a call of what is not one method of the program is not interpreted yet: choose`
+- 2 x `an index of this form is not interpreted yet`
+- 1 x `a call of what is not one method of the program is not interpreted yet: sys.c\zero (also: c.memset, c.memcmp)`
+- 1 x `a call of what is not one method of the program is not interpreted yet: TestFile\root_path_out_count\read`
+- 1 x `a call of what is not one method of the program is not interpreted yet: c.fprintf`
+- 1 x `a declaration of this form is not interpreted yet`
+- 1 x `a call of what is not one method of the program is not interpreted yet: PrototypeResult\atomics\run`
+- 1 x `an operation with no value`
+- 1 x `an assignment between Arrays of several axes of different TYPEs is not interpreted yet`
+- 1 x `a call of what is not one method of the program is not interpreted yet: c.decQuadToString (also: c.strcmp)`
+- 1 x `a list of lists as the value of an Array is not interpreted yet`
+- 1 x `a call of what is not one method of the program is not interpreted yet: local (also: measured)`
+- 1 x `a call of what is not one method of the program is not interpreted yet: c.isdigit`
+- 1 x `a call of what is not one method of the program is not interpreted yet: Platform.text_code\line (also: Memory.left_right_count\compare)`
+- 1 x `a call of what is not one method of the program is not interpreted yet: Thread.ref_lmx\current`
+- 1 x `a call of what is not one method of the program is not interpreted yet: sumPtr`
+- 1 x `a call of what is not one method of the program is not interpreted yet: sumPtr (also: Platform.text_code\line)`
+- 1 x `a call of what is not one method of the program is not interpreted yet: c.memcpy (also: c.strlen, HexReaderCheck\library\differs, c.printf)`
+- 1 x `an operation of this sign is not interpreted yet`
+- 1 x `a call of what is not one method of the program is not interpreted yet: c.getrusage`
+- 1 x `a call of what is not one method of the program is not interpreted yet: sys.c\zero (also: c.decContextDefault, c.decQuadFromString)`
+- 1 x `a call of what is not one method of the program is not interpreted yet: Decimal\decimal_to_text\write (also: c.strcmp)`
+- 1 x `a call of what is not one method of the program is not interpreted yet: L1Platform\path_is_absolute\run (also: L1Platform\replace_file\run)`
+- 1 x `a call of what is not one method of the program is not interpreted yet: c.fflush`
+- 1 x `a call of what is not one method of the program is not interpreted yet: c.strtof (also: c.memcmp)`
+- 1 x `a call of what is not one method of the program is not interpreted yet: c.memcpy (also: c.memset)`
+
+## Cases that are not same or note
+
+- walk_random_gen3 (WalkV3Gen\run1): hang: no outcome line within 20 s
+- printer (PrinterCheck\run): hang: no outcome line within 20 s
+- array_commit (ArrayCommitCheck\run): not-run: the preparer refused: no such file or no kernel folder
+- array_snapshot (ArraySnapshotCheck\run): not-run: the preparer refused: no such file or no kernel folder
+- array_snapshot_reason (ArraySnapshotReasonCheck\run): not-run: the preparer refused: no such file or no kernel folder
+- array_snapshot_oom (ArraySnapshotOOMCheck\run): not-run: the preparer refused: no such file or no kernel folder
+- running_answer (RunningAnswer\run): hang: no outcome line within 20 s
+- names_index (NamesIndexCheck\run): hang: no outcome line within 20 s
+- decimal_ops (NumbersDecimalOps\run): not-run: the preparer refused: no such file or no kernel folder
+- decimal_values (NumbersDecimalValues\run): not-run: the preparer refused: no such file or no kernel folder
+- decimal_compare (NumbersDecimalCompare\run): not-run: the preparer refused: no such file or no kernel folder
+- power_check (NumbersPowerCheck\run): not-run: the preparer refused: no such file or no kernel folder
+- operator_branches (NumbersOperatorBranches\run): not-run: the preparer refused: no such file or no kernel folder
+- lexer (LexerCheck\run): hang: no outcome line within 20 s
+- root_return (-): not-run: no method - at the top of the graph
+- interpreter_decimal (-): not-run: no method - at the top of the graph
+- interpreter_decimal_refused (-): not-run: no method - at the top of the graph
+- interpreter_decimal_no_package (-): not-run: no method - at the top of the graph
+- walk_check (WalkCheck\run): hang: no outcome line within 20 s
+- pair (Pair\run): hang: no outcome line within 20 s
+- doc_examples (DocExamplesCheck\run): hang: no outcome line within 20 s
+- fold_random_gen (FoldRandomGen\run): hang: no outcome line within 20 s
+- postfix_update (PostfixUpdate\run): different: 5
+
+## Parts
+
+- table-0.md: 1 rows
+- table-1.md: 1 rows
+- table-10.md: 1 rows
+- table-100.md: 1 rows
+- table-101.md: 1 rows
+- table-102.md: 1 rows
+- table-103.md: 1 rows
+- table-104.md: 1 rows
+- table-105.md: 1 rows
+- table-106.md: 1 rows
+- table-107.md: 1 rows
+- table-108.md: 1 rows
+- table-109.md: 1 rows
+- table-11.md: 1 rows
+- table-110.md: 1 rows
+- table-111.md: 1 rows
+- table-112.md: 1 rows
+- table-113.md: 1 rows
+- table-114.md: 1 rows
+- table-115.md: 1 rows
+- table-116.md: 1 rows
+- table-117.md: 1 rows
+- table-118.md: 1 rows
+- table-119.md: 1 rows
+- table-12.md: 1 rows
+- table-120.md: 1 rows
+- table-121.md: 1 rows
+- table-122.md: 1 rows
+- table-123.md: 1 rows
+- table-124.md: 1 rows
+- table-125.md: 1 rows
+- table-126.md: 1 rows
+- table-127.md: 1 rows
+- table-128.md: 1 rows
+- table-129.md: 1 rows
+- table-13.md: 1 rows
+- table-130.md: 1 rows
+- table-131.md: 1 rows
+- table-132.md: 1 rows
+- table-133.md: 1 rows
+- table-134.md: 1 rows
+- table-135.md: 1 rows
+- table-136.md: 1 rows
+- table-137.md: 1 rows
+- table-138.md: 1 rows
+- table-139.md: 1 rows
+- table-14.md: 1 rows
+- table-140.md: 1 rows
+- table-141.md: 1 rows
+- table-142.md: 1 rows
+- table-143.md: 1 rows
+- table-144.md: 1 rows
+- table-145.md: 1 rows
+- table-146.md: 1 rows
+- table-147.md: 1 rows
+- table-148.md: 1 rows
+- table-149.md: 1 rows
+- table-15.md: 1 rows
+- table-150.md: 1 rows
+- table-151.md: 1 rows
+- table-152.md: 1 rows
+- table-153.md: 1 rows
+- table-154.md: 1 rows
+- table-155.md: 1 rows
+- table-156.md: 1 rows
+- table-157.md: 1 rows
+- table-158.md: 1 rows
+- table-159.md: 1 rows
+- table-16.md: 1 rows
+- table-160.md: 1 rows
+- table-161.md: 1 rows
+- table-162.md: 1 rows
+- table-163.md: 1 rows
+- table-164.md: 1 rows
+- table-165.md: 1 rows
+- table-166.md: 1 rows
+- table-167.md: 1 rows
+- table-168.md: 1 rows
+- table-169.md: 1 rows
+- table-17.md: 1 rows
+- table-170.md: 1 rows
+- table-171.md: 1 rows
+- table-172.md: 1 rows
+- table-173.md: 1 rows
+- table-174.md: 1 rows
+- table-175.md: 1 rows
+- table-176.md: 1 rows
+- table-177.md: 1 rows
+- table-178.md: 1 rows
+- table-179.md: 1 rows
+- table-18.md: 1 rows
+- table-180.md: 1 rows
+- table-181.md: 1 rows
+- table-182.md: 1 rows
+- table-183.md: 1 rows
+- table-184.md: 1 rows
+- table-185.md: 1 rows
+- table-186.md: 1 rows
+- table-187.md: 1 rows
+- table-188.md: 1 rows
+- table-189.md: 1 rows
+- table-19.md: 1 rows
+- table-190.md: 1 rows
+- table-191.md: 1 rows
+- table-192.md: 1 rows
+- table-193.md: 1 rows
+- table-194.md: 1 rows
+- table-195.md: 1 rows
+- table-196.md: 1 rows
+- table-197.md: 1 rows
+- table-198.md: 1 rows
+- table-199.md: 1 rows
+- table-2.md: 1 rows
+- table-20.md: 1 rows
+- table-200.md: 1 rows
+- table-201.md: 1 rows
+- table-202.md: 1 rows
+- table-203.md: 1 rows
+- table-204.md: 1 rows
+- table-205.md: 1 rows
+- table-206.md: 1 rows
+- table-207.md: 1 rows
+- table-208.md: 1 rows
+- table-209.md: 1 rows
+- table-21.md: 1 rows
+- table-210.md: 1 rows
+- table-211.md: 1 rows
+- table-212.md: 1 rows
+- table-213.md: 1 rows
+- table-214.md: 1 rows
+- table-215.md: 1 rows
+- table-216.md: 1 rows
+- table-217.md: 1 rows
+- table-218.md: 1 rows
+- table-219.md: 1 rows
+- table-22.md: 1 rows
+- table-220.md: 1 rows
+- table-221.md: 1 rows
+- table-222.md: 1 rows
+- table-223.md: 1 rows
+- table-224.md: 1 rows
+- table-225.md: 1 rows
+- table-226.md: 1 rows
+- table-227.md: 1 rows
+- table-228.md: 1 rows
+- table-229.md: 1 rows
+- table-23.md: 1 rows
+- table-230.md: 1 rows
+- table-231.md: 1 rows
+- table-232.md: 1 rows
+- table-233.md: 1 rows
+- table-234.md: 1 rows
+- table-235.md: 1 rows
+- table-236.md: 1 rows
+- table-237.md: 1 rows
+- table-238.md: 1 rows
+- table-239.md: 1 rows
+- table-24.md: 1 rows
+- table-240.md: 1 rows
+- table-241.md: 1 rows
+- table-242.md: 1 rows
+- table-243.md: 1 rows
+- table-244.md: 1 rows
+- table-245.md: 1 rows
+- table-246.md: 1 rows
+- table-247.md: 1 rows
+- table-248.md: 1 rows
+- table-249.md: 1 rows
+- table-25.md: 1 rows
+- table-250.md: 1 rows
+- table-251.md: 1 rows
+- table-252.md: 1 rows
+- table-253.md: 1 rows
+- table-254.md: 1 rows
+- table-255.md: 1 rows
+- table-256.md: 1 rows
+- table-257.md: 1 rows
+- table-258.md: 1 rows
+- table-259.md: 1 rows
+- table-26.md: 1 rows
+- table-260.md: 1 rows
+- table-261.md: 1 rows
+- table-262.md: 1 rows
+- table-263.md: 1 rows
+- table-264.md: 1 rows
+- table-265.md: 1 rows
+- table-266.md: 1 rows
+- table-267.md: 1 rows
+- table-268.md: 1 rows
+- table-269.md: 1 rows
+- table-27.md: 1 rows
+- table-270.md: 1 rows
+- table-271.md: 1 rows
+- table-272.md: 1 rows
+- table-273.md: 1 rows
+- table-274.md: 1 rows
+- table-275.md: 1 rows
+- table-276.md: 1 rows
+- table-277.md: 1 rows
+- table-278.md: 1 rows
+- table-279.md: 1 rows
+- table-28.md: 1 rows
+- table-280.md: 1 rows
+- table-281.md: 1 rows
+- table-282.md: 1 rows
+- table-283.md: 1 rows
+- table-284.md: 1 rows
+- table-285.md: 1 rows
+- table-286.md: 1 rows
+- table-287.md: 1 rows
+- table-288.md: 1 rows
+- table-289.md: 1 rows
+- table-29.md: 1 rows
+- table-290.md: 1 rows
+- table-291.md: 1 rows
+- table-292.md: 1 rows
+- table-293.md: 1 rows
+- table-294.md: 1 rows
+- table-295.md: 1 rows
+- table-296.md: 1 rows
+- table-297.md: 1 rows
+- table-298.md: 1 rows
+- table-299.md: 1 rows
+- table-3.md: 1 rows
+- table-30.md: 1 rows
+- table-300.md: 1 rows
+- table-301.md: 1 rows
+- table-302.md: 1 rows
+- table-303.md: 1 rows
+- table-304.md: 1 rows
+- table-305.md: 1 rows
+- table-306.md: 1 rows
+- table-307.md: 1 rows
+- table-308.md: 1 rows
+- table-309.md: 1 rows
+- table-31.md: 1 rows
+- table-310.md: 1 rows
+- table-311.md: 1 rows
+- table-312.md: 1 rows
+- table-313.md: 1 rows
+- table-314.md: 1 rows
+- table-315.md: 1 rows
+- table-316.md: 1 rows
+- table-317.md: 1 rows
+- table-318.md: 1 rows
+- table-319.md: 1 rows
+- table-32.md: 1 rows
+- table-320.md: 1 rows
+- table-321.md: 1 rows
+- table-322.md: 1 rows
+- table-323.md: 1 rows
+- table-324.md: 1 rows
+- table-325.md: 1 rows
+- table-326.md: 1 rows
+- table-327.md: 1 rows
+- table-328.md: 1 rows
+- table-329.md: 1 rows
+- table-33.md: 1 rows
+- table-330.md: 1 rows
+- table-331.md: 1 rows
+- table-332.md: 1 rows
+- table-333.md: 1 rows
+- table-334.md: 1 rows
+- table-335.md: 1 rows
+- table-336.md: 1 rows
+- table-337.md: 1 rows
+- table-338.md: 1 rows
+- table-339.md: 1 rows
+- table-34.md: 1 rows
+- table-340.md: 1 rows
+- table-341.md: 1 rows
+- table-342.md: 1 rows
+- table-343.md: 1 rows
+- table-344.md: 1 rows
+- table-345.md: 1 rows
+- table-346.md: 1 rows
+- table-347.md: 1 rows
+- table-348.md: 1 rows
+- table-349.md: 1 rows
+- table-35.md: 1 rows
+- table-350.md: 1 rows
+- table-351.md: 1 rows
+- table-352.md: 1 rows
+- table-353.md: 1 rows
+- table-354.md: 1 rows
+- table-355.md: 1 rows
+- table-356.md: 1 rows
+- table-357.md: 1 rows
+- table-358.md: 1 rows
+- table-359.md: 1 rows
+- table-36.md: 1 rows
+- table-360.md: 1 rows
+- table-361.md: 1 rows
+- table-362.md: 1 rows
+- table-363.md: 1 rows
+- table-364.md: 1 rows
+- table-365.md: 1 rows
+- table-366.md: 1 rows
+- table-367.md: 1 rows
+- table-368.md: 1 rows
+- table-369.md: 1 rows
+- table-37.md: 1 rows
+- table-370.md: 1 rows
+- table-371.md: 1 rows
+- table-372.md: 1 rows
+- table-373.md: 1 rows
+- table-374.md: 1 rows
+- table-375.md: 1 rows
+- table-376.md: 1 rows
+- table-377.md: 1 rows
+- table-378.md: 1 rows
+- table-379.md: 1 rows
+- table-38.md: 1 rows
+- table-380.md: 1 rows
+- table-381.md: 1 rows
+- table-382.md: 1 rows
+- table-383.md: 1 rows
+- table-384.md: 1 rows
+- table-385.md: 1 rows
+- table-386.md: 1 rows
+- table-387.md: 1 rows
+- table-388.md: 1 rows
+- table-389.md: 1 rows
+- table-39.md: 1 rows
+- table-390.md: 1 rows
+- table-391.md: 1 rows
+- table-392.md: 1 rows
+- table-393.md: 1 rows
+- table-394.md: 1 rows
+- table-395.md: 1 rows
+- table-396.md: 1 rows
+- table-397.md: 1 rows
+- table-398.md: 1 rows
+- table-399.md: 1 rows
+- table-4.md: 1 rows
+- table-40.md: 1 rows
+- table-400.md: 1 rows
+- table-401.md: 1 rows
+- table-402.md: 1 rows
+- table-403.md: 1 rows
+- table-404.md: 1 rows
+- table-405.md: 1 rows
+- table-406.md: 1 rows
+- table-407.md: 1 rows
+- table-408.md: 1 rows
+- table-409.md: 1 rows
+- table-41.md: 1 rows
+- table-410.md: 1 rows
+- table-411.md: 1 rows
+- table-412.md: 1 rows
+- table-413.md: 1 rows
+- table-414.md: 1 rows
+- table-415.md: 1 rows
+- table-416.md: 1 rows
+- table-417.md: 1 rows
+- table-418.md: 1 rows
+- table-419.md: 1 rows
+- table-42.md: 1 rows
+- table-420.md: 1 rows
+- table-421.md: 1 rows
+- table-422.md: 1 rows
+- table-423.md: 1 rows
+- table-424.md: 1 rows
+- table-425.md: 1 rows
+- table-426.md: 1 rows
+- table-427.md: 1 rows
+- table-428.md: 1 rows
+- table-429.md: 1 rows
+- table-43.md: 1 rows
+- table-430.md: 1 rows
+- table-431.md: 1 rows
+- table-432.md: 1 rows
+- table-433.md: 1 rows
+- table-434.md: 1 rows
+- table-435.md: 1 rows
+- table-436.md: 1 rows
+- table-437.md: 1 rows
+- table-438.md: 1 rows
+- table-439.md: 1 rows
+- table-44.md: 1 rows
+- table-440.md: 1 rows
+- table-441.md: 1 rows
+- table-442.md: 1 rows
+- table-443.md: 1 rows
+- table-444.md: 1 rows
+- table-445.md: 1 rows
+- table-446.md: 1 rows
+- table-447.md: 1 rows
+- table-448.md: 1 rows
+- table-449.md: 1 rows
+- table-45.md: 1 rows
+- table-450.md: 1 rows
+- table-451.md: 1 rows
+- table-452.md: 1 rows
+- table-453.md: 1 rows
+- table-454.md: 1 rows
+- table-455.md: 1 rows
+- table-456.md: 1 rows
+- table-457.md: 1 rows
+- table-458.md: 1 rows
+- table-459.md: 1 rows
+- table-46.md: 1 rows
+- table-460.md: 1 rows
+- table-461.md: 1 rows
+- table-462.md: 1 rows
+- table-463.md: 1 rows
+- table-464.md: 1 rows
+- table-465.md: 1 rows
+- table-466.md: 1 rows
+- table-467.md: 1 rows
+- table-468.md: 1 rows
+- table-469.md: 1 rows
+- table-47.md: 1 rows
+- table-470.md: 1 rows
+- table-471.md: 1 rows
+- table-472.md: 1 rows
+- table-473.md: 1 rows
+- table-474.md: 1 rows
+- table-475.md: 1 rows
+- table-476.md: 1 rows
+- table-477.md: 1 rows
+- table-478.md: 1 rows
+- table-479.md: 1 rows
+- table-48.md: 1 rows
+- table-480.md: 1 rows
+- table-49.md: 1 rows
+- table-5.md: 1 rows
+- table-50.md: 1 rows
+- table-51.md: 1 rows
+- table-52.md: 1 rows
+- table-53.md: 1 rows
+- table-54.md: 1 rows
+- table-55.md: 1 rows
+- table-56.md: 1 rows
+- table-57.md: 1 rows
+- table-58.md: 1 rows
+- table-59.md: 1 rows
+- table-6.md: 1 rows
+- table-60.md: 1 rows
+- table-61.md: 1 rows
+- table-62.md: 1 rows
+- table-63.md: 1 rows
+- table-64.md: 1 rows
+- table-65.md: 1 rows
+- table-66.md: 1 rows
+- table-67.md: 1 rows
+- table-68.md: 1 rows
+- table-69.md: 1 rows
+- table-7.md: 1 rows
+- table-70.md: 1 rows
+- table-71.md: 1 rows
+- table-72.md: 1 rows
+- table-73.md: 1 rows
+- table-74.md: 1 rows
+- table-75.md: 1 rows
+- table-76.md: 1 rows
+- table-77.md: 1 rows
+- table-78.md: 1 rows
+- table-79.md: 1 rows
+- table-8.md: 1 rows
+- table-80.md: 1 rows
+- table-81.md: 1 rows
+- table-82.md: 1 rows
+- table-83.md: 1 rows
+- table-84.md: 1 rows
+- table-85.md: 1 rows
+- table-86.md: 1 rows
+- table-87.md: 1 rows
+- table-88.md: 1 rows
+- table-89.md: 1 rows
+- table-9.md: 1 rows
+- table-90.md: 1 rows
+- table-91.md: 1 rows
+- table-92.md: 1 rows
+- table-93.md: 1 rows
+- table-94.md: 1 rows
+- table-95.md: 1 rows
+- table-96.md: 1 rows
+- table-97.md: 1 rows
+- table-98.md: 1 rows
+- table-99.md: 1 rows

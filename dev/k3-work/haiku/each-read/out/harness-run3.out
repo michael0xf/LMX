@@ -1,0 +1,482 @@
+tests/parser/current/cast_block.lmx 0
+structure fields=2
+  frame head="Cast" body=structure fields=2
+    frame head="return" body=structure fields=1
+      atom "int"
+    frame head="run" body=structure fields=2
+      frame head="double" body=structure fields=2
+        atom "x"
+        atom "7.0"
+      frame head="return" body=structure fields=2
+        frame head="cast" body=structure fields=0
+        structure fields=2
+          atom "int"
+          atom "x"
+  frame head="\" body=structure fields=2
+    atom "Cast"
+    frame head="run" body=structure fields=0
+
+tests/parser/current/cast_block_assign.lmx 1
+structure fields=2
+  frame head="Cast" body=structure fields=2
+    frame head="return" body=structure fields=1
+      atom "int"
+    frame head="run" body=structure fields=4
+      frame head="double" body=structure fields=2
+        atom "x"
+        atom "7.0"
+      frame head="int" body=structure fields=2
+        atom "y"
+        atom "0"
+      frame head=":=" body=structure fields=2
+        atom "y"
+        frame head="cast" body=structure fields=2
+          atom "int"
+          atom "x"
+      frame head="return" body=structure fields=1
+        atom "y"
+  frame head="\" body=structure fields=2
+    atom "Cast"
+    frame head="run" body=structure fields=0
+
+tests/parser/current/cast_noparen.lmx 2
+structure fields=2
+  frame head="Cast" body=structure fields=2
+    frame head="return" body=structure fields=1
+      atom "int"
+    frame head="run" body=structure fields=2
+      frame head="double" body=structure fields=2
+        atom "x"
+        atom "7.0"
+      frame head="return" body=structure fields=1
+        frame head="cast" body=structure fields=2
+          atom "int"
+          atom "x"
+  frame head="\" body=structure fields=2
+    atom "Cast"
+    frame head="run" body=structure fields=0
+
+tests/parser/current/cast_paren.lmx 3
+structure fields=2
+  frame head="Cast" body=structure fields=2
+    frame head="return" body=structure fields=1
+      atom "int"
+    frame head="run" body=structure fields=2
+      frame head="double" body=structure fields=2
+        atom "x"
+        atom "7.0"
+      frame head="return" body=structure fields=1
+        frame head="cast" body=structure fields=2
+          structure fields=1
+            atom "int"
+          atom "x"
+  frame head="\" body=structure fields=2
+    atom "Cast"
+    frame head="run" body=structure fields=0
+
+tests/parser/current/ec_method0.lmx 4
+structure fields=1
+  frame head="Probe" body=structure fields=2
+    frame head="return" body=structure fields=1
+      atom "int"
+    frame head="run" body=structure fields=3
+      frame head="int" body=structure fields=2
+        atom "sum"
+        atom "0"
+      frame head="for" body=structure fields=4
+        structure fields=1
+          frame head="int" body=structure fields=2
+            atom "i"
+            atom "0"
+        structure fields=1
+          frame head="<" body=structure fields=2
+            atom "i"
+            atom "6"
+        frame head="var++" body=structure fields=1
+          atom "i"
+        structure fields=1
+          frame head=":=" body=structure fields=2
+            atom "sum"
+            frame head="+" body=structure fields=2
+              atom "sum"
+              atom "1"
+      frame head="return" body=structure fields=1
+        atom "sum"
+
+tests/parser/current/ec_method1.lmx 5
+structure fields=1
+  frame head="Probe" body=structure fields=2
+    frame head="return" body=structure fields=1
+      atom "int"
+    frame head="run" body=structure fields=3
+      frame head="int" body=structure fields=2
+        atom "sum"
+        atom "0"
+      frame head="each" body=structure fields=3
+        structure fields=1
+          frame head="int" body=structure fields=1
+            atom "item"
+        atom "numbers"
+        structure fields=1
+          frame head=":=" body=structure fields=2
+            atom "sum"
+            frame head="+" body=structure fields=2
+              atom "sum"
+              atom "1"
+      frame head="return" body=structure fields=1
+        atom "sum"
+
+tests/parser/current/ec_method2.lmx 6
+structure fields=1
+  frame head="Probe" body=structure fields=2
+    frame head="return" body=structure fields=1
+      atom "int"
+    frame head="run" body=structure fields=3
+      frame head="int" body=structure fields=2
+        atom "sum"
+        atom "0"
+      frame head="each" body=structure fields=3
+        structure fields=1
+          frame head="int" body=structure fields=1
+            atom "item"
+        frame head="words" body=structure fields=0
+        structure fields=1
+          frame head=":=" body=structure fields=2
+            atom "sum"
+            frame head="+" body=structure fields=2
+              atom "sum"
+              atom "1"
+      frame head="return" body=structure fields=1
+        atom "sum"
+
+tests/parser/current/ec_method3.lmx 7
+structure fields=1
+  frame head="Probe" body=structure fields=2
+    frame head="return" body=structure fields=1
+      atom "int"
+    frame head="run" body=structure fields=3
+      frame head="int" body=structure fields=2
+        atom "sum"
+        atom "0"
+      frame head="each" body=structure fields=3
+        structure fields=1
+          frame head="int" body=structure fields=1
+            atom "item"
+        frame head="\" body=structure fields=2
+          atom "Box"
+          atom "numbers"
+        structure fields=1
+          frame head=":=" body=structure fields=2
+            atom "sum"
+            frame head="+" body=structure fields=2
+              atom "sum"
+              atom "1"
+      frame head="return" body=structure fields=1
+        atom "sum"
+
+tests/parser/current/ec_method4.lmx 8
+structure fields=1
+  frame head="Probe" body=structure fields=2
+    frame head="return" body=structure fields=1
+      atom "int"
+    frame head="run" body=structure fields=3
+      frame head="int" body=structure fields=2
+        atom "sum"
+        atom "0"
+      frame head="each" body=structure fields=3
+        structure fields=1
+          frame head="int" body=structure fields=1
+            atom "item"
+        structure fields=1
+          frame head="+" body=structure fields=2
+            atom "a"
+            atom "b"
+        structure fields=1
+          frame head=":=" body=structure fields=2
+            atom "sum"
+            frame head="+" body=structure fields=2
+              atom "sum"
+              atom "1"
+      frame head="return" body=structure fields=1
+        atom "sum"
+
+tests/parser/current/ec_method5.lmx 9
+structure fields=1
+  frame head="Probe" body=structure fields=2
+    frame head="return" body=structure fields=1
+      atom "int"
+    frame head="run" body=structure fields=3
+      frame head="int" body=structure fields=2
+        atom "sum"
+        atom "0"
+      frame head="each" body=structure fields=3
+        structure fields=1
+          frame head="int" body=structure fields=1
+            atom "item"
+        frame head="+" body=structure fields=2
+          atom "a"
+          atom "b"
+        structure fields=1
+          frame head=":=" body=structure fields=2
+            atom "sum"
+            frame head="+" body=structure fields=2
+              atom "sum"
+              atom "1"
+      frame head="return" body=structure fields=1
+        atom "sum"
+
+tests/parser/current/ec_method7.lmx 10
+structure fields=1
+  frame head="Probe" body=structure fields=2
+    frame head="return" body=structure fields=1
+      atom "int"
+    frame head="run" body=structure fields=3
+      frame head="int" body=structure fields=2
+        atom "sum"
+        atom "0"
+      frame head="for" body=structure fields=4
+        frame head="int" body=structure fields=2
+          atom "i"
+          atom "0"
+        frame head="<" body=structure fields=2
+          atom "i"
+          atom "6"
+        frame head="var++" body=structure fields=1
+          atom "i"
+        frame head=":=" body=structure fields=2
+          atom "sum"
+          frame head="+" body=structure fields=2
+            atom "sum"
+            atom "1"
+      frame head="return" body=structure fields=1
+        atom "sum"
+
+tests/parser/current/ec_method8.lmx 11
+structure fields=1
+  frame head="Probe" body=structure fields=2
+    frame head="return" body=structure fields=1
+      atom "int"
+    frame head="run" body=structure fields=3
+      frame head="int" body=structure fields=2
+        atom "sum"
+        atom "0"
+      frame head="each" body=structure fields=3
+        frame head="int" body=structure fields=1
+          atom "item"
+        atom "numbers"
+        frame head=":=" body=structure fields=2
+          atom "sum"
+          frame head="+" body=structure fields=2
+            atom "sum"
+            atom "1"
+      frame head="return" body=structure fields=1
+        atom "sum"
+
+tests/parser/current/ec_method9a.lmx 12
+structure fields=1
+  frame head="Probe" body=structure fields=2
+    frame head="return" body=structure fields=1
+      atom "int"
+    frame head="run" body=structure fields=3
+      frame head="int" body=structure fields=2
+        atom "sum"
+        atom "0"
+      frame head="for" body=structure fields=4
+        structure fields=1
+          frame head="int" body=structure fields=2
+            atom "i"
+            atom "0"
+        structure fields=1
+          frame head="<" body=structure fields=2
+            atom "i"
+            atom "6"
+        frame head="var++" body=structure fields=1
+          atom "i"
+        frame head=":=" body=structure fields=2
+          atom "sum"
+          frame head="+" body=structure fields=2
+            atom "sum"
+            atom "1"
+      frame head="return" body=structure fields=1
+        atom "sum"
+
+tests/parser/current/ec_method9b.lmx 13
+structure fields=1
+  frame head="Probe" body=structure fields=2
+    frame head="return" body=structure fields=1
+      atom "int"
+    frame head="run" body=structure fields=3
+      frame head="int" body=structure fields=2
+        atom "sum"
+        atom "0"
+      frame head="each" body=structure fields=3
+        structure fields=1
+          frame head="int" body=structure fields=1
+            atom "item"
+        atom "numbers"
+        frame head=":=" body=structure fields=2
+          atom "sum"
+          frame head="+" body=structure fields=2
+            atom "sum"
+            atom "1"
+      frame head="return" body=structure fields=1
+        atom "sum"
+
+tests/parser/current/ec_root0.lmx 14
+structure fields=1
+  frame head="for" body=structure fields=4
+    structure fields=1
+      frame head="int" body=structure fields=2
+        atom "i"
+        atom "0"
+    structure fields=1
+      frame head="<" body=structure fields=2
+        atom "i"
+        atom "6"
+    frame head="var++" body=structure fields=1
+      atom "i"
+    structure fields=1
+      frame head=":=" body=structure fields=2
+        atom "sum"
+        frame head="+" body=structure fields=2
+          atom "sum"
+          atom "1"
+
+tests/parser/current/ec_root1.lmx 15
+structure fields=1
+  frame head="each" body=structure fields=3
+    structure fields=1
+      frame head="int" body=structure fields=1
+        atom "item"
+    atom "numbers"
+    structure fields=1
+      frame head=":=" body=structure fields=2
+        atom "sum"
+        frame head="+" body=structure fields=2
+          atom "sum"
+          atom "1"
+
+tests/parser/current/ec_root2.lmx 16
+structure fields=1
+  frame head="each" body=structure fields=3
+    structure fields=1
+      frame head="int" body=structure fields=1
+        atom "item"
+    frame head="words" body=structure fields=0
+    structure fields=1
+      frame head=":=" body=structure fields=2
+        atom "sum"
+        frame head="+" body=structure fields=2
+          atom "sum"
+          atom "1"
+
+tests/parser/current/ec_root3.lmx 17
+structure fields=1
+  frame head="each" body=structure fields=3
+    structure fields=1
+      frame head="int" body=structure fields=1
+        atom "item"
+    frame head="\" body=structure fields=2
+      atom "Box"
+      atom "numbers"
+    structure fields=1
+      frame head=":=" body=structure fields=2
+        atom "sum"
+        frame head="+" body=structure fields=2
+          atom "sum"
+          atom "1"
+
+tests/parser/current/ec_root4.lmx 18
+structure fields=1
+  frame head="each" body=structure fields=3
+    structure fields=1
+      frame head="int" body=structure fields=1
+        atom "item"
+    structure fields=1
+      frame head="+" body=structure fields=2
+        atom "a"
+        atom "b"
+    structure fields=1
+      frame head=":=" body=structure fields=2
+        atom "sum"
+        frame head="+" body=structure fields=2
+          atom "sum"
+          atom "1"
+
+tests/parser/current/ec_root5.lmx 19
+structure fields=1
+  frame head="each" body=structure fields=3
+    structure fields=1
+      frame head="int" body=structure fields=1
+        atom "item"
+    frame head="+" body=structure fields=2
+      atom "a"
+      atom "b"
+    structure fields=1
+      frame head=":=" body=structure fields=2
+        atom "sum"
+        frame head="+" body=structure fields=2
+          atom "sum"
+          atom "1"
+
+tests/parser/current/ec_root7.lmx 20
+structure fields=1
+  frame head="for" body=structure fields=4
+    frame head="int" body=structure fields=2
+      atom "i"
+      atom "0"
+    frame head="<" body=structure fields=2
+      atom "i"
+      atom "6"
+    frame head="var++" body=structure fields=1
+      atom "i"
+    frame head=":=" body=structure fields=2
+      atom "sum"
+      frame head="+" body=structure fields=2
+        atom "sum"
+        atom "1"
+
+tests/parser/current/ec_root8.lmx 21
+structure fields=1
+  frame head="each" body=structure fields=3
+    frame head="int" body=structure fields=1
+      atom "item"
+    atom "numbers"
+    frame head=":=" body=structure fields=2
+      atom "sum"
+      frame head="+" body=structure fields=2
+        atom "sum"
+        atom "1"
+
+tests/parser/current/ec_root9a.lmx 22
+structure fields=1
+  frame head="for" body=structure fields=4
+    structure fields=1
+      frame head="int" body=structure fields=2
+        atom "i"
+        atom "0"
+    structure fields=1
+      frame head="<" body=structure fields=2
+        atom "i"
+        atom "6"
+    frame head="var++" body=structure fields=1
+      atom "i"
+    frame head=":=" body=structure fields=2
+      atom "sum"
+      frame head="+" body=structure fields=2
+        atom "sum"
+        atom "1"
+
+tests/parser/current/ec_root9b.lmx 23
+structure fields=1
+  frame head="each" body=structure fields=3
+    structure fields=1
+      frame head="int" body=structure fields=1
+        atom "item"
+    atom "numbers"
+    frame head=":=" body=structure fields=2
+      atom "sum"
+      frame head="+" body=structure fields=2
+        atom "sum"
+        atom "1"
+

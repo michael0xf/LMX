@@ -1,0 +1,11 @@
+Sum:
+    return: int
+    run:
+        total :int 0
+        for:
+            i :int 0
+            i < 6
+            i++
+            total := total + i
+        return: total
+Sum\run()

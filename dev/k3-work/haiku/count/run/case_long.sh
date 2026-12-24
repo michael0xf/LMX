@@ -1,0 +1,21 @@
+#!/bin/bash
+# case_long.sh BASE TREE I (haiku, 24 December 2026): case_one.sh with the limit of 300 s per case and the folders of BASE/long, for the cases that gave no outcome within 20 s
+# case_one.sh BASE TREE I (haiku, 24 December 2026): one case of the interpreted count, as the acceptance driver runs it for one row
+# (run_cases.py --part I I+1 with the turn wrapper): one process per case; its folders are its own (BASE/full/runs/rI, cases/cI, tables/table-I.md),
+# so cases run side by side without sharing a folder. The kernel label is read from BASE/kernel-id. Exit code of the driver: printed, not returned.
+set -u
+BASE=$1; TREE=$2; I=$3
+FULL=$BASE/long
+WRAP=$BASE/wrapper/product/acceptance-run
+POP=$BASE/population.tsv
+GEN=$BASE/gen
+KID=$(cat "$BASE/kernel-id")
+R=$FULL/runs/r$I; C=$FULL/cases/c$I
+mkdir -p "$R/built" "$C" "$FULL/tables" || exit 2
+cd "$TREE" || exit 2
+export LMX_KERNEL_TEST_ROOT="$TREE"
+export LMX_KERNEL_TEST_MODULES="$(ls lmx-dev/kernel-3/kernel/*.lm2 lmx-dev/kernel-3/tests/*.lm2 | tr '\n' ';' | sed 's/;$//')"
+export LMX_KERNEL_TEST_OUT="$R/built"
+python3 -B /mnt/c/Nyasha_Planet/LMX/dev/k3-work/mac-haiku/acceptance/run_cases.py "$WRAP" "$R" "$FULL/tables/table-$I.md" --part "$I" "$((I + 1))" --tsv "$POP" --gen-sources "$GEN/sources" --cases "$C" --kernel "$KID" --timeout 300 --preparer tools/lmx_dev/prepare_case.sh > "$R.out" 2>&1
+echo "case $I driver exit $?"
+exit 0

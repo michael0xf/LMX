@@ -1,0 +1,6 @@
+Try:
+    return: int
+    run:
+        at :size_t length(sys.noSuchTable)
+        return: cast: (int) at
+Try\run()

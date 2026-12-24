@@ -1,0 +1,4 @@
+each:
+    item :int
+    numbers
+    sum := sum + 1

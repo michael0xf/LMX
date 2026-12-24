@@ -48,3 +48,9 @@ The builder change does not go into main without the interpreter part: the inter
 - The walk tests `:=` in 25 places (the interpreter in 8); other readers iterate a block's cells without that test. They read names and values of declarations from the tree.
 - A dense Array holds finished values only: a block with a computed initializer (`b := limit`, `b := f()`) cannot be one at build time. Only a block whose every value is a literal becomes the record; the others stay trees.
 - Order: (1) one way in walk.lm2 to go over the declarations of a block (name, value), every reader through it, no behaviour change: the generated C stays the same byte for byte; (2) the builder makes the record for all-literal blocks and that one way learns to read it, with the interpreter and the Writer (mac-sonnet), in one laying.
+
+## Step 1 is already there (24 December, read in walk.lm2)
+
+The declarations of a group have one walk: `state_places_names_ensure\collect` gathers name, cell, owner and head; `state_places_view_build\build` makes the list; every reader of a group's places goes through `state_places_ensure\ensure` (14 calls): defaults of inputs, named actuals, views. The `:=` tests of finder's table A are statements of method bodies, which a DATA record does not change.
+
+So the walk's part of step 2 is: `collect` learns the record (name from address->name, cell = the element, head = its TYPE), and the readers that take a place's cell as a `name := value` Frame (`state_default_to_ref\value`, my `graph_place` step) take the element as a written literal.

@@ -35,16 +35,14 @@ RowsInterpreted:
     bound:
         arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
         root :@KernelLmx Thread\item_to_ref_lmx\graph(Thread\ref_lmx\current())
-        # the start of a program does not set where the system's cells end yet (mac-sonnet's call); here the whole unit is one, so its rows are sought in all of the root
-        ended :size_t arena\system_end
-        arena\system_end := length(root)
+        # here the whole unit is one: its rows are sought in all of the root, whose cells are all told to be the system's
         number :size_t 0U
         rows :@KernelNativeRow (cast: (@KernelNativeRow) c.lm_native_rows)
         count :size_t ((cast: (@size_t) c.lm_native_row_count))@
         at :size_t 0U
         while: at < count
             row :@KernelNativeRow rows + at
-            if: NativeRows\arena_root_bytes_count_number\installed(arena root row\path Memory\text\measure(row\path) number) != 0
+            if: NativeRows\arena_root_bytes_count_number\installed(arena root row\path Memory\text\measure(row\path) number length(root)) != 0
                 return: 1
             at := at + 1U
             number := number + 1U
@@ -53,11 +51,10 @@ RowsInterpreted:
         at := 0U
         while: at < count
             row :@KernelNativeRow rows + at
-            if: NativeRows\arena_root_bytes_count_number\installed(arena root row\path Memory\text\measure(row\path) number) != 0
+            if: NativeRows\arena_root_bytes_count_number\installed(arena root row\path Memory\text\measure(row\path) number length(root)) != 0
                 return: 1
             at := at + 1U
             number := number + 1U
-        arena\system_end := ended
         return: 0
     ---
     run:

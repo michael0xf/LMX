@@ -1,0 +1,25 @@
+# a method of the Structure that holds the pointer reads and writes through it
+include: "<stddef.h>"
+Model:
+    a :int 1
+Holder:
+    model :@Model @Model
+    return: int
+    read:
+        return: Holder\model\a
+    write:
+        Holder\model\a := 6
+        return: Holder\model\a
+RootThroughOwn:
+    import: @layout
+    return: int
+    run:
+        got :int Holder\read()
+        if: got != 1
+            return: 3
+        got := Holder\write()
+        if: got != 6
+            return: 4
+        if: Model\a != 6
+            return: 5
+        return: 0

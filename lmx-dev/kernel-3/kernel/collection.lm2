@@ -137,6 +137,11 @@ immutable:
                         left :size_t (context\budget)@
                         item :@KernelLmx (cast: (@KernelLmx) head@)
                         while: item != 0
+                            # a sealed row is not the collector's: it is passed and nothing of it is kept or judged (older rows of the mutable chain may stand behind it)
+                            if: state_address\sealed(state (cast: (@) item)) != 0
+                                passed :@KernelAssociationFields (cast: (@KernelAssociationFields) item\storage)
+                                item := (cast: (@KernelLmx) (passed\next)@)
+                                continue
                             if: left = 0U || state_item_width\valid(state item sizeof(KernelAssociationFields)) = 0
                                 return: 1
                             left -= 1U
@@ -156,6 +161,11 @@ immutable:
                         left :size_t (context\budget)@
                         item :@KernelLmx (cast: (@KernelLmx) head@)
                         while: item != 0
+                            # a sealed row is not the collector's: it is passed and nothing of it is kept or judged (older rows of the mutable chain may stand behind it)
+                            if: state_address\sealed(state (cast: (@) item)) != 0
+                                passed :@KernelAssociationFields (cast: (@KernelAssociationFields) item\storage)
+                                item := (cast: (@KernelLmx) (passed\next)@)
+                                continue
                             if: left = 0U || state_item_width\valid(state item sizeof(KernelAssociationFields)) = 0
                                 return: 1
                             left -= 1U
@@ -175,6 +185,11 @@ immutable:
                         left :size_t (context\budget)@
                         item :@KernelLmx (cast: (@KernelLmx) head@)
                         while: item != 0
+                            # a sealed row is not the collector's: it is passed and nothing of it is kept or judged (older rows of the mutable chain may stand behind it)
+                            if: state_address\sealed(state (cast: (@) item)) != 0
+                                passed :@KernelReserveFields (cast: (@KernelReserveFields) item\storage)
+                                item := (cast: (@KernelLmx) (passed\next)@)
+                                continue
                             if: left = 0U || state_item_width\valid(state item sizeof(KernelReserveFields)) = 0
                                 return: 1
                             left -= 1U
@@ -544,6 +559,14 @@ immutable:
             swept:
                 fields :@CollectionFields (cast: (@CollectionFields) state\storage)
                 return: (cast: (int) (state_chunk\find(state, (cast: (@byte) address), 0U) != 0))
+            # whether address lies in a sealed chunk of the collected arena, which a collection does not judge; asked before state_chunk find, whose 0 stays the failure it is for
+            # an address in neither chain
+            sealed:
+                held :@CollectionFields (cast: (@CollectionFields) state\storage)
+                if: (held\eternal)@ != 0
+                    return: 0
+                chunk :@KernelChunk Arena\arena_address_count_to_ref_KernelChunk\probe((cast: (@KernelArena) (held\arena)@), (cast: (@byte) address), 1U)
+                return: (cast: (int) (chunk != 0 && chunk\sealed != 0))
             ---
         state_value_ref_to_int:
             state :@KernelLmx

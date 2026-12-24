@@ -1,0 +1,77 @@
+# THE BOOK'S OWN COUNT (html/LMX_semantics 15.11.4): «One getPixel request with three answer destinations means one source execution, one original reply, and three result deliveries. Three such requests mean three executions, three original
+# replies, and nine deliveries.» The executions are counted by the Thread that is asked, the deliveries by each destination apart
+NineCamera:
+    executed :int 0
+    pixel:
+        x :int
+        return: int
+        get:
+            NineCamera\executed := NineCamera\executed + 1
+            return: x * 10
+    said:
+        return: int
+        executed:
+            return: NineCamera\executed
+NineSeen:
+    first :int 0
+    second :int 0
+    third :int 0
+    sum :int 0
+    executed :int 0
+    show:
+        value :int
+        one:
+            NineSeen\first := NineSeen\first + 1
+            NineSeen\sum := NineSeen\sum + value
+        two:
+            NineSeen\second := NineSeen\second + 1
+            NineSeen\sum := NineSeen\sum + value
+        three:
+            NineSeen\third := NineSeen\third + 1
+            NineSeen\sum := NineSeen\sum + value
+    hear:
+        value :int
+        executed:
+            NineSeen\executed := value
+PostNine:
+    import: @layout
+    turns :int 0
+    camera :@ 0
+    return: int
+    turn:
+        PostNine\turns := PostNine\turns + 1
+        arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+        if: PostNine\turns > 6000
+            return: 9
+        if: PostNine\turns = 1
+            camera :@KernelLmx sys.thread(@NineCamera)
+            PostNine\camera := camera
+            post:
+                ask:
+                    camera\pixel\get(1)
+                    camera\pixel\get(2)
+                    camera\pixel\get(3)
+                answer:
+                    NineSeen\show\one
+                    NineSeen\show\two
+                    NineSeen\show\three
+            sys.endturn()
+        if: arena\waits != 0
+            sys.endturn()
+        if: NineSeen\executed = 0
+            asked :@ PostNine\camera
+            post:
+                ask:
+                    asked\said\executed()
+                answer:
+                    NineSeen\hear\executed
+            sys.endturn()
+        if: NineSeen\first != 3 || NineSeen\second != 3 || NineSeen\third != 3
+            return: 2
+        # (10 + 20 + 30) to each of the three
+        if: NineSeen\sum != 180
+            return: 3
+        if: NineSeen\executed != 3
+            return: 4
+        return: 0
+end: PostNine

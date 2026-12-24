@@ -88,6 +88,7 @@ immutable:
                 # what of this graph the running program's C holds already is not walked (kernel/splice.lm2 held)
                 # a selected Structure (sys.translate): a method of the running program it calls is compiled already and gets a prototype line, not a body
                 state\protos := 0
+                state\piece_calls := 0
                 # of the records a selected Structure's unit declares only those it spells: KernelLmx and KernelArena are written by the walk as words
                 arena\spelled_names := 0
                 arena\spelled_count := 0U
@@ -276,6 +277,8 @@ immutable:
                                 looked := looked + 1U
                             if: Unit\arena_refused_word_node_to_int\note(arena @(state\unwritten) "a record of the layout has a field with no spelling" registry) = 0
                                 outcome := 1
+                if: outcome = 0 && declarations != 0 && state\piece_calls != 0 && LowerOut\text_word_to_int\add(declarations "fnptr: lm_piece (context :@; failure :@size_t) int\n") != 0
+                    outcome := 2
                 if: outcome = 0 && declarations != 0 && state\protos != 0 && state\protos\used != 0U
                     if: LowerOut\text_word_to_int\add(declarations "prototype:\n") != 0 || LowerOut\text_bytes_count_to_int\add(declarations state\protos\bytes state\protos\used) != 0
                         outcome := 2
@@ -373,6 +376,17 @@ immutable:
                     LowerOut\text_word_to_int\add(out "        arena\\platforms := ")
                     LowerOut\text_number_to_int\write(out (cast: (size_t) arena\platforms))
                     LowerOut\text_word_to_int\add(out "\n")
+                # how many cells of the root are the system's, said to the arena as the platforms are: the start binds the native rows of the kernel's paths before
+                # them and of the program's from them (kernel/native_rows.lm2)
+                if: arena\system_end != 0U
+                    LowerOut\text_word_to_int\add(out "        arena\\system_end := ")
+                    LowerOut\text_number_to_int\write(out arena\system_end)
+                    LowerOut\text_word_to_int\add(out "U\n")
+                # how many of the graph's cells are the kernel's, said to its arena before the graph is read: its own root is made of them (kernel/stub.lm2 load)
+                if: arena\kernel_end != 0U
+                    LowerOut\text_word_to_int\add(out "        arena\\kernel_end := ")
+                    LowerOut\text_number_to_int\write(out arena\kernel_end)
+                    LowerOut\text_word_to_int\add(out "U\n")
                 LowerOut\text_word_to_int\add(out "        lm0_graph :@KernelLmx ")
                 state\callee := load
                 if: Walk\state_slot_text_to_int\named_path(state 0 out) != 0

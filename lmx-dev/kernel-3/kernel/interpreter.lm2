@@ -1658,6 +1658,8 @@ immutable:
                     return: casted()
                 if: Printer\arena_name_word\equals(arena word "sizeof") != 0
                     return: sized()
+                if: Printer\arena_name_word\equals(arena word "sys.thread") != 0 && length(holder) = 1U
+                    return: InterpreterPost\state_holder_to_int\made(state holder)
                 if: Printer\arena_name_word\equals(arena word "sys.endturn") != 0 && length(holder) = 0U
                     return: Interpreter\flows\ended
                 if: Printer\arena_name_word\equals(arena word "length") != 0 && length(holder) = 1U

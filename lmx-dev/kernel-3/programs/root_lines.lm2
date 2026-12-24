@@ -1,0 +1,22 @@
+# EVERY STATEMENT OF THE ROOT RUNS (html/LMX_semantics 17.1: «The root still has CODE locals, normal declarations, calls, control bodies and failure handling»): the first assignment, the first `if:` with its `else:`, the first `while:` and the first
+# `+=` of a root were taken for declarations of Structures named `:=`, `if`, `while`, `+=`, and left out without a word (19 to 24 December). Exit 57
+Box:
+    a :int 1
+    b :int 1
+    i :int 0
+Total:
+    x :int
+    y :int
+    return: int
+    of:
+        return: x * 10 + y
+Box\a := 3
+if: Box\a = 3
+    Box\b := 3
+else:
+    Box\b := 90
+while: Box\i < 2
+    Box\i := Box\i + 1
+    Box\b := Box\b + 2
+Box\a += 2
+Total\of(Box\a, Box\b)

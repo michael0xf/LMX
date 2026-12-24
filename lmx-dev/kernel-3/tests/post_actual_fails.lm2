@@ -41,16 +41,19 @@ PostActualFails:
                 i := i + 1
             if: PostActualFails\caught != 2
                 return: 2
-            # one wait, that of the post that was sent
+            # two waits, those of the two asks of the post that was sent
             held :@ExchangeWait (cast: (@ExchangeWait) arena\waits)
             if: held = 0
                 return: 3
+            if: held\next = 0
+                return: 4
+            held := held\next
             if: held\next != 0
                 return: 4
         if: arena\waits != 0
             sys.endturn()
-        # (1 + 2) * 3
-        if: FailSeen\sum != 9
+        # (1 + 2) * 3, twice
+        if: FailSeen\sum != 18
             return: 5
         return: 0
     asked:
@@ -67,6 +70,7 @@ PostActualFails:
             ---
                 post:
                     ask:
+                        worker\add\to(1, 2)
                         worker\add\to(FailSource\value(first), 2)
                     answer:
                         FailSeen\take\accept(FailSource\value(second))

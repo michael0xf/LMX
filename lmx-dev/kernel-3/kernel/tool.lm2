@@ -447,6 +447,8 @@ immutable:
                     named :@KernelLmx components
                     # the packages are of the system: read after the components, before the boundary (`packages: numbers`)
                     if: part = 1
+                        if: components != 0 && root != 0
+                            arena\kernel_end := length(root)
                         named := packages
                     if: part = 2
                         arena\system_end := 0U
@@ -724,7 +726,11 @@ immutable:
                             LowerOut\text_to_int\release(traced)
                     head :@char 0
                     if: said != 0
-                        head := Splice\text_count_items_to_ref_char\headline((cast: (@char) said\storage) length(said) before Splice\arena_to_uint64_t\own_kernel(home))
+                        # the writer of this C: the kernel of the tool itself, told by the C and the text beside its binary; 0 where they are not there, and the report says so
+                        writer :uint64_t Splice\arena_to_uint64_t\own_kernel(home)
+                        if: writer = 0
+                            Platform\text\line("tool: the C and the text of the tool are not both beside it: the C of this product carries no mark of its writer, and no tool takes it as written")
+                        head := Splice\text_count_items_to_ref_char\headline((cast: (@char) said\storage) length(said) before writer)
                         if: head = 0
                             result := 3
                     headed :@LowerText LowerOut\to_ref_text\new()

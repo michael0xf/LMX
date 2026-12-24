@@ -1,0 +1,10 @@
+# AN ARRAY DECLARED IN A ROOT, read and written by its element; a comment of the file, which the graph holds as an Array of characters too, is none. 1 + 20 + 3 = 24
+Give:
+    x :int
+    return: int
+    of:
+        return: x
+xs :[]int [1 2 3]
+# a comment between the statements
+xs[1] := 20
+Give\of(xs[0] + xs[1] + xs[2])

@@ -379,6 +379,25 @@ immutable:
             type :@KernelLmx
             return: @KernelLmx
             # the Structure of the registry whose record a pointer of TYPE type points to; 0 where it points to anything else, and where the record is one that a header of C declares (`foreign:`), whose layout is not told here
+            # the Structure of the source that a pointer of the TYPE aims at, whatever it is; 0 where it aims at no Structure
+            described:
+                if: Interpreter\state_type_to_int\pointered(state type) = 0
+                    return: 0
+                pointer :@KernelTypeFields (cast: (@KernelTypeFields) type\storage)
+                aimed :@KernelLmx (cast: (@KernelLmx) (pointer\target)@)
+                if: aimed = 0 || aimed = Types\arena_to_ref_lmx\structure(state\arena)
+                    return: 0
+                of_aimed :@KernelTypeFields (cast: (@KernelTypeFields) aimed\storage)
+                if: of_aimed\family != Types\arena_to_ref_lmx\structure(state\arena) || of_aimed\target = 0
+                    return: 0
+                return: (cast: (@KernelLmx) (of_aimed\target)@)
+            # the signature that a pointer of the TYPE aims at: a Structure that gives inputs and a `return:`; 0 where it aims at anything else
+            signature:
+                shape :@KernelLmx described()
+                walking :@WalkState Interpreter\state_to_ref_WalkState\asked(state)
+                if: shape = 0 || walking = 0 || Walk\state_group_to_int\declares_result(walking shape) = 0
+                    return: 0
+                return: shape
             registered:
                 arena :@KernelArena state\arena
                 if: Interpreter\state_type_to_int\pointered(state type) = 0
@@ -935,6 +954,15 @@ immutable:
                     return: 0
                 fields :@KernelTypeFields (cast: (@KernelTypeFields) type\storage)
                 return: (cast: (int) (fields\family = Types\arena_to_ref_lmx\pointer(state\arena)))
+            # 1 where the TYPE is `@KernelLmx`, a pointer to the header of a Structure, by the registry of C or as `lmx`
+            header:
+                if: pointered() = 0
+                    return: 0
+                pointing :@KernelTypeFields (cast: (@KernelTypeFields) type\storage)
+                if: (cast: (@KernelLmx) (pointing\target)@) = Types\arena_to_ref_lmx\structure(state\arena)
+                    return: 1
+                owner :@KernelLmx Interpreter\state_type_to_ref_lmx_record\registered(state type)
+                return: (cast: (int) (owner != 0 && Printer\arena_name_word\equals(state\arena Names\arena_address\lookup(state\arena (cast: (@) owner)) "KernelLmx") != 0))
             # 1 where a pointer to the TYPE steps from one to the next by its bytes: a system TYPE of some size or a pointer
             stepping:
                 if: type = 0
@@ -983,6 +1011,16 @@ immutable:
                 any :@KernelLmx Types\arena_to_ref_lmx\pointer(state\arena)
                 if: place = any || given = any
                     return: 1
+                # `@KernelLmx` is the header that every Structure has: the address of any of them is one, and the other way
+                if: (Interpreter\state_type_to_int\header(state place) != 0 && Interpreter\state_type_to_ref_lmx_record\described(state given) != 0) || (Interpreter\state_type_to_int\header(state given) != 0 && Interpreter\state_type_to_ref_lmx_record\described(state place) != 0)
+                    return: 1
+                # a place of a signature takes a method with as many inputs as the signature has
+                if: Interpreter\state_type_to_ref_lmx_record\signature(state place) != 0
+                    method :@KernelLmx Interpreter\state_type_to_ref_lmx_record\described(state given)
+                    if: method = 0 || method\parent = 0
+                        return: 0
+                    wanted :size_t Interpreter\state_group_label_to_size_t\inputs(state Interpreter\state_type_to_ref_lmx_record\signature(state place) 0)
+                    return: (cast: (int) (wanted = Interpreter\state_group_label_to_size_t\inputs(state method\parent 0)))
                 # `lmx`, a pointer to any Structure, takes a pointer to a Structure of whatever TYPE; a pointer to anything else it does not
                 structure :@KernelLmx Types\arena_to_ref_lmx\structure(state\arena)
                 place_fields :@KernelTypeFields (cast: (@KernelTypeFields) place\storage)
@@ -2159,6 +2197,8 @@ immutable:
                     return: casted()
                 if: Printer\arena_name_word\equals(arena word "sizeof") != 0
                     return: sized()
+                if: Printer\arena_name_word\equals(arena word "type") != 0 && length(holder) = 1U
+                    return: typed_of()
                 if: Printer\arena_name_word\equals(arena word "sys.thread") != 0 && length(holder) = 1U
                     return: InterpreterPost\state_holder_to_int\made(state holder)
                 # the one word of a document to the agent that sent it (kernel/door.lm2)
@@ -2167,6 +2207,26 @@ immutable:
                 if: Printer\arena_name_word\equals(arena word "sys.endturn") != 0 && length(holder) = 0U
                     arena\turn_ended := 1
                     return: Interpreter\flows\ended
+                # `length(p)` of a pointer to a Structure that the arena holds: how many children it has
+                if: Printer\arena_name_word\equals(arena word "length") != 0 && length(holder) = 1U && Interpreter\state_slot_to_ref_byte\arrayed(state (cast: (@@) holder\storage)) = 0
+                    asked :int Interpreter\state_slot_to_int\computed(state (cast: (@@) holder\storage))
+                    if: asked != Interpreter\flows\next
+                        return: asked
+                    counted :@StaticValue state\answer
+                    if: Interpreter\state_type_to_int\header(state counted\type) = 0 && Interpreter\state_type_to_ref_lmx_record\described(state counted\type) = 0
+                        return: Interpreter\state_rule_to_int\refuse(state "a length of what is no Array and no pointer to a Structure is not interpreted yet")
+                    if: counted\magnitude = 0ULL
+                        return: Interpreter\state_rule_to_int\refuse(state "a dereference of a null pointer")
+                    whole :@byte (cast: (@byte) (cast: (uintptr_t) counted\magnitude))
+                    if: Arena\arena_address\held_value(arena whole) = 0
+                        return: Interpreter\state_rule_to_int\refuse(state "a pointer to what the interpreter holds no record of")
+                    counted\state := Static\states\known
+                    counted\negative := 0
+                    counted\floating := 0
+                    counted\exponent := 0
+                    counted\magnitude := (cast: (ulonglong) length((cast: (@KernelLmx) whole)))
+                    counted\type := Interpreter\state_word_to_ref_lmx\typed(state Names\arena_bytes_count\intern(arena "size_t" 6U))
+                    return: Interpreter\flows\next
                 if: Printer\arena_name_word\equals(arena word "length") != 0 && length(holder) = 1U
                     measured :@byte Interpreter\state_slot_to_ref_byte\arrayed(state (cast: (@@) holder\storage))
                     if: measured != 0
@@ -2208,6 +2268,24 @@ immutable:
                         callee := Interpreter\state_base_name_to_ref_lmx\stepped(state base Names\arena_slot\lookup(arena steps + length(holder) - 1U))
                 else:
                     callee := Interpreter\state_name_to_ref_lmx\modeled(state word)
+                # a call through a place that holds the address of a method, `less(a b)`: the method is what it holds, the labels are those of the signature
+                labels :@KernelLmx 0
+                if: callee = 0 && Printer\arena_name_word\equals(arena word "\\") = 0
+                    held_at :@@ Interpreter\state_name_to_ref_ref\visible(state word)
+                    if: held_at != 0 && held_at@ != 0
+                        labels := Interpreter\state_type_to_ref_lmx_record\signature(state Records\value\type_of((cast: (@byte) held_at@)))
+                    if: labels != 0
+                        standing :int Interpreter\state_from_found_to_int\needed(state state\frame held_at)
+                        if: standing != Interpreter\flows\next
+                            return: standing
+                        aimed_method :@byte (cast: (@byte) ((cast: (@@) held_at@))[0])
+                        if: aimed_method = 0
+                            return: Interpreter\state_rule_to_int\refuse(state "a call through a null pointer")
+                        if: Arena\arena_address\held_value(arena aimed_method) = 0
+                            return: Interpreter\state_rule_to_int\refuse(state "a pointer to what the interpreter holds no record of")
+                        if: Records\value\type_of(aimed_method) != Types\arena_to_ref_lmx\structure(arena)
+                            return: Interpreter\state_rule_to_int\refuse(state "a call of what is not one method of the program is not interpreted yet")
+                        callee := (cast: (@KernelLmx) aimed_method)
                 # `linear(x)` is x where the program has no method of that name visible: the Reader has grouped the operators of its level left to right
                 # (LMX_semantics :646, LMX_grammar :768), and a method of the program's own is stronger than the word
                 if: (callee = 0 || callee\parent = 0) && Printer\arena_name_word\equals(arena word "linear") != 0 && length(holder) = 1U
@@ -2238,6 +2316,8 @@ immutable:
                 walking :@WalkState Interpreter\state_to_ref_WalkState\asked(state)
                 if: walking = 0
                     flow := Interpreter\flows\memory
+                # the TYPE that the call states for an input whose TYPE comes with its value, `T := type(a)`: T takes no position, and the value handed has it
+                stated :@KernelLmx 0
                 while: flow = Interpreter\flows\next && at < count
                     # a disabled argument, `#(…)` or `#f(…)`, is no argument (the translator's own question)
                     if: Walk\state_slot_to_int\disabled(walking cells + at) != 0
@@ -2255,8 +2335,17 @@ immutable:
                             label := Names\arena_slot\lookup(arena (cast: (@@) pair\storage))
                             valued := (cast: (@@) pair\storage) + 1
                         ---
+                    if: flow = Interpreter\flows\next && Interpreter\state_group_label_marker_to_int\is_type(state callee\parent label) != 0
+                        flow := Interpreter\state_slot_to_int\computed(state valued)
+                        if: flow = Interpreter\flows\next
+                            stated := (cast: (@KernelLmx) (cast: (uintptr_t) state\answer\magnitude))
+                        at := at + 1U
+                        continue
                     if: flow = Interpreter\flows\next
-                        flow := Interpreter\state_group_label_to_int\placed(state callee\parent label inputs next present @ordered @target)
+                        named_in :@KernelLmx callee\parent
+                        if: labels != 0
+                            named_in := labels
+                        flow := Interpreter\state_group_label_to_int\placed(state named_in label inputs next present @ordered @target)
                     if: flow = Interpreter\flows\next
                         if: Interpreter\state_to_int\widened(state) != 0
                             flow := Interpreter\flows\memory
@@ -2269,6 +2358,10 @@ immutable:
                             else:
                                 flow := Interpreter\state_slot_to_int\computed(state valued)
                             ---
+                            if: flow = Interpreter\flows\next && stated != 0 && Interpreter\state_group_position_to_int\typed_by_input(state callee\parent target) != 0
+                                if: state\answer\type != 0 && state\answer\type != stated
+                                    flow := Interpreter\state_rule_to_int\refuse(state "a value of another TYPE than the call states for it is not interpreted yet")
+                                ---
                             if: flow = Interpreter\flows\next
                                 Memory\destination_source_count\copy(state\values + from + target, state\answer, sizeof(StaticValue))
                                 present[target] := 1
@@ -2284,6 +2377,29 @@ immutable:
                 Memory\address\free(present)
                 state\top := from
                 return: flow
+            # `type(x)`: the description of the TYPE of x, a `lmx` value, the same that an input whose TYPE comes with its value holds (LMX_semantics :607)
+            typed_of:
+                arena :@KernelArena state\arena
+                holder :@KernelLmx (cast: (@KernelLmx) slot@)
+                cells :@@ (cast: (@@) holder\storage)
+                described :@KernelLmx 0
+                measured :@byte Interpreter\state_slot_to_ref_byte\arrayed(state cells)
+                if: measured != 0
+                    described := Records\value\type_of(measured)
+                else:
+                    flow :int Interpreter\state_slot_to_int\computed(state cells)
+                    if: flow != Interpreter\flows\next
+                        return: flow
+                    described := state\answer\type
+                    if: described = 0
+                        if: state\answer\floating != 0
+                            return: Interpreter\state_rule_to_int\refuse(state "a written number with a fraction is decimal, which the interpreter does not hold yet")
+                        described := Static\arena_negative_magnitude_to_ref_lmx\holding(arena state\answer\negative state\answer\magnitude)
+                of_type :@KernelLmx Interpreter\state_word_to_ref_lmx\typed(state Names\arena_bytes_count\intern(arena "lmx" 3U))
+                marked :@byte Records\arena_description_source\write(arena of_type (cast: (@) @described))
+                if: marked = 0
+                    return: Interpreter\flows\memory
+                return: Interpreter\state_type_record_value_to_int\loaded(state of_type marked state\answer)
             # `sizeof(T)`: the bytes a value of TYPE T takes, of the TYPE size_t, for a system TYPE and a pointer (C99 6.5.3.4); a record's C size is not modelled
             sized:
                 arena :@KernelArena state\arena
@@ -3971,9 +4087,6 @@ immutable:
             # declares a failure (takes 2 and 4) is not called, and one that takes the graph (1) only where the graph is the running Thread's own
             by_row:
                 arena :@KernelArena state\arena
-                # a call with no input has no table of the inputs given: a letter that asks a method of none is such a call
-                if: present = 0 && count != 0U
-                    return: Interpreter\flows\next
                 held :@KernelLmx Tables\arena_key\native(arena method)
                 if: held = 0 || Records\value\type_of((cast: (@byte) held)) != Types\arena_to_ref_lmx\structure(arena) || length(held) != 1U
                     return: Interpreter\flows\next
@@ -4000,7 +4113,7 @@ immutable:
                     return: Interpreter\flows\next
                 # every input stands in its place, the call gave each of them
                 taken :size_t 0U
-                while: taken < count
+                while: present != 0 && taken < count
                     if: present[taken] = 0
                         return: Interpreter\flows\next
                     taken := taken + 1U

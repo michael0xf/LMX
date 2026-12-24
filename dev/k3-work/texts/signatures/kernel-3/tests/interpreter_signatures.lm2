@@ -4,6 +4,23 @@ include: "<stddef.h>"
 # another number of inputs is not taken; the address of a Structure stands in a place `@KernelLmx`. Each case is a text of its own. The number of the case that failed, 0 where all are right
 InterpreterSignatures:
     import: @layout
+    Doubled :: (n :int; return: int)
+    twice:
+        n :int
+        return: int
+        of:
+            return: n * 2
+    # compiled in this program: the interpreter calls it by its machine code, and it calls what it is given
+    applied:
+        what :@Doubled
+        n :int
+        return: int
+        to:
+            return: what(n) + 1
+    asks:
+        return: int
+        whole:
+            return: applied\to(@(InterpreterSignatures\twice\of) 20)
     text_expected:
         text :@char
         expected :ulonglong
@@ -54,5 +71,24 @@ InterpreterSignatures:
             return: 6
         if: InterpreterSignatures\text_expected\gives("Held:\n    n :int 7\nmain:\n    import: @layout\n    return: int\n    run:\n        at :@KernelLmx @(Held)\n        return: (cast: (int) at\\length)\n" 1ULL) = 0
             return: 7
+        # the length of a Structure by a pointer to it, by `@KernelLmx` and by its own TYPE; not of a number
+        if: InterpreterSignatures\text_expected\gives("Held:\n    n :int 7\n    m :int 8\nmain:\n    import: @layout\n    return: int\n    run:\n        at :@KernelLmx @(Held)\n        own :@Held @Held\n        return: (cast: (int) (length(at) * 10U + length(own)))\n" 22ULL) = 0
+            return: 8
+        if: InterpreterSignatures\text_expected\gives("main:\n    return: int\n    run:\n        n :int 3\n        return: (cast: (int) length(n))\n" 0ULL "a length of what is no Array and no pointer to a Structure is not interpreted yet") = 0
+            return: 9
+        # a method of this program that machine code calls: it is given the machine code of the method, not its node (the program ended by a signal here)
+        live :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+        answer :@StaticValue (cast: (@StaticValue) Memory\count_size\allocate(1U sizeof(StaticValue)))
+        if: answer = 0
+            return: 10
+        asking :@KernelLmx @(InterpreterSignatures\asks\whole)
+        said :@char 0
+        flow :int Interpreter\arena_group_method_arguments_result_rule_to_int\run(live asking\parent asking 0 answer @said 0 0)
+        if: said != 0
+            Platform\text\line(said)
+        given :int (cast: (int) (flow = Interpreter\flows\returned && answer\state = Static\states\known && answer\magnitude = 41ULL))
+        Memory\address\free(answer)
+        if: given = 0
+            return: 10
         return: 0
 end: InterpreterSignatures

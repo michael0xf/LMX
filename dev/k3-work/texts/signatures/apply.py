@@ -80,4 +80,101 @@ lay('''                        flow := Interpreter\\state_group_label_to_int\\pl
                             named_in := labels
                         flow := Interpreter\\state_group_label_to_int\\placed(state named_in label inputs next present @ordered @target)
 ''')
+lay('''                if: Printer\\arena_name_word\\equals(arena word "length") != 0 && length(holder) = 1U
+''','''                # `length(p)` of a pointer to a Structure that the arena holds: how many children it has
+                if: Printer\\arena_name_word\\equals(arena word "length") != 0 && length(holder) = 1U && Interpreter\\state_slot_to_ref_byte\\arrayed(state (cast: (@@) holder\\storage)) = 0
+                    asked :int Interpreter\\state_slot_to_int\\computed(state (cast: (@@) holder\\storage))
+                    if: asked != Interpreter\\flows\\next
+                        return: asked
+                    counted :@StaticValue state\\answer
+                    if: Interpreter\\state_type_to_int\\header(state counted\\type) = 0 && Interpreter\\state_type_to_ref_lmx_record\\described(state counted\\type) = 0
+                        return: Interpreter\\state_rule_to_int\\refuse(state "a length of what is no Array and no pointer to a Structure is not interpreted yet")
+                    if: counted\\magnitude = 0ULL
+                        return: Interpreter\\state_rule_to_int\\refuse(state "a dereference of a null pointer")
+                    whole :@byte (cast: (@byte) (cast: (uintptr_t) counted\\magnitude))
+                    if: Arena\\arena_address\\held_value(arena whole) = 0
+                        return: Interpreter\\state_rule_to_int\\refuse(state "a pointer to what the interpreter holds no record of")
+                    counted\\state := Static\\states\\known
+                    counted\\negative := 0
+                    counted\\floating := 0
+                    counted\\exponent := 0
+                    counted\\magnitude := (cast: (ulonglong) length((cast: (@KernelLmx) whole)))
+                    counted\\type := Interpreter\\state_word_to_ref_lmx\\typed(state Names\\arena_bytes_count\\intern(arena "size_t" 6U))
+                    return: Interpreter\\flows\\next
+                if: Printer\\arena_name_word\\equals(arena word "length") != 0 && length(holder) = 1U
+''')
+lay('''        state_group_method_from_count_to_int:
+            state :@InterpreterState
+            group :@KernelLmx
+            method :@KernelLmx
+            from :size_t
+            count :size_t
+            present :@byte
+            return: int
+''','''        # the machine code of a method of the source, where the running program holds it compiled and its C function takes nothing beside the values of its signature; 0 where it does not
+        arena_method_to_ref:
+            arena :@KernelArena
+            method :@KernelLmx
+            return: @
+            coded:
+                held :@KernelLmx Tables\\arena_key\\native(arena method)
+                if: held = 0 || Records\\value\\type_of((cast: (@byte) held)) != Types\\arena_to_ref_lmx\\structure(arena) || length(held) != 1U
+                    return: 0
+                cells :@@ (cast: (@@) held\\storage)
+                if: Names\\arena_slot\\lookup(arena cells) = 0 || Printer\\arena_name_word\\equals(arena Names\\arena_slot\\lookup(arena cells) "row") = 0
+                    return: 0
+                number :size_t ((cast: (@size_t) cells[0]))@
+                kernel_count :size_t ((cast: (@size_t) c.lm_native_row_count))@
+                rows :@KernelNativeRow (cast: (@KernelNativeRow) c.lm_native_rows)
+                if: number >= kernel_count
+                    number := number - kernel_count
+                    if: number >= ((cast: (@size_t) c.lm_program_row_count))@
+                        return: 0
+                    rows := (cast: (@KernelNativeRow) c.lm_program_rows)
+                row :@KernelNativeRow rows + number
+                if: row\\takes != 0U
+                    return: 0
+                return: row\\entry
+        ---
+        state_group_method_from_count_to_int:
+            state :@InterpreterState
+            group :@KernelLmx
+            method :@KernelLmx
+            from :size_t
+            count :size_t
+            present :@byte
+            return: int
+''')
+lay('''                    # an Array is passed by the address of a pointer to it
+''','''                    # an input of a signature holds the address of a method, which is a node of the graph: machine code calls it, so it is given the method's own machine
+                    # code; where there is none, the callee is interpreted
+                    if: Interpreter\\\\state_type_to_ref_lmx_record\\\\signature(state Records\\\\value\\\\type_of(record)) != 0
+                        named_method :@byte (cast: (@byte) ((cast: (@@) record))[0])
+                        if: named_method != 0 && Arena\\\\arena_address\\\\held_value(arena named_method) != 0
+                            codes[at] := Interpreter\\\\arena_method_to_ref\\\\coded(arena (cast: (@KernelLmx) named_method))
+                            if: codes[at] = 0
+                                Memory\\\\address\\\\free(actuals)
+                                Memory\\\\address\\\\free(codes)
+                                Memory\\\\address\\\\free(answered)
+                                Memory\\\\address\\\\free(failed)
+                                return: Interpreter\\\\flows\\\\next
+                            actuals[at] := (cast: (@) (codes + at))
+                    # an Array is passed by the address of a pointer to it
+'''.replace('\\\\\\\\','\\\\').replace('\\\\','\\'))
+lay('''                actuals :@@ (cast: (@@) Memory\\count_size\\allocate(count + 1U sizeof(@)))
+''','''                actuals :@@ (cast: (@@) Memory\\count_size\\allocate(count + 1U sizeof(@)))
+                codes :@@ (cast: (@@) Memory\\count_size\\allocate(count + 1U sizeof(@)))
+''')
+lay('''                if: actuals = 0 || answered = 0 || failed = 0
+                    Memory\\address\\free(actuals)
+''','''                if: actuals = 0 || codes = 0 || answered = 0 || failed = 0
+                    Memory\\address\\free(actuals)
+                    Memory\\address\\free(codes)
+''')
+lay('''                            flow := read
+                Memory\\address\\free(actuals)
+''','''                            flow := read
+                Memory\\address\\free(actuals)
+                Memory\\address\\free(codes)
+''')
 open(p,'w',encoding='utf-8').write(t); print('interpreter.lm2',k)

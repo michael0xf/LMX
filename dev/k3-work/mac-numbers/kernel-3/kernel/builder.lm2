@@ -5,6 +5,9 @@ include: "<stddef.h>"
 # author, 8 December): a literal as written takes its record, a Frame whose head writes a system TYPE and whose body
 # that TYPE admits becomes the record of its value under the declared name, and other structures keep their original
 # slots. A link to the parent suffices for an unambiguous reverse lookup. The parser itself knows no TYPE.
+# THE LIMIT: the graph of a program is built before any Thread, so a method that runs while it is built (here, in the
+# reader, the fold, the admission) declares no local Array: a local Array takes the arena of its Thread, and there is
+# none yet, which ends the process. Such a method takes plain memory (Memory\count_size\allocate) and frees it.
 immutable:
     Builder:
         import: @layout

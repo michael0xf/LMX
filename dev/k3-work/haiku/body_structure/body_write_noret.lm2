@@ -1,0 +1,23 @@
+include: "<stddef.h>"
+# body_write_noret: a Structure declared in a method body writes its owner's local by name, the result left in a field; expected 15 (haiku, 24 December 2026)
+
+BodyWriteNoRet:
+    outcome :int 0
+    compute:
+        count :int 10
+        Bump:
+            bump:
+                count := count + 5
+        Bump\bump()
+        \outcome := count
+
+BodyWriteNoRetCheck:
+    import: @layout
+    return: int
+    run:
+        differs :int 0
+        BodyWriteNoRet\compute()
+        if: BodyWriteNoRet\outcome != 15
+            Platform\text_code\line("body_write_noret: expected 15, got" (cast: (int) (BodyWriteNoRet\outcome)))
+            differs := 1
+        return: differs

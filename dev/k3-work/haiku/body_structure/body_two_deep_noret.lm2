@@ -1,0 +1,28 @@
+include: "<stddef.h>"
+# body_two_deep_noret: an inner Structure two levels deep reads a local of the outer body, the result is stored in a field; expected 22 (haiku, 24 December 2026)
+BodyDeepNoRet:
+    outcome :int 0
+    compute:
+        base :int 3
+        Mid:
+            return: int
+            step:
+                acc :int 0
+                Deep:
+                    return: int
+                    leaf:
+                        return: base * 7
+                acc := Deep\leaf()
+                return: acc + 1
+        \outcome := Mid\step()
+BodyDeepNoRetCheck:
+    import: @layout
+    return: int
+    run:
+        differs :int 0
+        BodyDeepNoRet\compute()
+        got :int BodyDeepNoRet\outcome
+        if: got != 22
+            Platform\text_code\line("body_two_deep_noret: expected 22, got" (cast: (int) (got)))
+            differs := 1
+        return: differs

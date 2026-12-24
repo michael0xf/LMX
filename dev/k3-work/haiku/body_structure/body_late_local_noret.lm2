@@ -1,0 +1,24 @@
+include: "<stddef.h>"
+# body_late_local_noret: a local declared after an inner Structure is visible to it, result by field assignment; expected 42 (haiku, 24 December 2026)
+
+BodyLateNoRet:
+    outcome :int 0
+    compute:
+        Peek:
+            return: int
+            get:
+                return: late + 1
+        late :int 41
+        \outcome := Peek\get()
+
+BodyLateNoRetCheck:
+    import: @layout
+    return: int
+    run:
+        differs :int 0
+        BodyLateNoRet\compute()
+        got :int BodyLateNoRet\outcome
+        if: got != 42
+            Platform\text_code\line("body_late_local_noret: expected 42" (cast: (int) (got)))
+            differs := 1
+        return: differs

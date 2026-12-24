@@ -1,0 +1,24 @@
+include: "<stddef.h>"
+# body_two_calls_ret: an inner Structure called twice in one activation keeps both writes to the outer count, return form; expected 14 (haiku, 24 December 2026)
+
+BodyTwice:
+    return: int
+    compute:
+        count :int 10
+        Bump:
+            bump:
+                count := count + 2
+        Bump\bump()
+        Bump\bump()
+        return: count
+
+BodyTwiceCheck:
+    import: @layout
+    return: int
+    run:
+        differs :int 0
+        got :int BodyTwice\compute()
+        if: got != 14
+            Platform\text_code\line("body_two_calls ret, expected 14" (cast: (int) (got)))
+            differs := 1
+        return: differs

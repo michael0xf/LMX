@@ -1,0 +1,28 @@
+include: "<stddef.h>"
+# body_throw_catch_ret: the write of an inner Structure to the outer local survives its throw, and the outer catch handles it, result by return; expected 11 (haiku, 24 December 2026)
+
+BodyThrow:
+    return: int
+    compute:
+        seen :int 0
+        Guard:
+            check:
+                throws: Stop
+                seen := seen + 1
+                throw: Stop()
+        Guard\check()
+        catch:
+            Stop:
+                seen := seen + 10
+        return: seen
+
+BodyThrowCheck:
+    import: @layout
+    return: int
+    run:
+        differs :int 0
+        got :int BodyThrow\compute()
+        if: got != 11
+            Platform\text_code\line("body_throw_catch_ret: expected 11, got" (cast: (int) (got)))
+            differs := 1
+        return: differs

@@ -1,0 +1,23 @@
+include: "<stddef.h>"
+# body_late_local_ret: a local declared after an inner Structure is visible to it, result by return; expected 42 (haiku, 24 December 2026)
+
+BodyLate:
+    return: int
+    compute:
+        Peek:
+            return: int
+            get:
+                return: late + 1
+        late :int 41
+        return: Peek\get()
+
+BodyLateCheck:
+    import: @layout
+    return: int
+    run:
+        differs :int 0
+        got :int BodyLate\compute()
+        if: got != 42
+            Platform\text_code\line("body_late_local_ret: expected 42" (cast: (int) (got)))
+            differs := 1
+        return: differs

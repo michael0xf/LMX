@@ -1,0 +1,23 @@
+include: "<stddef.h>"
+# body_write_ret: a Structure declared in a method body writes its owner's local by name, the result returned; expected 15 (haiku, 24 December 2026)
+
+BodyWrite:
+    return: int
+    compute:
+        count :int 10
+        Bump:
+            bump:
+                count := count + 5
+        Bump\bump()
+        return: count
+
+BodyWriteCheck:
+    import: @layout
+    return: int
+    run:
+        differs :int 0
+        got :int BodyWrite\compute()
+        if: got != 15
+            Platform\text_code\line("body_write_ret: expected 15, got" (cast: (int) (got)))
+            differs := 1
+        return: differs

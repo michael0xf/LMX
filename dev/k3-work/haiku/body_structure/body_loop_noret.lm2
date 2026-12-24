@@ -1,0 +1,25 @@
+include: "<stddef.h>"
+# body_loop_noret: an inner Structure called in a loop reads the loop counter of the enclosing method, and the method assigns its total to a field of the group; expected 10 (haiku, 24 December 2026)
+BodyLoopNoRet:
+    outcome :int 0
+    compute:
+        total :int 0
+        i :int 0
+        Add:
+            step:
+                total := total + i
+        while: i < 5
+            Add\step()
+            i := i + 1
+        \outcome := total
+BodyLoopNoRetCheck:
+    import: @layout
+    return: int
+    run:
+        differs :int 0
+        BodyLoopNoRet\compute()
+        got :int BodyLoopNoRet\outcome
+        if: got != 10
+            Platform\text_code\line("body_loop_noret: expected 10, got" (cast: (int) (got)))
+            differs := 1
+        return: differs

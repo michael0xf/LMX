@@ -1,0 +1,24 @@
+include: "<stddef.h>"
+# body_read_noret: a Structure declared in a method body reads a local of that body by its name, and the result goes to a field; expected 42 (haiku, 24 December 2026)
+
+BodyReadNoRet:
+    outcome :int 0
+    compute:
+        base :int 40
+        Peek:
+            return: int
+            get:
+                return: base + 2
+        \outcome := Peek\get()
+
+BodyReadNoRetCheck:
+    import: @layout
+    return: int
+    run:
+        differs :int 0
+        BodyReadNoRet\compute()
+        got :int BodyReadNoRet\outcome
+        if: got != 42
+            Platform\text_code\line("body_read_noret: got" (cast: (int) (got)))
+            differs := 1
+        return: differs

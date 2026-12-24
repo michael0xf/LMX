@@ -1,0 +1,23 @@
+include: "<stddef.h>"
+# body_inner_return_ret: an inner Structure declared in a method body returns int to the outer body and its free name base reads the outer local in place; expected 32 (haiku, 24 December 2026)
+BodyInner:
+    return: int
+    compute:
+        base :int 4
+        Peek:
+            return: int
+            square:
+                return: base * base
+        doubled :int Peek\square() * 2
+        return: doubled
+
+BodyInnerCheck:
+    import: @layout
+    return: int
+    run:
+        differs :int 0
+        got :int BodyInner\compute()
+        if: got != 32
+            Platform\text_code\line("body_inner_return ret expected 32 got" (cast: (int) (got)))
+            differs := 1
+        return: differs

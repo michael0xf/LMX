@@ -1,0 +1,25 @@
+include: "<stddef.h>"
+# body_two_calls_noret: an inner Structure called twice in one activation keeps both writes to the outer count, result through a field; expected 14 (haiku, 24 December 2026)
+
+BodyTwiceNoRet:
+    outcome :int 0
+    compute:
+        count :int 10
+        Bump:
+            bump:
+                count := count + 2
+        Bump\bump()
+        Bump\bump()
+        \outcome := count
+
+BodyTwiceNoRetCheck:
+    import: @layout
+    return: int
+    run:
+        differs :int 0
+        BodyTwiceNoRet\compute()
+        got :int BodyTwiceNoRet\outcome
+        if: got != 14
+            Platform\text_code\line("body_two_calls noret, expected 14" (cast: (int) (got)))
+            differs := 1
+        return: differs

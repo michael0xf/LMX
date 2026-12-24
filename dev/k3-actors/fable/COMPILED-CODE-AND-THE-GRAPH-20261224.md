@@ -1,0 +1,139 @@
+# From where compiled code reads the graph (fable_pc, 24 December 2026; ordered by Opus; nothing run by me)
+
+The order: «compiled code reaches a place from the owner it is called on, and the kernel's places from the kernel's
+own root», with four things to answer. What is mine is marked D. The numbers are from `seed/linux/lmx.c` of
+24 December 04:46 and from the kernel's sources of that main, read by me.
+
+## The sentences
+
+- The book 17.1 (html/LMX_semantics.en.md:3425): «Sharing a binary shares machine methods, while each Thread retains
+  its own graph and state». :3420: a parent equal to 0 «occurs at every Thread's R0». :3429: «R0 has no enclosing
+  lexical scope».
+- The book :1587: «A method inside an independent Structure accesses its fields through internal links … External
+  names reached only through the removed parent link are unavailable».
+- The book 15.7: «An eternal branch is a sealed branch … Its root has `parent = 0`; its contents and protected
+  bindings are immutable»; «An initial module owned by R0 can therefore have process-long storage».
+- The book 15.5.1 (:2880): «In a native Thread compiled methods call one another directly … Native code never enters
+  the interpreter».
+- The author, 18 December (LMX_blog/2026-12-18-names-only-in-tool-threads-native-default.md:7): «делайте прямые
+  вызовы и дефолт нативынй».
+- The author, 6 December, on the word `node` (LMX_blog/2026-12-06-kernel-redesign.md:38): «node просто позволяет не
+  отслеживая путь к переменной по графу менять значение в графе и читать значение не из кадра а из графа».
+- The journal's summary of his answers of 20 December, an agent's wording and NOT his sentence
+  (LMX_blog/2026-12-20-graph-is-built-before-native-code.md:36): «Незаполненный вход вызова читает своё место
+  графа; число вместо чтения даёт только `const`». His own words that day: «Компилятор берет только чистый граф и
+  ничего ни про какие кадры не знает».
+- The author, 6 December (LMX_blog/2026-12-06-no-locks-in-arenas.md): «У нас межу аренами читаются только
+  неизменяемые independent: immutable!»
+- finder's search (dev/k3-work/finder/COMPILED-CODE-AND-THE-GRAPH.md, 68ec1ff99): no sentence of the author on what
+  a machine method is handed at a call, on a copy of the kernel in each Thread, or on what a made Thread may read
+  outside its Structure. The sentence «At a machine call, the physical lexical reference is passed as mandatory
+  parameter `Lmx *node`», which the contract held on 21 December, was an agent's text (in by c601f1880 of
+  11 December, out by 7e09a2d16 of 23 December); it is not used here.
+- So no sentence of his names the hidden input; and none is needed: what a C function takes beside its inputs is
+  the translator's own matter (the author, 19 December: «семантику L1 вы выбираете сами удобную для язка
+  промежуточной трансляции в Си»). What binds it is :3425 and his default.
+
+## 1. What a method is handed today, and what instead
+
+**Today.**
+- A method that reads a place of the graph, or calls one that does, takes a hidden first input, `lm0_graph`: the
+  ROOT of the graph (layout.lm2:414, the bit 1 of a row's `takes`). The caller that has it hands it on; R0 declares
+  it; at a general entry (an address, a row) the method gets its `lexical` and climbs `parent` to the top
+  (`Calls\lexical_graph\root`, calls.lm2:26; walk.lm2:8132).
+- A place is reached from the root by one read for each level (walk.lm2:14590-14604):
+  `Records\owner_index_method_input_to_ref\read(owner index method input)`. Each is a call: a check of the bound,
+  two loads, and the check of a skipped position (records.lm2).
+- A place of a declaration of the root that a method names is read ONCE a call, at the method's head, into a local
+  `lm_w_<name>` (walk.lm2:12161, :12233). So the cost of reaching a place is paid per call, not per use.
+- The kernel's own modules do not read the graph: their DATA is the frame of the activation, handed down as hidden
+  places. In the ready C of the kernel: 2498 functions; 38 take `lm0_graph` (the translator's: L1EmitHeader 10,
+  L1EmitStmt 8, L1EmitFn 5, Translator 4, L1Receivers 4, the tool's program 3, NativeThunks 2, L1Unit 1, one
+  more); reads of a graph place: 5, all of one place (root, cell 704, cell 0).
+
+**Why it cannot stay.** The chain starts at the root, and the root is another Structure in another Thread: a made
+Thread's root is the copy of the Structure it was made from, so the same machine method reads other places there
+(fifth, dev/k3-work/fifth/THREAD-MODE-HALFPAGE-20261224.md). A machine method shared by Threads can start only from
+what is the same in each of them.
+
+**Instead (D).**
+- The hidden input is the OWNER: the Structure the method stands in, in the graph of the Thread that runs it. A
+  general entry is handed it already, as `lexical`; its climb to the root goes.
+- A place is reached by its lexical path from the owner, fixed at translation: up by `parent` (one load a level, no
+  call), then down by the read of today, unchanged, with its refusals.
+- A call of a method that takes the owner hands it the CALLEE's owner, reached the same way from the caller's. In
+  the same group it is handed on as today, at no cost.
+- A climb that meets `parent = 0` before its path ends is the loud refusal the read already has for a place the
+  graph does not hold. That is the book's :1587 in a made Thread: nothing of the maker is read.
+- `\field` of the book («the lexical scope above the running method») is one step up from the owner.
+
+| The place read | Today, from the root | From the owner |
+| --- | --- | --- |
+| an input of the method's own group left out by the call, the group at depth d | d reads | 1 read |
+| a place of the module, one level above the group | d − 1 reads | 1 load, 1 read |
+| a declaration of the root, from a method of a group at depth k | 1 read | k loads, 1 read |
+| a place of another module of the root, from depth k | 2 reads | k loads, 2 reads |
+
+A read is a call with three checks; a load is one instruction. So the first row gets cheaper; the third pays k loads a call. Whether that shows is share 0.
+
+**What does not change:** the read and its refusals; `lm_w_` once a call; the frame of the kernel's modules; the
+graph; `sys.toLmx`; the values of every program in the root's Thread.
+
+## 2. The kernel: one for the process, read by all; no copy in a Thread
+
+- **One.** The kernel stands under `immutable:` whole, and what is immutable is what Threads may read of each other
+  (the author, 6 December). The seal lies in the arena of the root's Thread, which lives as long as the process
+  (15.7), so another Thread reads it there, with no lock and no copy.
+- **Its compiled methods need nothing of it:** they do not read the graph (the numbers above). So for native code
+  in a made Thread the kernel's graph is not wanted at all; it is wanted by the tools that walk it (the interpreter,
+  `sys.toLmx`, the translator), in their own Threads.
+- **A program's read of a kernel place by a path** (`tls\lmx_stack_low`) is the one case that needs the kernel's
+  root as a base. D: one address for the process, kept in the arena (set when an arena is opened from another), and
+  the chain down from it. It needs the kernel's own root, slice 5 of KERNEL-NAMES; until then such a read works in
+  the root's Thread as today and is refused in a made one.
+- **The copier** must leave the kernel's Structures where they are when a Thread is made (:3137 «must retain its
+  original physical reference»). **Today (fifth, read in graph_transfer.lm2, not run):** a made Thread's graph is
+  the copy of the subtree of its Structure only; CODE names `Platform\…` and `tls\…` by name atoms, so nothing of
+  the kernel is in the copy at all. A cell that did hold a reference is kept as the original where it is a TYPE, a
+  Message or Thread record, lies in another arena, or is in the eternal records; otherwise it is copied. A stored
+  reference to a kernel Structure would therefore be COPIED: the kernel lies in the program's arena, `immutable` is
+  not the copier's test, and the making passes no eternal roots.
+- **One question, three askers (D).** «Is this address sealed» is what speed's collector must ask before it looks
+  (KERNEL-NAMES, the seal); it is the copier's test for «keep the original»; and it is what lets another arena
+  read the record. So the copier asks the seal, not a list of roots handed to it and not a word of the source.
+- **The interpreter in a made Thread** finds `Platform` by its name, and the copy does not hold it: it too wants
+  the kernel's root as an address of the process, the same one as above.
+
+## 3. The ready C and the seed
+
+- In the kernel's C the change is in the 38 functions that take the graph, their calls, and the 5 reads. Small in
+  bytes; the hash of `lmx.c` changes, and the seed is refreshed once by a full self-build on WSL, generations equal.
+- In a program's C every method that takes the graph changes. The proofs «C byte for byte» start anew from that
+  commit; the proof of the share itself is the acceptance whole, with the same values.
+
+## 4. The order, each share with today's behaviour
+
+0. **A measure and a count** (the simple part: speed or haiku). (i) A method that reads one declaration of the root,
+   called ten million times: today's C against the same C with the reads written by hand from the owner. (ii) Over
+   the programs of the acceptance: how many methods take the graph, and their reads by «up k, down d». If (i) shows
+   nothing, the rest goes on; if it shows, the root's declarations get a decision of their own before share 1.
+1. **The convention, in one share:** the walk emits reads from the owner and hands the callee's owner at a call;
+   general entries and rows hand `lexical` as it is. Caller and callee change together, so it cannot be halved. The
+   whole acceptance; the seed; the new hashes.
+2. **A made Thread native by default** (fifth): the copier gives every copied method its row; the check (c) goes;
+   a climb out of the copy is the refusal. The measure is mac-opus's `post_form`.
+3. **The kernel's places from the kernel's root,** with slice 5 of KERNEL-NAMES.
+
+**Neighbours.** sonnet's `lm_cells` and coder's returned places change through what a NAME of the method is read
+(a cell of the arena or a C local), not from where a place of the graph is reached. No clash of sense; but all
+three change the head of a method in the walk (walk.lm2 ~11017-11063, ~12161-12240), so one at a time in that
+file, in the order Opus sets.
+
+## What is mine (D), and what the author did not name
+
+- D: the owner as the base; the path up and down; the callee's owner at a call; the kernel's root kept in the
+  arena.
+- Not named by the author: nothing of the language changes here, and no form is added. The name of the hidden
+  input is the walk's own.
+- Not decided: whether a declaration of the root read by many methods deserves more than «k loads a call»; share 0
+  answers whether the question exists.

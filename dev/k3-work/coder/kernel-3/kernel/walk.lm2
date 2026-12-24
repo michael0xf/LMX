@@ -315,7 +315,11 @@ immutable:
                         o :size_t 0U
                         while: o < length(above)
                             if: Records\value\type_of((cast: (@byte) above_cells[o])) = Types\arena_to_ref_lmx\structure(arena) && (cast: (@KernelLmx) above_cells[o]) = cur && Names\arena_slot\lookup(arena above_cells + o) != 0 && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena above_cells + o) "for") != 0
-                                Walk\state_container_limit_into_to_int\scan(state (cast: (@KernelLmx) (cast: (@@) cur\storage)@) (cast: (size_t) -1) into)
+                                # through every wrapper of one field, to the group that holds the declaration itself
+                                init_group :@KernelLmx (cast: (@KernelLmx) (cast: (@@) cur\storage)@)
+                                while: init_group != 0 && length(init_group) = 1U && Printer\arena_place\field(arena (cast: (@@) init_group\storage)) = Printer\field\group
+                                    init_group := (cast: (@KernelLmx) (cast: (@@) init_group\storage)@)
+                                Walk\state_container_limit_into_to_int\scan(state init_group (cast: (size_t) -1) into)
                                 break
                             o := o + 1U
                     state\cells_list := state\cells_list + (state\scanned_cells - before)
@@ -2579,6 +2583,17 @@ immutable:
                     holder := 0
                     Walk\state_holder_name_to_size_t\occurrence(state owner member k 0 0 @holder @holder_at)
                 return: common
+        ---
+        state_grouped_to_ref_ref:
+            state :@WalkState
+            slot :@@
+            return: @@
+            # THE FIELD AS GROUPING LEAVES IT: «Single-element wrappers are removed until an atom or an empty or multi-field group is reached: `(((1)))` yields `1`» (LMX_semantics 6.2.1, step 5)
+            left:
+                here :@@ slot
+                while: here != 0 && Printer\arena_place\field(state\arena here) = Printer\field\group && length((cast: (@KernelLmx) here@)) = 1U
+                    here := (cast: (@@) ((cast: (@KernelLmx) here@))\storage)
+                return: here
         ---
         state_held_field_text_to_int:
             state :@WalkState
@@ -6671,9 +6686,9 @@ immutable:
                     depth :size_t indent + 4U
                     state\array_serial := state\array_serial + 1U
                     count_serial :size_t state\array_serial
-                    opening :@@ inner
-                    if: Printer\arena_place\field(arena opening) = Printer\field\group && length((cast: (@KernelLmx) opening@)) = 1U
-                        opening := (cast: (@@) ((cast: (@KernelLmx) opening@))\storage)
+                    opening :@@ Walk\state_grouped_to_ref_ref\left(state inner)
+                    condition_field :@@ Walk\state_grouped_to_ref_ref\left(state inner + 1U)
+                    step_field :@@ Walk\state_grouped_to_ref_ref\left(state inner + 2U)
                     state\list := body
                     state\index := 0U
                     started :int Walk\state_slot_indent_text_to_int\statement(state opening depth text)
@@ -6690,7 +6705,7 @@ immutable:
                         return: 2
                     state\list := body
                     state\index := 2U
-                    stepped_on :int Walk\state_slot_indent_text_to_int\statement(state inner + 2U depth + 8U text)
+                    stepped_on :int Walk\state_slot_indent_text_to_int\statement(state step_field depth + 8U text)
                     if: stepped_on != 0
                         return: stepped_on
                     LowerOut\text_count_to_int\spaces(text depth + 4U)
@@ -6701,7 +6716,7 @@ immutable:
                         return: 2
                     state\list := body
                     state\index := 1U
-                    tested :int Walk\state_slot_indent_text_to_int\expression(state inner + 1U depth + 4U text)
+                    tested :int Walk\state_slot_indent_text_to_int\expression(state condition_field depth + 4U text)
                     if: tested != 0
                         return: tested
                     if: LowerOut\text_word_to_int\add(text ")\n") != 0

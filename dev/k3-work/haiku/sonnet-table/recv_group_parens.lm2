@@ -14,5 +14,5 @@ Recv_group_parens:
     run:
         total :int 0
         Recv_group_parens\Looper\run: @total
-            total := (total + 2)
+            [total := (total + 2)]
         return: total

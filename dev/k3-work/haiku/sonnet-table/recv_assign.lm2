@@ -14,5 +14,5 @@ Recv_assign:
     run:
         total :int 0
         Recv_assign\Looper\run: @total
-            total := total + 2
+            [total := total + 2]
         return: total

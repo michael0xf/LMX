@@ -189,6 +189,15 @@ that declares only these two gets no others. Once for a wait; the wait stays, an
 An expired wait that never gets a reply stays until its Thread ends. 15.11.2: «Expiry alone neither cancels work, deletes routes, suppresses a late answer, nor releases a live arena. Subsequent action is user policy», and «Delivery-state inspection uses the mail API»: the program must be able to see its waits and to drop one, by an act of the
 mail API that no book names yet. After the values of a throw, an Array as a result, and `post:` in the interpreter (opus).
 
+## `post:` in the interpreter: how it is to be written (24 December; nothing written yet)
+
+A method that a letter calls is run by the interpreter, so a Thread that was made cannot ask another one yet: `state_slot_to_int statement` (interpreter.lm2) knows no `post`. The translator's text only calls methods of Exchange; the interpreter calls the same ones, with values in place of written lines, and no second mail comes of it:
+`post_wait begun`; each answer by `post_names_actuals formed`, `ask_text name`, the actuals, `wait_ask answer`; `undelivered:` and `unanswered:` by `post_lmx formed` with `wait_lost_ask undelivered`, `wait_late_ask unanswered`; `catch:` by `wait_lmx caught`; `timeout` by `wait_milliseconds limited`; the ask by `post_to_names_actuals formed`, its names and
+actuals, `post_ask_wait sent`. An actual is computed as that of an ordinary call is, then goes by its TYPE: a number `ask_type_place given`, a text as written `ask_text_count given`, an Array, a Structure or a Thread `ask_lmx given`, a name `ask_label named`.
+The parts of a post are told apart in walk.lm2 (`state_slot_indent_text_to_int_post posted`): that reading is to be ONE for both, not a copy.
+In a file of its own, `interpreter_post.lm2`, with one line in `statement`: interpreter.lm2 is in mac-sonnet's hands. The refusals are the translator's: a pointer that is no Thread 11, several asks with answers 15.
+Cases wanted: a Thread that asks its maker, a Thread that asks a Thread it made, and an answer that comes to a method of the made Thread.
+
 ## The order
 
 1. ~~The forms refused by their own names~~ Done already: 15, «call_method post», «call_method send», «call_method receive». The wrong words that haiku and coder saw came of the NAME `Service`, which is a Structure of the kernel at the same root (opus has it).

@@ -1,6 +1,6 @@
 case	expected	build	exit	status	last
 base	0	ok	0	PASS	kernel base: PASS
-physical	0	fail	-	NOT BUILT	build: fail
+physical	0	fail	-	NOT BUILT	TinyCC, first error: lmx.c:66203: error: identifier expected
 names	0	ok	0	PASS	
 conversions	0	ok	0	PASS	
 lexer	0	ok	0	PASS	
@@ -56,11 +56,11 @@ l1_emit_fn	0	ok	0	PASS	kernel l1_emit_fn: PASS
 l1_platform	0	ok	0	PASS	kernel l1_platform: PASS
 l1_unit	0	ok	0	PASS	kernel l1_unit: PASS
 reader_check	0	ok	0	PASS	wrong 0
-kernel_lines	0	ok	1	FAIL	
+kernel_lines	0	ok	0	PASS	the first pass lacked LMX_KERNEL_TEST_MODULES (exit 1 at its check); with the acceptance's module list of the tree: exit 0
 fold	0	ok	0	PASS	kernel fold: PASS
 l1_two_routes	0	ok	0	PASS	kernel l1_two_routes: PASS
 definition_collision_check	0	ok	0	PASS	
-graph_tool_types	0	fail	-	NOT BUILT	build: fail
+graph_tool_types	0	fail	-	NOT BUILT	TinyCC, first error: lmx.c:65420: error: identifier expected
 walk_check	0	ok	0	PASS	texts compared, different 0
 extents	0	ok	0	PASS	extents: PASS
 skip_read	abort	ok	3	PASS	the graph holds a skipped position where a value is read, for the input y of the method SkipRead\run
@@ -70,7 +70,7 @@ test_data_group	0	ok	0	PASS
 named_through	0	ok	0	PASS	
 deep_pointer	0	ok	0	PASS	
 stored_no_operand	0	ok	0	PASS	
-absent_places	0	fail	-	NOT BUILT	build: fail
+absent_places	0	fail	-	NOT BUILT	TinyCC, first error: lmx.c:65289: error: identifier expected
 c_words	0	ok	0	PASS	
 shape_input	0	ok	0	PASS	
 pair	0	ok	0	PASS	kernel pair: PASS
@@ -88,7 +88,7 @@ routed_actuals	0	ok	0	PASS
 executor_close_deferred	0	ok	0	PASS	
 fold_random_gen	0	ok	0	PASS	            return: out
 fold_random	0	ok	0	PASS	fold random: every valid pair gives the same value, width and signedness in its four forms; every bare number gives its exact value; every undefined source stays an operation
-float_midpoint	0	fail	-	NOT BUILT	build: fail
+float_midpoint	0	fail	-	NOT FOR WINDOWS	table mark only: default mac; the test's c.strtof is the oracle of the Linux library (mac-numbers); msvcrt has no strtof or strtold; first TinyCC line: undefined symbol 'strtof'
 conditional	0	ok	0	PASS	
 local_array_init	0	ok	0	PASS	
 postfix_update	0	ok	0	PASS	
@@ -114,7 +114,7 @@ walk_random_c3_branch_control	1	ok	1	PASS	walk random: methods that differ 1
 pointer_field	0	ok	0	PASS	
 pointer_field_zero	0	ok	0	PASS	
 held_bytes	0	ok	0	PASS	
-float_printer	0	ok	timeout	TIMEOUT	
+float_printer	0	ok	timeout	TIMEOUT	over 120 s on Windows; in a diagnostic run the first loop stood at step one 50 with wrong 98 and did not go on for over 5 minutes (a stall, not a slow step); Linux runs all 1300 steps in 1.6 s with wrong 0. The mismatch of 24/53-bit lines is the exponent width (msvcrt e+036); the hex lines differ in value on Windows (50 of 98 pairs), a printer fault on the double path, see RESULT-be50.md
 walk_v3_hand9	0	ok	0	PASS	
 walk_v3_hand9_negative_control	1	ok	1	PASS	
 walk_v3_refused_p2_pointer	0	ok	0	PASS	
@@ -128,7 +128,7 @@ walk_v3_s3	0	ok	0	PASS
 walk_v3_s3_negative_control	1	ok	1	PASS	
 walk_random_gen3	0	ok	0	PASS	
 routed_places	0	ok	0	PASS	
-zeroed_object	0	fail	-	NOT BUILT	build: fail
+zeroed_object	0	fail	-	NOT FOR WINDOWS	table mark only: default mac; the test zeroes C's own types, and pthread_mutex_t is one of them (opus); pthread.h is not on win32; first TinyCC line: include file 'pthread.h' not found
 data_rows	0	ok	0	PASS	
 pointer_deref_field	0	ok	0	PASS	
 interpreter_check	0	ok	1	FAIL	interpreter check: failed  1
@@ -165,7 +165,7 @@ interpreter_random_s1	0	ok	0	PASS	interpreter check: failed  0
 interpreter_random_s2	0	ok	0	PASS	interpreter check: failed  0
 interpreter_random_s3	0	ok	0	PASS	interpreter check: failed  0
 losses_type_groups	0	ok	0	PASS	type groups: PASS
-layout_scalar	0	fail	-	NOT BUILT	build: fail
+layout_scalar	0	fail	-	NOT FOR WINDOWS	table mark only: default mac; the check sizeof(off_t) == sizeof(long long) fails on win32 (off_t is long, 32 bits; mac: 8 bytes); first TinyCC line: invalid array size
 layout_scalar_wrong	cc:refused	fail	-	CC PASS	not built: fail
 path_store	0	ok	0	PASS	
 walk_v3_p1_decl_paren	0	ok	0	PASS	
@@ -203,7 +203,7 @@ computed_default	0	ok	0	PASS
 default_of_sibling	0	ok	0	PASS	
 arrays_family	0	ok	0	PASS	
 arrays_control	1	ok	1	PASS	differs arrays_declaration_int 3
-prototype_result	0	fail	-	NOT BUILT	build: fail
+prototype_result	0	fail	-	NOT FOR WINDOWS	table mark only: default mac; __atomic_fetch_add_8 and __atomic_store_1 are functions of the TinyCC runtime on Linux and mac; win32 has none; first TinyCC line: undefined symbol '__atomic_fetch_add_8'
 thread_stack	0	ok	1	FAIL	
 service_text	0	ok	timeout	TIMEOUT	
 control_calls_family	0	ok	0	PASS	
@@ -293,11 +293,11 @@ test_unknown_candidate	3	ok	3	PASS
 array_resized	0	ok	0	PASS	
 array_flat_six	0	ok	0	PASS	
 array_run_length_same	0	ok	0	PASS	
-array_run_length_short	134	ok	3	FAIL	lmx: the failure interpreter: an Array assignment of a length the receiver does not admit
+array_run_length_short	134	ok	3	PASS	abort by rule: Linux exit 134 (SIGABRT) = Windows abort code 3 (msvcrt); same LMX message: lmx: the failure interpreter: an Array assignment of a length the receiver does not admit
 array_grown	0	ok	0	PASS	
 group_elements	0	ok	0	PASS	
 array_shape_parted	0	ok	0	PASS	
-group_run_length	134	ok	3	FAIL	lmx: the failure interpreter: an Array assignment of a length the receiver does not admit
+group_run_length	134	ok	3	PASS	abort by rule: Linux exit 134 (SIGABRT) = Windows abort code 3 (msvcrt); same LMX message: lmx: the failure interpreter: an Array assignment of a length the receiver does not admit
 array_result	0	ok	0	PASS	
 unset_void_written	0	ok	0	PASS	
 unset_locals_63	0	ok	0	PASS	
@@ -348,7 +348,7 @@ decimal_result	0	ok	0	PASS
 decimal_add	0	ok	0	PASS	
 type_word_names	0	ok	0	PASS	
 array_list_self	0	ok	0	PASS	
-sljit_int	0	ok	102	FAIL	
+sljit_int	0	ok	102	FAIL	return 102 = the check of group big (tests/sljit_int.lm2 line 1522): its compile must refuse with fault 15; the L1 text of the group is the same on Windows and Linux (return: 2147483648); Linux compiles to no code with fault 15, win32 makes code with fault 0 (the emitter's decision differs at the same text)
 nested_whole	0	ok	0	PASS	
 door_text	0	ok	0	PASS	door_text: PASS
 platforms_asked	0	ok	0	PASS	
@@ -366,7 +366,7 @@ native_row	0	ok	0	PASS
 axes_63_declared	0	ok	0	PASS	
 zero_last_declared	0	ok	0	PASS	
 zero_first_declared	0	ok	0	PASS	
-at_limit_declared	134	ok	3	FAIL	lmx: the arena of this Thread cannot give a local place its memory
+at_limit_declared	134	ok	3	PASS	abort by rule: Linux exit 134 (SIGABRT) = Windows abort code 3 (msvcrt); same LMX message: lmx: the arena of this Thread cannot give a local place its memory
 zero_last_value	0	ok	0	PASS	
 zero_first_value	0	ok	0	PASS	
 b4_array_input_emitter	0	ok	0	PASS	audit value 1

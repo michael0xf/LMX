@@ -2,7 +2,7 @@ include: "<stddef.h>"
 
 # shared_ref_4.lm2 (mac-haiku, 23 December 2026; for mac-sonnet: case 4 of «The cases first» in dev/k3-actors/fable/SHARED-REFERENCES-IN-SAVED-TEXT-20261223.md).
 # The graph: Root holds Source (a Structure with v :int 3) and Holder, whose one cell is declared `cell :int 0`.
-# The program aims the places at run time, after the base text is read: after copy(@Source), which leaves parents intact, Holder's cell holds Source's Structure (the record of Source is put into the cell, as writer_copy.lm2 does).
+# The program aims the places at run time, after the base text is read: after copy(@Source), which leaves parents intact, Holder's cell holds Source's Structure: the record of Source is put into the cell, as writer_copy.lm2 does.
 # The checks: sys.toLmx gives a text that is EXACTLY the expected text below; sys.fromLmx of it and sys.toLmx again give the same bytes;
 # and the identity holds in the restored graph: Holder's cell, after the restore, is Source itself: one Structure, not a copy. Each failed check returns its own code (set-up 1 to 3, texts 4 to 7, set-up 8 to 10, identity 11 to 15).
 # The expected text (the book's forms, from the page's table: a pointer place with a target writes `name :lmx @path`; a later sibling is reached through
@@ -15,8 +15,9 @@ include: "<stddef.h>"
 # What today's Writer does (read on 23 December, nothing run; the references are the code's own lines):
 # - The Writer decides by TYPE alone (graph_walk.lm2:169-170): Source is written where the cell is, as an ordinary child. Its parent Root is never mentioned, and there is no refusal (writer.lm2:54-62).
 # - The text is then read back with the Builder making the Structure being built the parent of each child (builder.lm2:160, 1418): the copy's own parent does not survive the text.
-# Not run: check_file only; the run is mac-sonnet's. Not verified here: the storage of a pointer record (`aim` and `read_target` write and read its
-# first word; builder.lm2:196 writes `{@T 0}` and records.lm2 holds the value). The run decides, and a failure there is first about those two groups.
+# Corrected on 23 December after mac-sonnet's run (SHARED-REFS-20261223.md): the text is made with Literal\arena_bytes_count\text, the lookups start at root,
+# and the pointer record is written and read through the record itself, (cast: (@@) cell). Not run: check_file only; the run is mac-sonnet's. Not verified
+# here: that the record's first word is its address (the run decides; builder.lm2:196 writes `{@T 0}`).
 SharedRef4:
     import: @layout
     return: int
@@ -25,22 +26,21 @@ SharedRef4:
         if: arena = 0 || Types\arena_to_int\start(arena) != 0
             return: 1
         source :@char "Root:\n    Source:\n        v :int 3\n    Holder:\n        cell :int 0\n"
-        bytes :@KernelLmx Graph\arena_bytes_parent_count\create(arena 0 Memory\text\measure(source))
+        bytes :@KernelLmx (cast: (@KernelLmx) Literal\arena_bytes_count\text(arena source Memory\text\measure(source)))
         if: bytes = 0
             return: 2
-        Memory\destination_source_count\copy((cast: (@) bytes\storage) source Memory\text\measure(source))
         root :@KernelLmx sys.fromLmx(arena bytes)
         if: root = 0
             return: 3
-        rootStruct :@KernelLmx SharedRef4\lookup\find(arena rootStruct "Root")
+        rootStruct :@KernelLmx SharedRef4\lookup\find(arena root "Root")
         if: rootStruct = 0
             return: 8
-        source :@KernelLmx SharedRef4\lookup\find(arena rootStruct "Source")
+        sourceStruct :@KernelLmx SharedRef4\lookup\find(arena rootStruct "Source")
         holder :@KernelLmx SharedRef4\lookup\find(arena rootStruct "Holder")
-        if: source = 0 || holder = 0
+        if: sourceStruct = 0 || holder = 0
             return: 9
         cells :@@ (cast: (@@) holder\storage)
-        cells[0] := (cast: (@) source)
+        cells[0] := (cast: (@) sourceStruct)
         text :@KernelLmx sys.toLmx(arena root)
         if: text = 0
             return: 4
@@ -86,18 +86,18 @@ SharedRef4:
         cell :@KernelLmx
         target :@KernelLmx
         return: int
-        # the value of a pointer place becomes the address of target: its first word (not verified here, see the header)
+        # the pointer record itself gets the address of target: its first word, written through the record (mac-sonnet's correction)
         set:
-            slots :@@ (cast: (@@) cell\storage)
+            slots :@@ (cast: (@@) cell)
             slots[0] := (cast: (@) target)
             return: 0
     ---
     read_target:
         cell :@KernelLmx
         return: @
-        # the address a pointer place holds: its first word (not verified here, see the header)
+        # the address the pointer record holds, read through the record itself (mac-sonnet's correction)
         address:
-            slots :@@ (cast: (@@) cell\storage)
+            slots :@@ (cast: (@@) cell)
             return: slots[0]
     ---
 end: SharedRef4

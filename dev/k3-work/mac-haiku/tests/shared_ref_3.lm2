@@ -14,8 +14,9 @@ include: "<stddef.h>"
 # What today's Writer does (read on 23 December, nothing run; the references are the code's own lines):
 # - The place prints as the decimal address of Parent, `owner :@lmx N_P` (printer.lm2:450-478): no name, no path.
 # - The parent link is not written: writer.lm2, graph_walk.lm2 and printer.lm2 never read `parent` for the text; the parent is set by sys.changeParent (records.lm2:162).
-# Not run: check_file only; the run is mac-sonnet's. Not verified here: the storage of a pointer record (`aim` and `read_target` write and read its
-# first word; builder.lm2:196 writes `{@T 0}` and records.lm2 holds the value). The run decides, and a failure there is first about those two groups.
+# Corrected on 23 December after mac-sonnet's run (SHARED-REFS-20261223.md): the text is made with Literal\arena_bytes_count\text, the lookups start at root,
+# and the pointer record is written and read through the record itself, (cast: (@@) cell). Not run: check_file only; the run is mac-sonnet's. Not verified
+# here: that the record's first word is its address (the run decides; builder.lm2:196 writes `{@T 0}`).
 SharedRef3:
     import: @layout
     return: int
@@ -24,14 +25,13 @@ SharedRef3:
         if: arena = 0 || Types\arena_to_int\start(arena) != 0
             return: 1
         source :@char "Root:\n    Parent:\n        Child:\n            owner :@Parent 0\n"
-        bytes :@KernelLmx Graph\arena_bytes_parent_count\create(arena 0 Memory\text\measure(source))
+        bytes :@KernelLmx (cast: (@KernelLmx) Literal\arena_bytes_count\text(arena source Memory\text\measure(source)))
         if: bytes = 0
             return: 2
-        Memory\destination_source_count\copy((cast: (@) bytes\storage) source Memory\text\measure(source))
         root :@KernelLmx sys.fromLmx(arena bytes)
         if: root = 0
             return: 3
-        rootStruct :@KernelLmx SharedRef3\lookup\find(arena rootStruct "Root")
+        rootStruct :@KernelLmx SharedRef3\lookup\find(arena root "Root")
         if: rootStruct = 0
             return: 8
         parentStruct :@KernelLmx SharedRef3\lookup\find(arena rootStruct "Parent")
@@ -86,18 +86,18 @@ SharedRef3:
         cell :@KernelLmx
         target :@KernelLmx
         return: int
-        # the value of a pointer place becomes the address of target: its first word (not verified here, see the header)
+        # the pointer record itself gets the address of target: its first word, written through the record (mac-sonnet's correction)
         set:
-            slots :@@ (cast: (@@) cell\storage)
+            slots :@@ (cast: (@@) cell)
             slots[0] := (cast: (@) target)
             return: 0
     ---
     read_target:
         cell :@KernelLmx
         return: @
-        # the address a pointer place holds: its first word (not verified here, see the header)
+        # the address the pointer record holds, read through the record itself (mac-sonnet's correction)
         address:
-            slots :@@ (cast: (@@) cell\storage)
+            slots :@@ (cast: (@@) cell)
             return: slots[0]
     ---
 end: SharedRef3

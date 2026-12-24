@@ -214,7 +214,7 @@ pointer_family	family/pointer_family.lm2	PointerFamily\run	0	the matrix of point
 pointer_control	control/pointer_control.lm2	PointerFamily\run	1	its control: one expected value changed, one line that names the cell
 double_family	family/double_family.lm2	DoubleFamily\run	0	the matrix of double: every operator and place, each cell against the value the books give (haiku)
 double_control	control/double_control.lm2	DoubleFamily\run	1	its control: one expected value changed, one line that names the cell
-int_pow	single/int_pow_L.lm2	Cell\run	refused:11	** of an int in a program without packages: numbers: the library is asked for by name
+int_pow	single/int_pow_L.lm2	Cell\run	0	** of written ints is folded: a value, no library
 element_list	element_list.lm2	ElementList\run	0	a written list of an Array of Structures held by value
 join_index	join_index.lm2	JoinIndexCheck\run	0	a join adds its rows to the made indexes of names and TYPE rows, which are not made again
 copy_address	copy_address.lm2	CopyAddressCheck\run	0	an address the copier does not place is carried as a number
@@ -394,7 +394,7 @@ platforms_asked	platforms_asked.lm2	PlatformsAsked\run	0	sys.translate asked by 
 const_table_call	const_table_call.lm2	ConstTableCallCheck\run	0	file-scope const table with a function name in a row (Clock ticks read by its C name), called through the table; syntax check only
 const_table_refused	const_table_refused.lm2	ConstTableRefusedCheck\run	15	file-scope const table with a string cell: refused 15 by name; the rule text is a placeholder until the form names it; syntax check only
 const_table_sum	const_table_sum.lm2	ConstTableSumCheck\run	0	file-scope const table of three numbers read in a loop by the L1 run, which returns 0 when the sum is right; L1 text, syntax check only (the form is not written yet)
-refused_rows_a	refused_rows_a.lm2	RefusedRowsA\run	0	15 refused rows that sys.translate answers as the tool does (number and words); the first that differs is named
+refused_rows_a	refused_rows_a.lm2	RefusedRowsA\run	0	13 refused rows that sys.translate answers as the tool does (number and words); the first that differs is named
 refused_rows_b	refused_rows_b.lm2	RefusedRowsB\run	0	15 refused rows that sys.translate answers as the tool does (number and words); the first that differs is named
 refused_rows_c	refused_rows_c.lm2	RefusedRowsC\run	0	15 refused rows that sys.translate answers as the tool does (number and words); the first that differs is named
 refused_rows_d	refused_rows_d.lm2	RefusedRowsD\run	0	10 refused rows that sys.translate answers as the tool does (number and words); the first that differs is named
@@ -534,9 +534,9 @@ post_open_wait	post_open_wait.lm2	PostOpenWait\turn	0	a program ends although th
 memory_returned	memory_returned.lm2	MemoryReturned\run	0	what a call by a letter takes is given back: 8000 walks and 1000 waits do not make the program grow; POSIX
 local_decimal	local_decimal.lm2	LocalDecimal\run	0	a local named decimal is an ordinary name
 type_word_input	type_word_input.lm2	WordInput\run	0	an input named short takes the positional actual
-path_through_root	../programs/path_through_root.lm2	PathThroughRoot\run	refused:15	a path through a pointer field of a Structure that has a method too, not written yet
+path_through_root	../programs/path_through_root.lm2	PathThroughRoot\run	0	a path through a pointer field of a Structure that has a method too
 linear_own	linear_own.lm2	LinearOwn\run	0	a method of the program named linear is called, not taken for the kernel's; the grouping of the notation stays (opus)
-root_through_own	../programs/root_through_own.lm2	RootThroughOwn\run	refused:15	a method of the Structure itself reads the path from its own name, not written yet
+root_through_own	../programs/root_through_own.lm2	RootThroughOwn\run	0	a method of the Structure itself reads and writes the path from its own name
 post_several	post_several.lm2	PostSeveral\turn	0	several asks in one post, every value to every answer; by the translator and by the interpreter
 decimal_places	decimal_places.lm2	DecimalPlaces\run	0	packages: numbers; op=, ++ and -- of a decimal place, the place computed once
 decimal_place_refused	decimal_place_refused.lm2	DecimalPlaceRefused\run	refused:11	int += decimal is refused: a decimal is not taken by a place that is not a decimal
@@ -561,7 +561,6 @@ post_main	post_main.lm2	PostMain\turn	0	a Thread whose Structure has CODE: its m
 post_main_fails	post_main_fails.lm2	PostMainFails\turn	0	the main algorithm of a Thread fails: the Thread stops, the program goes on
 decimal_int_sign	decimal_int_sign.lm2	DecimalIntSign\run	0	packages: numbers; a sign of an int and of a double stays C's where decimals are written, a decimal's is the library's
 power_signs	power_signs.lm2	PowerSigns\run	0	packages: numbers; ** with an int exponent of every machine number and of decimal
-power_exponent_refused	power_exponent_refused.lm2	PowerExponentRefused\run	refused:15	an exponent that is no int is not written yet
 bare_call	../programs/bare_call.lm2	BareCall\run	refused:11	a program names the kernel bare: not declared
 bare_path	../programs/bare_path.lm2	BarePath\run	refused:11	the same in a path
 bare_type	../programs/bare_type.lm2	BareType\run	refused:11	the same in a TYPE
@@ -571,7 +570,16 @@ root_for_forms	root_for_forms.lm2	RootFor\run	0	for: the step after continue, no
 root_until_none	root_until_none.lm2	RootNone\run	refused:11	until closes no block
 root_until_call	root_until_call.lm2	RootCall\run	refused:11	a call is not taken as a loop body
 bare_thread_path	../programs/bare_thread_path.lm2	BareThreadPath\run	refused:15	Thread is a TYPE of the language: the bare path to the kernel group is refused
-double_pow	single/double_dpow_L.lm2	Cell\run	refused:15	** with a floating exponent is not written yet
+power_fold	power_fold.lm2	PowerFold\run	0	packages: numbers; ** of written numbers folded, the fold and the run agree; **= of a place once
+power_fold_constants	power_fold_constants.lm2	PowerFoldConstants\run	0	** of written numbers needs no library
+power_real	power_real.lm2	PowerReal\run	0	packages: numbers; ** with a floating exponent: C pow, powf, powl
+root_until_fence	root_until_fence.lm2	RootFence\run	0	until: after a fenced block, with continue
+root_until_method	root_until_method.lm2	RootLoop\run	0	the body of a method ends in until
+door_turns	door_turns.lm2	DoorTurns\turn	0	documents of an agent at the boundary of the root's turn; the answer `Door.tell` of a post of a document
+double_pow	single/double_dpow_L.lm2	Cell\run	refused:11	** of doubles in a program without packages: numbers: the library is asked for by name
 control_calls_c04	single/control_calls_single_c04.lm2	ControlCalls\run	0	until: after an anonymous block
-control_calls_c20	single/control_calls_single_c20.lm2	ControlCalls\run	refused:11	until: after a statement closes no block (the body of a method as the loop comes next)
+control_calls_c20	single/control_calls_single_c20.lm2	ControlCalls\run	0	until: the body of a method is the loop
 control_calls_c21	single/control_calls_single_c21.lm2	ControlCalls\run	0	until: with continue in its block
+decimal_bare_operands	decimal_bare_operands.lm2	DecimalBareOperands\run	0	packages: numbers; a number as written beside a decimal is a decimal of its spelling, every sign, both sides
+power_exponent_refused	power_exponent_refused.lm2	PowerExponentRefused\run	refused:15	packages: numbers; ** with a decimal exponent is not written yet
+pointer_field_initial	pointer_field_initial.lm2	PointerFieldInitial\run	0	a pointer field with the address of a Model for its initial value

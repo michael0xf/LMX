@@ -1,0 +1,2 @@
+include_inside	include_inside.lm2	Words\run	0	an include: inside a module is written where the module is in the product
+include_unreached	include_unreached.lm2	Words\run	0	the include: of a module that is not reached is not written into the product

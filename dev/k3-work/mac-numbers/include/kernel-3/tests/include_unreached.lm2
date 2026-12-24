@@ -1,0 +1,13 @@
+include: "<stddef.h>"
+
+# the include: of a module that is not reached is not written
+Unreached:
+    include: "<ctype.h>"
+    return: int
+    look:
+        return: (cast: (int) (c.isdigit(48) = 0))
+
+Words:
+    return: int
+    run:
+        return: 0

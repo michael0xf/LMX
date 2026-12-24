@@ -1,7 +1,6 @@
 include: "<stddef.h>"
 include: "<decContext.h>"
 include: "<decQuad.h>"
-include: "<lmx_decquad.c>"
 
 # decimal, 5 of 5: a REFUSAL and no other check. `s :decimal a + b` on two places of decimal must be refused by the translator: the
 # expected outcome is the tool's refusal, exit 15 (refused:15), «no row for this sign and these TYPEs»: the rows are not written yet

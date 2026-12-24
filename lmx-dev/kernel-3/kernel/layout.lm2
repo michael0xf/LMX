@@ -940,6 +940,10 @@ immutable:
             # the group's automatic word (Walk state_auto_to_ref_lmx of_group), asked of every word of a method's text: found once for the group; 0 for a group with none
             automatic_known :int
             automatic :@KernelLmx
+            # whether the group declares a C alias, a `::` among its cells (walk.lm2 aliased asks it once for a level): 0 not asked, 1 none, 2 some; and the group's
+            # length when it was asked, for one that has grown since
+            colons :int
+            colons_length :size_t
         # the places of an owner that the groups below it NEED as hidden formals (the author, §558: «Операция получает те значения, которые действительно требуются её контракту»): a group needs the place of an
         # owner where a method of it names the place, or names a group (or a method) that needs it. The table of an owner is made as the groups are asked about: nodes are the Structures met, places the names
         # of the owner's places; for each node, words bit sets of places: masks the places that the names of a node itself give it (flags bit 1 says it was read), closure the places it needs together with all
@@ -1122,6 +1126,14 @@ immutable:
             piece_call_count :size_t
             # 1 where the piece just written names the graph pointer
             piece_graph :int
+            # the names the piece being written declares itself
+            piece_own :@@
+            piece_own_count :size_t
+            # a piece of this call returns: the writer's flag and result places, and the TYPE of its result (0: none)
+            piece_returns :int
+            piece_left :@KernelLmx
+            piece_value :@KernelLmx
+            piece_value_type :@KernelLmx
             # the transfers of the piece being written that leave it, the loops of its own that are open while they are gathered, and the inputs its pieces are handed to
             piece_leaves :@@
             piece_leave_count :size_t, piece_looped :size_t

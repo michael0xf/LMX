@@ -745,19 +745,21 @@ immutable:
             pointed:
                 depth@ := 0U
                 at :@@ slot
-                # the record of the cell at, filled for each cell the chain asks: its kind and its name, once per cell
-                asked :c.CellAsked sys.c\zero(c.CellAsked)
-                Graph\cell_asked\fill(arena at @asked)
-                while: asked\kind = Printer\field\frame
+                # an atom is told by its TYPE alone and a link of the chain by its name `@`: the kind is asked only of a cell so named, and most words are no chain
+                while: 1 = 1
+                    if: Records\value\type_of((cast: (@byte) at@)) = Types\arena_to_ref_lmx\name(arena)
+                        if: depth@ = 0U
+                            return: 0
+                        return: Names\arena_slot\lookup(arena at)
+                    label :@KernelLmx Names\arena_slot\lookup(arena at)
+                    if: label = 0 || Printer\arena_name_word\equals(arena label "@") = 0 || Printer\arena_place\field(arena at) != Printer\field\frame
+                        return: 0
                     body :@KernelLmx (cast: (@KernelLmx) at@)
-                    if: Printer\arena_name_word\equals(arena asked\name "@") = 0 || length(body) != 1U
+                    if: length(body) != 1U
                         return: 0
                     depth@ := depth@ + 1U
                     at := (cast: (@@) body\storage)
-                    Graph\cell_asked\fill(arena at @asked)
-                if: depth@ = 0U || asked\kind != Printer\field\atom
-                    return: 0
-                return: asked\name
+                return: 0
         ---
         arena_slot_to_size_t:
             arena :@KernelArena

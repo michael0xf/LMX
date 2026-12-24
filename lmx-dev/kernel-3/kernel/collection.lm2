@@ -132,8 +132,14 @@ immutable:
                         return: 1
                     roots :@KernelRootFields (cast: (@KernelRootFields) root\storage)
                     # the rows of the descriptions that this arena made itself: a row keeps its description, which `find` and `intern` answer
-                    if: state_value_ref_to_int\push(state (cast: (@) (roots\type_rows)@)) != 0
-                        return: 1
+                    # every row of the chain, not its head alone: a join appends the donor's rows at the TAIL, behind the sealed segment of the kernel's rows, which a
+                    # mark does not pass through
+                    row_of_type :@KernelLmx (cast: (@KernelLmx) (roots\type_rows)@)
+                    while: row_of_type != 0
+                        if: state_value_ref_to_int\push(state (cast: (@) row_of_type)) != 0
+                            return: 1
+                        row_link :@KernelLinkFields (cast: (@KernelLinkFields) row_of_type\storage)
+                        row_of_type := (cast: (@KernelLmx) (row_link\next)@)
                     if: state_value_ref_to_int\push(state, (roots\owner)@) != 0 || state_value_ref_to_int\push(state, (roots\thread)@) != 0 || state_value_ref_to_int\push(state, (roots\execution_roots)@) != 0 || state_value_ref_to_int\push(state thread) != 0
                         return: 1
                     # the current Thread is a root as well: a Thread of this arena that is current keeps its record while the collection runs

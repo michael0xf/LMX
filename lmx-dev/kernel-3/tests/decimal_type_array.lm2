@@ -1,0 +1,40 @@
+include: "<stddef.h>"
+include: "<string.h>"
+include: "<decContext.h>"
+include: "<decQuad.h>"
+
+# THE TYPE ALONE (opus, 24 December; haiku's tc_02): []decimal as an input, an element returned, a copy with its own elements; the program names the package (packages: numbers) and nothing of its C
+
+DecimalTypeArray:
+    import: @layout
+    return: int
+    is:
+        value :decimal
+        wanted :@char
+        return: int
+        run:
+            text :[64]char
+            c.decQuadToString((cast: (@c.decQuad) @value) @text[0])
+            return: (cast: (int) (c.strcmp(@text[0] wanted) = 0))
+    second:
+        values :[]decimal
+        return: decimal
+        run:
+            return: values[1]
+    run:
+        set :c.decContext sys.c\zero(c.decContext)
+        c.decContextDefault(@set c.DEC_INIT_DECQUAD)
+        x :decimal
+        c.decQuadFromString((cast: (@c.decQuad) @x) "0.5" @set)
+        row :[3]decimal
+        row[0] := x
+        c.decQuadFromString((cast: (@c.decQuad) @x) "1.5" @set)
+        row[1] := x
+        s :decimal DecimalTypeArray\second\run(row)
+        if: !DecimalTypeArray\is\run(s "1.5")
+            return: 1
+        copy :[]decimal row
+        copy[1] := row[0]
+        if: !DecimalTypeArray\is\run(row[1] "1.5") || !DecimalTypeArray\is\run(copy[1] "0.5") || length(copy) != 3
+            return: 2
+        return: 0

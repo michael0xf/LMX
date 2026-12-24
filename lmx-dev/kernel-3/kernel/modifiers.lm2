@@ -71,11 +71,23 @@ immutable:
             return: int
             # a modifier, which holds declarations
             modifier:
-                if: Printer\arena_name_word\equals(arena name "const") != 0 || Printer\arena_name_word\equals(arena name "context") != 0
+                # the length chooses which words the name is compared with, and never stands for a word: a word of a length that another has is one more line
+                if: name = 0 || Records\value\type_of((cast: (@byte) name)) != Types\arena_to_ref_lmx\characters(arena)
+                    return: 0
+                count :size_t length(name)
+                if: count = 5U && Memory\left_right_count\compare(name\storage "const" count) = 0
                     return: 1
-                if: Printer\arena_name_word\equals(arena name "required") != 0 || Printer\arena_name_word\equals(arena name "immutable") != 0
+                if: count = 6U && Memory\left_right_count\compare(name\storage "uninit" count) = 0
                     return: 1
-                return: (cast: (int) (Printer\arena_name_word\equals(arena name "independent") != 0 || Printer\arena_name_word\equals(arena name "uninit") != 0))
+                if: count = 7U && Memory\left_right_count\compare(name\storage "context" count) = 0
+                    return: 1
+                if: count = 8U && Memory\left_right_count\compare(name\storage "required" count) = 0
+                    return: 1
+                if: count = 9U && Memory\left_right_count\compare(name\storage "immutable" count) = 0
+                    return: 1
+                if: count = 11U && Memory\left_right_count\compare(name\storage "independent" count) = 0
+                    return: 1
+                return: 0
         ---
         # what a choice of a branch says (arena_owner_types_count_found_to_int branch)
         branches:

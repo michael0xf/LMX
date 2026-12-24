@@ -63,4 +63,138 @@ Power:
                     return: 1.0L / product
                 return: product
         ---
+        uint:
+            x :uint
+            n :int
+            return: uint
+            by:
+                left :uint (cast: (uint) n)
+                if: n < 0
+                    left := 0U - left
+                factor :uint x
+                product :uint 1U
+                while: left != 0U
+                    if: left % 2U = 1U
+                        product := product * factor
+                    factor := factor * factor
+                    left := left / 2U
+                if: n < 0
+                    return: 1U / product
+                return: product
+        ---
+        long:
+            x :long
+            n :int
+            return: long
+            by:
+                left :uint (cast: (uint) n)
+                if: n < 0
+                    left := 0U - left
+                factor :long x
+                product :long 1L
+                while: left != 0U
+                    if: left % 2U = 1U
+                        product := product * factor
+                    factor := factor * factor
+                    left := left / 2U
+                if: n < 0
+                    return: 1L / product
+                return: product
+        ---
+        ulong:
+            x :ulong
+            n :int
+            return: ulong
+            by:
+                left :uint (cast: (uint) n)
+                if: n < 0
+                    left := 0U - left
+                factor :ulong x
+                product :ulong 1UL
+                while: left != 0U
+                    if: left % 2U = 1U
+                        product := product * factor
+                    factor := factor * factor
+                    left := left / 2U
+                if: n < 0
+                    return: 1UL / product
+                return: product
+        ---
+        longlong:
+            x :longlong
+            n :int
+            return: longlong
+            by:
+                left :uint (cast: (uint) n)
+                if: n < 0
+                    left := 0U - left
+                factor :longlong x
+                product :longlong 1LL
+                while: left != 0U
+                    if: left % 2U = 1U
+                        product := product * factor
+                    factor := factor * factor
+                    left := left / 2U
+                if: n < 0
+                    return: 1LL / product
+                return: product
+        ---
+        ulonglong:
+            x :ulonglong
+            n :int
+            return: ulonglong
+            by:
+                left :uint (cast: (uint) n)
+                if: n < 0
+                    left := 0U - left
+                factor :ulonglong x
+                product :ulonglong 1ULL
+                while: left != 0U
+                    if: left % 2U = 1U
+                        product := product * factor
+                    factor := factor * factor
+                    left := left / 2U
+                if: n < 0
+                    return: 1ULL / product
+                return: product
+        ---
+        float:
+            x :float
+            n :int
+            return: float
+            by:
+                left :uint (cast: (uint) n)
+                if: n < 0
+                    left := 0U - left
+                factor :float x
+                product :float 1.0F
+                while: left != 0U
+                    if: left % 2U = 1U
+                        product := product * factor
+                    factor := factor * factor
+                    left := left / 2U
+                if: n < 0
+                    return: 1.0F / product
+                return: product
+        ---
+        decimal:
+            x :decimal
+            n :int
+            return: decimal
+            by:
+                left :uint (cast: (uint) n)
+                if: n < 0
+                    left := 0U - left
+                factor :decimal x
+                product :decimal 1
+                while: left != 0U
+                    if: left % 2U = 1U
+                        product := product * factor
+                    factor := factor * factor
+                    left := left / 2U
+                if: n < 0
+                    one :decimal 1
+                    return: one / product
+                return: product
+        ---
     ---

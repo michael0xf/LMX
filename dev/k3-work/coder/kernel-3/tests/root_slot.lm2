@@ -1,0 +1,14 @@
+# `\k := 9` changes the cell of the root itself; a method that reads it afterwards sees the new value (LMX_semantics :3694)
+k :int 5
+RootSlot:
+    import: @layout
+    return: int
+    run:
+        RootSlot\set()
+        if: RootSlot\seen() != 9
+            return: 1
+        return: 0
+    set:
+        \k := 9
+    seen:
+        return: k

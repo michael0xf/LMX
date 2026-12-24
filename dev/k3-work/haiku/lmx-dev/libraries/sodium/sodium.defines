@@ -6,8 +6,10 @@
 # HAVE_MADVISE (MADV_DONTDUMP). The linux row is NOT run here: this Mac is not linux. No row sets NATIVE_LITTLE_ENDIAN: one text for every machine.
 default.defines=-DCONFIGURED=1
 win.defines=-DCONFIGURED=1
-# Windows: the Winsock-free random source and the registry calls of libsodium need advapi32 (haiku, 24 December; Opus's order)
+# win (haiku, 24 December; Opus's order): RtlGenRandom (SystemFunction036) of advapi32, by advapi32.def beside this file (packages.sh takes a
+# library's .def beside the package as the link input); wincrypt.h is the empty include-win/wincrypt.h, because utils.c only includes it
 win.libraries=advapi32
+win.include=./include-win
 mac.defines=-DCONFIGURED=1 -DHAVE_MMAP=1 -DHAVE_MPROTECT=1 -DHAVE_MLOCK=1 -DHAVE_SYS_MMAN_H=1 -DHAVE_POSIX_MEMALIGN=1 -DHAVE_SYSCONF=1 -DHAVE_PTHREAD=1
 linux.defines=-DCONFIGURED=1 -DHAVE_MMAP=1 -DHAVE_MPROTECT=1 -DHAVE_MLOCK=1 -DHAVE_SYS_MMAN_H=1 -DHAVE_POSIX_MEMALIGN=1 -DHAVE_SYSCONF=1 -DHAVE_PTHREAD=1 -DHAVE_MADVISE=1
 # The include folders, in this order (`include` ADDS, so these are the rows of default for every platform): the package's own folders, ./ (beside

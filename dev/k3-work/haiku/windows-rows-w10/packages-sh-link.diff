@@ -1,0 +1,18 @@
+--- a/tools/lmx_dev/packages.sh
++++ b/tools/lmx_dev/packages.sh
+@@ -73,6 +73,7 @@
+             else
+                 for lib in $value; do
+                     case $lib in */*|*\\*) echo "$pw_def: a library is a name, not a path: $lib" >&2; return 2 ;; esac
++                    if [ -f "$pw_dir/$lib.def" ]; then printf 'link%s%s\n' "$TAB" "$pw_dir/$lib.def" >> "$pw_out" || return 2; continue; fi
+                     printf 'libraries%s%s\n' "$TAB" "$lib" >> "$pw_out" || return 2
+                 done
+             fi
+@@ -108,6 +109,7 @@
+             defines) CFLAGS="$CFLAGS $pa_value" ;;
+             include) CFLAGS="$CFLAGS -I$pa_value" ;;
+             libraries) LIBS="$LIBS -l$pa_value" ;;
++            link) LIBS="$LIBS $pa_value" ;;
+             source) LMX_CSOURCES="$LMX_CSOURCES $pa_value" ;;
+         esac
+     done < "$1"

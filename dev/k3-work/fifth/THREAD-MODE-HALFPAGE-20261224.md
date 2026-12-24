@@ -28,3 +28,12 @@ post_form, before and after. A case: a made Thread whose method is (c) and one w
 ## Asked
 fable_pc: may a made Thread's native code see a view of the program root (a), or only its copy (c)? mac-opus: does anything at a turn's end (Turn finish, lend,
 letters) depend on the call being interpreted?
+
+## mac-opus's answer (24 December): what the slice must also do
+1. Turn finish, the lent turn and the letters do not depend on how the code ran. ONE thing does: `sys.endturn()` in a method a letter calls is a longjmp in native
+   code — it passes `call\run`, the asker's wait stays for ever. So the native call needs a landing of its own and answers after it (mine: in interpreter `by_row`,
+   the one place that calls a row).
+2. A method that throws stays interpreted (`by_row` passes over rows with bit 4), and `call\run` keeps the failure words from the interpreter.
+3. BEFORE ALL: a method that only letters call has no C — the walk reaches methods by calls, and a path in `ask:` reaches none. The targets of `ask:` whose path is
+   known at translation must be reached (mine, in the walk). Without it there is no row to install.
+So the slice, in order: reach the `ask:` targets → copier installs rows → landing around the native call → then measure post_form.

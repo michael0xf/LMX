@@ -1,0 +1,54 @@
+include: "<stddef.h>"
+
+# OwnerDiag (haiku, 24 December 2026; a diagnostic for the owner case). The same three texts go through sys.fromLmx and sys.translate:
+# v0 a plain group; v1 the same with import: @layout; v2 the group of v1 that calls Outer\calc, a method one level under the root, which reads
+# the hidden place limit. For each text the program prints the count of errors, the length of the l1 and whether the read graph has a parent.
+# Nothing is decided here; the numbers are the result. Exit 0 when the three translations were asked.
+OwnerDiag:
+    import: @layout
+    Outer:
+        limit :int 50
+        return: int
+        calc:
+            return: limit
+    ---
+    return: int
+    run:
+        arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+        v0 :@char "Probe:\n    return: int\n    run:\n        return: 7\n"
+        v1 :@char "Probe:\n    import: @layout\n    return: int\n    run:\n        return: 7\n"
+        v2 :@char "Probe:\n    import: @layout\n    return: int\n    run:\n        return: Outer\\calc()\n"
+        t0 :@KernelLmx (cast: (@KernelLmx) Literal\arena_bytes_count\text(arena v0 Memory\text\measure(v0)))
+        g0 :@KernelLmx sys.fromLmx(arena t0)
+        if: g0 = 0
+            return: 2
+        m0 :@KernelLmx sys.translate(g0)
+        if: m0 = 0
+            return: 3
+        a0 :@SysTranslateFields (cast: (@SysTranslateFields) m0\storage)
+        Platform.text_code\line("v0 errors" (cast: (int) length(a0\errors)))
+        Platform.text_code\line("v0 l1 bytes" (cast: (int) length(a0\l1)))
+        Platform.text_code\line("v0 parent set" (cast: (int) (g0\parent != 0)))
+        t1 :@KernelLmx (cast: (@KernelLmx) Literal\arena_bytes_count\text(arena v1 Memory\text\measure(v1)))
+        g1 :@KernelLmx sys.fromLmx(arena t1)
+        if: g1 = 0
+            return: 2
+        m1 :@KernelLmx sys.translate(g1)
+        if: m1 = 0
+            return: 3
+        a1 :@SysTranslateFields (cast: (@SysTranslateFields) m1\storage)
+        Platform.text_code\line("v1 errors" (cast: (int) length(a1\errors)))
+        Platform.text_code\line("v1 l1 bytes" (cast: (int) length(a1\l1)))
+        Platform.text_code\line("v1 parent set" (cast: (int) (g1\parent != 0)))
+        t2 :@KernelLmx (cast: (@KernelLmx) Literal\arena_bytes_count\text(arena v2 Memory\text\measure(v2)))
+        g2 :@KernelLmx sys.fromLmx(arena t2)
+        if: g2 = 0
+            return: 2
+        m2 :@KernelLmx sys.translate(g2)
+        if: m2 = 0
+            return: 3
+        a2 :@SysTranslateFields (cast: (@SysTranslateFields) m2\storage)
+        Platform.text_code\line("v2 errors" (cast: (int) length(a2\errors)))
+        Platform.text_code\line("v2 l1 bytes" (cast: (int) length(a2\l1)))
+        Platform.text_code\line("v2 parent set" (cast: (int) (g2\parent != 0)))
+        return: 0

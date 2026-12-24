@@ -1,0 +1,18 @@
+# probe (haiku, for sonnet): kind assign, the receiver version: the same body handed to the receiver's @: body, its loop calls it
+Recv_assign:
+    import: @layout
+    return: int
+    Looper:
+        first :@int
+        @: body
+        run:
+            k :int 0
+            while: k < 3
+                k += 1
+                body()
+    ---
+    run:
+        total :int 0
+        Recv_assign\Looper\run: @total
+            total := total + 2
+        return: total

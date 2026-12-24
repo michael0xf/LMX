@@ -1,0 +1,27 @@
+# case	file	entry	expected	note
+plain_assign	plain_assign.lm2	Plain_assign\run	6	assignment := with a caller place, plain
+recv_assign	recv_assign.lm2	Recv_assign\run	6	assignment := with a caller place, receiver
+plain_plus_eq	plain_plus_eq.lm2	Plain_plus_eq\run	15	compound assignment +=, plain
+recv_plus_eq	recv_plus_eq.lm2	Recv_plus_eq\run	15	compound assignment +=, receiver
+plain_decl_init	plain_decl_init.lm2	Plain_decl_init\run	12	declaration with an initial value, then used, plain
+recv_decl_init	recv_decl_init.lm2	Recv_decl_init\run	12	declaration with an initial value, then used, receiver
+plain_decl_no_init	plain_decl_no_init.lm2	Plain_decl_no_init\run	12	declaration without a value, then assigned, plain
+recv_decl_no_init	recv_decl_no_init.lm2	Recv_decl_no_init\run	12	declaration without a value, then assigned, receiver
+plain_if_else	plain_if_else.lm2	Plain_if_else\run	9	if: with else:, plain
+recv_if_else	recv_if_else.lm2	Recv_if_else\run	9	if: with else:, receiver
+plain_nested_while	plain_nested_while.lm2	Plain_nested_while\run	6	nested while: inside the body, plain
+recv_nested_while	recv_nested_while.lm2	Recv_nested_while\run	6	nested while: inside the body, receiver
+plain_break	plain_break.lm2	Plain_break\run	8	break leaves the loop, plain
+recv_break	recv_break.lm2	Recv_break\run	8	break leaves the loop, receiver
+plain_continue	plain_continue.lm2	Plain_continue\run	3	continue skips the rest of a pass, plain
+recv_continue	recv_continue.lm2	Recv_continue\run	3	continue skips the rest of a pass, receiver
+plain_return_value	plain_return_value.lm2	Plain_return_value\run	8	return with a value from inside the body, plain
+recv_return_value	recv_return_value.lm2	Recv_return_value\run	8	return with a value from inside the body, receiver
+plain_call_with_body	plain_call_with_body.lm2	Plain_call_with_body\run	12	a call with a value inside the body (x := f(...), in the sum), plain
+recv_call_with_body	recv_call_with_body.lm2	Recv_call_with_body\run	12	a call with a value inside the body (x := f(...), in the sum), receiver
+plain_caller_array	plain_caller_array.lm2	Plain_caller_array\run	6	an array of the caller, read at a fixed index, plain
+recv_caller_array	recv_caller_array.lm2	Recv_caller_array\run	6	an array of the caller, read at a fixed index, receiver
+plain_pointer	plain_pointer.lm2	Plain_pointer\run	6	a pointer of the caller written through @, plain
+recv_pointer	recv_pointer.lm2	Recv_pointer\run	6	a pointer of the caller written through @, receiver
+plain_group_parens	plain_group_parens.lm2	Plain_group_parens\run	6	an expression in brackets, plain
+recv_group_parens	recv_group_parens.lm2	Recv_group_parens\run	6	an expression in brackets, receiver

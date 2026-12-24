@@ -1,0 +1,2 @@
+# case	file	entry	expected	note
+owner_diag	owner_diag.lm2	OwnerDiag\run	0	diagnostic: three texts through sys.fromLmx and sys.translate

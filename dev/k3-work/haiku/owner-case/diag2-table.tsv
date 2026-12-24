@@ -1,0 +1,2 @@
+# case	file	entry	expected	note
+owner_diag2	owner_diag2.lm2	OwnerDiag2\run	0	diagnostic: group without run; sljit form; live graph

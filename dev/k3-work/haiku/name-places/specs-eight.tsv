@@ -1,0 +1,9 @@
+file	text	label	X	allowed
+walk.lm2	number :@KernelLmx Names\arena_slot\lookup(arena slot)	T1	number	-1
+walk.lm2	word :@KernelLmx Names\arena_slot\lookup(arena slot)	T2	word	-1
+walk.lm2	word :@KernelLmx Names\arena_slot\lookup(arena cell)	T3	word	-1
+walk.lm2	header_head :@KernelLmx Writer\arena_name_colon_to_ref_lmx\text(arena Names\arena_slot\lookup(arena state\want_cell) 1)	T4	header_head	-1
+walk.lm2	name :@KernelLmx Names\arena_slot\lookup(arena slot)	T5	name	-1
+walk.lm2	element_name :@KernelLmx Names\arena_slot\lookup(arena operands)	T6	element_name	-1
+builder.lm2	first :@KernelLmx Names\arena_slot\lookup(arena parts)	T7	first	-1
+builder.lm2	source := Names\arena_slot\lookup(arena (cast: (@@) prefixed\storage))	T8	source	-1

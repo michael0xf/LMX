@@ -1,0 +1,11 @@
+# probe (haiku, for sonnet): kind group_parens, the plain version: the body in an ordinary while: loop of run
+Plain_group_parens:
+    import: @layout
+    return: int
+    run:
+        total :int 0
+        k :int 0
+        while: k < 3
+            k += 1
+            total := (total + 2)
+        return: total

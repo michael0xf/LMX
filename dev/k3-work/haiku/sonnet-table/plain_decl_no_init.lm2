@@ -1,0 +1,13 @@
+# probe (haiku, for sonnet): kind decl_no_init, the plain version: the body in an ordinary while: loop of run
+Plain_decl_no_init:
+    import: @layout
+    return: int
+    run:
+        total :int 0
+        k :int 0
+        while: k < 3
+            k += 1
+            local :int
+            local := 4
+            total += local
+        return: total

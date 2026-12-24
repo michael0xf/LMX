@@ -1,0 +1,11 @@
+# probe (haiku, for sonnet): kind plus_eq, the plain version: the body in an ordinary while: loop of run
+Plain_plus_eq:
+    import: @layout
+    return: int
+    run:
+        total :int 0
+        k :int 0
+        while: k < 3
+            k += 1
+            total += 5
+        return: total

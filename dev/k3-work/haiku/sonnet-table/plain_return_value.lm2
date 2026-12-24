@@ -1,0 +1,13 @@
+# probe (haiku, for sonnet): kind return_value, the plain version: the body in an ordinary while: loop of run
+Plain_return_value:
+    import: @layout
+    return: int
+    run:
+        total :int 0
+        k :int 0
+        while: k < 3
+            k += 1
+            total += 4
+            if: total >= 8
+                return: total
+        return: total

@@ -1,0 +1,36 @@
+include: "<stddef.h>"
+
+# OwnerThree (haiku, 24 December 2026; for fifth and opus). The method calc of Low (three levels under the root: Top, Mid, Low) reads the place
+# limit of its owner Low, and no argument carries it (a hidden place). The root calls calc first: it must give 7. Then the text Probe, read by
+# sys.fromLmx, calls the same method by its path, and sys.translate of Probe must give no error and an l1, which is printed on the program's line.
+# Exit: 0 all holds; 1 the root call is wrong; 2 the text is not read; 3 sys.translate gave no answer; 4 it gave errors or no l1.
+OwnerThree:
+    import: @layout
+    Top:
+        Mid:
+            Low:
+                limit :int 7
+                return: int
+                calc:
+                    return: limit
+            ---
+        ---
+    ---
+    return: int
+    run:
+        if: Top\Mid\Low\calc() != 7
+            return: 1
+        arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+        source :@char "Probe:\n    import: @layout\n    return: int\n    run:\n        return: Top\\Mid\\Low\\calc()\n"
+        text :@KernelLmx (cast: (@KernelLmx) Literal\arena_bytes_count\text(arena source Memory\text\measure(source)))
+        graph :@KernelLmx sys.fromLmx(arena text)
+        if: graph = 0
+            return: 2
+        made :@KernelLmx sys.translate(graph)
+        if: made = 0
+            return: 3
+        answer :@SysTranslateFields (cast: (@SysTranslateFields) made\storage)
+        if: length(answer\errors) != 0U || answer\l1 = 0
+            return: 4
+        Platform.text_count\line((cast: (@char) answer\l1\storage) length(answer\l1))
+        return: 0

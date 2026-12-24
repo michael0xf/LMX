@@ -1,0 +1,44 @@
+include: "<stddef.h>"
+
+# OwnerDiag2 (haiku, 24 December 2026; a second diagnostic). v3: a group without run, with a method of its own (the form of sljit_int's text);
+# v4: a group with a nested group and a method that takes its inputs as fields (the form of sljit_int's probe). Prints the errors, the l1 length
+# and whether the read graph has a parent, as owner_diag does. Exit 0 when the translations were asked.
+OwnerDiag2:
+    import: @layout
+    return: int
+    run:
+        arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+        v3 :@char "Probe:\n    return: int\n    bits:\n        return: 7\n"
+        v4 :@char "Probe:\n    g_bits:\n        int: a b\n        return: int\n        bits:\n            return: a + b\n"
+        t3 :@KernelLmx (cast: (@KernelLmx) Literal\arena_bytes_count\text(arena v3 Memory\text\measure(v3)))
+        g3 :@KernelLmx sys.fromLmx(arena t3)
+        if: g3 = 0
+            return: 2
+        m3 :@KernelLmx sys.translate(g3)
+        if: m3 = 0
+            return: 3
+        a3 :@SysTranslateFields (cast: (@SysTranslateFields) m3\storage)
+        Platform.text_code\line("v3 errors" (cast: (int) length(a3\errors)))
+        Platform.text_code\line("v3 l1 bytes" (cast: (int) length(a3\l1)))
+        Platform.text_code\line("v3 parent set" (cast: (int) (g3\parent != 0)))
+        t4 :@KernelLmx (cast: (@KernelLmx) Literal\arena_bytes_count\text(arena v4 Memory\text\measure(v4)))
+        g4 :@KernelLmx sys.fromLmx(arena t4)
+        if: g4 = 0
+            return: 2
+        m4 :@KernelLmx sys.translate(g4)
+        if: m4 = 0
+            return: 3
+        a4 :@SysTranslateFields (cast: (@SysTranslateFields) m4\storage)
+        Platform.text_code\line("v4 errors" (cast: (int) length(a4\errors)))
+        Platform.text_code\line("v4 l1 bytes" (cast: (int) length(a4\l1)))
+        Platform.text_code\line("v4 parent set" (cast: (int) (g4\parent != 0)))
+        live :@KernelLmx Thread\item_to_ref_lmx\graph(Thread\ref_lmx\current())
+        if: live = 0
+            return: 4
+        ml :@KernelLmx sys.translate(live)
+        if: ml = 0
+            return: 3
+        al :@SysTranslateFields (cast: (@SysTranslateFields) ml\storage)
+        Platform.text_code\line("live errors" (cast: (int) length(al\errors)))
+        Platform.text_code\line("live l1 bytes" (cast: (int) length(al\l1)))
+        return: 0

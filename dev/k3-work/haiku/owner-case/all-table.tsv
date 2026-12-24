@@ -1,0 +1,4 @@
+# case	file	entry	expected	note
+owner_one	owner_one.lm2	OwnerOne\run	0	method one level under the root reads a hidden place; the text calls it; the l1 names its owner
+owner_three	owner_three.lm2	OwnerThree\run	0	method three levels deep reads a hidden place; the text calls it; the l1 names its owner
+owner_diag	owner_diag.lm2	OwnerDiag\run	0	diagnostic: three texts through sys.fromLmx and sys.translate

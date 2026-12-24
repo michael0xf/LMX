@@ -1,0 +1,17 @@
+# probe (haiku, for sonnet): kind call_with_body, the plain version: the body in an ordinary while: loop of run
+Plain_call_with_body:
+    import: @layout
+    return: int
+    Helper:
+        x :int
+        return: int
+        run:
+            return: x * 2
+    ---
+    run:
+        total :int 0
+        k :int 0
+        while: k < 3
+            k += 1
+            total += Plain_call_with_body\Helper\run(2)
+        return: total

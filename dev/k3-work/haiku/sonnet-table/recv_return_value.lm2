@@ -1,0 +1,20 @@
+# probe (haiku, for sonnet): kind return_value, the receiver version: the same body handed to the receiver's @: body, its loop calls it
+Recv_return_value:
+    import: @layout
+    return: int
+    Looper:
+        first :@int
+        @: body
+        run:
+            k :int 0
+            while: k < 3
+                k += 1
+                body()
+    ---
+    run:
+        total :int 0
+        Recv_return_value\Looper\run: @total
+            total += 4
+            if: total >= 8
+                return: total
+        return: total

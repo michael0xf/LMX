@@ -1,0 +1,14 @@
+# probe (haiku, for sonnet): kind continue, the plain version: the body in an ordinary while: loop of run
+Plain_continue:
+    import: @layout
+    return: int
+    run:
+        total :int 0
+        k :int 0
+        while: k < 3
+            k += 1
+            total += 1
+            if: total < 5
+                continue
+            total += 10
+        return: total

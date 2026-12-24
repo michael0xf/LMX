@@ -1,0 +1,13 @@
+# probe (haiku, for sonnet): kind pointer, the plain version: the body in an ordinary while: loop of run
+Plain_pointer:
+    import: @layout
+    return: int
+    run:
+        total :int 0
+        k :int 0
+        pointer :@int
+        pointer := @total
+        while: k < 3
+            k += 1
+            pointer@ := pointer@ + 2
+        return: total

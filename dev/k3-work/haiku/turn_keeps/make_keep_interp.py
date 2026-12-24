@@ -18,7 +18,7 @@ def text_of(name, entry):
 def literal(text):
     return '"' + text.replace("\\", "\\\\").replace("\n", "\\n").replace('"', '\\"') + '"'
 
-PROGRAMS = [("keep_count.lm2", "KeepCount", "count"), ("keep_bare.lm2", "KeepBare", "bare")]
+PROGRAMS = [("keep_count.lm2", "KeepCount", "count"), ("keep_bare.lm2", "KeepBare", "bare"), ("keep_outer.lm2", "KeepOuter", "outer")]
 out = [
     'include: "<stddef.h>"',
     "",

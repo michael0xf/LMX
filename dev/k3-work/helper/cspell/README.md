@@ -32,7 +32,7 @@ A backquoted name takes the platform rule on the name without its backquotes; it
 - Names probe, Linux, C text of the final tool: `int lmwm_interface`, `lmwm_interface = (lmwm_interface + 1)`, `int lmwm_max`, `lmwm_max = (lmwm_max + 1)`, `if ((lmwm_max != 5) || (lmwm_interface != 3))`; no bare `max` or `interface` in the program part; the method `near` of a Structure that no group exports is written under its `l_` path name.
 - Layout records named `max` and `far` (`immutable: layout:`, the kernel's own form): `typedef struct lmwm_max lmwm_max;`, `struct lmwm_max { int n; };`, `struct lmwm_far { lmwm_max * link; };`, and the references `lmwm_max * m;`, `lmwm_far * x;`. Definitions and every reference agree.
 - Review by seven independent readers and two verifiers (read-only). Applied: backquoted platform words; the door rule for `c.` names as the base (a C99 `lmw_` name behind `c.` keeps the base's spelling); comments that described only C99 words; the Linux probe's header; the probes out of `tests/`. Not applied, with reasons: see the open points.
-- Full translation of every case of the tree with the final tool, compared with the base products of Opus's j167 run, the program part of each product: pending (see the note at the end).
+- Full translation of the 455 cases with the final tool, against the base products of Opus's j167 run, the program part of each product: see the note at the end.
 
 ## Not proven here
 
@@ -55,4 +55,12 @@ A backquoted name takes the platform rule on the name without its backquotes; it
 
 ## Full translation, note
 
-(pending: the count of the cases, the cases whose program part differs from the base, and whether each one has a platform word in its test source.)
+The 455 cases of the table, translated by the final tool and compared with the base products of Opus's j167 run; the program part of each product (the prototypes and the definitions of the case's own unit).
+
+- One product on each side: 426; none on either side (refused or n/a in both): 29; one side only: 0. The refusals are the same.
+- The program part is the same in 422 cases.
+- It differs in 4 cases:
+  - `physical`, `graph_tool_types`, `absent_places`: the same once `lmwm_` is taken out of both texts. Only names changed (`near` becomes `lmwm_near`).
+  - `l1_text`: 114 lines differ once `lmwm_` is taken out of both texts (76 added, 16 removed, 20 hunks). This case is the test of the kernel's own writer module (`L1TextCheck`, `kernel/l1_text.lm2`). The test calls that module's methods, so the translator emits the module's definitions that the test reaches after the test's first definition (in the base product, the `L1Text` definitions run from line 66551 to the end of the program part); they are part of the program part. The patch changed those methods: the new platform-word lists and the new calls of `spelled_prefix`. It is not a name in a user program. Its expected texts are checked by the acceptance run, not by translation alone.
+- So: after `lmwm_` is taken out of both texts, one case is left (`l1_text`), and what is left is the module's code, not names.
+- The cases that differ: `physical`, `graph_tool_types`, `absent_places`, `l1_text`. The per-case run folder was removed after the comparison; the names above are the whole list.

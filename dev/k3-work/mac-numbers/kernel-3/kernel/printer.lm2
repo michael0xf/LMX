@@ -362,7 +362,7 @@ immutable:
                     return
                 # a decimal is written by the way back of the one encoder (Numbers), the spelling that reads back to the same bytes; an infinity or no number is refused (no spelling reads as them)
                 if: Types\arena_type_to_int\bigint_cell(arena type) != 0
-                    Printer\state_value\bigint(state value)
+                    Printer\state_value\unbounded(state value)
                     return
                 if: Types\arena_type_to_int\decimal_cell(arena type) != 0
                     decimal_place :@char (cast: (@char) Memory\count_size\allocate(48U 1U))
@@ -458,7 +458,7 @@ immutable:
                     ---
                 Printer\state_value\suffix(state, (cast: (@byte) target))
             # a `bigint` by its digits, the spelling that reads back to it
-            bigint:
+            unbounded:
                 spelled_count :size_t 0U
                 spelled :@char Numbers\record_count_to_ref_char\spelled(value @spelled_count)
                 if: spelled = 0
@@ -491,7 +491,7 @@ immutable:
                 arena :@KernelArena state\arena
                 type_fields :@KernelTypeFields (cast: (@KernelTypeFields) type\storage)
                 if: Types\arena_type_to_int\bigint_cell(arena type) != 0
-                    Printer\state_value\bigint(state place)
+                    Printer\state_value\unbounded(state place)
                     return
                 if: Types\arena_type_to_int\decimal_cell(arena type) != 0
                     decimal_text :@char (cast: (@char) Memory\count_size\allocate(48U 1U))

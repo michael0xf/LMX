@@ -320,10 +320,10 @@ immutable:
                 if: uint32_slot = 0 || bigint_slot = 0
                     return: 1
                 roots\bigint_limbs := Types\arena_element_axes\intern(arena (cast: (@KernelLmx) uint32_slot@) axes)
-                roots\bigint := (cast: (@KernelLmx) bigint_slot@)
-                if: roots\bigint_limbs = 0 || roots\bigint = 0
+                roots\bigint_type := (cast: (@KernelLmx) bigint_slot@)
+                if: roots\bigint_limbs = 0 || roots\bigint_type = 0
                     return: 1
-                bigint_fields :@KernelTypeFields (cast: (@KernelTypeFields) roots\bigint\storage)
+                bigint_fields :@KernelTypeFields (cast: (@KernelTypeFields) roots\bigint_type\storage)
                 bigint_fields\family := Types\arena_to_ref_lmx\pointer(arena)
                 (bigint_fields\target)@ := roots\bigint_limbs
                 # this arena is complete here, and the arenas that are derived from it read it (the descriptors and their names) and never write it (CORE 7 #post-between-threads: «An `independent: immutable`
@@ -793,7 +793,7 @@ immutable:
                 if: Types\arena_type_to_ref_lmx\template_name(arena type) != 0
                     return: 0
                 # `bigint` has its own word, and where it is an element it ends the chain as a base does
-                bigint_type :@KernelLmx ((cast: (@KernelRootFields) canonical\root\storage))\bigint
+                bigint_type :@KernelLmx ((cast: (@KernelRootFields) canonical\root\storage))\bigint_type
                 if: type = bigint_type
                     return: 0
                 # the parts read off the descriptor chain, outermost first: a row of the axes of one Array
@@ -1045,7 +1045,7 @@ immutable:
                 if: type = 0
                     return: 0
                 roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
-                return: (cast: (int) (type = roots\bigint))
+                return: (cast: (int) (type = roots\bigint_type))
             # a scalar holds its value in its bytes: a primary of its own family, neither a Structure family nor a pointer;
             # name, void and the literal families have no bytes
             scalar:

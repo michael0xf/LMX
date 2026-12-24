@@ -47,6 +47,10 @@ the thunk of the name whose shape equals the classes of its actuals after the co
 
 To be measured over three programs: one with no `c.`, one that prints and never interprets (both byte for byte as today), one that interprets and calls.
 
+Measured first (c81693b3d, the Mac): a program calling strcmp, printf, snprintf, strstr, fflush directly is 4459185 bytes of C; the same calls through five
+hand-written wrapper METHODS 4464475: +5290 bytes, about 1.06 KB a wrapper (each with its module; a thunk without a Structure will be smaller). Translation
+7.0-7.1 s against 5.8-7.3 s for five runs: no difference beyond the spread.
+
 ## Two questions of the prototype
 
 * Two shapes that differ only in what C converts anyway (int and char actuals of printf): ONE row — after the default promotions they are the same shape; wider

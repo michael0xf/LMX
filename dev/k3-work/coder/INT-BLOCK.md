@@ -18,3 +18,17 @@ Cases: book e067 (`Object\int\count`, `limit - count` in a method), g023.
 ## Before code
 
 What the builder, the interpreter and `sys.toLmx` do with such a block today (the text must come back as `int: a := 1, b := 2`); tell mac-sonnet what the interpreter needs. Probe seen (23 December): the step `int` into the block works with a match of a frame headed by a TYPE word; the names inside are not declarations there.
+
+## What stands today (finder, 23 December)
+
+- Builder: a Frame headed by a TYPE stays the tree it was written as (builder.lm2:338-339; `settle` leaves it).
+- Walk: `block_declares` (walk.lm2:6163) reads such a block in CODE; no DATA read of its names.
+- Interpreter: `blocked:` declares each name of the block (interpreter.lm2:1724-1732).
+- Writer: writes it back as its line (writer.lm2:51-52, :306-307).
+- A dense Array with element names in address->name: nowhere (names.lm2 gives addresses of dense elements, no names).
+
+## Slice 1, the plan
+
+1. Builder: a DATA block headed by a TYPE whose every cell is `name := value` becomes one record, a dense `[n]T` in the block's place, and each element's address is bound to its name (Names\arena_address_record\bind). Blocks with a bare name (formals, `size_t: capacity count`) stay as they are, so the kernel's own C is unchanged.
+2. Walk: a step `T` on a path finds that record among the container's cells by its head word; the next step finds the element by its name; a bare name in a method the same.
+3. Writer / toLmx: the record comes back as `T: a := v, …` from the element names.

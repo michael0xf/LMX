@@ -1,1 +1,3 @@
-own_service	own_service.lm2	OwnService\run	0	a program with its own root Service beside the kernel Service takes its own
+own_service	own_service.lm2	OwnService\run	0	a program with its own Service inside its Structure
+own_thread	own_thread.lm2	OwnThread\run	0	a program with its own Service and Thread at the root: values, not the kernel
+root_service	root_service.lm2	RootService\run	8	a program whose Service stands at its root

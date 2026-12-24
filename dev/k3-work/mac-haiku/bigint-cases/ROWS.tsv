@@ -1,5 +1,5 @@
 # name	file	entry	expected exit	note
-# cases 1 to 3 of mac-numbers' list (24 December 2026); case 4 (a graph with bigint fields carried by a letter to another Thread, printed the same) is not written yet: no program-form letter example exists, the form is to be given by mac-opus or mac-numbers
+# cases 1 to 3 of mac-numbers' list (24 December 2026); case 4 is dropped by mac-numbers (no program form of a letter at hand). Exit 15 of cases 2 and 3: the refusal of an admission with no row of the conversion table for these TYPEs, as mac-numbers confirmed
 bigint_method_local	bigint_method_local.lm2	BigintMethodLocal\run	refused:15	a method declares x :bigint 5: a bigint is not written in the code of a method yet
-bigint_into_int	bigint_into_int.lm2	BigintIntoInt\run	refused:15	a data field of type bigint read into an int place (n :int Amounts\big): refused, never an address; exit 15 assumed as in case 1, the rule names no code here
-bigint_into_pointer	bigint_into_pointer.lm2	BigintIntoPointer\run	refused:15	a data field of type bigint read into a pointer place of uint32_t Arrays (p :@[]uint32_t Amounts\big): refused; exit 15 assumed as in case 1
+bigint_into_int	bigint_into_int.lm2	BigintIntoInt\run	refused:15	a data field of type bigint read into an int place (n :int Amounts\big): refused, never an address; no row of the conversion table for these TYPEs
+bigint_into_pointer	bigint_into_pointer.lm2	BigintIntoPointer\run	refused:15	a data field of type bigint read into a pointer place of uint32_t Arrays (p :@[]uint32_t Amounts\big): refused; no row of the conversion table for these TYPEs

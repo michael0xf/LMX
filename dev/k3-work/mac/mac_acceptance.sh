@@ -33,7 +33,7 @@ sed -e 's/ulimit -v \$((1212 \* 1024)) && //g' \
     -e 's|\*) echo "the out folder is to stand under.*|*) ;;|' \
     -e "s|^export TCC=.*|export TCC=$TCC|" \
     -e "s|^export TCC_LIBDIR=.*|export TCC_LIBDIR=$(dirname "$TCC")/../lib/tcc|" \
-    -e "s|^export CFLAGS LIBS\$|LIBS=; export CFLAGS LIBS|" \
+    -e "s|^export CFLAGS LIBS\$|CFLAGS=\"\$CFLAGS -DMAC_OS_X_VERSION_MIN_REQUIRED=110000\"; LIBS=; export CFLAGS LIBS|" \
     -e '/^sh "\$HERE\/win32_check\.sh"/,/"held_bytes=/c\
 true' \
     -e '/^result() {/s/; }$/; [ "$1" != PASS ] || find "$folder" -mindepth 1 -maxdepth 1 ! -name result.tsv -exec rm -rf {} +; }/' \

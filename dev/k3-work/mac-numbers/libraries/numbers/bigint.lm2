@@ -6,6 +6,7 @@ include: "<stddef.h>"
 BigInt:
     # written into a product only where a method here is reached
     include: "<lmx_bigint.c>"
+    import: @layout
     # the value of `count` words that lmx_bigint.c allocated: a new Array of the arena of this Thread; the block is freed
     words_count_to_bigint:
         words :@uint32_t

@@ -9255,21 +9255,7 @@ immutable:
                 digits :@KernelLmx Walk\state_slot_to_ref_lmx\written_digits(state cell)
                 if: digits = 0
                     return: 0
-                bytes :@char (cast: (@char) digits\storage)
-                count :size_t length(digits)
-                at :size_t 0U
-                if: count != 0U && bytes[0] = '-'
-                    at := 1U
-                if: at >= count || bytes[at] < '0' || bytes[at] > '9'
-                    return: 0
-                if: count - at > 2U && bytes[at] = '0' && (bytes[at + 1U] = 'x' || bytes[at + 1U] = 'X')
-                    at := at + 2U
-                    while: at < count && ((bytes[at] >= '0' && bytes[at] <= '9') || (bytes[at] >= 'a' && bytes[at] <= 'f') || (bytes[at] >= 'A' && bytes[at] <= 'F'))
-                        at := at + 1U
-                else:
-                    while: at < count && bytes[at] >= '0' && bytes[at] <= '9'
-                        at := at + 1U
-                return: (cast: (int) (at = count))
+                return: Walk\text_count_whole_to_int\numeral((cast: (@char) digits\storage) length(digits))
             open_operand:
                 arena :@KernelArena state\arena
                 if: Walk\state_slot_to_int\open_number(state slot) != 0 || Walk\state_slot_to_int\fold_number(state slot) != 0
@@ -9614,6 +9600,12 @@ immutable:
                 ending :int 0
                 counted :int Literal\text_count_radix_value_suffix\integer(text count @radix @digits @ending)
                 if: counted != 1
+                    # a whole number past the widest machine TYPE is a bigint, in a program that writes the word
+                    whole_roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
+                    if: whole_roots\bigint_written != 0 && Walk\text_count_whole_to_int\numeral(text count) != 0
+                        out\type := whole_roots\bigint_type
+                        state\rule := "a whole number past the widest machine TYPE is a bigint"
+                        return: 0
                     return: Walk\state_form_to_int\note(state "operand_integer")
                 out\type := Literal\arena_radix_value_suffix\target(arena radix digits ending)
                 state\rule := "an integer number is of the first TYPE of its suffix and radix that holds its value (C99 6.4.4.1)"
@@ -10297,6 +10289,11 @@ immutable:
                         if: Types\arena_type_to_int\decimal_cell(arena left\type) != 0 && Walk\state_slot_to_int\decimal_literal(state operands + 1U) = 1
                             right\type := left\type
                         if: Types\arena_type_to_int\decimal_cell(arena right\type) != 0 && Walk\state_slot_to_int\decimal_literal(state operands) = 1
+                            left\type := right\type
+                        # and a written whole number beside a bigint is a bigint of its own spelling
+                        if: Types\arena_type_to_int\bigint_cell(arena left\type) != 0 && Walk\state_slot_to_int\bigint_literal(state operands + 1U) != 0
+                            right\type := left\type
+                        if: Types\arena_type_to_int\bigint_cell(arena right\type) != 0 && Walk\state_slot_to_int\bigint_literal(state operands) != 0
                             left\type := right\type
                     if: kind = Operations\kinds\comparison
                         Walk\state_left_right_to_int\nulled(state left right)
@@ -14580,6 +14577,26 @@ immutable:
                     return: 0
                 return: read
         ---
+        text_count_whole_to_int:
+            bytes :@char
+            count :size_t
+            return: int
+            # whether the text is a whole number as written, with no suffix: digits (decimal or octal) or 0x and hex digits, a minus before them or not
+            numeral:
+                at :size_t 0U
+                if: count != 0U && bytes[0] = '-'
+                    at := 1U
+                if: at >= count || bytes[at] < '0' || bytes[at] > '9'
+                    return: 0
+                if: count - at > 2U && bytes[at] = '0' && (bytes[at + 1U] = 'x' || bytes[at + 1U] = 'X')
+                    at := at + 2U
+                    while: at < count && ((bytes[at] >= '0' && bytes[at] <= '9') || (bytes[at] >= 'a' && bytes[at] <= 'f') || (bytes[at] >= 'A' && bytes[at] <= 'F'))
+                        at := at + 1U
+                else:
+                    while: at < count && bytes[at] >= '0' && bytes[at] <= '9'
+                        at := at + 1U
+                return: (cast: (int) (at = count))
+        ---
         # THE SIGNS OF A `bigint` (mac-numbers, 24 December): each is a method of the library BigInt by its path, as the signs of a decimal are methods of Decimal. An int beside it and
         # a written whole number go to bigint first; no other TYPE has a common one with it
         state_operand_side_text_to_int:
@@ -14618,7 +14635,7 @@ immutable:
             text :@LowerText
             return: int
             # a sign between two: -1 where neither side is a bigint (the caller writes it), else what the writing answers
-            bigint:
+            two:
                 arena :@KernelArena state\arena
                 int: compound := 0, known := 0
                 if: Walk\lmx_text_to_int\among(name "+= -= *= /= %=") != 0
@@ -16620,7 +16637,7 @@ immutable:
                         return: 2
                     return: 0
                 if: signs_roots\bigint_written != 0
-                    bigint_two :int Walk\state_operands_name_text_to_int\bigint(state operands name text)
+                    bigint_two :int Walk\state_operands_name_text_to_int\two(state operands name text)
                     if: bigint_two >= 0
                         return: bigint_two
                 # `+= -= *= /=` of a decimal place is the library's method over the place's address, so the place is computed once

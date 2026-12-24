@@ -17,7 +17,11 @@ static inline int lmx_bigint_ctz(unsigned int x) { int n = 0; if (!x) return 32;
 #define __builtin_ctz lmx_bigint_ctz
 #endif
 
-#include <signal.h>
+/* cutils.h declares FALSE and TRUE as an enum where no macro of the names stands; a header of the system may have declared them already */
+#undef FALSE
+#undef TRUE
+#define FALSE 0
+#define TRUE 1
 #include "cutils.c"
 #include "libbf.c"
 /* libbf.c forbids the three by macros, so that all of its memory goes through the context's callback; the callback and the results below are those three */

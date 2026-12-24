@@ -22,3 +22,13 @@ has its rows by copying, and `bound` over the copied root is not needed for what
 
 **Next, if the order stands:** the count of copied bit-1 rows and of their paths that climb above the copied part; then the change in `carried` with a case:
 a bit-1 method copied into a made Thread, run there natively, reading its own owner's place.
+
+## Tried: PUT ASIDE (24 December). The exception does not fall away
+- With the bit-1 exception removed: 50 thread/post/ownership cases PASS, but a case of post_native_made's shape aborts (exit 134, three runs of three):
+  «the graph holds a skipped position where a value is read». The copied `through` (bit 1) now runs native, calls `peek`, which reads a place of the
+  MAKER's root that the copy does not hold. Walked, the same is a refusal by words. Without the letter to `through` the case passes.
+  (post_native_made itself passed with the change; why it does not abort too is not explained.)
+- So bit 1 may be carried only where the method's paths, and its callees', stay inside the copied part, or where an absent cell read by machine code is
+  a refusal by words. Neither is a few lines.
+- No case showing a bit-1 copy run native was found: a read of an own place, bare or by path, gives `takes` 3 (the hidden place, bit 2), which the call
+  by row refuses anyway.

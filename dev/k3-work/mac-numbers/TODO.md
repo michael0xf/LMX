@@ -75,3 +75,5 @@ to opus). The short way: form asked of fable_pc (mine to write, in tool.lm2); un
 row (opus adds it when told). One hash a step, cases as rows, calls on main before and after.
 Library: dev/k3-work/mac-numbers/lmx-dev/libraries/numbers (decimal.lm2: include inside `Decimal:`; goes to lmx-dev/libraries when opus
 takes it).
+
+packages: numbers shared (d7bb92a3d). Next: the signs (rows naming library methods by path); the recipe writers add `packages:` from one list when the library moves to lmx-dev/libraries/numbers.

@@ -336,3 +336,27 @@ sentence of the book). The check that shows it: `a :decimal 1.50` then `-a` at r
 the two must be the same number with the same exponent. No sentence of the book speaks of the zeros of a `decimal`
 by itself; :832 has «A `decimal` context additionally specifies exponent limits and quantization», so the exponent
 is part of what a decimal is.
+
+## The value of a `real`: a fixed cell, not an Array (24 Dec, evening; mac-numbers' question, dev/k3-work/mac-numbers/real/PAGE.md, b6b7c4a4f; D; nothing run)
+
+**Section 1 is corrected.** It put `real` beside `bigint` («Their length is not fixed, so a value is an ordinary
+Array»). That holds for `bigint` alone, whose length is the value's. The length of a `real` is fixed by its
+precision, and precision is the context's, not the value's (the book :836: «A `real` context can state precision …
+Context is explicitly reachable data or fixed profile configuration»). So:
+- **A `real` is a primitive of a fixed cell: 16 bytes, IEEE binary128,** whose 113 bits of mantissa are the profile's
+  setting; it takes `decimal`'s road whole (a system TYPE of the kernel with a cell the kernel prints itself,
+  alignment 8, opaque; the library's methods handed the address of a place); by value in calls, results and letters;
+  nothing for the collector. LibBF computes it (`bf_set_exp_bits(15)`, subnormals).
+- **One condition:** 113 bits, the 15 bits of exponent and the 16 bytes are ONE setting of the profile, data in one
+  place; the cell's size is read from that row. The number is mine (the author has seen it, not confirmed it). A
+  context that states another precision, when the language has a form for it, is another row with its own cell
+  (:830), or an Array where a precision is known only at run: decided that day.
+- mac-numbers' rows of conversions and common TYPE stand as written; no row with `decimal` until the author says.
+- **Opus's argument for the Array** («a cell fixed at 113 bits would need a second representation on the day a
+  context states another precision»), answered: another precision is another row with its own fixed cell; the 16-byte
+  one is untouched. Only a precision known at run alone would want an Array.
+- **`real` with `decimal`** (a consequence of the author's answer of 23 December on `decimal` with `double`): no
+  common TYPE; the rows of CONVERSION both ways exist, each rounded by the receiving TYPE (to nearest into 113 bits;
+  half even into 34 digits). mac-numbers' page had «no row» for the conversion; to be changed.
+- NaN is asked before `bf_cmp`: a comparison with a C counterpart keeps C's meaning (6.1).
+- The author is told of the 16-byte cell in one line; the 113 was put to him once and is not asked again.

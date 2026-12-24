@@ -1084,3 +1084,29 @@ nothing is read from the caller.
 **Cases, native and interpreted equal:** e121 gives 31; `x := 9` after the line leaves the caller's x; the line in an
 `if:` not taken with no `x` in the caller gives no error; the caller's place changed between the call and the line
 (17.3.3) and the local receives the changed value.
+
+**The author's answer to section 24 (24 December, in my chat, word for word):** «Разумеется это только кадр! Граф лежит
+как написан только бещ форматирования!! И все остальные: merge, import это только кадр! include это тоже кадр!
+(Проверь последнее -- нет ли противоречий)»
+**So reading (B), and wider:** the stored graph is what was written, without formatting. `copy`, `merge`, `import`
+and `include` are stored operations: the written cell stays, the result exists only in the frame of the consumer;
+nothing of a result goes into the graph, hangs on the cell or is kept beside it; an explicit graph path reads the
+written cell. examples' builder patch is dropped; e112 and e114 become cases whose reads go through a call. `import`
+as the kernel has it (a lookup through the cell at use) is right already.
+**The contradiction found on `include`:** one sentence in four places, html/LMX_grammar.en.md:1093 and its Russian
+twin, docs/spec/LMX_grammar.en.md:1114, docs/spec/LMX_semantics.en.md:216: «`include` inserts the named file into
+the current source … the name is a Structure of this text». His words of 16 December
+(LMX_blog/2026-12-16-dot-only-without-include.md) already had «вносит в namespace кастомную структуру». An `include`
+of a C header is no contradiction (the cell stays, the translator prints the directive). Proposed wording sent to
+mac-opus and shown to the author.
+
+## 26. The author's patch to his book, 6052fbc2d, read for changed rules (24 Dec, evening; asked by Opus)
+
+Every changed sentence of html/LMX_semantics.en.md (170 added, 48 removed) and of the guide (110, 35) against its
+old text. **One rule changed its meaning, the one decided today:** 7.6.1, «All operations use this common argument
+sequence … Placement and group count do not change the argument-matching algorithm» became «For ordinary calls the
+position of a form and the number of groups leave argument matching unchanged … Control forms take fields directly
+from the graph», with «Why can `if` omit these brackets?» and the guide's «What if the body is just one
+assignment?». The rest is wording, links, figures, examples. Two sentences left without a twin, neither a rule of
+its own: «the stream itself is not one expression»; «No universal type exists for every numeric spelling». Line
+numbers moved by up to 120: quotes of the book by line on my pages before this hour carry the old numbers.

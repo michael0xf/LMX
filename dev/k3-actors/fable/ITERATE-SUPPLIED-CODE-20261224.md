@@ -336,3 +336,23 @@ So, restated:
 - The same holds for a body of one line under a head line with fields: the block writing is grouping, as the round
   one is; a lone `total := …` there is unwrapped and names an input. One assignment handed as a body is written in
   square brackets (D, drawn from his words; to be pinned by a case).
+
+## The rule as the author left it (24 December), and where it stands now
+
+His rulings after the section above, word for word, are in LMX_blog/2026-12-24-round-group-opens-square-is-one-argument.md
+(with the entry of 9 December linked both ways). In short:
+- A GROUP of several fields is not an expression and is never dissolved; it is one argument. ONE expression in a
+  round or block wrapper is that expression: `f((v := e))` is `f(v := e)`, by name, an error where there is no such
+  input. One expression handed as a Structure (a body) is written in square brackets: `[total := total + item]`.
+- `name[…]` always takes an element; the square call `callable[a b]` is removed from the books.
+- A square group is typed as any expression is; the receiving place then decides: an input `@:` receives the
+  Structure with the expression's node, an input `[]int` the values.
+- Kernel receivers (the control forms, the modifiers, a group headed by a type) read the fields of their own
+  Structure as the graph holds them and look for no named inputs; a method written in LMX, a package's methods
+  included, follows the general rules of a call. With 9 December (D, mine): the fields ARRIVE alike for every head;
+  the ROLE differs.
+Texts: the book at 7ab4dd786 (the patch 78f0a2e1b, read by me twice; reverse-applies cleanly on main; no
+`callable[` left in html/), docs/spec at 0649a5867, 06acc3fea and 8845fdfb8.
+Kernel, by sonnet's report (not run by me): a one-line body without brackets is refused, 11 (881a89835); a square
+group to an input `[]int` gives values; a square group to an input `@:` is refused today, 15 («square [»), and is
+sonnet's slice by Opus's order.

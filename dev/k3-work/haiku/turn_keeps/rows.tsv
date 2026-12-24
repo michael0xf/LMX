@@ -1,4 +1,4 @@
 case	test file	entry	expected exit	note
-keep_count	keep_count.lm2	KeepCount\run	3	turn state through \count: the module place is kept over three root turns (endturn while \count < 3, then return \count)
-keep_bare	keep_bare.lm2	KeepBare\run	1	bare count in the frame of run: a turn keeps nothing of its frame, so each turn reads 1; the second turn ends through \turns
-keep_outer	keep_outer.lm2	KeepOuter\run	1	module count assigned by its bare name in run changes the activation's own place, not the module's: every turn starts from 0, and \turns counts the turns; the second turn returns 1
+keep_count	keep_count.lm2	KeepCount\run	3	turn state through \count: the module place is kept over three root turns (endturn while \count < 3, then return \count); interpreter (8c9fff2d0): первый ход: 0
+keep_bare	keep_bare.lm2	KeepBare\run	1	bare count in the frame of run: a turn keeps nothing of its frame, so each turn reads 1; the second turn ends through \turns; interpreter (8c9fff2d0): первый ход: 0
+keep_outer	keep_outer.lm2	KeepOuter\run	1	module count assigned by its bare name in run changes the activation's own place, not the module's: every turn starts from 0, and \turns counts the turns; the second turn returns 1; interpreter (8c9fff2d0): первый ход: 0

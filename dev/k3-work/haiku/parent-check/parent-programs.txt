@@ -1,0 +1,10 @@
+lmx-dev/kernel-3/tests/parser_set.lm2
+lmx-dev/kernel-3/tests/mail.lm2
+lmx-dev/kernel-3/tests/ownership.lm2
+lmx-dev/kernel-3/tests/callback.lm2
+lmx-dev/kernel-3/tests/parser_service.lm2
+lmx-dev/kernel-3/tests/thread.lm2
+lmx-dev/kernel-3/tests/executor.lm2
+lmx-dev/kernel-3/tests/modified_name.lm2
+lmx-dev/kernel-3/tests/immutable_read.lm2
+lmx-dev/kernel-3/tests/endturn_deep.lm2

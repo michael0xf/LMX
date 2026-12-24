@@ -1,0 +1,475 @@
+include: "<stddef.h>"
+
+# The parent check (haiku, 24 December 2026; Opus's request, the first check of share 1 of fifth, fable_pc's proposal). Over the graph that the
+# Builder makes of each source: for every Structure that has a parent (its KernelLmx parent is not 0), is it found among that parent's cells (its
+# storage, length places)? Every Structure that is not is printed with its name, the name of its parent, the name of the Structure that holds it in
+# the walk (the holder), the walk's again flag (1 where the walk met it before, so a second place holds it), and the kind that the walk gives it.
+# The kinds are only named, nothing is judged here:
+#   link or reference  the walk met the Structure before (again = 1)
+#   modifier block     the holder is a modifier word (Modifiers\arena_name_to_int\modifier: const, uninit, context, required, immutable, independent)
+#   fence anonymous    the holder is a Structure with no name, below the root (what the reader makes of a fence `---`)
+#   from an import     the holder or the Structure is named import
+#   other              none of these
+# The root is not counted as a Structure with a parent: it has none. Lists: lmx-dev/kernel-3/tests/parent-kernel.txt (the kernel's own sources,
+# kernel/*.lm2) and lmx-dev/kernel-3/tests/parent-programs.txt (the programs of the acceptance table with Threads and immutable: blocks). Each
+# line of a list is a path under the root; a line that starts with # is passed over. Each source is read as atoms_in_graph reads one
+# (Reader\arena_source_count\read), built (Builder\arena_root\graph), and walked by GraphWalk three times: count, collect the names, check.
+# Entries: ParentCells\kernel\run and ParentCells\programs\run (two cases). Exit: 0 where no Structure with a parent is outside its parent's
+# cells; 1 where one is (its line is printed); 2 where there is no root or no list; 3 where memory is short.
+ParentCells:
+    import: @layout
+    kernel:
+        return: int
+        run:
+            root :@char Platform\name\environment("LMX_KERNEL_TEST_ROOT")
+            if: root = 0
+                Platform\text\line("ParentCells: no root in LMX_KERNEL_TEST_ROOT")
+                return: 2
+            return: ParentCells\lists\run(root, "lmx-dev/kernel-3/tests/parent-kernel.txt", "kernel")
+    ---
+    programs:
+        return: int
+        run:
+            root :@char Platform\name\environment("LMX_KERNEL_TEST_ROOT")
+            if: root = 0
+                Platform\text\line("ParentCells: no root in LMX_KERNEL_TEST_ROOT")
+                return: 2
+            return: ParentCells\lists\run(root, "lmx-dev/kernel-3/tests/parent-programs.txt", "programs")
+    ---
+    # one list: its sources, one after another. The tally: 0 sources read; 1 refused by the Reader; 2 refused by the Builder; 3 Structures (the root
+    # not counted); 4 of them with a parent; 5 held by their parent; 6 without a parent; 7 to 11 mismatches by kind (link or reference, modifier
+    # block, fence anonymous, from an import, other); 12 mismatches in all
+    lists:
+        root :@char
+        listing :@char
+        label :@char
+        return: int
+        run:
+            count :size_t 0U
+            bytes :@char TestFile\root_path_out_count\read(root, listing, @count)
+            if: bytes = 0
+                Platform\text\line("ParentCells: no list under the root:")
+                Platform\text\line(listing)
+                return: 2
+            tally :@size_t (cast: (@size_t) Memory\count_size\allocate(16U, sizeof(size_t)))
+            if: tally = 0
+                return: 3
+            slot :size_t 0U
+            while: slot < 16U
+                tally[slot] := 0U
+                slot := slot + 1U
+            outcome :int 0
+            at :size_t 0U
+            while: at < count
+                stop :size_t at
+                while: stop < count && bytes[stop] != '\n'
+                    stop := stop + 1U
+                if: stop > at && bytes[at] != '#'
+                    path :@char (cast: (@char) Memory\count_size\allocate(stop - at + 1U, 1U))
+                    if: path = 0
+                        return: 3
+                    Memory\destination_source_count\copy(path, bytes + at, stop - at)
+                    path[stop - at] := 0
+                    verdict :int ParentCells\source\run(root, path, tally)
+                    Memory\address\free(path)
+                    if: verdict = 3
+                        return: 3
+                    if: verdict != 0
+                        outcome := 1
+                at := stop + 1U
+            Memory\address\free(bytes)
+            ParentCells\census\run(label, tally)
+            if: tally[12] != 0U
+                outcome := 1
+            return: outcome
+    ---
+    source:
+        root :@char
+        path :@char
+        tally :@size_t
+        return: int
+        run:
+            count :size_t 0U
+            text :@char TestFile\root_path_out_count\read(root, path, @count)
+            if: text = 0
+                Platform\text\line("ParentCells: a source is not under the root:")
+                Platform\text\line(path)
+                return: 2
+            own :@KernelArena Arena\chunk_size\create(4096U)
+            if: own = 0 || Types\arena_to_int\start(own) != 0
+                return: 3
+            document :@P0Document Reader\arena_source_count\read(own, text, count)
+            if: document = 0
+                return: 3
+            tally[0] := tally[0] + 1U
+            verdict :int 0
+            if: document\code != 0
+                tally[1] := tally[1] + 1U
+            else:
+                graph_root :@KernelLmx document\root
+                if: Builder\arena_root\graph(own, graph_root) != 0
+                    tally[2] := tally[2] + 1U
+                else:
+                    verdict := ParentCells\structures\run(own, graph_root, path, tally)
+            Document\document\close(document)
+            Arena\arena\release(own)
+            Memory\address\free(text)
+            return: verdict
+    ---
+    # one graph: the Structures are counted, their names collected, then each is checked against its parent
+    structures:
+        own :@KernelArena
+        root :@KernelLmx
+        path :@char
+        tally :@size_t
+        return: int
+        run:
+            total :size_t ParentCells\count\run(own, root)
+            if: total = 0U
+                return: 3
+            cells :@@ (cast: (@@) Memory\count_size\allocate(total + 1U, sizeof(@)))
+            names :@@ (cast: (@@) Memory\count_size\allocate(total + 1U, sizeof(@)))
+            holds :@@ (cast: (@@) Memory\count_size\allocate(total + 2U, sizeof(@)))
+            holds_names :@@ (cast: (@@) Memory\count_size\allocate(total + 2U, sizeof(@)))
+            if: cells = 0 || names = 0 || holds = 0 || holds_names = 0
+                return: 3
+            seen :size_t ParentCells\collect\run(own, root, cells, names, total + 1U)
+            if: seen = 0U
+                return: 3
+            return: ParentCells\report\run(own, root, path, tally, cells, names, seen, holds, holds_names, total + 2U)
+    ---
+    # the Structures of a walk: the root, and then each Structure that begins
+    count:
+        own :@KernelArena
+        root :@KernelLmx
+        return: size_t
+        run:
+            walk :@GraphWalkState GraphWalk\arena_structure\open(own, root)
+            if: walk = 0
+                return: 0U
+            n :size_t 0U
+            step :int GraphWalk\walk_to_int\step(walk)
+            while: step != GraphWalk\step\over && step != GraphWalk\step\short
+                if: step = GraphWalk\step\begin
+                    n := n + 1U
+                step := GraphWalk\walk_to_int\step(walk)
+            GraphWalk\walk\close(walk)
+            if: step = GraphWalk\step\short
+                return: 0U
+            return: n + 1U
+    ---
+    # the collected Structures: the root first (no name), then each Structure that begins, with its name as the walk gives it
+    collect:
+        own :@KernelArena
+        root :@KernelLmx
+        cells :@@
+        names :@@
+        room :size_t
+        return: size_t
+        run:
+            walk :@GraphWalkState GraphWalk\arena_structure\open(own, root)
+            if: walk = 0
+                return: 0U
+            cells[0] := root
+            names[0] := 0
+            at :size_t 1U
+            step :int GraphWalk\walk_to_int\step(walk)
+            while: step != GraphWalk\step\over && step != GraphWalk\step\short
+                if: step = GraphWalk\step\begin
+                    if: at >= room
+                        GraphWalk\walk\close(walk)
+                        return: 0U
+                    cells[at] := walk\place
+                    names[at] := walk\name
+                    at := at + 1U
+                step := GraphWalk\walk_to_int\step(walk)
+            GraphWalk\walk\close(walk)
+            if: step = GraphWalk\step\short
+                return: 0U
+            return: at
+    ---
+    # the index of a Structure among the collected ones; the number collected where it is not among them
+    index_of:
+        cells :@@
+        seen :size_t
+        wanted :@KernelLmx
+        return: size_t
+        run:
+            i :size_t 0U
+            while: i < seen
+                if: (cast: (@KernelLmx) cells[i]) = wanted
+                    return: i
+                i := i + 1U
+            return: seen
+    ---
+    # whether the Structure is among the cells of its parent (its storage, length places)
+    held:
+        parent :@KernelLmx
+        cell :@KernelLmx
+        return: int
+        run:
+            cells :@@ (cast: (@@) parent\storage)
+            i :size_t 0U
+            while: i < length(parent)
+                if: (cast: (@KernelLmx) cells[i]) = cell
+                    return: 1
+                i := i + 1U
+            return: 0
+    ---
+    # whether a name is import (6 bytes)
+    is_import:
+        name :@KernelLmx
+        return: int
+        run:
+            if: name = 0 || length(name) != 6U
+                return: 0
+            return: Memory\left_right_count\compare(name\storage, "import", 6U) = 0
+    ---
+    # the kind of a Structure that its parent does not hold, from the walk's facts only (see the header)
+    kind_of:
+        own :@KernelArena
+        again :int
+        holder_name :@KernelLmx
+        holder_is_root :int
+        cell_name :@KernelLmx
+        return: int
+        run:
+            if: again != 0
+                return: 0
+            if: holder_is_root = 0 && holder_name = 0
+                return: 2
+            if: holder_is_root = 0 && Modifiers\arena_name_to_int\modifier(own, holder_name) != 0
+                return: 1
+            if: ParentCells\is_import\run(holder_name) != 0 || ParentCells\is_import\run(cell_name) != 0
+                return: 3
+            return: 4
+    ---
+    kind_word:
+        kind :int
+        return: @char
+        run:
+            if: kind = 0
+                return: "link or reference"
+            if: kind = 1
+                return: "modifier block"
+            if: kind = 2
+                return: "fence anonymous"
+            if: kind = 3
+                return: "from an import"
+            return: "other"
+    ---
+    # the walk of one graph: the Structures that begin and their parents, with the tally of the list
+    report:
+        own :@KernelArena
+        root :@KernelLmx
+        path :@char
+        tally :@size_t
+        cells :@@
+        names :@@
+        seen :size_t
+        holds :@@
+        holds_names :@@
+        room :size_t
+        return: int
+        run:
+            walk :@GraphWalkState GraphWalk\arena_structure\open(own, root)
+            if: walk = 0
+                return: 3
+            # the negative control: with PARENT_CONTROL set, every Structure is checked against the root as if it were its parent, so the nested ones
+            # must come out as mismatches (the check can say no)
+            control :@char Platform\name\environment("PARENT_CONTROL")
+            holds[0] := root
+            holds_names[0] := 0
+            depth :size_t 1U
+            step :int GraphWalk\walk_to_int\step(walk)
+            while: step != GraphWalk\step\over && step != GraphWalk\step\short
+                if: step = GraphWalk\step\begin
+                    cell :@KernelLmx walk\place
+                    holder :@KernelLmx holds[depth - 1U]
+                    holder_name :@KernelLmx holds_names[depth - 1U]
+                    holder_is_root :int 0
+                    if: depth = 1U
+                        holder_is_root := 1
+                    tally[3] := tally[3] + 1U
+                    parent :@KernelLmx cell\parent
+                    if: control != 0
+                        parent := root
+                    if: parent = 0
+                        tally[6] := tally[6] + 1U
+                    else:
+                        tally[4] := tally[4] + 1U
+                        if: ParentCells\held\run(parent, cell) != 0
+                            tally[5] := tally[5] + 1U
+                        else:
+                            kind :int ParentCells\kind_of\run(own, walk\again, holder_name, holder_is_root, walk\name)
+                            tally[7U + (cast: (size_t) kind)] := tally[7U + (cast: (size_t) kind)] + 1U
+                            tally[12] := tally[12] + 1U
+                            ParentCells\line\run(path, cell, walk\name, parent, holder_name, holder_is_root, walk\again, kind, cells, names, seen, root)
+                    holds[depth] := cell
+                    holds_names[depth] := walk\name
+                    depth := depth + 1U
+                if: step = GraphWalk\step\end
+                    depth := depth - 1U
+                step := GraphWalk\walk_to_int\step(walk)
+            GraphWalk\walk\close(walk)
+            if: step = GraphWalk\step\short
+                return: 3
+            return: 0
+    ---
+    # the size of a name in a line (1 where the name is not written)
+    name_size:
+        name :@KernelLmx
+        return: size_t
+        run:
+            if: name = 0
+                return: 1U
+            return: length(name)
+    ---
+    # the length of a C string (up to its 0 byte)
+    literal_size:
+        source :@char
+        return: size_t
+        run:
+            i :size_t 0U
+            while: source[i] != 0
+                i := i + 1U
+            return: i
+    ---
+    # one line of a mismatch: its kind, the child, the parent's name, the holder, again, and the source
+    line:
+        path :@char
+        cell :@KernelLmx
+        child_name :@KernelLmx
+        parent :@KernelLmx
+        holder_name :@KernelLmx
+        holder_is_root :int
+        again :int
+        kind :int
+        cells :@@
+        names :@@
+        seen :size_t
+        root :@KernelLmx
+        return: int
+        run:
+            parent_index :size_t ParentCells\index_of\run(cells, seen, parent)
+            parent_name :@KernelLmx 0
+            if: parent_index < seen
+                parent_name := names[parent_index]
+            size :size_t 200U + ParentCells\name_size\run(child_name) + ParentCells\name_size\run(holder_name) + ParentCells\name_size\run(parent_name) + ParentCells\literal_size\run(path)
+            text :@char (cast: (@char) Memory\count_size\allocate(size, 1U))
+            if: text = 0
+                return: 3
+            at :size_t 0U
+            at := ParentCells\text_literal\run(text, at, "MISMATCH ")
+            at := ParentCells\text_literal\run(text, at, ParentCells\kind_word\run(kind))
+            at := ParentCells\text_literal\run(text, at, " | child ")
+            at := ParentCells\text_name\run(text, at, child_name)
+            at := ParentCells\text_literal\run(text, at, " | parent ")
+            if: parent_index = 0U
+                at := ParentCells\text_literal\run(text, at, "(root)")
+            else:
+                if: parent_index >= seen
+                    at := ParentCells\text_literal\run(text, at, "(not walked)")
+                else:
+                    at := ParentCells\text_name\run(text, at, parent_name)
+            at := ParentCells\text_literal\run(text, at, " | holder ")
+            if: holder_is_root != 0
+                at := ParentCells\text_literal\run(text, at, "(root)")
+            else:
+                at := ParentCells\text_name\run(text, at, holder_name)
+            at := ParentCells\text_literal\run(text, at, " | again ")
+            at := ParentCells\text_number\run(text, at, (cast: (size_t) again))
+            at := ParentCells\text_literal\run(text, at, " | ")
+            at := ParentCells\text_literal\run(text, at, path)
+            Platform\text_count\line(text, at)
+            Memory\address\free(text)
+            return: 0
+    ---
+    # the text of a line: each part is copied into the buffer at its place, and each returns the place after it
+    text_literal:
+        buffer :@char
+        at :size_t
+        source :@char
+        return: size_t
+        run:
+            i :size_t 0U
+            while: source[i] != 0
+                buffer[at + i] := source[i]
+                i := i + 1U
+            return: at + i
+    ---
+    text_name:
+        buffer :@char
+        at :size_t
+        name :@KernelLmx
+        return: size_t
+        run:
+            if: name = 0
+                buffer[at] := '-'
+                return: at + 1U
+            bytes :@char (cast: (@char) name\storage)
+            i :size_t 0U
+            while: i < length(name)
+                buffer[at + i] := bytes[i]
+                i := i + 1U
+            return: at + i
+    ---
+    text_number:
+        buffer :@char
+        at :size_t
+        value :size_t
+        return: size_t
+        run:
+            if: value = 0U
+                buffer[at] := '0'
+                return: at + 1U
+            digits :size_t 0U
+            v :size_t value
+            while: v > 0U
+                buffer[at + digits] := (cast: (char) (48U + v % 10U))
+                v := v / 10U
+                digits := digits + 1U
+            i :size_t 0U
+            while: i < digits / 2U
+                c :char buffer[at + i]
+                buffer[at + i] := buffer[at + digits - 1U - i]
+                buffer[at + digits - 1U - i] := c
+                i := i + 1U
+            return: at + digits
+    ---
+    # the census of one list: its label and each count
+    census:
+        label :@char
+        tally :@size_t
+        return: int
+        run:
+            Platform\text\line(label)
+            ParentCells\show\run(" sources read ", tally[0])
+            ParentCells\show\run(" refused by the Reader ", tally[1])
+            ParentCells\show\run(" refused by the Builder ", tally[2])
+            ParentCells\show\run(" Structures ", tally[3])
+            ParentCells\show\run(" with a parent ", tally[4])
+            ParentCells\show\run(" held by their parent ", tally[5])
+            ParentCells\show\run(" without a parent ", tally[6])
+            ParentCells\show\run(" mismatches: link or reference ", tally[7])
+            ParentCells\show\run(" mismatches: modifier block ", tally[8])
+            ParentCells\show\run(" mismatches: fence anonymous ", tally[9])
+            ParentCells\show\run(" mismatches: from an import ", tally[10])
+            ParentCells\show\run(" mismatches: other ", tally[11])
+            ParentCells\show\run(" mismatches in all ", tally[12])
+            return: 0
+    ---
+    show:
+        words :@char
+        value :size_t
+        return: int
+        run:
+            buffer :@char (cast: (@char) Memory\count_size\allocate(200U, 1U))
+            if: buffer = 0
+                return: 3
+            at :size_t 0U
+            at := ParentCells\text_literal\run(buffer, at, words)
+            at := ParentCells\text_number\run(buffer, at, value)
+            Platform\text_count\line(buffer, at)
+            Memory\address\free(buffer)
+            return: 0

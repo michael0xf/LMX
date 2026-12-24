@@ -5984,6 +5984,26 @@ immutable:
                         if: LowerOut\text_word_to_int\add(text " :@KernelLmx 0\n") != 0
                             return: 2
                         return: 0
+                    # a null pointer of the language's `@Thread` or `@Message` (the builder made the record): C holds it as `@KernelLmx`, with as many `@`
+                    under :@KernelLmx Records\value\type_of(Printer\arena_slot_to_ref_byte\recorded(arena slot))
+                    levels :size_t 0U
+                    while: under != 0 && Walk\arena_type_to_int\pointer(arena under) != 0
+                        under := Walk\arena_type_to_ref_lmx\target(arena under)
+                        levels := levels + 1U
+                    thread_of :@KernelTypeFields (cast: (@KernelTypeFields) (Types\arena_to_ref_lmx\thread_pointer(arena))\storage)
+                    message_of :@KernelTypeFields (cast: (@KernelTypeFields) (Types\arena_to_ref_lmx\message_pointer(arena))\storage)
+                    if: levels != 0U && ((cast: (@byte) under) = (cast: (@byte) (thread_of\target)@) || (cast: (@byte) under) = (cast: (@byte) (message_of\target)@))
+                        LowerOut\text_count_to_int\spaces(text indent)
+                        LowerOut\text_name_to_int\add(text name)
+                        if: LowerOut\text_word_to_int\add(text " :") != 0
+                            return: 2
+                        while: levels > 0U
+                            if: LowerOut\text_char_to_int\put(text '@') != 0
+                                return: 2
+                            levels := levels - 1U
+                        if: LowerOut\text_word_to_int\add(text "KernelLmx 0\n") != 0
+                            return: 2
+                        return: 0
                     spelled :@KernelLmx WalkText\arena_slot_to_lmx\item(arena slot)
                     if: spelled = 0
                         return: Walk\state_form_to_int\note(state "record_text")
@@ -6884,7 +6904,7 @@ immutable:
                 else:
                     if: held_kind != Printer\field\record
                         return: 2
-                    typed_part := Printer\arena_record_part_to_ref_lmx\text(arena Printer\arena_slot_to_ref_byte\recorded(arena state\want_cell) Printer\part\type 0U)
+                    typed_part := Walk\state_name_to_ref_lmx\c_word(state Printer\arena_record_part_to_ref_lmx\text(arena Printer\arena_slot_to_ref_byte\recorded(arena state\want_cell) Printer\part\type 0U))
                 if: typed_part = 0 || length(typed_part) = 0U
                     return: 2
                 if: Walk\state_name_to_ref_lmx\structure_typed(state typed_part) != 0

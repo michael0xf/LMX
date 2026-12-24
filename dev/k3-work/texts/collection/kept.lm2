@@ -1,0 +1,92 @@
+include: "<stdio.h>"
+include: "<stddef.h>"
+
+# what of a document stays alive after a collection: the records that a walk from the roots reaches, before and after a hundred of each step
+Kept:
+    import: @layout
+    live:
+        arena :@KernelArena
+        thread :@KernelLmx
+        return: size_t
+        count:
+            if: Collection\arena_thread\collect(arena thread) != 0
+                return: 0U
+            canonical :@KernelArena Types\arena_to_ref_KernelArena\canonical(arena)
+            scratch :@KernelArena Message\canonical_chunk_size\open(canonical 8192U)
+            none :@ 0
+            state :@KernelLmx Collection\arena_handed_count_scratch\reach(arena @none 0U scratch)
+            if: state = 0
+                return: 0U
+            context :@CollectionFields (cast: (@CollectionFields) state\storage)
+            visited :@KernelSet (cast: (@KernelSet) (context\visited)@)
+            reached :size_t visited\count
+            Ownership\arena\release(scratch)
+            return: reached
+    step:
+        arena :@KernelArena
+        thread :@KernelLmx
+        kind :int
+        return: int
+        once:
+            root :@KernelLmx Thread\item_to_ref_lmx\graph(thread)
+            source :@char "l:\n    return: int\n    run:\n        return: 1\nend: l\n"
+            wrong :@char "l:\n    run:\n        x :int (1\nend: l\n"
+            if: kind = 0
+                refusal :@P0Document 0
+                L1Graph\arena_bytes_count_refusal\read(arena source Memory\text\measure(source) @refusal)
+            if: kind = 1
+                value :@StaticValue (cast: (@StaticValue) Memory\count_size\allocate(1U sizeof(StaticValue)))
+                refused :@P0Document 0
+                graph :@KernelLmx L1Graph\arena_bytes_count_refusal\read(arena source Memory\text\measure(source) @refused)
+                group :@KernelLmx (cast: (@KernelLmx) ((cast: (@@) graph\storage))[0])
+                method :@KernelLmx (cast: (@KernelLmx) ((cast: (@@) group\storage))[length(group) - 1U])
+                graph\parent := root
+                rule :@char 0
+                Interpreter\arena_group_method_arguments_result_rule_to_int\run(arena group method 0 value @rule 0 0)
+                Memory\address\free(value)
+            if: kind = 9
+                Door\arena_root_source_count\answer(arena root source Memory\text\measure(source))
+            if: kind = 2
+                Door\arena_root_source_count\answer(arena root wrong Memory\text\measure(wrong))
+            if: kind = 3
+                Door\arena_name_record_words_line_column\document(arena 0 0 "words" 0U 0U)
+            if: kind = 4
+                Literal\arena_bytes_count\text(arena "words" 5U)
+            if: kind = 5
+                Graph\arena_parent_count\create(arena 0 2U)
+            if: kind = 6
+                made :@KernelLmx Graph\arena_parent_count\create(arena 0 1U)
+                ((cast: (@@) made\storage))[0] := (cast: (@) Graph\arena_parent_count\create(arena made 0U))
+                Names\arena_slot_bytes_count\bind(arena (cast: (@@) made\storage) "document" 8U)
+            if: kind = 7
+                shown :@KernelLmx Graph\arena_parent_count\create(arena 0 1U)
+                ((cast: (@@) shown\storage))[0] := (cast: (@) Graph\arena_parent_count\create(arena shown 0U))
+                Names\arena_slot_bytes_count\bind(arena (cast: (@@) shown\storage) "document" 8U)
+                Writer\arena_structure\text(arena shown)
+            return: 0
+    return: int
+    run:
+        thread :@KernelLmx Thread\ref_lmx\current()
+        arena :@KernelArena Thread\item_to_ref_KernelArena\arena(thread)
+        kind :int 0
+        while: kind < 3
+            part :int 0
+            while: part < 3
+                from :ulong Clock\ulong\now()
+                i :int 0
+                while: i < 60
+                    Kept\step\once(arena thread kind)
+                    if: Collection\arena_thread\collect(arena thread) != 0
+                        return: 1
+                    i := i + 1
+                chunks :size_t 0U
+                at :@KernelChunk arena\first
+                while: at != 0
+                    chunks := chunks + 1U
+                    at := at\next
+                spent :ulong (Clock\ulong\now() - from) / 60
+                c.printf("kind %d part %d: %lu ms a step, %zu chunks, live %zu\n" kind part spent chunks Kept\live\count(arena thread))
+                part := part + 1
+            kind := kind + 1
+        return: 0
+end: Kept

@@ -1,0 +1,1 @@
+array_pointer	../programs/array_pointer.lm2	ArrayPointer\run	0	a pointer to an Array is a pointer place: rebound by @u, another pointer and 0, copied into by an Array value, an input @[]int shares

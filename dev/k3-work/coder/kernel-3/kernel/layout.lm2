@@ -198,6 +198,10 @@ immutable:
             # what was read of the input and not yet given out: a block of 4096 bytes, from `from` to `held`
             block :@char
             from :size_t, held :size_t
+            # the name of the document that runs, or whose handler runs, 0 between them; 1 once a post of it waits for a value that the door gives out; how often `Door.tell` has told since
+            title :@KernelLmx
+            later :int
+            told :int
         # a `post:` that waits for the outcome of its call (kernel/exchange.lm2)
         ExchangeWait:
             next :@ExchangeWait
@@ -221,6 +225,9 @@ immutable:
             ahead :size_t
             # 1 since the boundary of the turn that made it: its letter has left
             sent :int
+            # the name of the document of an agent whose post it is, on the heap; 0 for a post of the program; and 1 where its answer is `Door.tell`: its outcome is given out by the door (kernel/door.lm2)
+            document :@char
+            door :int
         # a letter that leaves at the end of the turn, if the turn ends well (LMX_semantics 15.8.2), with the arena it stands in
         ExchangeLeaving:
             next :@ExchangeLeaving
@@ -278,6 +285,17 @@ immutable:
             # The sealing of the kernel cuts here (dev/k3-actors/fable/KERNEL-NAMES-AND-PROGRAM-NAMES-20261223.md, its end): the kernel's items in the sealed chain, the root and
             # the program's cells in the mutable one; nothing is sealed yet
             kernel_end :size_t
+            # the rows of the name relation made while the run was open are one segment of its chain, from rows_sealed (the newest of them) up to, not with, rows_older:
+            # the collector jumps it, so that its work does not grow with the kernel. 0: none (kernel/stub.lm2 program_to_ref_lmx read)
+            rows_sealed :@
+            rows_older :@
+            # the same two bounds in the chain of the native rows: the rows of the kernel's methods are bound inside the run too
+            natives_sealed :@
+            natives_older :@
+            # the tables over the name relation as the kernel's read left it, by address and by spelling: in the sealed chain, never written, never dropped; a table made
+            # later holds the program's rows alone and has one of them `under` it
+            kernel_names :@
+            kernel_spellings :@
             # the allocations the arena has served, a join that brought chunks among them; and, after a walk of the collector that ended well, that number and one:
             # while the two agree, nothing stands in the arena that the walk has not judged, and `collect` walks nothing (0: never walked)
             allocated :size_t
@@ -304,6 +322,9 @@ immutable:
             turn_ended :int
             # the open text door of the program (DoorInput, kernel/door.lm2); 0 till its first `Door\answered()`
             door :@
+            # where the rows of the catalogue are wanted (kernel/catalogue.lm2): the text they go to, 0 where nobody asks; and 1 where the walk is to go over the kernel's methods too, though their C stands ready
+            catalogue :@LowerText
+            catalogue_whole :int
             # the one of them that a constant is being counted for (Fold agreed): the widths of the operation are that platform's. 0 at every other time: this machine's
             counting :int
             # the capacity of the last chunk of the arena's own size that was taken from the heap, 0 before the first: what the next one doubles (kernel/arena.lm2). A
@@ -335,6 +356,8 @@ immutable:
         KernelNameIndex:
             slots :@@
             count :size_t, mask :size_t
+            # the table asked where this one does not hold the key: the kernel's, built once in the sealed chain; 0 where there is none
+            kernel_table :@
         KernelTypeIndex:
             heads :@size_t
             links :@size_t
@@ -1063,6 +1086,20 @@ immutable:
             protos :@LowerText
             # 1 once a method of the unit calls a supplied piece: the unit then declares the one signature of a piece
             piece_calls :int
+            # THE CALLER'S SIDE OF A PIECE (Walk state_slot_indent_text_to_int_piece): the statement being written; the actual of it that is a piece (0: none) and its number in the
+            # unit; the pieces written so far, each the text of a group of its own that the unit places after the methods
+            piece_statement :@@
+            piece_actuals :@@
+            piece_call_count :size_t
+            # 1 where the piece just written names the graph pointer
+            piece_graph :int
+            piece_texts :@@
+            piece_modules :@@
+            piece_count :size_t, piece_room :size_t
+            piece_names :@@
+            pieces_written :size_t
+            piece_types :@@
+            piece_name_count :size_t
             # the methods whose form the walk does not write: an Array (the seam opens it empty) that each such method is recorded in, the walk going on; 0 where none is kept
             refused :@KernelLmx
             # the branch of an `os:` Structure that the unit is built for (the interned name `win` or `linux`'s `default` where 0): the walk reads the cells of that branch as the cells of the level that holds the `os:`

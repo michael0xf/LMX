@@ -83,3 +83,7 @@ The record of (B): one `[n]T` record in the block's place, its cell named by the
 5. Name it: `Names\arena_address_record\bind(arena address record)` (names.lm2:56-70; a zero address is refused). Name back from an address: `Names\arena_address\lookup` (:21-27).
 
 The builder change cannot go alone: the kernel's three all-valued blocks move with it, so it is run only together with the readers.
+
+## The builder draft (24 December, 07:56) — do not lay
+
+`Builder\arena_block_index_to_int\dense` (builder.lm2, my folder): compiles, generations equal, but does NOT engage: `S: int: a := 7, b := 8` still reads through the tree, the product is the same size. Seen: with the call after `settled` it was never reached (`settled` answers 2 for such a block); moved before it, still no effect; prints at its exits never appeared, neither on the program nor while the kernel was generated. Next question: is `arena_structure\settle` run at all for such a block when the tool reads a program (builder.lm2:101 `step\declaring != 2 && step\declares != 0`; reader.lm2:763, :814).

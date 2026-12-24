@@ -290,7 +290,8 @@ immutable:
                 level :@KernelLmx structure
                 while: level != 0 && level\parent != 0
                     held_level :@ (cast: (@) level)
-                    if: UnitDeclarations\arena_slot_to_int\is_method(arena @held_level) != 0
+                    # a level that holds a method of its own is data, whatever result it declares: its fields are built here
+                    if: UnitDeclarations\arena_slot_to_int\is_method(arena @held_level) != 0 && Builder\arena_level_to_int\holds_method(arena level) = 0
                         return: 0
                     level := level\parent
                 inner :@@ (cast: (@@) over\storage)
@@ -327,6 +328,35 @@ immutable:
                     return: 1
                 slot@ := (cast: (@) record)
                 return: Names\arena_slot_record\rename(arena slot declared)
+        ---
+        char_to_int:
+            first :char
+            return: int
+            # 1 where a name that begins with first is a word of letters, not a sign
+            word:
+                return: (cast: (int) (first = '_' || (first >= 'a' && first <= 'z') || (first >= 'A' && first <= 'Z')))
+        ---
+        arena_level_to_int:
+            arena :@KernelArena
+            level :@KernelLmx
+            return: int
+            # 1 where a cell of level is a method: a Structure under a name (no statement block, no sign) that has a `return:` of its own
+            holds_method:
+                cells :@@ (cast: (@@) level\storage)
+                at :size_t 0U
+                while: at < length(level)
+                    if: Printer\arena_place\field(arena cells + at) = Printer\field\frame
+                        name :@KernelLmx Names\arena_slot\lookup(arena cells + at)
+                        if: name != 0 && length(name) != 0U && Builder\char_to_int\word(((cast: (@char) name\storage))[0]) != 0 && Walk\lmx_text_to_int\among(name "return if else while break continue throws throw catch post test os import") = 0
+                            child :@KernelLmx (cast: (@KernelLmx) (cells + at)@)
+                            inner :@@ (cast: (@@) child\storage)
+                            i :size_t 0U
+                            while: i < length(child)
+                                if: Printer\arena_place\field(arena inner + i) = Printer\field\frame && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena inner + i) "return") != 0
+                                    return: 1
+                                i := i + 1U
+                    at := at + 1U
+                return: 0
         ---
         arena_level_name_to_ref_lmx:
             arena :@KernelArena
@@ -434,6 +464,13 @@ immutable:
                     if: Records\value\type_of((cast: (@byte) slots[i])) != Types\arena_to_ref_lmx\structure(arena) || Builder\arena_name_to_int\coloned(arena Names\arena_slot\lookup(arena @slots[i])) = 0
                         i := i + 1U
                         continue
+                    # a block of determined values is built as the dense Array of them, each element bearing its name (the author, 23 December: LMX_blog/2026-12-23-declaration-with-a-number.md)
+                    built_dense :int Builder\arena_block_index_to_int\dense(arena structure i)
+                    if: built_dense = 2
+                        return: 1
+                    if: built_dense = 1
+                        i := i + 1U
+                        continue
                     # the single declaration `name :T value`: the Frame the colon names, read with the field before it
                     pair_status :int 0
                     pair :int Builder\arena_structure_index_status_to_int\settled(arena structure i @pair_status)
@@ -448,6 +485,71 @@ immutable:
                     # reading of Binding takes its NAMEs from it. `int: x 5`, with no :=, is no declaration with a value and is no longer made into the record x = 5
                     i := i + 1U
                 return: 0
+        ---
+        arena_block_index_to_int:
+            arena :@KernelArena
+            structure :@KernelLmx
+            i :size_t
+            return: int
+            # `int: a := 7, b := 8` of DATA with no methods, every value a written integer, becomes one `[n]int` in its place under the TYPE's word, the address of each element bearing its
+            # name; 0 where the block stays as written, 1 where it is built, 2 where memory is short
+            dense:
+                slots :@@ (cast: (@@) structure\storage)
+                label :@KernelLmx Names\arena_slot\lookup(arena slots + i)
+                if: label = 0 || length(label) < 2U || Records\value\type_of((cast: (@byte) label)) != Types\arena_to_ref_lmx\characters(arena) || ((cast: (@char) label\storage))[0] != ':'
+                    return: 0
+                word :@KernelLmx Names\arena_bytes_count\intern(arena (cast: (@char) label\storage) + 1U length(label) - 1U)
+                if: word = 0
+                    return: 2
+                element :@KernelLmx Literal\arena_spelled\system(arena (cast: (@char) word\storage))
+                if: element = 0 || Types\arena_type_to_int\integral(arena element) = 0
+                    return: 0
+                other :size_t 0U
+                while: other < length(structure)
+                    if: UnitDeclarations\arena_slot_to_int\is_method(arena slots + other) != 0
+                        return: 0
+                    other := other + 1U
+                block :@KernelLmx (cast: (@KernelLmx) slots[i])
+                count :size_t length(block)
+                if: count = 0U
+                    return: 0
+                pairs :@@ (cast: (@@) block\storage)
+                at :size_t 0U
+                while: at < count
+                    if: Records\value\type_of((cast: (@byte) pairs[at])) != Types\arena_to_ref_lmx\structure(arena) || Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena pairs + at) ":=") = 0
+                        return: 0
+                    pair :@KernelLmx (cast: (@KernelLmx) pairs[at])
+                    both :@@ (cast: (@@) pair\storage)
+                    if: length(pair) != 2U || Names\arena_slot\lookup(arena both) = 0 || Records\value\type_of((cast: (@byte) both[1])) != element
+                        return: 0
+                    at := at + 1U
+                type :@KernelLmx Builder\arena_element_count_to_ref_lmx\array(arena element 1U 0)
+                width :size_t Types\item\bytes(element)
+                if: type = 0 || width = 0U
+                    return: 2
+                values :@byte (cast: (@byte) Arena\arena_count_alignment\allocate(arena count * width sys.alignof(@)))
+                if: values = 0
+                    return: 2
+                at := 0U
+                while: at < count
+                    pair :@KernelLmx (cast: (@KernelLmx) pairs[at])
+                    both :@@ (cast: (@@) pair\storage)
+                    Memory\destination_source_count\copy(values + at * width (cast: (@byte) both[1]) width)
+                    at := at + 1U
+                record :@byte (cast: (@byte) Arrays\arena_description_parent_count_source\create(arena type 0 count (cast: (@) values)))
+                if: record = 0
+                    return: 2
+                made :@KernelLmx (cast: (@KernelLmx) record)
+                at := 0U
+                while: at < count
+                    pair :@KernelLmx (cast: (@KernelLmx) pairs[at])
+                    if: Names\arena_address_record\bind(arena (cast: (@byte) made\storage) + at * width Names\arena_slot\lookup(arena (cast: (@@) pair\storage))) != 0
+                        return: 2
+                    at := at + 1U
+                slots[i] := (cast: (@) record)
+                if: Names\arena_slot_record\rename(arena slots + i word) != 0
+                    return: 2
+                return: 1
         ---
         arena_head:
             arena :@KernelArena
@@ -474,6 +576,9 @@ immutable:
                 if: status = 0
                     return: 0
                 status@ := 0
+                # a head that already IS the description of a TYPE (bound at the start of a program, LMX_semantics :221) is its own answer
+                if: head != 0 && Records\value\type_of((cast: (@byte) head)) = Types\arena_to_ref_lmx\meta(arena)
+                    return: head
                 if: Records\value\type_of((cast: (@byte) head)) != Types\arena_to_ref_lmx\structure(arena)
                     return: Builder\arena_word\base(arena head)
                 if: length(head) = 0U
@@ -1418,6 +1523,9 @@ immutable:
                 if: declared = 0
                     return: colon
                 declared@ := name
+                # a TYPE cell that already is a description is handed on as it stands
+                if: Records\value\type_of((cast: (@byte) cells[1])) = Types\arena_to_ref_lmx\meta(arena)
+                    return: (cast: (@KernelLmx) cells[1])
                 written :@KernelLmx Names\arena_slot\lookup(arena @cells[1])
                 if: Records\value\type_of((cast: (@byte) cells[1])) = Types\arena_to_ref_lmx\name(arena) || (cast: (@) written) = cells[1]
                     return: written

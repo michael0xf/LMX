@@ -2,3 +2,4 @@
 # case	test file	entry	expected exit	note
 copy_path_inside	copy_path_inside.lm2	PostCopyInside\turn	0	(a) a pointer place written as a path into the copied part: the copy's own target; the maker's cell stays 6
 copy_path_outside	copy_path_outside.lm2	PostCopyOutside\turn	2	(b) a pointer place to a target outside the copied part: refused by words, the copy never answers (exit 2)
+copy_path_block	copy_path_block.lm2	PostCopyBlock\turn	0	a written pointer place first named in a block is the activation s

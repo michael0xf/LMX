@@ -144,8 +144,13 @@ immutable:
                     at :size_t 0U
                     while: at < length(here)
                         if: Printer\arena_place\field(arena cells + at) = Printer\field\declaration && Names\arena_slot\lookup(arena cells + at) = name
+                            before :size_t state\frame\used
                             if: Interpreter\state_slot_to_int\declared(state cells + at) != Interpreter\flows\next
                                 return: 0
+                            # the place is the declaration's, of the activation, not of the block that names it first: at the method's own level, so that a block
+                            # that is left does not take it away
+                            if: state\frame\used > before
+                                state\frame\level[state\frame\used - 1U] := 1
                             return: Interpreter\state_name_to_ref_ref\visible(state name)
                         at := at + 1U
                     here := here\parent
@@ -3653,6 +3658,8 @@ immutable:
                             # the method's own level, so that a block that is left does not take the place away
                             state\frame\level[state\frame\used - 1U] := 1
                             found := Interpreter\state_name_to_ref_ref\visible(state Names\arena_slot\lookup(arena slot))
+                    if: found = 0
+                        found := Interpreter\state_name_to_ref_ref\written_above(state Names\arena_slot\lookup(arena slot))
                     # a bare `success` that no place of the method has is the running Thread's own cell (book :3055), as the translator writes it: the Thread is the one
                     # whose turn runs
                     if: found = 0 && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena slot) "success") != 0

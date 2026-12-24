@@ -55,6 +55,8 @@ immutable:
             message :@KernelLmx
             thread_type :@KernelLmx
             thread_pointer :@KernelLmx
+            # the description of the TYPE `lmx`: a pointer whose target is the description of a Structure (LMX_semantics «the lmx description», the author 23 December)
+            lmx_pointer :@KernelLmx
             message_pointer :@KernelLmx
             absent_pointer :@KernelLmx
             pointer_array :@KernelLmx

@@ -22,10 +22,24 @@ def ask(m):
     return m[0] + "\n    dr_ask((void *) address, __func__);"
 s = re.sub(r"^static KernelLmx \* l_Names_arena_address_row_[A-Za-z_]+_[0-9a-f]+\(KernelArena \* arena, void \* address\)\n\{", ask, s, flags=re.M)
 assert asked >= 1, asked
+s, n = re.subn(r"^static int l_Names_arena_address_record_bind_[0-9a-f]+\(KernelArena \* arena, void \* address, KernelLmx \* record\)\n\{",
+               lambda m: m[0] + "\n    dr_bound((void *) address);", s, flags=re.M)
+assert n == 1, n
+# memory given out again at a dropped address holds a new thing: hooked at the arena's two allocators
+wrappers, hooked = "", 0
+def allocator(m):
+    global wrappers, hooked
+    name, args = m[1], m[2]
+    hooked += 1
+    wrappers += "\nstatic unsigned char * %s(%s)\n{\n    unsigned char *p = %s_inner(%s);\n    if (p != 0) dr_new(p, count);\n    return p;\n}\n" % (name, args, name, ", ".join(a.split()[-1] for a in args.split(",")))
+    return "static unsigned char * %s_inner(%s)\n{" % (name, args)
+s = re.sub(r"^static unsigned char \* (l_Arena_arena_count_alignment_(?:allocate|owner_behind)_[0-9a-f]+)\((KernelArena \* arena[^)]*)\)\n\{", allocator, s, flags=re.M)
+assert hooked == 2, hooked
 
-s = "#include <stdio.h>\n#include <stdlib.h>\n#include <stdint.h>\nstatic void dr_drop(void *key);\nstatic void dr_ask(void *key, const char *who);\n" + s + r"""
+s = "#include <stdio.h>\n#include <stdlib.h>\n#include <stdint.h>\nstatic void dr_drop(void *key);\nstatic void dr_ask(void *key, const char *who);\nstatic void dr_bound(void *key);\nstatic void dr_new(unsigned char *p, size_t count);\n" + s + r"""
 #define DR_ROOM (1 << 20)
 static void *dr_set[DR_ROOM];
+static char dr_gone[DR_ROOM];  /* 1: bound again, not a dropped address now */
 static long dr_dropped, dr_asked;
 static int dr_at(void *key) {
     unsigned long h = ((uintptr_t) key >> 3) * 2654435761u % DR_ROOM;
@@ -37,12 +51,29 @@ static void dr_drop(void *key) {
     int at = dr_at(key);
     if (dr_dropped == 0) atexit(dr_report);
     if (dr_set[at] == 0 && dr_dropped < DR_ROOM / 2) { dr_set[at] = key; dr_dropped++; }
+    dr_gone[at] = 0;
 }
+static void dr_new(unsigned char *p, size_t count) {
+    uintptr_t a;
+    if (dr_dropped == 0 || count > 65536) return;
+    for (a = (uintptr_t) p; a < (uintptr_t) p + count + 8; a += 8) { int at = dr_at((void *) a); if (dr_set[at] != 0) dr_gone[at] = 1; }
+}
+static void dr_bound(void *key) { int at = dr_at(key); if (dr_set[at] != 0) dr_gone[at] = 1; }
 static void dr_ask(void *key, const char *who) {
     if (getenv("DR_POKE") != 0 && dr_dropped != 0 && dr_asked == 0) dr_set[dr_at(key)] = key;
-    if (dr_set[dr_at(key)] != 0) {
-        if (dr_asked++ < 5) fprintf(stderr, "asked for a dropped row by %s\n", who);
+    if (dr_set[dr_at(key)] != 0 && !dr_gone[dr_at(key)]) {
+        if (dr_asked++ < 5) {
+            void **frame = (void **) __builtin_frame_address(0);
+            int up;
+            fprintf(stderr, "asked for a dropped row by %s at %p chain", who, key);
+            for (up = 0; up < 14 && frame != 0; up++) {
+                fprintf(stderr, " %lx", (unsigned long) frame[1]);
+                if ((void **) frame[0] <= frame) break;
+                frame = (void **) frame[0];
+            }
+            fprintf(stderr, "\n");
+        }
     }
 }
 """
-open(sys.argv[2], "w").write(s)
+open(sys.argv[2], "w").write(s + wrappers)

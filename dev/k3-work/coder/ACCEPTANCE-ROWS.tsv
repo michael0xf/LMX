@@ -29,3 +29,4 @@ block_defaults	block_defaults.lm2	BlockDefaults\run	0	two initializers of a bloc
 book_e067	book_e067.lm2	E067\run	0	book e067
 book_g023	book_g023.lm2	G023\run	0	book g023
 root_int_block	root_int_block.lm2	RootIntBlock\run	0	a path through a TYPE block and a bare name
+root_int_write	root_int_write.lm2	RootIntWrite\run	0	write into a name of a block

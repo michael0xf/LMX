@@ -8856,6 +8856,14 @@ immutable:
                     held_at :size_t 0U
                     Walk\state_holder_name_to_size_t\occurrence(state out\container above_word 0U 0 0 @held_in @held_at)
                     while: held_in = 0 && out\container != 0 && out\container\parent != 0
+                        # a name of a declaring block of the scope is held there too
+                        state\wanted := above_word
+                        state\found := 0
+                        in_block :c.NameHit sys.c\zero(c.NameHit)
+                        in_block\level := 2
+                        Walk\state_container_limit_into_to_int\scan(state out\container (cast: (size_t) -1) @in_block)
+                        if: in_block\hits != 0
+                            break
                         out\container := out\container\parent
                         Walk\state_holder_name_to_size_t\occurrence(state out\container above_word 0U 0 0 @held_in @held_at)
                     state\pathtype := 0

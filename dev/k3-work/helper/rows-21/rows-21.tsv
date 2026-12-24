@@ -5,11 +5,11 @@ catalogue_calls	catalogue_calls.lm2	CatalogueCalls\run	refused:15	uncovered row:
 catalogue_rows	catalogue_rows.lm2	CatalogueRows\run	refused:15	uncovered row: entry guessed from its root group; a form is not written yet: call_method run in the root of the file: the code of the root, R0 tool: exit 15
 conversion_memory	conversion_memory.lm2	ConversionMemoryCheck\run	0	uncovered row: entry guessed from its root group; tool: text: 0 bytes taken as stored, 3309957 written
 form_gate	form_gate.lm2	FormGate\run	run:2	uncovered row: entry guessed from its root group; tool: text: 0 bytes taken as stored, 3360287 written
-graph_copy_run	graph_copy_run.lm2	GraphCopyRun\run	refused:11	uncovered row: entry guessed from its root group; the name is not declared GraphBuilt in GraphCopyRun
+graph_copy_run	graph_copy_run.lm2	GraphCopyRun\run	refused:11	uncovered row: entry guessed from its root group; the name is not declared GraphBuilt in GraphCopyRun\run L1Unit prints the unit as the walk left it, without th
 graph_dump	graph_dump.lm2	GraphDump\run	refused:15	uncovered row: entry guessed from its root group; a form is not written yet: call_method run in the root of the file: the code of the root, R0 tool: exit 15
 graph_tool	graph_tool.lm2	GraphToolCheck\make	run:2	uncovered row: entry guessed from its root group; tool: text: 0 bytes taken as stored, 3424068 written
 immutable_frame_copy	immutable_frame_copy.lm2	ImmutableFrameCopy\run	run:83	uncovered row: entry guessed from its root group; tool: text: 0 bytes taken as stored, 3309435 written
-l1_unit_file	l1_unit_file.lm2	L1UnitFile\run	refused:11	uncovered row: entry guessed from its root group; the call leaves out an input that the method reads and that has no value taken in L1UnitFilerena_text_to_int\
+l1_unit_file	l1_unit_file.lm2	L1UnitFile\run	refused:11	uncovered row: entry guessed from its root group; the call leaves out an input that the method reads and that has no value taken in L1UnitFile\arena_text_to_int
 list_rows	list_rows.lm2	ListRows\run	refused:15	uncovered row: entry guessed from its root group; a form is not written yet: call_method run in the root of the file: the code of the root, R0 tool: exit 15
 orphan_carry	orphan_carry.lm2	OrphanCarryCheck\run	0	uncovered row: entry guessed from its root group; tool: text: 0 bytes taken as stored, 3312813 written
 orphan_print_after_adopt	orphan_print_after_adopt.lm2	OrphanPrintAfterAdoptCheck\run	0	uncovered row: entry guessed from its root group; tool: text: 0 bytes taken as stored, 3312029 written

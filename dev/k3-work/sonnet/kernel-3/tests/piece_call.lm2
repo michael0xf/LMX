@@ -59,6 +59,12 @@ PieceCall:
                     return
                 out@ := 2
     ---
+    xsum:
+        xs :[]int
+        return: int
+        run:
+            return: xs[0] + xs[1]
+    ---
     numbers:
         position :int 0
         return: int
@@ -155,6 +161,30 @@ PieceCall:
         PieceCall\receiver\twice((many += p1 + p2 + p3 + p4 + p5 + p6 + p7 + p8 + p9 + p10 + p11 + p12 + p13 + p14 + p15 + p16 + p17 + p18 + p19 + p20, many += 0))
         if: many != 420
             return: 14
+        # an Array and a pointer of the writer: elements, the length, the Array handed on
+        ar :[3]int
+        ar[0] := 1
+        ar[1] := 2
+        PieceCall\receiver\twice((ar[0] += 1, ar[1] += ar[0]))
+        if: ar[0] != 3 || ar[1] != 7
+            return: 15
+        one :int 1
+        p :@int @one
+        PieceCall\receiver\twice((p[0] += 1, p[0] += 1))
+        if: one != 5
+            return: 16
+        chars :[4]char "abc"
+        PieceCall\receiver\twice((chars[0] += 1, chars[1] := chars[0]))
+        if: (cast: (int) (chars[1])) != 99
+            return: 17
+        sized :int 0
+        PieceCall\receiver\twice((sized += (cast: (int) (length(ar))), ar[2] := 0))
+        if: sized != 6
+            return: 18
+        summed :int 0
+        PieceCall\receiver\twice((summed += PieceCall\xsum\run(ar), summed += 0))
+        if: summed != 20
+            return: 19
         # `return` in a supplied body leaves the method the body is written in
         if: PieceCall\leaving\with_value\run() != 102
             return: 11

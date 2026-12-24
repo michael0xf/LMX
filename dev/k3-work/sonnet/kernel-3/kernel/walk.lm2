@@ -10695,6 +10695,9 @@ immutable:
                     Memory\address\free(c_name)
                     if: LowerOut\text_count_to_int\spaces(before indent) != 0 || LowerOut\text_word_to_int\add(before "lm_rp") != 0 || LowerOut\text_number_to_int\write(before number) != 0 || LowerOut\text_word_to_int\add(before "\\context := (cast: (@) @lm_cx") != 0 || LowerOut\text_number_to_int\write(before number) != 0 || LowerOut\text_word_to_int\add(before ")\n") != 0
                         return: 2
+                    # the method that hands the pointer to the graph to a piece reads it
+                    if: state\piece_graph != 0 && Walk\state_to_int\reading(state) != 0
+                        return: 2
                     if: state\piece_graph != 0
                         if: LowerOut\text_count_to_int\spaces(before indent) != 0 || LowerOut\text_word_to_int\add(before "lm_cp") != 0 || LowerOut\text_number_to_int\write(before number) != 0 || LowerOut\text_word_to_int\add(before "\\a") != 0 || LowerOut\text_number_to_int\write(before count) != 0 || LowerOut\text_word_to_int\add(before " := (cast: (@) lm0_graph)\n") != 0
                             return: 2
@@ -10990,6 +10993,16 @@ immutable:
                         if: (cast: (@byte) state\piece_own[declared_at]) = (cast: (@byte) name)
                             return: 0
                         declared_at := declared_at + 1U
+                # `name[i]` is read as a Frame headed `name[`: it names the place name
+                if: name != 0 && (kind = Printer\field\frame || kind = Printer\field\square) && length(name) > 1U
+                    head_bytes :@char (cast: (@char) name\storage)
+                    if: head_bytes[length(name) - 1U] = '['
+                        indexed :@KernelLmx Names\arena_bytes_count\intern(arena head_bytes length(name) - 1U)
+                        if: indexed != 0 && Walk\state_scope_to_int\scoped(state indexed) != 0
+                            indexed_type :@KernelLmx state\found
+                            indexed_kept :int Walk\state_name_to_int_piece\add(state indexed indexed_type)
+                            if: indexed_kept != 0
+                                return: indexed_kept
                 if: name != 0 && kind = Printer\field\atom && declared_name != 0 && (cast: (@byte) name) = (cast: (@byte) declared_name)
                     own :int Walk\state_name_to_int_piece\add(state name 0)
                     if: own != 0
@@ -10997,14 +11010,11 @@ immutable:
                 else:
                     if: name != 0 && kind = Printer\field\atom && Walk\state_scope_to_int\scoped(state name) != 0
                         type :@KernelLmx state\found
-                        if: Walk\arena_type_to_int\array(arena type) != 0 && Walk\arena_type_to_int\pointer(arena type) = 0
-                            state\wanted := name
-                            return: Walk\state_form_to_int\note(state "a piece that names an Array of its caller (slice 1)")
                         kept_name :int Walk\state_name_to_int_piece\add(state name type)
                         if: kept_name != 0
                             return: kept_name
                 # a declaration in a piece is the piece's own, as one in the body of a loop is the body's; what it is given may name places of the caller
-                if: kind = Printer\field\frame || kind = Printer\field\group || kind = Printer\field\declaration
+                if: kind = Printer\field\frame || kind = Printer\field\group || kind = Printer\field\declaration || kind = Printer\field\square
                     holder :@KernelLmx (cast: (@KernelLmx) slot@)
                     if: holder != 0 && depth < 40U
                         cells :@@ (cast: (@@) holder\storage)

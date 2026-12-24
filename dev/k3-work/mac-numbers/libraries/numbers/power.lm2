@@ -5,6 +5,8 @@ include: "<stddef.h>"
 # is 1 divided by the power of -n with the TYPE's own `/`, so `2 ** -2` is 0 for `int`; `0 ** 0` is 1, no factors.
 # The magnitude of n is held unsigned: the lowest `int` has one too. A branch of `case` for each TYPE.
 Power:
+    # written into a product only where a method here is reached
+    include: "<math.h>"
     case:
         int:
             x :int
@@ -268,4 +270,44 @@ Power:
         return: decimal
         run:
             at@ := Power\case\decimal\by(at@ n)
+            return: at@
+    # a floating exponent is C's pow, in the TYPE of the expression
+    float_real:
+        x :float
+        e :float
+        return: float
+        run:
+            return: c.powf(x e)
+    float_real_into:
+        at :@float
+        e :float
+        return: float
+        run:
+            at@ := c.powf(at@ e)
+            return: at@
+    double_real:
+        x :double
+        e :double
+        return: double
+        run:
+            return: c.pow(x e)
+    double_real_into:
+        at :@double
+        e :double
+        return: double
+        run:
+            at@ := c.pow(at@ e)
+            return: at@
+    ldouble_real:
+        x :ldouble
+        e :ldouble
+        return: ldouble
+        run:
+            return: c.powl(x e)
+    ldouble_real_into:
+        at :@ldouble
+        e :ldouble
+        return: ldouble
+        run:
+            at@ := c.powl(at@ e)
             return: at@

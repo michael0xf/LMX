@@ -203,6 +203,14 @@ immutable:
                     if: Walk\arena_type_to_int\number(arena left) = 0 && Types\arena_type_to_int\decimal_cell(arena left) = 0
                         answer\rule := "the base of ** is a number"
                         return: 1
+                    # a floating exponent: C's pow in the floating TYPE of the two
+                    if: Walk\arena_type_to_int\number(arena right) != 0 && Walk\arena_type_to_int\integral(arena right) = 0
+                        if: Types\arena_type_to_int\decimal_cell(arena left) != 0
+                            answer\rule := "a power of a decimal with a fractional exponent"
+                            return: 2
+                        answer\rule := "** with a floating exponent is C's pow in the floating TYPE of the two"
+                        answer\result := Static\arena_left_right_to_ref_lmx\arithmetic(arena Walk\arena_type_to_ref_lmx\promoted(arena left) Walk\arena_type_to_ref_lmx\promoted(arena right))
+                        return: 0
                     if: Walk\arena_type_to_int\number(arena right) = 0 || Walk\arena_type_to_ref_lmx\promoted(arena right) != Types\arena_to_ref_lmx\integer(arena)
                         answer\rule := "a power with an exponent that is no int"
                         return: 2

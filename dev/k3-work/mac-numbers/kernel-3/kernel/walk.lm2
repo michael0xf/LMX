@@ -13907,7 +13907,38 @@ immutable:
                         state\wanted := name
                         return: Walk\state_form_to_int\note(state "a power of this TYPE")
                     power_method :@KernelLmx 0
-                    if: compound != 0
+                    # a floating exponent is C's pow (the groups `<T>_real` of the library), of the TYPE of the expression, or of the place in `**=`
+                    exponent_cell :@WalkType Walk\state_to_ref_type\cell(state)
+                    if: exponent_cell = 0
+                        return: 2
+                    exponent_told :int Walk\state_slot_out_to_int\type(state operands + 1U exponent_cell)
+                    state\top := state\top - 1U
+                    state\form := raised_form
+                    state\form_name := raised_form_name
+                    state\form_statement := raised_form_statement
+                    state\ruled := raised_ruled
+                    state\callee := raised_callee
+                    state\wanted := raised_wanted
+                    int: real := (cast: (int) (exponent_told = 0 && exponent_cell\type != 0 && Walk\arena_type_to_int\number(arena exponent_cell\type) != 0 && Walk\arena_type_to_int\integral(arena exponent_cell\type) = 0))
+                    if: real != 0
+                        @char: real_group := 0
+                        if: Memory\left_right\compare(type_word "float") = 0
+                            real_group := "float_real"
+                            if: compound != 0
+                                real_group := "float_real_into"
+                        if: Memory\left_right\compare(type_word "double") = 0
+                            real_group := "double_real"
+                            if: compound != 0
+                                real_group := "double_real_into"
+                        if: Memory\left_right\compare(type_word "ldouble") = 0
+                            real_group := "ldouble_real"
+                            if: compound != 0
+                                real_group := "ldouble_real_into"
+                        if: real_group = 0
+                            state\wanted := name
+                            return: Walk\state_form_to_int\note(state "a power of this TYPE with a floating exponent")
+                        power_method := Walk\state_text_text_text_to_ref_lmx\library(state "Power" real_group "run")
+                    if: real = 0 && compound != 0
                         # the group `<T>_into` of the library: the place's address and the exponent
                         @char: into_group := "int_into"
                         if: Memory\left_right\compare(type_word "uint") = 0
@@ -13929,7 +13960,7 @@ immutable:
                         if: Memory\left_right\compare(type_word "decimal") = 0
                             into_group := "decimal_into"
                         power_method := Walk\state_text_text_text_to_ref_lmx\library(state "Power" into_group "run")
-                    else:
+                    if: real = 0 && compound = 0
                         branch :@KernelLmx Walk\state_text_text_text_to_ref_lmx\library(state "Power" "case" type_word)
                         if: branch != 0
                             branch_cells :@@ (cast: (@@) branch\storage)

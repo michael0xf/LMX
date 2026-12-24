@@ -289,6 +289,13 @@ immutable:
             # the collector jumps it, so that its work does not grow with the kernel. 0: none (kernel/stub.lm2 program_to_ref_lmx read)
             rows_sealed :@
             rows_older :@
+            # the same two bounds in the chain of the native rows: the rows of the kernel's methods are bound inside the run too
+            natives_sealed :@
+            natives_older :@
+            # the tables over the name relation as the kernel's read left it, by address and by spelling: in the sealed chain, never written, never dropped; a table made
+            # later holds the program's rows alone and has one of them `under` it
+            kernel_names :@
+            kernel_spellings :@
             # the allocations the arena has served, a join that brought chunks among them; and, after a walk of the collector that ended well, that number and one:
             # while the two agree, nothing stands in the arena that the walk has not judged, and `collect` walks nothing (0: never walked)
             allocated :size_t
@@ -349,6 +356,8 @@ immutable:
         KernelNameIndex:
             slots :@@
             count :size_t, mask :size_t
+            # the table asked where this one does not hold the key: the kernel's, built once in the sealed chain; 0 where there is none
+            kernel_table :@
         KernelTypeIndex:
             heads :@size_t
             links :@size_t
@@ -981,6 +990,8 @@ immutable:
             common :@KernelLmx, other :@KernelLmx
         WalkState:
             arena :@KernelArena
+            # 1 while the `until:` of a whole body writes the statements of that body
+            looping :int
             # 1 while the working place of a declaration of the root is filled from its cell
             root_cell :int
             # the names of the declarations of the root that the method being written names, each closed by `|`
@@ -1083,8 +1094,10 @@ immutable:
             # THE CALLER'S SIDE OF A PIECE (Walk state_slot_indent_text_to_int_piece): the statement being written; the actual of it that is a piece (0: none) and its number in the
             # unit; the pieces written so far, each the text of a group of its own that the unit places after the methods
             piece_statement :@@
-            piece_actual :@@
-            piece_number :size_t
+            piece_actuals :@@
+            piece_call_count :size_t
+            # 1 where the piece just written names the graph pointer
+            piece_graph :int
             piece_texts :@@
             piece_modules :@@
             piece_count :size_t, piece_room :size_t

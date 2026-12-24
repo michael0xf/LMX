@@ -1,0 +1,73 @@
+# `decimal` IN THE INTERPRETER (kernel/interpreter_numbers.lm2): the methods here are called by letters alone, so the interpreter runs them, and the program itself computes no decimal: the library's methods stand in it because it writes the TYPE. Locals,
+# an input, a result that a letter carries, the signs and the comparisons, an int and a number as written beside a decimal, `+=`; the same in a Thread that is made, whose graph holds no library. 0.1 three times is 0.3. Each group adds a digit of its own
+Money:
+    good :int 0
+    add:
+        x :decimal
+        take:
+            if: x = 0.2 || x + 0.1 = 0.4
+                Money\good := Money\good + 500
+    check:
+        tenths:
+            total :decimal 0.1 + 0.2
+            other :decimal 0
+            i :int 0
+            while: i < 3
+                other := other + 0.1
+                i := i + 1
+            if: other = 0.3
+                Money\good := Money\good + 1
+            if: 1 - other = 0.7 && -other < 0 && other != 0.31
+                Money\good := Money\good + 10
+            other += 1
+            if: other > 1.29 && other <= 1.3
+                Money\good := Money\good + 100
+    half:
+        d :decimal
+        return: decimal
+        of:
+            return: d / 2
+    got:
+        d :decimal
+        put:
+            if: d = 0.25
+                Money\good := Money\good + 10000
+        twice:
+            if: d = 0.125
+                Money\good := Money\good + 20000
+Quarter:
+    of:
+        d :decimal
+        return: decimal
+        made:
+            return: d * 0.5 / 2
+Counted:
+    n :int 0
+    worker :@ 0
+    return: int
+    go:
+        me :@ Thread.ref_lmx\current()
+        Counted\n := Counted\n + 1
+        if: Counted\n = 1
+            Counted\worker := sys.thread(@Quarter)
+            other :@ Counted\worker
+            post:
+                ask:
+                    me\Money\add\take(0.2)
+                    me\Money\add\take(0.3)
+                    me\Money\check\tenths()
+            post:
+                ask:
+                    me\Money\half\of(0.5)
+                answer:
+                    Money\got\put
+            post:
+                ask:
+                    other\of\made(0.5)
+                answer:
+                    Money\got\twice
+        if: Counted\n < 400 && Money\good != 31111
+            sys.endturn()
+        Platform.text_code\line("good", Money\good)
+        return: (cast: (int) (Money\good != 31111))
+Counted\go()

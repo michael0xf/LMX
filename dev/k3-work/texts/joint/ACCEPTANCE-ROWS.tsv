@@ -1,0 +1,4 @@
+# rows of the cases that are not on main yet: the columns of tools/lmx_dev/acceptance_cases.tsv
+interpreter_decimal	../programs/interpreter_decimal.lm2	-	0	packages: numbers; decimal in the interpreter: locals, an input, a result, the signs, a made Thread
+interpreter_decimal_refused	../programs/interpreter_decimal_refused.lm2	-	0	packages: numbers; what a decimal does not take in the interpreter is refused in words
+interpreter_decimal_no_package	../programs/interpreter_decimal_no_package.lm2	-	0	a decimal in the interpreter with no package of numbers: refused by the library, the program goes on

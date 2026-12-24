@@ -44,6 +44,8 @@ HexReaderCheck:
     run:
         int: wrong := 0, at := 0
         wrong := wrong + HexReaderCheck\ends\run("0x") + HexReaderCheck\ends\run("0xz") + HexReaderCheck\ends\run("-0x") + HexReaderCheck\ends\run("0x.p1") + HexReaderCheck\ends\run("  0X")
+        wrong := wrong + HexReaderCheck\ends\run("inf") + HexReaderCheck\ends\run("-inf") + HexReaderCheck\ends\run("+INF") + HexReaderCheck\ends\run("Infinity") + HexReaderCheck\ends\run("infinit") + HexReaderCheck\ends\run("infx")
+        wrong := wrong + HexReaderCheck\ends\run("nan") + HexReaderCheck\ends\run("-NaN") + HexReaderCheck\ends\run("nan(12_a)") + HexReaderCheck\ends\run("nan(") + HexReaderCheck\ends\run("in") + HexReaderCheck\ends\run("na")
         wrong := wrong + HexReaderCheck\ends\run("0x1p") + HexReaderCheck\ends\run("0x1p+z") + HexReaderCheck\ends\run("0x1.8.4") + HexReaderCheck\ends\run("0x10rest")
         wrong := wrong + HexReaderCheck\same\run("0x1p0") + HexReaderCheck\same\run("0X1.8P-3") + HexReaderCheck\same\run("-0x0p0") + HexReaderCheck\same\run("-0x1.fp+4")
         wrong := wrong + HexReaderCheck\same\run("0x.8p1") + HexReaderCheck\same\run("0x10") + HexReaderCheck\same\run("0x1.fffffffffffffp+1023") + HexReaderCheck\same\run("0x1.ffffffffffffffp+1023")

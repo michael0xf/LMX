@@ -1119,7 +1119,8 @@ immutable:
                         result\state := Static\states\known
                     if: code = Static\operators\add
                         Memory\destination_source_count\copy(result left sizeof(StaticValue))
-                    if: code = Static\operators\subtract && left\magnitude != 0ULL
+                    # a floating zero has a sign of its own (`-0.000`, in a decimal and in a double): its minus is folded too
+                    if: code = Static\operators\subtract
                         Memory\destination_source_count\copy(result left sizeof(StaticValue))
                         result\negative := 1 - left\negative
                 else:

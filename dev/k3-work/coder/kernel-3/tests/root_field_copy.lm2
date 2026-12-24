@@ -1,0 +1,22 @@
+# `h\f := x` copies the elements into the field that stands; after the method returns, another method reads them
+include: "<stddef.h>"
+
+Holder:
+    f :[2]int [0 0]
+RootFieldCopy:
+    import: @layout
+    return: int
+    write:
+        x :[2]int [1 2]
+        h :@Holder @Holder
+        h\f := x
+        return: h\f[1]
+    read:
+        h :@Holder @Holder
+        return: h\f[0] * 10 + h\f[1]
+    run:
+        if: RootFieldCopy\write() != 2
+            return: 1
+        if: RootFieldCopy\read() != 12
+            return: 2
+        return: 0

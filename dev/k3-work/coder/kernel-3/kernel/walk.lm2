@@ -1747,6 +1747,79 @@ immutable:
                     return: 1
                 return: 0
         ---
+        state_held_field_copy_to_int:
+            state :@WalkState
+            cell :@@
+            indent :size_t
+            text :@LowerText
+            return: int
+            # `h\f := x` where `f` is an Array field behind a pointer to a Structure: the elements are copied into the storage that stands (LMX_semantics :3478), no cell takes the
+            # address of a local Array. -1 where it is none such
+            assigned:
+                arena :@KernelArena state\arena
+                if: state\flat = 0 || Walk\state_to_int\system_method(state) != 0 || Printer\arena_place\field(arena cell) != Printer\field\frame || Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena cell) "\\") = 0
+                    return: -1
+                left :@KernelLmx (cast: (@KernelLmx) cell@)
+                if: length(left) != 2U
+                    return: -1
+                steps :@@ (cast: (@@) left\storage)
+                if: Printer\arena_place\field(arena steps) != Printer\field\atom || Printer\arena_place\field(arena steps + 1U) != Printer\field\atom
+                    return: -1
+                base_word :@KernelLmx Names\arena_slot\lookup(arena steps)
+                member :@KernelLmx Names\arena_slot\lookup(arena steps + 1U)
+                state\wanted := base_word
+                state\found := 0
+                if: base_word = 0 || member = 0 || Walk\state_to_int\find(state) = 0 || state\found = 0 || Walk\state_type_to_int\bare(state state\found) = 0
+                    return: -1
+                model :@KernelLmx Walk\state_model_to_ref_lmx\of_type(state state\found 0)
+                if: model = 0
+                    return: -1
+                state\wanted := member
+                state\found := 0
+                met :c.NameHit sys.c\zero(c.NameHit)
+                met\level := 2
+                Walk\state_container_limit_into_to_int\scan(state model (cast: (size_t) -1) @met)
+                if: met\hits != 1 || met\type = 0 || Walk\arena_type_to_int\array(arena met\type) = 0 || Walk\arena_type_to_int\pointer(arena met\type) != 0
+                    return: -1
+                right :@@ cell + 1U
+                source :@KernelLmx 0
+                state\wanted := Names\arena_slot\lookup(arena right)
+                state\found := 0
+                if: Printer\arena_place\field(arena right) = Printer\field\atom && state\wanted != 0 && Walk\state_to_int\find(state) = 1
+                    source := state\found
+                if: source != met\type
+                    state\wanted := member
+                    return: Walk\state_form_to_int\note(state "an Array field takes an Array of its own TYPE only")
+                number :size_t Records\arena_list_slot_to_size_t\index(arena model met\cell)
+                element :@KernelLmx (cast: (@KernelLmx) (((cast: (@KernelTypeFields) met\type\storage))\target)@)
+                read_call :@KernelLmx Walk\state_text_text_to_ref_lmx\library(state "Records" "owner_index_method_input_to_ref")
+                copy_call :@KernelLmx Walk\state_text_text_to_ref_lmx\library(state "Memory" "destination_source_count")
+                if: read_call = 0 || copy_call = 0 || element = 0
+                    return: Walk\state_form_to_int\note(state "graph_place_read")
+                LowerOut\text_count_to_int\spaces(text indent)
+                state\callee := copy_call
+                if: Walk\state_slot_text_to_int\named_path(state 0 text) != 0 || LowerOut\text_word_to_int\add(text "((cast: (@byte) (((cast: (@KernelLmx) ") != 0
+                    return: 2
+                state\callee := read_call
+                if: Walk\state_slot_text_to_int\named_path(state 0 text) != 0 || LowerOut\text_char_to_int\put(text '(') != 0
+                    return: 2
+                state\callee := 0
+                if: LowerOut\text_lmx_to_int\add(text base_word) != 0 || LowerOut\text_word_to_int\add(text ", ") != 0 || LowerOut\text_number_to_int\write(text number) != 0 || LowerOut\text_word_to_int\add(text "U, ") != 0
+                    return: 2
+                kept_callee_of :@KernelLmx state\bind_callee
+                kept_name :@KernelLmx state\want_name
+                state\bind_callee := state\method
+                state\want_name := member
+                named :int Walk\state_text_to_int\graph_names(state text)
+                state\bind_callee := kept_callee_of
+                state\want_name := kept_name
+                source_word :@KernelLmx Names\arena_slot\lookup(arena right)
+                if: named != 0 || LowerOut\text_word_to_int\add(text "))))\\storage), (cast: (@byte) ") != 0 || LowerOut\text_lmx_to_int\add(text source_word) != 0 || LowerOut\text_word_to_int\add(text "\\storage), (cast: (size_t) ") != 0
+                    return: 2
+                if: LowerOut\text_lmx_to_int\add(text source_word) != 0 || LowerOut\text_word_to_int\add(text "\\length) * sizeof(") != 0 || Walk\state_model_text_to_int\spelled(state element text) != 0 || LowerOut\text_word_to_int\add(text "))\n") != 0
+                    return: 2
+                return: 0
+        ---
         state_array_text_to_int:
             state :@WalkState
             cell :@@
@@ -2522,15 +2595,10 @@ immutable:
                 base_word :@KernelLmx Names\arena_slot\lookup(arena operands)
                 state\wanted := base_word
                 state\found := 0
-                if: base_word = 0 || Walk\state_to_int\find(state) != 1 || state\found = 0 || Walk\arena_type_to_int\pointer(arena state\found) = 0
+                if: base_word = 0 || Walk\state_to_int\find(state) = 0 || state\found = 0
                     return: -1
-                shown :@LowerText LowerOut\to_ref_text\new()
-                if: shown = 0
-                    return: 2
-                unshown :int Walk\state_model_text_to_int\spelled(state state\found shown)
-                bare_lmx :int (cast: (int) (unshown = 0 && shown\used = 10U && Memory\left_right_count\compare(shown\bytes "@KernelLmx" 10U) = 0))
-                LowerOut\text_to_int\release(shown)
-                if: bare_lmx = 0
+                # a pointer whose target is a Structure of the source that no layout registry declares: C holds it as `@KernelLmx`, its fields are cells
+                if: Walk\state_type_to_int\bare(state state\found) = 0
                     return: -1
                 model :@KernelLmx Walk\state_model_to_ref_lmx\of_type(state state\found 0)
                 member :@KernelLmx Names\arena_slot\lookup(arena operands + 1U)
@@ -2560,7 +2628,7 @@ immutable:
                 read_call :@KernelLmx Walk\state_text_text_to_ref_lmx\library(state "Records" "owner_index_method_input_to_ref")
                 if: read_call = 0 || element = 0 || LowerOut\text_word_to_int\add(text "((cast: (@") != 0
                     return: 2
-                if: Walk\state_model_text_to_int\spelled(state element text) != 0 || LowerOut\text_word_to_int\add(text ") (((cast: (@@KernelLmx) ") != 0
+                if: Walk\state_model_text_to_int\spelled(state element text) != 0 || LowerOut\text_word_to_int\add(text ") (((cast: (@KernelLmx) ") != 0
                     return: 2
                 state\callee := read_call
                 if: Walk\state_slot_text_to_int\named_path(state 0 text) != 0 || LowerOut\text_char_to_int\put(text '(') != 0
@@ -2575,7 +2643,7 @@ immutable:
                 named :int Walk\state_text_to_int\graph_names(state text)
                 state\bind_callee := kept_callee_of
                 state\want_name := kept_name
-                if: named != 0 || LowerOut\text_word_to_int\add(text ")))@)\\storage))[") != 0
+                if: named != 0 || LowerOut\text_word_to_int\add(text "))))\\storage))[") != 0
                     return: 2
                 at_index :@KernelLmx (cast: (@KernelLmx) (operands + 1U)@)
                 if: length(at_index) != 1U
@@ -6761,6 +6829,9 @@ immutable:
                     element_copy :int Walk\state_element_text_to_int\copied(state inner indent text)
                     if: element_copy != -1
                         return: element_copy
+                    field_copy :int Walk\state_held_field_copy_to_int\assigned(state inner indent text)
+                    if: field_copy != -1
+                        return: field_copy
                     array_copy :int Walk\state_array_text_to_int\copied(state inner indent text)
                     if: array_copy != -1
                         return: array_copy
@@ -15397,6 +15468,10 @@ immutable:
                         return: followed
                     return: Walk\state_form_to_int\note(state "a path through a pointer field of the graph")
                 # a numbered step through a pointer, `S\(1)field`, `S\(i)field` (html 13.1.1): a number known here gives the field of its position, one of the run is counted when the program runs
+                if: state\flat != 0
+                    held_field :int Walk\state_held_field_text_to_int\written(state slot text)
+                    if: held_field != -1
+                        return: held_field
                 if: state\flat != 0 && length(holder) = 2U && Printer\arena_name\composite(arena Names\arena_slot\lookup(arena operands + 1U)) != 0
                     through :int Walk\state_counted_to_int\pointed(state slot text)
                     if: through != -1
@@ -15425,10 +15500,6 @@ immutable:
                             if: element_model != 0
                                 state\held_elements := 1
                                 return: Walk\state_slot_owner_text_to_int\pointed_field(state slot element_model text)
-                if: state\flat != 0
-                    held_field :int Walk\state_held_field_text_to_int\written(state slot text)
-                    if: held_field != -1
-                        return: held_field
                 if: state\flat != 0 && Walk\state_slot_part_to_ref_ref\call_part(state operands + (length(holder) - 1U)) != 0
                     return: Walk\state_slot_text_to_int\called(state slot text)
                 # a call that is followed by steps, `Types\arena_to_ref_lmx\characters(arena)\storage`: the last Frame of the path is the call, the steps after it are those of its result

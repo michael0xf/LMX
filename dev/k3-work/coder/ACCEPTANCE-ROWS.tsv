@@ -38,3 +38,4 @@ root_kernel_name	root_kernel_name.lm2	RootKernelName\run	0	a root name that a ke
 root_book_e072	root_book_e072.lm2	E072\run	0	book e072: a path through a pointer field
 root_through	root_through.lm2	RootThrough\run	0	read, write, address, two pointers
 root_through_own	root_through_own.lm2	RootThroughOwn\run	refused:15	a method of the owner itself, not written yet
+root_until_forms	root_until_forms.lm2	RootUntil\run	0	until: at least once, break, continue, nested, at the root

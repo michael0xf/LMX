@@ -1,0 +1,38 @@
+# `until:` runs its body once before it tests: a method, `break`, `continue`, a loop inside a loop, and a loop at the root
+tally :int 0
+until: tally = 3
+    tally += 1
+RootUntil:
+    import: @layout
+    return: int
+    run:
+        once :int 0
+        until: once >= 1
+            once += 1
+        if: once != 1
+            return: 1
+        n :int 0
+        until: n >= 4
+            n += 1
+            if: n = 2
+                continue
+        if: n != 4
+            return: 2
+        stop :int 0
+        until: stop = 100
+            stop += 1
+            if: stop = 3
+                break
+        if: stop != 3
+            return: 3
+        outer :int 0
+        total :int 0
+        until: outer = 2
+            outer += 1
+            inner :int 0
+            until: inner = 3
+                inner += 1
+                total += 1
+        if: total != 6
+            return: 4
+        return: 0

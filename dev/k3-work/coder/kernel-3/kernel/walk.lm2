@@ -6208,6 +6208,36 @@ immutable:
                     if: LowerOut\text_word_to_int\add(text "else:\n") != 0
                         return: 2
                     return: Walk\state_slot_indent_text_to_int\cells(state slot indent + 4U text)
+                # «A body closed by `until`: Execute the body, then repeat while the postcondition is false. It executes at least once» (LMX_semantics :1612): a `while` whose first test is passed by a
+                # flag, so `break` leaves it and `continue` comes to the test (:1630)
+                if: name != 0 && Printer\arena_name_word\equals(arena name "until") != 0 && length(body) > 1U
+                    state\array_serial := state\array_serial + 1U
+                    loop_serial :size_t state\array_serial
+                    LowerOut\text_count_to_int\spaces(text indent)
+                    if: LowerOut\text_word_to_int\add(text "lm_u") != 0 || LowerOut\text_number_to_int\write(text loop_serial) != 0 || LowerOut\text_word_to_int\add(text " :int 0\n") != 0
+                        return: 2
+                    LowerOut\text_count_to_int\spaces(text indent)
+                    if: LowerOut\text_word_to_int\add(text "while: lm_u") != 0 || LowerOut\text_number_to_int\write(text loop_serial) != 0 || LowerOut\text_word_to_int\add(text " = 0 || !(") != 0
+                        return: 2
+                    state\list := body
+                    state\index := 0U
+                    ended :int Walk\state_slot_indent_text_to_int\expression(state inner indent text)
+                    if: ended != 0
+                        return: ended
+                    if: LowerOut\text_word_to_int\add(text ")\n") != 0
+                        return: 2
+                    LowerOut\text_count_to_int\spaces(text indent + 4U)
+                    if: LowerOut\text_word_to_int\add(text "lm_u") != 0 || LowerOut\text_number_to_int\write(text loop_serial) != 0 || LowerOut\text_word_to_int\add(text " := 1\n") != 0
+                        return: 2
+                    at :size_t 1U
+                    while: at < length(body)
+                        state\list := body
+                        state\index := at
+                        looped :int Walk\state_slot_indent_text_to_int\statement(state inner + at indent + 4U text)
+                        if: looped != 0
+                            return: looped
+                        at := at + 1U
+                    return: 0
                 if: said = Builder\cells\word_if || said = Builder\cells\word_while
                     if: length(body) = 0U
                         return: Walk\state_form_to_int\note(state "condition")

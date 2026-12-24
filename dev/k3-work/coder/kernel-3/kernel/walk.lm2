@@ -6019,8 +6019,7 @@ immutable:
                         name := given_name
                 if: kind = 0
                     kind := WalkText\arena_slot_to_lmx\recorded(arena slot)
-                # a declaration cell may be named by a composite head: one that neither its TYPE nor the caller replaced is no identifier to write
-                if: name = 0 || kind = 0 || Printer\arena_name\composite(arena name) != 0
+                if: name = 0 || kind = 0
                     return: Walk\state_form_to_int\note(state "array_form")
                 fields :@KernelTypeFields (cast: (@KernelTypeFields) kind\storage)
                 element :@KernelLmx (cast: (@KernelLmx) (fields\target)@)
@@ -6708,35 +6707,31 @@ immutable:
                     return: 0
                 field :int Printer\arena_place\field(arena slot)
                 name :@KernelLmx Names\arena_slot\lookup(arena slot)
-                # a composite name (a head of parts) is read by no comparison with words: `among` reads bytes
-                word :@KernelLmx name
-                if: word != 0 && Printer\arena_name\composite(arena word) != 0
-                    word := 0
                 # `return` in a piece leaves the method the piece is written in (the author, 24 December): its value goes into that method's place for it, the flag is raised and
                 # the piece ends with 3, which the receiver passes on at once
-                if: state\piece_catches != 0 && name != 0 && (field = Printer\field\atom || field = Printer\field\frame) && Walk\lmx_text_to_int\among(word "return") != 0
+                if: state\piece_catches != 0 && name != 0 && (field = Printer\field\atom || field = Printer\field\frame) && Walk\lmx_text_to_int\among(name "return") != 0
                     return: Walk\state_slot_indent_text_to_int_piece_leave\written(state slot indent text)
                 if: field = Printer\field\atom
                     # a bare `return` in a method with a result ends without a value, as the end of the body does
-                    if: name != 0 && Walk\lmx_text_to_int\among(word "return") != 0 && state\group != 0 && state\method != 0 && Walk\method_group_to_ref_lmx\of(state state\method) = state\group
+                    if: name != 0 && Walk\lmx_text_to_int\among(name "return") != 0 && state\group != 0 && state\method != 0 && Walk\method_group_to_ref_lmx\of(state state\method) = state\group
                         stepped_word :int state\stepped
                         owed_here :@KernelLmx Walk\state_group_to_ref_lmx\result(state state\group)
                         state\stepped := stepped_word
                         if: owed_here != 0
                             state\ret_done := 1
                             return: Walk\state_type_indent_text_to_int\returned(state owed_here indent text)
-                    if: name != 0 && state\piece_catches != 0 && Walk\lmx_text_to_int\among(word "break continue") != 0
+                    if: name != 0 && state\piece_catches != 0 && Walk\lmx_text_to_int\among(name "break continue") != 0
                         leaving :size_t 0U
                         while: leaving < state\piece_leave_count
                             if: (cast: (@byte) state\piece_leaves[leaving]) = (cast: (@byte) slot)
-                                if: LowerOut\text_count_to_int\spaces(text indent) != 0 || LowerOut\text_word_to_int\add(text "return: ") != 0 || LowerOut\text_number_to_int\write(text (cast: (size_t) (1 + Walk\lmx_text_to_int\among(word "continue")))) != 0 || LowerOut\text_char_to_int\put(text '\n') != 0
+                                if: LowerOut\text_count_to_int\spaces(text indent) != 0 || LowerOut\text_word_to_int\add(text "return: ") != 0 || LowerOut\text_number_to_int\write(text (cast: (size_t) (1 + Walk\lmx_text_to_int\among(name "continue")))) != 0 || LowerOut\text_char_to_int\put(text '\n') != 0
                                     return: 2
                                 return: 0
                             leaving := leaving + 1U
-                    if: name != 0 && Walk\lmx_text_to_int\among(word "break continue return") != 0
+                    if: name != 0 && Walk\lmx_text_to_int\among(name "break continue return") != 0
                         LowerOut\text_count_to_int\spaces(text indent)
                         LowerOut\text_lmx_to_int\add(text name)
-                        if: state\r0 != 0 && state\method = state\code_root && Walk\lmx_text_to_int\among(word "return") != 0
+                        if: state\r0 != 0 && state\method = state\code_root && Walk\lmx_text_to_int\among(name "return") != 0
                             LowerOut\text_word_to_int\add(text ": 0")
                         if: LowerOut\text_char_to_int\put(text '\n') != 0
                             return: 2
@@ -6868,7 +6863,7 @@ immutable:
                 state\fault_value := 0
                 # `required: a b` in CODE, when execution reaches the line (book 17.3.10): an input of THIS call that no actual supplied stops the program (the implicit
                 # failure `interpreter`, not catchable yet in native L2)
-                if: Walk\lmx_text_to_int\among(word "required") != 0 && state\group != 0 && state\method != 0 && state\method != state\code_root
+                if: Walk\lmx_text_to_int\among(name "required") != 0 && state\group != 0 && state\method != 0 && state\method != state\code_root
                     asked_at :size_t 0U
                     while: asked_at < length(body)
                         if: Printer\arena_place\field(arena inner + asked_at) != Printer\field\atom
@@ -6889,13 +6884,13 @@ immutable:
                             return: 2
                         asked_at := asked_at + 1U
                     return: 0
-                if: Walk\lmx_text_to_int\among(word "throw") != 0
+                if: Walk\lmx_text_to_int\among(name "throw") != 0
                     return: Walk\state_slot_indent_text_to_int_faults\thrown(state slot indent text)
-                if: Walk\lmx_text_to_int\among(word "catch") != 0
+                if: Walk\lmx_text_to_int\among(name "catch") != 0
                     return: Walk\state_slot_indent_text_to_int_faults\caught(state slot indent text)
-                if: Walk\lmx_text_to_int\among(word "throws") != 0
+                if: Walk\lmx_text_to_int\among(name "throws") != 0
                     return: Walk\state_slot_indent_text_to_int_faults\listing(state slot indent text)
-                if: Walk\lmx_text_to_int\among(word "post") != 0 && length(body) != 0U && Walk\lmx_text_to_int\among(Names\arena_slot\lookup(arena inner) "ask answer timeout undelivered unanswered catch") != 0
+                if: Walk\lmx_text_to_int\among(name "post") != 0 && length(body) != 0U && Walk\lmx_text_to_int\among(Names\arena_slot\lookup(arena inner) "ask answer timeout undelivered unanswered catch") != 0
                     return: Walk\state_slot_indent_text_to_int_post\posted(state slot indent text)
                 # A CALL THROUGH AN INPUT `@:` calls the piece its record holds (dev/k3-actors/fable/ITERATE-SUPPLIED-CODE-20261224.md). The record is {entry, context} in the caller's
                 # frame; a piece has one signature, `(context, failure) int`, the status of how it ended (0 to its end)
@@ -6904,10 +6899,10 @@ immutable:
                     state\piece_calls := 1
                     return: Walk\state_name_indent_text_to_int_piece\called(state name indent text)
                 if: state\r0 != 0 && state\list = state\method && state\method = state\code_root && name != 0 && said != Builder\cells\word_return
-                    if: Walk\lmx_text_to_int\among(word "include end import os") != 0
+                    if: Walk\lmx_text_to_int\among(name "include end import os") != 0
                         return: 0
                     # a registry of records (`layout:`, `tls:`, `prototype:` that holds no method) is a declaration of the file: a program may add its own beside the kernel's, and the unit writer takes each
-                    if: Walk\lmx_text_to_int\among(word "layout tls prototype") != 0 && UnitDeclarations\arena_holder_to_int\holds_methods(arena body) = 0
+                    if: Walk\lmx_text_to_int\among(name "layout tls prototype") != 0 && UnitDeclarations\arena_holder_to_int\holds_methods(arena body) = 0
                         return: 0
                     # a registry of the C interface, `sys.c\layout:` and `sys.c\tls:`: the records of the unit's declarations (UnitDeclarations prints them), no code
                     if: length(body) > 0U && length(name) = 1U && Walk\lmx_text_to_int\among(Names\arena_slot\lookup(arena inner) "sys.c") != 0
@@ -7187,13 +7182,13 @@ immutable:
                 if: Walk\state_slot_to_int\lacking(state slot) != 0
                     return: 1
                 # a group at the left, or the bare name of a Structure there: the group assignment (state_many_text_to_int)
-                if: Walk\lmx_text_to_int\among(word ":=") != 0 && length(body) = 2U
+                if: Walk\lmx_text_to_int\among(name ":=") != 0 && length(body) = 2U
                     many :int Walk\state_many_text_to_int\assigned(state inner indent text)
                     if: many != -1
                         return: many
                 # the value of an assignment is converted to the TYPE of the place
                 # `xs[k] := m` of an Array of Structures held by value copies the fields into the element
-                if: Walk\lmx_text_to_int\among(word ":=") != 0 && length(body) = 2U
+                if: Walk\lmx_text_to_int\among(name ":=") != 0 && length(body) = 2U
                     element_copy :int Walk\state_element_text_to_int\copied(state inner indent text)
                     if: element_copy != -1
                         return: element_copy
@@ -7203,7 +7198,7 @@ immutable:
                     array_copy :int Walk\state_array_text_to_int\copied(state inner indent text)
                     if: array_copy != -1
                         return: array_copy
-                if: Walk\lmx_text_to_int\among(word ":=") != 0 && length(body) = 2U
+                if: Walk\lmx_text_to_int\among(name ":=") != 0 && length(body) = 2U
                     place_shown :@WalkType Walk\state_to_ref_type\cell(state)
                     if: place_shown != 0
                         place_callee :@KernelLmx state\callee
@@ -7226,7 +7221,7 @@ immutable:
                             state\wanted := Walk\state_place_name_to_ref_lmx\of(state inner)
                             return: Walk\state_rule_to_int\refuse(state "the conversion table has no route from the TYPE of the value to the TYPE of the place")
                 # a store into a place of requirement `@Model` that a path names, a field of the graph or behind a pointer, is an admission too
-                if: Walk\lmx_text_to_int\among(word ":=") != 0 && length(body) = 2U && Printer\arena_place\field(arena inner) != Printer\field\atom
+                if: Walk\lmx_text_to_int\among(name ":=") != 0 && length(body) = 2U && Printer\arena_place\field(arena inner) != Printer\field\atom
                     left_shown :@WalkType Walk\state_to_ref_type\cell(state)
                     if: left_shown != 0
                         left_callee :@KernelLmx state\callee
@@ -7239,7 +7234,7 @@ immutable:
                             left_model :@KernelLmx Walk\state_model_to_ref_lmx\of_type(state left_shown\type 0)
                             if: left_model != 0 && Walk\state_admission_to_int\admits(state left_model inner + 1U) = 0
                                 return: Walk\state_form_to_int\note(state "a pointer place takes a target of its Model's own layout: this one is not told to be one")
-                if: Walk\lmx_text_to_int\among(word ":=") != 0 && length(body) = 2U && Printer\arena_place\field(arena inner) = Printer\field\atom
+                if: Walk\lmx_text_to_int\among(name ":=") != 0 && length(body) = 2U && Printer\arena_place\field(arena inner) = Printer\field\atom
                     target_name :@KernelLmx Names\arena_slot\lookup(arena inner)
                     state\wanted := target_name
                     state\found := 0
@@ -7248,7 +7243,7 @@ immutable:
                         if: target_model != 0 && Walk\state_admission_to_int\admits(state target_model inner + 1U) = 0
                             state\wanted := target_name
                             return: Walk\state_form_to_int\note(state "a pointer place takes a target of its Model's own layout: this one is not told to be one")
-                if: Walk\lmx_text_to_int\among(word ":=") != 0 && length(body) = 2U
+                if: Walk\lmx_text_to_int\among(name ":=") != 0 && length(body) = 2U
                     if: state\flat != 0 && Walk\state_slot_text_to_int\empty_target(state inner text) != 0
                         return: 1
                     stored_from :size_t text\used
@@ -7290,7 +7285,7 @@ immutable:
                         return: 2
                     return: 0
                 # a `const:` block in a body holds declarations that stand in the method as written (the modifier protects the binding, the translator writes the places as it writes any other): its cells are the statements
-                if: state\flat != 0 && Walk\lmx_text_to_int\among(word "const") != 0
+                if: state\flat != 0 && Walk\lmx_text_to_int\among(name "const") != 0
                     return: Walk\state_slot_indent_text_to_int\cells(state slot indent text)
                 if: state\flat != 0
                     # a block that declares (`@int: a := 1, b`) is no call: the flat route writes one declaration for each name, `a :@int 1`

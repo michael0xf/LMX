@@ -317,8 +317,13 @@ immutable:
                     step := step + 1U
                 # the TYPE `@T` names the Structure that the path reaches, by the same levels
                 named_type :@KernelLmx Builder\arena_level_name_to_ref_lmx\upward(arena structure word)
-                if: reached = 0 || reached != named_type
+                if: reached = 0
                     return: 0
+                if: reached != named_type
+                    # the TYPE word may name a signature `T :: (…)` of the graph instead of a Structure: then a path that reaches a method gives the record of its address, whether the
+                    # method satisfies the signature being asked where a store into a signature place is checked
+                    if: named_type != 0 || Builder\arena_level_alias_to_int\signature_of_method(arena structure word reached) = 0
+                        return: 0
                 row :@KernelLmx Types\arena_family_bytes_alignment_target_shape_requirements_template_rank\intern(arena Types\arena_to_ref_lmx\structure(arena) sizeof(KernelLmx) sys.alignof(KernelLmx) reached 0 0 0 0)
                 if: row = 0
                     return: 1
@@ -331,6 +336,37 @@ immutable:
                     return: 1
                 slot@ := (cast: (@) record)
                 return: Names\arena_slot_record\rename(arena slot declared)
+        ---
+        arena_level_alias_to_int:
+            arena :@KernelArena
+            level :@KernelLmx
+            name :@KernelLmx
+            method :@KernelLmx
+            return: int
+            # 1 where a level from `level` outward holds the pair `name :: (…)`, a signature alias, and `method` has a `return:` of its own
+            signature_of_method:
+                returns :int 0
+                inner :@@ (cast: (@@) method\storage)
+                i :size_t 0U
+                while: i < length(method)
+                    if: Printer\arena_place\field(arena inner + i) = Printer\field\frame && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena inner + i) "return") != 0
+                        returns := 1
+                    i := i + 1U
+                if: returns = 0
+                    return: 0
+                at_level :@KernelLmx level
+                colons :@KernelLmx Names\arena_bytes_count\intern(arena "::" 2U)
+                while: at_level != 0
+                    cells :@@ (cast: (@@) at_level\storage)
+                    at :size_t 0U
+                    while: at < length(at_level)
+                        if: Names\arena_slot\lookup(arena cells + at) = colons && Records\value\type_of((cast: (@byte) cells[at])) = Types\arena_to_ref_lmx\structure(arena)
+                            pair :@KernelLmx (cast: (@KernelLmx) cells[at])
+                            if: length(pair) = 2U && Names\arena_slot\lookup(arena (cast: (@@) pair\storage)) = name
+                                return: 1
+                        at := at + 1U
+                    at_level := at_level\parent
+                return: 0
         ---
         char_to_int:
             first :char

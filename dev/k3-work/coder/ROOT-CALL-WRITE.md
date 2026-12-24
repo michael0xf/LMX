@@ -47,3 +47,9 @@ Each method copies the root declaration into a local C variable (`SumSignature s
 
 The builder's settle step (`arena_structure_index_status_to_int\settled`) types a declaration by `Builder\arena_head_status_to_ref_lmx\classify(head status marker structure)`, where `structure` is «the TYPE that the base word of the head names where it names a Structure of the source (the walk resolved it)»; settle passes 0. So for `:@Model 0` or `:@SumSignature @(…)` the builder gets no TYPE, `type = 0`, no record is made, and the pair stays one declaration cell (walk.lm2 about :18143).
 The rule therefore needs the Structure's (or signature's) TYPE at settle: either the builder resolves the word itself, or a second settle runs after the walk has resolved names. Which of the two is not decided. The readers of a local's declaration (fable_pc's check 3) are not listed yet.
+
+## Part 1, first state (coder; NOT to lay)
+
+`kernel-3/kernel/builder.lm2` here = join200's plus: `aimed` makes the record also where the TYPE word names a signature `::` and the path reaches a method (new group `arena_level_alias_to_int`; `arena_level_name_to_int` exists already, the same name twice gave «a cast TYPE that is not one system TYPE name»).
+Built on join200's working files with t199, generations equal. Run: root_call and root_call_write 15 `record_text` (in the code of the root: the walk does not write such a record), pair FAIL (before the change 3 of 3).
+Next: the reader of that record in the walk (`record_text`), then why pair differs; the ready C before and after.

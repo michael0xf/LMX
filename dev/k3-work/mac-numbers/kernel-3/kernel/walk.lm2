@@ -6102,8 +6102,23 @@ immutable:
                     if: WalkText\arena_slot_array_to_int\array(arena slot) != 0
                         return: Walk\state_slot_indent_text_to_int\array_local(state slot indent text)
                     if: Types\arena_type_to_int\decimal_cell(arena Records\value\type_of(Printer\arena_slot_to_ref_byte\recorded(arena slot))) != 0
-                        state\wanted := name
-                        return: Walk\state_form_to_int\note(state "no row of the conversion table for these TYPEs: decimal")
+                        # `d :decimal 0.5` of a method, settled by the builder: the value is read from its bytes back into its spelling (the one decoder), which the library reads
+                        settled_text :[48]char
+                        settled_count :int Numbers\record_text_to_int\spelled(Printer\arena_slot_to_ref_byte\recorded(arena slot) @settled_text[0])
+                        settled_reader :@KernelLmx Walk\state_text_text_text_to_ref_lmx\library(state "Decimal" "text_to_decimal" "from")
+                        if: settled_reader = 0 || settled_count <= 0 || name = 0
+                            state\wanted := name
+                            return: Walk\state_rule_to_int\refuse(state "the library of this method is not among the components of the build (packages: numbers): Decimal")
+                        LowerOut\text_count_to_int\spaces(text indent)
+                        if: LowerOut\text_name_to_int\add(text name) != 0 || LowerOut\text_word_to_int\add(text " :decimal ") != 0
+                            return: 2
+                        state\callee := settled_reader
+                        if: Walk\state_slot_text_to_int\named_path(state 0 text) != 0 || LowerOut\text_word_to_int\add(text "(\"") != 0
+                            return: 2
+                        state\callee := 0
+                        if: LowerOut\text_bytes_count_to_int\add(text @settled_text[0] (cast: (size_t) settled_count)) != 0 || LowerOut\text_word_to_int\add(text "\")\n") != 0
+                            return: 2
+                        return: 0
                     # a record of a pointer to a data Structure holds `0` and is written by the header's address
                     if: Walk\state_model_to_ref_lmx\of_cell(state 0 slot) != 0
                         LowerOut\text_count_to_int\spaces(text indent)

@@ -472,6 +472,14 @@ immutable:
             scalar:
                 arena :@KernelArena state\arena
                 type_fields :@KernelTypeFields (cast: (@KernelTypeFields) type\storage)
+                if: Types\arena_type_to_int\decimal_cell(arena type) != 0
+                    decimal_text :[48]char
+                    decimal_count :int Numbers\record_text_to_int\spelled(place @decimal_text[0])
+                    if: decimal_count <= 0
+                        state\failed := 1
+                        return
+                    Printer\state_bytes_count\write(state @decimal_text[0] (cast: (size_t) decimal_count))
+                    return
                 if: type_fields\family = Types\arena_to_ref_lmx\pointer(arena)
                     pointed :@@ (cast: (@@) place)
                     array :@KernelLmx Printer\arena_type_address\string(arena type (cast: (@byte) pointed@))

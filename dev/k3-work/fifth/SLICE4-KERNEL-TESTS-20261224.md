@@ -26,3 +26,14 @@ Both words exist (recipe.lm2: `components:` is the system, `program:` the progra
 ## Order
 slice 3 (the examples' dots, `import: @layout` out of programs) → the driver's branch → slice 4 (the second look goes; a bare kernel name in a program is
 «the name is not found»). Proof of slice 4: no case in `programs/` or the examples reaches a kernel name bare, and `tests/` is all green as components.
+
+## Mended after Opus: `packages: test`, the short way (24 December; tried by hand on the join170 tool)
+A case's file goes to `packages: test` (read into the system's root before the program, onto the tool's own graph) and the program file is one root line,
+`Entry.run()`, reached by the dot as any package is. No `components`, nothing bare left in the program.
+- Eight cases (named_through, test_in_data with `test:`, running with its loop, executor, turn_lent, root_turns_three, endturn_not_reached, sys_thread_two):
+  8 of 8 with `packages:` and without, short and long way. The kernel's ready C is taken: no «every method is walked».
+- It needed the root-line mend (4e254e41a): a root `K.member()` was dropped without a word, so a case expecting 0 passed without running. Cases that expect 0 only
+  prove that nothing failed: a change of the way a case is launched must be checked with some non-zero ones.
+- The driver: prepare_case.sh writes `packages: <folder>` instead of `program:` for a case of tests/ with an entry, and the entry's first `\` as a `.`; the folder
+  programs/ keeps `program:`.
+- Not measured: the time of the whole table this way against today's.

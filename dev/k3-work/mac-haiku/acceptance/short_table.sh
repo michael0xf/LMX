@@ -115,4 +115,9 @@ with open(out, "a", encoding="utf-8") as f:
         f.write(f"| {c} | {count_new.get(c, 0)} | {count_old.get(c, 0)} |\n")
 print(f"wrong values (different) in this run: {len(wrong)}" + (": " + ", ".join(n for n, _ in wrong) if wrong else "") + f"; rows {len(new)}")
 PY
+# once the table is written, the pin, the generation and the wrapper are not needed: they go now (mac-haiku, 23 December 2026: a pin is about 2 GB;
+# the process outputs in RUNS stay, small, for a replay)
+for d in "$P" "$G" "$WR"; do
+    case "$d" in "$S"/*) [ -d "$d" ] && rm -rf -- "$d" ;; esac
+done
 echo "short table done $(date '+%a %b %d %H:%M:%S %Y') $TAG"

@@ -7,7 +7,7 @@
 Run from the root of the checkout. WRAPPER is the acceptance-run product of build_wrapper.sh; RUNS is the folder that receives the output of each
 process (the caller deletes it after reading); TABLE is written at the end. The cases are the rows of tools/lmx_dev/acceptance_cases.tsv whose expected
 exit is 0 (--part FROM TO takes the rows FROM up to TO, counted from 0). Each case has a folder of its own (cases/<case>): its recipe (components kernel
-and test), its program file (the entry as one root line), and its sources: the kernel of generation 3, linked, and the case's file as the component test.
+and test), its program file (the entry as one root line), and its sources: the kernel of generation 3, linked, and the case's file as the component test. Its folder is removed as soon as its outcome is written (mac-haiku, 23 December 2026: a whole table left about 2 GB).
 The process gets quintuples (case, recipe, sources, program, entry) and prints `begin <case>` before each case and one outcome line after it. A case that
 is open when the process ends is a crash; a case that passes its time (--timeout, 20 s) is a hang: the process is killed, and the next process starts from
 the next case. Outcomes: same, note, different, crash, hang, not-run.
@@ -75,7 +75,14 @@ def prepare_case(root, gen_sources, preparer, cases, row):
         text = recipe.read_text(encoding="utf-8")
         if "    program: test\n" in text:
             recipe.write_text(text.replace("    components: kernel\n", "    components: kernel test\n").replace("    program: test\n", ""), encoding="utf-8")
-    row.update(recipe=recipe, sources=sources, program=sources / "program.lm2", prepared=done.returncode, refused=first)
+    row.update(recipe=recipe, sources=sources, program=sources / "program.lm2", prepared=done.returncode, refused=first, folder=folder)
+
+
+def drop_case_folder(row):
+    """Removes the folder that prepare_case made for one case, and no other: a folder named by the case, of the rows of this run."""
+    folder = row.get("folder")
+    if folder is not None and folder.name == row["case"] and row["case"] not in ("", ".", "..") and folder.is_dir():
+        shutil.rmtree(folder, ignore_errors=True)
 
 
 def limit_memory():
@@ -124,11 +131,13 @@ def take(text, state):
     if begin:
         if state["open"] is not None:
             state["outcomes"][state["open"]] = ("crash", "a begin line came before the outcome line of this case")
+            state.setdefault("closed", []).append(state["open"])
         state["open"] = begin.group(1)
         state["began"].append(state["open"])
         return "begin"
     if outcome and outcome.group(2) == state["open"]:
         state["outcomes"][state["open"]] = classify(outcome.group(1), outcome.group(3) or "")
+        state.setdefault("closed", []).append(state["open"])
         state["open"] = None
         return "outcome"
     if outcome or text:
@@ -142,6 +151,7 @@ def stretch(wrapper, pending, runs, label, timeout):
     for row in pending:
         argv += [row["case"], str(row["recipe"]), str(row["sources"]), str(row["program"]), row["entry"]]
     state = {"open": None, "outcomes": {}, "began": [], "anomalies": []}
+    by_case = {row["case"]: row for row in pending}
     deadline, hung, raw, buf = None, False, bytearray(), b""
     stderr_path = runs / f"process-{label}.err"
     with open(stderr_path, "wb") as stderr:
@@ -162,6 +172,9 @@ def stretch(wrapper, pending, runs, label, timeout):
             while b"\n" in buf:
                 line, buf = buf.split(b"\n", 1)
                 event = take(line.decode("utf-8", "replace").rstrip("\r"), state)
+                for name in state.pop("closed", []):
+                    if name in by_case:
+                        drop_case_folder(by_case[name])
                 if event == "begin":
                     deadline = time.monotonic() + timeout
                 elif event == "outcome":
@@ -180,6 +193,9 @@ def stretch(wrapper, pending, runs, label, timeout):
                 state["outcomes"][state["open"]] = ("crash", f"the process ended with the case open: {how}{tail}")
             elif code != 0:
                 state["anomalies"].append(f"ended with {how} after its last outcome line; no case was open")
+    for row in pending:
+        if row["case"] in state["outcomes"]:
+            drop_case_folder(row)
     (runs / f"process-{label}.out").write_bytes(bytes(raw))
     (runs / f"process-{label}.exit").write_text(how + "\n", encoding="utf-8")
     return state["outcomes"], state["began"], how, [f"process {label}: {text}" for text in state["anomalies"]]
@@ -334,6 +350,8 @@ def main():
     ]
     name_calls(rows, results, root, args.gen_sources.resolve() / "kernel")
     write_table(args.table, rows, results, anomalies, ended, meta)
+    for row in rows:
+        drop_case_folder(row)
     counts = Counter(outcome for outcome, _ in results.values())
     print("=== " + ", ".join(f"{word} {counts.get(word, 0)}" for word in WORDS))
     print(f"=== {len(rows)} cases, {len(ended)} processes, table {args.table}")

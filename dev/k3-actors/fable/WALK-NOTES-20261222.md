@@ -932,3 +932,33 @@ Rule: the method's text says which inputs it reads; for those the caller left ou
 computed at the beginning of the native method, in the order of declaration; for the unread, nothing. 21a was nearly
 this, with the unread ones too many. My page with guards at the first read is withdrawn
 (LAZY-DECLARED-VALUE-20261223.md now holds the five lines). The interpreter follows the same rule.
+
+## A group returned and a group assigned (24 Dec; coder's half page dev/k3-work/coder/RETURN-GROUP.md; D where marked; nothing run)
+
+coder: `return: (x y z)` and `(a b c) := f()`. Two ways in C: (1) the method gives back a Structure and the
+assignment reads its cells; (2) the receivers' places are handed to the method as hidden inputs and `return:`
+writes them. Is a third needed, and which of the two?
+**The book answers: (1), and nothing third.**
+- 8 (html/LMX_semantics.en.md:1270): «DATA can describe a structural result in a nested return block … This is a
+  description rather than shared result storage. Constructing the returned value belongs to evaluation of the
+  return expression; transfer itself preserves exact reference identity.»
+- :1272: «Group assignment can consume that value's elements under its assignment contract without an implicit copy
+  or a special sole-argument rule.»
+- 12 (:2322): the assignment «obtains and retains every demanded RHS value, then checks count, shape and admission
+  before the first store … Matching is positional».
+- 11.4 (:1886): «Storage for any returned local value is provided automatically»; the author, 20 December
+  (LMX_blog/2026-12-20-returned-local-storage.md:6, :12): «зачем явно-то? Зачем явно если в языке сборщик мусора?»,
+  «в арене на endturn в любом случае должен запускаться сборщик мусора».
+- The author, 19 December (LMX_blog/2026-12-19-l1-grammar-is-lmx-semantics-is-ours.md:16): «В L2 я не помню никаких
+  вложений по значению сожней чем примитивы, тольо массивы присавиваются копированием storage».
+So the result of `return: (x y z)` is ONE value, a Structure made when the return expression is evaluated, in
+storage the language provides, handed over by its reference; the assignment takes its cells by position, checks
+before the first store, and copies no group in between. The same value serves every other receiver (`g := f()`,
+`h(f())`, `f()[1]`).
+**Not (2) as the meaning (D):** the method would write the caller's places before the assignment has made its
+checks, and one method would have a second shape for one kind of caller. It is allowed later as an optimization
+that keeps both sentences (the author, 20 December: «я не запрещал оптимизировать. Просто надо различать
+зависимость и оптимизацию»), measured first.
+**What the cells hold (D):** what the expressions gave at the `return`: for a primitive its value in a record of its
+own, not the callee's local (the book's `(8 99 99)`, :1873); for a Structure or an Array result its reference
+(«preserves exact reference identity»).

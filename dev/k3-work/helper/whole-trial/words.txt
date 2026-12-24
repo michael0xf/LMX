@@ -1,0 +1,142 @@
+===== bare_thread_path
+  trial tool.out:
+    the name is declared more than once at this level; write (i)name Thread
+    in immutable\Stub\begin\run
+    the name is declared more than once at this level; write (i)name Thread
+    in immutable\Stub\landing\set
+    the name is declared more than once at this level; write (i)name Thread
+    in immutable\Stub\another\turn
+===== dot_own_thread
+  trial tool.out:
+    the name is declared more than once at this level; write (i)name Thread
+    in immutable\Stub\begin\run
+    the name is declared more than once at this level; write (i)name Thread
+    in immutable\Stub\landing\set
+    the name is declared more than once at this level; write (i)name Thread
+    in immutable\Stub\another\turn
+===== holder_field
+  trial tool.out:
+    a form is not written yet: the field is a declaration that is not one record link
+    in HolderField\run
+===== kw_bare
+  trial tool.out:
+    the name is declared more than once at this level; write (i)name Thread
+    in immutable\Stub\begin\run
+    the name is declared more than once at this level; write (i)name Thread
+    in immutable\Stub\landing\set
+    the name is declared more than once at this level; write (i)name Thread
+    in immutable\Stub\another\turn
+===== kw_bare_compound
+  trial tool.out:
+    the name is declared more than once at this level; write (i)name Thread
+    in immutable\Stub\begin\run
+    the name is declared more than once at this level; write (i)name Thread
+    in immutable\Stub\landing\set
+    the name is declared more than once at this level; write (i)name Thread
+    in immutable\Stub\another\turn
+===== native_rows_call
+  trial tool.out:
+  trial run.out:
+  trial run.err:
+===== own_thread
+  trial tool.out:
+    the name is declared more than once at this level; write (i)name Thread
+    in immutable\Stub\begin\run
+    the name is declared more than once at this level; write (i)name Thread
+    in immutable\Stub\landing\set
+    the name is declared more than once at this level; write (i)name Thread
+    in immutable\Stub\another\turn
+===== pair
+  trial tool.out:
+  trial run.out:
+    === file
+    lmx-dev/kernel-3/tests/pair-sources.txt
+    === case 1
+       <4>ёж$:<14>y{<0>:<0>int<5>(<13>+{<0>x<1>1})}<4>x:<13>[*]{<0>A<0>B}
+    --- text
+    A [*] B
+  trial run.err:
+===== path_through_root
+  trial tool.out:
+    a form is not written yet: a path through a pointer field of the graph model
+    in PathThroughRoot\run
+===== pointer_field
+  trial tool.out:
+    a form is not written yet: the field is a declaration that is not one record link
+    in PointerField\run
+===== pointer_field_initial
+  trial tool.out:
+    a form is not written yet: the field is a declaration that is not one record link
+    in PointerFieldInitial\run
+===== pointer_field_zero
+  trial tool.out:
+    a form is not written yet: the field is a declaration that is not one record link
+    in PointerFieldZero\run
+===== root_book_e072
+  trial tool.out:
+    a form is not written yet: a path through a pointer field of the graph model
+    in E072\run
+===== root_service
+  trial tool.out:
+    the name is declared more than once at this level; write (i)name Service
+    in immutable\Child\parent_arena\provide
+    the name is declared more than once at this level; write (i)name Service
+    in immutable\Thread\item_to_int\give_back
+    the name is declared more than once at this level; write (i)name Service
+    in immutable\Thread\arena_parent_child\addable
+===== root_through
+  trial tool.out:
+    a form is not written yet: a path through a pointer field of the graph model
+    in RootThrough\run
+===== root_through_own
+  trial tool.out:
+    a form is not written yet: a path through a pointer field of the graph model
+    in Holder\read
+    a form is not written yet: a path through a pointer field of the graph model
+    in Holder\write
+===== shared_ref_1
+  trial tool.out:
+  trial run.out:
+  trial run.err:
+===== shared_ref_2
+  trial tool.out:
+  trial run.out:
+  trial run.err:
+===== shared_ref_3
+  trial tool.out:
+  trial run.out:
+  trial run.err:
+===== shared_ref_5
+  trial tool.out:
+  trial run.out:
+  trial run.err:
+===== start_by_path
+  trial tool.out:
+    a form is not written yet: the field is a declaration that is not one record link
+    in HolderField\run
+===== thread_names
+  trial tool.out:
+    a form is not written yet: the field is a declaration that is not one record worker
+    in ThreadNames\run
+    an input of the group has no TYPE text for the header of its functions
+    at the name w
+--- the pair row, today (j200b) against the trial:
+  j200b tool.out:
+  trial tool.out:
+  j200b run.out:
+    === file
+    lmx-dev/kernel-3/tests/pair-sources.txt
+    === case 1
+       <4>ёж$:<14>y{<0>:<0>int<5>(<13>+{<0>x<1>1})}<4>x:<13>[*]{<0>A<0>B}
+    --- text
+    A [*] B
+  trial run.out:
+    === file
+    lmx-dev/kernel-3/tests/pair-sources.txt
+    === case 1
+       <4>ёж$:<14>y{<0>:<0>int<5>(<13>+{<0>x<1>1})}<4>x:<13>[*]{<0>A<0>B}
+    --- text
+    A [*] B
+  j200b run.err:
+  trial run.err:
+pair: the words are the same on both: yes

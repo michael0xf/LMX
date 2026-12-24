@@ -1,14 +1,15 @@
 include: "<stddef.h>"
 include: "<stdio.h>"
 
-# INTERPRETED POINTER PATHS (helper, for fifth, 24 December 2026; not in the table). The harness `gives` is the one of tests/interpreter_pointers.lm2,
-# copied as it stands. Two texts, each a program of its own (`main:` with `run:`), given to the interpreter:
+# INTERPRETED POINTER DECLARATIONS (helper, for fifth and Opus, 24 December 2026; not in the table). The harness `gives` is the one of
+# tests/interpreter_pointers.lm2, copied as it stands. Four texts, each a program of its own (`main:` with `run:`), given to the interpreter:
+#   T1 (i)     the root's `link :@Model 0`, read through: a null pointer of Model's TYPE (owed), so the reading must STOP by the words
+#              "a dereference of a null pointer" (Opus, LMX_semantics: address zero is a null pointer; an operation checks at its own place)
 #   T2 (ii)    the root's `p :@int @(Data\cell)`; a value read through it (6)
+#   T3 (iii-a) `link :@Model 0` declared INSIDE the method: the same stop by the same words
 #   T4 (iii-b) `p :@int @(Data\cell)` declared INSIDE the method; a value read through it (6)
-# (The declared null pointers `link :@Model 0` are not here: owed makes them a NULL pointer of Model's TYPE, so reading through them must refuse;
-# their compiled versions are decl_zero_root.lm2 and decl_zero_method.lm2.)
 # Each line of the run: `T<n> right <0|1>`; a refusal of the interpreter prints its words (the rule) on the line before it.
-# Exit: the number of the texts that did not give their value.
+# Exit: the number of the texts that did not give what is expected. (The compiled versions are decl_zero_root and decl_zero_method, rows in rows.tsv.)
 InterpCases:
     import: @layout
     text_expected:
@@ -54,11 +55,21 @@ InterpCases:
     return: int
     run:
         failed :int 0
+        if: InterpCases\text_expected\gives("Model:\n    value :int 5\nmain:\n    link :@Model 0\n    return: int\n    run:\n        return: link\\value\n" 0ULL "a dereference of a null pointer") = 0
+            Platform\text\line("T1 right 0")
+            failed := failed + 1
+        else:
+            Platform\text\line("T1 right 1")
         if: InterpCases\text_expected\gives("Data:\n    cell :int 6\nmain:\n    p :@int @(Data\\cell)\n    return: int\n    run:\n        return: p@\n" 6ULL 0 0) = 0
             Platform\text\line("T2 right 0")
             failed := failed + 1
         else:
             Platform\text\line("T2 right 1")
+        if: InterpCases\text_expected\gives("Model:\n    value :int 5\nmain:\n    return: int\n    run:\n        link :@Model 0\n        return: link\\value\n" 0ULL "a dereference of a null pointer") = 0
+            Platform\text\line("T3 right 0")
+            failed := failed + 1
+        else:
+            Platform\text\line("T3 right 1")
         if: InterpCases\text_expected\gives("Data:\n    cell :int 6\nmain:\n    return: int\n    run:\n        p :@int @(Data\\cell)\n        return: p@\n" 6ULL 0 0) = 0
             Platform\text\line("T4 right 0")
             failed := failed + 1

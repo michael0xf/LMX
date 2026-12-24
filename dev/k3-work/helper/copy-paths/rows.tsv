@@ -1,4 +1,4 @@
-# helper, 24 December 2026: the cases for fifth and coder (NOT in tools/lmx_dev/acceptance_cases.tsv; a run takes this table with --table).
+# helper, 24 December 2026: the cases for fifth, coder and Opus (NOT in tools/lmx_dev/acceptance_cases.tsv; a run takes this table with --table).
 # case	test file	entry	expected exit	note
 copy_path_inside	copy_path_inside.lm2	PostCopyInside\turn	0	(a) a pointer place written as a path into the copied part: the copy's own target; the maker's cell stays 6
 copy_path_outside	copy_path_outside.lm2	PostCopyOutside\turn	2	(b) a pointer place to a target outside the copied part: refused by words, the copy never answers (exit 2)
@@ -6,8 +6,8 @@ copy_path_stored	copy_path_stored.lm2	PostCopyStored\turn	0	(c) an explicit stor
 ctl_a_plain	ctl_a_plain.lm2	PostCtlAPlain\turn	0	control for (a): the same shape with no pointer; the copy writes its own cell
 ctl_b_plain	ctl_b_plain.lm2	PostCtlBPlain\turn	0	control for (b): the same shape with no pointer; the copy reads its own place
 ctl_b_outer	ctl_b_outer.lm2	PostCtlBOuter\turn	2	control for (b): the same shape with no pointer; the copy returns Outside\cell (a path outside, not a pointer)
-decl_zero_root	decl_zero_root.lm2	DeclZeroRoot\run	5	compiled T1: the root's link :@Model 0 read through
-decl_zero_method	decl_zero_method.lm2	DeclZeroMethod\run	5	compiled T3: link :@Model 0 declared inside the method, read through
+decl_zero_root	decl_zero_root.lm2	DeclZeroRoot\run	134	STOP BY NAME (Opus): link :@Model 0 is a null pointer; reading through it must stop; the words of the compiled stop are coder's (share 3, owner = 0). Today the translator refuses it (15: a form is not written yet); the trial translates it: a gain of the change
+decl_zero_method	decl_zero_method.lm2	DeclZeroMethod\run	134	STOP BY NAME (Opus): link :@Model 0 declared inside the method is a null pointer; the stop must come, words to be mended by coder (share 3)
 decl_path_root	decl_path_root.lm2	DeclPathRoot\run	6	compiled T2: the root's p :@int @(Data\cell), read through
 decl_path_method	decl_path_method.lm2	DeclPathMethod\run	6	compiled T4: p :@int @(Data\cell) declared inside the method, read through
-interp_cases	interp_cases.lm2	InterpCases\run	0	interpreted T2 and T4: a path declared at the root and inside the method, read through
+interp_cases	interp_cases.lm2	InterpCases\run	0	interpreted T1 and T3 stop by the words "a dereference of a null pointer"; T2 and T4 give 6 (the program's exit counts the texts that did not give what is expected)

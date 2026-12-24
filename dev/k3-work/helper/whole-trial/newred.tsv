@@ -1,0 +1,21 @@
+bare_thread_path	PASS	FAIL the tool's exit 11, expected a refusal 15	no
+dot_own_thread	PASS	REFUSED the tool's exit 11: every method is walked, for:	no
+holder_field	PASS	REFUSED the tool's exit 15: every method is walked, for:	no
+kw_bare	PASS	FAIL the tool's exit 11, expected a refusal 15	no
+kw_bare_compound	PASS	FAIL the tool's exit 11, expected a refusal 15	no
+native_rows_call	PASS	FAIL exit 15, expected 0	no
+own_thread	PASS	REFUSED the tool's exit 11: every method is walked, for:	no
+path_through_root	PASS	REFUSED the tool's exit 15: every method is walked, for:	no
+pointer_field	PASS	REFUSED the tool's exit 15: every method is walked, for:	no
+pointer_field_initial	PASS	REFUSED the tool's exit 15: every method is walked, for:	no
+pointer_field_zero	PASS	REFUSED the tool's exit 15: every method is walked, for:	no
+root_book_e072	PASS	REFUSED the tool's exit 15: every method is walked, for:	no
+root_service	PASS	REFUSED the tool's exit 11: every method is walked, for:	no
+root_through	PASS	REFUSED the tool's exit 15: every method is walked, for:	no
+root_through_own	PASS	REFUSED the tool's exit 15: every method is walked, for:	no
+shared_ref_1	PASS	FAIL exit 4, expected 0	no
+shared_ref_2	PASS	FAIL exit 4, expected 0	no
+shared_ref_3	PASS	FAIL exit 4, expected 0	no
+shared_ref_5	PASS	FAIL exit 5, expected 0	no
+start_by_path	PASS	REFUSED the tool's exit 15: every method is walked, for:	no
+thread_names	PASS	REFUSED the tool's exit 15: every method is walked, for:	no

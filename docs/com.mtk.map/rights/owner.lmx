@@ -1,0 +1,80 @@
+# This owner is the ONLY published address for a mixed document. Its local
+# store, authority, verifier, file keys and decrypted buffers never travel.
+# An admission ID resolves to a bound session on this lane, never to a wire
+# pointer. Store operations run synchronously in the same serialized turn.
+MixFieldOwnerMessage:
+    store :@
+    sessions :@
+    registry :@
+    policy :@
+    vault :@
+    ---
+    admission :int
+    request :@
+    return: @
+    field:
+        throws: copy(@MapThrows)
+        evidence :@ sessions\verified(admission request)
+        if: evidence = 0
+            throw: MapFailure("access denied")
+        cell :@ store\exact(request\documentId request\objectId)
+        if: cell = 0 || policy\accept(evidence cell request) = 0
+            throw: MapFailure("access denied")
+        # A public delegate never handles the enclosing document or a parent.
+        mode :int MixAuthority\scope\route(cell\selected request\operation)
+        if: mode = 0
+            throw: MapFailure("access denied")
+        if: mode = 1
+            return: store\plainScalar(cell request)
+        # Every decision uses current roles, epoch, revocation and clock,
+        # including replay, another export and delivery after a queue delay.
+        chain :@ registry\current(cell)
+        leaf :@ registry\resolve(evidence cell)
+        if: MixAuthority\check\allowed(chain leaf evidence\subject cell\id request\operation) = 0
+            throw: MapFailure("access denied")
+        if: mode = 3
+            proposed :@ registry\candidate(cell evidence leaf request)
+            if: MixAuthority\grant\narrow(chain leaf evidence\subject proposed) = 0
+                throw: MapFailure("access denied")
+            return: registry\issueOpaque(proposed)
+        if: request\operation = 1
+            # Authenticated open and rewrap for this recipient inside the vault.
+            # Only a recipient-bound envelope is eligible for sys.toLmx.
+            bound :@ store\context(cell cell\revision)
+            return: vault\recipientEnvelope(cell\keyRef cell\packet bound evidence)
+        if: request\operation != 2 || cell\revision != request\expected
+            throw: MapFailure("access denied")
+        next :@ store\context(cell, cell\revision + 1)
+        packet :@ vault\fromRecipient(cell\keyRef request\packet next evidence)
+        if: packet = 0
+            throw: MapFailure("access denied")
+        return: store\commitSealed(cell request\expected next packet)
+    ---
+    admission :int
+    request :@
+    return: @
+    protect:
+        throws: copy(@MapThrows)
+        # Only the configured owner may enroll a cell or create a root grant.
+        evidence :@ sessions\verified(admission request)
+        cell :@ store\exact(request\documentId request\objectId)
+        if: evidence = 0 || cell = 0 || policy\enroll(evidence cell request) = 0
+            throw: MapFailure("access denied")
+        if: cell\selected || cell\revision != request\expected
+            throw: MapFailure("access denied")
+        bound :@ store\context(cell, cell\revision + 1)
+        staged :@ vault\sealNew(cell bound)
+        if: staged = 0
+            throw: MapFailure("provider unavailable")
+        # All-or-nothing. The store discards a staged key on rollback.
+        return: store\installProtection(cell staged registry request)
+    ---
+    admission :int
+    request :@
+    return: @
+    revoke:
+        throws: copy(@MapThrows)
+        evidence :@ sessions\verified(admission request)
+        if: evidence = 0 || policy\mayRevoke(evidence request) = 0
+            throw: MapFailure("access denied")
+        return: registry\revokeExact(evidence request)

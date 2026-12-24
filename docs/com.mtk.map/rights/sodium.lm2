@@ -1,0 +1,74 @@
+include: "<sodium/core.h>"
+include: "<sodium/crypto_pwhash.h>"
+include: "<sodium/crypto_aead_xchacha20poly1305.h>"
+include: "<sodium/randombytes.h>"
+include: "<sodium/utils.h>"
+include: "<string.h>"
+# C99 provider only. No KeyRef, verifier or clear buffer goes on the wire.
+# All byte counts include data only. Destination buffers are disjoint.
+MixSodium:
+    start:
+        return: int
+        ready:
+            if: c.sodium_init() < 0
+                return: 0
+            return: c.crypto_aead_xchacha20poly1305_ietf_keybytes() = 32U && c.crypto_aead_xchacha20poly1305_ietf_npubbytes() = 24U && c.crypto_aead_xchacha20poly1305_ietf_abytes() = 16U
+    keys:
+        return: @byte
+        create:
+            key :@byte (cast: (@byte) c.sodium_malloc(32U))
+            if: key != 0
+                c.crypto_aead_xchacha20poly1305_ietf_keygen(key)
+            return: key
+    release:
+        key :@byte
+        drop:
+            if: key != 0
+                c.sodium_free(key)
+    password:
+        encoded :@char
+        room :size_t
+        password :@char
+        lengthBytes :size_t
+        return: int
+        # Argon2id13. The encoded verifier is owner-local, not a data key.
+        create:
+            if: encoded = 0 || room < c.crypto_pwhash_strbytes() || password = 0 || lengthBytes = 0U
+                return: 0
+            return: c.crypto_pwhash_str_alg(encoded password lengthBytes c.crypto_pwhash_opslimit_interactive() c.crypto_pwhash_memlimit_interactive() c.crypto_pwhash_alg_argon2id13()) = 0
+        matches:
+            if: encoded = 0 || room < c.crypto_pwhash_strbytes() || password = 0 || lengthBytes = 0U
+                return: 0
+            if: c.memchr(encoded 0 room) = 0 || c.strncmp(encoded "$argon2id$v=19$" 15U) != 0
+                return: 0
+            if: c.crypto_pwhash_str_needs_rehash(encoded c.crypto_pwhash_opslimit_interactive() c.crypto_pwhash_memlimit_interactive()) != 0
+                return: 0
+            return: c.crypto_pwhash_str_verify(encoded password lengthBytes) = 0
+    field:
+        key :@byte
+        nonce :@byte
+        source :@byte
+        size :size_t
+        context :@byte
+        contextSize :size_t
+        out :@byte
+        room :size_t
+        return: int
+        # Private primitive, only after object policy. Nonce has 24 bytes.
+        seal:
+            if: key = 0 || source = 0 || out = 0 || nonce = 0 || context = 0 || contextSize = 0U
+                return: 0
+            if: room < 16U || size > room - 16U || size > c.crypto_aead_xchacha20poly1305_ietf_messagebytes_max()
+                return: 0
+            c.randombytes_buf(nonce 24U)
+            return: c.crypto_aead_xchacha20poly1305_ietf_encrypt(out 0 source size context contextSize 0 nonce key) = 0
+        open:
+            if: key = 0 || source = 0 || out = 0 || nonce = 0 || context = 0 || contextSize = 0U
+                return: 0
+            if: size < 16U || size - 16U > room
+                return: 0
+            status :int c.crypto_aead_xchacha20poly1305_ietf_decrypt(out 0 0 source size context contextSize nonce key)
+            if: status != 0
+                c.sodium_memzero(out room)
+                return: 0
+            return: 1

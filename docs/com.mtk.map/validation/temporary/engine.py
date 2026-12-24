@@ -39,7 +39,7 @@ class Engine:
         return line.split()
 
     def run(self, cmd, *args):
-        if cmd == 10 or not 2 <= cmd <= 15 or len(args) > 5 or any(abs(n) > 500_000_000 for n in args):
+        if cmd in (10, 16) or not 2 <= cmd <= 21 or len(args) > 5 or any(abs(n) > 500_000_000 for n in args):
             raise ValueError('out of range for the small terminal harness')
         fields = [cmd, *args, *([0] * (5 - len(args)))]
         return tuple(map(int, self.exchange(' '.join(str(int(n)) for n in fields))))
@@ -97,3 +97,36 @@ class Engine:
         if rows['code'] or rows['diag']:
             raise ValueError(str(rows['diag'][:1]))
         return rows['nodes']
+
+    def legacy(self, operation, value='', slot=0):
+        if slot not in (0, 1):
+            raise ValueError('invalid panel')
+        # Private local bridge, no command interpreter. The native kit owns
+        # selected/excepted paths and the reverse index across every UI turn.
+        text = str(value)
+        if len(text.encode()) >= 1024 or any(c in text for c in '\n\r\0\\'):
+            raise ValueError('Путь не поддерживается ноябрьским файловым портом')
+        self.file.write_bytes(text.encode())
+        request = f'16 {operation + 10 * slot} {self.file}'
+        if operation != 7:
+            fields = self.exchange(request)
+            if operation == 8:
+                if fields[0] != '0':
+                    raise ValueError('Ошибка десятичного выражения · код ' + fields[0])
+                return fields[1]
+            return int(fields[0])
+        self.process.stdin.write(request + '\n')
+        self.process.stdin.flush()
+        selected, exceptions = [], []
+        for line in self.process.stdout:
+            if line == '.\n':
+                return tuple(selected), tuple(exceptions)
+            if line.startswith('+'):
+                selected.append(Path(line[1:-1]))
+            elif line.startswith('-'):
+                excluded = Path(line[1:-1])
+            elif line.startswith('='):
+                exceptions.append((excluded, Path(line[1:-1])))
+            else:
+                raise RuntimeError('selection port')
+        raise RuntimeError('selection owner stopped')

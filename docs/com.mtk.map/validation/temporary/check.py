@@ -60,6 +60,12 @@ def viewer(e, root):
     app.press('DOWN')
     app.press('F3')
     p = app.page
+    assert app.side == 1 and app.pages[0].folder == left
+    assert p.preview and not app.full
+    app.press('EXPAND')
+    assert app.full == 2 and app.page is p
+    app.press('ESC')
+    assert not app.full and app.page is p
     assert len(p.items) == 32 and p.items[1].caption == ''
     for direction, start in [(1, 0), (1, 5), (1, 0), (-1, 5)]:
         app.find('test', direction)
@@ -84,6 +90,7 @@ def viewer(e, root):
     assert app.page.current.caption == 'ряд 22!'
     assert name.read_bytes() == content.encode()
     app.visit(0)
+    app.press('TAB')
     app.press('INS')
     app.press('REFRESH')
     assert app.page.items[1].marked
@@ -100,7 +107,7 @@ def viewer(e, root):
     app.press('DOWN')
     app.press('ENTER')
     assert len(app.outbox) == 1 and app.outbox[0].paths == (name,)
-    assert not list(right.iterdir())
+    assert (right / name.name).read_bytes() == name.read_bytes() and app.marks == ((), ())
     app.visit(0)
     app.press('F7')
     for key in 'новая':
@@ -112,10 +119,13 @@ def viewer(e, root):
     assert app.side == 1 and app.trail is before
     app.press('TAB')
     app.press('F9')
+    assert app.full == 1
+    app.press('ENTER')
+    assert app.side == 0 and not app.full
     app.press('DOWN')
     app.press('ENTER')
-    assert app.page.title == 'Files'
-    assert app.trail.entries[-2].title == 'Меню'
+    assert app.page.title == 'Файлы'
+    assert app.trail.entries[-2].title == 'Панель'
     assert app.trails[1] is before
     assert e.run(2, 0, 1, 0, 0, 9) == (1, -1, 0)
     q = doc.publish(e, paragraphs('тест', '"текст" \\ {tag} %7B'))
@@ -153,8 +163,17 @@ def window_check(e, root):
     c = Console(log=['x'], text='а界бвгд', pos=3)
     shown = c.display(e, 5, 10, True)
     hidden = c.display(e, 5, 10, False)
-    assert shown[0] == hidden[0] and shown[2] == 8
+    assert shown[0] == hidden[0] and shown[2] == 0
     assert hidden[2] == hidden[1] == 2 and hidden[3] == shown[3] == 1
+    app.console.log = ['first', 'second']
+    app.console.text, app.console.pos = 'echo Микс', 6
+    projected = session.update({})['rows'][1]['child']
+    assert projected['cursor'] == 0 and len(projected['lines']) == 1
+    expanded = session.update(dict(path='0', key='TOGGLE'))['rows'][0]['child']
+    assert expanded['cursor'] == 2 and expanded['lines'][2] == projected['lines'][0]
+    assert (expanded['index'],expanded['column']) == (projected['index'],projected['column'])
+    session.update(dict(path='0', key='TOGGLE'))
+    app.console.text, app.console.pos = '', 0
     app.press('ESC')
     assert len(app.trail.entries) == 3 and app.trail.at == 1
     app.press('ENTER')
@@ -163,8 +182,9 @@ def window_check(e, root):
     app.forward()
     app.press('UP')
     app.press('ENTER')
-    assert len(app.trail.entries) == 3 and app.page.title == 'Справка'
-    assert app.pages[1].query == 'MixPath'
+    assert len(app.trails[0].entries) == 3 and app.page.title == 'Справка' and app.full == 1
+    app.press('ESC')
+    assert app.trail.at == 1 and not app.full
     app.press('TOGGLE')
     assert len(session.update({})['rows']) == 1
     app.press('TOGGLE')
@@ -177,11 +197,206 @@ def window_check(e, root):
     print('document-owned fonts, nested left/right workspaces, terminal and branching OK')
 
 
+def collections(e, root):
+    left, right = root/'left', root/'right'
+    tree, dest = left/'tree', left/'dest'
+    dest.mkdir(parents=True)
+    right.mkdir()
+    (tree/'a').mkdir(parents=True)
+    (tree/'keep').write_bytes(b'K'*150000)
+    (tree/'a'/'omit').write_text('not selected')
+    (tree/'a'/'again').write_text('back')
+    (left/'single').write_text('alone')
+    (right/'other').write_text('other')
+    app = Manager.load(e, left, right, root).items[1].payload
+    app.visit(0)
+    def pick(key, cmd='ENTER'):
+        app.page.focus = next(i for i,r in enumerate(app.page.items) if r.key == str(key))
+        app.press(cmd)
+    pick(tree,'INS')
+    pick(tree)
+    assert next(r.marked for r in app.page.items if r.key == str(tree/'a'))
+    pick(tree/'a','INS')
+    pick(tree/'a')
+    pick(tree/'a'/'again','INS')
+    pick(tree)
+    pick(left)
+    assert app.files(1, tree/'keep') and not app.files(1, tree/'a'/'omit')
+    assert app.files(1, tree/'a'/'again') and app.marks[1] == ((tree/'a',tree),)
+    pick(left/'single','INS')
+    old = app.marks
+    app.press('TAB')
+    assert not app.marks[0]
+    pick(right/'other','INS')
+    app.press('SWAP')
+    assert app.side == 0 and app.marks[0] == (right/'other',)
+    app.press('SWAP')
+    app.press('TAB')
+    assert app.marks == old
+    app.press('CALC')
+    assert app.page.collection
+    pick(left/'single','INS')
+    assert left/'single' not in app.marks[0]
+    pick('resume')
+    for k in '0.1+0.2':
+        app.press(k)
+    app.press('ENTER')
+    assert app.page.current.caption == '0.3'
+    app.visit(0)
+    app.press('MARKS')
+    pick('F5')
+    pick('send')
+    assert (right/'tree'/'keep').read_bytes() == b'K'*150000
+    assert not (right/'tree'/'a'/'omit').exists()
+    assert not (right/'again').exists()
+    assert (right/'tree'/'a'/'again').read_text() == 'back'
+    assert not app.marks[0], app.marks
+    app.press('ESC')
+    app.press('ESC')
+    assert app.page.collection and not any(i.action == 'drop' for i in app.page.items)
+    app.visit(0)
+    pick(left/'single','INS')
+    pick(dest)
+    app.press('MARKS')
+    pick('HERE')
+    pick('send')
+    assert (dest/'single').read_text() == 'alone'
+    app.visit(0)
+    (left/'single').write_text('changed')
+    pick(left/'single','INS')
+    pick(dest)
+    app.press('HERE')
+    pick('send')
+    assert (dest/'single').read_text() == 'alone' and app.marks[0] == (left/'single',)
+    app.press('NOTES')
+    pick('clear')
+    assert not app.marks[0]
+    pick('resume')
+    assert app.page.title == 'Блокнот'
+    app.press('TAB')
+    app.press('MARKS')
+    assert app.marks[0] == (right/'other',)
+    pick('clear')
+    app.visit(0)
+    pick(right/'other')
+    assert app.side == 0 and app.page.preview
+    print('two independent collections, exception/reselection, opposite + here, retry, review and calculator OK')
+
+
+def relative_paths(e, root):
+    # Run the original ABI with the new L2 root rule, without the UI.
+    src, dst = root/'abc', root/'target'
+    dst.mkdir()
+    source = src/'skip'/'under'/'with'
+    source.mkdir(parents=True)
+    for name in ('one','two'):
+        folder = source/name
+        folder.mkdir()
+        (folder/'same').write_text(name)
+        (folder/'omit').write_text('excluded')
+    (src/'skip'/'omit').write_text('excluded')
+    (src/'public').write_text('ordinary')
+    f = e.legacy
+    def change(op, path):
+        assert f(op, path) == 0, (op, path)
+    f(4)
+    change(2, src)
+    change(3, src/'skip')
+    change(2, source)
+    change(3, source/'one')
+    change(2, source/'one'/'same')
+    change(3, source/'two'/'omit')
+    before = f(7)
+    assert f(5, src/'skip') == 107 and f(7) == before
+    (dst/'abc').write_text('block')
+    assert f(5, dst) == 104 and f(7) == before
+    (dst/'abc').unlink()
+    change(5, dst)
+    assert not f(7)[0]
+    assert sorted(str(p.relative_to(dst)) for p in dst.rglob('*') if p.is_file()) == [
+        'abc/public', 'abc/skip/under/with/one/same', 'abc/skip/under/with/two/same']
+    for name in ('one','two'):
+        assert (dst/'abc/skip/under/with'/name/'same').read_text() == name
+    # A child marked before its parent is absorbed once. Its exception survives.
+    other = root/'other'
+    other.mkdir()
+    change(2, source/'one')
+    change(3, source/'one'/'omit')
+    change(2, src)
+    change(5, other)
+    assert not f(7)[0] and not (other/'one').exists()
+    assert not (other/'abc/skip/under/with/one/omit').exists()
+    assert (other/'abc/skip/under/with/one/same').read_text() == 'one'
+    # Prefix lookalikes are unrelated. Without an explicit ancestor, flatten
+    # just the root itself as ClearShell did.
+    prefix = root/'ab'
+    prefix.mkdir()
+    direct = root/'direct'
+    direct.mkdir()
+    change(2, prefix)
+    change(2, source/'one'/'same')
+    change(5, direct)
+    assert (direct/'same').read_text() == 'one' and (direct/'ab').is_dir()
+    assert not f(7)[0]
+    print('selected ancestor, nested exclusions, equal names, retry, reverse order, prefix boundary OK')
+
+
+def screens(e, root):
+    session = Session(e, root)
+    app = session.app
+    def state(w,h):
+        return session.update(dict(width=w, height=23, screenWidth=w, screenHeight=h))['rows']
+    def turn(key):
+        return session.update(dict(path='0', key=key))['rows'][1]['child']
+    assert session.update({'playlist': [20, 3, 2, 1, 0, 0]}) == -1
+    assert session.update({'playlist': [20, 3, 2, 1, 1, 0]}) == 0
+    assert session.update({'playlist': [20, 3, 0, -1, 1, 0]}) == 2
+    assert session.update({'playlist': [20, 3, 2, 1, 0, 1]}) != 2
+    assert session.update({'playlist': [21, 250, 8000, -1]}) == -1
+    assert session.update({'playlist': [21, 5000, 8000, 1]}) == 6000
+    for w,h in [(900,500), (500,900), (500,500)]:
+        rows = state(w,h)
+        ws = rows[1]['child']
+        assert len(rows[0]['buttons']) == 5 and len(rows[2]['buttons']) == 10
+        assert ws['stacked'] == (h>w) and [p['side'] for p in ws['panels']] == [0,1]
+        assert session.targets['0/0.2'].side == 0 and app.trail.at == 2
+    assert turn('PICKFILES')['full'] == 1
+    assert turn('RIGHTFILES')['active'] == 1 and not app.full and app.page.title == 'Файлы'
+    assert turn('PICKCOMMANDS')['full'] == 1
+    assert turn('LEFTCOMMANDS')['active'] == 0 and not app.full and app.page.title == 'Команды'
+    for side in (0,1):
+        turn(('LEFTMENU','RIGHTMENU')[side])
+        ws = turn('APPS')
+        assert ws['active'] == side and not ws['full']
+        assert {row['detail'] for row in ws['panels'][side]['rows']} >= {'CALC','PLAYER'}
+        ws = turn('PLAYER')
+        assert ws['panels'][side]['media'] == 'LOAD'
+        trails = [(t.at, t.entries[t.at]) for t in app.trails]
+        ws = turn('OPTIONS')
+        assert ws['full'] == 1 and len(ws['panels']) == 1
+        turn('TAB')
+        assert app.side == side
+        turn('ESC')
+        assert all(i==t.at and t.entries[i] is p for (i,p),t in zip(trails,app.trails))
+        turn('EXPAND')
+        assert not app.full
+    app.visit(0)
+    turn('DOWN')
+    ws=turn('F3')
+    assert ws['panels'][0]['expand'] and not ws['panels'][1]['expand']
+    assert turn('EXPAND')['full'] == 2
+    assert len(state(540,850)[1]['child']['panels']) == 1
+    assert len(turn('ESC')['panels']) == 2 and app.side == 0
+    turn('ESC')
+    assert app.side == 1
+    print('orientation, explicit sides, settings, MP3 controls and full preview OK')
+
+
 if __name__ == '__main__':
     if not __debug__:
         raise SystemExit('Run with assertions enabled')
     with Engine(sys.argv[1]) as engine:
-        for folder in [doc.DRAFT, doc.DRAFT.parent / 'http']:
+        for folder in [doc.DRAFT, doc.DRAFT.parent / 'http', doc.DRAFT.parent / 'rights']:
             for source in sorted(folder.glob('*.lmx')):
                 assert engine.read(source.read_bytes())
         paths(engine)
@@ -189,3 +404,6 @@ if __name__ == '__main__':
             viewer(engine, Path(tmp))
         with tempfile.TemporaryDirectory() as tmp:
             window_check(engine, Path(tmp))
+        for test in (collections, relative_paths, screens):
+            with tempfile.TemporaryDirectory() as tmp:
+                test(engine, Path(tmp))

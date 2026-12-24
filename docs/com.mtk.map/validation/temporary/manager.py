@@ -1,5 +1,5 @@
 # TEMPORARY — временная обвязка для проверки черновика Mix.
-"""Provider harness for the MixaManager draft. No shell and no disk mutations."""
+"""Provider harness for the MixaManager draft. Only the local November fixture can copy files."""
 from dataclasses import dataclass, field
 from pathlib import Path
 import re
@@ -66,6 +66,9 @@ class Page:
     offset: int = 0
     revision: int = 0
     editor: object = None
+    preview: bool = False
+    collection: bool = False
+    pending: object = None
 
     @property
     def current(self):
@@ -161,12 +164,17 @@ class Plan:
     destination: Path
     revision: int
     other_revision: int
+    snapshot: tuple
+    here: bool
+    origin: Path
+    slot: int
 
 
 @dataclass
 class Trail:
     entries: list
     at: int = 0
+    slot: int = 0
 
 
 def matches(page, query):
@@ -210,6 +218,13 @@ class Manager:
                             page.focus = i
                             instance.activate(item)
                             break
+                # Initial document content is not a user preview. Only F3
+                # or opening a file in a list creates an expandable view.
+                if 'initial' in part:
+                    row = next((r for r in instance.page.items
+                                if r.action == 'view' and r.caption == part['initial']), None)
+                    if row:
+                        instance.push(listing(instance.checked(row.payload)))
                 if 'find' in part:
                     instance.find(part['find'])
             instance.side = 0
@@ -240,7 +255,16 @@ class Manager:
         self.upper = []
         self.style = data.get('font', {})
         self.terminal_style = data['terminal'].get('font', {})
-        self.trails = [Trail([p]) for p in pages]
+        self.trails = [Trail([p], slot=i) for i, p in enumerate(pages)]
+        self.full, self.whole = 0, None
+        self.light = self.pointer = False
+        self.notes = ''
+        data_menu = doc.decode(engine, (doc.DRAFT / 'menus.lmx').read_bytes())
+        self.menus = {i['key']: (i['caption'], doc.buttons(i)) for i in data_menu['item']}
+        self.independent_keys = set(data_menu['full'].split())
+        if self.root:
+            for slot in (0, 1):
+                engine.legacy(4, slot=slot)
         line = data['terminal']['line']
         self.console = Console(text=line, pos=len(line))
         self.side, self.shown = 0, 1
@@ -252,11 +276,13 @@ class Manager:
 
     @property
     def page(self):
+        if self.full == 1:
+            return self.whole.entries[self.whole.at]
         return self.pages[self.side]
 
     @property
     def trail(self):
-        return self.trails[self.side]
+        return self.whole if self.full == 1 else self.trails[self.side]
 
     def checked(self, target):
         path = target.resolve(strict=True)
@@ -266,7 +292,7 @@ class Manager:
 
     def resize(self, height):
         self.height = max(1, height)
-        for p in self.pages:
+        for p in self.pages + ([self.page] if self.full == 1 else []):
             p.move(self.engine, self.height, 9)
 
     def base(self, side):
@@ -285,7 +311,13 @@ class Manager:
             pos = -pos - 1
             t.entries[pos:] = [page]
         t.at = pos
-        self.pages[self.side] = t.entries[pos]
+        if self.full != 1:
+            self.pages[self.side] = t.entries[pos]
+            if self.full == 2 and not self.page.preview:
+                self.full = 0
+            self.sync_marks()
+            if self.page.collection:
+                self.review(self.page.pending, replace=True)
         self.page.move(self.engine, self.height, 0)
 
     def push(self, page):
@@ -296,13 +328,20 @@ class Manager:
         current = self.page.current
         # Re-entering an identical transition reuses the stored viewport.
         # A new local edit or plan must not silently rebind an old handle.
-        page.edge = (page.label, page.raw, current.key if current else None,
+        page.edge = (page.label, page.raw, page.preview, current.key if current else None,
+                     object() if page.editor or page.collection else None,
                      tuple(i.payload for i in page.items if i.action == 'commit'))
         page.move(self.engine, self.height, 0)
         self.visit(0, page)
 
     def back(self):
+        if self.full == 2 or (self.full == 1 and not self.whole.at):
+            self.full = 0
+            return
+        preview = self.page.preview
         self.visit(self.trail.at - 1)
+        if preview and not self.page.preview:
+            self.side = 1 - self.side
 
     def forward(self):
         self.visit(self.trail.at + 1)
@@ -330,6 +369,7 @@ class Manager:
             self.trail.entries[self.trail.at] = self.pages[self.side] = new
         else:
             self.push(new)
+        self.sync_marks()
 
     def scroll(self, key):
         p = self.page
@@ -365,41 +405,106 @@ class Manager:
                                      f'{side + 1}.{index + 1} · {p.title} · {i + 1}'))
         self.push(Page('Все открытые документы · ' + needle, rows))
 
+    def target(self, intent=0):
+        return self.engine.run(17, self.side, self.full, intent, self.page.preview)[0]
+
+    def independent(self, page):
+        if self.full == 1:
+            self.push(page)
+        else:
+            if not page.raw and page.source is None:
+                page = doc.publish(self.engine, page)
+            page.label = self.pending or page.title
+            self.pending = ''
+            self.whole = Trail([page])
+            self.full = 1
+            page.move(self.engine, self.height, 9)
+
     def open_file(self, path):
+        target = self.target(1)
+        if target < 0:
+            return
         path = self.checked(path)
+        page = None
         if path.suffix == '.lmx' and path.is_file() and path.stat().st_size <= MAX_TEXT:
             raw = path.read_bytes()
             if raw.lstrip().startswith(b'document:'):
                 try:
-                    self.push(doc.external(self.engine, raw))
-                    return
+                    page = doc.external(self.engine, raw)
                 except (ValueError, KeyError, TypeError, IndexError, AttributeError, SyntaxError):
                     pass
-        self.push(listing(path))
+        if page is None:
+            page = doc.publish(self.engine, listing(path))
+        page.preview = True
+        self.side = target
+        self.pending = path.name
+        self.push(page)
 
     def menu(self, key):
         if key in ('LEFTMENU', 'RIGHTMENU'):
+            self.full = 0
             self.side = int(key == 'RIGHTMENU')
-        choices = {
-            'F9': ('Меню', self.upper or [('FILES', 'Files'), ('COMMANDS', 'Commands')]),
-            'F2': ('Меню пользователя', [('F1', 'Справка'), ('SAMPLE', 'Вложенный документ'),
-                                        ('F3', 'Просмотр'), ('F4', 'Правка строки')]),
-            'LEFTMENU': ('Left', [('REFRESH', 'Обновить'), ('SAMPLE', 'Вложенный документ')]),
-            'RIGHTMENU': ('Right', [('REFRESH', 'Обновить'), ('SAMPLE', 'Вложенный документ')]),
-            'FILES': ('Files', [('F3', 'Просмотр'), ('F4', 'Правка строки')] +
-                      [('F' + str(i), label) for i, label in ACTIONS.items()]),
-            'COMMANDS': ('Commands', [('F2', 'Меню пользователя'), ('SAMPLE', 'Вложенный документ'),
-                                      ('F1', 'Справка')]),
-            'OPTIONS': ('Options', [('KEYS', 'Клавиши'), ('FONT', 'Шрифт')])
-        }
-        title, entries = choices[key]
-        self.push(Page(title, [Item(k, label, k, 'key', k) for k, label in entries], menu=True))
+            self.pending = 'Right' if self.side else 'Left'
+            key = 'SIDE'
+        title, entries = self.menus[key]
+        if key == 'F9' and self.upper:
+            entries = self.upper
+        action = 'media' if key == 'PLAYER' else 'key'
+        page = Page(title, [Item(k, label, k, action, k) for k, label in entries], menu=True)
+        if key in self.independent_keys:
+            self.independent(page)
+        else:
+            self.push(page)
 
-    def plan(self, op, leaf=None):
-        p, other = self.base(self.side), self.base(1 - self.side)
+    def files(self, op, path='', side=None):
+        side = self.side if side is None else side
+        return self.engine.legacy(op, path, self.trails[side].slot)
+
+    @property
+    def marks(self):
+        if not self.root or self.full == 1 or not self.base(self.side):
+            return (), ()
+        return self.files(7)
+
+    def sync_marks(self):
+        if not self.root:
+            return
+        for side, page in enumerate(self.pages):
+            if page.folder or any(item.selectable for item in page.items):
+                for item in page.items:
+                    item.marked = item.selectable and bool(self.files(1, item.payload, side))
+
+    def review(self, pending=None, replace=False):
+        selected, exclusions = self.marks
+        rows = [Item(path, str(path), path, 'drop', 'снять') for path in selected]
+        rows.extend(Item(path, '− ' + str(path), path, 'restore', 'вернуть в ' + str(parent))
+                    for path, parent in exclusions)
+        if selected:
+            rows.extend([Item('clear', 'Снять все', action='clear'),
+                         Item('F5', 'Копировать в другую панель', 'F5', 'key'),
+                         Item('HERE', 'Копировать сюда', 'HERE', 'key'),
+                         Item('GROUP', 'Другие операции', 'FILES', 'key')])
+        if pending:
+            rows.append(Item('resume', 'Продолжить · ' + pending[0], pending, 'resume'))
+        rows.append(Item('cancel', 'Назад', action='back'))
+        result = doc.publish(self.engine, Page('Выделения · ' + str(len(selected)), rows, menu=True))
+        result.collection = True
+        result.pending = pending
+        if replace:
+            result.label, result.edge = self.page.label, self.page.edge
+            result.focus = min(self.page.focus, len(rows) - 1)
+            result.move(self.engine, self.height, 9)
+            self.trail.entries[self.trail.at] = self.pages[self.side] = result
+        else:
+            self.push(result)
+
+    def plan(self, op, leaf=None, here=False):
+        p = self.base(self.side)
+        other = self.base(self.side if here else 1 - self.side)
         if not p or not other:
             return
-        names = tuple(item.payload for item in p.items if item.marked)
+        snapshot = self.marks
+        names, excluded = snapshot
         if op == 7:
             if leaf is None:
                 self.input_page('Имя каталога', '', 'mkdir', None)
@@ -407,16 +512,118 @@ class Manager:
             if not leaf or leaf in ('.', '..') or '/' in leaf or '\\' in leaf:
                 raise ValueError('Нужно одно имя каталога')
             names = (p.folder / leaf,)
-        elif not names and p.current and p.current.selectable:
+        elif not names and p.current and p.current.selectable and not self.page.collection:
             names = (p.current.payload,)
         if not names or self.engine.run(6, op, 1, 1, 0) != (1,):
             return
-        plan = Plan(op, names, other.folder, p.revision, other.revision)
-        items = [Item('cancel', 'Отмена', action='back'), Item('send', 'Записать в план', plan, 'commit')]
+        plan = Plan(op, names, other.folder, p.revision, other.revision, snapshot, here,
+                    p.folder, self.trail.slot)
+        real = op == 5 and self.root
+        items = [Item('cancel', 'Отмена', action='back'),
+                 Item('send', 'Копировать' if real else 'Записать в план', plan, 'commit')]
         if op in (5, 6):
             items.append(Item('dest', 'Куда', other.folder, detail=str(other.folder)))
         items.extend(Item(f, str(f), f) for f in names)
-        self.push(Page(ACTIONS[op] + ' · без записи на диск', items))
+        if op != 7:
+            items.extend(Item(path, '− ' + str(path), path, detail=str(parent)) for path, parent in excluded)
+        self.push(Page(ACTIONS[op] + (' · подтвердите' if real else ' · план'), items))
+
+    def commit(self, data):
+        here, there = self.base(self.side), self.base(self.side if data.here else 1 - self.side)
+        fresh = (here and there and here.folder == data.origin and self.trail.slot == data.slot
+                 and here.revision == data.revision and there.revision == data.other_revision
+                 and there.folder == data.destination and self.marks == data.snapshot
+                 and not any(old is data for old in self.outbox))
+        if self.engine.run(6, data.operation, 1, bool(fresh), 1) != (2,):
+            self.push(paragraphs('Устаревший план', 'Панель или выделения изменились. Повторите выбор.'))
+            return
+        if data.operation != 5 or not self.root:
+            self.outbox.append(data)
+            self.push(paragraphs('План · диск не изменён', ACTIONS[data.operation] + '\n' +
+                                 '\n'.join(map(str, data.paths))))
+            return
+        for path in (*data.paths, data.destination):
+            if self.checked(path) != path:
+                raise ValueError('Требуется прямой путь внутри примера')
+        if not data.snapshot[0] and self.files(2, data.paths[0]):
+            raise ValueError('Не удалось выделить файл')
+        self.outbox.append(data)
+        status = self.files(5, data.destination)
+        self.serial += 1
+        for trail in self.trails:
+            for page in trail.entries:
+                if page.folder and page.folder.is_relative_to(data.destination):
+                    new = directory(page.folder, self.root)
+                    new.revision = self.serial
+                    new = doc.publish(self.engine, new)
+                    if page.current:
+                        page.focus = next((i for i, row in enumerate(new.items)
+                                           if row.key == page.current.key), page.focus)
+                    page.items, page.raw, page.revision = new.items, new.raw, new.revision
+                    page.move(self.engine, self.height, 9)
+        self.sync_marks()
+        labels = {0: 'Копирование завершено', 104: 'Файл уже существует',
+                  107: 'Назначение внутри источника', 105: 'Ошибка ввода-вывода'}
+        self.push(paragraphs(labels.get(status, 'Код копирования ' + str(status)),
+                             str(data.destination) + '\nОсталось выделений · ' + str(len(self.marks[0]))))
+
+    def tool(self, key):
+        if key == 'CALC':
+            self.input_page('Калькулятор', '', 'calculate', None)
+        elif key == 'NOTES':
+            self.input_page('Блокнот', self.notes, 'note', None)
+        elif key == 'HISTORY':
+            self.push(paragraphs('История команд', '\n'.join(x[2:] for x in self.console.log if x.startswith('> '))))
+        elif key == 'OUTPUT':
+            self.push(paragraphs('Терминал', '\n'.join(self.console.log)))
+        elif key == 'RUN':
+            self.shown = 0
+        elif key == 'PLANS':
+            self.push(paragraphs('Операции', '\n'.join(ACTIONS[p.operation] + ' · ' +
+                                 ', '.join(map(str, p.paths)) for p in self.outbox)))
+        elif key == 'PACKAGE':
+            roots, exc = self.marks
+            self.push(paragraphs('Для передачи', '\n'.join([*map(str, roots), *('− ' + str(p) for p, _ in exc)])))
+        elif key in ('BROWSE', 'ROOT', 'FIND', 'ADDRESS', 'ARCHIVE'):
+            base = self.base(self.side)
+            if not base:
+                raise ValueError('Каталог не подключён')
+            if key in ('BROWSE', 'ROOT'):
+                self.change(self.root if key == 'ROOT' else base.folder)
+            elif key == 'FIND':
+                self.input_page('Поиск в ' + str(base.folder), '', 'names', base)
+            elif not base.current or not base.current.selectable:
+                raise ValueError('Выберите файл')
+            elif key == 'ADDRESS':
+                self.console.text = str(base.current.payload)
+                self.console.pos = len(self.console.text)
+                self.push(paragraphs('Путь в терминале', self.console.text))
+            else:
+                import zipfile
+                path = self.checked(base.current.payload)
+                if not zipfile.is_zipfile(path):
+                    raise ValueError('Выберите ZIP-файл')
+                with zipfile.ZipFile(path) as archive:
+                    self.push(paragraphs(path.name, '\n'.join(archive.namelist())))
+        elif key == 'FONT':
+            self.independent(paragraphs('Шрифт', getattr(self, 'font_info', 'Параметры из документа LMX')))
+        elif key in ('F1', 'KEYS'):
+            self.independent(paragraphs('Справка', HELP))
+        elif key in ('COLORS', 'POINTER', 'RESET'):
+            if key == 'COLORS':
+                self.light = not self.light
+            elif key == 'POINTER':
+                self.pointer = not self.pointer
+            else:
+                self.light = self.pointer = False
+            self.independent(paragraphs('Оформление', ('Светлая' if self.light else 'Синяя') +
+                                        ' палитра\nУказатель · ' + ('крупный' if self.pointer else 'обычный')))
+        elif key in INFO:
+            show = self.independent if key in self.independent_keys else self.push
+            show(paragraphs(*INFO[key]))
+        else:
+            return False
+        return True
 
     def input_page(self, title, text, operation, payload):
         box = Console(log=[], text=text, pos=len(text))
@@ -431,11 +638,38 @@ class Manager:
         self.page.items[0].caption = box.text[:box.pos] + '│' + box.text[box.pos:]
         self.page.raw = doc.document(self.page)
 
-    def activate(self, item):
+    def activate(self, item, reviewed=False):
         if not item:
             return
         act, data = item.action, item.payload
-        if act == 'back':
+        if act == 'view' and not reviewed and self.marks[0]:
+            self.review(('Просмотр', item))
+            return
+        if act in ('clear', 'drop', 'restore'):
+            if self.files({'drop': 3, 'restore': 2, 'clear': 4}[act], data or ''):
+                raise ValueError('Не удалось изменить выделение')
+            self.sync_marks()
+            self.review(self.page.pending, replace=True)
+        elif act == 'resume':
+            key, row = data
+            self.back()
+            if row:
+                self.activate(row, True)
+            else:
+                self.press(key, True)
+        elif act == 'calculate':
+            text = self.page.editor.text
+            result = self.engine.legacy(8, text)
+            self.push(Page('Калькулятор', [Item('result', result, (0, result), 'quote', text),
+                                           Item('again', 'Новое выражение', 'CALC', 'key')]))
+        elif act == 'note':
+            self.notes = self.page.editor.text
+            self.push(paragraphs('Блокнот · в памяти', self.notes))
+        elif act == 'names':
+            query = self.page.editor.text.casefold()
+            self.push(Page('Поиск в ' + str(data.folder),
+                           [row for row in data.items if row.selectable and query in row.caption.casefold()]))
+        elif act == 'back':
             self.back()
         elif act == 'dir':
             self.change(data)
@@ -448,8 +682,8 @@ class Manager:
             self.pending = item.caption
             before = self.page
             try:
-                self.press(data)
-                if self.page is before:
+                self.press(data, reviewed)
+                if self.page is before and self.shown and self.running:
                     self.push(paragraphs(item.caption, 'Для этого действия выберите подходящую строку.'))
             finally:
                 self.pending = ''
@@ -478,15 +712,7 @@ class Manager:
             self.page.revision += 1
             self.page.raw = doc.document(self.page)
         elif act == 'commit':
-            here, there = self.base(self.side), self.base(1 - self.side)
-            fresh = (here.revision == data.revision and there.revision == data.other_revision
-                     and there.folder == data.destination)
-            if self.engine.run(6, data.operation, 1, fresh, 1) == (2,):
-                self.outbox.append(data)
-                self.push(paragraphs('План · диск не изменён', ACTIONS[data.operation] + '\n' +
-                                     '\n'.join(map(str, data.paths))))
-            else:
-                self.push(paragraphs('Устаревший план', 'Панель изменилась. Повторите выбор.'))
+            self.commit(data)
 
     def command(self):
         c = self.console
@@ -518,7 +744,35 @@ class Manager:
         else:
             c.log.append('pwd   ls   cd <путь>   echo   clear   go <номер>   quit')
 
-    def press(self, key):
+    def press(self, key, reviewed=False):
+        if self.shown:
+            if key == 'EXPAND':
+                if self.target(3) >= 0:
+                    self.full = 2
+                return
+            if key == 'COLLAPSE':
+                self.full = 0
+                return
+            if self.full and key in ('TAB', 'SWAP'):
+                return
+            if key in ('LEFTFILES', 'RIGHTFILES', 'LEFTCOMMANDS', 'RIGHTCOMMANDS'):
+                self.full = 0
+                self.side = int(key.startswith('RIGHT'))
+                kind = 'FILES' if key.endswith('FILES') else 'COMMANDS'
+                self.pending = self.menus[kind][0]
+                self.menu(kind)
+                return
+            if key in ('LEFTMENU', 'RIGHTMENU'):
+                self.menu(key)
+                return
+            if self.full == 1 and key not in self.independent_keys and key not in MOVE and key not in (
+                    'ENTER', 'ESC', 'BACK', 'FORWARD', 'BACKSPACE', 'LEFT', 'RIGHT', 'TOGGLE', 'F10'):
+                return
+            unrelated = key in ('F4', 'F7', 'F10', 'CALC', 'NOTES', 'PLAYER', 'SAMPLE',
+                                'ARCHIVE', 'CONTACTS', 'NOTIFY', 'JOBS', 'CAMERA', 'LOCATION', 'ADDRESS', 'RUN')
+            if unrelated and self.engine.run(18, bool(self.marks[0]), 1, reviewed)[0]:
+                self.review((key, None))
+                return
         code = {'TAB': 9, 'TOGGLE': 15, 'SWAP': 16}.get(key, 0)
         self.side, self.shown, action = self.engine.run(3, self.side, self.shown, code)
         p = self.page
@@ -550,25 +804,34 @@ class Manager:
                 self.change(p.folder.parent)
         elif key == 'ENTER':
             self.activate(p.current)
-        elif key == 'INS' and p.current and p.current.selectable:
-            p.current.marked = not p.current.marked
+        elif key == 'INS' and p.collection and p.current and p.current.action in ('drop', 'restore'):
+            self.activate(p.current)
+        elif key == 'INS' and self.root and p.current and p.current.selectable:
+            path = p.current.payload
+            if self.checked(path) != path or self.files(3 if self.files(1, path) else 2, path):
+                raise ValueError('Не удалось изменить выделение')
+            self.sync_marks()
             p.move(self.engine, self.height, 2)
         elif key == 'FORWARD':
             self.forward()
         elif key == 'SAMPLE':
             self.push(doc.external(self.engine, (doc.DRAFT / 'example.lmx').read_bytes()))
-        elif key == 'FONT':
-            self.push(paragraphs('Шрифт', getattr(self, 'font_info', 'Параметры из документа LMX')))
-        elif key in ('F1', 'KEYS'):
-            self.push(paragraphs('Справка', HELP))
-        elif key in ('F2', 'F9', 'LEFTMENU', 'RIGHTMENU', 'FILES', 'COMMANDS', 'OPTIONS'):
+        elif key == 'MARKS':
+            self.review()
+        elif key in self.menus:
             self.menu(key)
+        elif key == 'HERE':
+            self.plan(5, here=True)
+        elif self.tool(key):
+            return
         elif key == 'F3':
-            self.activate(self.context().current)
+            item = self.context().current
+            if item and item.action in ('view', 'dir'):
+                self.activate(item, reviewed)
         elif key == 'F4':
             p = self.context()
             if p.current and p.current.action == 'view':
-                self.push(listing(self.checked(p.current.payload)))
+                self.open_file(p.current.payload)
                 p = self.page
             if p.current and p.current.action == 'quote':
                 self.input_page('Изменить строку · в памяти', p.current.caption, 'save', p.current)
@@ -585,11 +848,32 @@ class Manager:
 HELP = """Tab меняет сторону. Ctrl+U меняет панели местами.
 Ctrl+O скрывает или показывает обе панели.
 ↑ ↓ Home End PgUp PgDn перемещают выделение. Insert ставит метку.
-F2 / F9 открывает меню на текущей стороне. Esc возвращает прежний список.
+F2 открывает меню стороны, F9 открывает общее меню. Esc возвращает прежний список.
 Enter открывает строку или исполняет набранную команду.
-F3 открывает файл. F4 правит строку в памяти.
-F5–F8 готовят план операции. Диск не изменяется.
+F3 открывает файл напротив. «Расширить» разворачивает просмотр. Esc сворачивает его.\nF4 правит строку в памяти.
+F5 копирует в другую панель в каталоге примера. F6–F8 готовят план.
 Для F7 имя вводится прямо в списке. Ctrl+R обновляет каталог.
 Команды   pwd   ls   cd <путь>   echo   clear   go <номер>   quit
 Стрелки ← → сдвигают длинный текст, при наборе перемещают каретку.
 Ctrl+B / Ctrl+F назад и вперёд. Ctrl+G поиск.\nF10 завершает просмотр."""
+
+# Host-only ports are explicit, never implicit desktop permissions.
+INFO = {
+    'ABOUT': ('MixaManager', 'Mix · документ LMX\nДва списка и терминал · F1'),
+    'PROTECTED': ('Выбранные данные', 'Выберите идентификатор поля у владельца Mix.\nКлючи остаются у владельца.'),
+    'GRANTS': ('Передача прав', 'Выдача действует только на выбранное поле.\nСрок и права ограничены родительским билетом.'),
+    'REVOKE': ('Отзыв', 'Отзыв предка закрывает доступ по всей ветви. Требуется владелец Mix.'),
+    'ACCESS': ('Проверка пароля', 'Нужен локальный провайдер Mix. В окне примера пароль не вводится.'),
+    'SYSTEM': ('Разрешения устройства', 'Порт приложений Android не подключён.'),
+    'SERVICE': ('Служба', 'Порт службы устройства не подключён.'),
+    'STARTUP': ('Автозапуск', 'Требуется служба запуска устройства.'),
+    'CAMERA': ('Камера', 'Требуется разрешение и порт камеры.'),
+    'LOCATION': ('Местоположение', 'Требуется разрешение и порт геолокации.'),
+    'NOTIFY': ('Уведомления', 'Системная лента не подключена.'),
+    'PHONE': ('Телефонная книга', 'Требуется порт контактов.'),
+    'CALL': ('Позвонить', 'Требуется порт телефонии.'),
+    'SMS': ('Сообщение', 'Требуется порт SMS.'),
+    'EMAIL': ('Почта', 'Почтовый клиент не подключён.'),
+    'SEND': ('Передача', 'Нет подключённых приложений.'),
+    'CANCEL': ('Остановка', 'Внешних процессов нет.'),
+}

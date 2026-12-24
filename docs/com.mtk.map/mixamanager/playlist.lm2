@@ -1,0 +1,51 @@
+# Port of mixa_audio_next_file/prev_file over a filtered, playable list.
+# The device owns decoding, file handles, duration probes and output.
+MixaPlaylist:
+    select:
+        count :int
+        index :int
+        direction :int
+        loop :int
+        random :int
+        return: int
+        next:
+            if: count < 1 || index < 0 || index >= count
+                return: -1
+            if: direction != 1 && direction != -1
+                return: -1
+            candidate :int index + direction
+            if: candidate >= 0 && candidate < count
+                return: candidate
+            if: random != 0 && count > 1
+                # Preserve the November controller's deterministic fallback.
+                wide :longlong index
+                choice :longlong (wide * 7 + 1) % count
+                if: choice = index
+                    choice := (choice + 1) % count
+                return: (cast: (int) choice)
+            if: loop = 0
+                return: -1
+            if: direction = 1
+                return: 0
+            return: count - 1
+    position:
+        elapsed :int
+        duration :int
+        direction :int
+        return: int
+        # -1 means cross the track boundary, -2 means stop.
+        step:
+            if: elapsed < 0 || duration < 0
+                return: -2
+            if: direction = -1
+                if: elapsed < 1000
+                    return: -1
+                return: elapsed - 1000
+            if: direction != 1 || elapsed > 2147482647
+                return: -2
+            if: duration > 0
+                if: elapsed >= duration
+                    return: -2
+                if: duration - elapsed < 1000
+                    return: -1
+            return: elapsed + 1000

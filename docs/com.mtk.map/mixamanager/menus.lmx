@@ -1,0 +1,420 @@
+document:
+    title: "MixaManager"
+    full: "F9 PICKFILES PICKCOMMANDS OPTIONS FONT THEME RIGHTS SYSTEM SERVICE STARTUP KEYS ABOUT F1 PROTECTED GRANTS REVOKE ACCESS COLORS POINTER RESET"
+    item:
+        key: "SIDE"
+        caption: "Панель"
+        payload:
+            item:
+                key: "BROWSE"
+                caption: "Каталог"
+            item:
+                key: "FILES"
+                caption: "Файлы"
+            item:
+                key: "COMMANDS"
+                caption: "Команды"
+            item:
+                key: "FIND"
+                caption: "Поиск имён"
+            item:
+                key: "ROOT"
+                caption: "Том и папки"
+            item:
+                key: "MARKS"
+                caption: "Выделения"
+            item:
+                key: "APPS"
+                caption: "Значки приложений"
+            item:
+                key: "CALC"
+                caption: "Калькулятор"
+            item:
+                key: "PLAYER"
+                caption: "MP3-плеер"
+            item:
+                key: "NOTES"
+                caption: "Блокнот"
+            item:
+                key: "ARCHIVE"
+                caption: "Архивы ZIP"
+            item:
+                key: "CONTACTS"
+                caption: "Контакты"
+            item:
+                key: "NOTIFY"
+                caption: "Уведомления"
+            item:
+                key: "JOBS"
+                caption: "Процессы"
+            item:
+                key: "REFRESH"
+                caption: "Обновить"
+            item:
+                key: "SAMPLE"
+                caption: "Вложенный документ"
+    item:
+        key: "F2"
+        caption: "Меню пользователя"
+        payload:
+            item:
+                key: "F1"
+                caption: "Справка"
+            item:
+                key: "SAMPLE"
+                caption: "Вложенный документ"
+            item:
+                key: "APPS"
+                caption: "Значки приложений"
+            item:
+                key: "CALC"
+                caption: "Калькулятор"
+            item:
+                key: "PLAYER"
+                caption: "MP3-плеер"
+            item:
+                key: "NOTES"
+                caption: "Блокнот"
+            item:
+                key: "BROWSE"
+                caption: "Каталог"
+            item:
+                key: "MARKS"
+                caption: "Выделения"
+            item:
+                key: "F3"
+                caption: "Просмотр"
+            item:
+                key: "F4"
+                caption: "Правка строки"
+            item:
+                key: "FILES"
+                caption: "Файлы"
+            item:
+                key: "COMMANDS"
+                caption: "Команды"
+            item:
+                key: "FIND"
+                caption: "Поиск имён"
+    item:
+        key: "FILES"
+        caption: "Файлы"
+        payload:
+            item:
+                key: "F3"
+                caption: "Просмотр"
+            item:
+                key: "F4"
+                caption: "Правка строки"
+            item:
+                key: "F5"
+                caption: "Копировать в другую панель"
+            item:
+                key: "HERE"
+                caption: "Копировать сюда"
+            item:
+                key: "MARKS"
+                caption: "Выделения и исключения"
+            item:
+                key: "F6"
+                caption: "Переместить"
+            item:
+                key: "F7"
+                caption: "Новый каталог"
+            item:
+                key: "F8"
+                caption: "Удалить"
+            item:
+                key: "FIND"
+                caption: "Поиск имён"
+            item:
+                key: "ARCHIVE"
+                caption: "Архивы ZIP"
+            item:
+                key: "SHARE"
+                caption: "Поделиться"
+            item:
+                key: "REFRESH"
+                caption: "Обновить"
+    item:
+        key: "COMMANDS"
+        caption: "Команды"
+        payload:
+            item:
+                key: "APPS"
+                caption: "Значки приложений"
+            item:
+                key: "CALC"
+                caption: "Калькулятор"
+            item:
+                key: "PLAYER"
+                caption: "MP3-плеер"
+            item:
+                key: "NOTES"
+                caption: "Блокнот"
+            item:
+                key: "CONTACTS"
+                caption: "Контакты"
+            item:
+                key: "SHARE"
+                caption: "Поделиться"
+            item:
+                key: "JOBS"
+                caption: "Процессы"
+            item:
+                key: "HISTORY"
+                caption: "Команды терминала"
+            item:
+                key: "NOTIFY"
+                caption: "Уведомления"
+            item:
+                key: "PLANS"
+                caption: "Планы операций"
+            item:
+                key: "F2"
+                caption: "Меню пользователя"
+            item:
+                key: "SAMPLE"
+                caption: "Вложенный документ"
+            item:
+                key: "F1"
+                caption: "Справка"
+    item:
+        key: "OPTIONS"
+        caption: "Настройки"
+        payload:
+            item:
+                key: "FONT"
+                caption: "Шрифт"
+            item:
+                key: "THEME"
+                caption: "Палитра и указатель"
+            item:
+                key: "RIGHTS"
+                caption: "Права на данные Mix"
+            item:
+                key: "SYSTEM"
+                caption: "Разрешения устройства"
+            item:
+                key: "SERVICE"
+                caption: "Служба"
+            item:
+                key: "STARTUP"
+                caption: "Автозапуск"
+            item:
+                key: "KEYS"
+                caption: "Клавиши"
+            item:
+                key: "ABOUT"
+                caption: "О программе"
+    item:
+        key: "APPS"
+        caption: "Приложения"
+        payload:
+            item:
+                key: "BROWSE"
+                caption: "📁  Файлы"
+            item:
+                key: "CALC"
+                caption: "🧮  Калькулятор"
+            item:
+                key: "PLAYER"
+                caption: "🎧  MP3-плеер"
+            item:
+                key: "NOTES"
+                caption: "📝  Блокнот"
+            item:
+                key: "ARCHIVE"
+                caption: "🗄  Архивы"
+            item:
+                key: "CONTACTS"
+                caption: "☎  Контакты"
+            item:
+                key: "NOTIFY"
+                caption: "🔔  Уведомления"
+            item:
+                key: "JOBS"
+                caption: "▣  Процессы"
+            item:
+                key: "SYSTEM"
+                caption: "⚙  Настройки приложений"
+            item:
+                key: "CAMERA"
+                caption: "📷  Камера"
+            item:
+                key: "LOCATION"
+                caption: "⌖  Моё местоположение"
+            item:
+                key: "F1"
+                caption: "?  Справка"
+    item:
+        key: "SHARE"
+        caption: "Поделиться"
+        payload:
+            item:
+                key: "ADDRESS"
+                caption: "Копировать путь в терминал"
+            item:
+                key: "PACKAGE"
+                caption: "Подготовить список файлов"
+            item:
+                key: "EMAIL"
+                caption: "Электронная почта"
+            item:
+                key: "SEND"
+                caption: "Внешнее приложение"
+    item:
+        key: "CONTACTS"
+        caption: "Контакты"
+        payload:
+            item:
+                key: "PHONE"
+                caption: "Телефонная книга"
+            item:
+                key: "CALL"
+                caption: "Позвонить"
+            item:
+                key: "SMS"
+                caption: "Сообщение"
+            item:
+                key: "EMAIL"
+                caption: "Электронная почта"
+    item:
+        key: "PLAYER"
+        caption: "MP3-плеер"
+        payload:
+            item:
+                key: "LOAD"
+                caption: "Открыть мои файлы"
+            item:
+                key: "FOLDER"
+                caption: "Добавить папку"
+            item:
+                key: "PLAY"
+                caption: "▶  Воспроизвести"
+            item:
+                key: "PAUSE"
+                caption: "Ⅱ  Пауза"
+            item:
+                key: "STOP"
+                caption: "■  Стоп"
+            item:
+                key: "PREV"
+                caption: "◀  Предыдущий файл"
+            item:
+                key: "NEXT"
+                caption: "▶  Следующий файл"
+            item:
+                key: "PREVDIR"
+                caption: "Предыдущая папка"
+            item:
+                key: "NEXTDIR"
+                caption: "Следующая папка"
+            item:
+                key: "SEEK"
+                caption: "Назад на секунду"
+            item:
+                key: "AHEAD"
+                caption: "Вперёд на секунду"
+            item:
+                key: "LOOP"
+                caption: "Повтор"
+            item:
+                key: "RANDOM"
+                caption: "Случайный порядок"
+            item:
+                key: "QUEUE"
+                caption: "Список воспроизведения"
+    item:
+        key: "JOBS"
+        caption: "Процессы"
+        payload:
+            item:
+                key: "RUN"
+                caption: "Ввести команду"
+            item:
+                key: "HISTORY"
+                caption: "История команд"
+            item:
+                key: "OUTPUT"
+                caption: "Вывод терминала"
+            item:
+                key: "CANCEL"
+                caption: "Отменить процесс"
+            item:
+                key: "SERVICE"
+                caption: "Служба"
+    item:
+        key: "RIGHTS"
+        caption: "Права Mix"
+        payload:
+            item:
+                key: "PROTECTED"
+                caption: "Выбранные данные"
+            item:
+                key: "GRANTS"
+                caption: "Цепочка делегирования"
+            item:
+                key: "REVOKE"
+                caption: "Отзыв прав"
+            item:
+                key: "ACCESS"
+                caption: "Проверка пароля"
+    item:
+        key: "THEME"
+        caption: "Оформление"
+        payload:
+            item:
+                key: "FONT"
+                caption: "Шрифт"
+            item:
+                key: "COLORS"
+                caption: "Палитра"
+            item:
+                key: "POINTER"
+                caption: "Указатель"
+            item:
+                key: "KEYS"
+                caption: "Клавиши"
+            item:
+                key: "RESET"
+                caption: "Сбросить оформление"
+    item:
+        key: "F9"
+        caption: "Меню"
+        payload:
+            item:
+                key: "LEFTMENU"
+                caption: "Left"
+            item:
+                key: "PICKFILES"
+                caption: "Files"
+            item:
+                key: "PICKCOMMANDS"
+                caption: "Commands"
+            item:
+                key: "OPTIONS"
+                caption: "Options"
+            item:
+                key: "RIGHTMENU"
+                caption: "Right"
+    item:
+        key: "PICKFILES"
+        caption: "Файлы"
+        payload:
+            item:
+                key: "LEFTFILES"
+                caption: "Слева"
+            item:
+                key: "RIGHTFILES"
+                caption: "Справа"
+    item:
+        key: "PICKCOMMANDS"
+        caption: "Команды"
+        payload:
+            item:
+                key: "LEFTCOMMANDS"
+                caption: "Слева"
+            item:
+                key: "RIGHTCOMMANDS"
+                caption: "Справа"

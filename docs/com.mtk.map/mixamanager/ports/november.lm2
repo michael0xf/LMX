@@ -1,0 +1,87 @@
+include: "<november.h>"
+include: "<decNumber.h>"
+include: "<decContext.h>"
+# An instance belongs to the files owner. Never serialize its address.
+# The provider supplies the preserved MixaSelection, MixaCopy and MixaCalc ABI.
+MixaNovember:
+    files:
+        selection :@c.MixaSelection
+        path :@char
+        action :int
+        return: int
+        apply:
+            if: action = 1
+                return: c.mixa_selection_query(selection path)
+            if: action = 2
+                return: c.mixa_selection_select(selection path)
+            if: action = 3
+                return: c.mixa_selection_deselect(selection path)
+            if: action = 4
+                c.mixa_selection_release(selection)
+                return: c.mixa_selection_init(selection)
+            if: action = 5
+                return: MixaRelative\roots\run(selection path)
+            if: action = 6
+                return: c.mixa_selection_walk_is_root(selection path)
+            return: 101
+    calculator:
+        text :@char
+        out :@char
+        tokens :@c.MixaCalcOp
+        stack :@c.decNumber
+        return: int
+        # Caller owns 257 stack entries, 256 tokens, and a 128-byte answer.
+        # Number lexemes come directly from the old parser, never via double.
+        evaluate:
+            n :size_t c.strlen(text)
+            if: n = 0U || n > 256U
+                return: 2
+            count :size_t 0U
+            error :size_t 0U
+            rc :int c.mixa_calc_syntax_parse(text n tokens 256U @count @error)
+            if: rc != 0
+                return: rc
+            ctx :c.decContext sys.c\zero(c.decContext)
+            c.decContextDefault(@ctx c.DEC_INIT_DECIMAL128)
+            depth :size_t 0U
+            i :size_t 0U
+            while: i < count
+                kind :int c.mixa_calc_op_kind(tokens i)
+                if: kind = 0
+                    offset :size_t c.mixa_op_offset(tokens i)
+                    size :size_t c.mixa_op_size(tokens i)
+                    if: offset >= n || size > n - offset
+                        return: 3
+                    saved :char text[offset + size]
+                    text[offset + size] := 0
+                    c.decNumberFromString(stack + depth text + offset @ctx)
+                    text[offset + size] := saved
+                    depth := depth + 1U
+                else:
+                    if: depth = 0U
+                        return: 3
+                    if: kind = 6
+                        c.decNumberMinus(stack + depth - 1U stack + depth - 1U @ctx)
+                    else:
+                        if: depth < 2U
+                            return: 3
+                        depth := depth - 1U
+                        a :@c.decNumber stack + depth - 1U
+                        b :@c.decNumber stack + depth
+                        if: kind = 1
+                            c.decNumberAdd(a a b @ctx)
+                        if: kind = 2
+                            c.decNumberSubtract(a a b @ctx)
+                        if: kind = 3
+                            c.decNumberMultiply(a a b @ctx)
+                        if: kind = 4
+                            c.decNumberDivide(a a b @ctx)
+                        if: kind = 5
+                            c.decNumberPower(a a b @ctx)
+                if: c.decContextTestStatus(@ctx c.DEC_Errors) != 0
+                    return: 5
+                i := i + 1U
+            if: depth != 1U
+                return: 3
+            c.decNumberToString(stack out)
+            return: 0

@@ -1,0 +1,156 @@
+# A command comes from a locally bound key in menus.lmx. A remote row cannot
+# supply provenance, a selection handle or a previously reviewed continuation.
+MixaActions:
+    host :@
+    ws :@
+    trail :@
+    page :@
+    key :int
+    press:
+        throws: copy(@MapThrows)
+        command :@ host\resolveCommand(ws trail page key)
+        if: command = 0
+            host\press(ws trail page key)
+            return
+        if: command\back && ws\full = 2
+            ws\full := 0
+            return
+        if: command\back && ws\full = 1 && trail\index = 0
+            ws\full := 0
+            return
+        if: command\explicitSide >= 0
+            ws\side := command\explicitSide
+            ws\full := 0
+            trail := ws\left
+            if: ws\side = 1
+                trail := ws\right
+            page := MixaHistory\current(trail)
+        if: command\independent
+            doc :@ host\independentDocument(command)
+            if: ws\full = 1
+                MixaFollow\open(host ws trail command\edge doc)
+            else:
+                ws\whole := MixaHistory\start(MixaMount\page(doc ws\style host))
+                ws\full := 1
+            return
+        if: command\expand
+            if: MixaShell\window\target(ws\side ws\full 3 page\preview) >= 0
+                ws\full := 2
+            return
+        if: ws\full = 1
+            host\documentKey(ws trail page command)
+            return
+        files :@ trail\files
+        if: command\collection || MixaShell\guard\review(files\hasRoots(), command\unrelated, command\reviewed)
+            list :@ files\collection(command)
+            MixaFollow\open(host ws trail command\edge list)
+            return
+        if: command\selectionEdit
+            files\edit(command)
+            host\refreshSelection(trail files)
+            return
+        if: command\resume
+            host\resumeOnce(ws trail command)
+            return
+        if: command\preview
+            side :int MixaShell\window\target(ws\side ws\full 1 page\preview)
+            if: side < 0
+                return
+            output :@ ws\left
+            if: side = 1
+                output := ws\right
+            content :@ files\view(command\entry)
+            MixaFollow\open(host ws output command\edge content)
+            opened :@ MixaHistory\current(output)
+            opened\preview := 1
+            ws\side := side
+            return
+        if: command\group
+            destination :@ host\destination(ws trail command)
+            if: command\confirmed
+                result :@ files\execute(command\plan destination)
+                host\refreshBoth(ws result)
+                MixaFollow\open(host ws trail command\edge result)
+            else:
+                plan :@ files\plan(command destination)
+                MixaFollow\open(host ws trail command\edge plan)
+            return
+        if: command\menu
+            rows :@ host\menuItems(ws\menus command)
+            menu :@ MixaSources\list(host\builder rows command\caption)
+            MixaFollow\open(host ws trail command\edge menu)
+            return
+        host\documentKey(ws trail page command)
+
+# One instance per mounted trail, not per directory. The files lane owns
+# the selection, the pending command, and all handles into the November ABI.
+MixaFiles:
+    port :@
+    selection :@
+    builder :@
+    revision :int 0
+    ---
+    return: int
+    hasRoots:
+        return: port\count(selection) > 0
+    ---
+    command :@
+    return: @
+    collection:
+        throws: copy(@MapThrows)
+        doc :@ builder\document("Выделения")
+        snapshot :@ port\snapshot(selection)
+        i :int 0
+        while: i < port\rows(snapshot)
+            row :@ port\row(snapshot i)
+            if: row\excluded
+                builder\append(doc, key := row\id, caption := row\path, payload := row, action := port\restore)
+            else:
+                builder\append(doc, key := row\id, caption := row\path, payload := row, action := port\drop)
+            i += 1
+        # The same action IDs as Files. The list is never flattened to paths.
+        builder\commands(doc, "CLEAR F5 HERE F6 F8 PACKAGE")
+        if: command\unrelated
+            builder\continuation(doc, port\remember(command))
+        return: doc
+    ---
+    command :@
+    edit:
+        throws: copy(@MapThrows)
+        # The local port translates a bound action into 2, 3 or 4.
+        if: port\apply(selection command\path command\operation) != 0
+            throw: MapFailure("selection")
+        \revision += 1
+    ---
+    entry :@
+    return: @
+    view:
+        return: port\document(entry)
+    ---
+    command :@
+    destination :@
+    return: @
+    plan:
+        throws: copy(@MapThrows)
+        snapshot :@ port\snapshot(selection)
+        if: port\rows(snapshot) = 0
+            if: command\fromCollection
+                throw: MapFailure("empty collection")
+            snapshot := port\single(command\entry)
+        return: port\confirmation(command snapshot destination \revision)
+    ---
+    plan :@
+    destination :@
+    return: @
+    execute:
+        throws: copy(@MapThrows)
+        if: port\consumeFresh(plan destination \revision) = 0
+            throw: MapFailure("expired confirmation")
+        if: plan\operation != 5
+            return: port\group(plan)
+        if: plan\single
+            if: port\apply(selection plan\path 2) != 0
+                throw: MapFailure("selection")
+        status :int port\apply(selection destination\path 5)
+        \revision += 1
+        return: port\receipt(status, port\snapshot(selection))

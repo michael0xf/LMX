@@ -1,0 +1,44 @@
+document:
+    title: "Заметка"
+    realm: "notes"
+    documentId: "107"
+    item:
+        key: "41"
+        caption: "Заголовок"
+        value: "Планы"
+    item:
+        key: "42"
+        caption: "Текст"
+        protection: "selected"
+        generation: "1"
+        revision: "7"
+    item:
+        key: "43"
+        caption: "Вложение"
+        protection: "selected"
+        generation: "1"
+        revision: "2"
+    roles:
+        reader: "1"
+        editor: "3"
+        representative: "5"
+        steward: "7"
+    grants:
+        item:
+            issuer: "10"
+            subject: "11"
+            objectId: "42"
+            role: "steward"
+            until: "100"
+        item:
+            issuer: "11"
+            subject: "12"
+            objectId: "42"
+            role: "representative"
+            until: "90"
+        item:
+            issuer: "12"
+            subject: "13"
+            objectId: "42"
+            role: "reader"
+            until: "80"

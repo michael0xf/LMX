@@ -59,6 +59,17 @@ b{color:#ffe26c;font-weight:normal}
 .caret{background:#f7d576;color:#02091d}
 mark{background:#ffda66;color:#101521}
 @media(max-width:720px){main{padding:3px}.pair{gap:2px}.inset{padding:1px;margin:1px}}
+.pair.single,.pair.stacked{grid-template-columns:minmax(0,1fr)}
+.pair.stacked>.panel>.list{height:calc(var(--rows)*var(--ch));min-height:0}
+.panel.light{background:#dcf8ff;color:#081d47}
+.panel.light .line:hover,.panel.light .selected{background:#92dfeb}
+.panel.light .detail,.panel.light .number,.panel.light .info{color:#0a4161}
+.panel.pointer .selected>.number::before{content:"▶ "}
+.info button,.track{color:#ffe26c}
+.player{padding:4px;display:grid;gap:3px}
+.player audio{width:100%;height:32px}
+.queue{display:grid;max-height:7em;overflow:auto}
+.queue button{text-align:left}
 </style>
 <template><!--form--></template>
 <main></main>
@@ -124,9 +135,11 @@ function send(data){
 }
 function resize(){
   if(!current)return;
-  const width=main.clientWidth-20, height=Math.max(5,Math.floor((innerHeight-207)/current.fonts[current.font].ch));
-  const size=[width,height].join(',');
-  if(size!==lastSize){lastSize=size;send({width,height})}
+  const wrapped=Array.from(main.children).filter(el=>el.classList.contains('bar'))
+    .reduce((n,bar)=>n+Math.max(0,bar.offsetHeight-26),0);
+  const width=main.clientWidth-20, height=Math.max(5,Math.floor((innerHeight-207-wrapped)/current.fonts[current.font].ch));
+  const size=[width,height,innerWidth,innerHeight].join(',');
+  if(size!==lastSize){lastSize=size;send({width,height,screenWidth:innerWidth,screenHeight:innerHeight})}
 }
 addEventListener('resize',resize);
 function row(r,where){
@@ -143,10 +156,82 @@ function row(r,where){
   }
   return node('div','line',r.caption);
 }
+// Temporary, local File objects only. No scan outside the explicit selection.
+const players=new Map();
+function player(a,p){
+  const id=a.path+'#'+p.slot;
+  if(players.has(id)) return players.get(id);
+  const audio=node('audio',''), title=node('span','track','Нет файлов'), list=node('div','queue');
+  const bar=node('div','player');
+  audio.controls=true;
+  bar.append(title,audio,list);
+  let files=[], at=-1, random=false, loop=false, url=null, revision=0;
+  function start(i,play=true){
+    if(!files.length)return;
+    ++revision;
+    audio.pause();
+    at=(i+files.length)%files.length;
+    if(url) URL.revokeObjectURL(url);
+    url=URL.createObjectURL(files[at]);
+    audio.src=url;
+    title.textContent=(at+1)+' / '+files.length+'  '+files[at].name;
+    if(play) command('PLAY');
+  }
+  const folder=file=>(file.webkitRelativePath||'').split('/').slice(0,-1).join('/');
+  async function command(k){
+    if(k==='LOAD'||k==='FOLDER'){
+      const input=node('input','');
+      input.type='file';input.accept='.mp3,audio/mpeg';input.multiple=true;
+      if(k==='FOLDER')input.webkitdirectory=true;
+      input.onchange=()=>{
+        const picked=Array.from(input.files).filter(f=>/\.mp3$/i.test(f.name));
+        if(!picked.length)return;
+        files=k==='LOAD'?picked:files.concat(picked);
+        replace(list);
+        start(0,false);
+      };
+      input.click();
+      return;
+    }
+    if(!files.length)return;
+    if(k==='PLAY') audio.play().catch(()=>title.textContent='Не удалось открыть '+files[at].name);
+    if(k==='PAUSE'||k==='STOP') audio.pause();
+    if(k==='STOP')++revision;
+    if(k==='LOOP') loop=!loop;
+    if(k==='RANDOM') random=!random;
+    if(k==='LOOP'||k==='RANDOM')title.textContent=files[at].name+(loop?' · повтор':'')+(random?' · случайно':'');
+    if(['PREV','NEXT','SEEK','AHEAD'].includes(k)){
+      const turn=++revision, dir=(k==='PREV'||k==='SEEK')?-1:1;
+      if(k==='SEEK'||k==='AHEAD'){
+        const ms=n=>Number.isFinite(n)?Math.round(n*1000):0;
+        const value=await post({playlist:[21,ms(audio.currentTime),ms(audio.duration),dir]});
+        if(turn!==revision||value===-2)return;
+        if(value>=0){audio.currentTime=value/1000;return;}
+      }
+      const next=await post({playlist:[20,files.length,at,dir,+loop,+random]});
+      if(turn===revision && next>=0)start(next);
+    }
+    if(k==='PREVDIR'||k==='NEXTDIR'){
+      const groups=Array.from(new Set(files.map(folder))), d=groups.indexOf(folder(files[at]));
+      const next=groups[(d+(k==='NEXTDIR'?1:-1)+groups.length)%groups.length];
+      start(files.findIndex(f=>folder(f)===next));
+    }
+    if(k==='QUEUE'){
+      if(list.childNodes.length)replace(list);
+      else files.forEach((f,i)=>list.append(button((i+1)+'  '+f.name,()=>start(i))));
+    }
+  }
+  audio.onended=()=>command('NEXT');
+  const deck={bar,command};
+  players.set(id,deck);
+  return deck;
+}
 function panel(p,a,side){
   const where={path:a.path,side}, turn=data=>send({...where,...data});
   const el=node('section','panel'+(active===a && side===a.active?' active':''));
   font(el,p.font);
+  if(a.light)el.classList.add('light');
+  if(a.pointer)el.classList.add('pointer');
   const trail=node('nav','trail');
   for(const [at,title] of p.trail.entries()){
     if(at)trail.append('›');
@@ -197,6 +282,7 @@ function panel(p,a,side){
       const id=[a.path,side,p.at,r.i].join(':'), now=performance.now();
       const open=last.id===id && now-last.time<480;
       last={id:open?'':id,time:now};
+      if(r.media && open)player(a,p).command(r.media);
       turn({index:r.i,open});
     };
     line.append(text,node('span','detail',r.detail));
@@ -204,7 +290,11 @@ function panel(p,a,side){
   }
   const foot=node('div','info');
   foot.append(node('span','',p.title.split('/').pop()),node('b','',p.focus+1+' / '+p.count));
-  el.append(trail,form,list,foot);
+  if(p.expand)foot.append(button('Расширить',()=>turn({key:'EXPAND'})));
+  if(a.full)foot.append(button(a.full===2?'Свернуть':'К панелям',()=>turn({key:'COLLAPSE'})));
+  el.append(trail,form);
+  if(p.media)el.append(player(a,p).bar);
+  el.append(list,foot);
   return el;
 }
 let last={};
@@ -216,7 +306,9 @@ function workspace(a){
   if(!a.running){el.textContent='MixaManager · F10';return el}
   if(a.shown){
     const pair=node('div','pair');
-    pair.append(...a.panels.map((p,i)=>panel(p,a,i)));
+    if(a.full)pair.classList.add('single');
+    else if(a.stacked)pair.classList.add('stacked');
+    pair.append(...a.panels.map(p=>panel(p,a,p.side)));
     el.append(pair);
   }
   const terminal=node('div','term');
@@ -231,7 +323,7 @@ function workspace(a){
     }
     terminal.append(line);
   });
-  el.append(terminal);
+  el.prepend(terminal);
   return el;
 }
 addEventListener('keydown',e=>{
@@ -246,6 +338,8 @@ addEventListener('keydown',e=>{
       (/^F([1-9]|10)$/.test(e.key)||Array.from(e.key).length===1?e.key:null);
   if(!key)return;
   e.preventDefault();
+  const p=active.panels.find(p=>p.side===active.active);
+  if(key==='ENTER' && active.shown && p?.media){player(active,p).command(p.media);return;}
   if(key==='FIND')main.querySelector('[data-find="'+active.path+'#'+active.active+'"]')?.focus();
   else send({path:active.path,key});
 });

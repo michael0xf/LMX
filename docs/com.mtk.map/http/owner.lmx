@@ -8,6 +8,10 @@ MapHttpDelivery:
     documentId :int 0
     mutating :int 0
     edit :@ 0
+    # Local routing modes. Unknown classification is denied.
+    publicDocument :int 0
+    admission :int 0
+    fieldRequest :@ 0
 
 # One pending exchange per instance. The host creates the L3 Thread and binds
 # owner and outbound on its lane. A repeated delivery uses the saved outcome.
@@ -20,6 +24,19 @@ MapHttpExchangeMessage:
     start:
         if: \sent = 0
             \sent := 1
+            if: delivery\publicDocument = 0
+                if: delivery\admission <= 0 || delivery\fieldRequest = 0
+                    failed("access denied")
+                    return
+                post:
+                    ask:
+                        owner\field(admission := delivery\admission, request := delivery\fieldRequest)
+                    answer:
+                        received
+                return
+            if: delivery\publicDocument != 1 || delivery\fieldRequest != 0
+                failed("access denied")
+                return
             if: delivery\mutating = 0
                 post:
                     ask:

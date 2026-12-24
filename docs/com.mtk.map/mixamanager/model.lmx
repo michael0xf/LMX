@@ -21,8 +21,10 @@ MixaPage:
     offset :int 0
     query :[]char ""
     occurrence :int -1
+    preview :int 0
 
 MixaTrail:
+    files :@ 0
     entries :@
     index :int 0
 
@@ -93,10 +95,16 @@ MixaMount:
         instance\style := host\font(inherited data)
         instance\left := MixaHistory\start(MixaMount\page(host\resolve(data\left), instance\style, host))
         instance\right := MixaHistory\start(MixaMount\page(host\resolve(data\right), instance\style, host))
+        instance\left\files := host\filesFor(data\left)
+        instance\right\files := host\filesFor(data\right)
+        instance\menus := host\localDocument("menus.lmx")
         instance\terminal := host\terminal(data\terminal, host\font(instance\style data\terminal))
         return: instance
 
 MixaWorkspace:
+    menus :@
+    whole :@ 0
+    full :int 0
     left :@
     right :@
     terminal :@
@@ -141,6 +149,8 @@ MixaPages:
         throws: copy(@MapThrows)
         page :@ MixaHistory\current(trail)
         canvas\header(page\document, trail\entries, trail\index, page\query, page\occurrence)
+        if: page\preview && canvas\isPart()
+            canvas\expandButton()
         MixaPages\draw(page canvas)
     ---
     workspace :@
@@ -148,9 +158,19 @@ MixaPages:
     paint:
         throws: copy(@MapThrows)
         if: workspace\shown != 0
-            MixaPages\panel(workspace\left, canvas\half(0))
-            MixaPages\panel(workspace\right, canvas\half(1))
             workspace\terminal\projectCurrentLine(canvas)
+            if: workspace\full = 0
+                vertical :int MixaShell\geometry\stacked(canvas\screenWidth(), canvas\screenHeight())
+                MixaPages\panel(workspace\left, canvas\part(0 vertical))
+                MixaPages\panel(workspace\right, canvas\part(1 vertical))
+            else:
+                current :@ workspace\whole
+                if: workspace\full = 2
+                    current := workspace\left
+                    if: workspace\side = 1
+                        current := workspace\right
+                MixaPages\panel(current, canvas\whole())
+                canvas\collapseButton()
         else:
             workspace\terminal\paintAtCaret(canvas)
 
@@ -173,6 +193,8 @@ MixaManagerMessage:
         workspace :@ host\visibleWorkspace(\root target)
         if: workspace = 0
             throw: MapFailure("expired workspace")
+        if: workspace\full != 0 && workspace\shown && (key = 9 || key = 16)
+            return
         MixaShell\screen\Screen\side := workspace\side
         MixaShell\screen\Screen\shown := workspace\shown
         where :int MixaShell\screen\route(key)
@@ -188,9 +210,11 @@ MixaManagerMessage:
             trail :@ workspace\left
             if: workspace\side != 0
                 trail := workspace\right
+            if: workspace\full = 1
+                trail := workspace\whole
             page :@ MixaHistory\current(trail)
             if: key >= 1 && key <= 8
                 MixaPages\move(page, canvas\height(page), key)
             else:
-                host\press(workspace trail page key)
+                MixaActions\press(host workspace trail page key)
         MixaPages\draw(\root canvas)

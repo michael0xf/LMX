@@ -1,0 +1,96 @@
+# One authoritative registry per realm. Each row names ONE immutable object
+# identity, never a prefix of a user supplied path. Slots are append-only.
+# Role masks: read 1, write 2, delegate 4. All three must be explicit.
+MixAuthority:
+    import: @layout
+    Ticket:
+        slot :int 0
+        ancestor :@ 0
+        issuer :int 0
+        subject :int 0
+        objectId :int 0
+        epoch :int 0
+        ceiling :int 0
+        mask :int 0
+        until :longlong 0
+        revoked :int 0
+    Chain:
+        count :int 0
+        owner :int 0
+        epoch :int 0
+        clock :longlong 0
+    check:
+        chain :@Chain
+        leaf :@Ticket
+        actor :int
+        objectId :int
+        operation :int
+        return: int
+        # Local indices never appear on the wire. An authenticated lookup
+        # maps a random ticket to its slot in this owner before entering here.
+        allowed:
+            if: chain = 0 || actor <= 0 || objectId <= 0
+                return: 0
+            if: chain\count < 1 || chain\owner <= 0 || chain\epoch <= 0 || chain\clock < 0
+                return: 0
+            if: operation != 1 && operation != 2 && operation != 4
+                return: 0
+            row :@Ticket leaf
+            slot :int chain\count
+            required :int operation
+            who :int actor
+            limit :longlong 0
+            while: row != 0
+                if: row\slot < 0 || row\slot >= slot
+                    return: 0
+                if: row\subject != who || row\issuer <= 0 || row\objectId != objectId
+                    return: 0
+                if: row\revoked != 0 || row\epoch != chain\epoch
+                    return: 0
+                if: row\until <= chain\clock || row\until < limit
+                    return: 0
+                if: row\ceiling < 1 || row\ceiling > 7 || (row\mask & row\ceiling) != row\mask
+                    return: 0
+                if: row\mask < 1 || row\mask > 7 || (row\mask & required) != required
+                    return: 0
+                if: row\ancestor = 0
+                    return: row\issuer = chain\owner
+                required := row\mask | 4
+                limit := row\until
+                who := row\issuer
+                slot := row\slot
+                row := (cast: (@Ticket) row\ancestor)
+            return: 0
+    grant:
+        chain :@Chain
+        parent :@Ticket
+        actor :int
+        proposed :@Ticket
+        return: int
+        # The owner supplies actor, object identity and current time.
+        narrow:
+            if: proposed = 0 || proposed\subject <= 0 || proposed\issuer != actor
+                return: 0
+            if: proposed\ancestor != parent || chain = 0 || proposed\slot != chain\count || proposed\revoked != 0 || proposed\mask <= 0 || proposed\mask > 7
+                return: 0
+            if: proposed\ceiling < 1 || proposed\ceiling > 7 || (proposed\mask & proposed\ceiling) != proposed\mask
+                return: 0
+            if: MixAuthority\check\allowed(chain parent actor proposed\objectId 4) = 0
+                return: 0
+            if: proposed\epoch != chain\epoch || proposed\until <= chain\clock || proposed\until > parent\until
+                return: 0
+            return: (proposed\mask & parent\mask) = proposed\mask
+    scope:
+        selected :int
+        operation :int
+        return: int
+        # After the owner's ordinary object policy. 0 deny, 1 plain scalar,
+        # 2 protected scalar, 3 narrow an existing grant. No implicit ranges.
+        route:
+            if: selected != 0 && selected != 1
+                return: 0
+            if: operation = 4 && selected = 1
+                return: 3
+            if: operation != 1 && operation != 2
+                return: 0
+            return: 1 + selected

@@ -63,10 +63,10 @@ document:
                 key: "LEFTMENU"
                 caption: "Left"
             item:
-                key: "FILES"
+                key: "PICKFILES"
                 caption: "Files"
             item:
-                key: "COMMANDS"
+                key: "PICKCOMMANDS"
                 caption: "Commands"
             item:
                 key: "OPTIONS"
@@ -85,7 +85,7 @@ document:
                 select: "SAMPLE"
             right:
                 source: "right"
-                open: "address.lm2"
+                initial: "address.lm2"
                 find: "MixPath"
             terminal:
                 line: ""

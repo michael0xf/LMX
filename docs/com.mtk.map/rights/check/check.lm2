@@ -1,0 +1,139 @@
+include: "<stdio.h>"
+MixRightsCheck:
+    import: @MixAuthority
+    crypto:
+        key :@byte
+        return: int
+        test:
+            nonce :[24]byte
+            packet :[21]byte
+            output :[5]byte
+            context :@byte (cast: (@byte) "mix1|realm=A|document=X|field=42|revision=7|generation=1")
+            other :@byte (cast: (@byte) "mix1|realm=A|document=X|field=43|revision=7|generation=1")
+            n :size_t c.strlen((cast: (@char) context))
+            data :@byte (cast: (@byte) "value")
+            if: MixSodium\field\seal(key @nonce[0] data 5U context n @packet[0] 21U) = 0
+                return: 21
+            if: MixSodium\field\open(key @nonce[0] @packet[0] 21U context n @output[0] 5U) = 0
+                return: 22
+            if: c.memcmp(data @output[0] 5U) != 0
+                return: 23
+            if: MixSodium\field\open(key @nonce[0] @packet[0] 21U other n @output[0] 5U) != 0
+                return: 24
+            if: c.sodium_is_zero(@output[0] 5U) != 1
+                return: 25
+            packet[20] := packet[20] ^ 1
+            if: MixSodium\field\open(key @nonce[0] @packet[0] 21U context n @output[0] 5U) != 0
+                return: 26
+            if: MixSodium\field\seal(key @nonce[0] data 0U context n @packet[0] 16U) = 0
+                return: 27
+            if: MixSodium\field\open(key @nonce[0] @packet[0] 16U context n @output[0] 5U) = 0
+                return: 28
+            encoded :[128]char
+            if: MixSodium\password\create(@encoded[0] 128U "fixture" 7U) = 0
+                return: 29
+            if: MixSodium\password\matches(@encoded[0] 128U "fixture" 7U) = 0
+                return: 30
+            if: MixSodium\password\matches(@encoded[0] 128U "different" 9U) != 0
+                return: 31
+            c.sodium_memzero(@encoded[0] 128U)
+            return: 0
+    start:
+        return: int
+        run:
+            if: MixAuthority\scope\route(0 1) != 1 || MixAuthority\scope\route(0 2) != 1 || MixAuthority\scope\route(0 4) != 0
+                return: 18
+            if: MixAuthority\scope\route(1 1) != 2 || MixAuthority\scope\route(1 2) != 2 || MixAuthority\scope\route(1 4) != 3
+                return: 19
+            if: MixAuthority\scope\route(2 1) != 0 || MixAuthority\scope\route(1 3) != 0
+                return: 20
+            tickets :[3]Ticket
+            tickets[1]\slot := 1
+            tickets[2]\slot := 2
+            view :@Chain @Chain
+            view\count := 1
+            view\owner := 10
+            view\epoch := 1
+            view\clock := 10
+            tickets[0]\ceiling := 7
+            tickets[0]\issuer := 10
+            tickets[0]\subject := 11
+            tickets[0]\epoch := 1
+            tickets[0]\objectId := 42
+            tickets[0]\mask := 7
+            tickets[0]\until := 100
+            tickets[1]\ceiling := 5
+            tickets[1]\issuer := 11
+            tickets[1]\subject := 12
+            tickets[1]\epoch := 1
+            tickets[1]\objectId := 42
+            tickets[1]\ancestor := @tickets[0]
+            tickets[1]\mask := 5
+            tickets[1]\until := 90
+            if: MixAuthority\grant\narrow(view @tickets[0] 11 @tickets[1]) = 0
+                return: 1
+            view\count := 2
+            tickets[2]\ceiling := 7
+            tickets[2]\issuer := 12
+            tickets[2]\subject := 13
+            tickets[2]\epoch := 1
+            tickets[2]\objectId := 42
+            tickets[2]\ancestor := @tickets[1]
+            tickets[2]\mask := 3
+            tickets[2]\until := 80
+            if: MixAuthority\grant\narrow(view @tickets[1] 12 @tickets[2]) != 0
+                return: 2
+            tickets[2]\mask := 1
+            if: MixAuthority\grant\narrow(view @tickets[1] 12 @tickets[2]) = 0
+                return: 3
+            view\count := 3
+            if: MixAuthority\check\allowed(view @tickets[2] 13 42 1) = 0
+                return: 4
+            if: MixAuthority\check\allowed(view @tickets[2] 13 42 2) != 0 || MixAuthority\check\allowed(view @tickets[2] 13 42 4) != 0
+                return: 5
+            if: MixAuthority\check\allowed(view @tickets[2] 13 43 1) != 0 || MixAuthority\check\allowed(view @tickets[2] 11 42 1) != 0
+                return: 6
+            tickets[1]\revoked := 1
+            if: MixAuthority\check\allowed(view @tickets[2] 13 42 1) != 0
+                return: 7
+            tickets[1]\revoked := 0
+            tickets[1]\mask := 1
+            if: MixAuthority\check\allowed(view @tickets[2] 13 42 1) != 0
+                return: 8
+            tickets[1]\mask := 5
+            view\clock := 80
+            if: MixAuthority\check\allowed(view @tickets[2] 13 42 1) != 0
+                return: 9
+            view\clock := 10
+            view\epoch := 2
+            if: MixAuthority\check\allowed(view @tickets[2] 13 42 1) != 0
+                return: 10
+            view\epoch := 1
+            tickets[1]\ancestor := @tickets[2]
+            if: MixAuthority\check\allowed(view @tickets[2] 13 42 1) != 0
+                return: 11
+            tickets[1]\ancestor := @tickets[0]
+            tickets[1]\ceiling := 1
+            if: MixAuthority\check\allowed(view @tickets[2] 13 42 1) != 0
+                return: 14
+            tickets[1]\ceiling := 5
+            tickets[2]\until := 91
+            if: MixAuthority\check\allowed(view @tickets[2] 13 42 1) != 0
+                return: 15
+            tickets[2]\until := 80
+            if: MixAuthority\check\allowed(view @tickets[2] 13 42 3) != 0
+                return: 16
+            tickets[1]\issuer := 14
+            if: MixAuthority\check\allowed(view @tickets[2] 13 42 1) != 0
+                return: 17
+            c.puts("delegation OK")
+            if: MixSodium\start\ready() = 0
+                return: 12
+            key :@byte MixSodium\keys\create()
+            if: key = 0
+                return: 13
+            status :int MixRightsCheck\crypto\test(key)
+            MixSodium\release\drop(key)
+            if: status = 0
+                c.puts("sodium OK")
+            return: status

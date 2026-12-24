@@ -10,6 +10,10 @@ MixExercise:
             b :@char (cast: (@char) c.malloc(8193U))
             if: a = 0 || b = 0
                 return: 1
+            first :c.MixaSelection sys.c\zero(c.MixaSelection)
+            second :c.MixaSelection sys.c\zero(c.MixaSelection)
+            if: c.mixa_selection_init(@first) != 0 || c.mixa_selection_init(@second) != 0
+                return: 8
             cmd :int 0
             x :int 0
             y :int 0
@@ -17,6 +21,44 @@ MixExercise:
             w :int 0
             k :int 0
             while: c.scanf("%d" @cmd) = 1
+                if: cmd = 16
+                    if: c.scanf("%d %8192s" @x a) != 2
+                        return: 9
+                    selection :@c.MixaSelection @first
+                    if: x >= 10
+                        selection := @second
+                        x := x - 10
+                    handle :@ c.fopen(a "rb")
+                    if: handle = 0
+                        return: 10
+                    size :size_t c.fread(b 1U 8192U handle)
+                    c.fclose(handle)
+                    b[size] := 0
+                    if: x = 7
+                        y0 :size_t 0U
+                        while: y0 < c.mixa_count(selection)
+                            c.printf("+%s\n" c.mixa_path(selection y0))
+                            y0 := y0 + 1U
+                        y0 := 0U
+                        while: y0 < c.mixa_exc_count(selection)
+                            c.printf("-%s\n=%s\n" c.mixa_exc_path(selection y0) c.mixa_exc_from(selection y0))
+                            y0 := y0 + 1U
+                        c.puts(".")
+                    else:
+                        if: x = 8
+                            ops :@c.MixaCalcOp (cast: (@c.MixaCalcOp) c.calloc(256U sizeof(c.MixaCalcOp)))
+                            numbers :@c.decNumber (cast: (@c.decNumber) c.calloc(257U sizeof(c.decNumber)))
+                            if: ops = 0 || numbers = 0
+                                return: 11
+                            a[0] := 0
+                            status :int MixaNovember\calculator\evaluate(b a ops numbers)
+                            c.printf("%d %s\n" status a)
+                            c.free(ops)
+                            c.free(numbers)
+                        else:
+                            c.printf("%d\n" MixaNovember\files\apply(selection b x))
+                    c.fflush(c.stdout)
+                    continue
                 if: cmd = 10
                     if: c.scanf("%8192s" a) != 1
                         return: 5
@@ -77,9 +119,21 @@ MixExercise:
                         c.printf("%d\n" MixaFont\sample\fixed(x y z w k))
                     if: cmd = 15
                         c.printf("%d %d %d\n" MixaFont\candidate\prefer(x y z w k) MixaFont\extent\even(y) MixaFont\extent\even(z))
-                    if: cmd < 2 || cmd > 15
+                    if: cmd = 17
+                        c.printf("%d\n" MixaShell\window\target(x y z w))
+                    if: cmd = 18
+                        c.printf("%d\n" MixaShell\guard\review(x y z))
+                    if: cmd = 19
+                        c.printf("%d\n" MixaShell\geometry\stacked(x y))
+                    if: cmd = 20
+                        c.printf("%d\n" MixaPlaylist\select\next(x y z w k))
+                    if: cmd = 21
+                        c.printf("%d\n" MixaPlaylist\position\step(x y z))
+                    if: cmd < 2 || cmd > 21
                         return: 4
                 c.fflush(c.stdout)
+            c.mixa_selection_release(@first)
+            c.mixa_selection_release(@second)
             c.free(a)
             c.free(b)
             return: 0

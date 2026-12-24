@@ -37,11 +37,12 @@ MixaShell:
             if: columns < 1 || linear < 0
                 return: -1
             return: first + linear / columns
+        # Row zero in workspace coordinates is below the upper button bar.
         painted:
-            if: columns < 1 || rows < 3 || linear < 0
+            if: columns < 1 || rows < 1 || linear < 0
                 return: -1
             if: shown != 0
-                return: rows - 2
+                return: 0
             row :int first + linear / columns
             if: row < 0 || row >= rows
                 return: -1
@@ -82,3 +83,41 @@ MixaShell:
             if: confirmed = 0
                 return: 1
             return: 2
+    window:
+        side :int
+        full :int
+        intent :int
+        preview :int
+        return: int
+        # 0 local, 1 open opposite, 2 independent, 3 expand, 4 collapse.
+        # Result is the receiving trail (2 is a private full-width trail).
+        target:
+            if: side < 0 || side > 1 || full < 0 || full > 2
+                return: -1
+            if: intent = 4
+                return: side
+            if: intent = 2
+                return: 2
+            if: intent = 1 && full = 0
+                return: 1 - side
+            if: intent = 3 && preview != 0 && full = 0
+                return: side
+            if: intent = 0
+                if: full = 1
+                    return: 2
+                return: side
+            return: -1
+    guard:
+        selected :int
+        unrelated :int
+        reviewed :int
+        return: int
+        review:
+            return: selected != 0 && unrelated != 0 && reviewed = 0
+    geometry:
+        width :int
+        height :int
+        return: int
+        # Compare screen pixels, never font cells or the available list rows.
+        stacked:
+            return: width > 0 && height > width

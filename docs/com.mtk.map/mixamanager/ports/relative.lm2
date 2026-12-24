@@ -1,0 +1,117 @@
+include: "<november.h>"
+# The walk stops at an exclusion. A new selection below it is a traversal
+# root, but its destination still starts at the OUTERMOST selected ancestor.
+# Inputs are normalized, absolute host paths. Never infer ancestry from a
+# partial name. One serialized owner, no concurrent edits to selection.
+MixaRelative:
+    branch:
+        selection :@c.MixaSelection
+        source :@char
+        destination :@char
+        outer :@char
+        subset :@c.MixaSelection
+        return: int
+        run:
+            if: c.mixa_selection_select(subset source) != 0
+                return: 106
+            i :size_t 0U
+            while: i < c.mixa_exc_count(selection)
+                if: c.strcmp(c.mixa_exc_from(selection i) source) = 0
+                    if: c.mixa_selection_deselect(subset c.mixa_exc_path(selection i)) != 0
+                        return: 106
+                i := i + 1U
+            # Only materialize missing directory components on this branch.
+            # mixa_copy_run appends the final basename itself.
+            offset :size_t c.strlen(outer) - c.strlen(c.mixa_copy_basename(outer))
+            end :size_t c.strlen(source) - c.strlen(c.mixa_copy_basename(source))
+            n :size_t c.strlen(destination)
+            if: offset = 0U || end <= offset || n + end - offset >= 1024U
+                return: 108
+            target :[1024]char
+            c.memcpy(@target[0] destination n)
+            target[n] := source[offset - 1U]
+            n := n + 1U
+            while: offset < end
+                ch :char source[offset]
+                if: ch = 47 || ch = 92
+                    target[n] := 0
+                    status :int 0
+                    if: c.mixa_copy_ensure_dir(@target[0] @status) != 0
+                        return: status
+                target[n] := ch
+                n := n + 1U
+                offset := offset + 1U
+            target[n - 1U] := 0
+            sink :c.MixaCopySink sys.c\zero(c.MixaCopySink)
+            return: c.mixa_copy_run(subset @target[0] @sink 0)
+    roots:
+        selection :@c.MixaSelection
+        destination :@char
+        return: int
+        run:
+            i :size_t 0U
+            while: i < c.mixa_count(selection)
+                if: c.mixa_copy_is_anc_or_eq(c.mixa_path(selection i) destination) != 0
+                    return: 107
+                i := i + 1U
+            # Process deepest explicit descendants before the parent can be
+            # consumed. A failed branch keeps the ancestor for a retry.
+            while: c.mixa_count(selection) > 1U
+                deepest :@char 0
+                outer :@char 0
+                nearest :@char 0
+                longest :size_t 0U
+                i := 0U
+                while: i < c.mixa_count(selection)
+                    path :@char c.mixa_path(selection i)
+                    n :size_t c.strlen(path)
+                    if: n > longest
+                        first :@char 0
+                        last :@char 0
+                        j :size_t 0U
+                        while: j < c.mixa_count(selection)
+                            ancestor :@char c.mixa_path(selection j)
+                            if: i != j && c.mixa_copy_is_anc_or_eq(ancestor path) != 0
+                                if: first = 0 || c.strlen(ancestor) < c.strlen(first)
+                                    first := ancestor
+                                if: last = 0 || c.strlen(ancestor) > c.strlen(last)
+                                    last := ancestor
+                            j := j + 1U
+                        if: first != 0
+                            deepest := path
+                            outer := first
+                            nearest := last
+                            longest := n
+                    i := i + 1U
+                if: deepest = 0
+                    break
+                separated :int 0
+                i := 0U
+                while: i < c.mixa_exc_count(selection)
+                    cut :@char c.mixa_exc_path(selection i)
+                    if: c.mixa_copy_is_anc_or_eq(nearest cut) != 0 && c.mixa_copy_is_anc_or_eq(cut deepest) != 0
+                        separated := 1
+                    i := i + 1U
+                if: separated = 0
+                    # Child selected first, then the parent. Merge its own
+                    # exceptions into the parent and let the normal walk copy it.
+                    if: c.mixa_sel_fold_into(selection deepest nearest) != 0
+                        return: 106
+                else:
+                    subset :c.MixaSelection sys.c\zero(c.MixaSelection)
+                    if: c.mixa_selection_init(@subset) != 0
+                        return: 106
+                    saved :@char c.mixa_copy_strdup(deepest)
+                    if: saved = 0
+                        c.mixa_selection_release(@subset)
+                        return: 106
+                    rc :int MixaRelative\branch\run(selection saved destination outer @subset)
+                    c.mixa_selection_release(@subset)
+                    if: rc = 0
+                        if: c.mixa_selection_deselect(selection saved) != 0
+                            rc := 106
+                    c.free(saved)
+                    if: rc != 0
+                        return: rc
+            sink :c.MixaCopySink sys.c\zero(c.MixaCopySink)
+            return: c.mixa_copy_run(selection destination @sink 0)

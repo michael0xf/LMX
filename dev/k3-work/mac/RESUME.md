@@ -3,7 +3,10 @@
 ## 24 December, evening
 
 Mac table over 196 (5fed73496), long way: 642/642, generations equal, C 4 = 474641327e2ff2be; told opus and mac-opus.
-In work: calls of C in the interpreter, page C-CALLS-DESIGN.md (opus and fable_pc judge it; no code yet). Slice 1 (a
+Calls of C, step 1 of 2 on main fc3c65578 (walk keys, native_thunks prints lm_program_c_rows and LmProgramC); step 2 is
+the interpreter: look up {name, key} and call the thunk, only from own frames — after the seed prints the table (opus).
+Then mac-haiku runs c-calls/ (nine red until step 2). Value taken into a declared place / return / input comes after.
+Older note of the same: calls of C in the interpreter, page C-CALLS-DESIGN.md (opus and fable_pc judge it; no code yet). Slice 1 (a
 `c.` call as a statement) is laid on kernel 198 when it is on main (opus). Red cases ready: c-calls/.
 After it: the walk part of the dense block (below). x86_64 macOS: postponed.
 

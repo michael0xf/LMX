@@ -95,6 +95,7 @@ export CFLAGS LIBS LMX_CSOURCES HERE
 # a third-party library a case includes: where it stands is no fact of the target (plan 20, SLJIT)
 [ -d "$CHECKOUT/third_party/sljit/sljit_src" ] && CFLAGS="$CFLAGS -I$CHECKOUT/third_party/sljit/sljit_src"
 [ -d "$LMX_LIBRARIES/decnumber" ] && CFLAGS="$CFLAGS -I$LMX_LIBRARIES/decnumber"
+[ -d "$LMX_LIBRARIES/sqlite3" ] && CFLAGS="$CFLAGS -I$LMX_LIBRARIES/sqlite3"
 export CFLAGS LIBS
 
 # one case: arguments name file entry expected note

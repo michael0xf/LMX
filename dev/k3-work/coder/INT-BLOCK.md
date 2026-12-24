@@ -73,3 +73,13 @@ The record of (B): one `[n]T` record in the block's place, its cell named by the
 - mac-sonnet: interpreter `declared_in_graph` (:122), `reached`/`pathed` (:423, :2161), `filled` (:2492), `gathered`/`declared` (:3146, :3204), `blocked:` (:1498) — one helper «a name in a block → cell or element»; the Writer; toLmx; the copier (graph_transfer.lm2:596 carries the name binding of a cell only: the elements are bound again in the copy).
 - coder: builder.lm2 (the record and the bindings); walk `state_places_names_ensure\collect`, `state_default_to_ref\value`, path steps (`graph_place`).
 - One laying; whoever lays second warns the first.
+
+## Builder recipe (finder, 24 December, main 939832e6a)
+
+1. Type `[n]T`: axes as builder.lm2:800-818 does for a square (`Builder\arena_square\extent`, then `…rank\intern(…characters…)`).
+2. Values from literals: builder.lm2:1052-1068 → `Admission\arena_type_square\elements` (admission.lm2:156-177; each item `walk_item_negate_count\put`, :365-377).
+3. The record: `Arrays\arena_description_parent_count_source\create(arena description parent count source)` (arrays.lm2:91-125).
+4. Element i: `(cast: (@byte) item\storage) + i * Types\item\bytes(element)` (names.lm2:228-240).
+5. Name it: `Names\arena_address_record\bind(arena address record)` (names.lm2:56-70; a zero address is refused). Name back from an address: `Names\arena_address\lookup` (:21-27).
+
+The builder change cannot go alone: the kernel's three all-valued blocks move with it, so it is run only together with the readers.

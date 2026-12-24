@@ -82,6 +82,14 @@ Decimal:
             order :decimal
             c.decQuadCompare((cast: (@c.decQuad) @order) (cast: (@c.decQuad) @left) (cast: (@c.decQuad) @right) @set)
             return: (cast: (int) (c.decQuadIsNaN((cast: (@c.decQuad) @order)) = 0 && (c.decQuadIsNegative((cast: (@c.decQuad) @order)) = 0 || c.decQuadIsZero((cast: (@c.decQuad) @order)) != 0)))
+    # the conversion of an int beside a decimal (the table of common TYPEs: decimal with int is decimal, exactly)
+    int_to_decimal:
+        value :int
+        return: decimal
+        from:
+            made :decimal
+            c.decQuadFromInt32((cast: (@c.decQuad) @made) value)
+            return: made
     value_to_decimal:
         value :decimal
         return: decimal

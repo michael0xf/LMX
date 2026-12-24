@@ -14,7 +14,6 @@ Sums:
     h :decimal -9960e-3819
     i :decimal 100 * 1.5
     j :decimal 1e2 + 1e2
-    k :decimal 0.00 * -3.5
     l :decimal -150e-2
     m :decimal 100.0 / 4.0
 
@@ -53,7 +52,10 @@ FoldQuantum:
         bad := bad + FoldQuantum\same\run(i "150.0")
         j :decimal Sums\j
         bad := bad + FoldQuantum\same\run(j "2E+2")
-        k :decimal Sums\k
+        # a negative zero is no constant of the fold: it is computed when it runs
+        nought :decimal 0.00
+        below :decimal -3.5
+        k :decimal nought * below
         bad := bad + FoldQuantum\same\run(k "-0.000")
         l :decimal Sums\l
         bad := bad + FoldQuantum\same\run(l "-1.50")

@@ -208,6 +208,9 @@ immutable:
                         taken\floating := 1
                         made :@byte Fold\arena_value_to_ref_byte\finished(arena taken)
                         if: made = 0
+                            # a floating number with no record (a negative zero) stays as written
+                            if: taken\floating != 0
+                                return: 0
                             return: -1
                         slot@ := made
                         return: 1
@@ -500,6 +503,10 @@ immutable:
             # exponent, the row's decimal family over it — named by its canonical spelling; 0 where the exact
             # form does not hold it (nothing is rounded) or memory is short
             real:
+                # a constant only where its spelling reads back to the same record: `-0.000` reads as the operation minus over a zero (which gives a zero of no sign), so a negative zero has no such
+                # spelling, and the expression stays as written, computed when it runs
+                if: value\negative != 0 && value\magnitude = 0ULL
+                    return: 0
                 spelling :@KernelLmx Fold\arena_value_to_ref_lmx\real_spelled(arena value)
                 if: spelling = 0
                     return: 0

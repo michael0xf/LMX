@@ -962,6 +962,8 @@ immutable:
             common :@KernelLmx, other :@KernelLmx
         WalkState:
             arena :@KernelArena
+            # 1 while the `until:` of a whole body writes the statements of that body
+            looping :int
             # 1 while the working place of a declaration of the root is filled from its cell
             root_cell :int
             # the names of the declarations of the root that the method being written names, each closed by `|`

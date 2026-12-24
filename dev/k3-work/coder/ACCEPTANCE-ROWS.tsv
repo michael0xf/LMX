@@ -43,3 +43,4 @@ root_for_forms	root_for_forms.lm2	RootFor\run	0	for: step after continue, no pas
 root_until_none	root_until_none.lm2	RootNone\run	refused:11	until closes no block
 root_until_call	root_until_call.lm2	RootCall\run	refused:11	a call is not taken as a loop body
 root_until_fence	root_until_fence.lm2	RootFence\run	0	until: after a fenced block, with continue
+root_until_method	root_until_method.lm2	RootLoop\run	0	the body of a method ends in until

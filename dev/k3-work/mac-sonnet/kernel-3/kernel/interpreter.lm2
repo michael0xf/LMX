@@ -1799,9 +1799,24 @@ immutable:
                     if: single != Interpreter\flows\next
                         return: single
                     found :@@ Interpreter\state_name_to_ref_ref\visible(state Names\arena_slot\lookup(arena slot))
-                    # a free name is the place of the nearest level upward (html/LMX_semantics, shadowing by levels), for a write as for a read
+                    # the name of an outer level whose owner is not active: a bare write changes the activation's own working place, filled from the graph when it is first
+                    # reached, and the graph keeps its value (html/LMX_semantics, 17.3.4 and 17.3.9: only `\x := …` writes the graph)
                     if: found = 0
-                        found := Interpreter\state_name_to_ref_ref\declared_in_graph(state Names\arena_slot\lookup(arena slot))
+                        outer :@@ Interpreter\state_name_to_ref_ref\declared_in_graph(state Names\arena_slot\lookup(arena slot))
+                        if: outer != 0
+                            held :@byte (cast: (@byte) outer@)
+                            of :@KernelLmx Records\value\type_of(held)
+                            if: Interpreter\state_type_to_ref_lmx\element(state of) != 0
+                                return: Interpreter\state_rule_to_int\refuse(state "a write to an Array of an outer level is not interpreted yet")
+                            own :@byte Records\arena_description_source\write(arena of (cast: (@) held))
+                            if: own = 0
+                                return: Interpreter\flows\memory
+                            made :int Interpreter\state_slot_name_record_to_int\declare(state outer Names\arena_slot\lookup(arena slot) own)
+                            if: made != Interpreter\flows\next
+                                return: made
+                            # the method's own level, so that a block that is left does not take the place away
+                            state\frame\level[state\frame\used - 1U] := 1
+                            found := Interpreter\state_name_to_ref_ref\visible(state Names\arena_slot\lookup(arena slot))
                     if: found = 0
                         return: Interpreter\state_rule_to_int\refuse(state "a write to what is no place of an activation is not interpreted yet")
                     state\target := (cast: (@byte) found@)
@@ -1810,6 +1825,13 @@ immutable:
                 state\aimed_at := 0
                 holder :@KernelLmx (cast: (@KernelLmx) slot@)
                 if: Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena slot) "\\") != 0
+                    # `\x`, a path of one step, is the source graph slot itself
+                    if: length(holder) = 1U
+                        source :@@ Interpreter\state_name_to_ref_ref\declared_in_graph(state Names\arena_slot\lookup(arena (cast: (@@) holder\storage)))
+                        if: source = 0
+                            return: Interpreter\state_rule_to_int\refuse(state "a path of one step to what the graph does not declare is not interpreted yet")
+                        state\target := (cast: (@byte) source@)
+                        return: Interpreter\flows\next
                     return: Interpreter\state_holder_to_int\reached(state holder)
                 if: Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena slot) "var@") = 0 || length(holder) != 1U
                     return: Interpreter\state_rule_to_int\refuse(state "a target of this form is not interpreted yet")

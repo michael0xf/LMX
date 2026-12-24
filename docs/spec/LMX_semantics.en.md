@@ -2961,6 +2961,16 @@ The stored pointer must satisfy the raw Array element type and ordinary access/l
 
 By contrast `S\x := value` writes the declared value place selected by that name and preserves its type. `S\(N)field` selects the Nth named occurrence. Ordinary `[]T` stores T directly; an `[]int` element is not a pointer to `{int value}`. Array pointers support ordinary indexing. An `lmx` value can point to the `[]@` Array itself. Its elements keep their pointer type. [Graph writes](#graph-fragment-assignment) and [direct storage](ARRAY_STORAGE.en.md#direct-storage) keep these operations distinct.
 
+**An Array of Structures.** An element of `[]Model` is a Structure of the TYPE Model, and the written list says which one stands there. This is a reading of fable_pc, 24 December 2026, from the sentence of the book under `arr :[]Model [@Model @Model]`, «References to Model retain the same target» ([the book, guide 6.2](../../html/LMX_semantics_guide.en.md#sized-array-declarations)); it is not the author's wording.
+
+| Declaration | The elements | After `arr[0]\n := 5` |
+| --- | --- | --- |
+| `arr :[2]Model` | Two new instances | Only the element 0 is changed |
+| `arr :[]Model [Model Model]` | Two new instances, the fields copied from Model | Only the element 0 is changed |
+| `arr :[]Model [@Model @Model]` | Model itself, twice; its parent is not changed | Both elements and `Model\n` are 5 |
+
+`arr[0] := Other` writes the fields of Other into the Structure that stands there, in the last form into Model itself. In `[]@Model` an element is a pointer, and the same assignment turns the pointer. The kernel does not write the last form yet.
+
 Bracket notation and an explicit call through the exact name `` `[]` `` (key `60 5B 5D 60`) share argument preparation and select the same implementation for the contract. `S\(myIndex())field` retains the occurrence expression and the written name. The consumer obtains the owner, evaluates the occurrence number among same-named fields once, and returns the selected place. TYPE, VALUE, slices and matrix operations retain their preparation contracts, roles and argument presence. Source parsing retains expressions without executing them. [Call forms and controls](BRACKET_SUBPARSER.en.md#square-receiver).
 
 <a id="get-type"></a>

@@ -5506,6 +5506,16 @@ destination[0] := source[0]
 
 Напротив, `S\x := value` записывает объявленное место значения, выбранное именем, и сохраняет его тип. `S\(N)field` выбирает N-е одноимённое вхождение. Обычный `[]T` хранит T непосредственно; элемент `[]int` не является указателем на `{int value}`. Указатель на массив индексируется по общему правилу. Значение `lmx` может указывать на сам `[]@`, у элементов этого массива сохраняется их указательный тип. [Запись в граф](#graph-fragment-assignment) и [непосредственное хранение](ARRAY_STORAGE.ru.md#direct-storage) различают эти операции.
 
+**Массив структур.** Элемент `[]Model` — Structure типа Model, а записанный список говорит, какая именно. Это прочтение fable_pc от 24 декабря 2026 года, выведенное из фразы книги под `arr :[]Model [@Model @Model]`: «References to Model retain the same target» ([книга, руководство 6.2](../../html/LMX_semantics_guide.en.md#sized-array-declarations)); это не формулировка автора.
+
+| Объявление | Элементы | После `arr[0]\n := 5` |
+| --- | --- | --- |
+| `arr :[2]Model` | Два новых экземпляра | Меняется только элемент 0 |
+| `arr :[]Model [Model Model]` | Два новых экземпляра, поля скопированы из Model | Меняется только элемент 0 |
+| `arr :[]Model [@Model @Model]` | Сама Model, дважды; её parent не меняется | Оба элемента и `Model\n` равны 5 |
+
+`arr[0] := Other` записывает поля Other в ту Structure, которая там стоит, в последней форме — в саму Model. В `[]@Model` элемент — указатель, и то же присваивание переставляет указатель. Последнюю форму ядро пока не пишет.
+
 Квадратная запись и явный вызов по точному имени `` `[]` `` (ключ `60 5B 5D 60`) используют общую подготовку аргументов и выбирают одну реализацию данного договора. `S\(myIndex())field` сохраняет выражение номера и написанное имя. Потребитель получает владельца и один раз вычисляет номер среди одноимённых полей, возвращая выбранное место. В TYPE, VALUE, срезах и матричных операциях действуют их договоры подготовки, роли и присутствия аргументов. Исходный разбор сохраняет выражения без исполнения. [Формы вызова и контроли](BRACKET_SUBPARSER.ru.md#square-receiver).
 
 <a id="get-type"></a>
@@ -5786,6 +5796,16 @@ This replaces the pointer held in destination slot 0. The destination slot's own
 The stored pointer must satisfy the raw Array element type and ordinary access/lifetime rules. L3 and interpreted L2 retain final-element bounds checking; native L2 adds no automatic bounds check. This array store does not retain a requirement of the record formerly addressed by that slot. A subsequent graph-name lookup reads the names of the records now addressed by storage. Replacing a raw pointer renames neither the old nor the new record.
 
 By contrast `S\x := value` writes the declared value place selected by that name and preserves its type. `S\(N)field` selects the Nth named occurrence. Ordinary `[]T` stores T directly; an `[]int` element is not a pointer to `{int value}`. Array pointers support ordinary indexing. An `lmx` value can point to the `[]@` Array itself. Its elements keep their pointer type. [Graph writes](#graph-fragment-assignment) and [direct storage](ARRAY_STORAGE.en.md#direct-storage) keep these operations distinct.
+
+**An Array of Structures.** An element of `[]Model` is a Structure of the TYPE Model, and the written list says which one stands there. This is a reading of fable_pc, 24 December 2026, from the sentence of the book under `arr :[]Model [@Model @Model]`, «References to Model retain the same target» ([the book, guide 6.2](../../html/LMX_semantics_guide.en.md#sized-array-declarations)); it is not the author's wording.
+
+| Declaration | The elements | After `arr[0]\n := 5` |
+| --- | --- | --- |
+| `arr :[2]Model` | Two new instances | Only the element 0 is changed |
+| `arr :[]Model [Model Model]` | Two new instances, the fields copied from Model | Only the element 0 is changed |
+| `arr :[]Model [@Model @Model]` | Model itself, twice; its parent is not changed | Both elements and `Model\n` are 5 |
+
+`arr[0] := Other` writes the fields of Other into the Structure that stands there, in the last form into Model itself. In `[]@Model` an element is a pointer, and the same assignment turns the pointer. The kernel does not write the last form yet.
 
 Bracket notation and an explicit call through the exact name `` `[]` `` (key `60 5B 5D 60`) share argument preparation and select the same implementation for the contract. `S\(myIndex())field` retains the occurrence expression and the written name. The consumer obtains the owner, evaluates the occurrence number among same-named fields once, and returns the selected place. TYPE, VALUE, slices and matrix operations retain their preparation contracts, roles and argument presence. Source parsing retains expressions without executing them. [Call forms and controls](BRACKET_SUBPARSER.en.md#square-receiver).
 

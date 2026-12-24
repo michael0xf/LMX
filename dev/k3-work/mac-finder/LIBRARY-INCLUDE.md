@@ -13,7 +13,7 @@
 
 **Да, для каждого модуля корня — независимо от того, достигнут ли метод.**
 
-- `unit.lm2:194–196` — `groups` = `Walk\arena_rooted_to_ref_ref\groups(arena root)`, т. е. все модули корня. `unit.lm2:209–215` вызывает `UnitDeclarations\arena_module_groups_count_target_out_to_int\includes(…groups…)` (для каждого модуля).
+- `unit.lm2:196` — `groups` = `Walk\arena_rooted_to_ref_ref\groups(arena root)`, т. е. все модули корня. `unit.lm2:209–215` вызывает `UnitDeclarations\arena_module_groups_count_target_out_to_int\includes(…groups…)` (для каждого модуля).
 - `lmx-dev/kernel-3/kernel/unit_declarations.lm2:241–` `includes` → `lines` (`unit_declarations.lm2:128–152`): для каждого члена модуля с головой `include` берёт текст (`WalkText\arena_slot_to_lmx\item`) и пишет `include: <текст>` (`unit_declarations.lm2:148`).
 - Заголовок: `l1_headers.lm2:574` (голова `include` допустима), `l1_emit_header.lm2:246–296` (`includes`: строки `#include` через `L1Receivers\include_text`, `l1_receivers.lm2` `include_text`, 206).
 - Файлы `unit_text.lm2`, `tool.lm2`, `recipe.lm2`, `target.lm2`, `l1_unit.lm2`, `unit.lm2` содержат только `include: "<stddef.h>"` (строка 1) и вспомогательные ссылки; сами не добавляют библиотек.

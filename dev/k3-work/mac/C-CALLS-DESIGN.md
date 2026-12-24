@@ -98,5 +98,96 @@ collection stands at those six sites, each asking `foreign:` for the shape; anyt
 
 ## Delegated
 
-mac-finder: the inventory (done, C-CALLS.md). mac-haiku: one test per shape once the answer to
-question 0 is in.
+mac-finder: the inventory (done, C-CALLS.md) and the keys of the counted programs (asked, C-CALLS-KEYS.md). mac-haiku:
+one test per form (done, c-calls/).
+
+## 5. The rows and thunks as text (opus, 24 December): the forms of mac-haiku's eight tests
+
+The list of the door is `lm_c_rows`, apart from the methods' rows. A row is {name, key, thunk}. The key is one string: what
+takes the result, then the class of every actual, spelled as NativeThunks spells a shape (`@` any pointer to data). A thunk
+has the signature of the methods' thunks, so the interpreter calls it the same way; `entry`, `failure`, `graph` are unused.
+
+Declarations:
+
+    struct: lm_c_row
+        name :@char 0
+        key :@char 0
+        thunk :lm_native_thunk 0
+
+Methods (each body is the very call):
+
+    LmC:
+        thunk:
+            actuals :@@
+            result :@
+            failure :@
+            entry :@
+            graph :@
+            return: int
+            s0:
+                lm_out :@int (cast: (@int) result)
+                lm_out[0U] := c.strcmp((cast: (@@) actuals[0U])[0U], (cast: (@@) actuals[1U])[0U])
+                return: 0
+            s1:
+                lm_out :@@ (cast: (@@) result)
+                lm_out[0U] := c.strstr((cast: (@@) actuals[0U])[0U], (cast: (@@) actuals[1U])[0U])
+                return: 0
+            s2:
+                c.printf((cast: (@@) actuals[0U])[0U], (cast: (@int) actuals[1U])[0U])
+                return: 0
+            s3:
+                c.snprintf((cast: (@@) actuals[0U])[0U], (cast: (@uint) actuals[1U])[0U], (cast: (@@) actuals[2U])[0U], (cast: (@int) actuals[3U])[0U])
+                return: 0
+            s4:
+                c.fflush(c.stdout)
+                return: 0
+            s5:
+                c.__atomic_store_4((cast: (@@) actuals[0U])[0U], (cast: (@uint) actuals[1U])[0U], (cast: (@int) actuals[2U])[0U])
+                return: 0
+            s6:
+                lm_out :@uint (cast: (@uint) result)
+                lm_out[0U] := c.__atomic_load_4((cast: (@@) actuals[0U])[0U], (cast: (@int) actuals[1U])[0U])
+                return: 0
+
+The table (a function's name stands here as the writer gives it, the C name of `LmC\thunk\sN`):
+
+    const:
+        lm_c_rows :[]lm_c_row [["strcmp" "int @ @" s0] ["strstr" "@ @ @" s1] ["printf" "void @ int" s2] ["snprintf" "void @ uint @ int" s3] ["fflush" "void c.stdout" s4] ["__atomic_store_4" "void @ uint int" s5] ["__atomic_load_4" "uint @ int" s6] [0 0 0]]
+
+| test | name | key | thunk |
+| --- | --- | --- | --- |
+| c_call_strcmp (`return: c.strcmp(a b)`, a method `return: int`) | strcmp | `int @ @` | s0 |
+| c_call_strstr (`p :@char c.strstr(a "ll")`) | strstr | `@ @ @` | s1 |
+| c_call_printf_int (`x :int`) | printf | `void @ int` | s2 |
+| c_call_printf_char (`ch :char`, promoted) | printf | `void @ int` | s2, the same row |
+| c_call_snprintf (`16U`, `7`) | snprintf | `void @ uint @ int` | s3 |
+| c_call_fflush | fflush | `void c.stdout` | s4 |
+| c_call_atomic_store_4 | __atomic_store_4 | `void @ uint int` | s5 |
+| c_call_atomic_load_4 (`v :uint`) | __atomic_load_4 | `uint @ int` | s6 |
+
+A comparison with a written number (third case) has the sign and number in its key: `"int @ @ != 0"`, the body
+`lm_out[0U] := c.strcmp(…) != 0`.
+
+A WRITTEN `c.X` actual (`c.stdout`, `c.stderr`) is no value of LMX: it goes into the thunk as written and its word stands in
+the key, like the written number (proposed; for opus and fable_pc).
+
+The C form of these thunks and of the comparison, with the program's `prototype:` lines for the two atomics, builds by
+TinyCC `-Werror` and by `clang -std=c99 -pedantic -Wall -Wextra -Werror` (`-Wno-unused-parameter`) and gives the expected
+values on the M1. The L1 text above has not been through L1Unit yet: there is no generator.
+
+THE EIGHT TESTS AS WRITTEN CANNOT GIVE VALUES. Each reads its text at run time (`L1Graph … read`, then
+`graph\parent := …`): that text is no cell of the program's graph, so `frame_top_to_int owned` says it came from outside,
+and the translator never saw its calls. By the door rule it stays refused, with the door's words. For a value the same
+call has to stand in a method of the program's own text, run through the interpreter; the eight then keep their keys, and
+one of them stays as the proof that outside text is refused.
+
+## 6. How a row is chosen where the arguments vary (printf, snprintf), C99 only
+
+The key is taken from the call AS IT IS WRITTEN, by the translator for the row and by the interpreter for the look-up, by
+one rule: the class of each actual after C's default argument promotions (C99 6.5.2.2: every integer TYPE narrower than int
+and bool give int, float gives double), a pointer to data `@`, every other TYPE its own name (long, size_t, ulonglong stay
+themselves: a format reads them by their width). The rule is applied to EVERY actual, the fixed ones too: the value is the
+same and C converts it back to the parameter's TYPE, so nobody has to know where a function's varying part begins (no
+header facts). The format string plays no part and is never read: it is an actual like any other; two calls of one key
+share a thunk. The interpreter converts each actual to the class in the key and calls; no row of the key: refused. No
+`_Generic`, no `__typeof__`, no thunk that takes a list at run time.

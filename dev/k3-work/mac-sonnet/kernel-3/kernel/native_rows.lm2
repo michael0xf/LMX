@@ -1,0 +1,74 @@
+# THE ROWS OF A UNIT IN ITS OWN GRAPH (mac-sonnet, 23 December 2026; opus and fable_pc). The translator puts into the product's graph one ordinary Structure,
+# the last cell of the root, named `natives`: one row a method, `{<the method> row :size_t N}`, a reference to the method's Structure and the number of its row in
+# the constant table of the C. The Writer writes it as any Structure and the start reads it with the whole text; a row is put into the arena's native table at the
+# first request for a native descriptor, not at the start. The same rows serve the sizes of the C-like records.
+immutable:
+    NativeRows:
+        import: @layout
+        arena_root_methods_count:
+            arena :@KernelArena
+            root :@KernelLmx
+            methods :@@
+            count :size_t
+            return: int
+            # the rows of the count methods, the method at number N making row N, put under root as its last cell; 0 written, 1 where memory is short
+            placed:
+                rows :@KernelLmx Graph\arena_parent_count\create(arena root count)
+                sized :@KernelLmx Literal\arena_spelled\system(arena "size_t")
+                label :@KernelLmx Names\arena_bytes_count\intern(arena "natives" 7U)
+                number_name :@KernelLmx Names\arena_bytes_count\intern(arena "row" 3U)
+                if: rows = 0 || sized = 0 || label = 0 || number_name = 0
+                    return: 1
+                listed :@@ (cast: (@@) rows\storage)
+                at :size_t 0U
+                while: at < count
+                    row :@KernelLmx Graph\arena_parent_count\create(arena rows 2U)
+                    number :size_t at
+                    record :@byte Records\arena_description_source\write(arena sized @number)
+                    if: row = 0 || record = 0
+                        return: 1
+                    cells :@@ (cast: (@@) row\storage)
+                    cells[0] := methods[at]
+                    cells[1] := (cast: (@) record)
+                    if: Names\arena_slot_record\rename(cells + 1U number_name) != 0
+                        return: 1
+                    listed[at] := (cast: (@) row)
+                    at := at + 1U
+                old :size_t length(root)
+                wider :@@ (cast: (@@) Arena\arena_count_alignment\allocate(arena (old + 1U) * sizeof(@) sys.alignof(@)))
+                if: wider = 0
+                    return: 1
+                if: old != 0U
+                    Memory\destination_source_count\copy(wider root\storage old * sizeof(@))
+                wider[old] := (cast: (@) rows)
+                root\storage := (cast: (@byte) wider)
+                root\length := old + 1U
+                return: Names\arena_slot_record\rename(wider + old label)
+        ---
+        arena_root:
+            arena :@KernelArena
+            root :@KernelLmx
+            return: int
+            # the rows of the graph at root into the arena's native table (the value of a method is its row): 0 done, or no rows there; 1 where memory is short. A row
+            # whose reference did not resolve to a Structure is left out: its method is interpreted
+            installed:
+                cells :@@ (cast: (@@) root\storage)
+                rows :@KernelLmx 0
+                at :size_t length(root)
+                while: at > 0U && rows = 0
+                    at := at - 1U
+                    if: Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena cells + at) "natives") != 0 && Records\value\type_of((cast: (@byte) cells[at])) = Types\arena_to_ref_lmx\structure(arena)
+                        rows := (cast: (@KernelLmx) cells[at])
+                if: rows = 0
+                    return: 0
+                listed :@@ (cast: (@@) rows\storage)
+                each :size_t 0U
+                while: each < length(rows)
+                    row :@KernelLmx (cast: (@KernelLmx) listed[each])
+                    held :@@ (cast: (@@) row\storage)
+                    if: length(row) = 2U && held[0] != 0 && Records\value\type_of((cast: (@byte) held[0])) = Types\arena_to_ref_lmx\structure(arena)
+                        if: Tables\arena_key_value\native(arena held[0] row) != 0
+                            return: 1
+                    each := each + 1U
+                return: 0
+end: NativeRows

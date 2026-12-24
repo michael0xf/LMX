@@ -31,3 +31,5 @@ Cases: three ints; a count that does not match (refused before any store); `(b a
 2. `return: (x y z)` prints: a Structure of 3 cells (`RuntimeRecords\arena_parent_count\create`), each cell a record of its value (`RuntimeRecords\arena_value_to_ref_*\make` by TYPE; a Structure or Array result: its reference). The method needs the arena: its owner graph gives it, as the graph reads do.
 3. `(a b c) := f()`: keep the result, check count and every admission, then read cell by position and store (walk `state_many_text_to_int` :2025, count check :2063).
 4. Cases: haiku, dev/k3-work/haiku/group-return/.
+5. The arena in compiled code (finder, dev/k3-work/finder/ARENA-IN-COMPILED-PROGRAM.md): not from `lm0_graph`, but from the running Thread, as walk.lm2:11404 and :16078 print it (`Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current…)`); `RuntimeRecords` makers are called from kernel sources today, not from printed program text.
+6. haiku's six cases (dev/k3-work/haiku/group-return/) all answer 15 today; the expected code becomes 0.

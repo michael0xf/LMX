@@ -74,7 +74,7 @@
 +
 +With this body `demo` returns 6, the sum of 1, 2 and 3. The brackets pass the expression itself as the body. Without them `total := total + item` would supply an input named `total`, which `iterate` does not have.
 +
-+The control forms `if`, `while`, `for` and `each`, the modifiers and a group headed by a type, such as `int: body := 5, var := 3`, take the lines under them as written and look for no named arguments. A method written in LMX follows the general rules of a call, and so do the methods of a package reached through its dot, such as `math.cephes\sqrt`. `cycles\iterate` is such a method.
++The control forms `if`, `while`, `for` and `each`, the modifiers and a group headed by a type, such as `int: body := 5, var := 3`, read the fields of their own Structure as the graph holds them, atoms and Structures alike: after its condition `if` takes whatever follows as what it runs. They look for no named arguments. A method written in LMX follows the general rules of a call, and so do the methods of a package reached through its dot, such as `math.cephes\sqrt`. `cycles\iterate` is such a method.
 +
  <a id="declaration-observations"></a>
  Executing the supplied declaration creates a local place; the associated body uses it under the receiving method's rules. The source declaration and its parent remain unchanged until an explicit graph write.
@@ -133,7 +133,7 @@
 +
 +С таким телом `demo` возвращает 6, сумму 1, 2 и 3. Скобки передают телом само выражение. Без них `total := total + item` передавало бы значение входу `total`, которого у `iterate` нет.
 +
-+Управляющие формы `if`, `while`, `for` и `each`, модификаторы и группа, которую открывает тип, например `int: body := 5, var := 3`, берут строки под собой как написано и не ищут именованных аргументов. Метод, написанный на LMX, следует общим правилам вызова, как и методы пакета, до которых доходят через точку, например `math.cephes\sqrt`. `cycles\iterate` — такой метод.
++Управляющие формы `if`, `while`, `for` и `each`, модификаторы и группа, которую открывает тип, например `int: body := 5, var := 3`, читают поля своей Structure так, как их хранит граф, будь то атомы или Structure: после условия `if` принимает всё, что следует дальше, как то, что он исполняет. Именованных аргументов они не ищут. Метод, написанный на LMX, следует общим правилам вызова, как и методы пакета, до которых доходят через точку, например `math.cephes\sqrt`. `cycles\iterate` — такой метод.
 +
  <a id="declaration-observations"></a>
  Исполнение переданного объявления создаёт локальное place; связанное тело использует его по правилам принимающего метода. Исходное объявление и его parent сохраняются до явного изменения графа.

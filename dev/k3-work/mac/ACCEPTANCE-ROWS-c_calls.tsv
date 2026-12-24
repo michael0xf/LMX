@@ -1,0 +1,8 @@
+c_call_strcmp	c_call_strcmp.lm2	CCallStrcmp\run	0	mac: a call of C from a text read at run time stays refused
+c_call_printf_int	c_call_printf_int.lm2	CCallPrintfInt\run	0	mac: the interpreter calls C through the row of the program (printf_int)
+c_call_printf_char	c_call_printf_char.lm2	CCallPrintfChar\run	0	mac: the interpreter calls C through the row of the program (printf_char)
+c_call_snprintf	c_call_snprintf.lm2	CCallSnprintf\run	0	mac: the interpreter calls C through the row of the program (snprintf)
+c_call_fflush	c_call_fflush.lm2	CCallFflush\run	0	mac: the interpreter calls C through the row of the program (fflush)
+c_call_atomic_store_4	c_call_atomic_store_4.lm2	CCallAtomicStore4\run	0	mac: the interpreter calls C through the row of the program (atomic_store_4)
+c_call_compare_strcmp	c_call_compare_strcmp.lm2	CCallCompareStrcmp\run	0	mac: the interpreter calls C through the row of the program (compare_strcmp)
+c_call_compare_strstr	c_call_compare_strstr.lm2	CCallCompareStrstr\run	0	mac: the interpreter calls C through the row of the program (compare_strstr)

@@ -53,6 +53,9 @@ CCallFflush:
             return: right
     return: int
     run:
+        never :int 0
+        if: never != 0
+            CCallFflushForm\run()
         if: CCallFflush\own_expected\gives("CCallFflushForm" "run" 0ULL) = 0
             return: 1
         return: 0

@@ -54,6 +54,9 @@ CCallPrintfChar:
             return: right
     return: int
     run:
+        never :int 0
+        if: never != 0
+            CCallPrintfCharForm\run()
         if: CCallPrintfChar\own_expected\gives("CCallPrintfCharForm" "run" 0ULL) = 0
             return: 1
         return: 0

@@ -138,6 +138,10 @@ for name, (body, expected) in OWN.items():
     ] + HARNESS + [
         "    return: int",
         "    run:",
+        # the translator writes a method, and with it the rows of its calls of C, only where compiled code reaches it: a call that is never made at run time
+        "        never :int 0",
+        "        if: never != 0",
+        f"            {case}\\run()",
         f"        if: {cls}\\own_expected\\gives(\"{case}\" \"run\" {expected}ULL) = 0",
         "            return: 1",
         "        return: 0",

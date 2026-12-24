@@ -54,6 +54,9 @@ CCallSnprintf:
             return: right
     return: int
     run:
+        never :int 0
+        if: never != 0
+            CCallSnprintfForm\run()
         if: CCallSnprintf\own_expected\gives("CCallSnprintfForm" "run" 0ULL) = 0
             return: 1
         return: 0

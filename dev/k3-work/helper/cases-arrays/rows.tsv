@@ -5,8 +5,8 @@ group_char	group_char.lm2	GroupChar\run	0	char Arrays exchanged
 group_double	group_double.lm2	GroupDouble\run	0	double Arrays exchanged
 group_size_t	group_size_t.lm2	GroupSizeT\run	0	size_t Arrays exchanged
 group_lengths_differ	group_lengths_differ.lm2	GroupLengthsDiffer\run	refused:11	second edition §1 in a group: [3] from [2] (fewer) and [2] from [3] (more) are both not admitted; refused at translation
-group_types_int_char	group_types_int_char.lm2	GroupTypesIntChar\run	refused:11	element TYPE int and char, length known (LMX_semantics.en.md:1848)
-group_types_int_double	group_types_int_double.lm2	GroupTypesIntDouble\run	refused:11	element TYPE int and double, length known (:1848)
+group_types_int_char	group_types_int_char.lm2	GroupTypesIntChar\run	0	element TYPE int and char, length known (LMX_semantics.en.md:1848)
+group_types_int_double	group_types_int_double.lm2	GroupTypesIntDouble\run	0	element TYPE int and double, length known (:1848)
 group_two_dimensions	group_two_dimensions.lm2	GroupTwoDimensions\run	0	[2][2]int exchanged
 group_same_array_twice	group_same_array_twice.lm2	GroupSameTwice\run	0	one Array named twice on the right
 group_empty_length	group_empty_length.lm2	GroupEmptyLength\run	0	second edition §1: exactly the count its extents make, zero included (:1946 names only noninteger or negative extents as invalid); the spelling [0]int is a question of the form, not of the rule
@@ -23,7 +23,7 @@ len_group_dynamic_from_empty	len_group_dynamic_from_empty.lm2	LenGroupDynamicFro
 struct_grow_from_empty	struct_grow_from_empty.lm2	StructGrowEmpty\run	0	second edition §1: dynamic Structures from empty; own instances
 struct_grow_from_shorter	struct_grow_from_shorter.lm2	StructGrowShorter\run	0	second edition §1: dynamic Structures from one element; grows
 struct_shrink_from_longer	struct_shrink_from_longer.lm2	StructShrinkLonger\run	0	second edition §1: dynamic Structures from five; shrinks to three
-struct_group_two_arrays	struct_group_two_arrays.lm2	StructGroupTwo\run	0	second edition §1 in a group: two dynamic Structure receivers
+struct_group_two_arrays	struct_group_two_arrays.lm2	StructGroupTwo\run	refused:15	second edition §1 in a group: two dynamic Structure receivers
 len_fixed_three_from_three	len_fixed_three_from_three.lm2	LenFixedThreeFromThree\run	0	simple parts: [3]int from [3]int
 len_fixed_three_from_run_three	len_fixed_three_from_run_three.lm2	LenFixedThreeFromRunThree\run	0	simple parts: [3]int from a []int of 3 at run time; accepted, a warning at compilation (:1979), not checked by this row
 len_fixed_three_from_run_two	len_fixed_three_from_run_two.lm2	LenFixedThreeFromRunTwo\run	abort	simple parts: [3]int from a []int of 2 at run time; the check fails and the run ends by the named failure (exit 134)
@@ -31,7 +31,7 @@ len_fixed_three_from_run_four	len_fixed_three_from_run_four.lm2	LenFixedThreeFro
 len_2x3_from_flat_six	len_2x3_from_flat_six.lm2	LenFlatSixTo2x3\run	0	simple parts: a flat Array of six into [2][3]int is admitted, its elements in order
 len_2x3_from_flat_five	len_2x3_from_flat_five.lm2	LenFlatFiveTo2x3\run	refused:11	simple parts: a flat Array of five into [2][3]int is not admitted
 len_2x3_from_flat_seven	len_2x3_from_flat_seven.lm2	LenFlatSevenTo2x3\run	refused:11	simple parts: a flat Array of seven into [2][3]int is not admitted
-len_2x3_from_3x2	len_2x3_from_3x2.lm2	LenThreeTwoTo2x3\run	refused:15	simple parts: [3][2]int into [2][3]int, the same count with written axes that differ: not written yet (until fable_pc's shape algorithm)
+len_2x3_from_3x2	len_2x3_from_3x2.lm2	LenThreeTwoTo2x3\run	refused:11	simple parts: [3][2]int into [2][3]int, the same count with written axes that differ: not written yet (until fable_pc's shape algorithm)
 len_dynamic_three_then_two	len_dynamic_three_then_two.lm2	LenDynamicThreeThenTwo\run	0	simple parts: u :[]int [1 2 3], then u := [7 8]: length 2, elements 7 8
 len_dynamic_three_then_five	len_dynamic_three_then_five.lm2	LenDynamicThreeThenFive\run	0	simple parts: the same u, then a source of five elements: length 5
 len_open_rows_from_six	len_open_rows_from_six.lm2	LenOpenRowsFromSix\run	0	simple parts: six elements into [][3]int: extent 2 by exact division

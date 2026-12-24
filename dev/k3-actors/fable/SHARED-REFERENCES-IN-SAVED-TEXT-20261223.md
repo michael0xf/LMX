@@ -159,3 +159,42 @@ With `lmx` described as a pointer:
   ownership stays with the branch's owner.» And for `sys.toLmx` it is a target with no path in what is saved.
 The mend changes what the kernel's own places of TYPE `lmx` are described by, so its proof is the kernel's C byte
 for byte; who takes it is Opus's. Until then `worker :@ 0` holds a Thread between turns.
+
+## A mention is an atom; which cells hold another's Structure at all (23 Dec, late; settled on Opus's request; D)
+
+**The author's sentence that decides it** (LMX_blog/2026-12-01-lmx-revision.md:62): «Lmx это атом в чистом графе,
+он может ссылаться назад и вверх (обычная видимость) … Если в "S: other" other это объявленная структура выше
+или сзади (правило видимости) то дерево интерпретируется как граф "S\other\body" хотя лексически у other другой
+parent и чистый граф от этого не меняется.» With 2 December: «в графе все упоминания структуры это и есть ссылки,
+не сама же она».
+1. **In `S: Other` the cell of S is an atom, the mention.** S is a Structure of its own with that one cell; the
+   path is `S\Other\body`, not `S\body`. Nothing becomes Other. The Writer prints the word, as it does today.
+   `return: Point` is the same and no case of its own.
+2. **A mention is not told from a word that names nothing, in the graph, and need not be.** Both are atoms. Who
+   USES the atom finds what it names by the visibility at its place (the author, 29 November: «этим не парсер
+   занимается, а транслятор-интерпретатор»; the book :856; the grammar :188 «Semantics determines a name's
+   meaning»). The Writer prints the word in both cases and never enters a Structure through a mention; so no walk
+   follows a mention by `parent`.
+3. **Which operations put ANOTHER's Structure, by its address, into a cell of the clean graph:**
+
+| Operation | Does it | The book |
+| --- | --- | --- |
+| `copy` | no | its receiving slots hold the source's addresses (14.3.1), but «the written `copy` record remains in the graph» (:1686), and `toLmx` «preserves written `import`, `copy`, and `merge` even when their results have entered a namespace» (15.3.3): it prints the record, not the results |
+| `merge` | no, but for one | new records with parents of their own by the map; a branch that is `independent` and `immutable` «retains its original physical reference» (14.3.3) |
+| `import` | no | it exposes names; «The graph of Use retains its `import` record» |
+| a write by a path | no | `S := T` is the group assignment of values; a pointer place takes the address into its own record |
+| `sys.changeParent` | yes | it «writes only Struct's parent header. It changes neither parent's field storage» (:2235): the holder's cell then holds a Structure whose parent is another |
+| the kernel's own code, an edit of the graph in L3 | yes | |
+
+4. **Such a cell never has a name of its own:** «the field name is read from the shared value address … creates no
+   separate name binding for the receiving slot» (14.3.1). So «a cell whose value is another's Structure under a
+   name of its own» does not exist. What has a name of its own and leads to another's Structure is a pointer
+   place, `name :lmx @path`: a record, as Opus says.
+5. **What the Writer prints for such a cell:** the mention, that is the path to the Structure where it is nested,
+   its last step the Structure's own name. Read back it is the atom that leads to the same Structure, which by the
+   author's sentence is the same graph. Where the Structure is nested nowhere (after `sys.changeParent` its new
+   parent holds no cell for it), `toLmx` stops and names the place, as above.
+**So slice 3 is small:** the Writer tells own from another's by `parent` and prints a path instead of nesting.
+**Case 4 above is wrong and is replaced:** after a written `copy(@Source)` the text has the written record and no
+cell of its results. The case for slice 3 is made by kernel code, which a test may be: one Structure nested in A
+and its address stored in a cell of B.

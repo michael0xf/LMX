@@ -1,3 +1,3 @@
 # rows of the cases that are not on main yet: the columns of tools/lmx_dev/acceptance_cases.tsv
-door_input	door_input.lm2	DoorInputCheckun	0	the text door: lines of the input into documents, documents into the queue
-exchange	exchange.lm2	ExchangeCheckun	0	a call carried by a letter between two Threads, its value back to the answers, the letters of a turn that fails
+door_input	door_input.lm2	DoorInputCheck\run	0	the text door: lines of the input into documents, documents into the queue
+exchange	exchange.lm2	ExchangeCheck\run	0	a call carried by a letter between two Threads, its value back to the answers, the letters of a turn that fails

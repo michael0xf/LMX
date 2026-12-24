@@ -1,0 +1,11 @@
+include: "<stddef.h>"
+Mini:
+    return: int
+    run:
+        lowered :@KernelLmx 0
+        probe :@KernelLmx SljitEmit\node_word\named(lowered "Probe")
+        if: probe = 0
+            return: 1
+        return: 0
+    ---
+end: Mini

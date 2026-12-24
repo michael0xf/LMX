@@ -1,0 +1,370 @@
+include: "<stddef.h>"
+
+# SLJIT, slice 2b: methods over long and pointers give in the code SLJIT made of their L1 text what the C of the program gives, and the number methods give it in the interpreter too.
+# The constants above 2^32 need a long of 8 bytes: the case is for the systems that have it.
+Probe:
+    g_longs:
+        long: a
+        int: b
+        return: long
+        longs:
+            return: a * 3L + b - a
+    ---
+    g_narrowed:
+        long: a
+        return: int
+        narrowed:
+            c :int a
+            return: c + 1
+    ---
+    g_judged:
+        long: a
+        return: int
+        judged:
+            return: (a > 100000L) + (a < 0L) * 2 + (a = 4294967301L) * 4 + (0L - a > 5L) * 8
+    ---
+    g_elements:
+        @int: p
+        int: i
+        return: int
+        elements:
+            p[i] := p[i + 1] + 2
+            p[0] := p[0] + 1
+            return: p[i] + p[0]
+    ---
+    g_summed:
+        @int: p
+        int: n
+        return: long
+        summed:
+            s :long 0
+            i :int 0
+            while: i < n
+                s := s + p[i] * 100000L
+                i := i + 1
+            return: s
+    ---
+    g_pointed:
+        @int: p
+        return: int
+        pointed:
+            v :@int p
+            z :@int 0
+            if: v != 0 && z = 0 && v = p
+                v[0] := v[0] + 5
+            return: v[0]
+    ---
+    g_rowed:
+        @@int: q
+        int: i
+        return: int
+        rowed:
+            q[0][i] := 0 - q[1][0]
+            return: q[0][i] + q[1][i]
+    ---
+    g_kept:
+        @long: p
+        long: v
+        return: long
+        kept:
+            p[1] := v
+            return: p[1] + p[0]
+    ---
+    g_given:
+        @int: p
+        return: @int
+        given:
+            return: p
+    ---
+    g_stepped:
+        @int: p
+        return: int
+        stepped:
+            v :@int p + 1
+            return: v[0]
+    ---
+    g_returned:
+        int: a
+        return: long
+        returned:
+            return: a - 10
+    ---
+    g_assigned:
+        @long: p
+        int: a
+        return: long
+        assigned:
+            s :long a - 10
+            t :long 0
+            t := a - 10
+            p[0] := a - 10
+            return: s + t * 1000L + p[0] * 1000000L
+    ---
+    g_lefted:
+        int: a
+        long: b
+        return: long
+        lefted:
+            return: a - 10 - b
+    ---
+    g_backed:
+        @int: p
+        int: i
+        return: int
+        backed:
+            return: p[i - 1]
+    ---
+    g_addressed:
+        @int: p
+        int: i
+        return: int
+        addressed:
+            q :@int @p[i]
+            return: q[0]
+    ---
+    g_diffed:
+        @int: p
+        @int: q
+        return: long
+        diffed:
+            return: p - q
+    ---
+    g_divided:
+        long: a
+        long: b
+        return: long
+        divided:
+            return: a / b
+    ---
+    g_five:
+        int: a
+        int: b
+        int: c
+        int: d
+        int: e
+        return: int
+        five:
+            return: a + b + c + d + e
+    ---
+    g_notp:
+        @int: p
+        return: int
+        notp:
+            return: !p
+    ---
+    g_bothp:
+        @int: p
+        @int: q
+        return: int
+        bothp:
+            flag :int 0
+            if: p && q
+                flag := 1
+            return: flag
+    ---
+    g_indexed:
+        @int: p
+        int: n
+        return: int
+        indexed:
+            total :int 0
+            k :int 0
+            while: k != n
+                total := total + p[k]
+                k := k + 1
+            return: total
+    ---
+    g_rows_long:
+        @@long: q
+        int: i
+        return: long
+        rows_long:
+            q[i][0] := q[0][0] * 2L + 1L
+            return: q[i][0] + q[1][0]
+    ---
+    g_wide_literal:
+        long: a
+        return: long
+        wide_literal:
+            return: a + 8589934593L
+    ---
+    g_negated:
+        long: a
+        return: long
+        negated:
+            return: -a
+    ---
+    g_negative:
+        int: a
+        return: long
+        negative:
+            n :int a - 10
+            wide :long n
+            return: wide * 1000L
+end: Probe
+
+SljitWide:
+    import: @layout
+    Shape_longs:
+        long: a
+        int: b
+        return: long
+    S_longs :: @Shape_longs
+    Shape_narrowed:
+        long: a
+        return: int
+    S_narrowed :: @Shape_narrowed
+    Shape_judged:
+        long: a
+        return: int
+    S_judged :: @Shape_judged
+    Shape_elements:
+        @int: p
+        int: i
+        return: int
+    S_elements :: @Shape_elements
+    Shape_summed:
+        @int: p
+        int: n
+        return: long
+    S_summed :: @Shape_summed
+    Shape_pointed:
+        @int: p
+        return: int
+    S_pointed :: @Shape_pointed
+    Shape_rowed:
+        @@int: q
+        int: i
+        return: int
+    S_rowed :: @Shape_rowed
+    Shape_kept:
+        @long: p
+        long: v
+        return: long
+    S_kept :: @Shape_kept
+    # a pointer result is read here as a long, which comes in the same register where a long is as wide as a pointer (LP64): no shape with a result `@int` can be written yet
+    Shape_given:
+        @int: p
+        return: longlong
+    S_given :: @Shape_given
+    Shape_returned:
+        int: a
+        return: long
+    S_returned :: @Shape_returned
+    Shape_assigned:
+        @long: p
+        int: a
+        return: long
+    S_assigned :: @Shape_assigned
+    Shape_lefted:
+        int: a
+        long: b
+        return: long
+    S_lefted :: @Shape_lefted
+    Shape_backed:
+        @int: p
+        int: i
+        return: int
+    S_backed :: @Shape_backed
+    # haiku, slice 2b: the four refusals have no shape (their compile gives 0 and the fault 15); the successes are compared with the program's C
+    Shape_notp:
+        @int: p
+        return: int
+    S_notp :: @Shape_notp
+    Shape_bothp:
+        @int: p
+        @int: q
+        return: int
+    S_bothp :: @Shape_bothp
+    Shape_indexed:
+        @int: p
+        int: n
+        return: int
+    S_indexed :: @Shape_indexed
+    Shape_rows_long:
+        @@long: q
+        int: i
+        return: long
+    S_rows_long :: @Shape_rows_long
+    Shape_wide_literal:
+        long: a
+        return: long
+    S_wide_literal :: @Shape_wide_literal
+    Shape_negated:
+        long: a
+        return: long
+    S_negated :: @Shape_negated
+    Shape_negative:
+        int: a
+        return: long
+    S_negative :: @Shape_negative
+    # what the interpreter gives for method of group with one or two whole numbers, each of its TYPE; 1 where it returned it
+    walked:
+        group :@KernelLmx
+        method :@KernelLmx
+        first_type :@char
+        a :long
+        second_type :@char
+        b :long
+        answer :@longlong
+        return: int
+        asked:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            count :size_t 1U
+            if: second_type != 0
+                count := 2U
+            result :@StaticValue (cast: (@StaticValue) Memory\count_size\allocate(1U sizeof(StaticValue)))
+            arguments :@KernelLmx Graph\arena_parent_count\create(arena 0 count)
+            if: result = 0 || arguments = 0
+                return: 0
+            slots :@@ (cast: (@@) arguments\storage)
+            negative_a :int 0
+            magnitude_a :longlong (cast: (longlong) a)
+            if: a < 0L
+                negative_a := 1
+                magnitude_a := 0LL - magnitude_a
+            slots[0] := Types\arena_type_negative_magnitude_to_ref_byte\kept(arena Literal\arena_spelled\system(arena first_type) negative_a (cast: (ulonglong) magnitude_a))
+            if: second_type != 0
+                negative_b :int 0
+                magnitude_b :longlong (cast: (longlong) b)
+                if: b < 0L
+                    negative_b := 1
+                    magnitude_b := 0LL - magnitude_b
+                slots[1] := Types\arena_type_negative_magnitude_to_ref_byte\kept(arena Literal\arena_spelled\system(arena second_type) negative_b (cast: (ulonglong) magnitude_b))
+            said :@char 0
+            flow :int Interpreter\arena_group_method_arguments_result_rule_to_int\run(arena group method arguments result @said)
+            if: flow != Interpreter\flows\returned
+                return: 0
+            answer@ := (cast: (longlong) result\magnitude)
+            if: result\negative != 0
+                answer@ := 0LL - answer@
+            return: 1
+    ---
+    return: int
+    run:
+        arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+        source :@char "Probe:\n    g_longs:\n        long: a\n        int: b\n        return: long\n        longs:\n            return: a * 3L + b - a\n    ---\n    g_narrowed:\n        long: a\n        return: int\n        narrowed:\n            c :int a\n            return: c + 1\n    ---\n    g_judged:\n        long: a\n        return: int\n        judged:\n            return: (a > 100000L) + (a < 0L) * 2 + (a = 4294967301L) * 4 + (0L - a > 5L) * 8\n    ---\n    g_elements:\n        @int: p\n        int: i\n        return: int\n        elements:\n            p[i] := p[i + 1] + 2\n            p[0] := p[0] + 1\n            return: p[i] + p[0]\n    ---\n    g_summed:\n        @int: p\n        int: n\n        return: long\n        summed:\n            s :long 0\n            i :int 0\n            while: i < n\n                s := s + p[i] * 100000L\n                i := i + 1\n            return: s\n    ---\n    g_pointed:\n        @int: p\n        return: int\n        pointed:\n            v :@int p\n            z :@int 0\n            if: v != 0 && z = 0 && v = p\n                v[0] := v[0] + 5\n            return: v[0]\n    ---\n    g_rowed:\n        @@int: q\n        int: i\n        return: int\n        rowed:\n            q[0][i] := 0 - q[1][0]\n            return: q[0][i] + q[1][i]\n    ---\n    g_kept:\n        @long: p\n        long: v\n        return: long\n        kept:\n            p[1] := v\n            return: p[1] + p[0]\n    ---\n    g_given:\n        @int: p\n        return: @int\n        given:\n            return: p\n    ---\n    g_stepped:\n        @int: p\n        return: int\n        stepped:\n            v :@int p + 1\n            return: v[0]\n    ---\n    g_returned:\n        int: a\n        return: long\n        returned:\n            return: a - 10\n    ---\n    g_assigned:\n        @long: p\n        int: a\n        return: long\n        assigned:\n            s :long a - 10\n            t :long 0\n            t := a - 10\n            p[0] := a - 10\n            return: s + t * 1000L + p[0] * 1000000L\n    ---\n    g_lefted:\n        int: a\n        long: b\n        return: long\n        lefted:\n            return: a - 10 - b\n    ---\n    g_backed:\n        @int: p\n        int: i\n        return: int\n        backed:\n            return: p[i - 1]\n    ---\n    g_addressed:\n        @int: p\n        int: i\n        return: int\n        addressed:\n            q :@int @p[i]\n            return: q[0]\n    ---\n    g_diffed:\n        @int: p\n        @int: q\n        return: long\n        diffed:\n            return: p - q\n    ---\n    g_divided:\n        long: a\n        long: b\n        return: long\n        divided:\n            return: a / b\n    ---\n    g_five:\n        int: a\n        int: b\n        int: c\n        int: d\n        int: e\n        return: int\n        five:\n            return: a + b + c + d + e\n    ---\n    g_notp:\n        @int: p\n        return: int\n        notp:\n            return: !p\n    ---\n    g_bothp:\n        @int: p\n        @int: q\n        return: int\n        bothp:\n            flag :int 0\n            if: p && q\n                flag := 1\n            return: flag\n    ---\n    g_indexed:\n        @int: p\n        int: n\n        return: int\n        indexed:\n            total :int 0\n            k :int 0\n            while: k != n\n                total := total + p[k]\n                k := k + 1\n            return: total\n    ---\n    g_rows_long:\n        @@long: q\n        int: i\n        return: long\n        rows_long:\n            q[i][0] := q[0][0] * 2L + 1L\n            return: q[i][0] + q[1][0]\n    ---\n    g_wide_literal:\n        long: a\n        return: long\n        wide_literal:\n            return: a + 8589934593L\n    ---\n    g_negated:\n        long: a\n        return: long\n        negated:\n            return: -a\n    ---\n    g_negative:\n        int: a\n        return: long\n        negative:\n            n :int a - 10\n            wide :long n\n            return: wide * 1000L\nProbe\\g_longs\\longs(1L, 2)\nProbe\\g_narrowed\\narrowed(1L)\nProbe\\g_judged\\judged(1L)\nProbe\\g_elements\\elements(0, 0)\nProbe\\g_summed\\summed(0, 0)\nProbe\\g_pointed\\pointed(0)\nProbe\\g_rowed\\rowed(0, 0)\nProbe\\g_kept\\kept(0, 1L)\nProbe\\g_given\\given(0)\nProbe\\g_stepped\\stepped(0)\nProbe\\g_returned\\returned(0)\nProbe\\g_assigned\\assigned(0, 0)\nProbe\\g_lefted\\lefted(0, 1L)\nProbe\\g_backed\\backed(0, 0)\nProbe\\g_addressed\\addressed(0, 0)\nProbe\\g_diffed\\diffed(0, 0)\nProbe\\g_divided\\divided(0L, 0L)\nProbe\\g_five\\five(0, 0, 0, 0, 0)\nProbe\\g_notp\\notp(0)\nProbe\\g_bothp\\bothp(0, 0)\nProbe\\g_indexed\\indexed(0, 0)\nProbe\\g_rows_long\\rows_long(0, 0)\nProbe\\g_wide_literal\\wide_literal(0L)\nProbe\\g_negated\\negated(0L)\nProbe\\g_negative\\negative(0)\n"
+        text :@KernelLmx (cast: (@KernelLmx) Literal\arena_bytes_count\text(arena source Memory\text\measure(source)))
+        graph :@KernelLmx sys.fromLmx(arena text)
+        if: graph = 0
+            return: 2
+        made :@KernelLmx sys.translate(graph)
+        if: made = 0
+            return: 3
+        answer :@SysTranslateFields (cast: (@SysTranslateFields) made\storage)
+        if: length(answer\errors) != 0U || answer\l1 = 0
+            return: 4
+        lowered :@KernelLmx sys.fromLmx(arena answer\l1)
+        if: lowered = 0
+            return: 5
+        probe :@KernelLmx SljitEmit\node_word\named(lowered "Probe")
+        live :@KernelLmx Thread\item_to_ref_lmx\graph(Thread\ref_lmx\current())
+        own_probe :@KernelLmx SljitEmit\node_word\named(live "Probe")
+        if: probe = 0 || own_probe = 0
+            return: 6
+        fault :int 0
+        group_longs :@KernelLmx SljitEmit\node_word\named(probe "g_longs")
+        if: group_longs = 0
+            return: 10
+        return: 0
+end: SljitWide

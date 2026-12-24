@@ -30,3 +30,14 @@ Decisions for opus to confirm:
 4. The reader threads take stdout line by line all the time (a full pipe would stop the program); stderr is kept, its last 200 lines.
 5. Not done: a program that ends while a document is on its way (the answer is `ended`, not a refusal); Linux and Windows output in
    CR LF (the module strips CR at the end of each line, the program's text is taken as is).
+
+Added on 24 December, after mac-opus's points (the next kernel's form; the module on main is the one of a89d0dfc5 until this is shared):
+
+6. Arguments: `start(product, args=("Door\\answered()",))` passes the arguments after the program, exactly as they are, without a shell;
+   a turns program takes `Door\answered()` as its first argument (its tests print the arguments as an output line).
+7. One document, more than one answer under its name: the first comes back, the later ones are kept and come back as `held` on the
+   next call (test: a document answered twice).
+8. A name used again in the run: the answer carries `name_reused: true` (not a refusal). The tool description asks each document to have a
+   name of its own in the run (the snippet says so).
+9. The end: the stdout is read to its end before the exit code is reported; a waiting document is answered by the program itself
+   (`refused "the program has ended"`), and the call that gets it says `ended` with the exit code (test: `quit`).

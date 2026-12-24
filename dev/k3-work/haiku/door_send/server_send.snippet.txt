@@ -16,8 +16,10 @@ async def send(document: str) -> dict:
     """Give one document to the running program's door and return its answer, matched by the document's name.
 
     A document is one block at the first column, ending with `end: <its name>` at the first column; the answer is a block of the
-    same name, or `document` where the reader refused the text. A timeout is `no_answer_yet` (not a refusal): the next call waits
-    for that answer and sends nothing while it is missing. When the program has ended, `ended` is told with its exit code.
+    same name, or `document` where the reader refused the text. GIVE EACH DOCUMENT A NAME OF ITS OWN in this run: a late answer of an
+    earlier document with the same name would match this one, and the answer then carries `name_reused: true`. A timeout is
+    `no_answer_yet` (not a refusal): the next call waits for that answer and sends nothing while it is missing. Answers that come
+    later than the one returned come back in `held` on the next call. When the program has ended, `ended` is told with its exit code.
     """
     try:
         if door.status()["status"] != "running":

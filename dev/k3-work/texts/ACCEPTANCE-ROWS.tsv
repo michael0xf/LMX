@@ -5,3 +5,4 @@ post_catch	post_catch.lm2	PostCatch\turn	0	catch: of a post: a declared failure,
 post_graphs	post_graphs.lm2	PostGraphs\turn	0	an Array and a Structure in a letter, by a copy
 post_timeout	post_timeout.lm2	PostTimeout\turn	0	timeout: and unanswered: of a post: in time, late, by names, a Thread that stopped
 catalogue_calls_start	catalogue_calls_start.lm2	CatalogueCallsStart\run	0	the program behind the calls of the catalogue is translated and starts
+post_catch_values	post_catch_values.lm2	PostCatchValues\turn	0	the values of a failure that comes back from a post, in their order

@@ -782,7 +782,7 @@ immutable:
                     return: ask\handler
                 return: Exchange\arena_root_path\method(arena Thread\item_to_ref_lmx\graph(Thread\ref_lmx\current()) ask\path)
         ---
-        arena_method_inputs_value_words:
+        arena_method_inputs_value_words_thrown:
             arena :@KernelArena
             @KernelLmx: method inputs
             value :@StaticValue
@@ -791,6 +791,8 @@ immutable:
             # 1 where method is a handler of a post
             handled :int
             words :@@char
+            # where it is not 0: the values of a failure that left the method
+            thrown :@@KernelLmx
             return: int
             # THE ONE CALL of a letter and of an answer, on the lane of the Thread whose graph holds the method: found by its names, checked as an ordinary call, made once; its value in value. Why it refuses is in words
             called:
@@ -808,7 +810,7 @@ immutable:
                 if: handled != 0
                     group := method
                 rule :@char 0
-                flow :int Interpreter\arena_group_method_arguments_result_rule_to_int\run(arena group method inputs value @rule 1)
+                flow :int Interpreter\arena_group_method_arguments_result_rule_to_int\run(arena group method inputs value @rule 1 thrown)
                 if: flow = Interpreter\flows\returned
                     return: Exchange\served\done
                 words@ := rule
@@ -847,13 +849,14 @@ immutable:
                     return: Exchange\served\refused
                 # EVERY ASK THAT HAS A WAIT GETS EXACTLY ONE LETTER BACK, AND IT CLOSES THE WAIT (15.11.1, the delivery state): the value where there is one, a refusal where the call was not made, else a bare note, which calls
                 # nothing of the program
-                answer :int Exchange\arena_method_inputs_value_words\called(arena asked inputs value (cast: (int) (wait@ != 0ULL)) 0 @words)
+                thrown :@KernelLmx 0
+                answer :int Exchange\arena_method_inputs_value_words_thrown\called(arena asked inputs value (cast: (int) (wait@ != 0ULL)) 0 @words @thrown)
                 if: answer = Exchange\served\done && wait@ != 0ULL
                     answer := Exchange\arena_asker_wait_value\replied(arena asker wait@ value)
                     if: answer = Exchange\served\refused
                         words := "it was made, but a value of its TYPE is not carried by a letter yet"
                 if: answer = Exchange\served\thrown
-                    answer := Exchange\arena_asker_wait_name_handles\failed(arena asker wait@ value\rule handles path)
+                    answer := Exchange\arena_asker_wait_name_handles\failed(arena asker wait@ value\rule handles path thrown)
                     Memory\address\free(value\rule)
                 Memory\address\free(value)
                 if: answer = Exchange\served\refused
@@ -866,7 +869,7 @@ immutable:
             asker :@KernelLmx
             wait :ulonglong
             name :@char
-            @KernelLmx: handles path
+            @KernelLmx: handles path thrown
             return: int
             # THE METHOD THREW. The post has a body of that name: the failure goes back, and the Thread lives on. It has none, and then the failure is an implicit one (a declared one was refused at the check): it «reaches the
             # executing Message's root and stops that object's execution (`running = 0`)» (:1707). The turn has failed and its letters are dropped, but the asker's one letter goes outside of them, before the Thread is down
@@ -882,9 +885,15 @@ immutable:
                     if: donor = 0
                         return: Exchange\served\done
                     pair :@KernelLmx Graph\arena_parent_count\create(donor 0 2U)
+                    given :@KernelLmx Exchange\arena_donor_values_to_ref_lmx\thrown(arena donor thrown)
+                    if: given = 0
+                        Ownership\arena\release(donor)
+                        if: Exchange\arena_from_to_wait_words\refused(arena me asker wait "the method threw a value that no letter carries") != 0
+                            return: Exchange\served\memory
+                        return: Exchange\served\done
                     if: pair != 0
                         ((cast: (@@) pair\storage))[0] := (cast: (@) Names\arena_bytes_count\intern(donor name count))
-                        ((cast: (@@) pair\storage))[1] := (cast: (@) Graph\arena_parent_count\create(donor 0 0U))
+                        ((cast: (@@) pair\storage))[1] := (cast: (@) given)
                         if: Exchange\arena_from_to_payload_donor\posted(arena me asker Exchange\arena_kind_wait_path_inputs_value\payload(donor Exchange\kinds\failure wait 0 0 (cast: (@byte) pair) 0) donor) = 0
                             return: Exchange\served\done
                     Ownership\arena\release(donor)
@@ -937,6 +946,58 @@ immutable:
                 Ownership\arena\release(donor)
                 return: 1
         ---
+        arena_state_value_to_ref_byte:
+            arena :@KernelArena
+            state :@InterpreterState
+            value :@StaticValue
+            return: @byte
+            # A VALUE THAT LEAVES ITS THREAD, a result or one that was thrown, as a record in the arena of state, which is the letter's: a number as it is; an Array, a text among them, by a copy, for the value holds the address of
+            # its header; the address of a Structure as a copy of it, and that of a Thread as it is. Any other address of this Thread is nothing in another one: 0
+            travelled:
+                if: Walk\arena_type_to_int\array(arena value\type) != 0
+                    return: Exchange\source_destination_value_to_ref_byte\carried(arena state\arena (cast: (@KernelLmx) (cast: (uintptr_t) value\magnitude)))
+                if: Interpreter\state_type_to_int\pointered(state value\type) = 0
+                    return: Interpreter\state_type_value_to_ref_byte\record(state value\type value)
+                if: Exchange\arena_type_to_int\travels(arena value\type) != 0
+                    return: Exchange\source_destination_value_to_ref_byte\carried(arena state\arena (cast: (@KernelLmx) (cast: (uintptr_t) value\magnitude)))
+                return: 0
+        ---
+        arena_donor_values_to_ref_lmx:
+            @KernelArena: arena donor
+            values :@KernelLmx
+            return: @KernelLmx
+            # the values of a throw in their order, for the letter; 0 where one of them cannot leave its Thread, or memory is short
+            thrown:
+                count :size_t 0U
+                if: values != 0
+                    count := length(values)
+                made :@KernelLmx Graph\arena_parent_count\create(donor 0 count)
+                state :@InterpreterState (cast: (@InterpreterState) Memory\count_size\allocate(1U sizeof(InterpreterState)))
+                value :@StaticValue (cast: (@StaticValue) Memory\count_size\allocate(1U sizeof(StaticValue)))
+                if: state = 0 || value = 0
+                    made := 0
+                if: made != 0 && count != 0U
+                    state\arena := donor
+                    from :@@ (cast: (@@) values\storage)
+                    into :@@ (cast: (@@) made\storage)
+                    at :size_t 0U
+                    while: made != 0 && at < count
+                        held :@byte (cast: (@byte) from[at])
+                        kind :@KernelLmx Records\value\type_of(held)
+                        record :@byte 0
+                        if: Walk\arena_type_to_int\array(arena kind) != 0
+                            record := Exchange\source_destination_value_to_ref_byte\carried(arena donor (cast: (@KernelLmx) held))
+                        else:
+                            if: Interpreter\state_record_value_to_int\loaded(state held value) = 0
+                                record := Exchange\arena_state_value_to_ref_byte\travelled(arena state value)
+                        into[at] := (cast: (@) record)
+                        if: record = 0
+                            made := 0
+                        at := at + 1U
+                Memory\address\free(value)
+                Memory\address\free(state)
+                return: made
+        ---
         arena_asker_wait_value:
             arena :@KernelArena
             asker :@KernelLmx
@@ -953,16 +1014,7 @@ immutable:
                     state\arena := donor
                     outcome := Exchange\served\done
                     if: value\type != 0
-                        # an address of this Thread is nothing in another one, but that of a Structure, which goes as a copy, and that of a Thread
-                        # an Array, a text among them, goes as an Array goes with an ask: the value holds the address of its header
-                        listed :int Walk\arena_type_to_int\array(arena value\type)
-                        if: listed != 0
-                            record := Exchange\source_destination_value_to_ref_byte\carried(arena donor (cast: (@KernelLmx) (cast: (uintptr_t) value\magnitude)))
-                        if: listed = 0 && Interpreter\state_type_to_int\pointered(state value\type) = 0
-                            record := Interpreter\state_type_value_to_ref_byte\record(state value\type value)
-                        if: listed = 0 && Interpreter\state_type_to_int\pointered(state value\type) != 0
-                            if: Exchange\arena_type_to_int\travels(arena value\type) != 0
-                                record := Exchange\source_destination_value_to_ref_byte\carried(arena donor (cast: (@KernelLmx) (cast: (uintptr_t) value\magnitude)))
+                        record := Exchange\arena_state_value_to_ref_byte\travelled(arena state value)
                         if: record = 0
                             outcome := Exchange\served\refused
                 Memory\address\free(state)
@@ -1143,7 +1195,7 @@ immutable:
                     Memory\address\free(value)
                     return: Exchange\served\memory
                 words :@char 0
-                outcome :int Exchange\arena_method_inputs_value_words\called(arena (cast: (@KernelLmx) slot@) values value 0 0 @words)
+                outcome :int Exchange\arena_method_inputs_value_words_thrown\called(arena (cast: (@KernelLmx) slot@) values value 0 0 @words 0)
                 Memory\address\free(value\rule)
                 Memory\address\free(value)
                 if: outcome = Exchange\served\thrown
@@ -1233,7 +1285,7 @@ immutable:
                             slots[put] := (cast: (@) Records\arena_description_source\write(arena, Types\arena_to_ref_lmx\integer(arena), @(wait\state)))
                             Names\arena_slot_record\rename(arena slots + put stated)
                         words :@char 0
-                        result := Exchange\arena_method_inputs_value_words\called(arena ask\handler whole value 0 1 @words)
+                        result := Exchange\arena_method_inputs_value_words_thrown\called(arena ask\handler whole value 0 1 @words 0)
                         if: result = Exchange\served\thrown
                             Memory\address\free(value\rule)
                             result := Exchange\served\refused
@@ -1272,7 +1324,7 @@ immutable:
                         Memory\destination_source_count\copy(inputs\storage slots + 1U length(inputs) * sizeof(@))
                 Memory\destination_value_count\fill(value 0 sizeof(StaticValue))
                 words :@char 0
-                outcome :int Exchange\arena_method_inputs_value_words\called(arena Exchange\arena_ask_to_ref_lmx\method(arena ask) inputs value 0 (cast: (int) (ask\handler != 0)) @words)
+                outcome :int Exchange\arena_method_inputs_value_words_thrown\called(arena Exchange\arena_ask_to_ref_lmx\method(arena ask) inputs value 0 (cast: (int) (ask\handler != 0)) @words 0)
                 if: outcome = Exchange\served\thrown
                     # a call of the sender's own that throws: nobody is left to catch it
                     Memory\address\free(value\rule)

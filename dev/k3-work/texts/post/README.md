@@ -174,7 +174,8 @@ Not written: a text or an Array as a result, for the interpreter gives a method 
 
 A container with a body under the name of each failure, the ordinary one of 10.3.3; its DATA are the inputs. The letter carries the names (`handles`); the recipient holds them against the method's `throws:` at the check, and a declared name with no body is a refusal before the call. A failure that is thrown and has a body comes back as a letter
 `failure`, name and values; the body runs in a turn of the asker. One that has none, `interpreter` for example, stops the Thread that made the call (:1707): `running` 0, a line on stderr with the method's path, its turn failed and its letters dropped, but the asker's one letter, `stopped`, goes outside of them; it writes the state of the wait
-(1: begun, and its Thread stopped) and closes it, two steps, for `unanswered` will want the first without the second. What is left in a box is answered at the LAST BOUNDARY of the Thread, and a stopped Thread takes no letter (`near`). Not yet: the VALUES of a throw, only the name comes (mac-sonnet).
+(1: begun, and its Thread stopped) and closes it, two steps, for `unanswered` will want the first without the second. What is left in a box is answered at the LAST BOUNDARY of the Thread, and a stopped Thread takes no letter (`near`). The VALUES of a throw go with the name (24 December, case post_catch_values; needs the last formal `payload` of the entry, mac-sonnet): each as a result goes, by one method, `arena_state_value_to_ref_byte travelled`: a number, an Array by a copy, a Structure by a copy, a Thread by its address; for any other address the asker gets a refusal,
+«the method threw a value that no letter carries». They go to the DATA of the container in the order of the throw. Not tried: an Array and an address in a throw.
 
 ## `timeout:` and `unanswered:` (04:00; fable_pc): the cases post_timeout and exchange
 

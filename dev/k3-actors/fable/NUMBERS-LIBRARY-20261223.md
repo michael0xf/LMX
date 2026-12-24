@@ -311,3 +311,28 @@ number. **Mine:** 113 bits, rounding to nearest, as ONE value of the profile's s
 place and not as a rule of the language: not less than any machine floating type (so a `double` or `long double`
 converts exactly), and level with the 34 digits of `decimal`. `real` is binary: `decimal` has a context of its own
 in the same sentence. It waits for the author's word.
+
+## A sign before a decimal numeral (24 Dec; mac-opus's question, to me first by the author's order; D where marked; nothing run)
+
+mac-opus's fact (kernel c3282ae20, its run): `x :decimal 1.50` is kept as 1.50; `x :decimal -1.50` as -1.5, `+1.50`
+as 1.5, compiled and interpreted alike; `0 - 1.50` gives -1.5 too, where decNumber itself gives -1.50, because two
+exact constants are computed before the library sees them.
+**Is `-1.50` one written number or an operation? An operation, by the grammar.** 1.3 (html/LMX_grammar.en.md:197,
+:207): «Numeric literals use the ANSI C/C99 model»; «Within a number the parser collects word characters and dots.
+Immediately after `e`, `E`, `p` or `P` it also takes an exponent sign»: the only sign inside a number is the
+exponent's. :417: «a unary minus adjoins its operand». :1052: `values[-1:1:0]` is the atoms `-`, `1`, …
+**What that operation gives: what the library gives, also when the builder computes it.** The book
+(html/LMX_semantics.en.md:181): «The builder computes an expression with the same grouper and the same operation
+rules as the interpreter. Its result is the one that the same expression gives after translation … no separate
+choice of a representation is made for it». The author, 17 December
+(LMX_blog/2026-12-17-author-numbers-table-overflow.md:38): «выражение при подготовке графа вычисляется тем же
+группировщиком что и при интерпретации, как аналогичное скомпилированное в Си выражение»; 23 December
+(LMX_blog/2026-12-23-operator-implementation-by-type.md:8): «В языке есть типы которых нет в Си -- real, decimal и
+тп. И мы используем библиотечные методы для операций с ними».
+**So (D):** bringing the result to its shortest form is a choice of a representation that the fold makes on its own,
+and it is the fault. `-1.50`, `+1.50` and `0 - 1.50` on decimals are computed by the library's own minus, plus and
+subtraction, at construction as at run, and give what it gives (-1.50, 1.50, -1.50: a fact of decNumber, not a
+sentence of the book). The check that shows it: `a :decimal 1.50` then `-a` at run, against the constant `-1.50`:
+the two must be the same number with the same exponent. No sentence of the book speaks of the zeros of a `decimal`
+by itself; :832 has «A `decimal` context additionally specifies exponent limits and quantization», so the exponent
+is part of what a decimal is.

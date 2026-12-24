@@ -1,0 +1,34 @@
+case	entry	refusal_kind	program_file	kernel_emitter_lines_interpreter_lm2	candidate_program_lines_NOT_CONFIRMED
+array_of_structures	ArrayOfStructures\run	place	lmx-dev/kernel-3/tests/array_of_structures.lm2	[479, 959, 977, 2008, 2028, 2035, 2093, 2512, 2651, 2656, 2876, 2883, 2896, 2899, 2943, 3010]	4: import: @layout | 6: n :int 7 | 7: m :int 1
+climbed_parent	ClimbedParent\run	place	lmx-dev/kernel-3/tests/climbed_parent.lm2	[479, 959, 977, 2008, 2028, 2035, 2093, 2512, 2651, 2656, 2876, 2883, 2896, 2899, 2943, 3010]	"1: include: ""<stddef.h>"" | 6: import: @layout | 8: mark :int 7"
+layout_alias	LayoutAlias\run	place	lmx-dev/kernel-3/tests/layout_alias.lm2	[479, 959, 977, 2008, 2028, 2035, 2093, 2512, 2651, 2656, 2876, 2883, 2896, 2899, 2943, 3010]	3: Doubling :: @(LayoutAlias\shape) | 6: import: @layout | 8: n :int
+path_group_address	PathGroupAddress\run	place	lmx-dev/kernel-3/tests/path_group_address.lm2	[479, 959, 977, 2008, 2028, 2035, 2093, 2512, 2651, 2656, 2876, 2883, 2896, 2899, 2943, 3010]	3: import: @layout | 5: x :int 1 | 6: y :int 2
+pointer_part	PointerPart\run	place	lmx-dev/kernel-3/tests/pointer_part.lm2	[479, 959, 977, 2008, 2028, 2035, 2093, 2512, 2651, 2656, 2876, 2883, 2896, 2899, 2943, 3010]	"1: include: ""<stddef.h>"" | 2: include: ""<string.h>"" | 7: import: @layout"
+enter_array_probe	EnterArrayProbe\run	index	lmx-dev/kernel-3/tests/enter_array_probe.lm2	[1489]	10: first :@int @source[0] | 14: if: first[2] != 3 | 17: first[0] := 7
+losses_return_element	LossesReturnElement\run	index	lmx-dev/kernel-3/tests/losses_return_element.lm2	[1489]	12: return: @slots[index] | 19: block[2] := 7 | 21: if: found != @block[2] || found@ != 7
+path_store	PathStore\run	index	lmx-dev/kernel-3/tests/path_store.lm2	[1489]	19: p[0] := 20
+writer_marks	WriterMarksCheck\run	index	lmx-dev/kernel-3/tests/writer_marks.lm2	[1489]	"20: counts[at] := 0U | 44: c.fprintf(c.stderr ""writer_marks: %zu records with a mark node: %zu equal, %zu refused, %z | 45: if: counts[0] = 0U || counts[1] != counts[0]"
+element_copy	ElementCopy\run	place	lmx-dev/kernel-3/tests/element_copy.lm2	[479, 959, 977, 2008, 2028, 2035, 2093, 2512, 2651, 2656, 2876, 2883, 2896, 2899, 2943, 3010]	3: import: @layout | 5: n :int 7 | 6: m :int 1
+lmx_places	LmxPlaces\run	place	lmx-dev/kernel-3/tests/lmx_places.lm2	[479, 959, 977, 2008, 2028, 2035, 2093, 2512, 2651, 2656, 2876, 2883, 2896, 2899, 2943, 3010]	"1: include: ""<stddef.h>"" | 16: a :int 1 | 17: b :int 2"
+thread_stack	ThreadStackCheck\run	place	lmx-dev/kernel-3/tests/thread_stack.lm2	[479, 959, 977, 2008, 2028, 2035, 2093, 2512, 2651, 2656, 2876, 2883, 2896, 2899, 2943, 3010]	5: import: @layout | 6: return: int | 8: floor :size_t
+type_of_name	TypeOfName\run	place	lmx-dev/kernel-3/tests/type_of_name.lm2	[479, 959, 977, 2008, 2028, 2035, 2093, 2512, 2651, 2656, 2876, 2883, 2896, 2899, 2943, 3010]	"1: include: ""<stddef.h>"" | 6: sample :double | 7: arg :type(sample)"
+context_input	ContextInput\run	write	lmx-dev/kernel-3/tests/context_input.lm2	[2145]	9: Seen\differs := 1 | 14: x := 9 | 25: differs := Seen\differs
+group_assign	GroupAssign\run	write	lmx-dev/kernel-3/tests/group_assign.lm2	[2145]	9: a := 1 | 10: b := 2 | 11: c := 3
+group_structure	GroupStructure\run	write	lmx-dev/kernel-3/tests/group_structure.lm2	[2145]	14: A := B
+pointer_family	PointerFamily\run	index	lmx-dev/kernel-3/tests/family/pointer_family.lm2	[1489]	53: arr[0] := 6 | 54: arr[1] := 4 | 55: arr[2] := 3
+named_through	NamedThrough\run	place	lmx-dev/kernel-3/tests/named_through.lm2	[479, 959, 977, 2008, 2028, 2035, 2093, 2512, 2651, 2656, 2876, 2883, 2896, 2899, 2943, 3010]	3: import: @layout | 5: int: a b | 6: return: int
+struct_occurrence	StructOccurrence\run	index	lmx-dev/kernel-3/tests/struct_occurrence.lm2	[1489]	45: place[0] := 88
+data_rows	DataRows\run	place	lmx-dev/kernel-3/tests/data_rows.lm2	[479, 959, 977, 2008, 2028, 2035, 2093, 2512, 2651, 2656, 2876, 2883, 2896, 2899, 2943, 3010]	3: import: @layout | 11: return: int | 13: table :@KernelLmx @(signs)
+fold_random_gen	FoldRandomGen\run	index	lmx-dev/kernel-3/tests/fold_random_gen.lm2	[1489]	69: pool_type[0] := 0U | 70: pool_type[1] := 0U | 71: pool_type[2] := 0U
+walk_random_gen3	WalkV3Gen\run1	index	lmx-dev/kernel-3/tests/walk_random_gen3.lm2	[1489]	53: obuf[0U] := (cast: (char) 0) | 128: num\write((cast: (longlong) fams[0]), 0U) | 130: num\write((cast: (longlong) fams[1]), 0U)
+array_grown	ArrayGrown\run	place	lmx-dev/kernel-3/tests/array_grown.lm2	[479, 959, 977, 2008, 2028, 2035, 2093, 2512, 2651, 2656, 2876, 2883, 2896, 2899, 2943, 3010]	3: import: @layout | 5: x :int 0 | 6: y :int 0
+array_input	ArrayInput\run	place	lmx-dev/kernel-3/tests/array_input.lm2	[479, 959, 977, 2008, 2028, 2035, 2093, 2512, 2651, 2656, 2876, 2883, 2896, 2899, 2943, 3010]	"1: include: ""<stddef.h>"" | 6: a :[2]int | 7: b :[2]int [7 8]"
+group_elements	GroupElements\run	place	lmx-dev/kernel-3/tests/group_elements.lm2	[479, 959, 977, 2008, 2028, 2035, 2093, 2512, 2651, 2656, 2876, 2883, 2896, 2899, 2943, 3010]	3: import: @layout | 5: x :int 0 | 6: y :int 0
+group_arrays	GroupArrays\run	write	lmx-dev/kernel-3/tests/group_arrays.lm2	[2145]	-
+group_arrays_mixed	GroupArraysMixed\run	write	lmx-dev/kernel-3/tests/group_arrays_mixed.lm2	[2145]	-
+group_pointer_takes_array	GroupPointerTakesArray\run	write	lmx-dev/kernel-3/tests/group_pointer_takes_array.lm2	[2145]	-
+array_literal	ArrayLiteral\run	place	lmx-dev/kernel-3/tests/array_literal.lm2	[479, 959, 977, 2008, 2028, 2035, 2093, 2512, 2651, 2656, 2876, 2883, 2896, 2899, 2943, 3010]	"1: include: ""<stddef.h>"" | 7: LiteralSignature :: (count :int; text :[]char; return: int) | 10: n :int"
+c4_unit_reader_refused	C4\run	place	lmx-dev/kernel-3/tests/c4_unit_reader_refused.lm2	[479, 959, 977, 2008, 2028, 2035, 2093, 2512, 2651, 2656, 2876, 2883, 2896, 2899, 2943, 3010]	"1: include: ""<stddef.h>"" | 3: s :[]char ""ab"" | 4: return: int"
+native_row	NativeRowCheck\run	place	lmx-dev/kernel-3/tests/native_row.lm2	[479, 959, 977, 2008, 2028, 2035, 2093, 2512, 2651, 2656, 2876, 2883, 2896, 2899, 2943, 3010]	"1: include: ""<stddef.h>"" | 10: import: @layout | 12: actuals :@@"
+group_fill	GroupFill\run	write	lmx-dev/kernel-3/tests/group_fill.lm2	[2145]	-
+signature_literal	SignatureLiteral\run	place	lmx-dev/kernel-3/tests/signature_literal.lm2	[479, 959, 977, 2008, 2028, 2035, 2093, 2512, 2651, 2656, 2876, 2883, 2896, 2899, 2943, 3010]	"1: include: ""<stddef.h>"" | 5: WordSignature :: (count :int; text :[]char; return: int) | 8: n :int"

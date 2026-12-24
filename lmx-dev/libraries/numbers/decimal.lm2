@@ -149,6 +149,16 @@ Decimal:
             c.decQuadFromInt32((cast: (@c.decQuad) @one) 1)
             c.decQuadSubtract((cast: (@c.decQuad) value) (cast: (@c.decQuad) value) (cast: (@c.decQuad) @one) @set)
             return: old
+    # a written number at a decimal place is taken by its spelling, exactly: the translator admits 34 significant digits at most
+    text_to_decimal:
+        spelling :@char
+        return: decimal
+        from:
+            set :c.decContext sys.c\zero(c.decContext)
+            c.decContextDefault(@set c.DEC_INIT_DECQUAD)
+            made :decimal
+            c.decQuadFromString((cast: (@c.decQuad) @made) spelling @set)
+            return: made
     value_to_decimal:
         value :decimal
         return: decimal

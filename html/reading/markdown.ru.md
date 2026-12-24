@@ -22,7 +22,7 @@
 
 ## Структура видна уже в исходнике
 
-Heading — заголовок раздела, list — список однородных пунктов, link — переход к другому месту. Markdown обозначает их без обилия tags, явных меток разметки вроде HTML. Rendering превращает исходную запись в отображаемое представление, но связный документ должен читаться и до этого шага. Уровни headings отражают вложенность темы. В цитате readability означает именно удобство чтения исходного текста; HTML и wikitext приведены как другие способы записать разметку.
+Heading — заголовок раздела, list — список однородных пунктов, link — переход к другому месту. Markdown обозначает их без обилия tags, явных меток разметки вроде HTML. Rendering превращает исходную запись в отображаемое представление, но связный документ должен читаться и до этого шага. Уровни headings отражают вложенность темы. Удобство чтения исходного текста называют readability.
 
 <a id="reading-connection-unicode-text"></a>
 
@@ -36,9 +36,13 @@ Heading — заголовок раздела, list — список однор�
 
 <a id="reading-quote-1"></a>
 
-> Другой ключевой целью проектирования была readability: язык должен читаться как есть и не выглядеть размеченным tags или formatting instructions. Это отличает его от «более тяжёлых» markup languages, таких как Rich Text Format, HTML и даже wikitext, где заметные inline tags и formatting instructions могут затруднять чтение человеком.
+Какое требование предъявлялось к записи в Markdown?
 
-перевод [Другой ключевой целью проектирования была readability: язык должен…](https://en.wikipedia.org/wiki/Markdown#:~:text=Another%20key%20design%20goal%20was%20readability).
+> язык был читаем в исходном виде
+
+перевод [язык был читаем в исходном виде…](https://en.wikipedia.org/wiki/Markdown#:~:text=Another%20key%20design%20goal%20was%20readability).
+
+В исходной записи строку заголовка легко узнать по знакам `#` в её начале. После преобразования в [HTML](html-dom.ru.md#reading-content) этот же заголовок становится элементом документа.
 
 
 ## Что зависит от варианта Markdown
@@ -61,9 +65,13 @@ Dialect — конкретный вариант правил Markdown. CommonMar
 
 <a id="reading-quote-2"></a>
 
-> По мере быстрого роста популярности Markdown появилось множество implementations. Главным стимулом была потребность в дополнительных возможностях: tables, footnotes, definition lists и Markdown внутри HTML blocks.
+Что произошло по мере распространения Markdown?
 
-перевод [По мере быстрого роста популярности Markdown появилось множество…](https://en.wikipedia.org/wiki/Markdown#:~:text=As%20Markdown%27s%20popularity%20grew%20rapidly).
+> появилось множество реализаций Markdown
+
+перевод [появилось множество реализаций Markdown…](https://en.wikipedia.org/wiki/Markdown#:~:text=As%20Markdown%27s%20popularity%20grew%20rapidly).
+
+Для проверки переноса документа откройте небольшую таблицу в обеих программах. Если одна из них показывает строки с вертикальными чертами, выясните, поддерживает ли она таблицы и включено ли это расширение.
 
 
 ## Ссылки продолжают ход мысли
@@ -173,11 +181,11 @@ Callbacks позволяют выбрать нужный результат бе
 
 <a id="reading-source-1"></a>
 
-1. Markdown — перевод [Другой ключевой целью проектирования была readability: язык должен…](https://en.wikipedia.org/wiki/Markdown#:~:text=Another%20key%20design%20goal%20was%20readability).
+1. Markdown — перевод [язык был читаем в исходном виде…](https://en.wikipedia.org/wiki/Markdown#:~:text=Another%20key%20design%20goal%20was%20readability).
 
 <a id="reading-source-2"></a>
 
-2. Markdown — перевод [По мере быстрого роста популярности Markdown появилось множество…](https://en.wikipedia.org/wiki/Markdown#:~:text=As%20Markdown%27s%20popularity%20grew%20rapidly).
+2. Markdown — перевод [появилось множество реализаций Markdown…](https://en.wikipedia.org/wiki/Markdown#:~:text=As%20Markdown%27s%20popularity%20grew%20rapidly).
 
 <a id="reading-source-3"></a>
 

@@ -634,11 +634,13 @@ Meaningful parts remain identifiable when presentation changes.
 
 <a id="reading-quote-1"></a>
 
-HTML identifies document content and structure; presentation and behaviour can be provided by accompanying technologies.
+What role does HTML play?
 
 > It defines the content and structure of web content.
 
 [It defines the content and structure of web…](https://en.wikipedia.org/wiki/HTML#:~:text=Hypertext%20Markup%20Language%20%28HTML%29%20is%20the%20standard%20markup%20language).
+
+A narrower window can wrap a heading onto two lines. The document tree still has one heading. Compare [line numbering in Commander](../commander.en.md#document).
 
 
 ## Structure becomes a layout
@@ -666,6 +668,8 @@ Browser defaults supply a presentation, while CSS changes those choices without 
 > these characteristics can be altered or enhanced
 
 [these characteristics can be altered or enhanced…](https://en.wikipedia.org/wiki/HTML#:~:text=HTML%20is%20a%20markup%20language%20that%20web%20browsers%20use).
+
+A print style can remove the colour of a link while retaining its underline. On paper the reader can still identify the linked words. The destination in the document tree remains the same.
 
 
 ## An action has a place in the tree

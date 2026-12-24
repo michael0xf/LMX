@@ -281,9 +281,13 @@ Broker сопоставляет topic публикации с subscriptions за
 
 <a id="reading-quote-1"></a>
 
-> MQTT — лёгкий publish–subscribe machine-to-machine network protocol для message queueing и соответствующих services. Он предназначен для соединений с удалёнными точками, где устройства ограничены ресурсами или network bandwidth, например в Internet of things, IoT.
+Для каких устройств особенно важен малый объём обмена?
 
-перевод [MQTT — лёгкий publish–subscribe machine-to-machine network protocol для…](https://en.wikipedia.org/wiki/MQTT#:~:text=MQTT%20is%20a%20lightweight%2C%20publish%E2%80%93subscribe).
+> устройства с ограниченными ресурсами или небольшой пропускной способностью сети
+
+перевод [устройства с ограниченными ресурсами или небольшой пропускной способностью…](https://en.wikipedia.org/wiki/MQTT#:~:text=MQTT%20is%20a%20lightweight%2C%20publish%E2%80%93subscribe).
+
+Пусть датчик передаёт показания раз в минуту. Сокращение каждого [сообщения](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru#reading-content) на десять байтов экономит за сутки 14 400 байтов при 1440 отправках. Расход на установку соединения считают отдельно.
 
 
 ## Доставка и последнее известное состояние
@@ -304,9 +308,11 @@ Retained message удобно сравнить с [хранимым value](../re
 
 <a id="reading-quote-2"></a>
 
-> Каждый client может производить и получать данные, одновременно publishing и subscribing. Устройства могут публиковать sensor data и получать configuration information или control commands: MQTT допускает двусторонний обмен. Это помогает совместному использованию данных, управлению и контролю устройств. Client не может одним сообщением разослать одинаковые данные в диапазон topics: он должен отправить broker несколько сообщений, указав в каждом один topic.
+> Каждый клиент может как передавать, так и получать данные
 
-перевод [Каждый client может производить и получать данные, одновременно…](https://en.wikipedia.org/wiki/MQTT#:~:text=Each%20client%20can%20both%20produce%20and%20receive%20data).
+перевод [Каждый клиент может как передавать, так и получать…](https://en.wikipedia.org/wiki/MQTT#:~:text=Each%20client%20can%20both%20produce%20and%20receive%20data).
+
+Контроллер оранжереи публикует температуру и получает значение, которое ему следует поддерживать. Для этого достаточно одного клиента, работающего с двумя темами сообщений.
 
 
 ## Что остаётся после отключения
@@ -683,11 +689,11 @@ net.mqtt\coremqtt\MQTT_ProcessLoop(@context)
 
 <a id="reading-source-1"></a>
 
-1. MQTT — перевод [MQTT — лёгкий publish–subscribe machine-to-machine network protocol для…](https://en.wikipedia.org/wiki/MQTT#:~:text=MQTT%20is%20a%20lightweight%2C%20publish%E2%80%93subscribe).
+1. MQTT — перевод [устройства с ограниченными ресурсами или небольшой пропускной способностью…](https://en.wikipedia.org/wiki/MQTT#:~:text=MQTT%20is%20a%20lightweight%2C%20publish%E2%80%93subscribe).
 
 <a id="reading-source-2"></a>
 
-2. MQTT — перевод [Каждый client может производить и получать данные, одновременно…](https://en.wikipedia.org/wiki/MQTT#:~:text=Each%20client%20can%20both%20produce%20and%20receive%20data).
+2. MQTT — перевод [Каждый клиент может как передавать, так и получать…](https://en.wikipedia.org/wiki/MQTT#:~:text=Each%20client%20can%20both%20produce%20and%20receive%20data).
 
 <a id="reading-source-3"></a>
 

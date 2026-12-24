@@ -196,7 +196,7 @@ A text window can accept commands, display answers or show a continuously update
 
 A CLI, or command-line interface, expresses a request as a command line. A shell is the program that parses those lines according to its rules: it identifies a program and arguments and handles quoting, expansion and redirection. The launched program usually receives prepared arguments, while the terminal displays input and output. These are related but distinct participants.
 
-The next passage describes the history of textual interaction. In practice, the role boundary matters: replacing the terminal emulator does not replace the shell language. When external data becomes part of a command, it is the shell’s rules that determine whether a filename character unexpectedly becomes an operator.
+ In practice, the role boundary matters: replacing the terminal emulator does not replace the shell language. When external data becomes part of a command, it is the shell’s rules that determine whether a filename character unexpectedly becomes an operator.
 
 <a id="reading-connection-gui"></a>
 
@@ -214,18 +214,20 @@ Terminal work alternates command input and displayed responses; some application
 
 <a id="reading-quote-1"></a>
 
-A CLI expresses requests as textual commands; the visible terminal is part of a longer interaction mechanism.
+How are the individual commands written?
 
 > each formatted as a line of text
 
 [each formatted as a line of text…](https://en.wikipedia.org/w/index.php?title=Command-line_interface&oldid=1391574770#mw-content-text).
+
+In [Commander’s command line](../commander.en.md#terminal), an unfinished command can remain to the right of the cursor. Enter submits only the text on the left.
 
 
 ## Output may feed another program
 
 Standard input is the usual input stream, standard output the usual output, and standard error a separate diagnostic stream. A shell can connect one program’s output to another’s input with a pipe, a channel carrying a sequence of data. The first program’s result is then read by another program rather than a person at the screen. A stable textual format helps the connection work.
 
-Scripting saves a command sequence in a file for repeated execution. The shell scripts and batch files in the quotation are such files for their respective command interpreters. Colour and cursor movement help interactive viewing, but their control bytes should not accidentally become part of machine-readable results: the same output may go into a pipe or an ordinary file. [GNU C Library: standard streams](https://sourceware.org/glibc/manual/latest/html_node/Standard-Streams.html).
+Scripting saves a command sequence in a file for repeated execution. Examples include shell scripts and DOS batch files. Colour and cursor movement help interactive viewing, but their control bytes should not accidentally become part of machine-readable results: the same output may go into a pipe or an ordinary file. [GNU C Library: standard streams](https://sourceware.org/glibc/manual/latest/html_node/Standard-Streams.html).
 
 <a id="reading-connection-portable-c"></a>
 
@@ -245,18 +247,29 @@ The same command language can describe a saved sequence of actions as well as in
 
 [Most command-line interpreters support scripting, to various extents…](https://en.wikipedia.org/w/index.php?title=Command-line_interface&oldid=1391574770#Scripting).
 
+A script can enter a directory, list its files and save the list. On the next run, supply a different directory name.
+
 
 ## The display keeps state
 
-A terminal emulator’s screen consists of cells, text-display positions, and stored state. An escape sequence is a control sequence that may change colour or cursor position instead of printing letters. New text therefore depends on what is already displayed and where the cursor sits. Resizing the window requires layout to be recalculated; the old line width no longer applies.
+The terminal screen is divided into character cells. To continue writing, the program needs to know what is already visible and where the cursor stands. An escape sequence is a control sequence that can change the colour or move the cursor. Resizing the window changes where lines can end.
 
-The first example creates two rows and eight columns. The sequence `abc\rX` contains carriage return, written `\r`, which moves the cursor to the start of the current line. It neither erases the line nor moves down. The next X replaces a, while b and c remain. Five input bytes thus produce the three visible letters `Xbc`.
+Write `abc` on a screen with two rows of eight columns. A carriage return (`\r`) moves the cursor to the beginning of that same row. All three letters remain in place. Writing `X` now replaces `a`. The five input bytes `abc\rX` produce three visible letters, `Xbc`.
 
 <a id="reading-figure-3"></a>
 
 ![The cursor changes where the next character goes](images/terminal-3.en.svg)
 
 The cursor is already at the first cell of the line. Receiving Z makes the emulator replace that cell while preserving b and c: the visible result depends on current screen state as well as stream bytes.
+
+<a id="reading-quote-4"></a>
+
+> relative to the window’s upper-left corner
+
+[relative to…](https://docs.python.org/3/library/curses.html#:~:text=relative%20to%20the%20window%E2%80%99s%20upper%2Dleft%20corner).
+
+This is how the curses library locates a cursor. Converting to screen coordinates also requires the position of the window itself.
+
 
 <a id="reading-example-terminal-lmx-1"></a>
 
@@ -281,6 +294,28 @@ Full example: [more\_systems\_terminal\_cursor.lm3](../read.html?doc=docs%2Fcore
 ![Five bytes change the screen](images/terminal-4.en.svg)
 
 abc, carriage return and X leave Xbc on the first row.
+
+<a id="reading-example-offset-terminal"></a>
+
+### Which screen column holds the cursor?
+
+The window begins at screen column 10. Inside the window the cursor is at column 3. Both counts start at zero.
+
+```lmx
+windowStart :int 10
+localColumn :int 3
+return: windowStart + localColumn
+```
+
+The screen column is 13. Moving the window two columns left puts the cursor at screen column 11. It stays in the same position inside the window.
+
+Full example: [reading\_offsets.lm2](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Freading_offsets.lm2&lang=en#line-38).
+
+<a id="reading-figure-7"></a>
+
+![Two coordinate systems for a cursor](images/terminal-7.en.svg)
+
+Screen columns appear above window columns. This is a one-axis [coordinate translation](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en#reading-content).
 
 ## Where output continues next
 
@@ -700,6 +735,10 @@ Sources, translations and rights
 
 3. libvterm — [An abstract library implementation of a VT220/xterm/ECMA-48 terminal…](https://www.leonerd.org.uk/code/libvterm/#:~:text=An%20abstract%20library%20implementation%20of%20a%20VT220%2Fxterm%2FECMA-48%20terminal%20emulator.).
 
+<a id="reading-source-4"></a>
+
+4. Python — curses.window.getyx — [relative to…](https://docs.python.org/3/library/curses.html#:~:text=relative%20to%20the%20window%E2%80%99s%20upper%2Dleft%20corner).
+
 <details>
 <summary>Related materials (178)</summary>
 
@@ -888,5 +927,7 @@ Sources, translations and rights
 Wikipedia contributors: [Command-line interface — contributors and revision history](https://en.wikipedia.org/wiki/Command-line_interface?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 Paul Evans (LeoNerd): [libvterm](https://www.leonerd.org.uk/code/libvterm/). [Source terms](https://www.leonerd.org.uk/code/libvterm/).
+
+Python Software Foundation: [Python — curses.window.getyx](https://docs.python.org/3/library/curses.html). [Source terms](https://docs.python.org/3/license.html).
 
 This page's text, translations and illustrations were created for LMX and are available under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). When redistributing, credit this page, link the licence and identify your changes.

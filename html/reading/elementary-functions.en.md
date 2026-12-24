@@ -142,11 +142,13 @@ The curve shows a positive exponential: its rate of change grows with its value.
 
 <a id="reading-quote-1"></a>
 
-Exponential growth links a function’s present value directly to its instantaneous rate of change.
+Which property of the exponential gives its instantaneous growth rate from the current value alone?
 
 > has a derivative everywhere equal to its value
 
 [has a derivative everywhere equal to its value…](https://en.wikipedia.org/w/index.php?title=Exponential_function&oldid=1389058116#mw-content-text).
+
+At x = 0 the exponential is 1, so its slope there is also 1. The tangent line gives 1.01 at x = 0.01. This gives a first approximate step in solving the [differential equation](../read.html?doc=html/reading/differential-equations.en.md&lang=en#reading-content) y′ = y.
 
 
 ## From an angle to two coordinates

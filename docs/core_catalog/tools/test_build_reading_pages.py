@@ -103,6 +103,16 @@ class ReadingEntryTests(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     validation.validate_introduction(first + first, lang)
 
+    def test_local_context_precedes_quote_and_stays_outside_the_source(self):
+        quote = checked_quote()
+        quote.update(ru_context="О каких данных идёт речь?", en_context="Which data?")
+        for language, other in (("ru", "en"), ("en", "ru")):
+            text = build.quote_block(quote, 1, language)
+            context = quote[language + "_context"]
+            self.assertIn(context + "\n\n> " + quote[language].splitlines()[0], text)
+            self.assertNotIn(quote[other + "_context"], text)
+            self.assertEqual(text.count(context), 1)
+
     def test_author_note_follows_the_last_source_and_is_not_quoted(self):
         quote = checked_quote()
         quote["note"] = {"en": "A worked example.", "ru": "Разберём пример."}

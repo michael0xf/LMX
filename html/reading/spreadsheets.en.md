@@ -62,7 +62,11 @@ A price changes in one cell, a grid position, and the order total is recalculate
 
 ## A coordinate locates a value without explaining it
 
-A row is a horizontal sequence and a column a vertical one; C4 addresses the cell at their intersection. Its meaning comes from headings, the row and column labels, and workbook rules. A number format changes a number’s appearance: it may look like a date, percentage or monetary amount. The stored value does not thereby become a different value. A string, a text sequence, is suitable for an identifier, a label identifying a record, such as 0012: converting it to an integer would lose the leading zeros. A graph or chart presents data visually but still needs clear labels and units.
+Address C4 locates a cell at the intersection of column C and row 4. The row and column headings tell us what was measured and in which units.
+
+Suppose the cell contains 0.25. Choosing a percentage number format displays 25%. Calculations still use 0.25.
+
+Ticket number `0012` serves another purpose. It is an identifier. Storing it as a [text string](../read.html?doc=html/reading/unicode-text.en.md&lang=en#reading-content) preserves the leading zeros. Converting it to an integer, a whole number, loses them.
 
 <a id="reading-connection-scientific-arrays"></a>
 
@@ -84,12 +88,46 @@ Coordinates locate a cell; headers and value types explain what it means.
 
 <a id="reading-quote-1"></a>
 
-The cell grid supports calculation and visual summaries; appearance is another layer over the stored values.
+How is an Excel worksheet organised?
 
 > a grid of cells arranged in numbered rows
 
 [a grid of cells arranged in numbered rows…](https://en.wikipedia.org/wiki/Microsoft_Excel#:~:text=Microsoft%20Excel%20has%20the%20basic%20features%20of%20all%20spreadsheets).
 
+After sorting, row 17 may contain a different order. Keep the order number in a separate column and use it as a [lookup key](../read.html?doc=html/reading/key-value.en.md&lang=en#reading-content) to find that order again.
+
+
+<a id="reading-quote-5"></a>
+
+> zero based index for both row and column
+
+[zero based…](https://xlsxwriter.readthedocs.io/working_with_cell_notation.html#:~:text=zero%20based%20index%20for%20both%20row%20and%20column).
+
+In XlsxWriter, C4 means row 3 and column 2. The sheet and the program start counting at different numbers, so subtract one from both coordinates.
+
+
+<a id="reading-example-offset-spreadsheets"></a>
+
+### Cell C4 in a flat array
+
+Copy range A1:C4 into an [array](../read.html?doc=html/reading/arrays-lists.en.md&lang=en#reading-content), row by row. Reserve an entry for every cell, including empty ones.
+
+```lmx
+rowNumber :int 4
+columnNumber :int 3
+columns :int 3
+return: (rowNumber - 1) * columns + columnNumber - 1
+```
+
+Nine cells in the first three rows and two in row four precede C4. Its index is 11. Skipping blank cells would invalidate this calculation.
+
+Full example: [reading\_offsets.lm2](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Freading_offsets.lm2&lang=en#line-24).
+
+<a id="reading-figure-7"></a>
+
+![Indices for cells A1 through C4](images/spreadsheets-7.en.svg)
+
+Columns run from A to C. Moving down one row adds 3 to the index, just like [moving between tile rows](../read.html?doc=html/reading/tilemaps.en.md&lang=en#reading-content).
 
 ## A formula connects inputs to a result
 
@@ -108,6 +146,8 @@ A pivot table reorganises a dataset for comparison without making one fixed view
 > It allows sectioning of data to view its dependencies
 
 [It allows sectioning of data to view its…](https://en.wikipedia.org/wiki/Microsoft_Excel#:~:text=It%20allows%20sectioning%20of%20data%20to%20view%20its%20dependencies).
+
+Each row in a sales log represents one purchase. Group the records by month to compare summer and winter revenue. Now group the same records by store to see whether the difference appears in every store.
 
 
 ## A workbook holds more than one grid
@@ -450,6 +490,10 @@ Sources, translations and rights
 
 4. Python — csv.reader — [is returned as…](https://docs.python.org/3/library/csv.html#:~:text=is%20returned%20as%20a%20list%20of%20strings).
 
+<a id="reading-source-5"></a>
+
+5. XlsxWriter — Working with cell notation — [zero based…](https://xlsxwriter.readthedocs.io/working_with_cell_notation.html#:~:text=zero%20based%20index%20for%20both%20row%20and%20column).
+
 <details>
 <summary>Related materials (7)</summary>
 
@@ -469,5 +513,7 @@ Wikipedia contributors: [Microsoft Excel — contributors and revision history](
 Brecht Sanders and XLSXIO contributors: [XLSX I/O — Documentation](https://brechtsanders.github.io/xlsxio/). [Source terms](https://brechtsanders.github.io/xlsxio/).
 
 Python Software Foundation: [Python — csv.reader](https://docs.python.org/3/library/csv.html). [Source terms](https://docs.python.org/3/license.html).
+
+John McNamara: [XlsxWriter — Working with cell notation](https://xlsxwriter.readthedocs.io/working_with_cell_notation.html). [Source terms](https://xlsxwriter.readthedocs.io/license.html).
 
 This page's text, translations and illustrations were created for LMX and are available under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). When redistributing, credit this page, link the licence and identify your changes.

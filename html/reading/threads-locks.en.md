@@ -261,16 +261,22 @@ Two reads of the old value followed by two identical writes lose one update.
 
 <a id="reading-quote-1"></a>
 
-A thread identifies independently scheduled execution, which is distinct from the surrounding resource container.
+What is the smallest unit a scheduler can select?
 
 > the smallest sequence of programmed instructions
 
 [the smallest sequence of programmed instructions…](https://en.wikipedia.org/wiki/Thread_(computing)#:~:text=In%20computer%20science%2C%20a%20thread%20of%20execution).
 
+Two threads can read the same five from a shared counter and both write six. Compare the [event order](events-async.en.md#reading-content) when a single handler processes two requests in sequence.
+
 
 ## Protect the whole rule
 
-A lock restricts access to shared work. A mutex is a lock owned by at most one thread at a time. A critical section is code executed under that protection: our example must include the read, increment and write together. An invariant is a rule that must hold after an update, such as agreement between a stock count and the issue list. Every participant must follow the same access agreement. Multiple mutexes need a consistent acquisition order to avoid deadlock, where each participant waits for a resource another holds.
+When threads update a shared counter, protect the entire sequence from reading to writing. This protected part of the program is a critical section. One kind of lock, a mutex, can be held by only one thread at a time.
+
+An invariant is a condition that must hold after each update. For instance, the stock remaining must agree with the list of goods issued. The same problem arises when [recording an order in a database](../read.html?doc=html/reading/sql.en.md&lang=en#reading-content).
+
+If two locks are needed, agree on the order of acquisition in advance. Otherwise one thread can hold the first lock and wait for the second while another holds the second and waits for the first. This state is called deadlock.
 
 <a id="reading-connection-sql"></a>
 
@@ -298,6 +304,41 @@ Shared process state makes coordination necessary even when the individual execu
 
 [the threads of a process share its executable…](https://en.wikipedia.org/wiki/Thread_(computing)#:~:text=The%20multiple%20threads%20of%20a%20given%20process).
 
+Two threads can run the same search function at once. One may have reached the end of its string while the other has barely started. Each thread keeps its own position in the program.
+
+
+<a id="reading-quote-5"></a>
+
+> All methods are executed atomically.
+
+[All methods…](https://docs.python.org/3/library/threading.html#:~:text=All%20methods%20are%20executed%20atomically.).
+
+This statement concerns the lock’s own methods. To prevent both threads from starting with the same five, each must hold the lock from the read through the write.
+
+
+<a id="reading-example-offset-threads-locks"></a>
+
+### How is an increment lost?
+
+Replay one ordering of operations step by step. The counter starts at 5. Both participants read 5 before the first write. B writes last.
+
+```lmx
+initial :int 5
+readA :int initial
+readB :int initial
+lastWrite :int readB + 1
+return: (readA + 2) - lastWrite
+```
+
+Two increments should give 7, but the last write stores 6. The difference is one. Replaying known reads needs only one thread. See also [assignment](../read.html?doc=html/operators/basic.en.md&lang=en#operator-swap).
+
+Full example: [reading\_offsets.lm2](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Freading_offsets.lm2&lang=en#line-68).
+
+<a id="reading-figure-7"></a>
+
+![Two reads before either write](images/threads-locks-7.en.svg)
+
+Time runs from left to right. In each row the first number is a read and the next is a write. B replaces six with six.
 
 ## Who took the only letter?
 
@@ -1135,6 +1176,10 @@ Sources, translations and rights
 
 4. POSIX — pthread\_cond\_wait — [the predicate…](https://man7.org/linux/man-pages/man3/pthread_cond_wait.3p.html#DESCRIPTION).
 
+<a id="reading-source-5"></a>
+
+5. Python — Lock objects — [All methods…](https://docs.python.org/3/library/threading.html#:~:text=All%20methods%20are%20executed%20atomically.).
+
 <details>
 <summary>Related materials (204)</summary>
 
@@ -1351,5 +1396,7 @@ Wikipedia contributors: [Thread (computing) — contributors and revision histor
 The Open Group and IEEE; POSIX manual hosted by man7.org: [POSIX — pthread\_mutex\_lock / unlock](https://man7.org/linux/man-pages/man3/pthread_mutex_lock.3p.html). [Source terms](https://man7.org/linux/man-pages/man3/pthread_mutex_lock.3p.html#COPYRIGHT).
 
 IEEE and The Open Group: [POSIX — pthread\_cond\_wait](https://man7.org/linux/man-pages/man3/pthread_cond_wait.3p.html). [Source terms](https://man7.org/linux/man-pages/man3/pthread_cond_wait.3p.html#COPYRIGHT).
+
+Python Software Foundation: [Python — Lock objects](https://docs.python.org/3/library/threading.html). [Source terms](https://docs.python.org/3/license.html).
 
 This page's text, translations and illustrations were created for LMX and are available under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). When redistributing, credit this page, link the licence and identify your changes.

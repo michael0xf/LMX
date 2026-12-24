@@ -24,7 +24,7 @@ A character can cross the screen without its artwork being drawn from scratch ea
 
 One frame may show a step and the next another. Animation changes frames over time, repeating a cycle or moving to another action. Each frame can have its own duration. An anchor connects the picture to the character’s position: consistent anchors prevent the feet from jumping merely because the image changes. Several frames can share a texture atlas, a sheet of images. A texture here means an image available to the drawing system.
 
-In the following article, a bitmap is a picture made of pixels, individual colour values in a grid. Older devices could combine such pictures with dedicated hardware; today sprite has a wider meaning. In either case, the artwork and its occurrence in the scene are usefully separate. Transparent margins also affect placement even though those pixels are invisible.
+A bitmap is a grid of pixels, each with its own colour. Older devices could combine such pictures with dedicated hardware; today sprite has a wider meaning. In either case, the artwork and its occurrence in the scene are usefully separate. Transparent margins also affect placement even though those pixels are invisible.
 
 <a id="reading-figure-2"></a>
 
@@ -34,18 +34,20 @@ Image selection and position are updated together before drawing the scene.
 
 <a id="reading-quote-1"></a>
 
-A sprite is a reusable picture placed within a scene; the term has expanded beyond its original hardware meaning.
+What is a sprite?
 
 > a two-dimensional bitmap that is integrated into a larger scene
 
 [a two-dimensional bitmap that is integrated into a…](https://en.wikipedia.org/w/index.php?title=Sprite_(computer_graphics)&oldid=1355854187#mw-content-text).
 
+A marker can remain at the centre of a window while a [map](../read.html?doc=html/reading/tilemaps.en.md&lang=en#reading-content) moves underneath it. Position the marker relative to the window and map objects relative to the map origin.
+
 
 ## An atlas groups images
 
-Each picture has its own place within the shared texture atlas. A sprite selects its rectangle, a rectangular region; those coordinates describe storage, while the character’s position belongs to the scene. Godot’s Sprite2D description makes the separation visible: an individual node, a scene element, displays a chosen texture.
+One frame has two pairs of coordinates. One pair locates a rectangle within a shared image, the texture atlas. The other determines where to display the rectangle on screen. In Godot a scene element called a node, here Sprite2D, displays the chosen texture.
 
-When scaling, filtering computes colours from nearby pixels. Padding, extra space between atlas regions, helps prevent a character’s edge from picking up its neighbour’s colour. A particular renderer, or drawing system, has its own capabilities; the historical passage below reminds us that “sprite” alone promises neither a fixed size nor a colour count.
+When an image is scaled, the renderer often computes a colour from nearby [pixels](../read.html?doc=html/reading/pixels.en.md&lang=en#reading-content). This process is called filtering. If a different picture sits directly beside the frame, its colour may bleed into the edge. Gaps called padding separate the pictures.
 
 <a id="reading-figure-1"></a>
 
@@ -61,6 +63,8 @@ Sprite capabilities and limits depend on the rendering system rather than on the
 
 [Hardware varies in the number of sprites supported…](https://en.wikipedia.org/w/index.php?title=Sprite_(computer_graphics)&oldid=1355854187#mw-content-text).
 
+Suppose a device can display eight sprites per scanline. A ninth object may fit entirely on screen and still exceed the limit for that line.
+
 
 <a id="reading-quote-4"></a>
 
@@ -68,6 +72,38 @@ Sprite capabilities and limits depend on the rendering system rather than on the
 
 [A node…](https://docs.godotengine.org/en/stable/classes/class_sprite2d.html#:~:text=A%20node%20that%20displays%20a%202D%20texture).
 
+
+<a id="reading-quote-5"></a>
+
+> The region used to draw the atlas.
+
+[The region…](https://docs.godotengine.org/en/stable/classes/class_atlastexture.html#:~:text=The%20region%20used%20to%20draw%20the%20atlas.).
+
+The region property selects a rectangle within the shared image. The character can move across the screen while the program keeps reading that same rectangle.
+
+
+<a id="reading-example-offset-sprites"></a>
+
+### Left edge of the third frame
+
+Each picture is 16 pixels wide. Two unused columns separate neighbouring pictures. The first begins at column zero.
+
+```lmx
+frameWidth :int 16
+gap :int 2
+frameIndex :int 2
+return: frameIndex * (frameWidth + gap)
+```
+
+Frame three occupies columns 36 through 51 inclusive. Without gaps it would begin at 32. The [frame number](../read.html?doc=html/reading/video-frames.en.md&lang=en#reading-content) stays the same.
+
+Full example: [reading\_offsets.lm2](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Freading_offsets.lm2&lang=en#line-33).
+
+<a id="reading-figure-7"></a>
+
+![Three frames with gaps](images/sprites-7.en.svg)
+
+The numbers mark pixel boundaries. Two narrow gaps add four pixels to the sheet width.
 
 ## Batching still respects order
 
@@ -267,6 +303,10 @@ Sources, translations and rights
 
 4. Godot Engine — Sprite2D — [A node…](https://docs.godotengine.org/en/stable/classes/class_sprite2d.html#:~:text=A%20node%20that%20displays%20a%202D%20texture).
 
+<a id="reading-source-5"></a>
+
+5. Godot — AtlasTexture — [The region…](https://docs.godotengine.org/en/stable/classes/class_atlastexture.html#:~:text=The%20region%20used%20to%20draw%20the%20atlas.).
+
 <details>
 <summary>Related materials (6)</summary>
 
@@ -285,5 +325,7 @@ Wikipedia contributors: [Sprite (computer graphics) — contributors and revisio
 Sean Barrett: [stb\_rect\_pack](https://github.com/nothings/stb/blob/master/stb_rect_pack.h). [Public domain](https://github.com/nothings/stb/blob/master/LICENSE).
 
 Godot Engine contributors: [Godot Engine — Sprite2D](https://docs.godotengine.org/en/stable/classes/class_sprite2d.html).
+
+Godot Engine contributors: [Godot — AtlasTexture](https://docs.godotengine.org/en/stable/classes/class_atlastexture.html). [Source terms](https://docs.godotengine.org/en/stable/about/complying_with_licenses.html).
 
 This page's text, translations and illustrations were created for LMX and are available under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). When redistributing, credit this page, link the licence and identify your changes.

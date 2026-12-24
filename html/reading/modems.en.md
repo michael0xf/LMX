@@ -357,7 +357,7 @@ The message `LMX` is stored as bytes, but bytes themselves do not fly through th
 
 A carrier is an oscillation that carries a message through changes in its parameters. Frequency is the number of cycles per second, amplitude their size, and phase the position within a cycle. Modulation selects parameter states according to the data. A symbol is one selected state during a transmission interval; it may represent one or several bits, binary values.
 
-The more states a receiver must distinguish under the same conditions, the easier it is to confuse neighbouring ones in noise. Symbol rate, symbols per second, is therefore not the useful data rate. The following article describes the bridge from a digital representation to an analog medium, a physical path carrying a continuously varying signal.
+The more states a receiver must distinguish under the same conditions, the easier it is to confuse neighbouring ones in noise. Symbol rate, symbols per second, is therefore not the useful data rate. In an analog transmission medium, a physical quantity such as voltage can vary continuously.
 
 <a id="reading-figure-1"></a>
 
@@ -367,18 +367,20 @@ The transmitter selects a waveform; the receiver recovers data from the distorte
 
 <a id="reading-quote-1"></a>
 
-Modulation and demodulation connect digital data with a physical transmission channel.
+What does a modulator convert data into?
 
 > a format suitable for an analog transmission medium
 
 [a format suitable for an analog transmission medium…](https://en.wikipedia.org/w/index.php?title=Modem&oldid=1378923663#mw-content-text).
+
+With four distinct signal states, each choice can represent two bits. A thousand choices per second give 2,000 bits per second before allowing for overhead and [check values](../read.html?doc=html/reading/checksums.en.md&lang=en#reading-content).
 
 
 ## The receiver first finds timing
 
 The receiver is not handed a completed symbol table. It must find the transmission rhythm, estimate level and align carrier frequency and phase. Noise adds unwanted oscillations, and the two devices’ clocks may differ slightly. Synchronization makes observed values meaningfully comparable with possible transmitted states.
 
-The next passage expands the familiar telephone-modem picture: an LED, a light-emitting diode, carries light, while radio uses radio waves. The shared task is choosing changes the other side can distinguish. A correct bit sequence at the sender does not prove that the physical path delivered it without error.
+Other carriers include radio waves and light from a light-emitting diode (LED). The shared task is choosing changes the other side can distinguish. A correct bit sequence at the sender does not prove that the physical path delivered it without error.
 
 <a id="reading-connection-fourier"></a>
 
@@ -397,6 +399,8 @@ The channel need not be a telephone line; the central requirement is distinguish
 > can be transmitted easily and decoded reliably
 
 [can be transmitted easily and decoded reliably…](https://en.wikipedia.org/w/index.php?title=Modem&oldid=1378923663#mw-content-text).
+
+Suppose level 1 represents zero, level 5 represents one and the decision threshold is 3. The receiver reads 1.4 as zero and 4.6 as one. Both levels have shifted by 0.4.
 
 
 ## Detect an error or recover data

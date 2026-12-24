@@ -112,7 +112,7 @@
 
 Отправитель рассчитывает checksum и передаёт её с данными. Получатель применяет тот же алгоритм к принятой последовательности и сравнивает результаты. Несовпадение сообщает о проблеме в данных или в самом контрольном значении.
 
-Совпадение не доказывает тождество любых возможных сообщений: короткое значение не может отдельно назвать каждую длинную последовательность. Поэтому выбирают проверку, предназначенную для нужного вида случайных повреждений. Цитата ниже рассматривает Adler-32 — один из алгоритмов таких проверок — вместе с его практическими компромиссами.
+Совпадение не доказывает тождество любых возможных сообщений: короткое значение не может отдельно назвать каждую длинную последовательность. Поэтому выбирают проверку, предназначенную для нужного вида случайных повреждений. Один из вариантов такой проверки — Adler-32.
 
 <a id="reading-connection-archives"></a>
 
@@ -134,9 +134,13 @@
 
 <a id="reading-quote-1"></a>
 
-> Adler-32 — checksum algorithm, написанный Mark Adler в 1995 году как изменение Fletcher’s checksum. По сравнению с cyclic redundancy check такой же длины он обменивает надёжность на скорость. Adler-32 надёжнее Fletcher-16 и немного менее надёжен, чем Fletcher-32.
+Как в статье сопоставлены Adler-32 и циклическая контрольная сумма той же длины?
 
-перевод [Adler-32 — checksum algorithm, написанный Mark Adler в…](https://en.wikipedia.org/wiki/Adler-32#:~:text=Adler-32%20is%20a%20checksum%20algorithm%20written%20by%20Mark%20Adler).
+> выигрыш в скорости достигается за счёт надёжности
+
+перевод [выигрыш в скорости достигается за счёт надёжности…](https://en.wikipedia.org/wiki/Adler-32#:~:text=Adler-32%20is%20a%20checksum%20algorithm%20written%20by%20Mark%20Adler).
+
+При выборе алгоритма важна длина записей. Если программа проверяет каждый короткий [пакет датчика](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru#reading-content) по отдельности, полезно оценить обнаружение ошибок именно на таких пакетах. Проверка целого файла отвечает на другой вопрос.
 
 
 ## Что учитывает выбранный алгоритм
@@ -157,9 +161,13 @@ CRC, cyclic redundancy check, — другое семейство контрол
 
 <a id="reading-quote-2"></a>
 
-> Adler-32 checksum получают вычислением двух 16-bit checksums A и B и объединением их bits в 32-bit integer. A — сумма всех bytes в stream плюс один, а B — сумма отдельных значений A после каждого шага.
+Из каких операций состоит вычисление Adler-32?
 
-перевод [Adler-32 checksum получают вычислением двух 16-bit checksums A…](https://en.wikipedia.org/wiki/Adler-32#:~:text=An%20Adler-32%20checksum%20is%20obtained%20by%20calculating%20two).
+> вычисление двух 16-битных контрольных сумм A и B
+
+перевод [вычисление двух 16-битных контрольных сумм A и B…](https://en.wikipedia.org/wiki/Adler-32#:~:text=An%20Adler-32%20checksum%20is%20obtained%20by%20calculating%20two).
+
+Вместе A и B занимают 32 бита. В записи результата важно знать, какая половина отведена каждому числу.
 
 
 ## Проверка повреждения и проверка происхождения
@@ -666,11 +674,11 @@ Combine получает длину второй части вместе с дв
 
 <a id="reading-source-1"></a>
 
-1. Adler-32 — перевод [Adler-32 — checksum algorithm, написанный Mark Adler в…](https://en.wikipedia.org/wiki/Adler-32#:~:text=Adler-32%20is%20a%20checksum%20algorithm%20written%20by%20Mark%20Adler).
+1. Adler-32 — перевод [выигрыш в скорости достигается за счёт надёжности…](https://en.wikipedia.org/wiki/Adler-32#:~:text=Adler-32%20is%20a%20checksum%20algorithm%20written%20by%20Mark%20Adler).
 
 <a id="reading-source-2"></a>
 
-2. Adler-32 — перевод [Adler-32 checksum получают вычислением двух 16-bit checksums A…](https://en.wikipedia.org/wiki/Adler-32#:~:text=An%20Adler-32%20checksum%20is%20obtained%20by%20calculating%20two).
+2. Adler-32 — перевод [вычисление двух 16-битных контрольных сумм A и B…](https://en.wikipedia.org/wiki/Adler-32#:~:text=An%20Adler-32%20checksum%20is%20obtained%20by%20calculating%20two).
 
 <a id="reading-source-3"></a>
 

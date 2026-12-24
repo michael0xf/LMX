@@ -479,7 +479,7 @@ A passenger queue, a shelf of numbered boxes and a folder tree organize collecti
 
 In a simple array, equal-sized elements occupy consecutive locations. Suppose the first starts at address 1000 and each takes four bytes. To reach element 3 we skip three elements. Its address is `1000 + 3 × 4 = 1012`. Counting starts at zero.
 
-A position number is an index. In a table we need both a row and a column. Such an ordered pair is a tuple. In the quotation below a key is whatever selects an element, including a tuple of indices.
+A position number is an index. In a table we need both a row and a column. Such an ordered pair is a tuple. All the indices together form a key that identifies the array element.
 
 A dynamic array can grow. Its length counts the elements in use, its capacity the places available. The difference tells us how many elements we can add [before a possible move](../read.html?doc=html/reading/memory.en.md&lang=en#reading-content). LMX poses a separate question about [what happens when we copy an array](../read.html?doc=html/LMX_semantics.en.md&lang=en#array-copy-reference-example).
 
@@ -497,6 +497,8 @@ Array elements follow a regular representation, making positions meaningful inde
 
 [a data structure consisting of a collection of…](https://en.wikipedia.org/wiki/Array_(data_structure)#:~:text=In%20computer%20science%2C%20an%20array%20is%20a%20data%20structure).
 
+Two adjacent elements can hold equal values. When shifting part of an array to the right, [two slice bounds](../LMX_semantics_guide.en.md#overlapping-slices-example) identify where to read and where to write.
+
 
 <a id="reading-quote-2"></a>
 
@@ -505,6 +507,8 @@ Regular layout turns an index into a location instead of requiring a walk throug
 > can be computed from its index tuple by a mathematical formula
 
 [can be computed from its index tuple by…](https://en.wikipedia.org/wiki/Array_(data_structure)#:~:text=An%20array%20is%20stored%20such%20that%20the%20position).
+
+A board has eight squares in each row. With zero-based numbering, row 2 and column 5 give square `2 × 8 + 5 = 21`. Exchanging the indices gives a different square, `5 × 8 + 2 = 42`.
 
 
 <a id="reading-example-measure-arrays-lists"></a>

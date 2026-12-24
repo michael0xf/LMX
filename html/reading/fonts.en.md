@@ -269,6 +269,8 @@ Readable text depends on coordinated choices of letter forms, size and spacing.
 
 [make written language legible and readable when displayed…](https://en.wikipedia.org/w/index.php?title=Typography&oldid=1384007042#mw-content-text).
 
+In a [terminal](terminal.en.md#reading-content), `i` and `W` each occupy one column. Commander checks how far the pen advances after each letter when selecting a font.
+
 
 <a id="reading-quote-4"></a>
 
@@ -300,6 +302,8 @@ Arranging existing letter forms and designing those forms are related but distin
 > most typographers do not design typefaces
 
 [most typographers do not design typefaces…](https://en.wikipedia.org/w/index.php?title=Typography&oldid=1384007042#mw-content-text).
+
+A line of ten letters has nine gaps. Add one point to each gap and the line grows by nine points. The letter outlines stay the same.
 
 
 <a id="reading-example-measure-fonts"></a>

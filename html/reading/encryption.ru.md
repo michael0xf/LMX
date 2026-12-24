@@ -116,16 +116,20 @@ Symmetric encryption использует общий secret key, секретн�
 
 <a id="reading-quote-1"></a>
 
-> Исторически ciphers часто использовали непосредственно для encryption или decryption без дополнительных процедур, таких как authentication или integrity checks.
+В статье разбирается, какие гарантии даёт само шифрование.
 
-перевод [Исторически ciphers часто использовали непосредственно для encryption или…](https://en.wikipedia.org/wiki/Cryptography#:~:text=Historically%2C%20ciphers%20were%20often%20used%20directly%20for%20encryption%20or%20decryption).
+> без дополнительных процедур, таких как проверка подлинности или целостности
+
+перевод [без дополнительных процедур, таких как проверка подлинности или…](https://en.wikipedia.org/wiki/Cryptography#:~:text=Historically%2C%20ciphers%20were%20often%20used%20directly%20for%20encryption%20or%20decryption).
+
+При чтении документа различают два вопроса. Кто может прочитать содержимое? Можно ли [подтвердить подлинность](hash-authentication.ru.md#reading-content) документа?
 
 
 ## Какие данные можно оставить открытыми
 
 Associated data — данные, которые проверяются вместе с сообщением, но не шифруются. Например, header, служебная часть, может открыто сообщать version и message type, чтобы получатель выбрал обработчик. При проверке передаются те же bytes header, которые использовал отправитель.
 
-AEAD, Authenticated Encryption with Associated Data, — готовая схема, соединяющая закрытость содержимого и такую проверку. Поэтому открытый header не обязательно остаётся без проверки. В цитате ниже также упоминается asymmetric encryption: в ней используются разные public и private keys; это отдельное устройство ключей, а не свойство нашего symmetric примера.
+AEAD, Authenticated Encryption with Associated Data, — готовая схема, соединяющая закрытость содержимого и такую проверку. Поэтому открытый header не обязательно остаётся без проверки. При асимметричном шифровании для этих двух операций используют разные ключи, открытый и закрытый.
 
 <a id="reading-connection-binary-messages"></a>
 
@@ -139,9 +143,13 @@ Associated data может быть открытым, но включённым 
 
 <a id="reading-quote-2"></a>
 
-> Есть два основных типа cryptosystems: symmetric и asymmetric. В symmetric systems, единственных известных до 1970-х, один secret key служит для encryption и decryption сообщения. Обработка данных в symmetric systems значительно быстрее, чем в asymmetric systems. В asymmetric systems public key используется для encryption, а связанный с ним private key — для decryption.
+Что означает симметрия в данном случае?
 
-перевод [Есть два основных типа cryptosystems: symmetric и asymmetric…](https://en.wikipedia.org/wiki/Cryptography#:~:text=There%20are%20two%20main%20types%20of%20cryptosystems%3A%20symmetric%20and%20asymmetric.).
+> одно и то же секретное значение ключа служит для шифрования и расшифрования сообщения
+
+перевод [одно и то же секретное значение ключа служит…](https://en.wikipedia.org/wiki/Cryptography#:~:text=There%20are%20two%20main%20types%20of%20cryptosystems%3A%20symmetric%20and%20asymmetric.).
+
+Слово «симметричный» относится здесь к ключу. Отправитель и получатель выполняют разные действия с одним ключом.
 
 
 ## Когда разрешено читать результат
@@ -1621,11 +1629,11 @@ Wipe одного buffer не обещает уничтожить все copies,
 
 <a id="reading-source-1"></a>
 
-1. Cryptography — перевод [Исторически ciphers часто использовали непосредственно для encryption или…](https://en.wikipedia.org/wiki/Cryptography#:~:text=Historically%2C%20ciphers%20were%20often%20used%20directly%20for%20encryption%20or%20decryption).
+1. Cryptography — перевод [без дополнительных процедур, таких как проверка подлинности или…](https://en.wikipedia.org/wiki/Cryptography#:~:text=Historically%2C%20ciphers%20were%20often%20used%20directly%20for%20encryption%20or%20decryption).
 
 <a id="reading-source-2"></a>
 
-2. Cryptography — перевод [Есть два основных типа cryptosystems: symmetric и asymmetric…](https://en.wikipedia.org/wiki/Cryptography#:~:text=There%20are%20two%20main%20types%20of%20cryptosystems%3A%20symmetric%20and%20asymmetric.).
+2. Cryptography — перевод [одно и то же секретное значение ключа служит…](https://en.wikipedia.org/wiki/Cryptography#:~:text=There%20are%20two%20main%20types%20of%20cryptosystems%3A%20symmetric%20and%20asymmetric.).
 
 <a id="reading-source-3"></a>
 

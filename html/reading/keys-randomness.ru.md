@@ -85,16 +85,20 @@ Entropy здесь означает неопределённость исход�
 
 <a id="reading-quote-1"></a>
 
-> Cryptographically secure pseudorandom number generator, CSPRNG, или cryptographic pseudorandom number generator, CPRNG, — PRNG со свойствами, подходящими для cryptography. Его также называют cryptographic random number generator, CRNG.
+Чем отличается генератор случайных чисел, предназначенный для криптографии?
 
-перевод [Cryptographically secure pseudorandom number generator, CSPRNG, или cryptographic…](https://en.wikipedia.org/wiki/Cryptographically_secure_pseudorandom_number_generator#:~:text=A%20cryptographically%20secure%20pseudorandom%20number%20generator%20%28CSPRNG%29).
+> со свойствами, которые делают его пригодным для криптографии
+
+перевод [со свойствами, которые делают его пригодным для криптографии…](https://en.wikipedia.org/wiki/Cryptographically_secure_pseudorandom_number_generator#:~:text=A%20cryptographically%20secure%20pseudorandom%20number%20generator%20%28CSPRNG%29).
+
+У [моделирования](random-sampling.ru.md#reading-content) своя задача. Повторяя опыт с теми же начальными данными, исследователь часто хочет получить ту же последовательность.
 
 
 ## Как получить свой ключ для каждой задачи
 
 KDF, key derivation function, получает keys из исходного материала по заданным правилам. Master key — исходный секрет — может служить основой для нескольких subkeys, производных ключей. Context, метка назначения, различает, например, отправку данных и хранение файла. Так назначение становится частью входа функции.
 
-HKDF — один из стандартизованных способов derivation из ключевого материала. Password KDF работает с другим видом входа, password, паролем. Salt — отдельное, обычно открытое значение derivation — хранится рядом с параметрами записи. Эти понятия помогают читать цитату ниже: требование к значению определяется его ролью. [Назначения key derivation](https://doc.libsodium.org/key_derivation). Упомянутый в цитате one-time pad использует отдельный одноразовый ключевой материал на всё сообщение; это самостоятельная схема со своим договором.
+HKDF — один из стандартизованных способов derivation из ключевого материала. Password KDF работает с другим видом входа, password, паролем. Salt — отдельное, обычно открытое значение derivation — хранится рядом с параметрами записи. Эти понятия помогают читать цитату ниже: требование к значению определяется его ролью. [Назначения key derivation](https://doc.libsodium.org/key_derivation).
 
 <a id="reading-connection-hash-authentication"></a>
 
@@ -112,9 +116,13 @@ Context separation в KDF не позволяет случайно считат�
 
 <a id="reading-quote-2"></a>
 
-> Требуемое «качество» randomness зависит от применения. Например, nonce в некоторых protocols требует только uniqueness. Создание master key требует более высокого качества, например большей entropy. В случае one-time pad information-theoretic guarantee совершенной secrecy действует лишь тогда, когда key material приходит из настоящего random source с высокой entropy; произвольного PRNG недостаточно.
+Разные протоколы предъявляют к одноразовым значениям разные требования.
 
-перевод [Требуемое «качество» randomness зависит от применения. Например, nonce…](https://en.wikipedia.org/wiki/Cryptographically_secure_pseudorandom_number_generator#:~:text=The%20%22quality%22%20of%20the%20randomness%20required%20for%20these%20applications%20varies.).
+> в некоторых протоколах от одноразового значения требуется только уникальность
+
+перевод [в некоторых протоколах от одноразового значения требуется только…](https://en.wikipedia.org/wiki/Cryptographically_secure_pseudorandom_number_generator#:~:text=The%20%22quality%22%20of%20the%20randomness%20required%20for%20these%20applications%20varies.).
+
+Требование относится к конкретному протоколу и полю. Для других полей, в частности для секретного ключа, действуют свои требования.
 
 
 <a id="reading-quote-4"></a>
@@ -374,11 +382,11 @@ crypto.libsodium\memzero(@key[0] 32)
 
 <a id="reading-source-1"></a>
 
-1. Cryptographically secure pseudorandom number generator — перевод [Cryptographically secure pseudorandom number generator, CSPRNG, или cryptographic…](https://en.wikipedia.org/wiki/Cryptographically_secure_pseudorandom_number_generator#:~:text=A%20cryptographically%20secure%20pseudorandom%20number%20generator%20%28CSPRNG%29).
+1. Cryptographically secure pseudorandom number generator — перевод [со свойствами, которые делают его пригодным для криптографии…](https://en.wikipedia.org/wiki/Cryptographically_secure_pseudorandom_number_generator#:~:text=A%20cryptographically%20secure%20pseudorandom%20number%20generator%20%28CSPRNG%29).
 
 <a id="reading-source-2"></a>
 
-2. Cryptographically secure pseudorandom number generator — перевод [Требуемое «качество» randomness зависит от применения. Например, nonce…](https://en.wikipedia.org/wiki/Cryptographically_secure_pseudorandom_number_generator#:~:text=The%20%22quality%22%20of%20the%20randomness%20required%20for%20these%20applications%20varies.).
+2. Cryptographically secure pseudorandom number generator — перевод [в некоторых протоколах от одноразового значения требуется только…](https://en.wikipedia.org/wiki/Cryptographically_secure_pseudorandom_number_generator#:~:text=The%20%22quality%22%20of%20the%20randomness%20required%20for%20these%20applications%20varies.).
 
 <a id="reading-source-3"></a>
 

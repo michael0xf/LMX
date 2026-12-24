@@ -22,7 +22,7 @@ A draft should remain understandable both in an editor and on its published page
 
 ## Structure is visible in the source
 
-A heading introduces a section, a list groups comparable items, and a link leads elsewhere. Markdown marks these without many explicit markup tags like those in HTML. Rendering turns the source into a displayable representation, but a coherent document should already read well before that step. Heading levels reflect topic nesting. Readability in the quotation concerns the source text itself; HTML and wikitext are other ways of representing markup.
+A heading introduces a section, a list groups comparable items, and a link leads elsewhere. Markdown marks these without many explicit markup tags like those in HTML. Rendering turns the source into a displayable representation, but a coherent document should already read well before that step. Heading levels reflect topic nesting. Readability here concerns the source text itself.
 
 <a id="reading-connection-unicode-text"></a>
 
@@ -41,6 +41,8 @@ Markdown aims to preserve readability in its unrendered source, not only in the 
 > the language be readable as-is
 
 [the language be readable as-is…](https://en.wikipedia.org/wiki/Markdown#:~:text=Another%20key%20design%20goal%20was%20readability).
+
+Look for the markers at the start of a heading in a Markdown file. When the file is converted into [HTML](html-dom.en.md#reading-content), the heading becomes a document element.
 
 
 ## The dialect determines the features
@@ -68,6 +70,8 @@ Extensions explain why different processors may support different document featu
 > many Markdown implementations appeared
 
 [many Markdown implementations appeared…](https://en.wikipedia.org/wiki/Markdown#:~:text=As%20Markdown%27s%20popularity%20grew%20rapidly).
+
+To test moving a document, open a small table in both programs. If one displays lines of text with vertical bars, check whether it supports tables and whether that extension is enabled.
 
 
 ## Links continue the argument

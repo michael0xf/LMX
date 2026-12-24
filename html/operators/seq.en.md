@@ -5377,17 +5377,25 @@ Find:
 
 ![squares[2] selects 9. The slice from 2 up to but excluding 5 gives 9, 16, 25.](../figures/seq-slice.en.svg)
 
-The [Python tutorial](https://docs.python.org/3/tutorial/introduction.html#lists) uses the same squares to select the final three numbers. The list definition and the expression `squares[-3:]` come from the tutorial. Add output to check both boundaries.
+“the start is always included, and the end always excluded” [Python tutorial, Slice bounds](https://docs.python.org/3/tutorial/introduction.html#text)
 
-```python
-squares = [1, 4, 9, 16, 25]
-print(squares[2])
-print(squares[2:5])
-print(squares[-3:])
+For a [slice](../../docs/spec/TERNARY_AND_SLICES.ru.md#slice-values) with step 1 and ordered bounds the element count is the difference between the bounds. Here `5 − 2 = 3`. Add these elements using an explicit starting index and stopping condition.
+
+```lmx
+SumRange:
+    return: int
+    run:
+        squares :[]int [1 4 9 16 25]
+        i :int 2
+        total :int 0
+        while: i < 5
+            total += squares[i]
+            i += 1
+        return: total
 ```
 
-After 9 the program prints `[9, 16, 25]` twice. Append 36. Now only the last line moves its boundary with the end of the list.
+`SumRange.run()` returns 50. Appending 36 to the array leaves the sum unchanged. The new element has index 5, where the loop stops. To visit every element without a separate index, use [the each loop](basic.en.md#operator-loop).
 
-How does [array storage](../LMX_semantics.en.md#array-capacity) work, when would you use a [list or queue](../reading/arrays-lists.en.md#reading-content), and how do you [visit every element](basic.en.md#operator-loop)?
+[Array capacity](../LMX_semantics.en.md#array-capacity) · [Third element](../reading/arrays-lists.en.md#reading-example-measure-arrays-lists) · [A sum over a moving window](../reading/filters.en.md#reading-example-measure-filters)
 
 [All operator groups](../operators.en.md)

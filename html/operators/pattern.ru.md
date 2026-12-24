@@ -91,25 +91,26 @@
 [Выбор ветви](../LMX_semantics.ru.md#branches)
 
 <a id="operator-match"></a>
-### Нашли цифру. Нашли ли число?
+### Поиск фрагмента и проверка всей строки
 
-В тексте `7x` поиск цифр найдёт семёрку. Для [поля с числом повторов](result.ru.md#operator-error) этого мало. Нужно проверить, что совпадение покрывает весь текст.
+Строка `7x` содержит цифру. Можно ли использовать её как [число повторов](result.ru.md#operator-error)? Для этого цифры должны занимать всю строку.
 
-- `pattern.find` ищет первое совпадение.
-- `pattern.matches` проверяет весь источник.
-- `pattern.wholeMatch` возвращает совпадение в [`Maybe`](maybe.ru.md#operator-absence), если шаблон охватил весь источник.
+«Если вся строка соответствует шаблону регулярного выражения, вернуть соответствующий объект Match». [Справочник Python, re.fullmatch, перевод](https://docs.python.org/3/library/re.html#re.fullmatch)
 
-[Документация Python](https://docs.python.org/3/library/re.html#re.fullmatch) формулирует условие `fullmatch` словами “If the whole string matches”. Сравним поиск и проверку на одних и тех же данных.
+Для десятичного числа без знака построим шаблон из одной или нескольких цифр. `oneOf` задаёт набор допустимых символов, а второй аргумент `repeated` задаёт минимальное число повторений. В профиле `byteText` каждая цифра ASCII занимает один байт.
 
-```python
-import re
-
-for text in ("7x", "7", "x"):
-    found = re.search("[0-9]+", text)
-    whole = re.fullmatch("[0-9]+", text)
-    print(text, bool(found), bool(whole))
+```lmx
+source :@ pattern.byteText("7x")
+digit :@ pattern.oneOf("0123456789")
+digits :@ pattern.repeated(digit 1)
+first :@ pattern.find(source digits)
+whole :int pattern.matches(source digits)
 ```
 
-Для `7x` получится `True False`, для `7` — `True True`, для `x` — `False False`. В [правилах проверки границ](../LMX_semantics.ru.md#pattern-boundary-predicates) есть ещё два случая — начало и конец строки. О том, как перейти от распознавания фрагмента к разбору структуры, читайте в [статье о шаблонах](../reading/patterns-parsing.ru.md#reading-content).
+В `first` есть совпадение для `7`. Поле `whole` равно 0 из-за оставшейся буквы `x`. Уберите букву, и `whole` станет равным 1. Если оставить только букву, поиск тоже закончится без совпадения.
+
+![Поиск находит 7 в первых двух строках. Вся строка совпадает только во втором случае.](../figures/pattern-match.ru.svg)
+
+Если нужны границы полного совпадения, `pattern.wholeMatch` вернёт его в [Maybe](maybe.ru.md#operator-absence). Для проверки только начала или конца строки служат [предикаты границы](../LMX_semantics.ru.md#pattern-boundary-predicates). Сравните [поиск](../reading/patterns-parsing.ru.md#reading-example-patterns-parsing-search) и [проверку всей строки](../reading/patterns-parsing.ru.md#reading-example-patterns-parsing-whole) в статье о разборе текста.
 
 [Все группы операторов](../operators.ru.md)

@@ -1,6 +1,6 @@
 include: "<stddef.h>"
 
-# e085: example 82 (LMX_semantics.en.md:1028); example 85 (LMX_semantics.en.md:1064)
+# e085: example 82 (LMX_semantics.en.md:1047); example 85 (LMX_semantics.en.md:1083)
 SumSignature :: (int: a b; return: int)
 
 SumContext:

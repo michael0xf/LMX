@@ -548,9 +548,13 @@ Pseudorandom number generator, или PRNG, вычисляет последов�
 
 <a id="reading-quote-1"></a>
 
-> Pseudorandom number generator (PRNG), также называемый deterministic random bit generator (DRBG), — algorithm, порождающий последовательность чисел, свойства которой приближают свойства последовательностей random numbers. Последовательность PRNG не является по-настоящему случайной: она полностью определяется начальным значением или состоянием, обычно называемым seed, которое, в свою очередь, может основываться на действительно случайных величинах.
+От чего зависит последовательность псевдослучайных чисел при заданном алгоритме?
 
-перевод [Pseudorandom number generator (PRNG), также называемый deterministic random…](https://en.wikipedia.org/w/index.php?title=Pseudorandom_number_generator&oldid=1383937854#mw-content-text).
+> полностью определяется начальным значением или состоянием
+
+перевод [полностью определяется начальным значением или состоянием…](https://en.wikipedia.org/w/index.php?title=Pseudorandom_number_generator&oldid=1383937854#mw-content-text).
+
+Пусть следующее число — [остаток от деления](../read.html?doc=html/reading/big-integers.ru.md&lang=ru#reading-content) суммы 3x + 1 на 8. Из начального x = 2 получим 7, 6, 3, 2. Как только вернулась двойка, следующие четыре числа уже известны.
 
 
 ## Случайность не означает одинаковые числа
@@ -571,10 +575,45 @@ Low-discrepancy sequence строится с другой целью: запол
 
 <a id="reading-quote-2"></a>
 
-> Хотя hardware random number generators позволяют получать последовательности, более близкие к истинно случайным, pseudorandom number generators важны на практике благодаря скорости генерации чисел и воспроизводимости.
+Какие свойства генераторов псевдослучайных чисел особенно полезны при повторении опыта?
 
-перевод [Хотя hardware random number generators позволяют получать последовательности…](https://en.wikipedia.org/w/index.php?title=Pseudorandom_number_generator&oldid=1383937854#mw-content-text).
+> быстрота генерации чисел и воспроизводимость результатов
 
+перевод [быстрота генерации чисел и воспроизводимость результатов…](https://en.wikipedia.org/w/index.php?title=Pseudorandom_number_generator&oldid=1383937854#mw-content-text).
+
+Допустим, ошибка появилась на 137-м шаге моделирования. Сохраните начальное состояние генератора. При том же алгоритме и порядке обращений удастся снова получить все числа, на которых возникла ошибка.
+
+
+<a id="reading-quote-5"></a>
+
+> Вернуть случайно выбранный элемент
+
+перевод [Вернуть случайно…](https://docs.python.org/3/library/random.html#:~:text=Return%20a%20randomly%20selected%20element).
+
+Выбирать предстоит из заданного диапазона. Сначала выпишите его крайние элементы. От нуля до пяти включительно получается шесть номеров.
+
+
+<a id="reading-example-offset-random-sampling"></a>
+
+### От номера исхода к числу на грани
+
+Генератор равновероятно выбирает одно из чисел от 0 до 5 включительно. Выпало 4. Какую грань показать?
+
+```lmx
+index :int 4
+firstFace :int 1
+return: index + firstFace
+```
+
+Показываем пятёрку. Прибавление единицы сохраняет равные вероятности, потому что у каждой грани ровно один исходный номер. По тому же принципу меняются [номера строк таблицы](../read.html?doc=html/reading/spreadsheets.ru.md&lang=ru#reading-content).
+
+Полный пример: [reading\_offsets.lm2](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Freading_offsets.lm2&lang=ru#line-64).
+
+<a id="reading-figure-7"></a>
+
+![У каждой грани один номер](images/random-sampling-7.ru.svg)
+
+Номер вверху выбирает грань внизу. Для шестёрки нужен исход 5. Самого числа 6 среди исходных номеров нет.
 
 ## Шесть граней требуют правильного выбора диапазона
 
@@ -1303,11 +1342,11 @@ Standard\assert(seed = 4)
 
 <a id="reading-source-1"></a>
 
-1. Pseudorandom number generator — перевод [Pseudorandom number generator (PRNG), также называемый deterministic random…](https://en.wikipedia.org/w/index.php?title=Pseudorandom_number_generator&oldid=1383937854#mw-content-text).
+1. Pseudorandom number generator — перевод [полностью определяется начальным значением или состоянием…](https://en.wikipedia.org/w/index.php?title=Pseudorandom_number_generator&oldid=1383937854#mw-content-text).
 
 <a id="reading-source-2"></a>
 
-2. Pseudorandom number generator — перевод [Хотя hardware random number generators позволяют получать последовательности…](https://en.wikipedia.org/w/index.php?title=Pseudorandom_number_generator&oldid=1383937854#mw-content-text).
+2. Pseudorandom number generator — перевод [быстрота генерации чисел и воспроизводимость результатов…](https://en.wikipedia.org/w/index.php?title=Pseudorandom_number_generator&oldid=1383937854#mw-content-text).
 
 <a id="reading-source-3"></a>
 
@@ -1316,6 +1355,10 @@ Standard\assert(seed = 4)
 <a id="reading-source-4"></a>
 
 4. SciPy: Sobol sequences — перевод [Последовательности Sobol…](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.qmc.Sobol.html#scipy.stats.qmc.Sobol).
+
+<a id="reading-source-5"></a>
+
+5. Python — randrange — перевод [Вернуть случайно…](https://docs.python.org/3/library/random.html#:~:text=Return%20a%20randomly%20selected%20element).
 
 <details>
 <summary>Связанные материалы (516)</summary>
@@ -1845,5 +1888,7 @@ Wikipedia contributors: [Pseudorandom number generator — авторы и ис�
 M. E. O’Neill: [PCG: bounded random values](https://www.pcg-random.org/using-pcg-c-basic.html). [Условия источника](https://www.pcg-random.org/using-pcg-c-basic.html#pcg32_boundedrand_r).
 
 SciPy community: [SciPy: Sobol sequences](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.qmc.Sobol.html).
+
+Python Software Foundation: [Python — randrange](https://docs.python.org/3/library/random.html). [Условия источника](https://docs.python.org/3/license.html).
 
 текст, переводы и рисунки этой страницы созданы для проекта LMX и доступны по [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). При распространении указывайте эту страницу, лицензию и собственные изменения.

@@ -8,7 +8,7 @@ Look up a sign in the tables. The links below them lead to its rules and example
 
 ## 1. Expressions and numeric operations
 
-Compare `2 ** 3 ** 2` with `(2 ** 3) ** 2`. The first starts with `3 ** 2`, the second with `2 ** 3`. The results are 512 and 64. [The same pair in JavaScript](math.en.md#operator-power) shows where parentheses matter.
+Compare [two ways to group powers](math.en.md#operator-power). In `2 ** 3 ** 2` the first calculation is `3 ** 2`. In `(2 ** 3) ** 2` the parentheses make `2 ** 3` the first step. The results are 512 and 64.
 
 [Expressions and numeric operations](math.en.md#base-arithmetic)
 
@@ -40,13 +40,23 @@ Swap:
 
 ![Sequential writes leave two sevens. A simultaneous swap leaves 7 and 3.](../figures/basic-swap.en.svg)
 
-The [Python reference](https://docs.python.org/3/reference/simple_stmts.html#assignment-statements) gives the swap as `a, b = b, a`. Try the complete example with the same numbers.
+“while evaluating an assignment, the right-hand side is evaluated before the left-hand side” [Python language reference, Evaluation order](https://docs.python.org/3/reference/expressions.html#evaluation-order)
 
-```python
-a, b = 3, 7
-a, b = b, a
-print(10 * a + b)
+The right group `(b a)` yields the pair `(7 3)`. Even after 7 has been written to `a`, the original 3 remains available for the second write. A swap using [individual assignments](../LMX_semantics.en.md#assignment-inside-expression) would need temporary storage.
+
+The same technique orders two adjacent [array elements](seq.en.md#operator-index).
+
+```lmx
+Order:
+    return: int
+    run:
+        keys :[]int [8 4 5]
+        if: keys[1] < keys[0]
+            (keys[0] keys[1]) := (keys[1] keys[0])
+        return: 10 * keys[0] + keys[1]
 ```
+
+After the swap the array contains `[4 8 5]`. The method returns 48. Sorting the whole array requires further comparisons.
 
 ### Changing a number through a pointer
 
@@ -62,22 +72,13 @@ Write:
         return: x
 ```
 
-After the write, `Write.run()` returns 7. [C++](https://eel.is/c++draft/expr.unary.op) spells these operations `&x` and `*p`.
+After the write, `Write.run()` returns 7.
 
 ![Writing 7 to the address of x changes x itself.](../figures/basic-store.en.svg)
 
-```cpp
-#include <iostream>
+“The unary `*` operator performs indirection.” [C++ draft, Unary operators](https://eel.is/c++draft/expr.unary.op)
 
-int main() {
-    int x = 5;
-    int* p = &x;
-    *p = 7;
-    std::cout << x << '\n';
-}
-```
-
-Reading `x` now shows the value written through the pointer. For arrays, compare [copying elements and passing an address](../LMX_semantics.en.md#array-copy-reference-example).
+LMX places the indirection sign after the pointer. In `p@ := 7` the address held in `p` stays the same and the contents of `x` change. The same distinction matters when [passing an array by address](../LMX_semantics.en.md#array-copy-reference-example).
 
 - [Field paths](graph.en.md#base-field-paths)
 - [Indexing, slices and broadcasting](seq.en.md#base-array-access)
@@ -156,6 +157,7 @@ An unlabelled transfer selects the nearest eligible region. A label can select a
 
 [Control methods](../LMX_semantics.en.md#branches) · [Exits](../LMX_semantics.en.md#exits) · [Retry and suspension](../LMX_semantics.en.md#suspension)
 
+<a id="operator-price"></a>
 ### Choosing a price
 
 Members pay 2 and guests pay 10. With `member = 1`, `Price.run()` returns 2. The expression after the colon is never evaluated. This matters when that branch contains [a call that could fail](../LMX_semantics.en.md#lazy-conditional-example).
@@ -168,15 +170,30 @@ Price:
         return: (member = 1) ? 2 : 10
 ```
 
-In [MDN’s JavaScript example](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Conditional_operator) the function returns a formatted price. Here are the function and two of its calls.
+![With member = 1 the result is 2. With member = 0 it is 10.](../figures/basic-price.en.svg)
 
-```javascript
-function getFee(isMember) {
-  return isMember ? "$2.00" : "$10.00";
-}
-console.log(getFee(true));
-console.log(getFee(false));
+“Only one of the second and third expressions is evaluated.” [C++ draft, Conditional operator](https://eel.is/c++draft/expr.cond)
+
+The first expression is the condition `member = 1`. Change 1 to 0 in the declaration of `member` and the method selects the third expression, returning 10. The same rule selects a [fallback for a counter](sys.en.md#operator-read).
+
+<a id="operator-guard"></a>
+### Checking before division
+
+The test asks whether 12 divided by `d` exceeds two. A zero divisor should give a false result, 0. Put the check on the left of `&&`.
+
+```lmx
+Guard:
+    d :int
+    return: int
+    accepts:
+        return: d != 0 && 12 / d > 2
 ```
+
+“the second operand is not evaluated if the first operand is false” [C++ draft, Logical AND operator](https://eel.is/c++draft/expr.log.and)
+
+![A zero divisor skips division. For 3 and 6 the quotients are 4 and 2.](../figures/basic-guard.en.svg)
+
+In `Guard.accepts(0)` evaluation ends at `d != 0`. In `Guard.accepts(3)` the quotient is 4 and the method returns 1. In `Guard.accepts(6)` the quotient is 2, so the strict comparison yields 0. This [evaluation rule](../LMX_semantics.en.md#assignment-inside-expression) is called short-circuiting.
 
 <a id="operator-loop"></a>
 ### Adding up the elements
@@ -198,20 +215,9 @@ The control method `each` reads `total := total + item` as an action in the loop
 
 ![Starting from 0, adding 3, 5 and 7 gives 3, 8 and 15.](../figures/basic-sum.en.svg)
 
-In a [C++ range-based loop](https://eel.is/c++draft/stmt.ranged), `item` receives the next number from `numbers` on each iteration. The program prints 15, the same number returned by `Total.run()`.
+“This repeats for each item provided by the iterator.” [Python language reference, The for statement](https://docs.python.org/3/reference/compound_stmts.html#the-for-statement)
 
-```cpp
-#include <iostream>
-
-int main() {
-    int numbers[] = {3, 5, 7};
-    int total = 0;
-    for (int item : numbers) {
-        total += item;
-    }
-    std::cout << total << '\n';
-}
-```
+With an empty array the loop runs zero times. The method returns the initial value of `total`, which is 0. To add only part of the array, [specify the bounds](seq.en.md#operator-index).
 
 ## 6. Requirements and qualifiers
 

@@ -147,16 +147,11 @@ ScaleBy:
 
 ![The default factor doubles 7. An explicit factor of zero gives zero.](../figures/call-multiply.en.svg)
 
-`ScaleBy.run()` returns 14. Python uses the form `kwarg=value` for [keyword arguments](https://docs.python.org/3/tutorial/controlflow.html#keyword-arguments). Here are the same two calculations.
+The two results add up to 14 in `ScaleBy.run()`. Omitting `factor` in the second call as well raises the sum to 28.
 
-```python
-def multiply(value, factor=2):
-    return value * factor
+“The default value is evaluated only once.” [Python tutorial, Default argument values](https://docs.python.org/3/tutorial/controlflow.html#default-argument-values)
 
-print(multiply(7) + multiply(factor=0, value=7))
-```
-
-What if we replace 2 with a function call? The [Python tutorial](https://docs.python.org/3/tutorial/controlflow.html#default-argument-values) says “The default value is evaluated only once.” That happens at function definition time. In LMX, a fresh local place runs a [stored initializer call](../LMX_semantics.en.md#selection-examples) when it needs the initial value. An explicit argument skips the computation.
+Python evaluates the default when the function is defined. In LMX, replace 2 with a method call to see when the default is used. A new place evaluates the [stored call](../LMX_semantics.en.md#selection-examples) when it needs the initial value. An explicit zero fills the place and skips that call.
 
 A similar choice arises when reading [configuration](../reading/configuration.en.md#reading-content) with [a missing value or an explicit zero](maybe.en.md#operator-absence).
 

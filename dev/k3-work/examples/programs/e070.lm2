@@ -1,6 +1,6 @@
 include: "<stddef.h>"
 
-# e070: example 70 (LMX_semantics.en.md:446)
+# e070: example 70 (LMX_semantics.en.md:461)
 Arithmetic:
     T :lmx
     T:

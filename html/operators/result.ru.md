@@ -48,33 +48,27 @@
 
 ![При разборе 7x распознана одна цифра. Буква x осталась за ней.](../figures/result-parse.ru.svg)
 
-В [описании `std::from_chars`](https://eel.is/c++draft/charconv.from.chars) у результата два поля. `ec` сообщает об ошибке преобразования, `ptr` указывает, где остановился разбор. Вот проверка на C++17.
+«Поле ptr возвращаемого значения указывает на первый символ, не соответствующий шаблону…» [Проект стандарта C++, from_chars, перевод](https://eel.is/c++draft/charconv.from.chars)
 
-```cpp
-#include <charconv>
-#include <initializer_list>
-#include <iostream>
-#include <string_view>
-#include <system_error>
+В LMX ту же позицию можно получить, подсчитав длину начальной группы цифр. В кодировке [ASCII](../reading/unicode-text.ru.md#reading-content) десятичные цифры занимают диапазон от 48 до 57. [Проверка границы](basic.ru.md#operator-guard) стоит первой, поэтому цикл не читает байт за концом строки.
 
-int main() {
-    for (std::string_view text : {"0", "x", "7x"}) {
-        int value = 0;
-        auto end = text.data() + text.size();
-        auto [ptr, ec] = std::from_chars(text.data(), end, value);
-        if (ec != std::errc{}) {
-            std::cout << "invalid\n";
-        } else if (ptr != end) {
-            std::cout << "tail\n";
-        } else {
-            std::cout << value << '\n';
-        }
-    }
-}
+```lmx
+PrefixLength:
+    return: int
+    run:
+        text :[]char "7x"
+        i :int 0
+        while: i < length(text) && text[i] >= 48 && text[i] <= 57
+            i += 1
+        return: i
 ```
 
-Вывод по порядку — `0`, `invalid` и `tail`. Число 7 удалось прочитать, но оно заняло только часть [исходного текста](pattern.ru.md#operator-match).
+`PrefixLength.run()` возвращает 1 для `"7x"`. Это индекс буквы `x`. Для `"0"` метод тоже вернёт 1, но в этом случае индекс равен длине текста. Сравните три исхода после [проверки поля](pattern.ru.md#operator-match).
 
-В LMX выбор зависит от того, где обрабатывают исход. `result.err(reason)` можно сохранить и разобрать позже. [`throw`](../LMX_semantics.ru.md#exceptions) завершает вызов, передавая управление обработчику подходящего отказа. Для [отсутствующего поля](maybe.ru.md#operator-absence) может хватить одного признака присутствия.
+- `"x"` — нет ни одной цифры. Вернём `result.err("digit")`.
+- `"7x"` — есть лишние символы. Вернём `result.err("tail")`.
+- `"0"` — после преобразования числа вернём `result.ok(0)`.
+
+У более длинной записи после проверки цифр остаётся проверить, [помещается ли число в выбранный тип](../reading/big-integers.ru.md#reading-content). `Result` можно сохранить для обработки позже. [Именованный отказ](../LMX_semantics.ru.md#exceptions) сразу завершает текущий вызов. Для [отсутствующего поля](maybe.ru.md#operator-absence) достаточно `Maybe`.
 
 [Все группы операторов](../operators.ru.md)

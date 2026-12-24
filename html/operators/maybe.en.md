@@ -44,14 +44,16 @@ Consider the [string with a `count` field](../operators.en.md#operator-paths). T
 
 ![The fallback applies only when the field is absent.](../figures/maybe-some.en.svg)
 
-Compare two lines from [MDN’s JavaScript example of `??`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Nullish_coalescing). The program prints 0.
+“Returns the contained `Some` value or a provided default.” [Rust standard library, Option::unwrap_or](https://doc.rust-lang.org/std/option/enum.Option.html#method.unwrap_or)
 
-```javascript
-const baz = 0 ?? 42;
-console.log(baz);
+In LMX the first argument to `maybe.orElse` selects the result. Here `current` receives zero and `legacy` receives 42.
+
+```lmx
+current :@ maybe.orElse(maybe.some(0) 42)
+legacy :@ maybe.orElse(maybe.none() 42)
 ```
 
-The analogy stops at `null`. In JavaScript, `null ?? 42` yields 42. `Maybe` stores presence separately, so `some(null)` retains the supplied value.
+The presence flag is also set for `some(null)`. Rejecting an explicit `null` in the input requires a separate check. See [looking up a JSON field](../reading/json.en.md#reading-example-json-field) and [testing presence explicitly](sys.en.md#operator-read).
 
 If the fallback requires reading a [configuration file](../reading/configuration.en.md#reading-content), supply a reader method to `orElseGet`. Only a missing field requires that call. If [parsing JSON](../reading/json.en.md#reading-example-json-parse) fails, keep [the reason for failure](result.en.md#operator-error).
 

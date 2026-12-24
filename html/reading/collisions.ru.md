@@ -121,7 +121,7 @@
 
 Broad phase — предварительный отбор пар — окружает каждый объект простой bounding shape, ограничивающей оболочкой. Например, у плоской фигуры это прямоугольник, содержащий её целиком. Если оболочки не пересекаются, не пересекаются и заключённые в них формы. Если пересекаются, получена только пара кандидатов: пустые углы оболочки могут встретиться раньше самих фигур.
 
-Пространственная структура помогает быстро находить такие пары, вместо того чтобы каждый раз сравнивать всё со всем. Следующие выдержки ставят этот шаг в более широкую задачу computational geometry — вычислений над формами и их расположением. Кроме ответа «да или нет», collision detection может искать место и время встречи; physical simulation затем использует эти сведения для расчёта движения.
+Пространственная структура помогает быстро находить такие пары, вместо того чтобы каждый раз сравнивать всё со всем. Вычисления над формами и их расположением изучает вычислительная геометрия (computational geometry). Кроме ответа «да или нет», collision detection может искать место и время встречи; physical simulation затем использует эти сведения для расчёта движения.
 
 <a id="reading-connection-spatial-index"></a>
 
@@ -139,16 +139,24 @@ Broad phase — предварительный отбор пар — окруж�
 
 <a id="reading-quote-1"></a>
 
-> Collision detection — вычислительная задача обнаружения пересечения двух или нескольких объектов в виртуальном пространстве. Точнее, она отвечает на вопросы, пересекаются ли объекты, когда и где это происходит. Это классическая задача computational geometry с применениями в computer graphics, physical simulation, video games, robotics, включая autonomous driving, и computational physics.
+На какие вопросы отвечает проверка столкновений?
 
-перевод [Collision detection — вычислительная задача обнаружения пересечения двух…](https://en.wikipedia.org/w/index.php?title=Collision_detection&oldid=1390386516#mw-content-text).
+> пересекаются ли два или несколько объектов, когда и где это происходит
+
+перевод [пересекаются ли два или несколько объектов, когда и…](https://en.wikipedia.org/w/index.php?title=Collision_detection&oldid=1390386516#mw-content-text).
+
+В начале [кадра](../read.html?doc=html/reading/video-frames.ru.md&lang=ru#reading-content) мяч был слева от тонкой перегородки, в конце оказался справа. Проверка двух положений может пропустить встречу. Чтобы найти момент касания, надо рассмотреть ещё и движение между ними.
 
 
 <a id="reading-quote-2"></a>
 
-> Этот этап стремится быстро найти объекты или части объектов, для которых можно сразу установить, что дополнительная collision test не нужна.
+Зачем сначала сравнивают внешние границы фигур?
 
-перевод [Этот этап стремится быстро найти объекты или части…](https://en.wikipedia.org/w/index.php?title=Collision_detection&oldid=1390386516#Broad_phase).
+> дальнейшая проверка столкновения не требуется
+
+перевод [дальнейшая проверка столкновения не требуется…](https://en.wikipedia.org/w/index.php?title=Collision_detection&oldid=1390386516#Broad_phase).
+
+Расстояние между центрами двух кругов равно 8, их радиусы равны 2 и 3. Между кругами остаётся зазор в 3 единицы. Какие бы детали ни находились внутри этих кругов, они в этот момент не соприкасаются.
 
 
 ## Точная проверка формы объектов
@@ -600,11 +608,11 @@ Standard\assert(count = 2)
 
 <a id="reading-source-1"></a>
 
-1. Collision detection — перевод [Collision detection — вычислительная задача обнаружения пересечения двух…](https://en.wikipedia.org/w/index.php?title=Collision_detection&oldid=1390386516#mw-content-text).
+1. Collision detection — перевод [пересекаются ли два или несколько объектов, когда и…](https://en.wikipedia.org/w/index.php?title=Collision_detection&oldid=1390386516#mw-content-text).
 
 <a id="reading-source-2"></a>
 
-2. Collision detection — перевод [Этот этап стремится быстро найти объекты или части…](https://en.wikipedia.org/w/index.php?title=Collision_detection&oldid=1390386516#Broad_phase).
+2. Collision detection — перевод [дальнейшая проверка столкновения не требуется…](https://en.wikipedia.org/w/index.php?title=Collision_detection&oldid=1390386516#Broad_phase).
 
 <a id="reading-source-3"></a>
 

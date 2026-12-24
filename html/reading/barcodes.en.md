@@ -232,7 +232,7 @@ A camera sees a pattern, and an application obtains a message. A barcode is a gr
 
 Before reading a message, the reader must locate it in the photograph. A module is one light or dark cell of the code. Finder patterns are recognizable structural patterns that help determine grid position and orientation. The fiducial markers in the next passage are such reference marks. A quiet zone is the empty margin separating the symbol from nearby artwork.
 
-QR, short for quick-response code, and Data Matrix are different two-dimensional barcode formats, with different structural patterns and data rules. Reed–Solomon error correction, mentioned in the article, adds checking information that can recover some errors. “0” and “1” in a visual description do not mean that each visible cell directly repeats a bit of the original text: format rules connect message and grid.
+QR, short for quick-response code, and Data Matrix are different two-dimensional barcode formats, with different structural patterns and data rules. Reed–Solomon coding adds check data that can correct some errors. “0” and “1” in a visual description do not mean that each visible cell directly repeats a bit of the original text: format rules connect message and grid.
 
 <a id="reading-figure-1"></a>
 
@@ -242,16 +242,18 @@ This illustrates a cell representation; it is not a scannable code.
 
 <a id="reading-quote-1"></a>
 
-The visible grid combines payload cells with landmarks and error-correction structure.
+What is visible in a QR code?
 
 > squares within a square grid featuring fiducial markers
 
 [squares within a square grid featuring fiducial markers…](https://en.wikipedia.org/w/index.php?title=QR_code&oldid=1391060137#mw-content-text).
 
+Rotate the paper by a quarter turn. The three large corner markers rotate with the grid. Their relative positions let a reader establish the orientation of the [image](../read.html?doc=html/reading/raster-vector.en.md&lang=en#reading-content) before reading the data.
+
 
 ## Cells must become a message
 
-After aligning the grid, a decoder—the code-reading program—identifies module values, applies the format’s rules and obtains the payload, the useful content. It may be plain text, a page address or an item identifier. In the quotation, a locator points to a place or resource, an identifier names an object, and web tracking records visits. These are possible uses, not mandatory properties of every QR code.
+After aligning the grid, a decoder—the code-reading program—identifies module values, applies the format’s rules and obtains the payload, the useful content. It may be plain text, a page address or an item identifier. A locator says where to find a resource. An identifier names the object itself. These are possible uses, not mandatory properties of every QR code.
 
 The symbol itself executes no command and need not lead to the internet. The string is read first; the application then decides whether to show text, find a product or offer to open an address. Separating those steps makes scanner behaviour clearer: successful decoding does not yet say which action the user chose.
 
@@ -272,6 +274,8 @@ A recovered payload has an application-level meaning beyond the light and dark p
 > contains information specific to the labeled item
 
 [contains information specific to the labeled item…](https://en.wikipedia.org/w/index.php?title=QR_code&oldid=1391060137#mw-content-text).
+
+Two packages of the same product may carry the same code. The scanner reads a product number and the till looks up its price. A price change leaves those labels usable.
 
 
 ## Redundancy helps with damage

@@ -1,6 +1,6 @@
 include: "<stddef.h>"
 
-# e096: example 98 (LMX_semantics.en.md:1734)
+# e096: example 98 (LMX_semantics.en.md:1769)
 Unselected:
     return: int
     fail:

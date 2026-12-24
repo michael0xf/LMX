@@ -230,9 +230,13 @@
 
 ## Из чего состоит запрос HTTP
 
-Resource — то, к чему обращается запрос: файл, запись каталога или результат вычисления. Request обозначает этот ресурс и содержит method, имя требуемого действия: например, `GET` просит получить его представление. Headers — именованные служебные сведения — могут указывать формат данных; body — передаваемое содержимое — нужен, например, при отправке формы.
+Ресурс (resource) — то, к чему обращается клиент. Это может быть файл, запись в каталоге или результат вычисления. В запросе (request) клиент называет ресурс и указывает метод (method). Например, `GET` запрашивает представление ресурса.
 
-Response, ответ сервера, сообщает status code — код результата, например `200` для успешной обработки или `404`, если ресурс не найден. Вместе с ним могут прийти headers и body. Сам resource не обязан лежать готовым файлом: сервер может собрать ответ в момент запроса. [Ресурсы и сообщения HTTP](https://www.rfc-editor.org/rfc/rfc9110.html#section-3.1). Stateless означает, что отдельный request имеет самостоятельный смысл; это не запрещает серверу хранить данные.
+В ответе (response) сервер сообщает код результата (status code). Код `200` означает успех, `404` — что ресурс не найден. Сервер может составить ответ при получении запроса, даже если на диске нет соответствующего файла.
+
+И у запроса, и у ответа могут быть заголовки (headers) и тело (body). Заголовок описывает, например, формат данных, а в теле передаются сами данные. При отправке формы это могут быть значения полей, в ответе — готовая страница. [Ресурсы и сообщения HTTP](https://www.rfc-editor.org/rfc/rfc9110.html#section-3.1).
+
+Каждый запрос имеет самостоятельный смысл. Это свойство протокола называют stateless. Сам сервер при этом может сохранять данные, например заполненную форму.
 
 <a id="reading-connection-sockets"></a>
 
@@ -258,9 +262,13 @@ Status описывает исход обработки, а body несёт со
 
 <a id="reading-quote-1"></a>
 
-> HTTP — request–response protocol в модели client–server. Transaction начинается, когда client отправляет request серверу. Server пытается удовлетворить request и возвращает response, описывающий результат обработки; response может также содержать запрошенный resource, например HTML document или другое content.
+Как связаны два направления обмена в HTTP?
 
-перевод [HTTP — request–response protocol в модели client–server. Transaction…](https://en.wikipedia.org/wiki/HTTP#:~:text=HTTP%20is%20a%20request%E2%80%93response%20protocol%20in%20the%20client%E2%80%93server%20model.).
+> протокол обмена запросами и ответами в модели «клиент — сервер»
+
+перевод [протокол обмена запросами и ответами в модели «клиент…](https://en.wikipedia.org/wiki/HTTP#:~:text=HTTP%20is%20a%20request%E2%80%93response%20protocol%20in%20the%20client%E2%80%93server%20model.).
+
+В [приложении на LMX](../../docs/com.mtk.map/http/app/check/site.lm2) откройте метод `handle`. Для `GET /hello` он вернёт `hello`, а для `GET /hello?name=Ira` — `Ira`. Меняется параметр запроса, путь остаётся прежним.
 
 
 <a id="reading-quote-4"></a>
@@ -284,9 +292,13 @@ Conditional request добавляет условие, например «при
 
 <a id="reading-quote-2"></a>
 
-> В обычном сценарии web browser выступает client, а web server, размещающий один или несколько websites, — server. Web browser является примером user agent, или UA. Другие user agents — indexing software поисковых систем, web crawlers, voice browsers, mobile apps и другое software, получающее, использующее или показывающее web content.
+Какая программа обращается к серверу от имени пользователя?
 
-перевод [В обычном сценарии web browser выступает client, а…](https://en.wikipedia.org/wiki/HTTP#:~:text=In%20a%20common%20scenario%2C%20a%20web%20browser%20acts%20as%20the%20client).
+> Веб-браузер — пример пользовательского агента
+
+перевод [Веб-браузер — пример пользовательского агента…](https://en.wikipedia.org/wiki/HTTP#:~:text=In%20a%20common%20scenario%2C%20a%20web%20browser%20acts%20as%20the%20client).
+
+Программа, которая по расписанию получает прогноз погоды, тоже может выступать клиентом HTTP. Экран и клавиатура для запроса не требуются.
 
 
 ## Что означает повторить запрос
@@ -1070,11 +1082,11 @@ Write callback задаёт, где хранятся data и кто отвеча
 
 <a id="reading-source-1"></a>
 
-1. HTTP — перевод [HTTP — request–response protocol в модели client–server. Transaction…](https://en.wikipedia.org/wiki/HTTP#:~:text=HTTP%20is%20a%20request%E2%80%93response%20protocol%20in%20the%20client%E2%80%93server%20model.).
+1. HTTP — перевод [протокол обмена запросами и ответами в модели «клиент…](https://en.wikipedia.org/wiki/HTTP#:~:text=HTTP%20is%20a%20request%E2%80%93response%20protocol%20in%20the%20client%E2%80%93server%20model.).
 
 <a id="reading-source-2"></a>
 
-2. HTTP — перевод [В обычном сценарии web browser выступает client, а…](https://en.wikipedia.org/wiki/HTTP#:~:text=In%20a%20common%20scenario%2C%20a%20web%20browser%20acts%20as%20the%20client).
+2. HTTP — перевод [Веб-браузер — пример пользовательского агента…](https://en.wikipedia.org/wiki/HTTP#:~:text=In%20a%20common%20scenario%2C%20a%20web%20browser%20acts%20as%20the%20client).
 
 <a id="reading-source-3"></a>
 

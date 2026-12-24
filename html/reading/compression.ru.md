@@ -886,7 +886,7 @@
 
 Lossless compression допускает точное восстановление исходных bytes. Encoder — программа, создающая сжатую запись, — заменяет повторения более коротким описанием. Decoder выполняет обратное преобразование по тем же правилам. Например, вместо второй копии фрагмента можно записать, где найти уже встречавшуюся копию.
 
-В цитате ниже это называется устранением redundancy: повторяющейся информации в представлении. Сжатие не обязано уменьшать любой файл. Если подходящих закономерностей мало или данные уже сжаты, служебные сведения формата могут сделать результат даже немного больше.
+Повторяющиеся сведения в записи создают избыточность (redundancy). Сжатие не обязано уменьшать любой файл. Если подходящих закономерностей мало или данные уже сжаты, служебные сведения формата могут сделать результат даже немного больше.
 
 <a id="reading-connection-pixels"></a>
 
@@ -900,9 +900,11 @@ Lossless compression допускает точное восстановлени�
 
 <a id="reading-quote-1"></a>
 
-> В information theory data compression, source coding или bit-rate reduction — это encoding информации с использованием меньшего числа bits, чем в исходном представлении. Любая compression является либо lossy, либо lossless. Lossless compression уменьшает число bits, выявляя и устраняя statistical redundancy. При lossless compression информация не теряется.
+> При сжатии без потерь вся информация сохраняется.
 
-перевод [В information theory data compression, source coding или…](https://en.wikipedia.org/wiki/Data_compression#:~:text=In%20information%20theory%2C%20data%20compression%2C%20source%20coding).
+перевод [При сжатии без потерь вся информация сохраняется…](https://en.wikipedia.org/wiki/Data_compression#:~:text=In%20information%20theory%2C%20data%20compression%2C%20source%20coding).
+
+Проверка для [текстового файла](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru#reading-content) строже, чем сравнение открытых страниц. Если при распаковке исчез перевод строки в конце файла, байты уже отличаются, хотя последний абзац может выглядеть по-прежнему.
 
 
 ## Какими деталями можно пожертвовать при сжатии
@@ -951,6 +953,38 @@ Streaming — обработка данных последовательными
 ![Размер распаковки тоже требует лимита](images/compression-3.ru.svg)
 
 Маленький сжатый input может породить большой output. Вертикальная отметка ограничивает суммарный результат, а не размер очередного входного куска; блоки справа от неё показывают данные, которые уже не должны безусловно увеличивать buffer.
+
+<a id="reading-quote-4"></a>
+
+> верхняя граница увеличения размера
+
+перевод [верхняя граница…](https://www.zlib.net/zlib_tech.html#:~:text=an%20upper%20limit%20on%20the%20expansion).
+
+В zlib граница нужна, чтобы заранее выделить [буфер](../read.html?doc=html/reading/memory.ru.md&lang=ru#reading-content) для любого входа заданной длины. Реальный размер записи станет известен только после сжатия.
+
+
+<a id="reading-example-offset-compression"></a>
+
+### Хватит ли экономии на заголовок?
+
+В условном формате восемь байтов удалось описать шестью. К каждому блоку добавляют ещё четыре байта с его параметрами.
+
+```lmx
+original :int 8
+payload :int 6
+header :int 4
+return: original - (payload + header)
+```
+
+Экономия отрицательна. [Запись в файле](../read.html?doc=html/reading/files-paths.ru.md&lang=ru#reading-content) занимает на два байта больше, чем исходные данные. При таком заголовке нужно выиграть хотя бы пять байтов, чтобы уменьшить размер.
+
+Полный пример: [reading\_offsets.lm2](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Freading_offsets.lm2&lang=ru#line-59).
+
+<a id="reading-figure-7"></a>
+
+![Восемь байтов превратились в десять](images/compression-7.ru.svg)
+
+В верхнем ряду исходные байты. Внизу перед шестью байтами содержимого стоят четыре байта заголовка.
 
 ## Два способа сделать описание короче
 
@@ -2801,7 +2835,7 @@ if: restored_size < 0
 
 <a id="reading-source-1"></a>
 
-1. Data compression — перевод [В information theory data compression, source coding или…](https://en.wikipedia.org/wiki/Data_compression#:~:text=In%20information%20theory%2C%20data%20compression%2C%20source%20coding).
+1. Data compression — перевод [При сжатии без потерь вся информация сохраняется…](https://en.wikipedia.org/wiki/Data_compression#:~:text=In%20information%20theory%2C%20data%20compression%2C%20source%20coding).
 
 <a id="reading-source-2"></a>
 
@@ -2810,6 +2844,10 @@ if: restored_size < 0
 <a id="reading-source-3"></a>
 
 3. LZ4 API — LZ4\_compressBound — перевод [Функция прежде всего помогает выделить память под destination…](https://github.com/lz4/lz4/blob/dev/lib/lz4.h#:~:text=This%20function%20is%20primarily%20useful%20for%20memory%20allocation%20purposes%20%28destination%20buffer%20size%29.).
+
+<a id="reading-source-4"></a>
+
+4. zlib — Maximum Expansion Factor — перевод [верхняя граница…](https://www.zlib.net/zlib_tech.html#:~:text=an%20upper%20limit%20on%20the%20expansion).
 
 <details>
 <summary>Связанные материалы (829)</summary>
@@ -3650,5 +3688,7 @@ if: restored_size < 0
 Wikipedia contributors: [Data compression — авторы и история изменений](https://en.wikipedia.org/wiki/Data_compression?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 Yann Collet and LZ4 contributors: [LZ4 API — LZ4\_compressBound](https://github.com/lz4/lz4/blob/dev/lib/lz4.h). [Условия источника](https://github.com/lz4/lz4/blob/dev/lib/LICENSE).
+
+Mark Adler and Jean-loup Gailly: [zlib — Maximum Expansion Factor](https://www.zlib.net/zlib_tech.html). [Условия источника](https://www.zlib.net/zlib_license.html).
 
 текст, переводы и рисунки этой страницы созданы для проекта LMX и доступны по [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). При распространении указывайте эту страницу, лицензию и собственные изменения.

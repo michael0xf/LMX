@@ -325,7 +325,7 @@
 
 ## Общий словарь операций
 
-C standard library — стандартная библиотека языка C: согласованный набор операций над числами, строками, памятью и вводом-выводом. В цитате strings означают строки текста, input/output — обмен данными с окружающей средой, memory management — выделение и освобождение памяти. Macro — правило подстановки текста до компиляции, а type definition задаёт имя типа данных. Этот общий словарь описывает поведение операций; конкретная реализация выбирает машинные команды, которые его обеспечат. POSIX на рисунке — отдельное семейство стандартов интерфейсов операционной системы.
+C standard library — стандартная библиотека языка C: согласованный набор операций над числами, строками, памятью и вводом-выводом. С этими средствами программа обрабатывает строки (strings), обменивается данными с внешними устройствами (input/output), выделяет и освобождает память (memory management). Macro — правило подстановки текста до компиляции, а type definition задаёт имя типа данных. Этот общий словарь описывает поведение операций; конкретная реализация выбирает машинные команды, которые его обеспечат. POSIX на рисунке — отдельное семейство стандартов интерфейсов операционной системы.
 
 <a id="reading-figure-1"></a>
 
@@ -335,9 +335,13 @@ C standard library — стандартная библиотека языка C:
 
 <a id="reading-quote-1"></a>
 
-> C standard library предоставляет macros, определения типов и функции для таких задач, как обработка strings, математические вычисления, обработка input/output, memory management.
+Что входит в стандартную библиотеку C?
 
-перевод [C standard library предоставляет macros, определения типов и…](https://en.wikipedia.org/wiki/C_standard_library#:~:text=The%20C%20standard%20library%20provides%20and%20includes).
+> макросы, определения типов и функции
+
+перевод [макросы, определения типов и функции…](https://en.wikipedia.org/wiki/C_standard_library#:~:text=The%20C%20standard%20library%20provides%20and%20includes).
+
+При чтении [файла](../read.html?doc=html/reading/files-paths.ru.md&lang=ru#reading-content) встречаются все три средства. У открытого потока есть тип FILE, функция fgetc читает очередной знак, а макрос EOF обозначает особый результат при конце ввода или ошибке.
 
 
 ## Где описаны доступные операции
@@ -356,9 +360,13 @@ API (application programming interface) — доступные программ�
 
 <a id="reading-quote-2"></a>
 
-> Application programming interface, или API, библиотеки C standard library объявлен в ряде header files. Каждый header file содержит одно или несколько объявлений функций, определений типов данных и macros.
+Какие сведения о функциях ищут в заголовочных файлах?
 
-перевод [Application programming interface, или API, библиотеки C standard…](https://en.wikipedia.org/wiki/C_standard_library#:~:text=The%20application%20programming%20interface%20%28API%29%20of%20the%20C%20standard%20library).
+> Каждый заголовочный файл содержит одно или несколько объявлений функций
+
+перевод [Каждый заголовочный файл содержит одно или несколько объявлений…](https://en.wikipedia.org/wiki/C_standard_library#:~:text=The%20application%20programming%20interface%20%28API%29%20of%20the%20C%20standard%20library).
+
+Например, у функции сравнения двух участков памяти memcmp три параметра. В объявлении видно, куда передать оба адреса и куда передать число сравниваемых байтов.
 
 
 ## Как связаны объявление и реализация
@@ -379,9 +387,44 @@ Header сообщает compiler, переводчику программы, к�
 
 Знание формы вызова и наличие исполняемой реализации проверяются на разных этапах.
 
+<a id="reading-quote-4"></a>
+
+> без завершающего нулевого байта
+
+перевод [без завершающего…](https://man7.org/linux/man-pages/man3/strlen.3.html#:~:text=excluding%20the%20terminating%20null%20byte).
+
+Именно так функция `strlen` считает длину. Из числа 5 легко получить и место для копии, и позицию, с которой начнётся продолжение слова.
+
+
+<a id="reading-example-offset-portable-c"></a>
+
+### Сколько места отвести под orbit?
+
+В [строке C](../read.html?doc=html/reading/memory.ru.md&lang=ru#reading-content) конец отмечают нулевым байтом NUL. В слове `orbit` каждая из пяти букв занимает один байт.
+
+```lmx
+letters :int 5
+marker :int 1
+return: letters + marker
+```
+
+Шестой байт нужен даже тогда, когда за словом в памяти больше ничего нет. Для [текста в UTF-8](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru#reading-content) сначала определяют длину записи в байтах.
+
+Полный пример: [reading\_offsets.lm2](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Freading_offsets.lm2&lang=ru#line-8).
+
+<a id="reading-figure-7"></a>
+
+![Граница строки в памяти](images/portable-c-7.ru.svg)
+
+Пять букв занимают позиции от 0 до 4. В позиции 5 хранится байт со значением 0. Его индекс совпадает с длиной слова в байтах.
+
 ## Почему пять букв занимают шесть байтов
 
-Buffer — участок памяти известной вместимости; pointer хранит адрес его начала. C string — строка, конец которой отмечен NUL, byte со значением ноль. В ASCII, кодировке базовых латинских букв и знаков, слово orbit занимает пять bytes, а вместе с NUL — шесть. Вызов strlen считает bytes до этого маркера. Обычный buffer может содержать нули внутри данных, поэтому его длину передают отдельно. При копировании важны ещё границы участков и overlap — их перекрытие; memmove допускает такой случай. [Условия memmove](https://man7.org/linux/man-pages/man3/memmove.3.html#DESCRIPTION).
+Функции можно передать pointer, указатель на начало участка [памяти](../read.html?doc=html/reading/memory.ru.md&lang=ru#reading-content). Для обычного буфера (buffer) длину сообщают отдельно. Любой байт внутри него может быть равен нулю.
+
+У строки C, C string, первый нулевой байт отмечает конец. Поэтому `strlen` достаточно указателя. Если нулевого байта в доступной памяти нет, такой вызов недопустим.
+
+При копировании возникает ещё один вопрос. Что делать, если начало нового текста попадает внутрь старого? Для перекрывающихся участков, overlap, подходит [операция memmove](https://man7.org/linux/man-pages/man3/memmove.3.html#DESCRIPTION).
 
 <a id="reading-connection-unicode-text"></a>
 
@@ -2087,15 +2130,19 @@ text.ea_libc\lmx_ea_strncmp(@first[0] @second[0] 5)
 
 <a id="reading-source-1"></a>
 
-1. C standard library — перевод [C standard library предоставляет macros, определения типов и…](https://en.wikipedia.org/wiki/C_standard_library#:~:text=The%20C%20standard%20library%20provides%20and%20includes).
+1. C standard library — перевод [макросы, определения типов и функции…](https://en.wikipedia.org/wiki/C_standard_library#:~:text=The%20C%20standard%20library%20provides%20and%20includes).
 
 <a id="reading-source-2"></a>
 
-2. C standard library — перевод [Application programming interface, или API, библиотеки C standard…](https://en.wikipedia.org/wiki/C_standard_library#:~:text=The%20application%20programming%20interface%20%28API%29%20of%20the%20C%20standard%20library).
+2. C standard library — перевод [Каждый заголовочный файл содержит одно или несколько объявлений…](https://en.wikipedia.org/wiki/C_standard_library#:~:text=The%20application%20programming%20interface%20%28API%29%20of%20the%20C%20standard%20library).
 
 <a id="reading-source-3"></a>
 
 3. GNU C Library — String Length — перевод [strlen возвращает длину строки s в bytes…](https://sourceware.org/glibc/manual/latest/html_node/String-Length.html#:~:text=The%20strlen%20function%20returns%20the%20length%20of%20the%20string%20s%20in%20bytes.).
+
+<a id="reading-source-4"></a>
+
+4. Linux man-pages — strlen(3) — перевод [без завершающего…](https://man7.org/linux/man-pages/man3/strlen.3.html#:~:text=excluding%20the%20terminating%20null%20byte).
 
 <details>
 <summary>Связанные материалы (278)</summary>
@@ -2385,5 +2432,7 @@ text.ea_libc\lmx_ea_strncmp(@first[0] @second[0] 5)
 Wikipedia contributors: [C standard library — авторы и история изменений](https://en.wikipedia.org/wiki/C_standard_library?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 GNU C Library contributors: [GNU C Library — String Length](https://sourceware.org/glibc/manual/latest/html_node/String-Length.html). [Условия источника](https://www.gnu.org/licenses/fdl-1.3.html).
+
+Linux man-pages project: [Linux man-pages — strlen(3)](https://man7.org/linux/man-pages/man3/strlen.3.html). [Условия источника](https://man7.org/linux/man-pages/man7/man-pages.7.html).
 
 текст, переводы и рисунки этой страницы созданы для проекта LMX и доступны по [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). При распространении указывайте эту страницу, лицензию и собственные изменения.

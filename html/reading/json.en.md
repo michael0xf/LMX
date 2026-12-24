@@ -266,6 +266,8 @@ A small set of textual data forms can carry nested records between independent p
 
 [human-readable text to store and transmit data objects…](https://en.wikipedia.org/wiki/JSON#:~:text=JSON%20%28JavaScript%20Object%20Notation).
 
+Both `{"count":0}` and `{}` are valid. Choosing a default calls for a [field presence check](../operators/sys.en.md#operator-read). A comparison with zero cannot distinguish these inputs.
+
 
 <a id="reading-quote-5"></a>
 
@@ -305,6 +307,8 @@ A schema adds explicit expectations to a representation whose syntax alone leave
 > It provides a contract for the JSON data
 
 [It provides a contract for the JSON data…](https://en.wikipedia.org/wiki/JSON#:~:text=JSON%20Schema%20specifies%20a%20JSON-based%20format).
+
+A trip record might require a passenger count. If the schema calls for a positive integer, 2 passes while 2.5 and zero fail. All three numbers are valid JSON values in their own right.
 
 
 <a id="reading-quote-4"></a>

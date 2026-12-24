@@ -145,8 +145,9 @@ def passage_label(text, words=8):
 
 def quote_block(quote, number, language):
     lines=['<a id="reading-quote-'+str(number)+'"></a>', '']
-    if language=='en' and quote.get('en_context'):
-        lines += [quote['en_context'].strip(), '']
+    context = quote.get(language + '_context', '').strip()
+    if context:
+        lines += [context, '']
     # Preserve paragraph boundaries. A source link follows every passage,
     # rather than making the reader look up its provenance in a distant list.
     for paragraph in quote[language].strip().split('\n\n'):

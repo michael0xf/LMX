@@ -194,14 +194,18 @@
 
 <a id="reading-quote-1"></a>
 
-> Memory management, также называемый dynamic memory management, dynamic storage allocation или dynamic memory allocation, — это resource management применительно к памяти компьютера. Его основное требование — предоставлять способы динамически выделять программам участки памяти по запросу и освобождать их для повторного использования, когда они больше не нужны.
+Что понимают под управлением памятью?
 
-перевод [Memory management, также называемый dynamic memory management, dynamic…](https://en.wikipedia.org/wiki/Memory_management#:~:text=Memory%20management%20%28also%20dynamic%20memory%20management).
+> вид управления ресурсами, относящийся к памяти компьютера
+
+перевод [вид управления ресурсами, относящийся к памяти компьютера…](https://en.wikipedia.org/wiki/Memory_management#:~:text=Memory%20management%20%28also%20dynamic%20memory%20management).
+
+При [перерисовке окна](../textbook/textbook.ru.md#paint-once) программа получает место для нового кадра. После завершения вызова оно снова в распоряжении окна. Адрес из предыдущего вызова использовать больше нельзя.
 
 
 ## Почему свободного места может не хватить
 
-Allocator — механизм, который находит и выдаёт подходящий участок. В цитате его общий запас называется heap, а pool означает запас памяти для нескольких allocations. После удаления объектов в нём могут остаться отдельные щели: для array, последовательности одинаково размещённых элементов, нужен один достаточно большой непрерывный участок. Это fragmentation — дробление свободного пространства. Arena организует память иначе: объекты одной стадии собирают вместе и освобождают разом. Для кадра игры это удобно, если переживающие кадр объекты уже не обращаются в эту arena.
+Allocator — механизм, который находит и выдаёт подходящий участок. Область, в которой программа запрашивает память по мере надобности, называют кучей (heap). Пул (pool) — общий запас для нескольких выделений. После удаления объектов в нём могут остаться отдельные щели: для array, последовательности одинаково размещённых элементов, нужен один достаточно большой непрерывный участок. Это fragmentation — дробление свободного пространства. Arena организует память иначе: объекты одной стадии собирают вместе и освобождают разом. Для кадра игры это удобно, если переживающие кадр объекты уже не обращаются в эту arena.
 
 <a id="reading-connection-tilemaps"></a>
 
@@ -223,9 +227,13 @@ Allocator — механизм, который находит и выдаёт п
 
 <a id="reading-quote-2"></a>
 
-> Чтобы удовлетворить allocation request, нужно найти достаточно большой неиспользуемый участок памяти. Запросы обслуживаются выделением частей из большого пула, называемого heap или free store. В каждый момент некоторые части heap заняты, а другие свободны, то есть не используются и доступны для будущих allocations.
+Почему иногда не удаётся выделить память, хотя свободных байтов достаточно?
 
-перевод [Чтобы удовлетворить allocation request, нужно найти достаточно большой…](https://en.wikipedia.org/wiki/Memory_management#:~:text=The%20task%20of%20fulfilling%20an%20allocation%20request).
+> некоторые участки кучи заняты
+
+перевод [некоторые участки кучи заняты…](https://en.wikipedia.org/wiki/Memory_management#:~:text=The%20task%20of%20fulfilling%20an%20allocation%20request).
+
+Пусть между занятыми участками осталось два промежутка по 64 байта. Свободно 128 байтов, но массиву из 96 байтов нужен один непрерывный промежуток. Ни один из двух не подходит.
 
 
 ## Что меняется при росте
@@ -257,6 +265,38 @@ Allocator — механизм, который находит и выдаёт п
 ![После переезда старый адрес не следует за данными](images/memory-3.ru.svg)
 
 При показанном переезде три значения копируются в более вместительный участок. Сохранённый pointer по-прежнему указывает на старый адрес: после освобождения старого участка использовать его нельзя.
+
+<a id="reading-quote-5"></a>
+
+> Длина одного элемента массива в байтах
+
+перевод [Длина одного…](https://docs.python.org/3/library/array.html#:~:text=The%20length%20in%20bytes%20of%20one%20array%20item).
+
+Узнав размер элемента, можно перейти к следующему. Чтобы найти конец всех данных, надо ещё знать, сколько элементов заполнено.
+
+
+<a id="reading-example-offset-memory"></a>
+
+### Сколько байтов осталось для четвёртой модели?
+
+Каждая запись о дереве занимает 12 байтов. Для четырёх записей отвели один непрерывный участок. Три дерева уже посажены.
+
+```lmx
+slots :int 4
+occupied :int 3
+itemBytes :int 12
+return: (slots - occupied) * itemBytes
+```
+
+Осталось 12 байтов. Этого хватит ещё на одну запись. [Размер записи](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru#reading-content) здесь уже включает промежутки между полями.
+
+Полный пример: [reading\_offsets.lm2](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Freading_offsets.lm2&lang=ru#line-3).
+
+<a id="reading-figure-7"></a>
+
+![Где начнётся четвёртая запись?](images/memory-7.ru.svg)
+
+Верхний ряд показывает занятые места и одно свободное. Снизу стоят смещения в байтах. Последнее место занимает байты от 36 до 47.
 
 ## Один запас памяти, несколько пользователей
 
@@ -770,11 +810,11 @@ os.memory\tlsf\tlsf_free(pool block)
 
 <a id="reading-source-1"></a>
 
-1. Memory management — перевод [Memory management, также называемый dynamic memory management, dynamic…](https://en.wikipedia.org/wiki/Memory_management#:~:text=Memory%20management%20%28also%20dynamic%20memory%20management).
+1. Memory management — перевод [вид управления ресурсами, относящийся к памяти компьютера…](https://en.wikipedia.org/wiki/Memory_management#:~:text=Memory%20management%20%28also%20dynamic%20memory%20management).
 
 <a id="reading-source-2"></a>
 
-2. Memory management — перевод [Чтобы удовлетворить allocation request, нужно найти достаточно большой…](https://en.wikipedia.org/wiki/Memory_management#:~:text=The%20task%20of%20fulfilling%20an%20allocation%20request).
+2. Memory management — перевод [некоторые участки кучи заняты…](https://en.wikipedia.org/wiki/Memory_management#:~:text=The%20task%20of%20fulfilling%20an%20allocation%20request).
 
 <a id="reading-source-3"></a>
 
@@ -783,6 +823,10 @@ os.memory\tlsf\tlsf_free(pool block)
 <a id="reading-source-4"></a>
 
 4. Linux man-pages — malloc — перевод [Память не…](https://man7.org/linux/man-pages/man3/malloc.3.html#DESCRIPTION).
+
+<a id="reading-source-5"></a>
+
+5. Python — array.itemsize — перевод [Длина одного…](https://docs.python.org/3/library/array.html#:~:text=The%20length%20in%20bytes%20of%20one%20array%20item).
 
 <details>
 <summary>Связанные материалы (95)</summary>
@@ -891,5 +935,7 @@ Wikipedia contributors: [Memory management — авторы и история и
 Matthew Conte and TLSF contributors: [TLSF — Caveats](https://github.com/mattconte/tlsf). [Условия источника](https://github.com/mattconte/tlsf/blob/master/README.md).
 
 Linux man-pages project: [Linux man-pages — malloc](https://man7.org/linux/man-pages/man3/malloc.3.html). [Условия источника](https://www.kernel.org/doc/man-pages/licenses.html).
+
+Python Software Foundation: [Python — array.itemsize](https://docs.python.org/3/library/array.html). [Условия источника](https://docs.python.org/3/license.html).
 
 текст, переводы и рисунки этой страницы созданы для проекта LMX и доступны по [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). При распространении указывайте эту страницу, лицензию и собственные изменения.

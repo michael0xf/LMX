@@ -116,9 +116,13 @@ Sphere — поверхность шара — даёт простое приб�
 
 <a id="reading-quote-1"></a>
 
-> Изучение geodesics на ellipsoid возникло в связи с geodesy, в частности с решением triangulation networks. Форму Земли хорошо приближает oblate ellipsoid — немного сплюснутая sphere. Geodesic — кратчайший путь между двумя точками на искривлённой поверхности, аналог straight line на плоскости.
+Какой путь ищут при измерении расстояния по поверхности?
 
-перевод [Изучение geodesics на ellipsoid возникло в связи с…](https://en.wikipedia.org/w/index.php?title=Geodesics_on_an_ellipsoid&oldid=1390220213#mw-content-text).
+> кратчайший путь между двумя точками на кривой поверхности
+
+перевод [кратчайший путь между двумя точками на кривой поверхности…](https://en.wikipedia.org/w/index.php?title=Geodesics_on_an_ellipsoid&oldid=1390220213#mw-content-text).
+
+От полюса до экватора на шаре радиуса 10 см по поверхности нужно пройти четверть окружности, то есть 5π см. Длина [прямого отрезка](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru#reading-content) между теми же точками равна 10√2 см. Этот отрезок проходит внутри шара.
 
 
 <a id="reading-quote-4"></a>
@@ -150,9 +154,13 @@ Inverse geodesic problem получает две точки и находит р
 
 <a id="reading-quote-2"></a>
 
-> Если считать Землю sphere, её geodesics являются great circles, все они замкнуты, и задачи сводятся к spherical trigonometry. Однако Ньютон в 1687 году показал, что вращение Земли придаёт ей форму немного сплюснутого ellipsoid. В таком случае equator и meridians — единственные простые замкнутые geodesics. Более того, кратчайший путь между двумя точками equator не обязательно проходит по equator.
+Как выглядят геодезические линии, если принять Землю за шар?
 
-перевод [Если считать Землю sphere, её geodesics являются great…](https://en.wikipedia.org/w/index.php?title=Geodesics_on_an_ellipsoid&oldid=1390220213#mw-content-text).
+> геодезические линии — большие окружности
+
+перевод [геодезические линии — большие окружности…](https://en.wikipedia.org/w/index.php?title=Geodesics_on_an_ellipsoid&oldid=1390220213#mw-content-text).
+
+Плоскость экватора проходит через центр шара. Плоскость параллели 60° северной широты проходит выше. Поэтому из этих двух окружностей только экватор служит геодезической линией.
 
 
 <a id="reading-quote-3"></a>
@@ -378,11 +386,11 @@ tocoord переводит degrees/minutes в decimal degrees.
 
 <a id="reading-source-1"></a>
 
-1. Geodesics on an ellipsoid — перевод [Изучение geodesics на ellipsoid возникло в связи с…](https://en.wikipedia.org/w/index.php?title=Geodesics_on_an_ellipsoid&oldid=1390220213#mw-content-text).
+1. Geodesics on an ellipsoid — перевод [кратчайший путь между двумя точками на кривой поверхности…](https://en.wikipedia.org/w/index.php?title=Geodesics_on_an_ellipsoid&oldid=1390220213#mw-content-text).
 
 <a id="reading-source-2"></a>
 
-2. Geodesics on an ellipsoid — перевод [Если считать Землю sphere, её geodesics являются great…](https://en.wikipedia.org/w/index.php?title=Geodesics_on_an_ellipsoid&oldid=1390220213#mw-content-text).
+2. Geodesics on an ellipsoid — перевод [геодезические линии — большие окружности…](https://en.wikipedia.org/w/index.php?title=Geodesics_on_an_ellipsoid&oldid=1390220213#mw-content-text).
 
 <a id="reading-source-3"></a>
 

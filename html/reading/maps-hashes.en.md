@@ -785,7 +785,7 @@ A game scene contains thousands of objects. Finding the north gate is easier by 
 
 ## From a name to a value
 
-A map, or associative array, associates a key, the search identifier, with a value, the stored result. A key might be a gate’s name and its value a record containing coordinates. Lookup finds a value by key. One implementation is a hash table: a hash function derives a short number, the hash, that selects a bucket, a group of candidates for further comparison. The search first narrows, then checks an exact match. The quotation calls the association a mapping.
+A map, or associative array, associates a key, the search identifier, with a value, the stored result. A key might be a gate’s name and its value a record containing coordinates. Lookup finds a value by key. One implementation is a hash table: a hash function derives a short number, the hash, that selects a bucket, a group of candidates for further comparison. The search first narrows, then checks an exact match. This association is called a mapping.
 
 <a id="reading-connection-arrays-lists"></a>
 
@@ -817,10 +817,12 @@ A mapping is the association itself, separate from the concrete structure used t
 
 [the association between a key and a value…](https://en.wikipedia.org/wiki/Associative_array#:~:text=In%20an%20associative%20array%2C%20the%20association%20between).
 
+When `count` maps to zero, the lookup succeeds. When the key is missing, the program can supply a default. [The two cases in LMX](../operators/sys.en.md#operator-read) give different results.
+
 
 ## What counts as one key
 
-Equality is the chosen rule for deciding whether keys are the same. If a key contains a string and a number, comparison and hashing must treat the relevant parts consistently. Different keys can have the same hash: this is a collision. The table retains both records and distinguishes them with full comparison. The map contract itself can also change: a multimap permits several values per key, while a bidirectional map supports reverse lookup. The next passage distinguishes these variants; collision handling belongs to their implementation.
+Equality is the chosen rule for deciding whether keys are the same. If a key contains a string and a number, comparison and hashing must treat the relevant parts consistently. Different keys can have the same hash: this is a collision. The table retains both records and distinguishes them with full comparison. The map contract itself can also change: a multimap permits several values per key, while a bidirectional map supports reverse lookup. How a table handles collisions is an implementation decision.
 
 <a id="reading-connection-key-value"></a>
 
@@ -843,6 +845,8 @@ Related collection contracts vary whether one key has several values and whether
 > A multimap generalizes an associative array
 
 [A multimap generalizes an associative array…](https://en.wikipedia.org/wiki/Associative_array#:~:text=A%20multimap%20generalizes%20an%20associative%20array).
+
+In a book index, the entry for “array” might refer to pages 8, 14 and 32. In a multimap, adding page 32 preserves the first two references.
 
 
 ## Does order matter?

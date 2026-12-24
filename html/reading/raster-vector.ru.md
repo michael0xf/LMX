@@ -88,9 +88,13 @@
 
 <a id="reading-quote-1"></a>
 
-> Polygons широко используются для представления цифровых 3D models. Перед rasterization отдельные polygons разбивают на triangles, поэтому типичная задача 3D rasterization состоит в rasterization одного triangle.
+Как подготовить поверхность к отрисовке?
 
-перевод [Polygons широко используются для представления цифровых 3D models…](https://en.wikipedia.org/w/index.php?title=Rasterisation&oldid=1369020811#Triangle_rasterization).
+> отдельные многоугольники разбивают на треугольники
+
+перевод [отдельные многоугольники разбивают на треугольники…](https://en.wikipedia.org/w/index.php?title=Rasterisation&oldid=1369020811#Triangle_rasterization).
+
+Проведите диагональ прямоугольника. Два треугольника получат общее ребро. Если оба закрасят лежащую на нём точку полупрозрачной краской, на рисунке получится шов. Так возникает задача о [правиле закраски](graphics-pipeline.ru.md#reading-content).
 
 
 <a id="reading-quote-5"></a>
@@ -106,7 +110,7 @@
 
 Rasterizer — часть системы, выполняющая rasterization, — сопоставляет фигуру с экранной сеткой. Вдоль наклонной границы одни клетки покрыты полностью, другие лишь частично. Antialiasing учитывает такие промежуточные ситуации, чтобы ступеньки на краю были менее заметны. Разные методы оценивают покрытие по-разному; ни один не превращает ограниченную сетку в бесконечно точную поверхность.
 
-После этого ещё предстоит решить, какого цвета будет результат. Rendering означает весь процесс получения изображения; rasterization выполняет в нём геометрическую работу. Ray tracing — другой способ построения изображения — прослеживает лучи и их встречи с поверхностями. Сравнение в следующей выдержке помогает отделить выбор покрытых позиций от расчёта света и цвета.
+После этого ещё предстоит решить, какого цвета будет результат. Rendering означает весь процесс получения изображения; rasterization выполняет в нём геометрическую работу. Ray tracing — другой способ построения изображения — прослеживает лучи и их встречи с поверхностями. Сначала определяют, какие точки попали внутрь фигуры. Затем можно рассчитать освещённость и цвет.
 
 <a id="reading-connection-fonts"></a>
 
@@ -120,9 +124,13 @@ Rasterizer — часть системы, выполняющая rasterization, 
 
 <a id="reading-quote-2"></a>
 
-> Rasterization — один из типичных способов rendering 3D models. В сравнении с другими способами rendering, такими как ray tracing, rasterization чрезвычайно быстра, поэтому используется в большинстве real-time 3D engines. Однако rasterization — лишь вычисление соответствия между geometry сцены и pixels; она не предписывает конкретного способа вычисления цвета этих pixels.
+Какую задачу решает растеризация?
 
-перевод [Rasterization — один из типичных способов rendering 3D…](https://en.wikipedia.org/w/index.php?title=Rasterisation&oldid=1369020811#3D_images).
+> отображение геометрии сцены на пиксели
+
+перевод [отображение геометрии сцены на пиксели…](https://en.wikipedia.org/w/index.php?title=Rasterisation&oldid=1369020811#3D_images).
+
+На двух экранах одна и та же линия длиной 2 см займёт разное число пикселей. При 40 пикселях на сантиметр её длина составит 80 пикселей, при 60 — уже 120.
 
 
 <a id="reading-example-measure-raster-vector"></a>
@@ -359,11 +367,11 @@ Tessellator возвращает две triangles; полная программ
 
 <a id="reading-source-1"></a>
 
-1. Rasterisation — перевод [Polygons широко используются для представления цифровых 3D models…](https://en.wikipedia.org/w/index.php?title=Rasterisation&oldid=1369020811#Triangle_rasterization).
+1. Rasterisation — перевод [отдельные многоугольники разбивают на треугольники…](https://en.wikipedia.org/w/index.php?title=Rasterisation&oldid=1369020811#Triangle_rasterization).
 
 <a id="reading-source-2"></a>
 
-2. Rasterisation — перевод [Rasterization — один из типичных способов rendering 3D…](https://en.wikipedia.org/w/index.php?title=Rasterisation&oldid=1369020811#3D_images).
+2. Rasterisation — перевод [отображение геометрии сцены на пиксели…](https://en.wikipedia.org/w/index.php?title=Rasterisation&oldid=1369020811#3D_images).
 
 <a id="reading-source-3"></a>
 

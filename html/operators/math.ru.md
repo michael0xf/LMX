@@ -6227,6 +6227,22 @@ int: normal := 2 + 3 * 4, sequential := linear(2 + 3 * 4)
 
 [Expression и приоритеты](../LMX_semantics.ru.md#assignment-inside-expression) · [Контракты форм операций](../../docs/spec/OPERATION_FORMS.md)
 
+<a id="operator-remainder"></a>
+#### Сколько времени прошло с начала кадра
+
+Пусть новый кадр начинается каждые 20 миллисекунд. Целая часть от деления прошедшего времени на [период кадра](../reading/video-frames.ru.md#reading-example-video-frame-period) даёт число полных интервалов. Остаток `%` даёт время с начала текущего интервала.
+
+```lmx
+FrameOffset:
+    return: int
+    run:
+        period :int 20
+        elapsed :int 125
+        return: elapsed % period
+```
+
+Последняя граница пришлась на отметку 120 мс. Метод возвращает 5. При [переменной длительности кадров](../reading/video-frames.ru.md#reading-example-measure-video-frames) начало каждого кадра определяют по его метке времени.
+
 <a id="operator-power"></a>
 #### Что возводится в степень
 
@@ -6239,16 +6255,22 @@ Power:
         return: (2 ** 3) ** 2
 ```
 
-Поэтому `Power.run()` возвращает 64. Если убрать пару скобок, получится [степень с правой группировкой](../LMX_semantics.ru.md#power-priority). Для сравнения — две законченные строки из [справочника MDN по JavaScript](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Exponentiation).
+`Power.run()` возвращает 64. Без скобок показатель равен 9 и результат равен 512.
 
 ![Степени справа налево дают 512. Группировка слева даёт 64.](../figures/math-power.ru.svg)
 
-```javascript
-console.log(2 ** (3 ** 2));
-console.log((2 ** 3) ** 2);
+«Оператор возведения в степень правоассоциативен». [MDN, возведение в степень, перевод](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Exponentiation)
+
+У [степени в LMX](../LMX_semantics.ru.md#power-priority) есть ещё одна особенность. Перед основанием знак минуса связывается слабее степени. Чтобы возвести в квадрат отрицательное число, включите минус в скобки.
+
+```lmx
+TwoPowers:
+    return: int
+    run:
+        return: (-2) ** 2 - (-2 ** 2)
 ```
 
-Первая строка печатает 512, вторая — 64. Перенося вычисления с целых на [вещественные числа](../reading/floating-point.ru.md#reading-content), проверьте ещё и точность результата. О связи степени и логарифма читайте в [элементарных функциях](../reading/elementary-functions.ru.md#reading-content).
+Первый член разности равен 4, второй равен −4. Метод возвращает 8. При переходе к [вещественным числам](../reading/floating-point.ru.md#reading-content) важна и точность результата. Связь степени и логарифма описана в [элементарных функциях](../reading/elementary-functions.ru.md#reading-content).
 
 <a id="base-updates"></a>
 ### Операции с присваиванием
@@ -6260,7 +6282,19 @@ console.log((2 ** 3) ** 2);
 | `++place`, `--place` | Изменить место на единицу и вернуть новое значение. |
 | `place++`, `place--` | Изменить место на единицу и вернуть прежнее значение. |
 
-Составное присваивание и инкремент выбирают место один раз.
+Составное присваивание и инкремент (увеличение на единицу) выбирают место один раз. Позиция знака `++` определяет, какое значение получит соседняя операция.
+
+```lmx
+Advance:
+    return: int
+    run:
+        i :int 3
+        before :int i++
+        after :int ++i
+        return: 10 * before + after
+```
+
+Выражение `i++` даёт прежнюю тройку и увеличивает `i` до 4. Выражение `++i` увеличивает 4 до 5 и даёт пятёрку. Поэтому `Advance.run()` возвращает 35. См. [правила изменения места](../LMX_semantics.ru.md#compound-assign) и [шаг индекса в цикле](seq.ru.md#operator-index).
 
 <a id="base-array-operations"></a>
 ### Массивные и матричные формы

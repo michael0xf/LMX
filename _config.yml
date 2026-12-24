@@ -12,6 +12,10 @@ include:
   - '[l]mx_commander'
   - '[l]mx-commander.png'
   - '[l]mx-commander-vertical.png'
+  # Commander and the HTTP article link to http/app/check/site.lm2.
+  - '[h]ttp'
+  - '[a]pp'
+  - '[c]heck'
   - spec
   - LMX_grammar.en.md
   - LMX_grammar.ru.md

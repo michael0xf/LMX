@@ -21,11 +21,13 @@ The basic forms define the structure of a program. The remaining sections group 
 
 Suppose a program receives the string `{"count":0}`. We need to know whether the sender included `count`, even when its value is zero. Follow the steps in order.
 
-1. [Parse the string](reading/json.en.md#reading-example-json-parse) and look up the result of the [parsing method](operators/document-json.en.md). [Check the result in Python](operators/sys.en.md#operator-read).
+1. [Parse the string](reading/json.en.md#reading-example-json-parse) and look up the result of the [parsing method](operators/document-json.en.md). [Check when to use a default](operators/sys.en.md#operator-read).
 2. [Distinguish absence from zero](operators/maybe.en.md#operator-absence). If the input is malformed, keep the [reason for failure](operators/result.en.md#base-failures).
 3. Decide where the result belongs. [Assignment](operators/basic.en.md#operator-swap) changes a selected place. To pass the result to another worker, use [messages](operators/message.en.md#base-message-operations).
 
 ![Parsing the string yields a count field containing 0.](figures/operators-counter.en.svg)
+
+The field might contain the string `"7x"`. A [digit search](operators/pattern.en.md#operator-match) finds the 7. [Validating the field](operators/result.en.md#operator-error) locates the extra character. If you need to divide by the count, [check for zero](operators/basic.en.md#operator-guard) first.
 
 ## Contents
 
@@ -47,7 +49,7 @@ Suppose a program receives the string `{"count":0}`. We need to know whether the
 
 Where does the second argument go? Compare [named arguments](LMX_semantics.en.md#named-actuals) with [passing parameters in C](reading/portable-c.en.md#reading-content).
 
-[Signatures and calls](operators/call.en.md#base-call-forms) · [Default arguments in LMX and Python](operators/call.en.md#operator-default)
+[Signatures and calls](operators/call.en.md#base-call-forms) · [Choosing the default multiplier](operators/call.en.md#operator-default)
 
 ### [Structures and graph](operators/graph.en.md)
 
@@ -85,7 +87,7 @@ To pick out a span of text and examine its structure, start with [patterns and p
 
 If a [file](reading/files-paths.en.md#reading-content) fails to open, what reaches the caller? See [failures and handlers](LMX_semantics.en.md#exceptions).
 
-[Named failures and handlers](operators/result.en.md#base-failures) · [Parsing a number in C++](operators/result.en.md#operator-error)
+[Named failures and handlers](operators/result.en.md#base-failures) · [Checking a numeric field](operators/result.en.md#operator-error)
 
 ### [Sequences](operators/seq.en.md)
 
@@ -93,7 +95,7 @@ If a [file](reading/files-paths.en.md#reading-content) fails to open, what reach
 
 Compare [arrays, lists and queues](reading/arrays-lists.en.md#reading-content) by looking at indexed access and appending.
 
-[Indexing, slices and broadcasting](operators/seq.en.md#base-array-access) · [Slices in LMX and Python](operators/seq.en.md#operator-index)
+[Indexing, slices and broadcasting](operators/seq.en.md#base-array-access) · [Slice bounds](operators/seq.en.md#operator-index)
 
 | Section | Operations |
 | --- | ---: |
@@ -111,9 +113,13 @@ Follow a line of [Markdown](reading/markdown.en.md#reading-content) from source 
 
 `text.regex` · Named operations: 241.
 
+[Compile the pattern](reading/patterns-parsing.en.md#reading-example-patterns-parsing-compile) once for a series of checks. Decide whether to search for a fragment or require a whole match.
+
 ### [Text search](operators/text-search.en.md)
 
 `text.search` · Named operations: 18.
+
+The two occurrences of `ana` in `banana` overlap. A [suffix array search](reading/arrays-lists.en.md#reading-example-arrays-lists-suffix-search) can find both.
 
 ### [Unicode text](operators/text-unicode.en.md)
 
@@ -146,13 +152,15 @@ How can we tell whether [two outlines intersect](reading/collisions.en.md#readin
 
 `geo.tessellation` · Named operations: 11.
 
+A polygon with a hole can be split into triangles for the [graphics pipeline](reading/graphics-pipeline.en.md#reading-content).
+
 ### [Mathematical operators](operators/math.en.md)
 
 `math` · Named operations: 225.
 
 What does a method compute? Explore [elementary](reading/elementary-functions.en.md#reading-content) and [special functions](reading/special-functions.en.md#reading-content). For grouping within an argument, see [operator precedence](LMX_semantics.en.md#expression-priority).
 
-[Basic mathematical operators](operators/math.en.md#base-operators) · [Powers in LMX and JavaScript](operators/math.en.md#operator-power)
+[Basic mathematical operators](operators/math.en.md#base-operators) · [Grouping powers](operators/math.en.md#operator-power)
 
 ### [Filters](operators/math-filter.en.md)
 
@@ -163,6 +171,8 @@ How can we [reduce noise](reading/filters.en.md#reading-content) and see [which 
 ### [Curve fitting](operators/math-fit.en.md)
 
 `math.fit` · Named operations: 26.
+
+Compute a residual for each point by subtracting the prediction from the observation. Minimizing the sum of squared residuals is an [optimization problem](reading/optimization.en.md#reading-content).
 
 ### [Numerical integration](operators/math-integrate.en.md)
 
@@ -213,6 +223,8 @@ What happens to a [curve](reading/splines.en.md#reading-content) when one contro
 
 `math.transform` · Named operations: 131.
 
+A [Fourier transform](reading/fourier.en.md#reading-content) takes a sequence of samples. To label the frequency axis in hertz, you also need the sampling rate.
+
 ### [Machine learning](operators/ml.en.md)
 
 `ml` · Named operations: 398.
@@ -229,6 +241,8 @@ How can a vector represent a word and [lead to similar words](reading/embeddings
 
 `ml.nnabla` · Named operations: 213.
 
+The size of the input array depends on whether a [neural network](reading/neural-networks.en.md#reading-content) takes individual samples or batches.
+
 ### [Arbitrary-precision integers](operators/number-bigint.en.md)
 
 `number.bigint` · Named operations: 284.
@@ -238,6 +252,8 @@ Where does a carry go when an [integer](reading/big-integers.en.md#reading-conte
 ### [Decimal arithmetic](operators/number-decimal.en.md)
 
 `number.decimal` · Named operations: 618.
+
+For a price calculation, check how `0.1` is represented and at which step [rounding](reading/floating-point.en.md#reading-content) occurs.
 
 | Section | Operations |
 | --- | ---: |
@@ -250,6 +266,8 @@ Where does a carry go when an [integer](reading/big-integers.en.md#reading-conte
 
 `number.fixed` · Named operations: 48.
 
+At a fixed scale of 1/256, the stored integer 384 represents 1.5. Compare this step with [spacing between floating-point values](reading/floating-point.en.md#reading-content).
+
 ### [Floating-point numbers](operators/number-float.en.md)
 
 `number.float` · Named operations: 232.
@@ -260,9 +278,13 @@ How does representation affect [numeric precision](reading/floating-point.en.md#
 
 `number.real` · Named operations: 206.
 
+When evaluating an [elementary function](reading/elementary-functions.en.md#reading-content), allow enough precision for intermediate values.
+
 ### [Orbits](operators/orbit.en.md)
 
 `orbit` · Named operations: 14.
+
+A satellite position refers to a particular instant. Comparing it with an observation requires the same [reference frame and time scale](reading/astronomy.en.md#reading-content).
 
 ### [Random numbers](operators/random.en.md)
 
@@ -273,6 +295,8 @@ Estimate an area by [sampling points in a rectangle](reading/random-sampling.en.
 ### [Tensors](operators/tensor.en.md)
 
 `tensor` · Named operations: 154.
+
+To extract one frame from a series, fix the time coordinate and select an [array slice](reading/scientific-arrays.en.md#reading-example-scientific-arrays-slice).
 
 <a id="theme-data"></a>
 ## Formats, databases and storage
@@ -296,6 +320,8 @@ An [archive](reading/archives.en.md#reading-content) stores file names and conte
 
 `db` · Named operations: 45.
 
+Inspect the [reply to a key lookup](reading/key-value.en.md#reading-example-key-value-reply) to distinguish an empty value from a missing entry.
+
 ### [Document databases](operators/db-document.en.md)
 
 `db.document` · Named operations: 936.
@@ -315,6 +341,8 @@ How do we [find a document by a nested field](reading/document-database.en.md#re
 ### [Flash databases](operators/db-flash.en.md)
 
 `db.flash` · Named operations: 32.
+
+A device may have no stored setting at first startup. [Check whether the key exists](reading/configuration.en.md#reading-example-configuration-exists) before reading its value.
 
 ### [Redis access](operators/db-redis.en.md)
 
@@ -339,6 +367,8 @@ See how to [prepare a parameterized SQL query](reading/sql.en.md#reading-example
 
 `db.sql\vector` · Named operations: 3.
 
+For similarity search, represent the query and stored records as [vectors](reading/embeddings.en.md#reading-content) of the same dimension in a common coordinate system.
+
 ### [Binary data formats](operators/document-binary.en.md)
 
 `document.binary` · Named operations: 1170.
@@ -358,9 +388,13 @@ How do we pack fields into a [binary message](reading/binary-messages.en.md#read
 
 `document.bson` · Named operations: 322.
 
+A query may return several documents. As you [advance to each document](reading/document-database.en.md#reading-example-document-database-next), check the types of the fields you need before reading them.
+
 ### [Configuration formats](operators/document-config.en.md)
 
 `document.config` · Named operations: 96.
+
+Compare reading an [integer setting](reading/configuration.en.md#reading-example-configuration-integer) with parsing an entry that has trailing characters.
 
 ### [Hierarchical scientific data](operators/document-hdf5.en.md)
 
@@ -386,17 +420,25 @@ Start with [parsing JSON](reading/json.en.md#reading-example-json-parse), then c
 
 `document.map` · Named operations: 9.
 
+A tile’s row and column map to a [single index](reading/tilemaps.en.md#reading-example-measure-tilemaps) in a layer array.
+
 ### [Document markup](operators/document-markup.en.md)
 
 `document.markup` · Named operations: 123.
+
+A markup parser can emit [events](reading/markdown.en.md#reading-example-markdown-events) while reading a document. To count headings, track the start of each heading.
 
 ### [Matrix files](operators/document-matrix.en.md)
 
 `document.matrix` · Named operations: 65.
 
+Before reading a matrix, check the [variable metadata](reading/scientific-arrays.en.md#reading-example-scientific-arrays-variable), number of dimensions and length of each axis.
+
 ### [Multidimensional scientific data](operators/document-netcdf.en.md)
 
 `document.netcdf` · Named operations: 1407.
+
+To read a time interval, specify the start and length of the [slice](reading/scientific-arrays.en.md#reading-example-scientific-arrays-slice).
 
 | Section | Operations |
 | --- | ---: |
@@ -420,6 +462,8 @@ How do we preserve [the positions of text and graphics on a page](reading/pdf-pr
 
 `document.schema` · Named operations: 99.
 
+A well-formed document may lack a required field. Distinguish an [XML parsing error](reading/xml.en.md#reading-example-xml-parse-error) from a schema violation.
+
 ### [Spreadsheets](operators/document-sheet.en.md)
 
 `document.sheet` · Named operations: 67.
@@ -429,6 +473,8 @@ When one [spreadsheet](reading/spreadsheets.en.md#reading-content) cell changes,
 ### [Tabular data](operators/document-table.en.md)
 
 `document.table` · Named operations: 19.
+
+Check the column type before choosing a cell representation. Compare [reading an integer from a spreadsheet](reading/spreadsheets.en.md#reading-example-spreadsheets-integer-cell).
 
 ### [XML documents](operators/document-xml.en.md)
 
@@ -450,6 +496,8 @@ How do we get from the root of an [XML tree](reading/xml.en.md#reading-content) 
 ### [XPath queries](operators/document-xpath.en.md)
 
 `document.xpath` · Named operations: 158.
+
+Trace the lookup of a [child element](reading/xml.en.md#reading-example-xml-child) to see how one step of a path selects a node.
 
 ### [Hashing](operators/hash.en.md)
 
@@ -484,6 +532,8 @@ Compare a [checksum](reading/checksums.en.md#reading-content) with [message auth
 
 `audio.dsp` · Named operations: 2390.
 
+One way to smooth a short pulse is to [average three adjacent samples](reading/filters.en.md#reading-example-measure-filters).
+
 | Section | Operations |
 | --- | ---: |
 | [Oscillators and signal generation](operators/audio-dsp--oscillators.en.md) | 145 |
@@ -511,6 +561,8 @@ How do we send [a message over a noisy channel](reading/modems.en.md#reading-con
 
 `document.css` · Named operations: 162.
 
+A selector that depends on surrounding elements uses relationships in the [HTML tree](reading/html-dom.en.md#reading-example-html-dom-html-tree).
+
 ### [DOM document trees](operators/document-dom.en.md)
 
 `document.dom` · Named operations: 790.
@@ -528,6 +580,8 @@ Follow [page markup as it becomes a tree of nodes](reading/html-dom.en.md#readin
 ### [HTML documents](operators/document-html.en.md)
 
 `document.html` · Named operations: 70.
+
+After building the tree, [look up the tag name](reading/html-dom.en.md#reading-example-html-dom-tag) of each node of interest.
 
 ### [Images](operators/image.en.md)
 
@@ -555,9 +609,13 @@ Where does the data in a [QR code](reading/barcodes.en.md#reading-content) begin
 
 `image.capture` · Named operations: 15.
 
+Check the row stride of a captured frame. Padding can move the [start of the second row](reading/pixels.en.md#reading-example-measure-pixels) beyond the first row’s pixel data.
+
 ### [QR codes](operators/image-code.en.md)
 
 `image.code` · Named operations: 24.
+
+Encoding produces a grid of modules. Reading a [QR code](reading/barcodes.en.md#reading-content) in a photograph requires locating the grid.
 
 ### [Graphics and GPU](operators/image-gpu.en.md)
 
@@ -593,9 +651,13 @@ What happens to a [scene on its way to the screen](reading/graphics-pipeline.en.
 
 `image.hdf5` · Named operations: 12.
 
+A rectangular region of an image in a dataset can be described as an [array slice](reading/scientific-arrays.en.md#reading-example-scientific-arrays-slice).
+
 ### [Graphics scenes](operators/image-scene.en.md)
 
 `image.scene` · Named operations: 42.
+
+Before rendering, [transform model vertices into scene coordinates](reading/vectors-transforms.en.md#reading-content).
 
 ### [Sprites](operators/image-sprite.en.md)
 
@@ -607,9 +669,13 @@ Compare [moving objects](reading/sprites.en.md#reading-content) with [a map made
 
 `image.svg` · Named operations: 3.
 
+A boundary pixel may be only partly inside a shape. See how to estimate [pixel coverage](reading/raster-vector.en.md#reading-example-measure-raster-vector).
+
 ### [TIFF images](operators/image-tiff.en.md)
 
 `image.tiff` · Named operations: 194.
+
+For scanline processing, check the [row size in bytes](reading/pixels.en.md#reading-example-measure-pixels), including any buffer padding.
 
 ### [Fonts](operators/text-font.en.md)
 
@@ -634,6 +700,8 @@ What happens between a button click and [a window update](reading/gui.en.md#read
 ### [Windows](operators/ui-window.en.md)
 
 `ui.window` · Named operations: 114.
+
+A resize goes through the [event loop](reading/events-async.en.md#reading-example-events-async-turn). Recompute the layout before the next repaint.
 
 ### [Video](operators/video.en.md)
 
@@ -669,6 +737,8 @@ From [key preparation](reading/keys-randomness.en.md#reading-content), follow th
 
 `crypto.certificate` · Named operations: 77.
 
+Verifying a certificate signature is an example of [public-key signature verification](reading/public-key.en.md#reading-example-public-key-verify).
+
 ### [Network operations](operators/net.en.md)
 
 `net` · Named operations: 868.
@@ -695,6 +765,8 @@ How can several controllers [share a bus](reading/fieldbus.en.md#reading-content
 ### [Network service discovery](operators/net-discovery.en.md)
 
 `net.discovery` · Named operations: 44.
+
+When discovery returns a host name, [resolve its network addresses](reading/names-addresses.en.md#reading-example-names-addresses-resolve).
 
 ### [DNS name resolution](operators/net-dns.en.md)
 
@@ -725,6 +797,8 @@ Trace an [HTTP request and response](reading/http.en.md#reading-content) from cl
 
 `net.modbus` · Named operations: 29.
 
+A device read request specifies the starting address and [number of registers to read](reading/fieldbus.en.md#reading-example-fieldbus-registers).
+
 ### [MQTT messaging](operators/net-mqtt.en.md)
 
 `net.mqtt` · Named operations: 108.
@@ -741,12 +815,16 @@ How do we [read a file on another machine](reading/ssh-files.en.md#reading-examp
 
 `net.tls` · Named operations: 160.
 
+Distinguish the [socket connection](reading/sockets.en.md#reading-content) from the negotiation of a secure session over it.
+
 <a id="theme-system"></a>
 ## System, devices and tools
 
 ### [Error-correcting codes](operators/code-channel.en.md)
 
 `code.channel` · Named operations: 42.
+
+To help the receiver correct errors in a [received signal](reading/modems.en.md#reading-content), the sender adds redundancy to the data.
 
 ### [Machine-code generation](operators/code-jit.en.md)
 
@@ -757,6 +835,8 @@ What lies between [intermediate operations and machine code](reading/jit-executa
 ### [Program testing](operators/code-test.en.md)
 
 `code.test` · Named operations: 75.
+
+Test indexing with distinct array values and compare the result with the [known third element](reading/arrays-lists.en.md#reading-example-measure-arrays-lists).
 
 ### [Control systems](operators/control.en.md)
 
@@ -780,13 +860,19 @@ How do we go from [a file name to reading data](reading/files-paths.en.md#readin
 
 `io.device` · Named operations: 23.
 
+A device report arrives as bytes. Check offsets and sizes before [reading the fields](reading/binary-messages.en.md#reading-example-binary-messages-read).
+
 ### [Input devices](operators/io-input.en.md)
 
 `io.input` · Named operations: 235.
 
+For keyboard input, distinguish [text input and key state](reading/gui.en.md#reading-example-gui-lmx-1).
+
 ### [Operating system](operators/os.en.md)
 
 `os` · Named operations: 316.
+
+When several threads update a shared object, determine which operations require [mutual exclusion](reading/threads-locks.en.md#reading-example-threads-locks-mutex).
 
 ### [Memory](operators/os-memory.en.md)
 
@@ -797,6 +883,8 @@ Who allocates and releases [a buffer](reading/memory.en.md#reading-example-memor
 ### [Filesystem paths](operators/os-path.en.md)
 
 `os.path` · Named operations: 42.
+
+When building a path, [join directory and file names](reading/files-paths.en.md#reading-example-files-paths-join) according to the platform’s rules.
 
 ### [Threads and synchronization](operators/os-thread.en.md)
 
@@ -809,6 +897,8 @@ Compare [locking shared memory](reading/threads-locks.en.md#reading-content) wit
 ### [Time](operators/os-time.en.md)
 
 `os.time` · Named operations: 35.
+
+Use the refresh rate to compute the [interval between frames](reading/video-frames.en.md#reading-example-video-frame-period).
 
 ### [Sensors](operators/sensor.en.md)
 

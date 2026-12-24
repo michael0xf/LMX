@@ -1,0 +1,27 @@
+HelpSite:
+    import: @layout
+    import: @http
+    raw :@
+    return: int
+    handle:
+        req :@Request http.request\read(raw)
+        if: http.route\post(req "/finish")
+            http.control\drain(req)
+            return: http.reply\text(req 200 "finished")
+        key :@char http.route\getUnder(req "/help/")
+        if: key = 0
+            return: 0
+        return: HelpDemo\source\use(0 req key)
+    ---
+    article:
+        req :@Request
+        arena :@KernelArena
+        page :@KernelLmx
+        key :@char
+        return: int
+        send:
+            text :@KernelLmx HelpArticle\page\find(arena page key)
+            if: text = 0
+                return: http.reply\text(req 404 "Unknown article")
+            bytes :@char (cast: (@char) text\storage)
+            return: http.bytes\send(req 200 "text/plain; charset=utf-8" bytes length(text))

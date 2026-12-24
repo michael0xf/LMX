@@ -1,0 +1,120 @@
+ReadingOffsets:
+    return: int
+    FreeBytes:
+        slots :int 4
+        occupied :int 3
+        itemBytes :int 12
+        return: (slots - occupied) * itemBytes
+    StringSpace:
+        letters :int 5
+        marker :int 1
+        return: letters + marker
+    CafeBytes:
+        asciiPrefix :int 3
+        lastLetter :int 2
+        return: asciiPrefix + lastLetter
+    ByteOrder:
+        firstByte :int 1
+        secondByte :int 2
+        return: firstByte * 256 + secondByte
+    PrintWidth:
+        widthInPoints :int 144
+        pixelsPerInch :int 300
+        return: widthInPoints * pixelsPerInch / 72
+    SheetCell:
+        rowNumber :int 4
+        columnNumber :int 3
+        columns :int 3
+        return: (rowNumber - 1) * columns + columnNumber - 1
+    LayerOffset:
+        rowStep :int 12
+        columnStep :int 4
+        return: rowStep + 2 * columnStep
+    FrameStart:
+        frameWidth :int 16
+        gap :int 2
+        frameIndex :int 2
+        return: frameIndex * (frameWidth + gap)
+    ScreenColumn:
+        windowStart :int 10
+        localColumn :int 3
+        return: windowStart + localColumn
+    BinFrequency:
+        rate :int 8000
+        samples :int 8
+        binIndex :int 2
+        return: binIndex * rate / samples
+    TrapezoidArea:
+        width :int 4
+        leftHeight :int 2
+        rightHeight :int 6
+        return: width * (leftHeight + rightHeight) / 2
+    ExtensionStart:
+        totalBytes :int 10
+        extensionBytes :int 3
+        return: totalBytes - extensionBytes
+    KnownRows:
+        present :[]int [1 0 1]
+        return: present[0] + present[1] + present[2]
+    SavedBytes:
+        original :int 8
+        payload :int 6
+        header :int 4
+        return: original - (payload + header)
+    DieFace:
+        index :int 4
+        firstFace :int 1
+        return: index + firstFace
+    LostIncrement:
+        initial :int 5
+        readA :int initial
+        readB :int initial
+        lastWrite :int readB + 1
+        return: (readA + 2) - lastWrite
+    FrameBytes:
+        frames :int 3
+        channels :int 2
+        bytesPerSample :int 2
+        return: frames * channels * bytesPerSample
+    PanelWidth:
+        totalWidth :int 320
+        gap :int 8
+        return: (totalWidth - gap) / 2
+    run:
+        if: FreeBytes() != 12
+            return: 1
+        if: StringSpace() != 6
+            return: 2
+        if: CafeBytes() != 5
+            return: 3
+        if: ByteOrder() != 258
+            return: 4
+        if: PrintWidth() != 600
+            return: 5
+        if: SheetCell() != 11
+            return: 6
+        if: LayerOffset() != 20
+            return: 7
+        if: FrameStart() != 36
+            return: 8
+        if: ScreenColumn() != 13
+            return: 9
+        if: BinFrequency() != 2000
+            return: 10
+        if: TrapezoidArea() != 16
+            return: 11
+        if: ExtensionStart() != 7
+            return: 12
+        if: KnownRows() != 2
+            return: 13
+        if: SavedBytes() != -2
+            return: 14
+        if: DieFace() != 5
+            return: 15
+        if: LostIncrement() != 1
+            return: 16
+        if: FrameBytes() != 12
+            return: 17
+        if: PanelWidth() != 156
+            return: 18
+        return: 0

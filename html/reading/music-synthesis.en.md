@@ -24,7 +24,7 @@ A pressed key can trigger a piano, flute or imaginary instrument. MIDI, the Musi
 
 Note On announces a note’s start; Note Off announces its release. A key number selects the note, while velocity communicates the intensity of the key action; its effect on loudness and timbre depends on the instrument. Pitch is perceived note height, and timing is an event’s moment. A MIDI channel routes events to a part or recipient; it is not the left or right channel of a finished audio recording. Simultaneous sounds exist as voices: separate active parts later mixed into the combined sound.
 
-A protocol, an agreed set of message rules, lets devices interpret the instructions consistently. Digital interface and connectors in the following passage describe communication and physical connection. A message has binary form, a bit representation, but is not a recorded waveform. Producing audible output requires a performer to turn events into audio samples, numerical values of the sound signal.
+A protocol, an agreed set of message rules, lets devices interpret the instructions consistently. A digital interface defines how devices exchange data. Connectors provide the physical connection. A message has binary form, a bit representation, but is not a recorded waveform. Producing audible output requires a performer to turn events into audio samples, numerical values of the sound signal.
 
 <a id="reading-figure-1"></a>
 
@@ -34,11 +34,13 @@ Musical events control an instrument; an audible waveform appears after voices a
 
 <a id="reading-quote-1"></a>
 
-MIDI standardizes exchanges between musical devices rather than prescribing one instrument sound.
+What is MIDI used for?
 
 > for playing, editing, and recording music
 
 [for playing, editing, and recording music…](https://en.wikipedia.org/w/index.php?title=MIDI&oldid=1387916894#mw-content-text).
+
+A keyboard control can report its position and the time it changed. This [event record](../read.html?doc=html/reading/events-async.en.md&lang=en#reading-content) lets an editor shift the change in time without editing individual waveform samples.
 
 
 <a id="reading-quote-4"></a>
@@ -52,7 +54,7 @@ MIDI standardizes exchanges between musical devices rather than prescribing one 
 
 A synthesizer generates sound by calculating a waveform or playing stored samples. A SoundFont is a bank of recorded sounds and rules linking them to note ranges and settings. A controller, a musical-control device, sends events; a sound module, a sound-generating device, chooses the resulting sound.
 
-Each voice keeps its own sound state. An envelope defines its level over time: onset, sustain and decay. Voices are mixed into a buffer, a memory region holding a shared portion of samples. The MIDI-event passage connects hand movements with this process: events express the performer’s intent, while the selected instrument determines the waveform.
+Each voice keeps its own sound state. An envelope defines its level over time: onset, sustain and decay. Voices are mixed into a buffer, a memory region holding a shared portion of samples. A MIDI event describes a performance action. The instrument determines the resulting sound.
 
 <a id="reading-connection-digital-audio"></a>
 
@@ -79,6 +81,8 @@ Performance gestures become events; a separate sound-producing device interprets
 > specifies musical instructions, such as a note's pitch, timing and velocity
 
 [specifies musical instructions, such as a note's pitch…](https://en.wikipedia.org/w/index.php?title=MIDI&oldid=1387916894#mw-content-text).
+
+Two players can strike the same key at different speeds. During playback an instrument can respond by selecting a different sample for the sharper strike.
 
 
 ## Music needs accurate timing

@@ -346,8 +346,6 @@ A big integer is an integer for which a library stores as many digits as needed.
 
 A machine word is a group of bits handled together as an integer; the parts of a long number are often called limbs. Addition carries connect adjacent limbs. Arbitrary precision means the representation can grow. It still consumes finite memory, and operations on longer numbers require more work.
 
-The following passage emphasizes the departure from a fixed width: a value need not fit into one machine word.
-
 <a id="reading-connection-floating-point"></a>
 
 [Floating-point stores significant digits and a scale](../read.html?doc=html/reading/floating-point.en.md&lang=en#reading-content), conveniently covering widely different magnitudes. A big integer instead aims to preserve every integer digit.
@@ -388,6 +386,8 @@ Variable-sized storage explains how larger numbers can be represented and manipu
 > these implementations typically use variable-length arrays of digits
 
 [these implementations typically use variable-length arrays of digits…](https://en.wikipedia.org/w/index.php?title=Arbitrary-precision_arithmetic&oldid=1388917992#mw-content-text).
+
+In base 1000, three [array cells](../read.html?doc=html/reading/arrays-lists.en.md&lang=en#reading-content) can hold 2,005,017. From most to least significant, their values are 2, 5 and 17. For display, pad each of the last two groups on the left with zeros to three digits.
 
 
 ## A number and its encoding

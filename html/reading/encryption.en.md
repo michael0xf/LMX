@@ -122,12 +122,14 @@ Confidentiality and tamper detection are separate requirements; applying a ciphe
 
 [without additional procedures such as authentication or integrity…](https://en.wikipedia.org/wiki/Cryptography#:~:text=Historically%2C%20ciphers%20were%20often%20used%20directly%20for%20encryption%20or%20decryption).
 
+Two questions arise when reading a document. Who can read its contents, and how can the recipient [verify its authenticity](hash-authentication.en.md#reading-content)?
+
 
 ## Which data can remain public
 
 Associated data is information verified together with the message without being encrypted. A header, the message’s protocol information, can openly carry a version and message type so the recipient selects a handler. Verification receives the same header bytes the sender used.
 
-AEAD, Authenticated Encryption with Associated Data, is a complete construction combining content confidentiality with this verification. A public header therefore need not be unchecked. The passage below also mentions asymmetric encryption, which uses distinct public and private keys; that is a different key arrangement from this symmetric example.
+AEAD, Authenticated Encryption with Associated Data, is a complete construction combining content confidentiality with this verification. A public header therefore need not be unchecked. Asymmetric encryption uses two different keys for these operations, a public key and a private key.
 
 <a id="reading-connection-binary-messages"></a>
 
@@ -146,6 +148,8 @@ The key relationship distinguishes symmetric and asymmetric encryption; it shoul
 > the same secret key encrypts and decrypts a message
 
 [the same secret key encrypts and decrypts a…](https://en.wikipedia.org/wiki/Cryptography#:~:text=There%20are%20two%20main%20types%20of%20cryptosystems%3A%20symmetric%20and%20asymmetric.).
+
+The symmetry here concerns the key. The sender and recipient perform different operations with the same key.
 
 
 ## When the result may be used

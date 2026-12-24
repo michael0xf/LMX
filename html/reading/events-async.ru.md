@@ -214,7 +214,7 @@
 
 ## Событие выбирает следующий шаг
 
-Event — сообщение о событии: нажатии, срабатывании таймера или поступлении данных. Event loop получает такие сообщения и вызывает handler, функцию реакции. Callback — функция, которую заранее передают библиотеке, чтобы та вызвала её при нужном событии; handler часто устроен именно так. Asynchronous operation позволяет продолжить работу, не ожидая результата; о завершении сообщается отдельно. В цитате UI (user interface) означает средства взаимодействия человека с программой, а event-driven programming — организацию работы вокруг этих событий.
+Event — сообщение о событии: нажатии, срабатывании таймера или поступлении данных. Event loop получает такие сообщения и вызывает handler, функцию реакции. Callback — функция, которую заранее передают библиотеке, чтобы та вызвала её при нужном событии; handler часто устроен именно так. Asynchronous operation позволяет продолжить работу, не ожидая результата; о завершении сообщается отдельно. UI (user interface) — средства взаимодействия человека с программой. Организацию работы вокруг таких событий называют event-driven programming.
 
 <a id="reading-connection-html-dom"></a>
 
@@ -228,9 +228,13 @@ Event — сообщение о событии: нажатии, срабатыв
 
 <a id="reading-quote-1"></a>
 
-> В computer programming event-driven programming — это programming paradigm, в которой ход программы определяется внешними events. Типичные примеры — UI events от keyboards, mice, touchpads и touchscreens, а также входы от внешних sensors. Events могут создаваться и программно: например, сообщениями других программ, уведомлениями от других threads или другими network events.
+Кто определяет, что программа сделает в следующую минуту?
 
-перевод [В computer programming event-driven programming — это programming…](https://en.wikipedia.org/wiki/Event-driven_programming#:~:text=In%20computer%20programming%2C%20event-driven%20programming%20is%20a%20programming%20paradigm).
+> ход выполнения программы определяется внешними событиями
+
+перевод [ход выполнения программы определяется внешними событиями…](https://en.wikipedia.org/wiki/Event-driven_programming#:~:text=In%20computer%20programming%2C%20event-driven%20programming%20is%20a%20programming%20paradigm).
+
+При открытии закрытой части окна требуется перерисовка. Если всякий раз сдвигать перо, скорость рисования будет зависеть от того, как часто соседнее окно закрывает рисунок. В [программе Кнопки](../textbook/textbook.ru.md#paint-once) эти события разделены.
 
 
 ## Готовность отличается от завершения
@@ -269,9 +273,13 @@ Readiness означает, что сейчас можно сделать оче
 
 <a id="reading-quote-2"></a>
 
-> Поскольку event loop, получающий и распределяющий events, является общей частью разных приложений, многие programming frameworks предоставляют его реализацию. Разработчику приложения тогда остаётся написать event handlers.
+Что остаётся сделать разработчику, когда библиотека уже принимает и распределяет события?
 
-перевод [Поскольку event loop, получающий и распределяющий events, является…](https://en.wikipedia.org/wiki/Event-driven_programming#:~:text=Because%20the%20event%20loop%20that%20retrieves%20and%20dispatches%20events).
+> разработчику приложения остаётся написать только обработчики событий
+
+перевод [разработчику приложения остаётся написать только обработчики событий…](https://en.wikipedia.org/wiki/Event-driven_programming#:~:text=Because%20the%20event%20loop%20that%20retrieves%20and%20dispatches%20events).
+
+В окне поиска ввод буквы меняет условие отбора, а нажатие стрелки перемещает выделение по найденным строкам. Библиотека доставляет события. Какие строки оставить и какую выбрать, решают обработчики приложения.
 
 
 ## Кому нужен опоздавший результат
@@ -1244,11 +1252,11 @@ End планирует закрытие после отправки queued data.
 
 <a id="reading-source-1"></a>
 
-1. Event-driven programming — перевод [В computer programming event-driven programming — это programming…](https://en.wikipedia.org/wiki/Event-driven_programming#:~:text=In%20computer%20programming%2C%20event-driven%20programming%20is%20a%20programming%20paradigm).
+1. Event-driven programming — перевод [ход выполнения программы определяется внешними событиями…](https://en.wikipedia.org/wiki/Event-driven_programming#:~:text=In%20computer%20programming%2C%20event-driven%20programming%20is%20a%20programming%20paradigm).
 
 <a id="reading-source-2"></a>
 
-2. Event-driven programming — перевод [Поскольку event loop, получающий и распределяющий events, является…](https://en.wikipedia.org/wiki/Event-driven_programming#:~:text=Because%20the%20event%20loop%20that%20retrieves%20and%20dispatches%20events).
+2. Event-driven programming — перевод [разработчику приложения остаётся написать только обработчики событий…](https://en.wikipedia.org/wiki/Event-driven_programming#:~:text=Because%20the%20event%20loop%20that%20retrieves%20and%20dispatches%20events).
 
 <a id="reading-source-3"></a>
 

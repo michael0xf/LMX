@@ -125,6 +125,8 @@ The exchange derives shared key material while the participants communicate thro
 
 [securely generating a symmetric cryptographic key over a…](https://en.wikipedia.org/wiki/Diffie%E2%80%93Hellman_key_exchange#:~:text=Diffie%E2%80%93Hellman%20%28DH%29%20key%20exchange%20is%20a%20mathematical%20method).
 
+A public channel lets others observe the exchange. Establishing who took part also requires [authentication](hash-authentication.en.md#reading-content).
+
 
 ## What a signature is for
 
@@ -149,6 +151,8 @@ Agreement supplies a key for later symmetric protection; authenticating the peer
 > This key can then be used to encrypt subsequent communications
 
 [This key can then be used to encrypt…](https://en.wikipedia.org/wiki/Diffie%E2%80%93Hellman_key_exchange#:~:text=Traditionally%2C%20secure%20encrypted%20communication%20between%20two%20parties).
+
+Establishing a shared key and carrying the application messages are two stages of the exchange.
 
 
 ## A key’s purpose and format belong together

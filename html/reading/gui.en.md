@@ -2249,11 +2249,13 @@ An event changes state; the updated screen shows its consequences.
 
 <a id="reading-quote-1"></a>
 
-A GUI makes actions available through visible controls and indicators rather than relying entirely on typed labels.
+How does a graphical interface let a user interact with a program?
 
 > through graphical icons and visual indicators
 
 [through graphical icons and visual indicators…](https://en.wikipedia.org/w/index.php?title=Graphical_user_interface&oldid=1391448599#mw-content-text).
+
+In [Commander](../commander.en.md#bookmarks), the bookmark button offers an action. The star next to it reports the current state. The path is already saved.
 
 
 ## Two ways to describe controls
@@ -2280,6 +2282,39 @@ The interaction idea applies across many device sizes and purposes.
 
 [direct manipulation of the graphical elements…](https://en.wikipedia.org/w/index.php?title=Graphical_user_interface&oldid=1391448599#mw-content-text).
 
+Drag the right edge of a window from 420 to 500. With the left edge fixed at 100, the width changes from 320 to 400 pixels.
+
+
+<a id="reading-quote-6"></a>
+
+> Returns the content width of the widget.
+
+[Returns the…](https://docs.gtk.org/gtk4/method.Widget.get_width.html#:~:text=Returns%20the%20content%20width%20of%20the%20widget.).
+
+The measured width matters for layout. A window frame can take up additional space outside the content area.
+
+
+<a id="reading-example-offset-gui"></a>
+
+### How can two panels share a window?
+
+The window has 320 pixels of content width. The panels need an eight-pixel gap.
+
+```lmx
+totalWidth :int 320
+gap :int 8
+return: (totalWidth - gap) / 2
+```
+
+Each panel receives 156 pixels. To give any odd pixel to the second panel, subtract the gap and the first panel’s width from the total. Applying the same calculation to height [stacks the panels](../read.html?doc=html/commander.en.md&lang=en#portrait).
+
+Full example: [reading\_offsets.lm2](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Freading_offsets.lm2&lang=en#line-79).
+
+<a id="reading-figure-7"></a>
+
+![Two panels and a gap](images/gui-7.en.svg)
+
+The first panel occupies columns 0–155. The second begins after the gap at 156–163. Its last column is 319.
 
 ## Actions need feedback
 
@@ -6117,6 +6152,10 @@ Sources, translations and rights
 
 5. GLFW — Input guide, Text input — [Keys and…](https://www.glfw.org/docs/latest/input_guide.html#:~:text=Keys%20and%20characters%20do%20not%20map%201%3A1.).
 
+<a id="reading-source-6"></a>
+
+6. GTK — Widget.get\_width — [Returns the…](https://docs.gtk.org/gtk4/method.Widget.get_width.html#:~:text=Returns%20the%20content%20width%20of%20the%20widget.).
+
 <details>
 <summary>Related materials (2182)</summary>
 
@@ -8313,5 +8352,7 @@ rxi: [MicroUI](https://github.com/rxi/microui). [Source terms](https://github.co
 GLFW contributors: [GLFW — Character callback](https://www.glfw.org/docs/latest/group__input.html).
 
 GLFW contributors: [GLFW — Input guide, Text input](https://www.glfw.org/docs/latest/input_guide.html). [Source terms](https://www.glfw.org/license.html).
+
+GTK developers: [GTK — Widget.get\_width](https://docs.gtk.org/gtk4/method.Widget.get_width.html). [Source terms](https://docs.gtk.org/gtk4/).
 
 This page's text, translations and illustrations were created for LMX and are available under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). When redistributing, credit this page, link the licence and identify your changes.

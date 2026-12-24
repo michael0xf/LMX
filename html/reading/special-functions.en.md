@@ -32,11 +32,13 @@ Branches represent distinct families; the problem determines the choice, not sim
 
 <a id="reading-quote-1"></a>
 
-A recognized name collects a function that recurs across significant mathematical or physical problems.
+How do we recognize the same special function in formulas from different fields?
 
 > established names and notations due to their importance
 
 [established names and notations due to their importance…](https://en.wikipedia.org/w/index.php?title=Special_functions&oldid=1373742460#mw-content-text).
+
+For example, B(2, 3) denotes a value of the beta function. [Integrating](../read.html?doc=html/reading/integration.en.md&lang=en#reading-content) x(1 − x)² from 0 to 1 gives that value, 1/12.
 
 
 ## One function, several evaluation methods
@@ -66,6 +68,8 @@ These functions often connect a differential equation with an integral represent
 > appear as solutions of differential equations or integrals of elementary functions
 
 [appear as solutions of differential equations or integrals…](https://en.wikipedia.org/w/index.php?title=Special_functions&oldid=1373742460#Tables_of_special_functions).
+
+The upper limit of an [integral](../read.html?doc=html/reading/integration.en.md&lang=en#reading-content) can vary. For example, integrating exp(−t²) with respect to t from 0 to x and multiplying by 2/√π defines the error function erf(x). At x = 0 the limits coincide, so erf(0) = 0.
 
 
 <a id="reading-quote-4"></a>

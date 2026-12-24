@@ -1,6 +1,6 @@
 include: "<stddef.h>"
 
-# e107: example 108 (LMX_semantics.en.md:2239); example 109 (LMX_semantics.en.md:2256)
+# e107: example 108 (LMX_semantics.en.md:2278); example 109 (LMX_semantics.en.md:2295)
 include: "<math.h>"
 
 math:

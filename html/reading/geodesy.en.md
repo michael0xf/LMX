@@ -116,11 +116,13 @@ The arc follows an illustrative Earth surface; a straight chord through the inte
 
 <a id="reading-quote-1"></a>
 
-Earth’s curved reference surface changes the meaning of a shortest route.
+Which path measures distance when travel is restricted to the surface?
 
 > the shortest path between two points on a curved surface
 
 [the shortest path between two points on a…](https://en.wikipedia.org/w/index.php?title=Geodesics_on_an_ellipsoid&oldid=1390220213#mw-content-text).
+
+On a sphere of radius 10 cm, the surface path from a pole to the equator spans a quarter circle, 5π cm. The [straight segment](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en#reading-content) between the same points is 10√2 cm long and passes through the sphere.
 
 
 <a id="reading-quote-4"></a>
@@ -157,6 +159,8 @@ A spherical model simplifies routes, while flattening changes their geometry.
 > the geodesics are great circles
 
 [the geodesics are great circles…](https://en.wikipedia.org/w/index.php?title=Geodesics_on_an_ellipsoid&oldid=1390220213#mw-content-text).
+
+The plane of the equator passes through the center of the sphere. The plane of the 60° north parallel passes above it. Of these two circles, only the equator is a geodesic.
 
 
 <a id="reading-quote-3"></a>

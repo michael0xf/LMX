@@ -222,11 +222,13 @@ An identifier connects a spatial shape to its descriptive record.
 
 <a id="reading-quote-1"></a>
 
-A GIS combines data handling with tools and practices for reasoning about places.
+What can a geographic information system do?
 
 > store, manage, analyze, edit, output, and visualize geographic data
 
 [store, manage, analyze, edit, output, and visualize geographic…](https://en.wikipedia.org/w/index.php?title=Geographic_information_system&oldid=1389605085#mw-content-text).
+
+Suppose each stop on a map has coordinates and a route count. First [find the stops](../read.html?doc=html/reading/spatial-index.en.md&lang=en#reading-content) within 500 m of home. Then keep those served by at least three routes.
 
 
 ## Understanding what coordinates mean

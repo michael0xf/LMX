@@ -281,11 +281,13 @@ The broker matches a publication topic against interested clients’ subscriptio
 
 <a id="reading-quote-1"></a>
 
-Its messaging model suits constrained participants without requiring each publisher to address every recipient.
+Which devices particularly benefit from keeping traffic small?
 
 > devices with resource constraints or limited network bandwidth
 
 [devices with resource constraints or limited network bandwidth…](https://en.wikipedia.org/wiki/MQTT#:~:text=MQTT%20is%20a%20lightweight%2C%20publish%E2%80%93subscribe).
+
+A sensor reports once a minute. Cutting ten bytes from each [message](../read.html?doc=html/reading/binary-messages.en.md&lang=en#reading-content) saves 14,400 bytes over 1,440 reports per day. Connection setup is a separate cost.
 
 
 ## Delivery and the last known state
@@ -311,6 +313,8 @@ A participant can publish measurements and subscribe to commands, but each publi
 > Each client can both produce and receive data
 
 [Each client can both produce and receive data…](https://en.wikipedia.org/wiki/MQTT#:~:text=Each%20client%20can%20both%20produce%20and%20receive%20data).
+
+A greenhouse controller publishes the temperature and receives a desired setpoint. A single client can use separate topics for the two messages.
 
 
 ## What remains after disconnection

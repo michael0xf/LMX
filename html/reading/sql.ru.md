@@ -400,7 +400,7 @@
 
 Relational database организует данные в таблицы: row — одна строка записи, column — её именованное поле. Query, запрос, выбирает нужные строки и столбцы по условиям. Например, можно попросить имена всех спутников, чей радиус больше заданного числа.
 
-Database engine — часть системы, выполняющая запросы, — выбирает способ поиска. Index, вспомогательная поисковая структура, может сократить просмотр данных, но занимает место и обновляется при записи. Цитаты ниже описывают именно это разделение: программа называет нужный результат, а engine решает, как его получить.
+Database engine — часть системы, выполняющая запросы, — выбирает способ поиска. Index, вспомогательная поисковая структура, может сократить просмотр данных, но занимает место и обновляется при записи. Один запрос может охватывать сразу множество записей.
 
 Попросим [подготовить запрос](../read.html?doc=html/operators/db-sql.ru.md&lang=ru#purpose-statements) `SELECT name FROM moons LIMIT 1`. Что означает «первая» строка, если подходят несколько, а порядок мы не указали? В документации SQLite есть уточнение для результатов из нескольких строк без `ORDER BY`.
 
@@ -432,16 +432,24 @@ Database engine — часть системы, выполняющая запро
 
 <a id="reading-quote-1"></a>
 
-> Structured Query Language, или SQL, произносимый как S-Q-L либо «sequel», — domain-specific language для управления данными, особенно в relational database management system, RDBMS. Он особенно полезен при работе со structured data, то есть данными, включающими отношения между entities и variables.
+Для чего служит SQL?
 
-перевод [Structured Query Language, или SQL, произносимый как S-Q-L…](https://en.wikipedia.org/wiki/SQL#:~:text=Structured%20Query%20Language%20%28SQL%29).
+> используется для управления данными, особенно в реляционной системе управления базами данных
+
+перевод [используется для управления данными, особенно в реляционной системе…](https://en.wikipedia.org/wiki/SQL#:~:text=Structured%20Query%20Language%20%28SQL%29).
+
+В одной таблице хранятся заказы, в другой — строки каждого заказа. Общий номер связывает записи. Чтобы получить итог по заказу, достаточно отобрать нужные строки и сложить суммы. Сравните [расчёт по ячейкам](../read.html?doc=html/reading/spreadsheets.ru.md&lang=ru#reading-content).
 
 
 <a id="reading-quote-2"></a>
 
-> Появившийся в 1970-х SQL предложил два основных преимущества перед более ранними read–write APIs вроде ISAM и VSAM. Во-первых, он ввёл доступ ко многим records одной командой. Во-вторых, устранил необходимость указывать, как добраться до record — например, с index или без него.
+В чём преимущество работы с множеством записей?
 
-перевод [Появившийся в 1970-х SQL предложил два основных преимущества…](https://en.wikipedia.org/wiki/SQL#:~:text=Introduced%20in%20the%201970s%2C%20SQL%20offered%20two%20main%20advantages).
+> обращение ко многим записям одной командой
+
+перевод [обращение ко многим записям одной командой…](https://en.wikipedia.org/wiki/SQL#:~:text=Introduced%20in%20the%201970s%2C%20SQL%20offered%20two%20main%20advantages).
+
+Чтобы выбрать заказы за май, указывают границы дат. Если завтра в таблице появится ещё один майский заказ, тот же запрос найдёт и его.
 
 
 <a id="reading-quote-5"></a>
@@ -452,6 +460,36 @@ Database engine — часть системы, выполняющая запро
 
 Чтобы найти самый большой спутник, запишем `SELECT name FROM moons ORDER BY radius DESC, name ASC LIMIT 1`. Сначала идёт наибольший радиус. Если радиусы равны, выбираем первое имя в порядке сравнения текста. В [сортировке массива](../read.html?doc=html/operators/seq.ru.md&lang=ru#purpose-sorting) такое же правило понадобится при равенстве двух ключей.
 
+
+<a id="reading-quote-6"></a>
+
+> сколько раз X отличен от NULL
+
+перевод [сколько раз…](https://www.sqlite.org/lang_aggfunc.html#:~:text=the%20number%20of%20times%20that%20X%20is%20not%20NULL).
+
+SQLite обозначает отсутствие значения словом NULL. Когда считают значения столбца, пропуски исключают. При подсчёте самих строк сохраняются все три.
+
+
+<a id="reading-example-offset-sql"></a>
+
+### Сколько измерений получено?
+
+Для трёх показаний запишем признак наличия. Единица означает, что показание есть, включая измеренный ноль. Отсутствующему показанию соответствует нулевой признак.
+
+```lmx
+present :[]int [1 0 1]
+return: present[0] + present[1] + present[2]
+```
+
+Есть два измерения. Для среднего значения сумму надо разделить на два. Так же обрабатываются пропуски в [научных данных](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru#reading-content).
+
+Полный пример: [reading\_offsets.lm2](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Freading_offsets.lm2&lang=ru#line-56).
+
+<a id="reading-figure-7"></a>
+
+![Нулевое и отсутствующее показания](images/sql-7.ru.svg)
+
+Под измеренным нулём стоит единица. Только под отсутствующим показанием NULL стоит нуль. Среднее равно `(0 + 8) / 2 = 4`.
 
 ## Несколько изменений как одна работа
 
@@ -1898,11 +1936,11 @@ db.sql\sqlite3\step(stmt)
 
 <a id="reading-source-1"></a>
 
-1. SQL — перевод [Structured Query Language, или SQL, произносимый как S-Q-L…](https://en.wikipedia.org/wiki/SQL#:~:text=Structured%20Query%20Language%20%28SQL%29).
+1. SQL — перевод [используется для управления данными, особенно в реляционной системе…](https://en.wikipedia.org/wiki/SQL#:~:text=Structured%20Query%20Language%20%28SQL%29).
 
 <a id="reading-source-2"></a>
 
-2. SQL — перевод [Появившийся в 1970-х SQL предложил два основных преимущества…](https://en.wikipedia.org/wiki/SQL#:~:text=Introduced%20in%20the%201970s%2C%20SQL%20offered%20two%20main%20advantages).
+2. SQL — перевод [обращение ко многим записям одной командой…](https://en.wikipedia.org/wiki/SQL#:~:text=Introduced%20in%20the%201970s%2C%20SQL%20offered%20two%20main%20advantages).
 
 <a id="reading-source-3"></a>
 
@@ -1915,6 +1953,10 @@ db.sql\sqlite3\step(stmt)
 <a id="reading-source-5"></a>
 
 5. SQLite — SELECT, The ORDER BY clause — перевод [порядок возврата…](https://www.sqlite.org/lang_select.html#:~:text=the%20order%20in%20which%20the%20rows%20are%20returned%20is%20undefined.).
+
+<a id="reading-source-6"></a>
+
+6. SQLite — Aggregate Functions — перевод [сколько раз…](https://www.sqlite.org/lang_aggfunc.html#:~:text=the%20number%20of%20times%20that%20X%20is%20not%20NULL).
 
 <details>
 <summary>Связанные материалы (339)</summary>
@@ -2269,5 +2311,7 @@ SQLite authors: [SQLite — Transactions](https://www.sqlite.org/lang_transactio
 SQLite authors: [SQLite — Binding Values To Prepared Statements](https://www.sqlite.org/c3ref/bind_blob.html). [Условия источника](https://www.sqlite.org/copyright.html).
 
 SQLite: [SQLite — SELECT, The ORDER BY clause](https://www.sqlite.org/lang_select.html). [Public domain](https://www.sqlite.org/copyright.html).
+
+SQLite developers: [SQLite — Aggregate Functions](https://www.sqlite.org/lang_aggfunc.html). [Условия источника](https://www.sqlite.org/copyright.html).
 
 текст, переводы и рисунки этой страницы созданы для проекта LMX и доступны по [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). При распространении указывайте эту страницу, лицензию и собственные изменения.

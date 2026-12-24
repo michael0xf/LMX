@@ -2231,7 +2231,7 @@
 
 Event — сообщение о произошедшем действии — приходит окну. Программа определяет получателя, меняет состояние и обновляет изображение. Координаты pointer, экранного указателя, нажатая клавиша и введённый текст сообщают разные вещи. Key event говорит о нажатии или отпускании клавиши; text input — о получившемся тексте с учётом раскладки и способа ввода. Для «é» может понадобиться несколько действий, поэтому одна клавиша не равна одной букве. Focus означает, что конкретный control выбран получателем клавиатурного ввода.
 
-Видимые знаки тоже выполняют разные роли. Icon — маленькое изображение действия или объекта; indicator показывает состояние, например ход загрузки. Secondary notation в следующей цитате означает дополнительные визуальные подсказки, такие как цвет или расположение. Они помогают прочитать экран, но само действие по-прежнему определяется состоянием программы.
+Видимые знаки тоже выполняют разные роли. Icon — маленькое изображение действия или объекта; indicator показывает состояние, например ход загрузки. Дополнительные признаки, например цвет или расположение кнопки, помогают найти команду. Они помогают прочитать экран, но само действие по-прежнему определяется состоянием программы.
 
 <a id="reading-connection-events-async"></a>
 
@@ -2249,9 +2249,13 @@ Event — сообщение о произошедшем действии — п
 
 <a id="reading-quote-1"></a>
 
-> Graphical user interface, или GUI, — форма user interface, позволяющая взаимодействовать с электронными устройствами через графические icons и визуальные indicators, например secondary notation. Во многих приложениях GUI используется вместо text-based UI, основанного на вводимых названиях команд или текстовой навигации.
+Как пользователь обращается к программе с графическим интерфейсом?
 
-перевод [Graphical user interface, или GUI, — форма user…](https://en.wikipedia.org/w/index.php?title=Graphical_user_interface&oldid=1391448599#mw-content-text).
+> с помощью графических значков и визуальных индикаторов
+
+перевод [с помощью графических значков и визуальных индикаторов…](https://en.wikipedia.org/w/index.php?title=Graphical_user_interface&oldid=1391448599#mw-content-text).
+
+В [Commander](../commander.ru.md#bookmarks) надпись «Закладка» обозначает действие. Звёздочка рядом показывает, что текущий путь уже сохранён.
 
 
 ## Два способа описать элементы
@@ -2272,10 +2276,45 @@ Event — сообщение о произошедшем действии — п
 
 <a id="reading-quote-2"></a>
 
-> Действия в GUI обычно выполняются непосредственным манипулированием графическими элементами. Помимо компьютеров, GUI применяются во многих карманных устройствах: MP3 players, portable media players, игровых устройствах, smartphones, а также небольших бытовых, офисных и промышленных controls.
+Как называется способ работы, при котором пользователь действует прямо на видимый объект?
 
-перевод [Действия в GUI обычно выполняются непосредственным манипулированием графическими…](https://en.wikipedia.org/w/index.php?title=Graphical_user_interface&oldid=1391448599#mw-content-text).
+> непосредственное управление графическими элементами
 
+перевод [непосредственное управление графическими элементами…](https://en.wikipedia.org/w/index.php?title=Graphical_user_interface&oldid=1391448599#mw-content-text).
+
+Растянем правую границу окна с отметки 420 до 500. Если левый край остался на отметке 100, ширина изменится с 320 до 400 пикселей.
+
+
+<a id="reading-quote-6"></a>
+
+> Возвращает ширину области содержимого элемента.
+
+перевод [Возвращает ширину…](https://docs.gtk.org/gtk4/method.Widget.get_width.html#:~:text=Returns%20the%20content%20width%20of%20the%20widget.).
+
+При разметке важно, какую именно ширину измерили. Рамка вокруг окна может занимать дополнительное место за пределами области содержимого.
+
+
+<a id="reading-example-offset-gui"></a>
+
+### Как разделить окно между двумя панелями?
+
+Для содержимого окна доступны 320 пикселей. Между панелями нужен промежуток в 8 пикселей.
+
+```lmx
+totalWidth :int 320
+gap :int 8
+return: (totalWidth - gap) / 2
+```
+
+На каждую панель приходится 156 пикселей. При нечётном остатке можно отдать лишний пиксель второй панели, вычтя из общей ширины промежуток и ширину первой. Аналогичный расчёт по высоте даёт [вертикальное расположение](../read.html?doc=html/commander.ru.md&lang=ru#portrait).
+
+Полный пример: [reading\_offsets.lm2](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Freading_offsets.lm2&lang=ru#line-79).
+
+<a id="reading-figure-7"></a>
+
+![Две панели и промежуток](images/gui-7.ru.svg)
+
+Первая панель занимает столбцы 0–155. За промежутком 156–163 начинается вторая панель. Её последний столбец имеет номер 319.
 
 ## Как показать пользователю, что команда принята
 
@@ -6095,11 +6134,11 @@ Standard\assert(ui.tinyfiledialogs\tinyfd_setGlobalInt("tinyfd_forceConsole" ori
 
 <a id="reading-source-1"></a>
 
-1. Graphical user interface — перевод [Graphical user interface, или GUI, — форма user…](https://en.wikipedia.org/w/index.php?title=Graphical_user_interface&oldid=1391448599#mw-content-text).
+1. Graphical user interface — перевод [с помощью графических значков и визуальных индикаторов…](https://en.wikipedia.org/w/index.php?title=Graphical_user_interface&oldid=1391448599#mw-content-text).
 
 <a id="reading-source-2"></a>
 
-2. Graphical user interface — перевод [Действия в GUI обычно выполняются непосредственным манипулированием графическими…](https://en.wikipedia.org/w/index.php?title=Graphical_user_interface&oldid=1391448599#mw-content-text).
+2. Graphical user interface — перевод [непосредственное управление графическими элементами…](https://en.wikipedia.org/w/index.php?title=Graphical_user_interface&oldid=1391448599#mw-content-text).
 
 <a id="reading-source-3"></a>
 
@@ -6112,6 +6151,10 @@ Standard\assert(ui.tinyfiledialogs\tinyfd_setGlobalInt("tinyfd_forceConsole" ori
 <a id="reading-source-5"></a>
 
 5. GLFW — Input guide, Text input — перевод [Клавиши и…](https://www.glfw.org/docs/latest/input_guide.html#:~:text=Keys%20and%20characters%20do%20not%20map%201%3A1.).
+
+<a id="reading-source-6"></a>
+
+6. GTK — Widget.get\_width — перевод [Возвращает ширину…](https://docs.gtk.org/gtk4/method.Widget.get_width.html#:~:text=Returns%20the%20content%20width%20of%20the%20widget.).
 
 <details>
 <summary>Связанные материалы (2182)</summary>
@@ -8309,5 +8352,7 @@ rxi: [MicroUI](https://github.com/rxi/microui). [Условия источник
 GLFW contributors: [GLFW — Character callback](https://www.glfw.org/docs/latest/group__input.html).
 
 GLFW contributors: [GLFW — Input guide, Text input](https://www.glfw.org/docs/latest/input_guide.html). [Условия источника](https://www.glfw.org/license.html).
+
+GTK developers: [GTK — Widget.get\_width](https://docs.gtk.org/gtk4/method.Widget.get_width.html). [Условия источника](https://docs.gtk.org/gtk4/).
 
 текст, переводы и рисунки этой страницы созданы для проекта LMX и доступны по [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). При распространении указывайте эту страницу, лицензию и собственные изменения.

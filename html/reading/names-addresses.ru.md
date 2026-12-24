@@ -136,9 +136,13 @@ Domain name — имя в иерархии DNS: его части разделе
 
 <a id="reading-quote-1"></a>
 
-> Domain Name System, или DNS, — иерархическая распределённая name service, предоставляющая систему имён для компьютеров, services и других ресурсов Internet и иных IP networks. Она связывает разные сведения с domain names, то есть identification strings, назначенными соответствующим entities.
+Как организована служба DNS?
 
-перевод [Domain Name System, или DNS, — иерархическая распределённая…](https://en.wikipedia.org/wiki/Domain_Name_System#:~:text=The%20Domain%20Name%20System%20%28DNS%29%20is%20a%20hierarchical%20and%20distributed).
+> иерархическая распределённая служба имён
+
+перевод [иерархическая распределённая служба имён…](https://en.wikipedia.org/wiki/Domain_Name_System#:~:text=The%20Domain%20Name%20System%20%28DNS%29%20is%20a%20hierarchical%20and%20distributed).
+
+В адресах `https://example.org/a` и `https://example.org/b` имя узла одно. Пути `/a` и `/b` различит сервер, получив [запрос HTTP](http.ru.md#reading-content).
 
 
 ## Почему ответ не всегда приходится искать заново
@@ -159,9 +163,13 @@ TTL ограничивает повторное использование от�
 
 <a id="reading-quote-2"></a>
 
-> DNS делегирует назначение domain names и их связывание с Internet resources, определяя authoritative name servers для каждого domain. Network administrators могут передавать управление subdomains своей области другим name servers. Этот механизм предоставляет distributed и fault-tolerant service и создан, чтобы избежать единственной большой центральной database.
+Почему служба DNS распределена между многими узлами?
 
-перевод [DNS делегирует назначение domain names и их связывание…](https://en.wikipedia.org/wiki/Domain_Name_System#:~:text=The%20Domain%20Name%20System%20delegates%20the%20responsibility).
+> спроектирована так, чтобы обойтись без единой большой централизованной базы данных
+
+перевод [спроектирована так, чтобы обойтись без единой большой централизованной…](https://en.wikipedia.org/wiki/Domain_Name_System#:~:text=The%20Domain%20Name%20System%20delegates%20the%20responsibility).
+
+Владелец домена может передать обслуживание поддомена другой организации. Для этого в родительской зоне указывают серверы имён поддомена.
 
 
 ## Как найти соседнее устройство
@@ -898,11 +906,11 @@ Context готов до вызова: completion может произойти �
 
 <a id="reading-source-1"></a>
 
-1. Domain Name System — перевод [Domain Name System, или DNS, — иерархическая распределённая…](https://en.wikipedia.org/wiki/Domain_Name_System#:~:text=The%20Domain%20Name%20System%20%28DNS%29%20is%20a%20hierarchical%20and%20distributed).
+1. Domain Name System — перевод [иерархическая распределённая служба имён…](https://en.wikipedia.org/wiki/Domain_Name_System#:~:text=The%20Domain%20Name%20System%20%28DNS%29%20is%20a%20hierarchical%20and%20distributed).
 
 <a id="reading-source-2"></a>
 
-2. Domain Name System — перевод [DNS делегирует назначение domain names и их связывание…](https://en.wikipedia.org/wiki/Domain_Name_System#:~:text=The%20Domain%20Name%20System%20delegates%20the%20responsibility).
+2. Domain Name System — перевод [спроектирована так, чтобы обойтись без единой большой централизованной…](https://en.wikipedia.org/wiki/Domain_Name_System#:~:text=The%20Domain%20Name%20System%20delegates%20the%20responsibility).
 
 <a id="reading-source-3"></a>
 

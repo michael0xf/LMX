@@ -1,0 +1,12 @@
+document:
+    title: "LMX Commander"
+    item:
+        key: "view"
+        caption: "F3"
+        payload:
+            text: "F3 — Просмотр файла в другой панели."
+    item:
+        key: "copy"
+        caption: "F5"
+        payload:
+            text: "F5 — Копирование в каталог другой панели."

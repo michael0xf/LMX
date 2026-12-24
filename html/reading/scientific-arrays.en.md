@@ -90,7 +90,7 @@ A million temperature readings reveal little without location, time and units. A
 
 An array is an ordered collection of elements and can have several dimensions, or axes: time, altitude, latitude and longitude. Coordinates select an observation along these axes. Metadata, information about the data, describes units, provenance and missing values, observations that are absent.
 
-HDF5 and netCDF are formats and libraries for storing such collections. HDF5 organises datasets into named groups and can attach attributes, named descriptions. The format preserves structure, while the dataset’s author must still explain what each axis means. See [the HDF5 dataset description](https://support.hdfgroup.org/documentation/hdf5/latest/_h5_d__u_g.html). The passage below concerns the broader HDF family and mentions `vgroups`, a grouping mechanism in an earlier format; HDF5 uses groups here.
+HDF5 and netCDF are formats and libraries for storing such collections. HDF5 organises datasets into named groups and can attach attributes, named descriptions. The format preserves structure, while the dataset’s author must still explain what each axis means. See [the HDF5 dataset description](https://support.hdfgroup.org/documentation/hdf5/latest/_h5_d__u_g.html). For instance, one group can hold a particular instrument’s data alongside its settings.
 
 <a id="reading-connection-spreadsheets"></a>
 
@@ -122,6 +122,39 @@ Self-description preserves structural information alongside data, rather than re
 
 [One HDF file can hold a mix of…](https://en.wikipedia.org/wiki/Hierarchical_Data_Format#:~:text=HDF%20is%20self-describing%2C%20allowing%20an%20application%20to%20interpret).
 
+A satellite image can keep a matrix of [brightness values](../read.html?doc=html/reading/pixels.en.md&lang=en#reading-content) beside a table of acquisition times for each row. Matching row numbers identify the time of any measurement.
+
+
+<a id="reading-quote-4"></a>
+
+> bytes to step in each dimension
+
+[bytes to…](https://numpy.org/doc/stable/reference/generated/numpy.ndarray.strides.html#:~:text=bytes%20to%20step%20in%20each%20dimension).
+
+A stride measures one step along a particular axis. Two strides and an origin locate any element in a rectangular layer.
+
+
+<a id="reading-example-offset-scientific-arrays"></a>
+
+### Where is the last observation in the layer?
+
+One layer holds two rows of three observations. Each occupies four bytes. Rows follow each other without gaps. Find the third column of the second row.
+
+```lmx
+rowStep :int 12
+columnStep :int 4
+return: rowStep + 2 * columnStep
+```
+
+The second row begins 12 bytes into the layer. Two more columns add 8. The last value occupies bytes 20–23. A [padded image](../read.html?doc=html/reading/pixels.en.md&lang=en#reading-content) may have a larger row stride.
+
+Full example: [reading\_offsets.lm2](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Freading_offsets.lm2&lang=en#line-29).
+
+<a id="reading-figure-7"></a>
+
+![Offsets within a 2 × 3 layer](images/scientific-arrays-7.en.svg)
+
+Each cell shows the offset of the observation’s first byte. Moving right adds 4. Moving down adds 12.
 
 ## Why a large array is divided into chunks
 
@@ -150,6 +183,8 @@ Groups organise related datasets, while attached attributes carry descriptions n
 > Metadata is stored in the form of user-defined, named attributes
 
 [Metadata is stored in the form of user-defined…](https://en.wikipedia.org/wiki/Hierarchical_Data_Format#:~:text=This%20results%20in%20a%20truly%20hierarchical%2C%20filesystem-like%20data%20format.).
+
+A temperature array might have a `units` attribute. Without it the number 18 alone cannot tell us whether the measurement is in degrees Celsius.
 
 
 ## An absent value is information too
@@ -5527,6 +5562,10 @@ Sources, translations and rights
 
 3. netCDF-C — Variables — [Variables hold multi-dimensional arrays of data…](https://docs.unidata.ucar.edu/netcdf-c/current/group__variables.html#:~:text=Variables%20hold%20multi-dimensional%20arrays%20of%20data.).
 
+<a id="reading-source-4"></a>
+
+4. NumPy — ndarray.strides — [bytes to…](https://numpy.org/doc/stable/reference/generated/numpy.ndarray.strides.html#:~:text=bytes%20to%20step%20in%20each%20dimension).
+
 <details>
 <summary>Related materials (17)</summary>
 
@@ -5554,5 +5593,7 @@ Sources, translations and rights
 Wikipedia contributors: [Hierarchical Data Format — contributors and revision history](https://en.wikipedia.org/wiki/Hierarchical_Data_Format?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 Unidata netCDF contributors: [netCDF-C — Variables](https://docs.unidata.ucar.edu/netcdf-c/current/group__variables.html). [Source terms](https://docs.unidata.ucar.edu/netcdf-c/current/group__variables.html).
+
+NumPy Developers: [NumPy — ndarray.strides](https://numpy.org/doc/stable/reference/generated/numpy.ndarray.strides.html). [Source terms](https://numpy.org/doc/stable/license.html).
 
 This page's text, translations and illustrations were created for LMX and are available under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). When redistributing, credit this page, link the licence and identify your changes.

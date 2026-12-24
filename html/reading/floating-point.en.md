@@ -422,11 +422,13 @@ Fields describe sign, scale and significant digits; exact widths depend on the f
 
 <a id="reading-quote-1"></a>
 
-The representation separates significant digits from the scale applied to them.
+How does a floating-point representation scale the significand using the base of the number system?
 
 > multiplied by an integer power of that base
 
 [multiplied by an integer power of that base…](https://en.wikipedia.org/w/index.php?title=Floating-point_arithmetic&oldid=1389092432#mw-content-text).
+
+In decimal notation, 3.75 × 10² = 375 and 3.75 × 10⁻² = 0.0375. The significand stays the same. Only the [exponent](../read.html?doc=html/reading/elementary-functions.en.md&lang=en#reading-content) changes.
 
 
 ## When a result falls between marks
@@ -456,6 +458,8 @@ Finite representation introduces rounding into ordinary arithmetic operations.
 > rounding any result that is not a floating-point number itself
 
 [rounding any result that is not a floating-point…](https://en.wikipedia.org/w/index.php?title=Floating-point_arithmetic&oldid=1389092432#mw-content-text).
+
+Allow five significant decimal digits. Both 12.345 and 1.0001 fit exactly. Their sum, 13.3451, needs six digits. Rounding to the nearest representable value gives 13.345.
 
 
 <a id="reading-quote-3"></a>

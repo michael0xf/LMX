@@ -37,32 +37,26 @@ A Message owns an isolated graph; an executing Message is called a Thread. Posta
 <a id="operator-reply"></a>
 ### Two paths for a single request
 
-Ask another worker to add [three numbers](basic.en.md#operator-loop). The outgoing request carries 3, 5 and 7. The reply carries one number, 15. In Python we can use two [queues](../reading/arrays-lists.en.md#reading-content), one for each direction.
+A worker must add [three numbers](basic.en.md#operator-loop). The request carries 3, 5 and 7. The reply carries their sum, 15.
 
 ![One queue carries 3, 5 and 7 to the worker. The other carries 15 back.](../figures/message-reply.en.svg)
 
-```python
-from queue import Queue
-from threading import Thread
+“Remove and return an item from the queue.” [Python reference, Queue.get](https://docs.python.org/3/library/queue.html#queue.Queue.get)
 
-requests = Queue()
-answers = Queue()
+The [queues](../reading/arrays-lists.en.md#reading-content) show the two directions of travel. The worker takes a job and sends the result back. One LMX `post` describes both parts. Suppose `worker` provides a `Sum\add` method with three integer arguments. The `Report\save` method on `client` takes one integer.
 
-def worker():
-    numbers = requests.get()
-    answers.put(sum(numbers))
-
-thread = Thread(target=worker)
-thread.start()
-requests.put((3, 5, 7))
-print(answers.get())
-thread.join()
+```lmx
+post:
+    ask:
+        worker\Sum\add(3 5 7)
+    answer:
+        client\Report\save
 ```
 
-The [description of `get`](https://docs.python.org/3/library/queue.html#queue.Queue.get) says “Remove and return an item from the queue.” One call takes a job and the other takes a reply. Each waits if its queue is empty.
+The `ask` entry supplies a call with all its arguments. The `answer` entry specifies a destination without parentheses. When the result arrives, `save` receives 15. Adding a second [reply destination](../LMX_semantics.en.md#thread-message-api) sends the result of a single addition to both.
 
-In LMX, [`ask` and `answer`](../LMX_semantics.en.md#thread-message-api) specify the call and the result destination. Waiting can have a deadline. If delivery fails before execution, `undelivered` handles the failure. If the reply deadline expires, `unanswered` runs. In the latter case, the recipient may already have done the work.
+A delivery failure before execution invokes `undelivered`. A [reply timeout](../reading/events-async.en.md#reading-example-events-async-timeout) invokes `unanswered`. The worker may already have completed the job. Take this into account when [retrying a request](../LMX_semantics_guide.en.md#post-transport).
 
-The queues illustrate the two directions of transfer. For the other parts of the model, see [who owns the graph](../LMX_semantics.en.md#one-owner-one-active-turn) and how [an event loop](../reading/events-async.en.md#reading-content) returns to waiting code.
+[Graph ownership](../LMX_semantics.en.md#one-owner-one-active-turn) · [One turn of the event loop](../reading/events-async.en.md#reading-example-events-async-turn)
 
 [All operator groups](../operators.en.md)

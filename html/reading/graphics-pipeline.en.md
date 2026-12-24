@@ -1756,7 +1756,7 @@ A scene file stores object coordinates, while a screen needs the colours of pixe
 
 A vertex, plural vertices, is a point used to describe a model’s surface. Its initial coordinates are local, measured relative to the model itself. A transform changes coordinates to place the model in world space, the scene’s shared coordinate system. A view describes the camera’s viewpoint, and a projection maps visible space towards the image plane. Later, rasterization matches this geometry to the screen grid; in the diagram it marks the transition from shapes to covered positions.
 
-Their order matters. Rotating an object about the origin and then translating it places it differently from doing the same operations in reverse. Later, a shader—a small program for a graphics stage—may perform such calculations for each vertex. The article’s description of a graphics pipeline now has a concrete starting point: local points become geometry seen by a camera.
+Their order matters. Rotating an object about the origin and then translating it places it differently from doing the same operations in reverse. Later, a shader—a small program for a graphics stage—may perform such calculations for each vertex. These transformations express the positions of the points relative to the camera.
 
 <a id="reading-connection-vectors-transforms"></a>
 
@@ -1770,18 +1770,20 @@ This shows the broad order; real interfaces include additional and programmable 
 
 <a id="reading-quote-1"></a>
 
-A pipeline connects scene descriptions to the image that a display can present.
+How is a graphics pipeline described?
 
 > a series of procedures for transforming
 
 [a series of procedures for transforming…](https://en.wikipedia.org/w/index.php?title=Graphics_pipeline&oldid=1376643590#mw-content-text).
+
+Two vertices can project to the same point. Depth tells us which one lies closer to the viewer. This is why a renderer keeps some distance information when it maps [spatial coordinates](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en#reading-content) to the screen.
 
 
 ## From triangles to fragments
 
 Clipping removes geometry outside the permitted boundaries. Rasterization matches the remaining triangles, the surface’s three-sided pieces, to the screen grid and produces fragments. A fragment is a candidate contribution to the image, with a position, depth and other data; it is not yet the final pixel. A fragment shader computes colour and other outputs for these candidates.
 
-A depth test compares new and stored depth, while blending combines a new colour with the accumulated one. As one piece passes through these stages, another may be at an earlier stage. This overlap explains “pipeline” in the next quotation: logical order remains, but hardware need not process the entire scene one stage at a time.
+A depth test compares new and stored depth, while blending combines a new colour with the accumulated one. As one piece passes through these stages, another may be at an earlier stage. The term pipeline describes this overlap. While one stage works on the next batch, another can process the previous one.
 
 <a id="reading-connection-sprites"></a>
 
@@ -1804,6 +1806,8 @@ Pipeline stages describe logical order without implying that all hardware work m
 > the individual steps of the pipeline often run in parallel
 
 [the individual steps of the pipeline often run…](https://en.wikipedia.org/w/index.php?title=Graphics_pipeline&oldid=1376643590#mw-content-text).
+
+While the device computes pixel colours for the first triangle, it can transform the vertices of the second. Each triangle still goes through the stages in order.
 
 
 ## Why scheduling matters

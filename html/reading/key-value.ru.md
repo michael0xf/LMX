@@ -310,9 +310,13 @@
 
 <a id="reading-quote-1"></a>
 
-> Key-value database, или key-value store, — data storage paradigm для хранения, получения и управления associative arrays, чаще называемыми dictionaries. Dictionary содержит коллекцию objects или records, которые, в свою очередь, имеют разные fields. Records сохраняются и извлекаются по key, однозначно определяющему запись и позволяющему найти её данные в database.
+Чем одну запись отличают от другой?
 
-перевод [Key-value database, или key-value store, — data storage…](https://en.wikipedia.org/wiki/Key%E2%80%93value_database#:~:text=A%20key-value%20database%2C%20or%20key-value%20store).
+> ключ, однозначно определяющий запись
+
+перевод [ключ, однозначно определяющий запись…](https://en.wikipedia.org/wiki/Key%E2%80%93value_database#:~:text=A%20key-value%20database%2C%20or%20key-value%20store).
+
+Два города могут называться одинаково. Если станциям выданы разные номера, по номеру станции можно получить последнее показание. Для [выборки всех станций](../read.html?doc=html/reading/sql.ru.md&lang=ru#reading-content) города понадобится ещё и связь между городом и номерами.
 
 
 ## Почему прочитать и записать недостаточно
@@ -337,9 +341,13 @@ Expiration — удаление после заданного срока — у�
 
 <a id="reading-quote-2"></a>
 
-> Key-value databases отличаются от relational databases. Последние заранее определяют структуру данных как таблицы с fields известных data types, что позволяет database применять optimizations. Напротив, key-value systems рассматривают value как непрозрачное для самой database и обычно поддерживают лишь простые операции: хранение, получение, обновление и удаление value по key.
+Кто должен знать внутреннее устройство записи?
 
-перевод [Key-value databases отличаются от relational databases. Последние заранее…](https://en.wikipedia.org/wiki/Key%E2%80%93value_database#:~:text=Key-value%20databases%20differ%20from%20the%20better%20known%20relational%20databases).
+> в системах «ключ — значение» содержимое значения скрыто от самой базы данных
+
+перевод [в системах «ключ — значение» содержимое значения скрыто…](https://en.wikipedia.org/wiki/Key%E2%80%93value_database#:~:text=Key-value%20databases%20differ%20from%20the%20better%20known%20relational%20databases).
+
+Пусть значение — почтовый адрес. База найдёт его по номеру клиента. Для поиска всех клиентов из одного города нужен ещё один способ доступа, например [индекс по городу](sql.ru.md#reading-content).
 
 
 ## Как найти сразу несколько записей
@@ -1111,11 +1119,11 @@ db.redis\hiredis\redisGetReply(connection @reply)
 
 <a id="reading-source-1"></a>
 
-1. Key–value database — перевод [Key-value database, или key-value store, — data storage…](https://en.wikipedia.org/wiki/Key%E2%80%93value_database#:~:text=A%20key-value%20database%2C%20or%20key-value%20store).
+1. Key–value database — перевод [ключ, однозначно определяющий запись…](https://en.wikipedia.org/wiki/Key%E2%80%93value_database#:~:text=A%20key-value%20database%2C%20or%20key-value%20store).
 
 <a id="reading-source-2"></a>
 
-2. Key–value database — перевод [Key-value databases отличаются от relational databases. Последние заранее…](https://en.wikipedia.org/wiki/Key%E2%80%93value_database#:~:text=Key-value%20databases%20differ%20from%20the%20better%20known%20relational%20databases).
+2. Key–value database — перевод [в системах «ключ — значение» содержимое значения скрыто…](https://en.wikipedia.org/wiki/Key%E2%80%93value_database#:~:text=Key-value%20databases%20differ%20from%20the%20better%20known%20relational%20databases).
 
 <a id="reading-source-3"></a>
 

@@ -469,6 +469,8 @@ Document structure can be queried selectively instead of always returning every 
 
 [MongoDB supports field, range query and regular-expression searches…](https://en.wikipedia.org/wiki/MongoDB#:~:text=MongoDB%20implements%20its%20own%20query%20language%20called%20Mongo%20Query%20Language).
 
+The unique number 17 identifies one record. The inclusive range 17 to 20 allows four numbers. Finding a title by its prefix calls for a [string pattern](patterns-parsing.en.md#reading-content).
+
 
 <a id="reading-quote-4"></a>
 
@@ -499,7 +501,7 @@ References reduce repeated shared information while adding accesses and coordina
 
 ## Copying data and distributing it serve different purposes
 
-A collection is a set of documents. Replication keeps copies of its data on several participants; each copy is a replica. Sharding distributes different portions of the set across shards, the participants storing those portions. In the passage below, the shard key is the chosen field or fields determining document placement.
+A collection is a set of documents. Replication keeps copies of its data on several participants; each copy is a replica. Sharding distributes different portions of the set across shards, the participants storing those portions. A shard key consists of one or more fields whose values determine the partition for a document.
 
 The diagram compares copies of one set with partitioning that set. These mechanisms can be combined, but neither makes every query inexpensive. An index, an additional lookup structure, and data placement affect how many records and participants must be read. Choose distribution together with expected queries.
 
@@ -520,6 +522,8 @@ The chosen shard key influences distribution, so scaling is tied to data and que
 > MongoDB scales horizontally using sharding.
 
 [MongoDB scales horizontally using sharding…](https://en.wikipedia.org/wiki/MongoDB#:~:text=MongoDB%20scales%20horizontally%20using%20sharding.).
+
+Sharding partitions the documents of one collection. Different servers can be responsible for different partitions.
 
 
 ## How to read results gradually

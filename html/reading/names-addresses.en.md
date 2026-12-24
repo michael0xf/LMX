@@ -142,6 +142,8 @@ DNS associates names with records of information, not solely one permanent addre
 
 [a hierarchical and distributed name service…](https://en.wikipedia.org/wiki/Domain_Name_System#:~:text=The%20Domain%20Name%20System%20%28DNS%29%20is%20a%20hierarchical%20and%20distributed).
 
+The addresses `https://example.org/a` and `https://example.org/b` share a host name. The server distinguishes `/a` from `/b` when it receives the [HTTP request](http.en.md#reading-content).
+
 
 ## Why an answer need not always be looked up again
 
@@ -166,6 +168,8 @@ Delegation distributes naming responsibility instead of putting every authoritat
 > designed to avoid a single large central database
 
 [designed to avoid a single large central database…](https://en.wikipedia.org/wiki/Domain_Name_System#:~:text=The%20Domain%20Name%20System%20delegates%20the%20responsibility).
+
+A domain owner can delegate a subdomain to another organisation. The parent zone identifies the subdomain’s name servers.
 
 
 ## How to find a nearby device

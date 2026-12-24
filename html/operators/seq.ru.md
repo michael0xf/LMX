@@ -5306,17 +5306,25 @@ Find:
 
 ![squares[2] выбирает 9. Срез от 2 до 5 без правой границы даёт 9, 16, 25.](../figures/seq-slice.ru.svg)
 
-В [учебнике Python](https://docs.python.org/3/tutorial/introduction.html#lists) тот же ряд квадратов служит примером выбора трёх последних чисел. Определение списка и выражение `squares[-3:]` взяты из учебника. Добавим вывод для проверки обеих границ.
+«Начальная граница всегда включается, а конечная всегда исключается». [Учебник Python, границы среза, перевод](https://docs.python.org/3/tutorial/introduction.html#text)
 
-```python
-squares = [1, 4, 9, 16, 25]
-print(squares[2])
-print(squares[2:5])
-print(squares[-3:])
+Для [среза](../../docs/spec/TERNARY_AND_SLICES.ru.md#slice-values) с шагом 1 число элементов равно разности границ, если правая граница не меньше левой. В нашем случае `5 − 2 = 3`. Просуммируем эти элементы, явно указав индекс начала и условие остановки.
+
+```lmx
+SumRange:
+    return: int
+    run:
+        squares :[]int [1 4 9 16 25]
+        i :int 2
+        total :int 0
+        while: i < 5
+            total += squares[i]
+            i += 1
+        return: total
 ```
 
-После 9 программа дважды печатает `[9, 16, 25]`. Добавьте в конец 36. Теперь только последняя строка сдвинет границу вместе с концом списка.
+`SumRange.run()` возвращает 50. Если добавить в массив 36, сумма останется прежней. Новый элемент получит индекс 5, при котором цикл уже окончен. Чтобы обработать все элементы без отдельного счётчика, используйте [цикл each](basic.ru.md#operator-loop).
 
-Как устроено [хранилище массива](../LMX_semantics.ru.md#array-capacity), когда полезны [список и очередь](../reading/arrays-lists.ru.md#reading-content) и как [пройти по всем элементам](basic.ru.md#operator-loop)?
+[Вместимость массива](../LMX_semantics.ru.md#array-capacity) · [Третий элемент](../reading/arrays-lists.ru.md#reading-example-measure-arrays-lists) · [Сумма в скользящем окне](../reading/filters.ru.md#reading-example-measure-filters)
 
 [Все группы операторов](../operators.ru.md)

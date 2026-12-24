@@ -276,7 +276,11 @@ class SubprocessTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(payload["server"]["backend"]["module"], "tools.lmx_dev.worker")
         self.assertIn("sourceChecks", payload)
         self.assertIn("codeSha256", payload["worker"])
-        self.assertIn("compilerWindow", payload)
+        # Runner.status mirrors the source pipeline and capacity of this machine.
+        source = payload["sourceChecks"]
+        self.assertIs(payload["pipelineBusy"], source.get("pipelineBusy", False))
+        self.assertEqual(payload["slots"], source.get("slots", {"unavailable": source.get("reason")}))
+        self.assertFalse(source["executesProgram"])
         self.assertFalse(payload["server"]["stale"])
         found = await self.call(process, "get_spec_rule", {"topic": "types.admission", "max_chars": 80000}, 3)
         exact = found["structuredContent"]

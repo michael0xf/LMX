@@ -1379,6 +1379,8 @@ Serialization and deserialization are opposite directions across the same repres
 
 [extracting a data structure from a series of…](https://en.wikipedia.org/wiki/Serialization#:~:text=This%20process%20of%20serializing%20an%20object%20is%20also%20called).
 
+A byte length at the start of a message tells the reader how much space to set aside for a string. Counting characters is a separate step that requires [decoding the text](unicode-text.en.md#reading-content).
+
 
 <a id="reading-quote-5"></a>
 
@@ -1391,7 +1393,9 @@ Let the length occupy two bytes, with the text immediately after it and no paddi
 
 ## Where knowledge of the fields lives
 
-A schema describes fields and their types in advance. Protocol Buffers connects that description to field numbers; MessagePack and CBOR (Concise Binary Object Representation) include type markers alongside values. BSON (Binary JSON) also retains document field names. The chosen format also specifies endianness, the byte order within a multibyte number; both sides must follow that rule. The next passage explains why a memory layout, the arrangement of fields and gaps on one machine, cannot simply become a universal format.
+The reader needs to locate each field and interpret its contents. A schema describes the fields and their types. Protocol Buffers uses the schema to associate a field number with its meaning. MessagePack and CBOR (Concise Binary Object Representation) put a type marker beside the value. BSON (Binary JSON) also stores the [document’s](../read.html?doc=html/reading/json.en.md&lang=en#reading-content) field names.
+
+Memory layout, the arrangement of fields in memory, may depend on one machine’s alignment rules. Exchanging data requires common rules for both ends. One of them specifies endianness, the order of bytes in a multi-byte number.
 
 <a id="reading-connection-json"></a>
 
@@ -1415,6 +1419,39 @@ Portable wire formats must define representation instead of inheriting the sende
 
 [copying the memory layout of the data structure…](https://en.wikipedia.org/wiki/Serialization#:~:text=For%20some%20of%20these%20features%20to%20be%20useful).
 
+Suppose a record contains the address of a station name. On another machine that number no longer points to the name. Send the text itself or a station number from a shared directory.
+
+
+<a id="reading-quote-6"></a>
+
+> ordered from most significant to least significant
+
+[ordered from…](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/nio/ByteOrder.html#:~:text=ordered%20from%20most%20significant%20to%20least%20significant).
+
+This describes big-endian byte order. As in ordinary decimal notation, the position with the greater weight comes first.
+
+
+<a id="reading-example-offset-binary-messages"></a>
+
+### Which number do two bytes represent?
+
+An unsigned integer field sends its more significant byte first. This ordering is called big-endian.
+
+```lmx
+firstByte :int 1
+secondByte :int 2
+return: firstByte * 256 + secondByte
+```
+
+The result is 258. With the reverse ordering, little-endian, the same bytes yield `2 × 256 + 1 = 513`. Agree on the byte order before [sending](../read.html?doc=html/reading/sockets.en.md&lang=en#reading-content).
+
+Full example: [reading\_offsets.lm2](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Freading_offsets.lm2&lang=en#line-16).
+
+<a id="reading-figure-7"></a>
+
+![Each byte’s contribution](images/binary-messages-7.en.svg)
+
+Bytes appear in transmission order above their contributions. Moving a unit to the higher position multiplies its weight by 256.
 
 ## Find the boundary before reading
 
@@ -3646,6 +3683,10 @@ Sources, translations and rights
 
 5. Python — struct, Applications — [Specify the…](https://docs.python.org/3/library/struct.html#:~:text=Specify%20the%20exact%20byte%20order%2C%20size%2C%20and%20alignment.).
 
+<a id="reading-source-6"></a>
+
+6. Java SE — ByteOrder.BIG\_ENDIAN — [ordered from…](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/nio/ByteOrder.html#:~:text=ordered%20from%20most%20significant%20to%20least%20significant).
+
 <details>
 <summary>Related materials (1276)</summary>
 
@@ -4936,5 +4977,7 @@ Charles Gunyon and CMP contributors: [CMP — MessagePack implementation](https:
 Protocol Buffers contributors: [Protocol Buffers — Don’t Re-use a Tag Number](https://protobuf.dev/best-practices/dos-donts/). [Source terms](https://developers.google.com/terms/site-policies).
 
 Python Software Foundation: [Python — struct, Applications](https://docs.python.org/3/library/struct.html). [Source terms](https://docs.python.org/3/license.html).
+
+Oracle: [Java SE — ByteOrder.BIG\_ENDIAN](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/nio/ByteOrder.html). [Source terms](https://docs.oracle.com/en/java/javase/21/docs/api/legal/copyright.html).
 
 This page's text, translations and illustrations were created for LMX and are available under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). When redistributing, credit this page, link the licence and identify your changes.

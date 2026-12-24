@@ -223,16 +223,18 @@ Checking and transforming the representation precede executing the generated ins
 
 <a id="reading-quote-1"></a>
 
-JIT changes when translation happens and often places bytecode between source and executable instructions.
+When does a JIT compiler run?
 
 > compilation of computer code during execution of a program
 
 [compilation of computer code during execution of a…](https://en.wikipedia.org/wiki/Just-in-time_compilation#:~:text=Just-in-time%20%28JIT%29%20compilation%20%28also%20dynamic%20translation).
 
+A spreadsheet may spend time compiling a [formula](../read.html?doc=html/reading/spreadsheets.en.md&lang=en#reading-content) the first time it evaluates it. If only the cell values change, the compiled code can run again. Time the first calculation separately from a series of recalculations.
+
 
 ## When preparation pays off
 
-For one calculation, translation may cost more time than execution. If the expression runs thousands of times, one preparation cost is shared across all those calls. Some JIT systems therefore observe execution and select frequently used regions. The next quotation describes that approach; a small JIT generator may simply emit code on request without continuous analysis. The benefit depends on reuse, not on the JIT name alone. Executing the prepared code has a shared requirement. The ABI (application binary interface) is a machine-code agreement about arguments, results and preserved registers, the processor’s small working storage cells.
+For one calculation, translation may cost more time than execution. If the expression runs thousands of times, one preparation cost is shared across all those calls. Some JIT systems therefore observe execution and select frequently used regions. In a simple implementation the compiler can generate code on demand and keep it for subsequent calls. The benefit depends on reuse, not on the JIT name alone. Executing the prepared code has a shared requirement. The ABI (application binary interface) is a machine-code agreement about arguments, results and preserved registers, the processor’s small working storage cells.
 
 <a id="reading-figure-2"></a>
 
@@ -247,6 +249,8 @@ Translation has a cost, so useful JIT work targets code where later execution ca
 > speedup gained from compilation or recompilation
 
 [speedup gained from compilation or recompilation…](https://en.wikipedia.org/wiki/Just-in-time_compilation#:~:text=A%20system%20implementing%20a%20JIT%20compiler%20typically%20continuously%20analyses).
+
+Suppose compiling takes 12 milliseconds and saves 3 milliseconds per call. Four calls recover the initial cost. The fifth brings the first net saving of 3 milliseconds.
 
 
 ## Generated code must agree with its caller

@@ -228,10 +228,12 @@ INI organises named settings into sections while remaining directly editable as 
 
 [syntax comprising key–value pairs organized in sections…](https://en.wikipedia.org/wiki/INI_file#:~:text=An%20INI%20file%20is%20a%20configuration%20file).
 
+Suppose both the Window and Print sections have a setting named `width`. A lookup can use the section name and setting name together as its [key](maps-hashes.en.md#reading-content).
+
 
 ## Which value will the program accept?
 
-A parser checks how a setting is written. The application then works out its meaning. For instance, `volume = 10` might yield an integer or a string of two digits. The term platform-agnostic below refers to the portability of the format itself.
+A parser checks how a setting is written. The application then works out its meaning. For instance, `volume = 10` might yield an integer or a string of two digits. The same text file can be opened in an editor on another platform.
 
 Choose a volume scale of 0 to 100. On reading `volume = 101`, the program can now point to the setting and explain the error. Those same three digits could make a perfectly good button label.
 
@@ -256,6 +258,8 @@ The format trades structural ambition for straightforward reading and parsing of
 > INI is human-readable and simple to parse
 
 [INI is human-readable and simple to parse…](https://en.wikipedia.org/wiki/INI_file#:~:text=Besides%20Windows%20software%2C%20platform-agnostic%20software).
+
+A timeout setting might contain the number 30. Including the unit in the name, as in `timeout_seconds`, lets a reader distinguish half a minute from thirty milliseconds at a glance.
 
 
 <a id="reading-quote-4"></a>

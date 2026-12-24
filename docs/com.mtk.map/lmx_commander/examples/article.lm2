@@ -1,0 +1,24 @@
+HelpArticle:
+    import: @layout
+    row:
+        arena :@KernelArena
+        item :@KernelLmx
+        return: @KernelLmx
+        read:
+            data :@KernelLmx MixaData\lookup\get(arena item "payload" 0U)
+            return: MixaData\string\get(arena data "text")
+    page:
+        arena :@KernelArena
+        page :@KernelLmx
+        key :@char
+        return: @KernelLmx
+        find:
+            i :size_t 0U
+            while: 1
+                item :@KernelLmx MixaData\lookup\get(arena page "item" i)
+                if: item = 0
+                    return: 0
+                name :@KernelLmx MixaData\string\get(arena item "key")
+                if: MixaData\word\same(name key)
+                    return: HelpArticle\row\read(arena item)
+                i := i + 1U

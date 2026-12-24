@@ -249,11 +249,13 @@ SSH host keys and TLS certificates use different trust mechanisms; peer verifica
 
 <a id="reading-quote-1"></a>
 
-SSH provides a protected channel for remote services, including interactive access and command execution.
+What problem does SSH address?
 
 > operating network services securely over an unsecured network
 
 [operating network services securely over an unsecured network…](https://en.wikipedia.org/wiki/Secure_Shell#:~:text=The%20Secure%20Shell%20%28SSH%29%20protocol%20is%20a%20cryptographic%20network%20protocol).
+
+Sending a report involves two distinct results. The client first establishes a connection to the intended server and then requests [file access](../read.html?doc=html/reading/files-paths.en.md&lang=en#reading-content). That server may accept the connection and deny permission to write into the selected directory.
 
 
 ## Who connected and what they may do
@@ -275,6 +277,8 @@ Replacing plaintext authentication motivates protected transport, while identity
 > which all use insecure, plaintext methods of authentication
 
 [which all use insecure, plaintext methods of authentication…](https://en.wikipedia.org/wiki/Secure_Shell#:~:text=SSH%20was%20designed%20for%20Unix-like%20operating%20systems).
+
+A remote terminal and a file transfer can both use SSH. One opens a command session. The other carries file data.
 
 
 ## What transferring a complete file means

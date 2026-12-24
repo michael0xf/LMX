@@ -265,7 +265,7 @@ When neighbouring measurements fluctuate rapidly, smoothing may help. A digital 
 
 A moving average is a simple example: a new value is calculated from neighbouring ones. FIR, finite impulse response, uses a finite sequence of input values and weights. Each tap is one weighted value at a selected offset. A dot product, the sum of pairwise products, gives the output for one window position.
 
-Frequency response describes how a filter changes amplitude, oscillation size, and phase, its temporal position, at different frequencies. Smoothing can weaken noise while also softening a useful sharp transition and adding delay. The passage below distinguishes numerical processing of a sampled signal, represented by measurements, from an analog filter, an electrical circuit acting on a continuous signal.
+Frequency response describes how a filter changes amplitude, oscillation size, and phase, its temporal position, at different frequencies. Smoothing can weaken noise while also softening a useful sharp transition and adding delay. A digital filter processes samples. An analog filter can be an electrical circuit acting on a continuous signal.
 
 <a id="reading-connection-music-synthesis"></a>
 
@@ -279,11 +279,13 @@ Smoothing reduces rapid variations and can also alter useful sharp transitions.
 
 <a id="reading-quote-1"></a>
 
-A digital filter alters selected signal properties through operations on sampled values.
+Why use a filter?
 
 > reduce or enhance certain aspects of that signal
 
 [reduce or enhance certain aspects of that signal…](https://en.wikipedia.org/w/index.php?title=Digital_filter&oldid=1373886481#mw-content-text).
+
+A sudden temperature change may be interference or the start of actual heating. Smoothing can suppress a lone spike, but it can also delay the signal sent to a [controller](../read.html?doc=html/reading/feedback-control.en.md&lang=en#reading-content).
 
 
 <a id="reading-example-measure-filters"></a>
@@ -313,7 +315,7 @@ Slide the window one sample to the right. The next mean needs the original 12 an
 
 IIR, infinite impulse response, also uses previous output values. Feedback through saved state can produce a long response with relatively few coefficients. State matters: excessive gain, rounding or incorrect initialization can change the expected behaviour.
 
-For linear filters with unchanging parameters, a transfer function expresses the input-output relationship in another mathematical representation; a difference equation gives the next-sample rule from stored values. The quotation describes this pair. A low-pass filter weakens high frequencies; cut-off frequency marks a chosen transition boundary. Order relates to the number of delays in the mathematical description. Desired behaviour comes first, then suitable coefficients.
+For linear filters with unchanging parameters, a transfer function expresses the input-output relationship in another mathematical representation; a difference equation gives the next-sample rule from stored values. Together these characteristics help predict the response of the filter. A low-pass filter weakens high frequencies; cut-off frequency marks a chosen transition boundary. Order relates to the number of delays in the mathematical description. Desired behaviour comes first, then suitable coefficients.
 
 <a id="reading-connection-feedback-control"></a>
 
@@ -332,6 +334,8 @@ Design starts with a desired response and seeks coefficients or equations that p
 > how it will respond to any input
 
 [how it will respond to any input…](https://en.wikipedia.org/w/index.php?title=Digital_filter&oldid=1373886481#Characterization).
+
+A filter subtracts the previous reading from each new one. After the first reading in 8, 8, 11, 11 it outputs 0, 3, 0. The constant level disappears and the size of the step remains.
 
 
 ## Change the time grid carefully

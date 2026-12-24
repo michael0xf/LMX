@@ -785,7 +785,7 @@
 
 ## От имени к значению
 
-Map, или associative array, связывает key — ключ поиска — с value, сохранённым значением. Например, key может быть именем ворот, а value — записью с их координатами. Lookup находит value по key. Один способ устроить map — hash table: hash function вычисляет из key короткое число, hash, которое выбирает bucket, группу кандидатов для дальнейшего сравнения. Сначала поиск сужается, затем проверяется точное совпадение. Цитата называет саму связь mapping.
+Map, или associative array, связывает key — ключ поиска — с value, сохранённым значением. Например, key может быть именем ворот, а value — записью с их координатами. Lookup находит value по key. Один способ устроить map — hash table: hash function вычисляет из key короткое число, hash, которое выбирает bucket, группу кандидатов для дальнейшего сравнения. Сначала поиск сужается, затем проверяется точное совпадение. Такое соответствие называют mapping.
 
 <a id="reading-connection-arrays-lists"></a>
 
@@ -811,14 +811,18 @@ Hash сужает поиск, но окончательное совпадени
 
 <a id="reading-quote-1"></a>
 
-> В associative array связь между key и value часто называют mapping; то же слово может обозначать процесс создания новой связи.
+Что хранится в словаре?
 
-перевод [В associative array связь между key и value…](https://en.wikipedia.org/wiki/Associative_array#:~:text=In%20an%20associative%20array%2C%20the%20association%20between).
+> соответствие между ключом и значением
+
+перевод [соответствие между ключом и значением…](https://en.wikipedia.org/wiki/Associative_array#:~:text=In%20an%20associative%20array%2C%20the%20association%20between).
+
+Если с именем `count` связано число 0, ключ найден. Когда такого ключа нет, программа вправе выбрать запасное значение. [Обе ситуации на LMX](../operators/sys.ru.md#operator-read) дают разные результаты.
 
 
 ## Когда два ключа считаются одинаковыми
 
-Equality — выбранное правило равенства keys. Если key состоит из строки и номера, правило должно учитывать нужные части одинаково при сравнении и вычислении hash. Разные keys могут получить одинаковый hash: это collision. Таблица сохраняет обе записи и различает их полным сравнением. При этом сам договор map можно расширить: multimap допускает несколько values у одного key, а bidirectional map позволяет искать и в обратную сторону. Следующая выдержка различает эти варианты; способ разрешения collision — уже вопрос их реализации.
+Equality — выбранное правило равенства keys. Если key состоит из строки и номера, правило должно учитывать нужные части одинаково при сравнении и вычислении hash. Разные keys могут получить одинаковый hash: это collision. Таблица сохраняет обе записи и различает их полным сравнением. При этом сам договор map можно расширить: multimap допускает несколько values у одного key, а bidirectional map позволяет искать и в обратную сторону. Способ разрешения коллизий относится к устройству таблицы.
 
 <a id="reading-connection-key-value"></a>
 
@@ -836,9 +840,13 @@ Collision требует различить записи внутри выбра
 
 <a id="reading-quote-2"></a>
 
-> Multimap обобщает associative array, позволяя связывать с одним key несколько values. Bidirectional map — родственный abstract data type, в котором mappings действуют в обе стороны: каждому value должен соответствовать уникальный key, а дополнительная операция lookup принимает value и находит связанный с ним key.
+Как связать с одним ключом несколько значений?
 
-перевод [Multimap обобщает associative array, позволяя связывать с одним…](https://en.wikipedia.org/wiki/Associative_array#:~:text=A%20multimap%20generalizes%20an%20associative%20array).
+> Многозначное отображение обобщает ассоциативный массив
+
+перевод [Многозначное отображение обобщает ассоциативный массив…](https://en.wikipedia.org/wiki/Associative_array#:~:text=A%20multimap%20generalizes%20an%20associative%20array).
+
+В предметном указателе к слову «массив» могут относиться сразу страницы 8, 14 и 32. В многозначном отображении (multimap) добавление страницы 32 сохраняет и две первые ссылки.
 
 
 ## В каком порядке обходить записи
@@ -1865,11 +1873,11 @@ hash.xxhash_modern\XXH32_digest(state)
 
 <a id="reading-source-1"></a>
 
-1. Associative array — перевод [В associative array связь между key и value…](https://en.wikipedia.org/wiki/Associative_array#:~:text=In%20an%20associative%20array%2C%20the%20association%20between).
+1. Associative array — перевод [соответствие между ключом и значением…](https://en.wikipedia.org/wiki/Associative_array#:~:text=In%20an%20associative%20array%2C%20the%20association%20between).
 
 <a id="reading-source-2"></a>
 
-2. Associative array — перевод [Multimap обобщает associative array, позволяя связывать с одним…](https://en.wikipedia.org/wiki/Associative_array#:~:text=A%20multimap%20generalizes%20an%20associative%20array).
+2. Associative array — перевод [Многозначное отображение обобщает ассоциативный массив…](https://en.wikipedia.org/wiki/Associative_array#:~:text=A%20multimap%20generalizes%20an%20associative%20array).
 
 <a id="reading-source-3"></a>
 

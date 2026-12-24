@@ -98,7 +98,9 @@
 
 Без аргумента `parent()` и `length()` используют DATA текущего вызова. Путь `S\int\length` обращается к полю `length` внутри `int`.
 
-У примитивов, массивов и указателей описание постоянного типа общее для всех вызовов. Вычисляемое описание принадлежит кадру вызова. Пользовательская структура сама является типом. Сравните `type(../reading/double.ru.md#reading-content)` и `type@(../reading/double.ru.md#reading-content)`. Первый запрос даёт `@double`, второй проходит по адресу и даёт `double`.
+У примитивов, массивов и указателей описание постоянного типа общее для всех вызовов. Вычисляемое описание принадлежит кадру вызова. Пользовательская структура сама является типом.
+
+Сравните [два запроса типа](../LMX_semantics.ru.md#declared-and-target-type). `type(@double)` даёт тип указателя `@double`. Запрос `type@(@double)` проходит по адресу до цели и даёт тип [вещественного числа](../reading/floating-point.ru.md#reading-content) `double`.
 
 Путь `S\T` ведёт к полю T. В `S\(choose(T))\method(args)` вызов `choose` разрешается в текущем кадре и даёт указатель на ветвь. `switch(names)` выбирает по именам, а `dispatch(methods, code, args)` возвращает результат вызова. Селекторы сохраняют одиночные и массивные значения.
 
@@ -122,21 +124,10 @@ Copied:
 
 [Copy, merge и import](../LMX_semantics.ru.md#composition) · [Заголовок экземпляра](../LMX_semantics.ru.md#header-receivers) · [Описание типа](../LMX_semantics.ru.md#get-type-descriptor)
 
-Представьте два списка адресов. Заменив адрес во втором списке, вы сохраните первый список в прежнем виде. Если же сходить по общему адресу и изменить сам объект, это увидят оба читателя.
+«Поверхностная копия создаёт новый составной объект…» [Справочник Python, поверхностное и глубокое копирование, перевод](https://docs.python.org/3/library/copy.html)
 
-Похожий опыт можно провести с [поверхностной копией списка в Python](https://docs.python.org/3/library/copy.html). Вложенный список играет роль общей цели.
+При работе с копией различайте две операции. Если изменить общую цель `x` с 5 на 9, оба пути, `Original\x` и `Copied\x`, покажут 9. Если же заменить в копии саму ссылку на второе поле, у `Original\y` останется прежняя цель со значением 8.
 
-```python
-from copy import copy
-
-original = [[5], [8]]
-copied = copy(original)
-copied[0][0] = 9
-copied[1] = [10]
-print(original)
-print(copied)
-```
-
-Первая строка вывода — `[[9], [8]]`, вторая — `[[9], [10]]`. Цифра 9 видна в обоих списках. Замена второго адреса затронула только копию. Сравните [два поля с одной целью в LMX](../LMX_semantics.ru.md#copy-shared-target-example) и [передачу массива по адресу](../LMX_semantics.ru.md#array-copy-reference-example). Зачем различать время жизни списка и его элементов, показывает статья [о памяти](../reading/memory.ru.md#reading-content).
+См. [поля с общей целью](../LMX_semantics.ru.md#copy-shared-target-example), [передачу массива по адресу](../LMX_semantics.ru.md#array-copy-reference-example) и [срок жизни данных](../reading/memory.ru.md#reading-content).
 
 [Все группы операторов](../operators.ru.md)

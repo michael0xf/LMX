@@ -436,7 +436,7 @@
 
 ## Страница объединяет разные объекты
 
-Vector path задаёт контур геометрией, например линиями и кривыми. Raster image хранит сетку pixels, цветовых элементов изображения. Font определяет glyphs, рисунки букв и знаков. PDF размещает все эти объекты в общей системе координат. Fixed layout означает закреплённое расположение: при увеличении страницы взаимные позиции сохраняются. Чтобы воспроизвести текст, нужны также ресурсы font; одной записи координат недостаточно. В цитате PostScript назван предшествующим языком описания страниц, а ISO 32000 — стандартом PDF.
+Vector path задаёт контур геометрией, например линиями и кривыми. Raster image хранит сетку pixels, цветовых элементов изображения. Font определяет glyphs, рисунки букв и знаков. PDF размещает все эти объекты в общей системе координат. Fixed layout означает закреплённое расположение: при увеличении страницы взаимные позиции сохраняются. Чтобы воспроизвести текст, нужны также ресурсы font; одной записи координат недостаточно. Структуру файла PDF описывает стандарт ISO 32000.
 
 <a id="reading-connection-markdown"></a>
 
@@ -458,9 +458,13 @@ Vector path задаёт контур геометрией, например л�
 
 <a id="reading-quote-1"></a>
 
-> Portable Document Format, или PDF, стандартизованный как ISO 32000, — file format, разработанный Adobe в 1993 году для представления документов, включая оформление текста и изображения, независимо от application software, hardware и operating systems. Основанный на PostScript, PDF file включает полное описание fixed-layout document: текст, fonts, vector graphics, raster images и другие необходимые для отображения сведения.
+Что хранится в файле PDF?
 
-перевод [Portable Document Format, или PDF, стандартизованный как ISO…](https://en.wikipedia.org/wiki/PDF#:~:text=Portable%20Document%20Format%20%28PDF%29%2C%20standardized%20as%20ISO%2032000).
+> полное описание документа с фиксированной вёрсткой
+
+перевод [полное описание документа с фиксированной вёрсткой…](https://en.wikipedia.org/wiki/PDF#:~:text=Portable%20Document%20Format%20%28PDF%29%2C%20standardized%20as%20ISO%2032000).
+
+Если сноска стоит внизу третьей страницы, на узком экране она останется на третьей странице. У [веб-страницы](../read.html?doc=html/reading/html-dom.ru.md&lang=ru#reading-content) при изменении ширины окна могут заново распределиться строки и измениться высота абзацев.
 
 
 ## Место на странице и порядок чтения
@@ -479,14 +483,20 @@ Reading order определяет, в какой последовательно
 
 <a id="reading-quote-2"></a>
 
-> Tagged PDF, описанный в clause 14.8 ISO 32000, включает сведения о структуре и semantics документа для надёжного text extraction и accessibility. Технически это особый способ использования формата, опирающийся на logical structure framework из PDF 1.3. Tagged PDF задаёт standard structure types и attributes, позволяющие извлекать и повторно использовать текст, graphics и images страницы.
+Для чего в PDF сохраняют сведения о логической структуре страницы?
 
-перевод [Tagged PDF, описанный в clause 14.8 ISO 32000…](https://en.wikipedia.org/wiki/PDF#:~:text=A%20tagged%20PDF%20%28see%20clause%2014.8%20in%20ISO%2032000%29).
+> обеспечить надёжное извлечение текста и доступность документа
+
+перевод [обеспечить надёжное извлечение текста и доступность документа…](https://en.wikipedia.org/wiki/PDF#:~:text=A%20tagged%20PDF%20%28see%20clause%2014.8%20in%20ISO%2032000%29).
+
+Верхний колонтитул может повторять название книги на каждой странице. Пометка о том, что это элемент оформления, позволяет программе чтения вслух пропустить его и продолжить предложение, начатое на предыдущей странице.
 
 
 ## Масштаб сохраняет геометрию, но меняет видимые детали
 
-Перед печатью выбирают размер бумаги, поля и масштаб. Vector graphics можно заново отрисовать с нужной детализацией, а у raster image остаётся исходное число pixels: сильное увеличение делает их заметнее. Resolution — количество элементов изображения на выбранную длину или размер — поэтому оценивается для конечной печати. Та же страница на телефоне будет уменьшена. Проверка должна учитывать и целое размещение, и мелкий текст: корректный файл может содержать нечитаемую подпись или обрезанную строку.
+Если растянуть фотографию на две страницы вместо одной, новых деталей у неё не появится. В [растровом рисунке](../read.html?doc=html/reading/raster-vector.ru.md&lang=ru#reading-content) хранится определённое число пикселей. Чтобы оценить разрешение, resolution, надо знать и размер отпечатка. При увеличении ширины вдвое на каждом дюйме окажется вдвое меньше пикселей.
+
+Векторный контур можно построить заново для выбранного масштаба. Перед печатью проверьте границы страницы и мелкие подписи. Даже у чётко нарисованного текста последняя буква может оказаться за полем печати.
 
 <a id="reading-connection-barcodes"></a>
 
@@ -497,6 +507,37 @@ Reading order определяет, в какой последовательно
 ![Одна layout, два способа просмотра](images/pdf-print-2.ru.svg)
 
 Воспроизведение layout требует учитывать fonts, масштаб и конечное разрешение.
+
+<a id="reading-quote-4"></a>
+
+> один пункт равен 1/72 дюйма.
+
+перевод [один пункт…](https://pymupdf.readthedocs.io/en/latest/app3.html#:~:text=one%20point%20equals%201%2F72%20inches.).
+
+Так задана обычная единица длины на странице PDF. Положение текста можно задать в пунктах ещё до выбора принтера.
+
+
+<a id="reading-example-offset-pdf-print"></a>
+
+### Ширина рисунка в пикселях
+
+На странице под рисунок отвели 144 пункта. Сколько пикселей по горизонтали понадобится при печати с плотностью 300 пикселей на дюйм?
+
+```lmx
+widthInPoints :int 144
+pixelsPerInch :int 300
+return: widthInPoints * pixelsPerInch / 72
+```
+
+Два дюйма при такой плотности дают 600 пикселей. Умножение стоит перед [делением](../read.html?doc=html/operators/math.ru.md&lang=ru#base-arithmetic). При ширине 36 пунктов получим 150 пикселей, хотя целых дюймов в ней нет.
+
+Полный пример: [reading\_offsets.lm2](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Freading_offsets.lm2&lang=ru#line-20).
+
+<a id="reading-figure-7"></a>
+
+![Один отрезок в двух шкалах](images/pdf-print-7.ru.svg)
+
+Отметкам через 36 пунктов на странице соответствуют шаги по 150 пикселей на [растровом изображении](../read.html?doc=html/reading/raster-vector.ru.md&lang=ru#reading-content).
 
 ## Как измеряют страницу в пунктах
 
@@ -1014,15 +1055,19 @@ document.pdf\pdfgen\pdf_save(pdf @filename[0])
 
 <a id="reading-source-1"></a>
 
-1. PDF — перевод [Portable Document Format, или PDF, стандартизованный как ISO…](https://en.wikipedia.org/wiki/PDF#:~:text=Portable%20Document%20Format%20%28PDF%29%2C%20standardized%20as%20ISO%2032000).
+1. PDF — перевод [полное описание документа с фиксированной вёрсткой…](https://en.wikipedia.org/wiki/PDF#:~:text=Portable%20Document%20Format%20%28PDF%29%2C%20standardized%20as%20ISO%2032000).
 
 <a id="reading-source-2"></a>
 
-2. PDF — перевод [Tagged PDF, описанный в clause 14.8 ISO 32000…](https://en.wikipedia.org/wiki/PDF#:~:text=A%20tagged%20PDF%20%28see%20clause%2014.8%20in%20ISO%2032000%29).
+2. PDF — перевод [обеспечить надёжное извлечение текста и доступность документа…](https://en.wikipedia.org/wiki/PDF#:~:text=A%20tagged%20PDF%20%28see%20clause%2014.8%20in%20ISO%2032000%29).
 
 <a id="reading-source-3"></a>
 
 3. PDFGen — README — перевод [Подходит для встраивания в программы, которым нужен простой…](https://github.com/AndreRenaud/PDFGen#pdfgen).
+
+<a id="reading-source-4"></a>
+
+4. PyMuPDF — Coordinates — перевод [один пункт…](https://pymupdf.readthedocs.io/en/latest/app3.html#:~:text=one%20point%20equals%201%2F72%20inches.).
 
 <details>
 <summary>Связанные материалы (420)</summary>
@@ -1454,5 +1499,7 @@ document.pdf\pdfgen\pdf_save(pdf @filename[0])
 Wikipedia contributors: [PDF — авторы и история изменений](https://en.wikipedia.org/wiki/PDF?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 André Renaud and PDFGen contributors: [PDFGen — README](https://github.com/AndreRenaud/PDFGen). [Условия источника](https://github.com/AndreRenaud/PDFGen#license).
+
+PyMuPDF contributors: [PyMuPDF — Coordinates](https://pymupdf.readthedocs.io/en/latest/app3.html). [Условия источника](https://pymupdf.readthedocs.io/en/latest/about.html).
 
 текст, переводы и рисунки этой страницы созданы для проекта LMX и доступны по [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). При распространении указывайте эту страницу, лицензию и собственные изменения.

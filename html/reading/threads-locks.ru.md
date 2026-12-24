@@ -261,14 +261,22 @@ Thread — отдельная последовательность исполн�
 
 <a id="reading-quote-1"></a>
 
-> В computer science thread of execution — наименьшая последовательность запрограммированных инструкций, которой scheduler может управлять независимо. Scheduler обычно является частью operating system. Во многих случаях thread входит в состав process.
+Что именно планировщик может выбрать для исполнения?
 
-перевод [В computer science thread of execution — наименьшая…](https://en.wikipedia.org/wiki/Thread_(computing)#:~:text=In%20computer%20science%2C%20a%20thread%20of%20execution).
+> наименьшая последовательность программных инструкций
+
+перевод [наименьшая последовательность программных инструкций…](https://en.wikipedia.org/wiki/Thread_(computing)#:~:text=In%20computer%20science%2C%20a%20thread%20of%20execution).
+
+Работая с общим счётчиком, два потока могут прочитать одну и ту же пятёрку и оба записать шестёрку. Сравните с [порядком событий](events-async.ru.md#reading-content) при поочерёдной обработке двух запросов.
 
 
 ## Какие действия защищать вместе
 
-Lock ограничивает доступ к общей работе. Mutex — lock, которым в один момент владеет только один thread. Critical section — участок кода, выполняемый под этой защитой: в примере он должен включать чтение, прибавление и запись вместе. Invariant — правило, которое обязано сохраняться после такого изменения, например соответствие остатка товара списку выдач. Все участники должны соблюдать один договор доступа. При нескольких mutexes нужен согласованный порядок захвата, иначе возможен deadlock: каждый ждёт ресурс, удерживаемый другим.
+Когда несколько потоков меняют общий счётчик, надо защитить весь участок от чтения до записи. Такой участок называют критической секцией (critical section). Средство защиты называют блокировкой, lock. Одной из разновидностей блокировки, mutex, в каждый момент может владеть только один поток.
+
+Правило, которое должно выполняться после каждого изменения, называют инвариантом (invariant). Например, остаток товара на складе должен согласовываться со списком выдач. Та же задача возникает при [записи заказа в базу](../read.html?doc=html/reading/sql.ru.md&lang=ru#reading-content).
+
+Если нужны две блокировки, о порядке их получения договариваются заранее. Иначе один поток может удерживать первую и ждать вторую, пока другой удерживает вторую и ждёт первую. Такое состояние называют взаимной блокировкой (deadlock).
 
 <a id="reading-connection-sql"></a>
 
@@ -290,10 +298,47 @@ Lock ограничивает доступ к общей работе. Mutex —
 
 <a id="reading-quote-2"></a>
 
-> Несколько threads одного process могут исполняться concurrently, используя общие ресурсы, например память, тогда как разные processes не разделяют эти ресурсы таким образом. В частности, threads процесса совместно используют его executable code, значения dynamically allocated variables и global variables, не объявленных thread-local.
+Что общего у потоков, выполняющих одну программу?
 
-перевод [Несколько threads одного process могут исполняться concurrently, используя…](https://en.wikipedia.org/wiki/Thread_(computing)#:~:text=The%20multiple%20threads%20of%20a%20given%20process).
+> потоки одного процесса совместно используют его исполняемый код
 
+перевод [потоки одного процесса совместно используют его исполняемый код…](https://en.wikipedia.org/wiki/Thread_(computing)#:~:text=The%20multiple%20threads%20of%20a%20given%20process).
+
+Два потока могут одновременно выполнять одну и ту же функцию поиска. Первый уже дошёл до конца своей строки, а второй только начал. Место в программе, на котором остановился каждый из них, хранится отдельно.
+
+
+<a id="reading-quote-5"></a>
+
+> Все методы выполняются атомарно.
+
+перевод [Все методы…](https://docs.python.org/3/library/threading.html#:~:text=All%20methods%20are%20executed%20atomically.).
+
+Здесь речь о методах самой блокировки. Чтобы два потока не взяли одну и ту же пятёрку за исходное значение, каждый удерживает блокировку от чтения до записи включительно.
+
+
+<a id="reading-example-offset-threads-locks"></a>
+
+### Как теряется одно прибавление?
+
+Воспроизведём один порядок действий последовательно. Счётчик равен 5. Оба участника прочли пятёрку до первой записи. Последним записывает B.
+
+```lmx
+initial :int 5
+readA :int initial
+readB :int initial
+lastWrite :int readB + 1
+return: (readA + 2) - lastWrite
+```
+
+После двух прибавлений ожидали 7, а последний записал 6. Разница равна единице. Это расчёт по уже известным чтениям, поэтому для него достаточно одного потока. См. также [присваивание](../read.html?doc=html/operators/basic.ru.md&lang=ru#operator-swap).
+
+Полный пример: [reading\_offsets.lm2](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Freading_offsets.lm2&lang=ru#line-68).
+
+<a id="reading-figure-7"></a>
+
+![Два чтения перед двумя записями](images/threads-locks-7.ru.svg)
+
+Время идёт слева направо. В строке A и затем в строке B сначала показано прочитанное число, затем записанное. B заменяет шестёрку такой же шестёркой.
 
 ## Кто забрал единственное письмо?
 
@@ -1117,11 +1162,11 @@ os.thread\cute_sync\cute_semaphore_post(@available)
 
 <a id="reading-source-1"></a>
 
-1. Thread (computing) — перевод [В computer science thread of execution — наименьшая…](https://en.wikipedia.org/wiki/Thread_(computing)#:~:text=In%20computer%20science%2C%20a%20thread%20of%20execution).
+1. Thread (computing) — перевод [наименьшая последовательность программных инструкций…](https://en.wikipedia.org/wiki/Thread_(computing)#:~:text=In%20computer%20science%2C%20a%20thread%20of%20execution).
 
 <a id="reading-source-2"></a>
 
-2. Thread (computing) — перевод [Несколько threads одного process могут исполняться concurrently, используя…](https://en.wikipedia.org/wiki/Thread_(computing)#:~:text=The%20multiple%20threads%20of%20a%20given%20process).
+2. Thread (computing) — перевод [потоки одного процесса совместно используют его исполняемый код…](https://en.wikipedia.org/wiki/Thread_(computing)#:~:text=The%20multiple%20threads%20of%20a%20given%20process).
 
 <a id="reading-source-3"></a>
 
@@ -1130,6 +1175,10 @@ os.thread\cute_sync\cute_semaphore_post(@available)
 <a id="reading-source-4"></a>
 
 4. POSIX — pthread\_cond\_wait — перевод [После такого…](https://man7.org/linux/man-pages/man3/pthread_cond_wait.3p.html#DESCRIPTION).
+
+<a id="reading-source-5"></a>
+
+5. Python — Lock objects — перевод [Все методы…](https://docs.python.org/3/library/threading.html#:~:text=All%20methods%20are%20executed%20atomically.).
 
 <details>
 <summary>Связанные материалы (204)</summary>
@@ -1347,5 +1396,7 @@ Wikipedia contributors: [Thread (computing) — авторы и история �
 The Open Group and IEEE; POSIX manual hosted by man7.org: [POSIX — pthread\_mutex\_lock / unlock](https://man7.org/linux/man-pages/man3/pthread_mutex_lock.3p.html). [Условия источника](https://man7.org/linux/man-pages/man3/pthread_mutex_lock.3p.html#COPYRIGHT).
 
 IEEE and The Open Group: [POSIX — pthread\_cond\_wait](https://man7.org/linux/man-pages/man3/pthread_cond_wait.3p.html). [Условия источника](https://man7.org/linux/man-pages/man3/pthread_cond_wait.3p.html#COPYRIGHT).
+
+Python Software Foundation: [Python — Lock objects](https://docs.python.org/3/library/threading.html). [Условия источника](https://docs.python.org/3/license.html).
 
 текст, переводы и рисунки этой страницы созданы для проекта LMX и доступны по [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). При распространении указывайте эту страницу, лицензию и собственные изменения.

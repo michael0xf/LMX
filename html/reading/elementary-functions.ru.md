@@ -142,9 +142,13 @@ Exponential decay встречается в моделях нагрева и о�
 
 <a id="reading-quote-1"></a>
 
-> В математике exponential function — единственная real function, которая переводит ноль в единицу и имеет производную, всюду равную собственному значению.
+Какое свойство экспоненты позволяет узнать её мгновенную скорость роста по одному значению?
 
-перевод [В математике exponential function — единственная real function…](https://en.wikipedia.org/w/index.php?title=Exponential_function&oldid=1389058116#mw-content-text).
+> имеет производную, в каждой точке равную значению самой функции
+
+перевод [имеет производную, в каждой точке равную значению самой…](https://en.wikipedia.org/w/index.php?title=Exponential_function&oldid=1389058116#mw-content-text).
+
+В точке x = 0 экспонента равна 1. Значит, и наклон её графика там равен 1. Касательная при x = 0,01 даёт 1,01. Так можно сделать первый приближённый шаг при решении [дифференциального уравнения](../read.html?doc=html/reading/differential-equations.ru.md&lang=ru#reading-content) y′ = y.
 
 
 ## От угла к двум координатам
@@ -630,7 +634,7 @@ Standard\assert(math.fabs(turned[2]) < 1e-6)
 
 <a id="reading-source-1"></a>
 
-1. Exponential function — перевод [В математике exponential function — единственная real function…](https://en.wikipedia.org/w/index.php?title=Exponential_function&oldid=1389058116#mw-content-text).
+1. Exponential function — перевод [имеет производную, в каждой точке равную значению самой…](https://en.wikipedia.org/w/index.php?title=Exponential_function&oldid=1389058116#mw-content-text).
 
 <a id="reading-source-2"></a>
 

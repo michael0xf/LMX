@@ -103,9 +103,13 @@ Regular expression, или regex, — запись образца текста, 
 
 <a id="reading-quote-1"></a>
 
-> Regex pattern сопоставляется с target string. Pattern состоит из последовательности atoms. Atom — отдельная точка pattern, которую он пытается сопоставить с target string. Простейший atom — literal; чтобы сгруппировать части pattern для сопоставления как одного atom, используются metacharacters `( )`.
+Что сравнивают при поиске по шаблону?
 
-перевод [Regex pattern сопоставляется с target string. Pattern состоит…](https://en.wikipedia.org/wiki/Regular_expression#:~:text=A%20regex%20pattern%20matches%20a%20target%20string.).
+> Шаблон регулярного выражения сопоставляется с заданной строкой.
+
+перевод [Шаблон регулярного выражения сопоставляется с заданной строкой…](https://en.wikipedia.org/wiki/Regular_expression#:~:text=A%20regex%20pattern%20matches%20a%20target%20string.).
+
+В `7x` есть цифра. Из этого не следует, что всю запись можно прочесть как число. [Поиск и полная проверка](../operators/pattern.ru.md#operator-match) отвечают на разные вопросы.
 
 
 ## Как связаны части выражения
@@ -136,9 +140,11 @@ Parser, программа разбора, применяет grammar к пос�
 
 <a id="reading-quote-2"></a>
 
-> Character class — самое базовое понятие regex после literal match. Оно позволяет небольшой последовательности символов обозначать более широкий набор. Например, `[A-Z]` может представлять любую заглавную букву английского алфавита, а `\d` — любую цифру.
+> После буквального совпадения самое простое понятие регулярных выражений — класс символов.
 
-перевод [Character class — самое базовое понятие regex после…](https://en.wikipedia.org/wiki/Regular_expression#:~:text=The%20character%20class%20is%20the%20most%20basic%20regex%20concept).
+перевод [После буквального совпадения самое простое понятие регулярных выражений…](https://en.wikipedia.org/wiki/Regular_expression#:~:text=The%20character%20class%20is%20the%20most%20basic%20regex%20concept).
+
+В номере вагона перед тремя цифрами стоит одна из двух букв, А или Б. Класс `[АБ]` занимает в образце одно место. В этом месте подойдёт любая из двух букв, но не обе подряд.
 
 
 ## Как объяснить, где разбор прервался и почему
@@ -861,11 +867,11 @@ text.tiny_regex_c\re_match(@whole[0] @sourceText[0] @length)
 
 <a id="reading-source-1"></a>
 
-1. Regular expression — перевод [Regex pattern сопоставляется с target string. Pattern состоит…](https://en.wikipedia.org/wiki/Regular_expression#:~:text=A%20regex%20pattern%20matches%20a%20target%20string.).
+1. Regular expression — перевод [Шаблон регулярного выражения сопоставляется с заданной строкой…](https://en.wikipedia.org/wiki/Regular_expression#:~:text=A%20regex%20pattern%20matches%20a%20target%20string.).
 
 <a id="reading-source-2"></a>
 
-2. Regular expression — перевод [Character class — самое базовое понятие regex после…](https://en.wikipedia.org/wiki/Regular_expression#:~:text=The%20character%20class%20is%20the%20most%20basic%20regex%20concept).
+2. Regular expression — перевод [После буквального совпадения самое простое понятие регулярных выражений…](https://en.wikipedia.org/wiki/Regular_expression#:~:text=The%20character%20class%20is%20the%20most%20basic%20regex%20concept).
 
 <a id="reading-source-3"></a>
 

@@ -45,11 +45,13 @@ Point groups illustrate proximity; this is a teaching projection, not measured e
 
 <a id="reading-quote-1"></a>
 
-Neighbourhoods are learned representations of linguistic relationships rather than a guarantee of truth.
+Which words are more similar when the model compares them by distance?
 
 > words that are closer in the vector space
 
 [words that are closer in the vector space…](https://en.wikipedia.org/w/index.php?title=Word_embedding&oldid=1391467987#mw-content-text).
+
+Suppose three words correspond to points A(1, 1), B(1, 3) and C(4, 1). The [straight-line distances](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en#reading-content) from A to B and from A to C are 2 and 3 respectively. Of these two candidates, B is closer.
 
 
 ## Turning text into coordinates

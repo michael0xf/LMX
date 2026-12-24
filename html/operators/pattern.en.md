@@ -91,25 +91,26 @@ A `Pattern` describes which elements to accept and what to keep from the match. 
 [Branch selection](../LMX_semantics.en.md#branches)
 
 <a id="operator-match"></a>
-### We found a digit. Did we find a number?
+### Finding a fragment and checking the whole string
 
-A search for digits in `7x` finds the seven. A [repeat count](result.en.md#operator-error) needs a stronger test. The match must cover the whole input.
+The string `7x` contains a digit. Can we use it as a [retry count](result.en.md#operator-error)? The digits must occupy the entire string.
 
-- `pattern.find` searches for the first match.
-- `pattern.matches` checks the entire source.
-- `pattern.wholeMatch` returns the match inside a [`Maybe`](maybe.en.md#operator-absence) when the pattern covers the entire source.
+“If the whole string matches the regular expression pattern, return a corresponding `Match`.” [Python reference, re.fullmatch](https://docs.python.org/3/library/re.html#re.fullmatch)
 
-The [Python documentation](https://docs.python.org/3/library/re.html#re.fullmatch) gives the condition for `fullmatch` as “If the whole string matches”. Compare search and full matching on the same inputs.
+An unsigned decimal number requires one or more digits. `oneOf` gives the set of allowed characters. The second argument to `repeated` sets the minimum number of repetitions. In the `byteText` profile each ASCII digit occupies one byte.
 
-```python
-import re
-
-for text in ("7x", "7", "x"):
-    found = re.search("[0-9]+", text)
-    whole = re.fullmatch("[0-9]+", text)
-    print(text, bool(found), bool(whole))
+```lmx
+source :@ pattern.byteText("7x")
+digit :@ pattern.oneOf("0123456789")
+digits :@ pattern.repeated(digit 1)
+first :@ pattern.find(source digits)
+whole :int pattern.matches(source digits)
 ```
 
-The results are `True False` for `7x`, `True True` for `7` and `False False` for `x`. The [boundary rules](../LMX_semantics.en.md#pattern-boundary-predicates) cover two more cases, the start and the end of the string. See [patterns and parsing](../reading/patterns-parsing.en.md#reading-content) for the next step from recognising a fragment to parsing a structure.
+The first match in `first` covers `7`. The remaining letter `x` makes `whole` equal to 0. Remove the letter and `whole` becomes 1. Leave only the letter and the search also finds no match.
+
+![The first two strings both contain a 7. Only the second matches in full.](../figures/pattern-match.en.svg)
+
+For the bounds of a full match, `pattern.wholeMatch` returns the match in a [Maybe](maybe.en.md#operator-absence). Use [boundary predicates](../LMX_semantics.en.md#pattern-boundary-predicates) to check only the beginning or end of the string. Compare [search](../reading/patterns-parsing.en.md#reading-example-patterns-parsing-search) and [whole-string matching](../reading/patterns-parsing.en.md#reading-example-patterns-parsing-whole) in the article on parsing.
 
 [All operator groups](../operators.en.md)

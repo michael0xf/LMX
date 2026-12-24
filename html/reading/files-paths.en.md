@@ -427,12 +427,45 @@ A file is a managed named unit, while the particular storage mechanism is a sepa
 
 [a named collection of data treated as a…](https://en.wikipedia.org/wiki/Computer_file#:~:text=A%20computer%20file%20is%20a%20named%20collection%20of%20data).
 
+The files `src/a.txt` and `tmp/a.txt` share a filename. A [selection of files](../commander.en.md#selection) needs their paths to tell the entries apart.
+
+
+<a id="reading-quote-5"></a>
+
+> including the leading period
+
+[including the…](https://docs.python.org/3/library/os.path.html#:~:text=including%20the%20leading%20period).
+
+This is the convention used by `splitext`. The only dot in `.profile` occurs at the very start. The whole name counts as the stem and the extension is empty.
+
+
+<a id="reading-example-offset-files-paths"></a>
+
+### Where does the last extension begin?
+
+The [archive](../read.html?doc=html/reading/archives.en.md&lang=en#reading-content) name `sky.tar.gz` consists of ten single-byte characters. Its final extension `.gz` takes three bytes.
+
+```lmx
+totalBytes :int 10
+extensionBytes :int 3
+return: totalBytes - extensionBytes
+```
+
+Count three bytes back from the end to find the second dot at offset 7. Removing the extension leaves `sky.tar`. A [UTF-8 name](../read.html?doc=html/reading/unicode-text.en.md&lang=en#reading-content) may have different byte and character counts.
+
+Full example: [reading\_offsets.lm2](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Freading_offsets.lm2&lang=en#line-52).
+
+<a id="reading-figure-7"></a>
+
+![Two dots in a filename](images/files-paths-7.en.svg)
+
+The number under each character is its byte offset. The dot before the g marks the beginning of the final extension.
 
 ## Where bytes are after a write
 
 Data may first enter the application’s buffer, a temporary memory area, then the operating system’s cache, an intermediate store, and only later the device. A successful write therefore need not mean the result will already survive power loss. The API, the system’s set of operations, separately specifies how to wait for the required persistence. See [Linux fsync](https://man7.org/linux/man-pages/man2/fsync.2.html#DESCRIPTION) for an example.
 
-A filename stores nothing by itself. An extension such as `.txt` merely suggests a format, the rules for interpreting bytes. UTF-8, for example, defines a text encoding, while an image format defines an image representation. The filesystem stores metadata, descriptive information about a file such as its name and modification time. A file format can separately include metadata within the file bytes, such as image dimensions; the following quotation describes this second level.
+A filename stores nothing by itself. An extension such as `.txt` merely suggests a format, the rules for interpreting bytes. UTF-8, for example, defines a text encoding, while an image format defines an image representation. The filesystem stores metadata, descriptive information about a file such as its name and modification time. Image dimensions may be stored inside the file. Reading them requires knowledge of the format.
 
 <a id="reading-connection-checksums"></a>
 
@@ -463,6 +496,8 @@ A filename can suggest interpretation, but the bytes and format rules still dete
 > On some platforms the format is indicated by its filename extension
 
 [On some platforms the format is indicated by…](https://en.wikipedia.org/wiki/Computer_file#:~:text=On%20some%20platforms%20the%20format%20is%20indicated%20by%20its%20filename%20extension).
+
+Rename `page.txt` to `page.pdf` and the directory listing changes. The file contents stay the same.
 
 
 ## When a new save replaces the old one
@@ -1324,6 +1359,10 @@ Sources, translations and rights
 
 4. Python — pathlib, Operators — [If…](https://docs.python.org/3/library/pathlib.html#:~:text=If%20the%20argument%20is%20an%20absolute%20path%2C%20the%20previous%20path%20is%20ignored.).
 
+<a id="reading-source-5"></a>
+
+5. Python — os.path.splitext — [including the…](https://docs.python.org/3/library/os.path.html#:~:text=including%20the%20leading%20period).
+
 <details>
 <summary>Related materials (342)</summary>
 
@@ -1678,5 +1717,7 @@ Wikipedia contributors: [Computer file — contributors and revision history](ht
 likle and cwalk contributors: [cwalk — README](https://github.com/likle/cwalk). [Source terms](https://github.com/likle/cwalk/blob/master/LICENSE.md).
 
 Python Software Foundation: [Python — pathlib, Operators](https://docs.python.org/3/library/pathlib.html). [Source terms](https://docs.python.org/3/license.html).
+
+Python Software Foundation: [Python — os.path.splitext](https://docs.python.org/3/library/os.path.html). [Source terms](https://docs.python.org/3/license.html).
 
 This page's text, translations and illustrations were created for LMX and are available under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). When redistributing, credit this page, link the licence and identify your changes.

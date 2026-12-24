@@ -325,7 +325,7 @@ A small program measures a string on a laptop, then moves to another system. Wha
 
 ## A shared vocabulary of operations
 
-The C standard library is the language’s agreed set of operations on numbers, strings, memory and input/output. In the quotation, strings are text sequences, input/output exchanges data with the surrounding environment, and memory management allocates and releases storage. A macro is a text-substitution rule applied before compilation; a type definition introduces a data-type name. This common vocabulary specifies operation behavior; each implementation chooses the machine instructions that provide it. POSIX in the diagram is a separate family of operating-system interface standards.
+The C standard library is the language’s agreed set of operations on numbers, strings, memory and input/output. The library helps programs handle text strings, exchange data with devices through input and output, and allocate and release storage through memory management. A macro is a text-substitution rule applied before compilation; a type definition introduces a data-type name. This common vocabulary specifies operation behavior; each implementation chooses the machine instructions that provide it. POSIX in the diagram is a separate family of operating-system interface standards.
 
 <a id="reading-figure-1"></a>
 
@@ -335,11 +335,13 @@ External operations have different contracts; support for one group does not gua
 
 <a id="reading-quote-1"></a>
 
-The library offers a common vocabulary for everyday computation, storage and communication with the environment.
+What does the C standard library provide?
 
 > macros, type definitions and functions
 
 [macros, type definitions and functions…](https://en.wikipedia.org/wiki/C_standard_library#:~:text=The%20C%20standard%20library%20provides%20and%20includes).
+
+Reading a [file](../read.html?doc=html/reading/files-paths.en.md&lang=en#reading-content) brings all three into play. FILE names the stream type, the function fgetc reads the next character and the macro EOF signals end of input or an error.
 
 
 ## Every capability has a source
@@ -364,6 +366,8 @@ Headers describe available interfaces; they are the declarations a caller uses w
 
 [Each header file contains one or more function…](https://en.wikipedia.org/wiki/C_standard_library#:~:text=The%20application%20programming%20interface%20%28API%29%20of%20the%20C%20standard%20library).
 
+The memory comparison function memcmp takes three arguments. Its declaration shows where to pass the two addresses and where to pass the number of bytes to compare.
+
 
 ## How a declaration meets its implementation
 
@@ -383,9 +387,44 @@ A shared operation can have separate [thread and lock](../read.html?doc=html/rea
 
 Knowing the call shape and having an executable implementation are checked at different stages.
 
+<a id="reading-quote-4"></a>
+
+> excluding the terminating null byte
+
+[excluding the…](https://man7.org/linux/man-pages/man3/strlen.3.html#:~:text=excluding%20the%20terminating%20null%20byte).
+
+This is how `strlen` measures length. The result, 5, tells us both how much space a copy needs once we add the terminator and where to append another letter.
+
+
+<a id="reading-example-offset-portable-c"></a>
+
+### How much space does orbit need?
+
+A [C string](../read.html?doc=html/reading/memory.en.md&lang=en#reading-content) ends with a zero byte called NUL. Each of the five letters in `orbit` takes one byte.
+
+```lmx
+letters :int 5
+marker :int 1
+return: letters + marker
+```
+
+The sixth byte is needed even when nothing follows the word in memory. For [UTF-8 text](../read.html?doc=html/reading/unicode-text.en.md&lang=en#reading-content), first measure the encoded length in bytes.
+
+Full example: [reading\_offsets.lm2](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Freading_offsets.lm2&lang=en#line-8).
+
+<a id="reading-figure-7"></a>
+
+![The string boundary in memory](images/portable-c-7.en.svg)
+
+Five letters occupy positions 0 through 4. Position 5 stores a byte of value 0. Its index equals the length of the word in bytes.
+
 ## Why five letters occupy six bytes
 
-A buffer is a memory region of known capacity; a pointer holds its starting address. A C string ends with NUL, a byte whose value is zero. In ASCII, an encoding of basic Latin letters and symbols, orbit occupies five bytes, or six including NUL. The strlen call counts bytes before that marker. A general buffer may contain zeros within its data, so its length is supplied separately. Copying also depends on region boundaries and overlap, where source and destination share storage; memmove permits that case. [The memmove contract](https://man7.org/linux/man-pages/man3/memmove.3.html#DESCRIPTION).
+A pointer supplies the address at which a [memory region](../read.html?doc=html/reading/memory.en.md&lang=en#reading-content) starts. For an ordinary buffer the caller supplies the length separately. Any byte in the region may be zero.
+
+In a C string the first zero byte marks the end. That is why `strlen` only needs a pointer. Calling it without a terminating zero in accessible memory is invalid.
+
+Copying raises another question. What if the new text begins inside the old text? The [memmove operation](https://man7.org/linux/man-pages/man3/memmove.3.html#DESCRIPTION) allows the two regions to overlap.
 
 <a id="reading-connection-unicode-text"></a>
 
@@ -2101,6 +2140,10 @@ Sources, translations and rights
 
 3. GNU C Library — String Length — [The strlen function returns the length of the…](https://sourceware.org/glibc/manual/latest/html_node/String-Length.html#:~:text=The%20strlen%20function%20returns%20the%20length%20of%20the%20string%20s%20in%20bytes.).
 
+<a id="reading-source-4"></a>
+
+4. Linux man-pages — strlen(3) — [excluding the…](https://man7.org/linux/man-pages/man3/strlen.3.html#:~:text=excluding%20the%20terminating%20null%20byte).
+
 <details>
 <summary>Related materials (278)</summary>
 
@@ -2389,5 +2432,7 @@ Sources, translations and rights
 Wikipedia contributors: [C standard library — contributors and revision history](https://en.wikipedia.org/wiki/C_standard_library?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 GNU C Library contributors: [GNU C Library — String Length](https://sourceware.org/glibc/manual/latest/html_node/String-Length.html). [Source terms](https://www.gnu.org/licenses/fdl-1.3.html).
+
+Linux man-pages project: [Linux man-pages — strlen(3)](https://man7.org/linux/man-pages/man3/strlen.3.html). [Source terms](https://man7.org/linux/man-pages/man7/man-pages.7.html).
 
 This page's text, translations and illustrations were created for LMX and are available under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). When redistributing, credit this page, link the licence and identify your changes.

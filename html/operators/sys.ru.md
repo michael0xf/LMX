@@ -88,21 +88,37 @@ additionPriority :int sys.priority("+")
 [Сериализация](../LMX_semantics.ru.md#source-codec) · [Восстановление](../LMX_semantics.ru.md#from-lmx-contract)
 
 <a id="operator-read"></a>
-### Что получилось после чтения строки
+### Поле после разбора документа
 
-Вернёмся к [счётчику](../operators.ru.md#operator-paths). В Python вызов [`json.loads`](https://docs.python.org/3/library/json.html) читает запись, а метод [`get`](https://docs.python.org/3/library/stdtypes.html#dict.get) выбирает поле и подставляет запасное значение, если поля нет.
+После [разбора JSON](../reading/json.ru.md#reading-example-json-parse) у программы есть документ. При чтении [счётчика](../operators.ru.md#operator-paths) нужны две величины. Первая показывает, удалось ли [найти поле](../reading/json.ru.md#reading-example-json-field). Вторая хранит само число.
 
-```python
-import json
+«Вернуть значение по ключу, если ключ есть в словаре, иначе значение по умолчанию». [Справочник Python, dict.get, перевод](https://docs.python.org/3/library/stdtypes.html#dict.get)
 
-for source in ('{"count":0}', '{}'):
-    record = json.loads(source)
-    print(record.get("count", 42))
+После проверки типа поля этот выбор можно выразить [условным оператором](basic.ru.md#operator-price).
+
+```lmx
+CounterValue:
+    present :int
+    count :int
+    return: int
+    read:
+        return: present ? count : 42
 ```
 
-Программа выводит 0 и 42. При чтении [документа JSON](../reading/json.ru.md#reading-content) мы получаем данные для дальнейшего выбора. У `sys.fromLmx` свой входной язык — текст LMX. Результат разбора здесь тоже можно [исследовать как данные](../LMX_semantics.ru.md#pure-graph-and-execution). Даже если в графе есть вызов, сам разбор его не запускает.
+Вызовы `CounterValue.read(1 0)` и `CounterValue.read(1 7)` возвращают 0 и 7. При `CounterValue.read(0 0)` метод возвращает 42. Последний ноль просто занимает место аргумента. В [Maybe](maybe.ru.md#operator-absence) признак присутствия и число хранятся вместе.
 
-Если важны [ссылки на общий объект](graph.ru.md#operator-copy), при сохранении нужно передать и эту связь. Сравните, [что записывает `sys.toLmx`](../LMX_semantics.ru.md#source-codec) и как устроено [двоичное представление сообщения](../reading/binary-messages.ru.md#reading-content).
+![Если count найден, сохраняется его значение, в том числе нуль. Только при отсутствии поля берётся 42.](../figures/sys-read.ru.svg)
+
+### Восстановление графа LMX
+
+Для текста LMX служит `sys.fromLmx`. В следующем фрагменте `snapshot` ссылается на уже построенную структуру. Первый вызов получает её текстовое представление, второй строит из него граф.
+
+```lmx
+text :[]char sys.toLmx(snapshot)
+restored :@ sys.fromLmx(text)
+```
+
+Записанный в графе [вызов](../LMX_semantics.ru.md#pure-graph-and-execution) при разборе остаётся данными. Если два поля вели к [общей цели](graph.ru.md#operator-copy), при восстановлении важна и эта связь. Сравните [правила сохранения](../LMX_semantics.ru.md#source-codec) с [двоичным представлением сообщения](../reading/binary-messages.ru.md#reading-example-binary-messages-values).
 
 ## 6. Выполнение и диагностика
 

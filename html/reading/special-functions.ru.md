@@ -32,9 +32,13 @@ Bessel functions описывают, например, колебания, за�
 
 <a id="reading-quote-1"></a>
 
-> Special functions — конкретные mathematical functions, имеющие более или менее установившиеся названия и обозначения благодаря важности для mathematical analysis, functional analysis, geometry, physics или других применений.
+Что помогает узнать одну и ту же специальную функцию в формулах из разных областей математики?
 
-перевод [Special functions — конкретные mathematical functions, имеющие более…](https://en.wikipedia.org/w/index.php?title=Special_functions&oldid=1373742460#mw-content-text).
+> устоявшиеся благодаря их важности названия и обозначения
+
+перевод [устоявшиеся благодаря их важности названия и обозначения…](https://en.wikipedia.org/w/index.php?title=Special_functions&oldid=1373742460#mw-content-text).
+
+Например, запись B(2, 3) обозначает значение бета-функции. Его можно получить [интегрированием](../read.html?doc=html/reading/integration.ru.md&lang=ru#reading-content) выражения x(1 − x)² от 0 до 1. Получится 1/12.
 
 
 ## Одна функция, несколько способов вычисления
@@ -59,9 +63,13 @@ Recurrence связывает значения функции в соседни�
 
 <a id="reading-quote-2"></a>
 
-> Многие special functions возникают как решения differential equations или integrals от elementary functions. Поэтому таблицы integrals обычно включают описания special functions, а таблицы special functions содержат важнейшие integrals, по крайней мере integral representations этих функций.
+Откуда берутся многие специальные функции?
 
-перевод [Многие special functions возникают как решения differential equations…](https://en.wikipedia.org/w/index.php?title=Special_functions&oldid=1373742460#Tables_of_special_functions).
+> возникают как решения дифференциальных уравнений или интегралы от элементарных функций
+
+перевод [возникают как решения дифференциальных уравнений или интегралы от…](https://en.wikipedia.org/w/index.php?title=Special_functions&oldid=1373742460#Tables_of_special_functions).
+
+Верхний предел [интеграла](../read.html?doc=html/reading/integration.ru.md&lang=ru#reading-content) можно менять. Например, интеграл от exp(−t²) по t от 0 до x, умноженный на 2/√π, задаёт функцию ошибок erf(x). При x = 0 границы совпадают, поэтому erf(0) = 0.
 
 
 <a id="reading-quote-4"></a>
@@ -383,11 +391,11 @@ Standard\assert(math.j0(3.0) < 0.0)
 
 <a id="reading-source-1"></a>
 
-1. Special functions — перевод [Special functions — конкретные mathematical functions, имеющие более…](https://en.wikipedia.org/w/index.php?title=Special_functions&oldid=1373742460#mw-content-text).
+1. Special functions — перевод [устоявшиеся благодаря их важности названия и обозначения…](https://en.wikipedia.org/w/index.php?title=Special_functions&oldid=1373742460#mw-content-text).
 
 <a id="reading-source-2"></a>
 
-2. Special functions — перевод [Многие special functions возникают как решения differential equations…](https://en.wikipedia.org/w/index.php?title=Special_functions&oldid=1373742460#Tables_of_special_functions).
+2. Special functions — перевод [возникают как решения дифференциальных уравнений или интегралы от…](https://en.wikipedia.org/w/index.php?title=Special_functions&oldid=1373742460#Tables_of_special_functions).
 
 <a id="reading-source-3"></a>
 

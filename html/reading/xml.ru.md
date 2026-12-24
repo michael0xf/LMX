@@ -77,9 +77,13 @@ Node имеет место в дереве; его имя и attributes позв
 
 <a id="reading-quote-1"></a>
 
-> Extensible Markup Language, или XML, — markup language и file format для хранения, передачи и восстановления данных. Он задаёт правила encoding документов в форме, читаемой человеком и машиной. XML определяют XML 1.0 Specification, выпущенная World Wide Web Consortium в 1998 году, и другие связанные specifications — все они являются свободными open standards.
+Зачем описывать структуру документа?
 
-перевод [Extensible Markup Language, или XML, — markup language…](https://en.wikipedia.org/wiki/XML#:~:text=Extensible%20Markup%20Language%20%28XML%29%20is%20a%20markup%20language).
+> для хранения, передачи и восстановления данных
+
+перевод [для хранения, передачи и восстановления данных…](https://en.wikipedia.org/wiki/XML#:~:text=Extensible%20Markup%20Language%20%28XML%29%20is%20a%20markup%20language).
+
+В накладной у каждой позиции своя цена. Получатель восстанавливает вложенность элементов и узнаёт, какая цена относится к какому товару. В [электронной таблице](../read.html?doc=html/reading/spreadsheets.ru.md&lang=ru#reading-content) ту же связь обычно передают расположением в одной строке.
 
 
 ## Сохранить дерево или следовать событиям
@@ -106,9 +110,11 @@ Parser разбирает документ. Он может построить �
 
 <a id="reading-quote-2"></a>
 
-> Как markup language, XML обозначает, классифицирует и структурно организует информацию. XML tags представляют data structure и содержат metadata. Между tags находятся данные, записанные по правилам XML standard. Дополнительная XML schema, или XSD, определяет metadata, необходимые для интерпретации и validation XML.
+> XML присваивает данным метки, распределяет их по категориям и задаёт их структуру.
 
-перевод [Как markup language, XML обозначает, классифицирует и структурно…](https://en.wikipedia.org/wiki/XML#:~:text=As%20a%20markup%20language%2C%20XML%20labels).
+перевод [XML присваивает данным метки, распределяет их по категориям…](https://en.wikipedia.org/wiki/XML#:~:text=As%20a%20markup%20language%2C%20XML%20labels).
+
+В расписании могут быть два времени с одинаковым значением 12:30. Одно относится к прибытию первого поезда, другое к отправлению второго. Название элемента подсказывает, что произошло, а его место в дереве — с каким поездом.
 
 
 ## Правильная запись и правильный документ
@@ -3111,11 +3117,11 @@ ezxml_error относится к parser diagnostic, а не к последни
 
 <a id="reading-source-1"></a>
 
-1. XML — перевод [Extensible Markup Language, или XML, — markup language…](https://en.wikipedia.org/wiki/XML#:~:text=Extensible%20Markup%20Language%20%28XML%29%20is%20a%20markup%20language).
+1. XML — перевод [для хранения, передачи и восстановления данных…](https://en.wikipedia.org/wiki/XML#:~:text=Extensible%20Markup%20Language%20%28XML%29%20is%20a%20markup%20language).
 
 <a id="reading-source-2"></a>
 
-2. XML — перевод [Как markup language, XML обозначает, классифицирует и структурно…](https://en.wikipedia.org/wiki/XML#:~:text=As%20a%20markup%20language%2C%20XML%20labels).
+2. XML — перевод [XML присваивает данным метки, распределяет их по категориям…](https://en.wikipedia.org/wiki/XML#:~:text=As%20a%20markup%20language%2C%20XML%20labels).
 
 <a id="reading-source-3"></a>
 

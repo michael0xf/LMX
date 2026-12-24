@@ -103,11 +103,13 @@ Recognising individual units and building nested structure solve different parts
 
 <a id="reading-quote-1"></a>
 
-Literals and grouping let a pattern be assembled from smaller matching units.
+What does a pattern match?
 
 > A regex pattern matches a target string.
 
 [A regex pattern matches a target string…](https://en.wikipedia.org/wiki/Regular_expression#:~:text=A%20regex%20pattern%20matches%20a%20target%20string.).
+
+There is a digit in `7x`. That alone does not make the input a number. [Search and full matching](../operators/pattern.en.md#operator-match) answer different questions.
 
 
 ## Tokens acquire relationships
@@ -143,6 +145,8 @@ A class describes a set of possible characters rather than one fixed spelling.
 > The character class is the most basic regex concept after a literal match.
 
 [The character class is the most basic regex…](https://en.wikipedia.org/wiki/Regular_expression#:~:text=The%20character%20class%20is%20the%20most%20basic%20regex%20concept).
+
+A carriage number starts with one of two Cyrillic letters, А or Б, followed by three digits. The class `[АБ]` occupies one position in the pattern. Either letter fits in that position, but the pair does not.
 
 
 ## An error should show the next expected step

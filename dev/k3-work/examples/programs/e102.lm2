@@ -1,6 +1,6 @@
 include: "<stddef.h>"
 
-# e102: example 104 (LMX_semantics.en.md:2148)
+# e102: example 104 (LMX_semantics.en.md:2187)
 myStruct:
     a :int 1
 templates:

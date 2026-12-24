@@ -258,16 +258,24 @@ Recursive partition означает повторять разбиение уж�
 
 <a id="reading-quote-1"></a>
 
-> Discrete global grid (DGG) — mosaic, покрывающая всю поверхность Земли. Математически это space partitioning: множество непустых областей, образующих разбиение земной поверхности. При обычном grid modelling для упрощения вычислений положения каждую область представляют точкой, рассматривая grid как набор region-points. Каждая область или region-point называется cell.
+Как выглядит глобальная сетка, если рассматривать её ячейки вместе?
 
-перевод [Discrete global grid (DGG) — mosaic, покрывающая всю…](https://en.wikipedia.org/w/index.php?title=Discrete_global_grid&oldid=1386029637#mw-content-text).
+> мозаика, покрывающая всю поверхность Земли
+
+перевод [мозаика, покрывающая всю поверхность Земли…](https://en.wikipedia.org/w/index.php?title=Discrete_global_grid&oldid=1386029637#mw-content-text).
+
+На плоском участке [карты](../read.html?doc=html/reading/geodata.ru.md&lang=ru#reading-content) проведём границу двух ячеек по отметке 100 м. Точки на отметках 99 и 101 м разделяют всего два метра. Поиск в радиусе трёх метров от первой точки должен захватить и соседнюю ячейку.
 
 
 <a id="reading-quote-2"></a>
 
-> Когда каждая cell grid подвергается recursive partition, возникает последовательность discrete global grids со всё более высоким разрешением. Получившуюся иерархическую grid называют hierarchical DGG, иногда global hierarchical tessellation или DGG system.
+Что даёт повторное деление ячеек сетки на более мелкие?
 
-перевод [Когда каждая cell grid подвергается recursive partition, возникает…](https://en.wikipedia.org/w/index.php?title=Discrete_global_grid&oldid=1386029637#mw-content-text).
+> всё более высокое разрешение
+
+перевод [всё более высокое разрешение…](https://en.wikipedia.org/w/index.php?title=Discrete_global_grid&oldid=1386029637#mw-content-text).
+
+Разделим квадрат со стороной 80 м на четыре равных квадрата, затем каждый из них ещё на четыре. Получится 16 ячеек со стороной 20 м. Так же можно последовательно уточнять [участок карты](../read.html?doc=html/reading/tilemaps.ru.md&lang=ru#reading-content).
 
 
 ## Собрать соседние объекты в группы
@@ -661,11 +669,11 @@ Standard\assert(geo.collision\ccdVec3Y(@nearest) = 0 && geo.collision\ccdVec3Z(@
 
 <a id="reading-source-1"></a>
 
-1. Discrete global grid — перевод [Discrete global grid (DGG) — mosaic, покрывающая всю…](https://en.wikipedia.org/w/index.php?title=Discrete_global_grid&oldid=1386029637#mw-content-text).
+1. Discrete global grid — перевод [мозаика, покрывающая всю поверхность Земли…](https://en.wikipedia.org/w/index.php?title=Discrete_global_grid&oldid=1386029637#mw-content-text).
 
 <a id="reading-source-2"></a>
 
-2. Discrete global grid — перевод [Когда каждая cell grid подвергается recursive partition, возникает…](https://en.wikipedia.org/w/index.php?title=Discrete_global_grid&oldid=1386029637#mw-content-text).
+2. Discrete global grid — перевод [всё более высокое разрешение…](https://en.wikipedia.org/w/index.php?title=Discrete_global_grid&oldid=1386029637#mw-content-text).
 
 <a id="reading-source-3"></a>
 

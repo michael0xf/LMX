@@ -167,7 +167,7 @@ A folder of pictures, sounds and a game description needs to travel as one file.
 
 Each entry, an individual archive record, has a name, contents and metadata, additional information such as modification time or permissions. Compression makes data smaller; archiving combines entries into one package. They can be combined, but neither requires the other.
 
-ZIP stores entries individually, each using its own compression method or none. The passage below explains a useful consequence: reading one file need not require decompressing its neighbours. The actual format and packaging method determine this behaviour more reliably than the filename extension alone.
+ZIP stores entries individually, each using its own compression method or none. This allows a reader to extract one file from a ZIP archive while leaving its neighbours compressed. The actual format and packaging method determine this behaviour more reliably than the filename extension alone.
 
 <a id="reading-connection-compression"></a>
 
@@ -185,11 +185,13 @@ Names and metadata preserve the roles of individual entries.
 
 <a id="reading-quote-1"></a>
 
-Independent entries let ZIP operate on selected files instead of necessarily processing the entire package.
+How does ZIP store its contents?
 
 > Each file is stored separately
 
 [Each file is stored separately…](https://en.wikipedia.org/wiki/ZIP_(file_format)#:~:text=.ZIP%20files%20are%20archives%20that%20store%20multiple%20files.).
+
+A ZIP archive can store an already compressed photograph unchanged and [compress](../read.html?doc=html/reading/compression.en.md&lang=en#reading-content) its text description separately. The entry for each file tells the reader which method to use.
 
 
 ## When an entry name becomes a path
@@ -230,9 +232,9 @@ Three parts are required, but the archive listing contains only two. This compar
 
 ## How entries are arranged inside the file
 
-Tar places each entry’s header, its name and size information, before its payload, the contents themselves. A traditional tar block is 512 bytes; padding extends a short entry to the block boundary. A five-byte file therefore occupies more than five bytes in the archive.
+In a tar archive a header stores the name and size before the file contents, or payload. A tar block holds 512 bytes. A simple five-byte file needs one header block and one data block. After the five data bytes, another 507 bytes of padding complete the block. The next entry therefore starts 1024 bytes from the beginning of this one.
 
-ZIP places a central directory, a list of entries and their locations, near the end of the archive. A reader can find an entry there and then go to its data. The microtar examples below show the sequential route: describe `moon.txt`, write `hello`, finish the archive. See [using microtar](https://github.com/rxi/microtar#basic-usage).
+Near the end of a ZIP archive, the central directory lists entries and their locations. It lets a reader look up a particular file directly. We will follow a sequential tar write with [microtar](https://github.com/rxi/microtar#basic-usage). First supply the name `moon.txt` and size, then write `hello` and finish the archive.
 
 <a id="reading-quote-2"></a>
 
@@ -241,6 +243,8 @@ A stored directory separates discovering archive contents from reading every ent
 > A directory is placed at the end of a ZIP file.
 
 [A directory is placed at the end of…](https://en.wikipedia.org/wiki/ZIP_(file_format)#:~:text=A%20directory%20is%20placed%20at%20the%20end%20of%20a%20ZIP%20file.).
+
+An archive viewer can list names from the directory without decompressing every file.
 
 
 <a id="reading-quote-3"></a>

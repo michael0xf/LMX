@@ -119,9 +119,13 @@ Key agreement — согласование ключевого материала
 
 <a id="reading-quote-1"></a>
 
-> Diffie–Hellman key exchange, или DH, — математический способ защищённо получить symmetric cryptographic key через public channel. Он назван по именам Whitfield Diffie и Martin Hellman, опубликовавших его в 1976 году. DH — один из ранних практически реализованных примеров key exchange в cryptography.
+В чём состоит задача обмена ключами?
 
-перевод [Diffie–Hellman key exchange, или DH, — математический способ…](https://en.wikipedia.org/wiki/Diffie%E2%80%93Hellman_key_exchange#:~:text=Diffie%E2%80%93Hellman%20%28DH%29%20key%20exchange%20is%20a%20mathematical%20method).
+> безопасное получение симметричного ключа по открытому каналу
+
+перевод [безопасное получение симметричного ключа по открытому каналу…](https://en.wikipedia.org/wiki/Diffie%E2%80%93Hellman_key_exchange#:~:text=Diffie%E2%80%93Hellman%20%28DH%29%20key%20exchange%20is%20a%20mathematical%20method).
+
+Открытый канал здесь означает, что обмен доступен наблюдателю. Чтобы установить, кто участвует в обмене, нужна также [проверка подлинности](hash-authentication.ru.md#reading-content).
 
 
 ## Для чего нужна цифровая подпись
@@ -142,9 +146,13 @@ Digital signature — подпись данных — создаётся с priv
 
 <a id="reading-quote-2"></a>
 
-> Традиционно защищённый encrypted exchange требовал предварительно обменяться keys безопасным физическим способом, например бумажными списками через доверенного courier. Diffie–Hellman, напротив, позволяет двум сторонам без предварительного знания друг о друге совместно установить shared secret key через insecure channel. Затем key можно использовать для encryption последующего обмена с помощью symmetric-key cipher.
+После установления общего ключа начинается следующий этап.
 
-перевод [Традиционно защищённый encrypted exchange требовал предварительно обменяться keys…](https://en.wikipedia.org/wiki/Diffie%E2%80%93Hellman_key_exchange#:~:text=Traditionally%2C%20secure%20encrypted%20communication%20between%20two%20parties).
+> Затем этот ключ можно использовать для шифрования последующих сообщений
+
+перевод [Затем этот ключ можно использовать для шифрования последующих…](https://en.wikipedia.org/wiki/Diffie%E2%80%93Hellman_key_exchange#:~:text=Traditionally%2C%20secure%20encrypted%20communication%20between%20two%20parties).
+
+В описании сеанса различайте установление общего ключа и передачу самих сообщений. Это две стадии обмена.
 
 
 ## Почему важны назначение и формат ключа
@@ -690,11 +698,11 @@ Public key, точные message bytes и signature независимо пос�
 
 <a id="reading-source-1"></a>
 
-1. Diffie–Hellman key exchange — перевод [Diffie–Hellman key exchange, или DH, — математический способ…](https://en.wikipedia.org/wiki/Diffie%E2%80%93Hellman_key_exchange#:~:text=Diffie%E2%80%93Hellman%20%28DH%29%20key%20exchange%20is%20a%20mathematical%20method).
+1. Diffie–Hellman key exchange — перевод [безопасное получение симметричного ключа по открытому каналу…](https://en.wikipedia.org/wiki/Diffie%E2%80%93Hellman_key_exchange#:~:text=Diffie%E2%80%93Hellman%20%28DH%29%20key%20exchange%20is%20a%20mathematical%20method).
 
 <a id="reading-source-2"></a>
 
-2. Diffie–Hellman key exchange — перевод [Традиционно защищённый encrypted exchange требовал предварительно обменяться keys…](https://en.wikipedia.org/wiki/Diffie%E2%80%93Hellman_key_exchange#:~:text=Traditionally%2C%20secure%20encrypted%20communication%20between%20two%20parties).
+2. Diffie–Hellman key exchange — перевод [Затем этот ключ можно использовать для шифрования последующих…](https://en.wikipedia.org/wiki/Diffie%E2%80%93Hellman_key_exchange#:~:text=Traditionally%2C%20secure%20encrypted%20communication%20between%20two%20parties).
 
 <a id="reading-source-3"></a>
 

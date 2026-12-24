@@ -583,9 +583,9 @@
 
 ## Содержимое и упаковка
 
-WAV — формат звукового container. Часто внутри него PCM, pulse-code modulation: последовательная запись амплитуды числовыми samples. Sample rate сообщает число samples каждого channel за секунду, bit depth — точность их численного представления. LPCM в цитате означает linear PCM, где соседние числовые уровни соответствуют равным изменениям амплитуды.
+WAV — формат звукового container. Часто внутри него PCM, pulse-code modulation: последовательная запись амплитуды числовыми samples. Sample rate сообщает число samples каждого channel за секунду, bit depth — точность их численного представления. При линейной записи (LPCM) равным шагам числовой шкалы соответствуют равные изменения амплитуды.
 
-Но WAV может хранить и другую запись. Поэтому decoder, программа восстановления, читает содержимое header, заголовка, а не угадывает способ decoding по расширению. Audio bitstream в статье — поток bits, содержащий звук по правилам выбранного формата. Узнав эти правила, можно получить samples и передать их следующему звену без изменения смысла.
+Но WAV может хранить и другую запись. Поэтому decoder, программа восстановления, читает содержимое header, заголовка, а не угадывает способ decoding по расширению. Поток звуковых данных (audio bitstream) представляет собой последовательность битов, записанных по правилам выбранного формата. Узнав эти правила, можно получить samples и передать их следующему звену без изменения смысла.
 
 <a id="reading-connection-digital-audio"></a>
 
@@ -603,16 +603,52 @@ Container и codec сообщают, как получить PCM samples и пр
 
 <a id="reading-quote-1"></a>
 
-> Waveform Audio File Format, сокращённо WAVE или WAV по расширению файла, — стандарт audio file format для хранения audio bitstream на персональных компьютерах. Формат был разработан и впервые опубликован IBM и Microsoft в 1991 году.
+Для чего предназначен WAV?
 
-перевод [Waveform Audio File Format, сокращённо WAVE или WAV…](https://en.wikipedia.org/w/index.php?title=WAV&oldid=1389321239#mw-content-text).
+> стандарт хранения потока звуковых данных на персональных компьютерах
 
+перевод [стандарт хранения потока звуковых данных на персональных компьютерах…](https://en.wikipedia.org/w/index.php?title=WAV&oldid=1389321239#mw-content-text).
+
+У двух файлов с одинаковым расширением могут различаться число каналов и частота отсчётов. Поэтому перед объединением записей проверьте [параметры звука](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru#reading-content) в заголовках обоих файлов.
+
+
+<a id="reading-quote-5"></a>
+
+> Возвращает ширину отсчёта в байтах.
+
+перевод [Возвращает ширину…](https://docs.python.org/3/library/wave.html#:~:text=Returns%20sample%20width%20in%20bytes.).
+
+Увеличение числа каналов меняет размер кадра. Ширина отдельного отсчёта может остаться прежней.
+
+
+<a id="reading-example-offset-audio-formats"></a>
+
+### Сколько места займут три стереокадра?
+
+Звук записан без сжатия. В каждом [кадре](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru#reading-content) по одному отсчёту левого и правого каналов. Каждому отсчёту отвели два байта.
+
+```lmx
+frames :int 3
+channels :int 2
+bytesPerSample :int 2
+return: frames * channels * bytesPerSample
+```
+
+Три кадра дают шесть отсчётов, всего 12 байтов. Прибавлять размер заголовка WAV понадобится при расчёте объёма всего файла.
+
+Полный пример: [reading\_offsets.lm2](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Freading_offsets.lm2&lang=ru#line-74).
+
+<a id="reading-figure-7"></a>
+
+![Порядок отсчётов двух каналов](images/audio-formats-7.ru.svg)
+
+L означает левый канал, R правый. Под каждым отсчётом даны номера двух его байтов. Новый кадр начинается каждые четыре байта.
 
 ## Что сохраняется при сжатии
 
 Lossless compression позволяет точно восстановить исходные значения samples; так работает FLAC. Lossy compression допускает их изменение ради меньшего потока; к этому семейству относятся MP3 и Vorbis. Bitrate — число закодированных bits за секунду — описывает расход данных, но сам по себе не измеряет качество. Повторное lossy encoding может добавить новые изменения и не возвращает прежние подробности. Timestamp, отметка времени, добавляет ещё одно измерение: она позволяет соотнести звук с video на общей шкале.
 
-Следующая выдержка называет ADPCM, adaptive differential pulse-code modulation: способ сохранять звук через адаптивно кодируемые различия, один из вариантов содержимого WAV. Она уточняет исходную мысль: container и codec нужно узнавать отдельно. Metadata — названия, метки и другие описательные данные — тоже могут различаться, даже если после decoding получаются одинаковые samples.
+Один из вариантов записи в WAV — ADPCM (adaptive differential pulse-code modulation). Этот способ кодирует разности с шагом, который подстраивается под сигнал. Она уточняет исходную мысль: container и codec нужно узнавать отдельно. Metadata — названия, метки и другие описательные данные — тоже могут различаться, даже если после decoding получаются одинаковые samples.
 
 <a id="reading-connection-compression"></a>
 
@@ -626,9 +662,13 @@ Lossless compression позволяет точно восстановить ис
 
 <a id="reading-quote-2"></a>
 
-> Обычный способ кодирования bitstream — linear pulse-code modulation (LPCM); он служит основным форматом несжатого audio в Microsoft Windows. Реже WAV container может хранить другой формат, в частности lossy adaptive differential pulse-code modulation (ADPCM).
+Можно ли по расширению файла заключить, что внутри записаны целые числа?
 
-перевод [Обычный способ кодирования bitstream — linear pulse-code modulation…](https://en.wikipedia.org/w/index.php?title=WAV&oldid=1389321239#mw-content-text).
+> контейнер WAV может содержать данные в другом формате
+
+перевод [контейнер WAV может содержать данные в другом формате…](https://en.wikipedia.org/w/index.php?title=WAV&oldid=1389321239#mw-content-text).
+
+Один файл WAV может хранить 32-битные целые числа, другой — 32-битные числа с плавающей точкой. В обоих случаях отсчёт занимает четыре байта. Способ чтения этих байтов задаёт описание формата.
 
 
 ## Воспроизведение требует общего времени
@@ -990,11 +1030,11 @@ Standard\assert(pcm[3] = 16384 && pcm[4] = 32767)
 
 <a id="reading-source-1"></a>
 
-1. WAV — перевод [Waveform Audio File Format, сокращённо WAVE или WAV…](https://en.wikipedia.org/w/index.php?title=WAV&oldid=1389321239#mw-content-text).
+1. WAV — перевод [стандарт хранения потока звуковых данных на персональных компьютерах…](https://en.wikipedia.org/w/index.php?title=WAV&oldid=1389321239#mw-content-text).
 
 <a id="reading-source-2"></a>
 
-2. WAV — перевод [Обычный способ кодирования bitstream — linear pulse-code modulation…](https://en.wikipedia.org/w/index.php?title=WAV&oldid=1389321239#mw-content-text).
+2. WAV — перевод [контейнер WAV может содержать данные в другом формате…](https://en.wikipedia.org/w/index.php?title=WAV&oldid=1389321239#mw-content-text).
 
 <a id="reading-source-3"></a>
 
@@ -1003,6 +1043,10 @@ Standard\assert(pcm[3] = 16384 && pcm[4] = 32767)
 <a id="reading-source-4"></a>
 
 4. FLAC FAQ — Supported sample types — перевод [FLAC не…](https://xiph.org/flac/faq.html#:~:text=FLAC%20does%20not%20support%20floating%20point%20samples).
+
+<a id="reading-source-5"></a>
+
+5. Python — wave.getsampwidth — перевод [Возвращает ширину…](https://docs.python.org/3/library/wave.html#:~:text=Returns%20sample%20width%20in%20bytes.).
 
 <details>
 <summary>Связанные материалы (567)</summary>
@@ -1583,5 +1627,7 @@ Wikipedia contributors: [WAV — авторы и история изменени
 David Reid: [dr\_wav: writing](https://github.com/mackron/dr_libs/blob/master/dr_wav.h). [Public domain](https://github.com/mackron/dr_libs/blob/master/dr_wav.h#L1-L3).
 
 Xiph.Org Foundation: [FLAC FAQ — Supported sample types](https://xiph.org/flac/faq.html).
+
+Python Software Foundation: [Python — wave.getsampwidth](https://docs.python.org/3/library/wave.html). [Условия источника](https://docs.python.org/3/license.html).
 
 текст, переводы и рисунки этой страницы созданы для проекта LMX и доступны по [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). При распространении указывайте эту страницу, лицензию и собственные изменения.

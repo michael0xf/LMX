@@ -634,9 +634,13 @@ Element обозначает часть документа: heading — заго
 
 <a id="reading-quote-1"></a>
 
-> Hypertext Markup Language, или HTML, — стандартный markup language для документов, предназначенных для отображения в web browser. Он определяет содержание и структуру web content. Ему часто помогают технологии вроде Cascading Style Sheets, или CSS, и scripting languages, например JavaScript.
+Какую роль играет язык HTML?
 
-перевод [Hypertext Markup Language, или HTML, — стандартный markup…](https://en.wikipedia.org/wiki/HTML#:~:text=Hypertext%20Markup%20Language%20%28HTML%29%20is%20the%20standard%20markup%20language).
+> Он определяет содержание и структуру веб-страницы.
+
+перевод [Он определяет содержание и структуру веб-страницы…](https://en.wikipedia.org/wiki/HTML#:~:text=Hypertext%20Markup%20Language%20%28HTML%29%20is%20the%20standard%20markup%20language).
+
+При уменьшении ширины окна заголовок может занять две строки. В дереве страницы это всё ещё один заголовок. Сравните с [нумерацией строк в Commander](../commander.ru.md#document).
 
 
 ## Из структуры получается расположение
@@ -659,9 +663,13 @@ CSS selector выбирает элементы, к которым относит
 
 <a id="reading-quote-2"></a>
 
-> HTML — markup language, с помощью которого web browsers интерпретируют и компонуют текст, изображения и другие материалы в видимые или озвучиваемые web pages. Default characteristics каждого элемента HTML markup определяются browser. Дизайнер страницы может изменить или дополнить их, применяя CSS.
+Что можно сделать со свойствами оформления, заданными браузером по умолчанию?
 
-перевод [HTML — markup language, с помощью которого web…](https://en.wikipedia.org/wiki/HTML#:~:text=HTML%20is%20a%20markup%20language%20that%20web%20browsers%20use).
+> эти свойства можно изменить или дополнить
+
+перевод [эти свойства можно изменить или дополнить…](https://en.wikipedia.org/wiki/HTML#:~:text=HTML%20is%20a%20markup%20language%20that%20web%20browsers%20use).
+
+При подготовке страницы к печати у ссылки можно убрать цвет и сохранить подчёркивание. На бумаге читатель по-прежнему увидит, какие слова служили ссылкой. В дереве документа её адрес останется прежним.
 
 
 ## Действие имеет место в дереве
@@ -2930,11 +2938,11 @@ Gumbo output принадлежит первой строке.
 
 <a id="reading-source-1"></a>
 
-1. HTML — перевод [Hypertext Markup Language, или HTML, — стандартный markup…](https://en.wikipedia.org/wiki/HTML#:~:text=Hypertext%20Markup%20Language%20%28HTML%29%20is%20the%20standard%20markup%20language).
+1. HTML — перевод [Он определяет содержание и структуру веб-страницы…](https://en.wikipedia.org/wiki/HTML#:~:text=Hypertext%20Markup%20Language%20%28HTML%29%20is%20the%20standard%20markup%20language).
 
 <a id="reading-source-2"></a>
 
-2. HTML — перевод [HTML — markup language, с помощью которого web…](https://en.wikipedia.org/wiki/HTML#:~:text=HTML%20is%20a%20markup%20language%20that%20web%20browsers%20use).
+2. HTML — перевод [эти свойства можно изменить или дополнить…](https://en.wikipedia.org/wiki/HTML#:~:text=HTML%20is%20a%20markup%20language%20that%20web%20browsers%20use).
 
 <a id="reading-source-3"></a>
 

@@ -60,11 +60,13 @@ Overlapping local weights show which control points contribute to a portion of t
 
 <a id="reading-quote-1"></a>
 
-Knots and their multiplicities control how curve pieces join, while basis functions provide a common representation.
+What do we check at the knot where two parts of a spline meet?
 
 > the continuity of the function and its derivatives
 
 [the continuity of the function and its derivatives…](https://en.wikipedia.org/w/index.php?title=B-spline&oldid=1383141232#mw-content-text).
+
+Join y = x on the left of zero to y = 2x on the right. Both pass through the origin. The [slope](../read.html?doc=html/reading/differential-equations.en.md&lang=en#reading-content) is 1 on the left and 2 on the right. The graph has a corner at the join even though there is no gap.
 
 
 <a id="reading-quote-4"></a>
@@ -103,6 +105,8 @@ The same control-point machinery supports both shape design and analysis of meas
 > curves and surfaces through a set of control points
 
 [curves and surfaces through a set of control…](https://en.wikipedia.org/w/index.php?title=B-spline&oldid=1383141232#mw-content-text).
+
+Let (0, 0), (1, 2) and (2, 0) define one quadratic Bézier segment. At parameter ½ their weights are ¼, ½ and ¼. The point on the curve is (1, 1). The middle control point lies one unit higher.
 
 
 <a id="reading-example-splines-lmx-1"></a>

@@ -223,14 +223,18 @@ Compilation переводит программу в другую форму и�
 
 <a id="reading-quote-1"></a>
 
-> Just-in-time compilation, или JIT, также называемая dynamic translation или run-time compilation, — это compilation компьютерного кода во время исполнения программы, а не до него. Она может переводить source code, но чаще переводит bytecode в machine code, который затем исполняется непосредственно.
+В какой момент работает JIT-компилятор?
 
-перевод [Just-in-time compilation, или JIT, также называемая dynamic translation…](https://en.wikipedia.org/wiki/Just-in-time_compilation#:~:text=Just-in-time%20%28JIT%29%20compilation%20%28also%20dynamic%20translation).
+> компиляция кода во время выполнения программы
+
+перевод [компиляция кода во время выполнения программы…](https://en.wikipedia.org/wiki/Just-in-time_compilation#:~:text=Just-in-time%20%28JIT%29%20compilation%20%28also%20dynamic%20translation).
+
+При первом вычислении [формулы](../read.html?doc=html/reading/spreadsheets.ru.md&lang=ru#reading-content) в таблице программа может затратить время на её компиляцию. Если меняются только числа в ячейках, готовый код можно вызвать повторно. Поэтому первый расчёт и серию пересчётов полезно измерять отдельно.
 
 
 ## Когда подготовка окупается
 
-Для одного вычисления перевод может занять больше времени, чем само исполнение. Если выражение повторяется тысячи раз, одна подготовка распределяется между всеми вызовами. Поэтому некоторые JIT systems сначала наблюдают за работой и выбирают часто исполняемые участки. Следующая выдержка описывает именно такой подход; небольшой JIT generator может просто выпускать код по запросу, без постоянного анализа. Выигрыш зависит от повторного использования, а не от одного названия JIT. Для выполнения подготовленного кода есть общее условие. ABI (application binary interface) — соглашение машинного кода о передаче аргументов, результате и сохранении registers, небольших рабочих ячеек процессора.
+Для одного вычисления перевод может занять больше времени, чем само исполнение. Если выражение повторяется тысячи раз, одна подготовка распределяется между всеми вызовами. Поэтому некоторые JIT systems сначала наблюдают за работой и выбирают часто исполняемые участки. В простом случае достаточно сгенерировать код по запросу и сохранить результат для последующих вызовов. Выигрыш зависит от повторного использования, а не от одного названия JIT. Для выполнения подготовленного кода есть общее условие. ABI (application binary interface) — соглашение машинного кода о передаче аргументов, результате и сохранении registers, небольших рабочих ячеек процессора.
 
 <a id="reading-figure-2"></a>
 
@@ -240,9 +244,13 @@ Compilation переводит программу в другую форму и�
 
 <a id="reading-quote-2"></a>
 
-> Система с JIT compiler обычно непрерывно анализирует исполняемый код и выделяет участки, для которых ускорение после compilation или recompilation перевесило бы затраты на compilation этого кода.
+Что сопоставляют с затратами на подготовку кода?
 
-перевод [Система с JIT compiler обычно непрерывно анализирует исполняемый…](https://en.wikipedia.org/wiki/Just-in-time_compilation#:~:text=A%20system%20implementing%20a%20JIT%20compiler%20typically%20continuously%20analyses).
+> ускорение, полученное благодаря компиляции или повторной компиляции
+
+перевод [ускорение, полученное благодаря компиляции или повторной компиляции…](https://en.wikipedia.org/wiki/Just-in-time_compilation#:~:text=A%20system%20implementing%20a%20JIT%20compiler%20typically%20continuously%20analyses).
+
+Пусть компиляция занимает 12 миллисекунд и экономит по 3 миллисекунды на вызове. Четыре вызова покроют затраты. На пятом программа выиграет первые 3 миллисекунды.
 
 
 ## Как вызвать сгенерированную функцию
@@ -553,11 +561,11 @@ free_compiler завершает жизнь workspace; код учитывает
 
 <a id="reading-source-1"></a>
 
-1. Just-in-time compilation — перевод [Just-in-time compilation, или JIT, также называемая dynamic translation…](https://en.wikipedia.org/wiki/Just-in-time_compilation#:~:text=Just-in-time%20%28JIT%29%20compilation%20%28also%20dynamic%20translation).
+1. Just-in-time compilation — перевод [компиляция кода во время выполнения программы…](https://en.wikipedia.org/wiki/Just-in-time_compilation#:~:text=Just-in-time%20%28JIT%29%20compilation%20%28also%20dynamic%20translation).
 
 <a id="reading-source-2"></a>
 
-2. Just-in-time compilation — перевод [Система с JIT compiler обычно непрерывно анализирует исполняемый…](https://en.wikipedia.org/wiki/Just-in-time_compilation#:~:text=A%20system%20implementing%20a%20JIT%20compiler%20typically%20continuously%20analyses).
+2. Just-in-time compilation — перевод [ускорение, полученное благодаря компиляции или повторной компиляции…](https://en.wikipedia.org/wiki/Just-in-time_compilation#:~:text=A%20system%20implementing%20a%20JIT%20compiler%20typically%20continuously%20analyses).
 
 <a id="reading-source-3"></a>
 

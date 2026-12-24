@@ -479,7 +479,7 @@
 
 В простейшем array, массиве, элементы одного размера лежат подряд. Пусть первый начинается по адресу 1000 и каждый занимает четыре байта. До элемента с номером 3 надо пропустить три элемента. Его адрес равен `1000 + 3 × 4 = 1012`. Счёт начинается с нуля.
 
-Номер позиции называют index. В таблице для выбора элемента нужны row и column, номера строки и столбца. Такую упорядоченную пару называют tuple, кортежем. В цитате ниже key — это всё, что требуется для выбора элемента, включая такой набор индексов.
+Номер позиции называют index. В таблице для выбора элемента нужны row и column, номера строки и столбца. Такую упорядоченную пару называют tuple, кортежем. Для выбора элемента нужны все его индексы. Вместе они образуют ключ (key).
 
 У растущего массива, dynamic array, есть длина (length) и вместимость (capacity). Разница между ними показывает, сколько элементов ещё поместится [до возможного переезда](../read.html?doc=html/reading/memory.ru.md&lang=ru#reading-content). Отдельный вопрос для LMX — [что происходит при копировании массива](../read.html?doc=html/LMX_semantics.ru.md&lang=ru#array-copy-reference-example).
 
@@ -491,16 +491,24 @@
 
 <a id="reading-quote-1"></a>
 
-> В computer science array — это data structure, состоящая из набора элементов одинакового размера в памяти. Каждый определяется как минимум одним array index или key; их совокупность может быть tuple, называемым index tuple. В общем случае array — изменяемая линейная коллекция элементов одного data type.
+Из чего состоит массив?
 
-перевод [В computer science array — это data structure…](https://en.wikipedia.org/wiki/Array_(data_structure)#:~:text=In%20computer%20science%2C%20an%20array%20is%20a%20data%20structure).
+> структура данных, состоящая из набора элементов
+
+перевод [структура данных, состоящая из набора элементов…](https://en.wikipedia.org/wiki/Array_(data_structure)#:~:text=In%20computer%20science%2C%20an%20array%20is%20a%20data%20structure).
+
+У соседних элементов могут быть одинаковые значения. Чтобы сдвинуть часть массива вправо, указывают [границы двух срезов](../LMX_semantics_guide.ru.md#overlapping-slices-example). Они определяют, откуда читать и куда писать.
 
 
 <a id="reading-quote-2"></a>
 
-> Array хранится так, что положение, то есть адрес в памяти, каждого элемента можно вычислить из его index tuple по математической формуле. Простейший вариант — linear array, также называемый one-dimensional array.
+Как определить положение элемента в памяти?
 
-перевод [Array хранится так, что положение, то есть адрес…](https://en.wikipedia.org/wiki/Array_(data_structure)#:~:text=An%20array%20is%20stored%20such%20that%20the%20position).
+> можно вычислить по набору его индексов с помощью математической формулы
+
+перевод [можно вычислить по набору его индексов с помощью…](https://en.wikipedia.org/wiki/Array_(data_structure)#:~:text=An%20array%20is%20stored%20such%20that%20the%20position).
+
+На доске восемь клеток в каждом ряду. При нумерации с нуля клетка в ряду 2 и столбце 5 имеет номер `2 × 8 + 5 = 21`. Переставим индексы и получим уже другую клетку, `5 × 8 + 2 = 42`.
 
 
 <a id="reading-example-measure-arrays-lists"></a>
@@ -1512,11 +1520,11 @@ text.search\libdivsufsort\sa_search((cast: (const: @(text.search\libdivsufsort\s
 
 <a id="reading-source-1"></a>
 
-1. Array (data structure) — перевод [В computer science array — это data structure…](https://en.wikipedia.org/wiki/Array_(data_structure)#:~:text=In%20computer%20science%2C%20an%20array%20is%20a%20data%20structure).
+1. Array (data structure) — перевод [структура данных, состоящая из набора элементов…](https://en.wikipedia.org/wiki/Array_(data_structure)#:~:text=In%20computer%20science%2C%20an%20array%20is%20a%20data%20structure).
 
 <a id="reading-source-2"></a>
 
-2. Array (data structure) — перевод [Array хранится так, что положение, то есть адрес…](https://en.wikipedia.org/wiki/Array_(data_structure)#:~:text=An%20array%20is%20stored%20such%20that%20the%20position).
+2. Array (data structure) — перевод [можно вычислить по набору его индексов с помощью…](https://en.wikipedia.org/wiki/Array_(data_structure)#:~:text=An%20array%20is%20stored%20such%20that%20the%20position).
 
 <a id="reading-source-3"></a>
 

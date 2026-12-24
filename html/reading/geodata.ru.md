@@ -222,9 +222,13 @@ Layer, слой, собирает такие объекты для совмес�
 
 <a id="reading-quote-1"></a>
 
-> Geographic information system (GIS) состоит из объединённых computer hardware и software, которые хранят, управляют, анализируют, редактируют, выводят и визуализируют geographic data. Такие данные часто хранятся в spatial database, но это не обязательное условие определения GIS. В более широком смысле система включает пользователей и обслуживающий персонал, процедуры и workflows, знания о соответствующих понятиях и методах, а также организации.
+Что позволяет делать геоинформационная система?
 
-перевод [Geographic information system (GIS) состоит из объединённых computer…](https://en.wikipedia.org/w/index.php?title=Geographic_information_system&oldid=1389605085#mw-content-text).
+> хранить географические данные, управлять ими, анализировать, редактировать, выводить и наглядно представлять их
+
+перевод [хранить географические данные, управлять ими, анализировать, редактировать, выводить…](https://en.wikipedia.org/w/index.php?title=Geographic_information_system&oldid=1389605085#mw-content-text).
+
+Пусть у каждой остановки на карте есть координаты и число проходящих через неё маршрутов. Сначала [отберём остановки](../read.html?doc=html/reading/spatial-index.ru.md&lang=ru#reading-content) в радиусе 500 м от дома. Затем среди них выберем те, где сходятся хотя бы три маршрута.
 
 
 ## Понять, что означают координаты
@@ -571,7 +575,7 @@ Geodesic calculation учитывает модель Земли, а не умн�
 
 <a id="reading-source-1"></a>
 
-1. Geographic information system — перевод [Geographic information system (GIS) состоит из объединённых computer…](https://en.wikipedia.org/w/index.php?title=Geographic_information_system&oldid=1389605085#mw-content-text).
+1. Geographic information system — перевод [хранить географические данные, управлять ими, анализировать, редактировать, выводить…](https://en.wikipedia.org/w/index.php?title=Geographic_information_system&oldid=1389605085#mw-content-text).
 
 <a id="reading-source-2"></a>
 

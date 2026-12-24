@@ -730,7 +730,7 @@ Enlarge a photograph far enough and a smooth edge becomes a coloured staircase. 
 
 Begin with one pixel. In RGB, three channels—numerical red, green and blue components—specify its colour. RGBA adds an alpha channel, an opacity value that determines how much the image covers its background. A colour profile supplies the rules for interpreting RGB numbers as colours; without compatible rules, equal numbers need not look alike.
 
-The grid need not hold a photograph. The passage below also uses it for a virtual canvas and the Earth’s surface. A GIS, or geographic information system, associates such data with places on a map. An image sensor is the camera’s light-sensitive surface; its measurements become a photograph. The origin of the data changes while the grid remains familiar.
+The grid need not hold a photograph. The same grid can represent a painting or a geographic surface. A GIS, or geographic information system, associates such data with places on a map. An image sensor is the camera’s light-sensitive surface; its measurements become a photograph. The origin of the data changes while the grid remains familiar.
 
 <a id="reading-connection-geodata"></a>
 
@@ -750,6 +750,8 @@ The same grid idea can represent a camera image, an artistic canvas or a geograp
 
 [a two-dimensional array of squares, each called a…](https://en.wikipedia.org/w/index.php?title=Raster_graphics&oldid=1389936472#Data_model).
 
+A 384 × 192 image contains 73,728 pixels. At three bytes per pixel the colours alone take 221,184 bytes. A [video sequence](video-frames.en.md#reading-content) needs a time for each frame as well.
+
 
 <a id="reading-quote-4"></a>
 
@@ -764,7 +766,7 @@ Consider `ImageData.data` on a canvas three pixels wide. The first row takes 12 
 
 Now enlarge the image. The new cells need values. Nearest-neighbour scaling chooses the closest original pixel: this preserves crisp steps in pixel art, where visible cells are deliberately part of the drawing. Interpolation calculates intermediate values from neighbouring samples, the original grid measurements. The edge may become softer, but lost photographic detail does not return. If the original is stored in a file, these operations first need a decoder, a program that reconstructs the image.
 
-Even “a pixel value” needs an agreed meaning. A pixel format specifies the stored components and their sizes. In the following passage a cell’s value may represent a colour or, for example, a category number on a map. In a multichannel image that value has several components.
+Even “a pixel value” needs an agreed meaning. A pixel format specifies the stored components and their sizes. A cell may hold a colour or a category number on a map. In a multichannel image that value has several components.
 
 <a id="reading-connection-raster-vector"></a>
 
@@ -791,6 +793,8 @@ A grid cell needs an interpretation as well as a value; colour is one possible m
 > A single numeric value is then stored for each pixel.
 
 [A single numeric value is then stored for…](https://en.wikipedia.org/w/index.php?title=Raster_graphics&oldid=1389936472#Data_model).
+
+On a depth map, 12 might mean 12 metres. Changing the palette makes the cell lighter or darker while the depth stays the same.
 
 
 ## Pixels in memory and in a file

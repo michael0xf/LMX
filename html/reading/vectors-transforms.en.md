@@ -778,7 +778,7 @@ Imagine a character moving from one point to another. A vector describes the dis
 
 Subtract the starting point from the destination to obtain a displacement vector. Its length is the distance. Normalization divides its components by that length, leaving a unit vector: a direction of length one. The zero vector has no defined direction, and division by zero is invalid. A dot product sums pairwise component products and helps compare directions. In three dimensions, a cross product gives a vector perpendicular to the two inputs.
 
-Linear algebra studies the shared rules of these operations. A vector space is a set of objects that can be added and multiplied by numbers according to consistent rules. In the next passage these need not be geometric arrows: a tuple is an ordered collection, a sequence is an ordered succession, and a polynomial is an expression made from powers and coefficients. These extend the displacement idea while retaining its arithmetic structure.
+Linear algebra studies the shared rules of these operations. A vector space is a set of objects that can be added and multiplied by numbers according to consistent rules. Ordered tuples, sequences and polynomials can all serve as vectors. These extend the displacement idea while retaining its arithmetic structure.
 
 <a id="reading-connection-embeddings"></a>
 
@@ -792,11 +792,13 @@ Rotation changes vertex coordinates while preserving distances within the shape.
 
 <a id="reading-quote-1"></a>
 
-Linear algebra’s shared structure applies beyond geometric arrows.
+Coordinate pairs, sequences of samples and polynomials can all serve as vectors.
 
 > Linear algebra is concerned with the properties of such objects
 
 [Linear algebra is concerned with the properties of…](https://en.wikipedia.org/w/index.php?title=Linear_algebra&oldid=1381075036#Vector_spaces).
+
+Add the polynomials 2 + 3x and 5 − x to obtain 7 + 2x. Store their coefficients in [arrays](../read.html?doc=html/reading/arrays-lists.en.md&lang=en#reading-content) in ascending order of powers and the same calculation adds the pairs (2, 3) and (5, −1).
 
 
 <a id="reading-example-measure-vectors-transforms"></a>
@@ -825,7 +827,7 @@ The right triangle has sides 3, 4 and 5. Going straight saves two cells compared
 
 A matrix—a rectangular table of numbers—describes a coordinate transformation. It can rotate or stretch a shape. Translation, a displacement, can use the same multiplication when homogeneous coordinates add a component of one for a point and zero for a direction. Translation therefore moves a point without changing an arrow’s direction. Multiplication order specifies operation order; the illustration below shows how swapping rotation and translation changes the result.
 
-The quotation introduces a more general idea: a linear map preserves addition and multiplication by a number. If the map is reversible and every result has exactly one original, it is an isomorphism. The idea is that a description can change while the relationships under study remain. Ordinary point translation is not a linear map in the original coordinates; homogeneous representation is what includes it in matrix calculations.
+A linear map preserves addition and multiplication by a scalar. If the map is reversible and every result has exactly one original, it is an isomorphism. The idea is that a description can change while the relationships under study remain. Ordinary point translation is not a linear map in the original coordinates; homogeneous representation is what includes it in matrix calculations.
 
 <a id="reading-connection-graphics-pipeline"></a>
 
@@ -848,6 +850,8 @@ A reversible linear mapping preserves the structure that linear algebra studies,
 > two isomorphic vector spaces are "essentially the same"
 
 [two isomorphic vector spaces are "essentially the same"…](https://en.wikipedia.org/w/index.php?title=Linear_algebra&oldid=1381075036#Linear_maps).
+
+Write the pair (2, 5) as a column of two numbers. Add (3, 1) before or after converting to columns. Either way, the top entry is 5 and the bottom entry is 6.
 
 
 ## Scene files carry conventions

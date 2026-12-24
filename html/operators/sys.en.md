@@ -88,21 +88,37 @@ For an L3 Thread, serialization includes its arena tables and native descriptors
 [Serialization](../LMX_semantics.en.md#source-codec) · [Restoration](../LMX_semantics.en.md#from-lmx-contract)
 
 <a id="operator-read"></a>
-### What did reading the string produce?
+### Reading a field after parsing
 
-Return to the [counter](../operators.en.md#operator-paths). In Python, [`json.loads`](https://docs.python.org/3/library/json.html) reads the record. The [`get` method](https://docs.python.org/3/library/stdtypes.html#dict.get) selects a field and supplies a fallback if the field is missing.
+[Parsing JSON](../reading/json.en.md#reading-example-json-parse) gives the program a document. Reading the [counter](../operators.en.md#operator-paths) requires two pieces of information. The first records whether [the field was found](../reading/json.en.md#reading-example-json-field). The second holds the number itself.
 
-```python
-import json
+“Return the value for key if key is in the dictionary, else default.” [Python reference, dict.get](https://docs.python.org/3/library/stdtypes.html#dict.get)
 
-for source in ('{"count":0}', '{}'):
-    record = json.loads(source)
-    print(record.get("count", 42))
+Once the field type is known, the [conditional operator](basic.en.md#operator-price) expresses this choice.
+
+```lmx
+CounterValue:
+    present :int
+    count :int
+    return: int
+    read:
+        return: present ? count : 42
 ```
 
-The program prints 0 and 42. Reading a [JSON document](../reading/json.en.md#reading-content) gives us data to inspect. The input language for `sys.fromLmx` is LMX text. Here too we can [inspect the result as data](../LMX_semantics.en.md#pure-graph-and-execution). Even if the graph contains a call, parsing alone does not run it.
+The calls `CounterValue.read(1 0)` and `CounterValue.read(1 7)` return 0 and 7. In `CounterValue.read(0 0)` the method returns 42 and the last zero is a placeholder. [Maybe](maybe.en.md#operator-absence) keeps both pieces of information together.
 
-If several references [share a target](graph.en.md#operator-copy), saving that relationship may matter. Compare [what `sys.toLmx` records](../LMX_semantics.en.md#source-codec) with [binary message representation](../reading/binary-messages.en.md#reading-content).
+![A present count keeps its value, even zero. Only a missing field yields 42.](../figures/sys-read.en.svg)
+
+### Restoring an LMX graph
+
+Use `sys.fromLmx` for LMX text. Here `snapshot` points to an existing structure. The first call obtains its text representation and the second builds a graph from it.
+
+```lmx
+text :[]char sys.toLmx(snapshot)
+restored :@ sys.fromLmx(text)
+```
+
+A [call stored in the graph](../LMX_semantics.en.md#pure-graph-and-execution) remains data during parsing. If two fields referred to a [shared target](graph.en.md#operator-copy), restoration must preserve that relationship as well. Compare the [serialization rules](../LMX_semantics.en.md#source-codec) with the [binary representation of a message](../reading/binary-messages.en.md#reading-example-binary-messages-values).
 
 ## 6. Execution and diagnostics
 

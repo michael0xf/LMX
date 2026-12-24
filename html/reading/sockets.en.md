@@ -441,6 +441,8 @@ A socket is a program-visible endpoint with a lifetime and rules defined by a ne
 
 [an endpoint for sending and receiving data across…](https://en.wikipedia.org/wiki/Network_socket#:~:text=A%20network%20socket%20is%20a%20software%20structure).
 
+Several [messages](binary-messages.en.md#reading-content) can arrive on one connection. A header containing the payload length tells the reader how many bytes to expect next.
+
 
 <a id="reading-quote-4"></a>
 
@@ -476,6 +478,8 @@ Protocol, host address and port work together to identify the transport endpoint
 > transport protocol, IP address, and port number
 
 [transport protocol, IP address, and port number…](https://en.wikipedia.org/wiki/Network_socket#:~:text=Because%20of%20the%20standardization%20of%20the%20TCP%2FIP%20protocols).
+
+One host can accept requests on several ports. The IP address can stay the same while the port numbers distinguish services.
 
 
 <a id="reading-quote-3"></a>

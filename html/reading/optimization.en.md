@@ -95,11 +95,13 @@ Successive points reduce the chosen error; the illustration does not guarantee a
 
 <a id="reading-quote-1"></a>
 
-Optimization needs both a criterion of quality and a set of allowed choices.
+Once the feasible set is known, what is the optimization task?
 
 > the selection of a best element
 
 [the selection of a best element…](https://en.wikipedia.org/w/index.php?title=Mathematical_optimization&oldid=1388470972#mw-content-text).
+
+Two routes are 8 and 10 km long. At speeds of 16 and 25 km/h respectively, they take 30 and 24 minutes. Minimizing [distance](../read.html?doc=html/reading/geodesy.en.md&lang=en#reading-content) selects the first route. Minimizing travel time selects the second.
 
 
 ## Choosing the next step’s direction
@@ -121,6 +123,8 @@ An objective connects candidate inputs to scores that a search can compare.
 > maximizing or minimizing a real function
 
 [maximizing or minimizing a real function…](https://en.wikipedia.org/w/index.php?title=Mathematical_optimization&oldid=1388470972#mw-content-text).
+
+The minimum of (x − 3)² on the real line is 0 at x = 3. Restrict the search to the interval from 0 to 2. The best admissible input is now 2, and the function value there is 1.
 
 
 ## Understanding why the search stopped

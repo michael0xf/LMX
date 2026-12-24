@@ -17,7 +17,8 @@ the leaves into eight categories and 24 subcategories.
 | `index-prototypes/` | Approved full-size originals and hashes for the 16 unchanged index miniatures; these remain independent of later topic layout changes. |
 | `reference_context.json.gz` | Generated record of every direct reference origin and its original related sources, including declaration provenance omitted from the reading pages. Retained source URLs and labels remain inputs on later runs. |
 
-A quotation may carry an optional bilingual `note` object with `ru` and `en` keys.
+The optional `ru_context` and `en_context` fields introduce a quotation outside
+the quoted text. A quotation can also carry a bilingual `note` with `ru` and `en` keys.
 The reader sees this original commentary after the final passage and its source link.
 Keep commentary and cross-references outside the quoted words.
 
@@ -46,8 +47,8 @@ passages instead of introducing a new chain of terms solely to explain a detour.
 Keep a passage's central condition when shortening it. Each new section should
 continue a question raised by the preceding one.
 
-Russian source passages translate complete selected paragraphs. The English
-edition distinguishes its newly written explanation from a short exact excerpt.
+Translate the selected excerpt into Russian. Keep the same boundaries in
+both editions. Place original examples and explanations outside the quotation.
 Each passage has an immediate link to the checked source location, using either
 a revision and section or a text fragment. Link labels use the passage's opening
 words; Russian translations have only the prefix `перевод`. Source attribution
@@ -224,9 +225,10 @@ topic; audio coding retains its own page.
 
 ## Examples and figures shared with other chapters
 
-The twelve numerical examples in `../examples/reading_measurements.lm2`
-have a common entry `ReadingMeasurements.run()`. Zero means all answers
-agree. Failure indices start at one in the order shown in `run`. Each
+The twelve examples in `../examples/reading_measurements.lm2` share the entry
+`ReadingMeasurements.run()`. The eighteen examples in `../examples/reading_offsets.lm2`
+use `ReadingOffsets.run()`. Both methods return zero if all answers agree.
+Failure indices start at one in the order shown in each method. Each
 article links to its own method so readers can check the calculation or
 change an input. Keep each displayed body identical to the linked method.
 

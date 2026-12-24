@@ -200,10 +200,12 @@ The source connects allocation with its equally important counterpart: returning
 
 [a form of resource management applied to computer…](https://en.wikipedia.org/wiki/Memory_management#:~:text=Memory%20management%20%28also%20dynamic%20memory%20management).
 
+During a [repaint](gui.en.md#reading-content) the window may lend the program a drawing surface for one frame. Once the call ends, the program must give up that address.
+
 
 ## Why free space may still be insufficient
 
-An allocator finds and supplies a suitable region. The quotation calls its shared reserve a heap; a pool is a reserve serving several allocations. Removing objects can leave separate gaps: an array, a sequence of uniformly laid-out elements, needs one sufficiently large contiguous region. This breaking up of free space is fragmentation. An arena organizes memory around another idea: objects belonging to one phase are collected and released together. This suits a game frame if surviving objects no longer refer into that arena.
+An allocator finds and supplies a suitable region. A heap supplies memory on demand. A pool is a reserve for multiple allocations. Removing objects can leave separate gaps: an array, a sequence of uniformly laid-out elements, needs one sufficiently large contiguous region. This breaking up of free space is fragmentation. An arena organizes memory around another idea: objects belonging to one phase are collected and released together. This suits a game frame if surviving objects no longer refer into that arena.
 
 <a id="reading-connection-tilemaps"></a>
 
@@ -230,6 +232,8 @@ Heap allocation chooses an available region from a pool whose occupied and free 
 > some parts of the heap are in use
 
 [some parts of the heap are in use…](https://en.wikipedia.org/wiki/Memory_management#:~:text=The%20task%20of%20fulfilling%20an%20allocation%20request).
+
+Suppose two gaps of 64 bytes each remain between occupied blocks. That leaves 128 bytes free, but a 96-byte array needs a single contiguous region. Neither gap is large enough.
 
 
 ## What changes when storage grows
@@ -261,6 +265,38 @@ For [key buffers](../read.html?doc=html/reading/keys-randomness.en.md&lang=en#re
 ![An old address does not follow moved data](images/memory-3.en.svg)
 
 In this relocation, three values are copied into a larger region. A saved pointer still contains the old address; once the old region is released, that pointer cannot be used.
+
+<a id="reading-quote-5"></a>
+
+> The length in bytes of one array item
+
+[The length…](https://docs.python.org/3/library/array.html#:~:text=The%20length%20in%20bytes%20of%20one%20array%20item).
+
+The item size tells us how far to advance to the next item. To locate the end of the data we also need the number of items in use.
+
+
+<a id="reading-example-offset-memory"></a>
+
+### How many bytes remain for a fourth model?
+
+Each tree record takes 12 bytes. One continuous region holds four such records. Three trees have been planted.
+
+```lmx
+slots :int 4
+occupied :int 3
+itemBytes :int 12
+return: (slots - occupied) * itemBytes
+```
+
+Twelve bytes remain, enough for one more record. The [record size](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en#reading-content) already includes any gaps between its fields.
+
+Full example: [reading\_offsets.lm2](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Freading_offsets.lm2&lang=en#line-3).
+
+<a id="reading-figure-7"></a>
+
+![Where will the fourth record start?](images/memory-7.en.svg)
+
+The top row shows three occupied slots and one vacancy. The lower row gives byte offsets. The last slot occupies bytes 36 through 47.
 
 ## One memory reserve, several users
 
@@ -788,6 +824,10 @@ Sources, translations and rights
 
 4. Linux man-pages — malloc — [The memory…](https://man7.org/linux/man-pages/man3/malloc.3.html#DESCRIPTION).
 
+<a id="reading-source-5"></a>
+
+5. Python — array.itemsize — [The length…](https://docs.python.org/3/library/array.html#:~:text=The%20length%20in%20bytes%20of%20one%20array%20item).
+
 <details>
 <summary>Related materials (95)</summary>
 
@@ -895,5 +935,7 @@ Wikipedia contributors: [Memory management — contributors and revision history
 Matthew Conte and TLSF contributors: [TLSF — Caveats](https://github.com/mattconte/tlsf). [Source terms](https://github.com/mattconte/tlsf/blob/master/README.md).
 
 Linux man-pages project: [Linux man-pages — malloc](https://man7.org/linux/man-pages/man3/malloc.3.html). [Source terms](https://www.kernel.org/doc/man-pages/licenses.html).
+
+Python Software Foundation: [Python — array.itemsize](https://docs.python.org/3/library/array.html). [Source terms](https://docs.python.org/3/license.html).
 
 This page's text, translations and illustrations were created for LMX and are available under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). When redistributing, credit this page, link the licence and identify your changes.

@@ -27,7 +27,9 @@ An integer such as 5 is a primitive value. A Structure groups fields in a defini
 
 Two references to one Structure share a target. Two cells holding the same number remain distinct cells.
 
-The [Python reference](https://docs.python.org/3/reference/datamodel.html#objects-values-and-types) offers a useful distinction: “Every object has an identity, a type and a value.” How can we test [identity](LMX_semantics.en.md#identity) in practice? Change a field through one reference and read it through the other. We will try this with [`copy` and `merge`](#guide-composition).
+“Every object has an identity, a type and a value.” [Python reference, Data model](https://docs.python.org/3/reference/datamodel.html#objects-values-and-types)
+
+How can we test [identity](LMX_semantics.en.md#identity) in practice? Change a field through one reference and read it through the other. Our experiment with [`copy` and `merge`](#guide-composition) shows which data are still shared.
 
 <a id="declarations-and-values"></a>
 <a id="receiver-arities"></a>
@@ -170,7 +172,7 @@ For names without backticks, the [spelling rules](LMX_grammar.en.md#identifiers)
 
 Backticks belong to an exact name, so `x` and `` `x` `` differ. The double quotes in `"x"` mark text.
 
-Compare the [byte count](reading/unicode-text.en.md#reading-example-unicode-text-bytes) and the [code point count](reading/unicode-text.en.md#reading-example-unicode-text-codepoints) for `"é"`. The single letter `U+00E9` takes two bytes in UTF-8. It is the bytes that matter for [name comparison](LMX_semantics.en.md#field-name-keys). [Unicode methods](operators/text-unicode.en.md#purpose-properties) can examine character properties separately.
+Compare the [byte count](reading/unicode-text.en.md#reading-example-unicode-text-bytes) and [code point count](reading/unicode-text.en.md#reading-example-unicode-text-codepoints) of `"é"`. The single code point `U+00E9` takes two bytes in UTF-8. [An alternative spelling](LMX_semantics.en.md#name-bytes-example) takes three. All bytes matter for [name comparison](LMX_semantics.en.md#field-name-keys). [Unicode methods](operators/text-unicode.en.md#purpose-properties) can examine character properties separately.
 
 In a method call, the **NAME** role requests the identifier itself, rather than its bound value. A string can supply a name when the method supports it. For example, `sys.priority("+")` finds the operation by the bytes of the string `+` and returns its priority. This governs argument use; grammar retains identifiers and strings as distinct kinds of data. [Querying priority](LMX_semantics.en.md#expression-priority)
 
@@ -284,7 +286,23 @@ Grouping determines which occurrences form each operator's operands, using its f
 int: normal := 2 + 3 * 4, sequential := linear(2 + 3 * 4)
 ```
 
-`normal` receives 14: multiplication first produces 12, and addition then adds 2. `sequential` receives 20: linear processes this level from left to right, so it first adds 2 and 3. Linear still preserves the grouping of nested expressions, operand roles and count, and short-circuit rules.
+`normal` gets 14. Multiplication yields 12, then addition adds 2. The value of `sequential` is 20 because [`linear`](LMX_semantics.en.md#expression-notation) processes this level from left to right, starting by adding 2 and 3.
+
+`linear` preserves the grouping of nested expressions, operand roles and counts, and short-circuit rules. **Short-circuit evaluation** skips the remaining operands once the result is known.
+
+<a id="one-branch"></a>
+A [conditional expression](LMX_semantics.en.md#lazy-conditional-example) uses its test to choose one of two branches. In the next example division is valid only for a nonzero divisor.
+
+```lmx
+OneBranch:
+    return: int
+    run:
+        n :int 0
+        value :int (n = 0 ? 7 : 42 / n)
+        return: value
+```
+
+`OneBranch\run()` returns **7**. With `n = 0`, the division is skipped. Setting `n` to `3` selects the right branch and yields **14**.
 
 How should familiar symbols be read? Operations shared with C retain their relative [precedence](LMX_semantics.en.md#precedence-table) and associativity. Match the symbols by what they do. Assignment is `:=` in LMX and `=` in C. Equality uses `=` and `==` respectively.
 
@@ -299,6 +317,24 @@ The table also covers additional LMX operations and user operators. Assignment h
 | `2 ** -2` | `2 ** (-2)`; the numeric method determines the admitted result |
 
 The power priority is 131. The depth form `.(depth)**` and Array form `[**]` retain the same grouping; `**=` keeps assignment priority.
+
+<a id="window-fits"></a>
+#### Will a rectangular window fit a round screen?
+
+In [the drawing lesson (in Russian)](textbook/textbook.ru.md#window-scale), the window measures 16 by 8 cells. The centers of the window and screen coincide. All four corners are equally far from the center, so one corner suffices. Measure distances in pixels and compare the squared distance to the corner with the squared radius.
+
+```lmx
+WindowPixel:
+    return: int
+    run:
+        halfWidth :int (8 * 24)
+        halfHeight :int (4 * 24)
+        return: halfWidth * halfWidth + halfHeight * halfHeight <= 256 * 256
+```
+
+On the left of `<=`, multiplication takes precedence over addition, which takes precedence over [comparison](operators/math.en.md#base-arithmetic). At 24 pixels per cell, `192 * 192 + 96 * 96` gives `46080` and `256 * 256` gives `65536`. The call `WindowPixel\run()` returns **1**.
+
+Replace both occurrences of `24` with `32` and the sum becomes `81920`. The window is exactly as wide as the screen diameter, but the corners fall outside the circle. The method returns **0**. [Collision detection](reading/collisions.en.md#reading-content) uses the same technique.
 
 <a id="operand-templates"></a>
 <a id="operand-values"></a>
@@ -421,7 +457,24 @@ items[next()]++
 `var++`(items[next()])
 ```
 
-The increment determines its indexed place once, updates it and returns the previous value. Prefix `++var` returns the new value. Here var marks the sole argument position in the operation name. The exact name `` `++counter` `` is one identifier; it is not split into an increment of counter. Address-taking uses `@` without backticks.
+An [increment](operators/math.en.md#base-updates) adds one. Postfix `var++` returns the previous value, prefix `++var` the new one. In the operation name `var` marks the argument position.
+
+<a id="advance-index"></a>
+In `values[i++]++` one increment applies to the index and the other to the chosen element. Evaluating the index twice would select the next element on the second access.
+
+```lmx
+AdvanceIndex:
+    return: int
+    run:
+        values :[]int [2 7]
+        i :int 0
+        old :int values[i++]++
+        return: 100 * i + 10 * old + values[0]
+```
+
+When selecting the place, `i++` yields `0` once and advances `i` to `1`. The outer increment returns `2` and leaves `3` in `values[0]`. The call `AdvanceIndex\run()` returns **123**, one digit for each of these values.
+
+The backtick-quoted `` `++counter` `` is a single name. Address-taking uses `@` without backticks.
 
 `sys.name(identifier)` returns the bytes of the written identifier. For the name of a pointer variable, this is the variable’s own name. `sys.priority` returns the resolved operation’s priority without calling it.
 
@@ -554,6 +607,25 @@ f(b := 2, a := 1)
 
 In the second line, `a` is in its declared position, so the next argument can go unnamed. In the third line we started with `b`, skipping `a`. Omitting the name in `f(b := 2, 1)` would therefore be an error.
 
+<a id="named-pair"></a>
+To check the mapping, choose a function whose result changes if the two digits trade places.
+
+```lmx
+DecimalPair:
+    tens :int
+    units :int
+    return: int
+    encode:
+        return: 10 * tens + units
+
+Positions:
+    return: int
+    run:
+        return: DecimalPair\encode(units := 4, tens := 7)
+```
+
+The units digit `4` is supplied first. The second argument, `7`, gives the tens digit. Thus `Positions\run()` returns **74**. The positional form `DecimalPair\encode(7 4)` gives the same result. A call [through a signature](LMX_semantics.en.md#fn-public-labels) can use different labels.
+
 Spaces can also separate arguments, as in `f(a := 1 b := 2)`. The `:=` operator does not open a short form.
 
 Call checking rejects an unknown name, repeated supply of one place, an excess argument or an incompatible input type. An omitted argument differs from an explicit zero. Failure retains the selected target and argument boundaries: it does not select another target or turn several arguments into one structural argument.
@@ -680,22 +752,24 @@ Within f's argument, v selects that call's input. The assignments in the table t
 <a id="callable-contracts"></a>
 ## 5. `satisfies`, names and control
 
-**Consumer** is the expression using the supplied value. `satisfies` checks the used fields at every nesting level explicitly accessed by Consumer and primitive compatibility under the actor’s conversion table. It then runs the specified `test`, the analytical part of the check.
+How can we tell whether a method can handle a record supplied by another program? Start with what the method will do with it. The **Consumer** is the expression that uses the supplied value. Its accesses tell `satisfies` which fields to check at each nesting level it explicitly reaches.
 
-The `satisfies` result is cached. A check completed during compilation is already in that cache. Compiled L2 calls `satisfies` afterwards only when user code explicitly requests it; the interpreter and compiled L3 check within the [limit of automatic checks](LMX_semantics.en.md#automatic-check-limit). [§9.2](#admission-stages) gives the execution order.
+The [actor’s conversion table](#message-conversion-context) determines primitive compatibility. Once fields and types have been checked, a specified [`test`](LMX_semantics.en.md#graph-tests) can call the method and examine its behavior.
+
+A **cache** keeps the result for subsequent checks, including results obtained by the compiler. In compiled L2, only an explicit request by the program can invoke `satisfies` at run time. The interpreter and compiled L3 observe the [limit on automatic checks](LMX_semantics.en.md#automatic-check-limit). See [checks by execution mode](#admission-stages).
 
 <a id="callable-admission"></a>
 ### 5.1 Checking the fields in use
 
-If Consumer reads only x, a compatible x field suffices. An access to `x\y` checks x and the used nested field y. If Consumer calls lookup, the check requires lookup and compatible types for the inputs and result being used.
+Reading `x` requires a compatible `x` field. The path `x\y` also requires a `y` inside `x`. Calling `lookup` requires a method with compatible inputs and result.
 
-The complete `satisfies(candidate, requirement, Consumer)` example, with three separately defined Structures, is explained in [Semantics §9.1.2](LMX_semantics.en.md#satisfies-structural-model-example).
+In the [coordinate example](LMX_semantics.en.md#satisfies-structural-model-example), `x` comes first in the model and third in the supplied record. The call `satisfies(candidate, requirement, Consumer)` matches fields by name. Writing through `view\x` changes the third field of the supplied record.
 
-Compare two separate implementations of f: one has inputs `(int: x y := 5)`, and the other only `(x :int)`. Both match the inputs supplied by `f(1)`; the first uses its own default y = 5. The call `f(x := 1, y := 25)` needs a y input. The particular method is selected first, then its interface is checked.
+**Checking a call.** Consider two separate implementations of `f`. One declares `(int: x y := 5)`, the other only `(x :int)`. Both accept `f(1)`, with the first taking the [default value](operators/call.en.md#operator-default) for `y`. The call `f(x := 1, y := 25)` requires the first implementation. The target is [selected before checking](LMX_semantics.en.md#named-actuals), so a failure when calling the second does not redirect the call to the first.
 
-The Array type `[2][3]int` is compatible with the flat requirement `[]int`; that input's `length(a)` is 6. The check preserves the value's actual type. Array assignment copies elements under the destination's shape and storage rules, while pointer transport retains a shared target—an **alias**.
+**Checking an Array.** A `[2][3]int` Array satisfies the flat requirement `[]int`. On that input, `length(a)` is `6`. The check preserves the actual type. [Array assignment](LMX_semantics.en.md#array-copy-reference-example) copies elements under the destination’s shape and storage rules. Passing a pointer gives a second path to the same data. This second path is an **alias**.
 
-A **TypeRef** refers to a type description: shared for a constant type or local for a computed type. A computed source form is retained and receives a description on every frame execution. Equal TypeRefs mean identical types; different references can also describe compatible requirements. Current Array length, reserved storage and initializer row layout do not change the type.
+A **TypeRef** is a [reference to a type description](LMX_semantics.en.md#type-reference-layout). A constant type shares one description. For a computed type, the source form is retained and each frame execution obtains a local description. Equal TypeRefs identify the same type. Different TypeRefs can also meet the same requirement. The current Array length, [reserved capacity](reading/memory.en.md#reading-example-memory-capacity) and initializer row layout leave the type unchanged.
 
 <a id="fn-signature"></a>
 ### 5.2 Describing a callable interface
@@ -890,7 +964,9 @@ A declaration can itself be supplied as DATA for another method to execute. Pass
 
 The selected input must admit that Structure. A failure does not retry another input or substitute producer's result. `Producer()` executes as a call when the receiving contract requires its evaluation as CODE; in the DATA role it remains the written Structure.
 
-How can a step signal that no numbers remain? The [Python iterator protocol](https://docs.python.org/3/library/stdtypes.html#iterator.__next__) says, “If there are no further items, raise the `StopIteration` exception.” In this LMX example we choose our own [failure](LMX_semantics.en.md#exceptions) name, `Stop`.
+How can a step signal the end of a sequence? “If there are no further items, raise the `StopIteration` exception.” [Python reference, Iterator types](https://docs.python.org/3/library/stdtypes.html#iterator.__next__)
+
+In this LMX example, the author of the iterator chooses the [failure](LMX_semantics.en.md#exceptions) name. We use `Stop`.
 
 `catch` groups handlers for named failures. Handlers can share DATA and have several child CODE bodies with their own inputs and results. An explicit handler call returns to its call site. After a delivered failure is handled, execution resumes beyond the entire `catch` in the scope that caught it.
 
@@ -986,6 +1062,29 @@ Supply `A` and `B`. The third read returns `EOF`. The body runs twice and `c` en
 ### 6.1 Reading and assigning pointers
 
 Structural data are non-primitive values: methods, Structures and Arrays. A typed pointer can be used to call a method, select a Structure field or access an Array element when its target admits that operation.
+
+<a id="pointer-retarget"></a>
+Compare writing through an address with changing the address itself. Both `p` and `q` initially point to `x`. A separate place `y` holds the same number.
+
+```lmx
+PointRefs:
+    return: int
+    run:
+        x :int 3
+        y :int 3
+        p :@int @x
+        q :@int @x
+        p@ := 8
+        p := @y
+        p@ := 5
+        return: q@ * 10 + p@
+```
+
+1. Writing `p@ := 8` changes `x`. Reading through `q` now gives eight too.
+2. Writing `p := @y` [changes the address](LMX_semantics.en.md#pointer-assignment) held in `p`. The address in `q` still points to `x`.
+3. Writing `p@ := 5` changes `y`. Now `q@` is `8` and `p@` is `5`. The call `PointRefs\run()` returns **85**.
+
+Try a similar experiment [with the cells of a structure](#field-streams).
 
 In assignment, an ordinary pointer on the right supplies its stored address; a number supplies an address candidate:
 
@@ -1142,11 +1241,15 @@ There is an important consequence of [LMX coordinate access](LMX_semantics.en.md
 
 ![At width 3, both (0, 3) and (1, 0) give offset 3 and value 20.](figures/LMX_semantics_guide-stride.en.svg)
 
-[**Map**](operators/seq.en.md#purpose-arrays) applies the selected method element by element at a specified Array depth. Depth is an optional signed integer. For ordinary Map, an omitted or explicitly zero depth selects the maximum; a positive N covers N outer logical axes and must not exceed the rank. At the chosen level, the base method receives the cell directly, without another automatic Map.
+[**Map**](operators/seq.en.md#purpose-arrays) applies a chosen method to cells at a specified Array depth. Rank counts axes. A rectangular table has rank 2. At depth 1 the method receives one row at a time, at depth 2 one element at a time. See this in [the multiplication examples](LMX_semantics.en.md#matrix-depth-example).
 
-For an operation as a whole, omitted depth means that operation's own default, so absence is retained separately from the number 0. A user method may define other depth rules or use no Map at all. The signed parameter form allows such contracts; standard Map's nonnegative and rank limits are not universal syntax restrictions.
+Depth is an optional signed integer. Standard Map treats both an omitted depth and zero as the maximum. A positive `N` counts `N` outer axes up to the rank. At the chosen level the base method receives the cell directly, without another automatic Map.
 
-`:=` performs pointwise assignment; `.:` performs slice assignment with **broadcasting**. Broadcasting aligns RHS axes with the destination from the right: each extent must match or be 1, while the destination shape stays fixed. Changing depth does not turn one method into the other. See the [detailed slice contract](../docs/spec/TERNARY_AND_SLICES.en.md#slice-values) and [Array and depth contracts](LMX_semantics.en.md#arrays).
+The expression keeps omission distinct from zero. Omitting depth selects the operation’s own default. A user method can define different depth rules or dispense with Map entirely. Standard Map’s sign and rank checks belong to that particular method.
+
+The [two ways of writing an Array](operators/seq.en.md#base-array-access) serve different purposes. `:=` assigns point by point. The slice assignment operator `.:` supports **broadcasting**, where one source value supplies several destination positions.
+
+Align the axes from the right. Each source extent must match its destination extent or be one. The destination shape stays fixed. Changing depth preserves the distinction. See the [slice rules](../docs/spec/TERNARY_AND_SLICES.en.md#slice-values) and [Array rules](LMX_semantics.en.md#arrays).
 
 <a id="overlapping-slices-example"></a>
 #### Example: shifting through overlapping slices
@@ -1163,7 +1266,13 @@ OverlapShift:
         return: values
 ```
 
-`OverlapShift\run()` returns `[0 0 1 2 3]`. The left slice selects positions `1…4`, while the right slice selects the original values at positions `0…3`. Those values are retained before writing, so the overlapping ranges produce a shift by one position. `throws` combines the failures declared by the operations `slice` and `.:` used here.
+`OverlapShift\run()` returns `[0 0 1 2 3]`. The right slice takes the **original** values at positions `0…3` before the write to positions `1…4`.
+
+![Four values from the original array are written to positions 1 through 4.](figures/LMX_semantics_guide-overlap.en.svg)
+
+Why does this matter? The first write has already replaced the one with a zero. Reading the changed cell for the next write would propagate the zero to the end. In the words of the Go specification on slice copying, “the result is independent of whether the memory referenced by the arguments overlaps.” [Go specification, Appending and copying slices](https://go.dev/ref/spec#Appending_and_copying_slices)
+
+In the method header, `throws` combines the [declared failures](operators/result.en.md#base-failures) of `slice` and `.:`.
 
 <a id="slice-broadcasting-example"></a>
 #### Example: filling a slice with broadcasting
@@ -1181,7 +1290,11 @@ ScalarFill:
         return: values
 ```
 
-`ScalarFill\run()` returns `[7 8 7]`. With `.:`, the length-one Array `[7]` fills the entire slice of length three. Then `:=` writes `8` into the element at index `1`. The length of `values` stays three; `ReceiverIndex` in `throws` declares a possible indexing failure.
+First `values[:] .: [7]` writes `7` to all three cells. Then `values[1] := 8` changes just the middle cell. Thus `ScalarFill\run()` returns `[7 8 7]`.
+
+![The value 7 fills three positions. A second write changes only the middle value to 8.](figures/LMX_semantics_guide-fill.en.svg)
+
+The Array length stays three throughout. Indices [start at zero](reading/arrays-lists.en.md#reading-content). In `throws`, `ReceiverIndex` names a possible indexing failure.
 
 <a id="reflection-examples"></a>
 <a id="header-receivers"></a>
@@ -1222,7 +1335,7 @@ HeaderProbe:
         return: length(@Data)
 ```
 
-`Data\length` gives 40. `HeaderProbe\count()` returns 2: the immediate fields of `Data` are length and width.
+`Data\length` reads `40` from one of the fields. The call `HeaderProbe\count()` returns `2` because `length(@Data)` counts the fields themselves, `length` and `width`. Changing `Data\length` from `40` to `41` still leaves two fields.
 
 <a id="get-type-descriptor"></a>
 ### 6.5 Inspecting a type
@@ -1343,7 +1456,11 @@ OccurrenceProbe:
         return: sys.indexof(@Item, 1, fields)
 ```
 
-`OccurrenceProbe\find()` returns `2`. The reference `@Item` appears at physical positions `0` and `2`; occurrence number `1` selects the second of them. `Other` has the same field with the value `7`, but it is a different Structure. The request `sys.indexof(@Other, fields)` would return `1`, while `sys.indexof(@Item, fields)` would fail because it finds two matches.
+Find all positions holding `@Item`. There are two, `0` and `2`. Now select occurrence `1` from that pair. Numbering starts at zero, so `OccurrenceProbe\find()` returns the second position, **2**.
+
+![Positions 0 and 2 refer to Item. Position 1 refers to Other. Both fields hold 7.](figures/LMX_semantics_guide-occurrence.en.svg)
+
+All three positions lead to the value `7`. [Structure identity](LMX_semantics.en.md#identity) is determined by address. The call `sys.indexof(@Other, fields)` would return `1`. Omitting the occurrence number in `sys.indexof(@Item, fields)` would cause an error because there are two matches.
 
 #### Changing a reference and a parent
 
@@ -1401,7 +1518,9 @@ A declared Structure's name retains its established frame binding. An explicit p
 
 A Structure's slots hold addresses. [`copy`](LMX_semantics.en.md#explicit-copy) copies slots that share their targets; [`merge`](LMX_semantics.en.md#merge-two-forms) copies the used graph. The examples below show which changes are visible through each kind of copy.
 
-“Assignment statements in Python do not copy objects,” notes the [`copy` module documentation](https://docs.python.org/3/library/copy.html). Before [copying a structure](operators/graph.en.md#base-graph-composition) in LMX, ask two questions. Did we get new cells? Do they point to the same records? Try two separate experiments, replacing a reference in one and modifying a value through a reference in the other.
+“Assignment statements in Python do not copy objects”. [Python documentation, `copy` module](https://docs.python.org/3/library/copy.html)
+
+When [copying a structure](operators/graph.en.md#base-graph-composition) in LMX, distinguish the cells from their contents. First replace a reference in a cell. In a separate experiment, change a value through a reference. This reveals which parts of the structure are still shared.
 
 <a id="field-streams"></a>
 ### 7.1 Copying slots
@@ -1561,7 +1680,11 @@ So far methods have worked with data available to them. How can data pass to ano
 
 A Message with its own execution is an **actor** (Thread or L3Thread). An actor receives letters and handles them in sequence. Receiving a letter does not create another actor.
 
-One step of an actor’s work is a **turn**. Its next turn starts when the previous one finishes. Turns of different actors can run in parallel. See [how work is scheduled](LMX_semantics.en.md#messages).
+One step of an actor’s work is a **turn**. Its next turn begins when the previous one finishes. Turns of different actors can run in parallel. See [how work is scheduled](LMX_semantics.en.md#one-owner-one-active-turn).
+
+“Synchronous communication can be broken down into multiple asynchronous signals.” [Erlang reference, Processes](https://www.erlang.org/doc/system/ref_man_processes.html#signals)
+
+For example, a request may already be with the recipient while the sender waits for a reply. Follow both sides [from dispatch to delivery of the result](#post-transport).
 
 An [event loop](reading/events-async.en.md#reading-example-events-async-turn) is also easier to study one step at a time. When several [OS threads](operators/os-thread.en.md#purpose-threads) change shared data, a different question arises. How can they coordinate access? Compare the [mutex example](reading/threads-locks.en.md#reading-example-threads-locks-mutex), which lets one thread at a time enter a protected region.
 
@@ -1601,24 +1724,32 @@ Input and result conversions have independent directions. Passing int to a doubl
 
 First select the targets and [bind the arguments](LMX_semantics.en.md#named-actuals) for the entire `post`. Ordinary call rules suffice. All `answer` entries must be ready before `ask` goes out.
 
-Suppose three getPixel requests are sent and each result has three answer destinations. The target executes three requests, produces three original replies and delivers those replies nine times. A failed delivery of one request does not stop the others.
+Suppose `getPixel` reads the color of one pixel. One request with three `answer` destinations needs one read. Asking for three pixels with the same three destinations gives three reads, three original replies and nine deliveries. Whatever the arrival order, each reply stays associated with [its own request](LMX_semantics.en.md#thread-message-observations).
 
 An [HTTP exchange](LMX_semantics.en.md#transport) can acknowledge receipt immediately and supply the result later. Track [data transfer](reading/http.en.md#reading-example-http-transfer), processing and reply delivery separately.
 
-On delivery failure, [**undelivered**](LMX_semantics.en.md#delivery) receives the original request's already prepared arguments. A declared failure is sent to the applicable catch. Timeout is measured from the original send: with a threshold of 500 ms, a reply may be observed at 512 ms, but the threshold remains 500. Such a late reply is not automatically discarded. [Post contract](LMX_semantics.en.md#thread-message-api)
+Consider three distinct events.
+
+- If the request cannot be delivered, [`undelivered`](LMX_semantics.en.md#delivery) receives the original recipient and the arguments already prepared. Even if the sender has selected another pixel in the meantime, the handler still receives the original coordinates.
+- If the called method reports a [declared failure](operators/result.en.md#base-failures), the matching `catch` receives its name and data. Independent requests can proceed.
+- When the specified interval from dispatch elapses, the wait expires and `unanswered` handles the event. With a [timeout](reading/events-async.en.md#reading-example-events-async-timeout) of 500 ms a reply can still arrive after 512 ms. Expiry alone leaves the delivery route intact.
+
+[Full `post` contract](LMX_semantics.en.md#thread-message-api).
 
 <a id="guide-live-program"></a>
 ## 9. Editing, persistence and external interfaces
 
-A running program contains a graph of written Structures, active call frames with working values and bindings, and compiled method implementations.
+A running program exposes three kinds of information. The [program graph](LMX_semantics.en.md#program-representation) holds the written structures. [Call frames](#data-and-local-state) contain working values and bindings. Compiled methods also have machine code.
 
-An explicit graph write changes the addressed record immediately. A subsequent direct read sees that change under the ordinary alias and execution-order rules; subsequent interpretation reads the changed graph too. The write does not automatically replace values already established in an active frame. Updating compiled behavior has its own explicit compilation and turn boundary.
+Edit an initializer in the graph and direct reads and interpretation immediately see the new record. A running method retains the value already in its frame. The [local variable example](#working-value-example) shows the reverse case, a change to a working value that leaves the source intact.
+
+Guaranteeing [selection of a new machine implementation](#native-merge) requires explicit compilation followed by a turn boundary.
 
 <a id="native-structures"></a>
 <a id="binding-executors"></a>
 ### 9.1 One call model for the interpreter and the native code of each Thread
 
-**Native execution** runs compiled machine code; **interpretation** reads the graph. The interpreter calls native methods, retaining the selected places and the program’s observable actions; native code does not call the interpreter. Entering a call does not require copying its body or environment.
+During **native execution** the processor runs compiled machine code. During **interpretation** the interpreter reads records from the graph. The interpreter can call native methods while preserving the chosen places and observable effects. Native code cannot call back into the interpreter. Entry to a method requires no copy of its body or environment.
 
 Transparent binding gives direct access to the caller’s place. A free name can access its active lexical owner’s place. A declared input receives a value in its own place. Interpreted and native execution of each Thread agree.
 
@@ -1627,7 +1758,9 @@ A transparent reference is valid only for its selected place's lifetime. Suspens
 <a id="flush-receiver-contract"></a>
 <a id="direct-access-cache"></a>
 
-Explicit operations change the source graph. Working values and namespace bindings belong to their execution context, so return and the end of a turn do not copy locals into the graph. A later pass over the same expression obtains values again on demand. The `satisfies` results are retained in the cache described below. A changed graph is compiled by the explicit call in §9.3.
+Working values and name bindings belong to the execution context. Returning from a method or ending a turn leaves locals out of the graph. A graph write requires an [explicit operation](LMX_semantics.en.md#frame-and-graph-assignment).
+
+The next pass through the expression obtains values afresh as needed. The [result of checking `satisfies`](#admission-stages) is cached separately. A changed graph can be [compiled explicitly](#compile-changed-graph).
 
 The complete program consists of the clean graph and its compiled binary. Native execution and interpretation use this graph and preserve the R0 root-entry contract described in §8.1.
 
@@ -1645,29 +1778,34 @@ The complete program consists of the clean graph and its compiled binary. Native
 
 A zero result means the value failed the check. The first failing `test` ends it; remaining tests do not run. An explicit `satisfies` remains an ordinary predicate in every mode. Value conversion follows the actor's table whether the check uses a cached result or a fresh one.
 
+<a id="compile-changed-graph"></a>
 ### 9.3 Compiling a changed graph
 
-`sys.check`, `sys.checkL3` and `sys.translate` execute neither application code nor test. If S names the selected program Structure, compiling it through `sys.compile(@S)` includes these steps:
+`sys.check`, `sys.checkL3` and `sys.translate` can check or translate a program without running application code or `test`. For compilation, choose a program structure `S` and call `sys.compile(@S)`. The compiler performs four steps in order.
 
 1. Use the selected clean graph and check the calls affected by the compilation.
 2. Translate it to L1/C, the intermediate representation used for native compilation.
 3. Run the required build/test phase by interpretation on the graph being accepted.
 4. After success, compile and link machine code, register the result and return diagnostics.
 
-The interpreted build/test phase follows the ordinary contracts of its reached methods. A checker can call a candidate. This phase neither starts S's application entry nor recursively runs every test found in nested DATA. If a check fails, machine compilation stops; effects of code already executed are not rolled back. A test needing isolation must request its own copy.
+In step three the interpreter follows the ordinary call rules for the methods reached by the check. A checking expression can call the candidate. This phase skips the application entry of `S` and does not recursively run every `test` in nested DATA.
+
+A failed check stops machine compilation. The effects of earlier actions persist. A test that needs isolation must explicitly request [its own copy](#factory-result).
 
 <a id="native-merge"></a>
 ### 9.4 Selecting the new implementation
 
 A native implementation is associated with a particular Structure and can be queried through `sys.native`. Declaring a signature describes an interface but does not create an executable implementation.
 
-Compiling while a program runs is called **just-in-time compilation** (JIT). The [machine code size example](reading/jit-executables.en.md#reading-example-jit-executables-code-size) illustrates what one can learn about the resulting implementation. [Instruction operations](operators/code-jit.en.md#purpose-instructions) work at a lower level. Updating a running program raises one more question. When will the new code take effect?
+Compiling while a program runs is called **just-in-time compilation** (JIT). “JIT compilation takes into account the possibility that some code might never be called during execution.” [Microsoft, The managed execution process](https://learn.microsoft.com/en-us/dotnet/standard/managed-execution-process#compilation-by-the-jit-compiler)
 
-`copy` and merge can retain references to a reusable machine implementation but do not compile a new one. Explicit compilation or restoration establishes a new binding. Even with shared machine code, each callable occurrence retains its own lexical links and DATA owner.
+[Machine code size](reading/jit-executables.en.md#reading-example-jit-executables-code-size) describes an implementation already produced. [Instruction operations](operators/code-jit.en.md#purpose-instructions) work on individual instructions. When changing a live graph in LMX, we also need to know when a call will use the new implementation.
+
+[`copy` and `merge`](#guide-composition) can retain references to reusable machine code. Neither operation compiles a new implementation. Explicit compilation or restoration establishes a new binding. Even with shared machine code, each callable occurrence retains its own lexical links and DATA owner.
 
 A graph write leaves the existing native implementation in place, without automatic invalidation or change tracking. For example, suppose compiled method A directly calls compiled method B. To guarantee an updated call, compile a unit containing the relevant code of both methods. Recompiling B alone does not guarantee a change to the direct call already emitted in A.
 
-`sys.endturn()` runs the registered finally blocks of cleanup actions and exits to the normal turn boundary. `catch` does not intercept it, and execution does not return to that call site. It does not itself finish the Message or Thread, compile code or publish locals.
+`sys.endturn()` runs the registered [`finally` blocks](LMX_semantics.en.md#exits) and transfers control to the normal turn boundary. A `catch` cannot intercept this end of a turn. Execution does not return to the call site. The operation itself does not finish the Message or Thread, compile code or publish local variables.
 
 Successful explicit compilation followed by the boundary guarantees the updated implementation at the next entry. Before that boundary, the point at which updated machine code becomes active is unspecified. Direct graph reads and interpretation observe graph changes immediately. [Compilation and turn boundary](LMX_semantics.en.md#explicit-compilation)
 

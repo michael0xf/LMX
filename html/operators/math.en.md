@@ -6372,6 +6372,22 @@ Here `normal = 14` and `sequential = 20`. Nested groups retain their own boundar
 
 [Expression and precedence](../LMX_semantics.en.md#assignment-inside-expression) · [Operation-form contracts](../../docs/spec/OPERATION_FORMS.md)
 
+<a id="operator-remainder"></a>
+#### Elapsed time within a frame
+
+Suppose a new frame starts every 20 milliseconds. Integer division of elapsed time by the [frame period](../reading/video-frames.en.md#reading-example-video-frame-period) counts complete intervals. The remainder `%` gives the elapsed milliseconds within the current interval.
+
+```lmx
+FrameOffset:
+    return: int
+    run:
+        period :int 20
+        elapsed :int 125
+        return: elapsed % period
+```
+
+The latest frame began at 120 ms. The method returns 5. With [variable frame durations](../reading/video-frames.en.md#reading-example-measure-video-frames), use each frame’s timestamp to find its start.
+
 <a id="operator-power"></a>
 #### What gets raised to a power?
 
@@ -6384,16 +6400,22 @@ Power:
         return: (2 ** 3) ** 2
 ```
 
-That is why `Power.run()` returns 64. Remove the parentheses around the first pair to restore [right association](../LMX_semantics.en.md#power-priority). Compare these two complete statements from [MDN’s JavaScript reference](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Exponentiation).
+`Power.run()` returns 64. Without parentheses the exponent is 9 and the result is 512.
 
 ![Grouping powers from the right gives 512. Grouping from the left gives 64.](../figures/math-power.en.svg)
 
-```javascript
-console.log(2 ** (3 ** 2));
-console.log((2 ** 3) ** 2);
+“The exponentiation operator is right-associative” [MDN, Exponentiation](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Exponentiation)
+
+Another rule for [powers in LMX](../LMX_semantics.en.md#power-priority) concerns the minus sign. A leading minus binds less tightly than exponentiation. To square a negative number, put the minus inside the parentheses.
+
+```lmx
+TwoPowers:
+    return: int
+    run:
+        return: (-2) ** 2 - (-2 ** 2)
 ```
 
-The first line prints 512, the second 64. When moving from integer to [floating-point arithmetic](../reading/floating-point.en.md#reading-content), check the precision of the result too. See [elementary functions](../reading/elementary-functions.en.md#reading-content) for the connection between powers and logarithms.
+The first term is 4 and the second is −4. The method returns 8. With [floating-point numbers](../reading/floating-point.en.md#reading-content), precision also matters. See [elementary functions](../reading/elementary-functions.en.md#reading-content) for the connection between powers and logarithms.
 
 <a id="base-updates"></a>
 ### Updating operations
@@ -6405,7 +6427,19 @@ The first line prints 512, the second 64. When moving from integer to [floating-
 | `++place`, `--place` | Change the place by one and return its new value. |
 | `place++`, `place--` | Change the place by one and return its previous value. |
 
-Compound assignment and increment select their place once.
+Compound assignment and increment (adding one) select the place once. The position of `++` determines which value the surrounding expression receives.
+
+```lmx
+Advance:
+    return: int
+    run:
+        i :int 3
+        before :int i++
+        after :int ++i
+        return: 10 * before + after
+```
+
+The expression `i++` yields the old 3 and raises `i` to 4. The expression `++i` raises 4 to 5 and yields 5. Therefore `Advance.run()` returns 35. See [updating a place](../LMX_semantics.en.md#compound-assign) and [advancing an index in a loop](seq.en.md#operator-index).
 
 <a id="base-array-operations"></a>
 ### Array and matrix forms

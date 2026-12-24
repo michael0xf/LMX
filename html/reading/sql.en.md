@@ -400,7 +400,7 @@ An order both reduces stock and increases the purchase total. A database, a syst
 
 A relational database organises data in tables: a row is one record, and a column is a named field. A query selects the required rows and columns under conditions. For example, it can ask for the names of every moon whose radius exceeds a chosen number.
 
-The database engine, the component executing queries, chooses a lookup strategy. An index, an auxiliary search structure, can reduce scanning but occupies space and needs updating on writes. The passages below describe this separation: the program specifies its desired result, and the engine decides how to obtain it.
+The database engine, the component executing queries, chooses a lookup strategy. An index, an auxiliary search structure, can reduce scanning but occupies space and needs updating on writes. A single query can cover many records.
 
 Let us [prepare the query](../read.html?doc=html/operators/db-sql.en.md&lang=en#purpose-statements) `SELECT name FROM moons LIMIT 1`. Which row is “first” if several qualify and we gave no ordering rule? SQLite spells out the rule for multi-row results without `ORDER BY`.
 
@@ -432,11 +432,13 @@ A query selects data by a condition; an index changes lookup strategy, not the c
 
 <a id="reading-quote-1"></a>
 
-SQL expresses operations over structured relationships rather than prescribing each low-level record access.
+What is SQL used for?
 
 > used to manage data, especially in a relational database management system
 
 [used to manage data, especially in a relational…](https://en.wikipedia.org/wiki/SQL#:~:text=Structured%20Query%20Language%20%28SQL%29).
+
+One table holds orders and another holds line items. The order number ties them together. To find an order total, select its line items and add up their amounts. Compare a [calculation across cells](../read.html?doc=html/reading/spreadsheets.en.md&lang=en#reading-content).
 
 
 <a id="reading-quote-2"></a>
@@ -447,6 +449,8 @@ Set-oriented commands separate the requested result from the engine’s access s
 
 [accessing many records with one single command…](https://en.wikipedia.org/wiki/SQL#:~:text=Introduced%20in%20the%201970s%2C%20SQL%20offered%20two%20main%20advantages).
 
+To retrieve orders placed in May, specify the date range. If another May order is entered tomorrow, the same query will find it too.
+
 
 <a id="reading-quote-5"></a>
 
@@ -456,6 +460,36 @@ Set-oriented commands separate the requested result from the engine’s access s
 
 To find the largest moon, write `SELECT name FROM moons ORDER BY radius DESC, name ASC LIMIT 1`. The largest radius comes first. For equal radii we take the first name under the text comparison rule. [Sorting an array](../read.html?doc=html/operators/seq.en.md&lang=en#purpose-sorting) needs a similar rule when two keys tie.
 
+
+<a id="reading-quote-6"></a>
+
+> the number of times that X is not NULL
+
+[the number…](https://www.sqlite.org/lang_aggfunc.html#:~:text=the%20number%20of%20times%20that%20X%20is%20not%20NULL).
+
+SQLite represents a missing value with NULL. Counting values in a column skips missing entries. Counting the rows themselves includes all three.
+
+
+<a id="reading-example-offset-sql"></a>
+
+### How many measurements arrived?
+
+Mark each of three readings with a presence flag. One means a reading exists, including a measured zero. Zero means it is missing.
+
+```lmx
+present :[]int [1 0 1]
+return: present[0] + present[1] + present[2]
+```
+
+There are two readings. Divide their sum by two to compute the mean. The same distinction matters in [scientific data](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en#reading-content).
+
+Full example: [reading\_offsets.lm2](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Freading_offsets.lm2&lang=en#line-56).
+
+<a id="reading-figure-7"></a>
+
+![Zero and missing readings](images/sql-7.en.svg)
+
+A measured zero has a one under it. Only the missing reading, NULL, has a zero below it. The mean is `(0 + 8) / 2 = 4`.
 
 ## Several changes as one operation
 
@@ -1920,6 +1954,10 @@ Sources, translations and rights
 
 5. SQLite — SELECT, The ORDER BY clause — [the order…](https://www.sqlite.org/lang_select.html#:~:text=the%20order%20in%20which%20the%20rows%20are%20returned%20is%20undefined.).
 
+<a id="reading-source-6"></a>
+
+6. SQLite — Aggregate Functions — [the number…](https://www.sqlite.org/lang_aggfunc.html#:~:text=the%20number%20of%20times%20that%20X%20is%20not%20NULL).
+
 <details>
 <summary>Related materials (339)</summary>
 
@@ -2273,5 +2311,7 @@ SQLite authors: [SQLite — Transactions](https://www.sqlite.org/lang_transactio
 SQLite authors: [SQLite — Binding Values To Prepared Statements](https://www.sqlite.org/c3ref/bind_blob.html). [Source terms](https://www.sqlite.org/copyright.html).
 
 SQLite: [SQLite — SELECT, The ORDER BY clause](https://www.sqlite.org/lang_select.html). [Public domain](https://www.sqlite.org/copyright.html).
+
+SQLite developers: [SQLite — Aggregate Functions](https://www.sqlite.org/lang_aggfunc.html). [Source terms](https://www.sqlite.org/copyright.html).
 
 This page's text, translations and illustrations were created for LMX and are available under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). When redistributing, credit this page, link the licence and identify your changes.

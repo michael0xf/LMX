@@ -1439,7 +1439,7 @@ A sound graph shows one complicated wave, although the ear may distinguish sever
 
 ## Two views of one signal
 
-A sample is one measured signal value; a sample sequence shows change over time. The discrete Fourier transform, or DFT, represents a finite set of values through oscillations at selected frequencies. Frequency domain in the quotation means this frequency-based description instead of the original time-domain description. The IDFT, the inverse transform, reconstructs the sequence under matching conventions.
+A sample is one measured signal value; a sample sequence shows change over time. The discrete Fourier transform, or DFT, represents a finite set of values through oscillations at selected frequencies. The frequency domain describes the signal by its component frequencies. The time domain gives values at successive instants. The IDFT, the inverse transform, reconstructs the sequence under matching conventions.
 
 The FFT, or fast Fourier transform, is a family of fast ways to calculate a DFT. It reduces computation for the same transform rather than adding information absent from the recording. Algorithm speed and measurement content must therefore be distinguished: a short interval remains short even if its spectrum is calculated almost instantly.
 
@@ -1459,12 +1459,46 @@ Two frequency components combine into a more complicated waveform.
 
 <a id="reading-quote-1"></a>
 
-FFT is a way to compute a change of representation, not a different physical signal.
+What does “fast” mean in FFT?
 
 > an algorithm that computes the discrete Fourier transform
 
 [an algorithm that computes the discrete Fourier transform…](https://en.wikipedia.org/w/index.php?title=Fast_Fourier_transform&oldid=1388336498#mw-content-text).
 
+Computing the same transform directly and with a fast algorithm should yield the same coefficients. When comparing [floating-point values](../read.html?doc=html/reading/floating-point.en.md&lang=en#reading-content), allow for rounding in intermediate results.
+
+
+<a id="reading-quote-4"></a>
+
+> cycles per unit of the sample spacing
+
+[cycles per…](https://numpy.org/doc/stable/reference/generated/numpy.fft.fftfreq.html#:~:text=cycles%20per%20unit%20of%20the%20sample%20spacing).
+
+When the interval is in seconds, frequency is measured in cycles per second, or hertz. Here a single cycle over the whole window gives 1000 Hz.
+
+
+<a id="reading-example-offset-fourier"></a>
+
+### How does a bin number give a frequency?
+
+Take eight samples at 8000 samples per second. Each frequency has its own coefficient in a numbered bin. Start numbering at zero.
+
+```lmx
+rate :int 8000
+samples :int 8
+binIndex :int 2
+return: binIndex * rate / samples
+```
+
+Bin 2 represents 2000 Hz. Doubling the window to 16 values at the same [sample rate](../read.html?doc=html/reading/digital-audio.en.md&lang=en#reading-content) puts that frequency in bin 4.
+
+Full example: [reading\_offsets.lm2](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Freading_offsets.lm2&lang=en#line-42).
+
+<a id="reading-figure-7"></a>
+
+![Frequencies of the first four bins](images/fourier-7.en.svg)
+
+Each bin index sits above its frequency in hertz. Bin 0 accounts for the constant component of the signal.
 
 ## The chosen block has edges
 
@@ -1489,6 +1523,8 @@ The decomposition reveals frequency components; fast algorithms make larger calc
 > decomposing a sequence of values into components of different frequencies
 
 [decomposing a sequence of values into components of…](https://en.wikipedia.org/w/index.php?title=Fast_Fourier_transform&oldid=1388336498#mw-content-text).
+
+In one second a slow oscillation completes two cycles and a faster one completes five. One sample of their sum reveals little about either term. The spectrum of the full recording shows components at 2 and 5 Hz.
 
 
 ## When the event time matters
@@ -4692,6 +4728,10 @@ Sources, translations and rights
 
 3. KissFFT: forward and inverse scaling — [For floating-point builds (float or double), neither direction…](https://github.com/mborgerding/kissfft#forward-and-inverse-scaling).
 
+<a id="reading-source-4"></a>
+
+4. NumPy — fftfreq — [cycles per…](https://numpy.org/doc/stable/reference/generated/numpy.fft.fftfreq.html#:~:text=cycles%20per%20unit%20of%20the%20sample%20spacing).
+
 <details>
 <summary>Related materials (1423)</summary>
 
@@ -6125,5 +6165,7 @@ Sources, translations and rights
 Wikipedia contributors: [Fast Fourier transform — contributors and revision history](https://en.wikipedia.org/wiki/Fast_Fourier_transform?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 Mark Borgerding / KissFFT contributors: [KissFFT: forward and inverse scaling](https://github.com/mborgerding/kissfft). [Source terms](https://github.com/mborgerding/kissfft/blob/master/COPYING).
+
+NumPy Developers: [NumPy — fftfreq](https://numpy.org/doc/stable/reference/generated/numpy.fft.fftfreq.html). [Source terms](https://numpy.org/doc/stable/license.html).
 
 This page's text, translations and illustrations were created for LMX and are available under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). When redistributing, credit this page, link the licence and identify your changes.

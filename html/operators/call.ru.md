@@ -147,16 +147,11 @@ ScaleBy:
 
 ![По умолчанию 7 умножается на 2. Явный нуль даёт нуль.](../figures/call-multiply.ru.svg)
 
-`ScaleBy.run()` возвращает 14. В Python при [передаче по имени](https://docs.python.org/3/tutorial/controlflow.html#keyword-arguments) используется форма `kwarg=value`. Вот та же пара вычислений.
+Сумма обоих результатов в `ScaleBy.run()` равна 14. Если во втором вызове тоже опустить `factor`, сумма станет равной 28.
 
-```python
-def multiply(value, factor=2):
-    return value * factor
+«Значение по умолчанию вычисляется только один раз». [Учебник Python, значения аргументов по умолчанию, перевод](https://docs.python.org/3/tutorial/controlflow.html#default-argument-values)
 
-print(multiply(7) + multiply(factor=0, value=7))
-```
-
-Особенно интересно заменить 2 вызовом функции. В [учебнике Python](https://docs.python.org/3/tutorial/controlflow.html#default-argument-values) сказано “The default value is evaluated only once.” Значение вычисляется при определении функции. В LMX у нового собственного места [сохранённый вызов начального значения](../LMX_semantics.ru.md#selection-examples) выполняется, когда это значение потребуется. Явный аргумент позволяет пропустить вычисление.
+В Python это происходит при определении функции. В LMX разницу видно, если заменить 2 вызовом метода. Для нового места [сохранённый вызов](../LMX_semantics.ru.md#selection-examples) выполнится, когда понадобится начальное значение. Переданный явно ноль уже заполняет место и позволяет пропустить вызов.
 
 Похожий выбор возникает при чтении [настроек](../reading/configuration.ru.md#reading-content), когда [значение отсутствует или явно равно нулю](maybe.ru.md#operator-absence).
 

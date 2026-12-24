@@ -8,7 +8,7 @@
 
 ## 1. Выражения и числовые операции
 
-Сравните `2 ** 3 ** 2` и `(2 ** 3) ** 2`. В первом выражении сначала вычисляется `3 ** 2`, во втором — `2 ** 3`. Получаются 512 и 64. [Та же пара примеров на JavaScript](math.ru.md#operator-power) показывает, где нужны скобки.
+Сравните [два способа группировки степеней](math.ru.md#operator-power). В `2 ** 3 ** 2` сначала вычисляется `3 ** 2`. В `(2 ** 3) ** 2` скобки задают первый шаг `2 ** 3`. Результаты равны 512 и 64.
 
 [Выражения и числовые операции](math.ru.md#base-arithmetic)
 
@@ -40,13 +40,23 @@ Swap:
 
 ![По очереди оба места получают 7. Одновременная перестановка даёт 7 и 3.](../figures/basic-swap.ru.svg)
 
-В [справочнике Python](https://docs.python.org/3/reference/simple_stmts.html#assignment-statements) обмен записан как `a, b = b, a`. С теми же числами его можно проверить целиком.
+«При присваивании правая часть вычисляется раньше левой». [Справочник Python, порядок вычисления, перевод](https://docs.python.org/3/reference/expressions.html#evaluation-order)
 
-```python
-a, b = 3, 7
-a, b = b, a
-print(10 * a + b)
+В примере LMX правая группа `(b a)` даёт пару `(7 3)`. Когда 7 уже записана в `a`, для второй записи всё ещё доступна исходная тройка. [Последовательные записи](../LMX_semantics.ru.md#assignment-inside-expression) при таком обмене потребовали бы временной переменной.
+
+Тот же приём позволяет упорядочить два соседних элемента [массива](seq.ru.md#operator-index).
+
+```lmx
+Order:
+    return: int
+    run:
+        keys :[]int [8 4 5]
+        if: keys[1] < keys[0]
+            (keys[0] keys[1]) := (keys[1] keys[0])
+        return: 10 * keys[0] + keys[1]
 ```
+
+После обмена в массиве лежат `[4 8 5]`. Метод возвращает 48. Для полной сортировки потребуются и другие сравнения.
 
 ### Как изменить число через указатель
 
@@ -62,22 +72,13 @@ Write:
         return: x
 ```
 
-После записи `Write.run()` возвращает 7. [В C++](https://eel.is/c++draft/expr.unary.op) эти действия записывают как `&x` и `*p`.
+После записи `Write.run()` возвращает 7.
 
 ![Запись 7 по адресу x изменяет само x.](../figures/basic-store.ru.svg)
 
-```cpp
-#include <iostream>
+«Унарный оператор `*` выполняет разыменование». [Проект стандарта C++, унарные операторы, перевод](https://eel.is/c++draft/expr.unary.op)
 
-int main() {
-    int x = 5;
-    int* p = &x;
-    *p = 7;
-    std::cout << x << '\n';
-}
-```
-
-Когда через указатель меняют значение, результат виден и по имени `x`. Для массива особенно важно различать [копирование элементов и передачу адреса](../LMX_semantics.ru.md#array-copy-reference-example).
+В LMX разыменование записывают после указателя. В строке `p@ := 7` адрес в `p` сохраняется, меняется содержимое `x`. На этом же различии основана [передача массива по адресу](../LMX_semantics.ru.md#array-copy-reference-example).
 
 - [Пути к полям](graph.ru.md#base-field-paths)
 - [Индексирование, срезы и broadcasting](seq.ru.md#base-array-access)
@@ -156,6 +157,7 @@ int main() {
 
 [Управляющие методы](../LMX_semantics.ru.md#branches) · [Выходы](../LMX_semantics.ru.md#exits) · [Повтор и приостановка](../LMX_semantics.ru.md#suspension)
 
+<a id="operator-price"></a>
 ### Как выбирается цена
 
 Член клуба платит 2, гость — 10. При `member = 1` метод `Price.run()` возвращает 2. Выражение после двоеточия вообще не вычисляется. Это важно, если там [вызов, который может завершиться отказом](../LMX_semantics.ru.md#lazy-conditional-example).
@@ -168,15 +170,30 @@ Price:
         return: (member = 1) ? 2 : 10
 ```
 
-В [примере MDN на JavaScript](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Conditional_operator) метод возвращает уже оформленную строку цены. Вот функция и два вызова из примера.
+![При member = 1 берётся 2, при member = 0 берётся 10.](../figures/basic-price.ru.svg)
 
-```javascript
-function getFee(isMember) {
-  return isMember ? "$2.00" : "$10.00";
-}
-console.log(getFee(true));
-console.log(getFee(false));
+«Из второго и третьего выражений вычисляется только одно». [Проект стандарта C++, условный оператор, перевод](https://eel.is/c++draft/expr.cond)
+
+Здесь первое выражение — условие `member = 1`. Если заменить 1 в объявлении `member` на 0, метод выберет третье выражение и вернёт 10. Так же можно выбрать [резервное значение счётчика](sys.ru.md#operator-read).
+
+<a id="operator-guard"></a>
+### Проверка перед делением
+
+Нужно выяснить, больше ли двух частное от деления 12 на `d`. При нулевом делителе условие должно дать 0. Разместим проверку слева от `&&`.
+
+```lmx
+Guard:
+    d :int
+    return: int
+    accepts:
+        return: d != 0 && 12 / d > 2
 ```
+
+«Второй операнд не вычисляется, если первый ложен». [Проект стандарта C++, логическое И, перевод](https://eel.is/c++draft/expr.log.and)
+
+![При d = 0 деление пропускается. При d = 3 частное равно 4, при d = 6 оно равно 2.](../figures/basic-guard.ru.svg)
+
+В `Guard.accepts(0)` вычисление заканчивается на `d != 0`. В `Guard.accepts(3)` частное равно 4, метод возвращает 1. В `Guard.accepts(6)` частное равно 2, строгое сравнение даёт 0. Такой [порядок вычисления](../LMX_semantics.ru.md#assignment-inside-expression) называют коротким замыканием (short-circuit).
 
 <a id="operator-loop"></a>
 ### Как просуммировать элементы
@@ -198,20 +215,9 @@ Total:
 
 ![Начиная с 0, прибавляем 3, 5 и 7. Получаем 3, 8, 15.](../figures/basic-sum.ru.svg)
 
-В [цикле C++ по диапазону](https://eel.is/c++draft/stmt.ranged) имя `item` получает очередное число из массива `numbers`. Программа печатает те же 15, которые возвращает `Total.run()`.
+«Это повторяется для каждого элемента, который выдаёт итератор». [Справочник Python, цикл for, перевод](https://docs.python.org/3/reference/compound_stmts.html#the-for-statement)
 
-```cpp
-#include <iostream>
-
-int main() {
-    int numbers[] = {3, 5, 7};
-    int total = 0;
-    for (int item : numbers) {
-        total += item;
-    }
-    std::cout << total << '\n';
-}
-```
+У пустого массива цикл не выполнится ни разу. Метод сразу вернёт начальное значение `total`, то есть 0. Чтобы сложить только часть массива, [задайте границы обхода](seq.ru.md#operator-index).
 
 ## 6. Проверка требований и квалификаторы
 

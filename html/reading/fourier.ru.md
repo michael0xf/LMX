@@ -1439,7 +1439,7 @@
 
 ## Два взгляда на один сигнал
 
-Sample — одно измеренное значение сигнала; последовательность samples показывает его изменение во времени. Discrete Fourier transform, или DFT, представляет конечный набор этих значений через колебания выбранных частот. Frequency domain в цитате означает такое описание по частотам вместо исходного time domain, описания по времени. IDFT — обратное преобразование — возвращает последовательность значений при согласованных правилах.
+Sample — одно измеренное значение сигнала; последовательность samples показывает его изменение во времени. Discrete Fourier transform, или DFT, представляет конечный набор этих значений через колебания выбранных частот. Описание через частоты называют частотным представлением (frequency domain), а через значения в моменты времени — временны́м (time domain). IDFT — обратное преобразование — возвращает последовательность значений при согласованных правилах.
 
 FFT, fast Fourier transform, — семейство быстрых способов вычислить DFT. Оно сокращает работу для того же преобразования, а не добавляет сведения, которых не было в записи. Поэтому нужно различать скорость алгоритма и содержательность измерения: короткий отрезок остаётся коротким, даже если его spectrum вычислен почти мгновенно.
 
@@ -1459,10 +1459,46 @@ FFT, fast Fourier transform, — семейство быстрых способ�
 
 <a id="reading-quote-1"></a>
 
-> Fast Fourier transform (FFT) — алгоритм вычисления discrete Fourier transform (DFT) последовательности или обратного ему преобразования (IDFT). Fourier transform переводит сигнал из исходной области, часто времени или пространства, в представление в frequency domain и обратно.
+Что такое FFT?
 
-перевод [Fast Fourier transform (FFT) — алгоритм вычисления discrete…](https://en.wikipedia.org/w/index.php?title=Fast_Fourier_transform&oldid=1388336498#mw-content-text).
+> алгоритм вычисления дискретного преобразования Фурье
 
+перевод [алгоритм вычисления дискретного преобразования Фурье…](https://en.wikipedia.org/w/index.php?title=Fast_Fourier_transform&oldid=1388336498#mw-content-text).
+
+Если вычислить преобразование одной и той же записи напрямую и быстрым способом, ожидаются одни и те же коэффициенты. При сравнении чисел с [плавающей точкой](../read.html?doc=html/reading/floating-point.ru.md&lang=ru#reading-content) учитывайте округление промежуточных результатов.
+
+
+<a id="reading-quote-4"></a>
+
+> число периодов на единицу измерения интервала дискретизации
+
+перевод [число периодов…](https://numpy.org/doc/stable/reference/generated/numpy.fft.fftfreq.html#:~:text=cycles%20per%20unit%20of%20the%20sample%20spacing).
+
+Если интервал измеряется в секундах, частота выражается в периодах за секунду, то есть в герцах. В нашем примере один период на весь отрезок соответствует 1000 Гц.
+
+
+<a id="reading-example-offset-fourier"></a>
+
+### Как перейти от номера к частоте?
+
+При частоте 8000 отсчётов в секунду возьмём восемь отсчётов. Для каждой частоты преобразование выдаёт коэффициент в отдельной ячейке, bin. Начинаем нумерацию с нуля.
+
+```lmx
+rate :int 8000
+samples :int 8
+binIndex :int 2
+return: binIndex * rate / samples
+```
+
+Для ячейки 2 получаем 2000 Гц. Если при той же [частоте отсчётов](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru#reading-content) взять 16 значений, та же частота попадёт в ячейку 4.
+
+Полный пример: [reading\_offsets.lm2](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Freading_offsets.lm2&lang=ru#line-42).
+
+<a id="reading-figure-7"></a>
+
+![Частоты первых четырёх ячеек](images/fourier-7.ru.svg)
+
+Под номером каждой ячейки стоит частота в герцах. В ячейке 0 учитывается постоянная составляющая сигнала.
 
 ## Край выбранного фрагмента тоже важен
 
@@ -1482,9 +1518,13 @@ FFT, fast Fourier transform, — семейство быстрых способ�
 
 <a id="reading-quote-2"></a>
 
-> DFT получается разложением последовательности значений на составляющие разных частот. Эта операция полезна во многих областях, но прямое вычисление по определению часто слишком медленно для практического применения.
+Что позволяет увидеть дискретное преобразование Фурье?
 
-перевод [DFT получается разложением последовательности значений на составляющие разных…](https://en.wikipedia.org/w/index.php?title=Fast_Fourier_transform&oldid=1388336498#mw-content-text).
+> разложение последовательности значений на составляющие разных частот
+
+перевод [разложение последовательности значений на составляющие разных частот…](https://en.wikipedia.org/w/index.php?title=Fast_Fourier_transform&oldid=1388336498#mw-content-text).
+
+За одну секунду медленное колебание совершило два полных периода, быстрое — пять. По одному отсчёту их суммы трудно различить эти колебания. В спектре всей записи видны составляющие на 2 и 5 Гц.
 
 
 ## Когда важен момент события
@@ -4678,15 +4718,19 @@ math.transform\idwt(transform @output[0])
 
 <a id="reading-source-1"></a>
 
-1. Fast Fourier transform — перевод [Fast Fourier transform (FFT) — алгоритм вычисления discrete…](https://en.wikipedia.org/w/index.php?title=Fast_Fourier_transform&oldid=1388336498#mw-content-text).
+1. Fast Fourier transform — перевод [алгоритм вычисления дискретного преобразования Фурье…](https://en.wikipedia.org/w/index.php?title=Fast_Fourier_transform&oldid=1388336498#mw-content-text).
 
 <a id="reading-source-2"></a>
 
-2. Fast Fourier transform — перевод [DFT получается разложением последовательности значений на составляющие разных…](https://en.wikipedia.org/w/index.php?title=Fast_Fourier_transform&oldid=1388336498#mw-content-text).
+2. Fast Fourier transform — перевод [разложение последовательности значений на составляющие разных частот…](https://en.wikipedia.org/w/index.php?title=Fast_Fourier_transform&oldid=1388336498#mw-content-text).
 
 <a id="reading-source-3"></a>
 
 3. KissFFT: forward and inverse scaling — перевод [В floating-point builds оба направления обходятся без normalization…](https://github.com/mborgerding/kissfft#forward-and-inverse-scaling).
+
+<a id="reading-source-4"></a>
+
+4. NumPy — fftfreq — перевод [число периодов…](https://numpy.org/doc/stable/reference/generated/numpy.fft.fftfreq.html#:~:text=cycles%20per%20unit%20of%20the%20sample%20spacing).
 
 <details>
 <summary>Связанные материалы (1423)</summary>
@@ -6121,5 +6165,7 @@ math.transform\idwt(transform @output[0])
 Wikipedia contributors: [Fast Fourier transform — авторы и история изменений](https://en.wikipedia.org/wiki/Fast_Fourier_transform?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 Mark Borgerding / KissFFT contributors: [KissFFT: forward and inverse scaling](https://github.com/mborgerding/kissfft). [Условия источника](https://github.com/mborgerding/kissfft/blob/master/COPYING).
+
+NumPy Developers: [NumPy — fftfreq](https://numpy.org/doc/stable/reference/generated/numpy.fft.fftfreq.html). [Условия источника](https://numpy.org/doc/stable/license.html).
 
 текст, переводы и рисунки этой страницы созданы для проекта LMX и доступны по [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). При распространении указывайте эту страницу, лицензию и собственные изменения.

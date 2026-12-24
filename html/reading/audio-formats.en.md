@@ -583,9 +583,9 @@ An audio file must communicate not only numbers but how to read them. An audio c
 
 ## Content and packaging
 
-WAV is an audio-container format. It often holds PCM, pulse-code modulation, which records amplitude as successive numerical samples. Sample rate states the number of samples per channel each second; bit depth describes their numerical precision. LPCM in the quotation means linear PCM, where equal numerical steps represent equal amplitude changes.
+WAV is an audio-container format. It often holds PCM, pulse-code modulation, which records amplitude as successive numerical samples. Sample rate states the number of samples per channel each second; bit depth describes their numerical precision. In linear PCM (LPCM), equal numerical steps represent equal changes in amplitude.
 
-WAV can also hold other representations. A decoder—the reconstruction program—therefore reads the header, the file’s descriptive beginning, instead of guessing from the extension. The article’s audio bitstream is a sequence of bits carrying sound under a chosen format’s rules. Once those rules are known, samples can pass to the next stage with their meaning intact.
+WAV can also hold other representations. A decoder—the reconstruction program—therefore reads the header, the file’s descriptive beginning, instead of guessing from the extension. An audio bitstream is a sequence of bits representing sound according to a chosen format. Once those rules are known, samples can pass to the next stage with their meaning intact.
 
 <a id="reading-connection-digital-audio"></a>
 
@@ -603,18 +603,52 @@ The container and codec describe how to obtain PCM samples and interpret their c
 
 <a id="reading-quote-1"></a>
 
-WAV specifies a storage format; determining its actual audio encoding still requires inspecting its contents.
+What is WAV used for?
 
 > standard for storing an audio bitstream on personal computers
 
 [standard for storing an audio bitstream on personal…](https://en.wikipedia.org/w/index.php?title=WAV&oldid=1389321239#mw-content-text).
 
+Two files with the same extension can differ in channel count and sample rate. Before joining recordings, check the [audio parameters](../read.html?doc=html/reading/digital-audio.en.md&lang=en#reading-content) in both headers.
+
+
+<a id="reading-quote-5"></a>
+
+> Returns sample width in bytes.
+
+[Returns sample…](https://docs.python.org/3/library/wave.html#:~:text=Returns%20sample%20width%20in%20bytes.).
+
+Adding channels changes the size of a frame. The width of an individual sample can stay the same.
+
+
+<a id="reading-example-offset-audio-formats"></a>
+
+### How much space do three stereo frames take?
+
+The recording is uncompressed. Each [frame](../read.html?doc=html/reading/digital-audio.en.md&lang=en#reading-content) holds one sample for the left channel and one for the right. Each sample takes two bytes.
+
+```lmx
+frames :int 3
+channels :int 2
+bytesPerSample :int 2
+return: frames * channels * bytesPerSample
+```
+
+Three frames give six samples totalling 12 bytes. Include the WAV header when calculating the whole file size.
+
+Full example: [reading\_offsets.lm2](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Freading_offsets.lm2&lang=en#line-74).
+
+<a id="reading-figure-7"></a>
+
+![Order of two-channel samples](images/audio-formats-7.en.svg)
+
+L stands for left and R for right. The numbers under each sample identify its two bytes. A frame begins every four bytes.
 
 ## What compression preserves
 
 Lossless compression can recover the original sample values exactly; FLAC follows this approach. Lossy compression permits changes to reduce the stream size; MP3 and Vorbis belong to this family. Bitrate, the number of encoded bits per second, describes data consumption rather than directly measuring quality. Repeated lossy encoding may add changes and does not recover earlier detail. A timestamp, a time marker, adds another dimension: it lets audio and video share a timeline.
 
-The next passage mentions ADPCM, adaptive differential pulse-code modulation, which represents sound using adaptively encoded differences and is one possible WAV payload. It reinforces the original point: container and codec must be identified separately. Metadata—titles, labels and other descriptive information—may also differ while decoding yields identical samples.
+One possible WAV encoding is ADPCM, adaptive differential pulse-code modulation. It encodes differences with a step size that adapts to the signal. It reinforces the original point: container and codec must be identified separately. Metadata—titles, labels and other descriptive information—may also differ while decoding yields identical samples.
 
 <a id="reading-connection-compression"></a>
 
@@ -633,6 +667,8 @@ A familiar container name does not guarantee one particular codec.
 > a WAV container may hold a different format
 
 [a WAV container may hold a different format…](https://en.wikipedia.org/w/index.php?title=WAV&oldid=1389321239#mw-content-text).
+
+One WAV file may store 32-bit integers and another 32-bit floating-point values. Both use four bytes per sample. The format description tells the reader how to interpret the bytes.
 
 
 ## Playback needs a shared timeline
@@ -1007,6 +1043,10 @@ Sources, translations and rights
 <a id="reading-source-4"></a>
 
 4. FLAC FAQ — Supported sample types — [FLAC does…](https://xiph.org/flac/faq.html#:~:text=FLAC%20does%20not%20support%20floating%20point%20samples).
+
+<a id="reading-source-5"></a>
+
+5. Python — wave.getsampwidth — [Returns sample…](https://docs.python.org/3/library/wave.html#:~:text=Returns%20sample%20width%20in%20bytes.).
 
 <details>
 <summary>Related materials (567)</summary>
@@ -1587,5 +1627,7 @@ Wikipedia contributors: [WAV — contributors and revision history](https://en.w
 David Reid: [dr\_wav: writing](https://github.com/mackron/dr_libs/blob/master/dr_wav.h). [Public domain](https://github.com/mackron/dr_libs/blob/master/dr_wav.h#L1-L3).
 
 Xiph.Org Foundation: [FLAC FAQ — Supported sample types](https://xiph.org/flac/faq.html).
+
+Python Software Foundation: [Python — wave.getsampwidth](https://docs.python.org/3/library/wave.html). [Source terms](https://docs.python.org/3/license.html).
 
 This page's text, translations and illustrations were created for LMX and are available under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). When redistributing, credit this page, link the licence and identify your changes.

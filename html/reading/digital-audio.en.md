@@ -287,7 +287,7 @@ A sound wave changes continuously, while a computer stores a finite series of nu
 
 Sample rate, the number of samples per channel each second, defines the time grid. Bit depth specifies a value’s numerical precision: sixteen bits, for example, select among 65,536 levels. These are different kinds of detail; measuring more often is not the same as recording each measurement more precisely. A channel is a separate signal, such as a recording’s left or right side.
 
-An ADC, an analog-to-digital converter, turns a continuous electrical signal into numbers. PCM, pulse-code modulation, records successive samples as numerical amplitude values. Before measurement, a filter limits excessively high frequencies; otherwise different rapid oscillations may produce indistinguishable samples. This is aliasing, a misleading representation of frequency caused by too sparse a grid. The next article describes the transition from a wave to this numerical sequence.
+An ADC, an analog-to-digital converter, turns a continuous electrical signal into numbers. PCM, pulse-code modulation, records successive samples as numerical amplitude values. Before measurement, a filter limits excessively high frequencies; otherwise different rapid oscillations may produce indistinguishable samples. This is aliasing, a misleading representation of frequency caused by too sparse a grid. The order of the recorded measurements preserves their sequence in time.
 
 <a id="reading-connection-fourier"></a>
 
@@ -305,18 +305,20 @@ Dots on the wave mark regularly spaced measurements; no separate sample is store
 
 <a id="reading-quote-1"></a>
 
-Digital audio combines a sequence of measurements with conventions for rate and precision.
+How is a sound wave represented?
 
 > encoded as numerical samples in a continuous sequence
 
 [encoded as numerical samples in a continuous sequence…](https://en.wikipedia.org/w/index.php?title=Digital_audio&oldid=1390802040#mw-content-text).
+
+The order of adjacent samples matters. At 8,000 samples per second, neighbouring values are 125 microseconds apart. Recovering that interval requires the [recording rate](../read.html?doc=html/reading/audio-formats.en.md&lang=en#reading-content).
 
 
 ## Channels represent separate signals
 
 Mono has one channel; stereo has two, normally left and right. An audio frame groups the samples for every channel at one instant. Four stereo frames therefore contain eight values, whereas four mono frames contain four. The illustrated interleaved layout stores L₀, R₀, L₁, R₁; a planar layout stores channels separately. A sample count without layout does not fully describe the sound.
 
-The next quotation connects ADC and PCM with editing and copying a recording. Once measurements are numbers they can be manipulated by software, but channel meaning and sample rate must accompany the data through those operations. Otherwise a correct numerical sequence may play at the wrong speed or through the wrong loudspeaker.
+Once converted, the samples can be copied or individual segments of the recording edited. Once measurements are numbers they can be manipulated by software, but channel meaning and sample rate must accompany the data through those operations. Otherwise a correct numerical sequence may play at the wrong speed or through the wrong loudspeaker.
 
 <a id="reading-connection-audio-formats"></a>
 
@@ -339,6 +341,8 @@ Conversion into numbers lets the same audio data move through recording, editing
 > recorded, edited, modified, and copied using computers
 
 [recorded, edited, modified, and copied using computers…](https://en.wikipedia.org/w/index.php?title=Digital_audio&oldid=1390802040#mw-content-text).
+
+At 48,000 samples per second, a quarter-second pause occupies 12,000 samples per channel. To remove the pause from a stereo recording, cut the same interval from both channels.
 
 
 ## Buffers provide working time

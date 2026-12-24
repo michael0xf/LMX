@@ -69,11 +69,13 @@ A direction is expressed relative to the observer’s local horizon.
 
 <a id="reading-quote-1"></a>
 
-The subject connects observed objects with mathematical and physical explanations.
+What does astronomy study?
 
 > studies celestial objects and the phenomena
 
 [studies celestial objects and the phenomena…](https://en.wikipedia.org/w/index.php?title=Astronomy&oldid=1391000421#mw-content-text).
+
+During a planetary transit we measure how the star’s brightness changes. If the [time series](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en#reading-content) drops from 100 to 99 arbitrary units, the depth of the dip is 1%.
 
 
 ## One instant has several time representations
@@ -97,9 +99,9 @@ The two schematic clocks refer to one instant but use different time scales. The
 
 ## A date becomes a continuous number
 
-A Julian date, JD, continuously counts days and fractions of a day without separate year and month fields. Its integer boundary falls at noon, so midnight on 2000-01-01 becomes 2451544.5 in the calendar conversion below. This is a representation, not a choice of physical time scale.
+A Julian date (JD) expresses an instant as a day count with a fractional part. An integer value corresponds to noon. In the example for 1 January 2000, midnight is `2451544.5` and twelve hours later the value is `2451545.0`.
 
-A two-part Julian date stores a large day count and a small addition separately. This helps floating-point, a representation with finite significant digits, preserve small fractions of a day. The resulting timestamp must still travel with its scale identifier.
+The [limited precision](../read.html?doc=html/reading/floating-point.en.md&lang=en#reading-content) of a number can cause a small fraction of a day to disappear when added to a large count. A two-part Julian date keeps the principal date and the correction separate. Either representation must be accompanied by the time scale used for the observations.
 
 <a id="reading-connection-floating-point"></a>
 

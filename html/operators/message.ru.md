@@ -37,32 +37,26 @@ Message владеет изолированным графом; выполняе
 <a id="operator-reply"></a>
 ### Два пути для одного запроса
 
-Попросим другого исполнителя сложить [три числа](basic.ru.md#operator-loop). В одну сторону уйдут 3, 5 и 7. В обратную вернётся одно число — 15. Для такого обмена в Python заведём две [очереди](../reading/arrays-lists.ru.md#reading-content), по одной на каждое направление.
+Пусть исполнителю нужно сложить [три числа](basic.ru.md#operator-loop). Запрос содержит 3, 5 и 7. Ответ содержит их сумму 15.
 
 ![Две очереди передают запрос с числами 3, 5, 7 и ответ 15.](../figures/message-reply.ru.svg)
 
-```python
-from queue import Queue
-from threading import Thread
+«Извлечь элемент из очереди и вернуть его». [Справочник Python, Queue.get, перевод](https://docs.python.org/3/library/queue.html#queue.Queue.get)
 
-requests = Queue()
-answers = Queue()
+На рисунке [очереди](../reading/arrays-lists.ru.md#reading-content) показывают два направления передачи. Получатель забирает задание, затем отправляет результат. В LMX обе части обмена описывает один `post`. Предположим, у исполнителя `worker` есть метод `Sum\add` с тремя целыми аргументами. Метод `Report\save` у `client` принимает одно целое число.
 
-def worker():
-    numbers = requests.get()
-    answers.put(sum(numbers))
-
-thread = Thread(target=worker)
-thread.start()
-requests.put((3, 5, 7))
-print(answers.get())
-thread.join()
+```lmx
+post:
+    ask:
+        worker\Sum\add(3 5 7)
+    answer:
+        client\Report\save
 ```
 
-В [описании `get`](https://docs.python.org/3/library/queue.html#queue.Queue.get) сказано “Remove and return an item from the queue.” Первый вызов забирает задание, второй — ответ. При пустой очереди каждый из них ждёт.
+После `ask` записан вызов со всеми аргументами. После `answer` стоит назначение без скобок. Когда придёт результат, `save` получит 15. Если добавить второе [назначение ответа](../LMX_semantics.ru.md#thread-message-api), оба получат результат одного сложения.
 
-В LMX явные части [`ask` и `answer`](../LMX_semantics.ru.md#thread-message-api) описывают вызов и назначение результата. У ожидания может быть предел. Если доставка сорвалась до исполнения, запрос попадёт к `undelivered`. Если вышло время ожидания ответа, сработает `unanswered`. В последнем случае получатель уже мог выполнить работу.
+Когда доставка сорвалась до исполнения, вызывается `undelivered`. Если истёк [срок ожидания ответа](../reading/events-async.ru.md#reading-example-events-async-timeout), срабатывает `unanswered`. К этому моменту работа могла уже завершиться. Учитывайте это при [повторной отправке](../LMX_semantics_guide.ru.md#post-transport).
 
-Эти две очереди показывают только направление передачи. Отдельно проследите, [кому принадлежит граф](../LMX_semantics.ru.md#one-owner-one-active-turn) и как [цикл событий](../reading/events-async.ru.md#reading-content) возвращается к ожидающему коду.
+[Владение графом](../LMX_semantics.ru.md#one-owner-one-active-turn) · [Один проход цикла событий](../reading/events-async.ru.md#reading-example-events-async-turn)
 
 [Все группы операторов](../operators.ru.md)

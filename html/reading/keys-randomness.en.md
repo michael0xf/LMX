@@ -91,12 +91,14 @@ Cryptographic use imposes a stronger contract than merely producing values that 
 
 [with properties that make it suitable for use…](https://en.wikipedia.org/wiki/Cryptographically_secure_pseudorandom_number_generator#:~:text=A%20cryptographically%20secure%20pseudorandom%20number%20generator%20%28CSPRNG%29).
 
+A [simulation](random-sampling.en.md#reading-content) has a different goal. A researcher rerunning an experiment with the same initial conditions often wants the same sequence.
+
 
 ## Deriving separate keys for separate purposes
 
 A KDF, key derivation function, obtains keys from input material under defined rules. A master key, the source secret, can supply several subkeys, derived keys. A context is a purpose label distinguishing, for example, sending data from storing a file. Purpose becomes part of the function’s input.
 
-HKDF is one standardised derivation method for key material. A password KDF starts with another kind of input, a password. A salt is a separate, usually public derivation input stored alongside the record’s parameters. These concepts help interpret the passage below: a value’s role determines its requirements. See [key-derivation purposes](https://doc.libsodium.org/key_derivation). The one-time pad mentioned in the passage uses separate one-use key material for the whole message; it is a distinct scheme with its own contract.
+HKDF is one standardised derivation method for key material. A password KDF starts with another kind of input, a password. A salt is a separate, usually public derivation input stored alongside the record’s parameters. These concepts help interpret the passage below: a value’s role determines its requirements. See [key-derivation purposes](https://doc.libsodium.org/key_derivation).
 
 <a id="reading-connection-hash-authentication"></a>
 
@@ -119,6 +121,8 @@ Uniqueness, unpredictability and entropy are different requirements; the role of
 > creating a nonce in some protocols needs only uniqueness
 
 [creating a nonce in some protocols needs only…](https://en.wikipedia.org/wiki/Cryptographically_secure_pseudorandom_number_generator#:~:text=The%20%22quality%22%20of%20the%20randomness%20required%20for%20these%20applications%20varies.).
+
+This requirement applies to a particular field and protocol. Other fields, including secret keys, have their own requirements.
 
 
 <a id="reading-quote-4"></a>

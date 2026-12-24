@@ -1,6 +1,6 @@
 include: "<stddef.h>"
 
-# e101: example 103 (LMX_semantics.en.md:2032)
+# e101: example 103 (LMX_semantics.en.md:2071)
 A:
     return: int
     m:

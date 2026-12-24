@@ -1283,11 +1283,13 @@ Links represent computations between layers; real networks may have many more el
 
 <a id="reading-quote-1"></a>
 
-Network structure specifies how local calculations exchange information.
+What are the building blocks of a neural network?
 
 > connected units or nodes called artificial neurons
 
 [connected units or nodes called artificial neurons…](https://en.wikipedia.org/w/index.php?title=Neural_network_(machine_learning)&oldid=1391272059#mw-content-text).
+
+A layer outputs the [vector](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en#reading-content) (4, 6). The next node receives both numbers with weights 1 and −1. With zero bias, its activation function receives 4 − 6 = −2. Swapping the connections changes the input to 2.
 
 
 <a id="reading-quote-2"></a>
@@ -1297,6 +1299,8 @@ Weights and activation functions turn the connection structure into a trainable 
 > called the activation function
 
 [called the activation function…](https://en.wikipedia.org/w/index.php?title=Neural_network_(machine_learning)&oldid=1391272059#mw-content-text).
+
+Take the activation function ReLU. It returns the larger of zero and its input. For the two arrangements of connections in the previous example, an input of −2 gives 0 and an input of 2 gives 2.
 
 
 ## Error guides what to change

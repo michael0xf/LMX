@@ -222,14 +222,18 @@ Configuration, или config, — набор параметров работы �
 
 <a id="reading-quote-1"></a>
 
-> INI file — это configuration file для компьютерной программы, состоящий из plain text со структурой и синтаксисом, в которых key–value pairs объединены в sections. Название происходит от filename extension INI, сокращения initialization, применявшегося в MS-DOS, где такой способ software configuration получил распространение.
+Как устроена запись настроек в файле INI?
 
-перевод [INI file — это configuration file для компьютерной…](https://en.wikipedia.org/wiki/INI_file#:~:text=An%20INI%20file%20is%20a%20configuration%20file).
+> синтаксис, в котором пары «ключ — значение» объединены в разделы
+
+перевод [синтаксис, в котором пары «ключ — значение» объединены…](https://en.wikipedia.org/wiki/INI_file#:~:text=An%20INI%20file%20is%20a%20configuration%20file).
+
+Назовём параметр ширины `width`. В разделах «Окно» и «Печать» он встречается дважды. Для поиска настройки [ключом](maps-hashes.ru.md#reading-content) служит пара из имени раздела и имени параметра.
 
 
 ## Какое значение примет программа
 
-Программа разбора (parser) проверяет, как записана настройка. Дальше приложение выясняет, что она означает. Например, `volume = 10` можно прочитать как целое число (integer) или как строку (string) из двух цифр. Слово platform-agnostic в отрывке ниже говорит о переносимости самого формата.
+Программа разбора (parser) проверяет, как записана настройка. Дальше приложение выясняет, что она означает. Например, `volume = 10` можно прочитать как целое число (integer) или как строку (string) из двух цифр. Тот же файл можно открыть в редакторе на другой платформе.
 
 Для громкости выберем шкалу от 0 до 100. Тогда, прочитав `volume = 101`, программа уже может подсказать и место, и причину ошибки. Для надписи на кнопке те же три цифры вполне подошли бы.
 
@@ -249,9 +253,11 @@ Configuration, или config, — набор параметров работы �
 
 <a id="reading-quote-2"></a>
 
-> Помимо программ для Windows, этот формат могут использовать platform-agnostic программы. Некоторые Unix-like configuration files также устроены сходным образом. INI читается человеком и прост для parsing, поэтому подходит для configuration files, которым не требуется существенно большая сложность.
+> Человеку легко читать INI, а программе — разбирать его
 
-перевод [Помимо программ для Windows, этот формат могут использовать…](https://en.wikipedia.org/wiki/INI_file#:~:text=Besides%20Windows%20software%2C%20platform-agnostic%20software).
+перевод [Человеку легко читать INI, а программе — разбирать…](https://en.wikipedia.org/wiki/INI_file#:~:text=Besides%20Windows%20software%2C%20platform-agnostic%20software).
+
+Время ожидания можно задать числом 30. Если в имени параметра указать единицу измерения, например `timeout_seconds`, читатель сразу отличит полминуты от тридцати миллисекунд.
 
 
 <a id="reading-quote-4"></a>
@@ -575,11 +581,11 @@ document.config\tomlc99\toml_string_in(settings @keyName[0])
 
 <a id="reading-source-1"></a>
 
-1. INI file — перевод [INI file — это configuration file для компьютерной…](https://en.wikipedia.org/wiki/INI_file#:~:text=An%20INI%20file%20is%20a%20configuration%20file).
+1. INI file — перевод [синтаксис, в котором пары «ключ — значение» объединены…](https://en.wikipedia.org/wiki/INI_file#:~:text=An%20INI%20file%20is%20a%20configuration%20file).
 
 <a id="reading-source-2"></a>
 
-2. INI file — перевод [Помимо программ для Windows, этот формат могут использовать…](https://en.wikipedia.org/wiki/INI_file#:~:text=Besides%20Windows%20software%2C%20platform-agnostic%20software).
+2. INI file — перевод [Человеку легко читать INI, а программе — разбирать…](https://en.wikipedia.org/wiki/INI_file#:~:text=Besides%20Windows%20software%2C%20platform-agnostic%20software).
 
 <a id="reading-source-3"></a>
 

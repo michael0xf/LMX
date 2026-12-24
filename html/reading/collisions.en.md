@@ -121,7 +121,7 @@ A ball is moving towards a wall. Before stopping it or calculating a bounce, the
 
 The broad phase is a preliminary selection of pairs. It surrounds each object with a simple bounding shape, an enclosing outline or volume. A flat shape might use a rectangle containing it completely. If the bounds do not overlap, the enclosed shapes cannot overlap either. Overlapping bounds identify candidates only: empty corners may meet before the actual shapes do.
 
-A spatial structure finds such pairs quickly instead of comparing everything with everything on every update. The following passages place this step within computational geometry, computation about shapes and their arrangement. Besides a yes-or-no answer, collision detection can find where and when objects meet; physical simulation then uses that information to calculate motion.
+A spatial structure finds such pairs quickly instead of comparing everything with everything on every update. Computational geometry studies calculations involving shapes and their positions. Besides a yes-or-no answer, collision detection can find where and when objects meet; physical simulation then uses that information to calculate motion.
 
 <a id="reading-connection-spatial-index"></a>
 
@@ -139,11 +139,13 @@ Intersecting bounds call for a closer test; they do not establish contact betwee
 
 <a id="reading-quote-1"></a>
 
-Contact testing can ask about place and time as well as a simple yes-or-no intersection.
+Which questions does collision detection answer?
 
 > if, when, and where two or more objects intersect
 
 [if, when, and where two or more objects…](https://en.wikipedia.org/w/index.php?title=Collision_detection&oldid=1390386516#mw-content-text).
+
+At the start of a [frame](../read.html?doc=html/reading/video-frames.en.md&lang=en#reading-content) a ball is to the left of a thin partition. At the end it is on the right. Testing only the endpoints can miss the contact. Finding its time requires examining the motion between them.
 
 
 <a id="reading-quote-2"></a>
@@ -153,6 +155,8 @@ A broad phase earns its speed by cheaply excluding pairs that cannot need a deta
 > no further collision test is needed
 
 [no further collision test is needed…](https://en.wikipedia.org/w/index.php?title=Collision_detection&oldid=1390386516#Broad_phase).
+
+Circles of radii 2 and 3 with centres 8 units apart leave a gap of 3. Whatever shapes lie inside the circles cannot touch at that instant.
 
 
 ## Then inspect the actual shape

@@ -265,7 +265,7 @@
 
 Простейший пример — скользящее среднее: новое значение рассчитывается по нескольким соседним. FIR, finite impulse response, использует конечную последовательность входных значений и weights, весовых коэффициентов. Каждый tap — одно взвешенное значение с выбранным сдвигом. Dot product, сумма попарных произведений, даёт результат для одного положения окна.
 
-Frequency response описывает, как filter меняет amplitude, величину колебания, и phase, его временное положение, для разных частот. Сглаживание может ослабить шум, но также смягчить полезный резкий переход и внести задержку. Статья ниже отличает такую числовую обработку sampled signal, сигнала в виде отсчётов, от analog filter, электрической схемы для непрерывного сигнала.
+Frequency response описывает, как filter меняет amplitude, величину колебания, и phase, его временное положение, для разных частот. Сглаживание может ослабить шум, но также смягчить полезный резкий переход и внести задержку. Цифровой фильтр работает с отсчётами. Аналоговый фильтр (analog filter) может быть электрической схемой, обрабатывающей непрерывный сигнал.
 
 <a id="reading-connection-music-synthesis"></a>
 
@@ -279,9 +279,13 @@ Frequency response описывает, как filter меняет amplitude, в�
 
 <a id="reading-quote-1"></a>
 
-> В signal processing digital filter — система, выполняющая математические операции над sampled discrete-time signal, чтобы ослабить или усилить некоторые его свойства. Другой основной тип electronic filter, analog filter, обычно представляет собой electronic circuit, работающий с continuous-time analog signals.
+Зачем применяют фильтр?
 
-перевод [В signal processing digital filter — система, выполняющая…](https://en.wikipedia.org/w/index.php?title=Digital_filter&oldid=1373886481#mw-content-text).
+> ослабить или усилить отдельные составляющие этого сигнала
+
+перевод [ослабить или усилить отдельные составляющие этого сигнала…](https://en.wikipedia.org/w/index.php?title=Digital_filter&oldid=1373886481#mw-content-text).
+
+При измерении температуры резкий скачок может оказаться помехой или началом настоящего нагрева. Сглаживание подавит одиночный выброс, но способно задержать и сигнал для [регулятора](../read.html?doc=html/reading/feedback-control.ru.md&lang=ru#reading-content).
 
 
 <a id="reading-example-measure-filters"></a>
@@ -311,7 +315,7 @@ return: (a + b + c) / 3
 
 IIR, infinite impulse response, использует также прежние выходные значения. Feedback, обратная связь через сохранённое состояние, позволяет получить длительный отклик с небольшим числом коэффициентов. Состояние важно: слишком сильное усиление, округление или неверная инициализация могут изменить ожидаемую работу.
 
-Для линейных filters с неизменными параметрами transfer function описывает связь входа и выхода в другом математическом представлении, а difference equation — правило расчёта следующего отсчёта из сохранённых значений. Именно эту пару описывает цитата. Low-pass filter ослабляет высокие частоты; cut-off frequency обозначает выбранную границу перехода. Order, порядок, связан с числом задержек в математическом описании. Сначала выбирают желаемое поведение, затем подходящие коэффициенты.
+Для линейных filters с неизменными параметрами transfer function описывает связь входа и выхода в другом математическом представлении, а difference equation — правило расчёта следующего отсчёта из сохранённых значений. Вместе эти характеристики помогают предсказать поведение фильтра. Low-pass filter ослабляет высокие частоты; cut-off frequency обозначает выбранную границу перехода. Order, порядок, связан с числом задержек в математическом описании. Сначала выбирают желаемое поведение, затем подходящие коэффициенты.
 
 <a id="reading-connection-feedback-control"></a>
 
@@ -325,9 +329,13 @@ IIR filter использует текущий input вместе с сохра�
 
 <a id="reading-quote-2"></a>
 
-> Digital filter характеризуется transfer function или, эквивалентно, difference equation. Математический анализ transfer function описывает реакцию на вход. Поэтому проектирование filter включает разработку требований под задачу, например second-order low-pass filter с заданной cut-off frequency, и получение transfer function, удовлетворяющей этим требованиям.
+Что позволяет предсказать математическое описание фильтра?
 
-перевод [Digital filter характеризуется transfer function или, эквивалентно, difference…](https://en.wikipedia.org/w/index.php?title=Digital_filter&oldid=1373886481#Characterization).
+> как он отреагирует на любой входной сигнал
+
+перевод [как он отреагирует на любой входной сигнал…](https://en.wikipedia.org/w/index.php?title=Digital_filter&oldid=1373886481#Characterization).
+
+Фильтр вычитает из каждого показания предыдущее. Для ряда 8, 8, 11, 11 после первого измерения он выдаст 0, 3, 0. Постоянный уровень исчез, а величина скачка сохранилась.
 
 
 ## Как изменить частоту дискретизации
@@ -2352,11 +2360,11 @@ Read без loop после позиции 3 получает один frame, х
 
 <a id="reading-source-1"></a>
 
-1. Digital filter — перевод [В signal processing digital filter — система, выполняющая…](https://en.wikipedia.org/w/index.php?title=Digital_filter&oldid=1373886481#mw-content-text).
+1. Digital filter — перевод [ослабить или усилить отдельные составляющие этого сигнала…](https://en.wikipedia.org/w/index.php?title=Digital_filter&oldid=1373886481#mw-content-text).
 
 <a id="reading-source-2"></a>
 
-2. Digital filter — перевод [Digital filter характеризуется transfer function или, эквивалентно, difference…](https://en.wikipedia.org/w/index.php?title=Digital_filter&oldid=1373886481#Characterization).
+2. Digital filter — перевод [как он отреагирует на любой входной сигнал…](https://en.wikipedia.org/w/index.php?title=Digital_filter&oldid=1373886481#Characterization).
 
 <a id="reading-source-3"></a>
 

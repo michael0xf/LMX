@@ -48,6 +48,8 @@ PID places repeated measurement and adjustment within a feedback loop.
 
 [continuous control and automatic adjustment…](https://en.wikipedia.org/w/index.php?title=PID_controller&oldid=1385048010#mw-content-text).
 
+Changing the setpoint from 21 to 19 degrees when the room is at 18 reduces the error from three degrees to one. The sensor is still sending [the same measurement](fieldbus.en.md#reading-content).
+
 
 <a id="reading-example-measure-feedback-control"></a>
 
@@ -94,6 +96,8 @@ Integral and derivative actions use accumulated error and change rate to complem
 > the cumulative sum of past errors
 
 [the cumulative sum of past errors…](https://en.wikipedia.org/w/index.php?title=PID_controller&oldid=1385048010#mw-content-text).
+
+Suppose the errors at one-second intervals are +3, +2 and −1 degrees. They sum to +4. [Integration](../read.html?doc=html/reading/integration.en.md&lang=en#reading-content) by the rectangle rule with a one-second step gives 4 degree-seconds. The last error reduced the accumulated value.
 
 
 ## A command cannot remove a power limit

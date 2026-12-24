@@ -94,6 +94,8 @@ Triangles provide a common unit for converting model surfaces into covered scree
 
 [individual polygons are triangulated…](https://en.wikipedia.org/w/index.php?title=Rasterisation&oldid=1369020811#Triangle_rasterization).
 
+A rectangle split along its diagonal gives two triangles with a shared edge. If both paint the same sample on that edge with translucent paint, a seam appears. The [rasterizer](graphics-pipeline.en.md#reading-content) needs a rule to assign the sample to one triangle.
+
 
 <a id="reading-quote-5"></a>
 
@@ -108,7 +110,7 @@ In [SVG](../read.html?doc=html/operators/image-svg.en.md&lang=en#purpose-operati
 
 A rasterizer—the part of the system that performs rasterization—matches the shape to the screen grid. Along a sloping boundary, some cells are fully covered and others only partly. Antialiasing accounts for intermediate situations so that edge steps are less conspicuous. Methods estimate coverage differently; none turns a finite grid into an infinitely precise surface.
 
-The resulting colour still has to be chosen. Rendering is the complete process of producing an image; rasterization performs its geometric work. Ray tracing is another image-making method, following rays and their encounters with surfaces. The comparison in the next passage separates covered positions from the calculation of light and colour.
+The resulting colour still has to be chosen. Rendering is the complete process of producing an image; rasterization performs its geometric work. Ray tracing is another image-making method, following rays and their encounters with surfaces. First determine which samples the shape covers. Lighting and colour can then be computed separately.
 
 <a id="reading-connection-fonts"></a>
 
@@ -127,6 +129,8 @@ Coverage and colour calculation are distinct concerns, even when they belong to 
 > the mapping from scene geometry to pixels
 
 [the mapping from scene geometry to pixels…](https://en.wikipedia.org/w/index.php?title=Rasterisation&oldid=1369020811#3D_images).
+
+A 2 cm line can span different numbers of pixels on two screens. At 40 pixels per centimetre it spans 80 pixels. At 60 it spans 120.
 
 
 <a id="reading-example-measure-raster-vector"></a>

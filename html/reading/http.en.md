@@ -264,6 +264,8 @@ The response reports an outcome and can carry a representation of the requested 
 
 [a request–response protocol in the client–server model…](https://en.wikipedia.org/wiki/HTTP#:~:text=HTTP%20is%20a%20request%E2%80%93response%20protocol%20in%20the%20client%E2%80%93server%20model.).
 
+See `handle` in the [LMX application](../../docs/com.mtk.map/http/app/check/site.lm2). It returns `hello` for `GET /hello` and `Ira` for `GET /hello?name=Ira`. Only the query parameter changes. The path stays the same.
+
 
 <a id="reading-quote-4"></a>
 
@@ -291,6 +293,8 @@ The same HTTP roles serve browsers, crawlers, mobile applications and other auto
 > A web browser is an example of a user agent
 
 [A web browser is an example of a…](https://en.wikipedia.org/wiki/HTTP#:~:text=In%20a%20common%20scenario%2C%20a%20web%20browser%20acts%20as%20the%20client).
+
+A scheduled program fetching a weather forecast can act as an HTTP client too. A request needs neither a screen nor a keyboard.
 
 
 ## What it means to retry a request

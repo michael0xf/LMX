@@ -463,9 +463,11 @@ Query — условие поиска — может обращаться к о�
 
 <a id="reading-quote-1"></a>
 
-> MongoDB реализует собственный query language под названием Mongo Query Language, или MQL. Она поддерживает поиск по field, range query и regular expression. Queries могут возвращать отдельные fields документов и включать пользовательские JavaScript functions. Query также можно настроить на возврат random sample результатов заданного размера.
+> MongoDB поддерживает поиск по полям, по диапазону значений и по регулярным выражениям.
 
-перевод [MongoDB реализует собственный query language под названием Mongo…](https://en.wikipedia.org/wiki/MongoDB#:~:text=MongoDB%20implements%20its%20own%20query%20language%20called%20Mongo%20Query%20Language).
+перевод [MongoDB поддерживает поиск по полям, по диапазону значений…](https://en.wikipedia.org/wiki/MongoDB#:~:text=MongoDB%20implements%20its%20own%20query%20language%20called%20Mongo%20Query%20Language).
+
+По номеру 17 можно отобрать одну запись с уникальным номером. Интервал с 17 по 20 допускает четыре номера. Если же важно начало названия, пригодится [шаблон строки](patterns-parsing.ru.md#reading-content).
 
 
 <a id="reading-quote-4"></a>
@@ -497,7 +499,7 @@ Embedding помещает связанные данные внутрь document
 
 ## Копировать данные и распределять их — разные задачи
 
-Collection — набор documents. Replication поддерживает копии его данных на нескольких участниках; отдельная копия называется replica. Sharding распределяет разные части набора между shards, участниками хранения этих частей. В цитате ниже shard key — выбранные поля, по которым определяется размещение document.
+Collection — набор documents. Replication поддерживает копии его данных на нескольких участниках; отдельная копия называется replica. Sharding распределяет разные части набора между shards, участниками хранения этих частей. Ключ распределения (shard key) состоит из одного или нескольких полей. От их значений зависит, в какую часть коллекции попадёт документ.
 
 Рисунок сравнивает копии одного набора и разделение набора. Эти механизмы можно сочетать, но они не делают любой query дешёвым. Index, дополнительная структура поиска, и расположение данных влияют на то, сколько записей и участников нужно прочитать. Распределение выбирают вместе с типичными запросами.
 
@@ -513,9 +515,11 @@ Collection — набор documents. Replication поддерживает коп
 
 <a id="reading-quote-2"></a>
 
-> MongoDB выполняет horizontal scaling с помощью sharding. Пользователь выбирает shard key, определяющий распределение данных collection. По shard key данные делятся на ranges и размещаются на нескольких shards — masters с одной или несколькими replicas. Альтернативно shard key можно хешировать для выбора shard, обеспечивая более равномерное распределение данных.
+> Для горизонтального масштабирования MongoDB использует шардинг.
 
-перевод [MongoDB выполняет horizontal scaling с помощью sharding. Пользователь…](https://en.wikipedia.org/wiki/MongoDB#:~:text=MongoDB%20scales%20horizontally%20using%20sharding.).
+перевод [Для горизонтального масштабирования MongoDB использует шардинг…](https://en.wikipedia.org/wiki/MongoDB#:~:text=MongoDB%20scales%20horizontally%20using%20sharding.).
+
+При шардинге (sharding) документы одной коллекции распределяются по нескольким частям. За хранение разных частей могут отвечать разные серверы.
 
 
 ## Как прочитать результаты постепенно
@@ -2446,11 +2450,11 @@ db.document\mongo_c_driver\mongoc_cursor_error(cursor @error)
 
 <a id="reading-source-1"></a>
 
-1. MongoDB — перевод [MongoDB реализует собственный query language под названием Mongo…](https://en.wikipedia.org/wiki/MongoDB#:~:text=MongoDB%20implements%20its%20own%20query%20language%20called%20Mongo%20Query%20Language).
+1. MongoDB — перевод [MongoDB поддерживает поиск по полям, по диапазону значений…](https://en.wikipedia.org/wiki/MongoDB#:~:text=MongoDB%20implements%20its%20own%20query%20language%20called%20Mongo%20Query%20Language).
 
 <a id="reading-source-2"></a>
 
-2. MongoDB — перевод [MongoDB выполняет horizontal scaling с помощью sharding. Пользователь…](https://en.wikipedia.org/wiki/MongoDB#:~:text=MongoDB%20scales%20horizontally%20using%20sharding.).
+2. MongoDB — перевод [Для горизонтального масштабирования MongoDB использует шардинг…](https://en.wikipedia.org/wiki/MongoDB#:~:text=MongoDB%20scales%20horizontally%20using%20sharding.).
 
 <a id="reading-source-3"></a>
 

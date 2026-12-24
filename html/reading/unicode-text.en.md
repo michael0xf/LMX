@@ -657,7 +657,7 @@ The screen shows one letter é, while a program may count one text unit, two num
 
 ## A character, its number and its drawing
 
-In `café` we can write `é` with a single number, `U+00E9`. We can also use two, `U+0065` for `e` and `U+0301` for the accent over the preceding letter (combining acute accent). All three numbers come from Unicode, a shared standard for characters across writing systems. A numbered position in it is a code point. The passage below calls the set of characters a repertoire and the writing systems scripts.
+In `café` we can write `é` with a single number, `U+00E9`. We can also use two, `U+0065` for `e` and `U+0301` for the accent over the preceding letter (combining acute accent). All three numbers come from Unicode, a shared standard for characters across writing systems. A numbered position in it is a code point. The set of characters covered by a standard is called its repertoire.
 
 An encoding specifies how to store a number in memory. Its basic unit of storage is a code unit. In UTF-8 this is one byte, in UTF-16 it is 16 bits. In UTF-8 the first spelling of `é` takes two bytes, `C3 A9`, and the second takes three, `65 CC 81`. These numbers are in hexadecimal.
 
@@ -671,12 +671,45 @@ Encoding stores the text; fonts and rendering rules turn it into visible marks.
 
 <a id="reading-quote-1"></a>
 
-Unicode includes behavioural guidance and reference properties as well as assignments of character numbers.
+What else does the standard describe?
 
 > The Unicode Standard is more than just a repertoire
 
 [The Unicode Standard is more than just a…](https://en.wikipedia.org/wiki/Unicode#:~:text=The%20Unicode%20character%20repertoire%20is%20synchronized).
 
+Letters have case properties, for example. These let an application find the lowercase Cyrillic я for the uppercase Я before it has chosen a [font](../read.html?doc=html/reading/fonts.en.md&lang=en#reading-content) for either letter.
+
+
+<a id="reading-quote-5"></a>
+
+> a sequence of one to four 8-bit bytes
+
+[a sequence…](https://www.unicode.org/faq/utf_bom.html#:~:text=a%20sequence%20of%20one%20to%20four%208%2Dbit%20bytes).
+
+This is the range for one code point in UTF-8. When a letter with an accent uses two code points, count the bytes for each separately.
+
+
+<a id="reading-example-offset-unicode-text"></a>
+
+### Five bytes for four letters
+
+Encode `café` as UTF-8. Each of the first three letters takes one byte, while `U+00E9` takes two.
+
+```lmx
+asciiPrefix :int 3
+lastLetter :int 2
+return: asciiPrefix + lastLetter
+```
+
+Replacing the last letter with `e` and a separate accent raises the total from five to six bytes. This matters when [writing a message length](../read.html?doc=html/reading/binary-messages.en.md&lang=en#reading-content).
+
+Full example: [reading\_offsets.lm2](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Freading_offsets.lm2&lang=en#line-12).
+
+<a id="reading-figure-7"></a>
+
+![The UTF-8 encoding of café](images/unicode-text-7.en.svg)
+
+The top row gives the bytes in hexadecimal and the lower row their indices. The last two bytes together represent one letter.
 
 ## The relevant boundary depends on the task
 
@@ -707,6 +740,8 @@ An encoding supplies the byte representation; the abstract character identity is
 > Unicode text is processed and stored as binary data
 
 [Unicode text is processed and stored as binary…](https://en.wikipedia.org/wiki/Unicode#:~:text=Unicode%20text%20is%20processed%20and%20stored%20as%20binary%20data).
+
+The Latin letter A has the same code point, `U+0041`, in both cases. UTF-8 stores it as one byte, `41`, and little-endian UTF-16 uses two, `41 00`. The numbers are in hexadecimal.
 
 
 ## Equivalent spellings can share a form
@@ -1821,6 +1856,10 @@ Sources, translations and rights
 
 4. Unicode Standard Annex #15 — Normalization Forms — [equivalent strings…](https://www.unicode.org/reports/tr15/#:~:text=equivalent%20strings%20have%20a%20unique%20binary%20representation).
 
+<a id="reading-source-5"></a>
+
+5. Unicode FAQ — UTF-8, UTF-16, UTF-32 & BOM — [a sequence…](https://www.unicode.org/faq/utf_bom.html#:~:text=a%20sequence%20of%20one%20to%20four%208%2Dbit%20bytes).
+
 <details>
 <summary>Related materials (586)</summary>
 
@@ -2419,5 +2458,7 @@ Wikipedia contributors: [Unicode — contributors and revision history](https://
 Unicode Consortium: [Unicode Standard Annex #29 — Introduction](https://www.unicode.org/reports/tr29/). [Source terms](https://www.unicode.org/license.txt).
 
 Unicode Consortium; Ken Whistler, editor: [Unicode Standard Annex #15 — Normalization Forms](https://www.unicode.org/reports/tr15/). [Source terms](https://www.unicode.org/copyright.html).
+
+The Unicode Consortium: [Unicode FAQ — UTF-8, UTF-16, UTF-32 & BOM](https://www.unicode.org/faq/utf_bom.html). [Source terms](https://www.unicode.org/copyright.html).
 
 This page's text, translations and illustrations were created for LMX and are available under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). When redistributing, credit this page, link the licence and identify your changes.

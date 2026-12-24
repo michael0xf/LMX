@@ -95,9 +95,13 @@ Objective function присваивает набору параметров чи
 
 <a id="reading-quote-1"></a>
 
-> Mathematical optimization, или mathematical programming, — выбор наилучшего по некоторым критериям элемента из множества доступных вариантов. Обычно эту область делят на discrete optimization и continuous optimization.
+В чём состоит задача оптимизации, когда множество допустимых решений уже задано?
 
-перевод [Mathematical optimization, или mathematical programming, — выбор наилучшего…](https://en.wikipedia.org/w/index.php?title=Mathematical_optimization&oldid=1388470972#mw-content-text).
+> выбор наилучшего элемента
+
+перевод [выбор наилучшего элемента…](https://en.wikipedia.org/w/index.php?title=Mathematical_optimization&oldid=1388470972#mw-content-text).
+
+Два маршрута имеют длину 8 и 10 км. При скоростях 16 и 25 км/ч поездка займёт соответственно 30 и 24 минуты. Если минимизировать [длину пути](../read.html?doc=html/reading/geodesy.ru.md&lang=ru#reading-content), выиграет первый маршрут. По времени выгоднее второй.
 
 
 ## Выбрать направление следующего шага
@@ -114,9 +118,13 @@ L-BFGS хранит ограниченную историю изменений g
 
 <a id="reading-quote-2"></a>
 
-> В более общем подходе optimization problem состоит в maximizing или minimizing real function: систематически выбираются входные значения из допустимого множества и вычисляется значение функции. Обобщение теории и методов optimization на другие постановки образует большую область applied mathematics.
+Как формулируется цель поиска, когда каждому допустимому решению сопоставлено число?
 
-перевод [В более общем подходе optimization problem состоит в…](https://en.wikipedia.org/w/index.php?title=Mathematical_optimization&oldid=1388470972#mw-content-text).
+> максимизация или минимизация вещественной функции
+
+перевод [максимизация или минимизация вещественной функции…](https://en.wikipedia.org/w/index.php?title=Mathematical_optimization&oldid=1388470972#mw-content-text).
+
+Для функции (x − 3)² на всей числовой прямой минимум равен 0 при x = 3. Ограничим поиск отрезком от 0 до 2. Лучшее допустимое значение x теперь равно 2, а значение функции в этой точке равно 1.
 
 
 ## Понять, почему поиск остановился
@@ -350,11 +358,11 @@ Starting point 1 приводит к положительному root √2; э�
 
 <a id="reading-source-1"></a>
 
-1. Mathematical optimization — перевод [Mathematical optimization, или mathematical programming, — выбор наилучшего…](https://en.wikipedia.org/w/index.php?title=Mathematical_optimization&oldid=1388470972#mw-content-text).
+1. Mathematical optimization — перевод [выбор наилучшего элемента…](https://en.wikipedia.org/w/index.php?title=Mathematical_optimization&oldid=1388470972#mw-content-text).
 
 <a id="reading-source-2"></a>
 
-2. Mathematical optimization — перевод [В более общем подходе optimization problem состоит в…](https://en.wikipedia.org/w/index.php?title=Mathematical_optimization&oldid=1388470972#mw-content-text).
+2. Mathematical optimization — перевод [максимизация или минимизация вещественной функции…](https://en.wikipedia.org/w/index.php?title=Mathematical_optimization&oldid=1388470972#mw-content-text).
 
 <a id="reading-source-3"></a>
 

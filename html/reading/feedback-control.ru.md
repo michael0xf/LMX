@@ -42,9 +42,13 @@ Setpoint — желаемое значение, measurement — измеренн
 
 <a id="reading-quote-1"></a>
 
-> Proportional–integral–derivative (PID) controller, или three-term controller, — механизм control loop на основе feedback, обычно используемый для управления машинами и процессами, которым нужны непрерывное управление и автоматическая подстройка. Он применяется в industrial control systems и других задачах, требующих постоянного управления через modulation без вмешательства человека.
+Как меняется работа регулятора, когда показания датчика поступают одно за другим?
 
-перевод [Proportional–integral–derivative (PID) controller, или three-term controller, — механизм…](https://en.wikipedia.org/w/index.php?title=PID_controller&oldid=1385048010#mw-content-text).
+> непрерывное управление и автоматическая подстройка
+
+перевод [непрерывное управление и автоматическая подстройка…](https://en.wikipedia.org/w/index.php?title=PID_controller&oldid=1385048010#mw-content-text).
+
+Если передвинуть уставку с 21 до 19 градусов при температуре 18, ошибка уменьшится с трёх градусов до одного. Датчик пока передаёт [то же измерение](fieldbus.ru.md#reading-content).
 
 
 <a id="reading-example-measure-feedback-control"></a>
@@ -87,9 +91,13 @@ Derivative реагирует и на быстрый noise. [Filter, обраб�
 
 <a id="reading-quote-2"></a>
 
-> Integral component (I) учитывает накопленную сумму прошлых ошибок, устраняя остающиеся steady-state errors и длительные отклонения. Derivative component (D) оценивает будущую тенденцию error по скорости её изменения; это помогает уменьшать overshoot и повышать устойчивость, особенно при быстрых изменениях системы.
+Какая величина нужна для расчёта интегральной составляющей регулятора при равных промежутках между измерениями?
 
-перевод [Integral component (I) учитывает накопленную сумму прошлых ошибок…](https://en.wikipedia.org/w/index.php?title=PID_controller&oldid=1385048010#mw-content-text).
+> накопленная сумма прошлых ошибок
+
+перевод [накопленная сумма прошлых ошибок…](https://en.wikipedia.org/w/index.php?title=PID_controller&oldid=1385048010#mw-content-text).
+
+Три измерения с интервалом в секунду дали отклонения +3, +2 и −1 градус. Их сумма равна +4. При [интегрировании](../read.html?doc=html/reading/integration.ru.md&lang=ru#reading-content) методом прямоугольников с шагом в одну секунду получим 4 градус-секунды. Последнее отклонение уменьшило накопленную величину.
 
 
 ## Запрос не отменяет предела мощности
@@ -219,11 +227,11 @@ Error 1 даёт output 2, уже без clipping.
 
 <a id="reading-source-1"></a>
 
-1. PID controller — перевод [Proportional–integral–derivative (PID) controller, или three-term controller, — механизм…](https://en.wikipedia.org/w/index.php?title=PID_controller&oldid=1385048010#mw-content-text).
+1. PID controller — перевод [непрерывное управление и автоматическая подстройка…](https://en.wikipedia.org/w/index.php?title=PID_controller&oldid=1385048010#mw-content-text).
 
 <a id="reading-source-2"></a>
 
-2. PID controller — перевод [Integral component (I) учитывает накопленную сумму прошлых ошибок…](https://en.wikipedia.org/w/index.php?title=PID_controller&oldid=1385048010#mw-content-text).
+2. PID controller — перевод [накопленная сумма прошлых ошибок…](https://en.wikipedia.org/w/index.php?title=PID_controller&oldid=1385048010#mw-content-text).
 
 <a id="reading-source-3"></a>
 

@@ -21,11 +21,13 @@
 
 Пусть программа принимает строку `{"count":0}`. Важно узнать, пришло ли поле `count`, даже если счётчик равен нулю. Эту задачу можно разобрать по шагам.
 
-1. [Разберите строку](reading/json.ru.md#reading-example-json-parse) и посмотрите, какие данные возвращает [метод разбора](operators/document-json.ru.md). [Проверьте результат на Python](operators/sys.ru.md#operator-read).
+1. [Разберите строку](reading/json.ru.md#reading-example-json-parse) и посмотрите, какие данные возвращает [метод разбора](operators/document-json.ru.md). [Проверьте, как подставляется значение по умолчанию](operators/sys.ru.md#operator-read).
 2. [Различите отсутствие и ноль](operators/maybe.ru.md#operator-absence). Если запись повреждена, пригодится [причина отказа](operators/result.ru.md#base-failures).
 3. Решите, где сохранить результат. При [присваивании](operators/basic.ru.md#operator-swap) меняется выбранное место. Для передачи другому исполнителю есть [сообщения](operators/message.ru.md#base-message-operations).
 
 ![Разбор строки даёт поле count со значением 0.](figures/operators-counter.ru.svg)
+
+У поля может оказаться строковое значение `"7x"`. [Поиск цифр](operators/pattern.ru.md#operator-match) обнаружит семёрку. [Проверка числового поля](operators/result.ru.md#operator-error) покажет, где встретился лишний символ. Если расчёт использует счётчик как делитель, сначала [проверьте его на ноль](operators/basic.ru.md#operator-guard).
 
 ## Содержание
 
@@ -47,7 +49,7 @@
 
 Куда попадёт второй аргумент? Сравните [именованные входы](LMX_semantics.ru.md#named-actuals) и [передачу параметров в C](reading/portable-c.ru.md#reading-content).
 
-[Сигнатуры и вызов](operators/call.ru.md#base-call-forms) · [Аргументы по умолчанию в LMX и Python](operators/call.ru.md#operator-default)
+[Сигнатуры и вызов](operators/call.ru.md#base-call-forms) · [Выбор множителя по умолчанию](operators/call.ru.md#operator-default)
 
 ### [Структуры и граф](operators/graph.ru.md)
 
@@ -85,7 +87,7 @@
 
 Что узнает вызывающий метод, если [файл](reading/files-paths.ru.md#reading-content) не открылся? См. [отказы и обработчики](LMX_semantics.ru.md#exceptions).
 
-[Именованные отказы и обработчики](operators/result.ru.md#base-failures) · [Разбор числа в C++](operators/result.ru.md#operator-error)
+[Именованные отказы и обработчики](operators/result.ru.md#base-failures) · [Проверка числового поля](operators/result.ru.md#operator-error)
 
 ### [Последовательности](operators/seq.ru.md)
 
@@ -93,7 +95,7 @@
 
 Сравните [массив, список и очередь](reading/arrays-lists.ru.md#reading-content) по двум действиям — выбору элемента по номеру и добавлению в конец.
 
-[Индексирование, срезы и broadcasting](operators/seq.ru.md#base-array-access) · [Срезы в LMX и Python](operators/seq.ru.md#operator-index)
+[Индексирование, срезы и broadcasting](operators/seq.ru.md#base-array-access) · [Границы среза](operators/seq.ru.md#operator-index)
 
 | Раздел | Операций |
 | --- | ---: |
@@ -111,9 +113,13 @@
 
 `text.regex` · Именованных операций: 241.
 
+Для серии проверок достаточно один раз [подготовить шаблон](reading/patterns-parsing.ru.md#reading-example-patterns-parsing-compile). Выбор между поиском и проверкой всей строки зависит от задачи.
+
 ### [Поиск в тексте](operators/text-search.ru.md)
 
 `text.search` · Именованных операций: 18.
+
+В слове `banana` два вхождения `ana` перекрываются. Их можно [найти по массиву суффиксов](reading/arrays-lists.ru.md#reading-example-arrays-lists-suffix-search).
 
 ### [Текст Unicode](operators/text-unicode.ru.md)
 
@@ -146,13 +152,15 @@
 
 `geo.tessellation` · Именованных операций: 11.
 
+Как передать на отрисовку многоугольник с отверстием? Контуры разбивают на треугольники, которые затем обрабатывает [графический конвейер](reading/graphics-pipeline.ru.md#reading-content).
+
 ### [Математические операторы](operators/math.ru.md)
 
 `math` · Именованных операций: 225.
 
 Что вычисляет метод? Загляните в [элементарные](reading/elementary-functions.ru.md#reading-content) и [специальные функции](reading/special-functions.ru.md#reading-content). Как группируются его аргументы? См. [приоритет операций](LMX_semantics.ru.md#expression-priority).
 
-[Базовые математические операторы](operators/math.ru.md#base-operators) · [Степени в LMX и JavaScript](operators/math.ru.md#operator-power)
+[Базовые математические операторы](operators/math.ru.md#base-operators) · [Порядок возведения в степень](operators/math.ru.md#operator-power)
 
 ### [Фильтры](operators/math-filter.ru.md)
 
@@ -163,6 +171,8 @@
 ### [Аппроксимация](operators/math-fit.ru.md)
 
 `math.fit` · Именованных операций: 26.
+
+Для каждой точки вычислите разность между измерением и прогнозом. Подбор коэффициентов по сумме квадратов этих разностей даёт задачу [оптимизации](reading/optimization.ru.md#reading-content).
 
 ### [Численное интегрирование](operators/math-integrate.ru.md)
 
@@ -213,6 +223,8 @@
 
 `math.transform` · Именованных операций: 131.
 
+Найти частоты в записи помогает [преобразование Фурье](reading/fourier.ru.md#reading-content). Для расчёта нужны отсчёты и их порядок, а для разметки частотной шкалы ещё и частота дискретизации.
+
 ### [Машинное обучение](operators/ml.ru.md)
 
 `ml` · Именованных операций: 398.
@@ -229,6 +241,8 @@
 
 `ml.nnabla` · Именованных операций: 213.
 
+Размер входного массива зависит от того, как [нейронная сеть](reading/neural-networks.ru.md#reading-content) принимает примеры, по одному или группами.
+
 ### [Целые произвольной точности](operators/number-bigint.ru.md)
 
 `number.bigint` · Именованных операций: 284.
@@ -238,6 +252,8 @@
 ### [Десятичная арифметика](operators/number-decimal.ru.md)
 
 `number.decimal` · Именованных операций: 618.
+
+При расчёте цены проверьте, как представлена дробь `0.1` и на каком шаге происходит [округление](reading/floating-point.ru.md#reading-content).
 
 | Раздел | Операций |
 | --- | ---: |
@@ -250,6 +266,8 @@
 
 `number.fixed` · Именованных операций: 48.
 
+Если единица хранения равна 1/256, то 384 таких единицы представляют 1,5. Сравните этот постоянный шаг с [расстоянием между соседними числами с плавающей точкой](reading/floating-point.ru.md#reading-content).
+
 ### [Числа с плавающей точкой](operators/number-float.ru.md)
 
 `number.float` · Именованных операций: 232.
@@ -260,9 +278,13 @@
 
 `number.real` · Именованных операций: 206.
 
+Чем больше знаков требуется от [функции](reading/elementary-functions.ru.md#reading-content), тем важнее выбрать достаточную точность промежуточных результатов.
+
 ### [Орбиты](operators/orbit.ru.md)
 
 `orbit` · Именованных операций: 14.
+
+Положение спутника относится к определённому моменту времени. Для сравнения с наблюдением нужны общие [система координат и шкала времени](reading/astronomy.ru.md#reading-content).
 
 ### [Случайные числа](operators/random.ru.md)
 
@@ -273,6 +295,8 @@
 ### [Тензоры](operators/tensor.ru.md)
 
 `tensor` · Именованных операций: 154.
+
+Чтобы извлечь один кадр из ряда измерений, зафиксируйте координату времени и выберите [срез многомерного массива](reading/scientific-arrays.ru.md#reading-example-scientific-arrays-slice).
 
 <a id="theme-data"></a>
 ## Форматы, базы данных и хранение
@@ -296,6 +320,8 @@
 
 `db` · Именованных операций: 45.
 
+После поиска по ключу проверьте, что вернуло хранилище. Пустое значение и отсутствие записи можно различить [по ответу](reading/key-value.ru.md#reading-example-key-value-reply).
+
 ### [Документные базы данных](operators/db-document.ru.md)
 
 `db.document` · Именованных операций: 936.
@@ -315,6 +341,8 @@
 ### [Базы данных во flash-памяти](operators/db-flash.ru.md)
 
 `db.flash` · Именованных операций: 32.
+
+При первом включении устройства настройка может отсутствовать. Сначала [проверьте наличие ключа](reading/configuration.ru.md#reading-example-configuration-exists).
 
 ### [Работа с Redis](operators/db-redis.ru.md)
 
@@ -339,6 +367,8 @@
 
 `db.sql\vector` · Именованных операций: 3.
 
+Для поиска похожих записей нужно представить запрос и строки базы [векторами](reading/embeddings.ru.md#reading-content) одной размерности в общей системе координат.
+
 ### [Бинарные форматы данных](operators/document-binary.ru.md)
 
 `document.binary` · Именованных операций: 1170.
@@ -358,9 +388,13 @@
 
 `document.bson` · Именованных операций: 322.
 
+Запрос может вернуть несколько документов. При [переходе к очередному документу](reading/document-database.ru.md#reading-example-document-database-next) проверьте тип каждого нужного поля до чтения его значения.
+
 ### [Конфигурационные форматы](operators/document-config.ru.md)
 
 `document.config` · Именованных операций: 96.
+
+Сравните чтение [целого параметра](reading/configuration.ru.md#reading-example-configuration-integer) с разбором записи, в которой после числа остались посторонние символы.
 
 ### [Иерархические научные данные](operators/document-hdf5.ru.md)
 
@@ -386,17 +420,25 @@
 
 `document.map` · Именованных операций: 9.
 
+Положение клетки задают строка и столбец. В массиве слоя ей соответствует [один индекс](reading/tilemaps.ru.md#reading-example-measure-tilemaps).
+
 ### [Разметка документов](operators/document-markup.ru.md)
 
 `document.markup` · Именованных операций: 123.
+
+Обработчик разметки может выдавать [события](reading/markdown.ru.md#reading-example-markdown-events) по мере чтения документа. Для подсчёта заголовков достаточно отслеживать их начало.
 
 ### [Файлы матриц](operators/document-matrix.ru.md)
 
 `document.matrix` · Именованных операций: 65.
 
+Перед чтением матрицы проверьте [описание переменной](reading/scientific-arrays.ru.md#reading-example-scientific-arrays-variable), число измерений и размеры осей.
+
 ### [Многомерные научные данные](operators/document-netcdf.ru.md)
 
 `document.netcdf` · Именованных операций: 1407.
+
+Для чтения только нужного интервала времени задайте начало и размер [среза](reading/scientific-arrays.ru.md#reading-example-scientific-arrays-slice).
 
 | Раздел | Операций |
 | --- | ---: |
@@ -420,6 +462,8 @@
 
 `document.schema` · Именованных операций: 99.
 
+У документа с правильной разметкой может отсутствовать обязательное поле. Различайте [ошибку разбора XML](reading/xml.ru.md#reading-example-xml-parse-error) и нарушение схемы.
+
 ### [Электронные таблицы](operators/document-sheet.ru.md)
 
 `document.sheet` · Именованных операций: 67.
@@ -429,6 +473,8 @@
 ### [Табличные данные](operators/document-table.ru.md)
 
 `document.table` · Именованных операций: 19.
+
+Перед выбором представления ячейки проверьте тип столбца. Сравните с чтением [числа из электронной таблицы](reading/spreadsheets.ru.md#reading-example-spreadsheets-integer-cell).
 
 ### [Документы XML](operators/document-xml.ru.md)
 
@@ -450,6 +496,8 @@
 ### [Запросы XPath](operators/document-xpath.ru.md)
 
 `document.xpath` · Именованных операций: 158.
+
+Чтобы понять путь от корня к нужному узлу, проследите один шаг поиска [дочернего элемента](reading/xml.ru.md#reading-example-xml-child).
 
 ### [Хеширование](operators/hash.ru.md)
 
@@ -484,6 +532,8 @@
 
 `audio.dsp` · Именованных операций: 2390.
 
+Простой способ сгладить короткий импульс — [усреднить три соседних отсчёта](reading/filters.ru.md#reading-example-measure-filters).
+
 | Раздел | Операций |
 | --- | ---: |
 | [Осцилляторы и генерация сигналов](operators/audio-dsp--oscillators.ru.md) | 145 |
@@ -511,6 +561,8 @@
 
 `document.css` · Именованных операций: 162.
 
+Для выбора элементов по их окружению важны связи между узлами [дерева HTML](reading/html-dom.ru.md#reading-example-html-dom-html-tree).
+
 ### [Дерево документа DOM](operators/document-dom.ru.md)
 
 `document.dom` · Именованных операций: 790.
@@ -528,6 +580,8 @@
 ### [Документы HTML](operators/document-html.ru.md)
 
 `document.html` · Именованных операций: 70.
+
+После построения дерева можно [узнать имя тега](reading/html-dom.ru.md#reading-example-html-dom-tag) у каждого интересующего узла.
 
 ### [Изображения](operators/image.ru.md)
 
@@ -555,9 +609,13 @@
 
 `image.capture` · Именованных операций: 15.
 
+У полученного кадра проверьте шаг строки. Из-за выравнивания [начало второй строки](reading/pixels.ru.md#reading-example-measure-pixels) может находиться дальше, чем следует из ширины изображения.
+
 ### [QR-коды](operators/image-code.ru.md)
 
 `image.code` · Именованных операций: 24.
+
+Кодирование даёт сетку модулей. Для чтения [QR-кода](reading/barcodes.ru.md#reading-content) на снимке нужно определить положение этой сетки.
 
 ### [Графика и GPU](operators/image-gpu.ru.md)
 
@@ -593,9 +651,13 @@
 
 `image.hdf5` · Именованных операций: 12.
 
+Если изображение хранится в наборе измерений, отдельную область можно описать как [срез массива](reading/scientific-arrays.ru.md#reading-example-scientific-arrays-slice).
+
 ### [Графические сцены](operators/image-scene.ru.md)
 
 `image.scene` · Именованных операций: 42.
+
+Перед отрисовкой вершины модели нужно [перевести в систему координат сцены](reading/vectors-transforms.ru.md#reading-content).
 
 ### [Спрайты](operators/image-sprite.ru.md)
 
@@ -607,9 +669,13 @@
 
 `image.svg` · Именованных операций: 3.
 
+На границе контура один пиксель может быть закрашен лишь частично. Посмотрите, как оценивают [долю покрытия](reading/raster-vector.ru.md#reading-example-measure-raster-vector).
+
 ### [Изображения TIFF](operators/image-tiff.ru.md)
 
 `image.tiff` · Именованных операций: 194.
+
+При построчном чтении важно знать [размер строки в байтах](reading/pixels.ru.md#reading-example-measure-pixels), включая выравнивание буфера.
 
 ### [Шрифты](operators/text-font.ru.md)
 
@@ -634,6 +700,8 @@
 ### [Окна](operators/ui-window.ru.md)
 
 `ui.window` · Именованных операций: 114.
+
+Изменение размера окна попадает в [цикл событий](reading/events-async.ru.md#reading-example-events-async-turn). Перед следующей перерисовкой пересчитайте положение элементов.
 
 ### [Видео](operators/video.ru.md)
 
@@ -669,6 +737,8 @@
 
 `crypto.certificate` · Именованных операций: 77.
 
+Проверка подписи сертификата — пример [проверки подписи открытым ключом](reading/public-key.ru.md#reading-example-public-key-verify).
+
 ### [Сетевые операции](operators/net.ru.md)
 
 `net` · Именованных операций: 868.
@@ -695,6 +765,8 @@
 ### [Обнаружение сетевых служб](operators/net-discovery.ru.md)
 
 `net.discovery` · Именованных операций: 44.
+
+Получив имя узла от службы обнаружения, можно [найти его сетевые адреса](reading/names-addresses.ru.md#reading-example-names-addresses-resolve).
 
 ### [Разрешение имён DNS](operators/net-dns.ru.md)
 
@@ -725,6 +797,8 @@
 
 `net.modbus` · Именованных операций: 29.
 
+В запросе к устройству укажите начальный адрес и [число регистров для чтения](reading/fieldbus.ru.md#reading-example-fieldbus-registers).
+
 ### [Сообщения MQTT](operators/net-mqtt.ru.md)
 
 `net.mqtt` · Именованных операций: 108.
@@ -741,12 +815,16 @@
 
 `net.tls` · Именованных операций: 160.
 
+Различайте соединение через [сокет](reading/sockets.ru.md#reading-content) и согласование параметров защищённого сеанса поверх этого соединения.
+
 <a id="theme-system"></a>
 ## Система, устройства и инструменты
 
 ### [Коды коррекции ошибок](operators/code-channel.ru.md)
 
 `code.channel` · Именованных операций: 42.
+
+Чтобы исправить часть ошибок в [принятом сигнале](reading/modems.ru.md#reading-content), передатчик добавляет к данным избыточную информацию.
 
 ### [Генерация машинного кода](operators/code-jit.ru.md)
 
@@ -757,6 +835,8 @@
 ### [Проверки программ](operators/code-test.ru.md)
 
 `code.test` · Именованных операций: 75.
+
+Для проверки индекса задайте массив с разными значениями и сравните результат с [известным третьим элементом](reading/arrays-lists.ru.md#reading-example-measure-arrays-lists).
 
 ### [Управление и регулирование](operators/control.ru.md)
 
@@ -780,13 +860,19 @@
 
 `io.device` · Именованных операций: 23.
 
+Устройство передаёт отчёт в байтах. Перед [чтением полей](reading/binary-messages.ru.md#reading-example-binary-messages-read) уточните их смещения и размеры.
+
 ### [Устройства ввода](operators/io-input.ru.md)
 
 `io.input` · Именованных операций: 235.
 
+При обработке клавиатуры различайте [введённый текст и состояние клавиш](reading/gui.ru.md#reading-example-gui-lmx-1).
+
 ### [Операционная система](operators/os.ru.md)
 
 `os` · Именованных операций: 316.
+
+Если несколько потоков изменяют общий объект, определите, какие операции требуют [взаимного исключения](reading/threads-locks.ru.md#reading-example-threads-locks-mutex).
 
 ### [Память](operators/os-memory.ru.md)
 
@@ -797,6 +883,8 @@
 ### [Пути файловой системы](operators/os-path.ru.md)
 
 `os.path` · Именованных операций: 42.
+
+При построении пути [соединяйте имена каталогов и файла](reading/files-paths.ru.md#reading-example-files-paths-join) с учётом правил платформы.
 
 ### [Потоки и синхронизация](operators/os-thread.ru.md)
 
@@ -809,6 +897,8 @@
 ### [Время](operators/os-time.ru.md)
 
 `os.time` · Именованных операций: 35.
+
+По частоте обновления можно вычислить [интервал между кадрами](reading/video-frames.ru.md#reading-example-video-frame-period).
 
 ### [Датчики](operators/sensor.ru.md)
 

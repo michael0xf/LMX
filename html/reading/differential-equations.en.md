@@ -72,11 +72,13 @@ The method uses the rate rule to advance an approximate state in time.
 
 <a id="reading-quote-1"></a>
 
-The unknown is a function linked to its derivatives; the type of equation states what kinds of dependence are involved.
+What distinguishes a differential equation for one or more unknown functions?
 
 > involves the derivatives of those functions
 
 [involves the derivatives of those functions…](https://en.wikipedia.org/w/index.php?title=Ordinary_differential_equation&oldid=1380071756#mw-content-text).
+
+At a constant speed of 3 m/s along the positive axis, the position satisfies x′ = 3. After 4 seconds the [displacement](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en#reading-content) is 12 m. Obtaining the position 17 m also requires the initial position, 5 m.
 
 
 <a id="reading-quote-3"></a>
@@ -112,6 +114,8 @@ Rates of change become a language for modelling systems that evolve.
 > describes dynamically changing phenomena, evolution, and variation
 
 [describes dynamically changing phenomena, evolution, and variation…](https://en.wikipedia.org/w/index.php?title=Ordinary_differential_equation&oldid=1380071756#Context).
+
+A room is at 20 °C. If tea cools at a rate proportional to the temperature difference, it cools twice as fast at 80 °C as at 50 °C. The differences are 60 degrees and 30 degrees respectively.
 
 
 ## When stability requires tiny steps

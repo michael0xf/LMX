@@ -1,0 +1,73 @@
+# Справочник по клавишам Commander
+
+[Поручение агенту](commander.ru.md#service) · [Подключение по MCP](commander.ru.md#mcp)
+
+Программа читает один файл [keys.lmx](../docs/com.mtk.map/lmx_commander/examples/keys.lmx). При запуске она выбирает вторую строку списка, печатает статью о клавише **F5**, затем номер порта HTTP-сервера. Выбор строки выполняет модуль Commander. В этом примере вместо вывода второй панели результат печатается в терминале.
+
+## Выбор статьи
+
+```lmx
+document:
+    title: "LMX Commander"
+    item:
+        key: "view"
+        caption: "F3"
+        payload:
+            text: "F3 — Просмотр файла в другой панели."
+    item:
+        key: "copy"
+        caption: "F5"
+        payload:
+            text: "F5 — Копирование в каталог другой панели."
+```
+
+В [модуле списка](../docs/com.mtk.map/lmx_commander/list.lm2) вызов `MixaList\move\apply(view 10)` устанавливает курсор на первую строку. Вызов `MixaList\move\apply(view 2)` сдвигает его вниз. На экране строки пронумерованы с единицы, поэтому второй строке соответствует `view\focus = 1`.
+
+[Программа](../docs/com.mtk.map/lmx_commander/examples/demo.lm2) передаёт этот индекс в `MixaData\lookup\get` и получает второе вхождение `item`. При запросе `GET /help/copy` [метод поиска](../docs/com.mtk.map/lmx_commander/examples/article.lm2) сравнивает ключи строк со словом `copy`. Если поменять строки местами, тот же адрес по-прежнему ведёт к статье о копировании.
+
+Оба пути сходятся в `HelpArticle\row\read`. Метод находит `payload`, а затем читает строку `text` средствами [просмотрщика документов](../docs/com.mtk.map/lmx_commander/document.lm2).
+
+## Обработчик HTTP
+
+[Модуль service.lm2](../docs/com.mtk.map/lmx_commander/examples/service.lm2) пользуется [пакетом http](../docs/com.mtk.map/http/app/http.lm2). Метод `http.route\getUnder` отделяет префикс `/help/`. Остаток адреса служит ключом статьи. Имя файла всегда одно и то же.
+
+```lm2
+HelpSite:
+    import: @layout
+    import: @http
+    raw :@
+    return: int
+    handle:
+        req :@Request http.request\read(raw)
+        if: http.route\post(req "/finish")
+            http.control\drain(req)
+            return: http.reply\text(req 200 "finished")
+        key :@char http.route\getUnder(req "/help/")
+        if: key = 0
+            return: 0
+        return: HelpDemo\source\use(0 req key)
+    ---
+    article:
+        req :@Request
+        arena :@KernelArena
+        page :@KernelLmx
+        key :@char
+        return: int
+        send:
+            text :@KernelLmx HelpArticle\page\find(arena page key)
+            if: text = 0
+                return: http.reply\text(req 404 "Unknown article")
+            bytes :@char (cast: (@char) text\storage)
+            return: http.bytes\send(req 200 "text/plain; charset=utf-8" bytes length(text))
+```
+
+При каждом таком запросе `HelpDemo\source\use` заново читает `keys.lmx`, строит граф и вызывает `HelpSite\article\send`. Строка хранится в графе вместе со своей длиной. Метод `http.bytes\send` получает адрес и точное число байтов. В тексте о клавише F5 их 74 с учётом кодировки UTF-8. После передачи в буфер соединения программа освобождает граф.
+
+<a id="run"></a>
+## Сборка и проверка
+
+В Linux из корня проекта [соберите Tool](https://github.com/michael0xf/LMX/blob/main/docs/com.mtk.map/validation/native/README.md#получение-tool-из-seed). Сохраните значение переменной `D`. Выполните `bash docs/com.mtk.map/validation/temporary/commander_help.sh "$D/tool" "$D/help"`. Второй каталог должен быть новым. [Сценарий](https://github.com/michael0xf/LMX/blob/main/docs/com.mtk.map/validation/temporary/commander_help.sh) собирает [точку входа](../docs/com.mtk.map/lmx_commander/examples/program.lm2) с модулями Commander и HTTP и запускает проверку на копии документа.
+
+Для самостоятельного запуска перейдите в `docs/com.mtk.map/lmx_commander/examples` и выполните `"$D/help/out/lmx"`. Во второй строке вывода указан порт. Откройте в браузере `http://127.0.0.1:ПОРТ/help/copy`, подставив это число. В другом терминале запрос `curl -X POST http://127.0.0.1:ПОРТ/finish` завершает пример.
+
+Для следующего задания попросите агента добавить в конец списка пункт с ключом `move`, подписью `F6` и текстом «F6 — Перемещение.». Сохраните документ и откройте `/help/move`. Программу перезапускать не требуется. Проверьте также старый адрес `/help/copy` и неизвестный ключ `/help/missing`. В последнем случае сервер вернёт 404.

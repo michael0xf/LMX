@@ -121,6 +121,8 @@ A fixed-size digest summarises variable-size input under additional security req
 
 [a map of an arbitrary binary string to…](https://en.wikipedia.org/wiki/Cryptographic_hash_function#:~:text=A%20cryptographic%20hash%20function%20%28CHF%29%20is%20a%20hash%20algorithm).
 
+A [message](binary-messages.en.md#reading-content) length is often given in bytes, while the length of the result is usually stated in bits. For example, 256 bits occupy 32 bytes.
+
 
 ## A MAC is verified with a key
 

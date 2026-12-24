@@ -1,6 +1,6 @@
 include: "<stddef.h>"
 
-# e068: example 68 (LMX_semantics.en.md:424)
+# e068: example 68 (LMX_semantics.en.md:439)
 E068:
     import: @layout
     return: int

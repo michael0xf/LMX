@@ -249,9 +249,13 @@ SSH host keys и TLS certificates используют разные trust mechan
 
 <a id="reading-quote-1"></a>
 
-> Secure Shell, или SSH, — cryptographic network protocol для защищённой работы network services через незащищённую сеть. Его наиболее известные применения — remote login и command-line execution.
+Какую задачу решает SSH?
 
-перевод [Secure Shell, или SSH, — cryptographic network protocol…](https://en.wikipedia.org/wiki/Secure_Shell#:~:text=The%20Secure%20Shell%20%28SSH%29%20protocol%20is%20a%20cryptographic%20network%20protocol).
+> защищённая работа сетевых служб через незащищённую сеть
+
+перевод [защищённая работа сетевых служб через незащищённую сеть…](https://en.wikipedia.org/wiki/Secure_Shell#:~:text=The%20Secure%20Shell%20%28SSH%29%20protocol%20is%20a%20cryptographic%20network%20protocol).
+
+При отправке отчёта различайте два результата. Сначала клиент устанавливает соединение с нужным сервером. Затем он обращается к [файлу](../read.html?doc=html/reading/files-paths.ru.md&lang=ru#reading-content). Сервер может принять соединение и отказать в записи в выбранную папку.
 
 
 ## Кто подключился и что ему разрешено
@@ -268,9 +272,13 @@ SSH host keys и TLS certificates используют разные trust mechan
 
 <a id="reading-quote-2"></a>
 
-> SSH был разработан для Unix-like operating systems как замена Telnet и незащищённых remote Unix shell protocols, таких как Berkeley Remote Shell, rsh, и связанные с ним rlogin и rexec. Все они используют небезопасные plaintext methods of authentication, например передачу passwords.
+В описании SSH перечислены старые службы удалённого входа, в том числе Telnet и rlogin.
 
-перевод [SSH был разработан для Unix-like operating systems как…](https://en.wikipedia.org/wiki/Secure_Shell#:~:text=SSH%20was%20designed%20for%20Unix-like%20operating%20systems).
+> во всех них применяются небезопасные способы проверки подлинности с передачей данных открытым текстом
+
+перевод [во всех них применяются небезопасные способы проверки подлинности…](https://en.wikipedia.org/wiki/Secure_Shell#:~:text=SSH%20was%20designed%20for%20Unix-like%20operating%20systems).
+
+Различайте удалённый терминал и передачу файла. Оба вида работы можно вести через SSH, но у получателя в одном случае открывается сеанс командной строки, в другом передаются данные файла.
 
 
 ## Что означает передать файл целиком
@@ -2152,11 +2160,11 @@ net.ssh\libssh2\sftp_close_handle(handle)
 
 <a id="reading-source-1"></a>
 
-1. SSH — перевод [Secure Shell, или SSH, — cryptographic network protocol…](https://en.wikipedia.org/wiki/Secure_Shell#:~:text=The%20Secure%20Shell%20%28SSH%29%20protocol%20is%20a%20cryptographic%20network%20protocol).
+1. SSH — перевод [защищённая работа сетевых служб через незащищённую сеть…](https://en.wikipedia.org/wiki/Secure_Shell#:~:text=The%20Secure%20Shell%20%28SSH%29%20protocol%20is%20a%20cryptographic%20network%20protocol).
 
 <a id="reading-source-2"></a>
 
-2. SSH — перевод [SSH был разработан для Unix-like operating systems как…](https://en.wikipedia.org/wiki/Secure_Shell#:~:text=SSH%20was%20designed%20for%20Unix-like%20operating%20systems).
+2. SSH — перевод [во всех них применяются небезопасные способы проверки подлинности…](https://en.wikipedia.org/wiki/Secure_Shell#:~:text=SSH%20was%20designed%20for%20Unix-like%20operating%20systems).
 
 <a id="reading-source-3"></a>
 

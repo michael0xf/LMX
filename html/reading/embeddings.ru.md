@@ -45,9 +45,13 @@ Feature space — пространство числовых признаков, 
 
 <a id="reading-quote-1"></a>
 
-> Обычно это real-valued vector, кодирующий значение слова так, что близкие в vector space слова ожидаются близкими по смыслу. Word embeddings можно получать с помощью language modelling и feature learning: слова или фразы словаря отображаются в vectors of real numbers.
+Какие слова модель считает более похожими при сравнении по расстоянию?
 
-перевод [Обычно это real-valued vector, кодирующий значение слова так…](https://en.wikipedia.org/w/index.php?title=Word_embedding&oldid=1391467987#mw-content-text).
+> слова, которые ближе друг к другу в векторном пространстве
+
+перевод [слова, которые ближе друг к другу в векторном…](https://en.wikipedia.org/w/index.php?title=Word_embedding&oldid=1391467987#mw-content-text).
+
+Пусть трём словам соответствуют точки A(1, 1), B(1, 3) и C(4, 1). При измерении [расстояния по прямой](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru#reading-content) от A до B получим 2, а от A до C получим 3. Из двух кандидатов ближе B.
 
 
 ## Из текста получить набор координат
@@ -222,7 +226,7 @@ math.linear\linmath\vec3_scale(step direction 2.0)
 
 <a id="reading-source-1"></a>
 
-1. Word embedding — перевод [Обычно это real-valued vector, кодирующий значение слова так…](https://en.wikipedia.org/w/index.php?title=Word_embedding&oldid=1391467987#mw-content-text).
+1. Word embedding — перевод [слова, которые ближе друг к другу в векторном…](https://en.wikipedia.org/w/index.php?title=Word_embedding&oldid=1391467987#mw-content-text).
 
 <a id="reading-source-2"></a>
 

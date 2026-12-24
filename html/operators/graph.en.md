@@ -98,7 +98,9 @@ A structure holds fields. A [path](#base-field-paths) selects a field, and `pare
 
 Without an argument, `parent()` and `length()` use the current call’s DATA. The path `S\int\length` selects the field `length` inside `int`.
 
-Primitive, array and pointer types share constant type descriptors across calls. Computed descriptors belong to the call frame. A user structure is its own type. Compare `type(../reading/double.en.md#reading-content)` and `type@(../reading/double.en.md#reading-content)`. The first query gives `@double`, the second follows the pointer to `double`.
+Primitive, array and pointer types share constant type descriptors across calls. Computed descriptors belong to the call frame. A user structure is its own type.
+
+Compare [two type queries](../LMX_semantics.en.md#declared-and-target-type). `type(@double)` gives the pointer type `@double`. The query `type@(@double)` follows the pointer to its target and gives the [floating-point type](../reading/floating-point.en.md#reading-content) `double`.
 
 The path `S\T` selects field T. In `S\(choose(T))\method(args)`, the name `choose` resolves in the current frame and the call yields a branch pointer. `switch(names)` selects by name, and `dispatch(methods, code, args)` returns the result of a call. The selectors preserve both scalar and array values.
 
@@ -122,21 +124,10 @@ The source graph retains the call. When the enclosing structure consumes the res
 
 [Copy, merge and import](../LMX_semantics.en.md#composition) · [Instance header](../LMX_semantics.en.md#header-receivers) · [Type description](../LMX_semantics.en.md#get-type-descriptor)
 
-Picture two lists of addresses. Replacing an address in the second list leaves the first list intact. Following a shared address and changing the object there affects what both readers see.
+“A shallow copy constructs a new compound object…” [Python reference, Shallow and deep copy operations](https://docs.python.org/3/library/copy.html)
 
-Try a [shallow copy of a Python list](https://docs.python.org/3/library/copy.html). Each inner list acts as a shared target.
+For `copy(@Original)`, distinguish two kinds of write. Change the shared target of `x` from 5 to 9 and both `Original\x` and `Copied\x` read 9. Replace the second field reference in the copy and `Original\y` still points to the original 8.
 
-```python
-from copy import copy
-
-original = [[5], [8]]
-copied = copy(original)
-copied[0][0] = 9
-copied[1] = [10]
-print(original)
-print(copied)
-```
-
-The first line prints `[[9], [8]]`, the second `[[9], [10]]`. Both lists see the 9. Replacing the second address affects only the copy. Compare [two LMX fields sharing a target](../LMX_semantics.en.md#copy-shared-target-example) and [passing an array by address](../LMX_semantics.en.md#array-copy-reference-example). For the lifetime of a list and its elements, see [memory](../reading/memory.en.md#reading-content).
+See [fields sharing a target](../LMX_semantics.en.md#copy-shared-target-example), [passing an array by address](../LMX_semantics.en.md#array-copy-reference-example) and [object lifetimes](../reading/memory.en.md#reading-content).
 
 [All operator groups](../operators.en.md)

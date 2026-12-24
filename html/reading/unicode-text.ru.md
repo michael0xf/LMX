@@ -657,7 +657,7 @@
 
 ## Символ, его номер и его рисунок
 
-В слове `café` букву `é` можно записать одним номером `U+00E9`. Можно и двумя — `U+0065` для `e` и `U+0301` для ударения над предыдущей буквой (combining acute accent). Все три номера взяты из Unicode, общего стандарта для символов разных письменностей. Номер позиции в нём называют code point. В отрывке ниже repertoire означает набор символов, scripts — письменности.
+В слове `café` букву `é` можно записать одним номером `U+00E9`. Можно и двумя — `U+0065` для `e` и `U+0301` для ударения над предыдущей буквой (combining acute accent). Все три номера взяты из Unicode, общего стандарта для символов разных письменностей. Номер позиции в нём называют code point. Множество символов стандарта называют его репертуаром (repertoire).
 
 Как записать такой номер в памяти, определяет encoding, кодировка. Минимальную единицу записи называют code unit. В UTF-8 это один байт, в UTF-16 — 16 бит. В UTF-8 для первого варианта `é` нужны два байта `C3 A9`, для второго — три, `65 CC 81`. Здесь числа записаны в шестнадцатеричной системе.
 
@@ -671,10 +671,45 @@ Encoding хранит текст, а font и правила отображени
 
 <a id="reading-quote-1"></a>
 
-> Unicode character repertoire синхронизирован с ISO/IEC 10646: их коды совпадают друг с другом. Однако Unicode Standard — больше, чем repertoire, внутри которого символам присваиваются значения. В помощь разработчикам и дизайнерам он также предоставляет charts, справочные данные и приложения, объясняющие особенности разных scripts и способы их реализации.
+Что ещё описывает стандарт?
 
-перевод [Unicode character repertoire синхронизирован с ISO/IEC 10646: их…](https://en.wikipedia.org/wiki/Unicode#:~:text=The%20Unicode%20character%20repertoire%20is%20synchronized).
+> Стандарт Unicode охватывает больше, чем просто набор символов
 
+перевод [Стандарт Unicode охватывает больше, чем просто набор символов…](https://en.wikipedia.org/wiki/Unicode#:~:text=The%20Unicode%20character%20repertoire%20is%20synchronized).
+
+Например, у букв есть свойство регистра. Оно позволяет найти строчную «я» по прописной «Я», даже если [шрифт](../read.html?doc=html/reading/fonts.ru.md&lang=ru#reading-content) для обеих букв ещё не выбран.
+
+
+<a id="reading-quote-5"></a>
+
+> последовательность от одного до четырёх восьмибитных байтов
+
+перевод [последовательность от…](https://www.unicode.org/faq/utf_bom.html#:~:text=a%20sequence%20of%20one%20to%20four%208%2Dbit%20bytes).
+
+Таков диапазон для одной кодовой точки в UTF-8. Две кодовые точки в записи буквы с ударением нужно считать по отдельности.
+
+
+<a id="reading-example-offset-unicode-text"></a>
+
+### Пять байтов для четырёх букв
+
+Запишем `café` в UTF-8. Первые три буквы занимают по байту, для `U+00E9` нужны два.
+
+```lmx
+asciiPrefix :int 3
+lastLetter :int 2
+return: asciiPrefix + lastLetter
+```
+
+Если заменить последнюю букву на `e` с отдельным ударением, получится уже шесть байтов. Это важно при [записи длины сообщения](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru#reading-content).
+
+Полный пример: [reading\_offsets.lm2](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Freading_offsets.lm2&lang=ru#line-12).
+
+<a id="reading-figure-7"></a>
+
+![Запись café в UTF-8](images/unicode-text-7.ru.svg)
+
+Вверху указаны байты в шестнадцатеричной записи, внизу их номера. Два последних байта вместе обозначают одну букву.
 
 ## Граница зависит от того, что мы делаем
 
@@ -700,9 +735,11 @@ Encoding позволяет восстановить code points из bytes, т�
 
 <a id="reading-quote-2"></a>
 
-> Unicode text обрабатывается и хранится как binary data с использованием одной из нескольких encodings. Они определяют, как переводить абстрактные коды символов в последовательности bytes. Сам Unicode Standard определяет три encodings: UTF-8, UTF-16 и UTF-32, хотя существуют и другие. UTF-8 значительно распространённее остальных, отчасти благодаря обратной совместимости с ASCII.
+> Текст в Unicode обрабатывается и хранится в виде двоичных данных
 
-перевод [Unicode text обрабатывается и хранится как binary data…](https://en.wikipedia.org/wiki/Unicode#:~:text=Unicode%20text%20is%20processed%20and%20stored%20as%20binary%20data).
+перевод [Текст в Unicode обрабатывается и хранится в виде…](https://en.wikipedia.org/wiki/Unicode#:~:text=Unicode%20text%20is%20processed%20and%20stored%20as%20binary%20data).
+
+У латинской буквы A один и тот же номер `U+0041`. В UTF-8 её запись занимает байт `41`, а в UTF-16 с младшим байтом впереди — два байта `41 00`. Числа здесь записаны в шестнадцатеричной системе.
 
 
 ## Как привести разные записи одной буквы к общей форме
@@ -1803,11 +1840,11 @@ text.utf8\utf8size(accent)
 
 <a id="reading-source-1"></a>
 
-1. Unicode — перевод [Unicode character repertoire синхронизирован с ISO/IEC 10646: их…](https://en.wikipedia.org/wiki/Unicode#:~:text=The%20Unicode%20character%20repertoire%20is%20synchronized).
+1. Unicode — перевод [Стандарт Unicode охватывает больше, чем просто набор символов…](https://en.wikipedia.org/wiki/Unicode#:~:text=The%20Unicode%20character%20repertoire%20is%20synchronized).
 
 <a id="reading-source-2"></a>
 
-2. Unicode — перевод [Unicode text обрабатывается и хранится как binary data…](https://en.wikipedia.org/wiki/Unicode#:~:text=Unicode%20text%20is%20processed%20and%20stored%20as%20binary%20data).
+2. Unicode — перевод [Текст в Unicode обрабатывается и хранится в виде…](https://en.wikipedia.org/wiki/Unicode#:~:text=Unicode%20text%20is%20processed%20and%20stored%20as%20binary%20data).
 
 <a id="reading-source-3"></a>
 
@@ -1816,6 +1853,10 @@ text.utf8\utf8size(accent)
 <a id="reading-source-4"></a>
 
 4. Unicode Standard Annex #15 — Normalization Forms — перевод [Эквивалентные строки…](https://www.unicode.org/reports/tr15/#:~:text=equivalent%20strings%20have%20a%20unique%20binary%20representation).
+
+<a id="reading-source-5"></a>
+
+5. Unicode FAQ — UTF-8, UTF-16, UTF-32 & BOM — перевод [последовательность от…](https://www.unicode.org/faq/utf_bom.html#:~:text=a%20sequence%20of%20one%20to%20four%208%2Dbit%20bytes).
 
 <details>
 <summary>Связанные материалы (586)</summary>
@@ -2415,5 +2456,7 @@ Wikipedia contributors: [Unicode — авторы и история измене
 Unicode Consortium: [Unicode Standard Annex #29 — Introduction](https://www.unicode.org/reports/tr29/). [Условия источника](https://www.unicode.org/license.txt).
 
 Unicode Consortium; Ken Whistler, editor: [Unicode Standard Annex #15 — Normalization Forms](https://www.unicode.org/reports/tr15/). [Условия источника](https://www.unicode.org/copyright.html).
+
+The Unicode Consortium: [Unicode FAQ — UTF-8, UTF-16, UTF-32 & BOM](https://www.unicode.org/faq/utf_bom.html). [Условия источника](https://www.unicode.org/copyright.html).
 
 текст, переводы и рисунки этой страницы созданы для проекта LMX и доступны по [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). При распространении указывайте эту страницу, лицензию и собственные изменения.

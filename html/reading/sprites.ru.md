@@ -24,7 +24,7 @@
 
 Frame может показывать один шаг, следующий — другой. Animation, последовательная смена frames по времени, повторяет цикл или переходит к новому движению. У каждого frame бывает собственная длительность. Опорная точка связывает картинку с положением персонажа: если она выбрана согласованно, смена изображения не заставит ноги внезапно подпрыгнуть. Несколько frames можно собрать в texture atlas, общий лист изображений. Texture здесь означает картинку, доступную системе рисования.
 
-Bitmap в следующей статье означает изображение из pixels, отдельных цветовых значений сетки. Старые устройства могли накладывать такие картинки специальной аппаратурой; современный смысл sprite шире. Но в обоих случаях полезно разделять сам рисунок и его появление в сцене. Размер прозрачных полей вокруг рисунка тоже относится к размещению, даже если эти pixels не видны.
+Растровый рисунок (bitmap) состоит из сетки пикселей, у каждого из которых задан цвет. Старые устройства могли накладывать такие картинки специальной аппаратурой; современный смысл sprite шире. Но в обоих случаях полезно разделять сам рисунок и его появление в сцене. Размер прозрачных полей вокруг рисунка тоже относится к размещению, даже если эти pixels не видны.
 
 <a id="reading-figure-2"></a>
 
@@ -34,16 +34,20 @@ Bitmap в следующей статье означает изображени�
 
 <a id="reading-quote-1"></a>
 
-> В computer graphics sprite — двумерный bitmap, включаемый в более крупную сцену, чаще всего в 2D video game. Изначально словом sprite обозначались объекты фиксированного размера, которые аппаратно объединялись друг с другом и с фоном. Позднее термин стал использоваться шире.
+Как определяют sprite?
 
-перевод [В computer graphics sprite — двумерный bitmap, включаемый…](https://en.wikipedia.org/w/index.php?title=Sprite_(computer_graphics)&oldid=1355854187#mw-content-text).
+> двумерное растровое изображение, включённое в более крупную сцену
+
+перевод [двумерное растровое изображение, включённое в более крупную сцену…](https://en.wikipedia.org/w/index.php?title=Sprite_(computer_graphics)&oldid=1355854187#mw-content-text).
+
+Указатель на [карте](../read.html?doc=html/reading/tilemaps.ru.md&lang=ru#reading-content) можно оставить посередине окна, пока карта движется под ним. Для этого достаточно задавать положение указателя относительно окна, а положение объектов карты относительно её начала.
 
 
 ## Зачем собирать изображения в атлас текстур
 
-В общем texture atlas у каждой картинки есть своё место. Sprite выбирает в нём свой rectangle, прямоугольную область; координаты этой области относятся к хранению, а положение персонажа — к сцене. В документации Godot это разделение видно прямо в описании Sprite2D: отдельный node, элемент сцены, показывает выбранную texture.
+У одного кадра есть две пары координат. Первая выбирает прямоугольник в общем изображении, атласе текстур (texture atlas). Вторая определяет, где показать этот прямоугольник на экране. В Godot за показ выбранной текстуры отвечает Sprite2D, элемент (node) сцены.
 
-При масштабировании filtering вычисляет цвет по соседним pixels. Поэтому между областями atlas оставляют padding, запас места, чтобы край персонажа не подхватил цвет соседней картинки. Возможности конкретного renderer, системы вывода, различаются; историческая выдержка ниже напоминает, что слово sprite само по себе не обещает определённого размера или числа цветов.
+При изменении масштаба цвет точки часто вычисляют по соседним [пикселям](../read.html?doc=html/reading/pixels.ru.md&lang=ru#reading-content). Такую обработку называют filtering, фильтрацией. Если рядом находится совсем другой рисунок, его цвет может попасть на край кадра. Чтобы разделить рисунки, между ними оставляют промежутки (padding).
 
 <a id="reading-figure-1"></a>
 
@@ -53,9 +57,13 @@ Bitmap в следующей статье означает изображени�
 
 <a id="reading-quote-2"></a>
 
-> Аппаратные системы различаются поддерживаемым числом sprites, размером и цветами каждого sprite, а также специальными возможностями, например масштабированием или определением перекрытия с точностью до pixel.
+От чего зависит, сколько отдельных изображений удастся вывести одновременно?
 
-перевод [Аппаратные системы различаются поддерживаемым числом sprites, размером и…](https://en.wikipedia.org/w/index.php?title=Sprite_(computer_graphics)&oldid=1355854187#mw-content-text).
+> разные устройства поддерживают разное число спрайтов
+
+перевод [разные устройства поддерживают разное число спрайтов…](https://en.wikipedia.org/w/index.php?title=Sprite_(computer_graphics)&oldid=1355854187#mw-content-text).
+
+Пусть устройство выводит до восьми спрайтов в одной строке. Девятый спрайт может целиком помещаться на экране, но если он пересекает ту же строку, предел уже превышен.
 
 
 <a id="reading-quote-4"></a>
@@ -64,6 +72,38 @@ Bitmap в следующей статье означает изображени�
 
 перевод [Node, показывающий…](https://docs.godotengine.org/en/stable/classes/class_sprite2d.html#:~:text=A%20node%20that%20displays%20a%202D%20texture).
 
+
+<a id="reading-quote-5"></a>
+
+> Область для отрисовки атласа.
+
+перевод [Область для…](https://docs.godotengine.org/en/stable/classes/class_atlastexture.html#:~:text=The%20region%20used%20to%20draw%20the%20atlas.).
+
+Параметр region указывает на прямоугольник внутри общей картинки. Персонаж может двигаться по экрану, пока программа читает один и тот же участок атласа.
+
+
+<a id="reading-example-offset-sprites"></a>
+
+### Левый край третьего кадра
+
+Ширина рисунка 16 пикселей, между соседними рисунками по два свободных столбца. У первого рисунка левая граница находится на нуле.
+
+```lmx
+frameWidth :int 16
+gap :int 2
+frameIndex :int 2
+return: frameIndex * (frameWidth + gap)
+```
+
+Третий кадр занимает столбцы от 36 до 51 включительно. При нулевом промежутке он начинался бы со столбца 32. [Номер кадра](../read.html?doc=html/reading/video-frames.ru.md&lang=ru#reading-content) в обоих случаях одинаков.
+
+Полный пример: [reading\_offsets.lm2](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Freading_offsets.lm2&lang=ru#line-33).
+
+<a id="reading-figure-7"></a>
+
+![Три кадра с промежутками](images/sprites-7.ru.svg)
+
+Числа отмечают границы в пикселях. Два узких промежутка добавляют четыре пикселя к общей ширине листа.
 
 ## Почему при пакетной отрисовке важен порядок
 
@@ -249,11 +289,11 @@ image.sprite\cute_aseprite\cute_aseprite_free(sprite)
 
 <a id="reading-source-1"></a>
 
-1. Sprite (computer graphics) — перевод [В computer graphics sprite — двумерный bitmap, включаемый…](https://en.wikipedia.org/w/index.php?title=Sprite_(computer_graphics)&oldid=1355854187#mw-content-text).
+1. Sprite (computer graphics) — перевод [двумерное растровое изображение, включённое в более крупную сцену…](https://en.wikipedia.org/w/index.php?title=Sprite_(computer_graphics)&oldid=1355854187#mw-content-text).
 
 <a id="reading-source-2"></a>
 
-2. Sprite (computer graphics) — перевод [Аппаратные системы различаются поддерживаемым числом sprites, размером и…](https://en.wikipedia.org/w/index.php?title=Sprite_(computer_graphics)&oldid=1355854187#mw-content-text).
+2. Sprite (computer graphics) — перевод [разные устройства поддерживают разное число спрайтов…](https://en.wikipedia.org/w/index.php?title=Sprite_(computer_graphics)&oldid=1355854187#mw-content-text).
 
 <a id="reading-source-3"></a>
 
@@ -262,6 +302,10 @@ image.sprite\cute_aseprite\cute_aseprite_free(sprite)
 <a id="reading-source-4"></a>
 
 4. Godot Engine — Sprite2D — перевод [Node, показывающий…](https://docs.godotengine.org/en/stable/classes/class_sprite2d.html#:~:text=A%20node%20that%20displays%20a%202D%20texture).
+
+<a id="reading-source-5"></a>
+
+5. Godot — AtlasTexture — перевод [Область для…](https://docs.godotengine.org/en/stable/classes/class_atlastexture.html#:~:text=The%20region%20used%20to%20draw%20the%20atlas.).
 
 <details>
 <summary>Связанные материалы (6)</summary>
@@ -281,5 +325,7 @@ Wikipedia contributors: [Sprite (computer graphics) — авторы и исто
 Sean Barrett: [stb\_rect\_pack](https://github.com/nothings/stb/blob/master/stb_rect_pack.h). [Public domain](https://github.com/nothings/stb/blob/master/LICENSE).
 
 Godot Engine contributors: [Godot Engine — Sprite2D](https://docs.godotengine.org/en/stable/classes/class_sprite2d.html).
+
+Godot Engine contributors: [Godot — AtlasTexture](https://docs.godotengine.org/en/stable/classes/class_atlastexture.html). [Условия источника](https://docs.godotengine.org/en/stable/about/complying_with_licenses.html).
 
 текст, переводы и рисунки этой страницы созданы для проекта LMX и доступны по [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). При распространении указывайте эту страницу, лицензию и собственные изменения.

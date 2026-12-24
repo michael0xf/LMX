@@ -1,0 +1,76 @@
+include: "<stdio.h>"
+
+# A local selection and a loopback HTTP service share a single document.
+HelpDemo:
+    import: @layout
+    import: @http
+    import: @MixaList
+    panel:
+        view :@View
+        arena :@KernelArena
+        page :@KernelLmx
+        return: int
+        show:
+            view\count := 0
+            while: MixaData\lookup\get(arena page "item" (cast: (size_t) view\count)) != 0
+                view\count := view\count + 1
+            view\height := 2
+            if: MixaList\move\apply(view 10) = 0 || view\focus < 0
+                return: 3
+            if: MixaList\move\apply(view 2) = 0
+                return: 4
+            row :@KernelLmx MixaData\lookup\get(arena page "item" (cast: (size_t) view\focus))
+            text :@KernelLmx HelpArticle\row\read(arena row)
+            if: text = 0
+                return: 5
+            c.fwrite(text\storage 1U length(text) c.stdout)
+            c.putchar(10)
+            return: 0
+    # The HTTP callback has no implicit program graph. Only start passes a panel view.
+    source:
+        view :@View
+        req :@Request
+        key :@char
+        return: int
+        use:
+            count :size_t 0U
+            text :@char Platform\path_out_count\read("keys.lmx" @count)
+            if: text = 0
+                if: req != 0
+                    return: http.reply\text(req 500 "Cannot read document")
+                return: 1
+            arena :@KernelArena Arena\chunk_size\create(4096U)
+            result :int 2
+            if: arena != 0 && Types\arena_to_int\start(arena) = 0
+                doc :@P0Document Reader\arena_source_count\read(arena text count)
+                if: doc != 0
+                    if: doc\code = 0 && Builder\arena_root\graph(arena doc\root) = 0
+                        page :@KernelLmx MixaData\lookup\get(arena doc\root "document" 0U)
+                        if: page != 0
+                            if: req = 0
+                                result := HelpDemo\panel\show(view arena page)
+                            else:
+                                result := HelpSite\article\send(req arena page key)
+                    Document\document\close(doc)
+            if: arena != 0
+                Arena\arena\release(arena)
+            Memory\address\free(text)
+            if: req != 0 && result = 2
+                return: http.reply\text(req 500 "Invalid document")
+            return: result
+    start:
+        return: int
+        run:
+            result :int HelpDemo\source\use(@(MixaList\View) 0 0)
+            if: result != 0
+                return: result
+            port :int http.server\listen(0 @(HelpSite\handle))
+            if: port = 0
+                return: 6
+            c.printf("%d\n" port)
+            c.fflush(c.stdout)
+            while: http.loop\poll() > 0
+                continue
+            if: http.loop\close() = 0
+                return: 7
+            return: 0

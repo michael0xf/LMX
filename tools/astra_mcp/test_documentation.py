@@ -1,10 +1,12 @@
 """Document checks exercise the current JS route, never bootstrap or execution."""
+import json
 from pathlib import Path
+import re
 import shutil
 import tempfile
 import unittest
 
-from tools.astra_mcp.documentation_backend import check_examples, check_file, fences, local_file
+from tools.astra_mcp.documentation_backend import check_examples, check_file, fences, local_file, read_rule
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -19,6 +21,24 @@ class DocumentationTests(unittest.TestCase):
 
     def tearDown(self):
         self.directory.cleanup()
+
+    def test_commander_guide_calls_work_on_the_referenced_files(self):
+        for lang in ("ru", "en"):
+            with self.subTest(language=lang):
+                guide = (ROOT / f"html/commander.{lang}.md").read_text(encoding="utf-8")
+                call = json.loads(re.search(r'^```json\n(.*?)^```$', guide, re.M | re.S)[1])
+                self.assertEqual(call["name"], "check_file")
+                self.assertEqual(call["arguments"], {
+                    "phase": "syntax", "file": "docs/com.mtk.map/lmx_commander/menus.lmx"})
+                self.assertEqual(check_file(ROOT, call["arguments"]["file"])["result"], "accepted")
+                params = [json.loads(x) for x in re.findall(r'`(\{[^\n`]+\})`', guide)]
+                spec = next(p for p in params if p.get("topic") == "runtime.agent_api")
+                self.assertEqual(read_rule(ROOT, spec)["status"], "found")
+                files = [f"html/commander-service.{lang}.md"]
+                self.assertIn({"files": files}, params)
+                result = check_examples(ROOT, files)
+                self.assertEqual(result["total"], 2)
+                self.assertEqual(result["result"], "accepted")
 
     def test_foreign_fences_are_not_validated_as_lmx(self):
         text = "~~~python\na-b\n~~~\n\n~~~lmx\ni :int (2 + 2)\n~~~\n"

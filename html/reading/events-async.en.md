@@ -214,7 +214,7 @@ While an image downloads, the window should still respond to the mouse. Waiting 
 
 ## An event selects the next step
 
-An event reports something that happened, such as a click, a timer firing or data arriving. An event loop receives these reports and invokes a handler, a function that responds. A callback is a function supplied to a library for invocation on a suitable occasion; handlers often use this arrangement. An asynchronous operation lets the program continue without waiting for the result; completion is reported separately. In the quotation, UI (user interface) means the ways a person interacts with a program, while event-driven programming organizes work around these events.
+An event reports something that happened, such as a click, a timer firing or data arriving. An event loop receives these reports and invokes a handler, a function that responds. A callback is a function supplied to a library for invocation on a suitable occasion; handlers often use this arrangement. An asynchronous operation lets the program continue without waiting for the result; completion is reported separately. A user interface (UI) is how a person interacts with a program. Event-driven programming organises work around events.
 
 <a id="reading-connection-html-dom"></a>
 
@@ -233,6 +233,8 @@ Events provide a common entry point for human input, devices and notifications f
 > the flow of the program is determined by external events
 
 [the flow of the program is determined by…](https://en.wikipedia.org/wiki/Event-driven_programming#:~:text=In%20computer%20programming%2C%20event-driven%20programming%20is%20a%20programming%20paradigm).
+
+Uncovering part of a window requests a repaint. Advancing the pen on every repaint would make its speed depend on how often a nearby window obscures it. Separate the drawing step from the [display of a frame](video-frames.en.md#reading-content).
 
 
 ## Readiness differs from completion
@@ -276,6 +278,8 @@ A reusable loop handles dispatch, while application-specific handlers decide wha
 > the application developer only needs to write the event handlers
 
 [the application developer only needs to write the…](https://en.wikipedia.org/wiki/Event-driven_programming#:~:text=Because%20the%20event%20loop%20that%20retrieves%20and%20dispatches%20events).
+
+In a search window, typing a letter changes the filter, while pressing an arrow key moves the selection through the results. The library delivers the events. Application handlers decide which rows remain and which one to select.
 
 
 ## Who needs a late result?

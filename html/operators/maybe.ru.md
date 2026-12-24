@@ -44,14 +44,16 @@
 
 ![Резервное значение используется только при отсутствии поля.](../figures/maybe-some.ru.svg)
 
-Сравните две строки из [примера MDN с `??` в JavaScript](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Nullish_coalescing). Программа печатает 0.
+«Возвращает значение из Some или переданное значение по умолчанию». [Стандартная библиотека Rust, Option::unwrap_or, перевод](https://doc.rust-lang.org/std/option/enum.Option.html#method.unwrap_or)
 
-```javascript
-const baz = 0 ?? 42;
-console.log(baz);
+В LMX выбор задаёт первый аргумент `maybe.orElse`. Ниже `current` получает ноль, `legacy` получает 42.
+
+```lmx
+current :@ maybe.orElse(maybe.some(0) 42)
+legacy :@ maybe.orElse(maybe.none() 42)
 ```
 
-Граница аналогии — `null`. В JavaScript выражение `null ?? 42` даёт 42. У `Maybe` признак присутствия хранится отдельно, поэтому `some(null)` сохраняет переданное значение.
+У значения `some(null)` признак присутствия тоже установлен. Если входные данные допускают `null` и обработчик должен его отклонить, понадобится отдельная проверка. См. [выбор поля JSON](../reading/json.ru.md#reading-example-json-field) и [явную проверку наличия](sys.ru.md#operator-read).
 
 Если запасное значение надо читать из [файла настроек](../reading/configuration.ru.md#reading-content), передайте `orElseGet` метод чтения. Он понадобится только при отсутствии поля. Если [разбор JSON](../reading/json.ru.md#reading-example-json-parse) завершился ошибкой, сохраните [причину отказа](result.ru.md#operator-error).
 

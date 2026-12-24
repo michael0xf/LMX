@@ -167,7 +167,7 @@
 
 Каждая entry, отдельная запись archive, имеет имя, содержимое и metadata — дополнительные сведения, например время изменения или права доступа. Compression уменьшает запись данных; archiving объединяет записи в один пакет. Эти операции можно сочетать, но одна не требует другой.
 
-ZIP позволяет хранить каждую запись отдельно, со своим способом compression или без него. Из цитаты ниже следует полезное свойство: для чтения одного файла не всегда нужно распаковывать соседние. Формат и способ упаковки определяют это поведение надёжнее, чем одно расширение имени.
+ZIP позволяет хранить каждую запись отдельно, со своим способом compression или без него. Поэтому из ZIP можно извлечь один файл, оставив соседние записи сжатыми. Формат и способ упаковки определяют это поведение надёжнее, чем одно расширение имени.
 
 <a id="reading-connection-compression"></a>
 
@@ -185,9 +185,13 @@ ZIP позволяет хранить каждую запись отдельно
 
 <a id="reading-quote-1"></a>
 
-> ZIP files — archives, хранящие несколько файлов. ZIP позволяет сжимать включённые файлы разными methods или хранить без compression. Каждый файл хранится отдельно, поэтому в одном archive могут применяться разные compression methods. Поскольку файлы сжимаются индивидуально, их можно извлекать и добавлять, не выполняя compression или decompression всего archive.
+Как устроен архив ZIP?
 
-перевод [ZIP files — archives, хранящие несколько файлов. ZIP…](https://en.wikipedia.org/wiki/ZIP_(file_format)#:~:text=.ZIP%20files%20are%20archives%20that%20store%20multiple%20files.).
+> Каждый файл хранится отдельно
+
+перевод [Каждый файл хранится отдельно…](https://en.wikipedia.org/wiki/ZIP_(file_format)#:~:text=.ZIP%20files%20are%20archives%20that%20store%20multiple%20files.).
+
+В одном ZIP можно оставить уже сжатую фотографию без изменений и отдельно [сжать](../read.html?doc=html/reading/compression.ru.md&lang=ru#reading-content) её текстовое описание. При извлечении программа узнаёт способ обработки из записи каждого файла.
 
 
 ## Когда имя записи становится путём
@@ -228,15 +232,17 @@ Listing — перечень записей — позволяет сравни�
 
 ## Как записи размещены внутри файла
 
-Tar последовательно размещает header каждой записи — служебную часть с именем и размером — и её payload, собственно содержимое. Традиционный block tar занимает 512 bytes; padding дополняет короткую запись до границы block. Поэтому файл из пяти bytes занимает в archive больше пяти.
+В архиве tar перед содержимым файла (payload) записан заголовок (header) с его именем и размером. Блок tar занимает 512 байтов. Для простого файла из пяти байтов нужен один блок заголовка и один блок данных. В последнем за пятью байтами идут ещё 507 байтов заполнения, padding. Поэтому следующая запись начинается через 1024 байта от начала первой.
 
-ZIP располагает central directory, перечень записей и их местоположений, ближе к концу archive. Это позволяет сначала найти запись, затем перейти к её данным. Примеры microtar ниже показывают последовательный путь: описать `moon.txt`, записать `hello`, завершить archive. [Работа с microtar](https://github.com/rxi/microtar#basic-usage).
+У ZIP ближе к концу архива находится central directory, каталог записей с указанием их местоположения. По нему можно сразу найти нужный файл. На примере [microtar](https://github.com/rxi/microtar#basic-usage) проследим последовательную запись в tar. Сначала сообщим имя `moon.txt` и размер, затем запишем `hello` и завершим архив.
 
 <a id="reading-quote-2"></a>
 
-> В конце ZIP file расположен directory. Он указывает, какие файлы входят в ZIP и где каждый находится. Благодаря этому ZIP reader может загрузить список файлов, не читая весь archive. ZIP archives могут также включать дополнительные данные, не относящиеся к самому ZIP archive.
+> Каталог помещается в конце ZIP-файла.
 
-перевод [В конце ZIP file расположен directory. Он указывает…](https://en.wikipedia.org/wiki/ZIP_(file_format)#:~:text=A%20directory%20is%20placed%20at%20the%20end%20of%20a%20ZIP%20file.).
+перевод [Каталог помещается в конце ZIP-файла…](https://en.wikipedia.org/wiki/ZIP_(file_format)#:~:text=A%20directory%20is%20placed%20at%20the%20end%20of%20a%20ZIP%20file.).
+
+Чтобы показать имена файлов, программе достаточно прочитать каталог. Распаковывать каждый файл ради его имени не требуется.
 
 
 <a id="reading-quote-3"></a>
@@ -617,11 +623,11 @@ Finalize и close не подменяют проверку успеха пред
 
 <a id="reading-source-1"></a>
 
-1. ZIP (file format) — перевод [ZIP files — archives, хранящие несколько файлов. ZIP…](https://en.wikipedia.org/wiki/ZIP_(file_format)#:~:text=.ZIP%20files%20are%20archives%20that%20store%20multiple%20files.).
+1. ZIP (file format) — перевод [Каждый файл хранится отдельно…](https://en.wikipedia.org/wiki/ZIP_(file_format)#:~:text=.ZIP%20files%20are%20archives%20that%20store%20multiple%20files.).
 
 <a id="reading-source-2"></a>
 
-2. ZIP (file format) — перевод [В конце ZIP file расположен directory. Он указывает…](https://en.wikipedia.org/wiki/ZIP_(file_format)#:~:text=A%20directory%20is%20placed%20at%20the%20end%20of%20a%20ZIP%20file.).
+2. ZIP (file format) — перевод [Каталог помещается в конце ZIP-файла…](https://en.wikipedia.org/wiki/ZIP_(file_format)#:~:text=A%20directory%20is%20placed%20at%20the%20end%20of%20a%20ZIP%20file.).
 
 <a id="reading-source-3"></a>
 

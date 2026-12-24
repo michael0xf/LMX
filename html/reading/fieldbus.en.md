@@ -170,11 +170,13 @@ The protocol coordinates access to the shared medium; messages compete for finit
 
 <a id="reading-quote-1"></a>
 
-CAN shares communication infrastructure between devices through messages instead of dedicating wiring to every signal.
+What do shared buses such as CAN let the devices do?
 
 > allow microcontrollers and devices to communicate with each other
 
 [allow microcontrollers and devices to communicate with each…](https://en.wikipedia.org/wiki/CAN_bus#:~:text=A%20controller%20area%20network%20%28CAN%20bus%29%20is%20a%20vehicle%20bus%20standard).
+
+One message tells us the controller issued a command to close a valve. A separate message from a sensor reports the position of the valve. The distinction matters in a [feedback loop](feedback-control.en.md#reading-content).
 
 
 ## How bytes acquire shared meaning
@@ -200,6 +202,8 @@ Arbitration coordinates simultaneous attempts, and receiving a frame is distinct
 > Frames are received by all devices, including by the transmitting device.
 
 [Frames are received by all devices, including by…](https://en.wikipedia.org/wiki/CAN_bus#:~:text=For%20each%20device%2C%20the%20data%20in%20a%20frame%20is%20transmitted%20serially).
+
+Receiving a frame and acting on it are separate events. A receiver uses the identifier to decide which data it needs.
 
 
 ## When silence becomes significant

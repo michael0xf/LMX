@@ -40,9 +40,13 @@ Encoder выполняет эту запись, decoder восстанавлив
 
 <a id="reading-quote-1"></a>
 
-> Base64 — binary-to-text encoding, использующий 64 печатных characters для представления каждого 6-bit segment последовательности bytes. Как и другие binary-to-text encodings, Base64 позволяет передавать binary data через communication channel, поддерживающий только текст.
+Какое ограничение канала связи учитывает Base64?
 
-перевод [Base64 — binary-to-text encoding, использующий 64 печатных characters…](https://en.wikipedia.org/wiki/Base64#:~:text=Base64%20is%20a%20binary-to-text%20encoding).
+> канал связи, поддерживающий только текст
+
+перевод [канал связи, поддерживающий только текст…](https://en.wikipedia.org/wiki/Base64#:~:text=Base64%20is%20a%20binary-to-text%20encoding).
+
+У небольшой [картинки](../read.html?doc=html/reading/pixels.ru.md&lang=ru#reading-content) в самом начале могут встретиться нулевые байты. В текстовом поле [JSON](../read.html?doc=html/reading/json.ru.md&lang=ru#reading-content) можно передать её запись в Base64. Получатель декодирует строку и передаст восстановленные байты программе чтения изображения.
 
 
 ## Почему результат длиннее исходника
@@ -67,9 +71,13 @@ Encoding обеспечивает переносимость представл�
 
 <a id="reading-quote-2"></a>
 
-> По сравнению с исходными данными Base64 encoding увеличивает размер на 33%; при добавлении line breaks для типичной длины строки прибавляется ещё примерно 3%.
+Как меняется объём при переходе от двоичных данных к тексту?
 
-перевод [По сравнению с исходными данными Base64 encoding увеличивает…](https://en.wikipedia.org/wiki/Base64#:~:text=When%20comparing%20the%20original%20data%20to%20the%20resulting%20encoded%20data).
+> Кодирование Base64 увеличивает размер на 33 процента
+
+перевод [Кодирование Base64 увеличивает размер на 33 процента…](https://en.wikipedia.org/wiki/Base64#:~:text=When%20comparing%20the%20original%20data%20to%20the%20resulting%20encoded%20data).
+
+Это приближение удобно для длинных сообщений. Три байта дают четыре знака. Для одного байта с заполнением также нужны четыре знака, два из них — `=`.
 
 
 <a id="reading-example-measure-base64"></a>
@@ -278,11 +286,11 @@ crypto.libsodium\base642bin(@output[0] 3 @textBytes[0] 4 "" @decoded @endOut 1)
 
 <a id="reading-source-1"></a>
 
-1. Base64 — перевод [Base64 — binary-to-text encoding, использующий 64 печатных characters…](https://en.wikipedia.org/wiki/Base64#:~:text=Base64%20is%20a%20binary-to-text%20encoding).
+1. Base64 — перевод [канал связи, поддерживающий только текст…](https://en.wikipedia.org/wiki/Base64#:~:text=Base64%20is%20a%20binary-to-text%20encoding).
 
 <a id="reading-source-2"></a>
 
-2. Base64 — перевод [По сравнению с исходными данными Base64 encoding увеличивает…](https://en.wikipedia.org/wiki/Base64#:~:text=When%20comparing%20the%20original%20data%20to%20the%20resulting%20encoded%20data).
+2. Base64 — перевод [Кодирование Base64 увеличивает размер на 33 процента…](https://en.wikipedia.org/wiki/Base64#:~:text=When%20comparing%20the%20original%20data%20to%20the%20resulting%20encoded%20data).
 
 <a id="reading-source-3"></a>
 

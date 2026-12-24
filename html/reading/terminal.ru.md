@@ -196,7 +196,7 @@
 
 CLI, command-line interface, выражает запрос строкой команды. Shell — программа разбора таких строк — читает её по своим правилам: выделяет имя программы и аргументы, обрабатывает кавычки, подстановки и перенаправления. Запущенная программа обычно получает уже подготовленные аргументы, а terminal показывает ввод и вывод. Это связанные, но разные участники.
 
-Следующая выдержка описывает историю текстового общения с программами. Для практики важнее граница ролей: заменить terminal emulator не значит заменить язык shell. Когда команда строится из внешних данных, нужно учитывать именно правила shell, чтобы символ из имени файла не оказался неожиданно оператором команды.
+ Для практики важнее граница ролей: заменить terminal emulator не значит заменить язык shell. Когда команда строится из внешних данных, нужно учитывать именно правила shell, чтобы символ из имени файла не оказался неожиданно оператором команды.
 
 <a id="reading-connection-gui"></a>
 
@@ -214,16 +214,20 @@ Terminal работа чередует ввод команды и показ о�
 
 <a id="reading-quote-1"></a>
 
-> Command-line interface, или CLI, также известный как command-line shell, — способ взаимодействия с software посредством commands, каждая из которых оформлена как строка текста. Идея взаимодействия с компьютером через текст развивалась на протяжении двух десятилетий, переходя от физических устройств к сложному software.
+Как записывают команды?
 
-перевод [Command-line interface, или CLI, также известный как command-line…](https://en.wikipedia.org/w/index.php?title=Command-line_interface&oldid=1391574770#mw-content-text).
+> каждая оформлена в виде строки текста
+
+перевод [каждая оформлена в виде строки текста…](https://en.wikipedia.org/w/index.php?title=Command-line_interface&oldid=1391574770#mw-content-text).
+
+В [командной строке Commander](../commander.ru.md#terminal) можно оставить справа от курсора ещё не набранную до конца команду. Клавиша Enter передаст программе только текст слева от курсора.
 
 
 ## Вывод может идти другой программе
 
 Standard input — обычный поток ввода, standard output — обычный вывод, standard error — отдельный поток диагностики. Shell может соединить вывод одной программы со входом другой через pipe, канал последовательной передачи данных. Тогда результат первой программы читает уже программа, а не человек перед экраном. Устойчивый текстовый формат помогает этому соединению работать.
 
-Scripting сохраняет последовательность команд в файле, чтобы повторять действия. Shell script и batch file из цитаты — такие файлы для соответствующих командных интерпретаторов. Цвет и движения cursor удобны при живом просмотре, но управляющие bytes не должны случайно попасть в машинный результат: тот же вывод может оказаться в pipe или обычном файле. [GNU C Library: standard streams](https://sourceware.org/glibc/manual/latest/html_node/Standard-Streams.html).
+Scripting сохраняет последовательность команд в файле, чтобы повторять действия. Такой файл с командами оболочки называют сценарием (shell script). В DOS для этой цели служит командный файл (batch file). Цвет и движения cursor удобны при живом просмотре, но управляющие bytes не должны случайно попасть в машинный результат: тот же вывод может оказаться в pipe или обычном файле. [GNU C Library: standard streams](https://sourceware.org/glibc/manual/latest/html_node/Standard-Streams.html).
 
 <a id="reading-connection-portable-c"></a>
 
@@ -237,22 +241,35 @@ Scripting сохраняет последовательность команд �
 
 <a id="reading-quote-2"></a>
 
-> Большинство command-line interpreters в той или иной степени поддерживает scripting. В конечном счёте это interpreters некоторого interpreted programming language, хотя во многих случаях язык уникален для конкретного command-line interpreter. Они исполняют scripts, называемые shell scripts или batch files, написанные на понимаемом ими языке.
+Как выполнить одну и ту же последовательность команд для нескольких каталогов?
 
-перевод [Большинство command-line interpreters в той или иной степени…](https://en.wikipedia.org/w/index.php?title=Command-line_interface&oldid=1391574770#Scripting).
+> Большинство интерпретаторов командной строки в той или иной мере поддерживают сценарии.
+
+перевод [Большинство интерпретаторов командной строки в той или иной…](https://en.wikipedia.org/w/index.php?title=Command-line_interface&oldid=1391574770#Scripting).
+
+В сценарий можно записать три действия — перейти в каталог, собрать список файлов и сохранить его. При следующем запуске достаточно передать имя другого каталога.
 
 
 ## Экран хранит состояние
 
-Экран terminal emulator состоит из cells, позиций для отображения текста, и собственного состояния. Escape sequence — последовательность управляющих знаков — может менять цвет или положение cursor вместо печати букв. Поэтому новый текст зависит от того, что уже показано и где находится cursor. После изменения размера окна расположение нужно пересчитать: прежняя ширина строк больше не гарантирована.
+Экран терминала разбит на знакоместа (cells). Чтобы продолжить вывод, программе надо знать, какие знаки уже записаны и где стоит курсор (cursor). Управляющая последовательность, escape sequence, может поменять цвет или переместить курсор. После изменения размеров окна нужно заново определить границы строк.
 
-Первый пример создаёт экран из двух строк и восьми колонок. Последовательность `abc\rX` содержит carriage return, знак `\r`: он возвращает cursor в начало текущей строки. Он не удаляет её и не переводит вниз. Следующий X заменяет a, а b и c остаются. Так пять входных bytes приводят к трём видимым буквам `Xbc`.
+На экране из двух строк по восемь столбцов выведем `abc`. Знак возврата каретки, carriage return (`\r`), вернёт курсор в начало той же строки. Буквы останутся на месте. Следующий знак `X` заменит `a`. Так пять байтов `abc\rX` дают три видимые буквы `Xbc`.
 
 <a id="reading-figure-3"></a>
 
 ![Cursor меняет смысл следующего символа](images/terminal-3.ru.svg)
 
 Cursor уже установлен в первую cell строки. При получении Z emulator заменяет её содержимое, сохраняя b и c: видимый результат зависит не только от bytes потока, но и от текущего состояния экрана.
+
+<a id="reading-quote-4"></a>
+
+> относительно левого верхнего угла окна
+
+перевод [относительно левого…](https://docs.python.org/3/library/curses.html#:~:text=relative%20to%20the%20window%E2%80%99s%20upper%2Dleft%20corner).
+
+Так задано положение курсора в библиотеке curses. Для перехода к экранным координатам надо знать ещё и положение самого окна.
+
 
 <a id="reading-example-terminal-lmx-1"></a>
 
@@ -277,6 +294,28 @@ abc, carriage return и X оставляют на первой строке Xbc.
 ![Пять bytes меняют экран](images/terminal-4.ru.svg)
 
 abc, carriage return и X оставляют на первой строке Xbc.
+
+<a id="reading-example-offset-terminal"></a>
+
+### В каком столбце окажется курсор?
+
+Левый край окна находится в столбце 10 экрана. Внутри окна курсор стоит в столбце 3. Оба отсчёта начинаются с нуля.
+
+```lmx
+windowStart :int 10
+localColumn :int 3
+return: windowStart + localColumn
+```
+
+На экране получим столбец 13. Если сдвинуть окно на два столбца влево, курсор окажется в столбце 11. Внутри окна он останется на прежнем месте.
+
+Полный пример: [reading\_offsets.lm2](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Freading_offsets.lm2&lang=ru#line-38).
+
+<a id="reading-figure-7"></a>
+
+![Две системы координат курсора](images/terminal-7.ru.svg)
+
+Вверху даны столбцы экрана, внизу столбцы окна. Это [перенос координат](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru#reading-content) по одной оси.
 
 ## Где появится следующий символ
 
@@ -686,15 +725,19 @@ Offsets 0 → 1 → 3 → 6 учитывают разную длину code poin
 
 <a id="reading-source-1"></a>
 
-1. Command-line interface — перевод [Command-line interface, или CLI, также известный как command-line…](https://en.wikipedia.org/w/index.php?title=Command-line_interface&oldid=1391574770#mw-content-text).
+1. Command-line interface — перевод [каждая оформлена в виде строки текста…](https://en.wikipedia.org/w/index.php?title=Command-line_interface&oldid=1391574770#mw-content-text).
 
 <a id="reading-source-2"></a>
 
-2. Command-line interface — перевод [Большинство command-line interpreters в той или иной степени…](https://en.wikipedia.org/w/index.php?title=Command-line_interface&oldid=1391574770#Scripting).
+2. Command-line interface — перевод [Большинство интерпретаторов командной строки в той или иной…](https://en.wikipedia.org/w/index.php?title=Command-line_interface&oldid=1391574770#Scripting).
 
 <a id="reading-source-3"></a>
 
 3. libvterm — перевод [Абстрактная библиотечная реализация terminal emulator VT220/xterm/ECMA-48…](https://www.leonerd.org.uk/code/libvterm/#:~:text=An%20abstract%20library%20implementation%20of%20a%20VT220%2Fxterm%2FECMA-48%20terminal%20emulator.).
+
+<a id="reading-source-4"></a>
+
+4. Python — curses.window.getyx — перевод [относительно левого…](https://docs.python.org/3/library/curses.html#:~:text=relative%20to%20the%20window%E2%80%99s%20upper%2Dleft%20corner).
 
 <details>
 <summary>Связанные материалы (178)</summary>
@@ -884,5 +927,7 @@ Offsets 0 → 1 → 3 → 6 учитывают разную длину code poin
 Wikipedia contributors: [Command-line interface — авторы и история изменений](https://en.wikipedia.org/wiki/Command-line_interface?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 Paul Evans (LeoNerd): [libvterm](https://www.leonerd.org.uk/code/libvterm/). [Условия источника](https://www.leonerd.org.uk/code/libvterm/).
+
+Python Software Foundation: [Python — curses.window.getyx](https://docs.python.org/3/library/curses.html). [Условия источника](https://docs.python.org/3/license.html).
 
 текст, переводы и рисунки этой страницы созданы для проекта LMX и доступны по [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). При распространении указывайте эту страницу, лицензию и собственные изменения.

@@ -115,9 +115,13 @@ Hash не использует secret key и сам по себе не дока�
 
 <a id="reading-quote-1"></a>
 
-> Cryptographic hash function, или CHF, — hash algorithm: mapping произвольной binary string в binary string фиксированного размера n bits. Он обладает особыми свойствами, необходимыми для cryptographic applications.
+Как описать вход и выход хеш-функции?
 
-перевод [Cryptographic hash function, или CHF, — hash algorithm…](https://en.wikipedia.org/wiki/Cryptographic_hash_function#:~:text=A%20cryptographic%20hash%20function%20%28CHF%29%20is%20a%20hash%20algorithm).
+> отображение произвольной двоичной строки в двоичную строку
+
+перевод [отображение произвольной двоичной строки в двоичную строку…](https://en.wikipedia.org/wiki/Cryptographic_hash_function#:~:text=A%20cryptographic%20hash%20function%20%28CHF%29%20is%20a%20hash%20algorithm).
+
+Длину [сообщения](binary-messages.ru.md#reading-content) часто указывают в байтах, длину результата — в битах. Так, 256 бит занимают 32 байта.
 
 
 ## Как проверить код подлинности сообщения с помощью ключа
@@ -951,7 +955,7 @@ crypto.libsodium\crypto_generichash(@digest[0] 32 @message[0] 4 @hashKey[0] 32)
 
 <a id="reading-source-1"></a>
 
-1. Cryptographic hash function — перевод [Cryptographic hash function, или CHF, — hash algorithm…](https://en.wikipedia.org/wiki/Cryptographic_hash_function#:~:text=A%20cryptographic%20hash%20function%20%28CHF%29%20is%20a%20hash%20algorithm).
+1. Cryptographic hash function — перевод [отображение произвольной двоичной строки в двоичную строку…](https://en.wikipedia.org/wiki/Cryptographic_hash_function#:~:text=A%20cryptographic%20hash%20function%20%28CHF%29%20is%20a%20hash%20algorithm).
 
 <a id="reading-source-2"></a>
 

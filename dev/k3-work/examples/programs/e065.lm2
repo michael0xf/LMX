@@ -1,6 +1,6 @@
 include: "<stddef.h>"
 
-# e065: example 65 (LMX_semantics.en.md:387)
+# e065: example 65 (LMX_semantics.en.md:402)
 Holder:
     return: int
     anon:

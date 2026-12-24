@@ -62,7 +62,11 @@
 
 ## Координата находит значение, но не объясняет его
 
-Row — строка, column — столбец; адрес C4 находит cell на их пересечении. Её смысл задают headings, подписи строк и столбцов, и правила workbook. Number format меняет отображение числа: одна запись может выглядеть датой, процентом или суммой денег. Само value, хранимое значение, от этого не становится другим. String — текстовая строка — нужна, например, для identifier, условного обозначения записи, 0012: превращение в integer, целое число, потеряет начальные нули. Graph или chart показывает данные рисунком, но тоже нуждается в понятных названиях и единицах.
+Адрес C4 указывает на ячейку (cell) в столбце C (column) и строке 4 (row). Чтобы понять, что измеряли и в каких единицах, понадобятся ещё и заголовки, headings.
+
+В ячейке хранится число 0,25. Процентный формат (number format) покажет 25 %. В вычислениях по-прежнему участвует 0,25.
+
+У номера билета `0012` другая задача. Это идентификатор, identifier. Если хранить его как [текстовую строку](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru#reading-content), сохранятся и начальные нули. При переводе в целое число, integer, они потеряются.
 
 <a id="reading-connection-scientific-arrays"></a>
 
@@ -84,10 +88,46 @@ Row — строка, column — столбец; адрес C4 находит ce
 
 <a id="reading-quote-1"></a>
 
-> Microsoft Excel обладает базовыми возможностями spreadsheets: использует grid ячеек с пронумерованными rows и обозначенными буквами columns для операций с данными, например арифметических. Он предоставляет множество функций для statistical, engineering и financial задач. Кроме того, данные можно показывать как line graphs, histograms и charts, а в ограниченном виде — и как three-dimensional graphical display.
+Как устроен лист Excel?
 
-перевод [Microsoft Excel обладает базовыми возможностями spreadsheets: использует grid…](https://en.wikipedia.org/wiki/Microsoft_Excel#:~:text=Microsoft%20Excel%20has%20the%20basic%20features%20of%20all%20spreadsheets).
+> сетка ячеек, расположенных в пронумерованных строках
 
+перевод [сетка ячеек, расположенных в пронумерованных строках…](https://en.wikipedia.org/wiki/Microsoft_Excel#:~:text=Microsoft%20Excel%20has%20the%20basic%20features%20of%20all%20spreadsheets).
+
+У строки 17 после сортировки может оказаться другое содержимое. Чтобы снова найти тот же заказ, удобно хранить его номер в отдельном столбце и использовать как [ключ поиска](../read.html?doc=html/reading/key-value.ru.md&lang=ru#reading-content).
+
+
+<a id="reading-quote-5"></a>
+
+> нумерация строк и столбцов от нуля
+
+перевод [нумерация строк…](https://xlsxwriter.readthedocs.io/working_with_cell_notation.html#:~:text=zero%20based%20index%20for%20both%20row%20and%20column).
+
+Для XlsxWriter адрес C4 означает строку 3 и столбец 2. У листа и у программы разные начала счёта, поэтому единицу вычитают из обеих координат.
+
+
+<a id="reading-example-offset-spreadsheets"></a>
+
+### Адрес C4 в одномерном массиве
+
+Перенесём диапазон A1:C4 в [массив](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru#reading-content) по строкам. Заполним отдельное место для каждой ячейки, включая пустые.
+
+```lmx
+rowNumber :int 4
+columnNumber :int 3
+columns :int 3
+return: (rowNumber - 1) * columns + columnNumber - 1
+```
+
+Перед C4 идут девять ячеек первых трёх строк и ещё две в четвёртой. Поэтому индекс C4 равен 11. При пропуске пустых ячеек эта формула уже не годится.
+
+Полный пример: [reading\_offsets.lm2](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Freading_offsets.lm2&lang=ru#line-24).
+
+<a id="reading-figure-7"></a>
+
+![Индексы ячеек от A1 до C4](images/spreadsheets-7.ru.svg)
+
+Столбцы слева направо соответствуют A, B и C. Переход на строку ниже прибавляет 3 к индексу. Так же устроен [переход между рядами карты](../read.html?doc=html/reading/tilemaps.ru.md&lang=ru#reading-content).
 
 ## Как формула связывает данные и результат
 
@@ -101,9 +141,13 @@ Formula — выражение, вычисляющее значение по д�
 
 <a id="reading-quote-2"></a>
 
-> Excel позволяет разбивать данные на части, чтобы рассматривать зависимости от разных факторов с разных точек зрения, используя pivot tables и scenario manager. PivotTable — инструмент data analysis: он упрощает большие datasets с помощью PivotTable fields.
+Какую возможность даёт программа Excel?
 
-перевод [Excel позволяет разбивать данные на части, чтобы рассматривать…](https://en.wikipedia.org/wiki/Microsoft_Excel#:~:text=It%20allows%20sectioning%20of%20data%20to%20view%20its%20dependencies).
+> Она позволяет разбивать данные на группы, чтобы увидеть зависимости между ними
+
+перевод [Она позволяет разбивать данные на группы, чтобы увидеть…](https://en.wikipedia.org/wiki/Microsoft_Excel#:~:text=It%20allows%20sectioning%20of%20data%20to%20view%20its%20dependencies).
+
+В журнале продаж каждая строка соответствует одной покупке. Сгруппируем записи по месяцам и сравним выручку за лето и зиму. Теперь разделим те же записи по магазинам и выясним, во всех ли магазинах заметна такая разница.
 
 
 ## Что хранит книга помимо самих ячеек
@@ -432,11 +476,11 @@ String освобождается после использования. Осв�
 
 <a id="reading-source-1"></a>
 
-1. Microsoft Excel — перевод [Microsoft Excel обладает базовыми возможностями spreadsheets: использует grid…](https://en.wikipedia.org/wiki/Microsoft_Excel#:~:text=Microsoft%20Excel%20has%20the%20basic%20features%20of%20all%20spreadsheets).
+1. Microsoft Excel — перевод [сетка ячеек, расположенных в пронумерованных строках…](https://en.wikipedia.org/wiki/Microsoft_Excel#:~:text=Microsoft%20Excel%20has%20the%20basic%20features%20of%20all%20spreadsheets).
 
 <a id="reading-source-2"></a>
 
-2. Microsoft Excel — перевод [Excel позволяет разбивать данные на части, чтобы рассматривать…](https://en.wikipedia.org/wiki/Microsoft_Excel#:~:text=It%20allows%20sectioning%20of%20data%20to%20view%20its%20dependencies).
+2. Microsoft Excel — перевод [Она позволяет разбивать данные на группы, чтобы увидеть…](https://en.wikipedia.org/wiki/Microsoft_Excel#:~:text=It%20allows%20sectioning%20of%20data%20to%20view%20its%20dependencies).
 
 <a id="reading-source-3"></a>
 
@@ -445,6 +489,10 @@ String освобождается после использования. Осв�
 <a id="reading-source-4"></a>
 
 4. Python — csv.reader — перевод [возвращается в виде…](https://docs.python.org/3/library/csv.html#:~:text=is%20returned%20as%20a%20list%20of%20strings).
+
+<a id="reading-source-5"></a>
+
+5. XlsxWriter — Working with cell notation — перевод [нумерация строк…](https://xlsxwriter.readthedocs.io/working_with_cell_notation.html#:~:text=zero%20based%20index%20for%20both%20row%20and%20column).
 
 <details>
 <summary>Связанные материалы (7)</summary>
@@ -465,5 +513,7 @@ Wikipedia contributors: [Microsoft Excel — авторы и история из
 Brecht Sanders and XLSXIO contributors: [XLSX I/O — Documentation](https://brechtsanders.github.io/xlsxio/). [Условия источника](https://brechtsanders.github.io/xlsxio/).
 
 Python Software Foundation: [Python — csv.reader](https://docs.python.org/3/library/csv.html). [Условия источника](https://docs.python.org/3/license.html).
+
+John McNamara: [XlsxWriter — Working with cell notation](https://xlsxwriter.readthedocs.io/working_with_cell_notation.html). [Условия источника](https://xlsxwriter.readthedocs.io/license.html).
 
 текст, переводы и рисунки этой страницы созданы для проекта LMX и доступны по [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). При распространении указывайте эту страницу, лицензию и собственные изменения.

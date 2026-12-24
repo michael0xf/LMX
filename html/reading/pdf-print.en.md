@@ -436,7 +436,7 @@ On another computer, a poster should retain its labels, drawings and page number
 
 ## A page combines different objects
 
-A vector path describes an outline geometrically, with lines and curves. A raster image stores a grid of pixels, the image’s color elements. A font defines glyphs, drawings of letters and signs. PDF places these objects in one coordinate system. Fixed layout means their placement is established: magnifying the page preserves relative positions. Reproducing text also needs font resources; coordinates alone are insufficient. The passage identifies PostScript as an earlier page-description language and ISO 32000 as the PDF standard.
+A vector path describes an outline geometrically, with lines and curves. A raster image stores a grid of pixels, the image’s color elements. A font defines glyphs, drawings of letters and signs. PDF places these objects in one coordinate system. Fixed layout means their placement is established: magnifying the page preserves relative positions. Reproducing text also needs font resources; coordinates alone are insufficient. The ISO 32000 standard describes the structure of a PDF file.
 
 <a id="reading-connection-markdown"></a>
 
@@ -458,11 +458,13 @@ Different object types share the page coordinate system.
 
 <a id="reading-quote-1"></a>
 
-A PDF preserves a page description and its resources rather than relying on the original editor.
+What does a PDF file contain?
 
 > a complete description of a fixed-layout document
 
 [a complete description of a fixed-layout document…](https://en.wikipedia.org/wiki/PDF#:~:text=Portable%20Document%20Format%20%28PDF%29%2C%20standardized%20as%20ISO%2032000).
+
+A footnote at the bottom of page three remains on page three even on a narrow screen. A [web page](../read.html?doc=html/reading/html-dom.en.md&lang=en#reading-content) can reflow its lines and change paragraph heights when the window width changes.
 
 
 ## Page position and reading order
@@ -487,10 +489,14 @@ Logical tagging adds reading structure that cannot always be recovered from page
 
 [enable reliable text extraction and accessibility…](https://en.wikipedia.org/wiki/PDF#:~:text=A%20tagged%20PDF%20%28see%20clause%2014.8%20in%20ISO%2032000%29).
 
+A running header may repeat the book title on every page. Marking it as a page decoration lets a screen reader skip it and continue the sentence that began on the preceding page.
+
 
 ## Scale preserves geometry but changes visible detail
 
-Printing involves paper size, margins and scale. Vector graphics can be redrawn at the required detail, while a raster image retains its original pixel count; strong enlargement exposes those pixels. Resolution, the number of image elements across a chosen length or size, must therefore be assessed for the final print. The same page shrinks on a phone. Review both the complete layout and the small text: a valid file may still contain an unreadable label or a clipped line.
+Printing a photograph across two pages instead of one adds no detail. A [raster image](../read.html?doc=html/reading/raster-vector.en.md&lang=en#reading-content) contains a fixed number of pixels. To estimate the print resolution, the number of pixels per unit of length, we also need the physical print size. Doubling the width halves the number of pixels per inch.
+
+A vector outline can be drawn afresh at the selected scale. Check page boundaries and small labels before printing. Even a perfectly sharp line of text can lose its last letter outside the printable area.
 
 <a id="reading-connection-barcodes"></a>
 
@@ -501,6 +507,37 @@ If a page contains a [barcode](../read.html?doc=html/reading/barcodes.en.md&lang
 ![One layout, two viewing contexts](images/pdf-print-2.en.svg)
 
 Reproducing the layout requires attention to fonts, scale and final resolution.
+
+<a id="reading-quote-4"></a>
+
+> one point equals 1/72 inches.
+
+[one point…](https://pymupdf.readthedocs.io/en/latest/app3.html#:~:text=one%20point%20equals%201%2F72%20inches.).
+
+This is the usual unit of length on a PDF page. It lets us position the text in points before choosing a printer.
+
+
+<a id="reading-example-offset-pdf-print"></a>
+
+### Image width in pixels
+
+A figure spans 144 points on the page. How many pixels across do we need to print at 300 pixels per inch?
+
+```lmx
+widthInPoints :int 144
+pixelsPerInch :int 300
+return: widthInPoints * pixelsPerInch / 72
+```
+
+Two inches at this density give 600 pixels. Multiplication precedes [division](../read.html?doc=html/operators/math.en.md&lang=en#base-arithmetic). Even a width of 36 points, less than a full inch, gives 150 pixels.
+
+Full example: [reading\_offsets.lm2](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Freading_offsets.lm2&lang=en#line-20).
+
+<a id="reading-figure-7"></a>
+
+![Two scales along the same line](images/pdf-print-7.en.svg)
+
+Marks every 36 points on the page correspond to intervals of 150 pixels on the [raster image](../read.html?doc=html/reading/raster-vector.en.md&lang=en#reading-content).
 
 ## A point provides a page measurement
 
@@ -1028,6 +1065,10 @@ Sources, translations and rights
 
 3. PDFGen — README — [Useful for embedding into other programs that require…](https://github.com/AndreRenaud/PDFGen#pdfgen).
 
+<a id="reading-source-4"></a>
+
+4. PyMuPDF — Coordinates — [one point…](https://pymupdf.readthedocs.io/en/latest/app3.html#:~:text=one%20point%20equals%201%2F72%20inches.).
+
 <details>
 <summary>Related materials (420)</summary>
 
@@ -1458,5 +1499,7 @@ Sources, translations and rights
 Wikipedia contributors: [PDF — contributors and revision history](https://en.wikipedia.org/wiki/PDF?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 André Renaud and PDFGen contributors: [PDFGen — README](https://github.com/AndreRenaud/PDFGen). [Source terms](https://github.com/AndreRenaud/PDFGen#license).
+
+PyMuPDF contributors: [PyMuPDF — Coordinates](https://pymupdf.readthedocs.io/en/latest/app3.html). [Source terms](https://pymupdf.readthedocs.io/en/latest/about.html).
 
 This page's text, translations and illustrations were created for LMX and are available under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). When redistributing, credit this page, link the licence and identify your changes.

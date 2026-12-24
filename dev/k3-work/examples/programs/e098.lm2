@@ -1,6 +1,6 @@
 include: "<stddef.h>"
 
-# e098: example 100 (LMX_semantics.en.md:1820)
+# e098: example 100 (LMX_semantics.en.md:1859)
 GreetingFailures:
     RetryGreeting
     SkipGreeting

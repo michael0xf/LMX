@@ -346,8 +346,6 @@ Big integer — целое число, для которого библиоте�
 
 Машинное слово — порция bits, которую процессор обрабатывает как целое; части длинного числа часто называют limbs. При сложении перенос связывает соседние limbs. Arbitrary precision, произвольная точность, означает возможность наращивать запись. Она всё равно занимает конечную память, а действия с длинными числами требуют больше работы.
 
-Именно отличие от фиксированного размера подчёркивает следующая выдержка: число не обязано помещаться в одном машинном слове.
-
 <a id="reading-connection-floating-point"></a>
 
 [Floating-point хранит значащие цифры и масштаб](../read.html?doc=html/reading/floating-point.ru.md&lang=ru#reading-content), поэтому удобно охватывает очень разные величины. Big integer выбирает другую цель: сохранить каждую цифру целого результата.
@@ -360,9 +358,11 @@ Big integer — целое число, для которого библиоте�
 
 <a id="reading-quote-1"></a>
 
-> В computer science arbitrary-precision arithmetic, также называемая bignum arithmetic, multiple-precision arithmetic или иногда infinite-precision arithmetic, означает вычисления над числами, количество значащих цифр которых потенциально ограничено только доступной памятью системы.
+Чем ограничена длина числа, если разряды можно добавлять по мере надобности?
 
-перевод [В computer science arbitrary-precision arithmetic, также называемая bignum…](https://en.wikipedia.org/w/index.php?title=Arbitrary-precision_arithmetic&oldid=1388917992#mw-content-text).
+> ограничена лишь доступной памятью компьютера
+
+перевод [ограничена лишь доступной памятью компьютера…](https://en.wikipedia.org/w/index.php?title=Arbitrary-precision_arithmetic&oldid=1388917992#mw-content-text).
 
 Сколько разрядов добавит единица к числу `999999`? Десятичная запись вырастет на один знак, двоичная сохранит 20 разрядов. Проверьте, между какими степенями двойки лежат оба числа. Поэтому при [преобразовании числа в текст](../read.html?doc=html/operators/number-bigint.ru.md&lang=ru#purpose-conversion) размер строки и размер числа в памяти вычисляют по-разному.
 
@@ -381,9 +381,13 @@ Modular arithmetic сохраняет остаток от деления на mo
 
 <a id="reading-quote-2"></a>
 
-> Некоторые современные programming languages имеют встроенную поддержку bignums, а для других доступны библиотеки arbitrary-precision integer и floating-point math. Вместо хранения значений в фиксированном числе bits, связанном с размером processor register, такие реализации обычно используют массивы цифр переменной длины.
+Как хранить целое число, если заранее неизвестно, сколько разрядов ему понадобится?
 
-перевод [Некоторые современные programming languages имеют встроенную поддержку bignums…](https://en.wikipedia.org/w/index.php?title=Arbitrary-precision_arithmetic&oldid=1388917992#mw-content-text).
+> такие реализации обычно используют массивы цифр переменной длины
+
+перевод [такие реализации обычно используют массивы цифр переменной длины…](https://en.wikipedia.org/w/index.php?title=Arbitrary-precision_arithmetic&oldid=1388917992#mw-content-text).
+
+В системе счисления с основанием 1000 число 2 005 017 можно хранить в трёх [ячейках массива](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru#reading-content). От старшего разряда к младшему в них записаны 2, 5 и 17. Для печати последние две группы дополняют нулями слева до трёх цифр.
 
 
 ## Число и способ его записи
@@ -1427,11 +1431,11 @@ to_radix выбирает систему счисления 10; clear завер
 
 <a id="reading-source-1"></a>
 
-1. Arbitrary-precision arithmetic — перевод [В computer science arbitrary-precision arithmetic, также называемая bignum…](https://en.wikipedia.org/w/index.php?title=Arbitrary-precision_arithmetic&oldid=1388917992#mw-content-text).
+1. Arbitrary-precision arithmetic — перевод [ограничена лишь доступной памятью компьютера…](https://en.wikipedia.org/w/index.php?title=Arbitrary-precision_arithmetic&oldid=1388917992#mw-content-text).
 
 <a id="reading-source-2"></a>
 
-2. Arbitrary-precision arithmetic — перевод [Некоторые современные programming languages имеют встроенную поддержку bignums…](https://en.wikipedia.org/w/index.php?title=Arbitrary-precision_arithmetic&oldid=1388917992#mw-content-text).
+2. Arbitrary-precision arithmetic — перевод [такие реализации обычно используют массивы цифр переменной длины…](https://en.wikipedia.org/w/index.php?title=Arbitrary-precision_arithmetic&oldid=1388917992#mw-content-text).
 
 <a id="reading-source-3"></a>
 

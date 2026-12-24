@@ -41,19 +41,57 @@ Definite integral — накопленное значение между зад�
 
 <a id="reading-quote-1"></a>
 
-> В analysis numerical integration объединяет большое семейство algorithms для вычисления численного значения definite integral. Numerical quadrature, часто сокращаемая до quadrature, — почти синоним numerical integration, особенно для одномерных integrals. Некоторые авторы называют интегрирование по нескольким измерениям cubature; другие включают его в quadrature.
+Какую задачу решает численное интегрирование?
 
-перевод [В analysis numerical integration объединяет большое семейство algorithms…](https://en.wikipedia.org/w/index.php?title=Numerical_integration&oldid=1388403696#mw-content-text).
+> вычисление численного значения определённого интеграла
+
+перевод [вычисление численного значения определённого интеграла…](https://en.wikipedia.org/w/index.php?title=Numerical_integration&oldid=1388403696#mw-content-text).
 
 Пусть скорость за две секунды равномерно растёт от 0 до 6 метров в секунду. Под графиком скорости получился треугольник с основанием 2 и высотой 6. Его площадь `2 × 6 / 2 = 6` даёт путь в метрах. С такого ответа удобно начинать проверку [численного интегрирования](../read.html?doc=html/operators/math-integrate.ru.md&lang=ru#purpose-quadrature) скорости вдоль [траектории](../read.html?doc=html/reading/splines.ru.md&lang=ru#reading-content).
 
 
 <a id="reading-quote-2"></a>
 
-> Numerical integration восходит к геометрической задаче поиска квадрата той же площади, что и заданная плоская фигура: quadrature, или squaring, например quadrature of the circle. Иногда этот термин также используется для обозначения numerical solution of differential equations.
+Какую геометрическую задачу называли квадратурой?
 
-перевод [Numerical integration восходит к геометрической задаче поиска квадрата…](https://en.wikipedia.org/w/index.php?title=Numerical_integration&oldid=1388403696#mw-content-text).
+> построение квадрата той же площади, что и заданная плоская фигура
 
+перевод [построение квадрата той же площади, что и заданная…](https://en.wikipedia.org/w/index.php?title=Numerical_integration&oldid=1388403696#mw-content-text).
+
+Площадь прямоугольника со сторонами 2 и 8 равна 16. У квадрата той же площади сторона равна 4. Периметры различны — 20 у прямоугольника и 16 у квадрата.
+
+
+<a id="reading-quote-5"></a>
+
+> по составной формуле трапеций
+
+перевод [по составной…](https://numpy.org/doc/stable/reference/generated/numpy.trapezoid.html#:~:text=using%20the%20composite%20trapezoidal%20rule).
+
+В составной формуле соседние точки соединяют отрезками, получают по трапеции на каждом промежутке и складывают их площади. Начнём с одного промежутка.
+
+
+<a id="reading-example-offset-integration"></a>
+
+### Что даёт одна трапеция?
+
+За четыре секунды скорость равномерно выросла с 2 до 6 метров в секунду. Вычислим площадь под графиком скорости.
+
+```lmx
+width :int 4
+leftHeight :int 2
+rightHeight :int 6
+return: width * (leftHeight + rightHeight) / 2
+```
+
+Средняя скорость равна 4 метрам в секунду, пройдено 16 метров. При криволинейном графике соединение крайних точек отрезком даёт лишь оценку. Уточнить её помогают [промежуточные значения](../read.html?doc=html/reading/splines.ru.md&lang=ru#reading-content).
+
+Полный пример: [reading\_offsets.lm2](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Freading_offsets.lm2&lang=ru#line-47).
+
+<a id="reading-figure-7"></a>
+
+![Путь как площадь под графиком](images/integration-7.ru.svg)
+
+Время отсчитывается вправо, скорость вверх. Нижний прямоугольник даёт 8 метров. Треугольник над ним добавляет ещё 8.
 
 ## Уточнять там, где меняется форма
 
@@ -960,11 +998,11 @@ Integral на [0,+∞) равен 1; отдельно проверяются sta
 
 <a id="reading-source-1"></a>
 
-1. Numerical integration — перевод [В analysis numerical integration объединяет большое семейство algorithms…](https://en.wikipedia.org/w/index.php?title=Numerical_integration&oldid=1388403696#mw-content-text).
+1. Numerical integration — перевод [вычисление численного значения определённого интеграла…](https://en.wikipedia.org/w/index.php?title=Numerical_integration&oldid=1388403696#mw-content-text).
 
 <a id="reading-source-2"></a>
 
-2. Numerical integration — перевод [Numerical integration восходит к геометрической задаче поиска квадрата…](https://en.wikipedia.org/w/index.php?title=Numerical_integration&oldid=1388403696#mw-content-text).
+2. Numerical integration — перевод [построение квадрата той же площади, что и заданная…](https://en.wikipedia.org/w/index.php?title=Numerical_integration&oldid=1388403696#mw-content-text).
 
 <a id="reading-source-3"></a>
 
@@ -973,6 +1011,10 @@ Integral на [0,+∞) равен 1; отдельно проверяются sta
 <a id="reading-source-4"></a>
 
 4. SciPy: fixed-order quadrature — перевод [Вычисляет definite…](https://docs.scipy.org/doc/scipy/reference/generated/scipy.integrate.fixed_quad.html#scipy.integrate.fixed_quad).
+
+<a id="reading-source-5"></a>
+
+5. NumPy — trapezoid — перевод [по составной…](https://numpy.org/doc/stable/reference/generated/numpy.trapezoid.html#:~:text=using%20the%20composite%20trapezoidal%20rule).
 
 <details>
 <summary>Связанные материалы (9)</summary>
@@ -995,5 +1037,7 @@ Wikipedia contributors: [Numerical integration — авторы и истори�
 SciPy developers: [SciPy: quad / QUADPACK](https://docs.scipy.org/doc/scipy/reference/generated/scipy.integrate.quad.html). [Условия источника](https://docs.scipy.org/doc/scipy/reference/generated/scipy.integrate.quad.html).
 
 SciPy community: [SciPy: fixed-order quadrature](https://docs.scipy.org/doc/scipy/reference/generated/scipy.integrate.fixed_quad.html).
+
+NumPy Developers: [NumPy — trapezoid](https://numpy.org/doc/stable/reference/generated/numpy.trapezoid.html). [Условия источника](https://numpy.org/doc/stable/license.html).
 
 текст, переводы и рисунки этой страницы созданы для проекта LMX и доступны по [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). При распространении указывайте эту страницу, лицензию и собственные изменения.

@@ -260,9 +260,13 @@ Object похож на [map](../read.html?doc=html/reading/maps-hashes.ru.md&lan
 
 <a id="reading-quote-1"></a>
 
-> JSON, сокращение от JavaScript Object Notation, — открытый стандарт file format и data interchange format, использующий читаемый человеком текст для хранения и передачи data objects. Они состоят из name–value pairs и arrays либо других serializable values. Это распространённый формат electronic data interchange, в частности для обмена web applications с servers.
+Для чего служит запись в формате JSON?
 
-перевод [JSON, сокращение от JavaScript Object Notation, — открытый…](https://en.wikipedia.org/wiki/JSON#:~:text=JSON%20%28JavaScript%20Object%20Notation).
+> понятный человеку текст для хранения и передачи объектов данных
+
+перевод [понятный человеку текст для хранения и передачи объектов…](https://en.wikipedia.org/wiki/JSON#:~:text=JSON%20%28JavaScript%20Object%20Notation).
+
+Записи `{"count":0}` и `{}` обе допустимы. Чтобы выбрать значение по умолчанию, нужно проверить [наличие поля](../operators/sys.ru.md#operator-read). Проверка самого числа на равенство нулю здесь не поможет.
 
 
 <a id="reading-quote-5"></a>
@@ -298,9 +302,13 @@ Parsing разбирает кавычки, разделители и вложе�
 
 <a id="reading-quote-2"></a>
 
-> JSON Schema задаёт основанный на JSON формат описания структуры JSON data для validation, documentation и interaction control. Он предоставляет contract для данных, требуемых приложению, и способов их изменения.
+Для чего нужна схема JSON Schema?
 
-перевод [JSON Schema задаёт основанный на JSON формат описания…](https://en.wikipedia.org/wiki/JSON#:~:text=JSON%20Schema%20specifies%20a%20JSON-based%20format).
+> Она определяет требования к данным JSON
+
+перевод [Она определяет требования к данным JSON…](https://en.wikipedia.org/wiki/JSON#:~:text=JSON%20Schema%20specifies%20a%20JSON-based%20format).
+
+У записи о поездке может быть обязательное поле «пассажиры». Если схема требует положительное целое число, значение 2 удовлетворяет требованию, а 2,5 и нуль не подходят. Все три числа сами по себе разрешены форматом JSON.
 
 
 <a id="reading-quote-4"></a>
@@ -655,11 +663,11 @@ Lookup не создаёт второго независимого owner.
 
 <a id="reading-source-1"></a>
 
-1. JSON — перевод [JSON, сокращение от JavaScript Object Notation, — открытый…](https://en.wikipedia.org/wiki/JSON#:~:text=JSON%20%28JavaScript%20Object%20Notation).
+1. JSON — перевод [понятный человеку текст для хранения и передачи объектов…](https://en.wikipedia.org/wiki/JSON#:~:text=JSON%20%28JavaScript%20Object%20Notation).
 
 <a id="reading-source-2"></a>
 
-2. JSON — перевод [JSON Schema задаёт основанный на JSON формат описания…](https://en.wikipedia.org/wiki/JSON#:~:text=JSON%20Schema%20specifies%20a%20JSON-based%20format).
+2. JSON — перевод [Она определяет требования к данным JSON…](https://en.wikipedia.org/wiki/JSON#:~:text=JSON%20Schema%20specifies%20a%20JSON-based%20format).
 
 <a id="reading-source-3"></a>
 

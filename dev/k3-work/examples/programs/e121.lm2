@@ -1,6 +1,6 @@
 include: "<stddef.h>"
 
-# e121: example 123 (LMX_semantics.en.md:3754)
+# e121: example 123 (LMX_semantics.en.md:3801)
 Library:
     x :int 10
     Reader:

@@ -1,6 +1,6 @@
 include: "<stddef.h>"
 
-# e073: example 73 (LMX_semantics.en.md:504)
+# e073: example 73 (LMX_semantics.en.md:519)
 Context:
     n :int
     return: int

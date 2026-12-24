@@ -58,6 +58,40 @@ The geometric area problem explains the historical word quadrature and its broad
 
 [finding a square with the same area as…](https://en.wikipedia.org/w/index.php?title=Numerical_integration&oldid=1388403696#mw-content-text).
 
+A rectangle with sides 2 and 8 has area 16. A square of equal area has side 4. The perimeters differ, 20 for the rectangle and 16 for the square.
+
+
+<a id="reading-quote-5"></a>
+
+> using the composite trapezoidal rule
+
+[using the…](https://numpy.org/doc/stable/reference/generated/numpy.trapezoid.html#:~:text=using%20the%20composite%20trapezoidal%20rule).
+
+The composite rule joins neighbouring points with straight lines and sums the trapezoid areas over all intervals. Start with a single interval.
+
+
+<a id="reading-example-offset-integration"></a>
+
+### What does one trapezoid measure?
+
+Over four seconds the speed rises steadily from 2 to 6 metres per second. Calculate the area under the speed graph.
+
+```lmx
+width :int 4
+leftHeight :int 2
+rightHeight :int 6
+return: width * (leftHeight + rightHeight) / 2
+```
+
+The average speed is 4 metres per second and the distance is 16 metres. For a curved graph the straight line between endpoints gives an estimate. [Intermediate values](../read.html?doc=html/reading/splines.en.md&lang=en#reading-content) help refine it.
+
+Full example: [reading\_offsets.lm2](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Freading_offsets.lm2&lang=en#line-47).
+
+<a id="reading-figure-7"></a>
+
+![Distance as the area under a graph](images/integration-7.en.svg)
+
+Time increases to the right and speed upwards. The rectangle contributes 8 metres. The triangle above it adds another 8.
 
 ## Refining where the shape changes
 
@@ -978,6 +1012,10 @@ Sources, translations and rights
 
 4. SciPy: fixed-order quadrature — [Compute a…](https://docs.scipy.org/doc/scipy/reference/generated/scipy.integrate.fixed_quad.html#scipy.integrate.fixed_quad).
 
+<a id="reading-source-5"></a>
+
+5. NumPy — trapezoid — [using the…](https://numpy.org/doc/stable/reference/generated/numpy.trapezoid.html#:~:text=using%20the%20composite%20trapezoidal%20rule).
+
 <details>
 <summary>Related materials (9)</summary>
 
@@ -999,5 +1037,7 @@ Wikipedia contributors: [Numerical integration — contributors and revision his
 SciPy developers: [SciPy: quad / QUADPACK](https://docs.scipy.org/doc/scipy/reference/generated/scipy.integrate.quad.html). [Source terms](https://docs.scipy.org/doc/scipy/reference/generated/scipy.integrate.quad.html).
 
 SciPy community: [SciPy: fixed-order quadrature](https://docs.scipy.org/doc/scipy/reference/generated/scipy.integrate.fixed_quad.html).
+
+NumPy Developers: [NumPy — trapezoid](https://numpy.org/doc/stable/reference/generated/numpy.trapezoid.html). [Source terms](https://numpy.org/doc/stable/license.html).
 
 This page's text, translations and illustrations were created for LMX and are available under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). When redistributing, credit this page, link the licence and identify your changes.

@@ -548,11 +548,13 @@ Repeating the initial state and evaluation order reproduces the value stream.
 
 <a id="reading-quote-1"></a>
 
-Algorithmic state explains why pseudorandom output can be reproduced exactly.
+For a given algorithm, what determines the sequence of pseudorandom numbers?
 
 > completely determined by an initial value or state
 
 [completely determined by an initial value or state…](https://en.wikipedia.org/w/index.php?title=Pseudorandom_number_generator&oldid=1383937854#mw-content-text).
+
+Let the next number be the [remainder](../read.html?doc=html/reading/big-integers.en.md&lang=en#reading-content) when 3x + 1 is divided by 8. Starting with x = 2 gives 7, 6, 3, 2. Once 2 reappears, the next four numbers are already known.
 
 
 ## Randomness does not mean equal counts
@@ -579,6 +581,39 @@ Reproducibility is useful when repeating a simulation or investigating a failed 
 
 [their speed in number generation and their reproducibility…](https://en.wikipedia.org/w/index.php?title=Pseudorandom_number_generator&oldid=1383937854#mw-content-text).
 
+Suppose a simulation fails at step 137. Save the generator’s initial state. With the same algorithm and the same sequence of calls, you can reproduce all the numbers that led to the failure.
+
+
+<a id="reading-quote-5"></a>
+
+> Return a randomly selected element
+
+[Return a…](https://docs.python.org/3/library/random.html#:~:text=Return%20a%20randomly%20selected%20element).
+
+The selection comes from a specified range. Write down the endpoints first. Starting at zero and stopping just before six gives six possible values.
+
+
+<a id="reading-example-offset-random-sampling"></a>
+
+### From an outcome index to a die face
+
+A generator chooses uniformly from 0 through 5 inclusive. The result is 4. Which face should be displayed?
+
+```lmx
+index :int 4
+firstFace :int 1
+return: index + firstFace
+```
+
+Show five. Adding one preserves equal probabilities because each face comes from exactly one index. The same shift converts [spreadsheet row numbers](../read.html?doc=html/reading/spreadsheets.en.md&lang=en#reading-content).
+
+Full example: [reading\_offsets.lm2](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Freading_offsets.lm2&lang=en#line-64).
+
+<a id="reading-figure-7"></a>
+
+![One index per face](images/random-sampling-7.en.svg)
+
+An index in the top row selects the face below. A six requires index 5. The number 6 itself is outside the index range.
 
 ## Six faces require the right range selection
 
@@ -1321,6 +1356,10 @@ Sources, translations and rights
 
 4. SciPy: Sobol sequences — [Sobol’ sequences…](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.qmc.Sobol.html#scipy.stats.qmc.Sobol).
 
+<a id="reading-source-5"></a>
+
+5. Python — randrange — [Return a…](https://docs.python.org/3/library/random.html#:~:text=Return%20a%20randomly%20selected%20element).
+
 <details>
 <summary>Related materials (516)</summary>
 
@@ -1849,5 +1888,7 @@ Wikipedia contributors: [Pseudorandom number generator — contributors and revi
 M. E. O’Neill: [PCG: bounded random values](https://www.pcg-random.org/using-pcg-c-basic.html). [Source terms](https://www.pcg-random.org/using-pcg-c-basic.html#pcg32_boundedrand_r).
 
 SciPy community: [SciPy: Sobol sequences](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.qmc.Sobol.html).
+
+Python Software Foundation: [Python — randrange](https://docs.python.org/3/library/random.html). [Source terms](https://docs.python.org/3/license.html).
 
 This page's text, translations and illustrations were created for LMX and are available under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). When redistributing, credit this page, link the licence and identify your changes.

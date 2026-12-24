@@ -435,9 +435,13 @@ IP address — числовой сетевой адрес. Его назнача
 
 <a id="reading-quote-1"></a>
 
-> Network socket — software structure внутри network node, служащая endpoint для отправки и получения данных через сеть. Структуру и свойства socket определяет API соответствующей networking architecture. Sockets создаются только на время жизни process приложения, исполняющегося в этом узле.
+Что представляет собой сетевой сокет?
 
-перевод [Network socket — software structure внутри network node…](https://en.wikipedia.org/wiki/Network_socket#:~:text=A%20network%20socket%20is%20a%20software%20structure).
+> конечная точка для отправки и получения данных по сети
+
+перевод [конечная точка для отправки и получения данных по…](https://en.wikipedia.org/wiki/Network_socket#:~:text=A%20network%20socket%20is%20a%20software%20structure).
+
+По одному соединению могут прийти несколько [сообщений](binary-messages.ru.md#reading-content). Если в заголовке записана длина содержимого, программа заранее знает, сколько байтов ей предстоит прочесть.
 
 
 <a id="reading-quote-4"></a>
@@ -469,9 +473,13 @@ UDP, User Datagram Protocol, передаёт отдельные datagrams, со
 
 <a id="reading-quote-2"></a>
 
-> Из-за стандартизации TCP/IP protocols при развитии Internet выражение network socket чаще всего используют в контексте Internet protocol suite; поэтому также говорят Internet socket. В этом контексте другие hosts определяют socket по socket address — 3-tuple из transport protocol, IP address и port number.
+Что указывают для одного конца сетевого соединения?
 
-перевод [Из-за стандартизации TCP/IP protocols при развитии Internet выражение…](https://en.wikipedia.org/wiki/Network_socket#:~:text=Because%20of%20the%20standardization%20of%20the%20TCP%2FIP%20protocols).
+> транспортный протокол, IP-адрес и номер порта
+
+перевод [транспортный протокол, IP-адрес и номер порта…](https://en.wikipedia.org/wiki/Network_socket#:~:text=Because%20of%20the%20standardization%20of%20the%20TCP%2FIP%20protocols).
+
+Один узел может принимать запросы на нескольких портах. IP-адрес во всех этих случаях тот же, а номера портов позволяют различать службы.
 
 
 <a id="reading-quote-3"></a>
@@ -1996,11 +2004,11 @@ net.enet\enet_peer_send(peer 0 packet)
 
 <a id="reading-source-1"></a>
 
-1. Network socket — перевод [Network socket — software structure внутри network node…](https://en.wikipedia.org/wiki/Network_socket#:~:text=A%20network%20socket%20is%20a%20software%20structure).
+1. Network socket — перевод [конечная точка для отправки и получения данных по…](https://en.wikipedia.org/wiki/Network_socket#:~:text=A%20network%20socket%20is%20a%20software%20structure).
 
 <a id="reading-source-2"></a>
 
-2. Network socket — перевод [Из-за стандартизации TCP/IP protocols при развитии Internet выражение…](https://en.wikipedia.org/wiki/Network_socket#:~:text=Because%20of%20the%20standardization%20of%20the%20TCP%2FIP%20protocols).
+2. Network socket — перевод [транспортный протокол, IP-адрес и номер порта…](https://en.wikipedia.org/wiki/Network_socket#:~:text=Because%20of%20the%20standardization%20of%20the%20TCP%2FIP%20protocols).
 
 <a id="reading-source-3"></a>
 

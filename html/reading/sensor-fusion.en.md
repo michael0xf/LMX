@@ -254,11 +254,13 @@ Different information sources contribute to a shared state estimate.
 
 <a id="reading-quote-1"></a>
 
-A measurement begins by relating a physical stimulus to a usable signal.
+What does a sensor do in a measurement system?
 
 > receives and responds to a signal or stimulus
 
 [receives and responds to a signal or stimulus…](https://en.wikipedia.org/w/index.php?title=Sensor&oldid=1391133066#mw-content-text).
+
+Two thermometers read 20 °C and 23 °C. Calibration showed that the second reads 2 °C high. Correcting it leaves 20 °C and 21 °C. Their equally weighted [mean](../read.html?doc=html/reading/filters.en.md&lang=en#reading-example-measure-filters) is 20.5 °C.
 
 
 ## A model predicts and a measurement corrects

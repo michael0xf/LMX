@@ -1,6 +1,6 @@
 include: "<stddef.h>"
 
-# e099: example 101 (LMX_semantics.en.md:1962)
+# e099: example 101 (LMX_semantics.en.md:2001)
 ArrayCopyProbe:
     return: @
     run:

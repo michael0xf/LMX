@@ -40,11 +40,13 @@ Grouping changes while the original bits are preserved; padding concerns an inco
 
 <a id="reading-quote-1"></a>
 
-The representation changes to fit a text transport while preserving the original byte values.
+When is this encoding useful?
 
 > a communication channel that only supports text
 
 [a communication channel that only supports text…](https://en.wikipedia.org/wiki/Base64#:~:text=Base64%20is%20a%20binary-to-text%20encoding).
+
+A small [image](../read.html?doc=html/reading/pixels.en.md&lang=en#reading-content) may have zero bytes near the start. A [JSON](../read.html?doc=html/reading/json.en.md&lang=en#reading-content) text field can carry a Base64 representation. The reader decodes the string before handing the recovered bytes to the image loader.
 
 
 ## Why the result is longer
@@ -74,6 +76,8 @@ Text compatibility adds storage overhead rather than compressing the payload or 
 > Base64 encoding increases the size by 33%
 
 [Base64 encoding increases the size by 33%…](https://en.wikipedia.org/wiki/Base64#:~:text=When%20comparing%20the%20original%20data%20to%20the%20resulting%20encoded%20data).
+
+This approximation is useful for long messages. Three bytes yield four characters. One input byte also produces four characters with padding, two of them `=`.
 
 
 <a id="reading-example-measure-base64"></a>

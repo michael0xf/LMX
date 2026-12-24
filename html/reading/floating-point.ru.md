@@ -422,9 +422,13 @@ Significand — значащая часть, например 1.25; exponent —
 
 <a id="reading-quote-1"></a>
 
-> В вычислениях floating-point arithmetic — арифметика над подмножествами real numbers, образованными significand: последовательностью фиксированного числа цифр со знаком в некотором основании, умноженной на целую степень этого основания. Числа такой формы называются floating-point numbers.
+Как в определении числа с плавающей точкой описана значащая часть при заданном основании системы счисления?
 
-перевод [В вычислениях floating-point arithmetic — арифметика над подмножествами…](https://en.wikipedia.org/w/index.php?title=Floating-point_arithmetic&oldid=1389092432#mw-content-text).
+> умноженная на целую степень этого основания
+
+перевод [умноженная на целую степень этого основания…](https://en.wikipedia.org/w/index.php?title=Floating-point_arithmetic&oldid=1389092432#mw-content-text).
+
+В десятичной записи 3,75 × 10² = 375, а 3,75 × 10⁻² = 0,0375. Значащая часть осталась прежней. Изменился только [показатель степени](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru#reading-content).
 
 
 ## Как результат попадает между отметками
@@ -449,9 +453,13 @@ Rounding — округление — выбирает представимое 
 
 <a id="reading-quote-2"></a>
 
-> Floating-point operations, например сложение и деление, приближают соответствующие операции над real numbers: результат, который сам не является floating-point number, округляется к ближайшему представимому числу. Например, в арифметике с пятью десятичными цифрами сумма 12.345 + 1.0001 = 13.3451 может округляться до 13.345.
+Какую дополнительную операцию приходится выполнять при вычислениях с ограниченной точностью?
 
-перевод [Floating-point operations, например сложение и деление, приближают соответствующие…](https://en.wikipedia.org/w/index.php?title=Floating-point_arithmetic&oldid=1389092432#mw-content-text).
+> округление любого результата, который сам не является числом с плавающей точкой
+
+перевод [округление любого результата, который сам не является числом…](https://en.wikipedia.org/w/index.php?title=Floating-point_arithmetic&oldid=1389092432#mw-content-text).
+
+Ограничимся пятью значащими десятичными цифрами. Слагаемые 12,345 и 1,0001 помещаются целиком. В сумме 13,3451 уже шесть цифр. При округлении до ближайшего значения останется 13,345.
 
 
 <a id="reading-quote-3"></a>
@@ -2716,11 +2724,11 @@ Decimal context сохраняет сумму 0.10 + 0.20 как 0.30.
 
 <a id="reading-source-1"></a>
 
-1. Floating-point arithmetic — перевод [В вычислениях floating-point arithmetic — арифметика над подмножествами…](https://en.wikipedia.org/w/index.php?title=Floating-point_arithmetic&oldid=1389092432#mw-content-text).
+1. Floating-point arithmetic — перевод [умноженная на целую степень этого основания…](https://en.wikipedia.org/w/index.php?title=Floating-point_arithmetic&oldid=1389092432#mw-content-text).
 
 <a id="reading-source-2"></a>
 
-2. Floating-point arithmetic — перевод [Floating-point operations, например сложение и деление, приближают соответствующие…](https://en.wikipedia.org/w/index.php?title=Floating-point_arithmetic&oldid=1389092432#mw-content-text).
+2. Floating-point arithmetic — перевод [округление любого результата, который сам не является числом…](https://en.wikipedia.org/w/index.php?title=Floating-point_arithmetic&oldid=1389092432#mw-content-text).
 
 <a id="reading-source-3"></a>
 

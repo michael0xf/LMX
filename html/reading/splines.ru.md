@@ -60,9 +60,13 @@ Control points заданы координатами, поэтому [transforma
 
 <a id="reading-quote-1"></a>
 
-> Она строится из частей, соединяющихся в knots; непрерывность функции и её derivatives зависит от того, сколько раз повторяется каждый knot, то есть от его multiplicity. Любая spline function определённой степени единственным образом выражается как linear combination B-splines той же степени на тех же knots, что делает их универсальными для математического моделирования. Особый вид, cardinal B-splines, использует равноотстоящие knots.
+Что проверяют в узле, где соединяются две части сплайна?
 
-перевод [Она строится из частей, соединяющихся в knots; непрерывность…](https://en.wikipedia.org/w/index.php?title=B-spline&oldid=1383141232#mw-content-text).
+> непрерывность функции и её производных
+
+перевод [непрерывность функции и её производных…](https://en.wikipedia.org/w/index.php?title=B-spline&oldid=1383141232#mw-content-text).
+
+Соединим прямые y = x слева от нуля и y = 2x справа. Обе проходят через начало координат. Слева [наклон](../read.html?doc=html/reading/differential-equations.ru.md&lang=ru#reading-content) равен 1, справа 2. Разрыва нет, но в точке стыка виден угол.
 
 
 <a id="reading-quote-4"></a>
@@ -96,9 +100,13 @@ Arc length можно получить через [integration — накопл�
 
 <a id="reading-quote-2"></a>
 
-> B-splines широко применяются в computer-aided design (CAD) и computer graphics, где они задают curves и surfaces через набор control points, а также в data analysis, например для curve fitting и numerical differentiation экспериментальных данных.
+Что задают B-сплайны в задачах проектирования?
 
-перевод [B-splines широко применяются в computer-aided design (CAD) и…](https://en.wikipedia.org/w/index.php?title=B-spline&oldid=1383141232#mw-content-text).
+> кривые и поверхности с помощью набора контрольных точек
+
+перевод [кривые и поверхности с помощью набора контрольных точек…](https://en.wikipedia.org/w/index.php?title=B-spline&oldid=1383141232#mw-content-text).
+
+Зададим один квадратичный сегмент Безье точками (0, 0), (1, 2) и (2, 0). При параметре ½ их веса равны ¼, ½ и ¼. На кривой получится точка (1, 1). Средняя контрольная точка лежит на единицу выше.
 
 
 <a id="reading-example-splines-lmx-1"></a>
@@ -390,11 +398,11 @@ Lerp переносит долю 0.15625 на отрезок от 10 до 30 и 
 
 <a id="reading-source-1"></a>
 
-1. B-spline — перевод [Она строится из частей, соединяющихся в knots; непрерывность…](https://en.wikipedia.org/w/index.php?title=B-spline&oldid=1383141232#mw-content-text).
+1. B-spline — перевод [непрерывность функции и её производных…](https://en.wikipedia.org/w/index.php?title=B-spline&oldid=1383141232#mw-content-text).
 
 <a id="reading-source-2"></a>
 
-2. B-spline — перевод [B-splines широко применяются в computer-aided design (CAD) и…](https://en.wikipedia.org/w/index.php?title=B-spline&oldid=1383141232#mw-content-text).
+2. B-spline — перевод [кривые и поверхности с помощью набора контрольных точек…](https://en.wikipedia.org/w/index.php?title=B-spline&oldid=1383141232#mw-content-text).
 
 <a id="reading-source-3"></a>
 

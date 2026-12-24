@@ -258,11 +258,13 @@ Partitioning lets a query search regions before individual objects.
 
 <a id="reading-quote-1"></a>
 
-A global grid assigns locations to discrete regions, giving spatial queries manageable units.
+What do the cells of a global grid form together?
 
 > a mosaic that covers the entire Earth's surface
 
 [a mosaic that covers the entire Earth's surface…](https://en.wikipedia.org/w/index.php?title=Discrete_global_grid&oldid=1386029637#mw-content-text).
+
+On a flat [map](../read.html?doc=html/reading/geodata.en.md&lang=en#reading-content), put a cell boundary at 100 m. Points at 99 m and 101 m are only two metres apart. A search within three metres of the first point must include the neighbouring cell.
 
 
 <a id="reading-quote-2"></a>
@@ -272,6 +274,8 @@ Recursive subdivision supplies related levels of spatial detail.
 > progressively finer resolution
 
 [progressively finer resolution…](https://en.wikipedia.org/w/index.php?title=Discrete_global_grid&oldid=1386029637#mw-content-text).
+
+Split an 80 m square into four equal squares, then split each of those into four. The result is 16 cells with 20 m sides. The same principle applies to successive levels of detail on a [tiled map](../read.html?doc=html/reading/tilemaps.en.md&lang=en#reading-content).
 
 
 ## Grouping nearby objects

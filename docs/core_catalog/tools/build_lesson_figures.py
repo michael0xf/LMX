@@ -492,6 +492,196 @@ def semantic_figures(add, tr):
              [tr('Проход', 'Pass'), 1, 2, '–']], step=181, colors=[[3, 2, 2, 1]]*3)
 
 
+def book_scenes(add):
+    def new(key, title, alt):
+        return add(BOOK, key, title, alt)
+
+    d = new('alarm', 'Когда будить Мануала',
+            'С отступом Мануала будят только при незакрытом кране. Без отступа его будят в обоих случаях.')
+    rows(d, [['Кран', 'С отступом', 'Без отступа'],
+             ['Закрыт', 'Спит', 'Разбудить'], ['Открыт', 'Разбудить', 'Разбудить']],
+         colors=[[3]*3, [0, 2, 1], [0, 1, 1]], step=234)
+
+    d = new('fan', 'Одна клавиша, две записи',
+            'После переключения на английский знак вытяжки печатает F. После паузы снова получается знак вытяжки.')
+    for i, (when, what) in enumerate([('После 0 и 1', 'F'), ('После паузы', 'Вытяжка')]):
+        y = i*118
+        d.label_box(0, y, 265, 89, when, COLORS[0])
+        d.label_box(348, y, 185, 89, 'Вытяжка', COLORS[3])
+        d.label_box(618, y, 188, 89, what, COLORS[2-i])
+        for x in (275, 543):
+            d.line(x, y+44, x+62, y+44, arrow=True)
+
+    d = new('quartz', 'Что осталось в диспетчерской',
+            'На кварце обеих машин одинаковый исходный словарь. Переписка землян с первой машиной сохранилась на её диске.')
+    rows(d, [['Компьютер', 'Кварц', 'Уроки землян'],
+             ['На базе', '1 ТБ', 'На диске'], ['Перевозной', '1 ТБ', 'Нет']],
+         step=249, colors=[[3]*3, [0, 2, 1], [0, 2, None]])
+
+    d = new('clock', 'Две дороги к одним часам',
+            'Два места в программе ведут к одним часам. У часов один циферблат и одна пара стрелок.')
+    for i in range(2):
+        y = i*186
+        d.label_box(0, y, 227, 90, f'Место {i+1}', COLORS[i])
+        d.line(236, y+45, 422, 100+i*76, arrow=True)
+    d.circle(561, 138, 129, BLANK)
+    for tick in range(12):
+        a = math.radians(30*tick)
+        d.line(561+104*math.cos(a), 138+104*math.sin(a),
+               561+118*math.cos(a), 138+118*math.sin(a), width=4)
+    d.line(561, 138, 561, 42, width=6, color=BLUE)
+    d.line(561, 138, 615, 107, width=9, color=BLUE)
+    d.circle(561, 138, 7, COLORS[1], width=3)
+
+    d = new('rectangle', 'Когда присвоили восьмёрку',
+            'Слева длина изменилась после первого вызова. Справа длины 4, 8, 4, 8 дают замкнутый прямоугольник.')
+    for i, lengths in enumerate(((4, 8, 8, 8), (4, 8, 4, 8))):
+        x = [0, 475][i]
+        n = [8, 4][i]
+        grid(d, x, 0, n, 8, 39)
+        draw_walk(d, x+[156, 0][i], 0, [(v, 90) for v in lengths], 39, marker=False)
+        d.text(x+n*19.5, 380, '  '.join(map(str, lengths)), width=237)
+
+    d = new('three', 'Три шага по четыре клетки',
+            'Три поворота по 90° оставляют разрыв. При поворотах по 120° перо возвращается в исходное положение.')
+    for i, turn in enumerate((90, 120)):
+        x = i*406
+        grid(d, x, 0, 4, 4, 70)
+        draw_walk(d, x, 0, [(4, turn)]*3, 70, ORANGE if i else BLUE)
+        d.text(x+140, 358, f'3 × {turn}°', width=252)
+
+    d = new('check', 'Последнее условие ShapeCheck',
+            'При положительной длине и допустимых углах программа принимает 4 × 90° и 3 × 120°. Для 3 × 90° она возвращает 0.')
+    rows(d, [['Сторон', 'Поворот', 'Всего', 'Ответ'],
+             *[[n, f'{a}°', f'{n*a}°', int(n*a == 360)] for n, a in ((4, 90), (3, 90), (3, 120))]],
+         step=190, colors=[[3]*4, [0, 0, 2, 2], [0, 0, 1, 1], [0, 0, 2, 2]])
+
+    d = new('twopens', 'Одно поручение разным перьям',
+            'Оба пера проходят по четыре клетки и поворачивают вправо. Начальные положения и направления у них разные.')
+    grid(d, 0, 0, 9, 5, 62)
+    draw_walk(d, 0, 0, [(4, 90)], 62)
+    draw_walk(d, 496, 62, [(0, 90), (4, 90)], 62, ORANGE)
+    d.text(279, 386, 'walk(4.0 90)', width=378)
+
+    d = new('diff', 'Разность двух направлений',
+            'При переходе с 90° на 90° перо идёт прямо. С 90° на 180° оно поворачивает ещё на 90°.')
+    formulas(d, [('90° → 90°', '90° − 90°', '0°'), ('90° → 180°', '180° − 90°', '90°')])
+
+    d = new('buffer', 'Что видно во время перерисовки',
+            'Пока в памяти собирается второй кадр с новым отрезком, на экране остаётся первый. При показе меняется весь кадр.')
+    for i, (label, n) in enumerate([('На экране', 1), ('В памяти', 2), ('После показа', 2)]):
+        x = i*292
+        d.text(x+111, -42, label, width=264)
+        d.rect(x, 0, 222, 152, BLANK, radius=4, width=3)
+        draw_walk(d, x+41, 42, [(1, 0)]*n, 54)
+    d.line(524, 76, 573, 76, arrow=True, width=5)
+
+    d = new('retire', 'Что осталось после finish',
+            'Обнуляются owner и awaitingPaint. Перо и число сделанных шагов сохраняются, поэтому рисунок можно вывести снова.')
+    rows(d, [['Поле', 'До', 'После'], ['owner', 'Адрес', '0'], ['awaitingPaint', '1', '0'],
+             ['drawn', 'n', 'n'], ['pen', 'Адрес пера', 'Адрес пера']],
+         colors=[[3]*3, [0, 1, None], [0, 1, None], [0, 2, 2], [0, 2, 2]], step=256)
+
+    d = new('bandwidth', 'Сколько бит надо передать',
+            'В кадре 73 728 точек по 24 бита. При 32 кадрах в секунду получается 56 623 104 бита за секунду.')
+    pixels = 384 * 192
+    bits = pixels * 24
+    def number(n):
+        return f'{n:,}'.replace(',', ' ')
+    rows(d, [['Точек в кадре', '384 × 192', number(pixels)],
+             ['Бит в кадре', number(pixels)+' × 24', number(bits)],
+             ['Бит за секунду', number(bits)+' × 32', number(bits*32)]],
+         step=296, colors=[[3, 0, 1], [3, 1, 2], [3, 2, 0]])
+
+    d = new('lag', 'У Рыжего задержка на один кадр',
+            'При 64, 128 и 192 шагах Синего у Рыжего 63, 127 и 191 шаг. До конца очередного треугольника ему остаётся 33, 17 и 1 шаг.')
+    rows(d, [['Синий', 'Рыжий', 'До конца треугольника'],
+             *[[i, i-1, (1-i) % 48] for i in (64, 128, 192)]], step=257, row_height=108,
+         colors=[[0, 1, 3]]+[[0, 1, 2]]*3)
+
+def reference_scenes(add, tr):
+    def pair(page, key, title, alt):
+        return add(page, key, tr(*title), tr(*alt))
+
+    d = pair('operators/basic', 'price', ('Выбор цены', 'Selecting a price'),
+             ('При member = 1 берётся 2, при member = 0 берётся 10.',
+              'With member = 1 the result is 2. With member = 0 it is 10.'))
+    formulas(d, [('member = 1', '1 ? 2 : 10', 2), ('member = 0', '0 ? 2 : 10', 10)])
+    d = pair('operators/basic', 'guard', ('Когда выполняется деление', 'When division takes place'),
+             ('При d = 0 деление пропускается. При d = 3 частное равно 4, при d = 6 оно равно 2.',
+              'A zero divisor skips division. For 3 and 6 the quotients are 4 and 2.'))
+    rows(d, [['d', 'd ≠ 0', '12 / d', tr('Ответ', 'Result')],
+             [0, 0, '—', 0], [3, 1, 4, 1], [6, 1, 2, 0]], step=164,
+         colors=[[3]*4, [0, 1, None, 1], [0, 2, 2, 2], [0, 2, 1, 1]])
+    d = pair('operators/pattern', 'match', ('Где цифры занимают всю строку?', 'Which string contains only digits?'),
+             ('Поиск находит 7 в первых двух строках. Вся строка совпадает только во втором случае.',
+              'The first two strings both contain a 7. Only the second matches in full.'))
+    no, yes = tr('Нет', 'No'), tr('Да', 'Yes')
+    rows(d, [[tr('Текст', 'Text'), tr('Найдено', 'Found'), tr('Вся строка', 'Full match')],
+             ['7x', '7', no], ['7', '7', yes], ['x', '—', no]],
+         colors=[[3]*3, [0, 2, 1], [0, 2, 2], [0, None, 1]], step=230)
+    d = pair('operators/sys', 'read', ('Нуль и отсутствие поля', 'Zero and a missing field'),
+             ('Если count найден, сохраняется его значение, в том числе нуль. Только при отсутствии поля берётся 42.',
+              'A present count keeps its value, even zero. Only a missing field yields 42.'))
+    rows(d, [['count', 'present', tr('Ответ', 'Result')], [0, 1, 0], [7, 1, 7], ['—', 0, 42]],
+         step=197, colors=[[3]*3, [0, 2, 0], [0, 2, 0], [None, 1, 1]])
+
+    d = pair(SEM, 'labels', ('Имена и позиции параметров', 'Parameter names and positions'),
+             ('Имена count и text выбирают позиции 1 и 2. Метод видит n = 3 и s = "x".',
+              'The names count and text select positions 1 and 2. The method sees n = 3 and s = "x".'))
+    for i, (given, pos, local) in enumerate([('text := "x"', 2, 's = "x"'), ('count := 3', 1, 'n = 3')]):
+        y, target = 152*i, 152*(pos-1)
+        d.label_box(0, y, 223, 84, given, COLORS[i])
+        d.line(235, y+42, 412, target+42, arrow=True, color=[BLUE, ORANGE][i])
+        d.label_box(423, target, 87, 84, pos, COLORS[i])
+        d.line(519, target+42, 594, target+42, arrow=True)
+        d.label_box(605, target, 162, 84, local, COLORS[i])
+
+    d = pair(SEM, 'scrambled', ('Запись через view', 'Writing through view'),
+             ('В модели x идёт первым. В Scrambled меняется последнее поле x с 4 на 9. Значения 7 и 91 сохраняются.',
+              'The model starts with x. In Scrambled the last field x changes from 4 to 9. The values 7 and 91 stay put.'))
+    rows(d, [['Scrambled', 'y', 'extra', 'x'], [tr('До', 'Before'), 7, 91, 4],
+             [tr('После', 'After'), 7, 91, 9]], step=196,
+         colors=[[3, 2, None, 1], [3, 2, None, 1], [3, 2, None, 0]])
+    d.text(390, 339, '47 × 100 + 9 × 10 + 7 = 4797', width=690)
+
+    d = pair(SEM, 'conditional', ('Какая ветвь вычисляется?', 'Which branch is evaluated?'),
+             ('Условие равно единице. Результат равен 42. Вызова fail нет.',
+              'The condition is one. The result is 42. No call to fail takes place.'))
+    d.label_box(0, 75, 127, 91, '1', COLORS[0])
+    for i, (name, caption) in enumerate([('42', tr('Ответ 42', 'Result 42')),
+                                         ('Unselected\\fail()', tr('Пропуск', 'Skipped'))]):
+        d.line(138, 120, 251, 45+150*i, arrow=i == 0, dash=i == 1)
+        d.label_box(262, 150*i, 288, 90, name, COLORS[2] if not i else BLANK)
+        d.text(690, 150*i+46, caption, width=235, middle=True)
+
+    d = pair(GUIDE, 'overlap', ('Сдвиг вправо на одно место', 'Shifting right by one position'),
+             ('Из исходного массива берутся сразу четыре значения. Они попадают в позиции с 1 по 4.',
+              'Four values from the original array are written to positions 1 through 4.'))
+    for i in range(5):
+        for y, value in [(0, i), (197, max(0, i-1))]:
+            used = i < 4 if y == 0 else i > 0
+            d.label_box(i*139, y, 114, 85, value, COLORS[value] if used else BLANK)
+        if i < 4:
+            d.line(i*139+58, 94, (i+1)*139+58, 187, arrow=True)
+
+    d = pair(GUIDE, 'fill', ('Заполнение среза', 'Filling a slice'),
+             ('Значение 7 занимает три позиции. Затем только средний элемент меняется на 8.',
+              'The value 7 fills three positions. A second write changes only the middle value to 8.'))
+    rows(d, [[tr('Начало', 'Start'), 3, 4, 5], [tr('Срез', 'Slice'), 7, 7, 7], ['[1]', 7, 8, 7]],
+         step=157, colors=[[3, 0, 0, 0], [3, 2, 2, 2], [3, 2, 1, 2]])
+
+    d = pair(GUIDE, 'occurrence', ('Три позиции и два объекта', 'Three positions, two objects'),
+             ('В позициях 0 и 2 стоит ссылка на Item. Позиция 1 ссылается на Other. Значение обоих полей равно 7.',
+              'Positions 0 and 2 refer to Item. Position 1 refers to Other. Both fields hold 7.'))
+    for i in range(3):
+        y, k = 118*i, i % 2
+        d.label_box(0, y, 171, 80, f'fields[{i}]', COLORS[k])
+        d.line(182, y+40, 442, (50, 250, 96)[i], arrow=True, color=[BLUE, ORANGE][k])
+    for i, obj in enumerate(['Item', 'Other']):
+        d.label_box(454, 25+i*173, 297, 98, obj+'\\value = 7', COLORS[i])
+
+
 def illustrations():
     for lang in ('ru', 'en'):
         pages = {}
@@ -512,12 +702,17 @@ def illustrations():
 
         if lang == 'ru':
             book_figures(add)
+            book_scenes(add)
         operator_figures(add, tr)
         semantic_figures(add, tr)
+        reference_scenes(add, tr)
         for name, (page, drawing) in pages.items():
             document = HTML / (page+'.'+lang+'.md')
             prefix = '../' if '/' in page else ''
-            reference = f'![{drawing.description}]({prefix}figures/{name})'
+            # Escape an empty pair in e.g. [](3)int only in Markdown.
+            # In the SVG title the LMX type must keep its original spelling.
+            alt = drawing.description.replace('[](', r'\[\](')
+            reference = f'![{alt}]({prefix}figures/{name})'
             yield document, DEST/name, reference, drawing
 
 

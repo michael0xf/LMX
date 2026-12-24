@@ -90,7 +90,7 @@
 
 Array — упорядоченный набор элементов — может иметь несколько dimensions, осей: время, высоту, широту и долготу. Координаты выбирают наблюдение по этим осям. Metadata — сведения о самих данных — описывают units, единицы величин, происхождение и missing values, отсутствующие измерения.
 
-HDF5 и netCDF — форматы и libraries для хранения подобных наборов. HDF5 объединяет datasets в groups, именованные группы, и позволяет прикреплять attributes, именованные описания. Формат хранит структуру, а автор набора всё равно должен сообщить, что означает каждая ось. [Описание HDF5 dataset](https://support.hdfgroup.org/documentation/hdf5/latest/_h5_d__u_g.html). Цитата ниже относится к семейству HDF в целом и упоминает `vgroups`, способ группировки в прежнем формате; для HDF5 здесь используется термин groups.
+HDF5 и netCDF — форматы и libraries для хранения подобных наборов. HDF5 объединяет datasets в groups, именованные группы, и позволяет прикреплять attributes, именованные описания. Формат хранит структуру, а автор набора всё равно должен сообщить, что означает каждая ось. [Описание HDF5 dataset](https://support.hdfgroup.org/documentation/hdf5/latest/_h5_d__u_g.html). Например, в одной группе удобно хранить данные одного прибора и сведения о его настройке.
 
 <a id="reading-connection-spreadsheets"></a>
 
@@ -116,10 +116,43 @@ HDF5 и netCDF — форматы и libraries для хранения подо�
 
 <a id="reading-quote-1"></a>
 
-> HDF является self-describing: приложение может интерпретировать структуру и содержимое файла без внешних сведений. Один HDF file способен содержать смесь связанных объектов, доступных как группой, так и по отдельности. Пользователи могут создавать собственные grouping structures, называемые vgroups.
+> В одном файле HDF могут храниться разные связанные объекты
 
-перевод [HDF является self-describing: приложение может интерпретировать структуру и…](https://en.wikipedia.org/wiki/Hierarchical_Data_Format#:~:text=HDF%20is%20self-describing%2C%20allowing%20an%20application%20to%20interpret).
+перевод [В одном файле HDF могут храниться разные связанные…](https://en.wikipedia.org/wiki/Hierarchical_Data_Format#:~:text=HDF%20is%20self-describing%2C%20allowing%20an%20application%20to%20interpret).
 
+У снимка с орбиты можно хранить рядом матрицу [яркостей](../read.html?doc=html/reading/pixels.ru.md&lang=ru#reading-content) и таблицу времени съёмки каждой строки. Если строки пронумерованы одинаково, к любому измерению удастся подобрать его время.
+
+
+<a id="reading-quote-4"></a>
+
+> шаги в байтах по каждому измерению
+
+перевод [шаги в…](https://numpy.org/doc/stable/reference/generated/numpy.ndarray.strides.html#:~:text=bytes%20to%20step%20in%20each%20dimension).
+
+Для каждой оси можно задать отдельный шаг, stride. Два шага вместе с начальными координатами позволяют найти любой элемент прямоугольного слоя.
+
+
+<a id="reading-example-offset-scientific-arrays"></a>
+
+### Где лежит последнее измерение слоя?
+
+В одном слое две строки по три измерения. Каждое занимает четыре байта. Строки записаны подряд, без промежутков. Ищем вторую строку и третий столбец.
+
+```lmx
+rowStep :int 12
+columnStep :int 4
+return: rowStep + 2 * columnStep
+```
+
+Начало второй строки отстоит от начала слоя на 12 байтов, до третьего столбца ещё 8. Последнее значение занимает байты 20–23. У [изображения с выравниванием](../read.html?doc=html/reading/pixels.ru.md&lang=ru#reading-content) шаг строки может быть больше.
+
+Полный пример: [reading\_offsets.lm2](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Freading_offsets.lm2&lang=ru#line-29).
+
+<a id="reading-figure-7"></a>
+
+![Смещения в слое 2 × 3](images/scientific-arrays-7.ru.svg)
+
+В клетке записано смещение первого байта измерения. Переход вправо прибавляет 4, переход вниз прибавляет 12.
 
 ## Зачем делить большой массив на блоки
 
@@ -143,9 +176,11 @@ Chunking разбивает dataset на chunks, части, которые хр
 
 <a id="reading-quote-2"></a>
 
-> В результате получается иерархический data format, похожий на filesystem. К ресурсам HDF5 file можно обращаться с помощью POSIX-подобного синтаксиса `/path/to/resource`. Metadata хранится как определённые пользователем именованные attributes, прикреплённые к groups и datasets. Более сложные storage APIs для images и tables можно строить на datasets, groups и attributes.
+> Метаданные хранятся в виде именованных атрибутов, которые задаёт пользователь
 
-перевод [В результате получается иерархический data format, похожий на…](https://en.wikipedia.org/wiki/Hierarchical_Data_Format#:~:text=This%20results%20in%20a%20truly%20hierarchical%2C%20filesystem-like%20data%20format.).
+перевод [Метаданные хранятся в виде именованных атрибутов, которые задаёт…](https://en.wikipedia.org/wiki/Hierarchical_Data_Format#:~:text=This%20results%20in%20a%20truly%20hierarchical%2C%20filesystem-like%20data%20format.).
+
+Например, у массива температур может быть атрибут `units`. Без него число 18 нельзя однозначно истолковать как 18 градусов Цельсия.
 
 
 ## Отсутствие значения — тоже информация
@@ -5513,15 +5548,19 @@ document.netcdf\nc_close(file_id)
 
 <a id="reading-source-1"></a>
 
-1. Hierarchical Data Format — перевод [HDF является self-describing: приложение может интерпретировать структуру и…](https://en.wikipedia.org/wiki/Hierarchical_Data_Format#:~:text=HDF%20is%20self-describing%2C%20allowing%20an%20application%20to%20interpret).
+1. Hierarchical Data Format — перевод [В одном файле HDF могут храниться разные связанные…](https://en.wikipedia.org/wiki/Hierarchical_Data_Format#:~:text=HDF%20is%20self-describing%2C%20allowing%20an%20application%20to%20interpret).
 
 <a id="reading-source-2"></a>
 
-2. Hierarchical Data Format — перевод [В результате получается иерархический data format, похожий на…](https://en.wikipedia.org/wiki/Hierarchical_Data_Format#:~:text=This%20results%20in%20a%20truly%20hierarchical%2C%20filesystem-like%20data%20format.).
+2. Hierarchical Data Format — перевод [Метаданные хранятся в виде именованных атрибутов, которые задаёт…](https://en.wikipedia.org/wiki/Hierarchical_Data_Format#:~:text=This%20results%20in%20a%20truly%20hierarchical%2C%20filesystem-like%20data%20format.).
 
 <a id="reading-source-3"></a>
 
 3. netCDF-C — Variables — перевод [Variables хранят многомерные arrays данных…](https://docs.unidata.ucar.edu/netcdf-c/current/group__variables.html#:~:text=Variables%20hold%20multi-dimensional%20arrays%20of%20data.).
+
+<a id="reading-source-4"></a>
+
+4. NumPy — ndarray.strides — перевод [шаги в…](https://numpy.org/doc/stable/reference/generated/numpy.ndarray.strides.html#:~:text=bytes%20to%20step%20in%20each%20dimension).
 
 <details>
 <summary>Связанные материалы (17)</summary>
@@ -5550,5 +5589,7 @@ document.netcdf\nc_close(file_id)
 Wikipedia contributors: [Hierarchical Data Format — авторы и история изменений](https://en.wikipedia.org/wiki/Hierarchical_Data_Format?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 Unidata netCDF contributors: [netCDF-C — Variables](https://docs.unidata.ucar.edu/netcdf-c/current/group__variables.html). [Условия источника](https://docs.unidata.ucar.edu/netcdf-c/current/group__variables.html).
+
+NumPy Developers: [NumPy — ndarray.strides](https://numpy.org/doc/stable/reference/generated/numpy.ndarray.strides.html). [Условия источника](https://numpy.org/doc/stable/license.html).
 
 текст, переводы и рисунки этой страницы созданы для проекта LMX и доступны по [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). При распространении указывайте эту страницу, лицензию и собственные изменения.

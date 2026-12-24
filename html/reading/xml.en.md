@@ -77,11 +77,13 @@ A node has a position in the tree; its name and attributes help interpret the co
 
 <a id="reading-quote-1"></a>
 
-XML provides a shared structural notation whose rules are specified independently of an individual application.
+Why describe the structure of a document?
 
 > for storing, transmitting, and reconstructing data
 
 [for storing, transmitting, and reconstructing data…](https://en.wikipedia.org/wiki/XML#:~:text=Extensible%20Markup%20Language%20%28XML%29%20is%20a%20markup%20language).
+
+Each item on an invoice has its own price. Restoring the nested elements tells the recipient which price belongs to which item. A [spreadsheet](../read.html?doc=html/reading/spreadsheets.en.md&lang=en#reading-content) typically conveys the same relationship by placing both in one row.
 
 
 ## Keep a tree or follow events
@@ -113,6 +115,8 @@ The document structure and a schema add distinct layers: labelled content and ru
 > XML labels, categorizes, and structurally organizes information.
 
 [XML labels, categorizes, and structurally organizes information…](https://en.wikipedia.org/wiki/XML#:~:text=As%20a%20markup%20language%2C%20XML%20labels).
+
+A timetable can contain two identical times, 12:30. One marks the arrival of the first train and the other the departure of the second. The element name tells us what happened and its position in the tree identifies the train.
 
 
 ## Well-formed syntax and a valid document

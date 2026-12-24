@@ -254,9 +254,13 @@ Sensor — устройство, превращающее физическое �
 
 <a id="reading-quote-1"></a>
 
-> Sensor часто определяют как устройство, которое получает signal или stimulus и реагирует на него. Stimulus — измеряемая величина, свойство или состояние, которое обнаруживается и преобразуется в electrical signal.
+Какую роль в измерительной системе играет датчик?
 
-перевод [Sensor часто определяют как устройство, которое получает signal…](https://en.wikipedia.org/w/index.php?title=Sensor&oldid=1391133066#mw-content-text).
+> воспринимает сигнал или внешнее воздействие и реагирует на него
+
+перевод [воспринимает сигнал или внешнее воздействие и реагирует на…](https://en.wikipedia.org/w/index.php?title=Sensor&oldid=1391133066#mw-content-text).
+
+Один термометр показывает 20 °C, другой 23 °C. При проверке второй завышал показания на 2 °C. После поправки остаются 20 и 21 °C. Их [среднее](../read.html?doc=html/reading/filters.ru.md&lang=ru#reading-example-measure-filters) при равных весах равно 20,5 °C.
 
 
 ## Модель предсказывает, измерение поправляет
@@ -643,7 +647,7 @@ Matrix multiplication даёт (8,15); это linear transform, а не Kalman m
 
 <a id="reading-source-1"></a>
 
-1. Sensor — перевод [Sensor часто определяют как устройство, которое получает signal…](https://en.wikipedia.org/w/index.php?title=Sensor&oldid=1391133066#mw-content-text).
+1. Sensor — перевод [воспринимает сигнал или внешнее воздействие и реагирует на…](https://en.wikipedia.org/w/index.php?title=Sensor&oldid=1391133066#mw-content-text).
 
 <a id="reading-source-2"></a>
 

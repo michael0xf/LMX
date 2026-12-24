@@ -421,16 +421,51 @@ File handle представляет уже открытый доступ к ф�
 
 <a id="reading-quote-1"></a>
 
-> Computer file — именованная коллекция данных, которую управляющая ею система рассматривает как единое целое. Сегодня такую систему называют file system. Во многих ранних компьютерных системах отдельной file system как таковой не было, однако для предоставления file abstraction всё равно необходим некоторый механизм управления.
+Что объединяет все части файла?
 
-перевод [Computer file — именованная коллекция данных, которую управляющая…](https://en.wikipedia.org/wiki/Computer_file#:~:text=A%20computer%20file%20is%20a%20named%20collection%20of%20data).
+> именованная совокупность данных, которую обрабатывают как единое целое
 
+перевод [именованная совокупность данных, которую обрабатывают как единое целое…](https://en.wikipedia.org/wiki/Computer_file#:~:text=A%20computer%20file%20is%20a%20named%20collection%20of%20data).
+
+У файлов `src/a.txt` и `tmp/a.txt` одно и то же имя. В [группе выделенных файлов](../commander.ru.md#selection) для различения этих записей нужен путь.
+
+
+<a id="reading-quote-5"></a>
+
+> включая начальную точку
+
+перевод [включая начальную…](https://docs.python.org/3/library/os.path.html#:~:text=including%20the%20leading%20period).
+
+Так границу расширения проводит функция `splitext`. В имени `.profile` единственная точка стоит в самом начале. Всё имя считается основой, расширение пусто.
+
+
+<a id="reading-example-offset-files-paths"></a>
+
+### Где начинается последнее расширение?
+
+Имя [архива](../read.html?doc=html/reading/archives.ru.md&lang=ru#reading-content) `sky.tar.gz` состоит из десяти однобайтовых знаков. Последнее расширение `.gz` занимает три байта.
+
+```lmx
+totalBytes :int 10
+extensionBytes :int 3
+return: totalBytes - extensionBytes
+```
+
+Отсчитаем от конца три байта. На позиции 7 находится вторая точка. Если отбросить расширение, останется `sky.tar`. Для [имени в UTF-8](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru#reading-content) число знаков может отличаться от числа байтов.
+
+Полный пример: [reading\_offsets.lm2](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Freading_offsets.lm2&lang=ru#line-52).
+
+<a id="reading-figure-7"></a>
+
+![Две точки в имени файла](images/files-paths-7.ru.svg)
+
+Под каждым знаком записано смещение в байтах. Границу последнего расширения задаёт точка перед буквой g.
 
 ## Где находятся данные после вызова write
 
 Данные могут сначала попасть в buffer программы, область временного хранения, затем в cache операционной системы, промежуточное хранилище, и позже на носитель. Поэтому успешный write не всегда означает, что результат уже переживёт потерю питания. API — набор операций системы — отдельно описывает, как дождаться нужного сохранения. [Пример: fsync в Linux](https://man7.org/linux/man-pages/man2/fsync.2.html#DESCRIPTION).
 
-Имя файла тоже ничего не записывает само. Extension, расширение вроде `.txt`, лишь подсказывает format — правила интерпретации bytes. Например, UTF-8 определяет запись текста, а графический формат — запись изображения. Filesystem хранит metadata, описательные сведения о файле, например имя и время изменения. Формат может отдельно включать metadata в bytes самого файла, например размеры изображения; следующая цитата говорит об этом втором уровне.
+Имя файла тоже ничего не записывает само. Extension, расширение вроде `.txt`, лишь подсказывает format — правила интерпретации bytes. Например, UTF-8 определяет запись текста, а графический формат — запись изображения. Filesystem хранит metadata, описательные сведения о файле, например имя и время изменения. У изображения размеры могут храниться в самом файле. Для их чтения надо знать его формат.
 
 <a id="reading-connection-checksums"></a>
 
@@ -456,9 +491,11 @@ File handle представляет уже открытый доступ к ф�
 
 <a id="reading-quote-2"></a>
 
-> На некоторых платформах format обозначается filename extension, задающим правила осмысленной организации и интерпретации bytes. Например, bytes обычного текстового файла, .txt в Windows, связываются с ASCII или UTF-8 characters, а bytes image, video и audio files интерпретируются иначе. Большинство типов файлов также выделяет несколько bytes под metadata с основными сведениями о файле.
+> На некоторых платформах формат обозначается расширением имени файла
 
-перевод [На некоторых платформах format обозначается filename extension, задающим…](https://en.wikipedia.org/wiki/Computer_file#:~:text=On%20some%20platforms%20the%20format%20is%20indicated%20by%20its%20filename%20extension).
+перевод [На некоторых платформах формат обозначается расширением имени файла…](https://en.wikipedia.org/wiki/Computer_file#:~:text=On%20some%20platforms%20the%20format%20is%20indicated%20by%20its%20filename%20extension).
+
+После переименования `page.txt` в `page.pdf` список покажет новое имя. Содержимое останется прежним.
 
 
 ## Когда новое сохранение заменяет старое
@@ -1306,11 +1343,11 @@ os.path\cwk_path_normalize(@path[0] output 64)
 
 <a id="reading-source-1"></a>
 
-1. Computer file — перевод [Computer file — именованная коллекция данных, которую управляющая…](https://en.wikipedia.org/wiki/Computer_file#:~:text=A%20computer%20file%20is%20a%20named%20collection%20of%20data).
+1. Computer file — перевод [именованная совокупность данных, которую обрабатывают как единое целое…](https://en.wikipedia.org/wiki/Computer_file#:~:text=A%20computer%20file%20is%20a%20named%20collection%20of%20data).
 
 <a id="reading-source-2"></a>
 
-2. Computer file — перевод [На некоторых платформах format обозначается filename extension, задающим…](https://en.wikipedia.org/wiki/Computer_file#:~:text=On%20some%20platforms%20the%20format%20is%20indicated%20by%20its%20filename%20extension).
+2. Computer file — перевод [На некоторых платформах формат обозначается расширением имени файла…](https://en.wikipedia.org/wiki/Computer_file#:~:text=On%20some%20platforms%20the%20format%20is%20indicated%20by%20its%20filename%20extension).
 
 <a id="reading-source-3"></a>
 
@@ -1319,6 +1356,10 @@ os.path\cwk_path_normalize(@path[0] output 64)
 <a id="reading-source-4"></a>
 
 4. Python — pathlib, Operators — перевод [Если…](https://docs.python.org/3/library/pathlib.html#:~:text=If%20the%20argument%20is%20an%20absolute%20path%2C%20the%20previous%20path%20is%20ignored.).
+
+<a id="reading-source-5"></a>
+
+5. Python — os.path.splitext — перевод [включая начальную…](https://docs.python.org/3/library/os.path.html#:~:text=including%20the%20leading%20period).
 
 <details>
 <summary>Связанные материалы (342)</summary>
@@ -1674,5 +1715,7 @@ Wikipedia contributors: [Computer file — авторы и история изм
 likle and cwalk contributors: [cwalk — README](https://github.com/likle/cwalk). [Условия источника](https://github.com/likle/cwalk/blob/master/LICENSE.md).
 
 Python Software Foundation: [Python — pathlib, Operators](https://docs.python.org/3/library/pathlib.html). [Условия источника](https://docs.python.org/3/license.html).
+
+Python Software Foundation: [Python — os.path.splitext](https://docs.python.org/3/library/os.path.html). [Условия источника](https://docs.python.org/3/license.html).
 
 текст, переводы и рисунки этой страницы созданы для проекта LMX и доступны по [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). При распространении указывайте эту страницу, лицензию и собственные изменения.

@@ -48,33 +48,27 @@ Suppose a [configuration file](../reading/configuration.en.md#reading-content) c
 
 ![Reading 7x consumes one digit and leaves the letter x.](../figures/result-parse.en.svg)
 
-The [specification for `std::from_chars`](https://eel.is/c++draft/charconv.from.chars) gives the result two fields. `ec` reports a conversion error and `ptr` shows where parsing stopped. Try this check in C++17.
+“The member `ptr` of the return value points to the first character not matching the pattern…” [C++ draft, from_chars](https://eel.is/c++draft/charconv.from.chars)
 
-```cpp
-#include <charconv>
-#include <initializer_list>
-#include <iostream>
-#include <string_view>
-#include <system_error>
+In LMX, counting the leading digits gives the same position. Decimal digits occupy codes 48 through 57 in [ASCII](../reading/unicode-text.en.md#reading-content). The [bounds check](basic.en.md#operator-guard) comes first, so the loop never reads past the end of the string.
 
-int main() {
-    for (std::string_view text : {"0", "x", "7x"}) {
-        int value = 0;
-        auto end = text.data() + text.size();
-        auto [ptr, ec] = std::from_chars(text.data(), end, value);
-        if (ec != std::errc{}) {
-            std::cout << "invalid\n";
-        } else if (ptr != end) {
-            std::cout << "tail\n";
-        } else {
-            std::cout << value << '\n';
-        }
-    }
-}
+```lmx
+PrefixLength:
+    return: int
+    run:
+        text :[]char "7x"
+        i :int 0
+        while: i < length(text) && text[i] >= 48 && text[i] <= 57
+            i += 1
+        return: i
 ```
 
-The output is `0`, `invalid` and `tail` in order. The parser read 7 successfully but consumed only part of the [input text](pattern.en.md#operator-match).
+`PrefixLength.run()` returns 1 for `"7x"`, the index of `x`. For `"0"` it also returns 1, but now that index equals the length of the text. Compare three outcomes of [checking the field](pattern.en.md#operator-match).
 
-In LMX the choice depends on where you want to handle the outcome. You can save `result.err(reason)` for later inspection. [`throw`](../LMX_semantics.en.md#exceptions) ends the call and transfers control to a matching failure handler. For a [missing field](maybe.en.md#operator-absence), a presence flag may suffice.
+- `"x"` has no leading digit. Return `result.err("digit")`.
+- `"7x"` has trailing characters. Return `result.err("tail")`.
+- `"0"` represents a valid number. After conversion return `result.ok(0)`.
+
+For a longer string of digits you still need to check [whether the number fits the chosen type](../reading/big-integers.en.md#reading-content). A `Result` can be stored for later inspection. A [named failure](../LMX_semantics.en.md#exceptions) ends the current call immediately. A [missing field](maybe.en.md#operator-absence) may need only a `Maybe`.
 
 [All operator groups](../operators.en.md)

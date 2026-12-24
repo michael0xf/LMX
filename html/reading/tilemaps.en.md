@@ -24,7 +24,7 @@ A meadow on a game screen may contain hundreds of cells but only a few grass pic
 
 A cell stores a choice, rather than a ready-made screen fragment. Its number selects a tile from the shared set. Pixels—the individual colour elements of an image—can be reused in many places while remaining one picture. The map’s grid specifies cell arrangement; a cell’s coordinates are then mapped to a screen position.
 
-Moving to a neighbour is simple on a square grid, but isometric and hexagonal maps also exist. Placement rules therefore belong with the data. The passage below shows that the tile-map principle does not depend on visible cell boundaries: varied artwork can largely hide the repetition.
+Moving to a neighbour is simple on a square grid, but isometric and hexagonal maps also exist. Placement rules therefore belong with the data. Matching edges can hide the boundaries between neighbouring tiles.
 
 <a id="reading-figure-1"></a>
 
@@ -34,11 +34,13 @@ Repeated colours represent reuse of the same tile type at different positions.
 
 <a id="reading-quote-1"></a>
 
-The map is assembled from repeated graphical units, though a player need not notice the underlying grid.
+What makes up a tile map?
 
 > tiles laid out in a grid
 
 [tiles laid out in a grid…](https://en.wikipedia.org/w/index.php?title=Tile-based_video_game&oldid=1304626311#mw-content-text).
+
+A map with a hundred rows and a hundred columns has ten thousand positions. If twenty pictures suffice, keep the twenty images in an [atlas](../read.html?doc=html/reading/sprites.en.md&lang=en#reading-content) and store one index for each position.
 
 
 <a id="reading-example-measure-tilemaps"></a>
@@ -68,7 +70,7 @@ Index 6 selects the third tile of row two. Move one tile further and check that 
 
 A layer groups map elements with a shared role: ground, walls or decoration. An object layer stores positioned objects and properties, such as a spawn point, the place where a character appears. A collision layer describes movement obstacles. A visible bush need not block movement, while an invisible boundary may do so.
 
-This separation allows the level’s artwork to change while preserving its rules. The historical examples in the next quotation show another independence: tiles can be drawn by software or dedicated hardware. Reusing components remains the same technique even when the drawing mechanism changes.
+This separation allows the level’s artwork to change while preserving its rules. The same map can be drawn by software or by specialised hardware. Reusing components remains the same technique even when the drawing mechanism changes.
 
 <a id="reading-connection-sprites"></a>
 
@@ -91,6 +93,8 @@ Tile reuse is a construction technique that separates a palette of components fr
 > a set of reusable components
 
 [a set of reusable components…](https://en.wikipedia.org/w/index.php?title=Tile-based_video_game&oldid=1304626311#Overview).
+
+A fence of 30 identical sections needs one drawing. All 30 cells store the same tile number. Replacing the drawing once changes the entire fence.
 
 
 ## Load a world in pieces

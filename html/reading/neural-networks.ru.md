@@ -1283,16 +1283,24 @@ Layer объединяет такие вычисления в слой. Tensor �
 
 <a id="reading-quote-1"></a>
 
-> Neural network состоит из связанных units или nodes, называемых artificial neurons, которые приближённо моделируют neurons мозга. Они соединены edges, моделирующими synapses. Каждый artificial neuron получает signals от связанных neurons, обрабатывает их и передаёт signal другим связанным neurons.
+Что представляют собой элементы нейронной сети?
 
-перевод [Neural network состоит из связанных units или nodes…](https://en.wikipedia.org/w/index.php?title=Neural_network_(machine_learning)&oldid=1391272059#mw-content-text).
+> связанные между собой элементы или узлы, которые называют искусственными нейронами
+
+перевод [связанные между собой элементы или узлы, которые называют…](https://en.wikipedia.org/w/index.php?title=Neural_network_(machine_learning)&oldid=1391272059#mw-content-text).
+
+Один слой выдаёт [вектор](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru#reading-content) (4, 6). Следующий узел получает оба числа с весами 1 и −1. При нулевом смещении на вход его функции активации поступит 4 − 6 = −2. Если поменять связи местами, получится 2.
 
 
 <a id="reading-quote-2"></a>
 
-> Signal представляет собой real number, а output каждого neuron вычисляется некоторой нелинейной функцией совокупности его inputs, называемой activation function. Сила signal на каждой connection определяется weight, который изменяется в ходе training.
+В описании нейрона речь идёт о функции, которая преобразует взвешенную сумму входов с учётом смещения.
 
-перевод [Signal представляет собой real number, а output каждого…](https://en.wikipedia.org/w/index.php?title=Neural_network_(machine_learning)&oldid=1391272059#mw-content-text).
+> называемая функцией активации
+
+перевод [называемая функцией активации…](https://en.wikipedia.org/w/index.php?title=Neural_network_(machine_learning)&oldid=1391272059#mw-content-text).
+
+Один из вариантов — ReLU. Эта функция заменяет отрицательные числа нулём, а остальные оставляет без изменения. В предыдущем примере получились две суммы. Для −2 функция вернёт 0, для 2 вернёт 2.
 
 
 ## Ошибка подсказывает, что менять
@@ -3012,11 +3020,11 @@ Expected [0,0,3,0] проверяется по всем четырём элем�
 
 <a id="reading-source-1"></a>
 
-1. Neural network (machine learning) — перевод [Neural network состоит из связанных units или nodes…](https://en.wikipedia.org/w/index.php?title=Neural_network_(machine_learning)&oldid=1391272059#mw-content-text).
+1. Neural network (machine learning) — перевод [связанные между собой элементы или узлы, которые называют…](https://en.wikipedia.org/w/index.php?title=Neural_network_(machine_learning)&oldid=1391272059#mw-content-text).
 
 <a id="reading-source-2"></a>
 
-2. Neural network (machine learning) — перевод [Signal представляет собой real number, а output каждого…](https://en.wikipedia.org/w/index.php?title=Neural_network_(machine_learning)&oldid=1391272059#mw-content-text).
+2. Neural network (machine learning) — перевод [называемая функцией активации…](https://en.wikipedia.org/w/index.php?title=Neural_network_(machine_learning)&oldid=1391272059#mw-content-text).
 
 <a id="reading-source-3"></a>
 

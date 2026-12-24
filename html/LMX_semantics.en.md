@@ -36,7 +36,11 @@ How does a program tell an address from an instruction? That depends on what rea
 
 Structures represent records, [configurations](reading/configuration.en.md#reading-content), [tables](reading/spreadsheets.en.md#reading-content) and program bodies. Nested fields define a hierarchy. A table method groups consecutive fields into rows according to the column description.
 
-Order matters even when every field has a name. [RFC 8259, § 1](https://www.rfc-editor.org/rfc/rfc8259.html#section-1) defines a [JSON](reading/json.en.md#reading-content) object as “an unordered collection of zero or more name/value pairs”. To preserve field order in an exchange, one can send the pairs as elements of a [JSON array](operators/document-json.en.md#purpose-arrays).
+In LMX field order matters even when every field has a name. Consider the definition of a [JSON](reading/json.en.md#reading-content) object.
+
+“An object is an unordered collection of zero or more name/value pairs.” [RFC 8259, § 1](https://www.rfc-editor.org/rfc/rfc8259.html#section-1)
+
+To preserve the order of LMX fields during exchange, send the pairs as elements of a [JSON array](operators/document-json.en.md#purpose-arrays).
 
 The [grammar](LMX_grammar.en.md) illustrates these forms with a tree and a table.
 
@@ -67,7 +71,9 @@ The interpreter and compiler work with this graph. The interpreter starts first 
 
 The program changes and serializes the graph through explicit operations. The state of an individual call is stored separately from that graph.
 
-The [LLVM tutorial on abstract syntax trees](https://llvm.org/docs/tutorial/MyFirstLanguageFrontend/LangImpl02.html#the-abstract-syntax-tree-ast) describes the aim as “one object for each construct in the language”. In LMX you can inspect the result as data. In the [finished graph](#primitive-graph-values) for `send(2 + 2)`, the argument already reads `4` even though `send` has yet to run.
+The LLVM tutorial describes the goal of an abstract syntax tree as “one object for each construct in the language”. [LLVM, § 2.2](https://llvm.org/docs/tutorial/MyFirstLanguageFrontend/LangImpl02.html#the-abstract-syntax-tree-ast)
+
+In LMX you can [inspect the fields](operators/graph.en.md#base-field-paths) to see what the graph stores. In the [finished graph](#primitive-graph-values) for `send(2 + 2)`, the argument already reads `4` even though `send` has yet to run.
 
 <a id="language-levels"></a>
 ## 1. Language levels and execution
@@ -168,7 +174,11 @@ Text, images, decimal notation and machine words become graph values when the ap
 <a id="double-type"></a>
 ### 2.5. Floating-point values
 
-Both `1.5` and `2.5` have finite binary expansions. Try `0.1` instead. As the [Python tutorial](https://docs.python.org/3/tutorial/floatingpoint.html) puts it, “Stop at any finite number of bits, and you get an approximation.” The reason is the radix. A short printed [floating-point number](reading/floating-point.en.md#reading-content) can hide the [rounding](operators/math.en.md#purpose-rounding) error.
+In binary, `1.5` and `2.5` each need just one digit after the point. The binary expansion of decimal `0.1` repeats indefinitely.
+
+“Stop at any finite number of bits, and you get an approximation.” [Python tutorial, Floating-Point Arithmetic](https://docs.python.org/3/tutorial/floatingpoint.html)
+
+A short printed [floating-point number](reading/floating-point.en.md#reading-content) can hide the [rounding](operators/math.en.md#purpose-rounding) error.
 
 [`double`](operators/types.en.md#type-double) is the primitive profile-precision floating-point type. Its representation and machine arithmetic are those of C99 `double` on the target platform. Ordinary declarations and type forms apply:
 
@@ -274,7 +284,12 @@ During traversal a namespace binds names to places. The traversal reads a graph 
 
 A written identifier's key contains its length and every original token byte. Case and Unicode bytes are preserved. Backticks that shield a token are part of its name: `x` has bytes `78`, while the token `` `x` `` has bytes `60 78 60`. The token `` `a+b` `` is one five-byte name.
 
-A visible letter and a name key have different units. [Unicode Standard Annex #29](https://www.unicode.org/reports/tr29/#Grapheme_Cluster_Boundaries) uses grapheme clusters to approximate “user-perceived characters”. The letter `é` can be one code point or an `e` followed by a combining acute accent. The [UTF-8](reading/unicode-text.en.md#reading-content) bytes differ. A text application can use [normalization](operators/text-unicode.en.md#purpose-normalization) to equate these spellings. LMX name lookup keeps them distinct.
+<a id="name-bytes-example"></a>
+A **grapheme cluster** is a sequence of code points a text processor can treat as a unit. Unicode uses these groups to approximate “user-perceived characters”. [Unicode Standard Annex #29](https://www.unicode.org/reports/tr29/#Grapheme_Cluster_Boundaries)
+
+The letter `é` has two spellings. One code point `U+00E9` takes two [UTF-8 bytes](reading/unicode-text.en.md#reading-example-unicode-text-bytes), `C3 A9`. A letter `e` followed by a combining acute accent has two code points, `U+0065 U+0301`, and three bytes, `65 CC 81`.
+
+An application can use [normalization](operators/text-unicode.en.md#purpose-normalization) to put both spellings in a common form. LMX name lookup distinguishes them by their original bytes.
 
 Built-in, user and imported names use the same comparison rules. **Interning** stores equal spellings as one shared string in the name table.
 
@@ -737,7 +752,9 @@ Ordinary expressions on arrays (Array) apply scalar operations element by elemen
 
 For [slice assignment](../docs/spec/TERNARY_AND_SLICES.en.md#slice-values) with `.:`, the destination shape is fixed. Align the source axes from the right. Each source extent must match the corresponding destination extent or be one. Applying one value at several positions is called **broadcasting**.
 
-Under the [NumPy rules](https://numpy.org/doc/stable/user/basics.broadcasting.html#general-broadcasting-rules), two dimensions are compatible if “they are equal, or one of them is 1.” For `.:` the direction of the write matters. In the [slice fill example](LMX_semantics_guide.en.md#slice-broadcasting-example) one element fills three positions. Reversing the operation cannot fit three different elements in one position.
+In NumPy two dimensions are compatible if “they are equal, or one of them is 1.” [NumPy, Broadcasting](https://numpy.org/doc/stable/user/basics.broadcasting.html#general-broadcasting-rules)
+
+For `.:` the direction of the write matters. In the [slice fill example](LMX_semantics_guide.en.md#slice-broadcasting-example), one element fills three positions. Reversing the write gives a source extent of 3 and a destination extent of 1. The write fails the shape test even if all three values are equal.
 
 The **shape** gives the extent of each axis. It follows from the array type and the way the array is accessed. A [slice of a scientific array](reading/scientific-arrays.en.md#reading-example-scientific-arrays-slice) illustrates the extents of a selected region.
 
@@ -1005,7 +1022,9 @@ Preparing declarations does not run all stored operations. `import`, `copy` and 
 
 ### 7.3. State used by a call
 
-A **call frame** holds the working places of one execution. The [Python reference](https://docs.python.org/3/reference/executionmodel.html#structure-of-a-program) uses the term in a similar sense: “A code block is executed in an execution frame.” LMX also has a [Frame in the source text](#source-frame). The distinction becomes clear when [one definition runs twice](LMX_semantics_guide.en.md#data-and-local-state).
+A **call frame** holds places for the parameters and local variables of one execution. “A code block is executed in an execution frame.” [Python reference, Execution model](https://docs.python.org/3/reference/executionmodel.html#structure-of-a-program)
+
+LMX also has a [Frame in the source text](#source-frame). When [one definition runs twice](LMX_semantics_guide.en.md#data-and-local-state), both calls read the same description and each has its own call frame.
 
 The [frame model](#retained-data-frame) distinguishes an owned input place from the place of an outer lexical variable. An omitted input may obtain its value from an active frame. Writing the input leaves the source place unchanged.
 
@@ -1104,7 +1123,7 @@ The structural template requires no lookup field. When checking the full Priorit
 <a id="fn-public-labels"></a>
 #### 7.5.1. Public labels map to positions
 
-A **public label** is an input name in the signature description. In a call through a pointer constrained by that signature, the label first selects a signature position and then the implementation's input at the same position. The implementation's input names may therefore differ. A direct call uses those implementation names; a call through the signature does not treat them as fallback names for its public labels.
+A **public label** is an input name in a [signature](#fn-signature). In a call through a pointer the label selects a position in the signature. The method receives the value at that position. This gives an input two possible names, one for callers using the signature and one for direct calls to the method.
 
 ```lmx
 SelectSignature :: (count :int; text :[]char; return: int)
@@ -1119,11 +1138,17 @@ First:
 chosen :@SelectSignature @(First\select)
 ```
 
-`chosen(text := "x", count := 3)` maps text to First's second input s and count to its first input n, yielding 3. The actual expressions run once. Direct `First\select(s := "x", n := 3)` uses the implementation labels. The public call cannot use n unless that label is also declared by its signature.
+In `chosen(text := "x", count := 3)` the caller supplies `text` first. Its position in the signature is second, so `s` receives the string. The label `count` sends `3` to the first input, `n`. Each expression runs once. The method returns `3`.
 
-A candidate whose first input is `[]char` and second is `int` cannot satisfy the signature above: it requires `int` first, then `[]char`. The labels text and count do not change that order. When both types are int, different or swapped labels do not prevent a match and do not rearrange supply: public positions 1 and 2 still reach candidate positions 1 and 2.
+![The names count and text select positions 1 and 2. The method sees n = 3 and s = "x".](figures/LMX_semantics-labels.en.svg)
 
-Signature matching transfers no defaults, requiredness, throws or execution policy from the template. A template default 1 does not replace a candidate default 2. A compatible candidate can still reject an omitted required input; hidden autofill does not rescue that selection. After explicit supply, implicit binding uses the candidate's real names and policies, not the signature labels. A positive match neither equates algorithms nor proves every future actual set admissible.
+A direct call uses the names in `First`. Thus `First\select(s := "x", n := 3)` gives the same result. A call through `chosen` cannot use `n` because `SelectSignature` has no such label. See also [adding two numbers through a signature](LMX_semantics_guide.en.md#fn-signature).
+
+Swapping the types in `First` would break the match. The signature requires `int` first, then `[]char`. For two inputs of type `int`, swapping the names preserves compatibility. The first position still maps to the first, the second to the second.
+
+After explicit arguments have been supplied, [omitted inputs](#binding-autofill) follow the method’s own names and rules. For example, if a template specifies a default of `1` and the method specifies `2`, the method keeps its `2`. An omitted required input can still cause the call to fail.
+
+Signature matching leaves the method’s required inputs, `throws` and execution policy intact. Interface compatibility alone establishes neither algorithmic equivalence nor the validity of every future call.
 
 <a id="fn-forms-equivalent"></a>
 #### 7.5.2. Describing the same signature in two forms
@@ -1177,7 +1202,11 @@ Variable declarations in the target DATA order its own inputs. Nested Structure 
 
 Suppose `f` declares inputs `a`, `b`, `c` in that order. The call `f(a := 1, 2, 3)` fills them in order. The call `f(b := 2, a := 1, c := 3)` starts with the second input. Even though only one input is left at the end, the last argument still needs `c :=`.
 
-The form `a := value` names the receiving place. A direct call uses the name in the method declaration. A call through a signature-constrained pointer uses the public signature name. Where several inputs share the name, `(i)a := value` selects the position. Positional supply remains valid. An unknown name, duplicate supply to one position or an extra argument is an error.
+A direct call uses a name from the method declaration, a call through a pointer uses a [public label](#fn-public-labels). With repeated names, `(i)a := value` specifies the occurrence. Positional arguments remain available under the ordering rule above.
+
+“No argument may receive a value more than once.” [Python tutorial, Keyword Arguments](https://docs.python.org/3/tutorial/controlflow.html#keyword-arguments)
+
+In LMX, `f(1, a := 2)` supplies the first input `a` twice. The call fails. An unknown label or an extra argument also causes an error.
 
 In `f(a := a(5))` the inner call `a(5)` runs once and supplies its result to input `a`. Matching names alone have no effect. An argument written as `a(5)` or `a: 5` supplies the call result by position.
 
@@ -1418,7 +1447,9 @@ Unused fields remain graph data. A specified `test` checks field contents and me
 
 `candidate` is the value being checked. `requirement` describes what the receiving place requires: in the declaration `p :@A`, `A` supplies that description. `Consumer` is the expression that uses the supplied value.
 
-A structural model specifies field names and types. Consumer determines which of those fields its accesses require. The candidate supplies their actual values and memory locations. Field order may differ between the model and the candidate.
+“Structural typing is a way of relating types based solely on their members.” [TypeScript Handbook, Type Compatibility](https://www.typescriptlang.org/docs/handbook/type-compatibility.html)
+
+In LMX the structural model specifies field names and types. `Consumer` determines which fields it needs to read, write or call. The candidate supplies their actual values and locations. The fields may appear in different orders in the model and the candidate.
 
 <a id="satisfies-structural-model-example"></a>
 ##### Example T01. Model and candidate fields
@@ -1477,6 +1508,10 @@ After the call:
 | `Scrambled\x` | 9 |
 | `Scrambled\y` | 7 |
 | `Scrambled\extra` | 91 |
+
+![The model starts with x. In Scrambled the last field x changes from 4 to 9. The values 7 and 91 stay put.](figures/LMX_semantics-scrambled.en.svg)
+
+Call `CoordinateProbe\run()` again from this state and `x` already starts at `9`. This time `before` is `97`, so the second call returns **9797**. This tests whether both accesses [share a target](#pointer-assignment).
 
 The full source example and its verification conditions are given in [T01](../docs/spec/patterns/LMX_regression_examples.to_fable.en.md#t01--a-models-physical-field-order-need-not-match-the-candidates).
 
@@ -1744,7 +1779,11 @@ LazyConditional:
         return: 1 ? 42 : Unselected\fail()
 ```
 
-`LazyConditional\run()` returns **42**: condition 1 selects the left branch. `Unselected\fail` is in the right branch, so its body does not execute. Changing the condition to 0 would call `fail()` and propagate its declared `NotChosen` failure to the caller. [Source example](../docs/spec/examples/expression_slices/003_lazy_conditional.lm3).
+“The operand expression not chosen is not evaluated for that particular evaluation of the conditional expression.” [Java Language Specification, § 15.25](https://docs.oracle.com/javase/specs/jls/se21/html/jls-15.html#jls-15.25)
+
+In LMX `LazyConditional\run()` returns **42**. The condition `1` selects the left branch. The body of `Unselected\fail` in the right branch remains in the graph. Changing `1` to `0` would propagate its [declared failure](operators/result.en.md#base-failures) `NotChosen` to the caller. [Source example](../docs/spec/examples/expression_slices/003_lazy_conditional.lm3).
+
+![The condition is one. The result is 42. No call to fail takes place.](figures/LMX_semantics-conditional.en.svg)
 
 <a id="exits"></a>
 ### 10.2. Leaving a scope and running cleanup
@@ -3263,7 +3302,13 @@ An agent interface lets a client inspect permitted state, insert source, copy a 
 
 A client may send an entire LMX command document as text. [`sys.fromLmx`](#from-lmx-contract) builds its graph. A local client can supply an existing graph directly through a call or a Message.
 
-The MCP (Model Context Protocol) entry point maps requests in the agreed version of JSON-RPC to the same operations. JSON-RPC encodes remote calls in [JSON](reading/json.en.md#reading-content). For instance, [JSON-RPC 2.0, § 4.1](https://www.jsonrpc.org/specification#notification) says, “A Notification is a Request object without an "id" member.” A request identifier matches a request with its response. Building the graph suffices for inspection and cataloguing. Clients explicitly request command execution, tests and compilation. The owner performs admission and execution.
+Through MCP (Model Context Protocol), a client can use the same operations. Requests follow the agreed version of JSON-RPC, a remote call protocol that encodes data in [JSON](reading/json.en.md#reading-content).
+
+“A Notification is a Request object without an "id" member.” [JSON-RPC 2.0, § 4.1](https://www.jsonrpc.org/specification#notification)
+
+In an ordinary request, `id` matches the request with its response. A notification receives no response.
+
+Building the graph suffices for inspection and cataloguing. Clients explicitly request command execution, tests and compilation. The owner handles admission and execution.
 
 `insert` and `interpreter` are application operations expressed through ordinary LMX methods. Copy uses the public one-source `copy` contract; the owner performs placement as a separate action. The same language interface is available to a text client, an agent or an IDE.
 
@@ -3363,7 +3408,9 @@ The editor changes the program's single graph under the [assignment and composit
 
 The HTTP/REST profile carries Message operations across a service boundary. A service is a set of cooperating Messages; external requests become graphs and pass through admission, execution, and result mapping.
 
-[RFC 9110, § 3.3](https://www.rfc-editor.org/rfc/rfc9110.html#section-3.3) explains that “each request message’s semantics can be understood in isolation”. Two calls on the same connection therefore identify the recipient in each [HTTP request](reading/http.en.md#reading-content). Even if the [request arrives in pieces](operators/net-http.en.md#scenario-http-request-in-pieces), it has a single route.
+HTTP is stateless, meaning that “each request message's semantics can be understood in isolation”. [RFC 9110, § 3.3](https://www.rfc-editor.org/rfc/rfc9110.html#section-3.3)
+
+Two calls on the same connection therefore identify the recipient in each [HTTP request](reading/http.en.md#reading-content). Even if the [request arrives in pieces](operators/net-http.en.md#scenario-http-request-in-pieces), it has a single route.
 
 An HTTP target combines a normalized endpoint, such as `https://archive.example.org`, with a route such as `/inbox/save`. An explicit local Table resolves the route. The route is neither a raw Thread handle nor authority to perform an operation.
 

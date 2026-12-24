@@ -112,7 +112,7 @@ A file arrives with the correct length, but one bit, a binary digit, changed on 
 
 The sender computes a checksum and sends it with the data. The receiver applies the same algorithm to the received sequence and compares the results. A mismatch reports a problem in the data or in the check value itself.
 
-A match does not establish equality for every possible pair of messages: a short value cannot separately name every long sequence. Choose a check intended for the relevant kinds of accidental corruption. The passage below introduces Adler-32, one such algorithm, together with its practical tradeoffs.
+A match does not establish equality for every possible pair of messages: a short value cannot separately name every long sequence. Choose a check intended for the relevant kinds of accidental corruption. Adler-32 is one way to perform this check.
 
 <a id="reading-connection-archives"></a>
 
@@ -134,11 +134,13 @@ A mismatch detects a problem; a match does not prove the absence of every possib
 
 <a id="reading-quote-1"></a>
 
-Checksum choices involve error-detection characteristics as well as implementation speed and output size.
+How does the article compare Adler-32 with a cyclic redundancy check of the same length?
 
 > it trades reliability for speed
 
 [it trades reliability for speed…](https://en.wikipedia.org/wiki/Adler-32#:~:text=Adler-32%20is%20a%20checksum%20algorithm%20written%20by%20Mark%20Adler).
+
+Record length matters. If a program checks each short [sensor packet](../read.html?doc=html/reading/binary-messages.en.md&lang=en#reading-content) separately, test how well it detects errors on packets of that length. Checking a complete file answers a different question.
 
 
 ## What the selected algorithm takes into account
@@ -164,6 +166,8 @@ Two accumulated values capture more than a single plain sum of the bytes.
 > calculating two 16-bit checksums A and B
 
 [calculating two 16-bit checksums A and B…](https://en.wikipedia.org/wiki/Adler-32#:~:text=An%20Adler-32%20checksum%20is%20obtained%20by%20calculating%20two).
+
+A and B together occupy 32 bits. The representation specifies which half holds each value.
 
 
 ## Checking corruption and checking origin

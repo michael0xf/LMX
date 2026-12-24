@@ -886,7 +886,7 @@ Ten identical lines need not be stored ten times: one line and indications of wh
 
 Lossless compression permits exact recovery of the original bytes. An encoder creates the compressed representation, replacing repetition with a shorter description. A decoder reverses that transformation under the same rules. For example, instead of a second copy of a fragment, the encoder can record where an earlier copy can be found.
 
-The passage below describes this as removing redundancy, repeated information in the representation. Compression need not make every file smaller. With few useful patterns, or with data already compressed, the format’s bookkeeping can even make the result slightly larger.
+Repeated information in a representation creates redundancy. Compression need not make every file smaller. With few useful patterns, or with data already compressed, the format’s bookkeeping can even make the result slightly larger.
 
 <a id="reading-connection-pixels"></a>
 
@@ -905,6 +905,8 @@ Lossless methods shorten a representation by exploiting redundancy while preserv
 > No information is lost in lossless compression.
 
 [No information is lost in lossless compression…](https://en.wikipedia.org/wiki/Data_compression#:~:text=In%20information%20theory%2C%20data%20compression%2C%20source%20coding).
+
+Testing a [text file](../read.html?doc=html/reading/unicode-text.en.md&lang=en#reading-content) takes more than comparing the displayed pages. Losing a final newline changes the bytes even if the last paragraph still looks exactly the same.
 
 
 ## Lossy: deciding which details may be lost
@@ -955,6 +957,38 @@ A [scientific dataset](../read.html?doc=html/reading/scientific-arrays.en.md&lan
 ![Decompressed size needs a limit too](images/compression-3.en.svg)
 
 A small compressed input can produce a large output. The vertical mark limits the total result, not just the next input chunk; blocks beyond it represent output that must not grow the buffer without a bound.
+
+<a id="reading-quote-4"></a>
+
+> an upper limit on the expansion
+
+[an upper…](https://www.zlib.net/zlib_tech.html#:~:text=an%20upper%20limit%20on%20the%20expansion).
+
+The bound in zlib lets us reserve a [buffer](../read.html?doc=html/reading/memory.en.md&lang=en#reading-content) for any input of a given size. The actual size only becomes known after compression.
+
+
+<a id="reading-example-offset-compression"></a>
+
+### Will the savings cover the header?
+
+In a sample format, six bytes describe eight input bytes. Each block also has a four-byte header.
+
+```lmx
+original :int 8
+payload :int 6
+header :int 4
+return: original - (payload + header)
+```
+
+The saving is negative. The [file record](../read.html?doc=html/reading/files-paths.en.md&lang=en#reading-content) is two bytes longer than the input. With this header the payload must shrink by at least five bytes to save any space.
+
+Full example: [reading\_offsets.lm2](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Freading_offsets.lm2&lang=en#line-59).
+
+<a id="reading-figure-7"></a>
+
+![Eight bytes become ten](images/compression-7.en.svg)
+
+The top row holds the original bytes. The lower row starts with four header bytes followed by six payload bytes.
 
 ## Two ways to shorten the description
 
@@ -2815,6 +2849,10 @@ Sources, translations and rights
 
 3. LZ4 API — LZ4\_compressBound — [This function is primarily useful for memory allocation…](https://github.com/lz4/lz4/blob/dev/lib/lz4.h#:~:text=This%20function%20is%20primarily%20useful%20for%20memory%20allocation%20purposes%20%28destination%20buffer%20size%29.).
 
+<a id="reading-source-4"></a>
+
+4. zlib — Maximum Expansion Factor — [an upper…](https://www.zlib.net/zlib_tech.html#:~:text=an%20upper%20limit%20on%20the%20expansion).
+
 <details>
 <summary>Related materials (829)</summary>
 
@@ -3654,5 +3692,7 @@ Sources, translations and rights
 Wikipedia contributors: [Data compression — contributors and revision history](https://en.wikipedia.org/wiki/Data_compression?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 Yann Collet and LZ4 contributors: [LZ4 API — LZ4\_compressBound](https://github.com/lz4/lz4/blob/dev/lib/lz4.h). [Source terms](https://github.com/lz4/lz4/blob/dev/lib/LICENSE).
+
+Mark Adler and Jean-loup Gailly: [zlib — Maximum Expansion Factor](https://www.zlib.net/zlib_tech.html). [Source terms](https://www.zlib.net/zlib_license.html).
 
 This page's text, translations and illustrations were created for LMX and are available under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). When redistributing, credit this page, link the licence and identify your changes.

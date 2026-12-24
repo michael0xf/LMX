@@ -1373,9 +1373,13 @@
 
 <a id="reading-quote-1"></a>
 
-> Процесс serialization объекта в некоторых случаях также называют marshalling. Обратная операция — извлечение data structure из последовательности bytes — называется deserialization, а также unserialization или unmarshalling.
+В чём состоит обратная операция, десериализация?
 
-перевод [Процесс serialization объекта в некоторых случаях также называют…](https://en.wikipedia.org/wiki/Serialization#:~:text=This%20process%20of%20serializing%20an%20object%20is%20also%20called).
+> восстановление структуры данных из последовательности байтов
+
+перевод [восстановление структуры данных из последовательности байтов…](https://en.wikipedia.org/wiki/Serialization#:~:text=This%20process%20of%20serializing%20an%20object%20is%20also%20called).
+
+Если в начале сообщения задана длина строки в байтах, сначала отделите ровно столько байтов. Узнать число символов можно после [декодирования текста](unicode-text.ru.md#reading-content).
 
 
 <a id="reading-quote-5"></a>
@@ -1389,7 +1393,9 @@
 
 ## Где хранится знание о полях
 
-Schema заранее описывает поля и их типы. Protocol Buffers связывает такое описание с номерами полей; MessagePack и CBOR (Concise Binary Object Representation) помещают type markers, метки типа, рядом со значениями. BSON (Binary JSON) сохраняет также имена полей документа. Выбранный формат задаёт и endianness — порядок bytes внутри многобайтового числа; обе стороны должны следовать этому правилу. Следующая выдержка объясняет, почему memory layout, размещение полей и промежутков в памяти конкретной машины, нельзя просто объявить общим форматом.
+Получателю нужно узнать, где начинается поле и как читать его содержимое. Описание полей и их типов называют схемой, schema. В Protocol Buffers схема связывает номер поля с его назначением. В MessagePack и CBOR (Concise Binary Object Representation) метка типа, type marker, стоит рядом с самим значением. BSON (Binary JSON) сохраняет ещё и имена полей [документа](../read.html?doc=html/reading/json.ru.md&lang=ru#reading-content).
+
+Размещение полей в памяти, memory layout, может зависеть от выравнивания на конкретной машине. А при обмене данными у обеих сторон должно быть общее правило. Одно из таких правил задаёт endianness, порядок байтов многобайтового числа.
 
 <a id="reading-connection-json"></a>
 
@@ -1407,10 +1413,45 @@ Schema заранее описывает поля и их типы. Protocol Buf
 
 <a id="reading-quote-2"></a>
 
-> Для полезности некоторых из этих возможностей необходимо сохранять architecture independence. Например, чтобы максимально использовать распределённую работу, компьютер с другой hardware architecture должен надёжно восстанавливать serialized data stream независимо от endianness. Поэтому более простой и быстрый способ прямого копирования memory layout структуры не может надёжно работать для всех architectures.
+Почему для передачи нужен согласованный формат?
 
-перевод [Для полезности некоторых из этих возможностей необходимо сохранять…](https://en.wikipedia.org/wiki/Serialization#:~:text=For%20some%20of%20these%20features%20to%20be%20useful).
+> копирование структуры данных в том виде, в каком она размещена в памяти, не может надёжно работать на всех архитектурах
 
+перевод [копирование структуры данных в том виде, в каком…](https://en.wikipedia.org/wiki/Serialization#:~:text=For%20some%20of%20these%20features%20to%20be%20useful).
+
+Пусть запись содержит адрес строки с названием станции. На другой машине это число уже не указывает на ту же строку. Передать придётся сам текст или номер станции из общего справочника.
+
+
+<a id="reading-quote-6"></a>
+
+> расположены от старшего к младшему
+
+перевод [расположены от…](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/nio/ByteOrder.html#:~:text=ordered%20from%20most%20significant%20to%20least%20significant).
+
+Так в справочнике описан порядок байтов big-endian. Как в десятичной записи, слева стоит разряд с бо́льшим весом.
+
+
+<a id="reading-example-offset-binary-messages"></a>
+
+### Какое число записано двумя байтами?
+
+В поле беззнакового целого сначала передан старший байт, затем младший. Такой порядок называют big-endian.
+
+```lmx
+firstByte :int 1
+secondByte :int 2
+return: firstByte * 256 + secondByte
+```
+
+Получилось 258. В обратном порядке, little-endian, те же два байта дали бы `2 × 256 + 1 = 513`. Согласовать порядок нужно до [отправки](../read.html?doc=html/reading/sockets.ru.md&lang=ru#reading-content).
+
+Полный пример: [reading\_offsets.lm2](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Freading_offsets.lm2&lang=ru#line-16).
+
+<a id="reading-figure-7"></a>
+
+![Вклад каждого байта](images/binary-messages-7.ru.svg)
+
+Сверху байты по порядку передачи, под ними вклад в число. Перенос единицы в старшую позицию умножает её вес на 256.
 
 ## Прежде чем читать, найти границу
 
@@ -3624,11 +3665,11 @@ document.binary\cmp\cmp_read_u32(@reader @value)
 
 <a id="reading-source-1"></a>
 
-1. Serialization — перевод [Процесс serialization объекта в некоторых случаях также называют…](https://en.wikipedia.org/wiki/Serialization#:~:text=This%20process%20of%20serializing%20an%20object%20is%20also%20called).
+1. Serialization — перевод [восстановление структуры данных из последовательности байтов…](https://en.wikipedia.org/wiki/Serialization#:~:text=This%20process%20of%20serializing%20an%20object%20is%20also%20called).
 
 <a id="reading-source-2"></a>
 
-2. Serialization — перевод [Для полезности некоторых из этих возможностей необходимо сохранять…](https://en.wikipedia.org/wiki/Serialization#:~:text=For%20some%20of%20these%20features%20to%20be%20useful).
+2. Serialization — перевод [копирование структуры данных в том виде, в каком…](https://en.wikipedia.org/wiki/Serialization#:~:text=For%20some%20of%20these%20features%20to%20be%20useful).
 
 <a id="reading-source-3"></a>
 
@@ -3641,6 +3682,10 @@ document.binary\cmp\cmp_read_u32(@reader @value)
 <a id="reading-source-5"></a>
 
 5. Python — struct, Applications — перевод [Точно задайте…](https://docs.python.org/3/library/struct.html#:~:text=Specify%20the%20exact%20byte%20order%2C%20size%2C%20and%20alignment.).
+
+<a id="reading-source-6"></a>
+
+6. Java SE — ByteOrder.BIG\_ENDIAN — перевод [расположены от…](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/nio/ByteOrder.html#:~:text=ordered%20from%20most%20significant%20to%20least%20significant).
 
 <details>
 <summary>Связанные материалы (1276)</summary>
@@ -4932,5 +4977,7 @@ Charles Gunyon and CMP contributors: [CMP — MessagePack implementation](https:
 Protocol Buffers contributors: [Protocol Buffers — Don’t Re-use a Tag Number](https://protobuf.dev/best-practices/dos-donts/). [Условия источника](https://developers.google.com/terms/site-policies).
 
 Python Software Foundation: [Python — struct, Applications](https://docs.python.org/3/library/struct.html). [Условия источника](https://docs.python.org/3/license.html).
+
+Oracle: [Java SE — ByteOrder.BIG\_ENDIAN](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/nio/ByteOrder.html). [Условия источника](https://docs.oracle.com/en/java/javase/21/docs/api/legal/copyright.html).
 
 текст, переводы и рисунки этой страницы созданы для проекта LMX и доступны по [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). При распространении указывайте эту страницу, лицензию и собственные изменения.

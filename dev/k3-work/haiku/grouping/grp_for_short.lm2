@@ -1,0 +1,9 @@
+# for with its head on one line, `for: (i :int 0) (i < 6) i++`: the sum of 0 to 5, the value 15 is the exit
+GrpForShort:
+    import: @layout
+    return: int
+    run:
+        total :int 0
+        for: (i :int 0) (i < 6) i++
+            total := total + i
+        return: total

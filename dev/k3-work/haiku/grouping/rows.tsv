@@ -1,0 +1,5 @@
+grp_cast_noparen	grp_cast_noparen.lm2	GrpCastNoparen\run	7	cast without parentheses (cast: int x): goal 7; today refused, see RESULT.md
+grp_cast_paren	grp_cast_paren.lm2	GrpCastParen\run	7	cast round writing (cast: (int) x): the value 7
+grp_cast_double_paren	grp_cast_double_paren.lm2	GrpCastDoubleParen\run	7	cast double parentheses (cast: ((int)) x): goal 7; see RESULT.md
+grp_for_short	grp_for_short.lm2	GrpForShort\run	15	for, head on one line: the sum 0..5
+grp_for_block	grp_for_block.lm2	GrpForBlock\run	15	for, head fields under for: the sum 0..5

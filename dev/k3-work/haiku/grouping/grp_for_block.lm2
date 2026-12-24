@@ -1,0 +1,12 @@
+# for with its head fields on lines of their own under `for:`: the same sum, the value 15 is the exit
+GrpForBlock:
+    import: @layout
+    return: int
+    run:
+        total :int 0
+        for:
+            i :int 0
+            i < 6
+            i++
+            total := total + i
+        return: total

@@ -1,0 +1,7 @@
+# cast without parentheses, `cast: int x`: the goal is the value 7 of a double 7.0 (as the round writing); today the translator refuses it
+GrpCastNoparen:
+    import: @layout
+    return: int
+    run:
+        x :double 7.0
+        return: cast: int x

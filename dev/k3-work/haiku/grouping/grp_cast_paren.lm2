@@ -1,0 +1,7 @@
+# the round writing, `cast: (int) x`: the value 7 of a double 7.0, the method returns it
+GrpCastParen:
+    import: @layout
+    return: int
+    run:
+        x :double 7.0
+        return: cast: (int) x

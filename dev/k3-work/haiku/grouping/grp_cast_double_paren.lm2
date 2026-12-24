@@ -1,0 +1,7 @@
+# the writing with double parentheses, `cast: ((int)) x`: the goal is the same value 7 as the other two writings
+GrpCastDoubleParen:
+    import: @layout
+    return: int
+    run:
+        x :double 7.0
+        return: cast: ((int)) x

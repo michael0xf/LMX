@@ -1,0 +1,1 @@
+type_of_value	type_of_value.lm2	TypeOfValue\run	0	packages: numbers; T read in the body is an input the caller fills (:607): type(value) is what type(x) reads; `T := type(x)` at the call; T takes no position

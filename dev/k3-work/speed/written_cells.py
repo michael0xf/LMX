@@ -11,7 +11,7 @@ import re
 import sys
 
 src = open(sys.argv[1], encoding="utf-8", errors="replace").read()
-head = re.search(r"/\* text \d+ [0-9a-f]+ (\d+) \*/", src)
+head = re.search(r"/\* text \d+ [0-9a-f]+ (\d+)(?: [0-9a-f]+)* \*/", src)
 if not head:
     sys.exit("the C has no `text <len> <hash> <N>` line")
 items = int(head.group(1))

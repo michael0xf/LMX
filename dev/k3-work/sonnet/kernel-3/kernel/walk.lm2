@@ -1755,7 +1755,7 @@ immutable:
             # address of a local Array. -1 where it is none such
             assigned:
                 arena :@KernelArena state\arena
-                if: state\flat = 0 || Printer\arena_place\field(arena cell) != Printer\field\frame || Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena cell) "\\") = 0
+                if: state\flat = 0 || Walk\state_to_int\system_method(state) != 0 || Printer\arena_place\field(arena cell) != Printer\field\frame || Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena cell) "\\") = 0
                     return: -1
                 left :@KernelLmx (cast: (@KernelLmx) cell@)
                 if: length(left) != 2U
@@ -2763,7 +2763,7 @@ immutable:
                 arena :@KernelArena state\arena
                 holder :@KernelLmx (cast: (@KernelLmx) slot@)
                 operands :@@ (cast: (@@) holder\storage)
-                if: length(holder) < 2U || Printer\arena_place\field(arena operands) != Printer\field\atom
+                if: Walk\state_to_int\system_method(state) != 0 || length(holder) < 2U || Printer\arena_place\field(arena operands) != Printer\field\atom
                     return: -1
                 base_word :@KernelLmx Names\arena_slot\lookup(arena operands)
                 state\wanted := base_word
@@ -8937,6 +8937,8 @@ immutable:
                 arena :@KernelArena state\arena
                 group :@KernelLmx Walk\method_group_to_ref_lmx\of(state method)
                 # a sink of the unit begins with the line of its module, which the assembly writes once for all the groups of the module
+                # the pointer to the graph of an entry is the root: it is written from the root, so that the mark of its call hands the method its owner
+                state\group := 0
                 module :@KernelLmx group
                 while: module != 0 && module\parent != 0 && Walk\arena_rooted_to_int\module_level(arena module) = 0
                     module := module\parent
@@ -9025,10 +9027,13 @@ immutable:
                     Walk\state_container_cell_size_to_int\before(state group 0 @lexical_total)
                     state\want_on := 0
                     lexical_name :@KernelLmx state\want_name
-                    state\callee := Walk\state_text_text_text_to_ref_lmx\library(state "Calls" "lexical_graph" "root")
-                    if: state\callee = 0 || lexical_name = 0
+                    if: lexical_name = 0
                         return: Walk\state_form_to_int\note(state "entry_lexical")
-                    if: LowerOut\text_word_to_int\add(made "    lm0_graph :@KernelLmx ") != 0 || Walk\state_slot_text_to_int\named_path(state 0 made) != 0 || LowerOut\text_char_to_int\put(made '(') != 0 || LowerOut\text_name_to_int\add(made lexical_name) != 0 || LowerOut\text_word_to_int\add(made ")\n") != 0
+                    # the entry is written from the root (`state\group` is 0 in it): its reads and the mark of its call go from there, and the mark hands the method its owner
+                    state\callee := Walk\state_text_text_text_to_ref_lmx\library(state "Calls" "lexical_graph" "root")
+                    if: state\callee = 0
+                        return: Walk\state_form_to_int\note(state "entry_lexical")
+                    if: LowerOut\text_word_to_int\add(made "    lm0_graph :@KernelLmx ") != 0 || Walk\state_slot_text_to_int\named_path(state 0 made) != 0 || LowerOut\text_char_to_int\put(made '(') != 0 || LowerOut\text_lmx_to_int\add(made lexical_name) != 0 || LowerOut\text_word_to_int\add(made ")\n") != 0
                         return: 2
                     state\callee := 0
                 if: state\heads != 0
@@ -13150,9 +13155,7 @@ immutable:
             # :408), so it is refused by name where it is written; 0 for a system TYPE, a name of C, a head under @ and a name that is no Structure
             structure_typed:
                 arena :@KernelArena state\arena
-                # a head that is no word (Builder arena_place_named_declared_to_ref_lmx head_known gives a Structure of one cell for one it cannot spell) names no
-                # Structure: its storage is pointers, not bytes
-                if: name = 0 || Records\value\type_of((cast: (@byte) name)) != Types\arena_to_ref_lmx\characters(arena) || length(name) = 0U
+                if: name = 0 || length(name) = 0U
                     return: 0
                 chars :@char (cast: (@char) name\storage)
                 # a TYPE that the Printer wrote may end with its line break
@@ -14668,8 +14671,9 @@ immutable:
                     target :@@ actuals + i
                     # a named actual gives its value to the input the label names: the value is walked, the label is no expression
                     label :@KernelLmx 0
-                    if: Walk\state_slot_group_to_int\labelled(state target label_group) != 0
-                        pair :@KernelLmx (cast: (@KernelLmx) target@)
+                    named_at :@@ Walk\state_grouped_to_ref_ref\left(state target)
+                    if: Walk\state_slot_group_to_int\labelled(state named_at label_group) != 0
+                        pair :@KernelLmx (cast: (@KernelLmx) named_at@)
                         label := Names\arena_slot\lookup(arena (cast: (@@) pair\storage))
                         target := (cast: (@@) pair\storage) + 1U
                     if: generic != 0 && label = generic
@@ -15143,7 +15147,8 @@ immutable:
                     if: Walk\state_slot_text_to_int\named_path(state 0 text) != 0 || LowerOut\text_char_to_int\put(text '(') != 0
                         return: 2
                     state\callee := 0
-                    if: LowerOut\text_word_to_int\add(text "lm0_graph, ") != 0 || LowerOut\text_number_to_int\write(text Records\arena_list_slot_to_size_t\index(arena owner met\cell)) != 0 || LowerOut\text_word_to_int\add(text "U, \"\", \"") != 0 || LowerOut\text_lmx_to_int\add(text named) != 0 || LowerOut\text_word_to_int\add(text "\")))@") != 0
+                    spot_skip :size_t 0U
+                    if: Walk\state_owner_text_size_to_int\based(state owner text @spot_skip) != 0 || LowerOut\text_word_to_int\add(text ", ") != 0 || LowerOut\text_number_to_int\write(text Records\arena_list_slot_to_size_t\index(arena owner met\cell)) != 0 || LowerOut\text_word_to_int\add(text "U, \"\", \"") != 0 || LowerOut\text_lmx_to_int\add(text named) != 0 || LowerOut\text_word_to_int\add(text "\")))@") != 0
                         return: 2
                     if: Walk\state_reading_to_int\note(state) != 0
                         return: 2
@@ -16378,8 +16383,13 @@ immutable:
                         Catalogue\state_outcome_text\ready(state 0 arena\catalogue)
                     held_row :@size_t state\taken_table + (held - 1U) * (cast: (size_t) Splice\word\width)
                     if: state\holes != 0 && state\flat != 0 && held_row[Splice\word\graph] != 0U
-                        if: LowerOut\text_char_to_int\put(text '\001') != 0 || LowerOut\text_char_to_int\put(text 'T') != 0 || LowerOut\text_char_to_int\put(text '\001') != 0
-                            return: 2
+                        # no mark inside the path to a callee's owner, as for a numbered one
+                        if: state\owner_marking = 0
+                            if: LowerOut\text_char_to_int\put(text '\001') != 0 || LowerOut\text_char_to_int\put(text 'T') != 0
+                                return: 2
+                            taken_outcome :int Walk\state_owner_mark_to_int\written(state state\callee text)
+                            if: taken_outcome != 0
+                                return: taken_outcome
                         if: Walk\state_to_int\reading(state) != 0
                             return: 2
                     return: 0
@@ -16387,8 +16397,13 @@ immutable:
                     return: 2
                 if: state\holes != 0 && state\flat != 0
                     # THE HOLE after the name: the mark, the callee's number, the mark. The assembly of the unit fills it: the pointer to the graph is given to the call where the callee's group needs it
-                    if: LowerOut\text_char_to_int\put(text '\001') != 0 || LowerOut\text_number_to_int\write(text state\reached_number) != 0 || LowerOut\text_char_to_int\put(text '\001') != 0
-                        return: 2
+                    # no mark inside the path to a callee's owner: the read it calls is handed no pointer, and a mark within a mark would end the outer one
+                    if: state\owner_marking = 0
+                        if: LowerOut\text_char_to_int\put(text '\001') != 0 || LowerOut\text_number_to_int\write(text state\reached_number) != 0
+                            return: 2
+                        marked_outcome :int Walk\state_owner_mark_to_int\written(state (cast: (@KernelLmx) state\reach[state\reached_number - 1U]) text)
+                        if: marked_outcome != 0
+                            return: marked_outcome
                     # THE CALL is recorded for the method whose text this is, state writing: every text the walk writes for a method stays in that method (its condition lines, the values it passes, the
                     # locals at its head), R0 declares the pointer itself and an entry reaches it from its lexical, so none of the two records; an address is recorded as a call, which can only give a
                     # formal too many, and the address of a method that needs it is refused at the assembly
@@ -17596,15 +17611,17 @@ immutable:
                         k := k + 1U
                         continue
                     labelled_actual :int 0
-                    if: Printer\arena_place\field(arena actuals + k) = Printer\field\frame && Walk\lmx_text_to_int\among(Names\arena_slot\lookup(arena actuals + k) ":=") != 0
-                        pair :@KernelLmx (cast: (@KernelLmx) (actuals + k)@)
+                    # whether the actual is named is asked of the field as grouping leaves it: `f((v := 1))` is the named actual `v` (the author, 24 December)
+                    stands :@@ Walk\state_grouped_to_ref_ref\left(state actuals + k)
+                    if: Printer\arena_place\field(arena stands) = Printer\field\frame && Walk\lmx_text_to_int\among(Names\arena_slot\lookup(arena stands) ":=") != 0
+                        pair :@KernelLmx (cast: (@KernelLmx) stands@)
                         if: length(pair) = 2U && Printer\arena_place\field(arena (cast: (@@) pair\storage)) = Printer\field\atom
                             labelled_actual := 1
                     target :size_t 0U
                     value_cell :@@ actuals + k
                     positionless :@KernelLmx Walk\state_auto_to_ref_lmx\kept(state group)
                     if: labelled_actual != 0
-                        label_pair :@KernelLmx (cast: (@KernelLmx) (actuals + k)@)
+                        label_pair :@KernelLmx (cast: (@KernelLmx) stands@)
                         label :@KernelLmx Names\arena_slot\lookup(arena (cast: (@@) label_pair\storage))
                         value_cell := (cast: (@@) label_pair\storage) + 1
                         target := counted
@@ -17954,17 +17971,22 @@ immutable:
                     climb := climb\parent
                 if: depth = 0U
                     return: Walk\state_form_to_int\note(state "graph_place_owner")
-                level :size_t 0U
+                from :size_t 0U
+                base_text :@LowerText LowerOut\to_ref_text\new()
+                if: base_text = 0 || Walk\state_owner_text_size_to_int\based(state node base_text @from) != 0
+                    return: 2
+                level :size_t from
                 while: level < depth
                     state\callee := read_call
                     if: Walk\state_slot_text_to_int\named_path(state 0 text) != 0 || LowerOut\text_char_to_int\put(text '(') != 0
                         return: 2
                     level := level + 1U
                 # the pointer to the graph is the local lm0_graph of the method (the unit gives it as a hidden formal where it is needed; R0 declares it)
-                if: LowerOut\text_word_to_int\add(text "lm0_graph, ") != 0
+                if: LowerOut\text_bytes_count_to_int\add(text base_text\bytes base_text\used) != 0 || (from < depth && LowerOut\text_word_to_int\add(text ", ") != 0)
                     return: 2
+                LowerOut\text_to_int\release(base_text)
                 state\callee := 0
-                step :size_t 0U
+                step :size_t from
                 while: step < depth
                     up :size_t depth - 1U - step
                     child :@KernelLmx node
@@ -18181,18 +18203,23 @@ immutable:
                     state\callee := choose_call
                     if: Walk\state_slot_text_to_int\named_path(state 0 text) != 0 || LowerOut\text_char_to_int\put(text '(') != 0
                         return: 2
-                level :size_t 0U
+                from :size_t 0U
+                base_text :@LowerText LowerOut\to_ref_text\new()
+                if: base_text = 0 || Walk\state_owner_text_size_to_int\based(state owner base_text @from) != 0
+                    return: 2
+                level :size_t from
                 while: level < depth
                     state\callee := read_call
                     if: Walk\state_slot_text_to_int\named_path(state 0 text) != 0 || LowerOut\text_char_to_int\put(text '(') != 0
                         return: 2
                     level := level + 1U
                 # the pointer to the graph is the local lm0_graph of the method (the unit gives it as a hidden formal where it is needed; R0 declares it)
-                if: LowerOut\text_word_to_int\add(text "lm0_graph, ") != 0
+                if: LowerOut\text_bytes_count_to_int\add(text base_text\bytes base_text\used) != 0 || LowerOut\text_word_to_int\add(text ", ") != 0
                     return: 2
+                LowerOut\text_to_int\release(base_text)
                 state\callee := 0
                 # each step: the number of the field in the Structure the reads have reached; the first is the one next to the root. The owner and its parents are climbed once for each step
-                step :size_t 0U
+                step :size_t from
                 while: step < depth
                     # the step-th field from the root is the one that stands (depth - 1 - step) levels above the leaf
                     up :size_t depth - 1U - step
@@ -19200,6 +19227,99 @@ immutable:
                 cell[0] := met_cell
                 return: met\owner
         ---
+        # THE HIDDEN INPUT `lm0_graph` OF A COMPILED METHOD IS THE OWNER IT STANDS IN, its group, in the graph of the Thread that runs it (COMPILED-CODE-AND-THE-GRAPH-20261224);
+        # R0's is the root. A place is reached from it up by `parent`, to the lowest Structure that holds both, and down by the reads: nothing above that Structure is touched
+        state_owner_text_size_to_int:
+            state :@WalkState
+            owner :@KernelLmx
+            text :@LowerText
+            skip :@size_t
+            return: int
+            # writes the base; `skip` is how many of the steps from the root down to `owner` the base has already made. 0 written; 2 where memory is short
+            based:
+                start :@KernelLmx state\group
+                # R0 is written with no group: its pointer stands for `code_root`, the top of the code being translated (the root of the graph in the tool, S under `sys.translate`)
+                if: start = 0
+                    start := state\code_root
+                if: start = 0
+                    start := owner
+                    while: start != 0 && start\parent != 0
+                        start := start\parent
+                up :size_t 0U
+                common :@KernelLmx start
+                while: common != 0 && common\parent != 0
+                    held :@KernelLmx owner
+                    while: held != 0 && held != common
+                        held := held\parent
+                    if: held = common
+                        break
+                    common := common\parent
+                    up := up + 1U
+                level :size_t 0U
+                above :@KernelLmx common
+                while: above != 0 && above\parent != 0
+                    level := level + 1U
+                    above := above\parent
+                skip@ := level
+                climbed :size_t up
+                if: up != 0U
+                    kept_method :@KernelLmx state\method
+                    kept_callee :@KernelLmx state\callee
+                    kept_marking :int state\owner_marking
+                    # writing the call of the kernel's step up must leave the walk as it was: the names of the read that follows are taken from these
+                    kept_bound :@KernelLmx state\bind_callee
+                    kept_want :@KernelLmx state\want_name
+                    kept_wanted :@KernelLmx state\wanted
+                    kept_reached :size_t state\reached_number
+                    if: state\method = 0
+                        state\method := owner
+                    above_call :@KernelLmx Walk\state_text_text_to_ref_lmx\library(state "Records" "owner_above_to_ref")
+                    state\method := kept_method
+                    if: above_call = 0
+                        return: Walk\state_form_to_int\note(state "graph_place_read")
+                    state\owner_marking := 1
+                    while: climbed != 0U
+                        state\callee := above_call
+                        if: Walk\state_slot_text_to_int\named_path(state 0 text) != 0 || LowerOut\text_char_to_int\put(text '(') != 0
+                            return: 2
+                        climbed := climbed - 1U
+                    state\callee := kept_callee
+                    state\owner_marking := kept_marking
+                    state\bind_callee := kept_bound
+                    state\want_name := kept_want
+                    state\wanted := kept_wanted
+                    state\reached_number := kept_reached
+                if: LowerOut\text_word_to_int\add(text "lm0_graph") != 0
+                    return: 2
+                while: climbed != up
+                    if: LowerOut\text_char_to_int\put(text ')') != 0
+                        return: 2
+                    climbed := climbed + 1U
+                return: 0
+        ---
+        # THE CALLEE'S OWNER IN THE MARK OF A CALL, for both marks (by the callee's number, and of a word taken from the stored C): the byte 2, the path to the owner as the
+        # caller reaches it, the byte 1; the assembly of the unit puts the path where the callee takes the pointer
+        state_owner_mark_to_int:
+            state :@WalkState
+            callee :@KernelLmx
+            text :@LowerText
+            return: int
+            written:
+                if: LowerOut\text_char_to_int\put(text '\002') != 0
+                    return: 2
+                kept_callee :@KernelLmx state\callee
+                kept_number :size_t state\reached_number
+                state\owner_marking := 1
+                outcome :int Walk\state_owner_text_text_to_int\graph_owner(state callee\parent text)
+                state\owner_marking := 0
+                state\callee := kept_callee
+                state\reached_number := kept_number
+                if: outcome != 0
+                    return: outcome
+                if: LowerOut\text_char_to_int\put(text '\001') != 0
+                    return: 2
+                return: 0
+        ---
         state_owner_text_text_to_int:
             state :@WalkState
             owner :@KernelLmx
@@ -19209,15 +19329,47 @@ immutable:
             graph_owner:
                 arena :@KernelArena state\arena
                 above :@KernelLmx owner\parent
-                if: above = 0
-                    return: LowerOut\text_word_to_int\add(text "lm0_graph")
+                standing :@KernelLmx state\group
+                if: standing = 0
+                    standing := state\code_root
+                while: standing != 0 && standing != owner
+                    standing := standing\parent
+                if: above = 0 || standing = owner
+                    skipped :size_t 0U
+                    return: Walk\state_owner_text_size_to_int\based(state owner text @skipped)
                 cells :@@ (cast: (@@) above\storage)
                 at :size_t 0U
                 while: at < length(above) && cells[at] != (cast: (@) owner)
                     at := at + 1U
+                # a Structure under a block of a modifier (`immutable:`) names the holder of the block as its parent, and its cell stands in the block: the path goes through the block
+                block :@KernelLmx 0
+                in_block :size_t 0U
                 if: at >= length(above)
-                    return: 2
+                    around :size_t 0U
+                    while: block = 0 && around < length(above)
+                        candidate :@KernelLmx (cast: (@KernelLmx) cells[around])
+                        if: candidate != 0 && Records\value\type_of((cast: (@byte) candidate)) = Types\arena_to_ref_lmx\structure(arena)
+                            found_at :size_t Records\arena_list_child_to_size_t\position(arena candidate owner)
+                            if: found_at < length(candidate)
+                                block := candidate
+                                in_block := found_at
+                                at := around
+                        around := around + 1U
+                    if: block = 0
+                        return: 2
+                # the kernel's method is found from the root: where no method is being written, the owner asked about leads there
+                kept_method :@KernelLmx state\method
+                if: state\method = 0
+                    state\method := owner
                 step :@KernelLmx Walk\state_text_text_to_ref_lmx\library(state "Records" "owner_index_to_ref")
+                state\method := kept_method
+                if: step != 0 && block != 0
+                    if: LowerOut\text_word_to_int\add(text "(cast: (@KernelLmx) ") != 0
+                        return: 2
+                    state\callee := step
+                    if: Walk\state_slot_text_to_int\named_path(state 0 text) != 0 || LowerOut\text_char_to_int\put(text '(') != 0
+                        return: 2
+                    state\callee := 0
                 if: step = 0 || LowerOut\text_word_to_int\add(text "(cast: (@KernelLmx) ") != 0
                     return: 2
                 state\callee := step
@@ -19229,6 +19381,9 @@ immutable:
                     return: outcome
                 if: LowerOut\text_word_to_int\add(text ", ") != 0 || LowerOut\text_number_to_int\write(text at) != 0 || LowerOut\text_word_to_int\add(text "U))") != 0
                     return: 2
+                if: block != 0
+                    if: LowerOut\text_word_to_int\add(text ", ") != 0 || LowerOut\text_number_to_int\write(text in_block) != 0 || LowerOut\text_word_to_int\add(text "U))") != 0
+                        return: 2
                 return: 0
         ---
         state_slot_name_to_int:

@@ -263,6 +263,22 @@ PieceCall:
                 ---
                 return: 0
     ---
+    handed:
+        x :int
+        @: body
+        return: int
+        run:
+            body()
+            return: x
+    ---
+    written:
+        return: int
+        run:
+            total :int 3
+            a :int PieceCall\handed\run(x := 2, body := (total := total + 2))
+            b :int PieceCall\handed\run((x := 7), (body := (total += 10)))
+            return: 1000 * a + 100 * b + total
+    ---
     numbers:
         position :int 0
         return: int
@@ -429,6 +445,9 @@ PieceCall:
         PieceCall\pair\three(iteration := (item :int PieceCall\numbers\next()), body := (doubled :int item, doubled *= 2, named_sum += doubled))
         if: named_sum != 14
             return: 37
+        # a round group of one assignment is the named actual, `((x := 7))` as `(x := 7)`
+        if: PieceCall\written\run() != 2715
+            return: 40
         # `return` in a supplied body leaves the method the body is written in
         if: PieceCall\leaving\with_value\run() != 102
             return: 11

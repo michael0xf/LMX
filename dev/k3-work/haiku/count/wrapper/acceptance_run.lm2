@@ -86,6 +86,13 @@ AcceptanceRun:
         entry :@char
         return: int
         run:
+            # the parser's `serve` is an address that compiled code is given (parser_service.lm2:50); the translator writes only the methods that a program
+            # reaches, so the wrapper takes the address: its graph then holds the machine code, and the rows that run the parser stop at no missing form
+            # (mac-opus, 24 December)
+            reached :@Calls\Body @(ParserService\arena_lexical_result\serve)
+            if: reached = 0
+                c.printf("NOT-RUN %s the parser's serve has no address\n" case_name)
+                return: 0
             count :size_t 0U
             recipe_text :@char Platform\path_out_count\read(recipe_path @count)
             if: recipe_text = 0
@@ -136,8 +143,13 @@ AcceptanceRun:
             group :@KernelLmx root
             if: has != 0
                 group := AcceptanceRun\holder_path\method(arena root prefix)
+            # the entry `-` (no entry): the file is the program itself and its root lines are the code that runs (prepare_case.sh drops the dash);
+            # the root is then the method that runs, as the acceptance driver starts such a program
+            root_run :int (cast: (int) (has = 0 && entry[0] = '-' && entry[1] = 0))
             method :@KernelLmx 0
-            if: group != 0
+            if: root_run != 0
+                method := root
+            if: root_run = 0 && group != 0
                 method := AcceptanceRun\holder_path\method(arena group name)
             if: has != 0 && group = 0
                 c.printf("NOT-RUN %s no group %s in the graph\n" case_name prefix)

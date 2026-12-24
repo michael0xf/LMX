@@ -26,7 +26,7 @@ files_of() {
         expression) echo "operations operand static" ;;
         binding) echo "modifiers" ;;
         interpreter) echo "interpreter door native_rows" ;;
-        translator) echo "walk walk_text translator unit unit_check unit_declarations unit_text calls lower_text target sys" ;;
+        translator) echo "walk walk_text translator native_thunks unit unit_check unit_declarations unit_text calls lower_text target sys" ;;
         l1) echo "l1_cname l1_emit_decl l1_emit_expr l1_emit_fn l1_emit_header l1_emit_stmt l1_headers l1_path l1_platform l1_state l1_text l1_unit splice" ;;
         cdoor) echo "cdoor cdoor_records atomic_doors l1_receivers layout thread_tls callback platform" ;;
         thread) echo "message thread thread_mail post deliver exchange schedule turn executor executor_mail manager running_lane running_work service settle orphan child reparent process_deadline stub execution_roots retention collection graph_transfer clock" ;;

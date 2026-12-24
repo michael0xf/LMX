@@ -457,3 +457,25 @@ shared_ref_5	shared_ref_5.lm2	SharedRef5\run	0	a pointer whose target is outside
 include_inside	include_inside.lm2	Words\run	0	an include: inside a module is written where the module is in the product
 include_unreached	include_unreached.lm2	Words\run	0	the include: of a module that is not reached is not written into the product
 own_service	own_service.lm2	OwnService\run	0	a program with a Structure Service of its own: its name wins over the kernel's (LMX_grammar :1089)
+root_service	../programs/root_service.lm2	RootService\run	8	a Structure Service at the root of a program beside the kernel's: the program's own (LMX_grammar :1089)
+own_thread	../programs/own_thread.lm2	OwnThread\run	0	a program with a Thread of its own and a method whose path is a kernel method's
+post_named	post_named.lm2	PostNamed\turn	0	actuals by name in post: and in its answers
+dot_call	dot_call.lm2	DotCall\run	0	a kernel Structure reached from a program by a dot, nothing included (LMX_grammar :1087; the author, 16 December)
+native_rows_call	native_rows_call.lm2	NativeRowsCall\run	0	the row of a method found in the printed table of the unit and called through the thunk of its shape
+block_defaults	block_defaults.lm2	BlockDefaults\run	0	two initializers of a block are two inputs with defaults
+dot_own_thread	../programs/dot_own_thread.lm2	DotOwnThread\run	0	a program with its own Thread calls its own by \ and the kernel's by a dot
+post_values	post_values.lm2	PostValues\turn	0	a letter carries a text by a copy and a Thread by its address
+post_address_refused	post_address_refused.lm2	PostAddress\turn	refused:11	an address of this Thread in a post: is refused
+shared_ref_1	shared_ref_1.lm2	SharedRef1\run	0	two pointer places on one Structure: written as paths, read back as one address
+shared_ref_2	shared_ref_2.lm2	SharedRef2\run	0	a cycle made at run time: A writes @(Root\B), B writes @A; the restored graph holds the cycle
+shared_ref_3	shared_ref_3.lm2	SharedRef3\run	0	a reference upward to the owner is written by its name and read back
+array_literal_call_and	array_literal_call_and.lm2	ArrayLiteralCallAnd\run	refused:15	a call among the elements of a written list given to an Array input: computed where the call stands, not written yet
+array_literal_call_loop	array_literal_call_loop.lm2	ArrayLiteralCallLoop\run	refused:15	a call among the elements of a written list given to an Array input: computed where the call stands, not written yet
+signature_root_call	signature_root_call.lm2	SignatureRootCall\run	refused:15	a call through a variable of the root (e085 as written): not written yet, said by the translator
+type_of_array	type_of_array.lm2	TypeOfArray\run	0	type(x) of an Array as a value: one description for two []int, another for []char (e103)
+platform_names	platform_names_linux.lm2	PlatformNames\run	0	words that the headers of a platform define as macros (max, far, near, interface) as names of a program
+book_e067	book_e067.lm2	E067\run	0	book e067
+book_g023	book_g023.lm2	G023\run	0	book g023
+root_int_block	root_int_block.lm2	RootIntBlock\run	0	a path through a TYPE block and a bare name
+dot_import	dot_import.lm2	DotImport\run	0	import: K.* of a kernel package
+root_int_write	root_int_write.lm2	RootIntWrite\run	0	write into a name of a block

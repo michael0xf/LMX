@@ -218,7 +218,7 @@ immutable:
                 if: word = 0 || marks = 0U || CDoor\arena_name_to_int\door(arena word) != 0
                     return: 0
                 zero :@KernelLmx Names\arena_slot\lookup(arena cells + 2U)
-                if: zero = 0 || Printer\arena_name\composite(arena zero) != 0 || length(zero) != 1U || ((cast: (@char) zero\storage))[0] != '0'
+                if: zero = 0 || length(zero) != 1U || ((cast: (@char) zero\storage))[0] != '0'
                     return: 0
                 target :@KernelLmx 0
                 level :@KernelLmx structure
@@ -1018,7 +1018,7 @@ immutable:
                         if: kind = Printer\field\frame
                             # sizeof and alignof are the C compiler's of the target (an extent obtained when the declaration runs): they are no record of the Reader's, so the square is no extent of records
                             # alone; sys.priority takes a sign, a list of its own (with operators, the refusal of an extent, it is a name: a runtime extent)
-                            if: name != 0 && Printer\arena_name\composite(arena name) = 0 && length(name) = 12U && Memory\left_right_count\compare((cast: (@char) name\storage) "sys.priority" 12U) = 0
+                            if: name != 0 && length(name) = 12U && Memory\left_right_count\compare((cast: (@char) name\storage) "sys.priority" 12U) = 0
                                 if: operators = 0
                                     opens := 1
                                 else:

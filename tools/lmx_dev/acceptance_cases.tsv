@@ -377,10 +377,6 @@ dl_12_2d_same	dl_12_2d_same.lm2	DeclTwoDSame\run	0	nested rows and a written lis
 dl_17_dyn_assign_two	dl_17_dyn_assign_two.lm2	DeclDynAssignTwo\run	0	nested rows and a written list
 dl_18_dyn_assign_five	dl_18_dyn_assign_five.lm2	DeclDynAssignFive\run	0	nested rows and a written list
 in_07_2d_same	in_07_2d_same.lm2	InTwoDSame\run	0	nested rows and a written list
-decimal_local	decimal_local.lm2	NumbersDecimalLocal\check\run	0	a place of the system TYPE decimal: 16 bytes, by value as a local; a copy does not share
-decimal_input	decimal_input.lm2	NumbersDecimalInput\check\run	0	a decimal as an input by value
-decimal_result	decimal_result.lm2	NumbersDecimalResult\check\run	0	a decimal as a result, received by a declaration and by :=
-decimal_add	decimal_add.lm2	NumbersDecimalAdd\check\run	0	two decimal inputs and a decimal result: 0.10 + 0.20 is 0.30 by the library
 decimal_sum	decimal_sum.lm2	NumbersDecimalSum\check\run	refused:11	a + b on two decimals without the library in the recipe: refused by its true cause, the method and the way to name it
 array_list_self	array_list_self.lm2	ArrayListSelf\run	0	a list reads the Array it assigns
 sljit_int	sljit_int.lm2	SljitInt\run	0	SLJIT slice 1: a method over int from the graph of its L1, three answers (C, interpreter, SLJIT)
@@ -613,3 +609,14 @@ root_place_local	root_place_local.lm2	RootPlaceLocal\run	refused:11	a Structure 
 sqlite_purchases	../programs/sqlite_purchases.lm2	-	0	packages: sqlite; a database made, rows written, closed, opened again and read; a statement that SQLite refuses is told by its words
 sqlite_examples	../programs/sqlite_examples.lm2	-	0	packages: sqlite; three programs of the catalogue (docs/core_catalog/examples/data_sqlite_*): bound values 42, a rollback 50, a snapshot 7
 sqlite_two_threads	../programs/sqlite_two_threads.lm2	-	0	packages: sqlite; a made Thread writes by a connection of its own while the root reads by another
+decimal_local	decimal_local.lm2	NumbersDecimalLocal\check\run	0	packages: numbers; a place of the system TYPE decimal: 16 bytes, by value as a local; a copy does not share
+decimal_input	decimal_input.lm2	NumbersDecimalInput\check\run	0	packages: numbers; a decimal as an input by value
+decimal_result	decimal_result.lm2	NumbersDecimalResult\check\run	0	packages: numbers; a decimal as a result, received by a declaration and by :=
+decimal_add	decimal_add.lm2	NumbersDecimalAdd\check\run	0	packages: numbers; two decimal inputs and a decimal result: 0.10 + 0.20 is 0.30 by the library
+decimal_type_array	decimal_type_array.lm2	DecimalTypeArray\run	0	packages: numbers; decimal values and decNumber called by the program, no method of the module reached, no include of C
+decimal_type_keep	decimal_type_keep.lm2	DecimalTypeKeep\run	0	packages: numbers; the same with a decimal returned through a sub-method
+named_lookup	named_lookup.lm2	NamedLookupCheck\run	0	walk name lookup: group under a modifier found; same-name record before the group must not win; absent name gives 0
+interpreter_records	interpreter_records.lm2	InterpreterRecords\run	0	a field of a record of the registry of C through a pointer in the interpreter: read, written, its address, a path through it; refused to a text from outside
+interpreter_signatures	interpreter_signatures.lm2	InterpreterSignatures\run	0	a method called through a place of its signature in the interpreter, with the labels of the signature; the address of a Structure in a place @KernelLmx
+root_field_index	../programs/root_field_index.lm2	PArrField\run	0	an index on an Array field through a pointer to a Structure
+root_field_copy	../programs/root_field_copy.lm2	RootFieldCopy\run	0	an Array field takes the elements, not the address

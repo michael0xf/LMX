@@ -67,3 +67,52 @@ guess: report the two spellings and their trees.
 The program refuses every probe with its row and nothing else, passes `near_forms.lm2`, and its run over
 `lmx-dev/kernel-3/kernel` is reported whole: the number of findings by row, and every finding that looks false with
 its line of source.
+
+## Row 6 over src/, judged (24 December 2026; asked by Opus; nothing run by me)
+
+helper's mended gate gives 24 findings of row 6 in six kernel files (dev/k3-work/helper/daily-gate/run/row6-reasons.txt);
+finder gave the line, the number and what happens beyond it for each (dev/k3-work/finder/ROW6-PLACES.tsv, 64ca11a54).
+The test files' findings were not in the list and are not judged here.
+**The measure (D):** row 6 is about a ceiling a written program can meet. A number is no such ceiling where it is
+the width of a TYPE or of a format, the arity of one method, a cache that wraps and computes again, or the length
+of a literal list written beside it (and there the number should not be written at all).
+
+**The depths: every one is a ceiling.**
+
+| Place | Number | Beyond it | Judgement | Owner |
+| --- | --- | --- | --- | --- |
+| interpreter.lm2:2855, `state\frame\depth` | 250 | refused, «a nesting of blocks this deep is not interpreted yet» | a ceiling, told honestly; its cause is that a place's level is a byte (layout.lm2:820). The level is as wide as a depth, and the test goes | fifth |
+| catalogue.lm2:361, the chain of parents | 64 | SILENT: the outer ancestors are dropped and a shortened name is written | a fault today: a wrong name in the catalogue. The stack of the same file at :225 grows by doubling; so does this | helper |
+| walk.lm2:10247, :10318, :10773, :10821, the searches of a piece | 40 | SILENT `return: 0`, the answer of «not found» | a fault today: a loop word, a `catch:` name, a named place or a call deeper than 40 is not seen. Every operation is a frame, so a long expression may be enough (to pin by a case). A body is a tree: the recursion needs no bound | sonnet |
+
+**The tables of a piece (walk.lm2, all of 24 December): every one is a ceiling.**
+
+| Place | Number | Beyond it | Judgement |
+| --- | --- | --- | --- |
+| :10337 `piece_caught` | 16 | SILENT: the seventeenth name of a `catch:` is not recorded | a fault today |
+| :10550 `piece_names`, `piece_types` | 64 | refused, «a piece that names more places than the table holds» | the «64 local places» of Astra's review of 23 December over again |
+| :10735 `piece_leaves` | 32 | refused, «a piece with more transfers than the table holds» | a ceiling |
+| :16111 `piece_actuals`, `piece_inputs` | 4 | refused, «… more than four pieces at one call (slice 1)» | a ceiling an ordinary call meets: a method with five bodies |
+
+Owner: sonnet. Lists that grow, the one kind the walk has already; no table of a written size in `WalkState`.
+
+**No ceiling; the reason for the line beside the gate.**
+
+| Place | Number | The reason |
+| --- | --- | --- |
+| printer.lm2:903, `arena\memo` | 1024 | a memo: the index is masked, an entry is replaced, a miss computes the answer again |
+| numbers.lm2:156, `source` | 4 | a record of fixed shape: sign, exponent, magnitude |
+| numbers.lm2:178, `scratch` | 96 | the width of the TYPE `decimal` (decimal128: 34 digits, exponents −6176 to 6111) |
+| numbers.lm2:343, `scratch` | 48 | the format's own 11 declets |
+| interpreter_numbers.lm2:209, :93, `actuals` | 3, 2 | the arity of the method it calls |
+| interpreter_numbers.lm2:98, `numeral` | 64 | the widest text of a sign, a 64-bit magnitude, `e` and an exponent is 34 characters |
+| interpreter_numbers.lm2:280, `pairs` | 26 | a literal list. But its length is written by hand beside it: written without the number, with the loop to `length(pairs)`, the gate has nothing to find (a small mend) |
+
+**Not judged, a question to the library's owner (mac-numbers):** interpreter_numbers.lm2:208 and :92 `made :[64]byte`,
+:75 `failed :[64]byte`: the library's C writes there and no size is passed. If the widest result and the widest
+failure are bounded by a TYPE, the place is `sizeof` of that TYPE and no number; if a big integer can be written
+there by value, it is a ceiling with a write past the place. And :63 `path :[128]char`: no ceiling only if the
+three names are always the library's own; whether a program's TYPE name can reach `module`.
+**Beside row 6, for the numbers' page:** a numeral of more than 34 significant digits at a `decimal` place comes
+back as «not made» (numbers.lm2:213-214, a silent 0) and is then not admitted (admission.lm2:34). Whether it is
+rounded or refused, and with what words, is the library's rule, not the gate's.

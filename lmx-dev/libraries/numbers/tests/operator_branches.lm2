@@ -1,7 +1,6 @@
 include: "<stddef.h>"
 include: "<decContext.h>"
 include: "<decQuad.h>"
-include: "<lmx_decquad.c>"
 include: "<string.h>"
 
 # The two branches fable_pc asks to see before code (23 December 2026): the implementations of a sign for a TYPE are `case` branches headed by the TYPE

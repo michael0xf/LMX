@@ -159,3 +159,37 @@ The book names no failure of these operators (searched). So:
 - the implicit `interpreter` failure (a length that does not fit, an index out of range; :1981, :2031) is not in
   the list: «implicit failures whose lists need not be written» (:1707); a refusal at translation is not in it;
 - no branch for «an empty list»: the read finds what stands there.
+
+## The description of a primitive as a value at run time (24 Dec; asked by Opus for the books' e104, e107; D; nothing run)
+
+Wanted: `sys.descriptor(int)`, `type(x)` of a plain `double`, `choose(T)` with `T :lmx type(x)`. Today only the
+description of an Array is read, from its record.
+**The book.** :2054 «`type(x)` returns the `lmx` value from the `type` field of the `{type value}` record …
+Constant primitive, pointer and Array types use shared descriptions». :221 «The translator and interpreter … use
+the process-wide type tables. They prepare canonical descriptions for primitives, pointers and Arrays. Before a
+graph enters compilation, the descriptions referenced by its finished records must be available». :1854 «Ready
+static primitive, pointer and Array descriptions are shared across the process». :143 «Restoration in another
+context finds or creates shared canonical type descriptions and relocates the references to them». 12.2:
+«`savedType`, `typeInfo`, and `currentTypeInfo` refer to the same immutable type description».
+1. **One for the process, immutable; not one for an arena.** In the kernel that is the canonical arena, from which
+   every arena of the process is opened. So the address of the description of `double` is the same in a Thread of
+   another arena, and `T = type(y)` compares two addresses, as the book compares.
+2. **Where the cell lies: in the graph, and it is there already.** Every `{type value}` record holds in its `type`
+   word the address of the canonical description; that word is set when the graph is built at the start, for every
+   record (:143). So:
+   - `type(x)` of a place that has its record at run time is one load of that word;
+   - where the TYPE is known at translation and the place has no record at run time (a plain `double` of C), and
+     for `sys.descriptor(int)`, the expression is fully determined, and by :177 the builder stores its finished
+     record, `{lmx address of the description}`: a literal of the method's own graph. The compiled method reads
+     that record. It is bound at the start by the act that sets every other TYPE word.
+   Opus's leaning, then, with the place named: no table beside the graph, no search by a name at a read.
+3. **`choose(T)`**: the key of a `case` branch headed by a primitive is that same description («the base type for
+   primitives»; :223 «Branch selection checks exact key identity»), a literal of the graph likewise; where T is
+   known at translation the branch is chosen there.
+4. **Not in this:** a computed TYPE (`[n]int` with `n` at run) has its description in the frame (:2054); a user
+   Structure «is its own type in its graph. It has no entry in the process-wide type table» (:223), so across
+   Threads two copies are two TYPEs by identity and one by `satisfies`.
+5. **`sys.descriptor(S)` of an instance** is another thing under the same word: 13.4 «a Structure holding addresses
+   of S's three actual header fields, in the order `parent`, `length`, `storage`», live addresses through which
+   `(d\length)@ := n` writes past `sys.resize`. A slice of its own with its own cases; now only if e104 or e107
+   call it on an instance.

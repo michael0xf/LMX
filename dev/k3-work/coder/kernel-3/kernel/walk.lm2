@@ -1786,6 +1786,126 @@ immutable:
                     return: 2
                 return: 0
         ---
+        state_through_to_ref_lmx:
+            state :@WalkState
+            holder :@KernelLmx
+            return: @KernelLmx
+            # the word of the first step of a path, without the at-sign that stands on it
+            first:
+                arena :@KernelArena state\arena
+                operands :@@ (cast: (@@) holder\storage)
+                if: Printer\arena_place\field(arena operands) = Printer\field\atom
+                    return: Names\arena_slot\lookup(arena operands)
+                if: Walk\state_holder_to_int\addressed(state holder) = 0
+                    return: 0
+                signed :@KernelLmx (cast: (@KernelLmx) operands@)
+                return: Names\arena_slot\lookup(arena (cast: (@@) signed\storage))
+        ---
+        state_through_text_to_int:
+            state :@WalkState
+            holder :@KernelLmx
+            text :@LowerText
+            return: int
+            # a path that goes through a pointer field of a Structure of the program: the cells of the graph up to the pointer, then the fields of what it points at, each read from the value before
+            # (`Holder\model\a`); 0 where it is written, -1 where it is not such a path or a step of it is no field
+            written:
+                arena :@KernelArena state\arena
+                operands :@@ (cast: (@@) holder\storage)
+                word :@KernelLmx Walk\state_through_to_ref_lmx\first(state holder)
+                if: word = 0 || length(holder) > 8U
+                    return: -1
+                structure :@KernelLmx Walk\state_name_to_ref_lmx\structure(state word)
+                i :size_t 1U
+                while: structure != 0 && i + 1U < length(holder)
+                    if: Printer\arena_place\field(arena operands + i) != Printer\field\atom
+                        return: -1
+                    state\wanted := Names\arena_slot\lookup(arena operands + i)
+                    state\found := 0
+                    met :c.NameHit sys.c\zero(c.NameHit)
+                    met\level := 2
+                    Walk\state_container_limit_into_to_int\scan(state structure (cast: (size_t) -1) @met)
+                    if: met\hits != 1 || met\type = 0
+                        return: -1
+                    if: Printer\arena_place\field(arena met\cell) = Printer\field\record && Walk\arena_type_to_int\pointer(arena met\type) != 0
+                        taken :int Walk\state_holder_to_int\addressed(state holder)
+                        if: taken != 0 && LowerOut\text_word_to_int\add(text "(@(") != 0
+                            return: 2
+                        pointed :@KernelLmx Walk\state_model_to_ref_lmx\of_type(state met\type 0)
+                        if: pointed = 0
+                            return: -1
+                        outcome :int Walk\state_through_fields_text_to_int\written(state holder length(holder) - 1U i pointed structure met\cell met\type text)
+                        if: outcome = 0 && taken != 0 && LowerOut\text_word_to_int\add(text "))") != 0
+                            return: 2
+                        return: outcome
+                    if: Printer\arena_place\field(arena met\cell) != Printer\field\frame
+                        return: -1
+                    structure := (cast: (@KernelLmx) (met\cell)@)
+                    i := i + 1U
+                return: -1
+        ---
+        state_through_fields_text_to_int:
+            state :@WalkState
+            holder :@KernelLmx
+            at :size_t
+            from :size_t
+            pointed :@KernelLmx
+            owner :@KernelLmx
+            cell :@@
+            cell_type :@KernelLmx
+            text :@LowerText
+            return: int
+            # the value after the step `at`: the pointer itself at the step `from`, else the field of what the value before points at
+            written:
+                arena :@KernelArena state\arena
+                operands :@@ (cast: (@@) holder\storage)
+                if: at = from
+                    state\graph_type := cell_type
+                    return: Walk\state_owner_leaf_text_to_int\graph_place(state owner cell text)
+                model :@KernelLmx pointed
+                step :size_t from + 1U
+                found_type :@KernelLmx 0
+                number :size_t 0U
+                while: step <= at
+                    if: model = 0 || Printer\arena_place\field(arena operands + step) != Printer\field\atom
+                        return: -1
+                    state\wanted := Names\arena_slot\lookup(arena operands + step)
+                    state\found := 0
+                    met :c.NameHit sys.c\zero(c.NameHit)
+                    met\level := 2
+                    Walk\state_container_limit_into_to_int\scan(state model (cast: (size_t) -1) @met)
+                    if: met\hits != 1 || met\unknown != 0 || met\type = 0 || Printer\arena_place\field(arena met\cell) = Printer\field\declaration
+                        return: -1
+                    number := Records\arena_list_slot_to_size_t\index(arena model met\cell)
+                    found_type := met\type
+                    model := 0
+                    if: Walk\arena_type_to_int\pointer(arena met\type) != 0
+                        model := Walk\state_model_to_ref_lmx\of_type(state met\type 0)
+                    step := step + 1U
+                read_call :@KernelLmx Walk\state_text_text_to_ref_lmx\library(state "Records" "owner_index_method_input_to_ref")
+                if: read_call = 0 || LowerOut\text_word_to_int\add(text "((cast: (@") != 0
+                    return: 2
+                if: Walk\state_model_text_to_int\spelled(state found_type text) != 0 || LowerOut\text_word_to_int\add(text ") ") != 0
+                    return: 2
+                state\callee := read_call
+                if: Walk\state_slot_text_to_int\named_path(state 0 text) != 0 || LowerOut\text_char_to_int\put(text '(') != 0
+                    return: 2
+                state\callee := 0
+                before :int Walk\state_through_fields_text_to_int\written(state holder at - 1U from pointed owner cell cell_type text)
+                if: before != 0
+                    return: before
+                if: LowerOut\text_word_to_int\add(text ", ") != 0 || LowerOut\text_number_to_int\write(text number) != 0 || LowerOut\text_word_to_int\add(text "U, ") != 0
+                    return: 2
+                kept_callee_of :@KernelLmx state\bind_callee
+                kept_name :@KernelLmx state\want_name
+                state\bind_callee := state\method
+                state\want_name := Names\arena_slot\lookup(arena operands + at)
+                named :int Walk\state_text_to_int\graph_names(state text)
+                state\bind_callee := kept_callee_of
+                state\want_name := kept_name
+                if: named != 0 || LowerOut\text_word_to_int\add(text ")))@") != 0
+                    return: 2
+                return: 0
+        ---
         state_through_to_int:
             state :@WalkState
             holder :@KernelLmx
@@ -1794,9 +1914,10 @@ immutable:
             pointer:
                 arena :@KernelArena state\arena
                 operands :@@ (cast: (@@) holder\storage)
-                if: Printer\arena_place\field(arena operands) != Printer\field\atom
+                first_word :@KernelLmx Walk\state_through_to_ref_lmx\first(state holder)
+                if: first_word = 0
                     return: 0
-                structure :@KernelLmx Walk\state_name_to_ref_lmx\structure(state Names\arena_slot\lookup(arena operands))
+                structure :@KernelLmx Walk\state_name_to_ref_lmx\structure(state first_word)
                 i :size_t 1U
                 while: structure != 0 && i + 1U < length(holder)
                     if: Printer\arena_place\field(arena operands + i) != Printer\field\atom
@@ -1819,7 +1940,7 @@ immutable:
                     # a field of a Structure of the program that holds a pointer (`model :@Model @Model`): the steps after it go through the pointer, which the path by the cells of the graph does not
                     if: Printer\arena_place\field(arena member) = Printer\field\record && Walk\state_to_int\system_method(state) = 0
                         held_type :@KernelLmx WalkText\arena_slot_to_lmx\recorded(arena member)
-                        state\wanted := Names\arena_slot\lookup(arena operands)
+                        state\wanted := first_word
                         state\found := 0
                         if: held_type != 0 && Walk\arena_type_to_int\pointer(arena held_type) != 0 && Walk\state_to_int\find(state) = 0
                             return: 1
@@ -13164,6 +13285,9 @@ immutable:
                 # a step THROUGH a pointer field of a Structure, `Holder\model\a` with `model :@Model @Model` (html 5.5.1): the pointer is read from its place of the graph, and that read is not written
                 # yet; said by name, for the path written as C names (`Holder->model->a`) names nothing
                 if: state\flat != 0 && length(holder) > 2U && Walk\state_through_to_int\pointer(state holder) != 0
+                    followed :int Walk\state_through_text_to_int\written(state holder text)
+                    if: followed != -1
+                        return: followed
                     return: Walk\state_form_to_int\note(state "a path through a pointer field of the graph")
                 # a numbered step through a pointer, `S\(1)field`, `S\(i)field` (html 13.1.1): a number known here gives the field of its position, one of the run is counted when the program runs
                 if: state\flat != 0 && length(holder) = 2U && Printer\arena_name\composite(arena Names\arena_slot\lookup(arena operands + 1U)) != 0

@@ -1,0 +1,27 @@
+# a path through a pointer field of a Structure of the root: read, written, its address, two pointers in a row
+include: "<stddef.h>"
+
+Model:
+    a :int 1
+Outer:
+    inner :@Model @Model
+Holder:
+    model :@Model @Model
+    outer :@Outer @Outer
+
+RootThrough:
+    import: @layout
+    return: int
+    run:
+        if: Holder\model\a != 1
+            return: 1
+        Holder\model\a := 5
+        if: Model\a != 5
+            return: 2
+        p :@int @Holder\model\a
+        p@ := 8
+        if: Holder\model\a != 8
+            return: 3
+        if: Holder\outer\inner\a != 8
+            return: 4
+        return: 0

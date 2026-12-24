@@ -46,15 +46,19 @@ echo "changed generations exit $rc $(date '+%H:%M:%S')"
 
 cmp -s "$G0/3/lmx.c" "$G0/4/lmx.c" && echo "baseline: generations 3 and 4 equal" || echo "baseline: generations 3 and 4 DIFFER"
 cmp -s "$G1/3/lmx.c" "$G1/4/lmx.c" && echo "changed: generations 3 and 4 equal" || echo "changed: generations 3 and 4 DIFFER"
-python3 -B - "$G0/3/lmx.c" "$G1/3/lmx.c" <<'PY'
-import difflib, sys
-a = open(sys.argv[1], "rb").read().splitlines(keepends=True)
-b = open(sys.argv[2], "rb").read().splitlines(keepends=True)
-removed = [l for l in difflib.ndiff(a, b) if l.startswith("- ")]
-added = [l for l in difflib.ndiff(a, b) if l.startswith("+ ")]
-print(f"product C baseline: {len(a)} lines, {sum(map(len, a))} bytes; changed: {len(b)} lines, {sum(map(len, b))} bytes")
-print(f"ready C removed: {len(removed)} lines, {sum(len(l) - 2 for l in removed)} bytes; added: {len(added)} lines")
-PY
+# the rule of mac-opus (dev/k3-work/texts/prove.sh; the same sed as mac-sonnet's interpreter_generations.sh): the second line of the C ends with the sign
+# of the kernel that wrote it, and carries the text's size and hashes. The count leaves that line out; it is printed apart.
+for G in "$G0" "$G1"; do
+    LC_ALL=C sed '2s/ [0-9a-f]* \*\/$/ *\//' "$G/3/lmx.c" > "$G/3/lmx.c.unsigned" || exit 2
+    sed '2d' "$G/3/lmx.c.unsigned" > "$G/3/body.c" || exit 2
+done
+echo "header line of the baseline C (signature left out): $(sed -n '2p' "$G0/3/lmx.c.unsigned" | cut -c1-140)"
+echo "header line of the changed C (signature left out):  $(sed -n '2p' "$G1/3/lmx.c.unsigned" | cut -c1-140)"
+# the macOS diff has no --old-line-format: the unified diff is counted instead (the two header lines of diff -u are left out; the bytes of a line
+# with its newline are its length with the sign, see the check of the counting on two small files)
+diff -u "$G0/3/body.c" "$G1/3/body.c" > "$S/proof-diff-$TAG.u"
+echo "product C without its header line: baseline $(wc -l < "$G0/3/body.c" | tr -d ' ') lines; ready C removed and added: $(LC_ALL=C awk 'NR<=2 {next} /^-/ {n++; b+=length($0)} /^\+/ {a++; c+=length($0)} END {printf "%d lines, %d bytes removed; %d lines, %d bytes added", n, b, a, c}' "$S/proof-diff-$TAG.u")"
+echo "the unified diff of the product C is in $S/proof-diff-$TAG.u"
 
 python3 -B "$W" run --jobs 1 --minutes 30 --mib 800 "mac-haiku: item 16: the acceptance wrapper on the changed generation" -- \
     sh -c "cd '$R' && sh dev/k3-work/mac-haiku/acceptance/build_wrapper.sh '$G1' '$WR'" > "$S/wrap-$TAG.log" 2>&1

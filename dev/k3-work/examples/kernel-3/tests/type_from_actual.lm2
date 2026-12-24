@@ -54,4 +54,15 @@ TypeFromActual:
             return: 6
         if: Len\count("abc") != Len\count(word)
             return: 7
+        # an element the book sets no limit on: an Array of unsigned integers, and one of long
+        wide :[]long [1 2]
+        if: Len\count(wide) != 2
+            return: 8
+        # an Array of decimals and one of Structures: the same rule, the element carried as its TYPE
+        sums :[2]decimal
+        if: Len\count(sums) != 2
+            return: 9
+        both :[2]Model [Model Model]
+        if: Len\count(both) != 2
+            return: 10
         return: 0

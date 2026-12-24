@@ -1,0 +1,21 @@
+include: "<stddef.h>"
+
+Model:
+    n :int 3
+
+Len:
+    T :lmx
+    value :T
+    return: int
+    count:
+        return: (cast: (int) (length(value)))
+
+P_T_POINTS:
+    import: @layout
+    return: int
+    run:
+        ys :[]Model [Model Model]
+        xs :[]Model ys
+        if: Len\count(xs) != 2
+            return: 1
+        return: 0

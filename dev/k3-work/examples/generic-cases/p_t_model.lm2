@@ -1,0 +1,20 @@
+include: "<stddef.h>"
+
+Model:
+    n :int 3
+
+Len:
+    T :lmx
+    value :T
+    return: int
+    count:
+        return: (cast: (int) (length(value)))
+
+P_T_MODEL:
+    import: @layout
+    return: int
+    run:
+        xs :[2]Model [Model Model]
+        if: Len\count(xs) != 2
+            return: 1
+        return: 0

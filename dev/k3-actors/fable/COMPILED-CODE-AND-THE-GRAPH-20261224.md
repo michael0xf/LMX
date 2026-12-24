@@ -289,3 +289,18 @@ translator reads from sources.
 **fifth's mend (his words, running):** the climb starts at `state\code_root`, the top of the code being translated
 (S under `sys.translate`, the graph's root in the tool), instead of the graph's root; two lines in `graph_owner`
 and in the base writer.
+**Share 1, the named cases: 71 of 71 (fifth, 1bf4c7d53; his run).** Three causes, each found by a print and none
+by a rule for a kind of method: the second writer of the hidden actual (the mark for words taken from the stored C)
+still filled the root; the same mark asked for an owner from inside the writing of a path; the owner's position was
+counted from the graph's root where the top of the code being translated is meant. Both marks now call one method.
+**A hole, his, not mended:** no case has code of S (under `sys.translate`) that calls a method of the PROGRAM which
+has a hidden place; what path is written there is not known. A case to write before the share is called whole.
+
+**A reference to a method, made exact on fifth's question (24 Dec; D).** My «one load more» was wrong: the row is
+found by `Tables\arena_key\native_row(arena structure)` (tables.lm2:52), a lookup by address in an arena's table.
+So: (1) the call asks the running Thread's arena, the one arena compiled code can always reach; no arena becomes a
+hidden input. A Structure of another arena (a kernel method) is answered by the table's own method, in one place,
+as the names' lookup by address answers for such an address; what that is today is to be read first. (2) The owner
+handed is the referenced Structure's own `parent`, read at the call (:869, :2250). (3) No row in a native Thread is
+a failure told by words, never a jump. (4) The measure comes before the code: how many calls through a reference
+one translation makes and at which sites; a memo of plain words beside the lookup only if the count asks for it.

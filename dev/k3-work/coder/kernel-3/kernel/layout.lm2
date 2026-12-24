@@ -96,6 +96,11 @@ immutable:
             # 0 until the name `decimal` is met, then decimal_class: a value of that TYPE cannot exist where the word was never written, so a walk asks about one only then
             # (a pointer, as every cell of the roots is read)
             decimal_written :@KernelLmx
+            # the system TYPE `bigint`: a primary of its own, of the family pointer so that the transfer, the collector and a letter follow the reference its place holds, and no pointer for the language;
+            # its target, the open Array of uint32_t that holds a value (element 0 the sign, then the magnitude, least significant first, no leading zero element; zero is [0]); and its numeric class
+            bigint_type :@KernelLmx
+            bigint_limbs :@KernelLmx
+            bigint_class :@KernelLmx
             # the cell of the newest row of the table of common TYPEs, 0 while there is none
             common_rows :@@
         KernelLinkFields:
@@ -334,6 +339,9 @@ immutable:
             grown :size_t
             # the steps of the relation of names (kernel/names.lm2 bind, forget, chain_attach): an answer read through a name holds while this number stands
             binds :size_t
+            # while L1Unit writes a unit: the names of the functions whose prototypes stand in it (KernelSet of the interned words), noted where each is written
+            # (kernel/l1_emit_fn.lm2) and asked by the constant tables; 0 at every other time
+            prototyped :@
             # the answers Printer arena_place field remembers (KernelCellMemo, a fixed table); no other code reads it, and dropping it changes no answer; 0: none
             memo :@
         # The chunks of an arena by the 4 KiB pages their bytes cover, built and read by its one user: linear probing,
@@ -345,6 +353,8 @@ immutable:
             type :@
             first :@
             size :size_t, binds :size_t
+            # the arena the slot was read in: the table is the asking Thread's and serves its own arena and the canonical one (kernel/printer.lm2)
+            of :@
             kind :int
         KernelPages:
             keys :@uintptr_t
@@ -773,6 +783,8 @@ immutable:
             arena :@KernelArena
             # why a library of numbers refused, 0 where none did (kernel/interpreter_numbers.lm2)
             library_rule :@char
+            # the top of the graph of the Thread that began this run: a program may make another Thread current, and its text stays its own (Interpreter owned)
+            own_top :@KernelLmx
             heads :@InterpreterHead
             head_count :size_t, head_room :size_t
             list :@OperationList
@@ -1116,6 +1128,8 @@ immutable:
             protos :@LowerText
             # 1 once a method of the unit calls a supplied piece: the unit then declares the one signature of a piece
             piece_calls :int
+            # 1 once a head of the unit's methods is classified to the TYPE `decimal` (or an Array or pointer of it): the module `Decimal` then brings its include: lines with no method of it reached
+            decimal_met :int
             # the methods a letter may name (`sys.thread(@S)`): `letters` once some were reached for that alone, `no_letters` in the second walk, which reaches none
             letters :int
             no_letters :int
@@ -1126,6 +1140,9 @@ immutable:
             piece_call_count :size_t
             # 1 where the piece just written names the graph pointer
             piece_graph :int
+            # the `throw:`s of failures the receiver does not catch, which the pieces of the calls being written leave with; a piece's flag says which
+            piece_outs :@@
+            piece_out_count :size_t
             # the names the piece being written declares itself
             piece_own :@@
             piece_own_count :size_t
@@ -1207,6 +1224,10 @@ immutable:
             # 0 outside such a method. call_bound: the TYPE that the last call typed gave it, beside callee. reach_bound: beside each method of the work list the TYPE it is written for, 0 where it has
             # none, so that the list holds pairs (method, T)
             auto_name :@KernelLmx, auto_type :@KernelLmx
+            # the cells of the CODE where a TYPE is written as a value, `T :lmx int`: the walk typed them as such, and writes the shared description there
+            type_slots :@@
+            type_count :size_t
+            type_room :size_t
             call_bound :@KernelLmx
             reach_bound :@@
             # the groups that the unit writes, kept for the declarations: a module's own include: lines are written only where the module is among them

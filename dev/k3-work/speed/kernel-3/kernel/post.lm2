@@ -177,6 +177,12 @@ immutable:
         box_to_int:
             box :@KernelLmx
             return: int
+            # the bell of the box rung; the caller holds the box (enter), so it is not shut meanwhile
+            ring:
+                fields :@PostFields box_to_ref_PostFields\fields(box)
+                if: fields != 0 && (fields\bell)@ != 0
+                    Platform\bell\ring((fields\bell)@)
+                return: 0
             enter:
                 fields :@PostFields box_to_ref_PostFields\fields(box)
                 if: fields = 0

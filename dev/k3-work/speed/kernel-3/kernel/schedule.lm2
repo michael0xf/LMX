@@ -1,0 +1,114 @@
+immutable:
+    Schedule:
+        import: @layout
+        state:
+            idle :int 0
+            waiting :int 1
+            overdue :int 2
+        arena_owner_limit:
+            arena :@KernelArena
+            owner :@KernelLmx
+            limit :ulong
+            return: @KernelLmx
+            create:
+                if: owner = 0 || limit = 0U
+                    return: 0
+                if: Arena\arena_address\owns_value(arena, (cast: (@byte) owner)) = 0 || Message\item_to_int\is_thread(owner) = 0
+                    return: 0
+                result :@KernelLmx RuntimeRecords\arena_parent_count\create_shape(arena, owner, sizeof(ScheduleFields) / sizeof(@))
+                if: result = 0
+                    return: 0
+                fields :@ScheduleFields (cast: (@ScheduleFields) result\storage)
+                fields\owner := RuntimeRecords\arena_value_to_ref_ref\make(arena owner)
+                fields\arena := RuntimeRecords\arena_value_to_ref_ref\make(arena arena)
+                fields\started := RuntimeRecords\arena_value_to_ref_ulong\make(arena 0U)
+                fields\limit := RuntimeRecords\arena_value_to_ref_ulong\make(arena limit)
+                fields\state := RuntimeRecords\arena_value_to_ref_int\make(arena state\idle)
+                fields\lane := RuntimeRecords\arena_value_to_ref_ref\make(arena 0)
+                fields\body := RuntimeRecords\arena_value_to_ref_ref\make(arena 0)
+                fields\runner := RuntimeRecords\arena_value_to_ref_ref\make(arena 0)
+                fields\letter := RuntimeRecords\arena_value_to_ref_ref\make(arena 0)
+                fields\donor := RuntimeRecords\arena_value_to_ref_ref\make(arena 0)
+                if: RuntimeRecords\item\complete(result) = 0
+                    return: 0
+                return: result
+            ---
+        item_to_ref_ScheduleFields:
+            item :@KernelLmx
+            return: @ScheduleFields
+            fields:
+                if: item = 0 || item\storage = 0 || length(item) != sizeof(ScheduleFields) / sizeof(@)
+                    return: 0
+                return: (cast: (@ScheduleFields) item\storage)
+            ---
+        # THE NEXT TURN IS LENT: written by the Thread itself, or by what holds it, before its turn ends; the boundary posts the letter, and no turn of the Thread starts
+        # its body until the runner gives the turn back (kernel/thread.lm2 dispatch)
+        item_runner_letter_donor:
+            item :@KernelLmx
+            runner :@KernelLmx
+            letter :@KernelLmx
+            donor :@KernelArena
+            return: int
+            lend:
+                fields :@ScheduleFields Schedule\item_to_ref_ScheduleFields\fields(item)
+                if: fields = 0 || runner = 0 || letter = 0 || donor = 0 || (fields\runner)@ != 0
+                    return: 1
+                (fields\letter)@ := letter,
+                (fields\donor)@ := donor
+                Memory\cell_value\release(fields\runner runner)
+                return: 0
+        ---
+        # the runner's last act on the lender: from here the lender runs its own turns again
+        item_to_int_lent:
+            item :@KernelLmx
+            return: int
+            returned:
+                fields :@ScheduleFields Schedule\item_to_ref_ScheduleFields\fields(item)
+                if: fields = 0
+                    return: 1
+                # the lender waits on the bell of its box, and the turn comes back by a cell, not by a letter: the bell is rung here too. The box is held across the
+                # two, so that the lender, which may run and end the moment the cell is 0, does not shut it under the ring
+                lender :@KernelLmx (cast: (@KernelLmx) (fields\owner)@)
+                box :@KernelLmx 0
+                if: lender != 0
+                    mine :@ThreadFields Thread\item_to_ref_ThreadFields\fields(lender)
+                    if: mine != 0
+                        box := (cast: (@KernelLmx) (mine\mail)@)
+                held :int 0
+                if: box != 0
+                    held := Post\box_to_int\enter(box) = Post\status\ok
+                Memory\cell_value\release(fields\runner 0)
+                if: held != 0
+                    Post\box_to_int\ring(box)
+                    Post\box_to_int\leave(box)
+                return: 0
+        ---
+        item_now:
+            item :@KernelLmx
+            now :ulong
+            return: int
+            wait:
+                fields :@ScheduleFields item_to_ref_ScheduleFields\fields(item)
+                if: fields = 0
+                    return: 1
+                (fields\started)@ := now,
+                (fields\state)@ := state\waiting
+                return: 0
+            tick:
+                fields :@ScheduleFields item_to_ref_ScheduleFields\fields(item)
+                if: fields = 0 || (fields\limit)@ = 0U
+                    return: 1
+                if: (fields\state)@ = state\waiting
+                    if: Clock\stamp_now\read((fields\started)@ now) >= (fields\limit)@
+                        (fields\state)@ := state\overdue
+                    ---
+                return: (fields\state)@
+            ---
+        item_to_int:
+            item :@KernelLmx
+            return: int
+            read:
+                fields :@ScheduleFields item_to_ref_ScheduleFields\fields(item)
+                if: fields = 0
+                    return: 1
+                return: (fields\state)@

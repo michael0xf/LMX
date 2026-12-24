@@ -430,3 +430,4 @@ signature_inline	signature_inline.lm2	SignatureInline\run	0	a signature written 
 signature_literal	signature_literal.lm2	SignatureLiteral\run	refused:15	a string literal to an Array input through a variable of a signature: not written yet, said by the translator
 exchange	exchange.lm2	ExchangeCheck\run	0	a call carried by a letter: the reply comes to its wait, letters leave at the end of a turn
 bell	bell.lm2	BellCheck\run	0	the bell of the platform: a ring is kept, a wait ends by its time
+exchange_loop	exchange_loop.lm2	ExchangeLoop\run	0	a thousand letters there and back, the microseconds of one exchange

@@ -131,6 +131,9 @@ They were about the first 228 rows of tools/lmx_dev/acceptance_cases.tsv at d91c
 - DONE: native rows sent to opus to take, 0876e8de7 over j161 2716ce893 (generations 496c3b5e). Told fifth, mac-opus,
   mac-sonnet. Later: once the seed prints the tables, kernel code may name c.lm_native_* (mac-sonnet's start call).
   Then: the cast refusal (queue C) and the daily whole table over the published main at a quiet hour.
+- Later, only AFTER the start binds the rows and exchange calls by row (opus, 23 December): (1) paths take 79 KB in the
+  kernel; a row may hold its own last step and the number of its group's row; (2) one thunk for shapes that differ only
+  in TYPEs one register carries alike, only if shown by C99. No cut of rows now.
 - Lengths: not mine (coder, sonnet).
 
 ### Order since 23 December, ~15:30 (opus)

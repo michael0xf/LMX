@@ -51,3 +51,8 @@ Ready and waiting here (NOT to lay alone): kernel-3/kernel/builder.lm2 (the two 
 ## Correction (fable_pc): filled when FIRST NEEDED, not «at the head»
 
 «In `j :int f()` the graph retains the call `f()`. Entering the method does not trigger it. It runs in the frame if the initial value of `j` is needed» (LMX_semantics 7.6.2). Where this page says «at the head, once per activation» read: the own place of a declaration that stands as written is filled when its value is first needed, once per activation, into the activation's frame at the declaration's level (the interpreter does it at first naming). Compiled code may fill at the head only as an optimisation where it cannot be seen: where no call and no store can run in the method before the first naming of the place; otherwise the place carries a mark that it is filled.
+
+## The author's second patch (fable_pc's reading, 0cb1bfd28): two things said plainly
+
+1. A call through a signature place hands the method the supplied positions AND which inputs were omitted: an omitted input follows the method's own names and defaults («if a template specifies a default of 1 and the method specifies 2, the method keeps its 2»), never a zero («Zero and explicit nil count as supplied values»). How the thunk tells «omitted» is to be written here before the call by the row: not decided.
+2. After `\x := v` an activation that has filled its own place keeps its value; a later one takes the new record. Two case rows.

@@ -10,8 +10,8 @@ const:
     numbers :[]Row [[1 0] [2 0] [3 0]]
 ```
 
-A cell is a number, the name of a function of the unit, or `0`. Any other cell is refused by name (exit 15, «a const
-table cell is a number, a function name or 0»). The table is written in C99 after the prototypes and before the
+A cell is a number, a text (`"…"`, printed as a C string literal), the name of a function of the unit, or `0`. Any other cell is refused by name (exit 15, «a const
+table cell is a number, a text, a function name or 0»). The table is written in C99 after the prototypes and before the
 functions, as `static const Row numbers[3] = {{1, 0}, {2, 0}, {3, 0}};`. No code runs for it at a start.
 
 A step `\` of L1 is a pointer step, so a field of a row is read through the row's address: `(@numbers[index])\number`.

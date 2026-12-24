@@ -128,6 +128,10 @@ They were about the first 228 rows of tools/lmx_dev/acceptance_cases.tsv at d91c
   native_thunks.lm2 (new), l1_unit (natives graph, const tables), l1_emit_decl (noted TYPEs, pointer result of fnptr),
   translator, unit (`Unit\state_text_to_int\native_names`: node + number; mac-sonnet binds there). Open: mac-haiku's case
   tests/native_rows_call.lm2 on build/mac/genO (keep genO until it says done); then send opus the hash to take.
+- NOW (~21:45): path field in the row done in my overlay (generations equal ad75038b, cases pass); waiting for j161 to
+  publish KernelNativeRow (layout.lm2 ~:347), add `path :@char` there (and fifth's reader/test if they name fields), then
+  commit and send opus the hash (opus takes rows WITH that commit). The line reader is dropped from my folder (mac-opus
+  has its own). speed's bell passes on Mac, told. mac-sonnet writes the start call after the seed prints tables.
 - Lengths: not mine (coder, sonnet).
 
 ### Order since 23 December, ~15:30 (opus)

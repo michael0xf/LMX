@@ -7,7 +7,7 @@ include: "<string.h>"
 # row's shape: the thunk gets the actuals as an array of addresses (each the address of the value of an argument, or of a void* holding a
 # pointer argument), a result place and a failure place, and the entry. The checks: 11, 12, 13 the row is not found; 21, 22, 23 the thunk does
 # not answer 0; 31, 32, 33 the result is not the direct call's; 1 to 6 the direct calls; 5 the decimal value does not come back as it went.
-# The C names of the tables are read through `c.`: c.lm_native_rows (read as pairs of words, the entry and the shape), c.lm_native_row_count
+# The C names of the tables are read through `c.`: c.lm_native_rows (read as three words a row: the entry, the shape, the path), c.lm_native_row_count
 # (one size_t) and c.lm_native_thunks (a table of structs holding one function pointer, read as its first pointer).
 # The method's address is @(NativeRowsCall\...), the same C function the row names; the printed names are not written here.
 NativeRowsCall:
@@ -74,7 +74,7 @@ NativeRowsCall:
             cells :@@ (cast: (@@) c.lm_native_rows)
             at :size_t 0U
             while: at < count
-                if: cells[at * 2U] = entry
+                if: cells[at * 3U] = entry
                     return: at
                 at := at + 1U
             return: count
@@ -91,7 +91,7 @@ NativeRowsCall:
             if: row = counts[0]
                 return: 99
             cells :@@ (cast: (@@) c.lm_native_rows)
-            shape :uint (cast: (uint) (cast: (size_t) cells[row * 2U + 1U]))
+            shape :uint (cast: (uint) (cast: (size_t) cells[row * 3U + 1U]))
             thunks :@@ (cast: (@@) c.lm_native_thunks)
             thunk :@Thunk (cast: (@Thunk) thunks[shape])
             return: thunk(actuals result failure entry)
@@ -144,6 +144,11 @@ NativeRowsCall:
             return: 12
         if: NativeRowsCall\row_of\find(sevenEntry counts[0]) = counts[0]
             return: 13
+        # the path of a row is the method's, as the translator knows it
+        cells :@@ (cast: (@@) c.lm_native_rows)
+        at :size_t NativeRowsCall\row_of\find(sevenEntry counts[0])
+        if: c.strcmp((cast: (@char) cells[at * 3U + 2U]) "NativeRowsCall\\seven\\run") != 0
+            return: 14
         actualCells :[7]@
         resultCell :[1]@
         failureCell :[1]@

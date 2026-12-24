@@ -117,15 +117,6 @@ immutable:
             key :@@
             capacity :@size_t
             next :@@
-        # the standard input read line by line (platform.lm2, input_line_count): what was read and not yet given, held by the caller, all zero at first.
-        # start: the first byte not given; stop: after the last byte read; seen: how far an end of line was looked for; over: the input has ended
-        KernelInputLines:
-            bytes :@char
-            size :size_t
-            start :size_t
-            stop :size_t
-            seen :size_t
-            over :int
         # the document of a reading into arena: its source, its first diagnostic, the scratch arena of its open bodies and the root
         # when the source is read
         P0Document:

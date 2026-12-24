@@ -1,0 +1,4 @@
+что	вид	как найдено	где
+тело метода (`bits:` в g_bits)	Frame (код 13), голова-слово `bits`	sljit_int.lm2:331 берёт его через SljitInt\node_word\named(group_bits "bits"); node_word\named ищет ячейку группы с нужным словом (sljit_emit.lm2:36–50); код 13 — по printer.lm2:24 и по тому, что builder.lm2:287 проверяет Frame с головой-словом	sljit_int.lm2:6–9 (определение), :331 (чтение); sljit_emit.lm2:36–50; printer.lm2:24
+формальные параметры (`int: a b` в g_bits)	ячейки вида record (код 4), тип — TYPE записи	sljit_emit.lm2:1752 — метод compile берёт формальные ячейки, у которых Printer\arena_place\field = Printer\field\record; тип — WalkText\arena_slot_to_lmx\recorded(...) (sljit_emit.lm2:1753)	sljit_emit.lm2:1752–1760
+`return: int`	ищется по имени «return» среди ячеек группы (node_word\named(group "return")); вид ячейки не проверен, тип читается через SljitEmit\written_type\read(typed)	sljit_emit.lm2:1762–1766	sljit_emit.lm2:1762, :1766

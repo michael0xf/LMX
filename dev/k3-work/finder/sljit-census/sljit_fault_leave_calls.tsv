@@ -1,0 +1,9 @@
+строка	аргумент status	ближайший метод	текст строки
+515	-8	SljitEmit > truncate > emit	SljitEmit\fault\leave(s, -8)
+525	-8	SljitEmit > truncate > emit	SljitEmit\fault\leave(s, -8)
+648	-1	SljitEmit > fuel > check	SljitEmit\fault\leave(s, -1)
+697	-2	SljitEmit > shift > check	SljitEmit\fault\leave(s, -2)
+720	-3	SljitEmit > division > emit	SljitEmit\fault\leave(s, -3)
+1543	-5	SljitEmit > base > check	SljitEmit\fault\leave(s, -5)
+2372	-9	SljitValues > argument > emit	SljitEmit\fault\leave(s, -9)
+2645	-10	SljitArrays > guard > check	SljitEmit\fault\leave(s, -10)

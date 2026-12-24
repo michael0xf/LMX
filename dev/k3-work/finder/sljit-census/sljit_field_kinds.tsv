@@ -1,0 +1,17 @@
+вид	код	где объявлено (printer.lm2)	что значит (по комментариям и по использованию)	пример использования (файл:строка)
+atom	0	printer.lm2:11	Слово или значение; основной вид ячейки графа	printer.lm2:953 (`field() != Printer\field\atom`)
+literal	1	printer.lm2:12	Литерал (число, строка в тексте)	-
+skip	2	printer.lm2:13	Пропускаемая форма	-
+comment	3	printer.lm2:14	Комментарий (ячейка-комментарий)	-
+record	4	printer.lm2:15	Запись (typed value, «declaration» по сути: значение с TYPE, например `int: a`)	sljit_emit.lm2:1752 (формальные параметры метода — только ячейки этого вида); printer.lm2:884, :962
+group	5	printer.lm2:16	Группа (безымянная)	builder.lm2:524, :548, :1015
+square	6	printer.lm2:17	Квадратная форма (индекс `a[i]`)	printer.lm2:985
+mark	7	printer.lm2:18	Метка	-
+string_mark	8	printer.lm2:19	Метка строки	-
+disabled_group	9	printer.lm2:20	Группа в отключённом виде	-
+disabled_square	10	printer.lm2:21	Квадратная форма в отключённом виде	-
+disabled_mark	11	printer.lm2:22	Метка в отключённом виде	-
+depth	12	printer.lm2:23	Глубина (отступ)	-
+frame	13	printer.lm2:24	Frame: ячейка с головой-словом и телом (тело — блок с отступом; у named Frame голова — слово)	builder.lm2:287, :303, :351, :970, :1208; sljit_int.lm2:331 берёт тело `bits` как Frame через node_word\named
+declaration	14	printer.lm2:26	Одна объявленная ячейка, которую построитель оставил ОДНОЙ ячейкой (читается через Builder\arena_place_declared_to_ref_lmx); не вызов	printer.lm2:26 (комментарий)
+composite	15	printer.lm2:28	Склеенный TYPE, стоящий как значение: Структура из частей, названная ей самой	printer.lm2:28 (комментарий)

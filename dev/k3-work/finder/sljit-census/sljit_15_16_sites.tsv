@@ -1,0 +1,160 @@
+строка	текст строки	ближайший метод (заголовки выше)	отказываемая форма (управляющая форма вокруг места)	условие	комментарий над местом	что возвращает место	следующая строка
+253	return: 15	SljitEmit > turn > made	if	held = 0 || wanted = 0 || held = 6 || held = 7 || wanted = 6 || wanted = 7		return 15	if: wanted = 3 || wanted = 8
+258	return: 15	SljitEmit > turn > made	if	held != 1 || SljitEmit\zero_cell\literal(slot) = 0		return 15	c.sljit_emit_op1(s[0], c.SLJIT_MOV_S32, reg, 0, reg, 0)
+262	return: 15	SljitEmit > turn > made	if	held = 3 || held = 8		return 15	if: wanted = 4 || wanted = 5
+275	return: 15	SljitEmit > turn > made	if	held = 4 || held = 5	A typed real needs an explicit cast to an integer place.	return 15	if: held = 1 && wanted = 2
+321	return: 15	SljitEmit > address > found	if	depth >= 31		return 15	field :int Printer\arena_place\field(arena slot)
+331	return: 15	SljitEmit > address > found	if	name = 0 || (field != Printer\field\square && field != Printer\field\frame)		return 15	node :@KernelLmx (cast: (@KernelLmx) slot@)
+343	return: 15	SljitEmit > address > found	if	carried != 1U || size < 2U || chars[size - 1U] != '[' || chars[0] = '@'		return 15	word :@KernelLmx Names\arena_bytes_count\intern(arena chars size - 1U)
+347	return: 15	SljitEmit > address > found	if	base < 0		return 15	holds := (cast: (@KernelLmx) s[135U + (cast: (size_t) base)])
+354	return: 15	SljitEmit > address > found	if	loaded != 0 || SljitEmit\kind\held(holds) != 3		return 15	pointed_type :@KernelTypeFields (cast: (@KernelTypeFields) holds\storage)
+358	return: 15	SljitEmit > address > found	if	SljitEmit\kind\held(element@) = 0		return 15	SljitEmit\base\check(s n c.SLJIT_R0)
+362	return: 15	SljitEmit > address > found	if	"carried != 2U || Printer\arena_name_word\equals(arena name ""var[]"") = 0"		return 15	pointed :int SljitEmit\expression\written(s n one depth @holds)
+367	return: 15	SljitEmit > address > found	if	SljitEmit\kind\held(holds) != 3		return 15	c.sljit_emit_op1(s[0], c.SLJIT_MOV_P, c.SLJIT_MEM1(c.SLJIT_SP), kept, c.SLJIT_R0, 0)
+371	return: 15	SljitEmit > address > found	if	SljitEmit\kind\held(holds) != 3		return 15	fields :@KernelTypeFields (cast: (@KernelTypeFields) holds\storage)
+377	return: 15	SljitEmit > address > found	if	sized = 0 || sized >= 6		return 15	element@ := under
+385	return: 15	SljitEmit > address > found	if	number != 1 && number != 2		return 15	if: number = 1
+488	return: 15	SljitEmit > real_record > emit	if	kind != 4 && kind != 5		return 15	if: Types\arena_record_to_ref_lmx\numeric(arena record) != type
+492	return: 15	SljitEmit > real_record > emit	if	record = 0		return 15	bits :ulonglong Types\byte_size_t_to_ulonglong\read(record Types\item\bytes(type))
+576	return: 15	SljitEmit > real_binary > emit	if	a = 3 || b = 3 || a = 0 || b = 0		return 15	common :@KernelLmx Static\arena_left_right_to_ref_lmx\arithmetic(arena left_type other_type)
+584	return: 15	SljitEmit > real_binary > emit	if	SljitEmit\real_record\emit(s exact common c.SLJIT_R0) != 0		return 15	b := 4
+591	return: 15	SljitEmit > real_binary > emit	if	SljitEmit\real_record\emit(s exact common c.SLJIT_R1) != 0		return 15	a := 4
+595	return: 15	SljitEmit > real_binary > emit	if	kind != 4 && kind != 5		return 15	SljitEmit\unpack\into(s a kind c.SLJIT_R1 c.SLJIT_FR0)
+626	return: 15	SljitEmit > real_binary > emit	if	op = 0		return 15	typed@ := Types\arena_to_ref_lmx\integer(arena)
+705	return: 15	SljitEmit > shift > check	if	record = 0 || Types\arena_record_to_int\integer(arena record @negative @count) != 0		return 15	if: negative != 0 || count >= (cast: (ulonglong) width)
+707	return: 15	SljitEmit > shift > check	if	negative != 0 || count >= (cast: (ulonglong) width)		return 15	if: value_kind = 1 && count_kind = 2
+785	return: 15	SljitEmit > conditional > emit	if	tested != 0 || SljitEmit\kind\held(check) = 0		return 15	skip :@ SljitEmit\test\jumped(s SljitEmit\kind\held(check) c.SLJIT_EQUAL)
+789	return: 15	SljitEmit > conditional > emit	if	SljitEmit\expression\written(s n yes depth @first) != 0		return 15	join_first :@ c.sljit_emit_jump(s[0], c.SLJIT_JUMP)
+794	return: 15	SljitEmit > conditional > emit	if	SljitEmit\expression\written(s n no depth @second) != 0		return 15	common :@KernelLmx first
+798	return: 15	SljitEmit > conditional > emit	if	SljitEmit\kind\held(first) = 3 || SljitEmit\kind\held(second) = 3 || SljitEmit\kind\held(first) = 8 || SljitEmit\kind\held(second) = 8		return 15	common := Static\arena_left_right_to_ref_lmx\arithmetic(arena first second)
+801	return: 15	SljitEmit > conditional > emit	if	SljitEmit\turn\made(s second common no c.SLJIT_R0) != 0		return 15	done :@ c.sljit_emit_jump(s[0], c.SLJIT_JUMP)
+805	return: 15	SljitEmit > conditional > emit	if	SljitEmit\turn\made(s first common yes c.SLJIT_R0) != 0		return 15	c.sljit_set_label(done, c.sljit_emit_label(s[0]))
+868	return: 15	SljitEmit > expression > written	if	depth >= 32		return 15	"number_type :@KernelLmx Literal\arena_spelled\system(arena ""int"")"
+879	return: 15	SljitEmit > expression > written	if	returned = 6 || returned = 7		return 15	if: linked >= 0
+884	return: 15	SljitEmit > expression > written	if	name = 0		return 15	stood :int SljitEmit\scope\found(s n name)
+887	return: 15	SljitEmit > expression > written	if	stood < 0		return 15	typed@ := (cast: (@KernelLmx) s[135U + (cast: (size_t) stood)])
+891	return: 15	SljitEmit > expression > written	if	category = 6 || category = 7		return 15	return: SljitEmit\place\load(s n stood c.SLJIT_R0)
+902	return: 15	SljitEmit > expression > written	if	n[4] != 1U		return 15	typed@ := real_type
+906	return: 15	SljitEmit > expression > written	if	record = 0 || Types\arena_record_to_int\integer(arena record @negative @magnitude) != 0		return 15	made :@KernelLmx Types\arena_record_to_ref_lmx\numeric(arena record)
+912	return: 15	SljitEmit > expression > written	if	(wide != 1 && wide != 2) || Static\arena_type_negative_magnitude_to_int\fits(arena made negative magnitude) = 0		return 15	bits :ulonglong Static\arena_type_negative_magnitude_to_ulonglong\bits(arena made negative magnitude
+926	return: 15	SljitEmit > expression > written	if	loadKind = 0 || loadKind >= 6		return 15	typed@ := element
+931	return: 15	SljitEmit > expression > written	if	field != Printer\field\group && field != Printer\field\frame		return 15	node :@KernelLmx (cast: (@KernelLmx) slot@)
+937	return: 15	SljitEmit > expression > written	if	operands != 1U		return 15	return: SljitEmit\expression\written(s n left (depth + 1) typed)
+946	return: 15	SljitEmit > expression > written	if	"name != 0 && operands = 3U && Printer\arena_name_word\equals(arena name ""?:"") != 0"		return 15	if: name = 0 || operands = 0U || operands > 2U
+948	return: 15	SljitEmit > expression > written	if	name = 0 || operands = 0U || operands > 2U		return 15	"if: operands = 1U && Printer\arena_name_word\equals(arena name ""@"") != 0"
+952	return: 15	SljitEmit > expression > written	if	n[4] != 1U		return 15	if: Printer\arena_place\field(arena left) = Printer\field\atom
+961	return: 15	SljitEmit > expression > written	if	typed@ = 0		return 15	return: 0
+965	return: 15	SljitEmit > expression > written	if	Printer\arena_place\field(arena left) != Printer\field\group		return 15	@@: written_type := 0, extra := 0
+968	return: 15	SljitEmit > expression > written	if	SljitEmit\node_cells\carried((cast: (@KernelLmx) left@) @written_type @extra) != 1U		return 15	wanted :@KernelLmx SljitEmit\written_type\read(written_type)
+971	return: 15	SljitEmit > expression > written	if	SljitEmit\admitted\kind(n wanted) = 0 || SljitEmit\kind\held(wanted) = 3		return 15	input_type :@KernelLmx 0
+981	return: 15	SljitEmit > expression > written	if	n[4] != 1U		return 15	SljitEmit\truncate\emit(s source target)
+993	return: 15	SljitEmit > expression > written	if	code = Static\operators\none		return 15	left_type :@KernelLmx 0
+1000	return: 15	SljitEmit > expression > written	if	held = 0 || held >= 6		return 15	typed@ := number_type
+1007	return: 15	SljitEmit > expression > written	if	held = 3 || (code != Static\operators\subtract && code != Static\operators\add && invert = 0)		return 15	negated :@KernelLmx Static\arena_type_to_ref_lmx\promoted(arena left_type)
+1011	return: 15	SljitEmit > expression > written	if	minded = 0		return 15	typed@ := negated
+1017	return: 15	SljitEmit > expression > written	if	invert != 0		return 15	SljitEmit\unpack\into(s held held c.SLJIT_R0 c.SLJIT_FR0)
+1034	return: 15	SljitEmit > expression > written	if	negation != 0 || invert != 0		return 15	if: both != 0 || either != 0
+1045	return: 15	SljitEmit > expression > written	if	SljitEmit\kind\held(right_type) = 0		return 15	# the right operand decides where the left did not: 1 where it is not 0
+1085	return: 15	SljitEmit > binary > emit	if	held >= 6 || waiting >= 6		return 15	if: held = 4 || held = 5 || waiting = 4 || waiting = 5
+1111	return: 15	SljitEmit > binary > emit	if	power != 0 && other_type != Types\arena_to_ref_lmx\integer(arena)		return 15	if: (divide != 0 || power != 0) && n[4] != 1U
+1113	return: 15	SljitEmit > binary > emit	if	(divide != 0 || power != 0) && n[4] != 1U		return 15	if: code = Static\operators\equal
+1133	return: 15	SljitEmit > binary > emit	if	operation = 0 && compare < 0 && divide = 0 && power = 0		return 15	if: held = 0 || waiting = 0
+1135	return: 15	SljitEmit > binary > emit	if	held = 0 || waiting = 0		return 15	both_type :@KernelLmx 0
+1143	return: 15	SljitEmit > binary > emit	if	compare < 0		return 15	if: held = 3 && waiting = 3 && left_type != other_type
+1145	return: 15	SljitEmit > binary > emit	if	held = 3 && waiting = 3 && left_type != other_type		return 15	if: held != 3 && (held != 1 || SljitEmit\zero_cell\literal(left) = 0)
+1147	return: 15	SljitEmit > binary > emit	if	held != 3 && (held != 1 || SljitEmit\zero_cell\literal(left) = 0)		return 15	if: waiting != 3 && (waiting != 1 || SljitEmit\zero_cell\literal(right) = 0)
+1149	return: 15	SljitEmit > binary > emit	if	waiting != 3 && (waiting != 1 || SljitEmit\zero_cell\literal(right) = 0)		return 15	compare := unsigned_compare
+1158	return: 15	SljitEmit > binary > emit	if	joint != 1 && joint != 2		return 15	c.sljit_emit_op1(s[0], SljitEmit\move\of(waiting), c.SLJIT_R1, 0, c.SLJIT_R0, 0)
+1161	return: 15	SljitEmit > binary > emit	if	shift != 0 && SljitEmit\shift\check(s n[4] right joint waiting) != 0		return 15	if: waiting = 1 && joint != 1 && power = 0
+1213	return: 15	SljitEmit > local > declared	if	name = 0 || n[0] >= n[1] + 64U		return 15	here :int (cast: (int) n[0])
+1221	return: 15	SljitEmit > local > declared	if	Walk\arena_type_to_int\pointer(arena type) != 0		return 15	source :@KernelLmx Records\value\type_of((cast: (@byte) slot@))
+1236	return: 15	SljitEmit > local > declared	if	sized = 0		return 15	told :@KernelLmx L1Graph\declaration_type\record(arena slot)
+1247	return: 15	SljitEmit > local > declared	if	pointer@ != 0		return 15	else:
+1261	return: 15	SljitEmit > local > declared	if	length(node) != 3U && length(node) != 2U		return 15	parts :@@ (cast: (@@) node\storage)
+1267	return: 15	SljitEmit > local > declared	if	length(node) != 3U		return 15	if: n[4] = 1U && type_of_it = 0 && Printer\arena_place\field(arena parts + 1U) = Printer\field\atom
+1271	return: 15	SljitEmit > local > declared	if	SljitEmit\kind\held(type_of_it) != 6		return 15	else:
+1274	return: 15	SljitEmit > local > declared	if	SljitEmit\admitted\kind(n type_of_it) = 0		return 15	written :int SljitValues\transfer\emit(s n node (parts + 2U) type_of_it 0)
+1315	return: 15	SljitEmit > iteration > emit	if	SljitEmit\kind\held(type) = 0		return 15	op :int c.SLJIT_EQUAL
+1349	return: 15	SljitEmit > clause > write	if	layers >= 32 || SljitEmit\node_cells\carried((cast: (@KernelLmx) slot@) @inside @spare) != 1U		return 15	layers += 1
+1357	return: 15	SljitEmit > clause > write	if	"field != Printer\field\frame || word = 0 || Walk\lmx_text_to_int\among(word ""++var --var var++ var-- := += -= *= /= %= <<= >>= &= |= ^= **="""		return 15	return: SljitEmit\statement\written(s n slot 0)
+1373	return: 15	SljitEmit > postcondition > emit	if	state = 0		return 15	state\method := level
+1378	return: 15	SljitEmit > postcondition > emit	if	block = 0		return 15	@@: condition := 0, extra := 0
+1381	return: 15	SljitEmit > postcondition > emit	if	SljitEmit\node_cells\carried((cast: (@KernelLmx) closing@) @condition @extra) != 1U		return 15	return: SljitEmit\iteration\emit(s n (cast: (@KernelLmx) preceding@) 0U condition 0 1)
+1448	return: 15	SljitEmit > statement > written	if	other != 0		return 15	return: SljitEmit\local\declared(s n slot)
+1451	return: 15	SljitEmit > statement > written	if	name = 0		return 15	if: field = Printer\field\atom
+1454	return: 15	SljitEmit > statement > written	if	n[2] = 0U || other != 0		return 15	"if: Printer\arena_name_word\equals(arena name ""continue"") != 0"
+1460	return: 15	SljitEmit > statement > written	if	n[3] >= 64U		return 15	s[71U + n[3]] := c.sljit_emit_jump(s[0], c.SLJIT_JUMP)
+1464	return: 15	SljitEmit > statement > written	if	field = Printer\field\atom		return 15	if: field != Printer\field\frame
+1466	return: 15	SljitEmit > statement > written	if	field != Printer\field\frame		return 15	node :@KernelLmx (cast: (@KernelLmx) slot@)
+1472	return: 15	SljitEmit > statement > written	if	carried < 2U		return 15	condition :@KernelLmx 0
+1478	return: 15	SljitEmit > statement > written	if	SljitEmit\kind\held(condition) = 0		return 15	missed :@ SljitEmit\test\jumped(s SljitEmit\kind\held(condition) c.SLJIT_EQUAL)
+1496	return: 15	SljitEmit > statement > written	if	other != 0		return 15	"if: Printer\arena_name_word\equals(arena name ""while"") != 0"
+1499	return: 15	SljitEmit > statement > written	if	carried < 2U		return 15	body_cells :@@ (cast: (@@) node\storage)
+1505	return: 15	SljitEmit > statement > written	if	carried < 4U		return 15	base :@@ (cast: (@@) node\storage)
+1519	return: 15	SljitEmit > statement > written	if	carried != 1U		return 15	result :@KernelLmx (cast: (@KernelLmx) s[1])
+1532	return: 15	SljitEmit > statement > written	(нет управляющей формы)			return 15	---
+1572	return: 15	SljitEmit > offset > emit	if	n[4] != 1U		return 15	left :int SljitEmit\kind\held(left_type)
+1580	return: 15	SljitEmit > offset > emit	if	left_type != right_type || code != Static\operators\subtract		return 15	width :long SljitEmit\stride\bytes(left_type)
+1583	return: 15	SljitEmit > offset > emit	if	width != 4 && width != 8		return 15	shift :int 2
+1594	return: 15	SljitEmit > offset > emit	if	typed@ = 0		return 15	return: 0
+1604	return: 15	SljitEmit > offset > emit	if	code != Static\operators\add || right != 3		return 15	pointer := right_type
+1614	return: 15	SljitEmit > offset > emit	if	scale != 4 && scale != 8		return 15	c.sljit_emit_op2(s[0], c.SLJIT_MUL, c.SLJIT_R0, 0, c.SLJIT_R0, 0, c.SLJIT_IMM, scale)
+1638	return: 15	SljitEmit > update > written	if	target < 0		return 15	place_type := (cast: (@KernelLmx) s[135U + (cast: (size_t) target)])
+1647	return: 15	SljitEmit > update > written	if	"n[4] != 1U || depth != 0 || right = 0 || Printer\arena_name_word\equals(arena word "":="") = 0"		return 15	typed@ := place_type
+1651	return: 15	SljitEmit > update > written	if	kind = 0		return 15	"if: kind >= 8 && (right = 0 || Printer\arena_name_word\equals(arena word "":="") = 0)"
+1653	return: 15	SljitEmit > update > written	if	"kind >= 8 && (right = 0 || Printer\arena_name_word\equals(arena word "":="") = 0)"		return 15	move :int SljitEmit\move\of(kind)
+1661	return: 15	SljitEmit > update > written	if	n[4] != 1U		return 15	step_by := SljitEmit\stride\bytes(place_type)
+1664	return: 15	SljitEmit > update > written	if	step_by != 4 && step_by != 8		return 15	if: target < 0
+1699	return: 15	SljitEmit > update > written	if	"kind = 3 && (Walk\lmx_text_to_int\among(word ""+= -="") = 0 || SljitEmit\kind\held(value_type) = 3)"		return 15	base :@KernelLmx Names\arena_bytes_count\intern(arena, (cast: (@char) word\storage), length(word) - 
+1703	return: 15	SljitEmit > update > written	if	code = Static\operators\none		return 15	if: target < 0
+1732	fault@ := 15	SljitEmit > method > compile	(нет управляющей формы)			fault@ 15	if: group = 0 || body = 0
+1740	fault@ := 16	SljitEmit > method > compile	if	s = 0 || n = 0		fault@ 16	else:
+1773	fault@ := 16	SljitEmit > method > compile	if	compiler = 0		fault@ 16	else:
+1996	return: 15	SljitStructures > named > address	if	word = 0		return 15	index :int SljitEmit\scope\found(s n word)
+2002	return: 15	SljitStructures > named > address	if	SljitEmit\kind\held(item) != 6		return 15	typed@ := Types\arena_item\pointer(arena item)
+2005	return: 15	SljitStructures > named > address	if	typed@ = 0		return 15	return: SljitEmit\place\load(s n index c.SLJIT_R0)
+2009	return: 15	SljitStructures > named > address	if	held = 0		return 15	typed@ := Types\arena_item\pointer(arena held)
+2012	return: 15	SljitStructures > named > address	if	typed@ = 0		return 15	target :@KernelTypeFields (cast: (@KernelTypeFields) held\storage)
+2074	return: 15	SljitStructures > path > address	if	n[4] != 1U || chain = 0 || length(chain) < 2U || length(chain) > 33U		return 15	arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+2084	return: 15	SljitStructures > path > address	if	root = 0		return 15	index :int SljitEmit\scope\found(s n root)
+2089	return: 15	SljitStructures > path > address	if	Printer\arena_place\field(arena steps) != Printer\field\atom || SljitStructures\named\address(s n chain steps @type) != 0		return 15	else:
+2098	return: 15	SljitStructures > path > address	if	Printer\arena_place\field(arena steps) != Printer\field\atom		return 15	# A numeric indexed place is a leaf, never a field owner.
+2101	return: 15	SljitStructures > path > address	if	Walk\arena_type_to_int\structure(arena under) = 0		return 15	model :@KernelLmx (cast: (@KernelLmx) ((cast: (@KernelTypeFields) under\storage)\target)@)
+2106	return: 15	SljitStructures > path > address	if	model = 0		return 15	field :size_t SljitStructures\selector\position(arena model steps + at)
+2109	return: 15	SljitStructures > path > address	if	field >= length(model)		return 15	at := at + 1U
+2117	return: 16	SljitStructures > path > address	if	c.sljit_emit_icall(s[0], c.SLJIT_CALL, args, c.SLJIT_IMM, (cast: (size_t) target)) != 0		return 16	SljitEmit\base\check(s n c.SLJIT_R0)
+2121	return: 15	SljitStructures > path > address	if	Printer\arena_place\field(arena slot) != Printer\field\record		return 15	leaf :@KernelLmx Records\value\type_of((cast: (@byte) slot@))
+2124	return: 15	SljitStructures > path > address	if	SljitEmit\kind\held(leaf) = 0		return 15	element@ := leaf
+2128	return: 15	SljitStructures > path > address	if	Printer\arena_place\field(arena slot) != Printer\field\frame		return 15	model := (cast: (@KernelLmx) slot@)
+2130	return: 15	SljitStructures > path > address	(нет управляющей формы)			return 15	end: SljitStructures
+2321	return: 15	SljitValues > call > emit	if	depth >= 32		return 15	arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+2343	return: 15	SljitValues > argument > emit	if	depth >= 32		return 15	arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+2351	return: 15	SljitValues > argument > emit	if	SljitValues\compatible\accepts(given formal) = 0		return 15	# The returning method already took an independent copy.
+2357	return: 15	SljitValues > argument > emit	if	SljitStructures\named\address(s n actuals item @ref) != 0		return 15	given := Walk\arena_type_to_ref_lmx\target(arena ref)
+2364	return: 15	SljitValues > argument > emit	if	SljitValues\compatible\accepts(given formal) = 0		return 15	args :int c.SLJIT_ARG_RETURN(c.SLJIT_ARG_TYPE_P) | c.SLJIT_ARG_VALUE(c.SLJIT_ARG_TYPE_P 1) | c.SLJIT
+2370	return: 16	SljitValues > argument > emit	if	c.sljit_emit_icall(s[0], c.SLJIT_CALL, args, c.SLJIT_IMM, (cast: (size_t) target)) != 0		return 16	ok :@ c.sljit_emit_cmp(s[0], c.SLJIT_NOT_EQUAL, c.SLJIT_R0, 0, c.SLJIT_IMM, 0)
+2394	return: 15	SljitValues > store > emit	if	"Printer\arena_place\field(arena left) != Printer\field\frame || Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena left) ""va"		return 15	c.sljit_emit_op1(s[0], c.SLJIT_MOV_P, c.SLJIT_MEM1(c.SLJIT_SP), 0, c.SLJIT_R0, 0)
+2405	return: 15	SljitValues > store > emit	if	place < 0 || array = 0		return 15	status := SljitArrays\argument\saved(s n right array 1)
+2413	return: 16	SljitValues > store > emit	if	c.sljit_emit_icall(s[0], c.SLJIT_CALL, args, c.SLJIT_IMM, (cast: (size_t) target)) != 0		return 16	SljitArrays\guard\check(s)
+2665	return: 16	SljitArrays > entry > emit	if	c.sljit_emit_icall(s[0], c.SLJIT_CALL, args, c.SLJIT_IMM, (cast: (size_t) target)) != 0		return 16	SljitArrays\guard\check(s)
+2699	return: 15	SljitArrays > receive > emit	if	SljitArrays\type\array(arena given) = 0 || SljitArrays\type\element(arena given) != SljitArrays\type\element(arena expected)		return 15	if: Walk\arena_type_to_int\pointer(arena given) != Walk\arena_type_to_int\pointer(arena expected)
+2701	return: 15	SljitArrays > receive > emit	if	Walk\arena_type_to_int\pointer(arena given) != Walk\arena_type_to_int\pointer(arena expected)		return 15	# A different shape contract must admit the actual axes.
+2712	return: 15	SljitArrays > receive > emit	if	"Printer\arena_name_word\equals(arena sign ""var@"") = 0"		return 15	address := -1
+2716	return: 15	SljitArrays > receive > emit	if	SljitEmit\node_cells\carried((cast: (@KernelLmx) slot@) @atom @spare) != 1U		return 15	if: Printer\arena_place\field(arena atom) != Printer\field\atom
+2718	return: 15	SljitArrays > receive > emit	if	Printer\arena_place\field(arena atom) != Printer\field\atom		return 15	place :int SljitEmit\scope\found(s n Names\arena_slot\lookup(arena atom))
+2721	return: 15	SljitArrays > receive > emit	if	place < 0		return 15	type :@KernelLmx (cast: (@KernelLmx) s[135U + (cast: (size_t) place)])
+2724	return: 15	SljitArrays > receive > emit	if	SljitArrays\type\element(arena type) != SljitArrays\type\element(arena expected)		return 15	if: address + Walk\arena_type_to_int\pointer(arena type) != Walk\arena_type_to_int\pointer(arena exp
+2726	return: 15	SljitArrays > receive > emit	if	address + Walk\arena_type_to_int\pointer(arena type) != Walk\arena_type_to_int\pointer(arena expected)		return 15	SljitEmit\place\load(s n place c.SLJIT_R0)
+2739	return: 15	SljitArrays > local > emit	if	n[4] != 1U || (length(node) != 2U && length(node) != 3U)		return 15	create :int (cast: (int) (length(node) = 2U))
+2743	return: 15	SljitArrays > local > emit	if	SljitArrays\argument\emit(s n ((cast: (@@) node\storage) + 2U) type 0) != 0		return 15	else:
+2747	return: 15	SljitArrays > local > emit	if	Walk\arena_type_to_int\pointer(arena type) != 0		return 15	if: SljitArrays\entry\emit(s type create) != 0
+2749	return: 16	SljitArrays > local > emit	if	SljitArrays\entry\emit(s type create) != 0		return 16	s[3U + n[0]] := (cast: (@) name)
+2852	return: 15	SljitArrays > indexed > address	if	rank >= 63U || SljitEmit\node_cells\carried((cast: (@KernelLmx) head@) @base @last) != 2U		return 15	indices[rank - 1U] := last
+2874	return: 15	SljitArrays > indexed > address	if	depth >= 31 || head@ = 0 || SljitEmit\node_cells\carried((cast: (@KernelLmx) head@) @first @spare) != 1U		return 15	indices[rank - 1U] := first
+2882	return: 15	SljitArrays > indexed > address	if	rank != length(axes) && (array = type || length(axes) != 1U)		return 15	if: start + rank > 64U
+2884	return: 15	SljitArrays > indexed > address	if	start + rank > 64U		return 15	n[7] := start + rank
+2897	return: 15	SljitArrays > indexed > address	if	kind != 2 || sizeof(ptrdiff_t) != 8U		return 15	if: rank > 1U
+2911	return: 16	SljitArrays > indexed > address	if	c.sljit_emit_icall(s[0], c.SLJIT_CALL, args, c.SLJIT_IMM, (cast: (size_t) target)) != 0		return 16	SljitArrays\guard\check(s)
+2980	return: 15	SljitSignatures > declarations > collect	if	owner = 0		return 15	cells :@@ (cast: (@@) owner\storage)
+2992	return: 15	SljitSignatures > declarations > collect	if	(found@ != 0 && found@ != item@) || Printer\arena_place\field(arena head) != Printer\field\atom		return 15	found@ := (cast: (@KernelLmx) item@)
+3018	return: 15	SljitSignatures > imports > collect	if	first != 0 && SljitSignatures\declarations\collect(walk\arena first\parent colons name found) != 0		return 15	return: ordinary

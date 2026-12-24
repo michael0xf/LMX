@@ -1,0 +1,1 @@
+не найдено: в tests/sljit_*.lm2 нет вызовов c.fopen/c.fread/c.getenv и Platform\path_out_count\read.

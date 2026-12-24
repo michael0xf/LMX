@@ -1,0 +1,7 @@
+что	файл:строки	сигнатура и чем устроено	кто вызывает (в kernel-3)
+чтение всего файла по пути в память	lmx-dev/kernel-3/kernel/platform.lm2:109–141 (Platform\path_out_count\read)	`@char: path`, `out_count :@size_t`; открывает через Platform\path_mode\open(path "rb") (:78–82 → c.fopen; вызов в :114); читает блоками через Platform\stream_bytes_count\read (:91–97 → c.fread; вызов в :95–96), растёт буфер от 4096 байт; при неудаче возвращает 0; вызывающий освобождает память	kernel/catalogue.lm2:32; kernel/splice.lm2:172, :201, :345
+открыть файл	lmx-dev/kernel-3/kernel/platform.lm2:78–82 (Platform\path_mode\open)	`c.fopen(path mode)`, режим "rb" задаётся вызывающим	platform.lm2:114
+закрыть файл / перемотка	lmx-dev/kernel-3/kernel/platform.lm2:84–89 (Platform\stream\close, \rewind)	`c.fclose(stream)`, `c.rewind(stream)`	platform.lm2:120 (закрытие при ошибке), :141 (конец)
+переменная окружения	lmx-dev/kernel-3/kernel/platform.lm2:69–74 (Platform\name\environment)	`c.getenv(name)`; возвращает указатель на строку или 0	kernel/arena.lm2:294 (`LMX_POISON_FREED`)
+заголовки C для этого	lmx-dev/kernel-3/kernel/platform.lm2:1–3 (общие), :4–24 (по ОС)	общие: <stdio.h>, <stdlib.h>, <limits.h>; Windows: <windows.h>, <direct.h>, <io.h>, <fcntl.h>; mac/прочие: <dirent.h>, <pthread.h>, <sched.h>, <time.h>, <unistd.h>, <errno.h>	-
+файлы SLJIT-тестов	lmx-dev/kernel-3/tests/sljit_emit.lm2:1, sljit_int.lm2:1, sljit_wide.lm2:1	включают только <sljitLir.c> и <stddef.h>; никакого чтения файла и переменной окружения не найдено (grep по getenv, fopen, path_out, Platform)	-

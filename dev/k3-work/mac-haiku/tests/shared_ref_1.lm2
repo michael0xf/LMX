@@ -1,0 +1,112 @@
+include: "<stddef.h>"
+
+# shared_ref_1.lm2 (mac-haiku, 23 December 2026; for mac-sonnet: case 1 of «The cases first» in dev/k3-actors/fable/SHARED-REFERENCES-IN-SAVED-TEXT-20261223.md).
+# The graph: Root holds X (a Structure with v :int 7) and Holder, whose two pointer places p and q are declared `:@X 0` in the base text.
+# The program aims the places at run time, after the base text is read: Holder\p and Holder\q are both aimed at X, the same address.
+# The checks: sys.toLmx gives a text that is EXACTLY the expected text below; sys.fromLmx of it and sys.toLmx again give the same bytes;
+# and the identity holds in the restored graph: p and q are one address after the restore, and that address is X. Each failed check returns its own code (set-up 1 to 3, texts 4 to 7, set-up 8 to 10, identity 11 to 15).
+# The expected text (the book's forms, from the page's table: a pointer place with a target writes `name :lmx @path`; a later sibling is reached through
+# the common ancestor; a Structure whose parent is another's is a mention `name: Other`; a Structure is written once, under its parent):
+#   Root:
+#       X:
+#           v :int 7
+#       Holder:
+#           p :lmx @X
+#           q :lmx @X
+# What today's Writer does (read on 23 December, nothing run; the references are the code's own lines):
+# - The two places are written as pointer records, `p :@lmx N` and `q :@lmx N`, N the decimal address of X (printer.lm2:450-478; writer.lm2:551-559).
+# - X is written once, under Root: a pointer place is a leaf of the walk (graph_walk.lm2:169-171), so q does not enter X again.
+# - No name or path is written, so the restored graph holds two numbers and no identity to keep.
+# Not run: check_file only; the run is mac-sonnet's. Not verified here: the storage of a pointer record (`aim` and `read_target` write and read its
+# first word; builder.lm2:196 writes `{@T 0}` and records.lm2 holds the value). The run decides, and a failure there is first about those two groups.
+SharedRef1:
+    import: @layout
+    return: int
+    run:
+        arena :@KernelArena Arena\chunk_size\create(4096U)
+        if: arena = 0 || Types\arena_to_int\start(arena) != 0
+            return: 1
+        source :@char "Root:\n    X:\n        v :int 7\n    Holder:\n        p :@X 0\n        q :@X 0\n"
+        bytes :@KernelLmx Graph\arena_bytes_parent_count\create(arena 0 Memory\text\measure(source))
+        if: bytes = 0
+            return: 2
+        Memory\destination_source_count\copy((cast: (@) bytes\storage) source Memory\text\measure(source))
+        root :@KernelLmx sys.fromLmx(arena bytes)
+        if: root = 0
+            return: 3
+        rootStruct :@KernelLmx SharedRef1\lookup\find(arena rootStruct "Root")
+        if: rootStruct = 0
+            return: 8
+        xStruct :@KernelLmx SharedRef1\lookup\find(arena rootStruct "X")
+        holder :@KernelLmx SharedRef1\lookup\find(arena rootStruct "Holder")
+        if: xStruct = 0 || holder = 0
+            return: 9
+        p :@KernelLmx SharedRef1\lookup\find(arena holder "p")
+        q :@KernelLmx SharedRef1\lookup\find(arena holder "q")
+        if: p = 0 || q = 0
+            return: 10
+        if: SharedRef1\aim\set(p xStruct) != 0 || SharedRef1\aim\set(q xStruct) != 0
+            return: 10
+        text :@KernelLmx sys.toLmx(arena root)
+        if: text = 0
+            return: 4
+        expected :@char "Root:\n    X:\n        v :int 7\n    Holder:\n        p :lmx @X\n        q :lmx @X"
+        if: length(text) != Memory\text\measure(expected) || Memory\left_right_count\compare((cast: (@char) text\storage) expected Memory\text\measure(expected)) != 0
+            return: 5
+        again :@KernelLmx sys.fromLmx(arena text)
+        if: again = 0
+            return: 6
+        text2 :@KernelLmx sys.toLmx(arena again)
+        if: text2 = 0 || length(text2) != length(text) || Memory\left_right_count\compare((cast: (@char) text2\storage) (cast: (@char) text\storage) length(text)) != 0
+            return: 7
+        rootStruct2 :@KernelLmx SharedRef1\lookup\find(arena again "Root")
+        if: rootStruct2 = 0
+            return: 11
+        x2 :@KernelLmx SharedRef1\lookup\find(arena rootStruct2 "X")
+        holder2 :@KernelLmx SharedRef1\lookup\find(arena rootStruct2 "Holder")
+        if: x2 = 0 || holder2 = 0
+            return: 12
+        p2 :@KernelLmx SharedRef1\lookup\find(arena holder2 "p")
+        q2 :@KernelLmx SharedRef1\lookup\find(arena holder2 "q")
+        if: p2 = 0 || q2 = 0
+            return: 13
+        if: SharedRef1\read_target\address(p2) != SharedRef1\read_target\address(q2)
+            return: 14
+        if: SharedRef1\read_target\address(p2) != (cast: (@) x2)
+            return: 15
+        return: 0
+    lookup:
+        arena :@KernelArena
+        structure :@KernelLmx
+        word :@char
+        return: @KernelLmx
+        # the cell of structure whose name is word (a Structure or a place), 0 where there is none
+        find:
+            cells :@@ (cast: (@@) structure\storage)
+            at :size_t 0U
+            while: at < length(structure)
+                name :@KernelLmx Names\arena_slot\lookup(arena cells + at)
+                if: name != 0 && Printer\arena_name_word\equals(arena name word) != 0
+                    return: (cast: (@KernelLmx) cells[at])
+                at := at + 1U
+            return: 0
+    ---
+    aim:
+        cell :@KernelLmx
+        target :@KernelLmx
+        return: int
+        # the value of a pointer place becomes the address of target: its first word (not verified here, see the header)
+        set:
+            slots :@@ (cast: (@@) cell\storage)
+            slots[0] := (cast: (@) target)
+            return: 0
+    ---
+    read_target:
+        cell :@KernelLmx
+        return: @
+        # the address a pointer place holds: its first word (not verified here, see the header)
+        address:
+            slots :@@ (cast: (@@) cell\storage)
+            return: slots[0]
+    ---
+end: SharedRef1

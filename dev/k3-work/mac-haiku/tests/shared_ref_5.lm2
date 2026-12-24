@@ -1,0 +1,96 @@
+include: "<stddef.h>"
+
+# shared_ref_5.lm2 (mac-haiku, 23 December 2026; for mac-sonnet: case 5 of «The cases first» in dev/k3-actors/fable/SHARED-REFERENCES-IN-SAVED-TEXT-20261223.md).
+# The graph: Root holds Holder, whose place p is declared `:@Inside 0`, and Inside (v :int 7). A second graph, read from its own text, holds Outside (v :int 9), which is not in the saved root.
+# The program aims the places at run time, after the base text is read: Holder\p is aimed at Outside, a Structure that is not in what is saved.
+# The checks: the program aims the place at Outside; sys.toLmx must give 0 (refused), and the refusal must name the place Holder\p,
+# returning a code (4, 5, 6 for the failed checks; 8 to 12 for the set-up).
+# The expected text (the book's forms, from the page's table: a pointer place with a target writes `name :lmx @path`; a later sibling is reached through
+# the common ancestor; a Structure whose parent is another's is a mention `name: Other`; a Structure is written once, under its parent):
+#   no printed text: sys.toLmx gives 0, and the refusal names the place Holder\p (the book says only that toLmx stops and names the place; the code is not defined here).
+# What today's Writer does (read on 23 December, nothing run; the references are the code's own lines):
+# - There is no membership test and no refusal: the place prints as the decimal address of Outside (printer.lm2:450-478), and sys.toLmx returns a text, not 0.
+# - The only refusal on that path is an unnamed Structure TYPE (printer.lm2:311-319, code 1). Writer\arena_structure_to_int\refusal exists (writer.lm2:54-62) and names a failing place, but for this graph it returns 0 (written).
+# Not run: check_file only; the run is mac-sonnet's. Not verified here: the storage of a pointer record (`aim` and `read_target` write and read its
+# first word; builder.lm2:196 writes `{@T 0}` and records.lm2 holds the value). The run decides, and a failure there is first about those two groups.
+SharedRef5:
+    import: @layout
+    return: int
+    run:
+        arena :@KernelArena Arena\chunk_size\create(4096U)
+        if: arena = 0 || Types\arena_to_int\start(arena) != 0
+            return: 1
+        source :@char "Root:\n    Holder:\n        p :@Inside 0\n    Inside:\n        v :int 7\n"
+        bytes :@KernelLmx Graph\arena_bytes_parent_count\create(arena 0 Memory\text\measure(source))
+        if: bytes = 0
+            return: 2
+        Memory\destination_source_count\copy((cast: (@) bytes\storage) source Memory\text\measure(source))
+        root :@KernelLmx sys.fromLmx(arena bytes)
+        if: root = 0
+            return: 3
+        rootStruct :@KernelLmx SharedRef5\lookup\find(arena rootStruct "Root")
+        if: rootStruct = 0
+            return: 8
+        holder :@KernelLmx SharedRef5\lookup\find(arena rootStruct "Holder")
+        p :@KernelLmx SharedRef5\lookup\find(arena holder "p")
+        if: holder = 0 || p = 0
+            return: 9
+        outsideSource :@char "Outside:\n    v :int 9\n"
+        outsideBytes :@KernelLmx Graph\arena_bytes_parent_count\create(arena 0 Memory\text\measure(outsideSource))
+        if: outsideBytes = 0
+            return: 10
+        Memory\destination_source_count\copy((cast: (@) outsideBytes\storage) outsideSource Memory\text\measure(outsideSource))
+        outsideRoot :@KernelLmx sys.fromLmx(arena outsideBytes)
+        if: outsideRoot = 0
+            return: 10
+        outside :@KernelLmx SharedRef5\lookup\find(arena outsideRoot "Outside")
+        if: outside = 0
+            return: 11
+        if: SharedRef5\aim\set(p outside) != 0
+            return: 12
+        text :@KernelLmx sys.toLmx(arena root)
+        if: text != 0
+            return: 4
+        written :@KernelLmx 0
+        failing :@KernelLmx 0
+        failed :int Writer\arena_structure_to_int\refusal(arena root @written @failing)
+        if: failed = 0 || failing = 0
+            return: 5
+        if: failing != p
+            return: 6
+        return: 0
+    lookup:
+        arena :@KernelArena
+        structure :@KernelLmx
+        word :@char
+        return: @KernelLmx
+        # the cell of structure whose name is word (a Structure or a place), 0 where there is none
+        find:
+            cells :@@ (cast: (@@) structure\storage)
+            at :size_t 0U
+            while: at < length(structure)
+                name :@KernelLmx Names\arena_slot\lookup(arena cells + at)
+                if: name != 0 && Printer\arena_name_word\equals(arena name word) != 0
+                    return: (cast: (@KernelLmx) cells[at])
+                at := at + 1U
+            return: 0
+    ---
+    aim:
+        cell :@KernelLmx
+        target :@KernelLmx
+        return: int
+        # the value of a pointer place becomes the address of target: its first word (not verified here, see the header)
+        set:
+            slots :@@ (cast: (@@) cell\storage)
+            slots[0] := (cast: (@) target)
+            return: 0
+    ---
+    read_target:
+        cell :@KernelLmx
+        return: @
+        # the address a pointer place holds: its first word (not verified here, see the header)
+        address:
+            slots :@@ (cast: (@@) cell\storage)
+            return: slots[0]
+    ---
+end: SharedRef5

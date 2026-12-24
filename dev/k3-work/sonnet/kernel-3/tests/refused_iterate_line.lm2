@@ -1,0 +1,36 @@
+include: "<stddef.h>"
+
+# the one line of a block under a head with a field is that expression in a wrapper, so it names an input `total`, which `iterate` does not have; the name is told
+# before the right side is looked at
+cycles:
+    @: iteration body
+    iterate:
+        while: 1
+            iteration()
+            catch:
+                Stop:
+                    break
+            ---
+            body()
+
+numbers:
+    position :int 0
+    return: int
+    next:
+        throws: Stop
+        if: \position >= 3
+            throw: Stop()
+        \position += 1
+        return: \position
+    demo:
+        \position := 0
+        total :int 0
+        cycles\iterate: item :int numbers\next()
+            total := total + item
+        return: total
+
+RefusedIterateLine:
+    import: @layout
+    return: int
+    run:
+        return: numbers\demo()

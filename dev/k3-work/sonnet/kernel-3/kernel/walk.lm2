@@ -309,7 +309,15 @@ immutable:
                         position :size_t Records\arena_list_child_to_size_t\position(arena holder top)
                         holds := Walk\state_slot_limit_into_to_int\headed(state slots + position limit into)
                     before := state\scanned_cells
-                    Walk\state_container_limit_into_to_int\scan(state cur limit into)
+                    # a call that is handed a body declares nothing for it: `run: @total` is an actual, not the pointer declaration `@total`
+                    handing :int 0
+                    skip_at :size_t 0U
+                    while: skip_at < state\piece_skip_count
+                        if: (cast: (@byte) state\piece_skips[skip_at]) = (cast: (@byte) cur)
+                            handing := 1
+                        skip_at := skip_at + 1U
+                    if: handing = 0
+                        Walk\state_container_limit_into_to_int\scan(state cur limit into)
                     # the body of a piece that declares also sees what the call hands over declared beside it, `iteration := (item :int …)`
                     if: into\hits = 0 && state\piece_also != 0 && cur = state\piece_body
                         Walk\state_container_limit_into_to_int\scan(state state\piece_also (cast: (size_t) -1) into)
@@ -6930,7 +6938,7 @@ immutable:
                     # refused with its name until that storage is built. The address of an element of heap storage (`@slots[i]`) or a field through a pointer is no such case
                     # a result that is an Array is returned as its descriptor in the arena of the Thread: the receiver copies the elements (LMX_blog/2026-12-02-arrays-lmx-link.md). A written list is
                     # built as a local Array first
-                    if: length(body) = 1U && state\method != 0 && Walk\state_to_int\system_method(state) = 0 && Printer\arena_place\field(arena inner) = Printer\field\group && length((cast: (@KernelLmx) inner@)) > 1U
+                    if: length(body) = 1U && state\method != 0 && Printer\arena_place\field(arena inner) = Printer\field\group && length((cast: (@KernelLmx) inner@)) > 1U
                         state\ret_done := 1
                         return: Walk\state_group_return_text_to_int\written(state inner indent text)
                     if: length(body) = 1U && state\group != 0
@@ -11817,7 +11825,20 @@ immutable:
                         return: 2
                     pending_base :size_t state\piece_pending_count
                     catches_before :@KernelLmx state\piece_catches
+                    skips_before :size_t state\piece_skip_count
+                    # a declaration handed by name is read from the call's own list, so that call is not passed over
+                    if: scope = 0
+                        if: state\piece_skip_count >= state\piece_skip_room
+                            roomier :size_t state\piece_skip_room * 2U + 8U
+                            grown :@ Walk\address_size_to_ref\wider((cast: (@) state\piece_skips) state\piece_skip_count * sizeof(@) roomier * sizeof(@))
+                            if: grown = 0
+                                return: 2
+                            state\piece_skips := (cast: (@@) grown)
+                            state\piece_skip_room := roomier
+                        state\piece_skips[state\piece_skip_count] := (cast: (@) (cast: (@@) frames_here[k])@)
+                        state\piece_skip_count := state\piece_skip_count + 1U
                     written :int Walk\state_slot_indent_text_to_int_piece_block\block(state actual number module decl_cell declared_name declared_type scope receiver)
+                    state\piece_skip_count := skips_before
                     if: written != 0
                         state\piece_catches := catches_before
                         return: written
@@ -14668,6 +14689,8 @@ immutable:
                 open_actuals :int 0
                 next_formal :int 0
                 next_given :int 0
+                # how many actuals stand before this one: the position of the input that an unnamed one supplies
+                supplied_at :size_t 0U
                 while: outcome = 0 && i < length(invoked)
                     # a Mix mark inside a string belongs to the string that stands before it (grammar 2.8.3): it is no actual
                     if: (Printer\arena_place\field(arena actuals + i) = Printer\field\mark || Printer\arena_place\field(arena actuals + i) = Printer\field\string_mark || Printer\arena_place\field(arena actuals + i) = Printer\field\disabled_mark || Printer\arena_place\field(arena actuals + i) = Printer\field\comment || Walk\state_slot_to_int\disabled(state actuals + i) != 0)
@@ -14683,6 +14706,27 @@ immutable:
                         pair :@KernelLmx (cast: (@KernelLmx) named_at@)
                         label := Names\arena_slot\lookup(arena (cast: (@@) pair\storage))
                         target := (cast: (@@) pair\storage) + 1U
+                    else:
+                        # a name that is no input is told before anything right of it is looked at (LMX_semantics 7.6.2: an unknown name x in `f(x := touch())` is diagnosed without
+                        # calling touch): its right side is not read here, and the binding of the call refuses it by the name
+                        if: through = 0 && Printer\arena_place\field(arena named_at) = Printer\field\frame && Walk\lmx_text_to_int\among(Names\arena_slot\lookup(arena named_at) ":=") != 0
+                            unknown :@KernelLmx (cast: (@KernelLmx) named_at@)
+                            if: length(unknown) = 2U && Printer\arena_place\field(arena (cast: (@@) unknown\storage)) = Printer\field\atom && Names\arena_slot\lookup(arena (cast: (@@) unknown\storage)) != generic
+                                i := i + 1U
+                                continue
+                    # the actual of an input that keeps a body is code, not an expression: its lines are read where the piece is written, not here
+                    if: through = 0
+                        taker :@KernelLmx label
+                        if: taker = 0
+                            inputs :@PlaceList Walk\state_places_ensure\ensure(state group)
+                            if: inputs = 0
+                                return: 1
+                            if: supplied_at < inputs\count
+                                taker := (inputs\entries + supplied_at)\name
+                        supplied_at := supplied_at + 1U
+                        if: taker != 0 && Walk\state_group_name_to_int_piece\handed(state group callee taker) != 0
+                            i := i + 1U
+                            continue
                     if: generic != 0 && label = generic
                         if: Walk\state_type_read_to_int\code(state group generic 0) = 0
                             state\wanted := generic

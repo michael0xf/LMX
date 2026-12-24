@@ -292,6 +292,14 @@ PieceCall:
             while: turns < 2
                 total := total + 1
                 turns += 1
+            # a place handed by its address to the same call is read in the body as itself
+            other :int 0
+            seen :int 0
+            PieceCall\thrice\run: @other
+                if: other < 8
+                    seen += 1
+            if: seen != 3 || other != 33
+                return: 3
             if: a != 2 || b != 7 || c != 2 || d != 1
                 return: 1
             if: e != 259

@@ -1153,6 +1153,10 @@ immutable:
             # the body of a piece that declares, and the group beside it that declares what the call hands over
             piece_body :@KernelLmx
             piece_also :@KernelLmx
+            # the calls whose bodies are being written: a name looked up from inside a body passes them by
+            piece_skips :@@
+            piece_skip_count :size_t
+            piece_skip_room :size_t
             # the pieces of a statement: the call, receiver and record number of each; the statement being written, and the nested calls marked in its text
             piece_root :@@
             piece_frames :@@

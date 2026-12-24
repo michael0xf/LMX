@@ -1,0 +1,2 @@
+# case	test file	entry	expected exit	note
+interpreter_owner	interpreter_owner.lm2	InterpreterOwner\run	0	a method in a group that no call has entered reads the inputs of the nearest active owner, a nearer name of the group between first; compared with the same text compiled

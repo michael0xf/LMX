@@ -1,0 +1,183 @@
+# The binder's walk supplies one ordinary association head per modifier. A row
+# means true for its address; absence means false. No false-valued rows and
+# no modifier combinations in TYPE descriptors. This API is explicit graph
+# preparation/interpretation work, never injected into native loads/stores.
+immutable:
+    Modifiers:
+        import: @layout
+        # THE BRANCH OF AN `os:` THAT A NAME IS TAKEN FROM: that of the target where it has the name, else `default`: what the branch of the target lacks is default's, a name at a time. target 0 is a
+        # platform with no branch of its own name. 0 where neither has the name. The one reading of the rule: the walk, the binding of the native rows and by the walk the interpreter ask here
+        arena_os_target_name_to_ref_lmx:
+            arena :@KernelArena
+            divided :@KernelLmx
+            target :@KernelLmx
+            name :@KernelLmx
+            return: @KernelLmx
+            branch:
+                cells :@@ (cast: (@@) divided\storage)
+                @KernelLmx: picked := 0, other := 0
+                at :size_t 0U
+                while: at < length(divided)
+                    word :@KernelLmx Names\arena_slot\lookup(arena cells + at)
+                    if: word != 0 && Printer\arena_place\field(arena cells + at) = Printer\field\frame
+                        if: target != 0 && word = target
+                            picked := (cast: (@KernelLmx) cells[at])
+                        if: Printer\arena_name_word\equals(arena word "default") != 0
+                            other := (cast: (@KernelLmx) cells[at])
+                    at := at + 1U
+                if: picked != 0 && Modifiers\arena_holder_name_to_int\framed(arena picked name) != 0
+                    return: picked
+                if: other != 0 && Modifiers\arena_holder_name_to_int\framed(arena other name) != 0
+                    return: other
+                return: 0
+        ---
+        arena_holder_name_to_int:
+            arena :@KernelArena
+            holder :@KernelLmx
+            name :@KernelLmx
+            return: int
+            # 1 where a Frame of the name stands in holder
+            framed:
+                cells :@@ (cast: (@@) holder\storage)
+                at :size_t 0U
+                while: at < length(holder)
+                    if: Names\arena_slot\lookup(arena cells + at) = name && Printer\arena_place\field(arena cells + at) = Printer\field\frame
+                        return: 1
+                    at := at + 1U
+                return: 0
+        ---
+        head_address:
+            head :@@
+            address :@
+            return: int
+            contains:
+                return: Tables\head_key\find(head address) != 0
+        ---
+        arena_head_address:
+            arena :@KernelArena
+            head :@@
+            address :@
+            return: int
+            add:
+                if: arena = 0 || head = 0 || address = 0
+                    return: 1
+                if: Tables\head_key\find(head address) != 0
+                    return: 0
+                row :@KernelLmx Records\arena_description_parent_count\create(arena Types\arena_to_ref_lmx\structure(arena) arena\root sizeof(KernelAssociationFields) / sizeof(@))
+                if: row = 0
+                    return: 1
+                fields :@KernelAssociationFields (cast: (@KernelAssociationFields) row\storage)
+                previous :@ head@
+                fields\key := (cast: (@@) Records\arena_description_source\write(arena Types\arena_to_ref_lmx\pointer(arena) @address))
+                # The member's own address is the present marker, never a boolean.
+                fields\value := address
+                fields\next := (cast: (@@) Records\arena_description_source\write(arena Types\arena_to_ref_lmx\pointer(arena) @previous))
+                if: fields\key = 0 || fields\next = 0
+                    return: 1
+                head@ := row
+                return: 0
+            remove:
+                if: head = 0 || address = 0
+                    return: 1
+                link :@@ head
+                while: link@ != 0
+                    row :@KernelLmx (cast: (@KernelLmx) link@)
+                    fields :@KernelAssociationFields (cast: (@KernelAssociationFields) row\storage)
+                    if: (fields\key)@ = address
+                        link@ := (fields\next)@
+                        return: 0
+                    link := fields\next
+                return: 0
+        ---
+        arena_head_children:
+            arena :@KernelArena
+            head :@@
+            children :@KernelLmx
+            return: int
+            # case/const mark immediate children only. No recursive propagation.
+            mark:
+                if: children = 0
+                    return: 1
+                slots :@@ (cast: (@@) children\storage)
+                i :size_t 0U
+                while: i < length(children)
+                    if: Modifiers\arena_head_address\add(arena head slots[i]) != 0
+                        return: 1
+                    i += 1U
+                return: 0
+        ---
+        arena_name_to_int:
+            arena :@KernelArena
+            name :@KernelLmx
+            return: int
+            # a modifier, which holds declarations
+            modifier:
+                # the length chooses which words the name is compared with, and never stands for a word: a word of a length that another has is one more line
+                if: name = 0 || Records\value\type_of((cast: (@byte) name)) != Types\arena_to_ref_lmx\characters(arena)
+                    return: 0
+                count :size_t length(name)
+                if: count = 5U && Memory\left_right_count\compare(name\storage "const" count) = 0
+                    return: 1
+                if: count = 6U && Memory\left_right_count\compare(name\storage "uninit" count) = 0
+                    return: 1
+                if: count = 7U && Memory\left_right_count\compare(name\storage "context" count) = 0
+                    return: 1
+                if: count = 8U && Memory\left_right_count\compare(name\storage "required" count) = 0
+                    return: 1
+                if: count = 9U && Memory\left_right_count\compare(name\storage "immutable" count) = 0
+                    return: 1
+                if: count = 11U && Memory\left_right_count\compare(name\storage "independent" count) = 0
+                    return: 1
+                return: 0
+        ---
+        # what a choice of a branch says (arena_owner_types_count_found_to_int branch)
+        branches:
+            chosen :int 0
+            no_case :int 1
+            no_branch :int 2
+            structure :int 3
+            compound :int 4
+            several :int 5
+        ---
+        arena_owner_types_count_found_to_int:
+            arena :@KernelArena
+            owner :@KernelLmx
+            types :@@
+            count :size_t
+            found :@@KernelLmx
+            return: int
+            # WHICH BRANCH OF THE OWNER HAS THIS TYPE: «It considers only direct `case` branches and returns a pointer to the first match: `satisfies` for Structures, base-type agreement for
+            # primitives» (LMX_grammar :1114). The Structures `case` that stand directly in the owner are gone through in order, and their direct children in order; the head of a child is read as a
+            # TYPE. The translator's walk and the interpreter ask this one question. types holds the descriptions of the operands in their order: one today, more (`choose(type(a b))`) are told as
+            # `several`; a Structure and a pointer or an Array have words of their own, for no rule of them is written yet. One of `branches`, the branch in found
+            branch:
+                found@ := 0
+                if: count != 1U
+                    return: Modifiers\branches\several
+                type :@KernelLmx (cast: (@KernelLmx) types@)
+                if: Types\item_to_ref_lmx\numeric(type) = 0
+                    fields :@KernelTypeFields (cast: (@KernelTypeFields) type\storage)
+                    if: fields\family = Types\arena_to_ref_lmx\structure(arena)
+                        return: Modifiers\branches\structure
+                    return: Modifiers\branches\compound
+                cells :@@ (cast: (@@) owner\storage)
+                cases :size_t 0U
+                at :size_t 0U
+                while: at < length(owner)
+                    label :@KernelLmx Names\arena_slot\lookup(arena cells + at)
+                    if: label != 0 && Printer\arena_name_word\equals(arena label "case") != 0 && Printer\arena_place\field(arena cells + at) = Printer\field\frame
+                        cases := cases + 1U
+                        holder :@KernelLmx (cast: (@KernelLmx) (cells + at)@)
+                        inner :@@ (cast: (@@) holder\storage)
+                        child :size_t 0U
+                        while: child < length(holder)
+                            if: Printer\arena_place\field(arena inner + child) = Printer\field\frame
+                                headed :@KernelLmx Types\arena_spelling\system(arena Names\arena_slot\lookup(arena inner + child))
+                                if: headed != 0 && Admission\arena_left_right_to_int\same(arena headed type) != 0
+                                    found@ := (cast: (@KernelLmx) (inner + child)@)
+                                    return: Modifiers\branches\chosen
+                            child := child + 1U
+                    at := at + 1U
+                if: cases = 0U
+                    return: Modifiers\branches\no_case
+                return: Modifiers\branches\no_branch

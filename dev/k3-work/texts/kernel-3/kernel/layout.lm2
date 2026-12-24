@@ -352,6 +352,11 @@ immutable:
             launch :@@
             # the synchronous callback packet kept visible to the collector by this Thread
             callback_packet :@@
+        # a row of the constant table of native methods (kernel/calls.lm2; fable_pc, 23 December): the method's real entry and the number of the machine shape of its C
+        # signature (one thunk for each shape). A row is named by its number in the table, which the graph's descriptor of the method holds (`row`)
+        KernelNativeRow:
+            entry :@
+            shape :uint
         ScheduleFields:
             owner :@@, arena :@@
             started :@ulong, limit :@ulong
@@ -869,9 +874,15 @@ immutable:
             required :@int
             count :size_t
             group :@KernelLmx
+        # what Operations typed answers about an operation: the TYPE of the result (0 where there is none) and the rule in words
+        OperationAnswer:
+            result :@KernelLmx
+            rule :@char
         WalkState:
             arena :@KernelArena
             ops :@OperationList
+            # the room the walk's questions about an operation are answered into
+            answer :@OperationAnswer
             signs :@ExpressionSign
             sign_count :size_t
             list :@KernelLmx
@@ -921,7 +932,7 @@ immutable:
             # entry); reads_graph a byte for each method number; call_from and call_to the calls
             holes :int
             # the inputs of the method being written that a nested block hides and a call leaves out, a bit each: their places are taken at its head (Walk state_own_inputs_text_to_int)
-            own_mask :size_t
+            own_mask :ulonglong
             writing :size_t, reached_number :size_t
             reads_graph :@char, reads_graph_room :size_t
             call_from :@size_t, call_to :@size_t, call_count :size_t, call_room :size_t

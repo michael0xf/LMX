@@ -1,0 +1,93 @@
+include: "<stddef.h>"
+
+# `post:` WITH `ask` AND `answer` AS A PROGRAM WRITES IT (html/LMX_semantics 15.11; kernel/walk.lm2, kernel/exchange.lm2): the program's own Thread is made current in place of a turn of its own, the Thread that is
+# asked is made by hand till `sys.thread` is there. The actuals are computed once, when the post is made; both answers are called with the one value, the second with an actual of its own beside it
+PostSeen:
+    last :int 0
+    more :int 0
+    calls :int 0
+PostTake:
+    value :int
+    extra :int 9
+    accept:
+        PostSeen\last := value
+        PostSeen\more := extra
+PostTick:
+    once:
+        PostSeen\calls := PostSeen\calls + 1
+PostForm:
+    import: @layout
+    ask:
+        worker :@KernelLmx
+        by :int
+        return: int
+        # the letter is formed of what `by` is now
+        sum:
+            post:
+                ask:
+                    worker\add\to(by * 2 + 1)
+                answer:
+                    PostTake\accept
+                    PostTake\accept(by)
+                    PostTick\once
+            by := 100
+            return: 0
+        # a call whose outcome nobody wants
+        clear:
+            post:
+                ask:
+                    worker\clear\run()
+            return: 0
+    turn:
+        item :@KernelLmx
+        return: int
+        # one letter served and the turn ended, -1 where the box is empty; with no letter taken where take is 0
+        take :int 1
+        one:
+            before :@KernelLmx Thread\ref_lmx\current()
+            Thread\item\make_current(item)
+            answer :int -1
+            if: take != 0
+                letter :@KernelLmx ThreadMail\item_queue_to_ref_lmx\take(item Post\lane\inbox)
+                if: letter != 0
+                    if: Exchange\letter_to_int\kind(letter) = Exchange\kinds\call
+                        answer := Exchange\call\run(letter)
+                    else:
+                        answer := Exchange\reply\run(letter)
+            if: Turn\item_now_body_status\finish(item, Clock\ulong\now(), 0) != 0
+                answer := -3
+            Thread\item\make_current(before)
+            return: answer
+    ---
+    return: int
+    run:
+        program :@KernelLmx Thread\ref_lmx\current()
+        canonical :@KernelArena Types\arena_to_ref_KernelArena\canonical(Thread\item_to_ref_KernelArena\arena(program))
+        # the asker: a whole Thread with a box, whose graph is the program's
+        own :@KernelArena Message\canonical_chunk_size\open(canonical 4096U)
+        asker :@KernelLmx Thread\arena_graph_limit\create(own Graph\arena_parent_count\create(own 0 0U) (cast: (ulong) -1))
+        other :@KernelArena Message\canonical_chunk_size\open(canonical 4096U)
+        text :@char "Box:\n    count :int 0\nadd:\n    by :int\n    return: int\n    to:\n        Box\\count := Box\\count + by\n        return: Box\\count\nclear:\n    run:\n        Box\\count := 0\n"
+        worker :@KernelLmx Thread\arena_graph_limit\create(other L1Graph\arena_bytes_count\read(other text Memory\text\measure(text)) (cast: (ulong) -1))
+        if: asker = 0 || worker = 0 || Thread\arena_parent_child\add(own asker worker) != Thread\status\ok
+            return: 1
+        fields :@ThreadFields Thread\item_to_ref_ThreadFields\fields(asker)
+        kept :@ (fields\graph)@
+        (fields\graph)@ := (cast: (@) Thread\item_to_ref_lmx\graph(program))
+        Thread\item\make_current(asker)
+        PostForm\ask\sum(worker 3)
+        if: PostForm\turn\one(asker 0) != -1 || PostForm\turn\one(worker) != 0 || PostForm\turn\one(asker) != 0
+            return: 2
+        if: PostSeen\last != 7 || PostSeen\more != 3 || PostSeen\calls != 1
+            return: 3
+        PostForm\ask\clear(worker 0)
+        PostForm\ask\sum(worker 5)
+        if: PostForm\turn\one(asker 0) != -1 || PostForm\turn\one(worker) != 0 || PostForm\turn\one(worker) != 0 || PostForm\turn\one(asker) != 0
+            return: 4
+        if: PostSeen\last != 11 || PostSeen\more != 5 || PostSeen\calls != 2
+            return: 5
+        (fields\graph)@ := kept
+        Thread\item\make_current(program)
+        Platform\text\line("post_form: PASS")
+        return: 0
+end: PostForm

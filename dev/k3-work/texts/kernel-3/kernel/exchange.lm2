@@ -156,6 +156,41 @@ immutable:
                 Exchange\ask\released(ask)
                 return: failed
         ---
+        # THE SAME AS THE TRANSLATOR CALLS IT, for the current Thread; a group for each, of one method
+        post_wait:
+            return: @ExchangeWait
+            begun:
+                return: Exchange\arena\wait(Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current()))
+        ---
+        post_to_names_actuals:
+            to :@
+            size_t: names actuals
+            return: @ExchangeAsk
+            formed:
+                return: Exchange\arena_to_names_actuals\opened(Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current()) (cast: (@KernelLmx) to) names actuals)
+        ---
+        post_names_actuals:
+            size_t: names actuals
+            return: @ExchangeAsk
+            formed:
+                me :@KernelLmx Thread\ref_lmx\current()
+                ask :@ExchangeAsk Exchange\arena_to_names_actuals\opened(Thread\item_to_ref_KernelArena\arena(me) me names actuals + 1U)
+                Exchange\ask\kept(ask)
+                return: ask
+        ---
+        post_ask_wait:
+            ask :@ExchangeAsk
+            wait :@ExchangeWait
+            return: int
+            sent:
+                number :ulonglong 0ULL
+                if: wait != 0
+                    number := wait\number
+                failed :int Exchange\arena_ask_wait\left(Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current()) ask number)
+                if: failed != 0
+                    Platform\text\line("a post could not be formed: its Thread is none, or memory is short")
+                return: failed
+        ---
         # THE WAITS of the sender, a list in its arena, each under a number that never comes twice
         arena:
             arena :@KernelArena

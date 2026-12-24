@@ -33,6 +33,9 @@ immutable:
             return: @byte
             # the record that the text of a slot writes: its plain copy where it has one
             recorded:
+                plain :@KernelLmx Builder\arena_slot_to_ref_lmx\plain(arena slot)
+                if: plain != 0
+                    return: (cast: (@byte) plain)
                 return: (cast: (@byte) slot@)
         ---
         # the parts of the text of a record that `arena_record_part_to_ref_lmx` gives one by one

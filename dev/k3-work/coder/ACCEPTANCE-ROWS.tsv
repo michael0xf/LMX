@@ -52,3 +52,5 @@ root_place_formal	root_place_formal.lm2	RootPlaceFormal\run	refused:11	a Structu
 root_field_index	../programs/root_field_index.lm2	PArrField\run	0	an index on an Array field through a pointer to a Structure
 root_field_copy	../programs/root_field_copy.lm2	RootFieldCopy\run	0	an Array field takes the elements, not the address
 root_cast_forms	root_cast_forms.lm2	RootCast\run	0	one cast in three writings
+root_unresolved_dot	root_unresolved_dot.lm2	Try\run	refused:11	a name that was not resolved is refused by its name
+root_unresolved_dot_known	root_unresolved_dot_known.lm2	Try\run	refused:11	a name that was not resolved is refused by its name

@@ -280,6 +280,26 @@ immutable:
                                     outcome := 2
                                 above := above\parent
                             written_at := written_at + 1U
+                    # THE TYPE ALONE BRINGS THE MODULE'S LINES (opus, 24 December): a program that writes `decimal` values and calls decNumber itself reaches no method of the module `Decimal`, and yet its
+                    # C needs what the module includes; a program names the package and nothing of its C. The bodies written name the TYPE by its word, `decimal` (the C name comes later)
+                    if: outcome = 0
+                        decimal_module :@@ Walk\arena_named_to_ref_ref\found(arena root Names\arena_bytes_count\intern(arena "Decimal" 7U))
+                        if: decimal_module != 0 && Printer\arena_place\field(arena decimal_module) = Printer\field\frame
+                            seen :int 0
+                            looked :size_t 0U
+                            written :@char methods\bytes
+                            while: seen = 0 && looked + 7U <= methods\used
+                                if: Memory\left_right_count\compare(written + looked "decimal" 7U) = 0
+                                    int: before := 0, after := 0
+                                    if: looked > 0U && Text\value\is_word_byte(written[looked - 1U]) != 0
+                                        before := 1
+                                    if: looked + 7U < methods\used && Text\value\is_word_byte(written[looked + 7U]) != 0
+                                        after := 1
+                                    if: before = 0 && after = 0
+                                        seen := 1
+                                looked := looked + 1U
+                            if: seen != 0 && UnitDeclarations\arena_holder_out_to_int\lines(arena (cast: (@KernelLmx) decimal_module@) declarations) != 0
+                                outcome := 2
                     # the signatures that the aliases of the modules name (`S :: @Shape`): the typedefs `fnptr: S (…) result` of the declarations
                     if: outcome = 0
                         aliased_answer :int Walk\state_holder_text_to_int\aliases(state root declarations 0U)
@@ -316,7 +336,7 @@ immutable:
                                 looked := looked + 1U
                             if: Unit\arena_refused_word_node_to_int\note(arena @(state\unwritten) "a record of the layout has a field with no spelling" registry) = 0
                                 outcome := 1
-                if: outcome = 0 && declarations != 0 && state\piece_calls != 0 && LowerOut\text_word_to_int\add(declarations "fnptr: lm_piece (context :@; failure :@size_t) int\nstruct: lm_record\n    entry :@ 0\n    context :@ 0\nstruct: lm_context\n    a0 :@ 0\n    a1 :@ 0\n    a2 :@ 0\n    a3 :@ 0\n    a4 :@ 0\n    a5 :@ 0\n    a6 :@ 0\n    a7 :@ 0\n    a8 :@ 0\n    a9 :@ 0\n    a10 :@ 0\n    a11 :@ 0\n    a12 :@ 0\n    a13 :@ 0\n    a14 :@ 0\n    a15 :@ 0\n") != 0
+                if: outcome = 0 && declarations != 0 && state\piece_calls != 0 && LowerOut\text_word_to_int\add(declarations "fnptr: lm_piece (context :@; failure :@size_t) int\nstruct: lm_record\n    entry :@ 0\n    context :@ 0\nstruct: lm_context\n    a0 :@ 0\n    a1 :@ 0\n    a2 :@ 0\n    a3 :@ 0\n    a4 :@ 0\n    a5 :@ 0\n    a6 :@ 0\n    a7 :@ 0\n    a8 :@ 0\n    a9 :@ 0\n    a10 :@ 0\n    a11 :@ 0\n    a12 :@ 0\n    a13 :@ 0\n    a14 :@ 0\n    a15 :@ 0\n    a16 :@ 0\n    a17 :@ 0\n    a18 :@ 0\n    a19 :@ 0\n    a20 :@ 0\n    a21 :@ 0\n    a22 :@ 0\n    a23 :@ 0\n    a24 :@ 0\n    a25 :@ 0\n    a26 :@ 0\n    a27 :@ 0\n    a28 :@ 0\n    a29 :@ 0\n    a30 :@ 0\n    a31 :@ 0\n    a32 :@ 0\n    a33 :@ 0\n    a34 :@ 0\n    a35 :@ 0\n    a36 :@ 0\n    a37 :@ 0\n    a38 :@ 0\n    a39 :@ 0\n    a40 :@ 0\n    a41 :@ 0\n    a42 :@ 0\n    a43 :@ 0\n    a44 :@ 0\n    a45 :@ 0\n    a46 :@ 0\n    a47 :@ 0\n    a48 :@ 0\n    a49 :@ 0\n    a50 :@ 0\n    a51 :@ 0\n    a52 :@ 0\n    a53 :@ 0\n    a54 :@ 0\n    a55 :@ 0\n    a56 :@ 0\n    a57 :@ 0\n    a58 :@ 0\n    a59 :@ 0\n    a60 :@ 0\n    a61 :@ 0\n    a62 :@ 0\n    a63 :@ 0\n") != 0
                     outcome := 2
                 if: outcome = 0 && declarations != 0 && state\protos != 0 && state\protos\used != 0U
                     if: LowerOut\text_word_to_int\add(declarations "prototype:\n") != 0 || LowerOut\text_bytes_count_to_int\add(declarations state\protos\bytes state\protos\used) != 0

@@ -108,3 +108,4 @@ lay('exchange.lm2',[("""                inputs :@KernelLmx ask\\inputs
                 slots :@@ (cast: (@@) inputs\\storage)
                 slots[0] := (cast: (@) came)
 """),("inputs := Graph\\arena_parent_count\\create(ask\\donor 0 length(inputs) - 1U)","inputs := Graph\\arena_parent_count\\create(arena 0 length(inputs) - 1U)")])
+lay('exchange.lm2',[("\\run(arena method\\parent method inputs value @rule)","\\run(arena method\\parent method inputs value @rule 1)")])

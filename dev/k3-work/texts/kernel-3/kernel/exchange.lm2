@@ -435,7 +435,7 @@ immutable:
                         words@ := "the method gives no value, and an answer waits for one"
                         return: Exchange\served\refused
                 rule :@char 0
-                flow :int Interpreter\arena_group_method_arguments_result_rule_to_int\run(arena method\parent method inputs value @rule)
+                flow :int Interpreter\arena_group_method_arguments_result_rule_to_int\run(arena method\parent method inputs value @rule 1)
                 if: flow = Interpreter\flows\returned
                     return: Exchange\served\done
                 words@ := rule

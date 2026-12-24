@@ -1,0 +1,2 @@
+# case	test file	entry	expected exit	note
+interpreter_sizes	interpreter_sizes.lm2	InterpreterSizes\run	0	sizeof of a record of the registry of C in the interpreter: 22 records against C

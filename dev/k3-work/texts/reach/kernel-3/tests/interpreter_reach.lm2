@@ -1,0 +1,68 @@
+include: "<stddef.h>"
+include: "<stdio.h>"
+
+# A STRUCTURE OF ANOTHER ARENA, IN THE INTERPRETER (24 December 2026; haiku and opus, branch_copy): a program opens an arena, builds a graph there and asks its length. Its own text goes there, as the compiled one does; the same text from
+# outside does not. The number of the case that failed, 0 where all are right
+InterpreterReach:
+    import: @layout
+    Held:
+        place :@ 0
+    text_first_second_expected:
+        text :@char
+        first :@
+        second :@
+        expected :ulonglong
+        # the words of a refusal, 0 where a value is expected
+        words :@char 0
+        # 1 where the text comes from outside
+        outside :int 0
+        return: int
+        # 1 where the text, in which %llu stands for the two addresses, gives what is expected
+        gives:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            written :@char (cast: (@char) Memory\count_size\allocate(2000U 1U))
+            value :@StaticValue (cast: (@StaticValue) Memory\count_size\allocate(1U sizeof(StaticValue)))
+            if: written = 0 || value = 0
+                return: 0
+            c.snprintf(written 2000U text (cast: (ulonglong) (cast: (uintptr_t) first)) (cast: (ulonglong) (cast: (uintptr_t) second)))
+            refused :@P0Document 0
+            graph :@KernelLmx L1Graph\arena_bytes_count_refusal\read(arena written Memory\text\measure(written) @refused)
+            if: graph = 0
+                return: 0
+            group :@KernelLmx (cast: (@KernelLmx) ((cast: (@@) graph\storage))[0])
+            method :@KernelLmx (cast: (@KernelLmx) ((cast: (@@) group\storage))[length(group) - 1U])
+            holder :@KernelLmx (cast: (@KernelLmx) @Held)
+            cells :@@ (cast: (@@) holder\storage)
+            before :@ cells[0]
+            group\parent := holder
+            if: outside = 0
+                cells[0] := (cast: (@) group)
+            rule :@char 0
+            flow :int Interpreter\arena_group_method_arguments_result_rule_to_int\run(arena group method 0 value @rule 0 0)
+            cells[0] := before
+            right :int 0
+            if: words = 0
+                right := (cast: (int) (flow = Interpreter\flows\returned && value\state = Static\states\known && value\magnitude = expected))
+            else:
+                right := (cast: (int) (rule != 0 && Memory\text\measure(rule) = Memory\text\measure(words) && Memory\left_right_count\compare(rule words Memory\text\measure(words)) = 0))
+            if: right = 0 && rule != 0
+                Platform\text\line(rule)
+            Memory\address\free(value)
+            Memory\address\free(written)
+            return: right
+    return: int
+    run:
+        arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+        other :@KernelArena Message\canonical_chunk_size\open(Types\arena_to_ref_KernelArena\canonical(arena) arena\chunk_size)
+        if: other = 0
+            return: 20
+        made :@KernelLmx Graph\arena_parent_count\create(other 0 3U)
+        if: made = 0 || Arena\arena_address\held_value(arena (cast: (@byte) made)) != 0
+            return: 21
+        if: InterpreterReach\text_first_second_expected\gives("main:\n    import: @layout\n    return: size_t\n    run:\n        n :@KernelLmx (cast: (@KernelLmx) %lluULL)\n        return: length(n)\n" (cast: (@) made) 0 3ULL) = 0
+            return: 1
+        if: InterpreterReach\text_first_second_expected\gives("main:\n    import: @layout\n    return: size_t\n    run:\n        n :@KernelLmx (cast: (@KernelLmx) %lluULL)\n        return: length(n)\n" (cast: (@) made) 0 0ULL "a pointer to what the interpreter holds no record of" 1) = 0
+            return: 2
+        Ownership\arena\release(other)
+        return: 0
+end: InterpreterReach

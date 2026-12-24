@@ -116,3 +116,19 @@ three names are always the library's own; whether a program's TYPE name can reac
 **Beside row 6, for the numbers' page:** a numeral of more than 34 significant digits at a `decimal` place comes
 back as «not made» (numbers.lm2:213-214, a silent 0) and is then not admitted (admission.lm2:34). Whether it is
 rounded or refused, and with what words, is the library's rule, not the gate's.
+
+**The four that waited are no ceilings (mac-numbers, read on main, 24 December).** `made :[64]byte` (:208, :92): the
+bridge reaches a closed set of methods that return one `decimal` (16 bytes) or one `int`, and a thunk stores one
+value of the method's C return TYPE and no more (native_thunks.lm2:427); the true extent is `sizeof` of that TYPE,
+and so it should be written. `failed :[64]byte` (:75): nothing is written there; a row whose method declares
+failure places is refused before the call (calls.lm2:58). `path :[128]char` (:63): a closed set of literals, the
+longest path 42 characters. A big integer is never written by value (a record with a reference to an immutable
+Array). And a numeral of 35 significant digits at a `decimal` place is refused by words, exit 11 (walk.lm2:3588),
+not silently; his run on the Mac.
+**One place the gate did not name, from the same letter, NOT TRIED:** interpreter.lm2:4142 on today's main
+(`answered`, `Memory\count_size\allocate(64U 1U)`; the call at :4186; the general call of a native method from the
+interpreter) hands the thunk of ANY method a place of 64 bytes, `answered`,
+and the thunk copies `sizeof` of the return TYPE; no test of that size is there. A method that returns by value
+something wider than 64 bytes would write past the place. D: a candidate ceiling with a write past it; a case
+first (an interpreted program that calls a native method returning a wide value), then the place is sized by the
+row's return TYPE. Owner: fifth.

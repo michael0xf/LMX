@@ -203,6 +203,14 @@ immutable:
             letter :@KernelLmx
             to :@KernelLmx
             donor :@KernelArena
+        # an `ask` that is being formed: its letter's arena, the recipient, the names and the actuals laid so far; `failed` once memory was short, and then it is not sent
+        ExchangeAsk:
+            donor :@KernelArena
+            to :@KernelLmx
+            path :@KernelLmx
+            inputs :@KernelLmx
+            named :size_t, given :size_t
+            failed :int
         KernelChunk:
             next :@KernelChunk
             capacity :size_t, used :size_t

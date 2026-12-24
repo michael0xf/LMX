@@ -17,6 +17,14 @@ r("        KernelChunk:\n","""        # a `post:` that waits for the outcome of 
             letter :@KernelLmx
             to :@KernelLmx
             donor :@KernelArena
+        # an `ask` that is being formed: its letter's arena, the recipient, the names and the actuals laid so far; `failed` once memory was short, and then it is not sent
+        ExchangeAsk:
+            donor :@KernelArena
+            to :@KernelLmx
+            path :@KernelLmx
+            inputs :@KernelLmx
+            named :size_t, given :size_t
+            failed :int
         KernelChunk:
 """)
 r("            platforms :int\n","            platforms :int\n            # the waits of the Thread of this arena (ExchangeWait) and the number given last, which never comes twice\n            waits :@\n            wait_last :ulonglong\n            # the letters that leave at the end of this turn (ExchangeLeaving), in their order\n            leaving :@\n            leaving_last :@\n")

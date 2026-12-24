@@ -90,6 +90,21 @@ answered out of order; a reply to a wait that is gone changes nothing; no such m
 - NOT YET: the native row (the call goes by the interpreter alone: Tables native_row, of mac); actuals by name; `undelivered` (a refusal is said on the output of the recipient); more than one lane.
 - Found: the interpreter does not write to a bare name of an outer level, `count := count + by`; `Box\count := …` is right. mac-sonnet has it.
 
+## What the translator writes for a `post:` (D; the calls stand in exchange.lm2 since 21:40, the writing in walk.lm2 not yet)
+
+```text
+wait := Exchange\arena_answers\wait(arena, @answers_7)          only where the post has an `answer`
+ask := Exchange\arena_to_names_actuals\opened(arena worker 2 1)   for each `ask: worker\add\to(by := 6)`
+Exchange\ask_text\name(ask "add"), name(ask "to")
+Exchange\ask_type_place\given(ask "int" @t1)                    t1 the actual, computed once, of the TYPE the expression has
+Exchange\arena_ask_wait\left(arena ask wait)
+```
+
+and one method `answers_7` {graph, value}: for each `answer: P\m(…)` the ordinary call `P\m(v …)`, v the value read by the TYPE of that input. Every ask and every answer is looked at before the first line is written: what is refused, is refused before anything leaves (15.11.1). Several asks: one wait
+each, all with the same answers.
+
+Two things to settle in the writing: the value comes with the TYPE the recipient gave it, and the input has its own, so `v` goes through the table of conversions at run time; and an actual by name needs its name in the letter.
+
 ## The order
 
 1. ~~The forms refused by their own names~~ Done already: 15, «call_method post», «call_method send», «call_method receive». The wrong words that haiku and coder saw came of the NAME `Service`, which is a Structure of the kernel at the same root (opus has it).

@@ -48,6 +48,73 @@ immutable:
                     return: 0
                 return: made
         ---
+        # WHAT THE TRANSLATOR WRITES FOR ONE `ask: to\a\b(x y)`: opened(arena to 2 2), name(ask "a"), name(ask "b"), given(ask "int" @x), given(ask "int" @y), left(ask wait). The actuals are formed once, here, in the
+        # sender's turn; a failure is kept in the ask and told by `left` alone
+        arena_to_names_actuals:
+            arena :@KernelArena
+            to :@KernelLmx
+            size_t: names actuals
+            return: @ExchangeAsk
+            opened:
+                ask :@ExchangeAsk (cast: (@ExchangeAsk) Memory\count_size\allocate(1U sizeof(ExchangeAsk)))
+                if: ask = 0
+                    return: 0
+                ask\to := to
+                ask\donor := Message\canonical_chunk_size\open(Types\arena_to_ref_KernelArena\canonical(arena), arena\chunk_size)
+                if: ask\donor != 0
+                    ask\path := Graph\arena_parent_count\create(ask\donor 0 names)
+                    ask\inputs := Graph\arena_parent_count\create(ask\donor 0 actuals)
+                if: to = 0 || ask\path = 0 || ask\inputs = 0
+                    ask\failed := 1
+                return: ask
+        ---
+        ask_text:
+            ask :@ExchangeAsk
+            const: text :@char
+            return: int
+            name:
+                if: ask = 0 || ask\failed != 0
+                    return: 1
+                slots :@@ (cast: (@@) ask\path\storage)
+                slots[ask\named] := (cast: (@) Literal\arena_bytes_count\text(ask\donor text Memory\text\measure(text)))
+                if: slots[ask\named] = 0
+                    ask\failed := 1
+                ask\named := ask\named + 1U
+                return: ask\failed
+        ---
+        ask_type_place:
+            ask :@ExchangeAsk
+            const: type :@char
+            place :@
+            return: int
+            # the value at the place, of the system TYPE of that name, as the next actual
+            given:
+                if: ask = 0 || ask\failed != 0
+                    return: 1
+                slots :@@ (cast: (@@) ask\inputs\storage)
+                slots[ask\given] := (cast: (@) Records\arena_description_source\write(ask\donor, Literal\arena_spelled\system(ask\donor type), place))
+                if: slots[ask\given] = 0
+                    ask\failed := 1
+                ask\given := ask\given + 1U
+                return: ask\failed
+        ---
+        arena_ask_wait:
+            arena :@KernelArena
+            ask :@ExchangeAsk
+            wait :ulonglong
+            return: int
+            # the ask is formed and leaves with the turn; 1 where it could not be formed, and nothing is sent
+            left:
+                if: ask = 0
+                    return: 1
+                failed :int ask\failed
+                if: failed = 0
+                    failed := Exchange\arena_from_to_payload_donor\posted(arena, Thread\ref_lmx\current(), ask\to, Exchange\arena_kind_wait_path_inputs_value\payload(ask\donor Exchange\kinds\call wait ask\path ask\inputs 0), ask\donor)
+                if: failed != 0 && ask\donor != 0
+                    Ownership\arena\release(ask\donor)
+                Memory\address\free(ask)
+                return: failed
+        ---
         # THE WAITS of the sender, a list in its arena: the number, which never comes twice, and the calls of the answers
         arena_answers:
             arena :@KernelArena

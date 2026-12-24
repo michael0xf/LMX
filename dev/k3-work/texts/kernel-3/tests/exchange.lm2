@@ -51,21 +51,19 @@ ExchangeCheck:
         posted:
             arena :@KernelArena Thread\item_to_ref_KernelArena\arena(from)
             boxed :size_t ThreadMail\item_queue_to_size_t\count(to Post\lane\inbox)
-            donor :@KernelArena Message\canonical_chunk_size\open(Types\arena_to_ref_KernelArena\canonical(arena), arena\chunk_size)
-            path :@KernelLmx Graph\arena_parent_count\create(donor 0 2U)
-            inputs :@KernelLmx Graph\arena_parent_count\create(donor 0 (cast: (size_t) actuals))
-            if: path = 0 || inputs = 0
-                return: 1
-            names :@@ (cast: (@@) path\storage)
-            names[0] := (cast: (@) Literal\arena_bytes_count\text(donor first Memory\text\measure(first)))
-            names[1] := (cast: (@) Literal\arena_bytes_count\text(donor second Memory\text\measure(second)))
-            given :@@ (cast: (@@) inputs\storage)
+            before :@KernelLmx Thread\ref_lmx\current()
+            Thread\item\make_current(from)
+            formed :@ExchangeAsk Exchange\arena_to_names_actuals\opened(arena to 2U (cast: (size_t) actuals))
+            Exchange\ask_text\name(formed first)
+            Exchange\ask_text\name(formed second)
             at :int 0
             five :int 5
             while: at < actuals
-                given[at] := (cast: (@) Records\arena_description_source\write(donor, Types\arena_to_ref_lmx\integer(donor), @five))
+                Exchange\ask_type_place\given(formed "int" @five)
                 at := at + 1
-            if: Exchange\arena_from_to_payload_donor\posted(arena from to Exchange\arena_kind_wait_path_inputs_value\payload(donor Exchange\kinds\call wait path inputs 0) donor) != 0
+            failed :int Exchange\arena_ask_wait\left(arena formed wait)
+            Thread\item\make_current(before)
+            if: failed != 0
                 return: 1
             # the letter leaves at the end of the turn, and only then
             if: ended = 0

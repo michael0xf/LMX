@@ -251,3 +251,31 @@ the graph of an actor is the Structure it was made from. So a run made by compil
 that run's OWN text, no less than R0's; what is foreign is a document that came through the door, and the door
 marks it. The flag of way (a) is right if it says that («this run's graph is its own», set by whoever made the
 run), and wrong if it is a permission for one caller.
+
+## `parent` is a header of its own: the owner's path is counted from the nearest common ancestor (24 Dec; a ruling of mine withdrawn; D; nothing run)
+
+**Withdrawn, mine, of this afternoon:** «a Structure's `parent` is the Structure in whose cells it stands, always».
+The book says otherwise. html/LMX_semantics.en.md:2250: «`sys.changeParent(@Struct, @Parent)` … writes only Struct's
+parent header. It changes neither parent's field storage and makes no copy. `sys.changeParent(@Struct, 0)` removes
+the parent link. A subsequent ordinary call of Struct takes its DATA from the resulting parent»; :2252: `moveField`
+is the operation that stores the address in an element AND changes the parent; :2264: a raw write of a slot leaves
+the target's `parent` as it was. `parent` and «stands in a cell of» are two relations.
+**fifth's fact (owner-194/TWO-TREES.md):** in the eleven translator-in-program cases the callee is a method of the
+Structure S handed to `sys.translate`; S has no parent of its own, and translator.lm2 (`arena_structure_to_ref_lmx\
+selected`, about :484) gives it the running graph as parent while it is looked at, «so that its names are seen
+upward as any names are», and gives it back. That is `sys.changeParent` there and back: the language's own act.
+`graph_owner` then looked for S among the root's cells and did not find it.
+**So the path of an owner (the design above, made exact):** UP by `parent`, which every Structure has or has as 0;
+DOWN by an index only through Structures that stand in cells. It is counted from the caller's owner up to the
+nearest Structure that is also above the callee's owner, and down from there; never from the root. Then:
+- caller and callee both under S: the path never leaves S, and S's place in the root is never asked;
+- code of S calling a method of the program: up from S by `parent` to the root (by the header) and down by cells;
+- program text naming something inside S by a path downward cannot be written: S is no field of anything. A
+  call into S from outside goes through a reference, and the callee's owner is then the referenced Structure's own
+  `parent`, read where the call is made.
+No rule about S, about `sys.translate` or about the kernel is needed, and `graph_owner` is taught nothing about
+where else to look. At run, code of S that climbs to the program needs S to have that parent then; whoever runs
+S gives it (:2250, «takes its DATA from the resulting parent»).
+**The check asked of haiku this afternoon** (every Structure found among its parent's cells) is therefore no check
+of an invariant. It stays useful as a census: which Structures of the kernel's graph have a parent that does not
+hold them, by kind.

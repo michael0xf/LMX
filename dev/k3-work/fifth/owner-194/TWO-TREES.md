@@ -48,3 +48,12 @@ without share 1; haiku's text declared `Probe\run` and nothing of it was lowered
 - R0 takes `lm0_graph :@KernelLmx Thread\item_to_ref_lmx\graph(thread)`, the program's graph ROOT;
 - the path to the hidden place is written `…(…(…(owner_above_to_ref(lm0_graph), 711U), 1U), 0U)`: one step UP first, as from S.
 From the root that step gives 0. So the path and the pointer of this l1 disagree: the path is counted from S, R0 holds the root.
+
+## fable_pc's ruling on the hole, tried (dev/k3-work/fifth/hole/, over join199; NOT to lay)
+- R0 of a translated Structure takes S as an input `lm0_graph :@KernelLmx` (unit.lm2); a path above S with a LENT parent is an
+  entry of `errors` by words and no l1 (walk `based`, arena\lent set by translator.lm2).
+- Cases: `owner_given` (the program gives S its parent by sys.changeParent) PASS; `owner_lent` (lent) PASS by the words.
+- Of the 73 named: 65. RED by the new words alone: refused_rows_a…g and translate_asked (all 8 PASS on join199 without the two mends).
+  So these texts read something above S through the lent parent. Which names, kernel or program, NOT counted: only seen in passing
+  «value» (refused_rows_d). Inference, not checked: a path's own writers (`Records\owner_index_to_ref`, `owner_above_to_ref`) are kernel
+  methods and are handed their owner above S.

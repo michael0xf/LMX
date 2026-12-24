@@ -1,0 +1,35 @@
+include: "<stddef.h>"
+
+# fifth: as haiku\'s owner_one, but the call stands in the ROOT CODE of the text, which is what sys.translate looks at
+OwnerLent:
+    import: @layout
+    Outer:
+        limit :int 50
+        return: int
+        calc:
+            return: limit
+    ---
+    return: int
+    run:
+        if: Outer\calc() != 50
+            return: 1
+        arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+        source :@char "r :int OwnerLent\\Outer\\calc()\n"
+        text :@KernelLmx (cast: (@KernelLmx) Literal\arena_bytes_count\text(arena source Memory\text\measure(source)))
+        graph :@KernelLmx sys.fromLmx(arena text)
+        if: graph = 0
+            return: 2
+        made :@KernelLmx sys.translate(graph)
+        if: made = 0
+            return: 3
+        answer :@SysTranslateFields (cast: (@SysTranslateFields) made\storage)
+        if: length(answer\errors) != 0U
+            slots :@@ (cast: (@@) answer\errors\storage)
+            first :@SysDiagnosticFields (cast: (@SysDiagnosticFields) (cast: (@KernelLmx) slots[0])\storage)
+            if: first\rule != 0
+                Platform.text_count\line((cast: (@char) first\rule\storage) length(first\rule))
+        if: length(answer\errors) = 0U || answer\l1 != 0
+            return: 4
+        return: 0
+    ---
+end: OwnerLent

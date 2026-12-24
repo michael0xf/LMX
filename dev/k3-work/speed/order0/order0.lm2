@@ -1,0 +1,19 @@
+# order 0 (i) of fable_pc's COMPILED-CODE-AND-THE-GRAPH: a method that reads one declaration of the root, called a hundred million times
+Order0:
+    import: @layout
+    seen :int 3
+    one:
+        x :int
+        return: int
+        read:
+            return: x + Order0\seen
+    return: int
+    run:
+        total :int 0
+        i :int 0
+        while: i < 100000000
+            total := Order0\one\read(total)
+            i := i + 1
+        if: total != 300000000
+            return: 1
+        return: 0

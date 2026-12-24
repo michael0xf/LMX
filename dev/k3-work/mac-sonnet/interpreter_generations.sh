@@ -10,7 +10,7 @@ TCC=${TCC:-$HOME/.local/opt/lmx-tcc-mac/bin/tcc}
 SEED=seed/linux
 [ -n "$OUT" ] && [ ! -e "$OUT" ] && [ -d lmx-dev/kernel-3 ] && [ -f "$SEED/lmx.c" ] && [ -x "$TCC" ] || { sed -n '4p' "$0"; exit 2; }
 SHIM=$(pwd)/dev/k3-work/mac/mac_shim.h
-mkdir -p "$OUT/sources" "$OUT/main" "$OUT/1" "$OUT/2" "$OUT/3" "$OUT/4" "$OUT/same-main" "$OUT/same-mine" "$OUT/check" || exit 2
+mkdir -p "$OUT/sources" "$OUT/main" "$OUT/1" "$OUT/2" "$OUT/3" "$OUT/4" "$OUT/5" "$OUT/same-main" "$OUT/same-mine" "$OUT/check" || exit 2
 OUT=$(cd "$OUT" && pwd)
 cp -R lmx-dev/kernel-3/. "$OUT/main/" && cp -R lmx-dev/kernel-3/. "$OUT/sources/" || exit 2
 # OVER=<a folder like kernel-3>: files of another share this one is to stand on, laid before mine
@@ -45,7 +45,11 @@ for n in 2 3 4; do
     build "$OUT/$n/lmx.c" "$OUT/$n/lmx"
 done
 for n in 2 3 4; do echo "$n: C $(shasum -a 256 "$OUT/$n/lmx.c" | cut -c1-16)"; done
-cmp -s "$OUT/3/lmx.c" "$OUT/4/lmx.c" && cmp -s "$OUT/3/lmx.lmx" "$OUT/4/lmx.lmx" || { echo "=== GENERATIONS DIFFER"; exit 1; }
+# from a seed older than the kernel the generations may settle one later (mac, 24 December: the header line of the third): then the fourth and the fifth are compared
+if ! { cmp -s "$OUT/3/lmx.c" "$OUT/4/lmx.c" && cmp -s "$OUT/3/lmx.lmx" "$OUT/4/lmx.lmx"; }; then
+    translate "$OUT/4/lmx" "$OUT/sources" "$OUT/sources/tool-program.lm2" "$OUT/5" "product 4"
+    cmp -s "$OUT/4/lmx.c" "$OUT/5/lmx.c" && cmp -s "$OUT/4/lmx.lmx" "$OUT/5/lmx.lmx" || { echo "=== GENERATIONS DIFFER"; exit 1; }
+fi
 echo "=== GENERATIONS EQUAL"
 
 # the check of the interpreter: the kernel and the test's one file as two components, the program its run

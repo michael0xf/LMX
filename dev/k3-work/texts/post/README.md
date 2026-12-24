@@ -197,7 +197,7 @@ by ONE method for both, walk.lm2 `arena_holder_parts_wanted_to_int read`. All si
 - A NUMBER AS WRITTEN has no TYPE until a place gives it one, and a letter has no place: the TYPE of its digits, as in C (`travelled`, Static `holding`).
 - AN ANSWER begins with the root of the Thread's graph: in a made Thread that root is the Structure the Thread was made of, so its own name is no step (`AskerWorker\take\accept` in the Thread of `AskerWorker`).
 - A name goes with its length: the storage of a name has no NUL behind it.
-- A post that is left in the middle, by a refusal or a failure in an actual, leaves no wait behind. (In the translated post it does, if a `catch:` of the method takes the failure: to be looked at.)
+- A post that is left in the middle, by a refusal or a failure in an actual, leaves no wait behind. (In the translated post such a call is taken out before the post, so the wait is not begun yet: post_actual_fails. In `timeout:` a call that can fail is refused, 15.)
 Not yet: several asks with answers; a Thread made inside the interpreter; a post in a value that the translator computes is refused.
 `apply_interpreted.py FOLDER [files]` lays the changes; interpreter.lm2 is mac-sonnet's, its one statement comes by the script.
 

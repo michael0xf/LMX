@@ -2,11 +2,30 @@
 # the maker's method goes to the `catch:` with its value; a refused call goes to `undelivered:`; a reply that is late lets `unanswered:` be called first; what the made Thread gathered is asked for at the end
 AskerWorker:
     got :int 0
+    source:
+        x :int
+        return: int
+        value:
+            throws: Bad
+            if: x > 5
+                throw: Bad()
+            return: x
     begin:
         who :@
         x :int
         ask:
             y :int x + 1
+            # an actual fails: the method's own `catch:` takes it, nothing is sent, and no wait stays (looked at from outside at the end)
+            ---
+                post:
+                    ask:
+                        who\AskedMaker\add\to(AskerWorker\source\value(9), 0, "a")
+                    answer:
+                        AskerWorker\take\accept
+                catch:
+                    Bad:
+                        AskerWorker\got := AskerWorker\got + 3000000
+            ---
             post:
                 ask:
                     who\AskedMaker\add\to(y, name := "ab", by := 100)
@@ -92,8 +111,8 @@ PostInterpreted:
             post:
                 ask:
                     worker\begin\ask(Thread\ref_lmx\current(), 4)
-        # 5 + 100 + 'a', 50 * 10000, 7, 1000000 and 20
-        if: AskedSeen\total != 1500229
+        # 5 + 100 + 'a', 50 * 10000, 7, 1000000, 20 and 3000000
+        if: AskedSeen\total != 4500229
             if: PostInterpreted\turns % 50 = 0
                 asked :@ PostInterpreted\worker
                 post:
@@ -102,5 +121,9 @@ PostInterpreted:
                     answer:
                         AskedSeen\take\accept
             sys.endturn()
+        # the made Thread has answered all and stands between its turns: every wait of its own is closed
+        theirs :@KernelArena Thread\item_to_ref_KernelArena\arena((cast: (@KernelLmx) PostInterpreted\worker))
+        if: theirs\waits != 0
+            return: 3
         return: 0
 end: PostInterpreted

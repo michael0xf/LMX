@@ -1,2 +1,3 @@
 # rows of the cases that are not on main yet: the columns of tools/lmx_dev/acceptance_cases.tsv
 post_interpreted	post_interpreted.lm2	PostInterpreted\turn	0	a post: in a method that a letter called: a Thread that was made asks its maker
+post_actual_fails	post_actual_fails.lm2	PostActualFails\turn	0	an actual of a post that fails: the method's catch takes it, nothing is sent, no wait stays

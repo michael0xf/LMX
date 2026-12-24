@@ -1,108 +1,108 @@
-module	layout component	actor by component	verdict by its callers	caller components (count)	groups	fields with an initial value	assignments to them in the module (count; first lines)
-address_table	graph	builder/graph	shared: called from 2 components	graph, thread, interpreter	AddressTable	0	0 (-)
-admission	graph	builder/graph	shared: called from 2 components	graph, translator, expression	Admission	1	0 (-)
-arena	arena	shared (memory, arena)	shared: called from 4 components	thread, parser, arena, graph, records	Arena	0	0 (-)
-array_commit	records	shared (records, arrays)	no caller in the kernel: cannot tell from the callers (read the module)	-	ArrayCommit	0	0 (-)
-array_snapshot	records	shared (records, arrays)	no caller in the kernel: cannot tell from the callers (read the module)	-	ArraySnapshot	0	0 (-)
-arrays	records	shared (records, arrays)	shared: called from 3 components	graph, interpreter, translator	Arrays	0	0 (-)
-atomic_doors	cdoor	door/platform	no caller in the kernel: cannot tell from the callers (read the module)	-	prototype	0	0 (-)
-builder	graph	builder/graph	shared: called from 3 components	translator, interpreter, graph, parser	Builder	0	0 (-)
-callback	cdoor	door/platform	shared: called from 2 components	cdoor, thread, arena	Callback	0	0 (-)
-calls	translator	translator	shared: called from 2 components	thread, interpreter, translator	Calls	0	0 (-)
-catalogue	translator	translator	one actor by callers (outside callers in tool)	translator, tool	Catalogue	0	0 (-)
-cdoor	cdoor	door/platform	shared: called from 2 components	translator, graph	CDoor	0	0 (-)
-cdoor_records	cdoor	door/platform	no caller in the kernel: cannot tell from the callers (read the module)	-	CDoorRecords	0	0 (-)
-checkpoint	arena	shared (memory, arena)	one actor by callers (outside callers in thread)	thread	Checkpoint	0	0 (-)
-child	thread	mail/manager/thread	own component only: belongs to its actor (mail/manager/thread)	thread	Child	0	0 (-)
-clock	thread	mail/manager/thread	shared: called from 2 components	thread, parser, interpreter	Clock	0	0 (-)
-collection	thread	mail/manager/thread	one actor by callers (outside callers in arena)	arena, thread	Collection	0	0 (-)
-common_table	types	shared (types, conversions)	one actor by callers (outside callers in expression)	expression, types	CommonTable	0	0 (-)
-conversion_index	types	shared (types, conversions)	own component only: belongs to its actor (shared (types, conversions))	types	ConversionIndex	0	0 (-)
-conversion_table	types	shared (types, conversions)	shared: called from 2 components	graph, translator, types	ConversionTable	0	0 (-)
-deliver	thread	mail/manager/thread	shared: called from 3 components	thread, parser, interpreter, tool	Deliver	0	0 (-)
-door	interpreter	interpreter	one actor by callers (outside callers in thread)	thread, interpreter	Door	0	0 (-)
-exchange	thread	mail/manager/thread	one actor by callers (outside callers in interpreter)	interpreter, thread	Exchange	0	0 (-)
-execution_roots	thread	mail/manager/thread	shared: called from 2 components	records, cdoor, thread	ExecutionRoots	0	0 (-)
-executor	thread	mail/manager/thread	own component only: belongs to its actor (mail/manager/thread)	thread	Executor	0	0 (-)
-executor_mail	thread	mail/manager/thread	own component only: belongs to its actor (mail/manager/thread)	thread	ExecutorMail	0	0 (-)
-fold	graph	builder/graph	shared: called from 3 components	interpreter, parser, translator	Fold	0	0 (-)
-frame_types	types	shared (types, conversions)	no caller in the kernel: cannot tell from the callers (read the module)	-	FrameTypes	0	0 (-)
-graph	graph	builder/graph	shared: called from 4 components	translator, graph, thread, parser, interpreter	Graph	0	0 (-)
-graph_put	graph	builder/graph	own component only: belongs to its actor (builder/graph)	graph	GraphPut	0	0 (-)
-graph_tool	graph	builder/graph	no caller in the kernel: cannot tell from the callers (read the module)	-	GraphTool	0	0 (-)
-graph_transfer	thread	mail/manager/thread	one actor by callers (outside callers in parser)	thread, parser	GraphTransfer	0	0 (-)
-graph_walk	graph	builder/graph	one actor by callers (outside callers in translator)	graph, translator	GraphWalk	0	0 (-)
-interpreter	interpreter	interpreter	shared: called from 2 components	interpreter, thread, tool	Interpreter	0	0 (-)
-interpreter_numbers	interpreter	interpreter	one actor by callers (outside callers in translator)	interpreter, translator	InterpreterNumbers	0	0 (-)
-interpreter_post	interpreter	interpreter	one actor by callers (outside callers in thread)	interpreter, thread	InterpreterPost	0	0 (-)
-l1_cname	l1	translator (L1 writer)	shared: called from 2 components	translator, l1, cdoor	L1CName	4	0 (-)
-l1_emit_decl	l1	translator (L1 writer)	shared: called from 2 components	l1, translator, cdoor	L1EmitDecl	7	0 (-)
-l1_emit_expr	l1	translator (L1 writer)	own component only: belongs to its actor (translator (L1 writer))	l1	L1EmitExpr	14	0 (-)
-l1_emit_fn	l1	translator (L1 writer)	one actor by callers (outside callers in translator)	l1, translator	L1EmitFn	12	0 (-)
-l1_emit_header	l1	translator (L1 writer)	own component only: belongs to its actor (translator (L1 writer))	l1	L1EmitHeader	5	0 (-)
-l1_emit_stmt	l1	translator (L1 writer)	own component only: belongs to its actor (translator (L1 writer))	l1	L1EmitStmt	12	0 (-)
-l1_graph	graph	builder/graph	one actor by callers (outside callers in l1)	l1	L1Graph	0	0 (-)
-l1_headers	l1	translator (L1 writer)	shared: called from 2 components	l1, cdoor, translator	L1Headers	0	0 (-)
-l1_path	l1	translator (L1 writer)	own component only: belongs to its actor (translator (L1 writer))	l1	L1Path	2	0 (-)
-l1_platform	l1	translator (L1 writer)	shared: called from 2 components	tool, cdoor	L1Platform	0	0 (-)
-l1_receivers	cdoor	door/platform	one actor by callers (outside callers in l1)	l1	L1Receivers	4	0 (-)
-l1_state	l1	translator (L1 writer)	one actor by callers (outside callers in cdoor)	l1, cdoor	L1State	0	0 (-)
-l1_text	l1	translator (L1 writer)	shared: called from 2 components	l1, cdoor, translator	L1Text	0	0 (-)
-l1_unit	l1	translator (L1 writer)	one actor by callers (outside callers in translator)	translator, l1	L1Unit	5	0 (-)
-layout	cdoor	door/platform	one actor by callers (outside callers in graph)	graph	layout	0	0 (-)
-literal	parser	reader/builder	shared: called from 4 components	graph, translator, expression, interpreter	Literal	0	0 (-)
-lower_text	translator	translator	shared: called from 2 components	translator, graph, tool	LowerOut	0	0 (-)
-manager	thread	mail/manager/thread	one actor by callers (outside callers in interpreter)	thread, interpreter	Manager	0	0 (-)
-memory	arena	shared (memory, arena)	shared: called from 5 components	translator, interpreter, l1, thread, graph	Memory	0	0 (-)
-message	thread	mail/manager/thread	one actor by callers (outside callers in parser)	thread, parser	Message	0	0 (-)
-modifiers	binding	shared (modifiers)	shared: called from 3 components	translator, interpreter, l1	Modifiers	0	0 (-)
-names	names	shared (name table)	shared: called from 4 components	translator, interpreter, graph, parser	Names	0	0 (-)
-native_rows	interpreter	interpreter	one actor by callers (outside callers in thread)	thread	NativeRows	0	0 (-)
-native_thunks	translator	translator	own component only: belongs to its actor (translator)	translator	NativeThunks	0	0 (-)
-numbers	parser	reader/builder	shared: called from 3 components	graph, translator, parser, thread	Numbers	0	0 (-)
-operand	expression	shared (operations)	shared: called from 2 components	expression, graph, parser	Operand	0	0 (-)
-operations	expression	shared (operations)	shared: called from 4 components	translator, parser, graph, thread	Operations	0	0 (-)
-orphan	thread	mail/manager/thread	own component only: belongs to its actor (mail/manager/thread)	thread	Orphan	0	0 (-)
-ownership	arena	shared (memory, arena)	shared: called from 2 components	thread, parser	Ownership	0	0 (-)
-parser_service	parser	reader/builder	shared: called from 2 components	thread, interpreter	ParserService	0	0 (-)
-platform	cdoor	door/platform	shared: called from 4 components	thread, tool, interpreter, l1	Platform	0	0 (-)
-post	thread	mail/manager/thread	one actor by callers (outside callers in parser)	thread, parser	Post	0	0 (-)
-printer	graph	builder/graph	shared: called from 2 components	translator, graph, interpreter	Printer	0	0 (-)
-process_deadline	thread	mail/manager/thread	one actor by callers (outside callers in cdoor)	thread, cdoor	ProcessDeadline	0	0 (-)
-reader	parser	reader/builder	shared: called from 2 components	translator, graph	Reader	0	0 (-)
-recipe	tool	tool	own component only: belongs to its actor (tool)	tool	Recipe	0	0 (-)
-record_words	records	shared (records, arrays)	no caller in the kernel: cannot tell from the callers (read the module)	-	RecordWords	0	0 (-)
-records	records	shared (records, arrays)	shared: called from 4 components	graph, types, translator, interpreter, records	Records	0	0 (-)
-reparent	thread	mail/manager/thread	own component only: belongs to its actor (mail/manager/thread)	thread	Reparent	0	0 (-)
-retention	thread	mail/manager/thread	own component only: belongs to its actor (mail/manager/thread)	thread	Retention	0	0 (-)
-running_lane	thread	mail/manager/thread	shared: called from 3 components	thread, interpreter, parser, tool	RunningLane	0	0 (-)
-running_work	thread	mail/manager/thread	shared: called from 2 components	thread, interpreter, cdoor	RunningWork	0	0 (-)
-runtime_records	records	shared (records, arrays)	shared: called from 3 components	thread, cdoor, arena	RuntimeRecords	0	0 (-)
-scan	parser	reader/builder	shared: called from 2 components	parser, graph, translator	Scan	0	0 (-)
-schedule	thread	mail/manager/thread	shared: called from 2 components	thread, interpreter, parser	Schedule	0	0 (-)
-service	thread	mail/manager/thread	own component only: belongs to its actor (mail/manager/thread)	thread	Service	0	0 (-)
-settle	thread	mail/manager/thread	own component only: belongs to its actor (mail/manager/thread)	thread	Settle	0	0 (-)
-source_document	parser	reader/builder	shared: called from 3 components	parser, translator, tool, graph	Document	0	0 (-)
-splice	l1	translator (L1 writer)	shared: called from 4 components	l1, cdoor, translator, tool, thread	Splice	0	0 (-)
-square_parts	parser	reader/builder	one actor by callers (outside callers in graph)	graph	SquareParts	0	0 (-)
-static	expression	shared (operations)	shared: called from 4 components	interpreter, graph, translator, expression, tool	Static	0	0 (-)
-stub	thread	mail/manager/thread	shared: called from 2 components	l1, tool	Stub	0	0 (-)
-syntax_graph	graph	builder/graph	no caller in the kernel: cannot tell from the callers (read the module)	-	SyntaxGraph	0	0 (-)
-sys	translator	translator	one actor by callers (outside callers in l1)	l1, translator	sys	0	0 (-)
-tables	arena	shared (memory, arena)	shared: called from 5 components	thread, translator, names, binding, interpreter	Tables	0	0 (-)
-target	translator	translator	shared: called from 2 components	translator, l1, cdoor	Target	0	0 (-)
-text	parser	reader/builder	shared: called from 3 components	parser, l1, graph, translator	Text	0	0 (-)
-thread	thread	mail/manager/thread	shared: called from 2 components	thread, records, interpreter	Thread	0	0 (-)
-thread_mail	thread	mail/manager/thread	shared: called from 2 components	thread, parser, interpreter	ThreadMail	0	0 (-)
-thread_tls	cdoor	door/platform	no caller in the kernel: cannot tell from the callers (read the module)	-	tls	2	0 (-)
-tool	tool	tool	no caller in the kernel: cannot tell from the callers (read the module)	-	Tool	2	1 (843)
-translator	translator	translator	one actor by callers (outside callers in tool)	translator, tool	Translator	0	0 (-)
-turn	thread	mail/manager/thread	own component only: belongs to its actor (mail/manager/thread)	thread	Turn	0	0 (-)
-types	types	shared (types, conversions)	shared: called from 4 components	graph, translator, interpreter, expression	Types	0	0 (-)
-unit	translator	translator	one actor by callers (outside callers in l1)	translator, l1	Unit	0	0 (-)
-unit_check	translator	translator	own component only: belongs to its actor (translator)	translator	UnitCheck	0	0 (-)
-unit_declarations	translator	translator	one actor by callers (outside callers in graph)	translator, graph	UnitDeclarations	0	0 (-)
-unit_text	translator	translator	own component only: belongs to its actor (translator)	translator	UnitText	0	0 (-)
-walk	translator	translator	shared: called from 4 components	translator, expression, interpreter, thread, graph	Walk	0	0 (-)
-walk_text	translator	translator	own component only: belongs to its actor (translator)	translator	WalkText	0	0 (-)
-writer	graph	builder/graph	shared: called from 4 components	translator, l1, interpreter, parser	Writer	0	0 (-)
+module	layout component	actor by component	verdict by its callers	caller components (count)	groups	group-level declarations (names)	group fields written by bare name in the module (count)	(1) no caller in the kernel: what it is and who names it	(2) DATA written at run: file:line and actor	(3) shared: DATA of its own?
+address_table	graph	builder/graph	shared: called from 2 components	graph, thread, interpreter	AddressTable	0	0	-	none found	no plain DATA field; data blocks (name\block) not separable from methods by grep
+admission	graph	builder/graph	shared: called from 2 components	graph, translator, expression	Admission	0	0	-	none found	no plain DATA field; data blocks (name\block) not separable from methods by grep
+arena	arena	shared (memory, arena)	shared: called from 4 components	thread, parser, arena, graph, records	Arena	0	0	-	none found	no plain DATA field; data blocks (name\block) not separable from methods by grep
+array_commit	records	shared (records, arrays)	no caller in the kernel: cannot tell from the callers (read the module)	-	ArrayCommit	0	0	test-only: named only in tests/array_commit.lm2 (ArrayCommit\arena_destination_snapshot_to_int\put, line 76); not called by the kernel	none found	-
+array_snapshot	records	shared (records, arrays)	no caller in the kernel: cannot tell from the callers (read the module)	-	ArraySnapshot	0	0	test-only: named only in tests/array_commit.lm2 and tests/array_snapshot*.lm2	none found	-
+arrays	records	shared (records, arrays)	shared: called from 3 components	graph, interpreter, translator	Arrays	0	0	-	none found	no plain DATA field; data blocks (name\block) not separable from methods by grep
+atomic_doors	cdoor	door/platform	no caller in the kernel: cannot tell from the callers (read the module)	-	prototype	0	0	C door (generated C): its prototypes are printed by the unit as records (l1_unit.lm2:131; memory.lm2:9 comment); no kernel call by name	none found	-
+builder	graph	builder/graph	shared: called from 3 components	translator, interpreter, graph, parser	Builder	0	0	-	none found	no plain DATA field; data blocks (name\block) not separable from methods by grep
+callback	cdoor	door/platform	shared: called from 2 components	cdoor, thread, arena	Callback	0	0	-	none found	no plain DATA field; data blocks (name\block) not separable from methods by grep
+calls	translator	translator	shared: called from 2 components	thread, interpreter, translator	Calls	0	0	-	none found	no plain DATA field; data blocks (name\block) not separable from methods by grep
+catalogue	translator	translator	one actor by callers (outside callers in tool)	translator, tool	Catalogue	0	0	-	none found	-
+cdoor	cdoor	door/platform	shared: called from 2 components	translator, graph	CDoor	0	0	-	none found	no plain DATA field; data blocks (name\block) not separable from methods by grep
+cdoor_records	cdoor	door/platform	no caller in the kernel: cannot tell from the callers (read the module)	-	CDoorRecords	0	0	C door (generated C): C-interface records whose items print #include lines (l1_receivers.lm2:4 comment; tests/l1_receivers.lm2:2); no kernel call by name	none found	-
+checkpoint	arena	shared (memory, arena)	one actor by callers (outside callers in thread)	thread	Checkpoint	0	0	-	none found	-
+child	thread	mail/manager/thread	own component only: belongs to its actor (mail/manager/thread)	thread	Child	0	0	-	none found	-
+clock	thread	mail/manager/thread	shared: called from 2 components	thread, parser, interpreter	Clock	0	0	-	none found	no plain DATA field; data blocks (name\block) not separable from methods by grep
+collection	thread	mail/manager/thread	one actor by callers (outside callers in arena)	arena, thread	Collection	0	0	-	none found	-
+common_table	types	shared (types, conversions)	one actor by callers (outside callers in expression)	expression, types	CommonTable	0	0	-	none found	-
+conversion_index	types	shared (types, conversions)	own component only: belongs to its actor (shared (types, conversions))	types	ConversionIndex	0	0	-	none found	-
+conversion_table	types	shared (types, conversions)	shared: called from 2 components	graph, translator, types	ConversionTable	0	0	-	none found	no plain DATA field; data blocks (name\block) not separable from methods by grep
+deliver	thread	mail/manager/thread	shared: called from 3 components	thread, parser, interpreter, tool	Deliver	0	0	-	none found	no plain DATA field; data blocks (name\block) not separable from methods by grep
+door	interpreter	interpreter	one actor by callers (outside callers in thread)	thread, interpreter	Door	0	0	-	none found	-
+exchange	thread	mail/manager/thread	one actor by callers (outside callers in interpreter)	interpreter, thread	Exchange	0	0	-	none found	-
+execution_roots	thread	mail/manager/thread	shared: called from 2 components	records, cdoor, thread	ExecutionRoots	0	0	-	none found	no plain DATA field; data blocks (name\block) not separable from methods by grep
+executor	thread	mail/manager/thread	own component only: belongs to its actor (mail/manager/thread)	thread	Executor	0	0	-	none found	-
+executor_mail	thread	mail/manager/thread	own component only: belongs to its actor (mail/manager/thread)	thread	ExecutorMail	0	0	-	none found	-
+fold	graph	builder/graph	shared: called from 3 components	interpreter, parser, translator	Fold	0	0	-	none found	no plain DATA field; data blocks (name\block) not separable from methods by grep
+frame_types	types	shared (types, conversions)	no caller in the kernel: cannot tell from the callers (read the module)	-	FrameTypes	0	0	test-only: named only in tests/repair_graph.lm2	none found	-
+graph	graph	builder/graph	shared: called from 4 components	translator, graph, thread, parser, interpreter	Graph	0	0	-	none found	no plain DATA field; data blocks (name\block) not separable from methods by grep
+graph_put	graph	builder/graph	own component only: belongs to its actor (builder/graph)	graph	GraphPut	0	0	-	none found	-
+graph_tool	graph	builder/graph	no caller in the kernel: cannot tell from the callers (read the module)	-	GraphTool	0	0	tool: the author's tool that writes the source of one class from a graph; named in tests/graph_tool*.lm2 and graph_copy_make.lm2	none found	-
+graph_transfer	thread	mail/manager/thread	one actor by callers (outside callers in parser)	thread, parser	GraphTransfer	0	0	-	none found	-
+graph_walk	graph	builder/graph	one actor by callers (outside callers in translator)	graph, translator	GraphWalk	0	0	-	none found	-
+interpreter	interpreter	interpreter	shared: called from 2 components	interpreter, thread, tool	Interpreter	0	0	-	none found	no plain DATA field; data blocks (name\block) not separable from methods by grep
+interpreter_numbers	interpreter	interpreter	one actor by callers (outside callers in translator)	interpreter, translator	InterpreterNumbers	0	0	-	none found	-
+interpreter_post	interpreter	interpreter	one actor by callers (outside callers in thread)	interpreter, thread	InterpreterPost	0	0	-	none found	-
+l1_cname	l1	translator (L1 writer)	shared: called from 2 components	translator, l1, cdoor	L1CName	5 (out, path, path_count, room, used)	3 field(s)	-	translator (L1 writer) runs it: L1CName\out: 2 bare writes, first l1_cname.lm2:19; L1CName\used: 2 bare writes, first l1_cname.lm2:17; L1CName\room: 2 bare writes, first l1_cname.lm2:18	unresolved: group-level declarations out, path, path_count, room, used; data blocks not separable by grep
+l1_emit_decl	l1	translator (L1 writer)	shared: called from 2 components	l1, translator, cdoor	L1EmitDecl	9 (arena, body, noted, out, refused_node, refused_rule, room, signature_name…)	3 field(s)	-	translator (L1 writer) runs it: L1EmitDecl\out: 2 bare writes, first l1_emit_decl.lm2:103; L1EmitDecl\used: 2 bare writes, first l1_emit_decl.lm2:101; L1EmitDecl\room: 2 bare writes, first l1_emit_decl.lm2:102	unresolved: group-level declarations arena, body, noted, out, refused_node, refused_rule; data blocks not separable by grep
+l1_emit_expr	l1	translator (L1 writer)	own component only: belongs to its actor (translator (L1 writer))	l1	L1EmitExpr	22 (arena, body, c_uses, capacity, count, deref_state, failed, from…)	13 field(s)	-	translator (L1 writer) runs it: L1EmitExpr\out: 4 bare writes, first l1_emit_expr.lm2:126; L1EmitExpr\used: 4 bare writes, first l1_emit_expr.lm2:124; L1EmitExpr\room: 2 bare writes, first l1_emit_expr.lm2:125; L1EmitExpr\jobs: 5 bare writes, first l1_emit_expr.lm2:200	-
+l1_emit_fn	l1	translator (L1 writer)	one actor by callers (outside callers in translator)	l1, translator	L1EmitFn	16 (arena, c_uses, every, failed, function_exported, function_path, operations, out…)	4 field(s)	-	translator (L1 writer) runs it: L1EmitFn\out: 9 bare writes, first l1_emit_fn.lm2:119; L1EmitFn\used: 7 bare writes, first l1_emit_fn.lm2:117; L1EmitFn\room: 7 bare writes, first l1_emit_fn.lm2:118; L1EmitFn\failed: 2 bare writes, first l1_emit_fn.lm2:66	-
+l1_emit_header	l1	translator (L1 writer)	own component only: belongs to its actor (translator (L1 writer))	l1	L1EmitHeader	10 (arena, guard, out, refused_node, refused_rule, room, source, state…)	4 field(s)	-	translator (L1 writer) runs it: L1EmitHeader\state: 1 bare writes, first l1_emit_header.lm2:28; L1EmitHeader\out: 2 bare writes, first l1_emit_header.lm2:42; L1EmitHeader\used: 3 bare writes, first l1_emit_header.lm2:40; L1EmitHeader\room: 2 bare writes, first l1_emit_header.lm2:41	-
+l1_emit_stmt	l1	translator (L1 writer)	own component only: belongs to its actor (translator (L1 writer))	l1	L1EmitStmt	21 (arena, c_uses, callee_root, capacity, control_count, control_kinds, control_names, control_room…)	12 field(s)	-	translator (L1 writer) runs it: L1EmitStmt\out: 3 bare writes, first l1_emit_stmt.lm2:107; L1EmitStmt\used: 2 bare writes, first l1_emit_stmt.lm2:105; L1EmitStmt\room: 2 bare writes, first l1_emit_stmt.lm2:106; L1EmitStmt\failed: 21 bare writes, first l1_emit_stmt.lm2:99	-
+l1_graph	graph	builder/graph	one actor by callers (outside callers in l1)	l1	L1Graph	0	0	-	none found	-
+l1_headers	l1	translator (L1 writer)	shared: called from 2 components	l1, cdoor, translator	L1Headers	0	0	-	none found	no plain DATA field; data blocks (name\block) not separable from methods by grep
+l1_path	l1	translator (L1 writer)	own component only: belongs to its actor (translator (L1 writer))	l1	L1Path	3 (arena, refused_node, refused_rule)	0	-	none found	-
+l1_platform	l1	translator (L1 writer)	shared: called from 2 components	tool, cdoor	L1Platform	0	0	-	none found	no plain DATA field; data blocks (name\block) not separable from methods by grep
+l1_receivers	cdoor	door/platform	one actor by callers (outside callers in l1)	l1	L1Receivers	6 (arena, out, refused_node, refused_rule, room, used)	3 field(s)	-	door/platform runs it: L1Receivers\out: 2 bare writes, first l1_receivers.lm2:57; L1Receivers\used: 2 bare writes, first l1_receivers.lm2:55; L1Receivers\room: 2 bare writes, first l1_receivers.lm2:56	-
+l1_state	l1	translator (L1 writer)	one actor by callers (outside callers in cdoor)	l1, cdoor	L1State	0	0	-	none found	-
+l1_text	l1	translator (L1 writer)	shared: called from 2 components	l1, cdoor, translator	L1Text	0	0	-	none found	no plain DATA field; data blocks (name\block) not separable from methods by grep
+l1_unit	l1	translator (L1 writer)	one actor by callers (outside callers in translator)	translator, l1	L1Unit	7 (arena, every, natives, operations, refused_node, refused_rule, source)	1 field(s)	-	translator (L1 writer) runs it: L1Unit\operations: 1 bare writes, first l1_unit.lm2:25	-
+layout	cdoor	door/platform	one actor by callers (outside callers in graph)	graph	layout	0	0	-	none found	-
+literal	parser	reader/builder	shared: called from 4 components	graph, translator, expression, interpreter	Literal	0	0	-	none found	no plain DATA field; data blocks (name\block) not separable from methods by grep
+lower_text	translator	translator	shared: called from 2 components	translator, graph, tool	LowerOut	0	0	-	none found	no plain DATA field; data blocks (name\block) not separable from methods by grep
+manager	thread	mail/manager/thread	one actor by callers (outside callers in interpreter)	thread, interpreter	Manager	0	0	-	none found	-
+memory	arena	shared (memory, arena)	shared: called from 5 components	translator, interpreter, l1, thread, graph	Memory	0	0	-	none found	no plain DATA field; data blocks (name\block) not separable from methods by grep
+message	thread	mail/manager/thread	one actor by callers (outside callers in parser)	thread, parser	Message	0	0	-	none found	-
+modifiers	binding	shared (modifiers)	shared: called from 3 components	translator, interpreter, l1	Modifiers	0	0	-	none found	no plain DATA field; data blocks (name\block) not separable from methods by grep
+names	names	shared (name table)	shared: called from 4 components	translator, interpreter, graph, parser	Names	0	0	-	none found	no plain DATA field; data blocks (name\block) not separable from methods by grep
+native_rows	interpreter	interpreter	one actor by callers (outside callers in thread)	thread	NativeRows	0	0	-	none found	-
+native_thunks	translator	translator	own component only: belongs to its actor (translator)	translator	NativeThunks	7 (added_declarations, added_methods, arena, declarations_text, methods, native_names, program)	0	-	none found	-
+numbers	parser	reader/builder	shared: called from 3 components	graph, translator, parser, thread	Numbers	0	0	-	none found	no plain DATA field; data blocks (name\block) not separable from methods by grep
+operand	expression	shared (operations)	shared: called from 2 components	expression, graph, parser	Operand	0	0	-	none found	no plain DATA field; data blocks (name\block) not separable from methods by grep
+operations	expression	shared (operations)	shared: called from 4 components	translator, parser, graph, thread	Operations	0	0	-	none found	no plain DATA field; data blocks (name\block) not separable from methods by grep
+orphan	thread	mail/manager/thread	own component only: belongs to its actor (mail/manager/thread)	thread	Orphan	0	0	-	none found	-
+ownership	arena	shared (memory, arena)	shared: called from 2 components	thread, parser	Ownership	0	0	-	none found	no plain DATA field; data blocks (name\block) not separable from methods by grep
+parser_service	parser	reader/builder	shared: called from 2 components	thread, interpreter	ParserService	0	0	-	none found	no plain DATA field; data blocks (name\block) not separable from methods by grep
+platform	cdoor	door/platform	shared: called from 4 components	thread, tool, interpreter, l1	Platform	0	0	-	none found	no plain DATA field; data blocks (name\block) not separable from methods by grep
+post	thread	mail/manager/thread	one actor by callers (outside callers in parser)	thread, parser	Post	0	0	-	none found	-
+printer	graph	builder/graph	shared: called from 2 components	translator, graph, interpreter	Printer	0	0	-	none found	no plain DATA field; data blocks (name\block) not separable from methods by grep
+process_deadline	thread	mail/manager/thread	one actor by callers (outside callers in cdoor)	thread, cdoor	ProcessDeadline	0	0	-	none found	-
+reader	parser	reader/builder	shared: called from 2 components	translator, graph	Reader	0	0	-	none found	no plain DATA field; data blocks (name\block) not separable from methods by grep
+recipe	tool	tool	own component only: belongs to its actor (tool)	tool	Recipe	0	0	-	none found	-
+record_words	records	shared (records, arrays)	no caller in the kernel: cannot tell from the callers (read the module)	-	RecordWords	0	0	unknown: its group RecordWords is named nowhere outside its own file (kernel, tests, tools); dead candidate, check the callers of Records before deleting	none found	-
+records	records	shared (records, arrays)	shared: called from 4 components	graph, types, translator, interpreter, records	Records	0	0	-	none found	no plain DATA field; data blocks (name\block) not separable from methods by grep
+reparent	thread	mail/manager/thread	own component only: belongs to its actor (mail/manager/thread)	thread	Reparent	0	0	-	none found	-
+retention	thread	mail/manager/thread	own component only: belongs to its actor (mail/manager/thread)	thread	Retention	0	0	-	none found	-
+running_lane	thread	mail/manager/thread	shared: called from 3 components	thread, interpreter, parser, tool	RunningLane	0	0	-	none found	no plain DATA field; data blocks (name\block) not separable from methods by grep
+running_work	thread	mail/manager/thread	shared: called from 2 components	thread, interpreter, cdoor	RunningWork	0	0	-	none found	no plain DATA field; data blocks (name\block) not separable from methods by grep
+runtime_records	records	shared (records, arrays)	shared: called from 3 components	thread, cdoor, arena	RuntimeRecords	0	0	-	none found	no plain DATA field; data blocks (name\block) not separable from methods by grep
+scan	parser	reader/builder	shared: called from 2 components	parser, graph, translator	Scan	0	0	-	none found	no plain DATA field; data blocks (name\block) not separable from methods by grep
+schedule	thread	mail/manager/thread	shared: called from 2 components	thread, interpreter, parser	Schedule	0	0	-	none found	no plain DATA field; data blocks (name\block) not separable from methods by grep
+service	thread	mail/manager/thread	own component only: belongs to its actor (mail/manager/thread)	thread	Service	0	0	-	none found	-
+settle	thread	mail/manager/thread	own component only: belongs to its actor (mail/manager/thread)	thread	Settle	0	0	-	none found	-
+source_document	parser	reader/builder	shared: called from 3 components	parser, translator, tool, graph	Document	0	0	-	none found	no plain DATA field; data blocks (name\block) not separable from methods by grep
+splice	l1	translator (L1 writer)	shared: called from 4 components	l1, cdoor, translator, tool, thread	Splice	0	0	-	none found	no plain DATA field; data blocks (name\block) not separable from methods by grep
+square_parts	parser	reader/builder	one actor by callers (outside callers in graph)	graph	SquareParts	0	0	-	none found	-
+static	expression	shared (operations)	shared: called from 4 components	interpreter, graph, translator, expression, tool	Static	0	0	-	none found	no plain DATA field; data blocks (name\block) not separable from methods by grep
+stub	thread	mail/manager/thread	shared: called from 2 components	l1, tool	Stub	0	0	-	none found	no plain DATA field; data blocks (name\block) not separable from methods by grep
+syntax_graph	graph	builder/graph	no caller in the kernel: cannot tell from the callers (read the module)	-	SyntaxGraph	0	0	test-only: named only in tests/repair_graph.lm2	none found	-
+sys	translator	translator	one actor by callers (outside callers in l1)	l1, translator	sys	2 (arena, operand)	0	-	none found	-
+tables	arena	shared (memory, arena)	shared: called from 5 components	thread, translator, names, binding, interpreter	Tables	0	0	-	none found	no plain DATA field; data blocks (name\block) not separable from methods by grep
+target	translator	translator	shared: called from 2 components	translator, l1, cdoor	Target	0	0	-	none found	no plain DATA field; data blocks (name\block) not separable from methods by grep
+text	parser	reader/builder	shared: called from 3 components	parser, l1, graph, translator	Text	0	0	-	none found	no plain DATA field; data blocks (name\block) not separable from methods by grep
+thread	thread	mail/manager/thread	shared: called from 2 components	thread, records, interpreter	Thread	0	0	-	none found	no plain DATA field; data blocks (name\block) not separable from methods by grep
+thread_mail	thread	mail/manager/thread	shared: called from 2 components	thread, parser, interpreter	ThreadMail	0	0	-	none found	no plain DATA field; data blocks (name\block) not separable from methods by grep
+thread_tls	cdoor	door/platform	no caller in the kernel: cannot tell from the callers (read the module)	-	tls	0	0	C declaration: thread.lm2:86–91 uses c.lmx_thread_current, which this module declares; reached as C, not by a kernel call	none found	-
+tool	tool	tool	no caller in the kernel: cannot tell from the callers (read the module)	-	Tool	0	0	tool: the build tool; named in stub.lm2:146 comment, tests/catalogue_calls.lm2 and the graph_tool tests	none found	-
+translator	translator	translator	one actor by callers (outside callers in tool)	translator, tool	Translator	0	0	-	none found	-
+turn	thread	mail/manager/thread	own component only: belongs to its actor (mail/manager/thread)	thread	Turn	0	0	-	none found	-
+types	types	shared (types, conversions)	shared: called from 4 components	graph, translator, interpreter, expression	Types	0	0	-	none found	no plain DATA field; data blocks (name\block) not separable from methods by grep
+unit	translator	translator	one actor by callers (outside callers in l1)	translator, l1	Unit	0	0	-	none found	-
+unit_check	translator	translator	own component only: belongs to its actor (translator)	translator	UnitCheck	0	0	-	none found	-
+unit_declarations	translator	translator	one actor by callers (outside callers in graph)	translator, graph	UnitDeclarations	0	0	-	none found	-
+unit_text	translator	translator	own component only: belongs to its actor (translator)	translator	UnitText	0	0	-	none found	-
+walk	translator	translator	shared: called from 4 components	translator, expression, interpreter, thread, graph	Walk	0	0	-	none found	no plain DATA field; data blocks (name\block) not separable from methods by grep
+walk_text	translator	translator	own component only: belongs to its actor (translator)	translator	WalkText	0	0	-	none found	-
+writer	graph	builder/graph	shared: called from 4 components	translator, l1, interpreter, parser	Writer	0	0	-	none found	no plain DATA field; data blocks (name\block) not separable from methods by grep

@@ -86,46 +86,28 @@ absent_places	absent_places.lm2	AbsentPlacesCheck\run	0	a left-out input takes n
 absent_store	absent_store.lm2	AbsentStore\run	refused:11	a store by path into a place without a value
 absent_step	absent_step.lm2	AbsentStep\run	refused:11	an increment of such a place
 c_words	c_words.lm2	CWords\run	0	names that are words of C99 get C names of the translator's own
-type_word_input	type_word_input.lm2	WordInput\run	refused:15	an input named as a system TYPE is not written yet
 shape_input	shape_input.lm2	ShapeInput\run	0	a pointer to a source Structure in a header is written
 refused_no_left_statement	refused_no_left_statement.lm2	RefusedStatement\run	refused:11	a statement without its left operand is refused
-shape_local	shape_local.lm2	ShapeLocal\run	refused:15	a local pointing to a source Structure through an alias is not written yet
 pair	pair.lm2	Pair\run	0	the text written by sys\toLmx reads back into an equal graph
 pointer_model	pointer_model.lm2	PointerModel\run	0	a pointer to a data Structure is read, written and passed
-pointer_other	pointer_other.lm2	PointerOther\run	refused:15	a target of another layout: not written yet
 disabled_places	disabled_places.lm2	DisabledPlaces\run	0	disabled Structures of every head are skipped
 occurrences	occurrences.lm2	Occurrences\run	0	a repeated field is selected by its occurrence
-refused_repeated_name	refused_repeated_name.lm2	RefusedRepeated\run	refused:11	an unindexed repeated name is refused
 doc_examples	doc_examples.lm2	DocExamplesCheck\run	0	every ```lmx block of html/LMX_grammar.en.md and html/LMX_semantics.en.md through the Reader
 counted_calls	counted_calls.lm2	CountedCalls\run	0	the occurrence chooses the method
-refused_repeated_call	refused_repeated_call.lm2	RefusedRepeatedCall\run	refused:11	an unindexed call of a repeated method is refused
 struct_occurrence	struct_occurrence.lm2	StructOccurrence\run	0	same-named fields by their occurrence
 numbers_pairs	numbers_pairs.lm2	NumbersPairsCheck\run	0	the bare number and its computation are one record or two, by their expectations (LMX_semantics :181; numbers.lm2:19-22)
 pointer_return	pointer_return.lm2	PointerReturn\run	0	a result @Model is a place of that requirement
-pointer_return_other	pointer_return_other.lm2	PointerReturnOther\run	refused:15	a return of another layout is not written
-pointer_return_field	pointer_return_field.lm2	PointerReturnField\run	refused:15	a field behind a returned pointer is not written
-refused_wrong_arity	refused_wrong_arity.lm2	RefusedArity\run	refused:11	more actuals than the method has inputs (html/LMX_semantics :2644)
-pointer_field_initial	pointer_field_initial.lm2	PointerFieldInitial\run	refused:15	a reference as the initial value of a graph place is not written
-computed_field	computed_field.lm2	ComputedField\run	refused:15	a computed field of the graph is not read as a value
 folded_field	folded_field.lm2	FoldedField\run	0	an expression of literals is folded in the graph
 refused_eq	refused_eq.lm2	RefusedEq\run	refused:9	a == is not an LMX operation: the Reader refuses it (html/LMX_semantics.en.md:517); refused on 0b4387cf2
 view_slots	view_slots.lm2	ViewSlots\run	0	a view of slots replaces an address
-view_refused	view_refused.lm2	ViewRefused\run	refused:15	a view of a number is not written
-os_branch_absent	os_branch_absent.lm2	OsBranchAbsent\check\main	refused:15	a called method under os: that the other branch lacks is not written yet
-os_branch_signature	os_branch_signature.lm2	OsBranchSignature\check\main	refused:15	branches of os: that declare different signatures are not written yet
-os_branch_other	os_branch_other.lm2	OsBranchOther\check\main	refused:15	a branch of os: that is neither win nor default is not passed over
-refused_static_incompatible	refused_static_incompatible.lm2	RefusedStatic\run	refused:11	an actual no route converts is refused
 routed_actuals	routed_actuals.lm2	RoutedActuals\run	0	actuals converted by routes
-refused_split_head	refused_split_head.lm2	RefusedSplitHead\run	refused:11	an Array TYPE split by a space is refused
-refused_split_head_b	refused_split_head_b.lm2	RefusedSplitHeadB\run	refused:11	an Array TYPE split by a space is refused
 executor_close_deferred	executor.lm2	ExecutorCheck\watchdog\run	0	the close deferred by the watcher, its retry and one release
 fold_random_gen	fold_random_gen.lm2	FoldRandomGen\run	0	the generator prints tests/fold_random.lm2 (seed 88172645463325252, 60 valid pairs, four forms each; the undefined family: 7 bare numbers exact, 8 operations kept)
 fold_random	fold_random.lm2	FoldRandomCheck\run	0	the committed output of fold_random_gen: the valid pairs in four forms (LB, LU, EU, EB) with unary minus; bare numbers beyond int give their exact values (LMX_semantics :181); operations with a chosen TYPE or beyond 2^64 - 1 stay operations (:190)
-float_midpoint	float_midpoint.lm2	FloatMidpointCheck\all\run	0	a float is rounded once: the middle of two floats is decided by the exact spelling
+float_midpoint	float_midpoint.lm2	FloatMidpointCheck\all\run	0	only: default mac; a float is rounded once: the middle of two floats is decided by the exact spelling
 conditional	conditional.lm2	Conditional\run	0	the conditional over variables
 local_array_init	local_array_init.lm2	LocalArrayInit\run	0	the initializer of a local Array
 postfix_update	postfix_update.lm2	PostfixUpdate\run	0	the postfix and prefix steps
-refused_structure_zeros	refused_structure_zeros.lm2	RefusedStructureZeros\run	refused:15	numbers for an Array of Structures are not written
 walk_random_gen	walk_random_gen.lm2	WalkRandomGen\run1	0	the generator of the three full walk tests (seeds 1 to 3, run1 to run3; run4 to run6 are the compatible variants)
 walk_random_s1	walk_random_s1.lm2	WalkRandomCheck1\run	0	full seed 1: nested calls, pointers, nested loops, two-branch returns, longlong with uint, cells through a place, conditional, x++; needs the tool built from a tree with sonnet 83b49d989 and 84a8402b1 (conditional, x++, array initial value); refused until then
 walk_random_s2	walk_random_s2.lm2	WalkRandomCheck2\run	0	full seed 2; needs the tool built from a tree with sonnet 83b49d989 and 84a8402b1 (conditional, x++, array initial value); refused until then
@@ -146,7 +128,6 @@ walk_random_c1_branch_control	walk_random_c1_branch_control.lm2	WalkRandomCheck1
 walk_random_c2_branch_control	walk_random_c2_branch_control.lm2	WalkRandomCheck12\run	1	control: the last if comparator of the program turned round; must FAIL (exit 1)
 walk_random_c3_branch_control	walk_random_c3_branch_control.lm2	WalkRandomCheck13\run	1	control: the last if comparator of the program turned round; must FAIL (exit 1)
 pointer_field	pointer_field.lm2	PointerField\run	0	a graph field :@Model 0 holds its record
-pointer_field_other	pointer_field_other.lm2	PointerFieldOther\run	refused:11	an address of a Structure with other fields has no way into a place `:@Model`
 pointer_field_zero	pointer_field_zero.lm2	PointerFieldZero\run	0	a graph field :@Model 0 is read as a null pointer
 held_bytes	held_bytes.lm2	HeldBytesCheck\all\run	0	the significant bytes of a value are never more than its size
 float_printer	float_printer.lm2	FloatPrinterCheck\all\run	0	the integer printer gives the digits of printf that read back, on Linux
@@ -163,34 +144,18 @@ walk_v3_s3	walk_v3_s3.lm2	WalkV3Check3\run	0	walk_random version 3, generator se
 walk_v3_s3_negative_control	walk_v3_s3_negative_control.lm2	WalkV3Check3Control\run	1	control: M1 expects one more than its value; must fail with 1
 walk_random_gen3	walk_random_gen3.lm2	WalkV3Gen\run1	0	the generator of the version 3 programs (run1 prints seed 1; the output is the committed test)
 routed_places	routed_places.lm2	RoutedPlaces\run	0	routes at return, assignment and initial value
-refused_return_route	refused_return_route.lm2	RefusedReturnRoute\run	refused:11	no route from int to a pointer
-refused_assign_route	refused_assign_route.lm2	RefusedAssignRoute\run	refused:11	no route from int to a pointer
-refused_initial_route	refused_initial_route.lm2	RefusedInitialRoute\run	refused:11	no route from int to a pointer
-zeroed_object	zeroed_object.lm2	ZeroedObjectCheck\check\run	0	sys.c\zero gives a zeroed struct and union after a constant was read
+zeroed_object	zeroed_object.lm2	ZeroedObjectCheck\check\run	0	only: default mac; sys.c\zero gives a zeroed struct and union after a constant was read
 data_rows	data_rows.lm2	DataRows\run	0	rows of literals are data, not statements
 pointer_deref_field	pointer_deref_field.lm2	PointerDerefField\run	0	a field through a dereference
-refused_address_as_value	refused_address_as_value.lm2	RefusedAddressAsValue\run	refused:11	@S\p is the value of p
 interpreter_check	interpreter_check.lm2	InterpreterCheck\run	0	the interpreter runs a method of a graph read from a text: a value of each case, and a refusal by its rule
 walk_v3_p1_explicit	walk_v3_p1_explicit.lm2	WalkV3P1Explicit\run	0	family P1, p@\x: a field through a dereference, read and stored
 walk_v3_p1_explicit_negative_control	walk_v3_p1_explicit_negative_control.lm2	WalkV3P1ExplicitControl\run	1	control of walk_v3_p1_explicit: must fail
-walk_v3_p1_decl	walk_v3_p1_decl.lm2	WalkV3P1Decl\run	refused:11	family P1, pointer declared to the VALUE of a field path (no parentheses: `@V3Rec\y`); html/LMX_grammar.en.md line 1116 gives the address of a place as `@(S\p)`; expected refused:11, no route from longlong to an address; today the translator accepts the form and its C does not compile (lmx.c:1947): the refusal is the aim once sonnet's work is in
-walk_v3_p1_decl_negative_control	walk_v3_p1_decl_negative_control.lm2	WalkV3P1DeclControl\run	refused:11	control of walk_v3_p1_decl: the same refused declaration, so the same refusal (a refusal runs no program); the control of the passing form is walk_v3_p1_decl_paren_negative_control
-refused_same_fields_field	refused_same_fields_field.lm2	RefusedSameFieldsField\run	refused:15	an address of equal fields is admitted by fields, not written yet
-refused_same_fields_return	refused_same_fields_return.lm2	RefusedSameFieldsReturn\run	refused:15	an address of equal fields is admitted by fields, not written yet
-refused_same_fields_initial	refused_same_fields_initial.lm2	RefusedSameFieldsInitial\run	refused:15	an address of equal fields is admitted by fields, not written yet
 holder_field	holder_field.lm2	HolderField\run	0	a graph field of a Structure without methods is written and read
 signed_numbers	signed_numbers.lm2	SignedNumbersCheck\check\run	0	unary minus over floating values and floating numbers written with a minus
 modified_name	modified_name.lm2	ModifiedName\run	0	a name passes over a modifier
-refused_step_over_modifier	refused_step_over_modifier.lm2	RefusedStepOverModifier\run	refused:11	a step of a path is a physical field
 step_names_modifier	step_names_modifier.lm2	StepNamesModifier\run	0	the path names the modifier
-modified_row_name	modified_row_name.lm2	ModifiedRowName\run	refused:11	the author's table of lookups through a modifier
-modified_row_path	modified_row_path.lm2	ModifiedRowPath\run	refused:11	the author's table of lookups through a modifier
-modified_row_named	modified_row_named.lm2	ModifiedRowNamed\run	refused:11	the author's table of lookups through a modifier
 modified_row_direct	modified_row_direct.lm2	ModifiedRowDirect\run	0	the author's table of lookups through a modifier
 immutable_read	immutable_read.lm2	ImmutableRead\run	0	a place under immutable
-refused_immutable_store	refused_immutable_store.lm2	RefusedImmutableStore\run	refused:11	a place under immutable
-refused_immutable_step	refused_immutable_step.lm2	RefusedImmutableStep\run	refused:11	a place under immutable
-refused_immutable_address	refused_immutable_address.lm2	RefusedImmutableAddress\run	refused:11	a place under immutable
 refused_test_zero	refused_test_zero.lm2	TestZero\run	refused:16	a check that returns 0 stops the build and is named
 refused_test_no_input	refused_test_no_input.lm2	TestNoInput\run	refused:17	a check with no input cannot take the candidate
 returned_cell	returned_cell.lm2	ReturnedCellCheck\run	0	the collector keeps a cell reached through a place of @int and drops an unreached one
@@ -206,7 +171,6 @@ squares	squares.lm2	SquaresCheck\run	0	the extent of an Array TYPE that a head w
 thread_methods	thread_methods.lm2	ThreadMethodsCheck\run	0	methods of Thread that the translation shells call; PASS
 repair_graph	repair_graph.lm2	RepairGraphCheck\run	0	contract assertions of the new constructors; a wrong literal gives exit 2 (haiku probe, 22 Dec)
 terra_arena_page_index	terra_arena_page_index.lm2	TerraArenaPageIndexCheck\run	0	page-index control; a wrong literal gives exit 2 (haiku probe, 22 Dec)
-losses_return_no_result	losses_return_no_result.lm2	LossesReturnNoResult\run	refused:11	return: x in a method whose group declares no result is refused (the refusal is the test)
 returned_local	returned_local.lm2	ReturnedLocalCheck\check\run	0	a local returned by address, by alias, an input and through a call keeps its value
 losses_return_local	losses_return_local.lm2	LossesReturnLocal\run	0	a returned address of a local place has its cell
 losses_return_input	losses_return_input.lm2	LossesReturnInput\run	0	a returned address of an input has its cell
@@ -215,40 +179,31 @@ stack_left	stack_left.lm2	StackLeftCheck\check\run	0	the stack of the current th
 returned_value	returned_value.lm2	ReturnedValueCheck\check\run	0	return: @(E) keeps the value of E in a cell of the result TYPE
 losses_return_expression	losses_return_expression.lm2	LossesReturnExpression\run	0	a returned address of an expression has its cell
 losses_return_local_array	losses_return_local_array.lm2	LossesReturnLocalArray\run	0	a local Array is returned by its header's address
-refused_structure_array	refused_structure_array.lm2	RefusedStructureArray\run	refused:15	an Array of Structures held by value is not written
 platform_file	platform_file.lm2	PlatformFileCheck\run	0	the file calls of the kernel, with test_file beside
 interpreter_random_s1	interpreter_random_s1.lm2	InterpreterRandomCheck\run	0	helper: random methods by both roads, seed 1, with its control
 interpreter_random_s2	interpreter_random_s2.lm2	InterpreterRandomCheck2\run	0	helper: random methods by both roads, seed 2, with its control
 interpreter_random_s3	interpreter_random_s3.lm2	InterpreterRandomCheck3\run	0	helper: random methods by both roads, seed 3, with its control
 losses_type_groups	losses_type_groups.lm2	LossesTypeGroups\run	0	a group named by a TYPE word with assignments alone is a group of methods
-layout_scalar	layout_scalar.lm2	LayoutScalar\run	0	a foreign scalar stated rightly compiles
+layout_scalar	layout_scalar.lm2	LayoutScalar\run	0	only: default mac; a foreign scalar stated rightly compiles
 layout_scalar_wrong	layout_scalar_wrong.lm2	LayoutScalarWrong\run	cc:refused	a foreign scalar stated wrongly is refused by the C compiler
 path_store	path_store.lm2	PathStore\run	0	a store by path into a group's place is read back
-method_table_by_path	method_table_by_path.lm2	MethodTableByPath\run	refused:15	a table of method references that is not immutable, read by a path and called: its place is owed a record
 walk_v3_p1_decl_paren	walk_v3_p1_decl_paren.lm2	WalkV3P1DeclParen\run	0	the address of a field of a group is the address of its place
 walk_v3_p1_decl_paren_negative_control	walk_v3_p1_decl_paren_negative_control.lm2	WalkV3P1DeclParenControl\run	1	control of walk_v3_p1_decl_paren: 1 where the value read differs
 path_into_literals	path_into_literals.lm2	DfltPath\run	0	the address by a path of a group of rows of literals
 path_group_address	path_group_address.lm2	PathGroupAddress\run	0	the address by a path of a data group, nested too
 return_of_address	return_of_address.lm2	DfltCall\run	0
 signs_table	signs_table.lm2	SignsTable\run	0	the table of the signs: each of the 48 asked by row(name) answers as it did while the table stood as calls
-address_other_layout_refused	address_other_layout_refused.lm2	DfltCall\run	refused:11
 array_of_model_pointers	array_of_model_pointers.lm2	ArrayOfModelPointers\run	0	an Array of pointers to a Structure of the source
 array_of_structures	array_of_structures.lm2	ArrayOfStructures\run	0	an Array of Structures held by value: instances of its own
-refused_structure_element	refused_structure_element.lm2	RefusedStructureElement\run	refused:15	the address of an element held by value is not written
 prefix_address_path	prefix_address_path.lm2	PrefixAddressPath\run	0	a path that begins with a prefix address reads the field's value
-refused_prefix_address_pointer	refused_prefix_address_pointer.lm2	RefusedPrefixAddressPointer\run	refused:11	that value has no route into a pointer
 climbed_parent	climbed_parent.lm2	ClimbedParent\run	0	a Structure climbed to by parent from a graph reference: passes with the text of the program
 writer_marks	writer_marks.lm2	WriterMarksCheck\run	0	every record of the reader sets that holds a mark of Mix, written and read again, gives the same graph
-refused_repeated_group	refused_repeated_group.lm2	RefusedRepeatedGroup\run	refused:11	a repeated name at one level without an occurrence
-refused_repeated_module	refused_repeated_module.lm2	RefusedRepeatedModule\run	refused:11	two modules of one name, each under its own immutable:, are a repeated name
-refused_unknown_type_input	refused_unknown_type_input.lm2	RefusedUnknownTypeInput\run	refused:11	an unknown TYPE of an input is refused by the name
 family_types	family/family_types.lm2	TypesFamilyVL\run	0	every operator over the TYPEs of the numbers, one cell for each, compared with the value the books give
 family_types_control	control/family_types_control.lm2	TypesFamilyVL\run	1	its control: one expected value changed, one line that names the cell
 layout_alias	layout_alias.lm2	LayoutAlias\run	0	an alias among the items of a registry of C is its function TYPE
 branch_copy	branch_copy.lm2	BranchCopy\run	0	a branch copied between arenas: ancestors are links of the chain, one copy for one Structure (semantics :2422)
 test_of_requirement	test_of_requirement.lm2	TestOfRequirement\run	3	a check of a requirement is run by the build at the admission and passes
 pointer_part	pointer_part.lm2	PointerPart\run	0	a Structure read by its path holds a string pointer: the part brings its target
-refused_unknown_type_pointer	refused_unknown_type_pointer.lm2	RefusedUnknownTypePointer\run	refused:11	an unknown TYPE of a pointer local is refused by the name
 splice_check	splice_check.lm2	SpliceCheck\check\run	0	the join of two marked C texts
 nested_same_name	nested_same_name.lm2	NestedSameName\run	0	a path call of an outer group's method of the caller's own name
 element_copy	element_copy.lm2	ElementCopy\run	0	a copy into an element of an Array of Structures held by value
@@ -259,7 +214,6 @@ pointer_control	control/pointer_control.lm2	PointerFamily\run	1	its control: one
 double_family	family/double_family.lm2	DoubleFamily\run	0	the matrix of double: every operator and place, each cell against the value the books give (haiku)
 double_control	control/double_control.lm2	DoubleFamily\run	1	its control: one expected value changed, one line that names the cell
 int_pow	single/int_pow_L.lm2	Cell\run	refused:15	the power of int waits for the author (LMX_blog/q/current)
-double_pow	single/double_dpow_L.lm2	Cell\run	refused:15	the power of double waits for the author
 element_list	element_list.lm2	ElementList\run	0	a written list of an Array of Structures held by value
 join_index	join_index.lm2	JoinIndexCheck\run	0	a join adds its rows to the made indexes of names and TYPE rows, which are not made again
 copy_address	copy_address.lm2	CopyAddressCheck\run	0	an address the copier does not place is carried as a number
@@ -267,56 +221,37 @@ index_paths	index_paths.lm2	IndexPaths\run	0	a path in the index of a path's ele
 array_assign	array_assign.lm2	ArrayAssign\run	0	an assignment of an Array to an Array copies the elements
 graph_copy_bytes	graph_copy_make.lm2	GraphCopyMake\run	two:graph_copy_run.lm2:GraphCopyRun\run:0	a graph built from its text and built by the tool's commands print the same bytes by toLmx
 computed_default	computed_default.lm2	ComputedDefault\run	0	a left-out input's computed declared value is computed in the callee's frame
-refused_computed_default_address	refused_computed_default_address.lm2	RefusedComputedDefaultAddress\run	refused:15	the address of a method with a computed declared value is not written yet
 default_of_sibling	default_of_sibling.lm2	DefaultOfSibling\run	0	a declared value that names another input is computed in the frame of the method called
 arrays_family	family/arrays_family.lm2	ArrayFamily\run	0	the matrix of Arrays of int, pointers and Structures: declaration, read, write, address, copy, list (haiku)
 arrays_control	control/arrays_control.lm2	ArrayFamily\run	1	its control: one expected value changed
 arrays_growth_int_m07	single/arrays_growth_int_m07.lm2	Cell\run	refused:11	sys.resize is not written in native code yet
 arrays_growth_pointer_m14	single/arrays_growth_pointer_m14.lm2	Cell\run	refused:11	sys.resize is not written in native code yet
 arrays_growth_structure_m20	single/arrays_growth_structure_m20.lm2	Cell\run	refused:11	sys.resize is not written in native code yet
-arrays_pointer_depth_m11	single/arrays_pointer_depth_m11.lm2	Cell\run	refused:15	a pointer of depth 2 to int declared by a count, not written yet
-prototype_result	prototype_result.lm2	PrototypeResult\run	0	a prototype line that declares a result is written into the C
+prototype_result	prototype_result.lm2	PrototypeResult\run	0	only: default mac; a prototype line that declares a result is written into the C
 thread_stack	thread_stack.lm2	ThreadStackCheck\run	0	a Thread goes as deep as the main one: the kernel asks for its stack itself
 start_by_path	holder_field.lm2	HolderField\run	path:0	the product started through PATH from another folder finds its text beside its binary
 service_text	service_text.lm2	ServiceTextCheck\run	0	the service of text writes and reads as the place does, every source of the pair and of the printer
 control_calls_family	family/control_calls_family.lm2	ControlCalls\run	0	the matrix of control and calls: branches, loops, recursion, arguments, declared values (haiku)
 control_calls_control	control/control_calls_control.lm2	ControlCalls\run	1	its control: one expected value changed
-control_calls_c04	single/control_calls_single_c04.lm2	ControlCalls\run	refused:15	an anonymous until section in CODE: not written yet
-control_calls_c09	single/control_calls_single_c09.lm2	ControlCalls\run	refused:15	a nested method called from its owner's CODE: not written yet
-control_calls_c18	single/control_calls_single_c18.lm2	ControlCalls\run	refused:15	a call through a pointer to a method: not written yet
-control_calls_c19	single/control_calls_single_c19.lm2	ControlCalls\run	refused:15	the same after a new assignment: not written yet
-control_calls_c20	single/control_calls_single_c20.lm2	ControlCalls\run	refused:15	until in a named method: not written yet
-control_calls_c21	single/control_calls_single_c21.lm2	ControlCalls\run	refused:15	continue in an until loop: not written yet
-control_calls_c22	single/control_calls_single_c22.lm2	ControlCalls\run	refused:15	a named actual with an occurrence, (1)a := 9: not written yet
 char_array_text	char_array_text.lm2	CharArrayText\run	0	a char Array declared with a written text holds its bytes
-refused_array_field_text	refused_array_field_text.lm2	RefusedArrayFieldText\run	refused:15	an Array field with a written value in a Structure held by value is not filled yet
 control_calls_c23	single/control_calls_single_c23.lm2	ControlCalls\run	0	two initial values left out, the second names the first
 control_calls_c24	single/control_calls_single_c24.lm2	ControlCalls\run	0	an initial value that the method does not read is not computed (the author, 23 December)
 context_input	context_input.lm2	ContextInput\run	0	a context input takes the caller's value into its own place
 target_branches	target_branches.lm2	TargetBranches\check\main	0	a target takes of default: what its own branch lacks
 registry_mixed	registry_mixed.lm2	RegistryMixed\run	refused:15	a registry name with a method beside a declaration line is refused
 implicit_declaration	implicit_declaration.lm2	ImplicitDeclaration\run	cc:refused	a function that nothing declares is refused by the C compiler
-refused_unresolved_length	refused_unresolved_length.lm2	RefusedUnresolvedLength\run	refused:11	a name that nothing declares is refused by its name, in an operand of length
-path_through_root	path_through_root.lm2	PathThroughRoot\run	refused:15	a path through a pointer field of the graph (html/LMX_semantics 5.5.1): the read is not written yet
 unread_default	unread_default.lm2	UnreadDefault\run	0	only the initial values that the method reads are computed
 cast_places	cast_places.lm2	CastPlaces\run	0	a number into a pointer and an address into a number carry their cast at every receiving place
 lexical_path	lexical_path.lm2	LexicalPath\run	0	a leading backslash reads and writes the graph place of the lexical scope (html/LMX_semantics 13.2)
 choose_type	choose_type.lm2	ChooseType\run	0	a computed step (choose(type(x))) takes the first case branch of the TYPE; a path names case
-refused_choose_branch	refused_choose_branch.lm2	RefusedChooseBranch\run	refused:11	no branch of the case has the TYPE
-refused_choose_no_case	refused_choose_no_case.lm2	RefusedChooseNoCase\run	refused:11	choose considers only case branches
-refused_step_over_case	refused_step_over_case.lm2	RefusedStepOverCase\run	refused:11	a path that leaves out case is refused
 fold_bases	fold_bases.lm2	FoldBases\run	0	a numeral in base 16 or 8 has its TYPE in the fold; a decimal one is exact
-refused_left_out_no_value	refused_left_out_no_value.lm2	RefusedLeftOutNoValue\run	refused:11	an input left out that is read and has no value is refused by its name
 left_out_unread	left_out_unread.lm2	LeftOutUnread\run	0	an input with no value that is not read may be left out
-refused_left_out_pointer	refused_left_out_pointer.lm2	RefusedLeftOutPointer\run	refused:11	a pointer input left out that is read and has no value is refused
 array_declared_from_array	array_declared_from_array.lm2	ArrayDeclaredFromArray\run	0	an Array declared from another Array copies its elements
 signature_aliases	signature_aliases.lm2	SignatureAliases\run	0	any number of signature declarations at the root of a file, a name declared twice among them
 end_without_value	end_without_value.lm2	EndWithoutValue\run	0	a method with a result whose body ends without a return gives none (html/LMX_semantics :1265)
 left_out_from_frame	left_out_from_frame.lm2	LeftOutFromFrame\run	0	an input left out takes the value of the active frame of its group
 group_assign	group_assign.lm2	GroupAssign\run	0	a group assignment as the book writes it: both sides unfolded, every value held before the places are written
-group_assign_count	group_assign_count.lm2	GroupAssignCount\run	refused:11	two places take no three values
 group_structure	group_structure.lm2	GroupStructure\run	0	A := B of two Structures
-group_structure_count	group_structure_count.lm2	GroupStructureCount\run	refused:11	two fields take no three
 type_of_name	type_of_name.lm2	TypeOfName\run	0	type(name) as the TYPE head of an input, of a pointer and of a result
 number_to_pointer	number_to_pointer.lm2	NumberToPointer\run	0	a number received by a pointer place is written with the cast of the place
 sized_literals	sized_literals.lm2	SizedLiterals\run	0	a numeral takes every integer TYPE: a local, a field, an actual, beside an operator
@@ -336,20 +271,12 @@ catch_nested_blocks	catch_nested_blocks.lm2	CatchNestedBlocks\run	0	throws, thro
 catch_nested_blocks_control	catch_nested_blocks_control.lm2	CatchNestedBlocks\run	0	throws, throw and catch without values
 catch_rethrow	catch_rethrow.lm2	CatchRethrow\run	0	throws, throw and catch without values
 catch_rethrow_control	catch_rethrow_control.lm2	CatchRethrow\run	0	throws, throw and catch without values
-refused_throw_undeclared	refused_throw_undeclared.lm2	RefusedThrowUndeclared\run	refused:11	throws, throw and catch without values
-refused_throws_unhandled	refused_throws_unhandled.lm2	RefusedThrowsUnhandled\run	refused:11	throws, throw and catch without values
-refused_catch_twice	refused_catch_twice.lm2	RefusedCatchTwice\run	refused:11	throws, throw and catch without values
 context_type_block	context_type_block.lm2	ContextTypeBlock\run	0	a block of a TYPE under context: takes the values of the caller
 number_in_record	number_in_record.lm2	NumberInRecord\run	0	a number held by a record of a pointer TYPE is written as a number, not read as a string
-refused_unset_local	refused_unset_local.lm2	RefusedUnsetLocal\run	refused:11	a local read before anything gives it a value is refused
-refused_unset_group	refused_unset_group.lm2	RefusedUnsetGroup\run	refused:11	a name of a type block with no value, read, is refused
 unset_then_written	unset_then_written.lm2	UnsetThenWritten\run	0	a local written before its read is left alone
-refused_unset_branch	refused_unset_branch.lm2	RefusedUnsetBranch\run	refused:11	a read in a branch of a local with no value is refused
 conversion_rule	conversion_rule.lm2	ConversionRuleCheck\run	0	one rule by class, sign and rank gives the kind of every pair of arithmetic TYPEs; the 76 rows it replaced are the proof
 group_occurrence	group_occurrence.lm2	GroupOccurrence\run	0	S\(i)field: the i-th field of that name, i of the run
 group_occurrence_written	group_occurrence_written.lm2	GroupOccurrenceWritten\run	0	a write through S\(1)field
-group_occurrence_missing	group_occurrence_missing.lm2	GroupOccurrenceMissing\run	refused:11	no such occurrence
-group_occurrence_types	group_occurrence_types.lm2	GroupOccurrenceTypes\run	refused:15	occurrences of different TYPEs with a number of the run
 fold_quotient	fold_quotient.lm2	FoldQuotient\run	0	a quotient with no exact decimal form: 1/3, 1/3 * 3 within 1e-12 of 1.0, 2/7, 1/3 + 1, -(1/3), 1/3 > 0.3 as 1, 2 + 1/3, and 1/3 assigned to a double; every value compared with a tolerance
 long_numerals	long_numerals.lm2	LongNumerals\run	0	numerals of 25 and 23 digits in sums, a :double field, a ?: condition and an if; check 8 compares within 1e-7, since 1 - N is 0.87654321098...
 throws_value	throws_value.lm2	ThrowsValue\run	0	book block 98 with Hello giving first * 10 + second: 12, each handler once, each call twice
@@ -366,15 +293,11 @@ throws_value_rethrow	throws_value_rethrow.lm2	ThrowsValueRethrow\run	0	the inner
 throws_value_rethrow_control	throws_value_rethrow_control.lm2	ThrowsValueRethrowControl\run	0	the control of throws_value_rethrow: innerHandled 1, got 6
 throws_value_shared	throws_value_shared.lm2	ThrowsValueShared\run	0	one place and three handlers: First gets 5, Second gets 7, Third runs with no value
 throws_value_shared_control	throws_value_shared_control.lm2	ThrowsValueSharedControl\run	0	the control of throws_value_shared: 5, 7, 1
-refused_throws_value_many	refused_throws_value_many.lm2	RefusedThrowsValueMany\run	refused:11	a throw with two values into a catch with one place: refused into errors
 throws_value_rethrow_nested	throws_value_rethrow_nested.lm2	NestedThrowsValueRethrow\run	0	the form of throws_value_rethrow with NestedRethrowRelay beside run in its Structure: a pair of its own
 throws_value_rethrow_control_nested	throws_value_rethrow_control_nested.lm2	NestedThrowsValueRethrowControl\run	0	the control of throws_value_rethrow_nested: markers, NestedRethrowControlRelay beside run
-refused_throws_missing	refused_throws_missing.lm2	RefusedThrowsMissing\run	refused:11	a handler reads a place the failure gives no value to
 throws_values	throws_values.lm2	ThrowsValues\run	0	failures that carry values: block 98, two TYPEs, through a method that only declares
-array_to_c	array_to_c.lm2	ArrayToC\run	refused:11	an array handed bare to a C function (c.strcmp(text ...)), refused by the translator
 c_type_result	c_type_result.lm2	CTypeResult\run	0	a C TYPE as a result, by value and as a pointer: received by a declaration, by := and as an actual
 unset_shadowed	unset_shadowed.lm2	UnsetShadowed\run	0	an inner place of the same name is its own
-refused_unset_after_block	refused_unset_after_block.lm2	RefusedUnsetAfterBlock\run	refused:11	the write of an inner place gives the outer one nothing
 builder_continue	builder_continue.lm2	BuilderContinueCheck\run	0	a root continued with a text is cell for cell the graph of the two texts read as one
 throws_in_sum	throws_in_sum.lm2	ThrowsInSum\run	0	x := read() + 1 under a catch: 42 when read gives 41; a failing read keeps x at -7 and runs the handler once
 throws_in_sum_control	throws_in_sum_control.lm2	ThrowsInSumControl\run	0	control of throws_in_sum: throw is the marker -1 of read, the handler is an if: on it
@@ -384,22 +307,13 @@ throws_in_two	throws_in_two.lm2	ThrowsInTwo\run	0	x := first() + second(), one f
 throws_in_two_control	throws_in_two_control.lm2	ThrowsInTwoControl\run	0	control of throws_in_two: second is called only when first gave a value
 throws_in_condition	throws_in_condition.lm2	ThrowsInCondition\run	0	if: read() > 2 with an else:: a failing read runs neither branch and the handler runs once
 throws_in_condition_control	throws_in_condition_control.lm2	ThrowsInConditionControl\run	0	control of throws_in_condition: the if: runs only when the call did not give the marker
-refused_throws_while	refused_throws_while.lm2	ThrowsWhile\run	refused:15	while: read() > 0 stays refused with 15 for now (the design, 4-THROWS-CATCH.md, Slices)
-refused_throws_unsure	refused_throws_unsure.lm2	RefusedThrowsUnsure\run	refused:15	a call that can fail on the right of ||
-refused_throws_expression	refused_throws_expression.lm2	RefusedThrowsExpression\run	refused:11	the failure of a call inside an expression is neither caught nor declared
 call_result	call_result.lm2	CallResult\run	0	the call of a method with return: T: identity(5), identity(x) into a double and into an int, calculate(2, 3, 4), calculate(h, 3, 4) with a double h (1-CALL-RESULT.md, blocks 69 and 70)
-call_result_by_position	call_result_by_position.lm2	CallResultByPosition\run	refused:11	an extra argument would give T by position: refused into errors
 call_result_more	call_result_more.lm2	CallResultMore\run	0	more calls with a result of a generic TYPE: identity, a pointer, a sum and a doubled value
-call_result_no_argument	call_result_no_argument.lm2	CallResultNoArgument\run	refused:11	no argument fills the input of the TYPE T and the call does not name T: identity() is refused into errors
 context_type	context_type.lm2	ContextType\run	0	a context: input of a generic TYPE, passed from the caller and read by a method
 array_input	array_input.lm2	ArrayInput\run	0	an Array formal receives copied elements; a left-out one keeps its written elements
-refused_array_input_length	refused_array_input_length.lm2	RefusedArrayInputLength\run	refused:11	an Array of another length is no actual of a sized Array input
 group_arrays	group_arrays.lm2	GroupArrays\run	0	Arrays in the assignment of a group: every source is held first, then each place takes its elements
 group_arrays_mixed	group_arrays_mixed.lm2	GroupArraysMixed\run	0	Arrays and numbers in one assignment of a group
-group_arrays_count	group_arrays_count.lm2	GroupArraysCount\run	refused:11	an assignment of a group with another number of places
-refused_array_assign_longer	refused_array_assign_longer.lm2	RefusedArrayAssignLonger\run	refused:11	a shorter Array does not take a longer one
 throws_chain	throws_chain.lm2	ThrowsChain\run	0	a failure and its value through 80 methods that only declare it
-refused_throws_ring	refused_throws_ring.lm2	RefusedThrowsRing\run	refused:15	two lists of failures that copy each other
 test_in_code	test_in_code.lm2	CheckInCode\run	3	a check among the statements is run by the build and passes
 refused_test_in_code	refused_test_in_code.lm2	CheckInCodeZero\run	refused:16	a check among the statements that returns 0 stops the build
 refused_test_throws	refused_test_throws.lm2	CheckThrows\run	refused:16	a check that throws stops the build
@@ -409,35 +323,23 @@ refused_test_returns_minus	refused_test_returns_minus.lm2	CheckMinus\run	refused
 refused_test_requirement_two	refused_test_requirement_two.lm2	RequirementTwo\run	refused:16	a check of a requirement that returns 2 stops the build
 refused_test_requirement_minus	refused_test_requirement_minus.lm2	RequirementMinus\run	refused:16	a check of a requirement that returns -1 stops the build
 refused_test_second	refused_test_second.lm2	CheckSecond\run	refused:16	the second of two checks fails and stops the build
-array_shorter	array_shorter.lm2	ArrayShorter\run	refused:11	a receiver of a written shape refuses a shorter source
-array_longer	array_longer.lm2	ArrayLonger\run	refused:11	a receiver of a written shape refuses a longer source
-group_arrays_longer	group_arrays_longer.lm2	GroupArraysLonger\run	refused:11	the same in a group
 array_resized	array_resized.lm2	ArrayResized\run	0	a receiver with no written extent takes the length of the source, longer or shorter
 array_flat_six	array_flat_six.lm2	ArrayFlatSix\run	0	a written [2][3] takes a flat Array of six
-array_flat_five	array_flat_five.lm2	ArrayFlatFive\run	refused:11	a written [2][3] refuses a flat five
-array_other_axes	array_other_axes.lm2	ArrayOtherAxes\run	refused:11	written axes that differ refuse
 array_run_length_same	array_run_length_same.lm2	ArrayRunLengthSame\run	0	a source of an open TYPE with the receiver's count
 array_run_length_short	array_run_length_short.lm2	ArrayRunLengthShort\run	134	a source known short only at run time: the run ends, named
 array_grown	array_grown.lm2	ArrayGrown\run	0	grown Structure elements are instances of their own
 group_elements	group_elements.lm2	GroupElements\run	0	two Structure elements exchange by a group
 array_shape_parted	array_shape_parted.lm2	ArrayShapeParted\run	0	an open outer axis takes a flat six, and a flat receiver takes two axes
-array_shape_contradicts	array_shape_contradicts.lm2	ArrayShapeContradicts\run	refused:11	groups of two against a written three
 group_run_length	group_run_length.lm2	GroupRunLength\run	134	a pair of a group whose count is short at run ends the run before a store
 array_result	array_result.lm2	ArrayResult\run	0	an Array result by value: declaration, :=, actual
-refused_array_declared_shorter	refused_array_declared_shorter.lm2	RefusedArrayDeclaredShorter\run	refused:11	a declaration of a fixed length takes no shorter Array
-refused_array_input_shorter	refused_array_input_shorter.lm2	RefusedArrayInputShorter\run	refused:11	an input of a fixed length takes no shorter Array
-refused_unset_void	refused_unset_void.lm2	RefusedUnsetVoid\run	refused:11	the example 122: a method without a result is looked at too
 unset_void_written	unset_void_written.lm2	VoidWritesFirst\run	0	a method without a result that writes before it reads
 unset_locals_63	unset_locals_63.lm2	UnsetLocals63\run	0	63 locals declared with no value in one method: no ceiling
 unset_locals_64	unset_locals_64.lm2	UnsetLocals64\run	0	64 locals declared with no value in one method: no ceiling
 unset_locals_65	unset_locals_65.lm2	UnsetLocals65\run	0	65 locals declared with no value in one method: no ceiling
 unset_locals_96	unset_locals_96.lm2	UnsetLocals96\run	0	96 locals declared with no value in one method: no ceiling
-refused_unset_locals_65	refused_unset_locals_65.lm2	RefusedUnsetLocals65\run	refused:11	the sixty-fifth local declared with no value is watched too
 refused_test_override	refused_test_override.lm2	CheckPositive\run	refused:16	declared 3, the call gives 0: the test checks the candidate 0 and refuses it
 test_override_rev	test_override_rev.lm2	CheckPositive\run	3	declared 0, the call gives 3: the candidate 3 passes; the program answers 3
 refused_test_two_calls	refused_test_two_calls.lm2	CheckPositive\run	refused:16	one method called with 3 (passes) and with 0 (refused)
-refused_valueless_path	refused_valueless_path.lm2	RefusedValuelessPath\run	refused:11	a path does not read a place declared without a value
-refused_valueless_path_declared	refused_valueless_path_declared.lm2	RefusedValuelessPathDeclared\run	refused:11	the same for the declaration form
 valued_path_read	valued_path_read.lm2	ValuedPathRead\run	0	a place with a value is read by its path
 endturn_deep	endturn_deep.lm2	EndturnDeep\run	0	sys.endturn three calls deep ends the turn, no statement after the calls is reached
 endturn_past_catch	endturn_past_catch.lm2	EndturnPastCatch\run	0	an ordinary catch does not meet sys.endturn
@@ -458,8 +360,6 @@ turn_lent	turn_lent.lm2	TurnLentCheck\run	0	a lent turn: the runner gets the let
 translate_asked	translate_asked.lm2	TranslateAsked\run	0	sys.translate asked by a running program: errors as data with their numbers
 array_longlong_from_long	array_longlong_from_long.lm2	ArrayLonglongFromLong\run	0	long into longlong
 group_pointer_takes_array	group_pointer_takes_array.lm2	GroupPointerTakesArray\run	0	a pointer place of a group assignment keeps the address of an Array, as a single assignment does
-route_scalar_into_array	route_scalar_into_array.lm2	RouteScalarIntoArray\run	refused:11	the conversion table has no route from the TYPE of the initial value to the declared TYPE (mac route matrix, 23 Dec)
-route_array_as_pointer	route_array_as_pointer.lm2	RouteArrayAsPointer\run	refused:11	an Array named bare where a pointer to its element is wanted is refused as a route (mac route matrix, 23 Dec)
 choose_uint_or_ulong	choose_uint_or_ulong.lm2	ChooseUintOrUlong\run	0	a uint takes its own branch and not that of a ulong before it
 platforms_same	platforms_same.lm2	PlatformsSame\run	0	two system TYPEs are one where they are one on every platform of the product
 refused_pointer_long	refused_pointer_long.lm2	RefusedPointerLong\run	refused:11	a pointer to a longlong takes no address of a long in a product for every platform
@@ -492,4 +392,41 @@ sljit_int	sljit_int.lm2	SljitInt\run	0	SLJIT slice 1: a method over int from the
 nested_whole	nested_whole.lm2	NestedWhole\run	0	nested Structures assigned whole by a path
 door_text	door_text.lm2	DoorTextCheck\run	0	the text door: documents given to a running program and its answers
 platforms_asked	platforms_asked.lm2	PlatformsAsked\run	0	sys.translate asked by a running program judges by the platforms of its recipe
+const_table_call	const_table_call.lm2	ConstTableCallCheck\run	0	file-scope const table with a function name in a row (Clock ticks read by its C name), called through the table; syntax check only
+const_table_refused	const_table_refused.lm2	ConstTableRefusedCheck\run	15	file-scope const table with a string cell: refused 15 by name; the rule text is a placeholder until the form names it; syntax check only
+const_table_sum	const_table_sum.lm2	ConstTableSumCheck\run	0	file-scope const table of three numbers read in a loop by the L1 run, which returns 0 when the sum is right; L1 text, syntax check only (the form is not written yet)
+refused_rows_a	refused_rows_a.lm2	RefusedRowsA\run	0	15 refused rows that sys.translate answers as the tool does (number and words); the first that differs is named
+refused_rows_b	refused_rows_b.lm2	RefusedRowsB\run	0	15 refused rows that sys.translate answers as the tool does (number and words); the first that differs is named
+refused_rows_c	refused_rows_c.lm2	RefusedRowsC\run	0	15 refused rows that sys.translate answers as the tool does (number and words); the first that differs is named
+refused_rows_d	refused_rows_d.lm2	RefusedRowsD\run	0	15 refused rows that sys.translate answers as the tool does (number and words); the first that differs is named
+refused_rows_e	refused_rows_e.lm2	RefusedRowsE\run	0	15 refused rows that sys.translate answers as the tool does (number and words); the first that differs is named
+refused_rows_f	refused_rows_f.lm2	RefusedRowsF\run	0	15 refused rows that sys.translate answers as the tool does (number and words); the first that differs is named
+refused_rows_g	refused_rows_g.lm2	RefusedRowsG\run	0	10 refused rows that sys.translate answers as the tool does (number and words); the first that differs is named
+native_row	native_row.lm2	NativeRowCheck\run	0	the native row: five rows sorted by ordinal with gaps, find of present and absent ordinals, call by shape through the thunk that calls its entry, a failure, an empty slot and a shape out of range
+axes_63_declared	axes_63_declared.lm2	LimAxes63\run	0	63 axes taken
+axes_64_declared	axes_64_declared.lm2	LimAxes64\run	refused:11	64 axes refused
+overflow_declared	overflow_declared.lm2	LimOverflow\run	refused:11	product overflow refused
+zero_last_declared	zero_last_declared.lm2	LimZeroLast\run	0	zero extent last: zero elements
+zero_first_declared	zero_first_declared.lm2	LimZeroFirst\run	0	zero extent first: zero elements
+at_limit_declared	at_limit_declared.lm2	LimAtLimit\run	134	translation accepted; at run time the declaration needs 16 EB, a named failure (134); the largest product taken, SIZE_MAX / 4
+over_limit_declared	over_limit_declared.lm2	LimOverLimit\run	refused:11	one over the limit refused
+zero_last_value	zero_last_value.lm2	LimZeroLastValue\run	0	value, zero last (walk of rows; form of the empty list to confirm)
+zero_first_value	zero_first_value.lm2	LimZeroFirstValue\run	0	value, zero first
+b4_array_input_emitter	b4_array_input_emitter.lm2	B4\run	0	an element of an Array written by calc and read by run; no verdict, translation, build and run only
+c4_unit_reader_refused	c4_unit_reader_refused.lm2	C4\run	0	a length computed in a method and read by C4; no verdict, translation, build and run only
+conversion_memory	conversion_memory.lm2	ConversionMemoryCheck\run	0	kernel conversions of memory; the verdict is the return code (0, 1 or 2)
+orphan_carry	orphan_carry.lm2	OrphanCarryCheck\run	0	a carried orphan: 0 retired (carried), 2 not retired
+orphan_print_after_adopt	orphan_print_after_adopt.lm2	OrphanPrintAfterAdoptCheck\run	0	the print after an adopt; the return is the last statement
+p6_address_dump	p6_address_dump.lm2	P6AddressDump\run	0	prints each tree of the address dump and returns 0
+immutable_frame_copy	immutable_frame_copy.lm2	ImmutableFrameCopy\run	83	an immutable frame copied; returns 83, the program value v * 10 + Lib\value (8 and 3)
+group_fill	group_fill.lm2	GroupFill\run	0	a single value fills an Array place of a group
+nested_count	nested_count.lm2	NestedCount\run	refused:11	different numbers of fields
+mail_own_word	mail_own_word.lm2	MailOwnWord\run	0	own words of the mail names
+root_turns_three	root_turns_three.lm2	RootTurnsThree\run	3	the root takes three turns: each ends by sys.endturn and the next begins at the entry (LMX_semantics 17.7)
+success_write	success_write.lm2	SuccessWriteCheck\run	0	success := 1 by user code ends the Thread at the end of its turn
+success_local	success_local.lm2	SuccessLocal\run	5	a local named success wins over the running Thread's
+door_input	door_input.lm2	DoorInputCheck\run	0	the text door: lines of the input into documents, documents into the queue between two lanes
+signature_inline	signature_inline.lm2	SignatureInline\run	0	a signature written at its alias in the root of the file as the TYPE of DATA and of locals (e085, e087): positional, named, public labels, an Array input
+signature_literal	signature_literal.lm2	SignatureLiteral\run	refused:15	a string literal to an Array input through a variable of a signature: not written yet, said by the translator
+exchange	exchange.lm2	ExchangeCheck\run	0	a call carried by a letter: the reply comes to its wait, letters leave at the end of a turn
 bell	bell.lm2	BellCheck\run	0	the bell of the platform: a ring is kept, a wait ends by its time

@@ -11,6 +11,7 @@ os:
         include: "<sched.h>"
         include: "<time.h>"
         include: "<unistd.h>"
+        include: "<errno.h>"
         include: "<mach-o/dyld.h>"
     default:
         include: "<dirent.h>"
@@ -18,6 +19,7 @@ os:
         include: "<sched.h>"
         include: "<time.h>"
         include: "<unistd.h>"
+        include: "<errno.h>"
 
 immutable:
     Platform:
@@ -310,6 +312,21 @@ immutable:
                         per :uint64_t (cast: (uint64_t) rate\QuadPart)
                         return: ticks / per * 1000U + ticks % per * 1000U / per
                     ---
+                # what stands at the standard input, up to count bytes: how many came, 0 where the input is over, -1 where it failed. It waits till there is something. Not by the stream `stdin`: a lane that waits in
+                # it holds its lock, and the end of the program in another lane would wait for that lock
+                bytes_count_to_longlong:
+                    bytes :@
+                    count :size_t
+                    return: longlong
+                    input:
+                        came :c.DWORD 0
+                        # a pipe whose writer is gone is the end of the input
+                        if: c.ReadFile(c.GetStdHandle(c.STD_INPUT_HANDLE) bytes (cast: (c.DWORD) count) @came c.NULL) = 0
+                            if: c.GetLastError() = c.ERROR_BROKEN_PIPE
+                                return: 0LL
+                            return: -1LL
+                        return: (cast: (longlong) came)
+                    ---
                 ms:
                     ms :uint
                     return: int
@@ -596,6 +613,19 @@ immutable:
                         if: c.clock_gettime(c.CLOCK_MONOTONIC @reading) != 0
                             return: 0U
                         return: (cast: (uint64_t) reading\tv_sec) * 1000U + (cast: (uint64_t) reading\tv_nsec) / 1000000U
+                    ---
+                # what stands at the standard input, up to count bytes: how many came, 0 where the input is over, -1 where it failed. It waits till there is something. Not by the stream `stdin`: a lane that waits in
+                # it holds its lock, and the end of the program in another lane would wait for that lock
+                bytes_count_to_longlong:
+                    bytes :@
+                    count :size_t
+                    return: longlong
+                    input:
+                        while: 1
+                            came :longlong (cast: (longlong) c.read(0 bytes count))
+                            if: came >= 0LL || c.errno != c.EINTR
+                                return: came
+                        return: -1LL
                     ---
                 ms:
                     ms :uint

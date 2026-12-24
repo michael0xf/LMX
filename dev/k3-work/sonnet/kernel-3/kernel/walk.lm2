@@ -12043,6 +12043,13 @@ immutable:
                     return: 2
                 # the statements of the piece: the actual itself, or the lines of a group
                 kind :int Printer\arena_place\field(arena actual)
+                # `[a := b]` is one argument that the grouper does not open: handed to an input that keeps a body it is that body, its fields run in their order (the author, 24 December)
+                squared :@@ Walk\state_grouped_to_ref_ref\left(state actual)
+                if: Printer\arena_place\field(arena squared) = Printer\field\square
+                    opened :@KernelLmx Names\arena_slot\lookup(arena squared)
+                    if: opened != 0 && Printer\arena_name_word\equals(arena opened "[") != 0
+                        actual := squared
+                        kind := Printer\field\group
                 # the piece has a head of its own: what its statements need read before them stands there, and not at the head of the method
                 kept_heads :@LowerText state\heads
                 state\heads := 0
@@ -14707,7 +14714,8 @@ immutable:
                                     if: made_literal < 0
                                         state\wanted := state\want_name
                                         return: Walk\state_form_to_int\note(state "an Array actual that is no named Array")
-                    if: Printer\arena_place\field(arena target) = Printer\field\square
+                    # a square group, also as the one line of a block, is one argument with no type of its own to read here
+                    if: Printer\arena_place\field(arena Walk\state_grouped_to_ref_ref\left(state target)) = Printer\field\square
                         marks := marks + 1U
                         i := i + 1U
                         continue

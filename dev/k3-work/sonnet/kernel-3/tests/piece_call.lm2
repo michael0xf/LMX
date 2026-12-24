@@ -271,13 +271,32 @@ PieceCall:
             body()
             return: x
     ---
+    valued:
+        v :[]int
+        return: int
+        run:
+            return: v[0] + v[1]
+    ---
     written:
         return: int
         run:
             total :int 3
             a :int PieceCall\handed\run(x := 2, body := (total := total + 2))
             b :int PieceCall\handed\run((x := 7), (body := (total += 10)))
-            return: 1000 * a + 100 * b + total
+            c :int PieceCall\handed\run(2, [total := total + 2])
+            d :int PieceCall\handed\run(x := 1, body := [total += 10, total += 100])
+            PieceCall\handed\run: 1
+                [total := total + 1]
+            e :int PieceCall\valued\run([total + 1, total + 2])
+            turns :int 0
+            while: turns < 2
+                total := total + 1
+                turns += 1
+            if: a != 2 || b != 7 || c != 2 || d != 1
+                return: 1
+            if: e != 259
+                return: 2
+            return: total
     ---
     numbers:
         position :int 0
@@ -445,8 +464,8 @@ PieceCall:
         PieceCall\pair\three(iteration := (item :int PieceCall\numbers\next()), body := (doubled :int item, doubled *= 2, named_sum += doubled))
         if: named_sum != 14
             return: 37
-        # a round group of one assignment is the named actual, `((x := 7))` as `(x := 7)`
-        if: PieceCall\written\run() != 2715
+        # a round group of one assignment is the named actual, `((x := 7))` as `(x := 7)`; a square group is one argument: a body for `@:`, values for `[]int`
+        if: PieceCall\written\run() != 130
             return: 40
         # `return` in a supplied body leaves the method the body is written in
         if: PieceCall\leaving\with_value\run() != 102

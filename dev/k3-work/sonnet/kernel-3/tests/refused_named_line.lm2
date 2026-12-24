@@ -1,0 +1,18 @@
+# one assignment on a line under a head that has a field is that expression in a wrapper, so it is the named actual (the author, 24 December); written as a body it
+# stands in square brackets
+RefusedNamedLine:
+    one:
+        x :int
+        @: body
+        return: int
+        run:
+            body()
+            return: x
+    return: int
+    run:
+        total :int 3
+        a :int 0
+        RefusedNamedLine\one\run: 1
+            total := total + 2
+        return: total
+end: RefusedNamedLine

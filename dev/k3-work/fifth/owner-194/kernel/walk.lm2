@@ -15212,7 +15212,20 @@ immutable:
                         Catalogue\state_outcome_text\ready(state 0 arena\catalogue)
                     held_row :@size_t state\taken_table + (held - 1U) * (cast: (size_t) Splice\word\width)
                     if: state\holes != 0 && state\flat != 0 && held_row[Splice\word\graph] != 0U
-                        if: LowerOut\text_char_to_int\put(text '\001') != 0 || LowerOut\text_char_to_int\put(text 'T') != 0 || LowerOut\text_char_to_int\put(text '\001') != 0
+                        if: LowerOut\text_char_to_int\put(text '\001') != 0 || LowerOut\text_char_to_int\put(text 'T') != 0 || LowerOut\text_char_to_int\put(text '\002') != 0
+                            return: 2
+                        taken_node :@KernelLmx state\callee
+                        taken_callee :@KernelLmx state\callee
+                        taken_marking :int state\owner_marking
+                        taken_number :size_t state\reached_number
+                        state\owner_marking := 1
+                        taken_outcome :int Walk\state_owner_text_text_to_int\graph_owner(state taken_node\parent text)
+                        state\owner_marking := taken_marking
+                        state\callee := taken_callee
+                        state\reached_number := taken_number
+                        if: taken_outcome != 0
+                            return: taken_outcome
+                        if: LowerOut\text_char_to_int\put(text '\001') != 0
                             return: 2
                         if: Walk\state_to_int\reading(state) != 0
                             return: 2
@@ -15230,12 +15243,7 @@ immutable:
                         kept_number :size_t state\reached_number
                         owner_outcome :int 0
                         state\owner_marking := 1
-                        # a kernel callee of a program's build is handed the root
-                        callee_owner :@KernelLmx called_node\parent
-                        if: Walk\state_node_kernel_to_int\of_the_kernel(state callee_owner) != 0
-                            while: callee_owner\parent != 0
-                                callee_owner := callee_owner\parent
-                        owner_outcome := Walk\state_owner_text_text_to_int\graph_owner(state callee_owner text)
+                        owner_outcome := Walk\state_owner_text_text_to_int\graph_owner(state called_node\parent text)
                         state\owner_marking := 0
                         state\callee := kept_callee
                         state\reached_number := kept_number
@@ -18033,28 +18041,6 @@ immutable:
         ---
         # THE HIDDEN INPUT `lm0_graph` OF A COMPILED METHOD IS THE OWNER IT STANDS IN, its group, in the graph of the Thread that runs it (COMPILED-CODE-AND-THE-GRAPH-20261224);
         # R0's is the root. A place is reached from it up by `parent`, to the lowest Structure that holds both, and down by the reads: nothing above that Structure is touched
-        # in the build of a program the kernel's Structures are not owners: the kernel's part of the built graph is not the tree the translator reads (a module holds there fewer
-        # cells), so a kernel method is handed the root, as before, and reaches its places from the root; `system_end` is 0 in the build of the tool itself
-        state_node_kernel_to_int:
-            state :@WalkState
-            node :@KernelLmx
-            return: int
-            of_the_kernel:
-                arena :@KernelArena state\arena
-                if: arena\system_end = 0U || node = 0 || node\parent = 0
-                    return: 0
-                top :@KernelLmx node
-                while: top\parent\parent != 0
-                    top := top\parent
-                root :@KernelLmx top\parent
-                cells :@@ (cast: (@@) root\storage)
-                at :size_t 0U
-                while: at < arena\system_end && at < length(root)
-                    if: (cast: (@byte) cells[at]) = (cast: (@byte) top)
-                        return: 1
-                    at := at + 1U
-                return: 0
-        ---
         state_owner_text_size_to_int:
             state :@WalkState
             owner :@KernelLmx
@@ -18064,8 +18050,8 @@ immutable:
             # writes the base; `skip` is how many of the steps from the root down to `owner` the base has already made. 0 written; 2 where memory is short
             based:
                 start :@KernelLmx state\group
-                # R0 is written with no group, and a kernel method of a program's build: their pointer is the root
-                if: start = 0 || Walk\state_node_kernel_to_int\of_the_kernel(state start) != 0
+                # R0 is written with no group: its pointer is the root
+                if: start = 0
                     start := owner
                     while: start != 0 && start\parent != 0
                         start := start\parent
@@ -18131,8 +18117,6 @@ immutable:
                 arena :@KernelArena state\arena
                 above :@KernelLmx owner\parent
                 standing :@KernelLmx state\group
-                if: Walk\state_node_kernel_to_int\of_the_kernel(state standing) != 0
-                    standing := 0
                 while: standing != 0 && standing != owner
                     standing := standing\parent
                 if: above = 0 || standing = owner

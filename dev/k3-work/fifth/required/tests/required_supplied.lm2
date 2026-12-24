@@ -1,0 +1,20 @@
+# book 17.3.10: in CODE `required: a` checks the current call's supply when the line is reached; G\g(7) supplies it, and a line not reached checks nothing
+G:
+    a :int 5
+    return: int
+    g:
+        required: a
+        return: a
+H:
+    a :int 5
+    n :int 0
+    return: int
+    h:
+        if: n = 1
+            required: a
+        return: a
+RequiredSupplied:
+    import: @layout
+    return: int
+    run:
+        return: G\g(7) + H\h()

@@ -1,0 +1,2 @@
+required_supplied	required_supplied.lm2	RequiredSupplied\run	12	book 17.3.10: supplied input passes; an unreached line checks nothing
+required_missing	required_missing.lm2	RequiredMissing\run	16	book 17.3.10: the input not supplied stops the program

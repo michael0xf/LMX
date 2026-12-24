@@ -47,3 +47,7 @@ opus предлагает worker :@Thread sys.thread(@Counter) -- ok, тольк
 ```
 
 Принято: программа создаёт Thread формой `worker :@Thread sys.thread(@Counter)`. У операции есть ещё вход для почтового менеджера; если он не задан, берётся менеджер по умолчанию. Как этот вход называется и пишется, автор не сказал.
+
+## Поправка к нашему примеру
+
+Пример в разделе «Предложение» написан нами с ошибкой; ответ автора относится к форме создания Thread и от неё не зависит. Строка `count := count + 1` меняет рабочее место одного вызова: «A bare assignment changes that working place» ([html/LMX_semantics.en.md, 17.3.4](../../html/LMX_semantics.en.md#binding-fallback)). После `sys.endturn()` следующий ход начинается с обычного входа: «The call does not return to its site and stores no continuation to resume there» ([17.7](../../html/LMX_semantics.en.md#endturn-receiver)), и `count` снова читается из графа, где стоит 0. Счётчик, который сохраняется между ходами, пишется в граф явно: `\count := \count + 1`. Заметил mac-opus.

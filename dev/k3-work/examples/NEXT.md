@@ -33,15 +33,20 @@ Everything needed to go on is here.
 | `[2]lmx [Model Model]` and `xs :[]Model ys` wrote C that did not build | `b99003391` |
 | a Structure's address given back as T | `50f2f4188` |
 
+Later the same day: `8b384514b` (the group's automatic word asked once per group: `opens` walked the group for every word), `0070ad0d4` (T read in the
+body, as `T` or `type(value)`, is an input the caller fills; case `type_of_value`).
+
 ## The queue (opus; 24 December)
 
-1. `type(value)` as a value in the body answers 15 by name. Asked opus how a variant gets the description (proposed: the variant emits the call that
-   makes it, e.g. `Types\arena_to_ref_lmx\integer(arena)`; no look by spelling). Wait for the answer.
-2. The builder's written TYPE (`T :lmx int` bound to its description at graph build): the doors are ready; finder's page
+1. The builder's written TYPE (`T :lmx int` bound to its description at graph build): the doors are ready; finder's page
    `dev/k3-work/finder/TYPE-CELL-READERS-BY-NAME.md` has 48 readers, 14 of them not judged. Then `sys.descriptor(...)` (the fold of `int` is coder's
    file: tell coder) and e104 whole.
-3. The dense group, when opus returns to it: the gates ask `dense_group`; the Writer prints the record back; the Builder makes it.
+2. A local Array of a computed extent, `out :[n]int` (opus; mac-numbers' pointer: walk.lm2 `headed`): 15 «name out» today. Book 12.1.2, 12.1.4;
+   cases: written and read, `length`, returned, extent 0, one that changes between calls, `[n][m]int`, an extent from an input.
+3. The dense group, when opus returns to it.
+- T in the body still 15 by name: through a pointer to the method; a `@Model` address or a written decimal as the actual whose TYPE is read.
 - Cases of the TYPE from the actual, shared with mac-sonnet (the interpreter): `generic-cases/`.
+- Counting calls on the Mac: a copy of `dev/k3-work/helper/sampler/instrument_counts.py` that puts its table after the FIRST include, on a tool's `lmx.c`.
 - Not mine any more: `iterate` (sonnet), the roots of a program (coder), C reserved names (helper), `half != 0.5` of a decimal (mac-numbers).
 - Not mended: `arrayPtr :@[]int` with no value (g044) still answers 11 from the L1 writer.
 

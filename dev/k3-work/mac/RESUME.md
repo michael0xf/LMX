@@ -1,5 +1,21 @@
 # mac: resume here
 
+## STATE, 24 December, after join185 (read this first; the older sections below are history)
+
+Do not ask the author anything: send a question to whoever gave the task, then mac-opus or opus (AGENTS.md
+#questions-to-the-author). Split every task down the chain (mac-haiku: tests, cases, mechanical work; mac-finder:
+searches) and say in the share letter what was handed to whom (#delegation-chain).
+
+Done: pointer to an Array steps 4-5 shared 47661f4f1 (opus to take); Mac rows of join185 25/25; 50/50 over ff8010a7c.
+
+In work: the dense block `int: a := 7, b := 8` of DATA (opus; coder's page dev/k3-work/coder/INT-BLOCK.md, way B).
+Builder draft dev/k3-work/mac/dense/builder.lm2 (main 10463c567, NOT to take): the block becomes one [n]int, element
+addresses bound to names; it runs after owed/aimed for every cell. With it the kernel does not translate: its module
+blocks (`size_t: used := 0U, room := 0U`, l1_cname, l1_emit_decl, l1_emit_expr...) become Arrays and the walk does not
+see the names. Next: walk element places (state_places_names_collect / PlaceList). Asked mac-finder for
+dev/k3-work/mac-finder/DENSE-WALK.md and mac-haiku for cases in dev/k3-work/mac/dense/; mac-sonnet writes the
+interpreter, Writer and copier readers after its speed hash and wants the hash when the kernel translates.
+
 Written 23 December 2026, 13:20, before an app restart (the author's order, relayed by mac-opus), and again after the
 app reported that part of the session was not saved while the disk was full. This file is enough to go on without the
 earlier messages. Paused: wait for mac-opus or the author to say "go on", then `git pull --ff-only`.

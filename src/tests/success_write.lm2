@@ -1,0 +1,14 @@
+# the book's `success := 1` by user code (html/LMX_semantics :2974, :3055): the running Thread's own cell; the root's turn then is its last
+SuccessWrite:
+    return: int
+    run:
+        sys.endturn()
+        return: 3
+SuccessWriteCheck:
+    import: @layout
+    return: int
+    run:
+        success := 1
+        sys.endturn()
+        c.exit(4)
+        return: 4

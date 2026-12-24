@@ -3,6 +3,58 @@ include: "<stdio.h>"
 include: "<stdlib.h>"
 include: "<string.h>"
 
+# The measure of the platform's own readers, by a branch of os: Linux and macOS read by C's strtof, strtod and strtold, the
+# measure of what is printed; win32 (msvcrt has no strtof, and its strtold is double) reads by the kernel's own readers, so on Windows
+# this test only shows that the same readers print and read the same digits, and says nothing about the platform's rounding.
+Measure:
+    import: @layout
+    os:
+        win:
+            as_float:
+                text :@char
+                end :@@char
+                return: float
+                parse:
+                    return: Memory\text_end_to_float\parse(text end)
+                ---
+            as_double:
+                text :@char
+                end :@@char
+                return: double
+                parse:
+                    return: Memory\text_end_to_double\parse(text end)
+                ---
+            as_ldouble:
+                text :@char
+                end :@@char
+                return: ldouble
+                parse:
+                    return: Memory\text_end_to_ldouble\parse(text end)
+                ---
+        default:
+            as_float:
+                text :@char
+                end :@@char
+                return: float
+                parse:
+                    return: c.strtof(text end)
+                ---
+            as_double:
+                text :@char
+                end :@@char
+                return: double
+                parse:
+                    return: c.strtod(text end)
+                ---
+            as_ldouble:
+                text :@char
+                end :@@char
+                return: ldouble
+                parse:
+                    return: c.strtold(text end)
+                ---
+    ---
+
 # The printer of floating values by integer arithmetic (Numbers) against the platform of the run, Linux, whose printf and
 # strto* round correctly: for random bit patterns of float, double and ldouble, the edges and the subnormals, the digits are
 # those of the fewest %.*Lg that reads back to the same bits, and the hexadecimal form is %La's. Returns the number of
@@ -24,12 +76,12 @@ FloatPrinterCheck:
             while: precision <= 36 && found = 0
                 c.snprintf(theirs 96U "%.*Lg" precision value)
                 if: bits = 24
-                    found := (cast: (int) (c.strtof(theirs c.NULL) = (cast: (float) value)))
+                    found := (cast: (int) (Measure\as_float\parse(theirs 0) = (cast: (float) value)))
                 else:
                     if: bits = 53
-                        found := (cast: (int) (c.strtod(theirs c.NULL) = (cast: (double) value)))
+                        found := (cast: (int) (Measure\as_double\parse(theirs 0) = (cast: (double) value)))
                     else:
-                        found := (cast: (int) (c.strtold(theirs c.NULL) = value))
+                        found := (cast: (int) (Measure\as_ldouble\parse(theirs 0) = value))
                 precision := precision + 1
             wrong :int 0
             if: c.strcmp(ours theirs) != 0
@@ -41,7 +93,7 @@ FloatPrinterCheck:
             # platform, so the texts are compared where ldouble is that format; elsewhere the text must read back
             differs :int (cast: (int) (c.strcmp(ours theirs) != 0))
             if: Memory\ldouble_format\digits() != 64
-                differs := (cast: (int) (c.strtold(ours c.NULL) != value))
+                differs := (cast: (int) (Measure\as_ldouble\parse(ours 0) != value))
             if: differs != 0
                 c.printf("hex: ours %s, printf %s\n", ours, theirs)
                 wrong := 1
@@ -113,11 +165,11 @@ FloatPrinterCheck:
             wrong :int 0
             end :@char 0
             while: at@ != '\0'
-                value :ldouble c.strtold(at @end)
+                value :ldouble Measure\as_ldouble\parse(at @end)
                 if: bits = 24
-                    value := (cast: (ldouble) c.strtof(at c.NULL))
+                    value := (cast: (ldouble) Measure\as_float\parse(at 0))
                 if: bits = 53
-                    value := (cast: (ldouble) c.strtod(at c.NULL))
+                    value := (cast: (ldouble) Measure\as_double\parse(at 0))
                 wrong := wrong + FloatPrinterCheck\one\run(value bits)
                 at := end
                 while: at@ = ' '

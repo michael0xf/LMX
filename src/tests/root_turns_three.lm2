@@ -1,0 +1,14 @@
+include: "<stddef.h>"
+
+# 1. turns of the root (fable_pc's program 1, written for fifth's slice 2, haiku, 23 December 2026): the place counts the turns; each turn before the
+# third ends with sys.endturn() and the next turn begins at the entry; the third turn returns the count, so the program ends with 3.
+RootTurnsThree:
+    import: @layout
+    return: int
+    n :int 0
+    run:
+        RootTurnsThree\n := RootTurnsThree\n + 1
+        if: RootTurnsThree\n < 3
+            sys.endturn()
+        return: RootTurnsThree\n
+end: RootTurnsThree

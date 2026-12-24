@@ -1,7 +1,8 @@
-# a foreign scalar of a layout states its size and sign, and the C compiler checks them: off_t of <sys/types.h> is not an int
+# a foreign scalar of a layout states its size and sign, and the C compiler checks them: int64_t of <stdint.h> is exactly eight bytes
+# on every system, so stating it as an int is refused by the C compiler; the C99 header fixes the width, unlike off_t
 layout:
-    off_t:
-        foreign: "<sys/types.h>"
+    int64_t:
+        foreign: "<stdint.h>"
         scalar: int
 ---
 LayoutScalarWrong:

@@ -433,6 +433,10 @@ immutable:
                 if: L1Headers\heads\same(arena top_name "os" 2U) != 0
                     twins := top_value
                     continue
+                # a `const:` of Arrays is a constant table of the file, which L1Unit prints; its rows are no members of a group
+                if: L1Headers\heads\same(arena top_name "const" 5U) != 0 && L1Graph\slots\count(top_value) != 0U
+                    if: L1Unit\arena_cell_to_ref_lmx\table_element(arena L1Graph\slot_at\address(top_value 0U)) != 0
+                        continue
                 if: L1Headers\heads\same(arena top_name "prototype" 9U) = 0 || holds_method\check(arena top_cell) != 0
                     if: stacked\push(unit := unit, value := top_value) != 0
                         record\release\run(unit)

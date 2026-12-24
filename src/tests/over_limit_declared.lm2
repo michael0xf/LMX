@@ -1,0 +1,9 @@
+include: "<stddef.h>"
+
+# expect: refused 11 (the product 2^62 is one more than SIZE_MAX / 4)
+LimOverLimit:
+    import: @layout
+    return: int
+    run:
+        a :[2147483648][2147483648]int
+        return: 0

@@ -2,6 +2,7 @@ include: "<stddef.h>"
 include: "<string.h>"
 include: "<decContext.h>"
 include: "<decQuad.h>"
+include: "<lmx_decquad.c>"
 
 # decimal, 4 of 5: a method `add` with inputs left and right of TYPE decimal and `return: decimal`; 0.10 + 0.20 is 0.30. Model:
 # numbers' probes/place_dec.lm2, with decimal in place of c.decQuad. The sum is written by c.decQuadAdd on the places, cast to

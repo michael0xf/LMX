@@ -1,0 +1,15 @@
+# a program's own method and place named by a word of the mail go on working
+MailOwnWord:
+    import: @layout
+    answer:
+        n :int
+        return: int
+        calc:
+            return: n + 1
+    ---
+    return: int
+    run:
+        post :int 4
+        if: answer\calc(n := post) != 5
+            return: 1
+        return: 0

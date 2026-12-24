@@ -230,6 +230,9 @@ immutable:
             bytes:
                 if: platform = 0
                     return: Types\item\bytes(type)
+                # the TYPEs that most operations meet are none of the four: told by the address of the descriptor, before any of the four is spelled and searched for
+                if: type = Types\arena_to_ref_lmx\integer(arena) || type = Types\arena_to_ref_lmx\size(arena) || type = Types\arena_to_ref_lmx\unsigned_integer(arena) || type = Types\arena_to_ref_lmx\character(arena)
+                    return: Types\item\bytes(type)
                 if: type = Literal\arena_spelled\system(arena "long") || type = Literal\arena_spelled\system(arena "ulong")
                     if: platform = platforms\win
                         return: 4U
@@ -341,7 +344,8 @@ immutable:
             holding:
                 if: Static\arena_type_negative_magnitude_to_int\fits(arena Types\arena_to_ref_lmx\integer(arena) negative magnitude) != 0
                     return: Types\arena_to_ref_lmx\integer(arena)
-                if: Static\arena_type_negative_magnitude_to_int\fits(arena Literal\arena_spelled\system(arena "long") negative magnitude) != 0
+                # a number that a long has no room for on one platform of the product is a longlong on each
+                if: Static\arena_type_negative_magnitude_to_int\fits(arena Literal\arena_spelled\system(arena "long") negative magnitude) != 0 && Static\arena_type_magnitude_to_int\parted(arena Literal\arena_spelled\system(arena "long") magnitude) = 0
                     return: Literal\arena_spelled\system(arena "long")
                 if: Static\arena_type_negative_magnitude_to_int\fits(arena Literal\arena_spelled\system(arena "longlong") negative magnitude) != 0
                     return: Literal\arena_spelled\system(arena "longlong")

@@ -1,0 +1,23 @@
+include: "<stddef.h>"
+
+# signature_literal.lm2 (examples, 23 December 2026): a string literal given to an Array input through a variable of a signature is not written yet, as in a
+# direct call: the translator says so (15), no C that does not build.
+WordSignature :: (count :int; text :[]char; return: int)
+
+Words:
+    n :int
+    s :[]char
+    return: int
+    measure:
+        return: n
+
+SignatureLiteral:
+    import: @layout
+    return: int
+    run:
+        differs :int 0
+        measured :@WordSignature @(Words\measure)
+        got :int measured(count := 3, text := "x")
+        if: got != 3
+            differs := 1
+        return: differs

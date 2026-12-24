@@ -791,7 +791,17 @@ immutable:
                 if: given = 0 || place = 0 || Interpreter\state_type_to_int\pointered(state given) = 0 || Interpreter\state_type_to_int\pointered(state place) = 0
                     return: 0
                 any :@KernelLmx Types\arena_to_ref_lmx\pointer(state\arena)
-                return: (cast: (int) (place = any || given = any))
+                if: place = any || given = any
+                    return: 1
+                # `lmx`, a pointer to any Structure, takes a pointer to a Structure of whatever TYPE; a pointer to anything else it does not
+                structure :@KernelLmx Types\arena_to_ref_lmx\structure(state\arena)
+                place_fields :@KernelTypeFields (cast: (@KernelTypeFields) place\storage)
+                given_fields :@KernelTypeFields (cast: (@KernelTypeFields) given\storage)
+                aimed :@KernelLmx (cast: (@KernelLmx) (given_fields\target)@)
+                if: (cast: (@KernelLmx) (place_fields\target)@) != structure || aimed = 0
+                    return: 0
+                aimed_fields :@KernelTypeFields (cast: (@KernelTypeFields) aimed\storage)
+                return: (cast: (int) (aimed = structure || aimed_fields\family = structure))
         ---
         # THE TYPE OF A HEAD, asked of the translator's one reading of it (Walk state_view_to_ref_lmx classify, the Builder's; state_head_to_ref_lmx pointed for a pointer to a
         # Structure of the source): a name means one thing in both. 0 where it names no TYPE
@@ -803,6 +813,9 @@ immutable:
                 walking :@WalkState Interpreter\state_to_ref_WalkState\asked(state)
                 if: word = 0 || walking = 0
                     return: 0
+                # `lmx` is a pointer to any Structure (html/LMX_semantics, a variable of TYPE lmx is a typed pointer), as the translator takes it
+                if: Printer\arena_name_word\equals(state\arena word "lmx") != 0
+                    return: Builder\arena_type_count\pointers(state\arena Types\arena_to_ref_lmx\structure(state\arena) 1U 0)
                 status :int 0
                 read :@KernelLmx Walk\state_view_to_ref_lmx\classify(walking word @status 0 0 Walk\state_head_to_ref_lmx\base(walking word))
                 if: status != 0
@@ -1306,7 +1319,7 @@ immutable:
                     state\thrown := Names\arena_slot\lookup(arena failure)
                     return: Interpreter\flows\leaving
                 if: word != 0 && Printer\arena_place\field(arena slot) = Printer\field\record && Types\arena_spelling\system(arena word) != 0
-                    if: Interpreter\state_type_to_ref_lmx\element(state Records\value\type_of((cast: (@byte) slot@))) != 0
+                    if: Builder\arena_slot_to_int\dense_group(arena slot) != 0
                         return: blocked()
                 what :int Builder\list_place_to_int\cell(state\list slot)
                 if: what = Builder\cells\declaration
@@ -1786,6 +1799,15 @@ immutable:
                     if: single != Interpreter\flows\next
                         return: single
                     found :@@ Interpreter\state_name_to_ref_ref\visible(state Names\arena_slot\lookup(arena slot))
+                    # a bare `success` that no place of the method has is the running Thread's own cell (book :3055), as the translator writes it: the Thread is the one
+                    # whose turn runs
+                    if: found = 0 && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena slot) "success") != 0
+                        running_fields :@ThreadFields Thread\item_to_ref_ThreadFields\fields(Thread\ref_lmx\current())
+                        if: running_fields != 0
+                            state\target := (cast: (@byte) running_fields\success)
+                            state\aimed_type := Interpreter\state_word_to_ref_lmx\typed(state Names\arena_bytes_count\intern(arena "int" 3U))
+                            state\aimed_at := 0
+                            return: Interpreter\flows\next
                     if: found = 0
                         return: Interpreter\state_rule_to_int\refuse(state "a write to what is no place of an activation is not interpreted yet")
                     state\target := (cast: (@byte) found@)
@@ -2127,6 +2149,11 @@ immutable:
                     return: Interpreter\flows\returned
                 if: Interpreter\state_type_to_int\pointered(state result\type) != 0
                     return: Interpreter\state_rule_to_int\refuse(state "a write into a place of this TYPE is not interpreted yet")
+                # a floating result takes an exact literal, an integer or a floating value, as a floating place does
+                if: Interpreter\state_type_to_int\floating(state type) != 0
+                    if: Interpreter\state_value_type_to_int\placed(state result type) = 0
+                        return: Interpreter\state_rule_to_int\refuse(state "a value of this TYPE into a floating place is not interpreted yet")
+                    return: Interpreter\flows\returned
                 if: result\floating != 0 && Interpreter\state_value_type_to_int\whole(state result type) = 0
                     return: Interpreter\state_rule_to_int\refuse(state "a floating value returned where an integer is due is not interpreted yet")
                 ulonglong: bits := Static\arena_type_negative_magnitude_to_ulonglong\bits(state\arena type result\negative result\magnitude)

@@ -1,0 +1,58 @@
+include: "<stddef.h>"
+
+# THE TEXT DOOR, the input (kernel/door.lm2): lines into documents and documents into the queue, with no lane and no real input: the block that the lane reads into is filled by the case. A CR LF is a LF, a comment and
+# an empty line between documents are passed over, an `end:` of another name is a line of the block, a line that begins no block is a document by itself, and what the end of the input cuts short is given too
+DoorInputCheck:
+    import: @layout
+    next:
+        input :@DoorInput
+        due :@char
+        return: int
+        # 0 where the next document of the queue is due
+        document:
+            old :@DoorDocument input\first
+            come :@DoorDocument (cast: (@DoorDocument) Memory\cell\acquire(@(old\next)))
+            if: come = 0
+                return: (cast: (int) (due != 0))
+            input\first := come
+            Memory\address\free(old)
+            if: due = 0 || come\count != Memory\text\measure(due) || Memory\left_right_count\compare(come\text due come\count) != 0
+                Platform\text\line("door_input: FAIL another document:")
+                Platform\text_count\line(come\text come\count)
+                return: 1
+            return: 0
+    ---
+    return: int
+    run:
+        input :@DoorInput (cast: (@DoorInput) Memory\count_size\allocate(1U sizeof(DoorInput)))
+        empty :@DoorDocument (cast: (@DoorDocument) Memory\count_size\allocate(1U sizeof(DoorDocument)))
+        text :@char "\n# a comment\na:\r\n    return: int\r\nend: a\r\nstray\nb:\n    c:\n    end: c\nend: c\n\nend: b  \ncut:\n    x\n"
+        count :size_t Memory\text\measure(text)
+        block :@char (cast: (@char) Memory\count_size\allocate(4096U 1U))
+        if: input = 0 || empty = 0 || block = 0
+            return: 1
+        Memory\destination_source_count\copy(block text count)
+        input\first := empty
+        input\last := empty
+        input\block := block
+        input\held := count
+        # as many lines as the block holds, so that the real input is never asked
+        while: input\from < input\held
+            size :size_t 0U
+            line :@char Door\input_out_to_ref_char\line(input @size)
+            if: line = 0 || Door\input_line_count_to_int\taken(input line size) != 0
+                return: 2
+            Memory\address\free(line)
+        if: DoorInputCheck\next\document(input "a:\n    return: int\nend: a\n") != 0
+            return: 3
+        if: DoorInputCheck\next\document(input "stray\n") != 0
+            return: 4
+        if: DoorInputCheck\next\document(input "b:\n    c:\n    end: c\nend: c\n\nend: b  \n") != 0
+            return: 5
+        if: DoorInputCheck\next\document(input 0) != 0
+            return: 6
+        if: Door\input_to_int\handed(input) != 0 || DoorInputCheck\next\document(input "cut:\n    x\n") != 0
+            return: 7
+        Platform\text\line("door_input: PASS")
+        return: 0
+end: DoorInputCheck

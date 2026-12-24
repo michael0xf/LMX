@@ -119,7 +119,7 @@ immutable:
             count :@size_t
             return: @ExpressionSign
             # the table of the signs of the language, for the reader that has no walk of Binding to ask: the words, uses, priorities, directions and thresholds of the rows of
-            # Expression binding_to_ref_walk make (the kind, which only the typing of Expression reads, stays 0); the count is given back; 0 where memory is short
+            # Expression binding_to_ref_walk make, the kind of each with it; the count is given back; 0 where memory is short
             table:
                 # the rows are counted first (with no table), then written into a table of exactly that number
                 count@ := 0U
@@ -142,42 +142,209 @@ immutable:
             # every row of the language, into signs, or counted only where signs is 0: 0, or 1 where memory is short
             all:
                 refused :int 0
-                refused := refused + Operations\arena_signs_count_text_uses_priority_rightward_threshold_to_int\rows(arena signs count ":= .: += -= *= /= %= <<= >>= &= |= ^= **= ::" Operand\uses\infix 10 1 0)
-                refused := refused + Operations\arena_signs_count_text_uses_priority_rightward_threshold_to_int\rows(arena signs count "?:" Operand\uses\infix 15 1 0)
-                refused := refused + Operations\arena_signs_count_text_uses_priority_rightward_threshold_to_int\rows(arena signs count ":" 0 15 0 0)
-                refused := refused + Operations\arena_signs_count_text_uses_priority_rightward_threshold_to_int\rows(arena signs count "||" Operand\uses\infix 20 0 0)
-                refused := refused + Operations\arena_signs_count_text_uses_priority_rightward_threshold_to_int\rows(arena signs count "&&" Operand\uses\infix 30 0 0)
-                refused := refused + Operations\arena_signs_count_text_uses_priority_rightward_threshold_to_int\rows(arena signs count "|" Operand\uses\infix 40 0 0)
-                refused := refused + Operations\arena_signs_count_text_uses_priority_rightward_threshold_to_int\rows(arena signs count "^" Operand\uses\infix 50 0 0)
-                refused := refused + Operations\arena_signs_count_text_uses_priority_rightward_threshold_to_int\rows(arena signs count "&" Operand\uses\infix 60 0 0)
-                refused := refused + Operations\arena_signs_count_text_uses_priority_rightward_threshold_to_int\rows(arena signs count "= !=" Operand\uses\infix 70 0 0)
-                refused := refused + Operations\arena_signs_count_text_uses_priority_rightward_threshold_to_int\rows(arena signs count "< <= > >=" Operand\uses\infix 80 0 0)
-                refused := refused + Operations\arena_signs_count_text_uses_priority_rightward_threshold_to_int\rows(arena signs count "<< >>" Operand\uses\infix 90 0 0)
-                refused := refused + Operations\arena_signs_count_text_uses_priority_rightward_threshold_to_int\rows(arena signs count "->" Operand\uses\infix 100 0 0)
-                refused := refused + Operations\arena_signs_count_text_uses_priority_rightward_threshold_to_int\rows(arena signs count "+ -" Operand\uses\infix | Operand\uses\prefix 100 0 130)
-                refused := refused + Operations\arena_signs_count_text_uses_priority_rightward_threshold_to_int\rows(arena signs count "* / %" Operand\uses\infix 110 0 0)
-                refused := refused + Operations\arena_signs_count_text_uses_priority_rightward_threshold_to_int\rows(arena signs count "**" Operand\uses\infix 131 1 0)
-                refused := refused + Operations\arena_signs_count_text_uses_priority_rightward_threshold_to_int\rows(arena signs count "~" Operand\uses\prefix 0 0 130)
-                refused := refused + Operations\arena_signs_count_text_uses_priority_rightward_threshold_to_int\rows(arena signs count "!" Operand\uses\prefix 0 0 140)
-                refused := refused + Operations\arena_signs_count_text_uses_priority_rightward_threshold_to_int\rows(arena signs count "@" Operand\uses\prefix 155 0 160)
-                refused := refused + Operations\arena_signs_count_text_uses_priority_rightward_threshold_to_int\rows(arena signs count "\\" Operand\uses\infix | Operand\uses\prefix 150 0 140)
-                refused := refused + Operations\arena_signs_count_text_uses_priority_rightward_threshold_to_int\rows(arena signs count "++ --" Operand\uses\prefix 150 0 140)
+                refused := refused + Operations\arena_signs_count_text_uses_priority_rightward_threshold_to_int\rows(arena signs count ":= .: += -= *= /= %= <<= >>= &= |= ^= **=" Operand\uses\infix 10 1 0 Operations\kinds\assignment)
+                refused := refused + Operations\arena_signs_count_text_uses_priority_rightward_threshold_to_int\rows(arena signs count "::" Operand\uses\infix 10 1 0 Operations\kinds\other)
+                refused := refused + Operations\arena_signs_count_text_uses_priority_rightward_threshold_to_int\rows(arena signs count "?:" Operand\uses\infix 15 1 0 Operations\kinds\other)
+                refused := refused + Operations\arena_signs_count_text_uses_priority_rightward_threshold_to_int\rows(arena signs count ":" 0 15 0 0 Operations\kinds\other)
+                refused := refused + Operations\arena_signs_count_text_uses_priority_rightward_threshold_to_int\rows(arena signs count "||" Operand\uses\infix 20 0 0 Operations\kinds\logical)
+                refused := refused + Operations\arena_signs_count_text_uses_priority_rightward_threshold_to_int\rows(arena signs count "&&" Operand\uses\infix 30 0 0 Operations\kinds\logical)
+                refused := refused + Operations\arena_signs_count_text_uses_priority_rightward_threshold_to_int\rows(arena signs count "|" Operand\uses\infix 40 0 0 Operations\kinds\bitwise)
+                refused := refused + Operations\arena_signs_count_text_uses_priority_rightward_threshold_to_int\rows(arena signs count "^" Operand\uses\infix 50 0 0 Operations\kinds\bitwise)
+                refused := refused + Operations\arena_signs_count_text_uses_priority_rightward_threshold_to_int\rows(arena signs count "&" Operand\uses\infix 60 0 0 Operations\kinds\bitwise)
+                refused := refused + Operations\arena_signs_count_text_uses_priority_rightward_threshold_to_int\rows(arena signs count "= !=" Operand\uses\infix 70 0 0 Operations\kinds\comparison)
+                refused := refused + Operations\arena_signs_count_text_uses_priority_rightward_threshold_to_int\rows(arena signs count "< <= > >=" Operand\uses\infix 80 0 0 Operations\kinds\comparison)
+                refused := refused + Operations\arena_signs_count_text_uses_priority_rightward_threshold_to_int\rows(arena signs count "<< >>" Operand\uses\infix 90 0 0 Operations\kinds\shift)
+                refused := refused + Operations\arena_signs_count_text_uses_priority_rightward_threshold_to_int\rows(arena signs count "->" Operand\uses\infix 100 0 0 Operations\kinds\other)
+                refused := refused + Operations\arena_signs_count_text_uses_priority_rightward_threshold_to_int\rows(arena signs count "+ -" Operand\uses\infix | Operand\uses\prefix 100 0 130 Operations\kinds\arithmetic)
+                refused := refused + Operations\arena_signs_count_text_uses_priority_rightward_threshold_to_int\rows(arena signs count "* / %" Operand\uses\infix 110 0 0 Operations\kinds\arithmetic)
+                refused := refused + Operations\arena_signs_count_text_uses_priority_rightward_threshold_to_int\rows(arena signs count "**" Operand\uses\infix 131 1 0 Operations\kinds\other)
+                refused := refused + Operations\arena_signs_count_text_uses_priority_rightward_threshold_to_int\rows(arena signs count "~" Operand\uses\prefix 0 0 130 Operations\kinds\bitwise)
+                refused := refused + Operations\arena_signs_count_text_uses_priority_rightward_threshold_to_int\rows(arena signs count "!" Operand\uses\prefix 0 0 140 Operations\kinds\logical)
+                refused := refused + Operations\arena_signs_count_text_uses_priority_rightward_threshold_to_int\rows(arena signs count "@" Operand\uses\prefix 155 0 160 Operations\kinds\address)
+                refused := refused + Operations\arena_signs_count_text_uses_priority_rightward_threshold_to_int\rows(arena signs count "\\" Operand\uses\infix | Operand\uses\prefix 150 0 140 Operations\kinds\step)
+                refused := refused + Operations\arena_signs_count_text_uses_priority_rightward_threshold_to_int\rows(arena signs count "++ --" Operand\uses\prefix 150 0 140 Operations\kinds\increment)
                 # the matrix operator `[op]` is the operator op of the common namespace (docs/spec/TENSOR_EXPRESSIONS.md 5.0: «Матричный оператор — обычный оператор LMX»),
                 # so its row is the row of op: `[*]`, `[/]`, `[%]` as `*`; `[+]` and `[-]` as `+ -` (prefix `[-]A`); `[**]` as `**` (LMX_grammar 5.7)
-                refused := refused + Operations\arena_signs_count_text_uses_priority_rightward_threshold_to_int\rows(arena signs count "[*] [/] [%]" Operand\uses\infix 110 0 0)
-                refused := refused + Operations\arena_signs_count_text_uses_priority_rightward_threshold_to_int\rows(arena signs count "[+] [-]" Operand\uses\infix | Operand\uses\prefix 100 0 130)
-                refused := refused + Operations\arena_signs_count_text_uses_priority_rightward_threshold_to_int\rows(arena signs count "[**]" Operand\uses\infix 131 1 0)
+                refused := refused + Operations\arena_signs_count_text_uses_priority_rightward_threshold_to_int\rows(arena signs count "[*] [/] [%]" Operand\uses\infix 110 0 0 0)
+                refused := refused + Operations\arena_signs_count_text_uses_priority_rightward_threshold_to_int\rows(arena signs count "[+] [-]" Operand\uses\infix | Operand\uses\prefix 100 0 130 0)
+                refused := refused + Operations\arena_signs_count_text_uses_priority_rightward_threshold_to_int\rows(arena signs count "[**]" Operand\uses\infix 131 1 0 0)
                 return: refused != 0
+        ---
+        arena_name_kind_use_left_right_answer_to_int:
+            arena :@KernelArena
+            name :@KernelLmx
+            kind :int
+            use :int
+            @KernelLmx: left right
+            answer :@OperationAnswer
+            return: int
+            # THE ONE QUESTION ABOUT AN OPERATION (dev/k3-work/texts/forms/OPERATION-QUESTION.md; step 2: the walk's rule as it was): the sign (its name and the kind of its row), the use as
+            # Operations list_node_to_int usage numbers it (1 two-sided, 2 before, 3 after, 4 the conditional) and the TYPEs of the operands (one of one operand in left) give the TYPE of the
+            # result and the rule in words. It reads no graph, no slot and no value. 0 answered; 1 refused by a rule; 2 a form that is not written yet. The result is 0 where there is none
+            typed:
+                answer\result := 0
+                answer\rule := 0
+                if: use = 1
+                    return: infix()
+                if: use = 2
+                    return: prefixed()
+                if: use = 3
+                    return: suffixed()
+                return: conditional()
+            # the TYPE of an operation of two operands whose operands have the TYPEs left and right, as Typing gives it (walk_number_closed_to_int infix) where C allows the operands: an assignment is what its
+            # left side is, a comparison or a logical operation an int, and the others (C99 6.5.5 to 6.5.7 and 6.5.10 to 6.5.12): `%`, a shift and `& | ^` take integers only, `* /` numbers, `+` two numbers or a
+            # pointer and an integer, `-` two numbers, a pointer and an integer or two pointers to one TYPE; the usual arithmetic conversions of the promoted operands give the TYPE of a number, and the pointer
+            # of a pointer moved by an integer, a ptrdiff_t for two pointers. An operand that C does not allow gives none, and the text of the operation is refused
+            infix:
+                if: Walk\lmx_text_to_int\among(name ":=") = 0 && (Types\arena_type_to_int\decimal_cell(arena left) != 0 || Types\arena_type_to_int\decimal_cell(arena right) != 0)
+                    answer\rule := "no row for this sign and these TYPEs: decimal"
+                    return: 2
+                if: kind = Operations\kinds\assignment
+                    answer\rule := "an assignment is what its left side is"
+                    answer\result := left
+                    return: 0
+                if: kind = Operations\kinds\logical
+                    if: Walk\arena_left_right_to_int\scalars(arena left right) = 0
+                        answer\rule := "the operands of && and || have scalar TYPEs (C99 6.5.13, 6.5.14)"
+                        return: 1
+                    answer\rule := "a logical operation is an int"
+                    answer\result := Types\arena_to_ref_lmx\integer(arena)
+                    return: 0
+                if: kind = Operations\kinds\comparison
+                    if: Walk\arena_left_right_to_int\comparable(arena left right) = 0
+                        answer\rule := "the operands of a comparison are two numbers or two pointers to one TYPE; two links by = and !=; a pointer and an integer as written too (LMX_semantics: contextual literal conversion; C99 6.5.8, 6.5.9)"
+                        return: 1
+                    answer\rule := "a comparison is an int"
+                    answer\result := Types\arena_to_ref_lmx\integer(arena)
+                    return: 0
+                if: kind = Operations\kinds\shift
+                    if: Walk\arena_type_to_int\integral(arena left) = 0 || Walk\arena_type_to_int\integral(arena right) = 0
+                        answer\rule := "the operands of a shift have integer TYPEs (C99 6.5.7)"
+                        return: 1
+                    answer\rule := "a shift is the promotion of its left side"
+                    answer\result := Walk\arena_type_to_ref_lmx\promoted(arena left)
+                    return: 0
+                if: kind != Operations\kinds\arithmetic && kind != Operations\kinds\bitwise
+                    answer\rule := "a sign that is no arithmetic or bitwise operation has no TYPE"
+                    return: 1
+                if: kind = Operations\kinds\bitwise || Walk\lmx_text_to_int\among(name "%") != 0
+                    if: Walk\arena_type_to_int\integral(arena left) = 0 || Walk\arena_type_to_int\integral(arena right) = 0
+                        answer\rule := "the operands of % and of & ^ | have integer TYPEs (C99 6.5.5, 6.5.10 to 6.5.12)"
+                        return: 1
+                plus :int Walk\lmx_text_to_int\among(name "+")
+                minus :int Walk\lmx_text_to_int\among(name "-")
+                moved :int Walk\arena_type_to_int\pointer(arena left)
+                moves :int Walk\arena_type_to_int\pointer(arena right)
+                if: moved != 0 || moves != 0
+                    if: plus = 0 && minus = 0
+                        answer\rule := "the operands of this sign are numbers, not pointers (C99 6.5.5)"
+                        return: 1
+                    if: moved != 0 && moves = 0 && Walk\arena_type_to_int\integral(arena right) != 0
+                        answer\rule := "a pointer is moved by an integer: the TYPE of the pointer"
+                        answer\result := left
+                        return: 0
+                    if: moved = 0 && moves != 0 && plus != 0 && Walk\arena_type_to_int\integral(arena left) != 0
+                        answer\rule := "an integer moves a pointer: the TYPE of the pointer"
+                        answer\result := right
+                        return: 0
+                    if: moved != 0 && moves != 0 && minus != 0 && Admission\arena_left_right_to_int\same(arena Walk\arena_type_to_ref_lmx\target(arena left) Walk\arena_type_to_ref_lmx\target(arena right)) != 0
+                        answer\rule := "two pointers to one TYPE are told apart by a ptrdiff_t (C99 6.5.6)"
+                        answer\result := Literal\arena_spelled\system(arena "ptrdiff_t")
+                        return: 0
+                    answer\rule := "a pointer is moved by an integer only, and two pointers are told apart only where they point to one TYPE (C99 6.5.6)"
+                    return: 1
+                if: Walk\arena_type_to_int\number(arena left) = 0 || Walk\arena_type_to_int\number(arena right) = 0
+                    answer\rule := "the operands of an arithmetic sign are numbers (C99 6.5.5, 6.5.6)"
+                    return: 1
+                answer\rule := "any other operation of C is what the usual arithmetic conversions make of its promoted arguments"
+                answer\result := Static\arena_left_right_to_ref_lmx\arithmetic(arena Walk\arena_type_to_ref_lmx\promoted(arena left) Walk\arena_type_to_ref_lmx\promoted(arena right))
+                return: 0
+            # the TYPE of an operation of one operand whose sign is of the kind `kind` and whose operand has the TYPE held, as Typing gives it (walk_number_closed_to_int prefix) where C allows the operand
+            # (C99 6.5.3.3): a logical negation of a scalar is an int, an address a pointer to what it takes, an increment what it increments, a complement of an integer and a sign of a number the promotion
+            # of the operand; the operand that C does not allow gives none, and the text of the operation is refused
+            prefixed:
+                if: left = 0
+                    answer\rule := "an operand that has no TYPE gives the operation none"
+                    return: 1
+                if: kind != Operations\kinds\address && Types\arena_type_to_int\decimal_cell(arena left) != 0
+                    answer\rule := "no row for this sign and these TYPEs: decimal"
+                    return: 2
+                if: kind = Operations\kinds\logical
+                    if: Walk\arena_type_to_int\number(arena left) = 0 && Walk\arena_type_to_int\pointer(arena left) = 0
+                        answer\rule := "the operand of ! has a scalar TYPE (C99 6.5.3.3)"
+                        return: 1
+                    answer\rule := "a logical negation is an int"
+                    answer\result := Types\arena_to_ref_lmx\integer(arena)
+                    return: 0
+                if: kind = Operations\kinds\address
+                    answer\rule := "an address is a pointer to what it takes"
+                    answer\result := Walk\arena_type_to_ref_lmx\pointered(arena left)
+                    return: 0
+                if: kind = Operations\kinds\increment
+                    if: Walk\arena_type_to_int\number(arena left) = 0 && Walk\arena_type_to_int\pointer(arena left) = 0
+                        answer\rule := "the operand of ++ and -- has a real or a pointer TYPE (C99 6.5.3.1)"
+                        return: 1
+                    answer\rule := "an increment is of what it increments"
+                    answer\result := left
+                    return: 0
+                if: kind = Operations\kinds\bitwise
+                    if: Walk\arena_type_to_int\integral(arena left) = 0
+                        answer\rule := "the operand of ~ has an integer TYPE (C99 6.5.3.3)"
+                        return: 1
+                if: kind != Operations\kinds\bitwise && Walk\arena_type_to_int\number(arena left) = 0
+                    answer\rule := "the operand of a unary + or - has an arithmetic TYPE (C99 6.5.3.3)"
+                    return: 1
+                answer\rule := "a sign or a complement is the promotion of its operand"
+                answer\result := Walk\arena_type_to_ref_lmx\promoted(arena left)
+                return: 0
+            # an operation of one operand after it: the dereference is what the pointer points to, an increment is what it increments
+            suffixed:
+                if: kind = Operations\kinds\address
+                    answer\rule := "a dereference is what the pointer points to"
+                    answer\result := Walk\arena_type_to_ref_lmx\target(arena left)
+                    return: 0
+                if: Types\arena_type_to_int\decimal_cell(arena left) != 0
+                    answer\rule := "no row for this sign and these TYPEs: decimal"
+                    return: 2
+                if: left != 0 && Walk\arena_type_to_int\number(arena left) = 0 && Walk\arena_type_to_int\pointer(arena left) = 0
+                    answer\rule := "the operand of ++ and -- has a real or a pointer TYPE (C99 6.5.2.4)"
+                    return: 1
+                answer\rule := "an increment is of what it increments"
+                answer\result := left
+                return: 0
+            # the TYPE of a conditional, whose branches have the TYPEs left and right: that of both where their fields are one TYPE (Admission: uint and uint32_t are one, a pointer to either is a pointer to
+            # one), the usual arithmetic conversions of the two where both are numbers, none otherwise
+            conditional:
+                if: left != 0 && right != 0 && Admission\arena_left_right_to_int\same(arena left right) != 0
+                    answer\rule := "a conditional is of the TYPE both branches have"
+                    answer\result := left
+                    return: 0
+                if: Types\arena_type_to_int\decimal_cell(arena left) != 0 || Types\arena_type_to_int\decimal_cell(arena right) != 0
+                    answer\rule := "no common TYPE in the table: decimal"
+                    return: 2
+                if: Walk\arena_type_to_int\number(arena left) != 0 && Walk\arena_type_to_int\number(arena right) != 0
+                    answer\rule := "a conditional of two numbers is what the usual arithmetic conversions make of them"
+                    answer\result := Static\arena_left_right_to_ref_lmx\arithmetic(arena Walk\arena_type_to_ref_lmx\promoted(arena left) Walk\arena_type_to_ref_lmx\promoted(arena right))
+                    return: 0
+                if: Walk\arena_type_to_int\pointer(arena left) != 0 && Walk\arena_type_to_int\pointer(arena right) != 0 && (Walk\arena_type_to_ref_lmx\target(arena left) = 0 || Walk\arena_type_to_ref_lmx\target(arena right) = 0)
+                    answer\rule := "a pointer and a bare @ make a conditional of the bare @ (C99 6.5.15)"
+                    if: Walk\arena_type_to_ref_lmx\target(arena left) = 0
+                        answer\result := left
+                        return: 0
+                    answer\result := right
+                    return: 0
+                answer\rule := "a conditional whose branches differ and are not both numbers has no TYPE of its own"
+                return: 1
         ---
         arena_signs_count_text_uses_priority_rightward_threshold_to_int:
             arena :@KernelArena
             signs :@ExpressionSign
             count :@size_t
             text :@char
-            int: uses priority rightward threshold
+            int: uses priority rightward threshold kind
             return: int
-            # the rows for the words of `text`, separated by one space, each with the uses, the priority, the direction and the threshold given (the suffix use of a sign that
-            # has one is added): 0, or 1 where memory is short
+            # the rows for the words of `text`, separated by one space, each with the uses, the priority, the direction, the threshold and the kind (Operations kinds: what
+            # its TYPE is made of; 0 where the walk gives it none) given (the suffix use of a sign that has one is added): 0, or 1 where memory is short
             rows:
                 at :size_t 0U
                 while: text[at] != 0
@@ -196,7 +363,7 @@ immutable:
                         row\priority := priority
                         row\rightward := rightward
                         row\threshold := threshold
-                        row\kind := 0
+                        row\kind := kind
                     count@ := count@ + 1U
                     at := end
                     if: text[at] = ' '

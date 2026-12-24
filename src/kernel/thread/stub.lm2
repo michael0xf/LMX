@@ -60,6 +60,21 @@ immutable:
                     Platform\ms\milliseconds(1U)
                 return: 1
         ---
+        # AFTER A TURN THAT `sys.endturn()` ENDED (THREAD-OF-A-PROGRAM, slice 2; fable_pc, 23 December): 1 where the root gets its next turn, at the entry (book
+        # 17.7); 0 where it stops: `success` is set (15.9, the exit is 0) or `running` is 0. A turn that was lent is run first
+        again:
+            thread :@KernelLmx
+            return: int
+            turn:
+                if: Stub\another\turn(thread) != 0
+                    return: 1
+                fields :@ThreadFields Thread\item_to_ref_ThreadFields\fields(thread)
+                if: fields = 0 || Memory\flag\load(fields\success) != 0 || Thread\item_to_int\running(thread) = 0
+                    return: 0
+                # «на endturn он засыпает но не на долго» (the author, 17 December: LMX_blog/2026-12-17-waiting-endturn-short-sleep-no-wake.md): look and sleep shortly
+                Platform\ms\milliseconds(1U)
+                return: 1
+        ---
         finish:
             thread :@KernelLmx
             result :int
@@ -74,6 +89,10 @@ immutable:
                 if: arena = 0
                     return: result
                 canonical :@KernelArena Types\arena_to_ref_KernelArena\canonical(arena)
+                # the Threads the root still holds are stopped and settled before the arenas they stand in go
+                if: Settle\item_arena_deadline\one_level(thread arena Clock\size_t\now() + 10000U) != 0 || ThreadMail\arena_item\close(arena thread) != 0
+                    Platform\text\line("the program ends with a Thread of its own still at work: its memory is not given back")
+                    return: result
                 Ownership\arena\release(arena)
                 if: canonical != 0
                     Ownership\arena\release(canonical)
@@ -200,7 +219,9 @@ immutable:
                     Ownership\arena\release(arena)
                     Ownership\arena\release(canonical)
                     return: 0
-                thread :@KernelLmx Message\arena_graph\thread(arena root)
+                # THE ROOT IS AN ORDINARY THREAD (THREAD-OF-A-PROGRAM-20261223.md, slice 2): made by the method that makes every Thread, with its box, its schedule and
+                # its Thread.children, so a turn of it may be lent, letters may come to it and finish settles what it started
+                thread :@KernelLmx Thread\arena_graph_limit\create(arena root 3600000U)
                 # the launch record: the arguments of the program and its environment
                 record :@KernelLmx RuntimeRecords\arena_parent_count\create_shape(arena 0 sizeof(ExecutorSettingsFields) / sizeof(@))
                 @KernelLmx:
@@ -215,12 +236,10 @@ immutable:
                 # and the root code asks the Thread for it (tool-program.lm2). The bare Thread has an empty slot, and so answered no arena:
                 # the Thread of the first build gets one record of a schedule that holds the arena, and nothing more of the schedule (no
                 # mailbox, no manager, no clock); the limit stands for the one nobody reads (generation 2, 20 December)
-                slot :@KernelLmx Schedule\arena_owner_limit\create(arena thread 3600000U)
-                if: fields = 0 || slot = 0
+                if: fields = 0
                     Ownership\arena\release(arena)
                     Ownership\arena\release(canonical)
                     return: 0
-                fields\slot[0] := slot
                 # one entry of the record for each argument of the program
                 slots :@@ (cast: (@@) arguments\storage)
                 index :int 0

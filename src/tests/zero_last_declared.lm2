@@ -1,0 +1,9 @@
+include: "<stddef.h>"
+
+# expect: 0 (a zero extent gives zero elements at once: no multiplication, the product is not tested)
+LimZeroLast:
+    import: @layout
+    return: int
+    run:
+        a :[1099511627776][1099511627776][0]int
+        return: 0

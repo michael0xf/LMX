@@ -1,6 +1,17 @@
 immutable:
     Turn:
         import: @layout
+        # THE CELL `success` OF THE RUNNING THREAD: the place a program writes by the bare name (book: «user `success := 1`», html/LMX_semantics :3055), where no
+        # declaration of that name is nearer
+        current_to_ref_int:
+            return: @int
+            success:
+                thread :@KernelLmx Thread\ref_lmx\current()
+                fields :@ThreadFields Thread\item_to_ref_ThreadFields\fields(thread)
+                if: fields = 0
+                    return: 0
+                return: fields\success
+        ---
         item_now_body_status:
             item :@KernelLmx
             now :ulong
@@ -33,6 +44,8 @@ immutable:
                     if: Child\parent\droppable(item) != 0
                         return: 1
                     Post\box_to_int\discard(mail)
+                    if: arena != 0
+                        Exchange\arena_item_success\boundary(arena item 0)
                     if: Child\parent\discard(item) != 0
                         return: 1
                     ---
@@ -45,6 +58,9 @@ immutable:
                         return: 1
                     Post\box_to_int\publish(mail)
                     Child\parent_arena\commit(item arena)
+                    # the letters that carry calls, each on its own arena: they go last, for a recipient may answer at once
+                    if: arena != 0
+                        Exchange\arena_item_success\boundary(arena item 1)
                     ---
                 if: (fields\parent)@ != 0
                     mark :size_t Memory\counter\load(fields\alive)

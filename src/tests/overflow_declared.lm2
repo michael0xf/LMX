@@ -1,0 +1,9 @@
+include: "<stddef.h>"
+
+# expect: refused 11 (the product 2^80 exceeds SIZE_MAX / sizeof(int), tested before the multiplication)
+LimOverflow:
+    import: @layout
+    return: int
+    run:
+        a :[1099511627776][1099511627776]int
+        return: 0

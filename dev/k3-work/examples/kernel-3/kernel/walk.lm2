@@ -4131,6 +4131,18 @@ immutable:
                     if: LowerOut\text_word_to_int\add(text "lmw_") != 0
                         return: 1
                     if: Records\value\type_of((cast: (@byte) state\auto_type)) = Types\arena_to_ref_lmx\meta(arena)
+                        pointed_type :@KernelLmx state\auto_type
+                        if: Walk\arena_type_to_int\pointer(arena pointed_type) != 0
+                            while: pointed_type != 0 && Walk\arena_type_to_int\pointer(arena pointed_type) != 0
+                                if: LowerOut\text_word_to_int\add(text "ptr_") != 0
+                                    return: 1
+                                pointed_type := Walk\arena_type_to_ref_lmx\target(arena pointed_type)
+                            pointed_name :@KernelLmx 0
+                            if: pointed_type != 0 && (cast: (@KernelTypeFields) pointed_type\storage)\family = Types\arena_to_ref_lmx\structure(arena)
+                                pointed_name := Names\arena_address\lookup(arena (cast: (@) (cast: (@KernelLmx) ((cast: (@KernelTypeFields) pointed_type\storage)\target)@)))
+                            if: pointed_name = 0 || LowerOut\text_lmx_to_int\add(text pointed_name) != 0 || LowerOut\text_char_to_int\put(text '_') != 0
+                                return: 1
+                            return: 0
                         named_fields :@KernelTypeFields (cast: (@KernelTypeFields) state\auto_type\storage)
                         element :@KernelLmx (cast: (@KernelLmx) (named_fields\target)@)
                         shape :@KernelLmx (cast: (@KernelLmx) (named_fields\axes)@)
@@ -10791,19 +10803,9 @@ immutable:
                         return: taken
                     listed_fields :@KernelTypeFields (cast: (@KernelTypeFields) Types\arena_to_ref_lmx\characters(arena)\storage)
                     return: Types\arena_element_axes\intern(arena element (cast: (@KernelLmx) (listed_fields\axes)@))
-                # a pointer to a Structure of the source is the address of its header in the C of the unit
+                # a pointer to a Structure of the source is bound as the TYPE itself, so that what is given back as T is a pointer of that Structure
                 if: depth != 0U && (cast: (@KernelTypeFields) taken\storage)\family = Types\arena_to_ref_lmx\structure(arena)
-                    held_header :@LowerText LowerOut\to_ref_text\new()
-                    if: held_header = 0
-                        return: 0
-                    above :size_t 1U
-                    while: above < depth
-                        LowerOut\text_char_to_int\put(held_header '@')
-                        above := above + 1U
-                    LowerOut\text_word_to_int\add(held_header "@KernelLmx")
-                    header_word :@KernelLmx Names\arena_bytes_count\intern(arena held_header\bytes held_header\used)
-                    LowerOut\text_to_int\release(held_header)
-                    return: header_word
+                    return: group
                 word :@KernelLmx Types\arena_type_to_ref_lmx\system_name(arena taken)
                 if: word = 0 || Printer\arena_name_word\equals(arena word "real") != 0 || Printer\arena_name_word\equals(arena word "bigint") != 0
                     return: 0

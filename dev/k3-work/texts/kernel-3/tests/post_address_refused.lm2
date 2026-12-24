@@ -1,0 +1,70 @@
+# AN ADDRESS OF THIS THREAD IS NOTHING IN ANOTHER: `@v` as an actual of a `post:` is refused, 11
+AddressTaker:
+    first:
+        name :@char
+        more :int
+        return: int
+        of:
+            return: name@ + more
+    same:
+        one :@
+        other :@
+        return: int
+        as:
+            return: one = other
+AddressSeen:
+    sum :int 0
+    calls :int 0
+    lost :int 0
+    take:
+        value :int
+        accept:
+            AddressSeen\sum := AddressSeen\sum * 1000 + value
+            AddressSeen\calls := AddressSeen\calls + 1
+    why:
+        asked :@
+        name :@char
+        who :@
+        told:
+            if: asked = who
+                AddressSeen\lost := name@
+PostAddress:
+    import: @layout
+    turns :int 0
+    return: int
+    turn:
+        PostAddress\turns := PostAddress\turns + 1
+        if: PostAddress\turns > 2000
+            return: 9
+        if: PostAddress\turns = 1
+            v :char 7
+            worker :@KernelLmx sys.thread(@AddressTaker)
+            post:
+                ask:
+                    worker\first\of(@v, 10)
+                answer:
+                    AddressSeen\take\accept
+            post:
+                ask:
+                    worker\first\of(more := 20, name := "")
+                answer:
+                    AddressSeen\take\accept
+            post:
+                ask:
+                    worker\same\as(worker, worker)
+                answer:
+                    AddressSeen\take\accept
+            post:
+                ask:
+                    worker\first\nobody("xyz", worker)
+                undelivered:
+                    AddressSeen\why\told
+        if: AddressSeen\calls < 3 || AddressSeen\lost = 0
+            sys.endturn()
+        # 'a' + 10 = 107; the empty text, its NUL + 20 = 20; 1; and 'x' = 120
+        if: AddressSeen\sum != 107020001
+            return: 2
+        if: AddressSeen\lost != 120
+            return: 3
+        return: 0
+end: PostAddress

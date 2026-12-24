@@ -1,2 +1,5 @@
 # rows of the cases that are not on main yet: the columns of tools/lmx_dev/acceptance_cases.tsv
 post_named	post_named.lm2	PostNamed\turn	0	actuals by name in post: and in its answers
+post_undelivered	post_undelivered.lm2	PostUndelivered\turn	0	undelivered: of a post, with the Thread asked and the formed actuals
+post_values	post_values.lm2	PostValues\turn	0	a letter carries a text by a copy and a Thread by its address
+post_address_refused	post_address_refused.lm2	PostAddress\turn	refused:11	an address of this Thread in a post: is refused

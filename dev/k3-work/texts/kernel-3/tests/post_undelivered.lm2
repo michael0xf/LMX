@@ -1,0 +1,92 @@
+# `undelivered:` OF A POST (html/LMX_semantics 15.11.2: «Original request cannot be delivered | `undelivered` gets its original recipient and already formed arguments»): an ordinary call to the sender itself, the Thread that was asked
+# first, then the actuals as they were formed, whatever became of x since; a handler with no input is called without them. A call that is made ends its wait with no call of the program
+LostCounter:
+    count :int 0
+    add:
+        by :int
+        more :int 0
+        return: int
+        to:
+            \count := \count + by + more
+            return: \count
+    clear:
+        run:
+            \count := 0
+LostSeen:
+    answers :int 0
+    sum :int 0
+    lost :int 0
+    bare :int 0
+    take:
+        value :int
+        accept:
+            LostSeen\answers := LostSeen\answers + 1
+            LostSeen\sum := LostSeen\sum + value
+    why:
+        asked :@
+        x :int
+        y :int
+        told:
+            if: asked != 0
+                LostSeen\lost := LostSeen\lost * 100 + x * 10 + y
+    event:
+        met:
+            LostSeen\bare := LostSeen\bare + 1
+PostUndelivered:
+    import: @layout
+    turns :int 0
+    return: int
+    turn:
+        PostUndelivered\turns := PostUndelivered\turns + 1
+        if: PostUndelivered\turns > 2000
+            return: 9
+        if: PostUndelivered\turns = 1
+            x :int 4
+            worker :@KernelLmx sys.thread(@LostCounter)
+            # made: the answer comes, nothing is lost
+            post:
+                ask:
+                    worker\add\to(x)
+                answer:
+                    LostSeen\take\accept
+                undelivered:
+                    LostSeen\why\told
+            # no such method: refused at the recipient, both handlers are called, the first with 4 and 7
+            post:
+                ask:
+                    worker\add\nobody(x, x + 3)
+                answer:
+                    LostSeen\take\accept
+                undelivered:
+                    LostSeen\why\told
+                    LostSeen\event\met
+            # made, no value and no answer: nothing is called
+            post:
+                ask:
+                    worker\clear\run()
+                undelivered:
+                    LostSeen\event\met
+            # no way to the Thread: a stranger that nobody made
+            canonical :@KernelArena Types\arena_to_ref_KernelArena\canonical(Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current()))
+            own :@KernelArena Message\canonical_chunk_size\open(canonical 4096U)
+            stranger :@KernelLmx Thread\arena_graph_limit\create(own Graph\arena_parent_count\create(own 0 0U) (cast: (ulong) -1))
+            if: stranger = 0
+                return: 1
+            post:
+                ask:
+                    stranger\add\to(x + 1, 8)
+                undelivered:
+                    LostSeen\why\told
+            x := 0
+        arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+        if: LostSeen\answers < 1 || LostSeen\bare < 1 || arena\waits != 0
+            sys.endturn()
+        if: LostSeen\answers != 1 || LostSeen\sum != 4
+            return: 2
+        if: LostSeen\bare != 1
+            return: 3
+        # 47 and 58, in the one order or in the other
+        if: LostSeen\lost != 4758 && LostSeen\lost != 5847
+            return: 4
+        return: 0
+end: PostUndelivered

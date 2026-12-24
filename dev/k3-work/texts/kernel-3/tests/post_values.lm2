@@ -1,0 +1,70 @@
+# WHAT A LETTER CARRIES BESIDE NUMBERS (html/LMX_semantics 15.5: a Message owns an isolated graph; 15.8): a text as written goes by a copy, by its place or by its name; a Thread goes by its address, which is that of the asker itself;
+# and `undelivered:` gets both as they were formed. Arrays and Structures wait for the interpreter's places
+ValueTaker:
+    first:
+        name :@char
+        more :int
+        return: int
+        of:
+            return: name@ + more
+    same:
+        one :@
+        other :@
+        return: int
+        as:
+            return: one = other
+ValueSeen:
+    sum :int 0
+    calls :int 0
+    lost :int 0
+    take:
+        value :int
+        accept:
+            ValueSeen\sum := ValueSeen\sum * 1000 + value
+            ValueSeen\calls := ValueSeen\calls + 1
+    why:
+        asked :@
+        name :@char
+        who :@
+        told:
+            if: asked = who
+                ValueSeen\lost := name@
+PostValues:
+    import: @layout
+    turns :int 0
+    return: int
+    turn:
+        PostValues\turns := PostValues\turns + 1
+        if: PostValues\turns > 2000
+            return: 9
+        if: PostValues\turns = 1
+            worker :@KernelLmx sys.thread(@ValueTaker)
+            post:
+                ask:
+                    worker\first\of("abc", 10)
+                answer:
+                    ValueSeen\take\accept
+            post:
+                ask:
+                    worker\first\of(more := 20, name := "")
+                answer:
+                    ValueSeen\take\accept
+            post:
+                ask:
+                    worker\same\as(worker, worker)
+                answer:
+                    ValueSeen\take\accept
+            post:
+                ask:
+                    worker\first\nobody("xyz", worker)
+                undelivered:
+                    ValueSeen\why\told
+        if: ValueSeen\calls < 3 || ValueSeen\lost = 0
+            sys.endturn()
+        # 'a' + 10 = 107; the empty text, its NUL + 20 = 20; 1; and 'x' = 120
+        if: ValueSeen\sum != 107020001
+            return: 2
+        if: ValueSeen\lost != 120
+            return: 3
+        return: 0
+end: PostValues

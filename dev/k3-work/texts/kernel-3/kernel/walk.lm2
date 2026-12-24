@@ -14976,6 +14976,7 @@ immutable:
                 parts :@@ (cast: (@@) holder\storage)
                 asks :@KernelLmx 0
                 answers :@KernelLmx 0
+                losses :@KernelLmx 0
                 at :size_t 0U
                 while: at < length(holder)
                     part_name :@KernelLmx Names\arena_slot\lookup(arena parts + at)
@@ -14986,17 +14987,20 @@ immutable:
                         if: part_field = Printer\field\frame && Walk\lmx_text_to_int\among(part_name "answer") != 0 && answers = 0
                             answers := (cast: (@KernelLmx) parts[at])
                         else:
-                            if: part_field != Printer\field\comment && part_field != Printer\field\skip
-                                state\wanted := part_name
-                                return: Walk\state_form_to_int\note(state "post (a part of it other than one ask and one answer)")
+                            if: part_field = Printer\field\frame && Walk\lmx_text_to_int\among(part_name "undelivered") != 0 && losses = 0
+                                losses := (cast: (@KernelLmx) parts[at])
+                            else:
+                                if: part_field != Printer\field\comment && part_field != Printer\field\skip
+                                    state\wanted := part_name
+                                    return: Walk\state_form_to_int\note(state "post (a part of it other than one ask, one answer and one undelivered)")
                     at := at + 1U
                 if: asks = 0 || length(asks) = 0U
                     return: Walk\state_rule_to_int\refuse(state "post: asks nothing: it has no `ask:` with a call")
-                if: answers != 0 && length(answers) != 0U && length(asks) != 1U
+                waits :int (cast: (int) ((answers != 0 && length(answers) != 0U) || (losses != 0 && length(losses) != 0U)))
+                if: waits != 0 && length(asks) != 1U
                     return: Walk\state_form_to_int\note(state "post (several asks with answers)")
                 serial :size_t state\array_serial
                 state\array_serial := state\array_serial + 1U
-                waits :int (cast: (int) (answers != 0 && length(answers) != 0U))
                 if: LowerOut\text_count_to_int\spaces(text indent) != 0 || LowerOut\text_word_to_int\add(text "if: 1\n") != 0
                     return: 2
                 outcome :int 0
@@ -15004,11 +15008,16 @@ immutable:
                     outcome := Walk\state_word_number_indent_text_to_int\opened(state "post_wait" serial indent + 4U text)
                     if: outcome = 0 && LowerOut\text_word_to_int\add(text ")\n") != 0
                         outcome := 2
-                    rows :@@ (cast: (@@) answers\storage)
-                    row :size_t 0U
-                    while: outcome = 0 && row < length(answers)
-                        outcome := Walk\state_slot_serial_answer_indent_text_to_int\row(state rows + row serial 1 waits indent + 4U text)
-                        row := row + 1U
+                    turn :int 1
+                    while: outcome = 0 && turn <= 2
+                        listed :@KernelLmx answers
+                        if: turn = 2
+                            listed := losses
+                        row :size_t 0U
+                        while: outcome = 0 && listed != 0 && row < length(listed)
+                            outcome := Walk\state_slot_serial_answer_indent_text_to_int\row(state (cast: (@@) listed\storage) + row serial turn waits indent + 4U text)
+                            row := row + 1U
+                        turn := turn + 1
                 asked :@@ (cast: (@@) asks\storage)
                 ask_at :size_t 0U
                 while: outcome = 0 && ask_at < length(asks)
@@ -15079,6 +15088,8 @@ immutable:
                 given :size_t 0U
                 if: actuals != 0
                     given := length(actuals)
+                if: answer = 2 && given != 0U
+                    return: Walk\state_form_to_int\note(state "post (actuals of its own in undelivered)")
                 from :size_t 1U
                 if: answer != 0
                     from := 0U
@@ -15245,7 +15256,10 @@ immutable:
                             return: 2
                     at := at + 1U
                 if: answer != 0
-                    outcome := Walk\state_word_number_indent_text_to_int\opened(state "wait_ask" number indent text)
+                    held_word :@char "wait_ask"
+                    if: answer = 2
+                        held_word := "wait_lost_ask"
+                    outcome := Walk\state_word_number_indent_text_to_int\opened(state held_word number indent text)
                     if: outcome != 0
                         return: outcome
                     LowerOut\text_word_to_int\add(text "lm_w")

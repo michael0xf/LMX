@@ -299,6 +299,43 @@ immutable:
                 last\next := ask
                 return: 0
         ---
+        wait_lost_ask:
+            wait :@ExchangeWait
+            ask :@ExchangeAsk
+            return: int
+            # a call for the case that the ask is not made (15.11.2); its actuals are the Thread asked and those of the ask, which it gets when the ask leaves
+            undelivered:
+                if: wait = 0 || ask = 0 || ask\failed != 0
+                    Exchange\ask\released(ask)
+                    return: 1
+                ask\lost := 1
+                behind :@ExchangeAsk (cast: (@ExchangeAsk) wait\lost)
+                if: behind = 0
+                    wait\lost := ask
+                    return: 0
+                while: behind\next != 0
+                    behind := (cast: (@ExchangeAsk) behind\next)
+                behind\next := ask
+                return: 0
+            # the actuals of the ask as they were formed, copied for every call of `undelivered:`, behind the place of the Thread asked; 1 where it cannot be
+            kept:
+                if: wait = 0 || ask = 0 || ask\failed != 0
+                    return: 0
+                wait\to := ask\to
+                each :@ExchangeAsk (cast: (@ExchangeAsk) wait\lost)
+                while: each != 0
+                    copied :@KernelLmx GraphTransfer\source_destination_graph_eternal_roots\copy(ask\donor each\donor ask\inputs 0)
+                    if: copied = 0
+                        return: 1
+                    whole :@KernelLmx Graph\arena_parent_count\create(each\donor 0 length(copied) + 1U)
+                    if: whole = 0
+                        return: 1
+                    if: length(copied) != 0U
+                        Memory\destination_source_count\copy((cast: (@@) whole\storage) + 1U copied\storage length(copied) * sizeof(@))
+                    each\inputs := whole
+                    each := (cast: (@ExchangeAsk) each\next)
+                return: 0
+        ---
         wait_to_int:
             wait :@ExchangeWait
             return: int
@@ -308,6 +345,11 @@ immutable:
                     after :@ExchangeAsk (cast: (@ExchangeAsk) at\next)
                     Exchange\ask\released(at)
                     at := after
+                at := (cast: (@ExchangeAsk) wait\lost)
+                while: at != 0
+                    behind :@ExchangeAsk (cast: (@ExchangeAsk) at\next)
+                    Exchange\ask\released(at)
+                    at := behind
                 Memory\address\free(wait)
                 return: 0
         ---
@@ -359,6 +401,8 @@ immutable:
                 number :ulonglong 0ULL
                 if: wait != 0
                     number := wait\number
+                    if: Exchange\wait_lost_ask\kept(wait ask) != 0
+                        ask\failed := 1
                 failed :int Exchange\arena_ask_wait\left(Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current()) ask number)
                 if: failed != 0
                     Platform\text\line("a post could not be formed: its Thread is none, or memory is short")
@@ -397,6 +441,17 @@ immutable:
                 else:
                     before\next := at\next
                 return: at
+        ---
+        arena_number_to_int:
+            arena :@KernelArena
+            number :ulonglong
+            return: int
+            # whether the wait of the number has a call of `undelivered:`
+            lost:
+                seen :@ExchangeWait (cast: (@ExchangeWait) arena\waits)
+                while: seen != 0 && seen\number != number
+                    seen := seen\next
+                return: (cast: (int) (seen != 0 && seen\lost != 0))
         ---
         letter_index:
             letter :@KernelLmx
@@ -452,27 +507,10 @@ immutable:
                     return: 0
                 return: here
         ---
-        group_to_int:
-            group :@KernelLmx
-            return: int
-            # whether the methods of the group give a value: it has the description of a result
-            result:
-                arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
-                cells :@@ (cast: (@@) group\storage)
-                at :size_t 0U
-                while: at < length(group)
-                    name :@KernelLmx Names\arena_slot\lookup(arena cells + at)
-                    if: name != 0 && Printer\arena_place\field(arena cells + at) = Printer\field\frame && Printer\arena_name_word\equals(arena name "return") != 0
-                        return: 1
-                    at := at + 1U
-                return: 0
-        ---
-        arena_path_inputs_value_answered_words:
+        arena_path_inputs_value_words:
             arena :@KernelArena
             @KernelLmx: path inputs
             value :@StaticValue
-            # 1 where an answer waits for the value
-            answered :int
             words :@@char
             return: int
             # THE ONE CALL of a letter and of an answer, on the lane of the Thread whose graph holds the method: found by its names, checked as an ordinary call, made once; its value in value. Why it refuses is in words
@@ -483,11 +521,6 @@ immutable:
                 if: method = 0
                     words@ := "a letter calls a method that is not there"
                     return: Exchange\served\refused
-                # «A no-result callable produces no synthetic reply» (15.11.1): an answer would wait for what never comes, so the call is refused before it is made
-                if: answered != 0
-                    if: Exchange\group_to_int\result(method\parent) = 0
-                        words@ := "the method gives no value, and an answer waits for one"
-                        return: Exchange\served\refused
                 rule :@char 0
                 flow :int Interpreter\arena_group_method_arguments_result_rule_to_int\run(arena method\parent method inputs value @rule 1)
                 if: flow = Interpreter\flows\returned
@@ -517,7 +550,9 @@ immutable:
                 if: value = 0
                     return: Exchange\served\memory
                 words :@char 0
-                answer :int Exchange\arena_path_inputs_value_answered_words\called(arena path inputs value (cast: (int) (wait@ != 0ULL)) @words)
+                # EVERY ASK THAT HAS A WAIT GETS EXACTLY ONE LETTER BACK, AND IT CLOSES THE WAIT (15.11.1, the delivery state): the value where there is one, a refusal where the call was not made, else a bare note, which calls
+                # nothing of the program
+                answer :int Exchange\arena_path_inputs_value_words\called(arena path inputs value @words)
                 if: answer = Exchange\served\done && wait@ != 0ULL
                     answer := Exchange\arena_asker_wait_value\replied(arena asker wait@ value)
                     if: answer = Exchange\served\refused
@@ -627,16 +662,26 @@ immutable:
                             if: Exchange\letter_to_int\kind(at\letter) = Exchange\kinds\call
                                 # the original request could not be delivered (15.11.2): its wait ends here, on the asker's side
                                 number :@ulonglong (cast: (@ulonglong) Exchange\letter_index\cell(at\letter Exchange\fields\wait))
-                                held :@ExchangeWait Exchange\arena_number\taken(arena number@)
-                                if: held != 0
-                                    Exchange\wait_to_int\released(held)
-                                Exchange\words\said("its Thread has ended, or is neither this one, nor its maker, nor one it made")
+                                away :@char "its Thread has ended, or is neither this one, nor its maker, nor one it made"
+                                if: Exchange\arena_number_to_int\lost(arena number@) != 0
+                                    # `undelivered:` is a call of the program and has a turn of its own: the refusal goes into this Thread's own box
+                                    Exchange\arena_from_to_wait_words\refused(arena item item number@ away)
+                                else:
+                                    held :@ExchangeWait Exchange\arena_number\taken(arena number@)
+                                    if: held != 0
+                                        Exchange\wait_to_int\released(held)
+                                    Exchange\words\said(away)
                             else:
                                 Platform\text\line("the outcome of a call has no way to its asker")
                     if: gone = 0
                         Ownership\arena\release(at\donor)
                     Memory\address\free(at)
                     at := after
+                    # what the boundary itself has laid, letters of this Thread to itself, goes after them
+                    if: at = 0
+                        at := (cast: (@ExchangeLeaving) arena\leaving)
+                        arena\leaving := 0
+                        arena\leaving_last := 0
                 before :@ExchangeWait 0
                 wait :@ExchangeWait (cast: (@ExchangeWait) arena\waits)
                 while: wait != 0
@@ -671,8 +716,9 @@ immutable:
                 # the call was not made: no answer of the program is called, its wait is closed, and the asker says why
                 if: Exchange\letter_to_int\kind(letter) = Exchange\kinds\refusal && came_value != 0
                     Exchange\words\said((cast: (@char) ((cast: (@KernelLmx) came_value))\storage))
+                    told :int Exchange\arena_wait\undelivered(arena held)
                     Exchange\wait_to_int\released(held)
-                    return: Exchange\served\done
+                    return: told
                 if: came_value = 0
                     Exchange\wait_to_int\released(held)
                     return: Exchange\served\done
@@ -688,6 +734,28 @@ immutable:
                     at := (cast: (@ExchangeAsk) at\next)
                 Memory\address\free(value)
                 Exchange\wait_to_int\released(held)
+                return: outcome
+        ---
+        arena_wait:
+            arena :@KernelArena
+            wait :@ExchangeWait
+            return: int
+            # the calls of `undelivered:`, each with the Thread that was asked and the actuals as they were formed («sees the original formed x/y», 15.11.4)
+            undelivered:
+                outcome :int Exchange\served\done
+                if: wait\lost = 0
+                    return: outcome
+                asked :@byte Records\arena_description_source\write(arena, Types\arena_to_ref_lmx\thread_pointer(arena), @(wait\to))
+                value :@StaticValue (cast: (@StaticValue) Memory\count_size\allocate(1U sizeof(StaticValue)))
+                at :@ExchangeAsk (cast: (@ExchangeAsk) wait\lost)
+                if: asked = 0 || value = 0
+                    outcome := Exchange\served\memory
+                while: at != 0 && outcome != Exchange\served\memory
+                    came :int Exchange\arena_ask_value\answered(arena at asked value)
+                    if: came != Exchange\served\done
+                        outcome := came
+                    at := (cast: (@ExchangeAsk) at\next)
+                Memory\address\free(value)
                 return: outcome
         ---
         arena_ask_value:
@@ -713,14 +781,18 @@ immutable:
                 slots :@@ (cast: (@@) inputs\storage)
                 slots[0] := (cast: (@) came)
                 if: Exchange\arena_ask_to_int\takes(arena ask) = 0
-                    inputs := Graph\arena_parent_count\create(arena 0 length(inputs) - 1U)
+                    others :size_t length(inputs) - 1U
+                    # «A no-argument handler is triggered by its exchange event» (15.11.3)
+                    if: ask\lost != 0
+                        others := 0U
+                    inputs := Graph\arena_parent_count\create(arena 0 others)
                     if: inputs = 0
                         return: Exchange\served\memory
                     if: length(inputs) != 0U
                         Memory\destination_source_count\copy(inputs\storage slots + 1U length(inputs) * sizeof(@))
                 Memory\destination_value_count\fill(value 0 sizeof(StaticValue))
                 words :@char 0
-                outcome :int Exchange\arena_path_inputs_value_answered_words\called(arena ask\path inputs value 0 @words)
+                outcome :int Exchange\arena_path_inputs_value_words\called(arena ask\path inputs value @words)
                 if: outcome = Exchange\served\refused
                     Platform\text\line(words)
                 return: outcome

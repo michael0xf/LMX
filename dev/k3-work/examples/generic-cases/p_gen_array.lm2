@@ -1,0 +1,20 @@
+include: "<stddef.h>"
+
+Model:
+    n :int 3
+
+Any:
+    T :lmx
+    value :T
+    return: int
+    tell:
+        return: 1
+
+P_GEN_ARRAY:
+    import: @layout
+    return: int
+    run:
+        xs :[]int [1 2 3]
+        if: Any\tell(xs) != 1
+            return: 1
+        return: 0

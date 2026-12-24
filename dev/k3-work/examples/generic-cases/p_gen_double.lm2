@@ -1,0 +1,19 @@
+include: "<stddef.h>"
+
+Model:
+    n :int 3
+
+Any:
+    T :lmx
+    value :T
+    return: int
+    tell:
+        return: 1
+
+P_GEN_DOUBLE:
+    import: @layout
+    return: int
+    run:
+        if: Any\tell(0.5) != 1
+            return: 1
+        return: 0

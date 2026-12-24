@@ -33,8 +33,10 @@ Decisions for opus to confirm:
 
 Added on 24 December, after mac-opus's points (the next kernel's form; the module on main is the one of a89d0dfc5 until this is shared):
 
-6. Arguments: `start(product, args=("Door\\answered()",))` passes the arguments after the program, exactly as they are, without a shell;
-   a turns program takes `Door\answered()` as its first argument (its tests print the arguments as an output line).
+6. Arguments: `start(product, args=("Door.answered()",))` passes the arguments after the program, exactly as they are, without a shell;
+   a turns program takes `Door.answered()` as its first argument (15 characters, with a dot: from join182 the kernel writes its names
+   with a dot, and documents say `answer: Door.tell` and `Door.tell(x)`; the program's own names keep the backslash, `Counter\n`).
+   Its tests print the arguments as an output line.
 7. One document, more than one answer under its name: the first comes back, the later ones are kept and come back as `held` on the
    next call (test: a document answered twice).
 8. A name used again in the run: the answer carries `name_reused: true` (not a refusal). The tool description asks each document to have a

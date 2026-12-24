@@ -12,7 +12,7 @@
 # ended»): the stdout is read to its end before the exit code is reported.
 #
 # One program at a time, started from a product folder inside the repository's build/ or dev/k3-work/<agent>/ (nothing else), with
-# no shell; its arguments are passed through as they are (`Door\answered()` is the one the turns programs take). Nothing is sent to a
+# no shell; its arguments are passed through as they are (`Door.answered()` is the one the turns programs take). Nothing is sent to a
 # program this module did not start. A document is not sent while the answer to the previous one is still missing: it would be
 # taken for the wrong document. A stop kills the child by its own pid.
 from __future__ import annotations

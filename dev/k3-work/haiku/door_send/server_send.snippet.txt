@@ -25,7 +25,10 @@ async def send(document: str) -> dict:
         if door.status()["status"] != "running":
             if not door_product:
                 return {"status": "not_running", "reason": "LMX_DOOR_PRODUCT is not set"}
-            door.start(door_product)
+            # a turns program (its answers come without a line of its own) gets `Door.answered()` as its first argument; the
+            # program does not see that argument, and any other argument would be the program's own
+            door_args = ["Door.answered()"] if os.environ.get("LMX_DOOR_TURNS") else []
+            door.start(door_product, args=door_args)
         return await asyncio.to_thread(door.send, document, 10.0)
     except DoorError as error:
         return {"status": "refused", "reason": str(error)}

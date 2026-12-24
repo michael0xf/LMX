@@ -80,10 +80,10 @@ class StandInTest(unittest.TestCase):
         self.assertTrue(any("value :int 2" in line for line in second["held"][0]["lines"]))
 
     def test_program_arguments_pass_through_and_the_program_prints_them(self):
-        self.door.start(self.folder, args=("Door\\answered()",), command=[sys.executable, "-I", "-B", str(FAKE)])
+        self.door.start(self.folder, args=("Door.answered()",), command=[sys.executable, "-I", "-B", str(FAKE)])
         got = self.door.send(document("look"), timeout=5)
         self.assertEqual(got["answer_name"], "look")
-        self.assertIn("argv: Door\\answered()", got["output"])
+        self.assertIn("argv: Door.answered()", got["output"])
 
     def test_the_program_ends_and_the_waiting_document_is_answered_refused(self):
         self.start_fake()

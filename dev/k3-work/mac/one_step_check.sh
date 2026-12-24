@@ -33,4 +33,12 @@ grep -q 'the C beside the program was written by another kernel' "$OUT/case/run.
 grep -q 'graph_of_call' "$OUT/case/lmx.c" || fail "the program's C does not have the changed line"
 cc -Werror -Wimplicit-function-declaration -o "$OUT/case/lmx" "$OUT/case/lmx.c" || fail "the program is not built"
 ( cd "$OUT/case" && ./lmx ) || fail "the program exits $?"
+
+# a tool whose own C is not beside it says so in one line and writes an empty mark; its product is still right
+mkdir -p "$OUT/bare/tool" "$OUT/bare/case" && cp "$OUT/tool/lmx" "$OUT/tool/lmx.lmx" "$OUT/bare/tool/" || exit 2
+( cd "$OUT/bare/case" && "$OUT/bare/tool/lmx" "$OUT/case/src/recipe.lm2" "$OUT/case/src" "$OUT/case/src/program.lm2" "$OUT/bare/case" > run.out 2>&1 ) || fail "the tool without its C does not translate the program"
+grep -q 'carries no mark of its writer' "$OUT/bare/case/run.out" || fail "the report does not say that the tool's C is not beside it"
+sed -n '1,3p' "$OUT/bare/case/lmx.c" | grep -q ' 0000000000000000 \*/' || fail "the mark of the writer is not empty"
+cc -Werror -Wimplicit-function-declaration -o "$OUT/bare/case/lmx" "$OUT/bare/case/lmx.c" || fail "the program of the bare tool is not built"
+( cd "$OUT/bare/case" && ./lmx ) || fail "the program of the bare tool exits $?"
 echo "one_step_check: PASS"

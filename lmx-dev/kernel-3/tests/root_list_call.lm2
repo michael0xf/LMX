@@ -1,0 +1,23 @@
+# a call among the elements of a written list given to an Array input, where C orders nothing: computed once before the statement
+Sums:
+    xs :[]int
+    return: int
+    total:
+        return: xs[0] + xs[1]
+RootList:
+    import: @layout
+    made :int 0
+    return: int
+    g:
+        \made := \made + 1
+        return: 5
+    run:
+        got :int Sums\total([RootList\g() 2])
+        if: got != 7
+            return: 1
+        got := Sums\total([1 RootList\g()]) + Sums\total([RootList\g() RootList\g()])
+        if: got != 16
+            return: 2
+        if: \made != 4
+            return: 3
+        return: 0

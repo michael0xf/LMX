@@ -103,5 +103,9 @@ RefusedRowsF:
             if: bad = 0
                 Platform\text_code\line("the first row that differs: array_flat_five", 0)
             bad := bad + 1
+        if: RefusedRowsF\first\ask("include: \"<stddef.h>\"\n\n# a `break` in a piece whose receiver calls it outside a loop: there is no loop to take (LMX_semantics :1634)\nOnce:\n    @: body\n    run:\n        body()\n\nRefusedPiece:\n    return: int\n    run:\n        n :int 0\n        Once\\run((n += 1, break))\n        return: n\nRefusedPiece\\run()\n", 11, "a break or continue in a piece that its receiver calls outside a loop body") != 1
+            if: bad = 0
+                Platform\text_code\line("the first row that differs: piece_break_without_loop", 0)
+            bad := bad + 1
         return: bad
 end: RefusedRowsF

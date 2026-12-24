@@ -1,4 +1,4 @@
-# A METHOD THAT A LETTER CALLS ENDS THE TURN BY `sys.endturn()`: the asker gets exactly one letter back all the same (html/LMX_semantics 15.11.1), whether the method was run natively, as one of the root's graph is, or by the interpreter, as one of a made Thread
+# A METHOD THAT A LETTER CALLS ENDS THE TURN BY `sys.endturn()`: the asker gets exactly one letter back all the same, a bare note that closes its wait and calls nothing of the program (fable_pc, dev/k3-actors/fable/POST-AND-THREAD-READING-20261223.md, rule D, a reading of html/LMX_semantics 15.11.1: «no synthetic reply», and the delivery state of a wait; `sys.endturn()` does not return to its site, so no value can come), whether the method was run natively, as one of the root's graph is, or by the interpreter, as one of a made Thread
 EndsMade:
     ends:
         return: int

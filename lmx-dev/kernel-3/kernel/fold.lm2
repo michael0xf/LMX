@@ -208,6 +208,9 @@ immutable:
                         taken\floating := 1
                         made :@byte Fold\arena_value_to_ref_byte\finished(arena taken)
                         if: made = 0
+                            # a floating number with no record (a negative zero) stays as written
+                            if: taken\floating != 0
+                                return: 0
                             return: -1
                         slot@ := made
                         return: 1
@@ -297,6 +300,9 @@ immutable:
                     row :int Numbers\text_count_to_int\row(text count)
                     if: row < 1 || row > 6
                         return: value\state
+                    if: row = 4 || row = 5
+                        # a decimal fraction or exponent form as written: its quantum is part of it (`1.50` is not `1.5`)
+                        return: Fold\text_count_value_to_int\real(text count value)
                     if: row >= 4
                         # a bare number of the rows from 4 to 6, exactly: the value form — a sign, a coefficient
                         # of at most 64 bits, a decimal exponent — from the one parse of the table (numbers.lm2)
@@ -332,6 +338,8 @@ immutable:
                     coefficient :ulonglong 0ULL
                     exponent :int 0
                     if: Numbers\arena_record_to_int\exact(arena held @below @coefficient @exponent) != 0
+                        if: Fold\arena_value_to_int\quantum(arena held below coefficient exponent value) != 0
+                            return: value\state
                         value\negative := below
                         value\magnitude := coefficient
                         value\exponent := exponent
@@ -373,8 +381,8 @@ immutable:
             count :size_t
             value :@StaticValue
             return: int
-            # a floating number as written without a suffix, exactly (FLOAT-FOLD-1217): the decimal digits with a point or an exponent, as a sign, a coefficient of at most 64 bits whose last digit is no zero, and a decimal
-            # exponent (the value is ± coefficient × 10 to the exponent; zero is coefficient 0 and exponent 0); a minus before the digits is read too, for the name of a result that a fold made negative. The state of value is
+            # a floating number as written without a suffix, exactly (FLOAT-FOLD-1217): the decimal digits with a point or an exponent, as a sign, a coefficient of at most 64 bits with its trailing zeros (they are
+            # its quantum), and a decimal exponent (the value is ± coefficient × 10 to the exponent); a minus before the digits is read too, for the name of a result that a fold made negative. The state of value is
             # known where the text is one, none where it has a suffix, a hexadecimal form, no digit, a second point, or a coefficient or an exponent that does not fit
             real:
                 value\state := Static\states\none
@@ -396,7 +404,6 @@ immutable:
                 if: ending = 'f' || ending = 'F' || ending = 'l' || ending = 'L'
                     return: value\state
                 coefficient :ulonglong 0ULL
-                pending :int 0
                 fraction :int 0
                 seen :int 0
                 pointed :int 0
@@ -413,15 +420,6 @@ immutable:
                     seen := seen + 1
                     if: pointed != 0
                         fraction := fraction + 1
-                    if: shown = '0'
-                        if: coefficient != 0ULL
-                            pending := pending + 1
-                        continue
-                    while: pending > 0
-                        if: coefficient > (cast: (ulonglong) -1) / 10ULL
-                            return: value\state
-                        coefficient := coefficient * 10ULL
-                        pending := pending - 1
                     step :ulonglong (cast: (ulonglong) (shown - '0'))
                     if: coefficient > ((cast: (ulonglong) -1) - step) / 10ULL
                         return: value\state
@@ -447,8 +445,7 @@ immutable:
                 value\floating := 1
                 value\magnitude := coefficient
                 value\negative := below
-                value\exponent := shift - fraction + pending
-                Static\value_to_int\normalized(value)
+                value\exponent := shift - fraction
                 value\state := Static\states\known
                 return: value\state
         ---
@@ -506,10 +503,17 @@ immutable:
             # exponent, the row's decimal family over it — named by its canonical spelling; 0 where the exact
             # form does not hold it (nothing is rounded) or memory is short
             real:
+                # a constant only where its spelling reads back to the same record: `-0.000` reads as the operation minus over a zero (which gives a zero of no sign), so a negative zero has no such
+                # spelling, and the expression stays as written, computed when it runs
+                if: value\negative != 0 && value\magnitude = 0ULL
+                    return: 0
                 spelling :@KernelLmx Fold\arena_value_to_ref_lmx\real_spelled(arena value)
                 if: spelling = 0
                     return: 0
-                made :@byte Numbers\arena_family_negative_magnitude_exponent_to_ref_byte\exact(arena Types\arena_to_ref_lmx\written_decimal(arena) value\negative value\magnitude value\exponent)
+                held :c.StaticValue sys.c\zero(c.StaticValue)
+                Memory\destination_source_count\copy(@held value sizeof(StaticValue))
+                Static\value_to_int\normalized(@held)
+                made :@byte Numbers\arena_family_negative_magnitude_exponent_to_ref_byte\exact(arena Types\arena_to_ref_lmx\written_decimal(arena) held\negative held\magnitude held\exponent)
                 if: made = 0 || Names\arena_address_record\bind(arena made spelling) != 0
                     return: 0
                 return: made
@@ -559,20 +563,40 @@ immutable:
                 spelling :@KernelLmx Names\arena_bytes_count\intern(arena buffer + at 48U - at)
                 Memory\address\free(buffer)
                 return: spelling
-            # the canonical name of an exact number that no TYPE has chosen: its exact decimal, the digits of the
-            # coefficient with a point where the exponent puts one (`0.3`, `12.5`, `300.0`, `0.000125`) or with an
-            # exponent where the number is very large or very small (`1e30`, `2.5e-9`), a minus before them where it
-            # is negative, no suffix — the one digits machine of numbers.lm2 writes it; 0 where memory is short
+            # the name of an exact number that no TYPE has chosen, the spelling that reads back to its coefficient and its exponent: the digits with a point where the exponent is below 0 (`0.3`, `1.50`,
+            # `0.00`), with `e` where it is 0 or above (`25e0`, `3e2`: without it the digits would read as an integer), and in the form `d.ddde-N` where the number is very small (`2.5e-9`); a minus
+            # before them where it is negative, no suffix; 0 where memory is short
             real_spelled:
                 buffer :@char (cast: (@char) Memory\count_size\allocate(96U 1U))
                 if: buffer = 0
                     return: 0
                 made :int Numbers\buffer_count_to_int\exact(buffer 96U value\negative value\magnitude value\exponent)
-                spelling :@KernelLmx 0
-                if: made != 0
-                    spelling := Names\arena_bytes_count\intern(arena buffer (cast: (size_t) made))
+                spelling :@KernelLmx Names\arena_bytes_count\intern(arena buffer (cast: (size_t) made))
                 Memory\address\free(buffer)
                 return: spelling
+        ---
+        arena_value_to_int:
+            arena :@KernelArena
+            held :@byte
+            below :int
+            coefficient :ulonglong
+            exponent :int
+            value :@StaticValue
+            return: int
+            # 1 where the record's name spells the number its form holds (the sign, the coefficient, the exponent given here) and value was made from the name, with its quantum; 0 where it does not
+            # (a name of a field), and value is to be made from the form
+            quantum:
+                named :@KernelLmx Names\arena_address\lookup(arena (cast: (@) held))
+                if: named = 0 || length(named) = 0U
+                    return: 0
+                if: Fold\text_count_value_to_int\real((cast: (@char) named\storage) length(named) value) != Static\states\known || value\floating != 1
+                    return: 0
+                plain :c.StaticValue sys.c\zero(c.StaticValue)
+                Memory\destination_source_count\copy(@plain value sizeof(StaticValue))
+                Static\value_to_int\normalized(@plain)
+                if: plain\magnitude != coefficient || (coefficient != 0ULL && (plain\negative != below || plain\exponent != exponent))
+                    return: 0
+                return: 1
         ---
         list_slot_to_int:
             list :@OperationList

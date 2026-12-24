@@ -497,6 +497,9 @@ immutable:
                     if: body != 0 && GraphTransfer\context_copied_body\carry(session copied body) != 0
                         (fields\error)@ := 3
                         return: 0
+                    if: NativeRows\source_destination_from_to_to_int\carried(owner destination old copied) != 0
+                        (fields\error)@ := 3
+                        return: 0
                     return: (cast: (@byte) copied)
                 leaf_sealed :int (cast: (int) ((fields\materialize)@ != 0))
                 if: leaf_sealed != 0
@@ -535,6 +538,9 @@ immutable:
                 # A child's creator reads its own arena here, in its own turn, or canonical, where no kernel code puts a body
                 body :@ 0
                 if: Tables\arena_key_body\read(owner old @body) != 0
+                    (fields\error)@ := 3
+                    return: 1
+                if: NativeRows\source_destination_from_to_to_int\carried(owner (cast: (@KernelArena) (fields\destination)@) old copied) != 0
                     (fields\error)@ := 3
                     return: 1
                 if: body != 0

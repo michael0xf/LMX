@@ -1,0 +1,17 @@
+# a method of the Structure a Thread is made of is written in C though nothing calls it: a letter may name it
+MadeCounter:
+    count :int 0
+    add:
+        by :int
+        return: int
+        to:
+            count := count + by
+            return: count
+MadeReach:
+    import: @layout
+    return: int
+    run:
+        worker :@KernelLmx sys.thread(@MadeCounter)
+        if: worker = 0
+            return: 1
+        return: 0

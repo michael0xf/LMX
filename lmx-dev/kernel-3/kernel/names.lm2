@@ -61,6 +61,7 @@ immutable:
             bind:
                 if: arena = 0 || arena\root = 0 || address = 0 || record = 0
                     return: 1
+                arena\binds := arena\binds + 1U
                 roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
                 # one walk of the address table does the look and the put: the probe that finds the row of the address, or the free place where its row stands; the room is made
                 # first, so that no growth comes between the walk and the put. A table that is not there, or full, takes the old way below
@@ -223,6 +224,7 @@ immutable:
             rewrite:
                 if: arena = 0 || target = 0 || source = 0
                     return: 1
+                arena\binds := arena\binds + 1U
                 previous :@@ source
                 row :@KernelLmx (cast: (@KernelLmx) source@)
                 while: row != 0
@@ -719,6 +721,10 @@ immutable:
                 (roots\spellings_index)@ := 0
                 (roots\native_index)@ := 0
                 (roots\root_marks)@ := 0
+                arena\binds := arena\binds + 1U
+                # the remembered answers (kernel/printer.lm2 field) are emptied too: after this an address can be given out again
+                if: arena\memo != 0
+                    Memory\destination_value_count\fill(arena\memo 0 1024U * sizeof(KernelCellMemo))
                 return: 0
         ---
         arena_stride_to_int:

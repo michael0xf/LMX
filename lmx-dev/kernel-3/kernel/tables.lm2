@@ -15,6 +15,13 @@ immutable:
                 row :@KernelLmx Tables\arena_key\native_row(arena key)
                 if: row = 0
                     return: 0
+                # a `{row N}` of the table of native code (kernel/native_rows.lm2) stands under the same key and is no body: nothing to carry here
+                association :@KernelAssociationFields (cast: (@KernelAssociationFields) row\storage)
+                held :@KernelLmx (cast: (@KernelLmx) association\value)
+                if: held != 0 && length(held) = 1U && held\storage != 0
+                    held_name :@KernelLmx Names\arena_slot\lookup(arena (cast: (@@) held\storage))
+                    if: held_name != 0 && length(held_name) = 3U && Memory\left_right_count\compare((cast: (@char) held_name\storage) "row" 3U) = 0
+                        return: 0
                 return: Tables\row_body\read(row body)
             ---
         row_body:

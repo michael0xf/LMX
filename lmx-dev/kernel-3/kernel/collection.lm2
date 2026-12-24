@@ -193,7 +193,7 @@ immutable:
                             fields :@KernelAssociationFields (cast: (@KernelAssociationFields) item\storage)
                             if: state_chunk\find(state, (cast: (@byte) fields\key), sizeof(@)) = 0 || state_chunk\find(state, (cast: (@byte) fields\next), sizeof(@)) = 0
                                 return: 1
-                            if: state_address\live(state, (fields\key)@) != 0
+                            if: state_address\reached(state, (fields\key)@) != 0
                                 if: state_value_ref_byte_to_int\shallow(state, (cast: (@byte) item)) != 0 || state_address_count\keep(state, (cast: (@byte) item\storage), sizeof(KernelAssociationFields)) != 0
                                     return: 1
                                 if: state_value_ref_byte_to_int\shallow(state, (cast: (@byte) fields\key)) != 0 || state_value_ref_byte_to_int\shallow(state, (cast: (@byte) fields\next)) != 0 || state_value_ref_to_int\push(state fields\value) != 0
@@ -225,7 +225,7 @@ immutable:
                             fields :@KernelAssociationFields (cast: (@KernelAssociationFields) item\storage)
                             if: state_chunk\find(state, (cast: (@byte) fields\key), sizeof(@)) = 0 || state_chunk\find(state, (cast: (@byte) fields\next), sizeof(@)) = 0
                                 return: 1
-                            if: state_address\live(state, (fields\key)@) != 0
+                            if: state_address\reached(state, (fields\key)@) != 0
                                 if: state_value_ref_byte_to_int\shallow(state, (cast: (@byte) item)) != 0 || state_address_count\keep(state, (cast: (@byte) item\storage), sizeof(KernelAssociationFields)) != 0
                                     return: 1
                                 if: state_value_ref_byte_to_int\shallow(state, (cast: (@byte) fields\key)) != 0 || state_value_ref_byte_to_int\shallow(state, (cast: (@byte) fields\next)) != 0 || state_value_ref_to_int\push(state fields\value) != 0
@@ -309,7 +309,7 @@ immutable:
                                 continue
                             fields :@KernelAssociationFields (cast: (@KernelAssociationFields) item\storage)
                             next :@KernelLmx (cast: (@KernelLmx) (fields\next)@)
-                            if: state_address\live(state, (fields\key)@) != 0
+                            if: state_address\reached(state, (fields\key)@) != 0
                                 if: tail = 0
                                     head@ := item
                                 else:
@@ -629,6 +629,21 @@ immutable:
                 if: chunk = 0
                     return: 1
                 return: set_value\contains((cast: (@KernelSet) (fields\chunks)@), chunk)
+            # whether the record at address is reached from the roots, which is how long its rows in the relations of names and of native code live (the book: «a name's
+            # presence in the index alone does not retain the value»). Asked after a drain; grow goes on till nothing new is reached. Memory that this collection does not
+            # judge (sealed, another arena) is reached; a value inside the storage of an Array is its Array
+            reached:
+                own :@CollectionFields (cast: (@CollectionFields) state\storage)
+                if: address = 0 || state_address\swept(state address) = 0
+                    return: 1
+                of :@KernelArena (cast: (@KernelArena) (own\arena)@)
+                if: address = (cast: (@) of\root)
+                    return: 1
+                region :@KernelOwned Arena\arena_address_to_ref_KernelOwned\held(of, (cast: (@byte) address))
+                held :@ address
+                if: region != 0
+                    held := region\owner
+                return: set_value\contains((cast: (@KernelSet) (own\visited)@), held)
             swept:
                 fields :@CollectionFields (cast: (@CollectionFields) state\storage)
                 return: (cast: (int) (state_chunk\find(state, (cast: (@byte) address), 0U) != 0))

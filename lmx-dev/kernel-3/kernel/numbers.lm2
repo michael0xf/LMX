@@ -804,92 +804,81 @@ immutable:
             coefficient :ulonglong
             exponent :int
             return: int
-            # the digits of an exact number in the form, its canonical decimal: the digits of the coefficient
-            # with a point where the exponent puts one (`0.3`, `12.5`, `300.0`, `0.000125`) or with an exponent
-            # where the number is very large or very small (`1e30`, `2.5e-9`), a minus before them where it is
-            # negative. The length written, or 0 where the buffer does not hold it
+            # THE ONE SPELLING of an exact number, the name the fold gives its result and the text the printer writes, which reads back to the same coefficient and exponent: the digits with a point
+            # where the exponent is below 0 (`0.3`, `1.50`, `0.00`), with `e` where it is 0 or above (`25e0`, `3e2`, `0e3`: without it the digits would read as an integer), in the form `d.ddde-N`
+            # where the number is very small (`2.5e-9`); a minus before them where it is negative (`-3e0`, `-0e0`), no suffix. The length written, or 0 where the buffer does not hold it
             exact:
-                digits :@char (cast: (@char) Memory\count_size\allocate(24U 1U))
+                digits :@char (cast: (@char) Memory\count_size\allocate(32U 1U))
                 if: digits = 0
                     return: 0
-                at :size_t 0U
-                written :size_t 0U
+                int: written := 0
                 left :ulonglong coefficient
-                while: left != 0ULL
-                    digits[23U - written] := (cast: (char) ('0' + (cast: (int) (left % 10ULL))))
-                    written := written + 1U
+                while: left != 0ULL || written = 0
+                    digits[written] := (cast: (char) ('0' + (cast: (int) (left % 10ULL))))
+                    written := written + 1
                     left := left / 10ULL
-                first :@char digits + (24U - written)
-                point :int (cast: (int) written) + exponent
-                if: negative != 0 && coefficient != 0ULL
-                    buffer[at] := '-'
-                    at := at + 1U
-                if: coefficient = 0ULL
-                    buffer[at] := '0'
-                    buffer[at + 1U] := '.'
-                    buffer[at + 2U] := '0'
-                    at := at + 3U
-                else:
-                    if: exponent >= 0 && point <= 21
-                        Memory\destination_source_count\copy(buffer + at first written)
-                        at := at + written
-                        zeros :int exponent
-                        while: zeros > 0
-                            buffer[at] := '0'
-                            at := at + 1U
-                            zeros := zeros - 1
-                        buffer[at] := '.'
-                        buffer[at + 1U] := '0'
-                        at := at + 2U
-                    else:
-                        if: exponent < 0 && point > 0
-                            Memory\destination_source_count\copy(buffer + at first (cast: (size_t) point))
-                            at := at + (cast: (size_t) point)
-                            buffer[at] := '.'
-                            at := at + 1U
-                            Memory\destination_source_count\copy(buffer + at first + (cast: (size_t) point) written - (cast: (size_t) point))
-                            at := at + written - (cast: (size_t) point)
-                        else:
-                            if: point <= 0 && point > -6
-                                buffer[at] := '0'
-                                buffer[at + 1U] := '.'
-                                at := at + 2U
-                                leading :int 0 - point
-                                while: leading > 0
-                                    buffer[at] := '0'
-                                    at := at + 1U
-                                    leading := leading - 1
-                                Memory\destination_source_count\copy(buffer + at first written)
-                                at := at + written
-                            else:
-                                buffer[at] := first[0]
-                                at := at + 1U
-                                if: written > 1U
-                                    buffer[at] := '.'
-                                    at := at + 1U
-                                    Memory\destination_source_count\copy(buffer + at first + 1U written - 1U)
-                                    at := at + written - 1U
-                                buffer[at] := 'e'
-                                at := at + 1U
-                                ten :int point - 1
-                                if: ten < 0
-                                    buffer[at] := '-'
-                                    at := at + 1U
-                                    ten := 0 - ten
-                                tail :size_t 0U
-                                reversed :ulonglong (cast: (ulonglong) ten)
-                                while: reversed != 0ULL
-                                    digits[tail] := (cast: (char) ('0' + (cast: (int) (reversed % 10ULL))))
-                                    tail := tail + 1U
-                                    reversed := reversed / 10ULL
-                                while: tail != 0U
-                                    tail := tail - 1U
-                                    buffer[at] := digits[tail]
-                                    at := at + 1U
-                Memory\address\free(digits)
-                if: at > count
+                # plain memory: the fold asks this method while the graph is built, before any Thread
+                made :@char (cast: (@char) Memory\count_size\allocate(96U 1U))
+                if: made = 0
+                    Memory\address\free(digits)
                     return: 0
-                return: (cast: (int) at)
+                int: at := 0, point := written + exponent
+                if: negative != 0
+                    made[at] := '-'
+                    at := at + 1
+                if: exponent < 0 && point > -6
+                    if: point <= 0
+                        made[at] := '0'
+                        made[at + 1] := '.'
+                        at := at + 2
+                        leading :int 0 - point
+                        while: leading > 0
+                            made[at] := '0'
+                            at := at + 1
+                            leading := leading - 1
+                    i :int 0
+                    while: i < written
+                        if: i = point && point > 0
+                            made[at] := '.'
+                            at := at + 1
+                        made[at] := digits[written - 1 - i]
+                        at := at + 1
+                        i := i + 1
+                else:
+                    ten :int exponent
+                    j :int 0
+                    while: j < written
+                        if: exponent < 0 && j = 1
+                            made[at] := '.'
+                            at := at + 1
+                        made[at] := digits[written - 1 - j]
+                        at := at + 1
+                        j := j + 1
+                    if: exponent < 0
+                        ten := point - 1
+                    made[at] := 'e'
+                    at := at + 1
+                    if: ten < 0
+                        made[at] := '-'
+                        at := at + 1
+                        ten := 0 - ten
+                    int: tail := 0, rest := ten
+                    while: rest != 0 || tail = 0
+                        digits[tail] := (cast: (char) ('0' + rest % 10))
+                        tail := tail + 1
+                        rest := rest / 10
+                    while: tail > 0
+                        tail := tail - 1
+                        made[at] := digits[tail]
+                        at := at + 1
+                Memory\address\free(digits)
+                int: length_of := at
+                if: (cast: (size_t) at) > count
+                    length_of := 0
+                else:
+                    Memory\destination_source_count\copy(buffer made (cast: (size_t) at))
+                Memory\address\free(made)
+                return: length_of
             # the canonical hexadecimal floating spelling of a dyadic value in the form: `0x`, the mantissa in
             # hex and `p` with its power of two, so that what is printed reads back to a record of the same
             # family. 0 where the value is no dyadic number of a 64-bit mantissa — the decimal digits spell it

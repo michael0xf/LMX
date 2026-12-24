@@ -485,7 +485,7 @@ structure fields=1
 == fold_a_quotient_with_an_exponent 8 34 2
 1e3 / 8
 structure fields=1
-  atom "125.0"
+  atom "125e0"
 == fold_a_negative_floating_number_is_one_number 5 33 2
 -0.5
 structure fields=1
@@ -497,15 +497,15 @@ structure fields=1
 == fold_a_negative_quotient 11 33 2
 -1.5 / 0.5
 structure fields=1
-  atom "-3.0"
-== fold_the_group_of_a_floating_operation_goes_with_it 17 32 2
+  atom "-3e0"
+== fold_the_group_of_a_floating_operation_goes_with_it 17 33 2
 (0.5 + 0.25) * 4
 structure fields=1
-  atom "3.0"
-== fold_a_large_result_takes_an_exponent 10 33 2
+  atom "3.00"
+== fold_a_large_result_takes_an_exponent 10 34 2
 1e20 * 10
 structure fields=1
-  atom "1e21"
+  atom "10e20"
 == fold_a_small_result_takes_an_exponent 14 33 2
 0.000001 / 10
 structure fields=1
@@ -518,10 +518,10 @@ structure fields=1
 0.0000001 * 1.25
 structure fields=1
   atom "1.25e-7"
-== fold_a_large_result_with_a_fraction_takes_an_exponent 10 35 2
+== fold_a_large_result_with_a_fraction_takes_an_exponent 10 34 2
 1e20 * 15
 structure fields=1
-  atom "1.5e21"
+  atom "15e20"
 == fold_a_comparison_of_floating_numbers_is_open_true 8 30 2
 0.5 < 1
 structure fields=1
@@ -575,7 +575,7 @@ structure fields=1
 == fold_a_conditional_of_an_integer_and_a_fraction_is_floating 12 32 2
 1 ? 2 : 0.5
 structure fields=1
-  atom "2.0"
+  atom "2e0"
 == fold_a_conditional_takes_the_arm_that_is_a_number_as_written 12 32 2
 0 ? 2 : 0.5
 structure fields=1

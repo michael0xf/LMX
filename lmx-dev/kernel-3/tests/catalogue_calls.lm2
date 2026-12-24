@@ -134,7 +134,7 @@ CatalogueCalls:
             main_text :@LowerText 0
             checks :@KernelLmx 0
             outcome :int 0
-            state :@WalkState Unit\arena_entries_methods_tests_lines_to_ref_state\ready(arena entries methods @checks 0 0U @key @root @main_text @outcome)
+            state :@WalkState Unit\arena_entries_methods_tests_lines_to_ref_state\ready(arena entries methods @checks 0 0U @key @root @main_text @outcome 0)
             if: state = 0
                 return: 3
             if: outcome = 0

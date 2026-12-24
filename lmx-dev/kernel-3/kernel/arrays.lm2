@@ -221,7 +221,7 @@ immutable:
                     new_capacity += padding
                 if: item_size = 0U || new_capacity > (cast: (size_t) -1) / item_size
                     return: 1
-                backing :@byte Arena\arena_count_alignment_owner\allocate(arena, new_capacity * item_size, Types\item\alignment(target), item)
+                backing :@byte Arena\arena_count_alignment_owner_behind\allocate(arena, new_capacity * item_size, Types\item\alignment(target), item 0U)
                 if: backing = 0
                     return: 1
                 if: length(item) != 0U

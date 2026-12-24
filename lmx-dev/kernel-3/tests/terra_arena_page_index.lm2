@@ -8,11 +8,11 @@ TerraArenaPageIndexCheck:
     import: @layout
     return: int
     run:
-        if: Arena\page_mask_to_size_t\slot(0U 0U) != 0U || Arena\page_mask_to_size_t\slot(1U 0U) != 0U
+        if: Arena\page_shift_to_size_t\slot(0U 60U 0U) != 0U || Arena\page_shift_to_size_t\slot(1U 60U 0U) != 0U
             return: 1
-        if: Arena\page_mask_to_size_t\slot(1U 15U) != 9U || Arena\page_mask_to_size_t\slot(2U 15U) != 3U || Arena\page_mask_to_size_t\slot(3U 15U) != 13U
+        if: Arena\page_shift_to_size_t\slot(1U 60U 15U) != 9U || Arena\page_shift_to_size_t\slot(2U 60U 15U) != 3U || Arena\page_shift_to_size_t\slot(3U 60U 15U) != 13U
             return: 2
-        if: Arena\page_mask_to_size_t\slot(9U 15U) != Arena\page_mask_to_size_t\slot(17U 15U)
+        if: Arena\page_shift_to_size_t\slot(9U 60U 15U) != Arena\page_shift_to_size_t\slot(17U 60U 15U)
             return: 3
         raw :@byte Memory\bytes\allocate(530000U)
         arena :@KernelArena (cast: (@KernelArena) Memory\count_size\allocate(1U sizeof(KernelArena)))
@@ -27,6 +27,7 @@ TerraArenaPageIndexCheck:
         if: pages\keys = 0 || pages\chunks = 0
             return: 5
         pages\mask := 15U
+        pages\shift := 60U
         arena\pages := pages
         aligned :uintptr_t (((cast: (uintptr_t) raw) + 4095U) / 4096U) * 4096U
         first\bytes := (cast: (@byte) (aligned + 32U))
@@ -37,7 +38,7 @@ TerraArenaPageIndexCheck:
         if: (cast: (uintptr_t) first\bytes) >> 12U != (cast: (uintptr_t) second\bytes) >> 12U
             return: 6
         distance :size_t 1U
-        while: distance <= 128U && Arena\page_mask_to_size_t\slot(page 15U) != Arena\page_mask_to_size_t\slot(page + distance 15U)
+        while: distance <= 128U && Arena\page_shift_to_size_t\slot(page 60U 15U) != Arena\page_shift_to_size_t\slot(page + distance 60U 15U)
             distance += 1U
         if: distance > 128U
             return: 7

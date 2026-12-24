@@ -1,0 +1,80 @@
+# A LETTER TO A MADE THREAD RUNS THE READY MACHINE CODE OF ITS METHOD where that code is handed no graph. `ends` takes none, so the copy has its row and it runs natively;
+# `sys.endturn()` in it leaves by the landing of the call and closes the wait as the interpreted call does, with no answer. `bumps` writes a place of its own Structure and
+# is interpreted: it writes the copy, not the maker. `through` is clean itself and calls `peek`, which reads a place of the maker's root: it has no row in the copy,
+# and is refused by the interpreter as it was before (a path whose Structure is not found)
+NativeMade:
+    n :int 0
+    ends:
+        return: int
+        at_once:
+            sys.endturn()
+            return: 5
+    bumps:
+        return: int
+        one:
+            n := n + 1
+            return: n
+    peek:
+        return: int
+        one:
+            return: Heard\bumps
+    through:
+        return: int
+        two:
+            return: peek\one()
+Heard:
+    ends :int 0
+    through :int 0
+    c:
+        note:
+            Heard\through := Heard\through + 1
+    bumps :int 0
+    a:
+        note:
+            Heard\ends := Heard\ends + 1
+    b:
+        note:
+            Heard\bumps := Heard\bumps + 1
+PostNativeMade:
+    import: @layout
+    turns :int 0
+    worker :@ 0
+    return: int
+    turn:
+        PostNativeMade\turns := PostNativeMade\turns + 1
+        me :@KernelLmx Thread\ref_lmx\current()
+        arena :@KernelArena Thread\item_to_ref_KernelArena\arena(me)
+        if: PostNativeMade\turns = 1
+            PostNativeMade\worker := sys.thread(@NativeMade)
+            asked :@ PostNativeMade\worker
+            post:
+                ask:
+                    asked\ends\at_once()
+                answer:
+                    Heard\a\note
+            post:
+                ask:
+                    asked\bumps\one()
+                answer:
+                    Heard\b\note
+            post:
+                ask:
+                    asked\through\two()
+                answer:
+                    Heard\c\note
+        if: PostNativeMade\turns > 100000
+            NativeMade\ends\at_once()
+            NativeMade\bumps\one()
+            NativeMade\through\two()
+        if: PostNativeMade\turns < 400 && arena\waits != 0
+            sys.endturn()
+        if: Heard\ends != 0
+            return: 1
+        if: Heard\bumps != 1
+            return: 2
+        if: Heard\through != 0
+            return: 4
+        if: NativeMade\n != 0
+            return: 3
+        return: (cast: (int) (arena\waits != 0))
+end: PostNativeMade

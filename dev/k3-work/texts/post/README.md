@@ -123,6 +123,18 @@ takes the first name alone for the Thread.
 
 Proved (23:10): three generations equal over 2716ce893, C 174ecb22302c2cd5, main's C and text byte for byte, 59 of 59 cases, those of the root's turns, of `success`, of the lent turn and of mail among them.
 
+## A call that is not made is told to its asker (22:40, over be50a6b6c; fable_pc, POST-AND-THREAD-READING-20261223)
+
+- **A third kind of letter, `refusal`:** the number of the wait, and the words in `value`. It closes the wait and is said on the asker's side, «a call of a post was not made: …»; no answer is called. When `undelivered:` is written, it takes this letter. Sent for: no such method; what the interpreter refuses; a result no letter carries (the
+  words say that the call was made); a method with no result while an answer waits (before the call); a Thread that ends with calls in its box (`arena_item_to_int ended`, at its last boundary, and from settle.lm2 for those that came later). Where the asker wants no outcome there is no wait, and the words are said at the recipient.
+- **A letter goes one step only:** to the Thread itself, its maker, or a Thread it made and still holds, asked by the address alone (`near`), so a settled Thread is not read. Any other was put into the box of the Thread on the way, which would have made the call itself. Relaying is not written.
+- **Only letters of the exchange are taken** (`item_to_ref_lmx next`); any other stays for `receive`.
+- **`send`, when it is written, lays its letter in KernelArena `leaving`, with `post`:** one list, one order (opus). The staged list of the box stays for the kernel's own mail.
+- **A turn of the root that fails:** there is none today that would publish: a letter's turn that is short of memory drops its letters, and the root's CODE has no failed end but abort. When a declared failure can leave the root's CODE without an abort, `finish` and `again` (stub.lm2) must drop the letters of that turn.
+- `@S` of a Structure that holds groups of methods is written (walk.lm2 `addressed`), so `sys.thread(@Counter)` takes a Counter with methods. An `answer:` that leads to no method is refused, 11.
+
+`worker :lmx 0` in DATA comes by the common rule when `lmx` is described as a pointer (mac). Next here: actuals by name (`apply_named.py`, written; it waits for the interpreter's entry), then the interpreter.
+
 ## The order
 
 1. ~~The forms refused by their own names~~ Done already: 15, «call_method post», «call_method send», «call_method receive». The wrong words that haiku and coder saw came of the NAME `Service`, which is a Structure of the kernel at the same root (opus has it).

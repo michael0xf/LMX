@@ -1,0 +1,33 @@
+include: "<stddef.h>"
+
+# e099: example 99 (LMX_semantics.en.md:1857)
+ArrayCopyProbe:
+    return: @
+    run:
+        throws: copy(@`:=`\throws) ReceiverIndex
+        destination :[]int [1 2 3]
+        source :[3]int [8 13 21]
+        destination := source
+        reference :@[]int @source
+        reference[0] := 99
+        return: (destination[0] source[0] reference[0])
+
+E099:
+    import: @layout
+    return: int
+    run:
+        differs :int 0
+        a :int 0
+        b :int 0
+        c :int 0
+        (a b c) := ArrayCopyProbe\run()
+        if: a != 8
+            Platform.text_code\line("e099 destination0, book 8" (cast: (int) (a)))
+            differs := 1
+        if: b != 99
+            Platform.text_code\line("e099 source0, book 99" (cast: (int) (b)))
+            differs := 1
+        if: c != 99
+            Platform.text_code\line("e099 reference0, book 99" (cast: (int) (c)))
+            differs := 1
+        return: differs

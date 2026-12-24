@@ -92,6 +92,8 @@ immutable:
                 # a selected Structure (sys.translate): a method of the running program it calls is compiled already and gets a prototype line, not a body
                 state\protos := 0
                 state\piece_calls := 0
+                state\piece_widest := 0U
+                state\decimal_met := 0
                 state\piece_count := 0U
                 state\pieces_written := 0U
                 state\piece_statement := 0
@@ -281,24 +283,11 @@ immutable:
                                 above := above\parent
                             written_at := written_at + 1U
                     # THE TYPE ALONE BRINGS THE MODULE'S LINES (opus, 24 December): a program that writes `decimal` values and calls decNumber itself reaches no method of the module `Decimal`, and yet its
-                    # C needs what the module includes; a program names the package and nothing of its C. The bodies written name the TYPE by its word, `decimal` (the C name comes later)
-                    if: outcome = 0
+                    # C needs what the module includes; a program names the package and nothing of its C. The walk marks the TYPE where it classifies a head (WalkState decimal_met)
+                    if: outcome = 0 && state\decimal_met != 0
                         decimal_module :@@ Walk\arena_named_to_ref_ref\found(arena root Names\arena_bytes_count\intern(arena "Decimal" 7U))
                         if: decimal_module != 0 && Printer\arena_place\field(arena decimal_module) = Printer\field\frame
-                            seen :int 0
-                            looked :size_t 0U
-                            written :@char methods\bytes
-                            while: seen = 0 && looked + 7U <= methods\used
-                                if: Memory\left_right_count\compare(written + looked "decimal" 7U) = 0
-                                    int: before := 0, after := 0
-                                    if: looked > 0U && Text\value\is_word_byte(written[looked - 1U]) != 0
-                                        before := 1
-                                    if: looked + 7U < methods\used && Text\value\is_word_byte(written[looked + 7U]) != 0
-                                        after := 1
-                                    if: before = 0 && after = 0
-                                        seen := 1
-                                looked := looked + 1U
-                            if: seen != 0 && UnitDeclarations\arena_holder_out_to_int\lines(arena (cast: (@KernelLmx) decimal_module@) declarations) != 0
+                            if: UnitDeclarations\arena_holder_out_to_int\lines(arena (cast: (@KernelLmx) decimal_module@) declarations) != 0
                                 outcome := 2
                     # the signatures that the aliases of the modules name (`S :: @Shape`): the typedefs `fnptr: S (…) result` of the declarations
                     if: outcome = 0
@@ -336,8 +325,15 @@ immutable:
                                 looked := looked + 1U
                             if: Unit\arena_refused_word_node_to_int\note(arena @(state\unwritten) "a record of the layout has a field with no spelling" registry) = 0
                                 outcome := 1
-                if: outcome = 0 && declarations != 0 && state\piece_calls != 0 && LowerOut\text_word_to_int\add(declarations "fnptr: lm_piece (context :@; failure :@size_t) int\nstruct: lm_record\n    entry :@ 0\n    context :@ 0\nstruct: lm_context\n    a0 :@ 0\n    a1 :@ 0\n    a2 :@ 0\n    a3 :@ 0\n    a4 :@ 0\n    a5 :@ 0\n    a6 :@ 0\n    a7 :@ 0\n    a8 :@ 0\n    a9 :@ 0\n    a10 :@ 0\n    a11 :@ 0\n    a12 :@ 0\n    a13 :@ 0\n    a14 :@ 0\n    a15 :@ 0\n    a16 :@ 0\n    a17 :@ 0\n    a18 :@ 0\n    a19 :@ 0\n    a20 :@ 0\n    a21 :@ 0\n    a22 :@ 0\n    a23 :@ 0\n    a24 :@ 0\n    a25 :@ 0\n    a26 :@ 0\n    a27 :@ 0\n    a28 :@ 0\n    a29 :@ 0\n    a30 :@ 0\n    a31 :@ 0\n    a32 :@ 0\n    a33 :@ 0\n    a34 :@ 0\n    a35 :@ 0\n    a36 :@ 0\n    a37 :@ 0\n    a38 :@ 0\n    a39 :@ 0\n    a40 :@ 0\n    a41 :@ 0\n    a42 :@ 0\n    a43 :@ 0\n    a44 :@ 0\n    a45 :@ 0\n    a46 :@ 0\n    a47 :@ 0\n    a48 :@ 0\n    a49 :@ 0\n    a50 :@ 0\n    a51 :@ 0\n    a52 :@ 0\n    a53 :@ 0\n    a54 :@ 0\n    a55 :@ 0\n    a56 :@ 0\n    a57 :@ 0\n    a58 :@ 0\n    a59 :@ 0\n    a60 :@ 0\n    a61 :@ 0\n    a62 :@ 0\n    a63 :@ 0\n") != 0
+                if: outcome = 0 && declarations != 0 && state\piece_calls != 0 && LowerOut\text_word_to_int\add(declarations "fnptr: lm_piece (context :@; failure :@size_t) int\nstruct: lm_record\n    entry :@ 0\n    context :@ 0\nstruct: lm_context\n") != 0
                     outcome := 2
+                if: outcome = 0 && declarations != 0 && state\piece_calls != 0
+                    # the context record has as many fields as the widest piece of the unit needs, one at least
+                    field_at :size_t 0U
+                    while: outcome = 0 && (field_at = 0U || field_at < state\piece_widest)
+                        if: LowerOut\text_word_to_int\add(declarations "    a") != 0 || LowerOut\text_number_to_int\write(declarations field_at) != 0 || LowerOut\text_word_to_int\add(declarations " :@ 0\n") != 0
+                            outcome := 2
+                        field_at := field_at + 1U
                 if: outcome = 0 && declarations != 0 && state\protos != 0 && state\protos\used != 0U
                     if: LowerOut\text_word_to_int\add(declarations "prototype:\n") != 0 || LowerOut\text_bytes_count_to_int\add(declarations state\protos\bytes state\protos\used) != 0
                         outcome := 2
@@ -620,8 +616,14 @@ immutable:
                     # the root is the method and no group: its own level is the cells of the root, once (a group as well would hold them a second time, and a name would be ambiguous, B5)
                     state\method := state\code_root
                     state\group := 0
-                    # R0 has no DATA and no user arguments, and the pointer to the graph is its local (CORE.md:66, :71): the graph of the Thread that its entry gives
-                    state\callee := Walk\state_text_text_text_to_ref_lmx\library(state "Thread" "item_to_ref_lmx" "graph")
+                    # R0 has no DATA and no user arguments, and the pointer to the graph is its local (CORE.md:66, :71): the graph of the Thread that its entry gives.
+                    # Under sys.translate the code of the root is a Structure S that stands in a graph: its pointer is S, and whoever runs the code hands it, an input of the entry
+                    selected :int 0
+                    if: state\code_root\parent != 0
+                        selected := 1
+                    state\callee := 0
+                    if: selected = 0
+                        state\callee := Walk\state_text_text_text_to_ref_lmx\library(state "Thread" "item_to_ref_lmx" "graph")
                     if: state\callee != 0
                         LowerOut\text_word_to_int\add(r0made "    lm0_graph :@KernelLmx ")
                         if: Walk\state_slot_text_to_int\named_path(state 0 r0made) != 0
@@ -684,7 +686,10 @@ immutable:
                                 Platform\text\line(r0line\bytes)
                                 LowerOut\text_to_int\release(r0line)
                         return: 1
-                    LowerOut\text_word_to_int\add(r0sink "R0:\n    R0:\n        thread :@KernelLmx\n        return: int\n")
+                    LowerOut\text_word_to_int\add(r0sink "R0:\n    R0:\n        thread :@KernelLmx\n")
+                    if: selected != 0
+                        LowerOut\text_word_to_int\add(r0sink "        lm0_graph :@KernelLmx\n")
+                    LowerOut\text_word_to_int\add(r0sink "        return: int\n")
                     UnitText\unit_text_to_int\lines(r0sink r0made\bytes r0made\used 8U)
                     LowerOut\text_to_int\release(r0made)
                 # the groups reached, each with its sink
@@ -1156,6 +1161,9 @@ immutable:
                         return: 2
                     Memory\address\free(c_name)
                     number := number + 1U
+                # the keys of the calls of C follow the names, each line begins with `!`
+                if: state\c_keys != 0 && state\c_keys\used != 0U && LowerOut\text_bytes_count_to_int\add(names state\c_keys\bytes state\c_keys\used) != 0
+                    return: 2
                 return: 0
         ---
         state_sinks_to_int:
@@ -1232,12 +1240,17 @@ immutable:
                         copied := at
                         continue
                     # the hole of a call of a method taken as written, which takes the pointer
-                    if: after + 1U < text\used && text\bytes[after] = 'T' && text\bytes[after + 1U] = '\001'
-                        after := after + 2U
+                    if: after + 1U < text\used && text\bytes[after] = 'T' && text\bytes[after + 1U] = '\002'
+                        # the owner of the word taken, as the caller reaches it, stands between the two bytes
+                        taken_at :size_t after + 2U
+                        taken_end :size_t taken_at
+                        while: taken_end < text\used && text\bytes[taken_end] != '\001'
+                            taken_end := taken_end + 1U
+                        after := taken_end + 1U
                         if: after >= text\used || text\bytes[after] != '(' || has = 0
                             Unit\arena_refused_word_node_to_int\note(state\arena @(state\unwritten) "a method that reads the program graph is called where no pointer to it stands" state\wanted)
                             return: 1
-                        if: LowerOut\text_word_to_int\add(made "(lm0_graph") != 0
+                        if: LowerOut\text_word_to_int\add(made "(") != 0 || LowerOut\text_bytes_count_to_int\add(made text\bytes + taken_at taken_end - taken_at) != 0
                             return: 1
                         after := after + 1U
                         if: after >= text\used || text\bytes[after] != ')'
@@ -1250,11 +1263,19 @@ immutable:
                     while: after < text\used && text\bytes[after] >= '0' && text\bytes[after] <= '9'
                         number := number * 10U + (cast: (size_t) (text\bytes[after] - '0'))
                         after := after + 1U
-                    if: after >= text\used || text\bytes[after] != '\001' || number = 0U || number >= state\reads_graph_room
+                    if: after >= text\used || text\bytes[after] != '\002' || number = 0U || number >= state\reads_graph_room
                         # said here, with its own sentence: a note of the walk made after the methods are written has no one to carry it into `unwritten`, and the empty list read as short memory
                         Unit\arena_refused_word_node_to_int\note(state\arena @(state\unwritten) "a text of a method holds a mark of the graph pointer that no method stands for" state\wanted)
                         return: 1
-                    after := after + 1U
+                    # the callee's owner, as the caller reaches it, stands between the two bytes
+                    owner_at :size_t after + 1U
+                    owner_end :size_t owner_at
+                    while: owner_end < text\used && text\bytes[owner_end] != '\001'
+                        owner_end := owner_end + 1U
+                    if: owner_end >= text\used
+                        Unit\arena_refused_word_node_to_int\note(state\arena @(state\unwritten) "a mark of the graph pointer that does not end" state\wanted)
+                        return: 1
+                    after := owner_end + 1U
                     if: state\reads_graph[number] != 0
                         if: after >= text\used || text\bytes[after] != '('
                             Unit\arena_refused_word_node_to_int\note(state\arena @(state\unwritten) "the address of a method that reads the program graph is taken: it cannot be handed the pointer to the graph" (cast: (@KernelLmx) state\reach[number - 1U]))
@@ -1263,7 +1284,7 @@ immutable:
                         if: has = 0
                             Unit\arena_refused_word_node_to_int\note(state\arena @(state\unwritten) "a method that reads the program graph is called where no call of it is recorded, so the pointer to the graph is not handed down" (cast: (@KernelLmx) state\reach[number - 1U]))
                             return: 1
-                        if: LowerOut\text_word_to_int\add(made "(lm0_graph") != 0
+                        if: LowerOut\text_word_to_int\add(made "(") != 0 || LowerOut\text_bytes_count_to_int\add(made text\bytes + owner_at owner_end - owner_at) != 0
                             return: 1
                         after := after + 1U
                         if: after >= text\used || text\bytes[after] != ')'

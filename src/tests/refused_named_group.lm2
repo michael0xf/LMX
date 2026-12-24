@@ -1,0 +1,12 @@
+# `f((v := e))`: the grouper opens a round group of one thing, so this is the named actual `v` (the author, 24 December); the callee has no input of that name
+RefusedNamedGroup:
+    one:
+        x :int
+        return: int
+        run:
+            return: x
+    return: int
+    run:
+        total :int 3
+        return: RefusedNamedGroup\one\run((total := total + 2))
+end: RefusedNamedGroup

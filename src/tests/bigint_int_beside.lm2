@@ -1,0 +1,73 @@
+# bigint_int_beside.lm2 (mac-haiku, for mac-numbers, 24 December 2026): a bigint beside an int (the int goes to bigint): + - * / % and the comparisons, op= with an int, one octal numeral.
+# Written by gen_bigint_signs.py, which computes every expected value in Python (`/` and `%` truncate toward zero, as C;
+# `**` takes an int exponent). Each check returns its own number; 0 where all pass. NOT RUN: the tool with the signs of bigint is not built yet.
+
+BigintIntBeside:
+    return: int
+    run:
+        b :bigint 1000000000000000000000
+        r1 :bigint b + 5
+        er1 :bigint 1000000000000000000005
+        if: r1 != er1
+            return: 1
+        r2 :bigint 5 - b
+        er2 :bigint -999999999999999999995
+        if: r2 != er2
+            return: 2
+        r3 :bigint b - 2147483647
+        er3 :bigint 999999999997852516353
+        if: r3 != er3
+            return: 3
+        r4 :bigint b * (-3)
+        er4 :bigint -3000000000000000000000
+        if: r4 != er4
+            return: 4
+        r5 :bigint (-3) * b
+        er5 :bigint -3000000000000000000000
+        if: r5 != er5
+            return: 5
+        r6 :bigint b / 2147483647
+        er6 :bigint 465661287524
+        if: r6 != er6
+            return: 6
+        r7 :bigint b % 7
+        er7 :bigint 6
+        if: r7 != er7
+            return: 7
+        r8 :bigint (-b) % 7
+        er8 :bigint -6
+        if: r8 != er8
+            return: 8
+        if: b <= 2147483647
+            return: 9
+        if: (-2147483647) >= b
+            return: 10
+        if: b != 1000000000000000000000
+            return: 11
+        if: b = 5
+            return: 12
+        b += 1
+        eb1 :bigint 1000000000000000000001
+        if: b != eb1
+            return: 13
+        o1 :bigint 0777777777777777777777
+        eo1 :bigint 9223372036854775807
+        if: o1 != eo1
+            return: 14
+        o2 :bigint o1 - 1
+        eo2 :bigint 9223372036854775806
+        if: o2 != eo2
+            return: 15
+        o3 :bigint o1 / 3
+        eo3 :bigint 3074457345618258602
+        if: o3 != eo3
+            return: 16
+        o4 :bigint o1 % 3
+        eo4 :bigint 1
+        if: o4 != eo4
+            return: 17
+        o5 :bigint (-7) * o1
+        eo5 :bigint -64563604257983430649
+        if: o5 != eo5
+            return: 18
+        return: 0

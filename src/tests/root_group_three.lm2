@@ -1,0 +1,29 @@
+include: "<stddef.h>"
+
+# group-return-a: (a b c) := f() receives three ints from a group result (return: (x y z)).
+# Book: LMX_semantics.en.md section 8.1 (the result is described in DATA and given in CODE)
+# and section 14.2 (group assignment is positional, line 2321).
+# Exit 0 when all three values match; otherwise the number of the first failed check.
+ProduceA:
+    return: @
+    f:
+        x :int 7
+        y :int 8
+        z :int 9
+        return: (x y z)
+
+GroupReturnA:
+    import: @layout
+    return: int
+    run:
+        a :int 0
+        b :int 0
+        c :int 0
+        (a b c) := ProduceA\f()
+        if: a != 7
+            return: 1
+        if: b != 8
+            return: 2
+        if: c != 9
+            return: 3
+        return: 0

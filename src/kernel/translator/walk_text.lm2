@@ -19,13 +19,6 @@ immutable:
                     return: 0
                 cells :@@ (cast: (@@) made\storage)
                 cells[0] := slot@
-                # a declaration whose TYPE is kept as Frames `@` is written by its word (builder.lm2 plain)
-                plain_copy :@KernelLmx Builder\arena_slot_to_ref_lmx\plain(arena slot)
-                if: plain_copy != 0
-                    cells[0] := (cast: (@) plain_copy)
-                # only the copy is new and needs the name; the value standing at slot bears it already, and it may be a kernel's record, which nothing names again
-                if: name != 0 && plain_copy != 0
-                    Names\arena_slot_record\bind(arena @cells[0] name)
                 return: Writer\arena_structure\text(arena made)
             # the TYPE of the record at slot: its record's TYPE, that of a declaration without a value being the target of its absence
             recorded:
@@ -107,6 +100,8 @@ immutable:
                 current :@KernelLmx type
                 pointers :int 0
                 while: current != 0
+                    if: Types\arena_type_to_int\bigint_cell(arena current) != 0
+                        return: LowerOut\text_word_to_int\add(text "bigint")
                     fields :@KernelTypeFields (cast: (@KernelTypeFields) current\storage)
                     # the TYPE `lmx`, a pointer to any Structure, is `@KernelLmx` of C
                     if: current = Types\arena_to_ref_lmx\lmx_pointer(arena)

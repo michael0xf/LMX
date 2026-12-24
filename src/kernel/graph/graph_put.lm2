@@ -183,6 +183,11 @@ immutable:
                     return: Types\system_types_offset\description(spelled_roots\types 33U)
                 if: index = 63U
                     return: Types\arena_to_ref_lmx\decimal_class(arena)
+                if: index = 65U
+                    bigint_roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
+                    return: bigint_roots\bigint_type
+                if: index = 66U
+                    return: Types\arena_to_ref_lmx\bigint_class(arena)
                 if: index < 100U
                     return: 0
                 return: (cast: (@KernelLmx) held[index - 100U])

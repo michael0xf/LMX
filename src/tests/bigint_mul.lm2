@@ -1,0 +1,80 @@
+# bigint_mul.lm2 (mac-haiku, for mac-numbers, 24 December 2026): the signs of bigint under *, the product of zero is 0 and not -0, and the op= form *=.
+# Written by gen_bigint_signs.py, which computes every expected value in Python (`/` and `%` truncate toward zero, as C;
+# `**` takes an int exponent). Each check returns its own number; 0 where all pass. NOT RUN: the tool with the signs of bigint is not built yet.
+
+BigintMul:
+    return: int
+    run:
+        x0 :bigint 3
+        y0 :bigint 4
+        p0 :bigint x0 * y0
+        ep0 :bigint 12
+        if: p0 != ep0
+            return: 1
+        x0 *= y0
+        if: x0 != ep0
+            return: 2
+        x1 :bigint -3
+        y1 :bigint 4
+        p1 :bigint x1 * y1
+        ep1 :bigint -12
+        if: p1 != ep1
+            return: 3
+        x1 *= y1
+        if: x1 != ep1
+            return: 4
+        x2 :bigint 3
+        y2 :bigint -4
+        p2 :bigint x2 * y2
+        ep2 :bigint -12
+        if: p2 != ep2
+            return: 5
+        x2 *= y2
+        if: x2 != ep2
+            return: 6
+        x3 :bigint -3
+        y3 :bigint -4
+        p3 :bigint x3 * y3
+        ep3 :bigint 12
+        if: p3 != ep3
+            return: 7
+        x3 *= y3
+        if: x3 != ep3
+            return: 8
+        x4 :bigint 0
+        y4 :bigint -99
+        p4 :bigint x4 * y4
+        ep4 :bigint 0
+        if: p4 != ep4
+            return: 9
+        x4 *= y4
+        if: x4 != ep4
+            return: 10
+        x5 :bigint 18446744073709551616
+        y5 :bigint 18446744073709551616
+        p5 :bigint x5 * y5
+        ep5 :bigint 340282366920938463463374607431768211456
+        if: p5 != ep5
+            return: 11
+        x5 *= y5
+        if: x5 != ep5
+            return: 12
+        x6 :bigint -100000000000000000000
+        y6 :bigint 100000000000000000000
+        p6 :bigint x6 * y6
+        ep6 :bigint -10000000000000000000000000000000000000000
+        if: p6 != ep6
+            return: 13
+        x6 *= y6
+        if: x6 != ep6
+            return: 14
+        x7 :bigint -1180591620717411303424
+        y7 :bigint -1180591620717411303425
+        p7 :bigint x7 * y7
+        ep7 :bigint 1393796574908163946347162983661240005427200
+        if: p7 != ep7
+            return: 15
+        x7 *= y7
+        if: x7 != ep7
+            return: 16
+        return: 0

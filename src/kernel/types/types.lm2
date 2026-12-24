@@ -313,6 +313,21 @@ immutable:
                     return: 1
                 if: system() != 0
                     return: 1
+                # `bigint` (opus, 24 December): its cell holds the reference to an immutable Array of uint32_t; the description takes the family of a pointer after it was linked with no target, so no
+                # search of the pointers by their target finds it
+                uint32_slot :@@ Types\arena_spelled\slot(arena "uint32_t")
+                bigint_slot :@@ Types\arena_spelled\slot(arena "bigint")
+                if: uint32_slot = 0 || bigint_slot = 0
+                    return: 1
+                roots\bigint_limbs := Types\arena_element_axes\intern(arena (cast: (@KernelLmx) uint32_slot@) axes)
+                roots\bigint_type := (cast: (@KernelLmx) bigint_slot@)
+                if: roots\bigint_limbs = 0 || roots\bigint_type = 0
+                    return: 1
+                bigint_fields :@KernelTypeFields (cast: (@KernelTypeFields) roots\bigint_type\storage)
+                bigint_fields\family := Types\arena_to_ref_lmx\pointer(arena)
+                (bigint_fields\target)@ := roots\bigint_limbs
+                # the word `bigint` was met here by the kernel itself: the mark is of the program's text
+                roots\bigint_written := 0
                 # this arena is complete here, and the arenas that are derived from it read it (the descriptors and their names) and never write it (CORE 7 #post-between-threads: «An `independent: immutable`
                 # operator cannot change its graph, and every L3 Thread may use it at the same time»): its two name indexes and its index of the TYPE rows by target are made now, by its own Thread,
                 # so that no read of it makes one
@@ -341,12 +356,12 @@ immutable:
                 roots\quoted := Types\arena_bytes_alignment\primary(arena 0U 1U)
                 if: roots\name = 0 || roots\written_decimal = 0 || roots\hex = 0 || roots\octal = 0 || roots\quoted = 0
                     return: 1
-                roots\types := RuntimeRecords\arena_parent_count\create_shape(arena arena\root 34U)
+                roots\types := RuntimeRecords\arena_parent_count\create_shape(arena arena\root 35U)
                 if: roots\types = 0
                     return: 1
                 slots :@@ (cast: (@@) roots\types\storage)
                 i :size_t 0U
-                while: i < 34U
+                while: i < 35U
                     spelled :@char spelling_at\of(i)
                     # The namespace keeps one named reference value per spelling. Aliases share the descriptor.
                     slots[i] := RuntimeRecords\arena_value_to_ref_ref\make(arena 0)
@@ -387,9 +402,10 @@ immutable:
                 spelled_other\alias("ssize_t" "ptrdiff_t")
                 spelled_description\put("lmx" roots\lmx_pointer)
                 spelled_bytes_alignment\own("decimal" 16U 8U)
+                spelled_bytes_alignment\own("bigint" sizeof(@) sys.alignof(@))
                 # every name of the set holds its description
                 i := 0U
-                while: i < 34U
+                while: i < 35U
                     description :@KernelLmx Types\system_types_offset\description(roots\types i)
                     if: Records\value\type_of((cast: (@byte) description)) != roots\meta
                         return: 1
@@ -403,6 +419,9 @@ immutable:
                 # the class of opaque handles, which a TYPE does not carry as a number
                 roots\opaque_class := Types\arena_bytes_alignment\primary(arena 0U 1U)
                 roots\decimal_class := Types\arena_bytes_alignment\primary(arena 0U 1U)
+                roots\bigint_class := Types\arena_bytes_alignment\primary(arena 0U 1U)
+                if: roots\bigint_class = 0
+                    return: 1
                 if: roots\signed_class = 0 || roots\unsigned_class = 0 || roots\logical_class = 0 || roots\floating_class = 0 || roots\opaque_class = 0 || roots\decimal_class = 0
                     return: 1
                 # the numeric classes of the names, written one call each: the Array machinery is not used by the start of the TYPEs
@@ -433,6 +452,7 @@ immutable:
                 spelled_numeric\mark("ldouble" roots\floating_class 160)
                 spelled_numeric\mark("bool" roots\logical_class 1)
                 spelled_numeric\mark("decimal" roots\decimal_class 0)
+                spelled_numeric\mark("bigint" roots\bigint_class 0)
                 char_class :@KernelLmx roots\unsigned_class
                 if: (cast: (int) (cast: (char) -1)) < 0
                     char_class := roots\signed_class
@@ -524,6 +544,8 @@ immutable:
                         return: "lmx"
                     if: index = 33U
                         return: "decimal"
+                    if: index = 34U
+                        return: "bigint"
                     return: 0
             ---
             spelled_numeric:
@@ -772,6 +794,10 @@ immutable:
                     return: 0
                 if: Types\arena_type_to_ref_lmx\template_name(arena type) != 0
                     return: 0
+                # `bigint` has its own word, and where it is an element it ends the chain as a base does
+                bigint_type :@KernelLmx ((cast: (@KernelRootFields) canonical\root\storage))\bigint_type
+                if: type = bigint_type
+                    return: 0
                 # the parts read off the descriptor chain, outermost first: a row of the axes of one Array
                 # (each part the axis spelling: its size, or [] for the absent one), a row of k pointers
                 # as many places as the chain has parts at most, counted before (docs/spec/CORE.md 0.1 row 7): a row of pointers is one, an Array one for each of its axes
@@ -779,9 +805,9 @@ immutable:
                 probe :@KernelLmx type
                 while: probe != 0
                     probe_fields :@KernelTypeFields (cast: (@KernelTypeFields) probe\storage)
-                    if: probe_fields\family = Types\arena_to_ref_lmx\pointer(canonical)
+                    if: probe != bigint_type && probe_fields\family = Types\arena_to_ref_lmx\pointer(canonical)
                         room := room + 1U
-                        while: probe != 0 && (cast: (@KernelTypeFields) probe\storage)\family = Types\arena_to_ref_lmx\pointer(canonical)
+                        while: probe != 0 && probe != bigint_type && (cast: (@KernelTypeFields) probe\storage)\family = Types\arena_to_ref_lmx\pointer(canonical)
                             probe := (cast: (@KernelLmx) ((cast: (@KernelTypeFields) probe\storage)\target)@)
                         continue
                     if: probe_fields\family != Types\arena_to_ref_lmx\characters(canonical) || (probe_fields\axes)@ = 0
@@ -800,12 +826,12 @@ immutable:
                 failed :int 0
                 while: at != 0
                     at_fields :@KernelTypeFields (cast: (@KernelTypeFields) at\storage)
-                    if: at_fields\family = Types\arena_to_ref_lmx\pointer(canonical)
+                    if: at != bigint_type && at_fields\family = Types\arena_to_ref_lmx\pointer(canonical)
                         k :size_t 0U
                         run :@KernelLmx at
                         while: run != 0
                             run_fields :@KernelTypeFields (cast: (@KernelTypeFields) run\storage)
-                            if: run_fields\family != Types\arena_to_ref_lmx\pointer(canonical)
+                            if: run = bigint_type || run_fields\family != Types\arena_to_ref_lmx\pointer(canonical)
                                 break
                             k := k + 1U
                             run := (cast: (@KernelLmx) (run_fields\target)@)
@@ -1016,6 +1042,12 @@ immutable:
                 if: type = 0
                     return: 0
                 return: (cast: (int) (Types\item_to_ref_lmx\numeric(type) = Types\arena_to_ref_lmx\decimal_class(arena)))
+            # whether the TYPE is the system TYPE `bigint`: of the family pointer, and no pointer for the language
+            bigint_cell:
+                if: type = 0
+                    return: 0
+                roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
+                return: (cast: (int) (type = roots\bigint_type))
             # a scalar holds its value in its bytes: a primary of its own family, neither a Structure family nor a pointer;
             # name, void and the literal families have no bytes
             scalar:
@@ -1503,6 +1535,9 @@ immutable:
             decimal_class:
                 roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
                 return: roots\decimal_class
+            bigint_class:
+                roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
+                return: roots\bigint_class
             ---
         # the numeric class of a description: signed, unsigned, logical or floating, or 0
         item_to_ref_lmx:

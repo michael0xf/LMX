@@ -1,0 +1,38 @@
+include: "<stddef.h>"
+
+# c_rows_forms.lm2 (mac, 24 December 2026): the forms of a call of C for which the translator writes a wrapper and a row of `lm_program_c_rows` (kernel/walk.lm2,
+# state_slot_char_char_to_int; kernel/native_thunks.lm2): a statement and a comparison with a written number; a pointer, a char and a float after C's default argument
+# promotions, size_t and ulonglong as they are, a written `c.X`. The program builds only if every wrapper is C that TinyCC takes with -Werror; it gives 0 where the calls
+# themselves give what C gives.
+CRowsForms:
+    import: @layout
+    return: int
+    run:
+        x :int 42
+        ch :char 65
+        f :float 1.5
+        z :size_t 3U
+        big :ulonglong 7ULL
+        a :@char (cast: (@char) "abc")
+        b :@char (cast: (@char) "abd")
+        buf :[16]char
+        c.printf("value %d\n" x)
+        c.printf("char %c\n" ch)
+        c.printf("float %g\n" f)
+        c.printf("%zu %llu\n" z big)
+        c.fprintf(c.stderr "%d\n" x)
+        c.snprintf(@buf[0] 16U "n=%d" 7)
+        c.fflush(c.stdout)
+        # a written zero at a pointer place and at an int place: C takes it as written
+        c.snprintf(0 0U "%d" 0)
+        c.strtol(a 0 10)
+        c.printf("%p\n" (cast: (@) 0))
+        if: c.strcmp(@buf[0] "n=7") != 0
+            return: 1
+        if: c.strcmp(b a) != -1
+            if: c.strstr(a "zz") != 0
+                return: 2
+        if: c.strstr(a "bc") = 0
+            return: 3
+        return: 0
+end: CRowsForms

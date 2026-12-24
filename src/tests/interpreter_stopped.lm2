@@ -1,0 +1,101 @@
+include: "<stddef.h>"
+include: "<stdio.h>"
+
+# A RUN OF THE INTERPRETER ON A STOPPED THREAD (24 December 2026): one that is stopped before the first statement is refused in words, for a 0 that nobody computed is no answer; one that is asked to stop on the way, or ends
+# its turn itself, has the outcome `ended` and tells no value; a method that computes 0 tells 0. Three answers, and each its own. The number of the case that failed, 0 where all are right
+InterpreterStopped:
+    import: @layout
+    return: int
+    run:
+        # the Thread runs: the value is computed
+        if: InterpreterStopped\text_running_to_int\answered("main:\n    return: int\n    run:\n        return: 5\n" 1) != 5
+            return: 1
+        # stopped before the run
+        if: InterpreterStopped\text_running_to_int\answered("main:\n    return: int\n    run:\n        return: 5\n" 0) != -2
+            return: 2
+        # asked to stop by the text itself, in a loop that would not end
+        if: InterpreterStopped\text_running_to_int\answered("main:\n    import: @layout\n    return: int\n    run:\n        fields :@ThreadFields Thread\\item_to_ref_ThreadFields\\fields(Thread\\ref_lmx\\current())\n        Memory\\flag_value\\store(fields\\running 0)\n        n :int 0\n        while: 1 = 1\n            n := n + 1\n        return: 6\n" 1) != -4
+            return: 3
+        # the end of the turn by the text's own word, which is no stop: the arena is told of it
+        if: InterpreterStopped\text_running_to_int\answered("main:\n    import: @layout\n    return: int\n    run:\n        sys.endturn()\n        return: 6\n" 1) != -5
+            return: 5
+        # a 0 that is computed
+        if: InterpreterStopped\text_running_to_int\answered("main:\n    return: int\n    run:\n        n :int 3\n        return: n - 3\n" 1) != 0
+            return: 6
+        # the program makes no Thread current, as many tests do before they close theirs: its own Thread still runs, and so does the program
+        if: InterpreterStopped\text_running_to_int\answered("main:\n    import: @layout\n    return: int\n    run:\n        Thread\\item\\make_current(0)\n        n :int 3\n        n := n + 5\n        return: n\n" 1) != 8
+            return: 7
+        # the program makes another Thread current, as the turn of an executor does: a stop of that one does not end the run, a stop of the run's own does, whichever is current
+        own :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+        apart :@KernelArena Message\canonical_chunk_size\open(Types\arena_to_ref_KernelArena\canonical(own) 4096U)
+        written :@char (cast: (@char) Memory\count_size\allocate(1024U 1U))
+        if: apart = 0 || written = 0
+            return: 20
+        inner :@KernelLmx Thread\arena_graph_limit\create(apart Graph\arena_parent_count\create(apart 0 0U) 1000U)
+        if: inner = 0
+            return: 20
+        c.snprintf(written 1024U "main:\n    import: @layout\n    return: int\n    run:\n        own :@KernelLmx Thread\\ref_lmx\\current()\n        inner :@KernelLmx (cast: (@KernelLmx) %lluULL)\n        Thread\\item\\make_current(inner)\n        fields :@ThreadFields Thread\\item_to_ref_ThreadFields\\fields(inner)\n        Memory\\flag_value\\store(fields\\running 0)\n        n :int 4\n        n := n + 5\n        Thread\\item\\make_current(own)\n        return: n\n" (cast: (ulonglong) (cast: (uintptr_t) inner)))
+        if: InterpreterStopped\text_running_to_int\answered(written 1) != 9
+            return: 8
+        inner_fields :@ThreadFields Thread\item_to_ref_ThreadFields\fields(inner)
+        Memory\flag_value\store(inner_fields\running 1)
+        c.snprintf(written 1024U "main:\n    import: @layout\n    return: int\n    run:\n        own :@KernelLmx Thread\\ref_lmx\\current()\n        inner :@KernelLmx (cast: (@KernelLmx) %lluULL)\n        Thread\\item\\make_current(inner)\n        fields :@ThreadFields Thread\\item_to_ref_ThreadFields\\fields(own)\n        Memory\\flag_value\\store(fields\\running 0)\n        n :int 0\n        while: 1 = 1\n            n := n + 1\n        return: n\n" (cast: (ulonglong) (cast: (uintptr_t) inner)))
+        if: InterpreterStopped\text_running_to_int\answered(written 1) != -4
+            return: 9
+        if: Thread\item_to_int\running(inner) = 0
+            return: 10
+        Memory\address\free(written)
+        # and the Thread runs on afterwards
+        if: InterpreterStopped\text_running_to_int\answered("main:\n    return: int\n    run:\n        return: 7\n" 1) != 7
+            return: 4
+        return: 0
+    ---
+    Held:
+        place :@ 0
+    ---
+    text_running_to_int:
+        text :@char
+        # whether the Thread runs when the run begins; it runs again when this method answers
+        running :int
+        return: int
+        # the value of the text, -2 where it is refused with the words of a stopped Thread, -4 where the Thread was stopped on the way, -5 where the text ended its turn, -1 where anything else came
+        answered:
+            item :@KernelLmx Thread\ref_lmx\current()
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(item)
+            fields :@ThreadFields Thread\item_to_ref_ThreadFields\fields(item)
+            value :@StaticValue (cast: (@StaticValue) Memory\count_size\allocate(1U sizeof(StaticValue)))
+            refused :@P0Document 0
+            graph :@KernelLmx L1Graph\arena_bytes_count_refusal\read(arena text Memory\text\measure(text) @refused)
+            if: graph = 0 || value = 0 || fields = 0
+                return: -3
+            group :@KernelLmx (cast: (@KernelLmx) ((cast: (@@) graph\storage))[0])
+            method :@KernelLmx (cast: (@KernelLmx) ((cast: (@@) group\storage))[length(group) - 1U])
+            holder :@KernelLmx (cast: (@KernelLmx) @Held)
+            cells :@@ (cast: (@@) holder\storage)
+            before :@ cells[0]
+            group\parent := holder
+            cells[0] := (cast: (@) group)
+            rule :@char 0
+            words :@char "the Thread of this run is stopped: nothing is run"
+            arena\turn_ended := 0
+            Memory\flag_value\store(fields\running running)
+            flow :int Interpreter\arena_group_method_arguments_result_rule_to_int\run(arena group method 0 value @rule 0 0)
+            Memory\flag_value\store(fields\running 1)
+            Thread\item\make_current(item)
+            cells[0] := before
+            answer :int -1
+            if: flow = Interpreter\flows\returned && value\state = Static\states\known
+                answer := (cast: (int) value\magnitude)
+            if: flow = Interpreter\flows\ended && value\state != Static\states\known
+                answer := -4
+                if: arena\turn_ended != 0
+                    answer := -5
+            arena\turn_ended := 0
+            if: flow = Interpreter\flows\refused && rule != 0
+                if: Memory\text\measure(rule) = Memory\text\measure(words) && Memory\left_right_count\compare(rule words Memory\text\measure(words)) = 0
+                    answer := -2
+                else:
+                    Platform\text\line(rule)
+            Memory\address\free(value)
+            return: answer
+end: InterpreterStopped

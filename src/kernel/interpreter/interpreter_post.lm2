@@ -113,7 +113,7 @@ immutable:
                 arena\turn_ended := 0
                 words :@char 0
                 flow :int Interpreter\arena_group_method_arguments_result_rule_to_int\run(arena graph graph 0 value @words 0 0)
-                if: flow = Interpreter\flows\returned
+                if: flow = Interpreter\flows\returned || flow = Interpreter\flows\ended
                     if: arena\turn_ended != 0
                         arena\main_due := 2
                     Memory\address\free(value\rule)

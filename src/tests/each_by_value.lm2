@@ -1,0 +1,14 @@
+include: "<stddef.h>"
+
+# `each:` over an Array whose elements are Structures held by value is not written yet: refused by name
+Ge:
+    a :int
+EachByValue:
+    return: int
+    run:
+        gs :[2]Ge
+        total :int 0
+        each: (g :Ge) gs
+            total := total + g\a
+        return: total
+end: EachByValue

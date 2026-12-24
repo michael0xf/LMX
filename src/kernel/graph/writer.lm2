@@ -573,7 +573,7 @@ immutable:
                 value :@byte (cast: (@byte) slot@)
                 arena :@KernelArena state\page\arena
                 of :@KernelTypeFields (cast: (@KernelTypeFields) (Records\value\type_of(value))\storage)
-                if: of\family = Types\arena_to_ref_lmx\pointer(arena) && (cast: (@@) value)@ != 0
+                if: of\family = Types\arena_to_ref_lmx\pointer(arena) && Types\arena_type_to_int\bigint_cell(arena Records\value\type_of(value)) = 0 && (cast: (@@) value)@ != 0
                     forms :@WriterForm state\forms + (state\count - 1U)
                     found :int Writer\state_holder_slot_target_mention_to_int\pathed(state forms\node slot (cast: (@@) value)@ 0)
                     if: found = 1

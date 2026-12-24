@@ -33,9 +33,6 @@ immutable:
             return: @byte
             # the record that the text of a slot writes: its plain copy where it has one
             recorded:
-                plain :@KernelLmx Builder\arena_slot_to_ref_lmx\plain(arena slot)
-                if: plain != 0
-                    return: (cast: (@byte) plain)
                 return: (cast: (@byte) slot@)
         ---
         # the parts of the text of a record that `arena_record_part_to_ref_lmx` gives one by one
@@ -304,6 +301,9 @@ immutable:
                     if: (cast: (@byte) current) = (cast: (@byte) (message_of\target)@)
                         Printer\state_word\write(state "Message")
                         return
+                    if: Types\arena_type_to_int\bigint_cell(arena current) != 0
+                        Printer\state_word\write(state "bigint")
+                        return
                     if: fields\family = Types\arena_to_ref_lmx\pointer(arena)
                         Printer\state_word\write(state "@")
                         current := (cast: (@KernelLmx) (fields\target)@)
@@ -358,6 +358,9 @@ immutable:
                     Printer\state_bytes_count\write(state (cast: (@char) characters\storage) length(characters))
                     return
                 # a decimal is written by the way back of the one encoder (Numbers), the spelling that reads back to the same bytes; an infinity or no number is refused (no spelling reads as them)
+                if: Types\arena_type_to_int\bigint_cell(arena type) != 0
+                    Printer\state_value\unbounded(state value)
+                    return
                 if: Types\arena_type_to_int\decimal_cell(arena type) != 0
                     decimal_place :@char (cast: (@char) Memory\count_size\allocate(48U 1U))
                     int: written := 0
@@ -451,6 +454,15 @@ immutable:
                         Printer\state_number\base_ten(state number)
                     ---
                 Printer\state_value\suffix(state, (cast: (@byte) target))
+            # a `bigint` by its digits, the spelling that reads back to it
+            unbounded:
+                spelled_count :size_t 0U
+                spelled :@char Numbers\record_count_to_ref_char\spelled(value @spelled_count)
+                if: spelled = 0
+                    state\failed := 1
+                    return
+                Printer\state_bytes_count\write(state spelled spelled_count)
+                Memory\address\free(spelled)
             # the suffix of an integer TYPE; value is the TYPE
             suffix:
                 spelled :@KernelLmx Types\arena_type_to_ref_lmx\system_name(state\arena, (cast: (@KernelLmx) value))
@@ -475,6 +487,9 @@ immutable:
             scalar:
                 arena :@KernelArena state\arena
                 type_fields :@KernelTypeFields (cast: (@KernelTypeFields) type\storage)
+                if: Types\arena_type_to_int\bigint_cell(arena type) != 0
+                    Printer\state_value\unbounded(state place)
+                    return
                 if: Types\arena_type_to_int\decimal_cell(arena type) != 0
                     decimal_text :@char (cast: (@char) Memory\count_size\allocate(48U 1U))
                     int: decimal_count := 0
@@ -878,20 +893,36 @@ immutable:
             # what the field of a slot is
             field:
                 # THE ANSWER REMEMBERED (fable_pc and Opus, 24 December): the kind is a pure answer of the slot, the value in it, that value's TYPE, the relation of
-                # names (arena binds) and, for a Structure, its written head (its first cell and its length). An entry is used only while every one of them stands;
-                # nothing else reads the table, and without it every answer is the same. None in the canonical arena, which other Threads read.
+                # names (that arena's binds) and, for a Structure, its written head (its first cell and its length). An entry is used only while every one of them
+                # stands; nothing else reads the table, and without it every answer is the same. The table is the ASKING Thread's, in its own arena, so no Thread
+                # writes where another reads; it serves that arena and the canonical one, which is never freed (another arena has no serial to tell it from one
+                # opened later at its address). The reads of binds are of the arena whose cells are being read anyway, so they add no read across Threads.
                 # An entry holds plain words, not references: the collector neither follows nor judges it, no transfer copies the table, sys.toLmx never sees it
-                if: arena\memo = 0 && arena\root != 0
-                    if: Types\arena_to_ref_KernelArena\canonical(arena) != arena
-                        arena\memo := (cast: (@) Memory\count_size\allocate(1024U sizeof(KernelCellMemo)))
-                        if: arena\memo != 0
-                            Memory\destination_value_count\fill(arena\memo 0 1024U * sizeof(KernelCellMemo))
+                # a Thread's own arena is read by that Thread alone, so once it has its table it is used at one load; only for the canonical arena, which every
+                # Thread reads, the running Thread is asked for, and the table is its arena's
+                reader :@KernelArena 0
+                if: arena\memo != 0
+                    reader := arena
+                else:
+                    if: arena\root != 0
+                        if: Types\arena_to_ref_KernelArena\canonical(arena) != arena
+                            reader := arena
+                        else:
+                            running :@KernelLmx Thread\ref_lmx\current()
+                            if: running != 0
+                                reader := Thread\item_to_ref_KernelArena\arena(running)
+                            if: reader = arena
+                                reader := 0
+                if: reader != 0 && reader\memo = 0
+                    reader\memo := (cast: (@) Memory\count_size\allocate(1024U sizeof(KernelCellMemo)))
+                    if: reader\memo != 0
+                        Memory\destination_value_count\fill(reader\memo 0 1024U * sizeof(KernelCellMemo))
                 entry :@KernelCellMemo 0
                 value :@ place@
                 type :@ 0
                 first :@ 0
                 size :size_t 0U
-                if: arena\memo != 0 && value != 0
+                if: reader != 0 && reader\memo != 0 && value != 0
                     of :@KernelLmx Records\value\type_of((cast: (@byte) value))
                     type := (cast: (@) of)
                     if: of = Types\arena_to_ref_lmx\structure(arena)
@@ -900,10 +931,10 @@ immutable:
                         if: size != 0U
                             cells :@@ (cast: (@@) body\storage)
                             first := cells[0]
-                    table :@KernelCellMemo (cast: (@KernelCellMemo) arena\memo)
+                    table :@KernelCellMemo (cast: (@KernelCellMemo) reader\memo)
                     at :size_t (((cast: (uintptr_t) place) >> 3U) & 1023U)
                     entry := @table[at]
-                    if: entry\place = (cast: (@) place) && entry\value = value && entry\type = type && entry\first = first && entry\size = size && entry\binds = arena\binds
+                    if: entry\place = (cast: (@) place) && entry\value = value && entry\type = type && entry\first = first && entry\size = size && entry\binds = arena\binds && entry\of = (cast: (@) arena)
                         return: entry\kind
                 asked :c.CellAsked sys.c\zero(c.CellAsked)
                 Graph\cell_asked\fill(arena place @asked)
@@ -914,6 +945,7 @@ immutable:
                     entry\first := first
                     entry\size := size
                     entry\binds := arena\binds
+                    entry\of := (cast: (@) arena)
                     entry\kind := asked\kind
                 return: asked\kind
             # an operator, which keeps its neighbours on its line: a sign atom

@@ -380,7 +380,7 @@ immutable:
                 current :@KernelLmx type
                 while: current != 0
                     fields :@KernelTypeFields (cast: (@KernelTypeFields) current\storage)
-                    if: fields\family != Types\arena_to_ref_lmx\pointer(arena)
+                    if: fields\family != Types\arena_to_ref_lmx\pointer(arena) || Types\arena_type_to_int\bigint_cell(arena current) != 0
                         return: depth
                     depth := depth + 1U
                     current := (cast: (@KernelLmx) (fields\target)@)
@@ -395,7 +395,7 @@ immutable:
                 current :@KernelLmx type
                 while: current != 0
                     fields :@KernelTypeFields (cast: (@KernelTypeFields) current\storage)
-                    if: fields\family != Types\arena_to_ref_lmx\pointer(arena)
+                    if: fields\family != Types\arena_to_ref_lmx\pointer(arena) || Types\arena_type_to_int\bigint_cell(arena current) != 0
                         return: current
                     current := (cast: (@KernelLmx) (fields\target)@)
                 return: current

@@ -32,6 +32,7 @@ immutable:
                 arena\pages := 0
                 arena\grown := 0U
                 arena\binds := 0U
+                arena\prototyped := 0
                 arena\memo := 0
                 arena\allocated := 0U
                 arena\collected := 0U
@@ -39,6 +40,7 @@ immutable:
                 arena\rows_sealed := 0
                 arena\rows_older := 0
                 arena\natives_sealed := 0
+                arena\lent := 0
                 arena\natives_older := 0
                 arena\kernel_names := 0
                 arena\kernel_spellings := 0

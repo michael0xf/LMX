@@ -1,0 +1,86 @@
+# bigint_methods.lm2 (mac-haiku, for mac-numbers, 24 December 2026): methods over bigint: parameters and a return of bigint, and recursion 30 deep (30!).
+# Written by gen_bigint_signs.py, which computes every expected value in Python (`/` and `%` truncate toward zero, as C;
+# `**` takes an int exponent). Each check returns its own number; 0 where all pass. NOT RUN: the tool with the signs of bigint is not built yet.
+
+BigintMethods:
+    fact:
+        n :int
+        return: bigint
+        run:
+            one :bigint 1
+            if: n <= 1
+                return: one
+            return: n * BigintMethods\fact\run(n - 1)
+    sum:
+        a :bigint
+        b :bigint
+        return: bigint
+        run:
+            return: a + b
+    quotient:
+        a :bigint
+        b :bigint
+        return: bigint
+        run:
+            return: a / b
+    remainder:
+        a :bigint
+        b :bigint
+        return: bigint
+        run:
+            return: a % b
+    neg:
+        a :bigint
+        return: bigint
+        run:
+            return: -a
+    scale:
+        a :bigint
+        k :int
+        return: bigint
+        run:
+            return: a * k
+    return: int
+    run:
+        f0 :bigint BigintMethods\fact\run(0)
+        ef0 :bigint 1
+        if: f0 != ef0
+            return: 1
+        f1 :bigint BigintMethods\fact\run(1)
+        ef1 :bigint 1
+        if: f1 != ef1
+            return: 2
+        f20 :bigint BigintMethods\fact\run(20)
+        ef20 :bigint 2432902008176640000
+        if: f20 != ef20
+            return: 3
+        f30 :bigint BigintMethods\fact\run(30)
+        ef30 :bigint 265252859812191058636308480000000
+        if: f30 != ef30
+            return: 4
+        f25 :bigint BigintMethods\fact\run(25)
+        ef25 :bigint 15511210043330985984000000
+        if: f25 != ef25
+            return: 5
+        s_sum :bigint BigintMethods\sum\run(f30 f25)
+        es_sum :bigint 265252875323401101967294464000000
+        if: s_sum != es_sum
+            return: 6
+        s_quo :bigint BigintMethods\quotient\run(f30 f25)
+        es_quo :bigint 17100720
+        if: s_quo != es_quo
+            return: 7
+        neg30 :bigint BigintMethods\neg\run(f30)
+        eneg30 :bigint -265252859812191058636308480000000
+        if: neg30 != eneg30
+            return: 8
+        s_rem :bigint BigintMethods\remainder\run(neg30 f25)
+        es_rem :bigint 0
+        if: s_rem != es_rem
+            return: 9
+        k :int -3
+        s_sc :bigint BigintMethods\scale\run(neg30 k)
+        es_sc :bigint 795758579436573175908925440000000
+        if: s_sc != es_sc
+            return: 10
+        return: 0

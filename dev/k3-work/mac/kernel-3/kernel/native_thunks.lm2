@@ -540,8 +540,9 @@ immutable:
                         if: word_size > 2U && word[1] = ':'
                             if: LowerOut\text_word_to_int\add(call "(cast: (") != 0 || LowerOut\text_bytes_count_to_int\add(call word + 2U word_size - 2U) != 0 || LowerOut\text_word_to_int\add(call ") 0)") != 0
                                 return: 1
-                        else: if: LowerOut\text_bytes_count_to_int\add(call word word_size) != 0
-                            return: 1
+                        else:
+                            if: LowerOut\text_bytes_count_to_int\add(call word word_size) != 0
+                                return: 1
                         continue
                     if: LowerOut\text_word_to_int\add(call "(cast: (") != 0 || NativeThunks\text_bytes_count_stars_to_int\typed(call word word_size 1) != 0 || LowerOut\text_word_to_int\add(call ") actuals[") != 0 || LowerOut\text_number_to_int\write(call place) != 0 || LowerOut\text_word_to_int\add(call "U])[0U]") != 0
                         return: 1

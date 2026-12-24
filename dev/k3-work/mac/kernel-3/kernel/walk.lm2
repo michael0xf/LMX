@@ -9060,16 +9060,17 @@ immutable:
                     failed :int 0
                     if: nought != 0 && casted != 0
                         failed := (cast: (int) (LowerOut\text_word_to_int\add(line "0:") != 0 || LowerOut\text_bytes_count_to_int\add(line written\bytes written\used) != 0))
-                    else: if: written\bytes[0] = '@'
-                        failed := LowerOut\text_char_to_int\put(line '@')
                     else:
-                        if: Walk\lmx_text_to_int\among(spelling "char schar uchar int8_t uint8_t short ushort int16_t uint16_t bool") != 0
-                            failed := LowerOut\text_word_to_int\add(line "int")
+                        if: written\bytes[0] = '@'
+                            failed := LowerOut\text_char_to_int\put(line '@')
                         else:
-                            if: Walk\lmx_text_to_int\among(spelling "float") != 0
-                                failed := LowerOut\text_word_to_int\add(line "double")
+                            if: Walk\lmx_text_to_int\among(spelling "char schar uchar int8_t uint8_t short ushort int16_t uint16_t bool") != 0
+                                failed := LowerOut\text_word_to_int\add(line "int")
                             else:
-                                failed := LowerOut\text_bytes_count_to_int\add(line written\bytes written\used)
+                                if: Walk\lmx_text_to_int\among(spelling "float") != 0
+                                    failed := LowerOut\text_word_to_int\add(line "double")
+                                else:
+                                    failed := LowerOut\text_bytes_count_to_int\add(line written\bytes written\used)
                     LowerOut\text_to_int\release(written)
                     if: failed != 0
                         LowerOut\text_to_int\release(line)

@@ -1,0 +1,90 @@
+include: "<stddef.h>"
+include: "<stdio.h>"
+
+# A CALL INSIDE OF A PATH, IN THE INTERPRETER (24 December 2026): `a\f(x)\field`, `f(x)\field`, `(a\f(x))\field`, read and written; and a text with braces among the actuals. The number of the case that failed, 0 where all are right
+InterpreterThrough:
+    import: @layout
+    Held:
+        place :@ 0
+    text_first_second_expected:
+        text :@char
+        first :@
+        second :@
+        expected :ulonglong
+        # the words of a refusal, 0 where a value is expected
+        words :@char 0
+        # 1 where the text comes from outside
+        outside :int 0
+        return: int
+        # 1 where the text, in which %llu stands for the two addresses, gives what is expected
+        gives:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            written :@char (cast: (@char) Memory\count_size\allocate(2000U 1U))
+            value :@StaticValue (cast: (@StaticValue) Memory\count_size\allocate(1U sizeof(StaticValue)))
+            if: written = 0 || value = 0
+                return: 0
+            c.snprintf(written 2000U text (cast: (ulonglong) (cast: (uintptr_t) first)) (cast: (ulonglong) (cast: (uintptr_t) second)))
+            refused :@P0Document 0
+            graph :@KernelLmx L1Graph\arena_bytes_count_refusal\read(arena written Memory\text\measure(written) @refused)
+            if: graph = 0
+                return: 0
+            group :@KernelLmx (cast: (@KernelLmx) ((cast: (@@) graph\storage))[0])
+            method :@KernelLmx (cast: (@KernelLmx) ((cast: (@@) group\storage))[length(group) - 1U])
+            holder :@KernelLmx (cast: (@KernelLmx) @Held)
+            cells :@@ (cast: (@@) holder\storage)
+            before :@ cells[0]
+            group\parent := holder
+            if: outside = 0
+                cells[0] := (cast: (@) group)
+            rule :@char 0
+            flow :int Interpreter\arena_group_method_arguments_result_rule_to_int\run(arena group method 0 value @rule 0 0)
+            cells[0] := before
+            right :int 0
+            if: words = 0
+                right := (cast: (int) (flow = Interpreter\flows\returned && value\state = Static\states\known && value\magnitude = expected))
+            else:
+                right := (cast: (int) (rule != 0 && Memory\text\measure(rule) = Memory\text\measure(words) && Memory\left_right_count\compare(rule words Memory\text\measure(words)) = 0))
+            if: right = 0 && rule != 0
+                Platform\text\line(rule)
+            Memory\address\free(value)
+            Memory\address\free(written)
+            return: right
+    return: int
+    run:
+        arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+        three :@StaticValue (cast: (@StaticValue) Memory\count_size\allocate(3U sizeof(StaticValue)))
+        outer :@KernelLmx Graph\arena_parent_count\create(arena 0 1U)
+        if: three = 0 || outer = 0
+            return: 20
+        inner :@KernelLmx Graph\arena_parent_count\create(arena outer 0U)
+        if: inner = 0
+            return: 20
+        Memory\destination_value_count\fill(three 0 3U * sizeof(StaticValue))
+        three[0]\exponent := 10
+        three[1]\exponent := 11
+        three[2]\exponent := 12
+        if: InterpreterThrough\text_first_second_expected\gives("main:\n    import: @layout\n    side:\n        at :size_t\n        return: @StaticValue\n        of:\n            p :@StaticValue (cast: (@StaticValue) %lluULL)\n            return: p + at\n    ---\n    node:\n        return: @KernelLmx\n        given:\n            return: (cast: (@KernelLmx) %lluULL)\n    ---\n    size:\n        text :@char\n        more :int\n        return: int\n        of:\n            return: (cast: (int) text[0]) + more\n    ---\n    return: int\n    run:\n        return: main\\side\\of(1U)\\exponent\n" (cast: (@) three) (cast: (@) inner) 11ULL) = 0
+            return: 1
+        if: InterpreterThrough\text_first_second_expected\gives("main:\n    import: @layout\n    side:\n        at :size_t\n        return: @StaticValue\n        of:\n            p :@StaticValue (cast: (@StaticValue) %lluULL)\n            return: p + at\n    ---\n    node:\n        return: @KernelLmx\n        given:\n            return: (cast: (@KernelLmx) %lluULL)\n    ---\n    size:\n        text :@char\n        more :int\n        return: int\n        of:\n            return: (cast: (int) text[0]) + more\n    ---\n    return: int\n    run:\n        return: (main\\side\\of(2U))\\exponent\n" (cast: (@) three) (cast: (@) inner) 12ULL) = 0
+            return: 2
+        if: InterpreterThrough\text_first_second_expected\gives("main:\n    import: @layout\n    side:\n        at :size_t\n        return: @StaticValue\n        of:\n            p :@StaticValue (cast: (@StaticValue) %lluULL)\n            return: p + at\n    ---\n    node:\n        return: @KernelLmx\n        given:\n            return: (cast: (@KernelLmx) %lluULL)\n    ---\n    size:\n        text :@char\n        more :int\n        return: int\n        of:\n            return: (cast: (int) text[0]) + more\n    ---\n    return: int\n    run:\n        i :size_t 1U\n        v :int side\\of(i + 1U)\\exponent\n        return: v * 100 + side\\of(0U)\\exponent\n" (cast: (@) three) (cast: (@) inner) 1210ULL) = 0
+            return: 3
+        if: InterpreterThrough\text_first_second_expected\gives("main:\n    import: @layout\n    side:\n        at :size_t\n        return: @StaticValue\n        of:\n            p :@StaticValue (cast: (@StaticValue) %lluULL)\n            return: p + at\n    ---\n    node:\n        return: @KernelLmx\n        given:\n            return: (cast: (@KernelLmx) %lluULL)\n    ---\n    size:\n        text :@char\n        more :int\n        return: int\n        of:\n            return: (cast: (int) text[0]) + more\n    ---\n    return: int\n    run:\n        up :@KernelLmx node\\given()\\parent\n        return: (cast: (int) (length(up) = 1U))\n" (cast: (@) three) (cast: (@) inner) 1ULL) = 0
+            return: 4
+        if: InterpreterThrough\text_first_second_expected\gives("main:\n    import: @layout\n    side:\n        at :size_t\n        return: @StaticValue\n        of:\n            p :@StaticValue (cast: (@StaticValue) %lluULL)\n            return: p + at\n    ---\n    node:\n        return: @KernelLmx\n        given:\n            return: (cast: (@KernelLmx) %lluULL)\n    ---\n    size:\n        text :@char\n        more :int\n        return: int\n        of:\n            return: (cast: (int) text[0]) + more\n    ---\n    return: int\n    run:\n        side\\of(1U)\\exponent := 40\n        return: side\\of(1U)\\exponent\n" (cast: (@) three) (cast: (@) inner) 40ULL) = 0
+            return: 5
+        # a text with braces is one actual, and the next takes the next input
+        if: InterpreterThrough\text_first_second_expected\gives("main:\n    import: @layout\n    side:\n        at :size_t\n        return: @StaticValue\n        of:\n            p :@StaticValue (cast: (@StaticValue) %lluULL)\n            return: p + at\n    ---\n    node:\n        return: @KernelLmx\n        given:\n            return: (cast: (@KernelLmx) %lluULL)\n    ---\n    size:\n        text :@char\n        more :int\n        return: int\n        of:\n            return: (cast: (int) text[0]) + more\n    ---\n    return: int\n    run:\n        return: size\\of(\"{ }\" 7)\n" (cast: (@) three) (cast: (@) inner) 130ULL) = 0
+            return: 6
+        if: InterpreterThrough\text_first_second_expected\gives("main:\n    import: @layout\n    side:\n        at :size_t\n        return: @StaticValue\n        of:\n            p :@StaticValue (cast: (@StaticValue) %lluULL)\n            return: p + at\n    ---\n    node:\n        return: @KernelLmx\n        given:\n            return: (cast: (@KernelLmx) %lluULL)\n    ---\n    size:\n        text :@char\n        more :int\n        return: int\n        of:\n            return: (cast: (int) text[0]) + more\n    ---\n    return: int\n    run:\n        return: size\\of(\"a {\" more := 7)\n" (cast: (@) three) (cast: (@) inner) 104ULL) = 0
+            return: 7
+        # what is refused: a path through a call that gives a number, and the same text from outside
+        if: InterpreterThrough\text_first_second_expected\gives("main:\n    import: @layout\n    side:\n        at :size_t\n        return: @StaticValue\n        of:\n            p :@StaticValue (cast: (@StaticValue) %lluULL)\n            return: p + at\n    ---\n    node:\n        return: @KernelLmx\n        given:\n            return: (cast: (@KernelLmx) %lluULL)\n    ---\n    size:\n        text :@char\n        more :int\n        return: int\n        of:\n            return: (cast: (int) text[0]) + more\n    ---\n    return: int\n    run:\n        return: size\\of(\"a\" 7)\\exponent\n" (cast: (@) three) (cast: (@) inner) 0ULL "a path through a call that gives no pointer to a record of C is not interpreted yet") = 0
+            return: 8
+        if: InterpreterThrough\text_first_second_expected\gives("main:\n    import: @layout\n    side:\n        at :size_t\n        return: @StaticValue\n        of:\n            p :@StaticValue (cast: (@StaticValue) %lluULL)\n            return: p + at\n    ---\n    node:\n        return: @KernelLmx\n        given:\n            return: (cast: (@KernelLmx) %lluULL)\n    ---\n    size:\n        text :@char\n        more :int\n        return: int\n        of:\n            return: (cast: (int) text[0]) + more\n    ---\n    return: int\n    run:\n        return: side\\of(1U)\\exponent\n" (cast: (@) three) (cast: (@) inner) 0ULL "a pointer to what the interpreter holds no record of" 1) = 0
+            return: 9
+        if: three[1]\exponent != 40
+            return: 10
+        Memory\address\free(three)
+        return: 0
+end: InterpreterThrough

@@ -1,0 +1,2 @@
+# case	test file	entry	expected exit	note
+interpreter_through	interpreter_through.lm2	InterpreterThrough\run	0	a call inside of a path, a\f(x)\field, and a text with braces among the actuals, in the interpreter

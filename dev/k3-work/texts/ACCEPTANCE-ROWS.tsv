@@ -13,3 +13,4 @@ interpreter_zero	interpreter_zero.lm2	InterpreterZero\run	0	a record of the regi
 interpreter_steps	interpreter_steps.lm2	InterpreterSteps\run	0	steps over records of the registry of C in the interpreter: p + n, p[i]\field, an index inside of a path, a path that begins at a cast
 interpreter_index	interpreter_index.lm2	InterpreterIndex\run	0	an index after an expression, (cast: (@T) x)[i], parent(p) and sys.alignof(T) in the interpreter
 interpreter_heads	interpreter_heads.lm2	InterpreterHeads\run	0	a block of declarations under a pointer TYPE of any level, @@: and @@int:, and a text with braces, in the interpreter
+interpreter_through	interpreter_through.lm2	InterpreterThrough\run	0	a call inside of a path, a\f(x)\field, and a text with braces among the actuals, in the interpreter

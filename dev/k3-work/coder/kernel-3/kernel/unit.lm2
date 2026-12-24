@@ -270,6 +270,24 @@ immutable:
                         if: included = 2
                             outcome := 1
                             Unit\arena_refused_word_node_to_int\note(arena @(state\unwritten) "an os: branch that has no row in the table of targets" root)
+                    # `include: "file.lm2"` (LMX_grammar, the file's names come into the frame) is not written yet: only a header name in angle brackets is a line of C
+                    if: outcome = 0
+                        lines_of :@@ (cast: (@@) root\storage)
+                        line_at :size_t 0U
+                        while: line_at < length(root) && outcome = 0
+                            if: Printer\arena_place\field(arena lines_of + line_at) = Printer\field\frame && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena lines_of + line_at) "include") != 0
+                                given :@KernelLmx (cast: (@KernelLmx) (lines_of + line_at)@)
+                                if: length(given) != 0U
+                                    spelled_line :@KernelLmx WalkText\arena_slot_to_lmx\item(arena (cast: (@@) given\storage))
+                                    if: spelled_line != 0
+                                        line_bytes :@char (cast: (@char) spelled_line\storage)
+                                        angle_at :size_t 0U
+                                        while: angle_at < length(spelled_line) && line_bytes[angle_at] != '<'
+                                            angle_at := angle_at + 1U
+                                        if: angle_at = length(spelled_line)
+                                            outcome := 1
+                                            Unit\arena_refused_word_node_to_int\note(arena @(state\unwritten) "an include of a file is not written yet" given)
+                            line_at := line_at + 1U
                     # an include: written inside a module, on its own level, is that module's (LMX_grammar :1093: it inserts the file where the line stands, and is seen from there
                     # by the ordinary visibility): written only where a method of the module, or of a group in it, is in the unit; the line once. An include: at the root is everybody's
                     # and is written above, as ever

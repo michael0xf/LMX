@@ -883,8 +883,9 @@ immutable:
                 # writes where another reads; it serves that arena and the canonical one, which is never freed (another arena has no serial to tell it from one
                 # opened later at its address). The reads of binds are of the arena whose cells are being read anyway, so they add no read across Threads.
                 # An entry holds plain words, not references: the collector neither follows nor judges it, no transfer copies the table, sys.toLmx never sees it
-                # a Thread's own arena is read by that Thread alone, so once it has its table it is used at one load; only for the canonical arena, which every
-                # Thread reads, the running Thread is asked for, and the table is its arena's
+                # a non-canonical arena has one worker at a time (LMX_semantics 15.5.1: at most one active turn): its own Thread, or the one it lent the arena to with the
+                # turn (the tool's way to the interpreter); that worker writes its table, at one load. The table leans on the rule of turns and does not check it. Only for
+                # the canonical arena, which every Thread reads, is the running Thread asked for, and the table is its arena's
                 reader :@KernelArena 0
                 if: arena\memo != 0
                     reader := arena

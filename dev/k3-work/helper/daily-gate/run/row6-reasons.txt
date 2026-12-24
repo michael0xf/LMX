@@ -1,0 +1,85 @@
+== kernel/graph/printer.lm2
+row 6
+arena
+memo
+to be judged: a table for a number of places that an index may pass
+rc=1
+== kernel/interpreter/interpreter.lm2
+row 6
+state
+frame
+depth
+a depth, a level, a rank or a nesting bounded by a number
+rc=1
+== kernel/interpreter/interpreter_numbers.lm2
+row 6
+immutable\InterpreterNumbers\state_root_to_int\reached\pairs
+row 6
+immutable\InterpreterNumbers\state_sign_left_right_result_to_int\applied\made
+row 6
+immutable\InterpreterNumbers\state_sign_left_right_result_to_int\applied\actuals
+row 6
+immutable\InterpreterNumbers\state_type_value_to_int\placed\made
+row 6
+immutable\InterpreterNumbers\state_type_value_to_int\placed\actuals
+row 6
+immutable\InterpreterNumbers\state_type_value_to_int\placed\if\numeral
+row 6
+immutable\InterpreterNumbers\state_module_group_method\called\path
+row 6
+immutable\InterpreterNumbers\state_module_group_method\called\failed
+rc=1
+== kernel/parser/numbers.lm2
+row 6
+source
+to be judged: a table for a number of places that an index may pass
+row 6
+scratch
+to be judged: a table for a number of places that an index may pass
+row 6
+scratch
+to be judged: a table for a number of places that an index may pass
+rc=1
+== kernel/translator/catalogue.lm2
+row 6
+depth
+a depth, a level, a rank or a nesting bounded by a number
+rc=1
+== kernel/translator/walk.lm2
+row 6
+depth
+a depth, a level, a rank or a nesting bounded by a number
+row 6
+depth
+a depth, a level, a rank or a nesting bounded by a number
+row 6
+state
+piece_caught
+to be judged: a table for a number of places that an index may pass
+row 6
+state
+piece_names
+to be judged: a table for a number of places that an index may pass
+row 6
+state
+piece_types
+to be judged: a table for a number of places that an index may pass
+row 6
+state
+piece_leaves
+to be judged: a table for a number of places that an index may pass
+row 6
+depth
+a depth, a level, a rank or a nesting bounded by a number
+row 6
+depth
+a depth, a level, a rank or a nesting bounded by a number
+row 6
+state
+piece_actuals
+to be judged: a table for a number of places that an index may pass
+row 6
+state
+piece_inputs
+to be judged: a table for a number of places that an index may pass
+rc=1

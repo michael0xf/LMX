@@ -1,0 +1,40 @@
+TypeRowsMaker:
+    word:
+        return: @char
+        text:
+            return: "abcdefgh"
+TypeRowsSeen:
+    sent :int 0
+    got :int 0
+    bad :int 0
+    take:
+        word :@char
+        accept:
+            TypeRowsSeen\got := TypeRowsSeen\got + 1
+            if: word[0] != 'a' || word[7] != 'h' || word[8] != 0
+                TypeRowsSeen\bad := TypeRowsSeen\bad + 1
+TypeRowsCollection:
+    import: @layout
+    turns :int 0
+    worker :@ 0
+    return: int
+    turn:
+        TypeRowsCollection\turns := TypeRowsCollection\turns + 1
+        if: TypeRowsCollection\turns > 400
+            return: 9
+        if: TypeRowsCollection\turns = 1
+            TypeRowsCollection\worker := sys.thread(@TypeRowsMaker)
+        if: TypeRowsSeen\sent = TypeRowsSeen\got && TypeRowsSeen\sent < 20
+            TypeRowsSeen\sent := TypeRowsSeen\sent + 1
+            asked :@ TypeRowsCollection\worker
+            post:
+                ask:
+                    asked\word\text()
+                answer:
+                    TypeRowsSeen\take\accept
+        if: TypeRowsSeen\got < 20
+            sys.endturn()
+        if: TypeRowsSeen\bad != 0
+            return: 2
+        return: 0
+end: TypeRowsCollection

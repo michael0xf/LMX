@@ -1,0 +1,30 @@
+samples: 15520 at depth 12
+the address table's own samples: 4231 (27.26%)
+the table is reached by (first frame that is neither the table nor the entry), the share of the table's samples:
+   14.28%       604  Graph_cell_asked_fill
+   10.07%       426  Walk_state_step_modified_to_int_passed_o
+    8.53%       361  Walk_arena_named_to_ref_ref_found
+    8.15%       345  L1Graph_cell_name_lookup
+    8.04%       340  Walk_state_name_to_ref_lmx_aliased
+    6.07%       257  Names_arena_slot_held
+    4.61%       195  Builder_arena_root_from_graph
+    4.07%       172  Builder_arena_place_named_declared_to_re
+    3.17%       134  Reader_state_at_past_to_ref_byte_atom
+    2.46%       104  Builder_arena_slot_depth_to_ref_lmx_poin
+    2.06%        87  GraphWalk_walk_to_int_step
+    1.89%        80  Builder_arena_place_declared_to_ref_lmx_
+    0.00%         0  (the chain ends in the table or in libc: no caller)
+    0.00%         0  (the chain is deeper than the sample: hidden)
+the frame directly above the table (not the table): the share of the table's samples
+   21.41%       906  Names_arena_slot_lookup
+    2.55%       108  Names_arena_slot_held
+    2.06%        87  GraphWalk_walk_to_int_step
+    1.35%        57  Reader_state_at_past_to_ref_byte_atom
+    0.95%        40  Operations_list_name_count_to_ref_lmx_ma
+    0.54%        23  Reader_state_list_to_int_close
+    0.54%        23  Walk_state_container_to_ref_index_get
+    0.45%        19  Operations_list_node_to_int_usage
+    0.31%        13  Reader_state_at_past_to_ref_byte_value
+    0.21%         9  Builder_arena_structure_index_status_to_
+    0.19%         8  Walk_state_frame_to_int_declaring
+    0.14%         6  Fold_list_values_slot_operand_to_int_fol

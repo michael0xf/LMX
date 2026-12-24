@@ -1,0 +1,664 @@
+{
+  "original": {
+    "source_hash": "90d763656f87b843c3f85c9ff5a7602dc7ed84bbb9b9ad8a7149170cae60665a",
+    "database_hash": {
+      "result": "passed",
+      "staleFiles": 0,
+      "items": [
+        {
+          "path": "sources/program.lm2",
+          "sha256": "90d763656f87b843c3f85c9ff5a7602dc7ed84bbb9b9ad8a7149170cae60665a"
+        }
+      ],
+      "producerSha256": "995b7a7e5d45e1b61d138bf345b7bc277b3baef0e015802efce269f7233238f6"
+    },
+    "value": {
+      "result": "passed",
+      "staleFiles": 0,
+      "items": [
+        {
+          "value": "23"
+        }
+      ],
+      "producerSha256": "995b7a7e5d45e1b61d138bf345b7bc277b3baef0e015802efce269f7233238f6"
+    },
+    "edge": {
+      "result": "passed",
+      "stale": false,
+      "items": [
+        {
+          "method": "Cart\\total",
+          "callee": "Apples\\count",
+          "sites": 1
+        }
+      ],
+      "matched": [
+        "Cart\\total"
+      ],
+      "producerSha256": "995b7a7e5d45e1b61d138bf345b7bc277b3baef0e015802efce269f7233238f6"
+    }
+  },
+  "version_check": [
+    {
+      "start": 3,
+      "before": 17,
+      "error": "UNIQUE constraint failed: node.file, node.id",
+      "after": 17,
+      "finish": 3
+    },
+    {
+      "start": 2,
+      "before": 17,
+      "error": "UNIQUE constraint failed: node.file, node.id",
+      "after": 0,
+      "finish": 3
+    }
+  ],
+  "fixture": {
+    "sample": [
+      [
+        "00_validate",
+        "rows",
+        0,
+        0,
+        true
+      ],
+      [
+        "01_publication",
+        "snapshot",
+        "fixture-snapshot-1",
+        "fixture-snapshot-1",
+        true
+      ],
+      [
+        "01_publication",
+        "basis",
+        "compile-input",
+        "compile-input",
+        true
+      ],
+      [
+        "02_name",
+        "keys",
+        [
+          "n:total"
+        ],
+        [
+          "n:total"
+        ],
+        true
+      ],
+      [
+        "02_name",
+        "keys",
+        [],
+        [],
+        true
+      ],
+      [
+        "03_type",
+        "keys",
+        [
+          "n:acc",
+          "n:value3",
+          "n:value5"
+        ],
+        [
+          "n:acc",
+          "n:value3",
+          "n:value5"
+        ],
+        true
+      ],
+      [
+        "04_callers",
+        "callers",
+        [
+          "n:total",
+          "n:callback"
+        ],
+        [
+          "n:total",
+          "n:callback"
+        ],
+        true
+      ],
+      [
+        "04_callers",
+        "evidence",
+        [
+          "resolved-for-this-compilation",
+          "runtime-observed"
+        ],
+        [
+          "resolved-for-this-compilation",
+          "runtime-observed"
+        ],
+        true
+      ],
+      [
+        "05_callees",
+        "callees",
+        [
+          "n:reduce",
+          null
+        ],
+        [
+          "n:reduce",
+          null
+        ],
+        true
+      ],
+      [
+        "05_callees",
+        "evidence",
+        [
+          "resolved-for-this-compilation",
+          "dynamic-unresolved"
+        ],
+        [
+          "resolved-for-this-compilation",
+          "dynamic-unresolved"
+        ],
+        true
+      ],
+      [
+        "06_impact",
+        "keys",
+        [
+          "n:reduce",
+          "n:test",
+          "n:total"
+        ],
+        [
+          "n:reduce",
+          "n:test",
+          "n:total"
+        ],
+        true
+      ],
+      [
+        "06_impact",
+        "unresolved_count",
+        1,
+        1,
+        true
+      ],
+      [
+        "07_native_exports",
+        "entries",
+        [
+          "lmx_total_fixture"
+        ],
+        [
+          "lmx_total_fixture"
+        ],
+        true
+      ],
+      [
+        "07_native_exports",
+        "native_state",
+        "not-linked",
+        "not-linked",
+        true
+      ],
+      [
+        "08_related_tests",
+        "tests",
+        [
+          "n:test"
+        ],
+        [
+          "n:test"
+        ],
+        true
+      ],
+      [
+        "08_related_tests",
+        "status",
+        "not-run",
+        "not-run",
+        true
+      ],
+      [
+        "09_documentation",
+        "subjects",
+        [
+          "n:total"
+        ],
+        [
+          "n:total"
+        ],
+        true
+      ],
+      [
+        "10_ordered_fields",
+        "names",
+        [
+          "value",
+          "value",
+          "value",
+          null
+        ],
+        [
+          "value",
+          "value",
+          "value",
+          null
+        ],
+        true
+      ],
+      [
+        "10_ordered_fields",
+        "targets",
+        [
+          "n:value3",
+          "n:value5",
+          "n:value3",
+          null
+        ],
+        [
+          "n:value3",
+          "n:value5",
+          "n:value3",
+          null
+        ],
+        true
+      ],
+      [
+        "10_ordered_fields",
+        "ordinals",
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        true
+      ],
+      [
+        "10_ordered_fields",
+        "slot_kinds",
+        [
+          "node",
+          "node",
+          "node",
+          "null-slot"
+        ],
+        [
+          "node",
+          "node",
+          "node",
+          "null-slot"
+        ],
+        true
+      ],
+      [
+        "10_ordered_fields",
+        "names",
+        [
+          "shared"
+        ],
+        [
+          "shared"
+        ],
+        true
+      ],
+      [
+        "10_ordered_fields",
+        "targets",
+        [
+          "n:shared"
+        ],
+        [
+          "n:shared"
+        ],
+        true
+      ],
+      [
+        "10_ordered_fields",
+        "ordinals",
+        [
+          0
+        ],
+        [
+          0
+        ],
+        true
+      ],
+      [
+        "10_ordered_fields",
+        "realparents",
+        [
+          "n:root"
+        ],
+        [
+          "n:root"
+        ],
+        true
+      ],
+      [
+        "11_signatures",
+        "rows",
+        6,
+        6,
+        true
+      ],
+      [
+        "11_signatures",
+        "default_lmx",
+        "int: initial 0",
+        "int: initial 0",
+        true
+      ],
+      [
+        "12_unresolved",
+        "facts",
+        [
+          "r:total-dynamic"
+        ],
+        [
+          "r:total-dynamic"
+        ],
+        true
+      ],
+      [
+        "13_graph_cycle",
+        "cycle",
+        1,
+        1,
+        true
+      ],
+      [
+        "13_graph_cycle",
+        "cycle",
+        0,
+        0,
+        true
+      ],
+      [
+        "14_admit_key",
+        "admission_status",
+        "ok",
+        "ok",
+        true
+      ],
+      [
+        "14_admit_key",
+        "admission_status",
+        "catalogue-stale",
+        "catalogue-stale",
+        true
+      ],
+      [
+        "14_admit_key",
+        "admission_status",
+        "catalogue-key-not-found",
+        "catalogue-key-not-found",
+        true
+      ],
+      [
+        "14_admit_key",
+        "admission_status",
+        "catalogue-snapshot-required",
+        "catalogue-snapshot-required",
+        true
+      ]
+    ],
+    "same_sql_on_application": [
+      [
+        "00_validate",
+        "no such table: lmx_catalogue"
+      ],
+      [
+        "01_publication",
+        "no such table: lmx_catalogue"
+      ],
+      [
+        "02_name",
+        "no such table: lmx_catalogue"
+      ],
+      [
+        "02_name",
+        "no such table: lmx_catalogue"
+      ],
+      [
+        "03_type",
+        "no such table: lmx_catalogue"
+      ],
+      [
+        "04_callers",
+        "no such table: lmx_catalogue"
+      ],
+      [
+        "05_callees",
+        "no such table: lmx_catalogue"
+      ],
+      [
+        "06_impact",
+        "no such table: lmx_catalogue"
+      ],
+      [
+        "07_native_exports",
+        "no such table: lmx_catalogue"
+      ],
+      [
+        "08_related_tests",
+        "no such table: lmx_catalogue"
+      ],
+      [
+        "09_documentation",
+        "no such table: lmx_catalogue"
+      ],
+      [
+        "10_ordered_fields",
+        "no such table: lmx_catalogue"
+      ],
+      [
+        "10_ordered_fields",
+        "no such table: lmx_catalogue"
+      ],
+      [
+        "11_signatures",
+        "no such table: lmx_catalogue"
+      ],
+      [
+        "12_unresolved",
+        "no such table: lmx_catalogue"
+      ],
+      [
+        "13_graph_cycle",
+        "no such table: lmx_catalogue"
+      ],
+      [
+        "13_graph_cycle",
+        "no such table: lmx_catalogue"
+      ],
+      [
+        "14_admit_key",
+        "no such table: lmx_catalogue"
+      ],
+      [
+        "14_admit_key",
+        "no such table: lmx_catalogue"
+      ],
+      [
+        "14_admit_key",
+        "no such table: lmx_catalogue"
+      ],
+      [
+        "14_admit_key",
+        "no such table: lmx_catalogue"
+      ]
+    ]
+  },
+  "current": {
+    "exact": {
+      "result": "passed",
+      "staleFiles": 0,
+      "items": [
+        {
+          "file": "sources/program.lm2",
+          "path": [
+            "Cart",
+            "total"
+          ],
+          "places": [
+            1,
+            1
+          ],
+          "kind": "frame",
+          "name": "total",
+          "type": "",
+          "value": "",
+          "resolved": false
+        }
+      ],
+      "producerSha256": "995b7a7e5d45e1b61d138bf345b7bc277b3baef0e015802efce269f7233238f6"
+    },
+    "case": {
+      "result": "passed",
+      "staleFiles": 0,
+      "items": [],
+      "producerSha256": "995b7a7e5d45e1b61d138bf345b7bc277b3baef0e015802efce269f7233238f6"
+    },
+    "caller": {
+      "result": "passed",
+      "stale": false,
+      "items": [
+        {
+          "method": "Apples\\count",
+          "caller": "Cart\\total",
+          "sites": 1
+        }
+      ],
+      "matched": [
+        "Apples\\count"
+      ],
+      "producerSha256": "995b7a7e5d45e1b61d138bf345b7bc277b3baef0e015802efce269f7233238f6"
+    },
+    "type": {
+      "result": "passed",
+      "staleFiles": 0,
+      "items": [
+        {
+          "n": 0
+        }
+      ],
+      "producerSha256": "995b7a7e5d45e1b61d138bf345b7bc277b3baef0e015802efce269f7233238f6"
+    },
+    "int_atoms": {
+      "result": "passed",
+      "staleFiles": 0,
+      "items": [
+        {
+          "n": 2
+        }
+      ],
+      "producerSha256": "995b7a7e5d45e1b61d138bf345b7bc277b3baef0e015802efce269f7233238f6"
+    },
+    "order": {
+      "result": "passed",
+      "staleFiles": 0,
+      "items": [
+        {
+          "idx": 0,
+          "name": "return"
+        },
+        {
+          "idx": 1,
+          "name": "total"
+        }
+      ],
+      "producerSha256": "995b7a7e5d45e1b61d138bf345b7bc277b3baef0e015802efce269f7233238f6"
+    },
+    "symbol": {
+      "result": "notRun",
+      "message": "needs the translator's C names: they are not rows of the catalogue"
+    }
+  },
+  "editAfter": {
+    "source_hash": "0113b140ec2f9ba07906c4c9c7b86f608180256cfaea771e51a6d19f42491906",
+    "database_hash": {
+      "result": "passed",
+      "staleFiles": 1,
+      "items": [
+        {
+          "path": "sources/program.lm2",
+          "sha256": "90d763656f87b843c3f85c9ff5a7602dc7ed84bbb9b9ad8a7149170cae60665a"
+        }
+      ],
+      "producerSha256": "995b7a7e5d45e1b61d138bf345b7bc277b3baef0e015802efce269f7233238f6"
+    },
+    "value": {
+      "result": "passed",
+      "staleFiles": 1,
+      "items": [
+        {
+          "value": "23"
+        }
+      ],
+      "producerSha256": "995b7a7e5d45e1b61d138bf345b7bc277b3baef0e015802efce269f7233238f6"
+    },
+    "edge": {
+      "result": "passed",
+      "stale": true,
+      "items": [
+        {
+          "method": "Cart\\total",
+          "callee": "Apples\\count",
+          "sites": 1
+        }
+      ],
+      "matched": [
+        "Cart\\total"
+      ],
+      "producerSha256": "995b7a7e5d45e1b61d138bf345b7bc277b3baef0e015802efce269f7233238f6"
+    }
+  },
+  "editBefore": {
+    "source_hash": "0113b140ec2f9ba07906c4c9c7b86f608180256cfaea771e51a6d19f42491906",
+    "database_hash": {
+      "result": "passed",
+      "staleFiles": 0,
+      "items": [
+        {
+          "path": "sources/program.lm2",
+          "sha256": "0113b140ec2f9ba07906c4c9c7b86f608180256cfaea771e51a6d19f42491906"
+        }
+      ],
+      "producerSha256": "995b7a7e5d45e1b61d138bf345b7bc277b3baef0e015802efce269f7233238f6"
+    },
+    "value": {
+      "result": "passed",
+      "staleFiles": 0,
+      "items": [
+        {
+          "value": "23"
+        }
+      ],
+      "producerSha256": "995b7a7e5d45e1b61d138bf345b7bc277b3baef0e015802efce269f7233238f6"
+    },
+    "edge": {
+      "result": "passed",
+      "stale": false,
+      "items": [
+        {
+          "method": "Cart\\total",
+          "callee": "Apples\\count",
+          "sites": 1
+        }
+      ],
+      "matched": [
+        "Cart\\total"
+      ],
+      "producerSha256": "995b7a7e5d45e1b61d138bf345b7bc277b3baef0e015802efce269f7233238f6"
+    }
+  }
+}

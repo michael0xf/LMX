@@ -1,0 +1,17 @@
+2776772 openat(AT_FDCWD, "/etc/ld.so.cache", O_RDONLY|O_CLOEXEC) = 3
+2776772 openat(AT_FDCWD, "/lib/x86_64-linux-gnu/libatomic.so.1", O_RDONLY|O_CLOEXEC) = 3
+2776772 openat(AT_FDCWD, "/lib/x86_64-linux-gnu/libc.so.6", O_RDONLY|O_CLOEXEC) = 3
+2776772 openat(AT_FDCWD, "/lib/x86_64-linux-gnu/libm.so.6", O_RDONLY|O_CLOEXEC) = 3
+2776772 openat(AT_FDCWD, "/tmp/k3-helper-astra/gen/b/3/lmx.lmx", O_RDONLY) = 3
+2776772 openat(AT_FDCWD, "/tmp/k3-helper-astra-a/strace/sources/recipe.lm2", O_RDONLY) = 3
+2776772 openat(AT_FDCWD, "/tmp/k3-helper-astra/gen/b/3/lmx.c", O_RDONLY) = 3
+2776772 openat(AT_FDCWD, "/tmp/k3-helper-astra-a/strace/sources/program.lm2", O_RDONLY) = 3
+2776772 openat(AT_FDCWD, "/tmp/k3-helper-astra/gen/b/3/lmx.c", O_RDONLY) = 3
+2776772 openat(AT_FDCWD, "/tmp/k3-helper-astra/gen/b/3/lmx.lmx", O_RDONLY) = 3
+2776772 openat(AT_FDCWD, "/tmp/k3-helper-astra/gen/b/3/lmx.c", O_RDONLY) = 3
+2776772 openat(AT_FDCWD, "/tmp/k3-helper-astra/gen/b/3/lmx.lmx", O_RDONLY) = 3
+2776772 openat(AT_FDCWD, "/tmp/k3-helper-astra-a/strace/product/lmx.c.tmp", O_WRONLY|O_CREAT|O_TRUNC, 0666) = 3
+2776772 openat(AT_FDCWD, "/tmp/k3-helper-astra-a/strace/product/lmx.lmx.tmp", O_WRONLY|O_CREAT|O_TRUNC, 0666) = 3
+2776772 openat(AT_FDCWD, "/tmp/k3-helper-astra-a/strace/sources/program.lm2", O_RDONLY) = 3
+2776772 openat(AT_FDCWD, "/tmp/k3-helper-astra-a/strace/product/lmx.rows.tmp", O_WRONLY|O_CREAT|O_TRUNC, 0666) = 3
+2776772 +++ exited with 0 +++

@@ -1,0 +1,15 @@
+tree=/tmp/k3-helper-astra-d/tree
+commit=dc29fac816175f00ca031c12dc2e91a237c1efc8
+python3=/usr/bin/python3 Python 3.10.12
+gitblob docs/core_catalog/sqlite_catalog/validation/test_import.py f113016b2faa608ce3bf79025f994b50534ccca3
+gitblob docs/core_catalog/tools/build_c_catalog.py e93e4c4c974bd98d84a5db197fc646c6915f2ed8
+gitblob docs/core_catalog/tools/lmx_declarations.py 8394dc72ad9c08550e2af00a85db02801adafae0
+17:    paths=['tools/build_c_catalog.py','tools/build_adapter_drafts.py','tools/extract_inventory.py',
+20:           'bindings/source/plans/genann_genann.lmx','bindings/ml.lm2']
+21:from lmx_declarations import metadata_text, metadata_inspection_text
+22:from package_notation import package_path
+exit=1
+d.out lines=13
+copied d.out d.exit to /mnt/c/Nyasha_Planet/LMX/dev/k3-work/helper/astra-d
+
+[exited with code 0]

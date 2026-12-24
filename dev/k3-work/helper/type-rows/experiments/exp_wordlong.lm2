@@ -1,0 +1,57 @@
+TypeRowsSeen:
+    got :int 0
+    bad :int 0
+    word:
+        name :@char
+        return: int
+        check:
+            if: name[0] != 'a' || name[25] != 'z' || name[26] != 0
+                TypeRowsSeen\bad := TypeRowsSeen\bad + 1
+            TypeRowsSeen\got := TypeRowsSeen\got + 1
+            return: 1
+TypeRowsDone:
+    total :int 0
+    take:
+        value :int
+        accept:
+            TypeRowsDone\total := TypeRowsDone\total + value
+TypeRowsMaker:
+    got :int 0
+    begin:
+        who :@
+        ask:
+            post:
+                ask:
+                    who\TypeRowsSeen\word\check("abcdefghijklmnopqrstuvwxyz")
+                answer:
+                    TypeRowsMaker\take\accept
+    take:
+        value :int
+        accept:
+            TypeRowsMaker\got := TypeRowsMaker\got + value
+TypeRowsCollection:
+    import: @layout
+    turns :int 0
+    worker :@ 0
+    sent :int 0
+    return: int
+    turn:
+        TypeRowsCollection\turns := TypeRowsCollection\turns + 1
+        if: TypeRowsCollection\turns > 400
+            return: 9
+        if: TypeRowsCollection\turns = 1
+            worker :@KernelLmx sys.thread(@TypeRowsMaker)
+            TypeRowsCollection\worker := worker
+        if: TypeRowsSeen\got = TypeRowsCollection\sent && TypeRowsCollection\sent < 20
+            TypeRowsCollection\sent := TypeRowsCollection\sent + 1
+            asked :@ TypeRowsCollection\worker
+            me :@KernelLmx Thread\ref_lmx\current()
+            post:
+                ask:
+                    asked\begin\ask(me)
+        if: TypeRowsSeen\got < 20
+            sys.endturn()
+        if: TypeRowsSeen\bad != 0
+            return: 2
+        return: 0
+end: TypeRowsCollection

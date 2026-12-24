@@ -1,0 +1,98 @@
+TypeRowsSeen:
+    got :int 0
+    bad :int 0
+    word:
+        name :@char
+        return: int
+        check:
+            if: name[0] != 'a' || name[7] != 'h' || name[8] != 0
+                TypeRowsSeen\bad := TypeRowsSeen\bad + 1
+            TypeRowsSeen\got := TypeRowsSeen\got + 1
+            return: 1
+TypeRowsMaker:
+    got :int 0
+    begin:
+        who :@
+        ask:
+            post:
+                ask:
+                    who\TypeRowsSeen\word\check("abcdefgh")
+                answer:
+                    TypeRowsMaker\take\accept
+    take:
+        value :int
+        accept:
+            TypeRowsMaker\got := TypeRowsMaker\got + value
+TypeRowsCollection:
+    import: @layout
+    turns :int 0
+    worker :@ 0
+    sent :int 0
+    first :size_t 0U
+    probed :int 0
+    owned :int 0
+    return: int
+    turn:
+        TypeRowsCollection\turns := TypeRowsCollection\turns + 1
+        if: TypeRowsCollection\turns > 400
+            return: 9
+        if: TypeRowsCollection\turns = 1
+            worker :@KernelLmx sys.thread(@TypeRowsMaker)
+            TypeRowsCollection\worker := worker
+        me :@KernelLmx Thread\ref_lmx\current()
+        arena :@KernelArena Thread\item_to_ref_KernelArena\arena(me)
+        if: TypeRowsSeen\got = 1 && TypeRowsCollection\first = 0U
+            roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
+            tail :@KernelLmx 0
+            rows :int 0
+            rows_owned :int 0
+            rows_sealed :int 0
+            head_sealed :int 0
+            walk :@KernelLmx (cast: (@KernelLmx) (roots\type_rows)@)
+            while: walk != 0
+                tail := walk
+                rows := rows + 1
+                if: Arena\arena_address\owns_value(arena, (cast: (@byte) walk)) != 0
+                    rows_owned := rows_owned + 1
+                walk_chunk :@KernelChunk Arena\arena_address_count_to_ref_KernelChunk\probe(arena, (cast: (@byte) walk), 1U)
+                if: walk_chunk != 0 && walk_chunk\sealed != 0
+                    rows_sealed := rows_sealed + 1
+                    if: rows = 1
+                        head_sealed := 1
+                walk_link :@KernelLinkFields (cast: (@KernelLinkFields) walk\storage)
+                walk := (cast: (@KernelLmx) (walk_link\next)@)
+            tail_link :@KernelLinkFields (cast: (@KernelLinkFields) tail\storage)
+            tail_item :@KernelLmx (cast: (@KernelLmx) tail_link\value)
+            tail_chunk :@KernelChunk Arena\arena_address_count_to_ref_KernelChunk\probe(arena, (cast: (@byte) tail), 1U)
+            TypeRowsCollection\first := (cast: (size_t) tail)
+            Platform\text_code\line("probe: rows of the chain", rows)
+            Platform\text_code\line("probe: rows owned by the arena", rows_owned)
+            Platform\text_code\line("probe: rows in sealed chunks", rows_sealed)
+            Platform\text_code\line("probe: head row sealed", head_sealed)
+            Platform\text_code\line("probe: tail row sealed", (cast: (int) (tail_chunk != 0 && tail_chunk\sealed != 0)))
+            Platform\text_code\line("probe: tail description bytes", (cast: (int) Types\item\bytes(tail_item)))
+            Platform\text_code\line("probe: collected before", (cast: (int) arena\collected))
+            Platform\text_code\line("probe: allocated before", (cast: (int) arena\allocated))
+            filler :[]int [1 2 3 4]
+            sys.endturn()
+        if: TypeRowsCollection\first != 0U && TypeRowsCollection\probed = 0
+            TypeRowsCollection\probed := 1
+            TypeRowsCollection\owned := Arena\arena_address\owns_value(arena, (cast: (@byte) TypeRowsCollection\first))
+            Platform\text_code\line("probe: collected after", (cast: (int) arena\collected))
+            Platform\text_code\line("probe: allocated after", (cast: (int) arena\allocated))
+            Platform\text_code\line("probe: owned after the collection", TypeRowsCollection\owned)
+        if: TypeRowsSeen\got = TypeRowsCollection\sent && TypeRowsCollection\sent < 2 && (TypeRowsCollection\sent = 0 || TypeRowsCollection\probed = 1)
+            TypeRowsCollection\sent := TypeRowsCollection\sent + 1
+            asked :@ TypeRowsCollection\worker
+            post:
+                ask:
+                    asked\begin\ask(me)
+        if: TypeRowsSeen\got < 2
+            sys.endturn()
+        Platform\text_code\line("probe: bad texts", TypeRowsSeen\bad)
+        if: TypeRowsSeen\bad != 0
+            return: 2
+        if: TypeRowsCollection\owned = 0
+            return: 5
+        return: 0
+end: TypeRowsCollection

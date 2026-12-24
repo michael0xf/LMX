@@ -1,0 +1,1124 @@
+include: "<stddef.h>"
+
+# The form gate on the kernel's own parser (proof 6, dev/k3-actors/fable/FORM-GATE-TASK-20261219.md): one file
+# (LMX_GATE_FILE) read with Reader\arena_source_count\read, the refused forms of 0.8 looked for in the TREE the
+# parser built, never in the text. One finding is two lines: "row N" and the path of names, joined by \.
+# Exit 0 when there is none, 1 on findings, 2 when the reader itself refuses the file (no tree exists; the gate
+# prints "reader-refused" with the code, the line and the words; that is reported apart, it is not a row).
+# The ban list (LMX_GATE_BANNED, BANNED.txt) is read at run time into one packed table:
+# [count:size_t] then per entry [length:size_t][prefix:size_t][letters up to 64]; a trailing * is a prefix.
+# The tree holds no line numbers, so a finding is placed by its path of names (the dumps of 21 December).
+# The rows, as the tree shows them (the ruling of 21 December, lead's answers on the five findings):
+#   1  a frame named fn or sub (a definition head, not callable, not inside a path); any slot named fncall;
+#      a bare callable frame named call with three or more arguments where no cell of the frame is a
+#      declaration, an assignment, or a control frame (if, else, while, until, return, break, continue) —
+#      a launch holds actuals, a method named call holds statements, so that body test parts them;
+#      a path frame \ whose first step is data with no data declared anywhere in the file
+#   2  a declaration whose type atom is exactly :@ with a group as the value where the group holds two
+#      cells or more AND the first cell is a word of the system types, with or without @ (a separate type
+#      word between the name and the value). One-cell groups are expressions: (bytes + 1) is one + frame,
+#      (cast: (@) slot) is one cast frame, and they pass. A cast to a type written after its base: the
+#      cast's TYPE group (the first slot) holds the prefix forms as plain atoms (@, @@, @char, size_t)
+#      or the frame named @ around the base; the refused forms mark themselves as the frame named var@
+#      around the base (char@) or a cell whose letters carry a bracket (int[). char@: and int[]: and
+#      size_t[3]: are refused by the reader itself
+#   3  any frame named private
+#   4  any frame named predef; a file named .lm1, .c or .h (by its name, before reading)
+#   5  an identifier of the ban list: every [A-Za-z0-9_]+ run of every slot name (comments are skipped by kind;
+#      the words of a text record hold out of the tree's reach, the record is opaque)
+#   6  a limit written as a NUMBER: a record whose type has a fixed extent (a characters or pointer_array
+#      type with an axis of the size family; an axis of the absent_size family passes), or a declaration's
+#      type atom whose letters hold [ followed by a digit. No # fixed: escape. A named extent is obtained
+#      at run and passes — and the spelling :[limit] is refused by the reader as not written yet, so no
+#      named extent reaches the tree today. Also: an extent written as a number in the square of a TYPE (the TYPE of a declaration, or a
+#      head that is a TYPE) and every fixed extent above are asked of the kernel and the tool only: in a test (LMX_GATE_TEST)
+#      they are forms of the language that the test proves. A table made for a number of places of two or more (a call of
+#      allocate whose first actual is that number and whose second a sizeof) that the file never assigns again (a table
+#      stored into a field by := grows where that path is assigned again) is no ceiling where every index of it in the file
+#      is a number below that count or the variable of a while bounded by a number no greater; else it is said «to be
+#      judged», and the judgement stands beside the gate with its reason. A comparison of a depth, a level, a rank or a
+#      nesting with a number of 2 or more (a name that holds one of these words) is a finding. A buffer of bytes (allocate of
+#      1U) is no table
+FormGate:
+    import: @layout
+    return: int
+    run:
+        file :@char Platform.name\environment("LMX_GATE_FILE")
+        if: file = 0
+            Platform.text\line("form gate: LMX_GATE_FILE is not set")
+            return: 2
+        banned_path :@char Platform.name\environment("LMX_GATE_BANNED")
+        table :@byte 0
+        if: banned_path != 0
+            table := FormGate\path_to_byte\banned(banned_path)
+        refused :int FormGate\name_to_int\file_suffix(file)
+        if: refused != 0
+            Platform.text\line("row 4 | the name of the file | a .lm1, .c or .h file")
+            return: 1
+        count :size_t 0U
+        text :@char Platform.path_out_count\read(file @(count))
+        if: text = 0 || count = 0U
+            Platform.text\line("form gate: the file did not read")
+            return: 2
+        arena :@KernelArena Arena.chunk_size\create(4096U)
+        if: arena = 0 || Types.arena_to_int\start(arena) != 0
+            return: 2
+        document :@P0Document Reader.arena_source_count\read(arena text count)
+        if: document = 0 || document\code != 0
+            Platform.text_code\line("reader-refused code" document\code)
+            Platform.text_code\line("reader-refused line" document\line)
+            if: document\message != 0
+                Platform.text_count\line(document\message Memory.text\measure(document\message))
+            Document.document\close(document)
+            Arena.arena\release(arena)
+            return: 2
+        told :int FormGate\arena_root_byte_to_int\gate(arena document\root table)
+        Document.document\close(document)
+        Arena.arena\release(arena)
+        return: told
+    ---
+    name_to_int:
+        file :@char
+        return: int
+        # row 4 by the name of the file: the letters after the last / end with .lm1, .c or .h
+        file_suffix:
+            whole :size_t Memory.text\measure(file)
+            stem :size_t whole
+            at :size_t whole
+            while: at != 0U
+                at := at - 1U
+                if: file[at] = '/'
+                    stem := whole - at - 1U
+                    at := 0U
+                ---
+            if: stem > 4U && Memory.left_right_count\compare(file + (whole - 4U) ".lm1" 4U) = 0
+                return: 1
+            if: stem > 2U && Memory.left_right_count\compare(file + (whole - 2U) ".c" 2U) = 0
+                return: 1
+            if: stem > 2U && Memory.left_right_count\compare(file + (whole - 2U) ".h" 2U) = 0
+                return: 1
+            return: 0
+    ---
+    path_to_byte:
+        banned_path :@char
+        return: @byte
+        # the ban list into one packed table: [count] then per entry [length][prefix][letters]
+        banned:
+            count :size_t 0U
+            bytes :@char Platform.path_out_count\read(banned_path @(count))
+            if: bytes = 0
+                Platform.text\line("form gate: the ban list did not read")
+                return: 0
+            capacity :size_t 64U
+            table :@byte (cast: (@byte) Memory.count_size\allocate(capacity 80U))
+            if: table = 0
+                return: 0
+            held :size_t 0U
+            start :size_t 0U
+            at :size_t 0U
+            while: at <= count
+                if: at = count || bytes[at] = '\n'
+                    length :size_t (at - start)
+                    if: length != 0U && bytes[start] != '#'
+                        star :size_t 0U
+                        if: bytes[start + (length - 1U)] = '*'
+                            star := 1U
+                            length := length - 1U
+                        if: length != 0U && length < 64U && held < capacity
+                            slot :@byte (table + 8U + (held * 80U))
+                            slot_size :@size_t (cast: (@size_t) slot)
+                            slot_star :@size_t (cast: (@size_t) (slot + 8U))
+                            slot_size@ := length
+                            slot_star@ := star
+                            Memory.destination_source_count\copy(slot + 16U bytes + start length)
+                            held := held + 1U
+                    start := at + 1U
+                at := at + 1U
+            (cast: (@size_t) table)@ := held
+            return: table
+    ---
+    arena_root_byte_to_int:
+        arena :@KernelArena
+        root :@KernelLmx
+        table :@byte
+        return: int
+        gate:
+            if: arena = 0 || root = 0
+                return: 2
+            data_declared :int FormGate\arena_root_byte_to_int\declared(arena root table)
+            findings :int FormGate\arena_root_banned_to_int\walk(arena root table data_declared)
+            limits :int FormGate\arena_root_body_target_to_int\limits(arena root root 0 0)
+            if: findings != 0 || limits != 0
+                return: 1
+            return: 0
+        declared:
+            # pass one: is data declared anywhere (a k4 record or a k14 declaration named data)?
+            # the formals come from the block (arena root table), as in walk
+            if: arena = 0 || root = 0
+                return: 0
+            capacity :size_t 1024U
+            nodes :@@ (cast: (@@) Memory.count_size\allocate(capacity sizeof(@@)))
+            if: nodes = 0
+                return: 0
+            nodes[0] := root
+            held :size_t 1U
+            found :int 0
+            while: held != 0U && found = 0
+                top :size_t (held - 1U)
+                at :@KernelLmx (cast: (@KernelLmx) nodes[top])
+                held := top
+                slots :@@ (cast: (@@) at\storage)
+                total :size_t length(at)
+                k :size_t 0U
+                while: k < total && found = 0
+                    slot :@@ (slots + k)
+                    kind :int Printer.arena_place\field(arena slot)
+                    name :@KernelLmx Names.arena_slot\lookup(arena slot)
+                    value :@byte (cast: (@byte) slot@)
+                    vcode :int FormGate\byte_to_int\value_kind(arena value)
+                    if: name != 0 && (kind = 4 || kind = 14)
+                        if: FormGate\words_count_to_int\matches(name "data" 4U) != 0
+                            found := 1
+                    # a multi-name formal line `@T: a b`: the names stand as atoms inside it (a k14
+                    # value, or the frame named @ of the prefix form), at any depth of its shape
+                    if: found = 0 && (kind = 14 || (kind = 13 && name != 0 && FormGate\words_count_to_int\matches(name "@" 1U) != 0)) && vcode = 1
+                        held_value :@KernelLmx (cast: (@KernelLmx) value)
+                        FormGate\arena_structure_int_to_int\data_atom(arena held_value @found)
+                    if: kind != 3 && vcode = 1
+                        pushed :@KernelLmx (cast: (@KernelLmx) value)
+                        if: held + 1U > capacity
+                            grown :@@ (cast: (@@) Memory.count_size\allocate(2U * capacity sizeof(@@)))
+                            if: grown = 0
+                                Memory.address\free(nodes)
+                                return: 0
+                            Memory.destination_source_count\copy(grown nodes held * sizeof(@@))
+                            Memory.address\free(nodes)
+                            nodes := grown
+                            capacity := 2U * capacity
+                        nodes[held] := (cast: (@) pushed)
+                        held := held + 1U
+                    k := k + 1U
+            Memory.address\free(nodes)
+            return: found
+    ---
+    arena_root_body_target_to_int:
+        arena :@KernelArena
+        root :@KernelLmx
+        body :@KernelLmx
+        target :@@
+        times :int
+        return: int
+        # row 6 by the tree below body, the number of the findings said. target is the slot of what the value being built is
+        # given to (a declaration's own slot, or the first cell of an assignment), 0 outside one; times, how many assignments
+        # to it the file must hold before it is replaced at all (a declared name 1, an assigned one 2)
+        limits:
+            slots :@@ (cast: (@@) body\storage)
+            found :int 0
+            k :size_t 0U
+            while: k < length(body)
+                slot :@@ (slots + k)
+                kind :int Printer.arena_place\field(arena slot)
+                name :@KernelLmx Names.arena_slot\lookup(arena slot)
+                value :@byte (cast: (@byte) slot@)
+                # a head that is a TYPE stands where the name of a Frame does: a Structure whose first cell is a square
+                if: kind = 13 && Platform.name\environment("LMX_GATE_TEST") = 0 && name != 0 && Records.value\type_of((cast: (@byte) name)) = Types.arena_to_ref_lmx\structure(arena) && length(name) != 0U
+                    if: Printer.arena_place\field(arena (cast: (@@) name\storage)) = 6 && FormGate\arena_lmx_int_to_int\extent(arena name 0) != 0
+                        found := found + 1
+                        Platform.text_code\line("row" 6)
+                        Platform.text\line("an extent written as a number in a TYPE")
+                if: kind != 3 && FormGate\byte_to_int\value_kind(arena value) = 1
+                    held :@KernelLmx (cast: (@KernelLmx) slot@)
+                    below :@@ target
+                    if: kind = 15 && Platform.name\environment("LMX_GATE_TEST") = 0 && FormGate\arena_lmx_int_to_int\extent(arena held 0) != 0
+                        found := found + 1
+                        Platform.text_code\line("row" 6)
+                        if: target != 0
+                            FormGate\arena_slot_to_int\said(arena target)
+                        Platform.text\line("an extent written as a number in a TYPE")
+                    needed :int times
+                    if: kind = 14 && name != 0
+                        below := slot
+                        needed := 1
+                    if: kind = 13 && name != 0 && FormGate\words_count_to_int\matches(name ":=" 2U) != 0 && length(held) != 0U
+                        below := (cast: (@@) held\storage)
+                        needed := 2
+                    if: kind = 13 && name != 0 && FormGate\words_count_to_int\matches(name "allocate" 8U) != 0 && length(held) >= 2U
+                        actuals :@@ (cast: (@@) held\storage)
+                        sized :@KernelLmx Names.arena_slot\lookup(arena actuals + 1U)
+                        places :int FormGate\arena_slot_to_int\number(arena actuals)
+                        if: places >= 2 && sized != 0 && FormGate\words_count_to_int\matches(sized "sizeof" 6U) != 0
+                            if: below = 0 || (FormGate\arena_root_target_to_int\assigned(arena root below) < needed && FormGate\arena_root_body_slot_to_int\stored(arena root root below) = 0)
+                                # 1 where every index of the table is bounded by the form, 0 where it is indexed nowhere here, 2 where one is not
+                                told :int 2
+                                if: below != 0
+                                    told := FormGate\arena_root_body_slot_int_to_int\indexed(arena root root below places)
+                                if: told != 1
+                                    found := found + 1
+                                    Platform.text_code\line("row" 6)
+                                    if: below != 0
+                                        FormGate\arena_slot_to_int\said(arena below)
+                                    Platform.text\line("to be judged: a table for a number of places that an index may pass")
+                    if: kind = 13 && name != 0 && FormGate\words_to_int\comparison(name) != 0 && length(held) = 2U
+                        sides :@@ (cast: (@@) held\storage)
+                        side :size_t 0U
+                        while: side < 2U
+                            if: FormGate\arena_slot_to_int\number(arena sides + side) >= 2 && FormGate\arena_slot_to_int\deep(arena sides + (1U - side)) != 0
+                                found := found + 1
+                                Platform.text_code\line("row" 6)
+                                FormGate\arena_slot_to_int\said(arena sides + (1U - side))
+                                Platform.text\line("a depth, a level, a rank or a nesting bounded by a number")
+                            side := side + 1U
+                    found := found + FormGate\arena_root_body_target_to_int\limits(arena root held below needed)
+                k := k + 1U
+            return: found
+    ---
+    arena_root_target_to_int:
+        arena :@KernelArena
+        body :@KernelLmx
+        target :@@
+        return: int
+        # how many assignments below body go to what stands in the slot target
+        assigned:
+            slots :@@ (cast: (@@) body\storage)
+            found :int 0
+            k :size_t 0U
+            while: k < length(body)
+                slot :@@ (slots + k)
+                kind :int Printer.arena_place\field(arena slot)
+                if: kind != 3 && FormGate\byte_to_int\value_kind(arena (cast: (@byte) slot@)) = 1
+                    held :@KernelLmx (cast: (@KernelLmx) slot@)
+                    name :@KernelLmx Names.arena_slot\lookup(arena slot)
+                    if: kind = 13 && name != 0 && FormGate\words_count_to_int\matches(name ":=" 2U) != 0 && length(held) != 0U
+                        if: FormGate\arena_slot_other_to_int\same(arena (cast: (@@) held\storage) target) != 0
+                            found := found + 1
+                    found := found + FormGate\arena_root_target_to_int\assigned(arena held target)
+                k := k + 1U
+            return: found
+    ---
+    arena_lmx_int_to_int:
+        arena :@KernelArena
+        body :@KernelLmx
+        square :int
+        return: int
+        # 1 where a square at or below body holds a number; square says that body is the content of a square
+        extent:
+            slots :@@ (cast: (@@) body\storage)
+            k :size_t 0U
+            while: k < length(body)
+                slot :@@ (slots + k)
+                kind :int Printer.arena_place\field(arena slot)
+                if: square != 0 && FormGate\arena_slot_to_int\number(arena slot) >= 0
+                    return: 1
+                if: kind != 3 && FormGate\byte_to_int\value_kind(arena (cast: (@byte) slot@)) = 1
+                    held :@KernelLmx (cast: (@KernelLmx) slot@)
+                    inside :int 0
+                    if: kind = 6
+                        inside := 1
+                    if: FormGate\arena_lmx_int_to_int\extent(arena held inside) != 0
+                        return: 1
+                k := k + 1U
+            return: 0
+    ---
+    arena_root_body_slot_to_int:
+        arena :@KernelArena
+        root :@KernelLmx
+        body :@KernelLmx
+        slot :@@
+        return: int
+        # 1 where below body what stands in slot is stored by := into a path that the file assigns again: the table lives in
+        # that field and grows there
+        stored:
+            slots :@@ (cast: (@@) body\storage)
+            k :size_t 0U
+            while: k < length(body)
+                cell :@@ (slots + k)
+                kind :int Printer.arena_place\field(arena cell)
+                if: kind != 3 && FormGate\byte_to_int\value_kind(arena (cast: (@byte) cell@)) = 1
+                    held :@KernelLmx (cast: (@KernelLmx) cell@)
+                    name :@KernelLmx Names.arena_slot\lookup(arena cell)
+                    if: kind = 13 && name != 0 && FormGate\words_count_to_int\matches(name ":=" 2U) != 0 && length(held) = 2U
+                        sides :@@ (cast: (@@) held\storage)
+                        if: FormGate\arena_slot_other_to_int\same(arena sides + 1U slot) != 0
+                            if: FormGate\arena_root_target_to_int\assigned(arena root sides) >= 2
+                                return: 1
+                    if: FormGate\arena_root_body_slot_to_int\stored(arena root held slot) != 0
+                        return: 1
+                k := k + 1U
+            return: 0
+    ---
+    arena_root_body_slot_int_to_int:
+        arena :@KernelArena
+        root :@KernelLmx
+        body :@KernelLmx
+        slot :@@
+        places :int
+        return: int
+        # the indices below body of the table that stands in slot: 0 none, 1 each bounded by the form, 2 one that is not
+        indexed:
+            slots :@@ (cast: (@@) body\storage)
+            told :int 0
+            k :size_t 0U
+            while: k < length(body)
+                cell :@@ (slots + k)
+                kind :int Printer.arena_place\field(arena cell)
+                if: kind != 3 && FormGate\byte_to_int\value_kind(arena (cast: (@byte) cell@)) = 1
+                    held :@KernelLmx (cast: (@KernelLmx) cell@)
+                    if: kind = 6 && FormGate\arena_slot_other_to_int\bracketed(arena cell slot) != 0
+                        one :int 2
+                        if: length(held) = 1U
+                            one := FormGate\arena_root_slot_int_to_int\bounded(arena root (cast: (@@) held\storage) places)
+                        if: one > told
+                            told := one
+                    inner :int FormGate\arena_root_body_slot_int_to_int\indexed(arena root held slot places)
+                    if: inner > told
+                        told := inner
+                k := k + 1U
+            return: told
+        ---
+        # 1 where below body a while bounds the variable of slot by a number that keeps it below places
+        looped:
+            slots :@@ (cast: (@@) body\storage)
+            k :size_t 0U
+            while: k < length(body)
+                cell :@@ (slots + k)
+                kind :int Printer.arena_place\field(arena cell)
+                if: kind != 3 && FormGate\byte_to_int\value_kind(arena (cast: (@byte) cell@)) = 1
+                    held :@KernelLmx (cast: (@KernelLmx) cell@)
+                    name :@KernelLmx Names.arena_slot\lookup(arena cell)
+                    if: name != 0 && FormGate\words_count_to_int\matches(name "while" 5U) != 0 && length(held) != 0U
+                        if: FormGate\arena_slot_other_int_to_int\under(arena (cast: (@@) held\storage) slot places) != 0
+                            return: 1
+                    if: FormGate\arena_root_body_slot_int_to_int\looped(arena root held slot places) != 0
+                        return: 1
+                k := k + 1U
+            return: 0
+    ---
+    arena_root_slot_int_to_int:
+        arena :@KernelArena
+        root :@KernelLmx
+        slot :@@
+        places :int
+        return: int
+        # one index: 1 where the form keeps it below places, a number or the variable of a bounded while; else 2
+        bounded:
+            number :int FormGate\arena_slot_to_int\number(arena slot)
+            if: number >= 0
+                if: number < places
+                    return: 1
+                return: 2
+            if: Printer.arena_place\field(arena slot) = 0 && FormGate\arena_root_body_slot_int_to_int\looped(arena root root slot places) != 0
+                return: 1
+            return: 2
+    ---
+    arena_slot_other_int_to_int:
+        arena :@KernelArena
+        slot :@@
+        other :@@
+        places :int
+        return: int
+        # 1 where the condition at slot holds a comparison «other < number» (or <=) that keeps other below places
+        under:
+            if: Printer.arena_place\field(arena slot) = 3 || FormGate\byte_to_int\value_kind(arena (cast: (@byte) slot@)) != 1
+                return: 0
+            held :@KernelLmx (cast: (@KernelLmx) slot@)
+            name :@KernelLmx Names.arena_slot\lookup(arena slot)
+            if: name != 0 && length(held) = 2U
+                sides :@@ (cast: (@@) held\storage)
+                over :int -1
+                if: FormGate\words_count_to_int\matches(name "<" 1U) != 0
+                    over := places
+                if: FormGate\words_count_to_int\matches(name "<=" 2U) != 0
+                    over := places - 1
+                if: over >= 0 && FormGate\arena_slot_other_to_int\same(arena sides other) != 0
+                    number :int FormGate\arena_slot_to_int\number(arena sides + 1U)
+                    if: number >= 0 && number <= over
+                        return: 1
+            cells :@@ (cast: (@@) held\storage)
+            k :size_t 0U
+            while: k < length(held)
+                if: FormGate\arena_slot_other_int_to_int\under(arena cells + k other places) != 0
+                    return: 1
+                k := k + 1U
+            return: 0
+    ---
+    arena_slot_to_int:
+        arena :@KernelArena
+        slot :@@
+        return: int
+        # the number a literal cell spells (its leading digits, no more than a million told apart), -1 for another cell
+        number:
+            if: Printer.arena_place\field(arena slot) != 1
+                return: -1
+            name :@KernelLmx Names.arena_slot\lookup(arena slot)
+            if: name = 0 || length(name) = 0U
+                return: -1
+            letters :@char (cast: (@char) name\storage)
+            told :int 0
+            at :size_t 0U
+            while: at < length(name) && letters[at] >= '0' && letters[at] <= '9' && told < 1000000
+                told := 10 * told + (cast: (int) letters[at]) - (cast: (int) '0')
+                at := at + 1U
+            if: at = 0U
+                return: -1
+            return: told
+        ---
+        # 1 where the cell, or the last step of its path, is a name that holds depth, level, rank or nest
+        deep:
+            name :@KernelLmx Names.arena_slot\lookup(arena slot)
+            if: name = 0
+                return: 0
+            if: Printer.arena_place\field(arena slot) = 13 && FormGate\words_count_to_int\matches(name "\\" 1U) != 0
+                held :@KernelLmx (cast: (@KernelLmx) slot@)
+                if: length(held) = 0U
+                    return: 0
+                steps :@@ (cast: (@@) held\storage)
+                name := Names.arena_slot\lookup(arena steps + (length(held) - 1U))
+                if: name = 0
+                    return: 0
+            return: FormGate\words_count_to_int\holds(name "depth" 5U) != 0 || FormGate\words_count_to_int\holds(name "level" 5U) != 0 || FormGate\words_count_to_int\holds(name "rank" 4U) != 0 || FormGate\words_count_to_int\holds(name "nest" 4U) != 0
+        ---
+        # the name of the cell, or the names of its path, on one line
+        said:
+            name :@KernelLmx Names.arena_slot\lookup(arena slot)
+            if: name = 0
+                return: 0
+            if: Printer.arena_place\field(arena slot) = 13 && FormGate\words_count_to_int\matches(name "\\" 1U) != 0
+                held :@KernelLmx (cast: (@KernelLmx) slot@)
+                steps :@@ (cast: (@@) held\storage)
+                k :size_t 0U
+                while: k < length(held)
+                    step :@KernelLmx Names.arena_slot\lookup(arena steps + k)
+                    if: step != 0
+                        Platform.text_count\line((cast: (@char) step\storage) length(step))
+                    k := k + 1U
+                return: 0
+            Platform.text_count\line((cast: (@char) name\storage) length(name))
+            return: 0
+    ---
+    arena_slot_other_to_int:
+        arena :@KernelArena
+        slot :@@
+        other :@@
+        return: int
+        # 1 where the name of slot is the name of other with a square after it: an index of it
+        bracketed:
+            name :@KernelLmx Names.arena_slot\lookup(arena slot)
+            against :@KernelLmx Names.arena_slot\lookup(arena other)
+            if: name = 0 || against = 0 || length(name) != length(against) + 1U
+                return: 0
+            if: ((cast: (@char) name\storage))[length(against)] != '['
+                return: 0
+            return: Memory.left_right_count\compare((cast: (@char) name\storage) (cast: (@char) against\storage) length(against)) = 0
+        ---
+        # 1 where two cells name one target: the same word, or two paths of the same steps
+        same:
+            name :@KernelLmx Names.arena_slot\lookup(arena slot)
+            against :@KernelLmx Names.arena_slot\lookup(arena other)
+            if: name = 0 || against = 0 || length(name) != length(against)
+                return: 0
+            if: Memory.left_right_count\compare((cast: (@char) name\storage) (cast: (@char) against\storage) length(name)) != 0
+                return: 0
+            if: Printer.arena_place\field(arena slot) = 13 && FormGate\words_count_to_int\matches(name "\\" 1U) != 0
+                held :@KernelLmx (cast: (@KernelLmx) slot@)
+                told :@KernelLmx (cast: (@KernelLmx) other@)
+                if: Printer.arena_place\field(arena other) != 13 || length(held) != length(told)
+                    return: 0
+                left :@@ (cast: (@@) held\storage)
+                right :@@ (cast: (@@) told\storage)
+                k :size_t 0U
+                while: k < length(held)
+                    if: FormGate\arena_slot_other_to_int\same(arena left + k right + k) = 0
+                        return: 0
+                    k := k + 1U
+            return: 1
+    ---
+    arena_root_banned_to_int:
+        arena :@KernelArena
+        root :@KernelLmx
+        table :@byte
+        data_declared :int
+        return: int
+        walk:
+            if: arena = 0 || root = 0
+                return: 0
+            capacity :size_t 1024U
+            nodes :@@ (cast: (@@) Memory.count_size\allocate(capacity sizeof(@@)))
+            levels :@@ (cast: (@@) Memory.count_size\allocate(capacity sizeof(@@)))
+            names :@@ (cast: (@@) Memory.count_size\allocate(capacity sizeof(@@)))
+            paths :@@ (cast: (@@) Memory.count_size\allocate(capacity sizeof(@@)))
+            chain :@@ (cast: (@@) Memory.count_size\allocate(capacity sizeof(@@)))
+            if: nodes = 0 || levels = 0 || names = 0 || paths = 0 || chain = 0
+                Memory.address\free(nodes)
+                Memory.address\free(levels)
+                Memory.address\free(names)
+                Memory.address\free(paths)
+                Memory.address\free(chain)
+                return: 0
+            nodes[0] := root
+            levels[0] := (cast: (@) 0U)
+            names[0] := (cast: (@) 0)
+            paths[0] := (cast: (@) 0)
+            held :size_t 1U
+            findings :int 0
+            while: held != 0U
+                top :size_t (held - 1U)
+                at :@KernelLmx (cast: (@KernelLmx) nodes[top])
+                depth :size_t (cast: (size_t) levels[top])
+                in_path :int (cast: (int) paths[top])
+                # the chain holds the name of each visited node at its depth: written at the pop,
+                # so a sideways move to the next sibling rewrites its own depth and nothing else
+                chain[depth] := names[top]
+                held := top
+                slots :@@ (cast: (@@) at\storage)
+                total :size_t length(at)
+                k :size_t 0U
+                while: k < total
+                    slot :@@ (slots + k)
+                    kind :int Printer.arena_place\field(arena slot)
+                    if: kind != 3
+                        name :@KernelLmx Names.arena_slot\lookup(arena slot)
+                        # a composite head is a Structure and no word: a finding's path writes it []
+                        shown :@KernelLmx name
+                        if: name != 0 && Records.value\type_of((cast: (@byte) name)) != Types.arena_to_ref_lmx\characters(arena)
+                            shown := Names.arena_bytes_count\intern(arena "[]" 2U)
+                        value :@byte (cast: (@byte) slot@)
+                        held_value :@KernelLmx (cast: (@KernelLmx) slot@)
+                        vcode :int FormGate\byte_to_int\value_kind(arena value)
+                        # one number for the check: kind + 100 * kind of the value + 10000 * inside a path + 100000 * data declared
+                        flags :int (kind + 100 * vcode + 10000 * in_path + 100000 * data_declared)
+                        row :int FormGate\arena_slot_name_byte_int_to_int\check(arena slot name table flags)
+                        if: row != 0
+                            findings := findings + 1
+                            # the path is the chain: chain[0..depth], the current path of visited names
+                            FormGate\row_names_size_name_to_int\said(row chain (depth + 1U) shown)
+                        if: vcode = 1
+                            pushed :@KernelLmx held_value
+                            child_in_path :int in_path
+                            if: name != 0 && FormGate\words_to_int\step_is(name) != 0
+                                child_in_path := 1
+                            if: held + 1U > capacity
+                                grown :@@ (cast: (@@) Memory.count_size\allocate(2U * capacity sizeof(@@)))
+                                grownl :@@ (cast: (@@) Memory.count_size\allocate(2U * capacity sizeof(@@)))
+                                grownn :@@ (cast: (@@) Memory.count_size\allocate(2U * capacity sizeof(@@)))
+                                grownp :@@ (cast: (@@) Memory.count_size\allocate(2U * capacity sizeof(@@)))
+                                grownc :@@ (cast: (@@) Memory.count_size\allocate(2U * capacity sizeof(@@)))
+                                if: grown = 0 || grownl = 0 || grownn = 0 || grownp = 0 || grownc = 0
+                                    Memory.address\free(nodes)
+                                    Memory.address\free(levels)
+                                    Memory.address\free(names)
+                                    Memory.address\free(paths)
+                                    Memory.address\free(chain)
+                                    return: findings
+                                Memory.destination_source_count\copy(grown nodes held * sizeof(@@))
+                                Memory.destination_source_count\copy(grownl levels held * sizeof(@@))
+                                Memory.destination_source_count\copy(grownn names held * sizeof(@@))
+                                Memory.destination_source_count\copy(grownp paths held * sizeof(@@))
+                                Memory.destination_source_count\copy(grownc chain capacity * sizeof(@@))
+                                Memory.address\free(nodes)
+                                Memory.address\free(levels)
+                                Memory.address\free(names)
+                                Memory.address\free(paths)
+                                Memory.address\free(chain)
+                                nodes := grown
+                                levels := grownl
+                                names := grownn
+                                paths := grownp
+                                chain := grownc
+                                capacity := 2U * capacity
+                            nodes[held] := (cast: (@) pushed)
+                            levels[held] := (cast: (@) (depth + 1U))
+                            names[held] := (cast: (@) shown)
+                            paths[held] := (cast: (@) child_in_path)
+                            held := held + 1U
+                    k := k + 1U
+            Memory.address\free(nodes)
+            Memory.address\free(levels)
+            Memory.address\free(names)
+            Memory.address\free(paths)
+            Memory.address\free(chain)
+            return: findings
+    ---
+    arena_slot_name_byte_int_to_int:
+        arena :@KernelArena
+        slot :@@
+        name :@KernelLmx
+        table :@byte
+        flags :int
+        return: int
+        check:
+            # the rows in the order 1 2 3 4 6 5, one finding per slot: the row number, or 0.
+            # flags: kind + 100 * kind of the value + 10000 * inside a path + 100000 * data declared
+            kind :int (flags - (flags / 100) * 100)
+            vcode :int ((flags / 100) - (flags / 10000) * 100)
+            in_path :int ((flags / 10000) - (flags / 100000) * 10)
+            data_declared :int (flags / 100000)
+            value :@byte (cast: (@byte) slot@)
+            held_value :@KernelLmx (cast: (@KernelLmx) slot@)
+            if: kind = 3
+                return: 0
+            # row 2: a head that is a TYPE constructor written after its base, `int[]: v`, `size_t[3]: v`: a word of the system
+            # types and then a square
+            if: kind = 13 && name != 0 && Records.value\type_of((cast: (@byte) name)) = Types.arena_to_ref_lmx\structure(arena) && length(name) >= 2U
+                parts :@@ (cast: (@@) name\storage)
+                base :@KernelLmx Names.arena_slot\lookup(arena parts)
+                if: Printer.arena_place\field(arena parts) = 0 && base != 0 && FormGate\type_word_to_int\type_is(base) != 0
+                    if: Printer.arena_place\field(arena parts + 1U) = 6
+                        return: 2
+            # row 2 too: the dereference of a system TYPE word is that TYPE written after its base, `char@`: the Reader makes `var@` of the word, a suffix result
+            # being no head (LMX_grammar :1006), so `char@: x` stands as this Frame, the atom `:` and `x`
+            if: name != 0 && Records.value\type_of((cast: (@byte) name)) = Types.arena_to_ref_lmx\characters(arena) && FormGate\words_count_to_int\matches(name "var@" 4U) != 0
+                if: Records.value\type_of(value) = Types.arena_to_ref_lmx\structure(arena) && length(held_value) = 1U
+                    word :@KernelLmx Names.arena_slot\lookup(arena (cast: (@@) held_value\storage))
+                    if: word != 0 && Records.value\type_of((cast: (@byte) word)) = Types.arena_to_ref_lmx\characters(arena) && FormGate\type_word_to_int\type_is(word) != 0
+                        return: 2
+            if: name != 0 && kind = 13 && in_path = 0
+                if: FormGate\words_count_to_int\matches(name "fncall" 6U) != 0
+                    return: 1
+                # a definition head fn or sub: the tree holds the head and the call alike (both a frame
+                # with a word name), so the gate refuses every bare frame named fn or sub and the
+                # reading goes to the report
+                if: FormGate\words_count_to_int\matches(name "fn" 2U) != 0 || FormGate\words_count_to_int\matches(name "sub" 3U) != 0
+                    return: 1
+            if: name != 0 && kind = 13 && in_path = 0 && vcode = 1
+                args :size_t length(held_value)
+                if: FormGate\words_count_to_int\matches(name "call" 4U) != 0
+                    callable :int Printer.arena_place\callable(arena slot)
+                    if: callable != 0 && args >= 3U
+                        # a launch holds actuals; a method named call holds statements. Where a cell
+                        # of the frame is a declaration, an assignment, or a frame of if, while,
+                        # return and the like, it is a body and no launch
+                        is_body :int FormGate\arena_lmx_to_int\body_cell(arena held_value)
+                        if: is_body = 0
+                            return: 1
+                if: FormGate\words_count_to_int\matches(name "private" 7U) != 0
+                    return: 3
+                if: FormGate\words_count_to_int\matches(name "predef" 6U) != 0
+                    return: 4
+            if: name != 0 && kind = 13 && FormGate\words_to_int\step_is(name) != 0 && vcode = 1
+                first :@KernelLmx Names.arena_slot\lookup(arena (cast: (@@) held_value\storage))
+                if: first != 0 && FormGate\words_count_to_int\matches(first "data" 4U) != 0
+                    if: data_declared = 0
+                        return: 1
+            if: name != 0 && kind = 14 && vcode = 1
+                inner :@@ (cast: (@@) held_value\storage)
+                inner_total :size_t length(held_value)
+                if: inner_total != 0U
+                    type_word :@KernelLmx Names.arena_slot\lookup(arena inner)
+                    if: type_word != 0
+                        # row 2: the value group holds two cells or more AND the first cell is a
+                        # word of the system types, with or without @ (a separate type word between
+                        # the name and the value). One-cell groups are expressions: (bytes + 1),
+                        # (cast: (@) slot) and the like pass
+                        # the value of a pointer declared with a separate type word, `p :@ (int @x)`: the cells are the colon, the
+                        # marks and then a group whose first cell is that word
+                        if: inner_total >= 3U && FormGate\words_count_to_int\matches(type_word ":" 1U) != 0
+                            marks :@KernelLmx Names.arena_slot\lookup(arena inner + 1U)
+                            if: marks != 0 && FormGate\words_to_int\all_marks(marks) != 0 && Printer.arena_place\field(arena (inner + 2U)) = 5
+                                given :@KernelLmx (cast: (@KernelLmx) (inner + 2U)@)
+                                if: length(given) >= 2U
+                                    given_first :@KernelLmx Names.arena_slot\lookup(arena (cast: (@@) given\storage))
+                                    if: given_first != 0 && FormGate\type_word_to_int\type_is(given_first) != 0
+                                        return: 2
+                        if: FormGate\words_count_to_int\matches(type_word ":@" 2U) != 0 && inner_total > 1U
+                            second_kind :int Printer.arena_place\field(arena (inner + 1U))
+                            if: second_kind = 5
+                                group :@KernelLmx (cast: (@KernelLmx) (inner + 1U)@)
+                                if: length(group) >= 2U
+                                    group_slots :@@ (cast: (@@) group\storage)
+                                    first_name :@KernelLmx Names.arena_slot\lookup(arena group_slots)
+                                    first_kind :int Printer.arena_place\field(arena group_slots)
+                                    if: FormGate\type_word_to_int\type_is(first_name) != 0
+                                        return: 2
+                                    if: first_kind = 13 && first_name != 0 && FormGate\words_count_to_int\matches(first_name "@" 1U) != 0
+                                        first_frame :@KernelLmx (cast: (@KernelLmx) (group_slots)@)
+                                        if: length(first_frame) != 0U
+                                            frame_slots :@@ (cast: (@@) first_frame\storage)
+                                            inner_word :@KernelLmx Names.arena_slot\lookup(arena frame_slots)
+                                            if: FormGate\type_word_to_int\type_is(inner_word) != 0
+                                                return: 2
+                        if: Platform.name\environment("LMX_GATE_TEST") = 0 && FormGate\words_to_int\extent_in_word(type_word) != 0
+                            return: 6
+            # row 6 in a record: the record's value is opaque, its head is the type record
+            if: kind = 4 && Platform.name\environment("LMX_GATE_TEST") = 0
+                the_type :@KernelLmx Printer.arena_value\head(arena value)
+                if: the_type != 0
+                    if: FormGate\byte_to_int\axes_fixed(arena (cast: (@byte) the_type)) != 0
+                        return: 6
+            # row 2, a cast to a type written after its base: the cast's TYPE group (the first
+            # slot) holds the prefix form in the accepted spellings — a plain atom (@, @char,
+            # size_t) or the frame named @ around the base word. The refused forms mark themselves:
+            # the frame named var@ around the base (char@), or a cell whose letters carry the
+            # decoration after the base (int[, size_t[3) in whatever kind the reader kept it
+            if: name != 0 && kind = 13 && FormGate\words_count_to_int\matches(name "cast" 4U) != 0 && vcode = 1
+                cast_total :size_t length(held_value)
+                if: cast_total != 0U
+                    cast_slots :@@ (cast: (@@) held_value\storage)
+                    type_kind :int Printer.arena_place\field(arena cast_slots)
+                    if: type_kind = 5
+                        type_group :@KernelLmx (cast: (@KernelLmx) (cast_slots + 0U)@)
+                        if: length(type_group) != 0U
+                            type_cells :@@ (cast: (@@) type_group\storage)
+                            type_name :@KernelLmx Names.arena_slot\lookup(arena type_cells)
+                            type_cell_kind :int Printer.arena_place\field(arena type_cells)
+                            if: type_cell_kind = 13 && type_name != 0 && FormGate\words_count_to_int\matches(type_name "var@" 4U) != 0
+                                return: 2
+                            if: type_cell_kind != 13 && type_name != 0
+                                if: FormGate\type_word_to_int\decorated(type_name) != 0
+                                    return: 2
+            if: table != 0 && name != 0
+                if: FormGate\table_name_to_int\banned_hit(table name) != 0
+                    return: 5
+            return: 0
+    ---
+    arena_lmx_to_int:
+        arena :@KernelArena
+        body :@KernelLmx
+        return: int
+        # 1 where a cell of the frame is a declaration (kind 14), an assignment (:=), or a control
+        # frame (if, else, while, until, return, break, continue) — a body, not a launch
+        body_cell:
+            if: arena = 0 || body = 0
+                return: 0
+            slots :@@ (cast: (@@) body\storage)
+            total :size_t length(body)
+            k :size_t 0U
+            while: k < total
+                slot :@@ (slots + k)
+                kind :int Printer.arena_place\field(arena slot)
+                if: kind = 14
+                    return: 1
+                if: kind = 13
+                    cname :@KernelLmx Names.arena_slot\lookup(arena slot)
+                    if: cname != 0
+                        if: FormGate\words_count_to_int\matches(cname ":=" 2U) != 0
+                            return: 1
+                        if: FormGate\words_count_to_int\matches(cname "if" 2U) != 0
+                            return: 1
+                        if: FormGate\words_count_to_int\matches(cname "else" 4U) != 0
+                            return: 1
+                        if: FormGate\words_count_to_int\matches(cname "while" 5U) != 0
+                            return: 1
+                        if: FormGate\words_count_to_int\matches(cname "until" 5U) != 0
+                            return: 1
+                        if: FormGate\words_count_to_int\matches(cname "return" 6U) != 0
+                            return: 1
+                        if: FormGate\words_count_to_int\matches(cname "break" 5U) != 0
+                            return: 1
+                        if: FormGate\words_count_to_int\matches(cname "continue" 8U) != 0
+                            return: 1
+                k := k + 1U
+            return: 0
+    ---
+    arena_structure_int_to_int:
+        arena :@KernelArena
+        body :@KernelLmx
+        found :@int
+        return: int
+        # is an atom named data anywhere in the shape (a declared name of a multi-name formal line)
+        data_atom:
+            if: arena = 0 || body = 0 || found@ != 0
+                return: 0
+            slots :@@ (cast: (@@) body\storage)
+            total :size_t length(body)
+            k :size_t 0U
+            while: k < total
+                slot :@@ (slots + k)
+                kind :int Printer.arena_place\field(arena slot)
+                if: kind = 0
+                    name :@KernelLmx Names.arena_slot\lookup(arena slot)
+                    if: name != 0 && FormGate\words_count_to_int\matches(name "data" 4U) != 0
+                        found@ := 1
+                        return: 1
+                if: kind != 3
+                    value :@byte (cast: (@byte) slot@)
+                    held :@KernelLmx (cast: (@KernelLmx) slot@)
+                    vcode :int FormGate\byte_to_int\value_kind(arena value)
+                    if: vcode = 1
+                        if: FormGate\arena_structure_int_to_int\data_atom(arena held found) != 0
+                            return: 1
+                k := k + 1U
+            return: 0
+    ---
+    row_names_size_name_to_int:
+        row :int
+        names :@@
+        held :size_t
+        slot_name :@KernelLmx
+        return: int
+        said:
+            # one finding: "row N" and the path of names joined by \, into one buffer, out once
+            Platform.text_code\line("row" row)
+            path :@char (cast: (@char) Memory.count_size\allocate(8192U 1U))
+            if: path = 0
+                return: 0
+            plen :size_t 0U
+            i :size_t 0U
+            while: i < held
+                one :@KernelLmx (cast: (@KernelLmx) names[i])
+                if: one != 0
+                    if: plen != 0U
+                        path[plen] := '\\'
+                        plen := plen + 1U
+                    letters :@char (cast: (@char) one\storage)
+                    n :size_t length(one)
+                    j :size_t 0U
+                    while: j < n && plen < 8000U
+                        path[plen] := letters[j]
+                        plen := plen + 1U
+                        j := j + 1U
+                i := i + 1U
+            if: slot_name != 0
+                if: plen != 0U
+                    path[plen] := '\\'
+                    plen := plen + 1U
+                letters2 :@char (cast: (@char) slot_name\storage)
+                n2 :size_t length(slot_name)
+                j2 :size_t 0U
+                while: j2 < n2 && plen < 8000U
+                    path[plen] := letters2[j2]
+                    plen := plen + 1U
+                    j2 := j2 + 1U
+            Platform.text_count\line(path plen)
+            Memory.address\free(path)
+            return: 0
+    ---
+    byte_to_int:
+        arena :@KernelArena
+        value :@byte
+        return: int
+        # the kind of a value by the records: 1 structure, 2 name, 3 characters, 4 literal_spelling,
+        # 5 decimal, 6 hex, 7 quoted, 8 absent_size, 9 anything else
+        value_kind:
+            if: value = 0
+                return: 9
+            if: Records.value\type_of(value) = Types.arena_to_ref_lmx\structure(arena)
+                return: 1
+            if: Records.value\type_of(value) = Types.arena_to_ref_lmx\name(arena)
+                return: 2
+            if: Records.value\type_of(value) = Types.arena_to_ref_lmx\characters(arena)
+                return: 3
+            if: Records.value\type_of(value) = Types.arena_to_ref_lmx\literal_spelling(arena)
+                return: 4
+            if: Records.value\type_of(value) = Types.arena_to_ref_lmx\written_decimal(arena)
+                return: 5
+            if: Records.value\type_of(value) = Types.arena_to_ref_lmx\hex(arena)
+                return: 6
+            if: Records.value\type_of(value) = Types.arena_to_ref_lmx\quoted(arena)
+                return: 7
+            if: Records.value\type_of(value) = Types.arena_to_ref_lmx\absent_size(arena)
+                return: 8
+            return: 9
+        # row 6 in a record's type: a characters or pointer_array type with an axis of the size family
+        axes_fixed:
+            if: arena = 0 || value = 0
+                return: 0
+            current :@KernelLmx (cast: (@KernelLmx) value)
+            steps :int 0
+            while: current != 0 && steps < 64
+                steps := steps + 1
+                fields :@KernelTypeFields (cast: (@KernelTypeFields) current\storage)
+                family :@KernelLmx fields\family
+                if: family = Types.arena_to_ref_lmx\pointer(arena)
+                    current := (cast: (@KernelLmx) (fields\target)@)
+                    continue
+                if: family = Types.arena_to_ref_lmx\characters(arena) || family = Types.arena_to_ref_lmx\pointer_array(arena)
+                    shape :@KernelLmx (cast: (@KernelLmx) (fields\axes)@)
+                    if: shape != 0
+                        axes :@@ (cast: (@@) shape\storage)
+                        i :size_t 0U
+                        while: i < length(shape)
+                            axis :@byte (cast: (@byte) axes[i])
+                            if: Records.value\type_of(axis) = Types.arena_to_ref_lmx\size(arena)
+                                return: 1
+                            i := i + 1U
+                    return: 0
+                return: 0
+            return: 0
+    ---
+    words_to_int:
+        name :@KernelLmx
+        return: int
+        # whether the name's letters are the one-letter path mark \
+        all_marks:
+            if: name = 0 || length(name) = 0U
+                return: 0
+            signs :@char (cast: (@char) name\storage)
+            i :size_t 0U
+            while: i < length(name)
+                if: signs[i] != '@'
+                    return: 0
+                i := i + 1U
+            return: 1
+        ---
+        comparison:
+            if: name = 0 || length(name) = 0U || length(name) > 2U
+                return: 0
+            letters :@char (cast: (@char) name\storage)
+            if: letters[0] != '<' && letters[0] != '>'
+                return: 0
+            return: length(name) = 1U || letters[1] = '='
+        ---
+        step_is:
+            if: name = 0
+                return: 0
+            if: length(name) != 1U
+                return: 0
+            letters :@char (cast: (@char) name\storage)
+            if: letters[0] = '\\'
+                return: 1
+            return: 0
+        # row 6 in a type word of a declaration: [ followed by a digit in the letters
+        extent_in_word:
+            if: name = 0
+                return: 0
+            letters :@char (cast: (@char) name\storage)
+            n :size_t length(name)
+            i :size_t 0U
+            while: i + 1U < n
+                if: letters[i] = '['
+                    if: letters[i + 1U] >= '0' && letters[i + 1U] <= '9'
+                        return: 1
+                i := i + 1U
+            return: 0
+    ---
+    type_word_to_int:
+        name :@KernelLmx
+        return: int
+        # the word of the system types, the closed scalar set: the base word alone decides
+        type_is:
+            if: name = 0
+                return: 0
+            if: FormGate\words_count_to_int\matches(name "int" 3U) != 0
+                return: 1
+            if: FormGate\words_count_to_int\matches(name "char" 4U) != 0
+                return: 1
+            if: FormGate\words_count_to_int\matches(name "byte" 4U) != 0
+                return: 1
+            if: FormGate\words_count_to_int\matches(name "size_t" 6U) != 0
+                return: 1
+            if: FormGate\words_count_to_int\matches(name "ulong" 5U) != 0
+                return: 1
+            if: FormGate\words_count_to_int\matches(name "uint" 4U) != 0
+                return: 1
+            if: FormGate\words_count_to_int\matches(name "ulonglong" 9U) != 0
+                return: 1
+            if: FormGate\words_count_to_int\matches(name "longlong" 8U) != 0
+                return: 1
+            if: FormGate\words_count_to_int\matches(name "long" 4U) != 0
+                return: 1
+            if: FormGate\words_count_to_int\matches(name "short" 5U) != 0
+                return: 1
+            if: FormGate\words_count_to_int\matches(name "float" 5U) != 0
+                return: 1
+            if: FormGate\words_count_to_int\matches(name "double" 6U) != 0
+                return: 1
+            if: FormGate\words_count_to_int\matches(name "ldouble" 7U) != 0
+                return: 1
+            if: FormGate\words_count_to_int\matches(name "void" 4U) != 0
+                return: 1
+            return: 0
+        # 1 where the word letters carry a bracket (int[, size_t[3): in the cast's type group a
+        # base-then-@ word never parses to an atom — it becomes the frame named var@, which the
+        # caller catches; the atoms that remain are the valid prefix and bare pointer forms (@,
+        # @@, @char, size_t) and the bracketed junk the reader kept
+        decorated:
+            if: name = 0
+                return: 0
+            letters :@char (cast: (@char) name\storage)
+            n :size_t length(name)
+            i :size_t 0U
+            while: i < n
+                if: letters[i] = '['
+                    return: 1
+                i := i + 1U
+            return: 0
+    ---
+    words_count_to_int:
+        name :@KernelLmx
+        word :@char
+        count :size_t
+        return: int
+        # whether the name's letters equal the word, a whole spelling
+        holds:
+            if: name = 0 || length(name) < count
+                return: 0
+            text :@char (cast: (@char) name\storage)
+            from :size_t 0U
+            while: from + count <= length(name)
+                if: Memory.left_right_count\compare(text + from word count) = 0
+                    return: 1
+                from := from + 1U
+            return: 0
+        ---
+        matches:
+            if: name = 0
+                return: 0
+            if: length(name) != count
+                return: 0
+            letters :@char (cast: (@char) name\storage)
+            i :size_t 0U
+            while: i < count
+                if: letters[i] != word[i]
+                    return: 0
+                i := i + 1U
+            return: 1
+    ---
+    table_name_to_int:
+        table :@byte
+        name :@KernelLmx
+        return: int
+        # row 5: a run of the name's letters in the ban table, exact or by a prefix entry
+        banned_hit:
+            if: table = 0 || name = 0
+                return: 0
+            held :size_t (cast: (@size_t) table)@
+            letters :@char (cast: (@char) name\storage)
+            n :size_t length(name)
+            start :size_t 0U
+            i :size_t 0U
+            while: i <= n
+                if: i = n || FormGate\char_to_int\in_token(letters[i]) = 0
+                    if: i > start
+                        if: FormGate\byte_count_to_int\in_banned(table letters + start i - start) != 0
+                            return: 1
+                    start := i + 1U
+                i := i + 1U
+            return: 0
+    ---
+    byte_count_to_int:
+        table :@byte
+        letters :@char
+        count :size_t
+        return: int
+        in_banned:
+            held :size_t (cast: (@size_t) table)@
+            e :size_t 0U
+            while: e < held
+                slot :@byte (table + 8U + (e * 80U))
+                length :size_t (cast: (@size_t) slot)@
+                star :size_t (cast: (@size_t) (slot + 8U))@
+                entry :@char (cast: (@char) (slot + 16U))
+                same :int 1
+                if: star != 0U
+                    if: count < length
+                        same := 0
+                else:
+                    if: count != length
+                        same := 0
+                i :size_t 0U
+                while: i < length
+                    if: letters[i] != entry[i]
+                        same := 0
+                    i := i + 1U
+                if: same != 0
+                    return: 1
+                e := e + 1U
+            return: 0
+    ---
+    char_to_int:
+        letter :char
+        return: int
+        in_token:
+            if: (letter >= 'a' && letter <= 'z') || (letter >= 'A' && letter <= 'Z') || (letter >= '0' && letter <= '9') || letter = '_'
+                return: 1
+            return: 0

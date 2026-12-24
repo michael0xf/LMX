@@ -1,0 +1,38 @@
+samples: 15520 at depth 12 (every share below is of these samples)
+
+l_Names_name_index_address_find_10570ed9e81fd241
+  self 13.58% (2108)   inclusive 14.10% (2189)
+  callers of the innermost occurrence, share of its inclusive samples:
+     93.88%  l_Names_arena_address_row_find_1088f4b89df623b3
+      5.39%  l_Names_arena_address_row_held_6672dc41aff4d487
+      0.64%  l_Names_arena_address_lookup_1735bcae148265ef
+      0.09%  l_Names_arena_address_held_50b2fe541553eeea
+  callees (what it calls on the way to the leaf), share of its inclusive samples:
+     96.30%  (leaf: l_Names_name_index_address_find_10570ed9e81fd241 runs itself)
+      3.70%  l_Names_address_to_size_t_hash_2f6dfc3c084a5144
+
+outside the binary
+  self 6.59% (1022)   inclusive 9.94% (1542)
+  callers of the innermost occurrence, share of its inclusive samples:
+     49.09%  (no caller: the chain ends)
+      7.98%  (chain full: deeper frames hidden)
+      7.13%  l_Records_arena_description_bytes_alignmen_e168da14e342531c
+      4.93%  l_L1Text_words_equals_text_eec89339d046ec4b
+      4.54%  l_Printer_arena_name_word_equals_69e47e60a5e7fc3c
+  callees (what it calls on the way to the leaf), share of its inclusive samples:
+     66.28%  (leaf: outside the binary runs itself)
+     33.72%  main
+
+l_Names_arena_address_lookup_1735bcae148265ef
+  self 6.09% (945)   inclusive 22.86% (3548)
+  callers of the innermost occurrence, share of its inclusive samples:
+     94.45%  l_Names_arena_slot_lookup_8783aa280e3cc2e5
+      1.44%  l_Operations_list_node_to_int_usage_3a29aa9b8ffb317b
+      1.07%  l_Fold_list_values_slot_operand_to_int_fol_8db5186533b292b4
+      0.59%  l_Walk_state_frame_to_int_declaring_61c81af6f06135da
+      0.28%  l_L1Graph_operation_use_use_1aa5672b003cb7e0
+  callees (what it calls on the way to the leaf), share of its inclusive samples:
+     72.69%  l_Names_arena_address_row_find_1088f4b89df623b3
+     26.63%  (leaf: l_Names_arena_address_lookup_1735bcae148265ef runs itself)
+      0.39%  l_Names_name_index_address_find_10570ed9e81fd241
+      0.28%  l_Names_arena_to_ref_name_index_addresses_33fa1824296ec78f

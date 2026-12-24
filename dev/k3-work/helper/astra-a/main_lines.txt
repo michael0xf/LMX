@@ -1,0 +1,127 @@
+== lmx-dev/kernel-3/kernel/tool.lm2 lines 782-826
+782:                     if: result = 0 && Platform\folder_name_bytes_count\write(product_folder Names\arena_bytes_count\intern(arena "lmx.build" 9U) rows\bytes rows\used) != 0
+783:                         result := 12
+784:                     if: rows != 0
+785:                         LowerOut\text_to_int\release(rows)
+786:                 # THE TEXT OF THE PROGRAM beside the C (the author, 20 December: the live graph is saved by toLmx and restored by fromLmx; the program is its graph and its
+787:                 # binary): what sys.toLmx answers of the graph that was translated, under the name of the product with the ending changed to `.lmx` (`lmx.c` gives `lmx.lmx`),
+788:                 # which is the name the stub reads beside the binary (Stub\program_bytes_count\name: the same rule). A graph that has no spelling is no program: the tool says so
+789:                 if: result = 0
+790:                     text :@KernelLmx said
+791:                     text_name :@char Stub\program_bytes_count\name((cast: (@char) product\storage) length(product))
+792:                     named :@KernelLmx 0
+793:                     if: text_name != 0
+794:                         named := Names\arena_bytes_count\intern(arena text_name Memory\text\measure(text_name))
+795:                         Memory\address\free(text_name)
+796:                     if: text = 0 || named = 0
+797:                         Platform\text\line("tool: the graph of the program has no spelling in the base grammar (sys.toLmx refused it), or memory is short: no text of the program is written")
+798:                         result := 13
+799:                     if: result = 0 && Platform\folder_name_bytes_count\write(product_folder named (cast: (@char) text\storage) length(text)) != 0
+800:                         result := 13
+801:                 # the rows of the files, each read by itself as the producer of the catalogue reads it, behind those of the walk
+802:                 if: result = 0 && catalogue != 0
+803:                     # the program file is the last text of the graph and no line of the index
+804:                     LowerOut\text_word_to_int\add(index program_path)
+805:                     LowerOut\text_char_to_int\put(index '\n')
+806:                     if: Catalogue\index_text_to_int\files(index catalogue) != 0
+807:                         result := 3
+808:                     if: result = 0 && Platform\folder_name_bytes_count\write(product_folder asked_name catalogue\bytes catalogue\used) != 0
+809:                         result := 12
+810:                 if: catalogue != 0
+811:                     LowerOut\text_to_int\release(catalogue)
+812:                 # THE BUILD'S CHECKS, after everything of the product is written (a check may write the graph): the program's arena goes to the interpreter's Thread, and the
+813:                 # tool touches nothing of it any more
+814:                 if: result = 0 && answer\tests != 0
+815:                     # the checks run in a Thread of the interpreter made on the program's arena, and an arena takes one owner: without `components` the program stands
+816:                     # in the arena of the tool's own Thread
+817:                     if: components = 0
+818:                         # THE SHORT WAY: the program stands in the arena of the tool's own Thread, so the tool lends its turn to the interpreter's Thread, which stands
+819:                         # on an arena of its own, under a Thread made for it; the checks and the verdict are that turn, and the tool's next turn reads the verdict
+820:                         lender :@KernelLmx Thread\ref_lmx\current()
+821:                         lender_arena :@KernelArena Thread\item_to_ref_KernelArena\arena(lender)
+822:                         above :@KernelArena Message\canonical_chunk_size\open(Types\arena_to_ref_KernelArena\canonical(lender_arena), lender_arena\chunk_size)
+823:                         side :@KernelArena Message\canonical_chunk_size\open(Types\arena_to_ref_KernelArena\canonical(lender_arena), lender_arena\chunk_size)
+824:                         donor :@KernelArena Message\canonical_chunk_size\open(Types\arena_to_ref_KernelArena\canonical(lender_arena), lender_arena\chunk_size)
+825:                         result := 3
+826:                         if: above != 0 && side != 0 && donor != 0
+== lmx-dev/kernel-3/kernel/catalogue.lm2 lines 1-40
+1: include: "<stddef.h>"
+2: 
+3: # THE ROWS OF THE CATALOGUE of a program (html/LMX_semantics 15.15.2; tools/lmx_dev/catalogue.py stores them): what the sources hold and what the walk by reach learnt of them, as text, a row a line. Asked by the line `catalogue: "lmx.rows"` of a recipe
+4: # the tool writes them beside the product, from the walk that writes the C (kernel/tool.lm2, unit.lm2); with no such line nothing here runs. The two programs of tests/, catalogue_rows and catalogue_calls, print the same rows for files and entries at will.
+5: #   F <file> <code>                                          0 read, 2 refused by the parser, 3 a form the Reader does not write, 1 not read
+6: #   D <file> <line> <column> <message>                        what the Reader refused, with its place in the TEXT (the graph keeps no line)
+7: #   N <file> <id> <parent> <index> <kind> <number> <ref> <name> <type> <value>
+8: # Fields are separated by a tab; a backslash, a tab, a line feed and a carriage return in a field are written \\ \t \n \r. id numbers the cells of a file from 1 in the
+9: # order of the walk, parent is 0 for a cell of the root, index is the place among the cells of the parent. kind is the word of the field (atom, record, frame, ...). number is the
+10: # number of the cell's address in the walk; ref is 1 where the cell is a Structure whose home is elsewhere: it is named there and not walked here.
+11: #   Q <number> <path>                                   a method the walk reached; number from 1, path the names from the root joined by `\`, modifiers left out
+12: #   C <from> <to>                                       a call: the numbers of the caller and the called. The walk records none made by the code of the root or by an
+13: #                                                       entry's own stub, and records an address taken as a call
+14: #   R <outcome> <errors> <unwritten> <methods> <calls>  one row at the end: 0 the walk went over everything, and what it refused
+15: #   T <from> <path>                                     a call of a kernel's method whose C was taken ready: what that one calls is not in these rows; `catalogue: "lmx.rows" whole` has all of it walked
+16: #   S <file> <path>                                     the file that the rows F, D, N of the number are of (the tool alone writes it)
+17: #   B|module|group|method|name|kind|place|index;...     the names that the walk resolved in one root of a method
+18: immutable:
+19:     Catalogue:
+20:         import: @layout
+21:         number_path_text:
+22:             number :size_t
+23:             path :@char
+24:             sink :@LowerText
+25:             return: int
+26:             # the rows of one file, read in an arena of its own, so that a refusal of one does not touch the next: `F`, then `D` or its `N`
+27:             told:
+28:                 count :size_t 0U
+29:                 text :@char Platform\path_out_count\read(path @count)
+30:                 arena :@KernelArena 0
+31:                 document :@P0Document 0
+32:                 code :int 1
+33:                 if: text != 0
+34:                     arena := Arena\chunk_size\create(4096U)
+35:                     if: arena != 0 && Types\arena_to_int\start(arena) = 0
+36:                         document := Reader\arena_source_count\read(arena text count)
+37:                 if: document != 0
+38:                     code := 0
+39:                     if: document\code != 0
+40:                         code := 2
+== lmx-dev/kernel-3/kernel/catalogue.lm2 lines 366-400
+366:                 while: depth != 0U
+367:                     depth := depth - 1U
+368:                     name :@KernelLmx Names\arena_address\lookup(arena (cast: (@) chain[depth]))
+369:                     if: name != 0 && Modifiers\arena_name_to_int\modifier(arena name) = 0
+370:                         if: written != 0
+371:                             LowerOut\text_char_to_int\put(sink '\\')
+372:                         LowerOut\text_lmx_to_int\add(sink name)
+373:                         written := 1
+374:                 Memory\address\free(chain)
+375:                 return: 0
+376:         ---
+377:         index_text_to_int:
+378:             index :@LowerText
+379:             sink :@LowerText
+380:             return: int
+381:             # the rows of every file that the tool has read, a path a line of its index, each under a row of its own that names it: `S <file> <path>`
+382:             files:
+383:                 at :size_t 0U
+384:                 number :size_t 0U
+385:                 while: at < index\used
+386:                     stop :size_t at
+387:                     while: stop < index\used && index\bytes[stop] != '\n'
+388:                         stop := stop + 1U
+389:                     path :@char (cast: (@char) Memory\count_size\allocate(stop - at + 1U, 1U))
+390:                     if: path = 0
+391:                         return: 1
+392:                     Memory\destination_source_count\copy(path index\bytes + at, stop - at)
+393:                     number := number + 1U
+394:                     LowerOut\text_char_to_int\put(sink 'S')
+395:                     Catalogue\text_size_t\field(sink number)
+396:                     LowerOut\text_char_to_int\put(sink '\t')
+397:                     LowerOut\text_word_to_int\add(sink path)
+398:                     scarce :int LowerOut\text_char_to_int\put(sink '\n')
+399:                     Catalogue\number_path_text\told(number path sink)
+400:                     Memory\address\free(path)
+== graph and rows writes: lmx.lmx / lmx.rows / .rows / sources names
+lmx-dev/kernel-3/kernel/tool.lm2:787:                # binary): what sys.toLmx answers of the graph that was translated, under the name of the product with the ending changed to `.lmx` (`lmx.c` gives `lmx.lmx`),
+lmx-dev/kernel-3/kernel/catalogue.lm2:3:# THE ROWS OF THE CATALOGUE of a program (html/LMX_semantics 15.15.2; tools/lmx_dev/catalogue.py stores them): what the sources hold and what the walk by reach learnt of them, as text, a row a line. Asked by the line `catalogue: "lmx.rows"` of a recipe
+lmx-dev/kernel-3/kernel/catalogue.lm2:15:#   T <from> <path>                                     a call of a kernel's method whose C was taken ready: what that one calls is not in these rows; `catalogue: "lmx.rows" whole` has all of it walked

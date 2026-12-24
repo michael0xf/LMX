@@ -1,0 +1,64 @@
+60:    code INTEGER NOT NULL, nodes INTEGER NOT NULL, indexedAt TEXT NOT NULL);
+165:            files[int(number) - 1] = {"code": int(code), "nodes": [], "diag": []}
+172:                file["nodes"].append((int(fields[2]), int(fields[3]), int(fields[4]), fields[5], int(fields[6]), int(fields[7]),
+215:                        key = connection.execute("INSERT INTO file(path, sha256, producer, code, nodes, indexedAt) VALUES(?,?,?,?,?,?)",
+216:                                                 (name, hashes[path], producer, rows["code"], len(rows["nodes"]),
+218:                        connection.executemany("INSERT INTO node VALUES(?,?,?,?,?,?,?,?,?,?)", [(key, *row) for row in rows["nodes"]])
+221:            refused, nodes = [], 0
+223:                code, count = connection.execute("SELECT code, nodes FROM file WHERE path = ?", (name,)).fetchone()
+224:                nodes += count
+230:            "read": len(changed), "unchanged": len(files) - len(changed), "nodes": nodes, "refused": refused,
+718:            nodes = 0
+720:                key = connection.execute("INSERT INTO file(path, sha256, producer, code, nodes, indexedAt) VALUES(?,?,?,?,?,?)",
+721:                                         (name, sha, producer, file["code"], len(file["nodes"]), now)).lastrowid
+722:                connection.executemany("INSERT INTO node VALUES(?,?,?,?,?,?,?,?,?,?)", [(key, *row) for row in file["nodes"]])
+724:                nodes += len(file["nodes"])
+736:            "nodes": nodes, "methods": len(walk["methods"]), "calls": len(walk["calls"]), "kernelCalls": len(rows["kernel"]),
+750:    "file": "SELECT path, sha256, code, nodes FROM file ORDER BY id",
+== tools/lmx_dev/catalogue.py lines 543-567
+543: def stale_files(root: Path, connection, producer: str) -> int:
+544:     stale = 0
+545:     for name, sha in connection.execute("SELECT path, sha256 FROM file WHERE producer = ?", (producer,)):
+546:         path = root / name
+547:         stale += not path.is_file() or hashlib.sha256(path.read_bytes()).hexdigest() != sha
+548:     return stale
+549: 
+550: 
+551: def _arguments(name: str, sql: str, offset: int, limit: int) -> None:
+552:     if bool(name) == bool(sql):
+553:         raise ValueError("give a named query or sql, one of the two")
+554:     if type(offset) is not int or type(limit) is not int or offset < 0 or not 1 <= limit <= 1000:
+555:         raise ValueError("offset is at least 0 and limit from 1 to 1000")
+556: 
+557: 
+558: def query(root: Path, name: str, parameters: dict | None, sql: str, offset: int, limit: int, timeout_ms: int) -> dict:
+559:     """A named query or one SELECT over the rows of the producer the pin names now."""
+560:     _arguments(name, sql, offset, limit)
+561:     pin = root / native_syntax.BUILD_DIR / product().pin
+562:     if not database(root).is_file() or not pin.is_file():
+563:         return {"execution": "unavailable", "result": "notRun", "message": "there is no catalogue yet: run catalogue_build"}
+564:     producer = json.loads(pin.read_text(encoding="utf-8"))["binarySha256"]
+565:     return _answer(root, database(root), producer, name, parameters, sql, offset, limit, timeout_ms)
+566: 
+567: 
+== tools/lmx_dev/catalogue.py lines 741-760
+741: def build_application(root: Path, product_path: Path, tree: str, producer: str | None = None, entries: str = "",
+742:                       rows: Path | None = None, launched_in: Path | None = None) -> dict:
+743:     """The database of one application, beside its product (beside_database), from the rows the tool wrote beside the product
+744:     (rows_beside, unless rows says where they are)."""
+745:     source = rows or rows_beside(product_path)
+746:     return build_rows(root, source.read_text(encoding="utf-8"), beside_database(product_path), tree, producer, entries, launched_in)
+747: 
+748: 
+749: COMPARED = {  # the tables, each row as it stands in the order it was inserted: ids of files, the producers' identity and the times are left out
+750:     "file": "SELECT path, sha256, code, nodes FROM file ORDER BY id",
+751:     "node": "SELECT f.path, n.id, n.parent, n.idx, n.kind, n.number, n.ref, n.name, n.type, n.value FROM node n "
+752:             "JOIN file f ON f.id = n.file ORDER BY n.rowid",
+753:     "diag": "SELECT f.path, d.line, d.col, d.message FROM diag d JOIN file f ON f.id = d.file ORDER BY d.rowid",
+754:     "walk": "SELECT tree, entries, sha256, outcome, errors, unwritten, unknown FROM walk ORDER BY id",
+755:     "method": "SELECT number, path FROM method ORDER BY rowid",
+756:     "call": "SELECT caller, callee FROM call ORDER BY rowid",
+757:     "binding": "SELECT module, holder, method, name, level, idx FROM binding ORDER BY rowid",
+758:     "kernel_call": "SELECT caller, path FROM kernel_call ORDER BY rowid",
+759: }
+760: 

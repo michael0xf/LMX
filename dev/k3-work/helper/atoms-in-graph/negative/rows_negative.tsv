@@ -1,0 +1,2 @@
+# case	test file	entry	expected exit	note
+atoms_negative	atoms_negative.lm2	AtomsNegative\run	1	negative control (not in the table): one reader atom of the first pair source changed to a text no graph cell holds; the check must print it as missing and exit 1

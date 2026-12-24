@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "/tmp/k3-helper-astra-d/tree/docs/core_catalog/sqlite_catalog/validation/test_import.py", line 79, in <module>
+    if __name__=='__main__': main()
+  File "/tmp/k3-helper-astra-d/tree/docs/core_catalog/sqlite_catalog/validation/test_import.py", line 36, in main
+    first=build(root,output,'fixture',only=component)
+  File "/tmp/k3-helper-astra-d/tree/docs/core_catalog/sqlite_catalog/tools/build_catalog_db.py", line 62, in build
+    builder = module(root / 'tools/build_c_catalog.py', 'lmx_canonical_catalog_reader')
+  File "/tmp/k3-helper-astra-d/tree/docs/core_catalog/sqlite_catalog/tools/build_catalog_db.py", line 27, in module
+    spec.loader.exec_module(value)
+  File "<frozen importlib._bootstrap_external>", line 883, in exec_module
+  File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+  File "/tmp/k3-helper-astra-d/tree/build/adapter-consolidation/sqlite-import-x3symck5/catalog/tools/build_c_catalog.py", line 21, in <module>
+ModuleNotFoundError: No module named 'lmx_declarations'

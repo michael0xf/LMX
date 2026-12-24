@@ -1,0 +1,2 @@
+# case	file	entry	expected exit	note
+exp_word	exp_word.lm2	TypeRowsCollection\turn	0	experiment: the worker posts a text of a TYPE the root lacks, the root collects, twenty times

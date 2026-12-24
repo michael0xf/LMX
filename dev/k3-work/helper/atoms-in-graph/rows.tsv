@@ -1,0 +1,2 @@
+# case	test file	entry	expected exit	note
+atoms_in_graph	atoms_in_graph.lm2	Atoms\run	0	every atom and literal of the reader's material is found in the graph the Builder makes, counted by field and spelled text; the exceptions are only comment, fence and closing mark (dev/k3-work/helper/atoms-in-graph/README.md)

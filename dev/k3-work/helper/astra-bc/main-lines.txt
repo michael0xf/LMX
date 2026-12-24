@@ -1,0 +1,36 @@
+56:FORMAT = 3  # the number of the tables below (PRAGMA user_version): change it with them
+63:    name TEXT NOT NULL, type TEXT NOT NULL, value TEXT NOT NULL, PRIMARY KEY(file, id));
+108:def connect_at(path: Path, write: bool = True) -> sqlite3.Connection:
+112:        connection = sqlite3.connect(path, timeout=30)
+113:        if format_of(connection) != FORMAT:
+114:            if connection.execute("SELECT count(*) FROM sqlite_master").fetchone()[0]:
+117:                    path.with_name(path.name + suffix).unlink(missing_ok=True)
+118:                connection = sqlite3.connect(path, timeout=30)
+119:            connection.executescript(SCHEMA + f"PRAGMA user_version = {FORMAT};")
+218:                        connection.executemany("INSERT INTO node VALUES(?,?,?,?,?,?,?,?,?,?)", [(key, *row) for row in rows["nodes"]])
+234:def tree_digest(root: Path, tree: str) -> str:
+412:def query_calls(root: Path, connection, name: str, parameters: dict, offset: int, limit: int, producer: str | None = None) -> dict:
+434:            "entries": entries.split(), "stale": tree_digest(root, tree) != digest, "refusedByWalk": refused, "matched": matched,
+543:def stale_files(root: Path, connection, producer: str) -> int:
+545:    for name, sha in connection.execute("SELECT path, sha256 FROM file WHERE producer = ?", (producer,)):
+547:        stale += not path.is_file() or hashlib.sha256(path.read_bytes()).hexdigest() != sha
+578:        if format_of(connection) != FORMAT:
+588:def _answer(root: Path, database_path: Path, producer: str, name: str, parameters: dict | None, sql: str, offset: int, limit: int,
+595:    connection = connect_at(database_path, write=False)
+597:        if format_of(connection) != FORMAT:
+599:        if name in CALL_QUERIES:
+600:            return query_calls(root, connection, name, dict(parameters or {}), offset, limit, walk_producer)
+601:        stale = stale_files(root, connection, producer)
+641:    answer = {"execution": "completed", "result": "passed", "producerSha256": producer, "staleFiles": stale, "items": items,
+689:def build_rows(root: Path, text: str, database_path: Path, tree: str, producer: str | None = None, entries: str = "",
+698:    rows = read_rows(text)
+707:        here = (path if path.is_absolute() else launched / path).resolve()
+709:            raise ValueError(f"a file of the rows is no source of the repository: {given}")
+711:        hashes.append(hashlib.sha256(here.read_bytes()).hexdigest())
+712:    digest, now = tree_digest(root, tree), time.strftime("%Y-%m-%dT%H:%M:%S")
+713:    connection = connect_at(database_path, write=True)
+715:        with connection:
+719:            for name, sha, file in zip(names, hashes, rows["files"]):
+722:                connection.executemany("INSERT INTO node VALUES(?,?,?,?,?,?,?,?,?,?)", [(key, *row) for row in file["nodes"]])
+741:def build_application(root: Path, product_path: Path, tree: str, producer: str | None = None, entries: str = "",
+745:    source = rows or rows_beside(product_path)

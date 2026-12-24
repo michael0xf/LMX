@@ -1,0 +1,15 @@
+# helper's folder: what is never shared. The sources are the .lm2 files, the scripts and the texts of the results.
+# Generated outputs of the translator and of the builds (a C text of a product, the graph text beside a tool, object and library
+# files) are scratch: they are made again from the sources and would bloat the repository (24 December 2026).
+lmx.c
+lmx.lmx
+lmx.build
+lmx_*.c
+lmx_*.lmx
+*.o
+*.so
+*.bin
+*.exe
+# the layer workflow's generated harness and evidence (laid-out copies of the kernel, binaries, C texts): scratch, not shared
+daily-fp/harness/
+daily-fp/evidence/

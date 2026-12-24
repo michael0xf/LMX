@@ -1,0 +1,31 @@
+profile again queued 12:41:55 tool sha 5b32cf6907e398c5
+build: built: /tmp/k3-helper-translate194/sampler/libsampler.so /tmp/k3-helper-translate194/sampler/lmx_g /tmp/k3-helper-translate194/sampler/selftest
+samples: 46560
+profile: /tmp/k3-helper-translate194/profile.txt
+product: 4413969 bytes, second line: /* text 4107406 4294942c17857360 709 0000000000000000 */
+the tool's own C:  4413969 bytes, second line: /* text 4107406 4294942c17857360 709 70f7fa9a5a6eda46 */
+not a fixed point: the product differs from the tool's C
+counting run exit 0
+total calls 2500456579
+  285812249 Records_value_type_of
+  162803479 Types_arena_to_ref_lmx_structure
+  137058781 Names_address_to_size_t_hash
+  114367583 Names_name_index_address_find
+  98402048 Names_arena_to_ref_name_index_addresses
+  96919001 Names_arena_address_row_find
+  96919001 Names_arena_address_lookup
+  90502508 Memory_text_measure
+  89458383 Types_arena_to_ref_lmx_characters
+  89439737 Names_arena_slot_lookup
+  65188912 Memory_left_right_count_compare
+  54278520 L1Text_words_equals_text
+  46293110 Printer_arena_place_field
+  30228244 Types_arena_to_ref_lmx_name
+  28296334 Printer_arena_name_word_equals
+  26386626 Names_text_count_to_size_t_hash
+  24886325 Names_name_index_text_find
+  22949510 Text_value_is_line_break
+  22928262 Text_value_is_word_byte
+  21993337 Modifiers_arena_name_to_int_modifier
+translate-done
+profile exit 0

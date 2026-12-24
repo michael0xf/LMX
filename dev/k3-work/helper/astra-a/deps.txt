@@ -1,0 +1,25 @@
+== 23-Dec folder (the helper imports results.json at load time)
+total 160
+-rw-r--r-- 1 mtk mtk 21388 Dec 24 11:46 README.md
+-rw-r--r-- 1 mtk mtk 25404 Dec 24 11:46 findings.md
+-rw-r--r-- 1 mtk mtk  6045 Dec 24 11:46 replay.py
+-rw-r--r-- 1 mtk mtk  9179 Dec 24 11:46 reproduce.md
+-rw-r--r-- 1 mtk mtk 87643 Dec 24 11:46 results.json
+== catalogue.py: build_application and the fields it answers
+229:    return {"execution": "completed", "result": "passed", "producer": PRODUCER, "producerSha256": producer, "files": len(files),
+310:            "calls": calls, "outcome": outcome, "refusedByWalk": errors + unwritten, "producerSha256": producer,
+433:    return {"execution": "completed", "result": "passed", "answers": WORDS[name], "producerSha256": producer, "tree": tree,
+543:def stale_files(root: Path, connection, producer: str) -> int:
+568:def query_beside(root: Path, product_path: Path, name: str, parameters: dict | None, sql: str, offset: int, limit: int,
+641:    answer = {"execution": "completed", "result": "passed", "producerSha256": producer, "staleFiles": stale, "items": items,
+653:def beside_database(product_path: Path) -> Path:
+689:def build_rows(root: Path, text: str, database_path: Path, tree: str, producer: str | None = None, entries: str = "",
+735:    return {"execution": "completed", "result": "passed", "producerSha256": producer, "tree": tree, "files": len(names),
+741:def build_application(root: Path, product_path: Path, tree: str, producer: str | None = None, entries: str = "",
+== tools on PATH
+python3: /usr/bin/python3
+gcc: /usr/bin/gcc
+cc: /usr/bin/cc
+tcc: missing
+strace: /usr/bin/strace
+Python 3.10.12

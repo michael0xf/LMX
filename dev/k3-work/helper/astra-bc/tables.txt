@@ -1,0 +1,23 @@
+== top-level keys: original, version_check, fixture, current, editAfter, editBefore
+== claim B
+step=original | disk(program.lm2)=23 | source_sha=90d763656f87
+   node literal values=[23] | value.staleFiles=0 | value.result=passed
+   DB file rows: sources/program.lm2=90d763656f87 | database_hash.staleFiles=0
+   edge.stale=False | edge.result=passed | edge has staleFiles key: False | edge keys: result,stale,items,matched,producerSha256
+   edge.items: {"method":"Cart\\total","callee":"Apples\\count","sites":1}
+   edge.producerSha256=995b7a7e5d45e1b61d138bf345b7bc277b3baef0e015802efce269f7233238f6 | value.producerSha256=995b7a7e5d45e1b61d138bf345b7bc277b3baef0e015802efce269f7233238f6
+step=editAfter | disk(program.lm2)=24 | source_sha=0113b140ec2f
+   node literal values=[23] | value.staleFiles=1 | value.result=passed
+   DB file rows: sources/program.lm2=90d763656f87 | database_hash.staleFiles=1
+   edge.stale=True | edge.result=passed | edge has staleFiles key: False | edge keys: result,stale,items,matched,producerSha256
+   edge.items: {"method":"Cart\\total","callee":"Apples\\count","sites":1}
+   edge.producerSha256=995b7a7e5d45e1b61d138bf345b7bc277b3baef0e015802efce269f7233238f6 | value.producerSha256=995b7a7e5d45e1b61d138bf345b7bc277b3baef0e015802efce269f7233238f6
+step=editBefore | disk(program.lm2)=24 | source_sha=0113b140ec2f
+   node literal values=[23] | value.staleFiles=0 | value.result=passed
+   DB file rows: sources/program.lm2=0113b140ec2f | database_hash.staleFiles=0
+   edge.stale=False | edge.result=passed | edge has staleFiles key: False | edge keys: result,stale,items,matched,producerSha256
+   edge.items: {"method":"Cart\\total","callee":"Apples\\count","sites":1}
+   edge.producerSha256=995b7a7e5d45e1b61d138bf345b7bc277b3baef0e015802efce269f7233238f6 | value.producerSha256=995b7a7e5d45e1b61d138bf345b7bc277b3baef0e015802efce269f7233238f6
+== claim C (version_check)
+start=3 before=17 error=[UNIQUE constraint failed: node.file, node.id] after=17 finish=3
+start=2 before=17 error=[UNIQUE constraint failed: node.file, node.id] after=0 finish=3

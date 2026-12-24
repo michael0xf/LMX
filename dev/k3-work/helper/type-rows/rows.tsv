@@ -1,0 +1,2 @@
+# case	file	entry	expected exit	note
+type_rows_collection	type_rows_collection.lm2	TypeRowsCollection\turn	0	a text of 27 bytes, whose TYPE the root is not expected to hold, is asked again after a collection; the root keeps the TYPE rows that a join appended at the tail of its type_rows chain

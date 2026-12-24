@@ -1,0 +1,2 @@
+# case	file	entry	expected exit	note
+exp_wordone	exp_wordone.lm2	TypeRowsCollection\turn	0	experiment: the long text variant of exp_word

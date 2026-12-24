@@ -1,0 +1,2 @@
+/tmp/k3-coder-fast-j194/generations/b/3/lmx.c:13581: warning: implicit declaration of function 'pthread_getattr_np'
+built: /tmp/k3-helper-translate194/sampler/libsampler.so /tmp/k3-helper-translate194/sampler/lmx_g /tmp/k3-helper-translate194/sampler/selftest

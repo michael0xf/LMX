@@ -1,0 +1,2 @@
+# case	file	entry	expected exit	note
+exp_text	exp_text.lm2	TypeRowsCollection\turn	0	experiment: a text answer of a TYPE the root lacks, asked 20 times

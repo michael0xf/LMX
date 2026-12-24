@@ -1,0 +1,9 @@
+samples: 15520
+Names_name_index_address_find                 own  13.58%   inclusive within three callers  14.10%
+Names_arena_address_lookup                    own   6.09%   inclusive within three callers  22.86%
+Records_value_type_of                         own   5.33%   inclusive within three callers   5.33%
+Walk_lmx_text_to_int_among                    own   4.94%   inclusive within three callers   5.17%
+L1Unit_lmx_text_to_int_declared               own   4.72%   inclusive within three callers   4.81%
+Printer_arena_place_field                     own   3.60%   inclusive within three callers   9.45%
+Graph_cell_asked_fill                         own   0.44%   inclusive within three callers   8.78%
+Names_arena_slot_lookup                       own   0.37%   inclusive within three callers  22.14%

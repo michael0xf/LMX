@@ -1,0 +1,2 @@
+# case	file	entry	expected exit	note
+exp_probe_long	exp_probe_long.lm2	TypeRowsCollection\turn	0	experiment: probe whether the joined row stays owned after a collection

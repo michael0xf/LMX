@@ -1,0 +1,22 @@
+tool: text: 4060505 bytes taken as stored, 48 written
+tool: text: 4060505 bytes taken as stored, 48 written
+with_rows same events ['open', 'closed', 'open', 'closed'] tool 0
+header /*@ text*/
+/* text 4060553 e281c6e3d5ce125b 709 f139b85afce78f93 */
+graph be25786a087074179d225c3e999875827841c7fb7cbc6b0aa593c3fe9c2030fd
+C after two lines 5df23015faf82e5cd34a6d963551f696455b16b7c249d87a71cedb011ff9df14
+lmx.lmx be25786a087074179d225c3e999875827841c7fb7cbc6b0aa593c3fe9c2030fd
+lmx.c 94b664e60b071e11251e5b612beafe0798adbf2fe9995ad93bf152542969da71
+lmx.rows d1bffc47aaf3eb2ded71e8c4e630719640108f286e46a076649f5d23d0a05685
+in graph False
+nodes 9 {'result': 'passed', 'staleFiles': 0, 'items': [], 'producerSha256': 'd1bffc47aaf3eb2ded71e8c4e630719640108f286e46a076649f5d23d0a05685'}
+with_rows plus events ['open', 'closed', 'open', 'closed'] tool 0
+header /*@ text*/
+/* text 4060553 e281c6e3d5ce125b 709 f139b85afce78f93 */
+graph be25786a087074179d225c3e999875827841c7fb7cbc6b0aa593c3fe9c2030fd
+C after two lines 5df23015faf82e5cd34a6d963551f696455b16b7c249d87a71cedb011ff9df14
+lmx.lmx be25786a087074179d225c3e999875827841c7fb7cbc6b0aa593c3fe9c2030fd
+lmx.c 94b664e60b071e11251e5b612beafe0798adbf2fe9995ad93bf152542969da71
+lmx.rows 96c1f822b42b38069ef2a81976733180d34d8fa09642230fb34e8c55c9ff4319
+in graph False
+nodes 11 {'result': 'passed', 'staleFiles': 0, 'items': [{'name': 'ExtraForSecondRead'}], 'producerSha256': '96c1f822b42b38069ef2a81976733180d34d8fa09642230fb34e8c55c9ff4319'}

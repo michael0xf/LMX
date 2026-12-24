@@ -1,0 +1,16 @@
+tool: text: 4060505 bytes taken as stored, 48 written
+tool rc=0
+== openat lines naming the program, the recipe, or the products (in trace order)
+5:2776772 openat(AT_FDCWD, "/tmp/k3-helper-astra/gen/b/3/lmx.lmx", O_RDONLY) = 3
+6:2776772 openat(AT_FDCWD, "/tmp/k3-helper-astra-a/strace/sources/recipe.lm2", O_RDONLY) = 3
+7:2776772 openat(AT_FDCWD, "/tmp/k3-helper-astra/gen/b/3/lmx.c", O_RDONLY) = 3
+8:2776772 openat(AT_FDCWD, "/tmp/k3-helper-astra-a/strace/sources/program.lm2", O_RDONLY) = 3
+9:2776772 openat(AT_FDCWD, "/tmp/k3-helper-astra/gen/b/3/lmx.c", O_RDONLY) = 3
+10:2776772 openat(AT_FDCWD, "/tmp/k3-helper-astra/gen/b/3/lmx.lmx", O_RDONLY) = 3
+11:2776772 openat(AT_FDCWD, "/tmp/k3-helper-astra/gen/b/3/lmx.c", O_RDONLY) = 3
+12:2776772 openat(AT_FDCWD, "/tmp/k3-helper-astra/gen/b/3/lmx.lmx", O_RDONLY) = 3
+14:2776772 openat(AT_FDCWD, "/tmp/k3-helper-astra-a/strace/product/lmx.lmx.tmp", O_WRONLY|O_CREAT|O_TRUNC, 0666) = 3
+15:2776772 openat(AT_FDCWD, "/tmp/k3-helper-astra-a/strace/sources/program.lm2", O_RDONLY) = 3
+16:2776772 openat(AT_FDCWD, "/tmp/k3-helper-astra-a/strace/product/lmx.rows.tmp", O_WRONLY|O_CREAT|O_TRUNC, 0666) = 3
+== total openat lines: 17
+copied to the helper folder: openat.txt

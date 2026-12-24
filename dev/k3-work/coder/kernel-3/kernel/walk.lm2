@@ -309,19 +309,6 @@ immutable:
                         holds := Walk\state_slot_limit_into_to_int\headed(state slots + position limit into)
                     before := state\scanned_cells
                     Walk\state_container_limit_into_to_int\scan(state cur limit into)
-                    # the init of `for: (i :int 0) …` declares in the scope of the `for`: its group is looked in too
-                    if: into\hits = 0 && limit != 0U && above != 0 && length(cur) != 0U && Printer\arena_place\field(arena (cast: (@@) cur\storage)) = Printer\field\group
-                        above_cells :@@ (cast: (@@) above\storage)
-                        o :size_t 0U
-                        while: o < length(above)
-                            if: Records\value\type_of((cast: (@byte) above_cells[o])) = Types\arena_to_ref_lmx\structure(arena) && (cast: (@KernelLmx) above_cells[o]) = cur && Names\arena_slot\lookup(arena above_cells + o) != 0 && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena above_cells + o) "for") != 0
-                                # through every wrapper of one field, to the group that holds the declaration itself
-                                init_group :@KernelLmx (cast: (@KernelLmx) (cast: (@@) cur\storage)@)
-                                while: init_group != 0 && length(init_group) = 1U && Printer\arena_place\field(arena (cast: (@@) init_group\storage)) = Printer\field\group
-                                    init_group := (cast: (@KernelLmx) (cast: (@@) init_group\storage)@)
-                                Walk\state_container_limit_into_to_int\scan(state init_group (cast: (size_t) -1) into)
-                                break
-                            o := o + 1U
                     state\cells_list := state\cells_list + (state\scanned_cells - before)
                     if: into\hits != 0 && ended < 0
                         ended := 0
@@ -4745,7 +4732,7 @@ immutable:
                 arena :@KernelArena state\arena
                 slots :@@ (cast: (@@) container\storage)
                 state\scanned_cells := state\scanned_cells + 1U
-                cell :@@ (slots + at)
+                cell :@@ Walk\state_grouped_to_ref_ref\left(state slots + at)
                 # «The walker recognizes a simple word head by its canonical pointer» (CORE section 0.5): the name of the cell is compared with the name wanted FIRST, as the pointers they are; only a cell
                 # of that name is a declaration of it, and a cell that holds Structures (a Frame, which may be a modifier or a block that declares) is given to headed, which tells by its head what it holds
                 named :@KernelLmx Names\arena_slot\lookup(arena cell)
@@ -4821,6 +4808,7 @@ immutable:
                 while: top > 0U
                     top := top - 1U
                     current :@@ (cast: (@@) held[top])
+                    current := Walk\state_grouped_to_ref_ref\left(state current)
                     named :@KernelLmx Names\arena_slot\lookup(arena current)
                     field :int Printer\arena_place\field(arena current)
                     if: named != 0 && (field = Printer\field\record || field = Printer\field\declaration)

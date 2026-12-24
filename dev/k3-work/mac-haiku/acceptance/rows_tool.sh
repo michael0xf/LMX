@@ -3,8 +3,14 @@
 # (build_commit_tool.sh, tool-<tag>/b: lmx, lmx.lmx, sources/kernel, sources/tests). For each row: prepare_case.sh with the tool's own kernel
 # sources, the row's file and entry; the tool translates (refused:N where it refuses); tcc -Werror builds; the program runs. The outcome is
 # compared with the row's expected exit: 0, or refused:N. A row whose file names ../programs/ is looked up in PROGRAMS (a folder of programs).
+# The packages of a row (`packages: NAME;` in its note) are read as the acceptance reads them: prepare_case.sh copies their modules and writes
+# their rows (defines, include, libraries, source) beside the case's sources, by packages.sh (the checkout's own copy); packages_apply then adds
+# those flags and C files to this row's TinyCC line. Packages are looked up in LMX_PACKAGES (default lmx-dev/libraries); the C libraries are in
+# LMX_LIBRARIES (the vendor folder). A SLJIT row also takes the Mac switches of the Tool's lmx.build: SLJIT's own configuration, which its package
+# does not declare.
 # One TSV line a row. A row's folder (the translated C and the binary) goes once its line is written; its short logs stay in the scratchpad.
-#   sh dev/k3-work/mac-haiku/acceptance/rows_tool.sh <tool b folder> <rows file> <out TSV>      (PROGRAMS=<folder> for ../programs/ rows)
+#   sh dev/k3-work/mac-haiku/acceptance/rows_tool.sh <tool b folder> <rows file> <out TSV>
+#   (PROGRAMS=<folder> for ../programs/ rows; LMX_PACKAGES=<folder of packages> when they are not in lmx-dev/libraries)
 # Run from the root of the checkout, through window.py.
 set -u
 ROOT=$(pwd)
@@ -13,6 +19,10 @@ ROWS=${2:?rows file}
 OUT=${3:?out TSV}
 SCR=/private/tmp/claude-501/s/431164140249/scratchpad
 TCC=$HOME/.local/opt/lmx-tcc-mac/bin/tcc
+LMX_PACKAGES=${LMX_PACKAGES:-$ROOT/lmx-dev/libraries}
+LMX_LIBRARIES=$ROOT/third_party/lmx_c99_compact/vendor
+export LMX_PACKAGES LMX_LIBRARIES
+. "$ROOT/tools/lmx_dev/packages.sh" || exit 2
 LOGS=$SCR/rows-tool-logs-$(basename "$(dirname "$T")")
 IN=$SCR/rows-tool-input-$(basename "$(dirname "$T")").txt
 mkdir -p "$LOGS" "$(dirname "$OUT")" || exit 2
@@ -28,29 +38,21 @@ while IFS="$(printf '\t')" read -r name file entry expected note; do
         *) src="$T/sources/tests/$file" ;;
     esac
     got=;
-    # the packages of the row come from its note (`packages: numbers;`, `packages: numbers, sqlite;`); each one has its include folder for TinyCC
+    # the packages of the row, as its note names them (`packages: numbers;`, `packages: numbers, sqlite;`)
     pk=$(printf '%s\n' "$note" | sed -n 's/^packages: *\([A-Za-z0-9_, ]*\);.*/\1/p' | tr ',' ' ')
-    INC=; unmapped=
-    for package in $pk; do
-        case "$package" in
-            numbers) INC="$INC -I $ROOT/third_party/lmx_c99_compact/vendor/decnumber" ;;
-            sqlite)  INC="$INC -I $ROOT/third_party/lmx_c99_compact/vendor/sqlite3" ;;
-            *) unmapped="$unmapped $package" ;;
-        esac
-    done
-    # a SLJIT row includes <sljitLir.c>: its folder, and the Mac row of the tool's lmx.build (the switches of SLJIT, as the tool's C is built with them)
+    # the flags of this row's TinyCC line: the base, then (SLJIT only) the Mac switches of the Tool's lmx.build; packages_apply adds the rest
+    CFLAGS="-pthread -D_GNU_SOURCE -Werror"
     case "$file" in
-        sljit_*) INC="$INC -I $ROOT/third_party/sljit/sljit_src $(sed -n 's/^mac\.switches=//p' "$T/lmx.build" | tr -d '\r')" ;;
+        sljit_*) CFLAGS="$CFLAGS $(sed -n 's/^mac\.switches=//p' "$T/lmx.build" | tr -d '\r')" ;;
     esac
-    if [ -n "$unmapped" ]; then
-        got="unmapped:$(echo $unmapped | tr ' ' ',')"
-    elif [ ! -f "$src" ]; then
+    LIBS=; LMX_CSOURCES=
+    if [ ! -f "$src" ]; then
         got="no-file"
     else
         if [ "$entry" = "-" ]; then
-            LMX_CASE_PACKAGES="$pk" LMX_PACKAGES="$ROOT/lmx-dev/libraries" sh tools/lmx_dev/prepare_case.sh "$T/sources" "$W/src" "$src" < /dev/null > "$L/prepare.out" 2>&1
+            LMX_CASE_PACKAGES="$pk" sh tools/lmx_dev/prepare_case.sh "$T/sources" "$W/src" "$src" < /dev/null > "$L/prepare.out" 2>&1
         else
-            LMX_CASE_PACKAGES="$pk" LMX_PACKAGES="$ROOT/lmx-dev/libraries" sh tools/lmx_dev/prepare_case.sh "$T/sources" "$W/src" "$src" "$entry" < /dev/null > "$L/prepare.out" 2>&1
+            LMX_CASE_PACKAGES="$pk" sh tools/lmx_dev/prepare_case.sh "$T/sources" "$W/src" "$src" "$entry" < /dev/null > "$L/prepare.out" 2>&1
         fi
         p=$?
         if [ "$p" != 0 ] || [ ! -f "$W/src/recipe.lm2" ] || [ ! -f "$W/src/program.lm2" ]; then
@@ -63,7 +65,8 @@ while IFS="$(printf '\t')" read -r name file entry expected note; do
             elif [ ! -f "$W/p/lmx.c" ]; then
                 got="no-C"
             else
-                "$TCC" -pthread -D_GNU_SOURCE -Werror $INC -o "$W/p/lmx" "$W/p/lmx.c" < /dev/null > "$L/compile.out" 2>&1
+                packages_apply "$W/src.packages"
+                "$TCC" $CFLAGS -o "$W/p/lmx" "$W/p/lmx.c" $LMX_CSOURCES $LIBS < /dev/null > "$L/compile.out" 2>&1
                 c=$?
                 if [ "$c" != 0 ]; then
                     got="tcc:$c"

@@ -1,0 +1,42 @@
+include: "<stdio.h>"
+
+# dev/k3-work/mac-haiku/world/readworld.lm2 (mac-haiku, 24 December 2026): reads the two documents of the World Wide Mix draft, owner.lmx and
+# example.lmx, with the kernel's Reader and Builder, the way readdrive.lm2 reads the drafts of the native check: it prints the reader's code (doc\code,
+# 0 where it read the document) and the builder's code (0 where it built the graph) for each document. It reads files only and writes nothing.
+WorldRead:
+    import: @layout
+    file:
+        path :@char
+        return: int
+        test:
+            count :size_t 0U
+            text :@char Platform\path_out_count\read(path @count)
+            if: text = 0
+                c.printf("%s: not read\n" path)
+                return: 1
+            arena :@KernelArena Arena\chunk_size\create(4096U)
+            code :int 9
+            graph :int 9
+            if: arena != 0 && Types\arena_to_int\start(arena) = 0
+                doc :@P0Document Reader\arena_source_count\read(arena text count)
+                if: doc != 0
+                    code := doc\code
+                    if: code = 0
+                        graph := Builder\arena_root\graph(arena doc\root)
+                    Document\document\close(doc)
+            if: arena != 0
+                Arena\arena\release(arena)
+            Memory\address\free(text)
+            c.printf("%s: reader %d, builder %d\n" path code graph)
+            if: code != 0 || graph != 0
+                return: 2
+            return: 0
+    start:
+        return: int
+        run:
+            bad :int 0
+            if: WorldRead\file\test("docs/com.mtk.map/world/owner.lmx") != 0
+                bad := bad + 1
+            if: WorldRead\file\test("docs/com.mtk.map/world/example.lmx") != 0
+                bad := bad + 1
+            return: bad

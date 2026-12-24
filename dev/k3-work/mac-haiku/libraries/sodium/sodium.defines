@@ -1,4 +1,5 @@
-# libsodium 1.0.22: the defines of the build, one row a platform, read by build.sh the way tools/lmx_dev/target_row.sh reads lmx.build (mac-haiku,
+# libsodium 1.0.22: the defines and the include folders of the build, one row a platform, read by tools/lmx_dev/packages.sh (build.sh takes its flags
+# from here, not from a list of its own) (mac-haiku,
 # 24 December 2026). A platform the file does not name takes the default row. The Windows row is CONFIGURED only: its sources take the _WIN32 branches,
 # and the POSIX set would break them. mac and linux: the POSIX set (mmap, mprotect, mlock, sys/mman.h, posix_memalign, sysconf) and HAVE_PTHREAD
 # (sodium_crit_enter and _leave take a mutex in sodium/core.c; without it two threads that call sodium_init at once run it twice). linux adds
@@ -7,3 +8,10 @@ default.defines=-DCONFIGURED=1
 win.defines=-DCONFIGURED=1
 mac.defines=-DCONFIGURED=1 -DHAVE_MMAP=1 -DHAVE_MPROTECT=1 -DHAVE_MLOCK=1 -DHAVE_SYS_MMAN_H=1 -DHAVE_POSIX_MEMALIGN=1 -DHAVE_SYSCONF=1 -DHAVE_PTHREAD=1
 linux.defines=-DCONFIGURED=1 -DHAVE_MMAP=1 -DHAVE_MPROTECT=1 -DHAVE_MLOCK=1 -DHAVE_SYS_MMAN_H=1 -DHAVE_POSIX_MEMALIGN=1 -DHAVE_SYSCONF=1 -DHAVE_PTHREAD=1 -DHAVE_MADVISE=1
+# The include folders, in this order (`include` ADDS, so these are the rows of default for every platform): the package's own folders, ./ (beside
+# this file: include/ for version.h, include/sodium for the private headers, as upstream's libsodium_la_CPPFLAGS), and the libsodium headers of
+# LMX_LIBRARIES (the vendor folder: the public headers, and the private ones of upstream).
+default.include=./include
+default.include=./include/sodium
+default.include=libsodium/src/libsodium/include
+default.include=libsodium/src/libsodium/include/sodium

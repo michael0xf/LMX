@@ -2,7 +2,5 @@ decimal_local	decimal_local.lm2	NumbersDecimalLocal\check\run	0	packages: number
 decimal_input	decimal_input.lm2	NumbersDecimalInput\check\run	0	packages: numbers; a decimal as an input by value
 decimal_result	decimal_result.lm2	NumbersDecimalResult\check\run	0	packages: numbers; a decimal as a result, received by a declaration and by :=
 decimal_add	decimal_add.lm2	NumbersDecimalAdd\check\run	0	packages: numbers; two decimal inputs and a decimal result: 0.10 + 0.20 is 0.30 by the library
-decimal_values	../../libraries/numbers/tests/decimal_values.lm2	NumbersDecimalValues\run	0	packages: numbers; decNumber through the C door on values of TYPE decimal
-decimal_compare	../../libraries/numbers/tests/decimal_compare.lm2	NumbersDecimalCompare\run	0	packages: numbers; decQuad compare against double: 0.1 + 0.2 = 0.3 in decimal
 decimal_type_array	decimal_type_array.lm2	DecimalTypeArray\run	0	packages: numbers; decimal values and decNumber called by the program, no method of the module reached, no include of C
 decimal_type_keep	decimal_type_keep.lm2	DecimalTypeKeep\run	0	packages: numbers; the same with a decimal returned through a sub-method

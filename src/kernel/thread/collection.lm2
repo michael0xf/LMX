@@ -422,6 +422,9 @@ immutable:
                     return: 1
                 if: canonical = arena
                     return: 0
+                # the interpreter stands in it: what its activations hold is reached from no root, and would be swept under them. The next turn that ends when the run is over collects
+                if: arena\interpreted != 0
+                    return: 0
                 if: thread != 0 && (Message\item_to_int\is_thread(thread) = 0 || Arena\arena_address\held_value(arena, (cast: (@byte) thread)) = 0)
                     return: 1
                 # nothing was allocated since the last walk: there is nothing new to judge, and the walk of the whole graph is not made. A value that a turn only

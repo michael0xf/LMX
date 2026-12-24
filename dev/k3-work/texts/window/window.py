@@ -9,6 +9,11 @@
 its memory (--mib, else 220 MiB for a job) fits into what is free, with a reserve. The order is that of arrival; a run of at
 most 5 minutes may go before a longer one that does not fit yet. More than half of the machine's memory for one run is refused. The exit is that of the command. A run that dies gives its
 window back by itself: each one holds a lock on its own ticket, and the system lets go of it. Nobody writes START or DONE.
+
+--drop FOLDER (repeatable) deletes that folder when the command ends. Only a folder strictly inside build/<agent>/ of this
+checkout (the agent is the word before the colon of the name) or strictly inside a session's scratchpad is accepted, and never
+a link. A run whose build/<agent>/ is over 3 GiB is refused until its finished runs are cleared. `list` shows the build folders
+of all agents and the temporary folders over 1 GiB. The sizes are measured at most every ten minutes.
 """
 import argparse
 import fcntl
@@ -26,6 +31,11 @@ PLACE = Path(os.environ.get("LMX_WINDOW_DIR") or Path.home() / ".cache" / "lmx-w
 CORES = int(os.environ.get("LMX_WINDOW_JOBS") or os.cpu_count() or 4)
 JOB_MIB, RESERVE_MIB, SHORT_MINUTES, PAUSE = 220, 512, 5, 2.0
 DISK_MIB = 3072
+BUILD_LIMIT_MIB = int(os.environ.get("LMX_WINDOW_BUILD_LIMIT_MIB") or 3072)
+SIZE_TTL = 600
+REPO = Path(os.environ.get("LMX_WINDOW_REPO") or Path(__file__).resolve().parents[4])
+SESSIONS = Path("/private/tmp/claude-501/s")
+LMX_TEMP = Path("/private/tmp")
 # the most one run can ask for: half of the machine's memory, since the system and the sessions hold the rest. More would never fit
 MOST_MIB = os.sysconf("SC_PAGE_SIZE") * os.sysconf("SC_PHYS_PAGES") // (1024 * 1024) // 2
 
@@ -115,10 +125,123 @@ def why_not(own, mine, all_tickets):
     return None
 
 
+def disk_kib(path):
+    """What `du` counts under a path, in KiB; 0 where there is nothing."""
+    if not os.path.lexists(path):
+        return 0
+    words = subprocess.run(["du", "-sk", str(path)], capture_output=True, text=True).stdout.split()
+    return int(words[0]) if words else 0
+
+
+def cached(key, measure, now=None):
+    """A figure measured at most every SIZE_TTL seconds. The figures are kept in the desk's place, in a file replaced whole."""
+    now = time.time() if now is None else now
+    try:
+        held = json.loads((PLACE / "sizes.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        held = {}
+    entry = held.get(key)
+    if entry and now - entry["at"] < SIZE_TTL:
+        return entry["value"]
+    value = measure()
+    held[key] = {"at": now, "value": value}
+    PLACE.mkdir(parents=True, exist_ok=True)
+    temp = PLACE / f"sizes.{os.getpid()}.tmp"
+    temp.write_text(json.dumps(held, ensure_ascii=False), encoding="utf-8")
+    os.replace(temp, PLACE / "sizes.json")
+    return value
+
+
+def measure_builds():
+    """The build folder of each agent of this checkout, in KiB."""
+    root = REPO / "build"
+    if not root.is_dir():
+        return {}
+    return {one.name: disk_kib(one) for one in sorted(root.iterdir()) if one.is_dir() and not one.is_symlink()}
+
+
+def measure_temps():
+    """The temporary folders over 1 GiB: each session's scratchpad and the lmx-* folders of /private/tmp, as wholes and by their top entries."""
+    found = {}
+    for root in sorted(SESSIONS.glob("*/scratchpad")) + sorted(LMX_TEMP.glob("lmx-*")):
+        if root.is_symlink() or not root.is_dir():
+            continue
+        whole = disk_kib(root)
+        if whole > 1 << 20:
+            found[str(root)] = whole
+        for one in sorted(root.iterdir()):
+            kib = disk_kib(one)
+            if kib > 1 << 20:
+                found[str(one)] = kib
+    return found
+
+
+def build_mib(agent):
+    """What build/<agent>/ of this checkout takes, in MiB; measured at most every SIZE_TTL seconds."""
+    return cached(f"build/{agent}", lambda: disk_kib(REPO / "build" / agent)) // 1024
+
+
+def agent_of(name):
+    """The agent a run is for: the word before the first colon of its name (`texts: …` is texts); None where there is none."""
+    if ":" not in name:
+        return None
+    head = name.split(":", 1)[0].strip()
+    return head if head and "/" not in head and head not in (".", "..") else None
+
+
+def drop_check(text, agent):
+    """The folder a run may delete when it ends, or the reason it may not: a folder strictly inside build/<agent>/ of this checkout
+    or strictly inside a session's scratchpad, with no link anywhere on the way. Returns (path, None) or (None, reason)."""
+    path = Path(os.path.abspath(text))
+    for part in (path, *path.parents):
+        if part.is_symlink():
+            return None, f"{part} is a link, and a link is never deleted"
+    if agent is not None and (REPO / "build" / agent) in path.parents:
+        return path, None
+    parts = path.parts
+    if len(parts) >= 8 and parts[:5] == ("/", "private", "tmp", "claude-501", "s") and parts[6] == "scratchpad":
+        return path, None
+    return None, f"{text} is neither inside build/{agent or '<agent>'}/ of this checkout nor inside a session's scratchpad, deeper than that folder"
+
+
+def drop_all(texts, agent):
+    """Deletes the folders named with --drop, each checked again now; a link found by then is left alone."""
+    for text in texts:
+        path, why = drop_check(text, agent)
+        if path is None:
+            print(f"window: not dropped: {why}", file=sys.stderr, flush=True)
+            continue
+        if not os.path.lexists(path):
+            continue
+        if path.is_dir():
+            shutil.rmtree(path)
+        else:
+            path.unlink()
+        print(f"window: dropped {path}", file=sys.stderr, flush=True)
+
+
+def sizes_report():
+    """What `list` shows beside the jobs: the build folder of each agent, and the temporary folders over 1 GiB."""
+    for name, kib in cached("build", measure_builds).items():
+        print(f"  build/{name}: {kib / 1024:.0f} MiB")
+    for name, kib in cached("temp", measure_temps).items():
+        print(f"  temporary {name}: {kib / 1024:.0f} MiB")
+
+
 def run(args):
     command = args.command[1:] if args.command[:1] == ["--"] else args.command
     if not command:
         sys.exit("no command after --")
+    agent = agent_of(args.name)
+    for text in args.drop:
+        path, why = drop_check(text, agent)
+        if path is None:
+            sys.exit(f"window: not run: {why}")
+    if agent is not None:
+        used = build_mib(agent)
+        if used > BUILD_LIMIT_MIB:
+            sys.exit(f"window: build/{agent} takes {used} MiB, more than {BUILD_LIMIT_MIB} MiB: убери законченное "
+                     f"(delete the folders of finished runs in build/{agent}, then start again)")
     jobs = min(args.jobs, CORES)
     if (args.mib or 0) > MOST_MIB:
         sys.exit(f"window: --mib {args.mib} is more than one run can have here ({MOST_MIB} MiB); give the peak the run really has, the log says it")
@@ -171,6 +294,7 @@ def run(args):
             log.write(f"{time.strftime('%d.%m %H:%M')}\t{args.name}\tjobs {jobs}\twaited {record['started'] - record['asked']:.0f} s"
                       f"\ttook {time.time() - record['started']:.0f} s\tpeak {peak} MiB\texit {code}\n")
         own.unlink(missing_ok=True)
+    drop_all(args.drop, agent)
     print(f"window: over, exit {code}, peak {peak} MiB", file=sys.stderr, flush=True)
     sys.exit(code if code >= 0 else 128 - code)
 
@@ -182,6 +306,7 @@ def show(_args):
     for _, r in found:
         since = time.time() - r.get("started", r["asked"])
         print(f"  {r['state']} {since / 60:.0f} min of about {r['minutes']}: {r['name']} (jobs {r['jobs']}, {r['mib']} MiB)")
+    sizes_report()
 
 
 def main():
@@ -191,6 +316,8 @@ def main():
     one.add_argument("--jobs", type=int, required=True)
     one.add_argument("--minutes", type=float, required=True)
     one.add_argument("--mib", type=int)
+    one.add_argument("--drop", action="append", default=[], metavar="FOLDER",
+                     help="delete this folder when the command ends (repeatable): only inside build/<agent>/ or a scratchpad, never a link")
     one.add_argument("name")
     one.add_argument("command", nargs=argparse.REMAINDER)
     one.set_defaults(act=run)

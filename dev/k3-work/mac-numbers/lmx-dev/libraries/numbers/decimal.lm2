@@ -1,6 +1,4 @@
 include: "<stddef.h>"
-include: "<decContext.h>"
-include: "<decQuad.h>"
 
 # The operations of the system TYPE `decimal` (opus, 23 December 2026; fable_pc, dev/k3-actors/fable/DECIMAL-IS-A-SYSTEM-TYPE-20261223.md):
 # the cell is the kernel's, what is in it is decNumber's decQuad, 34 digits, rounding half even (the context of DEC_INIT_DECQUAD).
@@ -8,6 +6,8 @@ include: "<decQuad.h>"
 # `Decimal\left_right_to_decimal\add(a b)`. No trap is set: a division by zero and an overflow give the special values of
 # decQuad, as a `double` does (asked of fable_pc).
 Decimal:
+    # written into a product only where a method here is reached (the module's own include:)
+    include: "<lmx_decquad.c>"
     left_right_to_decimal:
         left :decimal
         right :decimal

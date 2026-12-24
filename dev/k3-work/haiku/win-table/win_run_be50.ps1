@@ -64,7 +64,8 @@ foreach ($row in $rows) {
         if ($r.timeout) { $status = 'TIMEOUT'; $code = 'timeout'; $last = '' }
         else {
             $code = if ($null -eq $r.code) { 'none' } else { [string]$r.code }
-            $want = if ($expected -eq 'abort') { 3 } else { [int]$expected }
+            # abort: Linux's SIGABRT (134) and the table's word abort are the msvcrt abort code 3 on Windows, as the acceptance driver maps them
+            $want = if ($expected -eq 'abort' -or $expected -eq '134') { 3 } else { [int]$expected }
             $status = if ($r.code -eq $want) { 'PASS' } else { 'FAIL' }
             $outf = Join-Path $dir 'run.out'
             $last = if (Test-Path -LiteralPath $outf) { ((Get-Content -LiteralPath $outf -Tail 1 -ErrorAction SilentlyContinue) -join ' ') } else { '' }

@@ -20,3 +20,12 @@ Your five questions:
 What stands, from runs (not from reading): with `graph_owner` counting the graph's position and kernel callees handed the root, l1_emit_*, l1_receivers, l1_unit and the two
 collision cases went green (58 of 71). Why the kernel rule was needed for them is therefore UNEXPLAINED now. Next I check it by printing names at the failing read,
 before any further change.
+
+## One failing read, measured (l1_emit_header, the variant WITHOUT the kernel rule)
+- The abort: «no place for the input out of the method L1EmitDecl\struct_forward_text», in L1EmitHeader\parts\forwards; its lm0_graph is not a node (length garbage).
+- Its caller L1EmitHeader\write hands `read(lm0_graph, 40U)`. write's own lm0_graph at run time: a node of 14 cells, cell 10 of a node of 11 cells, which is cell 736
+  of the root (798 cells). Parents above that: none.
+- The product's saved text: `immutable:` → `L1EmitHeader:` with 41 cells (cell 13 is `write`). So the node write is handed (14 cells) is NOT the module L1EmitHeader,
+  whose cell 40 the caller then reads.
+- Not yet known: which Structures the 14- and 11-cell nodes are (name lookup through the Thread's and the canonical arena answered nothing), and what the translator
+  holds at [736][10]. My point 3 (positions cell by cell) is still not done.

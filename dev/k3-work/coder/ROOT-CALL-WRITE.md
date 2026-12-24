@@ -36,3 +36,9 @@ Each method copies the root declaration into a local C variable (`SumSignature s
 1. The count of point 1 first (haiku), two columns: DATA fields, CODE locals (the kernel's graph and three programs), with the change of the graph's text size and of the ready C; to fable_pc and Opus before part 1.
 2. Name here the readers of a local's declaration that do not take the record kind as they do for `i :int 0`.
 3. Then the parts as numbered; (a) a target declared below the place, (b) `pair` with the printed path, (c) a made Thread — as cases. The `diff` case and the red case of point 4 go in with part 4.
+
+## After finder's count (POINTER-CELLS.tsv, e143fb76b) and fable_pc's reading of it
+
+- By lines: 496 pointer declarations taken for DATA (130 kernel/, 22 programs/, 295 tests/, 47 site examples): 0 — 233, a Structure — 79, a method — 25, a PLACE — 154, not found — 5. haiku's count over the graph decides the sizes.
+- **The rule of point 1 is: an initializer the builder can compute.** This slice does 0 and the address of a Structure (a method is a Structure). The address of a PLACE (`p :@int @k`, `@arr[1]`) stays as today, with today's words: the named remainder of the same rule (a record holding an interior address needs the copier to map it; LMX_blog/q/interior-address-merge-20261217.md).
+- (a) has no existing example (every target in a file stands above its place): write a case with the target declared below the place, and one with the target in an included file.

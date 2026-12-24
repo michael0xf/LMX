@@ -54,3 +54,10 @@ The builder change does not go into main without the interpreter part: the inter
 The declarations of a group have one walk: `state_places_names_ensure\collect` gathers name, cell, owner and head; `state_places_view_build\build` makes the list; every reader of a group's places goes through `state_places_ensure\ensure` (14 calls): defaults of inputs, named actuals, views. The `:=` tests of finder's table A are statements of method bodies, which a DATA record does not change.
 
 So the walk's part of step 2 is: `collect` learns the record (name from address->name, cell = the element, head = its TYPE), and the readers that take a place's cell as a `name := value` Frame (`state_default_to_ref\value`, my `graph_place` step) take the element as a written literal.
+
+## Before slice 1: where the Array stands while the tree is still read (open, 24 December)
+
+The builder keeps a TYPE block as the Frame it was written as (builder.lm2, `settle`: only `name :T value` becomes a record). An Array built BESIDE that tree would hold each value twice (no shadow structures, author, 7 December). Without two copies there are two ways:
+
+- A: in each `a := 7` Frame the value cell becomes a record on element i of one dense `[n]int`, the names bound to the element addresses; Frames and names stay. The readers that now take a literal there read a record instead.
+- B: the whole block becomes the Array record; every reader moves in the same step (the former slice 2 joins slice 1).

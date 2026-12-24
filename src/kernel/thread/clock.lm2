@@ -29,9 +29,6 @@ immutable:
                 now:
                     return: Platform\uint64_t\read()
                 ---
-            read:
-                return: start_now\between(start uint64_t\now())
-            ---
         # The age of a stamp at a reading. A stamp the reading has not reached -- its side read the clock later, as a child
         # on its own lane does -- has no age yet; the half of the range keeps the comparison across the wrap of the counter.
         stamp_now:

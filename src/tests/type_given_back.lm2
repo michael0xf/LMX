@@ -1,0 +1,29 @@
+include: "<stddef.h>"
+
+# type_given_back.lm2 (examples, 24 December 2026): a value given back as the TYPE T it came with (Identity of the book, LMX_semantics :414): a pointer to a
+# Structure, a pointer to an int, an Array. run returns 0, or the number of the check that failed.
+Model:
+    n :int 3
+
+Same:
+    T :lmx
+    value :T
+    return: T
+    given:
+        return: value
+
+TypeGivenBack:
+    import: @layout
+    return: int
+    run:
+        if: Same\given(@Model) != @Model
+            return: 1
+        x :int 4
+        p :@int Same\given(@x)
+        if: p@ != 4
+            return: 2
+        xs :[]int [1 2 3]
+        ys :[]int Same\given(xs)
+        if: length(ys) != 3 || ys[2] != 3
+            return: 3
+        return: 0

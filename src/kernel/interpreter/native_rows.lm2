@@ -163,6 +163,36 @@ immutable:
                 Memory\address\free(modules)
                 return: failed
         ---
+        source_destination_from_to_to_int:
+            source :@KernelArena
+            destination :@KernelArena
+            old :@KernelLmx
+            made :@KernelLmx
+            return: int
+            # THE ROW OF A COPIED METHOD: the copy of a method in another arena is run by the same machine code where that code is handed no graph (`takes` bit 1): the
+            # code of a method that reads the graph reads it by the places of the program's root, and the copy stands elsewhere, so it gets no row and is interpreted
+            carried:
+                held :@KernelLmx Tables\arena_key\native(source old)
+                if: held = 0 || length(held) != 1U || held\storage = 0
+                    return: 0
+                cells :@@ (cast: (@@) held\storage)
+                named :@KernelLmx Names\arena_slot\lookup(source cells)
+                if: named = 0 || length(named) != 3U || Memory\left_right_count\compare((cast: (@char) named\storage) "row" 3U) != 0
+                    return: 0
+                number :size_t ((cast: (@size_t) cells[0]))@
+                kernel_count :size_t ((cast: (@size_t) c.lm_native_row_count))@
+                rows :@KernelNativeRow (cast: (@KernelNativeRow) c.lm_native_rows)
+                at :size_t number
+                if: at >= kernel_count
+                    at := at - kernel_count
+                    if: at >= ((cast: (@size_t) c.lm_program_row_count))@
+                        return: 0
+                    rows := (cast: (@KernelNativeRow) c.lm_program_rows)
+                row :@KernelNativeRow rows + at
+                if: (row\takes & 1U) != 0U
+                    return: 0
+                return: NativeRows\arena_method_number\kept(destination made number)
+        ---
         arena_method_number:
             arena :@KernelArena
             method :@KernelLmx

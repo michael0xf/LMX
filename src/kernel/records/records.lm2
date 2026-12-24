@@ -153,17 +153,40 @@ immutable:
                 if: count != 0U
                     # the storage of an Array is entered as its own, so that a pointer into it finds the Array
                     owner :@KernelLmx 0
+                    # characters, `char` and `wchar_t`, end with a zero: the address of a string is given where C takes one (`@char`), and the compiled program gives a C literal there. The zero lies behind the storage: neither the
+                    # length nor the region of the Array counts it, so one past the last character is still the end
+                    behind :size_t 0U
                     if: fields\family = Types\arena_to_ref_lmx\characters(arena)
                         owner := result
-                    backing := Arena\arena_count_alignment_owner\allocate(arena, count * element_size, element_alignment, owner)
+                        if: Records\arena_type_to_int\character(arena (cast: (@KernelLmx) (fields\target)@)) != 0
+                            behind := element_size
+                        ---
+                    backing := Arena\arena_count_alignment_owner_behind\allocate(arena, count * element_size, element_alignment, owner behind)
                     if: backing = 0
                         return: 0
+                    if: behind != 0U
+                        Memory\destination_value_count\fill(backing + count * element_size, 0, behind)
                     ---
                 sys.changeParent(result parent)
                 result\length := count
                 result\storage := backing
                 return: result
             ---
+        arena_type_to_int:
+            arena :@KernelArena
+            type :@KernelLmx
+            return: int
+            # 1 where the TYPE is that of a character, `char` or `wchar_t`: asked by the TYPE, for an int is as wide as a wchar_t
+            character:
+                if: type = 0
+                    return: 0
+                narrow :@KernelTypeFields (cast: (@KernelTypeFields) Types\arena_to_ref_lmx\characters(arena)\storage)
+                if: type = (cast: (@KernelLmx) (narrow\target)@)
+                    return: 1
+                if: Types\item\bytes(type) != sizeof(wchar_t)
+                    return: 0
+                return: (cast: (int) (type = Types\arena_spelled_description\get(Types\arena_to_ref_KernelArena\canonical(arena) "wchar_t")))
+        ---
         owner_index_to_ref_ref:
             owner :@KernelLmx
             index :size_t

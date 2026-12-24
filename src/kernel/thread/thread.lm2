@@ -133,8 +133,6 @@ immutable:
                 if: fields = 0
                     return: 0
                 return: (cast: (@KernelLmx) (fields\slot)@)
-            first:
-                return: item_index\at(item 0U)
             next:
                 parent :@KernelLmx
                 parent := item_to_ref_lmx\parent(item)
@@ -224,13 +222,6 @@ immutable:
                     Post\arena_box_to_int\close(arena mail)
                     return: 0
                 return: item
-            ---
-        arena_item_graph_mail_schedule:
-            arena :@KernelArena
-            @KernelLmx: item graph mail schedule
-            return: int
-            bind:
-                return: arena_item_graph_mail_schedule_view\bind(arena item graph mail schedule arena)
             ---
         arena_item_graph_mail_schedule_view:
             arena :@KernelArena
@@ -709,9 +700,6 @@ immutable:
                         ---
                     index += 1U
                 return: status\ok
-            ---
-        returned:
-            return: int
             ---
         # The activation context of a Thread: made at its first turn, entered by every turn and step of that Thread, and
         # released with its arena (Arena\arena\release_attached). The DATA of a turn lives in it, so the turns of two Threads

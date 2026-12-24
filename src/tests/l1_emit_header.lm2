@@ -22,6 +22,11 @@ L1EmitHeaderCheck:
     import: @layout
     return: int
     run:
+        # the checks read the test data under LMX_KERNEL_TEST_ROOT; without it the run says so and ends with 17, as Pair does (it does not crash)
+        root :@char Platform\name\environment("LMX_KERNEL_TEST_ROOT")
+        if: root = 0
+            Platform\text\line("L1EmitHeaderCheck: no root in LMX_KERNEL_TEST_ROOT")
+            return: 17
         canonical :@KernelArena Message\chunk_size\open(4096U)
         if: canonical = 0
             return: 2

@@ -1798,7 +1798,7 @@ immutable:
                             return: Reader\state_at_past_to_int\headed(state at chain_end)
                         if: c = '[' && squares = 1U && marks = 0U && groups = 1U && base = 0U
                             return: Reader\state_at_past_to_int\head_call(state at chain_end)
-                        typed :int (c = '@' && groups > 0U && base != 0U)
+                        typed :int (c = '@' && (groups > 0U || squares > 0U) && base != 0U)
                         if: c = '[' && (marks > 0U || base != 0U || (groups > 0U && squares + groups > 2U))
                             typed := 1
                         if: typed != 0

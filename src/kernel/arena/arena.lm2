@@ -31,6 +31,8 @@ immutable:
                 arena\mark_owned := 0U
                 arena\pages := 0
                 arena\grown := 0U
+                arena\binds := 0U
+                arena\memo := 0
                 arena\allocated := 0U
                 arena\collected := 0U
                 arena\kernel_end := 0U
@@ -52,12 +54,14 @@ immutable:
             size_t: count alignment
             return: @byte
             allocate:
-                return: Arena\arena_count_alignment_owner\allocate(arena count alignment 0)
+                return: Arena\arena_count_alignment_owner_behind\allocate(arena count alignment 0 0U)
         ---
-        arena_count_alignment_owner:
+        arena_count_alignment_owner_behind:
             arena :@KernelArena
             size_t: count alignment
             owner :@KernelLmx
+            # bytes that lie behind the count and belong to no one: the region of the owner ends before them
+            behind :size_t
             return: @byte
             # count bytes; where owner is an Array, they are its storage, entered at the end of their chunk
             allocate:
@@ -65,7 +69,7 @@ immutable:
                     return: 0
                 if: (alignment & (alignment - 1U)) != 0U
                     return: 0
-                extra :size_t (alignment - 1U)
+                extra :size_t (alignment - 1U + behind)
                 if: owner != 0
                     # the byte before owned storage, and its entry, aligned
                     extra := extra + sizeof(KernelOwned) + sizeof(@)
@@ -80,14 +84,14 @@ immutable:
                 if: arena\run != 0
                     tail := arena\eternal_last
                 if: tail != 0 && large = 0
-                    available :@byte Arena\arena_count_alignment_owner\chunk\take(tail)
+                    available :@byte Arena\arena_count_alignment_owner_behind\chunk\take(tail)
                     if: available != 0
                         return: available
                     # the chunks a rewind left after the tail are filled again before the heap is asked
                     while: arena\run = 0 && tail\next != 0
                         tail := tail\next
                         arena\last := tail
-                        available := Arena\arena_count_alignment_owner\chunk\take(tail)
+                        available := Arena\arena_count_alignment_owner_behind\chunk\take(tail)
                         if: available != 0
                             return: available
                         ---
@@ -123,7 +127,7 @@ immutable:
                 chunk\bytes := bytes
                 chunk\sealed := (cast: (int) (arena\run != 0))
                 chunk\owned := 0U
-                result :@byte Arena\arena_count_alignment_owner\chunk\take(chunk)
+                result :@byte Arena\arena_count_alignment_owner_behind\chunk\take(chunk)
                 if: result = 0
                     Memory\address\free(bytes)
                     Memory\address\free(chunk)
@@ -186,9 +190,9 @@ immutable:
                         remainder := (cast: (size_t) (cast: (uintptr_t) start)) & (alignment - 1U)
                         padding := (alignment - remainder) & (alignment - 1U)
                         remaining := top - from
-                    if: padding > remaining || count > remaining - padding
+                    if: padding > remaining || count > remaining - padding || behind > remaining - padding - count
                         return: 0
-                    chunk\used := from + padding + count
+                    chunk\used := from + padding + count + behind
                     if: owner != 0
                         entry :@KernelOwned (Arena\chunk_to_ref_KernelOwned\end(chunk) - entries)
                         entry\start := start + padding
@@ -226,6 +230,9 @@ immutable:
                 # the page index and the scratch of the arena's collections go with it; the activation context is the
                 # Thread's (Thread\arena_item\close_context) and is closed before this call
                 unindex()
+                if: arena\memo != 0
+                    Memory\address\free(arena\memo)
+                    arena\memo := 0
                 if: arena\scratch != 0
                     # a scratch has no context or scratch of its own: an index and its two chains of chunks are all it holds
                     Arena\pages\release(arena\scratch\pages)
@@ -369,23 +376,18 @@ immutable:
                     chunk := chunk\next
                 return: total
             ---
-        page_mask_to_size_t:
+        page_shift_to_size_t:
             page :uintptr_t
+            shift :size_t
             mask :size_t
             return: size_t
             slot:
-                # The index has a power-of-two size. Multiply as 64-bit unsigned and use its high bits so consecutive pages spread.
-                bits :size_t 0U
-                remaining :size_t mask
-                while: remaining != 0U
-                    bits += 1U
-                    remaining := remaining >> 1U
-                if: bits = 0U
-                    return: 0U
+                # The index has a power-of-two size. Multiply as 64-bit unsigned and use its high bits so consecutive pages spread; `shift` is 64 less the bits of the
+                # mask, counted once when the index is made (arena_to_ref_KernelPages)
                 uint64_t: mixed
                 mixed := (cast: (uint64_t) page) * (((cast: (uint64_t) 2654435769U) << 32U) | (cast: (uint64_t) 2135587861U))
-                return: (cast: (size_t) (mixed >> (64U - bits))) & mask
-            ---
+                return: (cast: (size_t) (mixed >> shift)) & mask
+        ---
         ---
         pages_chunk:
             pages :@KernelPages
@@ -393,7 +395,7 @@ immutable:
             enter:
                 uintptr_t: start := (cast: (uintptr_t) chunk\bytes), page := start >> 12U
                 while: page <= (start + chunk\capacity) >> 12U
-                    slot :size_t Arena\page_mask_to_size_t\slot(page pages\mask)
+                    slot :size_t Arena\page_shift_to_size_t\slot(page pages\shift pages\mask)
                     while: pages\keys[slot] != 0U
                         slot := (slot + 1U) & pages\mask
                     pages\keys[slot] := page
@@ -439,6 +441,12 @@ immutable:
                     pages\keys := (cast: (@uintptr_t) Memory\count_size\allocate(size sizeof(uintptr_t)))
                     pages\chunks := (cast: (@@KernelChunk) Memory\count_size\allocate(size sizeof(@)))
                     pages\mask := size - 1U
+                    # the index is at least 16 slots, so the shift is below 64
+                    pages\shift := 64U
+                    bits :size_t size - 1U
+                    while: bits != 0U
+                        pages\shift := pages\shift - 1U
+                        bits := bits >> 1U
                     arena\pages := pages
                     if: pages\keys = 0 || pages\chunks = 0
                         Arena\pages\release(pages)
@@ -496,7 +504,7 @@ immutable:
                         walked := Arena\head_address_count_to_ref_KernelChunk\find(arena\eternal_first address count)
                     return: walked
                 uintptr_t: at := (cast: (uintptr_t) address), page := at >> 12U
-                slot :size_t Arena\page_mask_to_size_t\slot(page pages\mask)
+                slot :size_t Arena\page_shift_to_size_t\slot(page pages\shift pages\mask)
                 while: pages\keys[slot] != 0U
                     if: pages\keys[slot] = page
                         chunk :@KernelChunk

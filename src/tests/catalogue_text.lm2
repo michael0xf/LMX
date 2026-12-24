@@ -32,7 +32,7 @@ CatalogueText:
         top :@KernelLmx 0
         main_text :@LowerText 0
         outcome :int 0
-        state :@WalkState Unit\arena_entries_methods_tests_lines_to_ref_state\ready(arena entries methods 0 0 0U @key @top @main_text @outcome)
+        state :@WalkState Unit\arena_entries_methods_tests_lines_to_ref_state\ready(arena entries methods 0 0 0U @key @top @main_text @outcome 0)
         if: state = 0 || outcome != 0
             return: 5
         outcome := Unit\state_root_key_to_int\from(state top key 0)

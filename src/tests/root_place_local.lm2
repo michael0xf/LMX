@@ -1,0 +1,10 @@
+include: "<stddef.h>"
+
+Holder:
+    f :int 1
+RootPlaceLocal:
+    import: @layout
+    return: int
+    run:
+        h :Holder
+        return: 0

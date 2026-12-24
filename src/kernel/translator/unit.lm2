@@ -30,12 +30,15 @@ immutable:
             root_out :@@KernelLmx
             main_out :@@LowerText
             outcome_out :@int
+            letterless :int
             return: @WalkState
             ready:
                 state :@WalkState Walk\arena_to_ref_state\open(arena)
                 if: state = 0
                     return: 0
                 state\lines := lines
+                state\letters := 0
+                state\no_letters := letterless
                 state\flat := 1
                 state\holes := 1
                 # the asker that gives no place for the checks has the walk refuse them: it can execute none
@@ -140,6 +143,48 @@ immutable:
         # without a spelling, a stub that is not in the tree): the two texts are not to be read; 2 the walk could not work for
         # want of memory. Where the root is among the entries, the unit has the entry of the program too (`main` of `external:`),
         # written by Unit\arena_state_root_to_out\entry before the walk starts and standing at the end of the methods
+        arena_entries_methods_declarations_to_ref_state:
+            arena :@KernelArena
+            entries :@KernelLmx
+            methods :@LowerText
+            declarations :@LowerText
+            tests :@@KernelLmx
+            unchanged :size_t
+            key_out :@@LowerText
+            root_out :@@KernelLmx
+            main_out :@@LowerText
+            outcome :@int
+            letterless :int
+            return: @WalkState
+            # the walk of the unit. A method reached for a letter alone may be of a form not written yet, and then it is interpreted, not refused: where the unit is refused
+            # and such methods were reached, it is walked once more without them
+            walked:
+                methods_before :size_t methods\used
+                declarations_before :size_t declarations\used
+                state :@WalkState Unit\arena_entries_methods_tests_lines_to_ref_state\ready(arena entries methods tests 0 unchanged key_out root_out main_out outcome letterless)
+                if: state = 0
+                    return: 0
+                walked_answer :int -1
+                if: outcome@ = 0
+                    outcome@ := Unit\state_root_key_to_int\from(state root_out@ key_out@ 0)
+                    walked_answer := outcome@
+                    if: outcome@ != 0 && length(state\refused) + length(state\unwritten) = 0U
+                        outcome@ := 2
+                    if: state\stub = 0 && length(state\refused) + length(state\unwritten) != 0U
+                        outcome@ := 1
+                if: outcome@ != 1 || state\letters = 0 || letterless != 0
+                    # the catalogue is told of the walk that stands, once
+                    if: walked_answer >= 0 && arena\catalogue != 0
+                        Catalogue\state_outcome_text\walked(state walked_answer arena\catalogue)
+                    return: state
+                if: main_out@ != 0
+                    LowerOut\text_to_int\release(main_out@)
+                LowerOut\text_to_int\release(key_out@)
+                Walk\state_to_int\release(state)
+                methods\used := methods_before
+                declarations\used := declarations_before
+                return: Unit\arena_entries_methods_declarations_to_ref_state\walked(arena entries methods declarations tests unchanged key_out root_out main_out outcome 1)
+        ---
         arena_entries_declarations_methods_errors_to_int:
             arena :@KernelArena
             entries :@KernelLmx
@@ -165,22 +210,9 @@ immutable:
                 root :@KernelLmx 0
                 main_text :@LowerText 0
                 outcome :int 0
-                state :@WalkState Unit\arena_entries_methods_tests_lines_to_ref_state\ready(arena entries methods tests 0 unchanged @key @root @main_text @outcome)
+                state :@WalkState Unit\arena_entries_methods_declarations_to_ref_state\walked(arena entries methods declarations tests unchanged @key @root @main_text @outcome 0)
                 if: state = 0
                     return: 2
-                if: outcome = 0
-                    outcome := Unit\state_root_key_to_int\from(state root key 0)
-                    if: arena\catalogue != 0
-                        Catalogue\state_outcome_text\walked(state outcome arena\catalogue)
-                    # the loop answers 1 where memory was short, and goes on after a refusal to collect the others: the Array of the refusals tells them apart
-                    if: outcome != 0 && length(state\refused) + length(state\unwritten) = 0U
-                        outcome := 2
-                    # a method the walk refused is one diagnostic of `errors`, whoever asks for the unit by the operator: the loop answers 0 after it
-                    # collected one (it wrote no line of the method), and the tool then wrote a product with a hole in it and said nothing (arrays.lm2
-                    # by generation 2, 20 December 08:05: a call of a function that is not in the unit). The answer is 1 and the diagnostics: no product,
-                    # an exit that is not 0 (the lead). The stub of a test is the one exception: it stands in the unit for the method, and the texts are wanted
-                    if: state\stub = 0 && length(state\refused) + length(state\unwritten) != 0U
-                        outcome := 1
                 if: outcome = 0 && main_text != 0 && Unit\state_text_head_to_int\fill(state main_text 0 1) != 0
                     outcome := 2
                     # a refusal said its sentence: the diagnostics, not short memory

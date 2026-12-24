@@ -27,6 +27,18 @@ PieceCall:
             iteration()
             body()
     ---
+    thrice:
+        out :@int
+        @: body
+        run:
+            k :int 0
+            ticks :int 0
+            while: k < 3
+                k += 1
+                body()
+                ticks += 1
+            out@ := ticks * 10 + k
+    ---
     numbers:
         position :int 0
         return: int
@@ -67,5 +79,28 @@ PieceCall:
             return: 6
         if: PieceCall\numbers\position != 2
             return: 7
+        got :int 0
+        n :int 0
+        PieceCall\thrice\run: @got
+            n += 1
+            if: n = 2
+                continue
+        if: got != 23 || n != 3
+            return: 8
+        m :int 0
+        PieceCall\thrice\run: @got
+            m += 1
+            if: m = 2
+                break
+        if: got != 12 || m != 2
+            return: 9
+        own :int 0
+        PieceCall\thrice\run: @got
+            own += 1
+            while: own < 100
+                own += 1
+                break
+        if: got != 33 || own != 6
+            return: 10
         return: 0
 end: PieceCall

@@ -236,3 +236,48 @@
 =+ ,
 =+ ,
 =+ y :int 2
+# mac-numbers: folded exact numbers keep their exponent, and the text reads back to the same record (opus, 24 December)
+== x :double -1.50
+== y := -1.50
+== x :double 1.25 + 0.25
+== y := 1.25 + 0.25
+== x :double 1.5 * 1.0
+== y := 1.5 * 1.0
+== x :double 1.00 - 1.0
+== y := 1.00 - 1.0
+== x :double 6.0 / 2
+== y := 6.0 / 2
+== x :double 1.0 / 4
+== y := 1.0 / 4
+== x :double -0.10
+== y := -0.10
+== x :double -9960e-3819
+== y := -9960e-3819
+== x :double 100 * 1.5
+== y := 100 * 1.5
+== x :double 1e2 + 1e2
+== y := 1e2 + 1e2
+== x :double 0.00 * -3.5
+== y := 0.00 * -3.5
+== x :double -150e-2
+== y := -150e-2
+== x :double 100.0 / 4.0
+== y := 100.0 / 4.0
+== x :double -3e0
+== y := -3e0
+== x :double 1e3 / 8
+== y := 1e3 / 8
+== x :double 1e20 * 10
+== y := 1e20 * 10
+== x :double 0e3 + 0e3
+== y := 0e3 + 0e3
+== x :double -0.0 + 0.0
+== y := -0.0 + 0.0
+== x :double -2.5e0 - 0.5e0
+== y := -2.5e0 - 0.5e0
+== x :double 0x1.8p1 + 0
+== y := 0x1.8p1 + 0
+== x :double 0x1.8p1 * -2
+== y := 0x1.8p1 * -2
+== x :double 1 ? 2 : 0.5
+== y := 1 ? 2 : 0.5

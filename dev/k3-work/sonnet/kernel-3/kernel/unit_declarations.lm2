@@ -85,9 +85,9 @@ immutable:
                         if: foreign != 0 && WalkText\arena_bytes_length_to_int\note(arena (cast: (@char) called\storage) length(called)) != 0
                             return: 1
                         where :int WalkText\arena_bytes_length_to_int\place(arena (cast: (@char) called\storage) length(called))
-                        if: where < 0 || arena\spelled_names[256 + where] != 0
+                        if: where < 0 || arena\spelled_names[(cast: (size_t) where) * 2U + 1U] != 0
                             continue
-                        arena\spelled_names[256 + where] := (cast: (@) called)
+                        arena\spelled_names[(cast: (size_t) where) * 2U + 1U] := (cast: (@) called)
                     if: foreign != 0
                         # a foreign scalar states its size and sign, and the C compiler checks them in every product: its header is included, and the form `scalar:` is printed by the unit writer
                         if: UnitDeclarations\arena_record_out_to_int\scalar(arena record out) != 0

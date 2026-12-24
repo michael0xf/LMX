@@ -234,10 +234,11 @@ immutable:
             # the platforms the product compiled in this arena is written for, the bits of Static platforms (the rows of `targets` of its recipe; without them every one): a decision that a size
             # takes part in is taken from them, not from the machine this tool runs on. 0: nobody told it, and the product is for this machine
             platforms :int
-            # a selected Structure being translated (sys.translate): the names of the records its unit spells and, 256 places on, whether the record of the same place is written; 0 in
-            # the translation of a whole program, whose records are all written
+            # a selected Structure being translated (sys.translate): the names of the records its unit spells, each followed by whether that record is written (spelled_count such pairs, room for
+            # spelled_room); 0 in the translation of a whole program, whose records are all written
             spelled_names :@@
             spelled_count :size_t
+            spelled_room :size_t
             # the waits of the Thread of this arena (ExchangeWait) and the number given last, which never comes twice
             waits :@
             wait_last :ulonglong

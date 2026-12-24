@@ -68,12 +68,21 @@ immutable:
                     return: 1
                 at :size_t 0U
                 while: at < arena\spelled_count
-                    if: (cast: (@KernelLmx) arena\spelled_names[at]) = word
+                    if: (cast: (@KernelLmx) arena\spelled_names[at * 2U]) = word
                         return: 0
                     at := at + 1U
-                if: arena\spelled_count >= 256U
-                    return: 1
-                arena\spelled_names[arena\spelled_count] := (cast: (@) word)
+                if: arena\spelled_count >= arena\spelled_room
+                    wider :@@ (cast: (@@) Arena\arena_count_alignment\allocate(arena, arena\spelled_room * 4U * sizeof(@), sys.alignof(@)))
+                    if: wider = 0
+                        return: 1
+                    moved :size_t 0U
+                    while: moved < arena\spelled_count * 2U
+                        wider[moved] := arena\spelled_names[moved]
+                        moved := moved + 1U
+                    arena\spelled_names := wider
+                    arena\spelled_room := arena\spelled_room * 2U
+                arena\spelled_names[arena\spelled_count * 2U] := (cast: (@) word)
+                arena\spelled_names[arena\spelled_count * 2U + 1U] := 0
                 arena\spelled_count := arena\spelled_count + 1U
                 return: 0
             # the place of a noted name, or -1
@@ -83,7 +92,7 @@ immutable:
                 sought :@KernelLmx Names\arena_bytes_count\intern(arena bytes length)
                 seen :size_t 0U
                 while: seen < arena\spelled_count
-                    if: (cast: (@KernelLmx) arena\spelled_names[seen]) = sought
+                    if: (cast: (@KernelLmx) arena\spelled_names[seen * 2U]) = sought
                         return: (cast: (int) seen)
                     seen := seen + 1U
                 return: 0 - 1

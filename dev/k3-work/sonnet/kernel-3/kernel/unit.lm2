@@ -92,14 +92,11 @@ immutable:
                 arena\spelled_names := 0
                 arena\spelled_count := 0U
                 if: outcome = 0 && state\code_root != 0 && state\code_root != root
-                    arena\spelled_names := (cast: (@@) Arena\arena_count_alignment\allocate(arena, 512U * sizeof(@), sys.alignof(@)))
+                    arena\spelled_room := 8U
+                    arena\spelled_names := (cast: (@@) Arena\arena_count_alignment\allocate(arena, arena\spelled_room * 2U * sizeof(@), sys.alignof(@)))
                     if: arena\spelled_names = 0
                         outcome := 2
                     else:
-                        clear :size_t 0U
-                        while: clear < 512U
-                            arena\spelled_names[clear] := 0
-                            clear := clear + 1U
                         if: WalkText\arena_bytes_length_to_int\note(arena "KernelLmx" 9U) != 0 || WalkText\arena_bytes_length_to_int\note(arena "KernelArena" 11U) != 0
                             outcome := 2
                 if: outcome = 0 && state\code_root != 0 && state\code_root != root

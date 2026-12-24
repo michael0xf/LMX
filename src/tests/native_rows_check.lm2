@@ -24,16 +24,15 @@ NativeRowsCheck:
         second :@KernelLmx NativeRowsCheck\arena_structure_word_to_ref_lmx\named(arena shapes "second")
         if: demo = 0 || shapes = 0 || first = 0 || second = 0
             return: NativeRowsCheck\report\printed(failed + 1)
-        # the module stands as the kernel's: its cells of the root are the system's
-        arena\system_end := length(root)
+        # the module stands as the kernel's: all the cells of the root are told to be the system's
         here :@char "NativeRowsDemo\\Shapes\\first"
         there :@char "NativeRowsDemo\\Shapes\\second"
         none :@char "NativeRowsDemo\\Shapes\\third"
-        if: NativeRows\arena_root_bytes_count_number\installed(arena root here Memory\text\measure(here) 0U) != 0
+        if: NativeRows\arena_root_bytes_count_number\installed(arena root here Memory\text\measure(here) 0U length(root)) != 0
             failed := failed + 1
-        if: NativeRows\arena_root_bytes_count_number\installed(arena root there Memory\text\measure(there) 1U) != 0
+        if: NativeRows\arena_root_bytes_count_number\installed(arena root there Memory\text\measure(there) 1U length(root)) != 0
             failed := failed + 1
-        if: NativeRows\arena_root_bytes_count_number\installed(arena root none Memory\text\measure(none) 2U) != 0
+        if: NativeRows\arena_root_bytes_count_number\installed(arena root none Memory\text\measure(none) 2U length(root)) != 0
             failed := failed + 1
         rowFirst :@KernelLmx Tables\arena_key\native(arena first)
         rowSecond :@KernelLmx Tables\arena_key\native(arena second)
@@ -55,14 +54,13 @@ NativeRowsCheck:
         programs :@KernelLmx NativeRowsCheck\arena_structure_word_to_ref_lmx\named(arena NativeRowsCheck\arena_structure_word_to_ref_lmx\named(arena (cast: (@KernelLmx) sides[1]) "ref") "current")
         if: kernels = 0 || programs = 0 || kernels = programs
             return: NativeRowsCheck\report\printed(failed + 1)
-        arena\system_end := 1U
         plain :@char "Thread\\ref\\current"
         marked :@char "lm_program__Thread\\ref\\current"
-        if: NativeRows\arena_root_bytes_count_number\installed(arena pair plain Memory\text\measure(plain) 3U) != 0
+        if: NativeRows\arena_root_bytes_count_number\installed(arena pair plain Memory\text\measure(plain) 3U 1U) != 0
             failed := failed + 1
         if: Tables\arena_key\native(arena programs) != 0
             failed := failed + 1
-        if: NativeRows\arena_root_bytes_count_number\installed(arena pair marked Memory\text\measure(marked) 4U) != 0
+        if: NativeRows\arena_root_bytes_count_number\installed(arena pair marked Memory\text\measure(marked) 4U 1U) != 0
             failed := failed + 1
         rowKernel :@KernelLmx Tables\arena_key\native(arena kernels)
         rowProgram :@KernelLmx Tables\arena_key\native(arena programs)
@@ -71,6 +69,9 @@ NativeRowsCheck:
         else:
             if: NativeRowsCheck\row_number\slot(rowKernel) != 3 || NativeRowsCheck\row_number\slot(rowProgram) != 4
                 failed := failed + 1
+        # a source translated in the same arena has no system cells: the number went to the binding and nowhere else
+        if: arena\system_end != 0U
+            failed := failed + 1
         return: NativeRowsCheck\report\printed(failed)
     ---
     report:

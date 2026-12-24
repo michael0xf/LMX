@@ -232,6 +232,8 @@ immutable:
         PostParts:
             asks :@KernelLmx, answers :@KernelLmx
             losses :@KernelLmx, catches :@KernelLmx, lates :@KernelLmx, limits :@KernelLmx
+            # the asks that the interpreter has formed and not sent yet, in their order (ExchangeAsk)
+            formed :@, formed_last :@
         ExchangeAsk:
             donor :@KernelArena
             to :@KernelLmx
@@ -272,6 +274,10 @@ immutable:
             # how many cells of the root of the program compiled in this arena, from the first, are the system's: what `components` of its recipe gave (kernel/tool.lm2). 0: nobody told it, and no
             # loop carries the check of `running`
             system_end :size_t
+            # how many of those cells are the KERNEL's, from the first: what `components` alone gave, `packages` after it (kernel/tool.lm2; the written `main` states it).
+            # The sealing of the kernel cuts here (dev/k3-actors/fable/KERNEL-NAMES-AND-PROGRAM-NAMES-20261223.md, its end): the kernel's items in the sealed chain, the root and
+            # the program's cells in the mutable one; nothing is sealed yet
+            kernel_end :size_t
             # the allocations the arena has served, a join that brought chunks among them; and, after a walk of the collector that ended well, that number and one:
             # while the two agree, nothing stands in the arena that the walk has not judged, and `collect` walks nothing (0: never walked)
             allocated :size_t
@@ -1049,6 +1055,8 @@ immutable:
             code_root :@KernelLmx
             # the prototype lines of the program's methods a selected Structure calls; 0 in the translation of a whole program
             protos :@LowerText
+            # 1 once a method of the unit calls a supplied piece: the unit then declares the one signature of a piece
+            piece_calls :int
             # the methods whose form the walk does not write: an Array (the seam opens it empty) that each such method is recorded in, the walk going on; 0 where none is kept
             refused :@KernelLmx
             # the branch of an `os:` Structure that the unit is built for (the interned name `win` or `linux`'s `default` where 0): the walk reads the cells of that branch as the cells of the level that holds the `os:`

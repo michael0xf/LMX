@@ -19,6 +19,8 @@ AskerWorker:
             ---
                 post:
                     ask:
+                        # nor does the ask before it leave: all is formed before the first is sent
+                        who\AskedMaker\add\to(1, 0, "a")
                         who\AskedMaker\add\to(AskerWorker\source\value(9), 0, "a")
                     answer:
                         AskerWorker\take\accept

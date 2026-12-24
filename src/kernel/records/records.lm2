@@ -172,6 +172,24 @@ immutable:
                 fields :@@ (cast: (@@) owner\storage)
                 return: @fields[index]
             ---
+        # the declared TYPE of a place, read from the record of its declaration in the graph (LMX_semantics :339: an uninitialized primitive has a TYPE and no value bytes; :2054): the description the record
+        # holds, or, of a record with no value, the target of its TYPE of absence. The description is one for the process
+        cell_to_ref_lmx:
+            cell :@byte
+            return: @KernelLmx
+            declared_type:
+                if: cell = 0
+                    return: 0
+                held :@KernelLmx Records\value\type_of(cell)
+                thread :@KernelLmx Thread\ref_lmx\current()
+                if: thread != 0
+                    arena :@KernelArena Thread\item_to_ref_KernelArena\arena(thread)
+                    if: arena != 0
+                        fields :@KernelTypeFields (cast: (@KernelTypeFields) held\storage)
+                        if: fields\family = Types\arena_to_ref_lmx\absent_size(arena)
+                            return: (cast: (@KernelLmx) (fields\target)@)
+                return: held
+        ---
         owner_index_to_ref:
             owner :@KernelLmx
             index :size_t

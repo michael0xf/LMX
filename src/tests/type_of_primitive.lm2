@@ -1,0 +1,20 @@
+include: "<stddef.h>"
+
+# type_of_primitive.lm2 (examples, 24 December 2026; the case of fable_pc): `type(x)` of a place that is no Array is the TYPE its declaration's record tells,
+# with a value or with none, and one description for the process (LMX_semantics :339, :2054). run returns 0, or the number of the check that failed.
+TypeOfPrimitive:
+    import: @layout
+    return: int
+    held :int 3
+    run:
+        a :double 4.0
+        b :double
+        c :int 1
+        lmx: ta := type(a), tb := type(b), tc := type(c)
+        if: ta != tb
+            return: 1
+        if: ta = tc
+            return: 2
+        if: type(held) != tc
+            return: 3
+        return: 0

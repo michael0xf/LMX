@@ -253,6 +253,12 @@ ExchangeCheck:
             return: 38
         if: ExchangeCheck\turn\one(worker) != 0 || ExchangeCheck\turn\one(asker) != 0 || arena\waits != 0 || ExchangeCheck\place\held(asker "count") != counted + 5
             return: 39
+        # a Thread that ends while an answer is still to come gives its waits back
+        if: ExchangeCheck\ask\posted(asker worker "add" "to" 1 ExchangeCheck\waiting\two(asker)) != 0 || arena\waits = 0
+            return: 40
+        Exchange\arena_item_to_int\ended(arena asker)
+        if: arena\waits != 0
+            return: 41
         Platform\text\line("exchange: PASS")
         return: 0
 end: ExchangeCheck

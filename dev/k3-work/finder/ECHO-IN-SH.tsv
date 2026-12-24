@@ -25,9 +25,9 @@ tools/lmx_dev/form_gate_wsl.sh	46	"echo ""=== the form gate of $CHECKOUT, $free_
 tools/lmx_dev/form_gate_wsl.sh	54	"echo ""gate source: $GATE"" >> ""$OUT/verdict.txt"""	no	a path of the output folder	2
 tools/lmx_dev/form_gate_wsl.sh	67	"echo ""--- the tool: $TOOL (sha256 $(sha256sum ""$TOOL"" | cut -c1-16)...)"""	no	a path and a sha of the tool	2
 tools/lmx_dev/form_gate_wsl.sh	68	"echo ""tool=$TOOL $(sha256sum ""$TOOL"" | cut -d' ' -f1)"" >> ""$OUT/verdict.txt"""	no	a path of the output folder	2
-tools/lmx_dev/form_gate_wsl.sh	77	"echo ""--- translate: exit $tr; the last words:""; tail -3 ""$OUT/translate.out""; exit 2"	yes	tail of the tool output printed with its words	2
+tools/lmx_dev/form_gate_wsl.sh	77	"echo ""--- translate: exit $tr; the last words:""; tail -3 ""$OUT/translate.out""; exit 2"	no	fixed words, a fixed exit code, or a count (grep -c / head / tail of a file read as text: no escapes expanded)	2
 tools/lmx_dev/form_gate_wsl.sh	79	"echo ""--- translate: exit 0, the greatest resident set $(printf '%s\n' ""$last"" | cut -d' ' -f1) KiB, $(printf '%s\n' ""$last"" | cut -d' ' -f2) s"""	no	resident set numbers	2
-tools/lmx_dev/form_gate_wsl.sh	86	"echo ""--- compile: exit $cr; the first words:""; head -5 ""$OUT/compile.out""; exit 2"	yes	tool output printed with its words	2
+tools/lmx_dev/form_gate_wsl.sh	86	"echo ""--- compile: exit $cr; the first words:""; head -5 ""$OUT/compile.out""; exit 2"	no	fixed words, a fixed exit code, or a count (grep -c / head / tail of a file read as text: no escapes expanded)	2
 tools/lmx_dev/form_gate_wsl.sh	89	"echo ""--- compile: exit 0, the greatest resident set $(printf '%s\n' ""$last"" | cut -d' ' -f1) KiB, $(printf '%s\n' ""$last"" | cut -d' ' -f2) s"""	no	resident set numbers	2
 tools/lmx_dev/form_gate_wsl.sh	223	"echo ""--- clean $clean, not read $unread, samples that prove nothing $unproved, findings $findings, wrong $wrong, crashed $crashed; of $test_files test files, $"	no	an exit number	2
 tools/lmx_dev/form_gate_wsl.sh	224	"echo ""clean=$clean refused=$refused unread=$unread unproved=$unproved findings=$findings wrong=$wrong crashed=$crashed test_files=$test_files tests_with_finding"	no	a path of the output folder	2
@@ -43,7 +43,7 @@ tools/lmx_dev/generations_wsl.sh	116	"echo ""--- generation 1: the seed's tool, 
 tools/lmx_dev/generations_wsl.sh	117	"echo ""generation1=$SEED C $(sha ""$SEED/lmx.c"") text $text"" >> ""$OUT/verdict.txt"""	no	a path of the seed	1
 tools/lmx_dev/generations_wsl.sh	131	"echo ""$n: C $(sha ""$OUT/$n/lmx.c"") ($(wc -c < ""$OUT/$n/lmx.c"") bytes), text $(sha ""$OUT/$n/lmx.lmx"") ($(wc -c < ""$OUT/$n/lmx.lmx"") bytes)"""	no	a generation number and a sha	1
 tools/lmx_dev/generations_wsl.sh	134	"echo ""product 1 = product 2"" | tee -a ""$OUT/verdict.txt"""	no	a path of the output folder	1
-tools/lmx_dev/generations_wsl.sh	136	"echo ""product 1 differs from product 2: the change alters what the translator writes; lines of the C that differ: $(diff ""$A/2/lmx.c"" ""$B/3/lmx.c"" | grep -c '^["	yes	lines of the C that differ: C text holds backslashes	1
+tools/lmx_dev/generations_wsl.sh	136	"echo ""product 1 differs from product 2: the change alters what the translator writes; lines of the C that differ: $(diff ""$A/2/lmx.c"" ""$B/3/lmx.c"" | grep -c '^["	no	fixed words, a fixed exit code, or a count (grep -c / head / tail of a file read as text: no escapes expanded)	1
 tools/lmx_dev/generations_wsl.sh	139	"echo ""=== GENERATIONS EQUAL""; echo ""verdict=GENERATIONS EQUAL"" >> ""$OUT/verdict.txt""; code=0"	no	a path of the output folder	1
 tools/lmx_dev/generations_wsl.sh	141	"echo ""=== GENERATIONS DIFFER""; cmp ""$B/3/lmx.c"" ""$B/4/lmx.c"" | head -2; cmp ""$B/3/lmx.lmx"" ""$B/4/lmx.lmx"" | head -2"	no	fixed words	1
 tools/lmx_dev/generations_wsl.sh	142	"echo ""verdict=GENERATIONS DIFFER"" >> ""$OUT/verdict.txt""; code=1"	no	fixed words	1
@@ -115,7 +115,7 @@ tools/sync_lmx_mirrors.sh	17	"echo ""Не найден репозиторий: $
 tools/sync_lmx_mirrors.sh	23	"echo ""Для публикации нужна ветка main в $repo."" >&2"	no	a path of a repository	0
 
 # SUMMARY: distinct echo lines with a variable in the scope: 114; copies of the same lines in other drivers: 104
-# by verdict: {'no': 97, 'yes': 17}
+# by verdict: {'no': 100, 'yes': 14} (helper's rule: yes = the argument holds text from a file or a command output)
 
 # BLOCK 2: Python readers of the output files of the shell scripts, text mode, without newline='' (file, line, code, what it reads, verdict)
 py_file	line	code	reads	flag

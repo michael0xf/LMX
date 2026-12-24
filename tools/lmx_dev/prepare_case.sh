@@ -9,8 +9,10 @@
 # THE SHORT WAY, LMX_CASE_WAY=short: the recipe names no `components`, only `program:` with the case's own folder where it has one, and the tool takes the program
 # into its own graph; no kernel file is copied. It asks for a tool made of these very kernel sources (the generations' product), and a file of the kernel folder
 # itself is always translated the long way. Without the word the preparation is the long way: the tool built from the seed has no short one until the seed is new.
-# PACKAGES: a case of the table whose note begins `packages: numbers;` names them in LMX_CASE_PACKAGES; each is a folder of LMX_PACKAGES (else <kernel-3>/../libraries),
-# whose modules (not its tests/) are copied beside the components, and the recipe says `packages:`, by both ways. A second name is a second folder.
+# PACKAGES: a case of the table whose note begins `packages: NAME;` names them in LMX_CASE_PACKAGES; each is a folder of LMX_PACKAGES (else
+# <kernel-3>/../libraries). Its modules (*.lm2, not its tests/) are copied beside the components, and the recipe says `packages:` for those that have
+# modules. Its C is declared in the same folder, by NAME.sources and NAME.defines (packages.sh): the rows of every package go to <the folder of sources>.packages,
+# and the acceptance compiles them. A second name is a second folder.
 # With an entry the program file is one root line, `<entry>()`. Without one the file is the program itself, and it needs root code
 # of its own (a line at column 0 that is a call). Exit: 0 prepared; 20 nothing to translate (no entry, no root code); 2 cannot.
 set -u
@@ -21,6 +23,7 @@ ENTRY=${4:-}
 # `-` in the table's entry column: the file is the program itself, with its own root lines (the table is read by tabs, and an empty column would vanish)
 [ "$ENTRY" = - ] && ENTRY=
 here=${LMX_DEV_TOOLS:-$(dirname "$0")}
+. "$here/packages.sh" || exit 2
 [ -f "$FILE" ] && [ -d "$KERNEL3/kernel" ] || { echo "no such file or no kernel folder" >&2; exit 2; }
 if [ -z "$ENTRY" ] && ! grep -q '^[A-Za-z_][A-Za-z0-9_.\\]*(' "$FILE"; then
     echo "no entry and no root code: there is nothing to translate (give entry, the method the root calls)"
@@ -31,10 +34,14 @@ way=long
 [ "${LMX_CASE_WAY:-long}" = short ] && [ "$folder" != "$(cd "$KERNEL3/kernel" && pwd)" ] && way=short
 mkdir -p "$SOURCES" || exit 2
 packages=${LMX_CASE_PACKAGES:-}
+: > "$SOURCES.packages" || exit 2
 for package in $packages; do
     from=${LMX_PACKAGES:-$KERNEL3/../libraries}/$package
     [ -d "$from" ] || { echo "the case names the package $package and there is no folder $from" >&2; exit 2; }
-    mkdir -p "$SOURCES/$package" && cp "$from"/*.lm2 "$SOURCES/$package/" || exit 2
+    if ls "$from"/*.lm2 > /dev/null 2>&1; then
+        mkdir -p "$SOURCES/$package" && cp "$from"/*.lm2 "$SOURCES/$package/" || exit 2
+    fi
+    packages_write "$from" "$package" "$SOURCES.packages" || exit 2
 done
 name=$(basename "$FILE")
 program=
@@ -73,10 +80,16 @@ if [ -f "${FILE%.lm2}.sources" ]; then
         csources="$csources \"$csource\""
     done
 fi
+# the recipe's packages: those whose modules are in the case (a package of C alone is only rows, packages.sh)
+recipe_packages=
+for package in $packages; do
+    [ -d "$SOURCES/$package" ] && recipe_packages="$recipe_packages $package"
+done
+recipe_packages=${recipe_packages# }
 {
     printf 'recipe:\n' &&
     if [ "$way" = long ]; then printf '    components: kernel\n'; fi &&
-    if [ -n "$packages" ]; then printf '    packages: %s\n' "$packages"; fi &&
+    if [ -n "$recipe_packages" ]; then printf '    packages: %s\n' "$recipe_packages"; fi &&
     if [ -n "$program" ]; then printf '    program: %s\n' "$program"; fi &&
     printf '    product: "lmx.c"\n' &&
     if [ -n "$csources" ]; then

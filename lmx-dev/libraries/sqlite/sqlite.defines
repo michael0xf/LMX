@@ -1,0 +1,4 @@
+# sqlite: SQLite 3.54.1, third_party/lmx_c99_compact/vendor/sqlite3 (lmx_sqlite3.c, which the module includes, and sqlite3.c and sqlite3.h).
+# It was the -I of every case until packages.sh took over (read by packages.sh: the rows of default for every machine; the include folder
+# is from the folder of the libraries).
+default.include=sqlite3

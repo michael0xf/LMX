@@ -92,17 +92,16 @@ export ATOMIC=/usr/lib/x86_64-linux-gnu/libatomic.so.1.2.0
 . "$HERE/target_row.sh"
 lmx_target "$(dirname "$TOOL")/lmx.build" "$ATOMIC"
 export CFLAGS LIBS LMX_CSOURCES HERE
-# a third-party library a case includes: where it stands is no fact of the target (plan 20, SLJIT)
-[ -d "$CHECKOUT/third_party/sljit/sljit_src" ] && CFLAGS="$CFLAGS -I$CHECKOUT/third_party/sljit/sljit_src"
-[ -d "$LMX_LIBRARIES/decnumber" ] && CFLAGS="$CFLAGS -I$LMX_LIBRARIES/decnumber"
-[ -d "$LMX_LIBRARIES/sqlite3" ] && CFLAGS="$CFLAGS -I$LMX_LIBRARIES/sqlite3"
+# the headers and C that a case includes come from its packages only (a row whose note begins `packages: NAME;`): their rows are written
+# by prepare_case.sh and added to the flags of the compile by packages_apply (packages.sh), after lmx_target
 export CFLAGS LIBS
 
 # one case: arguments name file entry expected note
 cat > "$OUT/one.sh" <<'SH'
 #!/bin/sh
 name="$1"; file="$2"; entry="$3"; expected="$4"
-# a row whose note begins `packages: numbers;` builds the case with those packages (prepare_case.sh)
+. "$HERE/packages.sh" || exit 2
+# a row whose note begins `packages: NAME;` builds the case with those packages (prepare_case.sh)
 LMX_CASE_PACKAGES=
 case "${5:-}" in "packages: "*";"*) LMX_CASE_PACKAGES=${5#packages: }; LMX_CASE_PACKAGES=${LMX_CASE_PACKAGES%%;*} ;; esac
 export LMX_CASE_PACKAGES
@@ -172,6 +171,7 @@ if [ "$told" != 0 ] || [ ! -f "$folder/product/lmx.c" ]; then
     exit 0
 fi
 own_row "$folder/product"
+packages_apply "$folder/sources.packages"
 ( ulimit -v $((1212 * 1024)) && exec timeout 300 "$TCC" -B"$TCC_LIBDIR" $CFLAGS -o "$folder/product/lmx" "$folder/product/lmx.c" $LMX_CSOURCES $LIBS > "$folder/compile.out" 2>&1 )
 built=$?
 # cc:refused - the C of the product must not compile: a check the translator writes into it does not hold (a foreign scalar stated wrongly)
@@ -217,6 +217,7 @@ case "$expected" in
         second_told=$?
         if [ "$second_told" != 0 ]; then result "REFUSED the second build: the tool's exit $second_told: $(grep -v '^[[:space:]]*$' "$folder/second/tool.out" | head -n 1 | cut -c1-160)"; exit 0; fi
         own_row "$folder/second/product"
+packages_apply "$folder/second/sources.packages"
         ( ulimit -v $((1212 * 1024)) && exec timeout 300 "$TCC" -B"$TCC_LIBDIR" $CFLAGS -o "$folder/second/product/lmx" "$folder/second/product/lmx.c" $LMX_CSOURCES $LIBS > "$folder/second/compile.out" 2>&1 ) || { result "TCC the second build: $(grep -m1 -v '^[[:space:]]*$' "$folder/second/compile.out" | cut -c1-160)"; exit 0; }
         ( cd "$CHECKOUT" && ulimit -v $((1212 * 1024)) && exec timeout 120 "$folder/second/product/lmx" > "$folder/second/run.out" 2> "$folder/second/run.err" )
         ran=$?

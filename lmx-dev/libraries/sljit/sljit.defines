@@ -1,0 +1,5 @@
+# sljit: the SLJIT sources of third_party/sljit/sljit_src, the folder the acceptance took as -I before packages.sh (vendor/sljit has another
+# copy of that tree, which is not the same, so this package keeps the one of the acceptance). The folder of the libraries is
+# third_party/lmx_c99_compact/vendor, so the way up to third_party is ../../ (read by packages.sh: the rows of default for every machine).
+# This package has no modules: its folder holds only this file, and a case names it with `packages: sljit;` for the flags alone.
+default.include=../../sljit/sljit_src

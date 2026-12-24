@@ -1,0 +1,200 @@
+include: "<stddef.h>"
+
+# `**` of a machine TYPE with an integer power (fable_pc's sheet, dev/k3-actors/fable/NUMBERS-LIBRARY-20261223.md, 4):
+# the product of n factors, taken by squaring; `int` keeps the low bits, as `*` does (LMX_semantics :2317); a negative n
+# is 1 divided by the power of -n with the TYPE's own `/`, so `2 ** -2` is 0 for `int`; `0 ** 0` is 1, no factors.
+# The magnitude of n is held unsigned: the lowest `int` has one too. A branch of `case` for each TYPE.
+Power:
+    case:
+        int:
+            x :int
+            n :int
+            return: int
+            by:
+                left :uint (cast: (uint) n)
+                if: n < 0
+                    left := 0U - left
+                factor :int x
+                product :int 1
+                while: left != 0U
+                    if: left % 2U = 1U
+                        product := product * factor
+                    factor := factor * factor
+                    left := left / 2U
+                if: n < 0
+                    return: 1 / product
+                return: product
+        ---
+        double:
+            x :double
+            n :int
+            return: double
+            by:
+                left :uint (cast: (uint) n)
+                if: n < 0
+                    left := 0U - left
+                factor :double x
+                product :double 1.0
+                while: left != 0U
+                    if: left % 2U = 1U
+                        product := product * factor
+                    factor := factor * factor
+                    left := left / 2U
+                if: n < 0
+                    return: 1.0 / product
+                return: product
+        ---
+        ldouble:
+            x :ldouble
+            n :int
+            return: ldouble
+            by:
+                left :uint (cast: (uint) n)
+                if: n < 0
+                    left := 0U - left
+                factor :ldouble x
+                product :ldouble 1.0L
+                while: left != 0U
+                    if: left % 2U = 1U
+                        product := product * factor
+                    factor := factor * factor
+                    left := left / 2U
+                if: n < 0
+                    return: 1.0L / product
+                return: product
+        ---
+        uint:
+            x :uint
+            n :int
+            return: uint
+            by:
+                left :uint (cast: (uint) n)
+                if: n < 0
+                    left := 0U - left
+                factor :uint x
+                product :uint 1U
+                while: left != 0U
+                    if: left % 2U = 1U
+                        product := product * factor
+                    factor := factor * factor
+                    left := left / 2U
+                if: n < 0
+                    return: 1U / product
+                return: product
+        ---
+        long:
+            x :long
+            n :int
+            return: long
+            by:
+                left :uint (cast: (uint) n)
+                if: n < 0
+                    left := 0U - left
+                factor :long x
+                product :long 1L
+                while: left != 0U
+                    if: left % 2U = 1U
+                        product := product * factor
+                    factor := factor * factor
+                    left := left / 2U
+                if: n < 0
+                    return: 1L / product
+                return: product
+        ---
+        ulong:
+            x :ulong
+            n :int
+            return: ulong
+            by:
+                left :uint (cast: (uint) n)
+                if: n < 0
+                    left := 0U - left
+                factor :ulong x
+                product :ulong 1UL
+                while: left != 0U
+                    if: left % 2U = 1U
+                        product := product * factor
+                    factor := factor * factor
+                    left := left / 2U
+                if: n < 0
+                    return: 1UL / product
+                return: product
+        ---
+        llong:
+            x :llong
+            n :int
+            return: llong
+            by:
+                left :uint (cast: (uint) n)
+                if: n < 0
+                    left := 0U - left
+                factor :llong x
+                product :llong 1LL
+                while: left != 0U
+                    if: left % 2U = 1U
+                        product := product * factor
+                    factor := factor * factor
+                    left := left / 2U
+                if: n < 0
+                    return: 1LL / product
+                return: product
+        ---
+        ulonglong:
+            x :ulonglong
+            n :int
+            return: ulonglong
+            by:
+                left :uint (cast: (uint) n)
+                if: n < 0
+                    left := 0U - left
+                factor :ulonglong x
+                product :ulonglong 1ULL
+                while: left != 0U
+                    if: left % 2U = 1U
+                        product := product * factor
+                    factor := factor * factor
+                    left := left / 2U
+                if: n < 0
+                    return: 1ULL / product
+                return: product
+        ---
+        float:
+            x :float
+            n :int
+            return: float
+            by:
+                left :uint (cast: (uint) n)
+                if: n < 0
+                    left := 0U - left
+                factor :float x
+                product :float 1.0F
+                while: left != 0U
+                    if: left % 2U = 1U
+                        product := product * factor
+                    factor := factor * factor
+                    left := left / 2U
+                if: n < 0
+                    return: 1.0F / product
+                return: product
+        ---
+        decimal:
+            x :decimal
+            n :int
+            return: decimal
+            by:
+                left :uint (cast: (uint) n)
+                if: n < 0
+                    left := 0U - left
+                factor :decimal x
+                product :decimal 1
+                while: left != 0U
+                    if: left % 2U = 1U
+                        product := product * factor
+                    factor := factor * factor
+                    left := left / 2U
+                if: n < 0
+                    one :decimal 1
+                    return: one / product
+                return: product
+        ---
+    ---

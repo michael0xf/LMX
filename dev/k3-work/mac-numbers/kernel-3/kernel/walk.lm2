@@ -9401,7 +9401,7 @@ immutable:
                 name :@KernelLmx Names\arena_slot\lookup(arena slot)
                 row :@ExpressionSign Operations\list_name_to_ref_sign\row(state\ops name)
                 kind :int row\kind
-                if: kind = 0 || kind = Operations\kinds\step || kind = Operations\kinds\other || kind = Operations\kinds\address || kind = Operations\kinds\increment
+                if: kind = 0 || kind = Operations\kinds\step || (kind = Operations\kinds\other && Walk\lmx_text_to_int\among(name "**") = 0) || kind = Operations\kinds\address || kind = Operations\kinds\increment
                     state\wanted := name
                     return: Walk\state_form_to_int\note(state "sign")
                 if: Walk\state_size_to_int\grown(state 2U) != 0
@@ -13771,6 +13771,79 @@ immutable:
                 operands :@@ (cast: (@@) holder\storage)
                 # `+ - * /` of two decimals is the call of the library's method, by its path in the tree (the kernel brings the row, the library the method: `packages: numbers`)
                 signs_roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
+                # `**` is the call of the library's branch of the TYPE of the expression (the kernel brings the row, the library the method: `packages: numbers`)
+                if: Walk\lmx_text_to_int\among(name "**") != 0
+                    raised :@WalkType Walk\state_to_ref_type\cell(state)
+                    if: raised = 0
+                        return: 2
+                    raised_form :@char state\form
+                    raised_form_name :@KernelLmx state\form_name
+                    raised_form_statement :@@ state\form_statement
+                    raised_ruled :int state\ruled
+                    raised_callee :@KernelLmx state\callee
+                    raised_wanted :@KernelLmx state\wanted
+                    raised_told :int Walk\state_slot_out_to_int\type(state slot raised)
+                    state\top := state\top - 1U
+                    state\form := raised_form
+                    state\form_name := raised_form_name
+                    state\form_statement := raised_form_statement
+                    state\ruled := raised_ruled
+                    state\callee := raised_callee
+                    state\wanted := raised_wanted
+                    of_type :@KernelLmx raised\type
+                    type_word :@char 0
+                    if: raised_told = 0 && of_type != 0
+                        if: of_type = Literal\arena_spelled\system(arena "int")
+                            type_word := "int"
+                        if: of_type = Literal\arena_spelled\system(arena "uint")
+                            type_word := "uint"
+                        if: of_type = Literal\arena_spelled\system(arena "long")
+                            type_word := "long"
+                        if: of_type = Literal\arena_spelled\system(arena "ulong")
+                            type_word := "ulong"
+                        if: of_type = Literal\arena_spelled\system(arena "llong")
+                            type_word := "llong"
+                        if: of_type = Literal\arena_spelled\system(arena "ulonglong")
+                            type_word := "ulonglong"
+                        if: of_type = Literal\arena_spelled\system(arena "float")
+                            type_word := "float"
+                        if: of_type = Literal\arena_spelled\system(arena "double")
+                            type_word := "double"
+                        if: of_type = Literal\arena_spelled\system(arena "ldouble")
+                            type_word := "ldouble"
+                        if: Types\arena_type_to_int\decimal_cell(arena of_type) != 0
+                            type_word := "decimal"
+                    if: type_word = 0
+                        state\wanted := name
+                        return: Walk\state_form_to_int\note(state "a power of this TYPE")
+                    branch :@KernelLmx Walk\state_text_text_text_to_ref_lmx\library(state "Power" "case" type_word)
+                    power_method :@KernelLmx 0
+                    if: branch != 0
+                        branch_cells :@@ (cast: (@@) branch\storage)
+                        branch_at :size_t 0U
+                        while: branch_at < length(branch)
+                            if: Printer\arena_place\field(arena branch_cells + branch_at) = Printer\field\frame && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena branch_cells + branch_at) "by") != 0
+                                power_method := (cast: (@KernelLmx) branch_cells[branch_at])
+                                break
+                            branch_at := branch_at + 1U
+                    if: power_method = 0
+                        state\wanted := name
+                        return: Walk\state_rule_to_int\refuse(state "the library of this method is not among the components of the build (packages: numbers): Power")
+                    state\callee := power_method
+                    if: Walk\state_slot_text_to_int\named_path(state 0 text) != 0 || LowerOut\text_char_to_int\put(text '(') != 0
+                        return: 2
+                    state\callee := 0
+                    base_written :int Walk\state_slot_text_to_int\node(state operands text)
+                    if: base_written != 0
+                        return: base_written
+                    if: LowerOut\text_word_to_int\add(text ", ") != 0
+                        return: 2
+                    exponent_written :int Walk\state_slot_text_to_int\node(state operands + 1U text)
+                    if: exponent_written != 0
+                        return: exponent_written
+                    if: LowerOut\text_char_to_int\put(text ')') != 0
+                        return: 2
+                    return: 0
                 # `+= -= *= /=` of a decimal place is the library's method over the place's address, so the place is computed once
                 if: signs_roots\decimal_written != 0 && Walk\lmx_text_to_int\among(name "+= -= *= /=") != 0
                     into_side :int Walk\state_slot_to_int\decimal_value(state operands)

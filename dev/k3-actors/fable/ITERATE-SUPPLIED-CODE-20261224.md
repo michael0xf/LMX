@@ -203,3 +203,31 @@ that is the writer's, already in the writer's place for one); or a failure that 
 number among the receiver's `catch:` names. On LEFT the receiver runs its `finally` actions and goes back to its
 caller at once with the same answer, and the writer's call of the receiver acts on what its own places hold. So
 a method that calls an input must be able to say LEFT to its caller even where it declares no `throws`.
+
+## How `each:` is written (24 Dec; asked by Opus for sonnet; finder's dev/k3-work/finder/EACH-FORM.md, 7bbc71125; nothing run)
+
+**What today's books say** (html/LMX_semantics.en.md): :1616 «`each` | Consume container elements or an explicitly
+selected iterator»; :1620 «An iterator produces an element with `yield` and completes through declared `throw:
+Stop`. `None` may be a genuine element. Other declared failures propagate normally. A reference such as `words` and
+an explicit empty call `words()` have different roles»; :1630 after `continue` «`each` requests the next element».
+No program with `each:` is written in them, the grammar has none, and the journal has no word of the author on it.
+**What the author's old specification has** (Lingvamyxa_spec.txt of 6 September 2026, an older language; outside
+this repository, C:\Nyasha_Planet\git\bak\lingvamyxa): two forms, :9469 `each: item in items` and :9475
+`each: items item`; :9481-9484 «For each value, `each` assigns the iteration variable in the current C activation
+… executes the body once for that value»; :9497-9500 «`next` produces a value by `yield` or ends the sequence by
+`throw: Stop`. `each` catches `Stop` and finishes the loop … `None` may be a valid yielded value»; :9518-9522 the
+bare `words` «lets `each` consume the callable occurrence as an iterator source», `words()` «explicitly creates the
+iterator state». The sentence of today's :1620 about `words` and `words()` is the remnant of that passage.
+**Settled by the sentences:**
+1. `each` takes an item, a source and a body. The source is a container, or an iterator given by its reference or
+   by an explicit empty call.
+2. What ends an iterator: its declared `throw: Stop`, which `each` takes; `None` is an element; another failure
+   goes on as from any call.
+3. Each pass `each` asks the source for the next element and puts it in the item's place of the current
+   activation; `break`, `continue`, `redo` take its loop.
+**Not Opus's `each: item :int numbers` for a container (D):** it is one declaration whose right side would not be
+its value; a declaration would mean one thing under `each` and another everywhere else. And `item :int
+numbers\next()`, a declaration executed anew each pass, is 7.7.1's `cycles\iterate`, which is there; with an
+iterator that yields it would call the source anew at every pass.
+**Not settled by any sentence of today: the head line itself** (the order of the item and the source, the word `in`,
+whether the item is a bare name or a declaration). One question to the author, with his old form as the default.

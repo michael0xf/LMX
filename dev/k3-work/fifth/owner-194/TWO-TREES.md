@@ -57,3 +57,10 @@ From the root that step gives 0. So the path and the pointer of this l1 disagree
   So these texts read something above S through the lent parent. Which names, kernel or program, NOT counted: only seen in passing
   «value» (refused_rows_d). Inference, not checked: a path's own writers (`Records\owner_index_to_ref`, `owner_above_to_ref`) are kernel
   methods and are handed their owner above S.
+
+## With the kernel's base (fable_pc's rule 1), over join200: 72 of 73 named
+A kernel Structure's path under sys.translate starts at `Thread\item_to_ref_lmx\graph(Thread\ref_lmx\current())` (the stand-in for
+the kernel's root); «kernel» = its cell under the root is among the first `kernel_end`. refused_rows_a…g, translate_asked,
+owner_lent, owner_given PASS. Red: sljit_int (TCC, «pointer from integer»; opus names it red in join200 itself; not re-run here
+without my files). The paths seen under translation (a probe at every path written, not only above S): kernel holders Records,
+Thread, Types, Arena, Arrays, Names, …; a PROGRAM place above S refused only in owner_lent (calc of Outer). No third kind seen.

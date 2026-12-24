@@ -1161,6 +1161,9 @@ immutable:
                         return: 2
                     Memory\address\free(c_name)
                     number := number + 1U
+                # the keys of the calls of C follow the names, each line begins with `!`
+                if: state\c_keys != 0 && state\c_keys\used != 0U && LowerOut\text_bytes_count_to_int\add(names state\c_keys\bytes state\c_keys\used) != 0
+                    return: 2
                 return: 0
         ---
         state_sinks_to_int:

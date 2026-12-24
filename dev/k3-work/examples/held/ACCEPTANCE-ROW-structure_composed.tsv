@@ -1,1 +1,0 @@
-structure_composed	structure_composed.lm2	StructureComposed\run	0	a Structure whose body is copy(@S) shares the records of S, one whose body is merge(@M @V) has its own copies with the later field of a name (:3088, :3109)

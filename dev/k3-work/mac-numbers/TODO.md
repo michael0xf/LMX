@@ -40,5 +40,8 @@ Library: mac-haiku's wrappers in dev/k3-work/mac-haiku/decimal-library/, to lay 
 The C sources of a library are taken by the build: coder's (opus).
 
 coder, 23 December (dev/k3-work/coder, fe06f132d; on main in lmx-dev by opus): decimal is one translation unit, a module writes
-`include: "<lmx_decquad.c>"` (beside the library; decContext.c and decQuad.c in it), `.sources` is not needed; -I of decnumber is the
+`include: "<lmx_decquad.c>"` (beside the library; decContext.c and decQuad.c in it) — DONE for the library tests, `.sources` is not needed; -I of decnumber is the
 caller's. When it is in lmx-dev: the library and its tests take that include and drop their `.sources`.
+
+opus, after j161: steps 1 and 2 are in main. Now step 3, then 6, then the rows (+ - * / and comparisons of two decimals answering a
+library method, int to decimal and back, ** for decimal): one hash a step, cases as rows, calls on main before and after each step.

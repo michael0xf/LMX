@@ -37,6 +37,8 @@ if [ "$told" != 0 ]; then
     exit 1
 fi
 lmx_target seed/linux/lmx.build
+# a program that takes decNumber by `include: "<lmx_decquad.c>"` finds its headers here, as the acceptance gives them
+[ -d "$LMX_LIBRARIES/decnumber" ] && CFLAGS="$CFLAGS -I$LMX_LIBRARIES/decnumber"
 grep -q '\.sources=' "$R/product/lmx.build" 2> /dev/null && lmx_target "$R/product/lmx.build"
 "$TCC" $CFLAGS -o "$R/product/probe" "$R/product/lmx.c" $LMX_CSOURCES $LIBS > "$R/compile.out" 2>&1 ||
     { say "$MODULE: translated; TinyCC: $(head -n 2 "$R/compile.out" | sed "s#$R/product/##")"; exit 1; }

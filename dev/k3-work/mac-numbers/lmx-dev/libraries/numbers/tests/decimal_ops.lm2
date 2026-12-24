@@ -2,6 +2,7 @@ include: "<stddef.h>"
 include: "<string.h>"
 include: "<decContext.h>"
 include: "<decQuad.h>"
+include: "<lmx_decquad.c>"
 
 # The library's operations of `decimal`, by direct calls: the values are known beforehand.
 # Check 1 is the one that stood here: 0.10 + 0.20 is 0.30. Then the checks through the wrappers of the model, each with a value

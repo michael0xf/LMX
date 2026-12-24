@@ -1,3 +1,0 @@
-# the C files of decNumber that the case needs, from the folder of the libraries
-decnumber/decContext.c
-decnumber/decQuad.c

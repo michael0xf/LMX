@@ -2,6 +2,7 @@ include: "<stddef.h>"
 include: "<string.h>"
 include: "<decContext.h>"
 include: "<decQuad.h>"
+include: "<lmx_decquad.c>"
 
 # the VALUES of decimal (IEEE 754 decimal128, decNumber's decQuad), by direct calls of the C functions (mac-haiku, 23 December 2026,
 # for mac-numbers): ten checks, with the values known beforehand. A value is compared as text: decQuadToString writes it, and c.strcmp

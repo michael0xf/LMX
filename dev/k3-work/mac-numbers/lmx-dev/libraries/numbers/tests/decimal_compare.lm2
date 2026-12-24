@@ -4,6 +4,7 @@ include: "<stdlib.h>"
 include: "<string.h>"
 include: "<decContext.h>"
 include: "<decQuad.h>"
+include: "<lmx_decquad.c>"
 
 # the rest of the VALUES of decimal (mac-haiku, 23 December 2026, for mac-numbers): decQuadCompare with its result read as text; the
 # same value in double (u + v with the places u = 0.1 and v = 0.2 is not 0.3); decQuadToInt32 with c.DEC_ROUND_DOWN; the two ways between decimal and double,

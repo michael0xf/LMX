@@ -45,3 +45,5 @@ caller's. When it is in lmx-dev: the library and its tests take that include and
 
 opus, after j161: steps 1 and 2 are in main. Now step 3, then 6, then the rows (+ - * / and comparisons of two decimals answering a
 library method, int to decimal and back, ** for decimal): one hash a step, cases as rows, calls on main before and after each step.
+
+Step 3 shared (20dd1c4af). Next step 6.

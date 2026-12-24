@@ -135,3 +135,27 @@ path, use `(S\p)@`; to address its place, use `@(S\p)`.» The book's own pointer
 `@(Priorities\lookup)`, `@(Steps\throws)`. So the Writer prints `@S` for a path of one step and `@(Root\B)` for
 several; an element as the book has it, `@xs[1]`, and inside a path `@(Root\xs[1])`. Case 2 above is corrected.
 A cell that holds another's Structure is a mention and has no `@`: `Root\B`.
+
+## The record of a variable of TYPE `lmx` (23 Dec, late; on mac-opus's question; D; nothing run)
+
+mac-opus read 11.1 as «the slot of the field holds the address of the target itself, and no record is made», for
+this reason: in the kernel the description `lmx` IS the description of a Structure, so a record `{lmx address}`
+would begin with the word that heads every Structure, and a walk would take the address for a parent.
+**The reason is a fault of the kernel, and the reading does not follow.** The book, 11.1: «A variable of type `lmx`
+is a typed pointer … It has a place of its own» and «In the `{type value}` record of such a variable, `type`
+refers to the `lmx` description and `value` holds the target address». The author, 23 December: «Тип "lmx"
+переменная это вообще просто типизированный указатель»; «Он означает указатель на любую структуру -- то что
+просто через "@" не записать». So `lmx` is a POINTER TYPE whose target is «any Structure», and its description
+belongs to the pointer family, with the description of a Structure as its target. Today
+`types.lm2:383` puts the spelling on the Structure's own description: `spelled_description\put("lmx"
+roots\structure)`. That one line is the conflation.
+With `lmx` described as a pointer:
+- `worker :lmx 0` is the record `{lmx 0}` by the rule that makes `{@Model 0}` (`builder.lm2:196`); nothing of its
+  own. An empty place is the null pointer, told from an absent field as for every pointer. The TYPE stays in the
+  record after `Held\worker := 0`.
+- A walk meets a record of the pointer family and never a Structure's header.
+- A target that stands in another arena (a Thread's) is a terminal for the copier and the collector of this arena:
+  the book, 15.7.1: «Another Message's reference to a retained branch is an external terminal for its collector;
+  ownership stays with the branch's owner.» And for `sys.toLmx` it is a target with no path in what is saved.
+The mend changes what the kernel's own places of TYPE `lmx` are described by, so its proof is the kernel's C byte
+for byte; who takes it is Opus's. Until then `worker :@ 0` holds a Thread between turns.

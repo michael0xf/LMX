@@ -46,6 +46,8 @@ immutable:
             logical_or :int 18
             complement :int 19
             negation :int 20
+            # `**` with an int exponent (the author, 23 December: an operator takes the TYPE of its expression)
+            power :int 21
         ---
         arena_name_to_int:
             arena :@KernelArena
@@ -61,6 +63,8 @@ immutable:
                     return: Static\operators\subtract
                 if: Printer\arena_name_word\equals(arena name "*") != 0
                     return: Static\operators\multiply
+                if: Printer\arena_name_word\equals(arena name "**") != 0
+                    return: Static\operators\power
                 if: Printer\arena_name_word\equals(arena name "/") != 0
                     return: Static\operators\divide
                 if: Printer\arena_name_word\equals(arena name "%") != 0
@@ -418,6 +422,33 @@ immutable:
                 outcome :int sum()
                 right\negative := kept
                 return: outcome
+            # x ** n, n an integer: the product of n factors by squaring; a negative n is 1 / x ** -n as C divides integers (0 but for x of magnitude 1), and nought to it has no value
+            raised:
+                result\negative := 0
+                result\magnitude := 1ULL
+                size_t: odd := (cast: (size_t) (right\magnitude & 1ULL))
+                if: right\negative != 0 && right\magnitude != 0ULL
+                    if: left\magnitude = 0ULL
+                        return: 1
+                    if: left\magnitude != 1ULL
+                        result\magnitude := 0ULL
+                    result\negative := (cast: (int) (left\negative != 0 && odd != 0U && left\magnitude = 1ULL))
+                    return: 0
+                ulonglong:
+                    count := right\magnitude
+                    factor := left\magnitude
+                while: count != 0ULL
+                    if: (count & 1ULL) != 0ULL
+                        if: factor != 0ULL && result\magnitude > (cast: (ulonglong) -1) / factor
+                            return: 1
+                        result\magnitude := result\magnitude * factor
+                    count := count >> 1U
+                    if: count != 0ULL
+                        if: factor != 0ULL && factor > (cast: (ulonglong) -1) / factor
+                            return: 1
+                        factor := factor * factor
+                result\negative := (cast: (int) (left\negative != 0 && odd != 0U && result\magnitude != 0ULL))
+                return: 0
             product:
                 result\negative := 0
                 result\magnitude := 0ULL
@@ -723,7 +754,7 @@ immutable:
                 if: one = 0 || other = 0
                     return: result\state
                 made :@KernelLmx Types\arena_to_ref_lmx\integer(arena)
-                if: code = Static\operators\shift_left || code = Static\operators\shift_right
+                if: code = Static\operators\shift_left || code = Static\operators\shift_right || code = Static\operators\power
                     made := Static\arena_type_to_ref_lmx\promoted(arena one)
                 if: code = Static\operators\add || code = Static\operators\subtract || code = Static\operators\multiply || code = Static\operators\divide || code = Static\operators\remainder || code = Static\operators\bit_and || code = Static\operators\bit_xor || code = Static\operators\bit_or
                     made := Static\arena_left_right_to_ref_lmx\arithmetic(arena one other)
@@ -795,6 +826,8 @@ immutable:
                     overflow := Static\left_right_result_to_int\difference(left right result)
                 if: code = Static\operators\multiply
                     overflow := Static\left_right_result_to_int\product(left right result)
+                if: code = Static\operators\power
+                    overflow := Static\left_right_result_to_int\raised(left right result)
                 if: code = Static\operators\divide
                     overflow := Static\left_right_result_to_int\quotient(left right result)
                 if: code = Static\operators\remainder
@@ -887,6 +920,25 @@ immutable:
                     joined := one - other
                 if: code = Static\operators\multiply
                     joined := one * other
+                if: code = Static\operators\power
+                    # the exponent is an int (Operations typed): the product of its magnitude, and for a negative one 1 divided by that in the TYPE, as the library does it when run
+                    joined := (cast: (ulonglong) 1)
+                    ulonglong:
+                        count := right\magnitude
+                        factor := one
+                    while: count != (cast: (ulonglong) 0)
+                        if: (count & (cast: (ulonglong) 1)) != (cast: (ulonglong) 0)
+                            joined := joined * factor
+                        factor := factor * factor
+                        count := count >> 1U
+                    if: right\negative != 0 && right\magnitude != 0ULL
+                        divided :ulonglong Static\arena_type_bits_to_ulonglong\extended(arena result\type joined)
+                        if: divided = (cast: (ulonglong) 0)
+                            result\state := Static\states\undefined
+                            return: result\state
+                        joined := (cast: (ulonglong) (divided = (cast: (ulonglong) 1)))
+                        if: divided = (cast: (ulonglong) -1) && Types\item_to_ref_lmx\numeric(result\type) = Types\arena_to_ref_lmx\signed_class(arena)
+                            joined := (cast: (ulonglong) -1)
                 if: code = Static\operators\bit_and
                     joined := one & other
                 if: code = Static\operators\bit_xor

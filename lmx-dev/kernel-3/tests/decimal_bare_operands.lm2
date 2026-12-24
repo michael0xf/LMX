@@ -1,0 +1,46 @@
+include: "<stddef.h>"
+include: "<decContext.h>"
+include: "<decQuad.h>"
+include: "<string.h>"
+
+# a number as written beside a decimal is a decimal of its own spelling, on both sides of every sign (kernel/numbers.lm2, row 4; packages: numbers)
+DecimalBareOperands:
+    is:
+        value :decimal
+        wanted :@char
+        return: int
+        run:
+            text :[64]char
+            c.decQuadToString((cast: (@c.decQuad) @value) @text[0])
+            return: (cast: (int) (c.strcmp(@text[0] wanted) = 0))
+    return: int
+    run:
+        half :decimal 0.5
+        if: half != 0.5 || 0.5 != half || half = 1e-3 || 1e-3 = half
+            return: 1
+        if: !(0.4 < half && half < 0.6 && 1 > half && half >= 0.5 && 0.5 <= half && half > 1e-3 && -0.5 < half)
+            return: 2
+        s :decimal half + 0.25
+        t :decimal 2.5e-1 * half
+        u :decimal 10 - half
+        v :decimal half / 4
+        if: !DecimalBareOperands\is\run(s "0.75") || !DecimalBareOperands\is\run(t "0.125") || !DecimalBareOperands\is\run(u "9.5") || !DecimalBareOperands\is\run(v "0.125")
+            return: 3
+        big :decimal half + 12345678901234567890
+        if: !DecimalBareOperands\is\run(big "12345678901234567890.5")
+            return: 4
+        n :decimal (0.25) + half
+        m :decimal -0.25 + half
+        if: !DecimalBareOperands\is\run(n "0.75") || !DecimalBareOperands\is\run(m "0.25")
+            return: 5
+        w :decimal half
+        w += 0.25
+        w *= 2
+        w -= 1e-3
+        w /= 0.5
+        if: !DecimalBareOperands\is\run(w "2.998")
+            return: 6
+        x :double 0.5
+        if: x != 0.5 || x + 1 != 1.5
+            return: 7
+        return: 0

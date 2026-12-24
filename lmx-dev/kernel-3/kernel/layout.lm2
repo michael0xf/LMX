@@ -198,6 +198,10 @@ immutable:
             # what was read of the input and not yet given out: a block of 4096 bytes, from `from` to `held`
             block :@char
             from :size_t, held :size_t
+            # the name of the document that runs, or whose handler runs, 0 between them; 1 once a post of it waits for a value that the door gives out; how often `Door.tell` has told since
+            title :@KernelLmx
+            later :int
+            told :int
         # a `post:` that waits for the outcome of its call (kernel/exchange.lm2)
         ExchangeWait:
             next :@ExchangeWait
@@ -221,6 +225,9 @@ immutable:
             ahead :size_t
             # 1 since the boundary of the turn that made it: its letter has left
             sent :int
+            # the name of the document of an agent whose post it is, on the heap; 0 for a post of the program; and 1 where its answer is `Door.tell`: its outcome is given out by the door (kernel/door.lm2)
+            document :@char
+            door :int
         # a letter that leaves at the end of the turn, if the turn ends well (LMX_semantics 15.8.2), with the arena it stands in
         ExchangeLeaving:
             next :@ExchangeLeaving
@@ -282,6 +289,10 @@ immutable:
             # the collector jumps it, so that its work does not grow with the kernel. 0: none (kernel/stub.lm2 program_to_ref_lmx read)
             rows_sealed :@
             rows_older :@
+            # the tables over the name relation as the kernel's read left it, by address and by spelling: in the sealed chain, never written, never dropped; a table made
+            # later holds the program's rows alone and has one of them `under` it
+            kernel_names :@
+            kernel_spellings :@
             # the allocations the arena has served, a join that brought chunks among them; and, after a walk of the collector that ended well, that number and one:
             # while the two agree, nothing stands in the arena that the walk has not judged, and `collect` walks nothing (0: never walked)
             allocated :size_t
@@ -339,6 +350,8 @@ immutable:
         KernelNameIndex:
             slots :@@
             count :size_t, mask :size_t
+            # the table asked where this one does not hold the key: the kernel's, built once in the sealed chain; 0 where there is none
+            kernel_table :@
         KernelTypeIndex:
             heads :@size_t
             links :@size_t
@@ -966,6 +979,8 @@ immutable:
             common :@KernelLmx, other :@KernelLmx
         WalkState:
             arena :@KernelArena
+            # 1 while the `until:` of a whole body writes the statements of that body
+            looping :int
             # 1 while the working place of a declaration of the root is filled from its cell
             root_cell :int
             # the names of the declarations of the root that the method being written names, each closed by `|`

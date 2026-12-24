@@ -1,0 +1,24 @@
+include: "<stddef.h>"
+
+# `**` with a floating exponent is C's pow in the floating TYPE of the two (packages: numbers; libm)
+PowerReal:
+    return: int
+    run:
+        d :double 2.0
+        e :double d ** 0.5
+        if: e * e < 1.999999999 || e * e > 2.000000001
+            return: 1
+        f :float 4.0F
+        g :float f ** 0.5F
+        if: g != 2.0F
+            return: 2
+        if: 4.0 ** 0.5 != 2.0 || 2 ** 0.5 > 1.5
+            return: 3
+        h :double 16.0
+        h **= 0.25
+        if: h != 2.0
+            return: 4
+        ld :ldouble 9.0L
+        if: ld ** 0.5L != 3.0L
+            return: 5
+        return: 0

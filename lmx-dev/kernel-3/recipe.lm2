@@ -14,7 +14,7 @@ recipe:
     targets:
         default:
             switches: "-pthread -D_GNU_SOURCE -Wimplicit-function-declaration -Werror -DSLJIT_CONFIG_AUTO=1 -DSLJIT_SINGLE_THREADED=1"
-            libraries: "atomic"
+            libraries: "atomic m"
         win:
             # the first Thread of a program has 8 MiB of stack on Linux and macOS and 1 MiB on Windows by itself: here it is given as much
             switches: "-Wimplicit-function-declaration -Werror -Wl,-stack=8388608 -DSLJIT_CONFIG_AUTO=1 -DSLJIT_SINGLE_THREADED=1"

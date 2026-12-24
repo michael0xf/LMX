@@ -1,0 +1,70 @@
+# DOCUMENTS OF AN AGENT AT THE BOUNDARY OF THE ROOT'S TURN (dev/k3-work/texts/door/SECOND-SLICE.md; html/LMX_semantics 15.5.1, 15.15.4), with no lane and no real input: the case lays them in the queue. The program has no line for the door. Each has a turn
+# of its own; a post whose answer is `Door.tell` waits for the door, and its wait is closed by the reply; a post with no answer, of the document or of the program that it calls, wants none
+DoorTurns:
+    import: @layout
+    Box:
+        turns :int 0
+        first :int 0
+        second :int 0
+        served :int 0
+    ask:
+        x :int
+        return: int
+        of:
+            DoorTurns\Box\served := DoorTurns\Box\served + x
+            return: DoorTurns\Box\served
+    program:
+        posts:
+            me :@KernelLmx Thread\ref_lmx\current()
+            post:
+                ask:
+                    me\DoorTurns\ask\of(100)
+    prepared:
+        arena :@KernelArena
+        text :@char
+        return: int
+        queue:
+            input :@DoorInput (cast: (@DoorInput) Memory\count_size\allocate(1U sizeof(DoorInput)))
+            empty :@DoorDocument (cast: (@DoorDocument) Memory\count_size\allocate(1U sizeof(DoorDocument)))
+            block :@char (cast: (@char) Memory\count_size\allocate(4096U 1U))
+            count :size_t Memory\text\measure(text)
+            if: input = 0 || empty = 0 || block = 0 || count > 4096U
+                return: 1
+            Memory\destination_source_count\copy(block text count)
+            input\first := empty
+            input\last := empty
+            input\block := block
+            input\held := count
+            while: input\from < input\held
+                size :size_t 0U
+                line :@char Door\input_out_to_ref_char\line(input @size)
+                if: line = 0 || Door\input_line_count_to_int\taken(input line size) != 0
+                    return: 1
+                Memory\address\free(line)
+            arena\door := input
+            return: 0
+    ---
+    return: int
+    turn:
+        me :@KernelLmx Thread\ref_lmx\current()
+        arena :@KernelArena Thread\item_to_ref_KernelArena\arena(me)
+        DoorTurns\Box\turns := DoorTurns\Box\turns + 1
+        if: DoorTurns\Box\turns = 1
+            if: DoorTurns\prepared\queue(arena "one:\n    run:\n        DoorTurns\\Box\\first := DoorTurns\\Box\\turns\nend: one\ntwo:\n    run:\n        DoorTurns\\Box\\second := DoorTurns\\Box\\turns\nend: two\nasks:\n    run:\n        asked :@ Thread\\ref_lmx\\current()\n        post:\n            ask:\n                asked\\DoorTurns\\ask\\of(7)\n            answer:\n                Door.tell\nend: asks\ncalls:\n    run:\n        DoorTurns\\program\\posts()\nend: calls\n") != 0
+                return: 1
+        if: DoorTurns\Box\turns < 40
+            sys.endturn()
+        # one document a turn, the CODE of the program between them
+        if: DoorTurns\Box\first != 1 || DoorTurns\Box\second != 2
+            return: 2
+        if: DoorTurns\Box\served != 107
+            return: 3
+        if: arena\waits != 0
+            return: 4
+        input :@DoorInput (cast: (@DoorInput) arena\door)
+        arena\door := 0
+        Memory\address\free(input\first)
+        Memory\address\free(input\block)
+        Memory\address\free(input)
+        return: 0
+end: DoorTurns

@@ -1489,6 +1489,18 @@ immutable:
                 while: at < length(holder)
                     if: Unit\state_slot_to_int\declared(state slots + at) != 0
                         held[count] := slots[at]
+                        # a pointer to a Model names a node outside this piece, which the Writer cannot write: the piece shows the null pointer of that TYPE (the header
+                        # is made of the declarations; the value is read from the graph at run)
+                        if: Printer\arena_place\field(arena slots + at) = Printer\field\record
+                            pointed :@byte Printer\arena_slot_to_ref_byte\recorded(arena slots + at)
+                            if: Printer\arena_value_to_int\written(arena pointed) != 0 && Walk\state_model_to_ref_lmx\of_type(state Records\value\type_of(pointed) 0) != 0
+                                nothing :@ 0
+                                empty :@byte Records\arena_description_source\write(arena Records\value\type_of(pointed) (cast: (@) @nothing))
+                                if: empty = 0
+                                    return: 0
+                                held[count] := (cast: (@) empty)
+                                if: Names\arena_slot_record\rename(arena held + count Names\arena_slot\lookup(arena slots + at)) != 0
+                                    return: 0
                         count := count + 1U
                     at := at + 1U
                 return: Writer\arena_structure\text(arena temp)

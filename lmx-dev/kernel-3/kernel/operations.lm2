@@ -203,6 +203,14 @@ immutable:
                     if: Walk\arena_type_to_int\number(arena left) = 0 && Types\arena_type_to_int\decimal_cell(arena left) = 0
                         answer\rule := "the base of ** is a number"
                         return: 1
+                    # a floating exponent: C's pow in the floating TYPE of the two
+                    if: Walk\arena_type_to_int\number(arena right) != 0 && Walk\arena_type_to_int\integral(arena right) = 0 && Types\arena_type_to_int\decimal_cell(arena right) = 0
+                        if: Types\arena_type_to_int\decimal_cell(arena left) != 0
+                            answer\rule := "a power of a decimal with a fractional exponent"
+                            return: 2
+                        answer\rule := "** with a floating exponent is C's pow in the floating TYPE of the two"
+                        answer\result := Static\arena_left_right_to_ref_lmx\arithmetic(arena Walk\arena_type_to_ref_lmx\promoted(arena left) Walk\arena_type_to_ref_lmx\promoted(arena right))
+                        return: 0
                     if: Walk\arena_type_to_int\number(arena right) = 0 || Walk\arena_type_to_ref_lmx\promoted(arena right) != Types\arena_to_ref_lmx\integer(arena)
                         answer\rule := "a power with an exponent that is no int"
                         return: 2
@@ -216,6 +224,14 @@ immutable:
                 if: kind = Operations\kinds\arithmetic || kind = Operations\kinds\bitwise || kind = Operations\kinds\comparison
                     answer\common := CommonTable\arena_left_right_to_ref_lmx\find(arena left right)
                 if: Walk\lmx_text_to_int\among(name ":=") = 0 && (Types\arena_type_to_int\decimal_cell(arena left) != 0 || Types\arena_type_to_int\decimal_cell(arena right) != 0)
+                    # `**=` of a decimal place by an int exponent
+                    if: kind = Operations\kinds\assignment && Walk\lmx_text_to_int\among(name "**=") != 0
+                        if: Types\arena_type_to_int\decimal_cell(arena left) != 0 && right != 0 && Walk\arena_type_to_int\number(arena right) != 0 && Walk\arena_type_to_ref_lmx\promoted(arena right) = Types\arena_to_ref_lmx\integer(arena)
+                            answer\rule := "an assignment is what its left side is"
+                            answer\result := left
+                            return: 0
+                        answer\rule := "a power with an exponent that is no int"
+                        return: 2
                     # `+= -= *= /=` of a decimal place by a decimal or an int (the same table): the walk writes the library's method over the place's address
                     if: kind = Operations\kinds\assignment && Walk\lmx_text_to_int\among(name "+= -= *= /=") != 0
                         if: Types\arena_type_to_int\decimal_cell(arena left) = 0

@@ -1,9 +1,10 @@
 include: "<stddef.h>"
 
-# an exponent that is no int is not written yet: refused by name
+# an exponent that is no int nor floating is not written yet: a decimal exponent
 PowerExponentRefused:
     return: int
     run:
         d :double 4.0
-        e :double d ** 0.5
+        x :decimal 0
+        e :double d ** x
         return: 0

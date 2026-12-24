@@ -140,6 +140,7 @@ immutable:
                 table :@KernelNameIndex Names\arena_slots_to_ref_name_index\create_pairs(arena Names\size_t_to_size_t\room(rows))
                 if: table = 0
                     return: 1
+                table\kernel_table := arena\kernel_names
                 (roots\names_index)@ := (cast: (@) table)
                 return: 0
         ---
@@ -393,6 +394,23 @@ immutable:
                     i := i + 1U
                 return: found ^ (found >> 15U)
         ---
+        # the rows of the relation that are not the kernel's sealed segment: what a table made now is to hold
+        program_to_size_t:
+            arena :@KernelArena
+            return: size_t
+            rows:
+                roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
+                total :size_t 0U
+                row :@KernelLmx (cast: (@KernelLmx) (roots\names)@)
+                while: row != 0
+                    if: (cast: (@) row) = arena\rows_sealed
+                        row := (cast: (@KernelLmx) arena\rows_older)
+                        continue
+                    total := total + 1U
+                    fields :@KernelAssociationFields (cast: (@KernelAssociationFields) row\storage)
+                    row := (cast: (@KernelLmx) (fields\next)@)
+                return: total
+        ---
         head_to_size_t:
             head :@@
             return: size_t
@@ -439,6 +457,7 @@ immutable:
                 Memory\destination_value_count\fill(index\slots, 0, slots * sizeof(@))
                 index\count := 0U
                 index\mask := slots - 1U
+                index\kernel_table := 0
                 return: index
             # a table of slot pairs for the address table: the key and the row of a slot one after the other in one array (two words a slot), all empty; 0 where there is no memory
             create_pairs:
@@ -451,6 +470,7 @@ immutable:
                 Memory\destination_value_count\fill(index\slots, 0, 2U * slots * sizeof(@))
                 index\count := 0U
                 index\mask := slots - 1U
+                index\kernel_table := 0
                 return: index
         ---
         name_index_row:
@@ -511,16 +531,21 @@ immutable:
             return: @KernelLmx
             # the row of that key in the table, 0 where there is none
             find:
-                at :size_t (Names\address_to_size_t\hash(address) & index\mask)
-                tries :size_t 0U
-                while: tries <= index\mask
-                    held :@KernelLmx (cast: (@KernelLmx) index\slots[2U * at + 1U])
-                    if: held = 0
-                        return: 0
-                    if: index\slots[2U * at] = address
-                        return: held
-                    at := (at + 1U) & index\mask
-                    tries := tries + 1U
+                table :@KernelNameIndex index
+                hashed :size_t Names\address_to_size_t\hash(address)
+                while: table != 0
+                    at :size_t (hashed & table\mask)
+                    tries :size_t 0U
+                    while: tries <= table\mask
+                        held :@KernelLmx (cast: (@KernelLmx) table\slots[2U * at + 1U])
+                        if: held = 0
+                            tries := table\mask
+                        else:
+                            if: table\slots[2U * at] = address
+                                return: held
+                            at := (at + 1U) & table\mask
+                        tries := tries + 1U
+                    table := (cast: (@KernelNameIndex) table\kernel_table)
                 return: 0
         ---
         name_index_text:
@@ -530,16 +555,21 @@ immutable:
             return: @KernelLmx
             # the spelling of that text in the table, 0 where there is none
             find:
-                at :size_t (Names\text_count_to_size_t\hash(bytes count) & index\mask)
-                tries :size_t 0U
-                while: tries <= index\mask
-                    held :@KernelLmx (cast: (@KernelLmx) index\slots[at])
-                    if: held = 0
-                        return: 0
-                    if: length(held) = count && (count = 0U || Memory\left_right_count\compare(held\storage bytes count) = 0)
-                        return: held
-                    at := (at + 1U) & index\mask
-                    tries := tries + 1U
+                table :@KernelNameIndex index
+                hashed :size_t Names\text_count_to_size_t\hash(bytes count)
+                while: table != 0
+                    at :size_t (hashed & table\mask)
+                    tries :size_t 0U
+                    while: tries <= table\mask
+                        held :@KernelLmx (cast: (@KernelLmx) table\slots[at])
+                        if: held = 0
+                            tries := table\mask
+                        else:
+                            if: length(held) = count && (count = 0U || Memory\left_right_count\compare(held\storage bytes count) = 0)
+                                return: held
+                            at := (at + 1U) & table\mask
+                        tries := tries + 1U
+                    table := (cast: (@KernelNameIndex) table\kernel_table)
                 return: 0
         ---
         arena_to_ref_name_index:
@@ -552,11 +582,16 @@ immutable:
                 table :@KernelNameIndex (cast: (@KernelNameIndex) (roots\names_index)@)
                 if: table != 0
                     return: table
-                table := Names\arena_slots_to_ref_name_index\create_pairs(arena Names\size_t_to_size_t\room(Names\head_to_size_t\rows(roots\names)))
+                table := Names\arena_slots_to_ref_name_index\create_pairs(arena Names\size_t_to_size_t\room(Names\program_to_size_t\rows(arena)))
                 if: table = 0
                     return: 0
+                table\kernel_table := arena\kernel_names
                 row :@KernelLmx (cast: (@KernelLmx) (roots\names)@)
                 while: row != 0
+                    # the kernel's rows are one segment of the chain, and their table is under this one
+                    if: (cast: (@) row) = arena\rows_sealed
+                        row := (cast: (@KernelLmx) arena\rows_older)
+                        continue
                     if: Names\name_index_row\put_address(arena table row) != 0
                         return: 0
                     fields :@KernelAssociationFields (cast: (@KernelAssociationFields) row\storage)
@@ -569,11 +604,16 @@ immutable:
                 table :@KernelNameIndex (cast: (@KernelNameIndex) (roots\spellings_index)@)
                 if: table != 0
                     return: table
-                table := Names\arena_slots_to_ref_name_index\create(arena Names\size_t_to_size_t\room(Names\head_to_size_t\rows(roots\names)))
+                table := Names\arena_slots_to_ref_name_index\create(arena Names\size_t_to_size_t\room(Names\program_to_size_t\rows(arena)))
                 if: table = 0
                     return: 0
+                table\kernel_table := arena\kernel_spellings
                 row :@KernelLmx (cast: (@KernelLmx) (roots\names)@)
                 while: row != 0
+                    # the kernel's rows are one segment of the chain, and their table is under this one
+                    if: (cast: (@) row) = arena\rows_sealed
+                        row := (cast: (@KernelLmx) arena\rows_older)
+                        continue
                     if: Names\name_index_row\put_spelling(arena table row) != 0
                         return: 0
                     fields :@KernelAssociationFields (cast: (@KernelAssociationFields) row\storage)

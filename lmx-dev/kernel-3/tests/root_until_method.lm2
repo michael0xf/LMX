@@ -1,0 +1,13 @@
+# a method whose body ends in `until:` is that loop (LMX_semantics :1618)
+RootLoop:
+    import: @layout
+    return: int
+    total :int 0
+    Loop:
+        RootLoop\total := RootLoop\total + 1
+        until: RootLoop\total >= 3
+    run:
+        Loop()
+        if: RootLoop\total != 3
+            return: 1
+        return: 0

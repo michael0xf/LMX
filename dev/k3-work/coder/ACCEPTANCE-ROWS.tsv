@@ -60,3 +60,4 @@ root_group_swap	root_group_swap.lm2	GroupReturnC\run	0	a group returned by a cal
 root_group_count	root_group_count.lm2	GroupReturnB\run	refused:11	a group returned by a call, assigned to a group
 root_group_twice	root_group_twice.lm2	GroupReturnD\run	refused:15	an operation whose operands only a conversion joins, not written yet
 root_group_next	root_group_next.lm2	GroupReturnE\run	refused:15	an operation whose operands only a conversion joins, not written yet
+root_book_p_e099	root_book_p_e099.lm2	P_E099_NOTHROWS\run	0	example 99 without throws: a group of three elements returned (book :1857)

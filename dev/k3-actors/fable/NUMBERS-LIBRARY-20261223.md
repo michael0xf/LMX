@@ -275,3 +275,23 @@ system (`tool.lm2:659-683`). The library needs «the tool's own, and these besid
   that one boundary.
 - The same form serves a test that is kernel code built as a component (KERNEL-NAMES-AND-PROGRAM-NAMES).
 The places that write recipes write the line once each, from one list.
+
+## Corrected: the form is a line of its own, `packages:` (23 Dec, late; mac-numbers' fact, Opus's objection)
+
+The section above is WRONG in its test and is withdrawn. I wrote «a recipe that has `program:` is a program for the
+tool's own system». The fact (mac-numbers, Opus): since j154 the LONG way writes `components: kernel` AND
+`program: test` (`tools/lmx_dev/prepare_case.sh:56-57` and three more scripts): there `program:` marks where the
+system ends in a build from nothing. I had read a stale copy of the script. Three things must be sayable: a system
+from nothing with a program; the tool's own system with a program; the tool's own system and more, with a program.
+**Taken (mac-numbers' form): `components:` and `program:` mean what they mean today, and one line is added.**
+- The line names folders that are read into the SYSTEM's root before the program, **in both ways**: in the long
+  way after the `components`, in the short way onto the tool's own graph. They are counted on the system's side of
+  the boundary. They are looked for in the folder of the components. A folder that is not there, or a name that
+  stands twice, is refused in the ordinary words.
+- Its word: **`packages:`** (D). The grammar calls exactly this a kernel package (:1087), and `libraries:` is taken
+  already, inside the rows of `targets`, for the C libraries of the linker.
+- Not taken: telling the tool's own system from a system from nothing by what the named folders happen to bring
+  (the module that holds `Stub`). It is a rule that hangs on one name, and it would have to be answered before the
+  text is read into a root. The recipe says it instead (15.3.1: «an expressed reference, configuration»).
+What I said of a kernel test built as a component «by the same form» was said too quickly: a test is one file whose
+own code is the entry, not a folder. That stays open with Opus and coder.

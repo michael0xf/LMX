@@ -193,3 +193,42 @@ What the program uncovered instead is larger: 96 names of the kernel are taken f
 The book's sentence that this breaks, html/LMX_grammar.en.md :1087-1089: «Every kernel package separates its first
 field with one dot and later steps with `\`: `math.cephes\sqrt`, `sys.c\layout` …» and «An ordinary user Structure
 with the same name retains its own paths, such as `net\layers`.»
+
+## What a letter carries, and `undelivered` (23 Dec, late; on mac-opus's questions; D where marked; nothing run)
+
+**A. What a letter carries.** The ground: 15.4 «A Message owns an isolated graph»; 15.6 «Every Message owns one
+logical arena of mutable data»; 15.8.1 the storage of a letter joins the recipient's arena; 15.8.2 «To mutate one
+value safely, send its owner the complete operation»; 15.11.1 «formed actuals». So a letter carries VALUES, copied
+when the post is formed into the letter's own arena. The same for the result that comes back.
+1. An Array (`[]int`, `[]char`, a text as written): its elements with its length; the input gets an Array of its
+   own. Right.
+2. A Structure (`@S`, an `lmx`): a deep copy with one map and a zero parent, as `merge` copies (14.3.3) and as
+   `sys.thread` copies its Structure; the recipient gets the address of ITS copy. A branch that is both
+   `independent` and `immutable` keeps its reference (15.7.1), which the copier has already.
+3. `:@char` from a variable: no case of its own. It is a pointer, see 5. A text as written is an Array of its
+   characters and goes by 1, whatever the TYPE of the input; the recipient binds it by its ordinary conversion.
+4. A Thread: the one address that goes as it is. It is an addressee: 15.8 «Admitted local Message operations use
+   physical memory addresses»; «An explicitly supplied delivery service resolves an address». That it may be stale
+   is the delivery's to find, as `undelivered`.
+5. Any other pointer: refused at translation, as a rule and not as «not written yet»: an address of one arena is
+   nothing in another.
+
+**B. `undelivered`.**
+- **Which events.** 15.11: it handles «refusal to deliver an original request before execution». So both: no way
+  to the Thread, or the Thread ended; and a request the recipient refuses at its check before it runs anything
+  (15.10): no such method, actuals that do not fit.
+- **A method that ran and whose value no letter carries** is not `undelivered`: 15.11.2 «An already computed answer
+  cannot reach one destination | That answer delivery's rules apply; the source call does not become an undelivered
+  request.» And it need not arise from a TYPE: the recipient knows the result's TYPE of its method before it runs
+  it, and 15.10 has «the plan retains the selected implementation, arguments and result destinations» after the
+  check. A result that no letter can carry is found at that check, so it is a refusal before execution (D).
+- **Its actuals.** The book: it «gets its original recipient and already formed arguments» (15.11.2); the handler
+  «sees the original formed x/y» (15.11.4); «A no-argument handler is triggered by its exchange event» (15.11.3).
+  D, by the pattern of `answer`: an ordinary call; the recipient the first positional actual, then the formed
+  actuals of the ask as they were written, positional in their order and named by their names; a handler with no
+  input is called without them. **The book has no example and no further word:** whether a handler that takes
+  fewer inputs than the ask had actuals is lawful is not said.
+- **Which method was asked:** no word in the book; nothing is passed for it (D). The handler stands in one `post:`.
+- **The words of a refusal:** not the program's. 15.11.2: «Delivery-state inspection uses the mail API, and
+  diagnostics do not reevaluate original argument expressions». The cause is a state of the wait, to be read by
+  the mail API when that is written; until then a line said, on the asker's side.

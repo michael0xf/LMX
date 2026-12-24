@@ -386,8 +386,6 @@ decimal_input	decimal_input.lm2	NumbersDecimalInput\check\run	0	a decimal as an 
 decimal_result	decimal_result.lm2	NumbersDecimalResult\check\run	0	a decimal as a result, received by a declaration and by :=
 decimal_add	decimal_add.lm2	NumbersDecimalAdd\check\run	0	two decimal inputs and a decimal result: 0.10 + 0.20 is 0.30 by the library
 decimal_sum	decimal_sum.lm2	NumbersDecimalSum\check\run	refused:11	a + b on two decimals without the library in the recipe: refused by its true cause, the method and the way to name it
-type_word_names	type_word_names.lm2	TypeWordNames\run	0	the TYPE words int and decimal as names of members and of branches of case
-refused_local_decimal	refused_local_decimal.lm2	RefusedLocalDecimal\run	refused:15	a local named decimal: local_is_a_word, as a local named int
 array_list_self	array_list_self.lm2	ArrayListSelf\run	0	a list reads the Array it assigns
 sljit_int	sljit_int.lm2	SljitInt\run	0	SLJIT slice 1: a method over int from the graph of its L1, three answers (C, interpreter, SLJIT)
 nested_whole	nested_whole.lm2	NestedWhole\run	0	nested Structures assigned whole by a path
@@ -517,4 +515,21 @@ sizeof_array	sizeof_array.lm2	SizeofArray\run	0	sizeof of an Array is the size o
 sizeof_pointed	sizeof_pointed.lm2	SizeofPointed\run	refused:15	sizeof of a pointer to an Array is refused by name until a pointer to an Array is told apart from the Array
 piece_call	piece_call.lm2	PieceCall\run	0	a call through an input `@:` calls the piece its record holds
 dot_os_member	../programs/dot_os_member.lm2	DotOsMember\run	7	K.member under os:
-root_book_e072	../programs/root_book_e072.lm2	E072\run	refused:15	a path through a pointer field of a root Structure, not written yet
+book_example_103	book_example_103.lm2	E103\run	0	a name that is a word of a TYPE of C: e103: example 103 (LMX_semantics.en.md:2064)
+type_array_element	type_array_element.lm2	TypeArrayElement\run	0	a name that is a word of a TYPE of C: An Array named as a TYPE word (`signed`) is read and written by index in the program that declares it (24 December 2026)
+type_array_formal	type_array_formal.lm2	TypeArrayFormal\run	0	a name that is a word of a TYPE of C: An Array formal named as a TYPE word (`signed`) receives copied elements: the change in the method does not reach the ac
+type_body_reads	type_body_reads.lm2	TypeBodyReads\run	0	a name that is a word of a TYPE of C: A name that C spells as a TYPE (`long`) is read in the body of a method as a place: twice in one expression, in the valu
+type_formal_argument	type_formal_argument.lm2	TypeFormalArgument\run	0	a name that is a word of a TYPE of C: Case B: outer passes its input long to inner as a named actual and adds one to the result
+type_formal_condition	type_formal_condition.lm2	TypeFormalCondition\run	0	a name that is a word of a TYPE of C: Case A: a method of group pick reads its input short in an if line and returns 1 or 0
+type_formal_local	type_formal_local.lm2	TypeFormalLocal\run	0	a name that is a word of a TYPE of C: Case C: a method declares a local value of type int from the input short and returns it
+type_return_and_named	type_return_and_named.lm2	TypeReturnAndNamed\run	0	a name that is a word of a TYPE of C: A local named as a TYPE word (`long`) is returned, and an input named as a TYPE word (`signed`) is given by a named actu
+type_word_places	type_word_places.lm2	TypeWordPlaces\run	0	a name that is a word of a TYPE of C: Names of a program that are words of C which L1 reads as TYPEs (decision of 24 December 2026, html/LMX_grammar :146: a n
+post_actual_fails	post_actual_fails.lm2	PostActualFails\turn	0	an actual of a post that fails: the method's catch takes it, nothing is sent, no wait stays
+post_interpreted	post_interpreted.lm2	PostInterpreted\turn	0	a post: in a method that a letter called: a Thread that was made asks its maker
+linear_grouping	linear_grouping.lm2	LinearGrouping\run	0	linear(...) groups its own level left to right: 20 beside 14, a unary minus, a nested group, outside it the priorities again (e076)
+root_book_e072	../programs/root_book_e072.lm2	E072\run	0	book e072: a path through a pointer field of a Structure of the root
+root_through	../programs/root_through.lm2	RootThrough\run	0	a path through a pointer field: read, written, its address in brackets, two pointers in a row
+type_word_names	type_word_names.lm2	TypeWordNames\run	0	the TYPE words int and decimal as names of members and of branches of case
+local_decimal	local_decimal.lm2	LocalDecimal\run	0	a local named decimal is an ordinary name
+type_word_input	type_word_input.lm2	WordInput\run	0	an input named short takes the positional actual
+path_through_root	../programs/path_through_root.lm2	PathThroughRoot\run	refused:15	a path through a pointer field of a Structure that has a method too, not written yet

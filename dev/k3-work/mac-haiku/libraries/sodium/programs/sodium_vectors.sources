@@ -1,0 +1,56 @@
+# libsodium 1.0.22, the portable sources of the Mix rights check (rights/sodium.lm2): one name a line, from the folder of the libraries
+# (LMX_LIBRARIES = third_party/lmx_c99_compact/vendor). Portable means ref: no SSE, AVX, NEON, assembler, no wasm. A line starting with # is a comment.
+#
+# Group A: the core, randombytes, verify, the chacha20 and poly1305 used by xchacha20poly1305, hchacha20, blake2b, argon2 (rights/sodium.lm2).
+libsodium/src/libsodium/sodium/core.c
+libsodium/src/libsodium/sodium/runtime.c
+libsodium/src/libsodium/sodium/utils.c
+libsodium/src/libsodium/sodium/version.c
+libsodium/src/libsodium/sodium/codecs.c
+libsodium/src/libsodium/randombytes/randombytes.c
+libsodium/src/libsodium/randombytes/sysrandom/randombytes_sysrandom.c
+libsodium/src/libsodium/crypto_verify/verify.c
+libsodium/src/libsodium/crypto_aead/xchacha20poly1305/aead_xchacha20poly1305.c
+libsodium/src/libsodium/crypto_stream/chacha20/stream_chacha20.c
+libsodium/src/libsodium/crypto_stream/chacha20/ref/chacha20_ref.c
+libsodium/src/libsodium/crypto_stream/crypto_stream.c
+libsodium/src/libsodium/crypto_core/hchacha20/core_hchacha20.c
+libsodium/src/libsodium/crypto_onetimeauth/crypto_onetimeauth.c
+libsodium/src/libsodium/crypto_onetimeauth/poly1305/onetimeauth_poly1305.c
+libsodium/src/libsodium/crypto_onetimeauth/poly1305/donna/poly1305_donna.c
+libsodium/src/libsodium/crypto_generichash/crypto_generichash.c
+libsodium/src/libsodium/crypto_generichash/blake2b/generichash_blake2.c
+libsodium/src/libsodium/crypto_generichash/blake2b/ref/blake2b-ref.c
+libsodium/src/libsodium/crypto_generichash/blake2b/ref/blake2b-compress-ref.c
+libsodium/src/libsodium/crypto_generichash/blake2b/ref/generichash_blake2b.c
+libsodium/src/libsodium/crypto_pwhash/crypto_pwhash.c
+libsodium/src/libsodium/crypto_pwhash/argon2/argon2.c
+libsodium/src/libsodium/crypto_pwhash/argon2/argon2-core.c
+libsodium/src/libsodium/crypto_pwhash/argon2/argon2-encoding.c
+libsodium/src/libsodium/crypto_pwhash/argon2/argon2-fill-block-ref.c
+libsodium/src/libsodium/crypto_pwhash/argon2/blake2b-long.c
+libsodium/src/libsodium/crypto_pwhash/argon2/pwhash_argon2id.c
+libsodium/src/libsodium/crypto_pwhash/argon2/pwhash_argon2i.c
+#
+# Group B: the selectors that sodium_init (core.c) calls for every family: aegis128l, aegis256, ipcrypt, curve25519, salsa20 (and the
+# xsalsa20 and hsalsa20 that crypto_stream.c names). sodium.lm2 calls none of them; the linker needs them because of core.c.
+libsodium/src/libsodium/crypto_aead/aegis128l/aead_aegis128l.c
+libsodium/src/libsodium/crypto_aead/aegis128l/aegis128l_soft.c
+libsodium/src/libsodium/crypto_aead/aegis256/aead_aegis256.c
+libsodium/src/libsodium/crypto_aead/aegis256/aegis256_soft.c
+libsodium/src/libsodium/crypto_ipcrypt/crypto_ipcrypt.c
+libsodium/src/libsodium/crypto_ipcrypt/ipcrypt_soft.c
+libsodium/src/libsodium/crypto_scalarmult/crypto_scalarmult.c
+libsodium/src/libsodium/crypto_scalarmult/curve25519/scalarmult_curve25519.c
+libsodium/src/libsodium/crypto_scalarmult/curve25519/ref10/x25519_ref10.c
+libsodium/src/libsodium/crypto_stream/salsa20/stream_salsa20.c
+libsodium/src/libsodium/crypto_stream/salsa20/ref/salsa20_ref.c
+libsodium/src/libsodium/crypto_stream/xsalsa20/stream_xsalsa20.c
+libsodium/src/libsodium/crypto_core/hsalsa20/core_hsalsa20.c
+libsodium/src/libsodium/crypto_core/hsalsa20/ref2/core_hsalsa20_ref2.c
+libsodium/src/libsodium/crypto_core/salsa/ref/core_salsa_ref.c
+#
+# Group C: softaes (the software AES of the aegis soft code) and the ed25519 ref10 field and point code that x25519_ref10's base point
+# multiplication calls (ge25519_scalarmult_base, fe25519_*). Both are portable C; no fe_51 (TI mode) is chosen, the fe_25_5 headers are used.
+libsodium/src/libsodium/crypto_core/softaes/softaes.c
+libsodium/src/libsodium/crypto_core/ed25519/ref10/ed25519_ref10.c

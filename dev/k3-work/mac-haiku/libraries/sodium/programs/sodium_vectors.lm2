@@ -1,0 +1,88 @@
+include: "<stdio.h>"
+include: "<string.h>"
+
+# programs/sodium_vectors.lm2 (mac-haiku, 24 December 2026): the vectors of the sodium package, written in L2 with the package's module Sodium
+# (sodium.lm2, which starts the library). Every check computes a value from fixed bytes (hex text decoded by sodium_hex2bin), writes it as hex
+# (sodium_bin2hex) and compares it with the published hex. Exit 0 where all pass; otherwise the number of the first check that fails:
+#   1 the library does not start; 2 a hex text does not decode; 3 Poly1305, RFC 8439 section 2.5.2; 4 HChaCha20, draft-irtf-cfrg-xchacha-03
+#   section 2.2.1; 5 XChaCha20-Poly1305, the tag of draft-irtf-cfrg-xchacha-03 Appendix A.1 (the tag covers the ciphertext); 6 BLAKE2b-512 of "abc"
+#   (RFC 7693 Appendix A); 7 Argon2id of "password" (2 passes, 8 MiB); 8 Argon2id of "Mix" (3 passes, 64 MiB); 9 Argon2id of "" (1 pass, 8 MiB);
+#   10 crypto_pwhash_str_verify takes "password"; 11 it refuses "passwort"; 12 XChaCha20-Poly1305 of the UTF-8 text of "Микс" with ad "field 42".
+# Checks 7 to 12 are the outside witnesses of libsodium 1.0.18 (Ubuntu), sent by opus on 24 December 2026: salt 00..0f, key 00..1f, nonce 40..57.
+SodiumVectors:
+    import: @Sodium
+    return: int
+    run:
+        if: Sodium\start\init() < 0
+            return: 1
+        key :[32]byte
+        xkey :[32]byte
+        pkey :[32]byte
+        nonce :[24]byte
+        salt :[16]byte
+        n16 :[16]byte
+        aad :[12]byte
+        ad8 :[8]byte
+        mix :[8]byte
+        out :[64]byte
+        ct :[130]byte
+        ct2 :[24]byte
+        hex :[257]char
+        if: c.sodium_hex2bin(@key[0] 32U "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f" 64U 0 0 0) != 0
+            return: 2
+        if: c.sodium_hex2bin(@xkey[0] 32U "808182838485868788898a8b8c8d8e8f909192939495969798999a9b9c9d9e9f" 64U 0 0 0) != 0
+            return: 2
+        if: c.sodium_hex2bin(@pkey[0] 32U "85d6be7857556d337f4452fe42d506a80103808afb0db2fd4abff6af4149f51b" 64U 0 0 0) != 0
+            return: 2
+        if: c.sodium_hex2bin(@nonce[0] 24U "404142434445464748494a4b4c4d4e4f5051525354555657" 48U 0 0 0) != 0
+            return: 2
+        if: c.sodium_hex2bin(@salt[0] 16U "000102030405060708090a0b0c0d0e0f" 32U 0 0 0) != 0
+            return: 2
+        if: c.sodium_hex2bin(@n16[0] 16U "000000090000004a0000000031415927" 32U 0 0 0) != 0
+            return: 2
+        if: c.sodium_hex2bin(@aad[0] 12U "50515253c0c1c2c3c4c5c6c7" 24U 0 0 0) != 0
+            return: 2
+        if: c.sodium_hex2bin(@ad8[0] 8U "6669656c64203432" 16U 0 0 0) != 0
+            return: 2
+        if: c.sodium_hex2bin(@mix[0] 8U "d09cd0b8d0bad181" 16U 0 0 0) != 0
+            return: 2
+        c.crypto_onetimeauth_poly1305(@out[0] (cast: (@byte) "Cryptographic Forum Research Group") 34ULL @pkey[0])
+        c.sodium_bin2hex(@hex[0] 257U @out[0] 16U)
+        if: c.strcmp(@hex[0] "a8061dc1305136c6c22b8baf0c0127a9") != 0
+            return: 3
+        c.crypto_core_hchacha20(@out[0] @n16[0] @key[0] 0)
+        c.sodium_bin2hex(@hex[0] 257U @out[0] 32U)
+        if: c.strcmp(@hex[0] "82413b4227b27bfed30e42508a877d73a0f9e4d58a74a853c12ec41326d3ecdc") != 0
+            return: 4
+        c.crypto_aead_xchacha20poly1305_ietf_encrypt(@ct[0] 0 (cast: (@byte) "Ladies and Gentlemen of the class of '99: If I could offer you only one tip for the future, sunscreen would be it.") 114ULL @aad[0] 12ULL 0 @nonce[0] @xkey[0])
+        c.sodium_bin2hex(@hex[0] 257U @ct[114] 16U)
+        if: c.strcmp(@hex[0] "c0875924c1c7987947deafd8780acf49") != 0
+            return: 5
+        c.crypto_generichash(@out[0] 64U "abc" 3ULL 0 0U)
+        c.sodium_bin2hex(@hex[0] 257U @out[0] 64U)
+        if: c.strcmp(@hex[0] "ba80a53f981c4d0d6a2797b69f12f6e94c212f14685ac4b74b12bb6fdbffa2d17d87c5392aab792dc252d5de4533cc9518d38aa8dbf1925ab92386edd4009923") != 0
+            return: 6
+        if: c.crypto_pwhash(@out[0] 32ULL "password" 8ULL @salt[0] 2ULL 8388608U c.crypto_pwhash_alg_argon2id13()) != 0
+            return: 7
+        c.sodium_bin2hex(@hex[0] 257U @out[0] 32U)
+        if: c.strcmp(@hex[0] "937638fd13ac494fa6fd1cc6b6e8006c577546db9fc516ecfd8dd6a982b1c2eb") != 0
+            return: 7
+        if: c.crypto_pwhash(@out[0] 32ULL "Mix" 3ULL @salt[0] 3ULL 67108864U c.crypto_pwhash_alg_argon2id13()) != 0
+            return: 8
+        c.sodium_bin2hex(@hex[0] 257U @out[0] 32U)
+        if: c.strcmp(@hex[0] "919f9ac8f30bd576644eae2ba155803e6d24c5c1b81f024b64300f9aa36380ab") != 0
+            return: 8
+        if: c.crypto_pwhash(@out[0] 32ULL "" 0ULL @salt[0] 1ULL 8388608U c.crypto_pwhash_alg_argon2id13()) != 0
+            return: 9
+        c.sodium_bin2hex(@hex[0] 257U @out[0] 32U)
+        if: c.strcmp(@hex[0] "50445b64a362cf432d175b0fbd484f23f51d3f1f797b60bd490532c2add1d65a") != 0
+            return: 9
+        if: c.crypto_pwhash_str_verify("$argon2id$v=19$m=8192,t=2,p=1$jdBZxEbFcYdJvx+g9JXAHw$/vdkf5TCMHhk+w6pJqTNpOhPAbFFS9IB3JAELdWyNZ8" "password" 8ULL) != 0
+            return: 10
+        if: c.crypto_pwhash_str_verify("$argon2id$v=19$m=8192,t=2,p=1$jdBZxEbFcYdJvx+g9JXAHw$/vdkf5TCMHhk+w6pJqTNpOhPAbFFS9IB3JAELdWyNZ8" "passwort" 8ULL) = 0
+            return: 11
+        c.crypto_aead_xchacha20poly1305_ietf_encrypt(@ct2[0] 0 @mix[0] 8ULL @ad8[0] 8ULL 0 @nonce[0] @key[0])
+        c.sodium_bin2hex(@hex[0] 257U @ct2[0] 24U)
+        if: c.strcmp(@hex[0] "04a5d5c8005aa897a2a5bcb980513c5319d5cfa4ed81f381") != 0
+            return: 12
+        return: 0

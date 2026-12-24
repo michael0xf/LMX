@@ -1,6 +1,6 @@
 # libsodium 1.0.22 как пакет sodium (mac-haiku, 24 декабря 2026)
 
-Портативные (ref) исходники libsodium из vendor собираются TinyCC на этом Mac и линкуются с проверкой прав (`docs/com.mtk.map/rights`). Вендорские файлы не меняются.
+Портативные (ref) исходники libsodium из vendor собираются TinyCC на этом Mac и линкуются с проверкой прав (`docs/com.mtk.map/rights`) и с программой векторов. Вендорские файлы не меняются.
 
 ## Что здесь
 
@@ -9,20 +9,24 @@
 - `include/sodium/version.h` — наш `version.h` по `version.h.in` с значениями configure 1.0.22 (библиотека 26.4, полная библиотека). Остальное совпадает с шаблоном.
 - `build.sh` — сборка TinyCC: библиотека и программа с ключами строки mac из `lmx.build`.
 - `run_rights_sodium.sh` — проверка прав: переводит официальный продукт (`access.lm2`, `sodium.lm2`, `check/check.lm2`), собирает с libsodium и запускает.
-- `ACCEPTANCE-ROWS.tsv` — строка для таблицы. Пока это не строка драйвера: её файл лежит в `docs/`, а драйвер читает `tests/`.
+- `programs/sodium_vectors.lm2` — векторы в L2 (LMX) через модуль `Sodium`; `programs/sodium_vectors.sources` — тот же список файлов, что `sodium.sources` (копия, нужна механизму таблицы: файл `<программа>.sources` рядом с программой).
+- `run_vectors.sh` — перевод программы векторов инструментом, сборка с libsodium и запуск.
+- `ACCEPTANCE-ROWS.tsv` — две строки для таблицы: `sodium_rights` и `sodium_vectors`. Пока это не строки драйвера: файл прав лежит в `docs/`, а пакет — в этой папке, а не в `LMX_PACKAGES`.
 
 ## Результаты
 
 - `delegation OK`, `sodium OK`, exit 0 (`run_rights_sodium.sh`, набор defines по умолчанию).
+- `sodium_vectors`: exit 0 — все проверки совпали. Проверено отрицательными контролями: если изменить ожидаемое значение проверки 3, программа возвращает 3; проверки 12 — 12. Значит, проверки исполняются.
 - Компиляция: 46 файлов TinyCC, 0 отказов, 0 предупреждений; линковка без ошибок.
 - Три сборки с разными defines (только `CONFIGURED`; с выделением памяти и `NATIVE_LITTLE_ENDIAN`; набор по умолчанию) дают побайтно одинаковый вывод пробы: XChaCha20-Poly1305, ChaCha20, Argon2id, BLAKE2b, Poly1305.
-- Внешние векторы, не из vendor — совпало 4 из 4:
-  - Poly1305, RFC 8439 §2.5.2 (тег);
-  - HChaCha20, draft-irtf-cfrg-xchacha-03 §2.2.1 (подключ);
-  - XChaCha20-Poly1305, draft-irtf-cfrg-xchacha-03 Приложение A.1 (тег; он считается по шифротексту, так что проверяет весь путь ChaCha20 → Poly1305);
-  - BLAKE2b-512("abc"), сверено с `hashlib` из Python (он совпадает и с RFC 7693).
+- Внешние значения, не из vendor:
+  - Poly1305, RFC 8439 §2.5.2 (тег) — проверка 3;
+  - HChaCha20, draft-irtf-cfrg-xchacha-03 §2.2.1 (подключ) — проверка 4;
+  - XChaCha20-Poly1305, draft Приложение A.1 (тег; он считается по шифротексту, так что проверяет весь путь ChaCha20 → Poly1305) — проверка 5;
+  - BLAKE2b-512("abc"), RFC 7693 (сверено с `hashlib`) — проверка 6.
+- Контрольные значения от opus (libsodium 1.0.18, Ubuntu), все совпали — проверки 7–12: Argon2id "password" (2 прохода, 8 MiB), "Mix" (3 прохода, 64 MiB), "" (1 проход, 8 MiB); `crypto_pwhash_str_verify` принимает "password" и отвергает "passwort"; XChaCha20-Poly1305 с текстом "Микс" (UTF-8) и ad "field 42".
 - Векторов и тестов самой библиотеки в репозитории нет: в `vendor/libsodium/test/` есть только `Makefile.in`. Их не запускали.
-- Не проверено внешне: Argon2id — в API нет вектора без `secret`/`ad`, а на Mac нет внешней реализации (нет модулей `nacl`, `argon2`, `cryptography`, `Crypto`). ChaCha20 отдельно не сверен, но покрыт тегом XChaCha.
+- Не проверено внешне, кроме контрольных значений opus: ChaCha20 отдельно (покрыт тегом XChaCha).
 
 ## Почему 46 файлов
 
@@ -43,12 +47,13 @@
 ## Не сделано
 
 - Порты (`mixamanager/ports`) не входят ни в одну проверку, а `<november.h>` в репозитории нет. Ничего из них не собиралось.
-- Строка таблицы не готова к драйверу: нужны тест в `tests/` и пакет в `LMX_PACKAGES`.
+- Строки таблицы ещё не строки драйвера: нужны пакет в `LMX_PACKAGES` и прогон через драйвер (сейчас прогон через `run_rights_sodium.sh` и `run_vectors.sh`).
 
-## Команда
+## Команды
 
 ```bash
 sh dev/k3-work/mac-haiku/libraries/sodium/run_rights_sodium.sh build/mac-haiku/tool-c81693b3d/b "$W"
+sh dev/k3-work/mac-haiku/libraries/sodium/run_vectors.sh build/mac-haiku/tool-c81693b3d/b "$V"
 ```
 
-Ожидаемо: `delegation OK`, `sodium OK`, `rights check with libsodium: exit 0`.
+Ожидаемо: у первой — `delegation OK`, `sodium OK`, `rights check with libsodium: exit 0`; у второй — `sodium vectors: exit 0`.

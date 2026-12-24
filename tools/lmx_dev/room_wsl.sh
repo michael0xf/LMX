@@ -1,8 +1,8 @@
 #!/bin/bash
-# room_wsl.sh (haiku, 23 December 2026, for opus; to publish as tools/lmx_dev/room_wsl.sh): the room of WSL runs. Every lock is a file under
+# room_wsl.sh (haiku, 23 December 2026): the room of WSL runs. Every lock is a file under
 # ROOM_DIR (default /tmp/k3-room), held with flock for as long as this script lives:
-#   place.1 .. place.N   (ROOM_PLACES, default 2): one small run each (a build, a probe);
-#   place.whole          a whole acceptance, one at a time; it takes no small place, so it runs beside two small builds;
+#   place.1 .. place.N   (ROOM_PLACES, default 3): one small run each (a build, a probe);
+#   place.whole          a whole acceptance, one at a time; it takes no small place, so it runs beside the small ones;
 #   gate                 the start gate: a run waits for ROOM_MIN_MIB (default 1500) MiB of MemAvailable under the gate, starts its command, and
 #                        gives the gate back only ROOM_GATE_S (default 10) seconds after the command has begun, so the next run sees the memory
 #                        the first one has taken (the hang of 23 December came from everybody seeing free memory in the same second).

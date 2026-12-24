@@ -1,0 +1,38 @@
+include: "<stddef.h>"
+
+# e124: example 124 (LMX_semantics.en.md:3703)
+F:
+    required: a :int 5
+    return: int
+    f:
+        return: a
+
+G:
+    a :int 5
+    return: int
+    g:
+        required: a
+        return: a
+
+E124:
+    import: @layout
+    return: int
+    run:
+        differs :int 0
+        a :int F\f(7)
+        if: a != 7
+            Platform.text_code\line("e124 f of 7, book 7" (cast: (int) (a)))
+            differs := 1
+        b :int F\f(a := 7)
+        if: b != 7
+            Platform.text_code\line("e124 f of a 7, book 7" (cast: (int) (b)))
+            differs := 1
+        c :int F\f(0)
+        if: c != 0
+            Platform.text_code\line("e124 f of 0, book 0" (cast: (int) (c)))
+            differs := 1
+        d :int G\g(7)
+        if: d != 7
+            Platform.text_code\line("e124 g of 7, book 7" (cast: (int) (d)))
+            differs := 1
+        return: differs

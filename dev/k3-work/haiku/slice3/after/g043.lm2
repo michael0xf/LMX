@@ -1,0 +1,24 @@
+include: "<stddef.h>"
+
+# g043: example 43 (LMX_grammar.en.md:815)
+Width: 8 + 2
+
+Height: 3 + 1
+
+Area: Width * Height
+
+Calculation:
+    return: int
+    run:
+        return: 2 * Area + 5
+
+G043:
+    import: @layout
+    return: int
+    run:
+        differs :int 0
+        got :int Calculation\run()
+        if: got != 85
+            Platform.text_code\line("g043 book 85" (cast: (int) (got)))
+            differs := 1
+        return: differs

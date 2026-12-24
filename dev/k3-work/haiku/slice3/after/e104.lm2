@@ -1,0 +1,16 @@
+include: "<stddef.h>"
+
+# e104: example 104 (LMX_semantics.en.md:2082)
+E104:
+    import: @layout
+    return: int
+    run:
+        differs :int 0
+        obj :[]int [1 2 3]
+        savedType :lmx type(obj)
+        @:
+            valueFields := sys.descriptor(obj)
+            typeInfo := sys.descriptor(savedType)
+            currentTypeInfo := sys.descriptor(type(obj))
+            primitiveTypeInfo := sys.descriptor(int)
+        return: differs

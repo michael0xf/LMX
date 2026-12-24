@@ -1,0 +1,16 @@
+include: "<stddef.h>"
+
+# e076: example 76 (LMX_semantics.en.md:649)
+E076:
+    import: @layout
+    return: int
+    run:
+        differs :int 0
+        int: normal := 2 + 3 * 4, sequential := linear(2 + 3 * 4)
+        if: normal != 14
+            Platform.text_code\line("e076 normal, book 14" (cast: (int) (normal)))
+            differs := 1
+        if: sequential != 20
+            Platform.text_code\line("e076 linear, book 20" (cast: (int) (sequential)))
+            differs := 1
+        return: differs

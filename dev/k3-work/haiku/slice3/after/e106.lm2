@@ -1,0 +1,28 @@
+include: "<stddef.h>"
+
+# e106: example 106 (LMX_semantics.en.md:2126)
+include: "<math.h>"
+
+math:
+    case:
+        double:
+            x :double
+            return: double
+            sqrt:
+                return: c.sqrt(x)
+        float:
+            x :float
+            return: float
+            sqrt:
+                return: c.sqrtf(x)
+
+E106:
+    import: @layout
+    return: int
+    run:
+        differs :int 0
+        got :double math\case\double\sqrt(4.0)
+        if: got != 2.0
+            Platform.text_code\line("e106 sqrt of 4" (cast: (int) (got)))
+            differs := 1
+        return: differs

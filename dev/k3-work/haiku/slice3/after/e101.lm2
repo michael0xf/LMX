@@ -1,0 +1,47 @@
+include: "<stddef.h>"
+
+# e101: example 101 (LMX_semantics.en.md:1927)
+A:
+    return: int
+    m:
+        values :[][3]int [1 2 3 4 5 6]
+        return: values[1][0]
+B:
+    return: int
+    m:
+        values :[][]int [1 2 3; 4 5 6]
+        return: values[1][0]
+C:
+    return: int
+    m:
+        values :[][]int [[1 2 3] [4 5 6]]
+        return: values[1][0]
+D:
+    return: int
+    m:
+        values :[][3]int [1 2 3
+                         4 5 6]
+        return: values[1][0]
+
+E101:
+    import: @layout
+    return: int
+    run:
+        differs :int 0
+        a :int A\m()
+        if: a != 4
+            Platform.text_code\line("e101 A row 1 column 0, 4" (cast: (int) (a)))
+            differs := 1
+        b :int B\m()
+        if: b != 4
+            Platform.text_code\line("e101 B row 1 column 0, 4" (cast: (int) (b)))
+            differs := 1
+        c :int C\m()
+        if: c != 4
+            Platform.text_code\line("e101 C row 1 column 0, 4" (cast: (int) (c)))
+            differs := 1
+        d :int D\m()
+        if: d != 4
+            Platform.text_code\line("e101 D row 1 column 0, 4" (cast: (int) (d)))
+            differs := 1
+        return: differs

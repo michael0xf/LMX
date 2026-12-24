@@ -1,0 +1,23 @@
+include: "<stddef.h>"
+
+# g062: example 62 (LMX_grammar.en.md:1210)
+G062:
+    import: @layout
+    return: int
+    run:
+        differs :int 0
+        s0 :@char """a
+) # not syntax
+"""" stays data
+b"""
+        if: Memory.left_right_count\compare(s0 "a\n) # not syntax\n\"\"\" stays data\nb" 33U) != 0
+            Platform.text\line("g062 first literal")
+            differs := 1
+        s1 :@char '''c
+( # not syntax
+'''' stays data
+d'''
+        if: Memory.left_right_count\compare(s1 "c\n( # not syntax\n''' stays data\nd" 33U) != 0
+            Platform.text\line("g062 second literal")
+            differs := 1
+        return: differs

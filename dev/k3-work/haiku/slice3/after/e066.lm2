@@ -1,0 +1,19 @@
+include: "<stddef.h>"
+
+# e066: example 66 (LMX_semantics.en.md:384)
+Object:
+    count :int 1
+    limit :int 12
+
+E066:
+    import: @layout
+    return: int
+    run:
+        differs :int 0
+        if: Object\count != 1
+            Platform.text_code\line("e066 count, book 1" (cast: (int) (Object\count)))
+            differs := 1
+        if: Object\limit != 12
+            Platform.text_code\line("e066 limit, book 12" (cast: (int) (Object\limit)))
+            differs := 1
+        return: differs

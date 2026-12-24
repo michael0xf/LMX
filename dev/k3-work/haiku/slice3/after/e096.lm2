@@ -1,0 +1,28 @@
+include: "<stddef.h>"
+
+# e096: example 96 (LMX_semantics.en.md:1644)
+Unselected:
+    return: int
+    fail:
+        throws: NotChosen
+        throw: NotChosen()
+
+LazyConditional:
+    return: int
+    run:
+        throws: copy(@(Unselected\fail\throws))
+        return: 1 ? 42 : Unselected\fail()
+
+E096:
+    import: @layout
+    return: int
+    run:
+        differs :int 0
+        got :int LazyConditional\run()
+        catch:
+            NotChosen:
+                differs := 1
+        if: got != 42
+            Platform.text_code\line("e096 lazy conditional, book 42" (cast: (int) (got)))
+            differs := 1
+        return: differs

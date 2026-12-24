@@ -1,0 +1,20 @@
+include: "<stddef.h>"
+
+# e100: example 100 (LMX_semantics.en.md:1885)
+Half:
+    right :@int
+    return: @int
+    half:
+        return: @(right@ / 2)
+
+E100:
+    import: @layout
+    return: int
+    run:
+        differs :int 0
+        eight :int 8
+        half :@int Half\half(right := @eight)
+        if: half@ != 4
+            Platform.text_code\line("e100 half of 8, book 4" (cast: (int) (half@)))
+            differs := 1
+        return: differs

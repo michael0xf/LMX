@@ -1,0 +1,17 @@
+include: "<stddef.h>"
+
+# e078: example 78 (LMX_semantics.en.md:803)
+MatrixPowerValues:
+    return: @
+    run:
+        throws: copy(@`[**]`\throws)
+        a :[2][2]int [2 1 0 3]
+        return: (a [**] 0, a [**] 1, a [**] 2, a [**] 3, a [**] 5)
+
+E078:
+    import: @layout
+    return: int
+    run:
+        differs :int 0
+        MatrixPowerValues\run()
+        return: differs

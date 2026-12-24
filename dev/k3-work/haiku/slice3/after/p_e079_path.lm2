@@ -1,0 +1,18 @@
+include: "<stddef.h>"
+
+# p_e079_path: example 79 (LMX_semantics.en.md:877)
+Model:
+    x :int 5
+    x :int 8
+    return: int
+    read:
+        return: (1)x
+P_E079_PATH:
+    import: @layout
+    return: int
+    run:
+        differs :int 0
+        if: Model\(1)x != 8
+            Platform.text_code\line("e079 second x, 8 by S:272" (cast: (int) (Model\(1)x)))
+            differs := 1
+        return: differs

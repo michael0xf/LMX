@@ -1,0 +1,26 @@
+include: "<stddef.h>"
+
+# e114: example 112 (LMX_semantics.en.md:2366); example 114 (LMX_semantics.en.md:2407)
+Original:
+    x :int 5
+    y :int 8
+
+Copied:
+    copy(@Original)
+Replacement:
+    y :int 9
+Combined:
+    merge(@Original @Replacement)
+
+E114:
+    import: @layout
+    return: int
+    run:
+        differs :int 0
+        if: Combined\x != 5
+            Platform.text_code\line("e114 x of the model, 5" (cast: (int) (Combined\x)))
+            differs := 1
+        if: Combined\y != 9
+            Platform.text_code\line("e114 y replaced, 9" (cast: (int) (Combined\y)))
+            differs := 1
+        return: differs

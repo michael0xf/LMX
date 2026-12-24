@@ -1,0 +1,25 @@
+include: "<stddef.h>"
+
+# r124_again: example 124 (LMX_semantics.en.md:3703)
+F:
+    required: a :int 5
+    return: int
+    f:
+        return: a
+
+G:
+    a :int 5
+    return: int
+    g:
+        required: a
+        return: a
+
+R124_AGAIN:
+    import: @layout
+    return: int
+    run:
+        differs :int 0
+        a :int F\f(7)
+        b :int F\f()
+        differs := a - 7 + b - b
+        return: differs

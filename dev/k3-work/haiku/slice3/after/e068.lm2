@@ -1,0 +1,13 @@
+include: "<stddef.h>"
+
+# e068: example 68 (LMX_semantics.en.md:403)
+E068:
+    import: @layout
+    return: int
+    run:
+        differs :int 0
+        int: a b c := 1
+        if: c != 1
+            Platform.text_code\line("e068 c, book 1" (cast: (int) (c)))
+            differs := 1
+        return: differs

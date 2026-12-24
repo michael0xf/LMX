@@ -1,0 +1,17 @@
+include: "<stddef.h>"
+
+# r079_body: example 79 (LMX_semantics.en.md:877)
+Model:
+    x :int 5
+    x :int 8
+    return: int
+    read:
+        return: (1)x
+R079_BODY:
+    import: @layout
+    return: int
+    run:
+        differs :int 0
+        got :int Model\read(x := 5)
+        differs := got - got
+        return: differs

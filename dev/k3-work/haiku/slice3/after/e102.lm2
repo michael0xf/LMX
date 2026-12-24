@@ -1,0 +1,22 @@
+include: "<stddef.h>"
+
+# e102: example 102 (LMX_semantics.en.md:2035)
+myStruct:
+    a :int 1
+templates:
+    b :int 2
+
+Holder:
+    return: int
+    m:
+        @[]@: destination := @myStruct, source := @templates
+        destination[0] := source[0]
+        return: 0
+
+E102:
+    import: @layout
+    return: int
+    run:
+        differs :int 0
+        Holder\m()
+        return: differs

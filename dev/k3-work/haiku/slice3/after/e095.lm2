@@ -1,0 +1,19 @@
+include: "<stddef.h>"
+
+# e095: example 95 (LMX_semantics.en.md:1461)
+checkIncrement:
+    return: int
+    run:
+        return: 1
+
+Holder:
+    op :int 1
+    test: op @checkIncrement
+
+E095:
+    import: @layout
+    return: int
+    run:
+        differs :int 0
+        differs := 0
+        return: differs

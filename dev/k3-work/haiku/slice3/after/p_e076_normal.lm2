@@ -1,0 +1,13 @@
+include: "<stddef.h>"
+
+# p_e076_normal (part: the example's line without `, sequential := linear(...)`): example 76 (LMX_semantics.en.md:649)
+P_E076_NORMAL:
+    import: @layout
+    return: int
+    run:
+        differs :int 0
+        int: normal := 2 + 3 * 4
+        if: normal != 14
+            Platform.text_code\line("e076 normal, book 14" (cast: (int) (normal)))
+            differs := 1
+        return: differs

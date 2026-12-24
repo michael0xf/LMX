@@ -1,0 +1,37 @@
+include: "<stddef.h>"
+
+# e091: example 91 (LMX_semantics.en.md:1285)
+stream:
+    reads :int 0
+    return: int
+    next:
+        \reads += 1
+        if: \reads <= 3
+            return: \reads * 5
+        return: -1
+
+E091:
+    import: @layout
+    return: int
+    run:
+        differs :int 0
+        a :int stream\next()
+        b :int stream\next()
+        c :int stream\next()
+        d :int stream\next()
+        if: a != 5
+            Platform.text_code\line("e091 first call, book 5" (cast: (int) (a)))
+            differs := 1
+        if: b != 10
+            Platform.text_code\line("e091 second call, book 10" (cast: (int) (b)))
+            differs := 1
+        if: c != 15
+            Platform.text_code\line("e091 third call, book 15" (cast: (int) (c)))
+            differs := 1
+        if: d != -1
+            Platform.text_code\line("e091 fourth call, book -1" (cast: (int) (d)))
+            differs := 1
+        if: stream\reads != 4
+            Platform.text_code\line("e091 reads, book 4" (cast: (int) (stream\reads)))
+            differs := 1
+        return: differs

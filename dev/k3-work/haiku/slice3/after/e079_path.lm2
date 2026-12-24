@@ -1,0 +1,18 @@
+include: "<stddef.h>"
+
+# e079_path: example 79 (LMX_semantics.en.md:877)
+Model:
+    x :int 5
+    x :int 8
+    return: int
+    read:
+        return: (1)x
+E079_PATH:
+    import: @layout
+    return: int
+    run:
+        differs :int 0
+        if: Model\(1)int\x != 8
+            Platform.text_code\line("e079 path of the table, book 8" (cast: (int) (Model\(1)int\x)))
+            differs := 1
+        return: differs

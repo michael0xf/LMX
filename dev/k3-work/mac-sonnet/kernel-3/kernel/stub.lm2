@@ -292,7 +292,7 @@ immutable:
                     return: 0
                 # the native rows of the methods, bound by their paths now that the graph is here (kernel/native_rows.lm2); short memory binds less, the methods are
                 # walked then
-                NativeRows\arena_root_to_int\bound(arena root)
+                NativeRows\arena_root_from_to_to_int\bound(arena root 0U length(root))
                 return: thread
             ---
     end: Stub

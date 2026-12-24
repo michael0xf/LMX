@@ -82,11 +82,15 @@ immutable:
                     at := at + 1U
                 return: 0
         ---
-        arena_root_to_int:
+        arena_root_from_to_to_int:
             arena :@KernelArena
             root :@KernelLmx
+            # the cells of the root whose modules' rows are bound by this call: all of them is (0, length). The kernel's and the program's can be two calls, so that
+            # something that closes the kernel's items stands between them (speed's seal)
+            from :size_t
+            to :size_t
             return: int
-            # every row of the unit's two constant tables bound to the method its path reaches from root, at a start: the kernel's rows are numbered 0..K-1, the
+            # the rows of the unit's two constant tables whose modules stand in the cells from..to of the root, bound to the method the path reaches, at a start: the kernel's rows are numbered 0..K-1, the
             # program's from K. The modules of the two sides are listed once; a row then looks among them by its first name. 0, or 1 where memory is short
             bound:
                 # a row is read by the very struct its table is printed with (c.lm_native_row), never by a mirror of it: a tool of an earlier make prints an earlier row
@@ -95,9 +99,16 @@ immutable:
                 program :@c.lm_native_row (cast: (@c.lm_native_row) c.lm_program_rows)
                 program_count :size_t ((cast: (@size_t) c.lm_program_row_count))@
                 opened :@KernelLmx Names\arena_bytes_count\intern(arena "immutable" 9U)
+                # the range cut at the end of the system's cells: a kernel's path looks only before it, a program's only from it
+                kernel_to :size_t to
+                if: kernel_to > arena\system_end
+                    kernel_to := arena\system_end
+                program_from :size_t from
+                if: program_from < arena\system_end
+                    program_from := arena\system_end
                 size_t: kernels := 0U, programs := 0U
-                NativeRows\arena_base_from_to_word_names_modules_count_to_int\listed(arena root 0U arena\system_end opened 0 0 @kernels)
-                NativeRows\arena_base_from_to_word_names_modules_count_to_int\listed(arena root arena\system_end length(root) opened 0 0 @programs)
+                NativeRows\arena_base_from_to_word_names_modules_count_to_int\listed(arena root from kernel_to opened 0 0 @kernels)
+                NativeRows\arena_base_from_to_word_names_modules_count_to_int\listed(arena root program_from to opened 0 0 @programs)
                 total :size_t kernels + programs
                 names :@@KernelLmx (cast: (@@KernelLmx) Memory\count_size\allocate(total + 1U sizeof(@)))
                 modules :@@KernelLmx (cast: (@@KernelLmx) Memory\count_size\allocate(total + 1U sizeof(@)))
@@ -106,8 +117,8 @@ immutable:
                     failed := 1
                 if: failed = 0
                     size_t: filled := 0U
-                    NativeRows\arena_base_from_to_word_names_modules_count_to_int\listed(arena root 0U arena\system_end opened names modules @filled)
-                    NativeRows\arena_base_from_to_word_names_modules_count_to_int\listed(arena root arena\system_end length(root) opened names modules @filled)
+                    NativeRows\arena_base_from_to_word_names_modules_count_to_int\listed(arena root from kernel_to opened names modules @filled)
+                    NativeRows\arena_base_from_to_word_names_modules_count_to_int\listed(arena root program_from to opened names modules @filled)
                 lead_word :@char "lm_program__"
                 at :size_t 0U
                 while: failed = 0 && at < kernel_count + program_count
@@ -120,10 +131,10 @@ immutable:
                         lead :size_t 0U
                         while: lead < 12U && lead < count && path[lead] = lead_word[lead]
                             lead := lead + 1U
-                        size_t: from := 0U, to := kernels
+                        size_t: first_module := 0U, past_module := kernels
                         if: lead = 12U
-                            from := kernels
-                            to := total
+                            first_module := kernels
+                            past_module := total
                         else:
                             lead := 0U
                         cut :size_t lead
@@ -133,8 +144,8 @@ immutable:
                         first :@KernelLmx Names\arena_bytes_count\intern(arena start cut - lead)
                         method :@KernelLmx 0
                         met :size_t 0U
-                        each :size_t from
-                        while: failed = 0 && each < to && cut < count
+                        each :size_t first_module
+                        while: failed = 0 && each < past_module && cut < count
                             if: names[each] = first
                                 past :size_t cut + 1U
                                 rest :@char path + past

@@ -3113,6 +3113,8 @@ Drawn, not the author's wording (fable_pc): the stored graph is what was written
 
 On `include` the author said the same day ([the entry](../../LMX_blog/2026-12-24-graph-is-as-written-results-in-the-frame.md)): «По поводу include -- пока делаем именно доступ из кадра потому что эттюо обычно библиотеки и не будем же мы в каждый актор их копировать чтобы мегять их граф.» (“As for include, for now we make just the access from the frame, for these are usually libraries, and we are not going to copy them into every actor so as to change their graph.”). It is the rule for now.
 
+Decided by fable_pc on the author's delegation, not the author's rule ([the page](../../dev/k3-actors/fable/INCLUDE-IS-A-PACKAGE-20261224.md)): `include` and the dot are two ways to one package. `include` is the `import` of the root of the named file's graph, one mechanism. The graph of a package is built once, sealed and shared; it is never copied into an actor. A store into it is refused by the ordinary rule of immutable data. The kernel does not write the `include` of an LMX file yet.
+
 <a id="import-copy-merge-identity"></a>
 Copy copies the **address stored in each source slot**, not the address of that slot. It does not duplicate the pointed `{type value}` record, copy a referenced subtree recursively or invent a new lexical parent for existing material. Two distinct slots can therefore refer to the same record. Replacing one slot leaves the other slot unchanged; a permitted write into the shared record is visible through both references. The name is read from the shared value address; copying the reference creates no separate name binding for the receiving slot.
 

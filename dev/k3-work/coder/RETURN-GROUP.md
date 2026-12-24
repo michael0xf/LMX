@@ -24,3 +24,10 @@ Note: by :1432 all right values are retained before the first store; with (2) th
 Not (2): the method would write the caller's places before the checks. It may come later as a measured optimization that keeps both sentences.
 
 Cases: three ints; a count that does not match (refused before any store); `(b a) := swap(a b)`; `g :lmx f()` then `g[1]`; the same method called twice in one turn, the first result still whole.
+
+## Plan of (2) (coder; pieces found by finder and in runtime_records.lm2; no code yet)
+
+1. Result TYPE of a group returned: `@KernelLmx` (walk `declares_result` :12340, `state_group_to_ref_lmx\result` :12359, :7624-7629); today a group in `return:` is `group_of_many` (:9243, :13740).
+2. `return: (x y z)` prints: a Structure of 3 cells (`RuntimeRecords\arena_parent_count\create`), each cell a record of its value (`RuntimeRecords\arena_value_to_ref_*\make` by TYPE; a Structure or Array result: its reference). The method needs the arena: its owner graph gives it, as the graph reads do.
+3. `(a b c) := f()`: keep the result, check count and every admission, then read cell by position and store (walk `state_many_text_to_int` :2025, count check :2063).
+4. Cases: haiku, dev/k3-work/haiku/group-return/.

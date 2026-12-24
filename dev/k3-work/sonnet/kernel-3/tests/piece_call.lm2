@@ -122,6 +122,39 @@ PieceCall:
                 break
         if: got != 33 || own != 6
             return: 10
+        # a declaration in a supplied body is the body's own, begun anew at each run; the outer name of the same spelling stays
+        all :int 0
+        base :int 5
+        own_x :int 100
+        PieceCall\receiver\twice((own_x :int base, own_x += 1, all += own_x))
+        PieceCall\receiver\twice((later :int, later := 2, all += later))
+        if: all != 16 || own_x != 100
+            return: 13
+        # a body may name more places of its writer than one short record holds
+        p1 :int 1
+        p2 :int 2
+        p3 :int 3
+        p4 :int 4
+        p5 :int 5
+        p6 :int 6
+        p7 :int 7
+        p8 :int 8
+        p9 :int 9
+        p10 :int 10
+        p11 :int 11
+        p12 :int 12
+        p13 :int 13
+        p14 :int 14
+        p15 :int 15
+        p16 :int 16
+        p17 :int 17
+        p18 :int 18
+        p19 :int 19
+        p20 :int 20
+        many :int 0
+        PieceCall\receiver\twice((many += p1 + p2 + p3 + p4 + p5 + p6 + p7 + p8 + p9 + p10 + p11 + p12 + p13 + p14 + p15 + p16 + p17 + p18 + p19 + p20, many += 0))
+        if: many != 420
+            return: 14
         # `return` in a supplied body leaves the method the body is written in
         if: PieceCall\leaving\with_value\run() != 102
             return: 11

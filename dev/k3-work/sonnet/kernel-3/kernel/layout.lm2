@@ -1122,6 +1122,9 @@ immutable:
             piece_call_count :size_t
             # 1 where the piece just written names the graph pointer
             piece_graph :int
+            # the names the piece being written declares itself
+            piece_own :@@
+            piece_own_count :size_t
             # a piece of this call returns: the writer's flag and result places, and the TYPE of its result (0: none)
             piece_returns :int
             piece_left :@KernelLmx

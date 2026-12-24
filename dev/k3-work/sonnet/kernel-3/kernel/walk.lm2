@@ -3268,6 +3268,29 @@ immutable:
                                 return: Walk\state_rule_to_int\refuse(state "the local is read before anything gives it a value")
                             break
                 # the cells of a block are statements, those of any other head are expressions; a group keeps what it stands in
+                # a group of statements handed to a call is the body of a piece: what one of them gives, the next may read; the receiver may never call it, so it gives
+                # nothing to the places of the method
+                if: field = Printer\field\group && actual != 0 && state\piece_statement != 0 && length(holder) > 1U
+                    before_count :size_t count@
+                    flags :@@ (cast: (@@) Memory\count_size\allocate(before_count + 1U sizeof(@)))
+                    if: flags = 0
+                        return: 2
+                    flag_at :size_t 0U
+                    while: flag_at < before_count
+                        flags[flag_at] := state\unset_names[2U * flag_at + 1U]
+                        flag_at := flag_at + 1U
+                    body_answer :int 0
+                    body_at :size_t 0U
+                    while: body_at < length(holder) && body_answer = 0
+                        body_answer := Walk\state_unset_to_int\cell(state (cells + body_at) count 0)
+                        body_at := body_at + 1U
+                    flag_at := 0U
+                    while: flag_at < before_count
+                        state\unset_names[2U * flag_at + 1U] := flags[flag_at]
+                        flag_at := flag_at + 1U
+                    count@ := before_count
+                    Memory\address\free(flags)
+                    return: body_answer
                 under_actual :int actual
                 if: label != 0 && Printer\arena_name\composite(arena label) = 0
                     under_actual := 1
@@ -6936,7 +6959,7 @@ immutable:
                     return: 0
                 if: Walk\state_name_to_ref_lmx\structure_typed(state head) != 0
                     state\wanted := declared_name
-                    return: Walk\state_form_to_int\note(state "a place of the TYPE of a Structure")
+                    return: Walk\state_rule_to_int\refuse(state "a Structure declares no variables of its own TYPE: write a pointer (h :@Holder) or lmx (LMX_grammar :136, LMX_semantics :408)")
                 # a declaration of an Array of the language (`source :[]int [1 2 3]`, `d :[]int`): the head classifies as the TYPE of the Array, and the local is made by the library (array_local)
                 array_status :int 0
                 local_model :@KernelLmx Walk\state_model_to_ref_lmx\of_cell(state 0 slot)
@@ -7318,7 +7341,7 @@ immutable:
                     return: 2
                 if: Walk\state_name_to_ref_lmx\structure_typed(state typed_part) != 0
                     state\wanted := state\want_name
-                    Walk\state_form_to_int\note(state "a place of the TYPE of a Structure")
+                    Walk\state_rule_to_int\refuse(state "a Structure declares no variables of its own TYPE: write a pointer (h :@Holder) or lmx (LMX_grammar :136, LMX_semantics :408)")
                     return: 2
                 if: LowerOut\text_lmx_to_int\add(text typed_part) != 0
                     return: 1
@@ -7455,7 +7478,7 @@ immutable:
                             state\origin := 0
                             if: of_structure != 0
                                 state\wanted := state\want_name
-                                Walk\state_form_to_int\note(state "a place of the TYPE of a Structure")
+                                Walk\state_rule_to_int\refuse(state "a Structure declares no variables of its own TYPE: write a pointer (h :@Holder) or lmx (LMX_grammar :136, LMX_semantics :408)")
                                 return: 1
                             if: header_head = 0 || header_typed = 0 || length(header_typed) = 0U
                                 state\wanted := state\want_name
@@ -10605,6 +10628,7 @@ immutable:
                     number :size_t first_number + k
                     decl_cell :@@ Walk\state_slot_to_ref_ref_piece\declaration(state actual)
                     state\piece_name_count := 0U
+                    state\piece_own_count := 0U
                     state\piece_leave_count := 0U
                     state\piece_looped := 0U
                     named_from :@@ actual
@@ -10813,7 +10837,19 @@ immutable:
                         holder :@KernelLmx (cast: (@KernelLmx) actual@)
                         cells :@@ (cast: (@@) holder\storage)
                         at :size_t 0U
+                        declares :int 0
                         while: at < length(holder)
+                            made_kind :int Printer\arena_place\field(arena cells + at)
+                            if: made_kind = Printer\field\declaration || made_kind = Printer\field\record
+                                if: Names\arena_slot\lookup(arena cells + at) != 0
+                                    declares := 1
+                            at := at + 1U
+                        at := 0U
+                        while: at < length(holder)
+                            # the group is the piece's body: what it declares is looked up in it, as in the body of a loop
+                            if: declares != 0
+                                state\list := holder
+                                state\index := at
                             line :int Walk\state_slot_indent_text_to_int\statement(state cells + at 4U lines)
                             if: line != 0
                                 return: line
@@ -10824,8 +10860,8 @@ immutable:
                             return: one
                 # the places are known only now: a call of the statements that takes an omitted input from the caller has added it
                 count :size_t state\piece_name_count
-                if: count > 15U
-                    return: Walk\state_form_to_int\note(state "a piece that names more than fifteen places of its caller")
+                if: count > 63U
+                    return: Walk\state_form_to_int\note(state "a piece that names more than sixty-three places of its caller")
                 i :size_t 0U
                 if: LowerOut\text_word_to_int\add(made "    lm_px :@@ (cast: (@@) context)\n") != 0
                     return: 2
@@ -10900,8 +10936,6 @@ immutable:
                 arena :@KernelArena state\arena
                 kind :int Printer\arena_place\field(arena slot)
                 name :@KernelLmx Names\arena_slot\lookup(arena slot)
-                if: kind = Printer\field\declaration || kind = Printer\field\record
-                    return: Walk\state_form_to_int\note(state "a declaration inside a piece (slice 1)")
                 # «Without a label, `break`, `continue` and `redo` select the nearest active loop» (LMX_semantics :1634): outside a loop of its own a piece leaves with 1
                 # (break) or 2 (continue), and the receiver applies it to its loop; `return` in a piece and a labelled transfer are not written
                 if: name != 0 && (kind = Printer\field\atom || kind = Printer\field\frame) && Walk\lmx_text_to_int\among(name "return") != 0
@@ -10936,6 +10970,26 @@ immutable:
                         cut := cut + 1U
                     if: cut != 0U && cut < length(name)
                         name := Names\arena_bytes_count\intern(arena written_name cut)
+                # what the piece declares is its own: its name is no place of the caller
+                if: name != 0 && (kind = Printer\field\declaration || kind = Printer\field\record)
+                    before_it :size_t 0U
+                    while: before_it < state\piece_name_count
+                        if: (cast: (@byte) state\piece_names[before_it]) = (cast: (@byte) name)
+                            state\wanted := name
+                            return: Walk\state_rule_to_int\refuse(state "a name a piece reads of its caller and then declares is not written in this slice")
+                        before_it := before_it + 1U
+                    if: state\piece_own = 0
+                        state\piece_own := (cast: (@@) Memory\count_size\allocate(64U sizeof(@)))
+                    if: state\piece_own = 0 || state\piece_own_count >= 64U
+                        return: Walk\state_form_to_int\note(state "a piece that declares more names than the table holds")
+                    state\piece_own[state\piece_own_count] := (cast: (@) name)
+                    state\piece_own_count := state\piece_own_count + 1U
+                if: name != 0 && kind = Printer\field\atom
+                    declared_at :size_t 0U
+                    while: declared_at < state\piece_own_count
+                        if: (cast: (@byte) state\piece_own[declared_at]) = (cast: (@byte) name)
+                            return: 0
+                        declared_at := declared_at + 1U
                 if: name != 0 && kind = Printer\field\atom && declared_name != 0 && (cast: (@byte) name) = (cast: (@byte) declared_name)
                     own :int Walk\state_name_to_int_piece\add(state name 0)
                     if: own != 0
@@ -10949,7 +11003,8 @@ immutable:
                         kept_name :int Walk\state_name_to_int_piece\add(state name type)
                         if: kept_name != 0
                             return: kept_name
-                if: kind = Printer\field\frame || kind = Printer\field\group
+                # a declaration in a piece is the piece's own, as one in the body of a loop is the body's; what it is given may name places of the caller
+                if: kind = Printer\field\frame || kind = Printer\field\group || kind = Printer\field\declaration
                     holder :@KernelLmx (cast: (@KernelLmx) slot@)
                     if: holder != 0 && depth < 40U
                         cells :@@ (cast: (@@) holder\storage)

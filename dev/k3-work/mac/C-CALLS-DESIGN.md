@@ -38,8 +38,10 @@ whose shape equals the classes of its actuals (after the conversions the compile
 
 ## 3. The cost
 
-In the kernel's own text: about 96 distinct names in 157 calls (a text count; mac-finder's inventory will give the shapes). Estimated: ~120 wrappers × (≈200 bytes of
-method + ≈60 of a row) + a few new thunks ≈ 35–45 KB of C in lmx.c (4.4 MB, under 1 %), and rows looked up by name only for a `c.` call. A program pays only for the
+In the kernel and its tests: 468 `c.` calls in code, 125 distinct names (mac-finder, dev/k3-work/mac-finder/C-CALLS.md; main
+db4bfa10b): builtins only `__atomic_*` (7 names, 11 calls), variadic printf ×18, snprintf ×18, fprintf ×6, the rest libc, pthread, Windows, sljit and decNumber;
+`SLJIT_S(i)` and two more are macros, which a wrapper compiles as well as a function. In the kernel's part (without tests) about 96 names. Estimated: ~120–150
+wrappers × (≈200 bytes of method + ≈60 of a row) + a few new thunks ≈ 35–50 KB of C in lmx.c (4.4 MB, about 1 %), and rows looked up by name only for a `c.` call. A program pays only for the
 names its own text calls; a program with none, nothing. The translation: one more small method per shape; I will measure both on a prototype before sharing.
 If question 0 is (b), the kernel's text needs no rows at all, and main's C does not change.
 
@@ -51,5 +53,5 @@ If question 0 is (b), the kernel's text needs no rows at all, and main's C does 
 
 ## Delegated
 
-mac-finder: the inventory of `c.` calls (names, shapes, builtins, variadic) — dev/k3-work/mac-finder/C-CALLS.md. mac-haiku: one test per shape once the answer to
+mac-finder: the inventory (done, C-CALLS.md). mac-haiku: one test per shape once the answer to
 question 0 is in.

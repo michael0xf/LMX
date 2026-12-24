@@ -1090,7 +1090,7 @@ An ordinary user Structure with the same name retains its own paths, such as `ne
 
 One dot between an initial identifier and its first member is accepted for any identifier root: `library.member`, `library.member\child`, `import: library.*`. The known-package inventory does not restrict lexical parsing; name resolution determines whether the name exists and what it denotes.
 
-`include` inserts the named file into the current source. When that file declares a kernel package, the name is a Structure of this text and its fields stay structural: `include: "../math.lm2"` is followed by `math\transform\pffft\pffft_transform_t`. The same holds for every kernel package. Documentation and examples that do not include the package source write the first step with a dot, as in `math.sdl\case\double\x\sqrt`.
+`include` brings the Structures of the named file into the [namespace](LMX_semantics.en.md#binding-places) where it is written; the graph keeps the written `include`, so a library is not copied into every actor that uses it. When that file declares a kernel package, its name is then an ordinary Structure of that namespace, and its fields are reached structurally: `include: "../math.lm2"` is followed by `math\transform\pffft\pffft_transform_t`. The same holds for every kernel package. Documentation and examples that do not include the package source write the first step with a dot, as in `math.sdl\case\double\x\sqrt`.
 
 A repeated name is selected by a zero-based occurrence: `S\(number)field`. The whole `(number)field` head is retained, with the number expression and name or call inside. Count all same-named fields of the owner before testing type or callability. `S\ (number)field` and `S\(number) field` violate adjacency.
 

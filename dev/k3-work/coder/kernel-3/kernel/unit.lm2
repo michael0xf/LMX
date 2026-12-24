@@ -88,6 +88,17 @@ immutable:
                 # what of this graph the running program's C holds already is not walked (kernel/splice.lm2 held)
                 # a selected Structure (sys.translate): a method of the running program it calls is compiled already and gets a prototype line, not a body
                 state\protos := 0
+                # of the records a selected Structure's unit declares only those it spells: KernelLmx and KernelArena are written by the walk as words
+                arena\spelled_names := 0
+                arena\spelled_count := 0U
+                if: outcome = 0 && state\code_root != 0 && state\code_root != root
+                    arena\spelled_room := 8U
+                    arena\spelled_names := (cast: (@@) Arena\arena_count_alignment\allocate(arena, arena\spelled_room * 2U * sizeof(@), sys.alignof(@)))
+                    if: arena\spelled_names = 0
+                        outcome := 2
+                    else:
+                        if: WalkText\arena_bytes_length_to_int\note(arena "KernelLmx" 9U) != 0 || WalkText\arena_bytes_length_to_int\note(arena "KernelArena" 11U) != 0
+                            outcome := 2
                 if: outcome = 0 && state\code_root != 0 && state\code_root != root
                     state\protos := LowerOut\to_ref_text\new()
                     if: state\protos = 0
@@ -215,6 +226,18 @@ immutable:
                         if: included = 2
                             outcome := 1
                             Unit\arena_refused_word_node_to_int\note(arena @(state\unwritten) "an os: branch that has no row in the table of targets" root)
+                    # an include: written inside a module, on its own level, is that module's (LMX_grammar :1093: it inserts the file where the line stands, and is seen from there
+                    # by the ordinary visibility): written only where a method of the module, or of a group in it, is in the unit; the line once. An include: at the root is everybody's
+                    # and is written above, as ever
+                    if: outcome = 0
+                        written_at :size_t 0U
+                        while: written_at < state\written_group_count
+                            above :@KernelLmx (cast: (@KernelLmx) state\written_groups[written_at])
+                            while: above != 0 && above != root
+                                if: UnitDeclarations\arena_holder_out_to_int\lines(arena above declarations) != 0
+                                    outcome := 2
+                                above := above\parent
+                            written_at := written_at + 1U
                     # the signatures that the aliases of the modules name (`S :: @Shape`): the typedefs `fnptr: S (…) result` of the declarations
                     if: outcome = 0
                         aliased_answer :int Walk\state_holder_text_to_int\aliases(state root declarations 0U)
@@ -816,7 +839,8 @@ immutable:
                     LowerOut\text_to_int\release(part)
                     branch_row := branch_row + 1U
                     branch_word := Target\row_column\cell(branch_row 0)
-                Memory\address\free(gnodes)
+                state\written_groups := gnodes
+                state\written_group_count := groups
                 Memory\address\free(gbound)
                 if: r0sink != 0
                     LowerOut\text_bytes_count_to_int\add(final r0sink\bytes r0sink\used)

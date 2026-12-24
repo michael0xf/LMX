@@ -35,3 +35,11 @@ Build places are given by haiku (at most two in the machine beside Opus's join).
 - The definition skip is by name: `kernel/walk.lm2`, group `statement`, `declared_cell := level(state\method name)` / `state\named = 1 && declared_cell = body`.
 - `names-attempt.patch`: (a) the text's own root name first in `structure()`; (b) the cell itself asked for among the name's occurrences after that skip. Generations equal, but the refusal «frame_nogroup Service» stays: another pass types the same cell (not yet found) or the occurrence walk does not see it.
 - Next step: a print at the entry of that skip and at the call() caller, to tell which pass reaches it. Cases: own_service, own_thread (kernel-3/tests here).
+
+## Where the book programs stand (23 December, 23:35)
+
+- e086: `priority_fn :PrioritySignature @(Priorities\lookup)` in the root read from the program: a pointer-to-method declaration of the root (not a plain data cell).
+- r075_use: `S1` used as part of an expression (`got :int 1 + 2 + S1 S2 + 4`), a structure inclusion, not a name read.
+- e112, e114: `copy(@Original)`, `merge(…)` produce the Structures; their paths wait for those forms.
+- e067, g023 (`path_level int`): a step through a block `int:` needs (a) the step into the block's lmx (a match of a frame headed by a TYPE word; tried, passes), (b) its `count := 1` cells known as declarations of that TYPE, with their places in the graph. (b) is not a small step.
+- g001: `\place` where `place` is a local of the method itself: to read against :2179.

@@ -94,6 +94,8 @@ immutable:
             # 0 until the name `decimal` is met, then decimal_class: a value of that TYPE cannot exist where the word was never written, so a walk asks about one only then
             # (a pointer, as every cell of the roots is read)
             decimal_written :@KernelLmx
+            # the cell of the newest row of the table of common TYPEs, 0 while there is none
+            common_rows :@@
         KernelLinkFields:
             value :@KernelLmx
             next :@@
@@ -113,6 +115,10 @@ immutable:
             receiver :@@
             forbidden :int
             next :@@
+        # a row of the table of common TYPEs (kernel/common_table.lm2): the ordered pair, their common TYPE and the older row
+        KernelCommonFields:
+            left :@KernelLmx, right :@KernelLmx, common :@KernelLmx
+            next :@KernelLmx
         KernelReserveFields:
             key :@@
             capacity :@size_t
@@ -244,12 +250,19 @@ immutable:
             # the platforms the product compiled in this arena is written for, the bits of Static platforms (the rows of `targets` of its recipe; without them every one): a decision that a size
             # takes part in is taken from them, not from the machine this tool runs on. 0: nobody told it, and the product is for this machine
             platforms :int
+            # a selected Structure being translated (sys.translate): the names of the records its unit spells, each followed by whether that record is written (spelled_count such pairs, room for
+            # spelled_room); 0 in the translation of a whole program, whose records are all written
+            spelled_names :@@
+            spelled_count :size_t
+            spelled_room :size_t
             # the waits of the Thread of this arena (ExchangeWait) and the number given last, which never comes twice
             waits :@
             wait_last :ulonglong
             # the letters that leave at the end of this turn (ExchangeLeaving), in their order
             leaving :@
             leaving_last :@
+            # how the turns of the program's own Thread exchange letters (Exchange item_end turned), laid by its first `post:`: a program that writes none has 0 here, and nothing of the exchange is in it
+            exchange :@
             # the open text door of the program (DoorInput, kernel/door.lm2); 0 till its first `Door\answered()`
             door :@
             # the one of them that a constant is being counted for (Fold agreed): the widths of the operation are that platform's. 0 at every other time: this machine's
@@ -374,6 +387,8 @@ immutable:
             monitor_held :@int
             outbox :@@, outbox_tail :@@, staged :@@, staged_tail :@@, free_nodes :@@
             inbox_count :@size_t, outbox_count :@size_t, staged_count :@size_t
+            # the bell of the Thread whose box this is (kernel/platform.lm2 bell_made): rung when a letter is accepted; 0 where the system gave none
+            bell :@@
         PostInboxSlotFields:
             target :@@, source_arena :@@
         PostLinkFields:
@@ -878,6 +893,8 @@ immutable:
         OperationAnswer:
             result :@KernelLmx
             rule :@char
+            # the common TYPE that a row of the table gave; the name of the TYPE that has none beside `decimal`, for the refusal to name both
+            common :@KernelLmx, other :@KernelLmx
         WalkState:
             arena :@KernelArena
             # 1 while the working place of a declaration of the root is filled from its cell
@@ -1036,6 +1053,8 @@ immutable:
             auto_name :@KernelLmx, auto_type :@KernelLmx
             call_bound :@KernelLmx
             reach_bound :@@
+            # the groups that the unit writes, kept for the declarations: a module's own include: lines are written only where the module is among them
+            written_groups :@@, written_group_count :size_t
             # the value of the statement being written, in which a call that declares failures may stand, and the method it called (Walk state_from_value_type_indent_text_to_int); the group last asked whether
             # it has the formal lm_f, and its answer
             fault_value :@@, fault_callee :@KernelLmx
@@ -1047,6 +1066,8 @@ immutable:
             fault_inner :int
             held_slots :@@, held_serials :@size_t
             held_count :size_t, held_room :size_t, held_serial :size_t
+            # the written literals given to Array inputs in the statement now written: their declarations, which go before it, and its indent plus one (0 outside a statement)
+            literal_text :@LowerText, literal_indent :size_t
             # whether the input found by want_at stands under `required:` (want_required), and while a modifier block is being read, whether it is the one (mod_required)
             want_required :int, mod_required :int
             # the same for a `const:` block: the input is a constant, which is its own number (html LMX_semantics, const)

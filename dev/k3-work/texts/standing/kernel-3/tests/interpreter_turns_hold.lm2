@@ -1,0 +1,85 @@
+include: "<stddef.h>"
+include: "<stdio.h>"
+
+# A THREAD WHOSE ALGORITHM IS INTERPRETED AND ENDS EACH TURN BY sys.endturn() HOLDS NO MORE AFTER MANY TURNS THAN AFTER TWO (the condition of fable_pc, 24 December 2026; html/LMX_semantics 2947: the end of a turn is followed by the
+# collection of the owner's arena): the run is over, and counted out, before its arena is collected. The number of the case that failed, 0 where all are right
+TurnsHold:
+    import: @layout
+    arena:
+        arena :@KernelArena
+        return: size_t
+        # the bytes taken in the chunks that a collection judges
+        held:
+            sum :size_t 0U
+            at :@KernelChunk arena\first
+            while: at != 0
+                sum := sum + at\used
+                at := at\next
+            return: sum
+    box_word:
+        graph :@KernelLmx
+        word :@char
+        return: int
+        # the number that a field of Box holds in the Thread's own graph
+        number:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            cells :@@ (cast: (@@) graph\storage)
+            box :@KernelLmx 0
+            at :size_t 0U
+            while: at < length(graph)
+                name :@KernelLmx Names\arena_slot\lookup(arena cells + at)
+                if: Printer\arena_name_word\equals(arena name "Box") != 0
+                    box := (cast: (@KernelLmx) cells[at])
+                at := at + 1U
+            if: box = 0
+                return: -2
+            fields :@@ (cast: (@@) box\storage)
+            i :size_t 0U
+            while: i < length(box)
+                if: Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena fields + i) word) != 0
+                    return: ((cast: (@int) fields[i]))@
+                i := i + 1U
+            return: -3
+    return: int
+    run:
+        maker :@KernelLmx Thread\ref_lmx\current()
+        home :@KernelArena Thread\item_to_ref_KernelArena\arena(maker)
+        own :@KernelArena Message\canonical_chunk_size\open(Types\arena_to_ref_KernelArena\canonical(home) 4096U)
+        if: own = 0
+            return: 20
+        # the algorithm of the Thread is a text, so nothing of it has machine code; it makes 60 Arrays in every turn
+        text :@char "Box:\n    turns :int 0\n    sum :int 0\ni :int 0\nwhile: i < 60\n    filled :[]int [1 2 3 4 5 6 7 8]\n    filled[7] := Box\\turns\n    i := i + 1\n    if: i = 60\n        Box\\sum := Box\\sum + filled[7]\nBox\\turns := Box\\turns + 1\nsys.endturn()\nBox\\sum := 0 - 1\n"
+        graph :@KernelLmx L1Graph\arena_bytes_count\read(own text Memory\text\measure(text))
+        if: graph = 0
+            return: 21
+        made :@KernelLmx Thread\arena_graph_limit\create(own graph (cast: (ulong) -1))
+        if: made = 0
+            return: 22
+        own\main_due := InterpreterPost\arena_graph_to_int\main(own graph)
+        if: own\main_due != 1
+            return: 23
+        after_two :size_t 0U
+        n :int 0
+        while: n < 40
+            Thread\item\make_current(made)
+            turned :int InterpreterPost\arena_item_to_int\turned(own made)
+            finished :int Turn\item_now_body_status\finish(made Clock\ulong\now() 0)
+            count :int TurnsHold\box_word\number(graph "turns")
+            sum :int TurnsHold\box_word\number(graph "sum")
+            Thread\item\make_current(maker)
+            if: turned != 0 || finished != 0
+                return: 1
+            n := n + 1
+            # each turn ran from the first line to sys.endturn() and no further
+            if: count != n || sum != n * (n - 1) / 2
+                return: 2
+            if: own\interpreted != 0
+                return: 3
+            if: n = 2
+                after_two := TurnsHold\arena\held(own)
+        after_all :size_t TurnsHold\arena\held(own)
+        c.printf("bytes held: after 2 turns %llu, after 40 turns %llu\n" (cast: (ulonglong) after_two) (cast: (ulonglong) after_all))
+        if: after_all > after_two
+            return: 4
+        return: 0
+end: TurnsHold

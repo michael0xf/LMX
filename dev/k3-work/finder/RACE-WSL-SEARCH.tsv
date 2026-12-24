@@ -1,0 +1,61 @@
+case	where	first_word	test_file_path	file_exists_at_base
+parser_random	test	letter	lmx-dev/kernel-3/tests/parser_random.lm2	True
+mail	test	letter	lmx-dev/kernel-3/tests/mail.lm2	True
+running	test	letter	lmx-dev/kernel-3/tests/running.lm2	True
+executor_mail	test	letter	lmx-dev/kernel-3/tests/executor_mail.lm2	True
+deadline_expiry	test	letter	lmx-dev/kernel-3/tests/running.lm2	True
+types_arenas	test	letter	lmx-dev/kernel-3/tests/types_arenas.lm2	True
+interpreter_check	test	letter	lmx-dev/kernel-3/tests/interpreter_check.lm2	True
+deliver_letter	both	letter	lmx-dev/kernel-3/tests/deliver_letter.lm2	True
+choose_type	test	letter	lmx-dev/kernel-3/tests/choose_type.lm2	True
+mail_admit_ends	test	letter	lmx-dev/kernel-3/tests/mail_admit.lm2	True
+mail_admit_posts	test	letter	lmx-dev/kernel-3/tests/mail_admit.lm2	True
+mail_admit_takes	both	letter	lmx-dev/kernel-3/tests/mail_admit.lm2	True
+mail_admit_skips	both	letter	lmx-dev/kernel-3/tests/mail_admit.lm2	True
+turn_lent	both	letter	lmx-dev/kernel-3/tests/turn_lent.lm2	True
+turn_lent_root	test	letter	lmx-dev/kernel-3/tests/turn_lent_root.lm2	True
+door_text	test	letter	lmx-dev/kernel-3/tests/door_text.lm2	True
+exchange	both	LETTER	lmx-dev/kernel-3/tests/exchange.lm2	True
+sys_thread	both	sys.thread	lmx-dev/kernel-3/tests/sys_thread.lm2	True
+sys_thread_two	test	sys.thread	lmx-dev/kernel-3/tests/sys_thread_two.lm2	True
+bell	test	LETTER	lmx-dev/kernel-3/tests/bell.lm2	True
+post_form	both	post:	lmx-dev/kernel-3/tests/post_form.lm2	True
+exchange_loop	test	letter	lmx-dev/kernel-3/tests/exchange_loop.lm2	True
+two_threads	both	sys.thread	lmx-dev/kernel-3/tests/two_threads.lm2	True
+post_refused	test	sys.thread	lmx-dev/kernel-3/tests/post_refused.lm2	True
+post_named	both	post:	lmx-dev/kernel-3/tests/post_named.lm2	True
+post_values	both	LETTER	lmx-dev/kernel-3/tests/post_values.lm2	True
+post_address_refused	both	post:	lmx-dev/kernel-3/tests/post_address_refused.lm2	True
+post_undelivered	test	sys.thread	lmx-dev/kernel-3/tests/post_undelivered.lm2	True
+post_result	test	post:	lmx-dev/kernel-3/tests/post_result.lm2	True
+post_catch	both	sys.thread	lmx-dev/kernel-3/tests/post_catch.lm2	True
+post_graphs	both	LETTER	lmx-dev/kernel-3/tests/post_graphs.lm2	True
+post_timeout	both	letter	lmx-dev/kernel-3/tests/post_timeout.lm2	True
+post_catch_values	test	post:	lmx-dev/kernel-3/tests/post_catch_values.lm2	True
+model_input	test	letter	lmx-dev/kernel-3/tests/model_input.lm2	True
+post_actual_fails	test	post:	lmx-dev/kernel-3/tests/post_actual_fails.lm2	True
+post_interpreted	both	post:	lmx-dev/kernel-3/tests/post_interpreted.lm2	True
+post_open_wait	test	sys.thread	lmx-dev/kernel-3/tests/post_open_wait.lm2	True
+memory_returned	both	LETTER	lmx-dev/kernel-3/tests/memory_returned.lm2	True
+post_several	test	post:	lmx-dev/kernel-3/tests/post_several.lm2	True
+post_nine	test	sys.thread	lmx-dev/kernel-3/tests/post_nine.lm2	True
+post_made_inside	both	sys.thread	lmx-dev/kernel-3/tests/post_made_inside.lm2	True
+thread_names	both	sys.thread	lmx-dev/kernel-3/programs/thread_names.lm2	True
+post_main	test	letter	lmx-dev/kernel-3/tests/post_main.lm2	True
+post_main_fails	test	letter	lmx-dev/kernel-3/tests/post_main_fails.lm2	True
+door_turns	test	post:	lmx-dev/kernel-3/tests/door_turns.lm2	True
+post_bare_number	both	LETTER	lmx-dev/kernel-3/tests/post_bare_number.lm2	True
+post_ends_native	test	LETTER	lmx-dev/kernel-3/tests/post_ends_native.lm2	True
+post_ends_turn	both	LETTER	lmx-dev/kernel-3/tests/post_ends_turn.lm2	True
+collect_waits	test	post:	lmx-dev/kernel-3/tests/collect_waits.lm2	True
+interpreter_decimal	test	letter	lmx-dev/kernel-3/programs/interpreter_decimal.lm2	True
+interpreter_decimal_refused	test	letter	lmx-dev/kernel-3/programs/interpreter_decimal_refused.lm2	True
+interpreter_decimal_no_package	test	post:	lmx-dev/kernel-3/programs/interpreter_decimal_no_package.lm2	True
+made_reach	test	letter	lmx-dev/kernel-3/tests/made_reach.lm2	True
+post_native_made	both	LETTER	lmx-dev/kernel-3/tests/post_native_made.lm2	True
+
+# MISSING (test file not at the path, base f9373e0f9)
+array_commit	lmx-dev/kernel-3/tests/array_commit.lm2
+array_snapshot	lmx-dev/kernel-3/tests/array_snapshot.lm2
+array_snapshot_reason	lmx-dev/kernel-3/tests/array_snapshot_reason.lm2
+array_snapshot_oom	lmx-dev/kernel-3/tests/array_snapshot_oom.lm2

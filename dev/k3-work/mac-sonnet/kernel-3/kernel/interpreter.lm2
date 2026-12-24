@@ -1799,6 +1799,9 @@ immutable:
                     if: single != Interpreter\flows\next
                         return: single
                     found :@@ Interpreter\state_name_to_ref_ref\visible(state Names\arena_slot\lookup(arena slot))
+                    # a free name is the place of the nearest level upward (html/LMX_semantics, shadowing by levels), for a write as for a read
+                    if: found = 0
+                        found := Interpreter\state_name_to_ref_ref\declared_in_graph(state Names\arena_slot\lookup(arena slot))
                     if: found = 0
                         return: Interpreter\state_rule_to_int\refuse(state "a write to what is no place of an activation is not interpreted yet")
                     state\target := (cast: (@byte) found@)

@@ -1,0 +1,34 @@
+include: "<stddef.h>"
+
+# The Writer writes a cell that holds another's Structure as a COPY and prints no reference (fable_pc to mac-sonnet, 23 December 2026: a fault against the book
+# 15.3.3, «shared references»; for whoever takes it). The graph: a module with a group and a method, and a Structure `rows` whose one cell holds the method's
+# Structure itself. sys.toLmx writes the method's text a second time inside `rows`. Built as a check: the kernel and this file, the program WriterCopyProbe\run()
+WriterCopyProbe:
+    import: @layout
+    return: int
+    run:
+        arena :@KernelArena Arena\chunk_size\create(4096U)
+        if: arena = 0 || Types\arena_to_int\start(arena) != 0
+            return: 1
+        source :@char "outer:\n    method:\n        return: 1\nrows:\n    one:\n        0\n"
+        bytes :@KernelLmx Graph\arena_bytes_parent_count\create(arena 0 Memory\text\measure(source))
+        if: bytes = 0
+            return: 2
+        Memory\destination_source_count\copy((cast: (@) bytes\storage) source Memory\text\measure(source))
+        root :@KernelLmx sys.fromLmx(arena bytes)
+        if: root = 0
+            return: 3
+        top :@@ (cast: (@@) root\storage)
+        outer :@KernelLmx (cast: (@KernelLmx) top[0])
+        inner :@@ (cast: (@@) outer\storage)
+        rows :@KernelLmx (cast: (@KernelLmx) top[1])
+        held :@@ (cast: (@@) rows\storage)
+        one :@KernelLmx (cast: (@KernelLmx) held[0])
+        cells :@@ (cast: (@@) one\storage)
+        cells[0] := inner[0]
+        text :@KernelLmx sys.toLmx(arena root)
+        if: text = 0
+            return: 4
+        Platform\text_count\line((cast: (@char) text\storage) length(text))
+        return: 0
+end: WriterCopyProbe

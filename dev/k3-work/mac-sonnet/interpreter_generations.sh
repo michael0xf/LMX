@@ -56,13 +56,30 @@ cp "$OUT/check/product/lmx.lmx" "$OUT/check/product/check.lmx" || exit 2
 echo "=== interpreter_check: exit $?"
 tail -20 "$OUT/check/run.out" | cut -c1-300
 
-# main's kernel by main's own tool (the seed's generation of main) and by mine
-translate "$OUT/1/lmx" "$OUT/main" "$OUT/main/tool-program.lm2" "$OUT/same-main" "main by the seed's tool"
-build "$OUT/same-main/lmx.c" "$OUT/same-main/lmx"
-translate "$OUT/same-main/lmx" "$OUT/main" "$OUT/main/tool-program.lm2" "$OUT/same-main" "main by main's tool"
-translate "$OUT/3/lmx" "$OUT/main" "$OUT/main/tool-program.lm2" "$OUT/same-mine" "main by my tool"
-if cmp -s "$OUT/same-main/lmx.c" "$OUT/same-mine/lmx.c" && cmp -s "$OUT/same-main/lmx.lmx" "$OUT/same-mine/lmx.lmx"; then
-    echo "=== MAIN SAME"
-else
-    echo "=== MAIN DIFFERS"; exit 1
+# SKIP_MAIN=1 where the share changes what the translator writes: then main by main's tool and by mine differ by design
+if [ -z "${SKIP_MAIN:-}" ]; then
+    # main's kernel by main's own tool (the seed's generation of main) and by mine
+    translate "$OUT/1/lmx" "$OUT/main" "$OUT/main/tool-program.lm2" "$OUT/same-main" "main by the seed's tool"
+    build "$OUT/same-main/lmx.c" "$OUT/same-main/lmx"
+    translate "$OUT/same-main/lmx" "$OUT/main" "$OUT/main/tool-program.lm2" "$OUT/same-main" "main by main's tool"
+    translate "$OUT/3/lmx" "$OUT/main" "$OUT/main/tool-program.lm2" "$OUT/same-mine" "main by my tool"
+    if cmp -s "$OUT/same-main/lmx.c" "$OUT/same-mine/lmx.c" && cmp -s "$OUT/same-main/lmx.lmx" "$OUT/same-mine/lmx.lmx"; then
+        echo "=== MAIN SAME"
+    else
+        echo "=== MAIN DIFFERS"; exit 1
+    fi
+fi
+
+# one more check in the same run: ALSO=<name of a file of tests without .lm2> ALSO_RUN=<its program>
+if [ -n "${ALSO:-}" ]; then
+    mkdir -p "$OUT/also/sources/kernel" "$OUT/also/sources/test" "$OUT/also/product" || exit 2
+    cp "$OUT"/sources/kernel/*.lm2 "$OUT/also/sources/kernel/" && cp "$OUT/sources/tests/$ALSO.lm2" "$OUT/also/sources/test/" || exit 2
+    cp "$OUT/check/sources/recipe.lm2" "$OUT/also/sources/recipe.lm2"
+    printf '%s\n' "$ALSO_RUN" > "$OUT/also/sources/program.lm2"
+    translate "$OUT/3/lmx" "$OUT/also/sources" "$OUT/also/sources/program.lm2" "$OUT/also/product" "$ALSO"
+    build "$OUT/also/product/lmx.c" "$OUT/also/product/check"
+    cp "$OUT/also/product/lmx.lmx" "$OUT/also/product/check.lmx" || exit 2
+    ( cd "$OUT/also/product" && ./check > ../run.out 2>&1 )
+    echo "=== $ALSO: exit $?"
+    grep -v '^tool: the check' "$OUT/also/run.out" | tail -8 | cut -c1-300
 fi

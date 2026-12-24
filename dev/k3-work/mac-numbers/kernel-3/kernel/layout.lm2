@@ -298,6 +298,10 @@ immutable:
             leaving_last :@
             # how the turns of the program's own Thread exchange letters (Exchange item_end turned), laid by its first `post:`: a program that writes none has 0 here, and nothing of the exchange is in it
             exchange :@
+            # the main algorithm of a made Thread, the CODE of its own Structure: 1 its turn is due, 2 due when the box is empty (the last turn was its own, and the letters go between), 0 there is none, or it has returned; and
+            # 1 in `turn_ended` where the turn that runs was ended by `sys.endturn()`
+            main_due :int
+            turn_ended :int
             # the open text door of the program (DoorInput, kernel/door.lm2); 0 till its first `Door\answered()`
             door :@
             # the one of them that a constant is being counted for (Fold agreed): the widths of the operation are that platform's. 0 at every other time: this machine's

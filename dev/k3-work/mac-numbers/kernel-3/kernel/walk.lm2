@@ -3345,6 +3345,20 @@ immutable:
                     return: described
                 return: 0
         ---
+        arena_holder_to_int:
+            arena :@KernelArena
+            holder :@KernelLmx
+            return: int
+            # how the address of a Structure is asked by the block `@`: 2 as the one operand of `sys.thread`, 1 anywhere else
+            addressed:
+                above :@KernelLmx 0
+                if: holder\parent != 0
+                    above := Names\arena_address\lookup(arena (cast: (@) holder\parent))
+                if: above != 0
+                    if: Printer\arena_name\composite(arena above) = 0 && Printer\arena_name_word\equals(arena above "sys.thread") != 0
+                        return: 2
+                return: 1
+        ---
         state_data_to_ref_lmx:
             state :@WalkState
             slot :@@
@@ -3395,7 +3409,12 @@ immutable:
                 state\wanted := name
                 state\named := 0
                 found :@KernelLmx Walk\state_name_to_ref_lmx\structure(state name)
-                if: found = 0 || state\named != 1 || found\parent = 0 || Walk\state_group_to_int\declares_result(state found) != 0
+                if: found = 0 || state\named != 1 || found\parent = 0
+                    return: 0
+                # the Structure of a Thread is what it is: its CODE is the main algorithm of the Thread, and nobody calls it here
+                if: addressed = 2
+                    return: found
+                if: Walk\state_group_to_int\declares_result(state found) != 0
                     return: 0
                 if: addressed = 0 || steps != 0U
                     if: Walk\state_holder_to_int\holds_code(state found) != 0
@@ -3536,6 +3555,16 @@ immutable:
                     return: 1
                 # an Array has no row into a number: the rows of an address are those of a pointer (conversion_table.lm2)
                 given :@KernelTypeFields (cast: (@KernelTypeFields) from\storage)
+                # the language's `@Thread` and `@Message` take the address of a record (`@KernelLmx`, `lmx`: what sys.thread answers), and a Thread goes where a Message
+                # is asked (LMX_semantics 15.5)
+                if: wanted\family = Types\arena_to_ref_lmx\pointer(arena) && given\family = Types\arena_to_ref_lmx\pointer(arena)
+                    thread_to :@KernelLmx Types\arena_to_ref_lmx\thread_pointer(arena)
+                    message_to :@KernelLmx Types\arena_to_ref_lmx\message_pointer(arena)
+                    if: into = thread_to || into = message_to
+                        if: from = Types\arena_to_ref_lmx\lmx_pointer(arena) || from = Walk\state_head_to_ref_lmx\pointed(state Names\arena_bytes_count\intern(arena "@KernelLmx" 10U))
+                            return: 1
+                        if: into = message_to && from = thread_to
+                            return: 1
                 # «To convert a primitive» (LMX_semantics :229) is what the table is for: the address of a Structure goes into a place `@Model` by its fields. Other fields have no route; equal
                 # fields are one TYPE (the author, 30 November), and the admission of the place decides (15 where it is not written)
                 required :@KernelLmx Walk\state_model_to_ref_lmx\of_type(state into 0)
@@ -6047,6 +6076,26 @@ immutable:
                         if: LowerOut\text_word_to_int\add(text " :@KernelLmx 0\n") != 0
                             return: 2
                         return: 0
+                    # a null pointer of the language's `@Thread` or `@Message` (the builder made the record): C holds it as `@KernelLmx`, with as many `@`
+                    under :@KernelLmx Records\value\type_of(Printer\arena_slot_to_ref_byte\recorded(arena slot))
+                    levels :size_t 0U
+                    while: under != 0 && Walk\arena_type_to_int\pointer(arena under) != 0
+                        under := Walk\arena_type_to_ref_lmx\target(arena under)
+                        levels := levels + 1U
+                    thread_of :@KernelTypeFields (cast: (@KernelTypeFields) (Types\arena_to_ref_lmx\thread_pointer(arena))\storage)
+                    message_of :@KernelTypeFields (cast: (@KernelTypeFields) (Types\arena_to_ref_lmx\message_pointer(arena))\storage)
+                    if: levels != 0U && ((cast: (@byte) under) = (cast: (@byte) (thread_of\target)@) || (cast: (@byte) under) = (cast: (@byte) (message_of\target)@))
+                        LowerOut\text_count_to_int\spaces(text indent)
+                        LowerOut\text_name_to_int\add(text name)
+                        if: LowerOut\text_word_to_int\add(text " :") != 0
+                            return: 2
+                        while: levels > 0U
+                            if: LowerOut\text_char_to_int\put(text '@') != 0
+                                return: 2
+                            levels := levels - 1U
+                        if: LowerOut\text_word_to_int\add(text "KernelLmx 0\n") != 0
+                            return: 2
+                        return: 0
                     spelled :@KernelLmx WalkText\arena_slot_to_lmx\item(arena slot)
                     if: spelled = 0
                         return: Walk\state_form_to_int\note(state "record_text")
@@ -6768,6 +6817,9 @@ immutable:
                     if: cast_typedef != 0
                         stars := stars - 1
                         cast_word := cast_typedef
+                    # a bare `Thread` or `Message` of the language: C knows the record it names as KernelLmx
+                    if: cast_origin = 0 && Walk\state_language_to_int\record(state cast_word) != 0
+                        cast_word := Names\arena_bytes_count\intern(arena "KernelLmx" 9U)
                     shown_type := 0
                     while: stars > 0 && shown_type = 0
                         shown_type := LowerOut\text_char_to_int\put(text '@')
@@ -6821,6 +6873,9 @@ immutable:
                 word :@KernelLmx Names\arena_bytes_count\intern(arena bytes + at text\used - at)
                 if: word = 0
                     return: 0
+                if: Walk\state_language_to_int\record(state word) != 0
+                    text\used := started + ats
+                    return: LowerOut\text_word_to_int\add(text "KernelLmx")
                 # a name in another module (`@Calls\Host`): the module is the place the alias is looked up from, the alias alone is the word of the typedef
                 alias_origin :@KernelLmx 0
                 alias_word :@KernelLmx word
@@ -6919,7 +6974,7 @@ immutable:
                 else:
                     if: held_kind != Printer\field\record
                         return: 2
-                    typed_part := Printer\arena_record_part_to_ref_lmx\text(arena Printer\arena_slot_to_ref_byte\recorded(arena state\want_cell) Printer\part\type 0U)
+                    typed_part := Walk\state_name_to_ref_lmx\c_word(state Printer\arena_record_part_to_ref_lmx\text(arena Printer\arena_slot_to_ref_byte\recorded(arena state\want_cell) Printer\part\type 0U))
                 if: typed_part = 0 || length(typed_part) = 0U
                     return: 2
                 if: Walk\state_name_to_ref_lmx\structure_typed(state typed_part) != 0
@@ -7150,6 +7205,8 @@ immutable:
                             if: named_result != 0
                                 result_name := named_result
                                 pointers := 0U
+                            if: pointers != 0U && Walk\state_language_to_int\record(state result_name) != 0
+                                result_name := Names\arena_bytes_count\intern(arena "KernelLmx" 9U)
                             result_name := Walk\state_name_to_ref_lmx\c_word(state result_name)
                             if: result_name = 0 || length(result_name) = 0U
                                 state\wanted := Names\arena_slot\lookup(arena cells + at)
@@ -7335,6 +7392,8 @@ immutable:
                             if: named_result != 0
                                 result_name := named_result
                                 pointers := 0U
+                            if: pointers != 0U && Walk\state_language_to_int\record(state result_name) != 0
+                                result_name := Names\arena_bytes_count\intern(arena "KernelLmx" 9U)
                             result_name := Walk\state_name_to_ref_lmx\c_word(state result_name)
                             if: result_name != 0 && length(result_name) != 0U
                                 while: pointers > 0U
@@ -9472,7 +9531,7 @@ immutable:
                 if: kind != Operations\kinds\arithmetic && kind != Operations\kinds\bitwise && kind != Operations\kinds\logical && kind != Operations\kinds\address && kind != Operations\kinds\increment
                     return: Walk\state_form_to_int\note(state "sign")
                 if: kind = Operations\kinds\address && length(holder) = 1U
-                    model :@KernelLmx Walk\state_data_to_ref_lmx\node(state (cast: (@@) holder\storage) 1)
+                    model :@KernelLmx Walk\state_data_to_ref_lmx\node(state (cast: (@@) holder\storage) Walk\arena_holder_to_int\addressed(arena holder))
                     if: model != 0
                         out\sort := Operations\sorts\value
                         out\type := Types\arena_item\pointer(arena Walk\state_owner_to_ref_lmx\described(state model))
@@ -10330,6 +10389,21 @@ immutable:
                 ats :size_t 0U
                 while: ats < length(name) && chars[ats] = '@'
                     ats := ats + 1U
+                # a pointer to a bare `Thread` or `Message` of the language: C knows the record it names as KernelLmx
+                if: ats != 0U && (length(name) - ats = 6U || length(name) - ats = 7U)
+                    tail :@KernelLmx Names\arena_bytes_count\intern(arena chars + ats length(name) - ats)
+                    if: Walk\state_language_to_int\record(state tail) != 0
+                        record :@LowerText LowerOut\to_ref_text\new()
+                        if: record = 0
+                            return: name
+                        stars :size_t 0U
+                        while: stars < ats
+                            LowerOut\text_char_to_int\put(record '@')
+                            stars := stars + 1U
+                        LowerOut\text_word_to_int\add(record "KernelLmx")
+                        record_word :@KernelLmx Names\arena_bytes_count\intern(arena record\bytes record\used)
+                        LowerOut\text_to_int\release(record)
+                        return: record_word
                 if: length(name) - ats != 3U || chars[ats] != 'l' || chars[ats + 1U] != 'm' || chars[ats + 2U] != 'x'
                     return: name
                 made :@LowerText LowerOut\to_ref_text\new()
@@ -11171,6 +11245,13 @@ immutable:
                             held_word := tail
                             limit_step := limit_step * 2U
                         found := Walk\state_name_to_ref_lmx\structure(state tail)
+                # `Thread` and `Message` are names that the language gives every program, looked for after the program's own names (KERNEL-NAMES-AND-PROGRAM-NAMES, slice 1a)
+                if: length(tail) >= 6U && length(tail) <= 7U && (found != 0 || state\named = 0)
+                    language :@KernelLmx Walk\state_language_to_ref_lmx\described(state tail found)
+                    if: language != 0
+                        if: ats = 0U
+                            return: language
+                        return: Builder\arena_type_count\pointers(arena language ats 0)
                 if: found = 0
                     return: 0
                 described :@KernelLmx Walk\state_owner_to_ref_lmx\described(state found)
@@ -11207,6 +11288,60 @@ immutable:
                 if: Builder\word\ats(head) = 0U
                     return: 0
                 return: Walk\state_head_to_ref_lmx\structure(state head)
+        ---
+        state_language_to_ref_lmx:
+            state :@WalkState
+            name :@KernelLmx
+            found :@KernelLmx
+            return: @KernelLmx
+            # the description that a bare `Thread` or `Message` denotes in the text of a program: the one that the records of a Thread, of a message, carry. 0 where the
+            # name is neither, where the method is the system's (its `Thread` is the kernel's group), and where the Structure found by the name is the program's own
+            described:
+                arena :@KernelArena state\arena
+                if: arena\system_end = 0U
+                    return: 0
+                pointer :@KernelLmx 0
+                if: Printer\arena_name_word\equals(arena name "Thread") != 0
+                    pointer := Types\arena_to_ref_lmx\thread_pointer(arena)
+                if: Printer\arena_name_word\equals(arena name "Message") != 0
+                    pointer := Types\arena_to_ref_lmx\message_pointer(arena)
+                if: pointer = 0 || Walk\state_to_int\system_method(state) != 0
+                    return: 0
+                if: found != 0
+                    # the cell of the root that the Structure found stands under: the kernel's where that cell is one the system gave the root
+                    top :@KernelLmx found
+                    if: top\parent = 0
+                        return: 0
+                    while: top\parent\parent != 0
+                        top := top\parent
+                    root :@KernelLmx top\parent
+                    cells :@@ (cast: (@@) root\storage)
+                    at :size_t 0U
+                    while: at < arena\system_end && at < length(root) && (cast: (@byte) cells[at]) != (cast: (@byte) top)
+                        at := at + 1U
+                    if: at >= arena\system_end || at >= length(root)
+                        return: 0
+                fields :@KernelTypeFields (cast: (@KernelTypeFields) pointer\storage)
+                return: (cast: (@KernelLmx) (fields\target)@)
+        ---
+        state_language_to_int:
+            state :@WalkState
+            word :@KernelLmx
+            return: int
+            # 1 where the bare word names, in the method that is written, the Thread or the message of the language: C knows the record that a pointer to it names as
+            # KernelLmx, so every place that writes such a pointer writes `@KernelLmx` for it
+            record:
+                arena :@KernelArena state\arena
+                if: word = 0 || length(word) < 6U || length(word) > 7U
+                    return: 0
+                if: Printer\arena_name_word\equals(arena word "Thread") = 0 && Printer\arena_name_word\equals(arena word "Message") = 0
+                    return: 0
+                resolved :@KernelLmx Walk\state_head_to_ref_lmx\structure(state word)
+                if: resolved = 0
+                    return: 0
+                thread_of :@KernelTypeFields (cast: (@KernelTypeFields) (Types\arena_to_ref_lmx\thread_pointer(arena))\storage)
+                message_of :@KernelTypeFields (cast: (@KernelTypeFields) (Types\arena_to_ref_lmx\message_pointer(arena))\storage)
+                return: (cast: (int) ((cast: (@byte) resolved) = (cast: (@byte) (thread_of\target)@) || (cast: (@byte) resolved) = (cast: (@byte) (message_of\target)@)))
         ---
         state_owner_to_ref_lmx:
             state :@WalkState
@@ -12744,7 +12879,7 @@ immutable:
                                 if: LowerOut\text_char_to_int\put(text ']') != 0
                                     return: 2
                                 return: 0
-                    model :@KernelLmx Walk\state_data_to_ref_lmx\node(state (cast: (@@) holder\storage) 1)
+                    model :@KernelLmx Walk\state_data_to_ref_lmx\node(state (cast: (@@) holder\storage) Walk\arena_holder_to_int\addressed(arena holder))
                     if: model != 0
                         kept_callee_of :@KernelLmx state\bind_callee
                         kept_name :@KernelLmx state\want_name

@@ -318,7 +318,7 @@ immutable:
                         outer :@KernelLmx 0
                         if: state\group != 0
                             outer := state\group\parent
-                        while: into\hits = 0 && outer != 0
+                        while: into\hits = 0 && outer != 0 && (outer\parent != 0 || Walk\state_to_int\system_method(state) = 0)
                             before := state\scanned_cells
                             Walk\state_container_limit_into_to_int\scan(state outer (cast: (size_t) -1) into)
                             state\cells_module := state\cells_module + (state\scanned_cells - before)

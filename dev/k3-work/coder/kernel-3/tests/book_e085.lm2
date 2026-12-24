@@ -1,0 +1,23 @@
+include: "<stddef.h>"
+
+# e085: example 82 (LMX_semantics.en.md:979); example 85 (LMX_semantics.en.md:1015)
+SumSignature :: (int: a b; return: int)
+
+SumContext:
+    int: a b
+    return: int
+    sum:
+        return: a + b
+
+sumPtr :@SumSignature @(SumContext\sum)
+
+E085:
+    import: @layout
+    return: int
+    run:
+        differs :int 0
+        got :int sumPtr(a := 2, b := 3)
+        if: got != 5
+            Platform\text_code\line("e085 sumPtr, book 5" (cast: (int) (got)))
+            differs := 1
+        return: differs

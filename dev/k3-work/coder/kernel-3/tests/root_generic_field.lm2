@@ -1,0 +1,28 @@
+include: "<stddef.h>"
+
+# the [3]T group of LMX_semantics :427-431, with T taken from pointers to Model (tests/type_from_actual.lm2:49, tests/family/arrays_family.lm2:88-89): a pointer's field is read as p\n
+TcHuntC06:
+    import: @layout
+    Model:
+        n :int 7
+        m :int 1
+    ---
+    Trio:
+        T :lmx
+        T: a b c
+        return: int
+        total:
+            return: a\n + b\n + c\n
+    ---
+    return: int
+    run:
+        xs :[3]Model
+        xs[1]\n := 4
+        xs[2]\n := 3
+        p :@Model @xs[0]
+        q :@Model @xs[1]
+        r :@Model @xs[2]
+        got :int TcHuntC06\Trio\total(p, q, r)
+        if: got != 14
+            return: 1
+        return: 0

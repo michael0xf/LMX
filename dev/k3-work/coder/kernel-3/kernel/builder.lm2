@@ -1121,6 +1121,9 @@ immutable:
                     if: Scan\text_end_index_start_to_int\number_at((cast: (@char) digits\storage), length(digits), 0U) != 0
                         if: Types\item_to_ref_lmx\numeric(type) = Types\arena_to_ref_lmx\floating_class(arena)
                             return: Literal\arena_type_text_count_negate\written(arena, type, (cast: (@char) digits\storage), length(digits), negate)
+                    # a `decimal` place encodes the spelling itself (Numbers, the one encoder): a machine TYPE would not hold its digits
+                    if: Types\arena_type_to_int\decimal_cell(arena type) != 0
+                        return: Admission\arena_type_literal_negate\record(arena type tail negate)
                     # a character or a string takes the record the walk would have given it
                     # A non-floating numeral is typed too, then the integer place path reads its exact record and keeps low bits.
                     tail := Literal\arena_literal\typed(arena tail)

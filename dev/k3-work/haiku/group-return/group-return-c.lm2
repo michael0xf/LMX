@@ -1,0 +1,25 @@
+include: "<stddef.h>"
+
+# group-return-c: swap returns (x y) in input order; the left group (b a) performs the swap.
+# Book: LMX_semantics.en.md section 14.2 (line 2322): the right-hand values are obtained before
+# the first store, and matching is positional. Example e110.lm2 uses the same left-group form.
+# Exit 0 when a is now 2 and b is now 1; otherwise the number of the first failed check.
+Swapper:
+    x :int
+    y :int
+    return: @
+    swap:
+        return: (x y)
+
+GroupReturnC:
+    import: @layout
+    return: int
+    run:
+        a :int 1
+        b :int 2
+        (b a) := Swapper\swap(a b)
+        if: a != 2
+            return: 1
+        if: b != 1
+            return: 2
+        return: 0

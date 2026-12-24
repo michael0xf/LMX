@@ -1,0 +1,36 @@
+# Contract assertions for the new constructors, not a recorded execution.
+# MENDED by haiku, 24 December 2026, for the removal of the five modules that nothing calls (REMOVE.txt, this folder); base c3282ae20.
+# What went, and why: the checks that called SyntaxGraph (the operation of the base's lines 13-19, the path of 25-27, the type name of
+# 47-50) and the check that called FrameTypes (the two element axes of 37-46), with the fixtures only they used (head, operation, axes,
+# label). What stays: the arena, the descriptors `one`, `two`, `integer`, `left`, `right`; the Modifiers checks (5-8); and the graph
+# constructor's check of the stream, which now tests its two items directly, where the path check tested them through SyntaxGraph:
+# the stream keeps both items, without silently reducing them (return 4). The exit values that remain are the base's.
+RepairGraphCheck:
+    import: @layout
+    return: int
+    run:
+        arena :@KernelArena Arena\chunk_size\create(256U)
+        if: arena = 0 || Types\arena_to_int\start(arena) != 0
+            return: 1
+        int: one := 1, two := 2
+        integer :@KernelLmx Types\arena_to_ref_lmx\integer(arena)
+        left :@byte Records\arena_description_source\write(arena integer @one)
+        right :@byte Records\arena_description_source\write(arena integer @two)
+        # An LMX stream keeps both items, without silently reducing them.
+        stream :@KernelLmx Graph\arena_parent_count\create(arena 0 2U)
+        values :@@ (cast: (@@) stream\storage)
+        values[0] := left
+        values[1] := right
+        if: length(stream) != 2U || values[0] != left || values[1] != right
+            return: 4
+        members :@ 0
+        if: Modifiers\head_address\contains(@members left) != 0
+            return: 5
+        if: Modifiers\arena_head_address\add(arena @members left) != 0 || Modifiers\arena_head_address\add(arena @members left) != 0
+            return: 6
+        if: Modifiers\head_address\contains(@members left) = 0 || Modifiers\head_address\contains(@members right) != 0
+            return: 7
+        if: Modifiers\arena_head_address\remove(arena @members left) != 0 || Modifiers\head_address\contains(@members left) != 0
+            return: 8
+        Arena\arena\release(arena)
+        return: 0

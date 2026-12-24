@@ -25,9 +25,10 @@ B. Правки текста (точные строки c3282ae20):
   lmx-dev/kernel-3/kernel/layout.lm2: строк с именами этих модулей нет, правки не нужны.
 
 C. Не удалять, но затронуто (решает Опус):
-  lmx-dev/kernel-3/tests/repair_graph.lm2 (строка таблицы 173, RepairGraphCheck): обращается к SyntaxGraph (строки 14, 25, 49) и
-  FrameTypes (строки 43, 44). Тест проверяет и другое (граф и конструкторы), поэтому его не удаляю. После удаления не соберётся,
-  пока эти строки не переписаны. Я в нём ничего не менял.
+  lmx-dev/kernel-3/tests/repair_graph.lm2 (строка таблицы 173, RepairGraphCheck) остаётся. Мендинг по решению Опуса лежит здесь же:
+  remove-five/repair_graph.lm2 (заменяет файл целиком). Убрано: проверки, вызывающие SyntaxGraph (строки 14–19, 25–27, 47–50 базы
+  c3282ae20), и FrameTypes (37–46), с их фикстурами (head, operation, axes, label). Оставлено: дескрипторы, Modifiers (строки 5–8),
+  проверка стрима (два элемента напрямую, возврат 4), возврат 0. Таблица не меняется.
   Четыре теста массивов вызывают инфраструктуру (Records, Ownership, Arena, Graph, RuntimeRecords, Types, Message, ExecutionRoots,
   Thread): это зависимости, а не чужие проверки. Исключение: tests/array_commit.lm2 вызывает ArraySnapshot (строки 36, 46, 52: capture и release).
   Оба модуля удаляются вместе, поэтому тест array_commit уходит целиком.
@@ -39,10 +40,11 @@ D. Копии в src/ (их пересобирает tools/layout_src.sh при 
   src/tests/array_commit.lm2, src/tests/array_snapshot.lm2, src/tests/array_snapshot_oom.lm2, src/tests/array_snapshot_reason.lm2
   src/tests/repair_graph.lm2 (меняется вместе со своим тестом, см. C)
 
-E. Документы, которые называют модули (не в списке; решение Опуса):
-  docs/spec/patterns/LMX_Fn_Receivers/: LMX_Receivers.lmx, src/array_expression_ops.lmx, tests/effect_contracts.json,
-  tests/effect_formatting_review.json, tests/source_contract_revision_20261126.json
-  html/search-index/manifest.json, html/source-files.json (сгенерированные файлы, обновятся при публикации)
+E. Документы (решение Опуса от 24 декабря; finder и haiku проверили по 7b1554b50):
+  docs/spec/patterns/LMX_Fn_Receivers/ (9 строк в 5 файлах: LMX_Receivers.lmx, src/array_expression_ops.lmx, tests/*.json): это
+  FxArraySnapshot, другая группа; подстрока ArraySnapshot совпала по Fx-префиксу. Модуль не названо, правок нет.
+  html/search-index/manifest.json, html/source-files.json: генерируются, не править.
+  Остаются как записи своего дня (не править): lmx-dev/redesign/astra/ и lmx-dev/review/fable/, список ниже.
   lmx-dev/redesign/astra/: 03-KERNEL-3-ARCHITECTURE.ru.md, 04-MIGRATION-STATUS.ru.md, DOCS-REVIEW-20261214.ru.md, TOOLS-RESTORATION.ru.md,
   kernel3_bootstrap_probe.json, kernel_draft_alignment.json, restoration_manifest.json, restored_source_migration.json,
   tool_source_syntax.json, verification_20261214_followup/bootstrap_regressions.json, verification_20261214_followup/kernel3_static.json

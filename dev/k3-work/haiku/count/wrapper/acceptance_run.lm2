@@ -52,13 +52,16 @@ AcceptanceRun:
                 else:
                     whole :@LowerText LowerOut\to_ref_text\new()
                     index :@LowerText LowerOut\to_ref_text\new()
+                    kept :int 0
                     if: whole = 0 || index = 0
                         c.printf("NOT-RUN %s no memory for the text of the sources\n" case_name)
                     else:
-                        AcceptanceRun\case_one\run(own whole index case_name recipe_path sources_folder program_path entry)
-                    LowerOut\text_to_int\release(whole)
-                    LowerOut\text_to_int\release(index)
-                    Arena\arena\release(own)
+                        kept := AcceptanceRun\case_one\run(own whole index case_name recipe_path sources_folder program_path entry)
+                    # a Thread of the case that still works keeps its arena and its texts: nothing is given back under it
+                    if: kept = 0
+                        LowerOut\text_to_int\release(whole)
+                        LowerOut\text_to_int\release(index)
+                        Arena\arena\release(own)
                 c.fflush(c.NULL)
                 Memory\address\free(case_name)
                 Memory\address\free(recipe_path)
@@ -148,15 +151,37 @@ AcceptanceRun:
                 c.printf("NOT-RUN %s no memory for the result\n" case_name)
                 return: 0
             said :@char 0
+            left :int 0
+            # THE TURN OF THE CASE: as the started program does (kernel/stub.lm2, begin and finish), the case runs in a Thread of its own,
+            # made on the case's arena with the case's graph as its root, and that Thread is the current one while the method runs: a `post:`
+            # or `sys.thread` is refused outside a turn of a Thread of the arena it acts in (kernel/interpreter_post.lm2)
+            turn :@KernelLmx Thread\arena_graph_limit\create(arena root 3600000U)
+            if: turn = 0
+                c.printf("NOT-RUN %s no Thread for the turn of the case\n" case_name)
+                return: 0
+            if: Thread\item_to_int\enter(turn) != Thread\status\ok
+                c.printf("NOT-RUN %s the turn of the case does not begin\n" case_name)
+                return: 0
             # named and payload are given as 0 here: an omitted default is read from the program's graph (found by mac-opus)
             flow :int Interpreter\arena_group_method_arguments_result_rule_to_int\run(arena group method 0 answer @said 0 0)
+            # the end of the turn, as the program's finish (kernel/stub.lm2): a document that came too late is refused; the Thread is left;
+            # the Threads it started are settled and closed before the arena goes; where one still works, the arena is kept (launched)
+            Door\arena_to_size_t\ended(arena)
+            if: arena\exchange != 0
+                turned :@Exchange\Turned (cast: (@Exchange\Turned) arena\exchange)
+                turned(turn, 2)
+            Thread\item_to_int\leave(turn)
+            if: Settle\item_arena_deadline\one_level(turn arena Clock\size_t\now() + 10000U) != 0 || ThreadMail\arena_item\close(arena turn) != 0
+                left := 1
             if: flow = Interpreter\flows\returned
                 c.printf("RESULT %s value state=%d negative=%d magnitude=%llu\n" case_name answer\state answer\negative answer\magnitude)
             if: flow = Interpreter\flows\refused && said != 0
                 c.printf("RESULT %s refused %s\n" case_name said)
             if: flow != Interpreter\flows\returned && (flow != Interpreter\flows\refused || said = 0)
                 c.printf("RESULT %s flow %d\n" case_name flow)
-            return: 0
+            if: left != 0
+                c.printf("THREAD-LEFT %s a Thread of the case still works: its arena is kept\n" case_name)
+            return: left
         ---
     holder_path:
         arena :@KernelArena

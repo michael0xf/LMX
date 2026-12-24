@@ -839,6 +839,8 @@ immutable:
                                 letter :@KernelLmx Deliver\arena_destination_payload\create(donor lender request)
                                 if: letter != 0 && Calls\arena_graph_body\put(side served @(Interpreter\arena_lexical_result\serve)) = 0 && Thread\arena_parent_child\add(above parent_thread service) = Thread\status\ok
                                     schedule :@KernelLmx Thread\item_to_ref_lmx\schedule(service)
+                                    # the checks stay in the arena of this Thread while their letter waits: that arena is not collected at endturn, for the root of the tool has no post box
+                                    # (kernel/stub.lm2 takes Turn finish, and so the collection, only with one); a box given to it needs them retained (ExecutionRoots arena_value retain)
                                     if: Schedule\item_now\wait(schedule Clock\ulong\now()) = 0 && RunningLane\arena_schedule\start(side schedule) = 0 && Schedule\item_runner_letter_donor\lend(Thread\item_to_ref_lmx\schedule(lender) service letter donor) = 0
                                         ToolBuild\build\stage := 1
                                         sys.endturn()

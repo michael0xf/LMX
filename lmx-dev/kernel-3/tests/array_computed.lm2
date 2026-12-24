@@ -1,0 +1,69 @@
+include: "<stddef.h>"
+
+# array_computed.lm2 (examples, 24 December 2026): a local Array whose extent is computed, `out :[n]int`, where n is an input of its method (LMX_semantics
+# :2766: a computed requirement gets a local description in the frame, and an instance whose extents are all written has fixed storage and an immutable length, a zero extent included). The checks:
+# written and read; the length; the Array returned by a method; an extent of 0; an extent that changes between two calls; an extent from an input.
+# Two computed axes `[n][m]int` are not written yet (15 by name). run returns 0, or the number of the check that gave another answer.
+Written:
+    n :size_t
+    return: int
+    check:
+        out :[n]int
+        if: n < 2U
+            return: 1
+        out[0] := 5
+        out[1] := 6
+        if: out[0] != 5 || out[1] != 6
+            return: 2
+        return: 0
+
+Measured:
+    n :size_t
+    return: int
+    check:
+        out :[n]int
+        if: length(out) != n
+            return: 1
+        return: 0
+
+Made:
+    n :size_t
+    return: []int
+    make:
+        out :[n]int
+        index :size_t 0U
+        while: index < n
+            out[index] := (cast: (int) index) * 3 + 1
+            index := index + 1U
+        return: out
+
+ArrayComputed:
+    import: @layout
+    return: int
+    run:
+        if: Written\check(4U) != 0
+            return: 1
+        if: Measured\check(5U) != 0
+            return: 2
+        r :[]int Made\make(4U)
+        if: length(r) != 4U
+            return: 3
+        if: r[0] != 1 || r[1] != 4 || r[2] != 7 || r[3] != 10
+            return: 4
+        if: Measured\check(0U) != 0
+            return: 5
+        z :[]int Made\make(0U)
+        if: length(z) != 0U
+            return: 6
+        a :[]int Made\make(2U)
+        b :[]int Made\make(3U)
+        if: length(a) != 2U
+            return: 7
+        if: length(b) != 3U
+            return: 8
+        if: length(a) != 2U
+            return: 9
+        big :[]int Made\make(6U)
+        if: length(big) != 6U
+            return: 11
+        return: 0

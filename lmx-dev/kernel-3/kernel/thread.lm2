@@ -9,6 +9,8 @@ immutable:
             invalid :int 1
             stopped :int 2
             owner_refused :int 3
+            # what `dispatch` answers for a step of a Thread whose turn is lent: it started no body, and the step ends without the boundary
+            lent :int -1000000
         state:
             idle :int 0
             turn :int 1
@@ -795,6 +797,10 @@ immutable:
                     return: entered
                 body :int item_entry\landed(current action)
                 item_to_int\leave(current)
+                # a lender has handed over its arena with its turn and takes no step until both come back: a step that started no body ended no turn, so it takes no
+                # boundary and collects nothing (one worker in an arena at a time; a collection only at the end of a turn of the arena's own Thread)
+                if: body = status\lent
+                    return: status\ok
                 boundary :int Turn\item_now_body_status\finish(current stamp body)
                 if: boundary != 0 || body != 0
                     return: status\invalid
@@ -843,7 +849,8 @@ immutable:
                 Thread\item\make_current(subject)
                 outcome :int item_entry_now\within(subject, (cast: (@Calls\Host) (slot\body)@), reading)
                 Schedule\item_now\tick(schedule reading)
-                if: outcome = status\ok
+                # no work over its children for a Thread whose turn is lent: it settles them into the arena the runner stands on
+                if: outcome = status\ok && (slot = 0 || Memory\cell\acquire(slot\runner) = 0)
                     outcome := children(subject budget reading)
                 Thread\item\make_current(previous)
                 return: outcome
@@ -928,7 +935,7 @@ immutable:
                                     Memory\cell_value\release(slot\runner 0)
                                     return: status\invalid
                                 ---
-                            return: 0
+                            return: status\lent
                         ---
                     ---
                 if: entry != 0

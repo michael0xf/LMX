@@ -305,6 +305,25 @@ immutable:
         # the pieces that a local Array of the language is made of (the walk writes the calls, one rule for the axes and for the elements, any rank): the record of the
         # axes of a given rank, each extent stored through a pointer in written order, then the Array of its element TYPE (the translator gave its offset among the
         # system TYPEs and its levels of pointers) and of those axes, in the arena of the current Thread
+        # the maker of a local Array whose extents are computed (LMX_semantics :2766): its count is the product of the extents its axes hold, 0 where that is more than a size
+        offset_levels_axes_to_ref_lmx:
+            size_t: offset levels
+            axes :@KernelLmx
+            return: @KernelLmx
+            computed:
+                if: axes = 0
+                    return: 0
+                cells :@@ (cast: (@@) axes\storage)
+                count :size_t 1U
+                at :size_t 0U
+                while: at < length(axes)
+                    extent :@size_t (cast: (@size_t) cells[at])
+                    if: extent = 0 || (extent@ != 0U && count > (cast: (size_t) -1) / extent@)
+                        return: 0
+                    count := count * extent@
+                    at := at + 1U
+                return: Arrays\offset_levels_axes_count_to_ref_lmx\array(offset levels axes count)
+        ---
         rank_to_ref_lmx:
             rank :size_t
             return: @KernelLmx

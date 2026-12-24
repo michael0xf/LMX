@@ -210,7 +210,7 @@ InterpreterCheck:
         failed := failed + InterpreterCheck\text_value_rule_to_int\one("x :double 1.0 * 3.0 * 3.0\n        return: (cast: (int) (x * 1000000.0))" 9000000 0 "" 0 0)
         # sizeof of a system TYPE and of a pointer is what C says; of anything else it is told as not written
         failed := failed + InterpreterCheck\text_value_rule_to_int\one("return: (cast: (int) (sizeof(int) + sizeof(@) * 100 + sizeof(size_t) * 10000 + sizeof(@@int) * 1000000))" 8080804 0 "" 0 0)
-        failed := failed + InterpreterCheck\text_value_rule_to_int\one("x :int 5\n        return: (cast: (int) sizeof(x))" 0 "a sizeof of what is no system TYPE and no pointer is not interpreted yet" "" 0 0)
+        failed := failed + InterpreterCheck\text_value_rule_to_int\one("x :int 5\n        return: (cast: (int) sizeof(x))" 4 0 "" 0 0)
         # sizeof of an Array is the size of its elements: a value, an Array of two axes, a written Array TYPE
         failed := failed + InterpreterCheck\text_value_rule_to_int\one("text :[64]char\n        return: (cast: (int) sizeof(text))" 64 0 "" 0 0)
         failed := failed + InterpreterCheck\text_value_rule_to_int\one("b :[3]int\n        return: (cast: (int) sizeof(b))" 12 0 "" 0 0)

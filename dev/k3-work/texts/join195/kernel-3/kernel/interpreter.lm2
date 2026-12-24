@@ -1537,6 +1537,15 @@ immutable:
                     # a Structure goes as it stands
                     if: UnitDeclarations\arena_slot_to_int\is_method(state\arena (cast: (@@) @node)) = 0 || Unit\state_slot_to_int\holds_method(walking (cast: (@@) @node)) != 0
                         return: 0LL
+                    # these words stand, whatever the place that asked says after them (state library_rule)
+                    said :@char (cast: (@char) Memory\count_size\allocate(256U 1U))
+                    called :@KernelLmx Names\arena_address\lookup(state\arena (cast: (@) node))
+                    if: said != 0 && called != 0 && length(called) < 100U
+                        c.snprintf(said 256U "the running program holds no machine code of a method whose address is taken as `@`: %.*s" (cast: (int) length(called)) (cast: (@char) called\storage))
+                        kept :@KernelLmx Names\arena_bytes_count\intern(state\arena said Memory\text\measure(said) + 1U)
+                        if: kept != 0
+                            state\library_rule := (cast: (@char) kept\storage)
+                    Memory\address\free(said)
                     return: -1LL
                 return: (cast: (longlong) (cast: (uintptr_t) code))
         ---
@@ -4574,13 +4583,10 @@ immutable:
                     Platform\text\line("tool: the checks of the build were not run: no memory for the arena of the asking Thread")
                     return: 3
                 asker :@KernelLmx Thread\arena_graph_limit\create(home, Graph\arena_parent_count\create(home 0 0U), (cast: (ulong) -1))
-                # the graph of the interpreter's Thread holds the checks. The lane may end its first turn before the letter with them has come, and the collection at the end of a turn lets go what
-                # nothing in the arena names (interpreter_check, 3 runs of 120: «more arguments than the method has inputs»)
                 graph :@KernelLmx Graph\arena_parent_count\create(arena 0 1U)
                 if: asker = 0 || graph = 0
                     Platform\text\line("tool: the checks of the build were not run: no memory for the asking Thread")
                     return: 3
-                ((cast: (@@) graph\storage))[0] := (cast: (@) tests)
                 service :@KernelLmx Thread\arena_graph_limit\create(arena, graph, (cast: (ulong) -1))
                 if: service = 0
                     Platform\text\line("tool: the checks of the build were not run: the program's arena takes no Thread of its own")
@@ -4588,6 +4594,10 @@ immutable:
                 if: Calls\arena_graph_body\put(arena graph @(Interpreter\arena_lexical_result\serve)) != 0 || Thread\arena_parent_child\add(home asker service) != Thread\status\ok
                     Platform\text\line("tool: the checks of the build were not run: the interpreter's Thread could not be set up")
                     return: 3
+                # the graph of the interpreter's Thread holds the checks. The lane may end its first turn before the letter with them has come, and the collection at the end of a turn lets go what
+                # nothing in the arena names (interpreter_check, 3 runs of 120: «more arguments than the method has inputs»). Here, after the Thread has its parent: taking a child walks the
+                # whole graph of the child, and the checks lead to the whole program
+                ((cast: (@@) graph\storage))[0] := (cast: (@) tests)
                 schedule :@KernelLmx Thread\item_to_ref_lmx\schedule(service)
                 if: Schedule\item_now\wait(schedule Clock\ulong\now()) != 0 || RunningLane\arena_schedule\start(arena schedule) != 0
                     Platform\text\line("tool: the checks of the build were not run: the interpreter's Thread did not start")

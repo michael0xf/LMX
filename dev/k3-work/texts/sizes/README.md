@@ -1,6 +1,6 @@
 # `sizeof(Record)` in the interpreter (24 December 2026)
 
-Over ../bare: `apply.py KERNELFOLDER`, interpreter.lm2. The whole file with every part: ../zero/kernel-3/kernel/interpreter.lm2.
+Over ../bare: `apply.py KERNELFOLDER`, interpreter.lm2. The whole file with every part: ../join195/kernel-3/kernel/interpreter.lm2.
 
 The size of a record of `layout:` is computed from its declaration, by the sizes and the alignments of its fields, with the end taken up to the widest alignment, as C lays a struct out. The test compares 22 records with what C says.
 

@@ -1,0 +1,92 @@
+include: "<stddef.h>"
+include: "<stdio.h>"
+
+# A FIELD OF A RECORD OF THE REGISTRY OF C THROUGH A POINTER, IN THE INTERPRETER (24 December 2026): `p\field` is read, written, its address taken and gone through (`p\a\b`) at the place where the C of the kernel has it. The text is a group that
+# stands as a cell of this program (`Held`), so memory that no arena holds is lawful to it; the same text given from outside is refused. The number of the case that failed, 0 where all are right
+InterpreterRecords:
+    import: @layout
+    Held:
+        place :@ 0
+    text_first_second_expected:
+        text :@char
+        first :@
+        second :@
+        expected :ulonglong
+        # the words of a refusal, 0 where a value is expected
+        words :@char 0
+        # 1 where the text comes from outside
+        outside :int 0
+        return: int
+        # 1 where the text, in which %llu stands for the two addresses, gives what is expected
+        gives:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            written :@char (cast: (@char) Memory\count_size\allocate(2000U 1U))
+            value :@StaticValue (cast: (@StaticValue) Memory\count_size\allocate(1U sizeof(StaticValue)))
+            if: written = 0 || value = 0
+                return: 0
+            c.snprintf(written 2000U text (cast: (ulonglong) (cast: (uintptr_t) first)) (cast: (ulonglong) (cast: (uintptr_t) second)))
+            refused :@P0Document 0
+            graph :@KernelLmx L1Graph\arena_bytes_count_refusal\read(arena written Memory\text\measure(written) @refused)
+            if: graph = 0
+                return: 0
+            group :@KernelLmx (cast: (@KernelLmx) ((cast: (@@) graph\storage))[0])
+            method :@KernelLmx (cast: (@KernelLmx) ((cast: (@@) group\storage))[length(group) - 1U])
+            holder :@KernelLmx (cast: (@KernelLmx) @Held)
+            cells :@@ (cast: (@@) holder\storage)
+            before :@ cells[0]
+            group\parent := holder
+            if: outside = 0
+                cells[0] := (cast: (@) group)
+            rule :@char 0
+            flow :int Interpreter\arena_group_method_arguments_result_rule_to_int\run(arena group method 0 value @rule 0 0)
+            cells[0] := before
+            right :int 0
+            if: words = 0
+                right := (cast: (int) (flow = Interpreter\flows\returned && value\state = Static\states\known && value\magnitude = expected))
+            else:
+                right := (cast: (int) (rule != 0 && Memory\text\measure(rule) = Memory\text\measure(words) && Memory\left_right_count\compare(rule words Memory\text\measure(words)) = 0))
+            if: right = 0 && rule != 0
+                Platform\text\line(rule)
+            Memory\address\free(value)
+            Memory\address\free(written)
+            return: right
+    return: int
+    run:
+        arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+        record :@StaticValue (cast: (@StaticValue) Memory\count_size\allocate(1U sizeof(StaticValue)))
+        if: record = 0
+            return: 20
+        Memory\destination_value_count\fill(record 0 sizeof(StaticValue))
+        record\state := 3
+        record\negative := 5
+        record\exponent := -7
+        record\magnitude := 1000ULL
+        record\cell_low := 20000ULL
+        record\cell_high := 300000ULL
+        if: InterpreterRecords\text_first_second_expected\gives("main:\n    import: @layout\n    return: longlong\n    run:\n        v :@StaticValue (cast: (@StaticValue) %lluULL)\n        return: v\\state + v\\negative + v\\exponent + (cast: (longlong) (v\\magnitude + v\\cell_low + v\\cell_high))\n" (cast: (@) record) 0 321001ULL) = 0
+            return: 1
+        if: InterpreterRecords\text_first_second_expected\gives("main:\n    import: @layout\n    return: int\n    run:\n        v :@StaticValue (cast: (@StaticValue) %lluULL)\n        v\\exponent := 9\n        v\\cell_high += 4ULL\n        p :@ulonglong @(v\\cell_low)\n        p@ := 77ULL\n        return: v\\exponent\n" (cast: (@) record) 0 9ULL) = 0
+            return: 2
+        if: record\exponent != 9 || record\cell_high != 300004ULL || record\cell_low != 77ULL || record\magnitude != 1000ULL || record\state != 3
+            return: 3
+        # the last fields of a long record, and a path through a pointer that stands in it
+        if: InterpreterRecords\text_first_second_expected\gives("main:\n    import: @layout\n    return: size_t\n    run:\n        a :@KernelArena (cast: (@KernelArena) %lluULL)\n        return: a\\chunk_size\n" (cast: (@) arena) 0 (cast: (ulonglong) arena\chunk_size)) = 0
+            return: 4
+        if: InterpreterRecords\text_first_second_expected\gives("main:\n    import: @layout\n    return: size_t\n    run:\n        a :@KernelArena (cast: (@KernelArena) %lluULL)\n        return: a\\first\\capacity\n" (cast: (@) arena) 0 (cast: (ulonglong) arena\first\capacity)) = 0
+            return: 5
+        if: InterpreterRecords\text_first_second_expected\gives("main:\n    import: @layout\n    return: int\n    run:\n        a :@KernelArena (cast: (@KernelArena) %lluULL)\n        return: (cast: (int) ((cast: (ulonglong) (cast: (uintptr_t) @(a\\door))) - (cast: (ulonglong) (cast: (uintptr_t) a))))\n" (cast: (@) arena) 0 (cast: (ulonglong) ((cast: (uintptr_t) @(arena\door)) - (cast: (uintptr_t) arena)))) = 0
+            return: 6
+        # a header of a Structure is a record of the registry too, for one who points to it so
+        node :@KernelLmx (cast: (@KernelLmx) @Held)
+        if: InterpreterRecords\text_first_second_expected\gives("main:\n    import: @layout\n    return: size_t\n    run:\n        n :@KernelLmx (cast: (@KernelLmx) %lluULL)\n        return: n\\length\n" (cast: (@) node) 0 (cast: (ulonglong) length(node))) = 0
+            return: 7
+        # what is refused: a name that the record has not, a null pointer, and the same text from outside
+        if: InterpreterRecords\text_first_second_expected\gives("main:\n    import: @layout\n    return: int\n    run:\n        v :@StaticValue (cast: (@StaticValue) %lluULL)\n        return: v\\nothing\n" (cast: (@) record) 0 0ULL "the record that the pointer aims at has no field of this name") = 0
+            return: 8
+        if: InterpreterRecords\text_first_second_expected\gives("main:\n    import: @layout\n    return: int\n    run:\n        v :@StaticValue 0\n        return: v\\state\n" 0 0 0ULL "a dereference of a null pointer") = 0
+            return: 9
+        if: InterpreterRecords\text_first_second_expected\gives("main:\n    import: @layout\n    return: int\n    run:\n        v :@StaticValue (cast: (@StaticValue) %lluULL)\n        return: v\\state\n" (cast: (@) record) 0 0ULL "a pointer to what the interpreter holds no record of" 1) = 0
+            return: 10
+        Memory\address\free(record)
+        return: 0
+end: InterpreterRecords

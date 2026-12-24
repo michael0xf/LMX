@@ -1,6 +1,6 @@
 # A record of C as a local place, in the interpreter (24 December 2026)
 
-`v :c.T sys.c\zero(c.T)`, T a record of `layout:`. Over ../checks: `apply.py KERNELFOLDER`, interpreter.lm2; `kernel-3/kernel/interpreter.lm2` is the whole file over f9373e0f9 with ../records, ../signatures, ../bare, ../sizes, ../reach and ../checks in it.
+`v :c.T sys.c\zero(c.T)`, T a record of `layout:`. Over ../checks: `apply.py KERNELFOLDER`, interpreter.lm2; ../join195/kernel-3/kernel/interpreter.lm2 is the whole file over f9373e0f9 with ../records, ../signatures, ../bare, ../sizes, ../reach and ../checks in it.
 
 The place holds the record itself, its TYPE before it, its bytes 0; `v\x` is read and written, `@v` is the address of the record, for compiled code too. Declared again (a pass of a loop) it is zeros anew.
 

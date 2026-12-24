@@ -7,7 +7,8 @@ include: "<string.h>"
 #   1 the library does not start; 2 a hex text does not decode; 3 Poly1305, RFC 8439 section 2.5.2; 4 HChaCha20, draft-irtf-cfrg-xchacha-03
 #   section 2.2.1; 5 XChaCha20-Poly1305, the tag of draft-irtf-cfrg-xchacha-03 Appendix A.1 (the tag covers the ciphertext); 6 BLAKE2b-512 of "abc"
 #   (RFC 7693 Appendix A); 7 Argon2id of "password" (2 passes, 8 MiB); 8 Argon2id of "Mix" (3 passes, 64 MiB); 9 Argon2id of "" (1 pass, 8 MiB);
-#   10 crypto_pwhash_str_verify takes "password"; 11 it refuses "passwort"; 12 XChaCha20-Poly1305 of the UTF-8 text of "Микс" with ad "field 42".
+#   10 crypto_pwhash_str_verify takes "password"; 11 it refuses "passwort"; 12 XChaCha20-Poly1305 of the UTF-8 text of "Микс" with ad "field 42";
+#   13 sodium_malloc keeps its page protection: sodium_mprotect_readonly and then sodium_mprotect_readwrite give 0 (a build with plain malloc gives -1).
 # Checks 7 to 12 are the outside witnesses of libsodium 1.0.18 (Ubuntu), sent by opus on 24 December 2026: salt 00..0f, key 00..1f, nonce 40..57.
 SodiumVectors:
     import: @Sodium
@@ -85,4 +86,12 @@ SodiumVectors:
         c.sodium_bin2hex(@hex[0] 257U @ct2[0] 24U)
         if: c.strcmp(@hex[0] "04a5d5c8005aa897a2a5bcb980513c5319d5cfa4ed81f381") != 0
             return: 12
+        key2 :@byte (cast: (@byte) c.sodium_malloc(32U))
+        if: key2 = 0
+            return: 13
+        if: c.sodium_mprotect_readonly(key2) != 0
+            return: 13
+        if: c.sodium_mprotect_readwrite(key2) != 0
+            return: 13
+        c.sodium_free(key2)
         return: 0

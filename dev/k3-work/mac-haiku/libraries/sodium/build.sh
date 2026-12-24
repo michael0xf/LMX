@@ -15,7 +15,14 @@ VEN=$ROOT/third_party/lmx_c99_compact/vendor
 L=$VEN/libsodium/src/libsodium
 TCC=${TCC:-$HOME/.local/opt/lmx-tcc-mac/bin/tcc}
 TOOL=${TOOL:-$ROOT/build/mac-haiku/tool-c81693b3d/b}
-DEFS=${DEFS_OVERRIDE:-"-DCONFIGURED=1 -DHAVE_MMAP=1 -DHAVE_MPROTECT=1 -DHAVE_MLOCK=1 -DHAVE_SYS_MMAN_H=1 -DHAVE_POSIX_MEMALIGN=1 -DHAVE_SYSCONF=1"}
+ROW=default
+case $(uname -s) in
+    Darwin) ROW=mac ;;
+    Linux) ROW=linux ;;
+    MINGW*|MSYS*|CYGWIN*) ROW=win ;;
+esac
+grep -q "^$ROW\.defines=" "$D/sodium.defines" || ROW=default
+DEFS=${DEFS_OVERRIDE:-$(sed -n "s/^$ROW\.defines=//p" "$D/sodium.defines" | tr -d '\r')}
 INC="-I$D/include -I$D/include/sodium -I$L/include -I$L/include/sodium"
 SW=$(sed -n 's/^mac\.switches=//p' "$TOOL/lmx.build" | tr -d '\r')
 case "$W" in "$ROOT"|"$ROOT"/*) echo "the work folder must be outside the repository: $W" >&2; exit 2 ;; esac

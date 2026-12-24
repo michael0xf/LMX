@@ -4,7 +4,7 @@
 set -u
 OUT=${1:-}
 SEED=${2:-seed/linux}
-MINE=dev/k3-work/mac-numbers
+MINE=${MINE:-dev/k3-work/mac-numbers}
 TCC=${TCC:-$HOME/.local/opt/lmx-tcc-mac/bin/tcc}
 [ -n "$OUT" ] && [ -d lmx-dev/kernel-3 ] && [ -f "$SEED/lmx.c" ] && [ -x "$TCC" ] || { sed -n 3p "$0"; exit 2; }
 [ -e "$OUT" ] && { echo "the out folder is there already: $OUT"; exit 2; }

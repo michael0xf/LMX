@@ -96,6 +96,8 @@ immutable:
             # 0 until the name `decimal` is met, then decimal_class: a value of that TYPE cannot exist where the word was never written, so a walk asks about one only then
             # (a pointer, as every cell of the roots is read)
             decimal_written :@KernelLmx
+            # the same of the word `bigint`: a program that never writes it pays nothing for its signs
+            bigint_written :@KernelLmx
             # the system TYPE `bigint`: a primary of its own, of the family pointer so that the transfer, the collector and a letter follow the reference its place holds, and no pointer for the language;
             # its target, the open Array of uint32_t that holds a value (element 0 the sign, then the magnitude, least significant first, no leading zero element; zero is [0]); and its numeric class
             bigint_type :@KernelLmx
@@ -292,6 +294,8 @@ immutable:
             # The sealing of the kernel cuts here (dev/k3-actors/fable/KERNEL-NAMES-AND-PROGRAM-NAMES-20261223.md, its end): the kernel's items in the sealed chain, the root and
             # the program's cells in the mutable one; nothing is sealed yet
             kernel_end :size_t
+            # the Structure sys.translate looks at while its parent is only lent to it, else 0 (kernel/translator.lm2)
+            lent :@KernelLmx
             # the rows of the name relation made while the run was open are one segment of its chain, from rows_sealed (the newest of them) up to, not with, rows_older:
             # the collector jumps it, so that its work does not grow with the kernel. 0: none (kernel/stub.lm2 program_to_ref_lmx read)
             rows_sealed :@
@@ -793,6 +797,8 @@ immutable:
             age :size_t
             # the top of the graph of the Thread that began this run: a program may make another Thread current, and its text stays its own (Interpreter owned)
             own_top :@KernelLmx
+            # that Thread itself: whether it still runs is asked between the statements
+            began :@KernelLmx
             heads :@InterpreterHead
             head_count :size_t, head_room :size_t
             list :@OperationList
@@ -1035,6 +1041,11 @@ immutable:
             common :@KernelLmx, other :@KernelLmx
         WalkState:
             arena :@KernelArena
+            # the two methods of the kernel's library that a path through the graph calls (walk.lm2 state_text_to_ref_lmx owner_step): the root they were
+            # found under and the slot of each, 0 until the first ask; another root drops both
+            library_root :@KernelLmx
+            owner_index_slot :@
+            owner_above_slot :@
             # 1 while the `until:` of a whole body writes the statements of that body
             looping :int
             # 1 while the working place of a declaration of the root is filled from its cell
@@ -1101,6 +1112,9 @@ immutable:
             # once, in the order met: a Structure of the check, its group, its method and its arguments
             tests_wanted :int
             tests :@@, test_count :size_t, test_room :size_t
+            # THE CALLS OF C that the methods of the unit write, one line for each distinct key: `!name result actual…[ sign number]`; a program gets a wrapper and a row for each
+            # (kernel/native_thunks.lm2), by which the interpreter makes the same call
+            c_keys :@LowerText
             # the call whose checks are being listed (kernel/walk.lm2, state_holder_cell_to_int\listed): the names of the inputs, the cell of each actual, 0 where the call
             # leaves the input out, their count and the Frame of the call. 0 where a check is listed for no call
             check_names :@@, check_values :@@, check_count :size_t, check_call :@KernelLmx
@@ -1153,6 +1167,10 @@ immutable:
             # the body of a piece that declares, and the group beside it that declares what the call hands over
             piece_body :@KernelLmx
             piece_also :@KernelLmx
+            # the calls whose bodies are being written: a name looked up from inside a body passes them by
+            piece_skips :@@
+            piece_skip_count :size_t
+            piece_skip_room :size_t
             # the pieces of a statement: the call, receiver and record number of each; the statement being written, and the nested calls marked in its text
             piece_root :@@
             piece_frames :@@

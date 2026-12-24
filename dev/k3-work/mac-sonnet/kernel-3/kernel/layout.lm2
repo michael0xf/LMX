@@ -517,6 +517,8 @@ immutable:
             depth :@@
         # the writer of the base grammar at work: the page of the printer, the forms open, the walk and the table of the signs
         WriterState:
+            # 1 where the text written is that of a saved graph (sys.toLmx): a Structure nested elsewhere is then written as the mention of it
+            saved :int
             # the room of the two chains of a path, made as deep as the deepest asked (writer.lm2 pathed)
             chain :@@KernelLmx
             chain_room :size_t

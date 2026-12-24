@@ -1,0 +1,166 @@
+include: "<stddef.h>"
+
+# The operations of the system TYPE `bigint` (mac-numbers, 24 December; dev/k3-work/mac-numbers/bigint/PAGE.md): a value is the reference to an immutable Array of
+# uint32_t, the sign (0 or 1) and then the magnitude, least significant first; zero is `[0]`. A method makes a new value and writes into none. The arithmetic is LibBF's
+# (third_party, BF_PREC_INF: exact), through the few functions of lmx_bigint.c. A group for each signature, a method for each operation, as `Decimal` has them.
+BigInt:
+    # written into a product only where a method here is reached
+    include: "<lmx_bigint.c>"
+    import: @layout
+    # the value of `count` words that lmx_bigint.c allocated: a new Array of the arena of this Thread; the block is freed
+    words_count_to_bigint:
+        words :@uint32_t
+        count :size_t
+        return: bigint
+        kept:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
+            array :@KernelLmx Arrays\arena_description_parent_count_source\create(arena roots\bigint_limbs 0 count words)
+            c.free(words)
+            if: array = 0
+                c.abort()
+            made :bigint (cast: (bigint) array)
+            return: made
+    # a written number at a `bigint` place, by its spelling (decimal, 0x or octal): the kernel's own encoder makes the Array
+    text_to_bigint:
+        spelling :@char
+        return: bigint
+        from:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
+            record :@byte Numbers\arena_bigint_text_count_to_ref_byte\encoded(arena roots\bigint_type spelling Memory\text\measure(spelling) 0)
+            if: record = 0
+                c.abort()
+            made :bigint (cast: (bigint) ((cast: (@@) record))@)
+            return: made
+    # a machine integer beside a bigint or at its place, exactly: a signed one comes as longlong, an unsigned one as ulonglong
+    longlong_to_bigint:
+        value :longlong
+        return: bigint
+        from:
+            magnitude :ulonglong (cast: (ulonglong) value)
+            if: value < 0LL
+                magnitude := 0ULL - magnitude
+            words :@uint32_t 0
+            count :size_t c.lmx_bigint_from_magnitude((cast: (int) (value < 0LL)) magnitude @words)
+            return: BigInt\words_count_to_bigint\kept(words count)
+    ulonglong_to_bigint:
+        value :ulonglong
+        return: bigint
+        from:
+            words :@uint32_t 0
+            count :size_t c.lmx_bigint_from_magnitude(0 value @words)
+            return: BigInt\words_count_to_bigint\kept(words count)
+    left_right_to_bigint:
+        left :bigint
+        right :bigint
+        return: bigint
+        add:
+            return: BigInt\left_right_operation_to_bigint\applied(left right 0)
+        subtract:
+            return: BigInt\left_right_operation_to_bigint\applied(left right 1)
+        multiply:
+            return: BigInt\left_right_operation_to_bigint\applied(left right 2)
+        # toward zero, as C divides
+        divide:
+            return: BigInt\left_right_operation_to_bigint\applied(left right 3)
+        remainder:
+            return: BigInt\left_right_operation_to_bigint\applied(left right 4)
+    left_right_operation_to_bigint:
+        left :bigint
+        right :bigint
+        operation :int
+        return: bigint
+        applied:
+            first :@KernelLmx (cast: (@KernelLmx) left)
+            second :@KernelLmx (cast: (@KernelLmx) right)
+            words :@uint32_t 0
+            count :size_t c.lmx_bigint_apply(operation (cast: (@uint32_t) first\storage) length(first) (cast: (@uint32_t) second\storage) length(second) @words)
+            return: BigInt\words_count_to_bigint\kept(words count)
+    left_int_to_bigint:
+        left :bigint
+        exponent :int
+        return: bigint
+        power:
+            first :@KernelLmx (cast: (@KernelLmx) left)
+            words :@uint32_t 0
+            count :size_t c.lmx_bigint_power((cast: (@uint32_t) first\storage) length(first) exponent @words)
+            return: BigInt\words_count_to_bigint\kept(words count)
+    left_right_to_int:
+        left :bigint
+        right :bigint
+        return: int
+        equal:
+            return: (cast: (int) (BigInt\left_right_order_to_int\compared(left right) = 0))
+        not_equal:
+            return: (cast: (int) (BigInt\left_right_order_to_int\compared(left right) != 0))
+        less:
+            return: (cast: (int) (BigInt\left_right_order_to_int\compared(left right) < 0))
+        less_or_equal:
+            return: (cast: (int) (BigInt\left_right_order_to_int\compared(left right) <= 0))
+        greater:
+            return: (cast: (int) (BigInt\left_right_order_to_int\compared(left right) > 0))
+        greater_or_equal:
+            return: (cast: (int) (BigInt\left_right_order_to_int\compared(left right) >= 0))
+    left_right_order_to_int:
+        left :bigint
+        right :bigint
+        return: int
+        # -1, 0 or 1
+        compared:
+            first :@KernelLmx (cast: (@KernelLmx) left)
+            second :@KernelLmx (cast: (@KernelLmx) right)
+            return: c.lmx_bigint_compare((cast: (@uint32_t) first\storage) length(first) (cast: (@uint32_t) second\storage) length(second))
+    value_to_bigint:
+        value :bigint
+        return: bigint
+        negate:
+            operand :@KernelLmx (cast: (@KernelLmx) value)
+            words :@uint32_t 0
+            count :size_t c.lmx_bigint_negate((cast: (@uint32_t) operand\storage) length(operand) @words)
+            return: BigInt\words_count_to_bigint\kept(words count)
+    # `x op= y`: the place takes a new value, the old one stays for whoever holds it
+    place_right_to_bigint:
+        value :@bigint
+        right :bigint
+        return: bigint
+        add:
+            value@ := BigInt\left_right_to_bigint\add(value@ right)
+            return: value@
+        subtract:
+            value@ := BigInt\left_right_to_bigint\subtract(value@ right)
+            return: value@
+        multiply:
+            value@ := BigInt\left_right_to_bigint\multiply(value@ right)
+            return: value@
+        divide:
+            value@ := BigInt\left_right_to_bigint\divide(value@ right)
+            return: value@
+        remainder:
+            value@ := BigInt\left_right_to_bigint\remainder(value@ right)
+            return: value@
+    place_int_to_bigint:
+        value :@bigint
+        exponent :int
+        return: bigint
+        power:
+            value@ := BigInt\left_int_to_bigint\power(value@ exponent)
+            return: value@
+    # `++` and `--`: before the place the new value, after it the old one
+    place_to_bigint:
+        value :@bigint
+        return: bigint
+        increment:
+            value@ := BigInt\left_right_to_bigint\add(value@ BigInt\longlong_to_bigint\from(1LL))
+            return: value@
+        decrement:
+            value@ := BigInt\left_right_to_bigint\subtract(value@ BigInt\longlong_to_bigint\from(1LL))
+            return: value@
+        take_increment:
+            old :bigint value@
+            value@ := BigInt\left_right_to_bigint\add(value@ BigInt\longlong_to_bigint\from(1LL))
+            return: old
+        take_decrement:
+            old :bigint value@
+            value@ := BigInt\left_right_to_bigint\subtract(value@ BigInt\longlong_to_bigint\from(1LL))
+            return: old

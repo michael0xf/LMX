@@ -1,0 +1,1079 @@
+include: "<stddef.h>"
+
+# The one-pass reader, step 1a (dev/k3-frames/sonnet/ONE-PASS-DESIGN-1216.md, sections 2.2 and 2.3): the operations of ONE list of expressions, built as its
+# elements are read, on the elementary structures (parent, length, storage) and with nothing beside the graph but the state of the reading, an OperationList.
+# Each element goes to the end of the list. A value fills the one empty operand that waits, or begins the next expression. A prefix sign makes an operation of one
+# operand that waits for it. A suffix sign wraps the last operand in place. An infix sign goes up the parents of the last operand while the parent holds its operands
+# more tightly than the sign does, and wraps what it reached as its left operand. A question mark makes the conditional, a Structure of three positions (the condition
+# and the two branches), and its colon aims the empty operand at the second branch. A step of a path goes on the path it reached.
+# An operation is a Structure named by its head, with the operands it has (OPERATION_FORMS.md, 1; the redesign of Astra, 03-KERNEL-3-ARCHITECTURE section 2: a unary
+# operation has one child, a two-sided one two): a two-sided one the sign, a prefix one the sign (`-`, `+`, `!`, `~`, `@`, `\`) or `++var` and `--var`, a suffix one
+# `var++`, `var--` and `var@`; the conditional is `?` of three positions; a path of steps is the step `\` with as many members as it has. A position that no operand fills yet holds the
+# record of the absent pointer TYPE, which Graph arena_parent_count create gives every slot: that is what tells an empty position. The use of a sign (prefix, infix,
+# suffix) is told by the caller, from the characters. What Expression reads from a walk of Binding, the table of the signs and the order of the reductions, is read
+# here from the table and from the parents. The heads of the unary uses are made and read in `sign`, `prefixed`, `suffixed` of list_name_to_ref_lmx and `usage` of
+# list_node_to_int, and nowhere else. The refusals are the rules of Expression: 1 a question mark that no colon closes (E1), 2 a question mark without a condition
+# (E2), 3 an empty first arm (E3), 4 an empty second arm (E4), 5 a colon that closes none (E5), 7 a sign with no operand where it stands (E7); -1 where memory is short.
+immutable:
+    Operations:
+        import: @layout
+        # what a sign types as: an arithmetic operation takes the usual arithmetic conversions, a bitwise one too, a shift the promotion of its
+        # left side, a comparison or a logical one is an int, an assignment is what its left side is, the step of a path selects a member, and
+        # the sign @ takes an address
+        kinds:
+            arithmetic :int 1
+            bitwise :int 2
+            shift :int 3
+            comparison :int 4
+            logical :int 5
+            assignment :int 6
+            step :int 7
+            address :int 8
+            increment :int 9
+            other :int 10
+            word :int 11
+        ---
+        # what a node is, once it is typed: nothing known, a value, or a TYPE written as an operand
+        sorts:
+            value :int 1, type :int 2
+        ---
+        arena_signs_count_to_ref_list:
+            arena :@KernelArena
+            signs :@ExpressionSign
+            count :size_t
+            return: @OperationList
+            # a list that has read nothing: the table of the signs of the language, the absent pointer TYPE that tells an empty position, and the names that the rules
+            # ask for; 0 where memory is short
+            open:
+                list :@OperationList (cast: (@OperationList) Memory\count_size\allocate(1U sizeof(OperationList)))
+                if: list = 0
+                    return: 0
+                list\arena := arena
+                list\signs := signs
+                list\sign_count := count
+                list\absent := Types\arena_to_ref_lmx\absent_pointer(arena)
+                list\structure := Types\arena_to_ref_lmx\structure(arena)
+                list\question := Names\arena_bytes_count\intern(arena "?:" 2U)
+                list\step := Names\arena_bytes_count\intern(arena "\\" 1U)
+                list\dot := Names\arena_bytes_count\intern(arena "." 1U)
+                list\increment := Names\arena_bytes_count\intern(arena "++" 2U)
+                list\decrement := Names\arena_bytes_count\intern(arena "--" 2U)
+                list\address := Names\arena_bytes_count\intern(arena "@" 1U)
+                list\pre_increment := Names\arena_bytes_count\intern(arena "++var" 5U)
+                list\post_increment := Names\arena_bytes_count\intern(arena "var++" 5U)
+                list\pre_decrement := Names\arena_bytes_count\intern(arena "--var" 5U)
+                list\post_decrement := Names\arena_bytes_count\intern(arena "var--" 5U)
+                list\post_address := Names\arena_bytes_count\intern(arena "var@" 4U)
+                if: list\absent = 0 || list\structure = 0 || list\question = 0 || list\step = 0 || list\increment = 0 || list\decrement = 0 || list\address = 0
+                    Memory\address\free(list)
+                    return: 0
+                if: list\pre_increment = 0 || list\post_increment = 0 || list\pre_decrement = 0 || list\post_decrement = 0 || list\post_address = 0
+                    Memory\address\free(list)
+                    return: 0
+                return: list
+        ---
+        list_to_ref_operand:
+            list :@OperationList
+            return: @
+            # the last operand is taken back and its place waits again, for the index of it that begins (`p@[1]`); 0 where there is none
+            take:
+                if: list\last = 0 || list\waiting != 0
+                    return: 0
+                value :@ list\last
+                if: list\holder = 0
+                    list\root_count := list\root_count - 1U
+                else:
+                    list\waiting := list\holder
+                    list\slot := list\index
+                list\last := 0
+                return: value
+        ---
+        list_to_ref_list:
+            template :@OperationList
+            return: @OperationList
+            # a list that has read nothing, with the table of the signs and the names of `template`; 0 where memory is short
+            fresh:
+                list :@OperationList (cast: (@OperationList) Memory\count_size\allocate(1U sizeof(OperationList)))
+                if: list = 0
+                    return: 0
+                Memory\destination_source_count\copy(list template sizeof(OperationList))
+                list\roots := 0
+                list\root_count := 0U
+                list\root_room := 0U
+                list\root_index := 0U
+                list\last := 0
+                list\holder := 0
+                list\index := 0U
+                list\waiting := 0
+                list\slot := 0U
+                list\depth := 0
+                list\wrapped := 0
+                list\asks := 0
+                list\ask_count := 0U
+                list\ask_room := 0U
+                list\part := 0U
+                return: list
+        ---
+        arena_to_ref_sign:
+            arena :@KernelArena
+            count :@size_t
+            return: @ExpressionSign
+            # the table of the signs of the language, for the reader that has no walk of Binding to ask: the words, uses, priorities, directions and thresholds of the rows of
+            # Expression binding_to_ref_walk make, the kind of each with it; the count is given back; 0 where memory is short
+            table:
+                # the rows are counted first (with no table), then written into a table of exactly that number
+                count@ := 0U
+                if: Operations\arena_signs_count_to_int\all(arena 0 count) != 0
+                    return: 0
+                signs :@ExpressionSign (cast: (@ExpressionSign) Memory\count_size\allocate(count@ sizeof(ExpressionSign)))
+                if: signs = 0
+                    return: 0
+                count@ := 0U
+                if: Operations\arena_signs_count_to_int\all(arena signs count) != 0
+                    Memory\address\free(signs)
+                    return: 0
+                return: signs
+        ---
+        arena_signs_count_to_int:
+            arena :@KernelArena
+            signs :@ExpressionSign
+            count :@size_t
+            return: int
+            # every row of the language, into signs, or counted only where signs is 0: 0, or 1 where memory is short
+            all:
+                refused :int 0
+                refused := refused + Operations\arena_signs_count_text_uses_priority_rightward_threshold_to_int\rows(arena signs count ":= .: += -= *= /= %= <<= >>= &= |= ^= **=" Operand\uses\infix 10 1 0 Operations\kinds\assignment)
+                refused := refused + Operations\arena_signs_count_text_uses_priority_rightward_threshold_to_int\rows(arena signs count "::" Operand\uses\infix 10 1 0 Operations\kinds\other)
+                refused := refused + Operations\arena_signs_count_text_uses_priority_rightward_threshold_to_int\rows(arena signs count "?:" Operand\uses\infix 15 1 0 Operations\kinds\other)
+                refused := refused + Operations\arena_signs_count_text_uses_priority_rightward_threshold_to_int\rows(arena signs count ":" 0 15 0 0 Operations\kinds\other)
+                refused := refused + Operations\arena_signs_count_text_uses_priority_rightward_threshold_to_int\rows(arena signs count "||" Operand\uses\infix 20 0 0 Operations\kinds\logical)
+                refused := refused + Operations\arena_signs_count_text_uses_priority_rightward_threshold_to_int\rows(arena signs count "&&" Operand\uses\infix 30 0 0 Operations\kinds\logical)
+                refused := refused + Operations\arena_signs_count_text_uses_priority_rightward_threshold_to_int\rows(arena signs count "|" Operand\uses\infix 40 0 0 Operations\kinds\bitwise)
+                refused := refused + Operations\arena_signs_count_text_uses_priority_rightward_threshold_to_int\rows(arena signs count "^" Operand\uses\infix 50 0 0 Operations\kinds\bitwise)
+                refused := refused + Operations\arena_signs_count_text_uses_priority_rightward_threshold_to_int\rows(arena signs count "&" Operand\uses\infix 60 0 0 Operations\kinds\bitwise)
+                refused := refused + Operations\arena_signs_count_text_uses_priority_rightward_threshold_to_int\rows(arena signs count "= !=" Operand\uses\infix 70 0 0 Operations\kinds\comparison)
+                refused := refused + Operations\arena_signs_count_text_uses_priority_rightward_threshold_to_int\rows(arena signs count "< <= > >=" Operand\uses\infix 80 0 0 Operations\kinds\comparison)
+                refused := refused + Operations\arena_signs_count_text_uses_priority_rightward_threshold_to_int\rows(arena signs count "<< >>" Operand\uses\infix 90 0 0 Operations\kinds\shift)
+                refused := refused + Operations\arena_signs_count_text_uses_priority_rightward_threshold_to_int\rows(arena signs count "->" Operand\uses\infix 100 0 0 Operations\kinds\other)
+                refused := refused + Operations\arena_signs_count_text_uses_priority_rightward_threshold_to_int\rows(arena signs count "+ -" Operand\uses\infix | Operand\uses\prefix 100 0 130 Operations\kinds\arithmetic)
+                refused := refused + Operations\arena_signs_count_text_uses_priority_rightward_threshold_to_int\rows(arena signs count "* / %" Operand\uses\infix 110 0 0 Operations\kinds\arithmetic)
+                refused := refused + Operations\arena_signs_count_text_uses_priority_rightward_threshold_to_int\rows(arena signs count "**" Operand\uses\infix 131 1 0 Operations\kinds\other)
+                refused := refused + Operations\arena_signs_count_text_uses_priority_rightward_threshold_to_int\rows(arena signs count "~" Operand\uses\prefix 0 0 130 Operations\kinds\bitwise)
+                refused := refused + Operations\arena_signs_count_text_uses_priority_rightward_threshold_to_int\rows(arena signs count "!" Operand\uses\prefix 0 0 140 Operations\kinds\logical)
+                refused := refused + Operations\arena_signs_count_text_uses_priority_rightward_threshold_to_int\rows(arena signs count "@" Operand\uses\prefix 155 0 160 Operations\kinds\address)
+                refused := refused + Operations\arena_signs_count_text_uses_priority_rightward_threshold_to_int\rows(arena signs count "\\" Operand\uses\infix | Operand\uses\prefix 150 0 140 Operations\kinds\step)
+                refused := refused + Operations\arena_signs_count_text_uses_priority_rightward_threshold_to_int\rows(arena signs count "++ --" Operand\uses\prefix 150 0 140 Operations\kinds\increment)
+                # the matrix operator `[op]` is the operator op of the common namespace (docs/spec/TENSOR_EXPRESSIONS.md 5.0: «Матричный оператор — обычный оператор LMX»),
+                # so its row is the row of op: `[*]`, `[/]`, `[%]` as `*`; `[+]` and `[-]` as `+ -` (prefix `[-]A`); `[**]` as `**` (LMX_grammar 5.7)
+                refused := refused + Operations\arena_signs_count_text_uses_priority_rightward_threshold_to_int\rows(arena signs count "[*] [/] [%]" Operand\uses\infix 110 0 0 0)
+                refused := refused + Operations\arena_signs_count_text_uses_priority_rightward_threshold_to_int\rows(arena signs count "[+] [-]" Operand\uses\infix | Operand\uses\prefix 100 0 130 0)
+                refused := refused + Operations\arena_signs_count_text_uses_priority_rightward_threshold_to_int\rows(arena signs count "[**]" Operand\uses\infix 131 1 0 0)
+                return: refused != 0
+        ---
+        arena_name_kind_left_right_answer_to_int:
+            arena :@KernelArena
+            name :@KernelLmx
+            kind :int
+            @KernelLmx: left right
+            answer :@OperationAnswer
+            return: int
+            # a sign of two with a `bigint` at a side: an int beside it goes to bigint (the table of common TYPEs), no other TYPE has a common one with it. As `typed` answers
+            unbounded:
+                left_big :int Types\arena_type_to_int\bigint_cell(arena left)
+                right_big :int Types\arena_type_to_int\bigint_cell(arena right)
+                answer\common := CommonTable\arena_left_right_to_ref_lmx\find(arena left right)
+                # an integer of any machine TYPE goes into bigint exactly, so beside a bigint the common TYPE is bigint
+                if: answer\common = 0 && left_big != 0 && right != 0 && Walk\arena_type_to_int\integral(arena right) != 0
+                    answer\common := left
+                if: answer\common = 0 && right_big != 0 && left != 0 && Walk\arena_type_to_int\integral(arena left) != 0
+                    answer\common := right
+                if: Walk\lmx_text_to_int\among(name "** **=") != 0
+                    if: left_big != 0 && right != 0 && Walk\arena_type_to_int\number(arena right) != 0 && Walk\arena_type_to_ref_lmx\promoted(arena right) = Types\arena_to_ref_lmx\integer(arena)
+                        answer\rule := "** is of the TYPE of its base with an int exponent"
+                        answer\result := left
+                        return: 0
+                    answer\rule := "a power with an exponent that is no int"
+                    return: 2
+                if: kind = Operations\kinds\assignment
+                    if: left_big = 0
+                        answer\rule := "a bigint is not taken by a place of the TYPE"
+                        answer\other := Types\arena_type_to_ref_lmx\system_name(arena left)
+                        return: 1
+                    if: answer\common = 0
+                        answer\rule := "there is no common TYPE for these two: bigint and"
+                        answer\other := Types\arena_type_to_ref_lmx\system_name(arena right)
+                        return: 1
+                    answer\rule := "an assignment is what its left side is"
+                    answer\result := left
+                    return: 0
+                if: answer\common = 0 && (kind = Operations\kinds\arithmetic || kind = Operations\kinds\bitwise || kind = Operations\kinds\comparison)
+                    answer\rule := "there is no common TYPE for these two: bigint and"
+                    if: left_big != 0
+                        answer\other := Types\arena_type_to_ref_lmx\system_name(arena right)
+                    else:
+                        answer\other := Types\arena_type_to_ref_lmx\system_name(arena left)
+                    return: 1
+                if: kind = Operations\kinds\comparison
+                    answer\rule := "a comparison of two bigints is computed by a method of the library"
+                    answer\result := Types\arena_to_ref_lmx\integer(arena)
+                    return: 0
+                if: Walk\lmx_text_to_int\among(name "+ - * / %") != 0 && answer\common != 0
+                    answer\rule := "a sign of two bigints is computed by a method of the library"
+                    answer\result := answer\common
+                    return: 0
+                answer\rule := "no row for this sign and these TYPEs: bigint"
+                return: 2
+        ---
+        arena_name_kind_use_left_right_answer_to_int:
+            arena :@KernelArena
+            name :@KernelLmx
+            kind :int
+            use :int
+            @KernelLmx: left right
+            answer :@OperationAnswer
+            return: int
+            # THE ONE QUESTION ABOUT AN OPERATION (dev/k3-work/texts/forms/OPERATION-QUESTION.md; step 2: the walk's rule as it was): the sign (its name and the kind of its row), the use as
+            # Operations list_node_to_int usage numbers it (1 two-sided, 2 before, 3 after, 4 the conditional) and the TYPEs of the operands (one of one operand in left) give the TYPE of the
+            # result and the rule in words. It reads no graph, no slot and no value. 0 answered; 1 refused by a rule; 2 a form that is not written yet (a pair of no common TYPE is a rule: the table has no row by choice). The result is 0 where there is none
+            typed:
+                answer\result := 0
+                answer\rule := 0
+                answer\common := 0
+                answer\other := 0
+                if: use = 1
+                    return: infix()
+                if: use = 2
+                    return: prefixed()
+                if: use = 3
+                    return: suffixed()
+                return: conditional()
+            # the TYPE of an operation of two operands whose operands have the TYPEs left and right, as Typing gives it (walk_number_closed_to_int infix) where C allows the operands: an assignment is what its
+            # left side is, a comparison or a logical operation an int, and the others (C99 6.5.5 to 6.5.7 and 6.5.10 to 6.5.12): `%`, a shift and `& | ^` take integers only, `* /` numbers, `+` two numbers or a
+            # pointer and an integer, `-` two numbers, a pointer and an integer or two pointers to one TYPE; the usual arithmetic conversions of the promoted operands give the TYPE of a number, and the pointer
+            # of a pointer moved by an integer, a ptrdiff_t for two pointers. An operand that C does not allow gives none, and the text of the operation is refused
+            infix:
+                # the signs of a `bigint` are methods of the library BigInt; its TYPE is a number's class, so it is asked before the rules of numbers
+                if: Walk\lmx_text_to_int\among(name ":=") = 0 && (Types\arena_type_to_int\bigint_cell(arena left) != 0 || Types\arena_type_to_int\bigint_cell(arena right) != 0)
+                    return: Operations\arena_name_kind_left_right_answer_to_int\unbounded(arena name kind left right answer)
+                # `**` (the author, 23 December: an operator takes the TYPE of its expression, no separate rule for the power): an int exponent, the TYPE of the base with it
+                if: Walk\lmx_text_to_int\among(name "**") != 0
+                    if: Walk\arena_type_to_int\number(arena left) = 0 && Types\arena_type_to_int\decimal_cell(arena left) = 0
+                        answer\rule := "the base of ** is a number"
+                        return: 1
+                    # a floating exponent: C's pow in the floating TYPE of the two
+                    if: Walk\arena_type_to_int\number(arena right) != 0 && Walk\arena_type_to_int\integral(arena right) = 0 && Types\arena_type_to_int\decimal_cell(arena right) = 0
+                        if: Types\arena_type_to_int\decimal_cell(arena left) != 0
+                            answer\rule := "a power of a decimal with a fractional exponent"
+                            return: 2
+                        answer\rule := "** with a floating exponent is C's pow in the floating TYPE of the two"
+                        answer\result := Static\arena_left_right_to_ref_lmx\arithmetic(arena Walk\arena_type_to_ref_lmx\promoted(arena left) Walk\arena_type_to_ref_lmx\promoted(arena right))
+                        return: 0
+                    if: Walk\arena_type_to_int\number(arena right) = 0 || Walk\arena_type_to_ref_lmx\promoted(arena right) != Types\arena_to_ref_lmx\integer(arena)
+                        answer\rule := "a power with an exponent that is no int"
+                        return: 2
+                    answer\rule := "** is of the TYPE of its base with an int exponent"
+                    if: Types\arena_type_to_int\decimal_cell(arena left) != 0
+                        answer\result := left
+                    else:
+                        answer\result := Static\arena_left_right_to_ref_lmx\arithmetic(arena Walk\arena_type_to_ref_lmx\promoted(arena left) Walk\arena_type_to_ref_lmx\promoted(arena right))
+                    return: 0
+                # the table of common TYPEs first, for every pair that a sign brings to one TYPE
+                if: kind = Operations\kinds\arithmetic || kind = Operations\kinds\bitwise || kind = Operations\kinds\comparison
+                    answer\common := CommonTable\arena_left_right_to_ref_lmx\find(arena left right)
+                if: Walk\lmx_text_to_int\among(name ":=") = 0 && (Types\arena_type_to_int\decimal_cell(arena left) != 0 || Types\arena_type_to_int\decimal_cell(arena right) != 0)
+                    # `**=` of a decimal place by an int exponent
+                    if: kind = Operations\kinds\assignment && Walk\lmx_text_to_int\among(name "**=") != 0
+                        if: Types\arena_type_to_int\decimal_cell(arena left) != 0 && right != 0 && Walk\arena_type_to_int\number(arena right) != 0 && Walk\arena_type_to_ref_lmx\promoted(arena right) = Types\arena_to_ref_lmx\integer(arena)
+                            answer\rule := "an assignment is what its left side is"
+                            answer\result := left
+                            return: 0
+                        answer\rule := "a power with an exponent that is no int"
+                        return: 2
+                    # `+= -= *= /=` of a decimal place by a decimal or an int (the same table): the walk writes the library's method over the place's address
+                    if: kind = Operations\kinds\assignment && Walk\lmx_text_to_int\among(name "+= -= *= /=") != 0
+                        if: Types\arena_type_to_int\decimal_cell(arena left) = 0
+                            answer\rule := "a decimal is not taken by a place of the TYPE"
+                            answer\other := Types\arena_type_to_ref_lmx\system_name(arena left)
+                            return: 1
+                        if: CommonTable\arena_left_right_to_ref_lmx\find(arena left right) != 0
+                            answer\rule := "an assignment is what its left side is"
+                            answer\result := left
+                            return: 0
+                        answer\rule := "there is no common TYPE for these two: decimal and"
+                        answer\other := Types\arena_type_to_ref_lmx\system_name(arena right)
+                        return: 1
+                    # a comparison of two decimals is a method of the library too, and answers an int
+                    # a row of the table of common TYPEs (decimal with decimal, decimal with int): the int goes to decimal by the library before the sign's method
+                    if: kind = Operations\kinds\comparison && answer\common != 0
+                        answer\rule := "a comparison of two decimals is computed by a method of the library"
+                        answer\result := Types\arena_to_ref_lmx\integer(arena)
+                        return: 0
+                    # the signs a method of the library computes: `+ - * /` of two decimals answer a decimal (the walk writes the call, Walk state_slot_text_to_int infix)
+                    if: Walk\lmx_text_to_int\among(name "+ - * /") != 0 && answer\common != 0
+                        answer\rule := "a sign of two decimals is computed by a method of the library"
+                        answer\result := answer\common
+                        return: 0
+                    answer\rule := "no row for this sign and these TYPEs: decimal"
+                    if: answer\common = 0 && (kind = Operations\kinds\arithmetic || kind = Operations\kinds\bitwise || kind = Operations\kinds\comparison)
+                        answer\rule := "there is no common TYPE for these two: decimal and"
+                        if: Types\arena_type_to_int\decimal_cell(arena left) != 0
+                            answer\other := Types\arena_type_to_ref_lmx\system_name(arena right)
+                        else:
+                            answer\other := Types\arena_type_to_ref_lmx\system_name(arena left)
+                        return: 1
+                    return: 2
+                if: kind = Operations\kinds\assignment
+                    answer\rule := "an assignment is what its left side is"
+                    answer\result := left
+                    return: 0
+                if: kind = Operations\kinds\logical
+                    if: Walk\arena_left_right_to_int\scalars(arena left right) = 0
+                        answer\rule := "the operands of && and || have scalar TYPEs (C99 6.5.13, 6.5.14)"
+                        return: 1
+                    answer\rule := "a logical operation is an int"
+                    answer\result := Types\arena_to_ref_lmx\integer(arena)
+                    return: 0
+                if: kind = Operations\kinds\comparison
+                    if: Walk\arena_left_right_to_int\comparable(arena left right) = 0
+                        answer\rule := "the operands of a comparison are two numbers or two pointers to one TYPE; two links by = and !=; a pointer and an integer as written too (LMX_semantics: contextual literal conversion; C99 6.5.8, 6.5.9)"
+                        return: 1
+                    answer\rule := "a comparison is an int"
+                    answer\result := Types\arena_to_ref_lmx\integer(arena)
+                    return: 0
+                if: kind = Operations\kinds\shift
+                    if: Walk\arena_type_to_int\integral(arena left) = 0 || Walk\arena_type_to_int\integral(arena right) = 0
+                        answer\rule := "the operands of a shift have integer TYPEs (C99 6.5.7)"
+                        return: 1
+                    answer\rule := "a shift is the promotion of its left side"
+                    answer\result := Walk\arena_type_to_ref_lmx\promoted(arena left)
+                    return: 0
+                if: kind != Operations\kinds\arithmetic && kind != Operations\kinds\bitwise
+                    answer\rule := "a sign that is no arithmetic or bitwise operation has no TYPE"
+                    return: 1
+                if: kind = Operations\kinds\bitwise || Walk\lmx_text_to_int\among(name "%") != 0
+                    if: Walk\arena_type_to_int\integral(arena left) = 0 || Walk\arena_type_to_int\integral(arena right) = 0
+                        answer\rule := "the operands of % and of & ^ | have integer TYPEs (C99 6.5.5, 6.5.10 to 6.5.12)"
+                        return: 1
+                plus :int Walk\lmx_text_to_int\among(name "+")
+                minus :int Walk\lmx_text_to_int\among(name "-")
+                moved :int Walk\arena_type_to_int\pointer(arena left)
+                moves :int Walk\arena_type_to_int\pointer(arena right)
+                if: moved != 0 || moves != 0
+                    if: plus = 0 && minus = 0
+                        answer\rule := "the operands of this sign are numbers, not pointers (C99 6.5.5)"
+                        return: 1
+                    if: moved != 0 && moves = 0 && Walk\arena_type_to_int\integral(arena right) != 0
+                        answer\rule := "a pointer is moved by an integer: the TYPE of the pointer"
+                        answer\result := left
+                        return: 0
+                    if: moved = 0 && moves != 0 && plus != 0 && Walk\arena_type_to_int\integral(arena left) != 0
+                        answer\rule := "an integer moves a pointer: the TYPE of the pointer"
+                        answer\result := right
+                        return: 0
+                    if: moved != 0 && moves != 0 && minus != 0 && Admission\arena_left_right_to_int\same(arena Walk\arena_type_to_ref_lmx\target(arena left) Walk\arena_type_to_ref_lmx\target(arena right)) != 0
+                        answer\rule := "two pointers to one TYPE are told apart by a ptrdiff_t (C99 6.5.6)"
+                        answer\result := Literal\arena_spelled\system(arena "ptrdiff_t")
+                        return: 0
+                    answer\rule := "a pointer is moved by an integer only, and two pointers are told apart only where they point to one TYPE (C99 6.5.6)"
+                    return: 1
+                if: Walk\arena_type_to_int\number(arena left) = 0 || Walk\arena_type_to_int\number(arena right) = 0
+                    answer\rule := "the operands of an arithmetic sign are numbers (C99 6.5.5, 6.5.6)"
+                    return: 1
+                answer\rule := "any other operation of C is what the usual arithmetic conversions make of its promoted arguments"
+                answer\result := Static\arena_left_right_to_ref_lmx\arithmetic(arena Walk\arena_type_to_ref_lmx\promoted(arena left) Walk\arena_type_to_ref_lmx\promoted(arena right))
+                return: 0
+            # the TYPE of an operation of one operand whose sign is of the kind `kind` and whose operand has the TYPE held, as Typing gives it (walk_number_closed_to_int prefix) where C allows the operand
+            # (C99 6.5.3.3): a logical negation of a scalar is an int, an address a pointer to what it takes, an increment what it increments, a complement of an integer and a sign of a number the promotion
+            # of the operand; the operand that C does not allow gives none, and the text of the operation is refused
+            prefixed:
+                if: left = 0
+                    answer\rule := "an operand that has no TYPE gives the operation none"
+                    return: 1
+                # one bigint: its value, the library's negate, or its place stepped by the library; `@` as of any place
+                if: kind != Operations\kinds\address && Types\arena_type_to_int\bigint_cell(arena left) != 0
+                    if: kind = Operations\kinds\increment || kind = Operations\kinds\arithmetic
+                        answer\rule := "a sign of one bigint is its value or a method of the library"
+                        answer\result := left
+                        return: 0
+                    answer\rule := "no row for this sign and these TYPEs: bigint"
+                    return: 2
+                # `++` and `--` of a decimal place are methods of the library too
+                if: kind = Operations\kinds\increment && Types\arena_type_to_int\decimal_cell(arena left) != 0
+                    answer\rule := "an increment is of what it increments"
+                    answer\result := left
+                    return: 0
+                # a minus of a decimal is the library's negate, a plus is the value itself (the walk writes them)
+                if: kind = Operations\kinds\arithmetic && Types\arena_type_to_int\decimal_cell(arena left) != 0
+                    answer\rule := "a sign of one decimal is its value or a method of the library"
+                    answer\result := left
+                    return: 0
+                if: kind != Operations\kinds\address && Types\arena_type_to_int\decimal_cell(arena left) != 0
+                    answer\rule := "no row for this sign and these TYPEs: decimal"
+                    return: 2
+                if: kind = Operations\kinds\logical
+                    if: Walk\arena_type_to_int\number(arena left) = 0 && Walk\arena_type_to_int\pointer(arena left) = 0
+                        answer\rule := "the operand of ! has a scalar TYPE (C99 6.5.3.3)"
+                        return: 1
+                    answer\rule := "a logical negation is an int"
+                    answer\result := Types\arena_to_ref_lmx\integer(arena)
+                    return: 0
+                if: kind = Operations\kinds\address
+                    answer\rule := "an address is a pointer to what it takes"
+                    answer\result := Walk\arena_type_to_ref_lmx\pointered(arena left)
+                    return: 0
+                if: kind = Operations\kinds\increment
+                    if: Walk\arena_type_to_int\number(arena left) = 0 && Walk\arena_type_to_int\pointer(arena left) = 0
+                        answer\rule := "the operand of ++ and -- has a real or a pointer TYPE (C99 6.5.3.1)"
+                        return: 1
+                    answer\rule := "an increment is of what it increments"
+                    answer\result := left
+                    return: 0
+                if: kind = Operations\kinds\bitwise
+                    if: Walk\arena_type_to_int\integral(arena left) = 0
+                        answer\rule := "the operand of ~ has an integer TYPE (C99 6.5.3.3)"
+                        return: 1
+                if: kind != Operations\kinds\bitwise && Walk\arena_type_to_int\number(arena left) = 0
+                    answer\rule := "the operand of a unary + or - has an arithmetic TYPE (C99 6.5.3.3)"
+                    return: 1
+                answer\rule := "a sign or a complement is the promotion of its operand"
+                answer\result := Walk\arena_type_to_ref_lmx\promoted(arena left)
+                return: 0
+            # an operation of one operand after it: the dereference is what the pointer points to, an increment is what it increments
+            suffixed:
+                if: kind = Operations\kinds\address
+                    answer\rule := "a dereference is what the pointer points to"
+                    answer\result := Walk\arena_type_to_ref_lmx\target(arena left)
+                    return: 0
+                if: kind = Operations\kinds\increment && Types\arena_type_to_int\decimal_cell(arena left) != 0
+                    answer\rule := "an increment is of what it increments"
+                    answer\result := left
+                    return: 0
+                if: Types\arena_type_to_int\decimal_cell(arena left) != 0
+                    answer\rule := "no row for this sign and these TYPEs: decimal"
+                    return: 2
+                if: left != 0 && Walk\arena_type_to_int\number(arena left) = 0 && Walk\arena_type_to_int\pointer(arena left) = 0
+                    answer\rule := "the operand of ++ and -- has a real or a pointer TYPE (C99 6.5.2.4)"
+                    return: 1
+                answer\rule := "an increment is of what it increments"
+                answer\result := left
+                return: 0
+            # the TYPE of a conditional, whose branches have the TYPEs left and right: that of both where their fields are one TYPE (Admission: uint and uint32_t are one, a pointer to either is a pointer to
+            # one), the usual arithmetic conversions of the two where both are numbers, none otherwise
+            conditional:
+                if: left != 0 && right != 0 && Admission\arena_left_right_to_int\same(arena left right) != 0
+                    answer\rule := "a conditional is of the TYPE both branches have"
+                    answer\result := left
+                    return: 0
+                answer\common := CommonTable\arena_left_right_to_ref_lmx\find(arena left right)
+                if: Types\arena_type_to_int\decimal_cell(arena left) != 0 || Types\arena_type_to_int\decimal_cell(arena right) != 0
+                    answer\rule := "no row of the conversion table for these TYPEs: decimal"
+                    if: answer\common = 0
+                        answer\rule := "there is no common TYPE for these two: decimal and"
+                        if: Types\arena_type_to_int\decimal_cell(arena left) != 0
+                            answer\other := Types\arena_type_to_ref_lmx\system_name(arena right)
+                        else:
+                            answer\other := Types\arena_type_to_ref_lmx\system_name(arena left)
+                        return: 1
+                    return: 2
+                if: Walk\arena_type_to_int\number(arena left) != 0 && Walk\arena_type_to_int\number(arena right) != 0
+                    answer\rule := "a conditional of two numbers is what the usual arithmetic conversions make of them"
+                    answer\result := Static\arena_left_right_to_ref_lmx\arithmetic(arena Walk\arena_type_to_ref_lmx\promoted(arena left) Walk\arena_type_to_ref_lmx\promoted(arena right))
+                    return: 0
+                if: Walk\arena_type_to_int\pointer(arena left) != 0 && Walk\arena_type_to_int\pointer(arena right) != 0 && (Walk\arena_type_to_ref_lmx\target(arena left) = 0 || Walk\arena_type_to_ref_lmx\target(arena right) = 0)
+                    answer\rule := "a pointer and a bare @ make a conditional of the bare @ (C99 6.5.15)"
+                    if: Walk\arena_type_to_ref_lmx\target(arena left) = 0
+                        answer\result := left
+                        return: 0
+                    answer\result := right
+                    return: 0
+                answer\rule := "a conditional whose branches differ and are not both numbers has no TYPE of its own"
+                return: 1
+        ---
+        arena_signs_count_text_uses_priority_rightward_threshold_to_int:
+            arena :@KernelArena
+            signs :@ExpressionSign
+            count :@size_t
+            text :@char
+            int: uses priority rightward threshold kind
+            return: int
+            # the rows for the words of `text`, separated by one space, each with the uses, the priority, the direction, the threshold and the kind (Operations kinds: what
+            # its TYPE is made of; 0 where the walk gives it none) given (the suffix use of a sign that has one is added): 0, or 1 where memory is short
+            rows:
+                at :size_t 0U
+                while: text[at] != 0
+                    end :size_t at
+                    while: text[end] != 0 && text[end] != ' '
+                        end := end + 1U
+                    name :@KernelLmx Names\arena_bytes_count\intern(arena text + at end - at)
+                    if: name = 0
+                        return: 1
+                    if: signs != 0
+                        row :@ExpressionSign (signs + count@)
+                        row\name := name
+                        row\uses := uses
+                        if: Operand\arena_name_to_int\suffix(arena name) != 0
+                            row\uses := row\uses | Operand\uses\suffix
+                        row\priority := priority
+                        row\rightward := rightward
+                        row\threshold := threshold
+                        row\kind := kind
+                    count@ := count@ + 1U
+                    at := end
+                    if: text[at] = ' '
+                        at := at + 1U
+                return: 0
+        ---
+        ---
+        list_to_int:
+            list :@OperationList
+            return: int
+            # the list and its table of roots are given back; the operations belong to the graph
+            release:
+                Memory\address\free(list\roots)
+                Memory\address\free(list)
+                return: 0
+            # room for one more root: 0, or -1 where memory is short
+            room:
+                if: list\root_count < list\root_room
+                    return: 0
+                wider :size_t (2U * list\root_room + 8U)
+                grown :@@ (cast: (@@) Memory\count_size\allocate(wider sizeof(@)))
+                if: grown = 0
+                    return: -1
+                Memory\destination_source_count\copy(grown list\roots list\root_count * sizeof(@))
+                Memory\address\free(list\roots)
+                list\roots := grown
+                list\root_room := wider
+                return: 0
+            # the expression that was read ends: a conditional among the operations the last operand hangs from, whose second branch never began, is a question mark that
+            # no colon closed, E1; 0 where there is none
+            unfinished:
+                outer :@KernelLmx list\holder
+                while: outer != 0
+                    if: Operations\list_node_to_int\usage(list outer) = 4 && Operations\list_node_index_to_int\empty(list outer 2U) != 0
+                        return: 1
+                    outer := outer\parent
+                return: 0
+            # the list ends: an operation that waits for its operand is E4 for the second arm of a conditional, E1 for its first (no colon came), E7 for any other; the
+            # expression that was read ends otherwise, and its question mark that no colon closed is E1
+            close:
+                if: list\depth != 0
+                    return: 7
+                if: list\waiting != 0
+                    if: Operations\list_node_to_int\usage(list list\waiting) = 4
+                        if: list\slot = 2U
+                            return: 4
+                        return: 1
+                    # an operation that closes with its operand empty is kept with the empty operand (a ruling of fable_pc: semantics 630-637, the graph is valid and its
+                    # walk refuses the value where a method needs it); a conditional keeps its refusals above. Its waiting state ends with the expression: the next
+                    # expression that follows the comma or the closer does not become its operand
+                    list\waiting := 0
+                    list\slot := 0U
+                    return: 0
+                return: unfinished()
+            # the expression that was read ends at a comma: what a list that ends refuses (an operand that waits, a question mark that no colon closed) is refused here, and the
+            # next value begins the next expression
+            split:
+                outcome :int close()
+                if: outcome != 0
+                    return: outcome
+                list\last := 0
+                list\holder := 0
+                list\index := 0U
+                return: 0
+            # a question mark: the condition is the last operand, and what holds its operands more tightly than a conditional is reduced into it; the conditional is the
+            # Structure of three positions, the condition and the two branches, and waits for the first branch. An open conditional (its second branch empty) is closed by its colon
+            # alone, which no sign reduces
+            question:
+                if: list\last = 0 || list\waiting != 0
+                    return: 2
+                Operations\list_priority_rightward_suffix_to_int\ascend(list 15 1 0)
+                made :@KernelLmx Operations\list_name_count_to_ref_lmx\make(list list\question 3U)
+                if: made = 0
+                    return: -1
+                Operations\list_node_to_int\wrap(list made)
+                list\last := 0
+                list\waiting := made
+                list\slot := 1U
+                return: 0
+            # a colon: it closes the nearest question mark above the place the reading stands at that still waits for it, and the empty operand is aimed at its second branch;
+            # none above: E5 (in a square it separates the parts of a slice, which a square reads for itself); the first branch empty: E3; an operation inside the first branch
+            # that waits for its operand: E7
+            colon:
+                # a colon where the arm after the colon of a conditional is still empty: that arm is absent
+                if: list\waiting != 0
+                    if: Operations\list_node_to_int\usage(list list\waiting) = 4 && list\slot = 2U && Operations\list_node_index_to_int\empty(list list\waiting 2U) != 0
+                        return: 4
+                above :@KernelLmx list\waiting
+                if: above = 0
+                    if: list\last = 0
+                        return: 5
+                    above := list\holder
+                while: above != 0
+                    if: Operations\list_node_to_int\usage(list above) = 4 && Operations\list_node_index_to_int\empty(list above 2U) != 0
+                        if: list\waiting = 0 || above != list\waiting || list\slot = 1U
+                            break
+                    above := above\parent
+                if: above = 0
+                    return: 5
+                if: list\waiting != 0
+                    if: above = list\waiting && list\slot = 1U
+                        return: 3
+                    return: 7
+                list\last := 0
+                list\waiting := above
+                list\slot := 2U
+                return: 0
+            # 1 where the place the reading stands at is inside a conditional
+            conditional:
+                above :@KernelLmx list\waiting
+                if: above = 0
+                    above := list\holder
+                while: above != 0
+                    if: Operations\list_node_to_int\usage(list above) = 4
+                        return: 1
+                    above := above\parent
+                return: 0
+            # the step of a path goes on the path the last operand is: the path grows by a position, in a Structure of its own that takes its place, and the empty
+            # operand waits at the new position. Paths are short, and the one it replaces is left to the arena
+            extend:
+                path :@KernelLmx (cast: (@KernelLmx) list\last)
+                count :size_t length(path)
+                grown :@KernelLmx Operations\list_name_count_to_ref_lmx\make(list list\step count + 1U)
+                if: grown = 0
+                    return: -1
+                if: Graph\arena_source_source_index_destination_destination_index_count\copy_slots(list\arena path 0U grown 0U count) != 0
+                    return: -1
+                slots :@@ (cast: (@@) grown\storage)
+                at :size_t 0U
+                while: at < count
+                    if: Records\value\type_of((cast: (@byte) slots[at])) = list\structure
+                        inner :@KernelLmx (cast: (@KernelLmx) slots[at])
+                        if: inner\parent = path
+                            inner\parent := grown
+                    at += 1U
+                grown\parent := list\holder
+                if: list\holder = 0
+                    list\roots[list\index] := (cast: (@) grown)
+                else:
+                    outer :@@ (cast: (@@) list\holder\storage)
+                    outer[list\index] := (cast: (@) grown)
+                list\last := 0
+                list\waiting := grown
+                list\slot := count
+                return: 0
+        ---
+        list_name_to_ref_sign:
+            list :@OperationList
+            name :@KernelLmx
+            return: @ExpressionSign
+            # the row of the table of signs that a head is the head of, 0 where it is none (a word that is no sign: a user operator, or a value)
+            row:
+                base :@KernelLmx Operations\list_name_to_ref_lmx\sign(list name)
+                at :size_t 0U
+                while: at < list\sign_count
+                    if: list\signs[at]\name = base
+                        return: list\signs + at
+                    at += 1U
+                return: 0
+        ---
+        list_name_to_ref_lmx:
+            list :@OperationList
+            name :@KernelLmx
+            return: @KernelLmx
+            # the sign that a head stands for: `++var` and `var++` stand for ++, `--var` and `var--` for --, `var@` for @, any other head for itself
+            sign:
+                if: name = list\pre_increment || name = list\post_increment
+                    return: list\increment
+                if: name = list\pre_decrement || name = list\post_decrement
+                    return: list\decrement
+                if: name = list\post_address
+                    return: list\address
+                # the head of a square operation is its Structure, bound to its key of the table (`[*]`): the key is the sign that the table is searched by, for its priority and its uses
+                if: Records\value\type_of((cast: (@byte) name)) = list\structure
+                    key :@KernelLmx Names\arena_address\lookup(list\arena (cast: (@) name))
+                    if: key != 0
+                        return: key
+                return: name
+            # the prefix operation of a sign: of one operand, which waits at the position that operand of list_node_to_size_t names, headed by the sign, or by `++var` and `--var`
+            # where the sign has a suffix use of its own; 0 where memory is short
+            prefixed:
+                head :@KernelLmx name
+                if: name = list\increment
+                    head := list\pre_increment
+                if: name = list\decrement
+                    head := list\pre_decrement
+                return: Operations\list_name_count_to_ref_lmx\make(list head 1U)
+            # the suffix operation of a sign: of one operand, which wrap puts at its first position, headed by `var++`, `var--` or `var@`; 0 where memory is short, or the sign
+            # has no suffix head
+            suffixed:
+                head :@KernelLmx 0
+                if: name = list\increment
+                    head := list\post_increment
+                if: name = list\decrement
+                    head := list\post_decrement
+                if: name = list\address
+                    head := list\post_address
+                if: head = 0
+                    return: 0
+                return: Operations\list_name_count_to_ref_lmx\make(list head 1U)
+        ---
+        list_node_index_to_int:
+            list :@OperationList
+            node :@KernelLmx
+            index :size_t
+            return: int
+            # the cells that the operation takes behind its operands (of a matrix operation, `args` and the settings) go into node from `index` on; a Structure among them
+            # becomes its child; 0
+            appended:
+                taken :@KernelLmx list\appended
+                from :@@ (cast: (@@) taken\storage)
+                into :@@ (cast: (@@) node\storage)
+                k :size_t 0U
+                while: k < length(taken)
+                    into[index + k] := from[k]
+                    if: Records\value\type_of((cast: (@byte) from[k])) = list\structure
+                        held :@KernelLmx (cast: (@KernelLmx) from[k])
+                        held\parent := node
+                    k := k + 1U
+                list\appended := 0
+                return: 0
+            # whether a position holds no operand: the record that Graph arena_parent_count create gives every slot is of the absent pointer TYPE
+            empty:
+                slots :@@ (cast: (@@) node\storage)
+                return: Records\value\type_of((cast: (@byte) slots[index])) = list\absent
+        ---
+        list_node_to_int:
+            list :@OperationList
+            node :@KernelLmx
+            return: int
+            # how tightly an operation that stands above the last operand holds its operands: the priority of the sign for an operation of two, the threshold of the argument
+            # of its prefix form for an operation of one, 15 for a conditional; 0 for what is no operation of the table
+            strength:
+                return: Operations\list_named_to_int\strength(list node Names\arena_address\lookup(list\arena (cast: (@) node)))
+            # the use an operation was made for, from its head and its operands (the one place where the heads of the unary uses are read): 1 two-sided, 2 prefix, 3 suffix,
+            # 4 a conditional, 5 a path of steps (two members at least; a step with one is the prefix that selects the lexical scope, `\state`)
+            usage:
+                return: Operations\list_named_to_int\usage(list node Names\arena_address\lookup(list\arena (cast: (@) node)))
+            # whether the operation is of the form that takes the operand before it as its left one: of two operands, or a path
+            binary:
+                return: Operations\list_named_to_int\binary(list node Names\arena_address\lookup(list\arena (cast: (@) node)))
+            # the node takes the place of the last operand, which becomes its first operand, and it is the last operand now. A Structure that hung from the same holder as the
+            # last operand, which only an operation made here does (an operand that stands in another list has another parent), hangs from the node
+            modified:
+                # the operation just made after a depth dot becomes the second field of the Structure headed `.`, its depth the first, and that Structure takes
+                # its place (LMX_grammar 5.6)
+                if: list\depth = 0
+                    return: 0
+                made :@KernelLmx Operations\list_name_count_to_ref_lmx\make(list list\dot 2U)
+                if: made = 0
+                    return: -1
+                cells :@@ (cast: (@@) made\storage)
+                group :@KernelLmx list\depth
+                cells[0] := (cast: (@) group)
+                cells[1] := (cast: (@) node)
+                group\parent := made
+                outer :@KernelLmx node\parent
+                if: outer = 0
+                    list\roots[list\index] := (cast: (@) made)
+                else:
+                    above :@@ (cast: (@@) outer\storage)
+                    above[list\index] := (cast: (@) made)
+                made\parent := outer
+                node\parent := made
+                list\depth := 0
+                return: 0
+            wrap:
+                held :@ list\last
+                outer :@KernelLmx list\holder
+                slots :@@ (cast: (@@) node\storage)
+                slots[0] := held
+                node\parent := outer
+                if: outer = 0
+                    list\roots[list\index] := (cast: (@) node)
+                else:
+                    above :@@ (cast: (@@) outer\storage)
+                    above[list\index] := (cast: (@) node)
+                if: Records\value\type_of((cast: (@byte) held)) = list\structure
+                    inner :@KernelLmx (cast: (@KernelLmx) held)
+                    if: inner\parent = outer
+                        inner\parent := node
+                list\last := (cast: (@) node)
+                return: 0
+        ---
+        # the same answers as list_node_to_int, for a node whose name the caller has looked up already: the name is an input here, so that a node is asked once
+        list_named_to_int:
+            list :@OperationList
+            node :@KernelLmx
+            name :@KernelLmx
+            return: int
+            usage:
+                if: name = list\question && length(node) = 3
+                    return: 4
+                if: name = list\step && length(node) >= 2U
+                    return: 5
+                if: name = list\post_increment || name = list\post_decrement || name = list\post_address
+                    return: 3
+                if: length(node) = 1
+                    return: 2
+                return: 1
+            strength:
+                kind :int usage()
+                if: kind = 4
+                    return: 15
+                if: kind = 0
+                    return: 0
+                row :@ExpressionSign Operations\list_name_to_ref_sign\row(list name)
+                if: row = 0
+                    return: 0
+                if: kind = 2
+                    return: row\threshold
+                return: row\priority
+            binary:
+                kind :int usage()
+                if: kind = 1 || kind = 5
+                    return: 1
+                return: 0
+        ---
+        list_group_to_int:
+            list :@OperationList
+            group :@KernelLmx
+            return: int
+            # the group of a depth modifier waits for the operation or the call that follows it; 0, or 7 where one waits already
+            modifier:
+                if: list\depth != 0
+                    return: 7
+                list\depth := group
+                return: 0
+        ---
+        list_node_to_size_t:
+            list :@OperationList
+            node :@KernelLmx
+            return: size_t
+            # where the operand of a prefix operation stands in it (the one place where it is told)
+            operand:
+                return: 0U
+            # the position of an operation in the one that holds it, or among the roots of the expression being read, where it holds none
+            position:
+                outer :@KernelLmx node\parent
+                if: outer = 0
+                    return: list\root_index
+                slots :@@ (cast: (@@) outer\storage)
+                at :size_t 0U
+                while: at < length(outer)
+                    if: slots[at] = (cast: (@) node)
+                        return: at
+                    at += 1U
+                return: 0
+        ---
+        list_priority_rightward_suffix_to_int:
+            list :@OperationList
+            int: priority rightward suffix
+            return: int
+            # what Expression walk_priority_rightward_to_int reduced does with its stack, done up the parents of the last operand: while the operation that holds it holds its
+            # operands more tightly than a sign of this priority (as tightly, for a left-associative sign and an operation of two operands; for a suffix sign, as tightly is
+            # enough: the priority taken is the one below its own), the last operand is that operation, and sits where it sits. A conditional whose second branch has not begun
+            # stops the climb: no sign reduces it, only its colon
+            ascend:
+                while: list\holder != 0
+                    outer :@KernelLmx list\holder
+                    outer_name :@KernelLmx Names\arena_address\lookup(list\arena (cast: (@) outer))
+                    kind :int Operations\list_named_to_int\usage(list outer outer_name)
+                    if: kind = 4 && Operations\list_node_index_to_int\empty(list outer 2U) != 0
+                        break
+                    held :int Operations\list_named_to_int\strength(list outer outer_name)
+                    pop :int 0
+                    if: suffix != 0
+                        pop := held >= priority
+                    else:
+                        pop := held > priority || (held = priority && rightward = 0 && Operations\list_named_to_int\binary(list outer outer_name) != 0)
+                    if: pop = 0
+                        break
+                    # the operation of a depth modifier is climbed as itself, and the Structure headed `.` that holds it goes with it
+                    above :@KernelLmx outer\parent
+                    if: above != 0 && length(above) = 2U && Names\arena_address\lookup(list\arena (cast: (@) above)) = list\dot
+                        outer := above
+                    list\index := Operations\list_node_to_size_t\position(list outer)
+                    list\holder := outer\parent
+                    list\last := (cast: (@) outer)
+                return: 0
+        ---
+        list_name_count_to_ref_lmx:
+            list :@OperationList
+            name :@KernelLmx
+            count :size_t
+            return: @KernelLmx
+            # an operation of count positions, named by its head, all of them empty; 0 where memory is short
+            make:
+                made :@KernelLmx Graph\arena_parent_count\create(list\arena 0 count)
+                if: made = 0
+                    return: 0
+                if: Names\arena_address_record\bind(list\arena made name) != 0
+                    return: 0
+                return: made
+        ---
+        list_item_to_int:
+            list :@OperationList
+            item :@
+            return: int
+            # a comment, which no rule sees: it goes to the end of the roots and nothing of the expression changes. -1 where memory is short
+            note:
+                if: Operations\list_to_int\room(list) != 0
+                    return: -1
+                list\roots[list\root_count] := item
+                list\root_count := list\root_count + 1U
+                return: 0
+            # the item goes where the empty operand waits, or at the end of the roots, where nothing waits; it is the last operand now. -1 where memory is short
+            place:
+                if: list\waiting != 0
+                    slots :@@ (cast: (@@) list\waiting\storage)
+                    slots[list\slot] := item
+                    list\holder := list\waiting
+                    list\index := list\slot
+                    list\waiting := 0
+                else:
+                    if: Operations\list_to_int\room(list) != 0
+                        return: -1
+                    list\roots[list\root_count] := item
+                    list\holder := 0
+                    list\index := list\root_count
+                    list\root_index := list\root_count
+                    list\root_count := list\root_count + 1U
+                list\last := item
+                return: 0
+            # an operand that is read: a value after a value begins the next expression, and the one before it ends
+            value:
+                if: list\waiting = 0 && list\last != 0
+                    outcome :int Operations\list_to_int\unfinished(list)
+                    if: outcome != 0
+                        return: outcome
+                if: list\depth != 0
+                    return: deep()
+                return: place()
+            # a call after a depth dot: the Structure headed `.` stands where the call would, and holds the depth and then the call, whose place wrapped names
+            deep:
+                made :@KernelLmx Operations\list_name_count_to_ref_lmx\make(list list\dot 2U)
+                if: made = 0
+                    return: -1
+                cells :@@ (cast: (@@) made\storage)
+                group :@KernelLmx list\depth
+                cells[0] := (cast: (@) group)
+                cells[1] := item
+                group\parent := made
+                list\depth := 0
+                outer :@KernelLmx list\waiting
+                if: Operations\list_item_to_int\place(list (cast: (@) made)) != 0
+                    return: -1
+                made\parent := outer
+                list\wrapped := made
+                return: 0
+        ---
+        list_name_to_int:
+            list :@OperationList
+            name :@KernelLmx
+            return: int
+            # a sign with its operand after it: it begins the next expression where nothing waits, and waits for its operand
+            prefix:
+                row :@ExpressionSign Operations\list_name_to_ref_sign\row(list name)
+                if: row = 0 || (row\uses & Operand\uses\prefix) = 0
+                    return: 7
+                if: list\waiting = 0 && list\last != 0
+                    outcome :int Operations\list_to_int\unfinished(list)
+                    if: outcome != 0
+                        return: outcome
+                made :@KernelLmx 0
+                if: list\appended = 0
+                    made := Operations\list_name_to_ref_lmx\prefixed(list name)
+                else:
+                    made := Operations\list_name_count_to_ref_lmx\make(list name 1U + length(list\appended))
+                if: made = 0
+                    return: -1
+                if: list\appended != 0
+                    Operations\list_node_index_to_int\appended(list made 1U)
+                outer :@KernelLmx list\waiting
+                if: Operations\list_item_to_int\place(list (cast: (@) made)) != 0
+                    return: -1
+                made\parent := outer
+                list\last := 0
+                list\waiting := made
+                list\slot := Operations\list_node_to_size_t\operand(list made)
+                return: Operations\list_node_to_int\modified(list made)
+            # a spaced sign of two operands with no operand before it: the operation with that position skipped, waiting for the right one; where no operand comes, that is
+            # skipped too (LMX_semantics :632-636: an operation that lacks an operand is a valid graph, the error belongs to the numeric use)
+            lone:
+                row :@ExpressionSign Operations\list_name_to_ref_sign\row(list name)
+                if: row = 0 || (row\uses & Operand\uses\infix) = 0
+                    return: 7
+                # a neighbouring sign is no operand: between the two stands the empty position, which is the left operand of this sign, and the climb does the rest
+                if: list\waiting != 0 && Operations\list_node_to_int\usage(list list\waiting) = 1
+                    slots :@@ (cast: (@@) list\waiting\storage)
+                    list\holder := list\waiting
+                    list\index := list\slot
+                    list\last := slots[list\slot]
+                    list\waiting := 0
+                    list\slot := 0U
+                    return: infix()
+                if: list\waiting = 0 && list\last != 0
+                    outcome :int Operations\list_to_int\unfinished(list)
+                    if: outcome != 0
+                        return: outcome
+                made :@KernelLmx Operations\list_name_count_to_ref_lmx\make(list name 2U)
+                if: made = 0
+                    return: -1
+                outer :@KernelLmx list\waiting
+                if: Operations\list_item_to_int\place(list (cast: (@) made)) != 0
+                    return: -1
+                made\parent := outer
+                list\last := 0
+                list\waiting := made
+                list\slot := 1U
+                return: Operations\list_node_to_int\modified(list made)
+            # a sign between two operands: the last operand is what it reached by the climb, and it waits for the right one. The step of a path goes on the path
+            infix:
+                if: list\last = 0 || list\waiting != 0
+                    return: 7
+                row :@ExpressionSign Operations\list_name_to_ref_sign\row(list name)
+                if: row = 0 || (row\uses & Operand\uses\infix) = 0
+                    return: 7
+                # in the level of `linear(...)` every operator of two compares as equal to what stands: it takes all of it, left to right
+                if: list\linear != 0
+                    Operations\list_priority_rightward_suffix_to_int\ascend(list 0 0 0)
+                else:
+                    Operations\list_priority_rightward_suffix_to_int\ascend(list row\priority row\rightward 0)
+                # a path behind a depth group is the item of the modifier: its step goes on inside the Structure headed `.`
+                if: name = list\step && list\last != 0 && Records\value\type_of((cast: (@byte) list\last)) = list\structure
+                    under :@KernelLmx (cast: (@KernelLmx) list\last)
+                    if: length(under) = 2U && Names\arena_address\lookup(list\arena (cast: (@) under)) = list\dot
+                        held :@@ (cast: (@@) under\storage)
+                        list\holder := under
+                        list\index := 1U
+                        list\last := held[1]
+                if: name = list\step && Records\value\type_of((cast: (@byte) list\last)) = list\structure
+                    if: Operations\list_node_to_int\usage(list (cast: (@KernelLmx) list\last)) = 5
+                        return: Operations\list_to_int\extend(list)
+                extra :size_t 0U
+                if: list\appended != 0
+                    extra := length(list\appended)
+                made :@KernelLmx Operations\list_name_count_to_ref_lmx\make(list name 2U + extra)
+                if: made = 0
+                    return: -1
+                Operations\list_node_to_int\wrap(list made)
+                if: extra != 0U
+                    Operations\list_node_index_to_int\appended(list made 2U)
+                list\last := 0
+                list\waiting := made
+                list\slot := 1U
+                return: Operations\list_node_to_int\modified(list made)
+            # a sign after its operand: it wraps the last operand that the climb reached, and is the last operand itself
+            suffix:
+                if: list\last = 0 || list\waiting != 0
+                    return: 7
+                row :@ExpressionSign Operations\list_name_to_ref_sign\row(list name)
+                if: row = 0 || (row\uses & Operand\uses\suffix) = 0
+                    return: 7
+                Operations\list_priority_rightward_suffix_to_int\ascend(list row\priority row\rightward 1)
+                made :@KernelLmx Operations\list_name_to_ref_lmx\suffixed(list name)
+                if: made = 0
+                    return: -1
+                Operations\list_node_to_int\wrap(list made)
+                return: 0

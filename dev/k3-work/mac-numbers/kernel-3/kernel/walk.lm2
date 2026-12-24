@@ -4022,8 +4022,8 @@ immutable:
                     if: outcome != 0 || shown\type = 0 || shown\type = into
                         return: 1
                     # an int goes into a `bigint` place exactly, by the library's conversion; no other TYPE has a route, either way
-                    if: Types\arena_type_to_int\bigint_cell(arena into) != 0 && shown\type = Types\arena_to_ref_lmx\integer(arena)
-                        if: Walk\state_text_text_text_to_ref_lmx\library(state "BigInt" "int_to_bigint" "from") = 0
+                    if: Types\arena_type_to_int\bigint_cell(arena into) != 0 && Walk\arena_type_to_int\integral(arena shown\type) != 0
+                        if: Walk\state_text_text_text_to_ref_lmx\library(state "BigInt" (cast: (@char) Walk\arena_type_to_ref_char\widening(arena shown\type)) "from") = 0
                             state\wanted := Names\arena_slot\lookup(arena value)
                             Walk\state_rule_to_int\refuse(state "the library of this method is not among the components of the build (packages: numbers): BigInt")
                             return: 0
@@ -4231,8 +4231,8 @@ immutable:
                 state\callee := kept_callee
                 state\wanted := kept_wanted
                 from :@KernelLmx shown\type
-                if: outcome = 0 && from = Types\arena_to_ref_lmx\integer(arena) && Types\arena_type_to_int\bigint_cell(arena into) != 0
-                    widener :@KernelLmx Walk\state_text_text_text_to_ref_lmx\library(state "BigInt" "int_to_bigint" "from")
+                if: outcome = 0 && from != 0 && Types\arena_type_to_int\bigint_cell(arena into) != 0 && Types\arena_type_to_int\bigint_cell(arena from) = 0 && Walk\arena_type_to_int\integral(arena from) != 0
+                    widener :@KernelLmx Walk\state_text_text_text_to_ref_lmx\library(state "BigInt" (cast: (@char) Walk\arena_type_to_ref_char\widening(arena from)) "from")
                     if: widener = 0
                         return: 0
                     state\callee := widener
@@ -9669,6 +9669,35 @@ immutable:
                 if: Types\arena_type_to_int\bigint_cell(arena shown\type) != 0
                     return: 4
                 return: 0
+            # the operand beside a bigint: 4 a bigint, 2 a signed (or logical) integer, 6 an unsigned one, 0 anything else
+            bigint_side:
+                arena :@KernelArena state\arena
+                shown :@WalkType Walk\state_to_ref_type\cell(state)
+                if: shown = 0
+                    return: 0
+                kept_form :@char state\form
+                kept_form_name :@KernelLmx state\form_name
+                kept_form_statement :@@ state\form_statement
+                kept_ruled :int state\ruled
+                kept_callee :@KernelLmx state\callee
+                kept_wanted :@KernelLmx state\wanted
+                outcome :int Walk\state_slot_out_to_int\type(state slot shown)
+                state\top := state\top - 1U
+                state\form := kept_form
+                state\form_name := kept_form_name
+                state\form_statement := kept_form_statement
+                state\ruled := kept_ruled
+                state\callee := kept_callee
+                state\wanted := kept_wanted
+                if: outcome != 0 || shown\type = 0
+                    return: 0
+                if: Types\arena_type_to_int\bigint_cell(arena shown\type) != 0
+                    return: 4
+                if: Walk\arena_type_to_int\integral(arena shown\type) = 0
+                    return: 0
+                if: Types\item_to_ref_lmx\numeric(shown\type) = Types\arena_to_ref_lmx\unsigned_class(arena)
+                    return: 6
+                return: 2
             # whether the cell holds a written whole number (decimal, 0x or octal, of any length, a minus before it or not): what a `bigint` place reads by its spelling
             bigint_literal:
                 arena :@KernelArena state\arena
@@ -15797,6 +15826,16 @@ immutable:
                     return: 0
                 return: read
         ---
+        arena_type_to_ref_char:
+            arena :@KernelArena
+            type :@KernelLmx
+            return: @char
+            # the method of BigInt that takes a machine integer of the TYPE
+            widening:
+                if: Types\item_to_ref_lmx\numeric(type) = Types\arena_to_ref_lmx\unsigned_class(arena)
+                    return: "ulonglong_to_bigint"
+                return: "longlong_to_bigint"
+        ---
         text_count_whole_to_int:
             bytes :@char
             count :size_t
@@ -15825,11 +15864,13 @@ immutable:
             side :int
             text :@LowerText
             return: int
-            # the operand of a method of BigInt: 4 the value itself, 2 an int widened, 3 a written whole number read from its spelling. 0 written, else as the writer of a node answers
+            # the operand of a method of BigInt: 4 the value itself, 2 a signed integer widened, 6 an unsigned one, 3 a written whole number read from its spelling. 0 written, else as the writer of a node answers
             written:
                 reading :@KernelLmx 0
                 if: side = 2
-                    reading := Walk\state_text_text_text_to_ref_lmx\library(state "BigInt" "int_to_bigint" "from")
+                    reading := Walk\state_text_text_text_to_ref_lmx\library(state "BigInt" "longlong_to_bigint" "from")
+                if: side = 6
+                    reading := Walk\state_text_text_text_to_ref_lmx\library(state "BigInt" "ulonglong_to_bigint" "from")
                 if: side = 3
                     reading := Walk\state_text_text_text_to_ref_lmx\library(state "BigInt" "text_to_bigint" "from")
                 if: side != 4
@@ -15864,8 +15905,8 @@ immutable:
                     known := 1
                 if: compound = 0 && known = 0
                     return: -1
-                left_side :int Walk\state_slot_to_int\decimal_value(state operands)
-                right_side :int Walk\state_slot_to_int\decimal_value(state operands + 1U)
+                left_side :int Walk\state_slot_to_int\bigint_side(state operands)
+                right_side :int Walk\state_slot_to_int\bigint_side(state operands + 1U)
                 if: left_side != 4 && right_side != 4
                     return: -1
                 if: left_side = 4 && Walk\state_slot_to_int\bigint_literal(state operands + 1U) != 0

@@ -1,5 +1,5 @@
 # `bigint` IN THE INTERPRETER (kernel/interpreter_numbers.lm2): the methods here are called by letters alone, so the interpreter runs them, and the program itself computes no bigint. Locals, an input, a result that a letter carries, the
-# signs and the comparisons, an int and a number as written beside a bigint, `+=`; the same in a Thread that is made, whose graph holds no library. Every number computed by Python. Each group adds a digit of its own
+# signs and the comparisons, an integer of any TYPE and a number as written beside a bigint, `+=` (a `long` also in a letter); the same in a Thread that is made, whose graph holds no library. Every number computed by Python. Each group adds a digit of its own
 Count:
     good :int 0
     add:
@@ -33,7 +33,7 @@ Count:
             if: d = 24691357802469135780246913578
                 Count\good := Count\good + 10000
         twice:
-            if: d = 1000000000000000000
+            if: d = 1000000000000000000000000000000
                 Count\good := Count\good + 20000
 Square:
     of:
@@ -63,7 +63,7 @@ Counted:
                     Count\got\put
             post:
                 ask:
-                    other\of\made(1000000000)
+                    other\of\made(1000000000000000)
                 answer:
                     Count\got\twice
         if: Counted\n < 400 && Count\good != 31111

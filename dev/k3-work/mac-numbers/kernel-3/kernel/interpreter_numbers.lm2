@@ -130,7 +130,9 @@ immutable:
                 big :int Types\arena_type_to_int\bigint_cell(arena type)
                 made :[64]byte
                 actuals :[2]@
-                if: value\type = 0
+                # an integer of any machine TYPE goes into bigint exactly: by its digits, as a written number does
+                whole_of_any :int (cast: (int) (big != 0 && value\floating = 0 && value\type != 0 && Walk\arena_type_to_int\integral(arena value\type) != 0))
+                if: value\type = 0 || whole_of_any != 0
                     if: value\state != Static\states\known
                         return: InterpreterNumbers\state_rule_to_int\refuse(state "the call of a method whose group describes no result gives no value")
                     if: big != 0 && value\floating != 0
@@ -163,10 +165,7 @@ immutable:
                 if: value\negative != 0
                     whole := (cast: (int) (0LL - (cast: (longlong) value\magnitude)))
                 actuals[0] := (cast: (@) @whole)
-                @char: widening := "int_to_decimal"
-                if: big != 0
-                    widening := "int_to_bigint"
-                turned :int InterpreterNumbers\state_module_group_method\called(state module widening "from" @actuals[0] (cast: (@) @made[0]))
+                turned :int InterpreterNumbers\state_module_group_method\called(state module "int_to_decimal" "from" @actuals[0] (cast: (@) @made[0]))
                 if: turned != Interpreter\flows\next
                     return: turned
                 return: InterpreterNumbers\type_cell_value_to_int\held(type @made[0] value)
@@ -337,8 +336,8 @@ immutable:
                     if: InterpreterNumbers\state_root_module_pairs_count_to_int\kept(state root "Decimal" (cast: (@@) @pairs[0]) 26U) != 0
                         return: 1
                 if: (written & 2) != 0
-                    wholes :[28]@char ["left_right_to_bigint" "add" "left_right_to_bigint" "subtract" "left_right_to_bigint" "multiply" "left_right_to_bigint" "divide" "left_right_to_bigint" "remainder" "left_right_to_int" "less" "left_right_to_int" "equal" "left_right_to_int" "not_equal" "left_right_to_int" "less_or_equal" "left_right_to_int" "greater" "left_right_to_int" "greater_or_equal" "int_to_bigint" "from" "text_to_bigint" "from" "value_to_bigint" "negate"]
-                    if: InterpreterNumbers\state_root_module_pairs_count_to_int\kept(state root "BigInt" (cast: (@@) @wholes[0]) 28U) != 0
+                    wholes :[26]@char ["left_right_to_bigint" "add" "left_right_to_bigint" "subtract" "left_right_to_bigint" "multiply" "left_right_to_bigint" "divide" "left_right_to_bigint" "remainder" "left_right_to_int" "less" "left_right_to_int" "equal" "left_right_to_int" "not_equal" "left_right_to_int" "less_or_equal" "left_right_to_int" "greater" "left_right_to_int" "greater_or_equal" "text_to_bigint" "from" "value_to_bigint" "negate"]
+                    if: InterpreterNumbers\state_root_module_pairs_count_to_int\kept(state root "BigInt" (cast: (@@) @wholes[0]) 26U) != 0
                         return: 1
                 return: 0
         ---

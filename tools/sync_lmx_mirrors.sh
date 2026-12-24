@@ -28,6 +28,17 @@ done
 work=$(mktemp -d "${TMPDIR:-/tmp}/sync-lmx.XXXXXXXX")
 trap 'rm -rf "$work"' EXIT
 trap 'exit 1' HUP INT TERM
+
+# Публикуется только то, что уже закоммичено и отправлено в main (24 декабря 2026 года): в рабочей папке лежат
+# незаконченные файлы других агентов, и раньше они попадали в зеркала. Источник — чистая выгрузка origin/main.
+git -C "$source_dir" fetch --quiet origin main
+revision=$(git -C "$source_dir" rev-parse refs/remotes/origin/main)
+mkdir "$work/source"
+git -C "$source_dir" archive --format=tar "$revision" > "$work/source.tar"
+tar -xf "$work/source.tar" -C "$work/source"
+rm -f "$work/source.tar"
+source_dir=$work/source
+printf 'Источник: main %s\n' "$revision"
 cd "$source_dir"
 
 # Локализует адрес сайта и репозитория в ресурсах html/ после копирования зеркала.
@@ -138,7 +149,7 @@ for mirror in "$bitbucket" "$gitlab"; do
     # Чёрный список: не переносим VCS и локальные настройки хоста публикации.
     # Корневые build (результаты прогонов) и .venv (Python сервера MCP) тоже не переносим:
     # rsync падал, когда файл в build удаляли во время копирования. Вложенные build копируются как раньше.
-    # Остальные пути, включая новые и игнорируемые Git файлы, копируются.
+    # Остальные пути выгрузки копируются все.
     find . \( -name .git -o -path './.github' -o -path './.gitlab' \
         -o -path './.gitlab-ci.yml' -o -path './bitbucket-pipelines.yml' \
         -o -path './.nojekyll' -o -path './CNAME' -o -path './build' -o -path './.venv' \) -prune -o \
@@ -219,9 +230,13 @@ def files(repo, *options):
 copied = {p.removeprefix(b"./") for p in Path(manifest).read_bytes().split(b"\0") if p}
 new = {p.removeprefix(prefix) for p in files(".", "--others", "--", scope)} & copied
 if new:
-    tracked = files(source, "--cached")
     visible = files(".", "--others", "--exclude-standard", "--", scope)
-    untracked = files(source, "--others", "--exclude-standard")
+    if os.path.exists(os.path.join(source, ".git")):
+        tracked = files(source, "--cached")
+        untracked = files(source, "--others", "--exclude-standard")
+    else:
+        # выгрузка main: всё, что в ней есть, отслеживается
+        tracked, untracked = new, set()
     paths = sorted(prefix + p for p in new if p in tracked or (p in untracked and prefix + p in visible))
     if paths:
         subprocess.run(["git", "--literal-pathspecs", "add", "-f", "--pathspec-from-file=-",
@@ -231,11 +246,11 @@ PY
 
 # Guardrails so a later sync fails loudly instead of publishing a broken tree.
 verify_mirrors() {
-    python3 - "$public_repo/lmx" "$bitbucket" "$gitlab" <<'PY'
+    python3 - "$public_repo/lmx" "$bitbucket" "$gitlab" "$source_dir" <<'PY'
 import sys
 from pathlib import Path
 
-pages, bitbucket, gitlab = map(Path, sys.argv[1:])
+pages, bitbucket, gitlab, source = map(Path, sys.argv[1:])
 errors = []
 
 # lmx-dev holds the reader highlighter modules published beside html/.
@@ -251,7 +266,7 @@ if missing:
 # Only LMX-owned hosts that localize_mirror rewrites. Third-party github.com
 # citations in operator pages (upstream source links) are intentional content.
 needles = ("https://github.com/michael0xf/", "https://michael0xf.github.io/")
-src_html = Path("/Users/mtk0xf/nyahska_planet/git/LMX/html")
+src_html = source / "html"
 for label, root in (("bb/lmx", bitbucket), ("gitlab/lmx", gitlab), ("pages", pages)):
     html = root / "html"
     hits = []

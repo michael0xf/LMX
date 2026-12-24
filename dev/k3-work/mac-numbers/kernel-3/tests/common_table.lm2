@@ -1,0 +1,23 @@
+# THE TABLE OF COMMON TYPEs holds the pairs that are a choice of ours; the machine pairs are computed, not listed (kernel/common_table.lm2)
+CommonTableCheck:
+    import: @layout
+    return: int
+    run:
+        arena :@KernelArena Arena\chunk_size\create(128U)
+        if: arena = 0 || Types\arena_to_int\start(arena) != 0
+            return: 1
+        @KernelLmx:
+            decimal_type := Types\arena_spelled_description\get(arena "decimal")
+            int_type := Types\arena_spelled_description\get(arena "int")
+            double_type := Types\arena_spelled_description\get(arena "double")
+        if: decimal_type = 0 || int_type = 0 || double_type = 0
+            return: 2
+        if: CommonTable\arena_left_right_to_ref_lmx\find(arena decimal_type decimal_type) != decimal_type
+            return: 3
+        if: CommonTable\arena_left_right_to_ref_lmx\find(arena decimal_type int_type) != decimal_type || CommonTable\arena_left_right_to_ref_lmx\find(arena int_type decimal_type) != decimal_type
+            return: 4
+        if: CommonTable\arena_left_right_to_ref_lmx\find(arena decimal_type double_type) != 0 || CommonTable\arena_left_right_to_ref_lmx\find(arena double_type decimal_type) != 0
+            return: 5
+        if: CommonTable\arena_left_right_to_ref_lmx\find(arena int_type double_type) != 0 || CommonTable\arena_left_right_to_ref_lmx\find(arena int_type int_type) != 0
+            return: 6
+        return: 0

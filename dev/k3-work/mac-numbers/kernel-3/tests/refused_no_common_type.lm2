@@ -1,0 +1,12 @@
+# decimal with double has no common TYPE in the table: the program writes the conversion
+RefusedNoCommonType:
+    return: int
+    take:
+        d :decimal
+        return: int
+        go:
+            x :double 1.0
+            e :decimal d + x
+            return: 0
+    run:
+        return: 0

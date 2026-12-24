@@ -37,10 +37,29 @@ is written. The product P1 is a hand-made copy of the start path, made from the 
 - Today's +3,58 M (base 139 820 103, join184 143 402 913) is 2,5 % of the join184 start: small against the 143,3 M that share 3
   removes for a product like this one.
 
-## User time: pending
+## User time (GNU time, WSL; Haiku's GO of 24 December, one window)
 
-The time of the same two products (five pairs, GNU time, quiet machine) waits for Haiku's GO (WAIT: Haiku's translation of 437
-programs loads WSL; the request was REQUEST-START helper start-share0-time WSL 15 700). Its numbers are appended here when measured.
+The machine was loaded by other agents' runs (the one-minute load 10 to 13 on 16 cores, the free memory 4,7 to 5,2 GiB).
+User time is CPU time, so it moves less than the elapsed time; the elapsed time of P0 (3,8 to 4,6 s) shows the load.
+
+Five pairs, P0 and P1 one after the other (`start-pairs.sh`), seconds and KiB:
+
+| pair | P0 user | P0 system | P0 elapsed | P0 max RSS | P1 user | P1 max RSS |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1 | 4,16 | 0,29 | 4,46 | 125 956 | 0,00 | 3 356 |
+| 2 | 3,96 | 0,62 | 4,58 | 125 980 | 0,00 | 3 384 |
+| 3 | 3,58 | 0,24 | 3,84 | 125 952 | 0,00 | 3 396 |
+| 4 | 3,51 | 0,28 | 3,79 | 125 952 | 0,00 | 3 384 |
+| 5 | 3,50 | 0,25 | 3,76 | 125 924 | 0,00 | 3 512 |
+
+GNU time resolves 10 ms, so P1 reads 0,00 in each pair. Loops instead (`start-loop.sh`, the children counted):
+
+- P1, 100 starts: user 0,25 s, system 0,23 s, elapsed 0,50 s: **about 2,5 ms of user time per start**.
+- P0, 10 starts: user 37,26 s, system 3,02 s, elapsed 40,32 s: **about 3,73 s of user time per start**, max RSS 126 MB (the mean of the
+  five pairs is 3,74 s).
+
+**So, for this product: the start's user time falls from about 3,73 s to about 2,5 ms; share 3 at most removes 99,93 % of it**
+(calls: 99,92 %). The memory falls from about 126 MB to about 3,5 MB.
 
 ## Caveats
 

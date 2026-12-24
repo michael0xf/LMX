@@ -23,7 +23,7 @@ PowerSigns:
             return: 2
         if: x ** -2 != 0 || 0 ** 0 != 1
             return: 3
-        big :llong 3LL
+        big :longlong 3LL
         if: big ** 20 != 3486784401LL
             return: 4
         u :uint 3U

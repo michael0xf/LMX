@@ -13801,8 +13801,8 @@ immutable:
                             type_word := "long"
                         if: of_type = Literal\arena_spelled\system(arena "ulong")
                             type_word := "ulong"
-                        if: of_type = Literal\arena_spelled\system(arena "llong")
-                            type_word := "llong"
+                        if: of_type = Literal\arena_spelled\system(arena "longlong")
+                            type_word := "longlong"
                         if: of_type = Literal\arena_spelled\system(arena "ulonglong")
                             type_word := "ulonglong"
                         if: of_type = Literal\arena_spelled\system(arena "float")

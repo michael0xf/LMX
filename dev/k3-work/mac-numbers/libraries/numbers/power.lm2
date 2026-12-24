@@ -120,16 +120,16 @@ Power:
                     return: 1UL / product
                 return: product
         ---
-        llong:
-            x :llong
+        longlong:
+            x :longlong
             n :int
-            return: llong
+            return: longlong
             by:
                 left :uint (cast: (uint) n)
                 if: n < 0
                     left := 0U - left
-                factor :llong x
-                product :llong 1LL
+                factor :longlong x
+                product :longlong 1LL
                 while: left != 0U
                     if: left % 2U = 1U
                         product := product * factor

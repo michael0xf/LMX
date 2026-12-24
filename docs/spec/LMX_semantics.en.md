@@ -1200,7 +1200,7 @@ For `f` with first formal `x` and another declared place `v`, `f(1 + (v := 2) + 
 
 A declaration *executed inside an expression* retains ordinary declaration/admission and scope rules; its value is the value assigned. A type block *supplied as an actual form* is instead preserved as DATA under [declaration arguments](#declaration-arguments): transmission alone never evaluates its initializer. These are different consuming positions, not separate parsers. An ordinary `Producer()` actual remains a call.
 
-`while` uses the surrounding callable's DATA and activation. On each evaluation of `while ((c := getchar()) != EOF)`, `getchar()` runs once, its result is written to `c`, and that same result is compared with `EOF`. For the sequence A, B, EOF there are three reads and two body executions, with `c = EOF` afterward. `while(c := getchar() != EOF)` is not equivalent: that RHS computes a Boolean, and a standalone named argument is also subject to `while`'s ordinary argument contract.
+`while` uses the surrounding callable's DATA and activation. On each evaluation of `while ((c := getchar()) != EOF)`, `getchar()` runs once, its result is written to `c`, and that same result is compared with `EOF`. For the sequence A, B, EOF there are three reads and two body executions, with `c = EOF` afterward. `while(c := getchar() != EOF)` is not equivalent: that RHS computes a Boolean, so `c` receives the comparison's result, not the character.
 
 <a id="expression-structure-parent-guard"></a>
 <a id="operand-left-view"></a>
@@ -1893,7 +1893,7 @@ The author's words of 24 December 2026 ([the conversation](../../LMX_blog/2026-1
 | `f([v := e])` for an input `@:` | One Structure with the expression, by position |
 | `f([1 2 3])` for an input `[]int` | An Array of the values 1, 2, 3 |
 
-**Kernel receivers and methods written in LMX.** «ресиверы ядра у нас давно по факту отличаются. Те же модификаторы … не ищет же именованные аргументы типа body … Библиотечные методы в <package>.* надо оставить по общим правилам» (“The receivers of the kernel have long differed in fact. The modifiers, for one … do not look for named arguments such as `body` … The library methods in `<package>.*` are to be left under the general rules”). Drawn: the control words (`if`, `while`, `for`, `each`), the modifiers and a group headed by a TYPE, `int: body := 5, var := 3`, take the lines under them as written and look for no named actual. A method written in LMX follows the rules of this section, a library's too. So the one-line body of a method such as `cycles\iterate` is written `[total := total + item]`, and that of `each` without brackets.
+**Kernel receivers and methods written in LMX.** «ресиверы ядра у нас давно по факту отличаются. Те же модификаторы … не ищет же именованные аргументы типа body … Библиотечные методы в <package>.* надо оставить по общим правилам» (“The receivers of the kernel have long differed in fact. The modifiers, for one … do not look for named arguments such as `body` … The library methods in `<package>.*` are to be left under the general rules”). Drawn: the control forms (`if`, `while`, `for`, `each`), the modifiers and a group headed by a TYPE, `int: body := 5, var := 3`, take the lines under them as written and look for no named actual. A method written in LMX follows the rules of this section, a library's too. So the one-line body of a method such as `cycles\iterate` is written `[total := total + item]`, and that of `each` without brackets.
 
 <a id="declaration-arguments"></a>
 #### A supplied declaration is a data Structure

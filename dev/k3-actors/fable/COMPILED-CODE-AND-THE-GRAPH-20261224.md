@@ -334,3 +334,27 @@ method's address becomes a value, where the kind is decided, where a call goes t
 **The pieces, in order:** coder's `root_call_write` (the cell holds the Structure's address, the row, the thunk),
 which is in work; the count of 4; the translator's rule of 2 with the interpreter's twin; the kernel's places of 4;
 then `is_method`, `holds_code` and `holds_method` lose their last use as a guess of what a reference is.
+
+## coder's root_call_write read before the code, and the count of the kernel's entry places (24 Dec, evening; D; nothing run by me)
+
+**coder's page** (dev/k3-work/coder/ROOT-CALL-WRITE.md, a0b316f9f, then cdc9225e0 with my five points). The agreement
+with fifth stands; the call through `Calls\row_thunks_count_actuals_result_failure_graph\call` (calls.lm2:48) is the
+interpreter's own call by a row, so both sides keep one mechanism. The five points:
+1. ONE rule for the cell: every pointer place whose initializer is 0 or the address of a Structure of the graph is one
+   record, at any level (the book :661, :1173: the builder may compute and store an initializer). It removes today's
+   exception (walk.lm2 about :17694: a pointer to a Structure of the source is kept as a declaration). Cases: a target
+   declared below the place; `pair` with the path `sys.toLmx` prints; a made Thread (the copier maps the address).
+   A COUNT first, DATA fields and CODE locals apart, with the sizes: the rule changes the kernel's own graph.
+2. The bare name and the graph's place are two places (:3520-3525, :3555-3559): `\sumPtr := …` writes the cell, the
+   bare `sumPtr(…)` goes through the activation's own place, filled from the cell at the entry. A case with a second
+   target, since coder's own case writes the same one.
+3. The result's TYPE is the signature's; the row's shape is compared with the signature's shape before the call.
+4. `takes & 6` fails a valid program at run: «not written yet», a row of NOT-WRITTEN-YET (fifth), a red case now.
+5. The failure goes through the channel compiled code already has for a check at run (:1454).
+
+**The kernel's entry places** (haiku, dev/k3-work/haiku/METHOD-ENTRY-PLACES.tsv, a8a4c98c9; finder's reading, 22
+rows). 13 places have a function TYPE of the layout or go into C: no change. Four aliases written as signatures of an
+ordinary group keep machine code called natively: `Body`, `Host` (calls.lm2:4-5), `Enter` (thread.lm2:6), `Turned`
+(exchange.lm2:39): they become function TYPEs of the layout. One bare `@`, `arena\exchange` (layout.lm2:325), gets
+that TYPE and its casts go. tool.lm2:831 is the address of an int place, no method. thread_mail.lm2:95 has no caller
+(Opus's). The five edits go in fifth's slice of the translator's rule, after coder's root_call_write.

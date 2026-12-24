@@ -1,0 +1,94 @@
+# BINDING THE NATIVE ROWS AT A START (mac-sonnet, 23 December 2026; fable_pc's form, on the end of dev/k3-actors/fable/SLJIT-RUNTIME-BACKEND-20261223.md). The path of
+# a method, `Module\group\method`, stands in its row of the constant table of the C, beside the entry and the shape; the saved text of the graph holds no table. At
+# the start, after the graph is built and before the program's first turn, each path is walked by its names, and the method it reaches gets its row in the arena's
+# native table: a Structure `{row :size_t N}`. Only then is the graph certainly the one the native code is the projection of. A path that reaches nothing, or more
+# than one Structure, binds nothing: that method is interpreted; it is no error of the start, and no neighbour is bound in its place.
+# A path of the program's own module begins with the word `lm_program__` (opus, 23 December): the word is taken off and the first step is looked for among the
+# program's cells of the root, from the arena's system_end; a path without it is looked for among the kernel's cells only, before system_end. So a program's
+# module never gets the kernel's row for the same name, nor the other way. Whoever calls at a start tells the arena where the system's cells end.
+immutable:
+    NativeRows:
+        import: @layout
+        arena_base_bytes_count_from_to_found_met:
+            arena :@KernelArena
+            base :@KernelLmx
+            const: bytes :@char
+            count :size_t
+            # the cells of base the first step is looked for in
+            from :size_t
+            to :size_t
+            found :@@KernelLmx
+            met :@size_t
+            return: int
+            # the Structures that the steps written in bytes reach from base, by every cell that bears a step's name (a module stands in several cells); the last one
+            # met in found, how many in met. 0, or 1 where memory is short
+            reached:
+                cut :size_t 0U
+                while: cut < count && bytes[cut] != '\\'
+                    cut := cut + 1U
+                word :@KernelLmx Names\arena_bytes_count\intern(arena bytes cut)
+                if: word = 0
+                    return: 1
+                cells :@@ (cast: (@@) base\storage)
+                each :size_t from
+                while: each < to && each < length(base)
+                    if: Names\arena_slot\lookup(arena cells + each) = word && cells[each] != 0 && Records\value\type_of((cast: (@byte) cells[each])) = Types\arena_to_ref_lmx\structure(arena)
+                        under :@KernelLmx (cast: (@KernelLmx) cells[each])
+                        if: cut = count
+                            found@ := under
+                            met@ := met@ + 1U
+                        else:
+                            past :size_t cut + 1U
+                            rest :@char bytes + past
+                            if: NativeRows\arena_base_bytes_count_from_to_found_met\reached(arena under rest count - past 0U length(under) found met) != 0
+                                return: 1
+                    # a block of a modifier stands between a structure and the modules under it
+                    if: cells[each] != 0 && Names\arena_slot\lookup(arena cells + each) != 0 && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena cells + each) "immutable") != 0 && Records\value\type_of((cast: (@byte) cells[each])) = Types\arena_to_ref_lmx\structure(arena)
+                        inside :@KernelLmx (cast: (@KernelLmx) cells[each])
+                        if: NativeRows\arena_base_bytes_count_from_to_found_met\reached(arena inside bytes count 0U length(inside) found met) != 0
+                            return: 1
+                    each := each + 1U
+                return: 0
+        ---
+        arena_root_bytes_count_number:
+            arena :@KernelArena
+            root :@KernelLmx
+            const: bytes :@char
+            count :size_t
+            number :size_t
+            return: int
+            # row number of the constant table, whose path stands in bytes, bound to the method the path reaches from root; 0 done or nothing to bind, 1 where
+            # memory is short
+            installed:
+                method :@KernelLmx 0
+                met :size_t 0U
+                # whose module the path names: the program's where it begins with the word, else the kernel's
+                word :@char "lm_program__"
+                lead :size_t 0U
+                while: lead < 12U && lead < count && bytes[lead] = word[lead]
+                    lead := lead + 1U
+                from :size_t 0U
+                to :size_t arena\system_end
+                if: lead = 12U
+                    from := arena\system_end
+                    to := length(root)
+                else:
+                    lead := 0U
+                rest :@char bytes + lead
+                if: NativeRows\arena_base_bytes_count_from_to_found_met\reached(arena root rest count - lead from to @method @met) != 0
+                    return: 1
+                if: met != 1U
+                    return: 0
+                row :@KernelLmx Graph\arena_parent_count\create(arena 0 1U)
+                sized :@KernelLmx Literal\arena_spelled\system(arena "size_t")
+                number_name :@KernelLmx Names\arena_bytes_count\intern(arena "row" 3U)
+                kept :size_t number
+                record :@byte Records\arena_description_source\write(arena sized (cast: (@) @kept))
+                if: row = 0 || sized = 0 || number_name = 0 || record = 0
+                    return: 1
+                cells :@@ (cast: (@@) row\storage)
+                cells[0] := (cast: (@) record)
+                if: Names\arena_slot_record\rename(arena cells number_name) != 0
+                    return: 1
+                return: Tables\arena_key_value\native(arena method row)
+end: NativeRows

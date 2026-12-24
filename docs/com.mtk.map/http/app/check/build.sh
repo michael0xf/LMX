@@ -26,5 +26,17 @@ packages_write "$APP" http "$OUT/rows" || exit 2
 packages_apply "$OUT/rows"
 EXE=
 case $(uname -s) in MINGW*|MSYS*|CYGWIN*) EXE=.exe ;; esac
-${CC:-tcc} $CFLAGS -o "$OUT/product/lmx$EXE" "$OUT/product/lmx.c" $LMX_CSOURCES $LIBS || exit 4
+# the C of the libraries stands as it came, so its warnings stay warnings: -Werror is of the C that LMX writes. TinyCC on Linux warns of llhttp_finish, which ends in abort()
+VENDOR_FLAGS=
+for flag in $CFLAGS; do
+    [ "$flag" = -Werror ] || VENDOR_FLAGS="$VENDOR_FLAGS $flag"
+done
+OBJECTS=
+mkdir -p "$OUT/objects" || exit 2
+for source in $LMX_CSOURCES; do
+    object=$OUT/objects/$(basename "$source" .c).o
+    ${CC:-tcc} $VENDOR_FLAGS -c -o "$object" "$source" || exit 4
+    OBJECTS="$OBJECTS $object"
+done
+${CC:-tcc} $CFLAGS -o "$OUT/product/lmx$EXE" "$OUT/product/lmx.c" $OBJECTS $LIBS || exit 4
 echo "built: $OUT/product/lmx$EXE"

@@ -164,12 +164,11 @@ immutable:
                     flow :int Interpreter\state_slot_to_int\computed(state valued)
                     if: flow != Interpreter\flows\next
                         return: flow
-                    # a number as written has no TYPE till a place gives it one
+                    # a number as written goes to the agent as it goes into a letter
                     if: answer\type = 0
-                        if: answer\floating != 0
-                            answer\type := Literal\arena_spelled\system(arena "double")
-                        else:
-                            answer\type := Literal\arena_spelled\system(arena "longlong")
+                        record := Exchange\arena_state_value_to_ref_byte\travelled(arena state answer)
+                        if: record = 0
+                            return: Interpreter\state_rule_to_int\refuse(state "Door.tell: this value has no text")
                 if: Door\state_value_record\tell(state answer record) != 0
                     return: Interpreter\state_rule_to_int\refuse(state "Door.tell: no document of an agent is served here")
                 answer\type := 0

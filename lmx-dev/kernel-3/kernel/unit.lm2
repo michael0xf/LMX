@@ -92,7 +92,7 @@ immutable:
                 state\piece_count := 0U
                 state\pieces_written := 0U
                 state\piece_statement := 0
-                state\piece_actual := 0
+                state\piece_call_count := 0U
                 # of the records a selected Structure's unit declares only those it spells: KernelLmx and KernelArena are written by the walk as words
                 arena\spelled_names := 0
                 arena\spelled_count := 0U
@@ -108,7 +108,7 @@ immutable:
                     state\protos := LowerOut\to_ref_text\new()
                     if: state\protos = 0
                         outcome := 2
-                if: outcome = 0 && root != 0 && state\code_root = root && Splice\arena_root_text_size_table_count_to_int\held(arena root @(state\taken) @(state\taken_size) @(state\taken_table) @(state\taken_count) @(state\compared_text) unchanged) != 0
+                if: outcome = 0 && root != 0 && state\code_root = root && (arena\catalogue = 0 || arena\catalogue_whole = 0) && Splice\arena_root_text_size_table_count_to_int\held(arena root @(state\taken) @(state\taken_size) @(state\taken_table) @(state\taken_count) @(state\compared_text) unchanged) != 0
                     outcome := 2
                 main_text :@LowerText 0
                 if: outcome = 0 && state\r0 != 0 && state\code_root = root
@@ -169,6 +169,8 @@ immutable:
                     return: 2
                 if: outcome = 0
                     outcome := Unit\state_root_key_to_int\from(state root key 0)
+                    if: arena\catalogue != 0
+                        Catalogue\state_outcome_text\walked(state outcome arena\catalogue)
                     # the loop answers 1 where memory was short, and goes on after a refusal to collect the others: the Array of the refusals tells them apart
                     if: outcome != 0 && length(state\refused) + length(state\unwritten) = 0U
                         outcome := 2
@@ -1831,6 +1833,9 @@ immutable:
                     LowerOut\text_word_to_int\add(rowline state\rows\bytes)
                     if: state\lines != 0
                         Platform\text\line(rowline\bytes)
+                    if: arena\catalogue != 0
+                        LowerOut\text_bytes_count_to_int\add(arena\catalogue rowline\bytes rowline\used)
+                        LowerOut\text_char_to_int\put(arena\catalogue '\n')
                     LowerOut\text_to_int\release(rowline)
                     state\rows\used := 0U
                     state\rows\bytes[0] := 0

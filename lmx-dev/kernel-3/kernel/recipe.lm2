@@ -50,6 +50,11 @@ immutable:
             packages:
                 return: Recipe\arena_root_name_to_lmx\field(arena Recipe\arena_root_to_lmx\recipe(arena root) "packages")
             ---
+            # the Structure of the optional field `catalogue`: the name of the file beside the product that the rows of the catalogue go to, `catalogue: "lmx.rows"`, and `whole` behind it where the kernel's methods are wanted too
+            # (kernel/catalogue.lm2); 0 where the field is absent, and nothing is written
+            catalogue:
+                return: Recipe\arena_root_name_to_lmx\field(arena Recipe\arena_root_to_lmx\recipe(arena root) "catalogue")
+            ---
             # the Structure of the optional field `targets`, one row of it per platform branch; 0 where the field is absent
             targets:
                 return: Recipe\arena_root_name_to_lmx\field(arena Recipe\arena_root_to_lmx\recipe(arena root) "targets")

@@ -79,9 +79,16 @@ immutable:
                 turned :@Exchange\Turned 0
                 if: arena != 0
                     turned := (cast: (@Exchange\Turned) arena\exchange)
-                # the letters of the turn that is over leave, whatever comes next
-                if: turned != 0
-                    turned(thread, 1)
+                # the turn of the root ends as every Thread's does (kernel/turn.lm2; the author, 21 December: «в арене на endturn в любом случае должен запускаться сборщик
+                # мусора»): what it staged leaves or is dropped, its letters are sent, its children are polled and its arena is collected. The kernel's items are sealed
+                # and the collector does not judge them (kernel/stub.lm2 program_to_ref_lmx read)
+                if: (fields\mail)@ != 0
+                    if: Turn\item_now_body_status\finish(thread Clock\ulong\now() (fields\body_status)@) != 0
+                        Platform\text\line("the boundary of the turn of the program refused: the program ends")
+                        return: 0
+                else:
+                    if: turned != 0
+                        turned(thread, 1)
                 if: Memory\flag\load(fields\success) != 0 || Thread\item_to_int\running(thread) = 0
                     return: 0
                 # one letter of the box, one turn, then the CODE at its entry, so that neither starves the other
@@ -192,16 +199,24 @@ immutable:
                 if: sealing != 0
                     roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
                     older :@ (roots\names)@
+                    older_native :@ (roots\native)@
                     # the tables are made again inside the run, so that they lie in the sealed chain with the kernel's rows
                     (roots\names_index)@ := 0
                     (roots\spellings_index)@ := 0
                     kernel :@KernelLmx L1Graph\arena_bytes_count_refusal\read(arena text split @refusal)
+                    # the native rows of the kernel's methods, by the kernel's own list; the program's are bound at `begin`
+                    if: kernel != 0
+                        NativeRows\arena_root_from_to_to_int\bound(arena kernel 0U length(kernel) arena\system_end)
                     made_names :@KernelNameIndex Names\arena_to_ref_name_index\addresses(arena)
                     made_spellings :@KernelNameIndex Names\arena_to_ref_name_index\spellings(arena)
                     Retention\arena_to_int\close(arena)
                     if: (roots\names)@ != older
                         arena\rows_sealed := (roots\names)@
                         arena\rows_older := older
+                        if: (roots\native)@ != older_native
+                            arena\natives_sealed := (roots\native)@
+                            arena\natives_older := older_native
+                            (roots\native_index)@ := 0
                         arena\kernel_names := (cast: (@) made_names)
                         arena\kernel_spellings := (cast: (@) made_spellings)
                         (roots\names_index)@ := 0
@@ -356,7 +371,10 @@ immutable:
                 system_items :size_t arena\system_end
                 # main said it for the binding alone: a source translated in this arena later has no system cells (sys.translate, walk.lm2)
                 arena\system_end := 0U
-                NativeRows\arena_root_from_to_to_int\bound(arena root 0U length(root) system_items)
+                bound_already :size_t 0U
+                if: arena\natives_sealed != 0
+                    bound_already := arena\kernel_end
+                NativeRows\arena_root_from_to_to_int\bound(arena root bound_already length(root) system_items)
                 if: doored != 0
                     if: Door\arena_to_int\opened(arena) != 0
                         Platform\text\warn("the door is not opened: memory is short, or no lane can be made")

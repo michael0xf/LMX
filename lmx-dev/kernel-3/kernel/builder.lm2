@@ -504,6 +504,9 @@ immutable:
                 if: status = 0
                     return: 0
                 status@ := 0
+                # a head that already IS the description of a TYPE (bound at the start of a program, LMX_semantics :221) is its own answer
+                if: head != 0 && Records\value\type_of((cast: (@byte) head)) = Types\arena_to_ref_lmx\meta(arena)
+                    return: head
                 if: Records\value\type_of((cast: (@byte) head)) != Types\arena_to_ref_lmx\structure(arena)
                     return: Builder\arena_word\base(arena head)
                 if: length(head) = 0U
@@ -1448,6 +1451,9 @@ immutable:
                 if: declared = 0
                     return: colon
                 declared@ := name
+                # a TYPE cell that already is a description is handed on as it stands
+                if: Records\value\type_of((cast: (@byte) cells[1])) = Types\arena_to_ref_lmx\meta(arena)
+                    return: (cast: (@KernelLmx) cells[1])
                 written :@KernelLmx Names\arena_slot\lookup(arena @cells[1])
                 if: Records\value\type_of((cast: (@byte) cells[1])) = Types\arena_to_ref_lmx\name(arena) || (cast: (@) written) = cells[1]
                     return: written

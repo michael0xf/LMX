@@ -337,6 +337,23 @@ immutable:
                 ask\given := ask\given + 1U
                 return: ask\failed
         ---
+        ask_negative_magnitude_exponent:
+            ask :@ExchangeAsk
+            negative :int
+            magnitude :ulonglong
+            exponent :int
+            return: int
+            # a fraction as written, the next actual: its exact decimal, magnitude times ten to the exponent (kernel/numbers.lm2, rows 4 to 6)
+            given:
+                if: ask = 0 || ask\failed != 0
+                    return: 1
+                slots :@@ (cast: (@@) ask\inputs\storage)
+                slots[ask\given] := (cast: (@) Numbers\arena_family_negative_magnitude_exponent_to_ref_byte\exact(ask\donor Types\arena_to_ref_lmx\written_decimal(ask\donor) negative magnitude exponent))
+                if: slots[ask\given] = 0
+                    ask\failed := 1
+                ask\given := ask\given + 1U
+                return: ask\failed
+        ---
         ask_text_count:
             ask :@ExchangeAsk
             const: text :@char
@@ -1093,9 +1110,10 @@ immutable:
             # A VALUE THAT LEAVES ITS THREAD, a result or one that was thrown, as a record in the arena of state, which is the letter's: a number as it is; an Array, a text among them, by a copy, for the value holds the address of
             # its header; the address of a Structure as a copy of it, and that of a Thread as it is. Any other address of this Thread is nothing in another one: 0
             travelled:
-                # a number as written has no TYPE until a place gives it one, and a letter has no place: the TYPE of its digits then, as in C (C99 6.4.4.1, 6.4.4.2)
-                if: value\type = 0 && value\floating != 0
-                    Interpreter\state_value_type_to_int\converted(state value Literal\arena_spelled\system(state\arena "double"))
+                # a number as written has no TYPE until a place gives it one, and a letter has no place: it leaves as the table of bare numbers has it (kernel/numbers.lm2), a fraction as its exact decimal and an integer
+                # of the first TYPE that holds it; the input that receives it gives it its own
+                if: value\type = 0 && value\floating = 1
+                    return: Numbers\arena_family_negative_magnitude_exponent_to_ref_byte\exact(state\arena Types\arena_to_ref_lmx\written_decimal(state\arena) value\negative value\magnitude value\exponent)
                 if: value\type = 0
                     value\type := Static\arena_negative_magnitude_to_ref_lmx\holding(state\arena value\negative value\magnitude)
                 if: value\type = 0

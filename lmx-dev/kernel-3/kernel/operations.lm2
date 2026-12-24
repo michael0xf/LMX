@@ -685,37 +685,14 @@ immutable:
             # how tightly an operation that stands above the last operand holds its operands: the priority of the sign for an operation of two, the threshold of the argument
             # of its prefix form for an operation of one, 15 for a conditional; 0 for what is no operation of the table
             strength:
-                kind :int usage()
-                if: kind = 4
-                    return: 15
-                if: kind = 0
-                    return: 0
-                name :@KernelLmx Names\arena_address\lookup(list\arena (cast: (@) node))
-                row :@ExpressionSign Operations\list_name_to_ref_sign\row(list name)
-                if: row = 0
-                    return: 0
-                if: kind = 2
-                    return: row\threshold
-                return: row\priority
+                return: Operations\list_named_to_int\strength(list node Names\arena_address\lookup(list\arena (cast: (@) node)))
             # the use an operation was made for, from its head and its operands (the one place where the heads of the unary uses are read): 1 two-sided, 2 prefix, 3 suffix,
             # 4 a conditional, 5 a path of steps (two members at least; a step with one is the prefix that selects the lexical scope, `\state`)
             usage:
-                name :@KernelLmx Names\arena_address\lookup(list\arena (cast: (@) node))
-                if: name = list\question && length(node) = 3
-                    return: 4
-                if: name = list\step && length(node) >= 2U
-                    return: 5
-                if: name = list\post_increment || name = list\post_decrement || name = list\post_address
-                    return: 3
-                if: length(node) = 1
-                    return: 2
-                return: 1
+                return: Operations\list_named_to_int\usage(list node Names\arena_address\lookup(list\arena (cast: (@) node)))
             # whether the operation is of the form that takes the operand before it as its left one: of two operands, or a path
             binary:
-                kind :int usage()
-                if: kind = 1 || kind = 5
-                    return: 1
-                return: 0
+                return: Operations\list_named_to_int\binary(list node Names\arena_address\lookup(list\arena (cast: (@) node)))
             # the node takes the place of the last operand, which becomes its first operand, and it is the last operand now. A Structure that hung from the same holder as the
             # last operand, which only an operation made here does (an operand that stands in another list has another parent), hangs from the node
             modified:
@@ -757,6 +734,40 @@ immutable:
                     if: inner\parent = outer
                         inner\parent := node
                 list\last := (cast: (@) node)
+                return: 0
+        ---
+        # the same answers as list_node_to_int, for a node whose name the caller has looked up already: the name is an input here, so that a node is asked once
+        list_named_to_int:
+            list :@OperationList
+            node :@KernelLmx
+            name :@KernelLmx
+            return: int
+            usage:
+                if: name = list\question && length(node) = 3
+                    return: 4
+                if: name = list\step && length(node) >= 2U
+                    return: 5
+                if: name = list\post_increment || name = list\post_decrement || name = list\post_address
+                    return: 3
+                if: length(node) = 1
+                    return: 2
+                return: 1
+            strength:
+                kind :int usage()
+                if: kind = 4
+                    return: 15
+                if: kind = 0
+                    return: 0
+                row :@ExpressionSign Operations\list_name_to_ref_sign\row(list name)
+                if: row = 0
+                    return: 0
+                if: kind = 2
+                    return: row\threshold
+                return: row\priority
+            binary:
+                kind :int usage()
+                if: kind = 1 || kind = 5
+                    return: 1
                 return: 0
         ---
         list_group_to_int:
@@ -801,15 +812,16 @@ immutable:
             ascend:
                 while: list\holder != 0
                     outer :@KernelLmx list\holder
-                    kind :int Operations\list_node_to_int\usage(list outer)
+                    outer_name :@KernelLmx Names\arena_address\lookup(list\arena (cast: (@) outer))
+                    kind :int Operations\list_named_to_int\usage(list outer outer_name)
                     if: kind = 4 && Operations\list_node_index_to_int\empty(list outer 2U) != 0
                         break
-                    held :int Operations\list_node_to_int\strength(list outer)
+                    held :int Operations\list_named_to_int\strength(list outer outer_name)
                     pop :int 0
                     if: suffix != 0
                         pop := held >= priority
                     else:
-                        pop := held > priority || (held = priority && rightward = 0 && Operations\list_node_to_int\binary(list outer) != 0)
+                        pop := held > priority || (held = priority && rightward = 0 && Operations\list_named_to_int\binary(list outer outer_name) != 0)
                     if: pop = 0
                         break
                     # the operation of a depth modifier is climbed as itself, and the Structure headed `.` that holds it goes with it

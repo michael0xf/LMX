@@ -693,10 +693,36 @@ immutable:
                     if: result = 0 && settled = 0U
                         unchanged := items
                 root :@KernelLmx (cast: (@KernelLmx) root_read)
+                # the rows of the catalogue, where the recipe asks for them: the walk that writes the C writes those of the calls and the names
+                asked :@KernelLmx 0
+                asked_name :@KernelLmx 0
+                catalogue :@LowerText 0
+                if: result = 0
+                    asked := Recipe\arena_root\catalogue(arena recipe)
+                if: asked != 0
+                    result := 6
+                    if: length(asked) != 0U
+                        first :@@ (cast: (@@) asked\storage)
+                        if: Records\value\type_of((cast: (@byte) first[0])) = Types\arena_to_ref_lmx\characters(arena)
+                            asked_name := (cast: (@KernelLmx) first[0])
+                            result := 0
+                        if: length(asked) > 1U
+                            if: Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena first + 1U) "whole") != 0
+                                home\catalogue_whole := 1
+                            else:
+                                result := 6
+                    if: result != 0
+                        Platform\text\line("tool: the recipe: `catalogue` holds the name of a file as a text, and `whole` or nothing behind it")
+                    else:
+                        catalogue := LowerOut\to_ref_text\new()
+                        if: catalogue = 0
+                            result := 3
+                        home\catalogue := catalogue
                 # 3. THE PROGRAM COMPILED, once. Its graph at run time is the one graph, read from its text (the stub)
                 made_read :@ 0
                 if: result = 0
                     result := Tool\arena_root_made\compile(home root unchanged @made_read)
+                home\catalogue := 0
                 made :@KernelLmx (cast: (@KernelLmx) made_read)
                 answer :@SysCompileFields 0
                 if: result = 0
@@ -772,6 +798,17 @@ immutable:
                         result := 13
                     if: result = 0 && Platform\folder_name_bytes_count\write(product_folder named (cast: (@char) text\storage) length(text)) != 0
                         result := 13
+                # the rows of the files, each read by itself as the producer of the catalogue reads it, behind those of the walk
+                if: result = 0 && catalogue != 0
+                    # the program file is the last text of the graph and no line of the index
+                    LowerOut\text_word_to_int\add(index program_path)
+                    LowerOut\text_char_to_int\put(index '\n')
+                    if: Catalogue\index_text_to_int\files(index catalogue) != 0
+                        result := 3
+                    if: result = 0 && Platform\folder_name_bytes_count\write(product_folder asked_name catalogue\bytes catalogue\used) != 0
+                        result := 12
+                if: catalogue != 0
+                    LowerOut\text_to_int\release(catalogue)
                 # THE BUILD'S CHECKS, after everything of the product is written (a check may write the graph): the program's arena goes to the interpreter's Thread, and the
                 # tool touches nothing of it any more
                 if: result = 0 && answer\tests != 0

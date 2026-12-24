@@ -546,6 +546,16 @@ immutable:
                 at :size_t 0U
                 if: record != 0
                     slots[at] := (cast: (@) record)
+                    # a fraction as written is a literal: it has no TYPE, and bears no name but its own, so it stands in a block of the name, `value: 0.1`
+                    below :int 0
+                    coefficient :ulonglong 0ULL
+                    tens :int 0
+                    if: Numbers\arena_record_to_int\exact(arena record @below @coefficient @tens) != 0
+                        named :@KernelLmx Graph\arena_parent_count\create(arena block 1U)
+                        if: named = 0
+                            return: 0
+                        ((cast: (@@) named\storage))[0] := (cast: (@) record)
+                        slots[at] := (cast: (@) named)
                     # a Structure of the program keeps the name it has
                     if: Names\arena_address\lookup(arena (cast: (@) record)) = 0 && Names\arena_slot_bytes_count\bind(arena slots + at, "value", 5U) != 0
                         return: 0

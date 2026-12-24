@@ -289,6 +289,9 @@ immutable:
             # the collector jumps it, so that its work does not grow with the kernel. 0: none (kernel/stub.lm2 program_to_ref_lmx read)
             rows_sealed :@
             rows_older :@
+            # the same two bounds in the chain of the native rows: the rows of the kernel's methods are bound inside the run too
+            natives_sealed :@
+            natives_older :@
             # the tables over the name relation as the kernel's read left it, by address and by spelling: in the sealed chain, never written, never dropped; a table made
             # later holds the program's rows alone and has one of them `under` it
             kernel_names :@
@@ -319,6 +322,9 @@ immutable:
             turn_ended :int
             # the open text door of the program (DoorInput, kernel/door.lm2); 0 till its first `Door\answered()`
             door :@
+            # where the rows of the catalogue are wanted (kernel/catalogue.lm2): the text they go to, 0 where nobody asks; and 1 where the walk is to go over the kernel's methods too, though their C stands ready
+            catalogue :@LowerText
+            catalogue_whole :int
             # the one of them that a constant is being counted for (Fold agreed): the widths of the operation are that platform's. 0 at every other time: this machine's
             counting :int
             # the capacity of the last chunk of the arena's own size that was taken from the heap, 0 before the first: what the next one doubles (kernel/arena.lm2). A
@@ -1083,8 +1089,10 @@ immutable:
             # THE CALLER'S SIDE OF A PIECE (Walk state_slot_indent_text_to_int_piece): the statement being written; the actual of it that is a piece (0: none) and its number in the
             # unit; the pieces written so far, each the text of a group of its own that the unit places after the methods
             piece_statement :@@
-            piece_actual :@@
-            piece_number :size_t
+            piece_actuals :@@
+            piece_call_count :size_t
+            # 1 where the piece just written names the graph pointer
+            piece_graph :int
             piece_texts :@@
             piece_modules :@@
             piece_count :size_t, piece_room :size_t

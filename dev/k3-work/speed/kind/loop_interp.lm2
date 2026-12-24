@@ -1,0 +1,24 @@
+include: "<stdio.h>"
+include: "<stddef.h>"
+
+# the loops of tests/running_answer.lm2 run by the INTERPRETER, 40000 passes: for the sample of what one visit of a cell costs
+LoopInterp:
+    import: @layout
+    return: int
+    run:
+        thread :@KernelLmx Thread\ref_lmx\current()
+        arena :@KernelArena Thread\item_to_ref_KernelArena\arena(thread)
+        source :@char "l:\n    return: int\n    run:\n        sum :ulong 0U\n        i :ulong 0U\n        while: i < 40000U\n            i := i + 1U\n            if: i % 3U = 0U\n                continue\n            k :ulong 0U\n            while: 1 = 1\n                k := k + 1U\n                if: k = 4U\n                    break\n            sum := sum + k\n        return: 1\nend: l\n"
+        root :@KernelLmx Thread\item_to_ref_lmx\graph(thread)
+        value :@StaticValue (cast: (@StaticValue) Memory\count_size\allocate(1U sizeof(StaticValue)))
+        refused :@P0Document 0
+        graph :@KernelLmx L1Graph\arena_bytes_count_refusal\read(arena source Memory\text\measure(source) @refused)
+        group :@KernelLmx (cast: (@KernelLmx) ((cast: (@@) graph\storage))[0])
+        method :@KernelLmx (cast: (@KernelLmx) ((cast: (@@) group\storage))[length(group) - 1U])
+        graph\parent := root
+        rule :@char 0
+        from :ulong Clock\ulong\now()
+        answer :int Interpreter\arena_group_method_arguments_result_rule_to_int\run(arena group method 0 value @rule 0 0)
+        c.printf("interpreted: answer %d in %lu ms\n" answer (Clock\ulong\now() - from))
+        return: 0
+end: LoopInterp

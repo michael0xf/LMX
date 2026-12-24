@@ -33,3 +33,15 @@ Record `{entry :@; context :@}`; signature `(context :@; failure :@size_t) int` 
 ## Cases
 
 haiku: `dev/k3-work/haiku/iterate/` (0618cb499), both forms, not yet run.
+
+## A Structure of a method's body called by its name (opus, 24 December: mine; before the pieces)
+
+`run: total :int 0; bump: total += 1; bump()` is 15 `call_method bump` today, with `return: int` in `bump` too.
+
+- The lookup of a bare callee asks the method's group and above (walk.lm2 ~11071-11084), never the method's body: that is the 15.
+- A method's group is taken to be its parent, and the group's declarations are the formals of the call (43 sites in walk.lm2, 14 in
+  unit.lm2). A body Structure's parent is the body itself: taken so, `total` would be a formal of `bump`, a copy, against the book :3761.
+  For the addresses opus asks (`lm_x[0]`), `bump` must be its own group with no formals, its owners starting at its parent (the writer of
+  hidden places at a call takes `callee\parent\parent`, walk.lm2 ~12822, and must take `callee\parent` there).
+- A simpler projection, not taken without opus: write the Structure's statements out at each call in a block of the same function (the
+  places are the activation's own with no addresses; `return` becomes a jump to the end of that block; a self-call is refused).

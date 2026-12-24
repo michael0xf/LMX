@@ -1,12 +1,12 @@
 # C-CALLS: `c.name(…)` calls in kernel-3 (mac-finder, read only)
 
-Для mac. Только поиск, ничего не менялось и не собиралось. Дата: 2026-12-24. Основа: `main` после `git pull --ff-only`.
+Для mac. Только поиск, ничего не менялось и не собиралось. Дата: 2026-12-24. Основа: `main` после `git pull --ff-only`, коммит `debbf87d8` (счёт пересчитан: в коде 566 вызовов, а не 468 из прошлой версии этой страницы; разница — изменения kernel-3 в более новых коммитах).
 
 ## Область и счётчики
 
 - Просмотрено: `lmx-dev/kernel-3/kernel/**` и `lmx-dev/kernel-3/tests/**` (расширения `.lm2`, `.lmx`, `.json`, `.tsv`).
-- Найдено вхождений `c.name(`: 488. В коде: **468**. В строковых литералах: 17. В комментариях: 3.
-- Различных имён в коде: **125**; файлов с вызовами в коде: 70.
+- Найдено вхождений `c.name(`: 586. В коде: **566**. В строковых литералах: 17. В комментариях: 3.
+- Различных имён в коде: **128**; файлов с вызовами в коде: 71.
 - Не учтены: `.txt`-корпуса `tests/pair-corpus.txt` (7 вхождений, включая `c.field(b)`) и `tests/walk-own-reference.txt`: это данные, не программа.
 - `c.name` без скобок (например `c.stdout`, `c.L1CUses`, `c.SLJIT_SP`, `c.MoveFileExA` как значение) не считаются вызовами.
 
@@ -61,28 +61,29 @@
 
 | имя | класс | вызовов | в строке/коммент. | файлов | арность (число:кол-во) | формы (top 3) | результат | пример |
 |---|---|---|---|---|---|---|---|---|
+| `c.sljit_emit_op1` | sljit | 49 | 0 | 1 | 6:49 | `index,cname,cname,num,cname,num`×16; `index,id,cname,num,cname,num`×12; `index,cname,cname,num,cname,id`×4 | discarded:49 | `lmx-dev/kernel-3/tests/sljit_emit.lm2:101` |
 | `c.strcmp` | libc/POSIX | 40 | 3 | 24 | 2:40 | `expr,str`×23; `expr,id`×9; `id,str`×5 | used:condition:26, used:expr:13, used:return:1 | `lmx-dev/kernel-3/kernel/interpreter.lm2:2580` |
+| `c.sljit_set_label` | sljit | 29 | 0 | 1 | 2:29 | `id,cname`×22; `id,id`×3; `cname,index`×2 | discarded:29 | `lmx-dev/kernel-3/tests/sljit_emit.lm2:236` |
 | `c.decQuadToString` | decNumber | 28 | 0 | 15 | 2:28 | `cast,expr`×28 | discarded:28 | `lmx-dev/kernel-3/tests/decimal_signs.lm2:18` |
 | `c.decQuadFromString` | decNumber | 27 | 0 | 13 | 3:27 | `cast,str,expr`×25; `cast,id,expr`×2 | discarded:27 | `lmx-dev/kernel-3/tests/decimal_signs.lm2:13` |
 | `c.strstr` | libc/POSIX | 26 | 0 | 5 | 2:26 | `id,str`×25; `cast,str`×1 | used:expr:17, used:condition:9 | `lmx-dev/kernel-3/tests/l1_unit.lm2:60` |
-| `c.sljit_emit_op1` | sljit | 26 | 0 | 1 | 6:26 | `index,cname,cname,num,cname,num`×9; `index,cname,id,num,id,num`×3; `index,expr,cname,num,cname,id`×3 | discarded:26 | `lmx-dev/kernel-3/tests/sljit_emit.lm2:91` |
+| `c.sljit_emit_label` | sljit | 26 | 0 | 1 | 1:26 | `index`×26 | used:expr:22, used:assign:4 | `lmx-dev/kernel-3/tests/sljit_emit.lm2:236` |
 | `c.fflush` | libc/POSIX | 24 | 2 | 9 | 1:24 | `cname`×24 | discarded:24 | `lmx-dev/kernel-3/kernel/door.lm2:148` |
+| `c.SLJIT_MEM1` | macro? | 23 | 0 | 1 | 1:23 | `cname`×23 | used:expr:23 | `lmx-dev/kernel-3/tests/sljit_emit.lm2:104` |
 | `c.snprintf` | variadic | 18 | 0 | 10 | 3:1, 4:3, 5:10, 6:3, 9:1 | `id,num,str,id,id`×3; `id,num,id,cast,cast`×3; `expr,num,str,id,id,id`×2 | discarded:16, used:assign:1, used:return:1 | `lmx-dev/kernel-3/kernel/l1_emit_expr.lm2:618` |
 | `c.printf` | variadic | 18 | 0 | 8 | 2:8, 3:5, 4:3, 5:2 | `str,id`×8; `str,id,id`×4; `str,id,id,id`×2 | discarded:18 | `lmx-dev/kernel-3/kernel/platform.lm2:62` |
 | `c.decContextDefault` | decNumber | 16 | 0 | 14 | 2:16 | `expr,cname`×16 | discarded:16 | `lmx-dev/kernel-3/tests/decimal_signs.lm2:11` |
+| `c.sljit_emit_op2` | sljit | 16 | 0 | 1 | 8:16 | `index,cname,cname,num,cname,num,cname,num`×8; `index,cname,cname,num,cname,num,cname,id`×3; `index,id,cname,num,cname,num,cname,num`×3 | discarded:16 | `lmx-dev/kernel-3/tests/sljit_emit.lm2:313` |
 | `c.memcmp` | libc/POSIX | 13 | 0 | 8 | 3:13 | `expr,expr,expr`×7; `cast,cast,num`×2; `cast,cast,expr`×2 | used:condition:6, used:expr:5, used:return:1, used:assign:1 | `lmx-dev/kernel-3/kernel/memory.lm2:40` |
-| `c.sljit_set_label` | sljit | 13 | 0 | 1 | 2:13 | `id,cname`×7; `id,id`×3; `cname,index`×2 | discarded:13 | `lmx-dev/kernel-3/tests/sljit_emit.lm2:226` |
+| `c.sljit_emit_jump` | sljit | 13 | 0 | 1 | 2:13 | `index,cname`×13 | used:assign:10, used:expr:3 | `lmx-dev/kernel-3/tests/sljit_emit.lm2:235` |
 | `c.fputs` | libc/POSIX | 12 | 3 | 2 | 2:12 | `str,cname`×7; `id,cname`×4; `id,id`×1 | discarded:11, used:return:1 | `lmx-dev/kernel-3/kernel/records.lm2:234` |
 | `c.memcpy` | libc/POSIX | 10 | 0 | 3 | 3:10 | `expr,expr,expr`×7; `id,id,id`×1; `expr,expr,num`×1 | discarded:10 | `lmx-dev/kernel-3/kernel/memory.lm2:20` |
-| `c.SLJIT_MEM1` | macro? | 10 | 0 | 1 | 1:10 | `cname`×10 | used:expr:10 | `lmx-dev/kernel-3/tests/sljit_emit.lm2:94` |
-| `c.sljit_emit_label` | sljit | 10 | 0 | 1 | 1:10 | `index`×10 | used:expr:7, used:assign:3 | `lmx-dev/kernel-3/tests/sljit_emit.lm2:226` |
+| `c.sljit_emit_cmp` | sljit | 10 | 0 | 1 | 6:10 | `index,cname,cname,num,cname,num`×5; `index,id,cname,num,cname,num`×1; `index,id,cname,num,cname,id`×1 | used:assign:9, used:return:1 | `lmx-dev/kernel-3/tests/sljit_emit.lm2:225` |
 | `c.exit` | libc/POSIX | 9 | 2 | 5 | 1:9 | `num`×8; `id`×1 | discarded:9 | `lmx-dev/kernel-3/kernel/platform.lm2:67` |
-| `c.sljit_emit_jump` | sljit | 7 | 0 | 1 | 2:7 | `index,cname`×7 | used:assign:5, used:expr:2 | `lmx-dev/kernel-3/tests/sljit_emit.lm2:225` |
 | `c.memset` | libc/POSIX | 6 | 0 | 5 | 3:6 | `expr,num,expr`×2; `cast,num,num`×2; `id,num,id`×1 | discarded:6 | `lmx-dev/kernel-3/kernel/arena.lm2:298` |
 | `c.fprintf` | variadic | 6 | 0 | 2 | 3:1, 4:2, 5:1, 6:1, 8:1 | `cname,str,cast`×1; `cname,str,cast,cast`×1; `cname,str,index,index,index,index`×1 | discarded:6 | `lmx-dev/kernel-3/kernel/arrays.lm2:511` |
 | `c.strtod` | libc/POSIX | 5 | 0 | 3 | 2:5 | `id,id`×4; `id,cname`×1 | used:return:3, used:assign:2 | `lmx-dev/kernel-3/kernel/memory.lm2:231` |
 | `c.decQuadFromInt32` | decNumber | 4 | 0 | 3 | 2:4 | `cast,num`×3; `cast,id`×1 | discarded:4 | `lmx-dev/kernel-3/tests/decimal_place_refused.lm2:11` |
-| `c.sljit_emit_op2` | sljit | 4 | 0 | 1 | 8:4 | `index,cname,cname,num,cname,num,cname,id`×1; `index,cname,cname,num,cname,num,cname,num`×1; `index,id,cname,num,cname,num,cname,num`×1 | discarded:4 | `lmx-dev/kernel-3/tests/sljit_emit.lm2:295` |
 | `c.__atomic_load_4` | builtin | 3 | 0 | 1 | 2:3 | `id,id`×3 | used:assign:3 | `lmx-dev/kernel-3/kernel/memory.lm2:676` |
 | `c.__atomic_store_4` | builtin | 3 | 0 | 1 | 3:3 | `id,cast,id`×3 | discarded:3 | `lmx-dev/kernel-3/kernel/memory.lm2:687` |
 | `c.pthread_mutex_destroy` | pthread | 3 | 0 | 1 | 1:3 | `cast`×3 | discarded:3 | `lmx-dev/kernel-3/kernel/platform.lm2:488` |
@@ -90,6 +91,7 @@
 | `c.pthread_mutex_unlock` | pthread | 3 | 0 | 1 | 1:3 | `id`×3 | discarded:3 | `lmx-dev/kernel-3/kernel/platform.lm2:515` |
 | `c.pthread_self` | pthread | 3 | 0 | 1 | 0:3 | `()`×3 | used:assign:3 | `lmx-dev/kernel-3/kernel/platform.lm2:522` |
 | `c.strtof` | libc/POSIX | 3 | 0 | 3 | 2:3 | `id,cname`×2; `id,id`×1 | used:assign:2, used:return:1 | `lmx-dev/kernel-3/tests/float_midpoint.lm2:16` |
+| `c.sljit_emit_return` | sljit | 3 | 0 | 1 | 4:3 | `index,id,cname,num`×1; `index,expr,cname,num`×1; `id,expr,cname,num`×1 | discarded:3 | `lmx-dev/kernel-3/tests/sljit_emit.lm2:330` |
 | `c.memmove` | libc/POSIX | 2 | 0 | 2 | 3:2 | `expr,expr,cast`×1; `id,id,id`×1 | discarded:2 | `lmx-dev/kernel-3/kernel/l1_emit_expr.lm2:633` |
 | `c.setjmp` | macro? | 2 | 1 | 2 | 1:2 | `cast`×2 | used:assign:1, used:condition:1 | `lmx-dev/kernel-3/kernel/interpreter.lm2:4344` |
 | `c.strlen` | libc/POSIX | 2 | 0 | 2 | 1:2 | `id`×1; `expr`×1 | used:return:1, used:expr:1 | `lmx-dev/kernel-3/kernel/memory.lm2:52` |
@@ -105,9 +107,7 @@
 | `c.clock_gettime` | libc/POSIX | 2 | 0 | 1 | 2:2 | `cname,expr`×2 | discarded:1, used:condition:1 | `lmx-dev/kernel-3/kernel/platform.lm2:594` |
 | `c.pthread_attr_destroy` | pthread | 2 | 0 | 1 | 1:2 | `expr`×1; `id`×1 | discarded:2 | `lmx-dev/kernel-3/kernel/platform.lm2:616` |
 | `c.atoi` | libc/POSIX | 2 | 0 | 1 | 1:2 | `id`×2 | used:assign:2 | `lmx-dev/kernel-3/tests/service_text.lm2:58` |
-| `c.SLJIT_S` | macro? | 2 | 0 | 1 | 1:2 | `id`×2 | used:expr:2 | `lmx-dev/kernel-3/tests/sljit_emit.lm2:91` |
-| `c.sljit_emit_cmp` | sljit | 2 | 0 | 1 | 6:2 | `index,id,cname,num,cname,num`×1; `index,expr,cname,num,cname,num`×1 | used:return:1, used:assign:1 | `lmx-dev/kernel-3/tests/sljit_emit.lm2:215` |
-| `c.sljit_emit_return` | sljit | 2 | 0 | 1 | 4:2 | `index,expr,cname,num`×1; `id,expr,cname,num`×1 | discarded:2 | `lmx-dev/kernel-3/tests/sljit_emit.lm2:719` |
+| `c.SLJIT_S` | macro? | 2 | 0 | 1 | 1:2 | `id`×2 | used:expr:2 | `lmx-dev/kernel-3/tests/sljit_emit.lm2:101` |
 | `c.isdigit` | macro? | 2 | 0 | 2 | 1:2 | `num`×2 | used:expr:2 | `lmx-dev/kernel-3/tests/include_unreached.lm2:8` |
 | `c.calloc` | libc/POSIX | 1 | 1 | 1 | 2:1 | `id,id`×1 | used:return:1 | `lmx-dev/kernel-3/kernel/memory.lm2:575` |
 | `c.MoveFileExA` | Windows API | 1 | 0 | 1 | 3:1 | `id,id,num`×1 | used:assign:1 | `lmx-dev/kernel-3/kernel/l1_platform.lm2:35` |
@@ -177,14 +177,38 @@
 | `c.getrusage` | libc/POSIX | 1 | 0 | 1 | 2:1 | `cname,cast`×1 | discarded:1 | `lmx-dev/kernel-3/tests/memory_returned.lm2:59` |
 | `c.labs` | libc/POSIX | 1 | 2 | 1 | 1:1 | `num`×1 | used:assign:1 | `lmx-dev/kernel-3/tests/c_call_one_actual.lm2:11` |
 | `c.decQuadAdd` | decNumber | 1 | 0 | 1 | 4:1 | `cast,cast,cast,expr`×1 | discarded:1 | `lmx-dev/kernel-3/tests/decimal_add.lm2:20` |
+| `c.sljit_free_code` | sljit | 1 | 0 | 1 | 2:1 | `id,num`×1 | discarded:1 | `lmx-dev/kernel-3/tests/sljit_int.lm2:347` |
 | `c.__atomic_fetch_add_8` | builtin | 1 | 0 | 1 | 3:1 | `expr,num,num`×1 | used:assign:1 | `lmx-dev/kernel-3/tests/prototype_result.lm2:41` |
 | `c.__atomic_store_1` | builtin | 1 | 0 | 1 | 3:1 | `expr,num,num`×1 | discarded:1 | `lmx-dev/kernel-3/tests/prototype_result.lm2:45` |
-| `c.sljit_create_compiler` | sljit | 1 | 0 | 1 | 1:1 | `num`×1 | used:assign:1 | `lmx-dev/kernel-3/tests/sljit_emit.lm2:796` |
-| `c.SLJIT_ARG_RETURN` | macro? | 1 | 0 | 1 | 1:1 | `expr`×1 | used:assign:1 | `lmx-dev/kernel-3/tests/sljit_emit.lm2:802` |
-| `c.SLJIT_ARG_VALUE` | macro? | 1 | 0 | 1 | 2:1 | `id,id`×1 | used:expr:1 | `lmx-dev/kernel-3/tests/sljit_emit.lm2:807` |
-| `c.sljit_emit_enter` | sljit | 1 | 0 | 1 | 6:1 | `id,num,id,num,id,num`×1 | discarded:1 | `lmx-dev/kernel-3/tests/sljit_emit.lm2:808` |
-| `c.sljit_generate_code` | sljit | 1 | 0 | 1 | 3:1 | `id,num,num`×1 | used:assign:1 | `lmx-dev/kernel-3/tests/sljit_emit.lm2:813` |
-| `c.sljit_free_compiler` | sljit | 1 | 0 | 1 | 1:1 | `id`×1 | discarded:1 | `lmx-dev/kernel-3/tests/sljit_emit.lm2:817` |
+| `c.sljit_emit_op0` | sljit | 1 | 0 | 1 | 2:1 | `index,cname`×1 | discarded:1 | `lmx-dev/kernel-3/tests/sljit_emit.lm2:409` |
+| `c.sljit_emit_op2u` | sljit | 1 | 0 | 1 | 6:1 | `index,cname,cname,num,cname,num`×1 | discarded:1 | `lmx-dev/kernel-3/tests/sljit_emit.lm2:431` |
+| `c.sljit_create_compiler` | sljit | 1 | 0 | 1 | 1:1 | `num`×1 | used:assign:1 | `lmx-dev/kernel-3/tests/sljit_emit.lm2:1299` |
+| `c.SLJIT_ARG_RETURN` | macro? | 1 | 0 | 1 | 1:1 | `expr`×1 | used:assign:1 | `lmx-dev/kernel-3/tests/sljit_emit.lm2:1305` |
+| `c.SLJIT_ARG_VALUE` | macro? | 1 | 0 | 1 | 2:1 | `id,id`×1 | used:expr:1 | `lmx-dev/kernel-3/tests/sljit_emit.lm2:1310` |
+| `c.sljit_emit_enter` | sljit | 1 | 0 | 1 | 6:1 | `id,num,id,num,id,num`×1 | discarded:1 | `lmx-dev/kernel-3/tests/sljit_emit.lm2:1311` |
+| `c.sljit_generate_code` | sljit | 1 | 0 | 1 | 3:1 | `id,num,num`×1 | used:assign:1 | `lmx-dev/kernel-3/tests/sljit_emit.lm2:1316` |
+| `c.sljit_free_compiler` | sljit | 1 | 0 | 1 | 1:1 | `id`×1 | discarded:1 | `lmx-dev/kernel-3/tests/sljit_emit.lm2:1320` |
 | `c.lmx_undeclared_probe` | probe (undeclared) | 1 | 0 | 1 | 1:1 | `num`×1 | used:assign:1 | `lmx-dev/kernel-3/tests/implicit_declaration.lm2:9` |
 
 Строки без кода (только в строке или в комментарии): `c.tls_target`, `c.tls_counter`, `c.__atomic_store`.
+
+## Сравнения с записанным числом (добавлено по запросу mac)
+
+- Вызовов `c.name(` в коде: **566** (коммит `debbf87d8`). Из них стоят одной стороной сравнения `=`, `!=`, `<`, `<=`, `>`, `>=` с записанным числом по другую сторону: **109**.
+- По знаку: `!=` — 63, `=` — 46, `<` / `<=` / `>` / `>=` — 0 каждый. Сторона: число справа у всех 109; слева ни одного.
+- По числу: `0` — 108, `-1` — 1. Других чисел нет.
+- Разных ключей: (имя, арность, формы, знак, число) — **39**; (имя, знак, число) — 31; (имя, арность, формы) — 37; имён — 29.
+
+По контексту (`C-CALLS` прежней схемы: вызов отдельной строкой / в объявлении или присваивании / на входе `if:`/`while:` / в `return` / в `cast` / внутри выражения):
+
+| контекст | все вызовы в коде | из них сравнение с числом |
+|---|---|---|
+| отдельной строкой | 318 | 0 |
+| объявление/присваивание | 49 | 1 |
+| вход (if/while) | 65 | 64 |
+| return | 34 | 0 |
+| cast | 1 | 0 |
+| внутри выражения | 99 | 44 |
+| **итого** | **566** | **109** |
+
+Пояснения: «на входе» понимается как условие `if:` / `while:` / `elif:` (проверка результата сразу). «Внутри выражения» — вызов, у которого слева или справа стоит что-то кроме сравнения с числом (например, сравнение с другим вызовом или `||`-цепочка). Классификация по строке, а не по синтаксическому дереву; сложные многострочные выражения могут попасть не в тот класс.

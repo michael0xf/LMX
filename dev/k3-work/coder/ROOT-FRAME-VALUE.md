@@ -41,3 +41,9 @@ ORDER: Opus's count (the acceptance with `owed` and `aimed` off), then this, the
 - decl_zero_root: 15 «graph_place_owner link»; with the two steps off: abort 134 «the graph holds no place for the input value of DeclZeroRoot\run»; decl_zero_method: 134 the same, today and trial alike.
 - copy_path_inside / outside: exit 2, «a name that no place of the method has is not interpreted yet» (fifth's side).
 - Green both ways: decl_path_root, decl_path_method, the controls, interp_cases.
+
+## One share, into 203 (Opus, 24 December, night)
+
+Helper's trial: holder_field, pointer_field, pointer_field_zero are refused 15 «the field is a declaration that is not one record link»: they STORE into such a field. So: the store `\link := p`, `D\link := p` writes a record into the written cell; the read meets either kind; the ordinary null words; THEN `owed` and `aimed` leave. helper's list of rows must be green.
+
+Ready and waiting here (NOT to lay alone): kernel-3/kernel/builder.lm2 (the two steps, `upward`/`only` and `arena_level_to_int` removed) and records.lm2 (null owner: «a dereference of a null pointer»).

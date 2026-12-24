@@ -124,62 +124,51 @@ its end, `break`, `continue`. The question, once, when slice 2 is at hand: «wha
 handed to a method do: end that body, or leave the method it is written in?»
 The gap (a), exactly (sonnet): `@: a b` is read; a lone `@: x` takes the name for the pointer's level.
 
-## A Structure written in a method's body (24 Dec; on sonnet's question; D where marked; nothing run)
+## A Structure written in a method's body: there is none (24 Dec; on sonnet's question; nothing run)
 
 sonnet, before Opus's step «a Structure of a body is a function»: is `bump: total += 1` in a running body a call,
-and by what form is a Structure declared there so as to be called later?
-**1. It is a call.** 3.2 (:246-248) «The record is not marked as a call or declaration: its use depends on its
-semantic role. When that form is reached as executable code (CODE), its head selects a method and its body fields
-supply the arguments»; 5.5.2 (:493) «In CODE, `x: j` requires a callable target x. A later `return: x` or a
-same-named variable in the caller does not turn it into a declaration or assignment»; :1618 «The same headed form
-in CODE calls its head and supplies actual arguments under the common call rules».
-**2. The book has no form of its own that declares a Structure in CODE.** CODE declares places (:381 «Declaration
-operators are valid in DATA and CODE; in CODE they create local places of the current call»); a Structure is
-declared in DATA (:408, :452). None is to be made.
-**3. Yet the book counts on Structures that stand inside a running body.** DATA and CODE «are roles that Structures
-play in a call» (5.2): the lines of `compute` are its CODE when it is called and the DATA of a Structure nested in
-it when that one is called. 5.3: «A path or index can read a retained form without executing it». 17.2 (:3475):
-«Free names follow lexical links at any depth, including already reached CODE locals in the active owner. This
-access needs no `context` and does not activate skipped intermediate branches». And the root: 17.1 «runs from its
-beginning as CODE … still has CODE locals, normal declarations, calls, control bodies», while every program
-declares its Structures there. **So a method's body is to the Structures written in it what the root is to those
-written in it (D): the same form, `Name:` with its body, and the same thing tells it from a call.**
-**4. What such a Structure reads and writes (D, from the two fragments of 17.2).** Called with the body's own
-record as its parent (`compute\bump`), the body's declarations are ITS inputs: filled from the active frame, and a
-write stays in its own place (the first fragment: `change` writes 10, `outer` returns 5). One group lower
-(`Bump\bump()`, DATA = `Bump`, which declares none of them) the names are free, the active owner's place itself
-is taken and «A write updates it immediately» (the second fragment: 10). haiku's sixteen cases
-(dev/k3-work/haiku/body_structure/) are written the second way and agree with the book: 15, 22, 42, 32 in the four
-I read. So «called as `bump()` and writing the body's locals» as a direct child is not the book's: it reads, and
-its write is its own.
-**5. Open: what tells a declaration from a call in a body that runs,** the root's included. No sentence found by
-me. Asked: sonnet, what the walk does at the root today; finder, the author's own sentences. If there are none, it
-is one question to the author, put on the root.
+and by what form is a Structure declared there?
+**The author, 6 December (LMX_blog/2026-12-06-parser-and-semantic-completion.md:32, verbatim):** «так как в роли
+code невозможно объявить структуру, это применение return не мешает записывать "return" вслед за вызовом (который
+выглядит как структура)». And 17 November (the removed journal, `git show 3324c44b8^:LMX_blog/2026-11-17.md`:27):
+«даже без поисваивания в роли code это ресивер где аргументы ведут себя как code, а вот для data нужно
+обязательнто назвать объявляемую структуру». Found by finder (dev/k3-work/finder/DECLARATION-OR-CALL-IN-A-BODY.md).
+**So, for every body of a method:** a headed form reached as code is a CALL of its head; a head that names nothing
+callable is refused; nothing declares a Structure there. The book says the same: 3.2 (:246-248); 5.5.2 (:493) «In
+CODE, `x: j` requires a callable target x. A later `return: x` or a same-named variable in the caller does not
+turn it into a declaration or assignment»; :1618 «construction in DATA stores it; an ordinary call executes it.
+The same headed form in CODE calls its head». CODE declares places only (:381).
+**Withdrawn, mine:** I had written that a method's body is to the Structures written in it what the root is to its
+own, and gave sonnet one rule for both («the head names nothing: the record is the Structure»). It stood against
+the author's sentence above, which I had not asked finder for before ruling; Opus decided for :493 the same hour.
+The slice «a group in the body, its method called by path» and haiku's cases for it are withdrawn with it. The two
+fragments of 17.2 stand in the DATA of `Example`, not in a body that runs, and say nothing for a body (Opus).
+Nothing of this goes to the author.
+**What reads and writes the places of a running body, then:** a body handed to a call (a control body, a piece of
+`iterate`), retained and run by the receiver in the live context (:248, :661, :3482); and at the root, the methods
+of the Structures declared there, whose free names reach the root's own places (:3475).
 
-## Declaration or call in a body that runs: the root's rule, made one (24 Dec; D; nothing run)
+## The root: which record declares and which is called (24 Dec; from the walk as it is; nothing run)
 
-sonnet's fact: at the root the walk takes a frame `name: …` for a declaration when it is the only member of the
-root with that name (walk.lm2 ~5900-5928; not a path, not a dotted string), otherwise for a call. In a method's
-body there is no such rule: every frame that is not a control word is a call (the analysis at ~2979 adds one
-guess by content). The kernel's «inner methods» (~7080) are nested groups of a module, not bodies.
-**D, mine, by the pattern and by «all rules are general»:** the root is an ordinary Structure (17.1 «A parent equal
-to 0 is an ordinary Structure state») that runs as CODE and holds Structures; a rule that held for it alone would
-be a rule for one kind of place. So one question serves the root and every body: **what does the head name from
-this place, by the ordinary visibility, the record itself left out?**
-- a callable target (a Structure, a receiver of the language, a path): a call of it, the record's fields its
-  actuals (3.2, :1618);
-- a place that is not callable: refused, the case :493 names («does not turn it into a declaration or
-  assignment»);
-- nothing: the record is the Structure of that name, as written; the run passes it, and the name is bound from
-  that level down.
-The root's count «the only member with this name» is this question where nothing stands above: there it must give
-today's answers, byte for byte. In a body the look goes up the lexical chain of the PROGRAM (the body's other
-members, its group, the owners, the root); the kernel's names are not in it (KERNEL-NAMES, slice 1).
-**What this costs, said plainly:** a mistyped head of a call in a body (`lnie: "x"`) becomes a Structure in silence,
-as it does at the root today, where it was refused before. The author did not name this; it is the consequence of
-the root's own way, and is reported to him as such, not asked.
-**The direct child, bare `bump()`:** lawful by the same rule, DATA = the body; but then the body's own lines are
-read as its DATA (the body's `return: value` as a result description), which no fragment of the book shows. Not in
-this slice: sonnet's refusal by name stays until a program needs it. The form of the slice is haiku's: a group in
-the body, its method called by path.
-finder's search of the author's sentences goes on as the check; a sentence of his against this withdraws it.
+The root alone has both roles (17.1: it «runs from its beginning as CODE» and «still has CODE locals, normal
+declarations, calls, control bodies»). Each record of the root is in ONE of them, and the walk tells which
+(lmx-dev/kernel-3/kernel/walk.lm2 :5925-5953, read by me; the answers below are read, not run). A record of the
+root is a DECLARATION, and the root's code passes it, when it is one of:
+1. a line of the file: `include`, `end`, `import`, `os`;
+2. a registry of records: `layout:`, `tls:`, `prototype:` that holds no method; `sys.c\…`;
+3. groups under a modifier (`immutable: Reader:`), groups only;
+4. `Name :: description`;
+5. a headed record whose head is a plain name (no path `\`, no `K.member`) and the look by that name among the
+   root's members finds this very record (`state\named = 1 && declared_cell = body`).
+Every other record is code: a word of the language, or a call of its head. In Opus's words: a line whose head
+names nothing before it declares; a head that is a known callable is called.
+**Cases to pin, each from a run (the simple part: haiku):** `Example:` once; the same head twice (which declares,
+which calls); a head that is also a kernel name (`Service:`); `put: 7` before the line that declares `put`; a path
+`Probe\run()`; a dotted `K.member:`; a record under a modifier that holds a method.
+**A mistyped call at the root** (`lnie: "x"`) is a Structure of that name today, without a word. It can be TOLD
+and cannot be REFUSED: a Structure that holds only values and that nothing calls is ordinary data (a table is
+ordinary LMX; :332 «Other grammatically valid records can remain in the graph, including unknown atoms. Storing an
+invalid call does not prevent the graph from being constructed»; :1339 «Unused fields remain graph data»). So it is
+a matter of a diagnostic and not of the language: the tool may list the root's Structures that hold no declaration
+and no Structure and that no record of the program names by name or by path. Whether that list is short enough to
+be of use is a count over the programs of the acceptance (the simple part: haiku), before anyone builds it.

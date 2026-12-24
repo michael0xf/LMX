@@ -295,3 +295,9 @@ from nothing with a program; the tool's own system with a program; the tool's ow
   text is read into a root. The recipe says it instead (15.3.1: «an expressed reference, configuration»).
 What I said of a kernel test built as a component «by the same form» was said too quickly: a test is one file whose
 own code is the entry, not a folder. That stays open with Opus and coder.
+
+**`packages: numbers` is written and run (mac-numbers, d7bb92a3d; not mine):** by both ways a program reaches the
+library and adds two decimals; a loop inside a method of the package gets no `running` check; the recipes of today
+give their C byte for byte. A program that calls `Decimal\left_right_to_decimal\add(a b)` bare is taken and runs:
+that is today's state of the names (a program still finds the system's root bare) and is right until slice 4 of
+KERNEL-NAMES-AND-PROGRAM-NAMES; then such a call is written with a dot.

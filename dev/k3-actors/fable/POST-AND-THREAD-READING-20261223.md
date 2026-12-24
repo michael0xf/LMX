@@ -114,3 +114,21 @@ Not opened: a program's own Structure named `Thread` in a TYPE position. It is t
 - `Thread` as a TYPE: accepted, but NOT as a spelling of the closed set, which the last section above says and I
   withdraw: it is a name the language gives every program, the program's own name first. The reasons are in
   KERNEL-NAMES-AND-PROGRAM-NAMES-20261223.md, slice 1a.
+
+## Finding 7 is withdrawn in its form: the note that closes a wait is delivery state (23 Dec, late; on mac-opus's question; D)
+
+mac-opus's case: `post:` with `undelivered` and no `answer`. The sender keeps the wait with the formed arguments,
+for a refusal may come; when the call IS made nothing tells it, and the wait stays for the life of its arena.
+**A note from the recipient's exchange that carries no value, calls nothing of the program and only closes the wait
+is inside the book.** 15.11.1: «Every wait refers to its original Message, prepared destinations, formed actuals,
+send timestamp, and delivery state»; 15.11.2: «Delivery-state inspection uses the mail API». The wait holds a
+delivery state, so the mail must tell it. What 15.11.1 rules out, «no synthetic reply or application ACK», is
+something the PROGRAM receives: an invented value for an answer, or a call of its code. The note is neither.
+So finding 7 above called by a wrong name what the code does for a method with no value: that letter is this note.
+What stands of it: it must call nothing and be seen by the program only through the inspection of delivery state.
+**The rule in one sentence (D): every ask that has a wait gets exactly one letter back, and it closes the wait:**
+the value where there is one, the declared failure where the call threw, the refusal where the call was not made,
+and else the bare note. An ask with no wait gets none. A wait that no letter can close any more, because its
+Thread has ended, falls with that Thread (finding 1, the fifth way).
+The other way, «nothing is sent and the wait falls at its `timeout`», does not free it: 15.11.2 «Expiry alone
+neither cancels work, deletes routes, suppresses a late answer, nor releases a live arena».

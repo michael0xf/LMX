@@ -689,9 +689,6 @@ immutable:
                     index += 1U
                 return: status\ok
             ---
-        returned:
-            return: int
-            ---
         # The activation context of a Thread: made at its first turn, entered by every turn and step of that Thread, and
         # released with its arena (Arena\arena\release_attached). The DATA of a turn lives in it, so the turns of two Threads
         # share none, whoever drives them.

@@ -75,7 +75,7 @@ arrays.lm2	234	Arrays\arena_item_count	resize	11	0	0	6	0	0	12	0	alive
 arrays.lm2	259	Arrays\arena_item	find	1	0	0	5	0	0	2	0	alive	
 arrays.lm2	274	Arrays\arena_item_capacity_count	put	4	0	0	0	0	0	5	0	alive	
 arrays.lm2	322	Arrays\local_cell	new	1	0	0	0	0	0	2	0	alive	
-arrays.lm2	471	Arrays\duplicate_fields_to_ref_lmx	made	0	0	0	0	0	0	0	0	dead	not walked from the entries
+arrays.lm2	471	Arrays\duplicate_fields_to_ref_lmx	made	0	0	0	0	0	0	0	0	alive	"walk.lm2:1456 and :2219 call library(state ""Arrays"" ""duplicate_fields_to_ref_lmx""): a two-segment library call takes the first method of the group (walk.lm2:10831)"
 arrays.lm2	481	Arrays\array_shape_count_to_int	takes	6	0	0	0	0	0	7	0	alive	
 builder.lm2	17	Builder\arena_root	graph	4	0	0	34	0	0	5	0	alive	
 builder.lm2	30	Builder\arena_root_from	graph	2	0	0	0	0	0	3	0	alive	
@@ -138,8 +138,8 @@ calls.lm2	91	Calls\arena_graph_body	install	2	0	0	0	0	0	3	0	alive
 calls.lm2	107	Calls\arena_graph_row_result	call	1	0	0	0	0	0	2	0	alive	
 calls.lm2	137	Calls\entry_lexical	invoke	1	0	0	0	0	0	2	0	alive	
 cdoor.lm2	10	CDoor\arena_name_to_int	door	19	0	0	1	0	0	20	0	alive	
-cdoor_records.lm2	12	CDoorRecords\stdout	value	0	0	0	0	0	0	0	0	doubt	a record of a C door (c.name); the door is its use, text does not show it; not walked from the entries
-cdoor_records.lm2	16	CDoorRecords\stderr	value	0	0	0	0	0	0	0	0	doubt	a record of a C door (c.name); the door is its use, text does not show it; not walked from the entries
+cdoor_records.lm2	12	CDoorRecords\stdout	value	0	0	0	0	0	0	0	0	doubt	a record of a C door (c.name); the door is its use, text does not show it; not walked from the entries; kept (mac-haiku, DOUBTS-515365346.md)
+cdoor_records.lm2	16	CDoorRecords\stderr	value	0	0	0	0	0	0	0	0	doubt	a record of a C door (c.name); the door is its use, text does not show it; not walked from the entries; kept (mac-haiku, DOUBTS-515365346.md)
 checkpoint.lm2	9	Checkpoint\scratch_arena	mark	1	0	0	7	0	0	0	0	alive	
 checkpoint.lm2	41	Checkpoint\arena_point	revert	1	0	0	7	0	0	0	0	alive	
 child.lm2	78	Child\parent_arena	publishable	1	0	0	4	0	0	2	0	alive	
@@ -152,10 +152,10 @@ child.lm2	192	Child\parent_arena_child_arena_message	attachable	1	0	0	5	0	0	0	0	
 child.lm2	201	Child\parent_arena_child_arena_message	hand	1	0	0	1	0	0	0	0	alive	
 clock.lm2	5	Clock\ulong	now	13	0	0	19	0	0	12	0	alive	
 clock.lm2	10	Clock\size_t	now	1	0	0	45	0	0	2	0	alive	
-clock.lm2	29	Clock\start\uint64_t	now	0	0	0	0	0	0	0	0	doubt	the kernel text names it but the walk found no caller; not walked from the entries
-clock.lm2	32	Clock\start	read	0	0	0	0	0	0	0	0	dead	not walked from the entries
+clock.lm2	29	Clock\start\uint64_t	now	0	0	0	0	0	0	0	0	doubt	the kernel text names it but the walk found no caller; not walked from the entries; kept (mac-haiku, DOUBTS-515365346.md)
+clock.lm2	32	Clock\start	read	0	0	0	0	0	0	0	0	dead	not walked from the entries; mac-haiku deletes it on 515365346
 clock.lm2	40	Clock\stamp_now	read	8	0	0	9	0	0	9	0	alive	
-clock.lm2	49	Clock\deadline_now_to_int	passed	0	0	0	6	0	0	0	0	doubt	a text call in the kernel but no walked caller; not walked from the entries
+clock.lm2	49	Clock\deadline_now_to_int	passed	0	0	0	6	0	0	0	0	doubt	a text call in the kernel but no walked caller; not walked from the entries; kept (mac-haiku, DOUBTS-515365346.md)
 collection.lm2	15	Collection\arena_thread\scratch_arena	create	2	0	0	0	0	0	0	0	alive	
 collection.lm2	57	Collection\arena_thread\state_thread\state_box	mark	1	0	0	0	0	0	0	0	alive	
 collection.lm2	77	Collection\arena_thread\state_thread	mark	2	0	0	0	0	0	0	0	alive	
@@ -197,7 +197,7 @@ conversion_index.lm2	75	ConversionIndex\row_count	bucket	1	0	0	0	0	0	2	0	alive
 conversion_index.lm2	87	ConversionIndex\address_count	bucket	2	0	0	0	0	0	3	0	alive	
 conversion_index.lm2	95	ConversionIndex\buckets_row	put	2	0	0	0	0	0	3	0	alive	
 conversion_index.lm2	114	ConversionIndex\arena_head_index_count	fill	2	0	0	0	0	0	0	0	alive	
-conversion_table.lm2	20	ConversionTable\add	row	0	0	0	1	0	0	0	0	doubt	a text call in the kernel but no walked caller; not walked from the entries
+conversion_table.lm2	20	ConversionTable\add	row	0	0	0	1	0	0	0	0	doubt	a text call in the kernel but no walked caller; not walked from the entries; kept (mac-haiku, DOUBTS-515365346.md)
 conversion_table.lm2	23	ConversionTable\add	forbidden	5	0	0	1	0	0	6	0	alive	
 conversion_table.lm2	32	ConversionTable\arena_from_to_forbidden	stored	1	0	0	0	0	0	0	0	alive	
 conversion_table.lm2	46	ConversionTable\arena_source_target_forbidden_to_int	stored	3	0	0	0	0	0	0	0	alive	
@@ -239,8 +239,8 @@ graph.lm2	11	Graph\arena_parent_count	create	58	0	0	185	0	0	49	0	alive
 graph.lm2	53	Graph\arena_source_source_index_destination_destination_index_count	copy_slots	3	0	0	2	0	0	0	0	alive	
 graph.lm2	80	Graph\cell_asked	fill	20	0	0	0	0	0	21	0	alive	
 graph.lm2	95	Graph\cell_asked	kind	1	0	0	0	0	0	2	0	alive	
-graph_put.lm2	465	GraphPut\put_name	word	0	0	0	0	0	0	0	0	doubt	the kernel text names it but the walk found no caller; not walked from the entries
-graph_put.lm2	501	GraphPut\put_type_name	empty	0	0	0	0	0	0	0	0	doubt	the kernel text names it but the walk found no caller; not walked from the entries
+graph_put.lm2	465	GraphPut\put_name	word	0	0	0	0	0	0	0	0	doubt	the kernel text names it but the walk found no caller; not walked from the entries; kept (mac-haiku, DOUBTS-515365346.md)
+graph_put.lm2	501	GraphPut\put_type_name	empty	0	0	0	0	0	0	0	0	doubt	the kernel text names it but the walk found no caller; not walked from the entries; kept (mac-haiku, DOUBTS-515365346.md)
 graph_put.lm2	652	GraphPut\put_type_schar_name	write	0	0	0	0	0	0	0	0	alive	written as text by graph_tool.lm2 (GraphPut\put_type_ + spelling + _name\write, lines 947 and 992); the spelling is in its command table
 graph_put.lm2	662	GraphPut\put_type_uchar_name	write	0	0	0	0	0	0	0	0	alive	written as text by graph_tool.lm2 (GraphPut\put_type_ + spelling + _name\write, lines 947 and 992); the spelling is in its command table
 graph_put.lm2	672	GraphPut\put_type_short_name	write	0	0	0	0	0	0	0	0	alive	written as text by graph_tool.lm2 (GraphPut\put_type_ + spelling + _name\write, lines 947 and 992); the spelling is in its command table
@@ -264,7 +264,7 @@ graph_put.lm2	842	GraphPut\put_type_int32_t_name	write	0	0	0	0	0	0	0	0	alive	wri
 graph_put.lm2	852	GraphPut\put_type_uint32_t_name	write	0	0	0	0	0	0	0	0	alive	written as text by graph_tool.lm2 (GraphPut\put_type_ + spelling + _name\write, lines 947 and 992); the spelling is in its command table
 graph_put.lm2	862	GraphPut\put_type_int64_t_name	write	0	0	0	0	0	0	0	0	alive	written as text by graph_tool.lm2 (GraphPut\put_type_ + spelling + _name\write, lines 947 and 992); the spelling is in its command table
 graph_put.lm2	872	GraphPut\put_type_uint64_t_name	write	0	0	0	0	0	0	0	0	alive	written as text by graph_tool.lm2 (GraphPut\put_type_ + spelling + _name\write, lines 947 and 992); the spelling is in its command table
-graph_tool.lm2	1237	GraphTool\structure_kind	number	0	0	0	0	0	0	0	0	doubt	the kernel text names it but the walk found no caller; not walked from the entries
+graph_tool.lm2	1237	GraphTool\structure_kind	number	0	0	0	0	0	0	0	0	doubt	the kernel text names it but the walk found no caller; not walked from the entries; kept (mac-haiku, DOUBTS-515365346.md)
 graph_transfer.lm2	14	GraphTransfer\arena_address	find	10	0	0	0	0	0	11	0	alive	
 graph_transfer.lm2	45	GraphTransfer\arena_address_object_offset_to_int	referred	1	0	0	0	0	0	0	0	alive	
 graph_transfer.lm2	62	GraphTransfer\sets_value	eternal	2	0	0	0	0	0	3	0	alive	
@@ -586,7 +586,7 @@ l1_headers.lm2	919	L1Headers\cycles\message	run	1	0	0	0	0	0	2	0	alive
 l1_path.lm2	21	L1Path\holding	name	2	0	0	0	0	0	3	0	alive	
 l1_path.lm2	36	L1Path\refusal	refuse	4	0	0	1	0	0	5	0	alive	
 l1_path.lm2	44	L1Path	of	2	0	0	0	0	0	0	0	alive	
-l1_platform.lm2	24	L1Platform\byte_at	value	0	0	0	0	0	0	0	0	doubt	the kernel text names it but the walk found no caller; not walked from the entries
+l1_platform.lm2	24	L1Platform\byte_at	value	0	0	0	0	0	0	0	0	doubt	the kernel text names it but the walk found no caller; not walked from the entries; kept (mac-haiku, DOUBTS-515365346.md)
 l1_platform.lm2	34	L1Platform\os\win\replace_file	run	0	0	0	1	0	0	0	0	alive	
 l1_platform.lm2	60	L1Platform\os\default\replace_file	run	1	0	0	1	0	0	0	0	alive	
 l1_receivers.lm2	22	L1Receivers\rule	path	2	0	0	0	0	0	3	0	alive	
@@ -622,7 +622,7 @@ l1_text.lm2	74	L1Text\words\platform_words_4	words	1	0	0	0	0	0	2	0	alive
 l1_text.lm2	82	L1Text\words\platform	name	1	0	0	0	0	0	2	0	alive	
 l1_text.lm2	92	L1Text\struct_tag	is	5	0	0	0	0	0	6	0	alive	
 l1_text.lm2	105	L1Text\ctype	of	14	0	0	4	0	0	11	0	alive	
-l1_text.lm2	351	L1Text\sink\text	add	0	0	0	0	0	0	0	0	doubt	the kernel text names it but the walk found no caller; not walked from the entries
+l1_text.lm2	351	L1Text\sink\text	add	0	0	0	0	0	0	0	0	doubt	the kernel text names it but the walk found no caller; not walked from the entries; kept (mac-haiku, DOUBTS-515365346.md)
 l1_unit.lm2	24	L1Unit	write	2	0	0	17	0	0	0	0	alive	
 l1_unit.lm2	153	L1Unit\arena_methods_statics_to_ref_char	tables	2	0	0	0	0	0	0	0	alive	
 l1_unit.lm2	253	L1Unit\arena_cell_to_ref_lmx	table_element	2	0	0	0	0	0	0	0	alive	
@@ -689,7 +689,7 @@ memory.lm2	80	Memory\text_end_precision_to_double	read	3	0	0	0	0	0	4	0	alive
 memory.lm2	228	Memory\text_end_to_double	parse	2	0	0	4	0	0	3	0	alive	
 memory.lm2	239	Memory\text_end_to_float	parse	2	0	0	6	0	0	3	0	alive	
 memory.lm2	266	Memory\text_end_to_ldouble	parse	2	0	0	3	0	0	3	0	alive	
-memory.lm2	276	Memory\os\win\text_end_to_long	parse	0	0	0	0	0	0	0	0	doubt	under an os: branch: a caller may exist on one platform only
+memory.lm2	276	Memory\os\win\text_end_to_long	parse	0	0	0	0	0	0	0	0	doubt	under an os: branch: a caller may exist on one platform only; kept (mac-haiku, DOUBTS-515365346.md)
 memory.lm2	286	Memory\os\default\text_end_to_long	parse	1	0	0	0	0	0	0	0	alive	
 memory.lm2	294	Memory\double_to_double	midpoint_half	1	0	0	0	0	0	2	0	alive	
 memory.lm2	325	Memory\text_double_to_int	compare	1	0	0	0	0	0	2	0	alive	
@@ -701,13 +701,13 @@ memory.lm2	568	Memory\buffer_count_precision_value	digits	0	0	0	1	0	0	0	0	alive	
 memory.lm2	574	Memory\count_size	allocate	245	0	0	301	0	0	232	0	alive	
 memory.lm2	580	Memory\bytes	allocate	4	0	0	1	0	0	5	0	alive	
 memory.lm2	585	Memory\address	free	558	0	0	354	0	0	533	0	alive	
-memory.lm2	600	Memory\os\win\size_place_order	load	0	0	0	0	0	0	0	0	doubt	under an os: branch: a caller may exist on one platform only
-memory.lm2	610	Memory\os\win\size_place_value_order	store	0	0	0	0	0	0	0	0	doubt	under an os: branch: a caller may exist on one platform only
+memory.lm2	600	Memory\os\win\size_place_order	load	0	0	0	0	0	0	0	0	doubt	under an os: branch: a caller may exist on one platform only; kept (mac-haiku, DOUBTS-515365346.md)
+memory.lm2	610	Memory\os\win\size_place_value_order	store	0	0	0	0	0	0	0	0	doubt	under an os: branch: a caller may exist on one platform only; kept (mac-haiku, DOUBTS-515365346.md)
 memory.lm2	619	Memory\os\win\flag	load	1	0	0	46	0	0	0	0	alive	
-memory.lm2	621	Memory\os\win\flag	acquire	0	0	0	0	0	0	0	0	doubt	under an os: branch: a caller may exist on one platform only
+memory.lm2	621	Memory\os\win\flag	acquire	0	0	0	0	0	0	0	0	doubt	under an os: branch: a caller may exist on one platform only; kept (mac-haiku, DOUBTS-515365346.md)
 memory.lm2	627	Memory\os\win\flag_value	store	1	0	0	24	0	0	0	0	alive	
-memory.lm2	629	Memory\os\win\flag_value	release	0	0	0	0	0	0	0	0	doubt	under an os: branch: a caller may exist on one platform only
-memory.lm2	636	Memory\os\win\flag_value_to_int	exchange	0	0	0	0	0	0	0	0	doubt	under an os: branch: a caller may exist on one platform only
+memory.lm2	629	Memory\os\win\flag_value	release	0	0	0	0	0	0	0	0	doubt	under an os: branch: a caller may exist on one platform only; kept (mac-haiku, DOUBTS-515365346.md)
+memory.lm2	636	Memory\os\win\flag_value_to_int	exchange	0	0	0	0	0	0	0	0	doubt	under an os: branch: a caller may exist on one platform only; kept (mac-haiku, DOUBTS-515365346.md)
 memory.lm2	642	Memory\os\win\counter	load	1	0	0	2	0	0	0	0	alive	
 memory.lm2	648	Memory\os\win\counter_value	store	1	0	0	0	0	0	0	0	alive	
 memory.lm2	654	Memory\os\win\cell	acquire	0	0	0	1	0	0	0	0	alive	
@@ -882,7 +882,7 @@ platform.lm2	81	Platform\path_mode	open	2	0	0	10	0	0	3	0	alive
 platform.lm2	86	Platform\stream	close	5	0	0	17	0	0	6	0	alive	
 platform.lm2	95	Platform\stream_bytes_count	read	1	0	0	6	0	0	2	0	alive	
 platform.lm2	97	Platform\stream_bytes_count	write	3	0	0	4	0	0	4	0	alive	
-platform.lm2	104	Platform\stream_text	write	0	0	0	0	0	0	0	0	doubt	the kernel text names it but the walk found no caller; not walked from the entries
+platform.lm2	104	Platform\stream_text	write	0	0	0	0	0	0	0	0	doubt	the kernel text names it but the walk found no caller; not walked from the entries; kept (mac-haiku, DOUBTS-515365346.md)
 platform.lm2	113	Platform\path_out_count	read	9	0	0	12	0	0	10	0	alive	
 platform.lm2	161	Platform\no_local_memory	end	1	0	0	0	0	0	2	0	alive	
 platform.lm2	171	Platform\stack_left	read	2	0	0	3	0	0	3	0	alive	
@@ -896,26 +896,26 @@ platform.lm2	272	Platform\os\win\bell_made	open	0	0	0	1	0	0	0	0	alive
 platform.lm2	278	Platform\os\win\bell	ring	0	0	0	3	0	0	0	0	alive	
 platform.lm2	280	Platform\os\win\bell	close	0	0	0	1	0	0	0	0	alive	
 platform.lm2	288	Platform\os\win\bell_waiter	wait	0	0	0	4	0	0	0	0	alive	
-platform.lm2	298	Platform\os\win\stack_low	read	0	0	0	0	0	0	0	0	doubt	under an os: branch: a caller may exist on one platform only
-platform.lm2	307	Platform\os\win\size_t	id	0	0	0	0	0	0	0	0	doubt	under an os: branch: a caller may exist on one platform only
-platform.lm2	314	Platform\os\win\uint64_t	read	0	0	0	0	0	0	0	0	doubt	under an os: branch: a caller may exist on one platform only
+platform.lm2	298	Platform\os\win\stack_low	read	0	0	0	0	0	0	0	0	doubt	under an os: branch: a caller may exist on one platform only; kept (mac-haiku, DOUBTS-515365346.md)
+platform.lm2	307	Platform\os\win\size_t	id	0	0	0	0	0	0	0	0	doubt	under an os: branch: a caller may exist on one platform only; kept (mac-haiku, DOUBTS-515365346.md)
+platform.lm2	314	Platform\os\win\uint64_t	read	0	0	0	0	0	0	0	0	doubt	under an os: branch: a caller may exist on one platform only; kept (mac-haiku, DOUBTS-515365346.md)
 platform.lm2	352	Platform\os\win\ms\returned	yield	1	0	0	0	0	0	0	0	alive	
 platform.lm2	356	Platform\os\win\ms	milliseconds	0	0	0	27	0	0	0	0	alive	
-platform.lm2	364	Platform\os\win\ref	create	0	0	0	0	0	0	0	0	doubt	under an os: branch: a caller may exist on one platform only
-platform.lm2	371	Platform\os\win\carrier_callback	start	0	0	0	0	0	0	0	0	doubt	under an os: branch: a caller may exist on one platform only
-platform.lm2	389	Platform\os\win\buffer_size	current	0	0	0	0	0	0	0	0	doubt	under an os: branch: a caller may exist on one platform only
-platform.lm2	392	Platform\os\win\buffer_size	binary	0	0	0	0	0	0	0	0	doubt	under an os: branch: a caller may exist on one platform only
-platform.lm2	402	Platform\os\win\tls_key	make	0	0	0	0	0	0	0	0	doubt	under an os: branch: a caller may exist on one platform only
-platform.lm2	411	Platform\os\win\tls_slot_to_ref	read	0	0	0	0	0	0	0	0	doubt	under an os: branch: a caller may exist on one platform only
-platform.lm2	418	Platform\os\win\tls_ref_to_int	write	0	0	0	0	0	0	0	0	doubt	under an os: branch: a caller may exist on one platform only
-platform.lm2	426	Platform\os\win\path	open_directory	0	0	0	0	0	0	0	0	doubt	under an os: branch: a caller may exist on one platform only
-platform.lm2	450	Platform\os\win\directory	close	0	0	0	0	0	0	0	0	doubt	under an os: branch: a caller may exist on one platform only
-platform.lm2	458	Platform\os\win\directory_to_ref_char	next_name	0	0	0	0	0	0	0	0	doubt	under an os: branch: a caller may exist on one platform only
-platform.lm2	472	Platform\os\win\separator_byte	read	0	0	0	0	0	0	0	0	doubt	under an os: branch: a caller may exist on one platform only
+platform.lm2	364	Platform\os\win\ref	create	0	0	0	0	0	0	0	0	doubt	under an os: branch: a caller may exist on one platform only; kept (mac-haiku, DOUBTS-515365346.md)
+platform.lm2	371	Platform\os\win\carrier_callback	start	0	0	0	0	0	0	0	0	doubt	under an os: branch: a caller may exist on one platform only; kept (mac-haiku, DOUBTS-515365346.md)
+platform.lm2	389	Platform\os\win\buffer_size	current	0	0	0	0	0	0	0	0	doubt	under an os: branch: a caller may exist on one platform only; kept (mac-haiku, DOUBTS-515365346.md)
+platform.lm2	392	Platform\os\win\buffer_size	binary	0	0	0	0	0	0	0	0	doubt	under an os: branch: a caller may exist on one platform only; kept (mac-haiku, DOUBTS-515365346.md)
+platform.lm2	402	Platform\os\win\tls_key	make	0	0	0	0	0	0	0	0	doubt	under an os: branch: a caller may exist on one platform only; kept (mac-haiku, DOUBTS-515365346.md)
+platform.lm2	411	Platform\os\win\tls_slot_to_ref	read	0	0	0	0	0	0	0	0	doubt	under an os: branch: a caller may exist on one platform only; kept (mac-haiku, DOUBTS-515365346.md)
+platform.lm2	418	Platform\os\win\tls_ref_to_int	write	0	0	0	0	0	0	0	0	doubt	under an os: branch: a caller may exist on one platform only; kept (mac-haiku, DOUBTS-515365346.md)
+platform.lm2	426	Platform\os\win\path	open_directory	0	0	0	0	0	0	0	0	doubt	under an os: branch: a caller may exist on one platform only; kept (mac-haiku, DOUBTS-515365346.md)
+platform.lm2	450	Platform\os\win\directory	close	0	0	0	0	0	0	0	0	doubt	under an os: branch: a caller may exist on one platform only; kept (mac-haiku, DOUBTS-515365346.md)
+platform.lm2	458	Platform\os\win\directory_to_ref_char	next_name	0	0	0	0	0	0	0	0	doubt	under an os: branch: a caller may exist on one platform only; kept (mac-haiku, DOUBTS-515365346.md)
+platform.lm2	472	Platform\os\win\separator_byte	read	0	0	0	0	0	0	0	0	doubt	under an os: branch: a caller may exist on one platform only; kept (mac-haiku, DOUBTS-515365346.md)
 platform.lm2	480	Platform\os\mac\bell_made	open	0	0	0	1	0	0	0	0	alive	
 platform.lm2	500	Platform\os\mac\bell_waiter	wait	0	0	0	4	0	0	0	0	alive	
-platform.lm2	520	Platform\os\mac\stack_low	read	0	0	0	0	0	0	0	0	doubt	under an os: branch: a caller may exist on one platform only
-platform.lm2	531	Platform\os\mac\buffer_size	binary	0	0	0	0	0	0	0	0	doubt	under an os: branch: a caller may exist on one platform only
+platform.lm2	520	Platform\os\mac\stack_low	read	0	0	0	0	0	0	0	0	doubt	under an os: branch: a caller may exist on one platform only; kept (mac-haiku, DOUBTS-515365346.md)
+platform.lm2	531	Platform\os\mac\buffer_size	binary	0	0	0	0	0	0	0	0	doubt	under an os: branch: a caller may exist on one platform only; kept (mac-haiku, DOUBTS-515365346.md)
 platform.lm2	542	Platform\os\default\bell_made	open	1	0	0	1	0	0	0	0	alive	
 platform.lm2	563	Platform\os\default\bell	ring	2	0	0	3	0	0	0	0	alive	
 platform.lm2	573	Platform\os\default\bell	close	1	0	0	1	0	0	0	0	alive	
@@ -923,7 +923,7 @@ platform.lm2	585	Platform\os\default\bell_waiter	wait	1	0	0	4	0	0	0	0	alive
 platform.lm2	609	Platform\os\default\stack_low	read	1	0	0	0	0	0	0	0	alive	
 platform.lm2	623	Platform\os\default\size_t	id	2	0	0	0	0	0	0	0	alive	
 platform.lm2	628	Platform\os\default\uint64_t	read	2	0	0	0	0	0	0	0	alive	
-platform.lm2	637	Platform\os\default\output_to_int	binary	0	0	0	0	0	0	0	0	doubt	under an os: branch: a caller may exist on one platform only; not walked from the entries
+platform.lm2	637	Platform\os\default\output_to_int	binary	0	0	0	0	0	0	0	0	doubt	under an os: branch: a caller may exist on one platform only; not walked from the entries; kept (mac-haiku, DOUBTS-515365346.md)
 platform.lm2	658	Platform\os\default\ms\returned	yield	1	0	0	0	0	0	0	0	alive	
 platform.lm2	661	Platform\os\default\ms	milliseconds	5	0	0	27	0	0	0	0	alive	
 platform.lm2	672	Platform\os\default\ref	create	1	0	0	0	0	0	0	0	alive	
@@ -1360,8 +1360,8 @@ tables.lm2	100	Tables\arena_key_value\head	install	1	0	0	0	0	0	2	0	alive
 tables.lm2	126	Tables\head_key	find	5	0	0	0	0	0	6	0	alive	
 target.lm2	18	Target\row_column	cell	7	0	0	0	0	0	8	0	alive	
 target.lm2	35	Target\name_count	condition	6	0	0	0	0	0	7	0	alive	
-target.lm2	50	Target\os\win\target	name	0	0	0	0	0	0	0	0	doubt	under an os: branch: a caller may exist on one platform only
-target.lm2	56	Target\os\mac\target	name	0	0	0	0	0	0	0	0	doubt	under an os: branch: a caller may exist on one platform only
+target.lm2	50	Target\os\win\target	name	0	0	0	0	0	0	0	0	doubt	under an os: branch: a caller may exist on one platform only; kept (mac-haiku, DOUBTS-515365346.md)
+target.lm2	56	Target\os\mac\target	name	0	0	0	0	0	0	0	0	doubt	under an os: branch: a caller may exist on one platform only; kept (mac-haiku, DOUBTS-515365346.md)
 target.lm2	62	Target\os\default\target	name	1	0	0	0	0	0	0	0	alive	
 text.lm2	12	Text\value	is_horizontal_space	29	0	0	1	0	0	30	0	alive	
 text.lm2	14	Text\value	is_line_break	18	0	0	1	0	0	19	0	alive	
@@ -1420,7 +1420,7 @@ thread.lm2	639	Thread\item_now_deadline	request	5	0	0	5	0	0	6	0	alive
 thread.lm2	651	Thread\item_now_deadline	children	2	0	0	0	0	0	3	0	alive	
 thread.lm2	667	Thread\item_now	close	4	0	0	5	0	0	5	0	alive	
 thread.lm2	674	Thread\item_now	poll_children	2	0	0	3	0	0	3	0	alive	
-thread.lm2	701	Thread	returned	0	0	0	0	0	0	0	0	dead	not walked from the entries
+thread.lm2	701	Thread	returned	0	0	0	0	0	0	0	0	dead	stub by opus (1523b29634): return: int, no body; mac-haiku keeps it
 thread.lm2	711	Thread\arena_item	open_context	1	0	0	2	0	0	2	0	alive	
 thread.lm2	724	Thread\arena_item	close_context	3	0	0	14	0	0	4	0	alive	
 thread.lm2	736	Thread\arena_item	context_ready	1	0	0	0	0	0	2	0	alive	
@@ -1467,8 +1467,8 @@ translator.lm2	406	Translator\arena_made_rule_node_to_ref_lmx	refused	6	0	0	0	0	
 translator.lm2	418	Translator\arena_made_rule_node_to_ref_lmx	faulted	2	0	0	0	0	0	0	0	alive	
 translator.lm2	438	Translator\arena_array_array_to_ref_lmx	joined	1	0	0	0	0	0	0	0	alive	
 translator.lm2	459	Translator\arena_errors_kind_to_int	stamp	3	0	0	0	0	0	0	0	alive	
-translator.lm2	503	Translator\arena_entries_to_ref_lmx	translate	0	0	0	0	0	0	0	0	dead	sys.lm2 calls only compile; sys.translate uses the phase method directly; no caller of this group method
-translator.lm2	505	Translator\arena_entries_to_ref_lmx	compile	0	0	0	0	0	0	0	0	doubt	the kernel text names it but the walk found no caller; not walked from the entries
+translator.lm2	503	Translator\arena_entries_to_ref_lmx	translate	0	0	0	0	0	0	0	0	alive	dev/k3-work/fifth/service-of-text/kernel/sys.lm2:37 (committed) calls it by path
+translator.lm2	505	Translator\arena_entries_to_ref_lmx	compile	0	0	0	0	0	0	0	0	doubt	the kernel text names it but the walk found no caller; not walked from the entries; kept (mac-haiku, DOUBTS-515365346.md)
 translator.lm2	515	Translator\arena_entries_size_t_to_ref_lmx	compile	1	0	0	0	0	0	0	0	alive	
 translator.lm2	524	Translator\arena_entries_phase_to_ref_lmx	run	1	0	0	0	0	0	0	0	alive	
 turn.lm2	20	Turn\item_now_body_status	finish	1	0	0	25	0	0	2	0	alive	
@@ -1723,8 +1723,8 @@ exchange.lm2	573	Exchange\wait_lost_ask	kept	1	0	0	0	0	0	0	0	alive
 exchange.lm2	584	Exchange\ask_first	copied	2	0	0	0	0	0	0	0	alive	
 exchange.lm2	602	Exchange\wait_to_int	released	9	0	0	0	0	0	3	0	alive	
 exchange.lm2	624	Exchange\arena_ask_wait	left	1	0	0	1	0	0	0	0	alive	
-exchange.lm2	639	Exchange\post_wait	begun	1	0	0	0	0	0	0	0	doubt	the walk writes the word post_wait into the text it translates (walk.lm2:15654, 15784); the call is made by that translated text, not by a name in the kernel; keep until the text path is checked
-exchange.lm2	646	Exchange\post_to_names_actuals	formed	1	0	0	0	0	0	0	0	doubt	the walk writes the word post_to_names_actuals into the translated text (walk.lm2:15928); same as post_wait
+exchange.lm2	639	Exchange\post_wait	begun	1	0	0	0	0	0	0	0	doubt	the walk writes the word post_wait into the text it translates (walk.lm2:15654, 15784); the call is made by that translated text, not by a name in the kernel; keep until the text path is checked; kept (mac-haiku, DOUBTS-515365346.md)
+exchange.lm2	646	Exchange\post_to_names_actuals	formed	1	0	0	0	0	0	0	0	doubt	the walk writes the word post_to_names_actuals into the translated text (walk.lm2:15928); same as post_wait; kept (mac-haiku, DOUBTS-515365346.md)
 exchange.lm2	652	Exchange\post_names_actuals	formed	2	0	0	0	0	0	0	0	alive	
 exchange.lm2	662	Exchange\post_ask_wait	sent	1	0	0	0	0	0	0	0	alive	
 exchange.lm2	680	Exchange\arena	wait	1	0	0	1	0	0	0	0	alive	

@@ -831,7 +831,7 @@ immutable:
             # the blocks: depth is that of the block that runs, the inputs' being 1 and every block inside it one more; level, at the number of a place, is the depth
             # of the block the place stands in, 0 once that block is left
             depth :int
-            level :@byte
+            level :@int
         # a sign of the language: its word, its built-in syntactic uses, its priority where it takes two arguments or one
         # before it, whether it binds to the right, the priority an argument of its prefix form must have at least, and the kind it types
         # as (Operations kinds)
@@ -1142,6 +1142,26 @@ immutable:
             piece_call_count :size_t
             # 1 where the piece just written names the graph pointer
             piece_graph :int
+            # the pieces of a statement: the call, receiver and record number of each; the statement being written, and the nested calls marked in its text
+            piece_root :@@
+            piece_frames :@@
+            piece_receivers :@@
+            piece_numbers :@size_t
+            piece_nested :int
+            piece_nested_group :@KernelLmx
+            piece_hoist_types :@@
+            piece_hoist_guarded :@size_t
+            piece_hoist_count :size_t, piece_hoist_room :size_t
+            # what a failure carried out of a call in a body needs after the call, and the places a body asks its writer for
+            piece_out_names :@@
+            piece_out_callees :@@
+            piece_out_serials :@size_t
+            piece_pending_names :@@
+            piece_pending_types :@@
+            piece_pending_count :size_t, piece_pending_room :size_t
+            # the rooms of the lists of the pieces, and the fields the widest context record needs
+            piece_caught_room :size_t, piece_name_room :size_t, piece_leave_room :size_t, piece_own_room :size_t
+            piece_out_room :size_t, piece_call_room :size_t, piece_widest :size_t
             # the `throw:`s of failures the receiver does not catch, which the pieces of the calls being written leave with; a piece's flag says which
             piece_outs :@@
             piece_out_count :size_t

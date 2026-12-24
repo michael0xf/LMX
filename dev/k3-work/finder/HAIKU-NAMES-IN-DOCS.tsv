@@ -1,0 +1,10 @@
+kind	file:line	text
+name	docs/spec/patterns/LMX_Fn_Receivers/LMX_Receivers.lmx:2114	FxArraySnapshot:
+name	docs/spec/patterns/LMX_Fn_Receivers/LMX_Receivers.lmx:2138	        throws: copy(@(FxArraySnapshot\capture\throws))
+name	docs/spec/patterns/LMX_Fn_Receivers/LMX_Receivers.lmx:2142	            captured := FxArraySnapshot\capture(heldSource)
+name	docs/spec/patterns/LMX_Fn_Receivers/src/array_expression_ops.lmx:277	FxArraySnapshot:
+name	docs/spec/patterns/LMX_Fn_Receivers/src/array_expression_ops.lmx:301	        throws: copy(@(FxArraySnapshot\capture\throws))
+name	docs/spec/patterns/LMX_Fn_Receivers/src/array_expression_ops.lmx:305	            captured := FxArraySnapshot\capture(heldSource)
+name	docs/spec/patterns/LMX_Fn_Receivers/tests/effect_contracts.json:341	  "FxArraySnapshot\\capture": [
+name	docs/spec/patterns/LMX_Fn_Receivers/tests/effect_formatting_review.json:357	      "FxArraySnapshot\\capture": [
+name	docs/spec/patterns/LMX_Fn_Receivers/tests/source_contract_revision_20261126.json:272	      "method": "FxArraySnapshot\\capture",

@@ -1,0 +1,3128 @@
+--- a/lmx-dev/kernel-3/kernel/builder.lm2
++++ b/lmx-dev/kernel-3/kernel/builder.lm2
+@@ -350,7 +350,7 @@
+                 while: at < length(level)
+                     if: Printer\arena_place\field(arena cells + at) = Printer\field\frame
+                         name :@KernelLmx Names\arena_slot\lookup(arena cells + at)
+-                        if: name != 0 && length(name) != 0U && Builder\char_to_int\word(((cast: (@char) name\storage))[0]) != 0 && Walk\lmx_text_to_int\among(name "return if else while break continue throws throw catch post test os import") = 0
++                        if: name != 0 && length(name) != 0U && Builder\char_to_int\word(((cast: (@char) name\storage))[0]) != 0 && Walk\words_001\among(name) = 0
+                             child :@KernelLmx (cast: (@KernelLmx) (cells + at)@)
+                             inner :@@ (cast: (@@) child\storage)
+                             i :size_t 0U
+@@ -1205,7 +1205,7 @@
+                 if: field = Printer\field\atom
+                     name@ := Names\arena_slot\lookup(arena member)
+                     return: 0
+-                if: field = Printer\field\frame && Walk\lmx_text_to_int\among(Names\arena_slot\lookup(arena member) ":=") != 0
++                if: field = Printer\field\frame && Walk\words_002\among(Names\arena_slot\lookup(arena member)) != 0
+                     operation :@KernelLmx (cast: (@KernelLmx) member@)
+                     if: length(operation) = 2U
+                         # a left that is no word declares no name; its value stands all the same
+--- a/lmx-dev/kernel-3/kernel/interpreter_post.lm2
++++ b/lmx-dev/kernel-3/kernel/interpreter_post.lm2
+@@ -89,9 +89,9 @@
+                         found := 1
+                     if: field = Printer\field\frame && name != 0
+                         if: Walk\arena_name_to_int\heads_statement(arena name) != 0
+-                            found := (cast: (int) (Walk\lmx_text_to_int\among(name "return throws catch") = 0))
++                            found := (cast: (int) (Walk\words_003\among(name) = 0))
+                         else:
+-                            if: Walk\lmx_text_to_int\among(name "import include end os layout test") = 0 && Modifiers\arena_name_to_int\modifier(arena name) = 0
++                            if: Walk\words_004\among(name) = 0 && Modifiers\arena_name_to_int\modifier(arena name) = 0
+                                 found := (cast: (int) (Walk\state_holder_name_body_to_int\declares(walking graph name (cast: (@KernelLmx) cells[at])) = 0))
+                     at := at + 1U
+                 Walk\state_to_int\release(walking)
+--- a/lmx-dev/kernel-3/kernel/operations.lm2
++++ b/lmx-dev/kernel-3/kernel/operations.lm2
+@@ -199,7 +199,7 @@
+             # of a pointer moved by an integer, a ptrdiff_t for two pointers. An operand that C does not allow gives none, and the text of the operation is refused
+             infix:
+                 # `**` (the author, 23 December: an operator takes the TYPE of its expression, no separate rule for the power): an int exponent, the TYPE of the base with it
+-                if: Walk\lmx_text_to_int\among(name "**") != 0
++                if: Walk\words_005\among(name) != 0
+                     if: Walk\arena_type_to_int\number(arena left) = 0 && Types\arena_type_to_int\decimal_cell(arena left) = 0
+                         answer\rule := "the base of ** is a number"
+                         return: 1
+@@ -223,9 +223,9 @@
+                 # the table of common TYPEs first, for every pair that a sign brings to one TYPE
+                 if: kind = Operations\kinds\arithmetic || kind = Operations\kinds\bitwise || kind = Operations\kinds\comparison
+                     answer\common := CommonTable\arena_left_right_to_ref_lmx\find(arena left right)
+-                if: Walk\lmx_text_to_int\among(name ":=") = 0 && (Types\arena_type_to_int\decimal_cell(arena left) != 0 || Types\arena_type_to_int\decimal_cell(arena right) != 0)
++                if: Walk\words_002\among(name) = 0 && (Types\arena_type_to_int\decimal_cell(arena left) != 0 || Types\arena_type_to_int\decimal_cell(arena right) != 0)
+                     # `**=` of a decimal place by an int exponent
+-                    if: kind = Operations\kinds\assignment && Walk\lmx_text_to_int\among(name "**=") != 0
++                    if: kind = Operations\kinds\assignment && Walk\words_006\among(name) != 0
+                         if: Types\arena_type_to_int\decimal_cell(arena left) != 0 && right != 0 && Walk\arena_type_to_int\number(arena right) != 0 && Walk\arena_type_to_ref_lmx\promoted(arena right) = Types\arena_to_ref_lmx\integer(arena)
+                             answer\rule := "an assignment is what its left side is"
+                             answer\result := left
+@@ -233,7 +233,7 @@
+                         answer\rule := "a power with an exponent that is no int"
+                         return: 2
+                     # `+= -= *= /=` of a decimal place by a decimal or an int (the same table): the walk writes the library's method over the place's address
+-                    if: kind = Operations\kinds\assignment && Walk\lmx_text_to_int\among(name "+= -= *= /=") != 0
++                    if: kind = Operations\kinds\assignment && Walk\words_007\among(name) != 0
+                         if: Types\arena_type_to_int\decimal_cell(arena left) = 0
+                             answer\rule := "a decimal is not taken by a place of the TYPE"
+                             answer\other := Types\arena_type_to_ref_lmx\system_name(arena left)
+@@ -252,7 +252,7 @@
+                         answer\result := Types\arena_to_ref_lmx\integer(arena)
+                         return: 0
+                     # the signs a method of the library computes: `+ - * /` of two decimals answer a decimal (the walk writes the call, Walk state_slot_text_to_int infix)
+-                    if: Walk\lmx_text_to_int\among(name "+ - * /") != 0 && answer\common != 0
++                    if: Walk\words_008\among(name) != 0 && answer\common != 0
+                         answer\rule := "a sign of two decimals is computed by a method of the library"
+                         answer\result := answer\common
+                         return: 0
+@@ -293,12 +293,12 @@
+                 if: kind != Operations\kinds\arithmetic && kind != Operations\kinds\bitwise
+                     answer\rule := "a sign that is no arithmetic or bitwise operation has no TYPE"
+                     return: 1
+-                if: kind = Operations\kinds\bitwise || Walk\lmx_text_to_int\among(name "%") != 0
++                if: kind = Operations\kinds\bitwise || Walk\words_009\among(name) != 0
+                     if: Walk\arena_type_to_int\integral(arena left) = 0 || Walk\arena_type_to_int\integral(arena right) = 0
+                         answer\rule := "the operands of % and of & ^ | have integer TYPEs (C99 6.5.5, 6.5.10 to 6.5.12)"
+                         return: 1
+-                plus :int Walk\lmx_text_to_int\among(name "+")
+-                minus :int Walk\lmx_text_to_int\among(name "-")
++                plus :int Walk\words_010\among(name)
++                minus :int Walk\words_011\among(name)
+                 moved :int Walk\arena_type_to_int\pointer(arena left)
+                 moves :int Walk\arena_type_to_int\pointer(arena right)
+                 if: moved != 0 || moves != 0
+--- a/lmx-dev/kernel-3/kernel/unit.lm2
++++ b/lmx-dev/kernel-3/kernel/unit.lm2
+@@ -1277,7 +1277,7 @@
+                 arena :@KernelArena state\arena
+                 if: Operations\list_name_to_ref_sign\row(state\ops name) != 0
+                     return: 1
+-                if: Walk\lmx_text_to_int\among(name "return const required dynamic immutable independent uninit import") != 0
++                if: Walk\words_012\among(name) != 0
+                     return: 1
+                 status :int 0
+                 return: (cast: (int) (Builder\arena_head_status_to_ref_lmx\classify(arena name @status 0 0 0) != 0))
+@@ -1601,7 +1601,7 @@
+                 if: Printer\arena_place\field(arena slot) != Printer\field\frame
+                     return: 0
+                 name :@KernelLmx Names\arena_slot\lookup(arena slot)
+-                if: name = 0 || (Unit\state_name_to_int\declares(state name) != 0 && Unit\state_slot_to_int\holds_method(state slot) = 0) || Walk\lmx_text_to_int\among(name "if else while until break continue os default throws throw catch") != 0 || CDoor\arena_name_to_int\door(arena name) != 0
++                if: name = 0 || (Unit\state_name_to_int\declares(state name) != 0 && Unit\state_slot_to_int\holds_method(state slot) = 0) || Walk\words_013\among(name) != 0 || CDoor\arena_name_to_int\door(arena name) != 0
+                     return: 0
+                 holder :@KernelLmx (cast: (@KernelLmx) slot@)
+                 cells :@@ (cast: (@@) holder\storage)
+@@ -1618,7 +1618,7 @@
+                 if: Printer\arena_place\field(arena slot) != Printer\field\frame
+                     return: 0
+                 name :@KernelLmx Names\arena_slot\lookup(arena slot)
+-                if: name = 0 || (Unit\state_name_to_int\declares(state name) != 0 && Unit\state_slot_to_int\holds_method(state slot) = 0) || Walk\lmx_text_to_int\among(name "if else while until break continue os default throws throw catch") != 0 || CDoor\arena_name_to_int\door(arena name) != 0
++                if: name = 0 || (Unit\state_name_to_int\declares(state name) != 0 && Unit\state_slot_to_int\holds_method(state slot) = 0) || Walk\words_013\among(name) != 0 || CDoor\arena_name_to_int\door(arena name) != 0
+                     return: 0
+                 inner :@KernelLmx (cast: (@KernelLmx) slot@)
+                 members :@@ (cast: (@@) inner\storage)
+@@ -1629,7 +1629,7 @@
+                         return: 1
+                     if: kind = Printer\field\record && Walk\state_slot_to_int\spelled(state members + j) = 0
+                         return: 1
+-                    if: kind = Printer\field\frame && Walk\lmx_text_to_int\among(Names\arena_slot\lookup(arena members + j) "if else while until return break continue os := throws throw catch") != 0
++                    if: kind = Printer\field\frame && Walk\words_014\among(Names\arena_slot\lookup(arena members + j)) != 0
+                         return: 1
+                     j := j + 1U
+                 return: 0
+@@ -1703,7 +1703,7 @@
+                 if: field = Printer\field\frame
+                     if: Unit\state_slot_key_to_int\declaring(state slot key) != 0
+                         return: Unit\state_slot_key_to_int\declared(state slot key)
+-                    if: name != 0 && (CDoor\arena_name_to_int\door(arena name) != 0 || Walk\lmx_text_to_int\among(name "cast sizeof") != 0)
++                    if: name != 0 && (CDoor\arena_name_to_int\door(arena name) != 0 || Walk\words_015\among(name) != 0)
+                         return: 0
+                     if: name != 0 && Operations\list_name_to_ref_sign\row(state\ops name) != 0
+                         statement :@KernelLmx (cast: (@KernelLmx) slot@)
+@@ -1714,7 +1714,7 @@
+                             if: Unit\state_slot_key_to_int\root(state operands key) != 0
+                                 return: 1
+                             # `a += b` is written as `a = a + b`: the head twice
+-                            if: Walk\lmx_text_to_int\among(name ":=") = 0 && Unit\state_slot_key_to_int\root(state operands key) != 0
++                            if: Walk\words_002\among(name) = 0 && Unit\state_slot_key_to_int\root(state operands key) != 0
+                                 return: 1
+                             if: Unit\state_slot_key_to_int\root(state operands + 1U key) != 0
+                                 return: 1
+@@ -1730,7 +1730,7 @@
+                     if: length(body) = 1U && Unit\state_slot_key_to_int\value(state (cast: (@@) body\storage) key) != 0
+                         return: Unit\state_slot_key_to_int\root(state slot key)
+                     return: Unit\state_list_key_to_int\visit(state body key 0U)
+-                if: field = Printer\field\atom && name != 0 && Walk\lmx_text_to_int\among(name "break continue return until end else") != 0
++                if: field = Printer\field\atom && name != 0 && Walk\words_016\among(name) != 0
+                     return: 0
+                 if: field = Printer\field\atom || field = Printer\field\literal || (field = Printer\field\record && Walk\state_slot_to_int\spelled(state slot) != 0)
+                     return: Unit\state_slot_key_to_int\root(state slot key)
+--- a/lmx-dev/kernel-3/kernel/unit_declarations.lm2
++++ b/lmx-dev/kernel-3/kernel/unit_declarations.lm2
+@@ -459,7 +459,7 @@
+                     if: UnitDeclarations\arena_slot_to_int\is_data(arena cells + at) = 0
+                         if: name = 0
+                             return: 0
+-                        if: Printer\arena_name_word\equals(arena name "return") = 0 && (Walk\lmx_text_to_int\among(name "if else while break continue throws throw catch") != 0 || UnitDeclarations\arena_slot_to_int\is_method(arena cells + at) != 0)
++                        if: Printer\arena_name_word\equals(arena name "return") = 0 && (Walk\words_017\among(name) != 0 || UnitDeclarations\arena_slot_to_int\is_method(arena cells + at) != 0)
+                             return: 0
+                     at := at + 1U
+                 return: 1
+@@ -480,7 +480,7 @@
+                         continue
+                     if: name = 0
+                         return: 1
+-                    if: Walk\lmx_text_to_int\among(name "return if else while break continue throws throw catch") != 0
++                    if: Walk\words_018\among(name) != 0
+                         return: 1
+                     bytes :@char (cast: (@char) name\storage)
+                     i :size_t 0U
+--- a/lmx-dev/kernel-3/kernel/walk.lm2
++++ b/lmx-dev/kernel-3/kernel/walk.lm2
+@@ -470,7 +470,7 @@
+                     field :int Printer\arena_place\field(arena cells + at)
+                     if: field = Printer\field\declaration || (field = Printer\field\record && Walk\state_slot_to_int\spelled(state cells + at) = 0)
+                         worded := 1
+-                    if: field = Printer\field\frame && Walk\lmx_text_to_int\among(Names\arena_slot\lookup(arena cells + at) "if else while until return break continue os := throws throw catch") != 0
++                    if: field = Printer\field\frame && Walk\words_014\among(Names\arena_slot\lookup(arena cells + at)) != 0
+                         worded := 1
+                     at := at + 1U
+                 if: worded != 0
+@@ -808,13 +808,13 @@
+                 inner :@@ (cast: (@@) body\storage)
+                 # the dereference is the operation written after its operand (usage 3), no increment
+                 if: Operations\list_node_to_int\usage(state\ops body) = 3
+-                    if: Walk\lmx_text_to_int\among(Operations\list_name_to_ref_lmx\sign(state\ops name) "++ --") != 0 || Printer\arena_place\field(arena inner) != Printer\field\atom
++                    if: Walk\words_019\among(Operations\list_name_to_ref_lmx\sign(state\ops name)) != 0 || Printer\arena_place\field(arena inner) != Printer\field\atom
+                         return: 0
+                     return: Names\arena_slot\lookup(arena inner)
+                 if: length(name) < 2U || ((cast: (@char) name\storage))[length(name) - 1U] != '['
+                     return: 0
+                 written :@KernelLmx Names\arena_slot\lookup(arena inner)
+-                if: written = 0 || Walk\lmx_text_to_int\among(written "0") = 0
++                if: written = 0 || Walk\words_020\among(written) = 0
+                     return: 0
+                 return: Names\arena_bytes_count\intern(arena (cast: (@char) name\storage) length(name) - 1U)
+         ---
+@@ -884,7 +884,7 @@
+                     if: label = 0 || kind != Printer\field\frame
+                         return: 0
+                     # `end: Name` closes a group where it was written and `include:`, `import:` and `os:` are passed over as at the root
+-                    if: Walk\lmx_text_to_int\among(label "end include import os") != 0
++                    if: Walk\words_021\among(label) != 0
+                         at := at + 1U
+                         continue
+                     inner :@KernelLmx (cast: (@KernelLmx) (cells + at)@)
+@@ -2608,7 +2608,7 @@
+                     return: -1
+                 model :@KernelLmx Walk\state_model_to_ref_lmx\of_type(state state\found 0)
+                 member :@KernelLmx Names\arena_slot\lookup(arena operands + 1U)
+-                if: member = 0 || Walk\lmx_text_to_int\among(member "length parent storage") != 0
++                if: member = 0 || Walk\words_022\among(member) != 0
+                     return: -1
+                 indexed :int (cast: (int) (length(holder) = 2U && Printer\arena_place\field(arena operands + 1U) != Printer\field\atom && length(member) > 1U && ((cast: (@char) member\storage))[length(member) - 1U] = '['))
+                 if: indexed = 0
+@@ -2781,7 +2781,7 @@
+                 kind :int Printer\arena_place\field(arena last)
+                 if: kind = Printer\field\literal || kind = Printer\field\record
+                     return: 0
+-                if: kind = Printer\field\atom && Walk\lmx_text_to_int\among(Names\arena_slot\lookup(arena last) "true false null NULL 0") != 0
++                if: kind = Printer\field\atom && Walk\words_023\among(Names\arena_slot\lookup(arena last)) != 0
+                     return: 0
+                 return: last
+         ---
+@@ -2910,9 +2910,9 @@
+                     return: 0
+                 held :@KernelLmx (cast: (@KernelLmx) slot@)
+                 cells :@@ (cast: (@@) held\storage)
+-                if: label != 0 && Walk\lmx_text_to_int\among(label ":=") != 0 && length(held) = 2U && Printer\arena_place\field(arena cells) = Printer\field\atom && Names\arena_slot\lookup(arena cells) = name
++                if: label != 0 && Walk\words_002\among(label) != 0 && length(held) = 2U && Printer\arena_place\field(arena cells) = Printer\field\atom && Names\arena_slot\lookup(arena cells) = name
+                     return: Walk\state_reads_to_int\cell(state (cells + 1U) name depth)
+-                if: label != 0 && Walk\lmx_text_to_int\among(label "sizeof type sys.alignof satisfies") != 0
++                if: label != 0 && Walk\words_024\among(label) != 0
+                     return: 0
+                 path :int 0
+                 if: label != 0 && length(label) = 1U && ((cast: (@char) label\storage))@ = '\\'
+@@ -2982,7 +2982,7 @@
+                         held :@KernelLmx (cast: (@KernelLmx) (cells + at)@)
+                         parts :@@ (cast: (@@) held\storage)
+                         label :@KernelLmx Names\arena_slot\lookup(arena cells + at)
+-                        if: label != 0 && Printer\arena_name\composite(arena label) = 0 && Walk\lmx_text_to_int\among(label ":=") != 0 && length(held) = 2U && Printer\arena_place\field(arena parts) = Printer\field\atom && Names\arena_slot\lookup(arena parts) = name && Walk\state_reads_to_int\cell(state (parts + 1U) name 0) = 0
++                        if: label != 0 && Printer\arena_name\composite(arena label) = 0 && Walk\words_002\among(label) != 0 && length(held) = 2U && Printer\arena_place\field(arena parts) = Printer\field\atom && Names\arena_slot\lookup(arena parts) = name && Walk\state_reads_to_int\cell(state (parts + 1U) name 0) = 0
+                             return: 0
+                     if: Walk\state_reads_to_int\cell(state (cells + at) name 0) != 0
+                         return: 1
+@@ -3294,7 +3294,7 @@
+                         return: Walk\state_unset_to_int\shadowed(state slot count actual)
+                     return: 0
+                 if: label != 0 && Printer\arena_name\composite(arena label) = 0
+-                    if: Walk\lmx_text_to_int\among(label "sizeof type sys.alignof satisfies") != 0
++                    if: Walk\words_024\among(label) != 0
+                         return: 0
+                     if: length(label) = 1U && ((cast: (@char) label\storage))@ = '\\'
+                         step_at :size_t 0U
+@@ -3316,19 +3316,19 @@
+                                         under := under + 1U
+                             step_at := step_at + 1U
+                         return: 0
+-                    if: Walk\lmx_text_to_int\among(label ":=") != 0 && length(holder) = 2U && actual != 0
++                    if: Walk\words_002\among(label) != 0 && length(holder) = 2U && actual != 0
+                         return: Walk\state_unset_to_int\cell(state (cells + 1U) count 1)
+-                    if: Walk\lmx_text_to_int\among(label ":=") != 0 && length(holder) = 2U
++                    if: Walk\words_002\among(label) != 0 && length(holder) = 2U
+                         value_answer :int Walk\state_unset_to_int\cell(state (cells + 1U) count 1)
+                         if: value_answer != 0
+                             return: value_answer
+                         Walk\state_unset_to_int\given(state cells count 0)
+                         return: 0
+-                    if: actual != 0 && Walk\lmx_text_to_int\among(label "@") != 0 && length(holder) = 1U
++                    if: actual != 0 && Walk\words_025\among(label) != 0 && length(holder) = 1U
+                         Walk\state_unset_to_int\given(state cells count 0)
+                         return: 0
+                     # the places declared in the group of a `catch:` are given by the throw (LMX_semantics 10): none is unset; each handler is a body of its own
+-                    if: field = Printer\field\frame && Walk\lmx_text_to_int\among(label "catch") != 0
++                    if: field = Printer\field\frame && Walk\words_026\among(label) != 0
+                         caught_count :size_t count@
+                         caught_at :size_t 0U
+                         while: caught_at < length(holder)
+@@ -3351,7 +3351,7 @@
+                         count@ := caught_count
+                         return: 0
+                     # the inputs of a handler of a `post:` are given by its event (15.11): none is unset; its statements are a body of its own
+-                    if: field = Printer\field\frame && Walk\lmx_text_to_int\among(label "undelivered unanswered") != 0
++                    if: field = Printer\field\frame && Walk\words_027\among(label) != 0
+                         event_count :size_t count@
+                         event_at :size_t 0U
+                         while: event_at < length(holder)
+@@ -3368,10 +3368,10 @@
+                         return: 0
+                     # a declaration holds no statements of the method: its names are places of its own (the same things `statement` passes over)
+                     if: actual = 0 && field = Printer\field\frame
+-                        if: Walk\lmx_text_to_int\among(label "include end import os layout tls prototype ::") != 0 || Modifiers\arena_name_to_int\modifier(arena label) != 0
++                        if: Walk\words_028\among(label) != 0 || Modifiers\arena_name_to_int\modifier(arena label) != 0
+                             return: 0
+                         # in the code of the root such a declaration is told by its name; in a method it also has fields among its cells, and a control word declares nothing
+-                        if: Walk\lmx_text_to_int\among(label "if else while until case return") = 0
++                        if: Walk\words_029\among(label) = 0
+                             declares_fields :int (cast: (int) (state\r0 != 0 && state\method = state\code_root))
+                             field_at :size_t 0U
+                             while: declares_fields = 0 && field_at < length(holder)
+@@ -3387,7 +3387,7 @@
+                                 if: declares_fields != 0 && state\named = 1 && declared_here = holder
+                                     return: 0
+                     # a statement under `@` alone holds the block or the write it heads (`@: callback := v`, `@int: a b`)
+-                    if: actual = 0 && Walk\lmx_text_to_int\among(label "@") != 0 && length(holder) = 1U
++                    if: actual = 0 && Walk\words_025\among(label) != 0 && length(holder) = 1U
+                         return: Walk\state_unset_to_int\cell(state cells count 0)
+                     # a block of a TYPE (`int: missing seen := missing`) declares: a bare name has no value, `x := v` reads v and gives x its value
+                     if: actual = 0 && field = Printer\field\frame
+@@ -3448,7 +3448,7 @@
+                 under_actual :int actual
+                 if: label != 0 && Printer\arena_name\composite(arena label) = 0
+                     under_actual := 1
+-                    if: Walk\lmx_text_to_int\among(label "if else while until case") != 0
++                    if: Walk\words_030\among(label) != 0
+                         under_actual := 0
+                 # what a body of a condition or a loop declares ends with it; what it wrote of an outer place stays written
+                 outer_count :size_t count@
+@@ -3458,7 +3458,7 @@
+                     if: step_answer != 0
+                         return: step_answer
+                     inner := inner + 1U
+-                if: label != 0 && Printer\arena_name\composite(arena label) = 0 && Walk\lmx_text_to_int\among(label "if else while until case") != 0
++                if: label != 0 && Printer\arena_name\composite(arena label) = 0 && Walk\words_030\among(label) != 0
+                     count@ := outer_count
+                 return: 0
+             # the cell declares a place that has its value: where a place of the same name stands outside without one, the new place hides it
+@@ -3858,7 +3858,7 @@
+                     element_of :@KernelLmx Walk\arena_type_to_ref_lmx\target(arena into)
+                     said_by :@KernelLmx Names\arena_slot\lookup(arena value)
+                     by_name :int (cast: (int) (Printer\arena_place\field(arena value) = Printer\field\atom))
+-                    if: Printer\arena_place\field(arena value) = Printer\field\frame && said_by != 0 && Walk\lmx_text_to_int\among(said_by "\\") != 0
++                    if: Printer\arena_place\field(arena value) = Printer\field\frame && said_by != 0 && Walk\words_031\among(said_by) != 0
+                         by_name := 1
+                     if: by_name != 0 && element_of != 0 && element_of != Types\arena_to_ref_lmx\structure(arena)
+                         element_fields :@KernelTypeFields (cast: (@KernelTypeFields) element_of\storage)
+@@ -4187,7 +4187,7 @@
+                 if: marks > 0U && marks < length(given)
+                     typed_word :@KernelLmx Names\arena_bytes_count\intern(state\arena word_chars + marks length(given) - marks)
+                     # `Thread` and `Message` behind `@` are TYPE names the language gives every program
+-                    if: Walk\lmx_text_to_int\among(typed_word "Thread Message") = 0 && Walk\state_kernel_word_to_int\hides(state typed_word) != 0
++                    if: Walk\words_032\among(typed_word) = 0 && Walk\state_kernel_word_to_int\hides(state typed_word) != 0
+                         return: 1
+                 return: Walk\state_word_to_int\undeclared(state given)
+         ---
+@@ -4210,7 +4210,7 @@
+                     if: !((symbol >= 'a' && symbol <= 'z') || (symbol >= 'A' && symbol <= 'Z') || symbol = '_' || (at != 0U && symbol >= '0' && symbol <= '9'))
+                         return: 0
+                     at := at + 1U
+-                if: Walk\lmx_text_to_int\among(word "return if while else break continue until include end import os true false null NULL sys c py const required immutable independent dynamic context uninit lmx") != 0
++                if: Walk\words_033\among(word) != 0
+                     return: 0
+                 state\wanted := word
+                 state\found := 0
+@@ -4285,25 +4285,1926 @@
+                     GraphWalk\walk\close(walk)
+                 return: found
+         ---
+-        lmx_text_to_int:
++        words_001:
+             name :@KernelLmx
+-            text :@char
+             return: int
+-            # whether the name is one of the words of text, which are parted by one space
++            # the words of "return if else while break continue throws throw catch post test os import": one line per word under its length; a word of the same length is one more line
+             among:
+                 if: name = 0
+                     return: 0
++                count :size_t length(name)
+                 bytes :@char (cast: (@char) name\storage)
+-                at :size_t 0U
+-                while: text[at] != 0
+-                    stop :size_t at
+-                    while: text[stop] != 0 && text[stop] != ' '
+-                        stop := stop + 1U
+-                    if: stop - at = length(name) && Memory\left_right_count\compare(bytes text + at stop - at) = 0
+-                        return: 1
+-                    at := stop
+-                    if: text[at] = ' '
+-                        at := at + 1U
++                if: count = 6U && Memory\left_right_count\compare(bytes "return" count) = 0
++                    return: 1
++                if: count = 2U && Memory\left_right_count\compare(bytes "if" count) = 0
++                    return: 1
++                if: count = 4U && Memory\left_right_count\compare(bytes "else" count) = 0
++                    return: 1
++                if: count = 5U && Memory\left_right_count\compare(bytes "while" count) = 0
++                    return: 1
++                if: count = 5U && Memory\left_right_count\compare(bytes "break" count) = 0
++                    return: 1
++                if: count = 8U && Memory\left_right_count\compare(bytes "continue" count) = 0
++                    return: 1
++                if: count = 6U && Memory\left_right_count\compare(bytes "throws" count) = 0
++                    return: 1
++                if: count = 5U && Memory\left_right_count\compare(bytes "throw" count) = 0
++                    return: 1
++                if: count = 5U && Memory\left_right_count\compare(bytes "catch" count) = 0
++                    return: 1
++                if: count = 4U && Memory\left_right_count\compare(bytes "post" count) = 0
++                    return: 1
++                if: count = 4U && Memory\left_right_count\compare(bytes "test" count) = 0
++                    return: 1
++                if: count = 2U && Memory\left_right_count\compare(bytes "os" count) = 0
++                    return: 1
++                if: count = 6U && Memory\left_right_count\compare(bytes "import" count) = 0
++                    return: 1
++                return: 0
++        ---
++        words_002:
++            name :@KernelLmx
++            return: int
++            # the words of ":=": one line per word under its length; a word of the same length is one more line
++            among:
++                if: name = 0
++                    return: 0
++                count :size_t length(name)
++                bytes :@char (cast: (@char) name\storage)
++                if: count = 2U && Memory\left_right_count\compare(bytes ":=" count) = 0
++                    return: 1
++                return: 0
++        ---
++        words_003:
++            name :@KernelLmx
++            return: int
++            # the words of "return throws catch": one line per word under its length; a word of the same length is one more line
++            among:
++                if: name = 0
++                    return: 0
++                count :size_t length(name)
++                bytes :@char (cast: (@char) name\storage)
++                if: count = 6U && Memory\left_right_count\compare(bytes "return" count) = 0
++                    return: 1
++                if: count = 6U && Memory\left_right_count\compare(bytes "throws" count) = 0
++                    return: 1
++                if: count = 5U && Memory\left_right_count\compare(bytes "catch" count) = 0
++                    return: 1
++                return: 0
++        ---
++        words_004:
++            name :@KernelLmx
++            return: int
++            # the words of "import include end os layout test": one line per word under its length; a word of the same length is one more line
++            among:
++                if: name = 0
++                    return: 0
++                count :size_t length(name)
++                bytes :@char (cast: (@char) name\storage)
++                if: count = 6U && Memory\left_right_count\compare(bytes "import" count) = 0
++                    return: 1
++                if: count = 7U && Memory\left_right_count\compare(bytes "include" count) = 0
++                    return: 1
++                if: count = 3U && Memory\left_right_count\compare(bytes "end" count) = 0
++                    return: 1
++                if: count = 2U && Memory\left_right_count\compare(bytes "os" count) = 0
++                    return: 1
++                if: count = 6U && Memory\left_right_count\compare(bytes "layout" count) = 0
++                    return: 1
++                if: count = 4U && Memory\left_right_count\compare(bytes "test" count) = 0
++                    return: 1
++                return: 0
++        ---
++        words_005:
++            name :@KernelLmx
++            return: int
++            # the words of "**": one line per word under its length; a word of the same length is one more line
++            among:
++                if: name = 0
++                    return: 0
++                count :size_t length(name)
++                bytes :@char (cast: (@char) name\storage)
++                if: count = 2U && Memory\left_right_count\compare(bytes "**" count) = 0
++                    return: 1
++                return: 0
++        ---
++        words_006:
++            name :@KernelLmx
++            return: int
++            # the words of "**=": one line per word under its length; a word of the same length is one more line
++            among:
++                if: name = 0
++                    return: 0
++                count :size_t length(name)
++                bytes :@char (cast: (@char) name\storage)
++                if: count = 3U && Memory\left_right_count\compare(bytes "**=" count) = 0
++                    return: 1
++                return: 0
++        ---
++        words_007:
++            name :@KernelLmx
++            return: int
++            # the words of "+= -= *= /=": one line per word under its length; a word of the same length is one more line
++            among:
++                if: name = 0
++                    return: 0
++                count :size_t length(name)
++                bytes :@char (cast: (@char) name\storage)
++                if: count = 2U && Memory\left_right_count\compare(bytes "+=" count) = 0
++                    return: 1
++                if: count = 2U && Memory\left_right_count\compare(bytes "-=" count) = 0
++                    return: 1
++                if: count = 2U && Memory\left_right_count\compare(bytes "*=" count) = 0
++                    return: 1
++                if: count = 2U && Memory\left_right_count\compare(bytes "/=" count) = 0
++                    return: 1
++                return: 0
++        ---
++        words_008:
++            name :@KernelLmx
++            return: int
++            # the words of "+ - * /": one line per word under its length; a word of the same length is one more line
++            among:
++                if: name = 0
++                    return: 0
++                count :size_t length(name)
++                bytes :@char (cast: (@char) name\storage)
++                if: count = 1U && Memory\left_right_count\compare(bytes "+" count) = 0
++                    return: 1
++                if: count = 1U && Memory\left_right_count\compare(bytes "-" count) = 0
++                    return: 1
++                if: count = 1U && Memory\left_right_count\compare(bytes "*" count) = 0
++                    return: 1
++                if: count = 1U && Memory\left_right_count\compare(bytes "/" count) = 0
++                    return: 1
++                return: 0
++        ---
++        words_009:
++            name :@KernelLmx
++            return: int
++            # the words of "%": one line per word under its length; a word of the same length is one more line
++            among:
++                if: name = 0
++                    return: 0
++                count :size_t length(name)
++                bytes :@char (cast: (@char) name\storage)
++                if: count = 1U && Memory\left_right_count\compare(bytes "%" count) = 0
++                    return: 1
++                return: 0
++        ---
++        words_010:
++            name :@KernelLmx
++            return: int
++            # the words of "+": one line per word under its length; a word of the same length is one more line
++            among:
++                if: name = 0
++                    return: 0
++                count :size_t length(name)
++                bytes :@char (cast: (@char) name\storage)
++                if: count = 1U && Memory\left_right_count\compare(bytes "+" count) = 0
++                    return: 1
++                return: 0
++        ---
++        words_011:
++            name :@KernelLmx
++            return: int
++            # the words of "-": one line per word under its length; a word of the same length is one more line
++            among:
++                if: name = 0
++                    return: 0
++                count :size_t length(name)
++                bytes :@char (cast: (@char) name\storage)
++                if: count = 1U && Memory\left_right_count\compare(bytes "-" count) = 0
++                    return: 1
++                return: 0
++        ---
++        words_012:
++            name :@KernelLmx
++            return: int
++            # the words of "return const required dynamic immutable independent uninit import": one line per word under its length; a word of the same length is one more line
++            among:
++                if: name = 0
++                    return: 0
++                count :size_t length(name)
++                bytes :@char (cast: (@char) name\storage)
++                if: count = 6U && Memory\left_right_count\compare(bytes "return" count) = 0
++                    return: 1
++                if: count = 5U && Memory\left_right_count\compare(bytes "const" count) = 0
++                    return: 1
++                if: count = 8U && Memory\left_right_count\compare(bytes "required" count) = 0
++                    return: 1
++                if: count = 7U && Memory\left_right_count\compare(bytes "dynamic" count) = 0
++                    return: 1
++                if: count = 9U && Memory\left_right_count\compare(bytes "immutable" count) = 0
++                    return: 1
++                if: count = 11U && Memory\left_right_count\compare(bytes "independent" count) = 0
++                    return: 1
++                if: count = 6U && Memory\left_right_count\compare(bytes "uninit" count) = 0
++                    return: 1
++                if: count = 6U && Memory\left_right_count\compare(bytes "import" count) = 0
++                    return: 1
++                return: 0
++        ---
++        words_013:
++            name :@KernelLmx
++            return: int
++            # the words of "if else while until break continue os default throws throw catch": one line per word under its length; a word of the same length is one more line
++            among:
++                if: name = 0
++                    return: 0
++                count :size_t length(name)
++                bytes :@char (cast: (@char) name\storage)
++                if: count = 2U && Memory\left_right_count\compare(bytes "if" count) = 0
++                    return: 1
++                if: count = 4U && Memory\left_right_count\compare(bytes "else" count) = 0
++                    return: 1
++                if: count = 5U && Memory\left_right_count\compare(bytes "while" count) = 0
++                    return: 1
++                if: count = 5U && Memory\left_right_count\compare(bytes "until" count) = 0
++                    return: 1
++                if: count = 5U && Memory\left_right_count\compare(bytes "break" count) = 0
++                    return: 1
++                if: count = 8U && Memory\left_right_count\compare(bytes "continue" count) = 0
++                    return: 1
++                if: count = 2U && Memory\left_right_count\compare(bytes "os" count) = 0
++                    return: 1
++                if: count = 7U && Memory\left_right_count\compare(bytes "default" count) = 0
++                    return: 1
++                if: count = 6U && Memory\left_right_count\compare(bytes "throws" count) = 0
++                    return: 1
++                if: count = 5U && Memory\left_right_count\compare(bytes "throw" count) = 0
++                    return: 1
++                if: count = 5U && Memory\left_right_count\compare(bytes "catch" count) = 0
++                    return: 1
++                return: 0
++        ---
++        words_014:
++            name :@KernelLmx
++            return: int
++            # the words of "if else while until return break continue os := throws throw catch": one line per word under its length; a word of the same length is one more line
++            among:
++                if: name = 0
++                    return: 0
++                count :size_t length(name)
++                bytes :@char (cast: (@char) name\storage)
++                if: count = 2U && Memory\left_right_count\compare(bytes "if" count) = 0
++                    return: 1
++                if: count = 4U && Memory\left_right_count\compare(bytes "else" count) = 0
++                    return: 1
++                if: count = 5U && Memory\left_right_count\compare(bytes "while" count) = 0
++                    return: 1
++                if: count = 5U && Memory\left_right_count\compare(bytes "until" count) = 0
++                    return: 1
++                if: count = 6U && Memory\left_right_count\compare(bytes "return" count) = 0
++                    return: 1
++                if: count = 5U && Memory\left_right_count\compare(bytes "break" count) = 0
++                    return: 1
++                if: count = 8U && Memory\left_right_count\compare(bytes "continue" count) = 0
++                    return: 1
++                if: count = 2U && Memory\left_right_count\compare(bytes "os" count) = 0
++                    return: 1
++                if: count = 2U && Memory\left_right_count\compare(bytes ":=" count) = 0
++                    return: 1
++                if: count = 6U && Memory\left_right_count\compare(bytes "throws" count) = 0
++                    return: 1
++                if: count = 5U && Memory\left_right_count\compare(bytes "throw" count) = 0
++                    return: 1
++                if: count = 5U && Memory\left_right_count\compare(bytes "catch" count) = 0
++                    return: 1
++                return: 0
++        ---
++        words_015:
++            name :@KernelLmx
++            return: int
++            # the words of "cast sizeof": one line per word under its length; a word of the same length is one more line
++            among:
++                if: name = 0
++                    return: 0
++                count :size_t length(name)
++                bytes :@char (cast: (@char) name\storage)
++                if: count = 4U && Memory\left_right_count\compare(bytes "cast" count) = 0
++                    return: 1
++                if: count = 6U && Memory\left_right_count\compare(bytes "sizeof" count) = 0
++                    return: 1
++                return: 0
++        ---
++        words_016:
++            name :@KernelLmx
++            return: int
++            # the words of "break continue return until end else": one line per word under its length; a word of the same length is one more line
++            among:
++                if: name = 0
++                    return: 0
++                count :size_t length(name)
++                bytes :@char (cast: (@char) name\storage)
++                if: count = 5U && Memory\left_right_count\compare(bytes "break" count) = 0
++                    return: 1
++                if: count = 8U && Memory\left_right_count\compare(bytes "continue" count) = 0
++                    return: 1
++                if: count = 6U && Memory\left_right_count\compare(bytes "return" count) = 0
++                    return: 1
++                if: count = 5U && Memory\left_right_count\compare(bytes "until" count) = 0
++                    return: 1
++                if: count = 3U && Memory\left_right_count\compare(bytes "end" count) = 0
++                    return: 1
++                if: count = 4U && Memory\left_right_count\compare(bytes "else" count) = 0
++                    return: 1
++                return: 0
++        ---
++        words_017:
++            name :@KernelLmx
++            return: int
++            # the words of "if else while break continue throws throw catch": one line per word under its length; a word of the same length is one more line
++            among:
++                if: name = 0
++                    return: 0
++                count :size_t length(name)
++                bytes :@char (cast: (@char) name\storage)
++                if: count = 2U && Memory\left_right_count\compare(bytes "if" count) = 0
++                    return: 1
++                if: count = 4U && Memory\left_right_count\compare(bytes "else" count) = 0
++                    return: 1
++                if: count = 5U && Memory\left_right_count\compare(bytes "while" count) = 0
++                    return: 1
++                if: count = 5U && Memory\left_right_count\compare(bytes "break" count) = 0
++                    return: 1
++                if: count = 8U && Memory\left_right_count\compare(bytes "continue" count) = 0
++                    return: 1
++                if: count = 6U && Memory\left_right_count\compare(bytes "throws" count) = 0
++                    return: 1
++                if: count = 5U && Memory\left_right_count\compare(bytes "throw" count) = 0
++                    return: 1
++                if: count = 5U && Memory\left_right_count\compare(bytes "catch" count) = 0
++                    return: 1
++                return: 0
++        ---
++        words_018:
++            name :@KernelLmx
++            return: int
++            # the words of "return if else while break continue throws throw catch": one line per word under its length; a word of the same length is one more line
++            among:
++                if: name = 0
++                    return: 0
++                count :size_t length(name)
++                bytes :@char (cast: (@char) name\storage)
++                if: count = 6U && Memory\left_right_count\compare(bytes "return" count) = 0
++                    return: 1
++                if: count = 2U && Memory\left_right_count\compare(bytes "if" count) = 0
++                    return: 1
++                if: count = 4U && Memory\left_right_count\compare(bytes "else" count) = 0
++                    return: 1
++                if: count = 5U && Memory\left_right_count\compare(bytes "while" count) = 0
++                    return: 1
++                if: count = 5U && Memory\left_right_count\compare(bytes "break" count) = 0
++                    return: 1
++                if: count = 8U && Memory\left_right_count\compare(bytes "continue" count) = 0
++                    return: 1
++                if: count = 6U && Memory\left_right_count\compare(bytes "throws" count) = 0
++                    return: 1
++                if: count = 5U && Memory\left_right_count\compare(bytes "throw" count) = 0
++                    return: 1
++                if: count = 5U && Memory\left_right_count\compare(bytes "catch" count) = 0
++                    return: 1
++                return: 0
++        ---
++        words_019:
++            name :@KernelLmx
++            return: int
++            # the words of "++ --": one line per word under its length; a word of the same length is one more line
++            among:
++                if: name = 0
++                    return: 0
++                count :size_t length(name)
++                bytes :@char (cast: (@char) name\storage)
++                if: count = 2U && Memory\left_right_count\compare(bytes "++" count) = 0
++                    return: 1
++                if: count = 2U && Memory\left_right_count\compare(bytes "--" count) = 0
++                    return: 1
++                return: 0
++        ---
++        words_020:
++            name :@KernelLmx
++            return: int
++            # the words of "0": one line per word under its length; a word of the same length is one more line
++            among:
++                if: name = 0
++                    return: 0
++                count :size_t length(name)
++                bytes :@char (cast: (@char) name\storage)
++                if: count = 1U && Memory\left_right_count\compare(bytes "0" count) = 0
++                    return: 1
++                return: 0
++        ---
++        words_021:
++            name :@KernelLmx
++            return: int
++            # the words of "end include import os": one line per word under its length; a word of the same length is one more line
++            among:
++                if: name = 0
++                    return: 0
++                count :size_t length(name)
++                bytes :@char (cast: (@char) name\storage)
++                if: count = 3U && Memory\left_right_count\compare(bytes "end" count) = 0
++                    return: 1
++                if: count = 7U && Memory\left_right_count\compare(bytes "include" count) = 0
++                    return: 1
++                if: count = 6U && Memory\left_right_count\compare(bytes "import" count) = 0
++                    return: 1
++                if: count = 2U && Memory\left_right_count\compare(bytes "os" count) = 0
++                    return: 1
++                return: 0
++        ---
++        words_022:
++            name :@KernelLmx
++            return: int
++            # the words of "length parent storage": one line per word under its length; a word of the same length is one more line
++            among:
++                if: name = 0
++                    return: 0
++                count :size_t length(name)
++                bytes :@char (cast: (@char) name\storage)
++                if: count = 6U && Memory\left_right_count\compare(bytes "length" count) = 0
++                    return: 1
++                if: count = 6U && Memory\left_right_count\compare(bytes "parent" count) = 0
++                    return: 1
++                if: count = 7U && Memory\left_right_count\compare(bytes "storage" count) = 0
++                    return: 1
++                return: 0
++        ---
++        words_023:
++            name :@KernelLmx
++            return: int
++            # the words of "true false null NULL 0": one line per word under its length; a word of the same length is one more line
++            among:
++                if: name = 0
++                    return: 0
++                count :size_t length(name)
++                bytes :@char (cast: (@char) name\storage)
++                if: count = 4U && Memory\left_right_count\compare(bytes "true" count) = 0
++                    return: 1
++                if: count = 5U && Memory\left_right_count\compare(bytes "false" count) = 0
++                    return: 1
++                if: count = 4U && Memory\left_right_count\compare(bytes "null" count) = 0
++                    return: 1
++                if: count = 4U && Memory\left_right_count\compare(bytes "NULL" count) = 0
++                    return: 1
++                if: count = 1U && Memory\left_right_count\compare(bytes "0" count) = 0
++                    return: 1
++                return: 0
++        ---
++        words_024:
++            name :@KernelLmx
++            return: int
++            # the words of "sizeof type sys.alignof satisfies": one line per word under its length; a word of the same length is one more line
++            among:
++                if: name = 0
++                    return: 0
++                count :size_t length(name)
++                bytes :@char (cast: (@char) name\storage)
++                if: count = 6U && Memory\left_right_count\compare(bytes "sizeof" count) = 0
++                    return: 1
++                if: count = 4U && Memory\left_right_count\compare(bytes "type" count) = 0
++                    return: 1
++                if: count = 11U && Memory\left_right_count\compare(bytes "sys.alignof" count) = 0
++                    return: 1
++                if: count = 9U && Memory\left_right_count\compare(bytes "satisfies" count) = 0
++                    return: 1
++                return: 0
++        ---
++        words_025:
++            name :@KernelLmx
++            return: int
++            # the words of "@": one line per word under its length; a word of the same length is one more line
++            among:
++                if: name = 0
++                    return: 0
++                count :size_t length(name)
++                bytes :@char (cast: (@char) name\storage)
++                if: count = 1U && Memory\left_right_count\compare(bytes "@" count) = 0
++                    return: 1
++                return: 0
++        ---
++        words_026:
++            name :@KernelLmx
++            return: int
++            # the words of "catch": one line per word under its length; a word of the same length is one more line
++            among:
++                if: name = 0
++                    return: 0
++                count :size_t length(name)
++                bytes :@char (cast: (@char) name\storage)
++                if: count = 5U && Memory\left_right_count\compare(bytes "catch" count) = 0
++                    return: 1
++                return: 0
++        ---
++        words_027:
++            name :@KernelLmx
++            return: int
++            # the words of "undelivered unanswered": one line per word under its length; a word of the same length is one more line
++            among:
++                if: name = 0
++                    return: 0
++                count :size_t length(name)
++                bytes :@char (cast: (@char) name\storage)
++                if: count = 11U && Memory\left_right_count\compare(bytes "undelivered" count) = 0
++                    return: 1
++                if: count = 10U && Memory\left_right_count\compare(bytes "unanswered" count) = 0
++                    return: 1
++                return: 0
++        ---
++        words_028:
++            name :@KernelLmx
++            return: int
++            # the words of "include end import os layout tls prototype ::": one line per word under its length; a word of the same length is one more line
++            among:
++                if: name = 0
++                    return: 0
++                count :size_t length(name)
++                bytes :@char (cast: (@char) name\storage)
++                if: count = 7U && Memory\left_right_count\compare(bytes "include" count) = 0
++                    return: 1
++                if: count = 3U && Memory\left_right_count\compare(bytes "end" count) = 0
++                    return: 1
++                if: count = 6U && Memory\left_right_count\compare(bytes "import" count) = 0
++                    return: 1
++                if: count = 2U && Memory\left_right_count\compare(bytes "os" count) = 0
++                    return: 1
++                if: count = 6U && Memory\left_right_count\compare(bytes "layout" count) = 0
++                    return: 1
++                if: count = 3U && Memory\left_right_count\compare(bytes "tls" count) = 0
++                    return: 1
++                if: count = 9U && Memory\left_right_count\compare(bytes "prototype" count) = 0
++                    return: 1
++                if: count = 2U && Memory\left_right_count\compare(bytes "::" count) = 0
++                    return: 1
++                return: 0
++        ---
++        words_029:
++            name :@KernelLmx
++            return: int
++            # the words of "if else while until case return": one line per word under its length; a word of the same length is one more line
++            among:
++                if: name = 0
++                    return: 0
++                count :size_t length(name)
++                bytes :@char (cast: (@char) name\storage)
++                if: count = 2U && Memory\left_right_count\compare(bytes "if" count) = 0
++                    return: 1
++                if: count = 4U && Memory\left_right_count\compare(bytes "else" count) = 0
++                    return: 1
++                if: count = 5U && Memory\left_right_count\compare(bytes "while" count) = 0
++                    return: 1
++                if: count = 5U && Memory\left_right_count\compare(bytes "until" count) = 0
++                    return: 1
++                if: count = 4U && Memory\left_right_count\compare(bytes "case" count) = 0
++                    return: 1
++                if: count = 6U && Memory\left_right_count\compare(bytes "return" count) = 0
++                    return: 1
++                return: 0
++        ---
++        words_030:
++            name :@KernelLmx
++            return: int
++            # the words of "if else while until case": one line per word under its length; a word of the same length is one more line
++            among:
++                if: name = 0
++                    return: 0
++                count :size_t length(name)
++                bytes :@char (cast: (@char) name\storage)
++                if: count = 2U && Memory\left_right_count\compare(bytes "if" count) = 0
++                    return: 1
++                if: count = 4U && Memory\left_right_count\compare(bytes "else" count) = 0
++                    return: 1
++                if: count = 5U && Memory\left_right_count\compare(bytes "while" count) = 0
++                    return: 1
++                if: count = 5U && Memory\left_right_count\compare(bytes "until" count) = 0
++                    return: 1
++                if: count = 4U && Memory\left_right_count\compare(bytes "case" count) = 0
++                    return: 1
++                return: 0
++        ---
++        words_031:
++            name :@KernelLmx
++            return: int
++            # the words of "\\": one line per word under its length; a word of the same length is one more line
++            among:
++                if: name = 0
++                    return: 0
++                count :size_t length(name)
++                bytes :@char (cast: (@char) name\storage)
++                if: count = 1U && Memory\left_right_count\compare(bytes "\\" count) = 0
++                    return: 1
++                return: 0
++        ---
++        words_032:
++            name :@KernelLmx
++            return: int
++            # the words of "Thread Message": one line per word under its length; a word of the same length is one more line
++            among:
++                if: name = 0
++                    return: 0
++                count :size_t length(name)
++                bytes :@char (cast: (@char) name\storage)
++                if: count = 6U && Memory\left_right_count\compare(bytes "Thread" count) = 0
++                    return: 1
++                if: count = 7U && Memory\left_right_count\compare(bytes "Message" count) = 0
++                    return: 1
++                return: 0
++        ---
++        words_033:
++            name :@KernelLmx
++            return: int
++            # the words of "return if while else break continue until include end import os true false null NULL sys c py const required immutable independent dynamic context uninit lmx": one line per word under its length; a word of the same length is one more line
++            among:
++                if: name = 0
++                    return: 0
++                count :size_t length(name)
++                bytes :@char (cast: (@char) name\storage)
++                if: count = 6U && Memory\left_right_count\compare(bytes "return" count) = 0
++                    return: 1
++                if: count = 2U && Memory\left_right_count\compare(bytes "if" count) = 0
++                    return: 1
++                if: count = 5U && Memory\left_right_count\compare(bytes "while" count) = 0
++                    return: 1
++                if: count = 4U && Memory\left_right_count\compare(bytes "else" count) = 0
++                    return: 1
++                if: count = 5U && Memory\left_right_count\compare(bytes "break" count) = 0
++                    return: 1
++                if: count = 8U && Memory\left_right_count\compare(bytes "continue" count) = 0
++                    return: 1
++                if: count = 5U && Memory\left_right_count\compare(bytes "until" count) = 0
++                    return: 1
++                if: count = 7U && Memory\left_right_count\compare(bytes "include" count) = 0
++                    return: 1
++                if: count = 3U && Memory\left_right_count\compare(bytes "end" count) = 0
++                    return: 1
++                if: count = 6U && Memory\left_right_count\compare(bytes "import" count) = 0
++                    return: 1
++                if: count = 2U && Memory\left_right_count\compare(bytes "os" count) = 0
++                    return: 1
++                if: count = 4U && Memory\left_right_count\compare(bytes "true" count) = 0
++                    return: 1
++                if: count = 5U && Memory\left_right_count\compare(bytes "false" count) = 0
++                    return: 1
++                if: count = 4U && Memory\left_right_count\compare(bytes "null" count) = 0
++                    return: 1
++                if: count = 4U && Memory\left_right_count\compare(bytes "NULL" count) = 0
++                    return: 1
++                if: count = 3U && Memory\left_right_count\compare(bytes "sys" count) = 0
++                    return: 1
++                if: count = 1U && Memory\left_right_count\compare(bytes "c" count) = 0
++                    return: 1
++                if: count = 2U && Memory\left_right_count\compare(bytes "py" count) = 0
++                    return: 1
++                if: count = 5U && Memory\left_right_count\compare(bytes "const" count) = 0
++                    return: 1
++                if: count = 8U && Memory\left_right_count\compare(bytes "required" count) = 0
++                    return: 1
++                if: count = 9U && Memory\left_right_count\compare(bytes "immutable" count) = 0
++                    return: 1
++                if: count = 11U && Memory\left_right_count\compare(bytes "independent" count) = 0
++                    return: 1
++                if: count = 7U && Memory\left_right_count\compare(bytes "dynamic" count) = 0
++                    return: 1
++                if: count = 7U && Memory\left_right_count\compare(bytes "context" count) = 0
++                    return: 1
++                if: count = 6U && Memory\left_right_count\compare(bytes "uninit" count) = 0
++                    return: 1
++                if: count = 3U && Memory\left_right_count\compare(bytes "lmx" count) = 0
++                    return: 1
++                return: 0
++        ---
++        words_034:
++            name :@KernelLmx
++            return: int
++            # the words of "void bool char schar uchar short ushort int uint long ulong longlong ulonglong float double ldouble size_t ptrdiff_t intptr_t uintptr_t wchar_t int8_t uint8_t int16_t uint16_t int32_t uint32_t int64_t uint64_t byte sbyte ssize_t lmx": one line per word under its length; a word of the same length is one more line
++            among:
++                if: name = 0
++                    return: 0
++                count :size_t length(name)
++                bytes :@char (cast: (@char) name\storage)
++                if: count = 4U && Memory\left_right_count\compare(bytes "void" count) = 0
++                    return: 1
++                if: count = 4U && Memory\left_right_count\compare(bytes "bool" count) = 0
++                    return: 1
++                if: count = 4U && Memory\left_right_count\compare(bytes "char" count) = 0
++                    return: 1
++                if: count = 5U && Memory\left_right_count\compare(bytes "schar" count) = 0
++                    return: 1
++                if: count = 5U && Memory\left_right_count\compare(bytes "uchar" count) = 0
++                    return: 1
++                if: count = 5U && Memory\left_right_count\compare(bytes "short" count) = 0
++                    return: 1
++                if: count = 6U && Memory\left_right_count\compare(bytes "ushort" count) = 0
++                    return: 1
++                if: count = 3U && Memory\left_right_count\compare(bytes "int" count) = 0
++                    return: 1
++                if: count = 4U && Memory\left_right_count\compare(bytes "uint" count) = 0
++                    return: 1
++                if: count = 4U && Memory\left_right_count\compare(bytes "long" count) = 0
++                    return: 1
++                if: count = 5U && Memory\left_right_count\compare(bytes "ulong" count) = 0
++                    return: 1
++                if: count = 8U && Memory\left_right_count\compare(bytes "longlong" count) = 0
++                    return: 1
++                if: count = 9U && Memory\left_right_count\compare(bytes "ulonglong" count) = 0
++                    return: 1
++                if: count = 5U && Memory\left_right_count\compare(bytes "float" count) = 0
++                    return: 1
++                if: count = 6U && Memory\left_right_count\compare(bytes "double" count) = 0
++                    return: 1
++                if: count = 7U && Memory\left_right_count\compare(bytes "ldouble" count) = 0
++                    return: 1
++                if: count = 6U && Memory\left_right_count\compare(bytes "size_t" count) = 0
++                    return: 1
++                if: count = 9U && Memory\left_right_count\compare(bytes "ptrdiff_t" count) = 0
++                    return: 1
++                if: count = 8U && Memory\left_right_count\compare(bytes "intptr_t" count) = 0
++                    return: 1
++                if: count = 9U && Memory\left_right_count\compare(bytes "uintptr_t" count) = 0
++                    return: 1
++                if: count = 7U && Memory\left_right_count\compare(bytes "wchar_t" count) = 0
++                    return: 1
++                if: count = 6U && Memory\left_right_count\compare(bytes "int8_t" count) = 0
++                    return: 1
++                if: count = 7U && Memory\left_right_count\compare(bytes "uint8_t" count) = 0
++                    return: 1
++                if: count = 7U && Memory\left_right_count\compare(bytes "int16_t" count) = 0
++                    return: 1
++                if: count = 8U && Memory\left_right_count\compare(bytes "uint16_t" count) = 0
++                    return: 1
++                if: count = 7U && Memory\left_right_count\compare(bytes "int32_t" count) = 0
++                    return: 1
++                if: count = 8U && Memory\left_right_count\compare(bytes "uint32_t" count) = 0
++                    return: 1
++                if: count = 7U && Memory\left_right_count\compare(bytes "int64_t" count) = 0
++                    return: 1
++                if: count = 8U && Memory\left_right_count\compare(bytes "uint64_t" count) = 0
++                    return: 1
++                if: count = 4U && Memory\left_right_count\compare(bytes "byte" count) = 0
++                    return: 1
++                if: count = 5U && Memory\left_right_count\compare(bytes "sbyte" count) = 0
++                    return: 1
++                if: count = 7U && Memory\left_right_count\compare(bytes "ssize_t" count) = 0
++                    return: 1
++                if: count = 3U && Memory\left_right_count\compare(bytes "lmx" count) = 0
++                    return: 1
++                return: 0
++        ---
++        words_035:
++            name :@KernelLmx
++            return: int
++            # the words of "const context required immutable independent uninit": one line per word under its length; a word of the same length is one more line
++            among:
++                if: name = 0
++                    return: 0
++                count :size_t length(name)
++                bytes :@char (cast: (@char) name\storage)
++                if: count = 5U && Memory\left_right_count\compare(bytes "const" count) = 0
++                    return: 1
++                if: count = 7U && Memory\left_right_count\compare(bytes "context" count) = 0
++                    return: 1
++                if: count = 8U && Memory\left_right_count\compare(bytes "required" count) = 0
++                    return: 1
++                if: count = 9U && Memory\left_right_count\compare(bytes "immutable" count) = 0
++                    return: 1
++                if: count = 11U && Memory\left_right_count\compare(bytes "independent" count) = 0
++                    return: 1
++                if: count = 6U && Memory\left_right_count\compare(bytes "uninit" count) = 0
++                    return: 1
++                return: 0
++        ---
++        words_036:
++            name :@KernelLmx
++            return: int
++            # the words of "return if while else break continue until include end import os throws throw catch": one line per word under its length; a word of the same length is one more line
++            among:
++                if: name = 0
++                    return: 0
++                count :size_t length(name)
++                bytes :@char (cast: (@char) name\storage)
++                if: count = 6U && Memory\left_right_count\compare(bytes "return" count) = 0
++                    return: 1
++                if: count = 2U && Memory\left_right_count\compare(bytes "if" count) = 0
++                    return: 1
++                if: count = 5U && Memory\left_right_count\compare(bytes "while" count) = 0
++                    return: 1
++                if: count = 4U && Memory\left_right_count\compare(bytes "else" count) = 0
++                    return: 1
++                if: count = 5U && Memory\left_right_count\compare(bytes "break" count) = 0
++                    return: 1
++                if: count = 8U && Memory\left_right_count\compare(bytes "continue" count) = 0
++                    return: 1
++                if: count = 5U && Memory\left_right_count\compare(bytes "until" count) = 0
++                    return: 1
++                if: count = 7U && Memory\left_right_count\compare(bytes "include" count) = 0
++                    return: 1
++                if: count = 3U && Memory\left_right_count\compare(bytes "end" count) = 0
++                    return: 1
++                if: count = 6U && Memory\left_right_count\compare(bytes "import" count) = 0
++                    return: 1
++                if: count = 2U && Memory\left_right_count\compare(bytes "os" count) = 0
++                    return: 1
++                if: count = 6U && Memory\left_right_count\compare(bytes "throws" count) = 0
++                    return: 1
++                if: count = 5U && Memory\left_right_count\compare(bytes "throw" count) = 0
++                    return: 1
++                if: count = 5U && Memory\left_right_count\compare(bytes "catch" count) = 0
++                    return: 1
++                return: 0
++        ---
++        words_037:
++            name :@KernelLmx
++            return: int
++            # the words of "return": one line per word under its length; a word of the same length is one more line
++            among:
++                if: name = 0
++                    return: 0
++                count :size_t length(name)
++                bytes :@char (cast: (@char) name\storage)
++                if: count = 6U && Memory\left_right_count\compare(bytes "return" count) = 0
++                    return: 1
++                return: 0
++        ---
++        words_038:
++            name :@KernelLmx
++            return: int
++            # the words of "break continue": one line per word under its length; a word of the same length is one more line
++            among:
++                if: name = 0
++                    return: 0
++                count :size_t length(name)
++                bytes :@char (cast: (@char) name\storage)
++                if: count = 5U && Memory\left_right_count\compare(bytes "break" count) = 0
++                    return: 1
++                if: count = 8U && Memory\left_right_count\compare(bytes "continue" count) = 0
++                    return: 1
++                return: 0
++        ---
++        words_039:
++            name :@KernelLmx
++            return: int
++            # the words of "continue": one line per word under its length; a word of the same length is one more line
++            among:
++                if: name = 0
++                    return: 0
++                count :size_t length(name)
++                bytes :@char (cast: (@char) name\storage)
++                if: count = 8U && Memory\left_right_count\compare(bytes "continue" count) = 0
++                    return: 1
++                return: 0
++        ---
++        words_040:
++            name :@KernelLmx
++            return: int
++            # the words of "break continue return": one line per word under its length; a word of the same length is one more line
++            among:
++                if: name = 0
++                    return: 0
++                count :size_t length(name)
++                bytes :@char (cast: (@char) name\storage)
++                if: count = 5U && Memory\left_right_count\compare(bytes "break" count) = 0
++                    return: 1
++                if: count = 8U && Memory\left_right_count\compare(bytes "continue" count) = 0
++                    return: 1
++                if: count = 6U && Memory\left_right_count\compare(bytes "return" count) = 0
++                    return: 1
++                return: 0
++        ---
++        words_041:
++            name :@KernelLmx
++            return: int
++            # the words of "required": one line per word under its length; a word of the same length is one more line
++            among:
++                if: name = 0
++                    return: 0
++                count :size_t length(name)
++                bytes :@char (cast: (@char) name\storage)
++                if: count = 8U && Memory\left_right_count\compare(bytes "required" count) = 0
++                    return: 1
++                return: 0
++        ---
++        words_042:
++            name :@KernelLmx
++            return: int
++            # the words of "throw": one line per word under its length; a word of the same length is one more line
++            among:
++                if: name = 0
++                    return: 0
++                count :size_t length(name)
++                bytes :@char (cast: (@char) name\storage)
++                if: count = 5U && Memory\left_right_count\compare(bytes "throw" count) = 0
++                    return: 1
++                return: 0
++        ---
++        words_043:
++            name :@KernelLmx
++            return: int
++            # the words of "throws": one line per word under its length; a word of the same length is one more line
++            among:
++                if: name = 0
++                    return: 0
++                count :size_t length(name)
++                bytes :@char (cast: (@char) name\storage)
++                if: count = 6U && Memory\left_right_count\compare(bytes "throws" count) = 0
++                    return: 1
++                return: 0
++        ---
++        words_044:
++            name :@KernelLmx
++            return: int
++            # the words of "post": one line per word under its length; a word of the same length is one more line
++            among:
++                if: name = 0
++                    return: 0
++                count :size_t length(name)
++                bytes :@char (cast: (@char) name\storage)
++                if: count = 4U && Memory\left_right_count\compare(bytes "post" count) = 0
++                    return: 1
++                return: 0
++        ---
++        words_045:
++            name :@KernelLmx
++            return: int
++            # the words of "ask answer timeout undelivered unanswered catch": one line per word under its length; a word of the same length is one more line
++            among:
++                if: name = 0
++                    return: 0
++                count :size_t length(name)
++                bytes :@char (cast: (@char) name\storage)
++                if: count = 3U && Memory\left_right_count\compare(bytes "ask" count) = 0
++                    return: 1
++                if: count = 6U && Memory\left_right_count\compare(bytes "answer" count) = 0
++                    return: 1
++                if: count = 7U && Memory\left_right_count\compare(bytes "timeout" count) = 0
++                    return: 1
++                if: count = 11U && Memory\left_right_count\compare(bytes "undelivered" count) = 0
++                    return: 1
++                if: count = 10U && Memory\left_right_count\compare(bytes "unanswered" count) = 0
++                    return: 1
++                if: count = 5U && Memory\left_right_count\compare(bytes "catch" count) = 0
++                    return: 1
++                return: 0
++        ---
++        words_046:
++            name :@KernelLmx
++            return: int
++            # the words of "include end import os": one line per word under its length; a word of the same length is one more line
++            among:
++                if: name = 0
++                    return: 0
++                count :size_t length(name)
++                bytes :@char (cast: (@char) name\storage)
++                if: count = 7U && Memory\left_right_count\compare(bytes "include" count) = 0
++                    return: 1
++                if: count = 3U && Memory\left_right_count\compare(bytes "end" count) = 0
++                    return: 1
++                if: count = 6U && Memory\left_right_count\compare(bytes "import" count) = 0
++                    return: 1
++                if: count = 2U && Memory\left_right_count\compare(bytes "os" count) = 0
++                    return: 1
++                return: 0
++        ---
++        words_047:
++            name :@KernelLmx
++            return: int
++            # the words of "layout tls prototype": one line per word under its length; a word of the same length is one more line
++            among:
++                if: name = 0
++                    return: 0
++                count :size_t length(name)
++                bytes :@char (cast: (@char) name\storage)
++                if: count = 6U && Memory\left_right_count\compare(bytes "layout" count) = 0
++                    return: 1
++                if: count = 3U && Memory\left_right_count\compare(bytes "tls" count) = 0
++                    return: 1
++                if: count = 9U && Memory\left_right_count\compare(bytes "prototype" count) = 0
++                    return: 1
++                return: 0
++        ---
++        words_048:
++            name :@KernelLmx
++            return: int
++            # the words of "sys.c": one line per word under its length; a word of the same length is one more line
++            among:
++                if: name = 0
++                    return: 0
++                count :size_t length(name)
++                bytes :@char (cast: (@char) name\storage)
++                if: count = 5U && Memory\left_right_count\compare(bytes "sys.c" count) = 0
++                    return: 1
++                return: 0
++        ---
++        words_049:
++            name :@KernelLmx
++            return: int
++            # the words of "const": one line per word under its length; a word of the same length is one more line
++            among:
++                if: name = 0
++                    return: 0
++                count :size_t length(name)
++                bytes :@char (cast: (@char) name\storage)
++                if: count = 5U && Memory\left_right_count\compare(bytes "const" count) = 0
++                    return: 1
++                return: 0
++        ---
++        words_050:
++            name :@KernelLmx
++            return: int
++            # the words of "++ -- var++ var-- ++var --var := += -= *= /= %= &= |= ^= <<= >>=": one line per word under its length; a word of the same length is one more line
++            among:
++                if: name = 0
++                    return: 0
++                count :size_t length(name)
++                bytes :@char (cast: (@char) name\storage)
++                if: count = 2U && Memory\left_right_count\compare(bytes "++" count) = 0
++                    return: 1
++                if: count = 2U && Memory\left_right_count\compare(bytes "--" count) = 0
++                    return: 1
++                if: count = 5U && Memory\left_right_count\compare(bytes "var++" count) = 0
++                    return: 1
++                if: count = 5U && Memory\left_right_count\compare(bytes "var--" count) = 0
++                    return: 1
++                if: count = 5U && Memory\left_right_count\compare(bytes "++var" count) = 0
++                    return: 1
++                if: count = 5U && Memory\left_right_count\compare(bytes "--var" count) = 0
++                    return: 1
++                if: count = 2U && Memory\left_right_count\compare(bytes ":=" count) = 0
++                    return: 1
++                if: count = 2U && Memory\left_right_count\compare(bytes "+=" count) = 0
++                    return: 1
++                if: count = 2U && Memory\left_right_count\compare(bytes "-=" count) = 0
++                    return: 1
++                if: count = 2U && Memory\left_right_count\compare(bytes "*=" count) = 0
++                    return: 1
++                if: count = 2U && Memory\left_right_count\compare(bytes "/=" count) = 0
++                    return: 1
++                if: count = 2U && Memory\left_right_count\compare(bytes "%=" count) = 0
++                    return: 1
++                if: count = 2U && Memory\left_right_count\compare(bytes "&=" count) = 0
++                    return: 1
++                if: count = 2U && Memory\left_right_count\compare(bytes "|=" count) = 0
++                    return: 1
++                if: count = 2U && Memory\left_right_count\compare(bytes "^=" count) = 0
++                    return: 1
++                if: count = 3U && Memory\left_right_count\compare(bytes "<<=" count) = 0
++                    return: 1
++                if: count = 3U && Memory\left_right_count\compare(bytes ">>=" count) = 0
++                    return: 1
++                return: 0
++        ---
++        words_051:
++            name :@KernelLmx
++            return: int
++            # the words of "+ -": one line per word under its length; a word of the same length is one more line
++            among:
++                if: name = 0
++                    return: 0
++                count :size_t length(name)
++                bytes :@char (cast: (@char) name\storage)
++                if: count = 1U && Memory\left_right_count\compare(bytes "+" count) = 0
++                    return: 1
++                if: count = 1U && Memory\left_right_count\compare(bytes "-" count) = 0
++                    return: 1
++                return: 0
++        ---
++        words_052:
++            name :@KernelLmx
++            return: int
++            # the words of "var[]": one line per word under its length; a word of the same length is one more line
++            among:
++                if: name = 0
++                    return: 0
++                count :size_t length(name)
++                bytes :@char (cast: (@char) name\storage)
++                if: count = 5U && Memory\left_right_count\compare(bytes "var[]" count) = 0
++                    return: 1
++                return: 0
++        ---
++        words_053:
++            name :@KernelLmx
++            return: int
++            # the words of "return break continue": one line per word under its length; a word of the same length is one more line
++            among:
++                if: name = 0
++                    return: 0
++                count :size_t length(name)
++                bytes :@char (cast: (@char) name\storage)
++                if: count = 6U && Memory\left_right_count\compare(bytes "return" count) = 0
++                    return: 1
++                if: count = 5U && Memory\left_right_count\compare(bytes "break" count) = 0
++                    return: 1
++                if: count = 8U && Memory\left_right_count\compare(bytes "continue" count) = 0
++                    return: 1
++                return: 0
++        ---
++        words_054:
++            name :@KernelLmx
++            return: int
++            # the words of "return if while throw": one line per word under its length; a word of the same length is one more line
++            among:
++                if: name = 0
++                    return: 0
++                count :size_t length(name)
++                bytes :@char (cast: (@char) name\storage)
++                if: count = 6U && Memory\left_right_count\compare(bytes "return" count) = 0
++                    return: 1
++                if: count = 2U && Memory\left_right_count\compare(bytes "if" count) = 0
++                    return: 1
++                if: count = 5U && Memory\left_right_count\compare(bytes "while" count) = 0
++                    return: 1
++                if: count = 5U && Memory\left_right_count\compare(bytes "throw" count) = 0
++                    return: 1
++                return: 0
++        ---
++        words_055:
++            name :@KernelLmx
++            return: int
++            # the words of "sizeof length sys.alignof": one line per word under its length; a word of the same length is one more line
++            among:
++                if: name = 0
++                    return: 0
++                count :size_t length(name)
++                bytes :@char (cast: (@char) name\storage)
++                if: count = 6U && Memory\left_right_count\compare(bytes "sizeof" count) = 0
++                    return: 1
++                if: count = 6U && Memory\left_right_count\compare(bytes "length" count) = 0
++                    return: 1
++                if: count = 11U && Memory\left_right_count\compare(bytes "sys.alignof" count) = 0
++                    return: 1
++                return: 0
++        ---
++        words_056:
++            name :@KernelLmx
++            return: int
++            # the words of "parent": one line per word under its length; a word of the same length is one more line
++            among:
++                if: name = 0
++                    return: 0
++                count :size_t length(name)
++                bytes :@char (cast: (@char) name\storage)
++                if: count = 6U && Memory\left_right_count\compare(bytes "parent" count) = 0
++                    return: 1
++                return: 0
++        ---
++        words_057:
++            name :@KernelLmx
++            return: int
++            # the words of "type": one line per word under its length; a word of the same length is one more line
++            among:
++                if: name = 0
++                    return: 0
++                count :size_t length(name)
++                bytes :@char (cast: (@char) name\storage)
++                if: count = 4U && Memory\left_right_count\compare(bytes "type" count) = 0
++                    return: 1
++                return: 0
++        ---
++        words_058:
++            name :@KernelLmx
++            return: int
++            # the words of "linear": one line per word under its length; a word of the same length is one more line
++            among:
++                if: name = 0
++                    return: 0
++                count :size_t length(name)
++                bytes :@char (cast: (@char) name\storage)
++                if: count = 6U && Memory\left_right_count\compare(bytes "linear" count) = 0
++                    return: 1
++                return: 0
++        ---
++        words_059:
++            name :@KernelLmx
++            return: int
++            # the words of "cast": one line per word under its length; a word of the same length is one more line
++            among:
++                if: name = 0
++                    return: 0
++                count :size_t length(name)
++                bytes :@char (cast: (@char) name\storage)
++                if: count = 4U && Memory\left_right_count\compare(bytes "cast" count) = 0
++                    return: 1
++                return: 0
++        ---
++        words_060:
++            name :@KernelLmx
++            return: int
++            # the words of "zero": one line per word under its length; a word of the same length is one more line
++            among:
++                if: name = 0
++                    return: 0
++                count :size_t length(name)
++                bytes :@char (cast: (@char) name\storage)
++                if: count = 4U && Memory\left_right_count\compare(bytes "zero" count) = 0
++                    return: 1
++                return: 0
++        ---
++        words_061:
++            name :@KernelLmx
++            return: int
++            # the words of "= !=": one line per word under its length; a word of the same length is one more line
++            among:
++                if: name = 0
++                    return: 0
++                count :size_t length(name)
++                bytes :@char (cast: (@char) name\storage)
++                if: count = 1U && Memory\left_right_count\compare(bytes "=" count) = 0
++                    return: 1
++                if: count = 2U && Memory\left_right_count\compare(bytes "!=" count) = 0
++                    return: 1
++                return: 0
++        ---
++        words_062:
++            name :@KernelLmx
++            return: int
++            # the words of "** **= :=": one line per word under its length; a word of the same length is one more line
++            among:
++                if: name = 0
++                    return: 0
++                count :size_t length(name)
++                bytes :@char (cast: (@char) name\storage)
++                if: count = 2U && Memory\left_right_count\compare(bytes "**" count) = 0
++                    return: 1
++                if: count = 3U && Memory\left_right_count\compare(bytes "**=" count) = 0
++                    return: 1
++                if: count = 2U && Memory\left_right_count\compare(bytes ":=" count) = 0
++                    return: 1
++                return: 0
++        ---
++        words_063:
++            name :@KernelLmx
++            return: int
++            # the words of ".: ::": one line per word under its length; a word of the same length is one more line
++            among:
++                if: name = 0
++                    return: 0
++                count :size_t length(name)
++                bytes :@char (cast: (@char) name\storage)
++                if: count = 2U && Memory\left_right_count\compare(bytes ".:" count) = 0
++                    return: 1
++                if: count = 2U && Memory\left_right_count\compare(bytes "::" count) = 0
++                    return: 1
++                return: 0
++        ---
++        words_064:
++            name :@KernelLmx
++            return: int
++            # the words of "while for until each": one line per word under its length; a word of the same length is one more line
++            among:
++                if: name = 0
++                    return: 0
++                count :size_t length(name)
++                bytes :@char (cast: (@char) name\storage)
++                if: count = 5U && Memory\left_right_count\compare(bytes "while" count) = 0
++                    return: 1
++                if: count = 3U && Memory\left_right_count\compare(bytes "for" count) = 0
++                    return: 1
++                if: count = 5U && Memory\left_right_count\compare(bytes "until" count) = 0
++                    return: 1
++                if: count = 4U && Memory\left_right_count\compare(bytes "each" count) = 0
++                    return: 1
++                return: 0
++        ---
++        words_065:
++            name :@KernelLmx
++            return: int
++            # the words of "break continue redo retry": one line per word under its length; a word of the same length is one more line
++            among:
++                if: name = 0
++                    return: 0
++                count :size_t length(name)
++                bytes :@char (cast: (@char) name\storage)
++                if: count = 5U && Memory\left_right_count\compare(bytes "break" count) = 0
++                    return: 1
++                if: count = 8U && Memory\left_right_count\compare(bytes "continue" count) = 0
++                    return: 1
++                if: count = 4U && Memory\left_right_count\compare(bytes "redo" count) = 0
++                    return: 1
++                if: count = 5U && Memory\left_right_count\compare(bytes "retry" count) = 0
++                    return: 1
++                return: 0
++        ---
++        words_066:
++            name :@KernelLmx
++            return: int
++            # the words of "redo retry": one line per word under its length; a word of the same length is one more line
++            among:
++                if: name = 0
++                    return: 0
++                count :size_t length(name)
++                bytes :@char (cast: (@char) name\storage)
++                if: count = 4U && Memory\left_right_count\compare(bytes "redo" count) = 0
++                    return: 1
++                if: count = 5U && Memory\left_right_count\compare(bytes "retry" count) = 0
++                    return: 1
++                return: 0
++        ---
++        words_067:
++            name :@KernelLmx
++            return: int
++            # the words of "if else while break continue until for each return throws throw catch post cast sizeof": one line per word under its length; a word of the same length is one more line
++            among:
++                if: name = 0
++                    return: 0
++                count :size_t length(name)
++                bytes :@char (cast: (@char) name\storage)
++                if: count = 2U && Memory\left_right_count\compare(bytes "if" count) = 0
++                    return: 1
++                if: count = 4U && Memory\left_right_count\compare(bytes "else" count) = 0
++                    return: 1
++                if: count = 5U && Memory\left_right_count\compare(bytes "while" count) = 0
++                    return: 1
++                if: count = 5U && Memory\left_right_count\compare(bytes "break" count) = 0
++                    return: 1
++                if: count = 8U && Memory\left_right_count\compare(bytes "continue" count) = 0
++                    return: 1
++                if: count = 5U && Memory\left_right_count\compare(bytes "until" count) = 0
++                    return: 1
++                if: count = 3U && Memory\left_right_count\compare(bytes "for" count) = 0
++                    return: 1
++                if: count = 4U && Memory\left_right_count\compare(bytes "each" count) = 0
++                    return: 1
++                if: count = 6U && Memory\left_right_count\compare(bytes "return" count) = 0
++                    return: 1
++                if: count = 6U && Memory\left_right_count\compare(bytes "throws" count) = 0
++                    return: 1
++                if: count = 5U && Memory\left_right_count\compare(bytes "throw" count) = 0
++                    return: 1
++                if: count = 5U && Memory\left_right_count\compare(bytes "catch" count) = 0
++                    return: 1
++                if: count = 4U && Memory\left_right_count\compare(bytes "post" count) = 0
++                    return: 1
++                if: count = 4U && Memory\left_right_count\compare(bytes "cast" count) = 0
++                    return: 1
++                if: count = 6U && Memory\left_right_count\compare(bytes "sizeof" count) = 0
++                    return: 1
++                return: 0
++        ---
++        words_068:
++            name :@KernelLmx
++            return: int
++            # the words of "layout sys tls prototype include import end os external Thread Message": one line per word under its length; a word of the same length is one more line
++            among:
++                if: name = 0
++                    return: 0
++                count :size_t length(name)
++                bytes :@char (cast: (@char) name\storage)
++                if: count = 6U && Memory\left_right_count\compare(bytes "layout" count) = 0
++                    return: 1
++                if: count = 3U && Memory\left_right_count\compare(bytes "sys" count) = 0
++                    return: 1
++                if: count = 3U && Memory\left_right_count\compare(bytes "tls" count) = 0
++                    return: 1
++                if: count = 9U && Memory\left_right_count\compare(bytes "prototype" count) = 0
++                    return: 1
++                if: count = 7U && Memory\left_right_count\compare(bytes "include" count) = 0
++                    return: 1
++                if: count = 6U && Memory\left_right_count\compare(bytes "import" count) = 0
++                    return: 1
++                if: count = 3U && Memory\left_right_count\compare(bytes "end" count) = 0
++                    return: 1
++                if: count = 2U && Memory\left_right_count\compare(bytes "os" count) = 0
++                    return: 1
++                if: count = 8U && Memory\left_right_count\compare(bytes "external" count) = 0
++                    return: 1
++                if: count = 6U && Memory\left_right_count\compare(bytes "Thread" count) = 0
++                    return: 1
++                if: count = 7U && Memory\left_right_count\compare(bytes "Message" count) = 0
++                    return: 1
++                return: 0
++        ---
++        words_069:
++            name :@KernelLmx
++            return: int
++            # the words of "if else while return break continue until include end throw catch": one line per word under its length; a word of the same length is one more line
++            among:
++                if: name = 0
++                    return: 0
++                count :size_t length(name)
++                bytes :@char (cast: (@char) name\storage)
++                if: count = 2U && Memory\left_right_count\compare(bytes "if" count) = 0
++                    return: 1
++                if: count = 4U && Memory\left_right_count\compare(bytes "else" count) = 0
++                    return: 1
++                if: count = 5U && Memory\left_right_count\compare(bytes "while" count) = 0
++                    return: 1
++                if: count = 6U && Memory\left_right_count\compare(bytes "return" count) = 0
++                    return: 1
++                if: count = 5U && Memory\left_right_count\compare(bytes "break" count) = 0
++                    return: 1
++                if: count = 8U && Memory\left_right_count\compare(bytes "continue" count) = 0
++                    return: 1
++                if: count = 5U && Memory\left_right_count\compare(bytes "until" count) = 0
++                    return: 1
++                if: count = 7U && Memory\left_right_count\compare(bytes "include" count) = 0
++                    return: 1
++                if: count = 3U && Memory\left_right_count\compare(bytes "end" count) = 0
++                    return: 1
++                if: count = 5U && Memory\left_right_count\compare(bytes "throw" count) = 0
++                    return: 1
++                if: count = 5U && Memory\left_right_count\compare(bytes "catch" count) = 0
++                    return: 1
++                return: 0
++        ---
++        words_070:
++            name :@KernelLmx
++            return: int
++            # the words of "layout sys tls prototype include import end os external": one line per word under its length; a word of the same length is one more line
++            among:
++                if: name = 0
++                    return: 0
++                count :size_t length(name)
++                bytes :@char (cast: (@char) name\storage)
++                if: count = 6U && Memory\left_right_count\compare(bytes "layout" count) = 0
++                    return: 1
++                if: count = 3U && Memory\left_right_count\compare(bytes "sys" count) = 0
++                    return: 1
++                if: count = 3U && Memory\left_right_count\compare(bytes "tls" count) = 0
++                    return: 1
++                if: count = 9U && Memory\left_right_count\compare(bytes "prototype" count) = 0
++                    return: 1
++                if: count = 7U && Memory\left_right_count\compare(bytes "include" count) = 0
++                    return: 1
++                if: count = 6U && Memory\left_right_count\compare(bytes "import" count) = 0
++                    return: 1
++                if: count = 3U && Memory\left_right_count\compare(bytes "end" count) = 0
++                    return: 1
++                if: count = 2U && Memory\left_right_count\compare(bytes "os" count) = 0
++                    return: 1
++                if: count = 8U && Memory\left_right_count\compare(bytes "external" count) = 0
++                    return: 1
++                return: 0
++        ---
++        words_071:
++            name :@KernelLmx
++            return: int
++            # the words of "if else while for until return break continue := throw catch": one line per word under its length; a word of the same length is one more line
++            among:
++                if: name = 0
++                    return: 0
++                count :size_t length(name)
++                bytes :@char (cast: (@char) name\storage)
++                if: count = 2U && Memory\left_right_count\compare(bytes "if" count) = 0
++                    return: 1
++                if: count = 4U && Memory\left_right_count\compare(bytes "else" count) = 0
++                    return: 1
++                if: count = 5U && Memory\left_right_count\compare(bytes "while" count) = 0
++                    return: 1
++                if: count = 3U && Memory\left_right_count\compare(bytes "for" count) = 0
++                    return: 1
++                if: count = 5U && Memory\left_right_count\compare(bytes "until" count) = 0
++                    return: 1
++                if: count = 6U && Memory\left_right_count\compare(bytes "return" count) = 0
++                    return: 1
++                if: count = 5U && Memory\left_right_count\compare(bytes "break" count) = 0
++                    return: 1
++                if: count = 8U && Memory\left_right_count\compare(bytes "continue" count) = 0
++                    return: 1
++                if: count = 2U && Memory\left_right_count\compare(bytes ":=" count) = 0
++                    return: 1
++                if: count = 5U && Memory\left_right_count\compare(bytes "throw" count) = 0
++                    return: 1
++                if: count = 5U && Memory\left_right_count\compare(bytes "catch" count) = 0
++                    return: 1
++                return: 0
++        ---
++        words_072:
++            name :@KernelLmx
++            return: int
++            # the words of "choose": one line per word under its length; a word of the same length is one more line
++            among:
++                if: name = 0
++                    return: 0
++                count :size_t length(name)
++                bytes :@char (cast: (@char) name\storage)
++                if: count = 6U && Memory\left_right_count\compare(bytes "choose" count) = 0
++                    return: 1
++                return: 0
++        ---
++        words_073:
++            name :@KernelLmx
++            return: int
++            # the words of "length parent": one line per word under its length; a word of the same length is one more line
++            among:
++                if: name = 0
++                    return: 0
++                count :size_t length(name)
++                bytes :@char (cast: (@char) name\storage)
++                if: count = 6U && Memory\left_right_count\compare(bytes "length" count) = 0
++                    return: 1
++                if: count = 6U && Memory\left_right_count\compare(bytes "parent" count) = 0
++                    return: 1
++                return: 0
++        ---
++        words_074:
++            name :@KernelLmx
++            return: int
++            # the words of "length": one line per word under its length; a word of the same length is one more line
++            among:
++                if: name = 0
++                    return: 0
++                count :size_t length(name)
++                bytes :@char (cast: (@char) name\storage)
++                if: count = 6U && Memory\left_right_count\compare(bytes "length" count) = 0
++                    return: 1
++                return: 0
++        ---
++        words_075:
++            name :@KernelLmx
++            return: int
++            # the words of "sizeof": one line per word under its length; a word of the same length is one more line
++            among:
++                if: name = 0
++                    return: 0
++                count :size_t length(name)
++                bytes :@char (cast: (@char) name\storage)
++                if: count = 6U && Memory\left_right_count\compare(bytes "sizeof" count) = 0
++                    return: 1
++                return: 0
++        ---
++        words_076:
++            name :@KernelLmx
++            return: int
++            # the words of "cast sizeof length parent sys.alignof type linear": one line per word under its length; a word of the same length is one more line
++            among:
++                if: name = 0
++                    return: 0
++                count :size_t length(name)
++                bytes :@char (cast: (@char) name\storage)
++                if: count = 4U && Memory\left_right_count\compare(bytes "cast" count) = 0
++                    return: 1
++                if: count = 6U && Memory\left_right_count\compare(bytes "sizeof" count) = 0
++                    return: 1
++                if: count = 6U && Memory\left_right_count\compare(bytes "length" count) = 0
++                    return: 1
++                if: count = 6U && Memory\left_right_count\compare(bytes "parent" count) = 0
++                    return: 1
++                if: count = 11U && Memory\left_right_count\compare(bytes "sys.alignof" count) = 0
++                    return: 1
++                if: count = 4U && Memory\left_right_count\compare(bytes "type" count) = 0
++                    return: 1
++                if: count = 6U && Memory\left_right_count\compare(bytes "linear" count) = 0
++                    return: 1
++                return: 0
++        ---
++        words_077:
++            name :@KernelLmx
++            return: int
++            # the words of "type linear": one line per word under its length; a word of the same length is one more line
++            among:
++                if: name = 0
++                    return: 0
++                count :size_t length(name)
++                bytes :@char (cast: (@char) name\storage)
++                if: count = 4U && Memory\left_right_count\compare(bytes "type" count) = 0
++                    return: 1
++                if: count = 6U && Memory\left_right_count\compare(bytes "linear" count) = 0
++                    return: 1
++                return: 0
++        ---
++        words_078:
++            name :@KernelLmx
++            return: int
++            # the words of "** **=": one line per word under its length; a word of the same length is one more line
++            among:
++                if: name = 0
++                    return: 0
++                count :size_t length(name)
++                bytes :@char (cast: (@char) name\storage)
++                if: count = 2U && Memory\left_right_count\compare(bytes "**" count) = 0
++                    return: 1
++                if: count = 3U && Memory\left_right_count\compare(bytes "**=" count) = 0
++                    return: 1
++                return: 0
++        ---
++        words_079:
++            name :@KernelLmx
++            return: int
++            # the words of "-=": one line per word under its length; a word of the same length is one more line
++            among:
++                if: name = 0
++                    return: 0
++                count :size_t length(name)
++                bytes :@char (cast: (@char) name\storage)
++                if: count = 2U && Memory\left_right_count\compare(bytes "-=" count) = 0
++                    return: 1
++                return: 0
++        ---
++        words_080:
++            name :@KernelLmx
++            return: int
++            # the words of "*=": one line per word under its length; a word of the same length is one more line
++            among:
++                if: name = 0
++                    return: 0
++                count :size_t length(name)
++                bytes :@char (cast: (@char) name\storage)
++                if: count = 2U && Memory\left_right_count\compare(bytes "*=" count) = 0
++                    return: 1
++                return: 0
++        ---
++        words_081:
++            name :@KernelLmx
++            return: int
++            # the words of "/=": one line per word under its length; a word of the same length is one more line
++            among:
++                if: name = 0
++                    return: 0
++                count :size_t length(name)
++                bytes :@char (cast: (@char) name\storage)
++                if: count = 2U && Memory\left_right_count\compare(bytes "/=" count) = 0
++                    return: 1
++                return: 0
++        ---
++        words_082:
++            name :@KernelLmx
++            return: int
++            # the words of "+ - * / = != < <= > >=": one line per word under its length; a word of the same length is one more line
++            among:
++                if: name = 0
++                    return: 0
++                count :size_t length(name)
++                bytes :@char (cast: (@char) name\storage)
++                if: count = 1U && Memory\left_right_count\compare(bytes "+" count) = 0
++                    return: 1
++                if: count = 1U && Memory\left_right_count\compare(bytes "-" count) = 0
++                    return: 1
++                if: count = 1U && Memory\left_right_count\compare(bytes "*" count) = 0
++                    return: 1
++                if: count = 1U && Memory\left_right_count\compare(bytes "/" count) = 0
++                    return: 1
++                if: count = 1U && Memory\left_right_count\compare(bytes "=" count) = 0
++                    return: 1
++                if: count = 2U && Memory\left_right_count\compare(bytes "!=" count) = 0
++                    return: 1
++                if: count = 1U && Memory\left_right_count\compare(bytes "<" count) = 0
++                    return: 1
++                if: count = 2U && Memory\left_right_count\compare(bytes "<=" count) = 0
++                    return: 1
++                if: count = 1U && Memory\left_right_count\compare(bytes ">" count) = 0
++                    return: 1
++                if: count = 2U && Memory\left_right_count\compare(bytes ">=" count) = 0
++                    return: 1
++                return: 0
++        ---
++        words_083:
++            name :@KernelLmx
++            return: int
++            # the words of "= != < <= > >=": one line per word under its length; a word of the same length is one more line
++            among:
++                if: name = 0
++                    return: 0
++                count :size_t length(name)
++                bytes :@char (cast: (@char) name\storage)
++                if: count = 1U && Memory\left_right_count\compare(bytes "=" count) = 0
++                    return: 1
++                if: count = 2U && Memory\left_right_count\compare(bytes "!=" count) = 0
++                    return: 1
++                if: count = 1U && Memory\left_right_count\compare(bytes "<" count) = 0
++                    return: 1
++                if: count = 2U && Memory\left_right_count\compare(bytes "<=" count) = 0
++                    return: 1
++                if: count = 1U && Memory\left_right_count\compare(bytes ">" count) = 0
++                    return: 1
++                if: count = 2U && Memory\left_right_count\compare(bytes ">=" count) = 0
++                    return: 1
++                return: 0
++        ---
++        words_084:
++            name :@KernelLmx
++            return: int
++            # the words of "!=": one line per word under its length; a word of the same length is one more line
++            among:
++                if: name = 0
++                    return: 0
++                count :size_t length(name)
++                bytes :@char (cast: (@char) name\storage)
++                if: count = 2U && Memory\left_right_count\compare(bytes "!=" count) = 0
++                    return: 1
++                return: 0
++        ---
++        words_085:
++            name :@KernelLmx
++            return: int
++            # the words of "<": one line per word under its length; a word of the same length is one more line
++            among:
++                if: name = 0
++                    return: 0
++                count :size_t length(name)
++                bytes :@char (cast: (@char) name\storage)
++                if: count = 1U && Memory\left_right_count\compare(bytes "<" count) = 0
++                    return: 1
++                return: 0
++        ---
++        words_086:
++            name :@KernelLmx
++            return: int
++            # the words of "<=": one line per word under its length; a word of the same length is one more line
++            among:
++                if: name = 0
++                    return: 0
++                count :size_t length(name)
++                bytes :@char (cast: (@char) name\storage)
++                if: count = 2U && Memory\left_right_count\compare(bytes "<=" count) = 0
++                    return: 1
++                return: 0
++        ---
++        words_087:
++            name :@KernelLmx
++            return: int
++            # the words of ">": one line per word under its length; a word of the same length is one more line
++            among:
++                if: name = 0
++                    return: 0
++                count :size_t length(name)
++                bytes :@char (cast: (@char) name\storage)
++                if: count = 1U && Memory\left_right_count\compare(bytes ">" count) = 0
++                    return: 1
++                return: 0
++        ---
++        words_088:
++            name :@KernelLmx
++            return: int
++            # the words of ">=": one line per word under its length; a word of the same length is one more line
++            among:
++                if: name = 0
++                    return: 0
++                count :size_t length(name)
++                bytes :@char (cast: (@char) name\storage)
++                if: count = 2U && Memory\left_right_count\compare(bytes ">=" count) = 0
++                    return: 1
++                return: 0
++        ---
++        words_089:
++            name :@KernelLmx
++            return: int
++            # the words of "*": one line per word under its length; a word of the same length is one more line
++            among:
++                if: name = 0
++                    return: 0
++                count :size_t length(name)
++                bytes :@char (cast: (@char) name\storage)
++                if: count = 1U && Memory\left_right_count\compare(bytes "*" count) = 0
++                    return: 1
++                return: 0
++        ---
++        words_090:
++            name :@KernelLmx
++            return: int
++            # the words of "/": one line per word under its length; a word of the same length is one more line
++            among:
++                if: name = 0
++                    return: 0
++                count :size_t length(name)
++                bytes :@char (cast: (@char) name\storage)
++                if: count = 1U && Memory\left_right_count\compare(bytes "/" count) = 0
++                    return: 1
++                return: 0
++        ---
++        words_091:
++            name :@KernelLmx
++            return: int
++            # the words of "- +": one line per word under its length; a word of the same length is one more line
++            among:
++                if: name = 0
++                    return: 0
++                count :size_t length(name)
++                bytes :@char (cast: (@char) name\storage)
++                if: count = 1U && Memory\left_right_count\compare(bytes "-" count) = 0
++                    return: 1
++                if: count = 1U && Memory\left_right_count\compare(bytes "+" count) = 0
++                    return: 1
++                return: 0
++        ---
++        words_092:
++            name :@KernelLmx
++            return: int
++            # the words of "--": one line per word under its length; a word of the same length is one more line
++            among:
++                if: name = 0
++                    return: 0
++                count :size_t length(name)
++                bytes :@char (cast: (@char) name\storage)
++                if: count = 2U && Memory\left_right_count\compare(bytes "--" count) = 0
++                    return: 1
++                return: 0
++        ---
++        words_093:
++            name :@KernelLmx
++            return: int
++            # the words of "sizeof type length sys.alignof satisfies": one line per word under its length; a word of the same length is one more line
++            among:
++                if: name = 0
++                    return: 0
++                count :size_t length(name)
++                bytes :@char (cast: (@char) name\storage)
++                if: count = 6U && Memory\left_right_count\compare(bytes "sizeof" count) = 0
++                    return: 1
++                if: count = 4U && Memory\left_right_count\compare(bytes "type" count) = 0
++                    return: 1
++                if: count = 6U && Memory\left_right_count\compare(bytes "length" count) = 0
++                    return: 1
++                if: count = 11U && Memory\left_right_count\compare(bytes "sys.alignof" count) = 0
++                    return: 1
++                if: count = 9U && Memory\left_right_count\compare(bytes "satisfies" count) = 0
++                    return: 1
++                return: 0
++        ---
++        words_094:
++            name :@KernelLmx
++            return: int
++            # the words of "&& || choose": one line per word under its length; a word of the same length is one more line
++            among:
++                if: name = 0
++                    return: 0
++                count :size_t length(name)
++                bytes :@char (cast: (@char) name\storage)
++                if: count = 2U && Memory\left_right_count\compare(bytes "&&" count) = 0
++                    return: 1
++                if: count = 2U && Memory\left_right_count\compare(bytes "||" count) = 0
++                    return: 1
++                if: count = 6U && Memory\left_right_count\compare(bytes "choose" count) = 0
++                    return: 1
++                return: 0
++        ---
++        words_095:
++            name :@KernelLmx
++            return: int
++            # the words of "while until": one line per word under its length; a word of the same length is one more line
++            among:
++                if: name = 0
++                    return: 0
++                count :size_t length(name)
++                bytes :@char (cast: (@char) name\storage)
++                if: count = 5U && Memory\left_right_count\compare(bytes "while" count) = 0
++                    return: 1
++                if: count = 5U && Memory\left_right_count\compare(bytes "until" count) = 0
++                    return: 1
++                return: 0
++        ---
++        words_096:
++            name :@KernelLmx
++            return: int
++            # the words of "ask": one line per word under its length; a word of the same length is one more line
++            among:
++                if: name = 0
++                    return: 0
++                count :size_t length(name)
++                bytes :@char (cast: (@char) name\storage)
++                if: count = 3U && Memory\left_right_count\compare(bytes "ask" count) = 0
++                    return: 1
++                return: 0
++        ---
++        words_097:
++            name :@KernelLmx
++            return: int
++            # the words of "answer": one line per word under its length; a word of the same length is one more line
++            among:
++                if: name = 0
++                    return: 0
++                count :size_t length(name)
++                bytes :@char (cast: (@char) name\storage)
++                if: count = 6U && Memory\left_right_count\compare(bytes "answer" count) = 0
++                    return: 1
++                return: 0
++        ---
++        words_098:
++            name :@KernelLmx
++            return: int
++            # the words of "undelivered": one line per word under its length; a word of the same length is one more line
++            among:
++                if: name = 0
++                    return: 0
++                count :size_t length(name)
++                bytes :@char (cast: (@char) name\storage)
++                if: count = 11U && Memory\left_right_count\compare(bytes "undelivered" count) = 0
++                    return: 1
++                return: 0
++        ---
++        words_099:
++            name :@KernelLmx
++            return: int
++            # the words of "unanswered": one line per word under its length; a word of the same length is one more line
++            among:
++                if: name = 0
++                    return: 0
++                count :size_t length(name)
++                bytes :@char (cast: (@char) name\storage)
++                if: count = 10U && Memory\left_right_count\compare(bytes "unanswered" count) = 0
++                    return: 1
++                return: 0
++        ---
++        words_100:
++            name :@KernelLmx
++            return: int
++            # the words of "timeout": one line per word under its length; a word of the same length is one more line
++            among:
++                if: name = 0
++                    return: 0
++                count :size_t length(name)
++                bytes :@char (cast: (@char) name\storage)
++                if: count = 7U && Memory\left_right_count\compare(bytes "timeout" count) = 0
++                    return: 1
+                 return: 0
+         ---
+         lmx_word_to_int:
+@@ -4311,7 +6212,7 @@
+             return: int
+             # whether name is a TYPE word that heads a block which declares, `int: a b`: a TYPE of the system (the closed set of Types system) or `lmx`. The one place where the set stands
+             type_word:
+-                return: Walk\lmx_text_to_int\among(name "void bool char schar uchar short ushort int uint long ulong longlong ulonglong float double ldouble size_t ptrdiff_t intptr_t uintptr_t wchar_t int8_t uint8_t int16_t uint16_t int32_t uint32_t int64_t uint64_t byte sbyte ssize_t lmx")
++                return: Walk\words_034\among(name)
+         ---
+         state_node_to_int:
+             state :@WalkState
+@@ -4769,7 +6670,7 @@
+                 head :@KernelLmx Names\arena_slot\lookup(arena above)
+                 if: head = 0
+                     return: 0
+-                if: levels = 0U && Builder\word\ats(head) = 0U && Walk\lmx_text_to_int\among(head "const context required immutable independent uninit") = 0 && Walk\lmx_word_to_int\type_word(head) = 0 && Printer\arena_name\composite(arena head) = 0 && Walk\state_door_to_ref_lmx\layout(state head) = 0 && Walk\state_block_to_int\assigned(state head block) = 0 && Walk\state_auto_holder_to_int\opens(state (cast: (@KernelLmx) slot@)\parent head) = 0
++                if: levels = 0U && Builder\word\ats(head) = 0U && Walk\words_035\among(head) = 0 && Walk\lmx_word_to_int\type_word(head) = 0 && Printer\arena_name\composite(arena head) = 0 && Walk\state_door_to_ref_lmx\layout(state head) = 0 && Walk\state_block_to_int\assigned(state head block) = 0 && Walk\state_auto_holder_to_int\opens(state (cast: (@KernelLmx) slot@)\parent head) = 0
+                     return: 0
+                 if: Printer\arena_place\field(arena above) != Printer\field\frame
+                     return: 0
+@@ -5572,7 +7473,7 @@
+                     return: 0
+                 # the head of a Frame that is none of the words that make it hold declarations (a modifier, a TYPE of the system, a run of @ over a word, a head of parts) holds none: told by the word, with no
+                 # classification of it and no reading of the body (the closed set of the system TYPEs is the 33 spellings of Types system; the modifiers those of Binding arena_name_to_int modifier)
+-                if: levels = 0U && Builder\word\ats(head) = 0U && Walk\lmx_text_to_int\among(head "const context required immutable independent uninit") = 0 && Walk\lmx_word_to_int\type_word(head) = 0 && Printer\arena_name\composite(arena head) = 0 && Walk\state_door_to_ref_lmx\layout(state head) = 0 && Walk\state_block_to_int\assigned(state head block) = 0 && Walk\state_auto_holder_to_int\opens(state owner head) = 0
++                if: levels = 0U && Builder\word\ats(head) = 0U && Walk\words_035\among(head) = 0 && Walk\lmx_word_to_int\type_word(head) = 0 && Printer\arena_name\composite(arena head) = 0 && Walk\state_door_to_ref_lmx\layout(state head) = 0 && Walk\state_block_to_int\assigned(state head block) = 0 && Walk\state_auto_holder_to_int\opens(state owner head) = 0
+                     return: 0
+                 if: asked\kind != Printer\field\frame
+                     return: 0
+@@ -5717,7 +7618,7 @@
+                     state\index := at
+                     if: root_code != 0 && at + 1U = length(body) && Printer\arena_place\field(arena inner + at) = Printer\field\frame
+                         last_name :@KernelLmx Names\arena_slot\lookup(arena inner + at)
+-                        if: last_name != 0 && Walk\lmx_text_to_int\among(last_name "return if while else break continue until include end import os throws throw catch") = 0 && CDoor\arena_name_to_int\door(arena last_name) = 0 && length(last_name) != 0U
++                        if: last_name != 0 && Walk\words_036\among(last_name) = 0 && CDoor\arena_name_to_int\door(arena last_name) = 0 && length(last_name) != 0U
+                             first_byte :char ((cast: (@char) last_name\storage))[0]
+                             if: first_byte = '\\' || (first_byte >= 'a' && first_byte <= 'z') || (first_byte >= 'A' && first_byte <= 'Z') || first_byte = '_'
+                                 state\ret_word := 1
+@@ -6423,29 +8324,29 @@
+                 name :@KernelLmx Names\arena_slot\lookup(arena slot)
+                 # `return` in a piece leaves the method the piece is written in (the author, 24 December): its value goes into that method's place for it, the flag is raised and
+                 # the piece ends with 3, which the receiver passes on at once
+-                if: state\piece_catches != 0 && name != 0 && (field = Printer\field\atom || field = Printer\field\frame) && Walk\lmx_text_to_int\among(name "return") != 0
++                if: state\piece_catches != 0 && name != 0 && (field = Printer\field\atom || field = Printer\field\frame) && Walk\words_037\among(name) != 0
+                     return: Walk\state_slot_indent_text_to_int_piece_leave\written(state slot indent text)
+                 if: field = Printer\field\atom
+                     # a bare `return` in a method with a result ends without a value, as the end of the body does
+-                    if: name != 0 && Walk\lmx_text_to_int\among(name "return") != 0 && state\group != 0 && state\method != 0 && Walk\method_group_to_ref_lmx\of(state state\method) = state\group
++                    if: name != 0 && Walk\words_037\among(name) != 0 && state\group != 0 && state\method != 0 && Walk\method_group_to_ref_lmx\of(state state\method) = state\group
+                         stepped_word :int state\stepped
+                         owed_here :@KernelLmx Walk\state_group_to_ref_lmx\result(state state\group)
+                         state\stepped := stepped_word
+                         if: owed_here != 0
+                             state\ret_done := 1
+                             return: Walk\state_type_indent_text_to_int\returned(state owed_here indent text)
+-                    if: name != 0 && state\piece_catches != 0 && Walk\lmx_text_to_int\among(name "break continue") != 0
++                    if: name != 0 && state\piece_catches != 0 && Walk\words_038\among(name) != 0
+                         leaving :size_t 0U
+                         while: leaving < state\piece_leave_count
+                             if: (cast: (@byte) state\piece_leaves[leaving]) = (cast: (@byte) slot)
+-                                if: LowerOut\text_count_to_int\spaces(text indent) != 0 || LowerOut\text_word_to_int\add(text "return: ") != 0 || LowerOut\text_number_to_int\write(text (cast: (size_t) (1 + Walk\lmx_text_to_int\among(name "continue")))) != 0 || LowerOut\text_char_to_int\put(text '\n') != 0
++                                if: LowerOut\text_count_to_int\spaces(text indent) != 0 || LowerOut\text_word_to_int\add(text "return: ") != 0 || LowerOut\text_number_to_int\write(text (cast: (size_t) (1 + Walk\words_039\among(name)))) != 0 || LowerOut\text_char_to_int\put(text '\n') != 0
+                                     return: 2
+                                 return: 0
+                             leaving := leaving + 1U
+-                    if: name != 0 && Walk\lmx_text_to_int\among(name "break continue return") != 0
++                    if: name != 0 && Walk\words_040\among(name) != 0
+                         LowerOut\text_count_to_int\spaces(text indent)
+                         LowerOut\text_lmx_to_int\add(text name)
+-                        if: state\r0 != 0 && state\method = state\code_root && Walk\lmx_text_to_int\among(name "return") != 0
++                        if: state\r0 != 0 && state\method = state\code_root && Walk\words_037\among(name) != 0
+                             LowerOut\text_word_to_int\add(text ": 0")
+                         if: LowerOut\text_char_to_int\put(text '\n') != 0
+                             return: 2
+@@ -6577,7 +8478,7 @@
+                 state\fault_value := 0
+                 # `required: a b` in CODE, when execution reaches the line (book 17.3.10): an input of THIS call that no actual supplied stops the program (the implicit
+                 # failure `interpreter`, not catchable yet in native L2)
+-                if: Walk\lmx_text_to_int\among(name "required") != 0 && state\group != 0 && state\method != 0 && state\method != state\code_root
++                if: Walk\words_041\among(name) != 0 && state\group != 0 && state\method != 0 && state\method != state\code_root
+                     asked_at :size_t 0U
+                     while: asked_at < length(body)
+                         if: Printer\arena_place\field(arena inner + asked_at) != Printer\field\atom
+@@ -6598,13 +8499,13 @@
+                             return: 2
+                         asked_at := asked_at + 1U
+                     return: 0
+-                if: Walk\lmx_text_to_int\among(name "throw") != 0
++                if: Walk\words_042\among(name) != 0
+                     return: Walk\state_slot_indent_text_to_int_faults\thrown(state slot indent text)
+-                if: Walk\lmx_text_to_int\among(name "catch") != 0
++                if: Walk\words_026\among(name) != 0
+                     return: Walk\state_slot_indent_text_to_int_faults\caught(state slot indent text)
+-                if: Walk\lmx_text_to_int\among(name "throws") != 0
++                if: Walk\words_043\among(name) != 0
+                     return: Walk\state_slot_indent_text_to_int_faults\listing(state slot indent text)
+-                if: Walk\lmx_text_to_int\among(name "post") != 0 && length(body) != 0U && Walk\lmx_text_to_int\among(Names\arena_slot\lookup(arena inner) "ask answer timeout undelivered unanswered catch") != 0
++                if: Walk\words_044\among(name) != 0 && length(body) != 0U && Walk\words_045\among(Names\arena_slot\lookup(arena inner)) != 0
+                     return: Walk\state_slot_indent_text_to_int_post\posted(state slot indent text)
+                 # A CALL THROUGH AN INPUT `@:` calls the piece its record holds (dev/k3-actors/fable/ITERATE-SUPPLIED-CODE-20261224.md). The record is {entry, context} in the caller's
+                 # frame; a piece has one signature, `(context, failure) int`, the status of how it ended (0 to its end)
+@@ -6613,13 +8514,13 @@
+                     state\piece_calls := 1
+                     return: Walk\state_name_indent_text_to_int_piece\called(state name indent text)
+                 if: state\r0 != 0 && state\list = state\method && state\method = state\code_root && name != 0 && said != Builder\cells\word_return
+-                    if: Walk\lmx_text_to_int\among(name "include end import os") != 0
++                    if: Walk\words_046\among(name) != 0
+                         return: 0
+                     # a registry of records (`layout:`, `tls:`, `prototype:` that holds no method) is a declaration of the file: a program may add its own beside the kernel's, and the unit writer takes each
+-                    if: Walk\lmx_text_to_int\among(name "layout tls prototype") != 0 && UnitDeclarations\arena_holder_to_int\holds_methods(arena body) = 0
++                    if: Walk\words_047\among(name) != 0 && UnitDeclarations\arena_holder_to_int\holds_methods(arena body) = 0
+                         return: 0
+                     # a registry of the C interface, `sys.c\layout:` and `sys.c\tls:`: the records of the unit's declarations (UnitDeclarations prints them), no code
+-                    if: length(body) > 0U && length(name) = 1U && Walk\lmx_text_to_int\among(Names\arena_slot\lookup(arena inner) "sys.c") != 0
++                    if: length(body) > 0U && length(name) = 1U && Walk\words_048\among(Names\arena_slot\lookup(arena inner)) != 0
+                         return: 0
+                     # groups declared under a modifier, `immutable: Reader:`, are declarations as they are
+                     if: length(body) > 0U && Modifiers\arena_name_to_int\modifier(arena name) != 0 && Walk\state_modified_to_int\groups_only(state body) != 0
+@@ -6889,13 +8790,13 @@
+                 if: Walk\state_slot_to_int\lacking(state slot) != 0
+                     return: 1
+                 # a group at the left, or the bare name of a Structure there: the group assignment (state_many_text_to_int)
+-                if: Walk\lmx_text_to_int\among(name ":=") != 0 && length(body) = 2U
++                if: Walk\words_002\among(name) != 0 && length(body) = 2U
+                     many :int Walk\state_many_text_to_int\assigned(state inner indent text)
+                     if: many != -1
+                         return: many
+                 # the value of an assignment is converted to the TYPE of the place
+                 # `xs[k] := m` of an Array of Structures held by value copies the fields into the element
+-                if: Walk\lmx_text_to_int\among(name ":=") != 0 && length(body) = 2U
++                if: Walk\words_002\among(name) != 0 && length(body) = 2U
+                     element_copy :int Walk\state_element_text_to_int\copied(state inner indent text)
+                     if: element_copy != -1
+                         return: element_copy
+@@ -6905,7 +8806,7 @@
+                     array_copy :int Walk\state_array_text_to_int\copied(state inner indent text)
+                     if: array_copy != -1
+                         return: array_copy
+-                if: Walk\lmx_text_to_int\among(name ":=") != 0 && length(body) = 2U
++                if: Walk\words_002\among(name) != 0 && length(body) = 2U
+                     place_shown :@WalkType Walk\state_to_ref_type\cell(state)
+                     if: place_shown != 0
+                         place_callee :@KernelLmx state\callee
+@@ -6928,7 +8829,7 @@
+                             state\wanted := Walk\state_place_name_to_ref_lmx\of(state inner)
+                             return: Walk\state_rule_to_int\refuse(state "the conversion table has no route from the TYPE of the value to the TYPE of the place")
+                 # a store into a place of requirement `@Model` that a path names, a field of the graph or behind a pointer, is an admission too
+-                if: Walk\lmx_text_to_int\among(name ":=") != 0 && length(body) = 2U && Printer\arena_place\field(arena inner) != Printer\field\atom
++                if: Walk\words_002\among(name) != 0 && length(body) = 2U && Printer\arena_place\field(arena inner) != Printer\field\atom
+                     left_shown :@WalkType Walk\state_to_ref_type\cell(state)
+                     if: left_shown != 0
+                         left_callee :@KernelLmx state\callee
+@@ -6941,7 +8842,7 @@
+                             left_model :@KernelLmx Walk\state_model_to_ref_lmx\of_type(state left_shown\type 0)
+                             if: left_model != 0 && Walk\state_admission_to_int\admits(state left_model inner + 1U) = 0
+                                 return: Walk\state_form_to_int\note(state "a pointer place takes a target of its Model's own layout: this one is not told to be one")
+-                if: Walk\lmx_text_to_int\among(name ":=") != 0 && length(body) = 2U && Printer\arena_place\field(arena inner) = Printer\field\atom
++                if: Walk\words_002\among(name) != 0 && length(body) = 2U && Printer\arena_place\field(arena inner) = Printer\field\atom
+                     target_name :@KernelLmx Names\arena_slot\lookup(arena inner)
+                     state\wanted := target_name
+                     state\found := 0
+@@ -6950,7 +8851,7 @@
+                         if: target_model != 0 && Walk\state_admission_to_int\admits(state target_model inner + 1U) = 0
+                             state\wanted := target_name
+                             return: Walk\state_form_to_int\note(state "a pointer place takes a target of its Model's own layout: this one is not told to be one")
+-                if: Walk\lmx_text_to_int\among(name ":=") != 0 && length(body) = 2U
++                if: Walk\words_002\among(name) != 0 && length(body) = 2U
+                     if: state\flat != 0 && Walk\state_slot_text_to_int\empty_target(state inner text) != 0
+                         return: 1
+                     stored_from :size_t text\used
+@@ -6992,7 +8893,7 @@
+                         return: 2
+                     return: 0
+                 # a `const:` block in a body holds declarations that stand in the method as written (the modifier protects the binding, the translator writes the places as it writes any other): its cells are the statements
+-                if: state\flat != 0 && Walk\lmx_text_to_int\among(name "const") != 0
++                if: state\flat != 0 && Walk\words_049\among(name) != 0
+                     return: Walk\state_slot_indent_text_to_int\cells(state slot indent text)
+                 if: state\flat != 0
+                     # a block that declares (`@int: a := 1, b`) is no call: the flat route writes one declaration for each name, `a :@int 1`
+@@ -7028,7 +8929,7 @@
+                 if: head = 0
+                     return: 3
+                 # a block of ONE member that is an assignment, `@: callback := v`, is the Frame @ over the assignment: the head of the block is that @ (the bare pointer) and its member is the one cell of the Frame @
+-                if: before != 0 && Walk\lmx_text_to_int\among(head ":=") != 0
++                if: before != 0 && Walk\words_002\among(head) != 0
+                     levels := levels - 1U
+                     above := before
+                     block := (cast: (@KernelLmx) above@)
+@@ -8819,7 +10720,7 @@
+                 if: field != Printer\field\frame
+                     return: 0
+                 name :@KernelLmx Names\arena_slot\lookup(arena slot)
+-                return: name != 0 && Walk\lmx_text_to_int\among(name "\\") != 0
++                return: name != 0 && Walk\words_031\among(name) != 0
+         ---
+         # the question of a cell that its record has answered (step 2a of WALK-ONE-QUESTION): the taker takes the record that
+         # Graph\cell_asked\fill filled for the cell, and asks nothing of the cell; state_slot_to_int\disabled wraps it for the callers
+@@ -9015,13 +10916,13 @@
+                     return: 0
+                 operands :@@ (cast: (@@) holder\storage)
+                 use :int Operations\list_node_to_int\usage(state\ops holder)
+-                writes :int (cast: (int) (Walk\lmx_text_to_int\among(name "++ -- var++ var-- ++var --var := += -= *= /= %= &= |= ^= <<= >>=") != 0 || (use = 2 && Walk\lmx_text_to_int\among(name "@") != 0)))
++                writes :int (cast: (int) (Walk\words_050\among(name) != 0 || (use = 2 && Walk\words_025\among(name) != 0)))
+                 if: writes != 0
+                     # a word that begins as a number is one, whatever the cell it stands in
+                     kind :int Printer\arena_place\field(arena operands)
+                     if: kind = Printer\field\literal || Walk\state_slot_to_int\spelled(state operands) != 0
+                         return: 1
+-                    if: kind = Printer\field\frame && length(holder) > 1U && Walk\lmx_text_to_int\among(Names\arena_slot\lookup(arena operands) "@") != 0
++                    if: kind = Printer\field\frame && length(holder) > 1U && Walk\words_025\among(Names\arena_slot\lookup(arena operands)) != 0
+                         return: 1
+                 at :size_t 0U
+                 while: at < length(holder)
+@@ -9069,7 +10970,7 @@
+                 name :@KernelLmx Names\arena_slot\lookup(arena slot)
+                 if: name = 0 || Operations\list_name_to_ref_sign\row(state\ops name) != 0
+                     return: 0
+-                if: Walk\lmx_text_to_int\among(name "return const required dynamic immutable independent uninit import") != 0 || Walk\lmx_text_to_int\among(name "if else while until break continue os default throws throw catch") != 0
++                if: Walk\words_012\among(name) != 0 || Walk\words_013\among(name) != 0
+                     return: 0
+                 status :int 0
+                 if: Walk\state_view_to_ref_lmx\classify(state name @status 0 0 0) != 0 || CDoor\arena_name_to_int\door(arena name) != 0
+@@ -9160,7 +11061,7 @@
+                     name :@KernelLmx Names\arena_slot\lookup(arena slot)
+                     if: name = 0 || Operations\list_name_to_ref_sign\row(state\ops name) = 0
+                         return: 0
+-                    if: Operations\list_node_to_int\usage(state\ops holder) != 2 || Walk\lmx_text_to_int\among(name "+ -") = 0
++                    if: Operations\list_node_to_int\usage(state\ops holder) != 2 || Walk\words_051\among(name) = 0
+                         return: 0
+                     return: Walk\state_slot_to_int\open_operand(state (cast: (@@) holder\storage))
+                 return: 0
+@@ -9286,7 +11187,7 @@
+                     return: 1
+                 if: field != Printer\field\frame
+                     return: 0
+-                if: name != 0 && Walk\lmx_text_to_int\among(name "var[]") != 0
++                if: name != 0 && Walk\words_052\among(name) != 0
+                     return: 1
+                 row :@ExpressionSign Operations\list_name_to_ref_sign\row(state\ops name)
+                 if: name = 0 || row = 0
+@@ -9350,9 +11251,9 @@
+                     said :@KernelLmx Names\arena_slot\lookup(arena slot)
+                     transfer :int 0
+                     if: said != 0
+-                        transfer := Walk\lmx_text_to_int\among(said "return break continue")
++                        transfer := Walk\words_053\among(said)
+                     if: said != 0 && field = Printer\field\frame
+-                        transfer := Walk\lmx_text_to_int\among(said "return if while throw")
++                        transfer := Walk\words_054\among(said)
+                     if: transfer != 0
+                         handed_one :@KernelLmx Types\arena_item\pointer(state\arena Types\arena_to_ref_lmx\size(state\arena))
+                         if: handed_one != 0
+@@ -9649,24 +11550,24 @@
+                 label :@KernelLmx Names\arena_slot\lookup(arena slot)
+                 if: label != 0 && length(label) > 1U && ((cast: (@char) label\storage))[length(label) - 1U] = '['
+                     return: index()
+-                if: label != 0 && Walk\lmx_text_to_int\among(label "var[]") != 0
++                if: label != 0 && Walk\words_052\among(label) != 0
+                     return: indexed()
+-                if: label != 0 && Walk\lmx_text_to_int\among(label "sizeof length sys.alignof") != 0
++                if: label != 0 && Walk\words_055\among(label) != 0
+                     return: sized()
+-                if: label != 0 && Walk\lmx_text_to_int\among(label "parent") != 0
++                if: label != 0 && Walk\words_056\among(label) != 0
+                     return: queried()
+                 # a program's own method of the name `type` or `linear` is stronger than the kernel's word: it is called as any method is (the grouping inside `linear(…)` belongs to the notation and stays)
+-                if: label != 0 && Walk\lmx_text_to_int\among(label "type") != 0 && Walk\state_name_to_ref_lmx\structure(state label) = 0
++                if: label != 0 && Walk\words_057\among(label) != 0 && Walk\state_name_to_ref_lmx\structure(state label) = 0
+                     return: described()
+                 # `linear(x)` is x: its grouping is the reader's, the value and the TYPE are x's
+-                if: label != 0 && Walk\lmx_text_to_int\among(label "linear") != 0 && length((cast: (@KernelLmx) slot@)) = 1U && Walk\state_name_to_ref_lmx\structure(state label) = 0
++                if: label != 0 && Walk\words_058\among(label) != 0 && length((cast: (@KernelLmx) slot@)) = 1U && Walk\state_name_to_ref_lmx\structure(state label) = 0
+                     return: Walk\state_slot_out_to_int\type(state (cast: (@@) (cast: (@KernelLmx) slot@)\storage) out)
+                 sys_method :@KernelLmx 0
+                 if: label != 0 && Walk\lmx_system_to_int\is(label) != 0
+                     sys_method := Walk\state_sys_to_ref_lmx\method(state label)
+                 if: sys_method = 0 && label != 0 && (CDoor\arena_name_to_int\door(arena label) != 0 || Walk\lmx_system_to_int\is(label) != 0)
+                     return: foreign()
+-                if: label != 0 && Walk\lmx_text_to_int\among(label "cast") != 0
++                if: label != 0 && Walk\words_059\among(label) != 0
+                     return: converted()
+                 # `K.member()` by one label: the member of the kernel's Structure K, called as `K\member()` is, its group K (as a sys method's group is its module)
+                 if: sys_method = 0 && label != 0
+@@ -9997,7 +11898,7 @@
+                 if: Walk\state_size_to_int\grown(state 1U) != 0
+                     return: Walk\state_form_to_int\note(state "depth")
+                 # the operator `sys.c\zero(c.T)`: a value of the TYPE of C that the call names, which the walk does not hold (L2 section 21)
+-                if: length(holder) = 2U && Walk\lmx_text_to_int\among(Names\arena_slot\lookup(arena operands) "sys.c") != 0 && Printer\arena_place\field(arena operands + 1U) = Printer\field\frame && Walk\lmx_text_to_int\among(Names\arena_slot\lookup(arena operands + 1U) "zero") != 0
++                if: length(holder) = 2U && Walk\words_048\among(Names\arena_slot\lookup(arena operands)) != 0 && Printer\arena_place\field(arena operands + 1U) = Printer\field\frame && Walk\words_060\among(Names\arena_slot\lookup(arena operands + 1U)) != 0
+                     out\sort := Operations\sorts\value
+                     out\type := 0
+                     state\rule := "sys.c\\zero(c.T) is a zeroed object of the TYPE of C that it names (L2 specification, section 21)"
+@@ -10140,7 +12041,7 @@
+                 name :@KernelLmx Names\arena_slot\lookup(arena slot)
+                 row :@ExpressionSign Operations\list_name_to_ref_sign\row(state\ops name)
+                 kind :int row\kind
+-                if: kind = 0 || kind = Operations\kinds\step || (kind = Operations\kinds\other && Walk\lmx_text_to_int\among(name "**") = 0) || kind = Operations\kinds\address || kind = Operations\kinds\increment
++                if: kind = 0 || kind = Operations\kinds\step || (kind = Operations\kinds\other && Walk\words_005\among(name) = 0) || kind = Operations\kinds\address || kind = Operations\kinds\increment
+                     state\wanted := name
+                     return: Walk\state_form_to_int\note(state "sign")
+                 if: Walk\state_size_to_int\grown(state 2U) != 0
+@@ -10161,16 +12062,16 @@
+                         other_side := right\type
+                         nothing := Walk\state_cell_pointer_to_int\takes(state right left\type)
+                     # the other side: a place of lmx, a pointer, or the 0 that a pointer takes
+-                    if: kind != Operations\kinds\comparison || Walk\lmx_text_to_int\among(name "= !=") = 0 || (nothing = 0 && Walk\arena_type_to_int\link(arena other_side) = 0 && Walk\arena_type_to_int\pointer(arena other_side) = 0)
++                    if: kind != Operations\kinds\comparison || Walk\words_061\among(name) = 0 || (nothing = 0 && Walk\arena_type_to_int\link(arena other_side) = 0 && Walk\arena_type_to_int\pointer(arena other_side) = 0)
+                         outcome := Walk\state_form_to_int\note(state "lmx")
+                 if: outcome = 0
+-                    if: Walk\lmx_text_to_int\among(name ":=") != 0
++                    if: Walk\words_002\among(name) != 0
+                         Walk\state_left_right_to_int\placed(state left right)
+                     else:
+                         Walk\state_left_right_to_int\decide(state left right)
+                     # a number as written beside a decimal is a decimal of its own spelling (kernel/numbers.lm2, row 4: a bare 0.5 is a decimal of itself), so there is no double in it; not the
+                     # exponent of `**`, and not `:=`, where the place converts
+-                    if: left\type != 0 && right\type != 0 && Walk\lmx_text_to_int\among(name "** **= :=") = 0
++                    if: left\type != 0 && right\type != 0 && Walk\words_062\among(name) = 0
+                         if: Types\arena_type_to_int\decimal_cell(arena left\type) != 0 && Walk\state_slot_to_int\decimal_literal(state operands + 1U) = 1
+                             right\type := left\type
+                         if: Types\arena_type_to_int\decimal_cell(arena right\type) != 0 && Walk\state_slot_to_int\decimal_literal(state operands) = 1
+@@ -10193,8 +12094,8 @@
+                         state\rule := "the left side of an assignment is a place (E8; CORE 5: an operation consumes each occurrence as a value, a place or an unevaluated expression by its contract; C99 6.5.16)"
+                     # a compound assignment `a op= b` has a TYPE where `a op b` has one and the place takes it (html #compound-assign: it computes with the old value and the right side, then stores
+                     # under the rules of :=; C99 6.5.16.2): the slice assignment, the power and the signature are forms not written yet, as ** is
+-                    if: kind = Operations\kinds\assignment && Walk\lmx_text_to_int\among(name ":=") = 0
+-                        if: Walk\lmx_text_to_int\among(name ".: ::") != 0
++                    if: kind = Operations\kinds\assignment && Walk\words_002\among(name) = 0
++                        if: Walk\words_063\among(name) != 0
+                             outcome := Walk\state_form_to_int\note(state "sign")
+                         else:
+                             base :@KernelLmx Names\arena_bytes_count\intern(arena (cast: (@char) name\storage) length(name) - 1U)
+@@ -10484,7 +12385,7 @@
+                 around :@KernelLmx list
+                 while: around != 0 && around != state\method
+                     held :@KernelLmx Names\arena_address\lookup(arena (cast: (@) around))
+-                    if: held != 0 && Walk\lmx_text_to_int\among(held "while for until each") != 0
++                    if: held != 0 && Walk\words_064\among(held) != 0
+                         return: 1
+                     around := around\parent
+                 return: 0
+@@ -10512,7 +12413,7 @@
+                             if: looped = 0 && kind = Printer\field\frame && held = name && length(inner) = 0U
+                                 return: 1
+                             within :int looped
+-                            if: kind = Printer\field\frame && held != 0 && Walk\lmx_text_to_int\among(held "while for until each") != 0
++                            if: kind = Printer\field\frame && held != 0 && Walk\words_064\among(held) != 0
+                                 within := 1
+                             if: Walk\state_node_name_to_int_piece\unlooped(state inner name within depth + 1U) != 0
+                                 return: 1
+@@ -10576,7 +12477,7 @@
+                 field :int Printer\arena_place\field(arena slot)
+                 if: field = Printer\field\atom || field = Printer\field\frame
+                     name :@KernelLmx Names\arena_slot\lookup(arena slot)
+-                    if: name != 0 && Walk\lmx_text_to_int\among(name "return") != 0
++                    if: name != 0 && Walk\words_037\among(name) != 0
+                         return: 1
+                 if: Walk\state_slot_to_int_piece_thrown\leaving(state slot) != 0
+                     return: 1
+@@ -10631,7 +12532,7 @@
+                 if: Printer\arena_place\field(arena slot) != Printer\field\frame
+                     return: 0
+                 word :@KernelLmx Names\arena_slot\lookup(arena slot)
+-                if: word = 0 || Walk\lmx_text_to_int\among(word "throw") = 0
++                if: word = 0 || Walk\words_042\among(word) = 0
+                     return: 0
+                 holder :@KernelLmx (cast: (@KernelLmx) slot@)
+                 if: holder = 0 || length(holder) != 1U
+@@ -11189,12 +13090,12 @@
+                 name :@KernelLmx Names\arena_slot\lookup(arena slot)
+                 # «Without a label, `break`, `continue` and `redo` select the nearest active loop» (LMX_semantics :1634): outside a loop of its own a piece leaves with 1
+                 # (break) or 2 (continue), and the receiver applies it to its loop; `return` in a piece and a labelled transfer are not written
+-                if: name != 0 && (kind = Printer\field\atom || kind = Printer\field\frame) && Walk\lmx_text_to_int\among(name "return") != 0
++                if: name != 0 && (kind = Printer\field\atom || kind = Printer\field\frame) && Walk\words_037\among(name) != 0
+                     state\piece_returns := 1
+                 if: Walk\state_slot_to_int_piece_thrown\leaving(state slot) != 0
+                     state\piece_returns := 1
+-                if: name != 0 && Walk\lmx_text_to_int\among(name "break continue redo retry") != 0
+-                    if: kind != Printer\field\atom || Walk\lmx_text_to_int\among(name "redo retry") != 0
++                if: name != 0 && Walk\words_065\among(name) != 0
++                    if: kind != Printer\field\atom || Walk\words_066\among(name) != 0
+                         state\wanted := name
+                         return: Walk\state_rule_to_int\refuse(state "a labelled transfer, redo and retry in a piece are not written in this slice")
+                     if: state\piece_looped = 0U
+@@ -11204,7 +13105,7 @@
+                             return: Walk\state_form_to_int\note(state "a piece with more transfers than the table holds")
+                         state\piece_leaves[state\piece_leave_count] := (cast: (@) slot)
+                         state\piece_leave_count := state\piece_leave_count + 1U
+-                if: kind = Printer\field\frame && name != 0 && Walk\lmx_text_to_int\among(name "while for until each") != 0
++                if: kind = Printer\field\frame && name != 0 && Walk\words_064\among(name) != 0
+                     state\piece_looped := state\piece_looped + 1U
+                     looped_holder :@KernelLmx (cast: (@KernelLmx) slot@)
+                     looped_cells :@@ (cast: (@@) looped_holder\storage)
+@@ -11371,7 +13272,7 @@
+                     if: letters[at] != '.' && Text\value\is_word_byte(letters[at]) = 0
+                         return: 1
+                     at := at + 1U
+-                return: Walk\lmx_text_to_int\among(name "if else while break continue until for each return throws throw catch post cast sizeof")
++                return: Walk\words_067\among(name)
+         ---
+         arena_slot_out_to_int:
+             arena :@KernelArena
+@@ -11503,7 +13404,7 @@
+                         return: own
+                 # A PROGRAM SEES NO KERNEL NAME BARE (slice 4): a Structure of the kernel's root is reached by the dot, `K.member`; bare it is not declared. `layout`
+                 # `sys`, the modifiers and the other words of the root are the language's own for every program
+-                if: first != 0 && state\twice = 0 && state\named = 1 && holder\parent = 0 && state\arena\system_end != 0U && Walk\state_to_int\system_method(state) = 0 && !(state\method != 0 && state\method\parent = 0 && state\index < state\arena\system_end) && Walk\lmx_text_to_int\among(name "layout sys tls prototype include import end os external Thread Message") = 0 && Modifiers\arena_name_to_int\modifier(state\arena name) = 0
++                if: first != 0 && state\twice = 0 && state\named = 1 && holder\parent = 0 && state\arena\system_end != 0U && Walk\state_to_int\system_method(state) = 0 && !(state\method != 0 && state\method\parent = 0 && state\index < state\arena\system_end) && Walk\words_068\among(name) = 0 && Modifiers\arena_name_to_int\modifier(state\arena name) = 0
+                     if: Walk\state_kernel_to_int\holds(state holder first) != 0
+                         state\named := 0
+                         state\twice := 0
+@@ -12043,7 +13944,7 @@
+             # takes it as its TYPE (of_group reads the whole holder once for every `lmx` cell of it, and the walk asks this at every head whose TYPE it does not know)
+             opens:
+                 # a word of a statement is the name of no input, and `if:` and `while:` are the heads this is asked at most (examples)
+-                if: Walk\lmx_text_to_int\among(word "if else while return break continue until include end throw catch") != 0
++                if: Walk\words_069\among(word) != 0
+                     return: 0
+                 # a group with no input of the TYPE `lmx` used as a TYPE has no automatic word: that is found once for the group, and the word is compared only where there is one
+                 kept_word :@KernelLmx Walk\state_auto_to_ref_lmx\kept(state holder)
+@@ -12136,7 +14037,7 @@
+                     return: 0
+                 while: top\parent != 0
+                     top := top\parent
+-                if: Walk\lmx_text_to_int\among(word "layout sys tls prototype include import end os external") != 0 || Modifiers\arena_name_to_int\modifier(state\arena word) != 0
++                if: Walk\words_070\among(word) != 0 || Modifiers\arena_name_to_int\modifier(state\arena word) != 0
+                     return: 0
+                 slot :@@ Walk\arena_named_to_ref_ref\found(arena top word)
+                 if: slot = 0 || Printer\arena_place\field(arena slot) != Printer\field\frame
+@@ -12271,7 +14172,7 @@
+                 while: holder != 0
+                     found :@KernelLmx Walk\state_holder_name_to_ref_lmx\level(state holder name)
+                     # a second Structure of the name at the level makes it ambiguous without (i) (LMX_semantics :2118); the registries of C and a modifier's word are no names that are selected
+-                    if: state\named = 1 && state\twice != 0 && Walk\lmx_text_to_int\among(name "layout tls prototype") = 0 && Modifiers\arena_name_to_int\modifier(state\arena name) = 0 && Walk\state_holder_name_to_size_t\occurrence(state holder name (cast: (size_t) -1) 0 1 0 0) > 1U
++                    if: state\named = 1 && state\twice != 0 && Walk\words_047\among(name) = 0 && Modifiers\arena_name_to_int\modifier(state\arena name) = 0 && Walk\state_holder_name_to_size_t\occurrence(state holder name (cast: (size_t) -1) 0 1 0 0) > 1U
+                         state\named := 2
+                     if: state\named = 1
+                         return: found
+@@ -12433,7 +14334,7 @@
+                         if: current = 0
+                             current := Walk\state_name_to_ref_lmx\structure(state part)
+                             # `Thread\…` and `Message\…` in a program: the names are the language's TYPEs, the kernel's groups of methods are reached by the dot
+-                            if: current != 0 && Walk\lmx_text_to_int\among(part "Thread Message") != 0 && Walk\state_kernel_word_to_int\hides(state part) != 0
++                            if: current != 0 && Walk\words_032\among(part) != 0 && Walk\state_kernel_word_to_int\hides(state part) != 0
+                                 state\named := 0
+                                 return: 0
+                         else:
+@@ -13030,7 +14931,7 @@
+                 if: field != Printer\field\frame
+                     return: 0
+                 head :@KernelLmx Names\arena_slot\lookup(arena slot)
+-                if: head = 0 || Operations\list_name_to_ref_sign\row(state\ops head) != 0 || Walk\lmx_text_to_int\among(head "if else while for until return break continue := throw catch") != 0
++                if: head = 0 || Operations\list_name_to_ref_sign\row(state\ops head) != 0 || Walk\words_071\among(head) != 0
+                     return: 0
+                 # a head that names a method the program sees is its call: the levels of the method up to the root, the root's own cells past the kernel's; the block itself is no method of its name
+                 level :@KernelLmx state\method
+@@ -13060,7 +14961,7 @@
+                 members :@@ (cast: (@@) block\storage)
+                 member :size_t 0U
+                 while: member < length(block)
+-                    if: Printer\arena_place\field(arena members + member) != Printer\field\frame || Walk\lmx_text_to_int\among(Names\arena_slot\lookup(arena members + member) ":=") = 0
++                    if: Printer\arena_place\field(arena members + member) != Printer\field\frame || Walk\words_002\among(Names\arena_slot\lookup(arena members + member)) = 0
+                         return: 0
+                     member := member + 1U
+                 return: 1
+@@ -13415,7 +15316,7 @@
+                     return: Walk\state_form_to_int\note(state "path_noname")
+                 chooser :@@ (cast: (@@) (cast: (@KernelLmx) step@)\storage)
+                 chooser_word :@KernelLmx Names\arena_slot\lookup(arena chooser)
+-                if: chooser_word = 0 || Printer\arena_place\field(arena chooser) != Printer\field\frame || Walk\lmx_text_to_int\among(chooser_word "choose") = 0
++                if: chooser_word = 0 || Printer\arena_place\field(arena chooser) != Printer\field\frame || Walk\words_072\among(chooser_word) = 0
+                     return: Walk\state_form_to_int\note(state "path_noname")
+                 state\wanted := chooser_word
+                 Walk\state_name_to_ref_lmx\structure(state chooser_word)
+@@ -13435,7 +15336,7 @@
+                     if: queried = 0
+                         return: Walk\state_form_to_int\note(state "choose run")
+                 else:
+-                    if: query_word = 0 || Printer\arena_place\field(arena query) != Printer\field\frame || Walk\lmx_text_to_int\among(query_word "type") = 0
++                    if: query_word = 0 || Printer\arena_place\field(arena query) != Printer\field\frame || Walk\words_057\among(query_word) = 0
+                         return: Walk\state_form_to_int\note(state "choose run")
+                     Walk\state_name_to_ref_lmx\structure(state query_word)
+                     if: state\named != 0
+@@ -13879,7 +15780,7 @@
+                 if: Printer\arena_place\field(arena slot) != Printer\field\frame
+                     return: 0
+                 sign :@KernelLmx Names\arena_slot\lookup(arena slot)
+-                if: sign = 0 || Walk\lmx_text_to_int\among(sign ":=") = 0
++                if: sign = 0 || Walk\words_002\among(sign) = 0
+                     return: 0
+                 pair :@KernelLmx (cast: (@KernelLmx) slot@)
+                 if: length(pair) != 2U || Printer\arena_place\field(arena (cast: (@@) pair\storage)) != Printer\field\atom
+@@ -14740,7 +16641,7 @@
+                 holder :@KernelLmx (cast: (@KernelLmx) slot@)
+                 operands :@@ (cast: (@@) holder\storage)
+                 name :@KernelLmx Names\arena_slot\lookup(arena slot)
+-                if: Walk\lmx_text_to_int\among(name "linear") != 0 && length(holder) = 1U
++                if: Walk\words_058\among(name) != 0 && length(holder) = 1U
+                     if: LowerOut\text_char_to_int\put(text '(') != 0
+                         return: 2
+                     straight_written :int Walk\state_slot_text_to_int\node(state operands text)
+@@ -14749,7 +16650,7 @@
+                     if: LowerOut\text_char_to_int\put(text ')') != 0
+                         return: 2
+                     return: 0
+-                if: Walk\lmx_text_to_int\among(name "type") != 0
++                if: Walk\words_057\among(name) != 0
+                     if: length(holder) != 1U
+                         return: Walk\state_form_to_int\note(state "frame_arity")
+                     own_type :@KernelLmx 0
+@@ -14796,7 +16697,7 @@
+                     if: LowerOut\text_word_to_int\add(text "))") != 0
+                         return: 2
+                     return: 0
+-                if: Walk\lmx_text_to_int\among(name "length parent") != 0
++                if: Walk\words_073\among(name) != 0
+                     if: length(holder) != 1U
+                         return: Walk\state_form_to_int\note(state "frame_arity")
+                     # `length(H\int)`: the block of a TYPE has no value of its own yet; C would take the Structure for it
+@@ -14815,7 +16716,7 @@
+                         return: outcome
+                     if: wrap != 0 && LowerOut\text_char_to_int\put(text ')') != 0
+                         return: 2
+-                    if: Walk\lmx_text_to_int\among(name "length") != 0
++                    if: Walk\words_074\among(name) != 0
+                         if: LowerOut\text_word_to_int\add(text "\\length") != 0
+                             return: 2
+                         return: 0
+@@ -14823,7 +16724,7 @@
+                         return: 2
+                     return: 0
+                 # `sizeof` of an Array is the size of its elements (LMX_semantics :105: an Array stores elements of its declared type directly), not of the C name that holds it
+-                if: Walk\lmx_text_to_int\among(name "sizeof") != 0 && length(holder) = 1U
++                if: Walk\words_075\among(name) != 0 && length(holder) = 1U
+                     of_array :int Walk\state_slot_text_to_int\array_size(state operands text)
+                     if: of_array >= 0
+                         return: of_array
+@@ -14833,7 +16734,7 @@
+                         return: 2
+                 else:
+                     # a cast is written as the language spells it, `(cast: (T) expression)` (L1 section 21), and no other call: the TYPE group, a space, the expression
+-                    if: Walk\lmx_text_to_int\among(name "cast") != 0
++                    if: Walk\words_059\among(name) != 0
+                         if: LowerOut\text_word_to_int\add(text "(cast: ") != 0
+                             return: 2
+                     else:
+@@ -14847,14 +16748,14 @@
+                         at := at + 1U
+                         continue
+                     if: emitted != 0U
+-                        if: Walk\lmx_text_to_int\among(name "cast") != 0
++                        if: Walk\words_059\among(name) != 0
+                             if: LowerOut\text_char_to_int\put(text ' ') != 0
+                                 return: 2
+                         else:
+                             if: LowerOut\text_word_to_int\add(text ", ") != 0
+                                 return: 2
+                     # the TYPE of a cast is the group that names it, written as the TYPE it names (a run of @ over a word is the head of a TYPE, not an operation)
+-                    if: at = 0U && Walk\lmx_text_to_int\among(name "cast") != 0
++                    if: at = 0U && Walk\words_059\among(name) != 0
+                         type_field :@@ Walk\state_grouped_to_ref_ref\left(state operands)
+                         made :@KernelLmx Walk\state_slot_origin_to_ref_lmx\head(state type_field 0)
+                         # a cast to a TYPE of C (`(cast: (c.time_t) x)`): the TYPE is written as it stands, c.T being the foreign type (L1_spec section 21)
+@@ -14943,7 +16844,7 @@
+                 arena :@KernelArena state\arena
+                 holder :@KernelLmx (cast: (@KernelLmx) slot@)
+                 name :@KernelLmx Names\arena_slot\lookup(arena slot)
+-                if: name != 0 && Walk\lmx_text_to_int\among(name "var[]") != 0
++                if: name != 0 && Walk\words_052\among(name) != 0
+                     return: indexed_text()
+                 if: name != 0 && Operations\list_name_to_ref_sign\row(state\ops name) = 0
+                     # a Frame that is no call of a method: a cast, sizeof, the length or the parent of a Structure, a door of C; any other head is a call of a method, which is not written yet
+@@ -14951,7 +16852,7 @@
+                         state\sys_name := 0
+                         state\wanted := name
+                         return: called()
+-                    if: (Walk\lmx_text_to_int\among(name "cast sizeof length parent sys.alignof type linear") != 0 && (Walk\lmx_text_to_int\among(name "type linear") = 0 || Walk\state_name_to_ref_lmx\structure(state name) = 0)) || Walk\lmx_system_to_int\is(name) != 0 || CDoor\arena_name_to_int\door(arena name) != 0
++                    if: (Walk\words_076\among(name) != 0 && (Walk\words_077\among(name) = 0 || Walk\state_name_to_ref_lmx\structure(state name) = 0)) || Walk\lmx_system_to_int\is(name) != 0 || CDoor\arena_name_to_int\door(arena name) != 0
+                         return: plain()
+                     state\wanted := name
+                     state\found := 0
+@@ -14961,7 +16862,7 @@
+                             probe_cells :@@ (cast: (@@) holder\storage)
+                             probe_at :size_t 0U
+                             while: probe_at < length(holder)
+-                                if: Printer\arena_place\field(arena probe_cells + probe_at) = Printer\field\frame && Walk\lmx_text_to_int\among(Names\arena_slot\lookup(arena probe_cells + probe_at) ":=") != 0
++                                if: Printer\arena_place\field(arena probe_cells + probe_at) = Printer\field\frame && Walk\words_002\among(Names\arena_slot\lookup(arena probe_cells + probe_at)) != 0
+                                     return: through_call()
+                                 probe_at := probe_at + 1U
+                         return: plain()
+@@ -15084,7 +16985,7 @@
+                     target :size_t next
+                     value_cell :@@ actuals + k
+                     named_actual :int 0
+-                    if: Printer\arena_place\field(arena actuals + k) = Printer\field\frame && Walk\lmx_text_to_int\among(Names\arena_slot\lookup(arena actuals + k) ":=") != 0
++                    if: Printer\arena_place\field(arena actuals + k) = Printer\field\frame && Walk\words_002\among(Names\arena_slot\lookup(arena actuals + k)) != 0
+                         pair :@KernelLmx (cast: (@KernelLmx) (actuals + k)@)
+                         if: length(pair) = 2U && Printer\arena_place\field(arena (cast: (@@) pair\storage)) = Printer\field\atom
+                             named_actual := 1
+@@ -15873,7 +17774,7 @@
+                 if: folded != 0
+                     return: (cast: (int) (folded = 2))
+                 # the operator of the language `sys.c\zero(c.T)` (a zeroed object of C): the cell sys.c, a step, the call zero; L1 spells it `sys\c\zero(c.T)` (L1 section 17, the table of the operators of the machine)
+-                if: length(holder) = 2U && Walk\lmx_text_to_int\among(Names\arena_slot\lookup(arena operands) "sys.c") != 0 && Printer\arena_place\field(arena operands + 1U) = Printer\field\frame && Walk\lmx_text_to_int\among(Names\arena_slot\lookup(arena operands + 1U) "zero") != 0
++                if: length(holder) = 2U && Walk\words_048\among(Names\arena_slot\lookup(arena operands)) != 0 && Printer\arena_place\field(arena operands + 1U) = Printer\field\frame && Walk\words_060\among(Names\arena_slot\lookup(arena operands + 1U)) != 0
+                     zero_holder :@KernelLmx (cast: (@KernelLmx) (operands + 1U)@)
+                     zero_actuals :@@ (cast: (@@) zero_holder\storage)
+                     if: LowerOut\text_word_to_int\add(text "sys\\c\\zero(") != 0
+@@ -16089,9 +17990,9 @@
+                 # `+ - * /` of two decimals is the call of the library's method, by its path in the tree (the kernel brings the row, the library the method: `packages: numbers`)
+                 signs_roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
+                 # `**` is the call of the library's branch of the TYPE of the expression (the kernel brings the row, the library the method: `packages: numbers`)
+-                if: Walk\lmx_text_to_int\among(name "** **=") != 0
++                if: Walk\words_078\among(name) != 0
+                     # of `**=` the TYPE is the place's: the branch's `into` takes its address, so the place is computed once
+-                    int: compound := (cast: (int) (Walk\lmx_text_to_int\among(name "**=") != 0))
++                    int: compound := (cast: (int) (Walk\words_006\among(name) != 0))
+                     typed_cell :@@ slot
+                     if: compound != 0
+                         typed_cell := operands
+@@ -16227,7 +18128,7 @@
+                         return: 2
+                     return: 0
+                 # `+= -= *= /=` of a decimal place is the library's method over the place's address, so the place is computed once
+-                if: signs_roots\decimal_written != 0 && Walk\lmx_text_to_int\among(name "+= -= *= /=") != 0
++                if: signs_roots\decimal_written != 0 && Walk\words_007\among(name) != 0
+                     into_side :int Walk\state_slot_to_int\decimal_value(state operands)
+                     from_side :int Walk\state_slot_to_int\decimal_value(state operands + 1U)
+                     if: into_side = 1 && Walk\state_slot_to_int\decimal_literal(state operands + 1U) = 1
+@@ -16236,11 +18137,11 @@
+                         return: Walk\state_rule_to_int\refuse(state "a decimal is not taken by a place that is not a decimal")
+                     if: into_side = 1 && from_side != 0
+                         in_word :@char "add"
+-                        if: Walk\lmx_text_to_int\among(name "-=") != 0
++                        if: Walk\words_079\among(name) != 0
+                             in_word := "subtract"
+-                        if: Walk\lmx_text_to_int\among(name "*=") != 0
++                        if: Walk\words_080\among(name) != 0
+                             in_word := "multiply"
+-                        if: Walk\lmx_text_to_int\among(name "/=") != 0
++                        if: Walk\words_081\among(name) != 0
+                             in_word := "divide"
+                         in_method :@KernelLmx Walk\state_text_text_text_to_ref_lmx\library(state "Decimal" "place_right_to_decimal" in_word)
+                         in_converter :@KernelLmx Walk\state_text_text_text_to_ref_lmx\library(state "Decimal" "int_to_decimal" "from")
+@@ -16282,7 +18183,7 @@
+                             return: 2
+                         return: 0
+                 sides :int 0
+-                if: signs_roots\decimal_written != 0 && Walk\lmx_text_to_int\among(name "+ - * / = != < <= > >=") != 0
++                if: signs_roots\decimal_written != 0 && Walk\words_082\among(name) != 0
+                     left_side :int Walk\state_slot_to_int\decimal_value(state operands)
+                     right_side :int Walk\state_slot_to_int\decimal_value(state operands + 1U)
+                     # a written number beside a decimal (3) is the library's reading of its spelling, a whole one too
+@@ -16295,24 +18196,24 @@
+                         sides := left_side * 4 + right_side
+                 if: sides != 0
+                     @char: group := "left_right_to_decimal", word := "add"
+-                    if: Walk\lmx_text_to_int\among(name "= != < <= > >=") != 0
++                    if: Walk\words_083\among(name) != 0
+                         group := "left_right_to_int"
+                         word := "equal"
+-                        if: Walk\lmx_text_to_int\among(name "!=") != 0
++                        if: Walk\words_084\among(name) != 0
+                             word := "not_equal"
+-                        if: Walk\lmx_text_to_int\among(name "<") != 0
++                        if: Walk\words_085\among(name) != 0
+                             word := "less"
+-                        if: Walk\lmx_text_to_int\among(name "<=") != 0
++                        if: Walk\words_086\among(name) != 0
+                             word := "less_or_equal"
+-                        if: Walk\lmx_text_to_int\among(name ">") != 0
++                        if: Walk\words_087\among(name) != 0
+                             word := "greater"
+-                        if: Walk\lmx_text_to_int\among(name ">=") != 0
++                        if: Walk\words_088\among(name) != 0
+                             word := "greater_or_equal"
+-                    if: Walk\lmx_text_to_int\among(name "-") != 0
++                    if: Walk\words_011\among(name) != 0
+                         word := "subtract"
+-                    if: Walk\lmx_text_to_int\among(name "*") != 0
++                    if: Walk\words_089\among(name) != 0
+                         word := "multiply"
+-                    if: Walk\lmx_text_to_int\among(name "/") != 0
++                    if: Walk\words_090\among(name) != 0
+                         word := "divide"
+                     method :@KernelLmx Walk\state_text_text_text_to_ref_lmx\library(state "Decimal" group word)
+                     if: method = 0
+@@ -16373,7 +18274,7 @@
+                 if: wrap_left != 0 && LowerOut\text_char_to_int\put(text '(') != 0
+                     return: 2
+                 outer :@KernelLmx state\open_type
+-                assigning :int Walk\lmx_text_to_int\among(name ":=")
++                assigning :int Walk\words_002\among(name)
+                 if: Walk\state_slot_to_int\open_operand(state operands) != 0
+                     state\open_type := Walk\state_operands_which_assign_to_ref_lmx\type(state operands 0U assigning)
+                 if: row\kind = Operations\kinds\assignment && state\flat != 0 && Walk\state_slot_text_to_int\empty_target(state operands text) != 0
+@@ -16411,8 +18312,8 @@
+                 if: length(holder) = 1U && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena slot) "@") != 0 && Walk\state_array_name_to_int\declared(state (cast: (@@) holder\storage)) = 1
+                     return: Walk\state_slot_text_to_int\node(state (cast: (@@) holder\storage) text)
+                 one_roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
+-                if: one_roots\decimal_written != 0 && Walk\lmx_text_to_int\among(Operations\list_name_to_ref_lmx\sign(state\ops Names\arena_slot\lookup(arena slot)) "- +") != 0 && Walk\state_slot_to_int\decimal_value(state (cast: (@@) holder\storage)) = 1
+-                    if: Walk\lmx_text_to_int\among(Operations\list_name_to_ref_lmx\sign(state\ops Names\arena_slot\lookup(arena slot)) "+") != 0
++                if: one_roots\decimal_written != 0 && Walk\words_091\among(Operations\list_name_to_ref_lmx\sign(state\ops Names\arena_slot\lookup(arena slot))) != 0 && Walk\state_slot_to_int\decimal_value(state (cast: (@@) holder\storage)) = 1
++                    if: Walk\words_010\among(Operations\list_name_to_ref_lmx\sign(state\ops Names\arena_slot\lookup(arena slot))) != 0
+                         return: Walk\state_slot_text_to_int\node(state (cast: (@@) holder\storage) text)
+                     negate :@KernelLmx Walk\state_text_text_text_to_ref_lmx\library(state "Decimal" "value_to_decimal" "negate")
+                     if: negate = 0
+@@ -16428,9 +18329,9 @@
+                     if: LowerOut\text_char_to_int\put(text ')') != 0
+                         return: 2
+                     return: 0
+-                if: one_roots\decimal_written != 0 && Walk\lmx_text_to_int\among(Operations\list_name_to_ref_lmx\sign(state\ops Names\arena_slot\lookup(arena slot)) "++ --") != 0 && Walk\state_slot_to_int\decimal_value(state (cast: (@@) holder\storage)) = 1
++                if: one_roots\decimal_written != 0 && Walk\words_019\among(Operations\list_name_to_ref_lmx\sign(state\ops Names\arena_slot\lookup(arena slot))) != 0 && Walk\state_slot_to_int\decimal_value(state (cast: (@@) holder\storage)) = 1
+                     before_word :@char "increment"
+-                    if: Walk\lmx_text_to_int\among(Operations\list_name_to_ref_lmx\sign(state\ops Names\arena_slot\lookup(arena slot)) "--") != 0
++                    if: Walk\words_092\among(Operations\list_name_to_ref_lmx\sign(state\ops Names\arena_slot\lookup(arena slot))) != 0
+                         before_word := "decrement"
+                     before_method :@KernelLmx Walk\state_text_text_text_to_ref_lmx\library(state "Decimal" "place_to_decimal" before_word)
+                     if: before_method = 0
+@@ -16450,9 +18351,9 @@
+                     return: 0
+                 if: LowerOut\text_lmx_to_int\add(text Operations\list_name_to_ref_lmx\sign(state\ops Names\arena_slot\lookup(arena slot))) != 0 || LowerOut\text_char_to_int\put(text '(') != 0
+                     return: 2
+-                if: state\flat != 0 && Walk\lmx_text_to_int\among(Operations\list_name_to_ref_lmx\sign(state\ops Names\arena_slot\lookup(arena slot)) "++ --") != 0 && Walk\state_slot_text_to_int\empty_target(state (cast: (@@) holder\storage) text) != 0
++                if: state\flat != 0 && Walk\words_019\among(Operations\list_name_to_ref_lmx\sign(state\ops Names\arena_slot\lookup(arena slot))) != 0 && Walk\state_slot_text_to_int\empty_target(state (cast: (@@) holder\storage) text) != 0
+                     return: 1
+-                if: state\flat != 0 && Walk\lmx_text_to_int\among(Operations\list_name_to_ref_lmx\sign(state\ops Names\arena_slot\lookup(arena slot)) "@") != 0 && Walk\state_slot_text_to_int\immutable_address(state (cast: (@@) holder\storage) text) != 0
++                if: state\flat != 0 && Walk\words_025\among(Operations\list_name_to_ref_lmx\sign(state\ops Names\arena_slot\lookup(arena slot))) != 0 && Walk\state_slot_text_to_int\immutable_address(state (cast: (@@) holder\storage) text) != 0
+                     return: 1
+                 outcome :int Walk\state_slot_text_to_int\node(state (cast: (@@) holder\storage) text)
+                 if: outcome != 0
+@@ -16468,12 +18369,12 @@
+                 sign :@KernelLmx Operations\list_name_to_ref_lmx\sign(state\ops Names\arena_slot\lookup(arena slot))
+                 above :@@ (cast: (@@) holder\storage)
+                 outcome :int 0
+-                if: state\flat != 0 && Walk\lmx_text_to_int\among(sign "++ --") != 0 && Walk\state_slot_text_to_int\empty_target(state above text) != 0
++                if: state\flat != 0 && Walk\words_019\among(sign) != 0 && Walk\state_slot_text_to_int\empty_target(state above text) != 0
+                     return: 1
+                 after_roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
+-                if: after_roots\decimal_written != 0 && Walk\lmx_text_to_int\among(sign "++ --") != 0 && Walk\state_slot_to_int\decimal_value(state above) = 1
++                if: after_roots\decimal_written != 0 && Walk\words_019\among(sign) != 0 && Walk\state_slot_to_int\decimal_value(state above) = 1
+                     after_word :@char "take_increment"
+-                    if: Walk\lmx_text_to_int\among(sign "--") != 0
++                    if: Walk\words_092\among(sign) != 0
+                         after_word := "take_decrement"
+                     after_method :@KernelLmx Walk\state_text_text_text_to_ref_lmx\library(state "Decimal" "place_to_decimal" after_word)
+                     if: after_method = 0
+@@ -16489,7 +18390,7 @@
+                     if: LowerOut\text_word_to_int\add(text "))") != 0
+                         return: 2
+                     return: 0
+-                if: Walk\lmx_text_to_int\among(sign "@") = 0
++                if: Walk\words_025\among(sign) = 0
+                     if: LowerOut\text_char_to_int\put(text '(') != 0
+                         return: 2
+                     outcome := Walk\state_slot_text_to_int\node(state above text)
+@@ -16574,7 +18475,7 @@
+                         k := k + 1U
+                         continue
+                     labelled_actual :int 0
+-                    if: Printer\arena_place\field(arena actuals + k) = Printer\field\frame && Walk\lmx_text_to_int\among(Names\arena_slot\lookup(arena actuals + k) ":=") != 0
++                    if: Printer\arena_place\field(arena actuals + k) = Printer\field\frame && Walk\words_002\among(Names\arena_slot\lookup(arena actuals + k)) != 0
+                         pair :@KernelLmx (cast: (@KernelLmx) (actuals + k)@)
+                         if: length(pair) = 2U && Printer\arena_place\field(arena (cast: (@@) pair\storage)) = Printer\field\atom
+                             labelled_actual := 1
+@@ -18046,7 +19947,7 @@
+                 if: field != Printer\field\frame && field != Printer\field\group && field != Printer\field\square
+                     return: 0
+                 name :@KernelLmx Names\arena_slot\lookup(arena slot)
+-                if: field = Printer\field\frame && name != 0 && Walk\lmx_text_to_int\among(name "sizeof type length sys.alignof satisfies") != 0
++                if: field = Printer\field\frame && name != 0 && Walk\words_093\among(name) != 0
+                     return: 0
+                 holder :@KernelLmx (cast: (@KernelLmx) slot@)
+                 cells :@@ (cast: (@@) holder\storage)
+@@ -18130,7 +20031,7 @@
+                     return: Walk\state_root_slot_unsure_indent_text_to_int\taken_out(state 0 cells 0 indent text)
+                 if: said = Builder\cells\word_return && length(holder) = 1U
+                     return: Walk\state_root_slot_unsure_indent_text_to_int\taken_out(state cells cells 0 indent text)
+-                if: Walk\lmx_text_to_int\among(name ":=") != 0 && length(holder) = 2U
++                if: Walk\words_002\among(name) != 0 && length(holder) = 2U
+                     target :int Walk\state_root_slot_unsure_indent_text_to_int\taken_out(state 0 cells 0 indent text)
+                     if: target != 0
+                         return: target
+@@ -18251,9 +20152,9 @@
+                 while: at < length(holder)
+                     deeper :int guarded
+                     if: field = Printer\field\frame && head != 0
+-                        if: Walk\lmx_text_to_int\among(head "&& || choose") != 0 && at != 0U
++                        if: Walk\words_094\among(head) != 0 && at != 0U
+                             deeper := 1
+-                        if: Walk\lmx_text_to_int\among(head "while until") != 0 && at = 0U
++                        if: Walk\words_095\among(head) != 0 && at = 0U
+                             deeper := 1
+                         if: Printer\arena_name_word\equals(arena head "for") != 0 && (at = 1U || at = 2U)
+                             deeper := 1
+@@ -18644,17 +20545,17 @@
+                     if: field != Printer\field\comment && field != Printer\field\skip
+                         place :@@KernelLmx 0
+                         if: field = Printer\field\frame
+-                            if: Walk\lmx_text_to_int\among(name "ask") != 0
++                            if: Walk\words_096\among(name) != 0
+                                 place := @(parts\asks)
+-                            if: Walk\lmx_text_to_int\among(name "answer") != 0
++                            if: Walk\words_097\among(name) != 0
+                                 place := @(parts\answers)
+-                            if: Walk\lmx_text_to_int\among(name "undelivered") != 0
++                            if: Walk\words_098\among(name) != 0
+                                 place := @(parts\losses)
+-                            if: Walk\lmx_text_to_int\among(name "catch") != 0
++                            if: Walk\words_026\among(name) != 0
+                                 place := @(parts\catches)
+-                            if: Walk\lmx_text_to_int\among(name "unanswered") != 0
++                            if: Walk\words_099\among(name) != 0
+                                 place := @(parts\lates)
+-                            if: Walk\lmx_text_to_int\among(name "timeout") != 0
++                            if: Walk\words_100\among(name) != 0
+                                 place := @(parts\limits)
+                         wanted@ := name
+                         if: place = 0
+--- a/lmx-dev/kernel-3/tests/walk_check.lm2
++++ b/lmx-dev/kernel-3/tests/walk_check.lm2
+@@ -358,7 +358,7 @@
+                     Walk\state_slot_out_to_int\type(state inner + side + 1U rc)
+                     before_left :@KernelLmx lc\type
+                     before_right :@KernelLmx rc\type
+-                    if: use = 1 && Walk\lmx_text_to_int\among(name ":=") != 0
++                    if: use = 1 && Walk\words_002\among(name) != 0
+                         Walk\state_left_right_to_int\placed(state lc rc)
+                     else:
+                         Walk\state_left_right_to_int\decide(state lc rc)

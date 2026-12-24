@@ -1464,6 +1464,9 @@ immutable:
                 # `throws:` is the description of the method and `catch:` is passed over on the straight way (html LMX_semantics, 10.3.2)
                 if: word != 0 && Printer\arena_place\field(arena slot) = Printer\field\frame && (Printer\arena_name_word\equals(arena word "throws") != 0 || Printer\arena_name_word\equals(arena word "catch") != 0)
                     return: Interpreter\flows\next
+                # a call to another Thread (html/LMX_semantics 15.11)
+                if: word != 0 && Printer\arena_place\field(arena slot) = Printer\field\frame && Printer\arena_name_word\equals(arena word "post") != 0
+                    return: InterpreterPost\state_slot_to_int\posted(state slot)
                 if: word != 0 && Printer\arena_place\field(arena slot) = Printer\field\frame && Printer\arena_name_word\equals(arena word "throw") != 0
                     failing :@KernelLmx (cast: (@KernelLmx) slot@)
                     failure :@@ (cast: (@@) failing\storage)

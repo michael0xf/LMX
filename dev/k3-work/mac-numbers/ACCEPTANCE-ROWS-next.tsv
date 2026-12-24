@@ -1,1 +1,3 @@
 decimal_case_array	decimal_case_array.lm2	DecimalCaseArray\run	0	packages: numbers; decimal as a case: branch chosen by the TYPE and as the element of an Array: signs and comparisons of elements, a list, a loop, a []decimal input, a copy
+decimal_from_int	decimal_from_int.lm2	DecimalFromInt\run	0	packages: numbers; an int into a decimal place: initial value, assignment, actual, result, element
+decimal_from_double_refused	decimal_from_double_refused.lm2	DecimalFromDoubleRefused\run	refused:11	a double has no route into a decimal place

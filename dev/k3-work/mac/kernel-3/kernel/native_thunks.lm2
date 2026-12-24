@@ -104,8 +104,10 @@ immutable:
                         signature :@char L1EmitDecl\signature_text(arena := arena, body := group, signature_name := name, noted := noted)
                         if: c_name = 0 || signature = 0
                             return: 1
+                        # what the C function takes beside the values: the graph first, hidden places, failures (by the names the writer of the unit gives them)
+                        takes :size_t NativeThunks\arena_structure_to_size_t\taken(arena group)
                         number :size_t 0U
-                        if: NativeThunks\text_to_int\shaped(noted declarations_text shapes @number) != 0
+                        if: NativeThunks\text_to_int\shaped(noted declarations_text shapes @number takes) != 0
                             return: 1
                         # a line of a function: its C name, a space, its shape
                         # … and its path `Module\group\method`, quoted for the L1 text: the start of the program finds the method by it
@@ -118,7 +120,7 @@ immutable:
                             if: LowerOut\text_char_to_int\put(rows path\bytes[letter]) != 0
                                 return: 1
                             letter := letter + 1U
-                        if: LowerOut\text_word_to_int\add(rows "\"\n") != 0
+                        if: LowerOut\text_word_to_int\add(rows "\" ") != 0 || LowerOut\text_number_to_int\write(rows takes) != 0 || LowerOut\text_char_to_int\put(rows '\n') != 0
                             return: 1
                         count@ := count@ + 1U
                         Memory\address\free(c_name)
@@ -127,11 +129,42 @@ immutable:
                         LowerOut\text_to_int\release(noted)
                 return: 0
         ---
+        arena_structure_to_size_t:
+            arena :@KernelArena
+            group :@KernelLmx
+            return: size_t
+            # the bits of a row's `takes` by the formals of the group: `lm0_graph` 1, the places of a failure `lm_f` and `lm_f_N` 4, another `lm_` name 2
+            taken:
+                bits :size_t 0U
+                at :size_t 0U
+                while: at < L1Graph\slots\count(group)
+                    cell :@@ L1Graph\slot_at\address(group at)
+                    at := at + 1U
+                    if: L1EmitDecl\code_child\check(arena cell) != 0
+                        continue
+                    name :@KernelLmx L1Graph\declaration_name\lookup(arena cell)
+                    if: name = 0
+                        name := L1Graph\cell_name\lookup(arena cell)
+                    if: name = 0 || length(name) < 3U
+                        continue
+                    chars :@char (cast: (@char) name\storage)
+                    if: length(name) = 9U && Memory\left_right_count\compare(chars "lm0_graph" 9U) = 0
+                        bits := bits | 1U
+                        continue
+                    if: Memory\left_right_count\compare(chars "lm_" 3U) != 0
+                        continue
+                    if: chars[3] = 'f' && (length(name) = 4U || chars[4] = '_')
+                        bits := bits | 4U
+                    else:
+                        bits := bits | 2U
+                return: bits
+        ---
         text_to_int:
             noted :@LowerText
             declarations_text :@LowerText
             shapes :@LowerText
             number :@size_t
+            takes :size_t
             return: int
             # the shape of the TYPEs `noted` (each followed by a space, the result first): its number in `shapes`, added where it is new
             shaped:
@@ -140,6 +173,7 @@ immutable:
                     return: 1
                 from :size_t 0U
                 at :size_t 0U
+                words :size_t 0U
                 while: at < noted\used
                     if: noted\bytes[at] != ' '
                         at := at + 1U
@@ -148,6 +182,12 @@ immutable:
                     size :size_t at - from
                     at := at + 1U
                     from := at
+                    words := words + 1U
+                    # the second word is the first parameter: the graph, where the method takes it
+                    if: words = 2U && (takes & 1U) != 0U
+                        if: LowerOut\text_word_to_int\add(line "G ") != 0
+                            return: 1
+                        continue
                     if: NativeThunks\text_bytes_count_to_int\fnptr(declarations_text word size) != 0
                         if: LowerOut\text_word_to_int\add(line "fn ") != 0
                             return: 1
@@ -223,7 +263,7 @@ immutable:
                     module := "LmProgramNative"
                 declarations :@LowerText added_declarations
                 methods :@LowerText added_methods
-                if: LowerOut\text_word_to_int\add(declarations "fnptr: lm_native_thunk (actuals :@@; result :@; failure :@; entry :@) int\nfnptr: lm_native_fn () void\nstruct: lm_native_row\n    entry :@ 0\n    shape :uint 0\n    path :@char 0\nstruct: lm_native_shape\n    thunk :lm_native_thunk 0\nstruct: lm_native_count\n    rows :size_t 0\n") != 0
+                if: LowerOut\text_word_to_int\add(declarations "fnptr: lm_native_thunk (actuals :@@; result :@; failure :@; entry :@; graph :@) int\nfnptr: lm_native_fn () void\nstruct: lm_native_row\n    entry :@ 0\n    shape :uint 0\n    path :@char 0\n    takes :uint 0\nstruct: lm_native_shape\n    thunk :lm_native_thunk 0\nstruct: lm_native_count\n    rows :size_t 0\n") != 0
                     return: 1
                 thunks :@LowerText LowerOut\to_ref_text\new()
                 table :@LowerText LowerOut\to_ref_text\new()
@@ -250,19 +290,21 @@ immutable:
                     p := p + 1U
                     start := p
                 if: number != 0U
-                    if: LowerOut\text_word_to_int\add(methods module) != 0 || LowerOut\text_word_to_int\add(methods ":\n    thunk:\n        actuals :@@\n        result :@\n        failure :@\n        entry :@\n        return: int\n") != 0 || LowerOut\text_bytes_count_to_int\add(methods thunks\bytes thunks\used) != 0
+                    if: LowerOut\text_word_to_int\add(methods module) != 0 || LowerOut\text_word_to_int\add(methods ":\n    thunk:\n        actuals :@@\n        result :@\n        failure :@\n        entry :@\n        graph :@\n        return: int\n") != 0 || LowerOut\text_bytes_count_to_int\add(methods thunks\bytes thunks\used) != 0
                         return: 1
                 else:
                     if: LowerOut\text_word_to_int\add(table "[0] ") != 0
                         return: 1
-                if: LowerOut\text_word_to_int\add(methods "const:\n    ") != 0 || LowerOut\text_word_to_int\add(methods prefix) != 0 || LowerOut\text_word_to_int\add(methods "rows :[]lm_native_row [") != 0 || LowerOut\text_bytes_count_to_int\add(methods rows\bytes rows\used) != 0 || LowerOut\text_word_to_int\add(methods "[0 0 0]]\n    ") != 0
+                if: LowerOut\text_word_to_int\add(methods "const:\n    ") != 0 || LowerOut\text_word_to_int\add(methods prefix) != 0 || LowerOut\text_word_to_int\add(methods "rows :[]lm_native_row [") != 0 || LowerOut\text_bytes_count_to_int\add(methods rows\bytes rows\used) != 0 || LowerOut\text_word_to_int\add(methods "[0 0 0 0]]\n    ") != 0
                     return: 1
                 if: LowerOut\text_word_to_int\add(methods prefix) != 0 || LowerOut\text_word_to_int\add(methods "thunks :[]lm_native_shape [") != 0 || LowerOut\text_bytes_count_to_int\add(methods table\bytes table\used - 1U) != 0 || LowerOut\text_word_to_int\add(methods "]\n    ") != 0
+                    return: 1
+                if: LowerOut\text_word_to_int\add(methods prefix) != 0 || LowerOut\text_word_to_int\add(methods "thunk_count :[]lm_native_count [[") != 0 || LowerOut\text_number_to_int\write(methods number) != 0 || LowerOut\text_word_to_int\add(methods "]]\n    ") != 0
                     return: 1
                 if: LowerOut\text_word_to_int\add(methods prefix) != 0 || LowerOut\text_word_to_int\add(methods "row_count :[]lm_native_count [[") != 0 || LowerOut\text_number_to_int\write(methods count) != 0 || LowerOut\text_word_to_int\add(methods "]]\n") != 0
                     return: 1
                 # a whole unit has the program's tables too, empty: the kernel's code names both, wherever it stands
-                if: program = 0 && LowerOut\text_word_to_int\add(methods "    lm_program_rows :[]lm_native_row [[0 0 0]]\n    lm_program_thunks :[]lm_native_shape [[0]]\n    lm_program_row_count :[]lm_native_count [[0]]\n") != 0
+                if: program = 0 && LowerOut\text_word_to_int\add(methods "    lm_program_rows :[]lm_native_row [[0 0 0 0]]\n    lm_program_thunks :[]lm_native_shape [[0]]\n    lm_program_thunk_count :[]lm_native_count [[0]]\n    lm_program_row_count :[]lm_native_count [[0]]\n") != 0
                     return: 1
                 LowerOut\text_to_int\release(thunks)
                 LowerOut\text_to_int\release(table)
@@ -289,7 +331,7 @@ immutable:
                     from := at
                     count@ := count@ + 1U
                     if: line = lines\used
-                        if: LowerOut\text_word_to_int\add(out "[0 0 0] ") != 0
+                        if: LowerOut\text_word_to_int\add(out "[0 0 0 0] ") != 0
                             return: 1
                         continue
                     if: NativeThunks\text_count_text_to_int\row(lines line out) != 0
@@ -340,6 +382,7 @@ immutable:
                 from :size_t 0U
                 at :size_t 0U
                 index :size_t 0U
+                place :size_t 0U
                 taken :int 0
                 while: at < size
                     if: line[at] != ' '
@@ -359,8 +402,13 @@ immutable:
                             return: 1
                     if: LowerOut\text_char_to_int\put(params 'a') != 0 || LowerOut\text_number_to_int\write(params index) != 0 || LowerOut\text_word_to_int\add(params " :") != 0 || NativeThunks\text_bytes_count_stars_to_int\typed(params word word_size 0) != 0
                         return: 1
-                    if: LowerOut\text_word_to_int\add(actuals "(cast: (") != 0 || NativeThunks\text_bytes_count_stars_to_int\typed(actuals word word_size 1) != 0 || LowerOut\text_word_to_int\add(actuals ") actuals[") != 0 || LowerOut\text_number_to_int\write(actuals index) != 0 || LowerOut\text_word_to_int\add(actuals "U])[0U]") != 0
-                        return: 1
+                    if: word_size = 1U && word[0] = 'G'
+                        if: LowerOut\text_word_to_int\add(actuals "graph") != 0
+                            return: 1
+                    else:
+                        if: LowerOut\text_word_to_int\add(actuals "(cast: (") != 0 || NativeThunks\text_bytes_count_stars_to_int\typed(actuals word word_size 1) != 0 || LowerOut\text_word_to_int\add(actuals ") actuals[") != 0 || LowerOut\text_number_to_int\write(actuals place) != 0 || LowerOut\text_word_to_int\add(actuals "U])[0U]") != 0
+                            return: 1
+                        place := place + 1U
                     index := index + 1U
                 nothing :int (cast: (int) (result_size = 4U && Memory\left_right_count\compare(result "void" 4U) = 0))
                 if: LowerOut\text_word_to_int\add(declarations "fnptr: ") != 0 || LowerOut\text_word_to_int\add(declarations shape_prefix) != 0 || LowerOut\text_number_to_int\write(declarations number) != 0 || LowerOut\text_word_to_int\add(declarations " (") != 0 || LowerOut\text_bytes_count_to_int\add(declarations params\bytes params\used) != 0 || LowerOut\text_word_to_int\add(declarations ") ") != 0
@@ -399,4 +447,6 @@ immutable:
                         return: 1
                 if: size = 2U && word[0] = 'f' && word[1] = 'n'
                     return: LowerOut\text_word_to_int\add(out "lm_native_fn")
+                if: size = 1U && word[0] = 'G'
+                    return: LowerOut\text_char_to_int\put(out '@')
                 return: LowerOut\text_bytes_count_to_int\add(out word size)

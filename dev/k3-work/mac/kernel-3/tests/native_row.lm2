@@ -1,0 +1,149 @@
+include: "<stddef.h>"
+
+# The native row of the constant table (kernel/calls.lm2, fifth and fable_pc): a row holds the entry of a native method and the shape of its
+# C signature; the rows are found by their number, the position in the table: a number at or beyond the count finds nothing and answers 0.
+# A check of the LMX side with its rows filled by hand: five rows; shape 0 is a thunk that calls the entry it is given and adds the second
+# actual; shape 1 is a thunk that reports a failure; row 3 has shape 2, an empty thunk slot; row 4 has shape 7, out of range for the three
+# thunks. The finds: 0, 1, 2 and the last number give their rows; the count and beyond (5, 9) give 0. A call through the row answers the
+# thunk's status, or 1 with nothing called where the slot is empty or the shape is out of range.
+NativeRowCheck:
+    import: @layout
+    thunk_data:
+        actuals :@@
+        result :@
+        failure :@
+        entry :@
+        graph :@
+        return: int
+    ---
+    Thunk_Entry :: @(NativeRowCheck\thunk_data)
+    callee_data:
+        value :int
+        return: int
+    ---
+    Callee_Entry :: @(NativeRowCheck\callee_data)
+    # the entries of the rows: the methods that the thunk of shape 0 calls through the entry it is given
+    Doubler:
+        value :int
+        return: int
+        run:
+            return: value * 2
+        ---
+        triple:
+            return: value * 3
+        ---
+    ---
+    # the thunks, in the Thunk shape: the places of the actuals, the place of the result, the place of a failure, the entry, the int status
+    Thunks:
+        actuals :@@
+        result :@
+        failure :@
+        entry :@
+        graph :@
+        return: int
+        apply:
+            callee :@Callee_Entry (cast: (@Callee_Entry) entry)
+            first :@int (cast: (@int) actuals[0])
+            second :@int (cast: (@int) actuals[1])
+            out :@int (cast: (@int) result)
+            x :int (first@)
+            out@ := callee(x) + second@
+            return: 0
+        ---
+        fail:
+            cell :@int (cast: (@int) failure)
+            cell@ := 7
+            return: 2
+        ---
+    ---
+    return: int
+    run:
+        doubler :@Callee_Entry @(Doubler\run)
+        tripler :@Callee_Entry @(Doubler\triple)
+        apply_thunk :@Thunk_Entry @(Thunks\apply)
+        fail_thunk :@Thunk_Entry @(Thunks\fail)
+        # the rows, by number: 0 applies doubler, 1 fails, 2 applies tripler, 3 is an empty slot, 4 is out of range for the three thunks
+        rows :@KernelNativeRow (cast: (@KernelNativeRow) Memory\count_size\allocate(5U sizeof(KernelNativeRow)))
+        row_0 :@KernelNativeRow rows + 0U
+        row_0\entry := (cast: (@) doubler)
+        row_0\shape := 0U
+        row_1 :@KernelNativeRow rows + 1U
+        row_1\entry := (cast: (@) tripler)
+        row_1\shape := 1U
+        row_2 :@KernelNativeRow rows + 2U
+        row_2\entry := (cast: (@) tripler)
+        row_2\shape := 0U
+        row_3 :@KernelNativeRow rows + 3U
+        row_3\entry := (cast: (@) doubler)
+        row_3\shape := 2U
+        row_4 :@KernelNativeRow rows + 4U
+        row_4\entry := (cast: (@) doubler)
+        row_4\shape := 7U
+        # the thunk of each shape: shape 0 applies, shape 1 fails, shape 2 is an empty slot
+        thunks :[3]@
+        thunks[0] := (cast: (@) apply_thunk)
+        thunks[1] := (cast: (@) fail_thunk)
+        thunks[2] := 0
+        # the actuals: 5 and 3, by their places
+        a_cell :int 5
+        b_cell :int 3
+        a_place :@ @a_cell
+        b_place :@ @b_cell
+        actual_places :[2]@
+        actual_places[0] := a_place
+        actual_places[1] := b_place
+        # the results and the failures, one place for each call
+        results :[5]int [0 0 0 0 0]
+        failures :[5]int [0 0 0 0 0]
+        r0 :@ @results[0]
+        r1 :@ @results[1]
+        r2 :@ @results[2]
+        r3 :@ @results[3]
+        r4 :@ @results[4]
+        f0 :@ @failures[0]
+        f1 :@ @failures[1]
+        f2 :@ @failures[2]
+        f3 :@ @failures[3]
+        f4 :@ @failures[4]
+        # the finds: the numbers 0, 1, 2 and 4 give their rows; 5 (the count) and 9 (beyond) give 0
+        rows_first :@KernelNativeRow rows + 0U
+        row_at_1 :@KernelNativeRow rows + 1U
+        row_at_2 :@KernelNativeRow rows + 2U
+        row_at_4 :@KernelNativeRow rows + 4U
+        found_0 :@KernelNativeRow Calls\rows_count_number\find(rows_first 5U 0U)
+        found_1 :@KernelNativeRow Calls\rows_count_number\find(rows_first 5U 1U)
+        found_2 :@KernelNativeRow Calls\rows_count_number\find(rows_first 5U 2U)
+        found_3 :@KernelNativeRow Calls\rows_count_number\find(rows_first 5U 3U)
+        found_4 :@KernelNativeRow Calls\rows_count_number\find(rows_first 5U 4U)
+        beyond_5 :@KernelNativeRow Calls\rows_count_number\find(rows_first 5U 5U)
+        beyond_9 :@KernelNativeRow Calls\rows_count_number\find(rows_first 5U 9U)
+        if: found_0 != rows_first
+            return: 1
+        if: found_1 != row_at_1
+            return: 2
+        if: found_2 != row_at_2
+            return: 3
+        if: found_4 != row_at_4
+            return: 4
+        if: beyond_5 != 0 || beyond_9 != 0
+            return: 5
+        # the calls: the status of the thunk, its results and failures; the same actuals for each call
+        thunk_table :@@ @thunks[0]
+        actual_table :@@ @actual_places[0]
+        status_0 :int Calls\row_thunks_count_actuals_result_failure_graph\call(found_0 thunk_table 3U actual_table r0 f0 0)
+        if: status_0 != 0 || results[0] != 13 || failures[0] != 0
+            return: 9
+        status_2 :int Calls\row_thunks_count_actuals_result_failure_graph\call(found_2 thunk_table 3U actual_table r1 f1 0)
+        if: status_2 != 0 || results[1] != 18 || failures[1] != 0
+            return: 10
+        status_1 :int Calls\row_thunks_count_actuals_result_failure_graph\call(found_1 thunk_table 3U actual_table r2 f2 0)
+        if: status_1 != 2 || results[2] != 0 || failures[2] != 7
+            return: 11
+        status_3 :int Calls\row_thunks_count_actuals_result_failure_graph\call(found_3 thunk_table 3U actual_table r3 f3 0)
+        if: status_3 != 1 || results[3] != 0 || failures[3] != 0
+            return: 12
+        status_4 :int Calls\row_thunks_count_actuals_result_failure_graph\call(found_4 thunk_table 3U actual_table r4 f4 0)
+        if: status_4 != 1 || results[4] != 0 || failures[4] != 0
+            return: 13
+        return: 0
+end: NativeRowCheck

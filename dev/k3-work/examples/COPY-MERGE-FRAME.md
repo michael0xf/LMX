@@ -39,4 +39,13 @@ A line of the list is not an input: no actual fills it and no signature names it
 - Another consumer (`Other\use(Copied)`) and `copy` in CODE (`copied :@ (copy(@Pair))`): 15 now. None of these may give 0 silently or read another field: a row of the table for each refusal.
 - An explicit path `Copied\x` from outside (fable_pc): a step to a field the Structure does not physically have, so EXACTLY the status and words that `Original\z` (no `z` declared) gets today; if the two differ, that difference is the finding to report. `Copied\copy` reads the written call as data and is no refusal.
 
-Cases (fable_pc): `Copied` with `sum: return: x + y` gives 13, and 14 after `Original\x := 6`; `Combined` gives 14, and after that store **14 or 15 — not settled**: fable_pc wrote «still 14 (its own copies)», mac-opus's term 2 (the value is read from the source's record at entry) gives 15; the graph printed by `sys.toLmx` is the written text before and after.
+## Cases (fable_pc's ruling, 24 December)
+
+Each activation that uses `Combined` as DATA performs the merge anew from the sources as the graph holds them then; inside ONE activation it is done once and its records are the frame's own. So `sum` returns `x * 100 + y` (a plain `x + y` would give 14 for both and prove nothing), and the store `Original\x := 6` stands inside the activation, between two reads (the row names the line):
+
+| Structure | first read | after the store, same activation | a new call |
+| --- | --- | --- | --- |
+| `Copied: copy(@Original)` | 508 | 608 | 608 |
+| `Combined: merge(@Original @Replacement)` | 509 | 509 | 609 |
+
+The graph printed by `sys.toLmx` is the written text before and after.

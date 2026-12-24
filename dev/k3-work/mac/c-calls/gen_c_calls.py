@@ -1,11 +1,14 @@
 #!/usr/bin/env python3
-# dev/k3-work/mac/c-calls/gen_c_calls.py (mac-haiku, for mac, 24 December 2026): one test per form of the c.* calls in the interpreter. Each test is a
-# module of its own: the group text_expected of lmx-dev/kernel-3/tests/interpreter_bare.lm2, copied as it stands, and one run method that gives the
-# harness one text. The text is a method; the harness runs it through Interpreter\arena_group_method_arguments_result_rule_to_int\run and compares the
-# value with the expected value, or, with the words given, the words of the refusal. The words given are the refusal of the published kernel for
-# these forms now: "a call of what is not one method of the program is not interpreted yet". After the prototype, the text gives the value of the compiled program: then the
-# expected value and the words change. A text the harness does not match prints its rule (the words it got) on the standard output.
+# dev/k3-work/mac/c-calls/gen_c_calls.py (mac-haiku, for mac, 24 December 2026): one test per form of the c.* calls in the interpreter, each a module of
+# its own. Two kinds. (1) strcmp stays a foreign text: the group text_expected of lmx-dev/kernel-3/tests/interpreter_bare.lm2, copied as it stands, gives
+# the harness one text, and the test passes where the interpreter refuses it with the words of the refusal. (2) The other nine have the call in the
+# method run of a group of the program itself (CCall<Form>Form). The harness own_expected (the thread's own graph, as exchange.lm2 does it) finds that
+# group by its name, its method by its name, runs the method through Interpreter\arena_group_method_arguments_result_rule_to_int\run and compares the
+# value with the expected one. Until the interpreter gives the value of a c.* call, the run is refused: the harness prints the words of the refusal
+# ("a call of what is not one method of the program is not interpreted yet") and the test is red with them. The two comparisons are the first slice
+# of the generator with the operator calls: `c.strcmp(a b) != 0` and `c.strstr(a "zz") = 0`, both expected 1.
 #   python3 -B dev/k3-work/mac/c-calls/gen_c_calls.py
+# The tests run as tests of the tool (their files go into the tool's sources/tests, where a name such as Walk is declared for them).
 import pathlib
 
 HERE = pathlib.Path(__file__).resolve().parent
@@ -25,20 +28,66 @@ def method(body):
     return "main:\n    return: int\n    run:\n" + body
 
 
-FORMS = {
+# (1) the foreign text: strcmp, as before
+FOREIGN = {
     "strcmp": method('        a :@char (cast: (@char) "abc")\n        b :@char (cast: (@char) "abd")\n        return: c.strcmp(a b)\n'),
-    "strstr": method('        a :@char (cast: (@char) "hello")\n        p :@char c.strstr(a "ll")\n        return: p != 0\n'),
-    "printf_int": method('        x :int 42\n        c.printf("value %d\\n" x)\n        return: 0\n'),
-    "printf_char": method('        ch :char 65\n        c.printf("char %c\\n" ch)\n        return: 0\n'),
-    "snprintf": method('        buf :[16]char\n        c.snprintf(@buf[0] 16U "n=%d" 7)\n        return: 0\n'),
-    "fflush": method('        c.fflush(c.stdout)\n        return: 0\n'),
-    "atomic_store_4": method('        u :uint 0\n        c.__atomic_store_4(@u 7U 5)\n        return: 0\n'),
-    "atomic_load_4": method('        u :uint 9\n        v :uint c.__atomic_load_4(@u 5)\n        return: v = 9U\n'),
 }
 
+# (2) the call in the program's own method: name -> (lines of the method run, expected value)
+OWN = {
+    "strstr": ([r'a :@char (cast: (@char) "hello")', r'p :@char c.strstr(a "ll")', r'return: p != 0'], 1),
+    "printf_int": ([r'x :int 42', r'c.printf("value %d\n" x)', r'return: 0'], 0),
+    "printf_char": ([r'ch :char 65', r'c.printf("char %c\n" ch)', r'return: 0'], 0),
+    "snprintf": ([r'buf :[16]char', r'c.snprintf(@buf[0] 16U "n=%d" 7)', r'return: 0'], 0),
+    "fflush": ([r'c.fflush(c.stdout)', r'return: 0'], 0),
+    "atomic_store_4": ([r'u :uint 0', r'c.__atomic_store_4(@u 7U 5)', r'return: 0'], 0),
+    "atomic_load_4": ([r'u :uint 9', r'v :uint c.__atomic_load_4(@u 5)', r'return: v = 9U'], 1),
+    "compare_strcmp": ([r'a :@char (cast: (@char) "abc")', r'b :@char (cast: (@char) "abd")', r'return: c.strcmp(a b) != 0'], 1),
+    "compare_strstr": ([r'a :@char (cast: (@char) "hello")', r'return: c.strstr(a "zz") = 0'], 1),
+}
+
+HARNESS = [
+    "    own_expected:",
+    "        group_name :@char",
+    "        method_name :@char",
+    "        expected :ulonglong",
+    "        return: int",
+    "        # 1 where the interpreter gives the expected known value of the method of the program's own graph",
+    "        gives:",
+    "            arena :@KernelArena Thread\\item_to_ref_KernelArena\\arena(Thread\\ref_lmx\\current())",
+    "            graph :@KernelLmx Thread\\item_to_ref_lmx\\graph(Thread\\ref_lmx\\current())",
+    "            group :@@ Walk\\arena_named_to_ref_ref\\found(arena graph Names\\arena_bytes_count\\find(arena group_name Memory\\text\\measure(group_name)))",
+    "            if: group = 0",
+    "                Platform\\text\\line(\"the group of the method is not in the program\")",
+    "                return: 0",
+    "            method :@@ Walk\\arena_named_to_ref_ref\\found(arena (cast: (@KernelLmx) group@) Names\\arena_bytes_count\\find(arena method_name Memory\\text\\measure(method_name)))",
+    "            if: method = 0",
+    "                Platform\\text\\line(\"the method is not in its group\")",
+    "                return: 0",
+    "            value :@StaticValue (cast: (@StaticValue) Memory\\count_size\\allocate(1U sizeof(StaticValue)))",
+    "            if: value = 0",
+    "                return: 0",
+    "            rule :@char 0",
+    "            flow :int Interpreter\\arena_group_method_arguments_result_rule_to_int\\run(arena (cast: (@KernelLmx) group@) (cast: (@KernelLmx) method@) 0 value @rule 0 0)",
+    "            right :int (cast: (int) (flow = Interpreter\\flows\\returned && value\\state = Static\\states\\known && value\\magnitude = expected))",
+    "            if: right = 0",
+    "                if: flow = Interpreter\\flows\\ended",
+    "                    Platform\\text\\line(\"ended\")",
+    "                if: rule != 0",
+    "                    Platform\\text\\line(rule)",
+    "            Memory\\address\\free(value)",
+    "            return: right",
+]
+
+
+def cls_of(name):
+    return "CCall" + "".join(part.capitalize() for part in name.split("_"))
+
+
 rows = ["# name\tfile\tentry\texpected\tnote"]
-for name, text in FORMS.items():
-    cls = "CCall" + "".join(part.capitalize() for part in name.split("_"))
+
+for name, text in FOREIGN.items():
+    cls = cls_of(name)
     lines = [
         'include: "<stddef.h>"',
         "",
@@ -55,6 +104,35 @@ for name, text in FORMS.items():
         "",
     ]
     (HERE / f"c_call_{name}.lm2").write_text("\n".join(lines), encoding="utf-8")
-    rows.append(f"c_call_{name}\tc_call_{name}.lm2\t{cls}\\run\t0\tmac-haiku: the form {name} of the c.* calls; the words of the refusal given")
+    rows.append(f"c_call_{name}\tc_call_{name}.lm2\t{cls}\\run\t0\tmac-haiku: the form {name} of the c.* calls, a foreign text: the words of its refusal given (it stays)")
+
+for name, (body, expected) in OWN.items():
+    cls = cls_of(name)
+    case = cls + "Form"
+    lines = [
+        'include: "<stddef.h>"',
+        "",
+        f"# c_call_{name}.lm2 (mac-haiku, for mac, 24 December 2026): the form `{name}` of the c.* calls, in the method run of the group {case} of this",
+        "# program (gen_c_calls.py). The harness own_expected runs that method through the interpreter and compares the value with the expected one; until the",
+        "# interpreter gives the value of a c.* call the run is refused: the harness prints the words of the refusal, and the test is red with them.",
+        f"{case}:",
+        "    import: @layout",
+        "    return: int",
+        "    run:",
+    ] + ["        " + line for line in body] + [
+        f"{cls}:",
+        "    import: @layout",
+    ] + HARNESS + [
+        "    return: int",
+        "    run:",
+        f"        if: {cls}\\own_expected\\gives(\"{case}\" \"run\" {expected}ULL) = 0",
+        "            return: 1",
+        "        return: 0",
+        f"end: {cls}",
+        "",
+    ]
+    (HERE / f"c_call_{name}.lm2").write_text("\n".join(lines), encoding="utf-8")
+    rows.append(f"c_call_{name}\tc_call_{name}.lm2\t{cls}\\run\t0\tmac-haiku: the form {name} of the c.* calls in the method of the program, run through the interpreter (own_expected); red: the words of the refusal, until the interpreter gives its value")
+
 (HERE / "ROWS.tsv").write_text("\n".join(rows) + "\n", encoding="utf-8")
-print(f"wrote {len(FORMS)} tests and ROWS.tsv beside this file")
+print(f"wrote {len(FOREIGN) + len(OWN)} tests ({len(FOREIGN)} foreign, {len(OWN)} own) and ROWS.tsv beside this file")

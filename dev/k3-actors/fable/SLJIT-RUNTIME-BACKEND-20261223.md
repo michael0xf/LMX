@@ -310,3 +310,28 @@ and the true size is known to the C compiler alone.
 - A C-like Structure that was not in the product when it was compiled has no row. A use of it that needs its size
   is refused by name. Counting a layout by C's rule inside the kernel is not written now; if it ever is, it is
   proved against C on every platform first.
+
+## The rows are bound by the path of their method, at the start (23 Dec, late; on mac-sonnet's fact; turned)
+
+**The fact (mac-sonnet, by a program; not mine):** a reference in the saved text is NOT resolved when it is read.
+`@A\b` in DATA is read into a Frame of a path and `sys.toLmx` writes it back as the same text: the clean graph
+keeps what was written (the author: «граф хранит все как есть»). And the Writer writes a graph as a tree: a cell
+that holds another's Structure comes out as a COPY; it prints no references. So «a row holds a reference that the
+reading resolves», which I wrote above, cannot be had from either side. I withdraw it.
+**Taken (his variant; no change of the language):**
+- The translator writes in each ROW the path of its method, `Module\group\method`, beside the entry and the shape:
+  in the constant C table itself. No second table in the saved text, no ordinal, nothing to keep in step.
+- **The start binds them: after the graph is built and before the program's first turn** it walks the rows, finds
+  each Structure by its path and puts the row into the arena's native table. Not at the first request: only at
+  that moment is the graph certainly the one the native code is the projection of; later a path may lead to a
+  Structure that an edit has replaced (the book :3176: «Edits do not automatically clear native entries»: an entry
+  belongs to the Structure as it was). And every start is to begin with interpretation (the author, 18 December),
+  so the table is wanted at every start.
+- A row whose path finds nothing binds nothing; that method is interpreted. Never an error of the start, never
+  bound to a neighbour.
+- The book's sentence that this is, 15.3.4: «Saved native descriptors bind to ready binary modules and named
+  entries for a compatible machine interface; old machine addresses are not copied.» The walk by names is the
+  kernel's start; native code still looks nothing up by a name (:590).
+- The cost is the one measured and taken: about 3.6 % of a start for 1966 rows.
+**A fault of its own, for Opus, not for this slice:** the Writer's copy. The book, 15.3.3: «The text preserves
+enough information to reconstruct the graph: field order, empty positions, shared references, cycles …».

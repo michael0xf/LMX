@@ -226,3 +226,33 @@ by the tool is a rule for one case), and a new word beside `include:`.
 
 My answer 3 above («the library's own module names them, beside its door») is met by the first way: the door is
 the one `include:`.
+
+## How the library's module comes into the graph that is translated (23 Dec, late; on mac-numbers' question; D)
+
+The state (Opus): the kernel brings the rows, which name the methods by path; decNumber stays out of the kernel
+and the seed; the module stays in `lmx-dev/libraries/numbers` and writes its one `include:` inside `Decimal:`,
+written only where a method of it is reached (mac-numbers' da578049a).
+**The build's recipe names the library's folder as a component; the tool never looks for it beside the kernel.**
+- The book, 15.3.1: «A provider, codec, or lowering rule comes from an expressed reference, configuration, or
+  supplied Table … Directory scanning, process-wide search, and automatic publication of queried names are not
+  part of linking.» The recipe is the build's configuration, and `components:` is what the system of a product is
+  made of.
+- «A program's recipe names nothing» was said of C files and of what a program's author writes, and stands: the
+  place that writes recipes (`prepare_case.sh`, the service, `sys.compile`'s recipe) adds the kernel's libraries to
+  the components, once, in one place.
+- Nothing of the library reaches a product that uses no sign of `decimal`: the unit holds what the program reaches.
+- Where the folder is not among the components and a row's path finds no method: refused with its true cause, «the
+  library of this method is not among the components of the build», not «a form is not written yet».
+- The library stands in the system's root, not in the program's (KERNEL-NAMES-AND-PROGRAM-NAMES): a program writes
+  `a + b`, or `Decimal.…` with a dot.
+Owed: what reading the folder adds to a build that uses none of it, as a number.
+
+**The number (mac-numbers' run on the Mac, two programs that use nothing of the library: `conversions`,
+`types_arenas`; not mine):** with the folder added as a component the C is NOT byte for byte: the stamp of the
+text in its line 2 differs, and two numbers of records of the program's graph (692 → 699); the same size, and
+nothing of the library in it. The text of the graph beside the product (`lmx.lmx`) grows by 5 799 bytes (0.16 %):
+it carries every component's text. No `lmx.build` is written. The tool's time is the same within noise. The
+library's own checks: exit 0.
+Read (D): the two differences are what one more component must give: seven more records in the system's root
+before the program's, and another text to stamp. The cost is the text alone, and small beside the kernel's own
+text, which every product carries the same way. Taken.

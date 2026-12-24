@@ -1,7 +1,9 @@
 # The flags of the http package, read by tools/lmx_dev/packages.sh: the headers of the two libraries everywhere; on Windows also what its compiler lacks,
-# beside the libraries and not in them: the folder win/ with a strings.h, llhttp's __builtin_unreachable made nothing, and the sockets of ws2_32.
+# beside the libraries and not in them: the folder win/ with a strings.h and the sockets of ws2_32. llhttp calls __builtin_unreachable where it cannot come:
+# the TinyCC of Windows and of Linux (0.9.27) has no such builtin, so it is made nothing there; the Mac's (0.9.28) has it, and the Mac takes the default rows.
 default.include=llhttp/include
 default.include=dyad/src
+linux.defines=-D__builtin_unreachable()=((void)0)
 win.include=./win
 win.defines=-D__builtin_unreachable()=((void)0)
 win.libraries=ws2_32

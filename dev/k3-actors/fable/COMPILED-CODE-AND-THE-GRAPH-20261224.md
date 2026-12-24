@@ -394,3 +394,19 @@ open both:
   23 December page.
 - Stands: `pair` with the printed path; the made Thread; points 2 to 5; the kernel's ready C compared before and
   after.
+
+## The hole of share 1, on fifth's reading of the l1 (24 Dec, evening; D; nothing run)
+
+fifth (owner-194/TWO-TREES.md, df1f4d535): under `sys.translate` the text `r :int OwnerRoot\Outer\calc()` gives no
+errors and an l1 whose R0 takes the Thread's graph root while the path to the hidden place is written from S (one
+step up first): pointer and path disagree. I read translator.lm2 `selected` and the book :324, :3452, :3806-3817.
+- **The entry takes S**, the Structure the unit was made from, as an INPUT handed by whoever runs the code; only a
+  product's main asks the Thread for its graph. From the root S's own places cannot be reached (a parent gives no
+  cell, :2250), and the root as the base is what share 1 took away.
+- **The parent.** The path's first step is `S\parent`. A parent the program gave stays and the l1 holds; a parent
+  LENT by `selected` (taken back after the look) is 0 at run. Today that is a silent wrong l1. Now: a path that
+  climbs above `code_root` through a lent parent is an entry of `errors` by words, and no l1 (:3817).
+- **Not in this slice:** whether the lending stays. The book :3452: a Structure with parent 0 «still has its own
+  fields, internal tree and CODE namespace»; no sentence of the author's for a lent parent was found by a quick
+  grep. Before any change, a count of what is found only through the lent parent, kernel names and program names
+  apart; finder to search the journal properly.

@@ -112,3 +112,37 @@ A row without them is of the old format and is never reported fresh. A refusal n
 numbering restarts at each boundary, so a link to a Structure of another file comes out as today's rows have it;
 it is neither invented nor hidden by code of its own, and the count of such links in the kernel goes into his
 report. The proof is his check 2: the rows of every kernel file byte for byte as before.
+
+## The second review of 24 December (lmx-dev/review/astra/24-Dec-2026-2/README.md), judged on Opus's three points
+
+Read whole. I ran nothing but a byte count of the two files she names. D, mine, unless quoted.
+**1. A body of one expression: taken, and widened.** Her tables (Linux x86-64, GCC; her runs): on the base tool
+`total := 7` as the only line under `cycles\iterate:` is ACCEPTED and answers 7; `total := total + item` is refused 15
+«name item», the right status for the wrong reason; with sonnet's five modules both are refused 11 by the right words.
+So a refusal alone proves nothing. The rows of the slice: `[total := total + item]` → 6; `total := 7` and `(total :=
+7)` → refused 11 with the words «the call names an input the method does not have total» compared; `total := total +
+item` → the same refusal by the name `total` (the book 7.6.2: «Checks that need no argument evaluation run first»);
+the `each` control with an answer other than 15 (a program's 15 and the translator's status 15 are two stages); and
+her second complaint of L1Unit about `cast` after the refusal is to be explained. Sent to sonnet.
+**2. The generator: taken as a rule.** The books are generated from provenance/grammar.json and
+provenance/semantics-book.md; today's patches changed html alone and a render took them out. From now a change of the
+book is one patch over html and its source, checked by the render giving the html byte for byte. Sent to mac-opus.
+Two faults of working files stop tools/check_docs.py, both verified by me by bytes: speed's
+memo/kernel-3/kernel/printer.lm2 (990 CRLF and a lone CR) and helper's rows-21/rows-21.tsv line 12 (the byte 7 where
+`\a` stood). Sent to both; helper is to look at the script, which would also turn `\t` and `\n` of a path.
+**3. SLJIT.** One owner of native entries in the running Thread's arena: taken (this page's and the SLJIT page's
+decision). The case 973 and «no retry by the interpreter after an entry into machine code»: taken. **A mark for a
+body changed at the same address: none**, by the book in words, html/LMX_semantics.en.md:3208: «Edits do not
+automatically clear native entries. Explicit compilation prepares the update; successful compilation followed by
+`endturn` guarantees its next entry … Before that boundary executable-edit timing is unspecified … without hidden
+snapshots or rollback.» Her cases (a body changed in place, an import changed) are wanted, pinning only what the
+book guarantees: the new code after `sys.compile` and `endturn`.
+Her fourth point (the interpreter reads beyond an allocated area in `Records\value\type_of` under AddressSanitizer)
+is with mac-opus by Opus's word.
+**Correction of point 2 above (the same evening; from mac-opus, checked by me in the code).** The generator
+(tools/lmx_dev/doc_render_worker.py:24-47) renders docs/spec/LMX_grammar.*.md and docs/spec/LMX_semantics.*.md from
+provenance/; it does not write html/. Astra's «обе книги» are the two documents of docs/spec, which I misread as the
+books of html/. So what a render took back were today's changes of docs/spec made in the .md alone. The rule (now in
+dev/k3-work/texts/START.md): a change of docs/spec is one patch over the .md, provenance/ and ARCHIVE_MANIFEST.json,
+checked by the render byte for byte; a patch of the book of html/ goes apart through html-review/. speed removed its
+CRLF file (ab8e0ec9b).

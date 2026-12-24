@@ -15883,14 +15883,22 @@ immutable:
                                 held_value := Walk\state_slot_text_to_int\initial(state := state, slot := 0, text := value_text)
                             if: held_value != 0
                                 return: held_value
-                            # another module's declaration whose value is a reference to a method of it: C would name the module from the caller, which does not see it. By LMX_semantics :97 and :1881
-                            # a reference to a method holds the address of its Structure; that form is not written yet
-                            method_of :@char (cast: (@char) value_text\bytes)
-                            path_at :size_t 2U
-                            while: path_at < value_text\used && method_of[path_at] != '\\'
-                                path_at := path_at + 1U
-                            if: value_text\used > 2U && method_of[0] = '@' && method_of[1] = '(' && path_at < value_text\used
-                                return: Walk\state_form_to_int\note(state "a reference to a method of another module as the value of a declaration")
+                            # another module's declaration whose value is a reference along a path (`@(G\take)`, `@G\take`): C would name the module from the caller, which does not see it. The
+                            # graph is asked, the declaration's value cell as grouping leaves it. By LMX_semantics :97 and :1881 a reference to a method holds the address of its Structure;
+                            # that form is not written yet
+                            if: Printer\arena_place\field(state\arena held_cell) = 14
+                                held_parts :@KernelLmx (cast: (@KernelLmx) held_cell@)
+                                value_cell :@@ Walk\state_grouped_to_ref_ref\left(state (cast: (@@) held_parts\storage) + (length(held_parts) - 1U))
+                                referred :int 0
+                                if: Walk\state_cell_check_to_int\reference(state value_cell) != 0 && Printer\arena_place\field(state\arena value_cell) = Printer\field\frame
+                                    if: Printer\arena_name_word\equals(state\arena Names\arena_slot\lookup(state\arena value_cell) "\\") != 0
+                                        referred := 1
+                                    else:
+                                        under_sign :@@ Walk\state_grouped_to_ref_ref\left(state (cast: (@@) ((cast: (@KernelLmx) value_cell@))\storage))
+                                        if: Printer\arena_place\field(state\arena under_sign) = Printer\field\frame && Printer\arena_name_word\equals(state\arena Names\arena_slot\lookup(state\arena under_sign) "\\") != 0
+                                            referred := 1
+                                if: referred != 0
+                                    return: Walk\state_form_to_int\note(state "a reference to a method of another module as the value of a declaration")
                             if: LowerOut\text_bytes_count_to_int\add(state\heads line_text\bytes line_text\used) != 0 || LowerOut\text_bytes_count_to_int\add(state\heads value_text\bytes value_text\used) != 0 || LowerOut\text_char_to_int\put(state\heads '\n') != 0
                                 return: 2
                             LowerOut\text_to_int\release(line_text)

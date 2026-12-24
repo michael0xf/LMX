@@ -34,3 +34,10 @@ ORDER: Opus's count (the acceptance with `owed` and `aimed` off), then this, the
 - One list of the places filled at the head of a method, for the pointer place, `copy` / `merge` (examples) and the interpreter (fifth): a row is (name, occurrence number, source = the cell or the written slot, kind «value» | «address»). The occurrence number: `Model\read(5, 8)`, two places of one name as two inputs, by position and by (i)name (examples waits for this list, so that the call's filling is written once).
 - The path of a written initializer is resolved by ONE method of (level, name), made of `state_name_to_ref_lmx\structure`, with no state of the walk in it; the interpreter asks the same.
 - The store `\x := v` writes a record; the call goes by the row; the explicit read meets both kinds by the method of the fill. `owed` and `aimed` stay until both shares are green with them on, then off.
+
+## helper's cases (dev/k3-work/helper/copy-paths/, rows.tsv), red today: the check of share 3
+
+- copy_path_stored: the tool refuses the store, 11 «the place has no value to be written: it is declared without one» — share 3's own case.
+- decl_zero_root: 15 «graph_place_owner link»; with the two steps off: abort 134 «the graph holds no place for the input value of DeclZeroRoot\run»; decl_zero_method: 134 the same, today and trial alike.
+- copy_path_inside / outside: exit 2, «a name that no place of the method has is not interpreted yet» (fifth's side).
+- Green both ways: decl_path_root, decl_path_method, the controls, interp_cases.

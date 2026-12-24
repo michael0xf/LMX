@@ -1,5 +1,12 @@
 # mac: resume here
 
+## 24 December, evening
+
+Mac table over 196 (5fed73496), long way: 642/642, generations equal, C 4 = 474641327e2ff2be; told opus and mac-opus.
+In work: calls of C in the interpreter, page C-CALLS-DESIGN.md (opus and fable_pc judge it; no code yet). Slice 1 (a
+`c.` call as a statement) is laid on kernel 198 when it is on main (opus). Red cases ready: c-calls/.
+After it: the walk part of the dense block (below). x86_64 macOS: postponed.
+
 ## 24 December, afternoon
 
 Mac table over 83709d1c1 (long way): 617/617, no known red (interpreter_check mended). Shared for opus: 6dfd6d383 (a

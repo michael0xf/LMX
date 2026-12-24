@@ -22,3 +22,10 @@ before the method returns (the sheet's sentence on the allocator: its callback i
 **Shown:** LibBF under TinyCC on the Mac, the integer operations against Python (`libbf_probe.c`; Linux and Windows: haiku).
 **To be shown by a run before the module:** that a method returns an open Array it has made and resized (`sys.resize`), and
 that a caller's place takes it with its length. If not, that is the first form the kernel lacks.
+
+## Step 2: what the TYPE takes (read 24 December, opus chose (b): the library makes the immutable record, a place holds the reference)
+
+- A system TYPE row: `kernel/types.lm2` (the 34 spellings, their count written as a number), `graph_put.lm2` (the numbers of the TYPEs: `decimal` is 62, its class 63; 65 and 66 look free), `graph_tool.lm2` and `l1_text.lm2` (the count).
+- The cell holds a reference. A description of its own as `decimal`'s would copy 8 raw bytes where the graph is transferred (a letter, `sys.toLmx`): `graph_transfer.lm2` follows a record only by its family.
+  Proposal: `bigint` is a primary of its own with family = pointer, target = `[]uint32_t`, numeric class `bigint_class`; `bigint_cell` is asked before the rules of a pointer. The other way: a structural cell that holds the record, no pointer rules, a branch in every route that moves a value's bytes.
+- Written integers past 2^64 − 1 (`numbers.lm2`: «not written»; LMX_semantics :658-659: decimal, octal and hexadecimal alike) and smaller ones at a `bigint` place, from the spelling; the way back to decimal text by division, no library.

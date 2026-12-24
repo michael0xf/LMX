@@ -1,4 +1,4 @@
-# apply.py KERNELFOLDER [files]: the places where the interpreter and the translator ask interpreter_numbers.lm2; the file itself is copied beside. interpreter, layout, unit
+# apply.py KERNELFOLDER [files]: the places where the interpreter and the translator ask interpreter_numbers.lm2; the file itself is copied beside. interpreter, layout, unit, door
 import sys,os,shutil
 d=sys.argv[1]; only=sys.argv[2:]
 def lay(name,prs):
@@ -91,3 +91,15 @@ lay('unit.lm2',[('''                state\\callee := 0
                     if: InterpreterNumbers\\state_root_to_int\\reached(state root) != 0
                         return: 1
                 # the code of the root of the program, R0''')])
+lay('door.lm2',[(r'''            document:
+                count :size_t 0U
+                if: record != 0
+''',r'''            document:
+                # the kernel has no text of a decimal's cell yet (mac-numbers writes it): the agent is told so, and not shown its bytes as an integer
+                if: record != 0
+                    if: Types\arena_type_to_int\decimal_cell(arena Records\value\type_of(record)) != 0
+                        record := 0
+                        words := "a value of the TYPE decimal has no text yet"
+                count :size_t 0U
+                if: record != 0
+''')])

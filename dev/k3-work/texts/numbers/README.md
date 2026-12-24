@@ -10,4 +10,5 @@
 - A field with no value holds no cell to write (html/LMX_semantics 15.15.3), for `int` as for `decimal`. A field with a value, `sum :decimal 0.0`, stands in the graph as a declaration and the translator refuses its use too: mac-numbers has it.
 
 Cases: programs/interpreter_decimal (0.1 three times is 0.3; a digit for each group, 31111), interpreter_decimal_refused, interpreter_decimal_no_package.
-Not yet: a text of a decimal (Door.tell, the writer), for `decimal_to_text` is in mac-numbers' tree; an Array of decimals in the interpreter, not tried.
+PROVED: 4068b8054, 218 of 218 over 13b95c3a3, macOS only.
+Not yet: a text of a decimal. mac-numbers writes it in the kernel, beside the encoding of the cell from the spelling (opus), and the interpreter and the door print by it; until then the door refuses such a value by name (door.lm2, after 4068b8054). An Array of decimals in the interpreter: not tried.

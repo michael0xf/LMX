@@ -104,3 +104,22 @@ Not simple: everything else.
    signature of a piece is a new thing in the walk; `Calls\Body` is the kernel's own and is not reached from here.
 `iterate` is sonnet's now (examples). Slice 1 therefore begins with two smaller ones: the `@:` group as inputs; a
 call through a bare `@` input.
+
+## sonnet's choice, checked (24 Dec), and one turn of mine
+
+1. The piece in the caller's frame is a record {entry, context}; the receiver's `@:` input holds its address. Right.
+2. A signature of its own, not `Calls\Body` (there `lexical` is a Structure of the graph, and a piece's context is
+   the caller's C places): the context and the place of a failure in, «how it ended» out; a failure goes the way a
+   method with `throws` gives it, so the receiver's `catch` takes it as from any call. Right.
+3. A call through an `@:` input is a call of the piece's record; the address of a METHOD handed to an input that
+   the receiver calls is refused by its name in slice 1 (later a record that wraps it). Right, with one more
+   refusal of the same kind: an input that the receiver calls holds a piece's record and not the address that the
+   book's `@S` is, so the receiver comparing it, storing it, or handing it on to an input not known to be called
+   is refused by its name too.
+**The turn: `return` in a supplied piece is refused in BOTH forms until the author says.** I had written that a
+bare `return` ends the call of the piece. The book has no sentence either way, and a reader who writes a body
+under `cycles\iterate:` may well mean to leave the method he writes in, as inside a `while`. A meaning given now
+would change under his word later; a refusal does not. So «how it ended» has three answers in slice 1 and 2: to
+its end, `break`, `continue`. The question, once, when slice 2 is at hand: «what does `return` inside a body
+handed to a method do: end that body, or leave the method it is written in?»
+The gap (a), exactly (sonnet): `@: a b` is read; a lone `@: x` takes the name for the pointer's level.

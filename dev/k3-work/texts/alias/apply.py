@@ -134,4 +134,15 @@ lay('''                plain :int (cast: (int) (written != 0 && length(written) 
                 if: plain != 0 && Records\\value\\type_of((cast: (@byte) written)) = Types\\arena_to_ref_lmx\\structure(state\\arena)
                     plain := 0
 ''')
+# `c@ := f`: the address of a method into a place `@` is its machine code, as by a cast; it went in as the address of a node, and machine code called it (SIGBUS)
+lay('''                        return: Interpreter\\state_rule_to_int\\refuse(state "a pointer place takes a pointer of its TYPE or 0")
+                    address :uintptr_t (cast: (uintptr_t) value\\magnitude)
+''','''                        return: Interpreter\\state_rule_to_int\\refuse(state "a pointer place takes a pointer of its TYPE or 0")
+                    address :uintptr_t (cast: (uintptr_t) value\\magnitude)
+                    lost :longlong Interpreter\\state_type_value_to_longlong\\bare(state type value)
+                    if: lost = -1LL
+                        return: Interpreter\\state_rule_to_int\\refuse(state "the address of a method that has no machine code here cannot go where its TYPE is lost")
+                    if: lost != 0LL
+                        address := (cast: (uintptr_t) lost)
+''')
 open(p,'w',encoding='utf-8').write(t); print('interpreter.lm2',k)

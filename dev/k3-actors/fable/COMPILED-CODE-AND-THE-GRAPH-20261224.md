@@ -151,3 +151,35 @@ owner is handed by a caller that has it; at a general entry (a row, a letter) th
 entry fills it from the graph, by the root. With the owner handed, the entry fills it from the owner: one read.
 Then a method that reads or writes its own Structure's data is native through its row, in the root's Thread and
 in a made one alike.
+
+## The entry of a row for a method with a hidden place (24 Dec; fifth's question; D; nothing run)
+
+fifth's facts (read by him): the general entry gets the graph only where the method's signature has a lexical
+formal (`:@KernelLmx`); an ordinary method with a hidden place (a bare `n := n + 1` on a place of its Structure)
+has no such entry; a row passes the graph beside the values only for the bit 1. His proposal: an entry of the
+row, `<m>_lm_row(owner, inputs…)`, that declares each hidden place from the owner and calls the method; or, the
+other way, `by_row` finding the hidden places at run.
+**The entry, and not the look at run (D).** The translator is the one that knows which places of the owner a method
+needs and in what order; a function it writes carries that knowledge with nothing kept beside. Finding them at
+run would want their names in the row and a reader of names in native run time: a second description of the
+method, and the table the author took out of native code (18 December: «ЗАЧЕМ ВАМ ТАБЛИЦА ИМЕН В RUNTIME
+NATIVE?????»).
+**But not a new KIND of entry beside the one there is (D).** The general entry of today is this same thing for one
+sort of hidden input, the lexical. So ONE entry for every method that has anything hidden, by the bit 1 or the
+bit 2 alike: it is handed the owner and the inputs, fills what is hidden from the owner, and calls the method;
+written by the same block of the walk, kept in the same list, named by the row. A method with nothing hidden has
+none; its row names the method. Direct calls between methods of one owner go on handing the hidden places as today.
+**What a filled place is** (the book 17.2, the first fragment): the activation's own place for the owner's
+declaration, with the owner's value in it; a write stays in it. What must outlive the call is written by the
+explicit `\n` (7.7.1: «The explicit `\position` accesses its persistent graph field»).
+**Before it is written: the count** of rows by their `takes` bits in the kernel and in three programs, and the size
+of one entry (asked of haiku, dev/k3-work/haiku/ROWS-BY-TAKES.md). If the kernel has thousands of rows with the
+bit 2, an entry for each is a cost in the C that Opus must see first.
+**The count (haiku, from the ready C of the tool at 4bc257d23, no run; dev/k3-work/haiku/ROWS-BY-TAKES.md):** the
+kernel has 2324 rows: the bit 1 alone 17, the bit 2 alone 163, both 21, neither 2123. So 201 methods would get an
+entry; one entry of today is about 305 bytes; some 61 KB in a C of nearly 4 MB, about 1.5 %. Most of the bit 2 is the
+L1 writer (L1EmitExpr 37, L1EmitStmt 31, L1EmitDecl 23, L1EmitFn 20, L1EmitHeader 17). In the programs: data_rows 2
+rows (one with the bit 1), post_form 10 (three with the bit 1), post_native_made 8 (one bit 2, one bit 1, two
+both), book_e087 5 (one bit 2). **So the cost is small and the entries go in share 1 as one thing.**
+**A fact beside it, not judged here:** no row of the kernel has the bit 4 (a declared failure): no `takes` in the
+table is above 3. Whether a method that declares `throws` has a row at all is fifth's to look at.

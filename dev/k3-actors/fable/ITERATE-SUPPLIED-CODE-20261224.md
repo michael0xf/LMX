@@ -123,3 +123,63 @@ would change under his word later; a refusal does not. So «how it ended» has t
 its end, `break`, `continue`. The question, once, when slice 2 is at hand: «what does `return` inside a body
 handed to a method do: end that body, or leave the method it is written in?»
 The gap (a), exactly (sonnet): `@: a b` is read; a lone `@: x` takes the name for the pointer's level.
+
+## A Structure written in a method's body (24 Dec; on sonnet's question; D where marked; nothing run)
+
+sonnet, before Opus's step «a Structure of a body is a function»: is `bump: total += 1` in a running body a call,
+and by what form is a Structure declared there so as to be called later?
+**1. It is a call.** 3.2 (:246-248) «The record is not marked as a call or declaration: its use depends on its
+semantic role. When that form is reached as executable code (CODE), its head selects a method and its body fields
+supply the arguments»; 5.5.2 (:493) «In CODE, `x: j` requires a callable target x. A later `return: x` or a
+same-named variable in the caller does not turn it into a declaration or assignment»; :1618 «The same headed form
+in CODE calls its head and supplies actual arguments under the common call rules».
+**2. The book has no form of its own that declares a Structure in CODE.** CODE declares places (:381 «Declaration
+operators are valid in DATA and CODE; in CODE they create local places of the current call»); a Structure is
+declared in DATA (:408, :452). None is to be made.
+**3. Yet the book counts on Structures that stand inside a running body.** DATA and CODE «are roles that Structures
+play in a call» (5.2): the lines of `compute` are its CODE when it is called and the DATA of a Structure nested in
+it when that one is called. 5.3: «A path or index can read a retained form without executing it». 17.2 (:3475):
+«Free names follow lexical links at any depth, including already reached CODE locals in the active owner. This
+access needs no `context` and does not activate skipped intermediate branches». And the root: 17.1 «runs from its
+beginning as CODE … still has CODE locals, normal declarations, calls, control bodies», while every program
+declares its Structures there. **So a method's body is to the Structures written in it what the root is to those
+written in it (D): the same form, `Name:` with its body, and the same thing tells it from a call.**
+**4. What such a Structure reads and writes (D, from the two fragments of 17.2).** Called with the body's own
+record as its parent (`compute\bump`), the body's declarations are ITS inputs: filled from the active frame, and a
+write stays in its own place (the first fragment: `change` writes 10, `outer` returns 5). One group lower
+(`Bump\bump()`, DATA = `Bump`, which declares none of them) the names are free, the active owner's place itself
+is taken and «A write updates it immediately» (the second fragment: 10). haiku's sixteen cases
+(dev/k3-work/haiku/body_structure/) are written the second way and agree with the book: 15, 22, 42, 32 in the four
+I read. So «called as `bump()` and writing the body's locals» as a direct child is not the book's: it reads, and
+its write is its own.
+**5. Open: what tells a declaration from a call in a body that runs,** the root's included. No sentence found by
+me. Asked: sonnet, what the walk does at the root today; finder, the author's own sentences. If there are none, it
+is one question to the author, put on the root.
+
+## Declaration or call in a body that runs: the root's rule, made one (24 Dec; D; nothing run)
+
+sonnet's fact: at the root the walk takes a frame `name: …` for a declaration when it is the only member of the
+root with that name (walk.lm2 ~5900-5928; not a path, not a dotted string), otherwise for a call. In a method's
+body there is no such rule: every frame that is not a control word is a call (the analysis at ~2979 adds one
+guess by content). The kernel's «inner methods» (~7080) are nested groups of a module, not bodies.
+**D, mine, by the pattern and by «all rules are general»:** the root is an ordinary Structure (17.1 «A parent equal
+to 0 is an ordinary Structure state») that runs as CODE and holds Structures; a rule that held for it alone would
+be a rule for one kind of place. So one question serves the root and every body: **what does the head name from
+this place, by the ordinary visibility, the record itself left out?**
+- a callable target (a Structure, a receiver of the language, a path): a call of it, the record's fields its
+  actuals (3.2, :1618);
+- a place that is not callable: refused, the case :493 names («does not turn it into a declaration or
+  assignment»);
+- nothing: the record is the Structure of that name, as written; the run passes it, and the name is bound from
+  that level down.
+The root's count «the only member with this name» is this question where nothing stands above: there it must give
+today's answers, byte for byte. In a body the look goes up the lexical chain of the PROGRAM (the body's other
+members, its group, the owners, the root); the kernel's names are not in it (KERNEL-NAMES, slice 1).
+**What this costs, said plainly:** a mistyped head of a call in a body (`lnie: "x"`) becomes a Structure in silence,
+as it does at the root today, where it was refused before. The author did not name this; it is the consequence of
+the root's own way, and is reported to him as such, not asked.
+**The direct child, bare `bump()`:** lawful by the same rule, DATA = the body; but then the body's own lines are
+read as its DATA (the body's `return: value` as a result description), which no fragment of the book shows. Not in
+this slice: sonnet's refusal by name stays until a program needs it. The form of the slice is haiku's: a group in
+the body, its method called by path.
+finder's search of the author's sentences goes on as the check; a sentence of his against this withdraws it.

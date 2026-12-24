@@ -95,8 +95,15 @@ recipe_packages=${recipe_packages# }
     if [ -n "$csources" ]; then
         # the kernel's own target rows, each with the case's `sources:`
         awk -v line="            sources:$csources" '
+            { sub(/\r$/, "") }
             /^    checks:/ { inside = 0 }
-            inside { print; if ($0 ~ /^        [a-z]+:$/) print line }
+            # a target is a name of letters, digits and underscores, then a colon, at the depth of the names; a line at that depth
+            # of another shape is not a target this can write a sources line for: it stops the preparation with its words, never skipped
+            inside && /^        [^ #]/ && $0 !~ /^        [A-Za-z_][A-Za-z0-9_]*:$/ {
+                printf "the kernel recipe has a target line of another shape: %s (a target is a name of letters, digits and underscores, then a colon)\n", $0 > "/dev/stderr"
+                exit 3
+            }
+            inside { print; if ($0 ~ /^        [A-Za-z_][A-Za-z0-9_]*:$/) print line }
             /^    targets:/ { inside = 1; print }
         ' "$KERNEL3/recipe.lm2"
     fi &&
@@ -104,6 +111,8 @@ recipe_packages=${recipe_packages# }
 } > "$SOURCES/recipe.lm2" || exit 2
 if [ -n "$ENTRY" ]; then
     called=$ENTRY
+    # the first backslash is the dot (from the module to its group) and the rest of the entry keeps its backslashes: the tool takes
+    # `Name.group\method()`; a dot for every backslash (`Name.group.method()`) is refused by the tool, a form not written yet (exit 15)
     [ -n "$dotted" ] && called=$(printf '%s' "$ENTRY" | sed 's/\\/./')
     printf '%s()\n' "$called" > "$SOURCES/program.lm2" || exit 2
 else

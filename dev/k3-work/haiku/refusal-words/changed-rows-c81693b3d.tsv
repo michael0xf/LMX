@@ -1,0 +1,57 @@
+# Refusal rows with the words that say why and the place the tool prints (haiku, 24 December 2026), checked by the driver of c81693b3d on the tree of 3626c468f (55 rows).
+# Format as the table: refused:N WORDS in Name\method. The rows that stay with their number are in rows-for-owners-c81693b3d.tsv.
+test_expression	test_expression.lm2	CheckExpression\run	refused:15 a form is not written yet: test in CheckExpression\run	a test: with an expression beside its reference is still refused
+test_unreadable	test_unreadable.lm2	CheckUnreadable\run	refused:15 a form is not written yet: test in CheckUnreadable\run	a test Frame that cannot be told from a check is said aloud
+refused_two_values	refused_two_values.lm2	RefusedTwo\run	refused:11 a single declaration has one value in RefusedTwo\run	a second value of a single declaration is refused
+refused_return_values	refused_return_values.lm2	RefusedReturn\run	refused:11 return: takes one value in RefusedReturn\run	return: a b is refused
+refused_call_scalar	refused_call_scalar.lm2	RefusedCall\run	refused:11 the name is no method and no place that holds one in RefusedCall\counted\take	a call of a scalar is refused
+refused_index_scalar	refused_index_scalar.lm2	RefusedIndex\run	refused:11 the item indexed is a scalar in RefusedIndex\run	an index of a scalar is refused
+refused_type_names_nothing	refused_type_names_nothing.lm2	RefusedType\run	refused:11 the TYPE of the place names nothing in RefusedType\run	a TYPE that nothing declares is refused
+refused_no_right	refused_no_right.lm2	RefusedRight\run	refused:11 the operation has no right operand in RefusedRight\run	an operation without its right operand is refused
+refused_no_left	refused_no_left.lm2	RefusedLeft\run	refused:11 the operation has no left operand in RefusedLeft\run	an operation without its left operand is refused
+absent_store	absent_store.lm2	AbsentStore\run	refused:11 the place has no value to be written in AbsentStore\run	a store by path into a place without a value
+absent_step	absent_step.lm2	AbsentStep\run	refused:11 the place has no value to be written in AbsentStep\run	an increment of such a place
+refused_no_left_statement	refused_no_left_statement.lm2	RefusedStatement\run	refused:11 the operation has no left operand in RefusedStatement\run	a statement without its left operand is refused
+refused_test_zero	refused_test_zero.lm2	TestZero\run	refused:16 the check of the build positive returned 0: the build stops	a check that returns 0 stops the build and is named
+refused_test_no_input	refused_test_no_input.lm2	TestNoInput\run	refused:17 more arguments than the method has inputs	a check with no input cannot take the candidate
+arrays_growth_int_m07	single/arrays_growth_int_m07.lm2	Cell\run	refused:11 the sys operations are not written in this slice	sys.resize is not written in native code yet
+arrays_growth_pointer_m14	single/arrays_growth_pointer_m14.lm2	Cell\run	refused:11 the sys operations are not written in this slice	sys.resize is not written in native code yet
+arrays_growth_structure_m20	single/arrays_growth_structure_m20.lm2	Cell\run	refused:11 the sys operations are not written in this slice	sys.resize is not written in native code yet
+registry_mixed	registry_mixed.lm2	RegistryMixed\run	refused:15 a registry that holds a method beside a declaration line in immutable\prototype	a registry name with a method beside a declaration line is refused
+refused_test_throws	refused_test_throws.lm2	CheckThrows\run	refused:16 the check of the build positive threw Halt: the build stops	a check that throws stops the build
+refused_test_returns_two	refused_test_returns_two.lm2	CheckTwo\run	refused:16 the check of the build positive returned 2: the build stops	a check that returns 2 stops the build
+refused_test_returns_minus	refused_test_returns_minus.lm2	CheckMinus\run	refused:16 the check of the build positive returned -1: the build stops	a check that returns -1 stops the build
+refused_test_second	refused_test_second.lm2	CheckSecond\run	refused:16 the check of the build second returned 2: the build stops	the second of two checks fails and stops the build
+refused_test_override	refused_test_override.lm2	CheckPositive\run	refused:16 the check of the build positive returned 0: the build stops	declared 3, the call gives 0: the test checks the candidate 0 and refuses it
+refused_test_two_calls	refused_test_two_calls.lm2	CheckPositive\run	refused:16 the check of the build positive returned 0: the build stops	one method called with 3 (passes) and with 0 (refused)
+refused_pointer_long	refused_pointer_long.lm2	RefusedPointerLong\run	refused:11 the conversion table has no route from the TYPE of the initial value to the declared TYPE p in RefusedPointerLong\run	a pointer to a longlong takes no address of a long in a product for every platform
+refused_choose_operation	refused_choose_operation.lm2	RefusedChooseOperation\run	refused:11 the TYPE of the operation is one on one platform of the product and another on another in RefusedChooseOperation\run	a choice by the TYPE of uint + long in a product for every platform
+refused_automatic_operation	refused_automatic_operation.lm2	RefusedAutomaticOperation\run	refused:11 an input of the automatic TYPE in RefusedAutomaticOperation\run	an input of the automatic TYPE given uint + long
+decimal_sum	decimal_sum.lm2	NumbersDecimalSum\check\run	refused:11 the library of this method is not among the components of the build (packages: numbers) in NumbersDecimalSum\check\run	a + b on two decimals without the library in the recipe: refused by its true cause, the method and the way to name it
+axes_64_declared	axes_64_declared.lm2	LimAxes64\run	refused:11 an Array has more axes than a size can count in LimAxes64\run	64 axes refused
+overflow_declared	overflow_declared.lm2	LimOverflow\run	refused:11 the written extents of an Array multiply to more elements than a size can count in LimOverflow\run	product overflow refused
+over_limit_declared	over_limit_declared.lm2	LimOverLimit\run	refused:11 the written extents of an Array multiply to more elements than a size can count in LimOverLimit\run	one over the limit refused
+nested_count	nested_count.lm2	NestedCount\run	refused:11 the two Structures have different numbers of fields in NestedCount\run	different numbers of fields
+refused_no_common_type	refused_no_common_type.lm2	RefusedNoCommonType\run	refused:11 there is no common TYPE for these two in RefusedNoCommonType\take\go	decimal + double: there is no common TYPE for these two
+post_refused	post_refused.lm2	PostRefused\run	refused:11 answer: leads to a method that is not there in PostRefused\run	an answer: that leads to no method is refused before anything leaves
+post_address_refused	post_address_refused.lm2	PostAddress\turn	refused:11 an address of this Thread is nothing in another in PostAddress\turn	an address of this Thread in a post: is refused
+array_literal_call_and	array_literal_call_and.lm2	ArrayLiteralCallAnd\run	refused:15 an Array actual that is no named Array in ArrayLiteralCallAnd\run	a call among the elements of a written list given to an Array input: computed where the call stands, not written yet
+array_literal_call_loop	array_literal_call_loop.lm2	ArrayLiteralCallLoop\run	refused:15 an Array actual that is no named Array in ArrayLiteralCallLoop\run	a call among the elements of a written list given to an Array input: computed where the call stands, not written yet
+group_return_not_written	group_return_not_written.lm2	GroupReturnNotWritten\run	refused:15 a group returned by a call, assigned to a group in GroupReturnNotWritten\run	a group return assigned to a group of locals, from e099: a form not written yet (refused 11 on d91c2a732: different numbers of places)
+nil_not_written	nil_not_written.lm2	NilNotWritten\run	refused:15 a form is not written yet: name nil in operators\acceleration	nil in an operator, from e074: a form not written yet (refused 11 on d91c2a732: the name is not declared nil)
+decimal_place_refused	decimal_place_refused.lm2	DecimalPlaceRefused\run	refused:11 a decimal is not taken by a place of the TYPE int in DecimalPlaceRefused\run	int += decimal is refused: a decimal is not taken by a place that is not a decimal
+decimal_from_double_refused	decimal_from_double_refused.lm2	DecimalFromDoubleRefused\run	refused:11 the conversion table has no route from the TYPE of the initial value to the declared TYPE d in DecimalFromDoubleRefused\run	a double has no route into a decimal place
+decimal_written_refused	decimal_written_refused.lm2	DecimalWrittenRefused\run	refused:11 34 significant digits at most in DecimalWrittenRefused\run	a written number of more than 34 significant digits is not taken by a decimal
+bare_call	../programs/bare_call.lm2	BareCall\run	refused:11 the name is not declared Platform in BareCall\run	a program names the kernel bare: not declared
+bare_path	../programs/bare_path.lm2	BarePath\run	refused:11 the name is not declared Exchange in BarePath\run	the same in a path
+bare_type	../programs/bare_type.lm2	BareType\run	refused:11 the TYPE of the place names nothing Exchange in BareType\run	the same in a TYPE
+root_until_none	root_until_none.lm2	RootNone\run	refused:11 until closes no block in RootNone\run	until closes no block
+double_pow	single/double_dpow_L.lm2	Cell\run	refused:11 the library of this method is not among the components of the build (packages: numbers) in Cell\calc	** of doubles in a program without packages: numbers: the library is asked for by name
+power_exponent_refused	power_exponent_refused.lm2	PowerExponentRefused\run	refused:15 a power with an exponent that is no int in PowerExponentRefused\run	packages: numbers; ** with a decimal exponent is not written yet
+array_pointer_refused	../programs/array_pointer_refused.lm2	ArrayPointerRefused\run	refused:11 an Array place takes an Array value, not a pointer to one in ArrayPointerRefused\run	an Array place takes no pointer to an Array
+root_place_local	root_place_local.lm2	RootPlaceLocal\run	refused:11 a Structure declares no variables of its own TYPE in RootPlaceLocal\run	a Structure declares no variables of its TYPE
+bigint_method_local	bigint_method_local.lm2	BigintMethodLocal\run	refused:15 a bigint is not written in the code of a method yet in BigintMethodLocal\Probe\calc	a method declares x :bigint 5: a bigint is not written in the code of a method yet
+bigint_into_int	bigint_into_int.lm2	BigintIntoInt\run	refused:15 a bigint is not written in the code of a method yet in BigintIntoInt\run	a data field of type bigint read into an int place (n :int Amounts\big): refused, never an address; no row of the conversion table for these TYPEs
+each_by_value	each_by_value.lm2	EachByValue\run	refused:15 `each` over an Array of Structures held by value in EachByValue\run	`each:` over an Array of Structures held by value is not written yet
+root_unresolved_dot	../programs/root_unresolved_dot.lm2	Try\run	refused:11 the name is not declared sys.noSuchTable in Try\run	a name that was not resolved is refused by its name
+root_unresolved_dot_known	../programs/root_unresolved_dot_known.lm2	Try\run	refused:11 the name is not declared sys.operators in Try\run	a name that was not resolved is refused by its name

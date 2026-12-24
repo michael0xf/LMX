@@ -1,0 +1,2 @@
+# case	test file	entry	expected exit	note
+os_native_rows	os_native_rows.lm2	OsNativeRows\run	0	the native rows of the methods under os: go to the branch of the platform of the program, and to default where it lacks the name

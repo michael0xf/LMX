@@ -1,0 +1,2 @@
+# case	test file	entry	expected exit	note
+interpreter_kept	interpreter_kept.lm2	InterpreterKept\run	0	machine code changes the graph between two calls of one interpreted method, whose outer names the interpreter keeps

@@ -14,3 +14,5 @@ interpreter_steps	interpreter_steps.lm2	InterpreterSteps\run	0	steps over record
 interpreter_index	interpreter_index.lm2	InterpreterIndex\run	0	an index after an expression, (cast: (@T) x)[i], parent(p) and sys.alignof(T) in the interpreter
 interpreter_heads	interpreter_heads.lm2	InterpreterHeads\run	0	a block of declarations under a pointer TYPE of any level, @@: and @@int:, and a text with braces, in the interpreter
 interpreter_through	interpreter_through.lm2	InterpreterThrough\run	0	a call inside of a path, a\f(x)\field, and a text with braces among the actuals, in the interpreter
+interpreter_kept	interpreter_kept.lm2	InterpreterKept\run	0	machine code changes the graph between two calls of one interpreted method, whose outer names the interpreter keeps
+os_native_rows	os_native_rows.lm2	OsNativeRows\run	0	the native rows of the methods under os: go to the branch of the platform of the program, and to default where it lacks the name

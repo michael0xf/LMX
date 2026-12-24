@@ -1,0 +1,96 @@
+include: "<stddef.h>"
+
+# THE NATIVE ROWS OF THE METHODS UNDER `os:` (24 December 2026): a row says `Demo\\both\\run`, the method stands in a branch. The row goes to the branch of the platform this program is built for, to `default` where that
+# branch lacks the name, and to no other branch. On a platform with no branch of its own (`linux` here) every name is default's. The number of what failed, 0 where all is right
+OsNativeRows:
+    import: @layout
+    return: int
+    run:
+        arena :@KernelArena Arena\chunk_size\create(4096U)
+        if: arena = 0 || Types\arena_to_int\start(arena) != 0
+            return: 20
+        made :@KernelLmx OsNativeRows\arena_text\made(arena "Demo:\n    os:\n        win:\n            own:\n                return: int\n                run:\n                    return: 1\n            ---\n            both:\n                return: int\n                run:\n                    return: 1\n            ---\n        ---\n        mac:\n            own:\n                return: int\n                run:\n                    return: 1\n            ---\n            both:\n                return: int\n                run:\n                    return: 1\n            ---\n        ---\n        default:\n            both:\n                return: int\n                run:\n                    return: 1\n            ---\n            plain:\n                return: int\n                run:\n                    return: 1\n            ---\n        ---\n")
+        if: made = 0
+            return: 21
+        root :@KernelLmx sys.fromLmx(arena made)
+        if: root = 0
+            return: 22
+        if: NativeRows\arena_root_bytes_count_number\installed(arena root "Demo\\own\\run" 12U 5U length(root)) != 0 || NativeRows\arena_root_bytes_count_number\installed(arena root "Demo\\both\\run" 13U 6U length(root)) != 0
+            return: 23
+        if: NativeRows\arena_root_bytes_count_number\installed(arena root "Demo\\plain\\run" 14U 7U length(root)) != 0
+            return: 24
+        divided :@KernelLmx OsNativeRows\arena_structure_word_to_ref_lmx\named(arena OsNativeRows\arena_structure_word_to_ref_lmx\named(arena root "Demo") "os")
+        if: divided = 0
+            return: 25
+        platform :@char Target\target\name()
+        @KernelLmx: win := OsNativeRows\arena_structure_word_to_ref_lmx\named(arena divided "win"), mac := OsNativeRows\arena_structure_word_to_ref_lmx\named(arena divided "mac")
+        plain :@KernelLmx OsNativeRows\arena_structure_word_to_ref_lmx\named(arena divided "default")
+        @KernelLmx: mine := 0, alien := win
+        if: Memory\text\measure(platform) = 3U && Memory\left_right_count\compare(platform "win" 3U) = 0
+            mine := win
+            alien := mac
+        if: Memory\text\measure(platform) = 3U && Memory\left_right_count\compare(platform "mac" 3U) = 0
+            mine := mac
+        # the branch of another platform gets no row
+        if: OsNativeRows\arena_branch_word_to_int\row(arena alien "own") != -1 || OsNativeRows\arena_branch_word_to_int\row(arena alien "both") != -1
+            return: 1
+        # default's, which no branch has
+        if: OsNativeRows\arena_branch_word_to_int\row(arena plain "plain") != 7
+            return: 2
+        if: mine != 0
+            if: OsNativeRows\arena_branch_word_to_int\row(arena mine "own") != 5
+                return: 3
+            # both have it: the branch wins, and default's own gets none
+            if: OsNativeRows\arena_branch_word_to_int\row(arena mine "both") != 6 || OsNativeRows\arena_branch_word_to_int\row(arena plain "both") != -1
+                return: 4
+        else:
+            if: OsNativeRows\arena_branch_word_to_int\row(arena plain "both") != 6
+                return: 5
+        return: 0
+    ---
+    arena_branch_word_to_int:
+        arena :@KernelArena
+        branch :@KernelLmx
+        word :@char
+        return: int
+        # the number of the row of the method `run` of the group word in branch, -1 where it has none
+        row:
+            group :@KernelLmx OsNativeRows\arena_structure_word_to_ref_lmx\named(arena branch word)
+            if: group = 0
+                return: -2
+            return: OsNativeRows\row_number\slot(Tables\arena_key\native(arena OsNativeRows\arena_structure_word_to_ref_lmx\named(arena group "run")))
+    ---
+    row_number:
+        row :@KernelLmx
+        return: int
+        # the slot of a row (its number, a size_t), or -1 where the row is not of one slot
+        slot:
+            if: row = 0 || length(row) != 1U
+                return: -1
+            cells :@@ (cast: (@@) row\storage)
+            number :@size_t (cast: (@size_t) cells[0])
+            return: (cast: (int) number@)
+    ---
+    arena_text:
+        arena :@KernelArena
+        text :@char
+        return: @KernelLmx
+        made:
+            return: (cast: (@KernelLmx) Literal\arena_bytes_count\text(arena text Memory\text\measure(text)))
+    ---
+    arena_structure_word_to_ref_lmx:
+        arena :@KernelArena
+        structure :@KernelLmx
+        word :@char
+        return: @KernelLmx
+        # the Frame of structure whose head is word, 0 where there is none
+        named:
+            cells :@@ (cast: (@@) structure\storage)
+            at :size_t 0U
+            while: at < length(structure)
+                name :@KernelLmx Names\arena_slot\lookup(arena cells + at)
+                if: name != 0 && Printer\arena_name_word\equals(arena name word) != 0
+                    return: (cast: (@KernelLmx) cells[at])
+                at := at + 1U
+            return: 0
+end: OsNativeRows

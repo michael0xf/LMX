@@ -28,6 +28,8 @@ sed -E -e 's/^void __atomic_(load|store|exchange)\((size_t size[^;]*)\);/void lm
        -e 's/__atomic_(load|store|exchange)\(sizeof/lmx_seed_\1(sizeof/g' seed/linux/lmx.c > "$OUT/seed/copy.c" || exit 2
 build "$OUT/seed/copy.c" "$OUT/seed/lmx"
 [ ! -f seed/linux/lmx.lmx ] || cp seed/linux/lmx.lmx "$OUT/seed/lmx.lmx"
+# the C of the seed beside its binary (mac): a tool knows its own kernel by it and writes the translator's mark into the C of the programs
+cp seed/linux/lmx.c "$OUT/seed/lmx.c" || exit 2
 cp -R lmx-dev/kernel-3/. "$OUT/whole/" || exit 2
 cp -R lmx-dev/kernel-3/. "$OUT/cut/" || exit 2
 python3 -I - "$OUT/cut" <<'PY'

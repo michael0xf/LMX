@@ -1,0 +1,24 @@
+include: "<stddef.h>"
+
+# linear_own.lm2 (examples, 24 December 2026; asked by opus): a program's own method named `linear` is stronger than the kernel's: `linear(a)` calls it. The
+# grouping inside the parentheses belongs to the notation and stays (LMX_grammar :768), so `linear(v + 1 * 2)` hands (v + 1) * 2. run returns 0, or the number
+# of the call that gave another value.
+Holder:
+    v :int
+    return: int
+    linear:
+        return: v * 10
+    use:
+        return: linear(v + 1)
+    grouped:
+        return: linear(v + 1 * 2)
+
+LinearOwn:
+    import: @layout
+    return: int
+    run:
+        if: Holder\use(2) != 30
+            return: 1
+        if: Holder\grouped(2) != 60
+            return: 2
+        return: 0

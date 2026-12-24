@@ -654,6 +654,9 @@ immutable:
                         steps := steps + 1U
                     if: L1State\types\name\test(arena state text + steps count - steps) != 0
                         return: 0
+                    # a TYPE of C written with its door, `c.timespec`, is the C header's: no type of the unit is asked
+                    if: count > steps + 2U && text[steps] = 'c' && text[steps + 1U] = '.'
+                        return: 0
                     return: "a declaration spells a type word that is no system TYPE and no type of the unit"
             ---
             declaration:

@@ -15,6 +15,8 @@ immutable:
             definition :int 2
             main_prototype :int 3
             main_body :int 4
+            # a constant table of the file (L1 `const:`): after the prototypes, which name its functions, before the definitions, which read it
+            table :int 5
         # the words of a piece in the table of the pieces: where it begins and ends, its kind, where the name of its function begins and the bytes of it
         word:
             start :int 0
@@ -38,6 +40,8 @@ immutable:
                     return: "main-prototype"
                 if: kind = Splice\kind\main_body
                     return: "main"
+                if: kind = Splice\kind\table
+                    return: "table"
                 return: "text"
             # the whole mark of a piece of text, which has no name
             textual:
@@ -428,12 +432,12 @@ immutable:
                 at :size_t row[Splice\word\start] + 4U
                 length :size_t Splice\text_end_at_to_size_t\word(text count at)
                 kind :int 0
-                while: kind <= Splice\kind\main_body
+                while: kind <= Splice\kind\table
                     spelled :@char Splice\kind_to_ref_char\spelled(kind)
                     if: Memory\text\measure(spelled) = length && Memory\left_right_count\compare(text + at spelled length) = 0
                         break
                     kind := kind + 1
-                if: kind > Splice\kind\main_body
+                if: kind > Splice\kind\table
                     return: 2
                 row[Splice\word\kind] := (cast: (size_t) kind)
                 row[Splice\word\name] := 0U
@@ -472,6 +476,15 @@ immutable:
                 while: i < count
                     row :@size_t table + i * (cast: (size_t) Splice\word\width)
                     if: row[Splice\word\kind] = (cast: (size_t) Splice\kind\definition) && row[Splice\word\named] = length && Memory\left_right_count\compare(text + row[Splice\word\name] name length) = 0
+                        return: 1
+                    i := i + 1U
+                return: 0
+            # 1 where a piece of the table of text is a constant table of that name
+            tables:
+                i :size_t 0U
+                while: i < count
+                    row :@size_t table + i * (cast: (size_t) Splice\word\width)
+                    if: row[Splice\word\kind] = (cast: (size_t) Splice\kind\table) && row[Splice\word\named] = length && Memory\left_right_count\compare(text + row[Splice\word\name] name length) = 0
                         return: 1
                     i := i + 1U
                 return: 0
@@ -537,12 +550,12 @@ immutable:
                     failed := Splice\text_count_table_to_int\pieces(product product_count right @rights)
                 # the order of the parts: the texts, the prototypes, the prototype of main, the definitions, main
                 pass :int 0
-                while: pass < 8 && failed = 0
+                while: pass < 10 && failed = 0
                     from :@char taken
                     table :@size_t left
                     rows :size_t lefts
                     wanted :int Splice\kind\text
-                    if: pass = 1 || pass = 3 || pass = 4 || pass = 6 || pass = 7
+                    if: pass = 1 || pass = 3 || pass = 4 || pass = 6 || pass = 8 || pass = 9
                         from := product
                         table := right
                         rows := rights
@@ -550,9 +563,12 @@ immutable:
                         wanted := Splice\kind\prototype
                     if: pass = 4
                         wanted := Splice\kind\main_prototype
+                    # the tables: the ready ones that the program does not print under the same name, then the program's
                     if: pass = 5 || pass = 6
+                        wanted := Splice\kind\table
+                    if: pass = 7 || pass = 8
                         wanted := Splice\kind\definition
-                    if: pass = 7
+                    if: pass = 9
                         wanted := Splice\kind\main_body
                     i :size_t 0U
                     while: i < rows && failed = 0
@@ -562,11 +578,13 @@ immutable:
                         if: row[Splice\word\kind] = (cast: (size_t) wanted)
                             write :int 1
                             # the taken text gives all but the product's own; the product gives what the taken text does not have, and its own
-                            if: (pass = 2 || pass = 5) && Splice\text_row_to_int\own(from row) != 0
+                            if: (pass = 2 || pass = 7) && Splice\text_row_to_int\own(from row) != 0
+                                write := 0
+                            if: pass = 5 && Splice\text_table_count_name_length_to_int\tables(product right rights taken + row[Splice\word\name] row[Splice\word\named]) != 0
                                 write := 0
                             if: pass = 1 && Splice\text_table_count_part_length_to_int\holds(taken left lefts product + start length) != 0
                                 write := 0
-                            if: (pass = 3 || pass = 6) && Splice\text_row_to_int\own(from row) = 0 && Splice\text_table_count_name_length_to_int\defines(taken left lefts product + row[Splice\word\name] row[Splice\word\named]) != 0
+                            if: (pass = 3 || pass = 8) && Splice\text_row_to_int\own(from row) = 0 && Splice\text_table_count_name_length_to_int\defines(taken left lefts product + row[Splice\word\name] row[Splice\word\named]) != 0
                                 write := 0
                             if: write != 0 && LowerOut\text_bytes_count_to_int\add(out from + start length) != 0
                                 failed := 1

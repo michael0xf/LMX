@@ -217,6 +217,25 @@ immutable:
         ---
         # the cell of the i-th field of base that bears the name of the step `(i)name`: all fields of that name counted in storage order, whatever they hold
         # (LMX_grammar :1095); 0 where there is none of that number or the number cannot be computed
+        # the step `base\name` of a path: the cell of base that bears the name; where none stands among its own cells, what the walk finds in it (a branch of `os:`, what an
+        # `import` exposes), by the rule the translator takes; 0 where there is none or more than one
+        state_base_name_to_ref_lmx:
+            state :@InterpreterState
+            base :@KernelLmx
+            name :@KernelLmx
+            return: @KernelLmx
+            stepped:
+                found :@KernelLmx Interpreter\structure_name_to_ref_lmx\field(state\arena base name)
+                if: found != 0
+                    return: found
+                walking :@WalkState Interpreter\state_to_ref_WalkState\asked(state)
+                if: walking = 0 || name = 0
+                    return: 0
+                seen :@KernelLmx Walk\state_holder_name_to_ref_lmx\level(walking base name)
+                if: walking\named != 1
+                    return: 0
+                return: seen
+        ---
         state_base_step_to_ref_ref:
             state :@InterpreterState
             base :@KernelLmx
@@ -247,7 +266,7 @@ immutable:
                         return: 0
                     return: (cast: (@KernelLmx) chosen@)
                 if: Printer\arena_place\field(arena step) != Printer\field\group
-                    return: Interpreter\structure_name_to_ref_lmx\field(arena base Names\arena_slot\lookup(arena step))
+                    return: Interpreter\state_base_name_to_ref_lmx\stepped(state base Names\arena_slot\lookup(arena step))
                 chooser :@@ Interpreter\state_slot_word_to_ref_ref\operand(state step "")
                 if: chooser = 0
                     return: 0
@@ -1200,6 +1219,16 @@ immutable:
                 if: field != Printer\field\square && field != Printer\field\frame
                     return: 0
                 word :@KernelLmx Names\arena_slot\lookup(arena slot)
+                # `x[i][j]` is the Frame var[] around the cell `x[`, one var[] for every further index
+                under :@@ slot
+                while: word != 0 && Printer\arena_name_word\equals(arena word "var[]") != 0
+                    wrapped :@KernelLmx (cast: (@KernelLmx) under@)
+                    if: length(wrapped) != 2U
+                        return: 0
+                    under := (cast: (@@) wrapped\storage)
+                    if: Printer\arena_place\field(arena under) != Printer\field\square && Printer\arena_place\field(arena under) != Printer\field\frame
+                        return: 0
+                    word := Names\arena_slot\lookup(arena under)
                 if: word = 0 || length(word) < 2U
                     return: 0
                 return: (cast: (int) (((cast: (@char) word\storage))[length(word) - 1U] = '['))
@@ -1246,6 +1275,16 @@ immutable:
                 arena :@KernelArena state\arena
                 word :@KernelLmx Names\arena_slot\lookup(arena slot)
                 holder :@KernelLmx (cast: (@KernelLmx) slot@)
+                # every var[] around the cell `x[` holds one further index: `more` of them, the outermost the last axis
+                top :@KernelLmx holder
+                more :size_t 0U
+                while: word != 0 && Printer\arena_name_word\equals(arena word "var[]") != 0
+                    if: length(holder) != 2U
+                        return: Interpreter\state_rule_to_int\refuse(state "an index of this form is not interpreted yet")
+                    pair :@@ (cast: (@@) holder\storage)
+                    more := more + 1U
+                    word := Names\arena_slot\lookup(arena pair)
+                    holder := (cast: (@KernelLmx) pair@)
                 if: length(holder) != 1U
                     return: Interpreter\state_rule_to_int\refuse(state "an index of this form is not interpreted yet")
                 named :@KernelLmx Names\arena_bytes_count\intern(arena (cast: (@char) word\storage) length(word) - 1U)
@@ -1261,17 +1300,52 @@ immutable:
                 kind :@KernelLmx Interpreter\state_type_to_ref_lmx\element(state Records\value\type_of(record))
                 if: kind = 0
                     return: Interpreter\state_rule_to_int\refuse(state "an index of what is no Array of a system TYPE or of pointers is not interpreted yet")
-                flow :int Interpreter\state_slot_to_int\computed(state (cast: (@@) holder\storage))
-                if: flow != Interpreter\flows\next
-                    return: flow
-                answer :@StaticValue state\answer
-                if: answer\floating != 0 || Interpreter\state_type_to_int\pointered(state answer\type) != 0
-                    return: Interpreter\state_rule_to_int\refuse(state "an index that is no integer is not interpreted yet")
                 items :@KernelLmx (cast: (@KernelLmx) record)
-                if: (answer\negative != 0 && answer\magnitude != 0ULL) || answer\magnitude >= (cast: (ulonglong) length(items))
-                    return: Interpreter\state_rule_to_int\refuse(state "an index outside the Array is not interpreted yet")
+                # an Array of several axes is flat: an index for every axis, the offset by the extents (the first may be open: its bound is what the others leave)
+                axes :@KernelLmx Interpreter\state_type_to_ref_lmx\shape(state Records\value\type_of(record))
+                if: more != 0U && (axes = 0 || length(axes) != more + 1U)
+                    return: Interpreter\state_rule_to_int\refuse(state "an index of this form is not interpreted yet")
+                inner :size_t 1U
+                each :size_t 1U
+                while: each <= more
+                    sized :@byte (cast: (@byte) Records\owner_index_to_ref\read(axes each))
+                    if: Records\value\type_of(sized) != Types\arena_to_ref_lmx\size(arena)
+                        return: Interpreter\state_rule_to_int\refuse(state "an index of an Array whose inner extent is open is not interpreted yet")
+                    inner := inner * ((cast: (@size_t) sized))@
+                    each := each + 1U
+                offset :size_t 0U
+                at :size_t 0U
+                while: at <= more
+                    # the index of the axis `at`: the only cell of the square for the first, else the second cell of the var[] that stands `more - at` in from the outermost
+                    cell :@@ (cast: (@@) holder\storage)
+                    if: at != 0U
+                        node :@KernelLmx top
+                        in :size_t 0U
+                        while: in < more - at
+                            node := (cast: (@KernelLmx) ((cast: (@@) node\storage))[0])
+                            in := in + 1U
+                        cell := (cast: (@@) node\storage) + 1U
+                    extent :size_t length(items)
+                    if: at != 0U
+                        sized_at :@byte (cast: (@byte) Records\owner_index_to_ref\read(axes at))
+                        extent := ((cast: (@size_t) sized_at))@
+                    else:
+                        if: more != 0U
+                            extent := 0U
+                            if: inner != 0U
+                                extent := length(items) / inner
+                    flow :int Interpreter\state_slot_to_int\computed(state cell)
+                    if: flow != Interpreter\flows\next
+                        return: flow
+                    answer :@StaticValue state\answer
+                    if: answer\floating != 0 || Interpreter\state_type_to_int\pointered(state answer\type) != 0
+                        return: Interpreter\state_rule_to_int\refuse(state "an index that is no integer is not interpreted yet")
+                    if: (answer\negative != 0 && answer\magnitude != 0ULL) || answer\magnitude >= (cast: (ulonglong) extent)
+                        return: Interpreter\state_rule_to_int\refuse(state "an index outside the Array is not interpreted yet")
+                    offset := offset * extent + (cast: (size_t) answer\magnitude)
+                    at := at + 1U
                 base :@byte (cast: (@byte) items\storage)
-                state\target := base + (cast: (size_t) answer\magnitude) * Types\item\bytes(kind)
+                state\target := base + offset * Types\item\bytes(kind)
                 state\aimed_type := kind
                 state\aimed_at := 0
                 return: Interpreter\flows\next
@@ -1522,7 +1596,7 @@ immutable:
                         i := i + 1U
                     actuals := (cast: (@KernelLmx) steps[length(holder) - 1U])
                     if: base != 0
-                        callee := Interpreter\structure_name_to_ref_lmx\field(arena base Names\arena_slot\lookup(arena steps + length(holder) - 1U))
+                        callee := Interpreter\state_base_name_to_ref_lmx\stepped(state base Names\arena_slot\lookup(arena steps + length(holder) - 1U))
                 else:
                     callee := Interpreter\state_name_to_ref_lmx\modeled(state word)
                 if: callee = 0 || callee\parent = 0
@@ -1548,47 +1622,37 @@ immutable:
                 next :size_t 0U
                 ordered :int 1
                 at := 0U
+                walking :@WalkState Interpreter\state_to_ref_WalkState\asked(state)
+                if: walking = 0
+                    flow := Interpreter\flows\memory
                 while: flow = Interpreter\flows\next && at < count
+                    # a disabled argument, `#(…)` or `#f(…)`, is no argument (the translator's own question)
+                    if: Walk\state_slot_to_int\disabled(walking cells + at) != 0
+                        at := at + 1U
+                        continue
                     target :size_t next
                     valued :@@ cells + at
-                    named :int 0
+                    label :@KernelLmx 0
                     given :@KernelLmx Names\arena_slot\lookup(arena cells + at)
                     if: given != 0 && Printer\arena_name_word\equals(arena given ":=") != 0
                         pair :@KernelLmx (cast: (@KernelLmx) (cells + at)@)
                         if: length(pair) != 2U || Printer\arena_place\field(arena (cast: (@@) pair\storage)) != Printer\field\atom
                             flow := Interpreter\state_rule_to_int\refuse(state "a named argument of this form is not interpreted yet")
                         else:
-                            named := 1
-                            label :@KernelLmx Names\arena_slot\lookup(arena (cast: (@@) pair\storage))
-                            target := Interpreter\state_group_label_to_size_t\position(state callee\parent label)
+                            label := Names\arena_slot\lookup(arena (cast: (@@) pair\storage))
                             valued := (cast: (@@) pair\storage) + 1
-                            if: target = inputs
-                                flow := Interpreter\state_rule_to_int\refuse(state "the call names an input the method does not have")
-                            if: target != next
-                                ordered := 0
-                            ---
-                        ---
-                    if: flow = Interpreter\flows\next && named = 0
-                        if: ordered = 0
-                            flow := Interpreter\state_rule_to_int\refuse(state "an unnamed actual follows a named one of another position")
-                        else:
-                            if: target >= inputs
-                                flow := Interpreter\state_rule_to_int\refuse(state "more arguments than the method has inputs")
-                            ---
                         ---
                     if: flow = Interpreter\flows\next
-                        if: present[target] != 0
-                            flow := Interpreter\state_rule_to_int\refuse(state "the call gives one input twice")
+                        flow := Interpreter\state_group_label_to_int\placed(state callee\parent label inputs next present @ordered @target)
+                    if: flow = Interpreter\flows\next
+                        if: Interpreter\state_to_int\widened(state) != 0
+                            flow := Interpreter\flows\memory
                         else:
-                            if: Interpreter\state_to_int\widened(state) != 0
-                                flow := Interpreter\flows\memory
-                            else:
-                                flow := Interpreter\state_slot_to_int\computed(state valued)
-                                if: flow = Interpreter\flows\next
-                                    Memory\destination_source_count\copy(state\values + from + target, state\answer, sizeof(StaticValue))
-                                    present[target] := 1
-                                    next := target + 1U
-                                ---
+                            flow := Interpreter\state_slot_to_int\computed(state valued)
+                            if: flow = Interpreter\flows\next
+                                Memory\destination_source_count\copy(state\values + from + target, state\answer, sizeof(StaticValue))
+                                present[target] := 1
+                                next := target + 1U
                             ---
                         ---
                     at := at + 1U
@@ -2237,6 +2301,11 @@ immutable:
                     if: field = Printer\field\comment || field = Printer\field\skip || field = Printer\field\mark || field = Printer\field\string_mark || field = Printer\field\disabled_mark || field = Printer\field\disabled_group || field = Printer\field\disabled_square
                         at := at + 1U
                         continue
+                    # a cell whose name begins with `#` is disabled too: the translator's own question
+                    walking :@WalkState Interpreter\state_to_ref_WalkState\asked(state)
+                    if: walking != 0 && Walk\state_slot_to_int\disabled(walking cells + at) != 0
+                        at := at + 1U
+                        continue
                     what :int Builder\list_place_to_int\cell(state\list cells + at)
                     flow :int Interpreter\flows\next
                     if: what = Builder\cells\word_else
@@ -2807,6 +2876,201 @@ immutable:
                     at := at + 1U
                 return: 0
         ---
+        # where an argument goes (html/LMX_semantics :1124-1135): a named one to the input of its name, after which every unnamed one must follow in order; an unnamed
+        # one to the next input. label is the name, 0 where the argument bears none. The position through target; a refusal in the state
+        state_group_label_to_int:
+            state :@InterpreterState
+            group :@KernelLmx
+            label :@KernelLmx
+            inputs :size_t
+            next :size_t
+            present :@byte
+            ordered :@int
+            target :@size_t
+            return: int
+            placed:
+                target@ := next
+                if: label != 0
+                    target@ := Interpreter\state_group_label_to_size_t\position(state group label)
+                    if: target@ = inputs
+                        return: Interpreter\state_rule_to_int\refuse(state "the call names an input the method does not have")
+                    if: target@ != next
+                        ordered@ := 0
+                    ---
+                else:
+                    if: ordered@ = 0
+                        return: Interpreter\state_rule_to_int\refuse(state "an unnamed actual follows a named one of another position")
+                    if: target@ >= inputs
+                        return: Interpreter\state_rule_to_int\refuse(state "more arguments than the method has inputs")
+                    ---
+                if: present[target@] != 0
+                    return: Interpreter\state_rule_to_int\refuse(state "the call gives one input twice")
+                return: Interpreter\flows\next
+        ---
+        # the working places of an activation for the names of the outer levels of its group that its text names (LMX_semantics, 17.3.4): a copy of the cell's value
+        # as it stands at the entry; a graph write `\x` made later does not change it. A name that the method declares itself, an input, a name an active owner supplies,
+        # a Structure and an Array are left as they are. Which places those are is found once for a method, at its first call
+        state_group_method_to_int:
+            state :@InterpreterState
+            group :@KernelLmx
+            method :@KernelLmx
+            return: int
+            started:
+                arena :@KernelArena state\arena
+                head :@InterpreterHead Interpreter\state_group_method_to_ref_InterpreterHead\found(state group method)
+                if: head = 0
+                    return: Interpreter\flows\memory
+                at :size_t 0U
+                while: at < head\count
+                    label :@KernelLmx (cast: (@KernelLmx) head\labels[at])
+                    if: Interpreter\state_name_to_ref_ref\visible(state label) = 0
+                        slot :@@ (cast: (@@) head\slots[at])
+                        held :@byte (cast: (@byte) slot@)
+                        of :@KernelLmx Records\value\type_of(held)
+                        if: Interpreter\state_type_to_ref_lmx\element(state of) = 0
+                            own :@byte Records\arena_description_source\write(arena of (cast: (@) held))
+                            if: own = 0
+                                return: Interpreter\flows\memory
+                            made :int Interpreter\state_slot_name_record_to_int\declare(state slot label own)
+                            if: made != Interpreter\flows\next
+                                return: made
+                        ---
+                    at := at + 1U
+                return: Interpreter\flows\next
+        ---
+        # THE LISTS OF THE METHODS DROPPED: each method is read again at its next call. A run of the interpreter writes values and changes no cell of a method, so the
+        # lists live as long as the run; where a call leaves the interpreter and its callee may change the graph (a native method that puts cells: graph_put,
+        # sys.fromLmx laid into the tree), this is called after it
+        state_heads_to_int:
+            state :@InterpreterState
+            return: int
+            dropped:
+                at :size_t 0U
+                while: at < state\head_count
+                    head :@InterpreterHead state\heads + at
+                    Memory\address\free(head\slots)
+                    Memory\address\free(head\labels)
+                    head\slots := 0
+                    head\labels := 0
+                    head\count := 0U
+                    head\room := 0U
+                    at := at + 1U
+                state\head_count := 0U
+                return: 0
+        ---
+        state_group_method_to_ref_InterpreterHead:
+            state :@InterpreterState
+            group :@KernelLmx
+            method :@KernelLmx
+            return: @InterpreterHead
+            # the list of a method, read from its text where the method has none or has been edited since; 0 where memory is short
+            found:
+                head :@InterpreterHead 0
+                at :size_t 0U
+                while: at < state\head_count && head = 0
+                    if: (state\heads + at)\method = method
+                        head := state\heads + at
+                    at := at + 1U
+                if: head != 0 && head\cells = method\storage && head\length = length(method)
+                    return: head
+                if: head = 0
+                    if: state\head_count = state\head_room
+                        wider :size_t 2U * state\head_room + 8U
+                        grown :@InterpreterHead (cast: (@InterpreterHead) Memory\count_size\allocate(wider sizeof(InterpreterHead)))
+                        if: grown = 0
+                            return: 0
+                        if: state\head_count != 0U
+                            Memory\destination_source_count\copy(grown state\heads state\head_count * sizeof(InterpreterHead))
+                        Memory\address\free(state\heads)
+                        state\heads := grown
+                        state\head_room := wider
+                    head := state\heads + state\head_count
+                    state\head_count := state\head_count + 1U
+                head\method := method
+                head\cells := method\storage
+                head\length := length(method)
+                head\count := 0U
+                if: Interpreter\state_group_method_code_head_to_int\gathered(state group method method head) != 0
+                    return: 0
+                return: head
+        ---
+        state_group_method_code_head_to_int:
+            state :@InterpreterState
+            group :@KernelLmx
+            method :@KernelLmx
+            code :@KernelLmx
+            head :@InterpreterHead
+            return: int
+            # every name of code, at any depth, that a record of an outer level bears (the nearest one) and that method does not declare: into the list. 0, or 1 where
+            # memory is short
+            gathered:
+                arena :@KernelArena state\arena
+                cells :@@ (cast: (@@) code\storage)
+                at :size_t 0U
+                while: at < length(code)
+                    label :@KernelLmx Names\arena_slot\lookup(arena cells + at)
+                    if: label != 0
+                        listed :int 0
+                        each :size_t 0U
+                        while: each < head\count && listed = 0
+                            if: (cast: (@KernelLmx) head\labels[each]) = label
+                                listed := 1
+                            each := each + 1U
+                        if: listed = 0 && Interpreter\arena_code_name_to_int\declared(arena method label) = 0
+                            record :@@ 0
+                            here :@KernelLmx group\parent
+                            while: here != 0 && record = 0
+                                held :@@ (cast: (@@) here\storage)
+                                seen :size_t 0U
+                                while: seen < length(here) && record = 0
+                                    if: Names\arena_slot\lookup(arena held + seen) = label && Printer\arena_place\field(arena held + seen) = Printer\field\record
+                                        record := held + seen
+                                    seen := seen + 1U
+                                here := here\parent
+                            if: record != 0
+                                if: head\count = head\room
+                                    more :size_t 2U * head\room + 8U
+                                    slots :@@ (cast: (@@) Memory\count_size\allocate(more sizeof(@)))
+                                    labels :@@ (cast: (@@) Memory\count_size\allocate(more sizeof(@)))
+                                    if: slots = 0 || labels = 0
+                                        Memory\address\free(slots)
+                                        Memory\address\free(labels)
+                                        return: 1
+                                    if: head\count != 0U
+                                        Memory\destination_source_count\copy(slots head\slots head\count * sizeof(@))
+                                        Memory\destination_source_count\copy(labels head\labels head\count * sizeof(@))
+                                    Memory\address\free(head\slots)
+                                    Memory\address\free(head\labels)
+                                    head\slots := slots
+                                    head\labels := labels
+                                    head\room := more
+                                head\slots[head\count] := (cast: (@) record)
+                                head\labels[head\count] := (cast: (@) label)
+                                head\count := head\count + 1U
+                            ---
+                        ---
+                    if: cells[at] != 0 && Records\value\type_of((cast: (@byte) cells[at])) = Types\arena_to_ref_lmx\structure(arena)
+                        if: Interpreter\state_group_method_code_head_to_int\gathered(state group method (cast: (@KernelLmx) cells[at]) head) != 0
+                            return: 1
+                    at := at + 1U
+                return: 0
+        ---
+        # whether the cells of a code declare a name themselves
+        arena_code_name_to_int:
+            arena :@KernelArena
+            code :@KernelLmx
+            name :@KernelLmx
+            return: int
+            declared:
+                cells :@@ (cast: (@@) code\storage)
+                at :size_t 0U
+                while: at < length(code)
+                    kind :int Printer\arena_place\field(arena cells + at)
+                    if: (kind = Printer\field\declaration || kind = Printer\field\record) && Names\arena_slot\lookup(arena cells + at) = name
+                        return: 1
+                    at := at + 1U
+                return: 0
+        ---
         state_group_method_from_count_to_int:
             state :@InterpreterState
             group :@KernelLmx
@@ -2837,6 +3101,10 @@ immutable:
                     flow := Interpreter\state_group_same_from_count_to_int\described(state group same from count present)
                     if: flow = Interpreter\flows\next
                         flow := Interpreter\state_frame_method_to_int\at_call(state frame method)
+                    # what an activation starts from it has at its entry (html/LMX_semantics :3583, :3694): a name of an outer level that no active owner supplies and
+                    # that the method's text names takes its working place now, from the graph's cell as it stands
+                    if: flow = Interpreter\flows\next
+                        flow := Interpreter\state_group_method_to_int\started(state group method)
                     if: flow = Interpreter\flows\next
                         # the method's own list and the DATA of its group are ONE level, as to the translator: no block of its own; a nested block is the first that shadows
                         flow := Interpreter\state_structure_to_int\statements(state method)
@@ -2854,6 +3122,20 @@ immutable:
                 Memory\address\free(frame)
                 return: flow
         ---
+        arena_place_to_ref_lmx:
+            arena :@KernelArena
+            place :@@
+            return: @KernelLmx
+            # the name an argument bears: the word bound to its cell, 0 where there is none (a literal keeps its spelling there, which is no name)
+            labelled:
+                word :@KernelLmx Names\arena_slot\lookup(arena place)
+                if: word = 0 || length(word) = 0U
+                    return: 0
+                first :char ((cast: (@char) word\storage))@
+                if: first != '`' && Scan\character\is_word_start_byte(first) = 0
+                    return: 0
+                return: word
+        ---
         # THE ENTRY: the method `method` of the group `group` run with the arguments (a Structure of value records in their order, 0 where there is none); its value in
         # result, its refusal in rule
         arena_group_method_arguments_result_rule_to_int:
@@ -2861,6 +3143,9 @@ immutable:
             @KernelLmx: group method arguments
             result :@StaticValue
             rule :@@char
+            # 1 where the arguments bear the names of the inputs they are for (a letter's actuals); a caller that hands records of DATA, which bear the names of
+            # their fields, leaves it out
+            named :int 0
             return: int
             run:
                 rule@ := 0
@@ -2872,6 +3157,9 @@ immutable:
                 state\arena := arena
                 state\result := result
                 state\frame := 0
+                state\heads := 0
+                state\head_count := 0U
+                state\head_room := 0U
                 state\rule := 0
                 state\list := 0
                 if: signs != 0
@@ -2888,17 +3176,52 @@ immutable:
                     count :size_t 0U
                     if: arguments != 0
                         count := length(arguments)
+                    # where an argument bears a name, each goes to the input of its name by the rule of a call; with no names the values stand in their order
+                    bearing :int 0
                     at :size_t 0U
-                    while: flow = Interpreter\flows\next && at < count
-                        if: Interpreter\state_to_int\widened(state) != 0
+                    while: named != 0 && at < count
+                        if: Interpreter\arena_place_to_ref_lmx\labelled(arena (cast: (@@) arguments\storage) + at) != 0
+                            bearing := 1
+                        at := at + 1U
+                    present :@byte 0
+                    taken :size_t count
+                    if: bearing != 0
+                        taken := Interpreter\state_group_label_to_size_t\inputs(state group 0)
+                        present := (cast: (@byte) Memory\count_size\allocate(taken + 1U 1U))
+                        if: present = 0
                             flow := Interpreter\flows\memory
+                        at := 0U
+                        while: flow = Interpreter\flows\next && at < taken
+                            if: Interpreter\state_to_int\widened(state) != 0
+                                flow := Interpreter\flows\memory
+                            else:
+                                present[at] := 0
+                                state\top := state\top + 1U
+                            at := at + 1U
+                    next :size_t 0U
+                    ordered :int 1
+                    at := 0U
+                    while: flow = Interpreter\flows\next && at < count
+                        given :@@ (cast: (@@) arguments\storage) + at
+                        target :size_t at
+                        if: bearing != 0
+                            label :@KernelLmx Interpreter\arena_place_to_ref_lmx\labelled(arena given)
+                            flow := Interpreter\state_group_label_to_int\placed(state group label taken next present @ordered @target)
                         else:
-                            given :@@ (cast: (@@) arguments\storage)
-                            flow := Interpreter\state_record_value_to_int\loaded(state (cast: (@byte) given[at]) state\values + state\top)
-                            state\top := state\top + 1U
+                            if: Interpreter\state_to_int\widened(state) != 0
+                                flow := Interpreter\flows\memory
+                            ---
+                        if: flow = Interpreter\flows\next
+                            flow := Interpreter\state_record_value_to_int\loaded(state (cast: (@byte) given@) state\values + target)
+                            if: bearing = 0
+                                state\top := state\top + 1U
+                            else:
+                                present[target] := 1
+                                next := target + 1U
+                            ---
                         at := at + 1U
                     if: flow = Interpreter\flows\next
-                        flow := Interpreter\state_group_method_from_count_to_int\entered(state group method 0U count 0)
+                        flow := Interpreter\state_group_method_from_count_to_int\entered(state group method 0U taken present)
                         if: flow = Interpreter\flows\ended
                             Memory\destination_value_count\fill(result 0 sizeof(StaticValue))
                             result\state := Static\states\known
@@ -2910,6 +3233,7 @@ immutable:
                                 if: failure != 0
                                     Memory\destination_source_count\copy(failure state\thrown\storage length(state\thrown))
                             flow := Interpreter\state_rule_to_int\refuse(state "a failure that no caller handles left the method that was started")
+                    Memory\address\free(present)
                 result\rule := failure
                 rule@ := state\rule
                 if: state\names != 0
@@ -2917,6 +3241,8 @@ immutable:
                 if: state\list != 0
                     Operations\list_to_int\release(state\list)
                 Memory\address\free(signs)
+                Interpreter\state_heads_to_int\dropped(state)
+                Memory\address\free(state\heads)
                 Memory\address\free(state\answer)
                 Memory\address\free(state\values)
                 Memory\address\free(state\payload)

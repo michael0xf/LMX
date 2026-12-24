@@ -323,11 +323,16 @@ immutable:
                                                 if: c_uses != 0
                                                     c_uses\tls := 1
                                                 word\add("LMX_TLS_PLACE(")
+                                                tls_prefix :@char L1Text\words\spelled_prefix\of(symbol, size, 1, 0)
+                                                word\add(tls_prefix)
                                                 bytes\add(symbol size)
                                                 word\add(")")
                                             else:
                                                 bytes\add(symbol size)
                                         else:
+                                            # a name of the source takes its platform spelling (spelled_prefix with the C99 rule off), as its declaration does; a door name (above) is C's own
+                                            head_prefix :@char L1Text\words\spelled_prefix\of(head_text, length(part_name), 1, 0)
+                                            word\add(head_prefix)
                                             bytes\add(head_text length(part_name))
                                     if: previous = 3
                                         previous := 4
@@ -760,6 +765,7 @@ immutable:
                         return: end + 1U
                     if: is_label = 0
                         word\add("goto ")
+                    # a label is written as lm_l1_label_ and its name: the lm_ spelling takes no platform or C99 rule, so the name is written as it is spelt
                     word\add("lm_l1_label_")
                     bytes\add((cast: (@char) target\storage) length(target))
                     if: is_label != 0

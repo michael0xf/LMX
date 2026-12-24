@@ -8181,3 +8181,9 @@ tests/parser/current/levels_colon_comma_decl_line.lmxstructure fields=3
   frame head=":=" body=structure fields=2
     atom "q"
     atom "1"
+== 1101 43 87 0 0 0 0 0 0
+tests/parser/current/package_star_glued.lmxstructure fields=1
+  frame head="import" body=structure fields=1
+    atom "Platform.*"
+== 1102 44 16 0 0 0 0 0 0
+tests/parser/current/package_star_spaced.lmxREFUSED 207 1:6

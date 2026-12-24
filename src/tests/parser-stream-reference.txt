@@ -1295,3 +1295,8 @@ structure fields=3
     atom "a"
   comment " c"
   atom "x"
+== package_star_glued 19 87 0
+import: Platform.*
+structure fields=1
+  frame head="import" body=structure fields=1
+    atom "Platform.*"

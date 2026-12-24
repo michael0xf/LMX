@@ -1,0 +1,114 @@
+include: "<stddef.h>"
+
+# shared_ref_2.lm2 (mac-haiku, 23 December 2026; for mac-sonnet: case 2 of «The cases first» in dev/k3-actors/fable/SHARED-REFERENCES-IN-SAVED-TEXT-20261223.md).
+# The graph: Root holds A and B, written in that order; A's place next is declared `:@B 0`, B's place next `:@A 0`.
+# The program aims the places at run time, after the base text is read: the cycle is made at run time, after A and B are read: A\next is aimed at B, B\next at A.
+# The checks: sys.toLmx gives a text that is EXACTLY the expected text below; sys.fromLmx of it and sys.toLmx again give the same bytes;
+# and the identity holds in the restored graph: A's place reaches B, B's place reaches A, and following A's place and then the place next of B gives A again (A\next@\next@ is A). Each failed check returns its own code (set-up 1 to 3, texts 4 to 7, set-up 8 to 10, identity 11 to 15).
+# The expected text is the Writer's own markup, as mac-sonnet's run printed it for slice 1 (no trailing line break): a Structure is `name(` ... `)`,
+# a pointer place is `name :TYPE @path` with the declared TYPE (the page's form, line 55); a target written later is reached through the common
+# ancestor, and a Structure whose parent is another's is a mention `name: Other` (case 4):
+#   Root: A(
+#       next :@B @(Root\B)
+#   ) B(
+#       next :@A @A
+#   )
+#   (the parentheses in @(Root\B) are fable_pc's answer of 23 December; page line 100 still writes @Root\B without them)
+# What today's Writer does (read on 23 December on f472c8b6b, nothing run here; the printed forms: mac-sonnet's run on 1a47c49fa+b3ae4db17 gives the addresses, their slice 1 gives the forms above):
+# - A pointer place is a leaf of the walk (graph_walk.lm2:169-171): A's place prints as `next :@B N_B` and B's as `next :@A N_A`, two decimal addresses. Mac-sonnet's run printed `next :@B 4672665944` for A's place.
+# - So today's text has no recursion and is not a cycle; the two numbers mean something only in the arena that wrote them (inference from printer.lm2:450-478).
+# Corrected on 23 December after mac-sonnet's run (SHARED-REFS-20261223.md): the text is made with Literal\arena_bytes_count\text, the lookups start at root,
+# and the pointer record is written and read through the record itself, (cast: (@@) cell). Not run: check_file only; the run is mac-sonnet's. Not verified
+# here: that the record's first word is its address (the run decides; builder.lm2:196 writes `{@T 0}`).
+SharedRef2:
+    import: @layout
+    return: int
+    run:
+        arena :@KernelArena Arena\chunk_size\create(4096U)
+        if: arena = 0 || Types\arena_to_int\start(arena) != 0
+            return: 1
+        source :@char "Root:\n    A:\n        next :@B 0\n    B:\n        next :@A 0\n"
+        bytes :@KernelLmx (cast: (@KernelLmx) Literal\arena_bytes_count\text(arena source Memory\text\measure(source)))
+        if: bytes = 0
+            return: 2
+        root :@KernelLmx sys.fromLmx(arena bytes)
+        if: root = 0
+            return: 3
+        rootStruct :@KernelLmx SharedRef2\lookup\find(arena root "Root")
+        if: rootStruct = 0
+            return: 8
+        a :@KernelLmx SharedRef2\lookup\find(arena rootStruct "A")
+        b :@KernelLmx SharedRef2\lookup\find(arena rootStruct "B")
+        if: a = 0 || b = 0
+            return: 9
+        aNext :@KernelLmx SharedRef2\lookup\find(arena a "next")
+        bNext :@KernelLmx SharedRef2\lookup\find(arena b "next")
+        if: aNext = 0 || bNext = 0
+            return: 10
+        if: SharedRef2\aim\set(aNext b) != 0 || SharedRef2\aim\set(bNext a) != 0
+            return: 10
+        text :@KernelLmx sys.toLmx(arena root)
+        if: text = 0
+            return: 4
+        expected :@char "Root: A(\n    next :@B @(Root\\B)\n) B(\n    next :@A @A\n)"
+        if: length(text) != Memory\text\measure(expected) || Memory\left_right_count\compare((cast: (@char) text\storage) expected Memory\text\measure(expected)) != 0
+            return: 5
+        again :@KernelLmx sys.fromLmx(arena text)
+        if: again = 0
+            return: 6
+        text2 :@KernelLmx sys.toLmx(arena again)
+        if: text2 = 0 || length(text2) != length(text) || Memory\left_right_count\compare((cast: (@char) text2\storage) (cast: (@char) text\storage) length(text)) != 0
+            return: 7
+        rootStruct2 :@KernelLmx SharedRef2\lookup\find(arena again "Root")
+        if: rootStruct2 = 0
+            return: 11
+        a2 :@KernelLmx SharedRef2\lookup\find(arena rootStruct2 "A")
+        b2 :@KernelLmx SharedRef2\lookup\find(arena rootStruct2 "B")
+        if: a2 = 0 || b2 = 0
+            return: 12
+        aNext2 :@KernelLmx SharedRef2\lookup\find(arena a2 "next")
+        bNext2 :@KernelLmx SharedRef2\lookup\find(arena b2 "next")
+        if: aNext2 = 0 || bNext2 = 0
+            return: 13
+        if: SharedRef2\read_target\address(aNext2) != (cast: (@) b2) || SharedRef2\read_target\address(bNext2) != (cast: (@) a2)
+            return: 14
+        through :@KernelLmx (cast: (@KernelLmx) SharedRef2\read_target\address(aNext2))
+        throughNext :@KernelLmx SharedRef2\lookup\find(arena through "next")
+        if: throughNext = 0 || SharedRef2\read_target\address(throughNext) != (cast: (@) a2)
+            return: 15
+        return: 0
+    lookup:
+        arena :@KernelArena
+        structure :@KernelLmx
+        word :@char
+        return: @KernelLmx
+        # the cell of structure whose name is word (a Structure or a place), 0 where there is none
+        find:
+            cells :@@ (cast: (@@) structure\storage)
+            at :size_t 0U
+            while: at < length(structure)
+                name :@KernelLmx Names\arena_slot\lookup(arena cells + at)
+                if: name != 0 && Printer\arena_name_word\equals(arena name word) != 0
+                    return: (cast: (@KernelLmx) cells[at])
+                at := at + 1U
+            return: 0
+    ---
+    aim:
+        cell :@KernelLmx
+        target :@KernelLmx
+        return: int
+        # the pointer record itself gets the address of target: its first word, written through the record (mac-sonnet's correction)
+        set:
+            slots :@@ (cast: (@@) cell)
+            slots[0] := (cast: (@) target)
+            return: 0
+    ---
+    read_target:
+        cell :@KernelLmx
+        return: @
+        # the address the pointer record holds, read through the record itself (mac-sonnet's correction)
+        address:
+            slots :@@ (cast: (@@) cell)
+            return: slots[0]
+    ---
+end: SharedRef2

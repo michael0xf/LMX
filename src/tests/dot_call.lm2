@@ -1,0 +1,7 @@
+# a program reaches the kernel by the dot with no include (the author, 16 December)
+DotCall:
+    import: @layout
+    return: int
+    run:
+        Platform.text_code\line("dot probe" 7)
+        return: Memory.left_right_count\compare("ab" "ab" 2U)

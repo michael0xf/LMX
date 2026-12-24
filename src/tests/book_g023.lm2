@@ -1,0 +1,20 @@
+include: "<stddef.h>"
+
+# g023: example 23 (LMX_grammar.en.md:436)
+Point:
+. int:
+.. x := 4
+.. y := 5
+
+G023:
+    import: @layout
+    return: int
+    run:
+        differs :int 0
+        if: Point\int\x != 4
+            Platform\text_code\line("g023 x" (cast: (int) (Point\int\x)))
+            differs := 1
+        if: Point\int\y != 5
+            Platform\text_code\line("g023 y" (cast: (int) (Point\int\y)))
+            differs := 1
+        return: differs

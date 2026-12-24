@@ -148,12 +148,12 @@ ExchangeCheck:
         # nobody wants the outcome: the call is made, nothing comes back
         if: ExchangeCheck\ask\posted(asker worker "add" "to" 1 0ULL) != 0 || ExchangeCheck\turn\one(worker) != 0 || ExchangeCheck\turn\one(asker) != -1
             return: 6
-        # two waits, the later answered first: 15 for three; then clear, which gives no value while an answer waits for one: refused before it is made, no answer is called, and the refusal closes the wait
+        # two waits, the later answered first: 15 for three; then clear, which gives no value: it is made, its bare note closes the wait, and no answer is called
         if: ExchangeCheck\ask\posted(asker worker "add" "to" 1 three) != 0 || ExchangeCheck\ask\posted(asker worker "clear" "run" 0 two) != 0
             return: 7
         if: ExchangeCheck\turn\one(worker) != 0 || ExchangeCheck\turn\one(asker) != 0 || ExchangeCheck\place\held(asker "count") != 2 || ExchangeCheck\place\held(asker "last") != 15
             return: 8
-        if: ExchangeCheck\turn\one(worker) != Exchange\served\refused || ExchangeCheck\turn\one(asker) != 0 || arena\waits != 0 || ExchangeCheck\place\held(asker "count") != 2 || ExchangeCheck\place\held(asker "last") != 15
+        if: ExchangeCheck\turn\one(worker) != 0 || ExchangeCheck\turn\one(asker) != 0 || arena\waits != 0 || ExchangeCheck\place\held(asker "count") != 2 || ExchangeCheck\place\held(asker "last") != 15
             return: 9
         # the same with no answer is an ordinary call: it is made
         if: ExchangeCheck\ask\posted(asker worker "clear" "run" 0 0ULL) != 0 || ExchangeCheck\turn\one(worker) != 0 || ExchangeCheck\turn\one(asker) != -1

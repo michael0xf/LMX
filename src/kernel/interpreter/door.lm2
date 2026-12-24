@@ -20,6 +20,8 @@ immutable:
                 if: input = 0
                     return: 0
                 arena\door := input
+                # an agent reads one text on every platform
+                Platform\output_to_int\binary()
             done :int 0
             while: 1
                 old :@DoorDocument input\first

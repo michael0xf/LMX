@@ -5,6 +5,8 @@ os:
     win:
         include: "<windows.h>"
         include: "<direct.h>"
+        include: "<io.h>"
+        include: "<fcntl.h>"
     mac:
         include: "<dirent.h>"
         include: "<pthread.h>"
@@ -312,6 +314,15 @@ immutable:
                         per :uint64_t (cast: (uint64_t) rate\QuadPart)
                         return: ticks / per * 1000U + ticks % per * 1000U / per
                     ---
+                # the standard output takes bytes as they are: in the text mode of the C library a line would end in CR LF here and in LF elsewhere. 0, or 1 where it cannot
+                output_to_int:
+                    return: int
+                    binary:
+                        c.fflush(c.stdout)
+                        if: c._setmode(c._fileno(c.stdout) c._O_BINARY) = -1
+                            return: 1
+                        return: 0
+                    ---
                 # what stands at the standard input, up to count bytes: how many came, 0 where the input is over, -1 where it failed. It waits till there is something. Not by the stream `stdin`: a lane that waits in
                 # it holds its lock, and the end of the program in another lane would wait for that lock
                 bytes_count_to_longlong:
@@ -613,6 +624,12 @@ immutable:
                         if: c.clock_gettime(c.CLOCK_MONOTONIC @reading) != 0
                             return: 0U
                         return: (cast: (uint64_t) reading\tv_sec) * 1000U + (cast: (uint64_t) reading\tv_nsec) / 1000000U
+                    ---
+                # the standard output takes bytes as they are: it has no other mode here
+                output_to_int:
+                    return: int
+                    binary:
+                        return: 0
                     ---
                 # what stands at the standard input, up to count bytes: how many came, 0 where the input is over, -1 where it failed. It waits till there is something. Not by the stream `stdin`: a lane that waits in
                 # it holds its lock, and the end of the program in another lane would wait for that lock

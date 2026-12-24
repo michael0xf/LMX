@@ -71,6 +71,7 @@ immutable:
             methods :@LowerText
             taken :@char
             taken_size :size_t
+            native_names :@LowerText
             return: @KernelLmx
             answer:
                 made :@KernelLmx 0
@@ -125,14 +126,14 @@ immutable:
                     shown\unwritten := 0
                     shown\tests := 0
                     shown\compared_text := 0
-                    if: Translator\arena_made_declarations_methods_to_ref_lmx\compiled(arena tried declarations methods taken taken_size) = 0
+                    if: Translator\arena_made_declarations_methods_to_ref_lmx\compiled(arena tried declarations methods taken taken_size native_names) = 0
                         return: 0
                     if: shown\errors != 0 && length(shown\errors) != 0U
                         Translator\arena_errors_kind_to_int\stamp(arena shown\errors 11)
                         first\errors := shown\errors
                         first\l1 := 0
                 if: phase = 1
-                    return: Translator\arena_made_declarations_methods_to_ref_lmx\compiled(arena made declarations methods taken taken_size)
+                    return: Translator\arena_made_declarations_methods_to_ref_lmx\compiled(arena made declarations methods taken taken_size native_names)
                 return: made
         ---
         # THE NEXT PHASE: the two texts read by the Reader into this arena, and the unit printed. A text the Reader refuses, or a
@@ -144,6 +145,7 @@ immutable:
             methods :@LowerText
             taken :@char
             taken_size :size_t
+            native_names :@LowerText
             return: @KernelLmx
             compiled:
                 detail :@char 0
@@ -163,7 +165,27 @@ immutable:
                     if: refused = 0
                         refused := Translator\arena_made_rule_node_to_ref_lmx\faulted(arena made "the translator wrote a unit that its own reader refuses, and the reader names no rule" 0)
                     return: refused
-                printed :@char L1Unit\write(arena := arena, declarations := declaration_graph, methods := method_graph, source := "R0", refused_rule := @detail, refused_node := @culprit, every := 1)
+                # the native rows and thunks of the unit, from the graph of its methods: their declarations join the unit's (read
+                # again), their methods are a second graph, and their text is added to the unit's methods
+                natives_graph :@KernelLmx 0
+                added_declarations :@LowerText LowerOut\to_ref_text\new()
+                added_methods :@LowerText LowerOut\to_ref_text\new()
+                if: added_declarations = 0 || added_methods = 0
+                    return: 0
+                if: NativeThunks\write(arena := arena, methods := method_graph, declarations_text := declarations, native_names := native_names, added_declarations := added_declarations, added_methods := added_methods, program := (cast: (int) (taken_size != 0U))) != 0
+                    return: Translator\arena_made_rule_node_to_ref_lmx\refused(arena made "the native rows and thunks of the unit are not written" 0)
+                if: LowerOut\text_bytes_count_to_int\add(declarations added_declarations\bytes added_declarations\used) != 0
+                    return: 0
+                status := Translator\arena_bytes_count_name_out_out_to_int\read(arena declarations\bytes declarations\used "declarations" @declaration_graph @detail)
+                if: status = 0
+                    status := Translator\arena_bytes_count_name_out_out_to_int\read(arena added_methods\bytes added_methods\used "natives" @natives_graph @detail)
+                if: status != 0
+                    return: Translator\arena_made_rule_node_to_ref_lmx\refused(arena made "the native rows and thunks that the translator wrote are refused by its own reader" 0)
+                if: LowerOut\text_bytes_count_to_int\add(methods added_methods\bytes added_methods\used) != 0
+                    return: 0
+                LowerOut\text_to_int\release(added_declarations)
+                LowerOut\text_to_int\release(added_methods)
+                printed :@char L1Unit\write(arena := arena, declarations := declaration_graph, methods := method_graph, natives := natives_graph, source := "R0", refused_rule := @detail, refused_node := @culprit, every := 1)
                 if: printed = 0
                     if: detail != 0
                         return: Translator\arena_made_rule_node_to_ref_lmx\refused(arena made detail culprit)
@@ -517,7 +539,10 @@ immutable:
                 taken :@char 0
                 taken_size :size_t 0U
                 compared_text :@KernelLmx 0
-                walked :int Unit\arena_entries_declarations_methods_errors_to_int\write(arena entries declarations methods @errors @unwritten asked @taken @taken_size @compared_text unchanged)
+                native_names :@LowerText LowerOut\to_ref_text\new()
+                if: native_names = 0
+                    return: 0
+                walked :int Unit\arena_entries_declarations_methods_errors_to_int\write(arena entries declarations methods @errors @unwritten asked @taken @taken_size @compared_text unchanged native_names)
                 answer :@KernelLmx 0
                 if: walked = 0 || walked = 1
                     pending :int (cast: (int) (unwritten != 0 && length(unwritten) != 0U))
@@ -541,7 +566,7 @@ immutable:
                             empty_fields\tests := 0
                             empty_fields\compared_text := 0
                     else:
-                        answer := Translator\arena_phase_errors_declarations_methods_to_ref_lmx\answer(arena phase errors declarations methods taken taken_size)
+                        answer := Translator\arena_phase_errors_declarations_methods_to_ref_lmx\answer(arena phase errors declarations methods taken taken_size native_names)
                     if: answer != 0 && phase = 1
                         with_unwritten :@SysCompileFields (cast: (@SysCompileFields) answer\storage)
                         with_unwritten\unwritten := unwritten

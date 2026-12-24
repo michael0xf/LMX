@@ -1140,6 +1140,9 @@ immutable:
             piece_call_count :size_t
             # 1 where the piece just written names the graph pointer
             piece_graph :int
+            # the body of a piece that declares, and the group beside it that declares what the call hands over
+            piece_body :@KernelLmx
+            piece_also :@KernelLmx
             # the pieces of a statement: the call, receiver and record number of each; the statement being written, and the nested calls marked in its text
             piece_root :@@
             piece_frames :@@

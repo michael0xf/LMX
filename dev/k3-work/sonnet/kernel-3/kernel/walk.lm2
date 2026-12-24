@@ -310,6 +310,9 @@ immutable:
                         holds := Walk\state_slot_limit_into_to_int\headed(state slots + position limit into)
                     before := state\scanned_cells
                     Walk\state_container_limit_into_to_int\scan(state cur limit into)
+                    # the body of a piece that declares also sees what the call hands over declared beside it, `iteration := (item :int …)`
+                    if: into\hits = 0 && state\piece_also != 0 && cur = state\piece_body
+                        Walk\state_container_limit_into_to_int\scan(state state\piece_also (cast: (size_t) -1) into)
                     state\cells_list := state\cells_list + (state\scanned_cells - before)
                     if: into\hits != 0 && ended < 0
                         ended := 0
@@ -11733,6 +11736,11 @@ immutable:
                                     declares := 1
                             at := at + 1U
                         at := 0U
+                        kept_also :@KernelLmx state\piece_also
+                        kept_body :@KernelLmx state\piece_body
+                        if: declares != 0 && scope != 0
+                            state\piece_also := scope
+                            state\piece_body := holder
                         while: at < length(holder)
                             # the group is the piece's body: what it declares is looked up in it, as in the body of a loop
                             if: declares != 0
@@ -11742,6 +11750,8 @@ immutable:
                             if: line != 0
                                 return: line
                             at := at + 1U
+                        state\piece_also := kept_also
+                        state\piece_body := kept_body
                     else:
                         one :int Walk\state_slot_indent_text_to_int_piece\statement(state actual 4U lines)
                         if: one != 0

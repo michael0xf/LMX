@@ -399,6 +399,11 @@ PieceCall:
             return: 35
         if: PieceCall\deep\failed\run() != 14
             return: 36
+        # what the body declares stands beside what the call hands over declared, both seen
+        named_sum :int 0
+        PieceCall\pair\three(iteration := (item :int PieceCall\numbers\next()), body := (doubled :int item, doubled *= 2, named_sum += doubled))
+        if: named_sum != 14
+            return: 37
         # `return` in a supplied body leaves the method the body is written in
         if: PieceCall\leaving\with_value\run() != 102
             return: 11

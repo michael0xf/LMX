@@ -3,68 +3,164 @@ include: "<stdlib.h>"
 include: "<stdio.h>"
 include: "<string.h>"
 
-# The kernel's own reader of hexadecimal floating texts against the C library's strtod and strtof, bit for bit, on the platform of the run (one whose library reads them):
-# hand-picked edges, then random doubles printed with %a, each read as a double and as a float (the float rounding of a double's text meets the middles too).
+# The kernel's own reader of hexadecimal floating texts and of the words of the infinities and of no number. THE EDGES are checked against bits written here, computed by exact
+# arithmetic (round half to even; the end as C99 7.20.1.3 takes the longest part that has the form), so no library of the machine is the judge and the test runs on every
+# platform. THE RANDOM doubles are written in hexadecimal by this test itself: the double read is that value and the float is its cast. Where the platform's library reads
+# such texts (not msvcrt), strtod and strtof are compared too: a difference is COUNTED and printed, the bits written by arithmetic staying the judge (glibc 2.35 rounds
+# 0x1.000001p-150 to 0 as a float, which is above the half of the smallest one).
 HexReaderCheck:
     import: @layout
     return: int
-    same:
+    os:
+        win:
+            # msvcrt's strtod reads no hexadecimal text and it has no strtof: nothing to compare
+            library:
+                text :@char
+                return: int
+                differs:
+                    return: 0
+        default:
+            library:
+                text :@char
+                return: int
+                differs:
+                    ours :double Memory\text_end_to_double\parse(text 0)
+                    theirs :double c.strtod(text c.NULL)
+                    small :float Memory\text_end_to_float\parse(text 0)
+                    wanted :float c.strtof(text c.NULL)
+                    if: c.memcmp(@ours @theirs sizeof(double)) != 0 || c.memcmp(@small @wanted sizeof(float)) != 0
+                        c.printf("the library differs: %s (float %a, ours %a)\n" text (cast: (double) wanted) (cast: (double) small))
+                        return: 1
+                    return: 0
+    edge:
         text :@char
+        double_bits :ulonglong
+        float_bits :uint
+        stop :size_t
         return: int
         run:
-            ours :double Memory\text_end_to_double\parse(text 0)
-            theirs :double c.strtod(text c.NULL)
-            if: c.memcmp(@ours @theirs sizeof(double)) != 0
+            end :@char 0
+            read :double Memory\text_end_to_double\parse(text @end)
+            got :ulonglong 0ULL
+            c.memcpy(@got @read sizeof(double))
+            if: got != double_bits || (cast: (size_t) (end - text)) != stop
                 c.printf("double %s\n" text)
                 return: 1
-            small :float Memory\text_end_to_float\parse(text 0)
-            wanted :float c.strtof(text c.NULL)
-            if: c.memcmp(@small @wanted sizeof(float)) != 0
+            end := 0
+            short_read :float Memory\text_end_to_float\parse(text @end)
+            short_got :uint 0U
+            c.memcpy(@short_got @short_read sizeof(float))
+            if: short_got != float_bits || (cast: (size_t) (end - text)) != stop
                 c.printf("float %s\n" text)
                 return: 1
             return: 0
-    # where the reading ends, too: as far as strtod goes, in both readers
-    ends:
-        text :@char
+    # a finite double's bits as `[-]0x1.<13 digits>p<exponent>`, `0x0.<13 digits>p-1022` for a subnormal
+    hexed:
+        out :@char
+        bits :ulonglong
         return: int
-        run:
-            ours :@char 0
-            theirs :@char 0
-            a :double Memory\text_end_to_double\parse(text @ours)
-            b :double c.strtod(text @theirs)
-            if: ours != theirs || c.memcmp(@a @b sizeof(double)) != 0
-                c.printf("end %s\n" text)
-                return: 1
-            small :float Memory\text_end_to_float\parse(text @ours)
-            wanted :float c.strtof(text @theirs)
-            if: ours != theirs || c.memcmp(@small @wanted sizeof(float)) != 0
-                c.printf("float end %s\n" text)
-                return: 1
+        write:
+            digits :@char "0123456789abcdef"
+            at :size_t 0U
+            if: (bits >> 63U) != 0ULL
+                out[at] := '-'
+                at := at + 1U
+            field :int (cast: (int) ((bits >> 52U) & 2047ULL))
+            out[at] := '0'
+            out[at + 1U] := 'x'
+            out[at + 2U] := '1'
+            power :int field - 1023
+            if: field = 0
+                out[at + 2U] := '0'
+                power := -1022
+            out[at + 3U] := '.'
+            at := at + 4U
+            shift :int 48
+            while: shift >= 0
+                out[at] := digits[(cast: (size_t) ((bits >> (cast: (uint) shift)) & 15ULL))]
+                at := at + 1U
+                shift := shift - 4
+            out[at] := 'p'
+            at := at + 1U
+            if: power < 0
+                out[at] := '-'
+                at := at + 1U
+                power := 0 - power
+            int: scale := 1000
+            while: scale > 1 && power < scale
+                scale := scale / 10
+            while: scale > 0
+                out[at] := digits[(cast: (size_t) (power / scale % 10))]
+                at := at + 1U
+                scale := scale / 10
+            out[at] := '\0'
             return: 0
     run:
-        int: wrong := 0, at := 0
-        wrong := wrong + HexReaderCheck\ends\run("0x") + HexReaderCheck\ends\run("0xz") + HexReaderCheck\ends\run("-0x") + HexReaderCheck\ends\run("0x.p1") + HexReaderCheck\ends\run("  0X")
-        wrong := wrong + HexReaderCheck\ends\run("inf") + HexReaderCheck\ends\run("-inf") + HexReaderCheck\ends\run("+INF") + HexReaderCheck\ends\run("Infinity") + HexReaderCheck\ends\run("infinit") + HexReaderCheck\ends\run("infx")
-        wrong := wrong + HexReaderCheck\ends\run("nan") + HexReaderCheck\ends\run("-NaN") + HexReaderCheck\ends\run("nan(12_a)") + HexReaderCheck\ends\run("nan(") + HexReaderCheck\ends\run("in") + HexReaderCheck\ends\run("na")
-        wrong := wrong + HexReaderCheck\ends\run("0x1p") + HexReaderCheck\ends\run("0x1p+z") + HexReaderCheck\ends\run("0x1.8.4") + HexReaderCheck\ends\run("0x10rest")
-        wrong := wrong + HexReaderCheck\same\run("0x1p0") + HexReaderCheck\same\run("0X1.8P-3") + HexReaderCheck\same\run("-0x0p0") + HexReaderCheck\same\run("-0x1.fp+4")
-        wrong := wrong + HexReaderCheck\same\run("0x.8p1") + HexReaderCheck\same\run("0x10") + HexReaderCheck\same\run("0x1.fffffffffffffp+1023") + HexReaderCheck\same\run("0x1.ffffffffffffffp+1023")
-        wrong := wrong + HexReaderCheck\same\run("0x1p+100000") + HexReaderCheck\same\run("0x1p-100000") + HexReaderCheck\same\run("0x0.0000000000001p-1022") + HexReaderCheck\same\run("0x1p-1075")
-        wrong := wrong + HexReaderCheck\same\run("0x1.0000000000001p-1075") + HexReaderCheck\same\run("0x3p-1076") + HexReaderCheck\same\run("0x1.000001p0") + HexReaderCheck\same\run("0x1.000003p0")
-        wrong := wrong + HexReaderCheck\same\run("0x1.0000010000000000000001p0") + HexReaderCheck\same\run("0x1.00000000000008p0") + HexReaderCheck\same\run("0x1.000000000000080000000000000001p0") + HexReaderCheck\same\run("0x123456789abcdef0123456p-30")
-        wrong := wrong + HexReaderCheck\same\run("0x1.fffffep+127") + HexReaderCheck\same\run("0x1.ffffffp+127") + HexReaderCheck\same\run("0x1p-149") + HexReaderCheck\same\run("0x1p-150")
-        wrong := wrong + HexReaderCheck\same\run("0x1.000001p-150") + HexReaderCheck\same\run("0x1.90975fbde15b0p+919") + HexReaderCheck\same\run("0x1.fffffffffffff8p+1023") + HexReaderCheck\same\run("0x1p")
+        int: wrong := 0, at := 0, other := 0, tried := 0
+        wrong := wrong + HexReaderCheck\edge\run("0x1p0" 0x3FF0000000000000ULL 0x3F800000U 5U)
+        wrong := wrong + HexReaderCheck\edge\run("0X1.8P-3" 0x3FC8000000000000ULL 0x3E400000U 8U)
+        wrong := wrong + HexReaderCheck\edge\run("-0x0p0" 0x8000000000000000ULL 0x80000000U 6U)
+        wrong := wrong + HexReaderCheck\edge\run("-0x1.fp+4" 0xC03F000000000000ULL 0xC1F80000U 9U)
+        wrong := wrong + HexReaderCheck\edge\run("0x.8p1" 0x3FF0000000000000ULL 0x3F800000U 6U)
+        wrong := wrong + HexReaderCheck\edge\run("0x10" 0x4030000000000000ULL 0x41800000U 4U)
+        wrong := wrong + HexReaderCheck\edge\run("0x1.fffffffffffffp+1023" 0x7FEFFFFFFFFFFFFFULL 0x7F800000U 23U)
+        wrong := wrong + HexReaderCheck\edge\run("0x1.ffffffffffffffp+1023" 0x7FF0000000000000ULL 0x7F800000U 24U)
+        wrong := wrong + HexReaderCheck\edge\run("0x1p+100000" 0x7FF0000000000000ULL 0x7F800000U 11U)
+        wrong := wrong + HexReaderCheck\edge\run("0x1p-100000" 0x0000000000000000ULL 0x00000000U 11U)
+        wrong := wrong + HexReaderCheck\edge\run("0x0.0000000000001p-1022" 0x0000000000000001ULL 0x00000000U 23U)
+        wrong := wrong + HexReaderCheck\edge\run("0x1p-1075" 0x0000000000000000ULL 0x00000000U 9U)
+        wrong := wrong + HexReaderCheck\edge\run("0x1.0000000000001p-1075" 0x0000000000000001ULL 0x00000000U 23U)
+        wrong := wrong + HexReaderCheck\edge\run("0x3p-1076" 0x0000000000000001ULL 0x00000000U 9U)
+        wrong := wrong + HexReaderCheck\edge\run("0x1.000001p0" 0x3FF0000010000000ULL 0x3F800000U 12U)
+        wrong := wrong + HexReaderCheck\edge\run("0x1.000003p0" 0x3FF0000030000000ULL 0x3F800002U 12U)
+        wrong := wrong + HexReaderCheck\edge\run("0x1.0000010000000000000001p0" 0x3FF0000010000000ULL 0x3F800001U 28U)
+        wrong := wrong + HexReaderCheck\edge\run("0x1.00000000000008p0" 0x3FF0000000000000ULL 0x3F800000U 20U)
+        wrong := wrong + HexReaderCheck\edge\run("0x1.000000000000080000000000000001p0" 0x3FF0000000000001ULL 0x3F800000U 36U)
+        wrong := wrong + HexReaderCheck\edge\run("0x123456789abcdef0123456p-30" 0x43523456789ABCDFULL 0x5A91A2B4U 28U)
+        wrong := wrong + HexReaderCheck\edge\run("0x1.fffffep+127" 0x47EFFFFFE0000000ULL 0x7F7FFFFFU 15U)
+        wrong := wrong + HexReaderCheck\edge\run("0x1.ffffffp+127" 0x47EFFFFFF0000000ULL 0x7F800000U 15U)
+        wrong := wrong + HexReaderCheck\edge\run("0x1p-149" 0x36A0000000000000ULL 0x00000001U 8U)
+        wrong := wrong + HexReaderCheck\edge\run("0x1p-150" 0x3690000000000000ULL 0x00000000U 8U)
+        wrong := wrong + HexReaderCheck\edge\run("0x1.000001p-150" 0x3690000010000000ULL 0x00000001U 15U)
+        wrong := wrong + HexReaderCheck\edge\run("0x1.0000001p-150" 0x3690000001000000ULL 0x00000001U 16U)
+        wrong := wrong + HexReaderCheck\edge\run("0x1.90975fbde15b0p+919" 0x79690975FBDE15B0ULL 0x7F800000U 22U)
+        wrong := wrong + HexReaderCheck\edge\run("0x1.fffffffffffff8p+1023" 0x7FF0000000000000ULL 0x7F800000U 24U)
+        wrong := wrong + HexReaderCheck\edge\run("0x1p" 0x3FF0000000000000ULL 0x3F800000U 3U)
+        wrong := wrong + HexReaderCheck\edge\run("0x" 0x0000000000000000ULL 0x00000000U 1U)
+        wrong := wrong + HexReaderCheck\edge\run("0xz" 0x0000000000000000ULL 0x00000000U 1U)
+        wrong := wrong + HexReaderCheck\edge\run("-0x" 0x8000000000000000ULL 0x80000000U 2U)
+        wrong := wrong + HexReaderCheck\edge\run("0x.p1" 0x0000000000000000ULL 0x00000000U 1U)
+        wrong := wrong + HexReaderCheck\edge\run("  0X" 0x0000000000000000ULL 0x00000000U 3U)
+        wrong := wrong + HexReaderCheck\edge\run("inf" 0x7FF0000000000000ULL 0x7F800000U 3U)
+        wrong := wrong + HexReaderCheck\edge\run("-inf" 0xFFF0000000000000ULL 0xFF800000U 4U)
+        wrong := wrong + HexReaderCheck\edge\run("+INF" 0x7FF0000000000000ULL 0x7F800000U 4U)
+        wrong := wrong + HexReaderCheck\edge\run("Infinity" 0x7FF0000000000000ULL 0x7F800000U 8U)
+        wrong := wrong + HexReaderCheck\edge\run("infinit" 0x7FF0000000000000ULL 0x7F800000U 3U)
+        wrong := wrong + HexReaderCheck\edge\run("infx" 0x7FF0000000000000ULL 0x7F800000U 3U)
+        wrong := wrong + HexReaderCheck\edge\run("nan" 0x7FF8000000000000ULL 0x7FC00000U 3U)
+        wrong := wrong + HexReaderCheck\edge\run("-NaN" 0xFFF8000000000000ULL 0xFFC00000U 4U)
+        wrong := wrong + HexReaderCheck\edge\run("nan(12_a)" 0x7FF8000000000000ULL 0x7FC00000U 9U)
+        wrong := wrong + HexReaderCheck\edge\run("nan(" 0x7FF8000000000000ULL 0x7FC00000U 3U)
+        wrong := wrong + HexReaderCheck\edge\run("0x1p+z" 0x3FF0000000000000ULL 0x3F800000U 3U)
+        wrong := wrong + HexReaderCheck\edge\run("0x1.8.4" 0x3FF8000000000000ULL 0x3FC00000U 5U)
+        wrong := wrong + HexReaderCheck\edge\run("0x10rest" 0x4030000000000000ULL 0x41800000U 4U)
         state :ulonglong 0x9E3779B97F4A7C15ULL
         text :[64]char
         while: at < 20000
             state := state ^ (state << 13U)
             state := state ^ (state >> 7U)
             state := state ^ (state << 17U)
+            at := at + 1
+            if: ((state >> 52U) & 2047ULL) = 2047ULL
+                continue
+            tried := tried + 1
             value :double 0.0
             c.memcpy(@value @state sizeof(double))
-            if: value = value
-                c.snprintf(@text[0] sizeof(text) "%a" value)
-                wrong := wrong + HexReaderCheck\same\run(@text[0])
-            at := at + 1
-        c.printf("wrong %d\n" wrong)
+            narrowed :float (cast: (float) value)
+            narrow_bits :uint 0U
+            c.memcpy(@narrow_bits @narrowed sizeof(float))
+            HexReaderCheck\hexed\write(@text[0] state)
+            wrong := wrong + HexReaderCheck\edge\run(@text[0] state narrow_bits c.strlen(@text[0]))
+            other := other + HexReaderCheck\library\differs(@text[0])
+        c.printf("random %d; wrong %d; the library differs on %d\n" tried wrong other)
         return: (cast: (int) (wrong != 0))

@@ -1,0 +1,3 @@
+# name	file	entry	expected	note
+# mac-haiku, 24 December 2026. Not yet a row of the acceptance driver: its file is in docs/ (the driver reads tests/), and the package sodium is in this folder, not in LMX_PACKAGES. Run it by run_rights_sodium.sh.
+sodium_rights	docs/com.mtk.map/rights/check/check.lm2	MixRightsCheck\start\run	0	packages: sodium; the rights check of docs/com.mtk.map/rights with libsodium 1.0.22 from sodium.sources, built by TinyCC: delegation OK and sodium OK

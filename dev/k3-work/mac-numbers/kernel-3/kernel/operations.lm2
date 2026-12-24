@@ -202,6 +202,18 @@ immutable:
                 if: kind = Operations\kinds\arithmetic || kind = Operations\kinds\bitwise || kind = Operations\kinds\comparison
                     answer\common := CommonTable\arena_left_right_to_ref_lmx\find(arena left right)
                 if: Walk\lmx_text_to_int\among(name ":=") = 0 && (Types\arena_type_to_int\decimal_cell(arena left) != 0 || Types\arena_type_to_int\decimal_cell(arena right) != 0)
+                    # `+= -= *= /=` of a decimal place by a decimal or an int (the same table): the walk writes the library's method over the place's address
+                    if: kind = Operations\kinds\assignment && Walk\lmx_text_to_int\among(name "+= -= *= /=") != 0
+                        if: Types\arena_type_to_int\decimal_cell(arena left) = 0
+                            answer\rule := "a decimal is not taken by a place that is not a decimal"
+                            return: 1
+                        if: CommonTable\arena_left_right_to_ref_lmx\find(arena left right) != 0
+                            answer\rule := "an assignment is what its left side is"
+                            answer\result := left
+                            return: 0
+                        answer\rule := "there is no common TYPE for these two: decimal and"
+                        answer\other := Types\arena_type_to_ref_lmx\system_name(arena right)
+                        return: 1
                     # a comparison of two decimals is a method of the library too, and answers an int
                     # a row of the table of common TYPEs (decimal with decimal, decimal with int): the int goes to decimal by the library before the sign's method
                     if: kind = Operations\kinds\comparison && answer\common != 0

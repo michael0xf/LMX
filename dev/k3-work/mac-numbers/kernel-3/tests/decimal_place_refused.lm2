@@ -1,0 +1,10 @@
+include: "<stddef.h>"
+
+# a decimal is added by `+=` to a decimal place only: an int place does not take it
+DecimalPlaceRefused:
+    return: int
+    run:
+        n :int 1
+        d :decimal
+        n += d
+        return: n

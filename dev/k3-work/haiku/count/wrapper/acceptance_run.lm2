@@ -103,8 +103,10 @@ AcceptanceRun:
             root_read :@ 0
             settled :size_t 0U
             before :size_t 0U
-            # the read as the tool of kernel 8355c3dd6 has it (tool.lm2): packages, then folders (0 here), the sources, onto 0, the three outputs
-            read_code :int Tool\arena_components_folder_path_whole_index_root\read(arena arena components 0 0 sources_folder program_path whole index 0 @settled @before @root_read)
+            # the read as the tool has it (tool.lm2:689): the components, then the packages of the recipe (`packages: numbers`; 0 for a row without
+            # them), then the folders (0 here), the sources, onto 0, the three outputs
+            packages :@KernelLmx Recipe\arena_root\packages(arena recipe)
+            read_code :int Tool\arena_components_folder_path_whole_index_root\read(arena arena components packages 0 sources_folder program_path whole index 0 @settled @before @root_read)
             if: read_code != 0
                 c.printf("NOT-RUN %s the tool's read refuses the sources: code %d\n" case_name read_code)
                 return: 0

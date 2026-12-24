@@ -13,6 +13,7 @@ NOTE=$(awk -F'\t' -v I="$I" '$1 !~ /^#/ { if (n == I) { print $5; exit } n++ }' 
 PK=""
 case "$NOTE" in "packages: "*";"*) PK=${NOTE#packages: }; PK=${PK%%;*} ;; esac
 export LMX_CASE_PACKAGES="$PK"
+export LMX_PACKAGES="$TREE/lmx-dev/libraries"
 R=$FULL/runs/r$I; C=$FULL/cases/c$I
 mkdir -p "$R/built" "$C" "$FULL/tables" || exit 2
 cd "$TREE" || exit 2

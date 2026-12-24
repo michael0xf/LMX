@@ -16,6 +16,8 @@ cp -R lmx-dev/kernel-3/. "$OUT/main/" && cp -R lmx-dev/kernel-3/. "$OUT/sources/
 # OVER=<a folder like kernel-3>: files of another share this one is to stand on, laid before mine
 [ -z "${OVER:-}" ] || cp -R "$OVER/." "$OUT/sources/" || exit 2
 [ ! -d "$M/kernel-3" ] || cp -R "$M/kernel-3/." "$OUT/sources/" || exit 2
+# AFTER=<a folder like kernel-3>: files tried over mine, not yet in my folder
+[ -z "${AFTER:-}" ] || cp -R "$AFTER/." "$OUT/sources/" || exit 2
 
 build() {  # <the C> <the binary>
     if grep -q -E '^#(el)?if defined\(__APPLE__\)' "$1"; then

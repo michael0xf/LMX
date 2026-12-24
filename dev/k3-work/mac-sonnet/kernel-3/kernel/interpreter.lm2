@@ -1500,8 +1500,12 @@ immutable:
                     ---
                 if: Printer\arena_name_word\equals(arena word "\\") != 0
                     steps :@@ (cast: (@@) holder\storage)
-                    if: length(holder) < 2U
-                        return: Interpreter\state_rule_to_int\refuse(state "a path of one step is not interpreted yet")
+                    # `\x`, a path of one step, reads the source graph slot itself, the root of the graph this activation runs over
+                    if: length(holder) = 1U
+                        source :@@ Interpreter\state_name_to_ref_ref\declared_in_graph(state Names\arena_slot\lookup(arena steps))
+                        if: source = 0
+                            return: Interpreter\state_rule_to_int\refuse(state "a path of one step to what the graph does not declare is not interpreted yet")
+                        return: Interpreter\state_record_value_to_int\loaded(state (cast: (@byte) source@) state\answer)
                     # `@a\b` is `(@a)\b` (html/LMX_grammar, a prefix `@` binds before `\`): the path begins at `a` and its value is read; `@(a\b)` is the address (addressed)
                     # a path that ends with a name and no arguments reads the field it reaches
                     if: Printer\arena_place\field(arena steps + length(holder) - 1U) != Printer\field\frame
@@ -1815,6 +1819,15 @@ immutable:
                             # the method's own level, so that a block that is left does not take the place away
                             state\frame\level[state\frame\used - 1U] := 1
                             found := Interpreter\state_name_to_ref_ref\visible(state Names\arena_slot\lookup(arena slot))
+                    # a bare `success` that no place of the method has is the running Thread's own cell (book :3055), as the translator writes it: the Thread is the one
+                    # whose turn runs
+                    if: found = 0 && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena slot) "success") != 0
+                        running_fields :@ThreadFields Thread\item_to_ref_ThreadFields\fields(Thread\ref_lmx\current())
+                        if: running_fields != 0
+                            state\target := (cast: (@byte) running_fields\success)
+                            state\aimed_type := Interpreter\state_word_to_ref_lmx\typed(state Names\arena_bytes_count\intern(arena "int" 3U))
+                            state\aimed_at := 0
+                            return: Interpreter\flows\next
                     if: found = 0
                         return: Interpreter\state_rule_to_int\refuse(state "a write to what is no place of an activation is not interpreted yet")
                     state\target := (cast: (@byte) found@)

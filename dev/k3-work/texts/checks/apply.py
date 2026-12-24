@@ -8,14 +8,18 @@ if 'only' not in sys.argv:
     lay('''                graph :@KernelLmx Graph\\arena_parent_count\\create(arena 0 0U)
                 if: asker = 0 || graph = 0
                     Platform\\text\\line("tool: the checks of the build were not run: no memory for the asking Thread")
-                    return: 3
-''','''                # the graph of the interpreter's Thread holds the checks. The lane may end its first turn before the letter with them has come, and the collection at the end of a turn lets go what
-                # nothing in the arena names (interpreter_check, 3 runs of 120: «more arguments than the method has inputs»)
-                graph :@KernelLmx Graph\\arena_parent_count\\create(arena 0 1U)
+''','''                graph :@KernelLmx Graph\\arena_parent_count\\create(arena 0 1U)
                 if: asker = 0 || graph = 0
                     Platform\\text\\line("tool: the checks of the build were not run: no memory for the asking Thread")
-                    return: 3
+''')
+    lay('''                schedule :@KernelLmx Thread\\item_to_ref_lmx\\schedule(service)
+                if: Schedule\\item_now\\wait(schedule Clock\\ulong\\now()) != 0 || RunningLane\\arena_schedule\\start(arena schedule) != 0
+''','''                # the graph of the interpreter's Thread holds the checks. The lane may end its first turn before the letter with them has come, and the collection at the end of a turn lets go what
+                # nothing in the arena names (interpreter_check, 3 runs of 120: «more arguments than the method has inputs»). Here, after the Thread has its parent: taking a child walks the
+                # whole graph of the child, and the checks lead to the whole program
                 ((cast: (@@) graph\\storage))[0] := (cast: (@) tests)
+                schedule :@KernelLmx Thread\\item_to_ref_lmx\\schedule(service)
+                if: Schedule\\item_now\\wait(schedule Clock\\ulong\\now()) != 0 || RunningLane\\arena_schedule\\start(arena schedule) != 0
 ''')
 if 'pause' in sys.argv:
     lay('''                Thread\\item\\make_current(asker)

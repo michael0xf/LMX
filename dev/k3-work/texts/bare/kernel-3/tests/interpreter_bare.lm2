@@ -52,5 +52,8 @@ InterpreterBare:
         # with its own TYPE the address stays what it is, and is called
         if: InterpreterBare\text_expected\gives("one:\n    a :int\n    return: int\n    same:\n        return: a\nS :: (a :int; return: int)\nmain:\n    return: int\n    run:\n        op :@S @(one\\same)\n        return: op(6)\n" 6ULL) = 0
             return: 6
+        # a node of a graph that is a method, held by `@KernelLmx`: who walks a graph hands it on as `@`, and nothing is called
+        if: InterpreterBare\text_expected\gives("one:\n    a :int\n    return: int\n    same:\n        return: a\nhanded:\n    import: @layout\n    p :@\n    return: int\n    back:\n        n :@KernelLmx (cast: (@KernelLmx) p)\n        return: (cast: (int) length(n))\nmain:\n    import: @layout\n    return: int\n    run:\n        node :@KernelLmx @(one\\same)\n        return: handed\\back((cast: (@) node)) * 10 + handed\\back(node)\n" 11ULL) = 0
+            return: 7
         return: 0
 end: InterpreterBare

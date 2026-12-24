@@ -19,7 +19,14 @@ lay('''            declared:
                 called :@KernelLmx 0
                 written :@KernelLmx Builder\\arena_place_declared_to_ref_lmx\\head(state\\arena slot @called)
                 said :@char (cast: (@char) Memory\\count_size\\allocate(256U 1U))
-                if: written != 0 && said != 0 && length(written) < 180U
+                # a TYPE that is a name is told; a composed one (`[2]Model`, `@@T`) is a Structure, no text
+                plain :int (cast: (int) (written != 0 && length(written) != 0U && length(written) < 180U))
+                looked :size_t 0U
+                while: plain != 0 && looked < length(written)
+                    if: ((cast: (@char) written\\storage))[looked] < 33 || ((cast: (@char) written\\storage))[looked] > 126
+                        plain := 0
+                    looked += 1U
+                if: plain != 0 && said != 0
                     c.snprintf(said 256U "%s: %.*s" state\\rule (cast: (int) length(written)) (cast: (@char) written\\storage))
                     # the words live with the arena, as the names do
                     kept :@KernelLmx Names\\arena_bytes_count\\intern(state\\arena said Memory\\text\\measure(said) + 1U)

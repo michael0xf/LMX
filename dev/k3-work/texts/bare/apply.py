@@ -23,6 +23,12 @@ lay('''        state_type_value_to_ref_byte:
                 if: Interpreter\\state_type_to_int\\header(state type) != 0 || Interpreter\\state_type_to_ref_lmx_record\\described(state type) != 0
                     return: 0LL
                 node :@KernelLmx (cast: (@KernelLmx) (cast: (uintptr_t) value\\magnitude))
+                # the TYPE of the pointer decides, not what the node holds: `@KernelLmx` is a pointer to a node of a graph and stays one, whatever stands there (a program that walks a graph);
+                # the TYPE of `@(G\\take)` is that very method, and a signature is the TYPE of a pointer to a method
+                if: Interpreter\\state_type_to_int\\header(state value\\type) != 0
+                    return: 0LL
+                if: Interpreter\\state_type_to_ref_lmx_record\\signature(state value\\type) = 0 && Interpreter\\state_type_to_ref_lmx_record\\described(state value\\type) != node
+                    return: 0LL
                 if: Arena\\arena_address\\held_value(state\\arena (cast: (@byte) node)) = 0 || Records\\value\\type_of((cast: (@byte) node)) != Types\\arena_to_ref_lmx\\structure(state\\arena)
                     return: 0LL
                 walking :@WalkState Interpreter\\state_to_ref_WalkState\\asked(state)

@@ -1520,6 +1520,12 @@ immutable:
                 if: Interpreter\state_type_to_int\header(state type) != 0 || Interpreter\state_type_to_ref_lmx_record\described(state type) != 0
                     return: 0LL
                 node :@KernelLmx (cast: (@KernelLmx) (cast: (uintptr_t) value\magnitude))
+                # the TYPE of the pointer decides, not what the node holds: `@KernelLmx` is a pointer to a node of a graph and stays one, whatever stands there (a program that walks a graph);
+                # the TYPE of `@(G\take)` is that very method, and a signature is the TYPE of a pointer to a method
+                if: Interpreter\state_type_to_int\header(state value\type) != 0
+                    return: 0LL
+                if: Interpreter\state_type_to_ref_lmx_record\signature(state value\type) = 0 && Interpreter\state_type_to_ref_lmx_record\described(state value\type) != node
+                    return: 0LL
                 if: Arena\arena_address\held_value(state\arena (cast: (@byte) node)) = 0 || Records\value\type_of((cast: (@byte) node)) != Types\arena_to_ref_lmx\structure(state\arena)
                     return: 0LL
                 walking :@WalkState Interpreter\state_to_ref_WalkState\asked(state)
@@ -2580,7 +2586,14 @@ immutable:
                 called :@KernelLmx 0
                 written :@KernelLmx Builder\arena_place_declared_to_ref_lmx\head(state\arena slot @called)
                 said :@char (cast: (@char) Memory\count_size\allocate(256U 1U))
-                if: written != 0 && said != 0 && length(written) < 180U
+                # a TYPE that is a name is told; a composed one (`[2]Model`, `@@T`) is a Structure, no text
+                plain :int (cast: (int) (written != 0 && length(written) != 0U && length(written) < 180U))
+                looked :size_t 0U
+                while: plain != 0 && looked < length(written)
+                    if: ((cast: (@char) written\storage))[looked] < 33 || ((cast: (@char) written\storage))[looked] > 126
+                        plain := 0
+                    looked += 1U
+                if: plain != 0 && said != 0
                     c.snprintf(said 256U "%s: %.*s" state\rule (cast: (int) length(written)) (cast: (@char) written\storage))
                     # the words live with the arena, as the names do
                     kept :@KernelLmx Names\arena_bytes_count\intern(state\arena said Memory\text\measure(said) + 1U)

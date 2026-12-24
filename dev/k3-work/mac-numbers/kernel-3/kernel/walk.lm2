@@ -13919,7 +13919,7 @@ immutable:
                     state\ruled := raised_ruled
                     state\callee := raised_callee
                     state\wanted := raised_wanted
-                    int: real := (cast: (int) (exponent_told = 0 && exponent_cell\type != 0 && Walk\arena_type_to_int\number(arena exponent_cell\type) != 0 && Walk\arena_type_to_int\integral(arena exponent_cell\type) = 0))
+                    int: real := (cast: (int) (exponent_told = 0 && exponent_cell\type != 0 && Walk\arena_type_to_int\number(arena exponent_cell\type) != 0 && Walk\arena_type_to_int\integral(arena exponent_cell\type) = 0 && Types\arena_type_to_int\decimal_cell(arena exponent_cell\type) = 0))
                     if: real != 0
                         @char: real_group := 0
                         if: Memory\left_right\compare(type_word "float") = 0

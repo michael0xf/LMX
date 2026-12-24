@@ -204,7 +204,7 @@ immutable:
                         answer\rule := "the base of ** is a number"
                         return: 1
                     # a floating exponent: C's pow in the floating TYPE of the two
-                    if: Walk\arena_type_to_int\number(arena right) != 0 && Walk\arena_type_to_int\integral(arena right) = 0
+                    if: Walk\arena_type_to_int\number(arena right) != 0 && Walk\arena_type_to_int\integral(arena right) = 0 && Types\arena_type_to_int\decimal_cell(arena right) = 0
                         if: Types\arena_type_to_int\decimal_cell(arena left) != 0
                             answer\rule := "a power of a decimal with a fractional exponent"
                             return: 2

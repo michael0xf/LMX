@@ -1,0 +1,34 @@
+include: "<stddef.h>"
+
+# Names of a program that are words of C which L1 reads as TYPEs (decision of 24 December 2026, html/LMX_grammar :146: a name restriction applies only where
+# the name prevents compilation, and the C name is the translator's): `long` is an input of a method, `signed` a local of the program, `short` a local
+# Array read by index and the name of an input of another group (named actual). Each prints its own line through Platform\text\line.
+TypeWordNames:
+    import: @layout
+    ask:
+        long :int
+        return: int
+        read:
+            return: long + 1
+    ---
+    dub:
+        short :int
+        return: int
+        value:
+            return: short + short
+    ---
+    return: int
+    run:
+        signed :int 4
+        if: ask\read(long := 5) != 6
+            return: 1
+        signed := signed + 1
+        if: signed != 5
+            return: 2
+        []int: short := [7 8]
+        if: short[1] != 8
+            return: 3
+        if: dub\value(short := 2) != 4
+            return: 4
+        Platform\text\line("type word names: PASS")
+        return: 0

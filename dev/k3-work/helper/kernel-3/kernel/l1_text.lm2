@@ -42,7 +42,8 @@ immutable:
                     # a platform word takes lmwm_ by the same rule with its own spelling: `max` is lmwm_max, `lmwm_max` is lmwm_lmwm_max (no platform word begins with lmw_, so the two spellings never meet)
                     if: platform_rule != 0 && (L1Text\words\platform\name(bytes count) != 0 || (count >= 5U && Memory\left_right_count\compare(bytes "lmwm_" 5U) = 0))
                         return: "lmwm_"
-                    if: c99_rule != 0 && (L1Text\words\reserved\name(bytes count) != 0 || (count >= 4U && Memory\left_right_count\compare(bytes "lmw_" 4U) = 0))
+                    # a system TYPE word (`short`, `uint`, `bool`) is a C99 word too when it is written as a name, in backquotes: the walk writes such a name so (decision of 24 December 2026); it takes lmw_ as a reserved word does
+                    if: c99_rule != 0 && (L1Text\words\reserved\name(bytes count) != 0 || L1Text\ctype\of(bytes count) != 0 || (count >= 4U && Memory\left_right_count\compare(bytes "lmw_" 4U) = 0))
                         return: "lmw_"
                     return: ""
             ---
@@ -362,10 +363,10 @@ immutable:
                     if: n >= 2U && name[0] = '`' && name[n - 1U] = '`'
                         start := 1U
                         n := n - 2U
-                    # the platform rule reads the name the source writes, without its backquotes; the C99 rule reads the name as it is, as the base does
+                    # the platform rule and the C99 rule read the name the source writes, without its backquotes (a backquoted `short` is the name, its C99 spelling is lmw_short)
                     prefix :@char L1Text\words\spelled_prefix\of(name + start, n, 1, 0)
                     if: Memory\text\measure(prefix) = 0U
-                        prefix := L1Text\words\spelled_prefix\of(name, size, 0, 1)
+                        prefix := L1Text\words\spelled_prefix\of(name + start, n, 0, 1)
                     if: bytes\add(prefix Memory\text\measure(prefix)) != 0
                         return: 1
                     return: bytes\add(name + start n)

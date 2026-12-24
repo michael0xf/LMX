@@ -1,0 +1,17 @@
+include: "<stddef.h>"
+
+# A method whose name is a TYPE word (`long`) is called by its path (24 December 2026)
+TypeMethodName:
+    import: @layout
+    give:
+        n :int
+        return: int
+        long:
+            return: n + 1
+    ---
+    return: int
+    run:
+        if: give\long(n := 1) != 2
+            return: 1
+        Platform\text\line("type method name: PASS")
+        return: 0

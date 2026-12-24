@@ -143,6 +143,31 @@ immutable:
                     return: 0
                 return: LowerOut\text_bytes_count_to_int\add(text (cast: (@char) name\storage) length(name))
         ---
+        # a name of the source as the L1 text reads it (decision of 24 December 2026, html/LMX_grammar :146: a name restriction applies only where the name prevents
+        # compilation): a word that L1 reads as a system TYPE (`short`, `long`, `uint`) is written in backquotes, so that the reader takes it as a name and never as the
+        # TYPE; the printer spells it by its C99 rule. Any other name is written as text_lmx_to_int writes it. A name of a TYPE-free text is the same bytes.
+        text_name_to_int:
+            text :@LowerText
+            name :@KernelLmx
+            return: int
+            add:
+                if: name = 0
+                    return: 0
+                return: LowerOut\text_name_bytes_to_int\add(text (cast: (@char) name\storage) length(name))
+        ---
+        # the same for the bytes of a name, where the walk holds the name as text (the count of its bytes; a name of no bytes is written as none)
+        text_name_bytes_to_int:
+            text :@LowerText
+            bytes :@char
+            count :size_t
+            return: int
+            add:
+                if: count >= 1U && L1Text\ctype\of(bytes count) != 0
+                    if: LowerOut\text_char_to_int\put(text '`') != 0 || LowerOut\text_bytes_count_to_int\add(text bytes count) != 0
+                        return: 1
+                    return: LowerOut\text_char_to_int\put(text '`')
+                return: LowerOut\text_bytes_count_to_int\add(text bytes count)
+        ---
         text_text_start_bytes_indent_to_int:
             @LowerText: text other
             size_t: start bytes indent

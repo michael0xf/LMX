@@ -3170,6 +3170,9 @@ immutable:
                 # (LMX_semantics :646, LMX_grammar :768), and a method of the program's own is stronger than the word
                 if: (callee = 0 || callee\parent = 0) && Printer\arena_name_word\equals(arena word "linear") != 0 && length(holder) = 1U
                     return: Interpreter\state_slot_to_int\computed(state (cast: (@@) holder\storage))
+                # a call of C whose value is taken (kernel/native_rows.lm2)
+                if: callee = 0 && NativeRows\state_slot_to_int\c_door(state slot) != 0
+                    return: NativeRows\state_slot_char_char_to_int\c_made(state slot "*" 0)
                 if: callee = 0 || callee\parent = 0
                     return: Interpreter\state_rule_to_int\refuse(state "a call of what is not one method of the program is not interpreted yet")
                 return: Interpreter\state_callee_actuals_labels_to_int\handed(state callee actuals labels)

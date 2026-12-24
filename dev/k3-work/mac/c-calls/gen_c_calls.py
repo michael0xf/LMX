@@ -47,6 +47,12 @@ OWN = {
     "atomic_load_4": ([r'u :uint 9', r'v :uint c.__atomic_load_4(@u 5)', r'return: v = 9U'], 1),
     "compare_strcmp": ([r'a :@char (cast: (@char) "abc")', r'b :@char (cast: (@char) "abd")', r'return: c.strcmp(a b) != 0'], 1),
     "compare_strstr": ([r'a :@char (cast: (@char) "hello")', r'return: c.strstr(a "zz") = 0'], 1),
+    "taken_assigned": ([r'a :@char (cast: (@char) "hello")', r'n :size_t 0U', r'n := c.strlen(a)', r'return: n = 5U'], 1),
+    "taken_returned": ([r'a :@char (cast: (@char) "hello")', r'return: c.strlen(a)'], 5),
+    "printf_double": ([r'd :double 2.5', r'f :float 1.5', r'c.printf("%g\n" d)', r'c.printf("%g %g\n" f 1.5)', r'n :int c.printf("%g\n" 0.25)', r'return: n'], 5),
+    "taken_input": ([r'a :@char (cast: (@char) "hello")', r'return: CCallTakenInputForm\Doubled\run(c.strlen(a))'], 10,
+        [r'Doubled:', r'    n :size_t', r'    return: size_t', r'    run:', r'        return: n + n', r'---']),
+    "taken_pointee": ([r'a :@char (cast: (@char) "hello")', r'p :@char c.strstr(a "ll")', r'ch :char p[0]', r'return: ch = 108'], 1),
 }
 
 HARNESS = [
@@ -119,7 +125,7 @@ for name, text in FOREIGN.items():
     (HERE / f"c_call_{name}.lm2").write_text("\n".join(lines), encoding="utf-8")
     rows.append(f"c_call_{name}\tc_call_{name}.lm2\t{cls}\\run\t0\tmac-haiku: the form {name} of the c.* calls, a foreign text: the words of its refusal given (it stays)")
 
-for name, (body, expected) in OWN.items():
+for name, (body, expected, *beside) in OWN.items():
     cls = cls_of(name)
     case = cls + "Form"
     lines = [
@@ -130,6 +136,7 @@ for name, (body, expected) in OWN.items():
         "# interpreter gives the value of a c.* call the run is refused: the harness prints the words of the refusal, and the test is red with them.",
         f"{case}:",
         "    import: @layout",
+    ] + (["    " + line for line in beside[0]] if beside else []) + [
         "    return: int",
         "    run:",
     ] + ["        " + line for line in body] + [

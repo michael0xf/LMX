@@ -371,6 +371,9 @@ immutable:
                                 said :@KernelLmx Literal\arena_radix_value_suffix\target(arena radix magnitude_read suffix)
                                 if: said != 0
                                     type := said
+                    # a fraction as written is a double to C, as the walk keys it
+                    if: casted = 0 && Walk\state_slot_to_int\written_fraction(walking zero) != 0
+                        type := Literal\arena_spelled\system(arena "double")
                     if: type = 0
                         if: answer\floating != 0
                             type := Literal\arena_spelled\system(arena "double")
@@ -416,14 +419,32 @@ immutable:
                 if: flow = Interpreter\flows\next && ((tail != 0 && LowerOut\text_word_to_int\add(key tail) != 0) || LowerOut\text_char_to_int\put(key '\0') != 0)
                     flow := Interpreter\flows\memory
                 found :@KernelCRow 0
+                taken_by :@KernelCRow 0
                 number :size_t 0U
                 while: flow = Interpreter\flows\next && found = 0
                     one :@KernelCRow rows + number
                     number := number + 1U
                     if: one\name = 0
                         break
-                    if: Memory\text\measure(one\name) = length(name) - 2U && Memory\left_right_count\compare(one\name (cast: (@char) name\storage) + 2U length(name) - 2U) = 0 && Memory\text\measure(one\key) = key\used - 1U && Memory\left_right_count\compare(one\key key\bytes key\used - 1U) = 0
-                        found := one
+                    if: Memory\text\measure(one\name) != length(name) - 2U || Memory\left_right_count\compare(one\name (cast: (@char) name\storage) + 2U length(name) - 2U) != 0
+                        continue
+                    if: result[0] != '*'
+                        if: Memory\text\measure(one\key) = key\used - 1U && Memory\left_right_count\compare(one\key key\bytes key\used - 1U) = 0
+                            found := one
+                        continue
+                    # a value that is taken: every row of the name with these actuals whose result is some TYPE; the text takes it in one TYPE
+                    measured :size_t Memory\text\measure(one\key)
+                    cut :size_t 0U
+                    while: cut < measured && one\key[cut] != ' '
+                        cut := cut + 1U
+                    if: (cut = 4U && Memory\left_right_count\compare(one\key "void" 4U) = 0) || measured - cut != key\used - 2U || Memory\left_right_count\compare(one\key + cut key\bytes + 1U key\used - 2U) != 0
+                        continue
+                    if: taken_by != 0
+                        flow := Interpreter\state_rule_to_int\refuse(state "a call of C whose value the program's text takes in two TYPEs: which of them here the interpreter cannot tell")
+                        continue
+                    taken_by := one
+                if: flow = Interpreter\flows\next && result[0] = '*'
+                    found := taken_by
                 if: flow = Interpreter\flows\next && found = 0
                     flow := Interpreter\state_rule_to_int\refuse(state "a call of a function of C that the program's own text does not call this way")
                 if: flow = Interpreter\flows\next
@@ -442,17 +463,20 @@ immutable:
                             Interpreter\state_heads_to_int\dropped(state)
                             value :@StaticValue state\answer
                             Memory\destination_value_count\fill(value 0 sizeof(StaticValue))
-                            if: Memory\text\measure(result) = 3U
-                                told :int ((cast: (@int) answered))@
-                                value\state := Static\states\known
-                                value\type := Literal\arena_spelled\system(arena "int")
-                                if: told < 0
-                                    value\negative := 1
-                                    value\magnitude := (cast: (ulonglong) (0 - (cast: (longlong) told)))
-                                else:
-                                    value\magnitude := (cast: (ulonglong) told)
+                            if: result[0] = '*'
+                                flow := NativeRows\state_slot_char_char_to_int\c_read(state slot found\key (cast: (@char) answered))
                             else:
-                                value\state := Static\states\none
+                                if: Memory\text\measure(result) = 3U
+                                    told :int ((cast: (@int) answered))@
+                                    value\state := Static\states\known
+                                    value\type := Literal\arena_spelled\system(arena "int")
+                                    if: told < 0
+                                        value\negative := 1
+                                        value\magnitude := (cast: (ulonglong) (0 - (cast: (longlong) told)))
+                                    else:
+                                        value\magnitude := (cast: (ulonglong) told)
+                                else:
+                                    value\state := Static\states\none
                     Memory\address\free(thunks)
                     Memory\address\free(shaped)
                     Memory\address\free(answered)
@@ -465,4 +489,19 @@ immutable:
                 Memory\address\free(actuals)
                 LowerOut\text_to_int\release(key)
                 return: flow
+            # the value of a call of C that was taken, from the place its thunk wrote: the TYPE is the first word of the row's key (tail), slot unused
+            c_read:
+                arena :@KernelArena state\arena
+                stars :size_t 0U
+                while: tail != 0 && result[stars] = '@'
+                    stars := stars + 1U
+                length_of :size_t 0U
+                while: result[stars + length_of] != ' ' && result[stars + length_of] != 0
+                    length_of := length_of + 1U
+                base :@KernelLmx Interpreter\state_word_to_ref_lmx\typed(state Names\arena_bytes_count\intern(arena result + stars length_of))
+                if: base != 0 && stars != 0U
+                    base := Builder\arena_type_count\pointers(arena base stars 0)
+                if: base = 0
+                    return: Interpreter\state_rule_to_int\refuse(state "a value of this TYPE from a call of C is not interpreted yet")
+                return: Interpreter\state_type_record_value_to_int\loaded(state base (cast: (@byte) tail) state\answer)
 end: NativeRows

@@ -4188,6 +4188,30 @@ immutable:
             value :@@
             text :@LowerText
             return: int
+            # a call of C whose value a place of the TYPE into takes: its key names that TYPE as it is spelled, for the thunk writes its result there. 0, or -1 where
+            # memory is short
+            c_taken:
+                arena :@KernelArena state\arena
+                if: Printer\arena_place\field(arena value) != Printer\field\frame || Types\arena_type_to_int\decimal_cell(arena into) != 0 || Types\arena_type_to_int\bigint_cell(arena into) != 0
+                    return: 0
+                if: Walk\arena_type_to_int\array(arena into) != 0 && Walk\arena_type_to_int\pointer(arena into) = 0
+                    return: 0
+                spelled_as :@LowerText LowerOut\to_ref_text\new()
+                if: spelled_as = 0
+                    return: -1
+                made :int 0
+                if: Walk\state_model_text_to_int\spelled(state into spelled_as) = 0 && spelled_as\used != 0U
+                    spaced :int 0
+                    i :size_t 0U
+                    while: i < spelled_as\used
+                        if: spelled_as\bytes[i] = ' '
+                            spaced := 1
+                        i := i + 1U
+                    if: spaced = 0 && LowerOut\text_char_to_int\put(spelled_as '\0') = 0
+                        if: Walk\state_slot_char_char_to_int\c_call(state value spelled_as\bytes 0) != 0
+                            made := -1
+                LowerOut\text_to_int\release(spelled_as)
+                return: made
             # ONE METHOD FOR EVERY RECEIVING PLACE (an actual, a `return:`, an assignment and a declared value): where the
             # walk admits a number into a pointer, an address into a number, or a pointer of one TYPE into a place of another,
             # C takes none of them without a cast, so the cast of the place is opened here; a pointer whose C TYPE is the
@@ -4197,6 +4221,8 @@ immutable:
                 arena :@KernelArena state\arena
                 if: into = 0
                     return: 0
+                if: Walk\state_into_value_text_to_int\c_taken(state into value text) != 0
+                    return: -1
                 # a written number at a `decimal` place: the library reads its spelling, which the value's writer puts as a C string (state quoted)
                 if: Types\arena_type_to_int\decimal_cell(arena into) != 0 && Walk\state_slot_to_int\decimal_literal(state value) = 1
                     reader :@KernelLmx Walk\state_text_text_text_to_ref_lmx\library(state "Decimal" "text_to_decimal" "from")
@@ -9302,6 +9328,12 @@ immutable:
                             LowerOut\text_to_int\release(line)
                             return: 2
                         continue
+                    # a fraction as written has no TYPE till a place gives it one; C's default for it is double (C99 6.4.4.2), which a call of C takes
+                    if: casted = 0 && Walk\state_slot_to_int\written_fraction(state zero) != 0
+                        if: LowerOut\text_word_to_int\add(line "double") != 0
+                            LowerOut\text_to_int\release(line)
+                            return: 2
+                        continue
                     if: Walk\state_size_to_int\grown(state 1U) != 0
                         LowerOut\text_to_int\release(line)
                         return: 0
@@ -9733,6 +9765,25 @@ immutable:
                 if: length(inner) != 1U
                     return: 0
                 return: Walk\state_slot_to_int\base(state (cast: (@@) inner\storage))
+            # 1 where the cell at slot writes a fraction, `1.5`, `-0.25`, `2e3`
+            written_fraction:
+                arena :@KernelArena state\arena
+                word :@KernelLmx Names\arena_slot\lookup(arena slot)
+                if: word = 0 || length(word) = 0U || Printer\arena_place\field(arena slot) = Printer\field\frame || Walk\state_slot_to_int\spelled(state slot) = 0
+                    return: 0
+                text :@char (cast: (@char) word\storage)
+                i :size_t 0U
+                if: text[0] = '-'
+                    i := 1U
+                if: i >= length(word) || text[i] < '0' || text[i] > '9'
+                    return: 0
+                if: text[i] = '0' && i + 1U < length(word) && (text[i + 1U] = 'x' || text[i + 1U] = 'X')
+                    return: 0
+                while: i < length(word)
+                    if: text[i] = '.' || text[i] = 'e' || text[i] = 'E'
+                        return: 1
+                    i := i + 1U
+                return: 0
             # 1 where the cell at slot writes the integer constant zero, `0`, `0U`, `0x0L`
             written_zero:
                 arena :@KernelArena state\arena

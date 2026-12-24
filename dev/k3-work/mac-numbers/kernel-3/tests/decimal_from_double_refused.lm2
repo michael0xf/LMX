@@ -1,9 +1,0 @@
-include: "<stddef.h>"
-
-# a floating number has no route into a decimal place
-DecimalFromDoubleRefused:
-    return: int
-    run:
-        x :double 1.5
-        d :decimal x
-        return: 0

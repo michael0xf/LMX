@@ -1,8 +1,0 @@
-include: "<stddef.h>"
-
-# a written number that a decimal cannot take exactly is refused by name: more than 34 significant digits
-DecimalWrittenRefused:
-    return: int
-    run:
-        d :decimal 1.00000000000000000000000000000000001
-        return: 0

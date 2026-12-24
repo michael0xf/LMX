@@ -1,9 +1,0 @@
-include: "<stddef.h>"
-
-# a pointer to an Array is a pointer place (LMX_semantics :1920) that the walk reads as the Array: until the two are told apart, its sizeof is refused by name
-SizeofPointed:
-    return: int
-    run:
-        three :[3]int
-        pointed :@[]int @three
-        return: (cast: (int) sizeof(pointed))

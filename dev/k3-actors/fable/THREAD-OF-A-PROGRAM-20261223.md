@@ -232,3 +232,56 @@ when the post is formed into the letter's own arena. The same for the result tha
 - **The words of a refusal:** not the program's. 15.11.2: «Delivery-state inspection uses the mail API, and
   diagnostics do not reevaluate original argument expressions». The cause is a state of the wait, to be read by
   the mail API when that is written; until then a line said, on the asker's side.
+
+## `catch` under a `post:`, and a correction: `undelivered` and `unanswered` are HANDLERS (23 Dec, late; D; nothing run)
+
+**The book's words tell two kinds apart, and I gave mac-opus the wrong pattern for one of them.**
+- `answer` is «Prepared destinations for the calls' results» (15.11): lines that name a call.
+- `undelivered`, `unanswered` and `catch` «Handle» their events (the same table), and the book calls them
+  handlers throughout: 15.11.3 «the sender executes answer calls and outcome handlers, each in its own serial
+  turns. A no-argument handler is triggered by its exchange event»; 15.11.2 «A handler's input `time` and the
+  setting `timeout\ms\time` remain distinct sources»; 15.11.4 «Q2's handler sees the original formed x/y … the
+  handler logs». **A handler is a Structure with inputs of its own and a body.** So `undelivered:` is not a line
+  that names a call, as I said «by the pattern of `answer`»; it is a body, and what it «gets» (its original
+  recipient and the formed arguments) comes to its inputs by the ordinary mapping of a call.
+**`catch` under a `post:` is the ordinary catch container** (15.11.2 «The associated ordinary catch receives its
+name and payload»): 10.3.3 «A catch container is ordinary DATA for its named CODE children. Declare shared inputs
+once directly inside it … Each handler body is a child Structure»; 10.3.2 «The selected catch container receives
+the payload in its DATA with the same argument mapping and checks used by an ordinary call».
+**How it comes a turn later:** by the handler's CALL, which the book has beside its delivery, 10.3.3: «`C\catch\Name(args)`
+explicitly calls its named CODE. Each such call has its own inputs and locals … It creates no separate hidden
+environment and does not extend the frame's lifetime.» That is the old sentence «an expired stack frame cannot
+become a handler environment» kept: the handler is called in a turn of the sender, with the payload as its
+actuals; a local of the method that wrote the post is not there.
+**An unhandled declared failure cannot arrive (D).** 10.3: «For each declared name a caller provides a `catch` or
+declares outward propagation in its own `throws`; otherwise the call is rejected»; a post cannot propagate
+outward, its turn being over; 15.11.1: «declared exits are checked» before sending. So the letter carries the
+names the post handles, the recipient's check (15.10) holds them against the method's `throws`, and a declared
+name with no handler is a refusal before execution: `undelivered`.
+**The implicit failure `interpreter`.** Most arise at the check of the call and are refusals before execution.
+One that arises while the method runs: :1707 «They use the same named handler mechanism, but catching them is
+optional. An unhandled implicit failure reaches the executing Message's root and stops that object's execution».
+So a handler named `interpreter` in the post's catch receives it; with none, it is the RECIPIENT that executes,
+and the recipient that stops. That one bad call can stop a worker is the book's sentence read plainly; Opus is
+told, in case the author is to see it.
+
+## The asker's letter when the call began and its Thread stopped (24 Dec; on mac-opus's question; D; nothing run)
+
+The case: a letter's method runs, an implicit failure arises, the post has no handler `interpreter`, the recipient
+stops (Opus, by :1707). The call was begun, so it is no `undelivered`; no value, so no `answer`; no handler, so no
+`catch`.
+- **Not `unanswered` at once.** The book ties it to time: «Handle expiry of a reply wait» (15.11); «Wait expires |
+  `unanswered` receives the original request's data, timing, and state» (15.11.2); its handler has an input `time`.
+  A wait whose Thread has stopped has not expired, and a post with no `timeout` has no expiry at all.
+- **Now, while `timeout` is not written:** the bare note, which calls nothing, closes the wait, and its words are
+  said on the asker's side (mac-opus's proposal). Right.
+- **When `timeout` is written (D):** the note sets the wait's delivery state, «begun, and its Thread stopped»
+  (15.11.1: a wait holds its delivery state). A wait that has an `unanswered` is KEPT until its expiry and then
+  gets its handler, which «receives the original request's data, timing, and state»: the state is how the program
+  learns why. After that it is closed, for no late answer can come from a Thread that is gone. A wait with no
+  `unanswered` is closed by the note at once, as now. So the note is not built as the last word on such a wait.
+- **Outside the turn's list:** yes. 15.8.2 drops what the failed turn had staged, and that is the turn's own work.
+  This note is the mail's act at the end of the Thread, as the refusals are for the letters left in its box: those
+  never began and are `undelivered`; this one began.
+The book keeps the five apart, 15.15: «Parsing failure, admission refusal, execution error, lost reply, and
+still-running work remain distinct.»

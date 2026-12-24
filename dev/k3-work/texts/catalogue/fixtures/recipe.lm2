@@ -1,0 +1,4 @@
+recipe:
+    product: "lmx.c"
+    catalogue: "lmx.rows"
+    checks:

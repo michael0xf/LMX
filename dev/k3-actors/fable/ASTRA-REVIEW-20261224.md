@@ -67,3 +67,33 @@ grouping and the call) is the first slice of OPERATOR-BY-TYPE; it keeps its plac
 2. Fault 4, with her three programs as cases that expect the tool's refusal.
 3. Fault 5, since it decides what every later refusal case proves.
 4. Faults 6, 7, 8 as small pieces; fault 3 when the base is to be connected.
+
+## Fault 1, the design: a file is a document, and whose cells are whose is the build's own datum (24 December; asked by Opus; D; nothing run)
+
+**The fact (helper):** tool.lm2:208-226 reads each source once and joins them, a new line between, into one text;
+the graph is built from the joined text and no cell knows its file; so catalogue.lm2:29 opens and reads each file
+again to tell which node is whose.
+**The sentences.** html/LMX_grammar.en.md:1166: «The document end completes short and vertical forms. Open brackets,
+quotes, and paired text or comment fences must still be closed»; :671: «If a blank line or the document end comes
+first, they remain in the current block»; :623 (a comment runs to «the current document end»). The author,
+7 December: no shadow structures, formatting is never kept. The author, 8 December
+(LMX_blog/2026-12-08-mix-anchors-in-strings.md), on where a place of the text is kept: «якоря из парсера хранят
+буквально номер символа. В дальнейшем тот же потроитель чистого графа просто заведет отдельный L3 Thread с таблицей
+адрес-якорь». 15.15.2: «Compilation resolutions, test outcomes, and native artifacts have separate evidence».
+**So:**
+1. **A file is a document of the grammar, and the join loses its end.** With one joined text a bracket left open
+   at the end of one file takes the next file in, and a mark at the end of one file goes to the first item of the
+   next; by :1166 and :671 each is settled at the document's end. The tool hands the reader the files one at a
+   time; the root of the program is the documents' cells one after another, in the recipe's order.
+2. **Then which root cells are whose needs no note in the reader:** it is the number of cells the root has after
+   each document, which the tool that called the reader has in its own hands. The rows are a walk of the root's
+   cells from one boundary to the next (Opus's walk), and every node inside takes the file of its root cell.
+3. **Where that knowledge lies:** in the tool, beside its list of sources, for as long as the build; not in a cell
+   and not in the recipe's text. A file is how the text is kept, not a fact of the program: `sys.toLmx` writes one
+   text, and the catalogue of a graph built at run has no files at all (15.15.2). It is evidence of the build.
+   Finer knowledge (the character at which a node began), if a row ever needs it, is the author's table
+   address→anchor in the reader's own Thread, with the names (share 4), never a cell.
+4. **The hash of fault 2 comes from the same reading:** the bytes of a file are hashed when they are read, once.
+**To be told by helper before writing:** what the tool does today with a file that ends inside an open bracket (a
+case of two files); and whether the builder already continues a root from a second text (tests/builder_continue.lm2
+suggests it does). The change must leave the kernel's own graph and C the same: no kernel file ends inside a form.

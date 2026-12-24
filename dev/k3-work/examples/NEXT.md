@@ -23,16 +23,27 @@ Everything needed to go on is here.
 | `choose(T)` with `T :lmx type(y)` asked nowhere else, chosen at translation (e107) | `037234a66` |
 | `linear(...)`: left to right at its own level, printed back as written; a program's own `linear`/`type` is stronger | `4725783b2`, `f5ae75b51` |
 
+## Done after that (24 December, evening)
+
+| what | share |
+|---|---|
+| `type(x)` of a primitive place, with a value or without, is read from its declaration's record | `b8e87c2d2` |
+| `T :lmx` / `value :T` takes T from the actual: a written 0.5 is decimal (:181), an Array, a text, a Structure's address; T is carried as a TYPE, its description, not as a word | `9ddda550b`, `60dffd320` (published in 0437c5044) |
+| the doors of a declaration's TYPE head take a description (`classify`, `head_known`); nothing binds one yet | `a2ae1bc82` |
+| `[2]lmx [Model Model]` and `xs :[]Model ys` wrote C that did not build | `b99003391` |
+| a Structure's address given back as T | `50f2f4188` |
+
 ## The queue (opus; 24 December)
 
-1. The value of `type(x)` of a place with no record (the cell of a primitive's description), then `sys.descriptor(type(obj))`,
-   `sys.descriptor(int)` (the fold is coder's file: tell coder), `sys.descriptor(savedType)`, `sys.descriptor(obj)`, then e104 whole.
-   Design: `dev/k3-actors/fable/OPERATOR-BY-TYPE-20261223.md`, the end.
-2. `linear` is done. The question about the cell of `type(x)` of a primitive is with fable_pc (24 December): a local with no
-   finished record has no TYPE word to read; do not write it before the answer.
+1. `type(value)` as a value in the body answers 15 by name. Asked opus how a variant gets the description (proposed: the variant emits the call that
+   makes it, e.g. `Types\arena_to_ref_lmx\integer(arena)`; no look by spelling). Wait for the answer.
+2. The builder's written TYPE (`T :lmx int` bound to its description at graph build): the doors are ready; finder's page
+   `dev/k3-work/finder/TYPE-CELL-READERS-BY-NAME.md` has 48 readers, 14 of them not judged. Then `sys.descriptor(...)` (the fold of `int` is coder's
+   file: tell coder) and e104 whole.
 3. The dense group, when opus returns to it: the gates ask `dense_group`; the Writer prints the record back; the Builder makes it.
-- Not mine any more: `iterate` (sonnet, fable_pc's design), the roots of a program (coder), C reserved names (helper).
-- Not mended: `arrayPtr :@[]int` with no value (g044) still answers 11 from the L1 writer; three tries missed its path.
+- Cases of the TYPE from the actual, shared with mac-sonnet (the interpreter): `generic-cases/`.
+- Not mine any more: `iterate` (sonnet), the roots of a program (coder), C reserved names (helper), `half != 0.5` of a decimal (mac-numbers).
+- Not mended: `arrayPtr :@[]int` with no value (g044) still answers 11 from the L1 writer.
 
 ## How to work on this Mac
 
@@ -48,6 +59,6 @@ Everything needed to go on is here.
   the unit's name is the file's name in capitals). C is built with `-Wimplicit-function-declaration -Werror`.
 - The acceptance: `sh dev/k3-work/mac/mac_acceptance.sh build/examples/genN build/examples/accN --jobs 1 <names>`; take names from the
   lines of `tools/lmx_dev/acceptance_cases.tsv` that are not comments (a comment line in the list ran the whole table once).
-- A share: `sh tools/k3_share.sh examples "..."`, the message ending with `Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>`.
+- A share of named paths only (others work in the same checkout): a copy of `tools/k3_share.sh` that takes the paths after the message; or `sh tools/k3_share.sh examples "..."`, the message ending with `Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>`.
 - In L2: methods of one group share DATA and the result TYPE; `f(a (cast: …))` without commas reads as a call of `a`.
 - A crash of the tool: `lldb --batch -o run -k "bt 25"` on the built binary.

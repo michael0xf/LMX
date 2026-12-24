@@ -87,3 +87,23 @@ every build of the kernel, whose size is what helper measures. His sentence asks
 - The proof of each mend: the kernel's C and `lmx.lmx` byte for byte, and the acceptance.
 - helper's table of the graph tool on the kernel's whole graph (asked).
 Not simple: the mends of the Reader, the Builder and the names themselves.
+
+## A memo of a cell's kind, for the interpreter (24 Dec; Opus's proposal, put to me by speed; D; nothing run)
+
+speed's measure: `Graph\cell_asked\fill` is 20 % of the interpreter, and 98.1 % of its asks would hit a memo. The
+proposal: a small fixed memo in the arena inside `Printer\arena_place\field`, checked at each use by what the
+answer depends on, holding nothing of its own; a build with it off gives the same C and text.
+**It is an optimization and may be built** (the author, 20 December: «я не запрещал оптимизировать. Просто надо
+различать зависимость и оптимизацию»). It is no shadow structure in his sense only while NOTHING can depend on it;
+so the conditions are about making that unarguable, not trusted:
+1. **The check covers every input of `fill`** (graph.lm2, `cell_asked`): the slot, its value, the TYPE word of the
+   value (the first thing `kind` branches on: one load), the count of binds, the written head. Without the TYPE
+   word a record changed in place, or another record at an address given out again, is a hit with an old answer.
+2. **Emptied at every collection of its arena,** and when storage is released or adopted: an address can be given
+   out again only after one, so no entry outlives the memory it describes.
+3. **Plain words, not references:** the collector neither follows nor judges its entries; no transfer copies it;
+   `sys.toLmx` never sees it.
+4. **The proof is where the hits are.** «The same C with it off» proves the tool's own run. The 98 % are the
+   interpreter's: over its cases (the Door's, kept.lm2, the interpreted cases of the acceptance) every hit is also
+   computed the long way and compared, once, mismatches 0; and that compare stays as a switch for a check.
+Told to the author as a fact, one line.

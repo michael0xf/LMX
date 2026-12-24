@@ -257,3 +257,9 @@ acceptance byte for byte); and a count, kept as a check, of lookups that ask for
 dropped: 0. A hidden holder of a dead record's address would show there, where today it reads a row left by luck.
 **Not now:** the bytes of dead records in living chunks (about 1 KB a step, never given back). Records do not move
 (3.1), so that is a matter of reusing room inside a chunk, and nobody has measured it as a cost.
+**Written by speed, main 4f6436ca4 (his runs, not mine):** over kept.lm2 the rows stay flat at 558 and a step with its
+collection is 3-4 ms (it was 26-38 ms at the end of the run); lookups that ask for an address whose row was dropped:
+0, with 4 847 rows dropped in kept, 270 in post_form, 338 in post_named, and the control seen; kept.lm2's live counts
+and answers unchanged. The acceptance: 567 cases pass in his tree; 19 did not run for files his tree lacks. A
+byte-for-byte compare of `sys.toLmx` against the old tool was not made separately; the cases that print it pass.
+Owed: the 19 cases in a whole tree.

@@ -42,8 +42,10 @@ translate() {  # <the tool> <the folder of the product> <what> [<the sources; al
 sed -E -e 's/^void __atomic_(load|store|exchange)\((size_t size[^;]*)\);/void lmx_seed_\1(\2) __asm__("___atomic_\1");/' \
        -e 's/__atomic_(load|store|exchange)\(sizeof/lmx_seed_\1(sizeof/g' "$SEED/lmx.c" > "$OUT/1/seed-copy.c" || exit 2
 build "$OUT/1/seed-copy.c" "$OUT/1/lmx"
-# the tool reads its text beside it, under its own name (<binary>.lmx)
+# the tool reads its text beside it, under its own name (<binary>.lmx), and its own C under its name too (<binary>.c): without the C the tool
+# does not know its kernel and writes an empty translator label into the products' C (mac, 24 December 2026)
 [ ! -f "$SEED/lmx.lmx" ] || cp "$SEED/lmx.lmx" "$OUT/1/lmx.lmx" || exit 2
+cp "$SEED/lmx.c" "$OUT/1/lmx.c" || exit 2
 TOOL=$OUT/1/lmx
 if [ -f "$MINE/FIRST" ]; then
     mkdir -p "$OUT/first-sources" "$OUT/0" || exit 2

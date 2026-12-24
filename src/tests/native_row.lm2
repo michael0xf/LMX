@@ -13,6 +13,7 @@ NativeRowCheck:
         result :@
         failure :@
         entry :@
+        graph :@
         return: int
     ---
     Thunk_Entry :: @(NativeRowCheck\thunk_data)
@@ -38,6 +39,7 @@ NativeRowCheck:
         result :@
         failure :@
         entry :@
+        graph :@
         return: int
         apply:
             callee :@Callee_Entry (cast: (@Callee_Entry) entry)
@@ -128,19 +130,19 @@ NativeRowCheck:
         # the calls: the status of the thunk, its results and failures; the same actuals for each call
         thunk_table :@@ @thunks[0]
         actual_table :@@ @actual_places[0]
-        status_0 :int Calls\row_thunks_count_actuals_result_failure\call(found_0 thunk_table 3U actual_table r0 f0)
+        status_0 :int Calls\row_thunks_count_actuals_result_failure_graph\call(found_0 thunk_table 3U actual_table r0 f0 0)
         if: status_0 != 0 || results[0] != 13 || failures[0] != 0
             return: 9
-        status_2 :int Calls\row_thunks_count_actuals_result_failure\call(found_2 thunk_table 3U actual_table r1 f1)
+        status_2 :int Calls\row_thunks_count_actuals_result_failure_graph\call(found_2 thunk_table 3U actual_table r1 f1 0)
         if: status_2 != 0 || results[1] != 18 || failures[1] != 0
             return: 10
-        status_1 :int Calls\row_thunks_count_actuals_result_failure\call(found_1 thunk_table 3U actual_table r2 f2)
+        status_1 :int Calls\row_thunks_count_actuals_result_failure_graph\call(found_1 thunk_table 3U actual_table r2 f2 0)
         if: status_1 != 2 || results[2] != 0 || failures[2] != 7
             return: 11
-        status_3 :int Calls\row_thunks_count_actuals_result_failure\call(found_3 thunk_table 3U actual_table r3 f3)
+        status_3 :int Calls\row_thunks_count_actuals_result_failure_graph\call(found_3 thunk_table 3U actual_table r3 f3 0)
         if: status_3 != 1 || results[3] != 0 || failures[3] != 0
             return: 12
-        status_4 :int Calls\row_thunks_count_actuals_result_failure\call(found_4 thunk_table 3U actual_table r4 f4)
+        status_4 :int Calls\row_thunks_count_actuals_result_failure_graph\call(found_4 thunk_table 3U actual_table r4 f4 0)
         if: status_4 != 1 || results[4] != 0 || failures[4] != 0
             return: 13
         return: 0

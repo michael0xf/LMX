@@ -202,6 +202,11 @@ immutable:
                 if: kind = Operations\kinds\arithmetic || kind = Operations\kinds\bitwise || kind = Operations\kinds\comparison
                     answer\common := CommonTable\arena_left_right_to_ref_lmx\find(arena left right)
                 if: Walk\lmx_text_to_int\among(name ":=") = 0 && (Types\arena_type_to_int\decimal_cell(arena left) != 0 || Types\arena_type_to_int\decimal_cell(arena right) != 0)
+                    # the signs a method of the library computes: `+ - * /` of two decimals answer a decimal (the walk writes the call, Walk state_slot_text_to_int infix)
+                    if: Walk\lmx_text_to_int\among(name "+ - * /") != 0 && Types\arena_type_to_int\decimal_cell(arena left) != 0 && Types\arena_type_to_int\decimal_cell(arena right) != 0
+                        answer\rule := "a sign of two decimals is computed by a method of the library"
+                        answer\result := left
+                        return: 0
                     answer\rule := "no row for this sign and these TYPEs: decimal"
                     if: answer\common = 0 && (kind = Operations\kinds\arithmetic || kind = Operations\kinds\bitwise || kind = Operations\kinds\comparison)
                         answer\rule := "there is no common TYPE for these two: decimal and"

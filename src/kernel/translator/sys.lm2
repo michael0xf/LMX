@@ -24,7 +24,7 @@ immutable:
         toLmx:
             if: arena = 0 || operand = 0
                 return: 0
-            return: Writer\arena_structure\text(arena operand)
+            return: Writer\arena_structure\saved(arena operand)
         # The end of the current turn (html/LMX_semantics 17.7): exits to the ordinary boundary of the turn through every nested call; no `catch` meets it, and the call does not return to its site.
         # `worker :@Thread sys.thread(@Counter)` (the author, 23 December; THREAD-OF-A-PROGRAM-20261223.md): a Thread whose graph is a copy of the Structure; the
         # reference answered, 0 where it could not be made. The mail manager is the default one

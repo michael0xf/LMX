@@ -150,7 +150,7 @@ immutable:
             written:
                 made :@KernelLmx 0
                 place :@KernelLmx 0
-                failed :int Writer\arena_structure_to_int\refusal(home graph @made @place)
+                failed :int Writer\arena_structure_to_int\refusal(home graph @made @place 0)
                 count :size_t ParserService\reply_fields\written_count
                 if: failed != 0 || made = 0
                     count := ParserService\reply_fields\unwritten_count

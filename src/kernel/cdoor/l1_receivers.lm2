@@ -232,7 +232,7 @@ immutable:
             if: registry = 0
                 return: 0
             @char: block_path := "Platform\\tls_block\\current"
-            block_name :@char L1CName\name(path := block_path, path_count := Memory\text\measure(block_path))
+            block_name :@char L1CName\name(0, 0U, 0U, block_path, Memory\text\measure(block_path))
             if: block_name = 0
                 return: 0
             if: buffer_start\begin() = 0

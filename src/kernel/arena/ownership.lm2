@@ -87,6 +87,8 @@ immutable:
                 # THE JOINED CHUNKS STAND BEFORE THE OWNER'S in each chain: the owner's last chunk stays its open one, so a join costs it no room and does not change what its
                 # next chunk doubles. A rewind and a revert free what stands before the chunk that was first at their point, a joined chunk as well
                 # the donor's runs, as they are before the links: what the receiver's index takes in
+                if: source\first != 0 || source\eternal_first != 0
+                    destination\allocated := destination\allocated + 1U
                 donor_first :@KernelChunk source\first
                 donor_last :@KernelChunk source\last
                 donor_eternal_first :@KernelChunk source\eternal_first

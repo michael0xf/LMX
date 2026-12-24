@@ -124,7 +124,14 @@ immutable:
             text:
                 made :@KernelLmx 0
                 place :@KernelLmx 0
-                Writer\arena_structure_to_int\refusal(arena structure @made @place)
+                Writer\arena_structure_to_int\refusal(arena structure @made @place 0)
+                return: made
+            # the text of a graph that is saved (sys.toLmx, html/LMX_semantics 15.3.3): a Structure nested elsewhere is written as the mention of it. The text of a
+            # tree the translator makes for its own use is not: there a cell may hold a Structure of another parent by construction
+            saved:
+                made :@KernelLmx 0
+                place :@KernelLmx 0
+                Writer\arena_structure_to_int\refusal(arena structure @made @place 1)
                 return: made
         ---
         arena_structure_to_int:
@@ -132,6 +139,8 @@ immutable:
             structure :@KernelLmx
             text :@@KernelLmx
             place :@@KernelLmx
+            # 1 where the graph written is a saved one (sys.toLmx)
+            saved :int 0
             return: int
             # the same walk with the writer: 0 and the text through text where every cell is written; elsewhere the number of the failure (Writer failure), no text,
             # and through place the cell that was being written
@@ -146,7 +155,7 @@ immutable:
                 if: list = 0
                     Memory\address\free(signs)
                     return: Writer\failure\memory
-                failed :int Writer\arena_list\write(arena structure list text place)
+                failed :int Writer\arena_list\write(arena structure list text place saved)
                 Operations\list_to_int\release(list)
                 # the list holds the table until it is released
                 Memory\address\free(signs)
@@ -158,6 +167,7 @@ immutable:
             list :@OperationList
             text :@@KernelLmx
             place :@@KernelLmx
+            saved :int 0
             return: int
             # the walk with the writer on one root: the text through text; 0, or the number of the failure, with the cell it failed on through place
             write:
@@ -170,6 +180,7 @@ immutable:
                 state\page := (cast: (@PrinterState) Memory\count_size\allocate(1U sizeof(PrinterState)))
                 state\forms := (cast: (@WriterForm) Memory\count_size\allocate(16U sizeof(WriterForm)))
                 state\signs := list
+                state\saved := saved
                 if: state\page = 0 || state\forms = 0
                     failed := Writer\failure\memory
                 if: failed = 0
@@ -237,6 +248,12 @@ immutable:
                     # the Structure headed `.` of a depth modifier is no form of its own: its operation or call is written where it stands, its depth with it
                     if: step = GraphWalk\step\begin && state\walk\kind = Printer\field\depth && length(state\walk\place) = 2U
                         Writer\state\lift(state)
+                        continue
+                    # own or another's is told by `parent`, not by the TYPE of the cell: a Structure nested elsewhere is written here as the mention of it, its
+                    # path, and the walk does not go into it (fable_pc, 23 December; html/LMX_semantics, 14.3.1). A Structure with no parent stands where it is
+                    if: step = GraphWalk\step\begin && state\saved != 0 && state\walk\count > 1U && state\walk\place\parent != 0 && state\walk\place\parent != state\walk\open[state\walk\count - 2U]
+                        GraphWalk\walk\skip(state\walk)
+                        Writer\state\mention(state)
                         continue
                     if: step = GraphWalk\step\begin
                         Writer\state\begin(state)
@@ -373,6 +390,18 @@ immutable:
                 form\written := form\written + 1U
                 Writer\state_form\push(state)
             # a cell that is no Structure
+            mention:
+                Writer\state\before(state)
+                if: state\page\failed != 0
+                    return
+                form :@WriterForm state\forms + (state\count - 1U)
+                form\written := form\written + 1U
+                found :int Writer\state_holder_slot_target_mention_to_int\pathed(state form\node state\walk\slot (cast: (@) state\walk\place) 1)
+                if: found != 0
+                    state\page\failed := Writer\failure\target
+                    return
+                if: (form\flags & Writer\flag\lines) != 0
+                    Writer\form\comma(state form)
             leaf:
                 Writer\state\before(state)
                 if: state\page\failed != 0
@@ -534,7 +563,7 @@ immutable:
                 held[0] := slot@
                 written :@KernelLmx 0
                 failing :@KernelLmx 0
-                failed :int Writer\arena_structure_to_int\refusal(arena holder @written @failing)
+                failed :int Writer\arena_structure_to_int\refusal(arena holder @written @failing 0)
                 if: failed != 0 || written = 0
                     state\page\failed := Writer\failure\kind
                     return
@@ -553,7 +582,7 @@ immutable:
                 of :@KernelTypeFields (cast: (@KernelTypeFields) (Records\value\type_of(value))\storage)
                 if: of\family = Types\arena_to_ref_lmx\pointer(arena) && (cast: (@@) value)@ != 0
                     forms :@WriterForm state\forms + (state\count - 1U)
-                    found :int Writer\state_holder_slot_target_to_int\pathed(state forms\node slot (cast: (@@) value)@)
+                    found :int Writer\state_holder_slot_target_mention_to_int\pathed(state forms\node slot (cast: (@@) value)@ 0)
                     if: found = 1
                         state\page\failed := Writer\failure\target
                     if: found != 2
@@ -616,11 +645,13 @@ immutable:
                     return: 0
                 return: label
         ---
-        state_holder_slot_target_to_int:
+        state_holder_slot_target_mention_to_int:
             state :@WriterState
             holder :@KernelLmx
             slot :@@
             target :@
+            # 1 for a mention: the path of a Structure that stands in the cell itself, with no `@` and no parentheses
+            mention :int
             return: int
             # `@` and the path of target as a program would write it from the cell at slot of holder: a first name that is visible back and up, then steps down
             # (html/LMX_semantics :856). 0 written; 1 where the target is of the arena and what is saved holds no such path; 2 where the value is the address of nothing
@@ -724,10 +755,12 @@ immutable:
                     nearer := nearer\parent
                 # one step is `@S`; the address of a whole path of several is `@(a\b)`, for a prefix `@` binds before `\` (html/LMX_grammar 6.1)
                 steps_left :size_t index
-                if: steps_left > 0U
-                    Printer\state_word\write(state\page "@(")
-                else:
-                    Printer\state_word\write(state\page "@")
+                if: mention = 0
+                    if: steps_left > 0U
+                        Printer\state_word\write(state\page "@(")
+                    else:
+                        Printer\state_word\write(state\page "@")
+                    ---
                 Writer\state_name\spelled(state head)
                 while: index > 0U
                     under :@KernelLmx up[index]
@@ -737,7 +770,7 @@ immutable:
                         return: 1
                     Printer\state_word\write(state\page "\\")
                     Writer\state_name\spelled(state name)
-                if: steps_left > 0U
+                if: steps_left > 0U && mention = 0
                     Printer\state_word\write(state\page ")")
                 return: 0
         ---
@@ -1236,7 +1269,7 @@ immutable:
                 top[0] := (cast: (@) one)
                 text :@KernelLmx 0
                 place :@KernelLmx 0
-                failed :int Writer\arena_list\write(state\page\arena root state\signs @text @place)
+                failed :int Writer\arena_list\write(state\page\arena root state\signs @text @place 0)
                 if: failed != 0 || text = 0
                     state\page\failed := failed
                     return: 1

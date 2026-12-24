@@ -7,7 +7,7 @@ include: "<string.h>"
 # row's shape: the thunk gets the actuals as an array of addresses (each the address of the value of an argument, or of a void* holding a
 # pointer argument), a result place and a failure place, and the entry. The checks: 11, 12, 13 the row is not found; 21, 22, 23 the thunk does
 # not answer 0; 31, 32, 33 the result is not the direct call's; 1 to 6 the direct calls; 5 the decimal value does not come back as it went.
-# The C names of the tables are read through `c.`: c.lm_native_rows and c.lm_program_rows (three words a row: the entry, the shape, the path), their
+# The C names of the tables are read through `c.`: c.lm_native_rows and c.lm_program_rows (four words a row: the entry, the shape, the path, takes), their
 # counts (one size_t) and thunks (a table of structs holding one function pointer, read as its first pointer).
 # The method's address is @(NativeRowsCall\...), the same C function the row names; the printed names are not written here.
 NativeRowsCall:
@@ -18,6 +18,7 @@ NativeRowsCall:
         result :@
         failure :@
         entry :@
+        graph :@
         return: int
     ---
     Thunk :: @(NativeRowsCall\thunk_data)
@@ -67,6 +68,15 @@ NativeRowsCall:
     ---
     # a unit has two tables: the kernel's `lm_native_rows` and the program's `lm_program_rows` (a program translated by the short way, joined with the
     # kernel's ready C, has its own methods in the second); the start walks both, and so does this case
+    store:
+        n :int 7
+    ---
+    reads:
+        add :int
+        return: int
+        run:
+            return: NativeRowsCall\store\n + add
+    ---
     row_of:
         entry :@
         cells :@@
@@ -76,7 +86,7 @@ NativeRowsCall:
         find:
             at :size_t 0U
             while: at < count
-                if: cells[at * 3U] = entry
+                if: cells[at * 4U] = entry
                     return: at
                 at := at + 1U
             return: count
@@ -84,18 +94,18 @@ NativeRowsCall:
     cells_of:
         entry :@
         return: @@
-        # the three words of the entry's row, 0 where neither table has it
+        # the four words of the entry's row, 0 where neither table has it
         find:
             kernel :@@ (cast: (@@) c.lm_native_rows)
             kernel_count :@size_t (cast: (@size_t) c.lm_native_row_count)
             at :size_t NativeRowsCall\row_of\find(entry kernel kernel_count[0])
             if: at < kernel_count[0]
-                return: kernel + at * 3U
+                return: kernel + at * 4U
             program :@@ (cast: (@@) c.lm_program_rows)
             program_count :@size_t (cast: (@size_t) c.lm_program_row_count)
             at := NativeRowsCall\row_of\find(entry program program_count[0])
             if: at < program_count[0]
-                return: program + at * 3U
+                return: program + at * 4U
             return: 0
     ---
     through:
@@ -103,6 +113,7 @@ NativeRowsCall:
         actuals :@@
         result :@
         failure :@
+        graph :@
         return: int
         call:
             row :@@ NativeRowsCall\cells_of\find(entry)
@@ -113,10 +124,10 @@ NativeRowsCall:
             thunks :@@ (cast: (@@) c.lm_program_thunks)
             kernel :@@ (cast: (@@) c.lm_native_rows)
             kernel_count :@size_t (cast: (@size_t) c.lm_native_row_count)
-            if: row >= kernel && row < kernel + kernel_count[0] * 3U
+            if: row >= kernel && row < kernel + kernel_count[0] * 4U
                 thunks := (cast: (@@) c.lm_native_thunks)
             thunk :@Thunk (cast: (@Thunk) thunks[shape])
-            return: thunk(actuals result failure entry)
+            return: thunk(actuals result failure entry graph)
     ---
     NoArgs :: @(NativeRowsCall\no_args)
     PointerArgs :: @(NativeRowsCall\pointer_args)
@@ -143,6 +154,25 @@ NativeRowsCall:
             return: 5
         if: NativeRowsCall\seven\run(1 2 3 4 5 6 7) != 28
             return: 6
+        if: NativeRowsCall\reads\run(5) != 12
+            return: 7
+        # the address of a method that reads the graph is not taken in a program, so its row is found by its path (which a program's module begins with its
+        # own word since join168: the end of the path is asked)
+        program :@@ (cast: (@@) c.lm_program_rows)
+        program_count :@size_t (cast: (@size_t) c.lm_program_row_count)
+        readsRow :@@ 0
+        row_at :size_t 0U
+        while: row_at < program_count[0]
+            path :@char (cast: (@char) program[row_at * 4U + 2U])
+            if: c.strstr(path "NativeRowsCall\\reads\\run") != 0
+                readsRow := program + row_at * 4U
+            row_at := row_at + 1U
+        if: readsRow = 0
+            return: 15
+        if: (cast: (uint) (cast: (size_t) readsRow[3])) != 1U
+            return: 16
+        readsEntry :@ 0
+        readsEntry := readsRow[0]
         # a method's address is taken into a pointer of its signature; that is the C function that its row names
         noCall :@NoArgs @(NativeRowsCall\no_args\run)
         pointerCall :@PointerArgs @(NativeRowsCall\pointer_args\run)
@@ -166,8 +196,8 @@ NativeRowsCall:
         found :@@ NativeRowsCall\cells_of\find(sevenEntry)
         if: found = 0
             return: 13
-        # the path of a row is the method's, as the translator knows it: a module of the program stands behind `lm_program__`, one of the kernel bare
-        if: c.strcmp((cast: (@char) found[2]) "lm_program__NativeRowsCall\\seven\\run") != 0
+        # the path of a row is the method's, as the translator knows it
+        if: c.strstr((cast: (@char) found[2]) "NativeRowsCall\\seven\\run") = 0
             return: 14
         actualCells :[7]@
         resultCell :[1]@
@@ -181,18 +211,18 @@ NativeRowsCall:
         doubled :double 0.0
         actualCells[0] := (cast: (@) @half)
         actualCells[1] := (cast: (@) @count_two)
-        if: NativeRowsCall\through\call(doubleEntry actualTable (cast: (@) @doubled) failurePlace) != 0
+        if: NativeRowsCall\through\call(doubleEntry actualTable (cast: (@) @doubled) failurePlace 0) != 0
             return: 24
         if: doubled != 3.5
             return: 34
         dthrough :decimal
         c.memset((cast: (@) @dthrough) 0 16U)
         actualCells[0] := (cast: (@) @dvalue)
-        if: NativeRowsCall\through\call(decimalEntry actualTable (cast: (@) @dthrough) failurePlace) != 0
+        if: NativeRowsCall\through\call(decimalEntry actualTable (cast: (@) @dthrough) failurePlace 0) != 0
             return: 25
         if: c.memcmp((cast: (@) @dthrough) (cast: (@) @dvalue) 16U) != 0
             return: 35
-        status :int NativeRowsCall\through\call(noEntry actualTable resultPlace failurePlace)
+        status :int NativeRowsCall\through\call(noEntry actualTable resultPlace failurePlace 0)
         if: status != 0
             return: 21
         if: (cast: (int) (cast: (size_t) resultCell[0])) != 11
@@ -201,7 +231,7 @@ NativeRowsCall:
         pointerCellQ :@ (cast: (@) q)
         actualCells[0] := (cast: (@) @pointerCellP)
         actualCells[1] := (cast: (@) @pointerCellQ)
-        status := NativeRowsCall\through\call(pointerEntry actualTable resultPlace failurePlace)
+        status := NativeRowsCall\through\call(pointerEntry actualTable resultPlace failurePlace 0)
         if: status != 0
             return: 22
         if: (cast: (int) (cast: (size_t) resultCell[0])) != 42
@@ -220,10 +250,19 @@ NativeRowsCall:
         actualCells[4] := (cast: (@) @five)
         actualCells[5] := (cast: (@) @six)
         actualCells[6] := (cast: (@) @seven_arg)
-        status := NativeRowsCall\through\call(sevenEntry actualTable resultPlace failurePlace)
+        status := NativeRowsCall\through\call(sevenEntry actualTable resultPlace failurePlace 0)
         if: status != 0
             return: 23
         if: (cast: (int) (cast: (size_t) resultCell[0])) != 28
             return: 33
+        add_one :int 5
+        sum_place :int 0
+        readCells :[1]@
+        readCells[0] := (cast: (@) @add_one)
+        readTable :@@ @readCells[0]
+        if: NativeRowsCall\through\call(readsEntry readTable (cast: (@) @sum_place) failurePlace (cast: (@) c.lm0_graph)) != 0
+            return: 26
+        if: sum_place != 12
+            return: 36
         return: 0
 end: NativeRowsCall

@@ -387,7 +387,7 @@ immutable:
                 if: Walk\state_slot_text_to_int\named_path(state 0 out) != 0
                     return: 2
                 LowerOut\text_word_to_int\add(out "(thread, (cast: (@) @point)) != 0\n                turns := 0\n            else:\n                if: c.setjmp((cast: (@) @point)) = 0\n                    answer := ")
-                r0 :@char L1CName\name(path := "R0\\R0\\R0", path_count := 8U)
+                r0 :@char L1CName\name(0, 0U, 0U, "R0\\R0\\R0", 8U)
                 if: r0 = 0
                     return: 2
                 LowerOut\text_word_to_int\add(out r0)
@@ -758,7 +758,7 @@ immutable:
                             return: 1
                         if: Walk\state_group_text_to_int\chain(state group named) != 0 || LowerOut\text_char_to_int\put(named '\\') != 0 || Walk\state_node_text_to_int\written(state node named) != 0
                             return: 1
-                        c_name :@char L1CName\name(path := named\bytes, path_count := named\used)
+                        c_name :@char L1CName\name(0, 0U, 0U, named\bytes, named\used)
                         LowerOut\text_to_int\release(named)
                         if: c_name = 0
                             return: 1
@@ -1063,7 +1063,7 @@ immutable:
                         return: 2
                     if: Walk\state_group_text_to_int\chain(state node\parent named) != 0 || LowerOut\text_char_to_int\put(named '\\') != 0 || Walk\state_node_text_to_int\written(state node named) != 0
                         return: 2
-                    c_name :@char L1CName\name(path := named\bytes, path_count := named\used)
+                    c_name :@char L1CName\name(0, 0U, 0U, named\bytes, named\used)
                     LowerOut\text_to_int\release(named)
                     if: c_name = 0 || LowerOut\text_word_to_int\add(names c_name) != 0 || LowerOut\text_char_to_int\put(names '\n') != 0
                         return: 2

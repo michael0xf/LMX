@@ -4,13 +4,15 @@ immutable:
         Body :: @(Calls\body_data)
         Host :: @(Calls\host_data)
         # THE ONE SIGNATURE BY WHICH A NATIVE METHOD IS CALLED FROM OUTSIDE ITS C (fable_pc, 23 December; agreed with mac): the places of the actuals, the place of the
-        # result, the place of a failure; it answers the method's own status. The writer of a unit makes one such thunk for each distinct C signature
+        # result, the place of a failure, the entry and the graph, which the thunk passes on where the method takes it; it answers 0. The writer of a unit makes
+        # one such thunk for each distinct C signature
         Thunk :: @(Calls\thunk_data)
         thunk_data:
             actuals :@@
             result :@
             failure :@
             entry :@
+            graph :@
             return: int
         body_data:
             arena :@KernelArena
@@ -41,20 +43,22 @@ immutable:
                     return: 0
                 return: rows + number
         ---
-        # the call of a row through the thunk of its shape, which is given the method's entry: the method's status; 1 and nothing called where there is no thunk
-        row_thunks_count_actuals_result_failure:
+        # the call of a row through the thunk of its shape, which is given the method's entry and the graph: the thunk's status; 1 and nothing called where there is
+        # no thunk, or where the row takes hidden places or declares failures (takes bits 2 and 4: not called by their rows yet)
+        row_thunks_count_actuals_result_failure_graph:
             row :@KernelNativeRow
             thunks :@@
             count :size_t
             actuals :@@
             result :@
             failure :@
+            graph :@
             return: int
             call:
-                if: row = 0 || thunks = 0 || row\shape >= count || thunks[row\shape] = 0
+                if: row = 0 || thunks = 0 || row\shape >= count || thunks[row\shape] = 0 || (row\takes & 6U) != 0U
                     return: 1
                 thunk :@Thunk (cast: (@Thunk) thunks[row\shape])
-                return: thunk(actuals result failure (row\entry))
+                return: thunk(actuals result failure (row\entry) graph)
         ---
         arena_graph_body:
             arena :@KernelArena

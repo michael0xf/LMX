@@ -36,6 +36,12 @@ immutable:
             text :@char
             line:
                 c.puts(text)
+            # a line for whoever runs the program, not part of what it writes
+            warn:
+                c.fflush(c.stdout)
+                c.fputs(text c.stderr)
+                c.fputs("\n" c.stderr)
+                c.fflush(c.stderr)
             abort:
                 c.fputs(text c.stderr)
                 c.fflush(c.NULL)

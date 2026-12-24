@@ -1,0 +1,37 @@
+include: "<stddef.h>"
+include: "<decContext.h>"
+include: "<decQuad.h>"
+include: "<string.h>"
+
+# `+ - * /` of two decimals is the library's method; with `packages: numbers` the values are known beforehand: 0.10 + 0.20 is 0.30, 1 / 3 is 34 threes
+DecimalSigns:
+    return: int
+    run:
+        set :c.decContext sys.c\zero(c.decContext)
+        c.decContextDefault(@set c.DEC_INIT_DECQUAD)
+        a :decimal
+        c.decQuadFromString((cast: (@c.decQuad) @a) "0.10" @set)
+        b :decimal
+        c.decQuadFromString((cast: (@c.decQuad) @b) "0.20" @set)
+        text :[64]char
+        s :decimal a + b
+        c.decQuadToString((cast: (@c.decQuad) @s) @text[0])
+        if: c.strcmp(@text[0] "0.30") != 0
+            return: 1
+        d :decimal b - a
+        c.decQuadToString((cast: (@c.decQuad) @d) @text[0])
+        if: c.strcmp(@text[0] "0.10") != 0
+            return: 2
+        p :decimal a * b + a
+        c.decQuadToString((cast: (@c.decQuad) @p) @text[0])
+        if: c.strcmp(@text[0] "0.1200") != 0
+            return: 3
+        one :decimal
+        c.decQuadFromString((cast: (@c.decQuad) @one) "1" @set)
+        three :decimal
+        c.decQuadFromString((cast: (@c.decQuad) @three) "3" @set)
+        q :decimal one / three
+        c.decQuadToString((cast: (@c.decQuad) @q) @text[0])
+        if: c.strcmp(@text[0] "0.3333333333333333333333333333333333") != 0
+            return: 4
+        return: 0

@@ -1,0 +1,22 @@
+include: "<stddef.h>"
+
+# A method named long stands in a group beside a method whose body declares a value of the TYPE long and calls long by its bare name: the declaration is the TYPE, the call is the name (24 December 2026)
+TypeMethodCast:
+    import: @layout
+    give:
+        n :int
+        return: int
+        long:
+            return: n + 1
+        widen:
+            wide :long n
+            return: cast: (int) (wide + long(n))
+    ---
+    return: int
+    run:
+        if: give\widen(n := 5) != 11
+            return: 1
+        if: give\long(n := 1) != 2
+            return: 2
+        Platform\text\line("type method cast: PASS")
+        return: 0

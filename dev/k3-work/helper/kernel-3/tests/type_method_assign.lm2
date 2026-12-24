@@ -1,0 +1,18 @@
+include: "<stddef.h>"
+
+# A method named long whose body is an assignment and then a return: the return: is a statement, so the frame is the method though an assignment stands beside it (24 December 2026)
+TypeMethodAssign:
+    import: @layout
+    give:
+        n :int
+        return: int
+        long:
+            x := n + 1
+            return: x
+    ---
+    return: int
+    run:
+        if: give\long(n := 1) != 2
+            return: 1
+        Platform\text\line("type method assign: PASS")
+        return: 0

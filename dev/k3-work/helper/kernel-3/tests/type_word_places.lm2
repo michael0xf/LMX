@@ -3,7 +3,7 @@ include: "<stddef.h>"
 # Names of a program that are words of C which L1 reads as TYPEs (decision of 24 December 2026, html/LMX_grammar :146: a name restriction applies only where
 # the name prevents compilation, and the C name is the translator's): `long` is an input of a method, `signed` a local of the program, `short` a local
 # Array read by index and the name of an input of another group (named actual). Each prints its own line through Platform\text\line.
-TypeWordNames:
+TypeWordPlaces:
     import: @layout
     ask:
         long :int
@@ -30,5 +30,5 @@ TypeWordNames:
             return: 3
         if: dub\value(short := 2) != 4
             return: 4
-        Platform\text\line("type word names: PASS")
+        Platform\text\line("type word places: PASS")
         return: 0

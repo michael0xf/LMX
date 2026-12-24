@@ -1,0 +1,29 @@
+include: "<stddef.h>"
+
+# A block of the TYPE long that declares names stays a block beside a method named long: a bare name declares a local, a name with a value declares a local (24 December 2026)
+TypeBlockBeside:
+    import: @layout
+    give:
+        n :int
+        return: int
+        long:
+            return: n + 1
+        pick:
+            long: a b
+            a := 7
+            b := 8
+            return: cast: (int) (a + b)
+        sum:
+            long: c := 7, d := 8
+            return: cast: (int) (c + d)
+    ---
+    return: int
+    run:
+        if: give\long(n := 1) != 2
+            return: 1
+        if: give\pick(n := 1) != 15
+            return: 2
+        if: give\sum(n := 1) != 15
+            return: 3
+        Platform\text\line("type block beside method: PASS")
+        return: 0

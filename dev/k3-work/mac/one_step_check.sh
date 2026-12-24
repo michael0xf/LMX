@@ -12,8 +12,9 @@ OUT=$(cd "$OUT" && pwd)
 fail() { echo "one_step_check: FAIL $1"; exit 1; }
 cc() { "$TCC" -pthread -D_GNU_SOURCE "$@"; }
 
-cp seed/linux/lmx.c "$OUT/seed/seed.c" && cp seed/linux/lmx.lmx "$OUT/seed/lmx.lmx" || exit 2
-cc -o "$OUT/seed/lmx" "$OUT/seed/seed.c" || fail "the seed is not built"
+# both files stand beside the binary under its name: the C tells the tool its own kernel, the writer of what it prints
+cp seed/linux/lmx.c "$OUT/seed/lmx.c" && cp seed/linux/lmx.lmx "$OUT/seed/lmx.lmx" || exit 2
+cc -o "$OUT/seed/lmx" "$OUT/seed/lmx.c" || fail "the seed is not built"
 cp -R lmx-dev/kernel-3/. "$OUT/sources/" || exit 2
 [ -z "${EXTRA:-}" ] || cp -R "$EXTRA/." "$OUT/sources/" || exit 2
 OLD='lm_native_thunk (actuals :@@; result :@; failure :@; entry :@; graph :@) int'

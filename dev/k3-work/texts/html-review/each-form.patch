@@ -4,7 +4,7 @@
  
  An iterator produces an element with `yield` and completes through declared `throw: Stop`. `None` may be a genuine element. Other declared failures propagate normally. A reference such as `words` and an explicit empty call `words()` have different roles.
 +
-+The head line of `each` declares the element in a round group, as `for` declares its variable, and then names the source. The body stands under it:
++The first field of `each` declares the element, as the first field of `for` declares its variable; the second names the source. The body follows them:
 +
 +```lmx
 +Total:
@@ -17,7 +17,7 @@
 +        return: total
 +```
 +
-+`Total\run()` returns **15**.
++`Total\run()` returns **15**. The round group only bounds the first field on one line; the same fields written each on a line of its own are the same loop.
  
  A transfer selects a **region** and one of two **actions** — finish or restart. The whole loop and the body of one iteration are distinct regions. To repeat a particular part of the work, enclose it in a [`retryable` block](#suspension).
 --- a/html/LMX_semantics.ru.md
@@ -26,7 +26,7 @@
  
  Итератор выдаёт элемент через `yield` и завершает последовательность объявленным `throw: Stop`. `None` может быть полноценным элементом. Другие объявленные отказы распространяются обычным образом. Ссылка `words` и явный вызов без аргументов `words()` имеют разные роли.
 +
-+В первой строке `each` элемент объявляют в круглой группе, как `for` объявляет свою переменную, а за ним называют источник. Тело стоит под этой строкой:
++Первое поле `each` объявляет элемент, как первое поле `for` объявляет свою переменную; второе называет источник. За ними идёт тело:
 +
 +```lmx
 +Total:
@@ -39,6 +39,6 @@
 +        return: total
 +```
 +
-+`Total\run()` возвращает **15**.
++`Total\run()` возвращает **15**. Круглая группа лишь ограничивает первое поле в одной строке; те же поля, записанные каждое на своей строке, дают тот же цикл.
  
  Переход задаёт **область** и одно из двух **действий** — завершить её выполнение или начать заново. Важно различать весь цикл и тело одной итерации. Для повторения отдельной части работы служит [блок `retryable`](#suspension).

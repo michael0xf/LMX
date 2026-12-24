@@ -1,0 +1,2 @@
+# case	test file	entry	expected exit	note
+interpreter_live	interpreter_live.lm2	InterpreterLive\run	0	a method of the live graph with two actuals, by its machine code: its answer has no word of a TYPE before it (seen under guarded memory)

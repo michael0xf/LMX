@@ -1,0 +1,2 @@
+# case	test file	entry	expected exit	note
+interpreter_standing	interpreter_standing.lm2	InterpreterStanding\run	0	the arena of a run of the interpreter is not collected under it

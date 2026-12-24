@@ -1,0 +1,2 @@
+tally_shared_negative	FAIL exit 2, expected 0
+tally_three_ways	PASS

@@ -1,0 +1,65 @@
+# FIFTH'S BIT 2, A METHOD THAT WRITES A PLACE OF ITS OWN STRUCTURE, CALLED THREE WAYS: (a) directly on the maker's own Tally, (b) by a letter
+# to the root's own graph (the same Tally, from zero again), (c) by a letter to a Thread made of Tally (its own Tally). Each answer is 3; the
+# maker's n stays 3 after (c). Entry TallyGo\turn, exit 0 (9 when the answers do not come in 400 turns).
+Tally:
+    n :int 0
+    add:
+        by :int
+        return: int
+        to:
+            Tally\n := Tally\n + by
+            return: Tally\n
+TallySeen:
+    direct_value :int 0
+    byroot_value :int 0
+    bymade_value :int 0
+    byroot_count :int 0
+    bymade_count :int 0
+    byroot:
+        value :int
+        accept:
+            TallySeen\byroot_value := value
+            TallySeen\byroot_count := TallySeen\byroot_count + 1
+    bymade:
+        value :int
+        accept:
+            TallySeen\bymade_value := value
+            TallySeen\bymade_count := TallySeen\bymade_count + 1
+TallyGo:
+    import: @layout
+    turns :int 0
+    direct :int 0
+    made :@ 0
+    return: int
+    turn:
+        TallyGo\turns := TallyGo\turns + 1
+        me :@KernelLmx Thread\ref_lmx\current()
+        if: TallyGo\turns > 400
+            return: 9
+        if: TallyGo\turns = 1
+            # (a) a direct call on the maker's own Tally
+            Tally\n := 0
+            TallyGo\direct := Tally\add\to(3)
+            # (b) a letter to the root's own graph: the same Tally, from zero again
+            Tally\n := 0
+            post:
+                ask:
+                    me\Tally\add\to(3)
+                answer:
+                    TallySeen\byroot\accept
+            # (c) a letter to a made Thread: its own Tally; the maker's n stays what (b) left it
+            TallyGo\made := sys.thread(@Tally)
+            asked :@ TallyGo\made
+            post:
+                ask:
+                    asked\add\to(3)
+                answer:
+                    TallySeen\bymade\accept
+        if: TallySeen\byroot_count = 0 || TallySeen\bymade_count = 0
+            sys.endturn()
+        if: TallyGo\direct != 3 || TallySeen\byroot_value != 3 || TallySeen\bymade_value != 3
+            return: 2
+        if: Tally\n != 3
+            return: 3
+        return: 0
+end: TallyGo

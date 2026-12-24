@@ -53,3 +53,21 @@ barrier). Not tried: the decision is for the owner of the Windows build.
 
 Objects, programs and databases were made in the temporary folders (WSL `/tmp/k3-haiku-sqlite-090622`, Windows scratch
 `sqlite/win-090622`), not in git. Raw logs are there.
+
+## The package wrapper of mac-opus (`texts/sqlite/lmx_sqlite3.c`, origin/main 226d63fe6), commands without switches
+
+Commands as asked: `tcc -I third_party/lmx_c99_compact/vendor/sqlite3 -c -o w.o lmx_sqlite3.c`, `tcc ... -o try try.c w.o`, `try t.db`. The
+compiler is TinyCC 0.9.27 of the acceptance: the Linux build with its `-B` library path (the jammy build needs it), the win32 build with
+its `rt` and `include-tcc` paths (both are the compiler's own settings, not switches of SQLite). Wrapper and program are copies of the
+origin/main files in scratch; `sqlite3.c` is the repository's, unchanged.
+
+| machine | compile | max RSS | w.o | link | program | run | output |
+| --- | ---: | ---: | ---: | --- | ---: | --- | --- |
+| Linux x86_64 (WSL) | 1.69 s | 18.0 MiB | 1 991 092 B | `-lm` needed (without it: `undefined symbol 'fabs'`) | 1 405 664 B | exit 0, 0.04 s, 3.4 MiB | `threadsafe=2`, two rows |
+| Windows x86_64 (cross from WSL) | 2.16 s | 20.7 MiB | 2 181 144 B | no `-lm` needed | 1 398 272 B | exit 0 on Windows; three runs: wall 0.10–0.11 s, CPU 0–0.031 s, sampled peak working set 4.6 MiB | `threadsafe=2`, two rows |
+
+- The Windows program was run on this machine, in its scratch folder, with its database beside it (`t.db`, 8 192 bytes). The requests of
+  the coordination log: one start and one end line in `scratchpad/bisect/coord-log.md`, the free memory above 1 536 MiB, the machine lock free.
+- The expected output of mac-opus (`threadsafe=2`, two rows, exit 0) holds on both machines.
+- Linux `-lm`: only `fabs` is missing; `-lpthread` is not needed for the link on this glibc (`-lm` alone links).
+- The earlier attempts with the header shim (`shim/`) are superseded by this wrapper, which needs no shim.

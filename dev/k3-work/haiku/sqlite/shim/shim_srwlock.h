@@ -1,16 +1,12 @@
-/* shim_srwlock.h — haiku, 24 December 2026: the Slim reader/writer lock names that TinyCC 0.9.27's win32 headers lack, as the Windows SDK
-   declares them (winnt.h, winbase.h). For the test only: sqlite3.c is not changed; wrap.c includes this file and then sqlite3.c. */
-#ifndef HAIKU_SRWLOCK_SHIM_H
-#define HAIKU_SRWLOCK_SHIM_H
+/* shim_srwlock.h — haiku, 24 December 2026: what TinyCC 0.9.27's win32 headers lack for SQLite 3.54.1 on Windows, as the Windows SDK has it.
+   The system functions come from the .def files that `tcc -impdef` writes from kernel32.dll and rpcrt4.dll (dev/k3-work/haiku/sqlite/win/),
+   linked as inputs. The full fence is the one LMX uses on Windows: a locked instruction, InterlockedExchange (kernel/memory.lm2:591).
+   sqlite3.c is not changed: wrap.c includes this file and then sqlite3.c. */
+#ifndef HAIKU_SQLITE_WIN_SHIM_H
+#define HAIKU_SQLITE_WIN_SHIM_H
 #include <windows.h>
-#ifndef _RTL_SRWLOCK_DEFINED
-#define _RTL_SRWLOCK_DEFINED
-typedef struct _RTL_SRWLOCK { PVOID Ptr; } RTL_SRWLOCK, *PRTL_SRWLOCK;
-typedef RTL_SRWLOCK SRWLOCK, *PSRWLOCK;
-#endif
-#ifdef __cplusplus
-extern "C" {
-#endif
+typedef struct { void *Ptr; } SRWLOCK;
+typedef SRWLOCK *PSRWLOCK;
 void WINAPI InitializeSRWLock(PSRWLOCK SRWLock);
 void WINAPI AcquireSRWLockExclusive(PSRWLOCK SRWLock);
 BOOLEAN WINAPI TryAcquireSRWLockExclusive(PSRWLOCK SRWLock);
@@ -18,7 +14,5 @@ void WINAPI ReleaseSRWLockExclusive(PSRWLOCK SRWLock);
 ULONGLONG WINAPI GetTickCount64(void);
 int __stdcall UuidCreate(void *Uuid);
 int __stdcall UuidCreateSequential(void *Uuid);
-#ifdef __cplusplus
-}
-#endif
+VOID __faststorefence(VOID) { LONG v = 0; InterlockedExchange(&v, 0); }
 #endif

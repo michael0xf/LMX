@@ -1,0 +1,22 @@
+file	line	where	groups	method	name	type	initializer	address_names_a_group	init_text
+parser_service.lm2	9	DATA	ParserServiceCheck	immutable	import	@layout	none		
+parser_service.lm2	12	CODE	ParserServiceCheck	immutable\bindings	asking	@Host	address	yes	@(ParserServiceCheck\lexical\asking)
+parser_service.lm2	15	CODE	ParserServiceCheck	immutable\run	launch	@KernelLmx	other		Executor\opener_chunk_size_turn_limit_close_limit\open(Thread\item_to_ref_Kernel
+parser_service.lm2	18	CODE	ParserServiceCheck	immutable\run	fields	@ExecutorFields	other		Executor\item_to_ref_ExecutorFields\fields(launch)
+parser_service.lm2	19	CODE	ParserServiceCheck	immutable\run	arena	@KernelArena	other		(cast: (@KernelArena) (fields\arena)@)
+parser_service.lm2	20	CODE	ParserServiceCheck	immutable\run	item	@KernelLmx	other		(cast: (@KernelLmx) (fields\thread)@)
+parser_service.lm2	21	CODE	ParserServiceCheck	immutable\run	roots	@KernelRootFields	other		(cast: (@KernelRootFields) arena\root\storage)
+parser_service.lm2	22	CODE	ParserServiceCheck	immutable\run	service	@KernelLmx	other		(cast: (@KernelLmx) (roots\parser)@)
+parser_service.lm2	40	CODE	ParserServiceCheck	immutable\lexical	lexical	@KernelLmx	none		
+parser_service.lm2	43	CODE	ParserServiceCheck	immutable\lexical\asking	item	@KernelLmx	other		Thread\ref_lmx\current()
+parser_service.lm2	44	CODE	ParserServiceCheck	immutable\lexical\asking	arena	@KernelArena	other		Thread\item_to_ref_KernelArena\arena(item)
+parser_service.lm2	52	CODE	ParserServiceCheck	immutable\lexical\asking	graph	@KernelLmx	other		sys.fromLmx(arena (cast: (@KernelLmx) Literal\arena_bytes_count\text(arena, sour
+parser_service.lm2	55	CODE	ParserServiceCheck	immutable\lexical\asking	slots	@@	other		(cast: (@@) graph\storage)
+parser_service.lm2	64	CODE	ParserServiceCheck	immutable\lexical\asking	fields	@ThreadFields	other		Thread\item_to_ref_ThreadFields\fields(item)
+parser_service.lm2	69	CODE	ParserServiceCheck	immutable\arena_source	arena	@KernelArena	none		
+parser_service.lm2	70	CODE	ParserServiceCheck	immutable\arena_source	source	@char	none		
+parser_service.lm2	75	CODE	ParserServiceCheck	immutable\arena_source\same	served	@KernelLmx	other		sys.fromLmx(arena (cast: (@KernelLmx) Literal\arena_bytes_count\text(arena sourc
+parser_service.lm2	76	CODE	ParserServiceCheck	immutable\arena_source\same	document	@P0Document	other		Reader\arena_source_count\read(arena source count)
+parser_service.lm2	94	CODE	ParserServiceCheck	immutable\arena_source\refused	reply	@KernelLmx	other		ParserService\arena_text_count\asked(arena source count)
+parser_service.lm2	95	CODE	ParserServiceCheck	immutable\arena_source\refused	document	@P0Document	other		Reader\arena_source_count\read(arena source count)
+parser_service.lm2	98	CODE	ParserServiceCheck	immutable\arena_source\refused	slots	@@	other		(cast: (@@) reply\storage)

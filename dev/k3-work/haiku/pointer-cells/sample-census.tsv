@@ -1,0 +1,8 @@
+file	line	where	groups	method	name	type	initializer	address_names_a_group	init_text
+sample-census.lm2	3	DATA	Outer		link	@Model	zero		0
+sample-census.lm2	4	DATA	Outer		holder	@Calls	zero		0U
+sample-census.lm2	5	DATA	Outer		target	@Thing	address	yes	@(Outer\calc)
+sample-census.lm2	6	DATA	Outer		other	@char	none		
+sample-census.lm2	8	CODE	Outer	calc	local	@int	zero		0
+sample-census.lm2	9	CODE	Outer	calc	ptr	@@	address	yes	@(Outer)
+sample-census.lm2	13	DATA	Outer\Inner		cell	@Inner	zero		0

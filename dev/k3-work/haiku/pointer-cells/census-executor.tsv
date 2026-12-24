@@ -1,0 +1,87 @@
+file	line	where	groups	method	name	type	initializer	address_names_a_group	init_text
+executor.lm2	5	DATA	ExecutorCheck	immutable	import	@layout	none		
+executor.lm2	9	CODE	ExecutorCheck	immutable\bindings	awaited	@Host	address	yes	@(ExecutorCheck\lexical\awaited)
+executor.lm2	10	CODE	ExecutorCheck	immutable\bindings	refusing	@Body	address	yes	@(ExecutorCheck\arena_lexical_result\refusing)
+executor.lm2	12	CODE	ExecutorCheck	immutable\lexical	lexical	@KernelLmx	none		
+executor.lm2	16	CODE	ExecutorCheck	immutable\lexical\awaited	item	@KernelLmx	other		Thread\ref_lmx\current()
+executor.lm2	17	CODE	ExecutorCheck	immutable\lexical\awaited	fields	@ThreadFields	other		Thread\item_to_ref_ThreadFields\fields(item)
+executor.lm2	18	CODE	ExecutorCheck	immutable\lexical\awaited	slot	@ScheduleFields	other		Schedule\item_to_ref_ScheduleFields\fields(Thread\item_to_ref_lmx\schedule(item)
+executor.lm2	26	CODE	ExecutorCheck	immutable\arena_lexical_result	arena	@KernelArena	none		
+executor.lm2	27	CODE	ExecutorCheck	immutable\arena_lexical_result	lexical	@KernelLmx	none		
+executor.lm2	28	CODE	ExecutorCheck	immutable\arena_lexical_result	result	@int	none		
+executor.lm2	34	DATA	ExecutorCheck\R0	immutable	launch	@KernelLmx	other		Executor\opener_chunk_size_turn_limit_close_limit\open(Thread\item_to_ref_Kernel
+executor.lm2	37	DATA	ExecutorCheck\R0	immutable	fields	@ExecutorFields	other		Executor\item_to_ref_ExecutorFields\fields(launch)
+executor.lm2	46	DATA	ExecutorCheck\R0	immutable	slot	@ScheduleFields	other		Schedule\item_to_ref_ScheduleFields\fields(Thread\item_to_ref_lmx\schedule(item)
+executor.lm2	58	DATA	ExecutorCheck\R0	immutable	roots	@KernelRootFields	other		(cast: (@KernelRootFields) arena\root\storage)
+executor.lm2	62	DATA	ExecutorCheck\R0	immutable	service	@KernelLmx	other		Thread\item_to_ref_lmx\service(parent)
+executor.lm2	65	DATA	ExecutorCheck\R0	immutable	result	@@	other		RuntimeRecords\arena_value_to_ref_ref\make(arena 0)
+executor.lm2	66	DATA	ExecutorCheck\R0	immutable	token	@KernelLmx	other		ExecutionRoots\arena_value\retain(arena, (cast: (@byte) result))
+executor.lm2	69	DATA	ExecutorCheck\R0	immutable	child_arena	@KernelArena	other		Message\canonical_chunk_size\open(canonical 8192U)
+executor.lm2	70	DATA	ExecutorCheck\R0	immutable	child	@KernelLmx	other		Child\parent_source_arena_child_arena_result_graph_eternal_roots_limit\reserve(i
+executor.lm2	77	DATA	ExecutorCheck\R0	immutable	child_fields	@ThreadFields	other		Thread\item_to_ref_ThreadFields\fields(child)
+executor.lm2	78	DATA	ExecutorCheck\R0	immutable	child_graph	@KernelLmx	other		(cast: (@KernelLmx) (child_fields\graph)@)
+executor.lm2	82	DATA	ExecutorCheck\R0	immutable	own	@KernelLmx	other		Thread\item_to_ref_lmx\service(item)
+executor.lm2	128	DATA	ExecutorCheck\R0	immutable	scheduler	@KernelLmx	other		Thread\item_to_ref_lmx\manager(item)
+executor.lm2	129	DATA	ExecutorCheck\R0	immutable	scheduler_fields	@ManagerFields	other		Manager\item_to_ref_ManagerFields\fields(scheduler)
+executor.lm2	142	DATA	ExecutorCheck\R0	immutable	held	@@	other		RuntimeRecords\arena_value_to_ref_ref\make(parent_arena 0)
+executor.lm2	143	DATA	ExecutorCheck\R0	immutable	held_token	@KernelLmx	other		ExecutionRoots\arena_value\retain(parent_arena, (cast: (@byte) held))
+executor.lm2	169	CODE	ExecutorCheck	immutable\tree	launch	@KernelLmx	other		Executor\opener_chunk_size_turn_limit_close_limit\open(Thread\item_to_ref_Kernel
+executor.lm2	172	CODE	ExecutorCheck	immutable\tree	fields	@ExecutorFields	other		Executor\item_to_ref_ExecutorFields\fields(launch)
+executor.lm2	176	CODE	ExecutorCheck	immutable\tree	item	@KernelLmx	other		(cast: (@KernelLmx) (fields\thread)@)
+executor.lm2	177	CODE	ExecutorCheck	immutable\tree	root	@ThreadFields	other		Thread\item_to_ref_ThreadFields\fields(item)
+executor.lm2	178	CODE	ExecutorCheck	immutable\tree	graph	@KernelLmx	other		(cast: (@KernelLmx) (root\graph)@)
+executor.lm2	179	CODE	ExecutorCheck	immutable\tree	slot	@ScheduleFields	other		Schedule\item_to_ref_ScheduleFields\fields(Thread\item_to_ref_lmx\schedule(item)
+executor.lm2	181	CODE	ExecutorCheck	immutable\tree	child_arena	@KernelArena	other		Message\canonical_chunk_size\open(canonical 8192U)
+executor.lm2	184	CODE	ExecutorCheck	immutable\tree	child	@KernelLmx	other		Child\parent_source_arena_child_arena_result_graph_eternal_roots_limit\reserve(i
+executor.lm2	187	CODE	ExecutorCheck	immutable\tree	child_fields	@ThreadFields	other		Thread\item_to_ref_ThreadFields\fields(child)
+executor.lm2	188	CODE	ExecutorCheck	immutable\tree	child_graph	@KernelLmx	other		(cast: (@KernelLmx) (child_fields\graph)@)
+executor.lm2	189	CODE	ExecutorCheck	immutable\tree	grand_arena	@KernelArena	other		Message\canonical_chunk_size\open(canonical 8192U)
+executor.lm2	190	CODE	ExecutorCheck	immutable\tree	grand_result	@@	other		RuntimeRecords\arena_value_to_ref_ref\make(child_arena 0)
+executor.lm2	193	CODE	ExecutorCheck	immutable\tree	grandchild	@KernelLmx	other		Child\parent_source_arena_child_arena_result_graph_eternal_roots_limit\reserve(c
+executor.lm2	199	CODE	ExecutorCheck	immutable\tree	grand_fields	@ThreadFields	other		Thread\item_to_ref_ThreadFields\fields(grandchild)
+executor.lm2	219	CODE	ExecutorCheck	immutable\orphaned	launch	@KernelLmx	other		Executor\opener_chunk_size_turn_limit_close_limit\open(Thread\item_to_ref_Kernel
+executor.lm2	222	CODE	ExecutorCheck	immutable\orphaned	fields	@ExecutorFields	other		Executor\item_to_ref_ExecutorFields\fields(launch)
+executor.lm2	226	CODE	ExecutorCheck	immutable\orphaned	item	@KernelLmx	other		(cast: (@KernelLmx) (fields\thread)@)
+executor.lm2	227	CODE	ExecutorCheck	immutable\orphaned	root	@ThreadFields	other		Thread\item_to_ref_ThreadFields\fields(item)
+executor.lm2	228	CODE	ExecutorCheck	immutable\orphaned	graph	@KernelLmx	other		(cast: (@KernelLmx) (root\graph)@)
+executor.lm2	229	CODE	ExecutorCheck	immutable\orphaned	slot	@ScheduleFields	other		Schedule\item_to_ref_ScheduleFields\fields(Thread\item_to_ref_lmx\schedule(item)
+executor.lm2	241	CODE	ExecutorCheck	immutable\orphaned	previous_fields	@ThreadFields	other		Thread\item_to_ref_ThreadFields\fields(previous)
+executor.lm2	242	CODE	ExecutorCheck	immutable\orphaned	previous_graph	@KernelLmx	other		(cast: (@KernelLmx) (previous_fields\graph)@)
+executor.lm2	243	CODE	ExecutorCheck	immutable\orphaned	orphan_arena	@KernelArena	other		Message\canonical_chunk_size\open(canonical 8192U)
+executor.lm2	246	CODE	ExecutorCheck	immutable\orphaned	orphan	@KernelLmx	other		Child\parent_source_arena_child_arena_result_graph_eternal_roots_limit\reserve(p
+executor.lm2	249	CODE	ExecutorCheck	immutable\orphaned	ledger	@KernelLmx	other		Orphan\arena_owner\create(owner_arena owner)
+executor.lm2	254	CODE	ExecutorCheck	immutable\orphaned	orphan_fields	@ThreadFields	other		Thread\item_to_ref_ThreadFields\fields(orphan)
+executor.lm2	272	CODE	ExecutorCheck	immutable\orphaned	two_arena	@KernelArena	other		Message\canonical_chunk_size\open(canonical 8192U)
+executor.lm2	273	CODE	ExecutorCheck	immutable\orphaned	orphan_two	@KernelLmx	other		Child\parent_source_arena_child_arena_result_graph_eternal_roots_limit\reserve(p
+executor.lm2	276	CODE	ExecutorCheck	immutable\orphaned	two_fields	@ThreadFields	other		Thread\item_to_ref_ThreadFields\fields(orphan_two)
+executor.lm2	277	CODE	ExecutorCheck	immutable\orphaned	two_graph	@KernelLmx	other		(cast: (@KernelLmx) (two_fields\graph)@)
+executor.lm2	278	CODE	ExecutorCheck	immutable\orphaned	grand_arena	@KernelArena	other		Message\canonical_chunk_size\open(canonical 8192U)
+executor.lm2	281	CODE	ExecutorCheck	immutable\orphaned	grand	@KernelLmx	other		Child\parent_source_arena_child_arena_result_graph_eternal_roots_limit\reserve(o
+executor.lm2	312	CODE	ExecutorCheck	immutable\unanswered	launch	@KernelLmx	other		Executor\opener_chunk_size_turn_limit_close_limit\open(Thread\item_to_ref_Kernel
+executor.lm2	315	CODE	ExecutorCheck	immutable\unanswered	fields	@ExecutorFields	other		Executor\item_to_ref_ExecutorFields\fields(launch)
+executor.lm2	316	CODE	ExecutorCheck	immutable\unanswered	item	@KernelLmx	other		(cast: (@KernelLmx) (fields\thread)@)
+executor.lm2	317	CODE	ExecutorCheck	immutable\unanswered	slot	@ScheduleFields	other		Schedule\item_to_ref_ScheduleFields\fields(Thread\item_to_ref_lmx\schedule(item)
+executor.lm2	336	CODE	ExecutorCheck	immutable\driven	launch	@KernelLmx	other		Executor\opener_chunk_size_turn_limit_close_limit\open(Thread\item_to_ref_Kernel
+executor.lm2	339	CODE	ExecutorCheck	immutable\driven	fields	@ExecutorFields	other		Executor\item_to_ref_ExecutorFields\fields(launch)
+executor.lm2	340	CODE	ExecutorCheck	immutable\driven	root	@ThreadFields	other		Thread\item_to_ref_ThreadFields\fields((cast: (@KernelLmx) (fields\thread)@))
+executor.lm2	357	CODE	ExecutorCheck	immutable\refused	launch	@KernelLmx	other		Executor\opener_chunk_size_turn_limit_close_limit\open(Thread\item_to_ref_Kernel
+executor.lm2	360	CODE	ExecutorCheck	immutable\refused	fields	@ExecutorFields	other		Executor\item_to_ref_ExecutorFields\fields(launch)
+executor.lm2	361	CODE	ExecutorCheck	immutable\refused	arena	@KernelArena	other		(cast: (@KernelArena) (fields\arena)@)
+executor.lm2	362	CODE	ExecutorCheck	immutable\refused	root	@ThreadFields	other		Thread\item_to_ref_ThreadFields\fields((cast: (@KernelLmx) (fields\thread)@))
+executor.lm2	379	CODE	ExecutorCheck	immutable\renewed	launch	@KernelLmx	other		Executor\opener_chunk_size_turn_limit_close_limit\open(Thread\item_to_ref_Kernel
+executor.lm2	382	CODE	ExecutorCheck	immutable\renewed	fields	@ExecutorFields	other		Executor\item_to_ref_ExecutorFields\fields(launch)
+executor.lm2	383	CODE	ExecutorCheck	immutable\renewed	slot	@ScheduleFields	other		Schedule\item_to_ref_ScheduleFields\fields(Thread\item_to_ref_lmx\schedule((cast
+executor.lm2	414	CODE	ExecutorCheck	immutable\watchdog\run	launch	@KernelLmx	other		Executor\opener_chunk_size_turn_limit_close_limit\open(Thread\item_to_ref_Kernel
+executor.lm2	417	CODE	ExecutorCheck	immutable\watchdog\run	fields	@ExecutorFields	other		Executor\item_to_ref_ExecutorFields\fields(launch)
+executor.lm2	418	CODE	ExecutorCheck	immutable\watchdog\run	token	@KernelLmx	other		(cast: (@KernelLmx) (fields\root_token)@)
+executor.lm2	419	CODE	ExecutorCheck	immutable\watchdog\run	root	@KernelLmx	other		(cast: (@KernelLmx) (fields\thread)@)
+executor.lm2	420	CODE	ExecutorCheck	immutable\watchdog\run	parent	@KernelLmx	other		(cast: (@KernelLmx) (fields\parent)@)
+executor.lm2	421	CODE	ExecutorCheck	immutable\watchdog\run	arena	@KernelArena	other		(cast: (@KernelArena) (fields\arena)@)
+executor.lm2	433	CODE	ExecutorCheck	immutable\watchdog\run	roots	@KernelRootFields	other		(cast: (@KernelRootFields) arena\root\storage)
+executor.lm2	439	CODE	ExecutorCheck	immutable\watchdog\run	watchdog	@KernelLmx	other		(cast: (@KernelLmx) (fields\watchdog)@)
+executor.lm2	442	CODE	ExecutorCheck	immutable\watchdog\run	watch	@ProcessDeadlineFields	other		(cast: (@ProcessDeadlineFields) watchdog\storage)
+executor.lm2	447	CODE	ExecutorCheck	immutable\watchdog\run	held	@KernelLmx	other		Callback\packet_to_ref_KernelLmx\token((cast: (@KernelLmx) (watch\callback)@))
+executor.lm2	448	CODE	ExecutorCheck	immutable\watchdog\run	row	@KernelLmx	other		(cast: (@KernelLmx) (roots\execution_roots)@)
+executor.lm2	456	CODE	ExecutorCheck	immutable\watchdog\run	link	@KernelLinkFields	other		(cast: (@KernelLinkFields) row\storage)
+executor.lm2	463	CODE	ExecutorCheck	immutable\watchdog\run	live	@@	other		RuntimeRecords\arena_value_to_ref_ref\make(arena root)
+executor.lm2	464	CODE	ExecutorCheck	immutable\watchdog\run	extra	@KernelLmx	other		ExecutionRoots\arena_value\retain(arena, (cast: (@byte) live))

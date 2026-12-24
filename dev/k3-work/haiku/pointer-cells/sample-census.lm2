@@ -1,0 +1,13 @@
+Outer:
+    limit :int 50
+    link :@Model 0
+    holder :@Calls 0U
+    target :@Thing @(Outer\calc)
+    other :@char
+    calc:
+        local :@int 0
+        ptr :@@ @(Outer)
+        n :int 0
+        return: limit
+    Inner:
+        cell :@Inner 0

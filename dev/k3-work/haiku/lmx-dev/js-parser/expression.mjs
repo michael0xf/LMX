@@ -139,6 +139,10 @@ class ExpressionParser {
     return node;
   }
   unary(token) {
+    // grammar: "A separate `@` anywhere else is the type `@`": a lone `@` that ends its operand, as in sizeof(@), is that type
+    if (token.text === "@" && !attached(token, this.peek())
+        && (!this.peek() || [")", "]", ",", ";", "}"].includes(this.peek().text)))
+      return new Expr("type_form", "@", [], token);
     if (!attached(token, this.peek()))
       throw new LMXParseError("a prefix operator must adjoin its operand", token);
     const binding = token.text === "@" ? ADDRESS_BP
@@ -318,7 +322,12 @@ function regionFields(tokens, options) {
   const segments = splitTopLevel(tokens);
   if (segments.length === 1) return parseStream(tokens, options);
   if (!segments.at(-1).length) segments.pop();
-  return segments.map(segment => new Expr("group", "segment", parseStream(segment, options), segment[0]));
+  // The grouper removes single-element wrappers (semantics 6.1 and 7.6.1): a segment of one field is that field.
+  // A segment of several fields, or an empty one (a missing position, grammar 2.3), stays one anonymous Structure.
+  return segments.map(segment => {
+    const fields = parseStream(segment, options);
+    return fields.length === 1 ? fields[0] : new Expr("group", "segment", fields, segment[0]);
+  });
 }
 
 function actuals(tokens, options) {

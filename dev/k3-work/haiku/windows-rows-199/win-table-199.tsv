@@ -1,0 +1,38 @@
+# case	test file	entry	expected exit	note
+# The cases of the acceptance by the tool (dev/k3-actors/fable/BOOTSTRAP-LEAVES-20261220.md, proof 5): the 72 programs of lmx-dev/bootstrap/check_kernel_draft.py CASES, one line each.
+# expected exit: the exit the native has (0 where nothing else); abort: the native ends by abort (the driver knows its platform's number); n/a: the case cannot run under TinyCC (the driver says so and counts it apart).
+# Two folders: a case of tests/ with an entry is kernel code (built by `packages: test`, names of the kernel bare); a row `../programs/x.lm2` is a program (`program:`, the kernel's names by the dot, one file, its own root names).
+# the gates of the Reader, the fold and the walk, until 21 December translated by the bootstrap alone
+interpreter_check	interpreter_check.lm2	InterpreterCheck\run	0	the interpreter runs a method of a graph read from a text: a value of each case, and a refusal by its rule
+interpreter_random_s1	interpreter_random_s1.lm2	InterpreterRandomCheck\run	0	helper: random methods by both roads, seed 1, with its control
+interpreter_random_s2	interpreter_random_s2.lm2	InterpreterRandomCheck2\run	0	helper: random methods by both roads, seed 2, with its control
+interpreter_random_s3	interpreter_random_s3.lm2	InterpreterRandomCheck3\run	0	helper: random methods by both roads, seed 3, with its control
+sljit_int	sljit_int.lm2	SljitInt\run	0	packages: sljit; SLJIT slice 1: a method over int from the graph of its L1, three answers (C, interpreter, SLJIT)
+native_row	native_row.lm2	NativeRowCheck\run	0	the native row: five rows sorted by ordinal with gaps, find of present and absent ordinals, call by shape through the thunk that calls its entry, a failure, an empty slot and a shape out of range
+native_rows_check	native_rows_check.lm2	NativeRowsCheck\run	0	the rows of the native table bound to their methods by path at a start; a path to nothing binds nothing
+sljit_wide	sljit_wide.lm2	SljitWide\run	0	packages: sljit; SLJIT slice 2b: methods over long and pointers from the graph of their L1, C and SLJIT (and the interpreter for numbers)
+native_rows_call	native_rows_call.lm2	NativeRowsCall\run	0	the row of a method found in the printed table of the unit and called through the thunk of its shape
+post_catch	post_catch.lm2	PostCatch\turn	0	catch: of a post: a declared failure, one with no body, interpreter caught and not caught
+rows_interpreted	rows_interpreted.lm2	RowsInterpreted\run	0	the interpreter calls kernel methods by their rows
+post_several	post_several.lm2	PostSeveral\turn	0	several asks in one post, every value to every answer; by the translator and by the interpreter
+post_made_inside	post_made_inside.lm2	PostMadeInside\turn	0	sys.thread in the interpreter: a made Thread makes two of its own and asks them
+post_ends_native	post_ends_native.lm2	PostEndsNative\turn	0	the same where the method has C of its own
+interpreter_decimal	../programs/interpreter_decimal.lm2	-	0	packages: numbers; decimal in the interpreter: locals, an input, a result, the signs, a made Thread
+interpreter_decimal_refused	../programs/interpreter_decimal_refused.lm2	-	0	packages: numbers; what a decimal does not take in the interpreter is refused in words
+interpreter_decimal_no_package	../programs/interpreter_decimal_no_package.lm2	-	0	a decimal in the interpreter with no package of numbers: refused by the library, the program goes on
+interpreter_inputs	interpreter_inputs.lm2	InterpreterInputs\run	0	strings given as a pointer end with a zero at any length, an empty one has an address; inputs under const: and in @: a b are counted, named and filled
+post_native_made	post_native_made.lm2	PostNativeMade\turn	0	a letter to a made Thread: native where the method takes no graph
+interpreter_pointers	interpreter_pointers.lm2	InterpreterPointers\run	0	p[i], p + n, p - q, p += n, p++ and p < q in the interpreter; memory no arena holds is followed by the program's own text only
+interpreter_records	interpreter_records.lm2	InterpreterRecords\run	0	a field of a record of the registry of C through a pointer in the interpreter: read, written, its address, a path through it; refused to a text from outside
+interpreter_signatures	interpreter_signatures.lm2	InterpreterSignatures\run	0	a method called through a place of its signature in the interpreter, with the labels of the signature; the address of a Structure in a place @KernelLmx
+interpreter_bare	interpreter_bare.lm2	InterpreterBare\run	0	the address of a method where its TYPE is lost, in the interpreter: its machine code, or a refusal by name; the address of a Structure as it stands
+interpreter_sizes	interpreter_sizes.lm2	InterpreterSizes\run	0	sizeof of a record of the registry of C in the interpreter: 22 records against C
+interpreter_reach	interpreter_reach.lm2	InterpreterReach\run	0	a Structure of an arena that the program opened itself, in the interpreter: its own text goes there, the text of an agent does not
+interpreter_zero	interpreter_zero.lm2	InterpreterZero\run	0	a record of the registry of C as a local place, sys.c\zero(c.T), in the interpreter; a refused declaration names its TYPE
+turn_lent_ground	turn_lent_ground.lm2	TurnLentGroundCheck\run	0	a lent turn: what the runner makes on the lender's arena stands while the turn is lent (the lender takes no collection)
+interpreter_steps	interpreter_steps.lm2	InterpreterSteps\run	0	steps over records of the registry of C in the interpreter: p + n, p[i]\field, an index inside of a path, a path that begins at a cast
+array_computed	array_computed.lm2	ArrayComputed\run	0	a local Array of a computed extent: written, read, its length, returned, extent 0, one that changes between calls, from an input (:2766); two computed axes not written yet
+level_wide	level_wide.lm2	LevelWide\run	0	Fifth: a method of the interpreter with 262 blocks nested one in another, each with one local, read in the innermost block (sum 34453); refused at 250 by the interpreter on main's tree (checked 24 December: the case fails there with the words of that refusal, and passes on Fifth's tree), with the places' levels kept in a byte
+interpreter_index	interpreter_index.lm2	InterpreterIndex\run	0	an index after an expression, (cast: (@T) x)[i], parent(p) and sys.alignof(T) in the interpreter
+interpreter_heads	interpreter_heads.lm2	InterpreterHeads\run	0	a block of declarations under a pointer TYPE of any level, @@: and @@int:, and a text with braces, in the interpreter
+interpreter_sizeof	interpreter_sizeof.lm2	InterpreterSizeof\run	0	the sizeof of an expression: computed for its TYPE where nothing changes, refused in words where it calls, a path, assigns, steps, or divides by what is not a written number other than zero

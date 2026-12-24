@@ -46,8 +46,15 @@ AcceptanceRun:
                     return: 1
                 c.printf("begin %s\n" case_name)
                 c.fflush(c.NULL)
-                own :@KernelArena Arena\chunk_size\create(1048576U)
-                if: own = 0 || Types\arena_to_int\start(own) != 0
+                # the arena of the case comes from a canonical arena that holds the descriptions of TYPES (Message\chunk_size\open, as the started
+                # program does in kernel/stub.lm2): an arena that holds TYPES takes no letter, so the case arena is not made by Arena\chunk_size\create
+                described :@KernelArena Message\chunk_size\open(65536U)
+                own :@KernelArena 0
+                if: described != 0
+                    own := Message\canonical_chunk_size\open(described 1048576U)
+                if: own = 0
+                    if: described != 0
+                        Ownership\arena\release(described)
                     c.printf("NOT-RUN %s no arena for the case\n" case_name)
                 else:
                     whole :@LowerText LowerOut\to_ref_text\new()
@@ -66,6 +73,7 @@ AcceptanceRun:
                         LowerOut\text_to_int\release(whole)
                         LowerOut\text_to_int\release(index)
                         Arena\arena\release(own)
+                        Ownership\arena\release(described)
                 c.fflush(c.NULL)
                 Memory\address\free(case_name)
                 Memory\address\free(recipe_path)
@@ -117,7 +125,7 @@ AcceptanceRun:
             # the read as the tool has it (tool.lm2:689): the components, then the packages of the recipe (`packages: numbers`; 0 for a row without
             # them), then the folders (0 here), the sources, onto 0, the three outputs
             packages :@KernelLmx Recipe\arena_root\packages(arena recipe)
-            read_code :int Tool\arena_components_folder_path_whole_index_root\read(arena arena components packages 0 sources_folder program_path whole index 0 @settled @before @root_read)
+            read_code :int Tool\arena_components_folder_path_whole_index_root\read(arena arena components packages 0 sources_folder program_path whole index 0 0 @settled @before @root_read)
             if: read_code != 0
                 c.printf("NOT-RUN %s the tool's read refuses the sources: code %d\n" case_name read_code)
                 return: 0

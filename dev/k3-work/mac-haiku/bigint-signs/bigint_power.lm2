@@ -1,0 +1,76 @@
+# bigint_power.lm2 (mac-haiku, for mac-numbers, 24 December 2026): ** of bigint with an int exponent: n = 0 is 1 for every base, the book's grouping, large results.
+# Written by gen_bigint_signs.py, which computes every expected value in Python (`/` and `%` truncate toward zero, as C;
+# `**` takes an int exponent). Each check returns its own number; 0 where all pass. NOT RUN: the tool with the signs of bigint is not built yet.
+
+BigintPower:
+    return: int
+    run:
+        zero :bigint 0
+        p0 :bigint zero ** 0
+        ep0 :bigint 1
+        if: p0 != ep0
+            return: 1
+        neg5 :bigint -5
+        p1 :bigint neg5 ** 0
+        ep1 :bigint 1
+        if: p1 != ep1
+            return: 2
+        big :bigint 123456789012345678901234567890
+        p2 :bigint big ** 0
+        ep2 :bigint 1
+        if: p2 != ep2
+            return: 3
+        p3 :bigint big ** 1
+        ep3 :bigint 123456789012345678901234567890
+        if: p3 != ep3
+            return: 4
+        p4 :bigint big ** 2
+        ep4 :bigint 15241578753238836750495351562536198787501905199875019052100
+        if: p4 != ep4
+            return: 5
+        m2 :bigint -2
+        p5 :bigint m2 ** 3
+        ep5 :bigint -8
+        if: p5 != ep5
+            return: 6
+        p6 :bigint (-2) ** 4
+        ep6 :bigint 16
+        if: p6 != ep6
+            return: 7
+        p7 :bigint -2 ** 2
+        ep7 :bigint -4
+        if: p7 != ep7
+            return: 8
+        p8 :bigint 2 ** 3 ** 2
+        ep8 :bigint 512
+        if: p8 != ep8
+            return: 9
+        p9 :bigint 2 * 3 ** 2
+        ep9 :bigint 18
+        if: p9 != ep9
+            return: 10
+        two :bigint 2
+        p10 :bigint two ** 200
+        ep10 :bigint 1606938044258990275541962092341162602522202993782792835301376
+        if: p10 != ep10
+            return: 11
+        seven :bigint 7
+        p11 :bigint seven ** 50
+        ep11 :bigint 1798465042647412146620280340569649349251249
+        if: p11 != ep11
+            return: 12
+        m7 :bigint -7
+        p12 :bigint m7 ** 51
+        ep12 :bigint -12589255298531885026341962383987545444758743
+        if: p12 != ep12
+            return: 13
+        ten :bigint 10
+        p13 :bigint ten ** 40
+        ep13 :bigint 10000000000000000000000000000000000000000
+        if: p13 != ep13
+            return: 14
+        p14 :bigint (-10) ** 41
+        ep14 :bigint -100000000000000000000000000000000000000000
+        if: p14 != ep14
+            return: 15
+        return: 0

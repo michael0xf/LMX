@@ -1,0 +1,66 @@
+# bigint_unary_place.lm2 (mac-haiku, for mac-numbers, 24 December 2026): unary - and + of bigint places, -0 is 0, ++ and -- of places (a copy keeps its value when the original moves), one 0x numeral.
+# Written by gen_bigint_signs.py, which computes every expected value in Python (`/` and `%` truncate toward zero, as C;
+# `**` takes an int exponent). Each check returns its own number; 0 where all pass. NOT RUN: the tool with the signs of bigint is not built yet.
+
+BigintUnaryPlace:
+    return: int
+    run:
+        x :bigint 5
+        ex :bigint -5
+        nx :bigint -x
+        if: nx != ex
+            return: 1
+        px :bigint +x
+        if: px != x
+            return: 2
+        nn :bigint -(-x)
+        if: nn != x
+            return: 3
+        zp :bigint -0
+        zz :bigint 0
+        if: zp != zz
+            return: 4
+        nz :bigint -zz
+        if: nz != zz
+            return: 5
+        big :bigint -1180591620717411303424
+        ebig :bigint 1180591620717411303424
+        pbig :bigint -big
+        if: pbig != ebig
+            return: 6
+        cp :bigint big
+        cp++
+        ecp :bigint -1180591620717411303423
+        if: cp != ecp
+            return: 7
+        ebig2 :bigint -1180591620717411303424
+        if: big != ebig2
+            return: 8
+        cnt :bigint 10
+        before :bigint cnt++
+        e10 :bigint 10
+        if: before != e10
+            return: 9
+        e11 :bigint 11
+        if: cnt != e11
+            return: 10
+        after :bigint --cnt
+        if: after != e10
+            return: 11
+        if: cnt != e10
+            return: 12
+        ++cnt
+        if: cnt != e11
+            return: 13
+        --cnt
+        if: cnt != e10
+            return: 14
+        hx :bigint 0xFFFFFFFFFFFFFFFFFFFF
+        ehx :bigint 1208925819614629174706175
+        if: hx != ehx
+            return: 15
+        nhx :bigint -hx
+        enhx :bigint -1208925819614629174706175
+        if: nhx != enhx
+            return: 16
+        return: 0

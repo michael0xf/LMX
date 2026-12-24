@@ -1,0 +1,128 @@
+# bigint_divide.lm2 (mac-haiku, for mac-numbers, 24 December 2026): the quotient and the remainder of bigint, / and % truncating toward zero as in C, the identity of division, and /=.
+# Written by gen_bigint_signs.py, which computes every expected value in Python (`/` and `%` truncate toward zero, as C;
+# `**` takes an int exponent). Each check returns its own number; 0 where all pass. NOT RUN: the tool with the signs of bigint is not built yet.
+
+BigintDivide:
+    return: int
+    run:
+        x0 :bigint 7
+        y0 :bigint 2
+        q0 :bigint x0 / y0
+        eq0 :bigint 3
+        if: q0 != eq0
+            return: 1
+        r0 :bigint x0 % y0
+        er0 :bigint 1
+        if: r0 != er0
+            return: 2
+        if: q0 * y0 + r0 != x0
+            return: 3
+        x0 /= y0
+        if: x0 != eq0
+            return: 4
+        x1 :bigint -7
+        y1 :bigint 2
+        q1 :bigint x1 / y1
+        eq1 :bigint -3
+        if: q1 != eq1
+            return: 5
+        r1 :bigint x1 % y1
+        er1 :bigint -1
+        if: r1 != er1
+            return: 6
+        if: q1 * y1 + r1 != x1
+            return: 7
+        x1 /= y1
+        if: x1 != eq1
+            return: 8
+        x2 :bigint 7
+        y2 :bigint -2
+        q2 :bigint x2 / y2
+        eq2 :bigint -3
+        if: q2 != eq2
+            return: 9
+        r2 :bigint x2 % y2
+        er2 :bigint 1
+        if: r2 != er2
+            return: 10
+        if: q2 * y2 + r2 != x2
+            return: 11
+        x2 /= y2
+        if: x2 != eq2
+            return: 12
+        x3 :bigint -7
+        y3 :bigint -2
+        q3 :bigint x3 / y3
+        eq3 :bigint 3
+        if: q3 != eq3
+            return: 13
+        r3 :bigint x3 % y3
+        er3 :bigint -1
+        if: r3 != er3
+            return: 14
+        if: q3 * y3 + r3 != x3
+            return: 15
+        x3 /= y3
+        if: x3 != eq3
+            return: 16
+        x4 :bigint 3
+        y4 :bigint 5
+        q4 :bigint x4 / y4
+        eq4 :bigint 0
+        if: q4 != eq4
+            return: 17
+        r4 :bigint x4 % y4
+        er4 :bigint 3
+        if: r4 != er4
+            return: 18
+        if: q4 * y4 + r4 != x4
+            return: 19
+        x4 /= y4
+        if: x4 != eq4
+            return: 20
+        x5 :bigint -3
+        y5 :bigint 5
+        q5 :bigint x5 / y5
+        eq5 :bigint 0
+        if: q5 != eq5
+            return: 21
+        r5 :bigint x5 % y5
+        er5 :bigint -3
+        if: r5 != er5
+            return: 22
+        if: q5 * y5 + r5 != x5
+            return: 23
+        x5 /= y5
+        if: x5 != eq5
+            return: 24
+        x6 :bigint 1000000000000000000000000000001
+        y6 :bigint -1000000000000000
+        q6 :bigint x6 / y6
+        eq6 :bigint -1000000000000000
+        if: q6 != eq6
+            return: 25
+        r6 :bigint x6 % y6
+        er6 :bigint 1
+        if: r6 != er6
+            return: 26
+        if: q6 * y6 + r6 != x6
+            return: 27
+        x6 /= y6
+        if: x6 != eq6
+            return: 28
+        x7 :bigint -1267650600228229401496703217721
+        y7 :bigint 1125899906842624
+        q7 :bigint x7 / y7
+        eq7 :bigint -1125899906842624
+        if: q7 != eq7
+            return: 29
+        r7 :bigint x7 % y7
+        er7 :bigint -12345
+        if: r7 != er7
+            return: 30
+        if: q7 * y7 + r7 != x7
+            return: 31
+        x7 /= y7
+        if: x7 != eq7
+            return: 32
+        return: 0

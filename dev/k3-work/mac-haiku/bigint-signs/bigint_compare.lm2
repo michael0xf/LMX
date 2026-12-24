@@ -1,0 +1,120 @@
+# bigint_compare.lm2 (mac-haiku, for mac-numbers, 24 December 2026): the six comparisons of bigint over signs, lengths and equal values.
+# Written by gen_bigint_signs.py, which computes every expected value in Python (`/` and `%` truncate toward zero, as C;
+# `**` takes an int exponent). Each check returns its own number; 0 where all pass. NOT RUN: the tool with the signs of bigint is not built yet.
+
+BigintCompare:
+    return: int
+    run:
+        x0 :bigint 3
+        y0 :bigint 5
+        if: x0 >= y0
+            return: 1
+        if: x0 > y0
+            return: 2
+        if: x0 = y0
+            return: 3
+        if: x0 > y0
+            return: 4
+        if: x0 >= y0
+            return: 5
+        if: x0 = y0
+            return: 6
+        x1 :bigint 5
+        y1 :bigint 3
+        if: x1 < y1
+            return: 7
+        if: x1 <= y1
+            return: 8
+        if: x1 = y1
+            return: 9
+        if: x1 <= y1
+            return: 10
+        if: x1 < y1
+            return: 11
+        if: x1 = y1
+            return: 12
+        x2 :bigint 3
+        y2 :bigint 3
+        if: x2 < y2
+            return: 13
+        if: x2 > y2
+            return: 14
+        if: x2 != y2
+            return: 15
+        if: x2 > y2
+            return: 16
+        if: x2 < y2
+            return: 17
+        if: x2 != y2
+            return: 18
+        x3 :bigint -3
+        y3 :bigint 5
+        if: x3 >= y3
+            return: 19
+        if: x3 > y3
+            return: 20
+        if: x3 = y3
+            return: 21
+        if: x3 > y3
+            return: 22
+        if: x3 >= y3
+            return: 23
+        if: x3 = y3
+            return: 24
+        x4 :bigint -5
+        y4 :bigint -3
+        if: x4 >= y4
+            return: 25
+        if: x4 > y4
+            return: 26
+        if: x4 = y4
+            return: 27
+        if: x4 > y4
+            return: 28
+        if: x4 >= y4
+            return: 29
+        if: x4 = y4
+            return: 30
+        x5 :bigint 0
+        y5 :bigint 0
+        if: x5 < y5
+            return: 31
+        if: x5 > y5
+            return: 32
+        if: x5 != y5
+            return: 33
+        if: x5 > y5
+            return: 34
+        if: x5 < y5
+            return: 35
+        if: x5 != y5
+            return: 36
+        x6 :bigint -1000000000000000000000000000000
+        y6 :bigint 100000000000000000000000000000
+        if: x6 >= y6
+            return: 37
+        if: x6 > y6
+            return: 38
+        if: x6 = y6
+            return: 39
+        if: x6 > y6
+            return: 40
+        if: x6 >= y6
+            return: 41
+        if: x6 = y6
+            return: 42
+        x7 :bigint 1000000000000000000000000000000
+        y7 :bigint -1000000000000000000000000000000
+        if: x7 < y7
+            return: 43
+        if: x7 <= y7
+            return: 44
+        if: x7 = y7
+            return: 45
+        if: x7 <= y7
+            return: 46
+        if: x7 < y7
+            return: 47
+        if: x7 = y7
+            return: 48
+        return: 0

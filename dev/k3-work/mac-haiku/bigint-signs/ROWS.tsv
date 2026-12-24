@@ -1,0 +1,9 @@
+# name	file	entry	expected	note
+bigint_add_sub	bigint_add_sub.lm2	BigintAddSub\run	0	packages: numbers; the signs of bigint under + - and += -=, carries across the 32-bit limbs
+bigint_mul	bigint_mul.lm2	BigintMul\run	0	packages: numbers; the signs of bigint under *, zero is 0 and not -0, *=
+bigint_divide	bigint_divide.lm2	BigintDivide\run	0	packages: numbers; bigint / and % truncate toward zero as in C, the identity of division, /=
+bigint_compare	bigint_compare.lm2	BigintCompare\run	0	packages: numbers; the six comparisons of bigint over signs, lengths and equal values
+bigint_unary_place	bigint_unary_place.lm2	BigintUnaryPlace\run	0	packages: numbers; unary - and +, -0 is 0, ++ and -- of places, a copy is not changed, one 0x numeral
+bigint_int_beside	bigint_int_beside.lm2	BigintIntBeside\run	0	packages: numbers; a bigint beside an int (the int goes to bigint), op= with an int, one octal numeral
+bigint_methods	bigint_methods.lm2	BigintMethods\run	0	packages: numbers; bigint parameters and a bigint return, recursion 30 deep (30!)
+bigint_power	bigint_power.lm2	BigintPower\run	0	packages: numbers; ** with an int exponent, n = 0 gives 1, the grouping of the book

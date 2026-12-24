@@ -1422,9 +1422,6 @@ immutable:
                 arena :@KernelArena state\arena
                 into :@KernelLmx Walk\state_data_to_ref_lmx\node(state cell)
                 from :@KernelLmx Walk\state_data_to_ref_lmx\node(state cell + 1U)
-                # «Place count, shape and admission are checked before writing» (LMX_semantics #group-assign)
-                if: into != 0 && from != 0 && length(into) != length(from)
-                    return: Walk\state_rule_to_int\refuse(state "the two Structures have different numbers of fields")
                 if: into = 0 || from = 0 || Walk\state_layout_to_int\differs(state into from) != 0
                     return: Walk\state_form_to_int\note(state "a Structure assigned whole by a path")
                 duplicate :@KernelLmx Walk\state_text_text_to_ref_lmx\library(state "Arrays" "duplicate_fields_to_ref_lmx")
@@ -1842,28 +1839,9 @@ immutable:
                     if: done = 5
                         arrays[i] := 3
                         done := 0
-                    if: done = 6
-                        arrays[i] := 4
-                        done := 0
                     i := i + 1U
                 i := 0U
                 while: i < places && done = 0
-                    if: arrays[i] = 4
-                        filled_found :@KernelLmx state\found
-                        filled_wanted :@KernelLmx state\wanted
-                        filled_type :@KernelLmx 0
-                        state\wanted := Names\arena_slot\lookup(state\arena (cast: (@@) slots[i]))
-                        state\found := 0
-                        if: state\wanted != 0 && Walk\state_to_int\find(state) = 1
-                            filled_type := state\found
-                        state\wanted := filled_wanted
-                        state\found := filled_found
-                        if: filled_type = 0
-                            done := Walk\state_form_to_int\note(state "group_place_type")
-                        else:
-                            done := Walk\state_array_fill_to_int\filled(state filled_type (cast: (@@) slots[i]) (cast: (@@) slots[places + i]) base + i + 1U indent text)
-                        i := i + 1U
-                        continue
                     if: arrays[i] = 3
                         kept_found :@KernelLmx state\found
                         kept_wanted :@KernelLmx state\wanted
@@ -1941,11 +1919,7 @@ immutable:
                 place_type :@KernelLmx shown\type
                 if: Walk\state_route_into_to_int\routed_into(state place_type value) = 0
                     if: Walk\state_route_into_to_int\filling(state place_type value) != 0
-                        # a single value for an Array place is held before the first store and fills it then
-                        kept_one :int Walk\state_array_fill_to_int\held(state place_type place value serial indent text)
-                        if: kept_one != 0
-                            return: kept_one
-                        return: 6
+                        return: Walk\state_form_to_int\note(state "a value at the right of an Array fills it")
                     return: Walk\state_rule_to_int\refuse(state "the conversion table has no route from the TYPE of the value to the TYPE of the place")
                 if: Walk\arena_type_to_int\array(arena place_type) != 0 && Walk\arena_type_to_int\pointer(arena place_type) = 0
                     fields :@KernelTypeFields (cast: (@KernelTypeFields) place_type\storage)
@@ -1962,10 +1936,7 @@ immutable:
                         state\wanted := wanted
                         state\found := value_found
                         if: Walk\state_array_scalar_to_int\written(state value value_type) != 0
-                            kept_word :int Walk\state_array_fill_to_int\held(state place_type place value serial indent text)
-                            if: kept_word != 0
-                                return: kept_word
-                            return: 6
+                            return: Walk\state_form_to_int\note(state "a value at the right of an Array fills it")
                     asked :int 0
                     converted :int 0
                     # the lengths are of the DECLARED TYPEs of the two names
@@ -2111,7 +2082,7 @@ immutable:
                         kind :int Printer\arena_place\field(arena member)
                         if: kind = Printer\field\comment || kind = Printer\field\skip || Walk\state_slot_to_int\disabled(state member) != 0
                             continue
-                        label :@KernelLmx Walk\state_member_to_ref_lmx\declared(state member)
+                        label :@KernelLmx Walk\state_member_to_ref_lmx\declared(state structure k - 1U)
                         if: label = 0
                             asked :c.CellAsked sys.c\zero(c.CellAsked)
                             Graph\cell_asked\fill(arena member @asked)
@@ -3173,7 +3144,8 @@ immutable:
                 # a number as written has no TYPE of its own yet: the place that receives it gives it one (OPEN-NUMBER-1217; contextual literal conversion; beside a pointer it is an address candidate)
                 written_number :int (cast: (int) (shown\open != 0 || shown\bare != 0 || shown\integer != 0))
                 wanted :@KernelTypeFields (cast: (@KernelTypeFields) into\storage)
-                if: written_number != 0 && (Types\item_to_ref_lmx\numeric(into) != 0 || wanted\family = Types\arena_to_ref_lmx\pointer(arena))
+                # a `decimal` place takes a written number by a row of the table only (no C number is a `decimal`), and there is no row yet
+                if: written_number != 0 && Types\arena_type_to_int\decimal_cell(arena into) = 0 && (Types\item_to_ref_lmx\numeric(into) != 0 || wanted\family = Types\arena_to_ref_lmx\pointer(arena))
                     return: 1
                 # an Array has no row into a number: the rows of an address are those of a pointer (conversion_table.lm2)
                 given :@KernelTypeFields (cast: (@KernelTypeFields) from\storage)
@@ -3935,6 +3907,10 @@ immutable:
                 if: held = 0
                     state\rule := "an operand that has no TYPE gives the operation none"
                     return: 0
+                if: kind != Operations\kinds\address && Types\arena_type_to_int\decimal_cell(arena held) != 0
+                    state\rule := "no row for this sign and these TYPEs: decimal"
+                    Walk\state_form_to_int\note(state state\rule)
+                    return: 0
                 if: kind = Operations\kinds\logical
                     if: Walk\arena_type_to_int\number(arena held) = 0 && Walk\arena_type_to_int\pointer(arena held) = 0
                         state\rule := "the operand of ! has a scalar TYPE (C99 6.5.3.3)"
@@ -3965,6 +3941,10 @@ immutable:
                 if: kind = Operations\kinds\address
                     state\rule := "a dereference is what the pointer points to"
                     return: Walk\arena_type_to_ref_lmx\target(arena held)
+                if: Types\arena_type_to_int\decimal_cell(arena held) != 0
+                    state\rule := "no row for this sign and these TYPEs: decimal"
+                    Walk\state_form_to_int\note(state state\rule)
+                    return: 0
                 if: held != 0 && Walk\arena_type_to_int\number(arena held) = 0 && Walk\arena_type_to_int\pointer(arena held) = 0
                     state\rule := "the operand of ++ and -- has a real or a pointer TYPE (C99 6.5.2.4)"
                     return: 0
@@ -3986,6 +3966,11 @@ immutable:
                 if: row = 0
                     return: 0
                 kind :int row\kind
+                if: Walk\lmx_text_to_int\among(name ":=") = 0 && (Types\arena_type_to_int\decimal_cell(arena left) != 0 || Types\arena_type_to_int\decimal_cell(arena right) != 0)
+                    state\rule := "no row for this sign and these TYPEs: decimal"
+                    state\wanted := name
+                    Walk\state_form_to_int\note(state state\rule)
+                    return: 0
                 if: kind = Operations\kinds\assignment
                     state\rule := "an assignment is what its left side is"
                     return: left
@@ -4045,6 +4030,10 @@ immutable:
                 if: left != 0 && right != 0 && Admission\arena_left_right_to_int\same(arena left right) != 0
                     state\rule := "a conditional is of the TYPE both branches have"
                     return: left
+                if: Types\arena_type_to_int\decimal_cell(arena left) != 0 || Types\arena_type_to_int\decimal_cell(arena right) != 0
+                    state\rule := "no common TYPE in the table: decimal"
+                    Walk\state_form_to_int\note(state state\rule)
+                    return: 0
                 if: Walk\arena_type_to_int\number(arena left) != 0 && Walk\arena_type_to_int\number(arena right) != 0
                     state\rule := "a conditional of two numbers is what the usual arithmetic conversions make of them"
                     return: Static\arena_left_right_to_ref_lmx\arithmetic(arena Walk\arena_type_to_ref_lmx\promoted(arena left) Walk\arena_type_to_ref_lmx\promoted(arena right))
@@ -4262,7 +4251,7 @@ immutable:
                         member :size_t 0U
                         if: kind = 2
                             while: member < length(block)
-                                label :@KernelLmx Walk\state_member_to_ref_lmx\declared(state inner + member)
+                                label :@KernelLmx Walk\state_member_to_ref_lmx\declared(state block member)
                                 if: label != 0 && Walk\state_index_key_to_int\add(state index label at) != 0
                                     Memory\address\free(held)
                                     return: 1
@@ -4609,7 +4598,7 @@ immutable:
                             at :size_t 0U
                             while: at < length(block)
                                 cell_at :@@ (inner + at)
-                                named :@KernelLmx Walk\state_member_to_ref_lmx\declared(state cell_at)
+                                named :@KernelLmx Walk\state_member_to_ref_lmx\declared(state block at)
                                 if: named != 0
                                     status_member :int Walk\state_places_names_add\add(list 3 named cell_at block at 0 head levels 0 flag_required flag_const flag_context)
                                     if: status_member != 0
@@ -4956,7 +4945,7 @@ immutable:
                 at :size_t 0U
                 while: at < length(block)
                     state\member_cells := state\member_cells + 1U
-                    named :@KernelLmx Walk\state_member_to_ref_lmx\declared(state inner + at)
+                    named :@KernelLmx Walk\state_member_to_ref_lmx\declared(state block at)
                     if: named != 0
                         names := names + 1U
                         if: named = state\wanted && at < limit
@@ -4984,7 +4973,7 @@ immutable:
                         type := Builder\arena_type_count\pointers(arena type levels 0)
                 at := 0U
                 while: matches != 0 && at < length(block) && at < limit
-                    named :@KernelLmx Walk\state_member_to_ref_lmx\declared(state inner + at)
+                    named :@KernelLmx Walk\state_member_to_ref_lmx\declared(state block at)
                     if: named != 0 && named = state\wanted
                         state\found := 0
                         if: known = 1
@@ -5515,6 +5504,11 @@ immutable:
                             LowerOut\text_to_int\release(element_text)
                             Memory\address\free(element_cells)
                             return: 2
+                        # a `decimal` element takes a written value by a row of the table only, as a single `decimal` place does
+                        if: Types\arena_type_to_int\decimal_cell(arena element) != 0 && Walk\state_route_into_to_int\routed_into(state element (cast: (@@) element_cells[stored])) = 0
+                            LowerOut\text_to_int\release(element_text)
+                            Memory\address\free(element_cells)
+                            return: Walk\state_rule_to_int\refuse(state "the conversion table has no route from the TYPE of the value to the TYPE of the elements")
                         element_outcome :int Walk\state_slot_text_to_int\node(state (cast: (@@) element_cells[stored]) text)
                         if: element_outcome != 0
                             LowerOut\text_to_int\release(element_text)
@@ -5693,6 +5687,9 @@ immutable:
                     if: name != 0 && Walk\state_label_to_int\word(state name) != 0
                         state\wanted := name
                         return: Walk\state_form_to_int\note(state "local_is_a_word")
+                    if: Types\arena_type_to_int\decimal_cell(arena Records\value\type_of(Printer\arena_slot_to_ref_byte\recorded(arena slot))) != 0
+                        state\wanted := name
+                        return: Walk\state_form_to_int\note(state "no row of the conversion table for these TYPEs: decimal")
                     # a record of a pointer to a data Structure holds `0` and is written by the header's address
                     if: Walk\state_model_to_ref_lmx\of_cell(state 0 slot) != 0
                         LowerOut\text_count_to_int\spaces(text indent)
@@ -5875,6 +5872,27 @@ immutable:
                 if: said = Builder\cells\word_if || said = Builder\cells\word_while
                     if: length(body) = 0U
                         return: Walk\state_form_to_int\note(state "condition")
+                    # C takes a scalar condition; a `decimal` is a struct there and has no row into a truth. The condition is typed for this question alone: what the typing could not say is left as it was Only where the word `decimal` was met: else no operand can have that TYPE, and no condition is typed twice
+                    condition_roots :@KernelRootFields (cast: (@KernelRootFields) state\arena\root\storage)
+                    if: condition_roots\decimal_written != 0
+                        tested_shown :@WalkType Walk\state_to_ref_type\cell(state)
+                        if: tested_shown != 0
+                            kept_form :@char state\form
+                            kept_form_name :@KernelLmx state\form_name
+                            kept_form_statement :@@ state\form_statement
+                            kept_ruled :int state\ruled
+                            tested_callee :@KernelLmx state\callee
+                            tested_wanted :@KernelLmx state\wanted
+                            tested_outcome :int Walk\state_slot_out_to_int\type(state inner tested_shown)
+                            state\top := state\top - 1U
+                            state\form := kept_form
+                            state\form_name := kept_form_name
+                            state\form_statement := kept_form_statement
+                            state\ruled := kept_ruled
+                            state\callee := tested_callee
+                            state\wanted := tested_wanted
+                            if: tested_outcome = 0 && Types\arena_type_to_int\decimal_cell(state\arena tested_shown\type) != 0
+                                return: Walk\state_form_to_int\note(state "no row for this sign and these TYPEs: decimal")
                     LowerOut\text_count_to_int\spaces(text indent)
                     LowerOut\text_lmx_to_int\add(text name)
                     LowerOut\text_word_to_int\add(text ": ")
@@ -6049,7 +6067,7 @@ immutable:
                 # a name of the block is visible to the values after it, as it is to the statements after the block: the cells before the limit of the walk include the block itself while its values are walked
                 state\index := state\index + 1U
                 while: at < length(block)
-                    label :@KernelLmx Walk\state_member_to_ref_lmx\declared(state members + at)
+                    label :@KernelLmx Walk\state_member_to_ref_lmx\declared(state block at)
                     if: label = 0
                         state\index := state\index - 1U
                         return: Walk\state_form_to_int\note(state "block_member")
@@ -6377,12 +6395,13 @@ immutable:
         ---
         state_member_to_ref_lmx:
             state :@WalkState
-            member :@@
+            block :@KernelLmx
+            at :size_t
             return: @KernelLmx
-            # the name that the cell of a block that declares declares, as Builder arena_member_to_ref_ref tells it; 0 for any other cell
+            # the name that member at of the group block declares, as Builder arena_member_to_ref_ref tells it; 0 where it declares none
             declared:
                 name :@KernelLmx 0
-                Builder\arena_member_to_ref_ref\value(state\arena member @name)
+                Builder\arena_member_to_ref_ref\value(state\arena block at @name 0)
                 return: name
         ---
         state_text_to_int:
@@ -8599,6 +8618,8 @@ immutable:
                 state\top := state\top - 1U
                 if: outcome != 0
                     return: outcome
+                if: Types\arena_type_to_int\decimal_cell(arena made) != Types\arena_type_to_int\decimal_cell(arena at\type)
+                    return: Walk\state_form_to_int\note(state "no row of the conversion table for these TYPEs: decimal")
                 out\sort := Operations\sorts\value
                 out\type := made
                 state\rule := "a cast is of the TYPE it names (a machine cast, L2 specification)"
@@ -8785,7 +8806,6 @@ immutable:
                 row :@ExpressionSign Operations\list_name_to_ref_sign\row(state\ops name)
                 kind :int row\kind
                 if: kind = 0 || kind = Operations\kinds\step || kind = Operations\kinds\other || kind = Operations\kinds\address || kind = Operations\kinds\increment
-                    state\wanted := name
                     return: Walk\state_form_to_int\note(state "sign")
                 if: Walk\state_size_to_int\grown(state 2U) != 0
                     return: Walk\state_form_to_int\note(state "depth")
@@ -8937,6 +8957,10 @@ immutable:
                     if: tested\type != 0 && Walk\arena_type_to_int\number(arena tested\type) = 0 && Walk\arena_type_to_int\pointer(arena tested\type) = 0
                         out\type := 0
                         state\rule := "the first operand of ?: has a scalar TYPE (C99 6.5.15)"
+                    if: tested\type != 0 && Types\arena_type_to_int\decimal_cell(arena tested\type) != 0
+                        out\type := 0
+                        state\rule := "no row for this sign and these TYPEs: decimal"
+                        Walk\state_form_to_int\note(state state\rule)
                     # arms of two TYPEs that no rule joins have no TYPE of their own and are not refused: the receiving place admits the result, and each arm is admitted by it (TERNARY_AND_SLICES §1:
                     # «differing arm types do not silently become int or double»); a form not written yet, until the place of an assignment is written
                     if: out\type = 0 && first\type != 0 && other\type != 0 && Walk\arena_left_right_to_int\scalars(arena tested\type tested\type) != 0

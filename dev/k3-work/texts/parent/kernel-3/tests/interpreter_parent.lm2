@@ -1,0 +1,80 @@
+include: "<stddef.h>"
+include: "<stdio.h>"
+
+# `sys.changeParent(a b)` AND A FIELD THAT A GROUP DECLARES WITH AN ADDRESS, IN THE INTERPRETER (24 December 2026). The number of the case that failed, 0 where all are right
+InterpreterParent:
+    import: @layout
+    Held:
+        place :@ 0
+    text_first_second_expected:
+        text :@char
+        first :@
+        second :@
+        expected :ulonglong
+        # the words of a refusal, 0 where a value is expected
+        words :@char 0
+        # 1 where the text comes from outside
+        outside :int 0
+        return: int
+        # 1 where the text, in which %llu stands for the two addresses, gives what is expected
+        gives:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            written :@char (cast: (@char) Memory\count_size\allocate(2000U 1U))
+            value :@StaticValue (cast: (@StaticValue) Memory\count_size\allocate(1U sizeof(StaticValue)))
+            if: written = 0 || value = 0
+                return: 0
+            c.snprintf(written 2000U text (cast: (ulonglong) (cast: (uintptr_t) first)) (cast: (ulonglong) (cast: (uintptr_t) second)))
+            refused :@P0Document 0
+            graph :@KernelLmx L1Graph\arena_bytes_count_refusal\read(arena written Memory\text\measure(written) @refused)
+            if: graph = 0
+                return: 0
+            group :@KernelLmx (cast: (@KernelLmx) ((cast: (@@) graph\storage))[0])
+            method :@KernelLmx (cast: (@KernelLmx) ((cast: (@@) group\storage))[length(group) - 1U])
+            holder :@KernelLmx (cast: (@KernelLmx) @Held)
+            cells :@@ (cast: (@@) holder\storage)
+            before :@ cells[0]
+            group\parent := holder
+            if: outside = 0
+                cells[0] := (cast: (@) group)
+            rule :@char 0
+            flow :int Interpreter\arena_group_method_arguments_result_rule_to_int\run(arena group method 0 value @rule 0 0)
+            cells[0] := before
+            right :int 0
+            if: words = 0
+                right := (cast: (int) (flow = Interpreter\flows\returned && value\state = Static\states\known && value\magnitude = expected))
+            else:
+                right := (cast: (int) (rule != 0 && Memory\text\measure(rule) = Memory\text\measure(words) && Memory\left_right_count\compare(rule words Memory\text\measure(words)) = 0))
+            if: right = 0 && rule != 0
+                Platform\text\line(rule)
+            Memory\address\free(value)
+            Memory\address\free(written)
+            return: right
+    return: int
+    run:
+        arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+        three :@StaticValue (cast: (@StaticValue) Memory\count_size\allocate(3U sizeof(StaticValue)))
+        outer :@KernelLmx Graph\arena_parent_count\create(arena 0 1U)
+        if: three = 0 || outer = 0
+            return: 20
+        inner :@KernelLmx Graph\arena_parent_count\create(arena outer 0U)
+        if: inner = 0
+            return: 20
+        Memory\destination_value_count\fill(three 0 3U * sizeof(StaticValue))
+        if: InterpreterParent\text_first_second_expected\gives("main:\n    import: @layout\n    return: int\n    run:\n        a :@KernelLmx (cast: (@KernelLmx) %lluULL)\n        b :@KernelLmx (cast: (@KernelLmx) %lluULL)\n        before :int (cast: (int) (parent(a) = b))\n        sys.changeParent(a 0)\n        return: before * 10 + (cast: (int) (parent(a) = 0))\n" (cast: (@) inner) (cast: (@) outer) 11ULL) = 0
+            return: 1
+        if: InterpreterParent\text_first_second_expected\gives("main:\n    import: @layout\n    return: int\n    run:\n        a :@KernelLmx (cast: (@KernelLmx) %lluULL)\n        b :@KernelLmx (cast: (@KernelLmx) %lluULL)\n        sys.changeParent(a b)\n        return: (cast: (int) (parent(a) = b))\n" (cast: (@) inner) (cast: (@) outer) 1ULL) = 0
+            return: 2
+        # the DATA of a method is that of its parent: the next call reads the new one
+        if: InterpreterParent\text_first_second_expected\gives("main:\n    import: @layout\n    one:\n        value :int 5\n        read:\n            return: int\n            of:\n                return: value\n        ---\n    ---\n    two:\n        value :int 8\n    ---\n    return: int\n    run:\n        x :int one\\read\\of()\n        sys.changeParent(@(one\\read) @(two))\n        y :int one\\read\\of()\n        sys.changeParent(@(one\\read) @(one))\n        return: x * 100 + y * 10 + one\\read\\of()\n" (cast: (@) 0) (cast: (@) 0) 585ULL) = 0
+            return: 3
+        # a field that a group declares with an address, read by its path; a place of the reading method of the same name does not come between
+        if: InterpreterParent\text_first_second_expected\gives("main:\n    import: @layout\n    one:\n        value :int 5\n        read:\n            return: int\n            of:\n                return: value\n        ---\n    ---\n    two:\n        value :int 8\n    ---\n    bindings:\n        chosen :@KernelLmx @(two)\n    ---\n    return: int\n    run:\n        two :int 3\n        x :@KernelLmx main\\bindings\\chosen\n        return: (cast: (int) length(x)) * 10 + two\n" (cast: (@) 0) (cast: (@) 0) 13ULL) = 0
+            return: 4
+        # what is refused: a number, and the same text from outside
+        if: InterpreterParent\text_first_second_expected\gives("main:\n    import: @layout\n    return: int\n    run:\n        n :int 3\n        sys.changeParent(n 0)\n        return: 0\n" (cast: (@) 0) (cast: (@) 0) 0ULL "a change of the parent of what is no pointer to a Structure is not interpreted yet") = 0
+            return: 5
+        if: InterpreterParent\text_first_second_expected\gives("main:\n    import: @layout\n    return: int\n    run:\n        a :@KernelLmx (cast: (@KernelLmx) %lluULL)\n        b :@KernelLmx (cast: (@KernelLmx) %lluULL)\n        sys.changeParent(a b)\n        return: 0\n" (cast: (@) three) (cast: (@) three) 0ULL "a pointer to what the interpreter holds no record of" 1) = 0
+            return: 6
+        Memory\address\free(three)
+        return: 0
+end: InterpreterParent

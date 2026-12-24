@@ -1,0 +1,2 @@
+# case	test file	entry	expected exit	note
+interpreter_parent	interpreter_parent.lm2	InterpreterParent\run	0	sys.changeParent, after which a method reads the DATA of its new parent, and a field that a group declares with an address, in the interpreter

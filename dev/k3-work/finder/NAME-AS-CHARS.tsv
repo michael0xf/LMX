@@ -1,0 +1,411 @@
+file	line	method	X (name read as characters)	asked	asked-by	X comes from (decl/lookup in the method)
+admission.lm2	35	arena_type_literal_negate	bigint_spelling	no	-	@KernelLmx 0
+admission.lm2	45	arena_type_literal_negate	spelling	no	-	@KernelLmx 0
+admission.lm2	47	arena_type_literal_negate	spelling	no	-	@KernelLmx 0
+admission.lm2	302	walk_square	digits	no	-	@KernelLmx (cast: (@KernelLmx) spelling_cell@)
+admission.lm2	308	walk_square	digits	no	-	@KernelLmx (cast: (@KernelLmx) spelling_cell@)
+builder.lm2	76	arena_root_from	name	no	-	@KernelLmx Names\arena_slot\lookup(arena slot)
+builder.lm2	221	arena_structure_at_to_int	zero	no	-	@KernelLmx Names\arena_slot\lookup(arena cells + 2U)
+builder.lm2	353	arena_level_to_int	name	no	-	@KernelLmx Names\arena_slot\lookup(arena cells + at)
+builder.lm2	437	arena_level_slot_name_to_int	source	no	-	@KernelLmx Names\arena_slot\lookup(arena slot)
+builder.lm2	662	text_word_used_to_size_t	word	no	-	@KernelLmx
+builder.lm2	794	arena_word	word	no	-	@KernelLmx
+builder.lm2	806	word	word	no	-	@KernelLmx
+builder.lm2	1021	arena_square_names	name	no	-	@KernelLmx Names\arena_slot\lookup(arena cells + at)
+builder.lm2	1028	arena_square_names	name	no	-	@KernelLmx Names\arena_slot\lookup(arena cells + at)
+builder.lm2	1126	arena_slots_count_type	digits	no	-	@KernelLmx (cast: (@KernelLmx) held@)
+builder.lm2	1128	arena_slots_count_type	digits	no	-	@KernelLmx (cast: (@KernelLmx) held@)
+builder.lm2	1379	arena_name_to_ref_lmx	first	no	-	@KernelLmx Names\arena_slot\lookup(arena parts)
+builder.lm2	1457	arena_place_named_declared_to_ref_lmx	colon	no	-	@KernelLmx Names\arena_slot\lookup(arena @cells[0])
+conversion_index.lm2	79	row_count	spelling	no	-	@KernelLmx (cast: (@KernelLmx) fields\value)
+door.lm2	71	ref_char	input\title	no	-	@DoorInput (cast: (@DoorInput) arena\door)
+door.lm2	147	lmx_to_int	said	no	-	@KernelLmx
+door.lm2	497	arena_graph_to_ref_ref	name	no	-	@KernelLmx Names\arena_slot\lookup(arena slots)
+door.lm2	553	arena_name_record_words_line_column	name	no	-	@KernelLmx
+exchange.lm2	289	ask_name	name	no	-	@KernelLmx
+exchange.lm2	298	ask_name	name	no	-	@KernelLmx
+exchange.lm2	518	arena_donor_container_to_ref_lmx	name	no	-	@KernelLmx Names\arena_slot\lookup(arena cells + at)
+exchange.lm2	565	arena_method_handles_to_int	declared	no	-	@KernelLmx (cast: (@KernelLmx) listed[at])
+exchange.lm2	876	arena_root_path	said	no	-	@KernelLmx (cast: (@KernelLmx) names[at])
+exchange.lm2	1375	arena_wait_pair	name	no	-	@KernelLmx (cast: (@KernelLmx) ((cast: (@@) pair\storage))[0])
+fold.lm2	298	list_slot_value_to_int	digits	no	-	@KernelLmx (cast: (@KernelLmx) spelling@)
+fold.lm2	355	list_slot_value_to_int	named	no	-	@KernelLmx Names\arena_address\lookup(arena (cast: (@) held))
+fold.lm2	592	arena_value_to_int	named	no	-	@KernelLmx Names\arena_address\lookup(arena (cast: (@) held))
+graph_put.lm2	551	put_type_target_storage_offset_name	pointed	no	-	@KernelLmx (cast: (@KernelLmx) put\objects[target])
+graph_put.lm2	612	put_target_storage_offset_name	pointed	no	-	@KernelLmx (cast: (@KernelLmx) put\objects[target])
+graph_put.lm2	1055	put_number_count_b0_b1_b2_b3_b4_b5_b6_b7_b8_b9_b10_b11_b12_b13_b14_b15	item	no	-	@KernelLmx GraphPut\put_number_to_ref_lmx\object(put number)
+graph_tool.lm2	816	state_size_t	object	no	-	@KernelLmx (cast: (@KernelLmx) state\at)
+graph_tool.lm2	1327	state_size_t_int	object	no	-	@KernelLmx (cast: (@KernelLmx) state\at)
+graph_tool.lm2	1342	state_size_t_int	object	no	-	@KernelLmx (cast: (@KernelLmx) state\at)
+interpreter.lm2	1765	state_slot_to_int	word	no	-	@KernelLmx Names\arena_slot\lookup(arena slot)
+interpreter.lm2	1821	state_slot_to_int	word	no	-	@KernelLmx Names\arena_slot\lookup(arena slot)
+interpreter.lm2	1995	state_slot_to_int	word	no	-	@KernelLmx Names\arena_slot\lookup(arena slot)
+interpreter.lm2	2906	state_slot_to_int	word	no	-	@KernelLmx Names\arena_slot\lookup(arena slot)
+interpreter.lm2	4270	arena_place_to_ref_lmx	word	no	-	@KernelLmx Names\arena_slot\lookup(arena place)
+interpreter.lm2	4650	arena_service_letter	name	no	-	@KernelLmx 0
+interpreter_post.lm2	420	state_ask_to_int	written	no	-	@KernelLmx (cast: (@KernelLmx) valued@)
+l1_emit_decl.lm2	305	declaration	spelled	no	-	@KernelLmx Types\arena_type_to_ref_lmx\system_name(arena target_type)
+l1_emit_decl.lm2	315	declaration	result_written	no	-	?
+l1_emit_decl.lm2	343	declaration	written_name	no	-	@KernelLmx name
+l1_emit_decl.lm2	422	struct_name	name	no	-	@KernelLmx
+l1_emit_decl.lm2	424	struct_name	name	no	-	@KernelLmx
+l1_emit_decl.lm2	476	fnptr_def	ret	no	-	@KernelLmx L1Graph\written_type\read(arena := arena, cell := ret_cell,
+l1_emit_decl.lm2	483	fnptr_def	ret	no	-	@KernelLmx L1Graph\written_type\read(arena := arena, cell := ret_cell,
+l1_emit_decl.lm2	492	fnptr_def	name	no	-	@KernelLmx L1State\types\word\of(arena name_cell)
+l1_emit_decl.lm2	523	type_alias	token	no	-	@KernelLmx L1State\types\word\of(arena part)
+l1_emit_decl.lm2	527	type_alias	alias	no	-	@KernelLmx L1State\types\word\of(arena first)
+l1_emit_decl.lm2	604	enum_def	name	no	-	@KernelLmx L1Headers\frame\name\of(arena value)
+l1_emit_decl.lm2	618	enum_def	item	no	-	@KernelLmx L1Graph\cell_name\lookup(arena cell)
+l1_emit_decl.lm2	626	enum_def	name	no	-	@KernelLmx L1Headers\frame\name\of(arena value)
+l1_emit_decl.lm2	675	code_child	child_name	no	-	@KernelLmx L1Graph\cell_name\lookup(arena child)
+l1_emit_decl.lm2	698	signature	name	no	-	?
+l1_emit_decl.lm2	766	prototype_def	name	no	-	= L1Graph\cell_name\lookup(arena element)
+l1_emit_expr.lm2	228	frame_close	job\sign	no	-	@L1ExprJob (jobs + top)
+l1_emit_expr.lm2	265	operation_write	name	no	-	@KernelLmx
+l1_emit_expr.lm2	265	operation_write	name	no	-	@KernelLmx
+l1_emit_expr.lm2	308	place_sign	sign	no	-	@KernelLmx
+l1_emit_expr.lm2	310	place_sign	sign	no	-	@KernelLmx
+l1_emit_expr.lm2	312	place_sign	sign	no	-	@KernelLmx
+l1_emit_expr.lm2	321	operation_infix	name	no	-	@KernelLmx
+l1_emit_expr.lm2	438	call_name	type_name	no	-	@KernelLmx L1Graph\declaration_head\of(arena field)
+l1_emit_expr.lm2	460	arena_list_chars_count_to_int	name	no	-	@KernelLmx L1Graph\cell_name\lookup(arena L1Graph\slot_at\address(list
+l1_emit_expr.lm2	558	literal_number	spelling	no	-	@KernelLmx Names\arena_address\lookup(arena (cast: (@) value))
+l1_emit_expr.lm2	572	spelled_number	spelling	no	-	@KernelLmx Names\arena_address\lookup(arena (cast: (@) value))
+l1_emit_expr.lm2	914	atom	name	no	-	@KernelLmx
+l1_emit_expr.lm2	1056	one	mark_name	no	-	?
+l1_emit_expr.lm2	1100	one	name	no	-	?
+l1_emit_expr.lm2	1100	one	name	no	-	?
+l1_emit_expr.lm2	1149	one	inside	no	-	@KernelLmx Names\arena_slot\lookup(arena parts + k)
+l1_emit_expr.lm2	1216	one	inner_name	no	-	?
+l1_emit_expr.lm2	1284	one	bare_name	no	-	@KernelLmx L1Graph\cell_name\lookup(arena bare)
+l1_emit_expr.lm2	1320	type_text	name	no	-	@KernelLmx
+l1_emit_expr.lm2	1370	type_base	cell_name	no	-	@KernelLmx L1Graph\cell_name\lookup(arena cell)
+l1_emit_expr.lm2	1522	sizeof_form	child_name	no	-	@KernelLmx L1Graph\cell_name\lookup(arena child_slot)
+l1_emit_expr.lm2	1522	sizeof_form	child_name	no	-	@KernelLmx L1Graph\cell_name\lookup(arena child_slot)
+l1_emit_expr.lm2	1522	sizeof_form	child_name	no	-	@KernelLmx L1Graph\cell_name\lookup(arena child_slot)
+l1_emit_fn.lm2	460	unit_text	text_name	no	-	= in_parent\name(fnode)
+l1_emit_fn.lm2	527	unit_text	text_name	no	-	= in_parent\name(fnode)
+l1_emit_fn.lm2	577	unit_text	branch_name	no	-	?
+l1_emit_fn.lm2	635	holder_wanted	name	no	-	@KernelLmx L1Graph\cell_name\lookup(arena cell)
+l1_emit_fn.lm2	635	holder_wanted	wanted	no	-	@KernelLmx
+l1_emit_header.lm2	273	parts	platform_name	no	-	@KernelLmx L1Graph\cell_name\lookup(arena platform)
+l1_emit_stmt.lm2	318	prefix	part_name	no	-	@KernelLmx L1Graph\cell_name\lookup(arena part)
+l1_emit_stmt.lm2	407	declared_head	name	no	-	@KernelLmx
+l1_emit_stmt.lm2	433	declaration_head	name	no	-	@KernelLmx
+l1_emit_stmt.lm2	505	local_at	variable	no	-	= name
+l1_emit_stmt.lm2	515	local_at	variable	no	-	= name
+l1_emit_stmt.lm2	774	statement_at	target	no	-	@KernelLmx control_target\read(cell)
+l1_graph.lm2	44	operation_use	name	no	-	@KernelLmx Names\arena_address\lookup(arena (cast: (@) node))
+l1_graph.lm2	130	read	text	no	-	@KernelLmx
+l1_graph.lm2	426	written_type	name	no	-	@KernelLmx L1Graph\cell_name\lookup(arena current)
+l1_graph.lm2	580	control_same	a	no	-	@KernelLmx
+l1_graph.lm2	580	control_same	b	no	-	@KernelLmx
+l1_headers.lm2	20	heads	head	no	-	@KernelLmx
+l1_headers.lm2	178	declared	word_name	no	-	@KernelLmx L1State\types\word\of(arena first)
+l1_headers.lm2	278	emitted	name	no	-	?
+l1_headers.lm2	298	emitted	name	no	-	canonical :@KernelLmx Names\arena_bytes_count\intern(arena (cast: (@ch
+l1_headers.lm2	417	byval	spelled	no	-	@KernelLmx L1Headers\spell\head(arena at)
+l1_headers.lm2	419	byval	spelled	no	-	@KernelLmx L1Headers\spell\head(arena at)
+l1_headers.lm2	421	byval	spelled	no	-	@KernelLmx L1Headers\spell\head(arena at)
+l1_headers.lm2	435	byval	word	no	-	@KernelLmx L1State\types\word\of(arena cell)
+l1_headers.lm2	568	check	name	no	-	@KernelLmx L1Headers\frame\name\of(arena value)
+l1_headers.lm2	568	check	head	no	-	?
+l1_headers.lm2	573	check	foreign_name	no	-	@KernelLmx L1Headers\frame\name\of(arena value)
+l1_headers.lm2	573	check	head	no	-	?
+l1_headers.lm2	592	check	word_part	no	-	@KernelLmx L1State\types\word\of(arena part)
+l1_headers.lm2	604	check	alias	no	-	@KernelLmx L1State\types\word\of(arena first_part)
+l1_headers.lm2	604	check	head	no	-	?
+l1_headers.lm2	618	check	platform_name	no	-	@KernelLmx L1Graph\cell_name\lookup(arena platform)
+l1_headers.lm2	766	words	ret	no	-	@KernelLmx decl@
+l1_headers.lm2	811	walk	frame_path	no	-	?
+l1_headers.lm2	815	walk	resolved	no	-	@KernelLmx L1State\imports\resolve\bare(arena (cast: (@char) frame_pat
+l1_headers.lm2	818	walk	resolved	no	-	@KernelLmx L1State\imports\resolve\bare(arena (cast: (@char) frame_pat
+l1_headers.lm2	821	walk	resolved	no	-	@KernelLmx L1State\imports\resolve\bare(arena (cast: (@char) frame_pat
+l1_headers.lm2	823	walk	resolved	no	-	@KernelLmx L1State\imports\resolve\bare(arena (cast: (@char) frame_pat
+l1_headers.lm2	827	walk	resolved	no	-	@KernelLmx L1State\imports\resolve\bare(arena (cast: (@char) frame_pat
+l1_headers.lm2	875	walk	frame_path	no	-	?
+l1_headers.lm2	921	cycles	a	no	-	?
+l1_headers.lm2	922	cycles	dep	no	-	?
+l1_headers.lm2	944	cycles	label_a	no	-	= kind_a
+l1_headers.lm2	949	cycles	a	no	-	?
+l1_headers.lm2	952	cycles	label_d	no	-	= kind_d
+l1_headers.lm2	956	cycles	dep	no	-	?
+l1_path.lm2	77	of	leaf	no	-	?
+l1_path.lm2	86	of	step	no	-	@KernelLmx holding\name(up holder)
+l1_receivers.lm2	161	scalar_check	record_name	no	-	?
+l1_receivers.lm2	169	scalar_check	word	no	-	@KernelLmx L1State\types\word\of(arena child)
+l1_receivers.lm2	172	scalar_check	word	no	-	@KernelLmx L1State\types\word\of(arena child)
+l1_receivers.lm2	172	scalar_check	word	no	-	@KernelLmx L1State\types\word\of(arena child)
+l1_receivers.lm2	174	scalar_check	word	no	-	@KernelLmx L1State\types\word\of(arena child)
+l1_receivers.lm2	185	scalar_check	record_name	no	-	?
+l1_state.lm2	84	types	spelled	no	-	@KernelLmx L1State\types\word\of(arena cell)
+l1_state.lm2	92	types	head	no	-	@KernelLmx L1Graph\cell_name\lookup(arena cell)
+l1_state.lm2	289	methods	name	no	-	@KernelLmx Names\arena_bytes_count\intern(arena path count)
+l1_unit.lm2	183	arena_methods_statics_to_ref_char	element	no	-	@KernelLmx L1Unit\arena_cell_to_ref_lmx\table_element(arena cell)
+l1_unit.lm2	186	arena_methods_statics_to_ref_char	named	no	-	@KernelLmx L1Graph\cell_name\lookup(arena cell)
+l1_unit.lm2	233	arena_methods_statics_to_ref_char	word	no	-	@KernelLmx 0
+l1_unit.lm2	262	arena_cell_to_ref_lmx	square	no	-	@KernelLmx L1Graph\cell_name\lookup(arena L1Graph\slot_at\address(type
+l1_unit.lm2	288	lmx_text_to_int	word	no	-	@KernelLmx
+literal.lm2	241	arena_literal	characters	no	-	@KernelLmx (cast: (@KernelLmx) held@)
+lower_text.lm2	144	text_lmx_to_int	name	no	-	@KernelLmx
+lower_text.lm2	156	text_name_to_int	name	no	-	@KernelLmx
+names.lm2	516	name_index_spelling	spelling	no	-	@KernelLmx
+native_rows.lm2	180	source_destination_from_to_to_int	named	no	-	@KernelLmx Names\arena_slot\lookup(source cells)
+native_thunks.lm2	150	arena_structure_to_size_t	name	no	-	@KernelLmx L1Graph\declaration_name\lookup(arena cell)
+parser_service.lm2	116	arena_service_request_home	operand	no	-	@KernelLmx (cast: (@KernelLmx) asked[ParserService\request_fields\oper
+parser_service.lm2	161	arena_service_graph_number_home	made	no	-	@KernelLmx 0
+platform.lm2	205	folder_name_bytes_count	name	no	-	@KernelLmx
+printer.lm2	158	state_place_column	text	no	-	@KernelLmx (cast: (@KernelLmx) place@)
+printer.lm2	289	state_value	named	no	-	@KernelLmx Types\arena_type_to_ref_lmx\internal_name(arena (cast: (@Ke
+printer.lm2	330	state_value	described_by	no	-	@KernelLmx Names\arena_address\lookup(arena (cast: (@) (cast: (@Kernel
+printer.lm2	336	state_value	spelled	no	-	@KernelLmx Types\arena_type_to_ref_lmx\system_name(arena current)
+printer.lm2	361	state_value	characters	no	-	@KernelLmx (cast: (@KernelLmx) held@)
+printer.lm2	389	state_value	numeral_name	no	-	@KernelLmx Names\arena_address\lookup(arena (cast: (@) value))
+printer.lm2	427	state_value	named	no	-	@KernelLmx Types\arena_type_to_ref_lmx\internal_name(arena (cast: (@Ke
+printer.lm2	429	state_value	named	no	-	@KernelLmx Types\arena_type_to_ref_lmx\internal_name(arena (cast: (@Ke
+printer.lm2	1018	arena_name	name	no	-	@KernelLmx
+reader.lm2	2932	state_at_stop_past_spelled_to_int	spelled	no	-	@KernelLmx
+reader.lm2	4047	state_at_past_to_int	characters	no	-	@KernelLmx (cast: (@KernelLmx) held@)
+records.lm2	291	owner_name_index_to_ref	label	no	-	@KernelLmx Names\arena_slot\held(arena cells + k)
+splice.lm2	248	arena_root_text_count_items_to_ref_lmx	made	no	-	@KernelLmx Records\arena_description_parent_count\create(arena Types\a
+splice.lm2	334	arena_root_text_size_table_count_to_int	first	no	-	@KernelLmx (cast: (@KernelLmx) slots[0])
+splice.lm2	392	arena_root_text_size_table_count_to_int	written	no	-	@KernelLmx 0
+static.lm2	560	arena_record_to_int	name	no	-	@KernelLmx Names\arena_address\lookup(arena (cast: (@) record))
+sys.lm2	20	fromLmx	operand	no	-	?
+tables.lm2	23	arena_key_body	held_name	no	-	@KernelLmx Names\arena_slot\lookup(arena (cast: (@@) held\storage))
+tool.lm2	171	folder_name_text_index	name	no	-	@KernelLmx
+tool.lm2	345	arena_errors	diagnostic\rule	no	-	@SysDiagnosticFields (cast: (@SysDiagnosticFields) (cast: (@KernelLmx)
+tool.lm2	746	arena_recipe_sources_program_product	said	no	-	@KernelLmx 0
+tool.lm2	759	arena_recipe_sources_program_product	said	no	-	@KernelLmx 0
+tool.lm2	767	arena_recipe_sources_program_product	c	no	-	@KernelLmx answer\c
+tool.lm2	791	arena_recipe_sources_program_product	product	no	-	= Recipe\arena_root\product(arena recipe)
+tool.lm2	799	arena_recipe_sources_program_product	text	no	-	@KernelLmx said
+types.lm2	721	arena_bytes_description	name	no	-	@KernelLmx Names\arena_slot\held(canonical @slots[i])
+types.lm2	737	arena_word_lmx_to_int	word	no	-	@KernelLmx
+types.lm2	1215	arena_type_record_negate	characters	no	-	@KernelLmx (cast: (@KernelLmx) held@)
+unit.lm2	663	state_root_key_to_int	r0shown	no	-	@KernelLmx Writer\arena_structure\text(arena r0one)
+unit.lm2	948	left_right_to_int	left	no	-	@KernelLmx
+unit.lm2	948	left_right_to_int	right	no	-	@KernelLmx
+unit.lm2	971	arena_lmx_to_ref_lmx	name	no	-	@KernelLmx Names\arena_address\lookup(arena (cast: (@) branch))
+unit.lm2	983	arena_lmx_to_ref_lmx	name	no	-	@KernelLmx Names\arena_address\lookup(arena (cast: (@) branch))
+unit.lm2	1428	state_holder_key_to_int	printed	no	-	@KernelLmx Unit\state_holder_to_ref_lmx\printed(state holder)
+unit.lm2	1857	state_slot_key_to_int	shown	no	-	@KernelLmx Writer\arena_structure\text(state\arena one)
+unit.lm2	1993	state_slot_key_to_int	shown	no	-	@KernelLmx Writer\arena_structure\text(state\arena one)
+unit_declarations.lm2	39	arena_record_out_to_int	header	no	-	@KernelLmx 0
+unit_declarations.lm2	45	arena_record_out_to_int	kind	no	-	@KernelLmx 0
+unit_declarations.lm2	85	arena_holder_out_to_int	called	no	-	@KernelLmx WalkText\arena_structure_to_lmx\named(arena record)
+unit_declarations.lm2	87	arena_holder_out_to_int	called	no	-	@KernelLmx WalkText\arena_structure_to_lmx\named(arena record)
+unit_declarations.lm2	122	arena_holder_out_to_int	written	no	-	@KernelLmx Builder\arena_slot_to_ref_lmx\marked(arena (cast: (@@) shap
+unit_declarations.lm2	125	arena_holder_out_to_int	written	no	-	@KernelLmx Builder\arena_slot_to_ref_lmx\marked(arena (cast: (@@) shap
+unit_declarations.lm2	158	arena_holder_out_to_int	spelled	no	-	int WalkText\arena_slot_to_int\type_text(arena fields + (field - 1U) o
+unit_declarations.lm2	385	arena_groups_count_to_int	name	no	-	@KernelLmx Names\arena_slot\lookup(arena kept + branch)
+unit_declarations.lm2	485	arena_slot_to_int	name	no	-	@KernelLmx Names\arena_slot\lookup(arena cells + at)
+walk.lm2	603	state_holder_cell_to_int	digits	no	-	@KernelLmx 0
+walk.lm2	681	state_slot_to_ref_lmx	number	no	-	@KernelLmx Names\arena_slot\lookup(arena slot)
+walk.lm2	713	state_slot_to_ref_lmx	word	no	-	@KernelLmx Names\arena_slot\lookup(arena slot)
+walk.lm2	827	state_path_to_ref_lmx	name	no	-	@KernelLmx Names\arena_slot\lookup(arena slot)
+walk.lm2	832	state_path_to_ref_lmx	name	no	-	@KernelLmx Names\arena_slot\lookup(arena slot)
+walk.lm2	1144	state_element_to_ref_lmx	word	no	-	@KernelLmx Names\arena_slot\lookup(arena cell)
+walk.lm2	1172	state_element_text_to_int	word	no	-	@KernelLmx Names\arena_slot\lookup(arena cell)
+walk.lm2	1732	state_array_scalar_to_int	word	no	-	@KernelLmx Names\arena_slot\lookup(arena cell)
+walk.lm2	2107	state_through_to_int	typed	no	-	@KernelLmx Walk\state_slot_at_to_ref_lmx\written(state member 1U)
+walk.lm2	2541	state_written_group_to_ref_lmx	head	no	-	@KernelLmx Builder\arena_place_declared_to_ref_lmx\head(arena cell @de
+walk.lm2	2560	state_written_group_to_ref_lmx	named	no	-	@KernelLmx Names\arena_slot\lookup(arena only)
+walk.lm2	2626	state_held_field_text_to_int	member	no	-	@KernelLmx Names\arena_slot\lookup(arena operands + 1U)
+walk.lm2	2633	state_held_field_text_to_int	member	no	-	@KernelLmx Names\arena_slot\lookup(arena operands + 1U)
+walk.lm2	2916	state_reads_to_int	name	no	-	@KernelLmx
+walk.lm2	3264	state_unset_to_int	pending	no	-	@KernelLmx (cast: (@KernelLmx) state\unset_names[2U * seen_at])
+walk.lm2	3264	state_unset_to_int	given_text	no	-	@KernelLmx Printer\arena_record_part_to_ref_lmx\text(arena held Printe
+walk.lm2	3432	state_unset_to_int	known	no	-	@KernelLmx (cast: (@KernelLmx) state\unset_names[2U * at_name])
+walk.lm2	3522	state_unset_to_int	known	no	-	@KernelLmx (cast: (@KernelLmx) state\unset_names[2U * at_name])
+walk.lm2	4219	state_word_to_int	word	no	-	@KernelLmx
+walk.lm2	4309	lmx_text_to_int	name	no	-	@KernelLmx
+walk.lm2	4443	state_node_text_to_int	state\auto_type	no	-	@WalkState
+walk.lm2	4541	lmx_system_to_int	name	no	-	@KernelLmx
+walk.lm2	5733	state_slot_indent_text_to_int	last_name	no	-	@KernelLmx Names\arena_slot\lookup(arena inner + at)
+walk.lm2	5887	state_slot_indent_text_to_int	element_item	no	-	@KernelLmx Printer\arena_record_part_to_ref_lmx\text(arena record_valu
+walk.lm2	5938	state_slot_indent_text_to_int	literal	no	-	@KernelLmx 0
+walk.lm2	5940	state_slot_indent_text_to_int	literal	no	-	@KernelLmx 0
+walk.lm2	6536	state_slot_indent_text_to_int	name	no	-	@KernelLmx Names\arena_slot\lookup(arena slot)
+walk.lm2	6537	state_slot_indent_text_to_int	spelled	no	-	@KernelLmx WalkText\arena_slot_to_lmx\item(arena slot)
+walk.lm2	6537	state_slot_indent_text_to_int	name	no	-	@KernelLmx Names\arena_slot\lookup(arena slot)
+walk.lm2	6540	state_slot_indent_text_to_int	spelled	no	-	@KernelLmx WalkText\arena_slot_to_lmx\item(arena slot)
+walk.lm2	6542	state_slot_indent_text_to_int	name	no	-	@KernelLmx Names\arena_slot\lookup(arena slot)
+walk.lm2	7363	state_head_text_to_int	step_name	no	-	@KernelLmx Names\arena_slot\lookup(arena cursor)
+walk.lm2	7446	state_text_to_int	word	no	-	@KernelLmx Names\arena_bytes_count\intern(arena bytes + at text\used -
+walk.lm2	7449	state_text_to_int	word	no	-	@KernelLmx Names\arena_bytes_count\intern(arena bytes + at text\used -
+walk.lm2	7450	state_text_to_int	word	no	-	@KernelLmx Names\arena_bytes_count\intern(arena bytes + at text\used -
+walk.lm2	7494	state_text_to_int	head_word	no	-	@KernelLmx Walk\state_name_to_ref_lmx\c_word(state state\want_head)
+walk.lm2	7695	state_holder_text_to_int	hdr_name	no	-	@KernelLmx Names\arena_slot\lookup(arena state\want_cell)
+walk.lm2	7696	state_holder_text_to_int	hdr_name	no	-	@KernelLmx Names\arena_slot\lookup(arena state\want_cell)
+walk.lm2	7698	state_holder_text_to_int	header_head	no	-	@KernelLmx Writer\arena_name_colon_to_ref_lmx\text(arena Names\arena_s
+walk.lm2	7858	state_holder_text_to_int	shape_name	no	-	@KernelLmx Names\arena_slot\lookup(arena given)
+walk.lm2	8358	state_table_to_int	cell_name	no	-	@KernelLmx Names\arena_slot\lookup(arena here)
+walk.lm2	8385	state_table_to_int	path_name	no	-	@KernelLmx Names\arena_address\lookup(arena (cast: (@) cells_node))
+walk.lm2	8595	state_made_to_int	word	no	-	@KernelLmx Names\arena_slot\lookup(arena slot)
+walk.lm2	9101	state_slot_to_int	characters	no	-	@KernelLmx (cast: (@KernelLmx) held@)
+walk.lm2	9129	state_slot_to_int	named	no	-	@KernelLmx 0
+walk.lm2	9229	state_slot_to_int	digits	no	-	@KernelLmx Walk\state_slot_to_ref_lmx\written_digits(state cell)
+walk.lm2	9396	state_slot_out_to_int	state\wanted	no	-	@WalkState
+walk.lm2	9476	state_slot_out_to_int	characters	no	-	@KernelLmx (cast: (@KernelLmx) held@)
+walk.lm2	9528	state_slot_out_to_int	name	no	-	@KernelLmx Names\arena_slot\lookup(arena slot)
+walk.lm2	9528	state_slot_out_to_int	name	no	-	@KernelLmx Names\arena_slot\lookup(arena slot)
+walk.lm2	9662	state_slot_out_to_int	label	no	-	@KernelLmx Names\arena_slot\lookup(arena slot)
+walk.lm2	9687	state_slot_out_to_int	label	no	-	@KernelLmx Names\arena_slot\lookup(arena slot)
+walk.lm2	9719	state_slot_out_to_int	label	no	-	@KernelLmx Names\arena_slot\lookup(arena slot)
+walk.lm2	10212	state_slot_out_to_int	name	no	-	@KernelLmx Names\arena_slot\lookup(arena slot)
+walk.lm2	10398	state_slot_name_to_ref_lmx	source	no	-	@KernelLmx Names\arena_slot\lookup(arena slot)
+walk.lm2	10398	state_slot_name_to_ref_lmx	source	no	-	@KernelLmx Names\arena_slot\lookup(arena slot)
+walk.lm2	10405	state_slot_name_to_ref_lmx	source	no	-	@KernelLmx Names\arena_slot\lookup(arena slot)
+walk.lm2	11232	state_slot_to_int_piece	name	no	-	@KernelLmx Names\arena_slot\lookup(arena slot)
+walk.lm2	11260	state_slot_to_int_piece	name	no	-	@KernelLmx Names\arena_slot\lookup(arena slot)
+walk.lm2	12015	state_auto_call_to_int	typed	no	-	@KernelLmx entry\head
+walk.lm2	12073	state_auto_word_to_int	typed	no	-	@KernelLmx
+walk.lm2	12080	state_auto_word_to_int	word	no	-	@KernelLmx
+walk.lm2	12091	state_auto_word_to_ref_lmx	word	no	-	@KernelLmx
+walk.lm2	12129	state_root_own_to_ref_lmx	label	no	-	@KernelLmx Names\arena_slot\held(arena cells + at)
+walk.lm2	12129	state_root_own_to_ref_lmx	name	no	-	@KernelLmx
+walk.lm2	12186	state_name_to_ref_lmx	name	no	-	@KernelLmx
+walk.lm2	12228	state_name_to_ref_lmx	name	no	-	@KernelLmx
+walk.lm2	12266	state_name_to_ref_lmx	name	no	-	@KernelLmx
+walk.lm2	12298	state_name_to_ref_lmx	name	no	-	@KernelLmx
+walk.lm2	12342	state_name_to_ref_lmx	alias_word	no	-	@KernelLmx Walk\state_name_to_ref_lmx\aliased(state name)
+walk.lm2	12434	state_name_to_ref_lmx	name	no	-	@KernelLmx
+walk.lm2	12515	state_name_to_ref_lmx	word	no	-	@KernelLmx asked\name
+walk.lm2	12615	state_sys_to_ref_lmx	label	no	-	@KernelLmx
+walk.lm2	13089	state_door_to_ref_lmx	head	no	-	@KernelLmx
+walk.lm2	13123	state_head_to_ref_lmx	head	no	-	@KernelLmx
+walk.lm2	13145	state_head_to_ref_lmx	alias_word	no	-	@KernelLmx Walk\state_name_to_ref_lmx\aliased(state tail)
+walk.lm2	13364	state_step_out_to_int	digits	no	-	@KernelLmx Names\arena_slot\lookup(arena (cast: (@@) numbered\storage)
+walk.lm2	13941	state_slot_origin_to_ref_lmx	path_name	no	-	@KernelLmx Names\arena_slot\lookup(arena described)
+walk.lm2	14074	state_root_used_to_int	name	no	-	@KernelLmx
+walk.lm2	14428	state_slot_text_to_int	spelling	no	-	@KernelLmx Walk\state_slot_to_ref_lmx\written_digits(state number_cell
+walk.lm2	14470	state_slot_text_to_int	shown	no	-	@KernelLmx WalkText\arena_slot_to_lmx\item(arena slot)
+walk.lm2	14471	state_slot_text_to_int	shown	no	-	@KernelLmx WalkText\arena_slot_to_lmx\item(arena slot)
+walk.lm2	14506	state_slot_text_to_int	digits	no	-	@KernelLmx 0
+walk.lm2	14604	state_slot_text_to_int	name	no	-	@KernelLmx Names\arena_slot\lookup(arena slot)
+walk.lm2	14660	state_slot_text_to_int	word	no	-	@KernelLmx Names\arena_slot\lookup(arena cells)
+walk.lm2	14817	state_slot_text_to_int	last_word	no	-	@KernelLmx Names\arena_slot\lookup(arena (cast: (@@) stepped\storage) 
+walk.lm2	14988	state_slot_text_to_int	element_word	no	-	@KernelLmx Names\arena_slot\lookup(arena (cast: (@@) holder\storage))
+walk.lm2	14989	state_slot_text_to_int	element_word	no	-	@KernelLmx Names\arena_slot\lookup(arena (cast: (@@) holder\storage))
+walk.lm2	14996	state_slot_text_to_int	element_word	no	-	@KernelLmx Names\arena_slot\lookup(arena (cast: (@@) holder\storage))
+walk.lm2	15213	state_slot_text_to_int	result_head	no	-	@KernelLmx 0
+walk.lm2	15483	state_slot_text_to_int	wanted	no	-	@KernelLmx state\want_name
+walk.lm2	15870	state_slot_text_to_int	reference_head	no	-	@KernelLmx Names\arena_slot\lookup(arena reference_cells + 2U)
+walk.lm2	15929	state_slot_text_to_int	indexed_word	no	-	@KernelLmx Names\arena_slot\lookup(arena operands)
+walk.lm2	15930	state_slot_text_to_int	indexed_word	no	-	@KernelLmx Names\arena_slot\lookup(arena operands)
+walk.lm2	16000	state_slot_text_to_int	scan_name	no	-	@KernelLmx Names\arena_slot\lookup(arena operands + scan_step)
+walk.lm2	16001	state_slot_text_to_int	scan_name	no	-	@KernelLmx Names\arena_slot\lookup(arena operands + scan_step)
+walk.lm2	16007	state_slot_text_to_int	head_name	no	-	@KernelLmx Names\arena_slot\lookup(arena operands)
+walk.lm2	16008	state_slot_text_to_int	head_name	no	-	@KernelLmx Names\arena_slot\lookup(arena operands)
+walk.lm2	16034	state_slot_text_to_int	step_name	no	-	@KernelLmx Names\arena_slot\lookup(arena operands + at)
+walk.lm2	16038	state_slot_text_to_int	step_name	no	-	@KernelLmx Names\arena_slot\lookup(arena operands + at)
+walk.lm2	17015	state_slot_owner_text_to_int	element_name	no	-	@KernelLmx Names\arena_slot\lookup(arena operands)
+walk.lm2	17395	state_method_faults_to_int	sign_name	no	-	@KernelLmx Names\arena_slot\lookup(arena head_cell)
+walk.lm2	17396	state_method_faults_to_int	sign_name	no	-	@KernelLmx Names\arena_slot\lookup(arena head_cell)
+walk_text.lm2	146	arena_type_text_to_int	spelled_structure	no	-	@KernelLmx 0
+walk_text.lm2	236	arena_slot_to_int	given	no	-	@KernelLmx Printer\arena_record_part_to_ref_lmx\text(arena Printer\are
+walk_text.lm2	348	arena_place_to_int	name	no	-	@KernelLmx Names\arena_slot\lookup(arena place)
+writer.lm2	359	state	sign	no	-	@KernelLmx Names\arena_slot\lookup(state\page\arena form\slot)
+writer.lm2	363	state	sign	no	-	@KernelLmx Names\arena_slot\lookup(state\page\arena form\slot)
+writer.lm2	366	state	sign	no	-	@KernelLmx Names\arena_slot\lookup(state\page\arena form\slot)
+writer.lm2	438	state	sign	no	-	@KernelLmx Names\arena_slot\lookup(state\page\arena form\slot)
+writer.lm2	441	state	sign	no	-	@KernelLmx Names\arena_slot\lookup(state\page\arena form\slot)
+writer.lm2	476	arena_slot_to_int	text	no	-	@KernelLmx (cast: (@KernelLmx) slot@)
+writer.lm2	563	state_slot	written	no	-	@KernelLmx 0
+writer.lm2	961	form	sign	no	-	@KernelLmx Operations\list_name_to_ref_lmx\sign(state\signs name)
+writer.lm2	1000	state_form_to_int	state\walk\name	no	-	@WriterState
+writer.lm2	1184	arena_node_name_to_int	name	no	-	@KernelLmx
+writer.lm2	1216	state_node_name	name	no	-	@KernelLmx
+writer.lm2	1249	state_slot_to_int_part	word	no	-	@KernelLmx Names\arena_slot\lookup(state\page\arena slot)
+writer.lm2	1252	state_slot_to_int_part	word	no	-	@KernelLmx Names\arena_slot\lookup(state\page\arena slot)
+writer.lm2	1269	state_slot_to_int_part	text	no	-	@KernelLmx 0
+writer.lm2	1306	state_name	first	no	-	@KernelLmx Names\arena_slot\lookup(arena parts + k)
+writer.lm2	1412	state_cell	text	no	-	@KernelLmx (cast: (@KernelLmx) slot@)
+writer.lm2	1597	state_to_int	state\walk\name	no	-	@WriterState
+writer.lm2	1683	arena_value_name_to_int	name	no	-	@KernelLmx
+writer.lm2	1743	first_lone_dot	name	no	-	@KernelLmx Names\arena_slot\lookup(arena cur)
+admission.lm2	537	arena_value	name	yes:535	characters	@KernelLmx Names\arena_address\lookup(arena (cast: (@) value))
+admission.lm2	588	arena_value_name	name	yes:586	characters	@KernelLmx
+admission.lm2	593	arena_value_name	name	yes:586	characters	@KernelLmx
+admission.lm2	603	arena_value_name	name	yes:586	characters	@KernelLmx
+admission.lm2	615	arena_value_name_to_ref_byte	name	yes:613	characters	@KernelLmx
+builder.lm2	776	arena_slot_to_size_t	name	yes:773	characters	@KernelLmx Names\arena_slot\lookup(arena slot)
+builder.lm2	1080	arena_value_name	name	yes:1078	characters	@KernelLmx
+builder.lm2	1299	list_place_to_int	name	yes:1298	characters	@KernelLmx Names\arena_slot\lookup(arena place)
+builder.lm2	1324	arena_name_to_int	name	yes:1323	characters	@KernelLmx
+builder.lm2	1332	arena_name_to_int	first	yes:1330	characters	@KernelLmx Names\arena_slot\lookup(arena parts)
+builder.lm2	1348	arena_pointer_marks_to_int	name	yes:1346	characters	@KernelLmx
+builder.lm2	1366	arena_name_to_ref_lmx	name	yes:1365	characters	@KernelLmx
+builder.lm2	1444	arena_place_named_declared_to_ref_lmx	name	yes:1442	characters	@KernelLmx
+builder.lm2	1448	arena_place_named_declared_to_ref_lmx	name	yes:1442	characters	@KernelLmx
+cdoor.lm2	13	arena_name_to_int	name	yes:11	composite	@KernelLmx
+graph.lm2	121	cell_asked	name	yes:119	composite	@KernelLmx asked\name
+graph_tool.lm2	612	state_text_name	name	yes:606	composite	@KernelLmx
+graph_tool.lm2	1111	state_leaf	word	yes:1105	composite	@KernelLmx Names\arena_address\lookup(state\arena one)
+graph_tool.lm2	1142	state_leaf	word	yes:1105	composite	@KernelLmx Names\arena_address\lookup(state\arena one)
+graph_tool.lm2	1182	state_word	name	yes:1176	composite	@KernelLmx state\walk\name
+graph_tool.lm2	1203	state_word	name	yes:1176	composite	@KernelLmx state\walk\name
+graph_transfer.lm2	281	context_named	named	yes:279	characters	?
+l1_emit_decl.lm2	319	declaration	head	yes:272	characters	@KernelLmx L1Graph\declaration_head\of(arena current)
+l1_emit_decl.lm2	658	code_child	name	yes:654	characters	@KernelLmx L1Graph\cell_name\lookup(arena cell)
+l1_emit_expr.lm2	285	operation_write	name	yes:265	composite	@KernelLmx
+l1_emit_expr.lm2	1103	one	name	yes:1100	composite	?
+l1_emit_expr.lm2	1106	one	name	yes:1100	composite	?
+l1_emit_expr.lm2	1108	one	name	yes:1100	composite	?
+l1_emit_expr.lm2	1153	one	name	yes:1100	composite	?
+l1_emit_expr.lm2	1403	named_cell	name	yes:1401	composite	@KernelLmx L1Graph\cell_name\lookup(arena cell)
+l1_graph.lm2	155	disabled	name	yes:151	characters	@KernelLmx L1Graph\cell_name\lookup(arena cell)
+l1_graph.lm2	211	pointer_depth	head	yes:209	characters	@KernelLmx
+l1_headers.lm2	688	words	head	yes:686	characters	= L1Graph\cell_name\lookup(arena at)
+l1_headers.lm2	811	walk	atom_value	yes:808	characters	@KernelLmx atom_cell@
+l1_receivers.lm2	145	line	path	yes:142	characters	@KernelLmx first\of(arena holder)
+l1_unit.lm2	210	arena_methods_statics_to_ref_char	value	yes:206	characters	@KernelLmx held@
+names.lm2	236	chain_attach	value	yes:235	characters	@KernelLmx (cast: (@KernelLmx) fields\value)
+names.lm2	755	arena_stride_to_int	value	yes:754	characters	@KernelLmx (cast: (@KernelLmx) fields\value)
+names.lm2	755	arena_stride_to_int	value	yes:754	characters	@KernelLmx (cast: (@KernelLmx) fields\value)
+printer.lm2	801	arena_value_name	name	yes:799	characters	@KernelLmx
+printer.lm2	961	arena_place	name	yes:959	composite	@KernelLmx Names\arena_slot\lookup(arena place)
+printer.lm2	980	arena_place	word	yes:978	composite	@KernelLmx Names\arena_slot\lookup(arena last)
+tool.lm2	581	arena_targets_text_to_int	value	yes:577	characters	@KernelLmx (cast: (@KernelLmx) value_cell@)
+types.lm2	753	arena_spelling	spelling	yes:751	characters	@KernelLmx
+walk.lm2	795	state_head_type_to_int	head	yes:793	characters	@KernelLmx
+walk.lm2	1149	state_element_to_ref_lmx	word	yes:1144	composite	@KernelLmx Names\arena_slot\lookup(arena cell)
+walk.lm2	2916	state_reads_to_int	label	yes:2914	composite	@KernelLmx Names\arena_slot\lookup(arena slot)
+walk.lm2	2919	state_reads_to_int	label	yes:2914	composite	@KernelLmx Names\arena_slot\lookup(arena slot)
+walk.lm2	2931	state_reads_to_int	label	yes:2914	composite	@KernelLmx Names\arena_slot\lookup(arena slot)
+walk.lm2	3312	state_unset_to_int	label	yes:3309	composite	@KernelLmx Names\arena_slot\lookup(arena slot)
+walk.lm2	3423	state_unset_to_int	label	yes:3309	composite	@KernelLmx Names\arena_slot\lookup(arena slot)
+walk.lm2	3513	state_unset_to_int	label	yes:3309	composite	@KernelLmx Names\arena_slot\lookup(arena slot)
+walk.lm2	4170	state_type_word_to_int	head	yes:4168	characters	@KernelLmx
+walk.lm2	4196	state_unknown_to_int	given	yes:4193	characters	@KernelLmx state\unknown_word
+walk.lm2	7291	state_slot_indent_text_to_int	word	yes:7226	characters	@KernelLmx Names\arena_slot\lookup(arena (cast: (@@) under\storage))
+walk.lm2	8854	state_asked_to_int	name	yes:8850	composite	@KernelLmx asked\name
+walk.lm2	9209	state_slot_to_int	name	yes:9207	composite	@KernelLmx Names\arena_slot\lookup(arena slot)
+walk.lm2	9211	state_slot_to_int	name	yes:9207	composite	@KernelLmx Names\arena_slot\lookup(arena slot)
+walk.lm2	9297	state_slot_to_int	name	yes:9207	composite	@KernelLmx Names\arena_slot\lookup(arena slot)
+walk.lm2	11378	arena_name_to_int	name	yes:11374	composite	@KernelLmx
+walk.lm2	11425	state_holder_name_body_to_int	name	yes:11423	composite	@KernelLmx
+walk.lm2	13189	state_head_to_ref_lmx	tail_word	yes:13187	characters	@KernelLmx Names\arena_slot\lookup(arena @head_slots[length(head) - 1U
+walk.lm2	13565	state_step_out_to_int	name	yes:13526	composite	@KernelLmx asked\name
+walk.lm2	13581	state_step_out_to_int	name	yes:13526	composite	@KernelLmx asked\name
+walk.lm2	13584	state_step_out_to_int	name	yes:13526	composite	@KernelLmx asked\name
+walk.lm2	13585	state_step_out_to_int	name	yes:13526	composite	@KernelLmx asked\name
+walk.lm2	13839	state_step_out_to_int	name	yes:13526	composite	@KernelLmx asked\name
+walk.lm2	14606	state_slot_text_to_int	name	yes:14604	composite	@KernelLmx Names\arena_slot\lookup(arena slot)
+walk.lm2	14665	state_slot_text_to_int	word	yes:14660	composite	@KernelLmx Names\arena_slot\lookup(arena cells)
+walk.lm2	14842	state_slot_text_to_int	name	yes:14604	composite	@KernelLmx Names\arena_slot\lookup(arena slot)
+walk.lm2	15502	state_slot_text_to_int	name	yes:14604	composite	@KernelLmx Names\arena_slot\lookup(arena slot)
+walk_text.lm2	208	arena_slot_to_int	head	yes:206	composite	@KernelLmx Names\arena_slot\lookup(arena slot)
+writer.lm2	943	form	name	yes:940	composite	@KernelLmx state\walk\name
+writer.lm2	958	form	name	yes:940	composite	@KernelLmx state\walk\name
+writer.lm2	967	form	name	yes:940	composite	@KernelLmx state\walk\name
+writer.lm2	1292	state_name	name	yes:1284	composite	@KernelLmx
+writer.lm2	1299	state_name	name	yes:1284	composite	@KernelLmx
+writer.lm2	1322	state_name	word	yes:1315	composite	@KernelLmx Names\arena_slot\lookup(arena parts + k)
+writer.lm2	1361	state_cell	state\walk\name	yes:1358	composite	@WriterState
+writer.lm2	1381	state_cell	state\walk\name	yes:1358	composite	@WriterState
+writer.lm2	1488	arena_name_to_int	name	yes:1474	composite	@KernelLmx
+writer.lm2	1497	arena_name_to_int	name	yes:1474	composite	@KernelLmx
+writer.lm2	1518	arena_name_to_int	name	yes:1474	composite	@KernelLmx
+writer.lm2	1539	arena_name_to_int	name	yes:1474	composite	@KernelLmx

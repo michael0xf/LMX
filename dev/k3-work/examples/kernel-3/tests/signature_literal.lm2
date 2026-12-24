@@ -1,7 +1,7 @@
 include: "<stddef.h>"
 
-# signature_literal.lm2 (examples, 23 December 2026): a string literal given to an Array input through a variable of a signature is not written yet, as in a
-# direct call: the translator says so (15), no C that does not build.
+# signature_literal.lm2 (examples, 23 December 2026): a string literal given to an Array input through a variable of a signature (e087): the input takes it
+# as it takes a named Array. run returns 0.
 WordSignature :: (count :int; text :[]char; return: int)
 
 Words:

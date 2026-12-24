@@ -13,7 +13,7 @@ import re
 
 HERE = pathlib.Path(__file__).resolve().parent
 DEFAULT_RUNS = ["build/mac-haiku/examples-d91c2a732/run.out", "build/mac-haiku/examples-c51e2fbb9/run.out",
-                "build/mac-haiku/examples-f472c8b6b/run.out"]
+                "build/mac-haiku/examples-f472c8b6b/run.out", "build/mac-haiku/examples-2716ce893/run.out"]
 HEADER = re.compile(r"^examples on commit (\S+)")
 VALUE = re.compile(r"^([A-Za-z0-9_]+) VALUE\b")
 REFUSED = re.compile(r"^([A-Za-z0-9_]+) REFUSED (\d+): (.*)$")

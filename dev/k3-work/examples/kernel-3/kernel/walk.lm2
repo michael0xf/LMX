@@ -12,7 +12,7 @@ immutable:
         arena_to_ref_state:
             arena :@KernelArena
             return: @WalkState
-            # the state of a walk: the table of the signs, each with its kind (as Expression gives the rows of its table), the names of the operations, and room for the TYPEs of the operands of
+            # the state of a walk: the table of the signs, each with its kind (Operations gives it in the row), the names of the operations, and room for the TYPEs of the operands of
             # the operations that are open at once; 0 where memory is short
             open:
                 state :@WalkState (cast: (@WalkState) Memory\count_size\allocate(1U sizeof(WalkState)))
@@ -31,11 +31,14 @@ immutable:
                     Memory\address\free(signs)
                     Memory\address\free(state)
                     return: 0
-                row :size_t 0U
-                while: row < count
-                    entry :@ExpressionSign (signs + row)
-                    entry\kind := Walk\lmx_to_int\kind(entry\name)
-                    row := row + 1U
+                state\answer := (cast: (@OperationAnswer) Memory\count_size\allocate(1U sizeof(OperationAnswer)))
+                if: state\answer = 0
+                    Operations\list_to_int\release(ops)
+                    Memory\address\free(block)
+                    Memory\address\free(cells)
+                    Memory\address\free(signs)
+                    Memory\address\free(state)
+                    return: 0
                 state\arena := arena
                 # a pointer to a Structure of the source is a TYPE everywhere: S92 (the shadow of kernel/ on the pinned TinyCC) found no TYPE that differs from the old path's and no crash with it, 4 887 more expressions written
                 state\flow := 1
@@ -83,6 +86,7 @@ immutable:
                 return: 0
             # the state of a walk is given back: its list, its table of signs and its cells
             release:
+                Memory\address\free(state\answer)
                 Memory\address\free(state\reads_ring)
                 Memory\address\free(state\unset_names)
                 Memory\address\free(state\unset_count)
@@ -98,6 +102,7 @@ immutable:
                 Memory\address\free(state\reach)
                 Memory\address\free(state\held_slots)
                 Memory\address\free(state\held_serials)
+                LowerOut\text_to_int\release(state\literal_text)
                 Memory\address\free(state\reach_bound)
                 Memory\address\free(state\reach_table)
                 Memory\address\free(state\signs)
@@ -1422,6 +1427,9 @@ immutable:
                 arena :@KernelArena state\arena
                 into :@KernelLmx Walk\state_data_to_ref_lmx\node(state cell)
                 from :@KernelLmx Walk\state_data_to_ref_lmx\node(state cell + 1U)
+                # «Place count, shape and admission are checked before writing» (LMX_semantics #group-assign)
+                if: into != 0 && from != 0 && length(into) != length(from)
+                    return: Walk\state_rule_to_int\refuse(state "the two Structures have different numbers of fields")
                 if: into = 0 || from = 0 || Walk\state_layout_to_int\differs(state into from) != 0
                     return: Walk\state_form_to_int\note(state "a Structure assigned whole by a path")
                 duplicate :@KernelLmx Walk\state_text_text_to_ref_lmx\library(state "Arrays" "duplicate_fields_to_ref_lmx")
@@ -1839,9 +1847,28 @@ immutable:
                     if: done = 5
                         arrays[i] := 3
                         done := 0
+                    if: done = 6
+                        arrays[i] := 4
+                        done := 0
                     i := i + 1U
                 i := 0U
                 while: i < places && done = 0
+                    if: arrays[i] = 4
+                        filled_found :@KernelLmx state\found
+                        filled_wanted :@KernelLmx state\wanted
+                        filled_type :@KernelLmx 0
+                        state\wanted := Names\arena_slot\lookup(state\arena (cast: (@@) slots[i]))
+                        state\found := 0
+                        if: state\wanted != 0 && Walk\state_to_int\find(state) = 1
+                            filled_type := state\found
+                        state\wanted := filled_wanted
+                        state\found := filled_found
+                        if: filled_type = 0
+                            done := Walk\state_form_to_int\note(state "group_place_type")
+                        else:
+                            done := Walk\state_array_fill_to_int\filled(state filled_type (cast: (@@) slots[i]) (cast: (@@) slots[places + i]) base + i + 1U indent text)
+                        i := i + 1U
+                        continue
                     if: arrays[i] = 3
                         kept_found :@KernelLmx state\found
                         kept_wanted :@KernelLmx state\wanted
@@ -1919,7 +1946,11 @@ immutable:
                 place_type :@KernelLmx shown\type
                 if: Walk\state_route_into_to_int\routed_into(state place_type value) = 0
                     if: Walk\state_route_into_to_int\filling(state place_type value) != 0
-                        return: Walk\state_form_to_int\note(state "a value at the right of an Array fills it")
+                        # a single value for an Array place is held before the first store and fills it then
+                        kept_one :int Walk\state_array_fill_to_int\held(state place_type place value serial indent text)
+                        if: kept_one != 0
+                            return: kept_one
+                        return: 6
                     return: Walk\state_rule_to_int\refuse(state "the conversion table has no route from the TYPE of the value to the TYPE of the place")
                 if: Walk\arena_type_to_int\array(arena place_type) != 0 && Walk\arena_type_to_int\pointer(arena place_type) = 0
                     fields :@KernelTypeFields (cast: (@KernelTypeFields) place_type\storage)
@@ -1936,7 +1967,10 @@ immutable:
                         state\wanted := wanted
                         state\found := value_found
                         if: Walk\state_array_scalar_to_int\written(state value value_type) != 0
-                            return: Walk\state_form_to_int\note(state "a value at the right of an Array fills it")
+                            kept_word :int Walk\state_array_fill_to_int\held(state place_type place value serial indent text)
+                            if: kept_word != 0
+                                return: kept_word
+                            return: 6
                     asked :int 0
                     converted :int 0
                     # the lengths are of the DECLARED TYPEs of the two names
@@ -2558,7 +2592,7 @@ immutable:
             return: int
             taken:
                 # nearly every method has none: the call that wrote `lm_own_<name>@` set the bit of its input, and nothing is asked or searched where there is none
-                if: state\own_mask = 0U
+                if: state\own_mask = 0ULL
                     return: 0
                 arena :@KernelArena state\arena
                 places_list :@PlaceList Walk\state_places_ensure\ensure(state holder)
@@ -2578,7 +2612,7 @@ immutable:
                     state\want_on := 0
                     state\want_name := 0
                     index := index + 1U
-                    if: input_cell = 0 || index > 64U || (state\own_mask & ((cast: (size_t) 1) << (index - 1U))) = 0U
+                    if: input_cell = 0 || index > 64U || (state\own_mask & ((cast: (ulonglong) 1) << (index - 1U))) = 0ULL
                         continue
                     listed :@KernelLmx Walk\state_formal_to_ref_lmx\declared(state input_cell)
                     if: listed = 0
@@ -3772,40 +3806,6 @@ immutable:
                     return: 0
                 return: (cast: (int) (CDoor\arena_name_to_int\door(arena name) != 0))
         ---
-        lmx_to_int:
-            name :@KernelLmx
-            return: int
-            # the kind of a sign by its spelling, as the rows of the table of Expression give it: what its TYPE is made of (Expression kinds); 0 for a word that is no sign of the table
-            kind:
-                # a sign of the table is one to three bytes and starts with a byte that is no letter, digit or underscore: a name that is a word (almost every name asked) is none of them, which is told by its first
-                # bytes, not by ten comparisons of its spelling with the texts of the rows (helper's slice: `among` held a fifth of the walk)
-                if: name = 0 || length(name) > 3U
-                    return: 0
-                sign_first :char ((cast: (@char) name\storage))[0]
-                if: (sign_first >= 'a' && sign_first <= 'z') || (sign_first >= 'A' && sign_first <= 'Z') || (sign_first >= '0' && sign_first <= '9') || sign_first = '_'
-                    return: 0
-                if: Walk\lmx_text_to_int\among(name ":= .: += -= *= /= %= <<= >>= &= |= ^= **=") != 0
-                    return: Operations\kinds\assignment
-                if: Walk\lmx_text_to_int\among(name "|| && !") != 0
-                    return: Operations\kinds\logical
-                if: Walk\lmx_text_to_int\among(name "| ^ & ~") != 0
-                    return: Operations\kinds\bitwise
-                if: Walk\lmx_text_to_int\among(name "= != < <= > >=") != 0
-                    return: Operations\kinds\comparison
-                if: Walk\lmx_text_to_int\among(name "<< >>") != 0
-                    return: Operations\kinds\shift
-                if: Walk\lmx_text_to_int\among(name "+ - * / %") != 0
-                    return: Operations\kinds\arithmetic
-                if: Walk\lmx_text_to_int\among(name "\\") != 0
-                    return: Operations\kinds\step
-                if: Walk\lmx_text_to_int\among(name "@") != 0
-                    return: Operations\kinds\address
-                if: Walk\lmx_text_to_int\among(name "++ --") != 0
-                    return: Operations\kinds\increment
-                if: Walk\lmx_text_to_int\among(name "?: : -> ** ::") != 0
-                    return: Operations\kinds\other
-                return: 0
-        ---
         arena_type_to_int:
             arena :@KernelArena
             type :@KernelLmx
@@ -3899,151 +3899,46 @@ immutable:
             kind :int
             held :@KernelLmx
             return: @KernelLmx
-            # the TYPE of an operation of one operand whose sign is of the kind `kind` and whose operand has the TYPE held, as Typing gives it (walk_number_closed_to_int prefix) where C allows the operand
-            # (C99 6.5.3.3): a logical negation of a scalar is an int, an address a pointer to what it takes, an increment what it increments, a complement of an integer and a sign of a number the promotion
-            # of the operand; the operand that C does not allow gives none, and the text of the operation is refused
+            # the TYPE of an operation of one operand, asked of Operations typed (the rules stand there)
             prefixed:
-                arena :@KernelArena state\arena
-                if: held = 0
-                    state\rule := "an operand that has no TYPE gives the operation none"
-                    return: 0
-                if: kind != Operations\kinds\address && Types\arena_type_to_int\decimal_cell(arena held) != 0
-                    state\rule := "no row for this sign and these TYPEs: decimal"
+                told :int Operations\arena_name_kind_use_left_right_answer_to_int\typed(state\arena 0 kind 2 held 0 state\answer)
+                if: state\answer\rule != 0
+                    state\rule := state\answer\rule
+                if: told = 2
                     Walk\state_form_to_int\note(state state\rule)
-                    return: 0
-                if: kind = Operations\kinds\logical
-                    if: Walk\arena_type_to_int\number(arena held) = 0 && Walk\arena_type_to_int\pointer(arena held) = 0
-                        state\rule := "the operand of ! has a scalar TYPE (C99 6.5.3.3)"
-                        return: 0
-                    state\rule := "a logical negation is an int"
-                    return: Types\arena_to_ref_lmx\integer(arena)
-                if: kind = Operations\kinds\address
-                    state\rule := "an address is a pointer to what it takes"
-                    return: Walk\arena_type_to_ref_lmx\pointered(arena held)
-                if: kind = Operations\kinds\increment
-                    if: Walk\arena_type_to_int\number(arena held) = 0 && Walk\arena_type_to_int\pointer(arena held) = 0
-                        state\rule := "the operand of ++ and -- has a real or a pointer TYPE (C99 6.5.3.1)"
-                        return: 0
-                    state\rule := "an increment is of what it increments"
-                    return: held
-                if: kind = Operations\kinds\bitwise
-                    if: Walk\arena_type_to_int\integral(arena held) = 0
-                        state\rule := "the operand of ~ has an integer TYPE (C99 6.5.3.3)"
-                        return: 0
-                if: kind != Operations\kinds\bitwise && Walk\arena_type_to_int\number(arena held) = 0
-                    state\rule := "the operand of a unary + or - has an arithmetic TYPE (C99 6.5.3.3)"
-                    return: 0
-                state\rule := "a sign or a complement is the promotion of its operand"
-                return: Walk\arena_type_to_ref_lmx\promoted(arena held)
-            # an operation of one operand after it: the dereference is what the pointer points to, an increment is what it increments
+                return: state\answer\result
             suffixed:
-                arena :@KernelArena state\arena
-                if: kind = Operations\kinds\address
-                    state\rule := "a dereference is what the pointer points to"
-                    return: Walk\arena_type_to_ref_lmx\target(arena held)
-                if: Types\arena_type_to_int\decimal_cell(arena held) != 0
-                    state\rule := "no row for this sign and these TYPEs: decimal"
+                told :int Operations\arena_name_kind_use_left_right_answer_to_int\typed(state\arena 0 kind 3 held 0 state\answer)
+                if: state\answer\rule != 0
+                    state\rule := state\answer\rule
+                if: told = 2
                     Walk\state_form_to_int\note(state state\rule)
-                    return: 0
-                if: held != 0 && Walk\arena_type_to_int\number(arena held) = 0 && Walk\arena_type_to_int\pointer(arena held) = 0
-                    state\rule := "the operand of ++ and -- has a real or a pointer TYPE (C99 6.5.2.4)"
-                    return: 0
-                state\rule := "an increment is of what it increments"
-                return: held
+                return: state\answer\result
         ---
         state_name_left_right_to_ref_lmx:
             state :@WalkState
             name :@KernelLmx
             @KernelLmx: left right
             return: @KernelLmx
-            # the TYPE of an operation of two operands whose operands have the TYPEs left and right, as Typing gives it (walk_number_closed_to_int infix) where C allows the operands: an assignment is what its
-            # left side is, a comparison or a logical operation an int, and the others (C99 6.5.5 to 6.5.7 and 6.5.10 to 6.5.12): `%`, a shift and `& | ^` take integers only, `* /` numbers, `+` two numbers or a
-            # pointer and an integer, `-` two numbers, a pointer and an integer or two pointers to one TYPE; the usual arithmetic conversions of the promoted operands give the TYPE of a number, and the pointer
-            # of a pointer moved by an integer, a ptrdiff_t for two pointers. An operand that C does not allow gives none, and the text of the operation is refused
+            # the TYPE of an operation of two operands and of a conditional, asked of Operations typed (the rules stand there)
             infix:
-                arena :@KernelArena state\arena
                 row :@ExpressionSign Operations\list_name_to_ref_sign\row(state\ops name)
                 if: row = 0
                     return: 0
-                kind :int row\kind
-                if: Walk\lmx_text_to_int\among(name ":=") = 0 && (Types\arena_type_to_int\decimal_cell(arena left) != 0 || Types\arena_type_to_int\decimal_cell(arena right) != 0)
-                    state\rule := "no row for this sign and these TYPEs: decimal"
+                told :int Operations\arena_name_kind_use_left_right_answer_to_int\typed(state\arena name row\kind 1 left right state\answer)
+                if: state\answer\rule != 0
+                    state\rule := state\answer\rule
+                if: told = 2
                     state\wanted := name
                     Walk\state_form_to_int\note(state state\rule)
-                    return: 0
-                if: kind = Operations\kinds\assignment
-                    state\rule := "an assignment is what its left side is"
-                    return: left
-                if: kind = Operations\kinds\logical
-                    if: Walk\arena_left_right_to_int\scalars(arena left right) = 0
-                        state\rule := "the operands of && and || have scalar TYPEs (C99 6.5.13, 6.5.14)"
-                        return: 0
-                    state\rule := "a logical operation is an int"
-                    return: Types\arena_to_ref_lmx\integer(arena)
-                if: kind = Operations\kinds\comparison
-                    if: Walk\arena_left_right_to_int\comparable(arena left right) = 0
-                        state\rule := "the operands of a comparison are two numbers or two pointers to one TYPE; two links by = and !=; a pointer and an integer as written too (LMX_semantics: contextual literal conversion; C99 6.5.8, 6.5.9)"
-                        return: 0
-                    state\rule := "a comparison is an int"
-                    return: Types\arena_to_ref_lmx\integer(arena)
-                if: kind = Operations\kinds\shift
-                    if: Walk\arena_type_to_int\integral(arena left) = 0 || Walk\arena_type_to_int\integral(arena right) = 0
-                        state\rule := "the operands of a shift have integer TYPEs (C99 6.5.7)"
-                        return: 0
-                    state\rule := "a shift is the promotion of its left side"
-                    return: Walk\arena_type_to_ref_lmx\promoted(arena left)
-                if: kind != Operations\kinds\arithmetic && kind != Operations\kinds\bitwise
-                    state\rule := "a sign that is no arithmetic or bitwise operation has no TYPE"
-                    return: 0
-                if: kind = Operations\kinds\bitwise || Walk\lmx_text_to_int\among(name "%") != 0
-                    if: Walk\arena_type_to_int\integral(arena left) = 0 || Walk\arena_type_to_int\integral(arena right) = 0
-                        state\rule := "the operands of % and of & ^ | have integer TYPEs (C99 6.5.5, 6.5.10 to 6.5.12)"
-                        return: 0
-                plus :int Walk\lmx_text_to_int\among(name "+")
-                minus :int Walk\lmx_text_to_int\among(name "-")
-                moved :int Walk\arena_type_to_int\pointer(arena left)
-                moves :int Walk\arena_type_to_int\pointer(arena right)
-                if: moved != 0 || moves != 0
-                    if: plus = 0 && minus = 0
-                        state\rule := "the operands of this sign are numbers, not pointers (C99 6.5.5)"
-                        return: 0
-                    if: moved != 0 && moves = 0 && Walk\arena_type_to_int\integral(arena right) != 0
-                        state\rule := "a pointer is moved by an integer: the TYPE of the pointer"
-                        return: left
-                    if: moved = 0 && moves != 0 && plus != 0 && Walk\arena_type_to_int\integral(arena left) != 0
-                        state\rule := "an integer moves a pointer: the TYPE of the pointer"
-                        return: right
-                    if: moved != 0 && moves != 0 && minus != 0 && Admission\arena_left_right_to_int\same(arena Walk\arena_type_to_ref_lmx\target(arena left) Walk\arena_type_to_ref_lmx\target(arena right)) != 0
-                        state\rule := "two pointers to one TYPE are told apart by a ptrdiff_t (C99 6.5.6)"
-                        return: Literal\arena_spelled\system(arena "ptrdiff_t")
-                    state\rule := "a pointer is moved by an integer only, and two pointers are told apart only where they point to one TYPE (C99 6.5.6)"
-                    return: 0
-                if: Walk\arena_type_to_int\number(arena left) = 0 || Walk\arena_type_to_int\number(arena right) = 0
-                    state\rule := "the operands of an arithmetic sign are numbers (C99 6.5.5, 6.5.6)"
-                    return: 0
-                state\rule := "any other operation of C is what the usual arithmetic conversions make of its promoted arguments"
-                return: Static\arena_left_right_to_ref_lmx\arithmetic(arena Walk\arena_type_to_ref_lmx\promoted(arena left) Walk\arena_type_to_ref_lmx\promoted(arena right))
-            # the TYPE of a conditional, whose branches have the TYPEs left and right: that of both where their fields are one TYPE (Admission: uint and uint32_t are one, a pointer to either is a pointer to
-            # one), the usual arithmetic conversions of the two where both are numbers, none otherwise
+                return: state\answer\result
             conditional:
-                arena :@KernelArena state\arena
-                if: left != 0 && right != 0 && Admission\arena_left_right_to_int\same(arena left right) != 0
-                    state\rule := "a conditional is of the TYPE both branches have"
-                    return: left
-                if: Types\arena_type_to_int\decimal_cell(arena left) != 0 || Types\arena_type_to_int\decimal_cell(arena right) != 0
-                    state\rule := "no common TYPE in the table: decimal"
+                told :int Operations\arena_name_kind_use_left_right_answer_to_int\typed(state\arena 0 0 4 left right state\answer)
+                if: state\answer\rule != 0
+                    state\rule := state\answer\rule
+                if: told = 2
                     Walk\state_form_to_int\note(state state\rule)
-                    return: 0
-                if: Walk\arena_type_to_int\number(arena left) != 0 && Walk\arena_type_to_int\number(arena right) != 0
-                    state\rule := "a conditional of two numbers is what the usual arithmetic conversions make of them"
-                    return: Static\arena_left_right_to_ref_lmx\arithmetic(arena Walk\arena_type_to_ref_lmx\promoted(arena left) Walk\arena_type_to_ref_lmx\promoted(arena right))
-                if: Walk\arena_type_to_int\pointer(arena left) != 0 && Walk\arena_type_to_int\pointer(arena right) != 0 && (Walk\arena_type_to_ref_lmx\target(arena left) = 0 || Walk\arena_type_to_ref_lmx\target(arena right) = 0)
-                    state\rule := "a pointer and a bare @ make a conditional of the bare @ (C99 6.5.15)"
-                    if: Walk\arena_type_to_ref_lmx\target(arena left) = 0
-                        return: left
-                    return: right
-                state\rule := "a conditional whose branches differ and are not both numbers has no TYPE of its own"
-                return: 0
+                return: state\answer\result
         ---
         state_cell_pointer_to_int:
             state :@WalkState
@@ -5110,7 +5005,9 @@ immutable:
                 if: state\array_name != 0
                     name := state\array_name
                     state\array_name := 0
-                if: kind != 0 && square = 0
+                # a written literal given to an Array input is no holder of cells (state_slot_literal_to_int actual)
+                written_literal :int (cast: (int) (from_cell != 0 && (Printer\arena_place\field(arena slot) = Printer\field\record || Printer\arena_place\field(arena slot) = Printer\field\literal || Printer\arena_place\field(arena slot) = Printer\field\square)))
+                if: kind != 0 && square = 0 && written_literal = 0
                     # a declaration cell: its value is the square among its children, whose cells are the elements
                     declared_holder :@KernelLmx (cast: (@KernelLmx) slot@)
                     declared_cells :@@ (cast: (@@) declared_holder\storage)
@@ -5122,7 +5019,8 @@ immutable:
                 if: kind != 0
                     # a declaration cell: the name it declares is told by the head of its TYPE
                     head_name :@KernelLmx 0
-                    Builder\arena_place_declared_to_ref_lmx\head(arena slot @head_name)
+                    if: written_literal = 0
+                        Builder\arena_place_declared_to_ref_lmx\head(arena slot @head_name)
                     if: head_name != 0
                         name := head_name
                     if: given_name != 0
@@ -5201,7 +5099,7 @@ immutable:
                             elements := elements + 1U
                         square_at := square_at + 1U
                     listed := 1
-                by_record :int (cast: (int) (square = 0 && Printer\arena_place\field(arena slot) = Printer\field\record))
+                by_record :int (cast: (int) (square = 0 && written_literal = 0 && Printer\arena_place\field(arena slot) = Printer\field\record))
                 # the written text of a char Array (`s :[]char "abc"`): its bytes, copied after the Array is made
                 chars_text :@KernelLmx 0
                 chars_count :size_t 0U
@@ -5262,6 +5160,17 @@ immutable:
                         literal := Names\arena_bytes_count\intern(arena written_part\bytes written_part\used)
                         LowerOut\text_to_int\release(written_part)
                         given_value := 1
+                if: square = 0 && written_literal != 0 && element = Types\arena_to_ref_lmx\character(arena)
+                    given_part :@LowerText LowerOut\to_ref_text\new()
+                    if: given_part = 0
+                        return: 2
+                    given_outcome :int Walk\state_slot_text_to_int\node(state slot given_part)
+                    if: given_outcome != 0
+                        LowerOut\text_to_int\release(given_part)
+                        return: given_outcome
+                    literal := Names\arena_bytes_count\intern(arena given_part\bytes given_part\used)
+                    LowerOut\text_to_int\release(given_part)
+                    given_value := 1
                 if: literal != 0 && length(literal) >= 2U && ((cast: (@char) literal\storage))@ = '"'
                     chars_text := literal
                     spelled_bytes :@char (cast: (@char) literal\storage)
@@ -5354,6 +5263,37 @@ immutable:
                     if: array_call = 0
                         LowerOut\text_to_int\release(element_text)
                         return: Walk\state_form_to_int\note(state "array_library_array")
+                # the limits of the book (LMX_blog/2026-12-23-array-axes-and-size-limits.md), refused at translation, not at the run: at most
+                # sizeof(size_t) * CHAR_BIT - 1 axes; the written size extents multiply to at most SIZE_MAX / the width of an element, tested
+                # before each multiplication by division; a zero extent gives zero elements, and then nothing is multiplied
+                if: length(shape) > sizeof(size_t) * c.CHAR_BIT - 1U
+                    LowerOut\text_to_int\release(element_text)
+                    return: Walk\state_rule_to_int\refuse(state "an Array has more axes than a size can count: at most sizeof(size_t) * CHAR_BIT - 1")
+                limit_width :size_t Types\item\bytes(element)
+                if: limit_width = 0U
+                    limit_width := 1U
+                limit_bound :size_t (cast: (size_t) -1) / limit_width
+                limit_count :size_t 1U
+                limit_zero :int 0
+                limit_axis :size_t 0U
+                while: limit_axis < length(shape)
+                    limit_value :@byte (cast: (@byte) Records\owner_index_to_ref\read(shape limit_axis))
+                    if: Records\value\type_of(limit_value) = Types\arena_to_ref_lmx\size(arena)
+                        limit_extent :@size_t (cast: (@size_t) limit_value)
+                        if: limit_extent@ = 0U
+                            limit_zero := 1
+                    limit_axis += 1U
+                if: limit_zero = 0
+                    limit_axis := 0U
+                    while: limit_axis < length(shape)
+                        limit_value :@byte (cast: (@byte) Records\owner_index_to_ref\read(shape limit_axis))
+                        if: Records\value\type_of(limit_value) = Types\arena_to_ref_lmx\size(arena)
+                            limit_extent :@size_t (cast: (@size_t) limit_value)
+                            if: limit_count > limit_bound / limit_extent@
+                                LowerOut\text_to_int\release(element_text)
+                                return: Walk\state_rule_to_int\refuse(state "the written extents of an Array multiply to more elements than a size can count")
+                            limit_count := limit_count * limit_extent@
+                        limit_axis += 1U
                 # the count of the instance: the elements written, or the product of the written extents where there is no initializer and every extent is known
                 count :size_t elements
                 size_t: product := 0U, unknown := 0U
@@ -5613,6 +5553,32 @@ immutable:
                     return: 2
                 return: 0
             statement:
+                mark :size_t 0U
+                if: state\literal_text != 0
+                    mark := state\literal_text\used
+                from :size_t text\used
+                held :size_t state\held_count
+                kept_indent :size_t state\literal_indent
+                state\literal_indent := indent + 1U
+                outcome :int Walk\state_slot_indent_text_to_int\statement_told(state slot indent text)
+                state\literal_indent := kept_indent
+                state\held_count := held
+                if: outcome = 0 && state\literal_text != 0 && state\literal_text\used > mark
+                    tail :@LowerText LowerOut\to_ref_text\new()
+                    if: tail = 0
+                        return: 2
+                    if: LowerOut\text_bytes_count_to_int\add(tail (cast: (@char) text\bytes) + from text\used - from) != 0
+                        LowerOut\text_to_int\release(tail)
+                        return: 2
+                    text\used := from
+                    if: LowerOut\text_bytes_count_to_int\add(text (cast: (@char) state\literal_text\bytes) + mark state\literal_text\used - mark) != 0 || LowerOut\text_bytes_count_to_int\add(text (cast: (@char) tail\bytes) tail\used) != 0
+                        LowerOut\text_to_int\release(tail)
+                        return: 2
+                    LowerOut\text_to_int\release(tail)
+                if: state\literal_text != 0
+                    state\literal_text\used := mark
+                return: outcome
+            statement_told:
                 # A `test:` AMONG THE STATEMENTS is the association it is in DATA (LMX_semantics :1466, :1468): it is listed for the build-test phase and nothing of it goes
                 # into the C. An asker with no place for the checks (sys.translate, :3779) runs none: the method is translated as without the line
                 if: Walk\state_cell_check_to_int\form(state slot) != 0
@@ -8346,6 +8312,12 @@ immutable:
                     state\rule := "the TYPE of a variable of C is the adapter's (L2 specification, c.name)"
                     return: 0
                 if: seen != 1
+                    # a bare `success` that no declaration has is the running Thread's own cell, an int (book :3055)
+                    if: seen = 0 && Printer\arena_name_word\equals(arena name "success") != 0 && Walk\state_text_text_to_ref_lmx\library(state "Turn" "current_to_ref_int") != 0
+                        out\type := Literal\arena_spelled\system(arena "int")
+                        out\sort := Operations\sorts\value
+                        state\rule := "success is the int cell of the running Thread"
+                        return: 0
                     if: Walk\state_word_to_int\undeclared(state name) != 0
                         return: Walk\state_rule_to_int\refuse(state "the name is not declared")
                     return: Walk\state_form_to_int\note(state "name")
@@ -8826,6 +8798,7 @@ immutable:
                 row :@ExpressionSign Operations\list_name_to_ref_sign\row(state\ops name)
                 kind :int row\kind
                 if: kind = 0 || kind = Operations\kinds\step || kind = Operations\kinds\other || kind = Operations\kinds\address || kind = Operations\kinds\increment
+                    state\wanted := name
                     return: Walk\state_form_to_int\note(state "sign")
                 if: Walk\state_size_to_int\grown(state 2U) != 0
                     return: Walk\state_form_to_int\note(state "depth")
@@ -10878,8 +10851,16 @@ immutable:
                                 if: Printer\arena_place\field(arena target) = Printer\field\atom || Printer\arena_place\field(arena target) = Printer\field\frame
                                     given_array := Walk\state_array_of_to_ref_lmx\of(state target)
                                 if: given_array = 0
-                                    state\wanted := state\want_name
-                                    return: Walk\state_form_to_int\note(state "an Array actual that is no named Array")
+                                    made_literal :int Walk\state_slot_literal_to_int\actual(state target formal_array)
+                                    if: made_literal > 0
+                                        return: made_literal
+                                    if: made_literal < 0
+                                        state\wanted := state\want_name
+                                        return: Walk\state_form_to_int\note(state "an Array actual that is no named Array")
+                    if: Printer\arena_place\field(arena target) = Printer\field\square
+                        marks := marks + 1U
+                        i := i + 1U
+                        continue
                     outcome := Walk\state_slot_out_to_int\type(state target shown)
                     if: generic != 0 && outcome = 0
                         formal_at :int next_formal
@@ -11378,6 +11359,19 @@ immutable:
                 if: seen = 3
                     return: Walk\state_rule_to_int\refuse(state "the name is declared more than once at this level; write (i)name")
                 # a word that no declaration has is the name of a TYPE, of a Structure or of a door, or the word after a step: «it is written as it stands» (the old Lowerer, lower.lm2 operand)
+                if: seen = 0 && Printer\arena_name_word\equals(arena state\wanted "success") != 0
+                    cell_of :@KernelLmx Walk\state_text_text_to_ref_lmx\library(state "Turn" "current_to_ref_int")
+                    if: cell_of != 0
+                        kept_callee :@KernelLmx state\callee
+                        state\callee := cell_of
+                        if: LowerOut\text_word_to_int\add(text "(") != 0
+                            return: 2
+                        if: Walk\state_slot_text_to_int\named_path(state 0 text) != 0
+                            return: 2
+                        if: LowerOut\text_word_to_int\add(text "())@") != 0
+                            return: 2
+                        state\callee := kept_callee
+                        return: 0
                 if: seen = 0
                     # a name is written unresolved only on the far side of a door (`c.`); everywhere else a name nobody resolves is refused
                     if: Walk\state_word_to_int\undeclared(state state\wanted) != 0
@@ -12991,8 +12985,12 @@ immutable:
                             if: Printer\arena_place\field(arena given_slot) = Printer\field\atom || Printer\arena_place\field(arena given_slot) = Printer\field\frame
                                 had_array := Walk\state_array_of_to_ref_lmx\of(state given_slot)
                             if: had_array = 0
-                                state\wanted := formal_name
-                                return: Walk\state_form_to_int\note(state "an Array actual that is no named Array")
+                                made_literal :int Walk\state_slot_literal_to_int\actual(state given_slot wanted_array)
+                                if: made_literal > 0
+                                    return: made_literal
+                                if: made_literal < 0
+                                    state\wanted := formal_name
+                                    return: Walk\state_form_to_int\note(state "an Array actual that is no named Array")
                             admitted_given :int Walk\state_array_lengths_to_int\admits(state wanted_array had_array)
                             if: admitted_given = 1
                                 state\wanted := formal_name
@@ -13046,7 +13044,7 @@ immutable:
                                 if: at < 64U && hidden_type != 0 && Walk\arena_type_to_int\array(arena hidden_type) = 0
                                     hidden := 1
                         if: hidden != 0
-                            state\own_mask := state\own_mask | ((cast: (size_t) 1) << at)
+                            state\own_mask := state\own_mask | ((cast: (ulonglong) 1) << at)
                             if: LowerOut\text_word_to_int\add(text "lm_own_") != 0 || LowerOut\text_lmx_to_int\add(text formal_name) != 0 || LowerOut\text_char_to_int\put(text '@') != 0
                                 return: 2
                         # an input under `context:` with no value of its own has no third source: no place of the graph holds it («`uninit:T` remains», LMX_semantics.en.md:2169); the fourth is the caller's place of the
@@ -14341,6 +14339,69 @@ immutable:
                     state\wanted := name
                     return: Walk\state_form_to_int\note(state "throws expression (a call that can fail in the condition of a loop)")
                 return: Walk\state_root_slot_unsure_indent_text_to_int\taken_out(state slot slot 0 indent text)
+        ---
+        state_slot_literal_to_int:
+            state :@WalkState
+            slot :@@
+            kind :@KernelLmx
+            return: int
+            # A WRITTEN LITERAL GIVEN TO AN ARRAY INPUT (`f("abc")` for `text :[]char`, `f([1 2 3])` for `xs :[]int`): the Array formal copies its elements (LMX_semantics :1501), so the literal is made an
+            # Array of the formal's TYPE in a local before the statement, and the cell is held so that the local's name is written where the literal stands. -1 where the cell is no literal that fits
+            # the formal; else what the walk answers, 0 done
+            actual:
+                # outside a statement nothing is written that the C keeps (a walk that only asks): no local is made and no cell is held
+                if: state\literal_indent = 0U
+                    return: 0
+                arena :@KernelArena state\arena
+                taken :size_t 0U
+                while: taken < state\held_count
+                    if: state\held_slots[taken] = (cast: (@) slot)
+                        return: 0
+                    taken := taken + 1U
+                field :int Printer\arena_place\field(arena slot)
+                square :@@ 0
+                if: field = Printer\field\square
+                    square := slot
+                else:
+                    if: field != Printer\field\record && field != Printer\field\literal
+                        return: -1
+                    kind_fields :@KernelTypeFields (cast: (@KernelTypeFields) kind\storage)
+                    element :@KernelLmx (cast: (@KernelLmx) (kind_fields\target)@)
+                    if: element != Types\arena_to_ref_lmx\character(arena)
+                        return: -1
+                    probe :@LowerText LowerOut\to_ref_text\new()
+                    if: probe = 0
+                        return: 2
+                    probed :int Walk\state_slot_text_to_int\node(state slot probe)
+                    quoted :int (cast: (int) (probed = 0 && probe\used >= 2U && ((cast: (@char) probe\bytes))[0] = '"'))
+                    LowerOut\text_to_int\release(probe)
+                    if: probed != 0
+                        return: probed
+                    if: quoted = 0
+                        return: -1
+                if: state\literal_text = 0
+                    state\literal_text := LowerOut\to_ref_text\new()
+                    if: state\literal_text = 0
+                        return: 2
+                name_text :@LowerText LowerOut\to_ref_text\new()
+                if: name_text = 0
+                    return: 2
+                state\held_serial := state\held_serial + 1U
+                serial :size_t state\held_serial
+                if: LowerOut\text_word_to_int\add(name_text "lm_v") != 0 || LowerOut\text_number_to_int\write(name_text serial) != 0
+                    LowerOut\text_to_int\release(name_text)
+                    return: 2
+                name :@KernelLmx Names\arena_bytes_count\intern(arena name_text\bytes name_text\used)
+                LowerOut\text_to_int\release(name_text)
+                if: name = 0
+                    return: 2
+                state\array_kind := kind
+                state\array_name := name
+                state\array_square := square
+                made :int Walk\state_slot_indent_text_to_int\array_local(state slot state\literal_indent - 1U state\literal_text)
+                if: made != 0
+                    return: made
+                return: Walk\state_slot_serial_to_int\hold(state slot serial)
         ---
         state_slot_passed_text_to_int:
             state :@WalkState

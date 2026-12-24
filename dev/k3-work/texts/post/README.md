@@ -185,10 +185,13 @@ that declares only these two gets no others. Once for a wait; the wait stays, an
 
 **An expired wait that never gets a reply stays until its Thread ends:** «Subsequent action is user policy» (15.11.2), and the act that drops a wait is the mail API's, not written. `arena_to_ulong nearest` gives the moment of the nearest expiry, for speed's method that will count the time of a wait; today everybody wakes each millisecond.
 
-## A slice of its own, not begun: a wait that is dropped by the program
+## A wait that the program would drop (24 December): no act is written, and why
 
-An expired wait that never gets a reply stays until its Thread ends. 15.11.2: «Expiry alone neither cancels work, deletes routes, suppresses a late answer, nor releases a live arena. Subsequent action is user policy», and «Delivery-state inspection uses the mail API»: the program must be able to see its waits and to drop one, by an act of the
-mail API that no book names yet. After the values of a throw, an Array as a result, and `post:` in the interpreter (opus).
+What the book says, 15.11.2: «Expiry alone neither cancels work, deletes routes, suppresses a late answer, nor releases a live arena. Subsequent action is user policy.» «Delivery-state inspection uses the mail API.» 15.11.4: «logging alone does not suppress that result». 15.21 (:3202): «Timeout … runs the designated policy without automatically
+cancelling recipient work or discarding late answers». 15.11.1: the wait has «ordinary lifetimes». The names `cancellation policy` and `late-reply draining` stand once, in the row of a library's `retryPost` (:2545). So the book leaves the act to the program, and NAMES NONE: a word for it would be a new word of the language, and that is the author's.
+What an open wait costs: NOTHING HOLDS FOR IT. I had written that it keeps its Thread; it does not: `success`, `running` and the return of the root ask no wait. The program that wants to stay till all is answered says so itself (`if: arena\waits != 0` and `sys.endturn()` in the cases). post_open_wait: three Threads asked, none has answered, the program returns, exit 0.
+A letter that comes after the wait is gone changes nothing (`reply run`: «a reply to a wait that is gone»), and one for a Thread that has ended goes to nobody. An answer that must not act any more is a line of the program in the answer's own method.
+WHAT WAS WRONG, found on the way by `leaks` (dev/k3-work/texts/leaks.sh): (1) a Thread that ended with an open wait never gave it back, with its asks and their arenas: `ended` does now. (2) EVERY call by a letter whose method names a field lost 1024 bytes: `forget_scopes` of the walk gave back all but `scope_table`. After both: 0 bytes lost in the cases of the letters.
 
 ## `post:` in the interpreter (24 December): the case post_interpreted
 

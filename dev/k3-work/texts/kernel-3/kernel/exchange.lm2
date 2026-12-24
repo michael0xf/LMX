@@ -159,7 +159,15 @@ immutable:
             # THE THREAD ENDS: every call left in its box is answered with a refusal, so that no wait of an asker stays for a Thread that is no more (15.11.2); an answer that is left is for nobody
             ended:
                 left()
-                return: Exchange\arena_item_success\boundary(arena item 1)
+                lost :int Exchange\arena_item_success\boundary(arena item 1)
+                # an answer that did not come yet comes to nobody now: the waits stand outside of the arena, with their asks, and are given back here
+                wait :@ExchangeWait (cast: (@ExchangeWait) arena\waits)
+                arena\waits := 0
+                while: wait != 0
+                    next :@ExchangeWait wait\next
+                    Exchange\wait_to_int\released(wait)
+                    wait := next
+                return: lost
             # the refusals laid, how many
             left:
                 count :int 0

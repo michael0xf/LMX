@@ -1,0 +1,37 @@
+# A PROGRAM ENDS ALTHOUGH AN ANSWER NEVER CAME (html/LMX_semantics 15.11.2: «Expiry alone neither cancels work, deletes routes, suppresses a late answer … Subsequent action is user policy»): an open wait holds nobody. Three Threads are asked, none
+# has answered when the program returns; they are settled, their late answers go to nobody, and the waits are given back
+OpenWorker:
+    slow:
+        steps :int
+        return: int
+        sleep:
+            i :int 0
+            while: i < steps
+                i := i + 1
+            return: 1
+OpenSeen:
+    late :int 0
+    take:
+        value :int
+        accept:
+            OpenSeen\late := OpenSeen\late + 1
+PostOpenWait:
+    import: @layout
+    turns :int 0
+    return: int
+    turn:
+        PostOpenWait\turns := PostOpenWait\turns + 1
+        arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+        if: PostOpenWait\turns <= 3
+            worker :@KernelLmx sys.thread(@OpenWorker)
+            post:
+                ask:
+                    worker\slow\sleep(20000)
+                answer:
+                    OpenSeen\take\accept
+            sys.endturn()
+        # the wait is open, the program ends all the same
+        if: arena\waits = 0 || OpenSeen\late != 0
+            return: 5
+        return: 0
+end: PostOpenWait

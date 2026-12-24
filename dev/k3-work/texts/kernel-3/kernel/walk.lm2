@@ -135,6 +135,9 @@ immutable:
                     at := at + 1U
                 Memory\address\free(state\scopes)
                 state\scopes := 0
+                # the table names the entries by their numbers, so it goes with them
+                Memory\address\free(state\scope_table)
+                state\scope_table := 0
                 return: 0
             # the tables of the places that the groups need are given back
             forget_needs:

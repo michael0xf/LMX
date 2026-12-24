@@ -45,7 +45,7 @@ PostResult:
                 answer:
                     ResultSeen\take\accept
                 undelivered:
-                    ResultSeen\event\met
+                    ResultSeen\event\met()
         if: ResultSeen\got < 1 || ResultSeen\lost < 1
             sys.endturn()
         return: 0

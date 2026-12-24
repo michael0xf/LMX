@@ -151,8 +151,16 @@ result no letter carries.
 
 ## `undelivered:` (00:50; fable_pc, B): the case post_undelivered
 
-Called when no way leads to the Thread and when the recipient refuses at its check; not when the method ran. A prepared call to the sender itself, as an answer is: the Thread that was asked first, then the formed actuals of the ask, positional in their order, named by their names; a handler with no input is called without them. The actuals
-are copied from the ask when it leaves (`wait_lost_ask kept`), so the translator writes nothing twice. A refusal at the sender's own boundary goes into its own box, for the handler is a call of the program and has a turn of its own. The words of a refusal are said on the asker's side.
+**A HANDLER, not a line that names a call** (fable_pc, 02:00, who takes the first reading back): `answer:` holds «prepared destinations», `undelivered:`, `unanswered:` and `catch:` «handle» (15.11), so each is a Structure with inputs of its own and a body:
+```text
+undelivered:
+    asked :@
+    x :int
+    LostSeen\why\told(asked, x)
+```
+Called when no way leads to the Thread and when the recipient refuses at its check; not when the method ran. Its actuals: the Thread that was asked, then the formed actuals of the ask, positional in their order, named by their names; with no input it runs without them. The translator binds the block itself as it stands in the graph
+(`post_lmx formed(<its node>)`), and the exchange calls it by the interpreter, its own group (`handler` of ExchangeAsk); `apply_entry.py` is the one mend the interpreter needs for it: the inputs of such a Structure are no statements of its body. A local of the method that wrote the post is not there: the interpreter refuses its name; the
+translator does not say so yet. The actuals are copied from the ask when it leaves (`wait_lost_ask kept`). A refusal at the sender's own boundary goes into its own box, for a handler has a turn of its own.
 
 **Every ask that has a wait gets exactly one letter back, and it closes the wait:** the value, a refusal, or a bare note that calls nothing. So a method with no value is made also where an `answer` stands (it was refused in 0d859c8d2).
 

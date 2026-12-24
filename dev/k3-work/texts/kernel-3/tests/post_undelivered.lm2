@@ -1,5 +1,5 @@
-# `undelivered:` OF A POST (html/LMX_semantics 15.11.2: «Original request cannot be delivered | `undelivered` gets its original recipient and already formed arguments»): an ordinary call to the sender itself, the Thread that was asked
-# first, then the actuals as they were formed, whatever became of x since; a handler with no input is called without them. A call that is made ends its wait with no call of the program
+# `undelivered:` OF A POST (html/LMX_semantics 15.11.2: «Original request cannot be delivered | `undelivered` gets its original recipient and already formed arguments»): a handler, a Structure with its inputs and its body, run in a turn of the sender: the Thread that was asked
+# first, then the actuals as they were formed, whatever became of x since; one with no input runs without them. A call that is made ends its wait with no call of the program
 LostCounter:
     count :int 0
     add:
@@ -50,7 +50,7 @@ PostUndelivered:
                 answer:
                     LostSeen\take\accept
                 undelivered:
-                    LostSeen\why\told
+                    LostSeen\event\met()
             # no such method: refused at the recipient, both handlers are called, the first with 4 and 7
             post:
                 ask:
@@ -58,14 +58,17 @@ PostUndelivered:
                 answer:
                     LostSeen\take\accept
                 undelivered:
-                    LostSeen\why\told
-                    LostSeen\event\met
+                    asked :@
+                    x :int
+                    y :int
+                    LostSeen\why\told(asked, x, y)
+                    LostSeen\event\met()
             # made, no value and no answer: nothing is called
             post:
                 ask:
                     worker\clear\run()
                 undelivered:
-                    LostSeen\event\met
+                    LostSeen\event\met()
             # no way to the Thread: a stranger that nobody made
             canonical :@KernelArena Types\arena_to_ref_KernelArena\canonical(Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current()))
             own :@KernelArena Message\canonical_chunk_size\open(canonical 4096U)
@@ -76,7 +79,10 @@ PostUndelivered:
                 ask:
                     stranger\add\to(x + 1, 8)
                 undelivered:
-                    LostSeen\why\told
+                    asked :@
+                    first :int
+                    second :int
+                    LostSeen\why\told(asked, first, second)
             x := 0
         arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
         if: LostSeen\answers < 1 || LostSeen\bare < 1 || arena\waits != 0

@@ -299,6 +299,16 @@ immutable:
                 last\next := ask
                 return: 0
         ---
+        post_lmx:
+            handler :@KernelLmx
+            return: @ExchangeAsk
+            # the call of a handler of the post, `undelivered:`, a Structure with its inputs and its body, bound before the letter leaves (15.11); its actuals come with the event
+            formed:
+                ask :@ExchangeAsk Exchange\post_names_actuals\formed(0U 0U)
+                if: ask != 0
+                    ask\handler := handler
+                return: ask
+        ---
         wait_lost_ask:
             wait :@ExchangeWait
             ask :@ExchangeAsk
@@ -552,18 +562,28 @@ immutable:
                 Memory\address\free(signs)
                 return: found
         ---
-        arena_path_inputs_value_words:
+        arena_ask_to_ref_lmx:
             arena :@KernelArena
-            @KernelLmx: path inputs
+            ask :@ExchangeAsk
+            return: @KernelLmx
+            # the Structure whose code an answer or a handler runs; 0 where a path leads to none
+            method:
+                if: ask\handler != 0
+                    return: ask\handler
+                return: Exchange\arena_root_path\method(arena Thread\item_to_ref_lmx\graph(Thread\ref_lmx\current()) ask\path)
+        ---
+        arena_method_inputs_value_words:
+            arena :@KernelArena
+            @KernelLmx: method inputs
             value :@StaticValue
             # 1 where the value goes back by a letter
             answered :int
+            # 1 where method is a handler of a post
+            handled :int
             words :@@char
             return: int
             # THE ONE CALL of a letter and of an answer, on the lane of the Thread whose graph holds the method: found by its names, checked as an ordinary call, made once; its value in value. Why it refuses is in words
             called:
-                me :@KernelLmx Thread\ref_lmx\current()
-                method :@KernelLmx Exchange\arena_root_path\method(arena Thread\item_to_ref_lmx\graph(me) path)
                 words@ := 0
                 if: method = 0
                     words@ := "a letter calls a method that is not there"
@@ -573,8 +593,12 @@ immutable:
                     if: Exchange\arena_method_to_int\returns_address(arena method) != 0
                         words@ := "its result is an address, which is nothing in another Thread"
                         return: Exchange\served\refused
+                # a handler is its own group: its inputs stand beside its statements
+                group :@KernelLmx method\parent
+                if: handled != 0
+                    group := method
                 rule :@char 0
-                flow :int Interpreter\arena_group_method_arguments_result_rule_to_int\run(arena method\parent method inputs value @rule 1)
+                flow :int Interpreter\arena_group_method_arguments_result_rule_to_int\run(arena group method inputs value @rule 1)
                 if: flow = Interpreter\flows\returned
                     return: Exchange\served\done
                 words@ := rule
@@ -604,7 +628,7 @@ immutable:
                 words :@char 0
                 # EVERY ASK THAT HAS A WAIT GETS EXACTLY ONE LETTER BACK, AND IT CLOSES THE WAIT (15.11.1, the delivery state): the value where there is one, a refusal where the call was not made, else a bare note, which calls
                 # nothing of the program
-                answer :int Exchange\arena_path_inputs_value_words\called(arena path inputs value (cast: (int) (wait@ != 0ULL)) @words)
+                answer :int Exchange\arena_method_inputs_value_words\called(arena Exchange\arena_root_path\method(arena Thread\item_to_ref_lmx\graph(Thread\ref_lmx\current()) path) inputs value (cast: (int) (wait@ != 0ULL)) 0 @words)
                 if: answer = Exchange\served\done && wait@ != 0ULL
                     answer := Exchange\arena_asker_wait_value\replied(arena asker wait@ value)
                     if: answer = Exchange\served\refused
@@ -847,7 +871,7 @@ immutable:
                         Memory\destination_source_count\copy(inputs\storage slots + 1U length(inputs) * sizeof(@))
                 Memory\destination_value_count\fill(value 0 sizeof(StaticValue))
                 words :@char 0
-                outcome :int Exchange\arena_path_inputs_value_words\called(arena ask\path inputs value 0 @words)
+                outcome :int Exchange\arena_method_inputs_value_words\called(arena Exchange\arena_ask_to_ref_lmx\method(arena ask) inputs value 0 (cast: (int) (ask\handler != 0)) @words)
                 if: outcome = Exchange\served\refused
                     Platform\text\line(words)
                 return: outcome
@@ -858,9 +882,12 @@ immutable:
             return: int
             # whether the destination of an answer has any input
             takes:
-                method :@KernelLmx Exchange\arena_root_path\method(arena Thread\item_to_ref_lmx\graph(Thread\ref_lmx\current()) ask\path)
+                method :@KernelLmx Exchange\arena_ask_to_ref_lmx\method(arena ask)
                 if: method = 0
                     return: 0
+                group :@KernelLmx method\parent
+                if: ask\handler != 0
+                    group := method
                 signed :size_t 0U
                 signs :@ExpressionSign Operations\arena_to_ref_sign\table(arena @signed)
                 state :@InterpreterState (cast: (@InterpreterState) Memory\count_size\allocate(1U sizeof(InterpreterState)))
@@ -869,7 +896,7 @@ immutable:
                     state\arena := arena
                     state\list := Operations\arena_signs_count_to_ref_list\open(arena signs signed)
                     if: state\list != 0
-                        has := (cast: (int) (Interpreter\state_group_label_to_size_t\inputs(state method\parent 0) != 0U))
+                        has := (cast: (int) (Interpreter\state_group_label_to_size_t\inputs(state group 0) != 0U))
                         Operations\list_to_int\release(state\list)
                 Memory\address\free(state)
                 Memory\address\free(signs)

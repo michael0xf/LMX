@@ -219,6 +219,8 @@ immutable:
             to :@KernelLmx
             path :@KernelLmx
             inputs :@KernelLmx
+            # a handler of the post itself, in the graph of the program: called in place of a path
+            handler :@KernelLmx
             named :size_t, given :size_t
             failed :int
             # 1 for a call of `undelivered:`

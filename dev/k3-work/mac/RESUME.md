@@ -1,10 +1,10 @@
 # mac: resume here
 
-## KNOWN IN THE MAC TABLES (until mac-opus's next share)
+## 24 December, afternoon
 
-interpreter_check: intermittent (2 of 40 on f9373e0f9, 3 of 120 for mac-opus; 609 of 610 in the day's table). Reason
-(mac-opus, 24 December): the interpreter's lane may end its first turn before the letter with the checks comes, and the
-collection sweeps the checks; with a pause put there it fails 20 of 20, with the mend 0 of 20. Count it as known.
+Mac table over 83709d1c1 (long way): 617/617, no known red (interpreter_check mended). Shared for opus: 6dfd6d383 (a
+lent step ends without finish, case turn_lent_ground) and 272a3c679 (one comment in tool.lm2). Next of mine: the walk
+part of the dense block (below).
 
 ## STATE, 24 December, after join185 (read this first; the older sections below are history)
 

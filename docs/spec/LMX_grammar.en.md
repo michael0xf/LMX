@@ -448,6 +448,8 @@ Struct:
 
 Expression grouping, named argument selection and declarations passed as data are explained in the [argument contract](LMX_semantics.en.md#whole-arguments) and [declaration argument examples](LMX_semantics_guide.en.md#declaration-arguments). These rules describe what a method receives from the structure already built.
 
+A method may ask for a declaration as its argument and for a body under the head line. `for` takes three fields on that line, `for: (i :int 0) (i < 8) (i := i + 1)`, and `each` takes two, `each: (item :int) numbers`. The parser sees only a short form whose round groups keep their boundaries and whose body goes on one level deeper; what the fields mean is said in [the section on loops](LMX_semantics.en.md#each-form).
+
 An ordinary call `C(args)`, an explicit `call(@A @C)` and `sys.compile([@S])` all use the same P0 body parser. Here `[@S]` is one Array actual containing entrypoint address `S`. The example illustrates only the parsed call form; the receiver's formal argument and its meaning come from its contract, not the grammar. The `context` modifier encloses a typed declaration. In `context: x :int` the type is fixed. In `context: x :T` it comes from an earlier `T :lmx`. See [binding](LMX_semantics.en.md#context-binding).
 
 Source: §§4.0–4.3.

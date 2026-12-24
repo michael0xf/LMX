@@ -2598,6 +2598,24 @@ The basic `for` contains initialization, condition, step and body. Initializatio
 
 `each` consumes a container's elements or an explicitly selected iterator. The iterator produces an element through `yield` and indicates completion by declared `throw: Stop`; `None` can be an ordinary element and does not replace end-of-stream. Other exceptions propagate under their declarations. A source reference `words` differs from `words()`: the latter explicitly invokes the expression with no arguments.
 
+<a id="each-form"></a>
+The head line of `each` has two fields and the body stands under it: `each: (item :int) numbers`. The first field declares the element in a round group, as the first field of `for: (i :int 0) (i < 8) (i := i + 1)` declares its variable; the second is the source. There is no word `in` ([the author, 24 December 2026](../../LMX_blog/2026-12-24-each-head-line.md)).
+
+```lmx
+Total:
+    return: int
+    run:
+        numbers :[]int [3 5 7]
+        total :int 0
+        each: (item :int) numbers
+            total := total + item
+        return: total
+```
+
+`Total\run()` returns **15**.
+
+The rest is drawn from the sentences of this section and is not the author's wording (fable_pc, 24 December 2026). The source is a container, an iterator given by its reference (`words`), or an explicit empty call (`words()`). The element's place is that of the first field of `for` in every respect. At each pass the next element is stored into it by the ordinary rules of assignment, so an element that the declared TYPE does not take is refused as in any assignment. `each` takes the iterator's `throw: Stop` and the loop ends.
+
 A transfer selects a **region** and one of two **actions** — finish or restart. The whole loop and the body of one iteration are distinct regions. To repeat a particular part of the work, enclose it in a [`retryable` block](#suspension).
 
 | Region | Finish | Restart |

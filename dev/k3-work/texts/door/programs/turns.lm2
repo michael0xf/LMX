@@ -1,0 +1,29 @@
+# A PROGRAM WITH TURNS AND NO LINE FOR THE DOOR, spoken with by `turns.py`: started with `--door`, it answers an agent between its turns; its worker is a Thread of its own, which a document asks by `post:`
+Worker:
+    Box:
+        asked :int 0
+    state:
+        x :int
+        return: int
+        of:
+            Worker\Box\asked := Worker\Box\asked + 1
+            return: x * 10 + Worker\Box\asked
+    ill:
+        bad:
+            throws: Bad
+            throw: Bad()
+Counter:
+    turns :int 0
+    go :int 1
+Turns:
+    import: @layout
+    worker :@ 0
+    return: int
+    turn:
+        Counter\turns := Counter\turns + 1
+        if: Turns\worker = 0
+            Turns\worker := sys.thread(@Worker)
+        if: Counter\go != 0
+            sys.endturn()
+        return: 5
+Turns\turn()

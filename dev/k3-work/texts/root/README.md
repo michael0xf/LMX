@@ -1,4 +1,4 @@
-# The statements of a program's root (24 December): a slice that goes alone
+# The statements of a program's root (24 December): in main since 5a35d9895
 
 FROM 19 TO 24 DECEMBER THE TRANSLATOR LEFT OUT STATEMENTS OF A ROOT WITHOUT A WORD. Of 24 small roots, one kind of statement each, with a value that shows it ran, 3 were right by main 515365346: a block `---`, a call by path, two calls. The cases did not tell, for nearly all have their CODE in a method and one call in the root.
 

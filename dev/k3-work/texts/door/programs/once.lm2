@@ -1,0 +1,11 @@
+# A program of one turn: its documents are answered at the end of it, which is a boundary too
+Give:
+    n :int 3
+    return: int
+    of:
+        i :int 0
+        while: i < 300000000
+            i := i + 1
+        Give\n := 8
+        return: Give\n
+Give\of()

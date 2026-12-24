@@ -149,11 +149,19 @@ immutable:
                 waits :int 0
                 if: InterpreterPost\lmx\written(parts\answers) != 0 || InterpreterPost\lmx\written(parts\losses) != 0 || InterpreterPost\lmx\written(parts\catches) != 0 || InterpreterPost\lmx\written(parts\lates) != 0
                     waits := 1
+                # a post of an agent's document that names no answer: the value goes out by the door, under the name of the document
+                document :@char 0
+                if: InterpreterPost\lmx\written(parts\answers) = 0
+                    document := Door\graph_to_ref_char\asking(parts\asks)
+                    if: document != 0
+                        waits := 1
                 wait :@ExchangeWait 0
                 if: waits != 0
                     wait := Exchange\post_wait\begun()
                     if: wait = 0
+                        Memory\address\free(document)
                         return: Interpreter\flows\memory
+                    wait\document := document
                 flow :int Interpreter\flows\next
                 if: waits != 0
                     flow := InterpreterPost\state_part_wait_to_int\rows(state parts\answers wait 0)

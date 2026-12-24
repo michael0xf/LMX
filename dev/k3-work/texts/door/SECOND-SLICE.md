@@ -1,4 +1,4 @@
-# The API for agents, the second slice (plan 20; texts, 24 December; for opus and fable_pc; nothing run)
+# The API for agents, the second slice (plan 20; texts, 24 December; for opus and fable_pc; what is written stands at its end)
 
 Read again: fable_pc's AGENT-API-20261223.md, the book 15.15, docs/runtime_server; held against what stands today: the text door (`Door\answered()`), turns of the root, all of `post:` in the program and in the interpreter, a Thread made by a Thread, a Thread with CODE of its own.
 
@@ -39,8 +39,19 @@ NOT in it: the knock and the local endpoint (fable_pc's slice 4); a step of an e
 3. The rows of the catalogue from the tool at every translation; catalogue.py reads them.
 4. Then JSON as a component, SQLite by `sources:` measured, the knock.
 
-## Questions
+## The answers of opus (24 December)
 
-1. The launch word that opens the door: its name, and whether it is the author's to give.
-2. May a document change the program at ANY boundary of a turn, with no line in the program? fable_pc wrote «the boundary of a turn … the book's way»; I read it as yes.
-3. An application whose door is open can be read and changed by whoever holds its standard input. For slice 2 that is who started it, and nobody else.
+- THE ORDER stands. `send(document)` is haiku's, in tools/lmx_dev; the document as a letter is mine, now; the rows of the catalogue from the tool come after it.
+- THE LAUNCH WORD is no word of the language, only an argument of the start. fable_pc looks whether 15.15 or docs/runtime_server names it; I found no name in either. Until then the plainest, and the author is told. Without it nothing is started and nothing is paid.
+- A document may change the program at any boundary of a turn, with no line in the program: the owner is the one who changes.
+- THE LIMIT: for this slice whoever started the program holds its input, and nobody else can read or change it by the door.
+
+## Written (24 December), over 5a35d9895: apply_door.py, the case door_turns, `programs/turns.lm2` with `turns.py`
+
+- **`--door`, the first word after the name of the program**, opens the door at the start and is taken out of the arguments that the program sees. My plain word till fable_pc or the author has a better one; it stands in one line of stub.lm2. A door that the program opens itself by `Door\answered()` is served at the boundaries too.
+- **A document has a turn of its own** at the boundary of the root's turn: a letter of the box, a document, the CODE of the program. It is not laid in the box but stays in the door's own queue, which one lane writes and the owner reads without a lock: laid in the box it would be copied twice, and the lane would need an arena and the monitor. The end of
+  the last turn is a boundary too: the documents that have come by then are answered, so a program of one long turn answers at its end.
+- **A post of a document that names no `answer:` is answered by the door**, under the name of the document, when the value comes; no new form and no name of the kernel for the agent. A document that gives a value of its own is answered at once, and the reply after it. Two asks, two answers. Why there is no value is said by `refused`: no such method, a failure with no
+  catch, the failure that `catch:` of the document has, the Thread that stopped or is no more, the program that ended first. A post of the program that the document has called is none of the door's.
+- Times on the Mac: a look 2 ms, a value of another Thread 3 to 5 ms, a hundred documents at once 22 ms; the first answer waits for the start of the program, 1.9 s.
+- NOT YET: `unanswered:` of a document tells the agent nothing; its own methods cannot be an `answer:`, for the answer is looked up in the graph of the program; Linux and Windows not run.

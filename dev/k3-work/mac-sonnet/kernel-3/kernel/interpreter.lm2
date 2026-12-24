@@ -1502,9 +1502,7 @@ immutable:
                     steps :@@ (cast: (@@) holder\storage)
                     if: length(holder) < 2U
                         return: Interpreter\state_rule_to_int\refuse(state "a path of one step is not interpreted yet")
-                    # `@a\b`: the address of what the path reaches
-                    if: Interpreter\state_slot_to_int\fronted(state steps) != 0
-                        return: pathed()
+                    # `@a\b` is `(@a)\b` (html/LMX_grammar, a prefix `@` binds before `\`): the path begins at `a` and its value is read; `@(a\b)` is the address (addressed)
                     # a path that ends with a name and no arguments reads the field it reaches
                     if: Printer\arena_place\field(arena steps + length(holder) - 1U) != Printer\field\frame
                         met :int Interpreter\state_holder_to_int\reached(state holder)

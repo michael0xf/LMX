@@ -1122,6 +1122,9 @@ immutable:
             piece_call_count :size_t
             # 1 where the piece just written names the graph pointer
             piece_graph :int
+            # the `throw:`s of failures the receiver does not catch, which the pieces of the calls being written leave with; a piece's flag says which
+            piece_outs :@@
+            piece_out_count :size_t
             # the names the piece being written declares itself
             piece_own :@@
             piece_own_count :size_t

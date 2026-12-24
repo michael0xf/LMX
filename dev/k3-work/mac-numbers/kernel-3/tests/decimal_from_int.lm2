@@ -21,6 +21,9 @@ DecimalFromInt:
     return: int
     run:
         n :int -7
+        # a sign of an int stays C's where decimals are written beside it
+        if: -n != 7 || +n != -7
+            return: 11
         d :decimal n
         if: !DecimalFromInt\is\run(d "-7")
             return: 1

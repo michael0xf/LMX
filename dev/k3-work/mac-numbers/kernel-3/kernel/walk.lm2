@@ -13997,7 +13997,7 @@ immutable:
                 arena :@KernelArena state\arena
                 # a minus of a decimal is the library's negate, a plus the operand itself
                 one_roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
-                if: one_roots\decimal_written != 0 && Walk\lmx_text_to_int\among(Operations\list_name_to_ref_lmx\sign(state\ops Names\arena_slot\lookup(arena slot)) "- +") != 0 && Walk\state_slot_to_int\decimal_value(state (cast: (@@) holder\storage)) != 0
+                if: one_roots\decimal_written != 0 && Walk\lmx_text_to_int\among(Operations\list_name_to_ref_lmx\sign(state\ops Names\arena_slot\lookup(arena slot)) "- +") != 0 && Walk\state_slot_to_int\decimal_value(state (cast: (@@) holder\storage)) = 1
                     if: Walk\lmx_text_to_int\among(Operations\list_name_to_ref_lmx\sign(state\ops Names\arena_slot\lookup(arena slot)) "+") != 0
                         return: Walk\state_slot_text_to_int\node(state (cast: (@@) holder\storage) text)
                     negate :@KernelLmx Walk\state_text_text_text_to_ref_lmx\library(state "Decimal" "value_to_decimal" "negate")

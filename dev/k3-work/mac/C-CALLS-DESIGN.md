@@ -28,23 +28,19 @@ The translator, never a list by hand. The wrapper is a THUNK, the projection of 
 stands in the translator's output only, never a Structure of the graph, never in `sys.toLmx`, not nameable from a text; the same writer and thunk form as the
 methods' thunks; and its rows stand in a LIST OF THEIR OWN (name `c.x`, shape, entry), not among `lm_native_rows` / `lm_program_rows`, since every row of a method
 has a Structure behind it and the shares to come lean on that. For every `c.name(…)` call written in a program that reaches the interpreter the translator keeps the
-pair (name, shape of actuals) as the walk knows them where it prints the call; each distinct pair is one thunk whose body is that very call.
+pair (name, shape of actuals, result as taken) as the walk knows them where it prints the call; each distinct pair is one thunk whose body is that very call.
 
-THE RESULT: the walk does not know the TYPE of a `c.name` value. The thunk takes it from the C header, by the value's bytes and not by a cast (a cast to uintptr_t
-turns a floating result into an integer: `c.sqrt(2.25)` gave 1, the copy gives 1.5, tried by mac-opus with TinyCC and clang):
-
-    __typeof__(call) r = call; memcpy(cell, &r, sizeof r);  class = _Generic((call), …)     // unevaluated operand in _Generic
-
-A structure as a result, and `long double`: refused in words. A call whose value the text does not use, or a function that gives none: a thunk with no result.
-
-FOR OPUS TO SAY: `_Generic` is C11 and `__typeof__` an extension (C23), while LMX_semantics :2527 names the chain L1 → C99 → an external compiler. TinyCC and clang
-take both under -std=c99; gcc and MinGW on Windows are to be asked too. main's C has neither today, and only a program that interprets AND calls gets them.
-If the answer is no: the class can come from a small C program run at the build, which is worse.
+THE RESULT (opus, 24 December; C99 is a rule of the book, LMX_semantics :72, :76, :3818-3821: no `_Generic`, no `__typeof__`): the thunk is made where the walk writes
+the very call, and there it mostly knows what the result is taken as — a declared place, an assignment, an input, a `return`, a cast. The thunk's result is THAT
+TYPE and C converts as in compiled code; a call as a statement gives nothing. The key is (name, shape of actuals, result as taken). A call inside an expression
+with no TYPE from outside (`c.strcmp(a b) != 0`, `c.sqrt(x) * 2.0`, an actual of printf) is refused first, in words: «give the result of c.name a place of its
+TYPE»; the 125 names are counted for how many stand so, and only then more is added (for numbers, C99 can tell the class by sizeof((e) + 1.0f) and
+sizeof((e) + 1LL), not signed from unsigned; not for a pointer).
 
 ## 2. The signature
 
 One thunk per (name, shape) answers the three kinds: a builtin (`__atomic_*`) is compiled inside the thunk; a variadic function (printf, snprintf) has one thunk per
-list of actual classes that stands in the text; a plain function needs no header facts beyond the walk's actuals and the header's own result. The interpreter picks
+list of actual classes that stands in the text; a plain function needs no header facts beyond the walk's actuals and what the result is taken as. The interpreter picks
 the thunk of the name whose shape equals the classes of its actuals after the conversions the compiled call makes; no equal shape is a refusal.
 
 ## 3. The cost

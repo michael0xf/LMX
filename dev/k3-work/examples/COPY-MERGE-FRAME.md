@@ -1,4 +1,4 @@
-# `copy` and `merge` in DATA: the slots are the frame's (examples, for mac-opus; 24 December; no code yet)
+# `copy` and `merge` in DATA: the slots are the frame's (examples, for mac-opus; 24 December; approved with these terms; code after coder's list)
 
 Ground: LMX_blog/2026-12-24-graph-is-as-written-results-in-the-frame.md («это только кадр»); fable_pc's reading (B): the graph keeps the written cell `copy(@A)` / `merge(@A @B …)`, nothing of the result is put into the graph, hung on the cell or kept beside it. Reads by an explicit path from outside (`Copied\x`) read no field. Builder, graph writer and `sys.toLmx` stay as they are.
 
@@ -27,11 +27,16 @@ The same list, filled where it fills the root's places for coder's shape: a line
 
 ## No second mechanism beside the inputs
 
-A line of the list is not an input: no actual fills it and no signature names it. If `x` is also an input or a declaration of the method, that declaration wins and no line is made (the ordinary rule: an own place before the owner's).
+A line of the list is not an input: no actual fills it and no signature names it. A name NEARER than the Structure's own level (the method's input or local) is taken first. A declaration in the Structure's own body beside the operator (`x :int 9` next to `copy(@A)` where `A` has `x`) is on the SAME level: the bare `x` is ambiguous (14.3.2) — refused 11 in the words used for two declarations, `(i)x` selects. The same for two written operators giving one name.
 
-## Open, to be answered before the code
+## Settled by mac-opus (24 December: yes)
 
-- `merge` with a field that is a method or a Structure: is the place its address (graph copied per :3147), or is that left refused for now? I would leave it refused.
-- A Structure with `copy(…)` and no method of its own used by another method (`Other\use(Copied)`): the consumer is then the other method's frame. e112/e114 by fable_pc's reading use `Copied`'s own method only; the other consumer is not written first.
+- The TYPE of a merge place is the model field's (the first source with the name); a later source giving another TYPE: 15.
+- A merge value is read from the source's RECORD at the entry of the method, not from the written text: after `Original\x := 6` a new activation sees 6 where `B` does not replace `x`.
+- A source that itself writes `copy` or `merge`, and a field whose initializer is not yet computed: 15.
+- Interpreter: its kept name lists are by the cells of the graph (dev/k3-work/texts/kept); names from `copy` are in no cell and belong to the activation — not put into the kept list. Base: f15eab394 with mac-opus's alias, worded, standing (in 201).
+- A field that is a method or a Structure: 15 for `merge` (14.3.3 wants the graph copied by one map); for `copy` the source's address is the answer, 15 if not reached.
+- Another consumer (`Other\use(Copied)`) and `copy` in CODE (`copied :@ (copy(@Pair))`): 15 now. None of these may give 0 silently or read another field: a row of the table for each refusal.
+- The words and code of the refusal of an explicit path `Copied\x` from outside: asked of fable_pc.
 
 Cases (fable_pc): `Copied` with `sum: return: x + y` gives 13, and 14 after `Original\x := 6`; `Combined` gives 14 and still 14; the graph printed by `sys.toLmx` is the written text before and after.

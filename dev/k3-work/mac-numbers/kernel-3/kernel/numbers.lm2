@@ -173,7 +173,7 @@ immutable:
             count :size_t
             negate :int
             return: @byte
-            decimal:
+            encoded:
                 if: arena = 0 || type = 0 || text = 0 || count = 0U
                     return: 0
                 at :size_t 0U

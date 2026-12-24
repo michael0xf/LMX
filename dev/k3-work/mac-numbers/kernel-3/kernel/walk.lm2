@@ -6275,6 +6275,10 @@ immutable:
                         return: 0
                     if: WalkText\arena_slot_array_to_int\array(arena slot) != 0
                         return: Walk\state_slot_indent_text_to_int\array_local(state slot indent text)
+                    # a `bigint` place in a method is not written yet (its value stands in DATA)
+                    if: Types\arena_type_to_int\bigint_cell(arena Records\value\type_of(Printer\arena_slot_to_ref_byte\recorded(arena slot))) != 0
+                        state\wanted := name
+                        return: Walk\state_form_to_int\note(state "a bigint is not written in the code of a method yet")
                     if: Types\arena_type_to_int\decimal_cell(arena Records\value\type_of(Printer\arena_slot_to_ref_byte\recorded(arena slot))) != 0
                         # `d :decimal 0.5` of a method, settled by the builder: the value is read from its bytes back into its spelling (the one decoder), which the library reads
                         settled_text :@char (cast: (@char) Memory\count_size\allocate(48U 1U))

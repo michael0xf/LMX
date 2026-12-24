@@ -13,6 +13,10 @@ button,input{font:inherit;background:none;color:inherit;border:none;cursor:point
 button:hover,button:focus-visible{background:#74f9ff;color:#02091d}
 .bar{display:flex;flex-wrap:wrap;background:#0e405c;justify-content:space-around;gap:1px}
 .bar button{flex:1 1 auto;padding:3px 6px;color:#86ffff}
+.bar.grid{display:grid;grid-template-columns:repeat(var(--columns),minmax(0,1fr))}
+.bar.grid button{min-width:0;white-space:nowrap;padding-inline:1px;font-size:clamp(9px,2.2vw,1em)}
+.bar.grid.functions button{font-size:clamp(9px,1.26vw,1em)}
+.bar.grid.functions.portrait button{font-size:clamp(9px,2vw,1em)}
 .bar button:hover{background:#116387}
 b{color:#ffe26c;font-weight:normal}
 .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
@@ -43,7 +47,9 @@ b{color:#ffe26c;font-weight:normal}
 .active>.list>.selected span{color:inherit}
 .info{display:flex;justify-content:space-between;border-top:1px solid #236092;color:#76dbfa;gap:6px;padding:1px 6px}
 .info span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.info b{white-space:nowrap}
+.info b,.info button{white-space:nowrap}
+.info button{font-size:.88em}
+@media(max-width:550px){.info button{font-size:11px}.info b{font-size:12px}}
 .inset{margin:5px;border:1px solid #427390;background:#041332;padding:5px}
 .inset .find-bar{gap:2px;flex-wrap:wrap}
 .inset .find-bar button{min-width:18px;height:26px;padding:1px 3px;font-size:12px}
@@ -115,6 +121,7 @@ async function post(data){
   if(!response.ok) throw Error('LMX · '+response.status);
   return response.json();
 }
+let timer;
 function send(data){
   queue=queue.then(async()=>{
     let state=await post(data);
@@ -131,6 +138,8 @@ function send(data){
       if(input){input.focus();input.value=draft;}
     }
     if(!('width' in data)) resize();
+    clearTimeout(timer);
+    if(state.polling)timer=setTimeout(()=>send({}),active?.hosted?80:350);
   }).catch(error=>{main.textContent=String(error);console.error(error)});
 }
 function resize(){
@@ -146,10 +155,17 @@ function row(r,where){
   if(r.child) return workspace(r.child);
   if(r.buttons){
     const bar=node('div','bar');
+    if(r.columns){
+      bar.classList.add('grid');
+      bar.style.setProperty('--columns',r.columns);
+      if(r.functions)bar.classList.add('functions');
+      if(r.columns===5)bar.classList.add('portrait');
+    }
     for(const [key,label] of r.buttons){
       const b=button('',()=>send({...where,key}));
       if(/^F\d+$/.test(key)) b.append(node('b','',key.slice(1)+' '));
       b.append(label);
+      if(key==='TERMINALS')b.title=r.switchKey;
       bar.append(b);
     }
     return bar;
@@ -283,13 +299,14 @@ function panel(p,a,side){
       const open=last.id===id && now-last.time<480;
       last={id:open?'':id,time:now};
       if(r.media && open)player(a,p).command(r.media);
-      turn({index:r.i,open});
+      turn({index:r.i,open,identity:r.identity});
     };
     line.append(text,node('span','detail',r.detail));
     list.append(line);
   }
   const foot=node('div','info');
   foot.append(node('span','',p.title.split('/').pop()),node('b','',p.focus+1+' / '+p.count));
+  if(p.canSave)foot.append(button((p.saved?'★ ':'☆ ')+a.bookmark,()=>turn({key:'BOOKMARK'})));
   if(p.expand)foot.append(button('Расширить',()=>turn({key:'EXPAND'})));
   if(a.full)foot.append(button(a.full===2?'Свернуть':'К панелям',()=>turn({key:'COLLAPSE'})));
   el.append(trail,form);
@@ -324,15 +341,32 @@ function workspace(a){
     terminal.append(line);
   });
   el.prepend(terminal);
+  if(a.hosted){
+    const strip=node('div','bar');
+    for(const [key,label] of [['TERMINALS','Terminals '+a.switchKey],['TOGGLE','К панелям Ctrl+O'],['ENDCHILD','Завершить '+a.hosted]])
+      strip.append(button(label,()=>send({path:a.path,key})));
+    el.prepend(strip);
+  }
   return el;
 }
 addEventListener('keydown',e=>{
-  if(!active || e.altKey || e.metaKey || e.isComposing)return;
+  if(!active || e.metaKey || e.isComposing)return;
+  if(e.altKey){
+    const key=({KeyB:'BOOKMARK',KeyT:'TERMINALS'})[e.code];
+    if(key && !e.ctrlKey && (key==='TERMINALS'||active.shown)){
+      e.preventDefault();
+      send({path:active.path,key});
+    }
+    return;
+  }
   if(e.target.tagName==='INPUT'){
     if(e.key==='Escape')e.target.blur();
     return;
   }
-  let key=e.ctrlKey?({o:'TOGGLE',u:'SWAP',b:'BACK',f:'FORWARD',r:'REFRESH',g:'FIND'})[e.key.toLowerCase()]:
+  const ctrl=e.code.replace(/^Key/,'')||e.key.toUpperCase();
+  const binding=active.hosted && ctrl!=='O' && /^[A-Z]$/.test(ctrl)?'CTRL+'+ctrl:
+    ({O:'TOGGLE',U:'SWAP',B:'BACK',F:'FORWARD',R:'REFRESH',G:'FIND',D:'CTRL+D'})[ctrl];
+  let key=e.ctrlKey?binding:
     ({ArrowUp:'UP',ArrowDown:'DOWN',ArrowLeft:'LEFT',ArrowRight:'RIGHT',Tab:'TAB',Escape:'ESC',Enter:'ENTER',
       Backspace:'BACKSPACE',Delete:'DELETE',Home:'HOME',End:'END',PageUp:'PGUP',PageDown:'PGDN',Insert:'INS'})[e.key]||
       (/^F([1-9]|10)$/.test(e.key)||Array.from(e.key).length===1?e.key:null);

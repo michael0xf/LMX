@@ -1,0 +1,74 @@
+include: "<vterm.h>"
+# State per child. The endpoint (PTY/ConPTY) carries bytes in both directions.
+# The canvas and the child never share an address or an OS handle.
+MixaVTerm:
+    size:
+        vt :@c.VTerm
+        rows :int
+        columns :int
+        return: @c.VTerm
+        fit:
+            if: rows < 1 || columns < 1
+                return: 0
+            if: vt != 0
+                c.vterm_set_size(vt rows columns)
+                return: vt
+            opened :@c.VTerm c.vterm_new(rows columns)
+            if: opened = 0
+                return: 0
+            c.vterm_set_utf8(opened 1)
+            screen :@c.VTermScreen c.vterm_obtain_screen(opened)
+            if: screen = 0
+                c.vterm_free(opened)
+                return: 0
+            c.vterm_screen_enable_altscreen(screen 1)
+            c.vterm_screen_reset(screen 1)
+            return: opened
+    transfer:
+        vt :@c.VTerm
+        buffer :@char
+        size :size_t
+        return: size_t
+        received:
+            used :size_t c.vterm_input_write(vt buffer size)
+            c.vterm_screen_flush_damage(c.vterm_obtain_screen(vt))
+            return: used
+        outgoing:
+            return: c.vterm_output_read(vt buffer size)
+    keyboard:
+        vt :@c.VTerm
+        key :int
+        scalar :int
+        modifiers :int
+        send:
+            if: key != 0
+                c.vterm_keyboard_key(vt key modifiers)
+            else:
+                c.vterm_keyboard_unichar(vt scalar modifiers)
+    line:
+        vt :@c.VTerm
+        row :int
+        columns :int
+        buffer :@char
+        room :size_t
+        return: size_t
+        read:
+            rect :c.VTermRect sys.c\zero(c.VTermRect)
+            rect\start_row := row
+            rect\end_row := row + 1
+            rect\end_col := columns
+            return: c.vterm_screen_get_text(c.vterm_obtain_screen(vt) buffer room rect)
+    cursor:
+        vt :@c.VTerm
+        row :@int
+        column :@int
+        read:
+            where :c.VTermPos sys.c\zero(c.VTermPos)
+            c.vterm_state_get_cursorpos(c.vterm_obtain_state(vt) @where)
+            row@ := where\row
+            column@ := where\col
+    release:
+        vt :@c.VTerm
+        close:
+            if: vt != 0
+                c.vterm_free(vt)

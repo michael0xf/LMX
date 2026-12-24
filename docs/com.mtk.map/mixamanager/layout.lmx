@@ -69,6 +69,9 @@ document:
                 key: "PICKCOMMANDS"
                 caption: "Commands"
             item:
+                key: "TERMINALS"
+                caption: "Terminals"
+            item:
                 key: "OPTIONS"
                 caption: "Options"
             item:

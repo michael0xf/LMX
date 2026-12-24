@@ -14,6 +14,9 @@ MixExercise:
             second :c.MixaSelection sys.c\zero(c.MixaSelection)
             if: c.mixa_selection_init(@first) != 0 || c.mixa_selection_init(@second) != 0
                 return: 8
+            terminal :@c.VTerm 0
+            rows :int 0
+            cols :int 0
             cmd :int 0
             x :int 0
             y :int 0
@@ -21,6 +24,43 @@ MixExercise:
             w :int 0
             k :int 0
             while: c.scanf("%d" @cmd) = 1
+                if: cmd = 27
+                    if: terminal = 0 || c.scanf("%d %d %d %8192s" @x @y @z a) != 4
+                        return: 12
+                    if: x = -1
+                        input :@ c.fopen(a "rb")
+                        if: input = 0
+                            return: 13
+                        bytes :size_t c.fread(b 1U 8192U input)
+                        c.fclose(input)
+                        if: MixaVTerm\transfer\received(terminal b bytes) != bytes
+                            return: 14
+                    else:
+                        MixaVTerm\keyboard\send(terminal x y z)
+                    output :@ c.fopen(a "wb")
+                    if: output = 0
+                        return: 15
+                    reply :size_t MixaVTerm\transfer\outgoing(terminal b 8192U)
+                    c.fwrite(b 1U reply output)
+                    c.fclose(output)
+                    c.puts("0")
+                    c.fflush(c.stdout)
+                    continue
+                if: cmd = 28
+                    if: terminal = 0
+                        return: 16
+                    MixaVTerm\cursor\read(terminal @x @y)
+                    c.printf("%d %d %d\n" rows x y)
+                    r :int 0
+                    while: r < rows
+                        bytesInRow :size_t MixaVTerm\line\read(terminal r cols b 8192U)
+                        if: bytesInRow > 8192U
+                            return: 17
+                        b[bytesInRow] := 0
+                        c.puts(b)
+                        r := r + 1
+                    c.fflush(c.stdout)
+                    continue
                 if: cmd = 16
                     if: c.scanf("%d %8192s" @x a) != 2
                         return: 9
@@ -129,9 +169,25 @@ MixExercise:
                         c.printf("%d\n" MixaPlaylist\select\next(x y z w k))
                     if: cmd = 21
                         c.printf("%d\n" MixaPlaylist\position\step(x y z))
-                    if: cmd < 2 || cmd > 21
+                    if: cmd = 22
+                        c.printf("%d\n" MixaTerminal\layout\columns(x y z))
+                    if: cmd = 23
+                        c.printf("%d\n" MixaTerminal\input\route(x y z))
+                    if: cmd = 24
+                        c.printf("%d\n" MixaTerminal\pick\target(x y z))
+                    if: cmd = 25
+                        c.printf("%d\n" MixaTerminal\command\take(x y))
+                    if: cmd = 26
+                        if: x < 1 || x > 100 || y < 1 || y > 300
+                            return: 18
+                        rows := x
+                        cols := y
+                        terminal := MixaVTerm\size\fit(terminal rows cols)
+                        c.printf("%d\n" terminal != 0)
+                    if: cmd < 2 || cmd > 26
                         return: 4
                 c.fflush(c.stdout)
+            MixaVTerm\release\close(terminal)
             c.mixa_selection_release(@first)
             c.mixa_selection_release(@second)
             c.free(a)

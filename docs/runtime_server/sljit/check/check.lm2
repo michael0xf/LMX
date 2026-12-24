@@ -1,0 +1,134 @@
+include: "<stdio.h>"
+SampleJob:
+    original:
+        int: a b
+        return: int
+        calculate:
+            return: a * b + a - b
+    replacement:
+        int: x y
+        return: int
+        calculate:
+            return: (x - y) * 3
+    unsupported:
+        int: a b
+        return: int
+        calculate:
+            return: a / b
+    wrong:
+        int: a
+        return: int
+        calculate:
+            return: a
+RuntimeCheck:
+    import: @layout
+    import: @RuntimeSljit
+    interpret:
+        group :@KernelLmx
+        method :@KernelLmx
+        a :int
+        b :int
+        output :@int
+        return: int
+        compare:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            arguments :@KernelLmx Graph\arena_parent_count\create(arena 0 2U)
+            if: arguments = 0
+                return: 0
+            slots :@@ (cast: (@@) arguments\storage)
+            integer :@KernelLmx Literal\arena_spelled\system(arena "int")
+            slots[0] := Types\arena_type_negative_magnitude_to_ref_byte\kept(arena integer 0 (cast: (ulonglong) a))
+            slots[1] := Types\arena_type_negative_magnitude_to_ref_byte\kept(arena integer 0 (cast: (ulonglong) b))
+            result :@StaticValue (cast: (@StaticValue) Memory\count_size\allocate(1U sizeof(StaticValue)))
+            if: result = 0
+                return: 0
+            rule :@char 0
+            flow :int Interpreter\arena_group_method_arguments_result_rule_to_int\run(arena group method arguments result @rule)
+            if: flow = Interpreter\flows\returned
+                output@ := (cast: (int) result\magnitude)
+                if: result\negative != 0
+                    output@ := 0 - output@
+            Memory\address\free(result)
+            return: flow = Interpreter\flows\returned
+    start:
+        return: int
+        run:
+            live :@KernelLmx Thread\item_to_ref_lmx\graph(Thread\ref_lmx\current())
+            job :@KernelLmx SljitEmit\node_word\named(live "SampleJob")
+            if: job = 0
+                return: 1
+            before :@KernelLmx SljitEmit\node_word\named(job "original")
+            after :@KernelLmx SljitEmit\node_word\named(job "replacement")
+            bad :@KernelLmx SljitEmit\node_word\named(job "unsupported")
+            wrong :@KernelLmx SljitEmit\node_word\named(job "wrong")
+            if: before = 0 || after = 0 || bad = 0 || wrong = 0
+                return: 2
+            a :@KernelLmx SljitEmit\node_word\named(before "calculate")
+            b :@KernelLmx SljitEmit\node_word\named(after "calculate")
+            c :@KernelLmx SljitEmit\node_word\named(bad "calculate")
+            d :@KernelLmx SljitEmit\node_word\named(wrong "calculate")
+            slot :@Slot @Slot
+            got :int 0
+            if: RuntimeSljit\prepare\compile(slot before a) != 0
+                return: 3
+            if: RuntimeSljit\call\invoke(slot a 7 3 @got) != 0 || RuntimeSljit\boundary\publish(slot) != 1
+                return: 4
+            x :int 0
+            while: x < 9
+                y :int 0
+                while: y < 9
+                    expected :int SampleJob\original\calculate(x y)
+                    read :int 0
+                    if: RuntimeCheck\interpret\compare(before a x y @read) = 0 || read != expected
+                        return: 5
+                    if: RuntimeSljit\call\invoke(slot a x y @got) = 0 || got != expected
+                        return: 6
+                    y := y + 1
+                x := x + 1
+            c.puts("81 live graph calls: interpreter = AOT = SLJIT")
+            slot\held := 1
+            if: RuntimeSljit\prepare\compile(slot after b) != 0
+                return: 7
+            if: RuntimeSljit\boundary\publish(slot) != 0 || RuntimeSljit\boundary\close(slot) != 0
+                return: 8
+            if: RuntimeSljit\call\invoke(slot a 7 3 @got) = 0 || got != 25
+                return: 9
+            slot\held := 0
+            if: RuntimeSljit\prepare\compile(slot bad c) != 15 || RuntimeSljit\prepare\compile(slot wrong d) != 15
+                return: 10
+            if: RuntimeSljit\prepare\compile(slot before b) != 15 || RuntimeSljit\boundary\publish(slot) != 1
+                return: 11
+            if: RuntimeSljit\call\invoke(slot a 7 3 @got) != 0
+                return: 12
+            if: RuntimeSljit\call\invoke(slot b 7 3 @got) = 0 || got != SampleJob\replacement\calculate(7 3)
+                return: 13
+            if: RuntimeSljit\boundary\close(slot) != 1 || RuntimeSljit\call\invoke(slot b 7 3 @got) != 0
+                return: 14
+            c.puts("25 -> 12, held frame, refusal, identity and release OK")
+            # Simulate an incoming method not present in this program at build time.
+            # Read the input once. Interpreter and runtime get the very same cells.
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            source :@char "Received:\n    int: left right\n    return: int\n    calculate:\n        return: left - right * 7\n"
+            text :@KernelLmx (cast: (@KernelLmx) Literal\arena_bytes_count\text(arena source Memory\text\measure(source)))
+            graph :@KernelLmx sys.fromLmx(arena text)
+            if: graph = 0
+                return: 20
+            received :@KernelLmx SljitEmit\node_word\named(graph "Received")
+            if: received = 0
+                return: 21
+            body :@KernelLmx SljitEmit\node_word\named(received "calculate")
+            if: body = 0
+                return: 22
+            evaluated :int 0
+            if: RuntimeCheck\interpret\compare(received body 5 8 @evaluated) = 0 || evaluated != -51
+                return: 23
+            if: RuntimeSljit\prepare\compile(slot received body) != 0
+                return: 24
+            if: RuntimeSljit\boundary\publish(slot) = 0
+                return: 25
+            if: RuntimeSljit\call\invoke(slot body 5 8 @got) = 0 || got != evaluated
+                return: 26
+            if: RuntimeSljit\boundary\close(slot) = 0
+                return: 27
+            c.puts("received graph: interpreter = SLJIT = -51")
+            return: 0

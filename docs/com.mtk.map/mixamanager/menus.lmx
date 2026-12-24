@@ -1,5 +1,11 @@
 document:
     title: "MixaManager"
+    top: "Top"
+    bottom: "Bottom"
+    bookmark: "Закладка"
+    bookmarkKey: "Alt+B"
+    terminalsKey: "Alt+T"
+    terminalsTitle: "Терминалы и закладки"
     full: "F9 PICKFILES PICKCOMMANDS OPTIONS FONT THEME RIGHTS SYSTEM SERVICE STARTUP KEYS ABOUT F1 PROTECTED GRANTS REVOKE ACCESS COLORS POINTER RESET"
     item:
         key: "SIDE"
@@ -11,6 +17,12 @@ document:
             item:
                 key: "FILES"
                 caption: "Файлы"
+            item:
+                key: "TERMINALS"
+                caption: "Терминалы и закладки"
+            item:
+                key: "SORT"
+                caption: "Сортировка"
             item:
                 key: "COMMANDS"
                 caption: "Команды"
@@ -333,6 +345,15 @@ document:
                 key: "RUN"
                 caption: "Ввести команду"
             item:
+                key: "PTYCAT"
+                caption: "Терминал · cat -n"
+            item:
+                key: "PTYLESS"
+                caption: "Терминал · less"
+            item:
+                key: "TERMINALS"
+                caption: "Терминалы и закладки"
+            item:
                 key: "HISTORY"
                 caption: "История команд"
             item:
@@ -393,6 +414,9 @@ document:
                 key: "PICKCOMMANDS"
                 caption: "Commands"
             item:
+                key: "TERMINALS"
+                caption: "Terminals"
+            item:
                 key: "OPTIONS"
                 caption: "Options"
             item:
@@ -418,3 +442,13 @@ document:
             item:
                 key: "RIGHTCOMMANDS"
                 caption: "Справа"
+    item:
+        key: "SORT"
+        caption: "Сортировка"
+        payload:
+            item:
+                key: "SORTNAME"
+                caption: "По имени"
+            item:
+                key: "SORTORIGINAL"
+                caption: "Исходный порядок"

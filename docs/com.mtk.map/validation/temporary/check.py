@@ -141,7 +141,7 @@ def window_check(e, root):
     app, child = session.app, session.targets['0/0.2']
     assert app.page.items[0].payload['book']['chapter'] == '11'
     assert app.page.items[1].kind == 'buttons' and len(state['rows'][2]['buttons']) == 10
-    assert len(state['rows'][0]['buttons']) == 5
+    assert len(state['rows'][0]['buttons']) == 6
     assert [x['height'] for x in state['styles'].values()] == ['20', '16', '18']
     duplicate = doc.external(e, (doc.DRAFT / 'layout.lmx').read_bytes())
     assert duplicate.items[1].kind == 'workspace'
@@ -357,7 +357,7 @@ def screens(e, root):
     for w,h in [(900,500), (500,900), (500,500)]:
         rows = state(w,h)
         ws = rows[1]['child']
-        assert len(rows[0]['buttons']) == 5 and len(rows[2]['buttons']) == 10
+        assert len(rows[0]['buttons']) == 6 and len(rows[2]['buttons']) == 10
         assert ws['stacked'] == (h>w) and [p['side'] for p in ws['panels']] == [0,1]
         assert session.targets['0/0.2'].side == 0 and app.trail.at == 2
     assert turn('PICKFILES')['full'] == 1
@@ -392,6 +392,132 @@ def screens(e, root):
     print('orientation, explicit sides, settings, MP3 controls and full preview OK')
 
 
+def terminals(e, root):
+    import time
+    session = Session(e, root)
+    app = session.app
+    def turn(**event):
+        return session.update(dict(path='0', **event))
+    def wait(condition):
+        deadline = time.monotonic() + 4
+        while time.monotonic() < deadline:
+            app.pump()
+            if condition():
+                return
+            time.sleep(.01)
+        raise AssertionError((app.console.log, app.children))
+    def command(text):
+        app.console.text, app.console.pos = text, len(text)
+        app.press('ENTER')
+
+    state = session.update({})
+    assert [k for k, _ in state['rows'][0]['buttons']][2:4] == ['PICKCOMMANDS', 'TERMINALS']
+    assert all(key != 'BOOKMARK' for _, entries in app.menus.values() for key, _ in entries)
+    assert 'BOOKMARK' not in [i.key for i in app.page.items]
+    turn(side=0, key='BOOKMARK')
+    turn(side=0, key='BOOKMARK')
+    turn(side=1, key='BOOKMARK')
+    assert app.paths == [root/'MIX', root/'LMX'/'address.lm2']
+    turn(side=1, key='TERMINALS')
+    assert [r.caption for r in app.page.items] == ['Left', 'Right', '/MIX', '/LMX/address.lm2']
+    assert [r.detail for r in app.page.items[2:]] == ['★', '★']
+    app.press('RIGHTMENU')
+    app.press('SORT')
+    app.press('SORTNAME')
+    assert [r.caption for r in app.page.items] == ['Left', 'Right', '/LMX/address.lm2', '/MIX']
+    app.press('RIGHTMENU')
+    app.press('SORT')
+    app.press('SORTORIGINAL')
+    assert app.page.items[2].caption == '/MIX'
+    app.press('SWAP')
+    assert app.side == 0
+    app.press('ESC')
+    other = app.pages[0]
+    turn(side=1, key='TERMINALS')
+    app.activate(app.page.items[3])
+    assert app.side == 1 and app.page.location == root/'LMX'/'address.lm2' and app.pages[0] is other
+    app.press('ESC')
+    assert app.side == 1 and app.page.switcher
+    app.activate(app.page.items[0])
+    assert app.side == 0 and not app.page.switcher
+    turn(key='TERMINALS')
+    app.activate(app.page.items[2])
+    assert app.side == 0 and app.page.folder == root/'MIX'
+    portrait = session.update(dict(width=680, height=36, screenWidth=700, screenHeight=1100))
+    assert portrait['rows'][2]['columns'] == 5 and len(portrait['rows'][2]['buttons']) == 10
+    assert [t for k,t in portrait['rows'][0]['buttons']][::5] == ['Top', 'Bottom']
+    app.press('TERMINALS')
+    assert [r.caption for r in app.page.items[:2]] == ['Top', 'Bottom']
+    app.press('ESC')
+    app.press('TOGGLE')
+    app.console.text, app.console.pos = 'uname suffix', 5
+    app.press('ENTER')
+    wait(lambda: app.transcript.job is None)
+    assert app.console.text == ' suffix' and app.console.pos == 0
+    assert 'Linux\n[exit 0]' in app.transcript.file.read_text()
+    command('wc')
+    command('Строка')
+    app.press('CTRL+D')
+    wait(lambda: app.transcript.job is None)
+    assert app.console.log[-2].strip() == '1'
+    command('pty cat')
+    first = app.active_child
+    assert first and not app.shown
+    for k in [*'Привет', 'ENTER']:
+        app.press(k)
+    def screen(child):
+        return '\n'.join(child.display(20, 68)[0])
+    wait(lambda: screen(first).count('Привет') == 2)
+    app.press('TOGGLE')
+    assert app.shown and not app.active_child and len(app.children) == 1
+    app.press('PTYLESS')
+    second = app.active_child
+    wait(lambda: 'include:' in screen(second))
+    turn(key='TERMINALS')
+    assert [r.payload[0] for r in app.page.items] == [0, 1, 2, 2, 3, 3]
+    assert [r.payload[1] for r in app.page.items[2:4]] == [first.ident, second.ident]
+    stale = app.page.items[3]
+    app.activate(app.page.items[2])
+    assert app.active_child is first and 'Привет' in screen(first)
+    app.press('TERMINALS')
+    app.activate(stale)
+    app.press('q')
+    wait(lambda: app.active_child is None)
+    assert app.shown and len(app.children) == 1
+    app.press('TERMINALS')
+    app.activate(stale)
+    assert app.page.switcher and app.active_child is None
+    app.activate(app.page.items[2])
+    app.press('CTRL+D')
+    wait(lambda: not app.children)
+    assert app.shown
+    turn(key='TERMINALS')
+    app.page.focus = 2
+    app.press('DELETE')
+    assert app.paths == [root/'LMX'/'address.lm2']
+    print('shared paths, explicit sort, 0.1.2 stdin/log, two real PTYs, resume and exit OK')
+
+
+def vt_screen(e):
+    assert e.run(26, 6, 28) == (1,)
+    def feed(raw):
+        e.file.write_bytes(raw)
+        assert e.exchange(f'27 -1 0 0 {e.file}') == ['0']
+        return e.file.read_bytes()
+    def read():
+        rows, y, x = map(int, e.exchange('28'))
+        return [e.process.stdout.readline().rstrip('\n') for _ in range(rows)], y, x
+    feed(b'base\x1b[?1049h\x1b[2J\x1b[3;')
+    feed(b'5H' + 'Я'.encode()[:1])
+    feed('Я'.encode()[1:])
+    lines, y, x = read()
+    assert lines[2].strip() == 'Я' and (y, x) == (2, 5), (lines, y, x)
+    assert feed(b'\x1b[6n') == b'\x1b[3;6R'
+    feed(b'\x1b[?1049l')
+    assert read()[0][0] == 'base'
+    print('VT alternate screen, split UTF-8 and CSI, cursor and replies OK')
+
+
 if __name__ == '__main__':
     if not __debug__:
         raise SystemExit('Run with assertions enabled')
@@ -404,6 +530,7 @@ if __name__ == '__main__':
             viewer(engine, Path(tmp))
         with tempfile.TemporaryDirectory() as tmp:
             window_check(engine, Path(tmp))
-        for test in (collections, relative_paths, screens):
+        vt_screen(engine)
+        for test in (collections, relative_paths, screens, terminals):
             with tempfile.TemporaryDirectory() as tmp:
                 test(engine, Path(tmp))

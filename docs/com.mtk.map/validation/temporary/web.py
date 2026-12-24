@@ -65,6 +65,7 @@ class Session:
         return next(k for k, v in self.styles.items() if v == spec)
 
     def state(self, app, path, parent):
+        app.orient(self.stacked)
         font = self.style(app.style, parent)
         terminal = self.style(app.terminal_style, font)
         info = self.fonts.get(font)
@@ -72,8 +73,8 @@ class Session:
             app.font_info = f"{info['name']} · {info['size']} px\n{info['cw']} × {info['ch']} px"
         self.targets[path] = app
         height = 4 if '/' in path else self.rows
-        if self.stacked and not app.full:
-            height = max(2, (height - 4) // 2)
+        if self.stacked and not app.full and app.shown:
+            height = max(2, (height - 6) // 2)
         if app.height != height:
             app.resize(height)
         panels = []
@@ -90,6 +91,10 @@ class Session:
                     item = p.items[i]
                     row = dict(i=i, caption=item.caption[p.offset:], detail=item.detail,
                                marked=item.marked, kind=item.kind)
+                    if item.action == 'switch':
+                        row['identity'] = item.key
+                    if item.action == 'key' and self.stacked:
+                        row['caption'] = app.vertical.get(item.key, row['caption'])
                     if p.match and p.match[0] == i:
                         row['hit'] = [p.match[1] - p.offset, len(p.query)]
                     if item.action == 'media':
@@ -100,15 +105,21 @@ class Session:
                         child = item.payload
                         row['child'] = self.state(child, f'{path}/{side}.{i}', style)
                     rows.append(row)
-            labels = [entry.label or (entry.folder.name if entry.folder else entry.title)
+            labels = [(app.vertical[entry.panel_key] if self.stacked and entry.panel_key else
+                       entry.label or (entry.folder.name if entry.folder else entry.title))
                       for entry in trail.entries]
-            panels.append(dict(side=side, expand=p.preview and not app.full, slot=trail.slot,
+            place = app.location(side)
+            panels.append(dict(side=side, saved=place in app.paths, canSave=place is not None,
+                               expand=p.preview and not app.full, slot=trail.slot,
                                media=p.current.payload if p.current and p.current.action == 'media' else '',
                                font=style, title=p.title, trail=labels, at=trail.at, rows=rows, focus=p.focus,
                                count=len(p.items), query=p.query, found=p.match is not None, top=p.top))
         width = self.width // (1 if self.stacked else 2 ** path.count('/')) - 32 * path.count('/')
         cols = max(12, (width - 24) // self.fonts.get(terminal, {'cw': 10})['cw'])
-        log, actual, cursor, column = app.console.display(app.engine, cols, app.height + 5, app.shown)
+        if app.active_child:
+            log, actual, cursor, column = app.active_child.display(app.height + 5, cols)
+        else:
+            log, actual, cursor, column = app.console.display(app.engine, cols, app.height + 5, app.shown)
         index, advance = 0, 0
         for char in log[actual]:
             if advance >= column and cells(char):
@@ -117,7 +128,10 @@ class Session:
             advance += cells(char)
         return dict(path=path, panels=panels, stacked=self.stacked, full=app.full, light=app.light, pointer=app.pointer, active=app.side, shown=app.shown, rows=app.height,
                     font=font, terminal=terminal, lines=[log[actual]] if app.shown else log,
-                    cursor=cursor, column=column, index=index, running=app.running)
+                    cursor=cursor, column=column, index=index, running=app.running,
+                    hosted=app.active_child.name if app.active_child else '',
+                    bookmark=app.hotkeys['bookmark'] + ' ' + app.hotkeys['bookmarkKey'],
+                    switchKey=app.hotkeys['terminalsKey'])
 
     def update(self, event):
         if 'metrics' in event:
@@ -155,6 +169,8 @@ class Session:
                         app.find(event['search'], event['direction'])
                 elif 'index' in event:
                     if 0 <= event['index'] < len(app.page.items):
+                        if app.page.switcher and app.page.items[event['index']].key != event.get('identity'):
+                            return self.update({})
                         app.page.focus = event['index']
                         if event.get('open'):
                             app.activate(app.page.current)
@@ -166,6 +182,9 @@ class Session:
                         app.press(key)
             except (OSError, ValueError) as exc:
                 app.push(paragraphs('Ошибка', str(exc)))
+        for app in self.apps.values():
+            app.pump()
+            app.orient(self.stacked)
         self.targets = {}
         rows = []
         paths = {key: str(i) for i, key in enumerate(self.apps)}
@@ -175,12 +194,16 @@ class Session:
             elif row.kind == 'buttons':
                 target = paths[row.target]
                 if self.apps[row.target].shown:
-                    rows.append(dict(buttons=row.payload, path=target))
+                    app = self.apps[row.target]
+                    cols, = app.engine.run(22, self.stacked, row.key == 'keys', len(row.payload))
+                    rows.append(dict(buttons=app.oriented(row.payload), path=target, columns=cols,
+                                     functions=row.key == 'keys', switchKey=app.hotkeys['terminalsKey']))
             else:
                 rows.append(dict(caption=row.caption))
         if self.focus not in self.targets:
             self.focus = '0'
         return dict(rows=rows, focus=self.focus, styles=self.styles, fonts=self.fonts, font=self.default,
+                    polling=any(a.children or (a.transcript and a.transcript.job) for a in self.apps.values()),
                     header=self.doc.source['header']['item'])
 
 

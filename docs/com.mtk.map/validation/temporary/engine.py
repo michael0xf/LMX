@@ -12,7 +12,8 @@ from tools.lmx_dev import catalogue
 
 class Engine:
     def __init__(self, folder):
-        root = Path(folder).resolve()
+        root = self.root = Path(folder).resolve()
+        self.resources = []
         self.private = tempfile.TemporaryDirectory(prefix='map-read-')
         self.file = Path(self.private.name).resolve() / 'wire.lmx'
         if any(c.isspace() for c in str(self.file)):
@@ -24,6 +25,8 @@ class Engine:
         return self
 
     def __exit__(self, *_):
+        for obj in self.resources:
+            obj.close()
         self.private.cleanup()
         self.process.stdin.close()
         self.process.stdout.close()
@@ -39,7 +42,7 @@ class Engine:
         return line.split()
 
     def run(self, cmd, *args):
-        if cmd in (10, 16) or not 2 <= cmd <= 21 or len(args) > 5 or any(abs(n) > 500_000_000 for n in args):
+        if cmd in (10, 16) or not 2 <= cmd <= 26 or len(args) > 5 or any(abs(n) > 500_000_000 for n in args):
             raise ValueError('out of range for the small terminal harness')
         fields = [cmd, *args, *([0] * (5 - len(args)))]
         return tuple(map(int, self.exchange(' '.join(str(int(n)) for n in fields))))

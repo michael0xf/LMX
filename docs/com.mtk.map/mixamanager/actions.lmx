@@ -25,6 +25,27 @@ MixaActions:
             if: ws\side = 1
                 trail := ws\right
             page := MixaHistory\current(trail)
+        if: command\terminalList
+            handled :int MixaSessions\intercept(host, ws, host\terminalsKey())
+            return
+        if: command\terminalChoice
+            MixaSessions\choose(host ws trail command)
+            return
+        if: command\deleteBookmark
+            host\removePath(ws\sessions\paths command\value)
+            ws\sessions\revision += 1
+            return
+        if: command\sort
+            target :@ host\behindMenus(trail)
+            if: host\isSwitcher(target)
+                ws\sessions\byName := command\byName
+                ws\sessions\revision += 1
+            else:
+                host\sortDocument(target command\byName)
+            return
+        if: command\submitLine
+            MixaProcess\submit(host ws)
+            return
         if: command\independent
             doc :@ host\independentDocument(command)
             if: ws\full = 1
@@ -44,6 +65,9 @@ MixaActions:
         if: command\collection || MixaShell\guard\review(files\hasRoots(), command\unrelated, command\reviewed)
             list :@ files\collection(command)
             MixaFollow\open(host ws trail command\edge list)
+            return
+        if: command\hosted
+            MixaProcess\start(host ws command\profile)
             return
         if: command\selectionEdit
             files\edit(command)

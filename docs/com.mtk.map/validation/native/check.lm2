@@ -72,7 +72,7 @@ MixaCheck:
             c.printf("bars %d, buttons %d, workspaces %d\n" bars buttons workspaces)
             if: workspaces != 1
                 return: 35
-            if: which = 0 && (rows != 3U || bars != 2 || buttons != 15)
+            if: which = 0 && (rows != 3U || bars != 2 || buttons != 16)
                 return: 36
             if: which = 1 && (rows != 4U || bars != 1 || buttons != 3)
                 return: 37
@@ -128,5 +128,13 @@ MixaCheck:
                 return: 48
             if: MixaShell\window\target(1 0 3 0) != -1 || MixaShell\window\target(1 0 3 1) != 1 || MixaShell\guard\review(1 1 0) != 1
                 return: 49
+            if: MixaTerminal\layout\columns(1 1 10) != 5 || MixaTerminal\layout\columns(0 1 10) != 10 || MixaTerminal\layout\columns(1 0 6) != 6
+                return: 50
+            if: MixaTerminal\input\route(1 0 0) != 3 || MixaTerminal\input\route(1 0 1) != 0 || MixaTerminal\input\route(0 0 0) != 2
+                return: 51
+            if: MixaTerminal\pick\target(3 0 1) != 0 || MixaTerminal\pick\target(3 1 1) != 1 || MixaTerminal\pick\target(2 1 0) != -1
+                return: 52
+            if: MixaTerminal\command\take(9 4) != 4 || MixaTerminal\command\take(9 10) != -1
+                return: 53
             c.puts("Mix + MixaManager OK")
             return: 0

@@ -5,6 +5,7 @@ from pathlib import Path
 import re
 import document as doc
 import shlex
+from terminals import Hosted, Transcript, PLAIN, INTERACTIVE
 import unicodedata
 
 MOVE = {'UP': 1, 'DOWN': 2, 'PGUP': 3, 'PGDN': 4, 'HOME': 5, 'END': 6,
@@ -67,7 +68,12 @@ class Page:
     revision: int = 0
     editor: object = None
     preview: bool = False
+    return_across: bool = False
     collection: bool = False
+    location: Path | None = None
+    switcher: bool = False
+    panel_key: str = ""
+    original: list | None = None
     pending: object = None
 
     @property
@@ -225,6 +231,7 @@ class Manager:
                                 if r.action == 'view' and r.caption == part['initial']), None)
                     if row:
                         instance.push(listing(instance.checked(row.payload)))
+                        instance.page.location = row.payload
                 if 'find' in part:
                     instance.find(part['find'])
             instance.side = 0
@@ -267,6 +274,13 @@ class Manager:
                 engine.legacy(4, slot=slot)
         line = data['terminal']['line']
         self.console = Console(text=line, pos=len(line))
+        self.transcript = Transcript(engine, self.console) if self.root else None
+        self.vertical = {'LEFTMENU': data_menu['top'], 'RIGHTMENU': data_menu['bottom']}
+        self.vertical.update(LEFTFILES='Сверху', LEFTCOMMANDS='Сверху', RIGHTFILES='Снизу', RIGHTCOMMANDS='Снизу')
+        self.title = data_menu['terminalsTitle']
+        self.hotkeys = {k: data_menu[k] for k in ('bookmark', 'bookmarkKey', 'terminalsKey')}
+        self.stacked = self.by_name = False
+        self.children, self.paths, self.nextid, self.active_child = {}, [], 0, None
         self.side, self.shown = 0, 1
         self.running = True
         self.outbox = []
@@ -318,6 +332,8 @@ class Manager:
             self.sync_marks()
             if self.page.collection:
                 self.review(self.page.pending, replace=True)
+            if self.page.switcher:
+                self.sync_switchers()
         self.page.move(self.engine, self.height, 0)
 
     def push(self, page):
@@ -328,7 +344,7 @@ class Manager:
         current = self.page.current
         # Re-entering an identical transition reuses the stored viewport.
         # A new local edit or plan must not silently rebind an old handle.
-        page.edge = (page.label, page.raw, page.preview, current.key if current else None,
+        page.edge = (page.label, page.raw, page.preview, page.return_across, page.location, current.key if current else None,
                      object() if page.editor or page.collection else None,
                      tuple(i.payload for i in page.items if i.action == 'commit'))
         page.move(self.engine, self.height, 0)
@@ -338,7 +354,7 @@ class Manager:
         if self.full == 2 or (self.full == 1 and not self.whole.at):
             self.full = 0
             return
-        preview = self.page.preview
+        preview = self.page.return_across
         self.visit(self.trail.at - 1)
         if preview and not self.page.preview:
             self.side = 1 - self.side
@@ -420,8 +436,9 @@ class Manager:
             self.full = 1
             page.move(self.engine, self.height, 9)
 
-    def open_file(self, path):
-        target = self.target(1)
+    def open_file(self, path, target=None):
+        if target is None:
+            target = self.target(1)
         if target < 0:
             return
         path = self.checked(path)
@@ -436,6 +453,8 @@ class Manager:
         if page is None:
             page = doc.publish(self.engine, listing(path))
         page.preview = True
+        page.return_across = target != self.side
+        page.location = path
         self.side = target
         self.pending = path.name
         self.push(page)
@@ -451,6 +470,8 @@ class Manager:
             entries = self.upper
         action = 'media' if key == 'PLAYER' else 'key'
         page = Page(title, [Item(k, label, k, action, k) for k, label in entries], menu=True)
+        if key == 'SIDE':
+            page.panel_key = 'RIGHTMENU' if self.side else 'LEFTMENU'
         if key in self.independent_keys:
             self.independent(page)
         else:
@@ -642,6 +663,9 @@ class Manager:
         if not item:
             return
         act, data = item.action, item.payload
+        if act == 'switch':
+            self.select(*data)
+            return
         if act == 'view' and not reviewed and self.marks[0]:
             self.review(('Просмотр', item))
             return
@@ -714,24 +738,162 @@ class Manager:
         elif act == 'commit':
             self.commit(data)
 
+    def orient(self, stacked):
+        if self.stacked != stacked:
+            self.stacked = stacked
+            self.sync_switchers()
+
+    def oriented(self, entries):
+        return [(k, self.vertical.get(k, label) if self.stacked else label) for k, label in entries]
+
+    def location(self, side):
+        if not self.root or self.full == 1:
+            return None
+        trail = self.trails[side]
+        for p in reversed(trail.entries[:trail.at + 1]):
+            if p.location or p.folder:
+                return p.location or p.folder
+        return None
+
+    def remember(self):
+        path = self.location(self.side)
+        if path and path not in self.paths:
+            self.paths.append(self.checked(path))
+            self.sync_switchers()
+
+    def switch_rows(self):
+        labels = self.oriented([('LEFTMENU', 'Left'), ('RIGHTMENU', 'Right')])
+        pins = [Item(key, caption, (i, None), 'switch') for i, (key, caption) in enumerate(labels)]
+        rows = [Item(f'app-{i}', job.name + f'  #{i}', (2, i), 'switch', 'PTY')
+                for i, job in self.children.items()]
+        for path in self.paths:
+            label = '/' if path == self.root else '/' + str(path.relative_to(self.root))
+            rows.append(Item('path-' + label, label, (3, path), 'switch', '★'))
+        if self.by_name:
+            rows.sort(key=lambda row: row.caption.casefold())
+        return pins + rows
+
+    def switcher(self):
+        self.full, self.shown, self.active_child = 0, 1, None
+        if not self.page.switcher:
+            p = doc.publish(self.engine, Page(self.title, self.switch_rows(), menu=True))
+            p.switcher = True
+            self.push(p)
+        self.sync_switchers()
+
+    def sync_switchers(self):
+        for p in self.pages:
+            if not p.switcher:
+                continue
+            row = p.current
+            fresh = doc.publish(self.engine, Page(self.title, self.switch_rows(), menu=True))
+            p.items, p.raw = fresh.items, fresh.raw
+            p.focus = next((j for j, r in enumerate(p.items) if r.key == row.key), 0)
+            p.match = None
+            p.move(self.engine, self.height, 9)
+
+    def select(self, kind, value):
+        target, = self.engine.run(24, kind, self.side, kind == 2 and value in self.children)
+        if target < 0:
+            return
+        if kind == 3:
+            if value not in self.paths:
+                return
+            path = self.checked(value)
+            if path.is_dir():
+                self.change(path)
+            else:
+                self.open_file(path, target)
+            return
+        if self.page.switcher:
+            self.back()
+        if target == 2:
+            self.active_child = self.children[value]
+            self.shown = 0
+        else:
+            self.side = target
+            if self.page.switcher:
+                self.back()
+
+    def sort(self, named):
+        # Skip the side and sort menus, but keep their trail for Forward.
+        while self.page.menu and not self.page.switcher and self.trail.at:
+            self.back()
+        p = self.page
+        if p.switcher:
+            self.by_name = named
+            self.sync_switchers()
+        elif p.items:
+            if p.original is None:
+                p.original = list(p.items)
+            selected = p.current
+            p.items = sorted(p.original, key=lambda row: row.caption.casefold()) if named else list(p.original)
+            p.focus = p.items.index(selected)
+            p.match = None
+            p.move(self.engine, self.height, 9)
+
+    def launch(self, name):
+        if not self.root or name not in INTERACTIVE or len(self.children) >= 8:
+            raise ValueError('Терминал недоступен')
+        self.nextid += 1
+        host = Hosted(self.engine, self.nextid, name, self.base(self.side).folder)
+        self.children[self.nextid] = self.active_child = host
+        self.shown = 0
+        self.sync_switchers()
+
+    def finish(self, child):
+        self.children.pop(child.ident)
+        if self.active_child is child:
+            self.active_child, self.shown = None, 1
+        child.close()
+        self.engine.resources.remove(child)
+        self.sync_switchers()
+
+    def quit(self):
+        for child in list(self.children.values()):
+            self.finish(child)
+        if self.transcript:
+            self.transcript.close()
+        self.running = False
+
+    def pump(self):
+        if self.transcript:
+            self.transcript.pump()
+        for child in list(self.children.values()):
+            if not child.pump():
+                self.finish(child)
+
     def command(self):
         c = self.console
-        text = c.text
-        c.log.append('> ' + text)
-        c.text, c.pos = '', 0
+        end, = self.engine.run(25, len(c.text), c.pos)
+        if end < 0:
+            raise ValueError('Позиция курсора')
+        text, c.text, c.pos = c.text[:end], c.text[end:], 0
+        if self.transcript:
+            self.transcript.record('> ' + text)
+            if self.transcript.job:
+                self.transcript.send(text)
+                return
+        else:
+            c.log.append('> ' + text)
         words = shlex.split(text)
         if not words:
             return
         op, *args = words
         p = self.base(self.side)
-        if p is None and op in ('pwd', 'ls', 'cd'):
+        if (p is None or not self.transcript) and op in ('pwd', 'ls', 'cd'):
             c.log.append('Каталог не подключён')
+        elif self.transcript and op in PLAIN and not args:
+            self.transcript.start(op, p.folder)
+        elif op == 'pty' and len(args) == 1:
+            self.launch(args[0])
         elif op == 'pwd':
-            c.log.append(str(p.folder))
+            self.transcript.record(str(p.folder))
         elif op == 'ls':
-            c.log.extend(i.caption for i in p.items)
+            for item in p.items:
+                self.transcript.record(item.caption)
         elif op == 'echo':
-            c.log.append(' '.join(args))
+            (self.transcript.record if self.transcript else c.log.append)(' '.join(args))
         elif op == 'clear':
             c.log.clear()
         elif op == 'cd' and len(args) == 1:
@@ -740,11 +902,44 @@ class Manager:
             self.page.focus = int(args[0]) - 1
             self.page.move(self.engine, self.height, 9)
         elif op == 'quit':
-            self.running = False
+            self.quit()
         else:
             c.log.append('pwd   ls   cd <путь>   echo   clear   go <номер>   quit')
+            if self.transcript:
+                c.log.append('uname   date   wc   pty cat   pty less   Alt+T')
 
     def press(self, key, reviewed=False):
+        route, = self.engine.run(23, self.active_child is not None, self.shown, key == 'TERMINALS')
+        if route == 0:
+            self.switcher()
+            return
+        if route == 3:
+            if key == 'TOGGLE':
+                self.active_child, self.shown = None, 1
+            elif key == 'ENDCHILD':
+                self.finish(self.active_child)
+            else:
+                self.active_child.send(key)
+            return
+        if key == 'CTRL+D' and self.transcript and self.transcript.job:
+            self.transcript.send(None)
+            return
+        if route == 1 and key == 'BOOKMARK':
+            self.remember()
+            return
+        if route == 1 and key in ('SORTNAME', 'SORTORIGINAL'):
+            self.sort(key == 'SORTNAME')
+            return
+        if route == 1 and key == 'CANCEL' and self.transcript and self.transcript.job:
+            self.transcript.job.terminate()
+            self.shown = 0
+            return
+        if route == 1 and key == 'DELETE' and self.page.switcher:
+            kind, path = self.page.current.payload
+            if kind == 3:
+                self.paths.remove(path)
+                self.sync_switchers()
+            return
         if self.shown:
             if key == 'EXPAND':
                 if self.target(3) >= 0:
@@ -769,7 +964,8 @@ class Manager:
                     'ENTER', 'ESC', 'BACK', 'FORWARD', 'BACKSPACE', 'LEFT', 'RIGHT', 'TOGGLE', 'F10'):
                 return
             unrelated = key in ('F4', 'F7', 'F10', 'CALC', 'NOTES', 'PLAYER', 'SAMPLE',
-                                'ARCHIVE', 'CONTACTS', 'NOTIFY', 'JOBS', 'CAMERA', 'LOCATION', 'ADDRESS', 'RUN')
+                                'ARCHIVE', 'CONTACTS', 'NOTIFY', 'JOBS', 'CAMERA', 'LOCATION', 'ADDRESS', 'RUN',
+                                'PTYCAT', 'PTYLESS')
             if unrelated and self.engine.run(18, bool(self.marks[0]), 1, reviewed)[0]:
                 self.review((key, None))
                 return
@@ -783,7 +979,7 @@ class Manager:
             self.trails.reverse()
             return
         if key == 'F10':
-            self.running = False
+            self.quit()
         elif action == 1 and p.editor and p.focus == 0 and (key in EDIT or len(key) == 1):
             self.edit_field(key)
         elif key == 'ENTER' and (not self.shown or (self.console.text and p.folder is not None)):
@@ -814,6 +1010,8 @@ class Manager:
             p.move(self.engine, self.height, 2)
         elif key == 'FORWARD':
             self.forward()
+        elif key in ('PTYCAT', 'PTYLESS'):
+            self.launch(key[3:].lower())
         elif key == 'SAMPLE':
             self.push(doc.external(self.engine, (doc.DRAFT / 'example.lmx').read_bytes()))
         elif key == 'MARKS':
@@ -846,7 +1044,10 @@ class Manager:
 
 
 HELP = """Tab меняет сторону. Ctrl+U меняет панели местами.
-Ctrl+O скрывает или показывает обе панели.
+Ctrl+O скрывает обе панели или возвращает их из терминала.
+Alt+B сохраняет путь. Alt+T открывает общий список. Delete удаляет закладку.
+date, uname, wc используют журнал. Ctrl+D закрывает ввод.
+pty cat и pty less открывают отдельные терминалы.
 ↑ ↓ Home End PgUp PgDn перемещают выделение. Insert ставит метку.
 F2 открывает меню стороны, F9 открывает общее меню. Esc возвращает прежний список.
 Enter открывает строку или исполняет набранную команду.

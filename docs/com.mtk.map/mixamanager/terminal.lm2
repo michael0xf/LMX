@@ -1,0 +1,52 @@
+# One workspace, two directory trails, one terminal switcher.
+# Owner identity belongs to the invocation. Bookmarks contain only a path.
+MixaTerminal:
+    layout:
+        stacked :int
+        functions :int
+        count :int
+        return: int
+        columns:
+            if: stacked && functions && count = 10
+                return: 5
+            return: count
+    input:
+        host :int
+        visible :int
+        switching :int
+        return: int
+        # 0 switcher, 1 manager, 2 editable line, 3 PTY/ConPTY.
+        route:
+            if: switching != 0
+                return: 0
+            if: host != 0
+                return: 3
+            if: visible = 0
+                return: 2
+            return: 1
+    pick:
+        kind :int
+        side :int
+        live :int
+        return: int
+        # 0/1 select a panel, 2 attach a live child, 3 open a saved path.
+        # A returned side always refers to the invoking workspace.
+        target:
+            if: side < 0 || side > 1
+                return: -1
+            if: kind = 0 || kind = 1
+                return: kind
+            if: kind = 2 && live != 0
+                return: 2
+            if: kind = 3
+                return: side
+            return: -1
+    command:
+        lengthOfLine :int
+        caret :int
+        return: int
+        # 0.1.2 sends only the prefix preceding the caret.
+        take:
+            if: caret < 0 || caret > lengthOfLine
+                return: -1
+            return: caret

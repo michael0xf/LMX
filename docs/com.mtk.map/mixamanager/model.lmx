@@ -97,6 +97,7 @@ MixaMount:
         instance\right := MixaHistory\start(MixaMount\page(host\resolve(data\right), instance\style, host))
         instance\left\files := host\filesFor(data\left)
         instance\right\files := host\filesFor(data\right)
+        instance\sessions := MixaSessions\create()
         instance\menus := host\localDocument("menus.lmx")
         instance\terminal := host\terminal(data\terminal, host\font(instance\style data\terminal))
         return: instance
@@ -108,6 +109,7 @@ MixaWorkspace:
     left :@
     right :@
     terminal :@
+    sessions :@
     style :@
     shown :int 1
     side :int 0
@@ -138,7 +140,9 @@ MixaPages:
                 MixaPages\paint(item\child, canvas\region(item))
             else:
                 if: item\buttons != 0
-                    canvas\bar(item\buttons)
+                    vertical :int MixaShell\geometry\stacked(canvas\screenWidth(), canvas\screenHeight())
+                    columns :int MixaTerminal\layout\columns(vertical, canvas\isFunctionBar(item), canvas\keyCount(item))
+                    canvas\bar(item\buttons columns vertical)
                 else:
                     canvas\row(number := i + 1, focus := i = page\focus, marked := item\marked, caption := item\caption, detail := item\detail, offset := page\offset)
             i += 1
@@ -148,6 +152,8 @@ MixaPages:
     panel:
         throws: copy(@MapThrows)
         page :@ MixaHistory\current(trail)
+        if: canvas\hasLocation(trail)
+            canvas\hotButton(trail "BOOKMARK" "Alt+B")
         canvas\header(page\document, trail\entries, trail\index, page\query, page\occurrence)
         if: page\preview && canvas\isPart()
             canvas\expandButton()
@@ -157,6 +163,10 @@ MixaPages:
     canvas :@
     paint:
         throws: copy(@MapThrows)
+        if: workspace\sessions\attached != 0
+            canvas\terminalBar("TERMINALS" "Alt+T" "Ctrl+O")
+            canvas\fitAndDrawScreen(workspace\sessions\attached workspace\terminal\style)
+            return
         if: workspace\shown != 0
             workspace\terminal\projectCurrentLine(canvas)
             if: workspace\full = 0
@@ -193,6 +203,9 @@ MixaManagerMessage:
         workspace :@ host\visibleWorkspace(\root target)
         if: workspace = 0
             throw: MapFailure("expired workspace")
+        if: MixaSessions\intercept(host workspace key)
+            MixaManagerMessage\redraw(workspace)
+            return
         if: workspace\full != 0 && workspace\shown && (key = 9 || key = 16)
             return
         MixaShell\screen\Screen\side := workspace\side
@@ -205,7 +218,10 @@ MixaManagerMessage:
             workspace\left := workspace\right
             workspace\right := held
         if: where = 2
-            workspace\terminal\press(key)
+            if: host\isEnter(key)
+                MixaProcess\submit(host workspace)
+            else:
+                workspace\terminal\press(key)
         if: where = 1
             trail :@ workspace\left
             if: workspace\side != 0
@@ -217,4 +233,20 @@ MixaManagerMessage:
                 MixaPages\move(page, canvas\height(page), key)
             else:
                 MixaActions\press(host workspace trail page key)
+        MixaManagerMessage\redraw(workspace)
+    ---
+    workspace :@
+    redraw:
+        throws: copy(@MapThrows)
+        if: host\staleSwitcher(workspace, workspace\sessions\revision, canvas\screenHeight() > canvas\screenWidth())
+            host\refreshSwitchersByKey(workspace, MixaSessions\document(host workspace))
         MixaPages\draw(\root canvas)
+    ---
+    target :[]char
+    event :@
+    process:
+        throws: copy(@MapThrows)
+        workspace :@ host\ownedWorkspace(\root target)
+        if: workspace != 0
+            MixaProcess\receive(host workspace event)
+            MixaManagerMessage\redraw(workspace)

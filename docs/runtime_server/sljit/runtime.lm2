@@ -1,0 +1,159 @@
+# One descriptor belongs to one serialized Thread and one logical entry.
+# Operands are live, admitted graph addresses. No source, L1 text or C text.
+# This path accepts only a leaf already in the emitter's expression subset.
+RuntimeSljit:
+    import: @layout
+    Shape:
+        int: a b
+        return: int
+    Binary :: @Shape
+    Slot:
+        active :@ 0
+        body :@ 0
+        pending :@ 0
+        nextBody :@ 0
+        held :int 0
+    ---
+    # Identity and shape, never method selection by a coincident spelling.
+    # A group carries precisely int: a b, return: int, and the requested CODE.
+    shape:
+        group :@KernelLmx
+        method :@KernelLmx
+        left :@@
+        right :@@
+        return: int
+        inspect:
+            if: group = 0 || method = 0
+                return: 15
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            cells :@@ (cast: (@@) group\storage)
+            at :size_t 0U
+            count :int 0
+            while: at < length(group)
+                slot :@@ cells + at
+                at := at + 1U
+                if: SljitEmit\cell_of\real(slot) = 0
+                    continue
+                if: Printer\arena_place\field(arena slot) != Printer\field\frame || slot@ = 0
+                    return: 15
+                name :@KernelLmx Names\arena_slot\lookup(arena slot)
+                if: name = 0
+                    return: 15
+                row :@KernelLmx (cast: (@KernelLmx) slot@)
+                @@: first := 0, second := 0
+                used :size_t SljitEmit\node_cells\carried(row @first @second)
+                if: count = 0
+                    if: used != 2U || Printer\arena_name_word\equals(arena name "int") = 0
+                        return: 15
+                    if: Printer\arena_place\field(arena first) != Printer\field\atom || Printer\arena_place\field(arena second) != Printer\field\atom
+                        return: 15
+                    left@ := (cast: (@) Names\arena_slot\lookup(arena first))
+                    right@ := (cast: (@) Names\arena_slot\lookup(arena second))
+                    if: left@ = 0 || right@ = 0 || left@ = right@
+                        return: 15
+                if: count = 1
+                    if: used != 1U || Printer\arena_name_word\equals(arena name "return") = 0
+                        return: 15
+                    if: SljitEmit\written_type\read(first) != Literal\arena_spelled\system(arena "int")
+                        return: 15
+                if: count = 2
+                    if: row != method || used != 1U || Printer\arena_place\field(arena first) != Printer\field\frame
+                        return: 15
+                    head :@KernelLmx Names\arena_slot\lookup(arena first)
+                    if: head = 0 || Printer\arena_name_word\equals(arena head "return") = 0
+                        return: 15
+                count := count + 1
+            if: count != 3
+                return: 15
+            return: 0
+    ---
+    # The live declaration is an int Frame. Only the two formal names need
+    # projecting into SljitEmit's scope. Expressions are emitted in place.
+    prepare:
+        owner :@Slot
+        group :@KernelLmx
+        method :@KernelLmx
+        return: int
+        compile:
+            if: owner = 0
+                return: 15
+            @: left := 0, right := 0
+            if: RuntimeSljit\shape\inspect(group method @left @right) != 0
+                return: 15
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            s :@@ (cast: (@@) Memory\count_size\allocate(203U sizeof(@KernelLmx)))
+            n :@size_t (cast: (@size_t) Memory\count_size\allocate(4U sizeof(size_t)))
+            code :@ 0
+            fault :int 16
+            if: s != 0 && n != 0
+                s[0] := c.sljit_create_compiler(0)
+                if: s[0] != 0
+                    s[1] := (cast: (@) Literal\arena_spelled\system(arena "int"))
+                    s[3] := left
+                    s[4] := right
+                    s[135] := s[1]
+                    s[136] := s[1]
+                    n[0] := 2U
+                    n[1] := 2U
+                    n[2] := 0U
+                    n[3] := 0U
+                    types :int c.SLJIT_ARG_RETURN(c.SLJIT_ARG_TYPE_32) | c.SLJIT_ARG_VALUE(c.SLJIT_ARG_TYPE_32 1) | c.SLJIT_ARG_VALUE(c.SLJIT_ARG_TYPE_32 2)
+                    if: c.sljit_emit_enter(s[0] 0 types 3 2 768) = 0
+                        fault := SljitEmit\block\written(s n method 0U)
+                        if: fault = 0
+                            code := c.sljit_generate_code(s[0] 0 0)
+                            if: code = 0
+                                fault := 16
+                    c.sljit_free_compiler(s[0])
+            Memory\address\free(n)
+            Memory\address\free(s)
+            if: code = 0
+                return: fault
+            if: owner\pending != 0
+                c.sljit_free_code(owner\pending 0)
+            owner\pending := code
+            owner\nextBody := (cast: (@) method)
+            return: 0
+    ---
+    boundary:
+        owner :@Slot
+        return: int
+        publish:
+            if: owner = 0 || owner\held != 0 || owner\pending = 0
+                return: 0
+            old :@ owner\active
+            owner\active := owner\pending
+            owner\body := owner\nextBody
+            owner\pending := 0
+            owner\nextBody := 0
+            if: old != 0
+                c.sljit_free_code(old 0)
+            return: 1
+        close:
+            if: owner = 0 || owner\held != 0
+                return: 0
+            if: owner\pending != 0
+                c.sljit_free_code(owner\pending 0)
+            if: owner\active != 0
+                c.sljit_free_code(owner\active 0)
+            owner\active := 0
+            owner\body := 0
+            owner\pending := 0
+            owner\nextBody := 0
+            return: 1
+    ---
+    # A miss tells the dispatcher to continue by interpretation.
+    call:
+        owner :@Slot
+        method :@KernelLmx
+        int: a b
+        result :@int
+        return: int
+        invoke:
+            if: owner = 0 || owner\active = 0 || result = 0 || owner\body != (cast: (@) method)
+                return: 0
+            owner\held := owner\held + 1
+            f :@Binary owner\active
+            result@ := f(a b)
+            owner\held := owner\held - 1
+            return: 1

@@ -75,6 +75,19 @@ InterpreterParent:
             return: 5
         if: InterpreterParent\text_first_second_expected\gives("main:\n    import: @layout\n    return: int\n    run:\n        a :@KernelLmx (cast: (@KernelLmx) %lluULL)\n        b :@KernelLmx (cast: (@KernelLmx) %lluULL)\n        sys.changeParent(a b)\n        return: 0\n" (cast: (@) three) (cast: (@) three) 0ULL "a pointer to what the interpreter holds no record of" 1) = 0
             return: 6
+        # both Structures stand in an arena with a table of TYPES of its own
+        apart :@KernelArena Message\chunk_size\open(8192U)
+        if: apart = 0
+            return: 20
+        far_outer :@KernelLmx Graph\arena_parent_count\create(apart 0 1U)
+        far_inner :@KernelLmx Graph\arena_parent_count\create(apart 0 0U)
+        if: far_outer = 0 || far_inner = 0
+            return: 20
+        if: InterpreterParent\text_first_second_expected\gives("main:\n    import: @layout\n    return: int\n    run:\n        a :@KernelLmx (cast: (@KernelLmx) %lluULL)\n        b :@KernelLmx (cast: (@KernelLmx) %lluULL)\n        sys.changeParent(a b)\n        return: (cast: (int) (parent(a) = b))\n" (cast: (@) far_inner) (cast: (@) far_outer) 1ULL) = 0
+            return: 7
+        if: parent(far_inner) != far_outer
+            return: 8
+        Ownership\arena\release(apart)
         Memory\address\free(three)
         return: 0
 end: InterpreterParent

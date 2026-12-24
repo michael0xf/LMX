@@ -24,7 +24,9 @@ lay('''            # `parent(p)`: the Structure that the one p points to stands 
                 node :@byte (cast: (@byte) (cast: (uintptr_t) given\\magnitude))
                 if: Arena\\arena_address\\held_value(arena node) = 0 && Interpreter\\frame_top_to_int\\owned(state\\frame state\\own_top) = 0
                     return: Interpreter\\state_rule_to_int\\refuse(state "a pointer to what the interpreter holds no record of")
-                if: Records\\value\\type_of(node) != Types\\arena_to_ref_lmx\\structure(arena)
+                # a Structure of another arena has the TYPE of that arena's own table, which is not to be compared with this one: there the TYPE of the pointer tells, as in machine code
+                foreign :int (cast: (int) (Arena\\arena_address\\held_value(arena node) = 0 && (Interpreter\\state_type_to_int\\header(state given\\type) != 0 || Interpreter\\state_type_to_ref_lmx_record\\registered(state given\\type) = 0)))
+                if: foreign = 0 && Records\\value\\type_of(node) != Types\\arena_to_ref_lmx\\structure(arena)
                     return: Interpreter\\state_rule_to_int\\refuse(state "a change of the parent of what is no pointer to a Structure is not interpreted yet")
                 state\\target := node
                 return: Interpreter\\flows\\next

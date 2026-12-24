@@ -301,3 +301,13 @@ library and adds two decimals; a loop inside a method of the package gets no `ru
 give their C byte for byte. A program that calls `Decimal\left_right_to_decimal\add(a b)` bare is taken and runs:
 that is today's state of the names (a program still finds the system's root bare) and is right until slice 4 of
 KERNEL-NAMES-AND-PROGRAM-NAMES; then such a call is written with a dot.
+
+## `real` where no precision is stated (24 Dec; my answer to the author's question through Opus; D)
+
+The book: the precision of a `real` is its context's, and «Context is explicitly reachable data or fixed profile
+configuration … A deterministic profile excludes unspecified platform settings» (6.5, :832); :154 calls it a
+«profile-precision number». So a place that states none takes the profile's fixed setting. No sentence gives the
+number. **Mine:** 113 bits, rounding to nearest, as ONE value of the profile's setting, written as data in one
+place and not as a rule of the language: not less than any machine floating type (so a `double` or `long double`
+converts exactly), and level with the 34 digits of `decimal`. `real` is binary: `decimal` has a context of its own
+in the same sentence. It waits for the author's word.

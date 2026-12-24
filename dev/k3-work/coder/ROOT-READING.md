@@ -49,3 +49,7 @@ Build places are given by haiku (at most two in the machine beside Opus's join).
 Done, slice (a): a method that calls (or reads) a pointer of the root writes that declaration at its head as a local, from the written initializer; `\sumPtr := …` is 15.
 
 What (b) becomes (Opus): the graph's cell holds the reference to the method's Structure, and the entry of a ready method is found by its row (mac's table bound at the start, mac-sonnet's NativeRows). When `takes` and that binding are in main, the read of the cell goes through the row, and the write is allowed with it. No second table.
+
+## A method of the Structure that holds the pointer (24 December, open)
+
+`Holder` with `read: return: Holder\model\a` answers 15; every other method reads it. Seen with marked exits: inside `Holder`, the name `Holder` leads to what the method declares, where `model` is no record of a pointer; taking the Structure from the root of the graph, and the field by its cell, did not yet change the answer. Case: root_through_own (refused:15). Not broken C in any tried form.

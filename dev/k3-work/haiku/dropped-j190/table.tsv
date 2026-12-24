@@ -1,0 +1,611 @@
+case	status	built	run	dropped	asked	note
+absent_places	ran	yes	exit-0	-	-	no dropped line
+absent_step	no-product	-	-	-	-	no lmx.c or lmx.lmx
+absent_store	no-product	-	-	-	-	no lmx.c or lmx.lmx
+array_assign	ran	yes	exit-0	-	-	no dropped line
+array_block_copy	ran	yes	exit-0	-	-	no dropped line
+array_commit	ran	yes	exit-0	-	-	no dropped line
+array_declared_from_array	ran	yes	exit-0	-	-	no dropped line
+array_fill	ran	yes	exit-0	-	-	no dropped line
+array_flat_six	ran	yes	exit-0	-	-	no dropped line
+array_grown	ran	yes	exit-0	-	-	no dropped line
+array_input	ran	yes	exit-0	-	-	no dropped line
+array_links_copy	ran	yes	exit-0	-	-	no dropped line
+array_list_self	ran	yes	exit-0	-	-	no dropped line
+array_literal	ran	yes	exit-0	-	-	no dropped line
+array_literal_call_and	no-product	-	-	-	-	no lmx.c or lmx.lmx
+array_literal_call_loop	no-product	-	-	-	-	no lmx.c or lmx.lmx
+array_longlong_from_long	ran	yes	exit-0	-	-	no dropped line
+array_of_model_pointers	ran	yes	exit-0	-	-	no dropped line
+array_of_structures	ran	yes	exit-0	-	-	no dropped line
+array_other_type	ran	yes	exit-0	-	-	no dropped line
+array_pointer	ran	yes	exit-0	-	-	no dropped line
+array_pointer_null	ran	yes	exit-16	-	-	no dropped line
+array_pointer_refused	no-product	-	-	-	-	no lmx.c or lmx.lmx
+array_resized	ran	yes	exit-0	-	-	no dropped line
+array_result	ran	yes	exit-0	-	-	no dropped line
+array_run_length_same	ran	yes	exit-0	-	-	no dropped line
+array_run_length_short	ran	yes	exit-134	-	-	no dropped line
+array_shape_parted	ran	yes	exit-0	-	-	no dropped line
+array_snapshot	ran	yes	exit-0	-	-	no dropped line
+array_snapshot_oom	ran	yes	exit-0	-	-	no dropped line
+array_snapshot_reason	ran	yes	exit-0	-	-	no dropped line
+arrays	ran	yes	exit-0	-	-	no dropped line
+arrays_control	ran	yes	exit-1	-	-	no dropped line
+arrays_family	ran	yes	exit-0	-	-	no dropped line
+arrays_growth_int_m07	no-product	-	-	-	-	no lmx.c or lmx.lmx
+arrays_growth_pointer_m14	no-product	-	-	-	-	no lmx.c or lmx.lmx
+arrays_growth_structure_m20	no-product	-	-	-	-	no lmx.c or lmx.lmx
+at_group_input	ran	yes	exit-0	-	-	no dropped line
+at_limit_declared	ran	yes	exit-134	-	-	no dropped line
+axes_63_declared	ran	yes	exit-0	-	-	no dropped line
+axes_64_declared	no-product	-	-	-	-	no lmx.c or lmx.lmx
+b4_array_input_emitter	ran	yes	exit-0	-	-	no dropped line
+bare_call	no-product	-	-	-	-	no lmx.c or lmx.lmx
+bare_path	no-product	-	-	-	-	no lmx.c or lmx.lmx
+bare_thread_path	no-product	-	-	-	-	no lmx.c or lmx.lmx
+bare_type	no-product	-	-	-	-	no lmx.c or lmx.lmx
+base	ran	yes	exit-0	-	-	no dropped line
+bell	ran	yes	exit-0	-	-	no dropped line
+block_defaults	ran	yes	exit-0	-	-	no dropped line
+book_e067	ran	yes	exit-0	-	-	no dropped line
+book_e085	ran	yes	exit-0	-	-	no dropped line
+book_e087	ran	yes	exit-0	-	-	no dropped line
+book_e105	ran	yes	exit-0	-	-	no dropped line
+book_example_103	ran	yes	exit-0	-	-	no dropped line
+book_g023	ran	yes	exit-0	-	-	no dropped line
+branch_copy	ran	yes	exit-0	-	-	no dropped line
+builder_continue	ran	yes	exit-0	-	-	no dropped line
+builder_pair	ran	yes	exit-0	-	-	no dropped line
+c4_unit_reader_refused	ran	yes	exit-0	-	-	no dropped line
+c_call_one_actual	ran	yes	exit-7	-	-	no dropped line
+c_type_result	ran	yes	exit-0	-	-	no dropped line
+c_words	ran	yes	exit-0	-	-	no dropped line
+call_result	ran	yes	exit-0	-	-	no dropped line
+call_result_more	ran	yes	exit-0	-	-	no dropped line
+callback	ran	yes	exit-0	-	-	no dropped line
+cast_places	ran	yes	exit-0	-	-	no dropped line
+catalogue_calls_start	ran	yes	exit-0	-	-	no dropped line
+catalogue_text	ran	yes	exit-0	-	-	no dropped line
+catch_after_call	ran	yes	exit-0	-	-	no dropped line
+catch_after_call_control	ran	yes	exit-0	-	-	no dropped line
+catch_before_call	ran	yes	exit-0	-	-	no dropped line
+catch_before_call_control	ran	yes	exit-0	-	-	no dropped line
+catch_break	ran	yes	exit-0	-	-	no dropped line
+catch_break_control	ran	yes	exit-0	-	-	no dropped line
+catch_nested_blocks	ran	yes	exit-0	-	-	no dropped line
+catch_nested_blocks_control	ran	yes	exit-0	-	-	no dropped line
+catch_rethrow	ran	yes	exit-0	-	-	no dropped line
+catch_rethrow_control	ran	yes	exit-0	-	-	no dropped line
+char_array_text	ran	yes	exit-0	-	-	no dropped line
+child	ran	yes	exit-0	-	-	no dropped line
+choose_kept_type	ran	yes	exit-0	-	-	no dropped line
+choose_operation	ran	yes	exit-0	-	-	no dropped line
+choose_type	ran	yes	exit-0	-	-	no dropped line
+choose_uint_or_ulong	ran	yes	exit-0	-	-	no dropped line
+climbed_parent	ran	yes	exit-0	-	-	no dropped line
+collect_current	ran	yes	exit-0	-	-	no dropped line
+collect_waits	ran	yes	exit-0	-	-	no dropped line
+collision_assertions	ran	yes	exit-0	-	-	no dropped line
+common_table	ran	yes	exit-0	-	-	no dropped line
+computed_default	ran	yes	exit-0	-	-	no dropped line
+conditional	ran	yes	exit-0	-	-	no dropped line
+const_table_call	ran	yes	exit-0	-	-	no dropped line
+const_table_refused	ran	yes	exit-15	-	-	no dropped line
+const_table_sum	ran	yes	exit-0	-	-	no dropped line
+context_input	ran	yes	exit-0	-	-	no dropped line
+context_type	ran	yes	exit-0	-	-	no dropped line
+context_type_block	ran	yes	exit-0	-	-	no dropped line
+control_calls_c04	ran	yes	exit-0	-	-	no dropped line
+control_calls_c20	ran	yes	exit-0	-	-	no dropped line
+control_calls_c21	ran	yes	exit-0	-	-	no dropped line
+control_calls_c23	ran	yes	exit-0	-	-	no dropped line
+control_calls_c24	ran	yes	exit-0	-	-	no dropped line
+control_calls_control	ran	yes	exit-1	-	-	no dropped line
+control_calls_family	ran	yes	exit-0	-	-	no dropped line
+conversion_memory	ran	yes	exit-0	-	-	no dropped line
+conversion_rule	ran	yes	exit-0	-	-	no dropped line
+conversions	ran	yes	exit-0	-	-	no dropped line
+copy_address	ran	yes	exit-0	-	-	no dropped line
+counted_calls	ran	yes	exit-0	-	-	no dropped line
+data_rows	ran	yes	exit-0	-	-	no dropped line
+deadline_expiry	ran	yes	exit-134	-	-	no dropped line
+decimal_add	ran	yes	exit-0	-	-	no dropped line
+decimal_bare_operands	ran	yes	exit-0	-	-	no dropped line
+decimal_beside_int	ran	yes	exit-0	-	-	no dropped line
+decimal_case_array	ran	yes	exit-0	-	-	no dropped line
+decimal_compare	ran	yes	exit-0	-	-	no dropped line
+decimal_compare_signs	ran	yes	exit-0	-	-	no dropped line
+decimal_field	ran	yes	exit-0	-	-	no dropped line
+decimal_field_minus	ran	yes	exit-0	-	-	no dropped line
+decimal_fold_quantum	ran	yes	exit-0	-	-	no dropped line
+decimal_from_double_refused	no-product	-	-	-	-	no lmx.c or lmx.lmx
+decimal_from_int	ran	yes	exit-0	-	-	no dropped line
+decimal_input	ran	yes	exit-0	-	-	no dropped line
+decimal_int_sign	ran	yes	exit-0	-	-	no dropped line
+decimal_local	ran	yes	exit-0	-	-	no dropped line
+decimal_ops	ran	yes	exit-0	-	-	no dropped line
+decimal_place_refused	no-product	-	-	-	-	no lmx.c or lmx.lmx
+decimal_places	ran	yes	exit-0	-	-	no dropped line
+decimal_print	ran	yes	exit-0	-	-	no dropped line
+decimal_result	ran	yes	exit-0	-	-	no dropped line
+decimal_signs	ran	yes	exit-0	-	-	no dropped line
+decimal_sum	no-product	-	-	-	-	no lmx.c or lmx.lmx
+decimal_text	ran	yes	exit-0	-	-	no dropped line
+decimal_values	ran	yes	exit-0	-	-	no dropped line
+decimal_written_refused	no-product	-	-	-	-	no lmx.c or lmx.lmx
+deep_pointer	ran	yes	exit-0	-	-	no dropped line
+default_of_sibling	ran	yes	exit-0	-	-	no dropped line
+definition_collision_check	ran	yes	exit-0	-	-	no dropped line
+deliver_letter	ran	yes	exit-0	-	-	no dropped line
+disabled_places	ran	yes	exit-0	-	-	no dropped line
+dl_07_dyn_longer	ran	yes	exit-0	-	-	no dropped line
+dl_08_dyn_shorter	ran	yes	exit-0	-	-	no dropped line
+dl_09_dyn_empty	ran	yes	exit-0	-	-	no dropped line
+dl_10_2d_open_six	ran	yes	exit-0	-	-	no dropped line
+dl_12_2d_same	ran	yes	exit-0	-	-	no dropped line
+dl_13_2d_flat_six	ran	yes	exit-0	-	-	no dropped line
+dl_17_dyn_assign_two	ran	yes	exit-0	-	-	no dropped line
+dl_18_dyn_assign_five	ran	yes	exit-0	-	-	no dropped line
+doc_examples	ran	yes	exit-1	-	-	no dropped line
+door_input	ran	yes	exit-0	-	-	no dropped line
+door_text	ran	yes	exit-0	-	-	no dropped line
+door_turns	ran	yes	exit-0	160	0	
+dot_call	ran	yes	exit-0	-	-	no dropped line
+dot_import	ran	yes	exit-0	-	-	no dropped line
+dot_os_member	ran	yes	exit-7	-	-	no dropped line
+dot_own_thread	ran	yes	exit-0	-	-	no dropped line
+double_control	ran	yes	exit-1	-	-	no dropped line
+double_family	ran	yes	exit-0	-	-	no dropped line
+double_pow	no-product	-	-	-	-	no lmx.c or lmx.lmx
+element_copy	ran	yes	exit-0	-	-	no dropped line
+element_list	ran	yes	exit-0	-	-	no dropped line
+end_without_value	ran	yes	exit-0	-	-	no dropped line
+endturn_deep	ran	yes	exit-0	3	0	
+endturn_not_reached	ran	yes	exit-9	-	-	no dropped line
+endturn_past_catch	ran	yes	exit-0	5	0	
+enter_array_probe	ran	yes	exit-0	-	-	no dropped line
+enter_probe	ran	yes	exit-0	-	-	no dropped line
+exchange	ran	yes	exit-0	723	161	
+exchange_loop	ran	yes	exit-0	-	-	no dropped line
+executor	ran	yes	exit-0	-	-	no dropped line
+executor_close_deferred	ran	yes	exit-0	-	-	no dropped line
+executor_mail	ran	yes	exit-0	-	-	no dropped line
+extents	ran	yes	exit-1	-	-	no dropped line
+family_types	ran	yes	exit-0	-	-	no dropped line
+family_types_control	ran	yes	exit-1	-	-	no dropped line
+float_midpoint	ran	yes	exit-0	-	-	no dropped line
+float_printer	ran	yes	exit-0	-	-	no dropped line
+fold	ran	yes	exit-1	-	-	no dropped line
+fold_bases	ran	yes	exit-0	-	-	no dropped line
+fold_quotient	ran	yes	exit-0	-	-	no dropped line
+fold_random	ran	yes	exit-0	-	-	no dropped line
+fold_random_gen	ran	yes	exit-0	-	-	no dropped line
+folded_field	ran	yes	exit-0	-	-	no dropped line
+forms	ran	yes	exit-1	-	-	no dropped line
+graph_copy_bytes	ran	yes	exit-2	-	-	no dropped line
+graph_tables	ran	yes	exit-0	-	-	no dropped line
+graph_tool_types	ran	yes	exit-0	-	-	no dropped line
+group_arrays	ran	yes	exit-0	-	-	no dropped line
+group_arrays_mixed	ran	yes	exit-0	-	-	no dropped line
+group_assign	ran	yes	exit-0	-	-	no dropped line
+group_elements	ran	yes	exit-0	-	-	no dropped line
+group_fill	ran	yes	exit-0	-	-	no dropped line
+group_occurrence	ran	yes	exit-0	-	-	no dropped line
+group_occurrence_written	ran	yes	exit-0	-	-	no dropped line
+group_pointer	ran	yes	exit-0	-	-	no dropped line
+group_pointer_takes_array	ran	yes	exit-0	-	-	no dropped line
+group_return_not_written	no-product	-	-	-	-	no lmx.c or lmx.lmx
+group_run_length	ran	yes	exit-134	-	-	no dropped line
+group_structure	ran	yes	exit-0	-	-	no dropped line
+held_bytes	ran	yes	exit-0	-	-	no dropped line
+hex_reader	ran	yes	exit-0	-	-	no dropped line
+holder_field	ran	yes	exit-0	-	-	no dropped line
+immutable_frame_copy	ran	yes	exit-83	-	-	no dropped line
+immutable_read	ran	yes	exit-0	-	-	no dropped line
+implicit_declaration	not-built	no	-	-	-	/mnt/c/Users/mtkra/AppData/Local/Temp/claude/6d92abb4660ab27f/036f2e31-6780-4712-923b-0ed525b978e4/scratchpad/timing/dro
+in_07_2d_same	ran	yes	exit-0	-	-	no dropped line
+in_08_2d_flat_six	ran	yes	exit-0	-	-	no dropped line
+in_15_open_2d_from_six	ran	yes	exit-0	-	-	no dropped line
+include_inside	ran	yes	exit-0	-	-	no dropped line
+include_unreached	ran	yes	exit-0	-	-	no dropped line
+index_paths	ran	yes	exit-0	-	-	no dropped line
+int_control	ran	yes	exit-1	-	-	no dropped line
+int_family	ran	yes	exit-0	-	-	no dropped line
+int_pow	ran	yes	exit-0	-	-	no dropped line
+interpreter_check	ran	yes	exit-1	150	0	
+interpreter_decimal	ran	yes	exit-0	527	0	
+interpreter_decimal_no_package	ran	yes	exit-0	20	0	
+interpreter_decimal_refused	ran	yes	exit-0	472	0	
+interpreter_inputs	ran	yes	exit-0	-	-	no dropped line
+interpreter_pointers	ran	yes	exit-0	-	-	no dropped line
+interpreter_random_s1	ran	yes	exit-0	-	-	no dropped line
+interpreter_random_s2	ran	yes	exit-0	-	-	no dropped line
+interpreter_random_s3	ran	yes	exit-0	-	-	no dropped line
+iterate_book	ran	yes	exit-0	-	-	no dropped line
+iterate_named	ran	yes	exit-0	-	-	no dropped line
+iterate_twice	ran	yes	exit-0	-	-	no dropped line
+join_index	ran	yes	exit-0	-	-	no dropped line
+keep_bare	ran	yes	exit-1	6	0	
+keep_count	ran	yes	exit-3	3	0	
+keep_outer	ran	yes	exit-1	6	0	
+kernel_lines	ran	yes	exit-1	-	-	no dropped line
+kw_bare	no-product	-	-	-	-	no lmx.c or lmx.lmx
+kw_bare_compound	no-product	-	-	-	-	no lmx.c or lmx.lmx
+kw_dot	no-product	-	-	-	-	no lmx.c or lmx.lmx
+kw_dot_compound	no-product	-	-	-	-	no lmx.c or lmx.lmx
+l1_emit_decl	ran	yes	exit-0	-	-	no dropped line
+l1_emit_expr	ran	yes	exit-0	-	-	no dropped line
+l1_emit_fn	ran	yes	exit-0	-	-	no dropped line
+l1_emit_header	ran	yes	exit-17	-	-	no dropped line
+l1_emit_stmt	ran	yes	exit-0	-	-	no dropped line
+l1_graph	ran	yes	exit-0	-	-	no dropped line
+l1_platform	ran	yes	exit-0	-	-	no dropped line
+l1_receivers	ran	yes	exit-17	-	-	no dropped line
+l1_state	ran	yes	exit-0	-	-	no dropped line
+l1_text	ran	yes	exit-0	-	-	no dropped line
+l1_two_routes	ran	yes	exit-2	-	-	no dropped line
+l1_unit	ran	yes	exit-0	-	-	no dropped line
+layout_alias	ran	yes	exit-0	-	-	no dropped line
+layout_import	ran	yes	exit-0	-	-	no dropped line
+layout_scalar	ran	yes	exit-0	-	-	no dropped line
+layout_scalar_wrong	not-built	no	-	-	-	/mnt/c/Users/mtkra/AppData/Local/Temp/claude/6d92abb4660ab27f/036f2e31-6780-4712-923b-0ed525b978e4/scratchpad/timing/dro
+left_out_from_frame	ran	yes	exit-0	-	-	no dropped line
+left_out_unread	ran	yes	exit-0	-	-	no dropped line
+lexer	ran	yes	exit-20	-	-	no dropped line
+lexical_path	ran	yes	exit-0	-	-	no dropped line
+linear_grouping	ran	yes	exit-0	-	-	no dropped line
+linear_own	ran	yes	exit-0	-	-	no dropped line
+literal_typed	ran	yes	exit-0	-	-	no dropped line
+lmx_field	ran	yes	exit-0	-	-	no dropped line
+lmx_places	ran	yes	exit-0	-	-	no dropped line
+local_array_init	ran	yes	exit-0	-	-	no dropped line
+local_decimal	ran	yes	exit-0	-	-	no dropped line
+long_numerals	ran	yes	exit-0	-	-	no dropped line
+losses	ran	yes	exit-0	-	-	no dropped line
+losses_return_element	ran	yes	exit-0	-	-	no dropped line
+losses_return_expression	ran	yes	exit-0	-	-	no dropped line
+losses_return_input	ran	yes	exit-0	-	-	no dropped line
+losses_return_local	ran	yes	exit-0	-	-	no dropped line
+losses_return_local_array	ran	yes	exit-0	-	-	no dropped line
+losses_type_groups	ran	yes	exit-0	-	-	no dropped line
+made_reach	ran	yes	exit-0	-	-	no dropped line
+mail	ran	yes	exit-0	-	-	no dropped line
+mail_admit_ends	ran	yes	exit-0	200	0	
+mail_admit_posts	ran	yes	exit-0	-	-	no dropped line
+mail_admit_skips	ran	yes	exit-0	-	-	no dropped line
+mail_admit_takes	ran	yes	exit-0	-	-	no dropped line
+mail_own_word	ran	yes	exit-0	-	-	no dropped line
+mark_byte	ran	yes	exit-0	-	-	no dropped line
+memory	ran	yes	exit-0	2	0	
+memory_returned	ran	yes	exit-0	-	-	no dropped line
+model_input	ran	yes	exit-0	193	0	
+modified_name	ran	yes	exit-0	-	-	no dropped line
+modified_row_direct	ran	yes	exit-0	-	-	no dropped line
+name_identity	ran	yes	exit-0	-	-	no dropped line
+named_through	ran	yes	exit-0	-	-	no dropped line
+names	ran	yes	exit-0	-	-	no dropped line
+names_index	ran	yes	exit-0	-	-	no dropped line
+native_row	ran	yes	exit-0	-	-	no dropped line
+native_rows_call	ran	yes	exit-0	-	-	no dropped line
+native_rows_check	ran	yes	exit-0	-	-	no dropped line
+nested_count	no-product	-	-	-	-	no lmx.c or lmx.lmx
+nested_same_name	ran	yes	exit-0	-	-	no dropped line
+nested_whole	ran	yes	exit-0	-	-	no dropped line
+nil_not_written	no-product	-	-	-	-	no lmx.c or lmx.lmx
+number_in_record	ran	yes	exit-0	-	-	no dropped line
+number_to_pointer	ran	yes	exit-0	-	-	no dropped line
+numbers_pairs	ran	yes	exit-0	-	-	no dropped line
+occurrences	ran	yes	exit-0	-	-	no dropped line
+omitted_under_shadow	ran	yes	exit-0	-	-	no dropped line
+operator_branches	ran	yes	exit-0	-	-	no dropped line
+orphan_carry	ran	yes	exit-0	-	-	no dropped line
+orphan_print_after_adopt	ran	yes	exit-0	-	-	no dropped line
+over_limit_declared	no-product	-	-	-	-	no lmx.c or lmx.lmx
+overflow_declared	no-product	-	-	-	-	no lmx.c or lmx.lmx
+own_service	ran	yes	exit-0	-	-	no dropped line
+own_thread	ran	yes	exit-0	-	-	no dropped line
+ownership	ran	yes	exit-0	-	-	no dropped line
+p0_right_tail	ran	yes	exit-0	-	-	no dropped line
+p0_square_terminal	ran	yes	exit-0	-	-	no dropped line
+p6_address_dump	ran	yes	exit-0	-	-	no dropped line
+pair	ran	yes	exit-2	-	-	no dropped line
+parser_parallel	ran	yes	exit-0	-	-	no dropped line
+parser_random	ran	yes	exit-0	-	-	no dropped line
+parser_service	ran	yes	exit-0	356	0	
+parser_set	ran	yes	exit-1	-	-	no dropped line
+parser_stream	ran	yes	exit-1	-	-	no dropped line
+path_group_address	ran	yes	exit-0	-	-	no dropped line
+path_into_literals	ran	yes	exit-0	-	-	no dropped line
+path_store	ran	yes	exit-0	-	-	no dropped line
+path_through_root	ran	yes	exit-0	-	-	no dropped line
+physical	ran	yes	exit-0	-	-	no dropped line
+piece_call	ran	yes	exit-0	-	-	no dropped line
+places	ran	yes	exit-0	-	-	no dropped line
+places_context	ran	yes	exit-0	-	-	no dropped line
+places_graph	ran	yes	exit-0	-	-	no dropped line
+platform_file	ran	yes	exit-1	-	-	no dropped line
+platform_names	ran	yes	exit-0	-	-	no dropped line
+platforms_asked	ran	yes	exit-0	-	-	no dropped line
+platforms_operation	ran	yes	exit-0	-	-	no dropped line
+platforms_same	ran	yes	exit-0	-	-	no dropped line
+pointer_control	ran	yes	exit-1	-	-	no dropped line
+pointer_deref_field	ran	yes	exit-0	-	-	no dropped line
+pointer_family	ran	yes	exit-0	-	-	no dropped line
+pointer_field	ran	yes	exit-0	-	-	no dropped line
+pointer_field_initial	ran	yes	exit-0	-	-	no dropped line
+pointer_field_zero	ran	yes	exit-0	-	-	no dropped line
+pointer_model	ran	yes	exit-0	-	-	no dropped line
+pointer_part	ran	yes	exit-0	-	-	no dropped line
+pointer_return	ran	yes	exit-0	-	-	no dropped line
+post_actual_fails	ran	yes	exit-0	168	0	
+post_address_refused	no-product	-	-	-	-	no lmx.c or lmx.lmx
+post_bare_number	ran	yes	exit-0	37	0	
+post_catch	ran	yes	exit-0	397	11	
+post_catch_values	ran	yes	exit-0	207	0	
+post_ends_native	ran	yes	exit-0	88	0	
+post_ends_turn	ran	yes	exit-0	87	0	
+post_form	ran	yes	exit-0	272	0	
+post_graphs	ran	yes	exit-0	204	0	
+post_interpreted	ran	yes	exit-0	393	16	
+post_made_inside	ran	yes	exit-0	518	0	
+post_main	ran	yes	exit-0	415	16	
+post_main_fails	ran	yes	exit-0	198	0	
+post_named	ran	yes	exit-0	234	24	
+post_native_made	ran	yes	exit-0	192	0	
+post_nine	ran	yes	exit-0	231	16	
+post_open_wait	ran	yes	exit-0	235	0	
+post_refused	no-product	-	-	-	-	no lmx.c or lmx.lmx
+post_result	ran	yes	exit-0	2614	0	
+post_several	ran	yes	exit-0	560	16	
+post_timeout	ran	yes	exit-0	505	0	
+post_undelivered	ran	yes	exit-0	262	0	
+post_values	ran	yes	exit-0	280	0	
+postfix_update	ran	yes	exit-0	-	-	no dropped line
+power_check	ran	yes	exit-0	-	-	no dropped line
+power_exponent_refused	no-product	-	-	-	-	no lmx.c or lmx.lmx
+power_fold	ran	yes	exit-0	-	-	no dropped line
+power_fold_constants	ran	yes	exit-0	-	-	no dropped line
+power_real	not-built	no	-	-	-	tcc: error: undefined symbol 'pow' tcc: error: undefined symbol 'powf' tcc: error: undefined symbol 'powl' 
+power_signs	ran	yes	exit-0	-	-	no dropped line
+prefix_address_path	ran	yes	exit-0	-	-	no dropped line
+printer	ran	yes	exit-1	-	-	no dropped line
+prototype_result	ran	yes	exit-0	-	-	no dropped line
+reader_check	ran	yes	exit-1	-	-	no dropped line
+recipe	ran	yes	exit-0	-	-	no dropped line
+refused_automatic_operation	no-product	-	-	-	-	no lmx.c or lmx.lmx
+refused_call_scalar	no-product	-	-	-	-	no lmx.c or lmx.lmx
+refused_choose_operation	no-product	-	-	-	-	no lmx.c or lmx.lmx
+refused_eq	no-product	-	-	-	-	no lmx.c or lmx.lmx
+refused_index_scalar	no-product	-	-	-	-	no lmx.c or lmx.lmx
+refused_no_common_type	no-product	-	-	-	-	no lmx.c or lmx.lmx
+refused_no_left	no-product	-	-	-	-	no lmx.c or lmx.lmx
+refused_no_left_statement	no-product	-	-	-	-	no lmx.c or lmx.lmx
+refused_no_right	no-product	-	-	-	-	no lmx.c or lmx.lmx
+refused_pointer_long	no-product	-	-	-	-	no lmx.c or lmx.lmx
+refused_return_values	no-product	-	-	-	-	no lmx.c or lmx.lmx
+refused_rows_a	ran	yes	exit-0	-	-	no dropped line
+refused_rows_b	ran	yes	exit-0	-	-	no dropped line
+refused_rows_c	ran	yes	exit-0	-	-	no dropped line
+refused_rows_d	ran	yes	exit-0	-	-	no dropped line
+refused_rows_e	ran	yes	exit-0	-	-	no dropped line
+refused_rows_f	ran	yes	exit-0	-	-	no dropped line
+refused_rows_g	ran	yes	exit-0	-	-	no dropped line
+refused_test_in_code	ran	yes	exit-3	-	-	no dropped line
+refused_test_no_input	ran	yes	exit-3	-	-	no dropped line
+refused_test_of_requirement	ran	yes	exit-253	-	-	no dropped line
+refused_test_override	ran	yes	exit-0	-	-	no dropped line
+refused_test_requirement_minus	ran	yes	exit-3	-	-	no dropped line
+refused_test_requirement_two	ran	yes	exit-3	-	-	no dropped line
+refused_test_returns_minus	ran	yes	exit-3	-	-	no dropped line
+refused_test_returns_two	ran	yes	exit-3	-	-	no dropped line
+refused_test_second	ran	yes	exit-3	-	-	no dropped line
+refused_test_throws	ran	yes	exit-3	-	-	no dropped line
+refused_test_two_calls	ran	yes	exit-0	-	-	no dropped line
+refused_test_zero	ran	yes	exit-0	-	-	no dropped line
+refused_two_values	no-product	-	-	-	-	no lmx.c or lmx.lmx
+refused_type_names_nothing	no-product	-	-	-	-	no lmx.c or lmx.lmx
+registry_mixed	no-product	-	-	-	-	no lmx.c or lmx.lmx
+repair_graph	ran	yes	exit-0	-	-	no dropped line
+required_missing	ran	yes	exit-16	-	-	no dropped line
+required_supplied	ran	yes	exit-12	-	-	no dropped line
+return_of_address	ran	yes	exit-0	-	-	no dropped line
+returned_cell	ran	yes	exit-0	-	-	no dropped line
+returned_local	ran	yes	exit-0	-	-	no dropped line
+returned_value	ran	yes	exit-0	-	-	no dropped line
+root_arrays	ran	yes	exit-24	-	-	no dropped line
+root_block_length	no-product	-	-	-	-	no lmx.c or lmx.lmx
+root_book_e072	ran	yes	exit-0	-	-	no dropped line
+root_call	ran	yes	exit-0	-	-	no dropped line
+root_call_write	no-product	-	-	-	-	no lmx.c or lmx.lmx
+root_dot_seven	ran	yes	exit-7	-	-	no dropped line
+root_each	no-product	-	-	-	-	no lmx.c or lmx.lmx
+root_for	ran	yes	exit-7	-	-	no dropped line
+root_for_forms	ran	yes	exit-0	-	-	no dropped line
+root_hidden	ran	yes	exit-0	-	-	no dropped line
+root_int_block	ran	yes	exit-0	-	-	no dropped line
+root_int_write	ran	yes	exit-0	-	-	no dropped line
+root_kernel_name	ran	yes	exit-0	-	-	no dropped line
+root_lines	ran	yes	exit-57	-	-	no dropped line
+root_list_call	ran	yes	exit-0	-	-	no dropped line
+root_locals	ran	yes	exit-56	-	-	no dropped line
+root_loops	ran	yes	exit-53	-	-	no dropped line
+root_once	ran	yes	exit-0	-	-	no dropped line
+root_read	ran	yes	exit-0	-	-	no dropped line
+root_return	ran	yes	exit-0	-	-	no dropped line
+root_service	ran	yes	exit-8	-	-	no dropped line
+root_slot	ran	yes	exit-0	-	-	no dropped line
+root_through	ran	yes	exit-0	-	-	no dropped line
+root_through_own	ran	yes	exit-0	-	-	no dropped line
+root_turns	ran	yes	exit-35	8	0	
+root_turns_three	ran	yes	exit-3	3	0	
+root_until	ran	yes	exit-7	-	-	no dropped line
+root_until_call	no-product	-	-	-	-	no lmx.c or lmx.lmx
+root_until_fence	ran	yes	exit-0	-	-	no dropped line
+root_until_forms	ran	yes	exit-0	-	-	no dropped line
+root_until_method	ran	yes	exit-0	-	-	no dropped line
+root_until_none	no-product	-	-	-	-	no lmx.c or lmx.lmx
+root_write	ran	yes	exit-0	-	-	no dropped line
+routed_actuals	ran	yes	exit-0	-	-	no dropped line
+routed_places	ran	yes	exit-0	-	-	no dropped line
+rows_interpreted	ran	yes	exit-0	-	-	no dropped line
+running	ran	yes	exit-0	-	-	no dropped line
+running_answer	ran	yes	exit-0	-	-	no dropped line
+running_continue	ran	yes	exit-0	9	0	
+running_endless	ran	yes	exit-0	7	0	
+running_message	ran	yes	exit-0	-	-	no dropped line
+running_nested	ran	yes	exit-0	11	0	
+running_operation	ran	yes	exit-0	16	0	
+service_text	ran	yes	exit-2	-	-	no dropped line
+shape_input	ran	yes	exit-0	-	-	no dropped line
+shared_ref_1	ran	yes	exit-0	-	-	no dropped line
+shared_ref_2	ran	yes	exit-0	-	-	no dropped line
+shared_ref_3	ran	yes	exit-0	-	-	no dropped line
+shared_ref_4	ran	yes	exit-0	-	-	no dropped line
+shared_ref_5	ran	yes	exit-0	-	-	no dropped line
+signature_aliases	ran	yes	exit-0	-	-	no dropped line
+signature_inline	ran	yes	exit-0	-	-	no dropped line
+signature_literal	ran	yes	exit-0	-	-	no dropped line
+signed_numbers	ran	yes	exit-0	-	-	no dropped line
+signs_table	ran	yes	exit-0	-	-	no dropped line
+sized_literals	ran	yes	exit-0	-	-	no dropped line
+sizeof_array	ran	yes	exit-0	-	-	no dropped line
+sizeof_pointed	ran	yes	exit-8	-	-	no dropped line
+skip_read	ran	yes	exit-134	-	-	no dropped line
+sljit_int	ran	yes	exit-0	-	-	no dropped line
+sljit_wide	ran	yes	exit-0	-	-	no dropped line
+splice_check	ran	yes	exit-0	-	-	no dropped line
+squares	ran	yes	exit-0	-	-	no dropped line
+stack_left	ran	yes	exit-0	-	-	no dropped line
+start_by_path	ran	yes	exit-0	-	-	no dropped line
+static_rules	ran	yes	exit-0	-	-	no dropped line
+step_names_modifier	ran	yes	exit-0	-	-	no dropped line
+stored_no_operand	ran	yes	exit-0	-	-	no dropped line
+struct_occurrence	ran	yes	exit-0	-	-	no dropped line
+success_local	ran	yes	exit-5	-	-	no dropped line
+success_write	ran	yes	exit-0	-	-	no dropped line
+sys_thread	ran	yes	exit-0	-	-	no dropped line
+sys_thread_two	ran	yes	exit-7	54	0	
+target_branches	ran	yes	exit-0	-	-	no dropped line
+terra_arena_page_index	ran	yes	exit-0	-	-	no dropped line
+test_data_group	ran	yes	exit-0	-	-	no dropped line
+test_expression	no-product	-	-	-	-	no lmx.c or lmx.lmx
+test_in_code	ran	yes	exit-3	-	-	no dropped line
+test_in_data	ran	yes	exit-3	-	-	no dropped line
+test_of_requirement	ran	yes	exit-3	-	-	no dropped line
+test_override_rev	ran	yes	exit-3	-	-	no dropped line
+test_uncalled	ran	yes	exit-0	-	-	no dropped line
+test_unknown_candidate	ran	yes	exit-3	-	-	no dropped line
+test_unreadable	no-product	-	-	-	-	no lmx.c or lmx.lmx
+thread	ran	yes	exit-0	-	-	no dropped line
+thread_leave	ran	yes	exit-0	-	-	no dropped line
+thread_methods	ran	yes	exit-0	-	-	no dropped line
+thread_names	ran	yes	exit-0	-	-	no dropped line
+thread_stack	ran	yes	exit-0	-	-	no dropped line
+throws_chain	ran	yes	exit-0	-	-	no dropped line
+throws_copy_operator	ran	yes	exit-21	-	-	no dropped line
+throws_depth	ran	yes	exit-0	-	-	no dropped line
+throws_depth_control	ran	yes	exit-0	-	-	no dropped line
+throws_in_argument	ran	yes	exit-0	-	-	no dropped line
+throws_in_argument_control	ran	yes	exit-0	-	-	no dropped line
+throws_in_condition	ran	yes	exit-0	-	-	no dropped line
+throws_in_condition_control	ran	yes	exit-0	-	-	no dropped line
+throws_in_sum	ran	yes	exit-0	-	-	no dropped line
+throws_in_sum_control	ran	yes	exit-0	-	-	no dropped line
+throws_in_two	ran	yes	exit-0	-	-	no dropped line
+throws_in_two_control	ran	yes	exit-0	-	-	no dropped line
+throws_propagate	ran	yes	exit-0	-	-	no dropped line
+throws_propagate_control	ran	yes	exit-0	-	-	no dropped line
+throws_value	ran	yes	exit-0	-	-	no dropped line
+throws_value_before_exit	ran	yes	exit-0	-	-	no dropped line
+throws_value_before_exit_control	ran	yes	exit-0	-	-	no dropped line
+throws_value_control	ran	yes	exit-0	-	-	no dropped line
+throws_value_depth	ran	yes	exit-0	-	-	no dropped line
+throws_value_depth_control	ran	yes	exit-0	-	-	no dropped line
+throws_value_rethrow	ran	yes	exit-0	-	-	no dropped line
+throws_value_rethrow_control	ran	yes	exit-0	-	-	no dropped line
+throws_value_rethrow_control_nested	ran	yes	exit-0	-	-	no dropped line
+throws_value_rethrow_nested	ran	yes	exit-0	-	-	no dropped line
+throws_value_shared	ran	yes	exit-0	-	-	no dropped line
+throws_value_shared_control	ran	yes	exit-0	-	-	no dropped line
+throws_value_taken	ran	yes	exit-0	-	-	no dropped line
+throws_value_taken_control	ran	yes	exit-0	-	-	no dropped line
+throws_value_two	ran	yes	exit-0	-	-	no dropped line
+throws_value_two_control	ran	yes	exit-0	-	-	no dropped line
+throws_values	ran	yes	exit-0	-	-	no dropped line
+translate_asked	ran	yes	exit-0	-	-	no dropped line
+turn_lent	ran	yes	exit-0	-	-	no dropped line
+turn_lent_root	ran	yes	exit-0	-	-	no dropped line
+two_threads	ran	yes	exit-0	134	0	
+type_array_element	ran	yes	exit-0	-	-	no dropped line
+type_array_formal	ran	yes	exit-0	-	-	no dropped line
+type_body_reads	ran	yes	exit-0	-	-	no dropped line
+type_formal_argument	ran	yes	exit-0	-	-	no dropped line
+type_formal_condition	ran	yes	exit-0	-	-	no dropped line
+type_formal_local	ran	yes	exit-0	-	-	no dropped line
+type_from_actual	ran	yes	exit-0	-	-	no dropped line
+type_given_back	ran	yes	exit-0	-	-	no dropped line
+type_of_array	ran	yes	exit-0	-	-	no dropped line
+type_of_name	ran	yes	exit-0	-	-	no dropped line
+type_of_primitive	ran	yes	exit-0	-	-	no dropped line
+type_of_value	ran	yes	exit-0	-	-	no dropped line
+type_return_and_named	ran	yes	exit-0	-	-	no dropped line
+type_word_input	ran	yes	exit-0	-	-	no dropped line
+type_word_names	ran	yes	exit-0	-	-	no dropped line
+type_word_places	ran	yes	exit-0	-	-	no dropped line
+types_arenas	ran	yes	exit-0	-	-	no dropped line
+unread_default	ran	yes	exit-0	-	-	no dropped line
+unset_locals_63	ran	yes	exit-0	-	-	no dropped line
+unset_locals_64	ran	yes	exit-0	-	-	no dropped line
+unset_locals_65	ran	yes	exit-0	-	-	no dropped line
+unset_locals_96	ran	yes	exit-0	-	-	no dropped line
+unset_shadowed	ran	yes	exit-0	-	-	no dropped line
+unset_then_written	ran	yes	exit-0	-	-	no dropped line
+unset_void_written	ran	yes	exit-0	-	-	no dropped line
+valued_path_read	ran	yes	exit-0	-	-	no dropped line
+view_slots	ran	yes	exit-0	-	-	no dropped line
+walk_check	ran	yes	exit-1	-	-	no dropped line
+walk_random_c1	ran	yes	exit-0	-	-	no dropped line
+walk_random_c1_branch_control	ran	yes	exit-1	-	-	no dropped line
+walk_random_c1_negative_control	ran	yes	exit-1	-	-	no dropped line
+walk_random_c2	ran	yes	exit-0	-	-	no dropped line
+walk_random_c2_branch_control	ran	yes	exit-1	-	-	no dropped line
+walk_random_c2_negative_control	ran	yes	exit-1	-	-	no dropped line
+walk_random_c3	ran	yes	exit-0	-	-	no dropped line
+walk_random_c3_branch_control	ran	yes	exit-1	-	-	no dropped line
+walk_random_c3_negative_control	ran	yes	exit-1	-	-	no dropped line
+walk_random_gen	ran	yes	exit-0	-	-	no dropped line
+walk_random_gen3	ran	yes	exit-0	-	-	no dropped line
+walk_random_s1	ran	yes	exit-0	-	-	no dropped line
+walk_random_s1_branch_control	ran	yes	exit-1	-	-	no dropped line
+walk_random_s1_negative_control	ran	yes	exit-1	-	-	no dropped line
+walk_random_s2	ran	yes	exit-0	-	-	no dropped line
+walk_random_s2_branch_control	ran	yes	exit-1	-	-	no dropped line
+walk_random_s2_negative_control	ran	yes	exit-1	-	-	no dropped line
+walk_random_s3	ran	yes	exit-0	-	-	no dropped line
+walk_random_s3_branch_control	ran	yes	exit-1	-	-	no dropped line
+walk_random_s3_negative_control	ran	yes	exit-1	-	-	no dropped line
+walk_v3_hand9	ran	yes	exit-0	-	-	no dropped line
+walk_v3_hand9_negative_control	ran	yes	exit-1	-	-	no dropped line
+walk_v3_p1_decl_paren	ran	yes	exit-0	-	-	no dropped line
+walk_v3_p1_decl_paren_negative_control	ran	yes	exit-1	-	-	no dropped line
+walk_v3_p1_explicit	ran	yes	exit-0	-	-	no dropped line
+walk_v3_p1_explicit_negative_control	ran	yes	exit-1	-	-	no dropped line
+walk_v3_p5_slots	ran	yes	exit-0	-	-	no dropped line
+walk_v3_p5_slots_negative_control	ran	yes	exit-1	-	-	no dropped line
+walk_v3_refused_p2_pointer	ran	yes	exit-0	-	-	no dropped line
+walk_v3_s1	ran	yes	exit-0	-	-	no dropped line
+walk_v3_s1_negative_control	ran	yes	exit-1	-	-	no dropped line
+walk_v3_s2	ran	yes	exit-0	-	-	no dropped line
+walk_v3_s2_negative_control	ran	yes	exit-1	-	-	no dropped line
+walk_v3_s3	ran	yes	exit-0	-	-	no dropped line
+walk_v3_s3_negative_control	ran	yes	exit-1	-	-	no dropped line
+watchdog_deferred	ran	yes	exit-0	-	-	no dropped line
+watchdog_past	ran	yes	exit-134	-	-	no dropped line
+writer_marks	ran	yes	exit-1	-	-	no dropped line
+zero_first_declared	ran	yes	exit-0	-	-	no dropped line
+zero_first_value	ran	yes	exit-0	-	-	no dropped line
+zero_last_declared	ran	yes	exit-0	-	-	no dropped line
+zero_last_value	ran	yes	exit-0	-	-	no dropped line
+zeroed_object	ran	yes	exit-0	-	-	no dropped line
+products: 558

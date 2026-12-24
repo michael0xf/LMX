@@ -149,10 +149,14 @@ told when the letter is formed (`source_destination_value_to_ref_byte carried`).
 Runs: a text into `name :@char`, a Thread into `t :@`, both refusals. Refused by the interpreter at the recipient still: an input that is an Array or an `lmx` («a place of this TYPE is not interpreted yet»), and `name[1]` of a pointer; mac-sonnet has the first. Not written: the same for the RESULT; the refusal, before the call, of a method whose
 result no letter carries.
 
-## `undelivered:` (to be written; fable_pc, B)
+## `undelivered:` (00:50; fable_pc, B): the case post_undelivered
 
-Both when the Thread cannot be reached and when the recipient refuses at its check; not when the method ran. A prepared call to the sender itself, as an answer is: the recipient first, then the formed actuals of the ask, positional in their order, named by their names; a handler with no input is called without them. The method asked and the words
-of the refusal are not given to it: the words are said on the asker's side. OPEN, FOR THE AUTHOR: whether a handler may take fewer inputs than the ask had actuals; till then all or none.
+Called when no way leads to the Thread and when the recipient refuses at its check; not when the method ran. A prepared call to the sender itself, as an answer is: the Thread that was asked first, then the formed actuals of the ask, positional in their order, named by their names; a handler with no input is called without them. The actuals
+are copied from the ask when it leaves (`wait_lost_ask kept`), so the translator writes nothing twice. A refusal at the sender's own boundary goes into its own box, for the handler is a call of the program and has a turn of its own. The words of a refusal are said on the asker's side.
+
+**Every ask that has a wait gets exactly one letter back, and it closes the wait:** the value, a refusal, or a bare note that calls nothing. So a method with no value is made also where an `answer` stands (it was refused in 0d859c8d2).
+
+OPEN, FOR THE AUTHOR: whether a handler may take fewer inputs than the ask had actuals; till then all or none. Proved: 93 of 93 over 0d859c8d2, C c67795f368a1324c.
 
 ## The order
 

@@ -22,21 +22,30 @@ already: acceptance_run.lm2 sets the running Thread's graph to the case's root b
    A compiled program that prints with c.printf and never interprets pays nothing.
 4. Refused in words as section 4 says; setjmp and its like never.
 
-## 1. Who writes the rows
+## 1. Who writes the thunks and rows (fable_pc's judgement, dev/k3-actors/fable/COMPILED-CODE-AND-THE-GRAPH-20261224.md)
 
-The translator, never a list by hand. For every `c.name(…)` call it writes in a program that reaches the interpreter, it keeps the pair (name, shape of actuals) as the
-walk already knows the actuals where it prints the call. For each distinct pair one small method is added to the unit, its body the very call compiled code writes;
-NativeThunks lists it like any method (`lm_program_rows`) under the name `c.name`, the same form as the rows of a package (libraries/sqlite/sqlite.lm2).
+The translator, never a list by hand. The wrapper is a THUNK, the projection of the call that stands in the graph, and no thing beside the graph. Conditions: it
+stands in the translator's output only, never a Structure of the graph, never in `sys.toLmx`, not nameable from a text; the same writer and thunk form as the
+methods' thunks; and its rows stand in a LIST OF THEIR OWN (name `c.x`, shape, entry), not among `lm_native_rows` / `lm_program_rows`, since every row of a method
+has a Structure behind it and the shares to come lean on that. For every `c.name(…)` call written in a program that reaches the interpreter the translator keeps the
+pair (name, shape of actuals) as the walk knows them where it prints the call; each distinct pair is one thunk whose body is that very call.
 
-The RESULT: the walk does not know the TYPE of a `c.name` value («the TYPE of a symbol of C is the adapter's»). The wrapper casts the value to uintptr_t and answers
-its class from a macro `_Generic((call), …)` of a kernel header (unevaluated operand): the class comes from the C header itself. A call whose value the text does not
-use gets a wrapper with no result — so a function that gives no value has only that one.
+THE RESULT: the walk does not know the TYPE of a `c.name` value. The thunk takes it from the C header, by the value's bytes and not by a cast (a cast to uintptr_t
+turns a floating result into an integer: `c.sqrt(2.25)` gave 1, the copy gives 1.5, tried by mac-opus with TinyCC and clang):
+
+    __typeof__(call) r = call; memcpy(cell, &r, sizeof r);  class = _Generic((call), …)     // unevaluated operand in _Generic
+
+A structure as a result, and `long double`: refused in words. A call whose value the text does not use, or a function that gives none: a thunk with no result.
+
+FOR OPUS TO SAY: `_Generic` is C11 and `__typeof__` an extension (C23), while LMX_semantics :2527 names the chain L1 → C99 → an external compiler. TinyCC and clang
+take both under -std=c99; gcc and MinGW on Windows are to be asked too. main's C has neither today, and only a program that interprets AND calls gets them.
+If the answer is no: the class can come from a small C program run at the build, which is worse.
 
 ## 2. The signature
 
-One wrapper per shape answers all three kinds: a builtin (`__atomic_*`) is compiled inside the wrapper, a variadic function (printf, snprintf) has one wrapper per
-list of actual classes that stands in the text, and a plain function needs no header facts beyond those the walk used. The interpreter picks the row of the name
-whose shape equals the classes of its actuals (after the conversions the compiled call makes); no equal shape is a refusal.
+One thunk per (name, shape) answers the three kinds: a builtin (`__atomic_*`) is compiled inside the thunk; a variadic function (printf, snprintf) has one thunk per
+list of actual classes that stands in the text; a plain function needs no header facts beyond the walk's actuals and the header's own result. The interpreter picks
+the thunk of the name whose shape equals the classes of its actuals after the conversions the compiled call makes; no equal shape is a refusal.
 
 ## 3. The cost
 

@@ -1,0 +1,32 @@
+include: "<stddef.h>"
+
+# the platform macro words max, far and interface as the names of a Structure, of a member typed by it, of a pointer and of locals, and near
+# as a method of a Structure that no group exports (decision of 23 December 2026). This program checks the values; the C text is checked by the
+# proof (lmwm_ in every declaration and reference of max, far and interface; no bare platform word in the C). A method of a Structure is
+# printed under its l_ path name, so near is not a word of the C.
+PlatformNames:
+    import: @layout
+    max:
+        n :int 3
+    far:
+        link :@max 0
+    helper:
+        value :int 7
+        return: int
+        near:
+            return: value
+    return: int
+    run:
+        m :@max 0
+        x :@far 0
+        interface :int 2
+        interface := interface + 1
+        max :int 4
+        max := max + 1
+        if: max != 5 || interface != 3
+            return: 1
+        if: x != 0 || m != 0
+            return: 2
+        if: helper\near() != 7
+            return: 3
+        return: 0

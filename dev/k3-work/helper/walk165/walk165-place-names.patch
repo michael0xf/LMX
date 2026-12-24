@@ -1,0 +1,105 @@
+--- a/lmx-dev/kernel-3/kernel/walk.lm2 (join165, uncommitted)
++++ b/lmx-dev/kernel-3/kernel/walk.lm2 (join165, uncommitted)
+@@ -1540,6 +1540,8 @@
+                         count := count + 1U
+                     at := at + 1U
+                 if: Arrays\array_shape_count_to_int\takes(arena shape count) = 0
++                    # the name of the place as the source writes it, given here and not left in state\wanted
++                    state\wanted := Walk\state_place_name_to_ref_lmx\of(state place)
+                     return: Walk\state_rule_to_int\refuse(state "the Array does not take that shape: its written extents and the source's differ")
+                 state\array_serial := state\array_serial + count
+                 sized :@KernelLmx Walk\state_text_text_to_ref_lmx\library(state "Arrays" "sized_count_destination_to_int")
+@@ -1731,11 +1733,15 @@
+                     instances := 1
+                 admitted :int Walk\state_array_lengths_to_int\admits(state into from)
+                 if: admitted = 1
++                    # the name of the place as the source writes it, given here and not left in state\wanted
++                    state\wanted := Walk\state_place_name_to_ref_lmx\of(state cell)
+                     return: Walk\state_rule_to_int\refuse(state "the Array does not take that shape: its written extents and the source's differ")
+                 if: admitted = 3
+                     if: Walk\state_array_convert_to_int\converts(state into from cell right 0U indent text) = 0
+                         return: Walk\state_rule_to_int\refuse(state "the conversion table has no route between the elements of the two Arrays")
+                     if: Walk\state_array_lengths_to_int\shaped(state into from) = 1
++                        # the name of the place as the source writes it, given here and not left in state\wanted
++                        state\wanted := Walk\state_place_name_to_ref_lmx\of(state cell)
+                         return: Walk\state_rule_to_int\refuse(state "the Array does not take that shape: its written extents and the source's differ")
+                     return: Walk\state_array_convert_to_int\written(state into from cell right 0U indent text)
+                 if: instances = 0 && admitted = 0 && Walk\state_array_lengths_to_int\written(state into from) != 0
+@@ -1951,6 +1957,8 @@
+                         if: kept_one != 0
+                             return: kept_one
+                         return: 6
++                    # the name of the place as the source writes it, given here and not left in state\wanted
++                    state\wanted := Walk\state_place_name_to_ref_lmx\of(state place)
+                     return: Walk\state_rule_to_int\refuse(state "the conversion table has no route from the TYPE of the value to the TYPE of the place")
+                 if: Walk\arena_type_to_int\array(arena place_type) != 0 && Walk\arena_type_to_int\pointer(arena place_type) = 0
+                     fields :@KernelTypeFields (cast: (@KernelTypeFields) place_type\storage)
+@@ -1992,6 +2000,8 @@
+                         if: admitted = 2
+                             asked := 1
+                         if: admitted = 1
++                            # the name of the place as the source writes it, given here and not left in state\wanted
++                            state\wanted := Walk\state_place_name_to_ref_lmx\of(state place)
+                             return: Walk\state_rule_to_int\refuse(state "the Array does not take that shape: its written extents and the source's differ")
+                         if: admitted = 3
+                             if: Walk\state_array_convert_to_int\converts(state taking giving place value 0U indent text) = 0
+@@ -1999,6 +2009,8 @@
+                             converted := 1
+                             admitted := Walk\state_array_lengths_to_int\shaped(state taking giving)
+                             if: admitted = 1
++                                # the name of the place as the source writes it, given here and not left in state\wanted
++                                state\wanted := Walk\state_place_name_to_ref_lmx\of(state place)
+                                 return: Walk\state_rule_to_int\refuse(state "the Array does not take that shape: its written extents and the source's differ")
+                             if: admitted = 2
+                                 asked := 1
+@@ -3040,6 +3052,38 @@
+                         return: 0
+                 return: 0
+         ---
++        # the name of a place as the source writes it: an atom's own name, or a path of names (`S\link`) with a `\` between its steps; 0 for any other place
++        state_place_name_to_ref_lmx:
++            state :@WalkState
++            slot :@@
++            return: @KernelLmx
++            of:
++                arena :@KernelArena state\arena
++                field :int Printer\arena_place\field(arena slot)
++                if: field = Printer\field\atom
++                    return: Names\arena_slot\lookup(arena slot)
++                if: field != Printer\field\frame
++                    return: 0
++                holder :@KernelLmx (cast: (@KernelLmx) slot@)
++                if: Operations\list_node_to_int\usage(state\ops holder) != 5 || length(holder) < 2U
++                    return: 0
++                cells :@@ (cast: (@@) holder\storage)
++                spelled :@LowerText LowerOut\to_ref_text\new()
++                if: spelled = 0
++                    return: 0
++                steps :size_t 0U
++                while: steps < length(holder)
++                    step_name :@KernelLmx 0
++                    if: Printer\arena_place\field(arena cells + steps) = Printer\field\atom
++                        step_name := Names\arena_slot\lookup(arena cells + steps)
++                    if: step_name = 0 || (steps != 0U && LowerOut\text_char_to_int\put(spelled '\\') != 0) || LowerOut\text_lmx_to_int\add(spelled step_name) != 0
++                        LowerOut\text_to_int\release(spelled)
++                        return: 0
++                    steps := steps + 1U
++                name :@KernelLmx Names\arena_bytes_count\intern(arena spelled\bytes spelled\used)
++                LowerOut\text_to_int\release(spelled)
++                return: name
++        ---
+         # the Array a value is: the description of its TYPE where the value at the slot is an Array held by name or given by a call, else 0; the walk's notes are left as they were
+         state_array_of_to_ref_lmx:
+             state :@WalkState
+@@ -6001,9 +6045,8 @@
+                         if: place_outcome = 0 && Walk\state_route_into_to_int\routed_into(state place_type inner + 1U) = 0
+                             if: Walk\state_route_into_to_int\filling(state place_type inner + 1U) != 0
+                                 return: Walk\state_form_to_int\note(state "a value at the right of an Array fills it")
+-                            # the name of the place as the source writes it (p), so the message does not copy the last literal left in state\wanted; a path place keeps its own name (S\link)
+-                            if: place_word != 0
+-                                state\wanted := place_word
++                            # the name of the place as the source writes it (p, or the path S\link), given here and not left in state\wanted
++                            state\wanted := Walk\state_place_name_to_ref_lmx\of(state inner)
+                             return: Walk\state_rule_to_int\refuse(state "the conversion table has no route from the TYPE of the value to the TYPE of the place")
+                 # a store into a place of requirement `@Model` that a path names, a field of the graph or behind a pointer, is an admission too
+                 if: Walk\lmx_text_to_int\among(name ":=") != 0 && length(body) = 2U && Printer\arena_place\field(arena inner) != Printer\field\atom

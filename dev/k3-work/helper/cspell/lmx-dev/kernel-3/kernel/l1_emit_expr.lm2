@@ -393,9 +393,12 @@ immutable:
                     if: word_text != chars
                         if: L1Text\words\reserved\name(word_text word_size) != 0
                             return: refusal\refuse(rule\reserved(), 0)
+                        # a door name is C's own: no platform rule (decision: a name that C declares is printed as it is), and the C99 rule as the base applies it
+                        door_prefix :@char L1Text\words\spelled_prefix\of(word_text, word_size, 0, 1)
+                        bytes\add(door_prefix Memory\text\measure(door_prefix))
                         bytes\add(word_text word_size)
                     else:
-                        prefix :@char L1Text\words\spelled_prefix\of(word_text word_size)
+                        prefix :@char L1Text\words\spelled_prefix\of(word_text, word_size, 1, 1)
                         bytes\add(prefix Memory\text\measure(prefix))
                         bytes\add(word_text word_size)
                 if: L1Text\words\equals\text(word_text word_size "sys") != 0
@@ -410,8 +413,8 @@ immutable:
             write:
                 if: c_uses != 0
                     c_uses\tls := 1
-                # a field of the thread registry is declared through its C spelling (ident_put), so its place is written with the same spelling
-                place_prefix :@char L1Text\words\spelled_prefix\of(symbol count)
+                # a field of the thread registry is declared through ident_put, so its place takes the platform spelling of the same name; a C99 word of the registry is declared with lmw_ and accessed as it is, as the base does (a difference of the base, unchanged in this commit)
+                place_prefix :@char L1Text\words\spelled_prefix\of(symbol, count, 1, 0)
                 return: word\add("LMX_TLS_PLACE(") != 0 || word\add(place_prefix) != 0 || bytes\add(symbol count) != 0 || word\add(")") != 0
         ---
         # The call head can be a TLS place or a direct C symbol.
@@ -434,8 +437,8 @@ immutable:
                 # a name that stands in a cell of the arena (`lm_cells:`) is read and written through it
                 if: operations != 0 && operations\cells != 0 && L1EmitExpr\arena_list_chars_count_to_int\celled(arena operations\cells chars n) != 0
                     return: word\add("(*lm_rc_") != 0 || bytes\add(chars n) != 0 || word\add(")") != 0
-                # a callee of the source takes the C spelling of an identifier, as its declaration does (a method's own name is the walk's l_ name, which no spelling changes)
-                callee_prefix :@char L1Text\words\spelled_prefix\of(chars, n)
+                # a callee of the source takes its platform spelling (spelled_prefix with the C99 rule off), as its declaration does (a method's own name is the walk's l_ name, which no spelling changes)
+                callee_prefix :@char L1Text\words\spelled_prefix\of(chars, n, 1, 0)
                 return: word\add(callee_prefix) != 0 || bytes\add(chars n) != 0
         ---
         arena_list_chars_count_to_int:
@@ -1157,11 +1160,11 @@ immutable:
                             # the address of an element, @names[i], is &names[i] (H13): the & binds looser than the subscript, so it is the address of the element
                             if: n > 2U && chars[0] = '@' && chars[1] != '@'
                                 word\add("&")
-                                amp_prefix :@char L1Text\words\spelled_prefix\of(chars + 1U, n - 2U)
+                                amp_prefix :@char L1Text\words\spelled_prefix\of(chars + 1U, n - 2U, 1, 0)
                                 word\add(amp_prefix)
                                 bytes\add(chars + 1U n - 2U)
                             else:
-                                index_prefix :@char L1Text\words\spelled_prefix\of(chars, n - 1U)
+                                index_prefix :@char L1Text\words\spelled_prefix\of(chars, n - 1U, 1, 0)
                                 word\add(index_prefix)
                                 bytes\add(chars n - 1U)
                         word\add("[")
@@ -1218,7 +1221,7 @@ immutable:
                         job\operands := job\operands + 1U
                         word\add("((")
                         if: declared_record != 0
-                            record_prefix :@char L1Text\words\spelled_prefix\of(base_text, base_size)
+                            record_prefix :@char L1Text\words\spelled_prefix\of(base_text, base_size, 1, 0)
                             word\add(record_prefix)
                             bytes\add(base_text base_size)
                         else:
@@ -1317,8 +1320,8 @@ immutable:
                             if: word\add(spelled) != 0
                                 return: 1
                         else:
-                            # a word of the source takes its C spelling, as its declaration does (spelled_prefix)
-                            type_prefix :@char L1Text\words\spelled_prefix\of(text count)
+                            # a word of the source takes its platform spelling (spelled_prefix with the C99 rule off)
+                            type_prefix :@char L1Text\words\spelled_prefix\of(text, count, 1, 0)
                             if: word\add(type_prefix) != 0 || bytes\add(text count) != 0
                                 return: 1
                 star :size_t 0U

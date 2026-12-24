@@ -25,18 +25,23 @@ immutable:
                 name:
                     return: Text\words\among(bytes, count, reserved_text\words())
             ---
-            # ONE spelling for the C name of an identifier that is a reserved word of C99: the names of C inside a unit are the translator's choice, so the source's name (`register`, `signed`) prevents nothing
+            # ONE spelling for the C name of an identifier: a platform word or a name beginning lmwm_ (platform_rule), a reserved word of C99 or a name beginning lmw_ (c99_rule): the names of C inside a unit are the translator's choice, so the source's name (`register`, `signed`) prevents nothing
             # (html/LMX_grammar :146); every writer of an identifier puts this before the name, and it is empty for any other
+            # two switches, one method: platform_rule 1 applies the platform words and their lmwm_ spelling; c99_rule 1 applies the C99 words and their lmw_ spelling.
+            # an identifier of the source (declared or referenced) takes both; a name that a writer prints raw, as the base does, takes the platform rule only, so the
+            # first commit changes no C99 spelling; a function name takes the C99 rule only, an exported method keeps its written name (decision of 23 December 2026)
             spelled_prefix:
                 bytes :@char
                 count :size_t
+                platform_rule :int
+                c99_rule :int
                 return: @char
                 of:
                     # a name of the source that begins as the spelling does takes it too, so that no two names meet: `register` is lmw_register, `lmw_register` is lmw_lmw_register (the translator's own names begin with lm_, lm0_ and l_)
                     # a platform word takes lmwm_ by the same rule with its own spelling: `max` is lmwm_max, `lmwm_max` is lmwm_lmwm_max (no platform word begins with lmw_, so the two spellings never meet)
-                    if: L1Text\words\platform\name(bytes count) != 0 || (count >= 5U && Memory\left_right_count\compare(bytes "lmwm_" 5U) = 0)
+                    if: platform_rule != 0 && (L1Text\words\platform\name(bytes count) != 0 || (count >= 5U && Memory\left_right_count\compare(bytes "lmwm_" 5U) = 0))
                         return: "lmwm_"
-                    if: L1Text\words\reserved\name(bytes count) != 0 || (count >= 4U && Memory\left_right_count\compare(bytes "lmw_" 4U) = 0)
+                    if: c99_rule != 0 && (L1Text\words\reserved\name(bytes count) != 0 || (count >= 4U && Memory\left_right_count\compare(bytes "lmw_" 4U) = 0))
                         return: "lmw_"
                     return: ""
             ---
@@ -344,7 +349,7 @@ immutable:
                 add:
                     return: bytes\add(word Memory\text\measure(word))
             ---
-            # the identifier as written: a name in backquotes is written without them; a word of C99 takes its C spelling, one that is a system TYPE is refused
+            # the identifier as written: a name in backquotes is written without them; a platform word or a word of C99 takes its spelling, one that is a system TYPE is refused
             ident:
                 name :@char
                 size :size_t
@@ -356,7 +361,10 @@ immutable:
                     if: n >= 2U && name[0] = '`' && name[n - 1U] = '`'
                         start := 1U
                         n := n - 2U
-                    prefix :@char L1Text\words\spelled_prefix\of(name size)
+                    # the platform rule reads the name the source writes, without its backquotes; the C99 rule reads the name as it is, as the base does
+                    prefix :@char L1Text\words\spelled_prefix\of(name + start, n, 1, 0)
+                    if: Memory\text\measure(prefix) = 0U
+                        prefix := L1Text\words\spelled_prefix\of(name, size, 0, 1)
                     if: bytes\add(prefix Memory\text\measure(prefix)) != 0
                         return: 1
                     return: bytes\add(name + start n)

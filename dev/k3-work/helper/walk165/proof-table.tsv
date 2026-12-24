@@ -1,0 +1,5 @@
+# case	file	entry	expected	note
+refused_rows_b	refused_rows_b.lm2	RefusedRowsB\run	0	main as it stands (helper, join165 path)
+refused_rows_b_all	refused_rows_b_all.lm2	RefusedRowsB\run	0	every differing row of b named (helper, join165 path)
+refused_rows_f	refused_rows_f.lm2	RefusedRowsF\run	0	main as it stands, line 98 group text a (helper, join165 path)
+refused_rows_g	refused_rows_g.lm2	RefusedRowsG\run	0	main as it stands (helper, join165 path)

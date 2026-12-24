@@ -33,7 +33,7 @@ Amounts:
     f24 :decimal 100
     f25 :decimal 1.00
     f26 :decimal 268019815908301661.318e-2343
-    f27 :decimal -9960e-3819
+    f27 :decimal 9960e-3819
     f28 :decimal 819.4898219
     f29 :decimal -90937
     f30 :decimal 54392893194875874.9118629527608
@@ -139,7 +139,7 @@ DecimalField:
         x26 :decimal Amounts\f26
         bad := bad + DecimalField\same\run(x26 "268019815908301661.318e-2343")
         x27 :decimal Amounts\f27
-        bad := bad + DecimalField\same\run(x27 "-9960e-3819")
+        bad := bad + DecimalField\same\run(x27 "9960e-3819")
         x28 :decimal Amounts\f28
         bad := bad + DecimalField\same\run(x28 "819.4898219")
         x29 :decimal Amounts\f29

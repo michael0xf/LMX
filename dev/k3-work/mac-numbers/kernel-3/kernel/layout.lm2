@@ -205,6 +205,8 @@ immutable:
             from :size_t, held :size_t
             # the name of the document that runs, or whose handler runs, 0 between them; 1 once a post of it waits for a value that the door gives out; how often `Door.tell` has told since
             title :@KernelLmx
+            # the lane that reads the input: its packet stands in the arena, and only this names it (Collection waiting)
+            lane :@KernelLmx
             later :int
             told :int
         # a `post:` that waits for the outcome of its call (kernel/exchange.lm2)
@@ -744,6 +746,9 @@ immutable:
             floating :int, exponent :int
             # floating 2 (the interpreter): a value of the floating TYPE `type`, in real, rounded to that TYPE
             real :ldouble
+            # floating 3 (the interpreter): a value of the TYPE `type` whose operations a library has, `decimal` (kernel/interpreter_numbers.lm2): its cell, 16 bytes in these two
+            cell_low :ulonglong
+            cell_high :ulonglong
         # a run of one method by the interpreter (interpreter.lm2): the arena of its Thread, the signs' list, the places of the activation (an ordinary Structure, each slot a
         # {type value} record named in the table) and how many are filled, the TYPE and the value of the result, and why it was refused
         # the places of the outer levels that the text of one method names, found once at its first call: the method, the cells it had then (a method edited since is
@@ -757,6 +762,8 @@ immutable:
             count :size_t, room :size_t
         InterpreterState:
             arena :@KernelArena
+            # why a library of numbers refused, 0 where none did (kernel/interpreter_numbers.lm2)
+            library_rule :@char
             heads :@InterpreterHead
             head_count :size_t, head_room :size_t
             list :@OperationList
@@ -1098,6 +1105,11 @@ immutable:
             piece_call_count :size_t
             # 1 where the piece just written names the graph pointer
             piece_graph :int
+            # the receiver of the pieces of the statement, and the receiver whose catches take the failures of the piece being written (0: none)
+            piece_receiver :@KernelLmx
+            piece_catches :@KernelLmx
+            piece_caught :@@
+            piece_caught_count :size_t
             piece_texts :@@
             piece_modules :@@
             piece_count :size_t, piece_room :size_t

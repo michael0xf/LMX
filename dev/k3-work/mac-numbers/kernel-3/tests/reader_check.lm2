@@ -6,8 +6,6 @@ include: "<stddef.h>"
 # exactly, a refusal by its code and place) is counted equal; any other is wrong, printed, and the gate is `wrong = 0` in both files.
 # A free numeral is named by its spelling (html/LMX_semantics.en.md:199), so the eight records of parser-set-reference.txt that held the canonical digits
 # (128, 129, 801, 802, 804, 805, 806, 917: `0.5`, `10.0`, `21.3`, `12.5`, `500.0`) now hold `.5`, `10.00`, `21.30`, `12.50`, `.5e3` as the sources write them.
-# A folded result of exact arithmetic keeps its quantum (opus, 24 December; LMX_semantics :181), so five records of reader-numbers-reference.txt are written by it: `1e3 / 8` is `125e0`,
-# `(0.5 + 0.25) * 4` is `3.00`, `1e20 * 10` is `10e20`, `1e20 * 15` is `15e20`, `1 ? 2 : 0.5` is `2e0`.
 # tests/not-compared.lm2 (beside the references) lists the records that are not compared: an LMX source whose `set` and `stream` tables the check walks. A record of the list that differs is told as not compared (3); one that reads as its reference says
 # is told as leaving the list (4) and counted equal; every other difference is wrong, whatever signs its source holds.
 ReaderCheck:

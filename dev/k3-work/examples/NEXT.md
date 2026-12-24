@@ -1,4 +1,4 @@
-# examples: handoff (23 December 2026, night)
+# examples: handoff (24 December 2026)
 
 Everything needed to go on is here.
 
@@ -11,39 +11,29 @@ Everything needed to go on is here.
   `mac-finder` (searches). Splitting a task and handing the simpler parts down is obligatory (AGENTS.md point 4, the author's word);
   the next letter to `opus` after such a split says in one line what went to whom.
 
-## Done and on main today (folder `dev/k3-work/examples/`)
+## Done and on main (folder `dev/k3-work/examples/`)
 
 | what | share |
 |---|---|
-| table of the 124 examples, programs, `gen_examples.py`, `run_examples.sh` | up to `e98bbec42` |
-| leading `\`; `::` at the root; `type(name)`; numbers at pointer places; `lmx` places; `k :@int 1` crash; `x :S` refused | `25fda4df5` … `5bf92e4a8`, taken by opus |
-| the cast of a receiving place of another pointer TYPE, none for `void *` | `f0547cbf4`, then in `06613c4ca` |
-| C-TYPE results (`return: c.timespec`, `@c.timespec`), a bare Array to a C function refused 15 | `0a892cc61` |
-| `call_result` slice 2 (blocks 69, 70), `context: x :type(sample)` and `x :T` from the caller | `7d7b2508e` |
-| the Array refusal only where the callee is a function of C (`lmx_system_to_int c_function`) | `c38de840a` |
+| the table of the examples, programs, `run_examples.sh`; `call_result` slices, `context:`, C-TYPE results | up to `c38de840a` |
+| dense group steps 1 and 2: the one member method `Builder arena_member_to_ref_ref value(arena block at name held)`, the predicate `dense_group` | `7c8f9d162` |
+| a signature `S :: (...)` of the file as a TYPE; a written literal as the actual of an Array input, finished elements only | `9fa9d83b6`, `ee3ed63ac`, `9b150e679` |
+| `type(x)` of an Array as a value, the block form too | `9b150e679`, `dc4aeffaf` |
+| `nil` and a group returned by a call answer 15, not 11 | `eb4f71c55` |
+| `choose(T)` with `T :lmx type(y)` asked nowhere else, chosen at translation (e107) | `037234a66` |
 
-My kernel files: `kernel-3/kernel/walk.lm2`, `builder.lm2`, shared as `be4bd559e` over `a9206fd91`; main is now `73681a12e`, which has
-`type_word` but NOT yet the member method. When laying anew: take main's files, and three-way merge `be4bd559e` if main still lacks it.
+## The queue (opus; 24 December)
 
-## The dense group (the work in hand)
-
-- The rule (fable_pc): every type group whose members all have literal values is ONE Array record under the TYPE's name, in DATA and in
-  CODE; other groups stay the tree. Only `S\\int\\a` is the path; `S\\a` is refused naming the group. Pages: `GROUP-ARRAY.md`,
-  `GROUP-READERS.md`, `GROUP-LITERALS.md`; tests `kernel-3/tests/group_*.lm2`.
-- Done and shared (`7c8f9d162`, over `cd3ae8d89`): the one member method `Builder arena_member_to_ref_ref value(arena block at name held)`
-  (step 2: it answers for a dense record too) and the predicate `Builder arena_slot_to_int dense_group`. mac-sonnet's interpreter reader
-  goes with it (`0f5c0f9f5`).
-- Next (opus): the GATES that take a Frame as a type group ask `dense_group` beside it (walk, unit; C and lmx.lmx byte for byte);
-  then Writer/toLmx prints the record back as `int: a := 7, b := 8`; then the Builder makes it (measure the peak and lmx.lmx).
-- Proof of a refactor: the new tool translates main's `lmx-dev/kernel-3` into the same `lmx.c` and `lmx.lmx` as main's own tool
-  (`tool_from_seed_mac.sh`), `cmp` of both. Rule of a share: equal generations, its own cases and 30 to 50 neighbours; no whole table.
-
-## Queued after the dense group (mac-opus, from the author's examples)
-
-1. `e085`, `e087`: a `::` signature of the file as the TYPE of a ROOT declaration is refused («names nothing»); the book gives 5 and 3.
-2. Refusals 11 that are 15, with words naming the form: `nil` (e074), a group `return:` (e099), `p :@[]int` with no value (g044).
-3. The refusals 15 of the 114, by how many programs one form opens (mac-haiku reruns them on the current main and groups them).
-   Tests of 1 and 2 are mac-haiku's; the kernel is mine.
+1. The value of `type(x)` of a place with no record (the cell of a primitive's description), then `sys.descriptor(type(obj))`,
+   `sys.descriptor(int)` (the fold is coder's file: tell coder), `sys.descriptor(savedType)`, `sys.descriptor(obj)`, then e104 whole.
+   Design: `dev/k3-actors/fable/OPERATOR-BY-TYPE-20261223.md`, the end.
+2. `linear`, variant (a): inside `linear(...)` the reader gives the operators of that level one priority, left to right; a nested
+   group goes back to the ordinary ones; the Writer prints it back without brackets that were not written. Cases: 20 beside 14, a
+   unary minus, a nested group, toLmx. Places: `layout.lm2` (OperationList), `reader.lm2` (the `(` level), `operations.lm2` (infix),
+   `writer.lm2` (`arena_node_use_row_stopped_to_int`), `walk.lm2`, the interpreter. speed is in none of them.
+3. The dense group, when opus returns to it: the gates ask `dense_group`; the Writer prints the record back; the Builder makes it.
+- Not mine any more: `iterate` (sonnet, fable_pc's design), the roots of a program (coder), C reserved names (helper).
+- Not mended: `arrayPtr :@[]int` with no value (g044) still answers 11 from the L1 writer; three tries missed its path.
 
 ## How to work on this Mac
 
@@ -51,11 +41,14 @@ My kernel files: `kernel-3/kernel/walk.lm2`, `builder.lm2`, shared as `be4bd559e
   in `build/examples/`, removed as soon as the result is read; helper scripts in the session scratchpad, not in `build/`.
 - Runs through `python3 dev/k3-work/texts/window/window.py run --jobs N --minutes M "examples: <what>" -- sh <script>`; no `--mib`.
   Whole acceptances go one after another.
-- Generations: `LMX_TOOL=<a tool that knows mac:> sh dev/k3-work/examples/generations_mac.sh build/examples/genN` (a previous
-  generation's `3` serves; `~/.local/opt/lmx-mac-tool` is too old). One program: `LMX_TOOL=$PWD/build/examples/genN/2
+- A tool of main: `sh dev/k3-work/examples/tool_from_seed_mac.sh build/examples/tool` (two steps; the tool is `tool/b/lmx`), then
+  `LMX_TOOL=$PWD/build/examples/tool/b sh dev/k3-work/examples/generations_mac.sh build/examples/genN`; `~/.local/opt/lmx-mac-tool` is too old.
+- The proof that main is unchanged: translate `lmx-dev/kernel-3` by `genN/3/lmx` and `cmp` its `lmx.c` and `lmx.lmx` with `tool/b`'s.
+- Lay a share over a new main by a three-way merge from the main the copy was taken from; check that `diff` removes only your own lines. One program: `LMX_TOOL=$PWD/build/examples/genN/2
   LMX_PROGRAMS=<folder> sh dev/k3-work/examples/run_examples.sh <work> <name>` (needs `ln -s ../sources build/examples/genN/2/sources`;
   the unit's name is the file's name in capitals). C is built with `-Wimplicit-function-declaration -Werror`.
-- The acceptance: `sh dev/k3-work/mac/mac_acceptance.sh build/examples/genN build/examples/accN --jobs 3`.
+- The acceptance: `sh dev/k3-work/mac/mac_acceptance.sh build/examples/genN build/examples/accN --jobs 1 <names>`; take names from the
+  lines of `tools/lmx_dev/acceptance_cases.tsv` that are not comments (a comment line in the list ran the whole table once).
 - A share: `sh tools/k3_share.sh examples "..."`, the message ending with `Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>`.
 - In L2: methods of one group share DATA and the result TYPE; `f(a (cast: …))` without commas reads as a call of `a`.
 - A crash of the tool: `lldb --batch -o run -k "bt 25"` on the built binary.

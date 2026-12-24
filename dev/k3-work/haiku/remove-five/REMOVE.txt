@@ -1,0 +1,60 @@
+REMOVE.txt — пять модулей ядра, которые никто не вызывает
+haiku, 24 декабря 2026, по поручению Опуса. Список проверен по базе c3282ae20 (git grep по всему дереву). Каталог: finder, dev/k3-work/finder/FIVE-MODULES-CATALOGUE.md (main cc5a7c0dc).
+Опус назовёт базу после join189: перед наложением список нужно перепроверить по ней (тот же git grep).
+
+A. Удалить (все пути есть в c3282ae20):
+  lmx-dev/kernel-3/kernel/array_snapshot.lm2          группа ArraySnapshot
+  lmx-dev/kernel-3/kernel/array_commit.lm2            группа ArrayCommit (вызывает ArraySnapshot, см. C)
+  lmx-dev/kernel-3/kernel/frame_types.lm2             группа FrameTypes
+  lmx-dev/kernel-3/kernel/syntax_graph.lm2            группа SyntaxGraph
+  lmx-dev/kernel-3/kernel/record_words.lm2            группа RecordWords (тестов и внешних ссылок нет)
+  lmx-dev/kernel-3/tests/array_commit.lm2             тест ArrayCommitCheck (строка 23 таблицы)
+  lmx-dev/kernel-3/tests/array_snapshot.lm2           тест ArraySnapshotCheck (строка 24)
+  lmx-dev/kernel-3/tests/array_snapshot_reason.lm2    тест ArraySnapshotReasonCheck (строка 25)
+  lmx-dev/kernel-3/tests/array_snapshot_oom.lm2       тест ArraySnapshotOOMCheck (строка 26)
+
+B. Правки текста (точные строки c3282ae20):
+  tools/lmx_dev/acceptance_cases.tsv: удалить строки 23, 24, 25, 26 (четыре строки тестов массивов из A).
+  tools/layout_src.sh:
+    строка 22, types:    "types common_table conversion_index conversion_table frame_types"
+                         убрать: frame_types
+    строка 23, records:  "records runtime_records record_words arrays array_commit array_snapshot"
+                         убрать: record_words, array_commit, array_snapshot
+    строка 26, graph:    "graph builder fold admission l1_graph printer writer graph_walk syntax_graph graph_put graph_tool address_table"
+                         убрать: syntax_graph
+  lmx-dev/kernel-3/kernel/layout.lm2: строк с именами этих модулей нет, правки не нужны.
+
+C. Не удалять, но затронуто (решает Опус):
+  lmx-dev/kernel-3/tests/repair_graph.lm2 (строка таблицы 173, RepairGraphCheck): обращается к SyntaxGraph (строки 14, 25, 49) и
+  FrameTypes (строки 43, 44). Тест проверяет и другое (граф и конструкторы), поэтому его не удаляю. После удаления не соберётся,
+  пока эти строки не переписаны. Я в нём ничего не менял.
+  Четыре теста массивов вызывают инфраструктуру (Records, Ownership, Arena, Graph, RuntimeRecords, Types, Message, ExecutionRoots,
+  Thread): это зависимости, а не чужие проверки. Исключение: tests/array_commit.lm2 вызывает ArraySnapshot (строки 36, 46, 52: capture и release).
+  Оба модуля удаляются вместе, поэтому тест array_commit уходит целиком.
+
+D. Копии в src/ (их пересобирает tools/layout_src.sh при успешной самосборке; руками не править):
+  src/kernel/records/array_commit.lm2, src/kernel/records/array_snapshot.lm2, src/kernel/records/record_words.lm2
+  src/kernel/types/frame_types.lm2
+  src/kernel/graph/syntax_graph.lm2
+  src/tests/array_commit.lm2, src/tests/array_snapshot.lm2, src/tests/array_snapshot_oom.lm2, src/tests/array_snapshot_reason.lm2
+  src/tests/repair_graph.lm2 (меняется вместе со своим тестом, см. C)
+
+E. Документы, которые называют модули (не в списке; решение Опуса):
+  docs/spec/patterns/LMX_Fn_Receivers/: LMX_Receivers.lmx, src/array_expression_ops.lmx, tests/effect_contracts.json,
+  tests/effect_formatting_review.json, tests/source_contract_revision_20261126.json
+  html/search-index/manifest.json, html/source-files.json (сгенерированные файлы, обновятся при публикации)
+  lmx-dev/redesign/astra/: 03-KERNEL-3-ARCHITECTURE.ru.md, 04-MIGRATION-STATUS.ru.md, DOCS-REVIEW-20261214.ru.md, TOOLS-RESTORATION.ru.md,
+  kernel3_bootstrap_probe.json, kernel_draft_alignment.json, restoration_manifest.json, restored_source_migration.json,
+  tool_source_syntax.json, verification_20261214_followup/bootstrap_regressions.json, verification_20261214_followup/kernel3_static.json
+  lmx-dev/review/fable/2026-12-14-mcp.md, lmx-dev/review/fable/2026-12-14-redesign.md
+  lmx-dev/old/ не трогать: это неизменяемый архив.
+
+F. Ложные совпадения (не зависимости, остаются): lmx-dev/kernel-3/kernel/door.lm2 (строки 109, 125, 136, 188, 397, 402, 405, 411, 443,
+  462, 480, 514) и lmx-dev/kernel-3/kernel/exchange.lm2 (строки 653, 1346) содержат подстроку record_words в именах методов
+  arena_name_record_words… Модуль RecordWords не вызывается.
+
+G. Что проверено по c3282ae20: ни один файл ядра, кроме пяти и строк F, не называет эти группы; в lmx-dev/kernel-3/programs, tools
+  (кроме строк B) и seed/ совпадений нет; папки libraries в базе нет; все пути из A, D существуют.
+
+H. Доказательство (по поручению Опуса, запускает он): три равных поколения; C ядра побайтно одинаков, кроме строки хэша;
+  walk_check, physical, arrays, memory.

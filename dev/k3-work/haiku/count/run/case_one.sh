@@ -20,6 +20,8 @@ cd "$TREE" || exit 2
 export LMX_KERNEL_TEST_ROOT="$TREE"
 export LMX_KERNEL_TEST_MODULES="$(ls lmx-dev/kernel-3/kernel/*.lm2 lmx-dev/kernel-3/tests/*.lm2 | tr '\n' ';' | sed 's/;$//')"
 export LMX_KERNEL_TEST_OUT="$R/built"
-python3 -B /mnt/c/Nyasha_Planet/LMX/dev/k3-work/mac-haiku/acceptance/run_cases.py "$WRAP" "$R" "$FULL/tables/table-$I.md" --part "$I" "$((I + 1))" --tsv "$POP" --gen-sources "$GEN/sources" --cases "$C" --kernel "$KID" --preparer tools/lmx_dev/prepare_case.sh > "$R.out" 2>&1
+# pop-all (the marker file of setup_kernel.sh): the row whatever its expected exit, the outcome is the interpreter's
+ALL=""; [ -e "$BASE/pop-all" ] && ALL="--all"
+python3 -B /mnt/c/Nyasha_Planet/LMX/dev/k3-work/mac-haiku/acceptance/run_cases.py "$WRAP" "$R" "$FULL/tables/table-$I.md" --part "$I" "$((I + 1))" --tsv "$POP" --gen-sources "$GEN/sources" --cases "$C" --kernel "$KID" --preparer tools/lmx_dev/prepare_case.sh $ALL > "$R.out" 2>&1
 echo "case $I driver exit $?"
 exit 0

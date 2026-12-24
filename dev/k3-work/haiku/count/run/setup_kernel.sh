@@ -9,7 +9,9 @@ mkdir -p "$BASE/full" "$GEN/3" "$GEN/sources/kernel" || exit 2
 ln -sf "$TOOLDIR/lmx" "$GEN/3/lmx" && ln -sf "$TOOLDIR/lmx.lmx" "$GEN/3/lmx.lmx" || exit 2
 cp "$TREE"/lmx-dev/kernel-3/kernel/*.lm2 "$GEN/sources/kernel/" || exit 2
 echo "$KID" > "$BASE/kernel-id"
-awk -F'\t' '$1 ~ /^#/ || $4=="0"' "$TREE/tools/lmx_dev/acceptance_cases.tsv" > "$BASE/population.tsv"
+# pop-all (a marker file in BASE, made before this script): every row of the table, whatever its expected exit (Opus, 24 December)
+if [ -e "$BASE/pop-all" ]; then cp "$TREE/tools/lmx_dev/acceptance_cases.tsv" "$BASE/population.tsv" || exit 2
+else awk -F'\t' '$1 ~ /^#/ || $4=="0"' "$TREE/tools/lmx_dev/acceptance_cases.tsv" > "$BASE/population.tsv"; fi
 echo "population rows: $(awk -F'\t' '$1 !~ /^#/' "$BASE/population.tsv" | wc -l)"
 [ -e "$WRAP" ] && { echo "wrapper folder exists: $WRAP"; exit 3; }
 sh /mnt/c/Nyasha_Planet/LMX/dev/k3-work/haiku/count/wrapper/build_wrapper_wsl.sh "$GEN" "$WRAP" "$TREE" > "$BASE/wrapper-build.out" 2>&1

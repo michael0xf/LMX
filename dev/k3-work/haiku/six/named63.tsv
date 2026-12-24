@@ -1,0 +1,64 @@
+# case	test file	entry	expected exit	note
+physical	physical.lm2	PhysicalCheck\run	0	
+mail	mail.lm2	MailCheck\run	0	
+callback	callback.lm2	CallbackCheck\check\run	0	
+thread_leave	thread_leave.lm2	ThreadLeaveCheck\run	0	
+thread	thread.lm2	ThreadCheck\run	0	
+walk_check	walk_check.lm2	WalkCheck\run	0	
+interpreter_check	interpreter_check.lm2	InterpreterCheck\run	0	the interpreter runs a method of a graph read from a text: a value of each case, and a refusal by its rule
+thread_methods	thread_methods.lm2	ThreadMethodsCheck\run	0	methods of Thread that the translation shells call; PASS
+interpreter_random_s1	interpreter_random_s1.lm2	InterpreterRandomCheck\run	0	helper: random methods by both roads, seed 1, with its control
+interpreter_random_s2	interpreter_random_s2.lm2	InterpreterRandomCheck2\run	0	helper: random methods by both roads, seed 2, with its control
+interpreter_random_s3	interpreter_random_s3.lm2	InterpreterRandomCheck3\run	0	helper: random methods by both roads, seed 3, with its control
+thread_stack	thread_stack.lm2	ThreadStackCheck\run	0	a Thread goes as deep as the main one: the kernel asks for its stack itself
+mail_admit_ends	mail_admit.lm2	MailAdmit\ends	0	the method asked at a receive ends the turn, no lock is held
+mail_admit_posts	mail_admit.lm2	MailAdmit\posts	0	the method asked at a receive posts to the same box
+mail_admit_takes	mail_admit.lm2	MailAdmit\takes	0	the method asked at a receive takes a letter of the same box
+mail_admit_skips	mail_admit.lm2	MailAdmit\skips	0	the method asked at a receive takes a letter and refuses the one shown: the next is still asked about
+mail_own_word	mail_own_word.lm2	MailOwnWord\run	0	own words of the mail names
+exchange	exchange.lm2	ExchangeCheck\run	0	a call carried by a letter: the reply comes to its wait, letters leave at the end of a turn
+post_form	post_form.lm2	PostForm\run	0	post: with ask and answer as a program writes it
+exchange_loop	exchange_loop.lm2	ExchangeLoop\run	0	a thousand letters there and back, the microseconds of one exchange
+post_refused	post_refused.lm2	PostRefused\run	refused:11 answer: leads to a method that is not there in PostRefused\run	an answer: that leads to no method is refused before anything leaves
+post_named	post_named.lm2	PostNamed\turn	0	actuals by name in post: and in its answers
+post_values	post_values.lm2	PostValues\turn	0	a letter carries a text by a copy and a Thread by its address
+post_address_refused	post_address_refused.lm2	PostAddress\turn	refused:11 an address of this Thread is nothing in another in PostAddress\turn	an address of this Thread in a post: is refused
+post_undelivered	post_undelivered.lm2	PostUndelivered\turn	0	undelivered: of a post, with the Thread asked and the formed actuals
+post_result	post_result.lm2	PostResult\turn	0	a Structure as the value that comes back; another address is refused before the call
+post_catch	post_catch.lm2	PostCatch\turn	0	catch: of a post: a declared failure, one with no body, interpreter caught and not caught
+post_graphs	post_graphs.lm2	PostGraphs\turn	0	an Array and a Structure in a letter, by a copy
+post_timeout	post_timeout.lm2	PostTimeout\turn	0	timeout: and unanswered: of a post: in time, late, by names, a Thread that stopped
+post_catch_values	post_catch_values.lm2	PostCatchValues\turn	0	the values of a failure that comes back from a post, in their order
+post_actual_fails	post_actual_fails.lm2	PostActualFails\turn	0	an actual of a post that fails: the method's catch takes it, nothing is sent, no wait stays
+post_interpreted	post_interpreted.lm2	PostInterpreted\turn	0	a post: in a method that a letter called: a Thread that was made asks its maker
+post_open_wait	post_open_wait.lm2	PostOpenWait\turn	0	a program ends although the answers of three Threads never came
+post_several	post_several.lm2	PostSeveral\turn	0	several asks in one post, every value to every answer; by the translator and by the interpreter
+post_nine	post_nine.lm2	PostNine\turn	0	15.11.4: three requests, three destinations: three executions, nine deliveries
+post_made_inside	post_made_inside.lm2	PostMadeInside\turn	0	sys.thread in the interpreter: a made Thread makes two of its own and asks them
+thread_names	../programs/thread_names.lm2	ThreadNames\run	0	bare Thread and Message in a program: a local, an input and a result of @Thread; sys.thread into it; a Thread where a Message is asked
+post_main	post_main.lm2	PostMain\turn	0	a Thread whose Structure has CODE: its main algorithm, again after sys.endturn(), letters between
+post_main_fails	post_main_fails.lm2	PostMainFails\turn	0	the main algorithm of a Thread fails: the Thread stops, the program goes on
+post_bare_number	post_bare_number.lm2	PostBareNumber\turn	0	a number as written in a letter: 0.1 at a double input, integers by the first TYPE that holds them
+post_ends_native	post_ends_native.lm2	PostEndsNative\turn	0	the same where the method has C of its own
+post_ends_turn	post_ends_turn.lm2	PostEndsTurn\turn	0	a method called by a letter ends the turn: its asker's wait is closed
+interpreter_decimal	../programs/interpreter_decimal.lm2	-	0	packages: numbers; decimal in the interpreter: locals, an input, a result, the signs, a made Thread
+interpreter_decimal_refused	../programs/interpreter_decimal_refused.lm2	-	0	packages: numbers; what a decimal does not take in the interpreter is refused in words
+interpreter_decimal_no_package	../programs/interpreter_decimal_no_package.lm2	-	0	a decimal in the interpreter with no package of numbers: refused by the library, the program goes on
+interpreter_inputs	interpreter_inputs.lm2	InterpreterInputs\run	0	strings given as a pointer end with a zero at any length, an empty one has an address; inputs under const: and in @: a b are counted, named and filled
+post_native_made	post_native_made.lm2	PostNativeMade\turn	0	a letter to a made Thread: native where the method takes no graph
+interpreter_pointers	interpreter_pointers.lm2	InterpreterPointers\run	0	p[i], p + n, p - q, p += n, p++ and p < q in the interpreter; memory no arena holds is followed by the program's own text only
+interpreter_records	interpreter_records.lm2	InterpreterRecords\run	0	a field of a record of the registry of C through a pointer in the interpreter: read, written, its address, a path through it; refused to a text from outside
+interpreter_signatures	interpreter_signatures.lm2	InterpreterSignatures\run	0	a method called through a place of its signature in the interpreter, with the labels of the signature; the address of a Structure in a place @KernelLmx
+interpreter_bare	interpreter_bare.lm2	InterpreterBare\run	0	the address of a method where its TYPE is lost, in the interpreter: its machine code, or a refusal by name; the address of a Structure as it stands
+interpreter_sizes	interpreter_sizes.lm2	InterpreterSizes\run	0	sizeof of a record of the registry of C in the interpreter: 22 records against C
+interpreter_reach	interpreter_reach.lm2	InterpreterReach\run	0	a Structure of an arena that the program opened itself, in the interpreter: its own text goes there, the text of an agent does not
+interpreter_zero	interpreter_zero.lm2	InterpreterZero\run	0	a record of the registry of C as a local place, sys.c\zero(c.T), in the interpreter; a refused declaration names its TYPE
+interpreter_steps	interpreter_steps.lm2	InterpreterSteps\run	0	steps over records of the registry of C in the interpreter: p + n, p[i]\field, an index inside of a path, a path that begins at a cast
+interpreter_index	interpreter_index.lm2	InterpreterIndex\run	0	an index after an expression, (cast: (@T) x)[i], parent(p) and sys.alignof(T) in the interpreter
+interpreter_heads	interpreter_heads.lm2	InterpreterHeads\run	0	a block of declarations under a pointer TYPE of any level, @@: and @@int:, and a text with braces, in the interpreter
+interpreter_sizeof	interpreter_sizeof.lm2	InterpreterSizeof\run	0	the sizeof of an expression: computed for its TYPE where nothing changes, refused in words where it calls, a path, assigns, steps, or divides by what is not a written number other than zero
+interpreter_through	interpreter_through.lm2	InterpreterThrough\run	0	a call inside of a path, a\f(x)\field, and a text with braces among the actuals, in the interpreter
+interpreter_kept	interpreter_kept.lm2	InterpreterKept\run	0	machine code changes the graph between two calls of one interpreted method, whose outer names the interpreter keeps
+interpreter_owner	interpreter_owner.lm2	InterpreterOwner\run	0	a method in a group that no call has entered reads the inputs of the nearest active owner, a nearer name of the group between first; compared with the same text compiled
+interpreter_parent	interpreter_parent.lm2	InterpreterParent\run	0	sys.changeParent, after which a method reads the DATA of its new parent, and a field that a group declares with an address, in the interpreter
+interpreter_stopped	interpreter_stopped.lm2	InterpreterStopped\run	0	a run of the interpreter on a Thread that is stopped already is refused in words; one asked to stop on the way ends its turn and answers 0

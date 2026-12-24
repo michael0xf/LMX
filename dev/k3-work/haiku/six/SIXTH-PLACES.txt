@@ -1,0 +1,9 @@
+SIXTH EDIT, places of ThreadMail_ReceiveAdmit at base f15eab394 (haiku, 24 December 2026; listed only, not changed)
+Kernel and tests (the translator's sources and the tests of the table):
+lmx-dev/kernel-3/kernel/layout.lm2:11:        ThreadMail_ReceiveAdmit :: @(ThreadMail\admission)
+lmx-dev/kernel-3/kernel/thread_mail.lm2:95:            admit :@ThreadMail_ReceiveAdmit
+Generated and seed text, not sources (not counted as places):
+seed/linux/lmx.c:275:typedef int (*ThreadMail_ReceiveAdmit)(KernelArena * arena, KernelLmx * payload, KernelLmx * model, int * answer);
+seed/linux/lmx.lmx:40768:        ThreadMail_ReceiveAdmit :: @(ThreadMail\admission)
+seed/linux/lmx.lmx:48662:    admit :@ThreadMail_ReceiveAdmit,
+Design (dev/k3-actors/fable/COMPILED-CODE-AND-THE-GRAPH-20261224.md): the input admit of arena_item_model_admit_result\select stays; its alias goes out of the layout into a signature of the graph.

@@ -1,7 +1,8 @@
 # aggregate.py — haiku, 24 December 2026: the outcomes of the interpreted count from the part tables of a run.
 # Reads the "## Rows" table of every part table (table-<tag>-<from>.md) in a folder and writes the counts, the note words by count, the
 # cases that are not same or note, and a tsv of all rows (case, entry, outcome, words or value, part).
-# Usage: python -I -B aggregate.py <folder with the part tables> <out prefix>
+# Usage: python -I -B aggregate.py <folder with the part tables> <out prefix> [kernel label]
+# The label is printed in the title (given on the command line; the title no longer has a fixed label).
 import glob, os, re, sys
 from collections import Counter
 
@@ -32,7 +33,8 @@ with open(out + ".tsv", "w", encoding="utf-8", newline="\n") as f:
     for r in rows:
         f.write("\t".join(r) + "\n")
 with open(out + ".md", "w", encoding="utf-8", newline="\n") as f:
-    f.write(f"# Counts of the interpreted count (c3282ae20): {len(rows)} rows\n\n")
+    label = sys.argv[3] if len(sys.argv) > 3 else "label not given"
+    f.write(f"# Counts of the interpreted count ({label}): {len(rows)} rows\n\n")
     for k in ("same", "note", "different", "crash", "hang", "not-run"):
         f.write(f"- {k}: {by.get(k, 0)}\n")
     other = {k: v for k, v in by.items() if k not in ("same", "note", "different", "crash", "hang", "not-run")}

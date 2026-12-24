@@ -1,0 +1,7 @@
+# Own time of a translation of f15eab394 by its own shared tool (24 December, load 15: 95 s user; shares, not seconds). profile-f15eab394.txt, prof.py.
+1. The name of a slot (Names slot lookup -> address lookup -> row find -> index find): 14.8 + 6.2 + 1.9 + 1.4 = 24% own. 114.9 M asks; asked by cell_asked_fill,
+   modified passed_over, named_to_ref_ref found, spread. A direct-mapped memory (slot -> record), good while the arena's `binds` stand: hits 1k 77%, 8k 89.4%,
+   64k 92%, 512k 92%; 0 wrong answers in 105 M hits (hits.py, a simulation over the real run).
+2. value_type_of 5.7% own, no caller above 1.1% (field 1.1, name_to_ref inline 0.9, modifier 0.7, admission number 0.6, named_declared 0.6).
+3. lmx_text_to_int among 5.5%: type_word under slot_limit_into headed 2.0, node_slot_size_piece 1.4 (mended in join201).
+4. field 3.9%; NativeThunks name->number by text comparison 4.2% (text_to_int_shaped, text_text_to_int_ordered under write); words_among 1.7% (platform_name).

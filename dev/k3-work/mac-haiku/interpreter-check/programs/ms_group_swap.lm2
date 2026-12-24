@@ -1,0 +1,17 @@
+Point:
+    x :int 0
+    y :int 0
+main:
+    return: int
+    run:
+        xs :[2]Point
+        xs[0]\x := 1
+        xs[0]\y := 2
+        xs[1]\x := 3
+        xs[1]\y := 4
+        (xs[0] xs[1]) := (xs[1] xs[0])
+        if: xs[0]\x != 3 || xs[0]\y != 4
+            return: 1
+        if: xs[1]\x != 1 || xs[1]\y != 2
+            return: 2
+        return: 0

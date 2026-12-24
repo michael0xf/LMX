@@ -1,0 +1,17 @@
+Model:
+    n :int 7
+    m :int 1
+main:
+    return: int
+    run:
+        xs :[2]Model
+        p :@Model @xs[1]
+        p\n := 11
+        if: xs[1]\n != 11
+            return: 1
+        if: xs[0]\n != 7
+            return: 2
+        xs[1]\m := 4
+        if: p\m != 4
+            return: 3
+        return: 0

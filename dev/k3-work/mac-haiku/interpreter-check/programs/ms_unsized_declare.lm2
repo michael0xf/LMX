@@ -1,0 +1,10 @@
+Point:
+    x :int 0
+    y :int 0
+main:
+    return: int
+    run:
+        xs :[]Point
+        if: length(xs) != 0
+            return: 1
+        return: 0

@@ -1,0 +1,19 @@
+Point:
+    x :int 0
+    y :int 0
+main:
+    return: int
+    run:
+        xs :[]Point
+        ys :[3]Point
+        ys[0]\x := 1
+        ys[2]\y := 9
+        xs := ys
+        if: length(xs) != 3
+            return: 1
+        if: xs[0]\x != 1 || xs[2]\y != 9
+            return: 2
+        ys[2]\y := 4
+        if: xs[2]\y != 9
+            return: 3
+        return: 0

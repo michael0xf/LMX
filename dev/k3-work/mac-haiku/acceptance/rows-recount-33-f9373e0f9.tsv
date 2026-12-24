@@ -15,7 +15,7 @@ type_of_name	type_of_name.lm2	TypeOfName\run	0	recount on f9373e0f9 of a refusal
 context_input	context_input.lm2	ContextInput\run	0	recount on f9373e0f9 of a refusal of kind write
 group_assign	group_assign.lm2	GroupAssign\run	0	recount on f9373e0f9 of a refusal of kind write
 group_structure	group_structure.lm2	GroupStructure\run	0	recount on f9373e0f9 of a refusal of kind write
-pointer_family	pointer_family.lm2	PointerFamily\run	0	recount on f9373e0f9 of a refusal of kind index
+pointer_family	family/pointer_family.lm2	PointerFamily\run	0	recount on f9373e0f9 of a refusal of kind index
 named_through	named_through.lm2	NamedThrough\run	0	recount on f9373e0f9 of a refusal of kind place
 struct_occurrence	struct_occurrence.lm2	StructOccurrence\run	0	recount on f9373e0f9 of a refusal of kind index
 data_rows	data_rows.lm2	DataRows\run	0	recount on f9373e0f9 of a refusal of kind place

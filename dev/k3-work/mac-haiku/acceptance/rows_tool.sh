@@ -25,7 +25,7 @@ while IFS="$(printf '\t')" read -r name file entry expected note; do
     rm -rf "$W" "$L"; mkdir -p "$W/p" "$L" || exit 2
     case "$file" in
         ../programs/*) src="${PROGRAMS:-$ROOT/dev/k3-work/mac/dense/programs}/$base"; mkdir -p "$T/sources/programs" && cp "$src" "$T/sources/programs/$base" && src="$T/sources/programs/$base" ;;
-        *) src="$T/sources/tests/$base" ;;
+        *) src="$T/sources/tests/$file" ;;
     esac
     got=;
     # the packages of the row come from its note (`packages: numbers;`, `packages: numbers, sqlite;`); each one has its include folder for TinyCC
@@ -64,7 +64,7 @@ while IFS="$(printf '\t')" read -r name file entry expected note; do
                 if [ "$c" != 0 ]; then
                     got="tcc:$c"
                 else
-                    "$W/p/lmx" < /dev/null > "$L/run.out" 2> "$L/run.err"
+                    LMX_KERNEL_TEST_ROOT="$ROOT" "$W/p/lmx" < /dev/null > "$L/run.out" 2> "$L/run.err"
                     got="$?"
                 fi
             fi

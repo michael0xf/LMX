@@ -1,0 +1,23 @@
+case	expected	got	note
+array_pointer_null	16	16	an Array copied through a null pointer place stops with the failure interpreter
+decimal_field_minus	0	0	packages: numbers; negative numerals at decimal fields: the bytes decNumber makes of the spelling
+decimal_fold_quantum	0	0	packages: numbers; a folded subexpression of written numbers keeps the quantum decimal arithmetic gives; other TYPEs see no difference
+interpreter_inputs	0	0	strings given as a pointer end with a zero at any length, an empty one has an address; inputs under const: and in @: a b are counted, named and filled
+interpreter_pointers	0	0	p[i], p + n, p - q, p += n, p++ and p < q in the interpreter; memory no arena holds is followed by the program's own text only
+iterate_named	0	0	the book's named form `iteration := (item :int ...), body := (...)`: the same two arguments
+made_reach	0	0	the methods of a made Thread Structure are written in C
+post_native_made	0	0	a letter to a made Thread: native where the method takes no graph
+root_block_length	refused:15	refused:15	length of a declaring block is not written yet
+root_list_call	0	0	a call among the elements of a written list, computed once before the statement
+root_place_formal	refused:11	refused:11	a Structure declares no variables of its TYPE
+root_place_local	refused:11	refused:11	a Structure declares no variables of its TYPE
+sqlite_examples	0	0	packages: sqlite; three programs of the catalogue (docs/core_catalog/examples/data_sqlite_*): bound values 42, a rollback 50, a snapshot 7
+sqlite_purchases	0	0	packages: sqlite; a database made, rows written, closed, opened again and read; a statement that SQLite refuses is told by its words
+sqlite_two_threads	0	0	packages: sqlite; a made Thread writes by a connection of its own while the root reads by another
+type_given_back	0	0	a value given back as the TYPE T it came with: a pointer to a Structure, a pointer, an Array (:414)
+type_of_value	0	0	packages: numbers; T read in the body is an input the caller fills (:607): type(value) is what type(x) reads; `T := type(x)` at the call; T takes no position
+decimal_field	0	0	packages: numbers; a written value of a decimal field is a record of the bytes decNumber makes, 60 spellings
+decimal_text	0	0	packages: numbers; a decimal to its text by the library
+interpreter_decimal	0	0	packages: numbers; decimal in the interpreter: locals, an input, a result, the signs, a made Thread
+interpreter_decimal_refused	0	0	packages: numbers; what a decimal does not take in the interpreter is refused in words
+sizeof_pointed	8	8	sizeof of a pointer to an Array is the size of the pointer the place holds

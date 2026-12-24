@@ -1,0 +1,19 @@
+Model:
+    n :int 7
+    m :int 1
+main:
+    return: int
+    run:
+        xs :[2]Model
+        if: length(xs) != 2
+            return: 1
+        if: xs[0]\n != 7 || xs[1]\n != 7
+            return: 2
+        xs[0]\m := 5
+        if: xs[1]\m != 1
+            return: 3
+        if: xs[0]\m != 5
+            return: 4
+        if: Model\m != 1
+            return: 5
+        return: 0

@@ -1,0 +1,9 @@
+# case	test file	entry	expected exit	note
+ms_own_copies	../programs/ms_own_copies.lm2	main\run	0	xs :[2]Model: own copy per element
+ms_field_write	../programs/ms_field_write.lm2	main\run	0	xs[1]\n := 9 and the read back
+ms_element_pointer	../programs/ms_element_pointer.lm2	main\run	0	p :@Model @xs[1]: a write through the pointer
+ms_element_copy	../programs/ms_element_copy.lm2	main\run	0	xs[0] := xs[1]: a copy of the fields, not an alias
+ms_element_from_model	../programs/ms_element_from_model.lm2	main\run	0	xs[0] := Model: the element keeps its identity
+ms_group_swap	../programs/ms_group_swap.lm2	main\run	0	(xs[0] xs[1]) := (xs[1] xs[0]): a swap by a group
+ms_unsized_declare	../programs/ms_unsized_declare.lm2	main\run	0	xs :[]Point: an array of no length
+ms_array_assign	../programs/ms_array_assign.lm2	main\run	0	xs := ys: an array assigned to an array of structures

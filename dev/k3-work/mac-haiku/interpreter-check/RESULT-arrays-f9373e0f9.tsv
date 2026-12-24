@@ -1,0 +1,9 @@
+case	expected	got	note
+ms_own_copies	0	0	xs :[2]Model: own copy per element
+ms_field_write	0	0	xs[1]\n := 9 and the read back
+ms_element_pointer	0	0	p :@Model @xs[1]: a write through the pointer
+ms_element_copy	0	0	xs[0] := xs[1]: a copy of the fields, not an alias
+ms_element_from_model	0	0	xs[0] := Model: the element keeps its identity
+ms_group_swap	0	0	(xs[0] xs[1]) := (xs[1] xs[0]): a swap by a group
+ms_unsized_declare	0	0	xs :[]Point: an array of no length
+ms_array_assign	0	0	xs := ys: an array assigned to an array of structures

@@ -1,0 +1,31 @@
+include: "<stddef.h>"
+
+# path_written_head.lm2 (examples, 24 December 2026; the program e079_path of the book): a graph path follows the written head. `(n)int` is the n-th thing
+# written under the head `int`, a single declaration `x :int 5` or a group `int: x := 1`, and the name after it is looked up there; `int` without a number
+# is the one of that name. run returns 0, or the number of the check that failed.
+Model:
+    x :int 5
+    x :int 8
+S:
+    a :int 1
+    b :double 2
+    c :int 3
+    int: x := 30, y := 40
+Two:
+    int: x := 10, y := 20
+    int: x := 30, y := 40
+
+PathWrittenHead:
+    import: @layout
+    return: int
+    run:
+        if: Model\(0)int\x != 5 || Model\(1)int\x != 8
+            return: 1
+        if: S\int\a != 1 || S\(1)int\c != 3 || S\(2)int\y != 40
+            return: 2
+        if: Two\(0)int\x != 10 || Two\(1)int\x != 30 || Two\(1)int\y != 40
+            return: 3
+        Model\(1)int\x := 9
+        if: Model\(1)x != 9 || Model\(0)x != 5
+            return: 4
+        return: 0

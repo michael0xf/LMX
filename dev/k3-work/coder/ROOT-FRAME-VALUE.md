@@ -70,3 +70,7 @@ Ready and waiting here (NOT to lay alone): kernel-3/kernel/builder.lm2 (the two 
 ## D is the tests, not the Writer (checked; Opus accepted)
 
 `aim\set` writes an address by raw memory into the first word of a cell it takes for a record; without `owed` the cell is a declaration and its `:` mark is overwritten. shared_ref_1, _2, _3, _5 change WITH the share that brings the store: the target set by `\x := v`, the expected text = as written for what was not stored, the record's for what was. In the share's note, for each of the four: what it asked before and what it asks now; they must still fail if `sys.toLmx` loses or doubles a reference.
+
+## C, where it stands (read, not written)
+
+`state_through_to_int\pointer` (walk.lm2 about :2080) already says «a pointer» for a declaration whose TYPE begins with `@`; `state_through_text_to_int\written` (about :1980) takes only a RECORD cell and answers -1 for a declaration, so the path writer at about :17594 refuses 15 «a path through a pointer field of the graph». To write: for a declaration cell the pointed Model comes from the TYPE and the value from the cell at run — a record gives its address, a written declaration the address of the Structure its initializer names (fixed at translation by the owner's path); not a static resolution alone, since a store may have changed the cell.

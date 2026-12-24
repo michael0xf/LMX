@@ -1,0 +1,80 @@
+# AN ACTUAL OF A `post:` FAILS (html/LMX_semantics 15.11.1: «Before sending, arguments, signatures, result routes … are checked»): the failure goes to the ordinary `catch:` of the method, nothing is sent, and no wait stands behind it, for a wait
+# that nobody closes keeps its Thread from ending. An actual of the ask, and one of an answer: such a call is taken out before the post, so all is computed before a wait is
+# begun; then the same post with nothing that fails
+FailMaker:
+    add:
+        x :int
+        by :int
+        return: int
+        to:
+            return: x + by
+FailSource:
+    x :int
+    return: int
+    value:
+        throws: Bad
+        if: x > 5
+            throw: Bad()
+        return: x
+FailSeen:
+    sum :int 0
+    take:
+        value :int
+        by :int
+        accept:
+            FailSeen\sum := FailSeen\sum + value * by
+PostActualFails:
+    import: @layout
+    turns :int 0
+    caught :int 0
+    return: int
+    turn:
+        PostActualFails\turns := PostActualFails\turns + 1
+        arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+        if: PostActualFails\turns > 4000
+            return: 9
+        if: PostActualFails\turns = 1
+            worker :@KernelLmx sys.thread(@FailMaker)
+            i :int 0
+            while: i < 3
+                PostActualFails\asked\one(worker, i)
+                i := i + 1
+            if: PostActualFails\caught != 2
+                return: 2
+            # one wait, that of the post that was sent
+            held :@ExchangeWait (cast: (@ExchangeWait) arena\waits)
+            if: held = 0
+                return: 3
+            if: held\next != 0
+                return: 4
+        if: arena\waits != 0
+            sys.endturn()
+        # (1 + 2) * 3
+        if: FailSeen\sum != 9
+            return: 5
+        return: 0
+    asked:
+        worker :@KernelLmx
+        which :int
+        one:
+            first :int 1
+            second :int 3
+            third :int 4
+            if: which = 0
+                first := 9
+            if: which = 1
+                second := 9
+            ---
+                post:
+                    ask:
+                        worker\add\to(FailSource\value(first), 2)
+                    answer:
+                        FailSeen\take\accept(FailSource\value(second))
+                    timeout:
+                        ms:
+                            time :int 1000 * third
+                catch:
+                    Bad:
+                        PostActualFails\caught := PostActualFails\caught + 1
+            ---
+end: PostActualFails

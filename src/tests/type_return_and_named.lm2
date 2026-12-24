@@ -1,0 +1,18 @@
+include: "<stddef.h>"
+
+# A local named as a TYPE word (`long`) is returned, and an input named as a TYPE word (`signed`) is given by a named actual (24 December 2026)
+TypeReturnAndNamed:
+    import: @layout
+    lift:
+        signed :int
+        return: int
+        add:
+            long :int 3
+            return: long + signed
+    ---
+    return: int
+    run:
+        if: lift\add(signed := 4) != 7
+            return: 1
+        Platform\text\line("type return and named actual: PASS")
+        return: 0

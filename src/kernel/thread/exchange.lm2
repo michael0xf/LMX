@@ -267,6 +267,50 @@ immutable:
                 ask\named := ask\named + 1U
                 return: ask\failed
         ---
+        # the same three for the interpreter, which has names and values of the graph and not texts of C: the storage of a name has no NUL behind it
+        ask_name:
+            ask :@ExchangeAsk
+            name :@KernelLmx
+            return: int
+            step:
+                if: ask = 0 || name = 0 || ask\failed != 0
+                    return: 1
+                slots :@@ (cast: (@@) ask\path\storage)
+                slots[ask\named] := (cast: (@) Literal\arena_bytes_count\text(ask\donor (cast: (@char) name\storage) length(name)))
+                if: slots[ask\named] = 0
+                    ask\failed := 1
+                ask\named := ask\named + 1U
+                return: ask\failed
+            label:
+                if: ask = 0 || name = 0 || ask\failed != 0 || ask\given = 0U
+                    return: 1
+                slots :@@ (cast: (@@) ask\inputs\storage)
+                bound :@KernelLmx Names\arena_bytes_count\intern(ask\donor (cast: (@char) name\storage) length(name))
+                if: bound = 0 || Names\arena_slot_record\rename(ask\donor slots + (ask\given - 1U) bound) != 0
+                    ask\failed := 1
+                return: ask\failed
+        ---
+        arena_ask_value_to_int:
+            arena :@KernelArena
+            ask :@ExchangeAsk
+            value :@StaticValue
+            return: int
+            # a value of this Thread as the next actual, by the rule of a value that leaves its Thread; 1 where no letter carries it
+            given:
+                if: ask = 0 || ask\failed != 0
+                    return: 1
+                state :@InterpreterState (cast: (@InterpreterState) Memory\count_size\allocate(1U sizeof(InterpreterState)))
+                record :@byte 0
+                if: state != 0
+                    state\arena := ask\donor
+                    record := Exchange\arena_state_value_to_ref_byte\travelled(arena state value)
+                Memory\address\free(state)
+                ((cast: (@@) ask\inputs\storage))[ask\given] := (cast: (@) record)
+                if: record = 0
+                    ask\failed := 1
+                ask\given := ask\given + 1U
+                return: ask\failed
+        ---
         ask_type_place:
             ask :@ExchangeAsk
             const: type :@char
@@ -954,6 +998,13 @@ immutable:
             # A VALUE THAT LEAVES ITS THREAD, a result or one that was thrown, as a record in the arena of state, which is the letter's: a number as it is; an Array, a text among them, by a copy, for the value holds the address of
             # its header; the address of a Structure as a copy of it, and that of a Thread as it is. Any other address of this Thread is nothing in another one: 0
             travelled:
+                # a number as written has no TYPE until a place gives it one, and a letter has no place: the TYPE of its digits then, as in C (C99 6.4.4.1, 6.4.4.2)
+                if: value\type = 0 && value\floating != 0
+                    Interpreter\state_value_type_to_int\converted(state value Literal\arena_spelled\system(state\arena "double"))
+                if: value\type = 0
+                    value\type := Static\arena_negative_magnitude_to_ref_lmx\holding(state\arena value\negative value\magnitude)
+                if: value\type = 0
+                    return: 0
                 if: Walk\arena_type_to_int\array(arena value\type) != 0
                     return: Exchange\source_destination_value_to_ref_byte\carried(arena state\arena (cast: (@KernelLmx) (cast: (uintptr_t) value\magnitude)))
                 if: Interpreter\state_type_to_int\pointered(state value\type) = 0

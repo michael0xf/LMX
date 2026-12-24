@@ -1,0 +1,18 @@
+include: "<stddef.h>"
+
+# A name that C spells as a TYPE (`long`) is read in the body of a method as a place: twice in one expression, in the value of a local, and as the last word of a return (24 December 2026)
+TypeBodyReads:
+    import: @layout
+    twice:
+        long :int
+        return: int
+        calc:
+            doubled :int long + long
+            return: doubled + long
+    ---
+    return: int
+    run:
+        if: twice\calc(long := 4) != 12
+            return: 1
+        Platform\text\line("type body reads: PASS")
+        return: 0

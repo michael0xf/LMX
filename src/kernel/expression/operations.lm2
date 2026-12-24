@@ -906,7 +906,11 @@ immutable:
                 row :@ExpressionSign Operations\list_name_to_ref_sign\row(list name)
                 if: row = 0 || (row\uses & Operand\uses\infix) = 0
                     return: 7
-                Operations\list_priority_rightward_suffix_to_int\ascend(list row\priority row\rightward 0)
+                # in the level of `linear(...)` every operator of two compares as equal to what stands: it takes all of it, left to right
+                if: list\linear != 0
+                    Operations\list_priority_rightward_suffix_to_int\ascend(list 0 0 0)
+                else:
+                    Operations\list_priority_rightward_suffix_to_int\ascend(list row\priority row\rightward 0)
                 # a path behind a depth group is the item of the modifier: its step goes on inside the Structure headed `.`
                 if: name = list\step && list\last != 0 && Records\value\type_of((cast: (@byte) list\last)) = list\structure
                     under :@KernelLmx (cast: (@KernelLmx) list\last)

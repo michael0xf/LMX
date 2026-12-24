@@ -1,0 +1,18 @@
+include: "<stddef.h>"
+
+# An Array formal named as a TYPE word (`signed`) receives copied elements: the change in the method does not reach the actual, which is named `short` here (24 December 2026)
+TypeArrayFormal:
+    take:
+        signed :[]int
+        return: int
+        first:
+            signed[0] := signed[0] + 1
+            return: signed[0] * 10 + signed[1]
+    ---
+    return: int
+    run:
+        []int: short := [4 5]
+        if: take\first(signed := short) != 55 || short[0] != 4
+            return: 1
+        Platform\text\line("type array formal: PASS")
+        return: 0

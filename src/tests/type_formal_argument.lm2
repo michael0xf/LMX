@@ -1,0 +1,23 @@
+include: "<stddef.h>"
+
+# Case B: outer passes its input long to inner as a named actual and adds one to the result
+TypeFormalArgument:
+    import: @layout
+    inner:
+        long :int
+        return: int
+        twice:
+            return: long + long
+    ---
+    outer:
+        long :int
+        return: int
+        pass:
+            return: inner\twice(long := long) + 1
+    ---
+    return: int
+    run:
+        if: outer\pass(long := 4) != 9
+            return: 1
+        Platform\text\line("type formal argument: PASS")
+        return: 0

@@ -1,0 +1,7 @@
+# a local named `decimal` is an ordinary name where the scope declares it (LMX_grammar :146, :188)
+LocalDecimal:
+    return: int
+    run:
+        decimal :int 2
+        decimal := decimal + 5
+        return: (cast: (int) (decimal != 7))

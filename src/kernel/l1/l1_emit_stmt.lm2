@@ -330,10 +330,14 @@ immutable:
                                             else:
                                                 bytes\add(symbol size)
                                         else:
-                                            # a name of the source takes its platform spelling (spelled_prefix with the C99 rule off), as its declaration does; a door name (above) is C's own
-                                            head_prefix :@char L1Text\words\spelled_prefix\of(head_text, length(part_name), 1, 0)
+                                            # a name of the source takes both spellings, as its declaration does (a reserved C99 word as a head is lmw_ too), a backquoted name (`short`) without its backquotes (decision of 24 December 2026); a door name (above) is C's own
+                                            size_t: head_start := 0U, head_count := length(part_name)
+                                            if: head_count >= 2U && head_text[0] = '`' && head_text[head_count - 1U] = '`'
+                                                head_start := 1U
+                                                head_count := head_count - 2U
+                                            head_prefix :@char L1Text\words\spelled_prefix\of(head_text + head_start, head_count, 1, 1)
                                             word\add(head_prefix)
-                                            bytes\add(head_text length(part_name))
+                                            bytes\add(head_text + head_start head_count)
                                     if: previous = 3
                                         previous := 4
                                     else:

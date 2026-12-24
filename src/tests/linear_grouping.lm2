@@ -1,0 +1,23 @@
+include: "<stddef.h>"
+
+# linear_grouping.lm2 (examples, 24 December 2026): `linear(...)` groups the operators of its own level left to right, without priorities (LMX_semantics :646,
+# LMX_grammar :768); a nested group goes back to the ordinary ones. run returns 0, or the number of the expression that gave another value.
+LinearGrouping:
+    import: @layout
+    return: int
+    run:
+        a :int 2
+        b :int 3
+        c :int 4
+        int: normal := a + b * c, sequential := linear(a + b * c)
+        if: normal != 14 || sequential != 20
+            return: 1
+        if: linear(2 + -b * c) != -4
+            return: 2
+        if: linear(a + (b * c + 1) * a) != 30
+            return: 3
+        if: linear(20 - a - b) != 15
+            return: 4
+        if: linear(a + b * c) + a * b != 26
+            return: 5
+        return: 0

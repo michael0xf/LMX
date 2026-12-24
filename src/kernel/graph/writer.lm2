@@ -1826,6 +1826,19 @@ immutable:
                 if: node = 0 || stopped != 0 || row = 0
                     return: 0
                 held :int Operations\list_node_to_int\strength(list node)
+                # an operator of two read in the level of `linear(...)` takes all that stands, so what the Writer prints there needs no bracket on the left
+                # up through the operations of the level: the name is asked first, for the level's own node answers as an operation too; a node with no name (a group)
+                # is a level of its own
+                if: use = Writer\use\two
+                    straight :@KernelLmx Names\arena_bytes_count\intern(arena "linear" 6U)
+                    above :@KernelLmx node
+                    while: above != 0
+                        named :@KernelLmx Names\arena_address\lookup(arena (cast: (@) above))
+                        if: named = straight
+                            return: (cast: (int) (held > 0))
+                        if: named = 0 || Operations\list_node_to_int\usage(list above) = 0
+                            break
+                        above := above\parent
                 if: use = Writer\use\suffix
                     return: held >= row\priority
                 if: use = Writer\use\conditional

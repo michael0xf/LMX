@@ -843,6 +843,11 @@ immutable:
                 if: made\ops = 0
                     Reader\state_code_at_message\refuse(state 1 0U "out of memory while building the graph")
                     return: 0
+                # the level of `linear`: its operators are read left to right (LMX_grammar :768, the grouper keeps the boundary of `linear`); the length first, so
+                # a text without the word pays nothing for it
+                if: head != 0 && length(head) = 6U
+                    if: head = Names\arena_bytes_count\intern(state\arena "linear" 6U)
+                        made\ops\linear := 1
                 return: made
             ---
             push:

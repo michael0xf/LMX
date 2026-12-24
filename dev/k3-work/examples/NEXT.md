@@ -21,16 +21,15 @@ Everything needed to go on is here.
 | `type(x)` of an Array as a value, the block form too | `9b150e679`, `dc4aeffaf` |
 | `nil` and a group returned by a call answer 15, not 11 | `eb4f71c55` |
 | `choose(T)` with `T :lmx type(y)` asked nowhere else, chosen at translation (e107) | `037234a66` |
+| `linear(...)`: left to right at its own level, printed back as written; a program's own `linear`/`type` is stronger | `4725783b2`, `f5ae75b51` |
 
 ## The queue (opus; 24 December)
 
 1. The value of `type(x)` of a place with no record (the cell of a primitive's description), then `sys.descriptor(type(obj))`,
    `sys.descriptor(int)` (the fold is coder's file: tell coder), `sys.descriptor(savedType)`, `sys.descriptor(obj)`, then e104 whole.
    Design: `dev/k3-actors/fable/OPERATOR-BY-TYPE-20261223.md`, the end.
-2. `linear`, variant (a): inside `linear(...)` the reader gives the operators of that level one priority, left to right; a nested
-   group goes back to the ordinary ones; the Writer prints it back without brackets that were not written. Cases: 20 beside 14, a
-   unary minus, a nested group, toLmx. Places: `layout.lm2` (OperationList), `reader.lm2` (the `(` level), `operations.lm2` (infix),
-   `writer.lm2` (`arena_node_use_row_stopped_to_int`), `walk.lm2`, the interpreter. speed is in none of them.
+2. `linear` is done. The question about the cell of `type(x)` of a primitive is with fable_pc (24 December): a local with no
+   finished record has no TYPE word to read; do not write it before the answer.
 3. The dense group, when opus returns to it: the gates ask `dense_group`; the Writer prints the record back; the Builder makes it.
 - Not mine any more: `iterate` (sonnet, fable_pc's design), the roots of a program (coder), C reserved names (helper).
 - Not mended: `arrayPtr :@[]int` with no value (g044) still answers 11 from the L1 writer; three tries missed its path.

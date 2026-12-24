@@ -4,3 +4,4 @@ decimal_values	../../libraries/numbers/tests/decimal_values.lm2	NumbersDecimalVa
 decimal_compare	../../libraries/numbers/tests/decimal_compare.lm2	NumbersDecimalCompare\run	0	decQuad compare against double: 0.1 + 0.2 = 0.3 in decimal
 power_check	../../libraries/numbers/tests/power_check.lm2	NumbersPowerCheck\run	0	packages: numbers; ** of a machine TYPE with an integer power
 operator_branches	../../libraries/numbers/tests/operator_branches.lm2	NumbersOperatorBranches\run	0	packages: numbers; the case branches of + and < by the TYPE, chosen by choose
+decimal_compare_signs	decimal_compare_signs.lm2	DecimalCompareSigns\run	0	packages: numbers; comparisons of two decimals and the signs of one by the library

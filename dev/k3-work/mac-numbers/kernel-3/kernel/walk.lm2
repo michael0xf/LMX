@@ -13206,18 +13206,31 @@ immutable:
                 operands :@@ (cast: (@@) holder\storage)
                 # `+ - * /` of two decimals is the call of the library's method, by its path in the tree (the kernel brings the row, the library the method: `packages: numbers`)
                 signs_roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
-                if: signs_roots\decimal_written != 0 && Walk\lmx_text_to_int\among(name "+ - * /") != 0 && Walk\state_slot_to_int\decimal_value(state operands) != 0 && Walk\state_slot_to_int\decimal_value(state operands + 1U) != 0
-                    word :@char "add"
+                if: signs_roots\decimal_written != 0 && Walk\lmx_text_to_int\among(name "+ - * / = != < <= > >=") != 0 && Walk\state_slot_to_int\decimal_value(state operands) != 0 && Walk\state_slot_to_int\decimal_value(state operands + 1U) != 0
+                    @char: group := "left_right_to_decimal", word := "add"
+                    if: Walk\lmx_text_to_int\among(name "= != < <= > >=") != 0
+                        group := "left_right_to_int"
+                        word := "equal"
+                        if: Walk\lmx_text_to_int\among(name "!=") != 0
+                            word := "not_equal"
+                        if: Walk\lmx_text_to_int\among(name "<") != 0
+                            word := "less"
+                        if: Walk\lmx_text_to_int\among(name "<=") != 0
+                            word := "less_or_equal"
+                        if: Walk\lmx_text_to_int\among(name ">") != 0
+                            word := "greater"
+                        if: Walk\lmx_text_to_int\among(name ">=") != 0
+                            word := "greater_or_equal"
                     if: Walk\lmx_text_to_int\among(name "-") != 0
                         word := "subtract"
                     if: Walk\lmx_text_to_int\among(name "*") != 0
                         word := "multiply"
                     if: Walk\lmx_text_to_int\among(name "/") != 0
                         word := "divide"
-                    method :@KernelLmx Walk\state_text_text_text_to_ref_lmx\library(state "Decimal" "left_right_to_decimal" word)
+                    method :@KernelLmx Walk\state_text_text_text_to_ref_lmx\library(state "Decimal" group word)
                     if: method = 0
                         state\wanted := name
-                        return: Walk\state_rule_to_int\refuse(state "the library of this method is not among the components of the build (packages: numbers): Decimal\\left_right_to_decimal")
+                        return: Walk\state_rule_to_int\refuse(state "the library of this method is not among the components of the build (packages: numbers): Decimal")
                     state\callee := method
                     if: Walk\state_slot_text_to_int\named_path(state 0 text) != 0 || LowerOut\text_char_to_int\put(text '(') != 0
                         return: 2
@@ -13279,6 +13292,25 @@ immutable:
             prefix:
                 holder :@KernelLmx (cast: (@KernelLmx) slot@)
                 arena :@KernelArena state\arena
+                # a minus of a decimal is the library's negate, a plus the operand itself
+                one_roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
+                if: one_roots\decimal_written != 0 && Walk\lmx_text_to_int\among(Operations\list_name_to_ref_lmx\sign(state\ops Names\arena_slot\lookup(arena slot)) "- +") != 0 && Walk\state_slot_to_int\decimal_value(state (cast: (@@) holder\storage)) != 0
+                    if: Walk\lmx_text_to_int\among(Operations\list_name_to_ref_lmx\sign(state\ops Names\arena_slot\lookup(arena slot)) "+") != 0
+                        return: Walk\state_slot_text_to_int\node(state (cast: (@@) holder\storage) text)
+                    negate :@KernelLmx Walk\state_text_text_text_to_ref_lmx\library(state "Decimal" "value_to_decimal" "negate")
+                    if: negate = 0
+                        state\wanted := Names\arena_slot\lookup(arena slot)
+                        return: Walk\state_rule_to_int\refuse(state "the library of this method is not among the components of the build (packages: numbers): Decimal")
+                    state\callee := negate
+                    if: Walk\state_slot_text_to_int\named_path(state 0 text) != 0 || LowerOut\text_char_to_int\put(text '(') != 0
+                        return: 2
+                    state\callee := 0
+                    negated :int Walk\state_slot_text_to_int\node(state (cast: (@@) holder\storage) text)
+                    if: negated != 0
+                        return: negated
+                    if: LowerOut\text_char_to_int\put(text ')') != 0
+                        return: 2
+                    return: 0
                 if: LowerOut\text_lmx_to_int\add(text Operations\list_name_to_ref_lmx\sign(state\ops Names\arena_slot\lookup(arena slot))) != 0 || LowerOut\text_char_to_int\put(text '(') != 0
                     return: 2
                 if: state\flat != 0 && Walk\lmx_text_to_int\among(Operations\list_name_to_ref_lmx\sign(state\ops Names\arena_slot\lookup(arena slot)) "++ --") != 0 && Walk\state_slot_text_to_int\empty_target(state (cast: (@@) holder\storage) text) != 0

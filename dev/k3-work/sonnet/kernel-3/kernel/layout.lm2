@@ -1140,6 +1140,13 @@ immutable:
             piece_call_count :size_t
             # 1 where the piece just written names the graph pointer
             piece_graph :int
+            # what a failure carried out of a call in a body needs after the call, and the places a body asks its writer for
+            piece_out_names :@@
+            piece_out_callees :@@
+            piece_out_serials :@size_t
+            piece_pending_names :@@
+            piece_pending_types :@@
+            piece_pending_count :size_t, piece_pending_room :size_t
             # the rooms of the lists of the pieces, and the fields the widest context record needs
             piece_caught_room :size_t, piece_name_room :size_t, piece_leave_room :size_t, piece_own_room :size_t
             piece_out_room :size_t, piece_call_room :size_t, piece_widest :size_t

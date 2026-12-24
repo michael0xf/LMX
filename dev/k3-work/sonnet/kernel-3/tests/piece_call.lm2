@@ -109,6 +109,44 @@ PieceCall:
             d()
             e()
     ---
+    calls:
+        fail:
+            code :int
+            run:
+                throws: Bad
+                if: code > 0
+                    throw: Bad(code)
+        caught:
+            return: int
+            run:
+                total :int 0
+                i :int 0
+                PieceCall\thrice\run: @total
+                    i += 1
+                    PieceCall\calls\fail\run(i - 1)
+                catch:
+                    got :int
+                    Bad:
+                        return: 10 * got + i
+                ---
+                return: 0
+        passed:
+            run:
+                throws: Bad
+                n :int 0
+                PieceCall\thrice\run: @n
+                    PieceCall\calls\fail\run(7)
+        outer:
+            return: int
+            run:
+                PieceCall\calls\passed\run()
+                catch:
+                    got :int
+                    Bad:
+                        return: got
+                ---
+                return: 0
+    ---
     numbers:
         position :int 0
         return: int
@@ -239,6 +277,11 @@ PieceCall:
         PieceCall\five\run(o += 1, o *= 10, o += 2, o *= 10, o += 3)
         if: o != 123
             return: 24
+        # a failure of a method CALLED in the body, that the receiver does not catch, is the writer's: its catch covers the call, or its throws passes it on
+        if: PieceCall\calls\caught\run() != 12
+            return: 25
+        if: PieceCall\calls\outer\run() != 7
+            return: 26
         # `return` in a supplied body leaves the method the body is written in
         if: PieceCall\leaving\with_value\run() != 102
             return: 11

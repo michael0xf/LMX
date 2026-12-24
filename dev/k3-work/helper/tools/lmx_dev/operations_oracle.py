@@ -307,7 +307,7 @@ def process(node, root=False):
 
 def read_records(path):
     """Expected and read blocks of each marked record of the parser-set section."""
-    lines = open(path, encoding='utf-8', errors='replace').read().split('\n')
+    lines = open(path, encoding='utf-8', errors='replace', newline='').read().replace('\r\n', '\n').split('\n')
     end = next((k for k, l in enumerate(lines) if l.startswith('records ')), len(lines))
     recs, cur, k = {}, None, 0
     while k < end:
@@ -563,7 +563,7 @@ def dump_prefix(lines):
 def read_random(path):
     """The blocks of parser_random's output: `parser random mismatch`, then labelled lines (source, expected dump,
     actual dump, or the refusal's code, line, column and message)."""
-    lines = open(path, encoding='utf-8', errors='replace').read().split('\n')
+    lines = open(path, encoding='utf-8', errors='replace', newline='').read().replace('\r\n', '\n').split('\n')
     starts = [k for k, l in enumerate(lines) if l == 'parser random mismatch']
     labels = ('source', 'seed', 'index', 'family of the source', 'expected dump', 'actual dump',
               'refusal code', 'refusal line', 'refusal column', 'refusal message')
@@ -601,7 +601,7 @@ def read_random_pairs(path):
     """The per-record pairs of parser_random's output: `@@MISMATCH`, `family N`, `expected:` and `read:` dumps. The generator
     prints a pair and the block of the same source (`source` and `expected dump`): a pair takes the source of the nearest
     block before it whose expected dump is the same text, and no source when no block holds that dump."""
-    lines = open(path, encoding='utf-8', errors='replace').read().split('\n')
+    lines = open(path, encoding='utf-8', errors='replace', newline='').read().replace('\r\n', '\n').split('\n')
     stops = {'seed', 'expected dump', 'actual dump', 'expected:', 'read:', '@@MISMATCH', 'parser random mismatch', 'index',
              'refusal code', 'refusal line', 'refusal column', 'refusal message', 'family of the source'}
     blocks = []
@@ -670,7 +670,7 @@ def main(argv):
     reference = argv[argv.index('--reference') + 1] if '--reference' in argv else None
     root = argv[argv.index('--root') + 1] if '--root' in argv else '.'
     paths = reference_paths(reference) if reference else {}
-    text = open(run_out, encoding='utf-8', errors='replace').read()
+    text = open(run_out, encoding='utf-8', errors='replace', newline='').read().replace('\r\n', '\n')
     items = []
     if '@@MISMATCH' in text:
         items = [(r['key'], r) for r in read_random_pairs(run_out)]
@@ -681,7 +681,7 @@ def main(argv):
             source = None
             if paths.get(n):
                 try:
-                    source = open(root + '/' + paths[n], encoding='utf-8', errors='replace').read()
+                    source = open(root + '/' + paths[n], encoding='utf-8', errors='replace', newline='').read().replace('\r\n', '\n')
                 except OSError:
                     source = None
             items.append((n, {'source': source, 'expected': expected, 'read': read, 'refusal': None,

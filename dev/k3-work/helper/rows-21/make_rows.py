@@ -26,8 +26,9 @@ LINE = re.compile(r'^(\S+) (MATCH|MISMATCH|PREPARE-FAILED|GATE-SKIPPED)\b(.*)$')
 FIELD = lambda text, key: (re.search(r'\b%s=(\S+)' % key, text) or [None, None])[1]
 rows, dead = [], []
 seen = set()
-for line in open(out_path, encoding='utf-8', errors='replace'):
-    line = line.rstrip('\n').replace('\r', '')
+for line in open(out_path, encoding='utf-8', errors='replace', newline=''):
+    line = line.rstrip('\n')
+    line = line[:-1] if line.endswith('\r') else line  # CRLF ends a line; a lone CR stays in its line, it is never dropped
     m = LINE.match(line)
     if not m:
         continue

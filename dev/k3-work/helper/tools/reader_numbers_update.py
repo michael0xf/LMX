@@ -8,7 +8,7 @@ import sys
 out_path = sys.argv[1] if len(sys.argv) > 1 else 'dev/k3-work/helper/run/gates.out'
 ref_path = 'dev/k3-work/helper/kernel-3/tests/reader-numbers-reference.txt'
 
-lines = open(out_path, encoding='utf-8').read().split('\n')
+lines = open(out_path, encoding='utf-8', newline='').read().replace('\r\n', '\n').split('\n')
 
 cases = []
 current = None
@@ -48,7 +48,7 @@ for c in cases:
     if name and read:
         reads[name] = '\n'.join(read) + '\n'
 
-ref = open(ref_path, encoding='utf-8').read()
+ref = open(ref_path, encoding='utf-8', newline='').read().replace('\r\n', '\n')
 out = []
 for c in re.split(r'(?m)(?=^== )', ref):
     if not c.startswith('== '):

@@ -1,59 +1,59 @@
 file	line	echo line (trimmed to 160)	variable can hold tool text, a method path or a source line	reason	copies (other files with the same line)
-dev/k3-work/coder/tools/build_from_seed.sh	64	"echo ""$what: exit $code, $seconds s, peak $peak KiB"""	no	a name of a step (fixed in the script)	1
-dev/k3-work/coder/tools/build_from_seed.sh	68	"echo ""$what: exit $code"""	no	a name of a step (fixed in the script)	1
-dev/k3-work/coder/tools/build_from_seed.sh	78	"echo ""DIFFERENCE: the C of the seed and of $1"""	no	a path given on the command line	1
-dev/k3-work/coder/tools/build_from_seed.sh	82	"echo ""the C of $1 is the seed's, byte for byte"""	no	a path given on the command line	1
-dev/k3-work/coder/tools/build_from_seed.sh	85	"echo ""DIFFERENCE: lmx.build of the seed and of $1"""	no	a path given on the command line	1
+tools/build_from_seed.sh	65	"echo ""$what: exit $code, $seconds s, peak $peak KiB"""	no	a name of a step (fixed in the script)	1
+tools/build_from_seed.sh	69	"echo ""$what: exit $code"""	no	a name of a step (fixed in the script)	1
+tools/build_from_seed.sh	79	"echo ""DIFFERENCE: the C of the seed and of $1"""	no	a path given on the command line	1
+tools/build_from_seed.sh	83	"echo ""the C of $1 is the seed's, byte for byte"""	no	a path given on the command line	1
+tools/build_from_seed.sh	93	"echo ""DIFFERENCE: lmx.build of the seed and of $1"""	no	a path given on the command line	1
 dev/k3-work/coder/tools/lmx_dev/daily_wsl.sh	31	"echo ""- reader_check, not written yet by form: ${forms:-none}"""	yes	form names grepped from the tool output (out file)	0
-dev/k3-work/coder/tools/lmx_dev/daily_wsl.sh	38	"echo ""- parser_random: ${families:+$families families, }$(grep -a -m1 -A1 '^parser random: ' ""$out"" | paste -sd' ' | sed 's/^parser random: //')"""	yes	family text grepped from the tool output (out file)	2
+tools/lmx_dev/daily_wsl.sh	35	"echo ""- parser_random: ${families:+$families families, }$(grep -a -m1 -A1 '^parser random: ' ""$out"" | paste -sd' ' | sed 's/^parser random: //')"""	yes	family text grepped from the tool output (out file)	2
 dev/k3-work/coder/tools/lmx_dev/daily_wsl.sh	39	"echo "" - $(awk '/^refused \(every code but 99\)$/ { on = 1 } /^kind$/ { on = 0 } on' ""$out"" | paste -d' ' - - | paste -sd'|' | sed 's/|/; /g')"""	yes	text awk-read from the tool output (out file)	0
 dev/k3-work/coder/tools/lmx_dev/daily_wsl.sh	43	"echo "" - the forms behind its 99s, each with its valid sources: ${forms:-none}"""	yes	form names grepped from the tool output (out file)	0
 dev/k3-work/coder/tools/lmx_dev/daily_wsl.sh	45	"[ ""${unnamed:-missing}"" = 0 ] || echo "" - parser_random: valid sources of a 99 that names no row of tests/not-written.lm2: ${unnamed:-the line is not printed}"""	yes	names of cases grepped from the tool output	0
-dev/k3-work/coder/tools/lmx_dev/daily_wsl.sh	51	"echo ""- $(grep -a '^doc_examples: ' ""$out"" | sed 's/^doc_examples: //' | paste -sd'|' | sed 's/|/; /g; s/^/doc_examples: /')"""	yes	text grepped from the tool output (out file)	2
-dev/k3-work/coder/tools/lmx_dev/daily_wsl.sh	96	"echo ""base=$commit"" > ""$W/tree/.k3-work"""	no	a git commit hash	2
-dev/k3-work/coder/tools/lmx_dev/daily_wsl.sh	233	"echo ""request_id=daily-$(date +%Y%m%d%H%M%S)"""	no	a date	2
-dev/k3-work/coder/tools/lmx_dev/daily_wsl.sh	234	"echo ""sources=$W/tree/lmx-dev/kernel-3"""	no	a WSL path, no backslash	2
-dev/k3-work/coder/tools/lmx_dev/daily_wsl.sh	236	"echo ""tool=$W/gens/b/3/lmx"""	no	a WSL path	2
-dev/k3-work/coder/tools/lmx_dev/daily_wsl.sh	237	"echo ""binary=$syn/syntax_check_kernel3"""	no	a WSL path	2
-dev/k3-work/coder/tools/lmx_dev/daily_wsl.sh	238	"echo ""tcc=$TCCR/bin/tcc"""	no	a path of the compiler	2
-dev/k3-work/coder/tools/lmx_dev/daily_wsl.sh	240	"echo ""tcc_libdir=$TCCR/lib/x86_64-linux-gnu/tcc"""	no	a path of the compiler	2
-dev/k3-work/coder/tools/lmx_dev/daily_wsl.sh	241	"echo ""libatomic=$ATOMIC"""	no	a path of the library	2
-dev/k3-work/coder/tools/lmx_dev/daily_wsl.sh	243	"echo ""cflags=$CFLAGS"""	no	compiler flags, no LMX text	2
-dev/k3-work/coder/tools/lmx_dev/daily_wsl.sh	262	"rm -rf ""$RESULTS/ready.new"" && mkdir -p ""$RESULTS/ready.new"" && cp ""$W/laid2/lmx.c"" ""$RESULTS/ready.new/lmx.c"" && { [ ! -f ""$W/laid2/lmx.build"" ] || cp ""$W/laid"	no	a git commit hash	2
-dev/k3-work/coder/tools/lmx_dev/daily_wsl.sh	275	"echo ""the page: $page"""	no	a path of a page	2
-dev/k3-work/coder/tools/lmx_dev/form_gate_wsl.sh	46	"echo ""=== the form gate of $CHECKOUT, $free_mib MiB available"""	no	a path of the checkout	2
-dev/k3-work/coder/tools/lmx_dev/form_gate_wsl.sh	54	"echo ""gate source: $GATE"" >> ""$OUT/verdict.txt"""	no	a path of the output folder	2
-dev/k3-work/coder/tools/lmx_dev/form_gate_wsl.sh	67	"echo ""--- the tool: $TOOL (sha256 $(sha256sum ""$TOOL"" | cut -c1-16)...)"""	no	a path and a sha of the tool	2
-dev/k3-work/coder/tools/lmx_dev/form_gate_wsl.sh	68	"echo ""tool=$TOOL $(sha256sum ""$TOOL"" | cut -d' ' -f1)"" >> ""$OUT/verdict.txt"""	no	a path of the output folder	2
-dev/k3-work/coder/tools/lmx_dev/form_gate_wsl.sh	77	"echo ""--- translate: exit $tr; the last words:""; tail -3 ""$OUT/translate.out""; exit 2"	yes	tail of the tool output printed with its words	2
-dev/k3-work/coder/tools/lmx_dev/form_gate_wsl.sh	79	"echo ""--- translate: exit 0, the greatest resident set $(printf '%s\n' ""$last"" | cut -d' ' -f1) KiB, $(printf '%s\n' ""$last"" | cut -d' ' -f2) s"""	no	resident set numbers	2
-dev/k3-work/coder/tools/lmx_dev/form_gate_wsl.sh	86	"echo ""--- compile: exit $cr; the first words:""; head -5 ""$OUT/compile.out""; exit 2"	yes	tool output printed with its words	2
-dev/k3-work/coder/tools/lmx_dev/form_gate_wsl.sh	89	"echo ""--- compile: exit 0, the greatest resident set $(printf '%s\n' ""$last"" | cut -d' ' -f1) KiB, $(printf '%s\n' ""$last"" | cut -d' ' -f2) s"""	no	resident set numbers	2
-dev/k3-work/coder/tools/lmx_dev/form_gate_wsl.sh	223	"echo ""--- clean $clean, not read $unread, samples that prove nothing $unproved, findings $findings, wrong $wrong, crashed $crashed; of $test_files test files, $"	no	an exit number	2
-dev/k3-work/coder/tools/lmx_dev/form_gate_wsl.sh	224	"echo ""clean=$clean refused=$refused unread=$unread unproved=$unproved findings=$findings wrong=$wrong crashed=$crashed test_files=$test_files tests_with_finding"	no	a path of the output folder	2
-dev/k3-work/coder/tools/lmx_dev/generations_wsl.sh	60	"echo ""$line"""	no	the line is built from the step name and the time measures, not from tool text	1
-dev/k3-work/coder/tools/lmx_dev/generations_wsl.sh	61	"echo ""step: $line"" >> ""$OUT/verdict.txt"""	no	the line is built from the step name and the time measures, not from tool text	1
-dev/k3-work/coder/tools/lmx_dev/generations_wsl.sh	64	"refuse() { echo ""$1"" >&2; echo ""verdict=REFUSED: $1"" >> ""$OUT/verdict.txt"" 2>/dev/null; exit 2; }"	yes	refusal text from the caller (contains LMX names)	1
-dev/k3-work/coder/tools/lmx_dev/generations_wsl.sh	81	"echo ""=== the generations of $CHECKOUT"""	no	a path of the checkout	1
-dev/k3-work/coder/tools/lmx_dev/generations_wsl.sh	84	"echo ""the commit: $HEAD"""	no	a git commit hash	1
-dev/k3-work/coder/tools/lmx_dev/generations_wsl.sh	104	"{ echo ""checkout=$CHECKOUT""; echo ""commit=$HEAD""; echo ""tcc_sha256=$TCC_SHA256""; echo ""libatomic_sha256=$ATOMIC_SHA256""; } > ""$OUT/verdict.txt"""	no	a git commit hash	1
-dev/k3-work/coder/tools/lmx_dev/generations_wsl.sh	110	"echo ""--- generation 1: the tool that stands, $FROM (sha256 $(sha ""$A/1/lmx""))$([ -f ""$(dirname ""$FROM"")/COMMIT"" ] && echo "", the kernel of main $(cat ""$(dirnam"	yes	contents of a file the tool or the recipe wrote	1
-dev/k3-work/coder/tools/lmx_dev/generations_wsl.sh	111	"echo ""generation1=$FROM $(sha ""$A/1/lmx"")"" >> ""$OUT/verdict.txt"""	no	a path of a tool and a sha	1
-dev/k3-work/coder/tools/lmx_dev/generations_wsl.sh	116	"echo ""--- generation 1: the seed's tool, $SEED (C sha256 $(sha ""$SEED/lmx.c""), text $text)"""	no	a path of the seed	1
-dev/k3-work/coder/tools/lmx_dev/generations_wsl.sh	117	"echo ""generation1=$SEED C $(sha ""$SEED/lmx.c"") text $text"" >> ""$OUT/verdict.txt"""	no	a path of the seed	1
-dev/k3-work/coder/tools/lmx_dev/generations_wsl.sh	131	"echo ""$n: C $(sha ""$OUT/$n/lmx.c"") ($(wc -c < ""$OUT/$n/lmx.c"") bytes), text $(sha ""$OUT/$n/lmx.lmx"") ($(wc -c < ""$OUT/$n/lmx.lmx"") bytes)"""	no	a generation number and a sha	1
-dev/k3-work/coder/tools/lmx_dev/generations_wsl.sh	134	"echo ""product 1 = product 2"" | tee -a ""$OUT/verdict.txt"""	no	a path of the output folder	1
-dev/k3-work/coder/tools/lmx_dev/generations_wsl.sh	136	"echo ""product 1 differs from product 2: the change alters what the translator writes; lines of the C that differ: $(diff ""$A/2/lmx.c"" ""$B/3/lmx.c"" | grep -c '^["	yes	lines of the C that differ: C text holds backslashes	1
-dev/k3-work/coder/tools/lmx_dev/generations_wsl.sh	139	"echo ""=== GENERATIONS EQUAL""; echo ""verdict=GENERATIONS EQUAL"" >> ""$OUT/verdict.txt""; code=0"	no	a path of the output folder	1
-dev/k3-work/coder/tools/lmx_dev/generations_wsl.sh	141	"echo ""=== GENERATIONS DIFFER""; cmp ""$B/3/lmx.c"" ""$B/4/lmx.c"" | head -2; cmp ""$B/3/lmx.lmx"" ""$B/4/lmx.lmx"" | head -2"	no	fixed words	1
-dev/k3-work/coder/tools/lmx_dev/generations_wsl.sh	142	"echo ""verdict=GENERATIONS DIFFER"" >> ""$OUT/verdict.txt""; code=1"	no	fixed words	1
-dev/k3-work/coder/tools/lmx_dev/natives_by_tool_wsl.sh	29	"echo ""the out folder is there already: $OUT (take it away by hand first)"" >&2"	no	a path of the output folder	2
-dev/k3-work/coder/tools/lmx_dev/natives_by_tool_wsl.sh	61	"echo ""=== the natives by the tool: $TOOL ($(sha256sum ""$TOOL"" | cut -c1-16)…); the sources: $SOURCES ($(ls ""$OUT/kernel"" | wc -l) files of the kernel); $# cases"	no	a path of the output folder	2
-dev/k3-work/coder/tools/lmx_dev/natives_by_tool_wsl.sh	129	"echo ""--- what the tool said over all the cases, every line once with its count: $OUT/said.txt ($(wc -l < ""$OUT/said.txt"") lines); the first 40:"""	no	a path of the output folder	2
-dev/k3-work/coder/tools/lmx_dev/natives_by_tool_wsl.sh	131	"echo ""=== $whole of the cases gave a C that was built and ran with exit 0, with the tool silent"""	no	a count	2
-dev/k3-work/fifth/slice4/tools/prepare_case.sh	61	packages=$(echo $packages $program)	no	program and package names	2
-dev/k3-work/helper/daily-fp/tools/lmx_dev/daily_wsl.sh	36	"echo "" - $(awk '/^refused \(every code/ { on = 1 } /^kind$/ { on = 0 } on' ""$out"" | paste -d' ' - - | paste -sd'|' | sed 's/|/; /g')"""	yes	text awk-read from the tool output (out file)	1
-dev/k3-work/helper/daily-fp/tools/lmx_dev/daily_wsl.sh	49	"echo ""- $c prints a count of forms not written"""	no	a case name	1
+tools/lmx_dev/daily_wsl.sh	42	"echo ""- $(grep -a '^doc_examples: ' ""$out"" | sed 's/^doc_examples: //' | paste -sd'|' | sed 's/|/; /g; s/^/doc_examples: /')"""	yes	text grepped from the tool output (out file)	2
+tools/lmx_dev/daily_wsl.sh	107	"echo ""base=$commit"" > ""$W/tree/.k3-work"""	no	a git commit hash	2
+tools/lmx_dev/daily_wsl.sh	289	"echo ""request_id=daily-$(date +%Y%m%d%H%M%S)"""	no	a date	2
+tools/lmx_dev/daily_wsl.sh	290	"echo ""sources=$W/tree/lmx-dev/kernel-3"""	no	a WSL path, no backslash	2
+tools/lmx_dev/daily_wsl.sh	292	"echo ""tool=$W/gens/b/3/lmx"""	no	a WSL path	2
+tools/lmx_dev/daily_wsl.sh	293	"echo ""binary=$syn/syntax_check_kernel3"""	no	a WSL path	2
+tools/lmx_dev/daily_wsl.sh	294	"echo ""tcc=$TCCR/bin/tcc"""	no	a path of the compiler	2
+tools/lmx_dev/daily_wsl.sh	296	"echo ""tcc_libdir=$TCCR/lib/x86_64-linux-gnu/tcc"""	no	a path of the compiler	2
+tools/lmx_dev/daily_wsl.sh	297	"echo ""libatomic=$ATOMIC"""	no	a path of the library	2
+tools/lmx_dev/daily_wsl.sh	299	"echo ""cflags=$CFLAGS"""	no	compiler flags, no LMX text	2
+tools/lmx_dev/daily_wsl.sh	320	"rm -rf ""$RESULTS/ready.new"" && mkdir -p ""$RESULTS/ready.new"" && cp ""$W/laid2/lmx.c"" ""$RESULTS/ready.new/lmx.c"" && { [ ! -f ""$W/laid2/lmx.build"" ] || cp ""$W/laid"	no	a git commit hash	2
+tools/lmx_dev/daily_wsl.sh	336	"echo ""the page: $page"""	no	a path of a page	2
+tools/lmx_dev/form_gate_wsl.sh	46	"echo ""=== the form gate of $CHECKOUT, $free_mib MiB available"""	no	a path of the checkout	2
+tools/lmx_dev/form_gate_wsl.sh	54	"echo ""gate source: $GATE"" >> ""$OUT/verdict.txt"""	no	a path of the output folder	2
+tools/lmx_dev/form_gate_wsl.sh	67	"echo ""--- the tool: $TOOL (sha256 $(sha256sum ""$TOOL"" | cut -c1-16)...)"""	no	a path and a sha of the tool	2
+tools/lmx_dev/form_gate_wsl.sh	68	"echo ""tool=$TOOL $(sha256sum ""$TOOL"" | cut -d' ' -f1)"" >> ""$OUT/verdict.txt"""	no	a path of the output folder	2
+tools/lmx_dev/form_gate_wsl.sh	77	"echo ""--- translate: exit $tr; the last words:""; tail -3 ""$OUT/translate.out""; exit 2"	yes	tail of the tool output printed with its words	2
+tools/lmx_dev/form_gate_wsl.sh	79	"echo ""--- translate: exit 0, the greatest resident set $(printf '%s\n' ""$last"" | cut -d' ' -f1) KiB, $(printf '%s\n' ""$last"" | cut -d' ' -f2) s"""	no	resident set numbers	2
+tools/lmx_dev/form_gate_wsl.sh	86	"echo ""--- compile: exit $cr; the first words:""; head -5 ""$OUT/compile.out""; exit 2"	yes	tool output printed with its words	2
+tools/lmx_dev/form_gate_wsl.sh	89	"echo ""--- compile: exit 0, the greatest resident set $(printf '%s\n' ""$last"" | cut -d' ' -f1) KiB, $(printf '%s\n' ""$last"" | cut -d' ' -f2) s"""	no	resident set numbers	2
+tools/lmx_dev/form_gate_wsl.sh	223	"echo ""--- clean $clean, not read $unread, samples that prove nothing $unproved, findings $findings, wrong $wrong, crashed $crashed; of $test_files test files, $"	no	an exit number	2
+tools/lmx_dev/form_gate_wsl.sh	224	"echo ""clean=$clean refused=$refused unread=$unread unproved=$unproved findings=$findings wrong=$wrong crashed=$crashed test_files=$test_files tests_with_finding"	no	a path of the output folder	2
+tools/lmx_dev/generations_wsl.sh	60	"echo ""$line"""	no	the line is built from the step name and the time measures, not from tool text	1
+tools/lmx_dev/generations_wsl.sh	61	"echo ""step: $line"" >> ""$OUT/verdict.txt"""	no	the line is built from the step name and the time measures, not from tool text	1
+tools/lmx_dev/generations_wsl.sh	64	"refuse() { echo ""$1"" >&2; echo ""verdict=REFUSED: $1"" >> ""$OUT/verdict.txt"" 2>/dev/null; exit 2; }"	yes	refusal text from the caller (contains LMX names)	1
+tools/lmx_dev/generations_wsl.sh	81	"echo ""=== the generations of $CHECKOUT"""	no	a path of the checkout	1
+tools/lmx_dev/generations_wsl.sh	84	"echo ""the commit: $HEAD"""	no	a git commit hash	1
+tools/lmx_dev/generations_wsl.sh	104	"{ echo ""checkout=$CHECKOUT""; echo ""commit=$HEAD""; echo ""tcc_sha256=$TCC_SHA256""; echo ""libatomic_sha256=$ATOMIC_SHA256""; } > ""$OUT/verdict.txt"""	no	a git commit hash	1
+tools/lmx_dev/generations_wsl.sh	110	"echo ""--- generation 1: the tool that stands, $FROM (sha256 $(sha ""$A/1/lmx""))$([ -f ""$(dirname ""$FROM"")/COMMIT"" ] && echo "", the kernel of main $(cat ""$(dirnam"	yes	contents of a file the tool or the recipe wrote	1
+tools/lmx_dev/generations_wsl.sh	111	"echo ""generation1=$FROM $(sha ""$A/1/lmx"")"" >> ""$OUT/verdict.txt"""	no	a path of a tool and a sha	1
+tools/lmx_dev/generations_wsl.sh	116	"echo ""--- generation 1: the seed's tool, $SEED (C sha256 $(sha ""$SEED/lmx.c""), text $text)"""	no	a path of the seed	1
+tools/lmx_dev/generations_wsl.sh	117	"echo ""generation1=$SEED C $(sha ""$SEED/lmx.c"") text $text"" >> ""$OUT/verdict.txt"""	no	a path of the seed	1
+tools/lmx_dev/generations_wsl.sh	131	"echo ""$n: C $(sha ""$OUT/$n/lmx.c"") ($(wc -c < ""$OUT/$n/lmx.c"") bytes), text $(sha ""$OUT/$n/lmx.lmx"") ($(wc -c < ""$OUT/$n/lmx.lmx"") bytes)"""	no	a generation number and a sha	1
+tools/lmx_dev/generations_wsl.sh	134	"echo ""product 1 = product 2"" | tee -a ""$OUT/verdict.txt"""	no	a path of the output folder	1
+tools/lmx_dev/generations_wsl.sh	136	"echo ""product 1 differs from product 2: the change alters what the translator writes; lines of the C that differ: $(diff ""$A/2/lmx.c"" ""$B/3/lmx.c"" | grep -c '^["	yes	lines of the C that differ: C text holds backslashes	1
+tools/lmx_dev/generations_wsl.sh	139	"echo ""=== GENERATIONS EQUAL""; echo ""verdict=GENERATIONS EQUAL"" >> ""$OUT/verdict.txt""; code=0"	no	a path of the output folder	1
+tools/lmx_dev/generations_wsl.sh	141	"echo ""=== GENERATIONS DIFFER""; cmp ""$B/3/lmx.c"" ""$B/4/lmx.c"" | head -2; cmp ""$B/3/lmx.lmx"" ""$B/4/lmx.lmx"" | head -2"	no	fixed words	1
+tools/lmx_dev/generations_wsl.sh	142	"echo ""verdict=GENERATIONS DIFFER"" >> ""$OUT/verdict.txt""; code=1"	no	fixed words	1
+tools/lmx_dev/natives_by_tool_wsl.sh	29	"echo ""the out folder is there already: $OUT (take it away by hand first)"" >&2"	no	a path of the output folder	2
+tools/lmx_dev/natives_by_tool_wsl.sh	61	"echo ""=== the natives by the tool: $TOOL ($(sha256sum ""$TOOL"" | cut -c1-16)…); the sources: $SOURCES ($(ls ""$OUT/kernel"" | wc -l) files of the kernel); $# cases"	no	a path of the output folder	2
+tools/lmx_dev/natives_by_tool_wsl.sh	129	"echo ""--- what the tool said over all the cases, every line once with its count: $OUT/said.txt ($(wc -l < ""$OUT/said.txt"") lines); the first 40:"""	no	a path of the output folder	2
+tools/lmx_dev/natives_by_tool_wsl.sh	131	"echo ""=== $whole of the cases gave a C that was built and ran with exit 0, with the tool silent"""	no	a count	2
+tools/lmx_dev/prepare_case.sh	68	packages=$(echo $packages $program)	no	program and package names	2
+tools/lmx_dev/daily_wsl.sh	36	"echo "" - $(awk '/^refused \(every code/ { on = 1 } /^kind$/ { on = 0 } on' ""$out"" | paste -d' ' - - | paste -sd'|' | sed 's/|/; /g')"""	yes	text awk-read from the tool output (out file)	1
+tools/lmx_dev/daily_wsl.sh	49	"echo ""- $c prints a count of forms not written"""	no	a case name	1
 dev/k3-work/mac-haiku/tools/build_commit_tool.sh	28	"echo ""recipe: the checkout's, sha $(shasum -a 256 ""$EXPORT/dev/k3-work/examples/tool_from_seed_mac.sh"" | cut -c1-16)"""	no	a path	0
 dev/k3-work/mac-haiku/tools/build_commit_tool.sh	45	"echo ""overlay: $(ls ""$OVERLAY""/kernel/*.lm2 | wc -l | tr -d ' ') kernel file(s) from $OVERLAY laid over the export"""	no	file names	0
 dev/k3-work/mac-haiku/tools/build_commit_tool.sh	52	"echo ""tool: copied from $PREBUILT, not built here"" > ""$EXPORT/build.out"""	no	a path	0
@@ -63,15 +63,15 @@ dev/k3-work/mac-haiku/tools/build_commit_tool.sh	63	"echo ""commit $COMMIT"""	no
 dev/k3-work/mac-haiku/tools/build_commit_tool.sh	64	"echo ""walk overlay (staged walk.lm2 of the commit laid over its kernel-3): $WALK"""	no	a path	0
 dev/k3-work/mac-haiku/tools/build_commit_tool.sh	65	"if [ -n ""${PREBUILT:-}"" ]; then echo ""tool prebuilt, copied from $PREBUILT""; fi"	no	a path	0
 dev/k3-work/mac-haiku/tools/build_commit_tool.sh	66	"echo ""tool sha256 ${sha%% *}"""	no	a sha	0
-dev/k3-work/mac-haiku/tools/lmx_dev/syntax_build_wsl.sh	28	"echo ""no TinyCC at $TCC"" >&2"	no	a path	1
-dev/k3-work/mac-haiku/tools/lmx_dev/syntax_build_wsl.sh	57	"echo ""no tool at $TOOL"" >&2"	no	a path and a sha of the tool	1
-dev/k3-work/mac-haiku/tools/lmx_dev/syntax_build_wsl.sh	72	"echo ""request_id=$(value request_id)"""	no	a value of the pin file	1
-dev/k3-work/mac-haiku/tools/lmx_dev/syntax_build_wsl.sh	73	"echo ""binary_sha256=$($LMX_SHA ""$BIN"" | cut -d' ' -f1)"""	no	a sha	1
-dev/k3-work/mac-haiku/tools/lmx_dev/syntax_build_wsl.sh	74	"echo ""text_sha256=$($LMX_SHA ""$BIN.lmx"" | cut -d' ' -f1)"""	no	a sha	1
-dev/k3-work/mac-haiku/tools/lmx_dev/syntax_build_wsl.sh	75	"echo ""tool_sha256=$($LMX_SHA ""$TOOL"" | cut -d' ' -f1)"""	no	a path and a sha of the tool	1
-dev/k3-work/mac-haiku/tools/lmx_dev/syntax_build_wsl.sh	76	"echo ""compiler_sha256=$(value tcc_sha256)"""	no	a value of the pin file	1
-dev/k3-work/mac-haiku/tools/lmx_dev/syntax_build_wsl.sh	77	"echo ""atomic_sha256=$(value libatomic_sha256)"""	no	a value of the pin file	1
-dev/k3-work/mac-haiku/tools/lmx_dev/syntax_build_wsl.sh	79	"echo ""built $BIN"""	no	a path	1
+tools/lmx_dev/syntax_build_wsl.sh	28	"echo ""no TinyCC at $TCC"" >&2"	no	a path	1
+tools/lmx_dev/syntax_build_wsl.sh	57	"echo ""no tool at $TOOL"" >&2"	no	a path and a sha of the tool	1
+tools/lmx_dev/syntax_build_wsl.sh	72	"echo ""request_id=$(value request_id)"""	no	a value of the pin file	1
+tools/lmx_dev/syntax_build_wsl.sh	73	"echo ""binary_sha256=$($LMX_SHA ""$BIN"" | cut -d' ' -f1)"""	no	a sha	1
+tools/lmx_dev/syntax_build_wsl.sh	74	"echo ""text_sha256=$($LMX_SHA ""$BIN.lmx"" | cut -d' ' -f1)"""	no	a sha	1
+tools/lmx_dev/syntax_build_wsl.sh	75	"echo ""tool_sha256=$($LMX_SHA ""$TOOL"" | cut -d' ' -f1)"""	no	a path and a sha of the tool	1
+tools/lmx_dev/syntax_build_wsl.sh	76	"echo ""compiler_sha256=$(value tcc_sha256)"""	no	a value of the pin file	1
+tools/lmx_dev/syntax_build_wsl.sh	77	"echo ""atomic_sha256=$(value libatomic_sha256)"""	no	a value of the pin file	1
+tools/lmx_dev/syntax_build_wsl.sh	79	"echo ""built $BIN"""	no	a path	1
 dev/k3-work/mac-haiku/tools/recipe_proof.sh	19	"echo ""# $(head -n 1 ""$T/ID.txt"" 2>/dev/null || echo ""tool: $T (no ID.txt)"")"""	yes	first lines of a tool output file	1
 dev/k3-work/mac-haiku/tools/recipe_proof.sh	40	"echo ""$c $v: tool exit $code, lmx.c $(wc -c < ""$D/product/lmx.c"" | tr -d ' ') bytes, sha256 $(shasum -a 256 ""$D/product/lmx.c"" | cut -c1-16)"""	no	an exit number	1
 dev/k3-work/mac-haiku/tools/recipe_proof.sh	42	"echo ""$c $v: tool exit $code, no lmx.c; first line: $(cat ""$D/tool.out"" ""$D/tool.err"" | grep -v '^ *$' | head -n 1 | cut -c1-160)"""	yes	contents of a file the tool or the recipe wrote	1
@@ -87,19 +87,19 @@ dev/k3-work/mac-haiku/tools/recipe_proof_main.sh	55	"echo ""VERDICT $c: NOT the 
 dev/k3-work/mac-numbers/tools/gen-main.sh	29	"echo ""--- $3: exit $code, $(awk '/ real /{print $1 "" s""}' ""$2/run.err""), $(awk '/maximum resident set size/{printf ""%d MiB"", $1/1048576; exit}' ""$2/run.err"")"""	yes	text awk-read from the tool output (out file)	0
 dev/k3-work/mac-numbers/tools/gen-main.sh	31	"[ ""$code"" = 0 ] && [ -f ""$2/lmx.c"" ] || { head -10 ""$2/run.err"" | cut -c1-300; echo ""$3: no C""; exit 2; }"	no	an exit number	0
 dev/k3-work/mac-numbers/tools/gen-main.sh	65	"echo ""$n: C $(shasum -a 256 ""$OUT/$n/lmx.c"" | cut -c1-16) ($(wc -c < ""$OUT/$n/lmx.c"" | tr -d ' ') bytes)"""	no	a generation number and a sha	0
-dev/k3-work/mac-numbers/tools/k3_work.sh	88	"echo ""agents=$A"""	no	an agent name	1
-dev/k3-work/mac-numbers/tools/k3_work.sh	89	"echo ""base=$BASE"""	no	a commit name	1
-dev/k3-work/mac-numbers/tools/k3_work.sh	90	"echo ""base_name=$(git log --oneline -1 ""$BASE"" | cut -c1-120)"""	no	a commit name	1
-dev/k3-work/mac-numbers/tools/k3_work.sh	91	"echo ""laid_over=$LAID"""	no	a count	1
-dev/k3-work/mac-numbers/tools/k3_work.sh	92	"while IFS="" "" read -r f dest; do [ -n ""$f"" ] && echo ""file=$dest""; done < ""$LIST"""	no	a path of the list file	1
-dev/k3-work/mac-numbers/tools/k3_work.sh	94	"echo ""--- the checkout of $A: the commit $(git log --oneline -1 ""$BASE"" | cut -c1-110)"""	no	an agent name	1
-dev/k3-work/mac-numbers/tools/k3_work.sh	95	"echo ""--- laid over it: $LAID file(s)"""	no	a count	1
-dev/k3-work/mac-numbers/tools/k3_work.sh	96	"while IFS="" "" read -r f dest; do [ -n ""$f"" ] && echo "" $f -> $dest""; done < ""$LIST"""	no	a path of the list file	1
-dev/k3-work/mac-numbers/tools/k3_work.sh	97	"echo ""--- its size: $(du -sh ""$STAGE"" 2>/dev/null | cut -f1)"""	no	a size	1
-dev/k3-work/mac-numbers/tools/k3_work.sh	114	"HELD=$(MSYS_NO_PATHCONV=1 wsl.exe -d Ubuntu --exec sh -c ""if [ -e '$FOLDER' ]; then [ -f '$FOLDER/.k3-work' ] && echo ours || echo foreign; else echo none; fi"" "	no	a path in the VM	1
-dev/k3-work/mac-numbers/tools/k3_work.sh	117	"echo ""--- in the VM: $FOLDER"""	no	a path in the VM	1
-dev/k3-work/mac-numbers/tools/k3_work.sh	124	"echo ""--- here: $FOLDER"""	no	a path in the VM	1
-dev/k3-work/mac-numbers/tools/k3_work.sh	129	"echo ""$BASE $(git log --oneline -1 ""$BASE"" | cut -c1-110)"""	no	a commit name	1
+tools/k3_work.sh	88	"echo ""agents=$A"""	no	an agent name	1
+tools/k3_work.sh	89	"echo ""base=$BASE"""	no	a commit name	1
+tools/k3_work.sh	90	"echo ""base_name=$(git log --oneline -1 ""$BASE"" | cut -c1-120)"""	no	a commit name	1
+tools/k3_work.sh	91	"echo ""laid_over=$LAID"""	no	a count	1
+tools/k3_work.sh	92	"while IFS="" "" read -r f dest; do [ -n ""$f"" ] && echo ""file=$dest""; done < ""$LIST"""	no	a path of the list file	1
+tools/k3_work.sh	94	"echo ""--- the checkout of $A: the commit $(git log --oneline -1 ""$BASE"" | cut -c1-110)"""	no	an agent name	1
+tools/k3_work.sh	95	"echo ""--- laid over it: $LAID file(s)"""	no	a count	1
+tools/k3_work.sh	96	"while IFS="" "" read -r f dest; do [ -n ""$f"" ] && echo "" $f -> $dest""; done < ""$LIST"""	no	a path of the list file	1
+tools/k3_work.sh	97	"echo ""--- its size: $(du -sh ""$STAGE"" 2>/dev/null | cut -f1)"""	no	a size	1
+tools/k3_work.sh	114	"HELD=$(MSYS_NO_PATHCONV=1 wsl.exe -d Ubuntu --exec sh -c ""if [ -e '$FOLDER' ]; then [ -f '$FOLDER/.k3-work' ] && echo ours || echo foreign; else echo none; fi"" "	no	a path in the VM	1
+tools/k3_work.sh	117	"echo ""--- in the VM: $FOLDER"""	no	a path in the VM	1
+tools/k3_work.sh	124	"echo ""--- here: $FOLDER"""	no	a path in the VM	1
+tools/k3_work.sh	129	"echo ""$BASE $(git log --oneline -1 ""$BASE"" | cut -c1-110)"""	no	a commit name	1
 dev/k3-work/speed/tools/lmx_dev/prepare_case.sh	48	"echo ""prepare_case: $name declares a check of the build: prepared the LONG way; the short way does not run checks yet"""	no	a program name from its file name	0
 tools/build_from_seed.sh	86	"echo ""DIFFERENCE: the text of the graph of the seed and of $1"""	no	a path given on the command line	0
 tools/build_from_seed.sh	90	"echo ""the text of $1 is the seed's, byte for byte"""	no	a path given on the command line	0
@@ -113,6 +113,9 @@ tools/lmx_dev/syntax_many_wsl.sh	14	"echo ""binary sha256 $GOT differs from the 
 tools/lmx_dev/syntax_many_wsl.sh	18	"echo ""no list of files: $LIST"" >&2"	no	a path of the list file	0
 tools/sync_lmx_mirrors.sh	17	"echo ""Не найден репозиторий: $repo"" >&2"	no	a path of a repository	0
 tools/sync_lmx_mirrors.sh	23	"echo ""Для публикации нужна ветка main в $repo."" >&2"	no	a path of a repository	0
+
+# SUMMARY: distinct echo lines with a variable in the scope: 114; copies of the same lines in other drivers: 104
+# by verdict: {'no': 97, 'yes': 17}
 
 # BLOCK 2: Python readers of the output files of the shell scripts, text mode, without newline='' (file, line, code, what it reads, verdict)
 py_file	line	code	reads	flag

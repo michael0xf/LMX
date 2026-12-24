@@ -1117,7 +1117,7 @@ light\(choose(type(pixel)))\white()
 
 #### Path notation
 
-`callable[a b]` passes one LMX argument; `callable[[a b][c d]]` passes one nested array. Round `callable(one)` passes one ordinary value. A computation in a path preserves these boundaries and must yield a pointer when its result continues navigation.
+`name[index]` always takes an element. `callable(one)` passes one ordinary value, `callable((a b))` one group. A computation in a path preserves these boundaries and must yield a pointer when its result continues navigation.
 
 ### 6.2 Colons and declarations
 

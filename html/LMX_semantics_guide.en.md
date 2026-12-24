@@ -1204,7 +1204,7 @@ light:
 <a id="ordered-type-path-example"></a>
 ### Successive steps and array arguments
 
-`type`, `choose`, `switch` and related operations accept one value or an array of values. Separate computed path slots remain separate steps, while square `callable[a b c]` passes one LMX argument. Grouping preserves this boundary distinction rather than inferring it from formal arity.
+`type`, `choose`, `switch` and related operations accept one value or an array of values. Separate computed path slots remain separate steps, while `callable((a b c))` passes one group as one argument. Grouping preserves this boundary distinction rather than inferring it from formal arity.
 
 <a id="system-indexof"></a>
 ### 6.6 An index, an occurrence and a name

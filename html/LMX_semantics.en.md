@@ -570,11 +570,13 @@ Logical operations retain short-circuiting: an unneeded branch is not evaluated.
 
 When `v := expression` forms the entire argument, the call supplies input `v` [by name](#named-actuals). Inside a larger expression the assignment writes to `v` in the receiving call. Its value contributes to the expression without taking a separate position in the argument list.
 
+Parentheses around one expression do not change it: `f((v := e))` is `f(v := e)`, and it is an error if `f` has no input `v`.
+
 For f with first input x and another declared place v, `f(1 + (v := 2) + 3)` supplies one positional actual, 6, and sets that call's v to 2. A caller's separate v is unchanged. The necessary receiving places exist before these expressions need them.
 
 A declaration executed inside an expression follows ordinary declaration and type-checking rules and yields its assigned value. A declaration **supplied as the actual form** is instead retained as DATA, as explained in [declaration arguments](#declaration-arguments). An ordinary `Producer()` actual remains a call.
 
-`while` uses the surrounding activation. In `while ((c := getchar()) != EOF)`, each condition check calls getchar once, stores its result in c and compares that same result. With A, B, EOF there are three reads and two body executions, ending with c equal to EOF. `while(c := getchar() != EOF)` has a Boolean RHS and also encounters the method's named-argument contract; it is not the same expression.
+`while` uses the surrounding activation. In `while ((c := getchar()) != EOF)`, each condition check calls getchar once, stores its result in c and compares that same result. With A, B, EOF there are three reads and two body executions, ending with c equal to EOF. `while(c := getchar() != EOF)` has a Boolean RHS: `c` receives the comparison's result, not the character; it is not the same expression.
 
 <a id="expression-structure-parent-guard"></a>
 <a id="operand-left-view"></a>
@@ -659,6 +661,8 @@ The values are 14 and 20 respectively. This is a change in grouping order, not a
 **Grouping selects arguments. The operation performs the calculation.** In `2 + 3 * 4`, for example, the grouper selects `3` and `4` for multiplication. In a numeric initializer the graph builder can apply both built-in operations and store `14`. Replacing `4` with a variable makes the result depend on its value in the frame.
 
 At runtime the method determines each argument’s role. It obtains a VALUE once on demand, selects a destination for PLACE and reads data or declarations for DATA. To execute a retained body the method uses the common evaluator `sys.eval`. This leaves the other arguments unevaluated.
+
+A square group is first typed as any expression is: like `10` or `[1 2 3]`, it has no type of its own until the [ordinary rules](#operand-receiver) give it one. The receiving input then decides what it brings. An input `@:` receives a Structure holding the written expression, and the method runs it by calling that input. An input `[]int` receives the values.
 
 Reading a template or signature as DATA does not execute bodies, initializers or conversions. For example, `x :int f()` describes an int input without calling f. Checking with `satisfies` is a separate operation: it runs any `test` under the [type-checking rules](#admission).
 
@@ -1144,11 +1148,13 @@ A call supplies no actuals or one ordered Array of actual occurrences. The group
 | `f(a b)` | Two written occurrences |
 | `f((1), (2))` | Two arguments: 1 and 2 |
 | `f((a b))` | One group |
+| `f((v := e))` | The same as `f(v := e)`: input `v`, by name |
+| `f([v := e])` for an input `@:` | One Structure holding the expression, by position |
 | `f(@S)` | One pointer to the whole Structure S |
 | `f(S)` for nonoperator lmx S | S's contents grouped within their own region and passed to one input under its contract |
 | `f(arg := @S)` | S supplied whole to the selected named input |
 
-Naming an actual selects its receiving place without changing the right-hand grouping. Once the target has been selected, the call maps the grouping results to receiving places. An empty or multi-field group remains one argument; the receiving method reads its contents.
+Naming an actual selects its receiving place without changing the right-hand grouping. Once the target has been selected, the call maps the grouping results to receiving places. An empty or multi-field group remains one argument; the receiving method reads its contents. Such a group is not an expression, so its fields name no inputs of the call. To pass one expression as a Structure, write it in square brackets.
 
 <a id="two-kinds-of-receivers"></a>
 All operations use this common argument sequence; the selected operation's contract specifies each input's role. For example, `::` and modifiers read DATA without executing formal initializers. Copy, merge and import take respectively one, at least two and at least one explicit source. Retained declarations and associated bodies preserve their written form and established context. Placement and group count do not change the argument-matching algorithm.
@@ -1251,6 +1257,17 @@ cycles\iterate(
 ```
 
 The same [argument order rule](#named-actuals) applies to `iteration` and `body`. A present empty body differs from an omitted body. A genuinely nested declaration of item can shadow the supplemented root place, and independent receiving executions do not share an item stored in the source graph.
+
+A body that is a single expression goes in square brackets:
+
+```lmx
+cycles\iterate: item :int numbers\next()
+    [total := total + item]
+```
+
+With this body `demo` returns 6, the sum of 1, 2 and 3. The brackets pass the expression itself as the body. Without them `total := total + item` would supply an input named `total`, which `iterate` does not have.
+
+The control forms `if`, `while`, `for` and `each`, the modifiers and a group headed by a type, such as `int: body := 5, var := 3`, read the fields of their own Structure as the graph holds them, atoms and Structures alike: after its condition `if` takes whatever follows as what it runs. They look for no named arguments. A method written in LMX follows the general rules of a call, and so do the methods of a package reached through its dot, such as `math.cephes\sqrt`. `cycles\iterate` is such a method.
 
 <a id="declaration-observations"></a>
 Executing the supplied declaration creates a local place; the associated body uses it under the receiving method's rules. The source declaration and its parent remain unchanged until an explicit graph write.

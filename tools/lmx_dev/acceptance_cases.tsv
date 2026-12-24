@@ -1,6 +1,7 @@
 # case	test file	entry	expected exit	note
 # The cases of the acceptance by the tool (dev/k3-actors/fable/BOOTSTRAP-LEAVES-20261220.md, proof 5): the 72 programs of lmx-dev/bootstrap/check_kernel_draft.py CASES, one line each.
 # expected exit: the exit the native has (0 where nothing else); abort: the native ends by abort (the driver knows its platform's number); n/a: the case cannot run under TinyCC (the driver says so and counts it apart).
+# Two folders: a case of tests/ with an entry is kernel code (built by `packages: test`, names of the kernel bare); a row `../programs/x.lm2` is a program (`program:`, the kernel's names by the dot, one file, its own root names).
 base	base.lm2	DraftChecks\run	0	
 physical	physical.lm2	PhysicalCheck\run	0	
 names	names.lm2	NamesCheck\run	0	
@@ -345,10 +346,10 @@ endturn_deep	endturn_deep.lm2	EndturnDeep\run	0	sys.endturn three calls deep end
 endturn_past_catch	endturn_past_catch.lm2	EndturnPastCatch\run	0	an ordinary catch does not meet sys.endturn
 endturn_not_reached	endturn_not_reached.lm2	EndturnNotReached\run	9	a method that does not reach its sys.endturn answers as any other
 array_other_type	array_other_type.lm2	ArrayOtherType\run	0	elements of another TYPE are converted one by one
-running_endless	running_endless.lm2	RunningEndless\run	0	an endless loop is left once the Thread is asked to stop
-running_continue	running_continue.lm2	RunningContinue\run	0	the same with continue
-running_nested	running_nested.lm2	RunningNested\run	0	the same with a loop in the loop
-running_operation	running_operation.lm2	RunningOperation\run	0	a stop comes after an operation of the system, not in it
+running_endless	../programs/running_endless.lm2	RunningEndless\run	0	an endless loop is left once the Thread is asked to stop
+running_continue	../programs/running_continue.lm2	RunningContinue\run	0	the same with continue
+running_nested	../programs/running_nested.lm2	RunningNested\run	0	the same with a loop in the loop
+running_operation	../programs/running_operation.lm2	RunningOperation\run	0	a stop comes after an operation of the system, not in it
 running_answer	running_answer.lm2	RunningAnswer\run	0	loops that end by themselves answer as before
 array_fill	array_fill.lm2	ArrayFill\run	0	a single value fills every element, the length stays
 array_block_copy	array_block_copy.lm2	ArrayBlockCopy\run	0	a block copy
@@ -432,12 +433,12 @@ sys_thread	sys_thread.lm2	SysThreadCheck\run	0	sys.thread makes a Thread of a St
 sys_thread_two	sys_thread_two.lm2	SysThreadTwo\run	7	two makings, two Threads; the Structure of the maker unchanged
 native_rows_check	native_rows_check.lm2	NativeRowsCheck\run	0	the rows of the native table bound to their methods by path at a start; a path to nothing binds nothing
 bell	bell.lm2	BellCheck\run	0	the bell of the platform: a ring is kept, a wait ends by its time
-root_read	root_read.lm2	RootRead\run	0	a method reads a declaration of the root
-root_write	root_write.lm2	RootWrite\run	0	a bare write to a root declaration changes the activation's own place; the graph keeps its value (17.3.4)
+root_read	../programs/root_read.lm2	RootRead\run	0	a method reads a declaration of the root
+root_write	../programs/root_write.lm2	RootWrite\run	0	a bare write to a root declaration changes the activation's own place; the graph keeps its value (17.3.4)
 root_hidden	root_hidden.lm2	RootHidden\run	0	the active frame wins over the root
 keep_count	keep_count.lm2	KeepCount\run	3	a count written by \count lives across three turns of the root (LMX_semantics 17.7)
 keep_bare	keep_bare.lm2	KeepBare\run	1	a local of a turn begins anew in the next one
-book_e105	book_e105.lm2	E105\run	0	the author book program e105: a root declaration read from a method
+book_e105	../programs/book_e105.lm2	E105\run	0	the author book program e105: a root declaration read from a method
 post_form	post_form.lm2	PostForm\run	0	post: with ask and answer as a program writes it
 throws_copy_operator	throws_copy_operator.lm2	ThrowsCopyCheck\run	21	the failure list of an operator that declares none, copied (LMX_semantics :1690)
 keep_outer	keep_outer.lm2	KeepOuter\run	1	a bare write to a place of the module is the turn's own: the next turn reads the graph again (17.3.4)
@@ -448,8 +449,8 @@ required_missing	required_missing.lm2	RequiredMissing\run	16	book 17.3.10: the i
 exchange_loop	exchange_loop.lm2	ExchangeLoop\run	0	a thousand letters there and back, the microseconds of one exchange
 common_table	common_table.lm2	CommonTableCheck\run	0	the table of common TYPEs: decimal with decimal and int; no row with double; machine pairs computed
 refused_no_common_type	refused_no_common_type.lm2	RefusedNoCommonType\run	refused:11	decimal + double: there is no common TYPE for these two
-root_once	root_once.lm2	RootOnce\run	0	an address of the place, a write through it, a nearer local
-root_slot	root_slot.lm2	RootSlot\run	0	`\k` is the source cell: 5 and 5 in the call that writes it, 9 in the next (17.3.9)
+root_once	../programs/root_once.lm2	RootOnce\run	0	an address of the place, a write through it, a nearer local
+root_slot	../programs/root_slot.lm2	RootSlot\run	0	`\k` is the source cell: 5 and 5 in the call that writes it, 9 in the next (17.3.9)
 two_threads	two_threads.lm2	TwoThreads\turn	0	a program makes a Thread by sys.thread and asks it by post:
 post_refused	post_refused.lm2	PostRefused\run	refused:11	an answer: that leads to no method is refused before anything leaves
 sljit_wide	sljit_wide.lm2	SljitWide\run	0	SLJIT slice 2b: methods over long and pointers from the graph of their L1, C and SLJIT (and the interpreter for numbers)
@@ -482,11 +483,11 @@ post_undelivered	post_undelivered.lm2	PostUndelivered\turn	0	undelivered: of a p
 post_result	post_result.lm2	PostResult\turn	0	a Structure as the value that comes back; another address is refused before the call
 post_catch	post_catch.lm2	PostCatch\turn	0	catch: of a post: a declared failure, one with no body, interpreter caught and not caught
 shared_ref_4	shared_ref_4.lm2	SharedRef4\run	0	a cell that holds another's Structure is written as its path, not nested a second time
-root_call	root_call.lm2	SignatureRootCall\run	0	a call through a pointer to a method declared at the root
+root_call	../programs/root_call.lm2	SignatureRootCall\run	0	a call through a pointer to a method declared at the root
 root_call_write	root_call_write.lm2	SignatureRootCall\run	refused:15	a write to a pointer of the root is not written yet
 post_graphs	post_graphs.lm2	PostGraphs\turn	0	an Array and a Structure in a letter, by a copy
-book_e085	book_e085.lm2	E085\run	0	book e085
-book_e087	book_e087.lm2	E087\run	0	book e087
+book_e085	../programs/book_e085.lm2	E085\run	0	book e085
+book_e087	../programs/book_e087.lm2	E087\run	0	book e087
 decimal_signs	decimal_signs.lm2	DecimalSigns\run	0	packages: numbers; + - * / of two decimals by the library's methods; 1/3 is 34 threes
 decimal_ops	../../libraries/numbers/tests/decimal_ops.lm2	NumbersDecimalOps\run	0	packages: numbers; the library of decimal: every method, a value known beforehand
 decimal_values	../../libraries/numbers/tests/decimal_values.lm2	NumbersDecimalValues\run	0	decNumber through the C door on values of TYPE decimal
@@ -495,7 +496,7 @@ power_check	../../libraries/numbers/tests/power_check.lm2	NumbersPowerCheck\run	
 operator_branches	../../libraries/numbers/tests/operator_branches.lm2	NumbersOperatorBranches\run	0	packages: numbers; the case branches of + and < by the TYPE, chosen by choose
 root_dot_seven	root_dot_seven.lm2	-	7	a root line that calls by the dot runs: the value of the program is what the call returns
 post_timeout	post_timeout.lm2	PostTimeout\turn	0	timeout: and unanswered: of a post: in time, late, by names, a Thread that stopped
-root_kernel_name	root_kernel_name.lm2	RootKernelName\run	0	a root name that a kernel method uses for itself
+root_kernel_name	../programs/root_kernel_name.lm2	RootKernelName\run	0	a root name that a kernel method uses for itself
 decimal_compare_signs	decimal_compare_signs.lm2	DecimalCompareSigns\run	0	packages: numbers; comparisons of two decimals and the signs of one by the library
 group_return_not_written	group_return_not_written.lm2	GroupReturnNotWritten\run	refused:15	a group return assigned to a group of locals, from e099: a form not written yet (refused 11 on d91c2a732: different numbers of places)
 nil_not_written	nil_not_written.lm2	NilNotWritten\run	refused:15	nil in an operator, from e074: a form not written yet (refused 11 on d91c2a732: the name is not declared nil)
@@ -512,3 +513,8 @@ model_input	model_input.lm2	ModelGo\turn	0	an input of the TYPE @Model of a call
 hex_reader	hex_reader.lm2	HexReaderCheck\run	0	the kernel's own reader of hexadecimal floating texts against strtod and strtof, bit for bit: the edges and 20000 random doubles
 decimal_beside_int	decimal_beside_int.lm2	DecimalBesideInt\run	0	packages: numbers; a decimal beside an int: the int to decimal by the library, then the sign
 choose_kept_type	choose_kept_type.lm2	ChooseKeptType\run	0	choose(T) with T :lmx type(y): the branch of y's TYPE, chosen at translation (e107)
+sizeof_array	sizeof_array.lm2	SizeofArray\run	0	sizeof of an Array is the size of its elements: constant extents, an open one by length, a written Array TYPE
+sizeof_pointed	sizeof_pointed.lm2	SizeofPointed\run	refused:15	sizeof of a pointer to an Array is refused by name until a pointer to an Array is told apart from the Array
+piece_call	piece_call.lm2	PieceCall\run	0	a call through an input `@:` calls the piece its record holds
+dot_os_member	../programs/dot_os_member.lm2	DotOsMember\run	7	K.member under os:
+root_book_e072	../programs/root_book_e072.lm2	E072\run	refused:15	a path through a pointer field of a root Structure, not written yet

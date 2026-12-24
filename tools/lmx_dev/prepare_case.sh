@@ -52,6 +52,15 @@ if [ "$folder" != "$(cd "$KERNEL3/kernel" && pwd)" ]; then
         program=test
     done
 fi
+# A CASE OF THE KERNEL'S OWN TESTS WITH AN ENTRY is kernel code (KERNEL-NAMES-AND-PROGRAM-NAMES, slice 4): its folder `test` is read into the SYSTEM's root by
+# `packages:`, beside the case's other packages, and the program is one root line that reaches the entry by the dot, `Entry.run()`. A file of programs/, a
+# library's test, a file with its own root lines and the second build of a `two:` case stay a program (`program:`).
+dotted=
+if [ -n "$ENTRY" ] && [ -n "$program" ] && [ -d "$KERNEL3/tests" ] && [ "$folder" = "$(cd "$KERNEL3/tests" && pwd)" ]; then
+    packages=$(echo $packages $program)
+    program=
+    dotted=1
+fi
 if [ "$way" = long ]; then
     mkdir -p "$SOURCES/kernel" || exit 2
     cp "$KERNEL3"/kernel/*.lm2 "$SOURCES/kernel/" || exit 2
@@ -80,7 +89,9 @@ fi
     printf '    checks:\n'
 } > "$SOURCES/recipe.lm2" || exit 2
 if [ -n "$ENTRY" ]; then
-    printf '%s()\n' "$ENTRY" > "$SOURCES/program.lm2" || exit 2
+    called=$ENTRY
+    [ -n "$dotted" ] && called=$(printf '%s' "$ENTRY" | sed 's/\\/./')
+    printf '%s()\n' "$called" > "$SOURCES/program.lm2" || exit 2
 else
     cp "$FILE" "$SOURCES/program.lm2" || exit 2
 fi

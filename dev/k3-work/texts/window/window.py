@@ -133,15 +133,15 @@ def disk_kib(path):
     return int(words[0]) if words else 0
 
 
-def cached(key, measure, now=None):
-    """A figure measured at most every SIZE_TTL seconds. The figures are kept in the desk's place, in a file replaced whole."""
+def cached(key, measure, now=None, anew=False):
+    """A figure measured at most every SIZE_TTL seconds, or at once where anew is true. The figures are kept in the desk's place, in a file replaced whole."""
     now = time.time() if now is None else now
     try:
         held = json.loads((PLACE / "sizes.json").read_text(encoding="utf-8"))
     except (OSError, ValueError):
         held = {}
     entry = held.get(key)
-    if entry and now - entry["at"] < SIZE_TTL:
+    if entry and not anew and now - entry["at"] < SIZE_TTL:
         return entry["value"]
     value = measure()
     held[key] = {"at": now, "value": value}
@@ -176,9 +176,9 @@ def measure_temps():
     return found
 
 
-def build_mib(agent):
+def build_mib(agent, anew=False):
     """What build/<agent>/ of this checkout takes, in MiB; measured at most every SIZE_TTL seconds."""
-    return cached(f"build/{agent}", lambda: disk_kib(REPO / "build" / agent)) // 1024
+    return cached(f"build/{agent}", lambda: disk_kib(REPO / "build" / agent), anew=anew) // 1024
 
 
 def agent_of(name):
@@ -239,6 +239,9 @@ def run(args):
             sys.exit(f"window: not run: {why}")
     if agent is not None:
         used = build_mib(agent)
+        if used > BUILD_LIMIT_MIB:
+            # nobody is refused by a figure from before the clearing
+            used = build_mib(agent, anew=True)
         if used > BUILD_LIMIT_MIB:
             sys.exit(f"window: build/{agent} takes {used} MiB, more than {BUILD_LIMIT_MIB} MiB: убери законченное "
                      f"(delete the folders of finished runs in build/{agent}, then start again)")

@@ -303,11 +303,27 @@ Power:
         e :ldouble
         return: ldouble
         run:
-            return: c.powl(x e)
+            return: Power\ldouble_c\pow(x e)
     ldouble_real_into:
         at :@ldouble
         e :ldouble
         return: ldouble
         run:
-            at@ := c.powl(at@ e)
+            at@ := Power\ldouble_c\pow(at@ e)
             return: at@
+    # C's powl; TinyCC for win32 has none and its long double is a double, so pow is the same function there. One C text for every system: the branches of `os:`
+    os:
+        win:
+            ldouble_c:
+                x :ldouble
+                e :ldouble
+                return: ldouble
+                pow:
+                    return: (cast: (ldouble) c.pow((cast: (double) x) (cast: (double) e)))
+        default:
+            ldouble_c:
+                x :ldouble
+                e :ldouble
+                return: ldouble
+                pow:
+                    return: c.powl(x e)

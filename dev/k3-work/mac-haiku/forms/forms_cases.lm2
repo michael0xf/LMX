@@ -1,0 +1,66 @@
+include: "<stddef.h>"
+
+# forms_cases.lm2 (mac-haiku, 24 December 2026): the sizeof of an expression that calls nothing, computed for the TYPE of its value (C99 6.5.3.4), and a
+# sizeof of an expression with a call, refused in words. Each case is a text of its own, run by the harness of interpreter_bare.lm2 (text_expected).
+# The number of the case that failed, 0 where all are right.
+FormsCases:
+    import: @layout
+    text_expected:
+        text :@char
+        expected :ulonglong
+        # the words of a refusal, 0 where a value is expected
+        words :@char 0
+        return: int
+        # 1 where the text gives what is expected
+        gives:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            refused :@P0Document 0
+            graph :@KernelLmx L1Graph\arena_bytes_count_refusal\read(arena text Memory\text\measure(text) @refused)
+            if: graph = 0
+                return: 0
+            cells :@@ (cast: (@@) graph\storage)
+            group :@KernelLmx (cast: (@KernelLmx) cells[length(graph) - 1U])
+            method :@KernelLmx (cast: (@KernelLmx) ((cast: (@@) group\storage))[length(group) - 1U])
+            graph\parent := Thread\item_to_ref_lmx\graph(Thread\ref_lmx\current())
+            value :@StaticValue (cast: (@StaticValue) Memory\count_size\allocate(1U sizeof(StaticValue)))
+            if: value = 0
+                return: 0
+            rule :@char 0
+            flow :int Interpreter\arena_group_method_arguments_result_rule_to_int\run(arena group method 0 value @rule 0 0)
+            right :int 0
+            if: words = 0
+                right := (cast: (int) (flow = Interpreter\flows\returned && value\state = Static\states\known && value\magnitude = expected))
+            else:
+                right := (cast: (int) (rule != 0 && Memory\text\measure(rule) = Memory\text\measure(words) && Memory\left_right_count\compare(rule words Memory\text\measure(words)) = 0))
+            if: right = 0 && rule != 0
+                Platform\text\line(rule)
+            Memory\address\free(value)
+            return: right
+    return: int
+    run:
+        # case 1
+        if: FormsCases\text_expected\gives("main:\n    return: ulonglong\n    run:\n        return: sizeof(~5)\n" 4ULL) = 0
+            return: 1
+        # case 2
+        if: FormsCases\text_expected\gives("main:\n    return: ulonglong\n    run:\n        return: sizeof((8LL != 13LL) ^ 13LL)\n" 8ULL) = 0
+            return: 2
+        # case 3
+        if: FormsCases\text_expected\gives("main:\n    return: ulonglong\n    run:\n        return: sizeof(5)\n" 4ULL) = 0
+            return: 3
+        # case 4
+        if: FormsCases\text_expected\gives("main:\n    return: ulonglong\n    run:\n        return: sizeof(1 + 1LL)\n" 8ULL) = 0
+            return: 4
+        # case 5
+        if: FormsCases\text_expected\gives("main:\n    return: ulonglong\n    run:\n        return: sizeof(8 != 13)\n" 4ULL) = 0
+            return: 5
+        # case 6
+        if: FormsCases\text_expected\gives("main:\n    return: ulonglong\n    run:\n        size_t: n := 5U\n        return: sizeof(n)\n" 8ULL) = 0
+            return: 6
+        # case 7
+        if: FormsCases\text_expected\gives("main:\n    return: ulonglong\n    run:\n        return: sizeof(longlong)\n" 8ULL) = 0
+            return: 7
+        # case 8
+        if: FormsCases\text_expected\gives("one:\n    return: int\n    f:\n        return: 1\nmain:\n    return: ulonglong\n    run:\n        return: sizeof(one\\f())\n" 0ULL "a sizeof of an expression with a call or a path is not interpreted yet") = 0
+            return: 8
+        return: 0
+end: FormsCases

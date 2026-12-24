@@ -1,0 +1,61 @@
+include: "<stddef.h>"
+include: "<stdio.h>"
+
+# forms_probe.lm2 (mac-haiku, 24 December 2026): each text run through the interpreter the way interpreter_bare.lm2 runs it, and the outcome printed;
+# printed, not judged: VALUE n, REFUSED words (the rule of the refusal), READ REFUSED (the text is not read), or FLOW f.
+FormsProbe:
+    import: @layout
+    show:
+        text :@char
+        return: int
+        run:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            refused :@P0Document 0
+            graph :@KernelLmx L1Graph\arena_bytes_count_refusal\read(arena text Memory\text\measure(text) @refused)
+            if: graph = 0
+                c.printf("READ REFUSED\n")
+                return: 0
+            cells :@@ (cast: (@@) graph\storage)
+            group :@KernelLmx (cast: (@KernelLmx) cells[length(graph) - 1U])
+            method :@KernelLmx (cast: (@KernelLmx) ((cast: (@@) group\storage))[length(group) - 1U])
+            graph\parent := Thread\item_to_ref_lmx\graph(Thread\ref_lmx\current())
+            value :@StaticValue (cast: (@StaticValue) Memory\count_size\allocate(1U sizeof(StaticValue)))
+            if: value = 0
+                return: 0
+            rule :@char 0
+            flow :int Interpreter\arena_group_method_arguments_result_rule_to_int\run(arena group method 0 value @rule 0 0)
+            if: flow = Interpreter\flows\returned && value\state = Static\states\known
+                c.printf("VALUE %lld\n" (cast: (longlong) value\magnitude))
+            else:
+                if: rule != 0
+                    c.printf("REFUSED %s\n" rule)
+                else:
+                    c.printf("FLOW %d\n" flow)
+            Memory\address\free(value)
+            return: 0
+    start:
+        return: int
+        run:
+            c.printf("CASE B01_pair\n")
+            FormsProbe\show\run("main:\n    return: int\n    run:\n        list :@char \"[]\"\n        return: 0\n")
+            c.printf("CASE B02_open_only\n")
+            FormsProbe\show\run("main:\n    return: int\n    run:\n        list :@char \"[x\"\n        return: 0\n")
+            c.printf("CASE B03_close_only\n")
+            FormsProbe\show\run("main:\n    return: int\n    run:\n        list :@char \"x]\"\n        return: 0\n")
+            c.printf("CASE B04_braces\n")
+            FormsProbe\show\run("main:\n    return: int\n    run:\n        list :@char \"{}\"\n        return: 0\n")
+            c.printf("CASE B05_pair_after\n")
+            FormsProbe\show\run("main:\n    return: int\n    run:\n        list :@char \"x[]\"\n        return: 0\n")
+            c.printf("CASE B06_pair_before\n")
+            FormsProbe\show\run("main:\n    return: int\n    run:\n        list :@char \"[]x\"\n        return: 0\n")
+            c.printf("CASE H01_depth2_int_block\n")
+            FormsProbe\show\run("main:\n    return: int\n    run:\n        @(2)int:\n            first := 0\n        return: 0\n")
+            c.printf("CASE H02_depth2_at_block\n")
+            FormsProbe\show\run("main:\n    return: int\n    run:\n        @(2):\n            first := 0\n        return: 0\n")
+            c.printf("CASE H03_atat_value_zero\n")
+            FormsProbe\show\run("main:\n    return: int\n    run:\n        @@:\n            first := 0\n        return: 0\n")
+            c.printf("CASE H04_atat_int_value_zero\n")
+            FormsProbe\show\run("main:\n    return: int\n    run:\n        @@int:\n            first := 0\n        return: 0\n")
+            c.printf("CASE H05_depth1_int_value_zero\n")
+            FormsProbe\show\run("main:\n    return: int\n    run:\n        @int:\n            first := 0\n        return: 0\n")
+            return: 0

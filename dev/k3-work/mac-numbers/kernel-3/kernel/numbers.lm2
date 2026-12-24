@@ -480,6 +480,135 @@ immutable:
                 three[2] := (cast: (int) right)
                 return: 0
         ---
+        # A `bigint` FROM ITS WRITTEN NUMBER (opus, 24 December): the value is an immutable Array of uint32_t, element 0 the sign, then the magnitude, least significant first, with no leading zero
+        # element; zero is [0]. The place holds the reference. The spelling is a whole number as C writes it (decimal, `0x`, or a leading 0 for octal), of any length, after one minus; no suffix,
+        # point or exponent. 0 where the text is no such number or memory is short
+        arena_bigint_text_count_to_ref_byte:
+            arena :@KernelArena
+            type :@KernelLmx
+            text :@char
+            count :size_t
+            negate :int
+            return: @byte
+            encoded:
+                if: arena = 0 || type = 0 || text = 0 || count = 0U
+                    return: 0
+                at :size_t 0U
+                int: minus := 0
+                if: text[0] = '-'
+                    minus := 1
+                    at := 1U
+                if: negate != 0
+                    minus := 1 - minus
+                uint: radix := 10U
+                if: at + 1U < count && text[at] = '0' && (text[at + 1U] = 'x' || text[at + 1U] = 'X')
+                    radix := 16U
+                    at := at + 2U
+                else:
+                    if: at + 1U < count && text[at] = '0'
+                        radix := 8U
+                        at := at + 1U
+                if: at >= count
+                    return: 0
+                # a digit of any radix adds at most 4 bits, so count / 8 + 2 elements hold the magnitude
+                room :size_t count / 8U + 3U
+                words :@uint32_t (cast: (@uint32_t) Memory\count_size\allocate(room sizeof(uint32_t)))
+                if: words = 0
+                    return: 0
+                used :size_t 0U
+                int: whole := 1
+                while: at < count && whole != 0
+                    shown :char text[at]
+                    uint: digit := 16U
+                    if: shown >= '0' && shown <= '9'
+                        digit := (cast: (uint) (shown - '0'))
+                    if: shown >= 'a' && shown <= 'f'
+                        digit := (cast: (uint) (shown - 'a')) + 10U
+                    if: shown >= 'A' && shown <= 'F'
+                        digit := (cast: (uint) (shown - 'A')) + 10U
+                    if: digit >= radix
+                        whole := 0
+                    else:
+                        carry :ulonglong (cast: (ulonglong) digit)
+                        i :size_t 0U
+                        while: i < used
+                            product :ulonglong (cast: (ulonglong) words[1U + i]) * (cast: (ulonglong) radix) + carry
+                            words[1U + i] := (cast: (uint32_t) (product & 4294967295ULL))
+                            carry := product >> 32U
+                            i := i + 1U
+                        if: carry != 0ULL
+                            words[1U + used] := (cast: (uint32_t) carry)
+                            used := used + 1U
+                    at := at + 1U
+                if: whole = 0
+                    Memory\address\free(words)
+                    return: 0
+                words[0] := (cast: (uint32_t) (minus != 0 && used != 0U))
+                canonical :@KernelArena Types\arena_to_ref_KernelArena\canonical(arena)
+                roots :@KernelRootFields (cast: (@KernelRootFields) canonical\root\storage)
+                value :@KernelLmx Arrays\arena_description_parent_count_source\create(arena roots\bigint_limbs 0 used + 1U (cast: (@byte) words))
+                Memory\address\free(words)
+                if: value = 0
+                    return: 0
+                held :@ value
+                return: Records\arena_description_source\write(arena type (cast: (@byte) @held))
+        ---
+        # the way back: the decimal spelling of a `bigint` record (`-123...`), in plain memory the caller frees; 0 where memory is short. The length written through count
+        record_count_to_ref_char:
+            record :@byte
+            count :@size_t
+            return: @char
+            spelled:
+                held :@@ (cast: (@@) record)
+                value :@KernelLmx (cast: (@KernelLmx) held@)
+                if: value = 0 || length(value) = 0U
+                    return: 0
+                words :@uint32_t (cast: (@uint32_t) value\storage)
+                used :size_t length(value) - 1U
+                left :@uint32_t (cast: (@uint32_t) Memory\count_size\allocate(used + 1U sizeof(uint32_t)))
+                # nine decimal digits for each step of the division, at most ten digits for an element
+                text :@char (cast: (@char) Memory\count_size\allocate(used * 10U + 12U 1U))
+                if: left = 0 || text = 0
+                    Memory\address\free(left)
+                    Memory\address\free(text)
+                    return: 0
+                i :size_t 0U
+                while: i < used
+                    left[i] := words[1U + i]
+                    i := i + 1U
+                at :size_t 0U
+                size_t: remaining := used
+                while: remaining > 0U || at = 0U
+                    rest :ulonglong 0ULL
+                    i := remaining
+                    while: i > 0U
+                        i := i - 1U
+                        step :ulonglong (rest << 32U) | (cast: (ulonglong) left[i])
+                        left[i] := (cast: (uint32_t) (step / 1000000000ULL))
+                        rest := step % 1000000000ULL
+                    while: remaining > 0U && left[remaining - 1U] = 0U
+                        remaining := remaining - 1U
+                    int: digits := 0
+                    while: digits < 9 && (remaining > 0U || rest != 0ULL || digits = 0 && at = 0U)
+                        text[at] := (cast: (char) ('0' + (cast: (int) (rest % 10ULL))))
+                        rest := rest / 10ULL
+                        at := at + 1U
+                        digits := digits + 1
+                if: words[0] != 0U
+                    text[at] := '-'
+                    at := at + 1U
+                # written from the lowest digit; turned round
+                i := 0U
+                while: i < at / 2U
+                    swapped :char text[i]
+                    text[i] := text[at - 1U - i]
+                    text[at - 1U - i] := swapped
+                    i := i + 1U
+                text[at] := '\0'
+                Memory\address\free(left)
+                count@ := at
+                return: text
+        ---
         arena_record_to_int:
             arena :@KernelArena
             record :@byte

@@ -4280,6 +4280,9 @@ immutable:
             pointer:
                 if: type = 0
                     return: 0
+                # `bigint` holds a reference and is no pointer for the language (its own rules; POINTER-ANSWERS.md)
+                if: Types\arena_type_to_int\bigint_cell(arena type) != 0
+                    return: 0
                 fields :@KernelTypeFields (cast: (@KernelTypeFields) type\storage)
                 return: (cast: (int) (fields\family = Types\arena_to_ref_lmx\pointer(arena)))
             # whether it is a number, an integer or a floating one

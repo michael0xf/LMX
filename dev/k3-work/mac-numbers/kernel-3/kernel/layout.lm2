@@ -96,6 +96,11 @@ immutable:
             # 0 until the name `decimal` is met, then decimal_class: a value of that TYPE cannot exist where the word was never written, so a walk asks about one only then
             # (a pointer, as every cell of the roots is read)
             decimal_written :@KernelLmx
+            # the system TYPE `bigint`: a primary of its own, of the family pointer so that the transfer, the collector and a letter follow the reference its place holds, and no pointer for the language;
+            # its target, the open Array of uint32_t that holds a value (element 0 the sign, then the magnitude, least significant first, no leading zero element; zero is [0]); and its numeric class
+            bigint :@KernelLmx
+            bigint_limbs :@KernelLmx
+            bigint_class :@KernelLmx
             # the cell of the newest row of the table of common TYPEs, 0 while there is none
             common_rows :@@
         KernelLinkFields:

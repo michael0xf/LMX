@@ -20,6 +20,19 @@ immutable:
                 pointer :int (type_fields\family = Types\arena_to_ref_lmx\pointer(arena))
                 # a written number at a `decimal` place is encoded from its own spelling (Numbers, the one encoder): the record the graph holds, as of any other primitive. The spelling is that of a
                 # record of digits, or the name of the number's record (the name of a free numeric atom is its full spelling, so `0.10` keeps its nought); no character, no string
+                # a whole written number at a `bigint` place is its immutable value, made from the spelling (Numbers); no character, string or floating number is one
+                if: Types\arena_type_to_int\bigint_cell(arena type) != 0
+                    bigint_spelling :@KernelLmx 0
+                    if: Records\value\type_of(literal) = Types\arena_to_ref_lmx\literal_spelling(arena)
+                        bigint_held :@@ (cast: (@@) literal)
+                        bigint_spelling := (cast: (@KernelLmx) bigint_held@)
+                    else:
+                        if: Admission\arena_value\number(arena literal) = 0
+                            return: 0
+                        bigint_spelling := Names\arena_address\lookup(arena (cast: (@) literal))
+                    if: bigint_spelling = 0 || length(bigint_spelling) = 0U
+                        return: 0
+                    return: Numbers\arena_bigint_text_count_to_ref_byte\encoded(arena type (cast: (@char) bigint_spelling\storage) length(bigint_spelling) negate)
                 if: Types\arena_type_to_int\decimal_cell(arena type) != 0
                     spelling :@KernelLmx 0
                     if: Records\value\type_of(literal) != Types\arena_to_ref_lmx\literal_spelling(arena) && Admission\arena_value\number(arena literal) = 0

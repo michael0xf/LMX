@@ -37,3 +37,10 @@ letters) depend on the call being interpreted?
 3. BEFORE ALL: a method that only letters call has no C — the walk reaches methods by calls, and a path in `ask:` reaches none. The targets of `ask:` whose path is
    known at translation must be reached (mine, in the walk). Without it there is no row to install.
 So the slice, in order: reach the `ask:` targets → copier installs rows → landing around the native call → then measure post_form.
+
+## fable_pc's answer (24 December; on the end of THREAD-OF-A-PROGRAM-20261223.md)
+Not the view (a): it would be a shadow of the maker's graph (17.1). (b) — a method reaches its places from the owner it is called on — is the sense, and it is the
+author's default «дефолт нативный» (18 December); a page of its own, later. (c) NOW, and its check is of ALL a row can reach: a method and every method it can call
+natively (kernel's too: `Platform\…` reads from the same root) must read nothing outside its own Structure, else no row. With the slice: the count — of Counter's
+methods and the kernel methods they call, how many get a row and how many not; and ONE CASE RED FIRST: a clean method that calls a method reading a root place.
+The mode: chosen for each Thread at endturn (15.5.1 :2880, :3392); no form says it; D stands.

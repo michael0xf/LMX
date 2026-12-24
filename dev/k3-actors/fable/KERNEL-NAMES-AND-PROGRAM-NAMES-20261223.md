@@ -198,3 +198,9 @@ Structures, where a walk up from a kernel method stops, and what `sys.toLmx` of 
 author has spoken (22 December, on a text that prints only a part: «а почему он еще википедию не печатает? Для
 какой цели ему печатать еще и то что уже напечатано????»): the kernel's text is printed already, so a program's text
 would name the kernel's Structures and not print them. That is for the page of slice 5, not for now.
+**Taken by speed:** one root, no second record, no Writer change; of his first build only the count of the kernel's
+cells stays (the arena's `kernel_end`, set after `components`), which the seal needs. His finding: the collector
+does not yet stop at a sealed record: `state_chunk\find` answers 0 for one, and the walk of the name rows takes 0
+for a failure (collection.lm2). **Mine, to him:** «sealed» and «not found» must not share the answer 0: one question
+before the look, «is this address sealed», with its own answer; `find`'s 0 stays the failure it is; and a case that
+an address in neither chain still fails the collection.

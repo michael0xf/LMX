@@ -211,3 +211,20 @@ and the start has bound; the translator knows which record that is. It adds no r
 | `sys.descriptor(savedType)` | `savedType` is an `lmx`: told AT RUN whether it points at a shared description (the canonical arena owns it: then itself) or at an instance (then the three addresses); 12.2 «Resemblance in names or fields does not turn a user Structure into a system … descriptor» | the operator, at run |
 | `sys.descriptor(int)` | a TYPE written as an operand: the builder's finished record | the fold |
 | `sys.descriptor(obj)` | 13.4: a Structure of three live addresses, `parent`, `length`, `storage` | a slice of its own |
+
+## `type(x)` of a local that has no finished record (24 Dec; on examples' question; D; nothing run)
+
+examples: for `x :double 4.0` the word is the type word of the `{type value}` record, read by owner and index. For
+`x :double` with no value and `x :double f()` there is no finished record: what is read then?
+**The same word in all three:** the declaration stands in the graph in every shape and carries its declared TYPE.
+:339 «A primitive is stored directly as its type and value; an uninitialized primitive has a type but no value
+bytes»; the grammar :1720 `NamedRecord(DeclaredType, ValueOrRetainedComputation)`; :2054 «For a frame variable this
+is its declared type even after structural admission». So the cell is the DeclaredType of x's declaration, and
+`type(x)` is one load of it.
+**What I do not know, asked of examples:** what the graph of today holds in that cell for the two shapes with no
+finished record: the address of the canonical description, bound when the graph is built, or the written name.
+**If it is the written name, the lack is the builder's and not the method's (D):** a declaration with a constant
+TYPE and no value is, by :339, a record with its type word and no value bytes; the type word is bound by the act
+that binds every other one (:143, :221). Until that slice the two shapes are refused by name. Not taken: the look
+of the description by its spelling from the compiled method (`Literal arena_spelled system`): a search by a name
+at every read, and a second way to a word the graph is to hold.

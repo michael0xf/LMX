@@ -47,3 +47,7 @@ ORDER: Opus's count (the acceptance with `owed` and `aimed` off), then this, the
 Helper's trial: holder_field, pointer_field, pointer_field_zero are refused 15 «the field is a declaration that is not one record link»: they STORE into such a field. So: the store `\link := p`, `D\link := p` writes a record into the written cell; the read meets either kind; the ordinary null words; THEN `owed` and `aimed` leave. helper's list of rows must be green.
 
 Ready and waiting here (NOT to lay alone): kernel-3/kernel/builder.lm2 (the two steps, `upward`/`only` and `arena_level_to_int` removed) and records.lm2 (null owner: «a dereference of a null pointer»).
+
+## Correction (fable_pc): filled when FIRST NEEDED, not «at the head»
+
+«In `j :int f()` the graph retains the call `f()`. Entering the method does not trigger it. It runs in the frame if the initial value of `j` is needed» (LMX_semantics 7.6.2). Where this page says «at the head, once per activation» read: the own place of a declaration that stands as written is filled when its value is first needed, once per activation, into the activation's frame at the declaration's level (the interpreter does it at first naming). Compiled code may fill at the head only as an optimisation where it cannot be seen: where no call and no store can run in the method before the first naming of the place; otherwise the place carries a mark that it is filled.

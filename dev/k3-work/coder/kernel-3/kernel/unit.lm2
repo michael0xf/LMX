@@ -1940,8 +1940,10 @@ immutable:
                 state\heads := 0
                 state\cell_count := 0U
                 state\own_mask := 0ULL
-                state\root_used := LowerOut\to_ref_text\new()
-                if: state\root_used = 0
+                state\head_places := (cast: (@HeadPlaces) Memory\count_size\allocate(1U sizeof(HeadPlaces)))
+                if: state\head_places != 0
+                    Memory\destination_value_count\fill(state\head_places 0 sizeof(HeadPlaces))
+                if: state\head_places = 0
                     return: 1
                 # the Array formals of the group are the method's own Arrays, the given elements copied into them
                 arrayed :int 0
@@ -1982,9 +1984,13 @@ immutable:
                 # the places of the root the body named stand before it
                 if: outcome = 0
                     outcome := Walk\state_root_places_to_int\opened(state made 4U)
-                if: state\root_used != 0
-                    LowerOut\text_to_int\release(state\root_used)
-                    state\root_used := 0
+                if: state\head_places != 0
+                    Memory\address\free(state\head_places\names)
+                    Memory\address\free(state\head_places\sources)
+                    Memory\address\free(state\head_places\occurrences)
+                    Memory\address\free(state\head_places\kinds)
+                    Memory\address\free(state\head_places)
+                    state\head_places := 0
                 LowerOut\text_bytes_count_to_int\add(made body_text\bytes body_text\used)
                 LowerOut\text_to_int\release(body_text)
                 line :@LowerText LowerOut\to_ref_text\new()

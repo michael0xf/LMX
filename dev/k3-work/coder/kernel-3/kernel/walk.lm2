@@ -15010,9 +15010,9 @@ immutable:
                         rooted\level := 2
                         state\wanted := name
                         if: state\method != 0 && state\method\parent != 0 && Walk\state_into_to_int\find(state @rooted) = 1 && rooted\owner != 0 && rooted\owner\parent = 0 && rooted\owner != state\group
-                            if: state\root_used = 0
+                            if: state\head_places = 0
                                 return: Walk\state_form_to_int\note(state "a call through a variable of the root")
-                            if: Walk\state_root_used_to_int\held(state name) = 0 && (LowerOut\text_lmx_to_int\add(state\root_used name) != 0 || LowerOut\text_char_to_int\put(state\root_used '|') != 0)
+                            if: Walk\state_head_place_source_kind_to_int\added(state name 0U 0 0) != 0
                                 return: 2
                     else:
                         return: Walk\state_form_to_int\note(state "call_method")
@@ -15467,23 +15467,68 @@ immutable:
                 state\top := state\top - 2U
                 return: result
         ---
-        state_root_used_to_int:
+        state_head_place_to_int:
             state :@WalkState
             name :@KernelLmx
+            occurrence :size_t
             return: int
-            # 1 where the method being written already names the declaration of the root `name`
+            # 1 where a row of this name and occurrence stands in the list
             held:
-                if: state\root_used = 0 || name = 0
+                places :@HeadPlaces state\head_places
+                if: places = 0 || name = 0
                     return: 0
-                bytes :@char state\root_used\bytes
-                from :size_t 0U
                 at :size_t 0U
-                while: at < state\root_used\used
-                    if: bytes[at] = '|'
-                        if: at - from = length(name) && Memory\left_right_count\compare(bytes + from (cast: (@char) name\storage) length(name)) = 0
-                            return: 1
-                        from := at + 1U
+                while: at < places\count
+                    if: places\names[at] = (cast: (@) name) && places\occurrences[at] = occurrence
+                        return: 1
                     at := at + 1U
+                return: 0
+        ---
+        state_head_place_source_kind_to_int:
+            state :@WalkState
+            name :@KernelLmx
+            occurrence :size_t
+            source :@@
+            kind :int
+            return: int
+            # the row is added once; 2 where memory is short
+            added:
+                places :@HeadPlaces state\head_places
+                if: places = 0 || name = 0 || Walk\state_head_place_to_int\held(state name occurrence) != 0
+                    return: 0
+                if: places\count = places\room
+                    wider :size_t places\room * 2U + 8U
+                    names :@@ (cast: (@@) Memory\count_size\allocate(wider sizeof(@)))
+                    sources :@@ (cast: (@@) Memory\count_size\allocate(wider sizeof(@)))
+                    occurrences :@size_t (cast: (@size_t) Memory\count_size\allocate(wider sizeof(size_t)))
+                    kinds :@int (cast: (@int) Memory\count_size\allocate(wider sizeof(int)))
+                    if: names = 0 || sources = 0 || occurrences = 0 || kinds = 0
+                        Memory\address\free(names)
+                        Memory\address\free(sources)
+                        Memory\address\free(occurrences)
+                        Memory\address\free(kinds)
+                        return: 2
+                    at :size_t 0U
+                    while: at < places\count
+                        names[at] := places\names[at]
+                        sources[at] := places\sources[at]
+                        occurrences[at] := places\occurrences[at]
+                        kinds[at] := places\kinds[at]
+                        at := at + 1U
+                    Memory\address\free(places\names)
+                    Memory\address\free(places\sources)
+                    Memory\address\free(places\occurrences)
+                    Memory\address\free(places\kinds)
+                    places\names := names
+                    places\sources := sources
+                    places\occurrences := occurrences
+                    places\kinds := kinds
+                    places\room := wider
+                places\names[places\count] := (cast: (@) name)
+                places\sources[places\count] := (cast: (@) source)
+                places\occurrences[places\count] := occurrence
+                places\kinds[places\count] := kind
+                places\count := places\count + 1U
                 return: 0
         ---
         state_root_places_to_int:
@@ -15494,7 +15539,7 @@ immutable:
             # the places of the declarations of the root that the method names, at its head: `lm_w_k :int <the cell of the root>`
             opened:
                 arena :@KernelArena state\arena
-                if: state\method = 0 || state\method\parent = 0 || state\root_used = 0 || state\root_used\used = 0U
+                if: state\method = 0 || state\method\parent = 0 || state\head_places = 0 || state\head_places\count = 0U
                     return: 0
                 root :@KernelLmx state\method
                 while: root\parent != 0
@@ -15503,7 +15548,7 @@ immutable:
                 at :size_t state\arena\system_end
                 while: at < length(root)
                     label :@KernelLmx Names\arena_slot\lookup(arena cells + at)
-                    if: label != 0 && Walk\state_root_used_to_int\held(state label) != 0
+                    if: label != 0 && Walk\state_head_place_to_int\held(state label 0U) != 0
                         state\wanted := label
                         state\found := 0
                         met :c.NameHit sys.c\zero(c.NameHit)
@@ -15565,14 +15610,14 @@ immutable:
                     named :@KernelLmx state\wanted
                     # ONE PLACE AN ACTIVATION, read or written (LMX_semantics :3583): a method names it `lm_w_<name>` and fills it at its head from the cell; what it took an address of or assigned
                     # to is that place, the cell keeps its value
-                    if: state\root_cell = 0 && state\method != 0 && state\method\parent != 0 && state\root_used != 0 && Walk\arena_type_to_int\pointer(arena met\type) != 0
-                        if: LowerOut\text_lmx_to_int\add(text named) != 0 || (Walk\state_root_used_to_int\held(state named) = 0 && (LowerOut\text_lmx_to_int\add(state\root_used named) != 0 || LowerOut\text_char_to_int\put(state\root_used '|') != 0))
+                    if: state\root_cell = 0 && state\method != 0 && state\method\parent != 0 && state\head_places != 0 && Walk\arena_type_to_int\pointer(arena met\type) != 0
+                        if: LowerOut\text_lmx_to_int\add(text named) != 0 || Walk\state_head_place_source_kind_to_int\added(state named 0U 0 0) != 0
                             return: 2
                         return: 0
-                    if: state\root_cell = 0 && state\method != 0 && state\method\parent != 0 && state\root_used != 0
+                    if: state\root_cell = 0 && state\method != 0 && state\method\parent != 0 && state\head_places != 0
                         if: LowerOut\text_word_to_int\add(text "lm_w_") != 0 || LowerOut\text_lmx_to_int\add(text named) != 0 || Walk\state_reading_to_int\note(state) != 0
                             return: 2
-                        if: Walk\state_root_used_to_int\held(state named) = 0 && (LowerOut\text_lmx_to_int\add(state\root_used named) != 0 || LowerOut\text_char_to_int\put(state\root_used '|') != 0)
+                        if: Walk\state_head_place_source_kind_to_int\added(state named 0U 0 0) != 0
                             return: 2
                         return: 0
                     if: LowerOut\text_word_to_int\add(text "((cast: (@") != 0 || Walk\state_model_text_to_int\spelled(state met\type text) != 0 || LowerOut\text_word_to_int\add(text ") ") != 0

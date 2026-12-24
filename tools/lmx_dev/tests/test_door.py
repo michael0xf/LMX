@@ -67,7 +67,43 @@ class StandInTest(unittest.TestCase):
         got = self.door.send(document("fast"), timeout=10)
         self.assertEqual(got["status"], "answered")
         self.assertEqual(got["answer_name"], "fast")
-        self.assertEqual(got["late"]["answer_name"], "slow")         # the late answer comes back as late, under its own name
+        self.assertEqual(got["late"]["name"], "slow")                # the late answer comes back as late, under its own name
+
+    def test_several_answers_under_one_name_first_now_later_on_the_next_call(self):
+        self.start_fake()
+        first = self.door.send(document("twice"), timeout=5)
+        self.assertEqual(first["answer_name"], "twice")
+        self.assertEqual(first["held"], [])
+        second = self.door.send(document("next"), timeout=5)
+        self.assertEqual(second["answer_name"], "next")
+        self.assertEqual([block["name"] for block in second["held"]], ["twice"])
+        self.assertTrue(any("value :int 2" in line for line in second["held"][0]["lines"]))
+
+    def test_program_arguments_pass_through_and_the_program_prints_them(self):
+        self.door.start(self.folder, args=("Door\\answered()",), command=[sys.executable, "-I", "-B", str(FAKE)])
+        got = self.door.send(document("look"), timeout=5)
+        self.assertEqual(got["answer_name"], "look")
+        self.assertIn("argv: Door\\answered()", got["output"])
+
+    def test_the_program_ends_and_the_waiting_document_is_answered_refused(self):
+        self.start_fake()
+        quit_ = self.door.send(document("quit"), timeout=5)
+        self.assertEqual(quit_["answer_name"], "quit")
+        self.assertTrue(quit_["refused"])
+        self.assertIn('    refused "the program has ended"', quit_["answer"])
+        ended = self.door.send(document("after"), timeout=5)          # the program has ended: told with its exit code
+        self.assertEqual(ended["status"], "ended")
+        self.assertEqual(ended["exit_code"], 0)
+        self.assertEqual(self.door.status()["status"], "ended")
+
+    def test_a_name_used_again_in_the_run_is_marked_and_not_refused(self):
+        self.start_fake()
+        first = self.door.send(document("look"), timeout=5)
+        self.assertFalse(first["name_reused"])
+        again = self.door.send(document("look"), timeout=5)
+        self.assertEqual(again["answer_name"], "look")
+        self.assertTrue(again["name_reused"])                 # a late answer of the first would match this one by name
+        self.assertFalse(again["refused"])
 
     def test_end_of_the_program_is_told_with_its_exit_code(self):
         self.start_fake()

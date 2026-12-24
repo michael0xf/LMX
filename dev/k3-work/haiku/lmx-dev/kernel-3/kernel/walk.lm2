@@ -9179,23 +9179,22 @@ immutable:
             # whether the node at slot can be the base of a path that carries Structures: a word, the address of one or its dereference (`@q`, `p@`), or a group of one of those
             base:
                 arena :@KernelArena state\arena
-                field :int Printer\arena_place\field(arena slot)
+                # the node as the grouping leaves it: the wrappers of one member are passed; a group that is left has several members, or none
+                unwrapped :@@ Walk\state_grouped_to_ref_ref\left(state slot)
+                field :int Printer\arena_place\field(arena unwrapped)
                 if: field = Printer\field\atom
                     return: 1
                 if: field = Printer\field\group
-                    held :@KernelLmx (cast: (@KernelLmx) slot@)
-                    if: length(held) != 1U
-                        return: 0
-                    return: Walk\state_slot_to_int\base(state (cast: (@@) held\storage))
+                    return: 0
                 if: field != Printer\field\frame
                     return: 0
-                name :@KernelLmx Names\arena_slot\lookup(arena slot)
+                name :@KernelLmx Names\arena_slot\lookup(arena unwrapped)
                 row :@ExpressionSign 0
                 if: name != 0
                     row := Operations\list_name_to_ref_sign\row(state\ops name)
                 if: row = 0 || row\kind != Operations\kinds\address
                     return: 0
-                inner :@KernelLmx (cast: (@KernelLmx) slot@)
+                inner :@KernelLmx (cast: (@KernelLmx) unwrapped@)
                 if: length(inner) != 1U
                     return: 0
                 return: Walk\state_slot_to_int\base(state (cast: (@@) inner\storage))
@@ -9282,17 +9281,16 @@ immutable:
             # one; a number, an operation, a call and the address of a word are none (E8; typing.lm2 place). 1 where it is
             place:
                 arena :@KernelArena state\arena
-                field :int Printer\arena_place\field(arena slot)
+                # the node as the grouping leaves it: the wrappers of one member are passed; a group that is left has several members, or none
+                unwrapped :@@ Walk\state_grouped_to_ref_ref\left(state slot)
+                field :int Printer\arena_place\field(arena unwrapped)
                 if: field = Printer\field\atom
                     return: 1
                 if: field = Printer\field\group
-                    held :@KernelLmx (cast: (@KernelLmx) slot@)
-                    if: length(held) != 1U
-                        return: 0
-                    return: Walk\state_slot_to_int\place(state (cast: (@@) held\storage))
+                    return: 0
                 if: field != Printer\field\frame && field != Printer\field\square
                     return: 0
-                name :@KernelLmx Names\arena_slot\lookup(arena slot)
+                name :@KernelLmx Names\arena_slot\lookup(arena unwrapped)
                 # an element, `p[i]`, is a place (C99 6.5.2.1: «a[i] is *(a + i)», an lvalue): the head word and its bracket
                 if: name != 0 && length(name) > 1U && ((cast: (@char) name\storage))[length(name) - 1U] = '['
                     return: 1
@@ -9303,8 +9301,8 @@ immutable:
                 row :@ExpressionSign Operations\list_name_to_ref_sign\row(state\ops name)
                 if: name = 0 || row = 0
                     return: 0
-                use :int Operations\list_node_to_int\usage(state\ops (cast: (@KernelLmx) slot@))
-                if: use = 5 || Walk\state_slot_to_int\lexical(state slot) != 0
+                use :int Operations\list_node_to_int\usage(state\ops (cast: (@KernelLmx) unwrapped@))
+                if: use = 5 || Walk\state_slot_to_int\lexical(state unwrapped) != 0
                     return: 1
                 return: (cast: (int) (row\kind = Operations\kinds\address && use = 3))
             # whether the cell at slot is a TYPE head `type(name)`, under a run of @ or none

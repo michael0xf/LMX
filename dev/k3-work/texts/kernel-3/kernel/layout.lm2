@@ -207,8 +207,16 @@ immutable:
             to :@KernelLmx
             # the container `catch:` of the post, in the graph of the program: a declared failure of the asked method calls its body of that name
             caught :@KernelLmx
-            # what is known of the delivery (15.11.1): 0 on its way, 1 the call was begun and its Thread stopped
+            # what is known of the delivery (15.11.1; Exchange delivery)
             state :int
+            # `timeout\ms\time` in milliseconds, 0 for none; when the letter left and when the wait expires, by Clock ulong; the handler `unanswered:`, and 1 once it was called; the letters still to be served before the
+            # expiry is acted on, and one more, 0 while nobody has seen it
+            limit :ulong
+            posted :ulong
+            expiry :ulong
+            late :@
+            told :int
+            ahead :size_t
             # 1 since the boundary of the turn that made it: its letter has left
             sent :int
         # a letter that leaves at the end of the turn, if the turn ends well (LMX_semantics 15.8.2), with the arena it stands in

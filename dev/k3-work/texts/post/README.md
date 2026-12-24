@@ -176,7 +176,13 @@ A container with a body under the name of each failure, the ordinary one of 10.3
 `failure`, name and values; the body runs in a turn of the asker. One that has none, `interpreter` for example, stops the Thread that made the call (:1707): `running` 0, a line on stderr with the method's path, its turn failed and its letters dropped, but the asker's one letter, `stopped`, goes outside of them; it writes the state of the wait
 (1: begun, and its Thread stopped) and closes it, two steps, for `unanswered` will want the first without the second. What is left in a box is answered at the LAST BOUNDARY of the Thread, and a stopped Thread takes no letter (`near`). Not yet: the VALUES of a throw, only the name comes (mac-sonnet).
 
-Next: `timeout` and `unanswered`.
+## `timeout:` and `unanswered:` (04:00; fable_pc): the cases post_timeout and exchange
+
+`timeout: ms: time :int limit * 2` is a setting, computed once where the post is formed; any other name in the place of `ms` or `time` is refused by its name, 15. The clock starts at the boundary that sends. The asker's own Thread looks, between its turns (`due`, asked by `served`): THE LETTERS THAT WERE IN THE BOX WHEN THE EXPIRY WAS
+SEEN go first, one a turn, for a reply that came in time may lie among them; then the handler, a turn of its own. It gets the Thread asked and the formed actuals in their order, and BY NAME, where it declares them, `time` (the milliseconds since the letter left, not the setting) and `state` (Exchange `delivery`: away, stopped); a handler
+that declares only these two gets no others. Once for a wait; the wait stays, and a late reply still calls `answer`. A wait whose Thread stopped keeps its `unanswered:` till the expiry and is closed after it. `unanswered:` with no `timeout:` is allowed and never called.
+
+**An expired wait that never gets a reply stays until its Thread ends:** «Subsequent action is user policy» (15.11.2), and the act that drops a wait is the mail API's, not written. `arena_to_ulong nearest` gives the moment of the nearest expiry, for speed's method that will count the time of a wait; today everybody wakes each millisecond.
 
 ## The order
 

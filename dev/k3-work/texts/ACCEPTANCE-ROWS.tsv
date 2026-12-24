@@ -3,3 +3,4 @@ post_undelivered	post_undelivered.lm2	PostUndelivered\turn	0	undelivered: of a p
 post_result	post_result.lm2	PostResult\turn	0	a Structure as the value that comes back; another address is refused before the call
 post_catch	post_catch.lm2	PostCatch\turn	0	catch: of a post: a declared failure, one with no body, interpreter caught and not caught
 post_graphs	post_graphs.lm2	PostGraphs\turn	0	an Array and a Structure in a letter, by a copy
+post_timeout	post_timeout.lm2	PostTimeout\turn	0	timeout: and unanswered: of a post: in time, late, by names, a Thread that stopped

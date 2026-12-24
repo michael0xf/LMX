@@ -1,0 +1,258 @@
+include: "<stddef.h>"
+
+# A CALL CARRIED BY A LETTER (kernel/exchange.lm2; html/LMX_semantics 15.11): two Threads made by hand, the asker and its child, on one lane, each current in its turn. A call by names with a positional actual and its
+# value back to the answers; a method that gives no value; a call whose outcome nobody wants; a method that is not there, an actual too many; two waits answered out of order; a reply to a wait that is gone
+ExchangeCheck:
+    import: @layout
+    place:
+        item :@KernelLmx
+        name :@char
+        return: int
+        # what `Seen` of the asker's graph holds under the name
+        held:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(item)
+            seen :@@ Walk\arena_named_to_ref_ref\found(arena Thread\item_to_ref_lmx\graph(item) Names\arena_bytes_count\find(arena "Seen" 4U))
+            group :@KernelLmx (cast: (@KernelLmx) seen@)
+            slots :@@ (cast: (@@) group\storage)
+            at :size_t 0U
+            while: at < length(group)
+                if: Names\arena_slot\lookup(arena slots + at) = Names\arena_bytes_count\find(arena name Memory\text\measure(name))
+                    return: (cast: (@int) slots[at])@
+                at := at + 1U
+            return: -99
+    waiting:
+        item :@KernelLmx
+        return: ulonglong
+        # a wait with two answers: `take\accept(value)`, and `tick\once()` that takes nothing
+        two:
+            before :@KernelLmx Thread\ref_lmx\current()
+            Thread\item\make_current(item)
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(item)
+            wait :@ExchangeWait Exchange\arena\wait(arena)
+            first :@ExchangeAsk Exchange\arena_to_names_actuals\opened(arena item 2U 2U)
+            three :int 3
+            Exchange\ask\kept(first)
+            Exchange\ask_text\name(first "take")
+            Exchange\ask_text\name(first "accept")
+            Exchange\ask_type_place\given(first "int" @three)
+            second :@ExchangeAsk Exchange\arena_to_names_actuals\opened(arena item 2U 1U)
+            Exchange\ask\kept(second)
+            Exchange\ask_text\name(second "tick")
+            Exchange\ask_text\name(second "once")
+            number :ulonglong 0ULL
+            if: Exchange\wait_ask\answer(wait first) = 0 && Exchange\wait_ask\answer(wait second) = 0
+                number := wait\number
+            Thread\item\make_current(before)
+            return: number
+    thread:
+        canonical :@KernelArena
+        source :@char
+        return: @KernelLmx
+        # a Thread on an arena of its own with the graph of the text
+        made:
+            own :@KernelArena Message\canonical_chunk_size\open(canonical 4096U)
+            if: own = 0
+                return: 0
+            graph :@KernelLmx L1Graph\arena_bytes_count\read(own source Memory\text\measure(source))
+            if: graph = 0
+                return: 0
+            return: Thread\arena_graph_limit\create(own graph (cast: (ulong) -1))
+    overdue:
+        item :@KernelLmx
+        wait :@ExchangeWait
+        return: int
+        # the wait has a handler, `tick\once` of the asker, and its time has run out
+        made:
+            before :@KernelLmx Thread\ref_lmx\current()
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(item)
+            Thread\item\make_current(item)
+            group :@@ Walk\arena_named_to_ref_ref\found(arena Thread\item_to_ref_lmx\graph(item) Names\arena_bytes_count\find(arena "tick" 4U))
+            method :@@ Walk\arena_named_to_ref_ref\found(arena (cast: (@KernelLmx) group@) Names\arena_bytes_count\find(arena "once" 4U))
+            Exchange\wait_late_ask\unanswered(wait Exchange\post_lmx\formed((cast: (@KernelLmx) method@)))
+            wait\to := item
+            wait\expiry := 1U
+            Thread\item\make_current(before)
+            return: 0
+    plain:
+        canonical :@KernelArena
+        to :@KernelLmx
+        return: int
+        # a letter of the program itself: a payload of one int in the ordinary envelope
+        letter:
+            donor :@KernelArena Message\canonical_chunk_size\open(canonical 4096U)
+            payload :@KernelLmx Graph\arena_parent_count\create(donor 0 1U)
+            seven :int 7
+            ((cast: (@@) payload\storage))[0] := Records\arena_description_source\write(donor, Types\arena_to_ref_lmx\integer(donor), @seven)
+            made :@KernelLmx Deliver\arena_destination_payload\create(donor to payload)
+            if: made = 0
+                return: 1
+            return: ThreadMail\arena_item_target_donor_queue\accept(Thread\item_to_ref_KernelArena\arena(to) to made donor Post\lane\inbox)
+    ask:
+        @KernelLmx: from to
+        first :@char
+        second :@char
+        actuals :int
+        wait :ulonglong
+        ended :int 1
+        return: int
+        # the letter of `to\first\second(5 …)`, actuals of them
+        posted:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(from)
+            boxed :size_t ThreadMail\item_queue_to_size_t\count(to Post\lane\inbox)
+            before :@KernelLmx Thread\ref_lmx\current()
+            Thread\item\make_current(from)
+            formed :@ExchangeAsk Exchange\arena_to_names_actuals\opened(arena to 2U (cast: (size_t) actuals))
+            Exchange\ask_text\name(formed first)
+            Exchange\ask_text\name(formed second)
+            at :int 0
+            five :int 5
+            while: at < actuals
+                Exchange\ask_type_place\given(formed "int" @five)
+                at := at + 1
+            failed :int Exchange\arena_ask_wait\left(arena formed wait)
+            Thread\item\make_current(before)
+            if: failed != 0
+                return: 1
+            # the letter leaves at the end of the turn, and only then
+            if: ended = 0
+                return: 0
+            if: ThreadMail\item_queue_to_size_t\count(to Post\lane\inbox) != boxed
+                return: 1
+            return: ExchangeCheck\turn\ended(from 0)
+    turn:
+        item :@KernelLmx
+        status :int 0
+        return: int
+        # one letter taken and served, as the turn of a Thread will do it; -1 where the box is empty
+        one:
+            before :@KernelLmx Thread\ref_lmx\current()
+            Thread\item\make_current(item)
+            answer :int Exchange\item_to_int\served(item)
+            if: Turn\item_now_body_status\finish(item, Clock\ulong\now(), (cast: (int) (answer = Exchange\served\memory))) != 0
+                answer := -3
+            Thread\item\make_current(before)
+            return: answer
+        # the end of a turn that took no letter, with the status of its body
+        ended:
+            before :@KernelLmx Thread\ref_lmx\current()
+            Thread\item\make_current(item)
+            answer :int Turn\item_now_body_status\finish(item, Clock\ulong\now(), status)
+            Thread\item\make_current(before)
+            return: answer
+    ---
+    return: int
+    run:
+        waited :int 0
+        canonical :@KernelArena Message\chunk_size\open(4096U)
+        asker :@KernelLmx ExchangeCheck\thread\made(canonical "Seen:\n    count :int 0\n    last :int 0\n    more :int 0\ntake:\n    value :int\n    extra :int 9\n    accept:\n        Seen\\last := value\n        Seen\\more := extra\ntick:\n    once:\n        Seen\\count := Seen\\count + 1\n")
+        worker :@KernelLmx ExchangeCheck\thread\made(canonical "Box:\n    count :int 0\nadd:\n    by :int\n    return: int\n    to:\n        Box\\count := Box\\count + by\n        return: Box\\count\nclear:\n    run:\n        Box\\count := 0\n")
+        if: asker = 0 || worker = 0
+            return: 1
+        arena :@KernelArena Thread\item_to_ref_KernelArena\arena(asker)
+        if: Thread\arena_parent_child\add(arena asker worker) != Thread\status\ok
+            return: 2
+        ulonglong:
+            one := ExchangeCheck\waiting\two(asker)
+            two := ExchangeCheck\waiting\two(asker)
+            three := ExchangeCheck\waiting\two(asker)
+        if: one = 0ULL || two = one || three = two
+            return: 3
+        # a call and its value
+        if: ExchangeCheck\ask\posted(asker worker "add" "to" 1 one) != 0 || ExchangeCheck\turn\one(worker) != 0 || ExchangeCheck\turn\one(asker) != 0
+            return: 4
+        if: ExchangeCheck\place\held(asker "count") != 1 || ExchangeCheck\place\held(asker "last") != 5 || ExchangeCheck\place\held(asker "more") != 3
+            return: 5
+        # nobody wants the outcome: the call is made, nothing comes back
+        if: ExchangeCheck\ask\posted(asker worker "add" "to" 1 0ULL) != 0 || ExchangeCheck\turn\one(worker) != 0 || ExchangeCheck\turn\one(asker) != -1
+            return: 6
+        # two waits, the later answered first: 15 for three; then clear, which gives no value: it is made, its bare note closes the wait, and no answer is called
+        if: ExchangeCheck\ask\posted(asker worker "add" "to" 1 three) != 0 || ExchangeCheck\ask\posted(asker worker "clear" "run" 0 two) != 0
+            return: 7
+        if: ExchangeCheck\turn\one(worker) != 0 || ExchangeCheck\turn\one(asker) != 0 || ExchangeCheck\place\held(asker "count") != 2 || ExchangeCheck\place\held(asker "last") != 15
+            return: 8
+        if: ExchangeCheck\turn\one(worker) != 0 || ExchangeCheck\turn\one(asker) != 0 || arena\waits != 0 || ExchangeCheck\place\held(asker "count") != 2 || ExchangeCheck\place\held(asker "last") != 15
+            return: 9
+        # the same with no answer is an ordinary call: it is made
+        if: ExchangeCheck\ask\posted(asker worker "clear" "run" 0 0ULL) != 0 || ExchangeCheck\turn\one(worker) != 0 || ExchangeCheck\turn\one(asker) != -1
+            return: 28
+        # the wait is gone: a late reply calls nothing
+        if: ExchangeCheck\ask\posted(asker worker "add" "to" 1 one) != 0 || ExchangeCheck\turn\one(worker) != 0 || ExchangeCheck\turn\one(asker) != 0 || ExchangeCheck\place\held(asker "count") != 2
+            return: 10
+        # what the recipient refuses: no such method, an actual too many, one too few; the Thread goes on
+        if: ExchangeCheck\ask\posted(asker worker "add" "nobody" 1 one) != 0 || ExchangeCheck\turn\one(worker) != Exchange\served\refused || ExchangeCheck\turn\one(asker) != 0
+            return: 11
+        if: ExchangeCheck\ask\posted(asker worker "add" "to" 2 one) != 0 || ExchangeCheck\turn\one(worker) != Exchange\served\refused || ExchangeCheck\turn\one(asker) != 0
+            return: 12
+        if: ExchangeCheck\ask\posted(asker worker "add" "to" 0 one) != 0 || ExchangeCheck\turn\one(worker) != Exchange\served\refused || ExchangeCheck\turn\one(asker) != 0
+            return: 13
+        four :ulonglong ExchangeCheck\waiting\two(asker)
+        if: ExchangeCheck\ask\posted(asker worker "add" "to" 1 four) != 0 || ExchangeCheck\turn\one(worker) != 0 || ExchangeCheck\turn\one(asker) != 0 || ExchangeCheck\place\held(asker "last") != 10
+            return: 14
+        # a turn that fails sends nothing, and its wait is gone with it; the next turn is whole
+        five :ulonglong ExchangeCheck\waiting\two(asker)
+        if: ExchangeCheck\ask\posted(asker worker "add" "to" 1 five 0) != 0 || ExchangeCheck\turn\ended(asker 1) != 0 || ExchangeCheck\turn\one(worker) != -1
+            return: 15
+        if: Exchange\arena_number\taken(arena five) != 0 || arena\leaving != 0
+            return: 16
+        six :ulonglong ExchangeCheck\waiting\two(asker)
+        if: ExchangeCheck\ask\posted(asker worker "add" "to" 1 six) != 0 || ExchangeCheck\turn\one(worker) != 0 || ExchangeCheck\turn\one(asker) != 0 || ExchangeCheck\place\held(asker "last") != 15
+            return: 17
+        # a method that is not there, asked with a wait: the refusal comes back and closes it, and no answer is called
+        counted :int ExchangeCheck\place\held(asker "count")
+        if: ExchangeCheck\ask\posted(asker worker "add" "nobody" 1 ExchangeCheck\waiting\two(asker)) != 0 || arena\waits = 0
+            return: 18
+        if: ExchangeCheck\turn\one(worker) != Exchange\served\refused || ExchangeCheck\turn\one(asker) != 0 || arena\waits != 0 || ExchangeCheck\place\held(asker "count") != counted
+            return: 19
+        # a Thread that is no neighbour of the asker is not reached, nor is one on the way made to serve its letter: the wait ends at the asker
+        stranger :@KernelLmx ExchangeCheck\thread\made(canonical "add:\n    by :int\n    return: int\n    to:\n        return: by\n")
+        if: stranger = 0 || ExchangeCheck\ask\posted(asker stranger "add" "to" 1 ExchangeCheck\waiting\two(asker)) != 0
+            return: 20
+        if: arena\waits != 0 || ThreadMail\item_queue_to_size_t\count(stranger Post\lane\inbox) != 0U || ThreadMail\item_queue_to_size_t\count(worker Post\lane\inbox) != 0U
+            return: 21
+        # a letter that is no call and no answer is left where it stands, and the one behind it is served
+        if: ExchangeCheck\plain\letter(canonical asker) != 0 || ExchangeCheck\turn\one(asker) != -1 || ThreadMail\item_queue_to_size_t\count(asker Post\lane\inbox) != 1U
+            return: 22
+        if: ExchangeCheck\ask\posted(asker worker "add" "to" 1 ExchangeCheck\waiting\two(asker)) != 0 || ExchangeCheck\turn\one(worker) != 0 || ExchangeCheck\turn\one(asker) != 0
+            return: 23
+        if: ExchangeCheck\place\held(asker "count") != counted + 1 || arena\waits != 0 || ThreadMail\item_queue_to_size_t\count(asker Post\lane\inbox) != 1U
+            return: 24
+        # a Thread that ends with two calls in its box answers both
+        if: ExchangeCheck\ask\posted(asker worker "add" "to" 1 ExchangeCheck\waiting\two(asker)) != 0 || ExchangeCheck\ask\posted(asker worker "add" "to" 1 ExchangeCheck\waiting\two(asker)) != 0
+            return: 25
+        Exchange\item_end\turned(worker 2)
+        if: ThreadMail\item_queue_to_size_t\count(worker Post\lane\inbox) != 0U || ExchangeCheck\turn\one(asker) != 0 || ExchangeCheck\turn\one(asker) != 0
+            return: 26
+        if: arena\waits != 0 || ExchangeCheck\place\held(asker "count") != counted + 1
+            return: 27
+        # the time of a wait runs out while its reply, which came before, lies in the box behind two others: the letters that stood there go first, and its `unanswered:` is not called (it would count one more)
+        counted := ExchangeCheck\place\held(asker "count")
+        if: ExchangeCheck\ask\posted(asker worker "add" "to" 1 ExchangeCheck\waiting\two(asker)) != 0 || ExchangeCheck\ask\posted(asker worker "add" "to" 1 ExchangeCheck\waiting\two(asker)) != 0
+            return: 30
+        if: ExchangeCheck\ask\posted(asker worker "add" "to" 1 ExchangeCheck\waiting\two(asker)) != 0
+            return: 31
+        if: ExchangeCheck\turn\one(worker) != 0 || ExchangeCheck\turn\one(worker) != 0 || ExchangeCheck\turn\one(worker) != 0
+            return: 32
+        last :@ExchangeWait (cast: (@ExchangeWait) arena\waits)
+        ExchangeCheck\overdue\made(asker last)
+        if: ExchangeCheck\turn\one(asker) != 0 || ExchangeCheck\turn\one(asker) != 0 || ExchangeCheck\turn\one(asker) != 0
+            return: 33
+        if: arena\waits != 0 || ExchangeCheck\place\held(asker "count") != counted + 3
+            return: 34
+        # with no reply there it is called, once, and the wait stays for the late one
+        if: ExchangeCheck\ask\posted(asker worker "add" "to" 1 ExchangeCheck\waiting\two(asker)) != 0
+            return: 35
+        last := (cast: (@ExchangeWait) arena\waits)
+        ExchangeCheck\overdue\made(asker last)
+        while: ExchangeCheck\place\held(asker "count") = counted + 3 && counted < 1000
+            if: ExchangeCheck\turn\one(asker) < -1
+                return: 36
+            waited := waited + 1
+            if: waited > 9
+                return: 37
+        if: arena\waits = 0 || ExchangeCheck\place\held(asker "count") != counted + 4 || ExchangeCheck\turn\one(asker) != -1
+            return: 38
+        if: ExchangeCheck\turn\one(worker) != 0 || ExchangeCheck\turn\one(asker) != 0 || arena\waits != 0 || ExchangeCheck\place\held(asker "count") != counted + 5
+            return: 39
+        Platform\text\line("exchange: PASS")
+        return: 0
+end: ExchangeCheck

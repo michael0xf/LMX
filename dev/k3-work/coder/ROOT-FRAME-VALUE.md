@@ -16,3 +16,15 @@ After the author's words (LMX_blog/2026-12-24-graph-is-as-written-results-in-the
 - How does the interpreter read a pointer place that still stands as written: from the initializer, by the same rule?
 - What does the copier (graph_transfer.lm2) do with a cell that holds a written path, and with a cell that holds a record of a Structure's address?
 - Is there a reader today that asks for the cell's record where the declaration still stands?
+
+## fable_pc read it (24 December): the shape is taken; three changes and two notes
+
+Taken: one rule for compiled code and the interpreter: the own place of a pointer declaration is filled at the head, once per activation, from the cell (as written: the written initializer's value; a record after an explicit store: its value); the store writes a record; the copier copies cells as written; a written path is resolved in the graph of the reading Thread, in the copied part to its own Structure, otherwise refused by words.
+
+1. **The place holds the Structure's ADDRESS in both branches**, by the place's TYPE (a signature of the graph). «As written» = the Structure the path names, reached by the owner's path of share 1; not `&l_…sum` (machine code). Today's C is not the aim.
+2. **The call goes by the row in both branches** («граф ты даже не знаешь какрй будет runtime»; another unit, an interpreted text or a letter may store). A direct call for the written branch may come later with a measure, the check of the cell's kind staying.
+3. **The explicit read meets both kinds, by the SAME method as the fill at the head**: `\sumPtr`, `D\x` in a value position gives the record's value, or the value of the written initializer where kernel operators suffice; an initializer that needs a method to run is not executed by a path («An explicit path reads the selected field … without executing it»). One method, two callers: the head of the method and the explicit read.
+
+Notes: (a) the two cases of «what the copy changes» are to be written (target inside the copied part; outside: refused by words). (b) The initializer's evaluation is the grouper's; names of Structures in it are reference atoms of the clean graph (the kernel has none yet: a spelled atom looked up again); native code leans on no run-time lookup, the owner's path is fixed at translation.
+
+ORDER: Opus's count (the acceptance with `owed` and `aimed` off), then this, then the two steps leave the builder.

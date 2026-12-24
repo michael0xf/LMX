@@ -60,3 +60,5 @@ module stays in lmx-dev/libraries/numbers and the build takes it when the unit r
 recipe's fact; a program without the library at hand is refused 15 or 11 with the method's name, never a C error. If fable_pc's page
 (NUMBERS-LIBRARY-20261223.md) leaves open how the tool finds the folder, one letter to fable_pc.
 Facts: dev/k3-work/mac-finder/LIBRARY-INCLUDE.md.
+
+include rule (1) shared (da578049a, include/). Next (2): rows of decimal from lmx-dev/libraries/numbers, the module writing its include inside `Decimal:`.

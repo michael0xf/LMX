@@ -64,3 +64,5 @@ What (b) becomes (Opus): the graph's cell holds the reference to the method's St
 2. Then a path into `model` from ANOTHER group is written as plain C (`Holder->model->a`, the method takes no `lm0_graph`): the unit is no longer seen as one whose path goes through the graph (`state\flat`), so the pointer walk is not asked. TinyCC refuses.
 3. A call `Holder\own()` where `own` reads `model\a`: «a cast TYPE that is not one system TYPE name … at the name cast» (the input's default written from the record).
 Probes: scratchpad var.sh (variants: own without model, own reading model, with the call).
+
+- Tried (2), 24 December 04:17: the guard and the walk taking the Structure from the graph's root does not change variant (a) with the builder's record on — the path is still plain C, so it does not reach the guard (walk.lm2:13446, `state\flat != 0 && length(holder) > 2U && …\pointer`) or the guard answers 0 for another reason; not yet seen which. finder: `state\flat` is set only at unit.lm2:39; who needs the graph is noted by `state_reading_to_int\note`. Use only accepted tools `/tmp/k3-coder-fast-j*` for generation 1.

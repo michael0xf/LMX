@@ -1014,10 +1014,14 @@ immutable:
                         Static\arena_code_operand_result_to_int\exact(arena code left result)
                     else:
                         # the TYPE of the operation is the one question's answer, as the walk asks it (Operations typed)
-                        asked :OperationAnswer
-                        if: Operations\arena_name_kind_use_left_right_answer_to_int\typed(arena sign\name sign\kind 2 left\type 0 @asked) != 0
-                            return: Static\outcomes\open
+                        asked :@OperationAnswer (cast: (@OperationAnswer) Memory\count_size\allocate(1U sizeof(OperationAnswer)))
+                        if: asked = 0
+                            return: Static\outcomes\unheld
+                        asked_refused :int Operations\arena_name_kind_use_left_right_answer_to_int\typed(arena sign\name sign\kind 2 left\type 0 asked)
                         result\type := asked\result
+                        Memory\address\free(asked)
+                        if: asked_refused != 0
+                            return: Static\outcomes\open
                         Static\arena_code_operand_result_to_int\wrapped(arena code left result)
                 else:
                     if: left\type = 0 && right\type = 0
@@ -1032,10 +1036,14 @@ immutable:
                             return: Static\outcomes\unheld
                         # the TYPE of the operation (an int for a comparison and a logical sign, the promoted left side for a shift, else the usual arithmetic conversions) is the one
                         # question's answer (Operations typed)
-                        told :OperationAnswer
-                        if: Operations\arena_name_kind_use_left_right_answer_to_int\typed(arena sign\name sign\kind 1 left\type right\type @told) != 0
+                        both :@OperationAnswer (cast: (@OperationAnswer) Memory\count_size\allocate(1U sizeof(OperationAnswer)))
+                        if: both = 0
+                            return: Static\outcomes\unheld
+                        both_refused :int Operations\arena_name_kind_use_left_right_answer_to_int\typed(arena sign\name sign\kind 1 left\type right\type both)
+                        result\type := both\result
+                        Memory\address\free(both)
+                        if: both_refused != 0
                             return: Static\outcomes\open
-                        result\type := told\result
                         Static\arena_code_left_right_result_to_int\wrapped(arena code left right result)
                 if: result\state = Static\states\undefined
                     return: Static\outcomes\undefined

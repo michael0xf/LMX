@@ -192,6 +192,10 @@ cancelling recipient work or discarding late answers». 15.11.1: the wait has «
 What an open wait costs: NOTHING HOLDS FOR IT. I had written that it keeps its Thread; it does not: `success`, `running` and the return of the root ask no wait. The program that wants to stay till all is answered says so itself (`if: arena\waits != 0` and `sys.endturn()` in the cases). post_open_wait: three Threads asked, none has answered, the program returns, exit 0.
 A letter that comes after the wait is gone changes nothing (`reply run`: «a reply to a wait that is gone»), and one for a Thread that has ended goes to nobody. An answer that must not act any more is a line of the program in the answer's own method.
 WHAT WAS WRONG, found on the way by `leaks` (dev/k3-work/texts/leaks.sh): (1) a Thread that ended with an open wait never gave it back, with its asks and their arenas: `ended` does now. (2) EVERY call by a letter whose method names a field lost 1024 bytes: `forget_scopes` of the walk gave back all but `scope_table`. After both: 0 bytes lost in the cases of the letters.
+`leaks` SEES ONLY WHAT NOBODY POINTS AT, so the bytes were counted too (macOS, `malloc_zone_statistics`, cases/self_letters.lm2 and many_letters.lm2). A MADE THREAD that writes to itself, 250 to 1500 letters: before 120.54 to 121.86 MB, 1 KB a letter; after 120.30 to 120.33, flat. THE ROOT still grows, before and after alike: about 10 KB a letter, the
+arena of every reply and of every answer's call, for the root does not collect at its boundary yet (finding 3a, it waits for speed's cheap collection). The peak of the resident set is no measure for this on a Mac short of memory: it stops growing when the system compresses pages.
+A letter costs some 7 ms of the processor: 83 of 100 samples of the made Thread stand in the collection after its turn, `arena_set_value place` first.
+The case that keeps it: tests/memory_returned.lm2, 5 s; red without either mend.
 
 ## `post:` in the interpreter (24 December): the case post_interpreted
 

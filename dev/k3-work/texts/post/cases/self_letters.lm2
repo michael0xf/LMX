@@ -1,0 +1,64 @@
+include: "<malloc/malloc.h>"
+SelfWorker:
+    me :@ 0
+    maker :@ 0
+    done :int 0
+    start:
+        own :@
+        from :@
+        now:
+            SelfWorker\me := own
+            SelfWorker\maker := from
+            SelfWorker\next\step()
+    next:
+        step:
+            who :@ SelfWorker\me
+            post:
+                ask:
+                    who\add\one(SelfWorker\done)
+                answer:
+                    SelfWorker\take\accept
+    add:
+        x :int
+        return: int
+        one:
+            return: x + 1
+    take:
+        value :int
+        accept:
+            SelfWorker\done := value
+            if: value % 250 = 0
+                up :@ SelfWorker\maker
+                post:
+                    ask:
+                        up\SelfSeen\tell\came(value)
+            if: value < 1500
+                SelfWorker\next\step()
+SelfSeen:
+    steps :int 0
+    tell:
+        value :int
+        came:
+            SelfSeen\steps := value
+SelfLetters:
+    import: @layout
+    turns :int 0
+    said :int 0
+    return: int
+    turn:
+        SelfLetters\turns := SelfLetters\turns + 1
+        if: SelfLetters\turns = 1
+            worker :@KernelLmx sys.thread(@SelfWorker)
+            post:
+                ask:
+                    worker\start\now(worker, Thread\ref_lmx\current())
+        if: SelfSeen\steps != SelfLetters\said
+            SelfLetters\said := SelfSeen\steps
+            used :@long (cast: (@long) Memory\count_size\allocate(128U sizeof(long)))
+            c.malloc_zone_statistics(c.NULL (cast: (@) used))
+            c.printf("%d letters: %d blocks, %ld bytes\n" SelfLetters\said ((cast: (@int) used))[0] used[1])
+            Memory\address\free(used)
+        if: SelfLetters\said < 1500
+            sys.endturn()
+        return: 0
+end: SelfLetters

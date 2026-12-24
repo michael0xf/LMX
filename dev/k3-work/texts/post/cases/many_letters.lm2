@@ -1,0 +1,62 @@
+include: "<malloc/malloc.h>"
+ManyWorker:
+    kept :int 0
+    add:
+        x :int
+        return: int
+        one:
+            ManyWorker\kept := ManyWorker\kept + 1
+            return: x + ManyWorker\kept - ManyWorker\kept
+ManySeen:
+    calls :int 0
+    take:
+        value :int
+        accept:
+            ManySeen\calls := ManySeen\calls + value
+PostManyLetters:
+    import: @layout
+    asked :int 0
+    a :@ 0
+    b :@ 0
+    c :@ 0
+    d :@ 0
+    return: int
+    turn:
+        if: PostManyLetters\asked = 0
+            PostManyLetters\a := sys.thread(@ManyWorker)
+            PostManyLetters\b := sys.thread(@ManyWorker)
+            PostManyLetters\c := sys.thread(@ManyWorker)
+            PostManyLetters\d := sys.thread(@ManyWorker)
+        if: ManySeen\calls = PostManyLetters\asked
+            if: PostManyLetters\asked % 400 = 0
+                PostManyLetters\memory\peak()
+            if: PostManyLetters\asked = 6000
+                return: 0
+            PostManyLetters\four\asked(PostManyLetters\a)
+            PostManyLetters\four\asked(PostManyLetters\b)
+            PostManyLetters\four\asked(PostManyLetters\c)
+            PostManyLetters\four\asked(PostManyLetters\d)
+        sys.endturn()
+        return: 0
+    four:
+        t :@
+        return: int
+        asked:
+            post:
+                ask:
+                    t\add\one(1)
+                answer:
+                    ManySeen\take\accept
+            PostManyLetters\asked := PostManyLetters\asked + 1
+            return: 0
+    memory:
+        return: long
+        # the greatest resident set so far: ru_maxrss, the fifth long of struct rusage on Linux (KiB) and on macOS (bytes)
+        peak:
+            used :@long (cast: (@long) Memory\count_size\allocate(128U sizeof(long)))
+            c.malloc_zone_statistics(c.NULL (cast: (@) used))
+            c.printf("%d letters: %d blocks, %ld bytes\n" PostManyLetters\asked ((cast: (@int) used))[0] used[1])
+            most :long used[1]
+            Memory\address\free(used)
+            return: most
+end: PostManyLetters

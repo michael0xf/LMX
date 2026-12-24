@@ -11720,6 +11720,25 @@ immutable:
                     taken_word :@KernelLmx Walk\state_auto_word_to_ref_lmx\spelled(state name)
                     if: taken_word != name && Records\value\type_of((cast: (@byte) taken_word)) != Types\arena_to_ref_lmx\meta(arena)
                         return: taken_word
+                    # T bound to a pointer to a Structure of the source: C holds it as `@KernelLmx`, as many stars as the TYPE has; the description stays what a field is read by
+                    if: taken_word != name
+                        pointed :@KernelLmx taken_word
+                        depth :size_t 0U
+                        while: pointed != 0 && Walk\arena_type_to_int\pointer(arena pointed) != 0
+                            pointed := Walk\arena_type_to_ref_lmx\target(arena pointed)
+                            depth := depth + 1U
+                        if: depth != 0U && pointed != 0 && (cast: (@KernelTypeFields) pointed\storage)\family = Types\arena_to_ref_lmx\structure(arena)
+                            held_word :@LowerText LowerOut\to_ref_text\new()
+                            if: held_word = 0
+                                return: name
+                            put_stars :size_t 0U
+                            while: put_stars < depth
+                                LowerOut\text_char_to_int\put(held_word '@')
+                                put_stars := put_stars + 1U
+                            LowerOut\text_word_to_int\add(held_word "KernelLmx")
+                            header_word :@KernelLmx Names\arena_bytes_count\intern(arena held_word\bytes held_word\used)
+                            LowerOut\text_to_int\release(held_word)
+                            return: header_word
                 chars :@char (cast: (@char) name\storage)
                 ats :size_t 0U
                 while: ats < length(name) && chars[ats] = '@'

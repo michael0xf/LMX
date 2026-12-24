@@ -175,3 +175,26 @@ whether they are in the sealed chain.
 `immutable:` and four not» of 23 December no longer holds: every kernel name of the root is under the word. Only
 `tls` holds places with a value, and a program that writes `tls\lmx_stack_low` is refused at translation, exit 11,
 «the place is immutable». No kernel name has a place a program can write; the sealing rests on the rule.
+
+## Sealing changes where the bytes lie, not what the graph is (24 Dec; a correction of mine; D; nothing run)
+
+speed's fact: the Writer does not nest whatever a cell holds. It decides by `parent` (writer.lm2 ~:247: a Structure
+whose parent is not the list being written is written as a mention; ~:662-700: a path climbs `parent` to the root
+and fails where it does not reach it). That is the design of SHARED-REFERENCES, and I had forgotten it when I told
+speed «`parent` of a kernel Structure is the kernel's root» and «toLmx gives today's bytes» in one breath: with the
+kernel's cells under another root, `sys.toLmx` would mention them and find no paths.
+**Withdrawn, mine:** the second root as a part of the sealing. **The sealing is a matter of memory:** it changes in
+which chain the bytes of the kernel's items lie, and nothing that a program or a tool can see. So in this step:
+- ONE root, as today. Its record and its list of cells are mutable (the program's cells are added to it); the
+  kernel's items are sealed; `parent` of a kernel cell is that one root, as today.
+- No change in the Writer. A place in it that knows «the kernel's root» would be a rule for one kind of place in a
+  general tool, built for scaffolding.
+- The rule of sealing holds: the root's list points at sealed items (mutable to sealed); a sealed item's `parent`
+  points at the root, which lives as long as its Thread and is held by the arena, so it is never the only
+  reference; nothing sealed is written after it is built.
+- No record of a kernel root, so nothing new for the collector to mark.
+**The second root is slice 5 of this page, a slice of its own,** with its own decisions: `parent` of the kernel's
+Structures, where a walk up from a kernel method stops, and what `sys.toLmx` of a program prints. On the last the
+author has spoken (22 December, on a text that prints only a part: «а почему он еще википедию не печатает? Для
+какой цели ему печатать еще и то что уже напечатано????»): the kernel's text is printed already, so a program's text
+would name the kernel's Structures and not print them. That is for the page of slice 5, not for now.

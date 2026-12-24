@@ -1,0 +1,333 @@
+case	entry	cause	words
+walk_random_s1_negative_control	WalkRandomCheck1\run	a call of what is not one method (other or no name)	a call of what is not one method of the program is not interpreted yet
+parser_service	ParserServiceCheck\run	a place of a TYPE not named in the message	a place of this TYPE is not interpreted yet
+walk_random_s2_negative_control	WalkRandomCheck2\run	a call of what is not one method (other or no name)	a call of what is not one method of the program is not interpreted yet
+walk_random_s3_negative_control	WalkRandomCheck3\run	a call of what is not one method (other or no name)	a call of what is not one method of the program is not interpreted yet
+walk_random_c1_negative_control	WalkRandomCheck11\run	a call of what is not one method (other or no name)	a call of what is not one method of the program is not interpreted yet
+walk_random_c2_negative_control	WalkRandomCheck12\run	a call of what is not one method (other or no name)	a call of what is not one method of the program is not interpreted yet
+walk_random_c3_negative_control	WalkRandomCheck13\run	a call of what is not one method (other or no name)	a call of what is not one method of the program is not interpreted yet
+walk_random_s1_branch_control	WalkRandomCheck1\run	a call of what is not one method (other or no name)	a call of what is not one method of the program is not interpreted yet
+walk_random_s2_branch_control	WalkRandomCheck2\run	a call of what is not one method (other or no name)	a call of what is not one method of the program is not interpreted yet
+walk_random_s3_branch_control	WalkRandomCheck3\run	a call of what is not one method (other or no name)	a call of what is not one method of the program is not interpreted yet
+walk_random_c1_branch_control	WalkRandomCheck11\run	a call of what is not one method (other or no name)	a call of what is not one method of the program is not interpreted yet
+walk_random_c2_branch_control	WalkRandomCheck12\run	a call of what is not one method (other or no name)	a call of what is not one method of the program is not interpreted yet
+walk_random_c3_branch_control	WalkRandomCheck13\run	a call of what is not one method (other or no name)	a call of what is not one method of the program is not interpreted yet
+float_printer	FloatPrinterCheck\all\run	a call of a C library function (c.*)	a call of what is not one method of the program is not interpreted yet: c.memcpy (also: c.memset)
+zeroed_object	ZeroedObjectCheck\check\run	a place of a C type (c.decContext, c.pthread_mutex_t)	a place of this TYPE is not interpreted yet: c.pthread_mutex_t
+parser_random	ParserRandomCheck\run	a call of a sys.* operation (sys.alignof, sys.fromLmx, ...)	a call of what is not one method of the program is not interpreted yet: sys.fromLmx (also: GraphDump\arena_structure\print, sys.toLmx)
+pointer_deref_field	PointerDerefField\run	a call of what is not one method (other or no name)	a call of what is not one method of the program is not interpreted yet
+interpreter_check	InterpreterCheck\run	an address of a method needs machine code of the running program	 the running program holds no machine code of a method whose address is taken as `@`: serve 
+walk_v3_p1_explicit	WalkV3P1Explicit\run	a call of what is not one method (other or no name)	a call of what is not one method of the program is not interpreted yet
+walk_v3_p1_explicit_negative_control	WalkV3P1ExplicitControl\run	a call of what is not one method (other or no name)	a call of what is not one method of the program is not interpreted yet
+signed_numbers	SignedNumbersCheck\check\run	a value that is no number (a string, a record, a pointer)	a value that is no number is not interpreted yet
+collision_assertions	CollisionAssertions\run	a call of a method of the program by a path (Structure\method), not followed	a call of what is not one method of the program is not interpreted yet: DefinitionCollisionCheck\run (also: L1EmitFnCheck\run)
+returned_value	ReturnedValueCheck\check\run	an address of a form not interpreted	an address of this form is not interpreted yet
+losses_return_expression	LossesReturnExpression\run	an address of a form not interpreted	an address of this form is not interpreted yet
+losses_return_local_array	LossesReturnLocalArray\run	a pointer place takes a pointer of another TYPE	a pointer place takes a pointer of its TYPE or 0
+platform_file	PlatformFileCheck\run	a call of a method of the program by a path (Structure\method), not followed	a call of what is not one method of the program is not interpreted yet: TestFile\root_path_out_count\read
+interpreter_random_s1	InterpreterRandomCheck\run	a call of what is not one method (other or no name)	a call of what is not one method of the program is not interpreted yet
+interpreter_random_s2	InterpreterRandomCheck2\run	a call of what is not one method (other or no name)	a call of what is not one method of the program is not interpreted yet
+interpreter_random_s3	InterpreterRandomCheck3\run	a call of what is not one method (other or no name)	a call of what is not one method of the program is not interpreted yet
+signs_table	SignsTable\run	a call of what is not one method (other or no name)	a call of what is not one method of the program is not interpreted yet
+array_of_model_pointers	ArrayOfModelPointers\run	a path whose Structure is not found in the graph	a path whose Structure is not found is not interpreted yet
+writer_marks	WriterMarksCheck\run	a call of a C library function (c.*)	a call of what is not one method of the program is not interpreted yet: c.fprintf
+family_types	TypesFamilyVL\run	a conditional whose other branch has no TYPE to be told	a conditional whose other branch has no TYPE that is told without evaluating it is not interpreted yet
+family_types_control	TypesFamilyVL\run	a call of a Platform function (Platform.*)	a call of what is not one method of the program is not interpreted yet: Platform.text_code\line
+pointer_part	PointerPart\run	a call of a C library function (c.*)	a call of what is not one method of the program is not interpreted yet: c.strcmp
+places_context	PlacesContextCheck\run	a name that no place of the method has	a name that no place of the method has is not interpreted yet
+int_family	IntFamily\run	a conditional whose other branch has no TYPE to be told	a conditional whose other branch has no TYPE that is told without evaluating it is not interpreted yet
+int_control	IntFamily\run	a call of a Platform function (Platform.*)	a call of what is not one method of the program is not interpreted yet: Platform.text_code\line
+pointer_control	PointerFamily\run	a call of a Platform function (Platform.*)	a call of what is not one method of the program is not interpreted yet: Platform.text_code\line
+double_family	DoubleFamily\run	a conditional whose other branch has no TYPE to be told	a conditional whose other branch has no TYPE that is told without evaluating it is not interpreted yet
+double_control	DoubleFamily\run	a call of a Platform function (Platform.*)	a call of what is not one method of the program is not interpreted yet: Platform.text_code\line
+int_pow	Cell\run	a call of a Platform function (Platform.*)	a call of what is not one method of the program is not interpreted yet: Platform.text_code\line
+element_list	ElementList\run	a value that is no number (a string, a record, a pointer)	a value that is no number is not interpreted yet
+join_index	JoinIndexCheck\run	a call of a C library function (c.*)	a call of what is not one method of the program is not interpreted yet: c.snprintf
+index_paths	IndexPaths\run	a path through a pointer to no Structure	a path through a pointer to no Structure is not interpreted yet
+array_assign	ArrayAssign\run	a value that is no Array where an Array is wanted	a value that is no Array where an Array is wanted is not interpreted yet
+arrays_family	ArrayFamily\run	a value that is no Array where an Array is wanted	a value that is no Array where an Array is wanted is not interpreted yet
+arrays_control	ArrayFamily\run	a call of a Platform function (Platform.*)	a call of what is not one method of the program is not interpreted yet: Platform.text_code\line
+arrays_growth_int_m07	Cell\run	a call of a Platform function (Platform.*)	a call of what is not one method of the program is not interpreted yet: Platform.text_code\line
+arrays_growth_pointer_m14	Cell\run	a call of a Platform function (Platform.*)	a call of what is not one method of the program is not interpreted yet: Platform.text_code\line
+mail	MailCheck\run	an address of a method needs machine code of the running program	 the running program holds no machine code of a method whose address is taken as `@`: run 
+arrays_growth_structure_m20	Cell\run	a call of a Platform function (Platform.*)	a call of what is not one method of the program is not interpreted yet: Platform.text_code\line
+prototype_result	PrototypeResult\run	a call of a method of the program by a path (Structure\method), not followed	a call of what is not one method of the program is not interpreted yet: PrototypeResult\atomics\run
+thread_stack	ThreadStackCheck\run	an address of a method needs machine code of the running program	 the running program holds no machine code of a method whose address is taken as `@`: begin 
+service_text	ServiceTextCheck\run	a place of a TYPE not named in the message	a place of this TYPE is not interpreted yet
+control_calls_control	ControlCalls\run	a call of a Platform function (Platform.*)	a call of what is not one method of the program is not interpreted yet: Platform.text_code\line
+control_calls_c23	ControlCalls\run	a call of a Platform function (Platform.*)	a call of what is not one method of the program is not interpreted yet: Platform.text_code\line
+control_calls_c24	ControlCalls\run	a call of a Platform function (Platform.*)	a call of what is not one method of the program is not interpreted yet: Platform.text_code\line
+context_input	ContextInput\run	a write to what is no place of an activation	a write to what is no place of an activation is not interpreted yet
+implicit_declaration	ImplicitDeclaration\run	a call of a C library function (c.*)	a call of what is not one method of the program is not interpreted yet: c.lmx_undeclared_probe
+cast_places	CastPlaces\run	a pointer place takes a pointer of another TYPE	a pointer place takes a pointer of its TYPE or 0
+lexical_path	LexicalPath\run	a method that ends without return	a method that ends without return: is not interpreted yet
+choose_type	ChooseType\run	a value that is no number (a string, a record, a pointer)	a value that is no number is not interpreted yet
+ownership	OwnershipCheck\run	an address of a method needs machine code of the running program	 the running program holds no machine code of a method whose address is taken as `@`: run 
+end_without_value	EndWithoutValue\run	a method that ends without return	a method that ends without return: is not interpreted yet
+group_structure	GroupStructure\run	a write to what is no place of an activation	a write to what is no place of an activation is not interpreted yet
+type_of_name	TypeOfName\run	a place of a plain TYPE (int, double) named where the method has no such place	a place of this TYPE is not interpreted yet: double
+number_to_pointer	NumberToPointer\run	a pointer place takes a pointer of another TYPE	a pointer place takes a pointer of its TYPE or 0
+lmx_places	LmxPlaces\run	a place of another pointer TYPE (@T, @@, @longlong, @Thread, ...)	a place of this TYPE is not interpreted yet: @@
+name_identity	NameIdentityCheck\run	a call of what is not one method (other or no name)	a call of what is not one method of the program is not interpreted yet
+group_pointer	GroupPointer\run	a group of several expressions with no one value	a group of several expressions has no one value
+throws_propagate	ThrowsPropagate\run	a conditional whose other branch has no TYPE to be told	a conditional whose other branch has no TYPE that is told without evaluating it is not interpreted yet
+throws_propagate_control	ThrowsPropagateControl\run	a conditional whose other branch has no TYPE to be told	a conditional whose other branch has no TYPE that is told without evaluating it is not interpreted yet
+context_type_block	ContextTypeBlock\run	a name that no place of the method has	a name that no place of the method has is not interpreted yet
+unset_then_written	UnsetThenWritten\run	a read of a place that holds no value	a read of a place that holds no value
+group_occurrence	GroupOccurrence\run	a group of several expressions with no one value	a group of several expressions has no one value
+group_occurrence_written	GroupOccurrenceWritten\run	a group of several expressions with no one value	a group of several expressions has no one value
+fold_quotient	FoldQuotient\run	an operation with no value	an operation with no value
+long_numerals	LongNumerals\run	a value that is no number (a string, a record, a pointer)	a value that is no number is not interpreted yet
+callback	CallbackCheck\check\run	an address of a method needs machine code of the running program	 the running program holds no machine code of a method whose address is taken as `@`: run 
+c_type_result	CTypeResult\run	a method whose group describes no integer result	a method whose group describes no integer result is not interpreted yet
+call_result	CallResult\run	a method whose group describes no integer result	a method whose group describes no integer result is not interpreted yet
+call_result_more	CallResultMore\run	a method whose group describes no integer result	a method whose group describes no integer result is not interpreted yet
+context_type	ContextType\run	a method whose group describes no integer result	a method whose group describes no integer result is not interpreted yet
+array_input	ArrayInput\run	a place of a TYPE not named in the message	a place of this TYPE is not interpreted yet
+group_arrays	GroupArrays\run	a write into a place of a TYPE not interpreted	a write into a place of this TYPE is not interpreted yet
+group_arrays_mixed	GroupArraysMixed\run	a write into a place of a TYPE not interpreted	a write into a place of this TYPE is not interpreted yet
+test_in_code	CheckInCode\run	a call of what is not one method (other or no name)	a call of what is not one method of the program is not interpreted yet
+refused_test_in_code	CheckInCodeZero\run	a call of what is not one method (other or no name)	a call of what is not one method of the program is not interpreted yet
+array_run_length_short	ArrayRunLengthShort\run	a failure that no caller handles left the method	a failure that no caller handles left the method that was started
+array_shape_parted	ArrayShapeParted\run	an assignment between Arrays of different TYPEs	an assignment between Arrays of several axes of different TYPEs is not interpreted yet
+group_run_length	GroupRunLength\run	a write into a place of a TYPE not interpreted	a write into a place of this TYPE is not interpreted yet
+thread	ThreadCheck\run	a place of a plain TYPE (int, double) named where the method has no such place	a place of this TYPE is not interpreted yet: int
+array_other_type	ArrayOtherType\run	an assignment between Arrays of different TYPEs	an assignment between Arrays of different TYPEs is not interpreted yet
+running	RunningCheck\run	an address of a method needs machine code of the running program	 the running program holds no machine code of a method whose address is taken as `@`: owner_read 
+executor	ExecutorCheck\R0	a place of a plain TYPE (int, double) named where the method has no such place	a place of this TYPE is not interpreted yet: int
+turn_lent	TurnLentCheck\run	a place of a TYPE not named in the message	a place of this TYPE is not interpreted yet
+translate_asked	TranslateAsked\run	a read of a place that holds no value	a read of a place that holds no value
+array_longlong_from_long	ArrayLonglongFromLong\run	an assignment between Arrays of different TYPEs	an assignment between Arrays of different TYPEs is not interpreted yet
+group_pointer_takes_array	GroupPointerTakesArray\run	a pointer place takes a pointer of another TYPE	a pointer place takes a pointer of its TYPE or 0
+refused_pointer_long	RefusedPointerLong\run	a place of another pointer TYPE (@T, @@, @longlong, @Thread, ...)	a place of this TYPE is not interpreted yet: @longlong
+turn_lent_root	TurnLentRoot\run	a place of a plain TYPE (int, double) named where the method has no such place	a place of this TYPE is not interpreted yet: X
+watchdog_past	WatchdogCheck\past\run	a place of TYPE @ (an untyped pointer)	a place of this TYPE is not interpreted yet: @
+choose_operation	ChooseOperation\run	a call of a name that is no method (a pointer, a local or a choice)	a call of what is not one method of the program is not interpreted yet: choose
+refused_choose_operation	RefusedChooseOperation\run	a call of a name that is no method (a pointer, a local or a choice)	a call of what is not one method of the program is not interpreted yet: choose
+refused_automatic_operation	RefusedAutomaticOperation\run	a method whose group describes no integer result	a method whose group describes no integer result is not interpreted yet
+in_08_2d_flat_six	InTwoDFlatSix\run	an index of a form not interpreted	an index of this form is not interpreted yet
+in_15_open_2d_from_six	InOpenSix\run	an index of a form not interpreted	an index of this form is not interpreted yet
+watchdog_deferred	WatchdogCheck\deferred\run	a place of TYPE @ (an untyped pointer)	a place of this TYPE is not interpreted yet: @
+decimal_sum	NumbersDecimalSum\check\run	a place of a C type (c.decContext, c.pthread_mutex_t)	a place of this TYPE is not interpreted yet: c.decContext
+array_list_self	ArrayListSelf\run	a list of lists as the value of an Array	a list of lists as the value of an Array is not interpreted yet
+sljit_int	SljitInt\run	a read of a place that holds no value	a read of a place that holds no value
+nested_whole	NestedWhole\run	a path that names a group or an Array, not one value	a path that names no one value is not interpreted yet
+platforms_asked	PlatformsAsked\run	a read of a place that holds no value	a read of a place that holds no value
+executor_mail	ExecutorMailCheck\run	a place of a TYPE not named in the message	a place of this TYPE is not interpreted yet
+const_table_call	ConstTableCallCheck\run	a call of a method of the program by a path (Structure\method), not followed	a call of what is not one method of the program is not interpreted yet: PrinterCheck\arena_text\made (also: c.strstr)
+const_table_refused	ConstTableRefusedCheck\run	a call of a method of the program by a path (Structure\method), not followed	a call of what is not one method of the program is not interpreted yet: PrinterCheck\arena_text\made (also: c.strcmp)
+const_table_sum	ConstTableSumCheck\run	a call of a method of the program by a path (Structure\method), not followed	a call of what is not one method of the program is not interpreted yet: PrinterCheck\arena_text\made (also: c.strstr)
+refused_rows_a	RefusedRowsA\run	a read of a place that holds no value	a read of a place that holds no value
+refused_rows_b	RefusedRowsB\run	a read of a place that holds no value	a read of a place that holds no value
+refused_rows_c	RefusedRowsC\run	a read of a place that holds no value	a read of a place that holds no value
+refused_rows_d	RefusedRowsD\run	a read of a place that holds no value	a read of a place that holds no value
+refused_rows_e	RefusedRowsE\run	a read of a place that holds no value	a read of a place that holds no value
+refused_rows_f	RefusedRowsF\run	a read of a place that holds no value	a read of a place that holds no value
+refused_rows_g	RefusedRowsG\run	a read of a place that holds no value	a read of a place that holds no value
+deadline_expiry	RunningCheck\expired	a place of TYPE @ (an untyped pointer)	a place of this TYPE is not interpreted yet: @
+native_row	NativeRowCheck\run	an address of a method needs machine code of the running program	 the running program holds no machine code of a method whose address is taken as `@`: run 
+overflow_declared	LimOverflow\run	a place of a TYPE not named in the message	a place of this TYPE is not interpreted yet
+at_limit_declared	LimAtLimit\run	a place of a TYPE not named in the message	a place of this TYPE is not interpreted yet
+over_limit_declared	LimOverLimit\run	a place of a TYPE not named in the message	a place of this TYPE is not interpreted yet
+c_call_one_actual	CDoorProbe\run	a call of a C library function (c.*)	a call of what is not one method of the program is not interpreted yet: c.labs
+b4_array_input_emitter	B4\run	a call of what is not one method (other or no name)	a call of what is not one method of the program is not interpreted yet
+c4_unit_reader_refused	C4\run	a place of a plain TYPE (int, double) named where the method has no such place	a place of this TYPE is not interpreted yet: int
+conversion_memory	ConversionMemoryCheck\run	a call of what is not one method (other or no name)	a call of what is not one method of the program is not interpreted yet
+orphan_carry	OrphanCarryCheck\run	a place of TYPE @ (an untyped pointer)	a place of this TYPE is not interpreted yet: @
+orphan_print_after_adopt	OrphanPrintAfterAdoptCheck\run	a place of TYPE @ (an untyped pointer)	a place of this TYPE is not interpreted yet: @
+group_fill	GroupFill\run	a write into a place of a TYPE not interpreted	a write into a place of this TYPE is not interpreted yet
+nested_count	NestedCount\run	a path that names a group or an Array, not one value	a path that names no one value is not interpreted yet
+signature_inline	SignatureInline\run	a declared value named before it is computed at the call	a declared value is named before it is computed at the call
+sys_thread	SysThreadCheck\run	a place of TYPE @KernelLmx (a pointer to a graph item)	a place of this TYPE is not interpreted yet: @KernelLmx
+sys_thread_two	SysThreadTwo\run	a place of TYPE @KernelLmx (a pointer to a graph item)	a place of this TYPE is not interpreted yet: @KernelLmx
+native_rows_check	NativeRowsCheck\run	a call of a sys.* operation (sys.alignof, sys.fromLmx, ...)	a call of what is not one method of the program is not interpreted yet: sys.fromLmx
+post_form	PostForm\run	a name that no place of the method has	a name that no place of the method has is not interpreted yet
+array_literal	ArrayLiteral\run	a place of a plain TYPE (int, double) named where the method has no such place	a place of this TYPE is not interpreted yet: int
+signature_literal	SignatureLiteral\run	a place of a plain TYPE (int, double) named where the method has no such place	a place of this TYPE is not interpreted yet: int
+required_supplied	RequiredSupplied\run	a call of what is not one method (other or no name)	a call of what is not one method of the program is not interpreted yet
+required_missing	RequiredMissing\run	a call of what is not one method (other or no name)	a call of what is not one method of the program is not interpreted yet
+exchange_loop	ExchangeLoop\run	a place of a plain TYPE (int, double) named where the method has no such place	a place of this TYPE is not interpreted yet: 0
+refused_no_common_type	RefusedNoCommonType\run	a place of a C type (c.decContext, c.pthread_mutex_t)	a place of this TYPE is not interpreted yet: c.decContext
+two_threads	TwoThreads\turn	a place of TYPE @KernelLmx (a pointer to a graph item)	a place of this TYPE is not interpreted yet: @KernelLmx
+post_refused	PostRefused\run	a place of TYPE @KernelLmx (a pointer to a graph item)	a place of this TYPE is not interpreted yet: @KernelLmx
+sljit_wide	SljitWide\run	a read of a place that holds no value	a read of a place that holds no value
+include_inside	Words\run	a call of a C library function (c.*)	a call of what is not one method of the program is not interpreted yet: c.isdigit
+root_service	RootService\run	a call of what is not one method (other or no name)	a call of what is not one method of the program is not interpreted yet
+own_thread	OwnThread\run	a call of what is not one method (other or no name)	a call of what is not one method of the program is not interpreted yet
+post_named	PostNamed\turn	a place of TYPE @KernelLmx (a pointer to a graph item)	a place of this TYPE is not interpreted yet: @KernelLmx
+dot_call	DotCall\run	a call of a Platform function (Platform.*)	a call of what is not one method of the program is not interpreted yet: Platform.text_code\line (also: Memory.left_right_count\compare)
+native_rows_call	NativeRowsCall\run	a library method whose component is not in the build	the library of this method is not among the components of the build (packages: numbers): Decimal
+dot_own_thread	DotOwnThread\run	a call of another dotted kernel name (Thread.*, Memory.*, ...)	a call of what is not one method of the program is not interpreted yet: Thread.ref_lmx\current
+post_values	PostValues\turn	a place of TYPE @KernelLmx (a pointer to a graph item)	a place of this TYPE is not interpreted yet: @KernelLmx
+post_address_refused	PostAddress\turn	a place of TYPE @KernelLmx (a pointer to a graph item)	a place of this TYPE is not interpreted yet: @KernelLmx
+array_literal_call_loop	ArrayLiteralCallLoop\run	a value that is no number (a string, a record, a pointer)	a value that is no number is not interpreted yet
+book_e067	E067\run	a path that names a group or an Array, not one value	a path that names no one value is not interpreted yet
+book_g023	G023\run	a path that names a group or an Array, not one value	a path that names no one value is not interpreted yet
+root_int_block	RootIntBlock\run	a path that names a group or an Array, not one value	a path that names no one value is not interpreted yet
+dot_import	DotImport\run	a call of what is not one method (other or no name)	a call of what is not one method of the program is not interpreted yet
+root_int_write	RootIntWrite\run	a path that names a group or an Array, not one value	a path that names no one value is not interpreted yet
+post_undelivered	PostUndelivered\turn	a place of TYPE @KernelLmx (a pointer to a graph item)	a place of this TYPE is not interpreted yet: @KernelLmx
+post_result	PostResult\turn	a place of TYPE @KernelLmx (a pointer to a graph item)	a place of this TYPE is not interpreted yet: @KernelLmx
+post_catch	PostCatch\turn	a place of TYPE @KernelLmx (a pointer to a graph item)	a place of this TYPE is not interpreted yet: @KernelLmx
+root_call	SignatureRootCall\run	a call of a name that is no method (a pointer, a local or a choice)	a call of what is not one method of the program is not interpreted yet: sumPtr
+root_call_write	SignatureRootCall\run	a one-step path to a name the graph does not declare	a path of one step to what the graph does not declare is not interpreted yet
+post_graphs	PostGraphs\turn	a place of TYPE @KernelLmx (a pointer to a graph item)	a place of this TYPE is not interpreted yet: @KernelLmx
+book_e085	E085\run	a call of what is not one method (other or no name)	a call of what is not one method of the program is not interpreted yet: sumPtr (also: Platform.text_code\line)
+book_e087	E087\run	a call of a Platform function (Platform.*)	a call of what is not one method of the program is not interpreted yet: Platform.text_code\line
+decimal_signs	DecimalSigns\run	a place of a C type (c.decContext, c.pthread_mutex_t)	a place of this TYPE is not interpreted yet: c.decContext
+decimal_ops	NumbersDecimalOps\run	a place of a C type (c.decContext, c.pthread_mutex_t)	a place of this TYPE is not interpreted yet: c.decContext
+decimal_values	NumbersDecimalValues\run	a place of a C type (c.decContext, c.pthread_mutex_t)	a place of this TYPE is not interpreted yet: c.decContext
+decimal_compare	NumbersDecimalCompare\run	a place of a C type (c.decContext, c.pthread_mutex_t)	a place of this TYPE is not interpreted yet: c.decContext
+power_check	NumbersPowerCheck\run	a value that is no number (a string, a record, a pointer)	a value that is no number is not interpreted yet
+operator_branches	NumbersOperatorBranches\run	a place of a C type (c.decContext, c.pthread_mutex_t)	a place of this TYPE is not interpreted yet: c.decContext
+post_timeout	PostTimeout\turn	a place of TYPE @KernelLmx (a pointer to a graph item)	a place of this TYPE is not interpreted yet: @KernelLmx
+root_kernel_name	RootKernelName\run	a call of what is not one method (other or no name)	a call of what is not one method of the program is not interpreted yet
+decimal_compare_signs	DecimalCompareSigns\run	a place of a C type (c.decContext, c.pthread_mutex_t)	a place of this TYPE is not interpreted yet: c.decContext
+group_return_not_written	GroupReturnNotWritten\run	an assignment of a form not interpreted	an assignment of this form is not interpreted yet
+nil_not_written	NilNotWritten\run	more arguments than the method has inputs	more arguments than the method has inputs
+rows_interpreted	RowsInterpreted\run	a name that no place of the method has	a name that no place of the method has is not interpreted yet
+kw_bare	KwBare\run	a path whose Structure is not found in the graph	a path whose Structure is not found is not interpreted yet
+kw_bare_compound	KwBareCompound\run	a path whose Structure is not found in the graph	a path whose Structure is not found is not interpreted yet
+at_group_input	AtGroupInput\run	a path that names a group or an Array, not one value	a path that names no one value is not interpreted yet
+post_catch_values	PostCatchValues\turn	a place of TYPE @KernelLmx (a pointer to a graph item)	a place of this TYPE is not interpreted yet: @KernelLmx
+model_input	ModelGo\turn	a place of TYPE @KernelLmx (a pointer to a graph item)	a place of this TYPE is not interpreted yet: @KernelLmx
+hex_reader	HexReaderCheck\run	a call of a C library function (c.*)	a call of what is not one method of the program is not interpreted yet: c.memcpy (also: c.strlen, HexReaderCheck\library\differs, c.printf)
+decimal_beside_int	DecimalBesideInt\run	a place of a C type (c.decContext, c.pthread_mutex_t)	a place of this TYPE is not interpreted yet: c.decContext
+choose_kept_type	ChooseKeptType\run	a call of a name that is no method (a pointer, a local or a choice)	a call of what is not one method of the program is not interpreted yet: choose
+literal_typed	LiteralTypedCheck\run	a value that is no number (a string, a record, a pointer)	a value that is no number is not interpreted yet
+l1_platform	L1PlatformCheck\run	a call of a method of the program by a path (Structure\method), not followed	a call of what is not one method of the program is not interpreted yet: L1Platform\path_is_absolute\run (also: L1Platform\replace_file\run)
+piece_call	PieceCall\run	an operator of a sign not interpreted	an operation of this sign is not interpreted yet
+book_example_103	E103\run	a call of what is not one method (other or no name)	a call of what is not one method of the program is not interpreted yet
+type_array_element	TypeArrayElement\run	a call of what is not one method (other or no name)	a call of what is not one method of the program is not interpreted yet
+type_array_formal	TypeArrayFormal\run	a call of what is not one method (other or no name)	a call of what is not one method of the program is not interpreted yet
+l1_unit	L1UnitCheck\run	a call of a method of the program by a path (Structure\method), not followed	a call of what is not one method of the program is not interpreted yet: PrinterCheck\arena_text\made (also: c.strstr, c.strcmp)
+type_word_places	TypeWordPlaces\run	a call of what is not one method (other or no name)	a call of what is not one method of the program is not interpreted yet
+post_actual_fails	PostActualFails\turn	a place of TYPE @KernelLmx (a pointer to a graph item)	a place of this TYPE is not interpreted yet: @KernelLmx
+post_interpreted	PostInterpreted\turn	a place of TYPE @KernelLmx (a pointer to a graph item)	a place of this TYPE is not interpreted yet: @KernelLmx
+root_book_e072	E072\run	a path whose Structure is not found in the graph	a path whose Structure is not found is not interpreted yet
+root_through	RootThrough\run	a path whose Structure is not found in the graph	a path whose Structure is not found is not interpreted yet
+post_open_wait	PostOpenWait\turn	a place of TYPE @KernelLmx (a pointer to a graph item)	a place of this TYPE is not interpreted yet: @KernelLmx
+memory_returned	MemoryReturned\run	a call of a C library function (c.*)	a call of what is not one method of the program is not interpreted yet: c.getrusage
+path_through_root	PathThroughRoot\run	a path whose Structure is not found in the graph	a path whose Structure is not found is not interpreted yet
+root_through_own	RootThroughOwn\run	a path whose Structure is not found in the graph	a path whose Structure is not found is not interpreted yet
+post_several	PostSeveral\turn	a place of TYPE @KernelLmx (a pointer to a graph item)	a place of this TYPE is not interpreted yet: @KernelLmx
+decimal_places	DecimalPlaces\run	a place of a C type (c.decContext, c.pthread_mutex_t)	a place of this TYPE is not interpreted yet: c.decContext
+decimal_place_refused	DecimalPlaceRefused\run	a library method whose component is not in the build	the library of this method is not among the components of the build (packages: numbers): Decimal
+decimal_case_array	DecimalCaseArray\run	a library method whose component is not in the build	the library of this method is not among the components of the build (packages: numbers): Decimal
+post_nine	PostNine\turn	a place of TYPE @KernelLmx (a pointer to a graph item)	a place of this TYPE is not interpreted yet: @KernelLmx
+post_made_inside	PostMadeInside\turn	a place of TYPE @KernelLmx (a pointer to a graph item)	a place of this TYPE is not interpreted yet: @KernelLmx
+type_of_primitive	TypeOfPrimitive\run	a read of a place that holds no value	a read of a place that holds no value
+decimal_from_int	DecimalFromInt\run	a library method whose component is not in the build	the library of this method is not among the components of the build (packages: numbers): Decimal
+decimal_from_double_refused	DecimalFromDoubleRefused\run	a conversion between TYPEs with no row of the table	no row of the conversion table for these TYPEs: decimal
+decimal_written_refused	DecimalWrittenRefused\run	a value that is no number (a string, a record, a pointer)	a value that is no number is not interpreted yet
+thread_names	ThreadNames\run	a place of another pointer TYPE (@T, @@, @longlong, @Thread, ...)	a place of this TYPE is not interpreted yet: @Thread
+decimal_int_sign	DecimalIntSign\run	a library method whose component is not in the build	the library of this method is not among the components of the build (packages: numbers): Decimal
+power_signs	PowerSigns\run	an operator of a sign not interpreted	an operation of this sign on a floating value is not interpreted yet
+root_until_forms	RootUntil\run	a call of what is not one method (other or no name)	a call of what is not one method of the program is not interpreted yet
+root_for_forms	RootFor\run	a call of what is not one method (other or no name)	a call of what is not one method of the program is not interpreted yet
+root_until_none	RootNone\run	a statement of a form not interpreted	a statement of this form is not interpreted yet
+root_until_call	RootCall\run	a statement of a form not interpreted	a statement of this form is not interpreted yet
+bare_thread_path	BareThreadPath\run	a path whose Structure is not found in the graph	a path whose Structure is not found is not interpreted yet
+power_fold	PowerFold\run	an operator of a sign not interpreted	an operation of this sign on a floating value is not interpreted yet
+power_real	PowerReal\run	an operator of a sign not interpreted	an operation of this sign on a floating value is not interpreted yet
+definition_collision_check	DefinitionCollisionCheck\run	a call of a method of the program by a path (Structure\method), not followed	a call of what is not one method of the program is not interpreted yet: PrinterCheck\arena_text\made
+root_until_fence	RootFence\run	a statement of a form not interpreted	a statement of this form is not interpreted yet
+root_until_method	RootLoop\run	a statement of a form not interpreted	a statement of this form is not interpreted yet
+double_pow	Cell\run	an operation with no value	an operation with no value
+control_calls_c04	ControlCalls\run	a statement of a form not interpreted	a statement of this form is not interpreted yet
+control_calls_c20	ControlCalls\run	a statement of a form not interpreted	a statement of this form is not interpreted yet
+control_calls_c21	ControlCalls\run	a statement of a form not interpreted	a statement of this form is not interpreted yet
+decimal_bare_operands	DecimalBareOperands\run	a library method whose component is not in the build	the library of this method is not among the components of the build (packages: numbers): Decimal
+power_exponent_refused	PowerExponentRefused\run	other: no row for this sign and these TYPEs: decimal	no row for this sign and these TYPEs: decimal
+graph_tool_types	GraphToolTypes\check	a call of a C library function (c.*)	a call of what is not one method of the program is not interpreted yet: c.fflush
+type_from_actual	TypeFromActual\run	a method whose group describes no integer result	a method whose group describes no integer result is not interpreted yet
+array_pointer	ArrayPointer\run	a value that is no Array where an Array is wanted	a value that is no Array where an Array is wanted is not interpreted yet
+array_links_copy	ArrayLinksCopy\run	a name that no place of the method has	a name that no place of the method has is not interpreted yet
+iterate_book	IterBookHeader\run	an expression of a form not interpreted	an expression of this form is not interpreted yet
+iterate_twice	IterTwiceHeader\run	an expression of a form not interpreted	an expression of this form is not interpreted yet
+decimal_text	DecimalText\run	a call of a method of the program by a path (Structure\method), not followed	a call of what is not one method of the program is not interpreted yet: Decimal\decimal_to_text\write (also: c.strcmp)
+decimal_field	DecimalField\run	a place of a C type (c.decContext, c.pthread_mutex_t)	a place of this TYPE is not interpreted yet: c.decContext
+type_given_back	TypeGivenBack\run	a method whose group describes no integer result	a method whose group describes no integer result is not interpreted yet
+made_reach	MadeReach\run	a place of TYPE @KernelLmx (a pointer to a graph item)	a place of this TYPE is not interpreted yet: @KernelLmx
+array_pointer_null	ArrayPointerNull\run	a pointer place takes a pointer of another TYPE	a pointer place takes a pointer of its TYPE or 0
+sizeof_pointed	SizeofPointed\run	a value that is no Array where an Array is wanted	a value that is no Array where an Array is wanted is not interpreted yet
+decimal_fold_quantum	FoldQuantum\run	a call of a C library function (c.*)	a call of what is not one method of the program is not interpreted yet: c.printf
+decimal_field_minus	DecimalField\run	a place of a C type (c.decContext, c.pthread_mutex_t)	a place of this TYPE is not interpreted yet: c.decContext
+root_block_length	RootBlockLength\run	a path that names a group or an Array, not one value	a path that names no one value is not interpreted yet
+iterate_named	IterBookNamed\run	an expression of a form not interpreted	an expression of this form is not interpreted yet
+interpreter_pointers	InterpreterPointers\run	a call of a C library function (c.*)	a call of what is not one method of the program is not interpreted yet: c.snprintf
+root_list_call	RootList\run	a value that is no number (a string, a record, a pointer)	a value that is no number is not interpreted yet
+skip_read	SkipRead\run	a call of what is not one method (other or no name)	a call of what is not one method of the program is not interpreted yet
+root_place_formal	RootPlaceFormal\run	a value that is no integer	a value that is no integer is not interpreted yet
+root_place_local	RootPlaceLocal\run	a place of a plain TYPE (int, double) named where the method has no such place	a place of this TYPE is not interpreted yet: Holder
+decimal_local	NumbersDecimalLocal\check\run	a place of a C type (c.decContext, c.pthread_mutex_t)	a place of this TYPE is not interpreted yet: c.decContext
+decimal_input	NumbersDecimalInput\check\run	a place of a C type (c.decContext, c.pthread_mutex_t)	a place of this TYPE is not interpreted yet: c.decContext
+decimal_result	NumbersDecimalResult\check\run	a place of a C type (c.decContext, c.pthread_mutex_t)	a place of this TYPE is not interpreted yet: c.decContext
+decimal_add	NumbersDecimalAdd\check\run	a place of a C type (c.decContext, c.pthread_mutex_t)	a place of this TYPE is not interpreted yet: c.decContext
+decimal_type_array	DecimalTypeArray\run	a place of a C type (c.decContext, c.pthread_mutex_t)	a place of this TYPE is not interpreted yet: c.decContext
+decimal_type_keep	DecimalTypeKeep\run	a place of a C type (c.decContext, c.pthread_mutex_t)	a place of this TYPE is not interpreted yet: c.decContext
+interpreter_records	InterpreterRecords\run	a call of a C library function (c.*)	a call of what is not one method of the program is not interpreted yet: c.snprintf
+root_field_index	PArrField\run	a call of a Platform function (Platform.*)	a call of what is not one method of the program is not interpreted yet: Platform.text_code\line
+root_field_copy	RootFieldCopy\run	a path that names a group or an Array, not one value	a path that names no one value is not interpreted yet
+type_written	TypeWritten\run	a name that no place of the method has	a name that no place of the method has is not interpreted yet
+sqlite_methods	SqliteMethods\run	a place of another pointer TYPE (@T, @@, @longlong, @Thread, ...)	a place of this TYPE is not interpreted yet: @c.sqlite3
+bigint_method_local	BigintMethodLocal\run	a place of a TYPE not named in the message	a place of this TYPE is not interpreted yet
+bigint_into_pointer	BigintIntoPointer\run	a value that is no Array where an Array is wanted	a value that is no Array where an Array is wanted is not interpreted yet
+type_block_of_structure	TypeBlockOfStructure\run	more arguments than the method has inputs	more arguments than the method has inputs
+interpreter_reach	InterpreterReach\run	a call of a C library function (c.*)	a call of what is not one method of the program is not interpreted yet: c.snprintf
+interpreter_zero	InterpreterZero\run	a call of a C library function (c.*)	a call of what is not one method of the program is not interpreted yet: c.snprintf
+each_by_value	EachByValue\run	a place of a plain TYPE (int, double) named where the method has no such place	a place of this TYPE is not interpreted yet: Ge
+root_unresolved_dot	Try\run	a name that no place of the method has	a name that no place of the method has is not interpreted yet
+root_unresolved_dot_known	Try\run	a name that no place of the method has	a name that no place of the method has is not interpreted yet
+turn_lent_ground	TurnLentGroundCheck\run	a place of a TYPE not named in the message	a place of this TYPE is not interpreted yet
+interpreter_steps	InterpreterSteps\run	a call of a C library function (c.*)	a call of what is not one method of the program is not interpreted yet: c.snprintf
+array_computed	ArrayComputed\run	a failure that no caller handles left the method	a failure that no caller handles left the method that was started
+level_wide	LevelWide\run	a call of what is not one method (other or no name)	a call of what is not one method of the program is not interpreted yet
+interpreter_index	InterpreterIndex\run	a call of a sys.* operation (sys.alignof, sys.fromLmx, ...)	a call of what is not one method of the program is not interpreted yet: sys.alignof
+array_two_axes_index	ArrayTwoAxesIndex\run	a failure that no caller handles left the method	a failure that no caller handles left the method that was started
+interpreter_through	InterpreterThrough\run	a call of a C library function (c.*)	a call of what is not one method of the program is not interpreted yet: c.snprintf
+interpreter_kept	InterpreterKept\run	a call of a C library function (c.*)	a call of what is not one method of the program is not interpreted yet: c.snprintf
+root_e099	E099\run	an assignment of a form not interpreted	an assignment of this form is not interpreted yet
+root_group_count	GroupReturnB\run	an assignment of a form not interpreted	an assignment of this form is not interpreted yet
+root_group_next	GroupReturnE\run	a group of several expressions with no one value	a group of several expressions has no one value
+root_group_swap	GroupReturnC\run	an assignment of a form not interpreted	an assignment of this form is not interpreted yet
+root_group_three	GroupReturnA\run	an assignment of a form not interpreted	an assignment of this form is not interpreted yet
+root_group_twice	GroupReturnD\run	a group of several expressions with no one value	a group of several expressions has no one value
+interpreter_owner	InterpreterOwner\run	a call of a C library function (c.*)	a call of what is not one method of the program is not interpreted yet: c.printf
+root_book_p_e099	P_E099_NOTHROWS\run	a value that is no Array where an Array is wanted	a value that is no Array where an Array is wanted is not interpreted yet
+refused_named_group	RefusedNamedGroup\run	an operator of a sign not interpreted	an operation of this sign is not interpreted yet
+interpreter_parent	InterpreterParent\run	a call of a C library function (c.*)	a call of what is not one method of the program is not interpreted yet: c.snprintf
+refused_named_line	RefusedNamedLine\run	an operator of a sign not interpreted	an operation of this sign is not interpreted yet
+bigint_signs	BigintSigns\run	a place of a TYPE not named in the message	a place of this TYPE is not interpreted yet
+bigint_add_sub	BigintAddSub\run	a place of a TYPE not named in the message	a place of this TYPE is not interpreted yet
+refused_two_values	RefusedTwo\run	a declaration of a form not interpreted	a declaration of this form is not interpreted yet
+bigint_mul	BigintMul\run	a place of a TYPE not named in the message	a place of this TYPE is not interpreted yet
+bigint_divide	BigintDivide\run	a place of a TYPE not named in the message	a place of this TYPE is not interpreted yet
+bigint_compare	BigintCompare\run	a place of a TYPE not named in the message	a place of this TYPE is not interpreted yet
+bigint_unary_place	BigintUnaryPlace\run	a place of a TYPE not named in the message	a place of this TYPE is not interpreted yet
+bigint_int_beside	BigintIntBeside\run	a place of a TYPE not named in the message	a place of this TYPE is not interpreted yet
+bigint_methods	BigintMethods\run	a method whose group describes no integer result	a method whose group describes no integer result is not interpreted yet
+bigint_power	BigintPower\run	a place of a TYPE not named in the message	a place of this TYPE is not interpreted yet
+sodium_vectors	SodiumVectors\run	a call of a method of the program by a path (Structure\method), not followed	a call of what is not one method of the program is not interpreted yet: Sodium\start\init (also: c.sodium_hex2bin, c.crypto_onetimeauth_poly1305, c.sodium_bin2hex, c.strcmp, c.crypto_core_hchacha20, c.crypto_aead_xchacha20poly1305_ietf_encrypt, c.crypto_generichash, c.crypto_pwhash, c.crypto_pwhash_alg_argon2id13, c.crypto_pwhash_str_verify, c.sodium_malloc, c.sodium_mprotect_readonly, c.sodium_mprotect_readwrite, c.sodium_free)
+c_rows_forms	CRowsForms\run	a call of a C library function (c.*)	a call of what is not one method of the program is not interpreted yet: c.printf (also: c.fprintf, c.snprintf, c.fflush, c.strtol, c.strcmp, c.strstr)
+refused_return_values	RefusedReturn\run	a return: of a form not interpreted	a return: of this form is not interpreted yet
+iterate_square	IterateSquare\run	an expression of a form not interpreted	an expression of this form is not interpreted yet
+refused_iterate_line	RefusedIterateLine\run	an expression of a form not interpreted	an expression of this form is not interpreted yet
+refused_iterate_seven	RefusedIterateSeven\run	an expression of a form not interpreted	an expression of this form is not interpreted yet
+owner_lent	OwnerLent\run	a read of a place that holds no value	a read of a place that holds no value
+owner_given	OwnerGiven\run	a read of a place that holds no value	a read of a place that holds no value
+refused_call_scalar	RefusedCall\run	a call of a name that is no method (a pointer, a local or a choice)	a call of what is not one method of the program is not interpreted yet: n
+refused_index_scalar	RefusedIndex\run	a path that names a group or an Array, not one value	a path that names no one value is not interpreted yet
+refused_type_names_nothing	RefusedType\run	a place of a plain TYPE (int, double) named where the method has no such place	a place of this TYPE is not interpreted yet: Foo
+refused_no_right	RefusedRight\run	a value that is no number (a string, a record, a pointer)	a value that is no number is not interpreted yet
+refused_no_left	RefusedLeft\run	a value that is no number (a string, a record, a pointer)	a value that is no number is not interpreted yet
+absent_store	AbsentStore\run	a write into a place of a TYPE not interpreted	a write into a place of this TYPE is not interpreted yet
+absent_step	AbsentStep\run	a read of a place that holds no value	a read of a place that holds no value
+builder_pair	BuilderPairCheck\run	a value that is no number (a string, a record, a pointer)	a value that is no number is not interpreted yet
+refused_no_left_statement	RefusedStatement\run	a write to what is no place of an activation	a write to what is no place of an activation is not interpreted yet
+counted_calls	CountedCalls\run	a path that names a group or an Array, not one value	a path that names no one value is not interpreted yet
+view_slots	ViewSlots\run	a value that is no Array where an Array is wanted	a value that is no Array where an Array is wanted is not interpreted yet
+executor_close_deferred	ExecutorCheck\watchdog\run	a place of TYPE @ (an untyped pointer)	a place of this TYPE is not interpreted yet: @
+fold_random	FoldRandomCheck\run	a sizeof of a division or a remainder	a sizeof of a division or a remainder by what is not a written number other than zero is not interpreted yet
+float_midpoint	FloatMidpointCheck\all\run	a call of a C library function (c.*)	a call of what is not one method of the program is not interpreted yet: c.strtof (also: c.memcmp)
+conditional	Conditional\run	a conditional whose other branch has no TYPE to be told	a conditional whose other branch has no TYPE that is told without evaluating it is not interpreted yet

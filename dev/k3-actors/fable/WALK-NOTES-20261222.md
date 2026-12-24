@@ -1039,3 +1039,8 @@ indentation is relative to that level, so extra colons do not allow a nesting le
 parser-stream-reference.txt `chain_empty`, `a: b:` with a deeper `c` gives `a[ b[], [c] ]`. So under `return: cast:`
 the deeper lines are `return`'s, beside the empty `cast`; under `y := cast:` the line has one head, and they are its
 body. The block writing of that return is `return:` / `cast:` / `int`, `x`, each one level deeper.
+**Correction to «Twice, two candidates» above (Opus and coder, 24 December; I had read the second method without its
+caller):** only `plain` was a maker of a second Structure, and it is gone since join 195.
+`Builder\arena_name_to_ref_lmx\head` has one caller, the settling of a declaration (builder.lm2:1408), once for each
+declaration, and the Structure of the parts it makes becomes the TYPE's cell itself; it stands nowhere twice and is
+not made at each ask. So by the author's first criterion nothing known is left.

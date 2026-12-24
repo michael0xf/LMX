@@ -1,0 +1,71 @@
+diff --git a/dev/k3-work/coder/kernel-3/kernel/walk.lm2 b/dev/k3-work/coder/kernel-3/kernel/walk.lm2
+index 0577354c7..30a60fb13 100644
+--- a/dev/k3-work/coder/kernel-3/kernel/walk.lm2
++++ b/dev/k3-work/coder/kernel-3/kernel/walk.lm2
+@@ -5696,6 +5696,19 @@ immutable:
+                     # a path (`Probe\run()`) is a call, never a declaration: in a root of a few statements the look by the name `\` finds the statement itself
+                     if: state\named = 1 && declared_cell = body && Printer\arena_name_word\equals(arena name "\\") = 0
+                         return: 0
++                    # two declarations of one name in the root are lawful (LMX_semantics :3639): whether this cell is a definition is asked of the cell, not of the name
++                    if: state\named > 1
++                        nth :size_t 0U
++                        of_holder :@KernelLmx 0
++                        of_at :size_t 0U
++                        Walk\state_holder_name_to_size_t\occurrence(state state\method name nth 0 0 @of_holder @of_at)
++                        while: of_holder != 0
++                            of_cells :@@ (cast: (@@) of_holder\storage)
++                            if: (cast: (@byte) of_cells[of_at]) = (cast: (@byte) body)
++                                return: 0
++                            nth := nth + 1U
++                            of_holder := 0
++                            Walk\state_holder_name_to_size_t\occurrence(state state\method name nth 0 0 @of_holder @of_at)
+                 if: said = Builder\cells\word_return
+                     if: length(body) > 1U
+                         return: Walk\state_rule_to_int\refuse(state "return: takes one value; several are written as a group")
+@@ -9520,6 +9533,34 @@ immutable:
+                 LowerOut\text_to_int\release(made)
+                 return: text_made
+         ---
++        state_root_own_to_ref_lmx:
++            state :@WalkState
++            root :@KernelLmx
++            name :@KernelLmx
++            return: @KernelLmx
++            structure:
++                arena :@KernelArena state\arena
++                size_t: from := state\arena\system_end, to := length(root)
++                mine_is_system :int Walk\state_to_int\system_method(state)
++                if: state\method != 0 && state\method\parent = 0 && state\list = root && state\index < state\arena\system_end
++                    mine_is_system := 1
++                if: mine_is_system != 0
++                    from := 0U
++                    to := state\arena\system_end
++                cells :@@ (cast: (@@) root\storage)
++                found :@KernelLmx 0
++                count :size_t 0U
++                at :size_t from
++                while: at < to && at < length(root)
++                    label :@KernelLmx Names\arena_slot\held(arena cells + at)
++                    if: label != 0 && length(label) = length(name) && Memory\left_right_count\compare((cast: (@char) label\storage) (cast: (@char) name\storage) length(name)) = 0 && cells[at] != 0 && Records\value\type_of((cast: (@byte) cells[at])) = Types\arena_to_ref_lmx\structure(arena)
++                        found := (cast: (@KernelLmx) cells[at])
++                        count := count + 1U
++                    at := at + 1U
++                if: count = 1U
++                    return: found
++                return: 0
++        ---
+         state_name_to_ref_lmx:
+             state :@WalkState
+             name :@KernelLmx
+@@ -9592,6 +9633,11 @@ immutable:
+                         state\named := 2
+                     if: state\named = 1
+                         return: found
++                    if: state\named > 1 && holder\parent = 0 && state\arena\system_end != 0U
++                        own :@KernelLmx Walk\state_root_own_to_ref_lmx\structure(state holder name)
++                        if: own != 0
++                            state\named := 1
++                            return: own
+                     if: state\named > 1
+                         state\rule := "a name that two Structures of one level hold is ambiguous without an occurrence (B5)"
+                         return: 0

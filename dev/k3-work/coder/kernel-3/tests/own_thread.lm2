@@ -1,0 +1,21 @@
+# a program with its own Thread and a method whose path equals a kernel method: both are the program's
+Service:
+    value :int 5
+    get:
+        return: int
+        take:
+            return: Service\value + 1
+Thread:
+    ref_lmx:
+        return: int
+        current:
+            return: 7
+OwnThread:
+    import: @layout
+    return: int
+    run:
+        if: Thread\ref_lmx\current() != 7
+            return: 1
+        if: Service\get\take() != 6
+            return: 2
+        return: 0

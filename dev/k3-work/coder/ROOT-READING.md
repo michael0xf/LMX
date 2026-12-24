@@ -28,3 +28,10 @@ fable_pc's slice 1 of KERNEL-NAMES-AND-PROGRAM-NAMES-20261223.md: a bare name in
 ## The run
 
 Build places are given by haiku (at most two in the machine beside Opus's join). Own runner: the session scratchpad's `both.sh` (tree = origin/main + this folder's kernel files; rows ACCEPTANCE-ROWS.tsv).
+
+## The program names slice, where it stands (23 December, 22:15)
+
+- Seen with a print: the walk of R0 reaches the program's own first cell (`Service`, the cell at system_end) and types it as a call; the name lookup finds that same cell.
+- The definition skip is by name: `kernel/walk.lm2`, group `statement`, `declared_cell := level(state\method name)` / `state\named = 1 && declared_cell = body`.
+- `names-attempt.patch`: (a) the text's own root name first in `structure()`; (b) the cell itself asked for among the name's occurrences after that skip. Generations equal, but the refusal «frame_nogroup Service» stays: another pass types the same cell (not yet found) or the occurrence walk does not see it.
+- Next step: a print at the entry of that skip and at the call() caller, to tell which pass reaches it. Cases: own_service, own_thread (kernel-3/tests here).

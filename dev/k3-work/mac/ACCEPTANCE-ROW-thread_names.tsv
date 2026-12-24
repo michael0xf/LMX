@@ -1,0 +1,1 @@
+thread_names	../programs/thread_names.lm2	ThreadNames\run	0	bare Thread and Message in a program: a local, an input and a result of @Thread; sys.thread into it; a Thread where a Message is asked

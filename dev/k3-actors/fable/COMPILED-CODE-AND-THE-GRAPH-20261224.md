@@ -279,3 +279,13 @@ S gives it (:2250, «takes its DATA from the resulting parent»).
 **The check asked of haiku this afternoon** (every Structure found among its parent's cells) is therefore no check
 of an invariant. It stays useful as a census: which Structures of the kernel's graph have a parent that does not
 hold them, by kind.
+**The census (haiku, dev/k3-work/haiku/parent-check/, fb46d0155; his run, over c81693b3d):** in the kernel's own
+sources, 102 files, 228 190 Structures have a parent and every one stands among its parent's cells; in ten programs
+of the table with Threads and `immutable:` blocks, 12 387, every one held; the negative control (the root taken as
+every parent) flags 12 361 of them. Limits, his: only Structures the walk reaches from the root; none is met twice.
+So in a graph as it is read from text a parent always holds its Structure; a parent that does not hold arises only
+at run, by `sys.changeParent`, as under `sys.translate`. The path's descent by index is safe for everything the
+translator reads from sources.
+**fifth's mend (his words, running):** the climb starts at `state\code_root`, the top of the code being translated
+(S under `sys.translate`, the graph's root in the tool), instead of the graph's root; two lines in `graph_owner`
+and in the base writer.

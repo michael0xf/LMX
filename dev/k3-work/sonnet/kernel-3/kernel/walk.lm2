@@ -4524,7 +4524,7 @@ immutable:
                 above :@@ slot
                 levels :size_t 0U
                 block :@KernelLmx (cast: (@KernelLmx) above@)
-                while: Names\arena_slot\lookup(arena above) = state\ops\address && Printer\arena_place\field(arena above) = Printer\field\frame && length(block) = 1U
+                while: Names\arena_slot\lookup(arena above) = state\ops\address && Printer\arena_place\field(arena above) = Printer\field\frame && length(block) = 1U && Printer\arena_place\field(arena (cast: (@@) block\storage)) = Printer\field\frame
                     levels := levels + 1U
                     above := (cast: (@@) block\storage)
                     block := (cast: (@KernelLmx) above@)
@@ -4637,7 +4637,7 @@ immutable:
                         kind :int Walk\state_slot_kind_to_int\declaring(state current)
                         above :@@ current
                         block :@KernelLmx (cast: (@KernelLmx) above@)
-                        while: kind != 0 && Names\arena_slot\lookup(arena above) = state\ops\address && Printer\arena_place\field(arena above) = Printer\field\frame && length(block) = 1U
+                        while: kind != 0 && Names\arena_slot\lookup(arena above) = state\ops\address && Printer\arena_place\field(arena above) = Printer\field\frame && length(block) = 1U && Printer\arena_place\field(arena (cast: (@@) block\storage)) = Printer\field\frame
                             above := (cast: (@@) block\storage)
                             block := (cast: (@KernelLmx) above@)
                         inner :@@ (cast: (@@) block\storage)
@@ -5312,7 +5312,7 @@ immutable:
                 block :@KernelLmx (cast: (@KernelLmx) above@)
                 asked :c.CellAsked sys.c\zero(c.CellAsked)
                 Graph\cell_asked\fill(arena above @asked)
-                while: asked\name = state\ops\address && asked\kind = Printer\field\frame && length(block) = 1U
+                while: asked\name = state\ops\address && asked\kind = Printer\field\frame && length(block) = 1U && Printer\arena_place\field(arena (cast: (@@) block\storage)) = Printer\field\frame
                     levels := levels + 1U
                     above := (cast: (@@) block\storage)
                     block := (cast: (@KernelLmx) above@)

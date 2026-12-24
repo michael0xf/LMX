@@ -98,6 +98,8 @@ same() {
 lmx_target "$SEED/lmx.build" "$ATOMIC"
 step "the seed's C compiled" $CC $CFLAGS -o "$OUT/1/lmx" "$SEED/lmx.c" $LIBS
 cp "$SEED/lmx.lmx" "$OUT/1/lmx.lmx" || exit 2
+# the C too: its first line says how many items of the root are the kernel's, by which the tool names itself as the writer of the C it makes
+cp "$SEED/lmx.c" "$OUT/1/lmx.c" || exit 2
 step "the seed's tool on the sources" "$OUT/1/lmx" "$RECIPE" "$FOLDER" "$PROGRAM" "$OUT/2"
 same "$OUT/2"
 lmx_target "$OUT/2/lmx.build" "$ATOMIC"

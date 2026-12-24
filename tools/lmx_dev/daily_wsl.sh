@@ -72,28 +72,43 @@ main() {
     say() { echo "$*" | tee -a "$page"; }
     red() { green=0; say "- **RED** $*"; }
 
-    say "# The daily cycle, $(date '+%d.%m.%Y %H:%M')"
+    # ONLY_CASES (a space list of cases of the table) makes the second run: the generations of the commit are built as in the cycle,
+    # then only those cases are run with that tool; nothing else is run and nothing is made ready. PIN_COMMIT names the commit of the
+    # first run, so that the second run is of the same commit and no pull is made.
+    if [ -n "$ONLY_CASES" ]; then say "## The second run, $(date '+%d.%m.%Y %H:%M'): only the named cases of the table, with the tool this cycle builds"
+    else say "# The daily cycle, $(date '+%d.%m.%Y %H:%M')"; fi
     say ""
     cd "$CLONE" || { say "no clone at $CLONE"; return 2; }
     changed=$(git status --porcelain --untracked-files=no | wc -l)
     if [ "$changed" != 0 ]; then say "not run: the clone has $changed changed tracked files, its results would be of no commit"; return 2; fi
-    git pull --ff-only > "$run/pull.log" 2>&1 || { say "not run: git pull --ff-only failed (pull.log)"; return 2; }
-    commit=$(git rev-parse HEAD)
+    if [ -n "$PIN_COMMIT" ]; then
+        git cat-file -e "$PIN_COMMIT^{commit}" 2> /dev/null || { say "not run: the pinned commit $PIN_COMMIT is not in the clone"; return 2; }
+        commit=$(git rev-parse "$PIN_COMMIT^{commit}")
+        echo "pinned, no pull: $commit" > "$run/pull.log"
+    else
+        git pull --ff-only > "$run/pull.log" 2>&1 || { say "not run: git pull --ff-only failed (pull.log)"; return 2; }
+        commit=$(git rev-parse HEAD)
+    fi
     say "Commit $commit ($(git log -1 --format='%ad' --date=format:'%d.%m %H:%M')): $(git log -1 --format=%s | cut -c1-120)"
     say ""
     available=$(free -m | awk '/^Mem:/ {print $7}')
     if [ "$available" -lt 1500 ]; then say "not run: $available MiB of memory available, 1500 needed"; return 2; fi
 
     mkdir -p "$W/tree" || return 2
-    paths="lmx-dev/kernel-3 tools tests"
+    # the trees the acceptance reads: the kernel, its tools and tests; lmx-dev/libraries, the sources of the packages (`packages:` rows:
+    # numbers, sqlite; the driver reads them from <kernel-3>/../libraries); third_party, the C the products include (sljit, decNumber and
+    # SQLite headers, the driver's LMX_LIBRARIES). Until 24 December the cycle copied neither: 23 cases wrote no result line and 13 more
+    # failed for want of a file or a header (the daily page of that day, the second run of its named cases after this mend).
+    paths="lmx-dev/kernel-3 lmx-dev/libraries tools tests third_party"
     for also in seed/linux/lmx.c seed/linux/lmx.lmx dev/k3-work/helper/probes html/LMX_grammar.en.md html/LMX_semantics.en.md; do
         ! git cat-file -e "$commit:$also" 2> /dev/null || paths="$paths $also"
     done
     git archive "$commit" $paths | tar -x -C "$W/tree" || { say "not run: the sources of the commit are not exported"; return 2; }
     echo "base=$commit" > "$W/tree/.k3-work"
 
-    # 1. the clean-clone check of the seed
-    if git cat-file -e "$commit:seed/linux/lmx.c" 2> /dev/null && git cat-file -e "$commit:src/tool/recipe.lm2" 2> /dev/null; then
+    # 1. the clean-clone check of the seed (not in the second run)
+    if [ -n "$ONLY_CASES" ]; then :
+    elif git cat-file -e "$commit:seed/linux/lmx.c" 2> /dev/null && git cat-file -e "$commit:src/tool/recipe.lm2" 2> /dev/null; then
         mkdir -p "$W/clean" && git archive "$commit" seed src tools | tar -x -C "$W/clean" || { say "not run: the clean clone is not exported"; return 2; }
         start=$(date +%s)
         ( cd "$W/clean" && ulimit -v $((1212 * 1024)) && sh tools/build_from_seed.sh ) > "$run/clean.log" 2>&1
@@ -116,26 +131,36 @@ main() {
     fi
 
     # 3. the self-build of the layout of src/: what the refresh of seed/linux and src/ takes
-    if [ "$code" = 0 ]; then
+    ready=0
+    if [ "$code" = 0 ] && [ -z "$ONLY_CASES" ]; then
         ready=1
         if ! sh "$W/tree/tools/layout_src.sh" "$W/tree/lmx-dev/kernel-3" "$W/src" > "$run/layout.log" 2>&1; then
             red "the layout of src/: $(head -n 3 "$run/layout.log" | tr '\n' ' ' | cut -c1-200) (layout.log)"; ready=0
         else
             tool="$W/gens/b/3/lmx"
-            for i in 1 2; do
+            # product 1: written by the tool of the flat tree; product 2: by product 1's binary; product 3: by product 2's binary.
+            # Each is written with the same four arguments; the binary of products 1 and 2 is compiled from its C as product 1 was.
+            for i in 1 2 3; do
                 mkdir -p "$W/laid$i"
                 if ! ( cd "$W/laid$i" && ulimit -v $((1212 * 1024)) && exec timeout 1800 "$tool" "$W/src/tool/recipe.lm2" "$W/src/kernel" "$W/src/tool/tool-program.lm2" "$W/laid$i" ) > "$run/laid$i.log" 2>&1; then
                     red "the self-build of the layout: product $i is not written (laid$i.log)"; ready=0; break
                 fi
-                if [ $i = 1 ]; then
+                if [ $i != 3 ]; then
                     . "$W/tree/tools/lmx_dev/target_row.sh"
-                    lmx_target "$W/laid1/lmx.build" "$ATOMIC"
-                    $CC $CFLAGS -o "$W/laid1/lmx" "$W/laid1/lmx.c" $LIBS > "$run/laid1.cc.log" 2>&1 || { red "the self-build of the layout: product 1 is not compiled"; ready=0; break; }
-                    tool="$W/laid1/lmx"
+                    lmx_target "$W/laid$i/lmx.build" "$ATOMIC"
+                    $CC $CFLAGS -o "$W/laid$i/lmx" "$W/laid$i/lmx.c" $LIBS > "$run/laid$i.cc.log" 2>&1 || { red "the self-build of the layout: product $i is not compiled"; ready=0; break; }
+                    tool="$W/laid$i/lmx"
                 fi
             done
             if [ $ready = 1 ]; then
-                if cmp -s "$W/laid1/lmx.c" "$W/laid2/lmx.c"; then say "- the self-build of the layout of src/ has its fixed point; its C sha256 $(sha256sum < "$W/laid2/lmx.c" | cut -c1-16)"
+                # product 1 against product 2 is a note only: it names the lines that differ, and is not a red line
+                if cmp -s "$W/laid1/lmx.c" "$W/laid2/lmx.c"; then say "- product 1 and product 2 of the layout: the same C"
+                else
+                    diff "$W/laid1/lmx.c" "$W/laid2/lmx.c" > "$run/laid1-laid2.diff"
+                    say "- note, not red: product 1 and product 2 of the layout differ in $(grep -c '^<' "$run/laid1-laid2.diff") changed line(s) of the C, at $(grep -a '^[0-9]' "$run/laid1-laid2.diff" | paste -sd' ') (laid1-laid2.diff)"
+                fi
+                # product 2 against product 3, whole files and nothing masked: the red and green test
+                if cmp -s "$W/laid2/lmx.c" "$W/laid3/lmx.c" && cmp -s "$W/laid2/lmx.lmx" "$W/laid3/lmx.lmx"; then say "- the self-build of the layout of src/ has its fixed point (product 2 = product 3, whole files); its C sha256 $(sha256sum < "$W/laid2/lmx.c" | cut -c1-16)"
                     # the flat tree and the layout give two C texts of one kernel: the page says by what they differ, and
                     # holds it to that: with every number written alike, the two have the same lines in another order
                     if ! cmp -s "$W/gens/b/3/lmx.c" "$W/laid2/lmx.c"; then
@@ -146,7 +171,10 @@ main() {
                         if [ "$flat" = "$laid" ]; then say "- the C of the flat tree and of the layout differ in $lines lines by the order of the files: includes, typedefs, slot numbers of the root"
                         else red "the C of the flat tree and of the layout differ in $lines lines, and not by the order of the files alone"; fi
                     fi
-                else red "the self-build of the layout: its two products differ"; ready=0; fi
+                else
+                    diff "$W/laid2/lmx.c" "$W/laid3/lmx.c" > "$run/laid2-laid3.diff"; cmp "$W/laid2/lmx.lmx" "$W/laid3/lmx.lmx" >> "$run/laid2-laid3.diff" 2>&1
+                    red "the self-build of the layout: product 2 and product 3 differ, whole files (laid2-laid3.diff)"; ready=0
+                fi
             fi
         fi
     else
@@ -154,7 +182,7 @@ main() {
     fi
 
     # 4. the form gate over the layout, which is what the refresh makes src/
-    if [ "$code" = 0 ] && [ -d "$W/src/kernel" ]; then
+    if [ "$code" = 0 ] && [ -d "$W/src/kernel" ] && [ -z "$ONLY_CASES" ]; then
         if [ -d "$W/clean/src" ]; then
             say "- src/ of the commit and the layout of its sources: $(diff -rq "$W/clean/src" "$W/src" 2> /dev/null | grep -v -x "Only in $W/clean/src: README.md" | wc -l) entries differ (README.md, which the layout does not write, apart)"
         fi
@@ -170,14 +198,16 @@ main() {
         [ -z "$in_tests" ] || say "    - tests with findings: $in_tests"
         cp "$W/gate/table.txt" "$W/gate/findings.txt" "$W/gate/tests.txt" "$run/" 2> /dev/null
     else
-        say "- the form gate: not run, no layout"
+        say "- the form gate: not run (no layout, or the second run of named cases)"
     fi
 
-    # 5. the acceptance: the call cases by product 1, then every case by product 2
+    # 5. the acceptance: the call cases by product 1, then every case by product 2 (in the second run: only the named cases, by product 2)
     if [ "$code" = 0 ]; then
-        bash "$W/tree/tools/lmx_dev/acceptance_by_tool_wsl.sh" "$W/tree" "$W/gens/a/2/lmx" "$W/calls" --jobs 3 $CALL_CASES > "$run/calls.log" 2>&1
+        if [ -z "$ONLY_CASES" ]; then
+            bash "$W/tree/tools/lmx_dev/acceptance_by_tool_wsl.sh" "$W/tree" "$W/gens/a/2/lmx" "$W/calls" --jobs 3 $CALL_CASES > "$run/calls.log" 2>&1
+        fi
         start=$(date +%s)
-        bash "$W/tree/tools/lmx_dev/acceptance_by_tool_wsl.sh" "$W/tree" "$W/gens/b/3/lmx" "$W/acceptance" --jobs 3 > "$run/acceptance.log" 2>&1
+        bash "$W/tree/tools/lmx_dev/acceptance_by_tool_wsl.sh" "$W/tree" "$W/gens/b/3/lmx" "$W/acceptance" --jobs 3 $ONLY_CASES > "$run/acceptance.log" 2>&1
         summary=$(grep -a '^=== [0-9]' "$run/acceptance.log" | tail -n 1 | sed 's/^=== //')
         win32_line=$(grep -a '^win32: ' "$run/acceptance.log" | tail -n 1)
         case $win32_line in "win32: RED"*) red "the acceptance: $win32_line" ;; ?*) say "- the acceptance: $win32_line" ;; esac
@@ -188,6 +218,17 @@ main() {
             grep -a '| \(FAIL\|REFUSED\|TCC\)' "$run/acceptance.log" | cut -c1-200 | while read -r line; do say "    - $line"; done
         fi
         grep -a '| KNOWN RED' "$run/acceptance.log" | cut -c1-160 | while read -r line; do say "    - $line"; done
+        # every case of the table (or of the second run) has a result line. The driver writes none for a case whose preparation fails
+        # (a package or a file it does not find, exit 2 before its result): the page named none of them until 24 December, so they are named here
+        if [ -n "$ONLY_CASES" ]; then want=$(printf '%s\n' $ONLY_CASES | LC_ALL=C sort -u)
+        else want=$(tr -d '\r' < "$W/tree/tools/lmx_dev/acceptance_cases.tsv" | grep -v '^#' | grep . | awk -F'\t' '{ print $1 }' | LC_ALL=C sort -u); fi
+        printf '%s\n' "$want" > "$W/want.txt"
+        awk -F'\t' '{ print $1 }' "$W/acceptance/results.tsv" 2> /dev/null | LC_ALL=C sort -u > "$W/got.txt"
+        missing=$(LC_ALL=C comm -23 "$W/want.txt" "$W/got.txt" | tr '\n' ' ')
+        if [ -n "$missing" ]; then
+            red "the acceptance: $(echo $missing | wc -w) of $(wc -l < "$W/want.txt") cases have no result line (their preparation failed; acceptance.log says why): $missing"
+            grep -a 'the case names the package\|no such file or no kernel\|there is nothing to translate' "$run/acceptance.log" | sed 's#/tmp/k3-coder-daily[^ ]*#<W>#g' | LC_ALL=C sort | uniq -c | while read -r line; do say "    - $line"; done
+        fi
         # the cases the translator refuses with exit 15 because the form is not written yet (the table's note says so), named apart from the refusals by rule
         notwritten=$(tr -d '\r' < "$W/tree/tools/lmx_dev/acceptance_cases.tsv" | awk -F"$(printf '\t')" '$4 == "refused:15" && index($5, "not written yet") { print $1 }')
         nw=""
@@ -196,36 +237,47 @@ main() {
         awk -F'\t' '$2 ~ /^N\/A/ { print $1 }' "$W/acceptance/results.tsv" 2> /dev/null | while read -r c; do
             say "- not applicable: $c, $(tr -d '\r' < "$W/tree/tools/lmx_dev/acceptance_cases.tsv" | awk -F'\t' -v c="$c" '$1 == c { sub(/ \(.*/, "", $5); sub(/;.*/, "", $5); print $5 }')"
         done
-        check_lines "$W/acceptance" > "$run/checks.txt"
-        while IFS= read -r line; do say "$line"; done < "$run/checks.txt"
-        if grep -q 'is not in the tree\|: no output' "$run/checks.txt"; then red "a check of the acceptance read nothing or left no output (the lines above)"; fi
-        if grep -q ' prints a count of forms not written$' "$run/checks.txt"; then red "a check prints a count of forms not written (the lines above)"; fi
-        say ""
-        say "| call case | product 1 | product 2 |"
-        say "| --- | --- | --- |"
-        unmet=""
-        for c in $CALL_CASES; do
-            one=$(grep -a -m1 "^$c  *|" "$run/calls.log" | sed 's/^[^|]*| //' | cut -c1-90)
-            two=$(grep -a -m1 "^$c  *|" "$run/acceptance.log" | sed 's/^[^|]*| //' | cut -c1-90)
-            say "| $c | ${one:-no row} | ${two:-no row} |"
-            [ "$one" = PASS ] && [ "$two" = PASS ] || unmet="$unmet $c"
-        done
-        say ""
-        [ -z "$unmet" ] || red "the call cases under both products:$unmet"
+        # the three checks of the acceptance (the Reader's, the random parser's, the books' examples) belong to the whole table: in the
+        # second run of named cases they were not run, so their absence is not a red (24 December: the named-cases run read them as none)
+        if [ -z "$ONLY_CASES" ]; then
+            check_lines "$W/acceptance" > "$run/checks.txt"
+            while IFS= read -r line; do say "$line"; done < "$run/checks.txt"
+            if grep -q 'is not in the tree\|: no output' "$run/checks.txt"; then red "a check of the acceptance read nothing or left no output (the lines above)"; fi
+            if grep -q ' prints a count of forms not written$' "$run/checks.txt"; then red "a check prints a count of forms not written (the lines above)"; fi
+        else
+            say "- the three checks of the acceptance (reader, random parser, examples): not run in the second run of named cases"
+        fi
+        if [ -z "$ONLY_CASES" ]; then
+            say ""
+            say "| call case | product 1 | product 2 |"
+            say "| --- | --- | --- |"
+            unmet=""
+            for c in $CALL_CASES; do
+                one=$(grep -a -m1 "^$c  *|" "$run/calls.log" | sed 's/^[^|]*| //' | cut -c1-90)
+                two=$(grep -a -m1 "^$c  *|" "$run/acceptance.log" | sed 's/^[^|]*| //' | cut -c1-90)
+                say "| $c | ${one:-no row} | ${two:-no row} |"
+                [ "$one" = PASS ] && [ "$two" = PASS ] || unmet="$unmet $c"
+            done
+            say ""
+            [ -z "$unmet" ] || red "the call cases under both products:$unmet"
+        fi
     else
         say "- the acceptance: not run, no product"
     fi
 
     # 5a. the win32 branches of the self-build of the layout, which Linux never compiles: compiled and linked, not run (the
     # tool's and the cases' are in the acceptance)
-    win32_line=$(sh "$W/tree/tools/lmx_dev/win32_check.sh" "$run" "layout=$W/laid2/lmx.c") && say "- the layout: $win32_line" || red "the layout: $win32_line"
+    if [ -z "$ONLY_CASES" ]; then
+        win32_line=$(sh "$W/tree/tools/lmx_dev/win32_check.sh" "$run" "layout=$W/laid2/lmx.c") && say "- the layout: $win32_line" || red "the layout: $win32_line"
+    fi
 
     # 6. the examples of the site: the cycle builds its own native checker from its own tree (tools/lmx_dev/syntax_build_wsl.sh,
     # with the pinned TinyCC and libatomic, the request the service writes), then every lmx block of html/**/*.en.md through that
     # checker in one start: one line for the site, and the refused blocks by file and line. Report only: a refusal does not make
     # the day red, and a checker that cannot be built is said on the page.
     syn="$W/syntax"
-    if [ "$code" != 0 ] || [ ! -x "$W/gens/b/3/lmx" ]; then
+    if [ -n "$ONLY_CASES" ]; then :
+    elif [ "$code" != 0 ] || [ ! -x "$W/gens/b/3/lmx" ]; then
         say "- examples of the site: not run (no generations to build the checker with)"
     elif [ ! -f "$CLONE/tools/lmx_dev/site_examples.py" ]; then
         say "- examples of the site: not run (no tools/lmx_dev/site_examples.py in the clone)"
@@ -262,7 +314,9 @@ main() {
     fi
 
     say ""
-    if [ $green = 1 ] && [ $ready = 1 ]; then
+    if [ -n "$ONLY_CASES" ]; then
+        say "**The second run: nothing is made ready; only the whole cycle makes it.**"
+    elif [ $green = 1 ] && [ $ready = 1 ]; then
         rm -rf "$RESULTS/ready.new" && mkdir -p "$RESULTS/ready.new" && cp "$W/laid2/lmx.c" "$RESULTS/ready.new/lmx.c" && { [ ! -f "$W/laid2/lmx.build" ] || cp "$W/laid2/lmx.build" "$RESULTS/ready.new/lmx.build"; } && cp -r "$W/src" "$RESULTS/ready.new/src" && echo "$commit" > "$RESULTS/ready.new/COMMIT" || { say "the ready C is not kept"; return 2; }
         [ ! -d "$RESULTS/ready/dev" ] || cp -r "$RESULTS/ready/dev" "$RESULTS/ready.new/dev" || return 2
         rm -rf "$RESULTS/ready" && mv "$RESULTS/ready.new" "$RESULTS/ready" || return 2
@@ -272,8 +326,11 @@ main() {
         if [ -f "$RESULTS/ready/COMMIT" ]; then say "**NOT GREEN.** Nothing is made ready; $RESULTS/ready/ stays of commit $(cat "$RESULTS/ready/COMMIT")."
         else say "**NOT GREEN.** Nothing is made ready."; fi
     fi
-    # the page of the day, to be kept in git
-    mkdir -p "$RESULTS/ready/dev/daily" && cp "$page" "$RESULTS/ready/dev/daily/$(date +%F).md" || return 2
+    # the page of the day, to be kept in git; the second run goes after the first run's page of that day, which it does not replace
+    mkdir -p "$RESULTS/ready/dev/daily" || return 2
+    day="$RESULTS/ready/dev/daily/$(date +%F).md"
+    if [ -n "$ONLY_CASES" ] && [ -f "$day" ]; then { echo; echo "---"; echo; cat "$page"; } >> "$day" || return 2
+    else cp "$page" "$day" || return 2; fi
     # the last 7 runs stay
     ls -d "$RESULTS"/2[0-9]*-* 2> /dev/null | LC_ALL=C sort | head -n -7 | while read -r old; do rm -rf "$old"; done
     echo "the page: $page"

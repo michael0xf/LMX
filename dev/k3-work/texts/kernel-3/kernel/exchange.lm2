@@ -1226,11 +1226,12 @@ immutable:
                 Memory\address\free(value)
                 return: outcome
         ---
-        arena_handler_name_to_int:
+        arena_handler_word_to_int:
             arena :@KernelArena
-            @KernelLmx: handler name
+            handler :@KernelLmx
+            const: word :@char
             return: int
-            # whether the handler has an input of that name
+            # whether the handler has an input of that name; a text of C, for the storage of a name of the arena has no NUL behind it
             declares:
                 cells :@@ (cast: (@@) handler\storage)
                 at :size_t 0U
@@ -1240,7 +1241,7 @@ immutable:
                         Builder\arena_place_declared_to_ref_lmx\head(arena cells + at @declared)
                     if: Printer\arena_place\field(arena cells + at) = Printer\field\record
                         declared := Names\arena_slot\lookup(arena cells + at)
-                    if: declared != 0 && Printer\arena_name_word\equals(arena declared (cast: (@char) name\storage)) != 0
+                    if: declared != 0 && Printer\arena_name_word\equals(arena declared word) != 0
                         return: 1
                     at := at + 1U
                 return: 0
@@ -1264,9 +1265,9 @@ immutable:
                 result :int Exchange\served\memory
                 if: came != 0 && value != 0 && timed != 0 && stated != 0 && Exchange\arena_ask_to_int\handed(arena ask) = 0
                     size_t: named := 0U, plain := 0U
-                    if: Exchange\arena_handler_name_to_int\declares(arena ask\handler timed) != 0
+                    if: Exchange\arena_handler_word_to_int\declares(arena ask\handler "time") != 0
                         named := named + 1U
-                    if: Exchange\arena_handler_name_to_int\declares(arena ask\handler stated) != 0
+                    if: Exchange\arena_handler_word_to_int\declares(arena ask\handler "state") != 0
                         named := named + 1U
                     if: (cast: (size_t) Exchange\arena_ask_to_int\takes(arena ask)) > named
                         plain := length(ask\inputs)
@@ -1277,11 +1278,11 @@ immutable:
                             Memory\destination_source_count\copy(slots ask\inputs\storage plain * sizeof(@))
                             slots[0] := (cast: (@) came)
                         put :size_t plain
-                        if: Exchange\arena_handler_name_to_int\declares(arena ask\handler timed) != 0
+                        if: Exchange\arena_handler_word_to_int\declares(arena ask\handler "time") != 0
                             slots[put] := (cast: (@) Records\arena_description_source\write(arena, Types\arena_to_ref_lmx\integer(arena), @passed))
                             Names\arena_slot_record\rename(arena slots + put timed)
                             put := put + 1U
-                        if: Exchange\arena_handler_name_to_int\declares(arena ask\handler stated) != 0
+                        if: Exchange\arena_handler_word_to_int\declares(arena ask\handler "state") != 0
                             slots[put] := (cast: (@) Records\arena_description_source\write(arena, Types\arena_to_ref_lmx\integer(arena), @(wait\state)))
                             Names\arena_slot_record\rename(arena slots + put stated)
                         words :@char 0

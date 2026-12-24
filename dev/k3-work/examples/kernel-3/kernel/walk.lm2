@@ -9869,11 +9869,8 @@ immutable:
                     if: shape = 0 || length(shape) = 0U || length(shape) > 2U
                         return: Walk\state_form_to_int\note(state "square")
                     # a row of an Array of two axes is a part of that Array: the second index takes its element (`x[i][j]`)
-                    if: length(shape) = 2U
-                        out\type := held
-                    else:
-                        out\type := (cast: (@KernelLmx) (fields\target)@)
-                    state\rule := "an element of an Array of one axis is of the TYPE the Array holds"
+                    out\type := (cast: (@KernelLmx) (fields\target)@)
+                    state\rule := "a lone index is linear: an element of the TYPE the Array holds, whatever its axes (LMX_semantics :2042)"
                 return: 0
             # the index of a complete item, `(cast: (@@) x)[0]`, `m[i][j]`, `f(a)[i]` (the reader makes ONE Frame of it, named `var[]`: its first cell is the item that is indexed, its second the index): the TYPE is
             # what the item points to or what an Array of one axis holds, as for `base[i]` (C99 6.5.2.1: «a[i] is *(a + i)»); the index must be an integer. A slice (more cells) is a form not written yet
@@ -9885,9 +9882,31 @@ immutable:
                 cells :@@ (cast: (@@) holder\storage)
                 if: Walk\state_size_to_int\grown(state 2U) != 0
                     return: Walk\state_form_to_int\note(state "depth")
+                pair_held :@KernelLmx 0
+                if: Printer\arena_place\field(arena cells) = Printer\field\frame || Printer\arena_place\field(arena cells) = Printer\field\square
+                    pair_label :@KernelLmx Names\arena_slot\lookup(arena cells)
+                    pair_frame :@KernelLmx (cast: (@KernelLmx) cells@)
+                    if: pair_label != 0 && length(pair_label) > 1U && ((cast: (@char) pair_label\storage))[length(pair_label) - 1U] = '[' && length(pair_frame) = 1U
+                        kept_wanted :@KernelLmx state\wanted
+                        kept_found :@KernelLmx state\found
+                        state\wanted := Names\arena_bytes_count\intern(arena (cast: (@char) pair_label\storage) length(pair_label) - 1U)
+                        state\found := 0
+                        if: state\wanted != 0 && Walk\state_to_int\find(state) = 1 && state\found != 0 && Walk\arena_type_to_int\array(arena state\found) != 0 && Walk\arena_type_to_int\pointer(arena state\found) = 0
+                            pair_fields :@KernelTypeFields (cast: (@KernelTypeFields) state\found\storage)
+                            pair_shape :@KernelLmx (cast: (@KernelLmx) (pair_fields\axes)@)
+                            if: pair_shape != 0 && length(pair_shape) = 2U
+                                pair_held := state\found
+                        state\wanted := kept_wanted
+                        state\found := kept_found
                 at :@WalkType Walk\state_to_ref_type\cell(state)
-                outcome :int Walk\state_slot_out_to_int\type(state cells at)
-                held :@KernelLmx at\type
+                outcome :int 0
+                held :@KernelLmx pair_held
+                if: pair_held != 0
+                    # the first coordinate is walked as an index of its own
+                    outcome := Walk\state_slot_out_to_int\type(state (cast: (@@) (cast: (@KernelLmx) cells@)\storage) at)
+                else:
+                    outcome := Walk\state_slot_out_to_int\type(state cells at)
+                    held := at\type
                 state\top := state\top - 1U
                 if: outcome != 0
                     return: outcome
@@ -14816,7 +14835,8 @@ immutable:
                     # an Array of the language (a local `source :[]int [1 2 3]`) is indexed through its storage, as the elements were stored: `((cast: (@int) source\storage))[i]`
                     held_fields :@KernelTypeFields (cast: (@KernelTypeFields) array_held\storage)
                     held_shape :@KernelLmx (cast: (@KernelLmx) (held_fields\axes)@)
-                    if: held_shape = 0 || length(held_shape) != 1U
+                    # a lone index is linear over the whole Array, whatever its axes (:2042)
+                    if: held_shape = 0 || length(held_shape) = 0U
                         return: Walk\state_form_to_int\note(state "square")
                     held_element :@KernelLmx (cast: (@KernelLmx) (held_fields\target)@)
                     # an element held by value is read and written by its fields alone: its value as a whole, its address and a copy into it are not written yet

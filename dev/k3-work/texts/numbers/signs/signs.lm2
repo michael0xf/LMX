@@ -1,0 +1,35 @@
+# A CONSTANT OF DECIMALS IS WHAT THE SAME OPERATION GIVES AT RUN (html/LMX_semantics :181; fable_pc, 24 December 2026): each pair is one number with one exponent, by the door
+Signs:
+    a :decimal 1.50
+    z :decimal 0
+    of:
+        return: decimal
+        minus_run:
+            return: -Signs\a
+        minus_written:
+            c :decimal -1.50
+            return: c
+        less_run:
+            return: Signs\z - Signs\a
+        less_written:
+            c :decimal 0 - 1.50
+            return: c
+        times_run:
+            b :decimal 2.0
+            return: Signs\a * b
+        times_written:
+            c :decimal 1.50 * 2.0
+            return: c
+        plus_run:
+            b :decimal 0.50
+            return: Signs\a + b
+        plus_written:
+            c :decimal 1.50 + 0.50
+            return: c
+Waiting:
+    n :int 0
+    go:
+        Waiting\n := Waiting\n + 1
+        if: Waiting\n < 1500
+            sys.endturn()
+Waiting\go()

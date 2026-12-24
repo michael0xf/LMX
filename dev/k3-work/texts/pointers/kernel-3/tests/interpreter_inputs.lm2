@@ -1,0 +1,61 @@
+include: "<stddef.h>"
+
+# WHAT THE INTERPRETER GIVES A METHOD IS WHAT THE COMPILED PROGRAM GIVES IT (24 December 2026): a string taken as `@char` ends with a zero that its length does not count, whatever its length; an empty one has an address; the inputs that
+# stand under `const:` and in `@: a b` are counted, named and filled as the others. Each case is a text of its own, `main: return: int / run: …`, read into a graph and run. The number of the case that failed, 0 where all are right
+InterpreterInputs:
+    import: @layout
+    text_expected:
+        text :@char
+        expected :ulonglong
+        # the words of a refusal, 0 where a value is expected
+        words :@char 0
+        return: int
+        # 1 where the text gives what is expected
+        gives:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            refused :@P0Document 0
+            graph :@KernelLmx L1Graph\arena_bytes_count_refusal\read(arena text Memory\text\measure(text) @refused)
+            if: graph = 0
+                return: 0
+            cells :@@ (cast: (@@) graph\storage)
+            group :@KernelLmx (cast: (@KernelLmx) cells[length(graph) - 1U])
+            method :@KernelLmx (cast: (@KernelLmx) ((cast: (@@) group\storage))[length(group) - 1U])
+            graph\parent := Thread\item_to_ref_lmx\graph(Thread\ref_lmx\current())
+            value :@StaticValue (cast: (@StaticValue) Memory\count_size\allocate(1U sizeof(StaticValue)))
+            if: value = 0
+                return: 0
+            rule :@char 0
+            flow :int Interpreter\arena_group_method_arguments_result_rule_to_int\run(arena group method 0 value @rule 0 0)
+            right :int 0
+            if: words = 0
+                right := (cast: (int) (flow = Interpreter\flows\returned && value\state = Static\states\known && value\magnitude = expected))
+            else:
+                right := (cast: (int) (rule != 0 && Memory\text\measure(rule) = Memory\text\measure(words) && Memory\left_right_count\compare(rule words Memory\text\measure(words)) = 0))
+            Memory\address\free(value)
+            return: right
+    return: int
+    run:
+        if: InterpreterInputs\text_expected\gives("main:\n    return: int\n    run:\n        return: (cast: (int) Memory\\text\\measure(\"abcdefg\"))\n" 7ULL) = 0
+            return: 1
+        if: InterpreterInputs\text_expected\gives("main:\n    return: int\n    run:\n        return: (cast: (int) Memory\\text\\measure(\"abcdefgh\"))\n" 8ULL) = 0
+            return: 2
+        if: InterpreterInputs\text_expected\gives("main:\n    return: int\n    run:\n        return: (cast: (int) Memory\\text\\measure(\"abcdefghijklmno\"))\n" 15ULL) = 0
+            return: 3
+        if: InterpreterInputs\text_expected\gives("main:\n    return: int\n    run:\n        return: (cast: (int) Memory\\text\\measure(\"abcdefghijklmnopqrstuvw\"))\n" 23ULL) = 0
+            return: 4
+        if: InterpreterInputs\text_expected\gives("main:\n    return: int\n    run:\n        return: (cast: (int) Memory\\text\\measure(\"\"))\n" 0ULL) = 0
+            return: 5
+        if: InterpreterInputs\text_expected\gives("main:\n    return: int\n    run:\n        a :[]char \"a\\0bc\"\n        return: (cast: (int) length(a))\n" 4ULL) = 0
+            return: 6
+        if: InterpreterInputs\text_expected\gives("held:\n    const: text :@char\n    n :int\n    const: other :@char\n    more :int\n    return: int\n    of:\n        return: n * 10 + more\nmain:\n    return: int\n    run:\n        return: held\\of(\"a\" 3 \"b\" 4)\n" 34ULL) = 0
+            return: 7
+        if: InterpreterInputs\text_expected\gives("held:\n    const: text :@char\n    n :int\n    return: int\n    of:\n        return: n\nmain:\n    return: int\n    run:\n        return: held\\of(n := 3 text := \"a\")\n" 3ULL) = 0
+            return: 8
+        if: InterpreterInputs\text_expected\gives("held:\n    const: text :@char\n    n :int\n    return: int\n    of:\n        return: n\nmain:\n    return: int\n    run:\n        return: held\\of(\"a\" 3 4)\n" 0ULL "more arguments than the method has inputs") = 0
+            return: 9
+        if: InterpreterInputs\text_expected\gives("held:\n    @: a b\n    k :int\n    return: int\n    of:\n        @: c := a, none := 0\n        if: none != 0\n            return: 1\n        p :@int (cast: (@int) c)\n        q :@int (cast: (@int) b)\n        return: p@ + q@ + k\nmain:\n    return: int\n    run:\n        x :int 5\n        return: held\\of(@x @x 7)\n" 17ULL) = 0
+            return: 10
+        if: InterpreterInputs\text_expected\gives("held:\n    @: a\n    return: int\n    of:\n        return: (cast: (int) (a = 0))\nmain:\n    return: int\n    run:\n        return: held\\of(0)\n" 1ULL) = 0
+            return: 11
+        return: 0
+end: InterpreterInputs

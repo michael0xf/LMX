@@ -1,0 +1,29 @@
+Money:
+    total :decimal 0.10
+    a_to_decimal:
+        a :decimal
+        return: decimal
+        twice:
+            return: a + a
+    debt :decimal -1.50
+    signed:
+        return: decimal
+        local:
+            x :decimal -1.50
+            return: x
+        less:
+            x :decimal 0 - 1.50
+            return: x
+        graph:
+            return: Money\debt
+    kept:
+        return: decimal
+        now:
+            return: Money\total
+Waiting:
+    n :int 0
+    go:
+        Waiting\n := Waiting\n + 1
+        if: Waiting\n < 1500
+            sys.endturn()
+Waiting\go()

@@ -19,11 +19,11 @@ COMPONENTS="arena types records names parser graph expression binding translator
 files_of() {
     case "$1" in
         arena) echo "arena checkpoint ownership tables memory" ;;
-        types) echo "types common_table conversion_index conversion_table frame_types" ;;
-        records) echo "records runtime_records record_words arrays array_commit array_snapshot" ;;
+        types) echo "types common_table conversion_index conversion_table" ;;
+        records) echo "records runtime_records arrays" ;;
         names) echo "names" ;;
         parser) echo "reader scan text literal numbers square_parts source_document parser_service" ;;
-        graph) echo "graph builder fold admission l1_graph printer writer graph_walk syntax_graph graph_put graph_tool address_table" ;;
+        graph) echo "graph builder fold admission l1_graph printer writer graph_walk graph_put graph_tool address_table" ;;
         expression) echo "operations operand static" ;;
         binding) echo "modifiers" ;;
         interpreter) echo "interpreter interpreter_post interpreter_numbers door native_rows" ;;

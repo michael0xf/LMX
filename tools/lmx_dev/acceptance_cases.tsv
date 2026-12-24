@@ -20,10 +20,6 @@ parser_random	parser_random.lm2	ParserRandomCheck\run	0
 static_rules	static_rules.lm2	StaticRulesCheck\run	0	
 graph_tables	graph_tables.lm2	GraphTablesCheck\run	0	
 arrays	arrays.lm2	ArrayCheck\run	0	
-array_commit	array_commit.lm2	ArrayCommitCheck\run	0	
-array_snapshot	array_snapshot.lm2	ArraySnapshotCheck\run	0	
-array_snapshot_reason	array_snapshot_reason.lm2	ArraySnapshotReasonCheck\run	0	
-array_snapshot_oom	array_snapshot_oom.lm2	ArraySnapshotOOMCheck\run	0	
 mark_byte	mark_byte.lm2	MarkByteCheck\run	0	
 places	places.lm2	PlacesCheck\run	0	
 places_context	places_context.lm2	PlacesContextCheck\run	0	
@@ -612,3 +608,8 @@ post_native_made	post_native_made.lm2	PostNativeMade\turn	0	a letter to a made T
 type_of_value	type_of_value.lm2	TypeOfValue\run	0	packages: numbers; T read in the body is an input the caller fills (:607): type(value) is what type(x) reads; `T := type(x)` at the call; T takes no position
 interpreter_pointers	interpreter_pointers.lm2	InterpreterPointers\run	0	p[i], p + n, p - q, p += n, p++ and p < q in the interpreter; memory no arena holds is followed by the program's own text only
 root_list_call	root_list_call.lm2	RootList\run	0	a call among the elements of a written list, computed once before the statement
+root_place_formal	root_place_formal.lm2	RootPlaceFormal\run	refused:11	a Structure declares no variables of its TYPE
+root_place_local	root_place_local.lm2	RootPlaceLocal\run	refused:11	a Structure declares no variables of its TYPE
+sqlite_purchases	../programs/sqlite_purchases.lm2	-	0	packages: sqlite; a database made, rows written, closed, opened again and read; a statement that SQLite refuses is told by its words
+sqlite_examples	../programs/sqlite_examples.lm2	-	0	packages: sqlite; three programs of the catalogue (docs/core_catalog/examples/data_sqlite_*): bound values 42, a rollback 50, a snapshot 7
+sqlite_two_threads	../programs/sqlite_two_threads.lm2	-	0	packages: sqlite; a made Thread writes by a connection of its own while the root reads by another

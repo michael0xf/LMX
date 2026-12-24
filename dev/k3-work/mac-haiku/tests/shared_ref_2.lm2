@@ -5,15 +5,16 @@ include: "<stddef.h>"
 # The program aims the places at run time, after the base text is read: the cycle is made at run time, after A and B are read: A\next is aimed at B, B\next at A.
 # The checks: sys.toLmx gives a text that is EXACTLY the expected text below; sys.fromLmx of it and sys.toLmx again give the same bytes;
 # and the identity holds in the restored graph: A's place reaches B, B's place reaches A, and following A's place and then the place next of B gives A again (A\next@\next@ is A). Each failed check returns its own code (set-up 1 to 3, texts 4 to 7, set-up 8 to 10, identity 11 to 15).
-# The expected text (the book's forms, from the page's table, line 55: a pointer place with a target writes `name :TYPE @path`, TYPE as declared, `:@X` as in `p :@Model @xs[1]`; a target written later is reached through
-# the common ancestor; a Structure whose parent is another's is a mention `name: Other`; a Structure is written once, under its parent):
-#   Root:
-#       A:
-#           next :@B @(Root\B)
-#       B:
-#           next :@A @A
-#   (the path with a backslash is in parentheses, @(Root\B): grammar line 1116 and the table at line 55; page line 100 writes @Root\B without them, for opus or fable_pc to correct)
-# What today's Writer does (read on 23 December on f472c8b6b, nothing run here; where a printed form is given it is mac-sonnet's run on 1a47c49fa+b3ae4db17):
+# The expected text is the Writer's own markup, as mac-sonnet's run printed it for slice 1 (no trailing line break): a Structure is `name(` ... `)`,
+# a pointer place is `name :TYPE @path` with the declared TYPE (the page's form, line 55); a target written later is reached through the common
+# ancestor, and a Structure whose parent is another's is a mention `name: Other` (case 4):
+#   Root: A(
+#       next :@B @(Root\B)
+#   ) B(
+#       next :@A @A
+#   )
+#   (the parentheses in @(Root\B) are fable_pc's answer of 23 December; page line 100 still writes @Root\B without them)
+# What today's Writer does (read on 23 December on f472c8b6b, nothing run here; the printed forms: mac-sonnet's run on 1a47c49fa+b3ae4db17 gives the addresses, their slice 1 gives the forms above):
 # - A pointer place is a leaf of the walk (graph_walk.lm2:169-171): A's place prints as `next :@B N_B` and B's as `next :@A N_A`, two decimal addresses. Mac-sonnet's run printed `next :@B 4672665944` for A's place.
 # - So today's text has no recursion and is not a cycle; the two numbers mean something only in the arena that wrote them (inference from printer.lm2:450-478).
 # Corrected on 23 December after mac-sonnet's run (SHARED-REFS-20261223.md): the text is made with Literal\arena_bytes_count\text, the lookups start at root,
@@ -49,7 +50,7 @@ SharedRef2:
         text :@KernelLmx sys.toLmx(arena root)
         if: text = 0
             return: 4
-        expected :@char "Root:\n    A:\n        next :@B @(Root\\B)\n    B:\n        next :@A @A"
+        expected :@char "Root: A(\n    next :@B @(Root\\B)\n) B(\n    next :@A @A\n)"
         if: length(text) != Memory\text\measure(expected) || Memory\left_right_count\compare((cast: (@char) text\storage) expected Memory\text\measure(expected)) != 0
             return: 5
         again :@KernelLmx sys.fromLmx(arena text)

@@ -5,14 +5,15 @@ include: "<stddef.h>"
 # The program aims the places at run time, after the base text is read: after copy(@Source), which leaves parents intact, Holder's cell holds Source's Structure: the record of Source is put into the cell, as writer_copy.lm2 does.
 # The checks: sys.toLmx gives a text that is EXACTLY the expected text below; sys.fromLmx of it and sys.toLmx again give the same bytes;
 # and the identity holds in the restored graph: Holder's cell, after the restore, is Source itself: one Structure, not a copy. Each failed check returns its own code (set-up 1 to 3, texts 4 to 7, set-up 8 to 10, identity 11 to 15).
-# The expected text (the book's forms, from the page's table, line 55: a pointer place with a target writes `name :TYPE @path`, TYPE as declared, `:@X` as in `p :@Model @xs[1]`; a target written later is reached through
-# the common ancestor; a Structure whose parent is another's is a mention `name: Other`; a Structure is written once, under its parent):
+# The expected text is the Writer's own markup, as mac-sonnet's run printed it for slice 1 (no trailing line break): a Structure is `name(` ... `)`,
+# a pointer place is `name :TYPE @path` with the declared TYPE (the page's form, line 55); a target written later is reached through the common
+# ancestor, and a Structure whose parent is another's is a mention `name: Other` (case 4):
 #   Root:
 #       Source:
 #           v :int 3
 #       Holder:
 #           cell: Source
-# What today's Writer does (read on 23 December on f472c8b6b, nothing run here; where a printed form is given it is mac-sonnet's run on 1a47c49fa+b3ae4db17):
+# What today's Writer does (read on 23 December on f472c8b6b, nothing run here; the printed forms: mac-sonnet's run on 1a47c49fa+b3ae4db17 gives the addresses, their slice 1 gives the forms above):
 # - The Writer decides by TYPE alone (graph_walk.lm2:169-170): Source is written where the cell is, as an ordinary child. Its parent Root is never mentioned, and there is no refusal (writer.lm2:54-62).
 # - The text is then read back with the Builder making the Structure being built the parent of each child (builder.lm2:160, 1418): the copy's own parent does not survive the text.
 # Corrected on 23 December after mac-sonnet's run (SHARED-REFS-20261223.md): the text is made with Literal\arena_bytes_count\text, the lookups start at root,

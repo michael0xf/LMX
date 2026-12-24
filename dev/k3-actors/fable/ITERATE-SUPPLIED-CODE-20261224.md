@@ -298,3 +298,26 @@ Nothing depends on whether the callee has an input `total`, so a callee that gai
 question «is this actual named» is asked of the field as it stands in the call's list; the removal belongs to the
 evaluation of the group's region. (Section 22 of WALK-NOTES asked for one method «the field as grouping leaves
 it»: it is not to be called before this test.)
+
+**Correction to the section above (the same hour; I had not opened 6.1.3).** html/LMX_semantics.en.md:569-573,
+«Assignment within an actual expression»: «When `v := expression` forms the entire argument, the call supplies input
+`v` by name. Inside a larger expression the assignment writes to `v` in the receiving call. Its value contributes to
+the expression without taking a separate position in the argument list. For f with first input x and another
+declared place v, `f(1 + (v := 2) + 3)` supplies one positional actual, 6, and sets that call's v to 2. A caller's
+separate v is unchanged.» And 6.2.3 (:659-661): «At runtime the method determines each argument's role. It obtains a
+VALUE once on demand, selects a destination for PLACE and reads data or declarations for DATA. To execute a
+retained body the method uses the common evaluator `sys.eval`.»
+So, restated:
+- `f(total := total + 2)`: the entire argument; by name; no such input is an error. Stands.
+- `f((total := total + 2))`: one positional field, a group (grammar :352; the author, 1 December). Stands. What it
+  IS depends on the ROLE of the input it goes to, which the callee's declaration gives:
+  - an input that RETAINS a body (`@: body`): the group is the body; it is not evaluated at the call; run later, its
+    `total` is the writer's place where the receiving call has none of that name (7.7.1: the body «directly changes
+    the original live total from demo»). Stands.
+  - an input that takes a VALUE: **withdrawn, mine:** «for an ordinary input, its value» as the writer's
+    assignment. By 6.1.3 the assignment writes `total` OF THE RECEIVING CALL where it has such a place, and the
+    caller's is unchanged. Where the receiving call has no `total`, the book has no sentence; by the general rule
+    of names it is then the writer's (D).
+- So Opus was right that the callee's places matter for an assignment INSIDE an actual: the book says so in so many
+  words, and the silent change he feared (a callee that gains a place of that name) is the book's own behaviour
+  there. Only the entire-argument form is an error for an unknown name.

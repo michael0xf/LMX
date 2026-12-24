@@ -48,7 +48,10 @@ for path in pathlib.Path(sys.argv[1]).rglob("*.lm2"):
 PY
 # a seed that has a branch for this system reads `mac:` itself: main is translated as it is, nothing cut
 if grep -q -E '^#(el)?if defined\(__APPLE__\)' "$OUT/seed/copy.c"; then
-    translate "$OUT/seed/lmx" "$OUT/b" "$OUT/whole" "main as it is, by the seed's tool"
+    # two steps always (mac): the C of a tool is printed by the translator that made it, the C of the programs by the tool's own, and the two must be one
+    translate "$OUT/seed/lmx" "$OUT/a" "$OUT/whole" "main as it is, by the seed's tool"
+    build "$OUT/a/lmx.c" "$OUT/a/lmx"
+    translate "$OUT/a/lmx" "$OUT/b" "$OUT/whole" "main as it is, by that"
     build "$OUT/b/lmx.c" "$OUT/b/lmx"
     echo "TOOL $OUT/b/lmx"
     exit 0

@@ -1,0 +1,13 @@
+# a dense int block read by name: H\int\a and H\int\b (LMX_semantics :274; block_defaults.lm2 is the pattern); expected 0
+IntBlockReadName:
+    import: @layout
+    H:
+        int: a := 7, b := 8
+    ---
+    return: int
+    run:
+        if: H\int\a != 7
+            return: 1
+        if: H\int\b != 8
+            return: 2
+        return: 0

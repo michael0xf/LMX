@@ -1,0 +1,11 @@
+# the element count of a dense int block: length(H\int) is 2 (LMX_semantics 13.3: length(S) is the immediate field or element count); expected 0
+IntBlockLength:
+    import: @layout
+    H:
+        int: a := 7, b := 8
+    ---
+    return: int
+    run:
+        if: length(H\int) != 2
+            return: 1
+        return: 0

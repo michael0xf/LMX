@@ -1,0 +1,28 @@
+# dense_counter_module.lm2 (mac-haiku for mac, 24 December 2026; mac's case a): a module with a counter in its DATA, `size_t: used := 0U, room := 0U`;
+# its method writes used := used + 1 and both names are read bare; room stays 0 (expected 0)
+DenseCounterModule:
+    import: @layout
+    return: int
+    Counter:
+        size_t: used := 0U, room := 0U
+        return: size_t
+        bump:
+            used := used + 1
+            return: used
+        room_of:
+            return: room
+        used_of:
+            return: used
+    ---
+    run:
+        if: Counter\room_of() != 0U
+            return: 1
+        if: Counter\bump() != 1U
+            return: 2
+        if: Counter\used_of() != 1U
+            return: 3
+        if: Counter\room_of() != 0U
+            return: 4
+        if: Counter\bump() != 2U
+            return: 5
+        return: 0

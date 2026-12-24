@@ -1,0 +1,9 @@
+# case	test file	entry	expected exit	note
+int_block_length	../programs/int_block_length.lm2	IntBlockLength\run	0	the element count of a dense int block: length(H\int) is 2 (LMX_semantics 13.3: length(S) is the immediate field or element count); expected 0
+int_block_read_bare	../programs/int_block_read_bare.lm2	IntBlockReadBare\run	0	a dense int block read by the bare names a and b in the methods of its group (block_defaults.lm2 pattern); expected 0
+int_block_read_index	../programs/int_block_read_index.lm2	IntBlockReadIndex\run	0	a dense int block read by index: H\int[0] and H\int[1] (a[i] selects an Array element, LMX_semantics :2117); expected 0
+int_block_read_name	../programs/int_block_read_name.lm2	IntBlockReadName\run	0	a dense int block read by name: H\int\a and H\int\b (LMX_semantics :274; block_defaults.lm2 is the pattern); expected 0
+int_block_write_name	../programs/int_block_write_name.lm2	IntBlockWriteNameOnly\run	0	a write to a dense int block by name, read back by name: H\int\b := 9, H\int\b is 9 and H\int\a stays 7 (LMX_semantics :274); expected 0
+int_block_write_name_read_index	../programs/int_block_write_name_read_index.lm2	IntBlockWriteName\run	0	write a dense int block by name, read it by index: H\int\b := 9, then H\int[1] is 9 and H\int\a stays 7 (LMX_semantics :274, :2117); expected 0
+dense_counter_module	../programs/dense_counter_module.lm2	DenseCounterModule\run	0	a module with a counter in its DATA (size_t used, room): a method writes used := used + 1 and both names are read bare
+dense_int_locals	../programs/dense_int_locals.lm2	DenseIntLocals\run	0	int: a := 1, b := 2 inside a method stays two locals; a write to a leaves b; each call starts them again

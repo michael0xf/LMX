@@ -15,6 +15,10 @@ blocks (`size_t: used := 0U, room := 0U`, l1_cname, l1_emit_decl, l1_emit_expr..
 see the names. Next: walk element places (state_places_names_collect / PlaceList). Asked mac-finder for
 dev/k3-work/mac-finder/DENSE-WALK.md and mac-haiku for cases in dev/k3-work/mac/dense/; mac-sonnet writes the
 interpreter, Writer and copier readers after its speed hash and wants the hash when the kernel translates.
+First walk spot (probe over c3282ae20, the draft restricted to groups without methods): with `H\int` as a record the
+path `H\int\a` gets no TYPE `int` («an operation whose operands only a conversion joins !=») — the path step over a
+named dense Array comes first, then bare names / module counters (mac-finder's table: dev/k3-work/mac-finder/
+DENSE-WALK.md; its 13 readers of a holder's cells).
 
 Written 23 December 2026, 13:20, before an app restart (the author's order, relayed by mac-opus), and again after the
 app reported that part of the session was not saved while the disk was full. This file is enough to go on without the

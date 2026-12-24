@@ -1,0 +1,22 @@
+# dense_int_locals.lm2 (mac-haiku for mac, 24 December 2026; mac's case b): `int: a := 1, b := 2` inside a method stays two locals; a write to a does not
+# touch b, and each call starts them again (expected 0)
+DenseIntLocals:
+    import: @layout
+    return: int
+    Pair:
+        return: int
+        calc:
+            int: a := 1, b := 2
+            a := a + 10
+            if: a != 11
+                return: 1
+            if: b != 2
+                return: 2
+            return: a * 100 + b
+    ---
+    run:
+        if: Pair\calc() != 1102
+            return: 1
+        if: Pair\calc() != 1102
+            return: 2
+        return: 0

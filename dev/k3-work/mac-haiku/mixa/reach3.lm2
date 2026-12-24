@@ -1,0 +1,18 @@
+include: "<stddef.h>"
+
+# dev/k3-work/mac-haiku/mixa/reach3.lm2 (mac-haiku, 24 December 2026): one call of each method of docs/com.mtk.map/mixamanager/ports/vterm.lm2, which no
+# check reaches (the ports are not in the native package). The calls give the group's parameters in the order of the draft; a pointer parameter gets the
+# null constant. Translation only: nothing of this is compiled against libvterm or run. Where the Tool refuses a call's method, the call is taken out.
+MixaReach3:
+    import: @layout
+    start:
+        return: int
+        run:
+            s1 :@c.VTerm MixaVTerm\size\fit(0 24 80)
+            t1 :size_t MixaVTerm\transfer\received(0 0 0)
+            t2 :size_t MixaVTerm\transfer\outgoing(0 0 0)
+            MixaVTerm\keyboard\send(0 0 65 0)
+            l1 :size_t MixaVTerm\line\read(0 0 80 0 0)
+            MixaVTerm\cursor\read(0 0 0)
+            MixaVTerm\release\close(0)
+            return: 0

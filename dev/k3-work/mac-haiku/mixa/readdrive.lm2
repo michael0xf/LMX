@@ -63,4 +63,6 @@ MixaRead:
                 bad := bad + 1
             if: MixaRead\file\test("docs/com.mtk.map/rights/owner.lmx") != 0
                 bad := bad + 1
+            if: MixaRead\file\test("docs/com.mtk.map/mixamanager/terminals.lmx") != 0
+                bad := bad + 1
             return: bad

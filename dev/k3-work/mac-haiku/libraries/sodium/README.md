@@ -50,6 +50,7 @@
 
 - `export.h` удаляет `__attribute__` для компиляторов, которые не GCC и не clang. Поэтому `CRYPTO_ALIGN` здесь не даёт выравнивания. Векторы от этого не меняются.
 - randombytes на этой сборке читает `/dev/urandom` (проверено препроцессором). Ветка arc4random для macOS выбирается по `__ENVIRONMENT_MAC_OS_X_VERSION_MIN_REQUIRED__`, которого TinyCC не задаёт. `/dev/urandom` тоже системный CSPRNG, но не arc4random.
+- Windows (не проверено, проверит haiku): случайные байты берутся из `RtlGenRandom` (advapi32.dll); исходник просит её через `#pragma comment(lib, …)`. TinyCC, вероятно, этой строки не исполняет, поэтому при сборке для Windows advapi32 надо подключить явно.
 
 ## Не сделано
 

@@ -1,0 +1,22 @@
+--- a/html/LMX_semantics.en.md
++++ b/html/LMX_semantics.en.md
+@@ -2061,7 +2061,7 @@ The meaning of each count depends on the brackets or parentheses around it.
+ | `@(N)T` for positive integer N | N pointer levels. |
+ | `[](sizes)T` for a nonempty one-dimensional integer Array | Exact outer-to-inner extents supplied by its elements; zero extents are permitted. |
+ 
+-![[3]int has one axis of length 3. [](3)int has three axes of unspecified lengths.](figures/LMX_semantics-brackets.en.svg)
++![[3]int has one axis of length 3. \[\](3)int has three axes of unspecified lengths.](figures/LMX_semantics-brackets.en.svg)
+ 
+ Given `sizes :[]int [2 2 3 3]`, reading `sizes` in `[](sizes)T` yields the same concrete type as `[2][2][3][3]T`. An individual extent may be zero. The number of axes and the pointer depth must be positive.
+ 
+--- a/html/LMX_semantics.ru.md
++++ b/html/LMX_semantics.ru.md
+@@ -2061,7 +2061,7 @@ values :[][3]int [1 2 3
+ | `@(N)T` при положительном целом N | N уровней указателей. |
+ | `[](sizes)T` для непустого одномерного целочисленного Массива | Точные размеры от внешнего к внутреннему, заданные элементами; нулевые размеры допустимы. |
+ 
+-![У массива [3]int одна ось длиной 3. У [](3)int три оси, их размеры не заданы.](figures/LMX_semantics-brackets.ru.svg)
++![У массива [3]int одна ось длиной 3. У \[\](3)int три оси, их размеры не заданы.](figures/LMX_semantics-brackets.ru.svg)
+ 
+ Пусть размеры заданы массивом `sizes :[]int [2 2 3 3]`. Тогда `[](sizes)T` даёт тот же конкретный тип, что и `[2][2][3][3]T`. Размер отдельной оси может быть нулевым. Число осей и глубина указателя всегда положительны.
+ 

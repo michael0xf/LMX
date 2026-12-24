@@ -1,0 +1,270 @@
+file	line	kind	text
+arrays.lm2	388	name-bind	                        if: named != 0 && Names\arena_slot_record\bind(arena @into[index] named) != 0
+arrays.lm2	462	name-bind	                    if: named != 0 && Names\arena_slot_record\bind(arena @into[index] named) != 0
+builder.lm2	74	name-bind	                                    if: spelled = 0 || (spelled != name && Names\arena_slot_record\rename(arena slot spelled) != 0)
+builder.lm2	183	name-bind	                if: spelling != 0 && Names\arena_address_record\bind(arena made spelling) != 0
+builder.lm2	262	name-bind	                if: Names\arena_slot_record\rename(arena slot declared) != 0
+builder.lm2	330	name-bind	                return: Names\arena_slot_record\rename(arena slot declared)
+builder.lm2	729	name-bind	                if: copy = 0 || value = 0 || Names\arena_address_record\bind(arena value word) != 0
+builder.lm2	1371	name-bind	                    if: word = 0 || Names\arena_address_record\bind(arena word Names\arena_bytes_count\intern(arena, (cast: (@char) first\storage) + 1U, length(first) - 1U)) != 0
+builder.lm2	1522	name-bind	                    if: made = 0 || mark = 0 || Names\arena_address_record\bind(arena mark Names\arena_bytes_count\intern(arena ":" 1U)) != 0 || Names\arena_address_record\bind(arena made declared) != 0
+builder.lm2	1530	name-bind	                        if: word = 0 || Names\arena_address_record\bind(arena word head) != 0
+builder.lm2	1538	name-bind	                            if: Names\arena_address_record\bind(arena head head) != 0
+builder.lm2	1557	name-bind	                if: Names\arena_slot_record\rename(arena @slots[index - 1U] declared) != 0
+exchange.lm2	299	name-bind	                if: bound = 0 || Names\arena_slot_record\rename(ask\donor slots + (ask\given - 1U) bound) != 0
+exchange.lm2	421	name-bind	                if: name = 0 || Names\arena_slot_record\rename(ask\donor slots + (ask\given - 1U) name) != 0
+exchange.lm2	1469	name-bind	                            Names\arena_slot_record\rename(arena slots + put timed)
+exchange.lm2	1473	name-bind	                            Names\arena_slot_record\rename(arena slots + put stated)
+fold.lm2	497	name-bind	                    if: plain = 0 || Names\arena_address_record\bind(arena plain spelling) != 0
+fold.lm2	501	name-bind	                if: made = 0 || Names\arena_address_record\bind(arena made spelling) != 0
+fold.lm2	513	name-bind	                if: made = 0 || Names\arena_address_record\bind(arena made spelling) != 0
+graph_put.lm2	280	name-bind	                if: Names\arena_address_record\bind(put\arena (cast: (@byte) object) spelling) != 0
+graph_put.lm2	450	name-bind	                    if: spelling = 0 || Names\arena_address_record\bind(put\arena one spelling) != 0
+graph_put.lm2	481	name-bind	                    if: spelling = 0 || Names\arena_address_record\bind(put\arena one spelling) != 0
+graph_put.lm2	643	name-bind	                return: Names\arena_address_record\bind(put\arena (cast: (@byte) put\objects[cell]) (cast: (@KernelLmx) put\objects[name]))
+graph_transfer.lm2	596	name-bind	                    if: carried = 0 || Names\arena_slot_record\bind((cast: (@KernelArena) (fields\destination)@) into carried) != 0
+interpreter.lm2	516	name-bind	                if: Names\arena_address_record\bind(arena record name) != 0
+names.lm2	177	name-bind	                if: Names\arena_address_record\bind(arena spelling spelling) != 0
+names.lm2	325	name-bind	                return: Names\arena_slot_record\bind(arena slot spelling)
+names.lm2	338	name-bind	                return: Names\arena_address_record\bind(arena slot@ record)
+names.lm2	342	name-bind	                return: Names\arena_address_record\bind(arena slot@ record)
+native_rows.lm2	182	name-bind	                if: Names\arena_slot_record\rename(arena cells number_name) != 0
+operations.lm2	846	name-bind	                if: Names\arena_address_record\bind(list\arena made name) != 0
+reader.lm2	279	name-bind	                    if: list\head != 0 && Names\arena_address_record\bind(state\arena made list\head) != 0
+reader.lm2	296	name-bind	                if: list\head != 0 && Names\arena_address_record\bind(state\arena made list\head) != 0
+reader.lm2	334	name-bind	                if: list\head != 0 && Names\arena_address_record\bind(state\arena made list\head) != 0
+reader.lm2	363	name-bind	                if: list\head != 0 && Names\arena_address_record\bind(state\arena made list\head) != 0
+reader.lm2	918	name-bind	                if: written = 0 || mark = 0 || Names\arena_address_record\bind(state\arena written mark) != 0
+reader.lm2	3333	name-bind	                            if: word = 0 || Names\arena_address_record\bind(state\arena made word) != 0
+reader.lm2	3346	name-bind	                        if: Names\arena_address_record\bind(state\arena literal numeric) != 0
+reader.lm2	3360	name-bind	                if: spelling = 0 || record = 0 || Names\arena_address_record\bind(state\arena record spelling) != 0
+reader.lm2	3517	name-bind	                if: made = 0 || Names\arena_address_record\bind(arena made square_name) != 0
+reader.lm2	3654	name-bind	                if: name = 0 || Names\arena_address_record\bind(state\arena tree name) != 0
+reader.lm2	3949	name-bind	                if: Names\arena_address_record\bind(state\arena step step) != 0
+reader.lm2	3990	name-bind	                if: Names\arena_address_record\bind(state\arena made made) != 0
+reader.lm2	4050	name-bind	                        if: typed = 0 || (spelling != 0 && Names\arena_address_record\bind(state\arena typed spelling) != 0)
+syntax_graph.lm2	22	name-bind	                if: Names\arena_address_record\bind(arena node name) != 0
+syntax_graph.lm2	46	name-bind	                if: Names\arena_address_record\bind(arena node head) != 0
+syntax_graph.lm2	61	name-bind	                if: value = 0 || Names\arena_address_record\bind(arena value name) != 0
+syntax_graph.lm2	85	name-bind	                    if: Names\arena_address_record\bind(arena values + i * width (cast: (@KernelLmx) labels[i])) != 0
+syntax_graph.lm2	88	name-bind	                if: Names\arena_address_record\bind(arena array name) != 0
+unit.lm2	1504	name-bind	                                if: Names\arena_slot_record\rename(arena held + count Names\arena_slot\lookup(arena slots + at)) != 0
+walk_text.lm2	28	name-bind	                    Names\arena_slot_record\bind(arena @cells[0] name)
+builder.lm2	162	parent	                        sys.changeParent((cast: (@KernelLmx) cells[at]) root)
+builder.lm2	189	parent	                    sys.changeParent((cast: (@KernelLmx) made) structure)
+builder.lm2	1543	parent	                            sys.changeParent((cast: (@KernelLmx) fields[1]) made)
+builder.lm2	1548	parent	                            sys.changeParent((cast: (@KernelLmx) inner[at]) made)
+builder.lm2	1563	parent	                    sys.changeParent((cast: (@KernelLmx) record) structure)
+door.lm2	411	parent	                graph\parent := root
+executor.lm2	101	parent	                fields\parent := RuntimeRecords\arena_value_to_ref_ref\make(arena parent)
+executor_mail.lm2	59	parent	                sys.changeParent(payload graph)
+executor_mail.lm2	96	parent	                    sys.changeParent(environment payload)
+graph_transfer.lm2	468	parent	                        sys.changeParent(copied, (cast: (@KernelLmx) parent))
+graph_transfer.lm2	662	parent	                                sys.changeParent(after, (cast: (@KernelLmx) (stood\value)@))
+interpreter.lm2	3319	parent	                frame\parent := Interpreter\state_group_to_ref_InterpreterFrame\active(state group\parent)
+l1_emit_expr.lm2	1077	parent	                # sys\changeParent(S, P) is S->parent = P: the sign stands between the two operands
+l1_emit_expr.lm2	1112	parent	                        # sys\changeParent(S, P) stores a new parent in the header of S (L1 section 3.1, «the explicit sys.changeParent operation changes parent»): S->parent = P, an operation of two operands
+message.lm2	118	parent	                    thread\parent := RuntimeRecords\arena_value_to_ref_ref\make(arena 0)
+operations.lm2	588	parent	                            inner\parent := grown
+operations.lm2	590	parent	                grown\parent := list\holder
+operations.lm2	672	parent	                        held\parent := node
+operations.lm2	710	parent	                group\parent := made
+operations.lm2	717	parent	                made\parent := outer
+operations.lm2	718	parent	                node\parent := made
+operations.lm2	726	parent	                node\parent := outer
+operations.lm2	735	parent	                        inner\parent := node
+operations.lm2	897	parent	                group\parent := made
+operations.lm2	902	parent	                made\parent := outer
+operations.lm2	931	parent	                made\parent := outer
+operations.lm2	961	parent	                made\parent := outer
+reader.lm2	293	parent	                made\parent := list\pholder
+reader.lm2	371	parent	                sys.changeParent(made head)
+reader.lm2	641	parent	                    cells\parent := frame
+reader.lm2	760	parent	                            sys.changeParent((cast: (@KernelLmx) ops\roots[i + k]) block)
+reader.lm2	809	parent	                        sys.changeParent((cast: (@KernelLmx) ops\roots[i]) made)
+reader.lm2	3527	parent	                        # sys.changeParent takes a Structure: a value (a number, a name) has no parent to change, and the call would write the square's address into its bytes
+reader.lm2	3529	parent	                            sys.changeParent(part_field made)
+reader.lm2	3561	parent	                    sys.changeParent(path_made head)
+reader.lm2	3585	parent	                sys.changeParent(made head)
+reader.lm2	3851	parent	                        sys.changeParent((cast: (@KernelLmx) value) head)
+records.lm2	162	parent	                sys.changeParent(result parent)
+stub.lm2	234	parent	                                    child\parent := root
+translator.lm2	485	parent	                    structure\parent := Thread\item_to_ref_lmx\graph(Thread\ref_lmx\current())
+translator.lm2	492	parent	                structure\parent := kept_parent
+types.lm2	62	parent	                    sys.changeParent(root 0)
+types.lm2	68	parent	                    sys.changeParent(meta root)
+types.lm2	70	parent	                    sys.changeParent(size root)
+types.lm2	72	parent	                    sys.changeParent(pointer root)
+types.lm2	74	parent	                    sys.changeParent(structure root)
+types.lm2	76	parent	                    sys.changeParent(character root)
+types.lm2	78	parent	                    sys.changeParent(integer root)
+types.lm2	80	parent	                    sys.changeParent(unsigned_integer root)
+types.lm2	82	parent	                    sys.changeParent(long_integer root)
+types.lm2	84	parent	                    sys.changeParent(real root)
+types.lm2	86	parent	                    sys.changeParent(characters root)
+types.lm2	88	parent	                    sys.changeParent(absent_size root)
+types.lm2	90	parent	                    sys.changeParent(expression_size root)
+types.lm2	92	parent	                    sys.changeParent(message root)
+types.lm2	94	parent	                    sys.changeParent(thread_type root)
+types.lm2	159	parent	                    sys.changeParent(axes characters)
+types.lm2	206	parent	                        sys.changeParent(row root)
+types.lm2	228	parent	                        sys.changeParent(item 0)
+types.lm2	1336	parent	                sys.changeParent(root 0)
+walk.lm2	4252	parent	            # whether the name is an operator of the language, `sys.name` (the module sys holds the methods a program adds to the language: sys.alignof, sys.changeParent, sys.fromLmx, sys.bindNatives)
+admission.lm2	485	length	                made\length := count
+arrays.lm2	114	length	                item\length := count
+arrays.lm2	252	length	                item\length := count
+arrays.lm2	372	length	                    instance\length := length(structure)
+arrays.lm2	445	length	                instance\length := length(source)
+builder.lm2	156	length	                root\length := made
+builder.lm2	167	length	                    root\length := old
+builder.lm2	1554	length	                    structure\length := length(structure) - 1U
+builder.lm2	1567	length	                structure\length := length(structure) - 1U
+graph_put.lm2	971	length	                made\length := count
+graph_transfer.lm2	457	length	                    copied\length := length(old)
+interpreter.lm2	3140	length	                head\length := length(method)
+records.lm2	163	length	                result\length := count
+service.lm2	89	length	                entries\length := 0U
+thread.lm2	350	length	                        children\length := length(children) - 1U
+tool.lm2	684	length	                        onto\length := items
+types.lm2	63	length	                    root\length := sizeof(KernelRootFields) / sizeof(@)
+types.lm2	160	length	                    axes\length := 1U
+types.lm2	207	length	                        row\length := sizeof(KernelLinkFields) / sizeof(@)
+types.lm2	229	length	                        item\length := sizeof(KernelTypeFields) / sizeof(@)
+types.lm2	1337	length	                root\length := sizeof(KernelRootFields) / sizeof(@)
+admission.lm2	77	type	                @KernelLmx: written := Records\value\type_of(literal), string := (cast: (@KernelLmx) literal)
+l1_emit_fn.lm2	504	type	                        piece := prototype_of\text(arena := arena, data := fn_parent, name := text_name, exported := is_exported)
+builder.lm2	733	cell-value	                made_cells[1] := value
+builder.lm2	1550	cell-value	                    slots[index - 1U] := made
+builder.lm2	1556	cell-value	                slots[index - 1U] := record
+collection.lm2	497	cell-value	                set\slots[at] := value
+conversion_index.lm2	100	cell-value	                slots[at] := row
+deliver.lm2	82	cell-value	                slots[envelope_fields\address] := address
+deliver.lm2	83	cell-value	                slots[envelope_fields\payload] := payload
+door.lm2	548	cell-value	                    slots[at] := (cast: (@) record)
+door.lm2	558	cell-value	                        slots[at] := (cast: (@) named)
+door.lm2	564	cell-value	                    slots[at] := (cast: (@) Literal\arena_bytes_count\text(arena words Memory\text\measure(words)))
+door.lm2	569	cell-value	                    slots[at] := (cast: (@) Records\arena_description_source\write(arena, Types\arena_to_ref_lmx\size(arena), @line))
+door.lm2	573	cell-value	                    slots[at] := (cast: (@) Records\arena_description_source\write(arena, Types\arena_to_ref_lmx\size(arena), @column))
+exchange.lm2	235	cell-value	                slots[Exchange\fields\kind] := Records\arena_description_source\write(arena, Types\arena_to_ref_lmx\integer(arena), @kind)
+exchange.lm2	236	cell-value	                slots[Exchange\fields\wait] := Records\arena_description_source\write(arena, Literal\arena_spelled\system(arena "ulonglong"), @wait)
+exchange.lm2	237	cell-value	                slots[Exchange\fields\path] := path
+exchange.lm2	238	cell-value	                slots[Exchange\fields\inputs] := inputs
+exchange.lm2	239	cell-value	                slots[Exchange\fields\value] := value
+exchange.lm2	240	cell-value	                slots[Exchange\fields\handles] := handles
+exchange.lm2	274	cell-value	                slots[ask\named] := (cast: (@) Literal\arena_bytes_count\text(ask\donor text Memory\text\measure(text)))
+exchange.lm2	289	cell-value	                slots[ask\named] := (cast: (@) Literal\arena_bytes_count\text(ask\donor (cast: (@char) name\storage) length(name)))
+exchange.lm2	334	cell-value	                slots[ask\given] := (cast: (@) Records\arena_description_source\write(ask\donor, Literal\arena_spelled\system(ask\donor type), place))
+exchange.lm2	351	cell-value	                slots[ask\given] := (cast: (@) Numbers\arena_family_negative_magnitude_exponent_to_ref_byte\exact(ask\donor Types\arena_to_ref_lmx\written_decimal(ask\donor) negative magnitude exponent))
+exchange.lm2	1465	cell-value	                            slots[0] := (cast: (@) came)
+exchange.lm2	1468	cell-value	                            slots[put] := (cast: (@) Records\arena_description_source\write(arena, Types\arena_to_ref_lmx\integer(arena), @passed))
+exchange.lm2	1472	cell-value	                            slots[put] := (cast: (@) Records\arena_description_source\write(arena, Types\arena_to_ref_lmx\integer(arena), @(wait\state)))
+exchange.lm2	1503	cell-value	                slots[0] := (cast: (@) came)
+executor_mail.lm2	91	cell-value	                        slots[index] := argument
+graph_put.lm2	251	cell-value	                    cells[slot] := object
+graph_put.lm2	316	cell-value	                    cells[index] := Records\arena_description\fresh(put\arena Types\arena_to_ref_lmx\absent_pointer(put\arena))
+graph_put.lm2	1089	cell-value	                    cells[at] := Records\arena_description\fresh(arena Types\arena_to_ref_lmx\absent_size(arena))
+graph_put.lm2	1091	cell-value	                    cells[at] := Records\arena_description_source\write(arena Types\arena_to_ref_lmx\size(arena) @extent)
+graph_tool.lm2	550	cell-value	                        slots[j] := kept[j]
+graph_tool.lm2	723	cell-value	                state\slots[state\depth] := 0U
+graph_tool.lm2	1229	cell-value	                state\slots[top] := state\slots[top] + words
+graph_tool.lm2	1725	cell-value	                        state\slots[top] := state\slots[top] + 1U
+graph_tool.lm2	1861	cell-value	                                    state\slots[top] := state\slots[top] + 1U
+graph_tool.lm2	1889	cell-value	                                            state\slots[top] := state\slots[top] + 1U
+interpreter.lm2	544	cell-value	                slots[frame\used] := record
+interpreter.lm2	1009	cell-value	                    cells[at] := (cast: (@) record)
+interpreter.lm2	3196	cell-value	                                head\slots[head\count] := (cast: (@) record)
+interpreter.lm2	3566	cell-value	                    slots[0] := numbered
+interpreter.lm2	3567	cell-value	                    slots[1] := tests
+interpreter.lm2	3733	cell-value	                    slots[0] := Records\arena_description_source\write(donor, Types\arena_to_ref_lmx\thread_pointer(donor), @service)
+interpreter.lm2	3734	cell-value	                    slots[2] := Records\arena_description_source\write(donor, Types\arena_to_ref_lmx\integer(donor), @code)
+interpreter.lm2	3735	cell-value	                    slots[3] := Literal\arena_bytes_count\text(donor rule Memory\text\measure(rule))
+interpreter.lm2	3737	cell-value	                        slots[4] := Literal\arena_bytes_count\text(donor (cast: (@char) name\storage) length(name))
+interpreter.lm2	3739	cell-value	                        slots[4] := Literal\arena_bytes_count\text(donor "?" 1U)
+interpreter.lm2	3740	cell-value	                    slots[1] := Records\arena_description_source\write(donor, Types\arena_to_ref_lmx\size(donor), (cast: (@size_t) asked[0]))
+l1_headers.lm2	248	cell-value	                    cells[0] := (cast: (@) name)
+l1_headers.lm2	249	cell-value	                    cells[1] := (cast: (@) kind)
+l1_headers.lm2	250	cell-value	                    cells[2] := heads[2]
+l1_headers.lm2	305	cell-value	                    cells[0] := (cast: (@) canonical)
+l1_headers.lm2	306	cell-value	                    cells[1] := heads[3]
+l1_headers.lm2	355	cell-value	                    cells[0] := (cast: (@) name)
+l1_headers.lm2	356	cell-value	                    cells[1] := (cast: (@) root)
+l1_headers.lm2	357	cell-value	                    cells[2] := heads[4]
+l1_state.lm2	128	cell-value	                    cells[0] := (cast: (@) name)
+l1_state.lm2	129	cell-value	                    cells[1] := heads[list]
+l1_state.lm2	263	cell-value	                    cells[0] := (cast: (@) name)
+l1_state.lm2	264	cell-value	                    cells[1] := (cast: (@) target)
+l1_state.lm2	265	cell-value	                    cells[2] := heads[5]
+names.lm2	103	cell-value	                        table\slots[2U * at] := address
+names.lm2	104	cell-value	                        table\slots[2U * at + 1U] := made
+names.lm2	491	cell-value	                        index\slots[2U * at] := key
+names.lm2	492	cell-value	                        index\slots[2U * at + 1U] := row
+names.lm2	519	cell-value	                        index\slots[at] := spelling
+native_rows.lm2	181	cell-value	                cells[0] := (cast: (@) record)
+operations.lm2	708	cell-value	                cells[0] := (cast: (@) group)
+operations.lm2	709	cell-value	                cells[1] := (cast: (@) node)
+operations.lm2	725	cell-value	                slots[0] := held
+operations.lm2	865	cell-value	                    slots[list\slot] := item
+operations.lm2	895	cell-value	                cells[0] := (cast: (@) group)
+operations.lm2	896	cell-value	                cells[1] := item
+parser_service.lm2	124	cell-value	                        slots[ParserService\reply_fields\graph] := graph
+parser_service.lm2	135	cell-value	                        slots[ParserService\reply_fields\code] := Records\arena_description_source\write(arena, Types\arena_to_ref_lmx\integer(arena), @code)
+parser_service.lm2	136	cell-value	                        slots[ParserService\reply_fields\line] := Records\arena_description_source\write(arena size @line)
+parser_service.lm2	137	cell-value	                        slots[ParserService\reply_fields\column] := Records\arena_description_source\write(arena size @column)
+parser_service.lm2	138	cell-value	                        slots[ParserService\reply_fields\message] := Literal\arena_bytes_count\text(arena, message, Memory\text\measure(message))
+parser_service.lm2	161	cell-value	                        slots[ParserService\reply_fields\text] := Literal\arena_bytes_count\text(arena, (cast: (@char) made\storage), length(made))
+parser_service.lm2	164	cell-value	                        slots[ParserService\reply_fields\code] := Records\arena_description_source\write(arena, Types\arena_to_ref_lmx\integer(arena), @failed)
+parser_service.lm2	165	cell-value	                        slots[ParserService\reply_fields\line] := Literal\arena_bytes_count\text(arena, message, Memory\text\measure(message))
+parser_service.lm2	180	cell-value	                    cells[ParserService\reply_fields\parser] := Records\arena_description_source\write(arena, Types\arena_to_ref_lmx\thread_pointer(arena), @service)
+parser_service.lm2	181	cell-value	                    cells[ParserService\reply_fields\number] := Records\arena_description_source\write(arena, Types\arena_to_ref_lmx\size(arena), number)
+parser_service.lm2	260	cell-value	                    slots[ParserService\request_fields\number] := numbered
+parser_service.lm2	261	cell-value	                    slots[ParserService\request_fields\operand] := operand
+parser_service.lm2	262	cell-value	                    slots[ParserService\request_fields\kind] := kinded
+post.lm2	173	cell-value	                    slots[index] := row
+reader.lm2	756	cell-value	                        slots[k] := ops\roots[i + k]
+reader.lm2	805	cell-value	                    slots[i] := ops\roots[i]
+reader.lm2	2299	cell-value	                slots[0] := (cast: (@) alone)
+reader.lm2	2303	cell-value	                slots[1] := (cast: (@) expression)
+reader.lm2	3401	cell-value	                    slots[0] := (cast: (@) alone)
+reader.lm2	3410	cell-value	                        slots[turn] := (cast: (@) made_square)
+reader.lm2	3416	cell-value	                            slots[turn] := (cast: (@) made_group)
+reader.lm2	3423	cell-value	                                slots[turn] := (cast: (@) made_path)
+reader.lm2	3428	cell-value	                                slots[turn] := (cast: (@) piece)
+reader.lm2	3947	cell-value	                cells[0] := (cast: (@) group)
+reader.lm2	3948	cell-value	                cells[1] := (cast: (@) state\hold)
+reparent.lm2	35	cell-value	                slots[index] := value
+reparent.lm2	189	cell-value	                                slots[index] := row
+reparent.lm2	227	cell-value	                                slots[index] := row
+service.lm2	238	cell-value	                slots[at] := row,
+service.lm2	280	cell-value	                slots[(fields\count)@] := 0
+stub.lm2	353	cell-value	                    slots[index] := argument
+syntax_graph.lm2	19	cell-value	                slots[0] := left
+syntax_graph.lm2	21	cell-value	                    slots[1] := right
+syntax_graph.lm2	43	cell-value	                    slots[i] := items[i]
+tool.lm2	602	cell-value	                slots[0] := root
+tool.lm2	836	cell-value	                                cells[0] := lender
+tool.lm2	837	cell-value	                                cells[1] := answer\tests
+tool.lm2	838	cell-value	                                cells[2] := held
+translator.lm2	257	cell-value	                    slots[at] := kept[at]
+translator.lm2	299	cell-value	                slots[count] := Translator\arena_parent_rule_node\diagnostic(arena made rule\bytes culprit)
+translator.lm2	411	cell-value	                slots[0] := Translator\arena_parent_rule_node\diagnostic(arena made rule node)
+translator.lm2	423	cell-value	                slots[0] := Translator\arena_parent_rule_node\diagnostic(arena made rule node)
+translator.lm2	490	cell-value	                    slots[0] := (cast: (@) structure)
+types.lm2	310	cell-value	                axis_slots[0] := unknown
+types.lm2	352	cell-value	                    slots[i] := RuntimeRecords\arena_value_to_ref_ref\make(arena 0)
+unit.lm2	481	cell-value	                    slots[at] := kept[at]
+unit.lm2	486	cell-value	                slots[at] := (cast: (@) made)
+walk.lm2	60	cell-value	                    cells[filled] := (cast: (@) (block + filled))
+walk.lm2	443	cell-value	                        state\cells[at] := (cast: (@) (block + (at - state\room)))
+walk.lm2	640	cell-value	                        slots[at] := given[at]
+walk.lm2	1045	cell-value	                            slots[made] := (cast: (@) slot)
+walk.lm2	3456	cell-value	            # of S is `@S` and `slots[n] := …` replaces the address a slot holds (LMX_semantics :2276-2282)
+walk.lm2	4568	cell-value	                index\cells[entry] := at
+walk.lm2	4643	cell-value	                    index\os_cells[index\os_count] := at
+walk.lm2	4646	cell-value	                    index\import_cells[index\import_count] := at
+walk.lm2	5561	cell-value	                            element_cells[elements] := (cast: (@) (square_cells + square_at))
+walk.lm2	14119	cell-value	                    cells[index] := state\want_cell
+walk.lm2	16654	cell-value	                        slots[at] := state\held_slots[at]
+walk.lm2	16662	cell-value	                state\held_slots[state\held_count] := (cast: (@) slot)
+walk_text.lm2	21	cell-value	                cells[0] := slot@
+walk_text.lm2	25	cell-value	                    cells[0] := (cast: (@) plain_copy)

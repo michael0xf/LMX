@@ -38,6 +38,10 @@ while IFS="$(printf '\t')" read -r name file entry expected note; do
             *) unmapped="$unmapped $package" ;;
         esac
     done
+    # a SLJIT row includes <sljitLir.c>: its folder, and the Mac row of the tool's lmx.build (the switches of SLJIT, as the tool's C is built with them)
+    case "$file" in
+        sljit_*) INC="$INC -I $ROOT/third_party/sljit/sljit_src $(sed -n 's/^mac\.switches=//p' "$T/lmx.build" | tr -d '\r')" ;;
+    esac
     if [ -n "$unmapped" ]; then
         got="unmapped:$(echo $unmapped | tr ' ' ',')"
     elif [ ! -f "$src" ]; then

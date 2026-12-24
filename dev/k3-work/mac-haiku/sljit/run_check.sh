@@ -1,8 +1,10 @@
 #!/bin/sh
 # dev/k3-work/mac-haiku/sljit/run_check.sh (mac-haiku, 24 December 2026): the SLJIT check of docs/runtime_server/sljit (its README's steps, on this Mac):
-# the modules runtime.lm2, check/check.lm2 and the kernel's tests/sljit_emit.lm2 are translated by the Tool of c81693b3d with check/recipe.lm2 and
-# check/program.lm2, the product's C is compiled by TinyCC with the Mac switches of the Tool's lmx.build, the SLJIT folder as include folder and the
-# define of the README, and the program is run. Its output lines and its exit code are printed. Nothing under docs/ is changed.
+# the modules sljit_emit.lm2 (kernel tests), runtime.lm2 and every module of check/ (check, coverage, compound) are translated by the Tool folder
+# given as the argument (round 3: c81693b3d; round 4: c61f5eb98) with check/recipe.lm2 and check/program.lm2; the product's C is compiled by TinyCC
+# with the Mac switches of that Tool's lmx.build and the SLJIT folder as include folder. The README's allocator define is set on Linux only: on
+# macOS the Apple allocator of sljit_src is used (the define does not compile on this Mac: implicit declaration of secure_getenv, not checked
+# whether macOS lacks it). The program's output lines and its exit code are printed. Nothing under docs/ is changed.
 #   sh dev/k3-work/mac-haiku/sljit/run_check.sh <Tool folder> <work folder, outside the repository, not there yet>
 # Run from the root of the checkout.
 set -u
@@ -15,7 +17,11 @@ TCC=${TCC:-$HOME/.local/opt/lmx-tcc-mac/bin/tcc}
 J=docs/runtime_server/sljit
 K=lmx-dev/kernel-3
 mkdir -p "$P/src/modules" "$P/out" || exit 2
-cp "$K/tests/sljit_emit.lm2" "$J/runtime.lm2" "$J/check/check.lm2" "$P/src/modules/" || exit 2
+cp "$K/tests/sljit_emit.lm2" "$J/runtime.lm2" "$P/src/modules/" || exit 2
+# every module of check/ (check, coverage, compound; the round before had only check): program.lm2 and recipe.lm2 are not modules
+for m in "$J"/check/*.lm2; do
+    case "$m" in */program.lm2|*/recipe.lm2) ;; *) cp "$m" "$P/src/modules/" || exit 2 ;; esac
+done
 ( cd "$P/out" && "$T/lmx" "$ROOT/$J/check/recipe.lm2" "$P/src" "$ROOT/$J/check/program.lm2" "$P/out" ) > "$P/translate.out" 2> "$P/translate.err"
 t=$?
 echo "translate by the Tool: exit $t"

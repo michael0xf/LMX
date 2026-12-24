@@ -3512,17 +3512,7 @@ immutable:
                 if: state\auto_name != 0
                     taken_head := Walk\state_auto_word_to_ref_lmx\spelled(state head)
                 read :@KernelLmx Builder\arena_head_status_to_ref_lmx\classify(arena taken_head status marker template structure)
-                # the unit meets the TYPE `decimal` (Unit: the module's include: lines); down the Arrays and pointers of the head
-                met :@KernelLmx read
-                while: state\decimal_met = 0 && met != 0
-                    if: Types\arena_type_to_int\decimal_cell(arena met) != 0
-                        state\decimal_met := 1
-                    else:
-                        met_fields :@KernelTypeFields (cast: (@KernelTypeFields) met\storage)
-                        if: met_fields\family = Types\arena_to_ref_lmx\characters(arena) || met_fields\family = Types\arena_to_ref_lmx\pointer(arena)
-                            met := (cast: (@KernelLmx) (met_fields\target)@)
-                        else:
-                            met := 0
+                Walk\state_decimal_to_int\met(state read)
                 if: read != 0 && Walk\arena_type_to_int\pointer(arena read) != 0
                     target :@KernelLmx Walk\arena_type_to_ref_lmx\target(arena read)
                     if: target != 0
@@ -3592,7 +3582,7 @@ immutable:
                 if: into = 0
                     return: 1
                 if: Types\arena_type_to_int\bigint_cell(arena into) != 0
-                    Walk\state_rule_to_int\refuse(state "a bigint is not written in the code of a method yet")
+                    Walk\state_form_to_int\note(state "a bigint is not written in the code of a method yet")
                     return: 0
                 # a written number at a `decimal` place is taken by its own spelling, exactly, not through an int or a double
                 if: Types\arena_type_to_int\decimal_cell(arena into) != 0
@@ -3615,7 +3605,7 @@ immutable:
                 outcome :int Walk\state_slot_out_to_int\type(state value shown)
                 state\top := state\top - 1U
                 if: shown\type != 0 && Types\arena_type_to_int\bigint_cell(arena shown\type) != 0
-                    Walk\state_rule_to_int\refuse(state "a bigint is not written in the code of a method yet")
+                    Walk\state_form_to_int\note(state "a bigint is not written in the code of a method yet")
                     return: 0
                 state\callee := kept_callee
                 state\wanted := kept_wanted
@@ -3729,6 +3719,25 @@ immutable:
                     return: 2
                 return: 0
         ---
+        state_decimal_to_int:
+            state :@WalkState
+            type :@KernelLmx
+            return: int
+            # the unit meets the TYPE `decimal` in a TYPE of a method (Unit: the module's include: lines), down its Arrays and pointers; 0
+            met:
+                arena :@KernelArena state\arena
+                walked :@KernelLmx type
+                while: state\decimal_met = 0 && walked != 0
+                    if: Types\arena_type_to_int\decimal_cell(arena walked) != 0
+                        state\decimal_met := 1
+                    else:
+                        fields :@KernelTypeFields (cast: (@KernelTypeFields) walked\storage)
+                        if: fields\family = Types\arena_to_ref_lmx\characters(arena) || fields\family = Types\arena_to_ref_lmx\pointer(arena)
+                            walked := (cast: (@KernelLmx) (fields\target)@)
+                        else:
+                            walked := 0
+                return: 0
+        ---
         state_formal_to_ref_lmx:
             state :@WalkState
             formal :@@
@@ -3747,6 +3756,8 @@ immutable:
                         into := Walk\state_view_to_ref_lmx\classify(state head @status 0 0 Walk\state_head_to_ref_lmx\base(state head))
                         if: status != 0
                             into := 0
+                # an input that the builder settled is a record, read without classifying its head
+                Walk\state_decimal_to_int\met(state into)
                 return: into
         ---
         state_into_value_text_to_int:

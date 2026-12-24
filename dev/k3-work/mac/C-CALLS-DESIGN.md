@@ -83,6 +83,16 @@ The actuals' TYPEs are known where a `c.` call is typed (`foreign:` at :9908, ea
 known at the sites that take it: the declaration of a place, an assignment, an input of a call, `return:`, `cast:`; a call as a statement (:7026) takes none. So the
 collection stands at those six sites, each asking `foreign:` for the shape; anything else is the refusal «give the result of c.name a place of its TYPE».
 
+## Slice 1 (statement calls), by files
+
+1. kernel/layout.lm2: WalkState gets the list of keys (name, shape), grown like `tests`.
+2. kernel/walk.lm2 (:7026, a `c.` call as a statement, in a program that reaches the interpreter): each actual's TYPE by `state_slot_out_to_int type`, its class
+   as NativeThunks spells a shape; the key recorded once.
+3. kernel/translator.lm2 (:175): the list goes to NativeThunks write, which adds a table `lm_c_rows` {name, shape, entry} and one thunk per key to the added texts;
+   the whole unit declares the table empty, a program's own overrides it (splice prints the program's tables over the ready ones).
+4. kernel/interpreter.lm2: a `c.` statement whose name is not a method asks `lm_c_rows` by (name, shape of the computed actuals), only from a frame of its own
+   (`frame_top_to_int owned`), and calls the thunk; no row refuses in words.
+
 ## Delegated
 
 mac-finder: the inventory (done, C-CALLS.md). mac-haiku: one test per shape once the answer to

@@ -1,0 +1,2 @@
+sys_thread	sys_thread.lm2	SysThreadCheck\run	0	sys.thread makes a Thread of a Structure without CODE
+sys_thread_two	sys_thread_two.lm2	SysThreadTwo\run	7	two makings, two Threads; the maker Structure unchanged

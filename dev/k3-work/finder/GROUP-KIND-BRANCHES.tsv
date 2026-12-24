@@ -1,0 +1,77 @@
+file:line	method	condition (kind test)	side: group	side: otherwise	class	note
+builder.lm2:524	arena_head_status_to_ref_lmx	slots[i] kind = group	baseless := 1	(next test)	?	cannot tell from 3 lines
+builder.lm2:548	arena_head_status_to_ref_lmx	slots[i-1] kind = group	i < 2 → return 0 (prefix of count)	continue	?	count prefix after @; depth/rank meaning not read
+builder.lm2:1013	arena_square_names	kind = group	opens := 1	kind = frame branch	?	
+builder.lm2:1300	list_place_to_int	kind = group	Builder\cells\block	frame → Builder\cells\value	c	group is a block of several places, frame a value
+catalogue.lm2:117	printer_int	value = group	word := "group"	square → "square"	c	name of the kind for printing
+graph.lm2:113	cell_asked (kind)	(return kind)	Printer\field\group	—	c	the kind itself
+interpreter.lm2:273	state_base_step_to_ref_lmx	step kind != group	return Interpreter…stepped(...)	group path: chooser operand	?	
+interpreter.lm2:1748	state_slot_to_int	slot kind = group	state_structure_to_int\walked(slot)	bare word / atom branch	c	a group of several is walked as a Structure
+interpreter.lm2:2233	state_slot_to_int (cast)	holder length 2 and cells kind = group	reads over and kind	refuse "a cast of this form is not interpreted"	b	cast wants a two-member group; a single value would not be the same
+interpreter_numbers.lm2:239	arena_node_to_int	field frame, group or declaration	inner / writes(inner)	other fields skipped	?	membership
+interpreter_post.lm2:88	arena_graph_to_int	field = group and name = 0	found := 1	frame with name → heads_statement	?	anonymous group as a found letter; meaning not read
+l1_graph.lm2:286	pointer_head	part kind != group (not last)	return head (refuse/stop)	continue marks	c	marks of a head: a group is a marked part
+unit.lm2:1720	state_list_key_at_to_int	field = group	body len 1 → value of the single member; else root	—	a	single-member group unwrapped
+unit_declarations.lm2:440	arena_slot_to_int	kind != group or name known	return 0	held cells	?	declaration names vs groups
+unit_declarations.lm2:470	arena_slot_to_int	kind != frame and != group	return 0	continue	?	
+walk.lm2:313	state_into_to_int	cur kind = group (with limit)	above cells …	—	?	
+walk.lm2:1594	state_array_list_to_int	kind = group (or square …)	note "array_element"	other kinds continue	c	a group in an Array list is several elements
+walk.lm2:2053	state_many_text_to_int	cell kind != group and not many-structure	return -1 (not a group assignment)	counted unfolded (group assignment)	c	group on the left of := is the assignment
+walk.lm2:2079	state_many_text_to_int	answer frame length 1 and group	note "a group returned by a call, assigned to a group"	statement continues	c	call result group on the right
+walk.lm2:2365	state_many_slot_to_int	slot kind = group	members of the group, one by one	—	c	places of a group assignment
+walk.lm2:2466	state_written_group_to_ref_lmx	value kind != group	return 0	group of length 1 → its member (unless it declares a field); else the group is a written Structure	a	wrapper removal by hand
+walk.lm2:2533	state_counted_to_int	parts kind != group	return -1	numbered (counted names) length 1 …	c	group of counted parts
+walk.lm2:2692	state_default_to_int	field frame or group	frame with name → …; return 1	other kinds → asking	?	a group counts as having a default
+walk.lm2:3112	state_unset_to_int	field not in (frame, group, square, declaration, depth)	return 0	holder cells	?	membership
+walk.lm2:3154	state_unset_to_int	step_field frame, square or group	step_holder cells	—	?	membership
+walk.lm2:3315	state_unset_to_int	field not in set	return 0	holder cells	?	membership
+walk.lm2:3436	state_data_to_ref_lmx	word kind = group and length 1	word := its single member (loop)	—	a	single-member group unwrapped in a loop
+walk.lm2:6320	state_slot_indent_text_to_int	field = group	…\cells(slot)	declaration → other text	c	group printed as its cells
+walk.lm2:6527	state_slot_indent_text_to_int (for)	opening group and length 1	opening := its single member	opening stays (the initialization group)	a	single-member group unwrapped
+walk.lm2:7616	state_holder_text_to_int	given kind = group	shape := given (group as the shape)	—	?	cannot tell what the shape group means
+walk.lm2:7764	arena_slot_to_size_t	field not in set	return 0	holder	?	membership
+walk.lm2:8200	state_table_to_int	field in set (frame, group, square, declaration, disabled…)	deeper	—	?	membership (depth)
+walk.lm2:8593	arena_slot_to_int	field = group	held length 1 → path of the single member; else 0	field frame → …	a	single-member group unwrapped
+walk.lm2:8647	state_slot_to_int	kind = group	group_holder length 1 → inside	—	a	single-member group unwrapped
+walk.lm2:8710	state_slot_to_int	item_field in set	item_holder length …	—	?	membership (stack size)
+walk.lm2:8932	state_slot_to_int	field = group	inner length 1 → …; else 0	—	a	single-member group unwrapped, refusal otherwise
+walk.lm2:8952	state_slot_to_int	field = group	held length 1 → …; else 0	—	a	as 8932
+walk.lm2:8986	state_slot_to_int	while kind = group and length 1	cell := single member (loop)	—	a	single-member group unwrapped in a loop
+walk.lm2:9056	state_slot_to_int	field = group	held length 1 → …; else 0	—	a	as 8932
+walk.lm2:9130	state_slot_out_to_int	field = group	grouped()	field = frame → framed()	c	group and frame take different ways: group of several fields vs frame
+walk.lm2:9661	state_slot_out_to_int (cast)	holder length 2 and operands kind = group	wrapped length 1 → …	refuse "cast"	b	cast operand as a one-member group; a single value would mean the same
+walk.lm2:10253	state_node_name_to_int_piece	kind frame or group	inner := cells[at]	—	?	membership (both descend)
+walk.lm2:10325	state_slot_to_int_piece_catches	kind frame or group	inner	—	?	membership
+walk.lm2:10527	state_slot_to_ref_ref_piece	slot kind = group and holder length 1	kind of the single member	—	a	single-member group unwrapped
+walk.lm2:10630	state_slot_indent_text_to_int_piece_block	kind = group	holder cells: each member a statement	—	c	group as a block of statements
+walk.lm2:10771	state_slot_to_int_piece	kind frame or group	holder cells	—	?	membership
+walk.lm2:10827	state_slot_name_to_int_piece	kind frame or group	inner	—	?	membership
+walk.lm2:11791	state_name_to_ref_lmx	name pattern and cell kind = frame	written (result check)	—	?	group not tested here
+walk.lm2:11924	state_name_to_ref_lmx	given kind = group	return 0	word / frame path	?	
+walk.lm2:12228	state_slot_indent_text_to_int_cells	kind = group and single member an atom	return -1	continue (group result)	?	refuse or continue; cannot tell the meaning of -1 here
+walk.lm2:12450	state_closed_to_int	field = group	return 1 (closed)	frame → 0	c	group closes, a frame does not
+walk.lm2:12765	state_step_out_to_int	parts kind != group	return -1	numbered length 1 …	a	group of one numbered step
+walk.lm2:12836	state_step_out_to_int	step kind != group or length != 1	note "path_noname"	chooser of the single member	b	path step as a one-member group; a bare name would mean the same
+walk.lm2:13830	state_slot_text_to_int	while number_cell kind = group and length 1	number_cell := single member (loop)	—	a	single-member group unwrapped
+walk.lm2:13848	state_slot_text_to_int	field = group	grouped()	field = frame → framed()	c	as 9130
+walk.lm2:14275	state_slot_text_to_int (cast)	at 0, name "cast" and operands kind = group	wrapped; length 1 → head	—	a/b	cast operand group: single member taken
+walk.lm2:14931	state_slot_text_to_int	named = 0 and kind in set	deeper	—	?	membership
+walk.lm2:15071	state_slot_text_to_int	door_field frame or group	door_cells	—	?	membership (door)
+walk.lm2:15918	state_slot_text_to_int	while above kind = group and length 1	above := single member (loop)	—	a	single-member group unwrapped
+walk.lm2:16470	state_holding_to_ref_lmx	field frame or group	inner with parent = owner	—	?	membership
+walk.lm2:16671	state_method_slot_whole_to_ref_lmx	while place kind = group and length 1	place := single member (loop)	—	a	single-member group unwrapped
+walk.lm2:16796	state_method_faults_to_int	while of_sign not atom and kind = group and length 1	of_sign := single member (loop)	—	a	single-member group unwrapped
+walk.lm2:16884	state_list_target_count_to_int	field frame or group	held; own and frame → count	—	?	membership
+walk.lm2:16908	state_value_call_to_int	field not group and not frame	return 0	held cells	?	refuses non-group/frame
+walk.lm2:16912	state_value_call_to_int	field = group	length != 1 → return 0; place := cells	—	a	single-member group unwrapped, refusal otherwise
+walk.lm2:17060	state_method_name_number_to_ref_lmx	field in (frame, group, declaration)	held	—	?	membership
+walk.lm2:17246	state_list_name_to_int	field in (frame, group, square, declaration)	held and parent test	—	?	membership
+walk.lm2:17466	state_root_slot_unsure_indent_text_to_int	field not in (frame, group, square)	return 0	name test	?	membership
+walk.lm2:17635	state_slot_name_to_int	field in set	holder	holder = 0 → return 0	?	membership
+walk.lm2:17665	state_slot_guarded_to_int	field not in set	return -1	holder cells	?	membership
+walk.lm2:17722	state_slot_literal_to_int	item_field not frame/atom/group	return -1	group or atom item passes	c	a group is an allowed item of a literal
+writer.lm2:494	arena_slot_to_int	parts kind = group	return 1	atom with colon …	c	group head in the writer's arena_slot
+writer.lm2:814	state_form	kind = group	role := group	—	c	role of a group in the form
+writer.lm2:926	form	last cell kind = group and length …	below := 0 (flag)	—	?	cannot tell
+writer.lm2:1013	state_form_to_int	kind not in (frame, group, square)	return 0	braced text	?	membership
+writer.lm2:1658	arena_list_to_size_t	kind not in (group, square, frame, depth)	return at (stop)	frame with wrapper	?	membership, stops the list

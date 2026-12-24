@@ -11134,27 +11134,22 @@ immutable:
                 state\top := state\top - 2U
                 return: result
         ---
-        state_root_written_to_int:
+        state_root_used_to_int:
             state :@WalkState
-            holder :@KernelLmx
             name :@KernelLmx
             return: int
-            # 1 where a statement under holder writes the word `name`: the left side of an assignment, or what `++` and `--` change
-            writes:
-                arena :@KernelArena state\arena
-                if: holder = 0 || name = 0
+            # 1 where the method being written already names the declaration of the root `name`
+            held:
+                if: state\root_used = 0 || name = 0
                     return: 0
-                cells :@@ (cast: (@@) holder\storage)
+                bytes :@char state\root_used\bytes
+                from :size_t 0U
                 at :size_t 0U
-                while: at < length(holder)
-                    field :int Printer\arena_place\field(arena cells + at)
-                    if: field = Printer\field\frame || field = Printer\field\group
-                        inner :@KernelLmx (cast: (@KernelLmx) cells[at])
-                        head :@KernelLmx Names\arena_slot\lookup(arena cells + at)
-                        if: field = Printer\field\frame && head != 0 && length(inner) != 0U && Walk\lmx_text_to_int\among(head ":= += -= *= /= %= &= |= ^= <<= >>= ++ --") != 0 && Names\arena_slot\lookup(arena (cast: (@@) inner\storage)) = name
+                while: at < state\root_used\used
+                    if: bytes[at] = '|'
+                        if: at - from = length(name) && Memory\left_right_count\compare(bytes + from (cast: (@char) name\storage) length(name)) = 0
                             return: 1
-                        if: Walk\state_root_written_to_int\writes(state inner name) != 0
-                            return: 1
+                        from := at + 1U
                     at := at + 1U
                 return: 0
         ---
@@ -11163,10 +11158,10 @@ immutable:
             text :@LowerText
             indent :size_t
             return: int
-            # the working places of the declarations of the root that the method writes, at its head: `lm_w_k :int <the cell of the root>`
+            # the places of the declarations of the root that the method names, at its head: `lm_w_k :int <the cell of the root>`
             opened:
                 arena :@KernelArena state\arena
-                if: state\method = 0 || state\method\parent = 0
+                if: state\method = 0 || state\method\parent = 0 || state\root_used = 0 || state\root_used\used = 0U
                     return: 0
                 root :@KernelLmx state\method
                 while: root\parent != 0
@@ -11175,12 +11170,13 @@ immutable:
                 at :size_t state\arena\system_end
                 while: at < length(root)
                     label :@KernelLmx Names\arena_slot\lookup(arena cells + at)
-                    if: label != 0 && Walk\state_root_written_to_int\writes(state state\method label) != 0
+                    if: label != 0 && Walk\state_root_used_to_int\held(state label) != 0
                         state\wanted := label
                         state\found := 0
                         met :c.NameHit sys.c\zero(c.NameHit)
                         met\level := 2
-                        if: Walk\state_into_to_int\find(state @met) = 1 && met\owner = root && met\type != 0 && root != state\group
+                        Walk\state_container_limit_into_to_int\scan(state root (cast: (size_t) -1) @met)
+                        if: met\hits = 1 && met\type != 0
                             LowerOut\text_count_to_int\spaces(text indent)
                             if: LowerOut\text_word_to_int\add(text "lm_w_") != 0 || LowerOut\text_lmx_to_int\add(text label) != 0 || LowerOut\text_word_to_int\add(text " :") != 0 || Walk\state_model_text_to_int\spelled(state met\type text) != 0 || LowerOut\text_char_to_int\put(text ' ') != 0
                                 return: 1
@@ -11227,9 +11223,12 @@ immutable:
                     if: read_call = 0
                         return: Walk\state_form_to_int\note(state "graph_place_read")
                     named :@KernelLmx state\wanted
-                    # one the method writes is its own place, filled at its head from the cell (LMX_semantics :3583: «A bare assignment changes that working place»)
-                    if: state\root_cell = 0 && state\method != 0 && state\method\parent != 0 && Walk\state_root_written_to_int\writes(state state\method named) != 0
-                        if: LowerOut\text_word_to_int\add(text "lm_w_") != 0 || LowerOut\text_lmx_to_int\add(text named) != 0
+                    # ONE PLACE AN ACTIVATION, read or written (LMX_semantics :3583): a method names it `lm_w_<name>` and fills it at its head from the cell; what it took an address of or assigned
+                    # to is that place, the cell keeps its value
+                    if: state\root_cell = 0 && state\method != 0 && state\method\parent != 0 && state\root_used != 0
+                        if: LowerOut\text_word_to_int\add(text "lm_w_") != 0 || LowerOut\text_lmx_to_int\add(text named) != 0 || Walk\state_reading_to_int\note(state) != 0
+                            return: 2
+                        if: Walk\state_root_used_to_int\held(state named) = 0 && (LowerOut\text_lmx_to_int\add(state\root_used named) != 0 || LowerOut\text_char_to_int\put(state\root_used '|') != 0)
                             return: 2
                         return: 0
                     if: LowerOut\text_word_to_int\add(text "((cast: (@") != 0 || Walk\state_model_text_to_int\spelled(state met\type text) != 0 || LowerOut\text_word_to_int\add(text ") ") != 0

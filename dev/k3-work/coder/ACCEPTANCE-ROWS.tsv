@@ -23,3 +23,4 @@ root_read	root_read.lm2	RootRead\run	0	a method reads a declaration of the root
 root_write	root_write.lm2	RootWrite\run	0	a method writes its own place, the cell of the root keeps its value
 root_hidden	root_hidden.lm2	RootHidden\run	0	the active frame wins over the root
 book_e105	book_e105.lm2	E105\run	0	the author book program e105: a root declaration read from a method
+root_once	root_once.lm2	RootOnce\run	0	an address of the place, a write through it, a nearer local

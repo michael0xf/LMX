@@ -882,6 +882,8 @@ immutable:
             arena :@KernelArena
             # 1 while the working place of a declaration of the root is filled from its cell
             root_cell :int
+            # the names of the declarations of the root that the method being written names, each closed by `|`
+            root_used :@LowerText
             ops :@OperationList
             # the room the walk's questions about an operation are answered into
             answer :@OperationAnswer

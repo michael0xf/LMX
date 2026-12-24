@@ -1,0 +1,28 @@
+include: "<stddef.h>"
+
+# structure_composed.lm2 (examples, 24 December 2026; the programs e112 and e114 of the book): a Structure whose body is `copy(@S)` holds the addresses S's
+# slots hold (LMX_semantics :3088); one whose body is `merge(@M @V)` holds its own copies, a later field replacing the model's field of the same name (:3109,
+# :3126). run returns 0, or the number of the check that failed.
+Original:
+    x :int 5
+    y :int 8
+
+Copied:
+    copy(@Original)
+Replacement:
+    y :int 9
+Combined:
+    merge(@Original @Replacement)
+
+StructureComposed:
+    import: @layout
+    return: int
+    run:
+        if: Copied\x != 5 || Copied\y != 8
+            return: 1
+        if: Combined\x != 5 || Combined\y != 9
+            return: 2
+        Original\x := 6
+        if: Copied\x != 6 || Combined\x != 5
+            return: 3
+        return: 0

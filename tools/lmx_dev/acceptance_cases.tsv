@@ -553,3 +553,10 @@ root_turns	../programs/root_turns.lm2	-	35	sys.endturn() in a root: again from i
 root_for	../programs/root_for.lm2	-	refused:15	for: in a root, not written yet
 root_each	../programs/root_each.lm2	-	refused:15	each: in a root, not written yet
 root_until	../programs/root_until.lm2	-	refused:15	until: in a root, not written yet
+decimal_from_int	decimal_from_int.lm2	DecimalFromInt\run	0	packages: numbers; an int into a decimal place: initial value, assignment, actual, result, element
+decimal_from_double_refused	decimal_from_double_refused.lm2	DecimalFromDoubleRefused\run	refused:11	a double has no route into a decimal place
+decimal_written_refused	decimal_written_refused.lm2	DecimalWrittenRefused\run	refused:11	a written number of more than 34 significant digits is not taken by a decimal
+thread_names	../programs/thread_names.lm2	ThreadNames\run	0	bare Thread and Message in a program: a local, an input and a result of @Thread; sys.thread into it; a Thread where a Message is asked
+post_main	post_main.lm2	PostMain\turn	0	a Thread whose Structure has CODE: its main algorithm, again after sys.endturn(), letters between
+post_main_fails	post_main_fails.lm2	PostMainFails\turn	0	the main algorithm of a Thread fails: the Thread stops, the program goes on
+decimal_int_sign	decimal_int_sign.lm2	DecimalIntSign\run	0	packages: numbers; a sign of an int and of a double stays C's where decimals are written, a decimal's is the library's

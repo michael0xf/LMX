@@ -16,8 +16,8 @@ BigintUnaryPlace:
         nn :bigint -(-x)
         if: nn != x
             return: 3
-        zp :bigint -0
         zz :bigint 0
+        zp :bigint -zz
         if: zp != zz
             return: 4
         nz :bigint -zz

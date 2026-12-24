@@ -33,23 +33,25 @@ BigintPower:
         ep5 :bigint -8
         if: p5 != ep5
             return: 6
-        p6 :bigint (-2) ** 4
+        mtwo :bigint -2
+        p6 :bigint mtwo ** 4
         ep6 :bigint 16
         if: p6 != ep6
             return: 7
-        p7 :bigint -2 ** 2
+        two :bigint 2
+        three :bigint 3
+        p7 :bigint -two ** 2
         ep7 :bigint -4
         if: p7 != ep7
             return: 8
-        p8 :bigint 2 ** 3 ** 2
+        p8 :bigint two ** 3 ** 2
         ep8 :bigint 512
         if: p8 != ep8
             return: 9
-        p9 :bigint 2 * 3 ** 2
+        p9 :bigint two * three ** 2
         ep9 :bigint 18
         if: p9 != ep9
             return: 10
-        two :bigint 2
         p10 :bigint two ** 200
         ep10 :bigint 1606938044258990275541962092341162602522202993782792835301376
         if: p10 != ep10
@@ -69,7 +71,8 @@ BigintPower:
         ep13 :bigint 10000000000000000000000000000000000000000
         if: p13 != ep13
             return: 14
-        p14 :bigint (-10) ** 41
+        mten :bigint -10
+        p14 :bigint mten ** 41
         ep14 :bigint -100000000000000000000000000000000000000000
         if: p14 != ep14
             return: 15

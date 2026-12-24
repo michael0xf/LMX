@@ -4,6 +4,7 @@
 # int exponent. The written numbers are decimal, except one 0x numeral (bigint_unary_place) and one octal (bigint_int_beside). Each test is a module
 # with return: int and run:, as lmx-dev/kernel-3/tests/decimal_from_int.lm2; each check returns its own number, 0 where all pass.
 # NOT RUN: the tool with the signs of bigint is not built yet (mac-numbers says when). Only the dev service's syntax check is run on these files.
+# Every expression has a bigint operand, so its TYPE is bigint: an expression of written ints is an int (mac-numbers, 24 December).
 #   python3 -B dev/k3-work/mac-haiku/bigint-signs/gen_bigint_signs.py
 import math
 import pathlib
@@ -165,8 +166,8 @@ def unary_place():
     t.check("px != x")
     t.decl("nn", "-(-x)")
     t.check("nn != x")
-    t.decl("zp", "-0")
     t.decl("zz", "0")
+    t.decl("zp", "-zz")
     t.check("zp != zz")
     t.decl("nz", "-zz")
     t.check("nz != zz")
@@ -310,12 +311,15 @@ def power():
     t.value("p4", "big ** 2", big * big)
     t.decl("m2", "-2")
     t.value("p5", "m2 ** 3", -8)
-    t.value("p6", "(-2) ** 4", 16)
-    # the book's grouping: -2 ** 2 is -(2 ** 2), and ** groups to the right
-    t.value("p7", "-2 ** 2", -4)
-    t.value("p8", "2 ** 3 ** 2", 512)
-    t.value("p9", "2 * 3 ** 2", 18)
+    # every expression below has a bigint operand: an expression of written ints is an int, and an int overflows
+    t.decl("mtwo", "-2")
+    t.value("p6", "mtwo ** 4", 16)
     t.decl("two", "2")
+    t.decl("three", "3")
+    # the book's grouping: -two ** 2 is -(two ** 2), and ** groups to the right: two ** 3 ** 2 is two ** 9
+    t.value("p7", "-two ** 2", -4)
+    t.value("p8", "two ** 3 ** 2", 512)
+    t.value("p9", "two * three ** 2", 18)
     t.value("p10", "two ** 200", 2**200)
     t.decl("seven", "7")
     t.value("p11", "seven ** 50", 7**50)
@@ -323,7 +327,8 @@ def power():
     t.value("p12", "m7 ** 51", (-7)**51)
     t.decl("ten", "10")
     t.value("p13", "ten ** 40", 10**40)
-    t.value("p14", "(-10) ** 41", (-10)**41)
+    t.decl("mten", "-10")
+    t.value("p14", "mten ** 41", (-10)**41)
     return t
 
 

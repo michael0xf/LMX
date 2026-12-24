@@ -132,3 +132,28 @@ what I first proposed and now withdraw:
 So the language's own bare names are few and are the book's: `length` («globally available», 17.4), and now
 `Thread` and `Message` as TYPEs. They are the last look of a bare name from a program; the kernel's hundred are
 not among them. The kernel's Structure `Thread`, its group of methods, stays reached with a dot.
+
+## The two roots arrive from the side of memory: sealing the kernel's part (24 Dec; on speed's question; D; nothing run)
+
+speed seals the kernel's part of the graph so that the collector, which now runs at every turn's end, judges none
+of it: the kernel's items are read with the arena's run open, into a chain that is never judged. Two things the
+read makes besides the items.
+**The rule of sealing, one for everything sealed:** nothing sealed is ever written, and nothing sealed holds the
+only reference to something that is not sealed. The book's shape for it, 15.7: «An **eternal branch** is a sealed
+branch … Its root has `parent = 0`; its contents and protected bindings are immutable»; «An initial module owned by
+R0 can therefore have process-long storage». The kernel's sources stand under `immutable:` already.
+- **(a) The root record: two, and that is right.** The sealed one is the KERNEL's root: it holds exactly the
+  kernel's cells, has no parent, and is never written; the kernel is then one sealed tree. The mutable one is the
+  PROGRAM's root, and the program's cells go into it alone. It is slice 5 of this page reached from the other
+  side. Until slices 4 and 5 the program's root also lists the kernel's cells in front, so that today's lookups
+  find what they find: those leading cells are the scaffolding of slice 1, in memory.
+  To hold: `sys.toLmx` of a product gives the bytes it gives today; `parent` of a kernel Structure is the kernel's
+  root; every place that takes «the root» says which (a Thread's graph is the program's).
+- **(b) The rows of the names: sealed with the items and never written; a bind of a sealed address makes a new row
+  in front, in the mutable chain** (the relation chains newest first). Rows left mutable, one for each cell of
+  the kernel, would be judged at every collection, which is what the sealing is to spare. That the relation is not
+  the kernel's graph is true (the author, 18 December) and says whose table it is, not where its bytes lie.
+  Before it: the count speed has not made, how many binds of a sealed address happen over the programs and who
+  makes them; and a case that after such a bind every lookup gives the new row.
+- **What guards it:** the proof over some 430 programs that no kernel item is written is a proof, not a rule. The
+  rule is `immutable`; one case is owed that a program's write to a place of the kernel is refused by it.

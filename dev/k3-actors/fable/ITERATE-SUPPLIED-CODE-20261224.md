@@ -93,3 +93,14 @@ piece kept and called after its activation has ended (native L2 cannot see it; c
 **Simple parts (haiku, mac-haiku):** the cases of slice 1 as programs with their expected values; the list of the
 book's other programs that hand a declaration or a body to a method (finder found none beside e089, e090).
 Not simple: everything else.
+
+## Two facts from a run (examples, over 8355c3dd6; not mine)
+
+1. `@: iteration body` in a group's DATA is **not taken as inputs at all**: `Work\take(@Done\go)` answers 11, «the
+   call gives more actuals than the method has inputs». With `iteration :@` the call passes. So the group form of
+   bare pointers, which the book's `cycles` writes, is a gap of its own, before anything of `iterate`.
+2. `iteration()` on such an input answers 15, «an operation whose operands only a conversion joins»: it is not read
+   as a call through the pointer. So no typing or printing of a call through a bare `@` exists today, and the one
+   signature of a piece is a new thing in the walk; `Calls\Body` is the kernel's own and is not reached from here.
+`iterate` is sonnet's now (examples). Slice 1 therefore begins with two smaller ones: the `@:` group as inputs; a
+call through a bare `@` input.

@@ -427,16 +427,33 @@ success_write	success_write.lm2	SuccessWriteCheck\run	0	success := 1 by user cod
 success_local	success_local.lm2	SuccessLocal\run	5	a local named success wins over the running Thread's
 door_input	door_input.lm2	DoorInputCheck\run	0	the text door: lines of the input into documents, documents into the queue between two lanes
 signature_inline	signature_inline.lm2	SignatureInline\run	0	a signature written at its alias in the root of the file as the TYPE of DATA and of locals (e085, e087): positional, named, public labels, an Array input
-signature_literal	signature_literal.lm2	SignatureLiteral\run	refused:15	a string literal to an Array input through a variable of a signature: not written yet, said by the translator
 exchange	exchange.lm2	ExchangeCheck\run	0	a call carried by a letter: the reply comes to its wait, letters leave at the end of a turn
 sys_thread	sys_thread.lm2	SysThreadCheck\run	0	sys.thread makes a Thread of a Structure without CODE
 sys_thread_two	sys_thread_two.lm2	SysThreadTwo\run	7	two makings, two Threads; the Structure of the maker unchanged
 native_rows_check	native_rows_check.lm2	NativeRowsCheck\run	0	the rows of the native table bound to their methods by path at a start; a path to nothing binds nothing
 bell	bell.lm2	BellCheck\run	0	the bell of the platform: a ring is kept, a wait ends by its time
 root_read	root_read.lm2	RootRead\run	0	a method reads a declaration of the root
-root_write	root_write.lm2	RootWrite\run	refused:15	an assignment to a root declaration, not written yet
+root_write	root_write.lm2	RootWrite\run	0	a bare write to a root declaration changes the activation's own place; the graph keeps its value (17.3.4)
 root_hidden	root_hidden.lm2	RootHidden\run	0	the active frame wins over the root
 keep_count	keep_count.lm2	KeepCount\run	3	a count written by \count lives across three turns of the root (LMX_semantics 17.7)
 keep_bare	keep_bare.lm2	KeepBare\run	1	a local of a turn begins anew in the next one
 book_e105	book_e105.lm2	E105\run	0	the author book program e105: a root declaration read from a method
 post_form	post_form.lm2	PostForm\run	0	post: with ask and answer as a program writes it
+throws_copy_operator	throws_copy_operator.lm2	ThrowsCopyCheck\run	21	the failure list of an operator that declares none, copied (LMX_semantics :1690)
+keep_outer	keep_outer.lm2	KeepOuter\run	1	a bare write to a place of the module is the turn's own: the next turn reads the graph again (17.3.4)
+array_literal	array_literal.lm2	ArrayLiteral\run	0	a written literal as the actual of an Array input, direct and through a signature, in a condition and a loop (e087): the answers of a named Array
+signature_literal	signature_literal.lm2	SignatureLiteral\run	0	a string literal to an Array input through a variable of a signature (e087)
+required_supplied	required_supplied.lm2	RequiredSupplied\run	12	book 17.3.10: supplied input passes; an unreached line checks nothing
+required_missing	required_missing.lm2	RequiredMissing\run	16	book 17.3.10: the input not supplied stops the program
+exchange_loop	exchange_loop.lm2	ExchangeLoop\run	0	a thousand letters there and back, the microseconds of one exchange
+common_table	common_table.lm2	CommonTableCheck\run	0	the table of common TYPEs: decimal with decimal and int; no row with double; machine pairs computed
+refused_no_common_type	refused_no_common_type.lm2	RefusedNoCommonType\run	refused:11	decimal + double: there is no common TYPE for these two
+root_once	root_once.lm2	RootOnce\run	0	an address of the place, a write through it, a nearer local
+root_slot	root_slot.lm2	RootSlot\run	0	`\k` is the source cell: 5 and 5 in the call that writes it, 9 in the next (17.3.9)
+two_threads	two_threads.lm2	TwoThreads\turn	0	a program makes a Thread by sys.thread and asks it by post:
+post_refused	post_refused.lm2	PostRefused\run	refused:11	an answer: that leads to no method is refused before anything leaves
+sljit_wide	sljit_wide.lm2	SljitWide\run	0	SLJIT slice 2b: methods over long and pointers from the graph of their L1, C and SLJIT (and the interpreter for numbers)
+shared_ref_5	shared_ref_5.lm2	SharedRef5\run	0	a pointer whose target is outside what is saved: sys.toLmx writes no text and no number
+include_inside	include_inside.lm2	Words\run	0	an include: inside a module is written where the module is in the product
+include_unreached	include_unreached.lm2	Words\run	0	the include: of a module that is not reached is not written into the product
+own_service	own_service.lm2	OwnService\run	0	a program with a Structure Service of its own: its name wins over the kernel's (LMX_grammar :1089)

@@ -18,7 +18,7 @@ COMPONENTS="arena types records names parser graph expression binding translator
 files_of() {
     case "$1" in
         arena) echo "arena checkpoint ownership tables memory" ;;
-        types) echo "types conversion_index conversion_table frame_types" ;;
+        types) echo "types common_table conversion_index conversion_table frame_types" ;;
         records) echo "records runtime_records record_words arrays array_commit array_snapshot" ;;
         names) echo "names" ;;
         parser) echo "reader scan text literal numbers square_parts source_document parser_service" ;;

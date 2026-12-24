@@ -161,15 +161,18 @@ main() {
                 fi
                 # product 2 against product 3, whole files and nothing masked: the red and green test
                 if cmp -s "$W/laid2/lmx.c" "$W/laid3/lmx.c" && cmp -s "$W/laid2/lmx.lmx" "$W/laid3/lmx.lmx"; then say "- the self-build of the layout of src/ has its fixed point (product 2 = product 3, whole files); its C sha256 $(sha256sum < "$W/laid2/lmx.c" | cut -c1-16)"
-                    # the flat tree and the layout give two C texts of one kernel: the page says by what they differ, and
-                    # holds it to that: with every number written alike, the two have the same lines in another order
+                    # the flat tree's product 2 and the layout's product 2 are the same kernel: whole files, nothing masked, nothing sorted.
+                    # Line 2 alone (the mark of the program's text: its length, checksum, count and writer) is named and passes; any other
+                    # changed line is red, with the lines it is at.
                     if ! cmp -s "$W/gens/b/3/lmx.c" "$W/laid2/lmx.c"; then
-                        lines=$(diff "$W/gens/b/3/lmx.c" "$W/laid2/lmx.c" | grep -c '^<')
-                        # (the second line names the checksum of the program's text, which goes with that order: it is left out)
-                        flat=$(sed -e '2s#^/\* text .* \*/$#/* text */#' -e 's/[0-9][0-9]*/N/g' "$W/gens/b/3/lmx.c" | LC_ALL=C sort | sha256sum)
-                        laid=$(sed -e '2s#^/\* text .* \*/$#/* text */#' -e 's/[0-9][0-9]*/N/g' "$W/laid2/lmx.c" | LC_ALL=C sort | sha256sum)
-                        if [ "$flat" = "$laid" ]; then say "- the C of the flat tree and of the layout differ in $lines lines by the order of the files: includes, typedefs, slot numbers of the root"
-                        else red "the C of the flat tree and of the layout differ in $lines lines, and not by the order of the files alone"; fi
+                        diff "$W/gens/b/3/lmx.c" "$W/laid2/lmx.c" > "$run/flat-laid.diff"
+                        changed=$(grep -c '^<' "$run/flat-laid.diff")
+                        at=$(grep -a '^[0-9]' "$run/flat-laid.diff" | paste -sd' ')
+                        if [ "$at" = "2c2" ] && sed -n '2p' "$W/gens/b/3/lmx.c" | grep -q '^/\* text .* \*/$' && sed -n '2p' "$W/laid2/lmx.c" | grep -q '^/\* text .* \*/$'; then
+                            say "- the flat tree and the layout differ in line 2 by its mark alone (the length, checksum, count and writer of the program's text)"
+                        else
+                            red "the C of the flat tree and of the layout differ in $changed lines, whole files, at $at (flat-laid.diff)"
+                        fi
                     fi
                 else
                     diff "$W/laid2/lmx.c" "$W/laid3/lmx.c" > "$run/laid2-laid3.diff"; cmp "$W/laid2/lmx.lmx" "$W/laid3/lmx.lmx" >> "$run/laid2-laid3.diff" 2>&1

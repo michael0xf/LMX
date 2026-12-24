@@ -1,0 +1,2 @@
+# case	test file	entry	expected exit	note
+interpreter_alias	interpreter_alias.lm2	InterpreterAlias\run	0	a TYPE named by a path or by an alias of a path, and a pointer of one signature given into a place of another, in the interpreter

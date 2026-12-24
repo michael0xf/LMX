@@ -1,0 +1,58 @@
+include: "<stddef.h>"
+
+# A TYPE NAMED BY A PATH OR BY AN ALIAS OF A PATH, IN THE INTERPRETER (24 December 2026): `f :@shapes\Body`, `Near :: @(shapes\data)`, an alias of an alias; and a pointer of one signature given into a place of another. The number of the case that
+# failed, 0 where all are right
+InterpreterAlias:
+    import: @layout
+    text_expected:
+        text :@char
+        expected :ulonglong
+        # the words of a refusal, 0 where a value is expected
+        words :@char 0
+        return: int
+        # 1 where the text gives what is expected
+        gives:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            refused :@P0Document 0
+            graph :@KernelLmx L1Graph\arena_bytes_count_refusal\read(arena text Memory\text\measure(text) @refused)
+            if: graph = 0
+                return: 0
+            cells :@@ (cast: (@@) graph\storage)
+            group :@KernelLmx (cast: (@KernelLmx) cells[length(graph) - 1U])
+            method :@KernelLmx (cast: (@KernelLmx) ((cast: (@@) group\storage))[length(group) - 1U])
+            graph\parent := Thread\item_to_ref_lmx\graph(Thread\ref_lmx\current())
+            value :@StaticValue (cast: (@StaticValue) Memory\count_size\allocate(1U sizeof(StaticValue)))
+            if: value = 0
+                return: 0
+            rule :@char 0
+            flow :int Interpreter\arena_group_method_arguments_result_rule_to_int\run(arena group method 0 value @rule 0 0)
+            right :int 0
+            if: words = 0
+                right := (cast: (int) (flow = Interpreter\flows\returned && value\state = Static\states\known && value\magnitude = expected))
+            else:
+                right := (cast: (int) (rule != 0 && Memory\text\measure(rule) = Memory\text\measure(words) && Memory\left_right_count\compare(rule words Memory\text\measure(words)) = 0))
+            if: right = 0 && rule != 0
+                Platform\text\line(rule)
+            Memory\address\free(value)
+            return: right
+    return: int
+    run:
+        if: InterpreterAlias\text_expected\gives("main:\n    import: @layout\n    Near :: @(shapes\\data)\n    shapes:\n        Body :: @(shapes\\data)\n        Again :: @(shapes\\Body)\n        Wide :: @(shapes\\two)\n        None :: @(shapes\\nothing)\n        data:\n            a :int\n            return: int\n        two:\n            a :int\n            b :int\n            return: int\n        nothing:\n            return: int\n    ---\n    add:\n        a :int\n        return: int\n        of:\n            return: a + 1\n    ---\n    return: int\n    run:\n        f :@shapes\\Body @(add\\of)\n        return: f(4)\n" 5ULL) = 0
+            return: 1
+        if: InterpreterAlias\text_expected\gives("main:\n    import: @layout\n    Near :: @(shapes\\data)\n    shapes:\n        Body :: @(shapes\\data)\n        Again :: @(shapes\\Body)\n        Wide :: @(shapes\\two)\n        None :: @(shapes\\nothing)\n        data:\n            a :int\n            return: int\n        two:\n            a :int\n            b :int\n            return: int\n        nothing:\n            return: int\n    ---\n    add:\n        a :int\n        return: int\n        of:\n            return: a + 1\n    ---\n    return: int\n    run:\n        f :@Near @(add\\of)\n        return: f(5)\n" 6ULL) = 0
+            return: 2
+        if: InterpreterAlias\text_expected\gives("main:\n    import: @layout\n    Near :: @(shapes\\data)\n    shapes:\n        Body :: @(shapes\\data)\n        Again :: @(shapes\\Body)\n        Wide :: @(shapes\\two)\n        None :: @(shapes\\nothing)\n        data:\n            a :int\n            return: int\n        two:\n            a :int\n            b :int\n            return: int\n        nothing:\n            return: int\n    ---\n    add:\n        a :int\n        return: int\n        of:\n            return: a + 1\n    ---\n    return: int\n    run:\n        f :@shapes\\Again @(add\\of)\n        return: f(6)\n" 7ULL) = 0
+            return: 3
+        if: InterpreterAlias\text_expected\gives("main:\n    import: @layout\n    Near :: @(shapes\\data)\n    shapes:\n        Body :: @(shapes\\data)\n        Again :: @(shapes\\Body)\n        Wide :: @(shapes\\two)\n        None :: @(shapes\\nothing)\n        data:\n            a :int\n            return: int\n        two:\n            a :int\n            b :int\n            return: int\n        nothing:\n            return: int\n    ---\n    add:\n        a :int\n        return: int\n        of:\n            return: a + 1\n    ---\n    return: int\n    run:\n        f :@shapes\\data @(add\\of)\n        return: f(7)\n" 8ULL) = 0
+            return: 4
+        # a pointer of one signature into a place of another of as many inputs
+        if: InterpreterAlias\text_expected\gives("main:\n    import: @layout\n    Near :: @(shapes\\data)\n    shapes:\n        Body :: @(shapes\\data)\n        Again :: @(shapes\\Body)\n        Wide :: @(shapes\\two)\n        None :: @(shapes\\nothing)\n        data:\n            a :int\n            return: int\n        two:\n            a :int\n            b :int\n            return: int\n        nothing:\n            return: int\n    ---\n    add:\n        a :int\n        return: int\n        of:\n            return: a + 1\n    ---\n    return: int\n    run:\n        f :@shapes\\Body @(add\\of)\n        g :@Near f\n        return: g(8)\n" 9ULL) = 0
+            return: 5
+        # what is refused: a place of another count of inputs
+        if: InterpreterAlias\text_expected\gives("main:\n    import: @layout\n    Near :: @(shapes\\data)\n    shapes:\n        Body :: @(shapes\\data)\n        Again :: @(shapes\\Body)\n        Wide :: @(shapes\\two)\n        None :: @(shapes\\nothing)\n        data:\n            a :int\n            return: int\n        two:\n            a :int\n            b :int\n            return: int\n        nothing:\n            return: int\n    ---\n    add:\n        a :int\n        return: int\n        of:\n            return: a + 1\n    ---\n    return: int\n    run:\n        f :@shapes\\Body @(add\\of)\n        g :@shapes\\Wide f\n        return: 0\n" 0ULL "a place of this TYPE is not interpreted yet") = 0
+            return: 6
+        # a method of one input into a place of none
+        if: InterpreterAlias\text_expected\gives("main:\n    import: @layout\n    Near :: @(shapes\\data)\n    shapes:\n        Body :: @(shapes\\data)\n        Again :: @(shapes\\Body)\n        Wide :: @(shapes\\two)\n        None :: @(shapes\\nothing)\n        data:\n            a :int\n            return: int\n        two:\n            a :int\n            b :int\n            return: int\n        nothing:\n            return: int\n    ---\n    add:\n        a :int\n        return: int\n        of:\n            return: a + 1\n    ---\n    return: int\n    run:\n        f :@shapes\\None @(add\\of)\n        return: 0\n" 0ULL "a place of this TYPE is not interpreted yet") = 0
+            return: 7
+        return: 0
+end: InterpreterAlias

@@ -1,0 +1,150 @@
+--- a/html/LMX_grammar.en.md
++++ b/html/LMX_grammar.en.md
+@@ -1117,7 +1117,7 @@ light\(choose(type(pixel)))\white()
+ 
+ #### Path notation
+ 
+-`callable[a b]` passes one LMX argument; `callable[[a b][c d]]` passes one nested array. Round `callable(one)` passes one ordinary value. A computation in a path preserves these boundaries and must yield a pointer when its result continues navigation.
++`name[index]` always takes an element. A call writes its arguments in parentheses: `callable(one)` passes one ordinary value, `callable((a b))` one group. A computation in a path preserves these boundaries and must yield a pointer when its result continues navigation.
+ 
+ ### 6.2 Colons and declarations
+ 
+--- a/html/LMX_grammar.ru.md
++++ b/html/LMX_grammar.ru.md
+@@ -1117,7 +1117,7 @@ light\(choose(type(pixel)))\white()
+ 
+ #### Уточнение о записи пути
+ 
+-`callable[a b]` передаёт один аргумент LMX, `callable[[a b][c d]]` — один вложенный массив. Круглый `callable(one)` передаёт одно обычное значение. Вычисление внутри шага сохраняет эту границу; оно должно вернуть указатель, если его результат продолжает путь.
++`name[index]` всегда берёт элемент. Аргументы вызова пишут в круглых скобках: `callable(one)` передаёт одно обычное значение, `callable((a b))` — одну группу. Вычисление внутри шага сохраняет эти границы; оно должно вернуть указатель, если его результат продолжает путь.
+ 
+ ### 6.2 Двоеточие и объявления
+ 
+--- a/html/LMX_semantics.en.md
++++ b/html/LMX_semantics.en.md
+@@ -570,6 +570,8 @@ Logical operations retain short-circuiting: an unneeded branch is not evaluated.
+ 
+ When `v := expression` forms the entire argument, the call supplies input `v` [by name](#named-actuals). Inside a larger expression the assignment writes to `v` in the receiving call. Its value contributes to the expression without taking a separate position in the argument list.
+ 
++Parentheses around one expression do not change it: `f((v := e))` is `f(v := e)`, and it is an error if `f` has no input `v`.
++
+ For f with first input x and another declared place v, `f(1 + (v := 2) + 3)` supplies one positional actual, 6, and sets that call's v to 2. A caller's separate v is unchanged. The necessary receiving places exist before these expressions need them.
+ 
+ A declaration executed inside an expression follows ordinary declaration and type-checking rules and yields its assigned value. A declaration **supplied as the actual form** is instead retained as DATA, as explained in [declaration arguments](#declaration-arguments). An ordinary `Producer()` actual remains a call.
+@@ -660,6 +662,8 @@ The values are 14 and 20 respectively. This is a change in grouping order, not a
+ 
+ At runtime the method determines each argument’s role. It obtains a VALUE once on demand, selects a destination for PLACE and reads data or declarations for DATA. To execute a retained body the method uses the common evaluator `sys.eval`. This leaves the other arguments unevaluated.
+ 
++The receiving input decides what a square group brings. An input `@:` receives a Structure holding the written expression, and the method runs it by calling that input. An input `[]int` receives the values. The general typing of expressions applies first.
++
+ Reading a template or signature as DATA does not execute bodies, initializers or conversions. For example, `x :int f()` describes an int input without calling f. Checking with `satisfies` is a separate operation: it runs any `test` under the [type-checking rules](#admission).
+ 
+ Grouping and reference transport retain the original `{type value}` records, their identities, types and parent. Array elements retain their ordinary representation; `[]@` and lmx remain distinct types.
+@@ -1144,11 +1148,13 @@ A call supplies no actuals or one ordered Array of actual occurrences. The group
+ | `f(a b)` | Two written occurrences |
+ | `f((1), (2))` | Two arguments: 1 and 2 |
+ | `f((a b))` | One group |
++| `f((v := e))` | The same as `f(v := e)`: input `v`, by name |
++| `f([v := e])` for an input `@:` | One Structure holding the expression, by position |
+ | `f(@S)` | One pointer to the whole Structure S |
+ | `f(S)` for nonoperator lmx S | S's contents grouped within their own region and passed to one input under its contract |
+ | `f(arg := @S)` | S supplied whole to the selected named input |
+ 
+-Naming an actual selects its receiving place without changing the right-hand grouping. Once the target has been selected, the call maps the grouping results to receiving places. An empty or multi-field group remains one argument; the receiving method reads its contents.
++Naming an actual selects its receiving place without changing the right-hand grouping. Once the target has been selected, the call maps the grouping results to receiving places. An empty or multi-field group remains one argument; the receiving method reads its contents. Such a group is not an expression, so its fields name no inputs of the call. To pass one expression as a Structure, write it in square brackets.
+ 
+ <a id="two-kinds-of-receivers"></a>
+ All operations use this common argument sequence; the selected operation's contract specifies each input's role. For example, `::` and modifiers read DATA without executing formal initializers. Copy, merge and import take respectively one, at least two and at least one explicit source. Retained declarations and associated bodies preserve their written form and established context. Placement and group count do not change the argument-matching algorithm.
+@@ -1252,6 +1258,17 @@ cycles\iterate(
+ 
+ The same [argument order rule](#named-actuals) applies to `iteration` and `body`. A present empty body differs from an omitted body. A genuinely nested declaration of item can shadow the supplemented root place, and independent receiving executions do not share an item stored in the source graph.
+ 
++A body that is a single expression goes in square brackets:
++
++```lmx
++cycles\iterate: item :int numbers\next()
++    [total := total + item]
++```
++
++With this body `demo` returns 6, the sum of 1, 2 and 3. The brackets pass the expression itself as the body. Without them `total := total + item` would supply an input named `total`, which `iterate` does not have.
++
++The control words `if`, `while`, `for` and `each`, the modifiers and a group headed by a type, such as `int: body := 5, var := 3`, take the lines under them as written and look for no named arguments. A method written in LMX follows the general rules of a call, and so do the library methods `<package>.*`. `cycles\iterate` is such a method.
++
+ <a id="declaration-observations"></a>
+ Executing the supplied declaration creates a local place; the associated body uses it under the receiving method's rules. The source declaration and its parent remain unchanged until an explicit graph write.
+ 
+--- a/html/LMX_semantics.ru.md
++++ b/html/LMX_semantics.ru.md
+@@ -570,6 +570,8 @@ Batch хранит `put: 7`; эта форма вызовет put, когда Ba
+ 
+ Когда `v := expression` занимает весь аргумент, вызов передаёт значение входу `v` [по имени](#named-actuals). Внутри более длинного выражения это присваивание записывает значение в `v` принимающего вызова. Значение участвует в вычислении всего выражения, а само присваивание отдельного места в списке аргументов не занимает.
+ 
++Круглые скобки вокруг одного выражения его не меняют: `f((v := e))` — то же, что `f(v := e)`, и это ошибка, если у `f` нет входа `v`.
++
+ Для f с первым входом x и другим объявленным местом v форма `f(1 + (v := 2) + 3)` передаёт один позиционный аргумент 6 и записывает 2 в v этого вызова. Отдельная v вызывающего не меняется. Нужные принимающие места существуют к моменту обращения выражений к ним.
+ 
+ Объявление, выполненное внутри выражения, следует обычным правилам объявления и проверки типов и даёт присвоенное значение. Объявление, **переданное целой формой аргумента**, напротив, сохраняется как DATA; это разобрано в [аргументах-объявлениях](#declaration-arguments). Обычный аргумент `Producer()` остаётся вызовом.
+@@ -660,6 +662,8 @@ int: normal := 2 + 3 * 4, sequential := linear(2 + 3 * 4)
+ 
+ При исполнении метод определяет роль каждого аргумента. В роли VALUE он получает значение один раз по потребности, в роли PLACE выбирает место назначения, а в роли DATA читает данные или объявления. Для исполнения сохранённого тела метод использует общий вычислитель `sys.eval`. Остальные аргументы от этого не выполняются.
+ 
++Что принесёт квадратная группа, решает принимающий вход. Вход `@:` получает структуру с написанным выражением, и метод исполняет его, вызывая этот вход. Вход `[]int` получает значения. Сначала действует общая типизация выражений.
++
+ Чтение шаблона или сигнатуры как DATA не выполняет тела, инициализаторы и преобразования. Например, `x :int f()` описывает вход int без вызова f. Проверка через `satisfies` — отдельная операция: она выполняет имеющийся `test` по [правилам проверки типов](#admission).
+ 
+ Группировка и передача ссылок сохраняют исходные записи `{type value}`, их идентичности, типы и parent. Элементы Array сохраняют обычное представление; `[]@` и lmx остаются различными типами.
+@@ -1144,11 +1148,13 @@ f0 :: (return: int)
+ | `f(a b)` | Два написанных вхождения |
+ | `f((1), (2))` | Два аргумента: 1 и 2 |
+ | `f((a b))` | Одна группа |
++| `f((v := e))` | То же, что `f(v := e)`: вход `v`, по имени |
++| `f([v := e])` для входа `@:` | Одна структура с выражением, по позиции |
+ | `f(@S)` | Один указатель на всю Structure S |
+ | `f(S)` для неоператорной lmx S | Содержимое S группируется в своей области и передаётся одному входу по его контракту |
+ | `f(arg := @S)` | S целиком передаётся выбранному именованному входу |
+ 
+-Имя аргумента выбирает принимающее место, не меняя группировку правой части. После выбора цели вызов сопоставляет результаты группировки принимающим местам. Пустая или многополевая группа остаётся одним аргументом; её содержимое читает метод, которому она передана.
++Имя аргумента выбирает принимающее место, не меняя группировку правой части. После выбора цели вызов сопоставляет результаты группировки принимающим местам. Пустая или многополевая группа остаётся одним аргументом; её содержимое читает метод, которому она передана. Такая группа — не выражение, поэтому её поля не называют входов вызова. Чтобы передать одно выражение структурой, его пишут в квадратных скобках.
+ 
+ <a id="two-kinds-of-receivers"></a>
+ Эта последовательность аргументов общая для всех операций; контракт выбранной операции задаёт роль каждого входа. Так, `::` и модификаторы читают DATA без выполнения формальных инициализаторов. Copy, merge и import принимают соответственно один, не менее двух и не менее одного явного источника. Сохранённые объявления и связанные тела удерживают написанную форму и установленный контекст. Положение записи и число групп не меняют алгоритм сопоставления аргументов.
+@@ -1252,6 +1258,17 @@ cycles\iterate(
+ 
+ Для `iteration` и `body` действует то же [правило порядка аргументов](#named-actuals). Явное пустое тело отличается от пропущенного. Настоящее вложенное объявление item может затенить добавленное корневое место, а независимые принимающие исполнения не разделяют item, сохранённый в исходном графе.
+ 
++Тело из одного выражения пишут в квадратных скобках:
++
++```lmx
++cycles\iterate: item :int numbers\next()
++    [total := total + item]
++```
++
++С таким телом `demo` возвращает 6, сумму 1, 2 и 3. Скобки передают телом само выражение. Без них `total := total + item` передавало бы значение входу `total`, которого у `iterate` нет.
++
++Слова управления `if`, `while`, `for` и `each`, модификаторы и группа, которую открывает тип, например `int: body := 5, var := 3`, берут строки под собой как написано и не ищут именованных аргументов. Метод, написанный на LMX, следует общим правилам вызова, и библиотечные методы `<package>.*` тоже. `cycles\iterate` — такой метод.
++
+ <a id="declaration-observations"></a>
+ Исполнение переданного объявления создаёт локальное place; связанное тело использует его по правилам принимающего метода. Исходное объявление и его parent сохраняются до явного изменения графа.
+ 
+--- a/html/LMX_semantics_guide.en.md
++++ b/html/LMX_semantics_guide.en.md
+@@ -1204,7 +1204,7 @@ light:
+ <a id="ordered-type-path-example"></a>
+ ### Successive steps and array arguments
+ 
+-`type`, `choose`, `switch` and related operations accept one value or an array of values. Separate computed path slots remain separate steps, while square `callable[a b c]` passes one LMX argument. Grouping preserves this boundary distinction rather than inferring it from formal arity.
++`type`, `choose`, `switch` and related operations accept one value or an array of values. Separate computed path slots remain separate steps, while `callable((a b c))` passes one group as one argument. Grouping preserves this boundary distinction rather than inferring it from formal arity.
+ 
+ <a id="system-indexof"></a>
+ ### 6.6 An index, an occurrence and a name
+--- a/html/LMX_semantics_guide.ru.md
++++ b/html/LMX_semantics_guide.ru.md
+@@ -1204,7 +1204,7 @@ light:
+ <a id="ordered-type-path-example"></a>
+ ### Последовательные шаги и массив аргументов
+ 
+-`type`, `choose`, `switch` и связанные операции принимают одно значение либо массив значений. Отдельные вычисляемые слоты пути остаются отдельными шагами, а квадратный `callable[a b c]` передаёт один LMX-аргумент. Это различие границ сохраняется при группировке и не определяется числом формальных параметров.
++`type`, `choose`, `switch` и связанные операции принимают одно значение либо массив значений. Отдельные вычисляемые слоты пути остаются отдельными шагами, а `callable((a b c))` передаёт одну группу одним аргументом. Это различие границ сохраняется при группировке и не определяется числом формальных параметров.
+ 
+ <a id="system-indexof"></a>
+ ### 6.6 Индекс, вхождение и имя

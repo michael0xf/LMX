@@ -1,2 +1,3 @@
 # rows of the cases that are not on main yet: the columns of tools/lmx_dev/acceptance_cases.tsv
 two_threads	two_threads.lm2	TwoThreads\turn	0	a program makes a Thread by sys.thread and asks it by post:
+post_refused	post_refused.lm2	PostRefused\run	refused:11	an answer: that leads to no method is refused before anything leaves

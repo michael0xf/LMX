@@ -1,14 +1,15 @@
 # A PROGRAM WITH A SECOND THREAD OF ITS OWN, by the language alone (html/LMX_semantics 15.5, 15.11, 17.7; the author, 23 December: `worker :@Thread sys.thread(@Counter)`): the program makes a Thread of TwoCounter, asks it
-# twice and takes the answers in its next turns. `\count` of the Thread lives over its two turns, for each letter is a turn of its own; the TwoCounter of the program is not touched, for the Thread has a copy.
-# Exit 0: both answers have come, the last is 12, and TwoCounter\count here is still 0; else the number of the check
+# twice and takes the answers in its next turns. `Box\count` of the Thread (`\count` waits for the interpreter) lives over its two turns, for each letter is a turn of its own; the TwoCounter of the program is not touched, for the Thread has a copy.
+# Exit 0: both answers have come, the last is 12, and the count here is still 0; else the number of the check
 TwoCounter:
-    count :int 0
+    Box:
+        count :int 0
     add:
         by :int
         return: int
         to:
-            \count := \count + by
-            return: \count
+            Box\count := Box\count + by
+            return: Box\count
 TwoShown:
     last :int 0
     calls :int 0
@@ -44,7 +45,7 @@ TwoThreads:
             sys.endturn()
         if: TwoShown\last != 12
             return: 3
-        if: TwoCounter\count != 0
+        if: TwoCounter\Box\count != 0
             return: 4
         return: 0
 end: TwoThreads

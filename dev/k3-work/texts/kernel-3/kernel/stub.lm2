@@ -104,7 +104,7 @@ immutable:
                 if: arena != 0
                     if: arena\exchange != 0
                         turned :@Exchange\Turned (cast: (@Exchange\Turned) arena\exchange)
-                        turned(thread, 1)
+                        turned(thread, 2)
                 Thread\item_to_int\leave(thread)
                 if: arena = 0
                     return: result

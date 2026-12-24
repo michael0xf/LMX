@@ -56,3 +56,13 @@ Ready and waiting here (NOT to lay alone): kernel-3/kernel/builder.lm2 (the two 
 
 1. A call through a signature place hands the method the supplied positions AND which inputs were omitted: an omitted input follows the method's own names and defaults («if a template specifies a default of 1 and the method specifies 2, the method keeps its 2»), never a zero («Zero and explicit nil count as supplied values»). How the thunk tells «omitted» is to be written here before the call by the row: not decided.
 2. After `\x := v` an activation that has filled its own place keeps its value; a later one takes the new record. Two case rows.
+
+## helper's whole table with the two steps off (base f15eab394, 675 rows): 653 PASS, 13 refused, 9 FAIL; 21 new reds, all to be green before the steps leave
+
+(dev/k3-work/helper/whole-trial/: all.tsv, newred.tsv, words.txt)
+
+- **B** (15 «the field is a declaration that is not one record <name>»): pointer_field_initial (`link :@Model @Model` read as the initial value), pointer_field_zero, holder_field, start_by_path, pointer_field, thread_names (worker).
+- **C** (15 «a path through a pointer field of the graph model»): root_book_e072, root_through_own, root_through, path_through_root.
+- **A** (11 «the name is declared more than once at this level» for Thread / Service): kw_bare, bare_thread_path, kw_bare_compound, dot_own_thread, own_thread, root_service; the first three expect 15 and get 11.
+- **D** (`sys.toLmx` returns 0 for `name :@X @X`): shared_ref_1, _2, _3 (exit 4), shared_ref_5 (exit 5) — the print needs the record.
+- **E**: native_rows_call (15 at line 171): no row NativeRowsCall\reads\run.

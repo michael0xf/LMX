@@ -303,6 +303,7 @@ immutable:
                 load :@KernelLmx 0
                 landing :@KernelLmx 0
                 another :@KernelLmx 0
+                again :@KernelLmx 0
                 at :size_t 0U
                 module_count :size_t 0U
                 modules :@@ Walk\arena_rooted_to_ref_ref\groups(arena root @module_count)
@@ -327,12 +328,14 @@ immutable:
                                     landing := Unit\arena_state_slot_to_ref_lmx\method_of(arena state one)
                                 if: Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena one) "another") != 0
                                     another := Unit\arena_state_slot_to_ref_lmx\method_of(arena state one)
+                                if: Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena one) "again") != 0
+                                    again := Unit\arena_state_slot_to_ref_lmx\method_of(arena state one)
                                 if: Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena one) "finish") != 0
                                     finish := Unit\arena_state_slot_to_ref_lmx\method_of(arena state one)
                             inside := inside + 1U
                     at := at + 1U
-                if: open = 0 || begin = 0 || finish = 0 || load = 0 || landing = 0 || another = 0
-                    if: Unit\arena_refused_word_node_to_int\note(arena @(state\unwritten) "the start of the program is not in the tree: the module Stub lacks a group open, load, begin, landing, another or finish with a method" root) = 0
+                if: open = 0 || begin = 0 || finish = 0 || load = 0 || landing = 0 || another = 0 || again = 0
+                    if: Unit\arena_refused_word_node_to_int\note(arena @(state\unwritten) "the start of the program is not in the tree: the module Stub lacks a group open, load, begin, landing, another, again or finish with a method" root) = 0
                         return: 2
                     return: 1
                 # the formals of `main` are the DATA of its group, as the formals of every method are
@@ -366,11 +369,15 @@ immutable:
                     return: 2
                 LowerOut\text_word_to_int\add(out r0)
                 Memory\address\free(r0)
-                LowerOut\text_word_to_int\add(out "(thread)\n                ---\n                turns := ")
+                LowerOut\text_word_to_int\add(out "(thread)\n                    turns := ")
                 state\callee := another
                 if: Walk\state_slot_text_to_int\named_path(state 0 out) != 0
                     return: 2
-                LowerOut\text_word_to_int\add(out "(thread)\n            ---\n        return: ")
+                LowerOut\text_word_to_int\add(out "(thread)\n                else:\n                    turns := ")
+                state\callee := again
+                if: Walk\state_slot_text_to_int\named_path(state 0 out) != 0
+                    return: 2
+                LowerOut\text_word_to_int\add(out "(thread)\n        return: ")
                 state\callee := finish
                 if: Walk\state_slot_text_to_int\named_path(state 0 out) != 0
                     return: 2
@@ -1875,7 +1882,7 @@ immutable:
                 state\array_serial := 0U
                 state\heads := 0
                 state\cell_count := 0U
-                state\own_mask := 0U
+                state\own_mask := 0ULL
                 # the Array formals of the group are the method's own Arrays, the given elements copied into them
                 arrayed :int 0
                 if: state\group != 0 && state\method != 0 && state\method\parent = state\group

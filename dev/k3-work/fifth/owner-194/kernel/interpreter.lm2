@@ -4128,15 +4128,17 @@ immutable:
                 # the hidden input of compiled code: the owner of a program's method, the root for a kernel method of a program (Walk state_node_kernel_to_int)
                 graph :@KernelLmx (cast: (@KernelLmx) method\parent)
                 # the question the translator asks (Walk state_node_kernel_to_int): whether the method stands under a cell of the root that the system gave, and then its pointer is the root
-                if: arena\system_end != 0U
-                    top_of :@KernelLmx (cast: (@KernelLmx) method\parent)
-                    while: top_of != 0 && top_of\parent != 0 && top_of\parent\parent != 0
-                        top_of := top_of\parent
-                    if: top_of != 0 && top_of\parent != 0
-                        whole :@KernelLmx top_of\parent
+                top_of :@KernelLmx (cast: (@KernelLmx) method\parent)
+                while: top_of != 0 && top_of\parent != 0 && top_of\parent\parent != 0
+                    top_of := top_of\parent
+                if: top_of != 0 && top_of\parent != 0
+                    whole :@KernelLmx top_of\parent
+                    # the system's cells are counted in the arena the graph was loaded into, the owner of the root, not in the arena of the running Thread
+                    loaded :@KernelArena GraphTransfer\arena_address\find(arena (cast: (@byte) whole))
+                    if: loaded != 0 && loaded\system_end != 0U
                         under :@@ (cast: (@@) whole\storage)
                         under_at :size_t 0U
-                        while: under_at < arena\system_end && under_at < length(whole)
+                        while: under_at < loaded\system_end && under_at < length(whole)
                             if: (cast: (@byte) under[under_at]) = (cast: (@byte) top_of)
                                 graph := whole
                             under_at := under_at + 1U

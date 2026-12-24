@@ -1,0 +1,220 @@
+# The kernel's names and a program's names (fable_pc, 23 December 2026; for Opus, then coder)
+
+Sources: finder, `dev/k3-work/finder/KERNEL-NAMES-AND-PROGRAM-NAMES.md` (d6456c5f9), read by me; the book's
+grammar :1085-1093 and semantics 15.3.2, 17.1, 17.4, read by me; `tool.lm2:430-440, 659-660`,
+`builder.lm2:123-131`, `l1_cname.lm2:1-4` as finder quotes them. **Nothing run.** D marks what is mine.
+
+## The fault
+
+A program that declares a Structure named `Service` is refused, because the kernel has one. The kernel has **100
+names at the root** (96 Structures under `immutable:` and `prototype`, `layout`, `sys`, `tls`); finder marks 54 of
+the 96 as words a program would write itself (`Arena`, `Builder`, `Calls`, `Clock`, `Graph`, `Memory`, `Message`,
+`Names`, `Post`, `Reader`, `Service`, `Text`, `Thread`, `Tool`, `Types` …). The number grows with every file of the
+kernel.
+**Where the two become one:** the tool joins every source of the kernel into one text and one root, and the
+program's own file «continues that root» (`tool.lm2:430-432`; `Builder\arena_root_bytes_count_refusal\continued`,
+`builder.lm2:123-131`). **Part of this is my own page:** PROGRAM-INTO-THE-TOOLS-GRAPH-20261223.md says «P's
+Structures become fields after the kernel's» and «P finds the kernel lexically, as fields of the same root». That
+sentence is against the rule below, and I withdraw it there.
+
+## The rule (the book and the author; nothing new)
+
+- The grammar, :1087: «Every kernel package separates its first field with one dot and later steps with `\`:
+  `math.cephes\sqrt`, `sys.c\layout`, `crypto.monocypher\crypto_aead_lock`. Import a package with `import: math.*`.»
+- :1089: «An ordinary user Structure with the same name retains its own paths, such as `net\layers`.»
+- :1091: «One dot between an initial identifier and its first member is accepted for any identifier root … The
+  known-package inventory does not restrict lexical parsing; name resolution determines whether the name exists and
+  what it denotes.»
+- :1093: «`include` inserts the named file into the current source. When that file declares a kernel package, the
+  name is a Structure of this text and its fields stay structural».
+- The author, 16 December (LMX_blog/2026-12-16-dot-only-without-include.md): «точка сигнализирует что нечто
+  подключается, а непосредственный include очевидно вносит в namespace кастомную структуру к которой писать точку
+  это костыль. Если вы в ядре напишите точку и не сделаете include _это должно работать и надо на это тест_».
+- The semantics, 15.3.1: «Directory scanning, process-wide search, and automatic publication of queried names are
+  not part of linking.» 17.1: «R0 has no enclosing lexical scope.»
+- The book itself writes the kernel's Thread with a dot: `Thread.children`, `Thread.parent` (15.5.2, 15.7.2).
+- The author, 22 December: «никаких костылей-запретов или костылей-разрешений».
+
+**So:** a text has, for every Structure of the kernel, one of two states. *Included:* the kernel's source is part
+of this text, the Structure is a name of its root, reached with `\`. *Connected:* it is not, and the Structure is
+reached with a dot, `Platform.text_code\line(…)`. A program is in the second state. Its root holds its own names
+only, and a program's `Service` clashes with nothing. No list of reserved names and no refusal «this name is the
+kernel's».
+**What a program sees of the kernel with nothing written:** the book has no sentence (finder). D: nothing of the
+100 names bare. It has the words of the language, the system TYPEs, `length` («globally available», 17.4),
+`parent`, and every package through its dot, `sys.` first.
+
+## The form (D): two roots, told apart by what the build already says
+
+The product's graph has the kernel's root and the program's root. **The fact that tells them apart exists:** the
+recipe's `components:` are the system and the program file with the folders of `program:` are the program
+(`recipe.lm2:43-46`; the same fact the `running` check uses), and the tool already counts where the program's cells
+begin (`tool.lm2:432-433`: «the number of the root's cells between the two … the first line of the C says it»).
+- **A bare name** in a program's text is looked for in the program's root, back and up its own lexical tree, and
+  nowhere else (the author, 29 November: «только по лексическому дереву назад и вверх»).
+- **A dotted first step** `K.member` in a program's text is looked for among the kernel's root.
+- **The kernel's own text** finds the kernel's names bare, as today, and never a program's.
+
+| Mechanism | What it does |
+| --- | --- |
+| the C name of a method | `l_` + the readable path + the hash of the whole path (`l1_cname.lm2`). A program's method has its root in the hashed path; the kernel's paths are as they are, so **the kernel's C is byte for byte as before**. |
+| the splice of the kernel's C | unchanged: «a method is the kernel's when its Structure was in the graph before the program was read» is the same boundary. |
+| `sys.toLmx` | of the program's root, the program; of the kernel's, the kernel. The product's saved text keeps the kernel's part as it is and the program's after it, as the boundary has them today. |
+| the start | his picture of 21 December already has two: the commands build the kernel's imprint, and «обычную программу поднимает уже работающее ядро через fromLmx». |
+| the interpreter's lookup | the same rule as the walk's: bare in the Thread's own root, dotted among the kernel's. |
+| `sys.translate` of a source in a running program | the new text's root is its own; never a continuation of the kernel's root. |
+| `sys.thread(@Counter)` | the made Thread's root is the copy of Counter; it reaches the kernel by the dot like any program. |
+
+## The tests and the examples
+
+**A test of the kernel's own records is kernel code; a test of the language is a program. Both exist** (finder):
+- `kernel-3/tests`: 192 of 505 reach a kernel name bare (`Platform` 158 files, `Memory` 95, `Types` 73, `Arena` 62,
+  `Thread` 60 …); 313 reach none and are programs already.
+- the books' examples: 83 of 114 reach one, and almost only to print: `Platform\text_code\line` (135 places),
+  `Platform\text\line` (20), `Memory\left_right_count\compare` (17). They are programs: these 172 places become the
+  dotted form.
+- **A kernel test says that it is kernel code where a build says what its components are, in the recipe** (D): it
+  is built as a component, in the included state, which is what «continues the root» does today. No word is added
+  to the language. The exact spelling in the recipe or in the row of the acceptance is coder's and Opus's; one
+  constraint: the two words the recipe has.
+- `import: @layout` stands at the head of 448 tests and 113 examples. In a program it names a kernel root bare;
+  there it becomes `import: layout.*` (the grammar's form) or goes where nothing of `layout` is used.
+
+## The slices
+
+0. **A probe, no code** (haiku, when WSL answers): does `Platform.text_code\line("x" 1)` translate from a program
+   today; `sys.` does. And where exactly the second `Service` was taken for code (finder did not find the place;
+   mac-opus saw it).
+1. **The program's own name wins.** A bare name in the program's text is looked for among the program's own root
+   cells FIRST; a program's method has its root in its C name. A case: the six lines with `Service`, and a program
+   with a Structure `Thread` and a method whose path equals a kernel method's. Proof: those two give their values;
+   the kernel's C and every other case byte for byte as before. **Until slice 4 the kernel's root is still looked
+   in second, so nothing breaks; that second look is scaffolding and has a day of removal.**
+2. **The dot reaches the kernel:** `K.member\…` for every root Structure of the kernel, and `import: K.*`; the test
+   the author asked for on 16 December.
+3. **The texts move:** the 172 places of the examples to the dot; `import: @layout` in programs; the 192 kernel
+   tests marked as components. Mechanical.
+4. **The second look goes:** a program that names a kernel Structure bare is told «the name is not found», the
+   ordinary refusal. Proof: no program in the tests or examples reaches a kernel name bare (finder's count is 0).
+5. **Two roots in the graph itself:** the program's root a Structure of its own with no parent; `sys.toLmx`,
+   `fromLmx`, `parent`, the interpreter, `sys.translate`. With `sys.thread`.
+
+**Simple parts (haiku, helper, mac-haiku, finder):** the probe of 0; the cases of 1; the rewriting of 3; the count
+that proves 4. Not simple: the lookup of 1, the dot of 2, the roots of 5.
+
+## Not decided here
+
+- `Thread` in `worker :@Thread` is a TYPE the language gives, and must be found as a TYPE. Today the kernel's
+  Structure `Thread` at the root answers it, and `Thread` is not among the spellings of the system TYPEs
+  (`types.lm2`). fifth meets it first.
+- Two Structures of one name inside ONE root are lawful by the book («A repeated name is selected by a zero-based
+  occurrence»; «An ambiguous reference needs a prefix», 15.3.2). The walk refuses them («the name is declared more
+  than once at this level; write (i)name»). Another matter; it only looked like this one.
+- The author's sentence of 18 December on the kernel and its actors is about Threads and memory and is kept apart.
+
+## Slice 1a, for fifth: `Thread` and `Message` in a TYPE position (23 Dec, late; accepted by Opus)
+
+`worker :@Thread sys.thread(@Counter)` is the author's form, so a program writes `Thread` bare. **It is a NAME that
+the language gives every program, looked for after the program's own names; the program's own name comes first,
+like any other (Opus).** It denotes the description that the kernel's Thread records carry already (the one
+`is_thread` reads); `Message` the generic one; «A Thread is admitted wherever a Message is required» (15.5) is a
+row of admission; `sys.thread` answers `@Thread`.
+**It is NOT put among the spellings of the closed set** (`types.lm2`, where `int` and `decimal` stand), which is
+what I first proposed and now withdraw:
+- a spelling of the closed set means its TYPE even inside a Structure of that name (the book's `math` example: `x
+  :double` inside the branch named `double`), and at the head of a group it declares places (`int: a b`); so
+  `Thread` there would take the name from every program, and `Thread` is one of the 54 common words;
+- the author, 6 December: the closed set is of the primitive TYPEs, and structures are `lmx`; a Thread is a
+  Structure;
+- the book does not speak against «own name first»; it speaks for it: the grammar :188 «The structural grammar has
+  no reserved names … Semantics determines a name's meaning», and :1089 «An ordinary user Structure with the same
+  name retains its own paths».
+So the language's own bare names are few and are the book's: `length` («globally available», 17.4), and now
+`Thread` and `Message` as TYPEs. They are the last look of a bare name from a program; the kernel's hundred are
+not among them. The kernel's Structure `Thread`, its group of methods, stays reached with a dot.
+
+## The two roots arrive from the side of memory: sealing the kernel's part (24 Dec; on speed's question; D; nothing run)
+
+speed seals the kernel's part of the graph so that the collector, which now runs at every turn's end, judges none
+of it: the kernel's items are read with the arena's run open, into a chain that is never judged. Two things the
+read makes besides the items.
+**The rule of sealing, one for everything sealed:** nothing sealed is ever written, and nothing sealed holds the
+only reference to something that is not sealed. The book's shape for it, 15.7: «An **eternal branch** is a sealed
+branch … Its root has `parent = 0`; its contents and protected bindings are immutable»; «An initial module owned by
+R0 can therefore have process-long storage». The kernel's sources stand under `immutable:` already.
+- **(a) The root record: two, and that is right.** The sealed one is the KERNEL's root: it holds exactly the
+  kernel's cells, has no parent, and is never written; the kernel is then one sealed tree. The mutable one is the
+  PROGRAM's root, and the program's cells go into it alone. It is slice 5 of this page reached from the other
+  side. Until slices 4 and 5 the program's root also lists the kernel's cells in front, so that today's lookups
+  find what they find: those leading cells are the scaffolding of slice 1, in memory.
+  To hold: `sys.toLmx` of a product gives the bytes it gives today; `parent` of a kernel Structure is the kernel's
+  root; every place that takes «the root» says which (a Thread's graph is the program's).
+- **(b) The rows of the names: sealed with the items and never written; a bind of a sealed address makes a new row
+  in front, in the mutable chain** (the relation chains newest first). Rows left mutable, one for each cell of
+  the kernel, would be judged at every collection, which is what the sealing is to spare. That the relation is not
+  the kernel's graph is true (the author, 18 December) and says whose table it is, not where its bytes lie.
+  Before it: the count speed has not made, how many binds of a sealed address happen over the programs and who
+  makes them; and a case that after such a bind every lookup gives the new row.
+- **What guards it:** the proof over some 430 programs that no kernel item is written is a proof, not a rule. The
+  rule is `immutable`; one case is owed that a program's write to a place of the kernel is refused by it.
+
+**The count (speed, on j172; his run, not mine):** 455 programs write no kernel item. Binds of a kernel address after
+the start: 27 055, in 11 programs, all of them translating at run time; one caller, `WalkText
+arena_slot_to_lmx\item`, which wraps a slot's value in a throwaway Structure and binds the value's own name to it
+again, a write that changes nothing. A fault, being mended (bind only the copy), then counted again. If the count
+is then zero, no path of its own is built for «a bind of a sealed address»: the relation's ordinary add of a row in
+front serves, and the count stays as a check so that a new binder is seen.
+**After the mend (speed, main 20e92a76a; his run):** binds of a kernel address after the start 0, kernel writes 0, on
+the 11 programs that had them; all pass, generations equal. No path of its own for a bind of a sealed address. A
+program that writes `Platform\thread_stack\bytes` is refused at translation, exit 11, «the place is immutable:
+nothing writes it». Left to check (mine, asked of speed): the four names of the kernel's root that do not stand
+under `immutable:` (`prototype`, `layout`, `sys`, `tls`): whether they hold a place a program can write, and
+whether they are in the sealed chain.
+**Closed (speed, from the sources of today and one run; not mine):** all four stand under `immutable:` today
+(atomic_doors.lm2 `prototype`, layout.lm2 `layout`, sys.lm2 `sys`, thread_tls.lm2 `tls`), so my «96 under
+`immutable:` and four not» of 23 December no longer holds: every kernel name of the root is under the word. Only
+`tls` holds places with a value, and a program that writes `tls\lmx_stack_low` is refused at translation, exit 11,
+«the place is immutable». No kernel name has a place a program can write; the sealing rests on the rule.
+
+## Sealing changes where the bytes lie, not what the graph is (24 Dec; a correction of mine; D; nothing run)
+
+speed's fact: the Writer does not nest whatever a cell holds. It decides by `parent` (writer.lm2 ~:247: a Structure
+whose parent is not the list being written is written as a mention; ~:662-700: a path climbs `parent` to the root
+and fails where it does not reach it). That is the design of SHARED-REFERENCES, and I had forgotten it when I told
+speed «`parent` of a kernel Structure is the kernel's root» and «toLmx gives today's bytes» in one breath: with the
+kernel's cells under another root, `sys.toLmx` would mention them and find no paths.
+**Withdrawn, mine:** the second root as a part of the sealing. **The sealing is a matter of memory:** it changes in
+which chain the bytes of the kernel's items lie, and nothing that a program or a tool can see. So in this step:
+- ONE root, as today. Its record and its list of cells are mutable (the program's cells are added to it); the
+  kernel's items are sealed; `parent` of a kernel cell is that one root, as today.
+- No change in the Writer. A place in it that knows «the kernel's root» would be a rule for one kind of place in a
+  general tool, built for scaffolding.
+- The rule of sealing holds: the root's list points at sealed items (mutable to sealed); a sealed item's `parent`
+  points at the root, which lives as long as its Thread and is held by the arena, so it is never the only
+  reference; nothing sealed is written after it is built.
+- No record of a kernel root, so nothing new for the collector to mark.
+**The second root is slice 5 of this page, a slice of its own,** with its own decisions: `parent` of the kernel's
+Structures, where a walk up from a kernel method stops, and what `sys.toLmx` of a program prints. On the last the
+author has spoken (22 December, on a text that prints only a part: «а почему он еще википедию не печатает? Для
+какой цели ему печатать еще и то что уже напечатано????»): the kernel's text is printed already, so a program's text
+would name the kernel's Structures and not print them. That is for the page of slice 5, not for now.
+**Taken by speed:** one root, no second record, no Writer change; of his first build only the count of the kernel's
+cells stays (the arena's `kernel_end`, set after `components`), which the seal needs. His finding: the collector
+does not yet stop at a sealed record: `state_chunk\find` answers 0 for one, and the walk of the name rows takes 0
+for a failure (collection.lm2). **Mine, to him:** «sealed» and «not found» must not share the answer 0: one question
+before the look, «is this address sealed», with its own answer; `find`'s 0 stays the failure it is; and a case that
+an address in neither chain still fails the collection.
+
+## Done (fifth, 24 December)
+
+The slices are done and on main through join182. What holds now, for the plan and for the authors of examples:
+
+**A program's text sees bare:** its own names; `layout` (`import: @layout`), `sys`, the language's words at the root (`tls`, `prototype`, `include`, `import`,
+`end`, `os`, `external`) and the modifiers (`const`, `context`, `required`, `immutable`, `independent`, `uninit`); and `Thread`, `Message` as names the language
+gives (mac's thread_names). A program's own name always wins over any of these but the words themselves.
+**Every other kernel Structure** is reached by the dot: `Platform.text_code\line`, `Memory.left_right_count\compare`, also under `os:` branches, or after
+`import: K.*`. A bare kernel name is «the name is not declared» (11), in a call, a path and a TYPE. A kernel place under `immutable` is not written (11).
+**What is still kernel code, names bare:** the cases of `tests/` with an entry (`packages: test`), a library's own tests (`packages:` with the library), the
+second build of a `two:` case of `tests/`. **A program:** `programs/`, the examples, a file with its own root lines, the tool's start line.
+**Not by the dot:** a computed first step (`K\(choose(T))\x`): inside the library or the kernel only, where the source is included (LMX_semantics :2150,
+LMX_grammar :1093); a program calls the operator or method and the choice is made within.

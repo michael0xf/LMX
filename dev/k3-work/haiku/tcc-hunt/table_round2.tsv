@@ -1,0 +1,8 @@
+tc_01	tc_01.lm2	TcHuntC01\run	0	packages: numbers; [3]decimal: an element takes a decimal place and an int, and keeps its value when the place changes (tests/decimal_case_array.lm2:46-47, tests/decimal_from_int.lm2:42-43)
+tc_02	tc_02.lm2	TcHuntC02\run	0	packages: numbers; []decimal as an input whose element is returned as decimal, and copy :[]decimal row with its own elements (tests/decimal_case_array.lm2:35-38, 58-59)
+tc_03	tc_03.lm2	TcHuntC03\run	0	packages: numbers; a method of a Structure takes decimal inputs left and right and returns decimal; the sum is written by c.decQuadAdd (tests/decimal_add.lm2:13-22)
+tc_04	tc_04.lm2	TcHuntC04\run	0	packages: numbers; a method takes an int and returns decimal; the result is received by a declaration and by := (tests/decimal_result.lm2:19-36)
+tc_07	tc_07.lm2	TcHuntC07\run	0	packages: numbers; generic items :[]T over a [3]decimal actual: T is decimal, and the method returns an element as T (LMX_semantics :607; tests/decimal_case_array.lm2:46-52)
+tc_08	tc_08.lm2	TcHuntC08\run	0	packages: numbers; a generic T from a decimal actual: a written 0.5 and a decimal place give decimal results (tests/type_from_actual.lm2:40-41)
+tc_09	tc_09.lm2	TcHuntC09\run	0	packages: numbers; a method takes a decimal input and returns it through its sub-method keep, which reads the input lexically (tests/native_rows_call.lm2:51-55)
+tc_10	tc_10.lm2	TcHuntC10\run	0	packages: numbers; the [3]T group T: a b c over decimal, with the elements of a [3]decimal array as actuals (LMX_semantics :427-431; tests/decimal_case_array.lm2:52, 55)

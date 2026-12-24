@@ -1,0 +1,3 @@
+# case	test file	entry	expected exit	note
+tc_02i	tc_02i.lm2	TcHuntC02i\run	0	packages: numbers; the variant of tc_02 with include lines of <lmx_decquad.c>, the rest unchanged
+tc_09i	tc_09i.lm2	TcHuntC09i\run	0	packages: numbers; the variant of tc_09 with include lines of <lmx_decquad.c>, the rest unchanged

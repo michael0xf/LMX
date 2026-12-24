@@ -1,0 +1,40 @@
+include: "<stddef.h>"
+include: "<string.h>"
+include: "<decContext.h>"
+include: "<decQuad.h>"
+include: "<lmx_decquad.c>"
+
+# []decimal as an input whose element is returned as decimal, and copy :[]decimal row with its own elements (tests/decimal_case_array.lm2:35-38, 58-59)
+TcHuntC02i:
+    import: @layout
+    return: int
+    is:
+        value :decimal
+        wanted :@char
+        return: int
+        run:
+            text :[64]char
+            c.decQuadToString((cast: (@c.decQuad) @value) @text[0])
+            return: (cast: (int) (c.strcmp(@text[0] wanted) = 0))
+    second:
+        values :[]decimal
+        return: decimal
+        run:
+            return: values[1]
+    run:
+        set :c.decContext sys.c\zero(c.decContext)
+        c.decContextDefault(@set c.DEC_INIT_DECQUAD)
+        x :decimal
+        c.decQuadFromString((cast: (@c.decQuad) @x) "0.5" @set)
+        row :[3]decimal
+        row[0] := x
+        c.decQuadFromString((cast: (@c.decQuad) @x) "1.5" @set)
+        row[1] := x
+        s :decimal TcHuntC02\second\run(row)
+        if: !TcHuntC02\is\run(s "1.5")
+            return: 1
+        copy :[]decimal row
+        copy[1] := row[0]
+        if: !TcHuntC02\is\run(row[1] "1.5") || !TcHuntC02\is\run(copy[1] "0.5") || length(copy) != 3
+            return: 2
+        return: 0

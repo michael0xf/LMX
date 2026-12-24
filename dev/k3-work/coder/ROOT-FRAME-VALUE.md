@@ -28,3 +28,9 @@ Taken: one rule for compiled code and the interpreter: the own place of a pointe
 Notes: (a) the two cases of «what the copy changes» are to be written (target inside the copied part; outside: refused by words). (b) The initializer's evaluation is the grouper's; names of Structures in it are reference atoms of the clean graph (the kernel has none yet: a spelled atom looked up again); native code leans on no run-time lookup, the owner's path is fixed at translation.
 
 ORDER: Opus's count (the acceptance with `owed` and `aimed` off), then this, then the two steps leave the builder.
+
+## The walk's part: what is agreed (Opus, 24 December, late), base main 72a6c2f31
+
+- One list of the places filled at the head of a method, for the pointer place, `copy` / `merge` (examples) and the interpreter (fifth): a row is (name, occurrence number, source = the cell or the written slot, kind «value» | «address»). The occurrence number: `Model\read(5, 8)`, two places of one name as two inputs, by position and by (i)name (examples waits for this list, so that the call's filling is written once).
+- The path of a written initializer is resolved by ONE method of (level, name), made of `state_name_to_ref_lmx\structure`, with no state of the walk in it; the interpreter asks the same.
+- The store `\x := v` writes a record; the call goes by the row; the explicit read meets both kinds by the method of the fill. `owed` and `aimed` stay until both shares are green with them on, then off.

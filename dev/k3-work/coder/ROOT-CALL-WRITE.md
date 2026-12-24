@@ -16,3 +16,15 @@ Each method copies the root declaration into a local C variable (`SumSignature s
 2. The method of the call by row (walk).
 3. The read in a method and the write `\sumPtr := @(…)` on that cell; a write in one method is read in another.
 4. Cases: root_call and root_call_write, from programs/ and from tests/.
+
+## The five points of fable_pc (24 December), before the code
+
+1. **One rule for the cell.** Every pointer place whose initializer is 0 or the address of a Structure of the graph (`@(path)`), at any level, `link :@Model 0` with it, is made by the graph's builder into ONE record holding that address; never «a signature place at the root». The book allows it: in a numeric initializer the builder computes and stores the value (LMX_semantics :661; :1173). The written `@(…)` is gone in favour of its value (:661).
+   - (a) a target declared below the place gives the same record as one above it;
+   - (b) `sys.toLmx` prints a path equal to the written one, never a number; after `\sumPtr := @(Other\m)` the new path; `pair` holds for the program (no Structure twice in the graph, none missing);
+   - (c) graph_transfer.lm2 maps the address in the record to the copy's Structure; a case in a made Thread.
+   - Before the code, a count (haiku): how many declarations change their kind by this rule in the kernel's graph and in three programs.
+2. **The bare name and the graph's place are two places** (LMX_semantics :3520-3525, :3555-3559): `\sumPtr := …` writes the cell; the bare `sumPtr(…)` calls through the activation's own place, filled from the cell when the method was entered (today's fault: it is filled from the written initializer). Case that tells them apart: a second method `diff`; method A writes `\sumPtr := @(SumContext\diff)` and then calls the bare `sumPtr(a := 5, b := 3)` (8, the value at entry); method B, called after, calls the bare one (2). `\sumPtr(…)` if that form is written (2).
+3. **Result and shape.** The local of the result has the result TYPE of the place's signature, not `int`. Before the call the row's shape is compared with the shape of the place's signature (known at translation); unequal is the same failure by words.
+4. **`takes & 6`** is a valid program failing at run: its words say «not written yet» with the method's name; a row of NOT-WRITTEN-YET owned by fifth (the one entry of a row for a method with hidden places); a red case by those words stands now.
+5. **The channel of the failure** is the one compiled code already uses for a check at run (:1454: a null pointer, an array index, …); no new one.

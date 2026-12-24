@@ -205,10 +205,10 @@ by ONE method for both, walk.lm2 `arena_holder_parts_wanted_to_int read`. All si
 - AN ANSWER begins with the root of the Thread's graph: in a made Thread that root is the Structure the Thread was made of, so its own name is no step (`AskerWorker\take\accept` in the Thread of `AskerWorker`).
 - A name goes with its length: the storage of a name has no NUL behind it.
 - A post that is left in the middle, by a refusal or a failure in an actual, leaves no wait behind. (In the translated post such a call is taken out before the post, so the wait is not begun yet: post_actual_fails. In `timeout:` a call that can fail is refused, 15.)
-Not yet: a Thread made inside the interpreter; a post in a value that the translator computes is refused.
+`sys.thread(@S)` in the interpreter (`state_holder_to_int made`): the case post_made_inside, a made Thread makes two of its own; the maker is the Thread that runs, S is of its graph, the value is a reference to a Thread. Not yet: a post in a value that the translator computes is refused.
 `apply_interpreted.py FOLDER [files]` lays the changes; interpreter.lm2 is mac-sonnet's, its one statement comes by the script.
 
-## Several asks with answers (24 December): the case post_several
+## Several asks with answers (24 December): the cases post_several and post_nine (the count of 15.11.4)
 
 15.11.1: «Each ask executes its selected callable once. Its one source result is sent to every explicitly prepared answer destination»; «Ask and answer rows are not paired by position. Several asks remain independent executions and replies even when their result routes overlap»; «Grouping calls adds no join barrier». So EACH ASK HAS A WAIT OF ITS
 OWN: the last takes the one that was made for the post, each before it a TWIN (`post_ask_twin sent`), with the prepared calls of `answer:`, `undelivered:` and `unanswered:` copied on arenas of their own, the same `catch:` container and the same limit. The actuals of the answers are computed once for the post. Everything is formed before the first

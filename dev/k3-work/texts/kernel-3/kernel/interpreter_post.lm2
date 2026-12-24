@@ -25,6 +25,36 @@ immutable:
                 Memory\address\free(parts)
                 return: flow
         ---
+        state_holder_to_int:
+            state :@InterpreterState
+            holder :@KernelLmx
+            return: int
+            # `sys.thread(@S)`: a Thread whose graph is a copy of the Structure S of this Thread's graph; the one that runs is its maker. The value is the reference to it, 0 where it could not be made
+            made:
+                arena :@KernelArena state\arena
+                if: arena != Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+                    return: Interpreter\state_rule_to_int\refuse(state "sys.thread outside of the turn of a Thread")
+                flow :int Interpreter\state_slot_to_int\computed(state (cast: (@@) holder\storage))
+                if: flow != Interpreter\flows\next
+                    return: flow
+                answer :@StaticValue state\answer
+                aimed :@KernelLmx 0
+                if: Interpreter\state_type_to_int\pointered(state answer\type) != 0
+                    aimed := Walk\arena_type_to_ref_lmx\target(arena answer\type)
+                graph :@KernelLmx (cast: (@KernelLmx) (cast: (uintptr_t) answer\magnitude))
+                if: aimed = 0 || graph = 0 || answer\type = Types\arena_to_ref_lmx\thread_pointer(arena)
+                    return: Interpreter\state_rule_to_int\refuse(state "sys.thread takes the address of a Structure")
+                if: Walk\arena_type_to_int\structure(arena aimed) = 0 && Walk\arena_type_to_int\link(arena aimed) = 0
+                    return: Interpreter\state_rule_to_int\refuse(state "sys.thread takes the address of a Structure")
+                thread :@KernelLmx Thread\made_to_ref_lmx\of(graph)
+                answer\state := Static\states\known
+                answer\negative := 0
+                answer\floating := 0
+                answer\exponent := 0
+                answer\type := Types\arena_to_ref_lmx\thread_pointer(arena)
+                answer\magnitude := (cast: (ulonglong) (cast: (uintptr_t) thread))
+                return: Interpreter\flows\next
+        ---
         lmx:
             part :@KernelLmx
             return: int

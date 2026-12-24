@@ -34,11 +34,11 @@ admission.lm2	588	Admission\arena_value_name_to_ref_byte	negated	2	0	0	0	0	0	0	0
 admission.lm2	611	Admission\arena_into_from_to_int	admitted	4	0	0	11	0	0	0	0	alive	
 admission.lm2	648	Admission\arena_type_to_int	addressed	1	0	0	0	0	0	2	0	alive	
 admission.lm2	670	Admission\arena_left_right_to_int	same	11	0	0	3	0	0	12	0	alive	
-arena.lm2	11	Arena\chunk_size	create	3	0	0	76	5	0	4	0	alive	
+arena.lm2	11	Arena\chunk_size	create	3	0	0	78	5	0	4	0	alive	
 arena.lm2	47	Arena\arena_count_alignment	allocate	59	0	0	34	0	0	60	0	alive	
 arena.lm2	56	Arena\arena_count_alignment_owner	allocate	3	0	0	1	0	0	0	0	alive	
 arena.lm2	157	Arena\arena_count_alignment_owner\chunk	take	3	0	0	0	0	0	0	0	alive	
-arena.lm2	196	Arena\arena	release	16	0	0	270	0	0	17	0	alive	
+arena.lm2	196	Arena\arena	release	16	0	0	271	0	0	17	0	alive	
 arena.lm2	218	Arena\arena	release_attached	2	0	0	0	0	0	3	0	alive	
 arena.lm2	231	Arena\arena	unindex	1	0	0	0	0	0	2	0	alive	
 arena.lm2	235	Arena\arena	reindex	2	0	0	0	0	0	3	0	alive	
@@ -77,7 +77,7 @@ arrays.lm2	274	Arrays\arena_item_capacity_count	put	4	0	0	0	0	0	5	0	alive
 arrays.lm2	322	Arrays\local_cell	new	1	0	0	0	0	0	2	0	alive	
 arrays.lm2	471	Arrays\duplicate_fields_to_ref_lmx	made	0	0	0	0	0	0	0	0	dead	not walked from the entries
 arrays.lm2	481	Arrays\array_shape_count_to_int	takes	6	0	0	0	0	0	7	0	alive	
-builder.lm2	17	Builder\arena_root	graph	4	0	0	33	0	0	5	0	alive	
+builder.lm2	17	Builder\arena_root	graph	4	0	0	34	0	0	5	0	alive	
 builder.lm2	30	Builder\arena_root_from	graph	2	0	0	0	0	0	3	0	alive	
 builder.lm2	130	Builder\arena_root_bytes_count_refusal	continued	2	0	0	3	0	0	0	0	alive	
 builder.lm2	177	Builder\arena_structure_slot	literal	3	0	0	0	0	0	4	0	alive	
@@ -148,8 +148,8 @@ child.lm2	166	Child\parent	discard	2	0	0	0	0	0	3	0	alive
 child.lm2	182	Child\parent	drop_prepared	1	0	0	3	0	0	2	0	alive	
 child.lm2	192	Child\parent_arena_child_arena_message	attachable	1	0	0	5	0	0	0	0	alive	
 child.lm2	201	Child\parent_arena_child_arena_message	hand	1	0	0	1	0	0	0	0	alive	
-clock.lm2	5	Clock\ulong	now	11	0	0	18	0	0	12	0	alive	
-clock.lm2	10	Clock\size_t	now	1	0	0	39	0	0	2	0	alive	
+clock.lm2	5	Clock\ulong	now	11	0	0	19	0	0	12	0	alive	
+clock.lm2	10	Clock\size_t	now	1	0	0	45	0	0	2	0	alive	
 clock.lm2	29	Clock\start\uint64_t	now	0	0	0	0	0	0	0	0	doubt	the kernel text names it but the walk found no caller; not walked from the entries
 clock.lm2	32	Clock\start	read	0	0	0	0	0	0	0	0	dead	not walked from the entries
 clock.lm2	40	Clock\stamp_now	read	8	0	0	9	0	0	9	0	alive	
@@ -238,30 +238,30 @@ graph.lm2	53	Graph\arena_source_source_index_destination_destination_index_count
 graph.lm2	80	Graph\cell_asked	fill	20	0	0	0	0	0	21	0	alive	
 graph.lm2	95	Graph\cell_asked	kind	1	0	0	0	0	0	2	0	alive	
 graph_put.lm2	465	GraphPut\put_name	word	0	0	0	0	0	0	0	0	doubt	the kernel text names it but the walk found no caller; not walked from the entries
-graph_put.lm2	501	GraphPut\put_type_name	empty	0	0	0	0	0	0	0	0	dead	one method per TYPE: no reference by name in kernel, tests, tools or libraries; graph_tool.lm2 writes put_type_count_name texts only
-graph_put.lm2	652	GraphPut\put_type_schar_name	write	0	0	0	0	0	0	0	0	dead	one method per TYPE: no reference by name in kernel, tests, tools or libraries; graph_tool.lm2 writes put_type_count_name texts only
-graph_put.lm2	662	GraphPut\put_type_uchar_name	write	0	0	0	0	0	0	0	0	dead	one method per TYPE: no reference by name in kernel, tests, tools or libraries; graph_tool.lm2 writes put_type_count_name texts only
-graph_put.lm2	672	GraphPut\put_type_short_name	write	0	0	0	0	0	0	0	0	dead	one method per TYPE: no reference by name in kernel, tests, tools or libraries; graph_tool.lm2 writes put_type_count_name texts only
-graph_put.lm2	682	GraphPut\put_type_ushort_name	write	0	0	0	0	0	0	0	0	dead	one method per TYPE: no reference by name in kernel, tests, tools or libraries; graph_tool.lm2 writes put_type_count_name texts only
-graph_put.lm2	692	GraphPut\put_type_int_name	write	0	0	0	0	0	0	0	0	dead	one method per TYPE: no reference by name in kernel, tests, tools or libraries; graph_tool.lm2 writes put_type_count_name texts only
-graph_put.lm2	702	GraphPut\put_type_uint_name	write	0	0	0	0	0	0	0	0	dead	one method per TYPE: no reference by name in kernel, tests, tools or libraries; graph_tool.lm2 writes put_type_count_name texts only
-graph_put.lm2	712	GraphPut\put_type_long_name	write	0	0	0	0	0	0	0	0	dead	one method per TYPE: no reference by name in kernel, tests, tools or libraries; graph_tool.lm2 writes put_type_count_name texts only
-graph_put.lm2	722	GraphPut\put_type_ulong_name	write	0	0	0	0	0	0	0	0	dead	one method per TYPE: no reference by name in kernel, tests, tools or libraries; graph_tool.lm2 writes put_type_count_name texts only
-graph_put.lm2	732	GraphPut\put_type_longlong_name	write	0	0	0	0	0	0	0	0	dead	one method per TYPE: no reference by name in kernel, tests, tools or libraries; graph_tool.lm2 writes put_type_count_name texts only
-graph_put.lm2	742	GraphPut\put_type_ulonglong_name	write	0	0	0	0	0	0	0	0	dead	one method per TYPE: no reference by name in kernel, tests, tools or libraries; graph_tool.lm2 writes put_type_count_name texts only
-graph_put.lm2	752	GraphPut\put_type_size_t_name	write	0	0	0	0	0	0	0	0	dead	one method per TYPE: no reference by name in kernel, tests, tools or libraries; graph_tool.lm2 writes put_type_count_name texts only
-graph_put.lm2	762	GraphPut\put_type_ptrdiff_t_name	write	0	0	0	0	0	0	0	0	dead	one method per TYPE: no reference by name in kernel, tests, tools or libraries; graph_tool.lm2 writes put_type_count_name texts only
-graph_put.lm2	772	GraphPut\put_type_intptr_t_name	write	0	0	0	0	0	0	0	0	dead	one method per TYPE: no reference by name in kernel, tests, tools or libraries; graph_tool.lm2 writes put_type_count_name texts only
-graph_put.lm2	782	GraphPut\put_type_uintptr_t_name	write	0	0	0	0	0	0	0	0	dead	one method per TYPE: no reference by name in kernel, tests, tools or libraries; graph_tool.lm2 writes put_type_count_name texts only
-graph_put.lm2	792	GraphPut\put_type_wchar_t_name	write	0	0	0	0	0	0	0	0	dead	one method per TYPE: no reference by name in kernel, tests, tools or libraries; graph_tool.lm2 writes put_type_count_name texts only
-graph_put.lm2	802	GraphPut\put_type_int8_t_name	write	0	0	0	0	0	0	0	0	dead	one method per TYPE: no reference by name in kernel, tests, tools or libraries; graph_tool.lm2 writes put_type_count_name texts only
-graph_put.lm2	812	GraphPut\put_type_uint8_t_name	write	0	0	0	0	0	0	0	0	dead	one method per TYPE: no reference by name in kernel, tests, tools or libraries; graph_tool.lm2 writes put_type_count_name texts only
-graph_put.lm2	822	GraphPut\put_type_int16_t_name	write	0	0	0	0	0	0	0	0	dead	one method per TYPE: no reference by name in kernel, tests, tools or libraries; graph_tool.lm2 writes put_type_count_name texts only
-graph_put.lm2	832	GraphPut\put_type_uint16_t_name	write	0	0	0	0	0	0	0	0	dead	one method per TYPE: no reference by name in kernel, tests, tools or libraries; graph_tool.lm2 writes put_type_count_name texts only
-graph_put.lm2	842	GraphPut\put_type_int32_t_name	write	0	0	0	0	0	0	0	0	dead	one method per TYPE: no reference by name in kernel, tests, tools or libraries; graph_tool.lm2 writes put_type_count_name texts only
-graph_put.lm2	852	GraphPut\put_type_uint32_t_name	write	0	0	0	0	0	0	0	0	dead	one method per TYPE: no reference by name in kernel, tests, tools or libraries; graph_tool.lm2 writes put_type_count_name texts only
-graph_put.lm2	862	GraphPut\put_type_int64_t_name	write	0	0	0	0	0	0	0	0	dead	one method per TYPE: no reference by name in kernel, tests, tools or libraries; graph_tool.lm2 writes put_type_count_name texts only
-graph_put.lm2	872	GraphPut\put_type_uint64_t_name	write	0	0	0	0	0	0	0	0	dead	one method per TYPE: no reference by name in kernel, tests, tools or libraries; graph_tool.lm2 writes put_type_count_name texts only
+graph_put.lm2	501	GraphPut\put_type_name	empty	0	0	0	0	0	0	0	0	doubt	the kernel text names it but the walk found no caller; not walked from the entries
+graph_put.lm2	652	GraphPut\put_type_schar_name	write	0	0	0	0	0	0	0	0	alive	written as text by graph_tool.lm2 (GraphPut\put_type_ + spelling + _name\write, lines 947 and 992); the spelling is in its command table
+graph_put.lm2	662	GraphPut\put_type_uchar_name	write	0	0	0	0	0	0	0	0	alive	written as text by graph_tool.lm2 (GraphPut\put_type_ + spelling + _name\write, lines 947 and 992); the spelling is in its command table
+graph_put.lm2	672	GraphPut\put_type_short_name	write	0	0	0	0	0	0	0	0	alive	written as text by graph_tool.lm2 (GraphPut\put_type_ + spelling + _name\write, lines 947 and 992); the spelling is in its command table
+graph_put.lm2	682	GraphPut\put_type_ushort_name	write	0	0	0	0	0	0	0	0	alive	written as text by graph_tool.lm2 (GraphPut\put_type_ + spelling + _name\write, lines 947 and 992); the spelling is in its command table
+graph_put.lm2	692	GraphPut\put_type_int_name	write	0	0	0	0	0	0	0	0	alive	written as text by graph_tool.lm2 (GraphPut\put_type_ + spelling + _name\write, lines 947 and 992); the spelling is in its command table
+graph_put.lm2	702	GraphPut\put_type_uint_name	write	0	0	0	0	0	0	0	0	alive	written as text by graph_tool.lm2 (GraphPut\put_type_ + spelling + _name\write, lines 947 and 992); the spelling is in its command table
+graph_put.lm2	712	GraphPut\put_type_long_name	write	0	0	0	0	0	0	0	0	alive	written as text by graph_tool.lm2 (GraphPut\put_type_ + spelling + _name\write, lines 947 and 992); the spelling is in its command table
+graph_put.lm2	722	GraphPut\put_type_ulong_name	write	0	0	0	0	0	0	0	0	alive	written as text by graph_tool.lm2 (GraphPut\put_type_ + spelling + _name\write, lines 947 and 992); the spelling is in its command table
+graph_put.lm2	732	GraphPut\put_type_longlong_name	write	0	0	0	0	0	0	0	0	alive	written as text by graph_tool.lm2 (GraphPut\put_type_ + spelling + _name\write, lines 947 and 992); the spelling is in its command table
+graph_put.lm2	742	GraphPut\put_type_ulonglong_name	write	0	0	0	0	0	0	0	0	alive	written as text by graph_tool.lm2 (GraphPut\put_type_ + spelling + _name\write, lines 947 and 992); the spelling is in its command table
+graph_put.lm2	752	GraphPut\put_type_size_t_name	write	0	0	0	0	0	0	0	0	alive	written as text by graph_tool.lm2 (GraphPut\put_type_ + spelling + _name\write, lines 947 and 992); the spelling is in its command table
+graph_put.lm2	762	GraphPut\put_type_ptrdiff_t_name	write	0	0	0	0	0	0	0	0	alive	written as text by graph_tool.lm2 (GraphPut\put_type_ + spelling + _name\write, lines 947 and 992); the spelling is in its command table
+graph_put.lm2	772	GraphPut\put_type_intptr_t_name	write	0	0	0	0	0	0	0	0	alive	written as text by graph_tool.lm2 (GraphPut\put_type_ + spelling + _name\write, lines 947 and 992); the spelling is in its command table
+graph_put.lm2	782	GraphPut\put_type_uintptr_t_name	write	0	0	0	0	0	0	0	0	alive	written as text by graph_tool.lm2 (GraphPut\put_type_ + spelling + _name\write, lines 947 and 992); the spelling is in its command table
+graph_put.lm2	792	GraphPut\put_type_wchar_t_name	write	0	0	0	0	0	0	0	0	alive	written as text by graph_tool.lm2 (GraphPut\put_type_ + spelling + _name\write, lines 947 and 992); the spelling is in its command table
+graph_put.lm2	802	GraphPut\put_type_int8_t_name	write	0	0	0	0	0	0	0	0	alive	written as text by graph_tool.lm2 (GraphPut\put_type_ + spelling + _name\write, lines 947 and 992); the spelling is in its command table
+graph_put.lm2	812	GraphPut\put_type_uint8_t_name	write	0	0	0	0	0	0	0	0	alive	written as text by graph_tool.lm2 (GraphPut\put_type_ + spelling + _name\write, lines 947 and 992); the spelling is in its command table
+graph_put.lm2	822	GraphPut\put_type_int16_t_name	write	0	0	0	0	0	0	0	0	alive	written as text by graph_tool.lm2 (GraphPut\put_type_ + spelling + _name\write, lines 947 and 992); the spelling is in its command table
+graph_put.lm2	832	GraphPut\put_type_uint16_t_name	write	0	0	0	0	0	0	0	0	alive	written as text by graph_tool.lm2 (GraphPut\put_type_ + spelling + _name\write, lines 947 and 992); the spelling is in its command table
+graph_put.lm2	842	GraphPut\put_type_int32_t_name	write	0	0	0	0	0	0	0	0	alive	written as text by graph_tool.lm2 (GraphPut\put_type_ + spelling + _name\write, lines 947 and 992); the spelling is in its command table
+graph_put.lm2	852	GraphPut\put_type_uint32_t_name	write	0	0	0	0	0	0	0	0	alive	written as text by graph_tool.lm2 (GraphPut\put_type_ + spelling + _name\write, lines 947 and 992); the spelling is in its command table
+graph_put.lm2	862	GraphPut\put_type_int64_t_name	write	0	0	0	0	0	0	0	0	alive	written as text by graph_tool.lm2 (GraphPut\put_type_ + spelling + _name\write, lines 947 and 992); the spelling is in its command table
+graph_put.lm2	872	GraphPut\put_type_uint64_t_name	write	0	0	0	0	0	0	0	0	alive	written as text by graph_tool.lm2 (GraphPut\put_type_ + spelling + _name\write, lines 947 and 992); the spelling is in its command table
 graph_tool.lm2	1237	GraphTool\structure_kind	number	0	0	0	0	0	0	0	0	doubt	the kernel text names it but the walk found no caller; not walked from the entries
 graph_transfer.lm2	14	GraphTransfer\arena_address	find	10	0	0	0	0	0	11	0	alive	
 graph_transfer.lm2	45	GraphTransfer\arena_address_object_offset_to_int	referred	1	0	0	0	0	0	0	0	alive	
@@ -310,7 +310,7 @@ l1_emit_decl.lm2	54	L1EmitDecl\rule	prototype	8	0	0	0	0	0	9	0	alive
 l1_emit_decl.lm2	57	L1EmitDecl\rule	items	4	0	0	0	0	0	5	0	alive	
 l1_emit_decl.lm2	60	L1EmitDecl\rule	enum_value	1	0	0	0	0	0	2	0	alive	
 l1_emit_decl.lm2	63	L1EmitDecl\rule	memory	2	0	0	0	0	0	3	0	alive	
-l1_emit_decl.lm2	73	L1EmitDecl\refusal	refuse	76	0	0	0	0	0	77	0	alive	
+l1_emit_decl.lm2	73	L1EmitDecl\refusal	refuse	76	0	0	1	0	0	77	0	alive	
 l1_emit_decl.lm2	87	L1EmitDecl\owner	of	17	0	0	0	0	0	18	0	alive	
 l1_emit_decl.lm2	100	L1EmitDecl\buffer_start	begin	8	0	0	0	0	0	9	0	alive	
 l1_emit_decl.lm2	115	L1EmitDecl\grow	ensure	1	0	0	0	0	0	2	0	alive	
@@ -364,7 +364,7 @@ l1_emit_expr.lm2	93	L1EmitExpr\rule	memory	5	0	0	0	0	0	6	0	alive
 l1_emit_expr.lm2	96	L1EmitExpr\rule	type_class	1	0	0	0	0	0	2	0	alive	
 l1_emit_expr.lm2	99	L1EmitExpr\rule	native_callback	1	0	0	1	0	0	2	0	alive	
 l1_emit_expr.lm2	102	L1EmitExpr\rule	zero_type	1	0	0	1	0	0	2	0	alive	
-l1_emit_expr.lm2	112	L1EmitExpr\refusal	refuse	51	0	0	0	0	0	52	0	alive	
+l1_emit_expr.lm2	112	L1EmitExpr\refusal	refuse	51	0	0	1	0	0	52	0	alive	
 l1_emit_expr.lm2	123	L1EmitExpr\buffer_start	begin	3	0	0	0	0	0	4	0	alive	
 l1_emit_expr.lm2	138	L1EmitExpr\grow	ensure	3	0	0	0	0	0	4	0	alive	
 l1_emit_expr.lm2	155	L1EmitExpr\bytes	add	26	0	0	0	0	0	27	0	alive	
@@ -416,7 +416,7 @@ l1_emit_fn.lm2	43	L1EmitFn\rule	unit_group	1	0	0	0	0	0	2	0	alive
 l1_emit_fn.lm2	46	L1EmitFn\rule	unit_member	2	0	0	0	0	0	3	0	alive	
 l1_emit_fn.lm2	49	L1EmitFn\rule	memory	8	0	0	0	0	0	9	0	alive	
 l1_emit_fn.lm2	52	L1EmitFn\rule	branch_signatures	1	0	0	0	0	0	2	0	alive	
-l1_emit_fn.lm2	61	L1EmitFn\refusal	refuse	16	0	0	0	0	0	17	0	alive	
+l1_emit_fn.lm2	61	L1EmitFn\refusal	refuse	16	0	0	1	0	0	17	0	alive	
 l1_emit_fn.lm2	82	L1EmitFn\collision\piece	copy	7	0	0	0	0	0	8	0	alive	
 l1_emit_fn.lm2	86	L1EmitFn\collision	report	2	0	0	0	0	0	3	0	alive	
 l1_emit_fn.lm2	116	L1EmitFn\buffer_start	begin	2	0	0	0	0	0	3	0	alive	
@@ -470,7 +470,7 @@ l1_emit_stmt.lm2	46	L1EmitStmt\rule	head_shape	8	0	0	0	0	0	9	0	alive
 l1_emit_stmt.lm2	49	L1EmitStmt\rule	deref_step	2	0	0	0	0	0	3	0	alive	
 l1_emit_stmt.lm2	52	L1EmitStmt\rule	deref_call	1	0	0	1	0	0	2	0	alive	
 l1_emit_stmt.lm2	55	L1EmitStmt\rule	not_a_statement	1	0	0	2	0	0	2	0	alive	
-l1_emit_stmt.lm2	58	L1EmitStmt\rule	no_name	5	0	0	1	0	0	6	0	alive	
+l1_emit_stmt.lm2	58	L1EmitStmt\rule	no_name	5	0	0	1	1	0	6	0	alive	
 l1_emit_stmt.lm2	61	L1EmitStmt\rule	typed_value	1	0	0	1	0	0	2	0	alive	
 l1_emit_stmt.lm2	64	L1EmitStmt\rule	no_value	3	0	0	1	0	0	4	0	alive	
 l1_emit_stmt.lm2	67	L1EmitStmt\rule	block_form	5	0	0	1	0	0	6	0	alive	
@@ -480,7 +480,7 @@ l1_emit_stmt.lm2	76	L1EmitStmt\rule	control_duplicate	1	0	0	0	0	0	2	0	alive
 l1_emit_stmt.lm2	79	L1EmitStmt\rule	control_missing	1	0	0	0	0	0	2	0	alive	
 l1_emit_stmt.lm2	82	L1EmitStmt\rule	control_context	1	0	0	0	0	0	2	0	alive	
 l1_emit_stmt.lm2	85	L1EmitStmt\rule	control_reserved	1	0	0	0	0	0	2	0	alive	
-l1_emit_stmt.lm2	94	L1EmitStmt\refusal	refuse	40	0	0	0	0	0	41	0	alive	
+l1_emit_stmt.lm2	94	L1EmitStmt\refusal	refuse	40	0	0	1	0	0	41	0	alive	
 l1_emit_stmt.lm2	104	L1EmitStmt\buffer_start	begin	1	0	0	0	0	0	2	0	alive	
 l1_emit_stmt.lm2	118	L1EmitStmt\grow	ensure	1	0	0	0	0	0	2	0	alive	
 l1_emit_stmt.lm2	135	L1EmitStmt\bytes	add	7	0	0	0	0	0	8	0	alive	
@@ -519,7 +519,7 @@ l1_graph.lm2	27	L1Graph\operation_release	release	13	0	0	6	0	0	14	0	alive
 l1_graph.lm2	37	L1Graph\operation_use	use	5	0	0	0	0	0	6	0	alive	
 l1_graph.lm2	68	L1Graph\operation_sign	name	1	0	0	0	0	0	2	0	alive	
 l1_graph.lm2	101	L1Graph\arena_bytes_count_refusal	read	3	0	0	3	0	0	4	0	alive	
-l1_graph.lm2	129	L1Graph\read	source	0	0	0	83	0	0	0	0	alive	not walked from the entries
+l1_graph.lm2	129	L1Graph\read	source	0	0	0	84	0	0	0	0	alive	not walked from the entries
 l1_graph.lm2	136	L1Graph\cell_name	lookup	109	0	0	15	0	0	110	0	alive	
 l1_graph.lm2	147	L1Graph\disabled	named	6	0	0	5	0	0	7	0	alive	
 l1_graph.lm2	161	L1Graph\slots	count	85	0	0	17	0	0	86	0	alive	
@@ -543,7 +543,7 @@ l1_graph.lm2	508	L1Graph\control_visible	visible	1	0	0	1	0	0	2	0	alive
 l1_graph.lm2	566	L1Graph\control_declared	of	1	0	0	0	0	0	2	0	alive	
 l1_graph.lm2	577	L1Graph\control_same	test	2	0	0	0	0	0	3	0	alive	
 l1_graph.lm2	589	L1Graph\control_rooted	of	1	0	0	0	0	0	2	0	alive	
-l1_headers.lm2	17	L1Headers\heads	same	67	0	0	2	0	0	68	0	alive	
+l1_headers.lm2	17	L1Headers\heads	same	67	0	0	2	1	0	68	0	alive	
 l1_headers.lm2	34	L1Headers\top	nth	22	0	0	2	0	0	23	0	alive	
 l1_headers.lm2	43	L1Headers\under	found	1	1	0	0	0	0	3	0	alive	
 l1_headers.lm2	69	L1Headers\cells	nth	57	0	0	36	0	0	58	0	alive	
@@ -574,7 +574,7 @@ l1_headers.lm2	747	L1Headers\words\item	of	1	0	0	0	0	0	2	0	alive
 l1_headers.lm2	911	L1Headers\cycles\put	run	12	0	0	0	0	0	13	0	alive	
 l1_headers.lm2	919	L1Headers\cycles\message	run	1	0	0	0	0	0	2	0	alive	
 l1_path.lm2	21	L1Path\holding	name	2	0	0	0	0	0	3	0	alive	
-l1_path.lm2	36	L1Path\refusal	refuse	4	0	0	0	0	0	5	0	alive	
+l1_path.lm2	36	L1Path\refusal	refuse	4	0	0	1	0	0	5	0	alive	
 l1_path.lm2	44	L1Path	of	2	0	0	0	0	0	0	0	alive	
 l1_platform.lm2	24	L1Platform\byte_at	value	0	0	0	0	0	0	0	0	doubt	the kernel text names it but the walk found no caller; not walked from the entries
 l1_platform.lm2	34	L1Platform\os\win\replace_file	run	0	0	0	1	0	0	0	0	alive	
@@ -584,7 +584,7 @@ l1_receivers.lm2	25	L1Receivers\rule	scalar	6	0	0	0	0	0	7	0	alive
 l1_receivers.lm2	28	L1Receivers\rule	spelling	1	0	0	0	0	0	2	0	alive	
 l1_receivers.lm2	31	L1Receivers\rule	name	1	0	0	0	0	0	2	0	alive	
 l1_receivers.lm2	34	L1Receivers\rule	memory	2	0	0	0	0	0	3	0	alive	
-l1_receivers.lm2	44	L1Receivers\refusal	refuse	12	0	0	0	0	0	13	0	alive	
+l1_receivers.lm2	44	L1Receivers\refusal	refuse	12	0	0	1	0	0	13	0	alive	
 l1_receivers.lm2	54	L1Receivers\buffer_start	begin	3	0	0	0	0	0	4	0	alive	
 l1_receivers.lm2	69	L1Receivers\grow	ensure	1	0	0	0	0	0	2	0	alive	
 l1_receivers.lm2	87	L1Receivers\add	run	10	0	0	6	0	0	11	0	alive	
@@ -601,7 +601,7 @@ l1_state.lm2	15	L1State\types\system	name	1	0	0	9	0	0	2	0	alive
 l1_state.lm2	28	L1State\types\name	test	2	0	0	0	0	0	3	0	alive	
 l1_state.lm2	57	L1State\types\word	of	10	0	0	0	0	0	11	0	alive	
 l1_state.lm2	102	L1State\job	create	1	0	0	7	0	0	2	0	alive	
-l1_text.lm2	15	L1Text\words\equals	text	58	0	0	0	0	0	59	0	alive	
+l1_text.lm2	15	L1Text\words\equals	text	58	0	0	3	0	0	59	0	alive	
 l1_text.lm2	26	L1Text\words\reserved	name	5	0	0	7	0	0	6	0	alive	
 l1_text.lm2	40	L1Text\words\spelled_prefix	of	16	0	0	0	0	0	17	0	alive	
 l1_text.lm2	51	L1Text\words\reserved_text	words	1	0	0	0	0	0	2	0	alive	
@@ -666,7 +666,7 @@ manager.lm2	44	Manager\item_to_int	owns_open_root	1	0	0	0	0	0	2	0	alive
 manager.lm2	86	Manager\item_to_ref_lmx	take	1	0	0	0	0	0	2	0	alive	
 manager.lm2	126	Manager\item_now	step	1	0	0	0	0	0	2	0	alive	
 manager.lm2	157	Manager\item_ticks_now	run	2	0	0	1	0	0	3	0	alive	
-memory.lm2	18	Memory\destination_source_count	copy	167	0	0	96	0	0	168	0	alive	
+memory.lm2	18	Memory\destination_source_count	copy	167	0	0	97	0	0	168	0	alive	
 memory.lm2	21	Memory\destination_source_count	move	8	0	0	0	0	0	9	0	alive	
 memory.lm2	29	Memory\destination_value_count	fill	30	0	0	15	0	0	31	0	alive	
 memory.lm2	37	Memory\left_right_count	compare	88	0	0	161	0	0	89	0	alive	
@@ -686,9 +686,9 @@ memory.lm2	447	Memory\text_mantissa_scale_to_int	hexadecimal	1	0	0	0	0	0	0	0	ali
 memory.lm2	536	Memory\char_to_int	hexadecimal_digit	3	0	0	0	0	0	4	0	alive	
 memory.lm2	550	Memory\ldouble_format	digits	3	0	0	3	0	0	4	0	alive	
 memory.lm2	568	Memory\buffer_count_precision_value	digits	0	0	0	1	0	0	0	0	alive	not walked from the entries
-memory.lm2	574	Memory\count_size	allocate	231	0	0	300	0	0	232	0	alive	
+memory.lm2	574	Memory\count_size	allocate	231	0	0	301	0	0	232	0	alive	
 memory.lm2	580	Memory\bytes	allocate	4	0	0	1	0	0	5	0	alive	
-memory.lm2	585	Memory\address	free	532	0	0	351	0	0	533	0	alive	
+memory.lm2	585	Memory\address	free	532	0	0	354	0	0	533	0	alive	
 memory.lm2	600	Memory\os\win\size_place_order	load	0	0	0	0	0	0	0	0	doubt	under an os: branch: a caller may exist on one platform only
 memory.lm2	610	Memory\os\win\size_place_value_order	store	0	0	0	0	0	0	0	0	doubt	under an os: branch: a caller may exist on one platform only
 memory.lm2	619	Memory\os\win\flag	load	1	0	0	46	0	0	0	0	alive	
@@ -723,7 +723,7 @@ message.lm2	172	Message\item_to_ref_MessageFields	fields	9	0	0	24	0	0	10	0	alive
 modifiers.lm2	12	Modifiers\head_address	contains	0	0	0	4	0	0	0	0	alive	not walked from the entries
 modifiers.lm2	73	Modifiers\arena_name_to_int	modifier	27	0	0	2	0	0	28	0	alive	
 modifiers.lm2	100	Modifiers\arena_owner_types_count_found_to_int	branch	2	0	0	0	0	0	0	0	alive	
-names.lm2	18	Names\arena_address	lookup	91	0	0	21	0	0	92	0	alive	
+names.lm2	18	Names\arena_address	lookup	91	0	0	22	0	0	92	0	alive	
 names.lm2	28	Names\arena_address	held	1	0	0	0	0	0	2	0	alive	
 names.lm2	42	Names\arena_address_row	find	2	0	0	0	0	0	3	0	alive	
 names.lm2	49	Names\arena_address_row	held	1	0	0	0	0	0	2	0	alive	
@@ -856,25 +856,25 @@ ownership.lm2	349	Ownership\destination_source_scratch_plan_to_int	apply	1	0	0	0
 ownership.lm2	392	Ownership\arena	valid_chain	3	0	0	2	0	0	4	0	alive	
 ownership.lm2	427	Ownership\arena	rooted	2	0	0	0	0	0	3	0	alive	
 ownership.lm2	441	Ownership\arena	releasable	6	0	0	4	0	0	7	0	alive	
-ownership.lm2	447	Ownership\arena	release	27	0	0	270	0	0	28	0	alive	
+ownership.lm2	447	Ownership\arena	release	27	0	0	271	0	0	28	0	alive	
 parser_service.lm2	213	ParserService\arena_text_count	asked	0	0	0	1	0	0	0	0	alive	not walked from the entries
 parser_service.lm2	276	ParserService\arena_asker_service_number	awaited	1	0	0	0	0	0	0	0	alive	
 parser_service.lm2	309	ParserService\letter_asker_service	payload	1	0	0	0	0	0	0	0	alive	
-platform.lm2	37	Platform\text	line	32	0	0	758	0	0	33	0	alive	
+platform.lm2	37	Platform\text	line	32	0	0	778	0	0	33	0	alive	
 platform.lm2	45	Platform\text	abort	4	0	0	0	0	0	5	0	alive	
 platform.lm2	53	Platform\text_count	line	7	0	0	30	0	0	8	0	alive	
-platform.lm2	61	Platform\text_code	line	2	0	0	1815	0	0	3	0	alive	
-platform.lm2	72	Platform\name	environment	1	0	0	39	0	0	2	0	alive	
+platform.lm2	61	Platform\text_code	line	2	0	0	1839	0	0	3	0	alive	
+platform.lm2	72	Platform\name	environment	1	0	0	40	0	0	2	0	alive	
 platform.lm2	81	Platform\path_mode	open	2	0	0	10	0	0	3	0	alive	
 platform.lm2	86	Platform\stream	close	5	0	0	17	0	0	6	0	alive	
 platform.lm2	95	Platform\stream_bytes_count	read	1	0	0	6	0	0	2	0	alive	
 platform.lm2	97	Platform\stream_bytes_count	write	3	0	0	4	0	0	4	0	alive	
 platform.lm2	104	Platform\stream_text	write	0	0	0	0	0	0	0	0	doubt	the kernel text names it but the walk found no caller; not walked from the entries
-platform.lm2	113	Platform\path_out_count	read	9	0	0	10	0	0	10	0	alive	
+platform.lm2	113	Platform\path_out_count	read	9	0	0	12	0	0	10	0	alive	
 platform.lm2	161	Platform\no_local_memory	end	1	0	0	0	0	0	2	0	alive	
 platform.lm2	171	Platform\stack_left	read	2	0	0	3	0	0	3	0	alive	
 platform.lm2	186	Platform\folder_name_bytes_count	write	3	0	0	2	0	0	4	0	alive	
-platform.lm2	230	Platform\tls_block	current	1	0	0	0	0	0	3	0	alive	
+platform.lm2	230	Platform\tls_block	current	1	0	0	1	0	0	3	0	alive	
 platform.lm2	240	Platform\tls_release	run	3	0	0	0	0	0	4	0	alive	
 platform.lm2	253	Platform\path_line_text_detail	report	6	0	0	4	0	0	7	0	alive	
 platform.lm2	260	Platform\callback_release	release	2	0	0	0	0	0	3	0	alive	
@@ -992,7 +992,7 @@ printer.lm2	843	Printer\arena_place	operator	1	0	0	0	0	0	2	0	alive
 printer.lm2	875	Printer\arena_place_square	square	1	0	0	0	0	0	2	0	alive	
 printer.lm2	902	Printer\arena_name	composite	49	0	0	8	0	0	50	0	alive	
 printer.lm2	919	Printer\arena_name_word	equals	277	0	0	61	0	0	278	0	alive	
-reader.lm2	34	Reader\arena_source_count	read	5	0	0	71	0	0	6	0	alive	
+reader.lm2	34	Reader\arena_source_count	read	5	0	0	72	0	0	6	0	alive	
 reader.lm2	47	Reader\arena_source_count_list	read	6	0	0	0	0	0	7	0	alive	
 reader.lm2	134	Reader\expression_absent_operand	walk	1	1	0	0	0	0	3	0	alive	
 reader.lm2	166	Reader\state_code_at_message	refuse	173	0	0	0	0	0	174	0	alive	
@@ -1129,7 +1129,7 @@ records.lm2	53	Records\arena_description_place_source_count	put	1	0	0	0	0	0	0	0	
 records.lm2	65	Records\place_source_count_bytes_held	put	1	0	0	2	0	0	0	0	alive	
 records.lm2	82	Records\arena_item	valid	1	0	0	4	0	0	2	0	alive	
 records.lm2	110	Records\arena_description_source	write	64	0	0	63	0	0	65	0	alive	
-records.lm2	117	Records\value	type_of	337	0	0	172	0	0	338	0	alive	
+records.lm2	117	Records\value	type_of	337	0	0	173	0	0	338	0	alive	
 records.lm2	128	Records\arena_description_parent_count	create	24	0	0	10	0	0	0	0	alive	
 records.lm2	179	Records\owner_index_to_ref	read	27	0	0	21	0	0	28	0	alive	
 records.lm2	191	Records\owner_index_method_input_to_ref	read	19	0	0	2	0	0	0	0	alive	
@@ -1245,7 +1245,7 @@ settle.lm2	88	Settle\parent_parent_arena_child_now	one	1	0	0	4	0	0	2	0	alive
 settle.lm2	163	Settle\item_arena_now	children	3	0	0	4	0	0	4	0	alive	
 settle.lm2	191	Settle\item_arena_now	closing_children	3	0	0	0	0	0	4	0	alive	
 source_document.lm2	13	Document\arena_source_count	open	1	0	0	0	0	0	2	0	alive	
-source_document.lm2	38	Document\document	close	19	0	0	83	0	0	20	0	alive	
+source_document.lm2	38	Document\document	close	19	0	0	84	0	0	20	0	alive	
 source_document.lm2	48	Document\document_code_line_column_message	set_diagnostic	2	0	0	0	0	0	0	0	alive	
 source_document.lm2	69	Document\document_bytes_alignment	zeroed	2	0	0	0	0	0	3	0	alive	
 source_document.lm2	78	Document\document_to_int	out_of_memory	2	0	0	0	0	0	3	0	alive	
@@ -1362,17 +1362,17 @@ text.lm2	55	Text\source_byte_count_index	line_break_width_at	16	0	0	3	0	0	0	0	al
 text.lm2	72	Text\text_byte_count_index	starts_multiline_quote	6	0	0	3	0	0	0	0	alive	
 text.lm2	92	Text\words	among	6	0	0	0	0	0	7	0	alive	
 thread.lm2	19	Thread\item_to_ref_ThreadFields	fields	70	0	0	76	0	0	72	0	alive	
-thread.lm2	73	Thread\ref_lmx	current	17	0	0	129	1	0	19	0	alive	
+thread.lm2	73	Thread\ref_lmx	current	17	0	0	129	4	0	19	0	alive	
 thread.lm2	78	Thread\item	make_current	8	0	0	75	0	0	9	0	alive	
 thread.lm2	87	Thread\item_to_ref_lmx	parent	14	0	0	30	0	0	15	0	alive	
 thread.lm2	93	Thread\item_to_ref_lmx	graph	2	0	0	9	0	0	4	0	alive	
-thread.lm2	99	Thread\item_to_ref_lmx	launch	1	0	0	2	1	0	3	0	alive	
+thread.lm2	99	Thread\item_to_ref_lmx	launch	1	0	0	2	3	0	3	0	alive	
 thread.lm2	104	Thread\item_to_ref_lmx	children	7	0	0	13	0	0	8	0	alive	
 thread.lm2	109	Thread\item_to_ref_lmx	service	10	0	0	19	0	0	11	0	alive	
 thread.lm2	114	Thread\item_to_ref_lmx	manager	2	0	0	2	0	0	3	0	alive	
 thread.lm2	119	Thread\item_to_ref_lmx	schedule	11	0	0	19	0	0	12	0	alive	
 thread.lm2	124	Thread\item_to_ref_lmx	first	0	0	0	0	0	0	0	0	dead	not walked from the entries
-thread.lm2	141	Thread\item_to_ref_KernelArena	arena	36	0	0	96	0	0	38	0	alive	
+thread.lm2	141	Thread\item_to_ref_KernelArena	arena	36	0	0	96	1	0	38	0	alive	
 thread.lm2	155	Thread\arena_graph_limit	create	5	0	0	59	0	0	6	0	alive	
 thread.lm2	168	Thread\arena_graph_limit_view\arena_item	children_open	1	0	0	1	0	0	0	0	alive	
 thread.lm2	179	Thread\arena_graph_limit_view\arena_item	scheduler_open	1	0	0	0	0	0	0	0	alive	
@@ -1461,7 +1461,7 @@ translator.lm2	524	Translator\arena_entries_phase_to_ref_lmx	run	1	0	0	0	0	0	0	0
 turn.lm2	20	Turn\item_now_body_status	finish	1	0	0	25	0	0	2	0	alive	
 types.lm2	29	Types\arena_to_int\arena_meta_size_pointer_structure_character_integer_unsigned_integer_long_integer_real_characters_absent_size_message_thread_type_expression_size	build	1	0	0	0	0	0	0	0	alive	
 types.lm2	222	Types\arena_to_int\arena_meta_size_pointer_structure_character_integer_unsigned_integer_long_integer_real_characters_absent_size_message_thread_type_expression_size\item_family_bytes_alignment_target	fill	14	0	0	0	0	0	0	0	alive	
-types.lm2	249	Types\arena_to_int	start	1	0	0	72	0	0	2	0	alive	
+types.lm2	249	Types\arena_to_int	start	1	0	0	74	0	0	2	0	alive	
 types.lm2	326	Types\arena_to_int	system	1	0	0	0	0	0	2	0	alive	
 types.lm2	458	Types\arena_to_int\spelling_at	of	1	0	0	0	0	0	2	0	alive	
 types.lm2	533	Types\arena_to_int\spelled_numeric	mark	29	0	0	0	0	0	30	0	alive	
@@ -1527,7 +1527,7 @@ types.lm2	1497	Types\arena_to_ref_lmx	floating_class	35	0	0	3	0	0	36	0	alive
 types.lm2	1500	Types\arena_to_ref_lmx	opaque_class	3	0	0	0	0	0	4	0	alive	
 types.lm2	1503	Types\arena_to_ref_lmx	decimal_class	1	0	0	0	0	0	2	0	alive	
 types.lm2	1511	Types\item_to_ref_lmx	numeric	98	0	0	18	0	0	99	0	alive	
-types.lm2	1518	Types\item	bytes	85	0	0	45	9	0	86	0	alive	
+types.lm2	1518	Types\item	bytes	85	0	0	47	9	0	86	0	alive	
 types.lm2	1521	Types\item	alignment	8	0	0	4	0	0	9	0	alive	
 types.lm2	1531	Types\arena_item_to_size_t	held	3	0	0	2	0	0	4	0	alive	
 types.lm2	1549	Types\arena_item	pointer	5	0	0	45	0	0	6	0	alive	

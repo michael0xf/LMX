@@ -1,0 +1,14 @@
+kernel
+ sources read 102
+ refused by the Reader 0
+ refused by the Builder 0
+ Structures 228190
+ with a parent 228190
+ held by their parent 228190
+ without a parent 0
+ mismatches: link or reference 0
+ mismatches: modifier block 0
+ mismatches: fence anonymous 0
+ mismatches: from an import 0
+ mismatches: other 0
+ mismatches in all 0

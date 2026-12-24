@@ -1,0 +1,2 @@
+# case	file	entry	expected	note
+parent_kernel	parent_cells.lm2	ParentCells\kernel\run	0	the census of the parent relation over the kernel sources (not an acceptance row)

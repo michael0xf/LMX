@@ -1,21 +1,21 @@
 include: "<stddef.h>"
 
-# The parent check (haiku, 24 December 2026; Opus's request, the first check of share 1 of fifth, fable_pc's proposal). Over the graph that the
-# Builder makes of each source: for every Structure that has a parent (its KernelLmx parent is not 0), is it found among that parent's cells (its
-# storage, length places)? Every Structure that is not is printed with its name, the name of its parent, the name of the Structure that holds it in
-# the walk (the holder), the walk's again flag (1 where the walk met it before, so a second place holds it), and the kind that the walk gives it.
-# The kinds are only named, nothing is judged here:
+# The census of the parent relation (haiku, 24 December 2026; Opus's order after fable_pc's point, LMX_semantics :2250: sys.changeParent writes
+# the parent header alone and no field of the parent, so `parent` and "stands in a cell of" are two relations of the language, and a Structure whose
+# parent does not hold it is lawful). Over the graph that the Builder makes of each source: for every Structure that has a parent (its KernelLmx
+# parent is not 0), is it found among that parent's cells (its storage, length places)? Each Structure that is not is printed with its name, the
+# name of its parent, the name of the Structure that holds it in the walk (the holder), the walk's again flag, and the kind that the walk gives it:
 #   link or reference  the walk met the Structure before (again = 1)
-#   modifier block     the holder is a modifier word (Modifiers\arena_name_to_int\modifier: const, uninit, context, required, immutable, independent)
-#   fence anonymous    the holder is a Structure with no name, below the root (what the reader makes of a fence `---`)
+#   modifier block     the holder is a modifier word (Modifiers\arena_name_to_int\modifier)
+#   fence anonymous    the holder is a Structure with no name, below the root
 #   from an import     the holder or the Structure is named import
 #   other              none of these
-# The root is not counted as a Structure with a parent: it has none. Lists: lmx-dev/kernel-3/tests/parent-kernel.txt (the kernel's own sources,
-# kernel/*.lm2) and lmx-dev/kernel-3/tests/parent-programs.txt (the programs of the acceptance table with Threads and immutable: blocks). Each
-# line of a list is a path under the root; a line that starts with # is passed over. Each source is read as atoms_in_graph reads one
-# (Reader\arena_source_count\read), built (Builder\arena_root\graph), and walked by GraphWalk three times: count, collect the names, check.
-# Entries: ParentCells\kernel\run and ParentCells\programs\run (two cases). Exit: 0 where no Structure with a parent is outside its parent's
-# cells; 1 where one is (its line is printed); 2 where there is no root or no list; 3 where memory is short.
+# Nothing is judged: the run exits 0 when it has counted every source. The root is not counted: it has no parent. The list is
+# lmx-dev/kernel-3/tests/parent-kernel.txt (the kernel's own sources, kernel/*.lm2); a line that starts with # is passed over. Each source is read
+# as atoms_in_graph reads one (Reader\arena_source_count\read), built (Builder\arena_root\graph), and walked by GraphWalk three times: count,
+# collect the names, report. The negative control, which is only a sensitivity check and is off by default: with PARENT_CONTROL set, the root is
+# taken as every parent, and the nested Structures must then come out as mismatches.
+# Entry: ParentCells\kernel\run (one case). Exit: 0 when the census is complete; 2 where there is no root or no list; 3 where memory is short.
 ParentCells:
     import: @layout
     kernel:
@@ -26,15 +26,6 @@ ParentCells:
                 Platform\text\line("ParentCells: no root in LMX_KERNEL_TEST_ROOT")
                 return: 2
             return: ParentCells\lists\run(root, "lmx-dev/kernel-3/tests/parent-kernel.txt", "kernel")
-    ---
-    programs:
-        return: int
-        run:
-            root :@char Platform\name\environment("LMX_KERNEL_TEST_ROOT")
-            if: root = 0
-                Platform\text\line("ParentCells: no root in LMX_KERNEL_TEST_ROOT")
-                return: 2
-            return: ParentCells\lists\run(root, "lmx-dev/kernel-3/tests/parent-programs.txt", "programs")
     ---
     # one list: its sources, one after another. The tally: 0 sources read; 1 refused by the Reader; 2 refused by the Builder; 3 Structures (the root
     # not counted); 4 of them with a parent; 5 held by their parent; 6 without a parent; 7 to 11 mismatches by kind (link or reference, modifier
@@ -79,8 +70,6 @@ ParentCells:
                 at := stop + 1U
             Memory\address\free(bytes)
             ParentCells\census\run(label, tally)
-            if: tally[12] != 0U
-                outcome := 1
             return: outcome
     ---
     source:

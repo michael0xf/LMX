@@ -1,3 +1,0 @@
-# case	file	entry	expected	note
-parent_kernel	parent_cells.lm2	ParentCells\kernel\run	0	the parent check over the kernel own sources (parent-kernel.txt, kernel/*.lm2)
-parent_programs	parent_cells.lm2	ParentCells\programs\run	0	the parent check over ten programs of the table with Threads and immutable blocks (parent-programs.txt)

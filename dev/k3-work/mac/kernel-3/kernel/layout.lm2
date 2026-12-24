@@ -207,6 +207,10 @@ immutable:
             # the calls of `undelivered:`, bound in the same way, each with a copy of the actuals of the ask; and the Thread that was asked
             lost :@
             to :@KernelLmx
+            # the container `catch:` of the post, in the graph of the program: a declared failure of the asked method calls its body of that name
+            caught :@KernelLmx
+            # what is known of the delivery (15.11.1): 0 on its way, 1 the call was begun and its Thread stopped
+            state :int
             # 1 since the boundary of the turn that made it: its letter has left
             sent :int
         # a letter that leaves at the end of the turn, if the turn ends well (LMX_semantics 15.8.2), with the arena it stands in
@@ -221,6 +225,8 @@ immutable:
             to :@KernelLmx
             path :@KernelLmx
             inputs :@KernelLmx
+            # a handler of the post itself, in the graph of the program: called in place of a path
+            handler :@KernelLmx
             named :size_t, given :size_t
             failed :int
             # 1 for a call of `undelivered:`
@@ -254,6 +260,10 @@ immutable:
             # how many cells of the root of the program compiled in this arena, from the first, are the system's: what `components` of its recipe gave (kernel/tool.lm2). 0: nobody told it, and no
             # loop carries the check of `running`
             system_end :size_t
+            # the allocations the arena has served, a join that brought chunks among them; and, after a walk of the collector that ended well, that number and one:
+            # while the two agree, nothing stands in the arena that the walk has not judged, and `collect` walks nothing (0: never walked)
+            allocated :size_t
+            collected :size_t
             # the platforms the product compiled in this arena is written for, the bits of Static platforms (the rows of `targets` of its recipe; without them every one): a decision that a size
             # takes part in is taken from them, not from the machine this tool runs on. 0: nobody told it, and the product is for this machine
             platforms :int
@@ -529,6 +539,8 @@ immutable:
             depth :@@
         # the writer of the base grammar at work: the page of the printer, the forms open, the walk and the table of the signs
         WriterState:
+            # 1 where the text written is that of a saved graph (sys.toLmx): a Structure nested elsewhere is then written as the mention of it
+            saved :int
             # the room of the two chains of a path, made as deep as the deepest asked (writer.lm2 pathed)
             chain :@@KernelLmx
             chain_room :size_t

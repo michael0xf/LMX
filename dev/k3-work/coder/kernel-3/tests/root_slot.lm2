@@ -1,14 +1,22 @@
-# `\k := 9` changes the cell of the root itself; a method that reads it afterwards sees the new value (LMX_semantics :3694)
+# `\k := 9` changes the cell of the root itself; the place an activation filled at its head keeps its value, the next activation reads the new one (LMX_semantics :3583, :3694)
 k :int 5
 RootSlot:
     import: @layout
     return: int
     run:
-        RootSlot\set()
-        if: RootSlot\seen() != 9
+        if: RootSlot\turn() != 55
             return: 1
+        if: RootSlot\seen() != 9
+            return: 2
+        if: RootSlot\source() != 9
+            return: 3
         return: 0
-    set:
+    turn:
+        first :int k
         \k := 9
+        second :int k
+        return: first * 10 + second
     seen:
         return: k
+    source:
+        return: \k

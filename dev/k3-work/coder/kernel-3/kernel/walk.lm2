@@ -8653,6 +8653,14 @@ immutable:
                     if: Printer\arena_place\field(arena operands) != Printer\field\atom
                         return: Walk\state_form_to_int\note(state "a step after a leading backslash that is no name")
                     out\container := state\method\parent
+                    # the lexical scope above holds the name, or the one above that, up to the root (`\k` of a declaration of the root)
+                    above_word :@KernelLmx Names\arena_slot\lookup(arena operands)
+                    held_in :@KernelLmx 0
+                    held_at :size_t 0U
+                    Walk\state_holder_name_to_size_t\occurrence(state out\container above_word 0U 0 0 @held_in @held_at)
+                    while: held_in = 0 && out\container != 0 && out\container\parent != 0
+                        out\container := out\container\parent
+                        Walk\state_holder_name_to_size_t\occurrence(state out\container above_word 0U 0 0 @held_in @held_at)
                     state\pathtype := 0
                     state\callee := 0
                     if: Walk\state_step_modified_to_int\passed_over(state out\container operands) != 0

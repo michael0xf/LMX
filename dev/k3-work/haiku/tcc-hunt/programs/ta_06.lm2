@@ -1,0 +1,18 @@
+# a whole element assigned from the Structure name, `xs[0] := Model`: the element keeps its identity, so a pointer taken before the copy reads the new fields (element_copy :18-22)
+TcHuntA06:
+    import: @layout
+    Model:
+        n :int 7
+        m :int 1
+    ---
+    return: int
+    run:
+        xs :[2]Model
+        xs[0]\n := 3
+        p :@Model @xs[0]
+        xs[0] := Model
+        if: p\n != 7
+            return: 1
+        if: xs[0]\n != 7 || xs[1]\n != 7
+            return: 2
+        return: 0

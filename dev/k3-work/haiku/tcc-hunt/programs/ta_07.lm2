@@ -1,0 +1,16 @@
+# length of a fixed `[3]Model` and of an open `[]Model` written as a list whose first element is copied from `xs[0]` (array_of_structures :12, element_list :14-15)
+TcHuntA07:
+    import: @layout
+    Model:
+        n :int 7
+        m :int 1
+    ---
+    return: int
+    run:
+        xs :[3]Model
+        if: length(xs) != 3
+            return: 1
+        ys :[]Model [xs[0] Model]
+        if: length(ys) != 2
+            return: 2
+        return: 0

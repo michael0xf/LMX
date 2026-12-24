@@ -1,0 +1,35 @@
+include: "<stddef.h>"
+include: "<string.h>"
+include: "<decContext.h>"
+include: "<decQuad.h>"
+
+# [3]decimal: an element takes a decimal place and an int, and keeps its value when the place changes (tests/decimal_case_array.lm2:46-47, tests/decimal_from_int.lm2:42-43)
+TcHuntC01:
+    import: @layout
+    return: int
+    is:
+        value :decimal
+        wanted :@char
+        return: int
+        run:
+            text :[64]char
+            c.decQuadToString((cast: (@c.decQuad) @value) @text[0])
+            return: (cast: (int) (c.strcmp(@text[0] wanted) = 0))
+    run:
+        set :c.decContext sys.c\zero(c.decContext)
+        c.decContextDefault(@set c.DEC_INIT_DECQUAD)
+        x :decimal
+        c.decQuadFromString((cast: (@c.decQuad) @x) "0.25" @set)
+        row :[3]decimal
+        row[0] := x
+        n :int -7
+        row[1] := n
+        row[2] := row[1]
+        if: !TcHuntC01\is\run(row[0] "0.25")
+            return: 1
+        if: !TcHuntC01\is\run(row[1] "-7") || !TcHuntC01\is\run(row[2] "-7")
+            return: 2
+        c.decQuadFromString((cast: (@c.decQuad) @x) "9" @set)
+        if: !TcHuntC01\is\run(row[0] "0.25") || length(row) != 3
+            return: 3
+        return: 0

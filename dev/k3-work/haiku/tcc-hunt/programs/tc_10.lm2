@@ -1,0 +1,39 @@
+include: "<stddef.h>"
+include: "<string.h>"
+include: "<decContext.h>"
+include: "<decQuad.h>"
+
+# the [3]T group T: a b c over decimal, with the elements of a [3]decimal array as actuals (LMX_semantics :427-431; tests/decimal_case_array.lm2:52, 55)
+TcHuntC10:
+    import: @layout
+    Trio:
+        T :lmx
+        T: a b c
+        return: T
+        middle:
+            return: b
+    ---
+    return: int
+    is:
+        value :decimal
+        wanted :@char
+        return: int
+        run:
+            text :[64]char
+            c.decQuadToString((cast: (@c.decQuad) @value) @text[0])
+            return: (cast: (int) (c.strcmp(@text[0] wanted) = 0))
+    run:
+        set :c.decContext sys.c\zero(c.decContext)
+        c.decContextDefault(@set c.DEC_INIT_DECQUAD)
+        x :decimal
+        c.decQuadFromString((cast: (@c.decQuad) @x) "0.25" @set)
+        row :[3]decimal
+        row[0] := x
+        c.decQuadFromString((cast: (@c.decQuad) @x) "0.5" @set)
+        row[1] := x
+        c.decQuadFromString((cast: (@c.decQuad) @x) "0.75" @set)
+        row[2] := x
+        m :decimal TcHuntC10\Trio\middle(row[0], row[1], row[2])
+        if: !TcHuntC10\is\run(m "0.5")
+            return: 1
+        return: 0

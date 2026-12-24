@@ -1,0 +1,35 @@
+include: "<stddef.h>"
+include: "<string.h>"
+include: "<decContext.h>"
+include: "<decQuad.h>"
+
+# generic items :[]T over a [3]decimal actual: T is decimal, and the method returns an element as T (LMX_semantics :607; tests/decimal_case_array.lm2:46-52)
+TcHuntC07:
+    import: @layout
+    Pick:
+        T :lmx
+        items :[]T
+        return: T
+        last:
+            return: items[2]
+    ---
+    return: int
+    is:
+        value :decimal
+        wanted :@char
+        return: int
+        run:
+            text :[64]char
+            c.decQuadToString((cast: (@c.decQuad) @value) @text[0])
+            return: (cast: (int) (c.strcmp(@text[0] wanted) = 0))
+    run:
+        set :c.decContext sys.c\zero(c.decContext)
+        c.decContextDefault(@set c.DEC_INIT_DECQUAD)
+        x :decimal
+        c.decQuadFromString((cast: (@c.decQuad) @x) "0.75" @set)
+        row :[3]decimal
+        row[2] := x
+        s :decimal TcHuntC07\Pick\last(row)
+        if: !TcHuntC07\is\run(s "0.75")
+            return: 1
+        return: 0

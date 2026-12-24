@@ -1,0 +1,19 @@
+# a whole Array of Structures copied by `xs := ys` takes the instances of ys; a field written later in ys does not reach xs (array_assign :30-35)
+TcHuntA10:
+    import: @layout
+    Model:
+        n :int 7
+        m :int 1
+    ---
+    return: int
+    run:
+        xs :[2]Model
+        ys :[2]Model
+        ys[0]\n := 9
+        xs := ys
+        if: xs[0]\n != 9 || xs[1]\n != 7
+            return: 1
+        ys[0]\n := 11
+        if: xs[0]\n != 9 || xs[1]\n != 7
+            return: 2
+        return: 0

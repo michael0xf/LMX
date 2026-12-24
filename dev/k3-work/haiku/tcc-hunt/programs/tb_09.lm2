@@ -1,0 +1,16 @@
+include: "<stddef.h>"
+
+# a written [2][3]int takes a flat Array of six by assignment (tests/array_flat_six.lm2:6-8; LMX_semantics :1945, :2008): the elements fill the rows in order, so a[1][0] is the fourth element, and a later change of b does not reach a
+TcHuntB09:
+    import: @layout
+    return: int
+    run:
+        a :[2][3]int
+        b :[6]int [1 2 3 4 5 6]
+        a := b
+        if: length(a) != 6 || a[1][0] != 4 || a[0][2] != 3
+            return: 1
+        b[3] := 9
+        if: a[1][0] != 4
+            return: 2
+        return: 0

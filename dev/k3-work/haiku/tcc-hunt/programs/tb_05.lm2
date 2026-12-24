@@ -1,0 +1,15 @@
+include: "<stddef.h>"
+
+# a pointer to an element, `@arr[1]`: p@ reads the element and writes it back into the Array (tests/family/arrays_family.lm2 m09, m10; tests/cast_places.lm2:54 for `p@ != 3`)
+TcHuntB05:
+    import: @layout
+    return: int
+    run:
+        arr :[]int [6 4 3]
+        p :@int @arr[1]
+        if: p@ != 4
+            return: 1
+        p@ := 9
+        if: arr[1] != 9 || arr[0] != 6
+            return: 2
+        return: 0

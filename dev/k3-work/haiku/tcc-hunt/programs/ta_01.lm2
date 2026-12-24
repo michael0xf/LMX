@@ -1,0 +1,17 @@
+# an open Array of Structures from a written list: `xs :[]Model [Model Model]` gives two instances of Model, each with the Model's values (arrays_family m21, arrays_control :96)
+TcHuntA01:
+    import: @layout
+    Model:
+        n :int 7
+        m :int 1
+    ---
+    return: int
+    run:
+        xs :[]Model [Model Model]
+        if: length(xs) != 2
+            return: 1
+        if: xs[0]\n != 7
+            return: 2
+        if: xs[1]\m != 1
+            return: 3
+        return: 0

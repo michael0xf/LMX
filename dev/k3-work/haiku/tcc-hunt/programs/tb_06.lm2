@@ -1,0 +1,15 @@
+# a method takes a pointer to an array and writes through it: Borrow\setFirst(@source) changes the first element of the caller's source (html/operators/types.en.md, "Copying and borrowing an Array")
+TcHuntB06:
+    import: @layout
+    Borrow:
+        intArr :@[]int
+        setFirst:
+            intArr[0] := 99
+    ---
+    return: int
+    run:
+        source :[]int [10 20]
+        Borrow\setFirst(@source)
+        if: source[0] != 99 || source[1] != 20
+            return: 1
+        return: 0

@@ -1,0 +1,22 @@
+# an open Array written as a list copies an element: `ys :[]Model [xs[0] Model]` takes a copy, so a field written into the copy does not reach the source element (element_list :10-22)
+TcHuntA08:
+    import: @layout
+    Model:
+        n :int 7
+        m :int 1
+    ---
+    return: int
+    run:
+        xs :[2]Model [Model Model]
+        xs[0]\n := 9
+        ys :[]Model [xs[0] Model]
+        if: length(ys) != 2
+            return: 1
+        if: ys[0]\n != 9
+            return: 2
+        ys[0]\n := 11
+        if: xs[0]\n != 9
+            return: 3
+        if: ys[1]\n != 7
+            return: 4
+        return: 0

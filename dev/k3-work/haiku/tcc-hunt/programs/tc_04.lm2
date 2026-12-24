@@ -1,0 +1,35 @@
+include: "<stddef.h>"
+include: "<string.h>"
+include: "<decContext.h>"
+include: "<decQuad.h>"
+include: "<lmx_decquad.c>"
+
+# a method takes an int and returns decimal; the result is received by a declaration and by := (tests/decimal_result.lm2:19-36)
+TcHuntC04:
+    return: int
+    is:
+        value :decimal
+        wanted :@char
+        return: int
+        run:
+            text :[64]char
+            c.decQuadToString((cast: (@c.decQuad) @value) @text[0])
+            return: (cast: (int) (c.strcmp(@text[0] wanted) = 0))
+    made:
+        seconds :int
+        return: decimal
+        make:
+            set :c.decContext sys.c\zero(c.decContext)
+            c.decContextDefault(@set c.DEC_INIT_DECQUAD)
+            t :decimal
+            c.decQuadFromInt32((cast: (@c.decQuad) @t) seconds)
+            return: t
+    run:
+        a :decimal TcHuntC04\made\make(7)
+        if: !TcHuntC04\is\run(a "7")
+            return: 1
+        b :decimal
+        b := TcHuntC04\made\make(9)
+        if: !TcHuntC04\is\run(b "9")
+            return: 2
+        return: 0

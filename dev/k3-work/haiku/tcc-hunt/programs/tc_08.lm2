@@ -1,0 +1,34 @@
+include: "<stddef.h>"
+include: "<string.h>"
+include: "<decContext.h>"
+include: "<decQuad.h>"
+
+# a generic T from a decimal actual: a written 0.5 and a decimal place give decimal results (tests/type_from_actual.lm2:40-41)
+TcHuntC08:
+    Same:
+        T :lmx
+        value :T
+        return: T
+        given:
+            return: value
+    return: int
+    is:
+        value :decimal
+        wanted :@char
+        return: int
+        run:
+            text :[64]char
+            c.decQuadToString((cast: (@c.decQuad) @value) @text[0])
+            return: (cast: (int) (c.strcmp(@text[0] wanted) = 0))
+    run:
+        set :c.decContext sys.c\zero(c.decContext)
+        c.decContextDefault(@set c.DEC_INIT_DECQUAD)
+        e :decimal
+        c.decQuadFromString((cast: (@c.decQuad) @e) "3.25" @set)
+        half :decimal TcHuntC08\Same\given(0.5)
+        if: !TcHuntC08\is\run(half "0.5")
+            return: 1
+        f :decimal TcHuntC08\Same\given(e)
+        if: !TcHuntC08\is\run(f "3.25")
+            return: 2
+        return: 0

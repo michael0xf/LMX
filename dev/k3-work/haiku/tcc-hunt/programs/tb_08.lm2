@@ -1,0 +1,18 @@
+include: "<stddef.h>"
+
+# a method input `@[]int` points to a [2][3]int Array, which keeps both axes (LMX_semantics :2008); a single index is linear, so intArr[5] is d[1][2] (LMX_semantics :2027-2031)
+TcHuntB08:
+    import: @layout
+    Reader:
+        intArr :@[]int
+        return: int
+        setLast:
+            intArr[5] := 8
+            return: intArr[5]
+    ---
+    return: int
+    run:
+        d :[2][3]int [[1 2 3] [4 5 6]]
+        if: Reader\setLast(@d) != 8 || d[1][2] != 8
+            return: 1
+        return: 0

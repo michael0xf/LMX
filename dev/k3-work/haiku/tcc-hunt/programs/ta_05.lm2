@@ -1,0 +1,20 @@
+# a whole element copied, `xs[0] := xs[1]`: the element takes the source's fields, and a field written later in the source does not reach it (element_copy :9-17, arrays_family m19)
+TcHuntA05:
+    import: @layout
+    Model:
+        n :int 7
+        m :int 1
+    ---
+    return: int
+    run:
+        xs :[2]Model
+        xs[1]\n := 9
+        xs[0] := xs[1]
+        if: xs[0]\n != 9
+            return: 1
+        if: xs[0]\m != 1
+            return: 2
+        xs[1]\m := 5
+        if: xs[0]\m != 1
+            return: 3
+        return: 0

@@ -1,0 +1,16 @@
+include: "<stddef.h>"
+
+# copying between arrays of different shapes: `c := d` with c :[6]int and d :[2][3]int (tests/array_shape_parted.lm2:11-13); the six elements of d are copied in row-major order, and afterwards c shares nothing with d
+TcHuntB07:
+    import: @layout
+    return: int
+    run:
+        c :[6]int
+        d :[2][3]int [[1 2 3] [4 5 6]]
+        c := d
+        if: length(c) != 6 || c[0] != 1 || c[3] != 4 || c[5] != 6
+            return: 1
+        d[0][0] := 7
+        if: c[0] != 1
+            return: 2
+        return: 0

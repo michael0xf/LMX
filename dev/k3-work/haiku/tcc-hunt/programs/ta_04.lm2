@@ -1,0 +1,20 @@
+# a second field written through an element, `xs[1]\m := 4`, and both elements of the first field, `xs[0]\n := 6` and `xs[1]\n := 9` (arrays_family m16, m17)
+TcHuntA04:
+    import: @layout
+    Model:
+        n :int 7
+        m :int 1
+    ---
+    return: int
+    run:
+        xs :[2]Model
+        xs[1]\m := 4
+        if: xs[1]\m != 4 || xs[0]\m != 1
+            return: 1
+        if: xs[1]\n != 7
+            return: 2
+        xs[0]\n := 6
+        xs[1]\n := 9
+        if: xs[1]\n + xs[0]\n - 6 != 9
+            return: 3
+        return: 0

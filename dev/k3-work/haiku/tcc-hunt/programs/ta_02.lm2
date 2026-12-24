@@ -1,0 +1,22 @@
+# an open Array of Structures takes the elements of a fixed `[3]Model` by `:=`; the copy has its own instances, so a field written later in the source does not reach it (array_grown :10-19, array_assign :30-35)
+TcHuntA02:
+    import: @layout
+    Model:
+        n :int 7
+        m :int 1
+    ---
+    return: int
+    run:
+        xs :[]Model
+        ys :[3]Model
+        ys[0]\n := 6
+        ys[2]\n := 9
+        xs := ys
+        if: length(xs) != 3
+            return: 1
+        if: xs[0]\n != 6 || xs[2]\n != 9
+            return: 2
+        ys[2]\n := 4
+        if: xs[2]\n != 9
+            return: 3
+        return: 0

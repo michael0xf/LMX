@@ -1,0 +1,18 @@
+# a field written through an element, `xs[1]\n := 9`: the neighbour element and the template Model keep their values (array_of_structures :11-22, arrays_family m15)
+TcHuntA03:
+    import: @layout
+    Model:
+        n :int 7
+        m :int 1
+    ---
+    return: int
+    run:
+        xs :[2]Model
+        xs[1]\n := 9
+        if: xs[1]\n != 9
+            return: 1
+        if: xs[0]\n != 7
+            return: 2
+        if: Model\n != 7
+            return: 3
+        return: 0

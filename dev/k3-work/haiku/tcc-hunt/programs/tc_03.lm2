@@ -1,0 +1,39 @@
+include: "<stddef.h>"
+include: "<string.h>"
+include: "<decContext.h>"
+include: "<decQuad.h>"
+include: "<lmx_decquad.c>"
+
+# a method of a Structure takes decimal inputs left and right and returns decimal; the sum is written by c.decQuadAdd (tests/decimal_add.lm2:13-22)
+TcHuntC03:
+    return: int
+    add:
+        left :decimal
+        right :decimal
+        return: decimal
+        make:
+            set :c.decContext sys.c\zero(c.decContext)
+            c.decContextDefault(@set c.DEC_INIT_DECQUAD)
+            sum :decimal
+            c.decQuadAdd((cast: (@c.decQuad) @sum) (cast: (@c.decQuad) @left) (cast: (@c.decQuad) @right) @set)
+            return: sum
+    is:
+        value :decimal
+        wanted :@char
+        return: int
+        run:
+            text :[64]char
+            c.decQuadToString((cast: (@c.decQuad) @value) @text[0])
+            return: (cast: (int) (c.strcmp(@text[0] wanted) = 0))
+    run:
+        set :c.decContext sys.c\zero(c.decContext)
+        c.decContextDefault(@set c.DEC_INIT_DECQUAD)
+        a :decimal
+        c.decQuadFromString((cast: (@c.decQuad) @a) "0.5" @set)
+        s :decimal TcHuntC03\add\make(a a)
+        if: !TcHuntC03\is\run(s "1.0")
+            return: 1
+        t :decimal TcHuntC03\add\make(s a)
+        if: !TcHuntC03\is\run(t "1.5")
+            return: 2
+        return: 0

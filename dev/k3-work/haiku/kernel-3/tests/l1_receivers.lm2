@@ -1,0 +1,158 @@
+# Check of the receivers sys\c of phase C (L1Receivers, kernel/l1_receivers.lm2) on the facts of the C-interface units: the include
+# items of CDoorRecords print their #include line; the foreign records of the layout registry print their headers once and the C99
+# assertions of their foreign scalars; the wrong registries are refused with their rules and their nodes. Each failed check returns
+# its own code.
+L1ReceiversCheck:
+    import: @layout
+    return: int
+    run:
+        # the checks read the test data under LMX_KERNEL_TEST_ROOT (through L1EmitHeaderCheck\file\copy); without it the run says so and ends with 17, as Pair does (it does not crash)
+        root :@char Platform\name\environment("LMX_KERNEL_TEST_ROOT")
+        if: root = 0
+            Platform\text\line("L1ReceiversCheck: no root in LMX_KERNEL_TEST_ROOT")
+            return: 17
+        canonical :@KernelArena Message\chunk_size\open(4096U)
+        if: canonical = 0
+            return: 2
+        arena :@KernelArena Message\canonical_chunk_size\open(canonical 4096U)
+        if: arena = 0
+            return: 3
+        thread :@KernelLmx Thread\arena_graph_limit\create(arena Graph\arena_parent_count\create(arena 0 0U) 1000U)
+        if: thread = 0
+            return: 4
+        if: ParserService\arena_thread\start(arena thread) != 0
+            return: 5
+        Thread\item\make_current(thread)
+        result :int L1ReceiversCheck\arena_root\checks(arena)
+        Thread\item\make_current(0)
+        if: Settle\item_arena_deadline\one_level(thread, arena, Clock\size_t\now() + 10000U) != 0 || ThreadMail\arena_item\close(arena thread) != 0 || Ownership\arena\release(arena) != 0 || Ownership\arena\release(canonical) != 0
+            return: 16
+        if: result = 0
+            Platform\text\line("kernel l1_receivers: PASS")
+        return: result
+    # 0 when the two texts are equal, byte for byte, and of the same length
+    same:
+        @char: text expected
+        return: int
+        run:
+            if: text = 0 || expected = 0
+                return: 1
+            count :size_t Memory\text\measure(expected)
+            if: Memory\text\measure(text) != count
+                return: 1
+            if: Memory\left_right_count\compare(text expected count) != 0
+                return: 1
+            return: 0
+    ---
+    arena_root:
+        arena :@KernelArena
+        return: int
+        checks:
+            # the include items of CDoorRecords: one #include line, for FILE the header <stdio.h>
+            cdoor :@KernelLmx L1Graph\read\source(arena PrinterCheck\arena_text\made(arena L1EmitHeaderCheck\file\copy(arena := arena, path := "lmx-dev/kernel-3/kernel/cdoor_records.lm2")))
+            if: cdoor = 0
+                return: 10
+            rule :@char 0
+            named_node :@KernelLmx 0
+            include_text :@char L1Receivers\include_unit_text(arena := arena, unit := cdoor, refused_rule := @rule, refused_node := @named_node)
+            if: include_text = 0 || L1ReceiversCheck\same\run(include_text "#include <stdio.h>\n") != 0
+                return: 11
+            # the foreign records of the layout registry, as the unit writer takes them: the header of time_t is included and its scalar is checked
+            registry :@KernelLmx L1Graph\read\source(arena PrinterCheck\arena_text\made(arena L1EmitHeaderCheck\file\copy(arena := arena, path := "lmx-dev/kernel-3/kernel/layout.lm2")))
+            if: registry = 0
+                return: 20
+            produced :@KernelLmx L1ReceiversCheck\arena_root\declared\of(arena := arena, unit := registry)
+            if: produced = 0
+                return: 22
+            layout_text :@char L1Receivers\scalar_unit_text(arena := arena, unit := produced, refused_rule := @rule, refused_node := @named_node)
+            if: layout_text = 0 || L1ReceiversCheck\same\run(layout_text "/*@ text*/\ntypedef char lm_check_time_t_size[(sizeof(time_t) == sizeof(long long)) ? 1 : -1];\n/*@ text*/\ntypedef char lm_check_time_t_sign[((time_t)-1 < (time_t)0) ? 1 : -1];\n\n") != 0
+                return: 21
+            # an unsigned foreign scalar: its header, its size and its sign
+            kinds :@KernelLmx L1Graph\read\source(arena PrinterCheck\arena_text\made(arena "layout:\n    word_t:\n        foreign: \"<x.h>\"\n        scalar: uint\n"))
+            if: kinds = 0
+                return: 30
+            kinds_made :@KernelLmx L1ReceiversCheck\arena_root\declared\of(arena := arena, unit := kinds)
+            if: kinds_made = 0
+                return: 32
+            kinds_include :@char L1Receivers\include_unit_text(arena := arena, unit := kinds_made, refused_rule := @rule, refused_node := @named_node)
+            if: kinds_include = 0 || L1ReceiversCheck\same\run(kinds_include "#include <x.h>\n") != 0
+                return: 33
+            kinds_text :@char L1Receivers\scalar_unit_text(arena := arena, unit := kinds_made, refused_rule := @rule, refused_node := @named_node)
+            if: kinds_text = 0 || L1ReceiversCheck\same\run(kinds_text "/*@ text*/\ntypedef char lm_check_word_t_size[(sizeof(word_t) == sizeof(unsigned int)) ? 1 : -1];\n/*@ text*/\ntypedef char lm_check_word_t_sign[((word_t)-1 > (word_t)0) ? 1 : -1];\n\n") != 0
+                return: 31
+            # The declarations of the places: the record, the key by the platform, the place through the running thread's block.
+            tls_unit :@KernelLmx L1Graph\read\source(arena PrinterCheck\arena_text\made(arena "tls:\n    lmx_thread_current :@ 0\n    lmx_counter :size_t 0U\n"))
+            if: tls_unit = 0
+                return: 48
+            tls_text :@char L1Receivers\tls_unit_text(arena := arena, unit := tls_unit, refused_rule := @rule, refused_node := @named_node)
+            if: tls_text = 0 || c.strstr(tls_text "typedef struct LmThreadState {\n    void * lmx_thread_current;\n    size_t lmx_counter;\n} LmThreadState;\n") = 0 || c.strstr(tls_text "static DWORD lm_tls_key;\n#else\nstatic pthread_key_t lm_tls_key;\n#endif\n") = 0
+                return: 49
+            if: c.strstr(tls_text "#define LMX_TLS_PLACE(name) (((LmThreadState *)l_Platform_tls_block_current_") = 0 || c.strstr(tls_text "())->name)\n") = 0
+                return: 50
+            Memory\address\free(tls_text)
+            # three wrong registries: a path that is no header in angle brackets, a scalar that is no system TYPE, a kind with no check
+            if: L1ReceiversCheck\arena_root\refused\is(arena := arena, source := "layout:\n    bad:\n        foreign: \"time.h\"\n        scalar: longlong\n", expect_rule := "an include or foreign path is a header name in angle brackets", expect_node := "include") != 0
+                return: 40
+            if: L1ReceiversCheck\arena_root\refused\is(arena := arena, source := "layout:\n    bad:\n        foreign: \"<x.h>\"\n        scalar: Thing\n", expect_rule := "a foreign scalar names no signed or unsigned integer TYPE of the data model, not char, wchar_t, a floating TYPE or bool", expect_node := "bad") != 0
+                return: 41
+            if: L1ReceiversCheck\arena_root\refused\is(arena := arena, source := "layout:\n    bad:\n        foreign: \"<x.h>\"\n        scalar: bool\n", expect_rule := "a foreign scalar names no signed or unsigned integer TYPE of the data model, not char, wchar_t, a floating TYPE or bool", expect_node := "bad") != 0
+                return: 42
+            # char has the signedness of the target, so it is no foreign scalar of the data model, and is refused with its node
+            if: L1ReceiversCheck\arena_root\refused\is(arena := arena, source := "layout:\n    bad:\n        foreign: \"<x.h>\"\n        scalar: char\n", expect_rule := "a foreign scalar names no signed or unsigned integer TYPE of the data model, not char, wchar_t, a floating TYPE or bool", expect_node := "bad") != 0
+                return: 46
+            # a floating foreign scalar is no integer TYPE, so it is refused with its node
+            if: L1ReceiversCheck\arena_root\refused\is(arena := arena, source := "layout:\n    real_t:\n        foreign: \"<x.h>\"\n        scalar: double\n", expect_rule := "a foreign scalar names no signed or unsigned integer TYPE of the data model, not char, wchar_t, a floating TYPE or bool", expect_node := "real_t") != 0
+                return: 44
+            return: 0
+        # a registry that is refused: its text is 0, its rule is written, and its node is the one expected (0 for none)
+        # the declarations the unit writer makes of the layout registry of a source text, read back as a unit; 0 where there is none
+        declared:
+            arena :@KernelArena
+            unit :@KernelLmx
+            return: @KernelLmx
+            of:
+                i :size_t 0U
+                top :@@ L1Headers\top\nth(arena unit 0U)
+                while: top != 0
+                    if: L1Headers\heads\same(arena L1Graph\cell_name\lookup(arena top), "layout", 6U) != 0
+                        out :@LowerText LowerOut\to_ref_text\new()
+                        if: out = 0
+                            return: 0
+                        if: UnitDeclarations\arena_holder_out_to_int\records(arena (cast: (@KernelLmx) top@) out) != 0
+                            return: 0
+                        return: L1Graph\read\source(arena PrinterCheck\arena_text\made(arena out\bytes))
+                    i := i + 1U
+                    top := L1Headers\top\nth(arena unit i)
+                return: 0
+        ---
+        refused:
+            arena :@KernelArena
+            @char: source expect_rule expect_node
+            return: int
+            is:
+                unit :@KernelLmx L1Graph\read\source(arena PrinterCheck\arena_text\made(arena source))
+                if: unit = 0
+                    return: 1
+                rule :@char 0
+                named_node :@KernelLmx 0
+                made :@KernelLmx L1ReceiversCheck\arena_root\declared\of(arena := arena, unit := unit)
+                if: made = 0
+                    return: 7
+                # the header of an include is judged by the include writer, the TYPE of a scalar by the writer of its checks
+                text :@char L1Receivers\include_unit_text(arena := arena, unit := made, refused_rule := @rule, refused_node := @named_node)
+                if: text != 0
+                    scalars :@char L1Receivers\scalar_unit_text(arena := arena, unit := made, refused_rule := @rule, refused_node := @named_node)
+                    if: scalars != 0
+                        return: 2
+                if: rule = 0
+                    return: 3
+                if: Memory\text\measure(expect_rule) != Memory\text\measure(rule) || Memory\left_right_count\compare(rule expect_rule Memory\text\measure(expect_rule)) != 0
+                    return: 4
+                if: expect_node = 0
+                    if: named_node != 0
+                        return: 5
+                if: expect_node != 0 && (named_node = 0 || Memory\text\measure(expect_node) != length(named_node) || Memory\left_right_count\compare((cast: (@char) named_node\storage) expect_node Memory\text\measure(expect_node)) != 0)
+                    return: 6
+                return: 0
+        ---
+    ---

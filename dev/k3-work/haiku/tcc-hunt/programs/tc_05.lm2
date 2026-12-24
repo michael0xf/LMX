@@ -1,0 +1,26 @@
+include: "<stddef.h>"
+
+# generic items :[]T takes T from the element type of an Array of Model (LMX_semantics :607); the element is read through a named field, items[1]\n (tests/family/arrays_family.lm2:97)
+TcHuntC05:
+    import: @layout
+    Model:
+        n :int 7
+        m :int 1
+    ---
+    Gen:
+        T :lmx
+        items :[]T
+        return: int
+        second:
+            return: items[1]\n
+        field:
+            return: items[0]\m
+    ---
+    return: int
+    run:
+        arr :[]Model [Model Model]
+        if: TcHuntC05\Gen\second(arr) != 7
+            return: 1
+        if: TcHuntC05\Gen\field(arr) != 1
+            return: 2
+        return: 0

@@ -24,7 +24,28 @@ t=lay(t,'''                        if: flow = Interpreter\\flows\\ended
                             Memory\\destination_value_count\\fill(result 0 sizeof(StaticValue))
 ''')
 t=lay(t,'''It goes back through every call, no `catch` meets it, and the run answers 0. The''','''It goes back through every call, no `catch` meets it, and the run answers `ended`. The''')
+# the Thread asked whether it still runs is the one the run began on: a program may make another current, or none (`Thread\\item\\make_current(0)`), and goes on, as compiled
+t=lay(t,'''                    if: Thread\\item_to_int\\running(Thread\\ref_lmx\\current()) = 0
+                        return: Interpreter\\flows\\ended
+''','''                    if: state\\began != 0 && Thread\\item_to_int\\running(state\\began) = 0
+                        return: Interpreter\\flows\\ended
+''')
+t=lay(t,'''                if: began != 0
+                    state\\own_top := Thread\\item_to_ref_lmx\\graph(began)
+''','''                state\\began := began
+                if: began != 0
+                    state\\own_top := Thread\\item_to_ref_lmx\\graph(began)
+''')
 write('interpreter.lm2',t)
+t=read('layout.lm2')
+t=lay(t,'''            own_top :@KernelLmx
+            heads :@InterpreterHead
+''','''            own_top :@KernelLmx
+            # that Thread itself: whether it still runs is asked between the statements
+            began :@KernelLmx
+            heads :@InterpreterHead
+''')
+write('layout.lm2',t)
 t=read('door.lm2')
 t=lay(t,'''                        if: flow != Interpreter\\flows\\returned || value\\type != 0
 ''','''                        if: (flow != Interpreter\\flows\\returned && flow != Interpreter\\flows\\ended) || value\\type != 0
@@ -53,4 +74,4 @@ t=lay(t,'''                if: flow = Interpreter\\flows\\returned
                     return: Exchange\\served\\done
                 words@ := rule
 ''')
-write('exchange.lm2',t); print('interpreter.lm2 3, door.lm2 2, interpreter_post.lm2 1, exchange.lm2 1')
+write('exchange.lm2',t); print('interpreter.lm2 5, layout.lm2 1, door.lm2 2, interpreter_post.lm2 1, exchange.lm2 1')

@@ -21,6 +21,9 @@ InterpreterStopped:
         # a 0 that is computed
         if: InterpreterStopped\text_running_to_int\answered("main:\n    return: int\n    run:\n        n :int 3\n        return: n - 3\n" 1) != 0
             return: 6
+        # the program makes no Thread current, as many tests do before they close theirs: its own Thread still runs, and so does the program
+        if: InterpreterStopped\text_running_to_int\answered("main:\n    import: @layout\n    return: int\n    run:\n        Thread\\item\\make_current(0)\n        n :int 3\n        n := n + 5\n        return: n\n" 1) != 8
+            return: 7
         # and the Thread runs on afterwards
         if: InterpreterStopped\text_running_to_int\answered("main:\n    return: int\n    run:\n        return: 7\n" 1) != 7
             return: 4
@@ -57,6 +60,7 @@ InterpreterStopped:
             Memory\flag_value\store(fields\running running)
             flow :int Interpreter\arena_group_method_arguments_result_rule_to_int\run(arena group method 0 value @rule 0 0)
             Memory\flag_value\store(fields\running 1)
+            Thread\item\make_current(item)
             cells[0] := before
             answer :int -1
             if: flow = Interpreter\flows\returned && value\state = Static\states\known

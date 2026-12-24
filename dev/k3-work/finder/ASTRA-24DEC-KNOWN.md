@@ -37,7 +37,7 @@
 
 (a) Записано:
 - `dev/k3-work/mac-numbers/kernel-3/tests/walk-own-reference.txt:6606` — «array_plus_number_is_not_written_yet» (mac-numbers; отказ «не записано»).
-- `dev/k3-work/examples/TABLE.md` — `:228` и `:234` (`frame_nogroup`, `11 the name is not declared`), «array b» в таблице не найден по этой строке.
+- `dev/k3-work/examples/TABLE.md` — по `array b` не проверял (в TABLE.md строк про сумму Arrays не искал).
 - `dev/k3-work/examples/PROGRAMS-BY-KERNEL.md` и `outcomes-gen61-2.tsv` — упоминают отказы (не разбирал).
 
 (b) Книга:
@@ -63,7 +63,7 @@
 - `:1595` — «`independent` also sets the new root’s parent.»
 - `:933` — «A modifier such as `const`, `context`, `required`, `immutable` or `independent` preserves the root declaration meaning of the item it…»
 
-Ядро (main, lmx-dev/kernel-3/kernel): слово `frame_nogroup` — **одно место**: `walk.lm2:9431`, в `state_slot_out_to_int` (заголовок `walk.lm2:9105`): `return: Walk\state_form_to_int\note(state "frame_nogroup")` при `state\group = 0 && sys_method = 0` после проверки `state\named > 1` (`:9428–9430`, «the name is declared more than once at this level; write (i)name»). Отказ «frame under independent» (с `independent` перед группой или Frame) по слову в ядре **не назван**.
+Ядро (main, lmx-dev/kernel-3/kernel): слово `frame_nogroup` — **одно место**: `walk.lm2:9431`, в `state_slot_out_to_int` (заголовок `walk.lm2:9105`): `return: Walk\state_form_to_int\note(state "frame_nogroup")` при `state\group = 0 && sys_method = 0` после проверки `state\named > 1` (`:9429–9430`, «the name is declared more than once at this level; write (i)name»). Отказ «frame under independent» (с `independent` перед группой или Frame) по слову в ядре **не назван**.
 
 ## 5. Правило: отказанный перевод останавливается и дальше ничего не пишет
 

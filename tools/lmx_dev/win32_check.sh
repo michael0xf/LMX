@@ -9,6 +9,14 @@ if [ ! -x "$W32/x86_64-win32-tcc" ] || [ ! -d "$W32/rt" ]; then
     echo "win32: not applicable, no cross compiler at $W32"
     exit 0
 fi
+# the switches of the `win` row of the kernel recipe, read from it here, not written a second time: the same switches that
+# a Windows product is built with (the stack of the first Thread of 8 MiB among them)
+RECIPE=$(dirname "$0")/../../lmx-dev/kernel-3/recipe.lm2
+WIN_SWITCHES=$(sed -n '/^ *win:[[:space:]]*$/,/^ *mac:[[:space:]]*$/ s/^ *switches: *"\(.*\)"[[:space:]]*$/\1/p' "$RECIPE" 2>/dev/null | tr -d '\r' | head -n 1)
+if [ -z "$WIN_SWITCHES" ]; then
+    echo "win32: RED, no switches of the win row in $RECIPE"
+    exit 1
+fi
 bad=
 checked=0
 start=$(date +%s)
@@ -17,8 +25,9 @@ for pair in "$@"; do
     src=${pair#*=}
     [ -f "$src" ] || continue
     checked=$((checked + 1))
+    # $WIN_SWITCHES is split into words on purpose: each switch is one argument of the compiler
     if ! "$W32/x86_64-win32-tcc" -B"$W32/rt" -I"$W32/include-tcc" -I"$W32/rt/include" -I"$W32/rt/include/winapi" -L"$W32/rt" -L"$W32/rt/lib" \
-        -o "$log/win32-$name.exe" "$src" > "$log/win32-$name.log" 2>&1 || [ -s "$log/win32-$name.log" ]; then
+        $WIN_SWITCHES -o "$log/win32-$name.exe" "$src" > "$log/win32-$name.log" 2>&1 || [ -s "$log/win32-$name.log" ]; then
         bad="$bad $name"
     fi
     rm -f "$log/win32-$name.exe"

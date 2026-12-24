@@ -6206,7 +6206,7 @@ immutable:
                     while: stars < levels
                         LowerOut\text_char_to_int\put(text '@')
                         stars := stars + 1U
-                    LowerOut\text_lmx_to_int\add(text head)
+                    LowerOut\text_lmx_to_int\add(text Walk\state_name_to_ref_lmx\c_word(state head))
                     if: Printer\arena_place\field(arena members + at) = Printer\field\frame
                         pair :@KernelLmx (cast: (@KernelLmx) (members + at)@)
                         LowerOut\text_char_to_int\put(text ' ')

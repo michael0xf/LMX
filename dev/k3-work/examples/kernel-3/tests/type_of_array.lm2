@@ -12,6 +12,9 @@ TypeOfArray:
         one :lmx type(first)
         other :lmx type(longer)
         third :lmx type(letters)
+        lmx: again := type(first), more := type(longer)
+        if: again != one || more != again
+            return: 3
         if: one != other
             return: 1
         if: one = third

@@ -1,0 +1,14 @@
+include: "<stddef.h>"
+
+# p_e103_names: example 103 (LMX_semantics.en.md:2064), the block's `short` (a word of C99) named `brief`
+P_E103_NAMES:
+    import: @layout
+    return: int
+    run:
+        differs :int 0
+        []int: brief := [1 2], longer := [1 2 3]
+        lmx: shortType := type(brief), longerType := type(longer)
+        if: shortType != longerType != 0
+            Platform\text_code\line("e103 one description, book" (cast: (int) (shortType != longerType)))
+            differs := 1
+        return: differs

@@ -285,3 +285,36 @@ stops (Opus, by :1707). The call was begun, so it is no `undelivered`; no value,
   never began and are `undelivered`; this one began.
 The book keeps the five apart, 15.15: «Parsing failure, admission refusal, execution error, lost reply, and
 still-running work remain distinct.»
+
+## `timeout` and `unanswered` (24 Dec; on mac-opus's four points; D where marked; nothing run)
+
+The book: 15.11 `timeout` «A separate setting for how long to wait», `unanswered` «Handle expiry of a reply wait»;
+15.11.2 «Wait expires | `unanswered` receives the original request's data, timing, and state»; «The timeout starts
+when the original letter is sent. Expiry alone neither cancels work, deletes routes, suppresses a late answer, nor
+releases a live arena. Subsequent action is user policy»; «In DATA, `timeout: ms: time :int 500` gives the path
+`timeout\ms\time` … A handler's input `time` and the setting `timeout\ms\time` remain distinct sources»; the guide
+8.3 «with a threshold of 500 ms, a reply may be observed at 512 ms, but the threshold remains 500. Such a late
+reply is not automatically discarded»; 15.15 «A timeout cannot interrupt arbitrary native instructions».
+1. **`timeout` is a setting, DATA of the post,** read at `timeout\ms\time`, computed once when the post is formed,
+   with the rest of the description («bound before requests are published»). **Only `ms`:** it is the one the book
+   writes; another name there is refused by its name until written, so that a slip is not a post with no expiry.
+   **`unanswered:` with no `timeout:`** is lawful and is never called: «A deliberate no-result call is not
+   unanswered merely because no reply exists»; no refusal of its own, no default expiry (the book gives none).
+2. **Its inputs:** the Thread asked and the formed actuals positional, as for `undelivered`; **timing and state by
+   NAME,** `time` and `state`: the book itself names the handler's input `time`. That is an ordinary call with
+   positional and named actuals. `time` is the time that has passed since the letter was sent, in milliseconds,
+   not the setting («remain distinct sources»; «observed at 512 ms, but the threshold remains 500»). `state` is
+   the wait's delivery state; its values are named in one place of the mail, not written as bare numbers. An ask
+   whose own actual is named `time` gives that name twice: the ordinary refusal. Whether a handler may take fewer
+   inputs is the question already with the author; this example goes with it.
+3. **After the handler the wait stays** and a late reply still calls `answer`; `unanswered` is called once for a
+   wait. A wait whose Thread has stopped has it at its expiry and is closed then. A reply, a refusal or a failure
+   before the expiry closes the wait, and no `unanswered` comes. An expired wait that never gets a reply stays
+   until its Thread ends: «Subsequent action is user policy», and the act that drops a wait is the mail API's, not
+   written.
+4. **The clock starts at the boundary that sends the letter.** **The asker's own Thread looks, between its turns;
+   no timer thread.** Its wait for a letter ends at the nearest expiry at the latest: one more time given to the
+   wait (WAITING-FOR-A-LETTER). One expiry is one turn. **A letter before an expiry, and exactly (D):** the letters
+   that were in the box when the expiry was seen are served first, then the expiry is acted on if its wait is
+   still open. So a reply that had come in time is never called unanswered, and letters that keep coming cannot
+   hold an expiry back for ever.

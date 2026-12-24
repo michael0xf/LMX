@@ -454,3 +454,58 @@ in owner_lent; no third kind. Owed before Opus takes it: sljit_int (the one red)
 his files; the kernel's ready C and one product's compared byte for byte. **A fact for the lent parent:** the
 lending serves only to reach the kernel; when kernel names are found without the program's root in between
 (KERNEL-NAMES slices 2 to 5) it has no use left.
+
+## The builder needs no pointers: part 1 of root_call_write cancelled, `owed` and `aimed` to go (24 Dec, late; the author's words; D where marked)
+
+**His words (my chat, word for word).** «Ты же не собираешься построителем графа выполнять операторы. Операторы
+выражений там где вычислянтся заранее -- ок, но граф ты даже не знаешь какрй будет runtime»; and to the question
+whether the builder may compute the address of a Structure written in DATA: «Путь не должен никуда уходить. Путь
+остается как есть. То же самое -- зачем построителю графа нужны вообще типы-структуры? Что он от них хочет?
+Группировщик использует атомы-ссыоки на структуры потому что такие атомы это статичные ссылки в графе назад и вверх.
+А зачем построителю указатели?»
+**What it turns (mine).** Everything above on this page that makes the builder put a record with an address or a
+typed null pointer in place of a written declaration: my point 1 for coder, its «correction» (an extension of
+`aimed`), and the builder's own two steps `owed` and `aimed` (builder.lm2; 4bd35dad2 of 22 December), which I had
+taken as given. The ruling of 23 December on `owed`'s lookup (TYPE-NAME-ONE-LOOKUP) falls with them.
+**The rule now (D).** The builder records only primitives fully known in advance. A reference to a Structure is an
+atom, a static reference back and up, resolved by the grouper where the expression is evaluated: in the frame. So a
+pointer place whose declaration stands as written has its own value computed in the frame from the written
+initializer when it is needed (17.3.2, the third source); an explicit store `\x := v` writes the graph and the cell
+then holds the record (:2878), so a reader of a graph place meets either kind.
+**The order:** a count (the acceptance with the two steps off: which cases lean on them); the replacement in the
+walk and the interpreter, by a half page of coder and fifth; only then the two steps leave the builder. Points 2 to
+5 for root_call_write stand.
+**His addition, and a correction of «in the frame» above.** «Выовжегие начинает вычисляться при построении -- мы так
+сделали, значит группировщик владеет жтими ссылками атомами и мы их вводили изначально для чистого графа». An
+expression begins to be evaluated at the build, so the GROUPER owns the reference atoms from the build on; they are
+a thing of the clean graph, static references back and up (29 November). The builder beyond the grouper makes no
+pointer record. **A finding (read):** the kernel's clean graph has no reference atom: the kinds of a cell are atom,
+literal, skip, comment, record, group, square, marks, depth, frame, declaration, composite (printer.lm2 `field`); a
+Structure's name stays a spelled atom and each consumer finds the Structure again by name (walk.lm2 about
+:7401-7412). The «replacement» of the order above is therefore a half page on reference atoms owned by the grouper,
+written after finder's search (REFERENCE-ATOMS.md); nothing coded before it is read.
+**The replacement, read (coder's ROOT-FRAME-VALUE.md and fifth's ROOT-FRAME-VALUE-fifth.md, 606bcd81d; nothing run).**
+Taken: one rule for compiled code and the interpreter; the own place of a pointer declaration is filled at the head
+of the method, once per activation, from the cell: as written, the value of its written initializer; a record
+(after an explicit store), its value. The store writes a record and the written form is gone from that cell
+(:2878). The copier copies cells as written; a written path is resolved in the graph of the Thread that reads it.
+My three changes: (1) the place holds the Structure's ADDRESS in both branches, by the TYPE of the place, never
+machine code; (2) the call goes by the row in both branches: «where nothing was ever stored the call stays direct»
+cannot be known in a live graph; a direct call in the branch «as written» only later, with a measure; (3) the
+explicit read of a graph place meets the two kinds by the same method as the fill (a value where kernel operators
+suffice; a declaration whose initializer needs a method is not executed by a path). fifth writes the two cases of a
+made Thread (the target inside the copied part; outside it, refused by words).
+**Correction of the «finding» above, and the whole of the half page on reference atoms (finder's
+REFERENCE-ATOMS.md, 0436a64bd).** The book, html/LMX_semantics.en.md:105: «A **link** is a mention of a Structure by
+its name, the atom `Struct` in the text; it has no cell of its own … A variable of type `lmx` is a typed pointer …
+and not a link: it has a place of its own». The author, 1 December: «Lmx это атом в чистом графе, он может
+ссылаться назад и вверх (обычная видимость)». So the reference atom IS the written name atom: the kernel's graph has
+it, and nothing is added to the graph, no kind of cell and no stored address. What the kernel lacks is ONE owner of
+the resolution: the grouper's method «the declared Structure this atom names from this place», static, back and up,
+asked by the builder's grouping, the walk and the interpreter. Today the walk has it (`block_declares`,
+walk.lm2:7378) and the builder has its own `upward` and `only` (builder.lm2:364-390), called only from `aimed`,
+which leaves; so the one method falls out of the order already given. docs/spec :161 («A link atom stores `{lmx
+LMX_pointer}`») contradicts the book and :163; mac-opus mends it.
+**On `include`, his word:** «пока делаем именно доступ из кадра потому что эттюо обычно библиотеки и не будем же мы в
+каждый актор их копировать чтобы мегять их граф». The book's patch stands; for THE-START it is share 3's own line: a
+library reached by `include` is no part of the including actor's graph.

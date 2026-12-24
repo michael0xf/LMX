@@ -120,3 +120,10 @@ and give 7: `Plain`, `LowerText`, `NeedTable`, `WriterForm`, `KernelLmx`, and th
 Outside the program's own functions the C differs from the control's in 4 lines (6 for the only-declared one): the
 lines of the text and of the owner's index, which follow the program's own text. **The ruling is proved by a run:
 before, a root Structure named `KernelLmx` was refused with 11; after, it is the program's own Structure.**
+
+## Superseded on 24 December by the author's word
+
+«зачем построителю графа нужны вообще типы-структуры? Что он от них хочет? … А зачем построителю указатели?» (my chat;
+LMX_blog entry of 24 December). The builder looks up no Structure for a TYPE and stores no address; a written path
+stays as written. So the ruling above («`owed` gives the answer the walk gives») stands only until `owed` and `aimed`
+leave the builder; see COMPILED-CODE-AND-THE-GRAPH-20261224.md, its last section.

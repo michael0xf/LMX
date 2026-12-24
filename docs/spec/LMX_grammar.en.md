@@ -633,7 +633,7 @@ A blank physical line completes the block up to the current document's root. If 
 
 Source: §§4.4, 4.5.2.1, 15.
 
-The square call `callable[a b c]` passes one LMX argument. Nested squares in `callable[[a b][c d]]` preserve its nesting. Use `callable(one)` for one ordinary value. The callable recipient role distinguishes this call from array indexing.
+**`name[index]` always takes an element**, whatever the name stands for; square brackets after a name are no call. The author, 24 December 2026: «f[index] это взятие элемента index» (“f[index] is the taking of the element index”). A call writes its arguments in round brackets or under the head: `callable(one)` passes one ordinary value, `callable((a b c))` one group, `callable([a b c])` one square group ([what an actual is](LMX_semantics.en.md#one-expression-and-group)). `Struct[2]: args` takes an element and then calls it.
 
 **Historical source excerpt; the section text states the current rule** — `Lingvamyxa_spec.txt`, 3227–3228.
 

@@ -1877,6 +1877,24 @@ A standalone actual `a := value` selects formal `a` and supplies the RHS under i
 
 The positional counter follows one rule. Naming the formal at the current position still counts as positional and leaves the counter active. Naming a different position disables it; all subsequent actuals must be named. It never restarts. Unknown explicit names, supplying the same selected formal twice and excess actuals are errors. With repeated formal names, an unnumbered named actual is ambiguous; explicit `(i)` selects a formal, and positional actuals can supply both. Positional and named actuals use whitespace or commas. `f(a := 1 b := 2)` and `f(a := 1, b := 2)` each supply two named actuals. Use commas to make the boundary of a computed actual clear, as in `subtract(right + 1, left)`. The operator `:=` does not open a short form; `;` retains its structural role.
 
+<a id="one-expression-and-group"></a>
+#### One expression, a group and a square group as an actual
+
+The author's words of 24 December 2026 ([the conversation](../../LMX_blog/2026-12-24-round-group-opens-square-is-one-argument.md)), each followed by what is drawn from it. What is drawn is not the author's wording (fable_pc).
+
+- «группировщик раскрывает только одиночные атомы. Он не может раскрыть группу так как группа это не выражение.» (“The grouper opens single atoms only. It cannot open a group, for a group is no expression.”) Drawn: round brackets about ONE expression are that expression, so `f((v := e))` is `f(v := e)`, a supply by name, and an error where `f` has no input `v`. A group of several fields stays one actual.
+- «"total := total + item" это выражение и его надо записать в квадратных скобках» (“`total := total + item` is an expression, and it is to be written in square brackets”). Drawn: `f([v := e])` hands over one unnamed Structure that holds the expression, and names no input.
+- «решает тип места-приёмника — для входа @: это массив @ с узлом, для входа []int — значения, а перед этим -- общая тпизация выражений.» (“The TYPE of the receiving place decides: for an input `@:` it is an Array `@` with the node, for an input `[]int` the values, and before that the general typing of expressions.”) Drawn: a method runs what it got by an input `@:` when it calls it.
+
+| Actual | What the method receives |
+| --- | --- |
+| `f((v := e))` | The same as `f(v := e)`: the input `v`, by name |
+| `f((a := 1, b := 2))` | One group of two fields, by position |
+| `f([v := e])` for an input `@:` | One Structure with the expression, by position |
+| `f([1 2 3])` for an input `[]int` | An Array of the values 1, 2, 3 |
+
+**Kernel receivers and methods written in LMX.** «ресиверы ядра у нас давно по факту отличаются. Те же модификаторы … не ищет же именованные аргументы типа body … Библиотечные методы в <package>.* надо оставить по общим правилам» (“The receivers of the kernel have long differed in fact. The modifiers, for one … do not look for named arguments such as `body` … The library methods in `<package>.*` are to be left under the general rules”). Drawn: the control words (`if`, `while`, `for`, `each`), the modifiers and a group headed by a TYPE, `int: body := 5, var := 3`, take the lines under them as written and look for no named actual. A method written in LMX follows the rules of this section, a library's too. So the one-line body of a method such as `cycles\iterate` is written `[total := total + item]`, and that of `each` without brackets.
+
 <a id="declaration-arguments"></a>
 #### A supplied declaration is a data Structure
 

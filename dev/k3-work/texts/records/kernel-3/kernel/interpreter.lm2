@@ -4073,6 +4073,31 @@ immutable:
                     at := at + 1U
                 return: 0
         ---
+        # the machine code of a method of the source, where the running program holds it compiled and its C function takes nothing beside the values of its signature; 0 where it does not
+        arena_method_to_ref:
+            arena :@KernelArena
+            method :@KernelLmx
+            return: @
+            coded:
+                held :@KernelLmx Tables\arena_key\native(arena method)
+                if: held = 0 || Records\value\type_of((cast: (@byte) held)) != Types\arena_to_ref_lmx\structure(arena) || length(held) != 1U
+                    return: 0
+                cells :@@ (cast: (@@) held\storage)
+                if: Names\arena_slot\lookup(arena cells) = 0 || Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena cells) "row") = 0
+                    return: 0
+                number :size_t ((cast: (@size_t) cells[0]))@
+                kernel_count :size_t ((cast: (@size_t) c.lm_native_row_count))@
+                rows :@KernelNativeRow (cast: (@KernelNativeRow) c.lm_native_rows)
+                if: number >= kernel_count
+                    number := number - kernel_count
+                    if: number >= ((cast: (@size_t) c.lm_program_row_count))@
+                        return: 0
+                    rows := (cast: (@KernelNativeRow) c.lm_program_rows)
+                row :@KernelNativeRow rows + number
+                if: row\takes != 0U
+                    return: 0
+                return: row\entry
+        ---
         state_group_method_from_count_to_int:
             state :@InterpreterState
             group :@KernelLmx
@@ -4121,10 +4146,12 @@ immutable:
                 if: state\frame\used != count
                     return: Interpreter\flows\next
                 actuals :@@ (cast: (@@) Memory\count_size\allocate(count + 1U sizeof(@)))
+                codes :@@ (cast: (@@) Memory\count_size\allocate(count + 1U sizeof(@)))
                 answered :@byte (cast: (@byte) Memory\count_size\allocate(64U 1U))
                 failed :@byte (cast: (@byte) Memory\count_size\allocate(64U 1U))
-                if: actuals = 0 || answered = 0 || failed = 0
+                if: actuals = 0 || codes = 0 || answered = 0 || failed = 0
                     Memory\address\free(actuals)
+                    Memory\address\free(codes)
                     Memory\address\free(answered)
                     Memory\address\free(failed)
                     return: Interpreter\flows\memory
@@ -4133,6 +4160,19 @@ immutable:
                 while: at < count
                     record :@byte (cast: (@byte) formals[at])
                     actuals[at] := (cast: (@) record)
+                    # an input of a signature holds the address of a method, which is a node of the graph: machine code calls it, so it is given the method's own machine
+                    # code; where there is none, the callee is interpreted
+                    if: Interpreter\state_type_to_ref_lmx_record\signature(state Records\value\type_of(record)) != 0
+                        named_method :@byte (cast: (@byte) ((cast: (@@) record))[0])
+                        if: named_method != 0 && Arena\arena_address\held_value(arena named_method) != 0
+                            codes[at] := Interpreter\arena_method_to_ref\coded(arena (cast: (@KernelLmx) named_method))
+                            if: codes[at] = 0
+                                Memory\address\free(actuals)
+                                Memory\address\free(codes)
+                                Memory\address\free(answered)
+                                Memory\address\free(failed)
+                                return: Interpreter\flows\next
+                            actuals[at] := (cast: (@) (codes + at))
                     # an Array is passed by the address of a pointer to it
                     if: ((cast: (@KernelTypeFields) Records\value\type_of(record)\storage))\family = Types\arena_to_ref_lmx\characters(arena)
                         actuals[at] := (cast: (@) (formals + at))
@@ -4170,6 +4210,7 @@ immutable:
                         if: read != Interpreter\flows\next
                             flow := read
                 Memory\address\free(actuals)
+                Memory\address\free(codes)
                 Memory\address\free(answered)
                 Memory\address\free(failed)
                 return: flow

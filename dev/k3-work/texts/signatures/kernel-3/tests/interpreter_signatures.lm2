@@ -10,7 +10,6 @@ InterpreterSignatures:
         return: int
         of:
             return: n * 2
-    # compiled in this program: the interpreter calls it by its machine code, and it calls what it is given
     applied:
         what :@Doubled
         n :int
@@ -76,14 +75,22 @@ InterpreterSignatures:
             return: 8
         if: InterpreterSignatures\text_expected\gives("main:\n    return: int\n    run:\n        n :int 3\n        return: (cast: (int) length(n))\n" 0ULL "a length of what is no Array and no pointer to a Structure is not interpreted yet") = 0
             return: 9
-        # a method of this program that machine code calls: it is given the machine code of the method, not its node (the program ended by a signal here)
+        # a method of this program, compiled too, interpreted from its node: the address it takes is the node of the other method
         live :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
         answer :@StaticValue (cast: (@StaticValue) Memory\count_size\allocate(1U sizeof(StaticValue)))
         if: answer = 0
             return: 10
-        asking :@KernelLmx @(InterpreterSignatures\asks\whole)
+        # the node of the group in the graph, by its names, and the method is its last child; `@(…\whole)` would be the machine code
+        own_slot :@@ Walk\arena_named_to_ref_ref\found(live Thread\item_to_ref_lmx\graph(Thread\ref_lmx\current()) Names\arena_bytes_count\intern(live "InterpreterSignatures" 21U))
+        if: own_slot = 0
+            return: 10
+        asks_slot :@@ Walk\arena_named_to_ref_ref\found(live (cast: (@KernelLmx) own_slot@) Names\arena_bytes_count\intern(live "asks" 4U))
+        if: asks_slot = 0
+            return: 10
+        asking :@KernelLmx (cast: (@KernelLmx) asks_slot@)
+        asked :@KernelLmx (cast: (@KernelLmx) ((cast: (@@) asking\storage))[length(asking) - 1U])
         said :@char 0
-        flow :int Interpreter\arena_group_method_arguments_result_rule_to_int\run(live asking\parent asking 0 answer @said 0 0)
+        flow :int Interpreter\arena_group_method_arguments_result_rule_to_int\run(live asking asked 0 answer @said 0 0)
         if: said != 0
             Platform\text\line(said)
         given :int (cast: (int) (flow = Interpreter\flows\returned && answer\state = Static\states\known && answer\magnitude = 41ULL))

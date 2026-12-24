@@ -66,6 +66,8 @@ immutable:
                 c.snprintf(@path[0] 128U "%s\\%s\\%s" module group method)
                 row :@KernelNativeRow InterpreterNumbers\path_to_ref_row\ready(@path[0])
                 if: row = 0
+                    if: module@ = 'B'
+                        return: InterpreterNumbers\state_rule_to_int\refuse(state "the library of this method is not among the components of the build (packages: numbers): BigInt")
                     return: InterpreterNumbers\state_rule_to_int\refuse(state "the library of this method is not among the components of the build (packages: numbers): Decimal")
                 thunks :@@ (cast: (@@) c.lm_native_thunks)
                 thunk_count :size_t ((cast: (@size_t) c.lm_native_thunk_count))@

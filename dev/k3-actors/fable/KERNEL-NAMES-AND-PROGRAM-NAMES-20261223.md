@@ -218,3 +218,22 @@ gives (mac's thread_names). A program's own name always wins over any of these b
 second build of a `two:` case of `tests/`. **A program:** `programs/`, the examples, a file with its own root lines, the tool's start line.
 **Not by the dot:** a computed first step (`K\(choose(T))\x`): inside the library or the kernel only, where the source is included (LMX_semantics :2150,
 LMX_grammar :1093); a program calls the operator or method and the choice is made within.
+
+## After the seal: what a collection still pays, and no barrier now (24 Dec; on speed's half page; D; nothing run)
+
+speed (dev/k3-work/speed/NEW-ONLY-20261224.md, 0471be15c; his counts): over 400 turns, 24.6 writes a turn into
+older memory and none of them puts a newer address there (the control seen 400 of 400); the mutable part is about
+156 KB; a turn still pays 3.5 ms. The profile after the split: the arena's page index entered for every chunk, the
+sealed ones too (`pages_chunk_enter` 6 %, `page_mask slot` 11 %, chunk probe 7 %), and the program's name table
+rebuilt (12 % + 11 %). His proposal: measure that first; no write barrier now.
+**Agreed (D).** A barrier is a price in every compiled `:=` of an address, paid by all programs for a gain not
+shown; the author's order is the collector at the end of a turn on the graph that is there (21 December), and his
+rule for a gain is to measure it first.
+**The line for the measure:** what a collection does may grow with what the turn made and freed, at most with the
+mutable part; a part that grows with the kernel, or with a table the turn did not touch, is the fault to find.
+Two places by that line: the page index is asked about sealed chunks, where the seal's own question should answer
+before any index is entered; and the name table is REBUILT, where the rows of the addresses that were freed are
+all that must go (a freed address must lose its row before it is given out again, nothing more).
+**Beside it, not for now:** the author, 18 December, has the table of names only in the tools' Threads («ТАБЛИЦА
+ИМЕН ИСПОЛЬЗУЕТСЯ ТОЛЬКО В fromLmx toLmx»); a program that carries one through every collection carries what its
+native part does not use. That is the start's shape (who builds the graph, in whose arena), a matter of its own.

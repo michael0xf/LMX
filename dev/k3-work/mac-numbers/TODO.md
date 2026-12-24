@@ -102,3 +102,6 @@ Keeping them needs the reader to keep the spelling of a negated numeral.
 24 December, bigint (opus: a TYPE of its own, value an immutable record of open length, the place a reference; `a := b` shares, `a += b` makes a new one;
 length and index refused). Order: (1) return of a run-time-length Array (`out :[n]T` then `return: out` is 15 «name out» today; a fixed `[4]T` returns fine);
 (2) TYPE word, record, written numbers; (3) signs, op=, ++/--, **; (4) int beside. Kernel places: dev/k3-work/mac-finder/DECIMAL-PLACES.md.
+
+haiku, 24 December: LibBF under TinyCC on Linux and Windows lacks __builtin_clz, clzll, ctz (cutils.h); with a shim of the three (dev/k3-work/haiku/libbf/shim.h,
+2075370de; RESULT.md) both give libbf_probe.expected. The module's C wrapper holds the shim (third_party is not changed).

@@ -211,6 +211,12 @@ InterpreterCheck:
         # sizeof of a system TYPE and of a pointer is what C says; of anything else it is told as not written
         failed := failed + InterpreterCheck\text_value_rule_to_int\one("return: (cast: (int) (sizeof(int) + sizeof(@) * 100 + sizeof(size_t) * 10000 + sizeof(@@int) * 1000000))" 8080804 0 "" 0 0)
         failed := failed + InterpreterCheck\text_value_rule_to_int\one("x :int 5\n        return: (cast: (int) sizeof(x))" 0 "a sizeof of what is no system TYPE and no pointer is not interpreted yet" "" 0 0)
+        # sizeof of an Array is the size of its elements: a value, an Array of two axes, a written Array TYPE
+        failed := failed + InterpreterCheck\text_value_rule_to_int\one("text :[64]char\n        return: (cast: (int) sizeof(text))" 64 0 "" 0 0)
+        failed := failed + InterpreterCheck\text_value_rule_to_int\one("b :[3]int\n        return: (cast: (int) sizeof(b))" 12 0 "" 0 0)
+        failed := failed + InterpreterCheck\text_value_rule_to_int\one("m :[2][3]int\n        return: (cast: (int) sizeof(m))" 24 0 "" 0 0)
+        failed := failed + InterpreterCheck\text_value_rule_to_int\one("return: (cast: (int) (sizeof([64]char) * 100 + sizeof([2][3]int)))" 6424 0 "" 0 0)
+        failed := failed + InterpreterCheck\text_value_rule_to_int\one("b :[3]int\n        u :[]int b\n        return: (cast: (int) sizeof(u))" 12 0 "" 0 0)
         # a cast is no call; a method under a modifier's block is found as the walk finds it
         failed := failed + InterpreterCheck\text_value_rule_to_int\one("x :int 300\n        y :int (cast: (uint) x)\n        return: (cast: (int) y) + 1" 301 0 "" 0 0)
         failed := failed + InterpreterCheck\text_value_rule_to_int\one("x :int 5\n        p :@int @x\n        q :@uint (cast: (@uint) p)\n        if: (cast: (@int) q) = p\n            return: 1\n        return: 2" 1 0 "" 0 0)

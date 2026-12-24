@@ -9,6 +9,14 @@ include: "<stdint.h>"
 immutable:
     Walk:
         import: @layout
+        method_group_to_ref_lmx:
+            state :@WalkState
+            method :@KernelLmx
+            return: @KernelLmx
+            # the group of a method: the Structure in which the method is written, that is its parent; 0 where it has none.
+            # state is the walk's state, given to the answers that depend on it; the answer here is the parent alone
+            of:
+                return: method\parent
         arena_to_ref_state:
             arena :@KernelArena
             return: @WalkState
@@ -198,7 +206,7 @@ immutable:
                     return: 0
                 # the TYPE that the automatic input of the callee's group takes: two TYPEs are two functions of one method
                 bound :@KernelLmx 0
-                if: state\auto_type != 0 && Walk\state_auto_to_ref_lmx\of_group(state state\callee\parent) != 0
+                if: state\auto_type != 0 && Walk\state_auto_to_ref_lmx\of_group(state Walk\method_group_to_ref_lmx\of(state state\callee)) != 0
                     bound := state\auto_type
                 # the table of the list: found by the address of the method, its probe linear (the table is at most half full)
                 if: (state\reach_count + 1U) * 2U > state\reach_slots
@@ -624,7 +632,7 @@ immutable:
                     return: 2
                 parts :@@ (cast: (@@) item\storage)
                 parts[0] := check
-                parts[1] := method\parent
+                parts[1] := Walk\method_group_to_ref_lmx\of(state method)
                 parts[2] := method
                 parts[3] := exact
                 parts[4] := unknown
@@ -1809,6 +1817,13 @@ immutable:
                     if: Printer\arena_place\field(arena member) = Printer\field\declaration
                         typed :@KernelLmx Walk\state_slot_at_to_ref_lmx\written(state member 1U)
                         return: (cast: (int) (typed != 0 && length(typed) > 1U && ((cast: (@char) typed\storage))[0] = '@'))
+                    # a field of a Structure of the program that holds a pointer (`model :@Model @Model`): the steps after it go through the pointer, which the path by the cells of the graph does not
+                    if: Printer\arena_place\field(arena member) = Printer\field\record && Walk\state_to_int\system_method(state) = 0
+                        held_type :@KernelLmx WalkText\arena_slot_to_lmx\recorded(arena member)
+                        state\wanted := Names\arena_slot\lookup(arena operands)
+                        state\found := 0
+                        if: held_type != 0 && Walk\arena_type_to_int\pointer(arena held_type) != 0 && Walk\state_to_int\find(state) = 0
+                            return: 1
                     if: Printer\arena_place\field(arena member) != Printer\field\frame
                         return: 0
                     structure := (cast: (@KernelLmx) member@)
@@ -5115,7 +5130,7 @@ immutable:
                 outcome :int Walk\state_slot_out_to_int\type(state slot cell)
                 if: outcome != 0
                     return: 1
-                if: wants_return != 0 && !(state\callee != 0 && state\callee\parent != 0 && Walk\state_group_to_int\declares_result(state state\callee\parent) = 0)
+                if: wants_return != 0 && !(state\callee != 0 && state\callee\parent != 0 && Walk\state_group_to_int\declares_result(state Walk\method_group_to_ref_lmx\of(state state\callee)) = 0)
                     state\ret_done := 1
                     if: LowerOut\text_word_to_int\add(text "return: ") != 0
                         return: 2
@@ -5808,7 +5823,7 @@ immutable:
                 name :@KernelLmx Names\arena_slot\lookup(arena slot)
                 if: field = Printer\field\atom
                     # a bare `return` in a method with a result ends without a value, as the end of the body does
-                    if: name != 0 && Walk\lmx_text_to_int\among(name "return") != 0 && state\group != 0 && state\method != 0 && state\method\parent = state\group
+                    if: name != 0 && Walk\lmx_text_to_int\among(name "return") != 0 && state\group != 0 && state\method != 0 && Walk\method_group_to_ref_lmx\of(state state\method) = state\group
                         stepped_word :int state\stepped
                         owed_here :@KernelLmx Walk\state_group_to_ref_lmx\result(state state\group)
                         state\stepped := stepped_word
@@ -5922,6 +5937,23 @@ immutable:
                     return: Walk\state_slot_indent_text_to_int_faults\listing(state slot indent text)
                 if: Walk\lmx_text_to_int\among(name "post") != 0 && length(body) != 0U && Walk\lmx_text_to_int\among(Names\arena_slot\lookup(arena inner) "ask answer timeout undelivered unanswered catch") != 0
                     return: Walk\state_slot_indent_text_to_int_post\posted(state slot indent text)
+                # A CALL THROUGH AN INPUT `@:` calls the piece its record holds (kernel/calls.lm2 piece_record_failure)
+                if: name != 0 && length(body) = 0U && Walk\state_word_to_int_supplied\supplied(state name) != 0
+                    handed :@KernelLmx Walk\state_text_text_to_ref_lmx\library(state "Calls" "piece_record_failure")
+                    if: handed = 0
+                        return: Walk\state_form_to_int\note(state "a call of a supplied piece where the kernel is not of the graph")
+                    state\array_serial := state\array_serial + 1U
+                    if: LowerOut\text_count_to_int\spaces(text indent) != 0 || LowerOut\text_word_to_int\add(text "lm_how") != 0 || LowerOut\text_number_to_int\write(text state\array_serial) != 0 || LowerOut\text_word_to_int\add(text " :int ") != 0
+                        return: 2
+                    called_kept :@KernelLmx state\callee
+                    state\callee := handed
+                    named_outcome :int Walk\state_slot_text_to_int\named_path(state 0 text)
+                    state\callee := called_kept
+                    if: named_outcome != 0
+                        return: named_outcome
+                    if: LowerOut\text_char_to_int\put(text '(') != 0 || LowerOut\text_lmx_to_int\add(text name) != 0 || LowerOut\text_word_to_int\add(text " 0)\n") != 0
+                        return: 2
+                    return: 0
                 if: state\r0 != 0 && state\list = state\method && state\method = state\code_root && name != 0 && said != Builder\cells\word_return
                     if: Walk\lmx_text_to_int\among(name "include end import os") != 0
                         return: 0
@@ -6018,7 +6050,7 @@ immutable:
                         stepped_result :int state\stepped
                         receiving := Walk\state_group_to_ref_lmx\result(state state\group)
                         state\stepped := stepped_result
-                    if: length(body) = 0U && state\group != 0 && state\method != 0 && state\method\parent = state\group
+                    if: length(body) = 0U && state\group != 0 && state\method != 0 && Walk\method_group_to_ref_lmx\of(state state\method) = state\group
                         stepped_bare :int state\stepped
                         owed :@KernelLmx Walk\state_group_to_ref_lmx\result(state state\group)
                         state\stepped := stepped_bare
@@ -6653,7 +6685,7 @@ immutable:
                 if: LowerOut\text_char_to_int\put(text '"') != 0
                     return: 2
                 if: callee != 0 && callee\parent != 0
-                    group_name :@KernelLmx Names\arena_address\lookup(arena (cast: (@) callee\parent))
+                    group_name :@KernelLmx Names\arena_address\lookup(arena (cast: (@) Walk\method_group_to_ref_lmx\of(state callee)))
                     method_name :@KernelLmx Names\arena_address\lookup(arena (cast: (@) callee))
                     if: group_name != 0 && method_name != 0
                         if: LowerOut\text_lmx_to_int\add(text group_name) != 0 || LowerOut\text_word_to_int\add(text "\\\\") != 0 || LowerOut\text_lmx_to_int\add(text method_name) != 0
@@ -7674,7 +7706,7 @@ immutable:
                 theirs :@LowerText LowerOut\to_ref_text\new()
                 if: mine = 0 || theirs = 0
                     return: 0
-                if: Walk\state_holder_text_to_int\signature(state method\parent mine 0U) = 0
+                if: Walk\state_holder_text_to_int\signature(state Walk\method_group_to_ref_lmx\of(state method) mine 0U) = 0
                     which :int 0
                     while: which < 2 && found = 0
                         path :@char "Calls\\body_data"
@@ -7744,13 +7776,13 @@ immutable:
                 scratch :@LowerText LowerOut\to_ref_text\new()
                 if: scratch = 0
                     return: 2
-                module :@KernelLmx method\parent
+                module :@KernelLmx Walk\method_group_to_ref_lmx\of(state method)
                 while: module != 0 && module\parent != 0 && Walk\arena_rooted_to_int\module_level(arena module) = 0
                     module := module\parent
                 if: module = 0 || Walk\state_module_text_to_int\printed(state module scratch) != 0 || LowerOut\text_char_to_int\put(scratch '\\') != 0
                     LowerOut\text_to_int\release(scratch)
                     return: 2
-                if: Walk\state_group_text_to_int\chain(state method\parent scratch) != 0 || LowerOut\text_word_to_int\add(scratch "_lm_entry\\") != 0 || Walk\state_node_text_to_int\written(state method scratch) != 0
+                if: Walk\state_group_text_to_int\chain(state Walk\method_group_to_ref_lmx\of(state method) scratch) != 0 || LowerOut\text_word_to_int\add(scratch "_lm_entry\\") != 0 || Walk\state_node_text_to_int\written(state method scratch) != 0
                     LowerOut\text_to_int\release(scratch)
                     return: 2
                 c_name :@char L1CName\name(0, 0U, 0U, scratch\bytes, scratch\used)
@@ -7766,7 +7798,7 @@ immutable:
             # input and the addresses of the places; 0 written, 1 where a refusal was made, 2 where memory is short
             block:
                 arena :@KernelArena state\arena
-                group :@KernelLmx method\parent
+                group :@KernelLmx Walk\method_group_to_ref_lmx\of(state method)
                 # a sink of the unit begins with the line of its module, which the assembly writes once for all the groups of the module
                 module :@KernelLmx group
                 while: module != 0 && module\parent != 0 && Walk\arena_rooted_to_int\module_level(arena module) = 0
@@ -8039,7 +8071,7 @@ immutable:
                 saved_wanted :@KernelLmx state\wanted
                 saved_found :@KernelLmx state\found
                 saved_door :int state\unknown_door
-                state\group := state\bind_callee\parent
+                state\group := Walk\method_group_to_ref_lmx\of(state state\bind_callee)
                 state\method := state\bind_callee
                 state\list := state\bind_callee
                 state\index := 0U
@@ -8698,7 +8730,7 @@ immutable:
                     return: Walk\state_form_to_int\note(state "frame_nogroup")
                 out\container := state\group
                 if: sys_method != 0
-                    out\container := sys_method\parent
+                    out\container := Walk\method_group_to_ref_lmx\of(state sys_method)
                 state\pathtype := 0
                 outcome :int Walk\state_step_out_to_int\advance(state slot out)
                 if: outcome = 0
@@ -9007,7 +9039,7 @@ immutable:
                         return: Walk\state_rule_to_int\refuse(state "a leading backslash selects the lexical scope above the running method, and there is none here")
                     if: Printer\arena_place\field(arena operands) != Printer\field\atom
                         return: Walk\state_form_to_int\note(state "a step after a leading backslash that is no name")
-                    out\container := state\method\parent
+                    out\container := Walk\method_group_to_ref_lmx\of(state state\method)
                     # the lexical scope above holds the name, or the one above that, up to the root (`\k` of a declaration of the root)
                     above_word :@KernelLmx Names\arena_slot\lookup(arena operands)
                     held_in :@KernelLmx 0
@@ -9051,7 +9083,7 @@ immutable:
                     # places it needs has hidden formals, which a TYPE of its own does not know: its address is that of its entry
                     named_method :@KernelLmx out\container
                     if: state\flat != 0 && Walk\state_slot_to_int\callable(state (cast: (@@) @named_method)) != 0
-                        owner_above :@KernelLmx named_method\parent\parent
+                        owner_above :@KernelLmx Walk\method_group_to_ref_lmx\of(state named_method)\parent
                         hidden_places :int 0
                         while: owner_above != 0 && owner_above\parent != 0 && hidden_places = 0
                             # a place of an owner above is a hidden formal of the group only where a method of the group needs it (Walk state_owner_to_int needed): the address of a method that needs none is an ordinary function
@@ -9065,7 +9097,7 @@ immutable:
                                 state\want_on := 0
                                 if: state\want_name = 0
                                     break
-                                if: Walk\state_shadow_to_int\between(state named_method\parent owner_above state\want_name) = 0 && Walk\state_owner_to_int\needed(state owner_above named_method\parent state\want_name) != 0
+                                if: Walk\state_shadow_to_int\between(state Walk\method_group_to_ref_lmx\of(state named_method) owner_above state\want_name) = 0 && Walk\state_owner_to_int\needed(state owner_above Walk\method_group_to_ref_lmx\of(state named_method) state\want_name) != 0
                                     hidden_places := 1
                                 probe_index := probe_index + 1U
                             owner_above := owner_above\parent
@@ -9079,7 +9111,7 @@ immutable:
                             state\want_on := 1
                             state\want_at := taken
                             counted_inputs :size_t 0U
-                            Walk\state_container_cell_size_to_int\before(state named_method\parent 0 @counted_inputs)
+                            Walk\state_container_cell_size_to_int\before(state Walk\method_group_to_ref_lmx\of(state named_method) 0 @counted_inputs)
                             state\want_on := 0
                             if: state\want_name = 0
                                 break
@@ -9099,7 +9131,7 @@ immutable:
                         if: general != 0 && Walk\state_entry_to_int\keep(state named_method) != 0
                             outcome := Walk\state_form_to_int\note(state "method_entry")
                             refused_here := 1
-                        if: refused_here = 0 && named_method != 0 && Walk\state_default_to_int\any(state named_method\parent) != 0
+                        if: refused_here = 0 && named_method != 0 && Walk\state_default_to_int\any(state Walk\method_group_to_ref_lmx\of(state named_method)) != 0
                             outcome := Walk\state_form_to_int\note(state "the address of a method whose input has a computed declared value: a reference does not pass the mask of the inputs left out yet")
                             refused_here := 1
                         if: refused_here = 0
@@ -9448,6 +9480,29 @@ immutable:
                         return: 0
                     at := at + 1U
                 return: 1
+        ---
+        # whether name is an input of the running method's group written under `@:`: what it holds is a piece that a caller hands over
+        state_word_to_int_supplied:
+            state :@WalkState
+            name :@KernelLmx
+            return: int
+            supplied:
+                arena :@KernelArena state\arena
+                if: state\group = 0 || name = 0
+                    return: 0
+                cells :@@ (cast: (@@) state\group\storage)
+                at :size_t 0U
+                while: at < length(state\group)
+                    if: Printer\arena_place\field(arena cells + at) = Printer\field\frame && Names\arena_slot\lookup(arena cells + at) = state\ops\address
+                        held :@KernelLmx (cast: (@KernelLmx) cells[at])
+                        members :@@ (cast: (@@) held\storage)
+                        member :size_t 0U
+                        while: member < length(held)
+                            if: Printer\arena_place\field(arena members + member) = Printer\field\atom && Names\arena_slot\lookup(arena members + member) = name
+                                return: 1
+                            member := member + 1U
+                    at := at + 1U
+                return: 0
         ---
         state_holder_name_to_ref_lmx:
             state :@WalkState
@@ -10057,13 +10112,11 @@ immutable:
                         at := at + 1U
                     if: of_kernel = 0
                         return: 0
-                members :@@ (cast: (@@) module\storage)
-                member :size_t 0U
-                while: member < length(module)
-                    if: Names\arena_slot\lookup(arena members + member) = member_word && Printer\arena_place\field(arena members + member) = Printer\field\frame
-                        return: (cast: (@KernelLmx) (members + member)@)
-                    member := member + 1U
-                return: 0
+                # the level's own look, so that a member under `os:` and its platform's branch is found as the bare path finds it
+                found :@KernelLmx Walk\state_holder_name_to_ref_lmx\level(state module member_word)
+                if: state\named != 1
+                    return: 0
+                return: found
             signature:
                 arena :@KernelArena state\arena
                 alias_word :@KernelLmx Walk\state_name_to_ref_lmx\aliased(state name)
@@ -12170,6 +12223,11 @@ immutable:
                     if: LowerOut\text_word_to_int\add(text "\\parent") != 0
                         return: 2
                     return: 0
+                # `sizeof` of an Array is the size of its elements (LMX_semantics :105: an Array stores elements of its declared type directly), not of the C name that holds it
+                if: Walk\lmx_text_to_int\among(name "sizeof") != 0 && length(holder) = 1U
+                    of_array :int Walk\state_slot_text_to_int\array_size(state operands text)
+                    if: of_array >= 0
+                        return: of_array
                 # the operator of the language `sys.alignof(T)` is written as L1 spells it, `sys\alignof(T)` (L1 section 17, the table of the operators of the machine)
                 if: Walk\lmx_system_to_int\is(name) != 0
                     if: LowerOut\text_word_to_int\add(text "sys\\") != 0 || LowerOut\text_bytes_count_to_int\add(text (cast: (@char) name\storage) + 4U length(name) - 4U) != 0 || LowerOut\text_char_to_int\put(text '(') != 0
@@ -12507,7 +12565,7 @@ immutable:
                 # in the code of the root only, `Thread\ref_lmx\current()` is the one runtime parameter of R0, the Thread that the stub hands it and enters (Stub start: the Thread is the current one from there to finish, for every method): the root reads it as its formal `thread`
                 if: state\r0 != 0 && state\method = state\code_root
                     current_name :@KernelLmx Names\arena_address\lookup(arena (cast: (@) state\callee))
-                    current_group :@KernelLmx Names\arena_address\lookup(arena (cast: (@) state\callee\parent))
+                    current_group :@KernelLmx Names\arena_address\lookup(arena (cast: (@) Walk\method_group_to_ref_lmx\of(state state\callee)))
                     if: current_name != 0 && current_group != 0 && Printer\arena_name_word\equals(arena current_name "current") != 0 && Printer\arena_name_word\equals(arena current_group "ref_lmx") != 0
                         if: LowerOut\text_word_to_int\add(text "thread") != 0
                             return: 2
@@ -12517,7 +12575,7 @@ immutable:
                 result_head :@KernelLmx 0
                 result_count :size_t 0U
                 if: (after != 0U || want_cast != 0) && state\callee != 0
-                    result_group :@KernelLmx state\callee\parent
+                    result_group :@KernelLmx Walk\method_group_to_ref_lmx\of(state state\callee)
                     result_cells :@@ (cast: (@@) result_group\storage)
                     result_find :size_t 0U
                     while: result_group != 0 && result_find < length(result_group) && result_head = 0
@@ -12590,10 +12648,115 @@ immutable:
             # the C name of the method in state callee, which L1CName gives to its full path from the module down (kernel/l1_cname.lm2: one method has one name wherever it is named): the path is the module, the
             # groups from the outermost one to the group of the method joined by `_` (the unit's text stands in one level of groups, see chain), and the method, `PlacesCheck\x_edit\set`; the call is written by that
             # name and L1 prints a head that no binding names as it stands (fable_pc's BINDING-BRIDGE note, Opus's decision of 19 December)
+            # the operand of a `sizeof` that is an Array (a value, or a written Array TYPE): written `(N * sizeof(T))` where every extent is known, `(x\length * sizeof(T))` where one is known at run only.
+            # -1 = the operand is no Array (a pointer to one is a pointer) and is written as it stands
+            array_size:
+                arena :@KernelArena state\arena
+                written :int 0
+                held :@KernelLmx 0
+                # a pointer to an Array is a pointer place (LMX_semantics :1920, «`p :@[]int` | A pointer place and its type descriptions»), and the walk reads its TYPE as the Array's: its
+                # size would be a wrong number, so the form is named. The `@` before the square is asked of the Builder's own reading of the written TYPE or of the name's declaration
+                declared_head :@KernelLmx 0
+                if: Printer\arena_place\field(arena slot) != Printer\field\atom
+                    declared_head := (cast: (@KernelLmx) slot@)
+                else:
+                    holder :@KernelLmx state\origin
+                    if: holder = 0
+                        holder := state\method
+                    operand_name :@KernelLmx Names\arena_slot\lookup(arena slot)
+                    kept_sought :@KernelLmx state\wanted
+                    kept_seen :@KernelLmx state\found
+                    while: holder != 0 && operand_name != 0
+                        state\wanted := operand_name
+                        state\found := 0
+                        met :c.NameHit sys.c\zero(c.NameHit)
+                        met\level := 2
+                        Walk\state_container_limit_into_to_int\scan(state holder (cast: (size_t) -1) @met)
+                        if: met\hits != 0
+                            if: met\hits = 1 && met\cell != 0
+                                declared_name :@KernelLmx 0
+                                declared_head := Builder\arena_place_declared_to_ref_lmx\head(arena met\cell @declared_name)
+                            break
+                        holder := holder\parent
+                    state\wanted := kept_sought
+                    state\found := kept_seen
+                if: declared_head != 0
+                    reading :int 0
+                    read :@KernelLmx Builder\arena_head_status_to_ref_lmx\classify(arena declared_head @reading 0 0 Walk\state_head_to_ref_lmx\base(state declared_head))
+                    if: read != 0 && reading = 0 && Walk\arena_type_to_int\pointer(arena read) != 0
+                        behind :@KernelLmx Walk\arena_type_to_ref_lmx\target(arena read)
+                        if: behind != 0 && Walk\arena_type_to_int\array(arena behind) != 0
+                            return: Walk\state_form_to_int\note(state "sizeof of a pointer to an Array")
+                if: Printer\arena_place\field(arena slot) != Printer\field\atom
+                    given_head :@KernelLmx (cast: (@KernelLmx) slot@)
+                    status :int 0
+                    held := Builder\arena_head_status_to_ref_lmx\classify(arena given_head @status 0 0 Walk\state_head_to_ref_lmx\base(state given_head))
+                    if: held != 0 && status = 0 && Walk\arena_type_to_int\array(arena held) != 0 && Walk\arena_type_to_int\pointer(arena held) = 0
+                        written := 1
+                    else:
+                        held := 0
+                if: written = 0
+                    shown :@WalkType Walk\state_to_ref_type\cell(state)
+                    if: shown = 0
+                        return: -1
+                    kept_form :@char state\form
+                    kept_form_name :@KernelLmx state\form_name
+                    kept_form_statement :@@ state\form_statement
+                    kept_ruled :int state\ruled
+                    kept_callee :@KernelLmx state\callee
+                    kept_wanted :@KernelLmx state\wanted
+                    outcome :int Walk\state_slot_out_to_int\type(state slot shown)
+                    state\top := state\top - 1U
+                    state\form := kept_form
+                    state\form_name := kept_form_name
+                    state\form_statement := kept_form_statement
+                    state\ruled := kept_ruled
+                    state\callee := kept_callee
+                    state\wanted := kept_wanted
+                    if: outcome != 0 || shown\type = 0 || Walk\arena_type_to_int\array(arena shown\type) = 0 || Walk\arena_type_to_int\pointer(arena shown\type) != 0
+                        return: -1
+                    held := shown\type
+                fields :@KernelTypeFields (cast: (@KernelTypeFields) held\storage)
+                shape :@KernelLmx (cast: (@KernelLmx) (fields\axes)@)
+                element :@KernelLmx (cast: (@KernelLmx) (fields\target)@)
+                if: shape = 0 || element = 0 || length(shape) = 0U
+                    return: Walk\state_form_to_int\note(state "array_form")
+                # an element that is a Structure held by value has no C size that the walk knows
+                if: Walk\arena_type_to_int\structure(arena element) != 0 && Walk\arena_type_to_int\pointer(arena element) = 0
+                    return: Walk\state_form_to_int\note(state "sizeof of an Array of Structures")
+                size_t: product := 1U, at := 0U, open := 0U
+                while: at < length(shape)
+                    extent :@byte (cast: (@byte) Records\owner_index_to_ref\read(shape at))
+                    if: extent != 0 && Records\value\type_of(extent) = Types\arena_to_ref_lmx\size(arena)
+                        product := product * (cast: (@size_t) extent)@
+                    else:
+                        open := 1U
+                    at := at + 1U
+                if: open != 0U && written != 0
+                    return: Walk\state_rule_to_int\refuse(state "the size of an Array TYPE of an open extent is not known")
+                if: LowerOut\text_char_to_int\put(text '(') != 0
+                    return: 2
+                if: open = 0U
+                    if: LowerOut\text_number_to_int\write(text product) != 0 || LowerOut\text_char_to_int\put(text 'U') != 0
+                        return: 2
+                else:
+                    measured_first :int Walk\state_slot_text_to_int\node(state slot text)
+                    if: measured_first != 0
+                        return: measured_first
+                    if: LowerOut\text_word_to_int\add(text "\\length") != 0
+                        return: 2
+                if: LowerOut\text_word_to_int\add(text " * sizeof(") != 0
+                    return: 2
+                spelled :int Walk\state_model_text_to_int\spelled(state element text)
+                if: spelled != 0
+                    return: Walk\state_form_to_int\note(state "sizeof of an Array: its element TYPE has no spelling")
+                if: LowerOut\text_word_to_int\add(text "))") != 0
+                    return: 2
+                return: 0
             named_path:
                 generic :@KernelLmx 0
                 if: state\callee != 0 && state\call_bound != 0
-                    generic := Walk\state_auto_to_ref_lmx\of_group(state state\callee\parent)
+                    generic := Walk\state_auto_to_ref_lmx\of_group(state Walk\method_group_to_ref_lmx\of(state state\callee))
                 kept_auto_name :@KernelLmx state\auto_name
                 kept_auto_type :@KernelLmx state\auto_type
                 if: generic != 0
@@ -12608,13 +12771,13 @@ immutable:
                 scratch :@LowerText LowerOut\to_ref_text\new()
                 if: scratch = 0
                     return: 2
-                module :@KernelLmx state\callee\parent
+                module :@KernelLmx Walk\method_group_to_ref_lmx\of(state state\callee)
                 while: module != 0 && module\parent != 0 && Walk\arena_rooted_to_int\module_level(arena module) = 0
                     module := module\parent
                 if: module = 0 || Walk\state_module_text_to_int\printed(state module scratch) != 0 || LowerOut\text_char_to_int\put(scratch '\\') != 0
                     LowerOut\text_to_int\release(scratch)
                     return: 2
-                if: Walk\state_group_text_to_int\chain(state state\callee\parent scratch) != 0 || LowerOut\text_char_to_int\put(scratch '\\') != 0 || Walk\state_node_text_to_int\written(state state\callee scratch) != 0
+                if: Walk\state_group_text_to_int\chain(state Walk\method_group_to_ref_lmx\of(state state\callee) scratch) != 0 || LowerOut\text_char_to_int\put(scratch '\\') != 0 || Walk\state_node_text_to_int\written(state state\callee scratch) != 0
                     LowerOut\text_to_int\release(scratch)
                     return: 2
                 c_name :@char L1CName\name(0, 0U, 0U, scratch\bytes, scratch\used)
@@ -12915,7 +13078,7 @@ immutable:
                 arena :@KernelArena state\arena
                 passed :size_t state\want_at
                 caller :@KernelLmx state\group
-                above :@KernelLmx state\callee\parent\parent
+                above :@KernelLmx Walk\method_group_to_ref_lmx\of(state state\callee)\parent
                 # the module is an owner too: its places are the formals of its methods, and a method of a group inside the module writes through them (`refusal\refuse` writes the refused_rule of L1Path); only the root of the tree is none
                 while: above != 0 && above\parent != 0
                     # an owner that holds no place of its own (a group of groups) hands nothing down: it is passed over, and a caller that stands outside it is no refusal
@@ -12951,11 +13114,11 @@ immutable:
                         if: state\want_name = 0
                             break
                         # a place that a nearer declaration of the same name shadows is no hidden formal (Unit hidden_lines leaves it out of the header the same way)
-                        if: Walk\state_shadow_to_int\between(state state\callee\parent above state\want_name) != 0
+                        if: Walk\state_shadow_to_int\between(state Walk\method_group_to_ref_lmx\of(state state\callee) above state\want_name) != 0
                             index := index + 1U
                             continue
                         # a place that the group of the callee does not need is no hidden formal of it (Walk state_owner_to_int needed): the header gives it none and the call passes none
-                        if: Walk\state_owner_to_int\needed(state above state\callee\parent state\want_name) = 0
+                        if: Walk\state_owner_to_int\needed(state above Walk\method_group_to_ref_lmx\of(state state\callee) state\want_name) = 0
                             index := index + 1U
                             continue
                         if: passed != 0U && LowerOut\text_word_to_int\add(text ", ") != 0
@@ -14153,7 +14316,7 @@ immutable:
                 while: at < length(holder) && answer = 0
                     if: Printer\arena_place\field(arena cells + at) = Printer\field\frame
                         method :@KernelLmx (cast: (@KernelLmx) (cells + at)@)
-                        if: method\parent = holder
+                        if: Walk\method_group_to_ref_lmx\of(state method) = holder
                             answer := Walk\state_holder_to_int_faults\declares(state method)
                     at := at + 1U
                 state\fault_holder := holder
@@ -14549,7 +14712,7 @@ immutable:
                 kept_list :@KernelLmx state\list
                 kept_index :size_t state\index
                 state\fault_visits := @here
-                state\group := method\parent
+                state\group := Walk\method_group_to_ref_lmx\of(state method)
                 state\method := method
                 type :@KernelLmx Walk\state_method_name_number_to_ref_lmx\thrown(state method name number)
                 state\fault_visits := here\above
@@ -14615,7 +14778,7 @@ immutable:
                 while: at < length(group) && outcome = 0
                     if: Printer\arena_place\field(arena cells + at) = Printer\field\frame
                         method :@KernelLmx (cast: (@KernelLmx) (cells + at)@)
-                        if: method\parent = group && Walk\state_holder_to_int_faults\declares(state method) != 0
+                        if: Walk\method_group_to_ref_lmx\of(state method) = group && Walk\state_holder_to_int_faults\declares(state method) != 0
                             faults :c.FailureList sys.c\zero(c.FailureList)
                             outcome := Walk\state_method_faults_to_int\listed(state method @faults)
                             names :@@ faults\names
@@ -14714,7 +14877,7 @@ immutable:
             values_passed:
                 values :c.FailureValues sys.c\zero(c.FailureValues)
                 faults :c.FailureList sys.c\zero(c.FailureList)
-                outcome :int Walk\state_group_values_to_int\gathered(state callee\parent @values)
+                outcome :int Walk\state_group_values_to_int\gathered(state Walk\method_group_to_ref_lmx\of(state callee) @values)
                 if: outcome = 0 && given != 0
                     outcome := Walk\state_method_faults_to_int\listed(state callee @faults)
                 if: given != 0 && values\count != 0U && state\fault_serial = 0U
@@ -14805,9 +14968,9 @@ immutable:
             delivered:
                 values :c.FailureValues sys.c\zero(c.FailureValues)
                 own :c.FailureValues sys.c\zero(c.FailureValues)
-                outcome :int Walk\state_group_values_to_int\gathered(state callee\parent @values)
+                outcome :int Walk\state_group_values_to_int\gathered(state Walk\method_group_to_ref_lmx\of(state callee) @values)
                 if: outcome = 0 && taker = 0
-                    outcome := Walk\state_group_values_to_int\gathered(state state\method\parent @own)
+                    outcome := Walk\state_group_values_to_int\gathered(state Walk\method_group_to_ref_lmx\of(state state\method) @own)
                 ordinal :size_t 0U
                 if: taker != 0
                     Walk\state_list_target_count_to_int\met(state state\method taker @ordinal)
@@ -14901,7 +15064,7 @@ immutable:
                 if: length(given) = 0U
                     return: 0
                 values :c.FailureValues sys.c\zero(c.FailureValues)
-                outcome :int Walk\state_group_values_to_int\gathered(state state\method\parent @values)
+                outcome :int Walk\state_group_values_to_int\gathered(state Walk\method_group_to_ref_lmx\of(state state\method) @values)
                 types :@@ values\types
                 cells :@@ (cast: (@@) given\storage)
                 at :size_t 0U
@@ -15187,7 +15350,7 @@ immutable:
             # the last hidden actual of a call into a group that has the formal lm_f: the place the failure is written to, or 0 for a method that declares none
             fault:
                 callee :@KernelLmx state\callee
-                if: callee = 0 || Walk\state_holder_to_int_faults\any(state callee\parent) = 0
+                if: callee = 0 || Walk\state_holder_to_int_faults\any(state Walk\method_group_to_ref_lmx\of(state callee)) = 0
                     return: 0
                 if: passed != 0U && LowerOut\text_word_to_int\add(text ", ") != 0
                     return: 2

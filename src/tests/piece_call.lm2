@@ -1,0 +1,34 @@
+include: "<stddef.h>"
+
+# THE RECEIVER OF A SUPPLIED PIECE (iterate, slice 1): a call through an input `@:` calls what the record {entry, context} it was handed holds. Here the record is made by hand
+# over a method of the piece's signature; the walk does not make records yet
+PieceCall:
+    import: @layout
+    target:
+        context :@
+        failure :@size_t
+        return: int
+        add:
+            at :@int (cast: (@int) context)
+            at[0] := at[0] + 1
+            return: 0
+    ---
+    receiver:
+        @: piece
+        twice:
+            piece()
+            piece()
+    ---
+    return: int
+    run:
+        counter :int 5
+        record :@@ (cast: (@@) Memory\count_size\allocate(2U sizeof(@)))
+        if: record = 0
+            return: 2
+        record[0] := (cast: (@) @PieceCall\target\add)
+        record[1] := (cast: (@) @counter)
+        PieceCall\receiver\twice((cast: (@) record))
+        if: counter != 7
+            return: 1
+        return: 0
+end: PieceCall

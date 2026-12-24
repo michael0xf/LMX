@@ -39,3 +39,4 @@ root_book_e072	root_book_e072.lm2	E072\run	0	book e072: a path through a pointer
 root_through	root_through.lm2	RootThrough\run	0	read, write, address, two pointers
 root_through_own	root_through_own.lm2	RootThroughOwn\run	refused:15	a method of the owner itself, not written yet
 root_until_forms	root_until_forms.lm2	RootUntil\run	0	until: at least once, break, continue, nested, at the root
+root_for_forms	root_for_forms.lm2	RootFor\run	refused:15	for: the name declared by the init is not seen yet

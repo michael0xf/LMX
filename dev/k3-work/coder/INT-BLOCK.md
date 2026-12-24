@@ -32,3 +32,7 @@ What the builder, the interpreter and `sys.toLmx` do with such a block today (th
 1. Builder: a DATA block headed by a TYPE whose every cell is `name := value` becomes one record, a dense `[n]T` in the block's place, and each element's address is bound to its name (Names\arena_address_record\bind). Blocks with a bare name (formals, `size_t: capacity count`) stay as they are, so the kernel's own C is unchanged.
 2. Walk: a step `T` on a path finds that record among the container's cells by its head word; the next step finds the element by its name; a bare name in a method the same.
 3. Writer / toLmx: the record comes back as `T: a := v, …` from the element names.
+
+## Laying order (mac-sonnet)
+
+The builder change does not go into main without the interpreter part: the interpreter's `blocked:` declares the names one by one and would stop finding them. Slice 1 stays in this folder; its hash and one case (e067 with its expected value) go to mac-sonnet, who reads elements by their address bindings.

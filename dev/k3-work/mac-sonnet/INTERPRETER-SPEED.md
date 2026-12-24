@@ -12,4 +12,6 @@ Asked by opus: `running_answer` answers 0 after about 50 s; the acceptance count
 
 **Mended now (cheap).** The second row: the `wchar_t` question is asked only of a TYPE that could be one (not wider than an `int`, and none of the TYPEs that the roots already hold: `int`, `uint`, `ulong`, `double`, `size_t`), and `rank` answers for those before it spells anything. The translator asks the same methods, so its C is unchanged and only its own run is shorter.
 
+**Measured after the mend** (the same programs, the wall clock of one run with its preparation): 20 000 passes 7.5 → 7.0 s, 80 000 passes 16.8 → 12.3 s, that is about 155 → 90 µs a pass of the outer loop. From this 300 000 passes would take about 32 s (worked out, not run): better, and still over the count's 20 s.
+
 **Not mended (the speed task).** The first row: the kind of a cell kept once per cell (the walk's `list_place` shows the form), with a rule for when a cell changes. That is the larger gain and not a one-line change. After it, a cache of the literal's value.

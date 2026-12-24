@@ -1,0 +1,6 @@
+FINDING kernel/graph/printer.lm2 row 6 arena 
+FINDING kernel/interpreter/interpreter.lm2 row 6 state 
+FINDING kernel/interpreter/interpreter_numbers.lm2 row 6 immutable\InterpreterNumbers\state_root_to_int\reached\pairs 
+FINDING kernel/parser/numbers.lm2 row 6 source 
+FINDING kernel/translator/catalogue.lm2 row 6 depth 
+FINDING kernel/translator/walk.lm2 row 6 depth 

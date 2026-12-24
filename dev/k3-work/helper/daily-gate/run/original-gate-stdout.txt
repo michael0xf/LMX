@@ -1,0 +1,10 @@
+ORIGINAL-IN-TREE
+=== the form gate of /tmp/k3-helper-daily-gate/tree, 5169 MiB available
+--- the tool: /tmp/k3-helper-astra/gen/b/3/lmx (sha256 7d0c98520cc84b69...)
+--- translate: exit 11; the last words:
+in FormGate\words_count_to_int\holds
+L1Unit prints the unit as the walk left it, without the methods the walk refused
+tool: exit 11
+GATE-EXIT-ORIGINAL=2
+
+[exited with code 0]

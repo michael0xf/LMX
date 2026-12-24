@@ -1,0 +1,2 @@
+# case	test file	entry	expected exit	note
+atoms_negative_unnamed	atoms_negative_unnamed.lm2	AtomsNegativeUnnamed\run	1	negative control B (not in the table): after the Builder the first unnamed literal of the graph is respelled (its stored value plus one); the check must print the Reader's literal of the same text as missing and exit 1

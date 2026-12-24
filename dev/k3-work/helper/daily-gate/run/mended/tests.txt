@@ -1,0 +1,18 @@
+== tests/native_row.lm2
+row 6
+rows
+to be judged: a table for a number of places that an index may pass
+== tests/service_text.lm2
+row 6
+tally
+to be judged: a table for a number of places that an index may pass
+== tests/sljit_emit.lm2
+row 6
+depth
+a depth, a level, a rank or a nesting bounded by a number
+row 6
+depth
+a depth, a level, a rank or a nesting bounded by a number
+row 6
+s
+to be judged: a table for a number of places that an index may pass

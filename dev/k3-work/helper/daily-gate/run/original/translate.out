@@ -1,0 +1,46 @@
+the name is not declared Platform
+in FormGate\run
+the name is not declared Platform
+in FormGate\path_to_byte\banned
+the name is not declared Memory
+in FormGate\name_to_int\file_suffix
+the name is not declared Memory
+in FormGate\arena_root_byte_to_int\declared
+the name is not declared Memory
+in FormGate\arena_root_banned_to_int\walk
+the name is not declared Printer
+in FormGate\arena_root_body_target_to_int\limits
+the name is not declared Records
+in FormGate\byte_to_int\value_kind
+the name is not declared Printer
+in FormGate\arena_structure_int_to_int\data_atom
+the name is not declared Records
+in FormGate\arena_slot_name_byte_int_to_int\check
+the name is not declared Platform
+in FormGate\row_names_size_name_to_int\said
+the name is not declared Names
+in FormGate\arena_slot_to_int\said
+the name is not declared Printer
+in FormGate\arena_slot_to_int\number
+the name is not declared Printer
+in FormGate\arena_root_target_to_int\assigned
+the name is not declared Printer
+in FormGate\arena_root_body_slot_to_int\stored
+the name is not declared Printer
+in FormGate\arena_root_body_slot_int_to_int\indexed
+the name is not declared Names
+in FormGate\arena_slot_to_int\deep
+the name is not declared Printer
+in FormGate\arena_lmx_to_int\body_cell
+the name is not declared Types
+in FormGate\byte_to_int\axes_fixed
+the name is not declared Names
+in FormGate\arena_slot_other_to_int\same
+the name is not declared Names
+in FormGate\arena_slot_other_to_int\bracketed
+the name is not declared Printer
+in FormGate\arena_root_slot_int_to_int\bounded
+the name is not declared Memory
+in FormGate\words_count_to_int\holds
+L1Unit prints the unit as the walk left it, without the methods the walk refused
+tool: exit 11

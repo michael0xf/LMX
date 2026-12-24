@@ -1,0 +1,31 @@
+judged fold.lm2 values
+judged tests/fold_random_gen.lm2 nkind
+judged tests/fold_random_gen.lm2 nop
+judged tests/fold_random_gen.lm2 nleft
+judged tests/fold_random_gen.lm2 nright
+judged tests/fold_random_gen.lm2 ntype
+judged tests/fold_random_gen.lm2 nvalue
+judged tests/fold_random_gen.lm2 nbound
+judged tests/fold_random_gen.lm2 pool_value
+judged tests/fold_random_gen.lm2 class_len
+judged tests/fold_random_gen.lm2 class_list
+judged tests/kernel_lines_check.lm2 stats
+judged tests/pair.lm2 rules
+judged tests/pair.lm2 check
+judged tests/pair.lm2 rules
+judged tests/pair.lm2 depth
+judged tests/parser_random.lm2 family_hits
+judged tests/parser_random.lm2 code_hits
+judged tests/parser_random.lm2 level
+judged tests/parser_random.lm2 depth
+judged tests/terra_arena_page_index.lm2 pages keys
+judged tests/terra_arena_page_index.lm2 pages chunks
+judged tests/walk_random_gen.lm2 pl
+judged tests/walk_random_gen.lm2 pi
+judged tests/walk_random_gen.lm2 psfx
+judged tests/walk_random_gen.lm2 pv
+judged tests/walk_random_gen.lm2 lv
+judged tests/walk_random_gen.lm2 cells
+judged tests/walk_random_gen.lm2 ret
+judged tests/walk_random_gen.lm2 argsa
+judged tests/walk_random_gen.lm2 argsb

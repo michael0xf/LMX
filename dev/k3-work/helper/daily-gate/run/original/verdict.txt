@@ -1,0 +1,2 @@
+gate source: /tmp/k3-helper-daily-gate/tree/lmx-dev/kernel-3/tests/form_gate.lm2
+tool=/tmp/k3-helper-astra/gen/b/3/lmx 7d0c98520cc84b69d3334eac272b1231ad6fca03074e49568ad26679eac43fa0

@@ -15136,11 +15136,25 @@ immutable:
                     state\top := state\top - 1U
                     if: typed != 0
                         return: typed
+                    # what the letter carries: a number as it is; a text as written, an Array and a Structure as a copy, a Thread by its address, all three told apart when the letter is formed
                     word :@KernelLmx 0
                     if: kind != 0 && Walk\arena_type_to_int\number(arena kind) != 0
                         word := Types\arena_type_to_ref_lmx\system_name(arena kind)
+                    types[at] := 0
+                    if: word = 0 && kind != 0 && Printer\arena_place\field(arena valued) = Printer\field\literal && Walk\arena_type_to_int\array(arena kind) != 0
+                        at := at + 1U
+                        continue
+                    if: word = 0 && kind != 0
+                        graphic :int (cast: (int) (Walk\arena_type_to_int\array(arena kind) != 0 || Walk\arena_type_to_int\link(arena kind) != 0))
+                        if: graphic = 0 && Walk\arena_type_to_int\pointer(arena kind) != 0
+                            aimed :@KernelLmx Walk\arena_type_to_ref_lmx\target(arena kind)
+                            graphic := (cast: (int) (Walk\arena_type_to_int\array(arena aimed) != 0 || Walk\arena_type_to_int\link(arena aimed) != 0 || Walk\arena_type_to_int\structure(arena aimed) != 0))
+                            if: graphic = 0
+                                return: Walk\state_rule_to_int\refuse(state "post: an address of this Thread is nothing in another; give the value, an Array or a Structure")
+                        if: graphic != 0
+                            word := Names\arena_bytes_count\intern(arena "@KernelLmx" 10U)
                     if: word = 0
-                        return: Walk\state_form_to_int\note(state "post (an actual that is no number)")
+                        return: Walk\state_form_to_int\note(state "post (an actual of this TYPE)")
                     if: several != 0
                         return: Walk\state_rule_to_int\refuse(state "post: the TYPE of the operation is one on one platform of the product and another on another: a `cast:` says which is meant")
                     types[at] := (cast: (@) word)
@@ -15186,16 +15200,40 @@ immutable:
                     step := step + 1U
                 at := 0U
                 while: at < given
-                    outcome := Walk\state_word_number_indent_text_to_int\opened(state "ask_type_place" number indent text)
+                    carried_word :@KernelLmx (cast: (@KernelLmx) types[at])
+                    graphic_word :int (cast: (int) (carried_word != 0 && Printer\arena_name_word\equals(arena carried_word "@KernelLmx") != 0))
+                    group_word :@char "ask_type_place"
+                    if: carried_word = 0
+                        group_word := "ask_text_count"
+                    if: graphic_word != 0
+                        group_word := "ask_lmx"
+                    outcome := Walk\state_word_number_indent_text_to_int\opened(state group_word number indent text)
                     if: outcome != 0
                         return: outcome
                     Walk\state_word_number_indent_text_to_int\ask(state "" number indent text)
-                    LowerOut\text_word_to_int\add(text ", \"")
-                    LowerOut\text_lmx_to_int\add(text (cast: (@KernelLmx) types[at]))
-                    LowerOut\text_word_to_int\add(text "\", @lm_p")
-                    LowerOut\text_number_to_int\write(text places + at)
-                    if: LowerOut\text_word_to_int\add(text ")\n") != 0
-                        return: 2
+                    LowerOut\text_word_to_int\add(text ", ")
+                    if: carried_word = 0
+                        written_text :@@ values + at
+                        if: labels[at] != 0
+                            written_text := (cast: (@@) ((cast: (@KernelLmx) written_text@))\storage) + 1U
+                        once :int Walk\state_slot_indent_text_to_int\expression(state written_text indent text)
+                        LowerOut\text_word_to_int\add(text ", sizeof(")
+                        if: once = 0
+                            once := Walk\state_slot_indent_text_to_int\expression(state written_text indent text)
+                        if: once != 0
+                            return: once
+                        if: LowerOut\text_word_to_int\add(text ") - 1U)\n") != 0
+                            return: 2
+                    else:
+                        if: graphic_word != 0
+                            LowerOut\text_word_to_int\add(text "lm_p")
+                        else:
+                            LowerOut\text_word_to_int\add(text "\"")
+                            LowerOut\text_lmx_to_int\add(text carried_word)
+                            LowerOut\text_word_to_int\add(text "\", @lm_p")
+                        LowerOut\text_number_to_int\write(text places + at)
+                        if: LowerOut\text_word_to_int\add(text ")\n") != 0
+                            return: 2
                     if: labels[at] != 0
                         outcome := Walk\state_word_number_indent_text_to_int\opened(state "ask_label" number indent text)
                         if: outcome != 0

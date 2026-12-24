@@ -141,6 +141,19 @@ Proved (23:10): three generations equal over 2716ce893, C 174ecb22302c2cd5, main
 (mac-sonnet, `arena_group_method_arguments_result_rule_to_int run`), by the rule and the words of an ordinary call: an unknown name, one twice, an unnamed one after a named one of another position are refused there and said at the asker. A prepared answer is handed over to the Thread as a letter that has come is (`answered`): its names
 stood in the arena of its own, where nobody looked. NEEDS mac-sonnet's entry of da5751367, which takes names only where the caller says so (`named`, the letter passes 1): a record of DATA bears the name of its field, and the build's checks hand such records over (f49b6bf7e took them for names of inputs). Proved together, 23:20: 90 of 90, generations equal, main's C the same.
 
+## What a letter carries beside numbers (00:10, WIP over 0d859c8d2; the rule: fable_pc, THREAD-OF-A-PROGRAM-20261223, A)
+
+A text as written, an Array, a Structure (`lmx`, `@S`) by a copy made when the post is formed; a Thread by its address; any other pointer is refused, 11, «an address of this Thread is nothing in another». The translator writes `ask_text_count given(ask "abc" sizeof("abc") - 1U)` or `ask_lmx given(ask x)`; which of the three a graph value is, is
+told when the letter is formed (`source_destination_value_to_ref_byte carried`). `apply_values.py`, after `apply_named.py`.
+
+Runs: a text into `name :@char`, a Thread into `t :@`, both refusals. Refused by the interpreter at the recipient still: an input that is an Array or an `lmx` («a place of this TYPE is not interpreted yet»), and `name[1]` of a pointer; mac-sonnet has the first. Not written: the same for the RESULT; the refusal, before the call, of a method whose
+result no letter carries.
+
+## `undelivered:` (to be written; fable_pc, B)
+
+Both when the Thread cannot be reached and when the recipient refuses at its check; not when the method ran. A prepared call to the sender itself, as an answer is: the recipient first, then the formed actuals of the ask, positional in their order, named by their names; a handler with no input is called without them. The method asked and the words
+of the refusal are not given to it: the words are said on the asker's side. OPEN, FOR THE AUTHOR: whether a handler may take fewer inputs than the ask had actuals; till then all or none.
+
 ## The order
 
 1. ~~The forms refused by their own names~~ Done already: 15, «call_method post», «call_method send», «call_method receive». The wrong words that haiku and coder saw came of the NAME `Service`, which is a Structure of the kernel at the same root (opus has it).

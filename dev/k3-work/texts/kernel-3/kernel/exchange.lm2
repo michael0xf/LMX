@@ -197,6 +197,60 @@ immutable:
                 ask\given := ask\given + 1U
                 return: ask\failed
         ---
+        ask_text_count:
+            ask :@ExchangeAsk
+            const: text :@char
+            count :size_t
+            return: int
+            # a text as written, the next actual: an Array of its characters in the letter, one NUL past them for the C door
+            given:
+                if: ask = 0 || ask\failed != 0
+                    return: 1
+                made :@KernelLmx Admission\arena_element_count\terminated(ask\donor Literal\arena_spelled\system(ask\donor "char") count)
+                if: made != 0 && count != 0U
+                    Memory\destination_source_count\copy(made\storage text count)
+                ((cast: (@@) ask\inputs\storage))[ask\given] := (cast: (@) made)
+                if: made = 0
+                    ask\failed := 1
+                ask\given := ask\given + 1U
+                return: ask\failed
+        ---
+        ask_lmx:
+            ask :@ExchangeAsk
+            value :@KernelLmx
+            return: int
+            # an Array or a Structure, the next actual
+            given:
+                if: ask = 0 || ask\failed != 0
+                    return: 1
+                record :@byte Exchange\source_destination_value_to_ref_byte\carried(Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current()) ask\donor value)
+                ((cast: (@@) ask\inputs\storage))[ask\given] := (cast: (@) record)
+                if: record = 0
+                    ask\failed := 1
+                ask\given := ask\given + 1U
+                return: ask\failed
+        ---
+        source_destination_value_to_ref_byte:
+            @KernelArena: source destination
+            value :@KernelLmx
+            return: @byte
+            # WHAT A LETTER CARRIES OF A GRAPH: nothing by its address, for a Message owns its graph alone (15.5), but a Thread, which is an addressee and no part of a graph (15.8). An Array and a Structure go as a deep
+            # copy with one map, whose parent is 0 (14.3.3); an Array stands in the cell itself, of a Structure the cell holds the pointer. 0 where it cannot be copied or memory is short
+            carried:
+                if: value = 0
+                    return: Records\arena_description_source\write(destination, Types\arena_to_ref_lmx\pointer(destination), @value)
+                if: Message\item_to_int\is_thread(value) != 0
+                    return: Records\arena_description_source\write(destination, Types\arena_to_ref_lmx\thread_pointer(destination), @value)
+                copied :@KernelLmx GraphTransfer\source_destination_graph_eternal_roots\copy(source destination value 0)
+                if: copied = 0
+                    return: 0
+                if: Records\value\type_of((cast: (@byte) copied)) != Types\arena_to_ref_lmx\structure(destination)
+                    return: (cast: (@byte) copied)
+                row :@KernelLmx Types\arena_family_bytes_alignment_target_shape_requirements_template_rank\intern(destination Types\arena_to_ref_lmx\structure(destination) sizeof(KernelLmx) sys.alignof(KernelLmx) copied 0 0 0 0)
+                if: row = 0
+                    return: 0
+                return: Records\arena_description_source\write(destination, Builder\arena_type_count\pointers(destination row 1U 0), @copied)
+        ---
         ask_label:
             ask :@ExchangeAsk
             const: label :@char

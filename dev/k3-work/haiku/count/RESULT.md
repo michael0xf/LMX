@@ -85,5 +85,19 @@ has been read, so keep CASES_DIR if you want to look inside a case.
 ## Translated way
 
 The translated products of the same 437 names (generations of the chain j183, kernel 13b95c3a3, the text beside each binary) are run
-under TinyCC on Linux with a 60-second limit. The section is added when that run is complete. The first run of it was spoiled (the text
-of the program was not copied beside the binary: exit 70 for all 437), and is not used.
+under TinyCC on Linux with a 60-second limit (the products of the chain j183, the text beside each binary; `trans2/results.tsv` in the
+scratch folder of haiku, not in the repository).
+
+| translated outcome (437 names) | cases |
+| --- | ---: |
+| same (exit 0) | 244 |
+| different (exit not 0) | 16 |
+| crash (exit 139) | 2 |
+| no product text at the time of the run | 175 |
+
+The 175 are the names whose j183 folders were removed during the run (the owner of the chain clears its folders after reading them); they are
+not counted. The different ones: lexer (exit 20); l1_two_routes, pair, service_text (exit 2); parser_stream, parser_set, printer, forms,
+reader_check, kernel_lines, fold, walk_check, extents, doc_examples, platform_file, writer_marks (exit 1). The crashes: l1_emit_header and
+l1_receivers (exit 139). The two cases of the interpreter table on their own: `running_answer` and `in_07_2d_same` both exit 0.
+
+The first translated run did not copy the text beside the binary (exit 70 for all 437), and it is not used.

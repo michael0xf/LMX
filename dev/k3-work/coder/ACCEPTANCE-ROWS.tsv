@@ -22,3 +22,4 @@ mail_own_word	mail_own_word.lm2	MailOwnWord\run	0	own words of the mail names
 root_read	root_read.lm2	RootRead\run	0	a method reads a declaration of the root
 root_write	root_write.lm2	RootWrite\run	refused:15	an assignment to a root declaration, not written yet
 root_hidden	root_hidden.lm2	RootHidden\run	0	the active frame wins over the root
+book_e105	book_e105.lm2	E105\run	0	the author book program e105: a root declaration read from a method

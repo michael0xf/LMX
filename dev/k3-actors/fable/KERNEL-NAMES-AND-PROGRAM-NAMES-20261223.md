@@ -237,3 +237,23 @@ all that must go (a freed address must lose its row before it is given out again
 **Beside it, not for now:** the author, 18 December, has the table of names only in the tools' Threads («ТАБЛИЦА
 ИМЕН ИСПОЛЬЗУЕТСЯ ТОЛЬКО В fromLmx toLmx»); a program that carries one through every collection carries what its
 native part does not use. That is the start's shape (who builds the graph, in whose arena), a matter of its own.
+
+## A name's row lives as long as its record, not as long as its chunk (24 Dec; on speed's finding; D; nothing run)
+
+speed (dev/k3-work/speed/growth/README.md, dc6483af7; his measure over mac-opus's kept.lm2): the program's name rows
+grow about 8 a step, 1 206 to 4 687 over 540 steps, with the records alive flat; a step with its collection goes
+from 7-11 ms to 26-38 ms. A row is dropped only when the whole CHUNK of its key dies, so the rows of dead records
+in living chunks stay, and are walked and indexed again every time.
+**The book has the rule (15.x, html/LMX_semantics.en.md:2911):** «A value remains live while reachable from the
+Message root, active arguments, retained places, results, continuations or explicitly retained references …
+A name's presence in the index alone does not retain the value.»
+**So (a), speed's own leaning:** after marking, a row whose key record was not reached is dropped, and nothing is
+kept alive through a row. Where a row's value can reach nothing (a spelling) one pass does it; the loop «until
+nothing new» is the general form and stays, so that no kind of value is a case of its own.
+**Not (b)** (rows die with their chunk, the walk skips the rows of older turns): the index goes on growing with
+what the turn did not touch, and the table gets two chains by age.
+**What must be shown with it:** no row of a reached record is ever dropped (`sys.toLmx` of every program of the
+acceptance byte for byte); and a count, kept as a check, of lookups that ask for an address whose row (a) has
+dropped: 0. A hidden holder of a dead record's address would show there, where today it reads a row left by luck.
+**Not now:** the bytes of dead records in living chunks (about 1 KB a step, never given back). Records do not move
+(3.1), so that is a matter of reusing room inside a chunk, and nobody has measured it as a cost.

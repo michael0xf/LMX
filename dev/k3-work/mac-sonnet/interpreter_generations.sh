@@ -51,8 +51,9 @@ echo "=== GENERATIONS EQUAL"
 # the check of the interpreter: the kernel and the test's one file as two components, the program its run
 mkdir -p "$OUT/check/sources/kernel" "$OUT/check/sources/test" "$OUT/check/product" || exit 2
 cp "$OUT"/sources/kernel/*.lm2 "$OUT/check/sources/kernel/" && cp "$OUT/sources/tests/interpreter_check.lm2" "$OUT/check/sources/test/" || exit 2
-printf 'recipe:\n    components: kernel test\n    product: "lmx.c"\n    checks:\n' > "$OUT/check/sources/recipe.lm2"
-printf '%s\n' 'InterpreterCheck\run()' > "$OUT/check/sources/program.lm2"
+# the check is code of the kernel, as the kernel's own tests are: a package read into the system's root, reached by the dot
+printf 'recipe:\n    components: kernel\n    packages: test\n    product: "lmx.c"\n    checks:\n' > "$OUT/check/sources/recipe.lm2"
+printf '%s\n' 'InterpreterCheck.run()' > "$OUT/check/sources/program.lm2"
 translate "$OUT/3/lmx" "$OUT/check/sources" "$OUT/check/sources/program.lm2" "$OUT/check/product" "interpreter_check"
 build "$OUT/check/product/lmx.c" "$OUT/check/product/check"
 cp "$OUT/check/product/lmx.lmx" "$OUT/check/product/check.lmx" || exit 2

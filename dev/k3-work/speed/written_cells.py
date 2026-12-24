@@ -31,6 +31,7 @@ NAME, BEGIN = fn("Names_arena_address_lookup"), fn("Stub_begin_run")
 CODE = r'''
 #include <stdio.h>
 #include <string.h>
+#include <signal.h>
 typedef struct { KernelLmx * r; unsigned long long h; unsigned from; unsigned item; } wc_rec;
 #define WC_SET (1u << 23)
 static wc_rec * wc_all; static unsigned * wc_set; static unsigned wc_count; static KernelArena * wc_arena; static int wc_done;
@@ -70,6 +71,8 @@ static void wc_compare(void) {
     for (i = 0, written = 0; i < wc_count && written < 60; i++) if (wc_hash(wc_all[i].r) != wc_all[i].h) { fprintf(f, "item %u: ", wc_all[i].item); wc_say(f, i); fprintf(f, "  (a %s)\n", TYPE_OF((unsigned char *) wc_all[i].r) == STRUCTURE(wc_arena) ? "Structure" : TYPE_OF((unsigned char *) wc_all[i].r) == CHARACTERS(wc_arena) ? "text" : "value"); written++; }
     fclose(f);
 }
+/* a program that ends by abort() passes no atexit: it is compared here, and the abort goes on */
+static void wc_abort(int sig) { wc_compare(); signal(sig, SIG_DFL); abort(); }
 static void wc_take(KernelArena * arena, KernelLmx * graph) {
     unsigned i, k; void ** cells;
     wc_arena = arena; wc_all = calloc(WC_SET / 2, sizeof(wc_rec)); wc_set = calloc(WC_SET, sizeof(unsigned));
@@ -82,6 +85,7 @@ static void wc_take(KernelArena * arena, KernelLmx * graph) {
     }
     for (k = 0; k < wc_count; k++) wc_all[k].h = wc_hash(wc_all[k].r);
     atexit(wc_compare);
+    signal(SIGABRT, wc_abort);
 }
 '''
 code = CODE.replace("TYPE_OF", TYPE_OF).replace("STRUCTURE(", STRUCTURE + "(").replace("CHARACTERS(", CHARACTERS + "(") \

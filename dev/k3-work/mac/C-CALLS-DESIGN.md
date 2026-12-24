@@ -63,6 +63,13 @@ To be measured over three programs: one with no `c.`, one that prints and never 
 * a `c.` name with no row, or no row of the actuals' shape: «a call of a function of C that the program's own text does not call this way»;
 * `c.setjmp`, `c.longjmp`, `c.va_start`, `c.va_arg`, `c.va_end`, `c.alloca`: they cannot work through a wrapper's frame.
 
+## The eleven of the count
+
+The count's build carries the rows of its case and the kernel's modules (decision 2), so every shape of the eleven is written there. Alone, the kernel's shapes would
+serve the `__atomic_*` (kernel/memory.lm2), `c.strcmp` (interpreter.lm2:2580) and `c.fflush`; not `c.snprintf` of join_index (9 actuals; the kernel has 5 at most)
+nor `c.strstr` of l1_unit. The published count (dev/k3-work/haiku/count/RESULT-f9373e0f9-root.tsv) stops at other refusals first; the names come from mac-opus's
+later run (mac-finder, C-CALLS-ELEVEN.md).
+
 ## Delegated
 
 mac-finder: the inventory (done, C-CALLS.md). mac-haiku: one test per shape once the answer to

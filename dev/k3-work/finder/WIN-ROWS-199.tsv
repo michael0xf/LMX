@@ -1,0 +1,44 @@
+block	case	file	entry	expected	why	in_5fed73496
+A-interpreter	interpreter_check	interpreter_check.lm2	InterpreterCheck\run	0	interpreter: by name interpreter_* or interpreter in file or note	yes
+A-interpreter	interpreter_random_s1	interpreter_random_s1.lm2	InterpreterRandomCheck\run	0	interpreter: by name interpreter_* or interpreter in file or note	yes
+A-interpreter	interpreter_random_s2	interpreter_random_s2.lm2	InterpreterRandomCheck2\run	0	interpreter: by name interpreter_* or interpreter in file or note	yes
+A-interpreter	interpreter_random_s3	interpreter_random_s3.lm2	InterpreterRandomCheck3\run	0	interpreter: by name interpreter_* or interpreter in file or note	yes
+A-interpreter	sljit_int	sljit_int.lm2	SljitInt\run	0	interpreter: by name interpreter_* or interpreter in file or note	yes
+A-native	native_row	native_row.lm2	NativeRowCheck\run	0	native rows (name or note)	yes
+A-native	native_rows_check	native_rows_check.lm2	NativeRowsCheck\run	0	native rows (name or note)	yes
+A-interpreter	sljit_wide	sljit_wide.lm2	SljitWide\run	0	interpreter: by name interpreter_* or interpreter in file or note	yes
+A-native	native_rows_call	native_rows_call.lm2	NativeRowsCall\run	0	native rows (name or note)	yes
+A-interpreter	post_catch	post_catch.lm2	PostCatch\turn	0	interpreter: by name interpreter_* or interpreter in file or note	yes
+A-interpreter	rows_interpreted	rows_interpreted.lm2	RowsInterpreted\run	0	interpreter: by name interpreter_* or interpreter in file or note	yes
+A-interpreter	post_several	post_several.lm2	PostSeveral\turn	0	interpreter: by name interpreter_* or interpreter in file or note	yes
+A-interpreter	post_made_inside	post_made_inside.lm2	PostMadeInside\turn	0	interpreter: by name interpreter_* or interpreter in file or note	yes
+A-native	post_ends_native	post_ends_native.lm2	PostEndsNative\turn	0	native rows (name or note)	yes
+A-interpreter	interpreter_decimal	../programs/interpreter_decimal.lm2	-	0	interpreter: by name interpreter_* or interpreter in file or note	yes
+A-interpreter	interpreter_decimal_refused	../programs/interpreter_decimal_refused.lm2	-	0	interpreter: by name interpreter_* or interpreter in file or note	yes
+A-interpreter	interpreter_decimal_no_package	../programs/interpreter_decimal_no_package.lm2	-	0	interpreter: by name interpreter_* or interpreter in file or note	yes
+A-interpreter	interpreter_inputs	interpreter_inputs.lm2	InterpreterInputs\run	0	interpreter: by name interpreter_* or interpreter in file or note	yes
+A-native	post_native_made	post_native_made.lm2	PostNativeMade\turn	0	native rows (name or note)	yes
+A-interpreter	interpreter_pointers	interpreter_pointers.lm2	InterpreterPointers\run	0	interpreter: by name interpreter_* or interpreter in file or note	yes
+A-interpreter	interpreter_records	interpreter_records.lm2	InterpreterRecords\run	0	interpreter: by name interpreter_* or interpreter in file or note	yes
+A-interpreter	interpreter_signatures	interpreter_signatures.lm2	InterpreterSignatures\run	0	interpreter: by name interpreter_* or interpreter in file or note	yes
+A-interpreter	interpreter_bare	interpreter_bare.lm2	InterpreterBare\run	0	interpreter: by name interpreter_* or interpreter in file or note	yes
+A-interpreter	interpreter_sizes	interpreter_sizes.lm2	InterpreterSizes\run	0	interpreter: by name interpreter_* or interpreter in file or note	yes
+A-interpreter	interpreter_reach	interpreter_reach.lm2	InterpreterReach\run	0	interpreter: by name interpreter_* or interpreter in file or note	yes
+A-interpreter	interpreter_zero	interpreter_zero.lm2	InterpreterZero\run	0	interpreter: by name interpreter_* or interpreter in file or note	yes
+A-interpreter	interpreter_steps	interpreter_steps.lm2	InterpreterSteps\run	0	interpreter: by name interpreter_* or interpreter in file or note	no
+A-interpreter	level_wide	level_wide.lm2	LevelWide\run	0	interpreter: by name interpreter_* or interpreter in file or note	no
+A-interpreter	interpreter_index	interpreter_index.lm2	InterpreterIndex\run	0	interpreter: by name interpreter_* or interpreter in file or note	no
+A-interpreter	interpreter_heads	interpreter_heads.lm2	InterpreterHeads\run	0	interpreter: by name interpreter_* or interpreter in file or note	no
+A-interpreter	interpreter_sizeof	interpreter_sizeof.lm2	InterpreterSizeof\run	0	interpreter: by name interpreter_* or interpreter in file or note	no
+B-new	turn_lent_ground	turn_lent_ground.lm2	TurnLentGroundCheck\run	0	new since 5fed73496 (case name not in 5fed73496), expected 0	no
+B-new	interpreter_steps	interpreter_steps.lm2	InterpreterSteps\run	0	new since 5fed73496 (case name not in 5fed73496), expected 0	no
+B-new	array_computed	array_computed.lm2	ArrayComputed\run	0	new since 5fed73496 (case name not in 5fed73496), expected 0	no
+B-new	level_wide	level_wide.lm2	LevelWide\run	0	new since 5fed73496 (case name not in 5fed73496), expected 0	no
+B-new	interpreter_index	interpreter_index.lm2	InterpreterIndex\run	0	new since 5fed73496 (case name not in 5fed73496), expected 0	no
+B-new	interpreter_heads	interpreter_heads.lm2	InterpreterHeads\run	0	new since 5fed73496 (case name not in 5fed73496), expected 0	no
+B-new	interpreter_sizeof	interpreter_sizeof.lm2	InterpreterSizeof\run	0	new since 5fed73496 (case name not in 5fed73496), expected 0	no
+
+# SUMMARY by block (rows, expected 0): {'A-interpreter': 26, 'A-native': 5, 'B-new': 7}
+# block A-native: 5; A-interpreter: 26; B-new: 7
+# requested names with NO row in tools/lmx_dev/acceptance_cases.tsv at 1df1a8fcc: os_native_rows, root_group_, refused_named_group, array_two_axes_index, interpreter_kept, interpreter_through, interpreter_owner, root_book_p_e099
+# program files missing from the 1df1a8fcc tree: 3 — A-interpreter interpreter_decimal (../programs/interpreter_decimal.lm2); A-interpreter interpreter_decimal_refused (../programs/interpreter_decimal_refused.lm2); A-interpreter interpreter_decimal_no_package (../programs/interpreter_decimal_no_package.lm2)

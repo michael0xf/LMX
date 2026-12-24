@@ -7,7 +7,7 @@ PArrField:
     run:
         Platform\text_code\line("cell", 32)
         x :[2]int [1 2]
-        h :Holder
+        h :@Holder @Holder
         h\f := x
         e :int 2
         if: h\f[1] != e

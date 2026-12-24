@@ -7,8 +7,8 @@ PIntPtr:
     run:
         Platform\text_code\line("cell", 9)
         x :int 300
-        s :Holder
-        p :@Holder @s
+        s :@Holder @Holder
+        p :@Holder s
         p\f := x
         e :int 300
         if: p\f != e

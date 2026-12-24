@@ -7,8 +7,8 @@ PDblPtr:
     run:
         Platform\text_code\line("cell", 19)
         x :double 2.75
-        s :Holder
-        p :@Holder @s
+        s :@Holder @Holder
+        p :@Holder s
         p\f := x
         e :double 2.75
         if: p\f != e

@@ -1,0 +1,1 @@
+named_lookup	named_lookup.lm2	NamedLookupCheck\run	0	walk name lookup: group under a modifier found; same-name record before the group must not win; absent name gives 0

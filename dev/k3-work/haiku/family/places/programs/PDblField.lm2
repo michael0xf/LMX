@@ -7,7 +7,7 @@ PDblField:
     run:
         Platform\text_code\line("cell", 12)
         x :double 2.75
-        h :Holder
+        h :@Holder @Holder
         h\f := x
         e :double 2.75
         if: h\f != e

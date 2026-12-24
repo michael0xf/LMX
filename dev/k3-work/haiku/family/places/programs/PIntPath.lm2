@@ -7,7 +7,7 @@ PIntPath:
     run:
         Platform\text_code\line("cell", 8)
         x :int 300
-        s :Holder
+        s :@Holder @Holder
         s\f := x
         e :int 300
         if: s\f != e

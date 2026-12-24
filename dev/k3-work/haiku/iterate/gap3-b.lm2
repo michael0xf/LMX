@@ -1,0 +1,48 @@
+# gap3-b (haiku, 24 December 2026): the lines of gap3-a handed through the input `@:`; the body uses sixteen places of run.
+# run returns 0, or the number of the check that failed.
+Gap3B:
+    import: @layout
+    holder:
+        @: piece
+        apply:
+            piece()
+    ---
+    return: int
+    run:
+        p01 :int 0
+        p02 :int 0
+        p03 :int 0
+        p04 :int 0
+        p05 :int 0
+        p06 :int 0
+        p07 :int 0
+        p08 :int 0
+        p09 :int 0
+        p10 :int 0
+        p11 :int 0
+        p12 :int 0
+        p13 :int 0
+        p14 :int 0
+        p15 :int 0
+        p16 :int 0
+        Gap3B\holder\apply:
+            p01 += 1
+            p02 += 1
+            p03 += 1
+            p04 += 1
+            p05 += 1
+            p06 += 1
+            p07 += 1
+            p08 += 1
+            p09 += 1
+            p10 += 1
+            p11 += 1
+            p12 += 1
+            p13 += 1
+            p14 += 1
+            p15 += 1
+            p16 += 1
+        if: p01 != 1 || p02 != 1 || p03 != 1 || p04 != 1 || p05 != 1 || p06 != 1 || p07 != 1 || p08 != 1 || p09 != 1 || p10 != 1 || p11 != 1 || p12 != 1 || p13 != 1 || p14 != 1 || p15 != 1 || p16 != 1
+            return: 1
+        return: 0
+end: Gap3B

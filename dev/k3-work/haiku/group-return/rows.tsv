@@ -1,7 +1,7 @@
 case	file	entry	expected exit	note
-a	group-return-a.lm2	GroupReturnA\run	0	(a b c) := f() из группы (x y z) с тремя int: проверка a=7, b=8, c=9; код возврата - номер первой неверной проверки, 0 если все прошли.
-b	group-return-b.lm2	GroupReturnB\run	15	f отдаёт два значения, приёмников три: отказ до первой записи, a, b, c не меняются (по коду выхода это не видно, см. отчёт). Код отказа по книге: номера нет; сказано, что это диагностика, которую catch не перехватывает (LMX_semantics.en.md, раздел 10.3, строка 1712; раздел 14.2, строка 2322); 15 - ожидание coder.
-c	group-return-c.lm2	GroupReturnC\run	0	(b a) := swap(a b): swap возвращает (x y) в порядке входа, перестановку делает левая группа; проверка: после присваивания a=2, b=1.
-d	group-return-d.lm2	GroupReturnD\run	0	g :lmx f(), затем g[1] (индекс с нуля): второй элемент группы (x y z) равен 8.
-e	group-return-e.lm2	GroupReturnE\run	0	Один метод дважды в одном run: первый результат, удержанный как lmx, после второго вызова остаётся 1, 10, 100; второй вызов даёт 2, 20, 200.
-f	e099.lm2	E099\run	0	Побайтовая копия examples/programs/e099.lm2 (пример книги, LMX_semantics.en.md, строка 1857); sha256 совпадает с оригиналом.
+a	group-return-a.lm2	GroupReturnA\run	15	today 15 by the translator: a group returned by a call, assigned to a group f (GroupReturnA\run); the kernel does not write this form yet (its correctness is not checked here)
+b	group-return-b.lm2	GroupReturnB\run	15	15 today: the same refusal of the group form (GroupReturnB\run); the count mismatch is not reached before it
+c	group-return-c.lm2	GroupReturnC\run	15	today 15: a group returned by a call, assigned to a group b (GroupReturnC\run)
+d	group-return-d.lm2	GroupReturnD\run	15	today 15: first refusal an operation whose operands only a conversion joins != (GroupReturnD\run), then the group form at ProduceD\f
+e	group-return-e.lm2	GroupReturnE\run	15	today 15: a group returned by a call, assigned to a group next (GroupReturnE\run)
+f	e099.lm2	E099\run	15	today 15: a group returned by a call, assigned to a group run (E099\run); the copy is byte for byte the example

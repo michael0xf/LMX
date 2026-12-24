@@ -1,0 +1,44 @@
+# the name lookup of the walk (Walk\arena_named_to_ref_ref\found, walk.lm2): the first group of a body that has the name, under the modifiers
+# of that body too (LMX_semantics :933). A cell of another kind that carries the same name, met first in the body, is no answer.
+immutable:
+    Other:
+        value :int 5
+    ---
+    Lib:
+        value :int 3
+    ---
+---
+NamedLookupCheck:
+    import: @layout
+    # a declaration of `Target` met before the group of the same name in the same body: a record, not a group
+    Target :int
+    Target:
+        value :int 4
+    ---
+    return: int
+    run:
+        # the names are interned: one spelling is one name object, so the walk compares names by identity
+        graph_arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+        live :@KernelLmx Thread\item_to_ref_lmx\graph(Thread\ref_lmx\current())
+        checks_slot :@@ Walk\arena_named_to_ref_ref\found(graph_arena live Names\arena_bytes_count\intern(graph_arena "NamedLookupCheck" 16U))
+        if: checks_slot = 0
+            return: 1
+        checks :@KernelLmx (cast: (@KernelLmx) checks_slot@)
+        # (1) a group under the modifier of the root is found, past its sibling Other, which is no answer
+        lib_slot :@@ Walk\arena_named_to_ref_ref\found(graph_arena live Names\arena_bytes_count\intern(graph_arena "Lib" 3U))
+        if: lib_slot = 0
+            return: 2
+        if: Printer\arena_place\field(graph_arena lib_slot) != Printer\field\frame
+            return: 3
+        # (2) the record of Target is met first in the body; the answer is the group of that name, a frame, not the record
+        target_slot :@@ Walk\arena_named_to_ref_ref\found(graph_arena checks Names\arena_bytes_count\intern(graph_arena "Target" 6U))
+        if: target_slot = 0
+            return: 4
+        if: Printer\arena_place\field(graph_arena target_slot) != Printer\field\frame
+            return: 5
+        # (3) a name absent under the modifier and in the body: no answer
+        absent_slot :@@ Walk\arena_named_to_ref_ref\found(graph_arena live Names\arena_bytes_count\intern(graph_arena "Absent" 6U))
+        if: absent_slot != 0
+            return: 6
+        Platform\text\line("NamedLookup: PASS")
+        return: 0

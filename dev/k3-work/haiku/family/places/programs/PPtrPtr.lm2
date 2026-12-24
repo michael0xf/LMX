@@ -8,8 +8,8 @@ PPtrPtr:
         Platform\text_code\line("cell", 29)
         v :int 5
         x :@int @v
-        s :Holder
-        p :@Holder @s
+        s :@Holder @Holder
+        p :@Holder s
         p\f := x
         e :int 5
         if: p\f@ != e

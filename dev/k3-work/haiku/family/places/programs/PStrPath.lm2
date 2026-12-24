@@ -9,7 +9,7 @@ PStrPath:
     run:
         Platform\text_code\line("cell", 48)
         m :Model
-        s :Holder
+        s :@Holder @Holder
         s\f := m
         e :int 3
         if: s\f\n != e

@@ -1,0 +1,19 @@
+# gap1-b (haiku, 24 December 2026): the body of gap1-a handed to a call through the input `@:`; the declaration item :int 2 is inside the body.
+# run returns 0, or the number of the check that failed.
+Gap1B:
+    import: @layout
+    holder:
+        @: piece
+        apply:
+            piece()
+    ---
+    return: int
+    run:
+        total :int 100
+        Gap1B\holder\apply:
+            item :int 2
+            total += item
+        if: total != 102
+            return: 1
+        return: 0
+end: Gap1B

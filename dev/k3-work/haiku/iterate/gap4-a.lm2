@@ -1,0 +1,19 @@
+# gap4-a (haiku, 24 December 2026): the lines of gap4-b written in their place: y += 1 as its own statement, and the call without a piece.
+# run returns 0, or the number of the check that failed.
+Gap4A:
+    import: @layout
+    holder:
+        return: int
+        run:
+            return: 7
+    ---
+    return: int
+    run:
+        y :int 1
+        y += 1
+        x :int 0
+        x := Gap4A\holder\run()
+        if: x != 7 || y != 2
+            return: 1
+        return: 0
+end: Gap4A

@@ -31,6 +31,8 @@ MODEL = ["Model:", "    n :int 3"]
 
 
 def holder(t):
+    # a Structure is not declared as a variable of its own type (LMX_semantics: `model :@Model @Model`):
+    # the holder place is a typed pointer to the Holder group itself
     return ["Holder:", f"    f :{t}"]
 
 
@@ -56,7 +58,7 @@ def build(k, place, cid):
         body, rb = [f"y :{t} {s}"], "y" + sfx
     elif place == "Field":
         groups.append(holder(t))
-        body, rb = ["h :Holder", f"h{BS}f := {s}"], f"h{BS}f" + sfx
+        body, rb = ["h :@Holder @Holder", f"h{BS}f := {s}"], f"h{BS}f" + sfx
     elif place == "InPos":
         groups.append(take(t))
         body, rb = [f"r :{t} Take{BS}calc({s})"], "r" + sfx
@@ -83,10 +85,10 @@ def build(k, place, cid):
         body, rb = [f"arr :[2]{t}", f"arr[1] := {s}"], "arr[1]" + sfx
     elif place == "Path":
         groups.append(holder(t))
-        body, rb = ["s :Holder", f"s{BS}f := {s}"], f"s{BS}f" + sfx
+        body, rb = ["s :@Holder @Holder", f"s{BS}f := {s}"], f"s{BS}f" + sfx
     elif place == "Ptr":
         groups.append(holder(t))
-        body, rb = ["s :Holder", "p :@Holder @s", f"p{BS}f := {s}"], f"p{BS}f" + sfx
+        body, rb = ["s :@Holder @Holder", "p :@Holder s", f"p{BS}f := {s}"], f"p{BS}f" + sfx
     elif place == "Group":
         body, rb = [f"ga :{t}", f"gb :{t}", f"(ga; gb) := ({s}; {s})"], "gb" + sfx
     else:

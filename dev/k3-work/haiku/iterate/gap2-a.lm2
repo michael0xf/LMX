@@ -1,0 +1,12 @@
+# gap2-a (haiku, 24 December 2026): the lines of gap2-b written in their place; run names its own Array values, with no piece handed to a call.
+# run returns 0, or the number of the check that failed.
+Gap2A:
+    import: @layout
+    return: int
+    run:
+        values :[3]int [1 2 3]
+        values[0] := values[0] + 10
+        if: length(values) != 3 || values[0] != 11 || values[1] != 2 || values[2] != 3
+            return: 1
+        return: 0
+end: Gap2A

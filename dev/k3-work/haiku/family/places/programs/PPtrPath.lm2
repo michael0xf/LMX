@@ -8,7 +8,7 @@ PPtrPath:
         Platform\text_code\line("cell", 28)
         v :int 5
         x :@int @v
-        s :Holder
+        s :@Holder @Holder
         s\f := x
         e :int 5
         if: s\f@ != e

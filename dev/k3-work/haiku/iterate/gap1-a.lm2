@@ -1,0 +1,13 @@
+# gap1-a (haiku, 24 December 2026): the lines of gap1-b written in their place, with no piece handed to a call.
+# run returns 0, or the number of the check that failed.
+Gap1A:
+    import: @layout
+    return: int
+    run:
+        total :int 100
+        item :int 2
+        total += item
+        if: total != 102
+            return: 1
+        return: 0
+end: Gap1A

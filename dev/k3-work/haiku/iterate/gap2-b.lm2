@@ -1,0 +1,18 @@
+# gap2-b (haiku, 24 December 2026): the lines of gap2-a handed through the input `@:`; the body names the Array values that run declares.
+# run returns 0, or the number of the check that failed.
+Gap2B:
+    import: @layout
+    holder:
+        @: piece
+        apply:
+            piece()
+    ---
+    return: int
+    run:
+        values :[3]int [1 2 3]
+        Gap2B\holder\apply:
+            values[0] := values[0] + 10
+        if: length(values) != 3 || values[0] != 11 || values[1] != 2 || values[2] != 3
+            return: 1
+        return: 0
+end: Gap2B

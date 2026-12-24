@@ -7,7 +7,7 @@ PIntField:
     run:
         Platform\text_code\line("cell", 2)
         x :int 300
-        h :Holder
+        h :@Holder @Holder
         h\f := x
         e :int 300
         if: h\f != e

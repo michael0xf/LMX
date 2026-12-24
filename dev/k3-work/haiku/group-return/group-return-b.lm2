@@ -2,10 +2,10 @@ include: "<stddef.h>"
 
 # group-return-b: f gives two values, the left group has three names (count mismatch).
 # Book: LMX_semantics.en.md section 14.2 (line 2322): count, shape and admission are checked
-# before the first store. The refusal is a diagnostic that catch does not intercept
-# (section 10.3, line 1712). docs/spec/examples/assignment_forms negative example 014 shows
-# the same kind of refusal (catchable_lmx_exception: false).
-# The refusal ends the run before its final return, so the expected exit is 15.
+# before the first store. The book gives no numeric refusal code.
+# docs/spec/examples/assignment_forms negative example 014 (a shape mismatch) is a diagnostic
+# with catchable_lmx_exception: false; section 10.3 (line 1712) keeps some diagnostics outside catch.
+# The refusal ends the run before its final return, so the expected exit is 15 (coder's expectation).
 ProduceTwoB:
     return: @
     f:

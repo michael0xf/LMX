@@ -9,8 +9,8 @@ PStrPtr:
     run:
         Platform\text_code\line("cell", 49)
         m :Model
-        s :Holder
-        p :@Holder @s
+        s :@Holder @Holder
+        p :@Holder s
         p\f := m
         e :int 3
         if: p\f\n != e
